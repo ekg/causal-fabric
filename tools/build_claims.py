@@ -198,6 +198,19 @@ ID_PREFIX = {
     "proofs/lean/round14/claims.tsv": "R14LEAN-",
     "experiments/round14_adv/claims.tsv": "R14ADV-",
     "experiments/round14_spec_adv/claims.tsv": "R14SPECADV-",
+    "experiments/round15_homeo_formalism/claims.tsv": "R15FORM-",
+    "experiments/round15_rule54_thermostat/claims.tsv": "R15THERM-",
+    "experiments/round15_panel_homeostasis/claims.tsv": "R15PANEL-",
+    "experiments/round15_minimal_conditions/claims.tsv": "R15MIN-",
+    "experiments/round15_bench/claims.tsv": "R15BENCH-",
+    "experiments/round15_competitive_thermostat/claims.tsv": "R15COMP-",
+    "experiments/round15_regulatory_mechanisms/claims.tsv": "R15MECH-",
+    "experiments/round15_sustained_homeostasis/claims.tsv": "R15SUST-",
+    "experiments/round15_cybernetic/claims.tsv": "R15CYB-",
+    "sources/round15_claims.tsv": "R15SOURCE-",
+    "proofs/lean/round15/claims.tsv": "R15LEAN-",
+    "experiments/round15_adv/claims.tsv": "R15ADV-",
+    "experiments/round15_spec_adv/claims.tsv": "R15SPECADV-",
 }
 
 LEDGERS = [
@@ -392,6 +405,19 @@ LEDGERS = [
     "proofs/lean/round14/claims.tsv",
     "experiments/round14_adv/claims.tsv",
     "experiments/round14_spec_adv/claims.tsv",
+    "experiments/round15_homeo_formalism/claims.tsv",
+    "experiments/round15_rule54_thermostat/claims.tsv",
+    "experiments/round15_panel_homeostasis/claims.tsv",
+    "experiments/round15_minimal_conditions/claims.tsv",
+    "experiments/round15_bench/claims.tsv",
+    "experiments/round15_competitive_thermostat/claims.tsv",
+    "experiments/round15_regulatory_mechanisms/claims.tsv",
+    "experiments/round15_sustained_homeostasis/claims.tsv",
+    "experiments/round15_cybernetic/claims.tsv",
+    "sources/round15_claims.tsv",
+    "proofs/lean/round15/claims.tsv",
+    "experiments/round15_adv/claims.tsv",
+    "experiments/round15_spec_adv/claims.tsv",
 ]
 
 

@@ -284,6 +284,25 @@ python3 -m experiments.round14_adv.run_all >/tmp/causal_fabric_round14_adv.log
 python3 -m experiments.round14_spec_adv.run_all >/tmp/causal_fabric_round14_spec_adv.log
 CMDS
 
+  # ---- Round 15: endogenous homeostatic regulation / first thermostat (staged waves)
+  run_batch <<'CMDS'
+python3 -m experiments.round15_homeo_formalism.run_all >/tmp/causal_fabric_round15_homeo_formalism.log
+python3 -m experiments.round15_rule54_thermostat.run_all >/tmp/causal_fabric_round15_rule54_thermostat.log
+python3 -m experiments.round15_panel_homeostasis.run_all >/tmp/causal_fabric_round15_panel_homeostasis.log
+python3 -m experiments.round15_minimal_conditions.run_all >/tmp/causal_fabric_round15_minimal_conditions.log
+python3 -m experiments.round15_bench.run_all >/tmp/causal_fabric_round15_bench.log
+python3 -m experiments.round15_competitive_thermostat.run_all >/tmp/causal_fabric_round15_competitive_thermostat.log
+CMDS
+  run_batch <<'CMDS'
+python3 -m experiments.round15_regulatory_mechanisms.run_all >/tmp/causal_fabric_round15_regulatory_mechanisms.log
+python3 -m experiments.round15_sustained_homeostasis.run_all >/tmp/causal_fabric_round15_sustained_homeostasis.log
+python3 -m experiments.round15_cybernetic.run_all >/tmp/causal_fabric_round15_cybernetic.log
+CMDS
+  run_batch <<'CMDS'
+python3 -m experiments.round15_adv.run_all >/tmp/causal_fabric_round15_adv.log
+python3 -m experiments.round15_spec_adv.run_all >/tmp/causal_fabric_round15_spec_adv.log
+CMDS
+
   python3 tools/verify_manifests.py
   python3 tools/build_claims.py
 }

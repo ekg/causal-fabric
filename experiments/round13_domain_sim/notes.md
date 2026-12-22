@@ -286,7 +286,7 @@ tail: every domain length oscillates forever with period 4.
 
 **Direct verification** (`T_verify = 2000`): 2001 rows compared, **0 mismatches**;
 predicted and direct row-series SHA-256 are equal
-(`b49344b26d933122e68ebaab09bddebddd7f5b1cbeb6b5b573682d0c7ae2eb6f`).
+(`74c022407a907dac2e208c58836620a1c9c8ae9265f35a197f4dc574d257a804`).
 
 **Recurrence certificate (exact, unbounded).**
 

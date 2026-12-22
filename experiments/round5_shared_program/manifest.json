@@ -1,0 +1,124 @@
+{
+  "command": "python3 -m experiments.round5_shared_program.run_benchmark",
+  "files": {
+    "results.json": {
+      "bytes": 2932574,
+      "sha256": "d47816533019d6d3d06bd3c33138e1ff40d269d5f24865e718e4805c2ffde5e8"
+    }
+  },
+  "lane_artifacts": {
+    "claims.tsv": "44cd0fe35de086625eb65ef6abebe7c3b506f5678bf39f7322bda7750bce7c25",
+    "notes.md": "67db8b258157c52e1f4a7bc0348e09e0fe48e13ed798972ce130da685f1000b7"
+  },
+  "parameters": {
+    "exhaustive_specs": [
+      {
+        "N": 4,
+        "envs": [
+          "fixed0",
+          "ring_ext0",
+          "ring",
+          "free"
+        ],
+        "final": true,
+        "h": 3,
+        "init": "zero",
+        "panel": "exhaustive",
+        "w": 2
+      }
+    ],
+    "held_out_rule_sample": [
+      20,
+      38,
+      57,
+      58,
+      75,
+      77,
+      78,
+      87,
+      92,
+      102,
+      118,
+      147,
+      178,
+      184,
+      187,
+      235
+    ],
+    "held_out_specs": [
+      {
+        "N": 4,
+        "envs": [
+          "fixed0",
+          "ring_ext0",
+          "ring",
+          "free"
+        ],
+        "final": true,
+        "h": 3,
+        "init": "zero",
+        "panel": "held_out",
+        "w": 2
+      },
+      {
+        "N": 5,
+        "envs": [
+          "fixed0",
+          "ring_ext0",
+          "ring",
+          "free"
+        ],
+        "final": true,
+        "h": 3,
+        "init": "zero",
+        "panel": "held_out",
+        "w": 3
+      },
+      {
+        "N": 6,
+        "envs": [
+          "fixed0",
+          "ring_ext0",
+          "ring",
+          "free"
+        ],
+        "final": true,
+        "h": 3,
+        "init": "zero",
+        "panel": "held_out",
+        "w": 4
+      },
+      {
+        "N": 6,
+        "envs": [
+          "fixed0",
+          "ring_ext0",
+          "free"
+        ],
+        "final": false,
+        "h": 4,
+        "init": "zero",
+        "panel": "held_out",
+        "w": 4
+      },
+      {
+        "N": 6,
+        "envs": [
+          "ring",
+          "free"
+        ],
+        "final": false,
+        "h": 2,
+        "init": "all",
+        "panel": "held_out",
+        "w": 4
+      }
+    ]
+  },
+  "python": "3.12.3",
+  "seed": 20250410,
+  "source_files": {
+    "core.py": "bc3d5046fb589e155f0234e0626ec70ed38c857c54ff204b4e4c6db5761a96cc",
+    "run_benchmark.py": "60ce328f1be86f8273547a57f00bc26d63bd2e299e7558465419c733ef60a5ea"
+  }
+}

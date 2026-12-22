@@ -1,17 +1,36 @@
 #!/usr/bin/env bash
+# Reproduce contract for causal-fabric.
+#
+#   --quick  seed fixture, parallel pytest suite, Lean build, manifest verify
+#   --full   quick checks + regenerate all lane outputs, then verify manifests
+#            and rebuild the integrated claim ledger
+#
+# Environment:
+#   REPRO_JOBS   concurrent jobs for the parallel test runner and --full waves
+#                (default: min(nproc, 16) for tests, min(nproc, 24) for waves)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 mode="${1:---quick}"
 
+# Read one shell command per line on stdin and run up to $JOBS concurrently.
+# Each command is expected to redirect its own output to a log file.
+run_batch() {
+  local jobs="${REPRO_JOBS:-$(nproc 2>/dev/null || echo 8)}"
+  if [ "$jobs" -gt 24 ] 2>/dev/null; then jobs=24; fi
+  xargs -P "$jobs" -d '\n' -I CMD bash -c 'CMD'
+}
+
 run_quick() {
   python3 seed.py
-  python3 -m pytest -q tests
+  python3 tools/run_tests_parallel.py
   (cd proofs/lean && lake build)
   python3 tools/verify_manifests.py
 }
 
 run_full() {
   run_quick
+
+  # ---- calibration prefix (sequential; shared fixtures consumed by many lanes)
   python3 -m experiments.reference.fixture
   python3 -m experiments.geometry.run_checks >/tmp/causal_fabric_geometry.json
   python3 -m experiments.geometry.run_round2_checks >/tmp/causal_fabric_geometry_r2.json
@@ -23,103 +42,149 @@ run_full() {
   python3 experiments/adversarial/run_adversarial.py >/tmp/causal_fabric_adversarial.log
   python3 experiments/adversarial/run_round2.py >/tmp/causal_fabric_adversarial_r2.log
   python3 experiments/frames/run_frames.py --full >/tmp/causal_fabric_frames.log
-  python3 -m experiments.contextual_theory.checker >/tmp/causal_fabric_contextual_theory.log
-  python3 -m experiments.contextual_ca.run_all >/tmp/causal_fabric_contextual_ca.log
-  python3 -m experiments.contextual_tensor.run_checks >/tmp/causal_fabric_contextual_tensor.log
-  python3 -m experiments.contextual_tensor.search --full-exact >/tmp/causal_fabric_contextual_tensor_search.log
-  python3 -m experiments.contextual_control.run_experiments --json experiments/contextual_control/results.json >/tmp/causal_fabric_contextual_control.log
-  python3 -m experiments.contextual_composition.run_all >/tmp/causal_fabric_contextual_composition.log
-  python3 -m experiments.contextual_adversarial.run_all >/tmp/causal_fabric_contextual_adversarial.log
-  python3 -m experiments.contextual_bridge.run_experiments >/tmp/causal_fabric_contextual_bridge.log
-  python3 -m experiments.contextual_use.run_benchmark >/tmp/causal_fabric_contextual_use.log
-  python3 -m experiments.context4_collapse.checker >/tmp/causal_fabric_context4_collapse.log
-  python3 -m experiments.context4_partial.run_all >/tmp/causal_fabric_context4_partial.log
-  python3 -m experiments.context4_ca_partial.run_all >/tmp/causal_fabric_context4_ca_partial.log
-  python3 -m experiments.context4_scan.run_checks >/tmp/causal_fabric_context4_scan.log
-  python3 -m experiments.context4_tensor.run_checks >/tmp/causal_fabric_context4_tensor.log
-  python3 -m experiments.context4_composition.run_all >/tmp/causal_fabric_context4_composition.log
-  python3 -m experiments.context4_adversarial.run_all >/tmp/causal_fabric_context4_adversarial.log
-  python3 -m experiments.context4_use.run_benchmark >/tmp/causal_fabric_context4_use.log
-  python3 -m experiments.round5_amortized_theory.run_all >/tmp/causal_fabric_round5_amortized.log
-  python3 -m experiments.round5_shared_program.run_benchmark >/tmp/causal_fabric_round5_shared.log
-  python3 -m experiments.round5_boundary_theory.checker >/tmp/causal_fabric_round5_boundary_theory.log
-  python3 -m experiments.round5_boundary_ca.run_all >/tmp/causal_fabric_round5_boundary_ca.log
-  python3 -m experiments.round5_hierarchy_theory.run_all >/tmp/causal_fabric_round5_hierarchy_theory.log
-  PYTHONPATH=. python3 -m experiments.round5_hierarchy_bench.run_benchmark >/tmp/causal_fabric_round5_hierarchy_bench.log
-  python3 -m experiments.round5_adversarial.run_all >/tmp/causal_fabric_round5_adversarial.log
-  python3 -m experiments.round5_use.run_benchmark >/tmp/causal_fabric_round5_use.log
-  python3 -m experiments.r5b_predictors.run_all >/tmp/causal_fabric_r5b_predictors.log
-  python3 -m experiments.r5b_partition.run_checks >/tmp/causal_fabric_r5b_partition.log
-  python3 -m experiments.r5b_approx.run_all >/tmp/causal_fabric_r5b_approx.log
-  python3 -m experiments.r5b_unknown_env.run_all >/tmp/causal_fabric_r5b_unknown.log
-  python3 -m experiments.r5b_lower_bounds.run_all >/tmp/causal_fabric_r5b_lower.log
-  python3 experiments/r5b_causal_stochastic/run_experiments.py --exhaustive-denominator 2 >/tmp/causal_fabric_r5b_causal.log
-  python3 -m experiments.r5b_library.run_benchmark >/tmp/causal_fabric_r5b_library.log
-  python3 -m experiments.r5b_grammar_infer.run_all >/tmp/causal_fabric_r5b_grammar.log
-  python3 -m experiments.r5b_incompressibility.run_scan --mode full --workers 32 >/tmp/causal_fabric_r5b_incompress.log
-  python3 -m experiments.round6_invariant.run_all >/tmp/causal_fabric_round6_invariant.log
-  python3 -m experiments.round6_feedback_bounds.run_all >/tmp/causal_fabric_round6_feedback.log
-  python3 -m experiments.round6_predictors.run_all >/tmp/causal_fabric_round6_predictors.log
-  python3 -m experiments.round6_partitions.run_checks >/tmp/causal_fabric_round6_partitions.log
-  python3 -m experiments.round6_linear_grammar.run_all >/tmp/causal_fabric_round6_linear_grammar.log
-  python3 -m experiments.round6_query_bounds.run_all >/tmp/causal_fabric_round6_query_bounds.log
-  python3 -m experiments.round6_library_hardness.run_benchmark >/tmp/causal_fabric_round6_library.log
-  python3 -m experiments.round6_approx_cascade.run_all >/tmp/causal_fabric_round6_approx.log
-  python3 experiments/round6_causal_generator/run_experiments.py >/tmp/causal_fabric_round6_causal.log
-  python3 -m experiments.round6_adversarial.run_all >/tmp/causal_fabric_round6_adversarial.log
-  python3 -m experiments.round7_clockfree_theory.run_all >/tmp/causal_fabric_round7_clockfree_theory.log
-  python3 -m experiments.round7_clockfree_models.run_all >/tmp/causal_fabric_round7_clockfree_models.log
-  python3 -m experiments.round7_compressed_theory.run_all >/tmp/causal_fabric_round7_compressed_theory.log
-  python3 -m experiments.round7_slp_algorithms.run_all >/tmp/causal_fabric_round7_slp_algorithms.log
-  python3 -m experiments.round7_nonlinear_screen.run_all >/tmp/causal_fabric_round7_nonlinear_screen.log
-  python3 -m experiments.round7_hardness.run_all >/tmp/causal_fabric_round7_hardness.log
-  python3 -m experiments.round7_adversarial.run_all >/tmp/causal_fabric_round7_adversarial.log
-  python3 -m experiments.round7_goal_bench.run_all >/tmp/causal_fabric_round7_goal_bench.log
-  python3 -m experiments.round7b_async.run_experiments >/tmp/causal_fabric_round7b_async.log
-  python3 -m experiments.round7b_observe.run_experiments >/tmp/causal_fabric_round7b_observe.log
-  python3 -m experiments.round7b_clock_cost.run_all >/tmp/causal_fabric_round7b_clock_cost.log
-  python3 -m experiments.round7b_nonlinear_algebra.run_all >/tmp/causal_fabric_round7b_nonlinear_algebra.log
-  python3 -m experiments.round7b_slp_bounds.run_all >/tmp/causal_fabric_round7b_slp_bounds.log
-  python3 -m experiments.round7b_nonlinear_families.run_all >/tmp/causal_fabric_round7b_nonlinear_families.log
-  python3 -m experiments.round7b_hardness.run_all >/tmp/causal_fabric_round7b_hardness.log
-  python3 -m experiments.round7b_bench.run_all >/tmp/causal_fabric_round7b_bench.log
-  python3 -m experiments.round7b_goals.run_all >/tmp/causal_fabric_round7b_goals.log
-  python3 -m experiments.round8_additive_theory.run_all >/tmp/causal_fabric_round8_additive_theory.log
-  python3 -m experiments.round8_additive_algos.run_all >/tmp/causal_fabric_round8_additive_algos.log
-  python3 -m experiments.round8_additive_bounds.run_all >/tmp/causal_fabric_round8_additive_bounds.log
-  python3 -m experiments.round8_additive_boundary.run_all >/tmp/causal_fabric_round8_additive_boundary.log
-  python3 -m experiments.round8_additive_adv.run_all >/tmp/causal_fabric_round8_additive_adv.log
-  python3 -m experiments.round8_rule110_h1.run_all >/tmp/causal_fabric_round8_rule110_h1.log
-  python3 -m experiments.round8_rule110_gadgets.run_all >/tmp/causal_fabric_round8_rule110_gadgets.log
-  python3 -m experiments.round8_nonlinear_hardness.run_all >/tmp/causal_fabric_round8_nonlinear_hardness.log
-  python3 -m experiments.round8_rule110_adv.run_all >/tmp/causal_fabric_round8_rule110_adv.log
-  python3 -m experiments.round8_partial_feedback.run_all >/tmp/causal_fabric_round8_partial_feedback.log
-  python3 -m experiments.round8_partial_models.run_all >/tmp/causal_fabric_round8_partial_models.log
-  python3 -m experiments.round8_partial_adv.run_all >/tmp/causal_fabric_round8_partial_adv.log
-  python3 -m experiments.round8_global_adv.run_all >/tmp/causal_fabric_round8_global_adv.log
-  python3 -m experiments.round8_bench.run_all >/tmp/causal_fabric_round8_bench.log
-  python3 -m experiments.round8_bridge.run_all >/tmp/causal_fabric_round8_bridge.log
-  python3 -m experiments.round8_certcheck.run_all >/tmp/causal_fabric_round8_certcheck.log
-  python3 -m experiments.round8_goal.run_all >/tmp/causal_fabric_round8_goal.log
+
+  # ---- Round 3 (contextual): producers wave, then audits/aggregators
+  run_batch <<'CMDS'
+python3 -m experiments.contextual_theory.checker >/tmp/causal_fabric_contextual_theory.log
+python3 -m experiments.contextual_ca.run_all >/tmp/causal_fabric_contextual_ca.log
+python3 -m experiments.contextual_tensor.run_checks >/tmp/causal_fabric_contextual_tensor.log && python3 -m experiments.contextual_tensor.search --full-exact >/tmp/causal_fabric_contextual_tensor_search.log
+python3 -m experiments.contextual_control.run_experiments --json experiments/contextual_control/results.json >/tmp/causal_fabric_contextual_control.log
+python3 -m experiments.contextual_composition.run_all >/tmp/causal_fabric_contextual_composition.log
+CMDS
+  run_batch <<'CMDS'
+python3 -m experiments.contextual_adversarial.run_all >/tmp/causal_fabric_contextual_adversarial.log
+python3 -m experiments.contextual_bridge.run_experiments >/tmp/causal_fabric_contextual_bridge.log
+python3 -m experiments.contextual_use.run_benchmark >/tmp/causal_fabric_contextual_use.log
+CMDS
+
+  # ---- Round 4 (context4): producers wave, then audits/use
+  run_batch <<'CMDS'
+python3 -m experiments.context4_collapse.checker >/tmp/causal_fabric_context4_collapse.log
+python3 -m experiments.context4_partial.run_all >/tmp/causal_fabric_context4_partial.log
+python3 -m experiments.context4_ca_partial.run_all >/tmp/causal_fabric_context4_ca_partial.log
+python3 -m experiments.context4_scan.run_checks >/tmp/causal_fabric_context4_scan.log
+python3 -m experiments.context4_tensor.run_checks >/tmp/causal_fabric_context4_tensor.log
+python3 -m experiments.context4_composition.run_all >/tmp/causal_fabric_context4_composition.log
+CMDS
+  run_batch <<'CMDS'
+python3 -m experiments.context4_adversarial.run_all >/tmp/causal_fabric_context4_adversarial.log
+python3 -m experiments.context4_use.run_benchmark >/tmp/causal_fabric_context4_use.log
+CMDS
+
+  # ---- Round 5 / 5B: lane producers + 5B lanes, then round5 adversarial audit
+  run_batch <<'CMDS'
+python3 -m experiments.round5_amortized_theory.run_all >/tmp/causal_fabric_round5_amortized.log
+python3 -m experiments.round5_shared_program.run_benchmark >/tmp/causal_fabric_round5_shared.log
+python3 -m experiments.round5_boundary_theory.checker >/tmp/causal_fabric_round5_boundary_theory.log
+python3 -m experiments.round5_boundary_ca.run_all >/tmp/causal_fabric_round5_boundary_ca.log
+python3 -m experiments.round5_hierarchy_theory.run_all >/tmp/causal_fabric_round5_hierarchy_theory.log
+PYTHONPATH=. python3 -m experiments.round5_hierarchy_bench.run_benchmark >/tmp/causal_fabric_round5_hierarchy_bench.log
+python3 -m experiments.round5_use.run_benchmark >/tmp/causal_fabric_round5_use.log
+python3 -m experiments.r5b_predictors.run_all >/tmp/causal_fabric_r5b_predictors.log
+python3 -m experiments.r5b_partition.run_checks >/tmp/causal_fabric_r5b_partition.log
+python3 -m experiments.r5b_approx.run_all >/tmp/causal_fabric_r5b_approx.log
+python3 -m experiments.r5b_unknown_env.run_all >/tmp/causal_fabric_r5b_unknown.log
+python3 -m experiments.r5b_lower_bounds.run_all >/tmp/causal_fabric_r5b_lower.log
+python3 experiments/r5b_causal_stochastic/run_experiments.py --exhaustive-denominator 2 >/tmp/causal_fabric_r5b_causal.log
+python3 -m experiments.r5b_library.run_benchmark >/tmp/causal_fabric_r5b_library.log
+python3 -m experiments.r5b_grammar_infer.run_all >/tmp/causal_fabric_r5b_grammar.log
+python3 -m experiments.r5b_incompressibility.run_scan --mode full --workers 32 >/tmp/causal_fabric_r5b_incompress.log
+CMDS
+  run_batch <<'CMDS'
+python3 -m experiments.round5_adversarial.run_all >/tmp/causal_fabric_round5_adversarial.log
+CMDS
+
+  # ---- Round 6: producers wave, then adversarial audit
+  run_batch <<'CMDS'
+python3 -m experiments.round6_invariant.run_all >/tmp/causal_fabric_round6_invariant.log
+python3 -m experiments.round6_feedback_bounds.run_all >/tmp/causal_fabric_round6_feedback.log
+python3 -m experiments.round6_predictors.run_all >/tmp/causal_fabric_round6_predictors.log
+python3 -m experiments.round6_partitions.run_checks >/tmp/causal_fabric_round6_partitions.log
+python3 -m experiments.round6_linear_grammar.run_all >/tmp/causal_fabric_round6_linear_grammar.log
+python3 -m experiments.round6_query_bounds.run_all >/tmp/causal_fabric_round6_query_bounds.log
+python3 -m experiments.round6_library_hardness.run_benchmark >/tmp/causal_fabric_round6_library.log
+python3 -m experiments.round6_approx_cascade.run_all >/tmp/causal_fabric_round6_approx.log
+python3 experiments/round6_causal_generator/run_experiments.py >/tmp/causal_fabric_round6_causal.log
+CMDS
+  run_batch <<'CMDS'
+python3 -m experiments.round6_adversarial.run_all >/tmp/causal_fabric_round6_adversarial.log
+CMDS
+
+  # ---- Round 7 / 7B: producers wave, then adversarial / bench / goal aggregation
+  run_batch <<'CMDS'
+python3 -m experiments.round7_clockfree_theory.run_all >/tmp/causal_fabric_round7_clockfree_theory.log
+python3 -m experiments.round7_clockfree_models.run_all >/tmp/causal_fabric_round7_clockfree_models.log
+python3 -m experiments.round7_compressed_theory.run_all >/tmp/causal_fabric_round7_compressed_theory.log
+python3 -m experiments.round7_slp_algorithms.run_all >/tmp/causal_fabric_round7_slp_algorithms.log
+python3 -m experiments.round7_nonlinear_screen.run_all >/tmp/causal_fabric_round7_nonlinear_screen.log
+python3 -m experiments.round7_hardness.run_all >/tmp/causal_fabric_round7_hardness.log
+python3 -m experiments.round7_goal_bench.run_all >/tmp/causal_fabric_round7_goal_bench.log
+python3 -m experiments.round7b_async.run_experiments >/tmp/causal_fabric_round7b_async.log
+python3 -m experiments.round7b_observe.run_experiments >/tmp/causal_fabric_round7b_observe.log
+python3 -m experiments.round7b_clock_cost.run_all >/tmp/causal_fabric_round7b_clock_cost.log
+python3 -m experiments.round7b_nonlinear_algebra.run_all >/tmp/causal_fabric_round7b_nonlinear_algebra.log
+python3 -m experiments.round7b_slp_bounds.run_all >/tmp/causal_fabric_round7b_slp_bounds.log
+python3 -m experiments.round7b_nonlinear_families.run_all >/tmp/causal_fabric_round7b_nonlinear_families.log
+python3 -m experiments.round7b_hardness.run_all >/tmp/causal_fabric_round7b_hardness.log
+CMDS
+  run_batch <<'CMDS'
+python3 -m experiments.round7_adversarial.run_all >/tmp/causal_fabric_round7_adversarial.log
+python3 -m experiments.round7b_bench.run_all >/tmp/causal_fabric_round7b_bench.log
+python3 -m experiments.round7b_goals.run_all >/tmp/causal_fabric_round7b_goals.log
+CMDS
+
+  # ---- Round 8: producers; adversarial target lanes; global audit; goal evaluator
+  run_batch <<'CMDS'
+python3 -m experiments.round8_additive_theory.run_all >/tmp/causal_fabric_round8_additive_theory.log
+python3 -m experiments.round8_additive_algos.run_all >/tmp/causal_fabric_round8_additive_algos.log
+python3 -m experiments.round8_additive_bounds.run_all >/tmp/causal_fabric_round8_additive_bounds.log
+python3 -m experiments.round8_additive_boundary.run_all >/tmp/causal_fabric_round8_additive_boundary.log
+python3 -m experiments.round8_rule110_h1.run_all >/tmp/causal_fabric_round8_rule110_h1.log
+python3 -m experiments.round8_rule110_gadgets.run_all >/tmp/causal_fabric_round8_rule110_gadgets.log
+python3 -m experiments.round8_nonlinear_hardness.run_all >/tmp/causal_fabric_round8_nonlinear_hardness.log
+python3 -m experiments.round8_partial_feedback.run_all >/tmp/causal_fabric_round8_partial_feedback.log
+python3 -m experiments.round8_partial_models.run_all >/tmp/causal_fabric_round8_partial_models.log
+python3 -m experiments.round8_bench.run_all >/tmp/causal_fabric_round8_bench.log
+python3 -m experiments.round8_bridge.run_all >/tmp/causal_fabric_round8_bridge.log
+python3 -m experiments.round8_certcheck.run_all >/tmp/causal_fabric_round8_certcheck.log
+CMDS
+  run_batch <<'CMDS'
+python3 -m experiments.round8_additive_adv.run_all >/tmp/causal_fabric_round8_additive_adv.log
+python3 -m experiments.round8_rule110_adv.run_all >/tmp/causal_fabric_round8_rule110_adv.log
+python3 -m experiments.round8_partial_adv.run_all >/tmp/causal_fabric_round8_partial_adv.log
+CMDS
+  run_batch <<'CMDS'
+python3 -m experiments.round8_global_adv.run_all >/tmp/causal_fabric_round8_global_adv.log
+CMDS
+  run_batch <<'CMDS'
+python3 -m experiments.round8_goal.run_all >/tmp/causal_fabric_round8_goal.log
+CMDS
+
+  # ---- Round 9: coordinator baseline, producer lanes, then adversarial/reader lanes
   python3 -m experiments.round9_coord_horizon.run_all >/tmp/causal_fabric_round9_coord_horizon.log
-  python3 -m experiments.round9_renorm_model.run_all >/tmp/causal_fabric_round9_renorm_model.log
-  python3 -m experiments.round9_renorm_compose.run_all >/tmp/causal_fabric_round9_renorm_compose.log
-  python3 -m experiments.round9_renorm_additive.run_all >/tmp/causal_fabric_round9_renorm_additive.log
-  python3 -m experiments.round9_renorm_nonlinear.run_all >/tmp/causal_fabric_round9_renorm_nonlinear.log
-  python3 -m experiments.round9_renorm_frame.run_all >/tmp/causal_fabric_round9_renorm_frame.log
-  python3 -m experiments.round9_object_theory.run_all >/tmp/causal_fabric_round9_object_theory.log
-  python3 -m experiments.round9_object_rule110.run_all >/tmp/causal_fabric_round9_object_rule110.log
-  python3 -m experiments.round9_object_rule184.run_all >/tmp/causal_fabric_round9_object_rule184.log
-  python3 -m experiments.round9_renorm_bench.run_all >/tmp/causal_fabric_round9_renorm_bench.log
-  python3 -m experiments.round9_renorm_horizon.run_all >/tmp/causal_fabric_round9_renorm_horizon.log
-  python3 -m experiments.round9_renorm_geometry.run_all >/tmp/causal_fabric_round9_renorm_geometry.log
-  python3 -m experiments.round9_renorm_natural_boundaries.run_all >/tmp/causal_fabric_round9_renorm_natural_boundaries.log
-  python3 -m experiments.round9_renorm_selfsimilar.run_all >/tmp/causal_fabric_round9_renorm_selfsimilar.log
-  python3 -m experiments.round9_object_rule54.run_all >/tmp/causal_fabric_round9_object_rule54.log
-  python3 -m experiments.round9_object_intervention.run_all >/tmp/causal_fabric_round9_object_intervention.log
-  python3 -m experiments.round9_renorm_spec_adv.run_all >/tmp/causal_fabric_round9_renorm_spec_adv.log
-  python3 -m experiments.round9_renorm_adv.run_all >/tmp/causal_fabric_round9_renorm_adv.log
-  python3 -m experiments.round9_object_adv.run_all >/tmp/causal_fabric_round9_object_adv.log
+  run_batch <<'CMDS'
+python3 -m experiments.round9_renorm_model.run_all >/tmp/causal_fabric_round9_renorm_model.log
+python3 -m experiments.round9_renorm_compose.run_all >/tmp/causal_fabric_round9_renorm_compose.log
+python3 -m experiments.round9_renorm_additive.run_all >/tmp/causal_fabric_round9_renorm_additive.log
+python3 -m experiments.round9_renorm_nonlinear.run_all >/tmp/causal_fabric_round9_renorm_nonlinear.log
+python3 -m experiments.round9_renorm_frame.run_all >/tmp/causal_fabric_round9_renorm_frame.log
+python3 -m experiments.round9_object_theory.run_all >/tmp/causal_fabric_round9_object_theory.log
+python3 -m experiments.round9_object_rule110.run_all >/tmp/causal_fabric_round9_object_rule110.log
+python3 -m experiments.round9_object_rule184.run_all >/tmp/causal_fabric_round9_object_rule184.log
+python3 -m experiments.round9_renorm_bench.run_all >/tmp/causal_fabric_round9_renorm_bench.log
+python3 -m experiments.round9_renorm_horizon.run_all >/tmp/causal_fabric_round9_renorm_horizon.log
+python3 -m experiments.round9_renorm_geometry.run_all >/tmp/causal_fabric_round9_renorm_geometry.log
+python3 -m experiments.round9_renorm_natural_boundaries.run_all >/tmp/causal_fabric_round9_renorm_natural_boundaries.log
+python3 -m experiments.round9_renorm_selfsimilar.run_all >/tmp/causal_fabric_round9_renorm_selfsimilar.log
+CMDS
+  run_batch <<'CMDS'
+python3 -m experiments.round9_object_rule54.run_all >/tmp/causal_fabric_round9_object_rule54.log
+python3 -m experiments.round9_object_intervention.run_all >/tmp/causal_fabric_round9_object_intervention.log
+python3 -m experiments.round9_renorm_spec_adv.run_all >/tmp/causal_fabric_round9_renorm_spec_adv.log
+python3 -m experiments.round9_renorm_adv.run_all >/tmp/causal_fabric_round9_renorm_adv.log
+python3 -m experiments.round9_object_adv.run_all >/tmp/causal_fabric_round9_object_adv.log
+CMDS
+
   python3 tools/verify_manifests.py
   python3 tools/build_claims.py
 }

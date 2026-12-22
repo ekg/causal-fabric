@@ -22,14 +22,14 @@ Autonomous mathematical and computational research on the structure, cost, and o
 
 ```bash
 bash tools/reproduce.sh --quick
-# equivalently:
+# equivalently (parallel test runner):
 python3 seed.py
-python3 -m pytest -q tests
+python3 tools/run_tests_parallel.py
 (cd proofs/lean && lake build)
 python3 tools/verify_manifests.py
 ```
 
-`--quick` runs the supplied calibration seed, the full integrated test suite (1410 tests at the Round-9 checkpoint), the Lean build including the `Round8` and `Round9` targets (33 jobs), and SHA-256 checks of committed data manifests (142 Round-9 hashes plus all prior manifests).
+`--quick` runs the supplied calibration seed, the full integrated test suite (1410 tests at the Round-9 checkpoint) with file-level parallelism (`tools/run_tests_parallel.py`; seven Lean checker files run sequentially in one group to avoid `lake` races; override concurrency with `REPRO_JOBS`), the Lean build including the `Round8` and `Round9` targets (33 jobs), and SHA-256 checks of committed data manifests (142 Round-9 hashes plus all prior manifests). On the Round-9 checkout the quick suite completes in about 31 s with `REPRO_JOBS=16` (previously ~335 s single-process).
 
 ## Full reproduction
 
@@ -37,7 +37,7 @@ python3 tools/verify_manifests.py
 bash tools/reproduce.sh --full
 ```
 
-This regenerates all experiment outputs/manifests, reruns the ring atlas, frame tables, causal benchmarks, source-linked claim merge, tests, Lean build, and manifest verification. See `experiments/*/notes.md` for lane-specific commands and evidence labels.
+This regenerates all experiment outputs/manifests, reruns the ring atlas, frame tables, causal benchmarks, source-linked claim merge, tests, Lean build, and manifest verification. Lane commands run in dependency-ordered parallel waves (round producers before their adversarial/aggregator lanes; calibration prefix stays sequential; `REPRO_JOBS` bounds concurrency). See `experiments/*/notes.md` for lane-specific commands and evidence labels.
 
 ## Layout
 
@@ -54,7 +54,7 @@ This regenerates all experiment outputs/manifests, reruns the ring atlas, frame 
 - `experiments/round9_*` — Round-9 boundary-transducer CRG lanes (`renorm_model`, `renorm_compose`, `renorm_additive`, `renorm_nonlinear`, `renorm_frame`, `renorm_horizon`, `renorm_bench`, `renorm_geometry`, `renorm_natural_boundaries`, `renorm_selfsimilar`, `renorm_spec_adv`, `renorm_adv`, `coord_horizon`), object-discovery lanes (`object_theory`, `object_rule110`, `object_rule184`, `object_rule54`, `object_intervention`, `object_adv`) with manifests and exact certificates.
 - `proofs/lean/` — Lean 4 algebraic certificates (no Mathlib), including `Round9.lean` (30 theorems: behavioral quotient/minimality, composition, time-shift/blocking, identifiability negative).
 - `tests/` — integrated exact/numerical tests and Round-2 cross-checks.
-- `tools/` — claim-ledger merger, manifest verifier, reproduction driver; Round-8 certificate: `experiments/round8_additive_bounds/proof_certificate.json`.
+- `tools/` — claim-ledger merger, manifest verifier, reproduction driver, parallel pytest runner (`run_tests_parallel.py`); Round-8 certificate: `experiments/round8_additive_bounds/proof_certificate.json`.
 - `sources/` — structured source audit files and lane-4 claim ledger.
 - `data/`, `reports/`, `notes/` — auxiliary data/working notes.
 

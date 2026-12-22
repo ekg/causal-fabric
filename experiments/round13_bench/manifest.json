@@ -1,0 +1,212 @@
+{
+  "checks_summary": {
+    "census_checks": 61166,
+    "census_failures": 0,
+    "closure_checks": 9833,
+    "closure_failures": 0,
+    "compression_checks": 104,
+    "compression_failures": 0,
+    "external_data_checks": 3,
+    "external_data_failures": 0,
+    "failure_case_checks": 137,
+    "failure_case_failures": 0,
+    "gauge_checks": 1284,
+    "gauge_failures": 0,
+    "heldout_segmentation_checks": 108,
+    "heldout_segmentation_failures": 0,
+    "invariant_failures_total": 0,
+    "long_witness_checks": 54,
+    "long_witness_failures": 0,
+    "nullspace_checks": 852,
+    "nullspace_failures": 0,
+    "ring_charge_checks": 343,
+    "ring_charge_failures": 0
+  },
+  "command": "python3 -m experiments.round13_bench.run_all",
+  "counts": {
+    "ambiguous_cells_total": 2664,
+    "background_families_total": 27,
+    "bias_witness_rows_total": 43,
+    "census_candidates_total": 397,
+    "census_checks_total": 61166,
+    "census_failures_total": 0,
+    "collisions_detected_total": 41,
+    "family_tracks_total": 108,
+    "interface_count_total": 935,
+    "invariant_failures_total": 0,
+    "long_witness_charges": [
+      6,
+      8
+    ],
+    "long_witness_diff_counts": [
+      11,
+      67,
+      123,
+      179,
+      235,
+      291
+    ],
+    "long_witness_interface_velocities": [
+      "-1/2",
+      "2/3"
+    ],
+    "resolved_cells_total": 30855,
+    "rules": 9,
+    "seed_rows_total": 593,
+    "seeds_tested_total": 142,
+    "segment_count_total": 2462,
+    "segmentation_samples_total": 593,
+    "unresolved_cells_total": 11729
+  },
+  "lane": "round13_bench",
+  "missing_source_files": [],
+  "owner": "round13-bench",
+  "parameters": {
+    "ambiguity": {
+      "Lmin_values": [
+        1,
+        2,
+        4,
+        7,
+        14,
+        28,
+        40,
+        56,
+        84,
+        112
+      ],
+      "inserted_phase_delta": 8,
+      "interval": [
+        28,
+        56
+      ],
+      "ring_width": 112,
+      "rule": 110
+    },
+    "block_shift": {
+      "ring_width": 32,
+      "rule": 54,
+      "word": "0001"
+    },
+    "census": {
+      "p_max": 14,
+      "panel": [
+        110,
+        54,
+        184,
+        30,
+        45,
+        22,
+        90,
+        0,
+        255
+      ]
+    },
+    "closure": {
+      "iteration_cap": 16,
+      "max_track_morphisms": 4096
+    },
+    "compression": {
+      "enumeration_cap": 4096,
+      "synthetic_A": 3,
+      "synthetic_Lmin": 2,
+      "synthetic_N": 6
+    },
+    "family": {
+      "p_family_max": 4
+    },
+    "gauge": {
+      "phase_word_rotations": [
+        1,
+        -2,
+        3
+      ],
+      "time_shifts": [
+        1,
+        2,
+        3
+      ],
+      "translations": [
+        1,
+        3,
+        7
+      ]
+    },
+    "no_background": {
+      "ring_width": 32,
+      "rules": [
+        0,
+        255
+      ]
+    },
+    "observation": {
+      "horizon": 80,
+      "lcg_seed": 20240917,
+      "ring_width": 56,
+      "trial_stride": 7919,
+      "trials": 4,
+      "weak_margin": "1/100",
+      "window": [
+        40,
+        80
+      ]
+    },
+    "ring": {
+      "min_ring_width": 32,
+      "ring_periods_multiplier": 4
+    },
+    "seeds": {
+      "lcg_horizon": 2,
+      "lcg_rows_per_rule": 2,
+      "lcg_seed": 20250313,
+      "lcg_trial_stride": 7919,
+      "short_block_horizon": 3,
+      "short_block_seed_len_max": 3,
+      "structured_delta_rule": "{1, p//2, p-1} filtered to 1..p-1",
+      "structured_horizon": 4,
+      "structured_interval_factor": 2
+    },
+    "witness": {
+      "background_word": "00010011011111",
+      "expected_diff_counts": [
+        11,
+        67,
+        123,
+        179,
+        235,
+        291
+      ],
+      "expected_velocities": [
+        "-1/2",
+        "2/3"
+      ],
+      "horizon": 420,
+      "inserted_phase_delta": 8,
+      "interval": [
+        281,
+        302
+      ],
+      "ring_width": 1120,
+      "rule": 110,
+      "sample_times": [
+        0,
+        84,
+        168,
+        252,
+        336,
+        420
+      ]
+    }
+  },
+  "results_file": "data/results.json",
+  "results_sha256": "6fadab34c1fe3b327e560a7a27856e1cf6f96605299ecbfa22827f6ce4c10f9b",
+  "source_sha256": {
+    "experiments/round13_bench/__init__.py": "eb6108e51028f97bcd9fe01f60b68dc87f2262220a82f581c35bf0f2a27bc0e0",
+    "experiments/round13_bench/claims.tsv": "f0d156353b3df319ab0f4767fe3df89372c08187ddad92acf1804b5a203f26e9",
+    "experiments/round13_bench/core.py": "8b078f3c16a4e2f34025c7adca46d78abc09c982a882a071f83720347746dba0",
+    "experiments/round13_bench/eca.py": "da980d1aea99d809fb9f77e560f7de0a70aeea452ca54a0165c1ce880982d326",
+    "experiments/round13_bench/notes.md": "a79e460436932e8863b1473c8ffe467e55653b6e2a9fd70619bfdc4a0548ee61",
+    "experiments/round13_bench/run_all.py": "1df9540a2269b5f587dcd45ef92ec383485b680d7b8c27445b7b76413944af95",
+    "tests/test_round13_bench.py": "0775a7c917f5364cb56931061be194c0a7556825d8db441cb4bc3c3d6bb0a5af"
+  }
+}

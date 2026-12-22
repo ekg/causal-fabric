@@ -1,0 +1,218 @@
+{
+  "command": "python3 -m experiments.round15_rule54_thermostat.run_all",
+  "lane": "round15_rule54_thermostat",
+  "owner": "round15-rule54-thermostat",
+  "parameters": {
+    "all_anchor_orders": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "all_anchor_phases": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "all_anchors_per_order": 20,
+    "background_spatial_period": 4,
+    "background_temporal_period": 4,
+    "background_words": [
+      "1000",
+      "1101",
+      "0010",
+      "0111"
+    ],
+    "catalog_order_max": 12,
+    "component_deletion_orders": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "component_deletion_phases": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "contiguous_token_lengths": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "control_ring_widths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "cycle_detection_cap": 6000,
+    "excess_all_anchor_orders": [
+      4,
+      6,
+      8,
+      30,
+      32,
+      33,
+      38
+    ],
+    "excess_classification_cap": 2000,
+    "extended_domain_order_max": 38,
+    "fluctuation_horizon": 600,
+    "local_token_lengths": [
+      1,
+      2,
+      3
+    ],
+    "local_token_orders": [
+      4,
+      6
+    ],
+    "local_token_phases": [
+      0,
+      2
+    ],
+    "localized_window": 6,
+    "localized_window_sizes": [
+      2,
+      3
+    ],
+    "multi_component_orders": [
+      4,
+      5,
+      6,
+      8
+    ],
+    "multi_component_phases": [
+      0,
+      2
+    ],
+    "primary_ring_n": 80,
+    "recovery_horizon": 300,
+    "region_lengths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "region_orders": [
+      4,
+      6
+    ],
+    "region_phases": [
+      0,
+      2
+    ],
+    "region_starts": "all 0..N-1",
+    "repeated_supply_max_rounds": 40,
+    "repeated_supply_sequences": [
+      [
+        "M"
+      ],
+      [
+        "P"
+      ],
+      [
+        "M",
+        "P"
+      ]
+    ],
+    "resource_species": [
+      "M",
+      "P"
+    ],
+    "rule": 54,
+    "rule30_horizon": 30,
+    "rule30_line_width": 160,
+    "rule30_seed_cell": 60,
+    "rule90_horizon": 32,
+    "rule90_line_width": 90,
+    "rule90_seed_cell": 45,
+    "safe_anchor_margin": 8,
+    "scaling_rings": [
+      120,
+      160,
+      320
+    ],
+    "setpoint_targets": [
+      4,
+      5,
+      6
+    ],
+    "simultaneous_prefix_order": 4,
+    "single_cell_orders": [
+      4,
+      6
+    ],
+    "single_cell_phases": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "sustained_horizon": 320,
+    "sustained_rounds": 4,
+    "token_gating_orders": [
+      5,
+      6
+    ],
+    "token_gating_pairs": "all C(N,2)=3160 pairs",
+    "token_gating_phases": [
+      0,
+      2
+    ],
+    "token_horizon": 120,
+    "uptake_orders": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "uptake_phases": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "wrap_domain_orders": [
+      39,
+      40
+    ]
+  },
+  "results_bytes": 341225,
+  "results_file": "data/results.json",
+  "results_sha256": "409d7b5ca3488bd3bc02e8b13d8c5ac26fd7a3fb3d7c987ba1b8200532d2845d",
+  "round": 15,
+  "source_sha256": {
+    "experiments/round15_rule54_thermostat/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/round15_rule54_thermostat/claims.tsv": "1924e1e647bbc155181a91081a083ac00b21a8540e95a9700ec78b6e429eca21",
+    "experiments/round15_rule54_thermostat/core.py": "6f67f1761a3e57ac0a3738860fd5e59578e6797296886c8f3202a992da86145d",
+    "experiments/round15_rule54_thermostat/notes.md": "2eb559f62b98f751c7df3439a57182baac0f45794af9f4890eefa6d50bd799e4",
+    "experiments/round15_rule54_thermostat/run_all.py": "7fa964543ec0b4d6e8c2d37b529bf1e2b3c1fa2c50f4bc70892e52be4662ac6e",
+    "tests/test_round15_rule54_thermostat.py": "01fed38e8a04c9a10569e8050062f0f71e824989d4583e16fe7b149b8fc70ba7"
+  },
+  "test_command": "python3 -m pytest -q tests/test_round15_rule54_thermostat.py"
+}

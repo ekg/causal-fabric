@@ -1,0 +1,134 @@
+{
+  "command": "python3 -m experiments.round8_additive_boundary.run_all",
+  "parameters": {
+    "additive_rules": 8,
+    "affine_rules": 16,
+    "boundary_models": [
+      "ring",
+      "infinite",
+      "open",
+      "padded_ring",
+      "padded_open"
+    ],
+    "cost_units": "exact integer/Boolean/GF(2) counts: SLP node visits, SLP queries, GF(2) matrix multiplications, row-XOR operations, cyclic polynomial multiplications, cyclic XOR operations, support sizes, rule evaluations, and declared bits; no floating point, no wall-clock timing, no asymptotic extrapolation",
+    "dyadic_small_H": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "dyadic_small_T": [
+      0,
+      1,
+      2,
+      3,
+      5,
+      6,
+      9,
+      17
+    ],
+    "grammar_builders": [
+      "slp_from_word",
+      "slp_left_fold",
+      "slp_padded_word",
+      "reflected_extension_slp",
+      "dyadic_delta"
+    ],
+    "huge_dyadic_cases": [
+      [
+        32,
+        60,
+        "2^31-1"
+      ],
+      [
+        32,
+        90,
+        "2^31-1"
+      ],
+      [
+        32,
+        150,
+        "2^31-1"
+      ],
+      [
+        32,
+        170,
+        "2^31-1"
+      ],
+      [
+        64,
+        90,
+        "2^60+12345"
+      ],
+      [
+        64,
+        150,
+        "2^60+12345"
+      ],
+      [
+        128,
+        90,
+        "2^120-2^60+1"
+      ],
+      [
+        128,
+        150,
+        "2^120-2^60+1"
+      ]
+    ],
+    "huge_times_ring_open": [
+      "2^20",
+      "2^20-1",
+      "2^20+1",
+      "2^64-1"
+    ],
+    "ring_nilpotence_N": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      16
+    ],
+    "ring_support_bruteforce_max_N": 8,
+    "ring_support_bruteforce_max_T": 8,
+    "ring_support_wide_N": [
+      9,
+      10,
+      11,
+      12
+    ],
+    "ring_support_wide_T": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      11,
+      15,
+      20
+    ],
+    "slp_enumeration_max_g": 6,
+    "small_exhaustive_max_N": 5,
+    "small_exhaustive_max_T": 5,
+    "support_scaling_L": "1..10"
+  },
+  "results_bytes": 46142,
+  "results_file": "results.json",
+  "results_sha256": "df9a99017a1c2fa307027397e31539bdf3ce398a5e2cfe3dcf884898c71fc75b",
+  "source_sha256": {
+    "audit.py": "a1cf4e91f2c6a1e71dd996519d91c04e53309736f61503a16d59a06200aa16f9",
+    "core.py": "c7d1d112fad380b47d78adb928242b0503185f62539d65f7507d7ff53afe07b1",
+    "run_all.py": "89556f8cdc14a41a63be95e0cb19e8bade3444247a8dcdd8d2522b4682740050"
+  }
+}

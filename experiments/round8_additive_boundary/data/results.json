@@ -1,0 +1,2422 @@
+{
+  "boundary_definitions": {
+    "infinite": "infinite line, initial word supported on [0,N), zero elsewhere; rule applied everywhere",
+    "open": "fixed-zero block [0,N); cells outside clamped to 0 at every time step",
+    "padded_open": "encoding: embed word in width M with initial zero padding and run open M",
+    "padded_ring": "encoding: embed word in width M with initial zero padding and run ring M",
+    "ring": "finite periodic ring of width N; indices mod N"
+  },
+  "checks": {
+    "boundary_separations": {
+      "checks": 209628,
+      "failure_examples": [],
+      "failures": 0,
+      "open_vs_infinite": {
+        "first_additive": {
+          "N": 2,
+          "T": 2,
+          "infinite": 0,
+          "mask": 1,
+          "open": 1,
+          "rule": 90,
+          "target": 0,
+          "word": [
+            1,
+            0
+          ]
+        },
+        "first_all": {
+          "N": 1,
+          "T": 2,
+          "infinite": 0,
+          "mask": 0,
+          "open": 1,
+          "rule": 15,
+          "target": 0,
+          "word": [
+            0
+          ]
+        },
+        "first_per_rule": {
+          "0": null,
+          "102": null,
+          "105": {
+            "N": 2,
+            "T": 2,
+            "infinite": 0,
+            "mask": 0,
+            "open": 1,
+            "rule": 105,
+            "target": 0,
+            "word": [
+              0,
+              0
+            ]
+          },
+          "15": {
+            "N": 1,
+            "T": 2,
+            "infinite": 0,
+            "mask": 0,
+            "open": 1,
+            "rule": 15,
+            "target": 0,
+            "word": [
+              0
+            ]
+          },
+          "150": {
+            "N": 2,
+            "T": 2,
+            "infinite": 1,
+            "mask": 1,
+            "open": 0,
+            "rule": 150,
+            "target": 0,
+            "word": [
+              1,
+              0
+            ]
+          },
+          "153": {
+            "N": 1,
+            "T": 2,
+            "infinite": 1,
+            "mask": 0,
+            "open": 0,
+            "rule": 153,
+            "target": 0,
+            "word": [
+              0
+            ]
+          },
+          "165": {
+            "N": 2,
+            "T": 2,
+            "infinite": 1,
+            "mask": 0,
+            "open": 0,
+            "rule": 165,
+            "target": 0,
+            "word": [
+              0,
+              0
+            ]
+          },
+          "170": null,
+          "195": {
+            "N": 1,
+            "T": 2,
+            "infinite": 1,
+            "mask": 0,
+            "open": 0,
+            "rule": 195,
+            "target": 0,
+            "word": [
+              0
+            ]
+          },
+          "204": null,
+          "240": null,
+          "255": null,
+          "51": null,
+          "60": null,
+          "85": {
+            "N": 1,
+            "T": 2,
+            "infinite": 0,
+            "mask": 0,
+            "open": 1,
+            "rule": 85,
+            "target": 0,
+            "word": [
+              0
+            ]
+          },
+          "90": {
+            "N": 2,
+            "T": 2,
+            "infinite": 0,
+            "mask": 1,
+            "open": 1,
+            "rule": 90,
+            "target": 0,
+            "word": [
+              1,
+              0
+            ]
+          }
+        },
+        "mismatches": 960,
+        "never_differ_in_box": [
+          0,
+          51,
+          60,
+          102,
+          170,
+          204,
+          240,
+          255
+        ]
+      },
+      "outside_block_T0": {
+        "checks": 28,
+        "first_witness": {
+          "N": 1,
+          "T": 0,
+          "infinite": 0,
+          "mask": 1,
+          "open": 0,
+          "ring": 1,
+          "rule": 90,
+          "target": -1,
+          "word": [
+            1
+          ]
+        }
+      },
+      "padded_next_power_of_two": {
+        "padded_open": {
+          "first_additive": {
+            "M": 4,
+            "N": 3,
+            "T": 2,
+            "mask": 4,
+            "open": 1,
+            "padded_open": 0,
+            "rule": 90,
+            "target": 2,
+            "word": [
+              0,
+              0,
+              1
+            ]
+          },
+          "first_all": {
+            "M": 4,
+            "N": 3,
+            "T": 2,
+            "mask": 0,
+            "open": 1,
+            "padded_open": 0,
+            "rule": 85,
+            "target": 2,
+            "word": [
+              0,
+              0,
+              0
+            ]
+          },
+          "mismatches": 1056
+        },
+        "vs_infinite": {
+          "first_additive": {
+            "M": 4,
+            "N": 3,
+            "T": 2,
+            "comparison": "vs_infinite",
+            "mask": 4,
+            "other": 0,
+            "padded": 1,
+            "rule": 60,
+            "target": 0,
+            "word": [
+              0,
+              0,
+              1
+            ]
+          },
+          "first_all": {
+            "M": 4,
+            "N": 3,
+            "T": 2,
+            "comparison": "vs_infinite",
+            "mask": 4,
+            "other": 0,
+            "padded": 1,
+            "rule": 15,
+            "target": 0,
+            "word": [
+              0,
+              0,
+              1
+            ]
+          },
+          "mismatches": 688
+        },
+        "vs_open": {
+          "first_additive": {
+            "M": 4,
+            "N": 3,
+            "T": 2,
+            "comparison": "vs_open",
+            "mask": 4,
+            "other": 0,
+            "padded": 1,
+            "rule": 60,
+            "target": 0,
+            "word": [
+              0,
+              0,
+              1
+            ]
+          },
+          "first_all": {
+            "M": 4,
+            "N": 3,
+            "T": 2,
+            "comparison": "vs_open",
+            "mask": 0,
+            "other": 1,
+            "padded": 0,
+            "rule": 15,
+            "target": 0,
+            "word": [
+              0,
+              0,
+              0
+            ]
+          },
+          "mismatches": 2336
+        },
+        "vs_ring_N": {
+          "first_additive": {
+            "M": 4,
+            "N": 3,
+            "T": 1,
+            "comparison": "vs_ring_N",
+            "mask": 4,
+            "other": 1,
+            "padded": 0,
+            "rule": 60,
+            "target": 0,
+            "word": [
+              0,
+              0,
+              1
+            ]
+          },
+          "first_all": {
+            "M": 4,
+            "N": 3,
+            "T": 1,
+            "comparison": "vs_ring_N",
+            "mask": 4,
+            "other": 0,
+            "padded": 1,
+            "rule": 15,
+            "target": 0,
+            "word": [
+              0,
+              0,
+              1
+            ]
+          },
+          "mismatches": 4856
+        }
+      },
+      "padded_open_violation_M_gt_N": {
+        "first_additive": {
+          "M": 3,
+          "N": 2,
+          "T": 2,
+          "mask": 2,
+          "open": 1,
+          "padded_open": 0,
+          "rule": 90,
+          "target": 1,
+          "word": [
+            0,
+            1
+          ]
+        },
+        "first_all": {
+          "M": 3,
+          "N": 2,
+          "T": 2,
+          "mask": 0,
+          "open": 1,
+          "padded_open": 0,
+          "rule": 85,
+          "target": 1,
+          "word": [
+            0,
+            0
+          ]
+        }
+      },
+      "padding_sufficiency_M_ge_N_plus_T": {
+        "checks": 15680,
+        "condition": "M >= N + T",
+        "failures": 0
+      },
+      "padding_violation_M_lt_N_plus_T": {
+        "first_additive": {
+          "M": 3,
+          "N": 2,
+          "T": 2,
+          "infinite": 0,
+          "mask": 2,
+          "padded": 1,
+          "rule": 60,
+          "target": 0,
+          "word": [
+            0,
+            1
+          ]
+        },
+        "first_all": {
+          "M": 3,
+          "N": 2,
+          "T": 2,
+          "infinite": 0,
+          "mask": 2,
+          "padded": 1,
+          "rule": 15,
+          "target": 0,
+          "word": [
+            0,
+            1
+          ]
+        }
+      },
+      "ring_vs_infinite": {
+        "first_additive": {
+          "N": 1,
+          "T": 1,
+          "infinite": 1,
+          "mask": 1,
+          "ring": 0,
+          "rule": 60,
+          "target": 0,
+          "word": [
+            1
+          ]
+        },
+        "first_all": {
+          "N": 1,
+          "T": 1,
+          "infinite": 1,
+          "mask": 1,
+          "ring": 0,
+          "rule": 15,
+          "target": 0,
+          "word": [
+            1
+          ]
+        },
+        "mismatches": 1584
+      },
+      "ring_vs_infinite_N_gt_2T": {
+        "first_additive": {
+          "N": 3,
+          "T": 1,
+          "infinite": 0,
+          "mask": 4,
+          "ring": 1,
+          "rule": 60,
+          "target": 0,
+          "word": [
+            0,
+            0,
+            1
+          ]
+        },
+        "first_all": {
+          "N": 3,
+          "T": 1,
+          "infinite": 1,
+          "mask": 4,
+          "ring": 0,
+          "rule": 15,
+          "target": 0,
+          "word": [
+            0,
+            0,
+            1
+          ]
+        },
+        "interior_mismatches": 0,
+        "mismatches": 960
+      }
+    },
+    "dyadic_scope_and_grammar_shapes": {
+      "checks": 45158,
+      "dyadic_small_checks": 38400,
+      "failure_examples": [],
+      "failures": 0,
+      "padded_dyadic_infinite_failures": 0,
+      "padded_dyadic_ring_first_witness": {
+        "M": 4,
+        "N": 3,
+        "T": 1,
+        "padded_ring": 1,
+        "ring_N": 0,
+        "rule": 15,
+        "target": 0,
+        "word": [
+          1,
+          0,
+          1
+        ]
+      },
+      "padded_dyadic_ring_mismatches": 612,
+      "rejection_checks": 8,
+      "rejection_failures": 0,
+      "shape_witnesses": {
+        "non_dyadic_N3": {
+          "balanced": {
+            "canonical_dyadic": false,
+            "depth": 3,
+            "nodes": 4
+          },
+          "padded_to_N4": {
+            "canonical_dyadic": true,
+            "depth": 3,
+            "nodes": 4
+          }
+        },
+        "same_g_same_N_same_word": {
+          "balanced": {
+            "canonical_dyadic": true,
+            "depth": 3,
+            "nodes": 5
+          },
+          "left_fold": {
+            "canonical_dyadic": false,
+            "depth": 4,
+            "nodes": 5
+          },
+          "word": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "small_gap_N8": {
+          "arbitrary_nodes": [
+            [
+              "bit",
+              0
+            ],
+            [
+              "bit",
+              1
+            ],
+            [
+              "cat",
+              0,
+              0
+            ],
+            [
+              "cat",
+              1,
+              2
+            ],
+            [
+              "cat",
+              3,
+              2
+            ],
+            [
+              "cat",
+              3,
+              4
+            ]
+          ],
+          "canonical_nodes": 8,
+          "canonical_nodes_count": 8,
+          "mask": 9,
+          "min_g": 6,
+          "word": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "slp_enumeration": {
+        "canonical_size_distribution_N8": {
+          "4": 2,
+          "5": 2,
+          "6": 12,
+          "7": 72,
+          "8": 144,
+          "9": 24
+        },
+        "counts_by_g": {
+          "1": 2,
+          "2": 2,
+          "3": 8,
+          "4": 44,
+          "5": 368,
+          "6": 4468
+        },
+        "max_g": 6,
+        "min_gap_witness": {
+          "arbitrary_nodes": [
+            [
+              "bit",
+              0
+            ],
+            [
+              "bit",
+              1
+            ],
+            [
+              "cat",
+              0,
+              0
+            ],
+            [
+              "cat",
+              1,
+              2
+            ],
+            [
+              "cat",
+              3,
+              2
+            ],
+            [
+              "cat",
+              3,
+              4
+            ]
+          ],
+          "canonical_nodes": 8,
+          "canonical_nodes_count": 8,
+          "mask": 9,
+          "min_g": 6,
+          "word": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "n4_gaps": [],
+        "n8_gaps_count": 26,
+        "total": 4892
+      }
+    },
+    "periodic_reduction": {
+      "checks": 4960,
+      "failure_examples": [],
+      "failures": 0,
+      "huge_checks": 3168
+    },
+    "reflection_and_open_algorithms": {
+      "checks": 47982,
+      "failure_examples": [],
+      "failures": 0,
+      "one_sided_open_equals_infinite_checks": 9288,
+      "open_matrix_brute_checks": 3360,
+      "open_matrix_hugeT_checks": 1920,
+      "open_matrix_slp_checks": 3840,
+      "reflected_slp_checks": 5222,
+      "reflected_slp_failures": 0,
+      "reflection_affine_injection_checks": 10320,
+      "reflection_fail_first_per_rule": {
+        "0": null,
+        "102": {
+          "N": 1,
+          "T": 2,
+          "mask": 1,
+          "open": 1,
+          "reflection_plain": 0,
+          "rule": 102,
+          "target": 0,
+          "word": [
+            1
+          ]
+        },
+        "105": null,
+        "15": {
+          "N": 1,
+          "T": 2,
+          "mask": 1,
+          "open": 1,
+          "reflection_plain": 0,
+          "rule": 15,
+          "target": 0,
+          "word": [
+            1
+          ]
+        },
+        "150": null,
+        "153": {
+          "N": 1,
+          "T": 2,
+          "mask": 1,
+          "open": 1,
+          "reflection_plain": 0,
+          "rule": 153,
+          "target": 0,
+          "word": [
+            1
+          ]
+        },
+        "165": null,
+        "170": {
+          "N": 1,
+          "T": 2,
+          "mask": 1,
+          "open": 0,
+          "reflection_plain": 1,
+          "rule": 170,
+          "target": 0,
+          "word": [
+            1
+          ]
+        },
+        "195": {
+          "N": 1,
+          "T": 2,
+          "mask": 1,
+          "open": 1,
+          "reflection_plain": 0,
+          "rule": 195,
+          "target": 0,
+          "word": [
+            1
+          ]
+        },
+        "204": null,
+        "240": {
+          "N": 1,
+          "T": 2,
+          "mask": 1,
+          "open": 0,
+          "reflection_plain": 1,
+          "rule": 240,
+          "target": 0,
+          "word": [
+            1
+          ]
+        },
+        "255": null,
+        "51": null,
+        "60": {
+          "N": 1,
+          "T": 2,
+          "mask": 1,
+          "open": 1,
+          "reflection_plain": 0,
+          "rule": 60,
+          "target": 0,
+          "word": [
+            1
+          ]
+        },
+        "85": {
+          "N": 1,
+          "T": 2,
+          "mask": 1,
+          "open": 1,
+          "reflection_plain": 0,
+          "rule": 85,
+          "target": 0,
+          "word": [
+            1
+          ]
+        },
+        "90": null
+      },
+      "reflection_failure_count": 1052,
+      "reflection_linear_checks": 6192
+    },
+    "ring_wrap_and_cancellation": {
+      "checks": 38800,
+      "dyadic_formula_checks": 74,
+      "dyadic_formula_failures": 0,
+      "dyadic_high_bit_checks": 120,
+      "failure_examples": [],
+      "failures": 0,
+      "first_cancellation_N1": {
+        "N": 1,
+        "T": 1,
+        "raw_unfolded_terms": 2,
+        "rule": 60,
+        "support": [],
+        "support_size": 0
+      },
+      "first_cancellation_N2": {
+        "N": 2,
+        "T": 1,
+        "raw_unfolded_terms": 2,
+        "rule": 90,
+        "support": [],
+        "support_size": 0
+      },
+      "first_cancellation_nondyadic": {
+        "N": 3,
+        "T": 3,
+        "raw_unfolded_terms": 4,
+        "rule": 60,
+        "support": [
+          1,
+          2
+        ],
+        "support_size": 2
+      },
+      "high_bit_shortcut_nondyadic_witness": {
+        "N": 3,
+        "T": 4,
+        "ceil_log2_N": 2,
+        "note": "dyadic shortcut would predict the zero map",
+        "rule": 60,
+        "support": [
+          0,
+          1
+        ]
+      },
+      "nilpotence_index": {
+        "0": {
+          "1": 1,
+          "10": 1,
+          "11": 1,
+          "12": 1,
+          "16": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1,
+          "6": 1,
+          "7": 1,
+          "8": 1,
+          "9": 1
+        },
+        "102": {
+          "1": 1,
+          "10": null,
+          "11": null,
+          "12": null,
+          "16": 16,
+          "2": 2,
+          "3": null,
+          "4": 4,
+          "5": null,
+          "6": null,
+          "7": null,
+          "8": 8,
+          "9": null
+        },
+        "150": {
+          "1": null,
+          "10": null,
+          "11": null,
+          "12": null,
+          "16": null,
+          "2": null,
+          "3": null,
+          "4": null,
+          "5": null,
+          "6": null,
+          "7": null,
+          "8": null,
+          "9": null
+        },
+        "170": {
+          "1": null,
+          "10": null,
+          "11": null,
+          "12": null,
+          "16": null,
+          "2": null,
+          "3": null,
+          "4": null,
+          "5": null,
+          "6": null,
+          "7": null,
+          "8": null,
+          "9": null
+        },
+        "204": {
+          "1": null,
+          "10": null,
+          "11": null,
+          "12": null,
+          "16": null,
+          "2": null,
+          "3": null,
+          "4": null,
+          "5": null,
+          "6": null,
+          "7": null,
+          "8": null,
+          "9": null
+        },
+        "240": {
+          "1": null,
+          "10": null,
+          "11": null,
+          "12": null,
+          "16": null,
+          "2": null,
+          "3": null,
+          "4": null,
+          "5": null,
+          "6": null,
+          "7": null,
+          "8": null,
+          "9": null
+        },
+        "60": {
+          "1": 1,
+          "10": null,
+          "11": null,
+          "12": null,
+          "16": 16,
+          "2": 2,
+          "3": null,
+          "4": 4,
+          "5": null,
+          "6": null,
+          "7": null,
+          "8": 8,
+          "9": null
+        },
+        "90": {
+          "1": 1,
+          "10": null,
+          "11": null,
+          "12": null,
+          "16": 8,
+          "2": 1,
+          "3": null,
+          "4": 2,
+          "5": null,
+          "6": null,
+          "7": null,
+          "8": 4,
+          "9": null
+        }
+      },
+      "nondyadic_concrete_witness": {
+        "N": 3,
+        "T": 2,
+        "infinite_bit": 0,
+        "padded_ring_N4_bit": 0,
+        "ring_bit": 1,
+        "rule": 90,
+        "target": 1,
+        "word": [
+          1,
+          0,
+          0
+        ]
+      },
+      "nondyadic_rule150_table": {
+        "N": 3,
+        "T1_support": [
+          0,
+          1,
+          2
+        ],
+        "T2_support": [
+          0,
+          1,
+          2
+        ],
+        "T3_support": [
+          0,
+          1,
+          2
+        ],
+        "note": "Rule 150 is idempotent on ring N=3 from T=1, not identity/period N/2"
+      },
+      "nondyadic_rule90_witness": {
+        "N": 3,
+        "T": 2,
+        "note": "Rule 90 is not the zero map at T>=N/2",
+        "support": [
+          1,
+          2
+        ]
+      },
+      "small_map_checks": 36720,
+      "support_tables": {
+        "0": {
+          "1": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "12": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "2": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "3": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "4": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "5": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "8": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "102": {
+          "1": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "12": [
+            1,
+            2,
+            2,
+            4,
+            2,
+            4,
+            4,
+            8,
+            2,
+            4,
+            4,
+            8,
+            2
+          ],
+          "2": [
+            1,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "3": [
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "4": [
+            1,
+            2,
+            2,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "5": [
+            1,
+            2,
+            2,
+            4,
+            2,
+            2,
+            4,
+            2,
+            2,
+            4,
+            2,
+            2,
+            4
+          ],
+          "8": [
+            1,
+            2,
+            2,
+            4,
+            2,
+            4,
+            4,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "150": {
+          "1": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "12": [
+            1,
+            3,
+            3,
+            5,
+            3,
+            9,
+            3,
+            9,
+            3,
+            9,
+            3,
+            9,
+            3
+          ],
+          "2": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "3": [
+            1,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "4": [
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1
+          ],
+          "5": [
+            1,
+            3,
+            3,
+            1,
+            3,
+            3,
+            1,
+            3,
+            3,
+            1,
+            3,
+            3,
+            1
+          ],
+          "8": [
+            1,
+            3,
+            3,
+            5,
+            1,
+            3,
+            3,
+            5,
+            1,
+            3,
+            3,
+            5,
+            1
+          ]
+        },
+        "170": {
+          "1": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "12": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "2": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "3": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "4": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "5": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "8": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "204": {
+          "1": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "12": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "2": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "3": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "4": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "5": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "8": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "240": {
+          "1": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "12": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "2": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "3": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "4": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "5": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "8": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "60": {
+          "1": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "12": [
+            1,
+            2,
+            2,
+            4,
+            2,
+            4,
+            4,
+            8,
+            2,
+            4,
+            4,
+            8,
+            2
+          ],
+          "2": [
+            1,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "3": [
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "4": [
+            1,
+            2,
+            2,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "5": [
+            1,
+            2,
+            2,
+            4,
+            2,
+            2,
+            4,
+            2,
+            2,
+            4,
+            2,
+            2,
+            4
+          ],
+          "8": [
+            1,
+            2,
+            2,
+            4,
+            2,
+            4,
+            4,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "90": {
+          "1": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "12": [
+            1,
+            2,
+            2,
+            4,
+            2,
+            4,
+            2,
+            4,
+            2,
+            4,
+            2,
+            4,
+            2
+          ],
+          "2": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "3": [
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "4": [
+            1,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "5": [
+            1,
+            2,
+            2,
+            4,
+            2,
+            2,
+            4,
+            2,
+            2,
+            4,
+            2,
+            2,
+            4
+          ],
+          "8": [
+            1,
+            2,
+            2,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "truncated_shift_noncommutation": {
+        "L2_plus_R2_rows": [
+          0,
+          0
+        ],
+        "LR_plus_RL_rows": [
+          1,
+          2
+        ],
+        "LR_rows": [
+          0,
+          2
+        ],
+        "L_plus_R_squared_rows": [
+          1,
+          2
+        ],
+        "L_rows": [
+          0,
+          1
+        ],
+        "N": 2,
+        "RL_rows": [
+          1,
+          0
+        ],
+        "R_rows": [
+          2,
+          0
+        ],
+        "commutes": false,
+        "naive_frobenius_square_rows": [
+          0,
+          0
+        ],
+        "open_rule90_T2_is_identity": true
+      },
+      "wide_map_checks": 1760
+    },
+    "rule_and_affine_accumulation": {
+      "additive_rules": [
+        0,
+        60,
+        90,
+        102,
+        150,
+        170,
+        204,
+        240
+      ],
+      "affine_rules": [
+        0,
+        15,
+        51,
+        60,
+        85,
+        90,
+        102,
+        105,
+        150,
+        153,
+        165,
+        170,
+        195,
+        204,
+        240,
+        255
+      ],
+      "checks": 25643,
+      "failure_examples": [],
+      "failures": 0,
+      "open_affine_constant_first_per_rule": {
+        "0": null,
+        "102": null,
+        "105": {
+          "N": 2,
+          "T": 2,
+          "got": 1,
+          "mask": 0,
+          "model": "open",
+          "rule": 105,
+          "s_T": 0,
+          "target": 0,
+          "want": 0,
+          "word": [
+            0,
+            0
+          ]
+        },
+        "15": {
+          "N": 1,
+          "T": 2,
+          "got": 1,
+          "mask": 0,
+          "model": "open",
+          "rule": 15,
+          "s_T": 0,
+          "target": 0,
+          "want": 0,
+          "word": [
+            0
+          ]
+        },
+        "150": null,
+        "153": {
+          "N": 1,
+          "T": 2,
+          "got": 0,
+          "mask": 0,
+          "model": "open",
+          "rule": 153,
+          "s_T": 1,
+          "target": 0,
+          "want": 1,
+          "word": [
+            0
+          ]
+        },
+        "165": {
+          "N": 2,
+          "T": 2,
+          "got": 0,
+          "mask": 0,
+          "model": "open",
+          "rule": 165,
+          "s_T": 1,
+          "target": 0,
+          "want": 1,
+          "word": [
+            0,
+            0
+          ]
+        },
+        "170": null,
+        "195": {
+          "N": 1,
+          "T": 2,
+          "got": 0,
+          "mask": 0,
+          "model": "open",
+          "rule": 195,
+          "s_T": 1,
+          "target": 0,
+          "want": 1,
+          "word": [
+            0
+          ]
+        },
+        "204": null,
+        "240": null,
+        "255": null,
+        "51": null,
+        "60": null,
+        "85": {
+          "N": 1,
+          "T": 2,
+          "got": 1,
+          "mask": 0,
+          "model": "open",
+          "rule": 85,
+          "s_T": 0,
+          "target": 0,
+          "want": 0,
+          "word": [
+            0
+          ]
+        },
+        "90": null
+      },
+      "open_affine_constant_first_witness": {
+        "N": 1,
+        "T": 2,
+        "got": 1,
+        "mask": 0,
+        "model": "open",
+        "rule": 15,
+        "s_T": 0,
+        "target": 0,
+        "want": 0,
+        "word": [
+          0
+        ]
+      },
+      "open_affine_constant_mismatches": 872,
+      "ring_infinite_affine_constant_checks": 20480,
+      "symmetric_linear_rules": [
+        0,
+        90,
+        150,
+        204
+      ]
+    },
+    "time_encoding": {
+      "checks": 2355,
+      "encoding_operation_rows": [
+        {
+          "N": 4,
+          "T": "1048576",
+          "T_binary_bits": 21,
+          "direct_T_step_rule_evaluations": 4194304,
+          "fast_cyclic_xor_operations": 3,
+          "fast_poly_multiplications": 21,
+          "rule": 90,
+          "support_size": 0
+        },
+        {
+          "N": 6,
+          "T": "1048575",
+          "T_binary_bits": 20,
+          "direct_T_step_rule_evaluations": 6291450,
+          "fast_cyclic_xor_operations": 115,
+          "fast_poly_multiplications": 39,
+          "rule": 150,
+          "support_size": 3
+        },
+        {
+          "N": 7,
+          "T": "18446744073709551616",
+          "T_binary_bits": 65,
+          "direct_T_step_rule_evaluations": 129127208515966861312,
+          "fast_cyclic_xor_operations": 129,
+          "fast_poly_multiplications": 65,
+          "rule": 60,
+          "support_size": 2
+        },
+        {
+          "N": 4,
+          "T": "1048576",
+          "T_binary_bits": 21,
+          "declared_matrix_bits": 25,
+          "direct_T_step_rule_evaluations": 4194304,
+          "matrix_multiplications": 21,
+          "model": "open",
+          "row_xor_operations": 145,
+          "rule": 90
+        },
+        {
+          "N": 4,
+          "T": "1048575",
+          "T_binary_bits": 20,
+          "declared_matrix_bits": 25,
+          "direct_T_step_rule_evaluations": 4194300,
+          "matrix_multiplications": 39,
+          "model": "open",
+          "row_xor_operations": 369,
+          "rule": 150
+        },
+        {
+          "N": 6,
+          "T": "18446744073709551616",
+          "T_binary_bits": 65,
+          "declared_matrix_bits": 49,
+          "direct_T_step_rule_evaluations": 110680464442257309696,
+          "matrix_multiplications": 65,
+          "model": "open",
+          "row_xor_operations": 466,
+          "rule": 60
+        }
+      ],
+      "failure_examples": [],
+      "failures": 0,
+      "huge_dyadic_checks": 80,
+      "huge_dyadic_rows": [
+        {
+          "H": 32,
+          "T": "2147483647",
+          "T_bits": 31,
+          "canonical": true,
+          "checks": 10,
+          "declared_memory_bits": 3136,
+          "failures": 0,
+          "matrix_multiplications": 126,
+          "node_evaluations": 65,
+          "nodes": 65,
+          "rule": 60
+        },
+        {
+          "H": 32,
+          "T": "2147483647",
+          "T_bits": 31,
+          "canonical": true,
+          "checks": 10,
+          "declared_memory_bits": 3136,
+          "failures": 0,
+          "matrix_multiplications": 126,
+          "node_evaluations": 65,
+          "nodes": 65,
+          "rule": 90
+        },
+        {
+          "H": 32,
+          "T": "2147483647",
+          "T_bits": 31,
+          "canonical": true,
+          "checks": 10,
+          "declared_memory_bits": 3136,
+          "failures": 0,
+          "matrix_multiplications": 126,
+          "node_evaluations": 65,
+          "nodes": 65,
+          "rule": 150
+        },
+        {
+          "H": 32,
+          "T": "2147483647",
+          "T_bits": 31,
+          "canonical": true,
+          "checks": 10,
+          "declared_memory_bits": 3136,
+          "failures": 0,
+          "matrix_multiplications": 126,
+          "node_evaluations": 65,
+          "nodes": 65,
+          "rule": 170
+        },
+        {
+          "H": 64,
+          "T": "1152921504606859321",
+          "T_bits": 61,
+          "canonical": true,
+          "checks": 10,
+          "declared_memory_bits": 6208,
+          "failures": 0,
+          "matrix_multiplications": 254,
+          "node_evaluations": 129,
+          "nodes": 129,
+          "rule": 90
+        },
+        {
+          "H": 64,
+          "T": "1152921504606859321",
+          "T_bits": 61,
+          "canonical": true,
+          "checks": 10,
+          "declared_memory_bits": 6208,
+          "failures": 0,
+          "matrix_multiplications": 254,
+          "node_evaluations": 129,
+          "nodes": 129,
+          "rule": 150
+        },
+        {
+          "H": 128,
+          "T": "1329227995784915871750885555673497601",
+          "T_bits": 120,
+          "canonical": true,
+          "checks": 10,
+          "declared_memory_bits": 12352,
+          "failures": 0,
+          "matrix_multiplications": 510,
+          "node_evaluations": 257,
+          "nodes": 257,
+          "rule": 90
+        },
+        {
+          "H": 128,
+          "T": "1329227995784915871750885555673497601",
+          "T_bits": 120,
+          "canonical": true,
+          "checks": 10,
+          "declared_memory_bits": 12352,
+          "failures": 0,
+          "matrix_multiplications": 510,
+          "node_evaluations": 257,
+          "nodes": 257,
+          "rule": 150
+        }
+      ],
+      "huge_infinite_closed_checks": 261,
+      "ring_hugeT_checks": 1984,
+      "support_scaling": [
+        {
+          "L": 1,
+          "N": 8,
+          "T": "1",
+          "T_bits": 1,
+          "cyclic_xor_operations": 1,
+          "cyclotomic_multiplications": 1,
+          "equals_T_plus_1": true,
+          "raw_unfolded_terms": 2,
+          "support_size": 2
+        },
+        {
+          "L": 2,
+          "N": 16,
+          "T": "3",
+          "T_bits": 2,
+          "cyclic_xor_operations": 5,
+          "cyclotomic_multiplications": 3,
+          "equals_T_plus_1": true,
+          "raw_unfolded_terms": 4,
+          "support_size": 4
+        },
+        {
+          "L": 3,
+          "N": 32,
+          "T": "7",
+          "T_bits": 3,
+          "cyclic_xor_operations": 11,
+          "cyclotomic_multiplications": 5,
+          "equals_T_plus_1": true,
+          "raw_unfolded_terms": 8,
+          "support_size": 8
+        },
+        {
+          "L": 4,
+          "N": 64,
+          "T": "15",
+          "T_bits": 4,
+          "cyclic_xor_operations": 21,
+          "cyclotomic_multiplications": 7,
+          "equals_T_plus_1": true,
+          "raw_unfolded_terms": 16,
+          "support_size": 16
+        },
+        {
+          "L": 5,
+          "N": 128,
+          "T": "31",
+          "T_bits": 5,
+          "cyclic_xor_operations": 39,
+          "cyclotomic_multiplications": 9,
+          "equals_T_plus_1": true,
+          "raw_unfolded_terms": 32,
+          "support_size": 32
+        },
+        {
+          "L": 6,
+          "N": 256,
+          "T": "63",
+          "T_bits": 6,
+          "cyclic_xor_operations": 73,
+          "cyclotomic_multiplications": 11,
+          "equals_T_plus_1": true,
+          "raw_unfolded_terms": 64,
+          "support_size": 64
+        },
+        {
+          "L": 7,
+          "N": 512,
+          "T": "127",
+          "T_bits": 7,
+          "cyclic_xor_operations": 139,
+          "cyclotomic_multiplications": 13,
+          "equals_T_plus_1": true,
+          "raw_unfolded_terms": 128,
+          "support_size": 128
+        },
+        {
+          "L": 8,
+          "N": 1024,
+          "T": "255",
+          "T_bits": 8,
+          "cyclic_xor_operations": 269,
+          "cyclotomic_multiplications": 15,
+          "equals_T_plus_1": true,
+          "raw_unfolded_terms": 256,
+          "support_size": 256
+        },
+        {
+          "L": 9,
+          "N": 2048,
+          "T": "511",
+          "T_bits": 9,
+          "cyclic_xor_operations": 527,
+          "cyclotomic_multiplications": 17,
+          "equals_T_plus_1": true,
+          "raw_unfolded_terms": 512,
+          "support_size": 512
+        },
+        {
+          "L": 10,
+          "N": 4096,
+          "T": "1023",
+          "T_bits": 10,
+          "cyclic_xor_operations": 1041,
+          "cyclotomic_multiplications": 19,
+          "equals_T_plus_1": true,
+          "raw_unfolded_terms": 1024,
+          "support_size": 1024
+        }
+      ],
+      "support_scaling_checks": 30
+    },
+    "total": {
+      "checks": 374526,
+      "failures": 0
+    }
+  },
+  "lane": "round8_additive_boundary",
+  "minimal_witness_order": "lexicographic by N, then T, then padding width M where applicable, then rule, then word bitmask, then target, over the declared bounded boxes; no unbounded search",
+  "parameters": {
+    "additive_rules": 8,
+    "affine_rules": 16,
+    "boundary_models": [
+      "ring",
+      "infinite",
+      "open",
+      "padded_ring",
+      "padded_open"
+    ],
+    "cost_units": "exact integer/Boolean/GF(2) counts: SLP node visits, SLP queries, GF(2) matrix multiplications, row-XOR operations, cyclic polynomial multiplications, cyclic XOR operations, support sizes, rule evaluations, and declared bits; no floating point, no wall-clock timing, no asymptotic extrapolation",
+    "dyadic_small_H": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "dyadic_small_T": [
+      0,
+      1,
+      2,
+      3,
+      5,
+      6,
+      9,
+      17
+    ],
+    "grammar_builders": [
+      "slp_from_word",
+      "slp_left_fold",
+      "slp_padded_word",
+      "reflected_extension_slp",
+      "dyadic_delta"
+    ],
+    "huge_dyadic_cases": [
+      [
+        32,
+        60,
+        "2^31-1"
+      ],
+      [
+        32,
+        90,
+        "2^31-1"
+      ],
+      [
+        32,
+        150,
+        "2^31-1"
+      ],
+      [
+        32,
+        170,
+        "2^31-1"
+      ],
+      [
+        64,
+        90,
+        "2^60+12345"
+      ],
+      [
+        64,
+        150,
+        "2^60+12345"
+      ],
+      [
+        128,
+        90,
+        "2^120-2^60+1"
+      ],
+      [
+        128,
+        150,
+        "2^120-2^60+1"
+      ]
+    ],
+    "huge_times_ring_open": [
+      "2^20",
+      "2^20-1",
+      "2^20+1",
+      "2^64-1"
+    ],
+    "ring_nilpotence_N": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      16
+    ],
+    "ring_support_bruteforce_max_N": 8,
+    "ring_support_bruteforce_max_T": 8,
+    "ring_support_wide_N": [
+      9,
+      10,
+      11,
+      12
+    ],
+    "ring_support_wide_T": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      11,
+      15,
+      20
+    ],
+    "slp_enumeration_max_g": 6,
+    "small_exhaustive_max_N": 5,
+    "small_exhaustive_max_T": 5,
+    "support_scaling_L": "1..10"
+  },
+  "status_labels": "proved, independently reproduced, numerically supported, conjectural, refuted"
+}

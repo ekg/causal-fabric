@@ -5,7 +5,8 @@ Autonomous mathematical and computational research on the structure, cost, and o
 ## Read first
 
 - **`GOAL_SPEC.md`**, **`ASSUMPTIONS.md`**, **`COUNTEREXAMPLES.md`** — Cadence-lean-style goal interrogation, assumption census, and counterexample ledgers (protocol adapted from `~/cadence-lean/spec-interrogation/TEMPLATE.md`).
-- **`report_round9.md`** — latest Round-9 synthesis: additive finite-horizon boundary-transducer renormalization-group rank/composition theorem, constructive object discovery (Rules 184, 54, 110), scale/frame/geometry/natural-boundary results, adversarial replication and source novelty audit.
+- **`report_round10.md`** — latest Round-10 synthesis: QCA/CA-spacetime bridge model, discrete causal order/no-signaling and rational-boost lattice obstruction, continuum Lorentz/Poincaré recovery with explicit remainder bounds and finite-range obstructions, Dirac/Weyl/3+1D Dirac QCA constructions, fermion doubling, finite Hilbert/Born semantics, GF(2)/stabilizer-Clifford bridge, area-law/operator-entanglement bounds, relativistic wavepacket obstructions, independent replication and source novelty audit.
+- **`report_round9.md`** — Round-9 synthesis: additive finite-horizon boundary-transducer renormalization-group rank/composition theorem, constructive object discovery (Rules 184, 54, 110), scale/frame/geometry/natural-boundary results, adversarial replication and source novelty audit.
 - **`report_round8.md`** — Round-8 selected frontier theorem: conditional parity-hardness/lower bound for arbitrary-SLP additive Rules 60/90/102, with independent adversarial and source-novelty audits and synthesis.
 - **`report_round7.md`** — Round-7/7B clock-free interface theory, compressed spacetime prediction, nonlinear structural classes, hardness boundaries, and synthesis.
 - **`report_round6.md`** — Round-6 frontier theorems and counterexamples.
@@ -15,7 +16,7 @@ Autonomous mathematical and computational research on the structure, cost, and o
 - **`report.md`** — Round 1–2 calibration, tensor geometry, frames, transducers, composition, and causal baselines.
 - **`ROUND3_BRIEF.md`** and **`LANE_BOARD_ROUND3.md`** — Round-3 program and lane ownership.
 - **`sources.md`** — source-audited theorem ledger and preprint/formalization caveats; full entries in `sources/`.
-- **`claims.tsv`** — integrated claim ledger (1750 rows; 288 from Round 9; labels: proved, independently reproduced, numerically supported, conjectural, refuted).
+- **`claims.tsv`** — integrated claim ledger (2016 rows; 266 from Round 10; labels: proved, independently reproduced, numerically supported, conjectural, refuted).
 - **`BRIEF.md`** and **`context.md`** — full research brief and canonical conventions.
 
 ## Quick reproduction
@@ -29,7 +30,7 @@ python3 tools/run_tests_parallel.py
 python3 tools/verify_manifests.py
 ```
 
-`--quick` runs the supplied calibration seed, the full integrated test suite (1410 tests at the Round-9 checkpoint) with file-level parallelism (`tools/run_tests_parallel.py`; seven Lean checker files run sequentially in one group to avoid `lake` races; override concurrency with `REPRO_JOBS`), the Lean build including the `Round8` and `Round9` targets (33 jobs), and SHA-256 checks of committed data manifests (142 Round-9 hashes plus all prior manifests). On the Round-9 checkout the quick suite completes in about 31 s with `REPRO_JOBS=16` (previously ~335 s single-process).
+`--quick` runs the supplied calibration seed, the full integrated test suite (1588 tests at the Round-10 checkpoint) with file-level parallelism (`tools/run_tests_parallel.py`; Lean checker files run sequentially in one group to avoid `lake` races; override concurrency with `REPRO_JOBS`), the Lean build including the `Round8`, `Round9` and `Round10` targets (37 jobs), and SHA-256 checks of committed data manifests (116 Round-10 hashes, 142 Round-9 hashes and all prior manifests). On the Round-10 checkout the quick suite completes in ~35-40 s with `REPRO_JOBS=16`.
 
 ## Full reproduction
 
@@ -52,7 +53,8 @@ This regenerates all experiment outputs/manifests, reruns the ring atlas, frame 
 - `experiments/adversarial/` — independent replication and Round-2 witness/port-bundling checks.
 - `experiments/frames/` — frame/wiring ablation and nonfactorized-gap search.
 - `experiments/round9_*` — Round-9 boundary-transducer CRG lanes (`renorm_model`, `renorm_compose`, `renorm_additive`, `renorm_nonlinear`, `renorm_frame`, `renorm_horizon`, `renorm_bench`, `renorm_geometry`, `renorm_natural_boundaries`, `renorm_selfsimilar`, `renorm_spec_adv`, `renorm_adv`, `coord_horizon`), object-discovery lanes (`object_theory`, `object_rule110`, `object_rule184`, `object_rule54`, `object_intervention`, `object_adv`) with manifests and exact certificates.
-- `proofs/lean/` — Lean 4 algebraic certificates (no Mathlib), including `Round9.lean` (30 theorems: behavioral quotient/minimality, composition, time-shift/blocking, identifiability negative).
+- `experiments/round10_*` — Round-10 QCA/quantum/relativity lanes (`qca_model`, `qca_nosignal`, `sr_discrete_boost`, `sr_continuum_limit`, `qca_dirac`, `qca_doubling`, `qm_hilbert_born`, `qm_stabilizer_clifford`, `qca_entanglement_geometry`, `relativistic_objects`, `qca_bench`, `sr_adv`, `qm_adv`, `spec_adv`) with manifests and exact certificates.
+- `proofs/lean/` — Lean 4 algebraic certificates (no Mathlib), including `Round9.lean` (30 theorems) and `Round10.lean` (35 theorems: light-cone support, causal preorder, rational boosts/lattice obstruction, GF(2)/symplectic, rational unitary inner product, diagonal POVM Born normalization, Gaussian phase unitarity, local-unitary marginal invariance).
 - `tests/` — integrated exact/numerical tests and Round-2 cross-checks.
 - `tools/` — claim-ledger merger, manifest verifier, reproduction driver, parallel pytest runner (`run_tests_parallel.py`); Round-8 certificate: `experiments/round8_additive_bounds/proof_certificate.json`.
 - `sources/` — structured source audit files and lane-4 claim ledger.
@@ -60,6 +62,7 @@ This regenerates all experiment outputs/manifests, reruns the ring atlas, frame 
 
 ## Central findings (short)
 
+- **Round 10 frontier (QCA / quantum / special relativity):** explicit finite-dimensional unitary QCA model + Round 1-9 bridge dictionary; proved finite light-cone/causal-order/no-signaling theorems and rational null-coordinate boost group law with integral lattice Lorentz obstruction; explicit-remainder scaling recovery `omega^2=c^2p^2+m^2c^4+O(a^4)` (`C6=761580037/8847360`), `|v_g|<=c`, leading Poincaré algebra, and exact finite-range obstructions to exact Lorentz invariance; explicit 1+1D Dirac, 2+1D Weyl and 3+1D Dirac QCA constructions (minimal 4D coin) with doubling analysis; exact finite Hilbert/Born semantics (axioms vs derived; dim-2 non-uniqueness), GF(2)/stabilizer-Clifford bridge, area-law/operator-entanglement bounds; independent replication `sr-adv`/`qm-adv`/`spec-adv`; source audit `partially_novel` at most. No completed theory of nature claimed.
 - **Round 9 frontier (additive boundary-transducer CRG):** proved all-scale rank theorem `r(w,T)=min(w,(a+c)T+2)` for all 16 affine GF(2) radius-one ECA block transducers (open port, current-edge output, all rows); `2^r` quotient classes; submultiplicativity and strict compose→minimize compression iff `beta=(a+c)T+2<w1+w2`; dyadic regime classification H1–H4 with cost units separated; Frobenius self-similarity H5 weak proved / strong partial/open. Independently replicated (`renorm-adv`, `renorm-spec-adv`); source audit `partially_novel` at most.
 - **Round 9 object discovery:** constructive bounded discovery of persistent moving objects with exact moving-region boundary-transducer certificates and sensors/actuators/memory/environment for Rule 184 (`10` particle, q=3), Rule 54 (ether glider, q=4), Rule 110 (ether p=14,s=10; glider velocity 2/3, minimal window 7, temporal period 3, displacement 2); adversarial alternative boundaries/speeds/frames and negative controls; independent replication `object-adv`/`object-intervention`.
 - **Round 8 selected frontier (target A):** fixed additive binary radius-one Rules 60/90/102 on arbitrary SLP-compressed rows with binary `T` are parity-P-hard under `P != parity-P` (certificate `R8-A-RULE60-90-102-OPHARD`); canonical-dyadic SLPs remain polynomial and Rule 150/105 remain open.

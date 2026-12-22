@@ -1,0 +1,6475 @@
+{
+  "background": {
+    "F_of_1000": "1101",
+    "background_checks": 4,
+    "background_failures": [],
+    "background_words": [
+      "1000",
+      "1101",
+      "0010",
+      "0111"
+    ],
+    "instances": [
+      [
+        0,
+        "1000100010001000"
+      ],
+      [
+        1,
+        "1101110111011101"
+      ],
+      [
+        2,
+        "0010001000100010"
+      ],
+      [
+        3,
+        "0111011101110111"
+      ]
+    ],
+    "minimal_spatial_period_4": true,
+    "note": "general temporal 4-cycle, not representable as F(w)=shift_s(w); raw s and signed representative are not applicable",
+    "period_checks": 4,
+    "pure_shift_applicable": false,
+    "pure_shift_s": null,
+    "signed_s": null,
+    "spatial_period_p": 4,
+    "temporal_period_L": 4
+  },
+  "caps": {
+    "background_spatial_period": 4,
+    "background_temporal_period": 4,
+    "background_words": [
+      "1000",
+      "1101",
+      "0010",
+      "0111"
+    ],
+    "catalog_order_max": 12,
+    "component_damage_A4_phases": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "component_damage_orders_phase0": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "control_ring_widths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "cycle_detection_cap": 6000,
+    "growth_orders": "2..11 -> A_{n+1}",
+    "panel": {
+      "background_cap_per_rule": 8,
+      "general_p4_cap_per_rule": 4,
+      "horizon_cap": 300,
+      "phase_cap_per_background": 8,
+      "ring_rule": "n = p * max(1, 40 // p)",
+      "rules": [
+        0,
+        22,
+        30,
+        45,
+        54,
+        90,
+        110,
+        184,
+        170,
+        204,
+        255
+      ],
+      "segment_lengths": [
+        4,
+        8
+      ],
+      "segment_starts": [
+        0
+      ]
+    },
+    "primary_ring_n": 80,
+    "region_lengths": [
+      2,
+      3,
+      4
+    ],
+    "region_starts": "all 0..N-1",
+    "reproduction_scan_horizon": 6000,
+    "resource_species": [
+      "M",
+      "P"
+    ],
+    "rule": 54,
+    "rule30_horizon": 30,
+    "rule30_line_width": 160,
+    "rule30_seed_cell": 60,
+    "rule90_horizon": 32,
+    "rule90_line_width": 90,
+    "rule90_seed_cell": 45,
+    "safe_anchor_margin": 8,
+    "scaling_rings": [
+      40,
+      80,
+      120
+    ],
+    "split_gap": 8,
+    "sustained_recovery_horizon": 320,
+    "sustained_rounds": 4
+  },
+  "checks": {
+    "failed": 0,
+    "items": [
+      {
+        "name": "background",
+        "passed": true
+      },
+      {
+        "name": "background_not_pure_shift",
+        "passed": true
+      },
+      {
+        "name": "stepper_verification",
+        "passed": true
+      },
+      {
+        "name": "catalog_orders_2_to_12",
+        "passed": true
+      },
+      {
+        "name": "catalog_named_classes_count",
+        "passed": true
+      },
+      {
+        "name": "resource_injection",
+        "passed": true
+      },
+      {
+        "name": "anchor_invariance",
+        "passed": true
+      },
+      {
+        "name": "A4_persistence",
+        "passed": true
+      },
+      {
+        "name": "A4_period4_components4",
+        "passed": true
+      },
+      {
+        "name": "growth_all_safe_success",
+        "passed": true
+      },
+      {
+        "name": "A4_phase0_all_components_repairable",
+        "passed": true
+      },
+      {
+        "name": "sustained_all_M_ok",
+        "passed": true
+      },
+      {
+        "name": "sustained_alternating_MP_ok",
+        "passed": true
+      },
+      {
+        "name": "reproduction_no_stationary_A_offspring",
+        "passed": true
+      },
+      {
+        "name": "rule0_collapse",
+        "passed": true
+      },
+      {
+        "name": "rule255_collapse",
+        "passed": true
+      },
+      {
+        "name": "rule204_identity",
+        "passed": true
+      },
+      {
+        "name": "rule184_conservation",
+        "passed": true
+      },
+      {
+        "name": "rule30_spread",
+        "passed": true
+      },
+      {
+        "name": "rule90_lucas",
+        "passed": true
+      },
+      {
+        "name": "panel_only_rule54_dynamic_candidates",
+        "passed": true
+      }
+    ],
+    "total": 21
+  },
+  "command": "python3 -m experiments.round14_competitive_hunt.run_all",
+  "competitive_panel_screen": {
+    "background_cap_per_rule": 8,
+    "general_p4_cap_per_rule": 4,
+    "horizon_cap": 300,
+    "panel_rules": [
+      0,
+      22,
+      30,
+      45,
+      54,
+      90,
+      110,
+      184,
+      170,
+      204,
+      255
+    ],
+    "per_rule": [
+      {
+        "background_kinds": [
+          "pure_shift"
+        ],
+        "backgrounds": 1,
+        "cap_no_cycle": 0,
+        "cycles": 0,
+        "dynamic_candidate_witnesses": [],
+        "dynamic_localized_candidates": 0,
+        "rule": 0,
+        "seeds": 0,
+        "static_identity_candidates": 0
+      },
+      {
+        "background_kinds": [
+          "pure_shift",
+          "pure_shift",
+          "pure_shift",
+          "pure_shift",
+          "pure_shift"
+        ],
+        "backgrounds": 5,
+        "cap_no_cycle": 10,
+        "cycles": 22,
+        "dynamic_candidate_witnesses": [],
+        "dynamic_localized_candidates": 0,
+        "rule": 22,
+        "seeds": 32,
+        "static_identity_candidates": 0
+      },
+      {
+        "background_kinds": [
+          "general",
+          "pure_shift",
+          "pure_shift",
+          "pure_shift"
+        ],
+        "backgrounds": 4,
+        "cap_no_cycle": 24,
+        "cycles": 0,
+        "dynamic_candidate_witnesses": [],
+        "dynamic_localized_candidates": 0,
+        "rule": 30,
+        "seeds": 24,
+        "static_identity_candidates": 0
+      },
+      {
+        "background_kinds": [
+          "general",
+          "pure_shift",
+          "pure_shift",
+          "pure_shift"
+        ],
+        "backgrounds": 4,
+        "cap_no_cycle": 24,
+        "cycles": 0,
+        "dynamic_candidate_witnesses": [],
+        "dynamic_localized_candidates": 0,
+        "rule": 45,
+        "seeds": 24,
+        "static_identity_candidates": 0
+      },
+      {
+        "background_kinds": [
+          "general",
+          "pure_shift",
+          "pure_shift",
+          "pure_shift",
+          "pure_shift"
+        ],
+        "backgrounds": 5,
+        "cap_no_cycle": 8,
+        "cycles": 40,
+        "dynamic_candidate_witnesses": [
+          {
+            "background_kind": "general",
+            "bg0": "1000",
+            "dynamic_candidate": true,
+            "kind": "cycle",
+            "max_components": 2,
+            "max_defects": 3,
+            "min_components": 2,
+            "min_defects": 2,
+            "min_max_gap": 36,
+            "n": 40,
+            "p": 4,
+            "period": 4,
+            "phase_word": "0010",
+            "rule": 54,
+            "segment_length": 4,
+            "start": 0,
+            "static_identity_candidate": false
+          },
+          {
+            "background_kind": "general",
+            "bg0": "1000",
+            "dynamic_candidate": true,
+            "kind": "cycle",
+            "max_components": 4,
+            "max_defects": 5,
+            "min_components": 4,
+            "min_defects": 4,
+            "min_max_gap": 32,
+            "n": 40,
+            "p": 4,
+            "period": 4,
+            "phase_word": "0010",
+            "rule": 54,
+            "segment_length": 8,
+            "start": 0,
+            "static_identity_candidate": false
+          }
+        ],
+        "dynamic_localized_candidates": 2,
+        "rule": 54,
+        "seeds": 48,
+        "static_identity_candidates": 0
+      },
+      {
+        "background_kinds": [
+          "pure_shift",
+          "pure_shift",
+          "pure_shift",
+          "pure_shift",
+          "pure_shift",
+          "pure_shift"
+        ],
+        "backgrounds": 6,
+        "cap_no_cycle": 28,
+        "cycles": 20,
+        "dynamic_candidate_witnesses": [],
+        "dynamic_localized_candidates": 0,
+        "rule": 90,
+        "seeds": 48,
+        "static_identity_candidates": 0
+      },
+      {
+        "background_kinds": [
+          "named_pure_shift",
+          "pure_shift",
+          "pure_shift",
+          "pure_shift"
+        ],
+        "backgrounds": 4,
+        "cap_no_cycle": 7,
+        "cycles": 27,
+        "dynamic_candidate_witnesses": [],
+        "dynamic_localized_candidates": 0,
+        "rule": 110,
+        "seeds": 34,
+        "static_identity_candidates": 0
+      },
+      {
+        "background_kinds": [
+          "named_pure_shift",
+          "pure_shift",
+          "pure_shift",
+          "pure_shift",
+          "pure_shift",
+          "pure_shift",
+          "pure_shift",
+          "pure_shift",
+          "pure_shift"
+        ],
+        "backgrounds": 9,
+        "cap_no_cycle": 0,
+        "cycles": 32,
+        "dynamic_candidate_witnesses": [],
+        "dynamic_localized_candidates": 0,
+        "rule": 184,
+        "seeds": 32,
+        "static_identity_candidates": 0
+      },
+      {
+        "background_kinds": [
+          "pure_shift",
+          "pure_shift",
+          "pure_shift",
+          "pure_shift",
+          "pure_shift",
+          "pure_shift",
+          "pure_shift",
+          "pure_shift"
+        ],
+        "backgrounds": 8,
+        "cap_no_cycle": 0,
+        "cycles": 28,
+        "dynamic_candidate_witnesses": [],
+        "dynamic_localized_candidates": 0,
+        "rule": 170,
+        "seeds": 28,
+        "static_identity_candidates": 0
+      },
+      {
+        "background_kinds": [
+          "pure_shift",
+          "pure_shift",
+          "pure_shift",
+          "pure_shift",
+          "pure_shift",
+          "pure_shift",
+          "pure_shift",
+          "pure_shift"
+        ],
+        "backgrounds": 8,
+        "cap_no_cycle": 0,
+        "cycles": 28,
+        "dynamic_candidate_witnesses": [],
+        "dynamic_localized_candidates": 0,
+        "rule": 204,
+        "seeds": 28,
+        "static_identity_candidates": 21
+      },
+      {
+        "background_kinds": [
+          "pure_shift"
+        ],
+        "backgrounds": 1,
+        "cap_no_cycle": 0,
+        "cycles": 0,
+        "dynamic_candidate_witnesses": [],
+        "dynamic_localized_candidates": 0,
+        "rule": 255,
+        "seeds": 0,
+        "static_identity_candidates": 0
+      }
+    ],
+    "phase_cap_per_background": 8,
+    "ring_rule": "n = p * max(1, 40 // p)",
+    "segment_lengths": [
+      4,
+      8
+    ],
+    "segment_starts": [
+      0
+    ],
+    "total_dynamic_localized_candidates": 2,
+    "total_static_identity_candidates": 21
+  },
+  "component_damage_tables": {
+    "A4_all_phases": [
+      {
+        "alone_outcome": "A3",
+        "alone_signature": "A3",
+        "component_cells": [
+          0
+        ],
+        "component_index": 0,
+        "order": 4,
+        "phase": 0,
+        "resources": {
+          "M": {
+            "all_safe_succeed": true,
+            "n_safe_anchors": 15,
+            "outcomes": {
+              "A4": 15
+            },
+            "safe_anchors": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18
+            ],
+            "success_to_target": 15
+          },
+          "P": {
+            "all_safe_succeed": true,
+            "n_safe_anchors": 15,
+            "outcomes": {
+              "A4": 15
+            },
+            "safe_anchors": [
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
+            ],
+            "success_to_target": 15
+          }
+        },
+        "t": 0
+      },
+      {
+        "alone_outcome": "A3",
+        "alone_signature": "A3",
+        "component_cells": [
+          2
+        ],
+        "component_index": 1,
+        "order": 4,
+        "phase": 0,
+        "resources": {
+          "M": {
+            "all_safe_succeed": true,
+            "n_safe_anchors": 14,
+            "outcomes": {
+              "A4": 14
+            },
+            "safe_anchors": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
+            ],
+            "success_to_target": 14
+          },
+          "P": {
+            "all_safe_succeed": true,
+            "n_safe_anchors": 15,
+            "outcomes": {
+              "A4": 15
+            },
+            "safe_anchors": [
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
+            ],
+            "success_to_target": 15
+          }
+        },
+        "t": 0
+      },
+      {
+        "alone_outcome": "A3",
+        "alone_signature": "A3",
+        "component_cells": [
+          4
+        ],
+        "component_index": 2,
+        "order": 4,
+        "phase": 0,
+        "resources": {
+          "M": {
+            "all_safe_succeed": true,
+            "n_safe_anchors": 14,
+            "outcomes": {
+              "A4": 14
+            },
+            "safe_anchors": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
+            ],
+            "success_to_target": 14
+          },
+          "P": {
+            "all_safe_succeed": true,
+            "n_safe_anchors": 15,
+            "outcomes": {
+              "A4": 15
+            },
+            "safe_anchors": [
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
+            ],
+            "success_to_target": 15
+          }
+        },
+        "t": 0
+      },
+      {
+        "alone_outcome": "A3",
+        "alone_signature": "A3",
+        "component_cells": [
+          6
+        ],
+        "component_index": 3,
+        "order": 4,
+        "phase": 0,
+        "resources": {
+          "M": {
+            "all_safe_succeed": true,
+            "n_safe_anchors": 15,
+            "outcomes": {
+              "A4": 15
+            },
+            "safe_anchors": [
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
+            ],
+            "success_to_target": 15
+          },
+          "P": {
+            "all_safe_succeed": true,
+            "n_safe_anchors": 15,
+            "outcomes": {
+              "A4": 15
+            },
+            "safe_anchors": [
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
+            ],
+            "success_to_target": 15
+          }
+        },
+        "t": 0
+      },
+      {
+        "alone_outcome": "A3",
+        "alone_signature": "A3",
+        "component_cells": [
+          79,
+          0
+        ],
+        "component_index": 0,
+        "order": 4,
+        "phase": 1,
+        "resources": {
+          "M": {
+            "all_safe_succeed": true,
+            "n_safe_anchors": 15,
+            "outcomes": {
+              "A4": 15
+            },
+            "safe_anchors": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18
+            ],
+            "success_to_target": 15
+          },
+          "P": {
+            "all_safe_succeed": true,
+            "n_safe_anchors": 15,
+            "outcomes": {
+              "A4": 15
+            },
+            "safe_anchors": [
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
+            ],
+            "success_to_target": 15
+          }
+        },
+        "t": 1
+      },
+      {
+        "alone_outcome": "M",
+        "alone_signature": "M",
+        "component_cells": [
+          2
+        ],
+        "component_index": 1,
+        "order": 4,
+        "phase": 1,
+        "resources": {
+          "M": {
+            "all_safe_succeed": false,
+            "n_safe_anchors": 14,
+            "outcomes": {
+              "OTHER": 14
+            },
+            "safe_anchors": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
+            ],
+            "success_to_target": 0
+          },
+          "P": {
+            "all_safe_succeed": false,
+            "n_safe_anchors": 14,
+            "outcomes": {
+              "BG": 14
+            },
+            "safe_anchors": [
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16
+            ],
+            "success_to_target": 0
+          }
+        },
+        "t": 1
+      },
+      {
+        "alone_outcome": "A3",
+        "alone_signature": "A3",
+        "component_cells": [
+          4
+        ],
+        "component_index": 2,
+        "order": 4,
+        "phase": 1,
+        "resources": {
+          "M": {
+            "all_safe_succeed": true,
+            "n_safe_anchors": 14,
+            "outcomes": {
+              "A4": 14
+            },
+            "safe_anchors": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
+            ],
+            "success_to_target": 14
+          },
+          "P": {
+            "all_safe_succeed": true,
+            "n_safe_anchors": 14,
+            "outcomes": {
+              "A4": 14
+            },
+            "safe_anchors": [
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16
+            ],
+            "success_to_target": 14
+          }
+        },
+        "t": 1
+      },
+      {
+        "alone_outcome": "OTHER",
+        "alone_signature": "OTHER(p=80,k=2,dc=40-74,cc=3-37)",
+        "component_cells": [
+          6
+        ],
+        "component_index": 3,
+        "order": 4,
+        "phase": 1,
+        "resources": {
+          "M": {
+            "all_safe_succeed": false,
+            "n_safe_anchors": 15,
+            "outcomes": {
+              "OTHER": 15
+            },
+            "safe_anchors": [
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
+            ],
+            "success_to_target": 0
+          },
+          "P": {
+            "all_safe_succeed": false,
+            "n_safe_anchors": 14,
+            "outcomes": {
+              "OTHER": 14
+            },
+            "safe_anchors": [
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16
+            ],
+            "success_to_target": 0
+          }
+        },
+        "t": 1
+      },
+      {
+        "alone_outcome": "A3",
+        "alone_signature": "A3",
+        "component_cells": [
+          0
+        ],
+        "component_index": 0,
+        "order": 4,
+        "phase": 2,
+        "resources": {
+          "M": {
+            "all_safe_succeed": true,
+            "n_safe_anchors": 15,
+            "outcomes": {
+              "A4": 15
+            },
+            "safe_anchors": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18
+            ],
+            "success_to_target": 15
+          },
+          "P": {
+            "all_safe_succeed": true,
+            "n_safe_anchors": 15,
+            "outcomes": {
+              "A4": 15
+            },
+            "safe_anchors": [
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
+            ],
+            "success_to_target": 15
+          }
+        },
+        "t": 2
+      },
+      {
+        "alone_outcome": "A3",
+        "alone_signature": "A3",
+        "component_cells": [
+          2
+        ],
+        "component_index": 1,
+        "order": 4,
+        "phase": 2,
+        "resources": {
+          "M": {
+            "all_safe_succeed": true,
+            "n_safe_anchors": 15,
+            "outcomes": {
+              "A4": 15
+            },
+            "safe_anchors": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18
+            ],
+            "success_to_target": 15
+          },
+          "P": {
+            "all_safe_succeed": true,
+            "n_safe_anchors": 14,
+            "outcomes": {
+              "A4": 14
+            },
+            "safe_anchors": [
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16
+            ],
+            "success_to_target": 14
+          }
+        },
+        "t": 2
+      },
+      {
+        "alone_outcome": "A3",
+        "alone_signature": "A3",
+        "component_cells": [
+          4
+        ],
+        "component_index": 2,
+        "order": 4,
+        "phase": 2,
+        "resources": {
+          "M": {
+            "all_safe_succeed": true,
+            "n_safe_anchors": 15,
+            "outcomes": {
+              "A4": 15
+            },
+            "safe_anchors": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18
+            ],
+            "success_to_target": 15
+          },
+          "P": {
+            "all_safe_succeed": true,
+            "n_safe_anchors": 14,
+            "outcomes": {
+              "A4": 14
+            },
+            "safe_anchors": [
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16
+            ],
+            "success_to_target": 14
+          }
+        },
+        "t": 2
+      },
+      {
+        "alone_outcome": "A3",
+        "alone_signature": "A3",
+        "component_cells": [
+          6
+        ],
+        "component_index": 3,
+        "order": 4,
+        "phase": 2,
+        "resources": {
+          "M": {
+            "all_safe_succeed": true,
+            "n_safe_anchors": 15,
+            "outcomes": {
+              "A4": 15
+            },
+            "safe_anchors": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18
+            ],
+            "success_to_target": 15
+          },
+          "P": {
+            "all_safe_succeed": true,
+            "n_safe_anchors": 15,
+            "outcomes": {
+              "A4": 15
+            },
+            "safe_anchors": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16
+            ],
+            "success_to_target": 15
+          }
+        },
+        "t": 2
+      },
+      {
+        "alone_outcome": "OTHER",
+        "alone_signature": "OTHER(p=80,k=2,dc=40-74,cc=3-37)",
+        "component_cells": [
+          0
+        ],
+        "component_index": 0,
+        "order": 4,
+        "phase": 3,
+        "resources": {
+          "M": {
+            "all_safe_succeed": false,
+            "n_safe_anchors": 14,
+            "outcomes": {
+              "OTHER": 14
+            },
+            "safe_anchors": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18
+            ],
+            "success_to_target": 0
+          },
+          "P": {
+            "all_safe_succeed": false,
+            "n_safe_anchors": 15,
+            "outcomes": {
+              "OTHER": 15
+            },
+            "safe_anchors": [
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
+            ],
+            "success_to_target": 0
+          }
+        },
+        "t": 3
+      },
+      {
+        "alone_outcome": "A3",
+        "alone_signature": "A3",
+        "component_cells": [
+          2
+        ],
+        "component_index": 1,
+        "order": 4,
+        "phase": 3,
+        "resources": {
+          "M": {
+            "all_safe_succeed": true,
+            "n_safe_anchors": 14,
+            "outcomes": {
+              "A4": 14
+            },
+            "safe_anchors": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18
+            ],
+            "success_to_target": 14
+          },
+          "P": {
+            "all_safe_succeed": true,
+            "n_safe_anchors": 14,
+            "outcomes": {
+              "A4": 14
+            },
+            "safe_anchors": [
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16
+            ],
+            "success_to_target": 14
+          }
+        },
+        "t": 3
+      },
+      {
+        "alone_outcome": "P",
+        "alone_signature": "P",
+        "component_cells": [
+          4
+        ],
+        "component_index": 2,
+        "order": 4,
+        "phase": 3,
+        "resources": {
+          "M": {
+            "all_safe_succeed": false,
+            "n_safe_anchors": 14,
+            "outcomes": {
+              "BG": 14
+            },
+            "safe_anchors": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18
+            ],
+            "success_to_target": 0
+          },
+          "P": {
+            "all_safe_succeed": false,
+            "n_safe_anchors": 14,
+            "outcomes": {
+              "OTHER": 14
+            },
+            "safe_anchors": [
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16
+            ],
+            "success_to_target": 0
+          }
+        },
+        "t": 3
+      },
+      {
+        "alone_outcome": "A3",
+        "alone_signature": "A3",
+        "component_cells": [
+          6,
+          7
+        ],
+        "component_index": 3,
+        "order": 4,
+        "phase": 3,
+        "resources": {
+          "M": {
+            "all_safe_succeed": true,
+            "n_safe_anchors": 15,
+            "outcomes": {
+              "A4": 15
+            },
+            "safe_anchors": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18
+            ],
+            "success_to_target": 15
+          },
+          "P": {
+            "all_safe_succeed": true,
+            "n_safe_anchors": 15,
+            "outcomes": {
+              "A4": 15
+            },
+            "safe_anchors": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16
+            ],
+            "success_to_target": 15
+          }
+        },
+        "t": 3
+      }
+    ],
+    "phase0_by_order": [
+      {
+        "alone_outcome": "BG",
+        "alone_signature": "BG",
+        "component_cells": [
+          0
+        ],
+        "component_index": 0,
+        "order": 2,
+        "phase": 0,
+        "resources": {
+          "M": {
+            "all_safe_succeed": false,
+            "n_safe_anchors": 16,
+            "outcomes": {
+              "M": 16
+            },
+            "safe_anchors": [
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18
+            ],
+            "success_to_target": 0
+          },
+          "P": {
+            "all_safe_succeed": false,
+            "n_safe_anchors": 16,
+            "outcomes": {
+              "P": 16
+            },
+            "safe_anchors": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
+            ],
+            "success_to_target": 0
+          }
+        },
+        "t": 0
+      },
+      {
+        "alone_outcome": "BG",
+        "alone_signature": "BG",
+        "component_cells": [
+          2
+        ],
+        "component_index": 1,
+        "order": 2,
+        "phase": 0,
+        "resources": {
+          "M": {
+            "all_safe_succeed": false,
+            "n_safe_anchors": 16,
+            "outcomes": {
+              "M": 16
+            },
+            "safe_anchors": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
+            ],
+            "success_to_target": 0
+          },
+          "P": {
+            "all_safe_succeed": false,
+            "n_safe_anchors": 16,
+            "outcomes": {
+              "P": 16
+            },
+            "safe_anchors": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
+            ],
+            "success_to_target": 0
+          }
+        },
+        "t": 0
+      },
+      {
+        "alone_outcome": "A2",
+        "alone_signature": "A2",
+        "component_cells": [
+          79,
+          0
+        ],
+        "component_index": 0,
+        "order": 3,
+        "phase": 0,
+        "resources": {
+          "M": {
+            "all_safe_succeed": true,
+            "n_safe_anchors": 15,
+            "outcomes": {
+              "A3": 15
+            },
+            "safe_anchors": [
+              0,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "success_to_target": 15
+          },
+          "P": {
+            "all_safe_succeed": true,
+            "n_safe_anchors": 15,
+            "outcomes": {
+              "A3": 15
+            },
+            "safe_anchors": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "success_to_target": 15
+          }
+        },
+        "t": 9
+      },
+      {
+        "alone_outcome": "BG",
+        "alone_signature": "BG",
+        "component_cells": [
+          2
+        ],
+        "component_index": 1,
+        "order": 3,
+        "phase": 0,
+        "resources": {
+          "M": {
+            "all_safe_succeed": false,
+            "n_safe_anchors": 14,
+            "outcomes": {
+              "M": 14
+            },
+            "safe_anchors": [
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "success_to_target": 0
+          },
+          "P": {
+            "all_safe_succeed": false,
+            "n_safe_anchors": 14,
+            "outcomes": {
+              "P": 14
+            },
+            "safe_anchors": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ],
+            "success_to_target": 0
+          }
+        },
+        "t": 9
+      },
+      {
+        "alone_outcome": "A2",
+        "alone_signature": "A2",
+        "component_cells": [
+          4,
+          5
+        ],
+        "component_index": 2,
+        "order": 3,
+        "phase": 0,
+        "resources": {
+          "M": {
+            "all_safe_succeed": true,
+            "n_safe_anchors": 15,
+            "outcomes": {
+              "A3": 15
+            },
+            "safe_anchors": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "success_to_target": 15
+          },
+          "P": {
+            "all_safe_succeed": true,
+            "n_safe_anchors": 15,
+            "outcomes": {
+              "A3": 15
+            },
+            "safe_anchors": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ],
+            "success_to_target": 15
+          }
+        },
+        "t": 9
+      },
+      {
+        "alone_outcome": "A3",
+        "alone_signature": "A3",
+        "component_cells": [
+          0
+        ],
+        "component_index": 0,
+        "order": 4,
+        "phase": 0,
+        "resources": {
+          "M": {
+            "all_safe_succeed": true,
+            "n_safe_anchors": 15,
+            "outcomes": {
+              "A4": 15
+            },
+            "safe_anchors": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18
+            ],
+            "success_to_target": 15
+          },
+          "P": {
+            "all_safe_succeed": true,
+            "n_safe_anchors": 15,
+            "outcomes": {
+              "A4": 15
+            },
+            "safe_anchors": [
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
+            ],
+            "success_to_target": 15
+          }
+        },
+        "t": 0
+      },
+      {
+        "alone_outcome": "A3",
+        "alone_signature": "A3",
+        "component_cells": [
+          2
+        ],
+        "component_index": 1,
+        "order": 4,
+        "phase": 0,
+        "resources": {
+          "M": {
+            "all_safe_succeed": true,
+            "n_safe_anchors": 14,
+            "outcomes": {
+              "A4": 14
+            },
+            "safe_anchors": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
+            ],
+            "success_to_target": 14
+          },
+          "P": {
+            "all_safe_succeed": true,
+            "n_safe_anchors": 15,
+            "outcomes": {
+              "A4": 15
+            },
+            "safe_anchors": [
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
+            ],
+            "success_to_target": 15
+          }
+        },
+        "t": 0
+      },
+      {
+        "alone_outcome": "A3",
+        "alone_signature": "A3",
+        "component_cells": [
+          4
+        ],
+        "component_index": 2,
+        "order": 4,
+        "phase": 0,
+        "resources": {
+          "M": {
+            "all_safe_succeed": true,
+            "n_safe_anchors": 14,
+            "outcomes": {
+              "A4": 14
+            },
+            "safe_anchors": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
+            ],
+            "success_to_target": 14
+          },
+          "P": {
+            "all_safe_succeed": true,
+            "n_safe_anchors": 15,
+            "outcomes": {
+              "A4": 15
+            },
+            "safe_anchors": [
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
+            ],
+            "success_to_target": 15
+          }
+        },
+        "t": 0
+      },
+      {
+        "alone_outcome": "A3",
+        "alone_signature": "A3",
+        "component_cells": [
+          6
+        ],
+        "component_index": 3,
+        "order": 4,
+        "phase": 0,
+        "resources": {
+          "M": {
+            "all_safe_succeed": true,
+            "n_safe_anchors": 15,
+            "outcomes": {
+              "A4": 15
+            },
+            "safe_anchors": [
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
+            ],
+            "success_to_target": 15
+          },
+          "P": {
+            "all_safe_succeed": true,
+            "n_safe_anchors": 15,
+            "outcomes": {
+              "A4": 15
+            },
+            "safe_anchors": [
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
+            ],
+            "success_to_target": 15
+          }
+        },
+        "t": 0
+      },
+      {
+        "alone_outcome": "A4",
+        "alone_signature": "A4",
+        "component_cells": [
+          79,
+          0
+        ],
+        "component_index": 0,
+        "order": 5,
+        "phase": 0,
+        "resources": {
+          "M": {
+            "all_safe_succeed": true,
+            "n_safe_anchors": 14,
+            "outcomes": {
+              "A5": 14
+            },
+            "safe_anchors": [
+              0,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "success_to_target": 14
+          },
+          "P": {
+            "all_safe_succeed": true,
+            "n_safe_anchors": 14,
+            "outcomes": {
+              "A5": 14
+            },
+            "safe_anchors": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "success_to_target": 14
+          }
+        },
+        "t": 9
+      },
+      {
+        "alone_outcome": "OTHER",
+        "alone_signature": "OTHER(p=80,k=2,dc=40-76,cc=2-38)",
+        "component_cells": [
+          2
+        ],
+        "component_index": 1,
+        "order": 5,
+        "phase": 0,
+        "resources": {
+          "M": {
+            "all_safe_succeed": false,
+            "n_safe_anchors": 13,
+            "outcomes": {
+              "OTHER": 13
+            },
+            "safe_anchors": [
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "success_to_target": 0
+          },
+          "P": {
+            "all_safe_succeed": false,
+            "n_safe_anchors": 13,
+            "outcomes": {
+              "M": 13
+            },
+            "safe_anchors": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ],
+            "success_to_target": 0
+          }
+        },
+        "t": 9
+      },
+      {
+        "alone_outcome": "A5",
+        "alone_signature": "A5",
+        "component_cells": [
+          4
+        ],
+        "component_index": 2,
+        "order": 5,
+        "phase": 0,
+        "resources": {
+          "M": {
+            "all_safe_succeed": false,
+            "n_safe_anchors": 13,
+            "outcomes": {
+              "A6": 13
+            },
+            "safe_anchors": [
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "success_to_target": 0
+          },
+          "P": {
+            "all_safe_succeed": false,
+            "n_safe_anchors": 13,
+            "outcomes": {
+              "A6": 13
+            },
+            "safe_anchors": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ],
+            "success_to_target": 0
+          }
+        },
+        "t": 9
+      },
+      {
+        "alone_outcome": "OTHER",
+        "alone_signature": "OTHER(p=80,k=2,dc=40-76,cc=2-38)",
+        "component_cells": [
+          6
+        ],
+        "component_index": 3,
+        "order": 5,
+        "phase": 0,
+        "resources": {
+          "M": {
+            "all_safe_succeed": false,
+            "n_safe_anchors": 13,
+            "outcomes": {
+              "P": 13
+            },
+            "safe_anchors": [
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "success_to_target": 0
+          },
+          "P": {
+            "all_safe_succeed": false,
+            "n_safe_anchors": 13,
+            "outcomes": {
+              "OTHER": 13
+            },
+            "safe_anchors": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ],
+            "success_to_target": 0
+          }
+        },
+        "t": 9
+      },
+      {
+        "alone_outcome": "A4",
+        "alone_signature": "A4",
+        "component_cells": [
+          8,
+          9
+        ],
+        "component_index": 4,
+        "order": 5,
+        "phase": 0,
+        "resources": {
+          "M": {
+            "all_safe_succeed": true,
+            "n_safe_anchors": 14,
+            "outcomes": {
+              "A5": 14
+            },
+            "safe_anchors": [
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "success_to_target": 14
+          },
+          "P": {
+            "all_safe_succeed": true,
+            "n_safe_anchors": 14,
+            "outcomes": {
+              "A5": 14
+            },
+            "safe_anchors": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ],
+            "success_to_target": 14
+          }
+        },
+        "t": 9
+      },
+      {
+        "alone_outcome": "A5",
+        "alone_signature": "A5",
+        "component_cells": [
+          0
+        ],
+        "component_index": 0,
+        "order": 6,
+        "phase": 0,
+        "resources": {
+          "M": {
+            "all_safe_succeed": true,
+            "n_safe_anchors": 14,
+            "outcomes": {
+              "A6": 14
+            },
+            "safe_anchors": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18
+            ],
+            "success_to_target": 14
+          },
+          "P": {
+            "all_safe_succeed": true,
+            "n_safe_anchors": 14,
+            "outcomes": {
+              "A6": 14
+            },
+            "safe_anchors": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
+            ],
+            "success_to_target": 14
+          }
+        },
+        "t": 0
+      },
+      {
+        "alone_outcome": "A5",
+        "alone_signature": "A5",
+        "component_cells": [
+          2
+        ],
+        "component_index": 1,
+        "order": 6,
+        "phase": 0,
+        "resources": {
+          "M": {
+            "all_safe_succeed": true,
+            "n_safe_anchors": 13,
+            "outcomes": {
+              "A6": 13
+            },
+            "safe_anchors": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
+            ],
+            "success_to_target": 13
+          },
+          "P": {
+            "all_safe_succeed": true,
+            "n_safe_anchors": 14,
+            "outcomes": {
+              "A6": 14
+            },
+            "safe_anchors": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
+            ],
+            "success_to_target": 14
+          }
+        },
+        "t": 0
+      },
+      {
+        "alone_outcome": "A6",
+        "alone_signature": "A6",
+        "component_cells": [
+          4
+        ],
+        "component_index": 2,
+        "order": 6,
+        "phase": 0,
+        "resources": {
+          "M": {
+            "all_safe_succeed": false,
+            "n_safe_anchors": 13,
+            "outcomes": {
+              "A7": 13
+            },
+            "safe_anchors": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
+            ],
+            "success_to_target": 0
+          },
+          "P": {
+            "all_safe_succeed": false,
+            "n_safe_anchors": 14,
+            "outcomes": {
+              "A7": 14
+            },
+            "safe_anchors": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
+            ],
+            "success_to_target": 0
+          }
+        },
+        "t": 0
+      },
+      {
+        "alone_outcome": "A6",
+        "alone_signature": "A6",
+        "component_cells": [
+          6
+        ],
+        "component_index": 3,
+        "order": 6,
+        "phase": 0,
+        "resources": {
+          "M": {
+            "all_safe_succeed": false,
+            "n_safe_anchors": 13,
+            "outcomes": {
+              "A7": 13
+            },
+            "safe_anchors": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
+            ],
+            "success_to_target": 0
+          },
+          "P": {
+            "all_safe_succeed": false,
+            "n_safe_anchors": 14,
+            "outcomes": {
+              "A7": 14
+            },
+            "safe_anchors": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
+            ],
+            "success_to_target": 0
+          }
+        },
+        "t": 0
+      },
+      {
+        "alone_outcome": "A5",
+        "alone_signature": "A5",
+        "component_cells": [
+          8
+        ],
+        "component_index": 4,
+        "order": 6,
+        "phase": 0,
+        "resources": {
+          "M": {
+            "all_safe_succeed": true,
+            "n_safe_anchors": 13,
+            "outcomes": {
+              "A6": 13
+            },
+            "safe_anchors": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
+            ],
+            "success_to_target": 13
+          },
+          "P": {
+            "all_safe_succeed": true,
+            "n_safe_anchors": 14,
+            "outcomes": {
+              "A6": 14
+            },
+            "safe_anchors": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
+            ],
+            "success_to_target": 14
+          }
+        },
+        "t": 0
+      },
+      {
+        "alone_outcome": "A5",
+        "alone_signature": "A5",
+        "component_cells": [
+          10
+        ],
+        "component_index": 5,
+        "order": 6,
+        "phase": 0,
+        "resources": {
+          "M": {
+            "all_safe_succeed": true,
+            "n_safe_anchors": 14,
+            "outcomes": {
+              "A6": 14
+            },
+            "safe_anchors": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
+            ],
+            "success_to_target": 14
+          },
+          "P": {
+            "all_safe_succeed": true,
+            "n_safe_anchors": 14,
+            "outcomes": {
+              "A6": 14
+            },
+            "safe_anchors": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
+            ],
+            "success_to_target": 14
+          }
+        },
+        "t": 0
+      },
+      {
+        "alone_outcome": "A6",
+        "alone_signature": "A6",
+        "component_cells": [
+          79,
+          0
+        ],
+        "component_index": 0,
+        "order": 7,
+        "phase": 0,
+        "resources": {
+          "M": {
+            "all_safe_succeed": true,
+            "n_safe_anchors": 13,
+            "outcomes": {
+              "A7": 13
+            },
+            "safe_anchors": [
+              0,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "success_to_target": 13
+          },
+          "P": {
+            "all_safe_succeed": true,
+            "n_safe_anchors": 13,
+            "outcomes": {
+              "A7": 13
+            },
+            "safe_anchors": [
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "success_to_target": 13
+          }
+        },
+        "t": 9
+      },
+      {
+        "alone_outcome": "OTHER",
+        "alone_signature": "OTHER(p=80,k=2,dc=40-72,cc=4-36)",
+        "component_cells": [
+          2
+        ],
+        "component_index": 1,
+        "order": 7,
+        "phase": 0,
+        "resources": {
+          "M": {
+            "all_safe_succeed": false,
+            "n_safe_anchors": 12,
+            "outcomes": {
+              "OTHER": 12
+            },
+            "safe_anchors": [
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "success_to_target": 0
+          },
+          "P": {
+            "all_safe_succeed": false,
+            "n_safe_anchors": 12,
+            "outcomes": {
+              "OTHER": 12
+            },
+            "safe_anchors": [
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ],
+            "success_to_target": 0
+          }
+        },
+        "t": 9
+      },
+      {
+        "alone_outcome": "A7",
+        "alone_signature": "A7",
+        "component_cells": [
+          4
+        ],
+        "component_index": 2,
+        "order": 7,
+        "phase": 0,
+        "resources": {
+          "M": {
+            "all_safe_succeed": false,
+            "n_safe_anchors": 12,
+            "outcomes": {
+              "A8": 12
+            },
+            "safe_anchors": [
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "success_to_target": 0
+          },
+          "P": {
+            "all_safe_succeed": false,
+            "n_safe_anchors": 12,
+            "outcomes": {
+              "A8": 12
+            },
+            "safe_anchors": [
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ],
+            "success_to_target": 0
+          }
+        },
+        "t": 9
+      },
+      {
+        "alone_outcome": "BG",
+        "alone_signature": "BG",
+        "component_cells": [
+          6
+        ],
+        "component_index": 3,
+        "order": 7,
+        "phase": 0,
+        "resources": {
+          "M": {
+            "all_safe_succeed": false,
+            "n_safe_anchors": 12,
+            "outcomes": {
+              "M": 12
+            },
+            "safe_anchors": [
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "success_to_target": 0
+          },
+          "P": {
+            "all_safe_succeed": false,
+            "n_safe_anchors": 12,
+            "outcomes": {
+              "P": 12
+            },
+            "safe_anchors": [
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ],
+            "success_to_target": 0
+          }
+        },
+        "t": 9
+      },
+      {
+        "alone_outcome": "A7",
+        "alone_signature": "A7",
+        "component_cells": [
+          8
+        ],
+        "component_index": 4,
+        "order": 7,
+        "phase": 0,
+        "resources": {
+          "M": {
+            "all_safe_succeed": false,
+            "n_safe_anchors": 12,
+            "outcomes": {
+              "A8": 12
+            },
+            "safe_anchors": [
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "success_to_target": 0
+          },
+          "P": {
+            "all_safe_succeed": false,
+            "n_safe_anchors": 12,
+            "outcomes": {
+              "A8": 12
+            },
+            "safe_anchors": [
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ],
+            "success_to_target": 0
+          }
+        },
+        "t": 9
+      },
+      {
+        "alone_outcome": "OTHER",
+        "alone_signature": "OTHER(p=80,k=2,dc=40-72,cc=4-36)",
+        "component_cells": [
+          10
+        ],
+        "component_index": 5,
+        "order": 7,
+        "phase": 0,
+        "resources": {
+          "M": {
+            "all_safe_succeed": false,
+            "n_safe_anchors": 12,
+            "outcomes": {
+              "OTHER": 12
+            },
+            "safe_anchors": [
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "success_to_target": 0
+          },
+          "P": {
+            "all_safe_succeed": false,
+            "n_safe_anchors": 12,
+            "outcomes": {
+              "OTHER": 12
+            },
+            "safe_anchors": [
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ],
+            "success_to_target": 0
+          }
+        },
+        "t": 9
+      },
+      {
+        "alone_outcome": "A6",
+        "alone_signature": "A6",
+        "component_cells": [
+          12,
+          13
+        ],
+        "component_index": 6,
+        "order": 7,
+        "phase": 0,
+        "resources": {
+          "M": {
+            "all_safe_succeed": true,
+            "n_safe_anchors": 13,
+            "outcomes": {
+              "A7": 13
+            },
+            "safe_anchors": [
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "success_to_target": 13
+          },
+          "P": {
+            "all_safe_succeed": true,
+            "n_safe_anchors": 13,
+            "outcomes": {
+              "A7": 13
+            },
+            "safe_anchors": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ],
+            "success_to_target": 13
+          }
+        },
+        "t": 9
+      },
+      {
+        "alone_outcome": "A7",
+        "alone_signature": "A7",
+        "component_cells": [
+          0
+        ],
+        "component_index": 0,
+        "order": 8,
+        "phase": 0,
+        "resources": {
+          "M": {
+            "all_safe_succeed": true,
+            "n_safe_anchors": 13,
+            "outcomes": {
+              "A8": 13
+            },
+            "safe_anchors": [
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18
+            ],
+            "success_to_target": 13
+          },
+          "P": {
+            "all_safe_succeed": true,
+            "n_safe_anchors": 13,
+            "outcomes": {
+              "A8": 13
+            },
+            "safe_anchors": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
+            ],
+            "success_to_target": 13
+          }
+        },
+        "t": 0
+      },
+      {
+        "alone_outcome": "A7",
+        "alone_signature": "A7",
+        "component_cells": [
+          2
+        ],
+        "component_index": 1,
+        "order": 8,
+        "phase": 0,
+        "resources": {
+          "M": {
+            "all_safe_succeed": true,
+            "n_safe_anchors": 12,
+            "outcomes": {
+              "A8": 12
+            },
+            "safe_anchors": [
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
+            ],
+            "success_to_target": 12
+          },
+          "P": {
+            "all_safe_succeed": true,
+            "n_safe_anchors": 13,
+            "outcomes": {
+              "A8": 13
+            },
+            "safe_anchors": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
+            ],
+            "success_to_target": 13
+          }
+        },
+        "t": 0
+      },
+      {
+        "alone_outcome": "A8",
+        "alone_signature": "A8",
+        "component_cells": [
+          4
+        ],
+        "component_index": 2,
+        "order": 8,
+        "phase": 0,
+        "resources": {
+          "M": {
+            "all_safe_succeed": false,
+            "n_safe_anchors": 12,
+            "outcomes": {
+              "A9": 12
+            },
+            "safe_anchors": [
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
+            ],
+            "success_to_target": 0
+          },
+          "P": {
+            "all_safe_succeed": false,
+            "n_safe_anchors": 13,
+            "outcomes": {
+              "A9": 13
+            },
+            "safe_anchors": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
+            ],
+            "success_to_target": 0
+          }
+        },
+        "t": 0
+      },
+      {
+        "alone_outcome": "A8",
+        "alone_signature": "A8",
+        "component_cells": [
+          6
+        ],
+        "component_index": 3,
+        "order": 8,
+        "phase": 0,
+        "resources": {
+          "M": {
+            "all_safe_succeed": false,
+            "n_safe_anchors": 12,
+            "outcomes": {
+              "A9": 12
+            },
+            "safe_anchors": [
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
+            ],
+            "success_to_target": 0
+          },
+          "P": {
+            "all_safe_succeed": false,
+            "n_safe_anchors": 13,
+            "outcomes": {
+              "A9": 13
+            },
+            "safe_anchors": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
+            ],
+            "success_to_target": 0
+          }
+        },
+        "t": 0
+      },
+      {
+        "alone_outcome": "A8",
+        "alone_signature": "A8",
+        "component_cells": [
+          8
+        ],
+        "component_index": 4,
+        "order": 8,
+        "phase": 0,
+        "resources": {
+          "M": {
+            "all_safe_succeed": false,
+            "n_safe_anchors": 12,
+            "outcomes": {
+              "A9": 12
+            },
+            "safe_anchors": [
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
+            ],
+            "success_to_target": 0
+          },
+          "P": {
+            "all_safe_succeed": false,
+            "n_safe_anchors": 13,
+            "outcomes": {
+              "A9": 13
+            },
+            "safe_anchors": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
+            ],
+            "success_to_target": 0
+          }
+        },
+        "t": 0
+      },
+      {
+        "alone_outcome": "A8",
+        "alone_signature": "A8",
+        "component_cells": [
+          10
+        ],
+        "component_index": 5,
+        "order": 8,
+        "phase": 0,
+        "resources": {
+          "M": {
+            "all_safe_succeed": false,
+            "n_safe_anchors": 12,
+            "outcomes": {
+              "A9": 12
+            },
+            "safe_anchors": [
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
+            ],
+            "success_to_target": 0
+          },
+          "P": {
+            "all_safe_succeed": false,
+            "n_safe_anchors": 13,
+            "outcomes": {
+              "A9": 13
+            },
+            "safe_anchors": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
+            ],
+            "success_to_target": 0
+          }
+        },
+        "t": 0
+      },
+      {
+        "alone_outcome": "A7",
+        "alone_signature": "A7",
+        "component_cells": [
+          12
+        ],
+        "component_index": 6,
+        "order": 8,
+        "phase": 0,
+        "resources": {
+          "M": {
+            "all_safe_succeed": true,
+            "n_safe_anchors": 12,
+            "outcomes": {
+              "A8": 12
+            },
+            "safe_anchors": [
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
+            ],
+            "success_to_target": 12
+          },
+          "P": {
+            "all_safe_succeed": true,
+            "n_safe_anchors": 13,
+            "outcomes": {
+              "A8": 13
+            },
+            "safe_anchors": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
+            ],
+            "success_to_target": 13
+          }
+        },
+        "t": 0
+      },
+      {
+        "alone_outcome": "A7",
+        "alone_signature": "A7",
+        "component_cells": [
+          14
+        ],
+        "component_index": 7,
+        "order": 8,
+        "phase": 0,
+        "resources": {
+          "M": {
+            "all_safe_succeed": true,
+            "n_safe_anchors": 13,
+            "outcomes": {
+              "A8": 13
+            },
+            "safe_anchors": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
+            ],
+            "success_to_target": 13
+          },
+          "P": {
+            "all_safe_succeed": true,
+            "n_safe_anchors": 13,
+            "outcomes": {
+              "A8": 13
+            },
+            "safe_anchors": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
+            ],
+            "success_to_target": 13
+          }
+        },
+        "t": 0
+      }
+    ]
+  },
+  "conventions": {
+    "background": "general temporal 4-cycle B_0=1000 -> B_1=1101 -> B_2=0010 -> B_3=0111, spatial period p=4, temporal period L=4; not a pure-shift background (no s with F(B_0)=shift_s(B_0))",
+    "background_phase": "B_t[i]=B_{t mod 4}[i mod 4]; phase labels (b,k) use shift_k(B_b) at t=0",
+    "defect": "D_t = X_t XOR B_t; components are maximal cyclic contiguous runs of D_t",
+    "eca_rule": "f_R(l,c,h) = (R >> (4*l + 2*c + h)) & 1",
+    "gauge": "spatial translation and temporal origin (cycle phase); reflection NOT quotiented",
+    "organization": "A_n is the canonical cycle class of a localized stationary period-4 oscillator with exactly n defect components and no long-gap splitting into separate objects",
+    "recovery": "exact cycle-class equality to the target A_n class modulo declared gauge",
+    "resource": "M at absolute time t and anchor m has cells ((1-t+4m) mod N, (2-t+4m) mod N); P has ((2+t+4m) mod N, (3+t+4m) mod N)",
+    "ring": "cell i is bit i, cell 0 leftmost; neighbours i-1,i+1 mod N",
+    "rule": 54,
+    "safe_anchor": "anchor m is safe iff both resource cells are at cyclic distance >= 8 from every defect cell of the current row",
+    "shift": "shift_k(row)[i] = row[(i-k) mod N]; pattern moves right for k>0"
+  },
+  "evidence_type": "exact integer/Boolean arithmetic and finite-state enumeration plus SHA-256 over deterministic ASCII; no floating point, no randomness",
+  "lane": "round14_competitive_hunt",
+  "negative_controls": {
+    "rule0_all_zero_collapse": {
+      "checks": 126,
+      "failures": []
+    },
+    "rule184_particle_number_conservation": {
+      "checks": 126,
+      "failures": [],
+      "note": "single-cell flips change particle number and cannot return to the same ring class"
+    },
+    "rule204_identity": {
+      "checks": 126,
+      "failures": []
+    },
+    "rule255_all_ones_collapse": {
+      "checks": 126,
+      "failures": []
+    },
+    "rule30_spread": {
+      "checks": 31,
+      "failures": []
+    },
+    "rule54_homogeneous_baselines": {
+      "all_zero_components_relative_to_background": 20,
+      "all_zero_fixed": true,
+      "all_zero_in_A_catalog": false,
+      "all_zero_period": 1,
+      "background_class": [
+        "BG"
+      ],
+      "background_cycle_components": [
+        0
+      ],
+      "background_cycle_period": 4,
+      "excluded_from_organization": true,
+      "reason": "all-zero is a fixed point (period 1, not in A_2..A_12); the pure background cycle has 0 defect components (<2) and is class BG"
+    },
+    "rule90_lucas_spread": {
+      "checks": 33,
+      "failures": []
+    }
+  },
+  "organization_catalog": {
+    "expected_named_class_count": 14,
+    "named_class_count": 14,
+    "odd_order_anchor_invariance": {
+      "checks": 65,
+      "failures": [],
+      "records": [
+        {
+          "distinct_keys": 1,
+          "order": 3,
+          "safe_anchors": 15
+        },
+        {
+          "distinct_keys": 1,
+          "order": 5,
+          "safe_anchors": 14
+        },
+        {
+          "distinct_keys": 1,
+          "order": 7,
+          "safe_anchors": 13
+        },
+        {
+          "distinct_keys": 1,
+          "order": 9,
+          "safe_anchors": 12
+        },
+        {
+          "distinct_keys": 1,
+          "order": 11,
+          "safe_anchors": 11
+        }
+      ]
+    },
+    "orders": [
+      {
+        "component_counts": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "cycle_key_sha256": "9025ad9efadae10498e1a8f5a1161e67c34681ee3079d82fb018d2e02ba035e7",
+        "cycle_rows_sha256": "c4594dc9b26c55f7c31840fa1a17443a067017ce06bc59289055ce03b02707e5",
+        "defect_counts": [
+          2,
+          3,
+          2,
+          3
+        ],
+        "nclasses": 4,
+        "order": 2,
+        "period": 4,
+        "rows": null,
+        "start_t": 0
+      },
+      {
+        "component_counts": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "cycle_key_sha256": "002348d59bbce567213a66e330a110fb667d3dbf9203911125bb077ccbf6b20f",
+        "cycle_rows_sha256": "63a5263e0a77ba6ff0a1f6296737490a83948dc439b0820349e972d96d812747",
+        "defect_counts": [
+          5,
+          3,
+          3,
+          3
+        ],
+        "nclasses": 4,
+        "order": 3,
+        "period": 4,
+        "rows": null,
+        "start_t": 9
+      },
+      {
+        "component_counts": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "cycle_key_sha256": "c9f37e71ba67815d8829bdd7922a50524232c738525a571ab0e2d27f738ac6b9",
+        "cycle_rows_sha256": "ae0636d7eb8879e6cbf55abfab4be14b9f49962f8cc72ad8b32387c3e8389d47",
+        "defect_counts": [
+          4,
+          5,
+          4,
+          5
+        ],
+        "nclasses": 4,
+        "order": 4,
+        "period": 4,
+        "rows": [
+          "00100010100010001000100010001000100010001000100010001000100010001000100010001000",
+          "01110111110111011101110111011101110111011101110111011101110111011101110111011100",
+          "10001000001000100010001000100010001000100010001000100010001000100010001000100010",
+          "11011100011101110111011101110111011101110111011101110111011101110111011101110111"
+        ],
+        "start_t": 0
+      },
+      {
+        "component_counts": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "cycle_key_sha256": "4274b58d3a4e51f64c926e4c5dea8ed9bdfb6e455a351eb53c5c1a43c59f9d3b",
+        "cycle_rows_sha256": "899f6b9ec42d9feb0e6d5ccb4ad9a42f03be864e8842305d83b43a9bde3ef9e7",
+        "defect_counts": [
+          7,
+          5,
+          5,
+          5
+        ],
+        "nclasses": 4,
+        "order": 5,
+        "period": 4,
+        "rows": null,
+        "start_t": 9
+      },
+      {
+        "component_counts": [
+          6,
+          6,
+          6,
+          6
+        ],
+        "cycle_key_sha256": "0c0f820f02e935dc0c0f83974f101c24ca39ff58096f63c23f43db15d6881e11",
+        "cycle_rows_sha256": "f0afd93b20b171a4f356313d2f7fdbd1216ebf9b22ab0e6644d658d82ef531b5",
+        "defect_counts": [
+          6,
+          7,
+          6,
+          7
+        ],
+        "nclasses": 4,
+        "order": 6,
+        "period": 4,
+        "rows": null,
+        "start_t": 0
+      },
+      {
+        "component_counts": [
+          7,
+          7,
+          7,
+          7
+        ],
+        "cycle_key_sha256": "0fffd19b6ad603920d2f4d1c9b0d122b2f7fa5eaff62f62c8eb0c8c5d2cfbcf2",
+        "cycle_rows_sha256": "9ac7325804ea34d60873226a4498bda64934f81989779c474581b2e4b9b463e8",
+        "defect_counts": [
+          9,
+          7,
+          7,
+          7
+        ],
+        "nclasses": 4,
+        "order": 7,
+        "period": 4,
+        "rows": null,
+        "start_t": 9
+      },
+      {
+        "component_counts": [
+          8,
+          8,
+          8,
+          8
+        ],
+        "cycle_key_sha256": "ea31dd0399b8f94e18084eb8937f8b36a319c18260fd1898e80e6ff8095e27e1",
+        "cycle_rows_sha256": "678b4bcaad42b1a05ab583066116197018a861fee46914c45fe29d07d7be7564",
+        "defect_counts": [
+          8,
+          9,
+          8,
+          9
+        ],
+        "nclasses": 4,
+        "order": 8,
+        "period": 4,
+        "rows": null,
+        "start_t": 0
+      },
+      {
+        "component_counts": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "cycle_key_sha256": "bd630df4d9ba8398d458850851d159ecd63b1e05e7b575248337773d7e2096f1",
+        "cycle_rows_sha256": "ae7f616d6d5fa129a6b05c7bce27f816b0d1ccd2e6a588036e1e51af2a537d1e",
+        "defect_counts": [
+          11,
+          9,
+          9,
+          9
+        ],
+        "nclasses": 4,
+        "order": 9,
+        "period": 4,
+        "rows": null,
+        "start_t": 9
+      },
+      {
+        "component_counts": [
+          10,
+          10,
+          10,
+          10
+        ],
+        "cycle_key_sha256": "ba1d8c996fe66a86556cde34fd62bb8d0347ac6d97394585287eaf47239ec840",
+        "cycle_rows_sha256": "25426eaa4dd4bbcf9ad840f38c4b32f6e870fcec1d069b1c73f9e780893bbde1",
+        "defect_counts": [
+          10,
+          11,
+          10,
+          11
+        ],
+        "nclasses": 4,
+        "order": 10,
+        "period": 4,
+        "rows": null,
+        "start_t": 0
+      },
+      {
+        "component_counts": [
+          11,
+          11,
+          11,
+          11
+        ],
+        "cycle_key_sha256": "6d80f8ee9850ecd9b2bbf3c0266c0994b59c90368b170ccf5bf6e9b5d56c4bdb",
+        "cycle_rows_sha256": "9c327cf8a864fe33eca65d5d82888eab748589a543fd2a27de4a0771a2c2fd5f",
+        "defect_counts": [
+          13,
+          11,
+          11,
+          11
+        ],
+        "nclasses": 4,
+        "order": 11,
+        "period": 4,
+        "rows": null,
+        "start_t": 9
+      },
+      {
+        "component_counts": [
+          12,
+          12,
+          12,
+          12
+        ],
+        "cycle_key_sha256": "55570e10ef8698078afd3e678b57621a8aafb9b35a737dee39a88a05526a17b9",
+        "cycle_rows_sha256": "e9c2d15b4c0f2c93f06d79a53b93e43849562e0a3b55b803dda2e7a04de8185d",
+        "defect_counts": [
+          12,
+          13,
+          12,
+          13
+        ],
+        "nclasses": 4,
+        "order": 12,
+        "period": 4,
+        "rows": null,
+        "start_t": 0
+      }
+    ],
+    "resource_anchor_direction_check": {
+      "note": "M moves -(1) per step, P moves +(1) per step; both safe anchor families are accepted"
+    },
+    "resource_injection_verification": {
+      "checks": 48,
+      "failures": []
+    },
+    "ring_n": 80
+  },
+  "organization_witness_A4": {
+    "component_counts": [
+      4,
+      4,
+      4,
+      4
+    ],
+    "cycle_key_sha256": "c9f37e71ba67815d8829bdd7922a50524232c738525a571ab0e2d27f738ac6b9",
+    "cycle_rows": [
+      "00100010100010001000100010001000100010001000100010001000100010001000100010001000",
+      "01110111110111011101110111011101110111011101110111011101110111011101110111011100",
+      "10001000001000100010001000100010001000100010001000100010001000100010001000100010",
+      "11011100011101110111011101110111011101110111011101110111011101110111011101110111"
+    ],
+    "cycle_rows_sha256": "ae0636d7eb8879e6cbf55abfab4be14b9f49962f8cc72ad8b32387c3e8389d47",
+    "cycle_start_t": 0,
+    "defect_counts": [
+      4,
+      5,
+      4,
+      5
+    ],
+    "label": "A4",
+    "period": 4,
+    "persistence": {
+      "cell_comparisons": 640,
+      "checks": 8,
+      "failures": 0
+    },
+    "ring_n": 80
+  },
+  "owner": "round14-competitive-hunt",
+  "prior_provenance": {
+    "extracted": {
+      "experiments/round12_cycle/data/results.json": {
+        "initial_configuration": {
+          "initial_pairs": [
+            [
+              40,
+              0
+            ],
+            [
+              96,
+              1
+            ],
+            [
+              152,
+              2
+            ],
+            [
+              208,
+              3
+            ],
+            [
+              248,
+              4
+            ]
+          ],
+          "initial_row_sha256": "8a09d02c6a12964593132c17f09ad3a3e363159f908a50ad8e4eb066d09358c6",
+          "interfaces": [
+            {
+              "charge": 4,
+              "cut": 40,
+              "id": "I4",
+              "left_phase": 4,
+              "species": "I4"
+            },
+            {
+              "charge": 1,
+              "cut": 96,
+              "id": "1",
+              "left_phase": 0,
+              "species": "I1"
+            },
+            {
+              "charge": 1,
+              "cut": 152,
+              "id": "2",
+              "left_phase": 1,
+              "species": "I1"
+            },
+            {
+              "charge": 1,
+              "cut": 208,
+              "id": "3",
+              "left_phase": 2,
+              "species": "I1"
+            },
+            {
+              "charge": 1,
+              "cut": 248,
+              "id": "4",
+              "left_phase": 3,
+              "species": "I1"
+            }
+          ],
+          "total_charge_mod_p": 0
+        },
+        "recurrence_certificate": {
+          "checks": 2251,
+          "failures": 0,
+          "period": 250,
+          "shift": 238,
+          "shifted_x0_sha256": "9b6e6ef4268eb62be505992e1b605e4c8104391a93406d776eb733306c84751b"
+        }
+      },
+      "experiments/round13_closure_chemistry/data/results.json": {
+        "rule54_background": {
+          "L": 8,
+          "p": 8,
+          "p_max": 8,
+          "pure_shift_classes_within_p_max": 4,
+          "s": 5,
+          "signed_s": -3,
+          "word": "00010111"
+        },
+        "rule54_interface_charges": [
+          1,
+          2,
+          4
+        ],
+        "rule54_species_total": 11
+      },
+      "experiments/round14_competitive_org/data/results.json": {
+        "organization_witness": {
+          "background": "00010111",
+          "episodes_per_block": 4,
+          "interfaces": 5,
+          "p": 8,
+          "ring_n": 320
+        },
+        "recruitment_summary": {
+          "charges_absorbed": [
+            4
+          ],
+          "iterated_cycle_periods": [
+            250,
+            252,
+            254
+          ],
+          "iterated_cycle_shifts": [
+            238,
+            240,
+            242
+          ],
+          "iterated_interface_counts": [
+            5,
+            7,
+            9
+          ]
+        },
+        "region_scan": {
+          "dynamic_restored_count": 2,
+          "regions_scanned": 18,
+          "restored_count": 3
+        },
+        "reproduction_obstruction": {
+          "bounded_self_reproduction_search": {
+            "bounded_only": true,
+            "count_increasing_reaction_observed": false,
+            "droplet_charges_scanned": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "max_member_count_source": "exogenous q=4 droplet insertions (5 -> 7 -> 9 interfaces), not self-produced",
+            "max_persistent_member_count_observed": 9,
+            "position_length_cases_scanned": 9,
+            "self_produced_heritable_variation_found": false,
+            "single_cell_flips_scanned": 320,
+            "two_copy_organization_found": false
+          }
+        },
+        "single_cell_scan": {
+          "cells_scanned": 320,
+          "dynamic_restored_count": 3,
+          "exact_dynamic_restoration_count": 2,
+          "gauge_dynamic_restoration_count": 1,
+          "non_restored_count": 317,
+          "restored_count": 3
+        }
+      }
+    },
+    "provenance": [
+      {
+        "bytes": 79064,
+        "extracted": {
+          "organization_witness": {
+            "background": "00010111",
+            "episodes_per_block": 4,
+            "interfaces": 5,
+            "p": 8,
+            "ring_n": 320
+          },
+          "recruitment_summary": {
+            "charges_absorbed": [
+              4
+            ],
+            "iterated_cycle_periods": [
+              250,
+              252,
+              254
+            ],
+            "iterated_cycle_shifts": [
+              238,
+              240,
+              242
+            ],
+            "iterated_interface_counts": [
+              5,
+              7,
+              9
+            ]
+          },
+          "region_scan": {
+            "dynamic_restored_count": 2,
+            "regions_scanned": 18,
+            "restored_count": 3
+          },
+          "reproduction_obstruction": {
+            "bounded_self_reproduction_search": {
+              "bounded_only": true,
+              "count_increasing_reaction_observed": false,
+              "droplet_charges_scanned": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "max_member_count_source": "exogenous q=4 droplet insertions (5 -> 7 -> 9 interfaces), not self-produced",
+              "max_persistent_member_count_observed": 9,
+              "position_length_cases_scanned": 9,
+              "self_produced_heritable_variation_found": false,
+              "single_cell_flips_scanned": 320,
+              "two_copy_organization_found": false
+            }
+          },
+          "single_cell_scan": {
+            "cells_scanned": 320,
+            "dynamic_restored_count": 3,
+            "exact_dynamic_restoration_count": 2,
+            "gauge_dynamic_restoration_count": 1,
+            "non_restored_count": 317,
+            "restored_count": 3
+          }
+        },
+        "path": "experiments/round14_competitive_org/data/results.json",
+        "sha256": "6a30a34454435345f4255617487938903426d60022b34f654f01466003e8808a"
+      },
+      {
+        "bytes": 2137043,
+        "extracted": {
+          "rule54_background": {
+            "L": 8,
+            "p": 8,
+            "p_max": 8,
+            "pure_shift_classes_within_p_max": 4,
+            "s": 5,
+            "signed_s": -3,
+            "word": "00010111"
+          },
+          "rule54_interface_charges": [
+            1,
+            2,
+            4
+          ],
+          "rule54_species_total": 11
+        },
+        "path": "experiments/round13_closure_chemistry/data/results.json",
+        "sha256": "9a68b88c09d4c6becc900b27fac5b82084e9367d31af1807f2f8d8e35183376c"
+      },
+      {
+        "bytes": 10709,
+        "extracted": {
+          "initial_configuration": {
+            "initial_pairs": [
+              [
+                40,
+                0
+              ],
+              [
+                96,
+                1
+              ],
+              [
+                152,
+                2
+              ],
+              [
+                208,
+                3
+              ],
+              [
+                248,
+                4
+              ]
+            ],
+            "initial_row_sha256": "8a09d02c6a12964593132c17f09ad3a3e363159f908a50ad8e4eb066d09358c6",
+            "interfaces": [
+              {
+                "charge": 4,
+                "cut": 40,
+                "id": "I4",
+                "left_phase": 4,
+                "species": "I4"
+              },
+              {
+                "charge": 1,
+                "cut": 96,
+                "id": "1",
+                "left_phase": 0,
+                "species": "I1"
+              },
+              {
+                "charge": 1,
+                "cut": 152,
+                "id": "2",
+                "left_phase": 1,
+                "species": "I1"
+              },
+              {
+                "charge": 1,
+                "cut": 208,
+                "id": "3",
+                "left_phase": 2,
+                "species": "I1"
+              },
+              {
+                "charge": 1,
+                "cut": 248,
+                "id": "4",
+                "left_phase": 3,
+                "species": "I1"
+              }
+            ],
+            "total_charge_mod_p": 0
+          },
+          "recurrence_certificate": {
+            "checks": 2251,
+            "failures": 0,
+            "period": 250,
+            "shift": 238,
+            "shifted_x0_sha256": "9b6e6ef4268eb62be505992e1b605e4c8104391a93406d776eb733306c84751b"
+          }
+        },
+        "path": "experiments/round12_cycle/data/results.json",
+        "sha256": "753b9a906e32d17504824cbb03f76856357e787da0705205cc3cee28ce2e2983"
+      }
+    ]
+  },
+  "region_repair_A4": [
+    {
+      "all_safe_M_success_cases": 7,
+      "all_safe_P_success_cases": 6,
+      "all_safe_either_species_cases": 10,
+      "autonomous_target": 0,
+      "family_persistence_without_resource": 38,
+      "length": 2,
+      "not_recovered_any": 51,
+      "outcome_counts_alone": {
+        "A3": 3,
+        "A5": 35,
+        "OTHER": 41,
+        "P": 1
+      },
+      "outcome_counts_resource_first_success": {},
+      "resource_repairable_any": 29,
+      "starts_scanned": 80,
+      "witnesses": [
+        {
+          "alone_outcome": "A3",
+          "resource": {
+            "M": {
+              "all_safe_succeed": true,
+              "first_success_anchor": 4,
+              "n_safe_anchors": 14,
+              "success_to_target": 14
+            },
+            "P": {
+              "all_safe_succeed": true,
+              "first_success_anchor": 3,
+              "n_safe_anchors": 15,
+              "success_to_target": 15
+            }
+          },
+          "start": 3
+        },
+        {
+          "alone_outcome": "A3",
+          "resource": {
+            "M": {
+              "all_safe_succeed": true,
+              "first_success_anchor": 4,
+              "n_safe_anchors": 14,
+              "success_to_target": 14
+            },
+            "P": {
+              "all_safe_succeed": true,
+              "first_success_anchor": 3,
+              "n_safe_anchors": 15,
+              "success_to_target": 15
+            }
+          },
+          "start": 4
+        },
+        {
+          "alone_outcome": "A3",
+          "resource": {
+            "M": {
+              "all_safe_succeed": true,
+              "first_success_anchor": 3,
+              "n_safe_anchors": 15,
+              "success_to_target": 15
+            },
+            "P": {
+              "all_safe_succeed": true,
+              "first_success_anchor": 3,
+              "n_safe_anchors": 15,
+              "success_to_target": 15
+            }
+          },
+          "start": 5
+        }
+      ]
+    },
+    {
+      "all_safe_M_success_cases": 0,
+      "all_safe_P_success_cases": 0,
+      "all_safe_either_species_cases": 0,
+      "autonomous_target": 16,
+      "family_persistence_without_resource": 17,
+      "length": 3,
+      "not_recovered_any": 63,
+      "outcome_counts_alone": {
+        "A4": 16,
+        "A6": 1,
+        "M": 5,
+        "OTHER": 52,
+        "P": 6
+      },
+      "outcome_counts_resource_first_success": {},
+      "resource_repairable_any": 1,
+      "starts_scanned": 80,
+      "witnesses": [
+        {
+          "alone_outcome": "OTHER",
+          "resource": {
+            "M": {
+              "all_safe_succeed": false,
+              "first_success_anchor": 4,
+              "n_safe_anchors": 14,
+              "success_to_target": 1
+            },
+            "P": {
+              "all_safe_succeed": false,
+              "first_success_anchor": null,
+              "n_safe_anchors": 14,
+              "success_to_target": 0
+            }
+          },
+          "start": 7
+        }
+      ]
+    },
+    {
+      "all_safe_M_success_cases": 0,
+      "all_safe_P_success_cases": 0,
+      "all_safe_either_species_cases": 0,
+      "autonomous_target": 0,
+      "family_persistence_without_resource": 31,
+      "length": 4,
+      "not_recovered_any": 80,
+      "outcome_counts_alone": {
+        "A6": 30,
+        "A7": 1,
+        "OTHER": 48,
+        "P": 1
+      },
+      "outcome_counts_resource_first_success": {},
+      "resource_repairable_any": 0,
+      "starts_scanned": 80,
+      "witnesses": []
+    }
+  ],
+  "reproduction_search": {
+    "background_outcome_counts": {
+      "M": 20,
+      "P": 20
+    },
+    "background_resource_trials": 40,
+    "outcome_counts": {
+      "A3": 7,
+      "A4": 64,
+      "A5": 133,
+      "A6": 91,
+      "A7": 29,
+      "A8": 1,
+      "BG": 1,
+      "OTHER": 153,
+      "P": 1
+    },
+    "reproduce_with_heritable_variation_found": false,
+    "reproduction_obstruction_statement": "Within the declared caps and channels, no trajectory produced two spatially separated stationary A-family oscillators (no separated witness has period 4 or a declared A_m/M/P/BG class); the 31 separated multi-gap witnesses are OTHER moving/chaotic classes with periods [32, 80], and no heritable-mark lineage was observed. Growth A_n + one safe M/P resource -> A_{n+1} is one contiguous oscillator growth event, not a separated viable offspring. Reproduction with heritable variation is false in these bounds.",
+    "separated_declared_A_family_count": 0,
+    "separated_multi_object_count": 31,
+    "separated_multi_object_witnesses": [
+      {
+        "cell": 5,
+        "channel": "single_cell",
+        "label": "OTHER",
+        "long_gap_count": 2,
+        "nclasses": 2,
+        "period": 80,
+        "resource": "P"
+      },
+      {
+        "cell": 7,
+        "channel": "single_cell",
+        "label": "OTHER",
+        "long_gap_count": 2,
+        "nclasses": 2,
+        "period": 80,
+        "resource": "P"
+      },
+      {
+        "cell": 9,
+        "channel": "single_cell",
+        "label": "OTHER",
+        "long_gap_count": 2,
+        "nclasses": 2,
+        "period": 80,
+        "resource": "P"
+      },
+      {
+        "cell": 17,
+        "channel": "single_cell",
+        "label": "OTHER",
+        "long_gap_count": 2,
+        "nclasses": 2,
+        "period": 80,
+        "resource": "M"
+      },
+      {
+        "cell": 23,
+        "channel": "single_cell",
+        "label": "OTHER",
+        "long_gap_count": 4,
+        "nclasses": 32,
+        "period": 32,
+        "resource": "P"
+      },
+      {
+        "channel": "region_length_2",
+        "label": "OTHER",
+        "long_gap_count": 2,
+        "nclasses": 2,
+        "period": 80,
+        "resource": "P",
+        "start": 6
+      },
+      {
+        "channel": "region_length_2",
+        "label": "OTHER",
+        "long_gap_count": 2,
+        "nclasses": 2,
+        "period": 80,
+        "resource": "P",
+        "start": 7
+      },
+      {
+        "channel": "region_length_2",
+        "label": "OTHER",
+        "long_gap_count": 2,
+        "nclasses": 2,
+        "period": 80,
+        "resource": "M",
+        "start": 12
+      },
+      {
+        "channel": "region_length_2",
+        "label": "OTHER",
+        "long_gap_count": 2,
+        "nclasses": 2,
+        "period": 80,
+        "resource": "P",
+        "start": 12
+      },
+      {
+        "channel": "region_length_2",
+        "label": "OTHER",
+        "long_gap_count": 2,
+        "nclasses": 2,
+        "period": 80,
+        "resource": null,
+        "start": 15
+      },
+      {
+        "channel": "region_length_2",
+        "label": "OTHER",
+        "long_gap_count": 3,
+        "nclasses": 2,
+        "period": 80,
+        "resource": "P",
+        "start": 15
+      },
+      {
+        "channel": "region_length_2",
+        "label": "OTHER",
+        "long_gap_count": 2,
+        "nclasses": 2,
+        "period": 80,
+        "resource": "P",
+        "start": 16
+      },
+      {
+        "channel": "region_length_2",
+        "label": "OTHER",
+        "long_gap_count": 2,
+        "nclasses": 2,
+        "period": 80,
+        "resource": null,
+        "start": 19
+      },
+      {
+        "channel": "region_length_2",
+        "label": "OTHER",
+        "long_gap_count": 2,
+        "nclasses": 2,
+        "period": 80,
+        "resource": "M",
+        "start": 20
+      },
+      {
+        "channel": "region_length_2",
+        "label": "OTHER",
+        "long_gap_count": 3,
+        "nclasses": 32,
+        "period": 32,
+        "resource": "P",
+        "start": 23
+      },
+      {
+        "channel": "region_length_2",
+        "label": "OTHER",
+        "long_gap_count": 2,
+        "nclasses": 32,
+        "period": 32,
+        "resource": "M",
+        "start": 27
+      },
+      {
+        "channel": "region_length_2",
+        "label": "OTHER",
+        "long_gap_count": 2,
+        "nclasses": 32,
+        "period": 32,
+        "resource": "P",
+        "start": 28
+      },
+      {
+        "channel": "region_length_2",
+        "label": "OTHER",
+        "long_gap_count": 2,
+        "nclasses": 32,
+        "period": 32,
+        "resource": "M",
+        "start": 32
+      },
+      {
+        "channel": "region_length_2",
+        "label": "OTHER",
+        "long_gap_count": 2,
+        "nclasses": 32,
+        "period": 32,
+        "resource": null,
+        "start": 55
+      },
+      {
+        "channel": "region_length_2",
+        "label": "OTHER",
+        "long_gap_count": 2,
+        "nclasses": 32,
+        "period": 32,
+        "resource": "M",
+        "start": 55
+      },
+      {
+        "channel": "region_length_2",
+        "label": "OTHER",
+        "long_gap_count": 2,
+        "nclasses": 32,
+        "period": 32,
+        "resource": "P",
+        "start": 55
+      },
+      {
+        "channel": "region_length_2",
+        "label": "OTHER",
+        "long_gap_count": 3,
+        "nclasses": 32,
+        "period": 32,
+        "resource": null,
+        "start": 60
+      },
+      {
+        "channel": "region_length_2",
+        "label": "OTHER",
+        "long_gap_count": 2,
+        "nclasses": 32,
+        "period": 32,
+        "resource": "M",
+        "start": 60
+      },
+      {
+        "channel": "region_length_2",
+        "label": "OTHER",
+        "long_gap_count": 3,
+        "nclasses": 32,
+        "period": 32,
+        "resource": "P",
+        "start": 60
+      },
+      {
+        "channel": "region_length_2",
+        "label": "OTHER",
+        "long_gap_count": 4,
+        "nclasses": 32,
+        "period": 32,
+        "resource": null,
+        "start": 63
+      },
+      {
+        "channel": "region_length_2",
+        "label": "OTHER",
+        "long_gap_count": 4,
+        "nclasses": 32,
+        "period": 32,
+        "resource": "M",
+        "start": 63
+      },
+      {
+        "channel": "region_length_2",
+        "label": "OTHER",
+        "long_gap_count": 4,
+        "nclasses": 32,
+        "period": 32,
+        "resource": "P",
+        "start": 63
+      },
+      {
+        "channel": "region_length_2",
+        "label": "OTHER",
+        "long_gap_count": 4,
+        "nclasses": 32,
+        "period": 32,
+        "resource": "M",
+        "start": 68
+      },
+      {
+        "channel": "region_length_2",
+        "label": "OTHER",
+        "long_gap_count": 3,
+        "nclasses": 2,
+        "period": 80,
+        "resource": null,
+        "start": 71
+      },
+      {
+        "channel": "region_length_2",
+        "label": "OTHER",
+        "long_gap_count": 3,
+        "nclasses": 32,
+        "period": 32,
+        "resource": "M",
+        "start": 71
+      },
+      {
+        "channel": "region_length_2",
+        "label": "OTHER",
+        "long_gap_count": 3,
+        "nclasses": 2,
+        "period": 80,
+        "resource": "P",
+        "start": 71
+      }
+    ],
+    "separated_stationary_period4_count": 0,
+    "split_gap_cells": 8,
+    "trials_with_preexisting_A4": 480,
+    "viable_offspring_with_heritable_variation_found": false
+  },
+  "resource_uptake_growth": {
+    "rows": [
+      {
+        "next_order": 3,
+        "order": 2,
+        "species": {
+          "M": {
+            "all_safe_succeed": true,
+            "n_safe_anchors": 15,
+            "outcomes": {
+              "A3": 15
+            },
+            "safe_anchors": [
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
+            ],
+            "success_to_next_order": 15
+          },
+          "P": {
+            "all_safe_succeed": true,
+            "n_safe_anchors": 16,
+            "outcomes": {
+              "A3": 16
+            },
+            "safe_anchors": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
+            ],
+            "success_to_next_order": 16
+          }
+        }
+      },
+      {
+        "next_order": 4,
+        "order": 3,
+        "species": {
+          "M": {
+            "all_safe_succeed": true,
+            "n_safe_anchors": 14,
+            "outcomes": {
+              "A4": 14
+            },
+            "safe_anchors": [
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "success_to_next_order": 14
+          },
+          "P": {
+            "all_safe_succeed": true,
+            "n_safe_anchors": 14,
+            "outcomes": {
+              "A4": 14
+            },
+            "safe_anchors": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ],
+            "success_to_next_order": 14
+          }
+        }
+      },
+      {
+        "next_order": 5,
+        "order": 4,
+        "species": {
+          "M": {
+            "all_safe_succeed": true,
+            "n_safe_anchors": 14,
+            "outcomes": {
+              "A5": 14
+            },
+            "safe_anchors": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
+            ],
+            "success_to_next_order": 14
+          },
+          "P": {
+            "all_safe_succeed": true,
+            "n_safe_anchors": 15,
+            "outcomes": {
+              "A5": 15
+            },
+            "safe_anchors": [
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
+            ],
+            "success_to_next_order": 15
+          }
+        }
+      },
+      {
+        "next_order": 6,
+        "order": 5,
+        "species": {
+          "M": {
+            "all_safe_succeed": true,
+            "n_safe_anchors": 13,
+            "outcomes": {
+              "A6": 13
+            },
+            "safe_anchors": [
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "success_to_next_order": 13
+          },
+          "P": {
+            "all_safe_succeed": true,
+            "n_safe_anchors": 13,
+            "outcomes": {
+              "A6": 13
+            },
+            "safe_anchors": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ],
+            "success_to_next_order": 13
+          }
+        }
+      },
+      {
+        "next_order": 7,
+        "order": 6,
+        "species": {
+          "M": {
+            "all_safe_succeed": true,
+            "n_safe_anchors": 13,
+            "outcomes": {
+              "A7": 13
+            },
+            "safe_anchors": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
+            ],
+            "success_to_next_order": 13
+          },
+          "P": {
+            "all_safe_succeed": true,
+            "n_safe_anchors": 14,
+            "outcomes": {
+              "A7": 14
+            },
+            "safe_anchors": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
+            ],
+            "success_to_next_order": 14
+          }
+        }
+      },
+      {
+        "next_order": 8,
+        "order": 7,
+        "species": {
+          "M": {
+            "all_safe_succeed": true,
+            "n_safe_anchors": 12,
+            "outcomes": {
+              "A8": 12
+            },
+            "safe_anchors": [
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "success_to_next_order": 12
+          },
+          "P": {
+            "all_safe_succeed": true,
+            "n_safe_anchors": 12,
+            "outcomes": {
+              "A8": 12
+            },
+            "safe_anchors": [
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ],
+            "success_to_next_order": 12
+          }
+        }
+      },
+      {
+        "next_order": 9,
+        "order": 8,
+        "species": {
+          "M": {
+            "all_safe_succeed": true,
+            "n_safe_anchors": 12,
+            "outcomes": {
+              "A9": 12
+            },
+            "safe_anchors": [
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
+            ],
+            "success_to_next_order": 12
+          },
+          "P": {
+            "all_safe_succeed": true,
+            "n_safe_anchors": 13,
+            "outcomes": {
+              "A9": 13
+            },
+            "safe_anchors": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
+            ],
+            "success_to_next_order": 13
+          }
+        }
+      },
+      {
+        "next_order": 10,
+        "order": 9,
+        "species": {
+          "M": {
+            "all_safe_succeed": true,
+            "n_safe_anchors": 11,
+            "outcomes": {
+              "A10": 11
+            },
+            "safe_anchors": [
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "success_to_next_order": 11
+          },
+          "P": {
+            "all_safe_succeed": true,
+            "n_safe_anchors": 11,
+            "outcomes": {
+              "A10": 11
+            },
+            "safe_anchors": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ],
+            "success_to_next_order": 11
+          }
+        }
+      },
+      {
+        "next_order": 11,
+        "order": 10,
+        "species": {
+          "M": {
+            "all_safe_succeed": true,
+            "n_safe_anchors": 11,
+            "outcomes": {
+              "A11": 11
+            },
+            "safe_anchors": [
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
+            ],
+            "success_to_next_order": 11
+          },
+          "P": {
+            "all_safe_succeed": true,
+            "n_safe_anchors": 12,
+            "outcomes": {
+              "A11": 12
+            },
+            "safe_anchors": [
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
+            ],
+            "success_to_next_order": 12
+          }
+        }
+      },
+      {
+        "next_order": 12,
+        "order": 11,
+        "species": {
+          "M": {
+            "all_safe_succeed": true,
+            "n_safe_anchors": 10,
+            "outcomes": {
+              "A12": 10
+            },
+            "safe_anchors": [
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "success_to_next_order": 10
+          },
+          "P": {
+            "all_safe_succeed": true,
+            "n_safe_anchors": 10,
+            "outcomes": {
+              "A12": 10
+            },
+            "safe_anchors": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ],
+            "success_to_next_order": 10
+          }
+        }
+      }
+    ],
+    "totals": {
+      "checks": 255,
+      "failures": [],
+      "success": 255
+    }
+  },
+  "round": 14,
+  "scaling_rings": [
+    {
+      "A4_component_counts": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "A4_defect_counts": [
+        4,
+        5,
+        4,
+        5
+      ],
+      "A4_nclasses": 4,
+      "A4_period": 4,
+      "component_damage_A4": [
+        {
+          "alone_outcome": "A3",
+          "component_cells": [
+            0
+          ],
+          "repair": {
+            "M": {
+              "safe_anchors": 5,
+              "success_to_A4": 5
+            },
+            "P": {
+              "safe_anchors": 5,
+              "success_to_A4": 5
+            }
+          }
+        },
+        {
+          "alone_outcome": "A3",
+          "component_cells": [
+            2
+          ],
+          "repair": {
+            "M": {
+              "safe_anchors": 4,
+              "success_to_A4": 4
+            },
+            "P": {
+              "safe_anchors": 5,
+              "success_to_A4": 5
+            }
+          }
+        },
+        {
+          "alone_outcome": "A3",
+          "component_cells": [
+            4
+          ],
+          "repair": {
+            "M": {
+              "safe_anchors": 4,
+              "success_to_A4": 4
+            },
+            "P": {
+              "safe_anchors": 5,
+              "success_to_A4": 5
+            }
+          }
+        },
+        {
+          "alone_outcome": "A3",
+          "component_cells": [
+            6
+          ],
+          "repair": {
+            "M": {
+              "safe_anchors": 5,
+              "success_to_A4": 5
+            },
+            "P": {
+              "safe_anchors": 5,
+              "success_to_A4": 5
+            }
+          }
+        }
+      ],
+      "growth_A4_safe_resources": {
+        "M": {
+          "safe_anchors": 4,
+          "success_to_A5": 4
+        },
+        "P": {
+          "safe_anchors": 5,
+          "success_to_A5": 5
+        }
+      },
+      "ring_n": 40
+    },
+    {
+      "A4_component_counts": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "A4_defect_counts": [
+        4,
+        5,
+        4,
+        5
+      ],
+      "A4_nclasses": 4,
+      "A4_period": 4,
+      "component_damage_A4": [
+        {
+          "alone_outcome": "A3",
+          "component_cells": [
+            0
+          ],
+          "repair": {
+            "M": {
+              "safe_anchors": 15,
+              "success_to_A4": 15
+            },
+            "P": {
+              "safe_anchors": 15,
+              "success_to_A4": 15
+            }
+          }
+        },
+        {
+          "alone_outcome": "A3",
+          "component_cells": [
+            2
+          ],
+          "repair": {
+            "M": {
+              "safe_anchors": 14,
+              "success_to_A4": 14
+            },
+            "P": {
+              "safe_anchors": 15,
+              "success_to_A4": 15
+            }
+          }
+        },
+        {
+          "alone_outcome": "A3",
+          "component_cells": [
+            4
+          ],
+          "repair": {
+            "M": {
+              "safe_anchors": 14,
+              "success_to_A4": 14
+            },
+            "P": {
+              "safe_anchors": 15,
+              "success_to_A4": 15
+            }
+          }
+        },
+        {
+          "alone_outcome": "A3",
+          "component_cells": [
+            6
+          ],
+          "repair": {
+            "M": {
+              "safe_anchors": 15,
+              "success_to_A4": 15
+            },
+            "P": {
+              "safe_anchors": 15,
+              "success_to_A4": 15
+            }
+          }
+        }
+      ],
+      "growth_A4_safe_resources": {
+        "M": {
+          "safe_anchors": 14,
+          "success_to_A5": 14
+        },
+        "P": {
+          "safe_anchors": 15,
+          "success_to_A5": 15
+        }
+      },
+      "ring_n": 80
+    },
+    {
+      "A4_component_counts": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "A4_defect_counts": [
+        4,
+        5,
+        4,
+        5
+      ],
+      "A4_nclasses": 4,
+      "A4_period": 4,
+      "component_damage_A4": [
+        {
+          "alone_outcome": "A3",
+          "component_cells": [
+            0
+          ],
+          "repair": {
+            "M": {
+              "safe_anchors": 25,
+              "success_to_A4": 25
+            },
+            "P": {
+              "safe_anchors": 25,
+              "success_to_A4": 25
+            }
+          }
+        },
+        {
+          "alone_outcome": "A3",
+          "component_cells": [
+            2
+          ],
+          "repair": {
+            "M": {
+              "safe_anchors": 24,
+              "success_to_A4": 24
+            },
+            "P": {
+              "safe_anchors": 25,
+              "success_to_A4": 25
+            }
+          }
+        },
+        {
+          "alone_outcome": "A3",
+          "component_cells": [
+            4
+          ],
+          "repair": {
+            "M": {
+              "safe_anchors": 24,
+              "success_to_A4": 24
+            },
+            "P": {
+              "safe_anchors": 25,
+              "success_to_A4": 25
+            }
+          }
+        },
+        {
+          "alone_outcome": "A3",
+          "component_cells": [
+            6
+          ],
+          "repair": {
+            "M": {
+              "safe_anchors": 25,
+              "success_to_A4": 25
+            },
+            "P": {
+              "safe_anchors": 25,
+              "success_to_A4": 25
+            }
+          }
+        }
+      ],
+      "growth_A4_safe_resources": {
+        "M": {
+          "safe_anchors": 24,
+          "success_to_A5": 24
+        },
+        "P": {
+          "safe_anchors": 25,
+          "success_to_A5": 25
+        }
+      },
+      "ring_n": 120
+    }
+  ],
+  "single_cell_maps": {
+    "A4": {
+      "by_cell": [
+        {
+          "cell": 0,
+          "outcome": "A3"
+        },
+        {
+          "cell": 1,
+          "outcome": "OTHER(p=80,k=2,dc=6-6,cc=3-3)"
+        },
+        {
+          "cell": 2,
+          "outcome": "A3"
+        },
+        {
+          "cell": 3,
+          "outcome": "OTHER(p=4,k=4,dc=40-44,cc=18-22)"
+        },
+        {
+          "cell": 4,
+          "outcome": "A3"
+        },
+        {
+          "cell": 5,
+          "outcome": "OTHER(p=80,k=2,dc=6-6,cc=3-3)"
+        },
+        {
+          "cell": 6,
+          "outcome": "A3"
+        },
+        {
+          "cell": 7,
+          "outcome": "OTHER(p=80,k=2,dc=8-8,cc=4-4)"
+        },
+        {
+          "cell": 8,
+          "outcome": "A5"
+        },
+        {
+          "cell": 9,
+          "outcome": "OTHER(p=80,k=2,dc=10-10,cc=5-5)"
+        },
+        {
+          "cell": 10,
+          "outcome": "A5"
+        },
+        {
+          "cell": 11,
+          "outcome": "OTHER(p=4,k=4,dc=40-44,cc=18-22)"
+        },
+        {
+          "cell": 12,
+          "outcome": "A4"
+        },
+        {
+          "cell": 13,
+          "outcome": "A7"
+        },
+        {
+          "cell": 14,
+          "outcome": "A4"
+        },
+        {
+          "cell": 15,
+          "outcome": "A6"
+        },
+        {
+          "cell": 16,
+          "outcome": "A4"
+        },
+        {
+          "cell": 17,
+          "outcome": "A6"
+        },
+        {
+          "cell": 18,
+          "outcome": "A4"
+        },
+        {
+          "cell": 19,
+          "outcome": "A6"
+        },
+        {
+          "cell": 20,
+          "outcome": "A4"
+        },
+        {
+          "cell": 21,
+          "outcome": "A6"
+        },
+        {
+          "cell": 22,
+          "outcome": "A4"
+        },
+        {
+          "cell": 23,
+          "outcome": "A6"
+        },
+        {
+          "cell": 24,
+          "outcome": "A4"
+        },
+        {
+          "cell": 25,
+          "outcome": "A6"
+        },
+        {
+          "cell": 26,
+          "outcome": "A4"
+        },
+        {
+          "cell": 27,
+          "outcome": "A6"
+        },
+        {
+          "cell": 28,
+          "outcome": "A4"
+        },
+        {
+          "cell": 29,
+          "outcome": "A6"
+        },
+        {
+          "cell": 30,
+          "outcome": "A4"
+        },
+        {
+          "cell": 31,
+          "outcome": "A6"
+        },
+        {
+          "cell": 32,
+          "outcome": "A4"
+        },
+        {
+          "cell": 33,
+          "outcome": "A6"
+        },
+        {
+          "cell": 34,
+          "outcome": "A4"
+        },
+        {
+          "cell": 35,
+          "outcome": "A6"
+        },
+        {
+          "cell": 36,
+          "outcome": "A4"
+        },
+        {
+          "cell": 37,
+          "outcome": "A6"
+        },
+        {
+          "cell": 38,
+          "outcome": "A4"
+        },
+        {
+          "cell": 39,
+          "outcome": "A6"
+        },
+        {
+          "cell": 40,
+          "outcome": "A4"
+        },
+        {
+          "cell": 41,
+          "outcome": "A6"
+        },
+        {
+          "cell": 42,
+          "outcome": "A4"
+        },
+        {
+          "cell": 43,
+          "outcome": "A6"
+        },
+        {
+          "cell": 44,
+          "outcome": "A4"
+        },
+        {
+          "cell": 45,
+          "outcome": "A6"
+        },
+        {
+          "cell": 46,
+          "outcome": "A4"
+        },
+        {
+          "cell": 47,
+          "outcome": "A6"
+        },
+        {
+          "cell": 48,
+          "outcome": "A4"
+        },
+        {
+          "cell": 49,
+          "outcome": "A6"
+        },
+        {
+          "cell": 50,
+          "outcome": "A4"
+        },
+        {
+          "cell": 51,
+          "outcome": "A6"
+        },
+        {
+          "cell": 52,
+          "outcome": "A4"
+        },
+        {
+          "cell": 53,
+          "outcome": "A6"
+        },
+        {
+          "cell": 54,
+          "outcome": "A4"
+        },
+        {
+          "cell": 55,
+          "outcome": "A6"
+        },
+        {
+          "cell": 56,
+          "outcome": "A4"
+        },
+        {
+          "cell": 57,
+          "outcome": "A6"
+        },
+        {
+          "cell": 58,
+          "outcome": "A4"
+        },
+        {
+          "cell": 59,
+          "outcome": "A6"
+        },
+        {
+          "cell": 60,
+          "outcome": "A4"
+        },
+        {
+          "cell": 61,
+          "outcome": "A6"
+        },
+        {
+          "cell": 62,
+          "outcome": "A4"
+        },
+        {
+          "cell": 63,
+          "outcome": "A6"
+        },
+        {
+          "cell": 64,
+          "outcome": "A4"
+        },
+        {
+          "cell": 65,
+          "outcome": "A6"
+        },
+        {
+          "cell": 66,
+          "outcome": "A4"
+        },
+        {
+          "cell": 67,
+          "outcome": "A6"
+        },
+        {
+          "cell": 68,
+          "outcome": "A4"
+        },
+        {
+          "cell": 69,
+          "outcome": "A6"
+        },
+        {
+          "cell": 70,
+          "outcome": "A4"
+        },
+        {
+          "cell": 71,
+          "outcome": "A6"
+        },
+        {
+          "cell": 72,
+          "outcome": "A4"
+        },
+        {
+          "cell": 73,
+          "outcome": "A6"
+        },
+        {
+          "cell": 74,
+          "outcome": "A4"
+        },
+        {
+          "cell": 75,
+          "outcome": "OTHER(p=80,k=2,dc=12-12,cc=6-6)"
+        },
+        {
+          "cell": 76,
+          "outcome": "A5"
+        },
+        {
+          "cell": 77,
+          "outcome": "OTHER(p=80,k=2,dc=10-10,cc=5-5)"
+        },
+        {
+          "cell": 78,
+          "outcome": "A5"
+        },
+        {
+          "cell": 79,
+          "outcome": "A4"
+        }
+      ],
+      "cells_scanned": 80,
+      "cycle_start_t": 0,
+      "defect_cell_outcomes": [
+        {
+          "cell": 0,
+          "outcome": "A3"
+        },
+        {
+          "cell": 2,
+          "outcome": "A3"
+        },
+        {
+          "cell": 4,
+          "outcome": "A3"
+        },
+        {
+          "cell": 6,
+          "outcome": "A3"
+        }
+      ],
+      "defect_cells": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "order": 4,
+      "outcome_counts": {
+        "A3": 4,
+        "A4": 33,
+        "A5": 4,
+        "A6": 30,
+        "A7": 1,
+        "OTHER": 8
+      },
+      "outcome_signature_counts": {
+        "A3": 4,
+        "A4": 33,
+        "A5": 4,
+        "A6": 30,
+        "A7": 1,
+        "OTHER(p=4,k=4,dc=40-44,cc=18-22)": 2,
+        "OTHER(p=80,k=2,dc=10-10,cc=5-5)": 2,
+        "OTHER(p=80,k=2,dc=12-12,cc=6-6)": 1,
+        "OTHER(p=80,k=2,dc=6-6,cc=3-3)": 2,
+        "OTHER(p=80,k=2,dc=8-8,cc=4-4)": 1
+      },
+      "ring_n": 80
+    },
+    "A6": {
+      "by_cell": [
+        {
+          "cell": 0,
+          "outcome": "A5"
+        },
+        {
+          "cell": 1,
+          "outcome": "OTHER(p=80,k=2,dc=10-10,cc=5-5)"
+        },
+        {
+          "cell": 2,
+          "outcome": "A5"
+        },
+        {
+          "cell": 3,
+          "outcome": "OTHER(p=80,k=2,dc=8-8,cc=4-4)"
+        },
+        {
+          "cell": 4,
+          "outcome": "A6"
+        },
+        {
+          "cell": 5,
+          "outcome": "A3"
+        },
+        {
+          "cell": 6,
+          "outcome": "A6"
+        },
+        {
+          "cell": 7,
+          "outcome": "OTHER(p=80,k=2,dc=6-6,cc=3-3)"
+        },
+        {
+          "cell": 8,
+          "outcome": "A5"
+        },
+        {
+          "cell": 9,
+          "outcome": "OTHER(p=80,k=2,dc=10-10,cc=5-5)"
+        },
+        {
+          "cell": 10,
+          "outcome": "A5"
+        },
+        {
+          "cell": 11,
+          "outcome": "OTHER(p=80,k=2,dc=12-12,cc=6-6)"
+        },
+        {
+          "cell": 12,
+          "outcome": "A7"
+        },
+        {
+          "cell": 13,
+          "outcome": "OTHER(p=80,k=2,dc=14-14,cc=7-7)"
+        },
+        {
+          "cell": 14,
+          "outcome": "A7"
+        },
+        {
+          "cell": 15,
+          "outcome": "OTHER(p=80,k=2,dc=10-10,cc=5-5)"
+        },
+        {
+          "cell": 16,
+          "outcome": "A6"
+        },
+        {
+          "cell": 17,
+          "outcome": "A9"
+        },
+        {
+          "cell": 18,
+          "outcome": "A6"
+        },
+        {
+          "cell": 19,
+          "outcome": "A8"
+        },
+        {
+          "cell": 20,
+          "outcome": "A6"
+        },
+        {
+          "cell": 21,
+          "outcome": "A8"
+        },
+        {
+          "cell": 22,
+          "outcome": "A6"
+        },
+        {
+          "cell": 23,
+          "outcome": "A8"
+        },
+        {
+          "cell": 24,
+          "outcome": "A6"
+        },
+        {
+          "cell": 25,
+          "outcome": "A8"
+        },
+        {
+          "cell": 26,
+          "outcome": "A6"
+        },
+        {
+          "cell": 27,
+          "outcome": "A8"
+        },
+        {
+          "cell": 28,
+          "outcome": "A6"
+        },
+        {
+          "cell": 29,
+          "outcome": "A8"
+        },
+        {
+          "cell": 30,
+          "outcome": "A6"
+        },
+        {
+          "cell": 31,
+          "outcome": "A8"
+        },
+        {
+          "cell": 32,
+          "outcome": "A6"
+        },
+        {
+          "cell": 33,
+          "outcome": "A8"
+        },
+        {
+          "cell": 34,
+          "outcome": "A6"
+        },
+        {
+          "cell": 35,
+          "outcome": "A8"
+        },
+        {
+          "cell": 36,
+          "outcome": "A6"
+        },
+        {
+          "cell": 37,
+          "outcome": "A8"
+        },
+        {
+          "cell": 38,
+          "outcome": "A6"
+        },
+        {
+          "cell": 39,
+          "outcome": "A8"
+        },
+        {
+          "cell": 40,
+          "outcome": "A6"
+        },
+        {
+          "cell": 41,
+          "outcome": "A8"
+        },
+        {
+          "cell": 42,
+          "outcome": "A6"
+        },
+        {
+          "cell": 43,
+          "outcome": "A8"
+        },
+        {
+          "cell": 44,
+          "outcome": "A6"
+        },
+        {
+          "cell": 45,
+          "outcome": "A8"
+        },
+        {
+          "cell": 46,
+          "outcome": "A6"
+        },
+        {
+          "cell": 47,
+          "outcome": "A8"
+        },
+        {
+          "cell": 48,
+          "outcome": "A6"
+        },
+        {
+          "cell": 49,
+          "outcome": "A8"
+        },
+        {
+          "cell": 50,
+          "outcome": "A6"
+        },
+        {
+          "cell": 51,
+          "outcome": "A8"
+        },
+        {
+          "cell": 52,
+          "outcome": "A6"
+        },
+        {
+          "cell": 53,
+          "outcome": "A8"
+        },
+        {
+          "cell": 54,
+          "outcome": "A6"
+        },
+        {
+          "cell": 55,
+          "outcome": "A8"
+        },
+        {
+          "cell": 56,
+          "outcome": "A6"
+        },
+        {
+          "cell": 57,
+          "outcome": "A8"
+        },
+        {
+          "cell": 58,
+          "outcome": "A6"
+        },
+        {
+          "cell": 59,
+          "outcome": "A8"
+        },
+        {
+          "cell": 60,
+          "outcome": "A6"
+        },
+        {
+          "cell": 61,
+          "outcome": "A8"
+        },
+        {
+          "cell": 62,
+          "outcome": "A6"
+        },
+        {
+          "cell": 63,
+          "outcome": "A8"
+        },
+        {
+          "cell": 64,
+          "outcome": "A6"
+        },
+        {
+          "cell": 65,
+          "outcome": "A8"
+        },
+        {
+          "cell": 66,
+          "outcome": "A6"
+        },
+        {
+          "cell": 67,
+          "outcome": "A8"
+        },
+        {
+          "cell": 68,
+          "outcome": "A6"
+        },
+        {
+          "cell": 69,
+          "outcome": "A8"
+        },
+        {
+          "cell": 70,
+          "outcome": "A6"
+        },
+        {
+          "cell": 71,
+          "outcome": "A8"
+        },
+        {
+          "cell": 72,
+          "outcome": "A6"
+        },
+        {
+          "cell": 73,
+          "outcome": "A8"
+        },
+        {
+          "cell": 74,
+          "outcome": "A6"
+        },
+        {
+          "cell": 75,
+          "outcome": "OTHER(p=80,k=2,dc=16-16,cc=8-8)"
+        },
+        {
+          "cell": 76,
+          "outcome": "A7"
+        },
+        {
+          "cell": 77,
+          "outcome": "OTHER(p=80,k=2,dc=14-14,cc=7-7)"
+        },
+        {
+          "cell": 78,
+          "outcome": "A7"
+        },
+        {
+          "cell": 79,
+          "outcome": "A6"
+        }
+      ],
+      "cells_scanned": 80,
+      "cycle_start_t": 0,
+      "defect_cell_outcomes": [
+        {
+          "cell": 0,
+          "outcome": "A5"
+        },
+        {
+          "cell": 2,
+          "outcome": "A5"
+        },
+        {
+          "cell": 4,
+          "outcome": "A6"
+        },
+        {
+          "cell": 6,
+          "outcome": "A6"
+        },
+        {
+          "cell": 8,
+          "outcome": "A5"
+        },
+        {
+          "cell": 10,
+          "outcome": "A5"
+        }
+      ],
+      "defect_cells": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10
+      ],
+      "order": 6,
+      "outcome_counts": {
+        "A3": 1,
+        "A5": 4,
+        "A6": 33,
+        "A7": 4,
+        "A8": 28,
+        "A9": 1,
+        "OTHER": 9
+      },
+      "outcome_signature_counts": {
+        "A3": 1,
+        "A5": 4,
+        "A6": 33,
+        "A7": 4,
+        "A8": 28,
+        "A9": 1,
+        "OTHER(p=80,k=2,dc=10-10,cc=5-5)": 3,
+        "OTHER(p=80,k=2,dc=12-12,cc=6-6)": 1,
+        "OTHER(p=80,k=2,dc=14-14,cc=7-7)": 2,
+        "OTHER(p=80,k=2,dc=16-16,cc=8-8)": 1,
+        "OTHER(p=80,k=2,dc=6-6,cc=3-3)": 1,
+        "OTHER(p=80,k=2,dc=8-8,cc=4-4)": 1
+      },
+      "ring_n": 80
+    }
+  },
+  "stepper_verification": {
+    "checks": 434,
+    "failures": []
+  },
+  "sustained_protocols": {
+    "all_M": {
+      "cell_step_cost": 12400,
+      "damage_cells_flipped": 4,
+      "damage_events": 4,
+      "ok": true,
+      "recovery_steps_total": 144,
+      "resource_cells_flipped": 8,
+      "resource_uptake_events": 4,
+      "rounds": [
+        {
+          "component_cells": [
+            0
+          ],
+          "component_count_after_recovery": 4,
+          "cycle_phase_at_damage": 0,
+          "recovery_steps": 9,
+          "resource_cells": [
+            17,
+            18
+          ],
+          "resource_species": "M",
+          "round": 0,
+          "safe_anchor": 4,
+          "state_sha256": "5de9a224e114815463cc59851ce4bf64ca9d5acdb449fb6309a3dba0852dc966",
+          "t_damage": 0
+        },
+        {
+          "component_cells": [
+            2
+          ],
+          "component_count_after_recovery": 4,
+          "cycle_phase_at_damage": 0,
+          "recovery_steps": 61,
+          "resource_cells": [
+            71,
+            72
+          ],
+          "resource_species": "M",
+          "round": 1,
+          "safe_anchor": 0,
+          "state_sha256": "4f534aac0c34acc85cf5a579d95e4440f570091980668a5e898c03e15f251613",
+          "t_damage": 10
+        },
+        {
+          "component_cells": [
+            4
+          ],
+          "component_count_after_recovery": 4,
+          "cycle_phase_at_damage": 0,
+          "recovery_steps": 9,
+          "resource_cells": [
+            21,
+            22
+          ],
+          "resource_species": "M",
+          "round": 2,
+          "safe_anchor": 3,
+          "state_sha256": "ca56d6b6c9f69a65fcee59a0062190e09f49402842e074edf567edaf3461470d",
+          "t_damage": 72
+        },
+        {
+          "component_cells": [
+            6
+          ],
+          "component_count_after_recovery": 4,
+          "cycle_phase_at_damage": 0,
+          "recovery_steps": 65,
+          "resource_cells": [
+            79,
+            0
+          ],
+          "resource_species": "M",
+          "round": 3,
+          "safe_anchor": 0,
+          "state_sha256": "97c9e653e341275f9f1e244f9e8a77d42853764f35abb4ab00bb837e30ef7afd",
+          "t_damage": 82
+        }
+      ],
+      "rounds_completed": 4,
+      "rounds_requested": 4,
+      "species_sequence": [
+        "M",
+        "M",
+        "M",
+        "M"
+      ],
+      "tail_persistence_checks": 8,
+      "tail_persistence_total": 8,
+      "total_evolution_steps": 155,
+      "trajectory_sha256": "0260c475aa8d457ec04c46c202e1b9f5a098abb88ec3991b7775a0d5613d4c9b",
+      "wait_steps_total": 3
+    },
+    "alternating_MP": {
+      "cell_step_cost": 12560,
+      "damage_cells_flipped": 4,
+      "damage_events": 4,
+      "ok": true,
+      "recovery_steps_total": 146,
+      "resource_cells_flipped": 8,
+      "resource_uptake_events": 4,
+      "rounds": [
+        {
+          "component_cells": [
+            0
+          ],
+          "component_count_after_recovery": 4,
+          "cycle_phase_at_damage": 0,
+          "recovery_steps": 9,
+          "resource_cells": [
+            17,
+            18
+          ],
+          "resource_species": "M",
+          "round": 0,
+          "safe_anchor": 4,
+          "state_sha256": "5de9a224e114815463cc59851ce4bf64ca9d5acdb449fb6309a3dba0852dc966",
+          "t_damage": 0
+        },
+        {
+          "component_cells": [
+            2
+          ],
+          "component_count_after_recovery": 4,
+          "cycle_phase_at_damage": 0,
+          "recovery_steps": 65,
+          "resource_cells": [
+            16,
+            17
+          ],
+          "resource_species": "P",
+          "round": 1,
+          "safe_anchor": 1,
+          "state_sha256": "b72e08b4d91530fb8add788ec34c09eb342f0db04fef036dd1745b8661c4fe29",
+          "t_damage": 10
+        },
+        {
+          "component_cells": [
+            2
+          ],
+          "component_count_after_recovery": 4,
+          "cycle_phase_at_damage": 2,
+          "recovery_steps": 7,
+          "resource_cells": [
+            17,
+            18
+          ],
+          "resource_species": "M",
+          "round": 2,
+          "safe_anchor": 3,
+          "state_sha256": "4f534aac0c34acc85cf5a579d95e4440f570091980668a5e898c03e15f251613",
+          "t_damage": 76
+        },
+        {
+          "component_cells": [
+            4
+          ],
+          "component_count_after_recovery": 4,
+          "cycle_phase_at_damage": 0,
+          "recovery_steps": 65,
+          "resource_cells": [
+            18,
+            19
+          ],
+          "resource_species": "P",
+          "round": 3,
+          "safe_anchor": 3,
+          "state_sha256": "7cf5dd0b114ec40decaed234d4ea4c41e6f21d1749e5e73b37556c04793037d7",
+          "t_damage": 84
+        }
+      ],
+      "rounds_completed": 4,
+      "rounds_requested": 4,
+      "species_sequence": [
+        "M",
+        "P",
+        "M",
+        "P"
+      ],
+      "tail_persistence_checks": 8,
+      "tail_persistence_total": 8,
+      "total_evolution_steps": 157,
+      "trajectory_sha256": "161b5344aa533fcbad0539770341e375e535978ab0b5069224faeab611c4eb13",
+      "wait_steps_total": 3
+    }
+  }
+}

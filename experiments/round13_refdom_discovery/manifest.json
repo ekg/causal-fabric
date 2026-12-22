@@ -1,0 +1,121 @@
+{
+  "command": "python3 -m experiments.round13_refdom_discovery.run_all",
+  "lane": "round13_refdom_discovery",
+  "parameters": {
+    "caps": {
+      "composite_max_domain_len": 16,
+      "corpus_horizon": 240,
+      "corpus_ring_n": 56,
+      "corpus_seed_formula": "seed = rule + offset",
+      "corpus_seed_offsets": [
+        0,
+        1000,
+        2000
+      ],
+      "corpus_times": [
+        217,
+        218,
+        219,
+        220,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        228,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        236,
+        237,
+        238,
+        239,
+        240
+      ],
+      "corpus_window": 24,
+      "interface_template_cap": 12,
+      "min_domain_len": 4,
+      "orbit_class_cap": 400,
+      "p_max": 14,
+      "phase_candidate_cap": 6000,
+      "phase_period_cap": 128,
+      "velocity_q_cap": 64,
+      "vocab_cap": 12,
+      "vocab_sensitivity_caps": [
+        4,
+        8,
+        12,
+        16,
+        24
+      ],
+      "witness_horizon": 420,
+      "witness_ring_n": 1120,
+      "witness_sample_times": [
+        0,
+        84,
+        168,
+        252,
+        336,
+        420
+      ]
+    },
+    "panel": [
+      {
+        "role": "required_primary_ether_and_gliders",
+        "rule": 110
+      },
+      {
+        "role": "required_temporal_cycle_ether",
+        "rule": 54
+      },
+      {
+        "role": "required_shift_ether_domain_walls",
+        "rule": 184
+      },
+      {
+        "role": "required_chaotic",
+        "rule": 30
+      },
+      {
+        "role": "required_chaotic",
+        "rule": 45
+      },
+      {
+        "role": "required_chaotic",
+        "rule": 22
+      },
+      {
+        "role": "required_additive",
+        "rule": 90
+      },
+      {
+        "role": "negative_trivial_fixed_0",
+        "rule": 0
+      },
+      {
+        "role": "negative_trivial_fixed_1",
+        "rule": 255
+      },
+      {
+        "role": "negative_trivial_fixed_0",
+        "rule": 8
+      }
+    ]
+  },
+  "results_file": "data/results.json",
+  "results_sha256": "545fc6534e8b793a6e5417194ba653083138ee0294dc7be4163843fb1499b8cb",
+  "source_sha256": {
+    "experiments/round13_refdom_discovery/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/round13_refdom_discovery/claims.tsv": "a3cc0b0e253b21c42a84467be4d6284ec269052fa30cb2ecce39906308e2c2e5",
+    "experiments/round13_refdom_discovery/core.py": "8f601b8a15ffa946477f9ea76be885acd8fa4d03dbeb44e1d964b48c3baa5457",
+    "experiments/round13_refdom_discovery/notes.md": "e0f430cd29dfdb45418b69a4a0cbf1174bc2c57729ea96adb522a1f75ece47a3",
+    "experiments/round13_refdom_discovery/run_all.py": "714c6d8b86bc66d4b70efe2952eba8b1098e49a8b0e0ac4f4e94732464c455e5",
+    "tests/test_round13_refdom_discovery.py": "d4a9245d928e24c0ee9bf94163f531b04114c41c1e31be2bdf556fef8f57f747"
+  }
+}

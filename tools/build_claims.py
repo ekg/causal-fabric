@@ -143,6 +143,20 @@ ID_PREFIX = {
     "experiments/round10_sr_adv/claims.tsv": "R10SRADV-",
     "experiments/round10_qm_adv/claims.tsv": "R10QMADV-",
     "experiments/round10_spec_adv/claims.tsv": "R10SPECADV-",
+    "experiments/round11_vacuum_discovery/claims.tsv": "R11VAC-",
+    "experiments/round11_object_discovery/claims.tsv": "R11OBJDISC-",
+    "experiments/round11_rule110_catalog/claims.tsv": "R11R110CAT-",
+    "experiments/round11_collisions/claims.tsv": "R11COLL-",
+    "experiments/round11_conserved/claims.tsv": "R11CONS-",
+    "experiments/round11_simulator/claims.tsv": "R11SIM-",
+    "experiments/round11_rule110_long/claims.tsv": "R11LONG-",
+    "experiments/round11_intrinsic_boundaries/claims.tsv": "R11INTB-",
+    "sources/round11_claims.tsv": "R11SOURCE-",
+    "proofs/lean/round11/claims.tsv": "R11LEAN-",
+    "experiments/round11_bench/claims.tsv": "R11BENCH-",
+    "experiments/round11_adv/claims.tsv": "R11ADV-",
+    "experiments/round11_sim_intrinsic_adv/claims.tsv": "R11SIADV-",
+    "experiments/round11_spec_adv/claims.tsv": "R11SPECADV-",
 }
 
 LEDGERS = [
@@ -282,6 +296,20 @@ LEDGERS = [
     "experiments/round10_sr_adv/claims.tsv",
     "experiments/round10_qm_adv/claims.tsv",
     "experiments/round10_spec_adv/claims.tsv",
+    "experiments/round11_vacuum_discovery/claims.tsv",
+    "experiments/round11_object_discovery/claims.tsv",
+    "experiments/round11_rule110_catalog/claims.tsv",
+    "experiments/round11_collisions/claims.tsv",
+    "experiments/round11_conserved/claims.tsv",
+    "experiments/round11_simulator/claims.tsv",
+    "experiments/round11_rule110_long/claims.tsv",
+    "experiments/round11_intrinsic_boundaries/claims.tsv",
+    "sources/round11_claims.tsv",
+    "proofs/lean/round11/claims.tsv",
+    "experiments/round11_bench/claims.tsv",
+    "experiments/round11_adv/claims.tsv",
+    "experiments/round11_sim_intrinsic_adv/claims.tsv",
+    "experiments/round11_spec_adv/claims.tsv",
 ]
 
 

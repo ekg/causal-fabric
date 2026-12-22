@@ -1,0 +1,1103 @@
+{
+  "certificates": [
+    {
+      "adversarial_audit": {
+        "artifact": {
+          "path": "experiments/round7_adversarial/results.json",
+          "sha256": "9bb8198e9af98f1cfe9224863c067a1421a6d7ba493139fde16fccd10ec74745"
+        },
+        "claim_ref": {
+          "id": "L9R7-C31",
+          "ledger": "experiments/round7_adversarial/claims.tsv",
+          "ledger_sha256": "38c52223f9afcf897b61d438e57deb36d6d0cfff1bca86e4806acdcd90e2b489",
+          "statement_sha256": "7e16692452c33e5b7ac646fd6b4350325e843cc9c23c7331ef80aa39f8b6bba1",
+          "status": "independently reproduced"
+        },
+        "verdict": "independently_reproduced"
+      },
+      "assumptions": [
+        "rule is one of the 16 affine elementary rules under f_r(l,c,h)=(r>>(4l+2c+h))&1",
+        "grammar is canonical dyadic: power-of-two root and equal-size children",
+        "model is periodic ring of power-of-two width or zero-padded infinite line, not fixed-zero open boundary",
+        "T is binary and all reported checks use exact GF(2)/integer arithmetic"
+      ],
+      "certificate_id": "X5-A-ALG-DYADIC-SLP",
+      "claim_refs": [
+        {
+          "id": "L7-L5-C4",
+          "ledger": "experiments/round7_slp_algorithms/claims.tsv",
+          "ledger_sha256": "837e5e673511bfd80080ab9f7ea167ec3a229e33a99db574aeea04d356aeb8d1",
+          "statement_sha256": "7ec0b69afd541ad212620646f1049a29e7c5709eaa733df8d982b1337706edf6",
+          "status": "proved"
+        },
+        {
+          "id": "L7-L5-C8",
+          "ledger": "experiments/round7_slp_algorithms/claims.tsv",
+          "ledger_sha256": "837e5e673511bfd80080ab9f7ea167ec3a229e33a99db574aeea04d356aeb8d1",
+          "statement_sha256": "60aa61e525ca34e194aead4ca07faed8b8eff228a81045eedf1376d0da6b5f90",
+          "status": "proved"
+        }
+      ],
+      "data_files": [
+        {
+          "path": "experiments/round7_slp_algorithms/data/results.json",
+          "sha256": "8408efa011205636e8b4e5a2c02703c6d4b874cbd122eed184fa428219c1d9e5"
+        },
+        {
+          "path": "experiments/round7_slp_algorithms/manifest.json",
+          "sha256": "14902f2938e1fd266d63ad85c2c2694101304f6d2743bacd35b62f14c7bb6960"
+        }
+      ],
+      "implementation_files": [
+        {
+          "path": "experiments/round7_slp_algorithms/core.py",
+          "sha256": "48be142c69543435f8b2ebce9e6c092a6631a8583c99fa3ed3b921c18f9c6de4"
+        },
+        {
+          "path": "experiments/round7_slp_algorithms/checks.py",
+          "sha256": "1b93d4f06a03e433e5464956ef54c8d5561e6f1f3ae04bab8256c30e544fb2fe"
+        }
+      ],
+      "kind": "algorithm",
+      "model_scope": "fixed affine elementary CA rule; canonical dyadic binary SLP of g nodes with root N=2^H on a ring or zero-padded infinite line; target cell i and binary T; exact GF(2) 4x4 matrix transition; bounded checks are supporting evidence only",
+      "novelty_audit": {
+        "artifact": {
+          "path": "sources/round7_findings.md",
+          "sha256": "542a0194f6d03915cafe83a8be3eb01c965d64e5b21109fd39adc9e5485fb231"
+        },
+        "claim_ref": {
+          "id": "R7-C26",
+          "ledger": "sources/round7_claims.tsv",
+          "ledger_sha256": "ec92bba416056903d9cdddd6ed885539fcde9c46e7b5b9d929f34086a23e6d57",
+          "statement_sha256": "3039f68a04d079f454994afc3f130cd42da10277189914afb362f4412246bebf",
+          "status": "conjectural"
+        },
+        "excerpt": "This is a search-based absence, not proof of novelty.",
+        "section": "B9",
+        "verdict": "search_based_novelty_gap"
+      },
+      "proof_files": [
+        {
+          "path": "experiments/round7_slp_algorithms/notes.md",
+          "sha256": "b070ac5617fba483ea64565fcaaa72b5cefb46c9dd6085b332396010f5e07c2e"
+        }
+      ],
+      "status": "proved",
+      "target": "A",
+      "test_invocations": [
+        {
+          "expected": "pass",
+          "node": "tests/test_round7_slp_algorithms.py::test_large_delta_fast_path_matches_exact_formulas_and_ratios",
+          "test_file_sha256": "e55c8f2c6bc486536f99c46e43a28c3648ce25ebdecbddc63d2ab895a046cbaa"
+        },
+        {
+          "expected": "pass",
+          "node": "tests/test_round7_slp_algorithms.py::test_examples_agreement_and_ratios_shape",
+          "test_file_sha256": "e55c8f2c6bc486536f99c46e43a28c3648ce25ebdecbddc63d2ab895a046cbaa"
+        }
+      ],
+      "theorem_ids": [],
+      "title": "Canonical-dyadic affine SLP query algorithm with exact finite checks"
+    },
+    {
+      "adversarial_audit": {
+        "artifact": {
+          "path": "experiments/round7_adversarial/results.json",
+          "sha256": "9bb8198e9af98f1cfe9224863c067a1421a6d7ba493139fde16fccd10ec74745"
+        },
+        "claim_ref": {
+          "id": "L9R7-C19",
+          "ledger": "experiments/round7_adversarial/claims.tsv",
+          "ledger_sha256": "38c52223f9afcf897b61d438e57deb36d6d0cfff1bca86e4806acdcd90e2b489",
+          "statement_sha256": "58d7c06d3544a5c77451c74061e5bc860ec0308213053d1127c968cd46a211bd",
+          "status": "refuted"
+        },
+        "verdict": "refutation_confirmed"
+      },
+      "assumptions": [
+        "additive Rule 90 under f_r(l,c,h)=(r>>(4l+2c+h))&1 on wide periodic ring",
+        "ring width is large enough that offsets do not collide (wide-ring model)",
+        "claim refutes explicit term enumeration as polylog; it does not prove an arbitrary-SLP lower bound"
+      ],
+      "certificate_id": "X5-A-CEX-FROBENIUS-SUPPORT",
+      "claim_refs": [
+        {
+          "id": "L9R7-C19",
+          "ledger": "experiments/round7_adversarial/claims.tsv",
+          "ledger_sha256": "38c52223f9afcf897b61d438e57deb36d6d0cfff1bca86e4806acdcd90e2b489",
+          "statement_sha256": "58d7c06d3544a5c77451c74061e5bc860ec0308213053d1127c968cd46a211bd",
+          "status": "refuted"
+        }
+      ],
+      "counterexample": {
+        "claimed_outcome": "explicit Frobenius term enumeration is polynomial in log T",
+        "instance": {
+          "L": 10,
+          "T": 1023,
+          "T_binary": "1111111111",
+          "rule": 90,
+          "support_size": 1024,
+          "wide_ring": true
+        },
+        "observed_outcome": "support size is 2^L = T+1 = 1024 at L=10",
+        "refuted_claim_id": "L9R7-C19",
+        "summary": "Explicit Frobenius support grows exponentially in log T at T=2^L-1."
+      },
+      "data_files": [
+        {
+          "path": "experiments/round7_adversarial/results.json",
+          "sha256": "9bb8198e9af98f1cfe9224863c067a1421a6d7ba493139fde16fccd10ec74745"
+        }
+      ],
+      "implementation_files": [
+        {
+          "path": "experiments/round7_adversarial/slp_audit.py",
+          "sha256": "00814437a7ccf88e5a6e39d5f14f820524885624c30e8c2da1f242a5ecba74ba"
+        }
+      ],
+      "kind": "counterexample",
+      "model_scope": "wide periodic ring with additive Rule 90; explicit Frobenius monomial/shift-DAG term enumeration at T=2^L-1; exact support counts L=1..12",
+      "novelty_audit": {
+        "artifact": {
+          "path": "sources/round7_findings.md",
+          "sha256": "542a0194f6d03915cafe83a8be3eb01c965d64e5b21109fd39adc9e5485fb231"
+        },
+        "claim_ref": {
+          "id": "R7-C14",
+          "ledger": "sources/round7_claims.tsv",
+          "ledger_sha256": "ec92bba416056903d9cdddd6ed885539fcde9c46e7b5b9d929f34086a23e6d57",
+          "statement_sha256": "5774a842a0c91b1585b3b6df57c1b8cd70bb9501ea576904baf92088d3121817",
+          "status": "conjectural"
+        },
+        "excerpt": "the number of terms is not bounded by any polynomial in",
+        "section": "B2",
+        "verdict": "prior_art_boundary_recorded"
+      },
+      "proof_files": [
+        {
+          "path": "experiments/round7_adversarial/notes.md",
+          "sha256": "6180814a2dc373c3b836f901e4203369919578af6567fae1f511fa8be1ef05ce"
+        }
+      ],
+      "status": "refuted",
+      "target": "A",
+      "test_invocations": [
+        {
+          "expected": "pass",
+          "node": "tests/test_round7_adversarial.py::test_frobenius_support_scaling_and_closed_forms",
+          "test_file_sha256": "a6d87bfb604b46233a963d60a1d3ac5b5a31e25d8a4a5daa1770a6b632f203ab"
+        }
+      ],
+      "theorem_ids": [],
+      "title": "Explicit Frobenius term enumeration has support 2^popcount(T)=T+1"
+    },
+    {
+      "adversarial_audit": {
+        "artifact": {
+          "path": "experiments/round7_adversarial/results.json",
+          "sha256": "9bb8198e9af98f1cfe9224863c067a1421a6d7ba493139fde16fccd10ec74745"
+        },
+        "claim_ref": {
+          "id": "L9R7-C16",
+          "ledger": "experiments/round7_adversarial/claims.tsv",
+          "ledger_sha256": "38c52223f9afcf897b61d438e57deb36d6d0cfff1bca86e4806acdcd90e2b489",
+          "statement_sha256": "c49f4428de78ba1f1a78794a52f84c56c9945e94f7dbced43a9bf00f4d79ac5c",
+          "status": "refuted"
+        },
+        "verdict": "refutation_confirmed"
+      },
+      "assumptions": [
+        "open block cells outside [0,N) are fixed to zero at every time step",
+        "periodic-ring formula dropping out-of-range terms does not commute across boundaries",
+        "counterexample is an exact finite instance, not an asymptotic claim"
+      ],
+      "certificate_id": "X5-A-CEX-OPEN-BOUNDARY-TRUNCATION",
+      "claim_refs": [
+        {
+          "id": "L9R7-C16",
+          "ledger": "experiments/round7_adversarial/claims.tsv",
+          "ledger_sha256": "38c52223f9afcf897b61d438e57deb36d6d0cfff1bca86e4806acdcd90e2b489",
+          "statement_sha256": "c49f4428de78ba1f1a78794a52f84c56c9945e94f7dbced43a9bf00f4d79ac5c",
+          "status": "refuted"
+        },
+        {
+          "id": "L7-L5-C7",
+          "ledger": "experiments/round7_slp_algorithms/claims.tsv",
+          "ledger_sha256": "837e5e673511bfd80080ab9f7ea167ec3a229e33a99db574aeea04d356aeb8d1",
+          "statement_sha256": "a6a872925a3cb5544d7632ed4c46cca8ace740d285f0736bb3f3f51e293265f1",
+          "status": "proved"
+        }
+      ],
+      "counterexample": {
+        "claimed_outcome": "truncated periodic offset formula predicts 0",
+        "instance": {
+          "N": 2,
+          "T": 2,
+          "initial_row": [
+            1,
+            0
+          ],
+          "model": "open_block_fixed_zero",
+          "rule": 90,
+          "target": 0
+        },
+        "observed_outcome": "exact open-boundary evolution gives 1",
+        "refuted_claim_id": "L9R7-C16",
+        "summary": "Naive Frobenius offset truncation gives 0 instead of 1 on an open block."
+      },
+      "data_files": [
+        {
+          "path": "experiments/round7_adversarial/results.json",
+          "sha256": "9bb8198e9af98f1cfe9224863c067a1421a6d7ba493139fde16fccd10ec74745"
+        }
+      ],
+      "implementation_files": [
+        {
+          "path": "experiments/round7_adversarial/slp_audit.py",
+          "sha256": "00814437a7ccf88e5a6e39d5f14f820524885624c30e8c2da1f242a5ecba74ba"
+        }
+      ],
+      "kind": "counterexample",
+      "model_scope": "fixed affinity additive rule on a finite fixed-zero open block [0,N) versus periodic ring/infinite line Frobenius offset formula; exact bounded enumeration N<=8, T<=6",
+      "novelty_audit": {
+        "artifact": {
+          "path": "sources/round7_findings.md",
+          "sha256": "542a0194f6d03915cafe83a8be3eb01c965d64e5b21109fd39adc9e5485fb231"
+        },
+        "claim_ref": {
+          "id": "R7-C14",
+          "ledger": "sources/round7_claims.tsv",
+          "ledger_sha256": "ec92bba416056903d9cdddd6ed885539fcde9c46e7b5b9d929f34086a23e6d57",
+          "statement_sha256": "5774a842a0c91b1585b3b6df57c1b8cd70bb9501ea576904baf92088d3121817",
+          "status": "conjectural"
+        },
+        "excerpt": "the number of terms is not bounded by any polynomial in",
+        "section": "B2",
+        "verdict": "prior_art_boundary_recorded"
+      },
+      "proof_files": [
+        {
+          "path": "experiments/round7_adversarial/notes.md",
+          "sha256": "6180814a2dc373c3b836f901e4203369919578af6567fae1f511fa8be1ef05ce"
+        }
+      ],
+      "status": "refuted",
+      "target": "A",
+      "test_invocations": [
+        {
+          "expected": "pass",
+          "node": "tests/test_round7_adversarial.py::test_additive_ring_exhaustive_and_open_boundary_failure",
+          "test_file_sha256": "a6d87bfb604b46233a963d60a1d3ac5b5a31e25d8a4a5daa1770a6b632f203ab"
+        }
+      ],
+      "theorem_ids": [],
+      "title": "Naive Frobenius offset truncation fails on fixed-zero open blocks"
+    },
+    {
+      "adversarial_audit": {
+        "artifact": {
+          "path": "experiments/round7_adversarial/results.json",
+          "sha256": "9bb8198e9af98f1cfe9224863c067a1421a6d7ba493139fde16fccd10ec74745"
+        },
+        "claim_ref": {
+          "id": "L9R7-C31",
+          "ledger": "experiments/round7_adversarial/claims.tsv",
+          "ledger_sha256": "38c52223f9afcf897b61d438e57deb36d6d0cfff1bca86e4806acdcd90e2b489",
+          "statement_sha256": "7e16692452c33e5b7ac646fd6b4350325e843cc9c23c7331ef80aa39f8b6bba1",
+          "status": "independently reproduced"
+        },
+        "verdict": "independently_reproduced"
+      },
+      "assumptions": [
+        "relation search is bounded at a+p<=6 and finds 72 rules, 64 nonlinear, all with a+p<=4",
+        "queries use at most 7 SLP cell accesses per target cell",
+        "bounded validation covers declared small rings and SLP grammars; no query lower bound is claimed"
+      ],
+      "certificate_id": "X5-B-ALG-SHIFT-RELATION",
+      "claim_refs": [
+        {
+          "id": "L7-L6-C4",
+          "ledger": "experiments/round7_nonlinear_screen/claims.tsv",
+          "ledger_sha256": "7635c949ba41305b0e85461ce1107cc0be68677322f65957667073ab6c6962c5",
+          "statement_sha256": "3b3e33cccb681074ae830d66641d1c6d781c067c441e040aca6826b61599e38d",
+          "status": "proved"
+        },
+        {
+          "id": "L7-L6-C6",
+          "ledger": "experiments/round7_nonlinear_screen/claims.tsv",
+          "ledger_sha256": "7635c949ba41305b0e85461ce1107cc0be68677322f65957667073ab6c6962c5",
+          "statement_sha256": "11a88d2fa3948865070f6819a040eef4d015c036641aac2874dace30ced0e7e0",
+          "status": "proved"
+        }
+      ],
+      "data_files": [
+        {
+          "path": "experiments/round7_nonlinear_screen/data/results.json",
+          "sha256": "03df68b794b8aa0c9b6331879094293ce5ee5635be56f490a8e516b1c867420d"
+        }
+      ],
+      "implementation_files": [
+        {
+          "path": "experiments/round7_nonlinear_screen/queries.py",
+          "sha256": "8ecb3d1636bd9b6c4f292d179a0e137b8928b60943fa6f3d76fd2506b1f1debe"
+        },
+        {
+          "path": "experiments/round7_nonlinear_screen/structure.py",
+          "sha256": "aa49bb3a00fc20546759e76ef130ac2ec3869f4145a65682f36447b845693ea2"
+        },
+        {
+          "path": "experiments/round7_nonlinear_screen/slp.py",
+          "sha256": "ca25a8daab5eddcc95cdc0579a5072a1104f0ce2aeff6d3a488914d85d8b982d"
+        }
+      ],
+      "kind": "algorithm",
+      "model_scope": "fixed nonlinear ECA rules with exact shift relation F^a = R_{-s} F^{a+p}, a+p<=4 on infinite-line local maps; SLP initial row of g nodes; periodic ring or zero-padded evaluation for matched finite windows",
+      "novelty_audit": {
+        "artifact": {
+          "path": "sources/round7_findings.md",
+          "sha256": "542a0194f6d03915cafe83a8be3eb01c965d64e5b21109fd39adc9e5485fb231"
+        },
+        "claim_ref": {
+          "id": "R7-C26",
+          "ledger": "sources/round7_claims.tsv",
+          "ledger_sha256": "ec92bba416056903d9cdddd6ed885539fcde9c46e7b5b9d929f34086a23e6d57",
+          "statement_sha256": "3039f68a04d079f454994afc3f130cd42da10277189914afb362f4412246bebf",
+          "status": "conjectural"
+        },
+        "excerpt": "This is a search-based absence, not proof of novelty.",
+        "section": "B9",
+        "verdict": "search_based_novelty_gap"
+      },
+      "proof_files": [
+        {
+          "path": "experiments/round7_nonlinear_screen/notes.md",
+          "sha256": "94a1d8c581c5ef2b30f60d03670bd03e7531593220e8bf1e3b917ff5e148e57d"
+        }
+      ],
+      "status": "proved",
+      "target": "B",
+      "test_invocations": [
+        {
+          "expected": "pass",
+          "node": "tests/test_round7_nonlinear_screen.py::test_structural_classes_relations_windows_and_cheap_counts",
+          "test_file_sha256": "f56405ff390993eac549e871a97de7f28a86c671df3badbc98a7b74c8ce0d729"
+        },
+        {
+          "expected": "pass",
+          "node": "tests/test_round7_nonlinear_screen.py::test_data_manifest_claims_and_scope",
+          "test_file_sha256": "f56405ff390993eac549e871a97de7f28a86c671df3badbc98a7b74c8ce0d729"
+        }
+      ],
+      "theorem_ids": [],
+      "title": "Shift-relation compressed-query algorithm for 64 nonlinear ECA rules"
+    },
+    {
+      "adversarial_audit": {
+        "artifact": {
+          "path": "experiments/round7_adversarial/results.json",
+          "sha256": "9bb8198e9af98f1cfe9224863c067a1421a6d7ba493139fde16fccd10ec74745"
+        },
+        "claim_ref": {
+          "id": "L9R7-C23",
+          "ledger": "experiments/round7_adversarial/claims.tsv",
+          "ledger_sha256": "38c52223f9afcf897b61d438e57deb36d6d0cfff1bca86e4806acdcd90e2b489",
+          "statement_sha256": "bff56bcc08254f5a22cb3c68ac04ff95ae01b25ea52fbcd0228d155bcf105e66",
+          "status": "refuted"
+        },
+        "verdict": "refutation_confirmed"
+      },
+      "assumptions": [
+        "periodic ring widths N=3..8, exhaustive rule map on all states",
+        "permutivity is a local/bi-infinite property; finite-ring bijectivity is separate",
+        "bounded width range supports counterexamples but does not classify all widths"
+      ],
+      "certificate_id": "X5-B-CEX-PERMUTIVE-NOT-BIJECTIVE",
+      "claim_refs": [
+        {
+          "id": "L9R7-C23",
+          "ledger": "experiments/round7_adversarial/claims.tsv",
+          "ledger_sha256": "38c52223f9afcf897b61d438e57deb36d6d0cfff1bca86e4806acdcd90e2b489",
+          "statement_sha256": "bff56bcc08254f5a22cb3c68ac04ff95ae01b25ea52fbcd0228d155bcf105e66",
+          "status": "refuted"
+        }
+      ],
+      "counterexample": {
+        "claimed_outcome": "permutive rules are bijective on finite rings",
+        "instance": {
+          "bijection_counts_N3_to_N8": [
+            36,
+            8,
+            16,
+            6,
+            16,
+            8
+          ],
+          "bijective_widths": [],
+          "permutivity": "left-permutive",
+          "ring_widths_checked": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "rule": 30
+        },
+        "observed_outcome": "Rule 30 is left-permutive and bijective on none of N=3..8",
+        "refuted_claim_id": "L9R7-C23",
+        "summary": "Left-permutive Rule 30 is bijective on no tested finite ring."
+      },
+      "data_files": [
+        {
+          "path": "experiments/round7_adversarial/results.json",
+          "sha256": "9bb8198e9af98f1cfe9224863c067a1421a6d7ba493139fde16fccd10ec74745"
+        }
+      ],
+      "implementation_files": [
+        {
+          "path": "experiments/round7_adversarial/nonlinear_audit.py",
+          "sha256": "17aaf482e6c73fcd3fcb58f7c55c6ea1a2f0736c7a3db4797eb62600f8d244bf"
+        }
+      ],
+      "kind": "counterexample",
+      "model_scope": "fixed radius-one ECA rules on periodic rings N=3..8 versus bi-infinite permutivity/surjectivity; exact truth-table/orbit enumeration",
+      "novelty_audit": {
+        "artifact": {
+          "path": "sources/round7_findings.md",
+          "sha256": "542a0194f6d03915cafe83a8be3eb01c965d64e5b21109fd39adc9e5485fb231"
+        },
+        "claim_ref": {
+          "id": "R7-C24",
+          "ledger": "sources/round7_claims.tsv",
+          "ledger_sha256": "ec92bba416056903d9cdddd6ed885539fcde9c46e7b5b9d929f34086a23e6d57",
+          "statement_sha256": "b1131f6a71310211e8788c0c0667f15ce7aa3394ac1c1f922d99e2ee770ea60e",
+          "status": "proved"
+        },
+        "excerpt": "bipermutive CAs (including 90, 105, 150) are conjugate to a one-sided full shift",
+        "section": "B7",
+        "verdict": "prior_art_boundary_recorded"
+      },
+      "proof_files": [
+        {
+          "path": "experiments/round7_adversarial/notes.md",
+          "sha256": "6180814a2dc373c3b836f901e4203369919578af6567fae1f511fa8be1ef05ce"
+        }
+      ],
+      "status": "refuted",
+      "target": "B",
+      "test_invocations": [
+        {
+          "expected": "pass",
+          "node": "tests/test_round7_adversarial.py::test_nonlinear_screen_permutivity_degree_and_orbits",
+          "test_file_sha256": "a6d87bfb604b46233a963d60a1d3ac5b5a31e25d8a4a5daa1770a6b632f203ab"
+        }
+      ],
+      "theorem_ids": [],
+      "title": "Permutivity does not imply finite-ring bijectivity"
+    },
+    {
+      "adversarial_audit": {
+        "artifact": {
+          "path": "experiments/round7_adversarial/results.json",
+          "sha256": "9bb8198e9af98f1cfe9224863c067a1421a6d7ba493139fde16fccd10ec74745"
+        },
+        "claim_ref": {
+          "id": "L9R7-C25",
+          "ledger": "experiments/round7_adversarial/claims.tsv",
+          "ledger_sha256": "38c52223f9afcf897b61d438e57deb36d6d0cfff1bca86e4806acdcd90e2b489",
+          "statement_sha256": "1bfaee547387462753470adab173cab446872c02c68055fed1386a8d813234ed",
+          "status": "refuted"
+        },
+        "verdict": "refutation_confirmed"
+      },
+      "assumptions": [
+        "periodic ring widths N=5,6 (and comparison N=4,8)",
+        "nilpotence means some finite iterate is the constant-zero/one map on all states",
+        "bounded small-ring counterexamples do not classify all ring sizes"
+      ],
+      "certificate_id": "X5-B-CEX-RING-NILPOTENCE",
+      "claim_refs": [
+        {
+          "id": "L9R7-C25",
+          "ledger": "experiments/round7_adversarial/claims.tsv",
+          "ledger_sha256": "38c52223f9afcf897b61d438e57deb36d6d0cfff1bca86e4806acdcd90e2b489",
+          "statement_sha256": "1bfaee547387462753470adab173cab446872c02c68055fed1386a8d813234ed",
+          "status": "refuted"
+        }
+      ],
+      "counterexample": {
+        "claimed_outcome": "nilpotence is a ring-size-independent property of the additive rule",
+        "instance": {
+          "ring_sizes_checked": [
+            5,
+            6
+          ],
+          "rule150_nilpotent_at_N5_N6": false,
+          "rule90_nilpotent_at_N4_N8": true,
+          "rule90_nilpotent_at_N5_N6": false,
+          "rules": [
+            90,
+            150
+          ]
+        },
+        "observed_outcome": "Rule 90 is nilpotent at N=4,8 but not N=5,6; Rule 150 is not nilpotent at N=5,6",
+        "refuted_claim_id": "L9R7-C25",
+        "summary": "Rule 90 is nilpotent at N=4,8 but not at N=5,6; Rule 150 is not nilpotent at N=5,6."
+      },
+      "data_files": [
+        {
+          "path": "experiments/round7_adversarial/results.json",
+          "sha256": "9bb8198e9af98f1cfe9224863c067a1421a6d7ba493139fde16fccd10ec74745"
+        }
+      ],
+      "implementation_files": [
+        {
+          "path": "experiments/round7_adversarial/nonlinear_audit.py",
+          "sha256": "17aaf482e6c73fcd3fcb58f7c55c6ea1a2f0736c7a3db4797eb62600f8d244bf"
+        }
+      ],
+      "kind": "counterexample",
+      "model_scope": "fixed additive ECA rules Rule 90 and Rule 150 on exact small periodic rings N=5,6 versus widths 4,8; exhaustive finite state-transition orbits",
+      "novelty_audit": {
+        "artifact": {
+          "path": "sources/round7_findings.md",
+          "sha256": "542a0194f6d03915cafe83a8be3eb01c965d64e5b21109fd39adc9e5485fb231"
+        },
+        "claim_ref": {
+          "id": "R7-C12",
+          "ledger": "sources/round7_claims.tsv",
+          "ledger_sha256": "ec92bba416056903d9cdddd6ed885539fcde9c46e7b5b9d929f34086a23e6d57",
+          "statement_sha256": "4b71591e546adb087c42d2328807fda9d897b2c751b22674cbc964dd30692e69",
+          "status": "proved"
+        },
+        "excerpt": "Additive CA have a complete algebraic classification on periodic rings",
+        "section": "B8",
+        "verdict": "prior_art_boundary_recorded"
+      },
+      "proof_files": [
+        {
+          "path": "experiments/round7_adversarial/notes.md",
+          "sha256": "6180814a2dc373c3b836f901e4203369919578af6567fae1f511fa8be1ef05ce"
+        }
+      ],
+      "status": "refuted",
+      "target": "B",
+      "test_invocations": [
+        {
+          "expected": "pass",
+          "node": "tests/test_round7_adversarial.py::test_additive_ring_gcd_nilpotence_and_ring_dynamics",
+          "test_file_sha256": "a6d87bfb604b46233a963d60a1d3ac5b5a31e25d8a4a5daa1770a6b632f203ab"
+        }
+      ],
+      "theorem_ids": [],
+      "title": "Nilpotence is ring-size and model dependent"
+    },
+    {
+      "adversarial_audit": {
+        "artifact": {
+          "path": "experiments/round7_adversarial/results.json",
+          "sha256": "9bb8198e9af98f1cfe9224863c067a1421a6d7ba493139fde16fccd10ec74745"
+        },
+        "claim_ref": {
+          "id": "L9R7-C29",
+          "ledger": "experiments/round7_adversarial/claims.tsv",
+          "ledger_sha256": "38c52223f9afcf897b61d438e57deb36d6d0cfff1bca86e4806acdcd90e2b489",
+          "statement_sha256": "ce400cc76c49a2c9270a08b5dceb0f148c34869fc9bb4ebd6e8c44420bcc4285",
+          "status": "independently reproduced"
+        },
+        "verdict": "independently_reproduced"
+      },
+      "assumptions": [
+        "H1: fixed rule r has an SLP-liftable polynomial-time TM simulation with O(1) periodic blocks, poly-size seed, poly-bit parameters and polynomial CA time",
+        "Rule-110 H1 is supported but not verified in this lane; no unconditional Rule-110 EXPTIME-hardness is claimed",
+        "prediction models and boundary encodings are those declared in experiments/round7_hardness/notes.md",
+        "R7H-09 is the separate conjectural premise record; finite arithmetic checks are not a proof of H1"
+      ],
+      "certificate_id": "X5-B-THM-CONDITIONAL-LIFT",
+      "claim_refs": [
+        {
+          "id": "R7H-08",
+          "ledger": "experiments/round7_hardness/claims.tsv",
+          "ledger_sha256": "dbdbf332a7fbc52498f5b471f431cc712a31595eda29e727524ad5d7f3fbda5d",
+          "statement_sha256": "e1395b9e0f3acbacce3b5962bb609d8474123bb2fa0db644b274913c93949820",
+          "status": "proved"
+        },
+        {
+          "id": "R7H-09",
+          "ledger": "experiments/round7_hardness/claims.tsv",
+          "ledger_sha256": "dbdbf332a7fbc52498f5b471f431cc712a31595eda29e727524ad5d7f3fbda5d",
+          "statement_sha256": "4134835197a816995539ba61170ff32334e001aac625b576ebaba575f2155bf4",
+          "status": "conjectural"
+        }
+      ],
+      "data_files": [
+        {
+          "path": "experiments/round7_hardness/data/results.json",
+          "sha256": "8ff098b38bab1c5bad746f1b8403e571363a5a4aebe0c29d9d5118717c35b843"
+        },
+        {
+          "path": "experiments/round7_hardness/manifest.json",
+          "sha256": "c2e84ac964197158ab798c90b534bf5babbf22d85169a66d71ee4d470f052061"
+        }
+      ],
+      "implementation_files": [
+        {
+          "path": "experiments/round7_hardness/core.py",
+          "sha256": "caf6df82119b1b340729bdc3d9a528df43265f078dc1cb64d257b54e747b6ec0"
+        },
+        {
+          "path": "experiments/round7_hardness/examples.py",
+          "sha256": "9c2bc4970721eb9ec2da662f534ff2575a17f1e2e2ecc8c2c9ca4403eef7a496"
+        }
+      ],
+      "kind": "proof",
+      "model_scope": "fixed radius-one CA rule; M4 = SLP-row initial configuration with binary T; reduction from arbitrary EXPTIME machines under hypothesis H1; conditional implication only, H1 for Rule 110 remains unverified",
+      "novelty_audit": {
+        "artifact": {
+          "path": "sources/round7_findings.md",
+          "sha256": "542a0194f6d03915cafe83a8be3eb01c965d64e5b21109fd39adc9e5485fb231"
+        },
+        "claim_ref": {
+          "id": "R7-C17",
+          "ledger": "sources/round7_claims.tsv",
+          "ledger_sha256": "ec92bba416056903d9cdddd6ed885539fcde9c46e7b5b9d929f34086a23e6d57",
+          "statement_sha256": "ccb304647f446bd1916bdb19bcaff72bdeeb906c637001527b9ad6d08e2b8098",
+          "status": "conjectural"
+        },
+        "excerpt": "No primary theorem classifying fixed-",
+        "section": "B4",
+        "verdict": "search_based_novelty_gap"
+      },
+      "proof_files": [
+        {
+          "path": "experiments/round7_hardness/notes.md",
+          "sha256": "59c3fd7cc907e29ec8fa44ca44f18626ae0428d7a0d241af2c281bbb1fab8f2f"
+        }
+      ],
+      "status": "proved",
+      "target": "B",
+      "test_invocations": [
+        {
+          "expected": "pass",
+          "node": "tests/test_round7_hardness.py::test_model_matrix_lift_and_citation_boundaries",
+          "test_file_sha256": "df168bb0733d00cf4e44b28d3632d726f4b28a70037b73d2a34a99c02b7a4627"
+        },
+        {
+          "expected": "pass",
+          "node": "tests/test_round7_hardness.py::test_committed_results_and_manifest_reproduce_exactly",
+          "test_file_sha256": "df168bb0733d00cf4e44b28d3632d726f4b28a70037b73d2a34a99c02b7a4627"
+        }
+      ],
+      "theorem_ids": [],
+      "title": "Conditional H1 lifting theorem for EXPTIME-hardness of M4 prediction"
+    },
+    {
+      "adversarial_audit": {
+        "artifact": {
+          "path": "experiments/round7_adversarial/results.json",
+          "sha256": "9bb8198e9af98f1cfe9224863c067a1421a6d7ba493139fde16fccd10ec74745"
+        },
+        "claim_ref": {
+          "id": "L9R7-C4",
+          "ledger": "experiments/round7_adversarial/claims.tsv",
+          "ledger_sha256": "38c52223f9afcf897b61d438e57deb36d6d0cfff1bca86e4806acdcd90e2b489",
+          "statement_sha256": "881d8f0e2601528e6f43066d892e7a31987524955edfce907e7b167727807237",
+          "status": "refuted"
+        },
+        "verdict": "refutation_confirmed"
+      },
+      "assumptions": [
+        "acyclic convention requires exact prefix-prefix trace language with endpoint quiescence",
+        "cyclic convention allows post-horizon clock events or closed-loop blocking after T",
+        "both models are exact finite implementations; discrepancy is the unqualified cost claim"
+      ],
+      "certificate_id": "X5-C-CEX-CLOCK-CONVENTION",
+      "claim_refs": [
+        {
+          "id": "L9R7-C4",
+          "ledger": "experiments/round7_adversarial/claims.tsv",
+          "ledger_sha256": "38c52223f9afcf897b61d438e57deb36d6d0cfff1bca86e4806acdcd90e2b489",
+          "statement_sha256": "881d8f0e2601528e6f43066d892e7a31987524955edfce907e7b167727807237",
+          "status": "refuted"
+        }
+      ],
+      "counterexample": {
+        "claimed_outcome": "explicit clock cost is a convention-independent T+1 states / ceil(log2(T+1)) bits",
+        "instance": {
+          "T": 4,
+          "acyclic_quiescent_clock": {
+            "bits": 3,
+            "states": 5
+          },
+          "bit_discrepancy_T_values_up_to_8": [
+            1,
+            2,
+            4,
+            8
+          ],
+          "cyclic_closed_loop_clock": {
+            "bits": 2,
+            "states": 4
+          }
+        },
+        "observed_outcome": "two exact conventions give 5 states/3 bits versus 4 states/2 bits at T=4",
+        "refuted_claim_id": "L9R7-C4",
+        "summary": "Acyclic-quiescent and cyclic explicit clocks differ in state/bit cost at T=4."
+      },
+      "data_files": [
+        {
+          "path": "experiments/round7_adversarial/results.json",
+          "sha256": "9bb8198e9af98f1cfe9224863c067a1421a6d7ba493139fde16fccd10ec74745"
+        },
+        {
+          "path": "experiments/round7_adversarial/external_spot_checks.json",
+          "sha256": "c35914e6b4e8bed78a6b6d02b34e1c5132cf8cf4a6ab71525efb46b5355fb0ff"
+        }
+      ],
+      "implementation_files": [
+        {
+          "path": "experiments/round7_adversarial/clockfree_audit.py",
+          "sha256": "5feceeca0fb3dbc3023dc57908eb356f785f4e3fbd6ef19741a3d2ba383c129a"
+        },
+        {
+          "path": "experiments/round7_adversarial/external_audit.py",
+          "sha256": "5edc06cd9c84abe1364a805798ea2aae79697fe5b41c4f95eacbe598b831afad"
+        }
+      ],
+      "kind": "counterexample",
+      "model_scope": "explicit phase-clock source over horizon T with acyclic-quiescent versus cyclic/holding/closed-loop conventions; exact state/bit counts and trace languages up to T; T=4 witness and T<=8 discrepancy grid",
+      "novelty_audit": {
+        "artifact": {
+          "path": "sources/round7_findings.md",
+          "sha256": "542a0194f6d03915cafe83a8be3eb01c965d64e5b21109fd39adc9e5485fb231"
+        },
+        "claim_ref": {
+          "id": "R7-C11",
+          "ledger": "sources/round7_claims.tsv",
+          "ledger_sha256": "ec92bba416056903d9cdddd6ed885539fcde9c46e7b5b9d929f34086a23e6d57",
+          "statement_sha256": "157b8ab82ece0c1dcff1f40315f0cb2d06f5bce80ad37febce0df9d7958d5f79",
+          "status": "conjectural"
+        },
+        "excerpt": "For every time-varying system there is an equivalent time-invariant system",
+        "section": "A5",
+        "verdict": "prior_art_boundary_recorded"
+      },
+      "proof_files": [
+        {
+          "path": "experiments/round7_adversarial/notes.md",
+          "sha256": "6180814a2dc373c3b836f901e4203369919578af6567fae1f511fa8be1ef05ce"
+        }
+      ],
+      "status": "refuted",
+      "target": "C",
+      "test_invocations": [
+        {
+          "expected": "pass",
+          "node": "tests/test_round7_adversarial.py::test_clock_source_minimality_convention_split",
+          "test_file_sha256": "a6d87bfb604b46233a963d60a1d3ac5b5a31e25d8a4a5daa1770a6b632f203ab"
+        }
+      ],
+      "theorem_ids": [],
+      "title": "Explicit-clock state/bit cost is convention-dependent at powers of two"
+    },
+    {
+      "adversarial_audit": {
+        "artifact": {
+          "path": "experiments/round7_adversarial/results.json",
+          "sha256": "9bb8198e9af98f1cfe9224863c067a1421a6d7ba493139fde16fccd10ec74745"
+        },
+        "claim_ref": {
+          "id": "L9R7-C6",
+          "ledger": "experiments/round7_adversarial/claims.tsv",
+          "ledger_sha256": "38c52223f9afcf897b61d438e57deb36d6d0cfff1bca86e4806acdcd90e2b489",
+          "statement_sha256": "994456a121151b3be788f01404883957bc1d7a4ccf28012765d8d5906f40c66a",
+          "status": "refuted"
+        },
+        "verdict": "refutation_confirmed"
+      },
+      "assumptions": [
+        "partial interface semantics treat undefined events as no enabled event/quiescent halt",
+        "total interface semantics use absorbing constant-output transitions for every input",
+        "cross-lane comparisons must declare which quiescence convention and table entries apply"
+      ],
+      "certificate_id": "X5-C-CEX-QUIESCENCE",
+      "claim_refs": [
+        {
+          "id": "L9R7-C6",
+          "ledger": "experiments/round7_adversarial/claims.tsv",
+          "ledger_sha256": "38c52223f9afcf897b61d438e57deb36d6d0cfff1bca86e4806acdcd90e2b489",
+          "statement_sha256": "994456a121151b3be788f01404883957bc1d7a4ccf28012765d8d5906f40c66a",
+          "status": "refuted"
+        }
+      ],
+      "counterexample": {
+        "claimed_outcome": "quiescence has one unambiguous entry count and output trace",
+        "instance": {
+          "A": 2,
+          "C": 1,
+          "partial_no_enabled_events_entries": 0,
+          "partial_output_trace_T2": [],
+          "state_count_both": 1,
+          "total_absorbing_constant_output_entries": 2,
+          "total_output_trace_T2": [
+            0,
+            0
+          ]
+        },
+        "observed_outcome": "partial quiescence has 0 entries/empty trace; total absorbing quiescence has 2 entries/[0,0] at T=2",
+        "refuted_claim_id": "L9R7-C6",
+        "summary": "Same one-state count yields 0 entries/empty trace versus 2 entries/constant output."
+      },
+      "data_files": [
+        {
+          "path": "experiments/round7_adversarial/results.json",
+          "sha256": "9bb8198e9af98f1cfe9224863c067a1421a6d7ba493139fde16fccd10ec74745"
+        }
+      ],
+      "implementation_files": [
+        {
+          "path": "experiments/round7_adversarial/clockfree_audit.py",
+          "sha256": "5feceeca0fb3dbc3023dc57908eb356f785f4e3fbd6ef19741a3d2ba383c129a"
+        }
+      ],
+      "kind": "counterexample",
+      "model_scope": "one-state interface process under partial 'no enabled events' quiescence versus total absorbing input-insensitive constant-output quiescence; A=2, C=1, horizon T=2 exact trace comparison",
+      "novelty_audit": {
+        "artifact": {
+          "path": "sources/round7_findings.md",
+          "sha256": "542a0194f6d03915cafe83a8be3eb01c965d64e5b21109fd39adc9e5485fb231"
+        },
+        "claim_ref": {
+          "id": "R7-C10",
+          "ledger": "sources/round7_claims.tsv",
+          "ledger_sha256": "ec92bba416056903d9cdddd6ed885539fcde9c46e7b5b9d929f34086a23e6d57",
+          "statement_sha256": "3f215041fd84ce2c69d1b4a4c00cfb9d266106ac44461abce012550ef1f74bac",
+          "status": "conjectural"
+        },
+        "excerpt": "what an idle/quiescent state means when no event arrives",
+        "section": "A6",
+        "verdict": "search_based_novelty_gap"
+      },
+      "proof_files": [
+        {
+          "path": "experiments/round7_adversarial/notes.md",
+          "sha256": "6180814a2dc373c3b836f901e4203369919578af6567fae1f511fa8be1ef05ce"
+        }
+      ],
+      "status": "refuted",
+      "target": "C",
+      "test_invocations": [
+        {
+          "expected": "pass",
+          "node": "tests/test_round7_adversarial.py::test_bus_composition_feedback_blocking_quiescence",
+          "test_file_sha256": "a6d87bfb604b46233a963d60a1d3ac5b5a31e25d8a4a5daa1770a6b632f203ab"
+        }
+      ],
+      "theorem_ids": [],
+      "title": "Quiescence semantics differ between partial and total interface models"
+    },
+    {
+      "adversarial_audit": {
+        "artifact": {
+          "path": "experiments/round7_adversarial/results.json",
+          "sha256": "9bb8198e9af98f1cfe9224863c067a1421a6d7ba493139fde16fccd10ec74745"
+        },
+        "claim_ref": {
+          "id": "L9R7-C2",
+          "ledger": "experiments/round7_adversarial/claims.tsv",
+          "ledger_sha256": "38c52223f9afcf897b61d438e57deb36d6d0cfff1bca86e4806acdcd90e2b489",
+          "statement_sha256": "c1bc9c1dbd959631f544430e9355eb2987e30efe188820472415f911b63bb2b1",
+          "status": "independently reproduced"
+        },
+        "verdict": "independently_reproduced"
+      },
+      "assumptions": [
+        "finite deterministic interface processes/Mealy machines with declared alphabet and initial states",
+        "open-loop total input/full output protocol; quiescence convention stated per theorem",
+        "finite horizon T>=1; acyclic T+1-state and cyclic T-state clock conventions kept separate",
+        "cost units are state bits and table entries; no physical energy or real-time claim"
+      ],
+      "certificate_id": "X5-C-THM-COLLAPSE-RECOVERY",
+      "claim_refs": [
+        {
+          "id": "L1R7-C5",
+          "ledger": "experiments/round7_clockfree_theory/claims.tsv",
+          "ledger_sha256": "17964b9d3af6734915ab719e006c10f2bf8a2103deb92d412234efe70b1fbdef",
+          "statement_sha256": "3e8fd2666eef88ae779bc30176545b7637d4e9cdcb984711ad8ac7f0ff0291b8",
+          "status": "proved"
+        },
+        {
+          "id": "L1R7-C6",
+          "ledger": "experiments/round7_clockfree_theory/claims.tsv",
+          "ledger_sha256": "17964b9d3af6734915ab719e006c10f2bf8a2103deb92d412234efe70b1fbdef",
+          "statement_sha256": "334b46b2b4902e1b08334c681200d1c0741ff58fed52950b732c91ef642afa40",
+          "status": "proved"
+        },
+        {
+          "id": "L1R7-C10",
+          "ledger": "experiments/round7_clockfree_theory/claims.tsv",
+          "ledger_sha256": "17964b9d3af6734915ab719e006c10f2bf8a2103deb92d412234efe70b1fbdef",
+          "statement_sha256": "5b9392ce620e7fc21ab24b2b3a9f59c4c584f927fc7631060565a87cc1cc7f87",
+          "status": "proved"
+        },
+        {
+          "id": "L1R7-C13",
+          "ledger": "experiments/round7_clockfree_theory/claims.tsv",
+          "ledger_sha256": "17964b9d3af6734915ab719e006c10f2bf8a2103deb92d412234efe70b1fbdef",
+          "statement_sha256": "ff30b42877fc811475b5277a9c8449101f5d102b774bb3f806051d656ba091f3",
+          "status": "proved"
+        },
+        {
+          "id": "R7LEAN-001",
+          "ledger": "proofs/lean/round7/round7_claims.tsv",
+          "ledger_sha256": "6713207e9b5353e3fb52223c16426ad18a6c520897e4f4f4c095118b00cdf43e",
+          "statement_sha256": "3eb78074942fa85d78641a47ca4f58aebcbd2810a902eb360f6cb0a186f4d43b",
+          "status": "proved"
+        },
+        {
+          "id": "R7LEAN-002",
+          "ledger": "proofs/lean/round7/round7_claims.tsv",
+          "ledger_sha256": "6713207e9b5353e3fb52223c16426ad18a6c520897e4f4f4c095118b00cdf43e",
+          "statement_sha256": "8b87b43ba3751a87a6c4f1f1215e087775f2c573bf1fd1a6d296b6bb18dbac0f",
+          "status": "proved"
+        },
+        {
+          "id": "R7LEAN-003",
+          "ledger": "proofs/lean/round7/round7_claims.tsv",
+          "ledger_sha256": "6713207e9b5353e3fb52223c16426ad18a6c520897e4f4f4c095118b00cdf43e",
+          "statement_sha256": "25af5b30fd458d56f6d9618662f6296e49a071e12eee7bf903f5ced63e63fbd4",
+          "status": "proved"
+        }
+      ],
+      "data_files": [
+        {
+          "path": "experiments/round7_clockfree_theory/results.json",
+          "sha256": "b1be130dca4818f4653cd93245f21aefb2c2855333cc162780d5769e954fb7b8"
+        },
+        {
+          "path": "experiments/round7_clockfree_theory/manifest.json",
+          "sha256": "a4457886f67fadb1c74d11708e70409c02e4347051ee011ea5392f97e7adefa4"
+        }
+      ],
+      "implementation_files": [
+        {
+          "path": "experiments/round7_clockfree_theory/core.py",
+          "sha256": "747d5fbfba34b8c7a66e38970f439901f55be8fd0c25afc1fba759d3171caf5f"
+        }
+      ],
+      "kind": "proof",
+      "model_scope": "time-invariant deterministic interface/Mealy regions with finite states and events; open-loop protocol over finite horizon T; exact collapse to Mealy replacement and explicit phase-clock recovery with charged interface cost; Lean core plus finite witness checks",
+      "novelty_audit": {
+        "artifact": {
+          "path": "sources/round7_findings.md",
+          "sha256": "542a0194f6d03915cafe83a8be3eb01c965d64e5b21109fd39adc9e5485fb231"
+        },
+        "claim_ref": {
+          "id": "R7-C10",
+          "ledger": "sources/round7_claims.tsv",
+          "ledger_sha256": "ec92bba416056903d9cdddd6ed885539fcde9c46e7b5b9d929f34086a23e6d57",
+          "statement_sha256": "3f215041fd84ce2c69d1b4a4c00cfb9d266106ac44461abce012550ef1f74bac",
+          "status": "conjectural"
+        },
+        "excerpt": "No source found defines a time-invariant interactive transducer whose only time source is interaction events",
+        "section": "A6",
+        "verdict": "search_based_novelty_gap"
+      },
+      "proof_files": [
+        {
+          "path": "proofs/lean/Round7.lean",
+          "sha256": "d29d0b84b969b3c89fdd7a8b0a4102da91cfd1781dd4b48988528878ca224a0a"
+        },
+        {
+          "path": "experiments/round7_clockfree_theory/notes.md",
+          "sha256": "667fb5d04c53ab3c5d84dce095f35079435ac07895ef90073a16c96843a29066"
+        }
+      ],
+      "status": "proved",
+      "target": "C",
+      "test_invocations": [
+        {
+          "expected": "pass",
+          "node": "tests/test_round7_clockfree_theory.py::test_witness_reports_all_relations_and_exact_values",
+          "test_file_sha256": "3710ba87eca2ac69f8de3da9040b76f8abcf2c8fe6e0000d7696a8d6c6dc6e83"
+        },
+        {
+          "expected": "pass",
+          "node": "tests/test_round7_adversarial.py::test_phase_chain_witnesses_and_horizon_loopholes",
+          "test_file_sha256": "a6d87bfb604b46233a963d60a1d3ac5b5a31e25d8a4a5daa1770a6b632f203ab"
+        },
+        {
+          "expected": "pass",
+          "node": "tests/test_round7_lean.py::test_round7_imports_no_mathlib_or_sorry",
+          "test_file_sha256": "888c2201f8b4b587954abbbbf9ba5c69bee729d851f57590e647f2f0e1bd9960"
+        }
+      ],
+      "theorem_ids": [
+        {
+          "declaration_kind": "theorem",
+          "file": "proofs/lean/Round7.lean",
+          "name": "phaseMachine_realizes",
+          "statement_sha256": "2b59a750418e2f0d70450532bf0db7d57be472cbbe49c3c1c327f88c5ecb8dae"
+        },
+        {
+          "declaration_kind": "theorem",
+          "file": "proofs/lean/Round7.lean",
+          "name": "phaseCarry_achievable",
+          "statement_sha256": "4b4092c966b789b15cc16b64a20f5721f86c4f14937e11eea05f859f4302291e"
+        },
+        {
+          "declaration_kind": "theorem",
+          "file": "proofs/lean/Round7.lean",
+          "name": "clockPortMachine_realizes",
+          "statement_sha256": "5e4337a3d4511338ac8491c132bcb207c05f533af344b08d1196c812b530915b"
+        },
+        {
+          "declaration_kind": "theorem",
+          "file": "proofs/lean/Round7.lean",
+          "name": "freeClockBits_le_phaseCarryBits",
+          "statement_sha256": "4c1e248977feb731e634a8b9082f0b8951af853229e7f277ba268eb44f8cfbf4"
+        },
+        {
+          "declaration_kind": "theorem",
+          "file": "proofs/lean/Round7.lean",
+          "name": "phaseCarryBits_le_clockPortBits",
+          "statement_sha256": "7108d2a03edaaba27c35f229ebcd8828c7a798671437a261b517e329cd2d27fa"
+        },
+        {
+          "declaration_kind": "theorem",
+          "file": "proofs/lean/Round7.lean",
+          "name": "chain_lower_bound",
+          "statement_sha256": "ddc3c63981b69d2b36ddd0e3277eaf17e705b04cb6bb07f6c1032d12bbb06631"
+        },
+        {
+          "declaration_kind": "theorem",
+          "file": "proofs/lean/Round7.lean",
+          "name": "chainSchedule_minimalStates",
+          "statement_sha256": "cf5f85218b9a589fa30b84657df964931f435330a95a688d2983cff45f69bc34"
+        },
+        {
+          "declaration_kind": "theorem",
+          "file": "proofs/lean/Round7.lean",
+          "name": "chainSchedule_minimalBits",
+          "statement_sha256": "9aa8e3b05c1cc32f3832d07f4dab4f6599bd3ea5e08dc92f2e6dc0669e691f57"
+        },
+        {
+          "declaration_kind": "theorem",
+          "file": "proofs/lean/Round7.lean",
+          "name": "chainSchedule_clockCost_separation",
+          "statement_sha256": "f4bbf2b0b2d0107bd7433dbcc9ab77413e326b60d5ccb5f0d3127276498070c2"
+        },
+        {
+          "declaration_kind": "theorem",
+          "file": "proofs/lean/Round7.lean",
+          "name": "twoPhase_clockCost_separation",
+          "statement_sha256": "cc196ae4d1fc4ddbd089552f416f33aef01a14ad64ce6a621a92b9177470be9b"
+        }
+      ],
+      "title": "Clock-free interface collapse and explicit-clock recovery cost theorem"
+    }
+  ],
+  "generated_by": "experiments.round8_certcheck.builder",
+  "schema": "round8-certcheck-v1"
+}

@@ -1,0 +1,1615 @@
+{
+  "checks": {
+    "batteries": {
+      "compressed_word": {
+        "checks": 84,
+        "failures": 0,
+        "slp_rows": [
+          {
+            "T": 8,
+            "dfa": "parity",
+            "grammar": "periodic_01_x4",
+            "matches": true,
+            "source_length": 8,
+            "source_nodes": 5,
+            "target_nodes": 8
+          },
+          {
+            "T": 8,
+            "dfa": "parity",
+            "grammar": "double_1_x8",
+            "matches": true,
+            "source_length": 8,
+            "source_nodes": 4,
+            "target_nodes": 7
+          },
+          {
+            "T": 8,
+            "dfa": "parity",
+            "grammar": "mixed_chain",
+            "matches": true,
+            "source_length": 8,
+            "source_nodes": 6,
+            "target_nodes": 9
+          },
+          {
+            "T": 8,
+            "dfa": "contains_11",
+            "grammar": "periodic_01_x4",
+            "matches": true,
+            "source_length": 8,
+            "source_nodes": 5,
+            "target_nodes": 8
+          },
+          {
+            "T": 8,
+            "dfa": "contains_11",
+            "grammar": "double_1_x8",
+            "matches": true,
+            "source_length": 8,
+            "source_nodes": 4,
+            "target_nodes": 7
+          },
+          {
+            "T": 8,
+            "dfa": "contains_11",
+            "grammar": "mixed_chain",
+            "matches": true,
+            "source_length": 8,
+            "source_nodes": 6,
+            "target_nodes": 9
+          }
+        ],
+        "word_rows": [
+          {
+            "T": 3,
+            "dfa": "parity",
+            "matches": true,
+            "source_nodes": 4,
+            "state": 0,
+            "target_nodes": 4,
+            "word": [
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "T": 2,
+            "dfa": "parity",
+            "matches": true,
+            "source_nodes": 3,
+            "state": 1,
+            "target_nodes": 3,
+            "word": [
+              1,
+              0
+            ]
+          },
+          {
+            "T": 4,
+            "dfa": "parity",
+            "matches": true,
+            "source_nodes": 5,
+            "state": 1,
+            "target_nodes": 6,
+            "word": [
+              1,
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "T": 4,
+            "dfa": "parity",
+            "matches": true,
+            "source_nodes": 3,
+            "state": 0,
+            "target_nodes": 5,
+            "word": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "T": 3,
+            "dfa": "parity",
+            "matches": true,
+            "source_nodes": 3,
+            "state": 1,
+            "target_nodes": 4,
+            "word": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "T": 5,
+            "dfa": "parity",
+            "matches": true,
+            "source_nodes": 6,
+            "state": 1,
+            "target_nodes": 7,
+            "word": [
+              0,
+              1,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "T": 3,
+            "dfa": "contains_11",
+            "matches": true,
+            "source_nodes": 4,
+            "state": 2,
+            "target_nodes": 4,
+            "word": [
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "T": 2,
+            "dfa": "contains_11",
+            "matches": true,
+            "source_nodes": 3,
+            "state": 0,
+            "target_nodes": 3,
+            "word": [
+              1,
+              0
+            ]
+          },
+          {
+            "T": 4,
+            "dfa": "contains_11",
+            "matches": true,
+            "source_nodes": 5,
+            "state": 2,
+            "target_nodes": 6,
+            "word": [
+              1,
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "T": 4,
+            "dfa": "contains_11",
+            "matches": true,
+            "source_nodes": 3,
+            "state": 0,
+            "target_nodes": 5,
+            "word": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "T": 3,
+            "dfa": "contains_11",
+            "matches": true,
+            "source_nodes": 3,
+            "state": 2,
+            "target_nodes": 4,
+            "word": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "T": 5,
+            "dfa": "contains_11",
+            "matches": true,
+            "source_nodes": 6,
+            "state": 2,
+            "target_nodes": 7,
+            "word": [
+              0,
+              1,
+              0,
+              1,
+              1
+            ]
+          }
+        ],
+        "wrapper_rows": [
+          {
+            "description_bits": 31,
+            "source_length": 6,
+            "source_nodes": 5,
+            "target_nodes": 26,
+            "target_width": 71
+          },
+          {
+            "description_bits": 22,
+            "source_length": 8,
+            "source_nodes": 4,
+            "target_nodes": 25,
+            "target_width": 62
+          }
+        ]
+      },
+      "cone": {
+        "all_rules_tested": 256,
+        "checks": 9072,
+        "cone_eval_formula": "0 if T=0; N*T if 2T+1>=N; T^2 otherwise",
+        "failures": 0,
+        "qary_cone_predictions": 56,
+        "reference_checks": 180,
+        "selected_rules": [
+          0,
+          30,
+          90,
+          102,
+          110,
+          150,
+          170,
+          204,
+          255
+        ],
+        "slp_cone_checks": 252
+      },
+      "cvp": {
+        "checks": 26,
+        "circuits": [
+          {
+            "all_match_count": 2,
+            "instances_checked": 2,
+            "n_gates": 1,
+            "n_inputs": 1,
+            "name": "not1",
+            "q_ca": 14,
+            "rule_table_entries": 2744,
+            "table_materialized": true,
+            "tape_length": 2,
+            "tm_states": 6,
+            "tm_steps": 3
+          },
+          {
+            "all_match_count": 4,
+            "instances_checked": 4,
+            "n_gates": 1,
+            "n_inputs": 2,
+            "name": "and2",
+            "q_ca": 30,
+            "rule_table_entries": 27000,
+            "table_materialized": true,
+            "tape_length": 3,
+            "tm_states": 14,
+            "tm_steps": 5
+          },
+          {
+            "all_match_count": 4,
+            "instances_checked": 4,
+            "n_gates": 1,
+            "n_inputs": 2,
+            "name": "nand2",
+            "q_ca": 30,
+            "rule_table_entries": 27000,
+            "table_materialized": true,
+            "tape_length": 3,
+            "tm_states": 14,
+            "tm_steps": 5
+          },
+          {
+            "all_match_count": 4,
+            "instances_checked": 4,
+            "n_gates": 2,
+            "n_inputs": 2,
+            "name": "fanout2",
+            "q_ca": 64,
+            "rule_table_entries": 262144,
+            "table_materialized": true,
+            "tape_length": 4,
+            "tm_states": 31,
+            "tm_steps": 13
+          },
+          {
+            "all_match_count": 8,
+            "instances_checked": 8,
+            "n_gates": 2,
+            "n_inputs": 3,
+            "name": "three2",
+            "q_ca": 66,
+            "rule_table_entries": 287496,
+            "table_materialized": true,
+            "tape_length": 5,
+            "tm_states": 32,
+            "tm_steps": 12
+          }
+        ],
+        "failures": 0,
+        "wang_instances": [
+          {
+            "expected": 1,
+            "grid_height": 5,
+            "grid_width": 3,
+            "inputs": [
+              0,
+              0
+            ],
+            "output_bit": 1,
+            "valid": true
+          },
+          {
+            "expected": 1,
+            "grid_height": 5,
+            "grid_width": 3,
+            "inputs": [
+              0,
+              1
+            ],
+            "output_bit": 1,
+            "valid": true
+          },
+          {
+            "expected": 1,
+            "grid_height": 5,
+            "grid_width": 3,
+            "inputs": [
+              1,
+              0
+            ],
+            "output_bit": 1,
+            "valid": true
+          },
+          {
+            "expected": 0,
+            "grid_height": 5,
+            "grid_width": 3,
+            "inputs": [
+              1,
+              1
+            ],
+            "output_bit": 0,
+            "valid": true
+          }
+        ]
+      },
+      "periodic": {
+        "checks": 241,
+        "cycle_rows": [
+          {
+            "block": [
+              0,
+              1
+            ],
+            "period": 1,
+            "preperiod": 0,
+            "rule": 30,
+            "steps": 0,
+            "value": 1
+          },
+          {
+            "block": [
+              0,
+              1
+            ],
+            "period": 1,
+            "preperiod": 0,
+            "rule": 30,
+            "steps": 1,
+            "value": 1
+          },
+          {
+            "block": [
+              0,
+              1
+            ],
+            "period": 1,
+            "preperiod": 0,
+            "rule": 30,
+            "steps": 5,
+            "value": 1
+          },
+          {
+            "block": [
+              0,
+              1
+            ],
+            "period": 1,
+            "preperiod": 0,
+            "rule": 30,
+            "steps": 17,
+            "value": 1
+          },
+          {
+            "block": [
+              0,
+              1
+            ],
+            "period": 1,
+            "preperiod": 0,
+            "rule": 30,
+            "steps": 1000000007,
+            "value": 1
+          },
+          {
+            "block": [
+              1,
+              0,
+              1
+            ],
+            "period": 1,
+            "preperiod": 3,
+            "rule": 30,
+            "steps": 0,
+            "value": 0
+          },
+          {
+            "block": [
+              1,
+              0,
+              1
+            ],
+            "period": 1,
+            "preperiod": 3,
+            "rule": 30,
+            "steps": 1,
+            "value": 0
+          },
+          {
+            "block": [
+              1,
+              0,
+              1
+            ],
+            "period": 1,
+            "preperiod": 3,
+            "rule": 30,
+            "steps": 5,
+            "value": 0
+          },
+          {
+            "block": [
+              1,
+              0,
+              1
+            ],
+            "period": 1,
+            "preperiod": 3,
+            "rule": 30,
+            "steps": 17,
+            "value": 0
+          },
+          {
+            "block": [
+              1,
+              0,
+              1
+            ],
+            "period": 1,
+            "preperiod": 3,
+            "rule": 30,
+            "steps": 1000000007,
+            "value": 0
+          },
+          {
+            "block": [
+              0,
+              1,
+              1,
+              0
+            ],
+            "period": 8,
+            "preperiod": 1,
+            "rule": 30,
+            "steps": 0,
+            "value": 1
+          },
+          {
+            "block": [
+              0,
+              1,
+              1,
+              0
+            ],
+            "period": 8,
+            "preperiod": 1,
+            "rule": 30,
+            "steps": 1,
+            "value": 1
+          },
+          {
+            "block": [
+              0,
+              1,
+              1,
+              0
+            ],
+            "period": 8,
+            "preperiod": 1,
+            "rule": 30,
+            "steps": 5,
+            "value": 1
+          },
+          {
+            "block": [
+              0,
+              1,
+              1,
+              0
+            ],
+            "period": 8,
+            "preperiod": 1,
+            "rule": 30,
+            "steps": 17,
+            "value": 1
+          },
+          {
+            "block": [
+              0,
+              1,
+              1,
+              0
+            ],
+            "period": 8,
+            "preperiod": 1,
+            "rule": 30,
+            "steps": 1000000007,
+            "value": 1
+          },
+          {
+            "block": [
+              0,
+              1
+            ],
+            "period": 1,
+            "preperiod": 1,
+            "rule": 90,
+            "steps": 0,
+            "value": 1
+          },
+          {
+            "block": [
+              0,
+              1
+            ],
+            "period": 1,
+            "preperiod": 1,
+            "rule": 90,
+            "steps": 1,
+            "value": 0
+          },
+          {
+            "block": [
+              0,
+              1
+            ],
+            "period": 1,
+            "preperiod": 1,
+            "rule": 90,
+            "steps": 5,
+            "value": 0
+          },
+          {
+            "block": [
+              0,
+              1
+            ],
+            "period": 1,
+            "preperiod": 1,
+            "rule": 90,
+            "steps": 17,
+            "value": 0
+          },
+          {
+            "block": [
+              0,
+              1
+            ],
+            "period": 1,
+            "preperiod": 1,
+            "rule": 90,
+            "steps": 1000000007,
+            "value": 0
+          },
+          {
+            "block": [
+              1,
+              0,
+              1
+            ],
+            "period": 1,
+            "preperiod": 0,
+            "rule": 90,
+            "steps": 0,
+            "value": 0
+          },
+          {
+            "block": [
+              1,
+              0,
+              1
+            ],
+            "period": 1,
+            "preperiod": 0,
+            "rule": 90,
+            "steps": 1,
+            "value": 0
+          },
+          {
+            "block": [
+              1,
+              0,
+              1
+            ],
+            "period": 1,
+            "preperiod": 0,
+            "rule": 90,
+            "steps": 5,
+            "value": 0
+          },
+          {
+            "block": [
+              1,
+              0,
+              1
+            ],
+            "period": 1,
+            "preperiod": 0,
+            "rule": 90,
+            "steps": 17,
+            "value": 0
+          },
+          {
+            "block": [
+              1,
+              0,
+              1
+            ],
+            "period": 1,
+            "preperiod": 0,
+            "rule": 90,
+            "steps": 1000000007,
+            "value": 0
+          },
+          {
+            "block": [
+              0,
+              1,
+              1,
+              0
+            ],
+            "period": 1,
+            "preperiod": 2,
+            "rule": 90,
+            "steps": 0,
+            "value": 1
+          },
+          {
+            "block": [
+              0,
+              1,
+              1,
+              0
+            ],
+            "period": 1,
+            "preperiod": 2,
+            "rule": 90,
+            "steps": 1,
+            "value": 1
+          },
+          {
+            "block": [
+              0,
+              1,
+              1,
+              0
+            ],
+            "period": 1,
+            "preperiod": 2,
+            "rule": 90,
+            "steps": 5,
+            "value": 0
+          },
+          {
+            "block": [
+              0,
+              1,
+              1,
+              0
+            ],
+            "period": 1,
+            "preperiod": 2,
+            "rule": 90,
+            "steps": 17,
+            "value": 0
+          },
+          {
+            "block": [
+              0,
+              1,
+              1,
+              0
+            ],
+            "period": 1,
+            "preperiod": 2,
+            "rule": 90,
+            "steps": 1000000007,
+            "value": 0
+          },
+          {
+            "block": [
+              0,
+              1
+            ],
+            "period": 1,
+            "preperiod": 2,
+            "rule": 110,
+            "steps": 0,
+            "value": 1
+          },
+          {
+            "block": [
+              0,
+              1
+            ],
+            "period": 1,
+            "preperiod": 2,
+            "rule": 110,
+            "steps": 1,
+            "value": 1
+          },
+          {
+            "block": [
+              0,
+              1
+            ],
+            "period": 1,
+            "preperiod": 2,
+            "rule": 110,
+            "steps": 5,
+            "value": 0
+          },
+          {
+            "block": [
+              0,
+              1
+            ],
+            "period": 1,
+            "preperiod": 2,
+            "rule": 110,
+            "steps": 17,
+            "value": 0
+          },
+          {
+            "block": [
+              0,
+              1
+            ],
+            "period": 1,
+            "preperiod": 2,
+            "rule": 110,
+            "steps": 1000000007,
+            "value": 0
+          },
+          {
+            "block": [
+              1,
+              0,
+              1
+            ],
+            "period": 1,
+            "preperiod": 2,
+            "rule": 110,
+            "steps": 0,
+            "value": 0
+          },
+          {
+            "block": [
+              1,
+              0,
+              1
+            ],
+            "period": 1,
+            "preperiod": 2,
+            "rule": 110,
+            "steps": 1,
+            "value": 1
+          },
+          {
+            "block": [
+              1,
+              0,
+              1
+            ],
+            "period": 1,
+            "preperiod": 2,
+            "rule": 110,
+            "steps": 5,
+            "value": 0
+          },
+          {
+            "block": [
+              1,
+              0,
+              1
+            ],
+            "period": 1,
+            "preperiod": 2,
+            "rule": 110,
+            "steps": 17,
+            "value": 0
+          },
+          {
+            "block": [
+              1,
+              0,
+              1
+            ],
+            "period": 1,
+            "preperiod": 2,
+            "rule": 110,
+            "steps": 1000000007,
+            "value": 0
+          },
+          {
+            "block": [
+              0,
+              1,
+              1,
+              0
+            ],
+            "period": 2,
+            "preperiod": 1,
+            "rule": 110,
+            "steps": 0,
+            "value": 1
+          },
+          {
+            "block": [
+              0,
+              1,
+              1,
+              0
+            ],
+            "period": 2,
+            "preperiod": 1,
+            "rule": 110,
+            "steps": 1,
+            "value": 1
+          },
+          {
+            "block": [
+              0,
+              1,
+              1,
+              0
+            ],
+            "period": 2,
+            "preperiod": 1,
+            "rule": 110,
+            "steps": 5,
+            "value": 1
+          },
+          {
+            "block": [
+              0,
+              1,
+              1,
+              0
+            ],
+            "period": 2,
+            "preperiod": 1,
+            "rule": 110,
+            "steps": 17,
+            "value": 1
+          },
+          {
+            "block": [
+              0,
+              1,
+              1,
+              0
+            ],
+            "period": 2,
+            "preperiod": 1,
+            "rule": 110,
+            "steps": 1000000007,
+            "value": 1
+          }
+        ],
+        "equality_row_count": 144,
+        "failures": 0,
+        "huge_periodic_cone": {
+          "N": 1048576,
+          "T": 4,
+          "initial_queries": 9,
+          "period": 2,
+          "rule_evaluations": 16,
+          "slp_nodes": 22,
+          "value": 0
+        }
+      },
+      "rule110": {
+        "checks": 91,
+        "failures": 0,
+        "nonlinearity_witness": {
+          "h": 1,
+          "second_difference_lc": 1
+        },
+        "note": "Rule-110 universality/P-completeness itself is cited externally, not verified here.",
+        "slp_wrapper_checks": 80
+      },
+      "slp_bounds": {
+        "checks": 324,
+        "doubling_rows": [
+          {
+            "g": 1,
+            "length": 1,
+            "max_length_for_size": 1,
+            "node_count": 1
+          },
+          {
+            "g": 2,
+            "length": 2,
+            "max_length_for_size": 2,
+            "node_count": 2
+          },
+          {
+            "g": 3,
+            "length": 4,
+            "max_length_for_size": 4,
+            "node_count": 3
+          },
+          {
+            "g": 4,
+            "length": 8,
+            "max_length_for_size": 8,
+            "node_count": 4
+          },
+          {
+            "g": 5,
+            "length": 16,
+            "max_length_for_size": 16,
+            "node_count": 5
+          },
+          {
+            "g": 6,
+            "length": 32,
+            "max_length_for_size": 32,
+            "node_count": 6
+          },
+          {
+            "g": 7,
+            "length": 64,
+            "max_length_for_size": 64,
+            "node_count": 7
+          },
+          {
+            "g": 8,
+            "length": 128,
+            "max_length_for_size": 128,
+            "node_count": 8
+          },
+          {
+            "g": 9,
+            "length": 256,
+            "max_length_for_size": 256,
+            "node_count": 9
+          },
+          {
+            "g": 10,
+            "length": 512,
+            "max_length_for_size": 512,
+            "node_count": 10
+          }
+        ],
+        "failures": 0,
+        "huge_seed_padding": {
+          "node_count": 82,
+          "seed_len": 6,
+          "width": 1099511627776
+        },
+        "padding_rows": [
+          {
+            "k": 0,
+            "length": 2,
+            "node_count": 3,
+            "seed_len": 1,
+            "width": 2
+          },
+          {
+            "k": 1,
+            "length": 3,
+            "node_count": 4,
+            "seed_len": 1,
+            "width": 3
+          },
+          {
+            "k": 3,
+            "length": 9,
+            "node_count": 6,
+            "seed_len": 1,
+            "width": 9
+          },
+          {
+            "k": 8,
+            "length": 257,
+            "node_count": 11,
+            "seed_len": 1,
+            "width": 257
+          },
+          {
+            "k": 16,
+            "length": 65537,
+            "node_count": 19,
+            "seed_len": 1,
+            "width": 65537
+          },
+          {
+            "k": 0,
+            "length": 3,
+            "node_count": 4,
+            "seed_len": 2,
+            "width": 3
+          },
+          {
+            "k": 1,
+            "length": 4,
+            "node_count": 5,
+            "seed_len": 2,
+            "width": 4
+          },
+          {
+            "k": 3,
+            "length": 10,
+            "node_count": 7,
+            "seed_len": 2,
+            "width": 10
+          },
+          {
+            "k": 8,
+            "length": 258,
+            "node_count": 12,
+            "seed_len": 2,
+            "width": 258
+          },
+          {
+            "k": 16,
+            "length": 65538,
+            "node_count": 20,
+            "seed_len": 2,
+            "width": 65538
+          },
+          {
+            "k": 0,
+            "length": 6,
+            "node_count": 7,
+            "seed_len": 5,
+            "width": 6
+          },
+          {
+            "k": 1,
+            "length": 7,
+            "node_count": 8,
+            "seed_len": 5,
+            "width": 7
+          },
+          {
+            "k": 3,
+            "length": 13,
+            "node_count": 10,
+            "seed_len": 5,
+            "width": 13
+          },
+          {
+            "k": 8,
+            "length": 261,
+            "node_count": 15,
+            "seed_len": 5,
+            "width": 261
+          },
+          {
+            "k": 16,
+            "length": 65541,
+            "node_count": 23,
+            "seed_len": 5,
+            "width": 65541
+          },
+          {
+            "k": 0,
+            "length": 12,
+            "node_count": 10,
+            "seed_len": 11,
+            "width": 12
+          },
+          {
+            "k": 1,
+            "length": 13,
+            "node_count": 11,
+            "seed_len": 11,
+            "width": 13
+          },
+          {
+            "k": 3,
+            "length": 19,
+            "node_count": 13,
+            "seed_len": 11,
+            "width": 19
+          },
+          {
+            "k": 8,
+            "length": 267,
+            "node_count": 18,
+            "seed_len": 11,
+            "width": 267
+          },
+          {
+            "k": 16,
+            "length": 65547,
+            "node_count": 26,
+            "seed_len": 11,
+            "width": 65547
+          }
+        ]
+      },
+      "succinct": {
+        "checks": 31,
+        "descriptor_stats": {
+          "description_bits": 47,
+          "source_nodes": 7
+        },
+        "failures": 0,
+        "instances": [
+          {
+            "S": 2,
+            "direct": 1,
+            "expanded": 1,
+            "expanded_gates": 2,
+            "has_cvp_ca": true,
+            "inputs": [
+              0
+            ],
+            "m": 1,
+            "matches": true
+          },
+          {
+            "S": 2,
+            "direct": 0,
+            "expanded": 0,
+            "expanded_gates": 2,
+            "has_cvp_ca": true,
+            "inputs": [
+              1
+            ],
+            "m": 1,
+            "matches": true
+          },
+          {
+            "S": 4,
+            "direct": 1,
+            "expanded": 1,
+            "expanded_gates": 4,
+            "has_cvp_ca": false,
+            "inputs": [
+              0,
+              0
+            ],
+            "m": 2,
+            "matches": true
+          },
+          {
+            "S": 4,
+            "direct": 1,
+            "expanded": 1,
+            "expanded_gates": 4,
+            "has_cvp_ca": false,
+            "inputs": [
+              1,
+              0
+            ],
+            "m": 2,
+            "matches": true
+          },
+          {
+            "S": 4,
+            "direct": 0,
+            "expanded": 0,
+            "expanded_gates": 4,
+            "has_cvp_ca": false,
+            "inputs": [
+              0,
+              1
+            ],
+            "m": 2,
+            "matches": true
+          },
+          {
+            "S": 4,
+            "direct": 0,
+            "expanded": 0,
+            "expanded_gates": 4,
+            "has_cvp_ca": false,
+            "inputs": [
+              1,
+              1
+            ],
+            "m": 2,
+            "matches": true
+          }
+        ],
+        "seed_padding_rows": [
+          {
+            "description_bits": 47,
+            "target_nodes": 32,
+            "width": 63
+          },
+          {
+            "description_bits": 47,
+            "target_nodes": 42,
+            "width": 1024
+          },
+          {
+            "description_bits": 47,
+            "target_nodes": 82,
+            "width": 1073741824
+          }
+        ]
+      },
+      "tiling": {
+        "checks": 32,
+        "failures": 0,
+        "nondeterministic_witness": {
+          "solution_count": 2,
+          "tile_count": 2,
+          "top_colors": [
+            [
+              0
+            ],
+            [
+              1
+            ]
+          ]
+        },
+        "unique_rows": [
+          {
+            "height": 2,
+            "rule": 30,
+            "solution_count": 1,
+            "tile_count": 8,
+            "valid": true,
+            "width": 3
+          },
+          {
+            "height": 3,
+            "rule": 30,
+            "solution_count": 1,
+            "tile_count": 8,
+            "valid": true,
+            "width": 2
+          },
+          {
+            "height": 2,
+            "rule": 90,
+            "solution_count": 1,
+            "tile_count": 8,
+            "valid": true,
+            "width": 3
+          },
+          {
+            "height": 3,
+            "rule": 90,
+            "solution_count": 1,
+            "tile_count": 8,
+            "valid": true,
+            "width": 2
+          },
+          {
+            "height": 2,
+            "rule": 110,
+            "solution_count": 1,
+            "tile_count": 8,
+            "valid": true,
+            "width": 3
+          },
+          {
+            "height": 3,
+            "rule": 110,
+            "solution_count": 1,
+            "tile_count": 8,
+            "valid": true,
+            "width": 2
+          }
+        ]
+      },
+      "tm_ca": {
+        "checks": 7040,
+        "failures": 0,
+        "tms": [
+          {
+            "n_states": 2,
+            "n_symbols": 2,
+            "name": "toggle_halt",
+            "q_ca": 6,
+            "rule_table_entries": 216,
+            "trace_checks": 440
+          },
+          {
+            "n_states": 4,
+            "n_symbols": 2,
+            "name": "move_write_101",
+            "q_ca": 10,
+            "rule_table_entries": 1000,
+            "trace_checks": 440
+          },
+          {
+            "n_states": 3,
+            "n_symbols": 2,
+            "name": "left_flip_halt",
+            "q_ca": 8,
+            "rule_table_entries": 512,
+            "trace_checks": 440
+          },
+          {
+            "n_states": 1,
+            "n_symbols": 2,
+            "name": "scan_toggle_forever",
+            "q_ca": 4,
+            "rule_table_entries": 64,
+            "trace_checks": 440
+          }
+        ]
+      }
+    },
+    "total_checks": 16941,
+    "total_failures": 0
+  },
+  "cost_units": "exact finite CA/TM/SLP enumeration and symbolic reduction statements; no floating point, no wall-clock claims, no asymptotic exponent from finite fits",
+  "lane": "round7b_hardness",
+  "reduction_catalog": [
+    {
+      "T_axis": "T unary (straight-line TM halts in polynomial steps)",
+      "construction": "compile circuit evaluation to a straight-line single-tape TM; tm_ca rule simulates one TM step per CA step",
+      "id": "R1-CVP-TM-CA",
+      "row_axis": "explicit row of length n_inputs+n_gates (a polynomial-size SLP also encodes it)",
+      "rule_axis": "rule in input; q depends on circuit size; no fixed binary rule claimed by this construction",
+      "source": "Circuit Value Problem (single-output Boolean circuit, unbounded fan-out)",
+      "status": "proved locally for the TM->CA compiler and finite circuit instances; P-completeness of the ambient CA prediction variant follows externally from CVP P-completeness and the poly reduction",
+      "target": "q-ary radius-one CA prediction, rule table in input (table size q^3 polynomial in circuit size)",
+      "verified": "small circuits evaluated for all input assignments against direct circuit evaluation and direct TM simulation"
+    },
+    {
+      "T_axis": "height T unary",
+      "construction": "CA trajectory -> Wang tile tuple (north=f(l,c,h), south=c, east=(c,h), west=(l,c))",
+      "id": "R2-CVP-WANG",
+      "row_axis": "bottom boundary row explicit",
+      "rule_axis": "tile set derived from the CA rule table; deterministic upward",
+      "source": "CVP",
+      "status": "proved locally for the trajectory-to-tiling bijection; finite instances checked",
+      "target": "bounded deterministic cylindrical Wang tiling with fixed south boundary and designated top column",
+      "verified": "small compiled circuit trajectories produce valid Wang grids and the top colour decodes the circuit output"
+    },
+    {
+      "T_axis": "T binary (exponential in descriptor size)",
+      "construction": "fixed universal TM evaluates the implicit circuit; compile TM to CA; encode seed+blank row by SLP_seed_padding",
+      "id": "R3-SUCCINCT-EXPTIME",
+      "row_axis": "SLP row: descriptor/input seed followed by exponentially many blank symbols (O(seed + log width) nodes)",
+      "rule_axis": "fixed q-ary universal rule (compile a fixed universal TM); rule-in-input also possible by compiling a language-specific decider",
+      "source": "Succinct Circuit Value Problem (descriptor circuit D on m address bits)",
+      "status": "reduction wrapper proved locally; EXPTIME-completeness of succinct CVP cited external (standard theorem) and hypothesis recorded",
+      "target": "q-ary radius-one CA prediction, fixed universal rule, T binary, SLP row seed+padding",
+      "verified": "small descriptors expanded and evaluated by explicit circuit and direct recursive evaluator; pipeline through CA checked where S<=2 gates; seed+padding SLP verified for exponential widths by point queries"
+    },
+    {
+      "T_axis": "T=N=|w| binary (sweep consumes one symbol per step; ring width N>=2)",
+      "construction": "moving-head TM consumes word and returns to cell 0 with final DFA state; tm_ca compiler",
+      "id": "R4-COMPRESSED-WORD-P",
+      "row_axis": "target SLP obtained from source SLP by replacing only its leftmost terminal (size <= g+depth)",
+      "rule_axis": "rule in input (moving-head sweep DFA; fixed small table for a fixed DFA)",
+      "source": "SLP-compressed word membership in a fixed finite DFA/monoid",
+      "status": "proved locally; source problem in P by finite-monoid bottom-up evaluation (Round 6 baseline)",
+      "target": "q-ary radius-one CA prediction, rule table in input, T=N (binary), SLP row",
+      "verified": "small words and SLPs across two DFAs; state and acceptance match bottom-up O(g*s) evaluation"
+    },
+    {
+      "T_axis": "T binary exponential in grammar size g",
+      "construction": "encode_slp_description + slp_seed_padding; universal TM decides compressed membership in exponential time/space",
+      "id": "R5-COMPRESSED-MEMBERSHIP-WRAPPER",
+      "row_axis": "SLP row encodes grammar description seed (O(g log g) bits) plus blank padding to exponential width",
+      "rule_axis": "fixed q-ary universal rule (fixed universal TM simulator)",
+      "source": "SLP-compressed membership in a fixed deterministic linear language (cited PSPACE-complete)",
+      "status": "encoding proved locally; compressed membership PSPACE-completeness cited external (Lohrey 2006 Cor. 6.7, reported in Round-5 audit); general class transfer recorded as conditional",
+      "target": "SLP-compressed CA prediction, fixed universal rule, T binary, seed+padding row",
+      "verified": "description encoder and seed+padding SLP verified exactly on small grammars; general reduction stated under cited PSPACE-completeness and universal-simulation hypotheses"
+    },
+    {
+      "T_axis": "arbitrary binary T reducible to p-ring orbit cycle detection",
+      "construction": "translation-invariance homomorphism i -> i mod p; exact cycle detection on p-cell ring",
+      "id": "R6-PERIODIC-COLLAPSE",
+      "row_axis": "purely repeated row; p=O(log input) gives polynomial state space",
+      "rule_axis": "any fixed rule",
+      "source": "CA prediction with a purely periodic row w=block^repeats",
+      "status": "proved locally (lemma and exact checks)",
+      "target": "prediction on the p-cell ring; no EXPTIME hardness from width alone",
+      "verified": "exact equality between N-ring and p-ring evolutions across small blocks, rules, repeats, steps; huge-T cycle jumps checked against direct iteration"
+    },
+    {
+      "T_axis": "unary T: cited P-complete; binary T: class transfer conditional on Rule-110 ring simulation",
+      "construction": "external Neary-Woods P-completeness with unary time; wrapper by SLP encoding of explicit rows; conditional transfer via Rule-110 TM simulation",
+      "id": "R7-BINARY-RULE110",
+      "row_axis": "explicit/poly row for unary T; periodic-background+seed SLP row for binary T",
+      "rule_axis": "fixed binary rule (rule 110)",
+      "source": "Rule 110 prediction (fixed binary radius-one rule 110)",
+      "status": "cited/conditional; not claimed as a locally verified gadget construction",
+      "target": "G2 fixed binary radius-one CA model",
+      "verified": "only the SLP wrapper, cone algorithm, Rule-110 nonlinearity and small exact simulations are verified locally; Rule-110 universality/P-completeness is cited, not reproved"
+    }
+  ],
+  "status_labels": "proved, independently reproduced, numerically supported, conjectural, refuted",
+  "theorems": {
+    "axes_table": [
+      {
+        "T": "unary",
+        "binary_fixed": "P-complete (Rule 110, cited)",
+        "qary_fixed_input": "P-complete (local cone + CVP/TM reduction)",
+        "row": "explicit / polynomial row",
+        "status_note": "proved"
+      },
+      {
+        "T": "binary",
+        "binary_fixed": "PSPACE-complete conditional on H110-ring",
+        "qary_fixed_input": "PSPACE-complete (fixed universal q-ary rule; T4)",
+        "row": "explicit / polynomial row",
+        "status_note": "proved for q-ary fixed/input; conditional for binary Rule 110"
+      },
+      {
+        "T": "unary",
+        "binary_fixed": "P-complete (Rule 110, cited)",
+        "qary_fixed_input": "P-complete (T3)",
+        "row": "SLP row (arbitrary, exponential N)",
+        "status_note": "proved"
+      },
+      {
+        "T": "binary",
+        "binary_fixed": "EXPTIME-complete conditional on H110-ring",
+        "qary_fixed_input": "EXPTIME-complete (fixed universal q-ary rule; T5)",
+        "row": "SLP row (arbitrary, exponential N)",
+        "status_note": "proved for q-ary fixed/input; conditional for binary Rule 110"
+      },
+      {
+        "T": "unary",
+        "binary_fixed": "P (cone; P-complete for arbitrary p using explicit block as row)",
+        "qary_fixed_input": "P (cone)",
+        "row": "purely periodic row (explicit block of period p)",
+        "status_note": "proved"
+      },
+      {
+        "T": "binary",
+        "binary_fixed": "PSPACE (p-ring simulation; PSPACE-complete for universal fixed rule when p encodes space); P if p=O(log input)",
+        "qary_fixed_input": "PSPACE / P if p=O(log input) (T2)",
+        "row": "purely periodic row (explicit block of period p)",
+        "status_note": "proved"
+      },
+      {
+        "T": "binary",
+        "binary_fixed": "EXPTIME-complete conditional on H110-ring",
+        "qary_fixed_input": "EXPTIME-complete (T5)",
+        "row": "seed+padding row of exponential width (SLP size O(seed+log N))",
+        "status_note": "proved for q-ary fixed/input; conditional for binary Rule 110"
+      },
+      {
+        "T": "any",
+        "binary_fixed": "P (constant trajectory for fixed rule)",
+        "qary_fixed_input": "P",
+        "row": "constant row",
+        "status_note": "proved"
+      }
+    ],
+    "models": {
+      "CA-B-fixed": "binary radius-one ring CA, fixed rule R in 0..255",
+      "CA-B-input": "binary radius-one ring CA, 8-bit rule number R part of input",
+      "CA-q-fixed": "fixed q-ary radius-one ring CA rule of constant alphabet/table size (e.g. compiled from a fixed universal TM)",
+      "CA-q-input": "q-ary radius-one ring CA, alphabet size q and rule table (q^3 entries) explicit in input",
+      "T-binary": "horizon T written in binary (input length >= ceil_log2(T+1))",
+      "T-unary": "horizon T written in unary (input length >= T)",
+      "row-SLP": "initial row generated by a size-g binary/k-ary SLP; N <= 2^(g-1)",
+      "row-explicit": "initial row of length N written explicitly (N polynomial in input size)",
+      "row-periodic": "initial row is a repetition of an explicit block of period p (N = p*repeats)",
+      "row-seed-padding": "initial row = finite seed followed by a repeated/periodic background; SLP size O(|seed| + log N)"
+    },
+    "theorems": [
+      {
+        "evidence": "notes.md Theorem 1; checks.check_cone_battery (9072 checks, 0 failures, exact query/eval formulas, including 56 q-ary cone predictions); checks.check_periodic_battery huge-periodic cone (N=2^20, T=4, 9 queries, 16 evaluations).",
+        "hypotheses": "Deterministic radius-one ring CA over a fixed or input rule table; exact integer model; node-inspection query cost.",
+        "id": "T1-cone-and-upper-bounds",
+        "statement": "For any deterministic radius-one CA on a ring of width N, cell (i,T) depends exactly on the initial arc B_T(i) = {i+d mod N : |d|<=T} of size W=min(N,2T+1). The shrinking-window cone algorithm performs exactly T^2 local rule evaluations when 2T+1 < N (and N*T when 2T+1 >= N). With an SLP row of size g, each initial symbol costs one point query of <= g node inspections. Hence: (i) SLP row + T unary is in P; (ii) explicit row + T binary is in PSPACE (O(N+log T) bits); (iii) SLP row + T binary is in EXPTIME (window W <= 2^{O(g+|T|)}, T binary steps).",
+        "status": "proved",
+        "strongest_objection": "Upper bounds are for the declared ring/query model; for linear rules algebraic shortcuts can beat the generic cone cost with binary T (Round-6 Rule 90), without affecting the stated upper classes."
+      },
+      {
+        "evidence": "notes.md Theorem 2; checks.check_periodic_battery (144 exact wide-vs-small equality rows; huge-T cycle jumps checked; seed+padding row shown non-periodic).",
+        "hypotheses": "Purely periodic initial row; translation-invariant deterministic rule; width N multiple of p.",
+        "id": "T2-periodic-row-collapse",
+        "statement": "If the initial row of length N=p*k is the repetition of a block of length p, then translation invariance gives x_t[i] = y_t[i mod p] where y evolves on the p-cell ring from the block. Prediction therefore reduces to orbit prediction on q^p states: for p=O(log input) and constant q this is polynomial-time via cycle detection for arbitrary binary T; for arbitrary p it is in PSPACE (p ring bits plus log T counter) and cannot exceed PSPACE merely because N is exponential.",
+        "status": "proved",
+        "strongest_objection": "A seed plus repeated blank background is eventually periodic outside a finite region; it is not a purely periodic row and does not reduce to a small ring because the seed breaks translation symmetry."
+      },
+      {
+        "evidence": "notes.md Theorem 3; checks.check_rule110_battery (80 SLP wrapper checks, nonlinearity witness); checks.check_cone_battery; reductions R1/R2.",
+        "hypotheses": "Neary-Woods Rule-110 P-completeness with unary time is an external cited theorem; local membership and wrappers are proved/checked.",
+        "id": "T3-unary-T-P-complete",
+        "statement": "(a) For fixed binary Rule 110, explicit-row prediction with T unary is P-complete (Neary-Woods, cited). (b) Consequently SLP-row prediction with T unary is P-complete for Rule 110: in P by T1, and P-hard because every explicit row of length N is generated by an O(N)-node SLP and the reduction preserves the prediction answer. (c) Binary radius-one rule-in-input (8-bit R, 256 tables) has the same class: in P and P-hard once any fixed rule is P-hard. (d) q-ary rule-in-input with explicit rule table is in P with T unary and P-hard by the explicit CVP/TM reduction here.",
+        "status": "proved",
+        "strongest_objection": "The P-hardness for Rule 110 is cited, not an independently verified gadget library; the explicit CVP reduction targets q-ary rule-in-input (polynomial table), not binary radius-one."
+      },
+      {
+        "evidence": "notes.md Theorem 4; checks.check_tm_ca_battery (7040 exact trace checks, 0 failures); checks.check_cvp_battery (26 instance checks).",
+        "hypotheses": "Fixed universal TM exists (standard); TM->CA local simulation lemma proved. Binary-radius-one lift is NOT part of this theorem; see C1.",
+        "id": "T4-binary-T-explicit-row-PSPACE",
+        "statement": "For a fixed q-ary universal rule R_U (compiled from a fixed universal TM by the verified TM->CA compiler), explicit-row prediction with T binary is PSPACE-complete: membership by T1(ii); hardness by simulating a polynomial-space machine on a ring whose width is its tape bound (polynomial) for an exponential binary horizon T, with the answer written to a designated cell before halting. The analogous fixed binary Rule 110 statement is conditional on H110-ring and is recorded separately as C1.",
+        "status": "proved",
+        "strongest_objection": "The PSPACE upper bound applies to explicit polynomial rows; for SLP rows width can be exponential and the same argument only gives EXPTIME. The binary-radius-one transfer is conditional, not a local gadget verification."
+      },
+      {
+        "evidence": "notes.md Theorem 5; checks.check_tm_ca_battery; checks.check_slp_bounds (seed+padding up to width 2^40 by point query); checks.check_succinct_battery; checks.check_compressed_word_battery.",
+        "hypotheses": "Standard universal TM and an absorbing-halt convention writing the answer at a fixed tape cell; fixed q-ary rule (not binary); source EXPTIME/PSPACE completeness statements cited.",
+        "id": "T5-binary-T-SLP-EXPTIME",
+        "statement": "For a fixed q-ary universal rule R_U (constant alphabet q and fixed rule table, compiled from a fixed universal TM), SLP-row prediction with T binary is EXPTIME-complete. Membership: T1(iii). Hardness: for any deterministic exponential-time language with decider M, encode M's input as a finite seed plus blank padding of exponential width using an SLP with O(n + log N)=poly(n) nodes; set T=2^{p(n)} in binary (poly bits); the fixed CA simulates the universal TM for T steps and predicts a designated tape cell. Named source reductions: succinct CVP (EXPTIME-complete, cited) and compressed membership (PSPACE-complete, cited) both map into this variant.",
+        "status": "proved",
+        "strongest_objection": "The row is SLP-compressed but the construction uses a finite seed plus exponentially many blank symbols, not arbitrary incompressible data; a purely periodic row collapses to PSPACE by T2. Fixed binary radius-one transfer is conditional (H110)."
+      },
+      {
+        "evidence": "notes.md Theorem 6; checks.check_succinct_battery (31 checks including 6 instances, 0 failures; S=2 pipeline through CA; S=4 expansion/direct equality; seed+padding widths up to 2^30).",
+        "hypotheses": "Descriptor circuit model; standard EXPTIME-completeness of succinct CVP cited; explicit-row upper bound from T1(ii).",
+        "id": "T6-succinct-circuit-reduction",
+        "statement": "Succinct Circuit Value (circuit of size S=2^m described by a small descriptor circuit D) is EXPTIME-complete (cited standard theorem). It reduces to fixed q-ary R_U SLP-row binary-T CA prediction via the seed-padding encoding; expansion/evaluation of small descriptors is verified exactly. Reducing succinct CVP to explicit-row binary-T CA prediction would imply EXPTIME <= PSPACE because explicit-row binary-T CA is in PSPACE; the seed-padding/compressed row is therefore essential in this construction.",
+        "status": "proved",
+        "strongest_objection": "The local verification covers small S only; the general class transfer is via the cited EXPTIME-completeness and the universal-TM simulation, not a per-instance gadget proof."
+      },
+      {
+        "evidence": "notes.md Theorem 7; checks.check_tiling_battery (6 unique-solution rows, nondeterministic witness with two top colours, 0 failures); checks.check_cvp_battery Wang instances (4 NAND input instances).",
+        "hypotheses": "Cylindrical (periodic horizontal) tilings; deterministic upward rule for prediction; bounded brute force only for small instance checks.",
+        "id": "T7-tiling-correspondence",
+        "statement": "For any q-ary radius-one rule f, the Wang tile set tile(l,c,h)=(north=f(l,c,h), south=c, east=(c,h), west=(l,c)) gives an exact bijection between height-T cylindrical tilings with fixed south boundary w0 and CA trajectories of length T starting at w0; the top-row north colours are the output row. Hence deterministic tiling prediction has exactly the CA complexity. General nondeterministic tile sets can have multiple tilings with the same bottom boundary and different top colours (explicit two-tile witness), so general tiling existence is not deterministic CA prediction.",
+        "status": "proved",
+        "strongest_objection": "The Wang correspondence is for deterministic tiling rules; hardness of unrestricted nondeterministic bounded tiling existence is an NP/NEXP-style question and does not transfer to deterministic prediction without an outer search."
+      },
+      {
+        "evidence": "notes.md Theorem 8; checks.check_compressed_word_battery (84 checks across two DFAs, explicit and compressed words, description/seed wrappers, 0 failures).",
+        "hypotheses": "Finite-state version exact; hard compressed-membership theorem cited/reported in Round-5 audit, not re-read in primary text here; ring width N>=2 for sweep reduction.",
+        "id": "T8-compressed-word-reductions",
+        "statement": "(a) SLP-compressed membership in a fixed finite DFA/monoid is computable bottom-up in O(g*s); it reduces exactly to a moving-head q-ary CA prediction instance with T=N=|w| binary, where the target SLP is obtained from the source SLP by changing only its leftmost terminal (size <= g+depth). (b) Compressed membership in a fixed deterministic linear language is PSPACE-complete (Lohrey 2006 Cor. 6.7, cited/reported). It reduces to explicit-row binary-T CA prediction (or SLP-row) by encoding the grammar description as a polynomial-size seed and simulating the polynomial-space decider with the fixed universal CA for an exponential binary horizon.",
+        "status": "proved",
+        "strongest_objection": "The finite-DFA/monoid version is in P and does not establish hardness; the PSPACE-hard version relies on an external theorem about a fixed deterministic linear language."
+      },
+      {
+        "evidence": "notes.md Sections 2-4; reductions.reduction_catalog; checks.check_rule110_battery; checks.check_tm_ca_battery.",
+        "hypotheses": "Model distinctions as declared; Rule-110 universality/ring-simulation hypothesis H110 for binary lifts.",
+        "id": "T9-rule-axis-distinction",
+        "statement": "Binary radius-one rule-in-input has only 256 rule tables; its complexity classes equal the union over the 256 fixed rules, and explicit circuit/tiling encodings need a rule table or alphabet that scales with the instance (q-ary rule-in-input or a fixed universal q-ary rule). Fixed binary hardness beyond unary T is cited/conditional via Rule-110 universality (H110), while fixed q-ary hardness is obtained unconditionally from a fixed universal TM compiled by the local TM->CA compiler.",
+        "status": "proved",
+        "strongest_objection": "The explicit reductions are for q-ary CA; claiming them for binary radius-one would be a model error. The binary fixed-rule EXPTIME/PSPACE statements are conditional in this lane."
+      },
+      {
+        "evidence": "Cited Neary-Woods P-completeness for unary T; standard universality claims for binary T; no local gadget verification in this lane.",
+        "hypotheses": "H110-ring: the Rule-110 simulation of a TM is translation-invariant on a periodic background, runs in time polynomial in the simulated horizon (constant/linear overhead per simulated step in standard constructions), and uses ring width polynomial in the simulated tape space; not verified here as an explicit gadget library.",
+        "id": "C1-Rule110-binary-lift",
+        "statement": "Conjecture/conditional: fixed binary radius-one Rule 110 with explicit-row binary T is PSPACE-complete, and with SLP-row binary T is EXPTIME-complete, under the structural ring-simulation hypothesis H110-ring.",
+        "status": "conjectural",
+        "strongest_objection": "Rule 110's known P-completeness uses a specific ether/glider encoding; the exact ring-width and binary-horizon transfer needs either a careful gadget construction or a published theorem with matching structure."
+      },
+      {
+        "evidence": "Round-6 linear-grammar results cited; no reduction or upper-bound theorem here.",
+        "hypotheses": "Fixed GF(2)-linear radius-one rule; general binary T; SLP row.",
+        "id": "C2-additive-binary-horizon",
+        "statement": "Open/conjecture: the complexity of SLP-row binary-T prediction for fixed additive/affine rules (e.g. Rule 90/102/150) is not settled by this lane; Round-6 dyadic shift-XOR DAGs give polynomial representations for dyadic blocks but do not immediately decide arbitrary binary-horizon compressed prediction.",
+        "status": "conjectural",
+        "strongest_objection": "Linear algebraic structure may yield a polynomial algorithm for binary T as well; absence of a hardness reduction is not evidence of hardness."
+      }
+    ]
+  }
+}

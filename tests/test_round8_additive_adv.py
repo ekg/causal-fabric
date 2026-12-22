@@ -6,7 +6,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from experiments.round8_additive_adv import checkers, core, run_all
+from experiments.round8_additive_adv import a1_audit, a3_audit, checkers, core, run_all
 
 ROOT = Path(__file__).resolve().parents[1]
 LANE = ROOT / "experiments" / "round8_additive_adv"
@@ -209,12 +209,168 @@ def test_automatic_kernel_offset_obstruction_and_lower_bound_checkers():
     ]
 
 
+def test_a3_subset_sum_reduction_attack_and_minimal_witness():
+    r = a3_audit.audit_a3_reduction()
+    assert r["failure_count"] == 0
+    assert r["rule_identities"]["failure_count"] == 0
+    assert r["mask_selection"]["failure_count"] == 0
+    # Every valid target t in [0,B) selects exactly the residue class t.
+    rows = r["mask_selection"]["rows"]
+    assert [row["weights"] for row in rows] == [
+        [1, 1],
+        [1, 2],
+        [1, 2, 3],
+        [1, 2, 4, 8],
+        [2, 3, 4],
+        [1, 1, 1],
+    ]
+    assert all(row["T_bits"] == row["m"] + row["L"] for row in rows)
+    assert all(row["popcount_T"] == row["m"] and row["trailing_ones_T"] == 0 for row in rows)
+    # t=B breaks the mask/ring query: minimal witness weights [1,2].
+    witnesses = r["mask_selection"]["invalid_boundary_witnesses"]
+    assert len(witnesses) == 1
+    assert witnesses[0]["weights"] == [1, 2]
+    assert witnesses[0]["target"] == 4 and witnesses[0]["B"] == 4
+    assert witnesses[0]["ring_bits"] == {"rule60": 1, "rule90": 1, "rule102": 1}
+    assert witnesses[0]["subset_parity"] == 0
+    assert all(not v for v in witnesses[0]["cone_inside"].values())
+
+    # SLP size g=O(m(m+L)) including huge zero gaps.
+    size = r["slp_size_bound"]
+    assert size["failure_count"] == 0
+    assert all(row["grammar_nodes"] <= row["bound_4M_MplusL"] for row in size["rows"])
+    huge = [row for row in size["rows"] if row["name"].startswith("huge")]
+    assert len(huge) >= 8
+    assert max(row["max_weight_bit_length"] for row in huge) >= 300
+    assert max(row["grammar_nodes"] for row in huge) <= max(row["bound_4M_MplusL"] for row in huge)
+
+    # CNF gadget parsimony/no carries and the empty-clause counterexample.
+    cnf = r["cnf_reduction"]
+    assert cnf["parsimony"]["tested_cnfs"] == 654
+    assert cnf["parsimony"]["mismatches"] == []
+    assert cnf["parsimony"]["all_no_carries"] is True
+    assert cnf["parsimony"]["target_ge_B_witness_count"] == 4
+    first = cnf["parsimony"]["first_target_ge_B"]
+    assert first["nvars"] == 0 and first["clauses"] == [[]]
+    assert first["weights"] == [1, 2] and first["target"] == 4 and first["B"] == 4
+    assert cnf["parsimony"]["all_nonempty_clause_target_lt_B"] is True
+    assert cnf["empty_formula_edge"]["sat_parity"] == 1
+    assert "ReductionGuardError" in cnf["empty_formula_edge"]["build_error"]
+
+    good = cnf["valid_nonempty_reduction"]
+    assert good["valid_cnfs_tested"] >= 300
+    assert good["failure_count"] == 0 and good["failures"] == []
+    named = good["named_4var_instance"]
+    assert (named["grammar_nodes"], named["M"], named["L"], named["N_log2"], named["T_bits"]) == (
+        178, 14, 23, 37, 37
+    )
+
+    edge = cnf["minimal_invalid_edge_witness"]
+    assert edge["nvars"] == 0 and edge["clauses"] == [[]]
+    assert edge["weights"] == [1, 2] and edge["target"] == 4 and edge["B"] == 4
+    assert (edge["N"], edge["T"]) == (16, 12)
+    assert edge["target_cells"] == {"60": 16, "90": 10, "102": 4}
+    assert edge["sat_parity"] == 0 and edge["subset_parity"] == 0
+    assert edge["ring_outputs"] == {"60": 1, "90": 1, "102": 1}
+    assert edge["ring_output_wrong"] is True
+    assert all(not v for v in edge["cone_inside"].values())
+    assert edge["target_cell_in_range"] is False
+    n3 = cnf["n3_empty_clause_cone_witness"]
+    assert n3["target"] == 4111 and n3["B"] == 4096 and n3["target_ge_B"] is True
+    assert n3["cone_inside_60"] is False
+
+    # Boundaries / open-line witnesses.
+    bnd = r["boundaries"]
+    assert bnd["failure_count"] == 0
+    assert bnd["cone_checks"] > 0 and bnd["one_sided_checks"] > 0
+    assert bnd["first_two_sided_open_line_difference"] is not None
+    tw = bnd["theorem_4_5_witnesses"]["theorem_4_5_first"]
+    assert tw["rule90_open_T2_i0"] == 1
+    assert tw["rule60_open_T4_i2"] == 0
+
+    cond = r["conditional_implication"]
+    assert cond["structural_checks_fail"] == []
+    assert cond["fixed_rule"] and cond["binary_T"] and cond["single_cell_output"]
+    assert cond["whole_field_output_claimed"] is False
+    assert cond["upper_bound_parity_guess"]["in_triangle_parity_P"] is True
+    assert cond["conditional_time_lower_bound"]["hypothesis_unproven_locally"] is True
+    assert cond["conditional_time_lower_bound"]["unconditional_separation_claimed_by_A3"] is False
+
+    verdict = r["verdict"]
+    assert verdict["counterexample_found"] is True
+    assert verdict["failed_claim_as_unqualified"] is True
+    assert len(verdict["missing_assumptions"]) == 3
+
+
+def test_a1_rule102_reduction_attack_agreement_and_shortcut_check():
+    r = a1_audit.audit_a1_reduction()
+    assert r["failure_count"] == 0
+    mask = r["mask_representations"]
+    assert mask["failure_count"] == 0
+    assert mask["checks"] == 10080
+    assert all(row["nodes"] <= 16 * (row["H"] + 1) + 4 for row in mask["larger_H_rows"])
+
+    ids = r["identities_and_mask_selection"]
+    assert ids["failure_count"] == 0
+    assert ids["checks"] > 3000 and ids["selection_checks"] > 1000
+
+    replay = r["circuit_reduction_replay"]
+    assert replay["cases_tested"] == 12
+    assert replay["failure_count"] == 0 and replay["failures"] == []
+    assert all(row["all_parity_equal"] and row["all_counts_equal"] for row in replay["rows"])
+    by_name = {row["name"]: row for row in replay["rows"]}
+    assert by_name["NOT_n1"]["circuit_parity"] == 1
+    assert by_name["AND_n2"]["circuit_parity"] == 1
+    assert by_name["AND_n2"]["circuit_count"] == 1
+    assert by_name["OR_n2"]["circuit_count"] == 3
+    assert by_name["XOR_n2"]["circuit_parity"] == 0
+    assert by_name["no_gates_n2_out0"]["circuit_parity"] == 0
+    assert by_name["no_gates_n2_out0"]["linear_system_solutions_count"] == 2
+    assert all(row["no_carries"] for row in replay["rows"])
+    assert all(row["grammar_nodes"] <= row["slp_size_bound"] for row in replay["rows"])
+
+    # Landed no-gates allocator edge bug (fresh replay of that branch).
+    bug = r["landed_no_gates_branch_witness"]
+    w = bug["minimal_witness"]
+    assert (w["n_inputs"], w["gates"], w["output_var"]) == (2, [], 0)
+    assert w["circuit_parity"] == 0 and w["circuit_count"] == 2
+    assert w["landed_nvars"] == 1
+    assert w["landed_weights"] == [4, 3] and w["landed_target"] == 4
+    assert w["landed_subset_parity"] == 1 and w["landed_subset_count"] == 1
+    assert w["parity_mismatch"] is True and w["count_mismatch"] is True
+    assert bug["failure_count"] == 0
+
+    # Mask SLP / two-SLP shortcut check.
+    sc = r["model_and_shortcut_checks"]
+    assert sc["failure_count"] == 0 and sc["two_slp_failures"] == []
+    assert sc["hidden_polynomial_shortcut_found"] is False
+    assert sc["mask_slp_expansion_is_exponential_helper"] is True
+    assert all(row["nodes_le_16H_plus_20"] for row in sc["mask_scaling_rows"])
+    conv = {row["family"]: row for row in sc["canonical_conversion_rows"]}
+    a1c = conv["A1_gadget_small"]
+    assert a1c["canonical_dyadic"] is False
+    assert a1c["canonical_padded_block_nodes"] > a1c["g"]
+    assert conv["A3_gadget_1_2_4_8"]["canonical_padded_block_nodes"] == 50
+
+    # Agreement between A1 and A3 on the common zero-padded-line Rule-102 model.
+    agree = r["model_agreement_with_a3"]
+    assert agree["model_parameters_agree"] is True
+    assert agree["common_line_Rule102_domain_agreement"] is True
+    assert agree["both_pass_after_repairs"] is True
+    assert agree["a1"]["single_cell_output"] and agree["a3"]["single_cell_output"]
+    assert agree["a1"]["mask_slp_shortcut_claimed"] is False
+    assert agree["a3"]["mask_slp_shortcut_claimed"] is False
+    v = r["verdict"]
+    assert v["fresh_reduction_passes_repaired_domain"] is True
+    assert v["landed_implementation_failed_unqualified"] is True
+
+
 def test_committed_results_and_manifest_hashes():
     results = json.loads((LANE / "data" / "results.json").read_text())
     manifest = json.loads((LANE / "manifest.json").read_text())
     assert results["lane"] == "round8_additive_adv"
     assert results["round"] == 8
-    assert results["verdict"]["defects_overclaims_found"] == 7
+    assert results["verdict"]["defects_overclaims_found"] == 9
     assert all(v == 0 for v in results["failure_totals"].values())
     assert hashlib.sha256((LANE / "data" / "results.json").read_bytes()).hexdigest() == manifest["results_sha256"]
     for name, digest in manifest["source_sha256"].items():

@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 from typing import Any, Dict, List
 
-from . import checkers
+from . import a1_audit, a3_audit, checkers
 
 LANE = "round8_additive_adv"
 HERE = Path(__file__).resolve().parent
@@ -15,6 +15,8 @@ SOURCE_FILES = (
     "__init__.py",
     "core.py",
     "checkers.py",
+    "a1_audit.py",
+    "a3_audit.py",
     "run_all.py",
 )
 
@@ -29,6 +31,8 @@ def build_results() -> Dict[str, Any]:
     kernel = checkers.audit_automatic_kernel_assumptions()
     lower = checkers.audit_lower_bounds_and_reductions()
     small = checkers.audit_small_counterexamples()
+    a3 = a3_audit.audit_a3_reduction()
+    a1 = a1_audit.audit_a1_reduction()
 
     overclaims = [
         {
@@ -73,6 +77,18 @@ def build_results() -> Dict[str, Any]:
             "evidence": lower["base_oracle_bound_does_not_lift"],
             "verdict": "refuted: Rule 128 N=32 T=15 needs B=31 base cells but a g=6 grammar scan suffices; dyadic fast path evaluates 25 nodes vs support 1024",
         },
+        {
+            "id": "A5-OV8",
+            "claim": "the A3 CNF->SubsetSum->SLP reduction works for arbitrary CNFs with clauses of size <=3 without extra preprocessing",
+            "evidence": a3["verdict"]["minimal_witness"],
+            "verdict": "refuted as unqualified: CNF with nvars=0, one empty clause gives weights [1,2], target=4=B, target cells 16/10/4 with N=16; sat/subset parity 0 but ring Rule 60/90/102 bits all 1 and all cone-inside flags false; nvars=0, no clauses raises on zero weights. Missing assumptions: no empty clauses (or trivial handling) and enforce 0<=t<B and a nonzero weight list. Repaired nonempty-clause domain passes all checks including standard 3CNF.",
+        },
+        {
+            "id": "A5-OV9",
+            "claim": "the A1 circuit->linear-system reduction handles arbitrary Boolean circuits including the zero-gate case as implemented",
+            "evidence": a1["verdict"]["minimal_landed_bug_witness"],
+            "verdict": "refuted as unqualified implementation: n_inputs=2, gates=[], output_var=0 is a valid circuit with output x0; its parity over 4 assignments is 0, but the landed no-gates branch uses num_vars=output_var+1=1 (omitting input x1), producing weights [4,3], target4, landed subset parity1 and count1 vs circuit parity0/count2. Fix num_vars=max(n_inputs,output_var+1) or add a dummy gate. All tested circuits with >=1 gate pass fresh parity/count replay.",
+        },
     ]
 
     results: Dict[str, Any] = {
@@ -95,6 +111,8 @@ def build_results() -> Dict[str, Any]:
             "automatic_kernel_assumptions": kernel,
             "lower_bounds_and_reductions": lower,
             "small_counterexamples": small,
+            "a3_reduction_attack": a3,
+            "a1_reduction_attack": a1,
         },
         "overclaims": overclaims,
         "verdict": {
@@ -113,6 +131,8 @@ def build_results() -> Dict[str, Any]:
             "automatic_kernel": kernel["failure_count"],
             "lower_bounds": lower["failure_count"],
             "small_counterexamples": small["failure_count"],
+            "a3_reduction_attack": a3["failure_count"],
+            "a1_reduction_attack": a1["failure_count"],
         },
     }
     return results
@@ -255,6 +275,87 @@ def validate(results: Dict[str, Any]) -> None:
         "padded_ring_candidate",
         "N1_rule90_N_over_2_edge",
     ]
+    # A3 reduction attack
+    a3 = audits["a3_reduction_attack"]
+    assert a3["rule_identities"]["failure_count"] == 0
+    assert a3["mask_selection"]["failure_count"] == 0
+    assert a3["slp_size_bound"]["failure_count"] == 0
+    assert a3["cnf_reduction"]["failure_count"] == 0
+    assert a3["boundaries"]["failure_count"] == 0
+    assert a3["mask_selection"]["rows"]
+    assert len(a3["mask_selection"]["invalid_boundary_witnesses"]) == 1
+    mw = a3["mask_selection"]["invalid_boundary_witnesses"][0]
+    assert mw["weights"] == [1, 2]
+    assert mw["target"] == 4 and mw["B"] == 4
+    assert mw["ring_bits"] == {"rule60": 1, "rule90": 1, "rule102": 1}
+    assert mw["subset_parity"] == 0
+    assert all(not v for v in mw["cone_inside"].values())
+    pars = a3["cnf_reduction"]["parsimony"]
+    assert pars["tested_cnfs"] == 654
+    assert pars["mismatches"] == [] and pars["all_no_carries"] is True
+    assert pars["target_ge_B_witness_count"] == 4
+    assert pars["first_target_ge_B"]["nvars"] == 0
+    assert pars["first_target_ge_B"]["clauses"] == [[]]
+    assert pars["first_target_ge_B"]["weights"] == [1, 2]
+    assert pars["first_target_ge_B"]["target"] == 4
+    assert pars["all_nonempty_clause_target_lt_B"] is True
+    assert a3["cnf_reduction"]["empty_formula_edge"]["build_error"] is not None
+    good = a3["cnf_reduction"]["valid_nonempty_reduction"]
+    assert good["valid_cnfs_tested"] >= 300
+    assert good["failures"] == []
+    assert good["named_4var_instance"]["grammar_nodes"] == 178
+    assert good["named_4var_instance"]["M"] == 14
+    assert good["named_4var_instance"]["L"] == 23
+    assert good["named_4var_instance"]["N_log2"] == 37
+    edge = a3["cnf_reduction"]["minimal_invalid_edge_witness"]
+    assert edge["sat_parity"] == 0 and edge["subset_parity"] == 0
+    assert edge["ring_outputs"] == {"60": 1, "90": 1, "102": 1}
+    assert edge["ring_output_wrong"] is True
+    assert all(not v for v in edge["cone_inside"].values())
+    assert a3["cnf_reduction"]["n3_empty_clause_cone_witness"]["target_ge_B"] is True
+    assert a3["cnf_reduction"]["n3_empty_clause_cone_witness"]["cone_inside_60"] is False
+    assert a3["verdict"]["counterexample_found"] is True
+    assert a3["verdict"]["failed_claim_as_unqualified"] is True
+    assert a3["conditional_implication"]["structural_checks_fail"] == []
+    assert all(
+        row["T_bits_equals_M_plus_L"]
+        and row["popcount_T_equals_M"]
+        and row["g_leq_4M_MplusL_formula"]
+        for row in a3["conditional_implication"]["rows"]
+    )
+
+    # A1 reduction attack
+    a1 = audits["a1_reduction_attack"]
+    assert a1["failure_count"] == 0
+    assert a1["mask_representations"]["failure_count"] == 0
+    assert a1["mask_representations"]["checks"] == 10080
+    assert a1["identities_and_mask_selection"]["failure_count"] == 0
+    assert a1["identities_and_mask_selection"]["checks"] > 3000
+    assert a1["identities_and_mask_selection"]["selection_checks"] > 1000
+    replay = a1["circuit_reduction_replay"]
+    assert replay["cases_tested"] == 12
+    assert replay["failure_count"] == 0 and replay["failures"] == []
+    assert all(row["all_parity_equal"] and row["all_counts_equal"] for row in replay["rows"])
+    w = a1["landed_no_gates_branch_witness"]["minimal_witness"]
+    assert w["n_inputs"] == 2 and w["gates"] == [] and w["output_var"] == 0
+    assert w["circuit_parity"] == 0 and w["circuit_count"] == 2
+    assert w["landed_nvars"] == 1
+    assert w["landed_weights"] == [4, 3] and w["landed_target"] == 4
+    assert w["landed_subset_parity"] == 1 and w["landed_subset_count"] == 1
+    assert w["parity_mismatch"] is True and w["count_mismatch"] is True
+    sc = a1["model_and_shortcut_checks"]
+    assert sc["failure_count"] == 0 and sc["two_slp_failures"] == []
+    assert sc["hidden_polynomial_shortcut_found"] is False
+    assert all(row["nodes_le_16H_plus_20"] for row in sc["mask_scaling_rows"])
+    conv = {row["family"]: row for row in sc["canonical_conversion_rows"]}
+    assert conv["A1_gadget_small"]["canonical_dyadic"] is False
+    assert conv["A1_gadget_small"]["canonical_padded_block_nodes"] > conv["A1_gadget_small"]["g"]
+    assert conv["A3_gadget_1_2_4_8"]["canonical_padded_block_nodes"] == 50
+    assert a1["model_agreement_with_a3"]["model_parameters_agree"] is True
+    assert a1["model_agreement_with_a3"]["common_line_Rule102_domain_agreement"] is True
+    assert a1["model_agreement_with_a3"]["both_pass_after_repairs"] is True
+    assert a1["verdict"]["fresh_reduction_passes_repaired_domain"] is True
+    assert a1["verdict"]["landed_implementation_failed_unqualified"] is True
     assert all(v == 0 for v in results["failure_totals"].values())
 
 

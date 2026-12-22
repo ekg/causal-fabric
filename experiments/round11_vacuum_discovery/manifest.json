@@ -1,0 +1,98 @@
+{
+  "command": "python3 -m experiments.round11_vacuum_discovery.run_all",
+  "lane": "round11_vacuum_discovery",
+  "parameters": {
+    "caps": {
+      "basin_ring_sizes": [
+        4,
+        6,
+        8,
+        10,
+        12,
+        14
+      ],
+      "basin_top_entries": 8,
+      "certificate_cap_control": 32,
+      "certificate_cap_required": 1024,
+      "lcg_horizon": 160,
+      "lcg_periodic_return_cap": 256,
+      "lcg_ring_size": 56,
+      "lcg_seed": 20261101,
+      "lcg_trial_stride": 7919,
+      "lcg_trials": 32,
+      "p_max": 16
+    },
+    "panel": [
+      {
+        "certificate_cap": 1024,
+        "role": "required_primary_ether",
+        "rule": 110
+      },
+      {
+        "certificate_cap": 1024,
+        "role": "required_ether_temporal_cycle",
+        "rule": 54
+      },
+      {
+        "certificate_cap": 1024,
+        "role": "required_shift_ether_rich",
+        "rule": 184
+      },
+      {
+        "certificate_cap": 1024,
+        "role": "required_chaotic",
+        "rule": 30
+      },
+      {
+        "certificate_cap": 1024,
+        "role": "required_chaotic",
+        "rule": 45
+      },
+      {
+        "certificate_cap": 1024,
+        "role": "required_chaotic",
+        "rule": 22
+      },
+      {
+        "certificate_cap": 1024,
+        "role": "required_additive",
+        "rule": 90
+      },
+      {
+        "certificate_cap": 1024,
+        "role": "negative_trivial_fixed_0",
+        "rule": 0
+      },
+      {
+        "certificate_cap": 1024,
+        "role": "negative_trivial_fixed_1",
+        "rule": 255
+      },
+      {
+        "certificate_cap": 1024,
+        "role": "negative_trivial_fixed_0",
+        "rule": 8
+      },
+      {
+        "certificate_cap": 32,
+        "role": "control_all_primitive_shift",
+        "rule": 170
+      },
+      {
+        "certificate_cap": 32,
+        "role": "control_all_primitive_fixed",
+        "rule": 204
+      }
+    ]
+  },
+  "results_file": "data/results.json",
+  "results_sha256": "b78c5886cd406b77b55ecd32362f843a560fbaaebdd159335e6d9b706f041dc4",
+  "source_sha256": {
+    "experiments/round11_vacuum_discovery/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/round11_vacuum_discovery/claims.tsv": "d5786ec9483127c960419f45f160e495ce3e9c48026077976d0241ddb24e1f75",
+    "experiments/round11_vacuum_discovery/core.py": "f808c19f41eb19e5dc4a5dd547be0d2b373f6b955c9294ccda96e374eedd2baa",
+    "experiments/round11_vacuum_discovery/notes.md": "c71d4dd8e867b46984328e81a1bd3ed32a728ff0a91f940790d164715bd869bf",
+    "experiments/round11_vacuum_discovery/run_all.py": "720c599991dff8529ec0ccdf336079422a2f6b6d52ec58b0757733d21509c7aa",
+    "tests/test_round11_vacuum_discovery.py": "4c3408368c46d006e38f6761e5b42132b8a2382ecc214e586de0f255a4b19662"
+  }
+}

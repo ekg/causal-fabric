@@ -38,6 +38,26 @@ ID_PREFIX = {
     "sources/round4_claims.tsv": "R4SOURCE-",
     "experiments/context4_use/claims.tsv": "R4USE-",
     "proofs/lean/context4_claims.tsv": "R4LEAN-",
+    "experiments/round5_amortized_theory/claims.tsv": "R5AMORT-",
+    "experiments/round5_shared_program/claims.tsv": "R5PROG-",
+    "experiments/round5_boundary_theory/claims.tsv": "R5BOUND-",
+    "experiments/round5_boundary_ca/claims.tsv": "R5BCA-",
+    "experiments/round5_hierarchy_theory/claims.tsv": "R5HIER-",
+    "experiments/round5_hierarchy_bench/claims.tsv": "R5HBENCH-",
+    "experiments/round5_adversarial/claims.tsv": "R5ADV-",
+    "sources/round5_claims.tsv": "R5SOURCE-",
+    "experiments/round5_use/claims.tsv": "R5USE-",
+    "proofs/lean/round5_claims.tsv": "R5LEAN-",
+    "experiments/r5b_predictors/claims.tsv": "R5BPRED-",
+    "experiments/r5b_partition/claims.tsv": "R5BPART-",
+    "experiments/r5b_approx/claims.tsv": "R5BAPPROX-",
+    "experiments/r5b_unknown_env/claims.tsv": "R5BENV-",
+    "experiments/r5b_lower_bounds/claims.tsv": "R5BLB-",
+    "experiments/r5b_causal_stochastic/claims.tsv": "R5BCAUSAL-",
+    "experiments/r5b_library/claims.tsv": "R5BLIB-",
+    "experiments/r5b_grammar_infer/claims.tsv": "R5BGRAM-",
+    "experiments/r5b_incompressibility/claims.tsv": "R5BINCOMP-",
+    "sources/round5b_claims.tsv": "R5BSOURCE-",
 }
 
 LEDGERS = [
@@ -72,6 +92,26 @@ LEDGERS = [
     "sources/round4_claims.tsv",
     "experiments/context4_use/claims.tsv",
     "proofs/lean/context4_claims.tsv",
+    "experiments/round5_amortized_theory/claims.tsv",
+    "experiments/round5_shared_program/claims.tsv",
+    "experiments/round5_boundary_theory/claims.tsv",
+    "experiments/round5_boundary_ca/claims.tsv",
+    "experiments/round5_hierarchy_theory/claims.tsv",
+    "experiments/round5_hierarchy_bench/claims.tsv",
+    "experiments/round5_adversarial/claims.tsv",
+    "sources/round5_claims.tsv",
+    "experiments/round5_use/claims.tsv",
+    "proofs/lean/round5_claims.tsv",
+    "experiments/r5b_predictors/claims.tsv",
+    "experiments/r5b_partition/claims.tsv",
+    "experiments/r5b_approx/claims.tsv",
+    "experiments/r5b_unknown_env/claims.tsv",
+    "experiments/r5b_lower_bounds/claims.tsv",
+    "experiments/r5b_causal_stochastic/claims.tsv",
+    "experiments/r5b_library/claims.tsv",
+    "experiments/r5b_grammar_infer/claims.tsv",
+    "experiments/r5b_incompressibility/claims.tsv",
+    "sources/round5b_claims.tsv",
 ]
 
 
@@ -86,7 +126,9 @@ def canonical_status(raw: str) -> str:
         or "preprint source" in low
         or "reported" in low
         or "interpretation" in low
+        or "conjecture" in low
         or low.startswith("conditional")
+        or low.startswith("researcher inference")
     ):
         return "conjectural"
     if "conjectural" in low or "coverage-limited negative" in low:
@@ -95,7 +137,7 @@ def canonical_status(raw: str) -> str:
         return "numerically supported"
     if "independently reproduced" in low:
         return "independently reproduced"
-    if low.startswith("proved") or low.startswith("derived") or low.startswith("formalization scope"):
+    if low.startswith("proved") or low.startswith("derived") or low.startswith("formalization") or low.startswith("standard"):
         return "proved"
     raise SystemExit(f"unclassified claim status: {raw!r}")
 

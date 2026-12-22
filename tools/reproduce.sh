@@ -40,6 +40,23 @@ run_full() {
   python3 -m experiments.context4_composition.run_all >/tmp/causal_fabric_context4_composition.log
   python3 -m experiments.context4_adversarial.run_all >/tmp/causal_fabric_context4_adversarial.log
   python3 -m experiments.context4_use.run_benchmark >/tmp/causal_fabric_context4_use.log
+  python3 -m experiments.round5_amortized_theory.run_all >/tmp/causal_fabric_round5_amortized.log
+  python3 -m experiments.round5_shared_program.run_benchmark >/tmp/causal_fabric_round5_shared.log
+  python3 -m experiments.round5_boundary_theory.checker >/tmp/causal_fabric_round5_boundary_theory.log
+  python3 -m experiments.round5_boundary_ca.run_all >/tmp/causal_fabric_round5_boundary_ca.log
+  python3 -m experiments.round5_hierarchy_theory.run_all >/tmp/causal_fabric_round5_hierarchy_theory.log
+  PYTHONPATH=. python3 -m experiments.round5_hierarchy_bench.run_benchmark >/tmp/causal_fabric_round5_hierarchy_bench.log
+  python3 -m experiments.round5_adversarial.run_all >/tmp/causal_fabric_round5_adversarial.log
+  python3 -m experiments.round5_use.run_benchmark >/tmp/causal_fabric_round5_use.log
+  python3 -m experiments.r5b_predictors.run_all >/tmp/causal_fabric_r5b_predictors.log
+  python3 -m experiments.r5b_partition.run_checks >/tmp/causal_fabric_r5b_partition.log
+  python3 -m experiments.r5b_approx.run_all >/tmp/causal_fabric_r5b_approx.log
+  python3 -m experiments.r5b_unknown_env.run_all >/tmp/causal_fabric_r5b_unknown.log
+  python3 -m experiments.r5b_lower_bounds.run_all >/tmp/causal_fabric_r5b_lower.log
+  python3 experiments/r5b_causal_stochastic/run_experiments.py --exhaustive-denominator 2 >/tmp/causal_fabric_r5b_causal.log
+  python3 -m experiments.r5b_library.run_benchmark >/tmp/causal_fabric_r5b_library.log
+  python3 -m experiments.r5b_grammar_infer.run_all >/tmp/causal_fabric_r5b_grammar.log
+  python3 -m experiments.r5b_incompressibility.run_scan --mode full --workers 32 >/tmp/causal_fabric_r5b_incompress.log
   python3 tools/verify_manifests.py
   python3 tools/build_claims.py
 }

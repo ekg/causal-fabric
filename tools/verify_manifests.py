@@ -68,6 +68,39 @@ def verify_context4_ca_partial() -> int:
     return 1
 
 
+def verify_auto_manifest(base_rel: str, manifest_rel: str | None = None) -> int:
+    base = ROOT / base_rel
+    mpath = (ROOT / manifest_rel) if manifest_rel else (base / "manifest.json")
+    manifest = json.loads(mpath.read_text())
+    n = 0
+    if "results_sha256" in manifest:
+        name = manifest.get("results_file", "results.json")
+        got = sha256(base / name)
+        if got != manifest["results_sha256"]:
+            raise SystemExit(f"hash mismatch {base_rel}/{name}: {got} != {manifest['results_sha256']}")
+        n += 1
+    files = manifest.get("files")
+    if isinstance(files, dict):
+        for name, meta in files.items():
+            got = sha256(base / name)
+            want = meta["sha256"] if isinstance(meta, dict) else meta
+            if got != want:
+                raise SystemExit(f"hash mismatch {base_rel}/{name}: {got} != {want}")
+            n += 1
+    top_results = manifest.get("results.json")
+    if isinstance(top_results, dict) and "sha256" in top_results:
+        got = sha256(base / "results.json")
+        if got != top_results["sha256"]:
+            raise SystemExit(f"hash mismatch {base_rel}/results.json: {got} != {top_results['sha256']}")
+        n += 1
+    elif isinstance(top_results, str):
+        got = sha256(base / "results.json")
+        if got != top_results:
+            raise SystemExit(f"hash mismatch {base_rel}/results.json: {got} != {top_results}")
+        n += 1
+    return n
+
+
 def main() -> None:
     counts = {
         "ring_atlas": verify_ring_atlas(),
@@ -77,6 +110,22 @@ def main() -> None:
         "context4_use": verify_generic("experiments/context4_use", "files"),
         "context4_ca_partial": verify_context4_ca_partial(),
     }
+    for item in [
+        ("r5_amort", "experiments/round5_amortized_theory"),
+        ("r5_shared", "experiments/round5_shared_program"),
+        ("r5_boundary_ca", "experiments/round5_boundary_ca/data"),
+        ("r5_hier_bench", "experiments/round5_hierarchy_bench/data", "experiments/round5_hierarchy_bench/manifest.json"),
+        ("r5_use", "experiments/round5_use"),
+        ("r5b_unknown", "experiments/r5b_unknown_env"),
+        ("r5b_lower", "experiments/r5b_lower_bounds"),
+        ("r5b_causal", "experiments/r5b_causal_stochastic"),
+        ("r5b_library", "experiments/r5b_library"),
+        ("r5b_grammar", "experiments/r5b_grammar_infer/data"),
+        ("r5b_incompress", "experiments/r5b_incompressibility/data"),
+    ]:
+        label, rel = item[0], item[1]
+        mrel = item[2] if len(item) > 2 else None
+        counts[label] = verify_auto_manifest(rel, mrel)
     print("Manifest hashes verified:", ", ".join(f"{k}={v}" for k, v in counts.items()))
 
 

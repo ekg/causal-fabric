@@ -4,7 +4,8 @@ Autonomous mathematical and computational research on the structure, cost, and o
 
 ## Read first
 
-- **`report_round4.md`** — latest Round-4 collapse theorem, partial-observation/closed-cover and CA witness, constrained tensor rank, composition/feedback invariance, h≥2 response scans, and full-accounting benchmark.
+- **`report_round5.md`** — latest Round-5/5B account: amortized shared-program economics, temporally correlated boundary processes, hierarchical/grammar-compressed spacetime computation, compact predictors, port partitions, approximation, unknown environments, lower bounds, causal/stochastic, library caching, grammar inference and incompressibility.
+- **`report_round4.md`** — Round-4 collapse theorem, partial-observation/closed-cover and CA witness, constrained tensor rank, composition/feedback invariance, h≥2 response scans, and full-accounting benchmark.
 - **`report_round3.md`** — Round-3 account of contextual computational complexity \(C(R\mid E)\), collapse results, CA context atlas, operational benchmark, and required closing summary.
 - **`report.md`** — Round 1–2 calibration, tensor geometry, frames, transducers, composition, and causal baselines.
 - **`ROUND3_BRIEF.md`** and **`LANE_BOARD_ROUND3.md`** — Round-3 program and lane ownership.

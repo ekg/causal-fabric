@@ -1,0 +1,3055 @@
+{
+  "adversarial": {
+    "boundary_models": [
+      {
+        "boundary": "open_fixed_zero",
+        "cases": 480,
+        "mismatches": 0,
+        "witness": null
+      },
+      {
+        "boundary": "ring",
+        "cases": 2816,
+        "mismatches": 0,
+        "witness": null
+      },
+      {
+        "boundary": "reflecting",
+        "cases": 896,
+        "mismatches": 0,
+        "witness": null
+      },
+      {
+        "cases": 480,
+        "label": "clamped_dirichlet",
+        "mismatches": 192,
+        "witness": {
+          "T": 1,
+          "formula": 3,
+          "rank": 2,
+          "rule": 15,
+          "w": 3
+        }
+      }
+    ],
+    "horizon_convention": {
+      "alpha": 2,
+      "note": "observing y_0..y_T under T boundary inputs gives r = min(w, alpha*T + 2); dropping the readout y_T gives min(w, alpha*T). The readout window is part of the declared interface, not a detail.",
+      "rows": [
+        {
+          "T_transitions": 0,
+          "formula_min_w_2T_plus_2": 2,
+          "rank_y0_to_yT": 2,
+          "rank_y0_to_yT_minus_1": 0,
+          "w": 8
+        },
+        {
+          "T_transitions": 1,
+          "formula_min_w_2T_plus_2": 4,
+          "rank_y0_to_yT": 4,
+          "rank_y0_to_yT_minus_1": 2,
+          "w": 8
+        },
+        {
+          "T_transitions": 2,
+          "formula_min_w_2T_plus_2": 6,
+          "rank_y0_to_yT": 6,
+          "rank_y0_to_yT_minus_1": 4,
+          "w": 8
+        },
+        {
+          "T_transitions": 3,
+          "formula_min_w_2T_plus_2": 8,
+          "rank_y0_to_yT": 8,
+          "rank_y0_to_yT_minus_1": 6,
+          "w": 8
+        }
+      ],
+      "rule": 90
+    },
+    "initial_state_set": {
+      "cases": 192,
+      "differs_from_all_rows": 140,
+      "equals_all_rows": 52,
+      "grid": {
+        "T": [
+          0,
+          1,
+          2
+        ],
+        "w": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "named_witness_rule204_w4_T0": {
+        "all_rows_classes": 4,
+        "background_classes": 1,
+        "differs_from_all_rows": true,
+        "formula_classes": 4,
+        "reachable_rows": 1
+      },
+      "reachable_rows_rule204_w4_T0": [
+        0
+      ],
+      "sample_witnesses": [
+        {
+          "T": 0,
+          "all_rows_classes": 2,
+          "background_classes": 1,
+          "differs_from_all_rows": true,
+          "formula_classes": 2,
+          "reachable_rows": 1,
+          "rule": 0,
+          "w": 1
+        },
+        {
+          "T": 1,
+          "all_rows_classes": 2,
+          "background_classes": 1,
+          "differs_from_all_rows": true,
+          "formula_classes": 2,
+          "reachable_rows": 1,
+          "rule": 0,
+          "w": 1
+        },
+        {
+          "T": 2,
+          "all_rows_classes": 2,
+          "background_classes": 1,
+          "differs_from_all_rows": true,
+          "formula_classes": 2,
+          "reachable_rows": 1,
+          "rule": 0,
+          "w": 1
+        }
+      ]
+    },
+    "named_witnesses": {
+      "clamped_rule90_w4_T1": {
+        "T": 1,
+        "actual_rank": 2,
+        "convention": {
+          "clamped": true
+        },
+        "formula_rank": 4,
+        "rule": 90,
+        "w": 4
+      },
+      "full_state_rule90_w4_T0": {
+        "T": 0,
+        "actual_rank": 4,
+        "convention": {
+          "output": "full_state"
+        },
+        "formula_rank": 2,
+        "rule": 90,
+        "w": 4
+      },
+      "left_only_rule102_w2_T0": {
+        "T": 0,
+        "actual_rank": 1,
+        "convention": {
+          "output": "left_only"
+        },
+        "formula_rank": 2,
+        "rule": 102,
+        "w": 2
+      },
+      "next_edge_rule0_w2_T0": {
+        "T": 0,
+        "actual_rank": 0,
+        "convention": {
+          "output": "next_edge"
+        },
+        "formula_rank": 2,
+        "rule": 0,
+        "w": 2
+      },
+      "next_edge_rule90_w3_T0": {
+        "T": 0,
+        "actual_rank": 1,
+        "convention": {
+          "output": "next_edge"
+        },
+        "formula_rank": 2,
+        "rule": 90,
+        "w": 3
+      }
+    },
+    "non_affine_scope": {
+      "class_count_not_power_of_two": 64,
+      "grid": {
+        "T": [
+          0,
+          1
+        ],
+        "w": [
+          1,
+          2,
+          3
+        ]
+      },
+      "matches_no_affine_alpha_on_grid": 64,
+      "matches_some_affine_alpha_on_grid": 176,
+      "non_affine_rules": 240,
+      "note": "bounded exact check: nonlinear quotients can have non-power-of-two state counts, so the affine closed form is not a nonlinear result",
+      "witness_class_count_not_power_of_two": {
+        "T": 1,
+        "classes": 7,
+        "rule": 1,
+        "w": 3
+      },
+      "witness_no_affine_alpha_match": {
+        "counts": {
+          "w1_T0": 2,
+          "w1_T1": 2,
+          "w2_T0": 4,
+          "w2_T1": 4,
+          "w3_T0": 4,
+          "w3_T1": 7
+        },
+        "rule": 1
+      }
+    },
+    "output_conventions": [
+      {
+        "cases": 480,
+        "label": "next_edge",
+        "mismatches": 224,
+        "witness": {
+          "T": 0,
+          "formula": 1,
+          "rank": 0,
+          "rule": 0,
+          "w": 1
+        }
+      },
+      {
+        "cases": 480,
+        "label": "left_only",
+        "mismatches": 320,
+        "witness": {
+          "T": 0,
+          "formula": 2,
+          "rank": 1,
+          "rule": 0,
+          "w": 2
+        }
+      },
+      {
+        "cases": 480,
+        "label": "full_state",
+        "mismatches": 184,
+        "witness": {
+          "T": 0,
+          "formula": 2,
+          "rank": 3,
+          "rule": 0,
+          "w": 3
+        }
+      }
+    ]
+  },
+  "affine_rules": {
+    "class_counts": {
+      "independent_cells": 4,
+      "one_sided": 8,
+      "two_sided": 4
+    },
+    "count": 16,
+    "rules_by_class": {
+      "independent_cells": [
+        0,
+        51,
+        204,
+        255
+      ],
+      "one_sided": [
+        15,
+        60,
+        85,
+        102,
+        153,
+        170,
+        195,
+        240
+      ],
+      "two_sided": [
+        90,
+        105,
+        150,
+        165
+      ]
+    }
+  },
+  "compose_minimize": {
+    "beta_equals_w_witness": {
+      "T": 0,
+      "alpha": 0,
+      "beta": 2,
+      "compression_bits": 0,
+      "global_matches_theorem": true,
+      "global_state_bits": 2,
+      "global_states": 4,
+      "local_product_states": 4,
+      "local_ranks": [
+        1,
+        1
+      ],
+      "local_state_bits": 2,
+      "predicate_beta_equals_w": true,
+      "predicate_beta_less_than_w": false,
+      "rule": 0,
+      "strict_compression": false,
+      "submultiplicative": true,
+      "w1": 1,
+      "w2": 1
+    },
+    "cases": 1280,
+    "criterion_failure_count": 0,
+    "criterion_failures": [],
+    "equality_witnesses": {
+      "independent_cells_rule204_T0_1plus1": {
+        "T": 0,
+        "alpha": 0,
+        "beta": 2,
+        "compression_bits": 0,
+        "global_matches_theorem": true,
+        "global_state_bits": 2,
+        "global_states": 4,
+        "local_product_states": 4,
+        "local_ranks": [
+          1,
+          1
+        ],
+        "local_state_bits": 2,
+        "predicate_beta_equals_w": true,
+        "predicate_beta_less_than_w": false,
+        "rule": 204,
+        "strict_compression": false,
+        "submultiplicative": true,
+        "w1": 1,
+        "w2": 1
+      },
+      "one_sided_rule102_T0_1plus1": {
+        "T": 0,
+        "alpha": 1,
+        "beta": 2,
+        "compression_bits": 0,
+        "global_matches_theorem": true,
+        "global_state_bits": 2,
+        "global_states": 4,
+        "local_product_states": 4,
+        "local_ranks": [
+          1,
+          1
+        ],
+        "local_state_bits": 2,
+        "predicate_beta_equals_w": true,
+        "predicate_beta_less_than_w": false,
+        "rule": 102,
+        "strict_compression": false,
+        "submultiplicative": true,
+        "w1": 1,
+        "w2": 1
+      },
+      "two_sided_rule90_T1_2plus2": {
+        "T": 1,
+        "alpha": 2,
+        "beta": 4,
+        "compression_bits": 0,
+        "global_matches_theorem": true,
+        "global_state_bits": 4,
+        "global_states": 16,
+        "local_product_states": 16,
+        "local_ranks": [
+          2,
+          2
+        ],
+        "local_state_bits": 4,
+        "predicate_beta_equals_w": true,
+        "predicate_beta_less_than_w": false,
+        "rule": 90,
+        "strict_compression": false,
+        "submultiplicative": true,
+        "w1": 2,
+        "w2": 2
+      }
+    },
+    "global_theorem_failures": [],
+    "grid": {
+      "T": [
+        0,
+        1,
+        2,
+        4,
+        8
+      ],
+      "rules": 16,
+      "w1_w2": [
+        1,
+        2,
+        4,
+        8
+      ]
+    },
+    "own_horizon_fast_jump_witness": {
+      "T": 2,
+      "T_prev": 0,
+      "child_rank": 2,
+      "global_bits": 6,
+      "own_horizon_product_bits": 4,
+      "rule": 90,
+      "sufficient": false,
+      "w": 8,
+      "w_prev": 4
+    },
+    "sample_equality": {
+      "T": 0,
+      "alpha": 0,
+      "beta": 2,
+      "compression_bits": 0,
+      "global_matches_theorem": true,
+      "global_state_bits": 2,
+      "global_states": 4,
+      "local_product_states": 4,
+      "local_ranks": [
+        1,
+        1
+      ],
+      "local_state_bits": 2,
+      "predicate_beta_equals_w": true,
+      "predicate_beta_less_than_w": false,
+      "rule": 0,
+      "strict_compression": false,
+      "submultiplicative": true,
+      "w1": 1,
+      "w2": 1
+    },
+    "sample_strict": {
+      "T": 0,
+      "alpha": 0,
+      "beta": 2,
+      "compression_bits": 1,
+      "global_matches_theorem": true,
+      "global_state_bits": 2,
+      "global_states": 4,
+      "local_product_states": 8,
+      "local_ranks": [
+        1,
+        2
+      ],
+      "local_state_bits": 3,
+      "predicate_beta_equals_w": false,
+      "predicate_beta_less_than_w": true,
+      "rule": 0,
+      "strict_compression": true,
+      "submultiplicative": true,
+      "w1": 1,
+      "w2": 2
+    },
+    "strict_compression_cases": 860,
+    "strict_witnesses": {
+      "independent_cells_rule204_T1_2plus2": {
+        "T": 1,
+        "alpha": 0,
+        "beta": 2,
+        "compression_bits": 2,
+        "global_matches_theorem": true,
+        "global_state_bits": 2,
+        "global_states": 4,
+        "local_product_states": 16,
+        "local_ranks": [
+          2,
+          2
+        ],
+        "local_state_bits": 4,
+        "predicate_beta_equals_w": false,
+        "predicate_beta_less_than_w": true,
+        "rule": 204,
+        "strict_compression": true,
+        "submultiplicative": true,
+        "w1": 2,
+        "w2": 2
+      },
+      "one_sided_rule102_T2_4plus4": {
+        "T": 2,
+        "alpha": 1,
+        "beta": 4,
+        "compression_bits": 4,
+        "global_matches_theorem": true,
+        "global_state_bits": 4,
+        "global_states": 16,
+        "local_product_states": 256,
+        "local_ranks": [
+          4,
+          4
+        ],
+        "local_state_bits": 8,
+        "predicate_beta_equals_w": false,
+        "predicate_beta_less_than_w": true,
+        "rule": 102,
+        "strict_compression": true,
+        "submultiplicative": true,
+        "w1": 4,
+        "w2": 4
+      },
+      "two_sided_rule90_T1_4plus4": {
+        "T": 1,
+        "alpha": 2,
+        "beta": 4,
+        "compression_bits": 4,
+        "global_matches_theorem": true,
+        "global_state_bits": 4,
+        "global_states": 16,
+        "local_product_states": 256,
+        "local_ranks": [
+          4,
+          4
+        ],
+        "local_state_bits": 8,
+        "predicate_beta_equals_w": false,
+        "predicate_beta_less_than_w": true,
+        "rule": 90,
+        "strict_compression": true,
+        "submultiplicative": true,
+        "w1": 4,
+        "w2": 4
+      }
+    },
+    "submultiplicativity_failures": [],
+    "submultiplicativity_grid": {
+      "T": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cases": 2880,
+      "failures": 0,
+      "w1_w2": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    }
+  },
+  "coord_horizon_reproduction": {
+    "committed_counts": {
+      "affine_rules_count": 16,
+      "composition_cases": 1280,
+      "rank_checks": 1440,
+      "rank_failures": 0,
+      "strict_compression_cases": 860
+    },
+    "committed_path": "experiments/round9_coord_horizon/data/results.json",
+    "count_mismatches": {},
+    "exact_match": true,
+    "recomputed": {
+      "composition": {
+        "cases": 1280,
+        "criterion_failure_count": 0,
+        "criterion_failures": [],
+        "sample_equality": {
+          "T": 0,
+          "alpha": 0,
+          "beta": 2,
+          "compression_bits": 0,
+          "global_matches_theorem": true,
+          "global_state_bits": 2,
+          "global_states": 4,
+          "local_product_states": 4,
+          "local_ranks": [
+            1,
+            1
+          ],
+          "local_state_bits": 2,
+          "predicate_beta_equals_w": true,
+          "predicate_beta_less_than_w": false,
+          "rule": 0,
+          "strict_compression": false,
+          "submultiplicative": true,
+          "w1": 1,
+          "w2": 1
+        },
+        "sample_strict": {
+          "T": 0,
+          "alpha": 0,
+          "beta": 2,
+          "compression_bits": 1,
+          "global_matches_theorem": true,
+          "global_state_bits": 2,
+          "global_states": 4,
+          "local_product_states": 8,
+          "local_ranks": [
+            1,
+            2
+          ],
+          "local_state_bits": 3,
+          "predicate_beta_equals_w": false,
+          "predicate_beta_less_than_w": true,
+          "rule": 0,
+          "strict_compression": true,
+          "submultiplicative": true,
+          "w1": 1,
+          "w2": 2
+        },
+        "strict_compression_cases": 860,
+        "submultiplicativity_failure_count": 0,
+        "submultiplicativity_failures": []
+      },
+      "rank_grid": {
+        "cases": 1440,
+        "failures": [],
+        "unified_vs_piecewise_failures": []
+      }
+    },
+    "recomputed_counts": {
+      "affine_rules_count": 16,
+      "composition_cases": 1280,
+      "rank_checks": 1440,
+      "rank_failures": 0,
+      "strict_compression_cases": 860
+    },
+    "regime_field_mismatches": [],
+    "regime_tables_recomputed": {
+      "H1_constant": [
+        {
+          "T": 4,
+          "rank": 1,
+          "state_bits": 1,
+          "states": 2,
+          "w": 1
+        },
+        {
+          "T": 4,
+          "rank": 2,
+          "state_bits": 2,
+          "states": 4,
+          "w": 2
+        },
+        {
+          "T": 4,
+          "rank": 4,
+          "state_bits": 4,
+          "states": 16,
+          "w": 4
+        },
+        {
+          "T": 4,
+          "rank": 8,
+          "state_bits": 8,
+          "states": 256,
+          "w": 8
+        },
+        {
+          "T": 4,
+          "rank": 10,
+          "state_bits": 10,
+          "states": 1024,
+          "w": 16
+        },
+        {
+          "T": 4,
+          "rank": 10,
+          "state_bits": 10,
+          "states": 1024,
+          "w": 32
+        }
+      ],
+      "H2_log": [
+        {
+          "T": 0,
+          "log2_w": 1,
+          "rank": 2,
+          "w": 2
+        },
+        {
+          "T": 0,
+          "log2_w": 2,
+          "rank": 2,
+          "w": 4
+        },
+        {
+          "T": 0,
+          "log2_w": 3,
+          "rank": 2,
+          "w": 8
+        },
+        {
+          "T": 1,
+          "log2_w": 4,
+          "rank": 4,
+          "w": 16
+        },
+        {
+          "T": 1,
+          "log2_w": 5,
+          "rank": 4,
+          "w": 32
+        },
+        {
+          "T": 2,
+          "log2_w": 6,
+          "rank": 6,
+          "w": 64
+        },
+        {
+          "T": 2,
+          "log2_w": 7,
+          "rank": 6,
+          "w": 128
+        },
+        {
+          "T": 3,
+          "log2_w": 8,
+          "rank": 8,
+          "w": 256
+        }
+      ],
+      "H3_boundary": [
+        {
+          "T": 2,
+          "rank": 2,
+          "state_bits": 2,
+          "w": 2
+        },
+        {
+          "T": 4,
+          "rank": 4,
+          "state_bits": 4,
+          "w": 4
+        },
+        {
+          "T": 8,
+          "rank": 8,
+          "state_bits": 8,
+          "w": 8
+        },
+        {
+          "T": 16,
+          "rank": 16,
+          "state_bits": 16,
+          "w": 16
+        },
+        {
+          "T": 32,
+          "rank": 32,
+          "state_bits": 32,
+          "w": 32
+        }
+      ],
+      "H4_rapid": [
+        {
+          "T": 2,
+          "state_bits": 2,
+          "states": 4,
+          "w": 2
+        },
+        {
+          "T": 4,
+          "state_bits": 4,
+          "states": 16,
+          "w": 4
+        },
+        {
+          "T": 8,
+          "state_bits": 8,
+          "states": 256,
+          "w": 8
+        },
+        {
+          "T": 16,
+          "state_bits": 16,
+          "states": 65536,
+          "w": 16
+        }
+      ],
+      "alpha": 2,
+      "rule": 150
+    },
+    "status": "compared"
+  },
+  "lane": "round9-renorm-adv",
+  "model": "affine radius-one ECA over GF(2); open width-w block, state x_t in GF(2)^w, boundary input u_t=(u_L,u_R), current-edge output y_t=(x_{t,0},x_{t,w-1}), all rows initial, horizon observations y_0..y_T; exact GF(2)/integer arithmetic",
+  "product_realization": {
+    "cases": 288,
+    "grid": {
+      "T": [
+        0,
+        1,
+        2
+      ],
+      "pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    "replacement_invariance_failure_count": 0,
+    "replacement_invariance_failures": [],
+    "strict_compression_cases": 144,
+    "submultiplicativity_failure_count": 0
+  },
+  "regimes": {
+    "closed_form_failures": [],
+    "exact_rank_failures": [],
+    "exact_rank_k_range": [
+      0,
+      6
+    ],
+    "k_range": [
+      0,
+      10
+    ],
+    "tables": {
+      "independent_cells|constant_1": {
+        "T_k": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "alpha": 0,
+        "labels": {
+          "state_bits": {
+            "note": "eventually constant (saturates)",
+            "unit_label": "H1"
+          },
+          "state_count": {
+            "note": "eventually constant (saturates)",
+            "unit_label": "H1"
+          },
+          "table_entries": {
+            "note": "eventually constant (saturates)",
+            "unit_label": "H1"
+          }
+        },
+        "normalized_state_bits_per_cell": [
+          "1/1",
+          "2/2",
+          "2/4",
+          "2/8",
+          "2/16",
+          "2/32",
+          "2/64",
+          "2/128",
+          "2/256",
+          "2/512",
+          "2/1024"
+        ],
+        "rule": 204,
+        "state_bits": [
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "state_bits_growth": {
+          "eventually_constant_from_k": 1,
+          "full_classification": {
+            "label": "unclassified",
+            "sequence": [
+              1,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2
+            ]
+          },
+          "sequence": [
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "tail_classification": {
+            "label": "constant",
+            "value": 2
+          },
+          "tail_onset_k": 3
+        },
+        "state_count": [
+          2,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "state_count_growth": {
+          "eventually_constant_from_k": 1,
+          "full_classification": {
+            "label": "unclassified",
+            "sequence": [
+              2,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4
+            ]
+          },
+          "sequence": [
+            2,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "tail_classification": {
+            "label": "constant",
+            "value": 4
+          },
+          "tail_onset_k": 3
+        },
+        "table_entries": [
+          8,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16
+        ],
+        "table_entries_growth": {
+          "eventually_constant_from_k": 1,
+          "full_classification": {
+            "label": "unclassified",
+            "sequence": [
+              8,
+              16,
+              16,
+              16,
+              16,
+              16,
+              16,
+              16,
+              16,
+              16,
+              16
+            ]
+          },
+          "sequence": [
+            8,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "tail_classification": {
+            "label": "constant",
+            "value": 16
+          },
+          "tail_onset_k": 3
+        },
+        "w_k": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          256,
+          512,
+          1024
+        ]
+      },
+      "independent_cells|linear_w": {
+        "T_k": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          256,
+          512,
+          1024
+        ],
+        "alpha": 0,
+        "labels": {
+          "state_bits": {
+            "note": "eventually constant (saturates)",
+            "unit_label": "H1"
+          },
+          "state_count": {
+            "note": "eventually constant (saturates)",
+            "unit_label": "H1"
+          },
+          "table_entries": {
+            "note": "eventually constant (saturates)",
+            "unit_label": "H1"
+          }
+        },
+        "normalized_state_bits_per_cell": [
+          "1/1",
+          "2/2",
+          "2/4",
+          "2/8",
+          "2/16",
+          "2/32",
+          "2/64",
+          "2/128",
+          "2/256",
+          "2/512",
+          "2/1024"
+        ],
+        "rule": 204,
+        "state_bits": [
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "state_bits_growth": {
+          "eventually_constant_from_k": 1,
+          "full_classification": {
+            "label": "unclassified",
+            "sequence": [
+              1,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2
+            ]
+          },
+          "sequence": [
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "tail_classification": {
+            "label": "constant",
+            "value": 2
+          },
+          "tail_onset_k": 3
+        },
+        "state_count": [
+          2,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "state_count_growth": {
+          "eventually_constant_from_k": 1,
+          "full_classification": {
+            "label": "unclassified",
+            "sequence": [
+              2,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4
+            ]
+          },
+          "sequence": [
+            2,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "tail_classification": {
+            "label": "constant",
+            "value": 4
+          },
+          "tail_onset_k": 3
+        },
+        "table_entries": [
+          8,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16
+        ],
+        "table_entries_growth": {
+          "eventually_constant_from_k": 1,
+          "full_classification": {
+            "label": "unclassified",
+            "sequence": [
+              8,
+              16,
+              16,
+              16,
+              16,
+              16,
+              16,
+              16,
+              16,
+              16,
+              16
+            ]
+          },
+          "sequence": [
+            8,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "tail_classification": {
+            "label": "constant",
+            "value": 16
+          },
+          "tail_onset_k": 3
+        },
+        "w_k": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          256,
+          512,
+          1024
+        ]
+      },
+      "independent_cells|log_k": {
+        "T_k": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "alpha": 0,
+        "labels": {
+          "state_bits": {
+            "note": "eventually constant (saturates)",
+            "unit_label": "H1"
+          },
+          "state_count": {
+            "note": "eventually constant (saturates)",
+            "unit_label": "H1"
+          },
+          "table_entries": {
+            "note": "eventually constant (saturates)",
+            "unit_label": "H1"
+          }
+        },
+        "normalized_state_bits_per_cell": [
+          "1/1",
+          "2/2",
+          "2/4",
+          "2/8",
+          "2/16",
+          "2/32",
+          "2/64",
+          "2/128",
+          "2/256",
+          "2/512",
+          "2/1024"
+        ],
+        "rule": 204,
+        "state_bits": [
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "state_bits_growth": {
+          "eventually_constant_from_k": 1,
+          "full_classification": {
+            "label": "unclassified",
+            "sequence": [
+              1,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2
+            ]
+          },
+          "sequence": [
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "tail_classification": {
+            "label": "constant",
+            "value": 2
+          },
+          "tail_onset_k": 3
+        },
+        "state_count": [
+          2,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "state_count_growth": {
+          "eventually_constant_from_k": 1,
+          "full_classification": {
+            "label": "unclassified",
+            "sequence": [
+              2,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4
+            ]
+          },
+          "sequence": [
+            2,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "tail_classification": {
+            "label": "constant",
+            "value": 4
+          },
+          "tail_onset_k": 3
+        },
+        "table_entries": [
+          8,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16
+        ],
+        "table_entries_growth": {
+          "eventually_constant_from_k": 1,
+          "full_classification": {
+            "label": "unclassified",
+            "sequence": [
+              8,
+              16,
+              16,
+              16,
+              16,
+              16,
+              16,
+              16,
+              16,
+              16,
+              16
+            ]
+          },
+          "sequence": [
+            8,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "tail_classification": {
+            "label": "constant",
+            "value": 16
+          },
+          "tail_onset_k": 3
+        },
+        "w_k": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          256,
+          512,
+          1024
+        ]
+      },
+      "one_sided|constant_1": {
+        "T_k": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "alpha": 1,
+        "labels": {
+          "state_bits": {
+            "note": "eventually constant (saturates)",
+            "unit_label": "H1"
+          },
+          "state_count": {
+            "note": "eventually constant (saturates)",
+            "unit_label": "H1"
+          },
+          "table_entries": {
+            "note": "eventually constant (saturates)",
+            "unit_label": "H1"
+          }
+        },
+        "normalized_state_bits_per_cell": [
+          "1/1",
+          "2/2",
+          "3/4",
+          "3/8",
+          "3/16",
+          "3/32",
+          "3/64",
+          "3/128",
+          "3/256",
+          "3/512",
+          "3/1024"
+        ],
+        "rule": 102,
+        "state_bits": [
+          1,
+          2,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "state_bits_growth": {
+          "eventually_constant_from_k": 2,
+          "full_classification": {
+            "label": "unclassified",
+            "sequence": [
+              1,
+              2,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ]
+          },
+          "sequence": [
+            1,
+            2,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "tail_classification": {
+            "label": "constant",
+            "value": 3
+          },
+          "tail_onset_k": 3
+        },
+        "state_count": [
+          2,
+          4,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8
+        ],
+        "state_count_growth": {
+          "eventually_constant_from_k": 2,
+          "full_classification": {
+            "label": "unclassified",
+            "sequence": [
+              2,
+              4,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8
+            ]
+          },
+          "sequence": [
+            2,
+            4,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8
+          ],
+          "tail_classification": {
+            "label": "constant",
+            "value": 8
+          },
+          "tail_onset_k": 3
+        },
+        "table_entries": [
+          8,
+          16,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32
+        ],
+        "table_entries_growth": {
+          "eventually_constant_from_k": 2,
+          "full_classification": {
+            "label": "unclassified",
+            "sequence": [
+              8,
+              16,
+              32,
+              32,
+              32,
+              32,
+              32,
+              32,
+              32,
+              32,
+              32
+            ]
+          },
+          "sequence": [
+            8,
+            16,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32
+          ],
+          "tail_classification": {
+            "label": "constant",
+            "value": 32
+          },
+          "tail_onset_k": 3
+        },
+        "w_k": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          256,
+          512,
+          1024
+        ]
+      },
+      "one_sided|linear_w": {
+        "T_k": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          256,
+          512,
+          1024
+        ],
+        "alpha": 1,
+        "labels": {
+          "state_bits": {
+            "note": "equals w exactly",
+            "unit_label": "H3"
+          },
+          "state_count": {
+            "note": "doubly exponential in k: value = 2^{w}",
+            "unit_label": "H4"
+          },
+          "table_entries": {
+            "note": "no exact closed form matched",
+            "unit_label": "unclassified"
+          }
+        },
+        "normalized_state_bits_per_cell": [
+          "1/1",
+          "2/2",
+          "4/4",
+          "8/8",
+          "16/16",
+          "32/32",
+          "64/64",
+          "128/128",
+          "256/256",
+          "512/512",
+          "1024/1024"
+        ],
+        "rule": 102,
+        "state_bits": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          256,
+          512,
+          1024
+        ],
+        "state_bits_growth": {
+          "eventually_constant_from_k": 10,
+          "full_classification": {
+            "label": "linear_in_w"
+          },
+          "sequence": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128,
+            256,
+            512,
+            1024
+          ],
+          "tail_classification": {
+            "label": "linear_in_w"
+          },
+          "tail_onset_k": 3
+        },
+        "state_count": [
+          2,
+          4,
+          16,
+          256,
+          65536,
+          4294967296,
+          18446744073709551616,
+          340282366920938463463374607431768211456,
+          115792089237316195423570985008687907853269984665640564039457584007913129639936,
+          13407807929942597099574024998205846127479365820592393377723561443721764030073546976801874298166903427690031858186486050853753882811946569946433649006084096,
+          179769313486231590772930519078902473361797697894230657273430081157732675805500963132708477322407536021120113879871393357658789768814416622492847430639474124377767893424865485276302219601246094119453082952085005768838150682342462881473913110540827237163350510684586298239947245938479716304835356329624224137216
+        ],
+        "state_count_growth": {
+          "eventually_constant_from_k": 10,
+          "full_classification": {
+            "label": "exponential_in_w"
+          },
+          "sequence": [
+            2,
+            4,
+            16,
+            256,
+            65536,
+            4294967296,
+            18446744073709551616,
+            340282366920938463463374607431768211456,
+            115792089237316195423570985008687907853269984665640564039457584007913129639936,
+            13407807929942597099574024998205846127479365820592393377723561443721764030073546976801874298166903427690031858186486050853753882811946569946433649006084096,
+            179769313486231590772930519078902473361797697894230657273430081157732675805500963132708477322407536021120113879871393357658789768814416622492847430639474124377767893424865485276302219601246094119453082952085005768838150682342462881473913110540827237163350510684586298239947245938479716304835356329624224137216
+          ],
+          "tail_classification": {
+            "label": "exponential_in_w"
+          },
+          "tail_onset_k": 3
+        },
+        "table_entries": [
+          8,
+          16,
+          64,
+          1024,
+          262144,
+          17179869184,
+          73786976294838206464,
+          1361129467683753853853498429727072845824,
+          463168356949264781694283940034751631413079938662562256157830336031652518559744,
+          53631231719770388398296099992823384509917463282369573510894245774887056120294187907207497192667613710760127432745944203415015531247786279785734596024336384,
+          719077253944926363091722076315609893447190791576922629093720324630930703222003852530833909289630144084480455519485573430635159075257666489971389722557896497511071573699461941105208878404984376477812331808340023075352602729369851525895652442163308948653402042738345192959788983753918865219341425318496896548864
+        ],
+        "table_entries_growth": {
+          "eventually_constant_from_k": 10,
+          "full_classification": {
+            "label": "unclassified",
+            "sequence": [
+              8,
+              16,
+              64,
+              1024,
+              262144,
+              17179869184,
+              73786976294838206464,
+              1361129467683753853853498429727072845824,
+              463168356949264781694283940034751631413079938662562256157830336031652518559744,
+              53631231719770388398296099992823384509917463282369573510894245774887056120294187907207497192667613710760127432745944203415015531247786279785734596024336384,
+              719077253944926363091722076315609893447190791576922629093720324630930703222003852530833909289630144084480455519485573430635159075257666489971389722557896497511071573699461941105208878404984376477812331808340023075352602729369851525895652442163308948653402042738345192959788983753918865219341425318496896548864
+            ]
+          },
+          "sequence": [
+            8,
+            16,
+            64,
+            1024,
+            262144,
+            17179869184,
+            73786976294838206464,
+            1361129467683753853853498429727072845824,
+            463168356949264781694283940034751631413079938662562256157830336031652518559744,
+            53631231719770388398296099992823384509917463282369573510894245774887056120294187907207497192667613710760127432745944203415015531247786279785734596024336384,
+            719077253944926363091722076315609893447190791576922629093720324630930703222003852530833909289630144084480455519485573430635159075257666489971389722557896497511071573699461941105208878404984376477812331808340023075352602729369851525895652442163308948653402042738345192959788983753918865219341425318496896548864
+          ],
+          "tail_classification": {
+            "label": "unclassified",
+            "sequence": [
+              1024,
+              262144,
+              17179869184,
+              73786976294838206464,
+              1361129467683753853853498429727072845824,
+              463168356949264781694283940034751631413079938662562256157830336031652518559744,
+              53631231719770388398296099992823384509917463282369573510894245774887056120294187907207497192667613710760127432745944203415015531247786279785734596024336384,
+              719077253944926363091722076315609893447190791576922629093720324630930703222003852530833909289630144084480455519485573430635159075257666489971389722557896497511071573699461941105208878404984376477812331808340023075352602729369851525895652442163308948653402042738345192959788983753918865219341425318496896548864
+            ]
+          },
+          "tail_onset_k": 3
+        },
+        "w_k": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          256,
+          512,
+          1024
+        ]
+      },
+      "one_sided|log_k": {
+        "T_k": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "alpha": 1,
+        "labels": {
+          "state_bits": {
+            "note": "Theta(log w) growth with exact slope/offset 1*k+2",
+            "unit_label": "H2"
+          },
+          "state_count": {
+            "note": "4*w^1 (neither H1 nor H2-as-count)",
+            "unit_label": "polynomial_in_w"
+          },
+          "table_entries": {
+            "note": "16*w^1 (neither H1 nor H2-as-count)",
+            "unit_label": "polynomial_in_w"
+          }
+        },
+        "normalized_state_bits_per_cell": [
+          "1/1",
+          "2/2",
+          "4/4",
+          "5/8",
+          "6/16",
+          "7/32",
+          "8/64",
+          "9/128",
+          "10/256",
+          "11/512",
+          "12/1024"
+        ],
+        "rule": 102,
+        "state_bits": [
+          1,
+          2,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "state_bits_growth": {
+          "eventually_constant_from_k": 10,
+          "full_classification": {
+            "label": "unclassified",
+            "sequence": [
+              1,
+              2,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          },
+          "sequence": [
+            1,
+            2,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "tail_classification": {
+            "label": "affine_in_log2_w",
+            "offset": 2,
+            "slope": 1
+          },
+          "tail_onset_k": 3
+        },
+        "state_count": [
+          2,
+          4,
+          16,
+          32,
+          64,
+          128,
+          256,
+          512,
+          1024,
+          2048,
+          4096
+        ],
+        "state_count_growth": {
+          "eventually_constant_from_k": 10,
+          "full_classification": {
+            "label": "unclassified",
+            "sequence": [
+              2,
+              4,
+              16,
+              32,
+              64,
+              128,
+              256,
+              512,
+              1024,
+              2048,
+              4096
+            ]
+          },
+          "sequence": [
+            2,
+            4,
+            16,
+            32,
+            64,
+            128,
+            256,
+            512,
+            1024,
+            2048,
+            4096
+          ],
+          "tail_classification": {
+            "constant": 4,
+            "degree": 1,
+            "label": "polynomial_in_w"
+          },
+          "tail_onset_k": 3
+        },
+        "table_entries": [
+          8,
+          16,
+          64,
+          128,
+          256,
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384
+        ],
+        "table_entries_growth": {
+          "eventually_constant_from_k": 10,
+          "full_classification": {
+            "label": "unclassified",
+            "sequence": [
+              8,
+              16,
+              64,
+              128,
+              256,
+              512,
+              1024,
+              2048,
+              4096,
+              8192,
+              16384
+            ]
+          },
+          "sequence": [
+            8,
+            16,
+            64,
+            128,
+            256,
+            512,
+            1024,
+            2048,
+            4096,
+            8192,
+            16384
+          ],
+          "tail_classification": {
+            "constant": 16,
+            "degree": 1,
+            "label": "polynomial_in_w"
+          },
+          "tail_onset_k": 3
+        },
+        "w_k": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          256,
+          512,
+          1024
+        ]
+      },
+      "two_sided|constant_1": {
+        "T_k": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "alpha": 2,
+        "labels": {
+          "state_bits": {
+            "note": "eventually constant (saturates)",
+            "unit_label": "H1"
+          },
+          "state_count": {
+            "note": "eventually constant (saturates)",
+            "unit_label": "H1"
+          },
+          "table_entries": {
+            "note": "eventually constant (saturates)",
+            "unit_label": "H1"
+          }
+        },
+        "normalized_state_bits_per_cell": [
+          "1/1",
+          "2/2",
+          "4/4",
+          "4/8",
+          "4/16",
+          "4/32",
+          "4/64",
+          "4/128",
+          "4/256",
+          "4/512",
+          "4/1024"
+        ],
+        "rule": 90,
+        "state_bits": [
+          1,
+          2,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "state_bits_growth": {
+          "eventually_constant_from_k": 2,
+          "full_classification": {
+            "label": "unclassified",
+            "sequence": [
+              1,
+              2,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4
+            ]
+          },
+          "sequence": [
+            1,
+            2,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "tail_classification": {
+            "label": "constant",
+            "value": 4
+          },
+          "tail_onset_k": 3
+        },
+        "state_count": [
+          2,
+          4,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16
+        ],
+        "state_count_growth": {
+          "eventually_constant_from_k": 2,
+          "full_classification": {
+            "label": "unclassified",
+            "sequence": [
+              2,
+              4,
+              16,
+              16,
+              16,
+              16,
+              16,
+              16,
+              16,
+              16,
+              16
+            ]
+          },
+          "sequence": [
+            2,
+            4,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "tail_classification": {
+            "label": "constant",
+            "value": 16
+          },
+          "tail_onset_k": 3
+        },
+        "table_entries": [
+          8,
+          16,
+          64,
+          64,
+          64,
+          64,
+          64,
+          64,
+          64,
+          64,
+          64
+        ],
+        "table_entries_growth": {
+          "eventually_constant_from_k": 2,
+          "full_classification": {
+            "label": "unclassified",
+            "sequence": [
+              8,
+              16,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64
+            ]
+          },
+          "sequence": [
+            8,
+            16,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64
+          ],
+          "tail_classification": {
+            "label": "constant",
+            "value": 64
+          },
+          "tail_onset_k": 3
+        },
+        "w_k": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          256,
+          512,
+          1024
+        ]
+      },
+      "two_sided|linear_w": {
+        "T_k": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          256,
+          512,
+          1024
+        ],
+        "alpha": 2,
+        "labels": {
+          "state_bits": {
+            "note": "equals w exactly",
+            "unit_label": "H3"
+          },
+          "state_count": {
+            "note": "doubly exponential in k: value = 2^{w}",
+            "unit_label": "H4"
+          },
+          "table_entries": {
+            "note": "no exact closed form matched",
+            "unit_label": "unclassified"
+          }
+        },
+        "normalized_state_bits_per_cell": [
+          "1/1",
+          "2/2",
+          "4/4",
+          "8/8",
+          "16/16",
+          "32/32",
+          "64/64",
+          "128/128",
+          "256/256",
+          "512/512",
+          "1024/1024"
+        ],
+        "rule": 90,
+        "state_bits": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          256,
+          512,
+          1024
+        ],
+        "state_bits_growth": {
+          "eventually_constant_from_k": 10,
+          "full_classification": {
+            "label": "linear_in_w"
+          },
+          "sequence": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128,
+            256,
+            512,
+            1024
+          ],
+          "tail_classification": {
+            "label": "linear_in_w"
+          },
+          "tail_onset_k": 3
+        },
+        "state_count": [
+          2,
+          4,
+          16,
+          256,
+          65536,
+          4294967296,
+          18446744073709551616,
+          340282366920938463463374607431768211456,
+          115792089237316195423570985008687907853269984665640564039457584007913129639936,
+          13407807929942597099574024998205846127479365820592393377723561443721764030073546976801874298166903427690031858186486050853753882811946569946433649006084096,
+          179769313486231590772930519078902473361797697894230657273430081157732675805500963132708477322407536021120113879871393357658789768814416622492847430639474124377767893424865485276302219601246094119453082952085005768838150682342462881473913110540827237163350510684586298239947245938479716304835356329624224137216
+        ],
+        "state_count_growth": {
+          "eventually_constant_from_k": 10,
+          "full_classification": {
+            "label": "exponential_in_w"
+          },
+          "sequence": [
+            2,
+            4,
+            16,
+            256,
+            65536,
+            4294967296,
+            18446744073709551616,
+            340282366920938463463374607431768211456,
+            115792089237316195423570985008687907853269984665640564039457584007913129639936,
+            13407807929942597099574024998205846127479365820592393377723561443721764030073546976801874298166903427690031858186486050853753882811946569946433649006084096,
+            179769313486231590772930519078902473361797697894230657273430081157732675805500963132708477322407536021120113879871393357658789768814416622492847430639474124377767893424865485276302219601246094119453082952085005768838150682342462881473913110540827237163350510684586298239947245938479716304835356329624224137216
+          ],
+          "tail_classification": {
+            "label": "exponential_in_w"
+          },
+          "tail_onset_k": 3
+        },
+        "table_entries": [
+          8,
+          16,
+          64,
+          1024,
+          262144,
+          17179869184,
+          73786976294838206464,
+          1361129467683753853853498429727072845824,
+          463168356949264781694283940034751631413079938662562256157830336031652518559744,
+          53631231719770388398296099992823384509917463282369573510894245774887056120294187907207497192667613710760127432745944203415015531247786279785734596024336384,
+          719077253944926363091722076315609893447190791576922629093720324630930703222003852530833909289630144084480455519485573430635159075257666489971389722557896497511071573699461941105208878404984376477812331808340023075352602729369851525895652442163308948653402042738345192959788983753918865219341425318496896548864
+        ],
+        "table_entries_growth": {
+          "eventually_constant_from_k": 10,
+          "full_classification": {
+            "label": "unclassified",
+            "sequence": [
+              8,
+              16,
+              64,
+              1024,
+              262144,
+              17179869184,
+              73786976294838206464,
+              1361129467683753853853498429727072845824,
+              463168356949264781694283940034751631413079938662562256157830336031652518559744,
+              53631231719770388398296099992823384509917463282369573510894245774887056120294187907207497192667613710760127432745944203415015531247786279785734596024336384,
+              719077253944926363091722076315609893447190791576922629093720324630930703222003852530833909289630144084480455519485573430635159075257666489971389722557896497511071573699461941105208878404984376477812331808340023075352602729369851525895652442163308948653402042738345192959788983753918865219341425318496896548864
+            ]
+          },
+          "sequence": [
+            8,
+            16,
+            64,
+            1024,
+            262144,
+            17179869184,
+            73786976294838206464,
+            1361129467683753853853498429727072845824,
+            463168356949264781694283940034751631413079938662562256157830336031652518559744,
+            53631231719770388398296099992823384509917463282369573510894245774887056120294187907207497192667613710760127432745944203415015531247786279785734596024336384,
+            719077253944926363091722076315609893447190791576922629093720324630930703222003852530833909289630144084480455519485573430635159075257666489971389722557896497511071573699461941105208878404984376477812331808340023075352602729369851525895652442163308948653402042738345192959788983753918865219341425318496896548864
+          ],
+          "tail_classification": {
+            "label": "unclassified",
+            "sequence": [
+              1024,
+              262144,
+              17179869184,
+              73786976294838206464,
+              1361129467683753853853498429727072845824,
+              463168356949264781694283940034751631413079938662562256157830336031652518559744,
+              53631231719770388398296099992823384509917463282369573510894245774887056120294187907207497192667613710760127432745944203415015531247786279785734596024336384,
+              719077253944926363091722076315609893447190791576922629093720324630930703222003852530833909289630144084480455519485573430635159075257666489971389722557896497511071573699461941105208878404984376477812331808340023075352602729369851525895652442163308948653402042738345192959788983753918865219341425318496896548864
+            ]
+          },
+          "tail_onset_k": 3
+        },
+        "w_k": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          256,
+          512,
+          1024
+        ]
+      },
+      "two_sided|log_k": {
+        "T_k": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "alpha": 2,
+        "labels": {
+          "state_bits": {
+            "note": "Theta(log w) growth with exact slope/offset 2*k+2",
+            "unit_label": "H2"
+          },
+          "state_count": {
+            "note": "4*w^2 (neither H1 nor H2-as-count)",
+            "unit_label": "polynomial_in_w"
+          },
+          "table_entries": {
+            "note": "16*w^2 (neither H1 nor H2-as-count)",
+            "unit_label": "polynomial_in_w"
+          }
+        },
+        "normalized_state_bits_per_cell": [
+          "1/1",
+          "2/2",
+          "4/4",
+          "8/8",
+          "10/16",
+          "12/32",
+          "14/64",
+          "16/128",
+          "18/256",
+          "20/512",
+          "22/1024"
+        ],
+        "rule": 90,
+        "state_bits": [
+          1,
+          2,
+          4,
+          8,
+          10,
+          12,
+          14,
+          16,
+          18,
+          20,
+          22
+        ],
+        "state_bits_growth": {
+          "eventually_constant_from_k": 10,
+          "full_classification": {
+            "label": "unclassified",
+            "sequence": [
+              1,
+              2,
+              4,
+              8,
+              10,
+              12,
+              14,
+              16,
+              18,
+              20,
+              22
+            ]
+          },
+          "sequence": [
+            1,
+            2,
+            4,
+            8,
+            10,
+            12,
+            14,
+            16,
+            18,
+            20,
+            22
+          ],
+          "tail_classification": {
+            "label": "affine_in_log2_w",
+            "offset": 2,
+            "slope": 2
+          },
+          "tail_onset_k": 3
+        },
+        "state_count": [
+          2,
+          4,
+          16,
+          256,
+          1024,
+          4096,
+          16384,
+          65536,
+          262144,
+          1048576,
+          4194304
+        ],
+        "state_count_growth": {
+          "eventually_constant_from_k": 10,
+          "full_classification": {
+            "label": "unclassified",
+            "sequence": [
+              2,
+              4,
+              16,
+              256,
+              1024,
+              4096,
+              16384,
+              65536,
+              262144,
+              1048576,
+              4194304
+            ]
+          },
+          "sequence": [
+            2,
+            4,
+            16,
+            256,
+            1024,
+            4096,
+            16384,
+            65536,
+            262144,
+            1048576,
+            4194304
+          ],
+          "tail_classification": {
+            "constant": 4,
+            "degree": 2,
+            "label": "polynomial_in_w"
+          },
+          "tail_onset_k": 3
+        },
+        "table_entries": [
+          8,
+          16,
+          64,
+          1024,
+          4096,
+          16384,
+          65536,
+          262144,
+          1048576,
+          4194304,
+          16777216
+        ],
+        "table_entries_growth": {
+          "eventually_constant_from_k": 10,
+          "full_classification": {
+            "label": "unclassified",
+            "sequence": [
+              8,
+              16,
+              64,
+              1024,
+              4096,
+              16384,
+              65536,
+              262144,
+              1048576,
+              4194304,
+              16777216
+            ]
+          },
+          "sequence": [
+            8,
+            16,
+            64,
+            1024,
+            4096,
+            16384,
+            65536,
+            262144,
+            1048576,
+            4194304,
+            16777216
+          ],
+          "tail_classification": {
+            "constant": 16,
+            "degree": 2,
+            "label": "polynomial_in_w"
+          },
+          "tail_onset_k": 3
+        },
+        "w_k": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          256,
+          512,
+          1024
+        ]
+      }
+    }
+  },
+  "replication": {
+    "b_and_e_independence": {
+      "cases": 384,
+      "failures": []
+    },
+    "behavioural_quotient": {
+      "cases": 304,
+      "failures": [],
+      "grid": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ]
+      ],
+      "kernel_partition_failures": []
+    },
+    "difference_lemma": {
+      "clamped": {
+        "failures": 0,
+        "triples": 21760
+      },
+      "open": {
+        "failures": 0,
+        "triples": 21760
+      },
+      "open_fixed_zero": {
+        "failures": 0,
+        "triples": 5440
+      },
+      "reflecting": {
+        "failures": 0,
+        "triples": 21760
+      },
+      "ring": {
+        "failures": 0,
+        "triples": 21760
+      }
+    },
+    "extended_rank_grid": {
+      "cases": 2240,
+      "failures": [],
+      "grid": {
+        "T": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          10,
+          12
+        ],
+        "rules": 16,
+        "w": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          16,
+          20,
+          24
+        ]
+      }
+    },
+    "rank_grid": {
+      "cases": 1440,
+      "failures": [],
+      "grid": {
+        "T": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "rules": 16,
+        "w": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      "rules_by_class": {
+        "independent_cells": [
+          0,
+          51,
+          204,
+          255
+        ],
+        "one_sided": [
+          15,
+          60,
+          85,
+          102,
+          153,
+          170,
+          195,
+          240
+        ],
+        "two_sided": [
+          90,
+          105,
+          150,
+          165
+        ]
+      },
+      "unified_vs_piecewise_failures": []
+    },
+    "unbounded_horizon": {
+      "cases": 96,
+      "failures": [],
+      "grid": {
+        "w": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      }
+    }
+  },
+  "rule_convention": "f_R(l,c,h) = (R >> (4*l + 2*c + h)) & 1",
+  "target_manifest_verification": {
+    "round9_coord_horizon": {
+      "results_file": "data/results.json",
+      "results_hash_match": true,
+      "results_sha256_expected": "5c8c46f4e00bd1ba4fa235acd12ed34d47d67e20b667e82cf21ce5bf97da42e6",
+      "results_sha256_recomputed": "5c8c46f4e00bd1ba4fa235acd12ed34d47d67e20b667e82cf21ce5bf97da42e6",
+      "source_files_checked": 4,
+      "source_mismatches": [],
+      "source_missing": []
+    },
+    "round9_renorm_additive": {
+      "results_file": "data/results.json",
+      "results_hash_match": true,
+      "results_sha256_expected": "055358c3e88a32a10ec3bc43f962df071f7d61b991bd7d89d2b1b9365d943794",
+      "results_sha256_recomputed": "055358c3e88a32a10ec3bc43f962df071f7d61b991bd7d89d2b1b9365d943794",
+      "source_files_checked": 5,
+      "source_mismatches": [],
+      "source_missing": []
+    },
+    "round9_renorm_compose": {
+      "results_file": "data/results.json",
+      "results_hash_match": true,
+      "results_sha256_expected": "b53140bc3101b2987c063cb8eb1c21dad7f0731fe6e412cec0452e04a3a6e526",
+      "results_sha256_recomputed": "b53140bc3101b2987c063cb8eb1c21dad7f0731fe6e412cec0452e04a3a6e526",
+      "source_files_checked": 6,
+      "source_mismatches": [],
+      "source_missing": []
+    },
+    "round9_renorm_horizon": {
+      "results_file": "data/results.json",
+      "results_hash_match": true,
+      "results_sha256_expected": "7b1420e7bb930ee674ae96a1b32bff9573007dca06e72df4aedc22410444713d",
+      "results_sha256_recomputed": "7b1420e7bb930ee674ae96a1b32bff9573007dca06e72df4aedc22410444713d",
+      "source_files_checked": 6,
+      "source_mismatches": [],
+      "source_missing": []
+    }
+  },
+  "temporal_blocking": {
+    "behavioural_blocking": {
+      "cases": 240,
+      "failure_count": 0,
+      "failures": []
+    },
+    "cases": 1920,
+    "cost_example_rule90_w8_L8_T7": [
+      {
+        "T": 7,
+        "clock_bits_explicit_phase_counter": 0,
+        "clock_bits_stationary": 0,
+        "input_port_bits_per_step": 2,
+        "interface_bits_per_block": 4,
+        "microsteps_per_block": 1,
+        "output_bits_effective_per_step": 2,
+        "output_port_bits_per_step_nominal": 2,
+        "program_bits_declared_table": 8192,
+        "state_bits": 8,
+        "state_count": 256,
+        "table_entries": 1024,
+        "tau": 1,
+        "w": 8
+      },
+      {
+        "T": 7,
+        "clock_bits_explicit_phase_counter": 1,
+        "clock_bits_stationary": 0,
+        "input_port_bits_per_step": 2,
+        "interface_bits_per_block": 8,
+        "microsteps_per_block": 2,
+        "output_bits_effective_per_step": 2,
+        "output_port_bits_per_step_nominal": 2,
+        "program_bits_declared_table": 32768,
+        "state_bits": 8,
+        "state_count": 256,
+        "table_entries": 4096,
+        "tau": 2,
+        "w": 8
+      },
+      {
+        "T": 7,
+        "clock_bits_explicit_phase_counter": 2,
+        "clock_bits_stationary": 0,
+        "input_port_bits_per_step": 2,
+        "interface_bits_per_block": 16,
+        "microsteps_per_block": 4,
+        "output_bits_effective_per_step": 2,
+        "output_port_bits_per_step_nominal": 2,
+        "program_bits_declared_table": 524288,
+        "state_bits": 8,
+        "state_count": 256,
+        "table_entries": 65536,
+        "tau": 4,
+        "w": 8
+      },
+      {
+        "T": 7,
+        "clock_bits_explicit_phase_counter": 3,
+        "clock_bits_stationary": 0,
+        "input_port_bits_per_step": 2,
+        "interface_bits_per_block": 32,
+        "microsteps_per_block": 8,
+        "output_bits_effective_per_step": 2,
+        "output_port_bits_per_step_nominal": 2,
+        "program_bits_declared_table": 134217728,
+        "state_bits": 8,
+        "state_count": 256,
+        "table_entries": 16777216,
+        "tau": 8,
+        "w": 8
+      }
+    ],
+    "dropped_intrablock_witness": {
+      "L": 4,
+      "block_edge_only_rank": 3,
+      "full_output_rank": 4,
+      "intrablock_output_dropped_strictly": true,
+      "rule": 102,
+      "tau": 2,
+      "w": 4
+    },
+    "grid": {
+      "L_by_tau": {
+        "1": [
+          1,
+          2,
+          3
+        ],
+        "2": [
+          1,
+          2,
+          3,
+          4,
+          6
+        ],
+        "3": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          9
+        ],
+        "4": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          8
+        ]
+      },
+      "L_max": 10,
+      "tau": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "w": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        8
+      ]
+    },
+    "rank_failure_count": 0,
+    "rank_failures": [],
+    "span_failure_count": 0,
+    "span_failures": []
+  }
+}

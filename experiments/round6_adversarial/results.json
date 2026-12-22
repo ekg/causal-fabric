@@ -1,0 +1,4730 @@
+{
+ "approx_cascade": {
+  "characterization": {
+   "coupled_run_bound": "Under a common coupling of exact and approximate runs with identical inputs, let D_t be the indicator of an output discrepancy at step t.  Then expected Hamming = sum_t E[D_t], worst trace error = max sum_t D_t, and P(trace differs) <= E[sum_t D_t]; TV of joint trace laws <= P(trace differs) <= sum_t E[D_t].  Per-time marginal TV alone is only a lower bound on disagreement probability and does not control joint trajectory TV.",
+   "feedback_condition": "With feedback/state reuse, output errors persist when state trajectories diverge: one wrong transition entry yields T-1 output errors.  A valid bound needs a state-error contraction/gain or per-horizon amplification factor; a component error vector of immediate outputs or TV does not control it.",
+   "feedforward_tight_condition": "For stateless feedforward cascades with worst-case per-step error eps_i over all inputs, worst trace error <= sum_i eps_i, tight (Z5 increment vs identity).  Errors can cancel (binary NOT parity), so the bound is an upper bound, not an identity.",
+   "same_input_requirement": "If component errors are certified only on a standalone input domain/law, composition changes the input law; the vector does not bound the composed error unless it is worst-case over the composed reachable inputs."
+  },
+  "domain_reuse": {
+   "declared_standalone_domain": [
+    0
+   ],
+   "finding": "An error vector certified only on a declared input distribution or domain does not bound a cascade that presents inputs outside that domain; the hypothesis must quantify over all inputs/states reachable in composition.",
+   "fixture": "domain_shift_reuse",
+   "reused_start": 1,
+   "rows": [
+    {
+     "T": 1,
+     "approx_outputs": [
+      0
+     ],
+     "exact_outputs": [
+      1
+     ],
+     "trace_hamming": 1
+    },
+    {
+     "T": 2,
+     "approx_outputs": [
+      0,
+      0
+     ],
+     "exact_outputs": [
+      1,
+      1
+     ],
+     "trace_hamming": 2
+    },
+    {
+     "T": 3,
+     "approx_outputs": [
+      0,
+      0,
+      0
+     ],
+     "exact_outputs": [
+      1,
+      1,
+      1
+     ],
+     "trace_hamming": 3
+    }
+   ],
+   "standalone_errors_on_domain": {
+    "TV": "0",
+    "expected": "0",
+    "worst": 0
+   }
+  },
+  "feedback_latch": {
+   "component_table_edit_distance": {
+    "states": 2,
+    "t0_outputs_match": true,
+    "transitions": 2,
+    "wrong_transition_entries": 1
+   },
+   "findings": [
+    "One wrong transition entry (immediate output at t=0 agrees on the reachable initial state) produces T-1 output errors at horizon T.",
+    "A component error vector recording only immediate output error (0 at t=0) or one table edit cannot bound feedback cascade trace error without a horizon/state-error amplification factor."
+   ],
+   "fixture": "feedback_state_latch_one_wrong_transition",
+   "rows": [
+    {
+     "T": 1,
+     "approx_outputs": [
+      1
+     ],
+     "deterministic_trace_tv": "0",
+     "exact_outputs": [
+      1
+     ],
+     "per_step_discrepancy": [
+      0
+     ],
+     "trace_hamming": 0
+    },
+    {
+     "T": 2,
+     "approx_outputs": [
+      1,
+      0
+     ],
+     "deterministic_trace_tv": "1",
+     "exact_outputs": [
+      1,
+      1
+     ],
+     "per_step_discrepancy": [
+      0,
+      1
+     ],
+     "trace_hamming": 1
+    },
+    {
+     "T": 3,
+     "approx_outputs": [
+      1,
+      0,
+      0
+     ],
+     "deterministic_trace_tv": "1",
+     "exact_outputs": [
+      1,
+      1,
+      1
+     ],
+     "per_step_discrepancy": [
+      0,
+      1,
+      1
+     ],
+     "trace_hamming": 2
+    },
+    {
+     "T": 4,
+     "approx_outputs": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "deterministic_trace_tv": "1",
+     "exact_outputs": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "per_step_discrepancy": [
+      0,
+      1,
+      1,
+      1
+     ],
+     "trace_hamming": 3
+    },
+    {
+     "T": 5,
+     "approx_outputs": [
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "deterministic_trace_tv": "1",
+     "exact_outputs": [
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "per_step_discrepancy": [
+      0,
+      1,
+      1,
+      1,
+      1
+     ],
+     "trace_hamming": 4
+    }
+   ]
+  },
+  "mod_m_increment": {
+   "fixture": "Z5_uniform_increment_vs_identity",
+   "rows": [
+    {
+     "T": 1,
+     "expected_hamming": "1",
+     "final_marginal_tv": "0",
+     "joint_trace_tv": "0",
+     "marginal_tvs": [
+      "0"
+     ],
+     "worst_trace_hamming": 1
+    },
+    {
+     "T": 2,
+     "expected_hamming": "2",
+     "final_marginal_tv": "0",
+     "joint_trace_tv": "1",
+     "marginal_tvs": [
+      "0",
+      "0"
+     ],
+     "worst_trace_hamming": 2
+    },
+    {
+     "T": 3,
+     "expected_hamming": "3",
+     "final_marginal_tv": "0",
+     "joint_trace_tv": "1",
+     "marginal_tvs": [
+      "0",
+      "0",
+      "0"
+     ],
+     "worst_trace_hamming": 3
+    },
+    {
+     "T": 4,
+     "expected_hamming": "4",
+     "final_marginal_tv": "0",
+     "joint_trace_tv": "1",
+     "marginal_tvs": [
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "worst_trace_hamming": 4
+    }
+   ],
+   "tightness": "Every component has worst-case immediate error 1 and TV 0 under uniform input; the T-cascade has worst trace error T, so T*eps is a tight worst-case upper bound in this stateless feedforward fixture, while distributional single-step TV 0 predicts nothing."
+  },
+  "not_identity": {
+   "component_standalone": {
+    "single_step_TV": "0",
+    "single_step_expected_hamming": "1",
+    "single_step_worst_hamming": 1
+   },
+   "findings": [
+    "Each component's standalone output-distribution TV is 0 (both map the uniform law to uniform), yet for T>=2 joint trace TV is 1.",
+    "All per-time marginal TVs are 0 while expected Hamming and worst trace grow as ceil(T/2): marginal/trace TV are different objects.",
+    "For even T the final output distribution TV is 0 and the final bit may even agree (cancellation), while trajectory error remains."
+   ],
+   "fixture": "binary_uniform_NOT_vs_identity",
+   "rows": [
+    {
+     "T": 1,
+     "expected_hamming": "1",
+     "final_marginal_tv": "0",
+     "joint_trace_tv": "0",
+     "marginal_tvs": [
+      "0"
+     ],
+     "worst_trace_hamming": 1
+    },
+    {
+     "T": 2,
+     "expected_hamming": "1",
+     "final_marginal_tv": "0",
+     "joint_trace_tv": "1",
+     "marginal_tvs": [
+      "0",
+      "0"
+     ],
+     "worst_trace_hamming": 1
+    },
+    {
+     "T": 3,
+     "expected_hamming": "2",
+     "final_marginal_tv": "0",
+     "joint_trace_tv": "1",
+     "marginal_tvs": [
+      "0",
+      "0",
+      "0"
+     ],
+     "worst_trace_hamming": 2
+    },
+    {
+     "T": 4,
+     "expected_hamming": "2",
+     "final_marginal_tv": "0",
+     "joint_trace_tv": "1",
+     "marginal_tvs": [
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "worst_trace_hamming": 2
+    }
+   ]
+  },
+  "ordering_reversal": {
+   "NOT_approx": {
+    "TV": "0",
+    "expected_hamming": "1",
+    "worst_hamming": 1
+   },
+   "finding": "TV and expected Hamming order approximations differently; neither bounds the other without normalization or a shared coupling.",
+   "fixture": "identity_target_uniform_binary",
+   "ordering_reversal": {
+    "TV_relation": "NOT (0) < zero-const (1/2)",
+    "expected_hamming_relation": "NOT (1) > zero-const (1/2)",
+    "worst_relation": "NOT (1) = zero-const (1)"
+   },
+   "zero_const_approx": {
+    "TV": "1/2",
+    "expected_hamming": "1/2",
+    "worst_hamming": 1
+   }
+  }
+ },
+ "causal_generator": {
+  "conventions_and_caveats": {
+   "empty_history": "For a stationary process the conditional future law given the empty history is the stationary output law; it is generally distinct from every recurrent future law.  Recurrent causal state count M and finite-prefix count including empty history M+1 must be reported separately (M=3 reset HMM gives 3 recurrent and 4 including the empty history).",
+   "finite_prefix": "For the rank-1-reset family one future symbol already separates distinct Q rows, so the M recurrent causal states are certified by depth-1 future laws, not just finite fits.  For generic persistent-mode HMMs the posterior set is infinite, so finite-prefix class counts grow with horizon and cannot by themselves establish a finite count.",
+   "min_generator": "A 1-state HMM generates i.i.d. output symbols; every M>=3 family member has distinct Q rows hence non-iid outputs, so 2 states is the exact minimum generator size.",
+   "support": "All symbols have positive probability from both hidden states in the general family, and stationary causal masses are strictly positive, so no transient zero-probability causal state is counted."
+  },
+  "infinite_causal_2state": {
+   "all_posteriors_distinct_across_m": true,
+   "caveat": "This process has infinitely many causal states (not a finite causal-state process); it refutes any bound 'finite hidden generator implies finite/bounded causal states', while the finite-state separation is supplied by general_reset_family.",
+   "checked_nk_pairs": 14,
+   "distinct_posteriors_by_m": 9,
+   "hidden_states": 2,
+   "infinite_causal_states_proof": "The posterior depends only on the integer m=2k-n: w1=2^m/(1+2^m).  Every integer m is realized (e.g. all-ones word of length n gives m=n; all-zeros gives m=-n), so infinitely many distinct rational posteriors are reachable.  With persistent hidden state the next-symbol distribution p0+w1(p1-p0) is strictly increasing in w1, so distinct posteriors have distinct future laws.  A 2-state generator exists; causal state count is infinite.",
+   "m_range": [
+    -4,
+    4
+   ],
+   "posterior_rows": [
+    {
+     "k": 0,
+     "m_2k_minus_n": -1,
+     "n": 1,
+     "posterior_state1": "1/3"
+    },
+    {
+     "k": 1,
+     "m_2k_minus_n": 1,
+     "n": 1,
+     "posterior_state1": "2/3"
+    },
+    {
+     "k": 0,
+     "m_2k_minus_n": -2,
+     "n": 2,
+     "posterior_state1": "1/5"
+    },
+    {
+     "k": 1,
+     "m_2k_minus_n": 0,
+     "n": 2,
+     "posterior_state1": "1/2"
+    },
+    {
+     "k": 2,
+     "m_2k_minus_n": 2,
+     "n": 2,
+     "posterior_state1": "4/5"
+    },
+    {
+     "k": 0,
+     "m_2k_minus_n": -3,
+     "n": 3,
+     "posterior_state1": "1/9"
+    },
+    {
+     "k": 1,
+     "m_2k_minus_n": -1,
+     "n": 3,
+     "posterior_state1": "1/3"
+    },
+    {
+     "k": 2,
+     "m_2k_minus_n": 1,
+     "n": 3,
+     "posterior_state1": "2/3"
+    }
+   ]
+  },
+  "reset_hmm_2_to_3": {
+   "C_mu_float_display": 0.662768204303,
+   "C_mu_interval_bits_approx": [
+    0.662768204303,
+    0.662768204303
+   ],
+   "C_mu_strictly_less_than_hidden_entropy_exact_rational": true,
+   "causal_count_including_empty_history_if_distinct": 4,
+   "empty_history_causal_state_distinct": true,
+   "future_next_symbol_distributions": [
+    [
+     "1/20",
+     "17/20",
+     "1/10"
+    ],
+    [
+     "1/20",
+     "7/8",
+     "3/40"
+    ],
+    [
+     "1/20",
+     "9/10",
+     "1/20"
+    ]
+   ],
+   "hidden_entropy_float_display": 0.999570839347,
+   "hidden_state_entropy_interval_bits_approx": [
+    0.999570839347,
+    0.999570839347
+   ],
+   "min_generator_reason": "Explicit 2-hidden-state generator; 1-state HMM emits i.i.d. symbols, refuted by non-product length-2 word probabilities.",
+   "min_generator_states": 2,
+   "pi_stationary_for_Q": true,
+   "posterior_resets_to_last_symbol": true,
+   "recurrent_causal_states": 3,
+   "row_stochastic": true,
+   "strict_margin_lower_bound_bits_approx": 0.336802635044,
+   "word_law_checks_len_1_to_5": 363,
+   "word_law_mismatches": 0
+  },
+  "unbounded_finite_family": {
+   "proved_for_general_M": true,
+   "rows": [
+    {
+     "C_mu_float_display": 1.567711657533,
+     "C_mu_interval_bits_approx": [
+      1.567711657533,
+      1.567711657533
+     ],
+     "M": 3,
+     "Q_rows": [
+      [
+       "1/4",
+       "1/4",
+       "1/2"
+      ],
+      [
+       "7/24",
+       "7/24",
+       "5/12"
+      ],
+      [
+       "1/3",
+       "1/3",
+       "1/3"
+      ]
+     ],
+     "Q_rows_distinct": true,
+     "all_pi_positive": true,
+     "causal_count_including_empty_history": 4,
+     "empty_history_distinct": true,
+     "hidden_alpha": [
+      "5/9",
+      "4/9"
+     ],
+     "hidden_alpha_stationary": true,
+     "hidden_states": 2,
+     "min_generator_states": 2,
+     "one_state_generator_refuted_non_iid": true,
+     "posteriors": [
+      [
+       "0",
+       "1"
+      ],
+      [
+       "1/2",
+       "1/2"
+      ],
+      [
+       "1",
+       "0"
+      ]
+     ],
+     "recurrent_causal_states": 3,
+     "stationary_causal_masses": [
+      "8/27",
+      "8/27",
+      "11/27"
+     ],
+     "symbol_distributions": {
+      "emit0": [
+       "1/3",
+       "1/3",
+       "1/3"
+      ],
+      "emit1": [
+       "1/4",
+       "1/4",
+       "1/2"
+      ]
+     },
+     "word_law_checks": 120,
+     "word_law_max_len": 4,
+     "word_law_mismatches": 0
+    },
+    {
+     "C_mu_float_display": 1.95919042342,
+     "C_mu_interval_bits_approx": [
+      1.95919042342,
+      1.95919042342
+     ],
+     "M": 4,
+     "Q_rows": [
+      [
+       "1/6",
+       "1/6",
+       "1/6",
+       "1/2"
+      ],
+      [
+       "7/36",
+       "7/36",
+       "7/36",
+       "5/12"
+      ],
+      [
+       "2/9",
+       "2/9",
+       "2/9",
+       "1/3"
+      ],
+      [
+       "1/4",
+       "1/4",
+       "1/4",
+       "1/4"
+      ]
+     ],
+     "Q_rows_distinct": true,
+     "all_pi_positive": true,
+     "causal_count_including_empty_history": 5,
+     "empty_history_distinct": true,
+     "hidden_alpha": [
+      "4/7",
+      "3/7"
+     ],
+     "hidden_alpha_stationary": true,
+     "hidden_states": 2,
+     "min_generator_states": 2,
+     "one_state_generator_refuted_non_iid": true,
+     "posteriors": [
+      [
+       "0",
+       "1"
+      ],
+      [
+       "1/3",
+       "2/3"
+      ],
+      [
+       "2/3",
+       "1/3"
+      ],
+      [
+       "1",
+       "0"
+      ]
+     ],
+     "recurrent_causal_states": 4,
+     "stationary_causal_masses": [
+      "3/14",
+      "3/14",
+      "3/14",
+      "5/14"
+     ],
+     "symbol_distributions": {
+      "emit0": [
+       "1/4",
+       "1/4",
+       "1/4",
+       "1/4"
+      ],
+      "emit1": [
+       "1/6",
+       "1/6",
+       "1/6",
+       "1/2"
+      ]
+     },
+     "word_law_checks": 340,
+     "word_law_max_len": 4,
+     "word_law_mismatches": 0
+    },
+    {
+     "C_mu_float_display": 2.258486285994,
+     "C_mu_interval_bits_approx": [
+      2.258486285994,
+      2.258486285994
+     ],
+     "M": 5,
+     "Q_rows": [
+      [
+       "1/8",
+       "1/8",
+       "1/8",
+       "1/8",
+       "1/2"
+      ],
+      [
+       "23/160",
+       "23/160",
+       "23/160",
+       "23/160",
+       "17/40"
+      ],
+      [
+       "13/80",
+       "13/80",
+       "13/80",
+       "13/80",
+       "7/20"
+      ],
+      [
+       "29/160",
+       "29/160",
+       "29/160",
+       "29/160",
+       "11/40"
+      ],
+      [
+       "1/5",
+       "1/5",
+       "1/5",
+       "1/5",
+       "1/5"
+      ]
+     ],
+     "Q_rows_distinct": true,
+     "all_pi_positive": true,
+     "causal_count_including_empty_history": 6,
+     "empty_history_distinct": true,
+     "hidden_alpha": [
+      "11/19",
+      "8/19"
+     ],
+     "hidden_alpha_stationary": true,
+     "hidden_states": 2,
+     "min_generator_states": 2,
+     "one_state_generator_refuted_non_iid": true,
+     "posteriors": [
+      [
+       "0",
+       "1"
+      ],
+      [
+       "1/4",
+       "3/4"
+      ],
+      [
+       "1/2",
+       "1/2"
+      ],
+      [
+       "3/4",
+       "1/4"
+      ],
+      [
+       "1",
+       "0"
+      ]
+     ],
+     "recurrent_causal_states": 5,
+     "stationary_causal_masses": [
+      "16/95",
+      "16/95",
+      "16/95",
+      "16/95",
+      "31/95"
+     ],
+     "symbol_distributions": {
+      "emit0": [
+       "1/5",
+       "1/5",
+       "1/5",
+       "1/5",
+       "1/5"
+      ],
+      "emit1": [
+       "1/8",
+       "1/8",
+       "1/8",
+       "1/8",
+       "1/2"
+      ]
+     },
+     "word_law_checks": 155,
+     "word_law_max_len": 3,
+     "word_law_mismatches": 0
+    },
+    {
+     "C_mu_float_display": 2.500426385409,
+     "C_mu_interval_bits_approx": [
+      2.500426385409,
+      2.500426385409
+     ],
+     "M": 6,
+     "Q_rows": [
+      [
+       "1/10",
+       "1/10",
+       "1/10",
+       "1/10",
+       "1/10",
+       "1/2"
+      ],
+      [
+       "17/150",
+       "17/150",
+       "17/150",
+       "17/150",
+       "17/150",
+       "13/30"
+      ],
+      [
+       "19/150",
+       "19/150",
+       "19/150",
+       "19/150",
+       "19/150",
+       "11/30"
+      ],
+      [
+       "7/50",
+       "7/50",
+       "7/50",
+       "7/50",
+       "7/50",
+       "3/10"
+      ],
+      [
+       "23/150",
+       "23/150",
+       "23/150",
+       "23/150",
+       "23/150",
+       "7/30"
+      ],
+      [
+       "1/6",
+       "1/6",
+       "1/6",
+       "1/6",
+       "1/6",
+       "1/6"
+      ]
+     ],
+     "Q_rows_distinct": true,
+     "all_pi_positive": true,
+     "causal_count_including_empty_history": 7,
+     "empty_history_distinct": true,
+     "hidden_alpha": [
+      "7/12",
+      "5/12"
+     ],
+     "hidden_alpha_stationary": true,
+     "hidden_states": 2,
+     "min_generator_states": 2,
+     "one_state_generator_refuted_non_iid": true,
+     "posteriors": [
+      [
+       "0",
+       "1"
+      ],
+      [
+       "1/5",
+       "4/5"
+      ],
+      [
+       "2/5",
+       "3/5"
+      ],
+      [
+       "3/5",
+       "2/5"
+      ],
+      [
+       "4/5",
+       "1/5"
+      ],
+      [
+       "1",
+       "0"
+      ]
+     ],
+     "recurrent_causal_states": 6,
+     "stationary_causal_masses": [
+      "5/36",
+      "5/36",
+      "5/36",
+      "5/36",
+      "5/36",
+      "11/36"
+     ],
+     "symbol_distributions": {
+      "emit0": [
+       "1/6",
+       "1/6",
+       "1/6",
+       "1/6",
+       "1/6",
+       "1/6"
+      ],
+      "emit1": [
+       "1/10",
+       "1/10",
+       "1/10",
+       "1/10",
+       "1/10",
+       "1/2"
+      ]
+     },
+     "word_law_checks": 258,
+     "word_law_max_len": 3,
+     "word_law_mismatches": 0
+    }
+   ],
+   "unbounded_statement": "For every M>=3 the rank-1-reset construction with 2 hidden states has M distinct positive-probability recurrent causal states (conditional future law after any nonempty history depends only on the last symbol, and the M next-symbol distributions Q rows are distinct), while the explicit 2-state HMM generates the same process and a 1-state generator is impossible because outputs are not iid.  Thus causal-state count - generator-state count = M-2 is unbounded even for finite stationary rational processes."
+  }
+ },
+ "feedback_partial_chain": {
+  "dichotomy": {
+   "both_feedback_and_partial": "Neither compensation makes the simple equalities valid: the exact object is the minimum compatible closed cover on the coupled (environment-state, region-state) response relation; a static induced spec that ignores feedback q trajectories can already overstate C_arb in the full-observation witness.",
+   "full_observation_feedback": "Closed-loop coupling restricts the realized boundary trace relation. After replacing the unrestricted source quotient by the trace-restricted compatible residual/closed-cover object, arbitrary replacement still equals the residual index; unrestricted C_quot, Cartesian per-time alphabet abstraction, and unrestricted communication/OBDD can strictly overstate cost.",
+   "open_loop_total_full_input_full_output": "LB1 equality chain holds: C_arb = C_quot = distinct residuals = one-way communication = reduced OBDD width = streaming memory with free clock.",
+   "partial_observation_or_DC": "C_arb <= C_quot; equality can fail (minimal 2-state 0<1 bit witness and 3-state non-partition 1<2 bit witness). Standard distinct-row quotient/communication/OBDD-width identities fail unless they are redefined as minimum compatible covers."
+  },
+  "feedback_full_observation": {
+   "cartesian_per_time_bound_1state_valid_T1": [
+    {
+     "lam(0)": 0,
+     "lam(1)": 1
+    }
+   ],
+   "cartesian_per_time_bound_1state_valid_T2": [],
+   "environment": {
+    "eta": {
+     "0|0|0": 0,
+     "0|0|1": 1,
+     "1|0|0": 0,
+     "1|0|1": 1
+    },
+    "external_inputs": [
+     0
+    ],
+    "nu": {
+     "0|0|0": 0,
+     "0|0|1": 1,
+     "1|0|0": 0,
+     "1|0|1": 1
+    },
+    "omega": {
+     "0|0": 0,
+     "1|0": 1
+    },
+    "q_initial": [
+     0,
+     1
+    ]
+   },
+   "fixture": "feedback_correlated_constant_streams",
+   "minimal_horizon_for_cartesian_gap": 2,
+   "one_state_replacement": {
+    "delta": {
+     "0|0": 0,
+     "0|1": 0
+    },
+    "initial_map": {
+     "1": 0
+    },
+    "lam": {
+     "0|0": 0,
+     "0|1": 1
+    },
+    "persistent_bits": 0,
+    "states": 1,
+    "validity": {
+     "checked_zero_or_more_words": 12,
+     "ok": true
+    }
+   },
+   "per_time_alphabet_full_cartesian": true,
+   "per_time_alphabets": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "realized": {
+    "q0=0": {
+     "boundary_inputs": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "external_outputs": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "q0=1": {
+     "boundary_inputs": [
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "external_outputs": [
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "realized_language_non_cartesian": true,
+   "region": {
+    "delta": {
+     "0|0": 0,
+     "0|1": 1,
+     "1|0": 0,
+     "1|1": 1
+    },
+    "initial": [
+     1
+    ],
+    "lam": {
+     "0|0": 0,
+     "0|1": 0,
+     "1|0": 0,
+     "1|1": 1
+    },
+    "states": [
+     0,
+     1
+    ]
+   },
+   "strict_coupled_vs_full_quotient": true,
+   "trace_restricted_language_1state_valid": true,
+   "unrestricted_full_interface_quotient_bits": 1,
+   "unrestricted_full_interface_quotient_states": 2
+  },
+  "feedback_partial_hidden_steering": {
+   "candidate_counts": {
+    "k0=1,k1=1": {
+     "candidates": 16,
+     "coupled_profiles": {},
+     "coupled_valid": 0,
+     "prescribed_profiles": {
+      "(1, 1, 1)": 4
+     },
+     "prescribed_valid": 4
+    },
+    "k0=1,k1=2": {
+     "candidates": 256,
+     "coupled_profiles": {},
+     "coupled_valid": 0,
+     "prescribed_profiles": {
+      "(1, 2, 1)": 64
+     },
+     "prescribed_valid": 64
+    },
+    "k0=2,k1=1": {
+     "candidates": 256,
+     "coupled_profiles": {
+      "(2, 1, 1)": 16
+     },
+     "coupled_valid": 16,
+     "prescribed_profiles": {
+      "(2, 1, 1)": 64
+     },
+     "prescribed_valid": 64
+    },
+    "k0=2,k1=2": {
+     "candidates": 16384,
+     "coupled_profiles": {
+      "(2, 2, 1)": 1536
+     },
+     "coupled_valid": 1536,
+     "prescribed_profiles": {
+      "(2, 2, 1)": 4096
+     },
+     "prescribed_valid": 4096
+    }
+   },
+   "coupled_persistent_bits": 1,
+   "fixture": "feedback_partial_hidden_output_steering_h2",
+   "minimal_horizon": 2,
+   "note": "The hidden raw output at t=0 steers the environment's t=1 boundary input; prescribed validity fixes that input to the region's raw path and grants distinctions the coupled replacement cannot rely on.  This is the feedback+partial-observation failure of the equality chain beyond pure DC closed-cover effects.",
+   "open_loop_persistent_bits": 1,
+   "open_loop_profile": [
+    1,
+    2,
+    1
+   ],
+   "prescribed_boundary_inputs": {
+    "0": [
+     0,
+     0
+    ],
+    "1": [
+     0,
+     1
+    ]
+   },
+   "prescribed_persistent_bits": 0,
+   "region_observation_by_s0": {
+    "0": [
+     null,
+     0
+    ],
+    "1": [
+     null,
+     1
+    ]
+   },
+   "strict_chain": "prescribed/static-one-way 0 < coupled C_arb 1 <= open-loop 1"
+  },
+  "partial_observation": {
+   "minimality": {
+    "horizon_for_full_quotient_gap": 1,
+    "nonpartition_cover_minimal_states": 3,
+    "raw_region_states_minimal_strict_full_quotient": 2
+   },
+   "three_state_nonpartition": {
+    "compatibility": {
+     "0-0": true,
+     "0-1": true,
+     "0-2": true,
+     "1-0": true,
+     "1-1": true,
+     "1-2": false,
+     "2-0": true,
+     "2-1": false,
+     "2-2": true
+    },
+    "full_interface_quotient_states": 3,
+    "min_closed_cover": {
+     "bits": 1,
+     "cover": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ]
+     ],
+     "states": 2
+    },
+    "min_partition_congruence": {
+     "bits": 2,
+     "blocks": [
+      [
+       0
+      ],
+      [
+       1
+      ],
+      [
+       2
+      ]
+     ],
+     "states": 3
+    },
+    "name": "three_state_nonpartition_S3",
+    "replacement_2state_check": {
+     "checked_steps": 42,
+     "ok": true
+    },
+    "spec": "PartialSpec(states=(0, 1, 2), inputs=('a',), outputs={(0, 'a'): None, (1, 'a'): 0, (2, 'a'): 1}, transitions={(0, 'a'): 0, (1, 'a'): 2, (2, 'a'): 1}, initial=(0, 1))",
+    "strict_cover_beats_partition": true
+   },
+   "two_state_hidden_output": {
+    "compatibility": {
+     "0-0": true,
+     "0-1": true,
+     "1-0": true,
+     "1-1": true
+    },
+    "full_interface_quotient_bits": 1,
+    "full_interface_quotient_states": 2,
+    "min_closed_cover": {
+     "bits": 0,
+     "cover": [
+      [
+       0,
+       1
+      ]
+     ],
+     "states": 1
+    },
+    "min_partition_congruence": {
+     "bits": 0,
+     "blocks": [
+      [
+       0,
+       1
+      ]
+     ],
+     "states": 1
+    },
+    "minimal_raw_states": 2,
+    "name": "two_state_hidden_output",
+    "note": "Full-interface quotient of R overstates C_arb (2 vs 1 state); the induced-spec partition quotient equals 1 here.",
+    "replacement_1state_check": {
+     "checked_steps": 20,
+     "ok": true
+    },
+    "spec": "PartialSpec(states=(0, 1), inputs=('a',), outputs={(0, 'a'): 0, (1, 'a'): None}, transitions={(0, 'a'): 0, (1, 'a'): 1}, initial=(0, 1))",
+    "strict_full_quotient_gap": true
+   },
+   "verdict": {
+    "C_arb_le_C_quot_always": true,
+    "exact_invariant": "C_arb = minimum closed compatible cover / occurrence-splitting machine of the E-restricted partial specification.",
+    "induced_spec_partition_equals_C_arb_general": false,
+    "standard_distinct_row_quotient_equals_C_arb_under_DC": false
+   }
+  }
+ },
+ "generated_unix": 1797913533,
+ "lane": "round6_adversarial",
+ "library_hardness": {
+  "knapsack": {
+   "crosscheck_matches": true,
+   "crosscheck_rows": [
+    {
+     "brute": {
+      "best_value": 11,
+      "chosen": [
+       0,
+       3
+      ]
+     },
+     "capacity": 7,
+     "dp": {
+      "best_value": 11,
+      "chosen": [
+       0,
+       3
+      ]
+     },
+     "instance": 0,
+     "match": true,
+     "values": [
+      3,
+      4,
+      5,
+      8
+     ],
+     "weights": [
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "brute": {
+      "best_value": 19,
+      "chosen": [
+       3,
+       4
+      ]
+     },
+     "capacity": 11,
+     "dp": {
+      "best_value": 19,
+      "chosen": [
+       3,
+       4
+      ]
+     },
+     "instance": 1,
+     "match": true,
+     "values": [
+      2,
+      4,
+      5,
+      8,
+      11
+     ],
+     "weights": [
+      1,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "brute": {
+      "best_value": 16,
+      "chosen": [
+       0,
+       1,
+       2
+      ]
+     },
+     "capacity": 12,
+     "dp": {
+      "best_value": 16,
+      "chosen": [
+       0,
+       1,
+       2
+      ]
+     },
+     "instance": 2,
+     "match": true,
+     "values": [
+      3,
+      5,
+      8,
+      11
+     ],
+     "weights": [
+      2,
+      4,
+      6,
+      8
+     ]
+    }
+   ],
+   "hardness_scope": {
+    "independent_types": "With per-type independent compile/storage metrics and a total program budget or weighted scalar cost, selecting a compiled subset is exactly 0/1 knapsack.  General integer weights/capacity gives weak NP-hardness by subset-sum reduction (values=weights); exact DP is pseudo-polynomial O(K B).",
+    "strong_np_hardness_route": "Strong NP-hardness requires shared subprograms / coverage (set cover / 3-set cover reduction) or richer placement constraints; a homogeneous single-type threshold is O(1).",
+    "when_polynomial": "If compile costs are bounded/unary (e.g. catalogue widths bounded by a constant), DP is polynomial.  No strong NP-hardness follows from independent types alone."
+   },
+   "minimal_greedy_failure": {
+    "K": 2,
+    "capacity": 2,
+    "gap": 1,
+    "greedy": {
+     "chosen": [
+      0
+     ],
+     "value": 2
+    },
+    "optimal": {
+     "best_value": 3,
+     "chosen": [
+      1
+     ]
+    },
+    "ratios": [
+     "2",
+     "3/2"
+    ],
+    "ratios_distinct": true,
+    "values": [
+     2,
+     3
+    ],
+    "weights": [
+     1,
+     2
+    ]
+   }
+  },
+  "partial_library": {
+   "cost_full_library": 652,
+   "cost_no_share": 640,
+   "cost_partial_A": 638,
+   "cost_partial_B": 654,
+   "h": 2,
+   "instances": {
+    "A": 9,
+    "B": 1
+   },
+   "note": "Under storage-only (mu=0) compiling every type with n>=1 always saves, so full library wins; partial optimality here comes from an explicit runtime weighting, not a universal claim.",
+   "partial_strictly_best": true,
+   "program_bits": 16,
+   "table_bits": 32,
+   "w": 2,
+   "weights": {
+    "compile": 0,
+    "runtime": 15,
+    "storage": 1
+   }
+  },
+  "set_cover": {
+   "budget_feasibility_checks": [
+    {
+     "budget": 0,
+     "library_feasible": false,
+     "set_cover_feasible": false
+    },
+    {
+     "budget": 1,
+     "library_feasible": false,
+     "set_cover_feasible": false
+    },
+    {
+     "budget": 2,
+     "library_feasible": false,
+     "set_cover_feasible": false
+    },
+    {
+     "budget": 3,
+     "library_feasible": true,
+     "set_cover_feasible": true
+    },
+    {
+     "budget": 4,
+     "library_feasible": true,
+     "set_cover_feasible": true
+    }
+   ],
+   "costs": {
+    "S0": 1,
+    "S1": 1,
+    "S2": 3,
+    "S3": 2
+   },
+   "exact_optimum": {
+    "chosen": [
+     "S0",
+     "S3"
+    ],
+    "cost": 3
+   },
+   "greedy": {
+    "chosen": [
+     "S1",
+     "S0",
+     "S3"
+    ],
+    "cost": 4
+   },
+   "greedy_suboptimal": true,
+   "reduction_validity": "Compile subprogram j once (cost p_j); it serves every type in S_j; a type is served iff at least one chosen subprogram covers it.  Minimizing cost subject to covering all required types is exactly weighted set cover (strongly NP-hard via 3-set cover).  Additivity of per-type benefits breaks set cover down to knapsack.",
+   "sets": {
+    "S0": [
+     1,
+     2
+    ],
+    "S1": [
+     1,
+     3,
+     4
+    ],
+    "S2": [
+     0,
+     3
+    ],
+    "S3": [
+     0,
+     3,
+     4
+    ]
+   },
+   "universe": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  "thresholds": {
+   "formula": "n*(t+lambda*b-mu*h*(g-1)) > p+lambda*q",
+   "mismatches": 0,
+   "rows": [
+    {
+     "D": 32,
+     "bruteforce_n_min": 1,
+     "formula_n_min": 1,
+     "h": 2,
+     "lambda": 0,
+     "match": true,
+     "mu": 0,
+     "rhs": 16,
+     "w": 2
+    },
+    {
+     "D": 64,
+     "bruteforce_n_min": 1,
+     "formula_n_min": 1,
+     "h": 2,
+     "lambda": 1,
+     "match": true,
+     "mu": 0,
+     "rhs": 32,
+     "w": 2
+    },
+    {
+     "D": 30,
+     "bruteforce_n_min": 1,
+     "formula_n_min": 1,
+     "h": 2,
+     "lambda": 0,
+     "match": true,
+     "mu": 1,
+     "rhs": 16,
+     "w": 2
+    },
+    {
+     "D": 62,
+     "bruteforce_n_min": 1,
+     "formula_n_min": 1,
+     "h": 2,
+     "lambda": 1,
+     "match": true,
+     "mu": 1,
+     "rhs": 32,
+     "w": 2
+    },
+    {
+     "D": 158,
+     "bruteforce_n_min": 1,
+     "formula_n_min": 1,
+     "h": 2,
+     "lambda": 4,
+     "match": true,
+     "mu": 1,
+     "rhs": 80,
+     "w": 2
+    },
+    {
+     "D": 56,
+     "bruteforce_n_min": 1,
+     "formula_n_min": 1,
+     "h": 2,
+     "lambda": 1,
+     "match": true,
+     "mu": 4,
+     "rhs": 32,
+     "w": 2
+    },
+    {
+     "D": 24,
+     "bruteforce_n_min": 2,
+     "formula_n_min": 2,
+     "h": 2,
+     "lambda": 1,
+     "match": true,
+     "mu": 20,
+     "rhs": 32,
+     "w": 2
+    },
+    {
+     "D": -96,
+     "bruteforce_n_min": null,
+     "formula_n_min": null,
+     "h": 2,
+     "lambda": 1,
+     "match": true,
+     "mu": 80,
+     "rhs": 32,
+     "w": 2
+    },
+    {
+     "D": 96,
+     "bruteforce_n_min": 1,
+     "formula_n_min": 1,
+     "h": 2,
+     "lambda": 0,
+     "match": true,
+     "mu": 0,
+     "rhs": 24,
+     "w": 3
+    },
+    {
+     "D": 192,
+     "bruteforce_n_min": 1,
+     "formula_n_min": 1,
+     "h": 2,
+     "lambda": 1,
+     "match": true,
+     "mu": 0,
+     "rhs": 48,
+     "w": 3
+    },
+    {
+     "D": 92,
+     "bruteforce_n_min": 1,
+     "formula_n_min": 1,
+     "h": 2,
+     "lambda": 0,
+     "match": true,
+     "mu": 1,
+     "rhs": 24,
+     "w": 3
+    },
+    {
+     "D": 188,
+     "bruteforce_n_min": 1,
+     "formula_n_min": 1,
+     "h": 2,
+     "lambda": 1,
+     "match": true,
+     "mu": 1,
+     "rhs": 48,
+     "w": 3
+    },
+    {
+     "D": 476,
+     "bruteforce_n_min": 1,
+     "formula_n_min": 1,
+     "h": 2,
+     "lambda": 4,
+     "match": true,
+     "mu": 1,
+     "rhs": 120,
+     "w": 3
+    },
+    {
+     "D": 176,
+     "bruteforce_n_min": 1,
+     "formula_n_min": 1,
+     "h": 2,
+     "lambda": 1,
+     "match": true,
+     "mu": 4,
+     "rhs": 48,
+     "w": 3
+    },
+    {
+     "D": 112,
+     "bruteforce_n_min": 1,
+     "formula_n_min": 1,
+     "h": 2,
+     "lambda": 1,
+     "match": true,
+     "mu": 20,
+     "rhs": 48,
+     "w": 3
+    },
+    {
+     "D": -128,
+     "bruteforce_n_min": null,
+     "formula_n_min": null,
+     "h": 2,
+     "lambda": 1,
+     "match": true,
+     "mu": 80,
+     "rhs": 48,
+     "w": 3
+    },
+    {
+     "D": 256,
+     "bruteforce_n_min": 1,
+     "formula_n_min": 1,
+     "h": 2,
+     "lambda": 0,
+     "match": true,
+     "mu": 0,
+     "rhs": 32,
+     "w": 4
+    },
+    {
+     "D": 512,
+     "bruteforce_n_min": 1,
+     "formula_n_min": 1,
+     "h": 2,
+     "lambda": 1,
+     "match": true,
+     "mu": 0,
+     "rhs": 64,
+     "w": 4
+    },
+    {
+     "D": 250,
+     "bruteforce_n_min": 1,
+     "formula_n_min": 1,
+     "h": 2,
+     "lambda": 0,
+     "match": true,
+     "mu": 1,
+     "rhs": 32,
+     "w": 4
+    },
+    {
+     "D": 506,
+     "bruteforce_n_min": 1,
+     "formula_n_min": 1,
+     "h": 2,
+     "lambda": 1,
+     "match": true,
+     "mu": 1,
+     "rhs": 64,
+     "w": 4
+    },
+    {
+     "D": 1274,
+     "bruteforce_n_min": 1,
+     "formula_n_min": 1,
+     "h": 2,
+     "lambda": 4,
+     "match": true,
+     "mu": 1,
+     "rhs": 160,
+     "w": 4
+    },
+    {
+     "D": 488,
+     "bruteforce_n_min": 1,
+     "formula_n_min": 1,
+     "h": 2,
+     "lambda": 1,
+     "match": true,
+     "mu": 4,
+     "rhs": 64,
+     "w": 4
+    },
+    {
+     "D": 392,
+     "bruteforce_n_min": 1,
+     "formula_n_min": 1,
+     "h": 2,
+     "lambda": 1,
+     "match": true,
+     "mu": 20,
+     "rhs": 64,
+     "w": 4
+    },
+    {
+     "D": 32,
+     "bruteforce_n_min": 3,
+     "formula_n_min": 3,
+     "h": 2,
+     "lambda": 1,
+     "match": true,
+     "mu": 80,
+     "rhs": 64,
+     "w": 4
+    }
+   ]
+  },
+  "weighted_cache": {
+   "note": "Variable item sizes/fetch costs break Belady optimality; offline weighted caching with sizes is a knapsack-like NP-hard variant.  Uniform-unit-size paging Belady remains optimal.",
+   "uniform_size_checks": 363,
+   "uniform_size_mismatches": 0,
+   "variable_size_belady_counterexample": {
+    "belady_cost": 10,
+    "capacity": 3,
+    "gap": 1,
+    "items": {
+     "0": {
+      "cost": 1,
+      "size": 1
+     },
+     "1": {
+      "cost": 2,
+      "size": 1
+     },
+     "2": {
+      "cost": 5,
+      "size": 2
+     }
+    },
+    "optimal_cost": 9,
+    "requests": [
+     0,
+     1,
+     2,
+     0,
+     1
+    ]
+   }
+  }
+ },
+ "linear_grammar": {
+  "accounting": {
+   "accounting_rows": [
+    {
+     "factor_taps": [
+      2,
+      0
+     ],
+     "factor_xor_gates": 4,
+     "flat_over_program": 3.5555555555555554,
+     "flat_table_bits": 64,
+     "note": "Program estimate charges rule id, time count, shift fields and XOR gates only; explicit wire indices/fanout and interpreter rules are not included, so ratios are optimistic for the DAG.",
+     "program_bits_estimate_excluding_wires": 18,
+     "rule": 90,
+     "set_bit_positions": [
+      0,
+      1
+     ],
+     "t": 3,
+     "unrolled_over_factor": 3.0,
+     "unrolled_xor_gates": 12,
+     "w": 4
+    },
+    {
+     "factor_taps": [
+      2
+     ],
+     "factor_xor_gates": 8,
+     "flat_over_program": 97.52380952380952,
+     "flat_table_bits": 2048,
+     "note": "Program estimate charges rule id, time count, shift fields and XOR gates only; explicit wire indices/fanout and interpreter rules are not included, so ratios are optimistic for the DAG.",
+     "program_bits_estimate_excluding_wires": 21,
+     "rule": 90,
+     "set_bit_positions": [
+      1
+     ],
+     "t": 2,
+     "unrolled_over_factor": 2.0,
+     "unrolled_xor_gates": 16,
+     "w": 8
+    },
+    {
+     "factor_taps": [
+      0
+     ],
+     "factor_xor_gates": 0,
+     "flat_over_program": 136.53333333333333,
+     "flat_table_bits": 2048,
+     "note": "Program estimate charges rule id, time count, shift fields and XOR gates only; explicit wire indices/fanout and interpreter rules are not included, so ratios are optimistic for the DAG.",
+     "program_bits_estimate_excluding_wires": 15,
+     "rule": 90,
+     "set_bit_positions": [
+      3
+     ],
+     "t": 8,
+     "unrolled_over_factor": null,
+     "unrolled_xor_gates": 64,
+     "w": 8
+    },
+    {
+     "factor_taps": [
+      0
+     ],
+     "factor_xor_gates": 0,
+     "flat_over_program": 128.0,
+     "flat_table_bits": 2048,
+     "note": "Program estimate charges rule id, time count, shift fields and XOR gates only; explicit wire indices/fanout and interpreter rules are not included, so ratios are optimistic for the DAG.",
+     "program_bits_estimate_excluding_wires": 16,
+     "rule": 90,
+     "set_bit_positions": [
+      4
+     ],
+     "t": 16,
+     "unrolled_over_factor": null,
+     "unrolled_xor_gates": 128,
+     "w": 8
+    },
+    {
+     "factor_taps": [
+      2
+     ],
+     "factor_xor_gates": 16,
+     "flat_over_program": 34952.53333333333,
+     "flat_table_bits": 1048576,
+     "note": "Program estimate charges rule id, time count, shift fields and XOR gates only; explicit wire indices/fanout and interpreter rules are not included, so ratios are optimistic for the DAG.",
+     "program_bits_estimate_excluding_wires": 30,
+     "rule": 90,
+     "set_bit_positions": [
+      1
+     ],
+     "t": 2,
+     "unrolled_over_factor": 2.0,
+     "unrolled_xor_gates": 32,
+     "w": 16
+    },
+    {
+     "factor_taps": [
+      0
+     ],
+     "factor_xor_gates": 0,
+     "flat_over_program": 61680.94117647059,
+     "flat_table_bits": 1048576,
+     "note": "Program estimate charges rule id, time count, shift fields and XOR gates only; explicit wire indices/fanout and interpreter rules are not included, so ratios are optimistic for the DAG.",
+     "program_bits_estimate_excluding_wires": 17,
+     "rule": 90,
+     "set_bit_positions": [
+      4
+     ],
+     "t": 16,
+     "unrolled_over_factor": null,
+     "unrolled_xor_gates": 256,
+     "w": 16
+    },
+    {
+     "factor_taps": [
+      2,
+      2,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "factor_xor_gates": 48,
+     "flat_over_program": 10922.666666666666,
+     "flat_table_bits": 1048576,
+     "note": "Program estimate charges rule id, time count, shift fields and XOR gates only; explicit wire indices/fanout and interpreter rules are not included, so ratios are optimistic for the DAG.",
+     "program_bits_estimate_excluding_wires": 96,
+     "rule": 90,
+     "set_bit_positions": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "t": 255,
+     "unrolled_over_factor": 85.0,
+     "unrolled_xor_gates": 4080,
+     "w": 16
+    },
+    {
+     "factor_taps": [
+      0
+     ],
+     "factor_xor_gates": 0,
+     "flat_over_program": 136.53333333333333,
+     "flat_table_bits": 2048,
+     "note": "Program estimate charges rule id, time count, shift fields and XOR gates only; explicit wire indices/fanout and interpreter rules are not included, so ratios are optimistic for the DAG.",
+     "program_bits_estimate_excluding_wires": 15,
+     "rule": 102,
+     "set_bit_positions": [
+      3
+     ],
+     "t": 8,
+     "unrolled_over_factor": null,
+     "unrolled_xor_gates": 64,
+     "w": 8
+    },
+    {
+     "factor_taps": [
+      1
+     ],
+     "factor_xor_gates": 0,
+     "flat_over_program": 136.53333333333333,
+     "flat_table_bits": 2048,
+     "note": "Program estimate charges rule id, time count, shift fields and XOR gates only; explicit wire indices/fanout and interpreter rules are not included, so ratios are optimistic for the DAG.",
+     "program_bits_estimate_excluding_wires": 15,
+     "rule": 150,
+     "set_bit_positions": [
+      3
+     ],
+     "t": 8,
+     "unrolled_over_factor": null,
+     "unrolled_xor_gates": 128,
+     "w": 8
+    },
+    {
+     "factor_taps": [
+      1
+     ],
+     "factor_xor_gates": 0,
+     "flat_over_program": 136.53333333333333,
+     "flat_table_bits": 2048,
+     "note": "Program estimate charges rule id, time count, shift fields and XOR gates only; explicit wire indices/fanout and interpreter rules are not included, so ratios are optimistic for the DAG.",
+     "program_bits_estimate_excluding_wires": 15,
+     "rule": 170,
+     "set_bit_positions": [
+      3
+     ],
+     "t": 8,
+     "unrolled_over_factor": null,
+     "unrolled_xor_gates": 0,
+     "w": 8
+    }
+   ],
+   "observations": [
+    "Rule 90^2^k is a single 2-tap factor: O(w) XOR gates vs unrolled w*2^k (exponential in log t ratio for powers of two).",
+    "Rule 90^t with t=2^k-1 has k=log2(t+1) factors: O(w log t) vs unrolled O(w t); compression in t is logarithmic, not exponential for arbitrary t.",
+    "Against a flat truth table w*2^w bits the factorized DAG is exponentially smaller once w is large and t moderate, but a flat table answers a query in O(1); this is circuit-vs-truth-table succinctness, not an improvement over direct O(w t) simulation for small t."
+   ],
+   "rule90_query_rows": [
+    {
+     "full_vector_factor_gates": 5,
+     "max_row_weight": 2,
+     "min_row_weight": 2,
+     "row_weights": [
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "single_cell_decision_tree_queries_max": 2,
+     "t": 1,
+     "w": 5
+    },
+    {
+     "full_vector_factor_gates": 5,
+     "max_row_weight": 2,
+     "min_row_weight": 2,
+     "row_weights": [
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "single_cell_decision_tree_queries_max": 2,
+     "t": 2,
+     "w": 5
+    },
+    {
+     "full_vector_factor_gates": 10,
+     "max_row_weight": 4,
+     "min_row_weight": 4,
+     "row_weights": [
+      4,
+      4,
+      4,
+      4,
+      4
+     ],
+     "single_cell_decision_tree_queries_max": 4,
+     "t": 3,
+     "w": 5
+    },
+    {
+     "full_vector_factor_gates": 14,
+     "max_row_weight": 4,
+     "min_row_weight": 4,
+     "row_weights": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+     ],
+     "single_cell_decision_tree_queries_max": 4,
+     "t": 3,
+     "w": 7
+    },
+    {
+     "full_vector_factor_gates": 21,
+     "max_row_weight": 6,
+     "min_row_weight": 6,
+     "row_weights": [
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6
+     ],
+     "single_cell_decision_tree_queries_max": 6,
+     "t": 7,
+     "w": 7
+    },
+    {
+     "full_vector_factor_gates": 0,
+     "max_row_weight": 0,
+     "min_row_weight": 0,
+     "row_weights": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "single_cell_decision_tree_queries_max": 0,
+     "t": 8,
+     "w": 8
+    },
+    {
+     "full_vector_factor_gates": 9,
+     "max_row_weight": 2,
+     "min_row_weight": 2,
+     "row_weights": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "single_cell_decision_tree_queries_max": 2,
+     "t": 4,
+     "w": 9
+    },
+    {
+     "full_vector_factor_gates": 9,
+     "max_row_weight": 2,
+     "min_row_weight": 2,
+     "row_weights": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "single_cell_decision_tree_queries_max": 2,
+     "t": 8,
+     "w": 9
+    }
+   ]
+  },
+  "frobenius_equality": {
+   "additive_rules": [
+    0,
+    60,
+    90,
+    102,
+    150,
+    170,
+    204,
+    240
+   ],
+   "all_input_checks": 13104,
+   "frobenius_identity": "Over GF(2), S commutes with itself and (A+B)^{2^k}=A^{2^k}+B^{2^k}; for y_i = a x_{i-1} + b x_i + d x_{i+1}, F^{2^k} has taps at -2^k,0,+2^k mod w with parity collisions.",
+   "mismatch_count": 0,
+   "mismatches": [],
+   "rules_count": 8,
+   "steps": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    15,
+    16
+   ],
+   "verified_exact_for_bounded_grid": true,
+   "widths": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  "scope_caveats": [
+   "Only the 8 additive rules (linear over GF(2)) satisfy exact Frobenius factorization; nonlinear Rule 110 has no such identity.",
+   "The factorization compresses the t-step map for arbitrary initial state; it is not a compression of arbitrary spacetime diagrams ((w,t) program bits still depend on w and popcount(t)).",
+   "Gate count excludes wire references, fanout/rewiring program bits, input boundary handling, and interpreter/runtime overhead.",
+   "On rings with even width or symmetric taps, shifts can coincide and cancel; the parity-coefficient code handles this."
+  ]
+ },
+ "port_partitions": {
+  "bell_graph_k4": {
+   "all_rank_equals_2_to_cut_edges": true,
+   "checks": [
+    {
+     "S": [
+      0
+     ],
+     "cut_edges": 3,
+     "expected": 8,
+     "ok": true,
+     "rank": 8
+    },
+    {
+     "S": [
+      1
+     ],
+     "cut_edges": 3,
+     "expected": 8,
+     "ok": true,
+     "rank": 8
+    },
+    {
+     "S": [
+      2
+     ],
+     "cut_edges": 3,
+     "expected": 8,
+     "ok": true,
+     "rank": 8
+    },
+    {
+     "S": [
+      3
+     ],
+     "cut_edges": 3,
+     "expected": 8,
+     "ok": true,
+     "rank": 8
+    },
+    {
+     "S": [
+      0,
+      1
+     ],
+     "cut_edges": 4,
+     "expected": 16,
+     "ok": true,
+     "rank": 16
+    },
+    {
+     "S": [
+      0,
+      2
+     ],
+     "cut_edges": 4,
+     "expected": 16,
+     "ok": true,
+     "rank": 16
+    },
+    {
+     "S": [
+      0,
+      3
+     ],
+     "cut_edges": 4,
+     "expected": 16,
+     "ok": true,
+     "rank": 16
+    },
+    {
+     "S": [
+      1,
+      2
+     ],
+     "cut_edges": 4,
+     "expected": 16,
+     "ok": true,
+     "rank": 16
+    },
+    {
+     "S": [
+      1,
+      3
+     ],
+     "cut_edges": 4,
+     "expected": 16,
+     "ok": true,
+     "rank": 16
+    },
+    {
+     "S": [
+      2,
+      3
+     ],
+     "cut_edges": 4,
+     "expected": 16,
+     "ok": true,
+     "rank": 16
+    },
+    {
+     "S": [
+      0,
+      1,
+      2
+     ],
+     "cut_edges": 3,
+     "expected": 8,
+     "ok": true,
+     "rank": 8
+    },
+    {
+     "S": [
+      0,
+      1,
+      3
+     ],
+     "cut_edges": 3,
+     "expected": 8,
+     "ok": true,
+     "rank": 8
+    },
+    {
+     "S": [
+      0,
+      2,
+      3
+     ],
+     "cut_edges": 3,
+     "expected": 8,
+     "ok": true,
+     "rank": 8
+    },
+    {
+     "S": [
+      1,
+      2,
+      3
+     ],
+     "cut_edges": 3,
+     "expected": 8,
+     "ok": true,
+     "rank": 8
+    }
+   ],
+   "edges": 6,
+   "graph": "K4",
+   "min_bisection_objective": {
+    "balanced_2_2_cut_edges": 4,
+    "balanced_cut_rank_bits": 4,
+    "reduction": "For a Bell-product graph tensor T_G, log2 cut rank across a vertex bipartition S is exactly |delta_G(S)|.  Minimizing the max block cut exponent over 2-block partitions of prescribed equal size is exactly minimum bisection (NP-hard in general)."
+   },
+   "ports": 12
+  },
+  "ghz4_w4": {
+   "different_cp_rank": true,
+   "generators": 81,
+   "generic_4port_cut_rank_bound_bits": 2,
+   "ghz4": {
+    "cp_rank": 2,
+    "cut_vector": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "mask": 32769,
+    "sorted_cut_signature": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ]
+   },
+   "max_cut_rank_exponent_4ports": 2,
+   "same_labeled_cut_vector": true,
+   "same_sorted_cut_signature": true,
+   "w4": {
+    "cp_rank": 4,
+    "cut_vector": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "decomposition_4_products": [
+     2,
+     4,
+     16,
+     256
+    ],
+    "in_sums1": false,
+    "in_sums2": false,
+    "in_sums3": false,
+    "mask": 278,
+    "sorted_cut_signature": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ]
+   }
+  },
+  "rule90_102": {
+   "algebraic_identity": "For odd n=3t, with (P x)_i = x_{2i mod n}, P^{-1} S P = S^2 and F90^t = S^{-t}(I+S^2)^t = S^{-t} P^{-1}(I+S)^t P = Q F102^t P with Q = S^{-t} P^{-1}; both P and Q are coordinate permutations.",
+   "consequence": "Independent input/output port relabeling maps the Rule-102 graph tensor to Rule-90 for every odd t, so every labeled cut function and every optimized port-partition cost (under arbitrary port relabeling/local GL) is identical.  The t=3 dihedral-frame gap is an artifact of restricting to dihedral output frames.",
+   "rows": [
+    {
+     "P_is_permutation": true,
+     "Q_is_permutation": true,
+     "codewords_verified": 8,
+     "dihedral_output_frames": [
+      {
+       "r": 0,
+       "s": 2
+      }
+     ],
+     "matrix_identity_F90_eq_Q_F102_P": true,
+     "n": 3,
+     "non_dihedral_input_permutation": false,
+     "support_map_verified_all_words": true,
+     "t": 1
+    },
+    {
+     "P_is_permutation": true,
+     "Q_is_permutation": true,
+     "codewords_verified": 512,
+     "dihedral_output_frames": [],
+     "matrix_identity_F90_eq_Q_F102_P": true,
+     "n": 9,
+     "non_dihedral_input_permutation": true,
+     "support_map_verified_all_words": true,
+     "t": 3
+    },
+    {
+     "P_is_permutation": true,
+     "Q_is_permutation": true,
+     "codewords_verified": 32768,
+     "dihedral_output_frames": [],
+     "matrix_identity_F90_eq_Q_F102_P": true,
+     "n": 15,
+     "non_dihedral_input_permutation": true,
+     "support_map_verified_all_words": true,
+     "t": 5
+    }
+   ]
+  },
+  "three_qubit_exhaustive": {
+   "degenerate_labeled_profiles": {
+    "[2, 2, 2]": {
+     "2": [
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      36,
+      37,
+      38,
+      39,
+      44,
+      45,
+      46,
+      47,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      66,
+      67,
+      70,
+      71,
+      74,
+      75,
+      78,
+      79,
+      82,
+      83,
+      86,
+      87,
+      88,
+      89,
+      92,
+      93,
+      98,
+      99,
+      100,
+      101,
+      106,
+      108,
+      114,
+      115,
+      116,
+      117,
+      120,
+      127,
+      129,
+      131,
+      133,
+      135,
+      137,
+      139,
+      141,
+      143,
+      145,
+      147,
+      149,
+      152,
+      154,
+      156,
+      161,
+      163,
+      164,
+      166,
+      169,
+      171,
+      172,
+      174,
+      177,
+      179,
+      180,
+      184,
+      186,
+      191,
+      193,
+      194,
+      197,
+      198,
+      201,
+      202,
+      205,
+      206,
+      209,
+      210,
+      213,
+      216,
+      220,
+      223,
+      225,
+      226,
+      228,
+      234,
+      236,
+      239,
+      241,
+      242,
+      244,
+      247,
+      248,
+      251,
+      253,
+      254
+     ],
+     "3": [
+      22,
+      23,
+      41,
+      43,
+      61,
+      62,
+      73,
+      77,
+      91,
+      94,
+      97,
+      103,
+      104,
+      105,
+      107,
+      109,
+      110,
+      111,
+      113,
+      118,
+      121,
+      122,
+      123,
+      124,
+      125,
+      126,
+      134,
+      142,
+      146,
+      148,
+      150,
+      151,
+      155,
+      157,
+      158,
+      159,
+      167,
+      173,
+      178,
+      181,
+      182,
+      183,
+      185,
+      188,
+      189,
+      190,
+      199,
+      203,
+      211,
+      212,
+      214,
+      215,
+      217,
+      218,
+      219,
+      222,
+      227,
+      229,
+      230,
+      231,
+      232,
+      233,
+      235,
+      237,
+      246,
+      249
+     ]
+    }
+   },
+   "degenerate_sorted_profiles": {
+    "[2, 2, 2]": {
+     "2": [
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      36,
+      37,
+      38,
+      39,
+      44,
+      45,
+      46,
+      47,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      66,
+      67,
+      70,
+      71,
+      74,
+      75,
+      78,
+      79,
+      82,
+      83,
+      86,
+      87,
+      88,
+      89,
+      92,
+      93,
+      98,
+      99,
+      100,
+      101,
+      106,
+      108,
+      114,
+      115,
+      116,
+      117,
+      120,
+      127,
+      129,
+      131,
+      133,
+      135,
+      137,
+      139,
+      141,
+      143,
+      145,
+      147,
+      149,
+      152,
+      154,
+      156,
+      161,
+      163,
+      164,
+      166,
+      169,
+      171,
+      172,
+      174,
+      177,
+      179,
+      180,
+      184,
+      186,
+      191,
+      193,
+      194,
+      197,
+      198,
+      201,
+      202,
+      205,
+      206,
+      209,
+      210,
+      213,
+      216,
+      220,
+      223,
+      225,
+      226,
+      228,
+      234,
+      236,
+      239,
+      241,
+      242,
+      244,
+      247,
+      248,
+      251,
+      253,
+      254
+     ],
+     "3": [
+      22,
+      23,
+      41,
+      43,
+      61,
+      62,
+      73,
+      77,
+      91,
+      94,
+      97,
+      103,
+      104,
+      105,
+      107,
+      109,
+      110,
+      111,
+      113,
+      118,
+      121,
+      122,
+      123,
+      124,
+      125,
+      126,
+      134,
+      142,
+      146,
+      148,
+      150,
+      151,
+      155,
+      157,
+      158,
+      159,
+      167,
+      173,
+      178,
+      181,
+      182,
+      183,
+      185,
+      188,
+      189,
+      190,
+      199,
+      203,
+      211,
+      212,
+      214,
+      215,
+      217,
+      218,
+      219,
+      222,
+      227,
+      229,
+      230,
+      231,
+      232,
+      233,
+      235,
+      237,
+      246,
+      249
+     ]
+    }
+   },
+   "different_cp_rank": true,
+   "generators": 27,
+   "ghz3": {
+    "cp_rank": 2,
+    "cut_ranks": [
+     2,
+     2,
+     2
+    ],
+    "mask": 129
+   },
+   "minimal_port_count": 3,
+   "rank_distribution": {
+    "0": 1,
+    "1": 27,
+    "2": 162,
+    "3": 66
+   },
+   "same_complete_cut_profile": true,
+   "w3": {
+    "cp_rank": 3,
+    "cut_ranks": [
+     2,
+     2,
+     2
+    ],
+    "mask": 22
+   }
+  },
+  "unrestricted_rebundling_boundaries": {
+   "fixed_k_ge_3": "Complete cut spectra are not injective on k-party CP rank: GHZ3/W3 (and GHZ4/W4) have identical complete labeled cut vectors [2,2,2,...] but CP ranks 2 vs 3 (2 vs 4).",
+   "general_k_constant_bound": "The 2-bit constant bound is only a 4-port fact (balanced cut has max side 2 qubits).  For general k, flattening rank across a balanced bipartition can be as high as 2^{floor(k/2)}, i.e. floor(k/2) bits, so no dimension-free constant bound holds without fixing k, party sizes, or a tensor family.",
+   "np_hardness": "For Bell-product graph tensors, minimizing the max cut exponent over equal 2-block partitions is exactly minimum bisection; the reduction is exact because log2 cut rank = |delta_G(S)| (checked above on K4).  Min-bisection is NP-hard; this is a standard external hardness premise, not a new proof.",
+   "one_party_trivial": "If the number of parties is unrestricted and may be 1, every tensor is a single-party vector with cut rank 1 (0 bits) and CP rank 1; all partition objectives collapse trivially.",
+   "two_party": "For k=2 the only cut rank is the flattening rank, which already determines two-party CP rank; optimization over bipartitions is the min-cut-rank bipartition."
+  }
+ },
+ "predictors": {
+  "delay_and_syntax": {
+   "delay_family_no_go": {
+    "statement": "For k>=horizon+1, D_k has identical observed initial prefix behavior up to horizon=5 (all 0^5) but C_arb=k; the zero-cycle machine has the same |S| and active-reachable count yet C_arb=1.",
+    "witness": {
+     "D_bits": 3,
+     "D_initial_prefix": [
+      [],
+      [
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     ],
+     "Z_bits": 0,
+     "Z_initial_prefix": [
+      [],
+      [
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     ],
+     "k": 8
+    }
+   },
+   "horizon": 5,
+   "rows": [
+    {
+     "D_c_arb_bits": 1,
+     "D_c_arb_states": 2,
+     "D_depth5_state_behavior_classes": 2,
+     "D_initial_prefix_traces": [
+      [],
+      [
+       0
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1,
+       1
+      ],
+      [
+       0,
+       1,
+       1,
+       1
+      ],
+      [
+       0,
+       1,
+       1,
+       1,
+       1
+      ]
+     ],
+     "Z_c_arb_bits": 0,
+     "Z_c_arb_states": 1,
+     "Z_depth5_state_behavior_classes": 1,
+     "Z_initial_prefix_traces": [
+      [],
+      [
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     ],
+     "k": 2,
+     "same_depth5_behavior_from_initial": false,
+     "same_initial_prefix_traces": false,
+     "same_reachable_count": true,
+     "same_syntax_states": true
+    },
+    {
+     "D_c_arb_bits": 2,
+     "D_c_arb_states": 3,
+     "D_depth5_state_behavior_classes": 3,
+     "D_initial_prefix_traces": [
+      [],
+      [
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       1
+      ],
+      [
+       0,
+       0,
+       1,
+       1
+      ],
+      [
+       0,
+       0,
+       1,
+       1,
+       1
+      ]
+     ],
+     "Z_c_arb_bits": 0,
+     "Z_c_arb_states": 1,
+     "Z_depth5_state_behavior_classes": 1,
+     "Z_initial_prefix_traces": [
+      [],
+      [
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     ],
+     "k": 3,
+     "same_depth5_behavior_from_initial": false,
+     "same_initial_prefix_traces": false,
+     "same_reachable_count": true,
+     "same_syntax_states": true
+    },
+    {
+     "D_c_arb_bits": 2,
+     "D_c_arb_states": 4,
+     "D_depth5_state_behavior_classes": 4,
+     "D_initial_prefix_traces": [
+      [],
+      [
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       1,
+       1
+      ]
+     ],
+     "Z_c_arb_bits": 0,
+     "Z_c_arb_states": 1,
+     "Z_depth5_state_behavior_classes": 1,
+     "Z_initial_prefix_traces": [
+      [],
+      [
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     ],
+     "k": 4,
+     "same_depth5_behavior_from_initial": false,
+     "same_initial_prefix_traces": false,
+     "same_reachable_count": true,
+     "same_syntax_states": true
+    },
+    {
+     "D_c_arb_bits": 3,
+     "D_c_arb_states": 5,
+     "D_depth5_state_behavior_classes": 5,
+     "D_initial_prefix_traces": [
+      [],
+      [
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "Z_c_arb_bits": 0,
+     "Z_c_arb_states": 1,
+     "Z_depth5_state_behavior_classes": 1,
+     "Z_initial_prefix_traces": [
+      [],
+      [
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     ],
+     "k": 5,
+     "same_depth5_behavior_from_initial": false,
+     "same_initial_prefix_traces": false,
+     "same_reachable_count": true,
+     "same_syntax_states": true
+    },
+    {
+     "D_c_arb_bits": 3,
+     "D_c_arb_states": 6,
+     "D_depth5_state_behavior_classes": 6,
+     "D_initial_prefix_traces": [
+      [],
+      [
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     ],
+     "Z_c_arb_bits": 0,
+     "Z_c_arb_states": 1,
+     "Z_depth5_state_behavior_classes": 1,
+     "Z_initial_prefix_traces": [
+      [],
+      [
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     ],
+     "k": 6,
+     "same_depth5_behavior_from_initial": true,
+     "same_initial_prefix_traces": true,
+     "same_reachable_count": true,
+     "same_syntax_states": true
+    },
+    {
+     "D_c_arb_bits": 3,
+     "D_c_arb_states": 7,
+     "D_depth5_state_behavior_classes": 6,
+     "D_initial_prefix_traces": [
+      [],
+      [
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     ],
+     "Z_c_arb_bits": 0,
+     "Z_c_arb_states": 1,
+     "Z_depth5_state_behavior_classes": 1,
+     "Z_initial_prefix_traces": [
+      [],
+      [
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     ],
+     "k": 7,
+     "same_depth5_behavior_from_initial": true,
+     "same_initial_prefix_traces": true,
+     "same_reachable_count": true,
+     "same_syntax_states": true
+    },
+    {
+     "D_c_arb_bits": 3,
+     "D_c_arb_states": 8,
+     "D_depth5_state_behavior_classes": 6,
+     "D_initial_prefix_traces": [
+      [],
+      [
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     ],
+     "Z_c_arb_bits": 0,
+     "Z_c_arb_states": 1,
+     "Z_depth5_state_behavior_classes": 1,
+     "Z_initial_prefix_traces": [
+      [],
+      [
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     ],
+     "k": 8,
+     "same_depth5_behavior_from_initial": true,
+     "same_initial_prefix_traces": true,
+     "same_reachable_count": true,
+     "same_syntax_states": true
+    }
+   ],
+   "stronger_same_state_behavior_pair": {
+    "C_arb_differs": true,
+    "D7_min_states": 7,
+    "D7_reachable_classes": 7,
+    "D7_refinement_counts": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     7
+    ],
+    "T7_blocks": [
+     [
+      0,
+      1
+     ],
+     [
+      2
+     ],
+     [
+      3
+     ],
+     [
+      4
+     ],
+     [
+      5
+     ],
+     [
+      6
+     ]
+    ],
+    "T7_min_states": 6,
+    "T7_reachable_classes": 6,
+    "T7_refinement_counts": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     6
+    ],
+    "all_seven_states_same_depth5_tree": true,
+    "k": 7,
+    "same_reachable_count": true,
+    "same_state_count": true
+   },
+   "verdict": "Even a summary that knows |S|, the active-reachable count, and the full depth-5 future behavior tree of every state cannot predict unbounded-horizon C_arb exactly: D_7 and T_7 agree on all of it and differ 7 vs 6 states.  The exact predictor must show that the finite-depth residual partition has stabilized."
+  },
+  "finite_prefix_stabilization": {
+   "certificate_statement": "For total Mealy partition refinement the class-count sequence is nondecreasing and one fixed refinement operator is applied; equality of consecutive counts implies the partition is a fixed point equal to full behavioral equivalence (C_arb for total open-loop full observation).  This does not apply to compatible clique-cover sizes under free DC without separately certifying that the compatibility relation itself has stabilized.",
+   "delay_refinement_counts": [
+    {
+     "counts": [
+      1,
+      2,
+      2
+     ],
+     "k": 2,
+     "min": 2
+    },
+    {
+     "counts": [
+      1,
+      2,
+      3,
+      3
+     ],
+     "k": 3,
+     "min": 3
+    },
+    {
+     "counts": [
+      1,
+      2,
+      3,
+      4,
+      4
+     ],
+     "k": 4,
+     "min": 4
+    },
+    {
+     "counts": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      5
+     ],
+     "k": 5,
+     "min": 5
+    },
+    {
+     "counts": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      6
+     ],
+     "k": 6,
+     "min": 6
+    },
+    {
+     "counts": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      7
+     ],
+     "k": 7,
+     "min": 7
+    }
+   ],
+   "machines_checked": 256,
+   "stable_machines": 256,
+   "violations": 0
+  },
+  "linear": {
+   "exhaustive_n2_systems_checked": 3072,
+   "formula_mismatches": 0,
+   "raw_vs_observed_witness": {
+    "T": 1,
+    "note": "The ordinary observability rank of the raw output map is an upper bound (2 vs 1 bit); the contextual rank of W C is the exact value.",
+    "observed_persistent_bits": 1,
+    "raw_observability_rank": 2,
+    "system": "A=I2, raw C=I2, observed map W selects coordinate 0"
+   },
+   "rule170_ring3_rows": [
+    {
+     "T": 1,
+     "matches": true,
+     "persistent_bits": 1,
+     "r_t": [
+      1
+     ],
+     "rho_obs": 3,
+     "strict": true
+    },
+    {
+     "T": 2,
+     "matches": true,
+     "persistent_bits": 2,
+     "r_t": [
+      2,
+      1
+     ],
+     "rho_obs": 3,
+     "strict": true
+    },
+    {
+     "T": 3,
+     "matches": true,
+     "persistent_bits": 3,
+     "r_t": [
+      3,
+      2,
+      1
+     ],
+     "rho_obs": 3,
+     "strict": false
+    }
+   ],
+   "strict_example": {
+    "A": [
+     0,
+     0
+    ],
+    "B": [
+     0,
+     0
+    ],
+    "O": [
+     1
+    ],
+    "T": 1,
+    "V0": [],
+    "bits": 0,
+    "profile": [
+     {
+      "R_t_dim": 0,
+      "exact_class_count": 1,
+      "formula_class_count": 1,
+      "match": true,
+      "r_t": 0,
+      "reachable_count": 1,
+      "t": 0
+     }
+    ],
+    "rho_obs": 1
+   },
+   "strict_ordinary_observability_examples": 1760,
+   "verdict": {
+    "exact_summary": "In the declared linear GF(2) open-loop model, contextual quotient bits equal max_t rank(W_{>=t} H_{T-t}|_{R_t}); computing this is the same linear algebra as the quotient, not a cheaper independent predictor, and ordinary observability rank is only an upper bound.",
+    "linear_contextual_bits_exact": true,
+    "ordinary_observability_rank_exact_general": false
+   }
+  }
+ },
+ "query_bounds": {
+  "characterization": {
+   "linear_additive_ca": "A single output cell is a parity of the row support; exact decision-tree cost from raw input bits is the row weight (<=w), and with s linear memory bits the exact worst query read cost is the subspace coset-leader distance.  Full-vector evaluation costs O(w popcount(t)) XOR gates by Frobenius factorization; no superpolynomial query hardness exists for linear rules in these models.",
+   "nonlinear_ca": "Nonlinear rules have no Frobenius factorization; proving strong compressed-query lower bounds requires a specified representation, preprocessing model and typically a conditional complexity assumption (e.g. P vs NC / fine-grained hypotheses).  No unconditional superlog SLP random access lower bound exists.",
+   "ring_collision_note": "Small-width collisions can erase a map entirely: Rule 90 on ring w=4 has F^2=0 because the two shifted taps at +-2 coincide modulo 4 and cancel; this is correctly handled by parity coefficients and is a reason width-dependent claims must be checked, not extrapolated from a fixed width."
+  },
+  "linear_preprocessing_tradeoffs": [
+   {
+    "best_by_dimension": [
+     {
+      "basis": [],
+      "dimension": 0,
+      "memory_bits": 0,
+      "sum_query_reads": 8,
+      "worst_query_reads": 2
+     },
+     {
+      "basis": [
+       5
+      ],
+      "dimension": 1,
+      "memory_bits": 1,
+      "sum_query_reads": 4,
+      "worst_query_reads": 2
+     },
+     {
+      "basis": [
+       10,
+       5
+      ],
+      "dimension": 2,
+      "memory_bits": 2,
+      "sum_query_reads": 0,
+      "worst_query_reads": 0
+     },
+     {
+      "basis": [
+       8,
+       5,
+       2
+      ],
+      "dimension": 3,
+      "memory_bits": 3,
+      "sum_query_reads": 0,
+      "worst_query_reads": 0
+     },
+     {
+      "basis": [
+       8,
+       4,
+       2,
+       1
+      ],
+      "dimension": 4,
+      "memory_bits": 4,
+      "sum_query_reads": 0,
+      "worst_query_reads": 0
+     }
+    ],
+    "flat_table": {
+     "query_lookup_ops": 1,
+     "storage_bits": 64
+    },
+    "model_declaration": "Preprocessing stores s GF(2) linear functionals of the initial state (s bits); a query for output row v combines memory with input-coordinate reads.  Exact deterministic linear query cost is min_{u in span(M)} wt(v+u), the coset-leader weight.  This is a restricted linear-preprocessing model, not a general cell-probe data-structure lower bound.",
+    "n": 4,
+    "num_subspaces": 67,
+    "row_weights": [
+     2,
+     2,
+     2,
+     2
+    ],
+    "t": 1,
+    "target_rows": [
+     10,
+     5,
+     10,
+     5
+    ]
+   },
+   {
+    "best_by_dimension": [
+     {
+      "basis": [],
+      "dimension": 0,
+      "memory_bits": 0,
+      "sum_query_reads": 10,
+      "worst_query_reads": 2
+     },
+     {
+      "basis": [
+       1
+      ],
+      "dimension": 1,
+      "memory_bits": 1,
+      "sum_query_reads": 8,
+      "worst_query_reads": 2
+     },
+     {
+      "basis": [
+       2,
+       1
+      ],
+      "dimension": 2,
+      "memory_bits": 2,
+      "sum_query_reads": 6,
+      "worst_query_reads": 2
+     },
+     {
+      "basis": [
+       17,
+       11,
+       5
+      ],
+      "dimension": 3,
+      "memory_bits": 3,
+      "sum_query_reads": 3,
+      "worst_query_reads": 1
+     },
+     {
+      "basis": [
+       17,
+       9,
+       5,
+       3
+      ],
+      "dimension": 4,
+      "memory_bits": 4,
+      "sum_query_reads": 0,
+      "worst_query_reads": 0
+     },
+     {
+      "basis": [
+       16,
+       8,
+       4,
+       2,
+       1
+      ],
+      "dimension": 5,
+      "memory_bits": 5,
+      "sum_query_reads": 0,
+      "worst_query_reads": 0
+     }
+    ],
+    "flat_table": {
+     "query_lookup_ops": 1,
+     "storage_bits": 160
+    },
+    "model_declaration": "Preprocessing stores s GF(2) linear functionals of the initial state (s bits); a query for output row v combines memory with input-coordinate reads.  Exact deterministic linear query cost is min_{u in span(M)} wt(v+u), the coset-leader weight.  This is a restricted linear-preprocessing model, not a general cell-probe data-structure lower bound.",
+    "n": 5,
+    "num_subspaces": 374,
+    "row_weights": [
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "t": 1,
+    "target_rows": [
+     18,
+     5,
+     10,
+     20,
+     9
+    ]
+   },
+   {
+    "best_by_dimension": [
+     {
+      "basis": [],
+      "dimension": 0,
+      "memory_bits": 0,
+      "sum_query_reads": 10,
+      "worst_query_reads": 2
+     },
+     {
+      "basis": [
+       1
+      ],
+      "dimension": 1,
+      "memory_bits": 1,
+      "sum_query_reads": 8,
+      "worst_query_reads": 2
+     },
+     {
+      "basis": [
+       2,
+       1
+      ],
+      "dimension": 2,
+      "memory_bits": 2,
+      "sum_query_reads": 6,
+      "worst_query_reads": 2
+     },
+     {
+      "basis": [
+       17,
+       9,
+       7
+      ],
+      "dimension": 3,
+      "memory_bits": 3,
+      "sum_query_reads": 3,
+      "worst_query_reads": 1
+     },
+     {
+      "basis": [
+       17,
+       9,
+       5,
+       3
+      ],
+      "dimension": 4,
+      "memory_bits": 4,
+      "sum_query_reads": 0,
+      "worst_query_reads": 0
+     },
+     {
+      "basis": [
+       16,
+       8,
+       4,
+       2,
+       1
+      ],
+      "dimension": 5,
+      "memory_bits": 5,
+      "sum_query_reads": 0,
+      "worst_query_reads": 0
+     }
+    ],
+    "flat_table": {
+     "query_lookup_ops": 1,
+     "storage_bits": 160
+    },
+    "model_declaration": "Preprocessing stores s GF(2) linear functionals of the initial state (s bits); a query for output row v combines memory with input-coordinate reads.  Exact deterministic linear query cost is min_{u in span(M)} wt(v+u), the coset-leader weight.  This is a restricted linear-preprocessing model, not a general cell-probe data-structure lower bound.",
+    "n": 5,
+    "num_subspaces": 374,
+    "row_weights": [
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "t": 2,
+    "target_rows": [
+     12,
+     24,
+     17,
+     3,
+     6
+    ]
+   },
+   {
+    "best_by_dimension": [
+     {
+      "basis": [],
+      "dimension": 0,
+      "memory_bits": 0,
+      "sum_query_reads": 20,
+      "worst_query_reads": 4
+     },
+     {
+      "basis": [
+       31
+      ],
+      "dimension": 1,
+      "memory_bits": 1,
+      "sum_query_reads": 5,
+      "worst_query_reads": 1
+     },
+     {
+      "basis": [
+       16,
+       15
+      ],
+      "dimension": 2,
+      "memory_bits": 2,
+      "sum_query_reads": 4,
+      "worst_query_reads": 1
+     },
+     {
+      "basis": [
+       16,
+       8,
+       7
+      ],
+      "dimension": 3,
+      "memory_bits": 3,
+      "sum_query_reads": 3,
+      "worst_query_reads": 1
+     },
+     {
+      "basis": [
+       17,
+       9,
+       5,
+       3
+      ],
+      "dimension": 4,
+      "memory_bits": 4,
+      "sum_query_reads": 0,
+      "worst_query_reads": 0
+     },
+     {
+      "basis": [
+       16,
+       8,
+       4,
+       2,
+       1
+      ],
+      "dimension": 5,
+      "memory_bits": 5,
+      "sum_query_reads": 0,
+      "worst_query_reads": 0
+     }
+    ],
+    "flat_table": {
+     "query_lookup_ops": 1,
+     "storage_bits": 160
+    },
+    "model_declaration": "Preprocessing stores s GF(2) linear functionals of the initial state (s bits); a query for output row v combines memory with input-coordinate reads.  Exact deterministic linear query cost is min_{u in span(M)} wt(v+u), the coset-leader weight.  This is a restricted linear-preprocessing model, not a general cell-probe data-structure lower bound.",
+    "n": 5,
+    "num_subspaces": 374,
+    "row_weights": [
+     4,
+     4,
+     4,
+     4,
+     4
+    ],
+    "t": 3,
+    "target_rows": [
+     30,
+     29,
+     27,
+     23,
+     15
+    ]
+   },
+   {
+    "best_by_dimension": [
+     {
+      "basis": [],
+      "dimension": 0,
+      "memory_bits": 0,
+      "sum_query_reads": 12,
+      "worst_query_reads": 2
+     },
+     {
+      "basis": [
+       21
+      ],
+      "dimension": 1,
+      "memory_bits": 1,
+      "sum_query_reads": 9,
+      "worst_query_reads": 2
+     },
+     {
+      "basis": [
+       42,
+       21
+      ],
+      "dimension": 2,
+      "memory_bits": 2,
+      "sum_query_reads": 6,
+      "worst_query_reads": 1
+     },
+     {
+      "basis": [
+       34,
+       21,
+       10
+      ],
+      "dimension": 3,
+      "memory_bits": 3,
+      "sum_query_reads": 3,
+      "worst_query_reads": 1
+     },
+     {
+      "basis": [
+       34,
+       17,
+       10,
+       5
+      ],
+      "dimension": 4,
+      "memory_bits": 4,
+      "sum_query_reads": 0,
+      "worst_query_reads": 0
+     },
+     {
+      "basis": [
+       32,
+       17,
+       8,
+       5,
+       2
+      ],
+      "dimension": 5,
+      "memory_bits": 5,
+      "sum_query_reads": 0,
+      "worst_query_reads": 0
+     },
+     {
+      "basis": [
+       32,
+       16,
+       8,
+       4,
+       2,
+       1
+      ],
+      "dimension": 6,
+      "memory_bits": 6,
+      "sum_query_reads": 0,
+      "worst_query_reads": 0
+     }
+    ],
+    "flat_table": {
+     "query_lookup_ops": 1,
+     "storage_bits": 384
+    },
+    "model_declaration": "Preprocessing stores s GF(2) linear functionals of the initial state (s bits); a query for output row v combines memory with input-coordinate reads.  Exact deterministic linear query cost is min_{u in span(M)} wt(v+u), the coset-leader weight.  This is a restricted linear-preprocessing model, not a general cell-probe data-structure lower bound.",
+    "n": 6,
+    "num_subspaces": 2825,
+    "row_weights": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "t": 3,
+    "target_rows": [
+     34,
+     5,
+     10,
+     20,
+     40,
+     17
+    ]
+   }
+  ],
+  "rule90_raw_query_costs": [
+   {
+    "average_single_output_query_bits": 2.0,
+    "decision_tree_exact": "For a nonzero linear functional of weight r, deterministic decision-tree query complexity from raw input bits is exactly r: reading the r support bits suffices, and any unread support bit can be flipped without changing queried values while flipping the parity.",
+    "row_weights": [
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "t": 1,
+    "w": 5,
+    "worst_single_output_query_bits": 2
+   },
+   {
+    "average_single_output_query_bits": 2.0,
+    "decision_tree_exact": "For a nonzero linear functional of weight r, deterministic decision-tree query complexity from raw input bits is exactly r: reading the r support bits suffices, and any unread support bit can be flipped without changing queried values while flipping the parity.",
+    "row_weights": [
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "t": 2,
+    "w": 5,
+    "worst_single_output_query_bits": 2
+   },
+   {
+    "average_single_output_query_bits": 4.0,
+    "decision_tree_exact": "For a nonzero linear functional of weight r, deterministic decision-tree query complexity from raw input bits is exactly r: reading the r support bits suffices, and any unread support bit can be flipped without changing queried values while flipping the parity.",
+    "row_weights": [
+     4,
+     4,
+     4,
+     4,
+     4
+    ],
+    "t": 3,
+    "w": 5,
+    "worst_single_output_query_bits": 4
+   },
+   {
+    "average_single_output_query_bits": 2.0,
+    "decision_tree_exact": "For a nonzero linear functional of weight r, deterministic decision-tree query complexity from raw input bits is exactly r: reading the r support bits suffices, and any unread support bit can be flipped without changing queried values while flipping the parity.",
+    "row_weights": [
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "t": 4,
+    "w": 5,
+    "worst_single_output_query_bits": 2
+   },
+   {
+    "average_single_output_query_bits": 2.0,
+    "decision_tree_exact": "For a nonzero linear functional of weight r, deterministic decision-tree query complexity from raw input bits is exactly r: reading the r support bits suffices, and any unread support bit can be flipped without changing queried values while flipping the parity.",
+    "row_weights": [
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "t": 7,
+    "w": 5,
+    "worst_single_output_query_bits": 2
+   },
+   {
+    "average_single_output_query_bits": 2.0,
+    "decision_tree_exact": "For a nonzero linear functional of weight r, deterministic decision-tree query complexity from raw input bits is exactly r: reading the r support bits suffices, and any unread support bit can be flipped without changing queried values while flipping the parity.",
+    "row_weights": [
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "t": 8,
+    "w": 5,
+    "worst_single_output_query_bits": 2
+   },
+   {
+    "average_single_output_query_bits": 2.0,
+    "decision_tree_exact": "For a nonzero linear functional of weight r, deterministic decision-tree query complexity from raw input bits is exactly r: reading the r support bits suffices, and any unread support bit can be flipped without changing queried values while flipping the parity.",
+    "row_weights": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "t": 1,
+    "w": 7,
+    "worst_single_output_query_bits": 2
+   },
+   {
+    "average_single_output_query_bits": 2.0,
+    "decision_tree_exact": "For a nonzero linear functional of weight r, deterministic decision-tree query complexity from raw input bits is exactly r: reading the r support bits suffices, and any unread support bit can be flipped without changing queried values while flipping the parity.",
+    "row_weights": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "t": 2,
+    "w": 7,
+    "worst_single_output_query_bits": 2
+   },
+   {
+    "average_single_output_query_bits": 4.0,
+    "decision_tree_exact": "For a nonzero linear functional of weight r, deterministic decision-tree query complexity from raw input bits is exactly r: reading the r support bits suffices, and any unread support bit can be flipped without changing queried values while flipping the parity.",
+    "row_weights": [
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4
+    ],
+    "t": 3,
+    "w": 7,
+    "worst_single_output_query_bits": 4
+   },
+   {
+    "average_single_output_query_bits": 2.0,
+    "decision_tree_exact": "For a nonzero linear functional of weight r, deterministic decision-tree query complexity from raw input bits is exactly r: reading the r support bits suffices, and any unread support bit can be flipped without changing queried values while flipping the parity.",
+    "row_weights": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "t": 4,
+    "w": 7,
+    "worst_single_output_query_bits": 2
+   },
+   {
+    "average_single_output_query_bits": 6.0,
+    "decision_tree_exact": "For a nonzero linear functional of weight r, deterministic decision-tree query complexity from raw input bits is exactly r: reading the r support bits suffices, and any unread support bit can be flipped without changing queried values while flipping the parity.",
+    "row_weights": [
+     6,
+     6,
+     6,
+     6,
+     6,
+     6,
+     6
+    ],
+    "t": 7,
+    "w": 7,
+    "worst_single_output_query_bits": 6
+   },
+   {
+    "average_single_output_query_bits": 2.0,
+    "decision_tree_exact": "For a nonzero linear functional of weight r, deterministic decision-tree query complexity from raw input bits is exactly r: reading the r support bits suffices, and any unread support bit can be flipped without changing queried values while flipping the parity.",
+    "row_weights": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "t": 8,
+    "w": 7,
+    "worst_single_output_query_bits": 2
+   },
+   {
+    "average_single_output_query_bits": 2.0,
+    "decision_tree_exact": "For a nonzero linear functional of weight r, deterministic decision-tree query complexity from raw input bits is exactly r: reading the r support bits suffices, and any unread support bit can be flipped without changing queried values while flipping the parity.",
+    "row_weights": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "t": 1,
+    "w": 9,
+    "worst_single_output_query_bits": 2
+   },
+   {
+    "average_single_output_query_bits": 2.0,
+    "decision_tree_exact": "For a nonzero linear functional of weight r, deterministic decision-tree query complexity from raw input bits is exactly r: reading the r support bits suffices, and any unread support bit can be flipped without changing queried values while flipping the parity.",
+    "row_weights": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "t": 2,
+    "w": 9,
+    "worst_single_output_query_bits": 2
+   },
+   {
+    "average_single_output_query_bits": 4.0,
+    "decision_tree_exact": "For a nonzero linear functional of weight r, deterministic decision-tree query complexity from raw input bits is exactly r: reading the r support bits suffices, and any unread support bit can be flipped without changing queried values while flipping the parity.",
+    "row_weights": [
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4
+    ],
+    "t": 3,
+    "w": 9,
+    "worst_single_output_query_bits": 4
+   },
+   {
+    "average_single_output_query_bits": 2.0,
+    "decision_tree_exact": "For a nonzero linear functional of weight r, deterministic decision-tree query complexity from raw input bits is exactly r: reading the r support bits suffices, and any unread support bit can be flipped without changing queried values while flipping the parity.",
+    "row_weights": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "t": 4,
+    "w": 9,
+    "worst_single_output_query_bits": 2
+   },
+   {
+    "average_single_output_query_bits": 8.0,
+    "decision_tree_exact": "For a nonzero linear functional of weight r, deterministic decision-tree query complexity from raw input bits is exactly r: reading the r support bits suffices, and any unread support bit can be flipped without changing queried values while flipping the parity.",
+    "row_weights": [
+     8,
+     8,
+     8,
+     8,
+     8,
+     8,
+     8,
+     8,
+     8
+    ],
+    "t": 7,
+    "w": 9,
+    "worst_single_output_query_bits": 8
+   },
+   {
+    "average_single_output_query_bits": 2.0,
+    "decision_tree_exact": "For a nonzero linear functional of weight r, deterministic decision-tree query complexity from raw input bits is exactly r: reading the r support bits suffices, and any unread support bit can be flipped without changing queried values while flipping the parity.",
+    "row_weights": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "t": 8,
+    "w": 9,
+    "worst_single_output_query_bits": 2
+   }
+  ],
+  "slp_naive_vs_balanced": {
+   "N": 1024,
+   "N_access_queries_cost": 10240,
+   "balanced_random_access_claim": "Standard SLP random-access data structures answer one character in O(log N) time after O(g) space preprocessing; thus an unconditional larger-than-expanded-length query lower bound is false as a representation statement.  Naive traversal cost N log N is an algorithm artifact.  Genuine lower bounds must fix the query/preprocessing model or use conditional assumptions.",
+   "exceeds_expanded_length": true,
+   "expanded_length": 1024,
+   "grammar": "S0='0'; S_k=S_{k-1} S_{k-1}",
+   "grammar_nodes": 11,
+   "single_naive_random_access_cost": 10
+  }
+ },
+ "runtime_seconds": 1.807,
+ "time_invariant_vs_layered": {
+  "exhaustive_depth2": {
+   "brute_machine_mismatches": [],
+   "combos": {
+    "layered_1_ti_1": 4,
+    "layered_1_ti_2": 12,
+    "layered_2_ti_2": 24,
+    "layered_2_ti_3": 24
+   },
+   "depth1_gap": 0,
+   "depth1_trees": 4,
+   "examples": {
+    "layered_1_ti_1": {
+     "layered_bits": 0,
+     "layered_q": [
+      1,
+      1,
+      1
+     ],
+     "layered_states": 1,
+     "ti_blocks": [
+      [
+       "",
+       "0",
+       "1",
+       "00",
+       "01",
+       "10",
+       "11"
+      ]
+     ],
+     "ti_min_bits": 0,
+     "ti_min_states": 1,
+     "word_outputs": {
+      "": [],
+      "0": [
+       0
+      ],
+      "00": [
+       0,
+       0
+      ],
+      "01": [
+       0,
+       0
+      ],
+      "1": [
+       0
+      ],
+      "10": [
+       0,
+       0
+      ],
+      "11": [
+       0,
+       0
+      ]
+     }
+    },
+    "layered_1_ti_2": {
+     "layered_bits": 0,
+     "layered_q": [
+      1,
+      1,
+      1
+     ],
+     "layered_states": 1,
+     "ti_blocks": [
+      [
+       "",
+       "00",
+       "01",
+       "10",
+       "11"
+      ],
+      [
+       "0",
+       "1"
+      ]
+     ],
+     "ti_min_bits": 1,
+     "ti_min_states": 2,
+     "word_outputs": {
+      "": [],
+      "0": [
+       0
+      ],
+      "00": [
+       0,
+       0
+      ],
+      "01": [
+       0,
+       1
+      ],
+      "1": [
+       0
+      ],
+      "10": [
+       0,
+       0
+      ],
+      "11": [
+       0,
+       1
+      ]
+     }
+    },
+    "layered_2_ti_2": {
+     "layered_bits": 1,
+     "layered_q": [
+      1,
+      2,
+      1
+     ],
+     "layered_states": 2,
+     "ti_blocks": [
+      [
+       "",
+       "0",
+       "00",
+       "10",
+       "11"
+      ],
+      [
+       "1",
+       "01"
+      ]
+     ],
+     "ti_min_bits": 1,
+     "ti_min_states": 2,
+     "word_outputs": {
+      "": [],
+      "0": [
+       0
+      ],
+      "00": [
+       0,
+       0
+      ],
+      "01": [
+       0,
+       0
+      ],
+      "1": [
+       0
+      ],
+      "10": [
+       0,
+       0
+      ],
+      "11": [
+       0,
+       1
+      ]
+     }
+    },
+    "layered_2_ti_3": {
+     "layered_bits": 1,
+     "layered_q": [
+      1,
+      2,
+      1
+     ],
+     "layered_states": 2,
+     "ti_blocks": [
+      [
+       "",
+       "00",
+       "01",
+       "10",
+       "11"
+      ],
+      [
+       "0"
+      ],
+      [
+       "1"
+      ]
+     ],
+     "ti_min_bits": 2,
+     "ti_min_states": 3,
+     "word_outputs": {
+      "": [],
+      "0": [
+       0
+      ],
+      "00": [
+       0,
+       0
+      ],
+      "01": [
+       0,
+       1
+      ],
+      "1": [
+       0
+      ],
+      "10": [
+       0,
+       1
+      ],
+      "11": [
+       0,
+       0
+      ]
+     }
+    }
+   },
+   "inequalities_maxq_le_ti_le_sumq": true,
+   "minimal_bit_gap": {
+    "horizon": 2,
+    "layered_bits": 0,
+    "minimal_by_horizon_exhaustion": true,
+    "ti_bits": 1
+   },
+   "minimal_state_gap": {
+    "horizon": 2,
+    "layered_states": 2,
+    "minimal_by_horizon_exhaustion": true,
+    "ti_states": 3
+   },
+   "trees": 64
+  },
+  "minimal_t2_trees": {
+   "constant_phase_01": {
+    "distinct_residual_keys": 3,
+    "layered_bits": 0,
+    "layered_q": [
+     1,
+     1,
+     1
+    ],
+    "layered_states": 1,
+    "response": {
+     "": [],
+     "0": [
+      0
+     ],
+     "00": [
+      0,
+      1
+     ],
+     "01": [
+      0,
+      1
+     ],
+     "1": [
+      0
+     ],
+     "10": [
+      0,
+      1
+     ],
+     "11": [
+      0,
+      1
+     ]
+    },
+    "ti_blocks": [
+     [
+      "",
+      "00",
+      "01",
+      "10",
+      "11"
+     ],
+     [
+      "0",
+      "1"
+     ]
+    ],
+    "ti_min_bits": 1,
+    "ti_min_states": 2
+   },
+   "occurrence_split_leaves": {
+    "distinct_residual_keys": 4,
+    "layered_bits": 1,
+    "layered_q": [
+     1,
+     2,
+     1
+    ],
+    "layered_states": 2,
+    "response": {
+     "": [],
+     "0": [
+      0
+     ],
+     "00": [
+      0,
+      0
+     ],
+     "01": [
+      0,
+      0
+     ],
+     "1": [
+      0
+     ],
+     "10": [
+      0,
+      0
+     ],
+     "11": [
+      0,
+      1
+     ]
+    },
+    "ti_blocks": [
+     [
+      "",
+      "0",
+      "00",
+      "10",
+      "11"
+     ],
+     [
+      "1",
+      "01"
+     ]
+    ],
+    "ti_min_bits": 1,
+    "ti_min_states": 2
+   },
+   "repeat_first_input": {
+    "distinct_residual_keys": 4,
+    "layered_bits": 1,
+    "layered_q": [
+     1,
+     2,
+     1
+    ],
+    "layered_states": 2,
+    "response": {
+     "": [],
+     "0": [
+      0
+     ],
+     "00": [
+      0,
+      0
+     ],
+     "01": [
+      0,
+      0
+     ],
+     "1": [
+      1
+     ],
+     "10": [
+      1,
+      1
+     ],
+     "11": [
+      1,
+      1
+     ]
+    },
+    "ti_blocks": [
+     [
+      "",
+      "00",
+      "01",
+      "10",
+      "11"
+     ],
+     [
+      "0"
+     ],
+     [
+      "1"
+     ]
+    ],
+    "ti_min_bits": 2,
+    "ti_min_states": 3
+   }
+  },
+  "obdd_streaming_relation": {
+   "T": 3,
+   "layered_bits": 0,
+   "layered_max_states": 1,
+   "layered_q": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "obdd_total_nodes": 4,
+   "obdd_total_nodes_not_equal_ti": true,
+   "obdd_width_not_equal_ti": true,
+   "obdd_width_note": "width_t = q_t = 1 at every layer",
+   "ti_bits": 2,
+   "ti_candidate_valid": true,
+   "ti_min_states": 3
+  },
+  "phase_chain": {
+   "T6_formula_check": {
+    "T": 6,
+    "candidate_states": 6,
+    "candidate_valid": true,
+    "layered_bits": 0,
+    "layered_q": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "layered_states": 1
+   },
+   "rows": [
+    {
+     "T": 2,
+     "candidate_states": 2,
+     "candidate_valid": true,
+     "layered_bits": 0,
+     "layered_q": [
+      1,
+      1,
+      1
+     ],
+     "layered_states": 1,
+     "no_smaller_machine_checked": true,
+     "smaller_machines_checked": 4,
+     "sum_q": 3
+    },
+    {
+     "T": 3,
+     "candidate_states": 3,
+     "candidate_valid": true,
+     "layered_bits": 0,
+     "layered_q": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "layered_states": 1,
+     "no_smaller_machine_checked": true,
+     "smaller_machines_checked": 512,
+     "sum_q": 4
+    }
+   ],
+   "unbounded_claim": {
+    "proved": true,
+    "statement": "For horizon T, the input-independent phase tree 0^(T-1)1 has layered persistent bits 0 (q_t=1) but time-invariant minimum T states (ceil log2 T bits); a T-state chain realizes it and distinct remaining-zero-run lengths force >=T states."
+   }
+  }
+ }
+}

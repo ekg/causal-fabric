@@ -1,0 +1,517 @@
+{
+ "audit_lane": "round6_adversarial",
+ "independent_cross_checks": {
+  "lane4_3qubit_exhaustive_cp_ranks": {
+   "cp_ranks_seen": [
+    2,
+    3
+   ],
+   "degenerate_labeled_profile": [
+    2,
+    2,
+    2
+   ],
+   "distribution": {
+    "0": 1,
+    "1": 27,
+    "2": 162,
+    "3": 66
+   }
+  },
+  "lane4_gf2_no_all_three_pair_cuts_rank4": {
+   "count_all_three_2x2_cuts_rank4": 0,
+   "method": "own flatten_rank over all 65536 masks",
+   "tensors_checked": 65536
+  },
+  "lane4_ghz4_cp_rank_gf2": {
+   "rank": 2
+  },
+  "lane4_w4_cp_rank_gf2": {
+   "method": "own rank-1 product generator meet-in-middle",
+   "rank": 4,
+   "rank1_generators": 81,
+   "rank3_tested": true
+  },
+  "lane5_frobenius_additive_rules": {
+   "all_input_checks": 13104,
+   "mismatches": 0,
+   "rules": [
+    0,
+    60,
+    90,
+    102,
+    150,
+    170,
+    204,
+    240
+   ]
+  },
+  "lane5_rule90_dyadic_formulas": {
+   "nodes_k": [
+    13,
+    25,
+    49
+   ],
+   "supports": [
+    81,
+    6561,
+    43046721
+   ],
+   "unfolded_tree": [
+    201,
+    16401,
+    107616801
+   ]
+  },
+  "lane6_rule90_shortcut_formula_checked": true,
+  "lane9_non_iid_and_rank_probes": {
+   "external": "own independent causal audit reproduces 2-hidden/3-causal and unbounded 2-hidden M-causal family"
+  }
+ },
+ "sibling_commits": {
+  "lane1_invariant": {
+   "commit": "1d2f36a8b71de14e5ac2f901beab687ce9a51a29",
+   "subject": "Round 6 lane 1: time-invariant vs free-clock contextual replacement bounds, characterization, and minimal witnesses"
+  },
+  "lane2_feedback_bounds": {
+   "commit": "a5872b3e1431d6a3bae5f3473fe704d2413fcab5",
+   "subject": "Round 6 lane 2: feedback and partial-observation lower-bound chain splits"
+  },
+  "lane3_compact_predictors": {
+   "commit": "53f14d92af5b16cd21459268234ae569093b6bec",
+   "subject": "Round 6 lane 3: unary compact predictor and query/communication bounds"
+  },
+  "lane4_port_partitions": {
+   "commit": "2db0b2b3160dc24a9389f6a108ecbf3464656a3a",
+   "subject": "Round 6 lane 4: general-k port-partition cut/CP/log-rank theorem and exact small-k certificates"
+  },
+  "lane5_linear_grammar": {
+   "commit": "fb1ff6fa7483be9b6b0b1e663850cc2455dde7fe",
+   "subject": "Round 6 lane 5: additive/linear CA grammar compression theorem"
+  },
+  "lane6_query_bounds": {
+   "commit": "435574f06402ec8891deb322897affee486195a4",
+   "subject": "Round 6 lane 6: grammar-compressed query bounds and exact tradeoffs"
+  },
+  "lane7_library_hardness": {
+   "commit": "1dd9c7458e52eefafb06ba83c2c193a4aaaa79d7",
+   "subject": "Round 6 lane 7: library complexity reductions and exact small-instance bounds"
+  },
+  "lane8_approx_cascade": {
+   "commit": "e103c5f85645a88acd3daae8e33c0f0d48ce94a2",
+   "subject": "Round 6 lane 8: approximate cascade and feedback error theory"
+  },
+  "lane9_causal_generator": {
+   "commit": "5fe5897f47133939443d34e4a7173eae44139f9c",
+   "subject": "Round 6 lane 9: unbounded causal-state vs minimal generator separation"
+  }
+ },
+ "sibling_hashes_and_status": {
+  "lane1_invariant": {
+   "files": {
+    "experiments/round6_invariant/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/round6_invariant/claims.tsv": "ecb65f529572948412bb54a1add9fcb366a69787488902a4be27f4cf625c5a48",
+    "experiments/round6_invariant/core.py": "6a46694c538cee797dba553a457d43bd267b365ce94c2939b2e0690cdd308c5e",
+    "experiments/round6_invariant/manifest.json": "1b397a845667ab78feeed9abe9e64b5d0f217e5ff9c564bb7ff7eadc5a4af455",
+    "experiments/round6_invariant/notes.md": "2be7f663b1d460e724735615ea6939c0d90eff0069afa15980764d3e57b77084",
+    "experiments/round6_invariant/results.json": "4ac0a021b0e9b08233eca2c691612d4ad451dc347594a5ce698999beaf84c002",
+    "experiments/round6_invariant/run_all.py": "ba4cc2b468cfd8e02287cfb71ea7af98ebcf3c13476d4016e02641d7d9c9f59d",
+    "experiments/round6_invariant/witnesses.py": "bd6b917b2eba89eefba0a307bfac8c1bb4ed5dd0f2b25f053dfde4734e0db7db"
+   },
+   "git_status_short": [],
+   "worktree": "pi-worktree-182c3357-e789-4f2b-a76c-c7401f63d6a7-s0-0"
+  },
+  "lane2_feedback_bounds": {
+   "files": {
+    "experiments/round6_feedback_bounds/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/round6_feedback_bounds/claims.tsv": "47f7206929b92433ee32a41b13ec36f3af05a259d2e528a5adc67ed07ccad25b",
+    "experiments/round6_feedback_bounds/core.py": "f5c7ad34e054f91723d31527fdf05af779bf474a1c291806246aa97086009d01",
+    "experiments/round6_feedback_bounds/manifest.json": "4e8a6e10ac15acc77ee2733f1bfca4f92346732ab6cd90c4b5263d4bfe6328a1",
+    "experiments/round6_feedback_bounds/notes.md": "0fc2482bee63a9cc9946d6f7fa8a31dc3ad3ec4823cfbc1e97f769aacd2c3c14",
+    "experiments/round6_feedback_bounds/results.json": "2b6bde7ab53654e5130a2b37bac69ba052f9160f446ec5be7e512ffb38d27b44",
+    "experiments/round6_feedback_bounds/run_all.py": "30601a9baed52e9e80fbe5450f0442c3dea3523b96126120e029f0b953d755aa",
+    "experiments/round6_feedback_bounds/witnesses.py": "0c4aafca452b6426435d2d4bdbed33921b89fad16bec475f276be086a72acd9a"
+   },
+   "git_status_short": [],
+   "worktree": "pi-worktree-320a649f-61dc-44a7-ba7f-313cd08ca721-s0-0"
+  },
+  "lane3_compact_predictors": {
+   "files": {
+    "experiments/round6_predictors/__init__.py": "00861b234f46c83b2f0e17a4b2220214aadb8d4fa35a5f2fa1963f9dfaf0b89f",
+    "experiments/round6_predictors/bounds.py": "f5f6c3740150949f31fee32bbe7e5057324a612a23ec3ab9c53712bd6fc07b81",
+    "experiments/round6_predictors/claims.tsv": "906851a5978b0b334d3ce7aa0cc12f6b19cbeb515016bbe422a9fa8c34003316",
+    "experiments/round6_predictors/core.py": "8535ff9f4085149a69adafa9c424787b938141995833568a71cb480f6abfb07d",
+    "experiments/round6_predictors/fixtures.py": "10b03dbaad216676f4cdbc5b12693db0e38d4af50b692dff19a44cf70994c7fc",
+    "experiments/round6_predictors/notes.md": "cacb36450bc1d140b57cb63321cca93651535099cdf1f6c605f78b8ec6499ab9",
+    "experiments/round6_predictors/results.json": "8e1e88b33cff2a5b2f1515c24ed467829c1c62ba9a26e7294cab1a34548372dd",
+    "experiments/round6_predictors/run_all.py": "5a938b4ced34e20e9a39ff635f5fdbd81871fb503bfe3d355c5597b9b1f96894"
+   },
+   "git_status_short": [],
+   "worktree": "pi-worktree-c0a9f456-fb8c-41f3-80ea-8642c09ba462-s0-0"
+  },
+  "lane4_port_partitions": {
+   "files": {
+    "experiments/round6_partitions/__init__.py": "81c7fe62dd661a15f2200b32076f50867b8674b0689cc37ae0301f69b639ed0d",
+    "experiments/round6_partitions/claims.tsv": "e1c4b132fa6a6e3c4f4cef2c6c4c87e472b0a66138e011862ca9f91388de4eed",
+    "experiments/round6_partitions/data/results.json": "0e81d60fd4cb3ffb524f9e42ccaf22de9ada1481f7a2bb359e1ae9d808d2c405",
+    "experiments/round6_partitions/exhaustive.py": "c437333efa6c23d40641036efacbeb9afce7810719c8e5ebd5276fc177da7ed9",
+    "experiments/round6_partitions/notes.md": "f87f686eb059ad3696d8a0078e34cf444d39cd8c5ee4beac4a30ceb32effde60",
+    "experiments/round6_partitions/run_checks.py": "9427750a512afea1a763b6c9af6707d93be7456e187c6b3c22bcba81d077d9f9",
+    "experiments/round6_partitions/tensors.py": "7b6745b13f9e4f797afc55a214a0a7a96ea28a37b3d2bb5e0c64d5c8977396c5",
+    "experiments/round6_partitions/theory.py": "5539740ef080aff037843a2d22c5f97938cd608433e1d0ae75716f6cafd07a98"
+   },
+   "git_status_short": [],
+   "worktree": "pi-worktree-f8eb05de-ca27-49ba-aa54-ad98ff973b4d-s0-0"
+  },
+  "lane5_linear_grammar": {
+   "files": {
+    "experiments/round6_linear_grammar/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/round6_linear_grammar/checks.py": "ba73ad8c4db442ab76ad3648fc0c1cb7671e3337cc53b7d1ffaa9b5d625a22e4",
+    "experiments/round6_linear_grammar/claims.tsv": "1ea47a3d57b56d0d72973e0285a9f14d866342086fd64c791e45727cf6673a73",
+    "experiments/round6_linear_grammar/core.py": "4d5670485b4393e1c3a39c221bcb0ce9f063633179f7a47d6546ef7a7c2f31ab",
+    "experiments/round6_linear_grammar/data/results.json": "67685216b3502b561558e16ca3bb7870e7cfe27046fd0596d19c65aa7c36199f",
+    "experiments/round6_linear_grammar/examples.py": "9dcf9aacd61511b91735e9903e8f9c739a696c42378e8952dedca78260022e31",
+    "experiments/round6_linear_grammar/notes.md": "c6840880456672d97a5c60d33672c1671b39270983eac0bf8ea47e127efe90b2",
+    "experiments/round6_linear_grammar/run_all.py": "45fea7b22ae8bb5fddb79136be2d3e8debce6cd2ccd11a18f0a63a91395c8d79"
+   },
+   "git_status_short": [],
+   "worktree": "pi-worktree-441377ac-dbed-4efa-9b5a-9ec7c2aa21d1-s0-0"
+  },
+  "lane6_query_bounds": {
+   "files": {
+    "experiments/round6_query_bounds/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/round6_query_bounds/checks.py": "1208c342176c88d3161a6f2604210d1531ec33e945eb96af6556d0707eeb4af9",
+    "experiments/round6_query_bounds/claims.tsv": "5a9fa4665b72e1c99e82ac0142c44019e6052c59367ece27cf16c925d23b7f89",
+    "experiments/round6_query_bounds/core.py": "019d128cd51adf0de19d443346ec9ada624d48a59ebfe772747cfecfb2b6ba62",
+    "experiments/round6_query_bounds/data/results.json": "d2eb8bdf5932de8cb9fe77b450cb1e88fceb743b8644fef0c56e7a51f648f816",
+    "experiments/round6_query_bounds/examples.py": "190b418c5bf6b0ce1719537af530c642cc5eab2ffd67eb6331bc34efb4c13bb9",
+    "experiments/round6_query_bounds/manifest.json": "3c3820d9d01438210661fec363fd0ed2e88153640943e1ab81aaa1c3febf1552",
+    "experiments/round6_query_bounds/notes.md": "cbe8ade5ba5d77742f26fbbcaaf1927a0e8459fafd7735e2971ddc1cb522fa2f",
+    "experiments/round6_query_bounds/run_all.py": "e91ab51a6133c751ea5718037dc99e2cbc839e7f78bea02cd122518070008d66"
+   },
+   "git_status_short": [],
+   "worktree": "pi-worktree-23af22f6-9641-474f-8e30-31bf1bd15324-s0-0"
+  },
+  "lane7_library_hardness": {
+   "files": {
+    "experiments/round6_library_hardness/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/round6_library_hardness/claims.tsv": "eab1c795168d93ae877519df2f90aadd42b43ff8c3687d0f98a3d621760c7994",
+    "experiments/round6_library_hardness/core.py": "a9ad5e3c468fc3593853a8516f37bbcb2931c187af8a31a0d0a9893eb75501e6",
+    "experiments/round6_library_hardness/manifest.json": "508e46710018fddff183c79b53ed877b9e5eb707fe468b0277c9f50d1450e258",
+    "experiments/round6_library_hardness/notes.md": "fbdf7ba34fbab26ddb3081ca797b167336cb0522d72f02f75f86fe8842e35eb5",
+    "experiments/round6_library_hardness/results.json": "f4f523ca67c8ef3fb3bc54afa6754c03532b630cb5ddd56ee2f31fa680f924fb",
+    "experiments/round6_library_hardness/run_benchmark.py": "eeabda196d70e0c54831e4fb269163897fb2f9c68e6d8d3fd8c79df5ffbe2a07"
+   },
+   "git_status_short": [],
+   "worktree": "pi-worktree-89152338-0bb2-49ed-829d-1838c37b305b-s0-0"
+  },
+  "lane8_approx_cascade": {
+   "files": {
+    "experiments/round6_approx_cascade/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/round6_approx_cascade/claims.tsv": "2bbbbdc02dcf8f10013cfacf67ccd5e2c425b77d819c9f379050be671bc0b6e1",
+    "experiments/round6_approx_cascade/fixtures.py": "369e3e10fc8f85446e624db07168636524e6d9f19a1a066f79565b44f4470025",
+    "experiments/round6_approx_cascade/model.py": "78d5aa57169c1d53173e6cd2829f869253bf19428a6dc57c832af90b9077aed5",
+    "experiments/round6_approx_cascade/notes.md": "4e28017e3af75a2b47d22042726d4efb861d04bb264537a45d0d632500a0cfcb",
+    "experiments/round6_approx_cascade/results.json": "1fe5a401f84bfec0d698e1e74cd24937c273b4b364dcc874a1548894105baa9e",
+    "experiments/round6_approx_cascade/run_all.py": "c4295495a8a21afd8ad44a0aa3f9ef38d81ad2b6cd45791429f00d9da1ae2a5d",
+    "experiments/round6_approx_cascade/witnesses.py": "92eed6832c9446d1385664705b937bba7f365f495726fd8aafb12187dd732dc6"
+   },
+   "git_status_short": [],
+   "worktree": "pi-worktree-d1b20efb-5e15-442e-a4df-968ff1303e51-s0-0"
+  },
+  "lane9_causal_generator": {
+   "files": {
+    "experiments/round6_causal_generator/__init__.py": "49cf007f7e90f31f5187514b59af7e381bd237ae6ccee8e6761db18bf34a958f",
+    "experiments/round6_causal_generator/analysis.py": "8d238e90571859a30f09993fbfdb874d6a35552632ea510e9734ac4439f5ede5",
+    "experiments/round6_causal_generator/checker.py": "03666dbb8b6f4bfccd0f55bb78df6a4eac3d53a87678c849439df5bb43be025d",
+    "experiments/round6_causal_generator/claims.tsv": "b9c766a068d3a88624a1c20d4e3a37805afbd87c5cb33bcfa5a0df75daf26ffc",
+    "experiments/round6_causal_generator/exact.py": "1cb1b714065b8c6db554ab3997ef732c63038ea4852d56baabcad388a2e9795a",
+    "experiments/round6_causal_generator/families.py": "9554f66affb6f9d4bd9912d0a96b17bc967a66607ac3528d744706fc46e33bec",
+    "experiments/round6_causal_generator/hmm.py": "8bd81ca69fee6addb6ee5eca2b47b63888a327b63f26b5646c7eb5354016e918",
+    "experiments/round6_causal_generator/manifest.json": "324aea315b6308c57dc5917a51286afc2a105fefd6768c9033ffec8073948c36",
+    "experiments/round6_causal_generator/notes.md": "f734e125d9ba96c572efbd46be16b649c53d5ff3f4ca694bde3c23c2628c5290",
+    "experiments/round6_causal_generator/results.json": "fb4da326950008a34293ac97359f670710feb63f8550c4777775d12ffd30798b",
+    "experiments/round6_causal_generator/run_experiments.py": "4d601fa46867d2446fca696aaaffa6c7cdc6e2e9df5ee5a843cb4abed6ed75d5"
+   },
+   "git_status_short": [],
+   "worktree": "pi-worktree-a0b007d3-b62d-4a8d-a286-cc814c74c05d-s0-0"
+  }
+ },
+ "snapshot_note": "Sibling Round-6 worktrees were read-only audited before integration; hashes record the exact uncommitted snapshot. Spot checks called pure report functions with PYTHONDONTWRITEBYTECODE=1; no sibling file was modified. All recorded file hashes still matched the committed sibling snapshots at audit end (0 mismatches).",
+ "spot_check_results": {
+  "lane1": {
+   "all_cases_ok": true,
+   "product_phase": {
+    "2,2": 4,
+    "2,3": 6,
+    "3,2": 6
+   },
+   "selected": [
+    {
+     "N": 2,
+     "T": 2,
+     "free": 0,
+     "matches": true,
+     "name": "toggle_two_phase",
+     "q": 1,
+     "stat": 1
+    },
+    {
+     "N": 2,
+     "T": 3,
+     "free": 0,
+     "matches": true,
+     "name": "toggle_two_phase",
+     "q": 1,
+     "stat": 1
+    },
+    {
+     "N": 3,
+     "T": 2,
+     "free": 1,
+     "matches": true,
+     "name": "branch_hidden_phase",
+     "q": 2,
+     "stat": 2
+    },
+    {
+     "N": 3,
+     "T": 3,
+     "free": 1,
+     "matches": true,
+     "name": "branch_hidden_phase",
+     "q": 2,
+     "stat": 2
+    },
+    {
+     "N": 3,
+     "T": 2,
+     "free": 1,
+     "matches": true,
+     "name": "single_input_three_state_witness",
+     "q": 2,
+     "stat": 2
+    },
+    {
+     "N": 4,
+     "T": 2,
+     "free": 2,
+     "matches": true,
+     "name": "bit_equal_state_gap_witness",
+     "q": 3,
+     "stat": 2
+    },
+    {
+     "N": 8,
+     "T": 8,
+     "free": 0,
+     "matches": true,
+     "name": "chain_T8",
+     "q": 1,
+     "stat": 3
+    },
+    {
+     "N": 16,
+     "T": 16,
+     "free": 0,
+     "matches": true,
+     "name": "chain_T16",
+     "q": 1,
+     "stat": 4
+    }
+   ]
+  },
+  "lane2": {
+   "P_W1": {
+    "arbitrary": [
+     1,
+     1
+    ],
+    "bits": 0,
+    "completion": [
+     1,
+     1
+    ],
+    "literal": [
+     2,
+     1
+    ],
+    "one_way": [
+     1,
+     1
+    ],
+    "verification": true
+   },
+   "P_W2": {
+    "arbitrary": [
+     2,
+     3,
+     1
+    ],
+    "bits": 2,
+    "completion": [
+     2,
+     3,
+     1
+    ],
+    "incompat": [
+     [
+      "a1",
+      "b1"
+     ],
+     [
+      "a2",
+      "b2"
+     ],
+     [
+      "a3",
+      "b3"
+     ]
+    ],
+    "literal": [
+     3,
+     6,
+     1
+    ],
+    "one_way": [
+     2,
+     2,
+     1
+    ],
+    "verification": true
+   }
+  },
+  "lane3": {
+   "affine_diff_pred": 8,
+   "affine_exact": 4,
+   "affine_reach": 4,
+   "affine_zero_pred": 1,
+   "chain_all_diff": true,
+   "chain_base": 5,
+   "chain_variants": [
+    1
+   ],
+   "unary_base": 5,
+   "unary_variants": [
+    1
+   ]
+  },
+  "lane4": {
+   "ghz4_R4": 2,
+   "ghz_w_ok": true,
+   "lemma_ok": true,
+   "mask5804_ok": null,
+   "w4_R4": 4,
+   "w5_rank": 5
+  },
+  "lane5": {
+   "dyadic": [
+    [
+     4,
+     13,
+     220,
+     510,
+     null
+    ],
+    [
+     8,
+     25,
+     590,
+     130838,
+     null
+    ],
+    [
+     16,
+     49,
+     1752,
+     8589869094,
+     null
+    ]
+   ],
+   "row127_program": 337,
+   "row127_table": 268,
+   "row65535_program": 1096,
+   "row65535_table": 131093
+  },
+  "lane6": {
+   "N32t8": [],
+   "cone_keys": [
+    "periodic_row_grammar",
+    "periodic_ring_width",
+    "cone_rows",
+    "wrap_rows",
+    "grammar_shape_comparison",
+    "rule90_shortcut_rows",
+    "open_demo"
+   ],
+   "shortcut_count": null,
+   "shortcut_ok": null
+  },
+  "lane7": {
+   "bypass": [
+    3,
+    4
+   ],
+   "cache_instances": 5508,
+   "cache_mismatches": 0,
+   "dp_mismatches": 0,
+   "greedy_suboptimal": 223,
+   "reduction_mismatches": 0,
+   "static_instances": 5103
+  },
+  "lane8": {
+   "add_eq": {
+    "all_bounds_tight": null,
+    "distribution_tv": null,
+    "expected_hamming": null,
+    "worst_trace": null
+   },
+   "amp_head": [
+    {
+     "A_T_latch": 2,
+     "A_T_window2": 2,
+     "T": 2,
+     "cascade_latch": 2
+    },
+    {
+     "A_T_latch": 3,
+     "A_T_window2": 3,
+     "T": 3,
+     "cascade_latch": 3
+    },
+    {
+     "A_T_latch": 4,
+     "A_T_window2": 3,
+     "T": 4,
+     "cascade_latch": 4
+    }
+   ],
+   "true_law": {
+    "cascade_error": null,
+    "replacement_law_error": null,
+    "true_law_error": null
+   }
+  },
+  "lane9": {
+   "analysis_defs": [
+    "EdgeHMM",
+    "Fraction",
+    "Sequence",
+    "annotations",
+    "first_order_causal_analysis",
+    "generator_lower_bound",
+    "matrix_multiply",
+    "min_generator_bounds",
+    "pair_joint_matrix",
+    "rank",
+    "reset_edge_hmm",
+    "reset_hmm_from_factorization",
+    "row_vector_matrix",
+    "validate_distribution",
+    "validate_stochastic_factorization",
+    "validate_stochastic_matrix"
+   ]
+  }
+ },
+ "verdict": "No contradiction found between independently derived definitions/witnesses and the inspected sibling snapshots. Key agreements: time-invariant bound/additive tightness and minimal gaps; partial/feedback chain splits and hidden-output steering; bounded-horizon predictor no-go/linear rank; GHZ/W cut-vs-CP separation and Rule90/102 non-dihedral collapse; Frobenius grammar identities/accounting reversal; query tradeoffs and SLP online-model caveat; knapsack/cache reductions and bypass caveat; exact cascade perturbation/TV/feedback conditions; causal-state unbounded separation with empty-history/support caveats."
+}

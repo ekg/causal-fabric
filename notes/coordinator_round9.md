@@ -33,3 +33,11 @@ Coordinator small exact diagnostic suggests (to be verified/proved by lanes, not
 - `scale-geometry`: frame/coarse-graining/natural-boundary/effective-geometry exact results.
 - `adversarial-novelty`: independent adversarial lane(s) + source ledger `sources/round9_*`.
 - `verification-synthesis`: integrate all claims via `tools/build_claims.py` with unique Round-9 prefixes, extend `tools/verify_manifests.py`, add `Round9` Lake target if Lean core delivered, update `tools/reproduce.sh` full, `GOAL_SPEC/ASSUMPTIONS/COUNTEREXAMPLES/REFINEMENT/STATUS/README`, write `report_round9.md` with required closing fields, run quick reproduction, push `origin/main`, then evaluate goal tasks/completion with independent auditor.
+
+## Additive finite-horizon formula — coordinator proof sketch (needs lane/auditor confirmation before claim)
+
+Let output convention be current edge pair \(y_t=C_w x_t=(x_{0,t},x_{w-1,t})\) observed at \(t=0,\ldots,T\). For linear part with coefficients (a=left, b=center, c=right):
+- \(a=c=0\): \(C\) constant under \(A=bI\); rank \(r(w,T)=\min(w,2)\) (and 1 at w=1).
+- exactly one of a,c =1 (60/102/170/240 linear parts): rows from the fixed edge stay in span; rows from the moving edge advance one coordinate per step, giving \(r(w,T)=\min(w,T+2)\).
+- a=c=1 (90/150): left-edge rows \(e_0^T A^t\) span coordinates 0..t (by induction via path adjacency/loop); right-edge rows span w-1-t..w-1; union rank \(\min(w,2T+2)\). Affine constants cancel in state differences so quotient size is unchanged; rule255 linear part 0 same rank as rule0/204.
+- For dyadic spatial merge \(w_k=2^k\) (or merge two equal blocks), quotient composition preserves external behavior, so global minimized state bits equal \(r(w_k,T)\) while the product of separately minimized blocks has exponent at most \(r(w_1,T)+r(w_2,T)\); strict compression whenever those overlap/saturate. Scaling regimes: fixed T → H1 constant saturation; T=Theta(log w) → H2 logarithmic state bits; T=Theta(w) → H3 linear/boundary-proportional state bits and H4 exponential state count \(2^{Theta(w)}\)/table entries; H5 needs dyadic/operator self-similarity separate certificate (Rule90/150 Frobenius dyadic structure candidate). Fixed background vs all-states requires reachability restriction and is separate.

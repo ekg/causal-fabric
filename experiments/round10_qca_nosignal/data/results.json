@@ -1,0 +1,1044 @@
+{
+  "lane": "round10-qca-nosignal",
+  "model": {
+    "arithmetic_field": "exact Gaussian rationals Q(i); no floating point",
+    "basis_ordering": "integer index = sum_i s_i 2^i (site 0 least significant)",
+    "caps": {
+      "causal_order_configs": [
+        [
+          "ring",
+          5,
+          1,
+          3
+        ],
+        [
+          "ring",
+          7,
+          1,
+          3
+        ],
+        [
+          "ring",
+          5,
+          2,
+          2
+        ],
+        [
+          "open",
+          5,
+          1,
+          3
+        ],
+        [
+          "open",
+          6,
+          2,
+          2
+        ]
+      ],
+      "max_depth": 3,
+      "max_n_sites_exact_matrices": 5
+    },
+    "causal_order": "x influences y iff future cone of x intersects past cone of y; equivalently d(x,y) <= r(t'-t) for t <= t'",
+    "circuit": "ordered layers of pairwise-disjoint local unitary gates; layer 0 first; U = V_{D-1}...V_0",
+    "depth": "D = number of layers",
+    "forward_propagation": "phi_t(O) = U_t O U_t^dag (support in future cone)",
+    "gate_local_ordering": "sites tuple position j is local index bit j",
+    "lattices": [
+      "open block {0..N-1}",
+      "ring Z_N",
+      "infinite line Z (structural only)"
+    ],
+    "local_hilbert_space": "H_site = C^2 (d = 2 qubit)",
+    "no_signaling": "for spacelike-disjoint regions A,B any local CPTP operation on B leaves rho_A and all A-POVM probabilities invariant",
+    "pullback_propagation": "alpha_t(O) = U_t^dag O U_t (support in backward cone)",
+    "radius": "circuit radius r = max gate support diameter in declared lattice metric"
+  },
+  "sections": {
+    "arithmetic_and_gates": {
+      "channels": [
+        "amplitude_damp_16_25",
+        "identity",
+        "mixture_I_X_9_25",
+        "mixture_I_Z_9_25",
+        "reset_to_0",
+        "unitary_BSPLIT",
+        "unitary_RHAD",
+        "unitary_S",
+        "unitary_X"
+      ],
+      "checks": 47,
+      "failures": [],
+      "named_1q_gates": [
+        "BSPLIT",
+        "I",
+        "RHAD",
+        "S",
+        "X",
+        "Y",
+        "Z"
+      ],
+      "named_2q_gates": [
+        "SWAP",
+        "CNOT",
+        "CZ"
+      ]
+    },
+    "causal_order": {
+      "checks": 35,
+      "examples": {
+        "open5_r1_spacelike_0_0_to_3_2": false,
+        "open5_r1_timelike_0_0_to_2_2": true,
+        "ring5_r1_spacelike_0_0_to_3_1": false,
+        "ring5_r1_spacelike_3_1_to_0_0": false,
+        "ring5_r1_timelike_0_0_to_1_1": true
+      },
+      "failures": [],
+      "per_config": [
+        {
+          "cone_distance_mismatches": 0,
+          "lattice": "ring",
+          "n_sites": 5,
+          "path_distance_mismatches": 0,
+          "points": 20,
+          "r": 1,
+          "relation_pairs_true": 140,
+          "t_max": 3,
+          "transitive_composable_pairs": 500
+        },
+        {
+          "cone_distance_mismatches": 0,
+          "lattice": "ring",
+          "n_sites": 7,
+          "path_distance_mismatches": 0,
+          "points": 28,
+          "r": 1,
+          "relation_pairs_true": 210,
+          "t_max": 3,
+          "transitive_composable_pairs": 728
+        },
+        {
+          "cone_distance_mismatches": 0,
+          "lattice": "ring",
+          "n_sites": 5,
+          "path_distance_mismatches": 0,
+          "points": 15,
+          "r": 2,
+          "relation_pairs_true": 90,
+          "t_max": 2,
+          "transitive_composable_pairs": 290
+        },
+        {
+          "cone_distance_mismatches": 0,
+          "lattice": "open",
+          "n_sites": 5,
+          "path_distance_mismatches": 0,
+          "points": 20,
+          "r": 1,
+          "relation_pairs_true": 120,
+          "t_max": 3,
+          "transitive_composable_pairs": 392
+        },
+        {
+          "cone_distance_mismatches": 0,
+          "lattice": "open",
+          "n_sites": 6,
+          "path_distance_mismatches": 0,
+          "points": 18,
+          "r": 2,
+          "relation_pairs_true": 100,
+          "t_max": 2,
+          "transitive_composable_pairs": 282
+        }
+      ]
+    },
+    "composition": {
+      "checks": 32,
+      "failures": [],
+      "repeated_period_records": [
+        {
+          "circuit": "open4_d2",
+          "cone_2rD": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "exact_support": [
+            0,
+            1,
+            2
+          ],
+          "pauli": "X"
+        },
+        {
+          "circuit": "open4_d2",
+          "cone_2rD": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "exact_support": [
+            0
+          ],
+          "pauli": "Z"
+        },
+        {
+          "circuit": "ring5_d1_local",
+          "cone_2rD": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "exact_support": [
+            0
+          ],
+          "pauli": "X"
+        },
+        {
+          "circuit": "ring5_d1_local",
+          "cone_2rD": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "exact_support": [
+            0
+          ],
+          "pauli": "Z"
+        },
+        {
+          "circuit": "ring5_d2_mixed",
+          "cone_2rD": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "exact_support": [
+            1,
+            3
+          ],
+          "pauli": "X"
+        },
+        {
+          "circuit": "ring5_d2_mixed",
+          "cone_2rD": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "exact_support": [
+            1
+          ],
+          "pauli": "Z"
+        }
+      ]
+    },
+    "light_cone_support": {
+      "caps": {
+        "max_depth": 3,
+        "max_n_sites": 5,
+        "paulis": [
+          "X",
+          "Z",
+          "Y"
+        ],
+        "tested_sites_per_circuit": 3
+      },
+      "checks": 357,
+      "failures": [],
+      "samples": [
+        {
+          "circuit": "open4_d2",
+          "cone": [
+            0,
+            1,
+            2
+          ],
+          "cone_radius": 2,
+          "depth": 2,
+          "direction": "forward",
+          "exact_support": [
+            1,
+            2
+          ],
+          "initial_support": [
+            0
+          ],
+          "lattice": "open",
+          "max_distance_structural": 2,
+          "n_sites": 4,
+          "radius": 1,
+          "structural_support": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "circuit": "open4_d2",
+          "cone": [
+            0,
+            1,
+            2
+          ],
+          "cone_radius": 2,
+          "depth": 2,
+          "direction": "forward",
+          "exact_support": [
+            1
+          ],
+          "initial_support": [
+            0
+          ],
+          "lattice": "open",
+          "max_distance_structural": 2,
+          "n_sites": 4,
+          "radius": 1,
+          "structural_support": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "circuit": "open4_d2",
+          "cone": [
+            0,
+            1,
+            2
+          ],
+          "cone_radius": 2,
+          "depth": 2,
+          "direction": "forward",
+          "exact_support": [
+            1,
+            2
+          ],
+          "initial_support": [
+            0
+          ],
+          "lattice": "open",
+          "max_distance_structural": 2,
+          "n_sites": 4,
+          "radius": 1,
+          "structural_support": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "circuit": "open4_d2",
+          "cone": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "cone_radius": 2,
+          "depth": 2,
+          "direction": "forward",
+          "exact_support": [
+            0
+          ],
+          "initial_support": [
+            1
+          ],
+          "lattice": "open",
+          "max_distance_structural": 1,
+          "n_sites": 4,
+          "radius": 1,
+          "structural_support": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "circuit": "open4_d2",
+          "cone": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "cone_radius": 2,
+          "depth": 2,
+          "direction": "forward",
+          "exact_support": [
+            0
+          ],
+          "initial_support": [
+            1
+          ],
+          "lattice": "open",
+          "max_distance_structural": 1,
+          "n_sites": 4,
+          "radius": 1,
+          "structural_support": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "circuit": "open4_d2",
+          "cone": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "cone_radius": 2,
+          "depth": 2,
+          "direction": "forward",
+          "exact_support": [
+            0
+          ],
+          "initial_support": [
+            1
+          ],
+          "lattice": "open",
+          "max_distance_structural": 1,
+          "n_sites": 4,
+          "radius": 1,
+          "structural_support": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "circuit": "open4_d2",
+          "cone": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "cone_radius": 2,
+          "depth": 2,
+          "direction": "forward",
+          "exact_support": [
+            1,
+            2
+          ],
+          "initial_support": [
+            2
+          ],
+          "lattice": "open",
+          "max_distance_structural": 1,
+          "n_sites": 4,
+          "radius": 1,
+          "structural_support": [
+            1,
+            2
+          ]
+        },
+        {
+          "circuit": "open4_d2",
+          "cone": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "cone_radius": 2,
+          "depth": 2,
+          "direction": "forward",
+          "exact_support": [
+            1,
+            2
+          ],
+          "initial_support": [
+            2
+          ],
+          "lattice": "open",
+          "max_distance_structural": 1,
+          "n_sites": 4,
+          "radius": 1,
+          "structural_support": [
+            1,
+            2
+          ]
+        },
+        {
+          "circuit": "open4_d2",
+          "cone": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "cone_radius": 2,
+          "depth": 2,
+          "direction": "forward",
+          "exact_support": [
+            1,
+            2
+          ],
+          "initial_support": [
+            2
+          ],
+          "lattice": "open",
+          "max_distance_structural": 1,
+          "n_sites": 4,
+          "radius": 1,
+          "structural_support": [
+            1,
+            2
+          ]
+        },
+        {
+          "circuit": "open4_d2_b",
+          "cone": [
+            0,
+            1,
+            2
+          ],
+          "cone_radius": 2,
+          "depth": 2,
+          "direction": "forward",
+          "exact_support": [
+            1
+          ],
+          "initial_support": [
+            0
+          ],
+          "lattice": "open",
+          "max_distance_structural": 1,
+          "n_sites": 4,
+          "radius": 1,
+          "structural_support": [
+            0,
+            1
+          ]
+        },
+        {
+          "circuit": "open4_d2_b",
+          "cone": [
+            0,
+            1,
+            2
+          ],
+          "cone_radius": 2,
+          "depth": 2,
+          "direction": "forward",
+          "exact_support": [
+            1
+          ],
+          "initial_support": [
+            0
+          ],
+          "lattice": "open",
+          "max_distance_structural": 1,
+          "n_sites": 4,
+          "radius": 1,
+          "structural_support": [
+            0,
+            1
+          ]
+        },
+        {
+          "circuit": "open4_d2_b",
+          "cone": [
+            0,
+            1,
+            2
+          ],
+          "cone_radius": 2,
+          "depth": 2,
+          "direction": "forward",
+          "exact_support": [
+            1
+          ],
+          "initial_support": [
+            0
+          ],
+          "lattice": "open",
+          "max_distance_structural": 1,
+          "n_sites": 4,
+          "radius": 1,
+          "structural_support": [
+            0,
+            1
+          ]
+        },
+        {
+          "circuit": "ring4_d2_mixed",
+          "cone": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "cone_radius": 2,
+          "depth": 2,
+          "direction": "pullback",
+          "exact_support": [
+            1
+          ],
+          "initial_support": [
+            0
+          ],
+          "lattice": "ring",
+          "max_distance_structural": 1,
+          "n_sites": 4,
+          "radius": 1,
+          "structural_support": [
+            0,
+            1
+          ]
+        },
+        {
+          "circuit": "ring4_d2_mixed",
+          "cone": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "cone_radius": 2,
+          "depth": 2,
+          "direction": "pullback",
+          "exact_support": [
+            1
+          ],
+          "initial_support": [
+            0
+          ],
+          "lattice": "ring",
+          "max_distance_structural": 1,
+          "n_sites": 4,
+          "radius": 1,
+          "structural_support": [
+            0,
+            1
+          ]
+        },
+        {
+          "circuit": "ring4_d2_mixed",
+          "cone": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "cone_radius": 2,
+          "depth": 2,
+          "direction": "pullback",
+          "exact_support": [
+            0,
+            2
+          ],
+          "initial_support": [
+            1
+          ],
+          "lattice": "ring",
+          "max_distance_structural": 1,
+          "n_sites": 4,
+          "radius": 1,
+          "structural_support": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "circuit": "ring4_d2_mixed",
+          "cone": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "cone_radius": 2,
+          "depth": 2,
+          "direction": "pullback",
+          "exact_support": [
+            0
+          ],
+          "initial_support": [
+            1
+          ],
+          "lattice": "ring",
+          "max_distance_structural": 1,
+          "n_sites": 4,
+          "radius": 1,
+          "structural_support": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "tightness_witnesses": [
+        {
+          "circuit": "open4_d2",
+          "cone_radius": 2,
+          "exact_support": [
+            1,
+            2
+          ],
+          "initial": [
+            0
+          ],
+          "label": "swaps_open4_d2",
+          "max_distance": 2,
+          "reaches_cone_radius": true
+        },
+        {
+          "circuit": "ring5_d2_mixed",
+          "cone_radius": 2,
+          "exact_support": [
+            2
+          ],
+          "initial": [
+            0
+          ],
+          "label": "swaps_ring5_d2",
+          "max_distance": 2,
+          "reaches_cone_radius": true
+        },
+        {
+          "circuit": "ring4_d2_mixed",
+          "cone_radius": 2,
+          "exact_support": [
+            1,
+            2
+          ],
+          "initial": [
+            0
+          ],
+          "label": "cnots_ring4_d2",
+          "max_distance": 2,
+          "reaches_cone_radius": true
+        }
+      ]
+    },
+    "no_signaling": {
+      "caps": {
+        "dynamical_channel_subset": [
+          "identity",
+          "unitary_X",
+          "unitary_S",
+          "unitary_RHAD",
+          "unitary_BSPLIT",
+          "mixture_I_X_9_25",
+          "amplitude_damp_16_25"
+        ],
+        "states": [
+          "bell_exact_2",
+          "ghz_exact_3",
+          "phi_exact_2",
+          "state_exact_4a",
+          "state_exact_4b",
+          "state_exact_5a",
+          "state_exact_5b",
+          "superp_exact_3"
+        ],
+        "summed_channels": [
+          "amplitude_damp_16_25",
+          "identity",
+          "mixture_I_X_9_25",
+          "mixture_I_Z_9_25",
+          "reset_to_0",
+          "unitary_BSPLIT",
+          "unitary_RHAD",
+          "unitary_S",
+          "unitary_X"
+        ]
+      },
+      "checks": 454,
+      "commuting_unitary_checks": 8,
+      "dynamical_spacelike_checks": 56,
+      "failures": [],
+      "kinematic_checks": 390,
+      "witnesses": [
+        {
+          "channel": "unitary_X",
+          "rhoA_equal": true,
+          "rhoB_changed": true,
+          "state": "bell_exact_2"
+        },
+        {
+          "channel": "unitary_X",
+          "rhoA_equal": true,
+          "rhoB_changed": true,
+          "state": "phi_exact_2"
+        },
+        {
+          "channel": "unitary_X",
+          "rhoA_equal": true,
+          "rhoB_changed": true,
+          "state": "mixed_2"
+        },
+        {
+          "channel": "unitary_X",
+          "rhoA_equal": true,
+          "rhoB_changed": true,
+          "state": "ghz_exact_3"
+        },
+        {
+          "channel": "unitary_X",
+          "rhoA_equal": true,
+          "rhoB_changed": true,
+          "state": "superp_exact_3"
+        },
+        {
+          "channel": "unitary_X",
+          "rhoA_equal": true,
+          "rhoB_changed": true,
+          "state": "mixed_3"
+        },
+        {
+          "case": "comm2",
+          "rhoA_equals_UA_conjugated": true,
+          "rhoA_independent_of_UB": true
+        },
+        {
+          "cone_radius": 1,
+          "label": "ring5_d1_site0_to_site3",
+          "spacelike_distance": 2,
+          "state": "state_exact_5a",
+          "timelike_operation_changes_measured_reduced_state": true,
+          "timelike_site": 2
+        },
+        {
+          "cone_radius": 1,
+          "label": "ring5_d1_site0_to_site3",
+          "spacelike_distance": 2,
+          "state": "state_exact_5b",
+          "timelike_operation_changes_measured_reduced_state": true,
+          "timelike_site": 2
+        },
+        {
+          "cone_radius": 2,
+          "label": "open4_d2_b_site0_to_site3",
+          "spacelike_distance": 3,
+          "state": "state_exact_4a",
+          "timelike_operation_changes_measured_reduced_state": true,
+          "timelike_site": 2
+        },
+        {
+          "cone_radius": 2,
+          "label": "open4_d2_b_site0_to_site3",
+          "spacelike_distance": 3,
+          "state": "state_exact_4b",
+          "timelike_operation_changes_measured_reduced_state": true,
+          "timelike_site": 2
+        }
+      ]
+    },
+    "spacelike_commutators": {
+      "checks": 266,
+      "failures": [],
+      "overlap_commutator_nonzero": true,
+      "samples": [
+        {
+          "circuit": "ring5_d1_local",
+          "commutator_is_zero": true,
+          "cone_radius": 1,
+          "evolved_support": [
+            1
+          ],
+          "initial_pauli": "X@0",
+          "lattice_distance": 2,
+          "measurement_pauli": "X@2",
+          "time": 1
+        },
+        {
+          "circuit": "ring5_d1_local",
+          "commutator_is_zero": true,
+          "cone_radius": 1,
+          "evolved_support": [
+            1
+          ],
+          "initial_pauli": "X@0",
+          "lattice_distance": 2,
+          "measurement_pauli": "Z@2",
+          "time": 1
+        },
+        {
+          "circuit": "ring5_d1_local",
+          "commutator_is_zero": true,
+          "cone_radius": 1,
+          "evolved_support": [
+            1
+          ],
+          "initial_pauli": "X@0",
+          "lattice_distance": 2,
+          "measurement_pauli": "Y@2",
+          "time": 1
+        },
+        {
+          "circuit": "ring5_d1_local",
+          "commutator_is_zero": true,
+          "cone_radius": 1,
+          "evolved_support": [
+            1
+          ],
+          "initial_pauli": "Z@0",
+          "lattice_distance": 2,
+          "measurement_pauli": "X@2",
+          "time": 1
+        },
+        {
+          "circuit": "ring5_d1_local",
+          "commutator_is_zero": true,
+          "cone_radius": 1,
+          "evolved_support": [
+            1
+          ],
+          "initial_pauli": "Z@0",
+          "lattice_distance": 2,
+          "measurement_pauli": "Z@2",
+          "time": 1
+        },
+        {
+          "circuit": "ring5_d1_local",
+          "commutator_is_zero": true,
+          "cone_radius": 1,
+          "evolved_support": [
+            1
+          ],
+          "initial_pauli": "Z@0",
+          "lattice_distance": 2,
+          "measurement_pauli": "Y@2",
+          "time": 1
+        },
+        {
+          "circuit": "ring5_d1_local",
+          "commutator_is_zero": true,
+          "cone_radius": 1,
+          "evolved_support": [
+            1
+          ],
+          "initial_pauli": "Y@0",
+          "lattice_distance": 2,
+          "measurement_pauli": "X@2",
+          "time": 1
+        },
+        {
+          "circuit": "ring5_d1_local",
+          "commutator_is_zero": true,
+          "cone_radius": 1,
+          "evolved_support": [
+            1
+          ],
+          "initial_pauli": "Y@0",
+          "lattice_distance": 2,
+          "measurement_pauli": "Z@2",
+          "time": 1
+        }
+      ],
+      "timelike_witness": {
+        "circuit": "open4_d2",
+        "commutator_is_zero": false,
+        "evolved_support": [
+          1,
+          2
+        ],
+        "initial": "X@0",
+        "measurement": "Z@1",
+        "time": 2
+      }
+    },
+    "superluminal_counterexamples": {
+      "checks": 7,
+      "failures": [],
+      "local_spacelike_commutator_zero": true,
+      "nonlocal_cnot_0_3": {
+        "cone_r1_t1": [
+          0,
+          1,
+          4
+        ],
+        "exact_support": [
+          0,
+          3
+        ],
+        "initial_support": [
+          0
+        ],
+        "violates_light_cone": true
+      },
+      "nonlocal_spacelike_commutator_nonzero": true,
+      "nonlocal_swap": {
+        "actual_gate_radius": 2,
+        "cone_r1_t1": [
+          0,
+          1,
+          4
+        ],
+        "declared_radius": 1,
+        "exact_support": [
+          3
+        ],
+        "initial_support": [
+          0
+        ],
+        "violates_light_cone": true
+      },
+      "signaling_witness": {
+        "declared_radius": 1,
+        "lattice_distance": 2,
+        "local_circuit_probability_with_X3": "337/625",
+        "local_circuit_probability_without_X3": "337/625",
+        "local_circuit_signals": false,
+        "measurement_site": 0,
+        "measurement_time": 1,
+        "operation_site": 3,
+        "operation_time": 0,
+        "probability_A1_with_X3": "9/25",
+        "probability_A1_without_X3": "16/25",
+        "probability_delta": "-7/25",
+        "r_times_dt": 1,
+        "signals": true,
+        "spacelike_in_declared_model": true
+      }
+    }
+  },
+  "totals": {
+    "arithmetic_and_gates": {
+      "checks": 47,
+      "failures": 0
+    },
+    "causal_order": {
+      "checks": 35,
+      "failures": 0
+    },
+    "composition": {
+      "checks": 32,
+      "failures": 0
+    },
+    "light_cone_support": {
+      "checks": 357,
+      "failures": 0
+    },
+    "no_signaling": {
+      "checks": 454,
+      "failures": 0
+    },
+    "spacelike_commutators": {
+      "checks": 266,
+      "failures": 0
+    },
+    "superluminal_counterexamples": {
+      "checks": 7,
+      "failures": 0
+    },
+    "total_checks": 1198,
+    "total_failures": 0
+  }
+}

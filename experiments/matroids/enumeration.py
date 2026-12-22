@@ -15,11 +15,13 @@ from collections import Counter
 from itertools import combinations, product
 import json
 
-import ca_families
-import gf2
-import linear_codes
-import matroids
-import stabilizer
+import sys
+from pathlib import Path
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from experiments.matroids import ca_families, gf2, linear_codes, matroids, stabilizer
 
 
 def enumerate_all_subspaces(n):

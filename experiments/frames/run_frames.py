@@ -19,27 +19,28 @@ import sys
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-if HERE not in sys.path:
-    sys.path.insert(0, HERE)
+ROOT = os.path.dirname(os.path.dirname(HERE))
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
 
-from gf2 import (
+from experiments.frames.gf2 import (
     AFFINE_RULES,
     dependency_components,
     factorization_class,
     ring_matrix_from_rule,
 )
-from frames import (
+from experiments.frames.frames import (
     enumerate_frames,
     summarize_frames,
     translation_swap_count,
 )
-from observer import (
+from experiments.frames.observer import (
     past_future_entropy,
     profile_entropy_multiset,
     profiles_permutation_equivalent,
     temporal_boundary_profile,
 )
-from search import (
+from experiments.frames.search import (
     REPRESENTATIVE_RULES,
     analyze_open_rule,
     analyze_ring_rule,
@@ -47,7 +48,7 @@ from search import (
     scan_open_rules,
     scan_ring_rules,
 )
-from stabilizer import stabilizer_profile
+from experiments.frames.stabilizer import stabilizer_profile
 
 RESULTS_DIR = os.path.join(HERE, "results")
 

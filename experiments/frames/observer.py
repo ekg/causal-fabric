@@ -10,8 +10,8 @@ dimension formula dim proj_S C + dim proj_{S^c} C - dim C.
 
 from itertools import permutations
 
-from gf2 import rank_bits
-from stabilizer import graph_code
+from experiments.frames.gf2 import rank_bits
+from experiments.frames.stabilizer import graph_code
 
 
 def past_future_entropy(F):

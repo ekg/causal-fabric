@@ -22,8 +22,8 @@ from itertools import combinations, product
 from functools import lru_cache
 import random
 
-import gf2
-from linear_codes import rational_rank_int_rows
+from experiments.matroids import gf2
+from experiments.matroids.linear_codes import rational_rank_int_rows
 
 
 @dataclass(frozen=True)

@@ -7,7 +7,7 @@ Local basis convention for one cell (one party at t=1):
 
 from itertools import product
 
-from gf2 import rank_bits
+from experiments.frames.gf2 import rank_bits
 
 
 def _zero3(d0, d1, d2):

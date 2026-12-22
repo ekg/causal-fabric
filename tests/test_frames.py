@@ -6,18 +6,17 @@ import sys
 import pytest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FRAMES_DIR = os.path.join(ROOT, "experiments", "frames")
-if FRAMES_DIR not in sys.path:
-    sys.path.insert(0, FRAMES_DIR)
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
 
-from frames import (
+from experiments.frames.frames import (
     enumerate_frames,
     frame_costs,
     frame_matrix,
     summarize_frames,
     translation_swap_count,
 )
-from gf2 import (
+from experiments.frames.gf2 import (
     dependency_components,
     factorization_class,
     open_matrix_from_rule,
@@ -27,14 +26,14 @@ from gf2 import (
     rule_linear_coefficients,
     shift_rows,
 )
-from observer import (
+from experiments.frames.observer import (
     past_future_entropy,
     profile_entropy_multiset,
     profiles_permutation_equivalent,
     temporal_boundary_profile,
 )
-from search import analyze_open_rule, analyze_ring_rule, certified_gaps
-from stabilizer import (
+from experiments.frames.search import analyze_open_rule, analyze_ring_rule, certified_gaps
+from experiments.frames.stabilizer import (
     LOCAL_CLIFFORDS,
     apply_local_clifford,
     general_stabilizer_profile,
@@ -42,7 +41,7 @@ from stabilizer import (
     normal_form_price_bounds,
     stabilizer_profile,
 )
-import tensors
+from experiments.frames import tensors
 
 LOG2_7 = math.log2(7.0)
 
@@ -189,7 +188,7 @@ def test_scaled_power_of_two_frame_collapse():
 
 
 def test_translation_swap_count_matches_bfs_small():
-    from frames import _translation_swap_count_bfs
+    from experiments.frames.frames import _translation_swap_count_bfs
 
     for n in (3, 4, 5, 6, 7, 8):
         bfs = _translation_swap_count_bfs(n)

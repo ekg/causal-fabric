@@ -11,14 +11,14 @@ connected bipartite support graph of 2N vertices; repeated size-6 components
 correspond to t independent three-cell triples.
 """
 
-from gf2 import (
+from experiments.frames.gf2 import (
     AFFINE_RULES,
     dependency_components,
     factorization_class,
     open_matrix_from_rule,
     ring_matrix_from_rule,
 )
-from frames import enumerate_frames, summarize_frames
+from experiments.frames.frames import enumerate_frames, summarize_frames
 
 # Representative linear rules (plus their affine complements have identical
 # linear parts and therefore identical frame/cut profiles).

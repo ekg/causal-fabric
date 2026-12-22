@@ -17,7 +17,7 @@ from __future__ import annotations
 
 from fractions import Fraction
 
-import gf2
+from experiments.matroids import gf2
 
 
 def connectivity(basis, mask, ncols):

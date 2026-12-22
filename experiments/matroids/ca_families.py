@@ -20,9 +20,7 @@ only in-range neighbours.  Rule 90 is the path adjacency matrix
 
 from __future__ import annotations
 
-import gf2
-import linear_codes
-import stabilizer
+from experiments.matroids import gf2, linear_codes, stabilizer
 
 
 # ---------------------------------------------------------------------------

@@ -15,8 +15,7 @@ matroid ranks do not determine the tripartite GHZ count ``g``.
 
 from __future__ import annotations
 
-import gf2
-import stabilizer
+from experiments.matroids import gf2, stabilizer
 
 
 def support_code_stabilizer_basis(C_basis, n_qubits):

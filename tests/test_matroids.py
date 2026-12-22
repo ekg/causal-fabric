@@ -17,16 +17,10 @@ import sys
 import pytest
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-MATROID_DIR = REPO_ROOT / "experiments" / "matroids"
-if str(MATROID_DIR) not in sys.path:
-    sys.path.insert(0, str(MATROID_DIR))
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
 
-import ca_families
-import enumeration
-import gf2
-import linear_codes
-import matroids
-import stabilizer
+from experiments.matroids import ca_families, enumeration, gf2, linear_codes, matroids, stabilizer
 
 
 # ---------------------------------------------------------------------------

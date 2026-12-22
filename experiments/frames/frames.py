@@ -23,8 +23,8 @@ Concrete charged models (all evaluated exactly by `frame_costs`):
            N <= 8 in the test suite).
 """
 
-from gf2 import reflect_rows, shift_rows
-from stabilizer import normal_form_price_bounds, stabilizer_profile
+from experiments.frames.gf2 import reflect_rows, shift_rows
+from experiments.frames.stabilizer import normal_form_price_bounds, stabilizer_profile
 
 
 def frame_matrix(F, r, s):

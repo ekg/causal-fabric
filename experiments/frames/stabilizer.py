@@ -17,7 +17,7 @@ exactly from binary projection dimensions:
 
 import math
 
-from gf2 import orthogonal_basis, rank_bits, nullspace_basis
+from experiments.frames.gf2 import orthogonal_basis, rank_bits, nullspace_basis
 
 
 def graph_code(F, n):

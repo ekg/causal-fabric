@@ -1,0 +1,372 @@
+{
+  "audit_scope": "independent bounded adversarial audit of Round-7/7B target-B claims",
+  "checks": {
+    "batteries": {
+      "horizon_target": {
+        "centered_window_checks": 10752,
+        "checks": 19144,
+        "failure_samples": [],
+        "failures": 0,
+        "tau_encoding": [
+          {
+            "T": 2,
+            "binary_bits": 2,
+            "cone_evaluations": 4,
+            "log2_T": 1,
+            "unary_bits": 2,
+            "window_cells": 5
+          },
+          {
+            "T": 4,
+            "binary_bits": 3,
+            "cone_evaluations": 16,
+            "log2_T": 2,
+            "unary_bits": 4,
+            "window_cells": 9
+          },
+          {
+            "T": 8,
+            "binary_bits": 4,
+            "cone_evaluations": 64,
+            "log2_T": 3,
+            "unary_bits": 8,
+            "window_cells": 17
+          },
+          {
+            "T": 16,
+            "binary_bits": 5,
+            "cone_evaluations": 256,
+            "log2_T": 4,
+            "unary_bits": 16,
+            "window_cells": 33
+          },
+          {
+            "T": 32,
+            "binary_bits": 6,
+            "cone_evaluations": 1024,
+            "log2_T": 5,
+            "unary_bits": 32,
+            "window_cells": 65
+          },
+          {
+            "T": 64,
+            "binary_bits": 7,
+            "cone_evaluations": 4096,
+            "log2_T": 6,
+            "unary_bits": 64,
+            "window_cells": 129
+          },
+          {
+            "T": 128,
+            "binary_bits": 8,
+            "cone_evaluations": 16384,
+            "log2_T": 7,
+            "unary_bits": 128,
+            "window_cells": 257
+          },
+          {
+            "T": 256,
+            "binary_bits": 9,
+            "cone_evaluations": 65536,
+            "log2_T": 8,
+            "unary_bits": 256,
+            "window_cells": 513
+          }
+        ]
+      },
+      "periodic_seed": {
+        "checks": 21825,
+        "failure_samples": [],
+        "failures": 0,
+        "pure_periodic_equality_rows": 21504,
+        "refined_lemma_rows": 180,
+        "rule110_ether": {
+          "period": 7,
+          "preperiod": 0
+        },
+        "rule30_ether": {
+          "period": 1428,
+          "preperiod": 51
+        },
+        "seed_padding_counterexample": {
+          "expansion": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "minimal_period": 2,
+          "pad": 0,
+          "seed": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "width": 4
+        }
+      },
+      "qary_encoding": {
+        "checks": 7145,
+        "failure_samples": [],
+        "failures": 0,
+        "tms": [
+          {
+            "A": 2,
+            "Q": 2,
+            "configs_checked": 64,
+            "name": "toggle_halt",
+            "q": 6,
+            "table_entries": 216
+          },
+          {
+            "A": 2,
+            "Q": 4,
+            "configs_checked": 128,
+            "name": "move_write_101",
+            "q": 10,
+            "table_entries": 1000
+          },
+          {
+            "A": 2,
+            "Q": 3,
+            "configs_checked": 96,
+            "name": "left_flip_halt",
+            "q": 8,
+            "table_entries": 512
+          },
+          {
+            "A": 1,
+            "Q": 1,
+            "configs_checked": 5,
+            "name": "trivial_shift_a1q1",
+            "q": 2,
+            "table_entries": 8
+          },
+          {
+            "A": 2,
+            "Q": 3,
+            "configs_checked": 96,
+            "name": "move0_halt",
+            "q": 8,
+            "table_entries": 512
+          },
+          {
+            "A": 3,
+            "Q": 3,
+            "configs_checked": 54,
+            "name": "ternary_scramble",
+            "q": 12,
+            "table_entries": 1728
+          }
+        ]
+      },
+      "reductions": {
+        "boundary_witnesses": {
+          "sweep_N1": "moving head is erased in one synchronous CA step; target_slp_from_source raises for length < 2"
+        },
+        "checks": 1471,
+        "cvp": [
+          {
+            "instances": 2,
+            "name": "not1",
+            "output_pos": 1,
+            "q_ca": 14,
+            "steps_to_halt": 3,
+            "tape_length": 2,
+            "tm_states": 6
+          },
+          {
+            "instances": 4,
+            "name": "nand2",
+            "output_pos": 2,
+            "q_ca": 30,
+            "steps_to_halt": 5,
+            "tape_length": 3,
+            "tm_states": 14
+          },
+          {
+            "instances": 4,
+            "name": "or2",
+            "output_pos": 2,
+            "q_ca": 30,
+            "steps_to_halt": 5,
+            "tape_length": 3,
+            "tm_states": 14
+          },
+          {
+            "instances": 4,
+            "name": "xor2",
+            "output_pos": 2,
+            "q_ca": 30,
+            "steps_to_halt": 5,
+            "tape_length": 3,
+            "tm_states": 14
+          },
+          {
+            "instances": 2,
+            "name": "copy_not",
+            "output_pos": 2,
+            "q_ca": 24,
+            "steps_to_halt": 6,
+            "tape_length": 3,
+            "tm_states": 11
+          },
+          {
+            "instances": 4,
+            "name": "and_or_not",
+            "output_pos": 4,
+            "q_ca": 74,
+            "steps_to_halt": 16,
+            "tape_length": 5,
+            "tm_states": 36
+          }
+        ],
+        "failure_samples": [],
+        "failures": 0,
+        "rule110_tiling_rows": 8,
+        "sweep": [
+          {
+            "dfa": "parity",
+            "q": 6,
+            "words_checked": 60
+          },
+          {
+            "dfa": "mod3",
+            "q": 8,
+            "words_checked": 60
+          }
+        ]
+      },
+      "rule_axis": {
+        "checks": 84598,
+        "failure_samples": [],
+        "failures": 0,
+        "structural": {
+          "affine_count": 16,
+          "bipermutive": [
+            90,
+            105,
+            150,
+            165
+          ],
+          "left_permutive_count": 16,
+          "linear_rules": [
+            0,
+            60,
+            90,
+            102,
+            150,
+            170,
+            204,
+            240
+          ],
+          "orbit_size_counts": {
+            "1": 8,
+            "2": 36,
+            "4": 44
+          },
+          "right_permutive_count": 16,
+          "rule110_orbit": [
+            110,
+            124,
+            137,
+            193
+          ],
+          "rule30_orbit": [
+            30,
+            86,
+            135,
+            149
+          ]
+        }
+      },
+      "slp_wrapper": {
+        "checks": 5372,
+        "description_grammars_checked": 150,
+        "description_root_collision": {
+          "description_bits": [
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0
+          ],
+          "description_length": 13,
+          "words": [
+            [
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        },
+        "failure_samples": [],
+        "failures": 0
+      }
+    },
+    "failures": 0,
+    "total": 139555
+  },
+  "findings": [
+    {
+      "id": "B4-F1",
+      "statement": "All 256 binary radius-one rules are distinct; fixed-rule and 8-bit rule-as-input wrappers agree on all checked instances; structural counts (8 linear, 16 affine, 16 left/16 right permutive, 4 bipermutive, orbit sizes 8/36/44) reproduce; Rule 110 orbit {110,124,137,193} and Rule 30 orbit {30,86,135,149} are disjoint. Fixed-vs-input class equality is a finite-union argument, not a finite test.",
+      "topic": "fixed-vs-input rule",
+      "verdict": "pass"
+    },
+    {
+      "id": "B4-F2",
+      "statement": "The TM -> q-ary radius-one compiler (q=A+A*Q, injective plain/head encoding, one CA step = one TM step on single-head configurations, absorbing halts) reproduces independently on bounded exhaustive traces. A q-ary rule is not a single-cell binary radius-one rule; no binary block-simulation gadget is verified locally, so fixed binary Rule 110 hardness remains open/conditional on H110-ring.",
+      "topic": "q-ary vs binary radius-one",
+      "verdict": "pass_local/open_binary_lift"
+    },
+    {
+      "id": "B4-F3",
+      "statement": "Cone-count formulas (T^2 no-wrap, N*T wrap, min(N,2T+1) queries) and unary-vs-binary T bit arithmetic reproduce exactly; M2 (SLP+unary) is in P and M4 (SLP+binary) is in EXPTIME. The EXPTIME-hardness route rests on an unmaterialized fixed universal TM and its compiled q-ary table; no local UTM check is committed, and fixed binary Rule 110 binary-T remains conditional.",
+      "topic": "binary/unary T",
+      "verdict": "pass_bounds/open_external_utm"
+    },
+    {
+      "id": "B4-F4",
+      "statement": "Pure periodic collapse holds for all 256 rules on bounded blocks. The literal claim that a seed+repeated-blank row is 'not purely periodic' is refuted by the minimal nonconstant counterexample seed=[0,1,0,1], pad=0, width=4 -> row (0,1,0,1) of minimal period 2; the corrected statement is: for width >= 2|seed|, seed||pad^k is purely periodic iff every seed symbol equals pad (constant row). H1's uniform Cook block-phase structure is still not verified.",
+      "topic": "periodic background/seed uniformity",
+      "verdict": "pass_refine/refuted_literal"
+    },
+    {
+      "id": "B4-F5",
+      "statement": "Balanced explicit->SLP bounds (<=2N-1 nodes, depth <= ceil_log2 N +1), doubling chains (N=2^(g-1)), seed+padding sizes, and leftmost-replacement size <= g+depth all reproduce. However encode_slp_description encodes only the node list: it omits root, node count g and length/ref header, so a builder with nodes [sym0, sym1, cat(0,1)] produces the same description for root=2 (word 01) and root=0 (word 0). As a standalone seed for the compressed-membership wrapper it is incomplete; the Round-7 declared serialization (root ref + length header) must be restored.",
+      "topic": "SLP wrapper",
+      "verdict": "pass_bounds/refuted_seed_encoding"
+    },
+    {
+      "id": "B4-F6",
+      "statement": "Ring/center-window equivalence at N=2T+1 with target T, rotation equivalence when N>2T+1, and the cone formulas all reproduce; CVP target output_pos and steps_to_halt map correctly on fresh circuits; sweep target 0 at T=N works for all N>=2. The N=1 sweep case is a documented excluded boundary (head erased in one step).",
+      "topic": "target-cell/horizon mapping",
+      "verdict": "pass"
+    },
+    {
+      "id": "B4-F7",
+      "statement": "Bounded independent checks of TM->CA, CVP->TM->CA, sweep-DFA (all words N=2..5 for two DFAs, shared-terminal SLP), and Rule 110 Wang cylinder pass. H1/H110-ring is not verified; no explicit Rule 110 glider/ether gadget, phase-uniform block construction, or target-cell formula is implemented or checked, and external citations (Neary-Woods, Lohrey, succinct CVP, fixed UTM) are not reproved.",
+      "topic": "reduction correctness",
+      "verdict": "pass_bounded/open_h1"
+    },
+    {
+      "id": "B4-F8",
+      "statement": "Rule 110 is non-affine, neither left- nor right-permutive, f(0,0,0)=0 (all-zero quiescent); 14-cell ether 00010011011111 has (preperiod, period)=(0,7); Rule 30 ether has (51,1428); Rule 110/30 orbits disjoint.",
+      "topic": "Rule 110 local structure",
+      "verdict": "pass"
+    }
+  ],
+  "lane": "B4"
+}

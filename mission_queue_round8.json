@@ -1,0 +1,1103 @@
+{
+  "claim_columns": [
+    "id",
+    "claim",
+    "status",
+    "evidence",
+    "source",
+    "assumptions",
+    "strongest_objection",
+    "owner",
+    "round"
+  ],
+  "current_round": 8,
+  "external_requirements": {
+    "evaluator_is_passive": true,
+    "no_daemon_or_polling_in_package": true,
+    "not_implemented": [
+      "background daemon, polling loop or automatic wake",
+      "automatic agent execution or worktree creation",
+      "semantic proof/certificate verification beyond declared structure and artifact hashes",
+      "running pytest, lake build or verification commands",
+      "automatic ledger, queue or report mutation",
+      "automatic stop/redirect decisions"
+    ],
+    "scheduler_wake_source_required": [
+      "A cron/CI/systemd timer or parent orchestrator must invoke the evaluator; this package has no background loop, thread, async task, socket or daemon.",
+      "A launcher must create worktrees, choose model/budget and spawn workers for proposed pending task ids; the evaluator only returns an ordered proposal.",
+      "The caller must supply now_epoch and persist updated_state to a file to enable time-based staleness; without caller state, staleness only counts unchanged evaluations supplied by that caller.",
+      "Semantic acceptance remains external: certificate completeness is structural and hash-bound, but proof correctness, source novelty judgement and test/Lean execution are reviewed by independent lanes and the coordinator.",
+      "A human/integrator must merge lane claims into claims.tsv, update the final report and resolve stale/redirect flags; the evaluator never edits ledgers or the queue."
+    ]
+  },
+  "generated_by": "experiments/round8_goal/queue.py",
+  "goal_id": "mxyg3lem-z1tb6w",
+  "goals": [
+    {
+      "acceptance_criteria": [
+        {
+          "description": "At least one selected frontier theorem (track A, B or C) has a complete proof certificate; bare files/tests/claims are insufficient",
+          "gate": "frontier_theorem",
+          "goal_id": "mxyg3lem-z1tb6w",
+          "id": "R8-G-AC1",
+          "kind": "proof_certificate_any",
+          "paths": [
+            "experiments/round8_additive_theory/proof_certificate.json",
+            "experiments/round8_additive_algos/proof_certificate.json",
+            "experiments/round8_additive_bounds/proof_certificate.json",
+            "experiments/round8_rule110_h1/proof_certificate.json",
+            "experiments/round8_nonlinear_hardness/proof_certificate.json",
+            "experiments/round8_partial_feedback/proof_certificate.json",
+            "experiments/round8_partial_models/proof_certificate.json"
+          ],
+          "tracks": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "description": "Global adversarial audit notes exist",
+          "gate": "adversarial_replication",
+          "id": "R8-G-AC2",
+          "kind": "file_exists",
+          "path": "experiments/round8_global_adv/notes.md"
+        },
+        {
+          "description": "Global adversarial audit test nodes exist",
+          "gate": "adversarial_replication",
+          "id": "R8-G-AC3",
+          "kind": "test_node",
+          "path": "tests/test_round8_global_adv.py"
+        },
+        {
+          "allowed_statuses": [
+            "proved",
+            "refuted",
+            "independently reproduced"
+          ],
+          "description": "Global adversarial audit records a terminal claim row",
+          "gate": "adversarial_replication",
+          "id": "R8-G-AC4",
+          "kind": "claim_status",
+          "ledger": "experiments/round8_global_adv/claims.tsv"
+        },
+        {
+          "description": "Round-8 primary-source audit findings exist",
+          "gate": "source_novelty",
+          "id": "R8-G-AC5",
+          "kind": "file_exists",
+          "path": "sources/round8_findings.md"
+        },
+        {
+          "description": "Round-8 primary-source audit claim ledger exists",
+          "gate": "source_novelty",
+          "id": "R8-G-AC6",
+          "kind": "file_exists",
+          "path": "sources/round8_claims.tsv"
+        },
+        {
+          "allowed_statuses": [
+            "proved",
+            "independently reproduced"
+          ],
+          "description": "Round-8 source audit records a terminal novelty/prior-art claim",
+          "gate": "source_novelty",
+          "id": "R8-G-AC7",
+          "kind": "claim_status",
+          "ledger": "sources/round8_claims.tsv"
+        },
+        {
+          "description": "Round-8 Lean formal core file exists",
+          "gate": "tests_lean",
+          "id": "R8-G-AC8",
+          "kind": "file_exists",
+          "path": "proofs/lean/Round8.lean"
+        },
+        {
+          "description": "Round-8 Lean file declares at least one theorem",
+          "gate": "tests_lean",
+          "id": "R8-G-AC9",
+          "kind": "text_contains",
+          "needle": "theorem",
+          "path": "proofs/lean/Round8.lean"
+        },
+        {
+          "description": "Round-8 Lean build/test harness has test nodes",
+          "gate": "tests_lean",
+          "id": "R8-G-AC10",
+          "kind": "test_node",
+          "path": "tests/test_round8_lean.py"
+        },
+        {
+          "description": "Final Round-8 report exists and identifies the goal and status labels",
+          "gate": "final_report",
+          "id": "R8-G-AC11",
+          "kind": "text_contains_all",
+          "needles": [
+            "mxyg3lem-z1tb6w",
+            "Status labels:"
+          ],
+          "path": "report_round8.md"
+        },
+        {
+          "allowed_statuses": [
+            "proved",
+            "refuted",
+            "independently reproduced"
+          ],
+          "description": "Integrated claims.tsv contains a terminal claim row for Round-8 evidence",
+          "evidence_contains": "experiments/round8_",
+          "gate": "final_report",
+          "id": "R8-G-AC12",
+          "kind": "claim_status",
+          "ledger": "claims.tsv"
+        }
+      ],
+      "baselines": [
+        "Round-7 canonical-dyadic affine query algorithm O(g+log N+log T) and arbitrary-SLP Frobenius support worst case Theta(T).",
+        "Round-7 Rule-110 unary-T P-completeness and conditional EXPTIME hardness under unverified H1; Rule-30 open.",
+        "Round-7 clock-free total-observation collapse/recovery cost relations b_free <= b_stat <= b_free + ceil(log2 T).",
+        "Ordinary expanded CA simulation and generic SLP causal cone E(N,T)=m^2+(T-m)N with m=min(T,floor(N/2)).",
+        "Round-7 goal-protocol evaluator checking file/test/claim existence only; Round-8 adds complete-certificate predicate."
+      ],
+      "dependencies": [],
+      "id": "mxyg3lem-z1tb6w",
+      "last_progress_round": 8,
+      "model_assumptions": [
+        "Every theorem must declare fixed vs input rule, boundary (ring/open/infinite zero-background), N/T encoding, SLP size convention, uniformity, field, output vs field, query model, allowed replacement class, observation/feedback semantics and cost unit as applicable to its track.",
+        "A result counts only as a complete proof/certificate or explicit counterexample/reduction; bounded searches and tests are supporting evidence, not proof.",
+        "Independent adversarial replication and a primary-source novelty audit are mandatory for any accepted frontier claim.",
+        "Prior negative/collapse results are preserved and all interface/clock/encoder/table costs are charged.",
+        "Bounded searches are declared; no unbounded backtracking or heuristic impossibility claim is accepted."
+      ],
+      "next_experiment": "Complete at least one track certificate (A: arbitrary-SLP algorithm or lower bound; B: verify/refute H1 lift or alternative hardness; C: exact partial-observation/feedback theorem) and pass it through adversarial replication, source-novelty audit, tests/Lean and evaluator before writing report_round8.md.",
+      "objective": "Resolve at least one of: (A) arbitrary-SLP additive/affine radius-one CA prediction (poly(g,log N,log T) algorithm or matching lower bound/reduction); (B) unconditional fixed binary Radius-one Rule-110 SLP-row binary-T hardness by verifying the H1/H110-ring lift, or a comparable nonlinear CA hardness theorem; (C) exact clock-free contextual realization theorem for time-invariant interaction/interface regions with partial observation and feedback, quotient vs arbitrary replacement and charged clock/interface cost.",
+      "priority": 1,
+      "requires_external_scheduler": true,
+      "stale_after_evaluations": 2,
+      "stale_after_seconds": 604800,
+      "status": "active",
+      "status_label": "conjectural",
+      "stop_rules": [
+        {
+          "condition": "Two rounds pass without a new exact theorem, counterexample or explicit reduction, or the model/encoding remains ambiguous.",
+          "max_rounds_without_progress": 2,
+          "redirect": "Record the obstruction with the exact model, caps and negative map; downgrade to conjectural and redirect to the strongest surviving open question instead of adding variants."
+        },
+        {
+          "condition": "A frontier claim lacks independent adversarial replication or a primary-source novelty audit, or the certificate is incomplete.",
+          "max_rounds_without_progress": 2,
+          "redirect": "Keep the goal pending/conjectural and do not accept the certificate; require the missing replication/audit or retract the claim."
+        },
+        {
+          "condition": "A bounded search or test is presented as proof, or a cost omits interface/clock/encoder/table charges.",
+          "max_rounds_without_progress": 2,
+          "redirect": "Downgrade to numerically supported/supporting evidence, restore the exact model and accounting, and re-run the exact checker on declared bounds."
+        }
+      ],
+      "success_certificate": "At least one complete proof certificate for track A, B or C satisfying the full round8_proof_certificate_v1 schema (model/hypotheses, hash-bound proof artifact, terminal claim row, independent confirmed adversarial replication, sources/ novelty audit, exact test nodes, Lean artifact or explicit waiver with substitute checker, checker and passed command records), plus global adversarial, source-novelty, tests/Lean and final-report gates all passing.",
+      "tasks": [
+        {
+          "acceptance_criteria": [
+            {
+              "description": "Track A theory notes exist",
+              "id": "R8-TA-AC1",
+              "kind": "file_exists",
+              "path": "experiments/round8_additive_theory/notes.md"
+            },
+            {
+              "description": "Track A algorithm notes exist",
+              "id": "R8-TA-AC2",
+              "kind": "file_exists",
+              "path": "experiments/round8_additive_algos/notes.md"
+            },
+            {
+              "description": "Track A lower-bound notes exist",
+              "id": "R8-TA-AC3",
+              "kind": "file_exists",
+              "path": "experiments/round8_additive_bounds/notes.md"
+            },
+            {
+              "description": "Track A boundary/encoding audit notes exist",
+              "id": "R8-TA-AC4",
+              "kind": "file_exists",
+              "path": "experiments/round8_additive_boundary/notes.md"
+            },
+            {
+              "description": "Track A complete proof certificate (algorithm, counterexample or reduction)",
+              "goal_id": "mxyg3lem-z1tb6w",
+              "id": "R8-TA-AC5",
+              "kind": "proof_certificate_any",
+              "paths": [
+                "experiments/round8_additive_theory/proof_certificate.json",
+                "experiments/round8_additive_algos/proof_certificate.json",
+                "experiments/round8_additive_bounds/proof_certificate.json"
+              ],
+              "tracks": [
+                "A"
+              ]
+            },
+            {
+              "description": "Track A theory tests exist",
+              "id": "R8-TA-AC6",
+              "kind": "test_node",
+              "path": "tests/test_round8_additive_theory.py"
+            },
+            {
+              "description": "Track A algorithm tests exist",
+              "id": "R8-TA-AC7",
+              "kind": "test_node",
+              "path": "tests/test_round8_additive_algos.py"
+            },
+            {
+              "description": "Track A lower-bound tests exist",
+              "id": "R8-TA-AC8",
+              "kind": "test_node",
+              "path": "tests/test_round8_additive_bounds.py"
+            },
+            {
+              "description": "Track A boundary tests exist",
+              "id": "R8-TA-AC9",
+              "kind": "test_node",
+              "path": "tests/test_round8_additive_boundary.py"
+            }
+          ],
+          "deliverable": "Exact algorithm or explicit reduction/lower bound for arbitrary-SLP additive/affine prediction with model, boundary/encoding audit, certificate, notes, claims and tests.",
+          "depends_on": [],
+          "evidence": [
+            "experiments/round8_additive_theory/notes.md",
+            "experiments/round8_additive_theory/claims.tsv",
+            "experiments/round8_additive_theory/proof_certificate.json",
+            "experiments/round8_additive_algos/notes.md",
+            "experiments/round8_additive_bounds/notes.md",
+            "experiments/round8_additive_boundary/notes.md",
+            "tests/test_round8_additive_theory.py",
+            "tests/test_round8_additive_algos.py",
+            "tests/test_round8_additive_bounds.py",
+            "tests/test_round8_additive_boundary.py"
+          ],
+          "id": "R8-TA",
+          "owner_lane": "round8-track-a",
+          "priority": 1,
+          "status": "queued",
+          "title": "Track A: arbitrary-SLP additive/affine theorem or lower bound package"
+        },
+        {
+          "acceptance_criteria": [
+            {
+              "description": "Track A adversarial notes exist",
+              "id": "R8-TA-ADV-AC1",
+              "kind": "file_exists",
+              "path": "experiments/round8_additive_adv/notes.md"
+            },
+            {
+              "allowed_statuses": [
+                "proved",
+                "refuted",
+                "independently reproduced"
+              ],
+              "description": "Track A adversarial ledger records a terminal claim",
+              "id": "R8-TA-ADV-AC2",
+              "kind": "claim_status",
+              "ledger": "experiments/round8_additive_adv/claims.tsv"
+            },
+            {
+              "description": "Track A adversarial tests exist",
+              "id": "R8-TA-ADV-AC3",
+              "kind": "test_node",
+              "path": "tests/test_round8_additive_adv.py"
+            }
+          ],
+          "deliverable": "Independent adversarial replay of Track A algorithm/reduction claims, mutation tests and recorded corrections.",
+          "depends_on": [],
+          "evidence": [
+            "experiments/round8_additive_adv/notes.md",
+            "experiments/round8_additive_adv/claims.tsv",
+            "tests/test_round8_additive_adv.py"
+          ],
+          "id": "R8-TA-ADV",
+          "owner_lane": "round8-a5-additive-adv",
+          "priority": 2,
+          "status": "queued",
+          "title": "Track A independent adversarial replication"
+        },
+        {
+          "acceptance_criteria": [
+            {
+              "description": "Track B H1 ring theory notes exist",
+              "id": "R8-TB-AC1",
+              "kind": "file_exists",
+              "path": "experiments/round8_rule110_h1/notes.md"
+            },
+            {
+              "description": "Track B gadget construction notes exist",
+              "id": "R8-TB-AC2",
+              "kind": "file_exists",
+              "path": "experiments/round8_rule110_gadgets/notes.md"
+            },
+            {
+              "description": "Track B nonlinear hardness notes exist",
+              "id": "R8-TB-AC3",
+              "kind": "file_exists",
+              "path": "experiments/round8_nonlinear_hardness/notes.md"
+            },
+            {
+              "description": "Track B complete proof certificate (H1 lift verification/refutation or alternative hardness)",
+              "goal_id": "mxyg3lem-z1tb6w",
+              "id": "R8-TB-AC4",
+              "kind": "proof_certificate_any",
+              "paths": [
+                "experiments/round8_rule110_h1/proof_certificate.json",
+                "experiments/round8_nonlinear_hardness/proof_certificate.json"
+              ],
+              "tracks": [
+                "B"
+              ]
+            },
+            {
+              "description": "Track B H1 theory tests exist",
+              "id": "R8-TB-AC5",
+              "kind": "test_node",
+              "path": "tests/test_round8_rule110_h1.py"
+            },
+            {
+              "description": "Track B gadget tests exist",
+              "id": "R8-TB-AC6",
+              "kind": "test_node",
+              "path": "tests/test_round8_rule110_gadgets.py"
+            },
+            {
+              "description": "Track B nonlinear hardness tests exist",
+              "id": "R8-TB-AC7",
+              "kind": "test_node",
+              "path": "tests/test_round8_nonlinear_hardness.py"
+            }
+          ],
+          "deliverable": "H1/H110-ring lift verification or refutation, explicit gadget/target checks or alternative nonlinear hardness/counterexample with complete certificate and tests.",
+          "depends_on": [],
+          "evidence": [
+            "experiments/round8_rule110_h1/notes.md",
+            "experiments/round8_rule110_h1/proof_certificate.json",
+            "experiments/round8_rule110_gadgets/notes.md",
+            "experiments/round8_nonlinear_hardness/notes.md",
+            "experiments/round8_nonlinear_hardness/proof_certificate.json",
+            "tests/test_round8_rule110_h1.py",
+            "tests/test_round8_rule110_gadgets.py",
+            "tests/test_round8_nonlinear_hardness.py"
+          ],
+          "id": "R8-TB",
+          "owner_lane": "round8-track-b",
+          "priority": 3,
+          "status": "queued",
+          "title": "Track B: Rule-110/nonlinear hardness theorem package"
+        },
+        {
+          "acceptance_criteria": [
+            {
+              "description": "Track B adversarial notes exist",
+              "id": "R8-TB-ADV-AC1",
+              "kind": "file_exists",
+              "path": "experiments/round8_rule110_adv/notes.md"
+            },
+            {
+              "allowed_statuses": [
+                "proved",
+                "refuted",
+                "independently reproduced"
+              ],
+              "description": "Track B adversarial ledger records a terminal claim",
+              "id": "R8-TB-ADV-AC2",
+              "kind": "claim_status",
+              "ledger": "experiments/round8_rule110_adv/claims.tsv"
+            },
+            {
+              "description": "Track B adversarial tests exist",
+              "id": "R8-TB-ADV-AC3",
+              "kind": "test_node",
+              "path": "tests/test_round8_rule110_adv.py"
+            }
+          ],
+          "deliverable": "Independent adversarial replay of H1 lift, gadget/target mapping and alternative hardness claims with corrections recorded.",
+          "depends_on": [],
+          "evidence": [
+            "experiments/round8_rule110_adv/notes.md",
+            "experiments/round8_rule110_adv/claims.tsv",
+            "tests/test_round8_rule110_adv.py"
+          ],
+          "id": "R8-TB-ADV",
+          "owner_lane": "round8-b4-rule110-adv",
+          "priority": 4,
+          "status": "queued",
+          "title": "Track B independent adversarial replication"
+        },
+        {
+          "acceptance_criteria": [
+            {
+              "description": "Track C partial/feedback theory notes exist",
+              "id": "R8-TC-AC1",
+              "kind": "file_exists",
+              "path": "experiments/round8_partial_feedback/notes.md"
+            },
+            {
+              "description": "Track C finite witness/model notes exist",
+              "id": "R8-TC-AC2",
+              "kind": "file_exists",
+              "path": "experiments/round8_partial_models/notes.md"
+            },
+            {
+              "description": "Track C complete proof certificate for the exact realization theorem or counterexample",
+              "goal_id": "mxyg3lem-z1tb6w",
+              "id": "R8-TC-AC3",
+              "kind": "proof_certificate_any",
+              "paths": [
+                "experiments/round8_partial_feedback/proof_certificate.json",
+                "experiments/round8_partial_models/proof_certificate.json"
+              ],
+              "tracks": [
+                "C"
+              ]
+            },
+            {
+              "description": "Track C theory tests exist",
+              "id": "R8-TC-AC4",
+              "kind": "test_node",
+              "path": "tests/test_round8_partial_feedback.py"
+            },
+            {
+              "description": "Track C model tests exist",
+              "id": "R8-TC-AC5",
+              "kind": "test_node",
+              "path": "tests/test_round8_partial_models.py"
+            }
+          ],
+          "deliverable": "Exact contextual realization definitions, quotient-vs-replacement and feedback theorem or explicit counterexample, finite witnesses and certificate.",
+          "depends_on": [],
+          "evidence": [
+            "experiments/round8_partial_feedback/notes.md",
+            "experiments/round8_partial_feedback/proof_certificate.json",
+            "experiments/round8_partial_models/notes.md",
+            "experiments/round8_partial_models/proof_certificate.json",
+            "tests/test_round8_partial_feedback.py",
+            "tests/test_round8_partial_models.py"
+          ],
+          "id": "R8-TC",
+          "owner_lane": "round8-track-c",
+          "priority": 5,
+          "status": "queued",
+          "title": "Track C: clock-free partial-observation/feedback realization theorem"
+        },
+        {
+          "acceptance_criteria": [
+            {
+              "description": "Track C adversarial notes exist",
+              "id": "R8-TC-ADV-AC1",
+              "kind": "file_exists",
+              "path": "experiments/round8_partial_adv/notes.md"
+            },
+            {
+              "allowed_statuses": [
+                "proved",
+                "refuted",
+                "independently reproduced"
+              ],
+              "description": "Track C adversarial ledger records a terminal claim",
+              "id": "R8-TC-ADV-AC2",
+              "kind": "claim_status",
+              "ledger": "experiments/round8_partial_adv/claims.tsv"
+            },
+            {
+              "description": "Track C adversarial tests exist",
+              "id": "R8-TC-ADV-AC3",
+              "kind": "test_node",
+              "path": "tests/test_round8_partial_adv.py"
+            }
+          ],
+          "deliverable": "Independent adversarial audit of partial observation/feedback definitions, witness search and cost accounting.",
+          "depends_on": [],
+          "evidence": [
+            "experiments/round8_partial_adv/notes.md",
+            "experiments/round8_partial_adv/claims.tsv",
+            "tests/test_round8_partial_adv.py"
+          ],
+          "id": "R8-TC-ADV",
+          "owner_lane": "round8-c4-partial-adv",
+          "priority": 6,
+          "status": "queued",
+          "title": "Track C independent adversarial replication"
+        },
+        {
+          "acceptance_criteria": [
+            {
+              "description": "Global adversarial notes exist",
+              "id": "R8-TADV-AC1",
+              "kind": "file_exists",
+              "path": "experiments/round8_global_adv/notes.md"
+            },
+            {
+              "allowed_statuses": [
+                "proved",
+                "refuted",
+                "independently reproduced"
+              ],
+              "description": "Global adversarial ledger records a terminal claim",
+              "id": "R8-TADV-AC2",
+              "kind": "claim_status",
+              "ledger": "experiments/round8_global_adv/claims.tsv"
+            },
+            {
+              "description": "Global adversarial tests exist",
+              "id": "R8-TADV-AC3",
+              "kind": "test_node",
+              "path": "tests/test_round8_global_adv.py"
+            }
+          ],
+          "deliverable": "Independent challenge of all three tracks, novelty/assumption gaps and overclaims with tests and claim ledger.",
+          "depends_on": [],
+          "evidence": [
+            "experiments/round8_global_adv/notes.md",
+            "experiments/round8_global_adv/claims.tsv",
+            "tests/test_round8_global_adv.py"
+          ],
+          "id": "R8-TADV",
+          "owner_lane": "round8-x1-global-adv",
+          "priority": 7,
+          "status": "queued",
+          "title": "Global adversarial audit of all three frontier claims"
+        },
+        {
+          "acceptance_criteria": [
+            {
+              "description": "Source audit findings exist",
+              "id": "R8-TSRC-AC1",
+              "kind": "file_exists",
+              "path": "sources/round8_findings.md"
+            },
+            {
+              "description": "Source audit ledger exists",
+              "id": "R8-TSRC-AC2",
+              "kind": "file_exists",
+              "path": "sources/round8_sources.md"
+            },
+            {
+              "description": "Source audit claim ledger exists",
+              "id": "R8-TSRC-AC3",
+              "kind": "file_exists",
+              "path": "sources/round8_claims.tsv"
+            },
+            {
+              "allowed_statuses": [
+                "proved",
+                "independently reproduced"
+              ],
+              "description": "Source audit ledger records a terminal novelty/prior-art claim",
+              "id": "R8-TSRC-AC4",
+              "kind": "claim_status",
+              "ledger": "sources/round8_claims.tsv"
+            }
+          ],
+          "deliverable": "Exact closest-work audit with primary-source checks, novelty determination and claim ledger under sources/round8_*.",
+          "depends_on": [],
+          "evidence": [
+            "sources/round8_findings.md",
+            "sources/round8_sources.md",
+            "sources/round8_claims.tsv"
+          ],
+          "id": "R8-TSRC",
+          "owner_lane": "round8-s1-source-audit",
+          "priority": 8,
+          "status": "queued",
+          "title": "Primary-source novelty audit for all three tracks"
+        },
+        {
+          "acceptance_criteria": [
+            {
+              "description": "Round-8 Lean file exists",
+              "id": "R8-TLEAN-AC1",
+              "kind": "file_exists",
+              "path": "proofs/lean/Round8.lean"
+            },
+            {
+              "description": "Round-8 Lean file declares a theorem",
+              "id": "R8-TLEAN-AC2",
+              "kind": "text_contains",
+              "needle": "theorem",
+              "path": "proofs/lean/Round8.lean"
+            },
+            {
+              "description": "Lean lane notes exist",
+              "id": "R8-TLEAN-AC3",
+              "kind": "file_exists",
+              "path": "proofs/lean/round8/notes.md"
+            },
+            {
+              "description": "Round-8 Lean test harness exists",
+              "id": "R8-TLEAN-AC4",
+              "kind": "test_node",
+              "path": "tests/test_round8_lean.py"
+            }
+          ],
+          "deliverable": "Narrow Lean core for a Round-8 lemma with notes, claim ledger and executable test harness.",
+          "depends_on": [],
+          "evidence": [
+            "proofs/lean/Round8.lean",
+            "proofs/lean/round8/notes.md",
+            "tests/test_round8_lean.py"
+          ],
+          "id": "R8-TLEAN",
+          "owner_lane": "round8-c3-lean",
+          "priority": 9,
+          "status": "queued",
+          "title": "Lean formal core and build/test harness"
+        },
+        {
+          "acceptance_criteria": [
+            {
+              "description": "Certificate checker notes exist",
+              "id": "R8-TCHECK-AC1",
+              "kind": "file_exists",
+              "path": "experiments/round8_certcheck/notes.md"
+            },
+            {
+              "description": "Certificate checker tests exist",
+              "id": "R8-TCHECK-AC2",
+              "kind": "test_node",
+              "path": "tests/test_round8_certcheck.py"
+            }
+          ],
+          "deliverable": "Independent verifier/registry for Round-8 proof certificates, with notes and tests.",
+          "depends_on": [],
+          "evidence": [
+            "experiments/round8_certcheck/notes.md",
+            "tests/test_round8_certcheck.py"
+          ],
+          "id": "R8-TCHECK",
+          "owner_lane": "round8-x5-certcheck",
+          "priority": 10,
+          "status": "queued",
+          "title": "Independent proof/certificate checker and registry"
+        },
+        {
+          "acceptance_criteria": [
+            {
+              "description": "Benchmark notes exist",
+              "id": "R8-TBENCH-AC1",
+              "kind": "file_exists",
+              "path": "experiments/round8_bench/notes.md"
+            },
+            {
+              "description": "Benchmark tests exist",
+              "id": "R8-TBENCH-AC2",
+              "kind": "test_node",
+              "path": "tests/test_round8_bench.py"
+            }
+          ],
+          "deliverable": "Held-out benchmark for frontier algorithms/query bounds against explicit baselines, with notes and tests.",
+          "depends_on": [],
+          "evidence": [
+            "experiments/round8_bench/notes.md",
+            "tests/test_round8_bench.py"
+          ],
+          "id": "R8-TBENCH",
+          "owner_lane": "round8-x3-bench",
+          "priority": 11,
+          "status": "queued",
+          "title": "Held-out algorithm/query benchmark versus baselines"
+        },
+        {
+          "acceptance_criteria": [
+            {
+              "description": "Model bridge notes exist",
+              "id": "R8-TBRIDGE-AC1",
+              "kind": "file_exists",
+              "path": "experiments/round8_bridge/notes.md"
+            },
+            {
+              "description": "Model bridge tests exist",
+              "id": "R8-TBRIDGE-AC2",
+              "kind": "test_node",
+              "path": "tests/test_round8_bridge.py"
+            }
+          ],
+          "deliverable": "Exact comparison of model encodings, reductions and cost units across tracks A, B and C, with notes and tests.",
+          "depends_on": [],
+          "evidence": [
+            "experiments/round8_bridge/notes.md",
+            "tests/test_round8_bridge.py"
+          ],
+          "id": "R8-TBRIDGE",
+          "owner_lane": "round8-x4-bridge",
+          "priority": 12,
+          "status": "queued",
+          "title": "Model bridge across tracks A/B/C"
+        },
+        {
+          "acceptance_criteria": [
+            {
+              "description": "Round-8 mission queue exists",
+              "id": "R8-TCLAIMS-AC1",
+              "kind": "file_exists",
+              "path": "mission_queue_round8.json"
+            },
+            {
+              "description": "Queue declares the Round-8 schema",
+              "id": "R8-TCLAIMS-AC2",
+              "kind": "text_contains",
+              "needle": "round8_mission_queue_v1",
+              "path": "mission_queue_round8.json"
+            },
+            {
+              "description": "Evaluator module exists",
+              "id": "R8-TCLAIMS-AC3",
+              "kind": "file_exists",
+              "path": "experiments/round8_goal/evaluator.py"
+            },
+            {
+              "description": "Certificate predicate module exists",
+              "id": "R8-TCLAIMS-AC4",
+              "kind": "file_exists",
+              "path": "experiments/round8_goal/certificates.py"
+            },
+            {
+              "description": "Queue generator module exists",
+              "id": "R8-TCLAIMS-AC5",
+              "kind": "file_exists",
+              "path": "experiments/round8_goal/queue.py"
+            },
+            {
+              "description": "Queue build/check helper exists",
+              "id": "R8-TCLAIMS-AC6",
+              "kind": "file_exists",
+              "path": "experiments/round8_goal/run_all.py"
+            },
+            {
+              "description": "Lane X2 notes exist",
+              "id": "R8-TCLAIMS-AC7",
+              "kind": "file_exists",
+              "path": "experiments/round8_goal/notes.md"
+            },
+            {
+              "description": "Lane X2 claims ledger exists",
+              "id": "R8-TCLAIMS-AC8",
+              "kind": "file_exists",
+              "path": "experiments/round8_goal/claims.tsv"
+            },
+            {
+              "description": "Lane X2 mutation tests exist",
+              "id": "R8-TCLAIMS-AC9",
+              "kind": "test_node",
+              "path": "tests/test_round8_goal.py",
+              "test_name": "test_complete_proof_certificate_predicate_passes"
+            },
+            {
+              "allowed_statuses": [
+                "proved"
+              ],
+              "claim_id": "R8X2-C3",
+              "description": "Complete proof certificate predicate claim is proved",
+              "id": "R8-TCLAIMS-AC10",
+              "kind": "claim_status",
+              "ledger": "experiments/round8_goal/claims.tsv"
+            }
+          ],
+          "deliverable": "mission_queue_round8.json plus passive evaluator requiring complete proof certificates, pending/stale status recording, notes, claims and mutation tests.",
+          "depends_on": [],
+          "evidence": [
+            "mission_queue_round8.json",
+            "experiments/round8_goal/evaluator.py",
+            "experiments/round8_goal/certificates.py",
+            "experiments/round8_goal/queue.py",
+            "experiments/round8_goal/run_all.py",
+            "experiments/round8_goal/notes.md",
+            "experiments/round8_goal/claims.tsv",
+            "tests/test_round8_goal.py"
+          ],
+          "id": "R8-TCLAIMS",
+          "owner_lane": "round8-x2-goal",
+          "priority": 13,
+          "status": "done",
+          "title": "Deterministic goal queue, complete-certificate evaluator and claims integration"
+        },
+        {
+          "acceptance_criteria": [
+            {
+              "description": "Final report identifies the goal and status labels",
+              "id": "R8-TINT-AC1",
+              "kind": "text_contains_all",
+              "needles": [
+                "mxyg3lem-z1tb6w",
+                "Status labels:"
+              ],
+              "path": "report_round8.md"
+            },
+            {
+              "allowed_statuses": [
+                "proved",
+                "refuted",
+                "independently reproduced"
+              ],
+              "description": "Integrated claims.tsv contains a terminal Round-8 claim",
+              "evidence_contains": "experiments/round8_",
+              "id": "R8-TINT-AC2",
+              "kind": "claim_status",
+              "ledger": "claims.tsv"
+            }
+          ],
+          "deliverable": "Integrated claims.tsv merge, report_round8.md with required fields and explicit open risks, final reproduction and commit record.",
+          "depends_on": [
+            "R8-TADV",
+            "R8-TSRC",
+            "R8-TLEAN"
+          ],
+          "evidence": [
+            "report_round8.md",
+            "claims.tsv",
+            "README.md",
+            "STATUS.md"
+          ],
+          "id": "R8-TINT",
+          "owner_lane": "round8-parent-integration",
+          "priority": 14,
+          "status": "queued",
+          "title": "Coordinator integration, final report and merged claims"
+        }
+      ],
+      "title": "Resolve one Round-8 frontier theorem (Track A, B or C)"
+    }
+  ],
+  "policy": {
+    "acceptance": "complete hash-bound proof certificate plus adversarial, source-novelty, tests/Lean and final-report gates",
+    "determinism": "static data plus brief hashes; repeated builds are byte-identical",
+    "goal": "resolve at least one frontier theorem, not all three",
+    "pending": "unenforced missing artifacts or incomplete certificates are recorded pending, not accepted",
+    "staleness": "caller-supplied state and optional caller clock only; no daemon"
+  },
+  "priorities": [
+    "mxyg3lem-z1tb6w"
+  ],
+  "protocol": {
+    "certificate_requirements": [
+      "declared model: common summary/cost_unit/hypotheses plus track-specific encoding or interface fields",
+      "hash-bound proof artifact, theorem statement, result kind (theorem/counterexample/reduction) and strongest objection",
+      "terminal claim row in a TSV ledger whose evidence binds the proof artifact or certificate id",
+      "independent adversarial replication with distinct lane, confirmed outcome, artifact and independently-reproduced claim",
+      "primary-source novelty audit artifact under sources/ with closest prior work and accepted novelty outcome",
+      "exact test nodes with hashes, Lean artifact or explicit waiver with substitute test nodes, hash-bound checker and passed command records",
+      "bounded searches and tests are supporting evidence; complete proof certificate and external review are required for acceptance"
+    ],
+    "certificate_schema": "round8_proof_certificate_v1",
+    "evaluator": {
+      "checks": [
+        "queue schema, required fields, unique ids, allowed workflow/status labels",
+        "goal/task dependencies exist, are acyclic, and respect goal priority order",
+        "stop rules have condition and redirect; active stalled goals require obstruction_record",
+        "acceptance criteria include every required gate: frontier_theorem, adversarial_replication, source_novelty, tests_lean, final_report",
+        "proof_certificate/proof_certificate_any require a complete hash-bound proof certificate, not bare files or test names",
+        "unenforced missing artifacts are pending; enforced failures make ok false",
+        "progress signatures and stale statuses use only caller state and caller-supplied now_epoch"
+      ],
+      "command": "python3 -m experiments.round8_goal.evaluator",
+      "criterion_kinds": [
+        "file_exists",
+        "text_contains",
+        "text_contains_all",
+        "claim_status",
+        "json_value_equals",
+        "test_node",
+        "proof_certificate",
+        "proof_certificate_any"
+      ],
+      "deterministic": true,
+      "passive": true,
+      "queue_path": "mission_queue_round8.json",
+      "requires_external_scheduler": true,
+      "staleness": {
+        "default_stale_after_evaluations": 2,
+        "default_stale_after_seconds": 604800,
+        "internal_clock": false,
+        "satisfied_never_stale": true,
+        "state_persisted_by_caller": true
+      }
+    },
+    "goal_statuses": [
+      "active",
+      "queued",
+      "blocked",
+      "done"
+    ],
+    "model_fields_by_track": {
+      "A": [
+        "rule_scope",
+        "boundary",
+        "n_encoding",
+        "slp_size_convention",
+        "time_encoding",
+        "field",
+        "output",
+        "uniformity",
+        "query_model"
+      ],
+      "B": [
+        "rule_scope",
+        "boundary",
+        "n_encoding",
+        "slp_size_convention",
+        "time_encoding",
+        "field",
+        "output",
+        "uniformity",
+        "query_model"
+      ],
+      "C": [
+        "replacement_class",
+        "observation_semantics",
+        "feedback_semantics",
+        "interface_protocol",
+        "clock_accounting"
+      ],
+      "common": [
+        "summary",
+        "cost_unit",
+        "hypotheses"
+      ]
+    },
+    "report_fields": [
+      "objective",
+      "model_assumptions",
+      "exact_certificate",
+      "baselines",
+      "measured_or_proved_result",
+      "strongest_objection",
+      "status_label",
+      "tests",
+      "lean",
+      "branch",
+      "commit",
+      "open_risks"
+    ],
+    "required_acceptance_gates": [
+      "frontier_theorem",
+      "adversarial_replication",
+      "source_novelty",
+      "tests_lean",
+      "final_report"
+    ],
+    "status_labels": [
+      "proved",
+      "independently reproduced",
+      "numerically supported",
+      "conjectural",
+      "refuted"
+    ],
+    "stop_after_rounds_without_progress": 2,
+    "task_statuses": [
+      "queued",
+      "active",
+      "done",
+      "redirected"
+    ]
+  },
+  "queue_checks": [
+    {
+      "description": "Round-8 mission queue file exists",
+      "id": "Q-1",
+      "kind": "file_exists",
+      "path": "mission_queue_round8.json"
+    },
+    {
+      "description": "Queue declares the Round-8 schema version",
+      "id": "Q-2",
+      "kind": "text_contains",
+      "needle": "round8_mission_queue_v1",
+      "path": "mission_queue_round8.json"
+    },
+    {
+      "description": "Deterministic queue evaluator is present",
+      "id": "Q-3",
+      "kind": "file_exists",
+      "path": "experiments/round8_goal/evaluator.py"
+    },
+    {
+      "description": "Complete-certificate predicate module is present",
+      "id": "Q-4",
+      "kind": "file_exists",
+      "path": "experiments/round8_goal/certificates.py"
+    },
+    {
+      "description": "Lane X2 notes are present",
+      "id": "Q-5",
+      "kind": "file_exists",
+      "path": "experiments/round8_goal/notes.md"
+    },
+    {
+      "description": "Lane X2 claims ledger is present",
+      "id": "Q-6",
+      "kind": "file_exists",
+      "path": "experiments/round8_goal/claims.tsv"
+    },
+    {
+      "description": "Lane X2 tests are present",
+      "id": "Q-7",
+      "kind": "file_exists",
+      "path": "tests/test_round8_goal.py"
+    },
+    {
+      "allowed_statuses": [
+        "proved"
+      ],
+      "claim_id": "R8X2-C3",
+      "description": "Complete proof certificate predicate claim is proved in the lane ledger",
+      "id": "Q-8",
+      "kind": "claim_status",
+      "ledger": "experiments/round8_goal/claims.tsv"
+    },
+    {
+      "description": "Lane X2 test suite defines executable test nodes",
+      "id": "Q-9",
+      "kind": "test_node",
+      "path": "tests/test_round8_goal.py",
+      "test_name": "test_committed_queue_structure_and_acceptance_gates"
+    }
+  ],
+  "schema": "round8_mission_queue_v1",
+  "selection": {
+    "acceptance_gates": [
+      "frontier_theorem",
+      "adversarial_replication",
+      "source_novelty",
+      "tests_lean",
+      "final_report"
+    ],
+    "candidate_certificates": {
+      "A": [
+        "experiments/round8_additive_theory/proof_certificate.json",
+        "experiments/round8_additive_algos/proof_certificate.json",
+        "experiments/round8_additive_bounds/proof_certificate.json"
+      ],
+      "B": [
+        "experiments/round8_rule110_h1/proof_certificate.json",
+        "experiments/round8_nonlinear_hardness/proof_certificate.json"
+      ],
+      "C": [
+        "experiments/round8_partial_feedback/proof_certificate.json",
+        "experiments/round8_partial_models/proof_certificate.json"
+      ]
+    },
+    "goal_id": "mxyg3lem-z1tb6w",
+    "required_tracks": [
+      "A",
+      "B",
+      "C"
+    ],
+    "resolved_if": "at least one complete proof certificate in any required track"
+  },
+  "source_files": [
+    "ROUND8_BRIEF.md",
+    "LANE_BOARD_ROUND8.md"
+  ],
+  "source_sha256": {
+    "LANE_BOARD_ROUND8.md": "e34f253527760f68f68f4a2810c4a5e86481a10b06c2dcf4bd97524ae1b0d62c",
+    "ROUND8_BRIEF.md": "5e9b7f18424637c87fcaf35b82c24442c55dbbd9c80dc9b91c880ad49f76d8be"
+  },
+  "updated_round": 8
+}

@@ -354,7 +354,7 @@ Lorentz dispersion for naive schemes (dimensionless `y = omega tau`, `x = k a`):
 
 - central-difference Klein–Gordon: `y^2 = mu^2 + 4 sin^2(x/2)`
   `= mu^2 + x^2 - x^4/12 + x^6/360 - ...`; `x^4` coefficient `-1/12 != 0`; at
-  `x = pi`, `y^2 = mu^2` versus quadratic prediction `mu^2 + pi^2 > mu^2 + 9`.
+  `x = pi`, `y^2 = mu^2 + 4` (central difference; `sin^2(pi/2)=1`) versus quadratic prediction `mu^2 + pi^2 > mu^2 + 9 > mu^2 + 4` (forward difference gives `y^2 = mu^2`).
 - forward-difference Weyl: `y^2 = mu^2 + sin^2(x)` `= mu^2 + x^2 - x^4/3 + ...`;
   `x^4` coefficient `-1/3 != 0`; at `x = pi` it has `y^2 = mu^2` (zone-edge
   doubling of the massless mode).

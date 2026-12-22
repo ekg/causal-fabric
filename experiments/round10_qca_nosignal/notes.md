@@ -61,7 +61,11 @@ Exactness label: **proved** (definitions and exact arithmetic representation).
 `O = O_A` be an operator supported in a finite region `A subset Lambda` (i.e.
 `O = O_{A'} ⊗ I_{Lambda \ A'}` for some `A' ⊆ A`).  Let `U = V_{D-1}...V_0` be
 a depth-`D` circuit of local unitary gates, with every gate support having
-lattice diameter at most `r` (so circuit radius `<= r`).  Then
+lattice diameter at most `r` (so circuit radius `<= r`) and with the gate
+supports within each layer `V_ell` pairwise disjoint (hence the gates in one
+layer commute).  Then (the disjoint-layer hypothesis is essential: two
+overlapping radius-1 gates CNOT(0,1) then CNOT(1,2) placed in the same layer
+send the support of X_0 to {0,1,2}, outside C_1({0},1)={0,1}; see `SA08`).
 ```
     supp(U O U^dag)          subseteq  C_r(A, D) := { y in Lambda : d(y,A) <= r D },
     supp(U^dag O U)          subseteq  C_r(A, D).

@@ -1208,8 +1208,8 @@ def naive_finite_difference_counterexamples(mu: Fraction, nu: Fraction) -> dict:
     for k in range(1, 4):
         coeff = Fraction((-1) ** (k + 1), 1) * Fraction(2 ** (2 * k - 1), math.factorial(2 * k))
         fd_forward[str(2 * k)] = frac_str(coeff)
-    # exact evaluation at x = pi: y^2 = mu^2 (central difference), Lorentz prediction mu^2 + pi^2
-    # exact mismatch: pi^2 > 9 > 0
+    # exact evaluation at x = pi: central difference gives y^2 = mu^2 + 4 (since sin^2(pi/2)=1), Lorentz prediction mu^2 + pi^2
+    # exact mismatch: pi^2 > 9 > 4
     return {
         "central_difference_kg": {
             "dimensionless_dispersion": "y(x)^2 = mu^2 + 4 sin^2(x/2)",
@@ -1217,7 +1217,7 @@ def naive_finite_difference_counterexamples(mu: Fraction, nu: Fraction) -> dict:
             "x4_coefficient": fd_kg.get("4"),
             "exact_lorentz_match": False,
             "reason": "x^4 coefficient is -1/12 != 0; exact quadratic dispersion requires all x^{2n}, n>=2 coefficients to vanish",
-            "exact_point_x_pi": "y(pi)^2 = mu^2 whereas quadratic Lorentz form gives mu^2 + pi^2 > mu^2 + 9",
+            "exact_point_x_pi": "y(pi)^2 = mu^2 + 4 whereas quadratic Lorentz form gives mu^2 + pi^2 > mu^2 + 9 > mu^2 + 4",
         },
         "forward_difference_weyl": {
             "dimensionless_dispersion": "y(x)^2 = mu^2 + sin^2(x)",

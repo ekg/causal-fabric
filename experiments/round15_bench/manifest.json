@@ -1,0 +1,179 @@
+{
+  "checks_summary": {
+    "eca_primitive_bitwise_vs_tuple": {
+      "checks": 600,
+      "failures": 0
+    },
+    "feedback_polarity": {
+      "checks": 3,
+      "failures": 0
+    },
+    "fsm_transition_table": {
+      "checks": 18,
+      "failures": 0
+    },
+    "fsm_two_step_exhaustive": {
+      "checks": 216,
+      "failures": 0
+    },
+    "panel_alternate_width_replays": {
+      "checks": 11,
+      "failures": 0
+    },
+    "panel_conservation": {
+      "checks": 1530,
+      "failures": 0
+    },
+    "panel_external_provenance": {
+      "checks": 48,
+      "failures": 0
+    },
+    "r54_background_verification": {
+      "checks": 8,
+      "failures": 0
+    },
+    "r54_external_provenance": {
+      "checks": 8,
+      "failures": 0
+    },
+    "r54_ring_replays": {
+      "checks": 40,
+      "failures": 0
+    }
+  },
+  "command": "python3 -m experiments.round15_bench.run_all",
+  "counts": {
+    "aliasing_witnesses": 6,
+    "checks_failures_total": 0,
+    "checks_total": 2482,
+    "fsm_constructs": 4,
+    "heldout_checks_total": 2423,
+    "heldout_failures_total": 0,
+    "panel_rule_kinds": {
+      "0": "vacuous_collapse",
+      "110": "spreading",
+      "170": "localized_cycle",
+      "184": "localized_cycle",
+      "204": "localized_cycle",
+      "22": "unresolved_cap",
+      "255": "vacuous_collapse",
+      "30": "unresolved_cap",
+      "45": "unresolved_cap",
+      "54": "localized_cycle",
+      "8": "vacuous_collapse",
+      "90": "spreading"
+    },
+    "panel_rules_total": 12,
+    "r54_catalog_named_classes": 14,
+    "r54_fluctuation_rounds_experiments": 24,
+    "r54_growth_checks": 255,
+    "r54_growth_success": 255,
+    "r54_overgrowth_experiments": 35,
+    "r54_overgrowth_resistant": false,
+    "r54_repair_safe_trials": 466,
+    "r54_repair_success": 352,
+    "r54_ring_rows_built": 8,
+    "r54_single_cell_target_cells": 33
+  },
+  "determinism": {
+    "digest_sha256": "318dcc28d548ef797c948effd5369de9ff0f6607948e36159cff9867a1997b81",
+    "replication_count": 2,
+    "rerun_digest_sha256": "318dcc28d548ef797c948effd5369de9ff0f6607948e36159cff9867a1997b81",
+    "rerun_equal": true
+  },
+  "lane": "round15_bench",
+  "missing_source_files": [],
+  "owner": "round15-bench",
+  "parameters": {
+    "control_rules": [
+      8,
+      170,
+      204
+    ],
+    "fsm_disturbance_values": [
+      0,
+      1
+    ],
+    "fsm_horizon": 8,
+    "fsm_resource_values": [
+      0,
+      1,
+      2
+    ],
+    "fsm_states": [
+      0,
+      1,
+      2
+    ],
+    "panel_background_pmax": {
+      "110": 14,
+      "default": 8
+    },
+    "panel_background_policy": "max p, then max temporal period L, then lexicographically smallest word",
+    "panel_cycle_cap": 400,
+    "panel_max_component_cap": 4,
+    "panel_ring_rule": "N = p * max(1, 48 // p)",
+    "panel_rules": [
+      110,
+      54,
+      184,
+      30,
+      45,
+      22,
+      90,
+      0,
+      255
+    ],
+    "panel_trajectory_horizon": 60,
+    "r54_catalog_order_max": 12,
+    "r54_cycle_cap": 6000,
+    "r54_cycle_cap_sweep": [
+      3,
+      4,
+      8,
+      6000
+    ],
+    "r54_excess_resource_k_max": 4,
+    "r54_primary_ring_n": 80,
+    "r54_protocol_horizon": 80,
+    "r54_protocol_rounds": 4,
+    "r54_ring_sizes": [
+      16,
+      20,
+      24,
+      32,
+      40,
+      48,
+      80,
+      120
+    ],
+    "r54_safe_anchor_margin": 8,
+    "r54_safe_margin_sweep": [
+      0,
+      2,
+      4,
+      8,
+      12,
+      16,
+      20
+    ]
+  },
+  "results_bytes": 251634,
+  "results_file": "data/results.json",
+  "results_sha256": "ad230088513bb2205e5921097f5a66198a8ab6e8394383a5546a20f12451e434",
+  "round": 15,
+  "source_sha256": {
+    "experiments/round15_bench/__init__.py": "40ee8601ae4b8f4f4c7177f143a10269de30b123136e4c06aabfa183d77533e9",
+    "experiments/round15_bench/claims.tsv": "992484ce014e16dbfa632ded170c36a6c17289760efa2e00dd408011eabf0250",
+    "experiments/round15_bench/core.py": "b5e60d63dee23cd866f0a40c4abf8cac1aa4205a04404d78a10616280a6788ac",
+    "experiments/round15_bench/eca.py": "1ebf7bae6202f5af80abdff8588dd9cc32a1c4e0f5bda855eeb27317768d48d4",
+    "experiments/round15_bench/fsm.py": "7bd08e603f82e09c6ada697d3a39f977fd3bdfe544419708c9995035185f9337",
+    "experiments/round15_bench/model.py": "c5a9c29d4d54f6d833052bb2eb5d3e87f5f5edb5ef1d3d331341cc6ea9c9dfd0",
+    "experiments/round15_bench/notes.md": "0f6f042142043015b0dc829c6a2b6fa3dbea010e213d8f29057bc173a21f1ff4",
+    "experiments/round15_bench/panel.py": "f187450f3003ddd4d7495754fc86760f30d67c4bef892c3fae8b83fb1b25d05f",
+    "experiments/round15_bench/r54_family.py": "42f64506687e39c693d3c457875604696812bee64471b988f7d6e7f2564e2713",
+    "experiments/round15_bench/run_all.py": "1b74e41c1f36dccd1388a08fcc0b9cb83c0d4b7fc6f2b35c41ec722fc3346fd1",
+    "tests/test_round15_bench.py": "c4d0e9077fda2e561f284bc59d0e9156eff6e216b740cb9644c88259fce5c77a"
+  },
+  "test_command": "python3 -m pytest -q tests/test_round15_bench.py"
+}

@@ -1213,6 +1213,9 @@ def findings() -> List[Dict[str, str]]:
 
 
 def collect() -> Dict[str, object]:
+    from . import b3_audit
+
+    b3_result = b3_audit.check_b3_audit()
     batteries = {
         "rule_axis": check_rule_axis(),
         "qary_encoding": check_qary_encoding(),
@@ -1220,25 +1223,37 @@ def collect() -> Dict[str, object]:
         "periodic_seed": check_periodic_seed(),
         "slp_wrapper": check_slp_wrapper(),
         "reductions": check_reductions(),
+        "b3_audit": b3_result,
     }
+    def failure_count(b):
+        return b["failures"] if isinstance(b["failures"], int) else len(b["failures"])
+
+    def failure_list(b):
+        return [] if isinstance(b["failures"], int) else list(b["failures"])
+
     total_checks = sum(int(b["checks"]) for b in batteries.values())
-    total_failures = sum(len(b["failures"]) for b in batteries.values())
+    total_failures = sum(failure_count(b) for b in batteries.values())
     battery_summary = {}
     for name, b in batteries.items():
-        failures = list(b["failures"])
-        battery_summary[name] = {
-            "checks": b["checks"],
-            "failures": len(failures),
-            "failure_samples": failures[:5],
-            **{k: v for k, v in b.items() if k not in ("checks", "failures")},
-        }
+        failures = failure_list(b)
+        if name == "b3_audit":
+            summary = {"checks": b["checks"], "failures": failure_count(b),
+                       "failure_samples": failures[:5], **b["batteries"]}
+        else:
+            summary = {
+                "checks": b["checks"],
+                "failures": len(failures),
+                "failure_samples": failures[:5],
+                **{k: v for k, v in b.items() if k not in ("checks", "failures")},
+            }
+        battery_summary[name] = summary
     return {
         "lane": "B4",
-        "audit_scope": "independent bounded adversarial audit of Round-7/7B target-B claims",
+        "audit_scope": "independent bounded adversarial audit of Round-7/7B target-B claims and B3 BlockCA hardness claim",
         "checks": {
             "total": total_checks,
             "failures": total_failures,
             "batteries": battery_summary,
         },
-        "findings": findings(),
+        "findings": findings() + b3_audit.findings(),
     }

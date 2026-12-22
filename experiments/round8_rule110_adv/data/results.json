@@ -1,7 +1,135 @@
 {
-  "audit_scope": "independent bounded adversarial audit of Round-7/7B target-B claims",
+  "audit_scope": "independent bounded adversarial audit of Round-7/7B target-B claims and B3 BlockCA hardness claim",
   "checks": {
     "batteries": {
+      "b3_audit": {
+        "block_encoding": {
+          "checks": 19351,
+          "failure_samples": [],
+          "failures": 0
+        },
+        "checks": 71460,
+        "failure_samples": [],
+        "failures": 0,
+        "hardness_structure": {
+          "block_centered_window_rows": 1092,
+          "block_seed_padding": {
+            "binary_slp_nodes": 70,
+            "block_slp_nodes": 64,
+            "block_width": 4,
+            "max_bit_query_visits": 34,
+            "q": 14,
+            "width_bits": 4294967296,
+            "width_blocks": 1073741824
+          },
+          "checks": 1156,
+          "circuit_anf_degrees": {
+            "nand2": {
+              "b": 5,
+              "max_anf_degree": 13,
+              "q": 30
+            },
+            "not1": {
+              "b": 4,
+              "max_anf_degree": 10,
+              "q": 14
+            }
+          },
+          "cvp_block_rows": [
+            {
+              "block_width": 4,
+              "instances": 2,
+              "name": "not1",
+              "q_ca": 14,
+              "target_block_cell": 1
+            },
+            {
+              "block_width": 5,
+              "instances": 4,
+              "name": "nand2",
+              "q_ca": 30,
+              "target_block_cell": 2
+            },
+            {
+              "block_width": 5,
+              "instances": 4,
+              "name": "xor2",
+              "q_ca": 30,
+              "target_block_cell": 2
+            },
+            {
+              "block_width": 7,
+              "instances": 4,
+              "name": "and_or_not",
+              "q_ca": 74,
+              "target_block_cell": 4
+            }
+          ],
+          "degenerate_tm_anf_degree": 1,
+          "failure_samples": [],
+          "failures": 0,
+          "fixed_width_rows": [
+            {
+              "b": 4,
+              "block_table_bits": 16384,
+              "block_table_entries": 4096,
+              "name": "not1",
+              "q": 14
+            },
+            {
+              "b": 5,
+              "block_table_bits": 163840,
+              "block_table_entries": 32768,
+              "name": "and2",
+              "q": 30
+            },
+            {
+              "b": 6,
+              "block_table_bits": 1572864,
+              "block_table_entries": 262144,
+              "name": "fanout2",
+              "q": 64
+            },
+            {
+              "b": 7,
+              "block_table_bits": 14680064,
+              "block_table_entries": 2097152,
+              "name": "three2",
+              "q": 66
+            }
+          ]
+        },
+        "no_go": {
+          "checks": 50953,
+          "failure_samples": [],
+          "failures": 0,
+          "l3_identity_samples": {
+            "5": {
+              "encodings": 1,
+              "left_invariance_ok": 256,
+              "rules_checked": 256
+            },
+            "8": {
+              "encodings": 1,
+              "left_invariance_ok": 256,
+              "rules_checked": 256
+            }
+          },
+          "q3_q4_pairs_checked": 12288,
+          "witness_anf": {
+            "3": {
+              "l1": 0,
+              "l2": 1,
+              "max_anf_degree": 6
+            },
+            "4": {
+              "l1": 0,
+              "l2": 1,
+              "max_anf_degree": 2
+            }
+          }
+        }
+      },
       "horizon_target": {
         "centered_window_checks": 10752,
         "checks": 19144,
@@ -316,7 +444,7 @@
       }
     },
     "failures": 0,
-    "total": 139555
+    "total": 211015
   },
   "findings": [
     {
@@ -366,6 +494,36 @@
       "statement": "Rule 110 is non-affine, neither left- nor right-permutive, f(0,0,0)=0 (all-zero quiescent); 14-cell ether 00010011011111 has (preperiod, period)=(0,7); Rule 30 ether has (51,1428); Rule 110/30 orbits disjoint.",
       "topic": "Rule 110 local structure",
       "verdict": "pass"
+    },
+    {
+      "id": "B4-F9",
+      "statement": "Independent reimplementation reproduces the q-ary -> BlockCA(b=ceil_log2 q) identity embedding: all 256 q=2 rules on all triples and ring trajectories match; selected q=3,4,5,8 nonlinear rules match on small rows; unused block codes default to 0; valid triples stay in the alphabet; table-bit bounds and rule counts reproduce. This part is trivial but correct.",
+      "topic": "B3 BlockCA exact encoding",
+      "verdict": "pass"
+    },
+    {
+      "id": "B4-F10",
+      "statement": "Independent enumeration of all 24 injective L=2 encodings for q=3 and q=4 cross all 256 binary rules confirms last-bit left invariance, first-bit right invariance, witness non-commutation, signature factorization and the q^(4q) bound; identity-code fixed nonlinear rule fails all 256 binary rules; witness ANF degrees q=3/4 are 6/2. The theorem is correctly scoped to zero-overhead one-step symbolwise block codes only.",
+      "topic": "B3 direct-simulation no-go",
+      "verdict": "pass_bounded"
+    },
+    {
+      "id": "B4-F11",
+      "statement": "Given an efficient fixed universal TM U with polynomial overhead and a valid cyclic-tape/space encoding, the fixed-width block transfer yields the claimed P/PSPACE/EXPTIME hierarchy for BlockCA(b) with b=ceil_log2(A+A*Q) and fixed block table F_U; independent small-circuit block trajectories and seed+padding SLP recoding (64 block/70 bit nodes, width 2^30 blocks) reproduce. Gaps: H-UTM as written omits polynomial time/space overhead and ring/no-wrap encoding; neither U nor F_U is materialized; cyclic-tape boundary overhead is unverified; and nonlinearity of F_U is unproven (a degenerate compiled TM rule is affine degree 1).",
+      "topic": "B3 BlockCA hardness transfer under H-UTM",
+      "verdict": "conditional_pass_with_gaps"
+    },
+    {
+      "id": "B4-F12",
+      "statement": "BlockCA(b>=2) is a radius-one CA over b-bit blocks (alphabet 2^b>=4), explicitly not a single-cell binary radius-one CA; it is a trivial block relabeling of the already-proved Round-7B fixed q-ary universal rule theorem, not a concrete new nonlinear rule. It gives a comparable complexity-level theorem only under the weak reading that admits fixed alphabets of size >2 and abstract efficient UTM existence; it does not satisfy a requirement for a concrete fixed nonlinear CA rule/table or fixed single-cell binary radius-one hardness, and it leaves Rule-110/H1 and all 256 elementary-rule binary-T questions unchanged.",
+      "topic": "B3 target-B wording",
+      "verdict": "partially_satisfies_weaker_reading/not_strong_reading"
+    },
+    {
+      "id": "B4-F13",
+      "statement": "Compiled TM->CA block rules are not automatically nonlinear: the degenerate A=2,Q=1 move-0 identity TM compiles to an affine degree-1 block rule (while not1 compiles to degree 10, matching B3). Thus B3's verification of nonlinearity only on small circuit/DFA instances does not establish that its abstract fixed universal F_U is nonlinear. H-CM-PSPACE (Lohrey Cor. 6.7), succinct CVP, and standard UTM/CVP facts are cited and not reproved; B3's own 11 tests / 371,009 checks reproduce in its worktree commit 89d9eba, but that is self-verification.",
+      "topic": "B3 nonlinearity/source proof gaps",
+      "verdict": "refuted_implicit_automatic_nonlinearity/open_citations"
     }
   ],
   "lane": "B4"

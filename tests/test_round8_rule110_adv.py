@@ -14,6 +14,7 @@ from experiments.round7b_hardness import compressed_word as r7cw
 from experiments.round7b_hardness import run_all as r7b_run_all  # noqa: F401
 from experiments.round7b_hardness import slp as r7slp
 from experiments.round8_rule110_adv import audit_checks as ac
+from experiments.round8_rule110_adv import b3_audit
 from experiments.round8_rule110_adv import run_all
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -37,7 +38,7 @@ def test_committed_results_and_manifest_reproduce_exactly():
     ).hexdigest()
     assert manifest["results_bytes"] == results_path.stat().st_size
     checks = committed["checks"]
-    assert checks["total"] == 139555
+    assert checks["total"] == 211015
     assert checks["failures"] == 0
     expected = {
         "rule_axis": 84598,
@@ -46,6 +47,7 @@ def test_committed_results_and_manifest_reproduce_exactly():
         "periodic_seed": 21825,
         "slp_wrapper": 5372,
         "reductions": 1471,
+        "b3_audit": 71460,
     }
     for name, count in expected.items():
         battery = checks["batteries"][name]
@@ -189,10 +191,14 @@ def test_findings_and_claims_ledger():
     results = _load_results()
     findings = results["findings"]
     by_id = {f["id"]: f for f in findings}
-    assert set(by_id) == {f"B4-F{i}" for i in range(1, 9)}
+    assert set(by_id) == {f"B4-F{i}" for i in range(1, 14)}
     assert by_id["B4-F5"]["verdict"] == "pass_bounds/refuted_seed_encoding"
     assert by_id["B4-F4"]["verdict"] == "pass_refine/refuted_literal"
     assert by_id["B4-F2"]["verdict"] == "pass_local/open_binary_lift"
+    assert by_id["B4-F9"]["verdict"] == "pass"
+    assert by_id["B4-F10"]["verdict"] == "pass_bounded"
+    assert by_id["B4-F11"]["verdict"] == "conditional_pass_with_gaps"
+    assert "not_strong_reading" in by_id["B4-F12"]["verdict"]
 
     rows = list(csv.reader((LANE / "claims.tsv").open(), delimiter="\t"))
     header, body = rows[0], rows[1:]
@@ -200,7 +206,7 @@ def test_findings_and_claims_ledger():
         "id", "claim", "status", "evidence", "source", "assumptions",
         "strongest_objection", "owner", "round",
     ]
-    assert len(body) == 15
+    assert len(body) == 21
     assert all(len(row) == 9 for row in body)
     allowed = {
         "proved", "independently reproduced", "numerically supported",
@@ -213,5 +219,50 @@ def test_findings_and_claims_ledger():
     assert "independently reproduced" in statuses
     assert "proved" in statuses
     notes = (LANE / "notes.md").read_text()
-    assert "139,555 checks" in notes
+    assert "211,015 checks" in notes
     assert "seed=[0,1,0,1]" in notes
+    assert "B3 BlockCA" in notes
+    assert "degenerate" in notes
+
+
+def test_b3_blockca_followup_audit_spot_checks():
+    batteries = _load_results()["checks"]["batteries"]["b3_audit"]
+    assert batteries["checks"] == 71460
+    assert batteries["failures"] == 0
+    enc = batteries["block_encoding"]
+    no_go = batteries["no_go"]
+    hard = batteries["hardness_structure"]
+    assert enc["checks"] == 19351 and enc["failures"] == 0
+    assert no_go["checks"] == 50953 and no_go["failures"] == 0
+    assert no_go["q3_q4_pairs_checked"] == 12288
+    assert no_go["witness_anf"]["3"]["max_anf_degree"] == 6
+    assert no_go["witness_anf"]["4"]["max_anf_degree"] == 2
+    assert hard["degenerate_tm_anf_degree"] == 1
+    assert hard["circuit_anf_degrees"]["not1"]["max_anf_degree"] == 10
+    assert hard["circuit_anf_degrees"]["nand2"]["max_anf_degree"] == 13
+    assert hard["block_seed_padding"]["block_slp_nodes"] == 64
+    assert hard["block_seed_padding"]["binary_slp_nodes"] == 70
+    assert hard["block_seed_padding"]["width_bits"] == 2 ** 32
+    # Direct independent spot checks of the no-go witness and degenerate TM.
+    codes = (0, 1, 2)
+    out0 = b3_audit.ind_center_block_after_binary_step((0, 0, 0), codes, 2, 0)
+    out1 = b3_audit.ind_center_block_after_binary_step((1, 0, 0), codes, 2, 0)
+    assert out0 == out1  # symbols 0 and 1 share the last (MSB) bit 0
+    # Degenerate identity-move TM compiles to an affine block rule.
+    from experiments.round7b_hardness import ca_core as r7ca
+
+    tm = r7ca.TM(2, 1, {(0, 0): (0, 0, 0), (0, 1): (0, 1, 0)}, 0, frozenset())
+    q = r7ca.tm_ca_alphabet_size(tm)
+    assert q == 4 and ac.ceil_log2(q) == 2
+    rule_fn = lambda l, c, r: ac.ind_ca_rule(tm, l, c, r)
+    assert b3_audit.ind_block_rule_anf_max_degree(q, 2, rule_fn) == 1
+    # q=3 L=2 injection count and an unused-code default check.
+    assert len(list(__import__("itertools").permutations(range(4), 3))) == 24
+    assert b3_audit.ind_block_rule(3, 2, lambda l, c, r: (l + c + r) % 3,
+                                   3, 0, 0) == 0
+    # Small block-SLP bit recoding exactness.
+    block_slp = r7slp.slp_seed_padding([1, 2, 3], 0, 32)
+    bit_slp = b3_audit.ind_recode_block_slp(block_slp, 4)
+    assert ac.ind_expand(bit_slp) == b3_audit.ind_encode_bits(
+        ac.ind_expand(block_slp), 4
+    )

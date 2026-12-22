@@ -1,0 +1,918 @@
+{
+  "all_checks_passed": true,
+  "bus_bridge": {
+    "all_passed": true,
+    "controllers": 5,
+    "mealy_interface_embedding_checks": 6,
+    "mealy_interface_embedding_equal": 6,
+    "observation_mismatches": 0,
+    "regions": 4,
+    "solution_case_checks": 24,
+    "solution_mismatches": 0,
+    "trace_cases": 20,
+    "trace_mismatches": 0,
+    "well_defined_checks": 20,
+    "well_defined_mismatches": 0
+  },
+  "checks": {
+    "accounting_nonexpansion": true,
+    "asymptotic_separation": true,
+    "bus_bridge_all_passed": true,
+    "clock_accounting_relations": true,
+    "delayed_all_unique": true,
+    "distributional_uniform_separation": true,
+    "exhaustive_scan_all_zero_violations": true,
+    "global_vs_reachable_well_defined_witness": true,
+    "horizon_stationary_separation": true,
+    "quotient_gap_witness": true,
+    "raw_feedback_noncongruence": true,
+    "zero_delay_histogram_trichotomy": true
+  },
+  "exhaustive_scan": {
+    "all_cost_violations_zero": true,
+    "all_direct_samples_equal": true,
+    "all_hierarchy_violations_zero": true,
+    "catalogue_size": 2601,
+    "congruence_rows": [
+      {
+        "closed_violation_groups": 0,
+        "closed_violation_pairs": 0,
+        "congruence_holds_on_scan": true,
+        "context": "fb_obs_coarse",
+        "controller_observation_respecting": true,
+        "open_profile_groups": 148
+      },
+      {
+        "closed_violation_groups": 0,
+        "closed_violation_pairs": 0,
+        "congruence_holds_on_scan": true,
+        "context": "fb_raw_full",
+        "controller_observation_respecting": true,
+        "open_profile_groups": 873
+      },
+      {
+        "closed_violation_groups": 132,
+        "closed_violation_pairs": 45570,
+        "congruence_holds_on_scan": false,
+        "context": "fb_raw_coarse",
+        "controller_observation_respecting": false,
+        "open_profile_groups": 148
+      }
+    ],
+    "contexts": [
+      "open_full",
+      "open_coarse",
+      "fb_obs_coarse",
+      "fb_raw_coarse",
+      "fb_raw_full"
+    ],
+    "inputs": [
+      0,
+      1
+    ],
+    "interface_testing_violations_zero": true,
+    "obs_respecting_congruence_holds": true,
+    "observation_maps": {
+      "coarse": {
+        "0": 0,
+        "1": 0,
+        "2": 1
+      },
+      "full": {
+        "0": 0,
+        "1": 1,
+        "2": 2
+      }
+    },
+    "outputs": [
+      0,
+      1,
+      2
+    ],
+    "raw_partial_feedback_noncongruence_observed": true,
+    "summaries": [
+      {
+        "context": "open_full",
+        "cost_violations": 0,
+        "direct_sample_mismatches": 0,
+        "direct_sample_pairs": 24,
+        "hierarchy_violations": 0,
+        "interface_testing_violations": 0,
+        "machines": 2601,
+        "min_states_distribution": {
+          "1": 9,
+          "2": 864
+        },
+        "mode": "stationary",
+        "profile_groups": 873,
+        "response_equal_pairs": 42768,
+        "strict_arb_lt_quot_cases": 0
+      },
+      {
+        "context": "open_full",
+        "cost_violations": 0,
+        "direct_sample_mismatches": 0,
+        "direct_sample_pairs": 24,
+        "hierarchy_violations": 0,
+        "interface_testing_violations": 0,
+        "machines": 2601,
+        "min_states_distribution": {
+          "1": 9,
+          "2": 216
+        },
+        "mode": "horizon_2",
+        "profile_groups": 225,
+        "response_equal_pairs": 47952,
+        "strict_arb_lt_quot_cases": 0
+      },
+      {
+        "context": "open_coarse",
+        "cost_violations": 0,
+        "direct_sample_mismatches": 0,
+        "direct_sample_pairs": 24,
+        "hierarchy_violations": 0,
+        "interface_testing_violations": 0,
+        "machines": 2601,
+        "min_states_distribution": {
+          "1": 4,
+          "2": 144
+        },
+        "mode": "stationary",
+        "profile_groups": 148,
+        "response_equal_pairs": 298520,
+        "strict_arb_lt_quot_cases": 384
+      },
+      {
+        "context": "open_coarse",
+        "cost_violations": 0,
+        "direct_sample_mismatches": 0,
+        "direct_sample_pairs": 24,
+        "hierarchy_violations": 0,
+        "interface_testing_violations": 0,
+        "machines": 2601,
+        "min_states_distribution": {
+          "1": 4,
+          "2": 36
+        },
+        "mode": "horizon_2",
+        "profile_groups": 40,
+        "response_equal_pairs": 322712,
+        "strict_arb_lt_quot_cases": 384
+      },
+      {
+        "context": "fb_obs_coarse",
+        "cost_violations": 0,
+        "direct_sample_mismatches": 0,
+        "direct_sample_pairs": 24,
+        "hierarchy_violations": 0,
+        "interface_testing_violations": 0,
+        "machines": 2601,
+        "min_states_distribution": {
+          "1": 4,
+          "2": 144
+        },
+        "mode": "stationary",
+        "profile_groups": 148,
+        "response_equal_pairs": 298520,
+        "strict_arb_lt_quot_cases": 384
+      },
+      {
+        "context": "fb_obs_coarse",
+        "cost_violations": 0,
+        "direct_sample_mismatches": 0,
+        "direct_sample_pairs": 24,
+        "hierarchy_violations": 0,
+        "interface_testing_violations": 0,
+        "machines": 2601,
+        "min_states_distribution": {
+          "1": 4,
+          "2": 36
+        },
+        "mode": "horizon_2",
+        "profile_groups": 40,
+        "response_equal_pairs": 322712,
+        "strict_arb_lt_quot_cases": 384
+      },
+      {
+        "context": "fb_raw_coarse",
+        "cost_violations": 0,
+        "direct_sample_mismatches": 0,
+        "direct_sample_pairs": 24,
+        "hierarchy_violations": 0,
+        "interface_testing_violations": 0,
+        "machines": 2601,
+        "min_states_distribution": {
+          "1": 6,
+          "2": 536
+        },
+        "mode": "stationary",
+        "profile_groups": 542,
+        "response_equal_pairs": 254974,
+        "strict_arb_lt_quot_cases": 304
+      },
+      {
+        "context": "fb_raw_coarse",
+        "cost_violations": 0,
+        "direct_sample_mismatches": 0,
+        "direct_sample_pairs": 24,
+        "hierarchy_violations": 0,
+        "interface_testing_violations": 0,
+        "machines": 2601,
+        "min_states_distribution": {
+          "1": 6,
+          "2": 40
+        },
+        "mode": "horizon_2",
+        "profile_groups": 46,
+        "response_equal_pairs": 296438,
+        "strict_arb_lt_quot_cases": 448
+      },
+      {
+        "context": "fb_raw_full",
+        "cost_violations": 0,
+        "direct_sample_mismatches": 0,
+        "direct_sample_pairs": 24,
+        "hierarchy_violations": 0,
+        "interface_testing_violations": 0,
+        "machines": 2601,
+        "min_states_distribution": {
+          "1": 9,
+          "2": 864
+        },
+        "mode": "stationary",
+        "profile_groups": 873,
+        "response_equal_pairs": 42768,
+        "strict_arb_lt_quot_cases": 0
+      },
+      {
+        "context": "fb_raw_full",
+        "cost_violations": 0,
+        "direct_sample_mismatches": 0,
+        "direct_sample_pairs": 24,
+        "hierarchy_violations": 0,
+        "interface_testing_violations": 0,
+        "machines": 2601,
+        "min_states_distribution": {
+          "1": 9,
+          "2": 216
+        },
+        "mode": "horizon_2",
+        "profile_groups": 225,
+        "response_equal_pairs": 47952,
+        "strict_arb_lt_quot_cases": 0
+      }
+    ]
+  },
+  "lane": "round8-c1-partial-feedback-theory",
+  "witnesses": {
+    "accounting_nonexpansion": {
+      "candidate_only_h2_costs_equal": true,
+      "initial_set_cost": {
+        "S0_{0,1}_states": 2,
+        "S0_{0}_states": 1
+      },
+      "initial_set_profile_sizes": {
+        "S0_{0,1}": 2,
+        "S0_{0}": 1
+      },
+      "initial_set_profiles_equal": false,
+      "one_state_can_match_two_initial_profile": false,
+      "one_state_candidate_count": 2,
+      "same_h2_profile": true,
+      "source_description_rows": {
+        "R_const0": {
+          "declared_program_entries": 1,
+          "declared_states": 1,
+          "h2_C_arb_states": 1,
+          "initial_entries": 1
+        },
+        "R_delay3": {
+          "declared_program_entries": 3,
+          "declared_states": 3,
+          "h2_C_arb_states": 1,
+          "initial_entries": 1
+        }
+      },
+      "total_source_plus_replacement_states": {
+        "R_const0": 2,
+        "R_delay3": 4
+      }
+    },
+    "asymptotic": {
+      "asymptotic_realization_min_states": 1,
+      "asymptotic_realization_witness": "R_const0",
+      "eventual_constant_const": 0,
+      "eventual_constant_step": 0,
+      "full_observed_trace_const_first_3": [
+        0,
+        0,
+        0
+      ],
+      "full_observed_trace_step_first_3": [
+        1,
+        0,
+        0
+      ],
+      "long_run_frequencies_const": {
+        "0": "1/1"
+      },
+      "long_run_frequencies_step": {
+        "0": "1/1"
+      },
+      "one_state_candidate_count": 2,
+      "one_state_valid_matches_for_step1_exact_stationary": 0,
+      "regions": [
+        "R_const0",
+        "R_step1_then_0"
+      ],
+      "stationary_costs": {
+        "R_const0": 1,
+        "R_step1_then_0": 2
+      }
+    },
+    "clock_accounting": {
+      "rows": [
+        {
+          "T": 1,
+          "accounting_relations": {
+            "free_bits_le_stationary": true,
+            "free_q_le_stationary": true,
+            "joint_entries_eq_stationary_entries": true,
+            "joint_states_ge_stationary_states": true,
+            "modular_bits_ge_stationary_bits": true,
+            "modular_entries_ge_stationary_entries": true,
+            "modular_states_ge_stationary_states": true,
+            "stationary_bits_le_free_plus_clock_bits": true
+          },
+          "chain_output_prefix": [
+            1,
+            1
+          ],
+          "clock_free_stationary": {
+            "bits": 0,
+            "entries": 1,
+            "states": 1
+          },
+          "explicit_phase_clock": {
+            "clock_bits": 1,
+            "clock_entries": 1,
+            "clock_events": 1,
+            "clock_states": 2,
+            "cyclic_clock_bits": 0,
+            "cyclic_clock_states": 1,
+            "joint_bits": 1,
+            "joint_entries": 1,
+            "joint_states": 2,
+            "modular_bits": 1,
+            "modular_entries": 2,
+            "modular_states": 3,
+            "tagged_alphabet_size": 2,
+            "tagged_region_bits": 0,
+            "tagged_region_entries": 1,
+            "tagged_region_states": 1
+          },
+          "feedback_phase_policy": {
+            "closed_loop_output_matches_chain": true,
+            "controller_bits": 0,
+            "controller_reachable_states": 1,
+            "controller_table_entries": 2,
+            "free_clock_policy_bits": 0,
+            "free_clock_policy_entries": 1,
+            "region_states": 1
+          },
+          "free_clock_layered": {
+            "b_free": 0,
+            "layer_entries": 1,
+            "q": 1,
+            "q_t": [
+              1
+            ]
+          }
+        },
+        {
+          "T": 2,
+          "accounting_relations": {
+            "free_bits_le_stationary": true,
+            "free_q_le_stationary": true,
+            "joint_entries_eq_stationary_entries": true,
+            "joint_states_ge_stationary_states": true,
+            "modular_bits_ge_stationary_bits": true,
+            "modular_entries_ge_stationary_entries": true,
+            "modular_states_ge_stationary_states": true,
+            "stationary_bits_le_free_plus_clock_bits": true
+          },
+          "chain_output_prefix": [
+            0,
+            1,
+            1
+          ],
+          "clock_free_stationary": {
+            "bits": 1,
+            "entries": 2,
+            "states": 2
+          },
+          "explicit_phase_clock": {
+            "clock_bits": 2,
+            "clock_entries": 2,
+            "clock_events": 2,
+            "clock_states": 3,
+            "cyclic_clock_bits": 1,
+            "cyclic_clock_states": 2,
+            "joint_bits": 2,
+            "joint_entries": 2,
+            "joint_states": 3,
+            "modular_bits": 2,
+            "modular_entries": 4,
+            "modular_states": 4,
+            "tagged_alphabet_size": 4,
+            "tagged_region_bits": 0,
+            "tagged_region_entries": 2,
+            "tagged_region_states": 1
+          },
+          "feedback_phase_policy": {
+            "closed_loop_output_matches_chain": true,
+            "controller_bits": 1,
+            "controller_reachable_states": 2,
+            "controller_table_entries": 4,
+            "free_clock_policy_bits": 0,
+            "free_clock_policy_entries": 2,
+            "region_states": 1
+          },
+          "free_clock_layered": {
+            "b_free": 0,
+            "layer_entries": 2,
+            "q": 1,
+            "q_t": [
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "T": 3,
+          "accounting_relations": {
+            "free_bits_le_stationary": true,
+            "free_q_le_stationary": true,
+            "joint_entries_eq_stationary_entries": true,
+            "joint_states_ge_stationary_states": true,
+            "modular_bits_ge_stationary_bits": true,
+            "modular_entries_ge_stationary_entries": true,
+            "modular_states_ge_stationary_states": true,
+            "stationary_bits_le_free_plus_clock_bits": true
+          },
+          "chain_output_prefix": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "clock_free_stationary": {
+            "bits": 2,
+            "entries": 3,
+            "states": 3
+          },
+          "explicit_phase_clock": {
+            "clock_bits": 2,
+            "clock_entries": 3,
+            "clock_events": 3,
+            "clock_states": 4,
+            "cyclic_clock_bits": 2,
+            "cyclic_clock_states": 3,
+            "joint_bits": 2,
+            "joint_entries": 3,
+            "joint_states": 4,
+            "modular_bits": 2,
+            "modular_entries": 6,
+            "modular_states": 5,
+            "tagged_alphabet_size": 6,
+            "tagged_region_bits": 0,
+            "tagged_region_entries": 3,
+            "tagged_region_states": 1
+          },
+          "feedback_phase_policy": {
+            "closed_loop_output_matches_chain": true,
+            "controller_bits": 2,
+            "controller_reachable_states": 3,
+            "controller_table_entries": 6,
+            "free_clock_policy_bits": 0,
+            "free_clock_policy_entries": 3,
+            "region_states": 1
+          },
+          "free_clock_layered": {
+            "b_free": 0,
+            "layer_entries": 3,
+            "q": 1,
+            "q_t": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "T": 4,
+          "accounting_relations": {
+            "free_bits_le_stationary": true,
+            "free_q_le_stationary": true,
+            "joint_entries_eq_stationary_entries": true,
+            "joint_states_ge_stationary_states": true,
+            "modular_bits_ge_stationary_bits": true,
+            "modular_entries_ge_stationary_entries": true,
+            "modular_states_ge_stationary_states": true,
+            "stationary_bits_le_free_plus_clock_bits": true
+          },
+          "chain_output_prefix": [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "clock_free_stationary": {
+            "bits": 2,
+            "entries": 4,
+            "states": 4
+          },
+          "explicit_phase_clock": {
+            "clock_bits": 3,
+            "clock_entries": 4,
+            "clock_events": 4,
+            "clock_states": 5,
+            "cyclic_clock_bits": 2,
+            "cyclic_clock_states": 4,
+            "joint_bits": 3,
+            "joint_entries": 4,
+            "joint_states": 5,
+            "modular_bits": 3,
+            "modular_entries": 8,
+            "modular_states": 6,
+            "tagged_alphabet_size": 8,
+            "tagged_region_bits": 0,
+            "tagged_region_entries": 4,
+            "tagged_region_states": 1
+          },
+          "feedback_phase_policy": {
+            "closed_loop_output_matches_chain": true,
+            "controller_bits": 2,
+            "controller_reachable_states": 4,
+            "controller_table_entries": 8,
+            "free_clock_policy_bits": 0,
+            "free_clock_policy_entries": 4,
+            "region_states": 1
+          },
+          "free_clock_layered": {
+            "b_free": 0,
+            "layer_entries": 4,
+            "q": 1,
+            "q_t": [
+              1,
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    "distributional": {
+      "input_law": "iid fair binary",
+      "law_rows": [
+        {
+          "both_output_marginals_uniform": true,
+          "joint_law_total_variation": "1/1",
+          "length": 1,
+          "output_marginal_total_variation": "0/1",
+          "support_size": 2
+        },
+        {
+          "both_output_marginals_uniform": true,
+          "joint_law_total_variation": "1/1",
+          "length": 2,
+          "output_marginal_total_variation": "0/1",
+          "support_size": 4
+        },
+        {
+          "both_output_marginals_uniform": true,
+          "joint_law_total_variation": "1/1",
+          "length": 3,
+          "output_marginal_total_variation": "0/1",
+          "support_size": 8
+        },
+        {
+          "both_output_marginals_uniform": true,
+          "joint_law_total_variation": "1/1",
+          "length": 4,
+          "output_marginal_total_variation": "0/1",
+          "support_size": 16
+        }
+      ],
+      "one_state_can_realize_uniform_output_marginal": true,
+      "one_state_candidate_count": 4,
+      "one_state_valid_matches_for_parity": 0,
+      "pointwise_word_00_not_a": [
+        1,
+        1
+      ],
+      "pointwise_word_00_parity": [
+        0,
+        0
+      ],
+      "regions": [
+        "R_not_a",
+        "R_parity_accumulate"
+      ],
+      "stationary_bits": {
+        "R_not_a": 0,
+        "R_parity_accumulate": 1
+      },
+      "stationary_costs": {
+        "R_not_a": 1,
+        "R_parity_accumulate": 2
+      }
+    },
+    "feedback_well_defined": {
+      "delayed_all_unique": true,
+      "delayed_total_cases": 8,
+      "delayed_unique_cases": 8,
+      "one_state_region_count": 4,
+      "per_controller_histograms": {
+        "const0": {
+          "1": 4
+        },
+        "const1": {
+          "1": 4
+        },
+        "id": {
+          "0": 1,
+          "1": 2,
+          "2": 1
+        },
+        "neg": {
+          "0": 1,
+          "1": 2,
+          "2": 1
+        }
+      },
+      "unreachable_bad_global_well_defined": false,
+      "unreachable_bad_initial_variants": [
+        {
+          "initial": [
+            0
+          ],
+          "initial_solution_sets": [
+            {
+              "initial_state": 0,
+              "solutions": [
+                [
+                  0,
+                  0
+                ]
+              ]
+            }
+          ],
+          "label": "initial_{0}",
+          "obstruction_count": 0,
+          "reachable_states": 1,
+          "well_defined_on_reachable": true
+        },
+        {
+          "initial": [
+            1
+          ],
+          "initial_solution_sets": [
+            {
+              "initial_state": 1,
+              "solutions": []
+            }
+          ],
+          "label": "initial_{1}",
+          "obstruction_count": 1,
+          "reachable_states": 1,
+          "well_defined_on_reachable": false
+        },
+        {
+          "initial": [
+            0,
+            1
+          ],
+          "initial_solution_sets": [
+            {
+              "initial_state": 0,
+              "solutions": [
+                [
+                  0,
+                  0
+                ]
+              ]
+            },
+            {
+              "initial_state": 1,
+              "solutions": []
+            }
+          ],
+          "label": "initial_{0,1}",
+          "obstruction_count": 1,
+          "reachable_states": 2,
+          "well_defined_on_reachable": false
+        }
+      ],
+      "zero_delay_cases": 16,
+      "zero_delay_controller_count": 4,
+      "zero_delay_solution_size_histogram": {
+        "0": 2,
+        "1": 12,
+        "2": 2
+      }
+    },
+    "horizon_stationary": {
+      "const_output_sequence": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "delay_output_sequence": [
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "enumerated_tiny_candidates": {
+        "one_state": 2,
+        "two_state": 32
+      },
+      "h2_C_arb_states_const": 1,
+      "h2_C_arb_states_delay": 1,
+      "h2_one_state_matches_delay": 1,
+      "horizon": 2,
+      "no_one_or_two_state_stationary_replacement_for_delay": true,
+      "observed_h3_const": [
+        0,
+        0,
+        0
+      ],
+      "observed_h3_delay": [
+        0,
+        0,
+        1
+      ],
+      "profiles_equal_h2": true,
+      "profiles_equal_h3": false,
+      "stationary_C_arb_states_const": 1,
+      "stationary_C_arb_states_delay": 3,
+      "stationary_bits_const": 0,
+      "stationary_bits_delay": 2,
+      "stationary_source_cost_const": 1,
+      "stationary_source_cost_delay": 3
+    },
+    "quotient_gap": {
+      "contexts": {
+        "feedback_obs_respecting": {
+          "C_arb_bits": 1,
+          "C_arb_states": 2,
+          "C_quot_bits": 2,
+          "C_quot_states": 3,
+          "quotient_cost": {
+            "persistent_bits": 2,
+            "program_entries": 6,
+            "quotient_total_classes": 3,
+            "reachable_states": 3
+          },
+          "replacement_cost": {
+            "controller_reachable_states": 2,
+            "controller_table_entries": 8,
+            "observation_map_entries": 3,
+            "persistent_bits": 1,
+            "program_entries": 4,
+            "reachable_states": 2,
+            "read_values": 2
+          },
+          "source_cost": {
+            "controller_reachable_states": 2,
+            "controller_table_entries": 8,
+            "observation_map_entries": 3,
+            "persistent_bits": 2,
+            "program_entries": 6,
+            "reachable_states": 3,
+            "read_values": 2
+          },
+          "source_profile_equals_replacement_h2": true,
+          "source_profile_equals_replacement_stationary": true,
+          "strict_gap": true
+        },
+        "open_partial": {
+          "C_arb_bits": 1,
+          "C_arb_states": 2,
+          "C_quot_bits": 2,
+          "C_quot_states": 3,
+          "quotient_cost": {
+            "persistent_bits": 2,
+            "program_entries": 6,
+            "quotient_total_classes": 3,
+            "reachable_states": 3
+          },
+          "replacement_cost": {
+            "controller_reachable_states": 1,
+            "controller_table_entries": 6,
+            "observation_map_entries": 3,
+            "persistent_bits": 1,
+            "program_entries": 4,
+            "reachable_states": 2,
+            "read_values": 3
+          },
+          "source_cost": {
+            "controller_reachable_states": 1,
+            "controller_table_entries": 6,
+            "observation_map_entries": 3,
+            "persistent_bits": 2,
+            "program_entries": 6,
+            "reachable_states": 3,
+            "read_values": 3
+          },
+          "source_profile_equals_replacement_h2": true,
+          "source_profile_equals_replacement_stationary": true,
+          "strict_gap": true
+        }
+      },
+      "controller_observation_respecting": true,
+      "feedback_globally_well_defined": true,
+      "full_interface_quotient_classes": 3,
+      "full_interface_quotient_classes_detail": {
+        "0": 2,
+        "1": 0,
+        "2": 1
+      },
+      "hierarchy_holds": true,
+      "observation_map": {
+        "h0": "__HIDDEN__",
+        "h1": "__HIDDEN__",
+        "v": 0
+      },
+      "one_state_candidate_count": 9,
+      "one_state_valid_matches_by_context": {
+        "feedback_obs_respecting": 0,
+        "open_partial": 0
+      },
+      "quotient_state_count": 3,
+      "replacement_name": "M2_hidden_collapsed",
+      "source_hidden_states_reachable": true,
+      "source_name": "R_hidden_branch",
+      "source_reachable_states_all": 3
+    },
+    "raw_feedback_noncongruence": {
+      "obs_controller_observation_respecting": true,
+      "obs_controller_strictly_causal": true,
+      "obs_feedback_profiles_equal_h2": true,
+      "observation_map": {
+        "0": "__HIDDEN__",
+        "1": "__HIDDEN__",
+        "2": 0
+      },
+      "open_loop_profiles_equal_h2": true,
+      "open_loop_profiles_equal_stationary": true,
+      "raw_controller_observation_respecting": false,
+      "raw_controller_strictly_causal": true,
+      "raw_feedback_profiles_equal_h2": false,
+      "regions": [
+        "R1_hidden_raw_0",
+        "R2_hidden_raw_1"
+      ],
+      "traces_word_0_0": {
+        "R1_hidden_raw_0": {
+          "obs_feedback_trace": [
+            "__HIDDEN__",
+            "__HIDDEN__"
+          ],
+          "open_hidden_trace": [
+            "__HIDDEN__",
+            "__HIDDEN__"
+          ],
+          "raw_feedback_trace": [
+            "__HIDDEN__",
+            "__HIDDEN__"
+          ]
+        },
+        "R2_hidden_raw_1": {
+          "obs_feedback_trace": [
+            "__HIDDEN__",
+            "__HIDDEN__"
+          ],
+          "open_hidden_trace": [
+            "__HIDDEN__",
+            "__HIDDEN__"
+          ],
+          "raw_feedback_trace": [
+            "__HIDDEN__",
+            0
+          ]
+        }
+      },
+      "word": [
+        0,
+        0
+      ]
+    }
+  }
+}

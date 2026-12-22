@@ -1,0 +1,728 @@
+{
+  "boundaries": {
+    "affine_nonzero_initial_linear": {
+      "M_rows": [
+        7,
+        1,
+        2
+      ],
+      "N_rows": [
+        0,
+        0,
+        0
+      ],
+      "P_rows": [
+        1,
+        2,
+        4
+      ],
+      "Q_rows": [
+        0,
+        0,
+        0
+      ],
+      "c_offset": 1,
+      "difference_span_dimension": 3,
+      "difference_span_predicted_c_arb_bits": 3,
+      "difference_span_predicted_c_arb_states": 8,
+      "exact_c_arb_bits": 2,
+      "exact_c_arb_states": 4,
+      "exact_c_quot_bits": 2,
+      "exact_c_quot_states": 4,
+      "n_dimension": 3,
+      "naive_formulas_fail": true,
+      "name": "affine_nonzero_initial_linear",
+      "observability_rank_on_difference_span": 3,
+      "reachable_count": 4,
+      "reachable_states": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "round5b_zero_initial_W_dimension": 0,
+      "round5b_zero_initial_predicted_c_arb_states": 1
+    },
+    "unary_dc": {
+      "exact_c_arb_bits": 0,
+      "exact_c_arb_states": 1,
+      "exact_c_quot_bits": 1,
+      "exact_c_quot_states": 2,
+      "has_dc": true,
+      "literal_p": 1,
+      "literal_p_plus_q": 2,
+      "literal_q": 1,
+      "name": "unary_dc_boundary",
+      "observed_stream_prefix": [
+        "A",
+        "DC"
+      ]
+    },
+    "unary_hidden_input_cquot_pair": {
+      "distinct": {
+        "exact_c_arb_bits": 0,
+        "exact_c_arb_states": 1,
+        "exact_c_quot_bits": 1,
+        "exact_c_quot_states": 2,
+        "n": 2,
+        "p_obs": 0,
+        "predicted_c_arb_states": 1,
+        "predicted_c_quot_states": null,
+        "q_obs": 1
+      },
+      "same": {
+        "exact_c_arb_bits": 0,
+        "exact_c_arb_states": 1,
+        "exact_c_quot_bits": 0,
+        "exact_c_quot_states": 1,
+        "n": 2,
+        "p_obs": 0,
+        "predicted_c_arb_states": 1,
+        "predicted_c_quot_states": null,
+        "q_obs": 1
+      }
+    }
+  },
+  "definitions_of_cheap": {
+    "horizon_cheap": "bounded observed-prefix/simulation horizon (delay no-go inherited from Round 5B)",
+    "one_way_cheap": "summary of one party's part sent to a predictor who also sees the other party's part",
+    "query_cheap": "deterministic oracle algorithm on transition/output table entries with q(n) queries",
+    "size_cheap": "summary has s(n) bits; centrally with full access ceil(log2 n) bits always suffices, so nontrivial size lower bounds are one-sided/distributed (see one_way_communication)",
+    "time_cheap": "polynomial time in explicit table size; no DC is polynomial, free-DC cover is NP-hard (inherited)"
+  },
+  "lane": "round6-l3-compact-predictors",
+  "model": {
+    "arithmetic": "exact integer/table computations; no floating point or sampling",
+    "context": "one-state open-loop partial-observation context (allowed_inputs, mu), unbounded horizon",
+    "costs": "C_arb (arbitrary total deterministic replacement) and C_quot (coarsest full-interface Mealy quotient represented on active-reachable states); bits=ceil(log2 states)",
+    "region": "total deterministic Mealy machine"
+  },
+  "one_way_communication": {
+    "index_family": [
+      {
+        "all_rows_distinct": true,
+        "distinct_rows": 2,
+        "instances": 2,
+        "k": 1,
+        "mismatches": 0,
+        "n_states": 2,
+        "one_way_message_lower_bound_bits": 1,
+        "one_way_message_upper_bound_bits": 1
+      },
+      {
+        "all_rows_distinct": true,
+        "distinct_rows": 4,
+        "instances": 8,
+        "k": 2,
+        "mismatches": 0,
+        "n_states": 3,
+        "one_way_message_lower_bound_bits": 2,
+        "one_way_message_upper_bound_bits": 2
+      },
+      {
+        "all_rows_distinct": true,
+        "distinct_rows": 8,
+        "instances": 24,
+        "k": 3,
+        "mismatches": 0,
+        "n_states": 4,
+        "one_way_message_lower_bound_bits": 3,
+        "one_way_message_upper_bound_bits": 3
+      },
+      {
+        "all_rows_distinct": true,
+        "distinct_rows": 16,
+        "instances": 64,
+        "k": 4,
+        "mismatches": 0,
+        "n_states": 5,
+        "one_way_message_lower_bound_bits": 4,
+        "one_way_message_upper_bound_bits": 4
+      }
+    ],
+    "proved": "deterministic one-way Alice->Bob complexity of exact C_arb or C_quot prediction on the INDEX family is exactly k=n-1 bits; direction Bob->Alice is only ceil(log2 k) bits"
+  },
+  "query_lower_bound": {
+    "exact_minimax": {
+      "full_binary_n2_exact_queries": 6,
+      "unary_binary_n2_exact_queries": 3,
+      "unary_binary_n3_exact_queries": 6
+    },
+    "full_observation_chain": [
+      {
+        "all_variants_change_cost": true,
+        "base_c_arb_bits": 1,
+        "base_c_arb_states": 2,
+        "base_c_quot_states": 2,
+        "critical_entries": 2,
+        "n": 2,
+        "variants": [
+          {
+            "c_arb_bits": 0,
+            "c_arb_states": 1,
+            "c_quot_states": 1,
+            "entry_kind": "delta_0",
+            "index": 0
+          },
+          {
+            "c_arb_bits": 0,
+            "c_arb_states": 1,
+            "c_quot_states": 1,
+            "entry_kind": "lambda_1",
+            "index": 1
+          }
+        ]
+      },
+      {
+        "all_variants_change_cost": true,
+        "base_c_arb_bits": 2,
+        "base_c_arb_states": 3,
+        "base_c_quot_states": 3,
+        "critical_entries": 3,
+        "n": 3,
+        "variants": [
+          {
+            "c_arb_bits": 0,
+            "c_arb_states": 1,
+            "c_quot_states": 1,
+            "entry_kind": "delta_0",
+            "index": 0
+          },
+          {
+            "c_arb_bits": 0,
+            "c_arb_states": 1,
+            "c_quot_states": 1,
+            "entry_kind": "delta_0",
+            "index": 1
+          },
+          {
+            "c_arb_bits": 0,
+            "c_arb_states": 1,
+            "c_quot_states": 1,
+            "entry_kind": "lambda_1",
+            "index": 2
+          }
+        ]
+      },
+      {
+        "all_variants_change_cost": true,
+        "base_c_arb_bits": 2,
+        "base_c_arb_states": 4,
+        "base_c_quot_states": 4,
+        "critical_entries": 4,
+        "n": 4,
+        "variants": [
+          {
+            "c_arb_bits": 0,
+            "c_arb_states": 1,
+            "c_quot_states": 1,
+            "entry_kind": "delta_0",
+            "index": 0
+          },
+          {
+            "c_arb_bits": 0,
+            "c_arb_states": 1,
+            "c_quot_states": 1,
+            "entry_kind": "delta_0",
+            "index": 1
+          },
+          {
+            "c_arb_bits": 0,
+            "c_arb_states": 1,
+            "c_quot_states": 1,
+            "entry_kind": "delta_0",
+            "index": 2
+          },
+          {
+            "c_arb_bits": 0,
+            "c_arb_states": 1,
+            "c_quot_states": 1,
+            "entry_kind": "lambda_1",
+            "index": 3
+          }
+        ]
+      },
+      {
+        "all_variants_change_cost": true,
+        "base_c_arb_bits": 3,
+        "base_c_arb_states": 5,
+        "base_c_quot_states": 5,
+        "critical_entries": 5,
+        "n": 5,
+        "variants": [
+          {
+            "c_arb_bits": 0,
+            "c_arb_states": 1,
+            "c_quot_states": 1,
+            "entry_kind": "delta_0",
+            "index": 0
+          },
+          {
+            "c_arb_bits": 0,
+            "c_arb_states": 1,
+            "c_quot_states": 1,
+            "entry_kind": "delta_0",
+            "index": 1
+          },
+          {
+            "c_arb_bits": 0,
+            "c_arb_states": 1,
+            "c_quot_states": 1,
+            "entry_kind": "delta_0",
+            "index": 2
+          },
+          {
+            "c_arb_bits": 0,
+            "c_arb_states": 1,
+            "c_quot_states": 1,
+            "entry_kind": "delta_0",
+            "index": 3
+          },
+          {
+            "c_arb_bits": 0,
+            "c_arb_states": 1,
+            "c_quot_states": 1,
+            "entry_kind": "lambda_1",
+            "index": 4
+          }
+        ]
+      },
+      {
+        "all_variants_change_cost": true,
+        "base_c_arb_bits": 3,
+        "base_c_arb_states": 6,
+        "base_c_quot_states": 6,
+        "critical_entries": 6,
+        "n": 6,
+        "variants": [
+          {
+            "c_arb_bits": 0,
+            "c_arb_states": 1,
+            "c_quot_states": 1,
+            "entry_kind": "delta_0",
+            "index": 0
+          },
+          {
+            "c_arb_bits": 0,
+            "c_arb_states": 1,
+            "c_quot_states": 1,
+            "entry_kind": "delta_0",
+            "index": 1
+          },
+          {
+            "c_arb_bits": 0,
+            "c_arb_states": 1,
+            "c_quot_states": 1,
+            "entry_kind": "delta_0",
+            "index": 2
+          },
+          {
+            "c_arb_bits": 0,
+            "c_arb_states": 1,
+            "c_quot_states": 1,
+            "entry_kind": "delta_0",
+            "index": 3
+          },
+          {
+            "c_arb_bits": 0,
+            "c_arb_states": 1,
+            "c_quot_states": 1,
+            "entry_kind": "delta_0",
+            "index": 4
+          },
+          {
+            "c_arb_bits": 0,
+            "c_arb_states": 1,
+            "c_quot_states": 1,
+            "entry_kind": "lambda_1",
+            "index": 5
+          }
+        ]
+      },
+      {
+        "all_variants_change_cost": true,
+        "base_c_arb_bits": 3,
+        "base_c_arb_states": 7,
+        "base_c_quot_states": 7,
+        "critical_entries": 7,
+        "n": 7,
+        "variants": [
+          {
+            "c_arb_bits": 0,
+            "c_arb_states": 1,
+            "c_quot_states": 1,
+            "entry_kind": "delta_0",
+            "index": 0
+          },
+          {
+            "c_arb_bits": 0,
+            "c_arb_states": 1,
+            "c_quot_states": 1,
+            "entry_kind": "delta_0",
+            "index": 1
+          },
+          {
+            "c_arb_bits": 0,
+            "c_arb_states": 1,
+            "c_quot_states": 1,
+            "entry_kind": "delta_0",
+            "index": 2
+          },
+          {
+            "c_arb_bits": 0,
+            "c_arb_states": 1,
+            "c_quot_states": 1,
+            "entry_kind": "delta_0",
+            "index": 3
+          },
+          {
+            "c_arb_bits": 0,
+            "c_arb_states": 1,
+            "c_quot_states": 1,
+            "entry_kind": "delta_0",
+            "index": 4
+          },
+          {
+            "c_arb_bits": 0,
+            "c_arb_states": 1,
+            "c_quot_states": 1,
+            "entry_kind": "delta_0",
+            "index": 5
+          },
+          {
+            "c_arb_bits": 0,
+            "c_arb_states": 1,
+            "c_quot_states": 1,
+            "entry_kind": "lambda_1",
+            "index": 6
+          }
+        ]
+      }
+    ],
+    "proved_bounds": {
+      "general_n": "n <= Q(n) <= 4n table-entry queries (both C_arb and C_quot); no sublinear-query exact predictor",
+      "n2_exact": "full binary Q(2)=6; unary Q_unary(2)=3, Q_unary(3)=6 (exact minimax by exhaustive decision-tree DP)",
+      "unary_n": "n <= Q_unary(n) <= 2n table-entry queries for C_arb"
+    },
+    "unary_chain": [
+      {
+        "all_variants_change_cost": true,
+        "base_c_arb_bits": 1,
+        "base_c_arb_states": 2,
+        "base_c_quot_states": 2,
+        "critical_entries": 2,
+        "n": 2,
+        "variants": [
+          {
+            "c_arb_states": 1,
+            "c_quot_states": 1,
+            "entry_kind": "delta_0",
+            "index": 0
+          },
+          {
+            "c_arb_states": 1,
+            "c_quot_states": 1,
+            "entry_kind": "lambda_0",
+            "index": 1
+          }
+        ]
+      },
+      {
+        "all_variants_change_cost": true,
+        "base_c_arb_bits": 2,
+        "base_c_arb_states": 3,
+        "base_c_quot_states": 3,
+        "critical_entries": 3,
+        "n": 3,
+        "variants": [
+          {
+            "c_arb_states": 1,
+            "c_quot_states": 1,
+            "entry_kind": "delta_0",
+            "index": 0
+          },
+          {
+            "c_arb_states": 1,
+            "c_quot_states": 1,
+            "entry_kind": "delta_0",
+            "index": 1
+          },
+          {
+            "c_arb_states": 1,
+            "c_quot_states": 1,
+            "entry_kind": "lambda_0",
+            "index": 2
+          }
+        ]
+      },
+      {
+        "all_variants_change_cost": true,
+        "base_c_arb_bits": 2,
+        "base_c_arb_states": 4,
+        "base_c_quot_states": 4,
+        "critical_entries": 4,
+        "n": 4,
+        "variants": [
+          {
+            "c_arb_states": 1,
+            "c_quot_states": 1,
+            "entry_kind": "delta_0",
+            "index": 0
+          },
+          {
+            "c_arb_states": 1,
+            "c_quot_states": 1,
+            "entry_kind": "delta_0",
+            "index": 1
+          },
+          {
+            "c_arb_states": 1,
+            "c_quot_states": 1,
+            "entry_kind": "delta_0",
+            "index": 2
+          },
+          {
+            "c_arb_states": 1,
+            "c_quot_states": 1,
+            "entry_kind": "lambda_0",
+            "index": 3
+          }
+        ]
+      },
+      {
+        "all_variants_change_cost": true,
+        "base_c_arb_bits": 3,
+        "base_c_arb_states": 5,
+        "base_c_quot_states": 5,
+        "critical_entries": 5,
+        "n": 5,
+        "variants": [
+          {
+            "c_arb_states": 1,
+            "c_quot_states": 1,
+            "entry_kind": "delta_0",
+            "index": 0
+          },
+          {
+            "c_arb_states": 1,
+            "c_quot_states": 1,
+            "entry_kind": "delta_0",
+            "index": 1
+          },
+          {
+            "c_arb_states": 1,
+            "c_quot_states": 1,
+            "entry_kind": "delta_0",
+            "index": 2
+          },
+          {
+            "c_arb_states": 1,
+            "c_quot_states": 1,
+            "entry_kind": "delta_0",
+            "index": 3
+          },
+          {
+            "c_arb_states": 1,
+            "c_quot_states": 1,
+            "entry_kind": "lambda_0",
+            "index": 4
+          }
+        ]
+      },
+      {
+        "all_variants_change_cost": true,
+        "base_c_arb_bits": 3,
+        "base_c_arb_states": 6,
+        "base_c_quot_states": 6,
+        "critical_entries": 6,
+        "n": 6,
+        "variants": [
+          {
+            "c_arb_states": 1,
+            "c_quot_states": 1,
+            "entry_kind": "delta_0",
+            "index": 0
+          },
+          {
+            "c_arb_states": 1,
+            "c_quot_states": 1,
+            "entry_kind": "delta_0",
+            "index": 1
+          },
+          {
+            "c_arb_states": 1,
+            "c_quot_states": 1,
+            "entry_kind": "delta_0",
+            "index": 2
+          },
+          {
+            "c_arb_states": 1,
+            "c_quot_states": 1,
+            "entry_kind": "delta_0",
+            "index": 3
+          },
+          {
+            "c_arb_states": 1,
+            "c_quot_states": 1,
+            "entry_kind": "delta_0",
+            "index": 4
+          },
+          {
+            "c_arb_states": 1,
+            "c_quot_states": 1,
+            "entry_kind": "lambda_0",
+            "index": 5
+          }
+        ]
+      },
+      {
+        "all_variants_change_cost": true,
+        "base_c_arb_bits": 3,
+        "base_c_arb_states": 7,
+        "base_c_quot_states": 7,
+        "critical_entries": 7,
+        "n": 7,
+        "variants": [
+          {
+            "c_arb_states": 1,
+            "c_quot_states": 1,
+            "entry_kind": "delta_0",
+            "index": 0
+          },
+          {
+            "c_arb_states": 1,
+            "c_quot_states": 1,
+            "entry_kind": "delta_0",
+            "index": 1
+          },
+          {
+            "c_arb_states": 1,
+            "c_quot_states": 1,
+            "entry_kind": "delta_0",
+            "index": 2
+          },
+          {
+            "c_arb_states": 1,
+            "c_quot_states": 1,
+            "entry_kind": "delta_0",
+            "index": 3
+          },
+          {
+            "c_arb_states": 1,
+            "c_quot_states": 1,
+            "entry_kind": "delta_0",
+            "index": 4
+          },
+          {
+            "c_arb_states": 1,
+            "c_quot_states": 1,
+            "entry_kind": "delta_0",
+            "index": 5
+          },
+          {
+            "c_arb_states": 1,
+            "c_quot_states": 1,
+            "entry_kind": "lambda_0",
+            "index": 6
+          }
+        ]
+      }
+    ]
+  },
+  "unary_theorem": {
+    "examples": [
+      {
+        "exact_c_arb_bits": 0,
+        "exact_c_arb_states": 1,
+        "exact_c_quot_states": 1,
+        "matches": true,
+        "n": 1,
+        "name": "constant_zero",
+        "p_obs": 0,
+        "predicted_c_arb_states": 1,
+        "q_obs": 1,
+        "summary_bits": 2
+      },
+      {
+        "exact_c_arb_bits": 1,
+        "exact_c_arb_states": 2,
+        "exact_c_quot_states": 2,
+        "matches": true,
+        "n": 2,
+        "name": "period2_alternating",
+        "p_obs": 0,
+        "predicted_c_arb_states": 2,
+        "q_obs": 2,
+        "summary_bits": 4
+      },
+      {
+        "exact_c_arb_bits": 2,
+        "exact_c_arb_states": 4,
+        "exact_c_quot_states": 4,
+        "matches": true,
+        "n": 4,
+        "name": "preperiod2_period2",
+        "p_obs": 2,
+        "predicted_c_arb_states": 4,
+        "q_obs": 2,
+        "summary_bits": 6
+      },
+      {
+        "exact_c_arb_bits": 2,
+        "exact_c_arb_states": 4,
+        "exact_c_quot_states": 4,
+        "matches": true,
+        "n": 4,
+        "name": "unary_chain4",
+        "p_obs": 3,
+        "predicted_c_arb_states": 4,
+        "q_obs": 1,
+        "summary_bits": 6
+      }
+    ],
+    "exhaustive": [
+      {
+        "c_arb_mismatches": 0,
+        "c_quot_mismatches": 0,
+        "instances": 4,
+        "max_summary_bits": 2,
+        "max_trajectory_states": 1,
+        "n": 1,
+        "query_upper_bound_2n": 2,
+        "trajectory_states_le_n": true
+      },
+      {
+        "c_arb_mismatches": 0,
+        "c_quot_mismatches": 0,
+        "instances": 64,
+        "max_summary_bits": 4,
+        "max_trajectory_states": 2,
+        "n": 2,
+        "query_upper_bound_2n": 4,
+        "trajectory_states_le_n": true
+      },
+      {
+        "c_arb_mismatches": 0,
+        "c_quot_mismatches": 0,
+        "instances": 1296,
+        "max_summary_bits": 4,
+        "max_trajectory_states": 3,
+        "n": 3,
+        "query_upper_bound_2n": 6,
+        "trajectory_states_le_n": true
+      },
+      {
+        "c_arb_mismatches": 0,
+        "c_quot_mismatches": 0,
+        "instances": 32768,
+        "max_summary_bits": 6,
+        "max_trajectory_states": 4,
+        "n": 4,
+        "query_upper_bound_2n": 8,
+        "trajectory_states_le_n": true
+      }
+    ],
+    "query_algorithm_upper_bound": "2n table-entry queries to follow the trajectory and detect the state repeat",
+    "summary_bits_formula": "2*ceil(log2(n+1)) bits for two integers p in [0,n], q in [1,n]"
+  }
+}

@@ -100,8 +100,8 @@ def test_results_deterministic_and_checks(committed_results, recomputed):
     assert checks["failed_names"] == []
     summary = committed_results["summary"]
     assert summary["hard_conflict_count"] == 0
-    assert summary["contract_violation_count"] == 1
-    assert summary["prohibited_phrase_unresolved_count"] == 1
+    assert summary["contract_violation_count"] == 0
+    assert summary["prohibited_phrase_unresolved_count"] == 0
     assert summary["provenance_mismatch_count"] == 0
 
 
@@ -295,10 +295,7 @@ def test_schema_manifest_provenance_and_lean(committed_results, recomputed):
         assert c["round_bad_rows"] == []
         assert c["ids_unique"] is True
     assert schema["total_claim_rows"] == 179
-    assert len(schema["contract_violations"]) == 1
-    cv = schema["contract_violations"][0]
-    assert cv["file"] == "experiments/round15_regulatory_mechanisms/claims.tsv"
-    assert len(cv["witness"]) == 8
+    assert schema["contract_violations"] == []
     assert len(schema["hygiene_deviations"]) == 8
     lean = schema["lean_check"]
     assert lean["verdict"] == "consistent"
@@ -328,15 +325,11 @@ def test_schema_manifest_provenance_and_lean(committed_results, recomputed):
 
 def test_overclaim_and_endogenous_audit(committed_results):
     oc = committed_results["overclaim_modality_audit"]
-    assert oc["prohibited_phrase_occurrences_total"] == 126
+    assert oc["prohibited_phrase_occurrences_total"] == 125
     assert oc["prohibited_phrase_occurrences_in_disclaimer_context"] == 125
-    assert len(oc["prohibited_phrase_unresolved"]) == 1
-    flag = oc["prohibited_phrase_unresolved"][0]
-    assert flag["file"] == "experiments/round15_minimal_conditions/claims.tsv"
-    assert flag["claim_id"] == "17"
-    assert flag["pattern"] == "first_thermostat"
-    assert oc["prohibited_phrase_verdict"] == "needs_qualification"
-    assert oc["proved_claim_count"] == 137
+    assert oc["prohibited_phrase_unresolved"] == []
+    assert oc["prohibited_phrase_verdict"] == "consistent"
+    assert oc["proved_claim_count"] == 144
     assert oc["unqualified_universal_or_asymptotic_claims"] == []
     assert all(
         v["mentions_bounded_or_caps"] and v["mentions_limitations"]
@@ -382,14 +375,14 @@ def test_convention_table_and_conflicts(committed_results):
     for c in conflicts:
         cverdicts[c["verdict"]] = cverdicts.get(c["verdict"], 0) + 1
     assert cverdicts == {
-        "consistent": 4,
+        "consistent": 8,
         "consistent_with_declared_scope": 9,
-        "needs_qualification": 7,
+        "needs_qualification": 3,
     }
     by_id = {c["id"]: c for c in conflicts}
-    assert by_id["CW-18"]["contract_violation"] is True
+    assert by_id["CW-18"]["contract_violation"] is False
     assert "8 of 15 rows" in by_id["CW-18"]["witness"]
-    assert by_id["CW-19"]["verdict"] == "needs_qualification"
+    assert by_id["CW-19"]["verdict"] == "consistent"
     ledger = committed_results["verdict_ledger"]
     assert len(ledger) == 38
     assert all(e["verdict"] != "conflict" for e in ledger)

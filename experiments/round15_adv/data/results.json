@@ -559,15 +559,8 @@
     ],
     "path": "experiments/round15_minimal_conditions/claims.tsv",
     "prohibited_negated": 0,
-    "prohibited_occurrences": 1,
-    "prohibited_unqualified": [
-     {
-      "context": "minimal structural requirements for a microscopic first thermostat (bounded): within the declared finite regulator class a candidate must have (i) nonempty target class a, (ii) a sensor partition ",
-      "id": "17",
-      "negated_context": false,
-      "pattern": "first thermostat"
-     }
-    ],
+    "prohibited_occurrences": 0,
+    "prohibited_unqualified": [],
     "rounds": [
      "15"
     ],
@@ -617,40 +610,7 @@
     "expected_owner_ok": true,
     "expected_round_ok": true,
     "header_ok": true,
-    "noncanonical_statuses": [
-     {
-      "id": "04",
-      "status": "proved within declared caps"
-     },
-     {
-      "id": "05",
-      "status": "independently reproduced within caps"
-     },
-     {
-      "id": "08",
-      "status": "proved within caps"
-     },
-     {
-      "id": "10",
-      "status": "proved within declared construct"
-     },
-     {
-      "id": "11",
-      "status": "proved within caps"
-     },
-     {
-      "id": "12",
-      "status": "proved within caps"
-     },
-     {
-      "id": "13",
-      "status": "proved finite horizons"
-     },
-     {
-      "id": "15",
-      "status": "proved within caps; classification bounded"
-     }
-    ],
+    "noncanonical_statuses": [],
     "owners": [
      "round15-regulatory-mechanisms"
     ],
@@ -742,61 +702,12 @@
    }
   ],
   "header_mismatches": [],
-  "noncanonical_statuses": [
-   {
-    "id": "04",
-    "path": "experiments/round15_regulatory_mechanisms/claims.tsv",
-    "status": "proved within declared caps"
-   },
-   {
-    "id": "05",
-    "path": "experiments/round15_regulatory_mechanisms/claims.tsv",
-    "status": "independently reproduced within caps"
-   },
-   {
-    "id": "08",
-    "path": "experiments/round15_regulatory_mechanisms/claims.tsv",
-    "status": "proved within caps"
-   },
-   {
-    "id": "10",
-    "path": "experiments/round15_regulatory_mechanisms/claims.tsv",
-    "status": "proved within declared construct"
-   },
-   {
-    "id": "11",
-    "path": "experiments/round15_regulatory_mechanisms/claims.tsv",
-    "status": "proved within caps"
-   },
-   {
-    "id": "12",
-    "path": "experiments/round15_regulatory_mechanisms/claims.tsv",
-    "status": "proved within caps"
-   },
-   {
-    "id": "13",
-    "path": "experiments/round15_regulatory_mechanisms/claims.tsv",
-    "status": "proved finite horizons"
-   },
-   {
-    "id": "15",
-    "path": "experiments/round15_regulatory_mechanisms/claims.tsv",
-    "status": "proved within caps; classification bounded"
-   }
-  ],
+  "noncanonical_statuses": [],
   "owner_mismatches": [],
   "round_mismatches": [],
   "total_rows": 179,
   "universal_word_flags": [],
-  "unqualified_prohibited": [
-   {
-    "context": "minimal structural requirements for a microscopic first thermostat (bounded): within the declared finite regulator class a candidate must have (i) nonempty target class a, (ii) a sensor partition ",
-    "id": "17",
-    "negated_context": false,
-    "path": "experiments/round15_minimal_conditions/claims.tsv",
-    "pattern": "first thermostat"
-   }
-  ]
+  "unqualified_prohibited": []
  },
  "command": "python3 -m experiments.round15_adv.run_all",
  "conventions": {
@@ -810,7 +721,7 @@
   "ring": "cell i is bit i, cell 0 leftmost; neighbours i-1, i+1 mod N"
  },
  "determinism": {
-  "payload_sha256_excluding_determinism": "c54d852f9921720c5d52501c28a6fb14545d59a7ba14fed255c24733433d8c95"
+  "payload_sha256_excluding_determinism": "1b0084283ac01936584990350a08596b8fbcaff09b30ac0c4d8925a3c23947d7"
  },
  "discrepancies": [
   {
@@ -853,49 +764,8 @@
    "lanes": [
     "round15_regulatory_mechanisms"
    ],
-   "summary": "8 of 15 B1 claims.tsv status values are qualified variants outside the canonical five status labels; header, 9 columns, owner and round are valid.",
-   "witness": [
-    {
-     "id": "04",
-     "path": "experiments/round15_regulatory_mechanisms/claims.tsv",
-     "status": "proved within declared caps"
-    },
-    {
-     "id": "05",
-     "path": "experiments/round15_regulatory_mechanisms/claims.tsv",
-     "status": "independently reproduced within caps"
-    },
-    {
-     "id": "08",
-     "path": "experiments/round15_regulatory_mechanisms/claims.tsv",
-     "status": "proved within caps"
-    },
-    {
-     "id": "10",
-     "path": "experiments/round15_regulatory_mechanisms/claims.tsv",
-     "status": "proved within declared construct"
-    },
-    {
-     "id": "11",
-     "path": "experiments/round15_regulatory_mechanisms/claims.tsv",
-     "status": "proved within caps"
-    },
-    {
-     "id": "12",
-     "path": "experiments/round15_regulatory_mechanisms/claims.tsv",
-     "status": "proved within caps"
-    },
-    {
-     "id": "13",
-     "path": "experiments/round15_regulatory_mechanisms/claims.tsv",
-     "status": "proved finite horizons"
-    },
-    {
-     "id": "15",
-     "path": "experiments/round15_regulatory_mechanisms/claims.tsv",
-     "status": "proved within caps; classification bounded"
-    }
-   ]
+   "summary": "Initial audit recorded 8 of 15 B1 claims.tsv status values as qualified variants outside the canonical five labels; coordinator integration normalized them to canonical proved/independently reproduced (manifest refreshed); current noncanonical status rows = 0; header, 9 columns, owner and round remain valid.",
+   "witness": []
   },
   {
    "id": "D3",
@@ -933,16 +803,8 @@
    "lanes": [
     "round15_minimal_conditions"
    ],
-   "summary": "minimal_conditions claim 17 uses the phrase 'microscopic first thermostat (bounded)' as an operational label.  The sentence and assumptions declare bounded scope and an explicit non-claim for absolute-first-thermostat/biological/physical readings, so this is a wording risk rather than an overclaim; recommend 'bounded derived thermostat' to avoid headline ambiguity.",
-   "witness": [
-    {
-     "context": "minimal structural requirements for a microscopic first thermostat (bounded): within the declared finite regulator class a candidate must have (i) nonempty target class a, (ii) a sensor partition ",
-     "id": "17",
-     "negated_context": false,
-     "path": "experiments/round15_minimal_conditions/claims.tsv",
-     "pattern": "first thermostat"
-    }
-   ]
+   "summary": "Initial audit flagged minimal_conditions claim 17 phrase 'microscopic first thermostat (bounded)' as a wording risk (not an overclaim: assumptions/objection disclaimed absolute first-thermostat/biological/physical readings); coordinator integration repaired it to 'bounded derived endogenous thermostat' (manifest refreshed); current unqualified prohibited occurrences = 0.",
+   "witness": []
   }
  ],
  "exogenous_alias_attacks": {
@@ -15802,9 +15664,9 @@
  "owner": "round15-homeostasis-adv",
  "provenance": {
   "bench": {
-   "results_bytes": 251634,
+   "results_bytes": 251635,
    "results_path": "experiments/round15_bench/data/results.json",
-   "results_sha256": "ad230088513bb2205e5921097f5a66198a8ab6e8394383a5546a20f12451e434"
+   "results_sha256": "5eed5d2fc502f83a0aea555a88952f5816cb607667a007c48c5fd84eeed03628"
   },
   "claims__experiments__round15_bench__claims.tsv": {
    "bytes": 12850,
@@ -15831,10 +15693,10 @@
    "sha256": "3fe5e36a323e6b3422e38ac48765de148089dcc3eeaa847526fdb60c116691d5"
   },
   "claims__experiments__round15_minimal_conditions__claims.tsv": {
-   "bytes": 24125,
+   "bytes": 24124,
    "owner": "round15-minimal-conditions",
    "path": "experiments/round15_minimal_conditions/claims.tsv",
-   "sha256": "fb42d642f1b29da819b68e5871bcb2ec277c2c99bf6a0b1b8804c62c74f18c6d"
+   "sha256": "9663e8ddf55e8470e6201dbbfb95e243722773f0588c4646df8fcd53465926a3"
   },
   "claims__experiments__round15_panel_homeostasis__claims.tsv": {
    "bytes": 10558,
@@ -15843,10 +15705,10 @@
    "sha256": "8f4b78badcc7a3c3adbc569c96471edca122c6610708f85155a7b306a9913f0f"
   },
   "claims__experiments__round15_regulatory_mechanisms__claims.tsv": {
-   "bytes": 17608,
+   "bytes": 17461,
    "owner": "round15-regulatory-mechanisms",
    "path": "experiments/round15_regulatory_mechanisms/claims.tsv",
-   "sha256": "353408138fa763f1a9291518a702332f2bcf08de3fb4403c745b45bd2baf5901"
+   "sha256": "1b8d50292eaf0bb3a3d5d29b9a9bdb0a3b01468dc80ca8cf9da1490696978608"
   },
   "claims__experiments__round15_rule54_thermostat__claims.tsv": {
    "bytes": 17647,
@@ -15880,7 +15742,7 @@
   "cybernetic": {
    "results_bytes": 426065,
    "results_path": "experiments/round15_cybernetic/data/results.json",
-   "results_sha256": "99b5ad07e1e9ff173d89140ca393eb88828ebebcc9e1baf7eff2dabddd6a5031"
+   "results_sha256": "4dc150eccfa3de140366c69ba13da6f31fea04b0a75641f549240d20bc2f4ab2"
   },
   "homeo_formalism": {
    "results_bytes": 335462,
@@ -15905,7 +15767,7 @@
   "regulatory_mechanisms": {
    "results_bytes": 235241,
    "results_path": "experiments/round15_regulatory_mechanisms/data/results.json",
-   "results_sha256": "7a8d398ee57e551096e66b61e1f6a36d1f042741b3c69c88baa4a32e4c398c8d"
+   "results_sha256": "f1a4428f709e400b46d06ccf970a521e23aac8ad4778786657419fce2e4878bf"
   },
   "rule54_thermostat": {
    "results_bytes": 341225,
@@ -16882,11 +16744,11 @@
   "lanes_underdetermined": 0,
   "lean_public_theorems": 44,
   "lean_sorry_ax_hits": 0,
-  "noncanonical_status_rows": 8,
+  "noncanonical_status_rows": 0,
   "total_field_checks": 1798,
   "total_matches": 1798,
   "total_mismatches": 0,
-  "unqualified_prohibited_occurrences": 1
+  "unqualified_prohibited_occurrences": 0
  },
  "test_command": "python3 -m pytest -q tests/test_round15_adv.py",
  "verdict_ledger": [
@@ -16965,7 +16827,7 @@
    "matches": 32,
    "mismatches": 0,
    "notes": [
-    "Eight claims.tsv rows use qualified status labels outside the canonical five labels ('proved within declared caps', 'proved finite horizons', 'proved within caps; classification bounded', ...).  Content is replicated; schema label set deviates from the brief's canonical list."
+    "Initial audit recorded eight claims.tsv rows with qualified status labels outside the canonical five ('proved within declared caps', 'proved finite horizons', 'proved within caps; classification bounded', ...); coordinator integration normalized them to canonical proved/independently reproduced with manifest refreshed; current noncanonical status rows = 0. Content replicated; historical schema deviation recorded as repaired D2."
    ],
    "verdict": "replicated_with_qualification"
   },

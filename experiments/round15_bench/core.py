@@ -13,7 +13,7 @@ CONVENTIONS: Dict[str, str] = {
     "eca_rule": "f_R(l,c,h) = (R >> (4*l + 2*c + h)) & 1",
     "bit_order": "cell i is bit i, cell 0 leftmost; ring neighbours (i-1,i+1 mod N)",
     "pure_shift_background": "minimal period p word w with F_R(w)=shift_s(w); temporal period L=p/gcd(p,s); phase row w[(i - s*t - phi) mod p]; raw s and signed representative reported separately",
-    "r54_general_background": "declared general temporal-cycle background B_0=1000, B_1=1101, B_2=0010, B_3=0111 (p=4, L=4); F(1000)=1101 is not a rotation of 1000 so s=null; B_t[i]=B_t[i mod 4]",
+    "r54_general_background": "declared general temporal-cycle background B_0=1000, B_1=1101, B_2=0010, B_3=0111 (p=4, L=4); F(1000)=1101 is not a rotation of 1000 so s=null; B_{t mod 4}[i mod 4]",
     "defect_readout": "D_t = X_t XOR B_t; components are maximal cyclic contiguous defect runs; translation and temporal-origin gauge; reflection not quotiented",
     "target_class": "declared set of rows/configurations; on the Rule-54 family it is the exact translation/temporal-origin cycle class of A_4 (canonical rotation key)",
     "internal_state": "declared readout of the current configuration; on Rule-54 it is (cycle phase, damaged component index); on the FSM it is integer level m",

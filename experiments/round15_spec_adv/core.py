@@ -1852,9 +1852,9 @@ def build_conflict_witnesses(results_by_lane: Dict[str, Any], notes_by_lane: Dic
         {
             "id": "CW-01",
             "concept": "Rule-54 general-cycle background text wording",
-            "witness": "A5 round15_bench results.json conventions.r54_general_background reads 'B_t[i]=B_t[i mod 4]' (should be B_{t mod 4}[i mod 4]); A5 policies/results use the correct declared temporal rows",
+            "witness": "Initial audit flagged A5 round15_bench conventions.r54_general_background typo 'B_t[i]=B_t[i mod 4]'; coordinator integration repaired core.py and regenerated results.json to 'B_{t mod 4}[i mod 4]' with manifest refreshed; A5 policies/results were already correct",
             "lanes": ["round15_bench", "round15_rule54_thermostat", "round15_competitive_thermostat", "round15_cybernetic"],
-            "verdict": "needs_qualification",
+            "verdict": "consistent",
         }
     )
     w.append(
@@ -1906,9 +1906,9 @@ def build_conflict_witnesses(results_by_lane: Dict[str, Any], notes_by_lane: Dic
         {
             "id": "CW-07",
             "concept": "B1 notes ANF coefficient list vs B1 results JSON",
-            "witness": "B1 notes.md line 103 lists ANF coefficients [0,1,1,1,1,0,0,0] for Rule 54, while B1 results local_rule_derivations.rule54.anf_coefficients = [0,1,1,0,1,1,0,0] and the notes formula 'f(l,c,h) = h XOR c XOR l XOR l*h' matches the JSON (coefficient m=5 = l*h), not the notes list",
+            "witness": "Initial audit flagged B1 notes.md line 103 ANF coefficient list [0,1,1,1,1,0,0,0] vs results JSON [0,1,1,0,1,1,0,0]; coordinator integration repaired notes.md to [0,1,1,0,1,1,0,0] (matching formula f(l,c,h)=h XOR c XOR l XOR l*h) and refreshed manifest/results",
             "lanes": ["round15_regulatory_mechanisms"],
-            "verdict": "needs_qualification",
+            "verdict": "consistent",
         }
     )
     w.append(
@@ -2005,19 +2005,19 @@ def build_conflict_witnesses(results_by_lane: Dict[str, Any], notes_by_lane: Dic
         {
             "id": "CW-18",
             "concept": "B1 claims.tsv status vocabulary",
-            "witness": "8 of 15 rows in experiments/round15_regulatory_mechanisms/claims.tsv use noncanonical status suffixes: ids 04 'proved within declared caps', 05 'independently reproduced within caps', 08 'proved within caps', 10 'proved within declared construct', 11 'proved within caps', 12 'proved within caps', 13 'proved finite horizons', 15 'proved within caps; classification bounded'; canonical vocabulary is exactly proved/independently reproduced/numerically supported/conjectural/refuted",
+            "witness": "Initial audit flagged 8 of 15 rows in experiments/round15_regulatory_mechanisms/claims.tsv with noncanonical status suffixes (ids 04,05,08,10,11,12,13,15); coordinator integration normalized them to canonical statuses (7 proved, 1 independently reproduced; caps retained in assumptions/claim text) and refreshed manifest; current noncanonical status rows = 0",
             "lanes": ["round15_regulatory_mechanisms"],
-            "verdict": "needs_qualification",
-            "contract_violation": True,
+            "verdict": "consistent",
+            "contract_violation": False,
         }
     )
     w.append(
         {
             "id": "CW-19",
             "concept": "A4 minimal-conditions phrase 'first thermostat'",
-            "witness": "experiments/round15_minimal_conditions/claims.tsv id 17 claim begins 'Minimal structural requirements for a microscopic first thermostat (bounded)'; assumptions/objection explicitly disclaim absolute first-thermostat claims, but source audit C05/C25/§4 states the literal 'first thermostat in the universe' framing is refuted and must not be used as a priority/firstness assertion",
+            "witness": "Initial audit flagged experiments/round15_minimal_conditions/claims.tsv id 17 wording 'microscopic first thermostat (bounded)'; coordinator integration repaired it to 'bounded derived endogenous thermostat' and refreshed manifest; no unresolved prohibited-phrase occurrence remains and literal first-thermostat priority remains disclaimed/refuted",
             "lanes": ["round15_minimal_conditions"],
-            "verdict": "needs_qualification",
+            "verdict": "consistent",
         }
     )
     w.append(
@@ -2396,6 +2396,8 @@ def _collect_manifest_source_files(lane_dir: Path) -> List[str]:
             p = Path(root) / f
             rel = str(p.relative_to(REPO_ROOT))
             if rel.endswith("/manifest.json") or rel.endswith("/data/results.json"):
+                continue
+            if "__pycache__" in Path(rel).parts or rel.endswith(".pyc") or rel.endswith(".pyo"):
                 continue
             out.append(rel)
     return sorted(out)
@@ -3672,13 +3674,8 @@ def compute_checks(
     )
     noncanon_total = sum(len(c["noncanonical_status_rows"]) for c in schema["claims_checks"])
     add(
-        "noncanonical_claim_statuses_detected",
-        noncanon_total == 8
-        and any(
-            c["file"] == "experiments/round15_regulatory_mechanisms/claims.tsv"
-            and len(c["noncanonical_status_rows"]) == 8
-            for c in schema["claims_checks"]
-        ),
+        "canonical_claim_statuses_all",
+        noncanon_total == 0,
         {"total": noncanon_total, "files": [(c["file"], c["noncanonical_status_rows"]) for c in schema["claims_checks"] if c["noncanonical_status_rows"]]},
     )
     lean = schema["lean_check"]
@@ -3696,12 +3693,7 @@ def compute_checks(
     add(
         "overclaim_prohibited_phrase_scan",
         overclaim["prohibited_phrase_verdict"] in ("consistent", "needs_qualification")
-        and all(
-            f["file"] == "experiments/round15_minimal_conditions/claims.tsv"
-            and f["claim_id"] == "17"
-            for f in overclaim["prohibited_phrase_unresolved"]
-        )
-        and len(overclaim["prohibited_phrase_unresolved"]) >= 1,
+        and len(overclaim["prohibited_phrase_unresolved"]) == 0,
         {"total": overclaim["prohibited_phrase_occurrences_total"], "in_disclaimer": overclaim["prohibited_phrase_occurrences_in_disclaimer_context"], "unresolved": overclaim["prohibited_phrase_unresolved"]},
     )
     add(
@@ -3732,9 +3724,8 @@ def compute_checks(
         [e for e in ledger if e["verdict"] == "conflict"],
     )
     add(
-        "schema_contract_violations_recorded",
-        len(schema["contract_violations"]) == 1
-        and schema["contract_violations"][0]["file"] == "experiments/round15_regulatory_mechanisms/claims.tsv",
+        "schema_contract_violations_absent",
+        len(schema["contract_violations"]) == 0,
         schema["contract_violations"],
     )
     add(
@@ -3788,8 +3779,8 @@ def build_results() -> Dict[str, Any]:
         "Independent Rule-54 engine reproduces A2..A12 hashes (11/11 orders vs A2 baseline and A6 catalog), all safe-uptake totals (255/1040/1122/770/114/286), A4 component+resource repair 352/466, and the A4 phase-0 single-cell flip map.",
         "Odd-order cycle representative choice (Round-14 one-M-uptake vs domain-seed) changes phase-resolved safe-anchor and interior-restoration counts without changing raw orbit keys: order 3 phase-0 safe anchors 14+14 vs 15+15; order 5 phase-2 component [4] restored true vs false (6/6 vs 5/6 interior restoration subset).",
         "Independent construct implementation reproduces rule table SHA-256 3b78b8f7..., ablation counts full5/no_refusal3/no_repair4/no_hole_fill4/no_shedding4/radius2 2, and the T=100000 sustained certificate (base SHA 006bb2c6..., X_50=X_0, prefix 2501/2501, full 100001/100001 SHA bf84c0d3..., recurrence 99951 checks 0 failures, 14/14 spots, target rows 34000, intact 86000, max S-run 4).",
-        "Schema/integrity audit: all 9 manifests/results/source hashes match committed bytes; all 10 claims files have exact 9-column headers, correct owners and round 15, unique ids; one contract violation: B1 claims.tsv has 8 rows with noncanonical status suffixes.",
-        "Overclaim/modality audit: all prohibited-phrase occurrences are in disclaimer/prohibition contexts except A4 minimal_conditions claim 17 'microscopic first thermostat (bounded)', flagged needs_qualification; no lane claims literal priority or absolute first thermostat; source novelty verdicts align.",
+        "Schema/integrity audit: all 9 manifests/results/source hashes match committed bytes; all 10 claims files have exact 9-column headers, correct owners and round 15, unique ids; 0 contract violations after integration repair of B1 claims.tsv noncanonical status suffixes (8 rows normalized), B1 notes ANF typo, A5 convention typo and A4 wording, with manifests/results refreshed.",
+        "Overclaim/modality audit: all prohibited-phrase occurrences are in disclaimer/prohibition contexts after integration repair of A4 minimal_conditions claim 17 ('bounded derived endogenous thermostat'); 0 unresolved; no lane claims literal priority or absolute first thermostat; source novelty verdicts align.",
         "Positive endogenous witnesses are all declared non-ECA models/constructs (A1 synthetic finite control, A4 3-state toy, A5 FSM control, A6/B1/B2 construct4_r3); Rule-54 is consistently reported as not an endogenous thermostat within caps.",
         "Lean lane: 44 public theorems + 12 private theorems + 2 private defs, no sorry/admit, Contextual import only; tests/test_round15_lean.py passed 3/3.",
     ]
@@ -3829,7 +3820,7 @@ def build_results() -> Dict[str, Any]:
             "Schema audit classifies B4 Lean-lane absence of manifest/results.json/run_all.py as consistent with its declared proof-lane scope, not as a contract violation.",
         ],
         "next_step": (
-            "Parent integration should fix B1 claims.tsv noncanonical status suffixes, the B1 notes ANF-coefficient transcription typo, the A5 convention typo, and the A4 'microscopic first thermostat' phrasing; optionally add a manifest for the Lean proof lane if the generic experiment checklist is enforced; state the odd-order cycle representative convention whenever phase-resolved Rule-54 counts are compared."
+            "Integration repairs applied: B1 claims.tsv canonical statuses, B1 notes ANF coefficients, A5 r54_general_background convention typo and A4 claim 17 wording, with target manifests/results refreshed; state the odd-order Rule-54 cycle representative convention (domain-seed vs Round-14 M-uptake) whenever phase-resolved counts are compared; optionally add a manifest for the Lean proof lane if the generic experiment checklist is enforced."
         ),
     }
     return results

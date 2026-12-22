@@ -214,10 +214,12 @@ def compute() -> Dict[str, Any]:
             "scheme difference that must be stated when quoting category counts.",
         ],
         "regulatory_mechanisms": [
-            "Eight claims.tsv rows use qualified status labels outside the canonical "
-            "five labels ('proved within declared caps', 'proved finite horizons', "
-            "'proved within caps; classification bounded', ...).  Content is "
-            "replicated; schema label set deviates from the brief's canonical list.",
+            "Initial audit recorded eight claims.tsv rows with qualified status labels "
+            "outside the canonical five ('proved within declared caps', 'proved finite "
+            "horizons', 'proved within caps; classification bounded', ...); coordinator "
+            "integration normalized them to canonical proved/independently reproduced "
+            "with manifest refreshed; current noncanonical status rows = 0. Content "
+            "replicated; historical schema deviation recorded as repaired D2.",
         ],
         "rule54_thermostat": [
             "Autonomous-restoration counts (108/308, all interior) use the "
@@ -260,9 +262,12 @@ def compute() -> Dict[str, Any]:
             "id": "D2",
             "kind": "claims_schema_qualification",
             "lanes": ["round15_regulatory_mechanisms"],
-            "summary": "8 of 15 B1 claims.tsv status values are qualified variants "
-                       "outside the canonical five status labels; header, 9 columns, "
-                       "owner and round are valid.",
+            "summary": "Initial audit recorded 8 of 15 B1 claims.tsv status values "
+                       "as qualified variants outside the canonical five labels; "
+                       "coordinator integration normalized them to canonical "
+                       "proved/independently reproduced (manifest refreshed); current "
+                       "noncanonical status rows = 0; header, 9 columns, owner and "
+                       "round remain valid.",
             "witness": claims_audit["noncanonical_statuses"],
         },
         {
@@ -286,12 +291,13 @@ def compute() -> Dict[str, Any]:
             "id": "D4",
             "kind": "wording_qualification_not_overclaim",
             "lanes": ["round15_minimal_conditions"],
-            "summary": "minimal_conditions claim 17 uses the phrase 'microscopic first "
-                       "thermostat (bounded)' as an operational label.  The sentence "
-                       "and assumptions declare bounded scope and an explicit non-claim "
-                       "for absolute-first-thermostat/biological/physical readings, so "
-                       "this is a wording risk rather than an overclaim; recommend "
-                       "'bounded derived thermostat' to avoid headline ambiguity.",
+            "summary": "Initial audit flagged minimal_conditions claim 17 phrase "
+                       "'microscopic first thermostat (bounded)' as a wording risk "
+                       "(not an overclaim: assumptions/objection disclaimed absolute "
+                       "first-thermostat/biological/physical readings); coordinator "
+                       "integration repaired it to 'bounded derived endogenous "
+                       "thermostat' (manifest refreshed); current unqualified "
+                       "prohibited occurrences = 0.",
             "witness": claims_audit["unqualified_prohibited"],
         },
     ]

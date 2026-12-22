@@ -100,7 +100,7 @@ pass):
 
 - Local rule table (8 rows, hash
   `e8d297067cc4018f7f561dd4b4ddc8325c2670ff033523044ddfa0a40f02860e`),
-  ANF coefficients `[0,1,1,1,1,0,0,0]`, formula
+  ANF coefficients `[0,1,1,0,1,1,0,0]`, formula
   `f(l,c,h) = h XOR c XOR l XOR l*h`.
 - ANF stepper vs naive local rule: 7 rules `[54,232,184,170,204,0,255]` ×
   ring widths `1..5` = **434 checks, 0 failures**.

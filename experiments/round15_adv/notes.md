@@ -335,23 +335,18 @@ Total: 1,798 field checks, 1,798 matches, 0 mismatches (see
   is restored under one declaration and not the other. Totals (108/308 under
   A2; 5/30 under B3) are each exact under their own declaration; per-phase
   counts are frame-relative.
-- **D2 (schema qualification).** Eight B1 `claims.tsv` status labels are
-  qualified variants outside the canonical five labels.
+- **D2 (schema qualification, repaired).** Initial audit recorded eight B1 `claims.tsv` status labels as qualified variants outside the canonical five labels; normalized at integration to canonical labels (manifest refreshed; current noncanonical rows 0).
 - **D3 (taxonomy/background convention difference).** A3's homeostatic
   categories (9/5/1) and B3's cybernetic categories (10/2/3) classify the
   same 15 rules under different predicate schemes (e.g. rules 54, 184, 232
   are `persistent_only` in A3 and `conditional_response_not_homeostatic` in
   B3); A3 and bench also select different primary pure-shift backgrounds.
   Category counts are scheme-relative.
-- **D4 (wording risk, not an overclaim).** `minimal_conditions` claim 17 says
-  "microscopic first thermostat (bounded)"; recommend "bounded derived
-  thermostat" for headline clarity.
+- **D4 (wording risk, repaired).** Initial audit flagged `minimal_conditions` claim 17 phrase "microscopic first thermostat (bounded)"; repaired at integration to "bounded derived endogenous thermostat" (manifest refreshed).
 
 ## 9. Next step
 
 Coordinator: (i) state the catalog-representative convention (domain seed vs
-safe-M) wherever Rule-54 per-phase deletion counts are quoted; (ii) normalise
-B1 status labels to the canonical set; (iii) consider renaming the minimal
-claim phrase to "bounded derived thermostat"; (iv) optionally have a follow-up
+safe-M) wherever Rule-54 per-phase deletion counts are quoted; (ii) B1 status labels normalized and minimal claim phrase repaired at integration; (iv) optionally have a follow-up
 lane re-run the B4 Lean compile check in this worktree if compile-level
 replication is desired.

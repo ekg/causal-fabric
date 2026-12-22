@@ -1,83 +1,83 @@
 {
- "check_count": 52,
- "check_failures": 0,
- "claim_count": 18,
- "claim_file": "claims.tsv",
- "command": "python3 -m experiments.round15_minimal_conditions.run_all",
- "evidence_type": "exact Boolean/integer/finite-set arithmetic, finite-state enumeration and SHA-256 over deterministic ASCII JSON; no floating point, no randomness, no wall clock",
- "lane": "round15_minimal_conditions",
- "missing_source_files": [],
- "owner": "round15-minimal-conditions",
- "parameters": {
-  "exogenous_separation": {
-   "actions": 2,
-   "constant_sensor_controller_cap": 3,
-   "disturbances": 1,
-   "open_loop_sequence_horizon": 4,
-   "open_loop_sequences": 16,
-   "states": 3
+  "check_count": 52,
+  "check_failures": 0,
+  "claim_count": 18,
+  "claim_file": "claims.tsv",
+  "command": "python3 -m experiments.round15_minimal_conditions.run_all",
+  "evidence_type": "exact Boolean/integer/finite-set arithmetic, finite-state enumeration and SHA-256 over deterministic ASCII JSON; no floating point, no randomness, no wall clock",
+  "lane": "round15_minimal_conditions",
+  "missing_source_files": [],
+  "owner": "round15-minimal-conditions",
+  "parameters": {
+    "exogenous_separation": {
+      "actions": 2,
+      "constant_sensor_controller_cap": 3,
+      "disturbances": 1,
+      "open_loop_sequence_horizon": 4,
+      "open_loop_sequences": 16,
+      "states": 3
+    },
+    "memory_necessity": {
+      "actions": 2,
+      "constant_sensor_controller_cap": 3,
+      "damage_post_horizon": 3,
+      "damage_t_pre_horizon": 2,
+      "declared_sensor_values": 2,
+      "disturbances": 1,
+      "memory2_controller_space": 256,
+      "states": 3
+    },
+    "minimal_thermostat": {
+      "actions": 2,
+      "damage_post_horizon": 2,
+      "damage_t_pre_horizon": 2,
+      "disturbances": 2,
+      "invariance_horizon": 3,
+      "memoryless_policy_cap": 8,
+      "partitions_scanned": 5,
+      "restore_words_horizon": 3,
+      "states": 3
+    },
+    "obstructions": {
+      "conservation_states": 4,
+      "monotonicity_states": 4,
+      "rule184_ring_n": 12,
+      "rule184_ring_states": 4096,
+      "transitive_reset_states": 3,
+      "universal_ejection_states": 3
+    },
+    "plant_scan_2state": {
+      "actions": 2,
+      "controller_memory_cap": 2,
+      "disturbances": 2,
+      "plant_states": 2,
+      "recovery_steps": 2,
+      "sensor_partitions": [
+        "constant",
+        "identity"
+      ],
+      "tables": 256
+    },
+    "requisite_variety_scan": {
+      "max_actions": 3,
+      "max_disturbances": 4,
+      "policy_scan_cap": 100000
+    }
   },
-  "memory_necessity": {
-   "actions": 2,
-   "constant_sensor_controller_cap": 3,
-   "damage_post_horizon": 3,
-   "damage_t_pre_horizon": 2,
-   "declared_sensor_values": 2,
-   "disturbances": 1,
-   "memory2_controller_space": 256,
-   "states": 3
+  "results_bytes": 95901,
+  "results_file": "data/results.json",
+  "results_sha256": "8545fb4e6cefe9f3e8c96989c947b4ad94debdbe10efc0637e1ff3252235ecd6",
+  "round": 15,
+  "source_sha256": {
+    "experiments/round15_minimal_conditions/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/round15_minimal_conditions/claims.tsv": "9663e8ddf55e8470e6201dbbfb95e243722773f0588c4646df8fcd53465926a3",
+    "experiments/round15_minimal_conditions/core.py": "88b4ce56ff319e92d25a06e019fc11cd01a6363f004b4d7fe600399f90e06be6",
+    "experiments/round15_minimal_conditions/models.py": "539ddf1882bb6ce3be23928fcd6e020d08eeefcce0a0a67455f939122540b005",
+    "experiments/round15_minimal_conditions/notes.md": "c4b042f54152786982f83f41b535230d20ab0c042de35b6367697f240f55ffa0",
+    "experiments/round15_minimal_conditions/run_all.py": "521767e6e377b120d41a1686ab5cb519640e48921d4c3c56a0cd50d86d3f6613",
+    "experiments/round15_minimal_conditions/scans.py": "5fd83e7963990b49382a075acf7e71afceea341abc71434cf489c58bf75a66c3",
+    "tests/test_round15_minimal_conditions.py": "c14c762efd87920a43eda30123b9ad32f1de10dfaa7552a5194c763c55f7a396"
   },
-  "minimal_thermostat": {
-   "actions": 2,
-   "damage_post_horizon": 2,
-   "damage_t_pre_horizon": 2,
-   "disturbances": 2,
-   "invariance_horizon": 3,
-   "memoryless_policy_cap": 8,
-   "partitions_scanned": 5,
-   "restore_words_horizon": 3,
-   "states": 3
-  },
-  "obstructions": {
-   "conservation_states": 4,
-   "monotonicity_states": 4,
-   "rule184_ring_n": 12,
-   "rule184_ring_states": 4096,
-   "transitive_reset_states": 3,
-   "universal_ejection_states": 3
-  },
-  "plant_scan_2state": {
-   "actions": 2,
-   "controller_memory_cap": 2,
-   "disturbances": 2,
-   "plant_states": 2,
-   "recovery_steps": 2,
-   "sensor_partitions": [
-    "constant",
-    "identity"
-   ],
-   "tables": 256
-  },
-  "requisite_variety_scan": {
-   "max_actions": 3,
-   "max_disturbances": 4,
-   "policy_scan_cap": 100000
-  }
- },
- "results_bytes": 95901,
- "results_file": "data/results.json",
- "results_sha256": "8545fb4e6cefe9f3e8c96989c947b4ad94debdbe10efc0637e1ff3252235ecd6",
- "round": 15,
- "source_sha256": {
-  "experiments/round15_minimal_conditions/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-  "experiments/round15_minimal_conditions/claims.tsv": "fb42d642f1b29da819b68e5871bcb2ec277c2c99bf6a0b1b8804c62c74f18c6d",
-  "experiments/round15_minimal_conditions/core.py": "88b4ce56ff319e92d25a06e019fc11cd01a6363f004b4d7fe600399f90e06be6",
-  "experiments/round15_minimal_conditions/models.py": "539ddf1882bb6ce3be23928fcd6e020d08eeefcce0a0a67455f939122540b005",
-  "experiments/round15_minimal_conditions/notes.md": "c4b042f54152786982f83f41b535230d20ab0c042de35b6367697f240f55ffa0",
-  "experiments/round15_minimal_conditions/run_all.py": "521767e6e377b120d41a1686ab5cb519640e48921d4c3c56a0cd50d86d3f6613",
-  "experiments/round15_minimal_conditions/scans.py": "5fd83e7963990b49382a075acf7e71afceea341abc71434cf489c58bf75a66c3",
-  "tests/test_round15_minimal_conditions.py": "c14c762efd87920a43eda30123b9ad32f1de10dfaa7552a5194c763c55f7a396"
- },
- "test_command": "python3 -m pytest -q tests/test_round15_minimal_conditions.py",
- "theorem_count": 18
+  "test_command": "python3 -m pytest -q tests/test_round15_minimal_conditions.py",
+  "theorem_count": 18
 }

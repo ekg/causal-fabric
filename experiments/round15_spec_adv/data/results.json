@@ -473,56 +473,10 @@
    },
    {
     "detail": {
-     "files": [
-      [
-       "experiments/round15_regulatory_mechanisms/claims.tsv",
-       [
-        {
-         "id": "04",
-         "line": 5,
-         "status": "proved within declared caps"
-        },
-        {
-         "id": "05",
-         "line": 6,
-         "status": "independently reproduced within caps"
-        },
-        {
-         "id": "08",
-         "line": 9,
-         "status": "proved within caps"
-        },
-        {
-         "id": "10",
-         "line": 11,
-         "status": "proved within declared construct"
-        },
-        {
-         "id": "11",
-         "line": 12,
-         "status": "proved within caps"
-        },
-        {
-         "id": "12",
-         "line": 13,
-         "status": "proved within caps"
-        },
-        {
-         "id": "13",
-         "line": 14,
-         "status": "proved finite horizons"
-        },
-        {
-         "id": "15",
-         "line": 16,
-         "status": "proved within caps; classification bounded"
-        }
-       ]
-      ]
-     ],
-     "total": 8
+     "files": [],
+     "total": 0
     },
-    "name": "noncanonical_claim_statuses_detected",
+    "name": "canonical_claim_statuses_all",
     "passed": true
    },
    {
@@ -553,19 +507,8 @@
    {
     "detail": {
      "in_disclaimer": 125,
-     "total": 126,
-     "unresolved": [
-      {
-       "claim_id": "17",
-       "context": "Minimal structural requirements for a microscopic first thermostat (bounded): within the declared finite regulator class a candidate must have (i) nonempty target class A, (ii) a sensor ",
-       "disclaimer_context": false,
-       "field": "claim",
-       "file": "experiments/round15_minimal_conditions/claims.tsv",
-       "line": 18,
-       "match": "first thermostat",
-       "pattern": "first_thermostat"
-      }
-     ]
+     "total": 125,
+     "unresolved": []
     },
     "name": "overclaim_prohibited_phrase_scan",
     "passed": true
@@ -601,22 +544,11 @@
      "findings_contains_every_named_ingredient_prior": true,
      "findings_contains_literal_priority_refuted": true,
      "findings_contains_partially_novel_at_most": true,
-     "lane_unresolved_priority_phrase_occurrences": [
-      {
-       "claim_id": "17",
-       "context": "Minimal structural requirements for a microscopic first thermostat (bounded): within the declared finite regulator class a candidate must have (i) nonempty target class A, (ii) a sensor ",
-       "disclaimer_context": false,
-       "field": "claim",
-       "file": "experiments/round15_minimal_conditions/claims.tsv",
-       "line": 18,
-       "match": "first thermostat",
-       "pattern": "first_thermostat"
-      }
-     ],
+     "lane_unresolved_priority_phrase_occurrences": [],
      "no_lane_claims_literal_first_thermostat_priority": true,
      "source_C05_status": "refuted",
      "source_C30_status": "conjectural",
-     "verdict": "needs_qualification"
+     "verdict": "consistent"
     },
     "name": "novelty_alignment",
     "passed": true
@@ -627,56 +559,8 @@
     "passed": true
    },
    {
-    "detail": [
-     {
-      "file": "experiments/round15_regulatory_mechanisms/claims.tsv",
-      "id": "CV-claims-status-round15_regulatory_mechanisms",
-      "verdict": "contract_violation",
-      "witness": [
-       {
-        "id": "04",
-        "line": 5,
-        "status": "proved within declared caps"
-       },
-       {
-        "id": "05",
-        "line": 6,
-        "status": "independently reproduced within caps"
-       },
-       {
-        "id": "08",
-        "line": 9,
-        "status": "proved within caps"
-       },
-       {
-        "id": "10",
-        "line": 11,
-        "status": "proved within declared construct"
-       },
-       {
-        "id": "11",
-        "line": 12,
-        "status": "proved within caps"
-       },
-       {
-        "id": "12",
-        "line": 13,
-        "status": "proved within caps"
-       },
-       {
-        "id": "13",
-        "line": 14,
-        "status": "proved finite horizons"
-       },
-       {
-        "id": "15",
-        "line": 16,
-        "status": "proved within caps; classification bounded"
-       }
-      ]
-     }
-    ],
-    "name": "schema_contract_violations_recorded",
+    "detail": [],
+    "name": "schema_contract_violations_absent",
     "passed": true
    },
    {
@@ -707,8 +591,8 @@
     "round15_competitive_thermostat",
     "round15_cybernetic"
    ],
-   "verdict": "needs_qualification",
-   "witness": "A5 round15_bench results.json conventions.r54_general_background reads 'B_t[i]=B_t[i mod 4]' (should be B_{t mod 4}[i mod 4]); A5 policies/results use the correct declared temporal rows"
+   "verdict": "consistent",
+   "witness": "Initial audit flagged A5 round15_bench conventions.r54_general_background typo 'B_t[i]=B_t[i mod 4]'; coordinator integration repaired core.py and regenerated results.json to 'B_{t mod 4}[i mod 4]' with manifest refreshed; A5 policies/results were already correct"
   },
   {
    "concept": "pure-shift raw/signed representative on p=2 background 01 under Rule 170",
@@ -776,8 +660,8 @@
    "lanes": [
     "round15_regulatory_mechanisms"
    ],
-   "verdict": "needs_qualification",
-   "witness": "B1 notes.md line 103 lists ANF coefficients [0,1,1,1,1,0,0,0] for Rule 54, while B1 results local_rule_derivations.rule54.anf_coefficients = [0,1,1,0,1,1,0,0] and the notes formula 'f(l,c,h) = h XOR c XOR l XOR l*h' matches the JSON (coefficient m=5 = l*h), not the notes list"
+   "verdict": "consistent",
+   "witness": "Initial audit flagged B1 notes.md line 103 ANF coefficient list [0,1,1,1,1,0,0,0] vs results JSON [0,1,1,0,1,1,0,0]; coordinator integration repaired notes.md to [0,1,1,0,1,1,0,0] (matching formula f(l,c,h)=h XOR c XOR l XOR l*h) and refreshed manifest/results"
   },
   {
    "concept": "panel primary background selection policy",
@@ -899,13 +783,13 @@
   },
   {
    "concept": "B1 claims.tsv status vocabulary",
-   "contract_violation": true,
+   "contract_violation": false,
    "id": "CW-18",
    "lanes": [
     "round15_regulatory_mechanisms"
    ],
-   "verdict": "needs_qualification",
-   "witness": "8 of 15 rows in experiments/round15_regulatory_mechanisms/claims.tsv use noncanonical status suffixes: ids 04 'proved within declared caps', 05 'independently reproduced within caps', 08 'proved within caps', 10 'proved within declared construct', 11 'proved within caps', 12 'proved within caps', 13 'proved finite horizons', 15 'proved within caps; classification bounded'; canonical vocabulary is exactly proved/independently reproduced/numerically supported/conjectural/refuted"
+   "verdict": "consistent",
+   "witness": "Initial audit flagged 8 of 15 rows in experiments/round15_regulatory_mechanisms/claims.tsv with noncanonical status suffixes (ids 04,05,08,10,11,12,13,15); coordinator integration normalized them to canonical statuses (7 proved, 1 independently reproduced; caps retained in assumptions/claim text) and refreshed manifest; current noncanonical status rows = 0"
   },
   {
    "concept": "A4 minimal-conditions phrase 'first thermostat'",
@@ -913,8 +797,8 @@
    "lanes": [
     "round15_minimal_conditions"
    ],
-   "verdict": "needs_qualification",
-   "witness": "experiments/round15_minimal_conditions/claims.tsv id 17 claim begins 'Minimal structural requirements for a microscopic first thermostat (bounded)'; assumptions/objection explicitly disclaim absolute first-thermostat claims, but source audit C05/C25/\u00a74 states the literal 'first thermostat in the universe' framing is refuted and must not be used as a priority/firstness assertion"
+   "verdict": "consistent",
+   "witness": "Initial audit flagged experiments/round15_minimal_conditions/claims.tsv id 17 wording 'microscopic first thermostat (bounded)'; coordinator integration repaired it to 'bounded derived endogenous thermostat' and refreshed manifest; no unresolved prohibited-phrase occurrence remains and literal first-thermostat priority remains disclaimed/refuted"
   },
   {
    "concept": "positive endogenous/homeostat witnesses are non-ECA",
@@ -969,7 +853,7 @@
   {
    "concept": "Rule-54 general temporal-cycle background (p=4, L=4, pure-shift not applicable, raw/signed s null)",
    "declarations": {
-    "round15_bench": "declared general temporal-cycle background B_0=1000, B_1=1101, B_2=0010, B_3=0111 (p=4, L=4); F(1000)=1101 is not a rotation of 1000 so s=null; B_t[i]=B_t[i mod 4]",
+    "round15_bench": "declared general temporal-cycle background B_0=1000, B_1=1101, B_2=0010, B_3=0111 (p=4, L=4); F(1000)=1101 is not a rotation of 1000 so s=null; B_{t mod 4}[i mod 4]",
     "round15_competitive_thermostat": {
      "F_of_1000": "1101",
      "background_checks": 4,
@@ -21348,8 +21232,8 @@
   "Independent Rule-54 engine reproduces A2..A12 hashes (11/11 orders vs A2 baseline and A6 catalog), all safe-uptake totals (255/1040/1122/770/114/286), A4 component+resource repair 352/466, and the A4 phase-0 single-cell flip map.",
   "Odd-order cycle representative choice (Round-14 one-M-uptake vs domain-seed) changes phase-resolved safe-anchor and interior-restoration counts without changing raw orbit keys: order 3 phase-0 safe anchors 14+14 vs 15+15; order 5 phase-2 component [4] restored true vs false (6/6 vs 5/6 interior restoration subset).",
   "Independent construct implementation reproduces rule table SHA-256 3b78b8f7..., ablation counts full5/no_refusal3/no_repair4/no_hole_fill4/no_shedding4/radius2 2, and the T=100000 sustained certificate (base SHA 006bb2c6..., X_50=X_0, prefix 2501/2501, full 100001/100001 SHA bf84c0d3..., recurrence 99951 checks 0 failures, 14/14 spots, target rows 34000, intact 86000, max S-run 4).",
-  "Schema/integrity audit: all 9 manifests/results/source hashes match committed bytes; all 10 claims files have exact 9-column headers, correct owners and round 15, unique ids; one contract violation: B1 claims.tsv has 8 rows with noncanonical status suffixes.",
-  "Overclaim/modality audit: all prohibited-phrase occurrences are in disclaimer/prohibition contexts except A4 minimal_conditions claim 17 'microscopic first thermostat (bounded)', flagged needs_qualification; no lane claims literal priority or absolute first thermostat; source novelty verdicts align.",
+  "Schema/integrity audit: all 9 manifests/results/source hashes match committed bytes; all 10 claims files have exact 9-column headers, correct owners and round 15, unique ids; 0 contract violations after integration repair of B1 claims.tsv noncanonical status suffixes (8 rows normalized), B1 notes ANF typo, A5 convention typo and A4 wording, with manifests/results refreshed.",
+  "Overclaim/modality audit: all prohibited-phrase occurrences are in disclaimer/prohibition contexts after integration repair of A4 minimal_conditions claim 17 ('bounded derived endogenous thermostat'); 0 unresolved; no lane claims literal priority or absolute first thermostat; source novelty verdicts align.",
   "Positive endogenous witnesses are all declared non-ECA models/constructs (A1 synthetic finite control, A4 3-state toy, A5 FSM control, A6/B1/B2 construct4_r3); Rule-54 is consistently reported as not an endogenous thermostat within caps.",
   "Lean lane: 44 public theorems + 12 private theorems + 2 private defs, no sorry/admit, Contextual import only; tests/test_round15_lean.py passed 3/3."
  ],
@@ -21361,7 +21245,7 @@
   "Phrase scan is a deterministic regex/sentence heuristic with disclaimer contexts recorded; it is not semantic proof of intent.",
   "Schema audit classifies B4 Lean-lane absence of manifest/results.json/run_all.py as consistent with its declared proof-lane scope, not as a contract violation."
  ],
- "next_step": "Parent integration should fix B1 claims.tsv noncanonical status suffixes, the B1 notes ANF-coefficient transcription typo, the A5 convention typo, and the A4 'microscopic first thermostat' phrasing; optionally add a manifest for the Lean proof lane if the generic experiment checklist is enforced; state the odd-order cycle representative convention whenever phase-resolved Rule-54 counts are compared.",
+ "next_step": "Integration repairs applied: B1 claims.tsv canonical statuses, B1 notes ANF coefficients, A5 r54_general_background convention typo and A4 claim 17 wording, with target manifests/results refreshed; state the odd-order Rule-54 cycle representative convention (domain-seed vs Round-14 M-uptake) whenever phase-resolved counts are compared; optionally add a manifest for the Lean proof lane if the generic experiment checklist is enforced.",
  "overclaim_modality_audit": {
   "bounded_scope_notes": {
    "lean_homeostasis": {
@@ -21491,39 +21375,17 @@
    "findings_contains_every_named_ingredient_prior": true,
    "findings_contains_literal_priority_refuted": true,
    "findings_contains_partially_novel_at_most": true,
-   "lane_unresolved_priority_phrase_occurrences": [
-    {
-     "claim_id": "17",
-     "context": "Minimal structural requirements for a microscopic first thermostat (bounded): within the declared finite regulator class a candidate must have (i) nonempty target class A, (ii) a sensor ",
-     "disclaimer_context": false,
-     "field": "claim",
-     "file": "experiments/round15_minimal_conditions/claims.tsv",
-     "line": 18,
-     "match": "first thermostat",
-     "pattern": "first_thermostat"
-    }
-   ],
+   "lane_unresolved_priority_phrase_occurrences": [],
    "no_lane_claims_literal_first_thermostat_priority": true,
    "source_C05_status": "refuted",
    "source_C30_status": "conjectural",
-   "verdict": "needs_qualification"
+   "verdict": "consistent"
   },
   "prohibited_phrase_occurrences_in_disclaimer_context": 125,
-  "prohibited_phrase_occurrences_total": 126,
-  "prohibited_phrase_unresolved": [
-   {
-    "claim_id": "17",
-    "context": "Minimal structural requirements for a microscopic first thermostat (bounded): within the declared finite regulator class a candidate must have (i) nonempty target class A, (ii) a sensor ",
-    "disclaimer_context": false,
-    "field": "claim",
-    "file": "experiments/round15_minimal_conditions/claims.tsv",
-    "line": 18,
-    "match": "first thermostat",
-    "pattern": "first_thermostat"
-   }
-  ],
-  "prohibited_phrase_verdict": "needs_qualification",
-  "proved_claim_count": 137,
+  "prohibited_phrase_occurrences_total": 125,
+  "prohibited_phrase_unresolved": [],
+  "prohibited_phrase_verdict": "consistent",
+  "proved_claim_count": 144,
   "rule54_overclaim_cross_check": {
    "positive_rule54_thermostat_claim_found": false,
    "results_witnesses": {
@@ -21618,7 +21480,7 @@
      "claim_id": "05",
      "file": "experiments/round15_regulatory_mechanisms/claims.tsv",
      "negative_or_bounded": true,
-     "status": "independently reproduced within caps"
+     "status": "independently reproduced"
     },
     {
      "claim_head": "A4 component deletion plus one externally supplied safe M/P resource restores the framed A4 class in 352/466 exact trials: phases 0/2 are 118/118, phases 1/3 are 58/115, matching c",
@@ -21639,14 +21501,14 @@
      "claim_id": "12",
      "file": "experiments/round15_regulatory_mechanisms/claims.tsv",
      "negative_or_bounded": true,
-     "status": "proved within caps"
+     "status": "proved"
     },
     {
      "claim_head": "Bounded classification ledger: Rule-54 A_n family is partial (positive recruitment + interior-only repair, no set-point, 0 safe-anchor refusals, no overgrowth resistance); the decl",
      "claim_id": "15",
      "file": "experiments/round15_regulatory_mechanisms/claims.tsv",
      "negative_or_bounded": true,
-     "status": "proved within caps; classification bounded"
+     "status": "proved"
     },
     {
      "claim_head": "Single-cell, region and multi-component damage obstructions are exact for the declared cases: A4/A6 single-cell flips return 33/33 at phases 0/2 and 17/17 at phases 1/3, almost all",
@@ -21894,62 +21756,15 @@
      ]
     },
     "ids_unique": true,
-    "noncanonical_status_rows": [
-     {
-      "id": "04",
-      "line": 5,
-      "status": "proved within declared caps"
-     },
-     {
-      "id": "05",
-      "line": 6,
-      "status": "independently reproduced within caps"
-     },
-     {
-      "id": "08",
-      "line": 9,
-      "status": "proved within caps"
-     },
-     {
-      "id": "10",
-      "line": 11,
-      "status": "proved within declared construct"
-     },
-     {
-      "id": "11",
-      "line": 12,
-      "status": "proved within caps"
-     },
-     {
-      "id": "12",
-      "line": 13,
-      "status": "proved within caps"
-     },
-     {
-      "id": "13",
-      "line": 14,
-      "status": "proved finite horizons"
-     },
-     {
-      "id": "15",
-      "line": 16,
-      "status": "proved within caps; classification bounded"
-     }
-    ],
+    "noncanonical_status_rows": [],
     "owner_bad_rows": [],
     "round_bad_rows": [],
     "row_count": 15,
     "status_counts": {
-     "independently reproduced": 3,
-     "independently reproduced within caps": 1,
-     "proved": 4,
-     "proved finite horizons": 1,
-     "proved within caps": 3,
-     "proved within caps; classification bounded": 1,
-     "proved within declared caps": 1,
-     "proved within declared construct": 1
+     "independently reproduced": 4,
+     "proved": 11
     },
-    "verdict": "needs_qualification"
+    "verdict": "consistent"
    },
    {
     "bad_column_rows": [],
@@ -22049,55 +21864,7 @@
     "verdict": "consistent"
    }
   ],
-  "contract_violations": [
-   {
-    "file": "experiments/round15_regulatory_mechanisms/claims.tsv",
-    "id": "CV-claims-status-round15_regulatory_mechanisms",
-    "verdict": "contract_violation",
-    "witness": [
-     {
-      "id": "04",
-      "line": 5,
-      "status": "proved within declared caps"
-     },
-     {
-      "id": "05",
-      "line": 6,
-      "status": "independently reproduced within caps"
-     },
-     {
-      "id": "08",
-      "line": 9,
-      "status": "proved within caps"
-     },
-     {
-      "id": "10",
-      "line": 11,
-      "status": "proved within declared construct"
-     },
-     {
-      "id": "11",
-      "line": 12,
-      "status": "proved within caps"
-     },
-     {
-      "id": "12",
-      "line": 13,
-      "status": "proved within caps"
-     },
-     {
-      "id": "13",
-      "line": 14,
-      "status": "proved finite horizons"
-     },
-     {
-      "id": "15",
-      "line": 16,
-      "status": "proved within caps; classification bounded"
-     }
-    ]
-   }
-  ],
+  "contract_violations": [],
   "hygiene_deviations": [
    {
     "id": "HYG-manifest-optional-round15_homeo_formalism",
@@ -22396,21 +22163,21 @@
  "summary": {
   "conflict_witness_count": 20,
   "conflict_witness_verdict_counts": {
-   "consistent": 4,
+   "consistent": 8,
    "consistent_with_declared_scope": 9,
-   "needs_qualification": 7
+   "needs_qualification": 3
   },
-  "contract_violation_count": 1,
+  "contract_violation_count": 0,
   "convention_table_rows": 17,
   "hard_conflict_count": 0,
   "hygiene_deviation_count": 8,
-  "prohibited_phrase_unresolved_count": 1,
+  "prohibited_phrase_unresolved_count": 0,
   "provenance_mismatch_count": 0,
   "verdict_ledger_count": 38,
   "verdict_ledger_verdict_counts": {
-   "consistent": 17,
+   "consistent": 24,
    "consistent_with_declared_scope": 11,
-   "needs_qualification": 10
+   "needs_qualification": 3
   }
  },
  "test_command": "python3 -m pytest -q tests/test_round15_spec_adv.py",
@@ -22426,8 +22193,8 @@
    "category": "conflict_witness",
    "id": "V-C01",
    "target": "Rule-54 general-cycle background text wording",
-   "verdict": "needs_qualification",
-   "witness": "A5 round15_bench results.json conventions.r54_general_background reads 'B_t[i]=B_t[i mod 4]' (should be B_{t mod 4}[i mod 4]); A5 policies/results use the correct declared temporal rows"
+   "verdict": "consistent",
+   "witness": "Initial audit flagged A5 round15_bench conventions.r54_general_background typo 'B_t[i]=B_t[i mod 4]'; coordinator integration repaired core.py and regenerated results.json to 'B_{t mod 4}[i mod 4]' with manifest refreshed; A5 policies/results were already correct"
   },
   {
    "category": "conflict_witness",
@@ -22468,8 +22235,8 @@
    "category": "conflict_witness",
    "id": "V-C07",
    "target": "B1 notes ANF coefficient list vs B1 results JSON",
-   "verdict": "needs_qualification",
-   "witness": "B1 notes.md line 103 lists ANF coefficients [0,1,1,1,1,0,0,0] for Rule 54, while B1 results local_rule_derivations.rule54.anf_coefficients = [0,1,1,0,1,1,0,0] and the notes formula 'f(l,c,h) = h XOR c XOR l XOR l*h' matches the JSON (coefficient m=5 = l*h), not the notes list"
+   "verdict": "consistent",
+   "witness": "Initial audit flagged B1 notes.md line 103 ANF coefficient list [0,1,1,1,1,0,0,0] vs results JSON [0,1,1,0,1,1,0,0]; coordinator integration repaired notes.md to [0,1,1,0,1,1,0,0] (matching formula f(l,c,h)=h XOR c XOR l XOR l*h) and refreshed manifest/results"
   },
   {
    "category": "conflict_witness",
@@ -22545,15 +22312,15 @@
    "category": "conflict_witness",
    "id": "V-C18",
    "target": "B1 claims.tsv status vocabulary",
-   "verdict": "needs_qualification",
-   "witness": "8 of 15 rows in experiments/round15_regulatory_mechanisms/claims.tsv use noncanonical status suffixes: ids 04 'proved within declared caps', 05 'independently reproduced within caps', 08 'proved within caps', 10 'proved within declared construct', 11 'proved within caps', 12 'proved within caps', 13 'proved finite horizons', 15 'proved within caps; classification bounded'; canonical vocabulary is exactly proved/independently reproduced/numerically supported/conjectural/refuted"
+   "verdict": "consistent",
+   "witness": "Initial audit flagged 8 of 15 rows in experiments/round15_regulatory_mechanisms/claims.tsv with noncanonical status suffixes (ids 04,05,08,10,11,12,13,15); coordinator integration normalized them to canonical statuses (7 proved, 1 independently reproduced; caps retained in assumptions/claim text) and refreshed manifest; current noncanonical status rows = 0"
   },
   {
    "category": "conflict_witness",
    "id": "V-C19",
    "target": "A4 minimal-conditions phrase 'first thermostat'",
-   "verdict": "needs_qualification",
-   "witness": "experiments/round15_minimal_conditions/claims.tsv id 17 claim begins 'Minimal structural requirements for a microscopic first thermostat (bounded)'; assumptions/objection explicitly disclaim absolute first-thermostat claims, but source audit C05/C25/\u00a74 states the literal 'first thermostat in the universe' framing is refuted and must not be used as a priority/firstness assertion"
+   "verdict": "consistent",
+   "witness": "Initial audit flagged experiments/round15_minimal_conditions/claims.tsv id 17 wording 'microscopic first thermostat (bounded)'; coordinator integration repaired it to 'bounded derived endogenous thermostat' and refreshed manifest; no unresolved prohibited-phrase occurrence remains and literal first-thermostat priority remains disclaimed/refuted"
   },
   {
    "category": "conflict_witness",
@@ -22643,8 +22410,8 @@
    "category": "schema_integrity",
    "id": "V-S02",
    "target": "claims.tsv exact 9-column header/status/owner/round compliance",
-   "verdict": "needs_qualification",
-   "witness": "179 rows across 11 files; noncanonical statuses [('experiments/round15_regulatory_mechanisms/claims.tsv', 8)]; contract violations 1; hygiene deviations 8"
+   "verdict": "consistent",
+   "witness": "179 rows across 11 files; noncanonical statuses []; contract violations 0; hygiene deviations 8"
   },
   {
    "category": "schema_integrity",
@@ -22664,8 +22431,8 @@
    "category": "overclaim_modality_audit",
    "id": "V-O01",
    "target": "prohibited phrases, literal first-thermostat, modality and bounded scope",
-   "verdict": "needs_qualification",
-   "witness": "occurrences 126 in disclaimer context 125; unresolved [('experiments/round15_minimal_conditions/claims.tsv', 18, '17', 'first_thermostat', 'first thermostat')]; universal/asymptotic unscoped proved claims 0"
+   "verdict": "consistent",
+   "witness": "occurrences 125 in disclaimer context 125; unresolved []; universal/asymptotic unscoped proved claims 0"
   },
   {
    "category": "overclaim_modality_audit",
@@ -22678,7 +22445,7 @@
    "category": "overclaim_modality_audit",
    "id": "V-O03",
    "target": "novelty verdict alignment with sources/round15_findings.md",
-   "verdict": "needs_qualification",
+   "verdict": "consistent",
    "witness": "literal priority refuted=True ingredients prior=True partially novel at most=True C05=refuted"
   }
  ]

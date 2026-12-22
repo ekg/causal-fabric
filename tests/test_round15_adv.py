@@ -198,8 +198,8 @@ def test_claims_audit(results):
     assert audit["round_mismatches"] == []
     assert audit["total_rows"] == 179
     assert len(audit["files"]) == 11
-    assert len(audit["noncanonical_statuses"]) == 8
-    assert len(audit["unqualified_prohibited"]) == 1
+    assert len(audit["noncanonical_statuses"]) == 0
+    assert len(audit["unqualified_prohibited"]) == 0
     assert audit["universal_word_flags"] == []
 
 

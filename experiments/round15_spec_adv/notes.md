@@ -53,7 +53,7 @@ needs_qualification, 0 conflict**.
 |---|---|
 | ECA rule | all 9 lanes: `f_R(l,c,h)=(R>>(4*l+2*c+h))&1` (consistent) |
 | ring/bit order | all 9: cell `i` bit `i`, cell 0 leftmost, neighbours `i-1,i+1 mod N` (consistent) |
-| Rule-54 background | `B_0=1000 -> B_1=1101 -> B_2=0010 -> B_3=0111`, `p=4,L=4`, not pure-shift, raw/signed `s=null`; all declaring lanes agree (consistent; A5 convention text has a typo, witness CW-01) |
+| Rule-54 background | `B_0=1000 -> B_1=1101 -> B_2=0010 -> B_3=0111`, `p=4,L=4`, not pure-shift, raw/signed `s=null`; all declaring lanes agree; A5 convention text typo repaired at integration (consistent, CW-01) |
 | defect readout | applicable CA lanes: `D_t = X_t XOR B_t`, maximal cyclic defect runs; A4 finite-plant schema not applicable (consistent) |
 | gauge/equivalence | CA lanes: spatial translation + temporal origin/cycle phase; reflection not quotiented; A4 sensor-label partition gauge separate (consistent_with_declared_scope) |
 | organization/target | lane-local target classes; shared `construct4_r3` target = one cyclic S-run length 3 with zero resources (consistent_with_declared_scope) |
@@ -67,14 +67,14 @@ needs_qualification, 0 conflict**.
 ## 2. Conflict witnesses (20 exact witnesses)
 
 `data/results.json["conflict_witnesses"]` lists 20 exact witnesses with verdicts
-**4 consistent, 9 consistent_with_declared_scope, 7 needs_qualification, 0
-conflict**.
+**8 consistent, 9 consistent_with_declared_scope, 3 needs_qualification, 0
+conflict** after integration repairs (initial audit: 4/9/7).
 
 Key qualifications (exact witnesses in results):
 
-- **CW-01** A5 `conventions.r54_general_background` string typo
-  `B_t[i]=B_t[i mod 4]` (intended `B_{t mod 4}[i mod 4]`); A5 rows/policies use
-  the correct declared 4-cycle.
+- **CW-01** Initial audit flagged A5 `conventions.r54_general_background` string typo
+  `B_t[i]=B_t[i mod 4]` (intended `B_{t mod 4}[i mod 4]`); repaired at
+  integration with results/manifest refreshed; now consistent.
 - **CW-02** Rule 170, N=8 background `01`: A1
   `gauge_witnesses.ca_ring_witness.background.shift = -1`; A3 background scan
   p=2 word `01` has `shift_s=1, signed_shift=1` (tie `2s<=p`). Shifts are equal
@@ -127,11 +127,13 @@ Key qualifications (exact witnesses in results):
   owns only `Round15.lean`, `proofs/lean/round15/` and
   `tests/test_round15_lean.py`; `lakefile.toml` contains an integrated Round15
   target; test passed 3/3 (hygiene deviation, consistent_with_declared_scope).
-- **CW-18** B1 `claims.tsv` has 8 noncanonical status suffixes (contract
-  violation, see §5).
-- **CW-19** A4 claim 17 begins "Minimal structural requirements for a
-  microscopic first thermostat (bounded)" — needs qualification per source
-  audit C05/C25/§4.
+- **CW-18** Initial audit flagged 8 noncanonical status suffixes in B1
+  `claims.tsv`; repaired at integration to canonical statuses (7 proved,
+  1 independently reproduced) with manifest refreshed; now consistent, 0
+  contract violations.
+- **CW-19** Initial audit flagged A4 claim 17 wording "microscopic first
+  thermostat (bounded)"; repaired at integration to "bounded derived
+  endogenous thermostat"; now consistent with source audit C05/C25/§4.
 - **CW-20** All positive endogenous/homeostat witnesses are declared non-ECA
   models/constructs; no lane claims an ECA/Rule-54 endogenous thermostat.
 
@@ -140,15 +142,14 @@ Key qualifications (exact witnesses in results):
 `data/results.json["overclaim_modality_audit"]`:
 
 - **Prohibited phrase scan** across 11 claims files + lane notes + source
-  findings: 126 occurrences of patterns (`first thermostat`, `first in the
+  findings: 125 occurrences of patterns (`first thermostat`, `first in the
   universe`, `actual life/agency`, `physical/hardware/constant`, `completed
-  theory`, `universal thermostat`, first-priority phrases); **125 in explicit
-  negation/prohibition/disclaimer contexts**, **1 unresolved** = A4
-  `minimal_conditions/claims.tsv` id 17 claim phrase `microscopic first
-  thermostat (bounded)` (assumptions/objection explicitly disclaim absolute
-  first-thermostat claims). Verdict `needs_qualification`; no literal priority
-  claim found.
-- **Modality**: 137 `proved` claims checked for `asymptotic|unbounded|for all
+  theory`, `universal thermostat`, first-priority phrases); **all 125 in
+  explicit negation/prohibition/disclaimer contexts**, **0 unresolved** after
+  integration repair of A4 `minimal_conditions/claims.tsv` id 17 wording to
+  `bounded derived endogenous thermostat`. Verdict `consistent`; no literal
+  priority claim found.
+- **Modality**: 144 `proved` claims checked for `asymptotic|unbounded|for all
   CA|all cellular|universal impossibility|any CA`; 0 unqualified violations
   (all matches occur with bounded/declared/exact/negated context). All 9 lane
   notes declare bounded scope and limitations.
@@ -204,10 +205,11 @@ Key qualifications (exact witnesses in results):
   module) with 0 hash mismatches; lane/owner/round/command/test_command correct;
   all test files and `run_all.py` present.
 - **Claims files (11 files, 179 rows)**: exact 9-column header everywhere, rows
-  all 9 columns, owners correct, round `15`, ids unique. **Contract violation
-  CV-01**: `experiments/round15_regulatory_mechanisms/claims.tsv` has 8 rows
-  with noncanonical status suffixes (ids 04,05,08,10,11,12,13,15; exact strings
-  in results). All other 10 claims files use only the canonical 5 labels.
+  all 9 columns, owners correct, round `15`, ids unique. **0 contract
+  violations** after integration repair of 8 initially noncanonical status
+  suffixes in `experiments/round15_regulatory_mechanisms/claims.tsv` (ids
+  04,05,08,10,11,12,13,15 normalized to canonical proved/independently
+  reproduced; manifest refreshed). All claims files use only canonical 5 labels.
 - **Hygiene deviations (8, separate from contract violations)**: optional
   `missing_source_files` key omitted in 5 manifests (A1/A2/A3/A6/B2); claim id
   formats heterogenous (A3 `1..14`; source `C01..C30`); Lean lane lacks
@@ -220,10 +222,11 @@ Key qualifications (exact witnesses in results):
 
 ## 6. Verdict ledger
 
-`data/results.json["verdict_ledger"]` has 38 entries: **17 consistent, 11
-consistent_with_declared_scope, 10 needs_qualification, 0 conflict**. Summary:
-`contract_violation_count=1`, `hygiene_deviation_count=8`,
-`prohibited_phrase_unresolved_count=1`, `provenance_mismatch_count=0`,
+`data/results.json["verdict_ledger"]` has 38 entries: **24 consistent, 11
+consistent_with_declared_scope, 3 needs_qualification, 0 conflict** after
+integration repairs (initial audit: 17/11/10/0). Summary:
+`contract_violation_count=0`, `hygiene_deviation_count=8`,
+`prohibited_phrase_unresolved_count=0`, `provenance_mismatch_count=0`,
 30/30 audit checks passed (`checks.failed=0`).
 
 ## 7. Limitations and strongest objections
@@ -234,7 +237,7 @@ consistent_with_declared_scope, 10 needs_qualification, 0 conflict**. Summary:
    repair/single-cell/prefix, construct table/ablations, sustained T=100000,
    Lean static inventory) and do not re-run every sibling lane scan.
 2. The phrase/modality audit is a deterministic regex/window heuristic with
-   recorded disclaimer contexts; it is not semantic proof of intent. All 126
+   recorded disclaimer contexts; it is not semantic proof of intent. All 125
    occurrences are listed in results for manual review.
 3. Representative/phase choice for odd Rule-54 orders changes phase-resolved
    counts while preserving raw orbit keys; the audit records this as
@@ -246,9 +249,10 @@ consistent_with_declared_scope, 10 needs_qualification, 0 conflict**. Summary:
 
 ## 8. Recommended next step
 
-Parent integration should fix the mechanical issues found: B1 canonical claim
-statuses, B1 notes ANF-coefficient transcription typo, A5 convention typo, and
-A4 "microscopic first thermostat" bounded phrasing; optionally add a Lean-lane
-manifest if the generic experiment checklist is enforced; and require every
-cross-lane comparison of phase-resolved Rule-54 counts to state whether the
-Round-14 M-uptake or domain-seed cycle representative is used.
+Integration repairs applied: B1 canonical claim statuses, B1 notes
+ANF-coefficient transcription typo, A5 convention typo (core/results/manifest
+refreshed) and A4 "bounded derived endogenous thermostat" phrasing, with
+target manifests/results refreshed; every cross-lane comparison of
+phase-resolved Rule-54 counts should state whether the Round-14 M-uptake or
+domain-seed cycle representative is used; optionally add a Lean-lane manifest if
+the generic experiment checklist is enforced.

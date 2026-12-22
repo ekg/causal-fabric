@@ -1,0 +1,100 @@
+{
+  "command": "python3 -m experiments.ring_atlas --workers 16",
+  "coverage_limits": [
+    "All-256 enumeration covers N=3,6,9, t=1..N, equal contiguous blocks, fixed output frame offset=0/reflection=0.",
+    "Curated detailed atlas additionally covers such cases as unequal blocks, output offsets/reflections, N=7,8,10,12, nonpowers, t=2^k+/-1 and pre-wraparound N>3t; nonlinear N>=10 selected cases may carry modular/numerical labels for large active Gram cuts.",
+    "Linear/affine scaling uses packed GF(2) polynomial algebra up to N=48 for the 8 linear rules; nonlinear rules are not enumerated above N=12.",
+    "No dense 4^N tensor is allocated. Active Gram matrices use observed local basis rows only; memory estimates are logged per case.",
+    "A matched pair in party-cut profiles is not a claim of operational inequivalence: zero-cost output translations/reflections collapse the 90/102 calibration pair; a charged nearest-neighbor wiring model is required for an operational separation."
+  ],
+  "files": {
+    "detailed_cases.jsonl.gz": {
+      "bytes": 322774,
+      "rows": 792,
+      "sha256": "f66cbf00e4d975c8c5f2996e928878eb0a620ac2defe633c361628f1a5b3da37"
+    },
+    "enumeration_256.jsonl.gz": {
+      "bytes": 2280375,
+      "rows": 4608,
+      "sha256": "02903cc74891b666ec56156bcedda09c7106d5932242118b81fce0fd115591cf"
+    },
+    "linear_scaling.jsonl.gz": {
+      "bytes": 89912,
+      "rows": 392,
+      "sha256": "35b5a7d1c7b20a0d3d012ba7c3181f4298f0aa03aba048ded6d7972b32bc136d"
+    },
+    "matched_pairs.json": {
+      "bytes": 190260,
+      "rows": 1,
+      "sha256": "f9d5993d7b92c6c7bd5c1109d93fd25019320cd7fa3b0c2bdca4bdb11c32e13d"
+    }
+  },
+  "generated_mode": "all",
+  "lane": "5_nonlinear_dynamics_ring_atlas",
+  "parameters": {
+    "detailed_spec_count": 99,
+    "enumeration_N": [
+      3,
+      6,
+      9
+    ],
+    "enumeration_t": "1..N",
+    "evidence_labels": {
+      "exact_gf2_matroid_rank": "entropy of best linear observations = GF(2) row rank of [I;F]",
+      "exact_linear_code_projection_formula": "linear graph tensor flattening rank = 2^(dim proj_U C + dim proj_V C - N)",
+      "exact_rational_bareiss_integer_gram": "fraction-free integer elimination of the active Gram matrix = rank over Q = rank over C",
+      "exact_rational_full_rank_modulus_witness_prime_2147483647": "rank mod prime equals active dimension, certifying exact full rational rank",
+      "modular_lower_bound_prime_2147483647": "rank over GF(2147483647); certified lower bound on rational rank and tensor rank, not an exact rational rank",
+      "numerical_eigvalsh_tol_sweep": "eigenvalues of integer Gram matrix with tolerance sweep; not a certificate by itself",
+      "numerical_from_exact_multiplicities": "entropy evaluated from exact integer multiplicity counts; logarithm numerical"
+    },
+    "exact_bareiss_active_cap": 64,
+    "linear_rules": [
+      0,
+      60,
+      90,
+      102,
+      150,
+      170,
+      204,
+      240
+    ],
+    "linear_scaling_spec_count": 49,
+    "modular_prime": 2147483647,
+    "numerical_spectrum_tolerances": [
+      1e-06,
+      1e-08,
+      1e-10
+    ],
+    "rule_convention": "f_r(l,c,h) = (r >> (4*l + 2*c + h)) & 1",
+    "screen_rules": [
+      30,
+      110,
+      90,
+      102,
+      150,
+      170,
+      204,
+      0
+    ]
+  },
+  "row_counts": {
+    "detailed_rows": 792,
+    "enumeration_rows": 4608,
+    "linear_rows": 392
+  },
+  "seed": 20241222,
+  "staged_control_order": [
+    "party cut ranks",
+    "full normalized squared spectra on all three party cuts",
+    "classical image/multiplicity/entropy block profiles",
+    "stabilizer g/e where justified and finer individual-leg port cuts",
+    "output dihedral frame optimization"
+  ],
+  "timing_seconds": {
+    "detailed": 15.395,
+    "enum256": 11.289,
+    "linear": 0.593,
+    "matching": 22.694
+  }
+}

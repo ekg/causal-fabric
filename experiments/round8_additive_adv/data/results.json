@@ -708,9 +708,47 @@
     "selection_checks": 1596
    },
    "landed_a1_adapter": {
-    "available": false,
-    "error": "No module named 'experiments.round8_additive_theory'",
-    "observations": []
+    "available": true,
+    "observations": [
+     {
+      "case": "no_gates_n2_out0",
+      "circuit_parity": 0,
+      "landed_nvars": 2,
+      "landed_subset_parity": 0,
+      "landed_target": 13,
+      "landed_weights": [
+       4,
+       9,
+       3,
+       9
+      ],
+      "parity_mismatch": false
+     },
+     {
+      "H": 19,
+      "N": 252294,
+      "T_bits": 19,
+      "case": "NOT_n1",
+      "circuit_parity": 1,
+      "g": 71,
+      "i": 3280,
+      "i_bits": 12,
+      "match": true,
+      "query_bit": 1
+     },
+     {
+      "H": 36,
+      "N": 34213372632,
+      "T_bits": 36,
+      "case": "AND_n2",
+      "circuit_parity": 1,
+      "g": 202,
+      "i": 61035186,
+      "i_bits": 26,
+      "match": true,
+      "query_bit": 1
+     }
+    ]
    },
    "landed_no_gates_branch_witness": {
     "failure_count": 0,
@@ -8877,9 +8915,48 @@
    },
    "failure_count": 0,
    "landed_a3_adapter": {
-    "available": false,
-    "error": "No module named 'experiments.round8_additive_bounds'",
-    "observations": []
+    "available": true,
+    "observations": [
+     {
+      "case": "n0_no_clauses",
+      "result": "no_error"
+     },
+     {
+      "N_log2": 5,
+      "all_equal": true,
+      "case": "n0_empty_clause",
+      "cone_inside_102": true,
+      "cone_inside_60": true,
+      "cone_inside_90": true,
+      "rule102_bit": 0,
+      "rule60_bit": 0,
+      "rule90_bit": 0,
+      "sat_parity": 0,
+      "subset_sum_parity": 0,
+      "target": 4
+     },
+     {
+      "N": 32,
+      "accepted": true,
+      "case": "build_target_ge_B_guard",
+      "cone_inside_60": true,
+      "target_cell": 28,
+      "target_cell_lt_N": true
+     },
+     {
+      "N_log2": 37,
+      "all_equal": true,
+      "case": "named_4var_3clause",
+      "cone_inside": [
+       true,
+       true,
+       true
+      ],
+      "grammar_nodes": 178,
+      "m_weights": 14,
+      "support_size": 16384
+     }
+    ]
    },
    "mask_selection": {
     "checks": 576,

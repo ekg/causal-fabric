@@ -662,8 +662,11 @@ def linear_system_from_circuit(
     correspond bijectively to input assignments with output=1.
     """
     if not gates:
-        # constant output variable; require output_var=1
-        return [({output_var: 1}, 1)], output_var + 1
+        # With no gates the output must be an input variable; all inputs
+        # (including higher-indexed unused ones) remain variables of the system.
+        if not (0 <= output_var < n_inputs):
+            raise ValueError("no-gate circuit output must be an input variable")
+        return [({output_var: 1}, 1)], n_inputs
     max_var = max(
         [n_inputs - 1, output_var]
         + [v for _, ins, out in gates for v in tuple(ins) + (out,)]

@@ -47,6 +47,23 @@ Known calibration clauses: additive/affine rules have polynomial shift-XOR/Frobe
 
 - `claims.tsv` — integrated research claims (five canonical statuses).
 - `sources.md`, `sources/` — source/assumption audit.
-- `report_round7.md` (once written) — synthesis with bounded scope.
+- `report_round7.md` — Round-7/7B synthesis with bounded scope.
+- `report_round8.md` — Round-8 selected frontier certificate and synthesis.
 - `notes/coordinator_round7.md` — coordinator working audit.
 - Under this protocol, new abstractions must add a refinement obligation and any prose claim must identify its registry row.
+
+
+## G3 — Round-8 selected frontier result (target A, reduction/conditional lower bound)
+
+**Guarantee:** If the clauses below hold, then for fixed binary radius-one additive GF(2) Rules 60/90/102 (and affine complements 195/165/153), arbitrary binary-concatenation SLP-compressed row of size `g` and length `N`, binary target `i` and binary time `T`, single-cell prediction is parity-P-hard under polynomial-time many-one reductions; hence no deterministic `poly(g, log N, log T)`-time algorithm exists unless `P = parity-P` (`FP = #_2 P`).
+
+| # | Clause | Constrains |
+|---|---|---|
+| g3-c1 | fixed rule in `{60, 90, 102}` (plus affine complements), GF(2), radius one | rule/field/radius |
+| g3-c2 | arbitrary hash-consed binary-concatenation SLP over `{0,1}`; `g` distinct reachable nodes including terminals; implicit lengths; noncanonical dyadic allowed | input representation |
+| g3-c3 | binary `T` and binary target `i`; single-cell output bit `x_T[i]` | parameter encoding/output |
+| g3-c4 | boundaries: dyadic ring, infinite zero-padded line, open absorbing block with interior backward cone | CA boundary |
+| g3-c5 | named complexity hypothesis `P != parity-P`; polynomial-time many-one reduction from parity-CNF/CircuitSAT | hardness hypothesis |
+| P | parsimonious reduction with `g, log N, log T, log i = poly(m)` and conditional time lower bound | conclusion |
+
+**Selected certificate:** `experiments/round8_additive_bounds/proof_certificate.json` (`R8-A-RULE60-90-102-OPHARD`; complete, hash-bound; claim `R8A3-AB-20`). **Adversarial replication:** A5 `ea868e4` + X1 `000cf3c` (fresh repaired-domain replay; `A5-F12`). **Source novelty:** S1 `sources/round8_findings.md` (`partially_novel`, `R8-C46`). **Open:** Rule 150/105, unconditional lower bounds, canonical-dyadic remains polynomial.

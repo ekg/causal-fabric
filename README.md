@@ -5,7 +5,8 @@ Autonomous mathematical and computational research on the structure, cost, and o
 ## Read first
 
 - **`GOAL_SPEC.md`**, **`ASSUMPTIONS.md`**, **`COUNTEREXAMPLES.md`** — Cadence-lean-style goal interrogation, assumption census, and counterexample ledgers (protocol adapted from `~/cadence-lean/spec-interrogation/TEMPLATE.md`).
-- **`report_round7.md`** — latest Round-7/7B clock-free interface theory, compressed spacetime prediction, nonlinear structural classes, hardness boundaries, and synthesis.
+- **`report_round8.md`** — latest Round-8 selected frontier theorem: conditional parity-hardness/lower bound for arbitrary-SLP additive Rules 60/90/102, with independent adversarial and source-novelty audits and synthesis.
+- **`report_round7.md`** — Round-7/7B clock-free interface theory, compressed spacetime prediction, nonlinear structural classes, hardness boundaries, and synthesis.
 - **`report_round6.md`** — Round-6 frontier theorems and counterexamples.
 - **`report_round5.md`** — Round-5/5B account: amortized shared-program economics, temporally correlated boundary processes, hierarchical/grammar-compressed spacetime computation, compact predictors, port partitions, approximation, unknown environments, lower bounds, causal/stochastic, library caching, grammar inference and incompressibility.
 - **`report_round4.md`** — Round-4 collapse theorem, partial-observation/closed-cover and CA witness, constrained tensor rank, composition/feedback invariance, h≥2 response scans, and full-accounting benchmark.
@@ -13,7 +14,7 @@ Autonomous mathematical and computational research on the structure, cost, and o
 - **`report.md`** — Round 1–2 calibration, tensor geometry, frames, transducers, composition, and causal baselines.
 - **`ROUND3_BRIEF.md`** and **`LANE_BOARD_ROUND3.md`** — Round-3 program and lane ownership.
 - **`sources.md`** — source-audited theorem ledger and preprint/formalization caveats; full entries in `sources/`.
-- **`claims.tsv`** — integrated claim ledger (179 rows; labels: proved, independently reproduced, numerically supported, conjectural, refuted).
+- **`claims.tsv`** — integrated claim ledger (1462 rows; labels: proved, independently reproduced, numerically supported, conjectural, refuted).
 - **`BRIEF.md`** and **`context.md`** — full research brief and canonical conventions.
 
 ## Quick reproduction
@@ -27,7 +28,7 @@ python3 -m pytest -q tests
 python3 tools/verify_manifests.py
 ```
 
-`--quick` runs the supplied calibration seed, the full integrated test suite, the Lean algebraic certificates, and SHA-256 checks of committed data manifests.
+`--quick` runs the supplied calibration seed, the full integrated test suite (1173 tests at the Round-8 checkpoint), the Lean build including the new `Round8` target (29 jobs), and SHA-256 checks of committed data manifests.
 
 ## Full reproduction
 
@@ -51,12 +52,13 @@ This regenerates all experiment outputs/manifests, reruns the ring atlas, frame 
 - `experiments/frames/` — frame/wiring ablation and nonfactorized-gap search.
 - `proofs/lean/` — Lean 4 algebraic certificates (no Mathlib).
 - `tests/` — integrated exact/numerical tests and Round-2 cross-checks.
-- `tools/` — claim-ledger merger, manifest verifier, reproduction driver.
+- `tools/` — claim-ledger merger, manifest verifier, reproduction driver; Round-8 certificate: `experiments/round8_additive_bounds/proof_certificate.json`.
 - `sources/` — structured source audit files and lane-4 claim ledger.
 - `data/`, `reports/`, `notes/` — auxiliary data/working notes.
 
 ## Central findings (short)
 
+- **Round 8 selected frontier (target A):** fixed additive binary radius-one Rules 60/90/102 on arbitrary SLP-compressed rows with binary `T` are parity-P-hard under `P != parity-P` (certificate `R8-A-RULE60-90-102-OPHARD`); canonical-dyadic SLPs remain polynomial and Rule 150/105 remain open.
 - Rules 90 and 102 at \(t=1\) have identical grouped party-cut spectra but exact tensor ranks 4 versus 7; Rule 170 is locally equivalent to the \(2\times2\) matrix-multiplication tensor.
 - At \(t=2^k\), party cuts remain flat of log-rank \(2t\) and output entropy is \(2t\), but Rule 90 and Rule 102 differ by an output block shift \(S^t\). Free output translations/reflections collapse the gap; charging nearest-neighbor wiring makes it model-dependent.
 - The \(N=9,t=3\) connected dihedral-robust witness has exact gap \(\log_2(16/7)=1.192645\) bits, but arbitrary port rebundling collapses/reverses it and local invertible equivalence decomposes it into bounded \(t=1\) factors. No extensive irreducible gap was found.

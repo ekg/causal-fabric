@@ -1390,20 +1390,50 @@ def build_subset_sum_slp(
     width N (the causal cone lies strictly inside [0,N-1]).
     """
     m = len(weights)
-    if m <= 0:
-        raise ValueError("at least one weight required")
     for w in weights:
         if w <= 0:
             raise ValueError("weights must be positive")
     if target < 0:
-        # trivial zero instance: still build a valid tiny instance? Raise for
-        # clarity in reductions; checks handle target outside range separately.
         raise ValueError("target must be nonnegative")
     total_w = sum(weights)
-    L = max(1, ceil_log2(total_w + 1))  # ensure 2^L > total_w
+    if m == 0:
+        # Subsets of the empty weight list: only the empty subset (sum 0).
+        L = max(1, ceil_log2(target + 1))
+        B = 1 << L
+        if not B > target:
+            raise AssertionError("B must exceed target")
+        N = B
+        slp = SLP()
+        if target == 0:
+            cur = slp.cat(slp.bit(1), slp.zeros(N - 1))
+        else:
+            cur = slp.zeros(N)
+        slp.root = cur
+        if slp.length != N:
+            raise AssertionError("padded SLP length mismatch")
+        T = 0
+        i_query = target
+        return {
+            "slp": slp,
+            "weights": tuple(),
+            "target": int(target),
+            "m": 0,
+            "L": L,
+            "B": B,
+            "N": N,
+            "T": T,
+            "target_cell": i_query,
+            "grammar_nodes": slp.node_count(),
+            "grammar_depth": slp.depth(),
+            "program_bits": slp.program_bits(),
+            "popcount_T": 0,
+            "trailing_ones_T": trailing_ones(T),
+            "expected_support_size": 1,
+        }
+    L = max(1, ceil_log2(max(total_w, target) + 1))  # ensure B > total_w and B > target
     B = 1 << L
-    if not B > total_w:
-        raise AssertionError("B must exceed total weight sum")
+    if not B > total_w or not B > target:
+        raise AssertionError("B must exceed total weight sum and target")
     slp = SLP()
     cur = slp.bit(1)
     for k, w in enumerate(weights, start=1):

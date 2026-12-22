@@ -20,3 +20,13 @@
 ## Ledger discipline
 
 Any theorem/claim must name the assumptions it consumes. If an assumption is withdrawn or falsified, corresponding claims move to conditional/refuted and `COUNTEREXAMPLES.md` records the witness.
+
+
+## Round-8 selected target-A lower bound (G3)
+
+- D1 **Rule/field/radius:** fixed binary radius-one ECA, convention `f_R(l,c,h) = (R >> (4*l+2*c+h)) & 1`, GF(2); Rules 60/90/102 (affine complements 195/165/153). Rule 150/105 are explicitly excluded/open.
+- D2 **SLP convention:** hash-consed binary-concatenation SLP over terminals `0,1`; `g` counts distinct reachable nodes including terminals; node lengths implicit in `O(log N)` bits; zero blocks `0^k` use `O(log k)` nodes; arbitrary noncanonical-dyadic SLPs are allowed. A unary-length or canonical-only encoding changes the theorem.
+- D3 **Parameter/output encoding:** `T` and `i` in binary; single-cell bit output `x_T[i]`; deterministic exact bit/RAM cost measured in `g, log N, log T`. Whole-field output is not claimed.
+- D4 **Boundary/cone:** dyadic ring, infinite zero-padded line, or open absorbing block where the entire backward cone lies in `[0,N-1]`; boundary changes are separate claims.
+- D5 **Hardness hypothesis:** `P != parity-P` (`FP != #_2 P`); polynomial-time many-one reductions; no failed-search or support-size lower bound. Empty-clause/empty-formula and no-gate edge cases are repaired and total in the current implementation.
+- D6 **Novelty discipline:** S1 search-based absence yields `partially_novel`, not a proof that no prior source exists; Frobenius/automaticity/SLP-query ingredients are prior art.

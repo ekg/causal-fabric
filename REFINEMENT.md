@@ -10,5 +10,9 @@ Following `~/cadence-lean/REFINEMENT.md`: every abstract claim must name the con
 | R4 | hardness reduction → explicit CA prediction model | fixed vs input rule, unary vs binary T, SLP input, uniformity | Round-7/7B lanes 7/9 |
 | R5 | operational/economics accounting → realization cost claims | interface/clock/encoder/program/runtime bits charged separately | Round 5/6 plus Round-7 clock-cost lane |
 | R6 | claim ledger → report/prose | every central sentence has a claim id and status; no prose above evidence | coordinator synthesis |
+| R7 | Round-8 target-A certificate → Round-7 compressed-CA model | parity-CNF/circuit → subset-sum SLP → Rule 60/90/102 mask query; fixed rule, binary T, interior cone; conditional P≠⊕P | selected certificate `R8-A-RULE60-90-102-OPHARD` complete; A5 (`ea868e4`) + X1 (`000cf3c`) replay |
+| R8 | independent adversarial audit → repaired frontier theorem | A5 empty-clause/empty-formula and no-gate edge repairs; A3/A1 core + tests + claims `AB-19`/`A1-C10`; source S1 `partially_novel` | complete; Rule 150/105 and unconditional bound remain open |
+| R9 | Round-8 Lean core → Track-C scope | `Round8.lean` proves 62 theorem declarations for finite-context partial-observation/feedback core; explicit waiver on target-A certificate (no Lean additive reduction) | 29-job Lake build passes; no `sorryAx` |
 
 A claim without a completed refinement arrow is conditional or open, not proved.
+

@@ -229,7 +229,7 @@ def test_claims_ledger_schema_and_required_statuses():
             (LANE / "claims.tsv").open(), delimiter="\t"
         )
     )
-    assert len(rows) == 18
+    assert len(rows) == 20
     ids = [r["id"] for r in rows]
     assert len(set(ids)) == len(ids)
     allowed = {"proved", "independently reproduced", "numerically supported", "conjectural", "refuted"}
@@ -256,3 +256,28 @@ def test_claims_ledger_schema_and_required_statuses():
     assert "open" in by_id["AB-15"]["claim"].lower()
     assert by_id["AB-15"]["status"] == "conjectural"
     assert "no hardness" in by_id["AB-15"]["claim"].lower()
+
+
+def test_empty_formula_and_empty_clause_edge_handling():
+    """A5 follow-up edge fix: total CNF reduction including empty cases."""
+    r0 = c.hardness_instance_from_cnf(0, [])
+    assert r0["sat_parity"] == 1
+    assert r0["subset_sum_parity"] == 1
+    assert r0["rule60_bit"] == r0["rule90_bit"] == r0["rule102_bit"] == 1
+    assert r0["all_equal"] is True
+
+    r_empty_clause = c.hardness_instance_from_cnf(0, [[]])
+    assert r_empty_clause["sat_parity"] == 0
+    assert r_empty_clause["subset_sum_parity"] == 0
+    assert r_empty_clause["rule60_bit"] == r_empty_clause["rule90_bit"] == r_empty_clause["rule102_bit"] == 0
+    assert r_empty_clause["all_equal"] is True
+    assert r_empty_clause["cone_inside_60"] and r_empty_clause["cone_inside_90"] and r_empty_clause["cone_inside_102"]
+
+    w, t = c.cnf_to_subset_sum(0, [[]])
+    inst = c.build_subset_sum_slp(w, t)
+    assert t < inst["B"]
+    assert inst["grammar_nodes"] > 0
+
+    r3 = c.hardness_instance_from_cnf(3, [[]])
+    assert r3["sat_parity"] == 0 and r3["all_equal"] is True
+    assert r3["cone_inside_60"] and r3["cone_inside_90"] and r3["cone_inside_102"]

@@ -708,3 +708,27 @@ in Sections 3–6.
    conventions; A5 should try to refute the reduction (the most likely error
    points are SLP node-size counting of huge zero gaps and the open-block
    cone-interior argument).
+
+
+---
+
+## 12. Integration edge-case correction (A5 follow-up)
+
+The independent A5 replay (`experiments/round8_additive_adv/a3_audit.py`,
+commit `ea868e4`) found two trivial-edge defects in the initial landed
+`build_subset_sum_slp` / CNF reduction:
+
+* `nvars=0, clauses=[[]]` gave weights `[1,2]`, target `4`, `B=4`, so
+  `target >= B`; the mask/query implication and cone-interior claim failed
+  (ring bits 1 vs subset parity 0).
+* `nvars=0, clauses=[]` produced an empty weight list and raised instead of
+  returning the parity-1 empty-formula value.
+
+The implementation now chooses `B = 2^L > max(sum(weights), target)`, and
+handles the empty weight list (empty formula) by the constant word with a 1
+at position 0 (or all-zero for impossible target).  `hardness_instance_from_cnf`
+is total on empty clauses and the empty formula; both witnesses now return
+SAT parity = subset parity = Rule 60 = Rule 90 = Rule 102 with all cones
+interior.  Standard nonempty-clause instances and all 37,471 pinned checks
+are unchanged; manifests were regenerated after the fix.  A5/X1
+independently reproduced the repaired reductions.

@@ -195,3 +195,21 @@ def test_committed_results_and_manifest_hashes():
     assert manifest["results_bytes"] == results_path.stat().st_size
     for name in ("core.py", "checks.py", "examples.py", "run_all.py"):
         assert manifest["source_files"][name] == _sha256(LANE / name)
+
+
+def test_no_gates_edge_allocator_fix():
+    """A5 follow-up edge fix: unused higher-index input vars remain in system."""
+    eqs, nv = c.linear_system_from_circuit(2, [], 0)
+    assert nv == 2
+    weights, target, base, _ = c.subset_sum_from_equations(eqs, nv)
+    assert c.parity_subsets_bounded(weights, target, max_items=16) == 0
+    assert c.parity_satisfying_circuit(2, [], 0) == 0
+    # exact count = 2 (x0 fixed to 1, x1 free), matching circuit truth table
+    count = 0
+    for mask in range(1 << len(weights)):
+        s = sum(weights[i] for i in range(len(weights)) if (mask >> i) & 1)
+        if s == target:
+            count += 1
+    assert count == 2
+    with pytest.raises(ValueError):
+        c.linear_system_from_circuit(2, [], 2)

@@ -110,6 +110,71 @@ def verify_auto_manifest(base_rel: str, manifest_rel: str | None = None) -> int:
     return n
 
 
+
+def verify_round8() -> int:
+    """Verify all Round-8 lane manifests without assuming one schema."""
+    checked = 0
+    manifests = sorted(ROOT.glob("experiments/round8_*/manifest.json"))
+    if not manifests:
+        raise SystemExit("no Round-8 manifests found")
+    for mpath in manifests:
+        base = mpath.parent
+        manifest = json.loads(mpath.read_text())
+
+        def resolve(name: str) -> Path:
+            candidates = [base / name, base / "data" / name, ROOT / name]
+            for p in candidates:
+                if p.exists():
+                    return p
+            raise SystemExit(f"missing Round-8 manifest file {base.relative_to(ROOT)}/{name}")
+
+        def check_hash(label: str, path: Path, want: str) -> None:
+            nonlocal checked
+            got = sha256(path)
+            if got != want:
+                raise SystemExit(
+                    f"Round-8 hash mismatch {label} ({path}): {got} != {want}"
+                )
+            checked += 1
+
+        if "results_sha256" in manifest:
+            rfile = manifest.get("results_file", "results.json")
+            check_hash(f"{base.name}/results", resolve(rfile), manifest["results_sha256"])
+
+        for key in ("source_files", "source_sha256", "sources", "files"):
+            group = manifest.get(key)
+            if isinstance(group, dict):
+                for name, meta in group.items():
+                    want = meta.get("sha256") if isinstance(meta, dict) else meta
+                    if not isinstance(want, str):
+                        raise SystemExit(f"bad hash entry {base.name}/{key}/{name}")
+                    check_hash(f"{base.name}/{name}", resolve(name), want)
+
+        if "test_sha256" in manifest:
+            tfile = manifest.get("test_file", f"tests/test_{base.name}.py")
+            check_hash(f"{base.name}/{tfile}", resolve(tfile), manifest["test_sha256"])
+        if "test_file_sha256" in manifest:
+            tfile = manifest.get("test_file", f"tests/test_{base.name}.py")
+            check_hash(f"{base.name}/{tfile}", resolve(tfile), manifest["test_file_sha256"])
+        if "claims_sha256" in manifest:
+            check_hash(f"{base.name}/claims.tsv", resolve(manifest.get("claims_file", "claims.tsv")), manifest["claims_sha256"])
+        if "notes_sha256" in manifest:
+            check_hash(f"{base.name}/notes.md", resolve(manifest.get("notes_file", "notes.md")), manifest["notes_sha256"])
+        if "registry_sha256" in manifest:
+            check_hash(f"{base.name}/{manifest.get('registry_file','registry.json')}",
+                       resolve(manifest.get("registry_file", "registry.json")), manifest["registry_sha256"])
+        snap = manifest.get("claim_snapshot")
+        if isinstance(snap, dict) and "sha256" in snap:
+            sp = ROOT / snap["path"]
+            check_hash(f"{base.name}/claim_snapshot", sp, snap["sha256"])
+            if "row_count" in snap:
+                with sp.open(newline="", encoding="utf-8") as f:
+                    rows = sum(1 for _ in f) - 1
+                if rows != snap["row_count"]:
+                    raise SystemExit(f"claim_snapshot row count mismatch {sp}: {rows} != {snap['row_count']}")
+    return checked
+
+
 def main() -> None:
     counts = {
         "ring_atlas": verify_ring_atlas(),
@@ -118,6 +183,7 @@ def main() -> None:
         "contextual_use": verify_generic("experiments/contextual_use", "files"),
         "context4_use": verify_generic("experiments/context4_use", "files"),
         "context4_ca_partial": verify_context4_ca_partial(),
+        "round8_hashes": verify_round8(),
     }
     for item in [
         ("r5_amort", "experiments/round5_amortized_theory"),

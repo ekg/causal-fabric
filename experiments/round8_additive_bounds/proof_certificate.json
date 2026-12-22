@@ -1,0 +1,132 @@
+{
+  "adversarial_replication": {
+    "artifact": "experiments/round8_additive_adv/data/results.json",
+    "artifact_sha256": "252ed1303f12c0f6c652b177cef3ce1a8d368a78e3a69431bcf5914a872e041e",
+    "claims": [
+      {
+        "claim_id": "A5-F12",
+        "ledger": "experiments/round8_additive_adv/claims.tsv"
+      }
+    ],
+    "lane": "round8-a5-additive-adv",
+    "outcome": "confirmed",
+    "scope": "Fresh independent A5 replay of repaired A3 and A1 reductions: parity/count replay, rule identities, SLP size bounds, mask selection, boundary cones, model agreement, and no hidden polynomial mask-SLP/inner-product shortcut; X1 global follow-up also independently reproduced A3 and A1 (000cf3c)."
+  },
+  "author_lane": "round8-a3-additive-bounds",
+  "certificate_id": "R8-A-RULE60-90-102-OPHARD",
+  "claims": [
+    {
+      "claim_id": "AB-20",
+      "ledger": "experiments/round8_additive_bounds/claims.tsv"
+    }
+  ],
+  "goal_id": "mxyg3lem-z1tb6w",
+  "model": {
+    "boundary": "dyadic ring, infinite zero-padded line, and open absorbing block with cone interior (A3); A1 proof is zero-padded line Rule 102 only",
+    "cost_unit": "deterministic exact time in the standard bit/RAM model, expressed in g, log N, log T; query models Model-S grammar access and Model-Q/Model-E cell-probe bounds are kept separate",
+    "field": "GF(2)",
+    "hypotheses": [
+      "rule convention f_R(l,c,h) = (R >> (4*l+2*c+h)) & 1; fixed rule R in {60,90,102}; affine complements inherit via known scalar",
+      "field GF(2), radius one binary alphabet; no q-ary or larger-radius claim",
+      "hash-consed binary-concatenation SLP over terminals 0,1; g counts distinct reachable nodes; node lengths implicit in O(log N) bits; zero blocks 0^k use O(log k) nodes",
+      "T and target cell i supplied in binary; output is a single bit x_T[i]",
+      "boundaries: dyadic ring N=2^{m+L}, infinite zero-padded line of row length N, and open absorbing block when the entire backward cone lies in [0,N-1]",
+      "standard complexity hypothesis P != parity-P (FP != #2P / parity-CNF not in P); polynomial-time many-one reductions; no preprocessing",
+      "bounded exact checks are supporting evidence only; asymptotic statements follow the explicit reduction proof in notes.md with edge cases repaired"
+    ],
+    "n_encoding": "length N supplied in binary as part of SLP root length; reduction constructs N=2^{m+L} with log N polynomial in source CNF/circuit size",
+    "output": "single cell bit x_T[i]",
+    "query_model": "Model-S grammar-structure access for prediction algorithms; conditional time lower bound against arbitrary deterministic poly(g,logN,logT) algorithms; Model-Q and Model-E exact query complexity are separate results",
+    "rule_scope": "fixed binary radius-one additive ECA Rules 60, 90, 102; affine complements 195, 165, 153 inherit hardness by known additive constant; Rule 150/105 explicitly open",
+    "slp_size_convention": "hash-consed binary-concatenation SLP; g is number of distinct reachable nodes including terminal bits; lengths implicit; zero blocks via repeated squaring O(log k) nodes; hard SLP is arbitrary noncanonical dyadic",
+    "summary": "Fixed GF(2) radius-one additive ECA Rules 60/90/102 on a length-N binary row stored by an arbitrary hash-consed binary-concatenation SLP of g distinct reachable nodes; single-cell prediction x_T[i] with binary T and i; reductions use noncanonical-dyadic SLPs with exponentially large N.",
+    "time_encoding": "T and target i encoded in binary; query is one single bit; output whole row not claimed solvable in target time",
+    "uniformity": "fixed rule from {60,90,102}; polynomial-time many-one reduction uniform in source circuit/CNF size; no nonuniform per-instance circuits"
+  },
+  "proof": {
+    "artifact": "experiments/round8_additive_bounds/notes.md",
+    "artifact_sha256": "da7b5522463db052ef3673a4a0b5fda5fc643f15ed318cf29d069fdfd9c254d0",
+    "locator": "Theorem 6.3 and Lemmas 6.1-6.2 with Section 12 edge correction; cross-check A1 notes Theorems 1-3 and Lemmas 3.1-3.4 in experiments/round8_additive_theory/notes.md"
+  },
+  "result_kind": "reduction",
+  "schema": "round8_proof_certificate_v1",
+  "source_novelty": {
+    "artifact": "sources/round8_findings.md",
+    "artifact_sha256": "d5ea72a6e1bb05b5d0336040e579afdabf3950d327e891a914b994018e4dce1c",
+    "claims": [
+      {
+        "claim_id": "R8-C46",
+        "ledger": "sources/round8_claims.tsv"
+      }
+    ],
+    "closest_prior_work": [
+      "Allouche, von Haeseler, Peitgen, Petersen, Skordev, TCS 188(1-2):195-209 (1997), Theorem 1: automaticity classification for one-sided linear CA with polynomial initial condition",
+      "Rowland & Yassawi, Canad. J. Math. 72(6):1691-1726 (2020), Theorem 3.5 and Corollary 3.15: automatic initial conditions yield automatic bi-infinite linear-CA spacetime",
+      "Martin, Odlyzko, Wolfram, Comm. Math. Phys. 93:219-258 (1984), Eq. (3.3): Frobenius/Lucas expansion and support of additive rules (term count, not a query lower bound)",
+      "Markey & Schnoebelen, IPL 90(1):3-6 (2004), Theorem 2: fixed-FSA compressed acceptance is PTIME-complete; Bille et al. (SODA 2011/SICOMP 2015) SLP random access"
+    ],
+    "lane": "round8-s1-source-audit",
+    "novelty": "partially_novel"
+  },
+  "statement": "For fixed binary radius-one additive GF(2) Rules 60, 90 and 102 (and affine complements 195, 165, 153), given an arbitrary binary-concatenation SLP G with g distinct reachable nodes and implicit length N, binary target cell i and binary time T, deciding x_T[i] is parity-P-hard via a polynomial-time many-one reduction from parity-CNF/parity-CircuitSAT to (G, i, T) with g=poly(m), log N=poly(m), log T=poly(m); hence no deterministic poly(g, log N, log T)-time algorithm exists unless P = parity-P (FP = #2P). Hardness holds on dyadic rings, the zero-padded infinite line, and open absorbing blocks when the backward cone is interior (A3); A1 independently proves the zero-padded-line Rule-102 case. Rule 150/105 remains open and canonical-dyadic SLPs remain polynomial.",
+  "status": "proved",
+  "strongest_objection": "The time lower bound is conditional on the standard unproven hypothesis P != parity-P; the result does not cover Rule 150/105, non-binary radii, unary T, canonical-dyadic input, or whole-field output, and bounded tests validate only the proof's finite instances rather than replacing the structural reduction proof.",
+  "theorem_id": "R8-A3-OPHARD-60-90-102",
+  "track": "A",
+  "verification": {
+    "checker": {
+      "path": "experiments/round8_additive_adv/a3_audit.py",
+      "sha256": "ae77a7ef62f7195ff28325c4cbf83eca8e34565a3e496855fdc03d81d73cc8dc"
+    },
+    "commands": [
+      {
+        "command": "python3 -m experiments.round8_additive_bounds.run_all",
+        "result": "passed",
+        "summary": "37,471 exact checks, 0 failures; regenerated manifest"
+      },
+      {
+        "command": "python3 -m experiments.round8_additive_adv.run_all",
+        "result": "passed",
+        "summary": "independent A5 audit passed; 0 failure totals; edge witnesses and repaired replay recorded"
+      },
+      {
+        "command": "python3 -m pytest -q tests/test_round8_additive_bounds.py tests/test_round8_additive_adv.py tests/test_round8_global_adv.py tests/test_round8_lean.py",
+        "result": "passed",
+        "summary": "all targeted exact/frontier/Lean tests passed"
+      }
+    ],
+    "lean": {
+      "reason": "No Lean formalization exists for the additive-SLP parity reduction; proofs/lean/Round8.lean formalizes the Track-C partial-observation/feedback core only and is not claimed as a formalization of target A. Exact Python replay tests and structural proof notes substitute for this certificate.",
+      "substitute_tests": [
+        {
+          "path": "tests/test_round8_additive_adv.py",
+          "sha256": "3ea5b0830d014d6ca6ffbe2dab306c13d4ba970a6358c45457b280585dcabec9",
+          "test_name": "test_a3_subset_sum_reduction_attack_and_minimal_witness"
+        }
+      ],
+      "waived": true
+    },
+    "tests": [
+      {
+        "path": "tests/test_round8_additive_bounds.py",
+        "sha256": "a6cb8a72e33defc93880c55ac3c44e8193a3946682f320beb1b78ff7df17e313",
+        "test_name": "test_subset_sum_slp_encoding_and_hardness_instances_fresh"
+      },
+      {
+        "path": "tests/test_round8_additive_bounds.py",
+        "sha256": "a6cb8a72e33defc93880c55ac3c44e8193a3946682f320beb1b78ff7df17e313",
+        "test_name": "test_rule_equivalence_and_affine_reductions_fresh"
+      },
+      {
+        "path": "tests/test_round8_additive_adv.py",
+        "sha256": "3ea5b0830d014d6ca6ffbe2dab306c13d4ba970a6358c45457b280585dcabec9",
+        "test_name": "test_a3_subset_sum_reduction_attack_and_minimal_witness"
+      },
+      {
+        "path": "tests/test_round8_global_adv.py",
+        "sha256": "7448681a03cddbc0663b2cb6d6ee7100e700681c415859de7d28fd3e95a9a9f0",
+        "test_name": "test_followup_a3_independent_bounds_reduction"
+      }
+    ]
+  }
+}

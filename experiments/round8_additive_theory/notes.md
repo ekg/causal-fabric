@@ -659,3 +659,19 @@ parsimonious reduction showing arbitrary-SLP Rule-102 prediction is
   correction; challenge whether Theorem 3's use of base-`B` no-carry packing
   and selector uniqueness has any edge cases (e.g., zero-input circuits,
   unused input variables, fan-out, constant outputs).
+
+
+---
+
+## 8. Integration edge-case correction (A5 follow-up)
+
+The independent A5 replay (`experiments/round8_additive_adv/a1_audit.py`,
+commit `ea868e4`) found one no-gate edge defect in the initial landed
+`linear_system_from_circuit`: when `gates=[]`, the variable count was
+`output_var + 1`, omitting higher-indexed inputs (witness
+`n_inputs=2, gates=[], output_var=0`: circuit parity 0/count 2 vs landed
+subset parity 1/count 1).  The implementation now requires a no-gate output
+to be an input variable and uses `num_vars = n_inputs`; the witness gives
+subset parity 0 / count 2, matching the circuit.  All other reduction
+statements, the 15,144 pinned checks, and the manifest were regenerated
+after this fix; A5/X1 independently reproduced the repaired replay.

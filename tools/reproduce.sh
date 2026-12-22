@@ -84,6 +84,23 @@ run_full() {
   python3 -m experiments.round7b_hardness.run_all >/tmp/causal_fabric_round7b_hardness.log
   python3 -m experiments.round7b_bench.run_all >/tmp/causal_fabric_round7b_bench.log
   python3 -m experiments.round7b_goals.run_all >/tmp/causal_fabric_round7b_goals.log
+  python3 -m experiments.round8_additive_theory.run_all >/tmp/causal_fabric_round8_additive_theory.log
+  python3 -m experiments.round8_additive_algos.run_all >/tmp/causal_fabric_round8_additive_algos.log
+  python3 -m experiments.round8_additive_bounds.run_all >/tmp/causal_fabric_round8_additive_bounds.log
+  python3 -m experiments.round8_additive_boundary.run_all >/tmp/causal_fabric_round8_additive_boundary.log
+  python3 -m experiments.round8_additive_adv.run_all >/tmp/causal_fabric_round8_additive_adv.log
+  python3 -m experiments.round8_rule110_h1.run_all >/tmp/causal_fabric_round8_rule110_h1.log
+  python3 -m experiments.round8_rule110_gadgets.run_all >/tmp/causal_fabric_round8_rule110_gadgets.log
+  python3 -m experiments.round8_nonlinear_hardness.run_all >/tmp/causal_fabric_round8_nonlinear_hardness.log
+  python3 -m experiments.round8_rule110_adv.run_all >/tmp/causal_fabric_round8_rule110_adv.log
+  python3 -m experiments.round8_partial_feedback.run_all >/tmp/causal_fabric_round8_partial_feedback.log
+  python3 -m experiments.round8_partial_models.run_all >/tmp/causal_fabric_round8_partial_models.log
+  python3 -m experiments.round8_partial_adv.run_all >/tmp/causal_fabric_round8_partial_adv.log
+  python3 -m experiments.round8_global_adv.run_all >/tmp/causal_fabric_round8_global_adv.log
+  python3 -m experiments.round8_bench.run_all >/tmp/causal_fabric_round8_bench.log
+  python3 -m experiments.round8_bridge.run_all >/tmp/causal_fabric_round8_bridge.log
+  python3 -m experiments.round8_certcheck.run_all >/tmp/causal_fabric_round8_certcheck.log
+  python3 -m experiments.round8_goal.run_all >/tmp/causal_fabric_round8_goal.log
   python3 tools/verify_manifests.py
   python3 tools/build_claims.py
 }

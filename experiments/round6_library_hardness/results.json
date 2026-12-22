@@ -1,0 +1,598 @@
+{
+  "ca_catalog_tractability": {
+    "bounds": {
+      "capacity_to_width_bound_holds": true,
+      "dp_state_count": 49,
+      "dp_work_upper": 294,
+      "effective_capacity_bits": 48,
+      "explicit_rule_entries": 18,
+      "input_length_lower_bound": 18,
+      "m": 6,
+      "program_bits_equal_8_width": true,
+      "total_program_bits": 144,
+      "total_width": 18,
+      "work_is_o_input_squared": true
+    },
+    "catalog_ids": [
+      "W2_A",
+      "W2_B",
+      "W3_A",
+      "W3_B",
+      "W4_A",
+      "W4_B"
+    ],
+    "dp_exhaustive_mismatches": 0,
+    "program_storage_bits": [
+      16,
+      16,
+      24,
+      24,
+      32,
+      32
+    ],
+    "rows": [
+      {
+        "best_scalar_cost": 342,
+        "capacity_arg": null,
+        "dp_state_count": 145,
+        "dp_work_upper": 870,
+        "effective_capacity_bits": 144
+      },
+      {
+        "best_scalar_cost": 1566,
+        "capacity_arg": 0,
+        "dp_state_count": 1,
+        "dp_work_upper": 6,
+        "effective_capacity_bits": 0
+      },
+      {
+        "best_scalar_cost": 1536,
+        "capacity_arg": 16,
+        "dp_state_count": 17,
+        "dp_work_upper": 102,
+        "effective_capacity_bits": 16
+      },
+      {
+        "best_scalar_cost": 1094,
+        "capacity_arg": 48,
+        "dp_state_count": 49,
+        "dp_work_upper": 294,
+        "effective_capacity_bits": 48
+      },
+      {
+        "best_scalar_cost": 542,
+        "capacity_arg": 96,
+        "dp_state_count": 97,
+        "dp_work_upper": 582,
+        "effective_capacity_bits": 96
+      },
+      {
+        "best_scalar_cost": 342,
+        "capacity_arg": 144,
+        "dp_state_count": 145,
+        "dp_work_upper": 870,
+        "effective_capacity_bits": 144
+      },
+      {
+        "best_scalar_cost": 342,
+        "capacity_arg": 200,
+        "dp_state_count": 145,
+        "dp_work_upper": 870,
+        "effective_capacity_bits": 144
+      }
+    ],
+    "statement": "Explicit CA catalog representation lists w local rules per type; total program storage = 8*sum(w) = O(input length), hence the capacity-constrained subset 0/1 knapsack DP is polynomial.",
+    "table_storage_bits": [
+      32,
+      32,
+      96,
+      96,
+      256,
+      256
+    ],
+    "widths": [
+      2,
+      2,
+      3,
+      3,
+      4,
+      4
+    ]
+  },
+  "coverage_set_cover": {
+    "citations": [
+      "Feige 1998: (1-eps) ln n inapproximability for Set Cover.",
+      "Khuller, Moss & Naor 1999: budgeted maximum coverage NP-hard."
+    ],
+    "set_cover_reduction_panel": {
+      "decision_mismatches": 0,
+      "exact_cost_relation_mismatches": 0,
+      "families_checked": 98,
+      "greedy_1_minus_1_over_e_approx": "0.6321205588285577",
+      "greedy_max_coverage_checks": 392,
+      "greedy_ratio_min": "1",
+      "greedy_ratio_min_approx": "1.0"
+    },
+    "statement": "Coverage extension: each compiled program may serve several task types; storage 1 per program and penalty m+1 per uncovered task maps Set Cover decision (cover with <= k sets) exactly to min coverage cost <= k for all k <= m."
+  },
+  "dynamic_cache": {
+    "interval_equivalence_panel": {
+      "bypass_vs_mandatory_witness": {
+        "bypass_enabled_compile_gates": 3,
+        "bypass_enabled_hits": 1,
+        "capacity_bits": 2,
+        "mandatory_insert_compile_gates": 4,
+        "mandatory_insert_hits": 0,
+        "sequence": [
+          0,
+          1,
+          0
+        ],
+        "strictly_better_with_bypass": true
+      },
+      "capacities_checked": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "checks": 2520,
+      "lower_bound_one_compile_per_distinct_type_violations": 0,
+      "max_opt_over_one_compile_lower_bound": "5",
+      "mismatches": 0,
+      "sequence_lengths": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "strictly_between_lower_and_upper_count": 384,
+      "types_metrics": [
+        {
+          "cost": 2,
+          "size": 1
+        },
+        {
+          "cost": 3,
+          "size": 2
+        },
+        {
+          "cost": 1,
+          "size": 3
+        }
+      ],
+      "upper_bound_no_cache_baseline_violations": 0,
+      "worst_lower_bound_example": {
+        "capacity": 0,
+        "distinct_cost_lower_bound": 2,
+        "exact_compile_gates": 10,
+        "no_cache_baseline": 10,
+        "ratio": "5",
+        "sequence": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "knapsack_reduction_panel": {
+      "instances": 5508,
+      "interval_dp_mismatches": 0,
+      "reduction_mismatches": 0
+    },
+    "strong_hardness_transfer": {
+      "caveat": "The cited abstract does not settle the bypass-vs-mandatory insertion convention of r5b cache_dp; exact bypass-enabled hardness proved here is weak NP-hardness via knapsack.",
+      "citation": "Folwarczny & Sgall 2015, arXiv:1506.07905v1 abstract: general caching strongly NP-hard with page sizes {1,2,3} in fault and bit models (abstract-level source audit R5B-S47).",
+      "domain_mapping": "Page size p_i and fault cost q_i map to program_storage_bits and program_compile_gates.  In the bit model q_i=p_i=s_i; CA widths w_i in {1,2,3} give p_i=q_i=8*w_i, i.e. the bit model scaled by 8 with cache capacity 8*K."
+    }
+  },
+  "meta": {
+    "accounting_model": "r5b_library exact integer accounting; abstract reductions use arbitrary declared nonnegative integer metrics and are not claimed CA-realizable.",
+    "exact_arithmetic": true,
+    "lane": "round6_library_hardness",
+    "no_wall_clock_dependence": true,
+    "python": "3.12.3",
+    "seed": 20260607,
+    "status_labels": [
+      "proved",
+      "reported-standard",
+      "numerically supported",
+      "open"
+    ]
+  },
+  "multi_host_placement": {
+    "h1_reduction_panel": {
+      "cases": 315,
+      "lower_bound_violations": 0,
+      "mismatches": 0,
+      "types": [
+        "W2_A",
+        "W2_B",
+        "W3_A"
+      ]
+    },
+    "h2_panel": {
+      "beats_all_local_count": 16,
+      "beats_host_independent_count": 9,
+      "cases": 24,
+      "lower_bound_violations": 0,
+      "max_exact_over_lower_bound": "805/141",
+      "sample_cases": [
+        {
+          "all_local_scalar": 605,
+          "case_index": 0,
+          "exact_scalar": 405,
+          "full_replicated_feasible": false,
+          "full_replicated_scalar": 213,
+          "host_caps": [
+            16,
+            16
+          ],
+          "host_counts": [
+            [
+              3,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              0
+            ]
+          ],
+          "host_independent_scalar": 421,
+          "optimal_host_masks": [
+            [
+              [
+                0
+              ],
+              [
+                0
+              ]
+            ]
+          ],
+          "preset": "balanced",
+          "relaxed_lower_bound": 133
+        },
+        {
+          "all_local_scalar": 2023,
+          "case_index": 1,
+          "exact_scalar": 1695,
+          "full_replicated_feasible": false,
+          "full_replicated_scalar": 1439,
+          "host_caps": [
+            16,
+            24
+          ],
+          "host_counts": [
+            [
+              3,
+              3,
+              2
+            ],
+            [
+              1,
+              1,
+              3
+            ]
+          ],
+          "host_independent_scalar": 1695,
+          "optimal_host_masks": [
+            [
+              [
+                0
+              ],
+              [
+                2
+              ]
+            ],
+            [
+              [
+                1
+              ],
+              [
+                2
+              ]
+            ]
+          ],
+          "preset": "runtime_moderate",
+          "relaxed_lower_bound": 1383
+        },
+        {
+          "all_local_scalar": 2195,
+          "case_index": 2,
+          "exact_scalar": 2195,
+          "full_replicated_feasible": false,
+          "full_replicated_scalar": 3227,
+          "host_caps": [
+            24,
+            24
+          ],
+          "host_counts": [
+            [
+              2,
+              3,
+              3
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "host_independent_scalar": 2195,
+          "optimal_host_masks": [
+            [
+              [],
+              []
+            ]
+          ],
+          "preset": "runtime_high",
+          "relaxed_lower_bound": 2195
+        },
+        {
+          "all_local_scalar": 795,
+          "case_index": 3,
+          "exact_scalar": 157,
+          "full_replicated_feasible": false,
+          "full_replicated_scalar": 213,
+          "host_caps": [
+            24,
+            40
+          ],
+          "host_counts": [
+            [
+              0,
+              0,
+              3
+            ],
+            [
+              2,
+              1,
+              0
+            ]
+          ],
+          "host_independent_scalar": 157,
+          "optimal_host_masks": [
+            [
+              [
+                2
+              ],
+              [
+                0,
+                1
+              ]
+            ]
+          ],
+          "preset": "balanced",
+          "relaxed_lower_bound": 101
+        },
+        {
+          "all_local_scalar": 1106,
+          "case_index": 4,
+          "exact_scalar": 866,
+          "full_replicated_feasible": false,
+          "full_replicated_scalar": 906,
+          "host_caps": [
+            40,
+            40
+          ],
+          "host_counts": [
+            [
+              2,
+              0,
+              2
+            ],
+            [
+              1,
+              3,
+              0
+            ]
+          ],
+          "host_independent_scalar": 874,
+          "optimal_host_masks": [
+            [
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                1
+              ]
+            ]
+          ],
+          "preset": "runtime_moderate",
+          "relaxed_lower_bound": 810
+        },
+        {
+          "all_local_scalar": 2744,
+          "case_index": 5,
+          "exact_scalar": 2744,
+          "full_replicated_feasible": false,
+          "full_replicated_scalar": 4032,
+          "host_caps": [
+            16,
+            16
+          ],
+          "host_counts": [
+            [
+              2,
+              3,
+              0
+            ],
+            [
+              3,
+              1,
+              2
+            ]
+          ],
+          "host_independent_scalar": 2744,
+          "optimal_host_masks": [
+            [
+              [],
+              []
+            ]
+          ],
+          "preset": "runtime_high",
+          "relaxed_lower_bound": 2744
+        }
+      ],
+      "types": [
+        "W2_A",
+        "W2_B",
+        "W3_A"
+      ],
+      "worst_lower_bound_case": {
+        "case_index": 15,
+        "exact_scalar": 805,
+        "host_caps": [
+          16,
+          16
+        ],
+        "host_counts": [
+          [
+            2,
+            2,
+            0
+          ],
+          [
+            0,
+            3,
+            3
+          ]
+        ],
+        "lower_bound": 141,
+        "preset": "balanced",
+        "ratio": "805/141"
+      }
+    },
+    "statement": "H=1 placement is exactly static subset compilation (hence knapsack reduction applies); for a fixed globally compiled set G, each host independently solves a 0/1 knapsack over i in G. placement_relaxed_lower_bound ignores global compile gates and capacities and is a valid scalar lower bound."
+  },
+  "static_knapsack_reduction": {
+    "exhaustive_panel": {
+      "dp_mismatches": 0,
+      "greedy_plus_single_1_2_violations": 0,
+      "greedy_suboptimal_count": 223,
+      "instances": 5103,
+      "lp_lower_than_opt_violations": 0,
+      "max_lp_opt_ratio": "2",
+      "min_greedy_opt_ratio": "1/3",
+      "reduction_mismatches": 0,
+      "worst_greedy_example": {
+        "capacity": 3,
+        "exact_value": 3,
+        "greedy_value": 1,
+        "ratio": "1/3",
+        "values": [
+          1,
+          1,
+          3
+        ],
+        "weights": [
+          1,
+          3,
+          3
+        ]
+      },
+      "worst_lp_example": {
+        "capacity": 2,
+        "exact_value": 1,
+        "lp_bound": "2",
+        "ratio": "2",
+        "values": [
+          1,
+          1,
+          3
+        ],
+        "weights": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    "greedy_plus_single_slack_witness": {
+      "capacity": 10,
+      "exact_value": 10,
+      "greedy_plus_single_value": 7,
+      "ratio": "7/10",
+      "values": [
+        7,
+        5,
+        5
+      ],
+      "weights": [
+        6,
+        5,
+        5
+      ]
+    },
+    "lp_integrality_gap_witness": {
+      "capacity": 2,
+      "exact_value": 1,
+      "lp_bound": "2",
+      "lp_over_opt": "2",
+      "values": [
+        1,
+        1,
+        3
+      ],
+      "weights": [
+        1,
+        2,
+        3
+      ]
+    },
+    "plain_greedy_unbounded_witness": {
+      "best_single_value": 100000,
+      "capacity": 10,
+      "greedy_density": {
+        "order": [
+          0,
+          1
+        ],
+        "selected_indices": [
+          0
+        ],
+        "value": 10001,
+        "weight": 1
+      },
+      "greedy_plus_single": {
+        "selected_indices": [
+          1
+        ],
+        "source": "best_single",
+        "value": 100000,
+        "weight": 10
+      },
+      "ratio_plain_greedy_over_opt": "10001/100000",
+      "values": [
+        10001,
+        100000
+      ],
+      "weights": [
+        1,
+        10
+      ]
+    }
+  },
+  "verification_totals": {
+    "cache_interval_checks": 2520,
+    "cache_interval_mismatches": 0,
+    "cache_knapsack_instances_checked": 5508,
+    "cache_knapsack_reduction_mismatches": 0,
+    "coverage_decision_mismatches": 0,
+    "coverage_families_checked": 98,
+    "placement_h1_cases_checked": 315,
+    "placement_h1_mismatches": 0,
+    "placement_h2_cases_checked": 24,
+    "static_knapsack_instances_checked": 5103,
+    "static_reduction_mismatches": 0
+  }
+}

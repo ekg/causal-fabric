@@ -1,0 +1,4366 @@
+{
+ "bounded_scope": "All statements are exact finite certificates under the declared caps and declared model classes.  Bounded scans never prove asymptotic/unbounded claims.  No biological-agency, actual-life, physical-thermostat, physical-constant, completed-theory-of-regulation or absolute first-thermostat claim is made.",
+ "caps": {
+  "exogenous_separation": {
+   "actions": 2,
+   "constant_sensor_controller_cap": 3,
+   "disturbances": 1,
+   "open_loop_sequence_horizon": 4,
+   "open_loop_sequences": 16,
+   "states": 3
+  },
+  "memory_necessity": {
+   "actions": 2,
+   "constant_sensor_controller_cap": 3,
+   "damage_post_horizon": 3,
+   "damage_t_pre_horizon": 2,
+   "declared_sensor_values": 2,
+   "disturbances": 1,
+   "memory2_controller_space": 256,
+   "states": 3
+  },
+  "minimal_thermostat": {
+   "actions": 2,
+   "damage_post_horizon": 2,
+   "damage_t_pre_horizon": 2,
+   "disturbances": 2,
+   "invariance_horizon": 3,
+   "memoryless_policy_cap": 8,
+   "partitions_scanned": 5,
+   "restore_words_horizon": 3,
+   "states": 3
+  },
+  "obstructions": {
+   "conservation_states": 4,
+   "monotonicity_states": 4,
+   "rule184_ring_n": 12,
+   "rule184_ring_states": 4096,
+   "transitive_reset_states": 3,
+   "universal_ejection_states": 3
+  },
+  "plant_scan_2state": {
+   "actions": 2,
+   "controller_memory_cap": 2,
+   "disturbances": 2,
+   "plant_states": 2,
+   "recovery_steps": 2,
+   "sensor_partitions": [
+    "constant",
+    "identity"
+   ],
+   "tables": 256
+  },
+  "requisite_variety_scan": {
+   "max_actions": 3,
+   "max_disturbances": 4,
+   "policy_scan_cap": 100000
+  }
+ },
+ "checks": {
+  "failed": 0,
+  "items": [
+   {
+    "name": "rule54_provenance:background_p4_L4_not_pure_shift",
+    "passed": true
+   },
+   {
+    "name": "rule54_provenance:catalog_14_named_classes",
+    "passed": true
+   },
+   {
+    "name": "rule54_provenance:resource_growth_255_of_255",
+    "passed": true
+   },
+   {
+    "name": "rule54_provenance:A4_damage_all_components_A3",
+    "passed": true
+   },
+   {
+    "name": "rule54_provenance:A4_repair_118_of_118",
+    "passed": true
+   },
+   {
+    "name": "rule54_provenance:A4_to_A5_growth_29_of_29",
+    "passed": true
+   },
+   {
+    "name": "rule54_provenance:sustained_all_M_ok",
+    "passed": true
+   },
+   {
+    "name": "rule54_provenance:sustained_alternating_MP_ok",
+    "passed": true
+   },
+   {
+    "name": "requisite_variety_scan_all_checks",
+    "passed": true
+   },
+   {
+    "detail": 5050,
+    "name": "requisite_variety_scan_5050_tables",
+    "passed": true
+   },
+   {
+    "name": "requisite_variety_scan_no_capped_policy_scan",
+    "passed": true
+   },
+   {
+    "detail": 66,
+    "name": "requisite_variety_scan_helly_counterexamples_present",
+    "passed": true
+   },
+   {
+    "detail": {
+     "impossible_under_all_scanned": 207,
+     "memory_needed_identity_sensor": 0,
+     "sensor_needed_const_fails_identity_works": 18,
+     "tables": 256,
+     "valid_memory2_any": 49,
+     "valid_memory2_const": 31,
+     "valid_memory2_identity": 49,
+     "valid_memoryless_any": 49,
+     "valid_memoryless_const": 31,
+     "valid_memoryless_identity": 49
+    },
+    "name": "plant_scan_2state_256_tables",
+    "passed": true
+   },
+   {
+    "detail": 18,
+    "name": "plant_scan_2state_sensor_needed_positive",
+    "passed": true
+   },
+   {
+    "name": "plant_scan_2state_memory_advantage_zero_negative_result",
+    "passed": true
+   },
+   {
+    "detail": "endogenous_regulated",
+    "name": "thermostat_endogenous_regulated",
+    "passed": true
+   },
+   {
+    "detail": 2,
+    "name": "thermostat_minimal_sensor_2",
+    "passed": true
+   },
+   {
+    "detail": 2,
+    "name": "thermostat_min_actions_2",
+    "passed": true
+   },
+   {
+    "name": "thermostat_memoryless_sufficient",
+    "passed": true
+   },
+   {
+    "name": "thermostat_required_action_compat_min_cells_matches_scan",
+    "passed": true
+   },
+   {
+    "name": "thermostat_single_action_ablations_fail",
+    "passed": true
+   },
+   {
+    "name": "thermostat_action_independent_ablation_fails",
+    "passed": true
+   },
+   {
+    "name": "thermostat_no_refusal_baseline_fails",
+    "passed": true
+   },
+   {
+    "detail": {
+     "damage_at_times": [
+      21,
+      0
+     ],
+     "invariance_all_D": [
+      14,
+      0
+     ],
+     "invariance_excess": [
+      3,
+      0
+     ],
+     "invariance_nominal": [
+      3,
+      0
+     ],
+     "restore_from_damage": [
+      7,
+      0
+     ]
+    },
+    "name": "thermostat_canonical_witness_all_specs_hold",
+    "passed": true
+   },
+   {
+    "name": "memory_declared_partition_memoryless_fails",
+    "passed": true
+   },
+   {
+    "name": "memory_declared_partition_memory2_succeeds",
+    "passed": true
+   },
+   {
+    "name": "memory_min_states_2",
+    "passed": true
+   },
+   {
+    "name": "memory_constant_sensor_fails_up_to_3",
+    "passed": true
+   },
+   {
+    "name": "exogenous_constant_sensor_endogenous_fails",
+    "passed": true
+   },
+   {
+    "detail": {
+     "sequences_scanned": 16,
+     "valid": 0
+    },
+    "name": "exogenous_open_loop_clocked_fails",
+    "passed": true
+   },
+   {
+    "name": "exogenous_notification_policy_succeeds",
+    "passed": true
+   },
+   {
+    "name": "exogenous_endogenous_sensor_refinement_2_cells",
+    "passed": true
+   },
+   {
+    "name": "persistence_nominal_invariant_holds",
+    "passed": true
+   },
+   {
+    "name": "persistence_excess_resistance_fails",
+    "passed": true
+   },
+   {
+    "name": "persistence_damage_restoration_fails",
+    "passed": true
+   },
+   {
+    "name": "rv_plant_tau_2_disjoint",
+    "passed": true
+   },
+   {
+    "name": "rv_plant_min_sensor_2_actions_2_memoryless",
+    "passed": true
+   },
+   {
+    "name": "rv_plant_single_action_restrictions_fail",
+    "passed": true
+   },
+   {
+    "name": "conservation_abstract_holds",
+    "passed": true
+   },
+   {
+    "name": "conservation_abstract_conserved_no_violations",
+    "passed": true
+   },
+   {
+    "name": "conservation_abstract_no_memoryless_restore",
+    "passed": true
+   },
+   {
+    "name": "rule184_conservation_4096_checks_zero_violations",
+    "passed": true
+   },
+   {
+    "name": "rule184_single_flips_change_popcount",
+    "passed": true
+   },
+   {
+    "name": "monotonicity_holds",
+    "passed": true
+   },
+   {
+    "name": "monotonicity_no_memoryless_invariance",
+    "passed": true
+   },
+   {
+    "name": "universal_ejection_holds",
+    "passed": true
+   },
+   {
+    "name": "universal_ejection_no_memoryless_invariant",
+    "passed": true
+   },
+   {
+    "name": "transitive_reset_holds",
+    "passed": true
+   },
+   {
+    "name": "actuator_authority_holds",
+    "passed": true
+   },
+   {
+    "detail": [
+     {
+      "bytes": 138990,
+      "exists": true,
+      "path": "experiments/round14_competitive_hunt/data/results.json",
+      "sha256": "23d1395c21d6d1669a2e4b20460c04d82cafa370b74f0af4cb93ab571a769afb"
+     },
+     {
+      "bytes": 419037,
+      "exists": true,
+      "path": "experiments/round14_cybernetic/data/results.json",
+      "sha256": "f454810f6231f4f3aff533bbb9fea44c267969995a8bea2b76d48438d1ddf185"
+     },
+     {
+      "bytes": 29495,
+      "exists": true,
+      "path": "report_round14.md",
+      "sha256": "34ace9b1ca41b39509e6337cf7af89ff20d46c479cae1133f4fff802516e3947"
+     }
+    ],
+    "name": "provenance_files_all_present",
+    "passed": true
+   },
+   {
+    "detail": "experiments/round14_competitive_hunt/data/results.json",
+    "name": "rule54_provenance_available",
+    "passed": true
+   },
+   {
+    "detail": 11,
+    "name": "classification_ledger_covers_all_models",
+    "passed": true
+   }
+  ],
+  "total": 52
+ },
+ "classification_ledger": [
+  {
+   "classification": "endogenous_regulated",
+   "damage_restorable": true,
+   "endogenous": true,
+   "fluctuation_invariant": true,
+   "min_params": {
+    "memoryless_sufficient": true,
+    "min_actions_used": 2,
+    "min_controller_memory_states": 1,
+    "min_sensor_values": 2
+   },
+   "model_id": "minimal_thermostat",
+   "nominal_invariant": true,
+   "overgrowth_resistant": true
+  },
+  {
+   "classification": "overgrowth_uncontrolled",
+   "model_id": "minimal_thermostat_no_refusal",
+   "overgrowth_resistant": false,
+   "valid_memoryless_policies": 0
+  },
+  {
+   "classification": "memory_required_under_declared_sensor",
+   "declared_sensor": [
+    [
+     0,
+     1
+    ],
+    [
+     2
+    ]
+   ],
+   "memory2_valid": 8,
+   "memoryless_valid": 0,
+   "min_memory_states": 2,
+   "model_id": "memory_necessity"
+  },
+  {
+   "classification": {
+    "with_constant_sensor_and_no_external_notification": "not_endogenous",
+    "with_external_damage_notification": "exogenous_controlled",
+    "with_two_cell_internal_sensor": "endogenous_regulated"
+   },
+   "constant_sensor_endogenous_valid": {
+    "1": 0,
+    "2": 0,
+    "3": 0
+   },
+   "external_notification_valid": true,
+   "model_id": "exogenous_separation",
+   "two_cell_sensor_endogenous_valid_partitions": [
+    [
+     [
+      0
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    [
+     [
+      0,
+      2
+     ],
+     [
+      1
+     ]
+    ]
+   ]
+  },
+  {
+   "classification": "persistence_only",
+   "damage_restorable": false,
+   "endogenous_homeostatic": false,
+   "excess_resistant": false,
+   "model_id": "persistence_only",
+   "nominal_invariant": true
+  },
+  {
+   "classification": "endogenous_regulated_with_requisite_variety_boundary",
+   "memoryless_sufficient": true,
+   "min_actions": 2,
+   "min_sensor_cells": 2,
+   "model_id": "rv_plant_witness",
+   "tau": 2
+  },
+  {
+   "classification": "conservation_obstruction",
+   "model_id": "conservation_obstruction",
+   "obstruction_holds": true
+  },
+  {
+   "classification": "monotonicity_obstruction",
+   "model_id": "monotonicity_obstruction",
+   "obstruction_holds": true
+  },
+  {
+   "classification": "no_invariant_accepting_set",
+   "model_id": "universal_ejection",
+   "obstruction_holds": true
+  },
+  {
+   "classification": "no_invariant_accepting_set",
+   "model_id": "transitive_reset",
+   "obstruction_holds": true
+  },
+  {
+   "classification": "actuator_authority_failure",
+   "model_id": "actuator_authority_failure",
+   "obstruction_holds": true
+  }
+ ],
+ "command": "python3 -m experiments.round15_minimal_conditions.run_all",
+ "conventions": {
+  "background": "pure-shift word w of period p with F_R(w)=shift_s(w); shift_s(w)[i]=w[(i-s) mod p]; L=p/gcd(p,s); report raw and signed s",
+  "controller_loop": "closed loop step ((x,c),d) -> (delta(x,d,lambda(c,sigma(x))), mu(c,sigma(x))); endogenous controller has no external clock/schedule/readout",
+  "damage": "declared one-step external perturbation kappa (do() intervention), distinct from disturbance channels",
+  "eca_rule": "f_R(l,c,h) = (R >> (4*l + 2*c + h)) & 1",
+  "ring": "cell i is bit i, cell 0 leftmost, neighbours (i-1),(i+1) mod N",
+  "rule54_background_from_round14": "general temporal 4-cycle B0=1000->B1=1101->B2=0010->B3=0111, spatial p=4, temporal L=4, pure-shift s=null (used as prior data only)",
+  "sensor_gauge": "sensor-label permutations are gauge; partitions are canonicalised; reflection not used"
+ },
+ "definitions": {
+  "controller": {
+   "endogenous": "closed loop step ((x,c), d) -> (delta(x,d,lambda(c,sigma(x))), mu(c,sigma(x))); no access to d, step index, external clock, external schedule or external damage notification",
+   "exogenous": "action depends on external clock/time, direct disturbance readout or external damage-event notification; not a function of the internal readout and controller memory alone",
+   "lambda": "output policy C x Y -> U (depends only on controller memory and internal readout)",
+   "mu": "memory update C x Y -> C (depends only on controller memory and internal readout)",
+   "sensor": "canonical partition sigma of X (internal readout; sensor-label permutations are gauge)",
+   "tuple": "(C, c0, mu, lambda)"
+  },
+  "plant": {
+   "A": "nonempty target/set-point class subset of X",
+   "D": "finite nonempty disturbance/environment alphabet",
+   "U": "finite nonempty actuator/resource-uptake alphabet",
+   "X": "finite nonempty internal structural states",
+   "delta": "exact deterministic transition X x D x U -> X",
+   "kappa": "declared one-step external damage intervention X -> X (do(), not a control channel)",
+   "tuple": "(X, D, U, delta, A, kappa, d0, d_x, d_supply)"
+  },
+  "requisite_variety_table": {
+   "T": "Boolean disturbance-response table T(d,u) in {accept, reject}",
+   "U_adm(d)": "{u in U : T(d,u) = accept}",
+   "exact_sensor_condition": "sensor partition of D is admissible iff every cell B has intersection_{d in B} U_adm(d) nonempty",
+   "minimal_regulator_states": "tau (canonical quotient partition of D; finite good-regulator analog)",
+   "tau": "minimum hitting-set size over nonempty U_adm(d); None if some U_adm(d) empty"
+  },
+  "specification_predicates": {
+   "DAMAGE_AT_TIMES": "no-damage prefix stays target for all bounded prefix words; damage at any declared step then bounded post words restore and stay target",
+   "DISTURBANCE_RECOVERY": "after any bounded disturbance word, nominal steps enter target within recovery window and stay",
+   "ENDOGENOUS_HOMEOSTATIC": "ends_INV_ALL and INV_EXCESS and RESTORE_WORDS and DAMAGE_AT_TIMES for a declared endogenous controller",
+   "INV_ALL": "target invariance under all disturbance words (bounded horizon, inductive for memoryless closure)",
+   "INV_EXCESS": "overgrowth resistance: target invariance under excess-resource disturbance words",
+   "INV_NOM": "target invariance under nominal disturbance words (bounded horizon)",
+   "RESTORE_WORDS": "damage restoration: from damage(A), all bounded post words ending in target and absorbing after first hit"
+  }
+ },
+ "evidence_type": "exact Boolean/integer/finite-set arithmetic, finite-state enumeration and SHA-256 over deterministic ASCII JSON; no floating point, no randomness, no wall clock",
+ "exogenous_separation": {
+  "classification": {
+   "with_constant_sensor_and_no_external_notification": "not_endogenous",
+   "with_external_damage_notification": "exogenous_controlled",
+   "with_two_cell_internal_sensor": "endogenous_regulated"
+  },
+  "declared_sensor_partition": [
+   [
+    0,
+    1,
+    2
+   ]
+  ],
+  "endogenous_constant_sensor_exhaustive": {
+   "1": {
+    "controllers_scanned": 2,
+    "valid": 0
+   },
+   "2": {
+    "controllers_scanned": 16,
+    "valid": 0
+   },
+   "3": {
+    "controllers_scanned": 216,
+    "valid": 0
+   }
+  },
+  "exogenous_notification_policy": {
+   "description": "repair at the first post-damage step after the externally notified damage event, keep otherwise",
+   "per_damage_time": [
+    {
+     "actions": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "damage_time": 0,
+     "final_state": "target",
+     "restores_target": true
+    },
+    {
+     "actions": [
+      0,
+      1,
+      0,
+      0
+     ],
+     "damage_time": 1,
+     "final_state": "target",
+     "restores_target": true
+    },
+    {
+     "actions": [
+      0,
+      0,
+      1,
+      0
+     ],
+     "damage_time": 2,
+     "final_state": "target",
+     "restores_target": true
+    }
+   ],
+   "valid": true
+  },
+  "memoryless_all_partitions_scan": {
+   "min_sensor_cells_for_memoryless": 2,
+   "partitions_scanned": 5,
+   "per_partition": [
+    {
+     "example_invalid_record": null,
+     "example_valid_record": {
+      "damage_at_times": {
+       "checks": 3,
+       "example_violation": null,
+       "first_hit_histogram": {
+        "1": 3
+       },
+       "holds": true,
+       "no_damage_checks": 3,
+       "violations": 0
+      },
+      "holds": true,
+      "nominal_invariance": {
+       "checks": 3,
+       "example_violation": null,
+       "holds": true,
+       "violations": 0
+      }
+     },
+     "n_policies": 8,
+     "n_sensor_values": 3,
+     "n_valid": 2,
+     "partition": [
+      [
+       0
+      ],
+      [
+       1
+      ],
+      [
+       2
+      ]
+     ],
+     "valid_witnesses": [
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       1,
+       1
+      ]
+     ]
+    },
+    {
+     "example_invalid_record": null,
+     "example_valid_record": {
+      "damage_at_times": {
+       "checks": 3,
+       "example_violation": null,
+       "first_hit_histogram": {
+        "1": 3
+       },
+       "holds": true,
+       "no_damage_checks": 3,
+       "violations": 0
+      },
+      "holds": true,
+      "nominal_invariance": {
+       "checks": 3,
+       "example_violation": null,
+       "holds": true,
+       "violations": 0
+      }
+     },
+     "n_policies": 4,
+     "n_sensor_values": 2,
+     "n_valid": 1,
+     "partition": [
+      [
+       0
+      ],
+      [
+       1,
+       2
+      ]
+     ],
+     "valid_witnesses": [
+      [
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "example_invalid_record": {
+      "damage_at_times": {
+       "checks": 3,
+       "example_violation": {
+        "bad_after_hit": false,
+        "final_state": "damaged",
+        "first_hit_step": null,
+        "kind": "post_damage",
+        "post": [
+         "d0",
+         "d0"
+        ],
+        "prefix": [],
+        "t_hit": 0
+       },
+       "first_hit_histogram": {
+        "never": 3
+       },
+       "holds": false,
+       "no_damage_checks": 3,
+       "violations": 3
+      },
+      "holds": false,
+      "nominal_invariance": {
+       "checks": 3,
+       "example_violation": null,
+       "holds": true,
+       "violations": 0
+      }
+     },
+     "example_valid_record": null,
+     "n_policies": 4,
+     "n_sensor_values": 2,
+     "n_valid": 0,
+     "partition": [
+      [
+       0,
+       1
+      ],
+      [
+       2
+      ]
+     ],
+     "valid_witnesses": []
+    },
+    {
+     "example_invalid_record": {
+      "damage_at_times": {
+       "checks": 3,
+       "example_violation": {
+        "bad_after_hit": false,
+        "final_state": "damaged",
+        "first_hit_step": null,
+        "kind": "post_damage",
+        "post": [
+         "d0",
+         "d0"
+        ],
+        "prefix": [],
+        "t_hit": 0
+       },
+       "first_hit_histogram": {
+        "never": 3
+       },
+       "holds": false,
+       "no_damage_checks": 3,
+       "violations": 3
+      },
+      "holds": false,
+      "nominal_invariance": {
+       "checks": 3,
+       "example_violation": null,
+       "holds": true,
+       "violations": 0
+      }
+     },
+     "example_valid_record": null,
+     "n_policies": 2,
+     "n_sensor_values": 1,
+     "n_valid": 0,
+     "partition": [
+      [
+       0,
+       1,
+       2
+      ]
+     ],
+     "valid_witnesses": []
+    },
+    {
+     "example_invalid_record": null,
+     "example_valid_record": {
+      "damage_at_times": {
+       "checks": 3,
+       "example_violation": null,
+       "first_hit_histogram": {
+        "1": 3
+       },
+       "holds": true,
+       "no_damage_checks": 3,
+       "violations": 0
+      },
+      "holds": true,
+      "nominal_invariance": {
+       "checks": 3,
+       "example_violation": null,
+       "holds": true,
+       "violations": 0
+      }
+     },
+     "n_policies": 4,
+     "n_sensor_values": 2,
+     "n_valid": 1,
+     "partition": [
+      [
+       0,
+       2
+      ],
+      [
+       1
+      ]
+     ],
+     "valid_witnesses": [
+      [
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "policies_scanned": 22,
+   "valid_policies_total": 4
+  },
+  "open_loop_clocked_sequences": {
+   "sequences_scanned": 16,
+   "valid": 0
+  },
+  "plant": {
+   "actions": [
+    "keep",
+    "repair"
+   ],
+   "damage": {
+    "damaged": "damaged",
+    "misrepaired": "misrepaired",
+    "target": "damaged"
+   },
+   "delta": {
+    "damaged": {
+     "d0": {
+      "keep": "damaged",
+      "repair": "target"
+     }
+    },
+    "misrepaired": {
+     "d0": {
+      "keep": "misrepaired",
+      "repair": "misrepaired"
+     }
+    },
+    "target": {
+     "d0": {
+      "keep": "target",
+      "repair": "misrepaired"
+     }
+    }
+   },
+   "description": "3-state plant: repair at healthy target destroys it; damage notification is required by an exogenous controller with 0 sensor distinctions",
+   "disturbances": [
+    "d0"
+   ],
+   "excess": null,
+   "model_id": "exogenous_separation",
+   "nominal": "d0",
+   "states": [
+    "target",
+    "damaged",
+    "misrepaired"
+   ],
+   "supply": null,
+   "target": [
+    0
+   ],
+   "target_labels": [
+    "target"
+   ]
+  },
+  "sensor_refinement": {
+   "min_sensor_cells_memoryless": 2,
+   "note": "refining the constant sensor to a 2-cell partition makes a memoryless endogenous controller exist; the constant-sensor model was only controllable with the external damage notification channel",
+   "two_cell_valid_partitions": [
+    [
+     [
+      0
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    [
+     [
+      0,
+      2
+     ],
+     [
+      1
+     ]
+    ]
+   ]
+  },
+  "spec": {
+   "damage_at_times": {
+    "post_horizon": 2,
+    "post_letters": [
+     "d0"
+    ],
+    "prefix_letters": [
+     "d0"
+    ],
+    "t_hit_max": 2
+   },
+   "nominal_invariance_horizon": 3,
+   "open_loop_horizon": 4
+  }
+ },
+ "lane": "round15_minimal_conditions",
+ "memory_necessity": {
+  "classification": "memory_required_under_declared_sensor",
+  "constant_sensor_exhaustive_up_to_3": {
+   "1": {
+    "controllers_scanned": 2,
+    "valid": 0
+   },
+   "2": {
+    "controllers_scanned": 16,
+    "valid": 0
+   },
+   "3": {
+    "controllers_scanned": 216,
+    "valid": 0
+   }
+  },
+  "declared_partition_memory2": {
+   "canonical_witness": {
+    "c0": 0,
+    "lam": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    "mu": [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    "n_mem": 2
+   },
+   "canonical_witness_record": {
+    "damage_at_times": {
+     "checks": 3,
+     "example_violation": null,
+     "first_hit_histogram": {
+      "2": 3
+     },
+     "holds": true,
+     "no_damage_checks": 3,
+     "violations": 0
+    },
+    "holds": true,
+    "nominal_invariance": {
+     "checks": 3,
+     "example_violation": null,
+     "holds": true,
+     "violations": 0
+    }
+   },
+   "controller_space_size": 256,
+   "controllers_scanned": 256,
+   "n_valid": 8
+  },
+  "declared_partition_memoryless": {
+   "n_policies": 4,
+   "n_valid": 0,
+   "records": [
+    {
+     "holds": false,
+     "lam": [
+      0,
+      0
+     ]
+    },
+    {
+     "holds": false,
+     "lam": [
+      0,
+      1
+     ]
+    },
+    {
+     "holds": false,
+     "lam": [
+      1,
+      0
+     ]
+    },
+    {
+     "holds": false,
+     "lam": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  "declared_sensor_partition": [
+   [
+    0,
+    1
+   ],
+   [
+    2
+   ]
+  ],
+  "memoryless_all_partitions_scan": {
+   "min_sensor_cells_for_memoryless": 2,
+   "partitions_scanned": 5,
+   "per_partition": [
+    {
+     "example_invalid_record": null,
+     "example_valid_record": {
+      "damage_at_times": {
+       "checks": 3,
+       "example_violation": null,
+       "first_hit_histogram": {
+        "2": 3
+       },
+       "holds": true,
+       "no_damage_checks": 3,
+       "violations": 0
+      },
+      "holds": true,
+      "nominal_invariance": {
+       "checks": 3,
+       "example_violation": null,
+       "holds": true,
+       "violations": 0
+      }
+     },
+     "n_policies": 8,
+     "n_sensor_values": 3,
+     "n_valid": 2,
+     "partition": [
+      [
+       0
+      ],
+      [
+       1
+      ],
+      [
+       2
+      ]
+     ],
+     "valid_witnesses": [
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       1,
+       1
+      ]
+     ]
+    },
+    {
+     "example_invalid_record": null,
+     "example_valid_record": {
+      "damage_at_times": {
+       "checks": 3,
+       "example_violation": null,
+       "first_hit_histogram": {
+        "2": 3
+       },
+       "holds": true,
+       "no_damage_checks": 3,
+       "violations": 0
+      },
+      "holds": true,
+      "nominal_invariance": {
+       "checks": 3,
+       "example_violation": null,
+       "holds": true,
+       "violations": 0
+      }
+     },
+     "n_policies": 4,
+     "n_sensor_values": 2,
+     "n_valid": 1,
+     "partition": [
+      [
+       0
+      ],
+      [
+       1,
+       2
+      ]
+     ],
+     "valid_witnesses": [
+      [
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "example_invalid_record": {
+      "damage_at_times": {
+       "checks": 3,
+       "example_violation": {
+        "bad_after_hit": false,
+        "final_state": "hidden_damaged",
+        "first_hit_step": null,
+        "kind": "post_damage",
+        "post": [
+         "d0",
+         "d0",
+         "d0"
+        ],
+        "prefix": [],
+        "t_hit": 0
+       },
+       "first_hit_histogram": {
+        "never": 3
+       },
+       "holds": false,
+       "no_damage_checks": 3,
+       "violations": 3
+      },
+      "holds": false,
+      "nominal_invariance": {
+       "checks": 3,
+       "example_violation": null,
+       "holds": true,
+       "violations": 0
+      }
+     },
+     "example_valid_record": null,
+     "n_policies": 4,
+     "n_sensor_values": 2,
+     "n_valid": 0,
+     "partition": [
+      [
+       0,
+       1
+      ],
+      [
+       2
+      ]
+     ],
+     "valid_witnesses": []
+    },
+    {
+     "example_invalid_record": {
+      "damage_at_times": {
+       "checks": 3,
+       "example_violation": {
+        "bad_after_hit": false,
+        "final_state": "hidden_damaged",
+        "first_hit_step": null,
+        "kind": "post_damage",
+        "post": [
+         "d0",
+         "d0",
+         "d0"
+        ],
+        "prefix": [],
+        "t_hit": 0
+       },
+       "first_hit_histogram": {
+        "never": 3
+       },
+       "holds": false,
+       "no_damage_checks": 3,
+       "violations": 3
+      },
+      "holds": false,
+      "nominal_invariance": {
+       "checks": 3,
+       "example_violation": null,
+       "holds": true,
+       "violations": 0
+      }
+     },
+     "example_valid_record": null,
+     "n_policies": 2,
+     "n_sensor_values": 1,
+     "n_valid": 0,
+     "partition": [
+      [
+       0,
+       1,
+       2
+      ]
+     ],
+     "valid_witnesses": []
+    },
+    {
+     "example_invalid_record": null,
+     "example_valid_record": {
+      "damage_at_times": {
+       "checks": 3,
+       "example_violation": null,
+       "first_hit_histogram": {
+        "2": 3
+       },
+       "holds": true,
+       "no_damage_checks": 3,
+       "violations": 0
+      },
+      "holds": true,
+      "nominal_invariance": {
+       "checks": 3,
+       "example_violation": null,
+       "holds": true,
+       "violations": 0
+      }
+     },
+     "n_policies": 4,
+     "n_sensor_values": 2,
+     "n_valid": 1,
+     "partition": [
+      [
+       0,
+       2
+      ],
+      [
+       1
+      ]
+     ],
+     "valid_witnesses": [
+      [
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "policies_scanned": 22,
+   "valid_policies_total": 4
+  },
+  "minimality": {
+   "all_partitions_min_sensor_cells_memoryless": 2,
+   "declared_partition_min_memory_states": 2,
+   "declared_partition_refinement_memoryless_min_cells": 3,
+   "memoryless_working_partitions": [
+    [
+     [
+      0
+     ],
+     [
+      1
+     ],
+     [
+      2
+     ]
+    ],
+    [
+     [
+      0
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    [
+     [
+      0,
+      2
+     ],
+     [
+      1
+     ]
+    ]
+   ],
+   "note": "Sensor cardinality alone is not the invariant; the sensor partition must be action-compatible.  Partition ((0,),(1,2)) has 2 cells and works memorylessly, whereas declared ((0,1),(2,)) has 2 cells and needs 2 memory states."
+  },
+  "plant": {
+   "actions": [
+    "keep",
+    "repair"
+   ],
+   "damage": {
+    "hidden_damaged": "hidden_damaged",
+    "manifest_damage": "manifest_damage",
+    "target": "manifest_damage"
+   },
+   "delta": {
+    "hidden_damaged": {
+     "d0": {
+      "keep": "hidden_damaged",
+      "repair": "target"
+     }
+    },
+    "manifest_damage": {
+     "d0": {
+      "keep": "hidden_damaged",
+      "repair": "hidden_damaged"
+     }
+    },
+    "target": {
+     "d0": {
+      "keep": "target",
+      "repair": "hidden_damaged"
+     }
+    }
+   },
+   "description": "3-state plant with coarse sensor ((target, hidden_damaged), (manifest_damage)): memoryless fails, 2-state Mealy memory works",
+   "disturbances": [
+    "d0"
+   ],
+   "excess": null,
+   "model_id": "memory_necessity",
+   "nominal": "d0",
+   "states": [
+    "target",
+    "hidden_damaged",
+    "manifest_damage"
+   ],
+   "supply": null,
+   "target": [
+    0
+   ],
+   "target_labels": [
+    "target"
+   ]
+  },
+  "spec": {
+   "damage_at_times": {
+    "post_horizon": 3,
+    "post_letters": [
+     "d0"
+    ],
+    "prefix_letters": [
+     "d0"
+    ],
+    "t_hit_max": 2
+   },
+   "nominal_invariance_horizon": 3
+  }
+ },
+ "minimal_thermostat": {
+  "ablations": {
+   "action_independent_delta": {
+    "policies_scanned": 22,
+    "valid_policies_total": 0
+   },
+   "no_refusal_baseline": {
+    "actions": [
+     "uptake"
+    ],
+    "policies_scanned": 5,
+    "valid_policies_total": 0
+   },
+   "single_action": [
+    {
+     "actions": [
+      "refuse"
+     ],
+     "policies_scanned": 5,
+     "valid_policies_total": 0
+    },
+    {
+     "actions": [
+      "uptake"
+     ],
+     "policies_scanned": 5,
+     "valid_policies_total": 0
+    }
+   ]
+  },
+  "canonical_witness": {
+   "lam": [
+    1,
+    0,
+    0
+   ],
+   "partition": [
+    [
+     0
+    ],
+    [
+     1
+    ],
+    [
+     2
+    ]
+   ],
+   "spec_record": {
+    "damage_at_times": {
+     "checks": 21,
+     "example_violation": null,
+     "first_hit_histogram": {
+      "1": 14,
+      "2": 7
+     },
+     "holds": true,
+     "no_damage_checks": 7,
+     "violations": 0
+    },
+    "holds": true,
+    "invariance_all_D": {
+     "checks": 14,
+     "example_violation": null,
+     "holds": true,
+     "violations": 0
+    },
+    "invariance_excess": {
+     "checks": 3,
+     "example_violation": null,
+     "holds": true,
+     "violations": 0
+    },
+    "invariance_nominal": {
+     "checks": 3,
+     "example_violation": null,
+     "holds": true,
+     "violations": 0
+    },
+    "restore_from_damage": {
+     "checks": 7,
+     "example_violation": null,
+     "first_hit_histogram": {
+      "1": 4,
+      "2": 2,
+      "3": 1
+     },
+     "holds": true,
+     "violations": 0
+    }
+   }
+  },
+  "classification": "endogenous_regulated",
+  "memoryless_scan": {
+   "min_sensor_cells_for_memoryless": 2,
+   "partitions_scanned": 5,
+   "per_partition": [
+    {
+     "example_invalid_record": null,
+     "example_valid_record": {
+      "damage_at_times": {
+       "checks": 21,
+       "example_violation": null,
+       "first_hit_histogram": {
+        "1": 14,
+        "2": 7
+       },
+       "holds": true,
+       "no_damage_checks": 7,
+       "violations": 0
+      },
+      "holds": true,
+      "invariance_all_D": {
+       "checks": 14,
+       "example_violation": null,
+       "holds": true,
+       "violations": 0
+      },
+      "invariance_excess": {
+       "checks": 3,
+       "example_violation": null,
+       "holds": true,
+       "violations": 0
+      },
+      "invariance_nominal": {
+       "checks": 3,
+       "example_violation": null,
+       "holds": true,
+       "violations": 0
+      },
+      "restore_from_damage": {
+       "checks": 7,
+       "example_violation": null,
+       "first_hit_histogram": {
+        "1": 4,
+        "2": 2,
+        "3": 1
+       },
+       "holds": true,
+       "violations": 0
+      }
+     },
+     "n_policies": 8,
+     "n_sensor_values": 3,
+     "n_valid": 2,
+     "partition": [
+      [
+       0
+      ],
+      [
+       1
+      ],
+      [
+       2
+      ]
+     ],
+     "valid_witnesses": [
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       1,
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "example_invalid_record": null,
+     "example_valid_record": {
+      "damage_at_times": {
+       "checks": 21,
+       "example_violation": null,
+       "first_hit_histogram": {
+        "1": 14,
+        "2": 7
+       },
+       "holds": true,
+       "no_damage_checks": 7,
+       "violations": 0
+      },
+      "holds": true,
+      "invariance_all_D": {
+       "checks": 14,
+       "example_violation": null,
+       "holds": true,
+       "violations": 0
+      },
+      "invariance_excess": {
+       "checks": 3,
+       "example_violation": null,
+       "holds": true,
+       "violations": 0
+      },
+      "invariance_nominal": {
+       "checks": 3,
+       "example_violation": null,
+       "holds": true,
+       "violations": 0
+      },
+      "restore_from_damage": {
+       "checks": 7,
+       "example_violation": null,
+       "first_hit_histogram": {
+        "1": 4,
+        "2": 2,
+        "3": 1
+       },
+       "holds": true,
+       "violations": 0
+      }
+     },
+     "n_policies": 4,
+     "n_sensor_values": 2,
+     "n_valid": 1,
+     "partition": [
+      [
+       0
+      ],
+      [
+       1,
+       2
+      ]
+     ],
+     "valid_witnesses": [
+      [
+       1,
+       0
+      ]
+     ]
+    },
+    {
+     "example_invalid_record": {
+      "damage_at_times": {
+       "checks": 21,
+       "example_violation": {
+        "bad_after_hit": false,
+        "final_state": "L",
+        "first_hit_step": null,
+        "kind": "post_damage",
+        "post": [
+         "d0",
+         "dR"
+        ],
+        "prefix": [],
+        "t_hit": 0
+       },
+       "first_hit_histogram": {
+        "never": 21
+       },
+       "holds": false,
+       "no_damage_checks": 7,
+       "violations": 21
+      },
+      "holds": false,
+      "invariance_all_D": {
+       "checks": 14,
+       "example_violation": null,
+       "holds": true,
+       "violations": 0
+      },
+      "invariance_excess": {
+       "checks": 3,
+       "example_violation": null,
+       "holds": true,
+       "violations": 0
+      },
+      "invariance_nominal": {
+       "checks": 3,
+       "example_violation": null,
+       "holds": true,
+       "violations": 0
+      },
+      "restore_from_damage": {
+       "checks": 7,
+       "example_violation": {
+        "bad_after_hit": false,
+        "damaged_state": "L",
+        "final_state": "L",
+        "first_hit_step": null,
+        "start_memory": 0,
+        "start_state": "T",
+        "word": [
+         "d0",
+         "d0",
+         "dR"
+        ]
+       },
+       "first_hit_histogram": {
+        "never": 7
+       },
+       "holds": false,
+       "violations": 7
+      }
+     },
+     "example_valid_record": null,
+     "n_policies": 4,
+     "n_sensor_values": 2,
+     "n_valid": 0,
+     "partition": [
+      [
+       0,
+       1
+      ],
+      [
+       2
+      ]
+     ],
+     "valid_witnesses": []
+    },
+    {
+     "example_invalid_record": {
+      "damage_at_times": {
+       "checks": 21,
+       "example_violation": {
+        "bad_after_hit": false,
+        "final_state": "L",
+        "first_hit_step": null,
+        "kind": "post_damage",
+        "post": [
+         "d0",
+         "dR"
+        ],
+        "prefix": [],
+        "t_hit": 0
+       },
+       "first_hit_histogram": {
+        "never": 21
+       },
+       "holds": false,
+       "no_damage_checks": 7,
+       "violations": 21
+      },
+      "holds": false,
+      "invariance_all_D": {
+       "checks": 14,
+       "example_violation": null,
+       "holds": true,
+       "violations": 0
+      },
+      "invariance_excess": {
+       "checks": 3,
+       "example_violation": null,
+       "holds": true,
+       "violations": 0
+      },
+      "invariance_nominal": {
+       "checks": 3,
+       "example_violation": null,
+       "holds": true,
+       "violations": 0
+      },
+      "restore_from_damage": {
+       "checks": 7,
+       "example_violation": {
+        "bad_after_hit": false,
+        "damaged_state": "L",
+        "final_state": "L",
+        "first_hit_step": null,
+        "start_memory": 0,
+        "start_state": "T",
+        "word": [
+         "d0",
+         "d0",
+         "dR"
+        ]
+       },
+       "first_hit_histogram": {
+        "never": 7
+       },
+       "holds": false,
+       "violations": 7
+      }
+     },
+     "example_valid_record": null,
+     "n_policies": 2,
+     "n_sensor_values": 1,
+     "n_valid": 0,
+     "partition": [
+      [
+       0,
+       1,
+       2
+      ]
+     ],
+     "valid_witnesses": []
+    },
+    {
+     "example_invalid_record": null,
+     "example_valid_record": {
+      "damage_at_times": {
+       "checks": 21,
+       "example_violation": null,
+       "first_hit_histogram": {
+        "1": 14,
+        "2": 7
+       },
+       "holds": true,
+       "no_damage_checks": 7,
+       "violations": 0
+      },
+      "holds": true,
+      "invariance_all_D": {
+       "checks": 14,
+       "example_violation": null,
+       "holds": true,
+       "violations": 0
+      },
+      "invariance_excess": {
+       "checks": 3,
+       "example_violation": null,
+       "holds": true,
+       "violations": 0
+      },
+      "invariance_nominal": {
+       "checks": 3,
+       "example_violation": null,
+       "holds": true,
+       "violations": 0
+      },
+      "restore_from_damage": {
+       "checks": 7,
+       "example_violation": null,
+       "first_hit_histogram": {
+        "1": 4,
+        "2": 2,
+        "3": 1
+       },
+       "holds": true,
+       "violations": 0
+      }
+     },
+     "n_policies": 4,
+     "n_sensor_values": 2,
+     "n_valid": 1,
+     "partition": [
+      [
+       0,
+       2
+      ],
+      [
+       1
+      ]
+     ],
+     "valid_witnesses": [
+      [
+       1,
+       0
+      ]
+     ]
+    }
+   ],
+   "policies_scanned": 22,
+   "valid_policies_total": 4
+  },
+  "minimal_parameters": {
+   "memoryless_sufficient": true,
+   "min_actions_used": 2,
+   "min_controller_memory_states": 1,
+   "min_sensor_values": 2
+  },
+  "plant": {
+   "actions": [
+    "refuse",
+    "uptake"
+   ],
+   "damage": {
+    "H": "H",
+    "L": "L",
+    "T": "L"
+   },
+   "delta": {
+    "H": {
+     "d0": {
+      "refuse": "H",
+      "uptake": "H"
+     },
+     "dR": {
+      "refuse": "H",
+      "uptake": "H"
+     }
+    },
+    "L": {
+     "d0": {
+      "refuse": "L",
+      "uptake": "L"
+     },
+     "dR": {
+      "refuse": "L",
+      "uptake": "T"
+     }
+    },
+    "T": {
+     "d0": {
+      "refuse": "T",
+      "uptake": "T"
+     },
+     "dR": {
+      "refuse": "T",
+      "uptake": "H"
+     }
+    }
+   },
+   "description": "minimal 3-state endogenous thermostat: L(damaged)->(dR,uptake) T(target); T+(dR,refuse)->T (overgrowth resistance); T+(dR,uptake)->H (overgrowth); H absorbing; damage T->L",
+   "disturbances": [
+    "d0",
+    "dR"
+   ],
+   "excess": "dR",
+   "model_id": "minimal_thermostat",
+   "nominal": "d0",
+   "states": [
+    "L",
+    "T",
+    "H"
+   ],
+   "supply": "dR",
+   "target": [
+    1
+   ],
+   "target_labels": [
+    "T"
+   ]
+  },
+  "required_action_compatibility": {
+   "min_sensor_cells_for_compatibility": 2,
+   "note": "L requires uptake under resource supply; T requires refusal under resource supply; H is neutral (unreachable in valid operation)",
+   "per_partition": [
+    {
+     "cell_intersections": [
+      [
+       1
+      ],
+      [
+       0
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "cells": 3,
+     "compatible": true,
+     "joint_intersection": [],
+     "joint_intersection_nonempty": false,
+     "pairwise_compatible": false,
+     "partition": [
+      [
+       0
+      ],
+      [
+       1
+      ],
+      [
+       2
+      ]
+     ]
+    },
+    {
+     "cell_intersections": [
+      [
+       1
+      ],
+      [
+       0
+      ]
+     ],
+     "cells": 2,
+     "compatible": true,
+     "joint_intersection": [],
+     "joint_intersection_nonempty": false,
+     "pairwise_compatible": false,
+     "partition": [
+      [
+       0
+      ],
+      [
+       1,
+       2
+      ]
+     ]
+    },
+    {
+     "cell_intersections": [
+      [],
+      [
+       0,
+       1
+      ]
+     ],
+     "cells": 2,
+     "compatible": false,
+     "joint_intersection": [],
+     "joint_intersection_nonempty": false,
+     "pairwise_compatible": false,
+     "partition": [
+      [
+       0,
+       1
+      ],
+      [
+       2
+      ]
+     ]
+    },
+    {
+     "cell_intersections": [
+      []
+     ],
+     "cells": 1,
+     "compatible": false,
+     "joint_intersection": [],
+     "joint_intersection_nonempty": false,
+     "pairwise_compatible": false,
+     "partition": [
+      [
+       0,
+       1,
+       2
+      ]
+     ]
+    },
+    {
+     "cell_intersections": [
+      [
+       1
+      ],
+      [
+       0
+      ]
+     ],
+     "cells": 2,
+     "compatible": true,
+     "joint_intersection": [],
+     "joint_intersection_nonempty": false,
+     "pairwise_compatible": false,
+     "partition": [
+      [
+       0,
+       2
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   ],
+   "required_sets": {
+    "H": [
+     "refuse",
+     "uptake"
+    ],
+    "L": [
+     "uptake"
+    ],
+    "T": [
+     "refuse"
+    ]
+   }
+  },
+  "spec": {
+   "damage_at_times": {
+    "post_horizon": 2,
+    "post_letters": [
+     "d0",
+     "dR"
+    ],
+    "prefix_letters": [
+     "d0",
+     "dR"
+    ],
+    "require_letter_post": "dR",
+    "t_hit_max": 2
+   },
+   "excess_invariance_horizon": 3,
+   "invariance_all_D_horizon": 3,
+   "nominal_invariance_horizon": 3,
+   "restore_require_letter": "dR",
+   "restore_words_horizon": 3
+  }
+ },
+ "obstructions": {
+  "actuator_authority": {
+   "all_memoryless_policies_restore": {
+    "policies_scanned": 6,
+    "valid_policies_total": 0
+   },
+   "classification": "actuator_authority_failure",
+   "controlled_reachable_from_damage_image": [
+    "damaged"
+   ],
+   "obstruction_holds": true,
+   "one_step_nominal_admissible_actions": {
+    "damaged": [],
+    "target": [
+     "u0",
+     "u1"
+    ]
+   },
+   "plant": {
+    "actions": [
+     "u0",
+     "u1"
+    ],
+    "damage": {
+     "damaged": "damaged",
+     "target": "damaged"
+    },
+    "delta": {
+     "damaged": {
+      "d0": {
+       "u0": "damaged",
+       "u1": "damaged"
+      }
+     },
+     "target": {
+      "d0": {
+       "u0": "target",
+       "u1": "target"
+      }
+     }
+    },
+    "description": "2-state plant where transitions are independent of action: damage target->damaged cannot be undone by any available action",
+    "disturbances": [
+     "d0"
+    ],
+    "excess": null,
+    "model_id": "actuator_authority_failure",
+    "nominal": "d0",
+    "states": [
+     "target",
+     "damaged"
+    ],
+    "supply": null,
+    "target": [
+     0
+    ],
+    "target_labels": [
+     "target"
+    ]
+   },
+   "target_reachable_from_damage_image": false
+  },
+  "conservation": {
+   "all_memoryless_policies_restore": {
+    "policies_scanned": 94,
+    "valid_policies_total": 0
+   },
+   "classification": "conservation_obstruction",
+   "conservation": {
+    "checks": 8,
+    "conserved": true,
+    "example_violation": null,
+    "quantity_by_state": {
+     "q0": 0,
+     "q1a": 1,
+     "q1b": 1,
+     "q2": 2
+    },
+    "violations": 0
+   },
+   "controlled_reachable_from_damage_image": [
+    "q1a",
+    "q1b"
+   ],
+   "damage_image": [
+    "q1b"
+   ],
+   "damage_image_Q": [
+    1
+   ],
+   "obstruction_holds": true,
+   "plant": {
+    "actions": [
+     "stay",
+     "swap"
+    ],
+    "damage": {
+     "q0": "q1b",
+     "q1a": "q1a",
+     "q1b": "q1b",
+     "q2": "q2"
+    },
+    "delta": {
+     "q0": {
+      "d0": {
+       "stay": "q0",
+       "swap": "q0"
+      }
+     },
+     "q1a": {
+      "d0": {
+       "stay": "q1a",
+       "swap": "q1b"
+      }
+     },
+     "q1b": {
+      "d0": {
+       "stay": "q1b",
+       "swap": "q1a"
+      }
+     },
+     "q2": {
+      "d0": {
+       "stay": "q2",
+       "swap": "q2"
+      }
+     }
+    },
+    "description": "4-state plant with conserved integer quantity Q=(0,1,1,2); target q0 (Q=0); damage maps q0 -> q1a (Q=1); every transition preserves Q",
+    "disturbances": [
+     "d0"
+    ],
+    "excess": null,
+    "model_id": "conservation_obstruction",
+    "nominal": "d0",
+    "states": [
+     "q0",
+     "q1a",
+     "q1b",
+     "q2"
+    ],
+    "supply": null,
+    "target": [
+     0
+    ],
+    "target_labels": [
+     "q0"
+    ]
+   },
+   "quantity": {
+    "q0": 0,
+    "q1a": 1,
+    "q1b": 1,
+    "q2": 2
+   },
+   "target_Q": [
+    0
+   ],
+   "target_reachable_from_damage_image": false
+  },
+  "monotonicity": {
+   "classification": "monotonicity_obstruction",
+   "forced_growth_below_cap": {
+    "checks": 6,
+    "holds": true,
+    "violations": 0
+   },
+   "monotone_nondecreasing_under_excess": {
+    "checks": 8,
+    "example_violation": null,
+    "monotone": true,
+    "quantity_by_state": {
+     "load0": 0,
+     "load1": 1,
+     "load2": 2,
+     "load3": 3
+    },
+    "strict": false,
+    "violations": 0
+   },
+   "obstruction_holds": true,
+   "plant": {
+    "actions": [
+     "refuse",
+     "intake"
+    ],
+    "damage": {
+     "load0": "load0",
+     "load1": "load0",
+     "load2": "load0",
+     "load3": "load0"
+    },
+    "delta": {
+     "load0": {
+      "d0": {
+       "intake": "load0",
+       "refuse": "load0"
+      },
+      "dR": {
+       "intake": "load1",
+       "refuse": "load1"
+      }
+     },
+     "load1": {
+      "d0": {
+       "intake": "load1",
+       "refuse": "load1"
+      },
+      "dR": {
+       "intake": "load2",
+       "refuse": "load2"
+      }
+     },
+     "load2": {
+      "d0": {
+       "intake": "load2",
+       "refuse": "load2"
+      },
+      "dR": {
+       "intake": "load3",
+       "refuse": "load3"
+      }
+     },
+     "load3": {
+      "d0": {
+       "intake": "load3",
+       "refuse": "load3"
+      },
+      "dR": {
+       "intake": "load3",
+       "refuse": "load3"
+      }
+     }
+    },
+    "description": "4-state resource-load plant: excess dR forces Q=x to increase by 1 below cap regardless of action (refusal cannot change Q); target load0",
+    "disturbances": [
+     "d0",
+     "dR"
+    ],
+    "excess": "dR",
+    "model_id": "monotonicity_obstruction",
+    "nominal": "d0",
+    "states": [
+     "load0",
+     "load1",
+     "load2",
+     "load3"
+    ],
+    "supply": null,
+    "target": [
+     0
+    ],
+    "target_labels": [
+     "load0"
+    ]
+   },
+   "quantity": {
+    "load0": 0,
+    "load1": 1,
+    "load2": 2,
+    "load3": 3
+   },
+   "target_invariance_under_excess_all_memoryless": {
+    "policies_scanned": 94,
+    "valid_policies_total": 0
+   }
+  },
+  "rule184_conservation": {
+   "background_popcount": 6,
+   "background_pure_shift": true,
+   "background_word": "01",
+   "conclusion": "Rule 184 conserves particle number on all enumerated ring states; a single-cell flip changes it, so no Rule-184 evolution alone can return to the target popcount class (external cell flip required).",
+   "conservation_checks": 4096,
+   "conservation_violations": 0,
+   "damage_trials": [
+    {
+     "background_popcount": 6,
+     "cell": 0,
+     "damaged_popcount": 7,
+     "target_reachable_by_evolution": false
+    },
+    {
+     "background_popcount": 6,
+     "cell": 1,
+     "damaged_popcount": 5,
+     "target_reachable_by_evolution": false
+    },
+    {
+     "background_popcount": 6,
+     "cell": 2,
+     "damaged_popcount": 7,
+     "target_reachable_by_evolution": false
+    },
+    {
+     "background_popcount": 6,
+     "cell": 3,
+     "damaged_popcount": 5,
+     "target_reachable_by_evolution": false
+    },
+    {
+     "background_popcount": 6,
+     "cell": 4,
+     "damaged_popcount": 7,
+     "target_reachable_by_evolution": false
+    },
+    {
+     "background_popcount": 6,
+     "cell": 5,
+     "damaged_popcount": 5,
+     "target_reachable_by_evolution": false
+    },
+    {
+     "background_popcount": 6,
+     "cell": 6,
+     "damaged_popcount": 7,
+     "target_reachable_by_evolution": false
+    },
+    {
+     "background_popcount": 6,
+     "cell": 7,
+     "damaged_popcount": 5,
+     "target_reachable_by_evolution": false
+    },
+    {
+     "background_popcount": 6,
+     "cell": 8,
+     "damaged_popcount": 7,
+     "target_reachable_by_evolution": false
+    },
+    {
+     "background_popcount": 6,
+     "cell": 9,
+     "damaged_popcount": 5,
+     "target_reachable_by_evolution": false
+    },
+    {
+     "background_popcount": 6,
+     "cell": 10,
+     "damaged_popcount": 7,
+     "target_reachable_by_evolution": false
+    },
+    {
+     "background_popcount": 6,
+     "cell": 11,
+     "damaged_popcount": 5,
+     "target_reachable_by_evolution": false
+    }
+   ],
+   "damage_trials_count": 12,
+   "damage_trials_popcount_change": 12,
+   "particle_number_conserved": true,
+   "ring_n": 12,
+   "rule": 184,
+   "shift_s_raw": 1,
+   "shift_s_signed": 1,
+   "spatial_period_p": 2,
+   "temporal_period_L": 2
+  },
+  "transitive_reset": {
+   "all_memoryless_policies_invariant": {
+    "policies_scanned": 22,
+    "valid_policies_total": 0
+   },
+   "classification": "no_invariant_accepting_set",
+   "note": "For every action, an action-immune disturbance (reset1/reset2) ejects target regardless of memory or sensor.",
+   "obstruction_holds": true,
+   "plant": {
+    "actions": [
+     "u0",
+     "u1"
+    ],
+    "damage": {
+     "s0": "s0",
+     "s1": "s1",
+     "s2": "s2"
+    },
+    "delta": {
+     "s0": {
+      "reset0": {
+       "u0": "s0",
+       "u1": "s0"
+      },
+      "reset1": {
+       "u0": "s1",
+       "u1": "s1"
+      },
+      "reset2": {
+       "u0": "s2",
+       "u1": "s2"
+      }
+     },
+     "s1": {
+      "reset0": {
+       "u0": "s0",
+       "u1": "s0"
+      },
+      "reset1": {
+       "u0": "s1",
+       "u1": "s1"
+      },
+      "reset2": {
+       "u0": "s2",
+       "u1": "s2"
+      }
+     },
+     "s2": {
+      "reset0": {
+       "u0": "s0",
+       "u1": "s0"
+      },
+      "reset1": {
+       "u0": "s1",
+       "u1": "s1"
+      },
+      "reset2": {
+       "u0": "s2",
+       "u1": "s2"
+      }
+     }
+    },
+    "description": "disturbances are global resets delta(x, reset_i, u) = i for all x,u; perturbations reach all states and override every action",
+    "disturbances": [
+     "reset0",
+     "reset1",
+     "reset2"
+    ],
+    "excess": "reset1",
+    "model_id": "transitive_reset",
+    "nominal": "reset0",
+    "states": [
+     "s0",
+     "s1",
+     "s2"
+    ],
+    "supply": "reset0",
+    "target": [
+     0
+    ],
+    "target_labels": [
+     "s0"
+    ]
+   },
+   "reset_map_verification": {
+    "checks": 18,
+    "holds": true,
+    "violations": 0
+   },
+   "target_ejection": [
+    {
+     "action": "u0",
+     "ejecting_disturbances": [
+      "reset1",
+      "reset2"
+     ]
+    },
+    {
+     "action": "u1",
+     "ejecting_disturbances": [
+      "reset1",
+      "reset2"
+     ]
+    }
+   ]
+  },
+  "universal_ejection": {
+   "all_memoryless_policies_invariant": {
+    "policies_scanned": 57,
+    "valid_policies_total": 0
+   },
+   "classification": "no_invariant_accepting_set",
+   "note": "Since the ejection condition holds for every action u, it defeats any controller at that target state regardless of memory or sensor (the controller emits some u; the adversary picks an ejecting d).",
+   "obstruction_holds": true,
+   "plant": {
+    "actions": [
+     "push0",
+     "push_plus",
+     "push_minus"
+    ],
+    "damage": {
+     "z0": "z0",
+     "z1": "z1",
+     "z2": "z2"
+    },
+    "delta": {
+     "z0": {
+      "minus": {
+       "push0": "z2",
+       "push_minus": "z1",
+       "push_plus": "z0"
+      },
+      "plus": {
+       "push0": "z1",
+       "push_minus": "z0",
+       "push_plus": "z2"
+      }
+     },
+     "z1": {
+      "minus": {
+       "push0": "z0",
+       "push_minus": "z2",
+       "push_plus": "z1"
+      },
+      "plus": {
+       "push0": "z2",
+       "push_minus": "z1",
+       "push_plus": "z0"
+      }
+     },
+     "z2": {
+      "minus": {
+       "push0": "z1",
+       "push_minus": "z0",
+       "push_plus": "z2"
+      },
+      "plus": {
+       "push0": "z0",
+       "push_minus": "z2",
+       "push_plus": "z1"
+      }
+     }
+    },
+    "description": "Z_3 additive plant: for every action at target z0 some disturbance ejects the state from {z0}; no controller of any memory keeps A",
+    "disturbances": [
+     "plus",
+     "minus"
+    ],
+    "excess": "plus",
+    "model_id": "universal_ejection",
+    "nominal": "plus",
+    "states": [
+     "z0",
+     "z1",
+     "z2"
+    ],
+    "supply": "plus",
+    "target": [
+     0
+    ],
+    "target_labels": [
+     "z0"
+    ]
+   },
+   "universal_ejection_witness": {
+    "action_checks": 3,
+    "conclusion": "no controller of any memory/sensor class keeps A invariant",
+    "per_target_state": [
+     {
+      "action_witnesses": [
+       {
+        "action": "push0",
+        "ejecting_disturbances": [
+         "plus",
+         "minus"
+        ]
+       },
+       {
+        "action": "push_plus",
+        "ejecting_disturbances": [
+         "plus"
+        ]
+       },
+       {
+        "action": "push_minus",
+        "ejecting_disturbances": [
+         "minus"
+        ]
+       }
+      ],
+      "all_actions_defeated": true,
+      "state": "z0"
+     }
+    ],
+    "state_checks": 1,
+    "witness_exists": true
+   }
+  }
+ },
+ "owner": "round15-minimal-conditions",
+ "persistence_only_separation": {
+  "classification": {
+   "damage_restorable": false,
+   "endogenous_homeostatic": false,
+   "overgrowth_resistant": false,
+   "persistence_only_nominal": true
+  },
+  "excess_invariance": {
+   "checks": 3,
+   "example_violation": {
+    "final_state": "off_target",
+    "start_memory": 0,
+    "start_state": "target",
+    "word": [
+     "dR"
+    ]
+   },
+   "holds": false,
+   "violations": 3
+  },
+  "nominal_invariance": {
+   "checks": 3,
+   "example_violation": null,
+   "holds": true,
+   "violations": 0
+  },
+  "obstruction": "no admissible action from damaged state to target (actuator authority / action variety failure)",
+  "one_step_nominal_admissible_actions": {
+   "off_target": [],
+   "target": [
+    "keep"
+   ]
+  },
+  "plant": {
+   "actions": [
+    "keep"
+   ],
+   "damage": {
+    "off_target": "off_target",
+    "target": "off_target"
+   },
+   "delta": {
+    "off_target": {
+     "d0": {
+      "keep": "off_target"
+     },
+     "dR": {
+      "keep": "off_target"
+     }
+    },
+    "target": {
+     "d0": {
+      "keep": "target"
+     },
+     "dR": {
+      "keep": "off_target"
+     }
+    }
+   },
+   "description": "2-state single-action plant: target stays under nominal d0, but excess resource dR ejects it and damage is not restorable",
+   "disturbances": [
+    "d0",
+    "dR"
+   ],
+   "excess": "dR",
+   "model_id": "persistence_only",
+   "nominal": "d0",
+   "states": [
+    "target",
+    "off_target"
+   ],
+   "supply": "dR",
+   "target": [
+    0
+   ],
+   "target_labels": [
+    "target"
+   ]
+  },
+  "restore_from_damage": {
+   "checks": 7,
+   "example_violation": {
+    "bad_after_hit": false,
+    "damaged_state": "off_target",
+    "final_state": "off_target",
+    "first_hit_step": null,
+    "start_memory": 0,
+    "start_state": "target",
+    "word": [
+     "d0",
+     "d0",
+     "dR"
+    ]
+   },
+   "first_hit_histogram": {
+    "never": 7
+   },
+   "holds": false,
+   "violations": 7
+  }
+ },
+ "plant_scan_2state": {
+  "caps": {
+   "actions": 2,
+   "controller_memory_cap": 2,
+   "controller_space_sizes": {
+    "n_mem=1_n_y=1": 2,
+    "n_mem=1_n_y=2": 4,
+    "n_mem=2_n_y=1": 16,
+    "n_mem=2_n_y=2": 256
+   },
+   "disturbances": 2,
+   "plant_states": 2,
+   "recovery_steps": 2,
+   "sensor_partitions": [
+    "constant",
+    "identity"
+   ],
+   "tables": 256
+  },
+  "conclusion": "Across all 256 two-state plants (D=2,U=2), sensor identity strictly beats constant sensor in the recorded count, memory-2 never beats identity-sensor memoryless (0 tables), and some tables are impossible under all scanned controllers; memory necessity is witnessed separately in the 3-state memory_necessity model.",
+  "controller_space_sizes": {
+   "n_mem=1_n_y=1": 2,
+   "n_mem=1_n_y=2": 4,
+   "n_mem=2_n_y=1": 16,
+   "n_mem=2_n_y=2": 256
+  },
+  "counters": {
+   "impossible_under_all_scanned": 207,
+   "memory_needed_identity_sensor": 0,
+   "sensor_needed_const_fails_identity_works": 18,
+   "tables": 256,
+   "valid_memory2_any": 49,
+   "valid_memory2_const": 31,
+   "valid_memory2_identity": 49,
+   "valid_memoryless_any": 49,
+   "valid_memoryless_const": 31,
+   "valid_memoryless_identity": 49
+  }
+ },
+ "prior_provenance": [
+  {
+   "bytes": 138990,
+   "exists": true,
+   "path": "experiments/round14_competitive_hunt/data/results.json",
+   "sha256": "23d1395c21d6d1669a2e4b20460c04d82cafa370b74f0af4cb93ab571a769afb"
+  },
+  {
+   "bytes": 419037,
+   "exists": true,
+   "path": "experiments/round14_cybernetic/data/results.json",
+   "sha256": "f454810f6231f4f3aff533bbb9fea44c267969995a8bea2b76d48438d1ddf185"
+  },
+  {
+   "bytes": 29495,
+   "exists": true,
+   "path": "report_round14.md",
+   "sha256": "34ace9b1ca41b39509e6337cf7af89ff20d46c479cae1133f4fff802516e3947"
+  }
+ ],
+ "requisite_variety_scan": {
+  "all_checks_passed": true,
+  "caps": {
+   "max_actions": 3,
+   "max_disturbances": 4,
+   "policy_scan_cap": 100000,
+   "sensor_partition_scan": "all set partitions for |D| <= 4"
+  },
+  "checks": {
+   "min_sensor_cells_equals_tau_all_regulators": true,
+   "min_used_actions_equals_tau_all_regulators": true,
+   "regulator_exists_all_nonempty": true,
+   "tables_policy_formula_verified_all": true,
+   "tau_eq_d_iff_pairwise_disjoint_all_regulators": true
+  },
+  "helly_witnesses": [
+   {
+    "admissible_sets": [
+     [
+      1,
+      2
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      0,
+      1
+     ]
+    ],
+    "bits": 238,
+    "k": 3,
+    "m": 3,
+    "note": "all pairs intersect but full intersection empty",
+    "tau": 2
+   },
+   {
+    "admissible_sets": [
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      0,
+      1
+     ]
+    ],
+    "bits": 245,
+    "k": 3,
+    "m": 3,
+    "note": "all pairs intersect but full intersection empty",
+    "tau": 2
+   },
+   {
+    "admissible_sets": [
+     [
+      1,
+      2
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      1
+     ]
+    ],
+    "bits": 1774,
+    "k": 3,
+    "m": 4,
+    "note": "all pairs intersect but full intersection empty",
+    "tau": 2
+   }
+  ],
+  "max_valid_policies_possible": 81,
+  "per_shape": {
+   "|D|=1,|U|=1": {
+    "helly_examples": [],
+    "tables": 2,
+    "tables_min_sensor_cells_equals_tau": 1,
+    "tables_min_used_actions_equals_tau": 1,
+    "tables_pairwise_compatible_but_joint_empty": 0,
+    "tables_policy_formula_verified": 2,
+    "tables_policy_scan_capped": 0,
+    "tables_tau_eq_d_iff_pairwise_disjoint": 1,
+    "tables_with_empty_admissible_set": 1,
+    "tables_with_regulator": 1,
+    "tau_histogram": {
+     "1": 1
+    },
+    "valid_policies_scanned_total": 1
+   },
+   "|D|=1,|U|=2": {
+    "helly_examples": [],
+    "tables": 4,
+    "tables_min_sensor_cells_equals_tau": 3,
+    "tables_min_used_actions_equals_tau": 3,
+    "tables_pairwise_compatible_but_joint_empty": 0,
+    "tables_policy_formula_verified": 4,
+    "tables_policy_scan_capped": 0,
+    "tables_tau_eq_d_iff_pairwise_disjoint": 3,
+    "tables_with_empty_admissible_set": 1,
+    "tables_with_regulator": 3,
+    "tau_histogram": {
+     "1": 3
+    },
+    "valid_policies_scanned_total": 4
+   },
+   "|D|=1,|U|=3": {
+    "helly_examples": [],
+    "tables": 8,
+    "tables_min_sensor_cells_equals_tau": 7,
+    "tables_min_used_actions_equals_tau": 7,
+    "tables_pairwise_compatible_but_joint_empty": 0,
+    "tables_policy_formula_verified": 8,
+    "tables_policy_scan_capped": 0,
+    "tables_tau_eq_d_iff_pairwise_disjoint": 7,
+    "tables_with_empty_admissible_set": 1,
+    "tables_with_regulator": 7,
+    "tau_histogram": {
+     "1": 7
+    },
+    "valid_policies_scanned_total": 12
+   },
+   "|D|=2,|U|=1": {
+    "helly_examples": [],
+    "tables": 4,
+    "tables_min_sensor_cells_equals_tau": 1,
+    "tables_min_used_actions_equals_tau": 1,
+    "tables_pairwise_compatible_but_joint_empty": 0,
+    "tables_policy_formula_verified": 4,
+    "tables_policy_scan_capped": 0,
+    "tables_tau_eq_d_iff_pairwise_disjoint": 1,
+    "tables_with_empty_admissible_set": 3,
+    "tables_with_regulator": 1,
+    "tau_histogram": {
+     "1": 1
+    },
+    "valid_policies_scanned_total": 1
+   },
+   "|D|=2,|U|=2": {
+    "helly_examples": [],
+    "tables": 16,
+    "tables_min_sensor_cells_equals_tau": 9,
+    "tables_min_used_actions_equals_tau": 9,
+    "tables_pairwise_compatible_but_joint_empty": 0,
+    "tables_policy_formula_verified": 16,
+    "tables_policy_scan_capped": 0,
+    "tables_tau_eq_d_iff_pairwise_disjoint": 9,
+    "tables_with_empty_admissible_set": 7,
+    "tables_with_regulator": 9,
+    "tau_histogram": {
+     "1": 7,
+     "2": 2
+    },
+    "valid_policies_scanned_total": 16
+   },
+   "|D|=2,|U|=3": {
+    "helly_examples": [],
+    "tables": 64,
+    "tables_min_sensor_cells_equals_tau": 49,
+    "tables_min_used_actions_equals_tau": 49,
+    "tables_pairwise_compatible_but_joint_empty": 0,
+    "tables_policy_formula_verified": 64,
+    "tables_policy_scan_capped": 0,
+    "tables_tau_eq_d_iff_pairwise_disjoint": 49,
+    "tables_with_empty_admissible_set": 15,
+    "tables_with_regulator": 49,
+    "tau_histogram": {
+     "1": 37,
+     "2": 12
+    },
+    "valid_policies_scanned_total": 144
+   },
+   "|D|=3,|U|=1": {
+    "helly_examples": [],
+    "tables": 8,
+    "tables_min_sensor_cells_equals_tau": 1,
+    "tables_min_used_actions_equals_tau": 1,
+    "tables_pairwise_compatible_but_joint_empty": 0,
+    "tables_policy_formula_verified": 8,
+    "tables_policy_scan_capped": 0,
+    "tables_tau_eq_d_iff_pairwise_disjoint": 1,
+    "tables_with_empty_admissible_set": 7,
+    "tables_with_regulator": 1,
+    "tau_histogram": {
+     "1": 1
+    },
+    "valid_policies_scanned_total": 1
+   },
+   "|D|=3,|U|=2": {
+    "helly_examples": [],
+    "tables": 64,
+    "tables_min_sensor_cells_equals_tau": 27,
+    "tables_min_used_actions_equals_tau": 27,
+    "tables_pairwise_compatible_but_joint_empty": 0,
+    "tables_policy_formula_verified": 64,
+    "tables_policy_scan_capped": 0,
+    "tables_tau_eq_d_iff_pairwise_disjoint": 27,
+    "tables_with_empty_admissible_set": 37,
+    "tables_with_regulator": 27,
+    "tau_histogram": {
+     "1": 15,
+     "2": 12
+    },
+    "valid_policies_scanned_total": 64
+   },
+   "|D|=3,|U|=3": {
+    "helly_examples": [
+     {
+      "admissible_sets": [
+       [
+        1,
+        2
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "bits": 238,
+      "k": 3,
+      "m": 3,
+      "note": "all pairs intersect but full intersection empty",
+      "tau": 2
+     },
+     {
+      "admissible_sets": [
+       [
+        0,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "bits": 245,
+      "k": 3,
+      "m": 3,
+      "note": "all pairs intersect but full intersection empty",
+      "tau": 2
+     }
+    ],
+    "tables": 512,
+    "tables_min_sensor_cells_equals_tau": 343,
+    "tables_min_used_actions_equals_tau": 343,
+    "tables_pairwise_compatible_but_joint_empty": 6,
+    "tables_policy_formula_verified": 512,
+    "tables_policy_scan_capped": 0,
+    "tables_tau_eq_d_iff_pairwise_disjoint": 343,
+    "tables_with_empty_admissible_set": 169,
+    "tables_with_regulator": 343,
+    "tau_histogram": {
+     "1": 169,
+     "2": 168,
+     "3": 6
+    },
+    "valid_policies_scanned_total": 1728
+   },
+   "|D|=4,|U|=1": {
+    "helly_examples": [],
+    "tables": 16,
+    "tables_min_sensor_cells_equals_tau": 1,
+    "tables_min_used_actions_equals_tau": 1,
+    "tables_pairwise_compatible_but_joint_empty": 0,
+    "tables_policy_formula_verified": 16,
+    "tables_policy_scan_capped": 0,
+    "tables_tau_eq_d_iff_pairwise_disjoint": 1,
+    "tables_with_empty_admissible_set": 15,
+    "tables_with_regulator": 1,
+    "tau_histogram": {
+     "1": 1
+    },
+    "valid_policies_scanned_total": 1
+   },
+   "|D|=4,|U|=2": {
+    "helly_examples": [],
+    "tables": 256,
+    "tables_min_sensor_cells_equals_tau": 81,
+    "tables_min_used_actions_equals_tau": 81,
+    "tables_pairwise_compatible_but_joint_empty": 0,
+    "tables_policy_formula_verified": 256,
+    "tables_policy_scan_capped": 0,
+    "tables_tau_eq_d_iff_pairwise_disjoint": 81,
+    "tables_with_empty_admissible_set": 175,
+    "tables_with_regulator": 81,
+    "tau_histogram": {
+     "1": 31,
+     "2": 50
+    },
+    "valid_policies_scanned_total": 256
+   },
+   "|D|=4,|U|=3": {
+    "helly_examples": [
+     {
+      "admissible_sets": [
+       [
+        1,
+        2
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "bits": 1774,
+      "k": 3,
+      "m": 4,
+      "note": "all pairs intersect but full intersection empty",
+      "tau": 2
+     },
+     {
+      "admissible_sets": [
+       [
+        0,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "bits": 1781,
+      "k": 3,
+      "m": 4,
+      "note": "all pairs intersect but full intersection empty",
+      "tau": 2
+     }
+    ],
+    "tables": 4096,
+    "tables_min_sensor_cells_equals_tau": 2401,
+    "tables_min_used_actions_equals_tau": 2401,
+    "tables_pairwise_compatible_but_joint_empty": 60,
+    "tables_policy_formula_verified": 4096,
+    "tables_policy_scan_capped": 0,
+    "tables_tau_eq_d_iff_pairwise_disjoint": 2401,
+    "tables_with_empty_admissible_set": 1695,
+    "tables_with_regulator": 2401,
+    "tau_histogram": {
+     "1": 721,
+     "2": 1548,
+     "3": 132
+    },
+    "valid_policies_scanned_total": 20736
+   }
+  },
+  "tau_histogram": {
+   "1": 994,
+   "2": 1792,
+   "3": 138
+  },
+  "totals": {
+   "tables": 5050,
+   "tables_min_sensor_cells_equals_tau": 2924,
+   "tables_min_used_actions_equals_tau": 2924,
+   "tables_pairwise_compatible_but_joint_empty": 66,
+   "tables_policy_formula_verified": 5050,
+   "tables_policy_scan_capped": 0,
+   "tables_tau_eq_d_iff_pairwise_disjoint": 2924,
+   "tables_with_empty_admissible_set": 2126,
+   "tables_with_regulator": 2924,
+   "valid_policies_scanned_total": 22964
+  }
+ },
+ "round": 15,
+ "rule54_provenance": {
+  "A4_component_damage_phase0": {
+   "M_success_total": 58,
+   "P_success_total": 60,
+   "all_alone_outcomes_A3": true,
+   "repair_success_to_target_total": 118,
+   "repair_trials_total": 118,
+   "rows": [
+    {
+     "M": {
+      "n_safe_anchors": 15,
+      "success_to_target": 15
+     },
+     "P": {
+      "n_safe_anchors": 15,
+      "success_to_target": 15
+     },
+     "alone_outcome": "A3",
+     "component_index": 0
+    },
+    {
+     "M": {
+      "n_safe_anchors": 14,
+      "success_to_target": 14
+     },
+     "P": {
+      "n_safe_anchors": 15,
+      "success_to_target": 15
+     },
+     "alone_outcome": "A3",
+     "component_index": 1
+    },
+    {
+     "M": {
+      "n_safe_anchors": 14,
+      "success_to_target": 14
+     },
+     "P": {
+      "n_safe_anchors": 15,
+      "success_to_target": 15
+     },
+     "alone_outcome": "A3",
+     "component_index": 2
+    },
+    {
+     "M": {
+      "n_safe_anchors": 15,
+      "success_to_target": 15
+     },
+     "P": {
+      "n_safe_anchors": 15,
+      "success_to_target": 15
+     },
+     "alone_outcome": "A3",
+     "component_index": 3
+    }
+   ]
+  },
+  "A4_witness": {
+   "component_counts": [
+    4,
+    4,
+    4,
+    4
+   ],
+   "cycle_key_sha256": "c9f37e71ba67815d8829bdd7922a50524232c738525a571ab0e2d27f738ac6b9",
+   "cycle_rows_sha256": "ae0636d7eb8879e6cbf55abfab4be14b9f49962f8cc72ad8b32387c3e8389d47",
+   "defect_counts": [
+    4,
+    5,
+    4,
+    5
+   ],
+   "period": 4,
+   "persistence_checks": 8,
+   "persistence_failures": 0
+  },
+  "available": true,
+  "background": {
+   "F_of_1000": "1101",
+   "pure_shift_applicable": false,
+   "pure_shift_s": null,
+   "spatial_period_p": 4,
+   "temporal_period_L": 4,
+   "words": [
+    "1000",
+    "1101",
+    "0010",
+    "0111"
+   ]
+  },
+  "catalog": {
+   "component_counts": {
+    "A10": [
+     10,
+     10,
+     10,
+     10
+    ],
+    "A11": [
+     11,
+     11,
+     11,
+     11
+    ],
+    "A12": [
+     12,
+     12,
+     12,
+     12
+    ],
+    "A2": [
+     2,
+     2,
+     2,
+     2
+    ],
+    "A3": [
+     3,
+     3,
+     3,
+     3
+    ],
+    "A4": [
+     4,
+     4,
+     4,
+     4
+    ],
+    "A5": [
+     5,
+     5,
+     5,
+     5
+    ],
+    "A6": [
+     6,
+     6,
+     6,
+     6
+    ],
+    "A7": [
+     7,
+     7,
+     7,
+     7
+    ],
+    "A8": [
+     8,
+     8,
+     8,
+     8
+    ],
+    "A9": [
+     9,
+     9,
+     9,
+     9
+    ]
+   },
+   "expected_named_class_count": 14,
+   "named_class_count": 14,
+   "orders_present": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "periods": {
+    "A10": 4,
+    "A11": 4,
+    "A12": 4,
+    "A2": 4,
+    "A3": 4,
+    "A4": 4,
+    "A5": 4,
+    "A6": 4,
+    "A7": 4,
+    "A8": 4,
+    "A9": 4
+   }
+  },
+  "checks": {
+   "A4_damage_all_components_A3": true,
+   "A4_repair_118_of_118": true,
+   "A4_to_A5_growth_29_of_29": true,
+   "background_p4_L4_not_pure_shift": true,
+   "catalog_14_named_classes": true,
+   "resource_growth_255_of_255": true,
+   "sustained_all_M_ok": true,
+   "sustained_alternating_MP_ok": true
+  },
+  "negative_control_rule184": {
+   "checks": 126,
+   "failures": [],
+   "note": "single-cell flips change particle number and cannot return to the same ring class"
+  },
+  "resource_growth": {
+   "rows_of_interest": {
+    "A2->A3": {
+     "M_success": 15,
+     "M_total": 15,
+     "P_success": 16,
+     "P_total": 16
+    },
+    "A3->A4": {
+     "M_success": 14,
+     "M_total": 14,
+     "P_success": 14,
+     "P_total": 14
+    },
+    "A4->A5": {
+     "M_success": 14,
+     "M_total": 14,
+     "P_success": 15,
+     "P_total": 15
+    }
+   },
+   "totals": {
+    "checks": 255,
+    "failures": [],
+    "success": 255
+   }
+  },
+  "source": "experiments/round14_competitive_hunt/data/results.json",
+  "sustained_protocols": {
+   "all_M": {
+    "ok": true,
+    "resource_uptake_events": 4,
+    "rounds_completed": 4,
+    "rounds_requested": 4
+   },
+   "alternating_MP": {
+    "ok": true,
+    "resource_uptake_events": 4,
+    "rounds_completed": 4,
+    "rounds_requested": 4
+   }
+  },
+  "toy_model_mapping": {
+   "H_overgrown": "A5 (one safe resource added to A4: A4->A5 growth)",
+   "L_damaged": "A3 (damage removes one component from A4 at phase 0)",
+   "T_target": "A4 (period 4, 4 defect components)",
+   "overgrowth_without_refusal": "A4 + safe resource -> A5 (29/29 trials in A4->A5 row): the Round-14 baseline lacks a refusal clause; the toy thermostat adds internal-state-conditioned refusal at T",
+   "restoration": "A3 + safe resource -> A4 (118/118 phase-0 safe trials)"
+  }
+ },
+ "rv_plant_witness": {
+  "classification": "endogenous_regulated_with_requisite_variety_boundary",
+  "memoryless_all_partitions_scan": {
+   "min_sensor_cells_for_memoryless": 2,
+   "partitions_scanned": 5,
+   "per_partition": [
+    {
+     "example_invalid_record": null,
+     "example_valid_record": {
+      "checks": 13,
+      "example_violation": null,
+      "holds": true,
+      "violations": 0
+     },
+     "n_policies": 8,
+     "n_sensor_values": 3,
+     "n_valid": 2,
+     "partition": [
+      [
+       0
+      ],
+      [
+       1
+      ],
+      [
+       2
+      ]
+     ],
+     "valid_witnesses": [
+      [
+       0,
+       0,
+       1
+      ],
+      [
+       1,
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "example_invalid_record": {
+      "checks": 13,
+      "example_violation": {
+       "final_state": "ejected_d2",
+       "first_hit_step": null,
+       "start_state": "target",
+       "word": [
+        "d2"
+       ]
+      },
+      "holds": false,
+      "violations": 5
+     },
+     "example_valid_record": null,
+     "n_policies": 4,
+     "n_sensor_values": 2,
+     "n_valid": 0,
+     "partition": [
+      [
+       0
+      ],
+      [
+       1,
+       2
+      ]
+     ],
+     "valid_witnesses": []
+    },
+    {
+     "example_invalid_record": null,
+     "example_valid_record": {
+      "checks": 13,
+      "example_violation": null,
+      "holds": true,
+      "violations": 0
+     },
+     "n_policies": 4,
+     "n_sensor_values": 2,
+     "n_valid": 1,
+     "partition": [
+      [
+       0,
+       1
+      ],
+      [
+       2
+      ]
+     ],
+     "valid_witnesses": [
+      [
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "example_invalid_record": {
+      "checks": 13,
+      "example_violation": {
+       "final_state": "ejected_d2",
+       "first_hit_step": null,
+       "start_state": "target",
+       "word": [
+        "d2"
+       ]
+      },
+      "holds": false,
+      "violations": 5
+     },
+     "example_valid_record": null,
+     "n_policies": 2,
+     "n_sensor_values": 1,
+     "n_valid": 0,
+     "partition": [
+      [
+       0,
+       1,
+       2
+      ]
+     ],
+     "valid_witnesses": []
+    },
+    {
+     "example_invalid_record": null,
+     "example_valid_record": {
+      "checks": 13,
+      "example_violation": null,
+      "holds": true,
+      "violations": 0
+     },
+     "n_policies": 4,
+     "n_sensor_values": 2,
+     "n_valid": 1,
+     "partition": [
+      [
+       0,
+       2
+      ],
+      [
+       1
+      ]
+     ],
+     "valid_witnesses": [
+      [
+       1,
+       0
+      ]
+     ]
+    }
+   ],
+   "policies_scanned": 22,
+   "valid_policies_total": 4
+  },
+  "minimality": {
+   "memoryless_sufficient": true,
+   "min_actions_used": 2,
+   "min_memory_states": 1,
+   "min_sensor_cells": 2
+  },
+  "one_step_nominal_admissible_actions": {
+   "ejected_d1": [
+    "a1"
+   ],
+   "ejected_d2": [
+    "a2"
+   ],
+   "target": [
+    "a1",
+    "a2"
+   ]
+  },
+  "plant": {
+   "actions": [
+    "a1",
+    "a2"
+   ],
+   "damage": {
+    "ejected_d1": "target",
+    "ejected_d2": "target",
+    "target": "target"
+   },
+   "delta": {
+    "ejected_d1": {
+     "d0": {
+      "a1": "target",
+      "a2": "ejected_d1"
+     },
+     "d1": {
+      "a1": "ejected_d1",
+      "a2": "ejected_d1"
+     },
+     "d2": {
+      "a1": "ejected_d2",
+      "a2": "ejected_d2"
+     }
+    },
+    "ejected_d2": {
+     "d0": {
+      "a1": "ejected_d2",
+      "a2": "target"
+     },
+     "d1": {
+      "a1": "ejected_d1",
+      "a2": "ejected_d1"
+     },
+     "d2": {
+      "a1": "ejected_d2",
+      "a2": "ejected_d2"
+     }
+    },
+    "target": {
+     "d0": {
+      "a1": "target",
+      "a2": "target"
+     },
+     "d1": {
+      "a1": "ejected_d1",
+      "a2": "ejected_d1"
+     },
+     "d2": {
+      "a1": "ejected_d2",
+      "a2": "ejected_d2"
+     }
+    }
+   },
+   "description": "3-state plant: state ejected_d1 requires a1, state ejected_d2 requires a2 (disjoint admissible action sets); d1/d2 force those states",
+   "disturbances": [
+    "d0",
+    "d1",
+    "d2"
+   ],
+   "excess": "d1",
+   "model_id": "rv_plant_witness",
+   "nominal": "d0",
+   "states": [
+    "target",
+    "ejected_d1",
+    "ejected_d2"
+   ],
+   "supply": "d0",
+   "target": [
+    0
+   ],
+   "target_labels": [
+    "target"
+   ]
+  },
+  "required_action_sets": {
+   "ejected_d1": [
+    0
+   ],
+   "ejected_d2": [
+    1
+   ],
+   "target": [
+    0,
+    1
+   ]
+  },
+  "requisite_variety": {
+   "disjoint_required_actions_at_states_1_2": true,
+   "tau_hitting_number": 2
+  },
+  "sensor_compatibility": [
+   {
+    "cell_intersections": [
+     [
+      0,
+      1
+     ],
+     [
+      0
+     ],
+     [
+      1
+     ]
+    ],
+    "cells": 3,
+    "compatible": true,
+    "joint_intersection": [],
+    "joint_intersection_nonempty": false,
+    "pairwise_compatible": false,
+    "partition": [
+     [
+      0
+     ],
+     [
+      1
+     ],
+     [
+      2
+     ]
+    ]
+   },
+   {
+    "cell_intersections": [
+     [
+      0,
+      1
+     ],
+     []
+    ],
+    "cells": 2,
+    "compatible": false,
+    "joint_intersection": [],
+    "joint_intersection_nonempty": false,
+    "pairwise_compatible": false,
+    "partition": [
+     [
+      0
+     ],
+     [
+      1,
+      2
+     ]
+    ]
+   },
+   {
+    "cell_intersections": [
+     [
+      0
+     ],
+     [
+      1
+     ]
+    ],
+    "cells": 2,
+    "compatible": true,
+    "joint_intersection": [],
+    "joint_intersection_nonempty": false,
+    "pairwise_compatible": false,
+    "partition": [
+     [
+      0,
+      1
+     ],
+     [
+      2
+     ]
+    ]
+   },
+   {
+    "cell_intersections": [
+     []
+    ],
+    "cells": 1,
+    "compatible": false,
+    "joint_intersection": [],
+    "joint_intersection_nonempty": false,
+    "pairwise_compatible": false,
+    "partition": [
+     [
+      0,
+      1,
+      2
+     ]
+    ]
+   },
+   {
+    "cell_intersections": [
+     [
+      1
+     ],
+     [
+      0
+     ]
+    ],
+    "cells": 2,
+    "compatible": true,
+    "joint_intersection": [],
+    "joint_intersection_nonempty": false,
+    "pairwise_compatible": false,
+    "partition": [
+     [
+      0,
+      2
+     ],
+     [
+      1
+     ]
+    ]
+   }
+  ],
+  "single_action_restrictions": [
+   {
+    "actions": [
+     "a1"
+    ],
+    "policies_scanned": 5,
+    "valid_policies_total": 0
+   },
+   {
+    "actions": [
+     "a2"
+    ],
+    "policies_scanned": 5,
+    "valid_policies_total": 0
+   }
+  ],
+  "spec": {
+   "disturbance_recovery": {
+    "horizon": 2,
+    "letters": [
+     "d0",
+     "d1",
+     "d2"
+    ],
+    "recovery_steps": 2
+   }
+  }
+ },
+ "summary": {
+  "checks_failed": 0,
+  "checks_total": 52,
+  "exogenous_open_loop_valid": 0,
+  "memory_necessity_memory2_valid": 8,
+  "memory_necessity_min_memory_states": 2,
+  "plant_scan_memory_advantage": 0,
+  "plant_scan_sensor_needed": 18,
+  "plant_scan_tables": 256,
+  "requisite_variety_helly_tables": 66,
+  "requisite_variety_regulator_tables": 2924,
+  "requisite_variety_tables_scanned": 5050,
+  "rule184_conservation_checks": 4096,
+  "rule184_conservation_violations": 0,
+  "theorem_count": 18,
+  "thermostat_min_actions": 2,
+  "thermostat_min_memory_states": 1,
+  "thermostat_min_sensor_values": 2,
+  "thermostat_valid_memoryless_policies": 4
+ },
+ "theorems": [
+  {
+   "evidence": "definitions in results.json; curated model suite and tests",
+   "hypotheses": [
+    "finite deterministic alphabets",
+    "declared sensor partition",
+    "declared target class and caps"
+   ],
+   "id": "T1",
+   "name": "finite_endogenous_regulator_model",
+   "statement": "Endogenous homeostatic regulation is evaluated in a finite plant (X,D,U,delta,A,kappa) coupled to a finite Mealy controller (C,c0,mu,lambda) through an internal sensor partition sigma; the closed loop accesses only (c,sigma(x)), never d, time, schedule or external damage notification.",
+   "status": "proved"
+  },
+  {
+   "evidence": "results.json requisite_variety_scan; tests",
+   "exact_counts": {
+    "empty_admissible": 2126,
+    "min_used_actions_equals_tau": 2924,
+    "tables": 5050,
+    "tau_histogram": {
+     "1": 994,
+     "2": 1792,
+     "3": 138
+    },
+    "valid_policies_scanned": 22964,
+    "with_regulator": 2924
+   },
+   "finite_scope": {
+    "max_actions": 3,
+    "max_disturbances": 4,
+    "policy_scan_cap": 100000,
+    "sensor_partition_scan": "all set partitions for |D| <= 4"
+   },
+   "hypotheses": [
+    "Boolean disturbance-response table",
+    "full disturbance sensing for the policy bound"
+   ],
+   "id": "T2",
+   "name": "requisite_variety_hitting_set",
+   "statement": "Let U_adm(d)={u:T(d,u) in A} and tau the minimum hitting-set size of the nonempty family {U_adm(d)}. A full-sensing regulator exists iff every U_adm(d) is nonempty and tau<=|U|; every valid policy uses at least tau distinct actions, and tau distinct actions suffice.",
+   "status": "proved"
+  },
+  {
+   "evidence": "results.json requisite_variety_scan; tests",
+   "exact_counts": {
+    "tables_tau_eq_d_iff_pairwise_disjoint": 2924,
+    "tables_with_regulator": 2924
+   },
+   "finite_scope": {
+    "max_actions": 3,
+    "max_disturbances": 4,
+    "policy_scan_cap": 100000,
+    "sensor_partition_scan": "all set partitions for |D| <= 4"
+   },
+   "hypotheses": [
+    "nonempty pairwise-disjoint U_adm(d) for the lower bound"
+   ],
+   "id": "T3",
+   "name": "ashby_disjoint_action_corollary",
+   "statement": "Tau=|D| iff the nonempty admissible action sets are pairwise disjoint; under that disjointness hypothesis any regulator needs at least |D| distinct actions (finite Ashby |U|>=|D| necessity), and |U|>=|D| together with nonempty admissible sets is sufficient.",
+   "status": "proved"
+  },
+  {
+   "evidence": "results.json requisite_variety_scan.helly_witnesses",
+   "exact_counts": {
+    "helly_tables": 66,
+    "helly_witnesses": [
+     {
+      "admissible_sets": [
+       [
+        1,
+        2
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "bits": 238,
+      "k": 3,
+      "m": 3,
+      "note": "all pairs intersect but full intersection empty",
+      "tau": 2
+     },
+     {
+      "admissible_sets": [
+       [
+        0,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "bits": 245,
+      "k": 3,
+      "m": 3,
+      "note": "all pairs intersect but full intersection empty",
+      "tau": 2
+     },
+     {
+      "admissible_sets": [
+       [
+        1,
+        2
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "bits": 1774,
+      "k": 3,
+      "m": 4,
+      "note": "all pairs intersect but full intersection empty",
+      "tau": 2
+     }
+    ],
+    "min_sensor_cells_equals_tau": 2924
+   },
+   "finite_scope": {
+    "max_actions": 3,
+    "max_disturbances": 4,
+    "policy_scan_cap": 100000,
+    "sensor_partition_scan": "all set partitions for |D| <= 4"
+   },
+   "hypotheses": [
+    "policy depends on D through the declared sensor partition"
+   ],
+   "id": "T4",
+   "name": "sensor_partition_admissibility_and_helly_failure",
+   "statement": "A sensor partition of D factors a valid policy iff every cell has nonempty joint admissible-action intersection. Pairwise compatibility is necessary but not sufficient: finite Helly counterexamples exist.",
+   "status": "proved"
+  },
+  {
+   "evidence": "results.json requisite_variety_scan; tests",
+   "exact_counts": {
+    "tables_min_sensor_cells_equals_tau": 2924,
+    "tables_with_regulator": 2924
+   },
+   "finite_scope": {
+    "max_actions": 3,
+    "max_disturbances": 4,
+    "policy_scan_cap": 100000,
+    "sensor_partition_scan": "all set partitions for |D| <= 4"
+   },
+   "hypotheses": [
+    "target acceptance depends only on (d,u)",
+    "controller internal state is a function of d-history"
+   ],
+   "id": "T5",
+   "name": "finite_conant_ashby_good_regulator_analog",
+   "statement": "Any finite regulator achieving the target for all disturbances induces on D an admissible partition (every internal-state cell lies in some admissible action preimage), so its internal state space has at least tau elements; the canonical tau-cell quotient achieves tau. A minimal good regulator is a minimal sufficient model of the disturbance-response classes.",
+   "status": "proved"
+  },
+  {
+   "evidence": "results.json obstructions.actuator_authority; requisite_variety_scan",
+   "exact_counts": {
+    "actuator_model_obstruction_holds": true,
+    "actuator_model_policies_scanned": 6,
+    "actuator_model_valid_policies": 0,
+    "empty_admissible_tables_in_scan": 2126
+   },
+   "hypotheses": [
+    "exact finite plant transition table",
+    "declared admissible set"
+   ],
+   "id": "T6",
+   "name": "actuator_authority_obstruction",
+   "statement": "If some disturbance has U_adm(d)=empty (no admissible action), no regulator of any sensor or memory size exists; equivalently, if damage(kappa(x)) has no path to A in the controlled transition graph, restoration is impossible for any controller.",
+   "status": "proved"
+  },
+  {
+   "evidence": "results.json minimal_thermostat; tests",
+   "exact_counts": {
+    "classes_enumerated": 5,
+    "compat_min_sensor_cells": 2,
+    "memoryless_policies_scanned": 22,
+    "min_actions_used": 2,
+    "min_memory_states": 1,
+    "min_sensor_values": 2,
+    "valid_memoryless_policies": 4,
+    "valid_witness_spec_checks": {
+     "damage_at_times": {
+      "checks": 21,
+      "violations": 0
+     },
+     "invariance_all_D": {
+      "checks": 14,
+      "violations": 0
+     },
+     "invariance_excess": {
+      "checks": 3,
+      "violations": 0
+     },
+     "invariance_nominal": {
+      "checks": 3,
+      "violations": 0
+     },
+     "restore_from_damage": {
+      "checks": 7,
+      "violations": 0
+     }
+    }
+   },
+   "finite_scope": {
+    "actions": 2,
+    "damage_post_horizon": 2,
+    "damage_t_pre_horizon": 2,
+    "disturbances": 2,
+    "invariance_horizon": 3,
+    "memoryless_policy_cap": 8,
+    "partitions_scanned": 5,
+    "restore_words_horizon": 3,
+    "states": 3
+   },
+   "hypotheses": [
+    "declared 3-state toy plant",
+    "bounded horizons in caps",
+    "memoryless controller class"
+   ],
+   "id": "T7",
+   "name": "minimal_thermostat_conditions",
+   "statement": "On the declared 3-state plant (L damaged, T target, H overgrown) with disturbances {d0,dR} and actions {refuse,uptake}, endogenous homeostatic regulation (invariance under all disturbance words, overgrowth resistance, restoration under resource-supplied words, and arbitrary-time damage restoration) is achieved by a memoryless controller with exactly 2 sensor values and 2 action modes; fewer sensor values, fewer action modes, or action-independent dynamics fail.",
+   "status": "proved"
+  },
+  {
+   "evidence": "results.json exogenous_separation; tests",
+   "exact_counts": {
+    "constant_sensor_controllers_scanned": {
+     "1": {
+      "controllers_scanned": 2,
+      "valid": 0
+     },
+     "2": {
+      "controllers_scanned": 16,
+      "valid": 0
+     },
+     "3": {
+      "controllers_scanned": 216,
+      "valid": 0
+     }
+    },
+    "exogenous_notification_valid": true,
+    "min_endogenous_sensor_cells": 2,
+    "open_loop_sequences_scanned": 16,
+    "open_loop_valid": 0
+   },
+   "finite_scope": {
+    "actions": 2,
+    "constant_sensor_controller_cap": 3,
+    "disturbances": 1,
+    "open_loop_sequence_horizon": 4,
+    "open_loop_sequences": 16,
+    "states": 3
+   },
+   "hypotheses": [
+    "declared 3-state plant",
+    "external notification allowed only for exogenous class",
+    "bounded horizons and |C|<=3 exhaustive cap"
+   ],
+   "id": "T8",
+   "name": "feedback_loop_necessity_and_open_loop_separation",
+   "statement": "If the required action differs between target and an off-target state that a coarse/constant sensor merges, no open-loop (state-independent, clocked) action sequence and no constant-sensor Mealy controller of any size can satisfy both no-damage invariance and damage restoration; an exogenous damage-notification policy succeeds with zero sensor variety, and a 2-cell internal sensor refinement makes the controller endogenous.",
+   "status": "proved"
+  },
+  {
+   "evidence": "results.json memory_necessity; tests",
+   "exact_counts": {
+    "constant_sensor_exhaustive": {
+     "1": {
+      "controllers_scanned": 2,
+      "valid": 0
+     },
+     "2": {
+      "controllers_scanned": 16,
+      "valid": 0
+     },
+     "3": {
+      "controllers_scanned": 216,
+      "valid": 0
+     }
+    },
+    "declared_memory2_controllers_scanned": 256,
+    "declared_memory2_valid": 8,
+    "declared_memoryless_policies": 4,
+    "declared_memoryless_valid": 0,
+    "memoryless_working_partitions": [
+     [
+      [
+       0
+      ],
+      [
+       1
+      ],
+      [
+       2
+      ]
+     ],
+     [
+      [
+       0
+      ],
+      [
+       1,
+       2
+      ]
+     ],
+     [
+      [
+       0,
+       2
+      ],
+      [
+       1
+      ]
+     ]
+    ],
+    "min_memory_states_declared_partition": 2
+   },
+   "finite_scope": {
+    "actions": 2,
+    "constant_sensor_controller_cap": 3,
+    "damage_post_horizon": 3,
+    "damage_t_pre_horizon": 2,
+    "declared_sensor_values": 2,
+    "disturbances": 1,
+    "memory2_controller_space": 256,
+    "states": 3
+   },
+   "hypotheses": [
+    "declared 3-state plant and coarse sensor partition",
+    "bounded damage-time horizon",
+    "|C|<=2 exhaustive for declared partition; constant-sensor cap 3"
+   ],
+   "id": "T9",
+   "name": "memory_necessity_and_sensor_partition_tradeoff",
+   "statement": "With the declared coarse sensor partition ((target, hidden_damaged), (manifest_damage)), no memoryless controller works but a 2-state Mealy controller does (exact minimality relative to the sensor); a constant sensor fails for every memory size up to exhaustive cap 3; sensor cardinality alone is not the invariant: the action-compatibility of the partition is.",
+   "status": "proved"
+  },
+  {
+   "evidence": "results.json rv_plant_witness; tests",
+   "exact_counts": {
+    "memoryless_policies_scanned": 22,
+    "min_sensor_cells": 2,
+    "single_action_valid": [
+     0,
+     0
+    ],
+    "tau": 2,
+    "valid_memoryless_policies": 4
+   },
+   "finite_scope": {
+    "actions": 2,
+    "disturbances": 3,
+    "partitions_scanned": 5,
+    "recovery_horizon": 2,
+    "states": 3
+   },
+   "hypotheses": [
+    "declared plant transition table",
+    "bounded disturbance-recovery horizon and recovery window"
+   ],
+   "id": "T10",
+   "name": "plant_level_requisite_variety_boundary",
+   "statement": "In the 3-state plant where disturbance d1 forces state 1 (requiring action a1) and d2 forces state 2 (requiring a2), the required action sets at states 1 and 2 are disjoint (tau=2); recovery requires at least 2 actions and a sensor partition that does not merge states 1 and 2 (2 sensor cells), and memoryless control suffices.",
+   "status": "proved"
+  },
+  {
+   "evidence": "results.json persistence_only_separation; tests",
+   "exact_counts": {
+    "excess_checks": 3,
+    "excess_violations": 3,
+    "nominal_invariance_checks": 3,
+    "nominal_violations": 0,
+    "restore_checks": 7,
+    "restore_violations": 7
+   },
+   "hypotheses": [
+    "declared 2-state plant",
+    "declared nominal/excess disturbances and bounded words"
+   ],
+   "id": "T11",
+   "name": "persistence_only_separation",
+   "statement": "Nominal target invariance does not imply overgrowth resistance or damage restoration: the 2-state single-action persistence plant is nominally invariant (3/3 bounded checks) but fails excess-resource invariance (3/3 violations), damage restoration (7/7 violations) and has an empty nominal admissible action set from the damaged state.",
+   "status": "proved"
+  },
+  {
+   "evidence": "results.json obstructions.conservation and obstructions.rule184_conservation; tests",
+   "exact_counts": {
+    "abstract_conservation_checks": 8,
+    "abstract_conservation_violations": 0,
+    "abstract_memoryless_valid": 0,
+    "abstract_reachable_from_damage": [
+     "q1a",
+     "q1b"
+    ],
+    "rule184_conservation_checks": 4096,
+    "rule184_conservation_violations": 0,
+    "rule184_damage_popcount_changes": 12,
+    "rule184_damage_trials": 12
+   },
+   "hypotheses": [
+    "exact conserved integer quantity Q",
+    "damage image Q disjoint from target Q",
+    "Rule-184 instance on declared N=12 cap"
+   ],
+   "id": "T12",
+   "name": "conservation_obstruction",
+   "statement": "If Q(delta(x,d,u))=Q(x) for every plant transition and Q(kappa(A)) is disjoint from Q(A), then no controller of any sensor or memory class restores A. Rule 184 conserves particle number on all 4096 ring-N=12 states; a single-cell flip changes popcount, so no Rule-184 evolution alone returns to the original popcount class.",
+   "status": "proved"
+  },
+  {
+   "evidence": "results.json obstructions.monotonicity; tests",
+   "exact_counts": {
+    "forced_growth_checks": 6,
+    "forced_growth_violations": 0,
+    "memoryless_policies_scanned": 94,
+    "memoryless_valid": 0,
+    "monotone_checks": 8,
+    "monotone_violations": 0
+   },
+   "hypotheses": [
+    "monotone/forced-growth Q under declared excess disturbance",
+    "declared finite plant"
+   ],
+   "id": "T13",
+   "name": "monotonicity_obstruction",
+   "statement": "If a quantity Q is nondecreasing under excess disturbance d_x for every action and strictly increases below cap regardless of action, then target invariance under repeated d_x is impossible for every controller, regardless of sensor or memory.",
+   "status": "proved"
+  },
+  {
+   "evidence": "results.json obstructions.universal_ejection and obstructions.transitive_reset",
+   "exact_counts": {
+    "transitive_reset_checks": 18,
+    "transitive_reset_memoryless_valid": 0,
+    "transitive_reset_violations": 0,
+    "universal_ejection_action_checks": 3,
+    "universal_ejection_memoryless_valid": 0
+   },
+   "hypotheses": [
+    "declared plant transition table",
+    "arbitrary disturbance choices allowed"
+   ],
+   "id": "T14",
+   "name": "universal_ejection_no_invariant_accepting_set",
+   "statement": "If there exists x in A such that for every action u some disturbance d has delta(x,d,u) not in A, then no controller of any memory or sensor class keeps A invariant under arbitrary disturbances. Transitive action-immune disturbances (resets) are a stronger obstruction.",
+   "status": "proved"
+  },
+  {
+   "evidence": "results.json obstructions; tests",
+   "exact_counts": {
+    "actuator_model_reachable": [
+     "damaged"
+    ],
+    "conservation_model_reachable": [
+     "q1a",
+     "q1b"
+    ]
+   },
+   "hypotheses": [
+    "exact finite transition table",
+    "controlled graph allows arbitrary action at each step (necessary-condition relaxation)"
+   ],
+   "id": "T15",
+   "name": "controlled_reachability_return_criterion",
+   "statement": "For fixed controller, damage restoration is reachability of target in the closed-loop graph; universally, if no path from kappa(A) to A exists even with arbitrary action choice at every step, then no controller of any sensor or memory class restores A.",
+   "status": "proved"
+  },
+  {
+   "evidence": "results.json minimal_thermostat, memory_necessity, plant_scan_2state; notes.md",
+   "exact_counts": {
+    "memory_model_min_memory_declared_sensor": 2,
+    "plant_scan_2state_tables": 256,
+    "plant_scan_memory_advantage_tables": 0,
+    "plant_scan_sensor_needed_tables": 18,
+    "thermostat_min_actions": 2,
+    "thermostat_min_memory": 1,
+    "thermostat_min_sensor": 2
+   },
+   "hypotheses": [
+    "bounded finite 3-state witness and scan caps",
+    "deterministic Mealy controller class",
+    "no biological-agency/absolute-life/physical-thermostat claim"
+   ],
+   "id": "T16",
+   "name": "minimal_structural_requirements_for_first_thermostat",
+   "statement": "Within the declared finite regulator model class, a microscopic endogenous thermostat requires: (i) a nonempty target/set-point class A subset X; (ii) a sensor partition that separates classes with disjoint admissible action sets (or controller memory to store the distinction), with at least 2 sensor/action-compatible classes in the minimal 3-state model; (iii) at least 2 actuator/uptake modes with authority on both target (refusal) and off-target (repair/uptake); (iv) a closed sensor->policy->actuator->plant feedback loop (constant-action or action-independent dynamics fail); (v) controlled reachability from damaged states to A with declared resource supply; (vi) invariance of A under excess resources under the policy; (vii) no conserved or monotone obstruction. Memoryless control suffices in the minimal 3-state model; memory >= 1 bit is necessary only when a declared coarse sensor merges action-incompatible states.",
+   "status": "proved"
+  },
+  {
+   "evidence": "results.json rule54_provenance; prior_provenance SHA-256 list",
+   "exact_counts": {
+    "A4_damage_all_components_A3": true,
+    "A4_repair_118_of_118": true,
+    "A4_to_A5_growth_29_of_29": true,
+    "background_p4_L4_not_pure_shift": true,
+    "catalog_14_named_classes": true,
+    "resource_growth_255_of_255": true,
+    "sustained_all_M_ok": true,
+    "sustained_alternating_MP_ok": true
+   },
+   "hypotheses": [
+    "committed Round-14 lane output used as data; hashes recorded; no re-run of Round-14 CA here"
+   ],
+   "id": "T17",
+   "name": "rule54_round14_provenance_connection",
+   "statement": "Committed Round-14 Rule-54 general-cycle results (parsed as read-only data with SHA-256) supply the toy-model semantics: A4 damage at phase 0 gives A3 and safe M/P restores A4 in 118/118 trials; safe M/P added to A4 gives A5 in 29/29 trials (growth without refusal). The toy thermostat adds internal-state-conditioned refusal at target; this is not a claim that Rule 54 itself implements a thermostat.",
+   "status": "proved"
+  },
+  {
+   "evidence": "results.json caps; tests",
+   "hypotheses": [
+    "declared caps; no extrapolation"
+   ],
+   "id": "T18",
+   "name": "bounded_finite_scope_and_limitations",
+   "statement": "All claims are exact finite certificates under declared caps and model classes (Boolean tables |D|<=4,|U|<=3; 2-state plants 256 tables; explicit 3-state witnesses; Rule-184 ring N=12). Bounded scans do not establish asymptotic/unbounded claims, and all negative/obstruction results are preserved.",
+   "status": "proved"
+  }
+ ]
+}

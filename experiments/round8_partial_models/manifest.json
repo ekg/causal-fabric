@@ -1,0 +1,87 @@
+{
+ "all_checks_pass": true,
+ "checks": {
+  "clock_domain_T2_gaps": true,
+  "clock_domain_T3_gaps": true,
+  "clock_round7_all_match": true,
+  "direct_n2_zero_gaps": true,
+  "direct_n3_six_gaps_unique_canonical": true,
+  "feedback_domain_complete": true,
+  "feedback_witness_separation": true,
+  "rule207_no_coupled_layered_max2": true,
+  "rule207_quotient_matches_round4": true,
+  "rule6_complete_observation_baseline_no_gap": true,
+  "rule6_layered_separation": true,
+  "rule6_open_block_baseline_no_gap": true,
+  "rule6_quotient_matches_round4": true,
+  "rule6_round4_replacement_valid": true,
+  "rule6_stationary_valid": true,
+  "s3_exact_validity": true,
+  "s3_separation": true
+ },
+ "lane": "round8-c2-partial-observation-feedback-models",
+ "note": "deterministic exact tables/integer arithmetic; no floating point or timing in results",
+ "parameters": {
+  "clock_domains": {
+   "horizons": [
+    2,
+    3
+   ],
+   "initial_sets": 2,
+   "inputs": 1,
+   "states": 2
+  },
+  "direct_spec_domains": {
+   "inputs": 1,
+   "n": [
+    2,
+    3
+   ],
+   "observations": [
+    "DC",
+    0,
+    1
+   ]
+  },
+  "feedback_domain": {
+   "environment_initial_states": [
+    0
+   ],
+   "iface_outputs": 2,
+   "observation_maps": 4,
+   "region_inputs": 2,
+   "region_states": 2
+  },
+  "rule207": {
+   "N": 4,
+   "h": 2,
+   "pos": 0,
+   "rule": 207,
+   "w": 2
+  },
+  "rule6": {
+   "N": 4,
+   "h": 2,
+   "pos": 0,
+   "rule": 6,
+   "w": 2
+  },
+  "solver_limits": {
+   "exhaustive_candidate_limit": 5000000,
+   "layered_search_node_limit": 300000,
+   "max_layer_states_baselines": 3,
+   "max_layer_states_rule6": 2,
+   "max_states_clocked": 3,
+   "shared_state_search_node_limit": 200000
+  }
+ },
+ "results_sha256": "672c927f111b0d5b56bb3f4e8efaa9f8a66f0a77e46b4a83892fbb1b398ab22f",
+ "round": 8,
+ "sources": {
+  "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "analysis.py": "1dd1ff1e4416410586724d4d1e45d30702b4ad68b74dd8fe76ab049ca8e26fe7",
+  "core.py": "095fce9b3efbfd378afe8bbc173925b666b08105b9c4ef02b9c28bcd79657bf8",
+  "run_all.py": "00594a214178af35a578dd494881b7f37953b74ac7f8de926331d437c9f2d86e",
+  "solvers.py": "7b8627acc4c6240973642fb71509fc9995f9437175aa8ecf3b6a28a36cc7f427"
+ }
+}

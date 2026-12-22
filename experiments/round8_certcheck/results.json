@@ -1,0 +1,456 @@
+{
+  "accepted": true,
+  "certificates": [
+    {
+      "accepted": true,
+      "certificate_id": "X5-A-ALG-DYADIC-SLP",
+      "checks": {
+        "adversarial": {
+          "artifact": "experiments/round7_adversarial/results.json",
+          "claim_id": "L9R7-C31",
+          "ok": true,
+          "verdict": "independently_reproduced"
+        },
+        "claims_checked": 4,
+        "counterexample": {
+          "ok": null
+        },
+        "files_verified": 12,
+        "novelty": {
+          "artifact": "sources/round7_findings.md",
+          "claim_id": "R7-C26",
+          "ok": true,
+          "section": "B9",
+          "verdict": "search_based_novelty_gap"
+        },
+        "tests": [
+          {
+            "node": "tests/test_round7_slp_algorithms.py::test_large_delta_fast_path_matches_exact_formulas_and_ratios",
+            "outcome": "passed",
+            "returncode": 0,
+            "summary": "1 passed"
+          },
+          {
+            "node": "tests/test_round7_slp_algorithms.py::test_examples_agreement_and_ratios_shape",
+            "outcome": "passed",
+            "returncode": 0,
+            "summary": "1 passed"
+          }
+        ],
+        "theorems_checked": 0
+      },
+      "errors": [],
+      "kind": "algorithm",
+      "status": "proved",
+      "target": "A"
+    },
+    {
+      "accepted": true,
+      "certificate_id": "X5-A-CEX-FROBENIUS-SUPPORT",
+      "checks": {
+        "adversarial": {
+          "artifact": "experiments/round7_adversarial/results.json",
+          "claim_id": "L9R7-C19",
+          "ok": true,
+          "verdict": "refutation_confirmed"
+        },
+        "claims_checked": 3,
+        "counterexample": {
+          "ok": true
+        },
+        "files_verified": 6,
+        "novelty": {
+          "artifact": "sources/round7_findings.md",
+          "claim_id": "R7-C14",
+          "ok": true,
+          "section": "B2",
+          "verdict": "prior_art_boundary_recorded"
+        },
+        "tests": [
+          {
+            "node": "tests/test_round7_adversarial.py::test_frobenius_support_scaling_and_closed_forms",
+            "outcome": "passed",
+            "returncode": 0,
+            "summary": "1 passed"
+          }
+        ],
+        "theorems_checked": 0
+      },
+      "errors": [],
+      "kind": "counterexample",
+      "status": "refuted",
+      "target": "A"
+    },
+    {
+      "accepted": true,
+      "certificate_id": "X5-A-CEX-OPEN-BOUNDARY-TRUNCATION",
+      "checks": {
+        "adversarial": {
+          "artifact": "experiments/round7_adversarial/results.json",
+          "claim_id": "L9R7-C16",
+          "ok": true,
+          "verdict": "refutation_confirmed"
+        },
+        "claims_checked": 4,
+        "counterexample": {
+          "ok": true
+        },
+        "files_verified": 6,
+        "novelty": {
+          "artifact": "sources/round7_findings.md",
+          "claim_id": "R7-C14",
+          "ok": true,
+          "section": "B2",
+          "verdict": "prior_art_boundary_recorded"
+        },
+        "tests": [
+          {
+            "node": "tests/test_round7_adversarial.py::test_additive_ring_exhaustive_and_open_boundary_failure",
+            "outcome": "passed",
+            "returncode": 0,
+            "summary": "1 passed"
+          }
+        ],
+        "theorems_checked": 0
+      },
+      "errors": [],
+      "kind": "counterexample",
+      "status": "refuted",
+      "target": "A"
+    },
+    {
+      "accepted": true,
+      "certificate_id": "X5-B-ALG-SHIFT-RELATION",
+      "checks": {
+        "adversarial": {
+          "artifact": "experiments/round7_adversarial/results.json",
+          "claim_id": "L9R7-C31",
+          "ok": true,
+          "verdict": "independently_reproduced"
+        },
+        "claims_checked": 4,
+        "counterexample": {
+          "ok": null
+        },
+        "files_verified": 10,
+        "novelty": {
+          "artifact": "sources/round7_findings.md",
+          "claim_id": "R7-C26",
+          "ok": true,
+          "section": "B9",
+          "verdict": "search_based_novelty_gap"
+        },
+        "tests": [
+          {
+            "node": "tests/test_round7_nonlinear_screen.py::test_structural_classes_relations_windows_and_cheap_counts",
+            "outcome": "passed",
+            "returncode": 0,
+            "summary": "1 passed"
+          },
+          {
+            "node": "tests/test_round7_nonlinear_screen.py::test_data_manifest_claims_and_scope",
+            "outcome": "passed",
+            "returncode": 0,
+            "summary": "1 passed"
+          }
+        ],
+        "theorems_checked": 0
+      },
+      "errors": [],
+      "kind": "algorithm",
+      "status": "proved",
+      "target": "B"
+    },
+    {
+      "accepted": true,
+      "certificate_id": "X5-B-CEX-PERMUTIVE-NOT-BIJECTIVE",
+      "checks": {
+        "adversarial": {
+          "artifact": "experiments/round7_adversarial/results.json",
+          "claim_id": "L9R7-C23",
+          "ok": true,
+          "verdict": "refutation_confirmed"
+        },
+        "claims_checked": 3,
+        "counterexample": {
+          "ok": true
+        },
+        "files_verified": 6,
+        "novelty": {
+          "artifact": "sources/round7_findings.md",
+          "claim_id": "R7-C24",
+          "ok": true,
+          "section": "B7",
+          "verdict": "prior_art_boundary_recorded"
+        },
+        "tests": [
+          {
+            "node": "tests/test_round7_adversarial.py::test_nonlinear_screen_permutivity_degree_and_orbits",
+            "outcome": "passed",
+            "returncode": 0,
+            "summary": "1 passed"
+          }
+        ],
+        "theorems_checked": 0
+      },
+      "errors": [],
+      "kind": "counterexample",
+      "status": "refuted",
+      "target": "B"
+    },
+    {
+      "accepted": true,
+      "certificate_id": "X5-B-CEX-RING-NILPOTENCE",
+      "checks": {
+        "adversarial": {
+          "artifact": "experiments/round7_adversarial/results.json",
+          "claim_id": "L9R7-C25",
+          "ok": true,
+          "verdict": "refutation_confirmed"
+        },
+        "claims_checked": 3,
+        "counterexample": {
+          "ok": true
+        },
+        "files_verified": 6,
+        "novelty": {
+          "artifact": "sources/round7_findings.md",
+          "claim_id": "R7-C12",
+          "ok": true,
+          "section": "B8",
+          "verdict": "prior_art_boundary_recorded"
+        },
+        "tests": [
+          {
+            "node": "tests/test_round7_adversarial.py::test_additive_ring_gcd_nilpotence_and_ring_dynamics",
+            "outcome": "passed",
+            "returncode": 0,
+            "summary": "1 passed"
+          }
+        ],
+        "theorems_checked": 0
+      },
+      "errors": [],
+      "kind": "counterexample",
+      "status": "refuted",
+      "target": "B"
+    },
+    {
+      "accepted": true,
+      "certificate_id": "X5-B-THM-CONDITIONAL-LIFT",
+      "checks": {
+        "adversarial": {
+          "artifact": "experiments/round7_adversarial/results.json",
+          "claim_id": "L9R7-C29",
+          "ok": true,
+          "verdict": "independently_reproduced"
+        },
+        "claims_checked": 4,
+        "counterexample": {
+          "ok": null
+        },
+        "files_verified": 10,
+        "novelty": {
+          "artifact": "sources/round7_findings.md",
+          "claim_id": "R7-C17",
+          "ok": true,
+          "section": "B4",
+          "verdict": "search_based_novelty_gap"
+        },
+        "tests": [
+          {
+            "node": "tests/test_round7_hardness.py::test_model_matrix_lift_and_citation_boundaries",
+            "outcome": "passed",
+            "returncode": 0,
+            "summary": "1 passed"
+          },
+          {
+            "node": "tests/test_round7_hardness.py::test_committed_results_and_manifest_reproduce_exactly",
+            "outcome": "passed",
+            "returncode": 0,
+            "summary": "1 passed"
+          }
+        ],
+        "theorems_checked": 0
+      },
+      "errors": [],
+      "kind": "proof",
+      "status": "proved",
+      "target": "B"
+    },
+    {
+      "accepted": true,
+      "certificate_id": "X5-C-CEX-CLOCK-CONVENTION",
+      "checks": {
+        "adversarial": {
+          "artifact": "experiments/round7_adversarial/results.json",
+          "claim_id": "L9R7-C4",
+          "ok": true,
+          "verdict": "refutation_confirmed"
+        },
+        "claims_checked": 3,
+        "counterexample": {
+          "ok": true
+        },
+        "files_verified": 8,
+        "novelty": {
+          "artifact": "sources/round7_findings.md",
+          "claim_id": "R7-C11",
+          "ok": true,
+          "section": "A5",
+          "verdict": "prior_art_boundary_recorded"
+        },
+        "tests": [
+          {
+            "node": "tests/test_round7_adversarial.py::test_clock_source_minimality_convention_split",
+            "outcome": "passed",
+            "returncode": 0,
+            "summary": "1 passed"
+          }
+        ],
+        "theorems_checked": 0
+      },
+      "errors": [],
+      "kind": "counterexample",
+      "status": "refuted",
+      "target": "C"
+    },
+    {
+      "accepted": true,
+      "certificate_id": "X5-C-CEX-QUIESCENCE",
+      "checks": {
+        "adversarial": {
+          "artifact": "experiments/round7_adversarial/results.json",
+          "claim_id": "L9R7-C6",
+          "ok": true,
+          "verdict": "refutation_confirmed"
+        },
+        "claims_checked": 3,
+        "counterexample": {
+          "ok": true
+        },
+        "files_verified": 6,
+        "novelty": {
+          "artifact": "sources/round7_findings.md",
+          "claim_id": "R7-C10",
+          "ok": true,
+          "section": "A6",
+          "verdict": "search_based_novelty_gap"
+        },
+        "tests": [
+          {
+            "node": "tests/test_round7_adversarial.py::test_bus_composition_feedback_blocking_quiescence",
+            "outcome": "passed",
+            "returncode": 0,
+            "summary": "1 passed"
+          }
+        ],
+        "theorems_checked": 0
+      },
+      "errors": [],
+      "kind": "counterexample",
+      "status": "refuted",
+      "target": "C"
+    },
+    {
+      "accepted": true,
+      "certificate_id": "X5-C-THM-COLLAPSE-RECOVERY",
+      "checks": {
+        "adversarial": {
+          "artifact": "experiments/round7_adversarial/results.json",
+          "claim_id": "L9R7-C2",
+          "ok": true,
+          "verdict": "independently_reproduced"
+        },
+        "claims_checked": 9,
+        "counterexample": {
+          "ok": null
+        },
+        "files_verified": 12,
+        "novelty": {
+          "artifact": "sources/round7_findings.md",
+          "claim_id": "R7-C10",
+          "ok": true,
+          "section": "A6",
+          "verdict": "search_based_novelty_gap"
+        },
+        "tests": [
+          {
+            "node": "tests/test_round7_clockfree_theory.py::test_witness_reports_all_relations_and_exact_values",
+            "outcome": "passed",
+            "returncode": 0,
+            "summary": "1 passed"
+          },
+          {
+            "node": "tests/test_round7_adversarial.py::test_phase_chain_witnesses_and_horizon_loopholes",
+            "outcome": "passed",
+            "returncode": 0,
+            "summary": "1 passed"
+          },
+          {
+            "node": "tests/test_round7_lean.py::test_round7_imports_no_mathlib_or_sorry",
+            "outcome": "passed",
+            "returncode": 0,
+            "summary": "1 passed"
+          }
+        ],
+        "theorems_checked": 10
+      },
+      "errors": [],
+      "kind": "proof",
+      "status": "proved",
+      "target": "C"
+    }
+  ],
+  "command": "python3 -m experiments.round8_certcheck.run_all",
+  "lane": "round8_certcheck",
+  "policy": {
+    "max_artifacts_per_certificate": 24,
+    "max_certificates": 64,
+    "max_claim_refs": 8,
+    "max_excerpt_chars": 400,
+    "max_file_bytes": 8388608,
+    "max_test_invocations_per_certificate": 4,
+    "max_theorem_ids": 16,
+    "max_total_test_invocations": 24,
+    "test_timeout_seconds": 90,
+    "total_test_budget_seconds": 240.0
+  },
+  "registry_errors": [],
+  "registry_sha256": "47569dc036064a814fcac0f543873748fccbaa7a0046dd340f1a40bad613e994",
+  "schema": "round8-certcheck-v1",
+  "scope": "independent hash/claim/theorem/test/audit verifier; accepted certificates are machine-checked evidence packages, not new mathematical proofs beyond their linked claims",
+  "status_labels": "proved, independently reproduced, numerically supported, conjectural, refuted",
+  "summary": {
+    "accepted": 10,
+    "accepted_by_kind": {
+      "algorithm": 2,
+      "counterexample": 6,
+      "proof": 2
+    },
+    "accepted_by_target": {
+      "A": 3,
+      "B": 4,
+      "C": 3
+    },
+    "certificates": 10,
+    "claims_checked": 40,
+    "files_verified": 82,
+    "policy": {
+      "max_artifacts_per_certificate": 24,
+      "max_certificates": 64,
+      "max_claim_refs": 8,
+      "max_excerpt_chars": 400,
+      "max_file_bytes": 8388608,
+      "max_test_invocations_per_certificate": 4,
+      "max_theorem_ids": 16,
+      "max_total_test_invocations": 24,
+      "test_timeout_seconds": 90,
+      "total_test_budget_seconds": 240.0
+    },
+    "rejected": 0,
+    "test_invocations_run": 15,
+    "tests_passed": 15,
+    "theorems_checked": 10
+  }
+}

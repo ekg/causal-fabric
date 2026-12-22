@@ -1,0 +1,901 @@
+{
+  "boost_tx_form_scan": {
+    "bound": 3,
+    "c_values": [
+      1,
+      2
+    ],
+    "denom": 2,
+    "failures": [],
+    "form_checks": 2704,
+    "lambdas": [
+      "1",
+      "1/2",
+      "2",
+      "3/2",
+      "2/3",
+      "3",
+      "4/5",
+      "5/4"
+    ],
+    "null_consistency_checks": 2704,
+    "tx_checks": 2704
+  },
+  "cayley_scan": {
+    "checks": 81,
+    "failures": [],
+    "rows": [
+      {
+        "beta": "-40/41",
+        "gamma": "41/9",
+        "gamma_beta": "-40/9",
+        "lambda": "1/9",
+        "s": "-4/5"
+      },
+      {
+        "beta": "-15/17",
+        "gamma": "17/8",
+        "gamma_beta": "-15/8",
+        "lambda": "1/4",
+        "s": "-3/5"
+      },
+      {
+        "beta": "-20/29",
+        "gamma": "29/21",
+        "gamma_beta": "-20/21",
+        "lambda": "3/7",
+        "s": "-2/5"
+      },
+      {
+        "beta": "-5/13",
+        "gamma": "13/12",
+        "gamma_beta": "-5/12",
+        "lambda": "2/3",
+        "s": "-1/5"
+      },
+      {
+        "beta": "0",
+        "gamma": "1",
+        "gamma_beta": "0",
+        "lambda": "1",
+        "s": "0"
+      },
+      {
+        "beta": "5/13",
+        "gamma": "13/12",
+        "gamma_beta": "5/12",
+        "lambda": "3/2",
+        "s": "1/5"
+      },
+      {
+        "beta": "20/29",
+        "gamma": "29/21",
+        "gamma_beta": "20/21",
+        "lambda": "7/3",
+        "s": "2/5"
+      },
+      {
+        "beta": "15/17",
+        "gamma": "17/8",
+        "gamma_beta": "15/8",
+        "lambda": "4",
+        "s": "3/5"
+      },
+      {
+        "beta": "40/41",
+        "gamma": "41/9",
+        "gamma_beta": "40/9",
+        "lambda": "9",
+        "s": "4/5"
+      }
+    ],
+    "s_values": [
+      "-4/5",
+      "-3/5",
+      "-2/5",
+      "-1/5",
+      "0",
+      "1/5",
+      "2/5",
+      "3/5",
+      "4/5"
+    ]
+  },
+  "cone_equivalence_scan": {
+    "bound": 3,
+    "c_values": [
+      1,
+      2
+    ],
+    "cone_equivalence_checks": 338,
+    "denom": 2,
+    "failures": [],
+    "future_cone_checks": 182,
+    "grid_size": 13,
+    "past_cone_checks": 182
+  },
+  "conventions": {
+    "arithmetic": "exact rational Q (Fraction) and integer Z; no floating point in any check",
+    "boost_null": "B_lambda(u,v) = (lambda*u, lambda^{-1}*v), lambda = sqrt((1+beta)/(1-beta)) = exp(eta) > 0, |beta|<1",
+    "boost_tx": "(ct,x) -> (gamma*(ct + beta*x), gamma*(x + beta*ct)); gamma = (lambda+lambda^{-1})/2, gamma*beta = (lambda-lambda^{-1})/2",
+    "causal_cone": "|x| <= c|t| iff u*v >= 0; future cone t>0 iff u>=0 and v>=0; past cone t<0 iff u<=0 and v<=0",
+    "frame_velocity": "V = -beta*c; passive form ct' = gamma*(ct - (V/c)*x), x' = gamma*(x - V*t)",
+    "galilean": "t' = t, x' = x - V*t (Round-9 lattice Galilean shear)",
+    "lattice": "Z^2 in null coordinates (u,v), u,v integers",
+    "minkowski_form": "q(u,v) = u*v = c^2*t^2 - x^2 (signature (1,1), timelike positive)",
+    "null_coordinates": "u = c*t + x, v = c*t - x; inverse t = (u+v)/(2c), x = (u-v)/2",
+    "units": "c > 0 rational (default c=1); x spatial units, t time units"
+  },
+  "diagonal_lattice_obstruction_scan": {
+    "bound": 6,
+    "coprime_pairs_checked": 46,
+    "failures": [],
+    "integral_boost_parameters": [
+      "-1/1",
+      "1/1"
+    ],
+    "theorem": "no non-trivial diagonal linear Lorentz boost maps Z^2 bijectively to itself; only lambda = +-1"
+  },
+  "galilean_contrast_scan": {
+    "beta_values": [
+      "1/2",
+      "1/3",
+      "2/3"
+    ],
+    "deviation_checks": 147,
+    "failures": [],
+    "grid_bound": 3,
+    "grid_denom": 1,
+    "null_checks": 147,
+    "speed_witness": {
+      "beta": "1/2",
+      "galilean_speed": "1/2",
+      "lightlike_preserved": false,
+      "t_in": "1",
+      "t_out": "1",
+      "x_in": "1",
+      "x_out": "1/2"
+    },
+    "tx_checks": 147,
+    "uv_deviation_formula": "u'v' - uv = (beta/2)*(u^2 - v^2) - (beta^2/4)*(u^2 + v^2) - (beta^2/2)*u*v",
+    "witnesses": [
+      {
+        "beta": "1/2",
+        "class_in": "future_lightlike",
+        "class_out": "future_timelike",
+        "cone_changed": true,
+        "u_in": "1",
+        "u_out": "3/4",
+        "uv_in": "0",
+        "uv_out": "3/16",
+        "v_in": "0",
+        "v_out": "1/4"
+      },
+      {
+        "beta": "1/2",
+        "class_in": "future_lightlike",
+        "class_out": "spacelike",
+        "cone_changed": true,
+        "u_in": "0",
+        "u_out": "-1/4",
+        "uv_in": "0",
+        "uv_out": "-5/16",
+        "v_in": "1",
+        "v_out": "5/4"
+      }
+    ]
+  },
+  "integral_lorentz_scan": {
+    "bound": 2,
+    "exact_solutions": [
+      [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      [
+        [
+          -1,
+          0
+        ],
+        [
+          0,
+          -1
+        ]
+      ],
+      [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          -1
+        ],
+        [
+          -1,
+          0
+        ]
+      ]
+    ],
+    "failures": [],
+    "found": [
+      [
+        [
+          -1,
+          0
+        ],
+        [
+          0,
+          -1
+        ]
+      ],
+      [
+        [
+          0,
+          -1
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    ],
+    "group_closure_checks": 16,
+    "matches_exact": true,
+    "order_structure": "Klein four group {I, -I, S, -S}, isomorphic to Z_2 x Z_2; in (t,x) with c=1: I, -I, spatial reflection diag(1,-1), time reversal diag(-1,1)",
+    "tuples_checked": 625
+  },
+  "lane": "round10_sr_discrete_boost",
+  "lorentz_galilean_series": {
+    "allowed_nonzero_s_only": true,
+    "delta_t_over_galilean": {
+      "first_nonzero_t_order": 2,
+      "first_nonzero_x_order": 2,
+      "formula": "t' - t = A_t(s)*t + A_x(s)*x",
+      "t_coefficients": {
+        "s^0": "0",
+        "s^1": "0",
+        "s^2": "1/2*V^2",
+        "s^3": "0",
+        "s^4": "3/8*V^4",
+        "s^5": "0",
+        "s^6": "5/16*V^6"
+      },
+      "x_coefficients": {
+        "s^0": "0",
+        "s^1": "0",
+        "s^2": "-1*V",
+        "s^3": "0",
+        "s^4": "-1/2*V^3",
+        "s^5": "0",
+        "s^6": "-3/8*V^5"
+      }
+    },
+    "delta_x_over_galilean": {
+      "first_nonzero_t_order": 2,
+      "first_nonzero_x_order": 2,
+      "formula": "x' - (x - V*t) = B_t(s)*t + B_x(s)*x",
+      "t_coefficients": {
+        "s^0": "0",
+        "s^1": "0",
+        "s^2": "-1/2*V^3",
+        "s^3": "0",
+        "s^4": "-3/8*V^5",
+        "s^5": "0",
+        "s^6": "-5/16*V^7"
+      },
+      "x_coefficients": {
+        "s^0": "0",
+        "s^1": "0",
+        "s^2": "1/2*V^2",
+        "s^3": "0",
+        "s^4": "3/8*V^4",
+        "s^5": "0",
+        "s^6": "5/16*V^6"
+      }
+    },
+    "galilean_limit": "as c -> infinity at fixed V, t, x: t' -> t and x' -> x - V*t (constant term s^0 of both differences is 0)",
+    "galilean_limit_verified": true,
+    "gamma_series": {
+      "s^0": "1",
+      "s^1": "0",
+      "s^2": "1/2*V^2",
+      "s^3": "0",
+      "s^4": "3/8*V^4",
+      "s^5": "0",
+      "s^6": "5/16*V^6"
+    },
+    "lambda_inverse_check": true,
+    "lambda_series": {
+      "s^0": "1",
+      "s^1": "-1*V",
+      "s^2": "1/2*V^2",
+      "s^3": "-1/2*V^3",
+      "s^4": "3/8*V^4",
+      "s^5": "-3/8*V^5",
+      "s^6": "5/16*V^6"
+    },
+    "lambda_squared_check": true,
+    "leading_deviations": {
+      "delta_t_s2_t_coeff": "1/2*V^2",
+      "delta_t_s2_x_coeff": "-1*V",
+      "delta_x_s2_t_coeff": "-1/2*V^3",
+      "delta_x_s2_x_coeff": "1/2*V^2"
+    },
+    "order": 6,
+    "parameters": "V = passive frame velocity, t and x symbolic rational coordinates",
+    "series_variable": "s = 1/c",
+    "sinh_series": {
+      "s^0": "0",
+      "s^1": "-1*V",
+      "s^2": "0",
+      "s^3": "-1/2*V^3",
+      "s^4": "0",
+      "s^5": "-3/8*V^5",
+      "s^6": "0"
+    }
+  },
+  "modular_boost_scan": {
+    "Ns": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12
+    ],
+    "bijection_checks": 34,
+    "failures": [],
+    "group_law_checks": 10252,
+    "invariance_checks": 2234,
+    "rows": [
+      {
+        "N": 3,
+        "phi_N": 2,
+        "point_count": 9,
+        "units": [
+          1,
+          2
+        ]
+      },
+      {
+        "N": 4,
+        "phi_N": 2,
+        "point_count": 16,
+        "units": [
+          1,
+          3
+        ]
+      },
+      {
+        "N": 5,
+        "phi_N": 4,
+        "point_count": 25,
+        "units": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "N": 6,
+        "phi_N": 2,
+        "point_count": 36,
+        "units": [
+          1,
+          5
+        ]
+      },
+      {
+        "N": 7,
+        "phi_N": 6,
+        "point_count": 49,
+        "units": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      {
+        "N": 8,
+        "phi_N": 4,
+        "point_count": 64,
+        "units": [
+          1,
+          3,
+          5,
+          7
+        ]
+      },
+      {
+        "N": 9,
+        "phi_N": 6,
+        "point_count": 81,
+        "units": [
+          1,
+          2,
+          4,
+          5,
+          7,
+          8
+        ]
+      },
+      {
+        "N": 10,
+        "phi_N": 4,
+        "point_count": 100,
+        "units": [
+          1,
+          3,
+          7,
+          9
+        ]
+      },
+      {
+        "N": 12,
+        "phi_N": 4,
+        "point_count": 144,
+        "units": [
+          1,
+          5,
+          7,
+          11
+        ]
+      }
+    ]
+  },
+  "modular_orthogonal_scan": {
+    "Ns": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      13
+    ],
+    "failures": [],
+    "form_preserving_total": 100,
+    "invertible_failures": 0,
+    "prime_formula_failures": 0,
+    "rows": [
+      {
+        "N": 3,
+        "anti_diagonal_swap_count": 2,
+        "diagonal_unit_count": 2,
+        "extra_beyond_diagonal_and_swap": 0,
+        "extra_example": null,
+        "form_preserving_matrices": 4,
+        "is_prime": true,
+        "phi_N": 2,
+        "prime_formula_2phi": 4
+      },
+      {
+        "N": 4,
+        "anti_diagonal_swap_count": 2,
+        "diagonal_unit_count": 2,
+        "extra_beyond_diagonal_and_swap": 0,
+        "extra_example": null,
+        "form_preserving_matrices": 4,
+        "is_prime": false,
+        "phi_N": 2,
+        "prime_formula_2phi": null
+      },
+      {
+        "N": 5,
+        "anti_diagonal_swap_count": 4,
+        "diagonal_unit_count": 4,
+        "extra_beyond_diagonal_and_swap": 0,
+        "extra_example": null,
+        "form_preserving_matrices": 8,
+        "is_prime": true,
+        "phi_N": 4,
+        "prime_formula_2phi": 8
+      },
+      {
+        "N": 6,
+        "anti_diagonal_swap_count": 2,
+        "diagonal_unit_count": 2,
+        "extra_beyond_diagonal_and_swap": 4,
+        "extra_example": {
+          "det_is_unit": true,
+          "matrix": [
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "point_checks": 36,
+          "preserves_uv": true
+        },
+        "form_preserving_matrices": 8,
+        "is_prime": false,
+        "phi_N": 2,
+        "prime_formula_2phi": null
+      },
+      {
+        "N": 7,
+        "anti_diagonal_swap_count": 6,
+        "diagonal_unit_count": 6,
+        "extra_beyond_diagonal_and_swap": 0,
+        "extra_example": null,
+        "form_preserving_matrices": 12,
+        "is_prime": true,
+        "phi_N": 6,
+        "prime_formula_2phi": 12
+      },
+      {
+        "N": 8,
+        "anti_diagonal_swap_count": 4,
+        "diagonal_unit_count": 4,
+        "extra_beyond_diagonal_and_swap": 0,
+        "extra_example": null,
+        "form_preserving_matrices": 8,
+        "is_prime": false,
+        "phi_N": 4,
+        "prime_formula_2phi": null
+      },
+      {
+        "N": 9,
+        "anti_diagonal_swap_count": 6,
+        "diagonal_unit_count": 6,
+        "extra_beyond_diagonal_and_swap": 0,
+        "extra_example": null,
+        "form_preserving_matrices": 12,
+        "is_prime": false,
+        "phi_N": 6,
+        "prime_formula_2phi": null
+      },
+      {
+        "N": 11,
+        "anti_diagonal_swap_count": 10,
+        "diagonal_unit_count": 10,
+        "extra_beyond_diagonal_and_swap": 0,
+        "extra_example": null,
+        "form_preserving_matrices": 20,
+        "is_prime": true,
+        "phi_N": 10,
+        "prime_formula_2phi": 20
+      },
+      {
+        "N": 13,
+        "anti_diagonal_swap_count": 12,
+        "diagonal_unit_count": 12,
+        "extra_beyond_diagonal_and_swap": 0,
+        "extra_example": null,
+        "form_preserving_matrices": 24,
+        "is_prime": true,
+        "phi_N": 12,
+        "prime_formula_2phi": 24
+      }
+    ],
+    "tuples_checked": 58518
+  },
+  "owner": "round10-sr-discrete-boost",
+  "rapidity_scan": {
+    "checks": 16,
+    "examples": [
+      {
+        "abs_error_bound": "1/8820",
+        "eta": "1",
+        "interval_hi": "31967/11760",
+        "interval_lo": "1957/720",
+        "lambda": "95897/35280",
+        "n": 6,
+        "rapidity_error_bound": "8/95893",
+        "relative_width": "8/95893",
+        "width": "1/4410"
+      },
+      {
+        "abs_error_bound": "1/1209600",
+        "eta": "1/2",
+        "interval_hi": "7977173/4838400",
+        "interval_lo": "75973/46080",
+        "lambda": "7977169/4838400",
+        "n": 6,
+        "rapidity_error_bound": "8/7977165",
+        "relative_width": "8/7977165",
+        "width": "1/604800"
+      },
+      {
+        "abs_error_bound": "201600/973003811291",
+        "eta": "-1",
+        "interval_hi": "40320/109601",
+        "interval_lo": "3265920/8877691",
+        "lambda": "357948299520/973003811291",
+        "n": 8,
+        "rapidity_error_bound": "10/8877681",
+        "relative_width": "10/8877681",
+        "width": "403200/973003811291"
+      },
+      {
+        "abs_error_bound": "0",
+        "eta": "0",
+        "interval_hi": "1",
+        "interval_lo": "1",
+        "lambda": "1",
+        "n": 3,
+        "rapidity_error_bound": "0",
+        "relative_width": "0",
+        "width": "0"
+      }
+    ],
+    "failures": [],
+    "method": "Taylor partial sum E_n with exact geometric remainder bound; negative eta by reciprocal"
+  },
+  "rational_boost_scan": {
+    "cone_preservation_checks": 392,
+    "failures": [],
+    "form_invariance_checks": 392,
+    "grid_bound": 3,
+    "identity_checks": 16,
+    "inverse_checks": 16,
+    "lambdas": [
+      "1",
+      "1/2",
+      "2",
+      "3/2",
+      "2/3",
+      "3",
+      "4/5",
+      "5/4"
+    ],
+    "law_matrix_checks": 64,
+    "law_point_checks": 3136,
+    "point_count": 49,
+    "sign_preservation_checks": 392
+  },
+  "rational_lattice_image_examples": {
+    "1/2": {
+      "basis_images": {
+        "e1": [
+          "1/2",
+          "0"
+        ],
+        "e2": [
+          "0",
+          "2"
+        ]
+      },
+      "denom_checks": 81,
+      "failures": [],
+      "image_lattice": "(1/2)Z x (2/1)Z subset (1/2)Z^2",
+      "index_intersection_in_Z2": 2,
+      "index_refinement_over_Z2": 2,
+      "intersection_checks": 45,
+      "intersection_with_Z2": "1Z x 2Z",
+      "lambda": "1/2",
+      "p": 1,
+      "point_checks": 207,
+      "preimage_checks": 81,
+      "preimage_of_Z2": "2Z x 1Z",
+      "q": 2,
+      "refinement_denominator": 2,
+      "sublattice_checks": 45,
+      "sublattice_isomorphism": "B_{1/2}: 2Z x 1Z -> 1Z x 2Z bijective",
+      "sum_lattice": "(1/2)Z x (1/1)Z",
+      "sum_lattice_checks": 14
+    },
+    "2/1": {
+      "basis_images": {
+        "e1": [
+          "2",
+          "0"
+        ],
+        "e2": [
+          "0",
+          "1/2"
+        ]
+      },
+      "denom_checks": 81,
+      "failures": [],
+      "image_lattice": "(2/1)Z x (1/2)Z subset (1/2)Z^2",
+      "index_intersection_in_Z2": 2,
+      "index_refinement_over_Z2": 2,
+      "intersection_checks": 45,
+      "intersection_with_Z2": "2Z x 1Z",
+      "lambda": "2",
+      "p": 2,
+      "point_checks": 207,
+      "preimage_checks": 81,
+      "preimage_of_Z2": "1Z x 2Z",
+      "q": 1,
+      "refinement_denominator": 2,
+      "sublattice_checks": 45,
+      "sublattice_isomorphism": "B_{2/1}: 1Z x 2Z -> 2Z x 1Z bijective",
+      "sum_lattice": "(1/1)Z x (1/2)Z",
+      "sum_lattice_checks": 14
+    },
+    "2/3": {
+      "basis_images": {
+        "e1": [
+          "2/3",
+          "0"
+        ],
+        "e2": [
+          "0",
+          "3/2"
+        ]
+      },
+      "denom_checks": 81,
+      "failures": [],
+      "image_lattice": "(2/3)Z x (3/2)Z subset (1/6)Z^2",
+      "index_intersection_in_Z2": 6,
+      "index_refinement_over_Z2": 6,
+      "intersection_checks": 15,
+      "intersection_with_Z2": "2Z x 3Z",
+      "lambda": "2/3",
+      "p": 2,
+      "point_checks": 177,
+      "preimage_checks": 81,
+      "preimage_of_Z2": "3Z x 2Z",
+      "q": 3,
+      "refinement_denominator": 6,
+      "sublattice_checks": 15,
+      "sublattice_isomorphism": "B_{2/3}: 3Z x 2Z -> 2Z x 3Z bijective",
+      "sum_lattice": "(1/3)Z x (1/2)Z",
+      "sum_lattice_checks": 22
+    },
+    "3/2": {
+      "basis_images": {
+        "e1": [
+          "3/2",
+          "0"
+        ],
+        "e2": [
+          "0",
+          "2/3"
+        ]
+      },
+      "denom_checks": 81,
+      "failures": [],
+      "image_lattice": "(3/2)Z x (2/3)Z subset (1/6)Z^2",
+      "index_intersection_in_Z2": 6,
+      "index_refinement_over_Z2": 6,
+      "intersection_checks": 15,
+      "intersection_with_Z2": "3Z x 2Z",
+      "lambda": "3/2",
+      "p": 3,
+      "point_checks": 177,
+      "preimage_checks": 81,
+      "preimage_of_Z2": "2Z x 3Z",
+      "q": 2,
+      "refinement_denominator": 6,
+      "sublattice_checks": 15,
+      "sublattice_isomorphism": "B_{3/2}: 2Z x 3Z -> 3Z x 2Z bijective",
+      "sum_lattice": "(1/2)Z x (1/3)Z",
+      "sum_lattice_checks": 22
+    }
+  },
+  "round": 10,
+  "summary": {
+    "all_checks_exact": true,
+    "arithmetic_field": "Q (Fraction) and Z; no floating point",
+    "bounded_scan_caps": {
+      "boost_grid": "null points in [-3,3]^2, lambda in 8 rational samples",
+      "cone_grid": "t,x in k/2, |k| <= 6, c in {1,2}",
+      "diagonal_obstruction": "coprime p in [-6,6]\\{0}, q in [1,6]",
+      "formal_series": "order 6 in s = 1/c with coefficients in Q[V]",
+      "galilean": "beta in {1/2,1/3,2/3}, grid [-3,3]^2",
+      "integral_lorentz": "integer matrices entries in [-2,2]",
+      "modular": "N in {3,4,5,6,7,8,9,10,12}; orthogonality N in {3,4,5,6,7,8,9,11,13}",
+      "rapidity": "eta in {1, 1/2, -1, 0}, n <= 8",
+      "rational_lattice_image": "box [-4,4]^2 plus bounded sum-lattice rows",
+      "tx_grid": "t,x in k/2, |k| <= 6, c in {1,2}, 8 lambdas"
+    },
+    "failure_list": [],
+    "total_failures": 0
+  },
+  "tx_null_roundtrip_scan": {
+    "bound": 3,
+    "c_values": [
+      1,
+      2
+    ],
+    "denom": 2,
+    "failures": [],
+    "form_checks": 338,
+    "roundtrip_checks": 338
+  },
+  "velocity_addition_checks": {
+    "checks": 11,
+    "failures": [],
+    "rows": [
+      {
+        "beta1": "3/5",
+        "beta2": "3/5",
+        "beta_galilean": "6/5",
+        "beta_lorentz": "15/17",
+        "galilean_exceeds_one": true,
+        "lambda1": "2",
+        "lambda2": "2",
+        "lambda_total": "4"
+      },
+      {
+        "beta1": "3/5",
+        "beta2": "4/5",
+        "beta_galilean": "7/5",
+        "beta_lorentz": "35/37",
+        "galilean_exceeds_one": true,
+        "lambda1": "2",
+        "lambda2": "3",
+        "lambda_total": "6"
+      },
+      {
+        "beta1": "1/2",
+        "beta2": "1/2",
+        "beta_galilean": "1",
+        "beta_lorentz": "4/5",
+        "galilean_exceeds_one": true,
+        "lambda1": null,
+        "lambda2": null,
+        "lambda_total": null
+      },
+      {
+        "beta1": "1/3",
+        "beta2": "2/3",
+        "beta_galilean": "1",
+        "beta_lorentz": "9/11",
+        "galilean_exceeds_one": true,
+        "lambda1": null,
+        "lambda2": null,
+        "lambda_total": null
+      },
+      {
+        "beta1": "-3/5",
+        "beta2": "4/5",
+        "beta_galilean": "1/5",
+        "beta_lorentz": "5/13",
+        "galilean_exceeds_one": false,
+        "lambda1": "1/2",
+        "lambda2": "3",
+        "lambda_total": "3/2"
+      }
+    ]
+  }
+}

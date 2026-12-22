@@ -1,0 +1,441 @@
+{
+  "base_block_trajectory": {
+    "direct_series_sha256": "68a2c6c10abfecce03968a5db1ec7708745aecc19730607d4b432a2956dad50f",
+    "exact": true,
+    "first_mismatch": null,
+    "initial_row_sha256": "8a09d02c6a12964593132c17f09ad3a3e363159f908a50ad8e4eb066d09358c6",
+    "mismatches": 0,
+    "predicted_series_sha256": "865599c571b74d29f00ed3fe89be058225f8a79039fac1601b8f591d4411ce65",
+    "rows_checked": 250
+  },
+  "caps": {
+    "base_period": 250,
+    "horizon": 100000,
+    "kinematics_cap": 180,
+    "kinematics_line_n": 512,
+    "pair_line_n": 256,
+    "patch_radius": 12,
+    "ring_n": 320,
+    "t_verify": 2500,
+    "window_steps": 5
+  },
+  "conventions": {
+    "background": "phase r pattern phase_r[i]=w[(i-r) mod p], F_R(w)=shift_s(w), L=p/gcd(p,s)",
+    "collision_definition": "recurrent collision = certified pair event with onset (pre-collision free cuts coincide), 5-step interaction window, elastic outgoing pair and settling counters",
+    "eca_rule": "f_R(l,c,h)=(R>>(4*l+2*c+h))&1",
+    "interface_charge": "Q = phase_right - phase_left mod p",
+    "ring": "cell i is bit i, cell 0 leftmost, neighbours i-1,i+1 mod N",
+    "shift": "shift_s(w)[i]=w[(i-s) mod p]; shift_sh(row)[i]=row[(i-sh) mod N]",
+    "species": "sharp domain walls with |shape|=0; I1 charge 1 q=3 e=-1; I4 charge 4 q=2 e=2"
+  },
+  "cost": {
+    "collision_table_entries": 1,
+    "direct_base_block_cell_steps": 80000,
+    "direct_horizon_cell_steps_used": 32000000,
+    "direct_prefix_verification_cell_steps": 800320,
+    "direct_spot_evolution_to_horizon_cell_steps": 32000000,
+    "event_driven_collision_lookups": 1600,
+    "event_driven_interface_block_advances": 2000,
+    "event_driven_recurrence_shifts": 400,
+    "hypothetical_direct_full_horizon_cell_steps": 32000000,
+    "predictor_lattice_steps": 0
+  },
+  "direct_verification": {
+    "base_block": {
+      "direct_series_sha256": "68a2c6c10abfecce03968a5db1ec7708745aecc19730607d4b432a2956dad50f",
+      "exact": true,
+      "first_mismatch": null,
+      "initial_row_sha256": "8a09d02c6a12964593132c17f09ad3a3e363159f908a50ad8e4eb066d09358c6",
+      "mismatches": 0,
+      "predicted_series_sha256": "865599c571b74d29f00ed3fe89be058225f8a79039fac1601b8f591d4411ce65",
+      "rows_checked": 250
+    },
+    "prefix": {
+      "direct_series_sha256": "f8939a074a19a3fbaa008c52d401211fdd6b54f9b127b75e1c9adfc820288caa",
+      "exact": true,
+      "first_mismatch": null,
+      "mismatches": 0,
+      "predicted_series_sha256": "f8939a074a19a3fbaa008c52d401211fdd6b54f9b127b75e1c9adfc820288caa",
+      "rows_checked": 2501,
+      "t_verify": 2500
+    },
+    "spots": {
+      "exact": true,
+      "mismatches": 0,
+      "spot_checks": [
+        {
+          "match": true,
+          "pred_sha256": "34f2253af266e44b7ec5c572aae9dd430e49aaf8e2a41b4a93b15e2d6b883b0e",
+          "row_sha256": "34f2253af266e44b7ec5c572aae9dd430e49aaf8e2a41b4a93b15e2d6b883b0e",
+          "t": 25000
+        },
+        {
+          "match": true,
+          "pred_sha256": "e443f7b5d6af1ff5118783b5ec4c2d68dc45b7e4a9cc879967e814d41a022cb9",
+          "row_sha256": "e443f7b5d6af1ff5118783b5ec4c2d68dc45b7e4a9cc879967e814d41a022cb9",
+          "t": 50000
+        },
+        {
+          "match": true,
+          "pred_sha256": "9f11fb193a6f58c1c8ba0ec2a1263789861ef7866b96e34b02e9ea4e18991635",
+          "row_sha256": "9f11fb193a6f58c1c8ba0ec2a1263789861ef7866b96e34b02e9ea4e18991635",
+          "t": 75000
+        },
+        {
+          "match": true,
+          "pred_sha256": "a39fc7fc82b1519c833ac400a736ccc1df5cf6e3ce0fe8284a68283c24b4b21c",
+          "row_sha256": "a39fc7fc82b1519c833ac400a736ccc1df5cf6e3ce0fe8284a68283c24b4b21c",
+          "t": 100000
+        }
+      ],
+      "spot_times": [
+        25000,
+        50000,
+        75000,
+        100000
+      ]
+    }
+  },
+  "event_schedule_base": [
+    {
+      "event": 1,
+      "free_at": 47,
+      "i1_id": "1",
+      "t_onset": 42,
+      "t_settle": 46,
+      "x_star": 82
+    },
+    {
+      "event": 2,
+      "free_at": 92,
+      "i1_id": "2",
+      "t_onset": 87,
+      "t_settle": 91,
+      "x_star": 124
+    },
+    {
+      "event": 3,
+      "free_at": 137,
+      "i1_id": "3",
+      "t_onset": 132,
+      "t_settle": 136,
+      "x_star": 166
+    },
+    {
+      "event": 4,
+      "free_at": 168,
+      "i1_id": "4",
+      "t_onset": 163,
+      "t_settle": 167,
+      "x_star": 194
+    }
+  ],
+  "event_schedule_horizon_summary": {
+    "blocks_covered": 400,
+    "events_in_first_block": 4,
+    "events_in_horizon": 1600,
+    "first_event": {
+      "block": 0,
+      "event_in_block": 1,
+      "event_index": 1,
+      "free_at": 47,
+      "i1_id": "1",
+      "t_onset": 42,
+      "t_settle": 46,
+      "x_star": 82
+    },
+    "last_event": {
+      "block": 399,
+      "event_in_block": 4,
+      "event_index": 1600,
+      "free_at": 99918,
+      "i1_id": "4",
+      "t_onset": 99913,
+      "t_settle": 99917,
+      "x_star": 116
+    }
+  },
+  "evidence_type": "exact integer/boolean arithmetic and SHA-256 over deterministic ASCII; no floating point; bounded caps declared",
+  "free_kinematics": {
+    "I1": {
+      "V_upper_table": {
+        "0": [
+          0,
+          0,
+          -1
+        ],
+        "1": [
+          3,
+          2,
+          2
+        ],
+        "2": [
+          3,
+          2,
+          2
+        ],
+        "3": [
+          3,
+          2,
+          2
+        ],
+        "5": [
+          5,
+          5,
+          5
+        ],
+        "6": [
+          8,
+          8,
+          7
+        ],
+        "7": [
+          8,
+          8,
+          7
+        ]
+      },
+      "checks": 1267,
+      "delta": 1,
+      "e": -1,
+      "failures": 0,
+      "formula": "u(c0,t)=8*floor(c0/8)+V[c0 mod 8][t mod 3]-floor(t/3)",
+      "q": 3,
+      "valid_residues": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        6,
+        7
+      ]
+    },
+    "I4": {
+      "center_formula": "c(t)=c0+t (always an exact cut)",
+      "checks": 1086,
+      "delta": 4,
+      "e": 2,
+      "failures": 0,
+      "q": 2,
+      "ranges_examples": {
+        "0": {
+          "t0": [
+            255,
+            257
+          ],
+          "t1": [
+            256,
+            258
+          ]
+        },
+        "4": {
+          "t0": [
+            259,
+            261
+          ],
+          "t1": [
+            260,
+            262
+          ]
+        }
+      },
+      "valid_residues": [
+        0,
+        1,
+        3,
+        4,
+        5,
+        7
+      ]
+    },
+    "caps": {
+      "cap": 180,
+      "seed_line_n": 512
+    },
+    "checks": 2353,
+    "failures": 0
+  },
+  "initial_configuration": {
+    "initial_pairs": [
+      [
+        40,
+        0
+      ],
+      [
+        96,
+        1
+      ],
+      [
+        152,
+        2
+      ],
+      [
+        208,
+        3
+      ],
+      [
+        248,
+        4
+      ]
+    ],
+    "initial_row_sha256": "8a09d02c6a12964593132c17f09ad3a3e363159f908a50ad8e4eb066d09358c6",
+    "interfaces": [
+      {
+        "charge": 4,
+        "cut": 40,
+        "id": "I4",
+        "left_phase": 4,
+        "species": "I4"
+      },
+      {
+        "charge": 1,
+        "cut": 96,
+        "id": "1",
+        "left_phase": 0,
+        "species": "I1"
+      },
+      {
+        "charge": 1,
+        "cut": 152,
+        "id": "2",
+        "left_phase": 1,
+        "species": "I1"
+      },
+      {
+        "charge": 1,
+        "cut": 208,
+        "id": "3",
+        "left_phase": 2,
+        "species": "I1"
+      },
+      {
+        "charge": 1,
+        "cut": 248,
+        "id": "4",
+        "left_phase": 3,
+        "species": "I1"
+      }
+    ],
+    "total_charge_mod_p": 0
+  },
+  "lane": "round12-cycle",
+  "negative_controls": {
+    "all_negative_controls_refuted": true,
+    "pre_collision_counters_at_t47": {
+      "mismatch_cells": 163,
+      "refuted": true
+    },
+    "shift_237_recurrence_tamper_rejected": true,
+    "single_cell_flip_100": {
+      "mismatch_cells": 2,
+      "t": 1
+    },
+    "wrong_i1_counter_at_t60": {
+      "mismatch_cells": 1,
+      "refuted": true
+    },
+    "wrong_pair_trace_rstar5_at_t42": {
+      "mismatch_cells": 13,
+      "refuted": true
+    }
+  },
+  "pair_collision_lookup": {
+    "charge_conservation": {
+      "incoming_sum": 5,
+      "mod_p": 5,
+      "outgoing_sum": 5
+    },
+    "entry_id": "I4+I1->I4+I1@rstar4",
+    "free_resumes_offset": 5,
+    "incoming_species": [
+      "I4",
+      "I1"
+    ],
+    "kind": "elastic_passthrough",
+    "line_cut": 68,
+    "line_n": 256,
+    "outgoing_free_interface_checks": 3,
+    "outgoing_free_interface_failures": 0,
+    "outgoing_species": [
+      "I1",
+      "I4"
+    ],
+    "patch_radius": 12,
+    "rstar": 4,
+    "scattering": {
+      "I1_displacement_per_collision": "4/3",
+      "I1_time_offset_per_collision": -4,
+      "I4_position_shift_per_collision": -3
+    },
+    "settle_time_offset": 4,
+    "trace_relative_bits": [
+      "0001011100011000101110001",
+      "1011100010100101110001011",
+      "1100010111111110001011100",
+      "0010111000000001011100010",
+      "0111000100000011100010111"
+    ],
+    "window_steps": 5
+  },
+  "recurrence_certificate": {
+    "checks": 2251,
+    "failures": 0,
+    "first_failure": null,
+    "initial_row_sha256": "8a09d02c6a12964593132c17f09ad3a3e363159f908a50ad8e4eb066d09358c6",
+    "period": 250,
+    "ring_n": 320,
+    "shift": 238,
+    "shift_signed": -82,
+    "shifted_x0_sha256": "9b6e6ef4268eb62be505992e1b605e4c8104391a93406d776eb733306c84751b",
+    "statement": "X_{t+250} = shift_238(X_t) for all t>=0: direct check over t=0..T_verify-250 plus radius-one CA shift-commutation induction",
+    "x0_equals_shift_check": true,
+    "x250_row_sha256": "9b6e6ef4268eb62be505992e1b605e4c8104391a93406d776eb733306c84751b"
+  },
+  "round": 12,
+  "status_labels": [
+    "proved",
+    "independently reproduced",
+    "numerically supported",
+    "conjectural",
+    "refuted"
+  ],
+  "summary": {
+    "background_word": "00010111",
+    "base_block_exact": true,
+    "base_events": [
+      42,
+      87,
+      132,
+      163
+    ],
+    "base_period": 250,
+    "base_shift": 238,
+    "collision_recurrent": true,
+    "collision_windows_per_block": 4,
+    "collisions_per_recurrence_block": 4,
+    "events_up_to_horizon": 1600,
+    "horizon": 100000,
+    "meets_ge2_collisions_per_block": true,
+    "negative_controls_refuted": true,
+    "next_block_first_event": {
+      "event": 5,
+      "free_at": 297,
+      "i1_id": "1",
+      "t_onset": 292,
+      "t_settle": 296,
+      "x_star": 0
+    },
+    "p": 8,
+    "periodic_collision_schedule": true,
+    "prefix_exact": true,
+    "recurrence_failures": 0,
+    "ring_n": 320,
+    "rule": 54,
+    "s_raw": 5,
+    "s_signed": -3,
+    "spots_exact": true,
+    "t_verify": 2500,
+    "window_steps": 5
+  }
+}

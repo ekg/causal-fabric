@@ -335,7 +335,7 @@ def audit_schema():
     )
     integrated_rows = [r for r in int_reader if r["id"].startswith("R12")]
     integrated_prefix_counts = Counter(r["id"].split("-")[0] for r in integrated_rows)
-    expected_integrated = 132 + 14 + 17  # Stage-A/B + closure-adv (14) + spec-adv (17)
+    expected_integrated = 132 + 14 + 17 + 10  # Stage-A/B + closure-adv (14) + spec-adv (17) + round12-cycle (10)
     acheck(len(integrated_rows) == expected_integrated, "integrated_r12_row_count", str(len(integrated_rows)))
     acheck(len({r["id"] for r in integrated_rows}) == len(integrated_rows), "integrated_r12_duplicate_ids", "")
     for r in integrated_rows:
@@ -357,6 +357,7 @@ def audit_schema():
         "R12LEAN": 13,
         "R12ADV": 14,
         "R12SPECADV": 17,
+        "R12CYCLE": 10,
     }
     for prefix, expected in integrated_lane_counts.items():
         got = sum(1 for r in integrated_rows if r["id"].startswith(prefix + "-"))

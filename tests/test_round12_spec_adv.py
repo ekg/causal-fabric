@@ -74,9 +74,9 @@ def test_schema_audit_live_matches_stored(results):
     assert live["contract_checks"] == 664
     assert live["contract_violations"] == []
     assert live["additional_violations"] == []
-    assert live["additional_checks"] == 656
+    assert live["additional_checks"] == 687
     assert live["claims_rows_total"] == 93
-    assert live["integrated_r12_rows"] == 163
+    assert live["integrated_r12_rows"] == 173
     assert live["lean_public_theorems"] == 33
     kinds = {h["kind"] for h in live["hygiene_deviations"]}
     assert kinds == {

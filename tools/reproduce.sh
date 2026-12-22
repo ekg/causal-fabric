@@ -237,6 +237,7 @@ python3 -m experiments.round12_sustained.run_all >/tmp/causal_fabric_round12_sus
 python3 -m experiments.round12_conserved_bridge.run_all >/tmp/causal_fabric_round12_conserved_bridge.log
 python3 -m experiments.round12_cybernetic.run_all >/tmp/causal_fabric_round12_cybernetic.log
 python3 -m experiments.round12_hierarchy.run_all >/tmp/causal_fabric_round12_hierarchy.log
+python3 -m experiments.round12_cycle.run_all >/tmp/causal_fabric_round12_cycle.log
 CMDS
   run_batch <<'CMDS'
 python3 -m experiments.round12_adv.run_all >/tmp/causal_fabric_round12_adv.log

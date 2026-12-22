@@ -10,9 +10,14 @@ marked `proved` (kernel-checked Lean) or `conjectural`/open. Status labels:
 ## 1. Short answer (strongest defensible result)
 
 **The iterated particle-ontology closure procedure is now formally defined and
-executed with exact certificates on Rule 110 and a 13-rule ECA panel, and the
-decisive sustained-interacting requirement is settled as an explicit
-obstruction for the declared constructions rather than overclaimed.**
+executed with exact certificates on Rule 110 and a 13-rule ECA panel; the two
+constructions of the original `round12_sustained` lane have explicit certified
+obstructions, and the decisive sustained-interacting requirement is achieved by
+the added `round12_cycle` lane: a Rule-54 p=8 domain-phase interface trajectory
+with four certified elastic collisions per 250-step recurrence block,
+`X_{t+250} = shift_238(X_t)`, event-driven prediction to `T=100000` with zero
+predictor lattice steps, direct prefix verification through `t=2500` and direct
+spot checks at `t=25000,50000,75000,100000` (all 0 mismatches).**
 
 1. **Species canonicalization and IDs** (`round12_closure_model`,
    `round12_rule110_closure`): under declared equivalences (spatial
@@ -72,12 +77,27 @@ obstruction for the declared constructions rather than overclaimed.**
    flip vacuous<->strong; Rule-54 `width_max` hierarchy; reflection on
    symmetric Rule 54 merges mirror movers; reported Wolfram classes do not
    determine closure verdicts).
-4. **Sustained interacting long-horizon** (`round12_sustained`): the
-   task-standard requirement was a non-trivial recurring collision schedule
-   with **>= 2 collisions per recurrence block**, direct prefix verification,
-   and an induction/recurrence certificate or explicit obstruction. **No such
-   collision schedule is achieved in either declared construction; the
-   obstruction is certified explicitly:**
+4. **Sustained interacting long-horizon** (`round12_sustained` and
+   `round12_cycle`): the task-standard requirement is a non-trivial recurring
+   collision schedule with **>= 2 collisions per recurrence block**, direct
+   prefix verification, and an induction/recurrence certificate. The earlier
+   `round12_sustained` lane certified **explicit obstructions for its two
+   declared constructions** (below); the added `round12_cycle` lane then
+   **achieves the requirement** with an exact periodic collision schedule:
+   Rule 54 on ring `N=320`, background `00010111` (p=8, s=5 signed -3, L=8),
+   sharp domain-phase interfaces `I1` (charge +1, q=3, e=-1) and `I4`
+   (charge +4, q=2, e=+2), initial cuts `[40,96,152,208,248]` with domain
+   phases `[0,1,2,3,4]` (total charge 8 = 0 mod 8); **4 elastic `I4+I1`
+   collisions per 250-step recurrence block** at onsets `42,87,132,163`
+   (positions `82,124,166,194`; 5-step windows); exact recurrence
+   `X_{t+250} = shift_238(X_t)` (= shift -82 mod 320) proved by direct check
+   `X_250 = shift_238(X_0)` + radius-one shift-commutation induction and
+   verified over `t=0..2500` (2,251/2,251 checks, 0 failures); event-driven
+   prediction to `T=100000` (1,600 collision events, 0 predictor lattice
+   steps), direct base-block verification 250/250 rows, prefix 2,501/2,501
+   rows, spot checks at `25000,50000,75000,100000` all match, and 5 negative
+   controls all refuted. The obstructions for the two earlier constructions
+   are:
    - **Rule 110:** the committed 544-entry table has outcome counts
      `emergent_resolved 238`, `annihilation 96`, `unresolved 210`, with **0**
      resolved outcomes having more than one outgoing species and **0**
@@ -257,12 +277,13 @@ the vocabulary keeps growing and exhausts the declared collision-domain cap,
 with 210 Round-11 unresolved entries still unresolved and no asymptotic
 conclusion drawn.**
 
-## 3. Sustained interacting long-horizon: strongest honest certificate
+## 3. Sustained interacting long-horizon: obstructions and achieved periodic collision schedule
 
-The requested decisive experiment was a trajectory with a non-trivial periodic
-collision schedule (>= 2 collisions per recurrence block), predicted to
-`T >= 10^4-10^5` with direct prefix verification and an induction certificate.
-What is certified instead, exactly and completely:
+### 3.0 Obstructions for the two `round12_sustained` declared constructions
+
+The original `round12_sustained` lane tested two declared constructions. For
+those exact declarations, no periodic collision schedule with `>=2` collisions
+per recurrence block exists within the declared caps; the certified traces are:
 
 - **Rule 110**: a sustained **seven-domain periodic interface recurrence** on
   ring `N=1120`: `X_{t+4} = shift_{-2} X_t` with seven moving interfaces
@@ -279,18 +300,83 @@ What is certified instead, exactly and completely:
   prelude collision `[32,120]` followed by exact free separation of `L+R+R`
   to `T=10000`, directly verified outside the collision window (213 rows, 0
   mismatches) and at `t=1000,5000,10000`.
-- **Explicit obstruction**: neither has `>= 2` collisions per recurrence
-  block; `collision_recurrent=false` and `collisions_per_period=0` are stored
-  in both results and reported as the lane's central negative result. The
-  Rule-54 regenerative entry is the concrete raw material for the next
-  experiment (a ring returning to its declared particle state up to a
-  spacetime shift with at least two regenerative collisions per period).
+- **Explicit obstruction for these two constructions:** neither has `>= 2`
+  collisions per recurrence block; `collision_recurrent=false` and
+  `collisions_per_period=0` are stored in both results and are preserved as
+  the lane's honest negative result for those declared species tables.
+
+### 3.1 Achieved periodic collision schedule (`round12_cycle`)
+
+The sustained-interacting requirement is **achieved** by `experiments/round12_cycle/`
+(independent fresh code, `data/results.json`, manifest, 10 claims, 6 tests):
+
+- **Model:** Rule 54, background `00010111` (p=8, raw s=5, signed s=-3, L=8),
+  vacuum-phase pattern `phase_r[i]=w[(i-r) mod 8]`, interfaces as sharp domain
+  walls with charge `Q = phi_right - phi_left mod 8`. Two species:
+  `I1` (charge +1, q=3, e=-1, velocity -1/3) and `I4` (charge +4, q=2, e=+2,
+  velocity +1), both width 0, empty shape cycle.
+- **Initial configuration:** ring `N=320` (= 40p); walls at cuts
+  `[40, 96, 152, 208, 248]` with domain phases `[0,1,2,3,4]` starting at those
+  cuts (cell 0 in wrap domain phase 4); charges `4,1,1,1,1` sum to `8=0 mod 8`.
+  Initial row SHA-256 recorded.
+- **Free kinematics certificate:** exact open-line simulation (`LINE_N=512`,
+  `t=0..180`) certifies I1 upper-endpoint table
+  `V={0:(0,0,-1),1:(3,2,2),2:(3,2,2),3:(3,2,2),5:(5,5,5),6:(8,8,7),7:(8,8,7)}`
+  for valid residues `{0,1,2,3,5,6,7}` and linear center `c0+t` for I4 valid
+  residues `{0,1,3,4,5,7}` — 2,353 checks, 0 failures.
+- **Certified pair-collision lookup:** `I4+I1 -> I1+I4` elastic pass-through
+  (charge 5 = 5 mod 8) at canonical merged-cut residue `r*=4`: a 5-step local
+  line trace (offsets `-12..+12`, 25 bits/step); scattering shifts `I4 -3`
+  per collision, `I1` time-offset `-4` (displacement `+4/3`); outgoing free
+  line checks 3/3 pass.
+- **Event schedule:** onsets `42, 87, 132, 163` at `x*=82, 124, 166, 194`
+  (windows `[onset, onset+4]`, free resumes at `onset+5`: 47, 92, 137, 168).
+  The arithmetic solver continuing past the block gives next event
+  `t_onset=292, x*=0` = `42+250, 82+238 mod 320`, confirming schedule
+  recurrence.
+- **Base-block event-driven prediction:** matches direct radius-one ring CA on
+  all 250 rows (`t=0..249`, 0 mismatches, identical direct/predicted series
+  SHA-256) with 0 lattice stepping in the prediction path.
+- **Recurrence/induction certificate:** direct ring CA gives
+  `X_250 = shift_238(X_0)`; radius-one shift-commutation plus determinism
+  yields `X_{t+250} = shift_238(X_t)` for all `t>=0`; direct checks at every
+  `t=0..2250` pass (2,251/2,251, 0 failures). Hence the four-collision base
+  block repeats forever: **4 collisions per 250-step recurrence block**
+  (`>=2`; `collision_recurrent=true`, `periodic_collision_schedule=true`).
+- **Long-horizon direct verification:** event-driven prediction to `T=100000`
+  uses only free kinematics, the certified lookup trace and the recurrence
+  (0 lattice rows; 1,600 collision events in `[0,100000)`, 2,000
+  interface-block advances, 400 recurrence shifts). Direct prefix through
+  `T_verify=2500`: 2,501/2,501 rows, 0 mismatches. Direct spot evolution to
+  `T=100000`: rows at `t=25000, 50000, 75000, 100000` all match (0
+  mismatches). Base-block direct verification: 250/250 rows, 0 mismatches.
+- **Costs:** hypothetical direct `N*T = 32,000,000` cell-steps; direct
+  verification actually used base block 80,000, prefix 800,320, and full
+  spot/horizon evolution 32,000,000 cell-steps; prediction path uses 0
+  lattice steps, 1,600 collision lookups, 2,000 interface-block advances,
+  400 recurrence shifts.
+- **Negative controls (all refuted):** single-cell flip at cell 100 (first
+  mismatch t=1, 2 cells); pre-collision counters at t=47 (163 mismatch cells);
+  wrong pair trace `r*=5` at t=42 (13 cells); wrong I1 counter at t=60 (1
+  cell); tampered recurrence shift 237 rejected.
+- **Scope:** the earlier Rule-110 table obstruction and Rule-54 8-species
+  ether one-prelude obstruction remain valid for those declarations; this is a
+  separate declared Rule-54 interface ontology, not a global uniqueness or
+  asymptotic universality claim.
 
 ## 4. Deepest counterexamples and obstructions
 
-- **No periodic collision schedule** in either declared construction
+- **Obstructions for the two earlier declared `round12_sustained`
+  constructions** (not global): no periodic collision schedule in either
   (`R12SUS-006`); Rule-110 table outcome obstruction (`<=1` outgoing species
-  for every resolved entry; 210/544 unresolved) (`R12SUS-004`).
+  for every resolved entry; 210/544 unresolved) (`R12SUS-004`); Rule-54
+  8-species ether one-prelude collision (`R12SUS-003`).
+- **Periodic collision schedule achieved (`round12_cycle`):** Rule 54 p=8
+  interface ring N=320 has 4 elastic collisions per 250-step recurrence block
+  (`onsets 42,87,132,163`), `X_{t+250}=shift_238(X_t)`, 2,251 recurrence
+  checks 0 failures, prefix 2,501/2,501 direct rows 0 mismatches, spot checks
+  at 25000/50000/75000/100000 all match, 1,600 events to T=100000 and 0
+  predictor lattice steps (`R12CYCLE-*`).
 - **Rule-110 closure non-termination within caps**: 8 -> 15 -> 30 species
   before `domain_cap_escape`; 610 primary foreign cap escapes in rounds 1-2
   all width 41..75 (> `width_max=40`); secondary 7 -> 10 -> 21 species, 116
@@ -443,29 +529,44 @@ exact re-derivation):**
   R54-N01, cap-relative panel/bench differences, Sausedo comparison
   name-dependence, and the un-recomputed (arithmetic/witness-checked only)
   Rule-110 round-2 full key set.
+- **Note on Stage C timing:** the Stage-C adversarial lanes (`round12_adv`,
+  `round12_spec_adv`) audited the Stage-A/B Round-12 lanes before the added
+  `round12_cycle` lane; their D5 finding ("neither B1 construction meets the
+  >=2-collisions-per-block target; 0 and 1 prelude collisions") remains an
+  accurate audit of `round12_sustained`. The subsequent `round12_cycle` lane
+  supplies the missing periodic collision schedule with its own exact
+  certificates/tests/manifest (see §3.1); the earlier obstructions remain
+  preserved.
 
 ## 7. Open map and next decisive experiment
 
-- **Open:** periodic collision schedule with `>= 2` collisions per recurrence
-  block (Rule 54 using the certified `S12+L -> L+R+R` production rule, or a
-  Rule-110 construction outside the committed table); asymptotic closure vs
-  unbounded hierarchy of Rule-110 composite vocabulary; cap-independent
-  classification; microscopic additive charge bridge for Rule 110/54;
-  resolved full-text Sausedo-Solorio comparison with unambiguous glider-name
-  mapping (printed-relation audit complete; Round-11 correspondence remains
-  partial/name-dependent); maximal/complete species catalogues; multi-body
-  composition laws; global cross-lane canonical ID namespace unification
-  (currently lane-local payload hashes; joins via kinematics/aliases).
-- **Next decisive experiment:** build a finite ring of rule-54 solitons with
-  at least two certified regenerative collisions per period returning to the
-  declared particle state up to a spacetime shift (e.g. two `S12` emitters
-  and timed `L` movers with certified collision entries), prove the event
-  schedule repeats inductively, verify directly over at least one period plus
-  several recurrences, and record exact cost separation; in parallel attempt a
-  declared-cap extension of the Rule-110 collision table that resolves the 210
+- **Resolved in this work:** sustained interacting long-horizon periodic
+  collision schedule (4 collisions per 250-step block, `T=100000`,
+  `round12_cycle`), with earlier `round12_sustained` obstructions preserved for
+  their declared constructions; exact species canonicalization/IDs and
+  Round-11 reconciliation; bounded Rule-110 closure iterations and 13-rule
+  panel classification; microscopic conservation bridges/obstructions; closure
+  cybernetic criteria; bounded hierarchy evidence; Lean Round12 core;
+  adversarial replication and source-audited novelty.
+- **Open:** asymptotic closure vs unbounded hierarchy of Rule-110 composite
+  vocabulary; cap-independent classification; microscopic additive charge
+  bridge for Rule 110/54; resolved full-text Sausedo-Solorio comparison with
+  unambiguous glider-name mapping (printed-relation audit complete; Round-11
+  correspondence remains partial/name-dependent); maximal/complete species
+  catalogues; multi-body composition laws; global cross-lane canonical ID
+  namespace unification (currently lane-local payload hashes; joins via
+  kinematics/aliases); classification of all periodic collision schedules
+  across rules/backgrounds and whether elastic interface events can be
+  combined with the 8-species particle reactions in one grammar.
+- **Next decisive experiment:** extend the certified interface/particle
+  ontology to a multi-rule, multi-background survey of periodic collision
+  schedules with exact recurrence/induction certificates; in parallel attempt a
+  declared-cap extension of the Rule-110 collision table resolving the 210
   unresolved entries enough to admit a regenerative cycle, or prove an
   obstruction conditional on the resolved-outcome at-most-one-outgoing
-  property.
+  property, and test whether `round12_cycle`-type elastic interface events
+  compose with `round12_sustained` particle reactions in a single exact
+  closure language.
 
 ## 8. Reproduction and verification
 
@@ -477,11 +578,11 @@ exact re-derivation):**
 - All Round-12 lane results are deterministic exact outputs of their
   `python3 -m experiments.round12_<lane>.run_all` commands; source/results
   SHA-256 hashes are in each lane `manifest.json`.
-- Final integrated counts at the Round-12 checkpoint: `claims.tsv` 2,619
-  claims (163 Round-12: 117 proved, 27 independently reproduced, 11 refuted,
-  8 conjectural); 12 Round-12 ledgers; 10 Round-12 experimental manifests
-  (93 manifest hashes); Lean build 49 jobs; quick suite 2,023 tests across
-  169 files, 0 failures. Stage-C verdicts are preserved in
+- Final integrated counts at the Round-12 checkpoint: `claims.tsv` 2,629
+  claims (173 Round-12: 127 proved, 27 independently reproduced, 11 refuted,
+  8 conjectural); 13 Round-12 ledgers; 11 Round-12 experimental manifests
+  (100 manifest hashes); Lean build 49 jobs; quick suite 2,029 tests across
+  170 files, 0 failures. Stage-C verdicts are preserved in
   `experiments/round12_adv/` and `experiments/round12_spec_adv/` (integrated
   post-repair state: 0 contract violations, 5 hygiene deviations, 36 ledger
   entries, 0 adjudicated overclaims).

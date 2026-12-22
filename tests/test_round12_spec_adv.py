@@ -72,25 +72,19 @@ def test_claims_file_schema():
 def test_schema_audit_live_matches_stored(results):
     live = core.audit_schema()
     assert live["contract_checks"] == 664
-    assert live["contract_violations"] == [
-        {
-            "kind": "claims_status_label",
-            "detail": "round12_cybernetic:CYB-05=refuted (naive claim); proved (one-generator exactness)",
-        }
-    ]
+    assert live["contract_violations"] == []
     assert live["additional_violations"] == []
-    assert live["additional_checks"] == 561
+    assert live["additional_checks"] == 656
     assert live["claims_rows_total"] == 93
-    assert live["integrated_r12_rows"] == 132
+    assert live["integrated_r12_rows"] == 163
     assert live["lean_public_theorems"] == 33
     kinds = {h["kind"] for h in live["hygiene_deviations"]}
     assert kinds == {
         "manifest_lane_vs_owner",
         "owner_not_board_lane",
         "cross_lane_duplicate_claim_ids",
-        "stale_stage_a_absence_note",
     }
-    assert len(live["hygiene_deviations"]) == 6
+    assert len(live["hygiene_deviations"]) == 5
     stored = results["sections"]["schema_compliance"]
     assert stored["contract_checks"] == live["contract_checks"]
     assert stored["contract_violations"] == live["contract_violations"]
@@ -220,7 +214,8 @@ def test_reconciliation_stored_values(results):
     assert rc["bench_table"]["54"]["status"] == "strong_closure"
     assert rc["bench_table"]["54"]["species_widths"] != {}
     assert rc["cybernetic_table"]["204"]["verdict"] == "strong_closure"
-    assert rc["sausedo_conflict"]["conflict_detected"] is True
+    assert rc["sausedo_conflict"]["conflict_detected"] is False
+    assert rc["sausedo_conflict"]["resolved"] is True
     assert rc["source_audit_novelty_verdict_count"] >= 7
     comps = rc["bench_composite_witnesses"]
     assert comps["54"]["composite_witnesses"]
@@ -258,16 +253,15 @@ def test_ledger_counts_and_key_entries(results):
     ledger = results["sections"]["ledger"]
     assert ledger["total"] == 36
     assert ledger["counts"] == {
-        "consistent": 20,
-        "needs_qualification": 11,
+        "consistent": 22,
+        "needs_qualification": 10,
         "consistent_with_hygiene": 1,
         "consistent_with_declared_scope": 2,
         "consistent_with_qualification": 1,
-        "conflict": 1,
     }
     by_id = {e["id"]: e for e in ledger["entries"]}
-    assert by_id["S02"]["verdict"] == "needs_qualification"
-    assert by_id["RC05"]["verdict"] == "conflict"
+    assert by_id["S02"]["verdict"] == "consistent"
+    assert by_id["RC05"]["verdict"] == "consistent"
     assert by_id["RC02"]["verdict"] == "needs_qualification"
     assert by_id["CV_W07"]["verdict"] == "needs_qualification"
     assert by_id["CV_W05"]["verdict"] == "consistent"

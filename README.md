@@ -19,7 +19,7 @@ Autonomous mathematical and computational research on the structure, cost, and o
 - **`report.md`** — Round 1–2 calibration, tensor geometry, frames, transducers, composition, and causal baselines.
 - **`ROUND3_BRIEF.md`** and **`LANE_BOARD_ROUND3.md`** — Round-3 program and lane ownership.
 - **`sources.md`** — source-audited theorem ledger and preprint/formalization caveats; full entries in `sources/`.
-- **`claims.tsv`** — integrated claim ledger (2588 rows; 132 from Round 12, 232 from Round 13; labels: proved, independently reproduced, numerically supported, conjectural, refuted).
+- **`claims.tsv`** — integrated claim ledger (2619 rows; 163 from Round 12, 232 from Round 13; labels: proved, independently reproduced, numerically supported, conjectural, refuted).
 - **`BRIEF.md`** and **`context.md`** — full research brief and canonical conventions.
 
 ## Quick reproduction
@@ -33,7 +33,7 @@ python3 tools/run_tests_parallel.py
 python3 tools/verify_manifests.py
 ```
 
-`--quick` runs the supplied calibration seed, the full integrated test suite (2002 tests at the Round-12 checkpoint) with file-level parallelism (`tools/run_tests_parallel.py`; Lean checker files run sequentially in one group to avoid `lake` races; override concurrency with `REPRO_JOBS`), the Lean build including the `Round8`–`Round13` targets (49 jobs), and SHA-256 checks of committed data manifests (75 Round-12 hashes, 118 Round-13 hashes, 112 Round-11 hashes, 116 Round-10 hashes, 142 Round-9 hashes and all prior manifests). On the Round-12 checkpoint the quick suite completes in ~41 s with `REPRO_JOBS=16`.
+`--quick` runs the supplied calibration seed, the full integrated test suite (2023 tests at the Round-12 checkpoint) with file-level parallelism (`tools/run_tests_parallel.py`; Lean checker files run sequentially in one group to avoid `lake` races; override concurrency with `REPRO_JOBS`), the Lean build including the `Round8`–`Round13` targets (49 jobs), and SHA-256 checks of committed data manifests (93 Round-12 hashes, 118 Round-13 hashes, 112 Round-11 hashes, 116 Round-10 hashes, 142 Round-9 hashes and all prior manifests). On the Round-12 checkpoint the quick suite completes in ~42 s with `REPRO_JOBS=16`.
 
 ## Full reproduction
 

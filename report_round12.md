@@ -27,7 +27,16 @@ obstruction for the declared constructions rather than overclaimed.**
    `q=30,e=-8` emergent species are absent from the catalogue. Rule 110's
    reflected rule is `124 != 110`, so reflection is **not** a species
    equivalence on Rule 110 (a declaration is rejected); symmetric rules such
-   as 54/90 quotient reflection only when declared.
+   as 54/90 quotient reflection only when declared. **Qualification from
+   Stage C:** each lane's canonical ID is a hash of its own declared payload;
+   IDs for the same physical species differ across lane namespaces (e.g.
+   A1/rule110/panel/hierarchy `R110-d0db176d2662` vs bench/cybernetic
+   `R110-5ae936beac9d`; sustained Rule-54 aliases differ from A1). Global
+   cross-lane ID identity is therefore **refuted as a global identifier**;
+   cross-lane joins must use exact kinematics/canonical shape cycles or a
+   declared alias map (D1, §6). A1's 23-row reconciliation also omits the
+   retained Rule-54 emergent `R54-N01` (canonical `R54-2bc507f9e5c7` in
+   hierarchy/panel); it covers the 17 collision species (D2, §6).
 2. **Iterated closure on Rule 110 from the rule alone**
    (`round12_rule110_closure`): the Rule-110 ether is re-derived from the
    rule alone over `p <= 14` (32,766 words: 36 pure-shift hits, 5 distinct
@@ -123,14 +132,22 @@ obstruction for the declared constructions rather than overclaimed.**
    density `k <= 8`; no nonzero raw-spin linear invariant over
    `GF(2),GF(3),GF(5),GF(7),Q` for `n=3..12`; zero-extending the 210
    unresolved residuals fails on 168/42/210 entries; no microscopic additive
-   bridge in caps. **Sausedo-Solorio 2010** (abstract/metadata only; full text
-   inaccessible): of 83 printed relations only 76/83 have zero residual (3 use
+   bridge in caps. **Sausedo-Solorio 2010** (full text obtained by this lane:
+   UAEH institutional-repository PDF `https://www.uaeh.edu.mx/investigacion/productos/5158/ijmpc2010.pdf`,
+   HTTP 200, 551,524 bytes, 12 pages, SHA-256
+   `91da2a83cdd11a029aec779333cd23bb076b5b578904eefc03c33e24ebca41cd`;
+   independently re-fetched by the coordinator with identical SHA-256,
+   superseding the Stage-A source-audit abstract-only status): exact Table
+   2/3/4 values and Eqs. (1)-(3) were transcribed and the printed system
+   audited — of 83 printed relations only 76/83 have zero residual (3 use
    `alpha=14`; 4 have residuals `+4,+14,-14,-14`), the full 83+alpha system has
    nullity 0, and count+moment nullity is 0 (69/74 velocity-moment
-   violations); exact values/equation remain unverified and cannot be claimed
-   as agreement or disagreement. **Naive table candidates** (particle number,
-   lab velocity sum, net mover count) are computed and refuted by exact
-   witnesses.
+   violations; the velocity-moment audit depends on external Martínez et al.
+   2007 Table 2 speeds not embedded in committed data, D6); comparison with
+   Round-11 is partial and name-identification-dependent (unique kinematic
+   match gives −3 on N01 vs `xi_Ebar=-7`, so a simultaneous match is
+   impossible). **Naive table candidates** (particle number, lab velocity
+   sum, net mover count) are computed and refuted by exact witnesses.
 6. **Closure-based cybernetic criteria** (`round12_cybernetic`): six base
    predicates `FIN, FF, TOT, SEP, FIX, ESC` with derived `STRONG, WEAK, HIER,
    FOREIGN, SUFFICIENT`; exact truth-table over 64 models (15 implications,
@@ -187,18 +204,30 @@ obstruction for the declared constructions rather than overclaimed.**
 10. **Source novelty audit** (`sources/round12_*`): 26 Round-12 claim rows;
     every ingredient (species/reaction closure, chemical organizations,
     particle systems, Rule-110 glider systems, BBS scattering algebra,
-    Rule-54 charges, Rule-184 particle conservation, Sausedo-Solorio abstract
-    only, Pivato/Kari–Taati additive invariants, causal states, event-driven
-    CA simulation) is prior; the only defensible novelty is **"partially
-    novel at most"** for the exact finite formalism/canonical IDs/reconciliation,
-    exact bounded closure traces/classifications, sustained-schedule
-    obstruction certificates, exact conservation-bridge proofs/refutations and
-    closure criteria. Sausedo-Solorio full text remains inaccessible (the
-    exact per-glider values and collision equation are unverified).
+    Rule-54 charges, Rule-184 particle conservation, Sausedo-Solorio full-text
+    glider-value equation, Pivato/Kari–Taati additive invariants, causal states,
+    event-driven CA simulation) is prior; the only defensible novelty is
+    **"partially novel at most"** for the exact finite formalism/canonical
+    IDs/reconciliation, exact bounded closure traces/classifications,
+    sustained-schedule obstruction certificates, exact conservation-bridge
+    proofs/refutations and closure criteria. The Stage-A abstract-only
+    Sausedo-Solorio entries were superseded during integration by the Stage-B
+    full-text fetch (PDF hash re-verified; exact printed-relation audit
+    recorded in `conserved_bridge`, source-audit claims C05/C19/C23/C26 and
+    findings/sources addenda updated).
 11. **Adversarial replication and specification audit** (`round12_adv`,
-    `round12_spec_adv`): see §6 (independent fresh-code replication and
-    convention/axiom audit; exact verdicts and any qualified items are
-    preserved in the lane results and claim ledger).
+    `round12_spec_adv`): Stage-C fresh code replicated every central lane with
+    exact checks 0 mismatches (closure-adv: 380/380 closure-model, 63 + 544
+    direct Round-110 replays, 145 panel/bench, 20 + 1,997 recurrence + 40
+    extended-sample + 24 + 213 prefix + 9,700 tail Rule-54/sustained checks,
+    183 + 176 raw-spin + 54 local-additive + 27 open-block + 15 Sausedo
+    conservation checks, 83 cybernetic, 58 hierarchy; verdicts: replicated,
+    one cap-relative qualification, one qualified audit, data limits; global
+    cross-lane ID identity refuted). Spec-adv: 664 schema contract checks
+    (0 violations after integration repair), 656 additional checks (0
+    violations), 127 exact rederivations, 32 reconciliation and 44 sustained
+    checks (all 0 failures), 12 convention witnesses, 9 declaration gaps, 36
+    ledger entries, 0 adjudicated overclaims; full details in §6.
 
 ## 2. Worked example: canonical ID reconciliation and one closure iteration
 
@@ -272,9 +301,12 @@ What is certified instead, exactly and completely:
 - **No microscopic additive bridge** for Rule 110 or Rule 54 within caps
   (Q nullspace 0 for `k<=8`; raw-spin linear nullity 0 for `n=3..12`; Rule-54
   mod-2 torsion only; total ones changes `1000->1101`) (`R12BRIDGE-*`).
-- **Sausedo-Solorio printed relations inconsistent**: only 76/83 have zero
-  residual; 4 residuals `+4,+14,-14,-14`; all-83+alpha nullity 0; count+moment
-  velocity violations 69/74; full text inaccessible (`R12BRIDGE-*`).
+- **Sausedo-Solorio printed relations inconsistent**: full text obtained (UAEH
+  PDF, 12 pages, SHA-256 `91da2a83...`, coordinator re-fetch confirmed); only
+  76/83 printed relations have zero residual; 3 use `alpha=14`; 4 residuals
+  `+4,+14,-14,-14`; all-83+alpha nullity 0; count+moment velocity violations
+  69/74 (external Martínez Table 2 speeds not embedded, qualified);
+  Round-11 comparison partial/name-dependent (`R12BRIDGE-*`).
 - **Hierarchy bounded evidence only**: Rule-110 width-41/45 products exceed
   `width_max=40`; Rule-54 width growth breaks at round 4 while depth
   continues; Rule-184 no growth; no unbounded-hierarchy claim (`R12HIER-*`).
@@ -320,10 +352,97 @@ What is certified instead, exactly and completely:
 
 ## 6. Adversarial replication and specification audit
 
-(Stage C: `round12_adv` fresh-code replication and `round12_spec_adv`
-convention/axiom/schema audit. Exact verdicts, field-check counts,
-discrepancies and qualifications are recorded in their lane results and
-claims; this section is finalized after their merge.)
+**C1 `round12_adv` (fresh code, no target-lane imports, AST-audited; 6,605
+check counts across 15 target artifacts, 0 mismatches):**
+
+- Verdicts: `round12_closure_model` **replicated** (380 checks, 0 mismatches;
+  17 Round-11 collision records independently partitioned into 17 canonical
+  classes; 23/23 mapping rows field-consistent; 334 resolved rows rank
+  7/nullity 3; committed basis 1,002/0); `round12_rule110_closure`
+  **replicated** (own p≤14 census 32,766/32,476/36/5; all 30 species
+  structurally checked; all 544 committed Round-11 entries re-evaluated
+  directly — onset, residual cells/span, outcome class, unresolved last-window
+  vectors — 0 mismatches; round-2 15,798 keys not all re-evaluated directly,
+  arithmetic/status/witness-level checks only); `round12_panel_closure` /
+  `round12_bench` **replicated with cap-relative qualification** (145 checks 0
+  mismatches; differences on Rules 22, 45, 54 are declared-cap/background/
+  seed-cap differences); `round12_sustained` Rule-110 **replicated** (1997/1997
+  recurrence checks, 4/4 spot hashes to `T=100000`, flip-575 control, 20
+  extended-sample entries); `round12_sustained` Rule-54 **replicated** (own
+  stationary `w=12` scan uniquely selects S12; prefix 213/213 rows, first
+  divergence t=32, tail 9,700/9,700 rows, 3/3 spot hashes, final particles and
+  negative controls match); `round12_conserved_bridge` **replicated with one
+  qualified audit** (183 + 176 raw-spin + 54 local-additive + 27 open-block +
+  15 Sausedo checks 0 mismatches; velocity-moment 69/74 depends on external
+  Martínez Table 2 speeds absent from committed data); `round12_cybernetic`
+  **replicated** (83 checks 0 mismatches; 64-model truth table; 15 valid
+  implications; exact verdict counts; Rule-90 span, Rule-204 identity,
+  Rule-184 touching shock); `round12_hierarchy` **replicated with data
+  limits** (58 checks 0 mismatches; 5 stored-edge DAGs recomputed; Rule-54
+  widths `[7,8,26,19]`, depths `[1,2,3,4]`; 4/4 Round-110 witness replays;
+  H-ALIAS-01 source-inspection only; unminimized DAG has no stored edge list).
+- **Global-ID claim refuted:** 7 exact witnesses show canonical species IDs
+  are lane-local hashes of different declared payloads (A1 vs bench/cybernetic
+  vs sustained namespaces; e.g. `R110-d0db176d2662` vs `R110-5ae936beac9d` for
+  `q=3,d=2,w=7`). Cross-lane joins require exact kinematics/canonical shape
+  cycles or declared alias maps.
+- Discrepancies recorded: **D1** lane-local ID namespaces; **D2** A1 23-row
+  mapping omits retained Rule-54 emergent `R54-N01` (canonical
+  `R54-2bc507f9e5c7` in hierarchy/panel; also 8 decomposable-removed records
+  absent); **D3** bounded A3-panel vs A6-bench verdict differences on Rules
+  22/45/54; **D4** sustained Rule-110 certificate references committed
+  Round-13 domain-sim data (SHA-256 recorded); **D5** neither sustained
+  construction meets `>=2` collisions per recurrence block (0 and 1 prelude
+  collision — independently confirmed); **D6** Sausedo velocity-moment audit
+  depends on unembedded external Table 2 speeds; **D7** B4 H-ALIAS-01
+  source-inspection-only; **D8** B4 unminimized branch DAG lacks stored edges.
+
+**C2 `round12_spec_adv` (read-only convention/axiom/schema audit + independent
+exact re-derivation):**
+
+- Totals after integration repair: 664 schema contract checks **0
+  violations** (initial audit found one: cybernetic CYB-05 compound status
+  label, repaired to `refuted`), 656 additional checks 0 violations, 127
+  exact re-derivation checks 0 failures (12/12 Rule-110 catalogue species
+  seed trajectories, 14/14 retained collision species, 544-entry counts
+  96/238/210, 7 exact collision replays, exact rational nullspaces Rule-110
+  353/rank 7/nullity 3/moment 10/0, Rule-54 16/3/1, Rule-184 alt 5/1/1 and
+  zero 1/0/1, local additive Q-dimensions (Rule 184 nontrivial 1 for k=1..8;
+  Rules 54/110 0; Rule 170 2^(k−1)), raw-spin linear nullities over 65,472
+  state enumerations), 32 reconciliation checks 0 failures, 44 sustained
+  checks 0 failures, 12 convention witnesses, 9 declaration gaps, 36 ledger
+  entries, **0 adjudicated overclaims**, 0 positive quantum/SR/physics hits,
+  0 positive novelty claims.
+- Ledger after repair: 22 consistent, 10 needs_qualification, 2
+  consistent_with_declared_scope, 1 consistent_with_hygiene, 1
+  consistent_with_qualification, 0 conflict; 5 non-contract hygiene
+  deviations remain (manifest lane vs owner in bench/sustained, owner vs board
+  lane in cybernetic/hierarchy, 13 shared bare claim IDs across four lanes —
+  uniquely prefixed in the integrated ledger).
+- Convention findings: ECA rule/ring/shift/ether agree; signed `s=-4` and
+  ether-frame residues are reported only by a subset of lanes; three ID
+  namespaces coexist; panel `strong_closure` for Rules 45/22/170/204 is
+  empty-domain degenerate (flagged); hierarchy strict-width flag is
+  max-width/cap-sensitive; Rule-110 secondary round-2 strict increase false;
+  no bounded-asymptotic overclaim; no hidden lattice simulation.
+- **Sausedo-Solorio conflict resolved at integration:** the Stage-A source
+  audit (abstract-only) vs Stage-B `conserved_bridge` (full 12-page UAEH PDF,
+  SHA-256 `91da2a83...`, 551,524 bytes) contradiction was resolved by
+  independently re-fetching the URL and verifying the identical hash, then
+  updating `sources/round12_claims.tsv` C05/C19/C23/C26 and the
+  findings/sources addenda to record the supersession. Source-audit row count
+  remains 26. No remaining conflict.
+- Integration repairs applied: CYB-05 status → `refuted` (cybernetic manifest
+  refreshed); conserved_bridge Stage-A note updated (`absent_in_this_worktree
+  = []`, historical `absent_at_lane_start` retained; run_all regenerated
+  results/manifest); Sausedo conflict resolved as above; spec-adv core/tests
+  updated to the integrated 163-row top-level R12 claims state (93
+  experimental + 26 source + 13 Lean + 14 closure-adv + 17 spec-adv) and
+  rerun deterministically (results/manifest refreshed). Remaining
+  qualifications: D1–D8 above, lane-local ID namespaces, A1 omission of
+  R54-N01, cap-relative panel/bench differences, Sausedo comparison
+  name-dependence, and the un-recomputed (arithmetic/witness-checked only)
+  Rule-110 round-2 full key set.
 
 ## 7. Open map and next decisive experiment
 
@@ -332,8 +451,11 @@ claims; this section is finalized after their merge.)
   Rule-110 construction outside the committed table); asymptotic closure vs
   unbounded hierarchy of Rule-110 composite vocabulary; cap-independent
   classification; microscopic additive charge bridge for Rule 110/54;
-  full-text comparison with Sausedo-Solorio 2010; maximal/complete species
-  catalogues; multi-body composition laws.
+  resolved full-text Sausedo-Solorio comparison with unambiguous glider-name
+  mapping (printed-relation audit complete; Round-11 correspondence remains
+  partial/name-dependent); maximal/complete species catalogues; multi-body
+  composition laws; global cross-lane canonical ID namespace unification
+  (currently lane-local payload hashes; joins via kinematics/aliases).
 - **Next decisive experiment:** build a finite ring of rule-54 solitons with
   at least two certified regenerative collisions per period returning to the
   declared particle state up to a spacetime shift (e.g. two `S12` emitters
@@ -355,3 +477,11 @@ claims; this section is finalized after their merge.)
 - All Round-12 lane results are deterministic exact outputs of their
   `python3 -m experiments.round12_<lane>.run_all` commands; source/results
   SHA-256 hashes are in each lane `manifest.json`.
+- Final integrated counts at the Round-12 checkpoint: `claims.tsv` 2,619
+  claims (163 Round-12: 117 proved, 27 independently reproduced, 11 refuted,
+  8 conjectural); 12 Round-12 ledgers; 10 Round-12 experimental manifests
+  (93 manifest hashes); Lean build 49 jobs; quick suite 2,023 tests across
+  169 files, 0 failures. Stage-C verdicts are preserved in
+  `experiments/round12_adv/` and `experiments/round12_spec_adv/` (integrated
+  post-repair state: 0 contract violations, 5 hygiene deviations, 36 ledger
+  entries, 0 adjudicated overclaims).

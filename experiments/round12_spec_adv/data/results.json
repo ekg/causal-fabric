@@ -134,7 +134,7 @@
             "adjudication": "negated_non_claim",
             "hit": {
               "lane": "round12_conserved_bridge",
-              "line": 413,
+              "line": 415,
               "snippet": "ro-padded models; pure-shift rule 170\tThis is a control/benchmark result, not a new invariant; open-block loss depends on the declared zero-padding boundary.\tround12-conservation-bridge\t12 03\tExact ra"
             }
           }
@@ -145,7 +145,7 @@
         "raw_hits": [
           {
             "lane": "round12_conserved_bridge",
-            "line": 413,
+            "line": 415,
             "snippet": "ro-padded models; pure-shift rule 170\tThis is a control/benchmark result, not a new invariant; open-block loss depends on the declared zero-padding boundary.\tround12-conservation-bridge\t12 03\tExact ra"
           }
         ],
@@ -1991,12 +1991,11 @@
     },
     "ledger": {
       "counts": {
-        "conflict": 1,
-        "consistent": 20,
+        "consistent": 22,
         "consistent_with_declared_scope": 2,
         "consistent_with_hygiene": 1,
         "consistent_with_qualification": 1,
-        "needs_qualification": 11
+        "needs_qualification": 10
       },
       "entries": [
         {
@@ -2005,15 +2004,10 @@
           "issue": "manifest/result/source hash and path compliance over all eight merged Round-12 experimental lanes",
           "verdict": "consistent",
           "witnesses": {
-            "additional_checks": 561,
+            "additional_checks": 656,
             "additional_violations": [],
             "contract_checks": 664,
-            "contract_violations": [
-              {
-                "detail": "round12_cybernetic:CYB-05=refuted (naive claim); proved (one-generator exactness)",
-                "kind": "claims_status_label"
-              }
-            ],
+            "contract_violations": [],
             "lean_public_theorems": 33,
             "source_claims_rows": 26
           }
@@ -2021,14 +2015,12 @@
         {
           "category": "schema_integrity",
           "id": "S02",
-          "issue": "cybernetic CYB-05 lane status label is not one of the five allowed labels",
-          "verdict": "needs_qualification",
-          "witnesses": [
-            {
-              "detail": "round12_cybernetic:CYB-05=refuted (naive claim); proved (one-generator exactness)",
-              "kind": "claims_status_label"
-            }
-          ]
+          "issue": "no schema contract violations remain: cybernetic CYB-05 compound status label was repaired to the allowed label refuted at integration (top-level claims.tsv already normalized it), all manifests/results/claims pass the 664-check schema contract",
+          "verdict": "consistent",
+          "witnesses": {
+            "contract_violations": [],
+            "repaired": "round12_cybernetic:CYB-05 status -> refuted"
+          }
         },
         {
           "category": "schema_integrity",
@@ -2155,18 +2147,6 @@
                   "round12_rule110_closure"
                 ]
               }
-            },
-            {
-              "declared_missing": [
-                "experiments/round12_rule110_closure",
-                "experiments/round12_panel_closure"
-              ],
-              "kind": "stale_stage_a_absence_note",
-              "lane": "round12_conserved_bridge",
-              "present_now": [
-                "experiments/round12_rule110_closure",
-                "experiments/round12_panel_closure"
-              ]
             }
           ]
         },
@@ -2176,9 +2156,10 @@
           "issue": "integrated top-level Round-12 claims (132 rows) preserve counts, legal statuses and owner/round",
           "verdict": "consistent",
           "witnesses": {
-            "integrated_r12_rows": 132,
+            "integrated_r12_rows": 163,
             "lane_claims_total": 93,
             "prefix_counts": {
+              "R12ADV": 14,
               "R12BENCH": 10,
               "R12BRIDGE": 16,
               "R12CLOS": 10,
@@ -2188,6 +2169,7 @@
               "R12PANEL": 13,
               "R12R110": 13,
               "R12SOURCE": 26,
+              "R12SPECADV": 17,
               "R12SUS": 7
             }
           }
@@ -5904,10 +5886,10 @@
         {
           "category": "reconciliation",
           "id": "RC05",
-          "issue": "Sausedo-Solorio 2010 access status contradicts between sources/round12_claims.tsv (abstract-only) and conserved_bridge (full text obtained)",
-          "verdict": "conflict",
+          "issue": "Sausedo-Solorio 2010 access status resolved at integration: B2 obtained the UAEH PDF (551,524 bytes, 12 pages, SHA-256 91da2a83...), coordinator re-fetch verified the hash, source-audit claims C05/C19/C23/C26 and findings/sources addenda updated; printed-relation audit 76/83 zero-residual, 3 alpha=14, 4 extra residuals, all-83+alpha nullity 0, count+moment nullity 0",
+          "verdict": "consistent",
           "witnesses": {
-            "conflict_detected": true,
+            "conflict_detected": false,
             "evidence": {
               "conservation_bridge_access": {
                 "citation": "J. M. Sausedo-Solorio, Conservation Features in Binary Collisions for Rule 110 Cellular Automaton, Int. J. Mod. Phys. C 21(7):931-942 (2010), DOI 10.1142/S0129183110015579",
@@ -5921,11 +5903,14 @@
                 "url_provenance": "Institutional repository PDF URL found as raw_source_name in the OpenAlex record for the DOI (location pmh:oai:CiteSeerX.psu:10.1.1.964.6907); fetched HTTP 200, 551524 bytes, 12 pages, text extracted locally."
               },
               "conservation_bridge_claim_12": "Sausedo-Solorio (2010) full text was obtained and inspected: UAEH institutional repository PDF https://www.uaeh.edu.mx/investigacion/productos/5158/ijmpc2010.pdf, HTTP 200, 551,524 bytes, 12 pages, PDF SHA-256 91da2a83cdd11a029aec779333cd23bb076b5b578904eefc03c33e24ebca41cd; exact Table 3 values (A=2,B=-2,Bbar=-2,Bbar8=-1,C1=3,C2=1,C3=-1,D1=-1,D2=-3,E=-3,Ebar=-7,F=5,G=-6,H=-1, Phi=0), E2=-5,G2=-8, Table 4 displacements, Eq.(2), Eq.(3) alpha=14, and all 83 Table 2 production relations were transc",
-              "source_audit_C05_claim": "Sausedo-Solorio 2010 remains abstract/metadata only after Round-12 fetch attempts: Crossref abstract and bibliographic record were fetched, while Unpaywall (closed,no repository copy), Semantic Scholar (CLOSED, empty citations), OpenAlex (closed,no repository copy; cites query rate-limited), World Scientific (Cloudflare 403), fatcat/Wayback/scholar.archive/CORE/CiteSeerX, general web search, and arXiv/Crossref author checks produced no full text. Exact per-glider values, exact collision equation, phases/separations coverage, and proof-vs-fit status remain unverified.",
+              "resolution": "Coordinator integration verified the UAEH PDF (551,524 bytes, 12 pages, SHA-256 91da2a83...) and updated the Stage-A source-audit claims C05/C19/C23/C26 plus findings/sources addenda to record the B2 full-text fetch; source-audit rows remain 26.",
+              "resolved": true,
+              "source_audit_C05_claim": "Sausedo-Solorio 2010 full text (post-audit resolution): the Stage-A source-audit Round-12 fetch attempts returned abstract/metadata only (Crossref abstract + bibliographic record; Unpaywall closed; Semantic Scholar CLOSED; OpenAlex closed/rate-limited; World Scientific Cloudflare 403; CORE/CiteSeerX/fatcat/Wayback empty). SUPERSEDED: Round-12 Stage-B lane conserved_bridge subsequently obtained the 12-page UAEH institutional-repository PDF https://www.uaeh.edu.mx/investigacion/productos/5158/ijmpc2010.pdf (HTTP 200, 551,524 bytes, SHA-256 91da2a83cdd11a029aec779333cd23bb076b5b578904eefc03c33e24",
               "source_audit_C05_status": "proved",
-              "source_audit_C19_claim": "Residual risks and open gaps: (i) novelty verdicts are search-based; (ii) Sausedo-Solorio 2010 is abstract-only and its exact values/equation/proof status are unverified; (iii) some cited works are preprints or abstract/metadata-only and cannot ground exact theorem numbers; (iv) bounded scans/caps cannot prove unboundedness or intrinsicness; (v) terminology collisions (closure/hierarchy/charge/par",
-              "source_audit_C23_claim": "Any claim that discovering a conserved Rule-110 glider value / binary-collision conservation equation is novel is refuted at abstract level by Sausedo-Solorio 2010 (R11-S10/R12-S01); conversely no claim of agreement or disagreement with its exact per-glider values or equation is supported until the full text is obtained."
-            }
+              "source_audit_C19_claim": "Residual risks and open gaps: (i) novelty verdicts are search-based; (ii) Sausedo-Solorio 2010 full text was subsequently obtained and inspected by conserved_bridge (UAEH PDF, 12 pages, SHA-256 91da2a83..., coordinator re-fetch confirmed) and its printed relations audited (76/83 zero-residual, 3 alpha=14, 4 extra residuals +4,+14,-14,-14, all-83+alpha nullity 0, count+moment nullity 0; comparison ",
+              "source_audit_C23_claim": "Any claim that discovering a conserved Rule-110 glider value / binary-collision conservation equation is novel is refuted at abstract level by Sausedo-Solorio 2010 (R11-S10/R12-S01); the full text is now available (B2 fetched the 12-page UAEH PDF, SHA-256 91da2a83..., coordinator re-fetch confirmed) and the printed system is audited: only 76/83 printed relations have zero residual, 3 use alpha=14,"
+            },
+            "resolved": true
           }
         },
         {
@@ -7203,7 +7188,7 @@
         }
       },
       "sausedo_conflict": {
-        "conflict_detected": true,
+        "conflict_detected": false,
         "evidence": {
           "conservation_bridge_access": {
             "citation": "J. M. Sausedo-Solorio, Conservation Features in Binary Collisions for Rule 110 Cellular Automaton, Int. J. Mod. Phys. C 21(7):931-942 (2010), DOI 10.1142/S0129183110015579",
@@ -7217,11 +7202,14 @@
             "url_provenance": "Institutional repository PDF URL found as raw_source_name in the OpenAlex record for the DOI (location pmh:oai:CiteSeerX.psu:10.1.1.964.6907); fetched HTTP 200, 551524 bytes, 12 pages, text extracted locally."
           },
           "conservation_bridge_claim_12": "Sausedo-Solorio (2010) full text was obtained and inspected: UAEH institutional repository PDF https://www.uaeh.edu.mx/investigacion/productos/5158/ijmpc2010.pdf, HTTP 200, 551,524 bytes, 12 pages, PDF SHA-256 91da2a83cdd11a029aec779333cd23bb076b5b578904eefc03c33e24ebca41cd; exact Table 3 values (A=2,B=-2,Bbar=-2,Bbar8=-1,C1=3,C2=1,C3=-1,D1=-1,D2=-3,E=-3,Ebar=-7,F=5,G=-6,H=-1, Phi=0), E2=-5,G2=-8, Table 4 displacements, Eq.(2), Eq.(3) alpha=14, and all 83 Table 2 production relations were transc",
-          "source_audit_C05_claim": "Sausedo-Solorio 2010 remains abstract/metadata only after Round-12 fetch attempts: Crossref abstract and bibliographic record were fetched, while Unpaywall (closed,no repository copy), Semantic Scholar (CLOSED, empty citations), OpenAlex (closed,no repository copy; cites query rate-limited), World Scientific (Cloudflare 403), fatcat/Wayback/scholar.archive/CORE/CiteSeerX, general web search, and arXiv/Crossref author checks produced no full text. Exact per-glider values, exact collision equation, phases/separations coverage, and proof-vs-fit status remain unverified.",
+          "resolution": "Coordinator integration verified the UAEH PDF (551,524 bytes, 12 pages, SHA-256 91da2a83...) and updated the Stage-A source-audit claims C05/C19/C23/C26 plus findings/sources addenda to record the B2 full-text fetch; source-audit rows remain 26.",
+          "resolved": true,
+          "source_audit_C05_claim": "Sausedo-Solorio 2010 full text (post-audit resolution): the Stage-A source-audit Round-12 fetch attempts returned abstract/metadata only (Crossref abstract + bibliographic record; Unpaywall closed; Semantic Scholar CLOSED; OpenAlex closed/rate-limited; World Scientific Cloudflare 403; CORE/CiteSeerX/fatcat/Wayback empty). SUPERSEDED: Round-12 Stage-B lane conserved_bridge subsequently obtained the 12-page UAEH institutional-repository PDF https://www.uaeh.edu.mx/investigacion/productos/5158/ijmpc2010.pdf (HTTP 200, 551,524 bytes, SHA-256 91da2a83cdd11a029aec779333cd23bb076b5b578904eefc03c33e24",
           "source_audit_C05_status": "proved",
-          "source_audit_C19_claim": "Residual risks and open gaps: (i) novelty verdicts are search-based; (ii) Sausedo-Solorio 2010 is abstract-only and its exact values/equation/proof status are unverified; (iii) some cited works are preprints or abstract/metadata-only and cannot ground exact theorem numbers; (iv) bounded scans/caps cannot prove unboundedness or intrinsicness; (v) terminology collisions (closure/hierarchy/charge/par",
-          "source_audit_C23_claim": "Any claim that discovering a conserved Rule-110 glider value / binary-collision conservation equation is novel is refuted at abstract level by Sausedo-Solorio 2010 (R11-S10/R12-S01); conversely no claim of agreement or disagreement with its exact per-glider values or equation is supported until the full text is obtained."
-        }
+          "source_audit_C19_claim": "Residual risks and open gaps: (i) novelty verdicts are search-based; (ii) Sausedo-Solorio 2010 full text was subsequently obtained and inspected by conserved_bridge (UAEH PDF, 12 pages, SHA-256 91da2a83..., coordinator re-fetch confirmed) and its printed relations audited (76/83 zero-residual, 3 alpha=14, 4 extra residuals +4,+14,-14,-14, all-83+alpha nullity 0, count+moment nullity 0; comparison ",
+          "source_audit_C23_claim": "Any claim that discovering a conserved Rule-110 glider value / binary-collision conservation equation is novel is refuted at abstract level by Sausedo-Solorio 2010 (R11-S10/R12-S01); the full text is now available (B2 fetched the 12-page UAEH PDF, SHA-256 91da2a83..., coordinator re-fetch confirmed) and the printed system is audited: only 76/83 printed relations have zero residual, 3 use alpha=14,"
+        },
+        "resolved": true
       },
       "source_audit_novelty_verdict_count": 7,
       "source_audit_novelty_verdict_note": "source audit candidate table verdicts are 'partially novel at most' or 'prior' or 'refuted'; lanes make no positive novelty claim"
@@ -9107,23 +9095,17 @@
       }
     },
     "schema_compliance": {
-      "additional_checks": 561,
+      "additional_checks": 656,
       "additional_violations": [],
       "claims_rows_total": 93,
       "claims_status_counts": {
         "conjectural": 4,
         "independently reproduced": 10,
         "proved": 73,
-        "refuted": 5,
-        "refuted (naive claim); proved (one-generator exactness)": 1
+        "refuted": 6
       },
       "contract_checks": 664,
-      "contract_violations": [
-        {
-          "detail": "round12_cybernetic:CYB-05=refuted (naive claim); proved (one-generator exactness)",
-          "kind": "claims_status_label"
-        }
-      ],
+      "contract_violations": [],
       "hygiene_deviations": [
         {
           "kind": "manifest_lane_vs_owner",
@@ -9244,21 +9226,10 @@
               "round12_rule110_closure"
             ]
           }
-        },
-        {
-          "declared_missing": [
-            "experiments/round12_rule110_closure",
-            "experiments/round12_panel_closure"
-          ],
-          "kind": "stale_stage_a_absence_note",
-          "lane": "round12_conserved_bridge",
-          "present_now": [
-            "experiments/round12_rule110_closure",
-            "experiments/round12_panel_closure"
-          ]
         }
       ],
       "integrated_r12_prefix_counts": {
+        "R12ADV": 14,
         "R12BENCH": 10,
         "R12BRIDGE": 16,
         "R12CLOS": 10,
@@ -9268,9 +9239,10 @@
         "R12PANEL": 13,
         "R12R110": 13,
         "R12SOURCE": 26,
+        "R12SPECADV": 17,
         "R12SUS": 7
       },
-      "integrated_r12_rows": 132,
+      "integrated_r12_rows": 163,
       "lane_details": {
         "round12_bench": {
           "board_lane": "bench",
@@ -9351,7 +9323,7 @@
         {
           "kind": "lean_lakefile_target",
           "note": "Round-12 Lean lane must not edit lakefile.toml; integration owns adding the Round12 target",
-          "present": false
+          "present": true
         }
       ],
       "source_claims_rows": 26
@@ -9461,26 +9433,25 @@
     },
     "convention_witnesses": 12,
     "declaration_gaps": 9,
-    "integrated_r12_rows": 132,
+    "integrated_r12_rows": 163,
     "ledger_entries": 36,
     "ledger_verdicts": {
-      "conflict": 1,
-      "consistent": 20,
+      "consistent": 22,
       "consistent_with_declared_scope": 2,
       "consistent_with_hygiene": 1,
       "consistent_with_qualification": 1,
-      "needs_qualification": 11
+      "needs_qualification": 10
     },
     "physical_contamination_positive_hits": 0,
     "reconciliation_checks": 32,
     "reconciliation_failures": 0,
     "rederivation_checks": 127,
     "rederivation_failures": 0,
-    "schema_additional_checks": 561,
+    "schema_additional_checks": 656,
     "schema_additional_violations": 0,
     "schema_contract_checks": 664,
-    "schema_contract_violations": 1,
-    "schema_hygiene_deviations": 6,
+    "schema_contract_violations": 0,
+    "schema_hygiene_deviations": 5,
     "sustained_checks": 44,
     "sustained_failures": 0
   }

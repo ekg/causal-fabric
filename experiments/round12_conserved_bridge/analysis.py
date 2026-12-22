@@ -50,7 +50,9 @@ STAGE_A_PRESENT = [
     "experiments/round12_closure_model/data/results.json",
     "experiments/round12_bench/data/results.json",
 ]
-STAGE_A_ABSENT = [
+STAGE_A_ABSENT = []
+
+STAGE_A_ABSENT_AT_LANE_START = [
     "experiments/round12_rule110_closure",
     "experiments/round12_panel_closure",
 ]
@@ -138,7 +140,8 @@ def input_provenance() -> Dict:
                 {"path": p, "sha256": _sha256_rel(p)} for p in STAGE_A_PRESENT
             ],
             "absent_in_this_worktree": STAGE_A_ABSENT,
-            "note": "At lane start only closure-model and bench Stage-A outputs were merged in this worktree; rule110-closure and panel-closure directories were absent.",
+            "absent_at_lane_start": STAGE_A_ABSENT_AT_LANE_START,
+            "note": "At lane start (pre-integration worktree) only closure-model and bench Stage-A outputs were merged and rule110-closure/panel-closure were absent; after integration all Stage-A lanes are present (historical lane-start snapshot in absent_at_lane_start). This lane imports no sibling-lane code.",
         },
         "external_full_texts": {
             "sausedo_solorio_2010": SAUSEDO_ACCESS,

@@ -78,8 +78,9 @@ def test_manifest_and_provenance():
     assert "experiments/round12_bench/data/results.json" in [
         x["path"] for x in sa["present"]
     ]
-    assert "experiments/round12_rule110_closure" in sa["absent_in_this_worktree"]
-    assert "experiments/round12_panel_closure" in sa["absent_in_this_worktree"]
+    assert sa["absent_in_this_worktree"] == []
+    assert "experiments/round12_rule110_closure" in sa["absent_at_lane_start"]
+    assert "experiments/round12_panel_closure" in sa["absent_at_lane_start"]
     ext = res["input_provenance"]["external_full_texts"]["sausedo_solorio_2010"]
     assert ext["pdf_sha256_external"] == (
         "91da2a83cdd11a029aec779333cd23bb076b5b578904eefc03c33e24ebca41cd"

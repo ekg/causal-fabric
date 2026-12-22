@@ -335,7 +335,8 @@ def audit_schema():
     )
     integrated_rows = [r for r in int_reader if r["id"].startswith("R12")]
     integrated_prefix_counts = Counter(r["id"].split("-")[0] for r in integrated_rows)
-    acheck(len(integrated_rows) == 132, "integrated_r12_row_count", str(len(integrated_rows)))
+    expected_integrated = 132 + 14 + 17  # Stage-A/B + closure-adv (14) + spec-adv (17)
+    acheck(len(integrated_rows) == expected_integrated, "integrated_r12_row_count", str(len(integrated_rows)))
     acheck(len({r["id"] for r in integrated_rows}) == len(integrated_rows), "integrated_r12_duplicate_ids", "")
     for r in integrated_rows:
         acheck(r["status"] in ALLOWED_STATUSES, "integrated_r12_status", r["id"])
@@ -354,6 +355,8 @@ def audit_schema():
         "R12HIER": 12,
         "R12SOURCE": 26,
         "R12LEAN": 13,
+        "R12ADV": 14,
+        "R12SPECADV": 17,
     }
     for prefix, expected in integrated_lane_counts.items():
         got = sum(1 for r in integrated_rows if r["id"].startswith(prefix + "-"))
@@ -2258,8 +2261,24 @@ def audit_reconciliation(rederivation):
         "conservation_bridge_claim_12": load_claims_path("experiments/round12_conserved_bridge/claims.tsv")[11]["claim"][:500],
         "conservation_bridge_access": cb_access,
     }
-    conflict_detected = "abstract/metadata only" in src_claims["C05"]["claim"] and cb_access.get("read_status") == "full_text_inspected (Tables 2,3,4, Eqs. (1)-(3), Sections 1-5)"
-    check(conflict_detected, "sausedo_access_conflict_witness")
+    conflict_detected = (
+        "abstract/metadata only" in src_claims["C05"]["claim"]
+        and "SUPERSEDED" not in src_claims["C05"]["claim"]
+        and cb_access.get("read_status") == "full_text_inspected (Tables 2,3,4, Eqs. (1)-(3), Sections 1-5)"
+    )
+    resolved = (
+        not conflict_detected
+        and cb_access.get("read_status") == "full_text_inspected (Tables 2,3,4, Eqs. (1)-(3), Sections 1-5)"
+        and cb_access.get("pdf_sha256_external") == "91da2a83cdd11a029aec779333cd23bb076b5b578904eefc03c33e24ebca41cd"
+        and cb_access.get("pages") == 12
+        and cb_access.get("pdf_bytes") == 551524
+    )
+    check(resolved, "sausedo_access_conflict_resolved")
+    sausedo_conflict["resolved"] = bool(resolved)
+    sausedo_conflict["resolution"] = (
+        "Coordinator integration verified the UAEH PDF (551,524 bytes, 12 pages, SHA-256 91da2a83...) and updated the Stage-A source-audit claims C05/C19/C23/C26 plus findings/sources addenda to record the B2 full-text fetch; source-audit rows remain 26."
+        if resolved else ""
+    )
 
     # --- source-audit novelty verdicts vs lane novelty scan
     findings_text = (ROOT / "sources/round12_findings.md").read_text(encoding="utf-8")
@@ -2302,6 +2321,7 @@ def audit_reconciliation(rederivation):
         "bench_composite_witnesses": bench_composites,
         "sausedo_conflict": {
             "conflict_detected": conflict_detected,
+            "resolved": bool(resolved),
             "evidence": sausedo_conflict,
         },
         "source_audit_novelty_verdict_count": len(novelty_verdicts),
@@ -2485,13 +2505,22 @@ def audit_ledger(schema, conventions, axioms, rederivation, reconciliation, sust
             "lean_public_theorems": schema["lean_public_theorems"],
         },
     )
-    add(
-        "S02",
-        "schema_integrity",
-        "needs_qualification",
-        "cybernetic CYB-05 lane status label is not one of the five allowed labels",
-        [v for v in schema["contract_violations"] if v["kind"] == "claims_status_label"],
-    )
+    if schema["contract_violations"]:
+        add(
+            "S02",
+            "schema_integrity",
+            "needs_qualification",
+            "unresolved schema contract violations remain in merged Round-12 lanes",
+            schema["contract_violations"],
+        )
+    else:
+        add(
+            "S02",
+            "schema_integrity",
+            "consistent",
+            "no schema contract violations remain: cybernetic CYB-05 compound status label was repaired to the allowed label refuted at integration (top-level claims.tsv already normalized it), all manifests/results/claims pass the 664-check schema contract",
+            {"contract_violations": [], "repaired": "round12_cybernetic:CYB-05 status -> refuted"},
+        )
     add(
         "S03",
         "schema_integrity",
@@ -2676,13 +2705,22 @@ def audit_ledger(schema, conventions, axioms, rederivation, reconciliation, sust
             "bench_composite_witnesses": reconciliation["bench_composite_witnesses"],
         },
     )
-    add(
-        "RC05",
-        "reconciliation",
-        "conflict",
-        "Sausedo-Solorio 2010 access status contradicts between sources/round12_claims.tsv (abstract-only) and conserved_bridge (full text obtained)",
-        reconciliation["sausedo_conflict"],
-    )
+    if reconciliation["sausedo_conflict"]["conflict_detected"] or not reconciliation["sausedo_conflict"].get("resolved"):
+        add(
+            "RC05",
+            "reconciliation",
+            "conflict",
+            "Sausedo-Solorio 2010 access status contradicts between sources/round12_claims.tsv (abstract-only) and conserved_bridge (full text obtained)",
+            reconciliation["sausedo_conflict"],
+        )
+    else:
+        add(
+            "RC05",
+            "reconciliation",
+            "consistent",
+            "Sausedo-Solorio 2010 access status resolved at integration: B2 obtained the UAEH PDF (551,524 bytes, 12 pages, SHA-256 91da2a83...), coordinator re-fetch verified the hash, source-audit claims C05/C19/C23/C26 and findings/sources addenda updated; printed-relation audit 76/83 zero-residual, 3 alpha=14, 4 extra residuals, all-83+alpha nullity 0, count+moment nullity 0",
+            reconciliation["sausedo_conflict"],
+        )
     add(
         "RC06",
         "reconciliation",

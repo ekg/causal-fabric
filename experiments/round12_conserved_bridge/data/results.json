@@ -1068,11 +1068,12 @@
    }
   ],
   "stage_a_artifacts": {
-   "absent_in_this_worktree": [
+   "absent_at_lane_start": [
     "experiments/round12_rule110_closure",
     "experiments/round12_panel_closure"
    ],
-   "note": "At lane start only closure-model and bench Stage-A outputs were merged in this worktree; rule110-closure and panel-closure directories were absent.",
+   "absent_in_this_worktree": [],
+   "note": "At lane start (pre-integration worktree) only closure-model and bench Stage-A outputs were merged and rule110-closure/panel-closure were absent; after integration all Stage-A lanes are present (historical lane-start snapshot in absent_at_lane_start). This lane imports no sibling-lane code.",
    "present": [
     {
      "path": "experiments/round12_closure_model/data/results.json",
@@ -15361,11 +15362,12 @@
   }
  },
  "stage_a_crosscheck": {
-  "missing_stage_a_directories": [
+  "absent_at_lane_start": [
    "experiments/round12_rule110_closure",
    "experiments/round12_panel_closure"
   ],
-  "note": "Only closure-model and bench Stage-A outputs were present in this worktree; no sibling-lane code is imported.",
+  "missing_stage_a_directories": [],
+  "note": "At lane start (pre-integration worktree) only closure-model and bench Stage-A outputs were present and rule110-closure/panel-closure were absent; after integration all Stage-A lanes are present (historical snapshot in absent_at_lane_start). No sibling-lane code is imported.",
   "round12_bench": {
    "background_census_failures_total": 0,
    "closure_status_counts": {

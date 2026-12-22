@@ -61,7 +61,8 @@ def _stage_a_crosscheck() -> Dict:
             "background_census_failures_total": bench["counts"].get("background_census_failures_total"),
         },
         "missing_stage_a_directories": analysis.STAGE_A_ABSENT,
-        "note": "Only closure-model and bench Stage-A outputs were present in this worktree; no sibling-lane code is imported.",
+        "absent_at_lane_start": analysis.STAGE_A_ABSENT_AT_LANE_START,
+        "note": "At lane start (pre-integration worktree) only closure-model and bench Stage-A outputs were present and rule110-closure/panel-closure were absent; after integration all Stage-A lanes are present (historical snapshot in absent_at_lane_start). No sibling-lane code is imported.",
     }
 
 

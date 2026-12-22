@@ -75,9 +75,11 @@ Input provenance (SHA-256 recomputed and verified at run time):
   `da7a5f0f6c152f17d63e9096bdbe8542340ae789217963a6ea0d8d2dcfb6b496`
 - `ROUND12_BRIEF.md`, `LANE_BOARD_ROUND12.md`, `ROUND11_BRIEF.md`,
   `sources/round11_sources.md` (hashes in `results.json.input_provenance`).
-- Stage-A availability in this worktree at lane start: `round12_closure_model` and
-  `round12_bench` present; `round12_rule110_closure` and `round12_panel_closure`
-  absent (recorded in `input_provenance.stage_a_artifacts`). The closure-model
+- Stage-A availability: at lane start (pre-integration worktree) `round12_closure_model`
+  and `round12_bench` were present while `round12_rule110_closure` and
+  `round12_panel_closure` were absent (historical snapshot in
+  `input_provenance.stage_a_artifacts.absent_at_lane_start`); after integration all
+  Stage-A lanes are present (`absent_in_this_worktree = []`). The closure-model
   committed conservation validation is cross-checked as data (`rank 7, nullity 3`,
   basis equality, 1002/0 checks).
 

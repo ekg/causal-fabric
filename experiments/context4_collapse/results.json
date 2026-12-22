@@ -1,0 +1,3507 @@
+{
+  "definitions": {
+    "arbitrary_cost": "minimum coupled-reachable replacement state count / ceil(log2) persistent bits over deterministic Mealy replacements with same A,B valid in E from initial map on S0; for singleton Q exact via Round-3 product minimization; finite-horizon layered via product layered residual classes.",
+    "cost_units": "state count and ceil_log2 persistent bits reported separately from table bits",
+    "environment": "finite deterministic transducer E=(Q,I,O,eta,omega,nu,Q0)",
+    "quotient_cost": "minimum over Mealy congruences/quotients of R valid in E of coupled-reachable quotient state count/bits (relative to full interface behavior of R).",
+    "region": "finite deterministic Mealy machine R=(S,A,B,delta,lambda,S0)",
+    "response_profile": "For each s0 in S0, tuple over q0 in Q0 (declared order) of rooted external response of product (s0,q0); horizon finite tree or infinite canonical rooted Mealy realization; profile set ignores duplicate identical vectors across initial states."
+  },
+  "exhaustive_scan": {
+    "environments": {
+      "E_empty_fixed0": {
+        "collapse_violation_count": 0,
+        "collapse_violations": [],
+        "profile_groups_by_horizon": {
+          "T1": 1,
+          "T2": 1,
+          "stationary": 1
+        },
+        "quotient_violation_count": 384,
+        "quotient_violation_example": {
+          "profile_sha256": "fff9d5d27e8cfbb79e6c8d7e00f8ae3e42b41f0dbdf302d27e10991775769707",
+          "quotient_a": {
+            "best_partitions": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ]
+            ],
+            "min_bits": 0,
+            "min_reachable_states": 1,
+            "quotient_count": 2,
+            "valid_count": 2
+          },
+          "quotient_b": {
+            "best_partitions": [
+              [
+                0,
+                1
+              ]
+            ],
+            "min_bits": 1,
+            "min_reachable_states": 2,
+            "quotient_count": 1,
+            "valid_count": 1
+          },
+          "region_a": {
+            "initial": [
+              "0"
+            ],
+            "inputs": [
+              "0",
+              "1"
+            ],
+            "name": "two_state_(0, 0, 0, 0)_(0, 0, 0, 0)_init_(0,)",
+            "output": [
+              [
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "1",
+                "0"
+              ],
+              [
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "1",
+                "0"
+              ]
+            ],
+            "outputs": [
+              "0",
+              "1"
+            ],
+            "states": [
+              "0",
+              "1"
+            ],
+            "transition": [
+              [
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "1",
+                "0"
+              ],
+              [
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "1",
+                "0"
+              ]
+            ]
+          },
+          "region_b": {
+            "initial": [
+              "1"
+            ],
+            "inputs": [
+              "0",
+              "1"
+            ],
+            "name": "two_state_(0, 0, 0, 0)_(0, 0, 0, 1)_init_(1,)",
+            "output": [
+              [
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "1",
+                "0"
+              ],
+              [
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "1",
+                "1"
+              ]
+            ],
+            "outputs": [
+              "0",
+              "1"
+            ],
+            "states": [
+              "0",
+              "1"
+            ],
+            "transition": [
+              [
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "1",
+                "0"
+              ],
+              [
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "1",
+                "0"
+              ]
+            ]
+          }
+        },
+        "regions_checked": 768
+      },
+      "E_fixed0_observe": {
+        "collapse_violation_count": 0,
+        "collapse_violations": [],
+        "profile_groups_by_horizon": {
+          "T1": 3,
+          "T2": 8,
+          "stationary": 10
+        },
+        "quotient_violation_count": 128,
+        "quotient_violation_example": {
+          "profile_sha256": "fff9d5d27e8cfbb79e6c8d7e00f8ae3e42b41f0dbdf302d27e10991775769707",
+          "quotient_a": {
+            "best_partitions": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ]
+            ],
+            "min_bits": 0,
+            "min_reachable_states": 1,
+            "quotient_count": 2,
+            "valid_count": 2
+          },
+          "quotient_b": {
+            "best_partitions": [
+              [
+                0,
+                1
+              ]
+            ],
+            "min_bits": 1,
+            "min_reachable_states": 2,
+            "quotient_count": 1,
+            "valid_count": 1
+          },
+          "region_a": {
+            "initial": [
+              "0"
+            ],
+            "inputs": [
+              "0",
+              "1"
+            ],
+            "name": "two_state_(0, 0, 0, 0)_(0, 0, 0, 0)_init_(0,)",
+            "output": [
+              [
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "1",
+                "0"
+              ],
+              [
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "1",
+                "0"
+              ]
+            ],
+            "outputs": [
+              "0",
+              "1"
+            ],
+            "states": [
+              "0",
+              "1"
+            ],
+            "transition": [
+              [
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "1",
+                "0"
+              ],
+              [
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "1",
+                "0"
+              ]
+            ]
+          },
+          "region_b": {
+            "initial": [
+              "1"
+            ],
+            "inputs": [
+              "0",
+              "1"
+            ],
+            "name": "two_state_(0, 0, 0, 0)_(0, 0, 0, 1)_init_(1,)",
+            "output": [
+              [
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "1",
+                "0"
+              ],
+              [
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "1",
+                "1"
+              ]
+            ],
+            "outputs": [
+              "0",
+              "1"
+            ],
+            "states": [
+              "0",
+              "1"
+            ],
+            "transition": [
+              [
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "1",
+                "0"
+              ],
+              [
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "1",
+                "0"
+              ]
+            ]
+          }
+        },
+        "regions_checked": 768
+      },
+      "E_full": {
+        "collapse_violation_count": 0,
+        "collapse_violations": [],
+        "profile_groups_by_horizon": {
+          "T1": 10,
+          "T2": 136,
+          "stationary": 244
+        },
+        "quotient_violation_count": 0,
+        "quotient_violation_example": null,
+        "regions_checked": 768
+      }
+    },
+    "region_count": 768,
+    "total_collapse_violations": 0
+  },
+  "fixture_pairs": {
+    "distributional_pair": {
+      "distributions": {
+        "length_1": {
+          "R1_support": 2,
+          "R1_uniform": true,
+          "R2_support": 2,
+          "R2_uniform": true,
+          "distributions_equal": true,
+          "total_variation": "0"
+        },
+        "length_2": {
+          "R1_support": 4,
+          "R1_uniform": true,
+          "R2_support": 4,
+          "R2_uniform": true,
+          "distributions_equal": true,
+          "total_variation": "0"
+        },
+        "length_3": {
+          "R1_support": 8,
+          "R1_uniform": true,
+          "R2_support": 8,
+          "R2_uniform": true,
+          "distributions_equal": true,
+          "total_variation": "0"
+        },
+        "length_4": {
+          "R1_support": 16,
+          "R1_uniform": true,
+          "R2_support": 16,
+          "R2_uniform": true,
+          "distributions_equal": true,
+          "total_variation": "0"
+        }
+      },
+      "environment": {
+        "external_inputs": [
+          "0",
+          "1"
+        ],
+        "external_outputs": [
+          "0",
+          "1"
+        ],
+        "initial": [
+          "0"
+        ],
+        "interface_inputs": [
+          "0",
+          "1"
+        ],
+        "interface_output": [
+          [
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1",
+            "1"
+          ]
+        ],
+        "interface_outputs": [
+          "0",
+          "1"
+        ],
+        "name": "E_full",
+        "observation": [
+          [
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1",
+            "1"
+          ],
+          [
+            "0",
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1",
+            "1",
+            "1"
+          ]
+        ],
+        "states": [
+          "0"
+        ],
+        "transition": [
+          [
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1",
+            "1",
+            "0"
+          ]
+        ]
+      },
+      "exact_stationary_arbitrary_cost": {
+        "R1": {
+          "bits": 0,
+          "mode": "stationary",
+          "states": 1,
+          "table_states": 1
+        },
+        "R2": {
+          "bits": 1,
+          "mode": "stationary",
+          "states": 2,
+          "table_states": 2
+        }
+      },
+      "input_law": "uniform iid over external inputs {0,1}",
+      "label": "exact_pointwise_vs_distributional",
+      "pointwise_profile_summaries": {
+        "R1": {
+          "profile_indexed_size": 1,
+          "profile_set_size": 1,
+          "profile_sha256": "9ad907b9f8cc5fec8ec95903af047670cde90a65f75b5fd37506837f8f6e3fb4"
+        },
+        "R2": {
+          "profile_indexed_size": 1,
+          "profile_set_size": 1,
+          "profile_sha256": "dea5e07857eec52b8b9526616f3eb6f8fa5ef1b3cfbb8cc86ade4e25e70ef00c"
+        }
+      },
+      "pointwise_response_equal": false,
+      "regions": {
+        "R1": {
+          "initial": [
+            "0"
+          ],
+          "inputs": [
+            "0",
+            "1"
+          ],
+          "name": "R_not_a",
+          "output": [
+            [
+              "0",
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1",
+              "0"
+            ]
+          ],
+          "outputs": [
+            "0",
+            "1"
+          ],
+          "states": [
+            "0"
+          ],
+          "transition": [
+            [
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "1",
+              "0"
+            ]
+          ]
+        },
+        "R2": {
+          "initial": [
+            "0"
+          ],
+          "inputs": [
+            "0",
+            "1"
+          ],
+          "name": "R_parity_accumulate",
+          "output": [
+            [
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "1",
+              "1"
+            ],
+            [
+              "1",
+              "0",
+              "1"
+            ],
+            [
+              "1",
+              "1",
+              "0"
+            ]
+          ],
+          "outputs": [
+            "0",
+            "1"
+          ],
+          "states": [
+            "0",
+            "1"
+          ],
+          "transition": [
+            [
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "1",
+              "1"
+            ],
+            [
+              "1",
+              "0",
+              "1"
+            ],
+            [
+              "1",
+              "1",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    "finite_horizon_pair": {
+      "E_response_profiles": {
+        "T1": {
+          "R1": {
+            "profile_indexed_size": 1,
+            "profile_set_size": 1,
+            "profile_sha256": "53ac9d0edd8e0b44f934135e4910a04d1e402fd6ed32c013ac5e70e8cf7fe023"
+          },
+          "R2": {
+            "profile_indexed_size": 1,
+            "profile_set_size": 1,
+            "profile_sha256": "53ac9d0edd8e0b44f934135e4910a04d1e402fd6ed32c013ac5e70e8cf7fe023"
+          },
+          "equal": true
+        },
+        "T2": {
+          "R1": {
+            "profile_indexed_size": 1,
+            "profile_set_size": 1,
+            "profile_sha256": "a69a965854ec0721e1e052b791166c6eb9fa8ee94ebb79babe2976d3e61b7f83"
+          },
+          "R2": {
+            "profile_indexed_size": 1,
+            "profile_set_size": 1,
+            "profile_sha256": "a69a965854ec0721e1e052b791166c6eb9fa8ee94ebb79babe2976d3e61b7f83"
+          },
+          "equal": true
+        },
+        "T3": {
+          "R1": {
+            "profile_indexed_size": 1,
+            "profile_set_size": 1,
+            "profile_sha256": "7f930ea8845e591d07c3cbaf690e5ab1b5fc103a0561277c41ad86057083d175"
+          },
+          "R2": {
+            "profile_indexed_size": 1,
+            "profile_set_size": 1,
+            "profile_sha256": "77b1da471d95cbe7584a0a2e9e0cb81b29921c80bc8fa96a8696c26d01b4f6cc"
+          },
+          "equal": false
+        },
+        "T4": {
+          "R1": {
+            "profile_indexed_size": 1,
+            "profile_set_size": 1,
+            "profile_sha256": "ff1013ca1ca5e792995512b7915e67c40e26344b5997fd76060a75c0ce2be8f5"
+          },
+          "R2": {
+            "profile_indexed_size": 1,
+            "profile_set_size": 1,
+            "profile_sha256": "854518bef60079f39276cc455deab4b2fb307eea9b718275a42fbb1928b625c8"
+          },
+          "equal": false
+        },
+        "stationary": {
+          "R1": {
+            "profile_indexed_size": 1,
+            "profile_set_size": 1,
+            "profile_sha256": "d87a5186f4e6fe8be9ce7264d1fabfb8e61f3e61f1d11b1843c813ad4276c307"
+          },
+          "R2": {
+            "profile_indexed_size": 1,
+            "profile_set_size": 1,
+            "profile_sha256": "feea46361b0098ab9dec3ba318920fb26c8b8e55580f11bed32853e855de823a"
+          },
+          "equal": false
+        }
+      },
+      "arbitrary_costs": {
+        "T1": {
+          "R1": {
+            "bits": 0,
+            "layer_counts": [
+              1,
+              1
+            ],
+            "max_layer_states": 1,
+            "mode": "layered_T1",
+            "table_states": 2
+          },
+          "R2": {
+            "bits": 0,
+            "layer_counts": [
+              1,
+              1
+            ],
+            "max_layer_states": 1,
+            "mode": "layered_T1",
+            "table_states": 2
+          },
+          "equal_bits": true,
+          "equal_states": true
+        },
+        "T2": {
+          "R1": {
+            "bits": 0,
+            "layer_counts": [
+              1,
+              1,
+              1
+            ],
+            "max_layer_states": 1,
+            "mode": "layered_T2",
+            "table_states": 3
+          },
+          "R2": {
+            "bits": 0,
+            "layer_counts": [
+              1,
+              1,
+              1
+            ],
+            "max_layer_states": 1,
+            "mode": "layered_T2",
+            "table_states": 3
+          },
+          "equal_bits": true,
+          "equal_states": true
+        },
+        "T3": {
+          "R1": {
+            "bits": 0,
+            "layer_counts": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "max_layer_states": 1,
+            "mode": "layered_T3",
+            "table_states": 4
+          },
+          "R2": {
+            "bits": 0,
+            "layer_counts": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "max_layer_states": 1,
+            "mode": "layered_T3",
+            "table_states": 4
+          },
+          "equal_bits": true,
+          "equal_states": true
+        },
+        "T4": {
+          "R1": {
+            "bits": 0,
+            "layer_counts": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "max_layer_states": 1,
+            "mode": "layered_T4",
+            "table_states": 5
+          },
+          "R2": {
+            "bits": 0,
+            "layer_counts": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "max_layer_states": 1,
+            "mode": "layered_T4",
+            "table_states": 5
+          },
+          "equal_bits": true,
+          "equal_states": true
+        },
+        "stationary": {
+          "R1": {
+            "bits": 0,
+            "mode": "stationary",
+            "states": 1,
+            "table_states": 1
+          },
+          "R2": {
+            "bits": 2,
+            "mode": "stationary",
+            "states": 3,
+            "table_states": 3
+          },
+          "equal_bits": false,
+          "equal_states": false
+        }
+      },
+      "environment": "E_full",
+      "full_interface_arbitrary_cost": {
+        "R1": {
+          "bits": 0,
+          "mode": "stationary",
+          "states": 1,
+          "table_states": 1
+        },
+        "R2": {
+          "bits": 2,
+          "mode": "stationary",
+          "states": 3,
+          "table_states": 3
+        }
+      },
+      "full_interface_response_equal": false,
+      "full_interface_response_profiles": {
+        "R1": {
+          "profile_indexed_size": 1,
+          "profile_set_size": 1,
+          "profile_sha256": "d87a5186f4e6fe8be9ce7264d1fabfb8e61f3e61f1d11b1843c813ad4276c307"
+        },
+        "R2": {
+          "profile_indexed_size": 1,
+          "profile_set_size": 1,
+          "profile_sha256": "feea46361b0098ab9dec3ba318920fb26c8b8e55580f11bed32853e855de823a"
+        }
+      },
+      "label": "const0_vs_delay2_finite_horizon",
+      "quotient_costs": {
+        "R1": {
+          "best_partitions": [
+            [
+              0
+            ]
+          ],
+          "min_bits": 0,
+          "min_reachable_states": 1,
+          "quotient_count": 1,
+          "valid_count": 1
+        },
+        "R2": {
+          "best_partitions": [
+            [
+              0,
+              1,
+              2
+            ]
+          ],
+          "min_bits": 2,
+          "min_reachable_states": 3,
+          "quotient_count": 1,
+          "valid_count": 1
+        }
+      },
+      "regions": {
+        "R1": "R_const0_1state",
+        "R2": "R_delay2"
+      }
+    },
+    "fixed_initial_set_pair": {
+      "E_response_profiles": {
+        "T1": {
+          "R1": {
+            "profile_indexed_size": 1,
+            "profile_set_size": 1,
+            "profile_sha256": "53ac9d0edd8e0b44f934135e4910a04d1e402fd6ed32c013ac5e70e8cf7fe023"
+          },
+          "R2": {
+            "profile_indexed_size": 1,
+            "profile_set_size": 1,
+            "profile_sha256": "53ac9d0edd8e0b44f934135e4910a04d1e402fd6ed32c013ac5e70e8cf7fe023"
+          },
+          "equal": true
+        },
+        "T2": {
+          "R1": {
+            "profile_indexed_size": 1,
+            "profile_set_size": 1,
+            "profile_sha256": "a69a965854ec0721e1e052b791166c6eb9fa8ee94ebb79babe2976d3e61b7f83"
+          },
+          "R2": {
+            "profile_indexed_size": 1,
+            "profile_set_size": 1,
+            "profile_sha256": "a69a965854ec0721e1e052b791166c6eb9fa8ee94ebb79babe2976d3e61b7f83"
+          },
+          "equal": true
+        },
+        "stationary": {
+          "R1": {
+            "profile_indexed_size": 1,
+            "profile_set_size": 1,
+            "profile_sha256": "d87a5186f4e6fe8be9ce7264d1fabfb8e61f3e61f1d11b1843c813ad4276c307"
+          },
+          "R2": {
+            "profile_indexed_size": 1,
+            "profile_set_size": 1,
+            "profile_sha256": "d87a5186f4e6fe8be9ce7264d1fabfb8e61f3e61f1d11b1843c813ad4276c307"
+          },
+          "equal": true
+        }
+      },
+      "arbitrary_costs": {
+        "T1": {
+          "R1": {
+            "bits": 0,
+            "layer_counts": [
+              1,
+              1
+            ],
+            "max_layer_states": 1,
+            "mode": "layered_T1",
+            "table_states": 2
+          },
+          "R2": {
+            "bits": 0,
+            "layer_counts": [
+              1,
+              1
+            ],
+            "max_layer_states": 1,
+            "mode": "layered_T1",
+            "table_states": 2
+          },
+          "equal_bits": true,
+          "equal_states": true
+        },
+        "T2": {
+          "R1": {
+            "bits": 0,
+            "layer_counts": [
+              1,
+              1,
+              1
+            ],
+            "max_layer_states": 1,
+            "mode": "layered_T2",
+            "table_states": 3
+          },
+          "R2": {
+            "bits": 0,
+            "layer_counts": [
+              1,
+              1,
+              1
+            ],
+            "max_layer_states": 1,
+            "mode": "layered_T2",
+            "table_states": 3
+          },
+          "equal_bits": true,
+          "equal_states": true
+        },
+        "stationary": {
+          "R1": {
+            "bits": 0,
+            "mode": "stationary",
+            "states": 1,
+            "table_states": 1
+          },
+          "R2": {
+            "bits": 0,
+            "mode": "stationary",
+            "states": 1,
+            "table_states": 1
+          },
+          "equal_bits": true,
+          "equal_states": true
+        }
+      },
+      "environment": "E_full",
+      "full_interface_arbitrary_cost": {
+        "R1": {
+          "bits": 0,
+          "mode": "stationary",
+          "states": 1,
+          "table_states": 1
+        },
+        "R2": {
+          "bits": 0,
+          "mode": "stationary",
+          "states": 1,
+          "table_states": 1
+        }
+      },
+      "full_interface_response_equal": true,
+      "full_interface_response_profiles": {
+        "R1": {
+          "profile_indexed_size": 1,
+          "profile_set_size": 1,
+          "profile_sha256": "d87a5186f4e6fe8be9ce7264d1fabfb8e61f3e61f1d11b1843c813ad4276c307"
+        },
+        "R2": {
+          "profile_indexed_size": 1,
+          "profile_set_size": 1,
+          "profile_sha256": "d87a5186f4e6fe8be9ce7264d1fabfb8e61f3e61f1d11b1843c813ad4276c307"
+        }
+      },
+      "label": "fixed_initial_set_const0_vs_two_consts",
+      "quotient_costs": {
+        "R1": {
+          "best_partitions": [
+            [
+              0
+            ]
+          ],
+          "min_bits": 0,
+          "min_reachable_states": 1,
+          "quotient_count": 1,
+          "valid_count": 1
+        },
+        "R2": {
+          "best_partitions": [
+            [
+              0,
+              1
+            ]
+          ],
+          "min_bits": 0,
+          "min_reachable_states": 1,
+          "quotient_count": 1,
+          "valid_count": 1
+        }
+      },
+      "regions": {
+        "R1": "R_const0_1state",
+        "R2": "R_two_consts"
+      }
+    },
+    "hidden_initial_state_pair": {
+      "bounded_search_full_Q0": {
+        "R1": {
+          "feasible_signature_sha256": "60b898734ba2279982d2cb0afa3288076e53a296c7f4cec0ca7a526220063c23",
+          "feasible_table_count": 57,
+          "max_states_searched": 2,
+          "min_example": {
+            "assignment": [
+              0
+            ],
+            "n": 1,
+            "next": [
+              0,
+              0
+            ],
+            "out": [
+              "0",
+              "0"
+            ]
+          },
+          "min_persistent_bits": 0,
+          "min_reachable_states": 1,
+          "per_state_table_count": {
+            "1": {
+              "feasible_tables": 1,
+              "min_persistent_bits": 0,
+              "min_reachable_states": 1,
+              "tables_checked": 4
+            },
+            "2": {
+              "feasible_tables": 56,
+              "min_persistent_bits": 0,
+              "min_reachable_states": 1,
+              "tables_checked": 256
+            }
+          }
+        },
+        "R2": {
+          "feasible_signature_sha256": "09c9438bfb794c7ace55c7418e77b357a736357f9fe04c6acade1ab8b5095acb",
+          "feasible_table_count": 12,
+          "max_states_searched": 2,
+          "min_example": {
+            "assignment": [
+              1
+            ],
+            "n": 2,
+            "next": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "out": [
+              "0",
+              "1",
+              "0",
+              "0"
+            ]
+          },
+          "min_persistent_bits": 1,
+          "min_reachable_states": 2,
+          "per_state_table_count": {
+            "1": {
+              "feasible_tables": 0,
+              "min_persistent_bits": null,
+              "min_reachable_states": null,
+              "tables_checked": 4
+            },
+            "2": {
+              "feasible_tables": 12,
+              "min_persistent_bits": 1,
+              "min_reachable_states": 2,
+              "tables_checked": 256
+            }
+          }
+        }
+      },
+      "environment": {
+        "external_inputs": [
+          "0"
+        ],
+        "external_outputs": [
+          "0",
+          "1"
+        ],
+        "initial": [
+          "'q0'",
+          "'q1'"
+        ],
+        "interface_inputs": [
+          "0",
+          "1"
+        ],
+        "interface_output": [
+          [
+            "'q0'",
+            "0",
+            "0"
+          ],
+          [
+            "'q1'",
+            "0",
+            "1"
+          ]
+        ],
+        "interface_outputs": [
+          "0",
+          "1"
+        ],
+        "name": "E_multi_init",
+        "observation": [
+          [
+            "'q0'",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "'q0'",
+            "0",
+            "1",
+            "1"
+          ],
+          [
+            "'q1'",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "'q1'",
+            "0",
+            "1",
+            "1"
+          ]
+        ],
+        "states": [
+          "'q0'",
+          "'q1'"
+        ],
+        "transition": [
+          [
+            "'q0'",
+            "0",
+            "0",
+            "'q0'"
+          ],
+          [
+            "'q0'",
+            "0",
+            "1",
+            "'q0'"
+          ],
+          [
+            "'q1'",
+            "0",
+            "0",
+            "'q1'"
+          ],
+          [
+            "'q1'",
+            "0",
+            "1",
+            "'q1'"
+          ]
+        ]
+      },
+      "exact_arbitrary_bits_full_Q0": {
+        "R1": 0,
+        "R2": 1
+      },
+      "full_declared_Q0_response_equal": false,
+      "full_profile_summaries": {
+        "R1": {
+          "profile_indexed_size": 1,
+          "profile_set_size": 1,
+          "profile_sha256": "f0649b6f14db002536b1f3bf1f54f43ebd8c5fcc2f2407b7950b9b15bf72b539"
+        },
+        "R2": {
+          "profile_indexed_size": 1,
+          "profile_set_size": 1,
+          "profile_sha256": "9c1e319a18d740760407ea1b417e128849e95c3762cb1cc2d5e5b2f773c0faff"
+        }
+      },
+      "identity_replacement_validity": {
+        "R1": {
+          "counterexample": null,
+          "environment_states_reachable": 2,
+          "persistent_bits": 0,
+          "product_states_reachable": 2,
+          "replacement_states_reachable": 1,
+          "valid": true
+        },
+        "R2": {
+          "counterexample": null,
+          "environment_states_reachable": 2,
+          "persistent_bits": 1,
+          "product_states_reachable": 3,
+          "replacement_states_reachable": 2,
+          "valid": true
+        }
+      },
+      "label": "hidden_environment_initial_state",
+      "one_state_search_full_Q0": {
+        "R1": {
+          "checked": 4,
+          "exact_zero_bits": true,
+          "valid_count": 1,
+          "valid_output_maps": [
+            {
+              "0": 0,
+              "1": 0
+            }
+          ]
+        },
+        "R2": {
+          "checked": 4,
+          "exact_zero_bits": false,
+          "valid_count": 0,
+          "valid_output_maps": []
+        }
+      },
+      "q0_only_response_equal": true,
+      "q0_profile_summaries": {
+        "R1": {
+          "profile_indexed_size": 1,
+          "profile_set_size": 1,
+          "profile_sha256": "fff9d5d27e8cfbb79e6c8d7e00f8ae3e42b41f0dbdf302d27e10991775769707"
+        },
+        "R2": {
+          "profile_indexed_size": 1,
+          "profile_set_size": 1,
+          "profile_sha256": "fff9d5d27e8cfbb79e6c8d7e00f8ae3e42b41f0dbdf302d27e10991775769707"
+        }
+      },
+      "regions": {
+        "R1": {
+          "initial": [
+            "0"
+          ],
+          "inputs": [
+            "0",
+            "1"
+          ],
+          "name": "R_const0_1state",
+          "output": [
+            [
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "1",
+              "0"
+            ]
+          ],
+          "outputs": [
+            "0",
+            "1"
+          ],
+          "states": [
+            "0"
+          ],
+          "transition": [
+            [
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "1",
+              "0"
+            ]
+          ]
+        },
+        "R2": {
+          "initial": [
+            "0"
+          ],
+          "inputs": [
+            "0",
+            "1"
+          ],
+          "name": "R_delayed_switch",
+          "output": [
+            [
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "1",
+              "0"
+            ],
+            [
+              "1",
+              "0",
+              "1"
+            ],
+            [
+              "1",
+              "1",
+              "1"
+            ]
+          ],
+          "outputs": [
+            "0",
+            "1"
+          ],
+          "states": [
+            "0",
+            "1"
+          ],
+          "transition": [
+            [
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "1",
+              "1"
+            ],
+            [
+              "1",
+              "0",
+              "1"
+            ],
+            [
+              "1",
+              "1",
+              "1"
+            ]
+          ]
+        }
+      }
+    },
+    "parity_pair": {
+      "E_response_profiles": {
+        "T1": {
+          "R1": {
+            "profile_indexed_size": 1,
+            "profile_set_size": 1,
+            "profile_sha256": "f0c5e2dc87b4eea15e172f1fd8f2e3df1d80f295b4f80622a338c7336b4617b1"
+          },
+          "R2": {
+            "profile_indexed_size": 1,
+            "profile_set_size": 1,
+            "profile_sha256": "f0c5e2dc87b4eea15e172f1fd8f2e3df1d80f295b4f80622a338c7336b4617b1"
+          },
+          "equal": true
+        },
+        "T2": {
+          "R1": {
+            "profile_indexed_size": 1,
+            "profile_set_size": 1,
+            "profile_sha256": "cd3186212eac2f98e701ca03a6e651c722e592f97d26f5aed83475e8beed19b9"
+          },
+          "R2": {
+            "profile_indexed_size": 1,
+            "profile_set_size": 1,
+            "profile_sha256": "cd3186212eac2f98e701ca03a6e651c722e592f97d26f5aed83475e8beed19b9"
+          },
+          "equal": true
+        },
+        "T3": {
+          "R1": {
+            "profile_indexed_size": 1,
+            "profile_set_size": 1,
+            "profile_sha256": "5017caa9cebff940766a0f26a38588177ef9cca3e3955047b0f0193bf8158d65"
+          },
+          "R2": {
+            "profile_indexed_size": 1,
+            "profile_set_size": 1,
+            "profile_sha256": "5017caa9cebff940766a0f26a38588177ef9cca3e3955047b0f0193bf8158d65"
+          },
+          "equal": true
+        },
+        "stationary": {
+          "R1": {
+            "profile_indexed_size": 1,
+            "profile_set_size": 1,
+            "profile_sha256": "a91088c7eba1e86f13b3faef942a962f07d0b065e02eb926cc7a1af548e908db"
+          },
+          "R2": {
+            "profile_indexed_size": 1,
+            "profile_set_size": 1,
+            "profile_sha256": "a91088c7eba1e86f13b3faef942a962f07d0b065e02eb926cc7a1af548e908db"
+          },
+          "equal": true
+        }
+      },
+      "arbitrary_costs": {
+        "T1": {
+          "R1": {
+            "bits": 0,
+            "layer_counts": [
+              1,
+              1
+            ],
+            "max_layer_states": 1,
+            "mode": "layered_T1",
+            "table_states": 2
+          },
+          "R2": {
+            "bits": 0,
+            "layer_counts": [
+              1,
+              1
+            ],
+            "max_layer_states": 1,
+            "mode": "layered_T1",
+            "table_states": 2
+          },
+          "equal_bits": true,
+          "equal_states": true
+        },
+        "T2": {
+          "R1": {
+            "bits": 0,
+            "layer_counts": [
+              1,
+              1,
+              1
+            ],
+            "max_layer_states": 1,
+            "mode": "layered_T2",
+            "table_states": 3
+          },
+          "R2": {
+            "bits": 0,
+            "layer_counts": [
+              1,
+              1,
+              1
+            ],
+            "max_layer_states": 1,
+            "mode": "layered_T2",
+            "table_states": 3
+          },
+          "equal_bits": true,
+          "equal_states": true
+        },
+        "T3": {
+          "R1": {
+            "bits": 0,
+            "layer_counts": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "max_layer_states": 1,
+            "mode": "layered_T3",
+            "table_states": 4
+          },
+          "R2": {
+            "bits": 0,
+            "layer_counts": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "max_layer_states": 1,
+            "mode": "layered_T3",
+            "table_states": 4
+          },
+          "equal_bits": true,
+          "equal_states": true
+        },
+        "stationary": {
+          "R1": {
+            "bits": 1,
+            "mode": "stationary",
+            "states": 2,
+            "table_states": 2
+          },
+          "R2": {
+            "bits": 1,
+            "mode": "stationary",
+            "states": 2,
+            "table_states": 2
+          },
+          "equal_bits": true,
+          "equal_states": true
+        }
+      },
+      "environment": "E_parity_coarse_single",
+      "explicit_singleton_replacements": {
+        "R1": {
+          "counterexample": null,
+          "environment_states_reachable": 1,
+          "persistent_bits": 1,
+          "product_states_reachable": 2,
+          "replacement_states_reachable": 2,
+          "valid": true
+        },
+        "R2": {
+          "counterexample": null,
+          "environment_states_reachable": 1,
+          "persistent_bits": 1,
+          "product_states_reachable": 2,
+          "replacement_states_reachable": 2,
+          "valid": true
+        }
+      },
+      "full_interface_arbitrary_cost": {
+        "R1": {
+          "bits": 1,
+          "mode": "stationary",
+          "states": 2,
+          "table_states": 2
+        },
+        "R2": {
+          "bits": 2,
+          "mode": "stationary",
+          "states": 4,
+          "table_states": 4
+        }
+      },
+      "full_interface_response_equal": false,
+      "full_interface_response_profiles": {
+        "R1": {
+          "profile_indexed_size": 1,
+          "profile_set_size": 1,
+          "profile_sha256": "a91088c7eba1e86f13b3faef942a962f07d0b065e02eb926cc7a1af548e908db"
+        },
+        "R2": {
+          "profile_indexed_size": 1,
+          "profile_set_size": 1,
+          "profile_sha256": "2b8c2c8d878f47c6ad9a6ecd709cdbba79cc6ec00d507236f74196f80ff79d5c"
+        }
+      },
+      "label": "parity2_vs_parity4_parity_observation",
+      "quotient_costs": {
+        "R1": {
+          "best_partitions": [
+            [
+              0,
+              1
+            ]
+          ],
+          "min_bits": 1,
+          "min_reachable_states": 2,
+          "quotient_count": 1,
+          "valid_count": 1
+        },
+        "R2": {
+          "best_partitions": [
+            [
+              0,
+              1,
+              2,
+              3
+            ]
+          ],
+          "min_bits": 2,
+          "min_reachable_states": 4,
+          "quotient_count": 1,
+          "valid_count": 1
+        }
+      },
+      "regions": {
+        "R1": "R_parity2",
+        "R2": "R_parity4"
+      }
+    },
+    "phase_mask_pair": {
+      "E_response_profiles": {
+        "T1": {
+          "R1": {
+            "profile_indexed_size": 1,
+            "profile_set_size": 1,
+            "profile_sha256": "53ac9d0edd8e0b44f934135e4910a04d1e402fd6ed32c013ac5e70e8cf7fe023"
+          },
+          "R2": {
+            "profile_indexed_size": 1,
+            "profile_set_size": 1,
+            "profile_sha256": "53ac9d0edd8e0b44f934135e4910a04d1e402fd6ed32c013ac5e70e8cf7fe023"
+          },
+          "equal": true
+        },
+        "T2": {
+          "R1": {
+            "profile_indexed_size": 1,
+            "profile_set_size": 1,
+            "profile_sha256": "a69a965854ec0721e1e052b791166c6eb9fa8ee94ebb79babe2976d3e61b7f83"
+          },
+          "R2": {
+            "profile_indexed_size": 1,
+            "profile_set_size": 1,
+            "profile_sha256": "a69a965854ec0721e1e052b791166c6eb9fa8ee94ebb79babe2976d3e61b7f83"
+          },
+          "equal": true
+        },
+        "T3": {
+          "R1": {
+            "profile_indexed_size": 1,
+            "profile_set_size": 1,
+            "profile_sha256": "7f930ea8845e591d07c3cbaf690e5ab1b5fc103a0561277c41ad86057083d175"
+          },
+          "R2": {
+            "profile_indexed_size": 1,
+            "profile_set_size": 1,
+            "profile_sha256": "7f930ea8845e591d07c3cbaf690e5ab1b5fc103a0561277c41ad86057083d175"
+          },
+          "equal": true
+        },
+        "stationary": {
+          "R1": {
+            "profile_indexed_size": 1,
+            "profile_set_size": 1,
+            "profile_sha256": "d87a5186f4e6fe8be9ce7264d1fabfb8e61f3e61f1d11b1843c813ad4276c307"
+          },
+          "R2": {
+            "profile_indexed_size": 1,
+            "profile_set_size": 1,
+            "profile_sha256": "d87a5186f4e6fe8be9ce7264d1fabfb8e61f3e61f1d11b1843c813ad4276c307"
+          },
+          "equal": true
+        }
+      },
+      "bounded_search": {
+        "R1": {
+          "feasible_signature_sha256": "580bb00fc91aaf17e28f55a42ef01d92fa4e3309150ed4e3dff0095518355b37",
+          "feasible_table_count": 47,
+          "max_states_searched": 2,
+          "min_example": {
+            "assignment": [
+              0
+            ],
+            "n": 1,
+            "next": [
+              0,
+              0
+            ],
+            "out": [
+              "0",
+              "0"
+            ]
+          },
+          "min_persistent_bits": 0,
+          "min_reachable_states": 1,
+          "per_state_table_count": {
+            "1": {
+              "feasible_tables": 1,
+              "min_persistent_bits": 0,
+              "min_reachable_states": 1,
+              "tables_checked": 4
+            },
+            "2": {
+              "feasible_tables": 46,
+              "min_persistent_bits": 0,
+              "min_reachable_states": 1,
+              "tables_checked": 256
+            }
+          }
+        },
+        "R2": {
+          "feasible_signature_sha256": "580bb00fc91aaf17e28f55a42ef01d92fa4e3309150ed4e3dff0095518355b37",
+          "feasible_table_count": 47,
+          "max_states_searched": 2,
+          "min_example": {
+            "assignment": [
+              0
+            ],
+            "n": 1,
+            "next": [
+              0,
+              0
+            ],
+            "out": [
+              "0",
+              "0"
+            ]
+          },
+          "min_persistent_bits": 0,
+          "min_reachable_states": 1,
+          "per_state_table_count": {
+            "1": {
+              "feasible_tables": 1,
+              "min_persistent_bits": 0,
+              "min_reachable_states": 1,
+              "tables_checked": 4
+            },
+            "2": {
+              "feasible_tables": 46,
+              "min_persistent_bits": 0,
+              "min_reachable_states": 1,
+              "tables_checked": 256
+            }
+          }
+        }
+      },
+      "bounded_search_feasible_sets_equal": true,
+      "environment": {
+        "external_inputs": [
+          "0",
+          "1"
+        ],
+        "external_outputs": [
+          "0",
+          "1"
+        ],
+        "initial": [
+          "0"
+        ],
+        "interface_inputs": [
+          "0",
+          "1"
+        ],
+        "interface_output": [
+          [
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "1",
+            "1"
+          ]
+        ],
+        "interface_outputs": [
+          "0",
+          "1"
+        ],
+        "name": "E_phase_mask",
+        "observation": [
+          [
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1",
+            "1"
+          ],
+          [
+            "0",
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1",
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "1",
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "1",
+            "1",
+            "0"
+          ]
+        ],
+        "states": [
+          "0",
+          "1"
+        ],
+        "transition": [
+          [
+            "0",
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "0",
+            "1",
+            "1"
+          ],
+          [
+            "0",
+            "1",
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "1",
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "1",
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "1",
+            "1",
+            "0"
+          ]
+        ]
+      },
+      "full_interface_arbitrary_cost": {
+        "R1": {
+          "bits": 0,
+          "mode": "stationary",
+          "states": 1,
+          "table_states": 1
+        },
+        "R2": {
+          "bits": 1,
+          "mode": "stationary",
+          "states": 2,
+          "table_states": 2
+        }
+      },
+      "full_interface_response_equal": false,
+      "label": "phase_masked_partial_observation",
+      "one_state_search": {
+        "R1": {
+          "checked": 4,
+          "exact_zero_bits": true,
+          "valid_count": 1,
+          "valid_output_maps": [
+            {
+              "0": 0,
+              "1": 0
+            }
+          ]
+        },
+        "R2": {
+          "checked": 4,
+          "exact_zero_bits": true,
+          "valid_count": 1,
+          "valid_output_maps": [
+            {
+              "0": 0,
+              "1": 0
+            }
+          ]
+        }
+      },
+      "quotient_costs": {
+        "R1": {
+          "best_partitions": [
+            [
+              0
+            ]
+          ],
+          "min_bits": 0,
+          "min_reachable_states": 1,
+          "quotient_count": 1,
+          "valid_count": 1
+        },
+        "R2": {
+          "best_partitions": [
+            [
+              0,
+              1
+            ]
+          ],
+          "min_bits": 1,
+          "min_reachable_states": 2,
+          "quotient_count": 1,
+          "valid_count": 1
+        }
+      },
+      "regions": {
+        "R1": {
+          "initial": [
+            "0"
+          ],
+          "inputs": [
+            "0",
+            "1"
+          ],
+          "name": "R_const0_1state",
+          "output": [
+            [
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "1",
+              "0"
+            ]
+          ],
+          "outputs": [
+            "0",
+            "1"
+          ],
+          "states": [
+            "0"
+          ],
+          "transition": [
+            [
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "1",
+              "0"
+            ]
+          ]
+        },
+        "R2": {
+          "initial": [
+            "0"
+          ],
+          "inputs": [
+            "0",
+            "1"
+          ],
+          "name": "R_toggle_visible",
+          "output": [
+            [
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "1",
+              "0"
+            ],
+            [
+              "1",
+              "0",
+              "1"
+            ],
+            [
+              "1",
+              "1",
+              "1"
+            ]
+          ],
+          "outputs": [
+            "0",
+            "1"
+          ],
+          "states": [
+            "0",
+            "1"
+          ],
+          "transition": [
+            [
+              "0",
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1",
+              "1"
+            ],
+            [
+              "1",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "1",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    "unobserved_port_pair": {
+      "E_response_profiles": {
+        "T1": {
+          "R1": {
+            "profile_indexed_size": 1,
+            "profile_set_size": 1,
+            "profile_sha256": "f0c5e2dc87b4eea15e172f1fd8f2e3df1d80f295b4f80622a338c7336b4617b1"
+          },
+          "R2": {
+            "profile_indexed_size": 1,
+            "profile_set_size": 1,
+            "profile_sha256": "f0c5e2dc87b4eea15e172f1fd8f2e3df1d80f295b4f80622a338c7336b4617b1"
+          },
+          "equal": true
+        },
+        "T2": {
+          "R1": {
+            "profile_indexed_size": 1,
+            "profile_set_size": 1,
+            "profile_sha256": "d963e5c39207e1f2cb5ab04b34aed1c1274506d92787fff94ed3c368184626c0"
+          },
+          "R2": {
+            "profile_indexed_size": 1,
+            "profile_set_size": 1,
+            "profile_sha256": "d963e5c39207e1f2cb5ab04b34aed1c1274506d92787fff94ed3c368184626c0"
+          },
+          "equal": true
+        },
+        "stationary": {
+          "R1": {
+            "profile_indexed_size": 1,
+            "profile_set_size": 1,
+            "profile_sha256": "fff9d5d27e8cfbb79e6c8d7e00f8ae3e42b41f0dbdf302d27e10991775769707"
+          },
+          "R2": {
+            "profile_indexed_size": 1,
+            "profile_set_size": 1,
+            "profile_sha256": "fff9d5d27e8cfbb79e6c8d7e00f8ae3e42b41f0dbdf302d27e10991775769707"
+          },
+          "equal": true
+        }
+      },
+      "arbitrary_costs": {
+        "T1": {
+          "R1": {
+            "bits": 0,
+            "layer_counts": [
+              1,
+              1
+            ],
+            "max_layer_states": 1,
+            "mode": "layered_T1",
+            "table_states": 2
+          },
+          "R2": {
+            "bits": 0,
+            "layer_counts": [
+              1,
+              1
+            ],
+            "max_layer_states": 1,
+            "mode": "layered_T1",
+            "table_states": 2
+          },
+          "equal_bits": true,
+          "equal_states": true
+        },
+        "T2": {
+          "R1": {
+            "bits": 0,
+            "layer_counts": [
+              1,
+              1,
+              1
+            ],
+            "max_layer_states": 1,
+            "mode": "layered_T2",
+            "table_states": 3
+          },
+          "R2": {
+            "bits": 0,
+            "layer_counts": [
+              1,
+              1,
+              1
+            ],
+            "max_layer_states": 1,
+            "mode": "layered_T2",
+            "table_states": 3
+          },
+          "equal_bits": true,
+          "equal_states": true
+        },
+        "stationary": {
+          "R1": {
+            "bits": 0,
+            "mode": "stationary",
+            "states": 1,
+            "table_states": 1
+          },
+          "R2": {
+            "bits": 0,
+            "mode": "stationary",
+            "states": 1,
+            "table_states": 1
+          },
+          "equal_bits": true,
+          "equal_states": true
+        }
+      },
+      "bounded_search": {
+        "R1": {
+          "feasible_signature_sha256": "ebb3bddaf2af267c75b716540b1e1f72c4ab6b01bc8d7828db8d78754c6bf16b",
+          "feasible_table_count": 260,
+          "max_states_searched": 2,
+          "min_example": {
+            "assignment": [
+              0
+            ],
+            "n": 1,
+            "next": [
+              0,
+              0
+            ],
+            "out": [
+              "0",
+              "0"
+            ]
+          },
+          "min_persistent_bits": 0,
+          "min_reachable_states": 1,
+          "per_state_table_count": {
+            "1": {
+              "feasible_tables": 4,
+              "min_persistent_bits": 0,
+              "min_reachable_states": 1,
+              "tables_checked": 4
+            },
+            "2": {
+              "feasible_tables": 256,
+              "min_persistent_bits": 0,
+              "min_reachable_states": 1,
+              "tables_checked": 256
+            }
+          }
+        },
+        "R2": {
+          "feasible_signature_sha256": "ebb3bddaf2af267c75b716540b1e1f72c4ab6b01bc8d7828db8d78754c6bf16b",
+          "feasible_table_count": 260,
+          "max_states_searched": 2,
+          "min_example": {
+            "assignment": [
+              0
+            ],
+            "n": 1,
+            "next": [
+              0,
+              0
+            ],
+            "out": [
+              "0",
+              "0"
+            ]
+          },
+          "min_persistent_bits": 0,
+          "min_reachable_states": 1,
+          "per_state_table_count": {
+            "1": {
+              "feasible_tables": 4,
+              "min_persistent_bits": 0,
+              "min_reachable_states": 1,
+              "tables_checked": 4
+            },
+            "2": {
+              "feasible_tables": 256,
+              "min_persistent_bits": 0,
+              "min_reachable_states": 1,
+              "tables_checked": 256
+            }
+          }
+        }
+      },
+      "bounded_search_feasible_sets_equal": true,
+      "environment": "E_empty_fixed0",
+      "full_interface_arbitrary_cost": {
+        "R1": {
+          "bits": 0,
+          "mode": "stationary",
+          "states": 1,
+          "table_states": 1
+        },
+        "R2": {
+          "bits": 1,
+          "mode": "stationary",
+          "states": 2,
+          "table_states": 2
+        }
+      },
+      "full_interface_response_equal": false,
+      "full_interface_response_profiles": {
+        "R1": {
+          "profile_indexed_size": 1,
+          "profile_set_size": 1,
+          "profile_sha256": "d87a5186f4e6fe8be9ce7264d1fabfb8e61f3e61f1d11b1843c813ad4276c307"
+        },
+        "R2": {
+          "profile_indexed_size": 1,
+          "profile_set_size": 1,
+          "profile_sha256": "8e5b6ffc38fe19b1044d18fed351e46ff7b1494a38dc9623b2ba2170781d44a1"
+        }
+      },
+      "label": "const0_vs_toggle_unusedport_unobserved_port",
+      "quotient_costs": {
+        "R1": {
+          "best_partitions": [
+            [
+              0
+            ]
+          ],
+          "min_bits": 0,
+          "min_reachable_states": 1,
+          "quotient_count": 1,
+          "valid_count": 1
+        },
+        "R2": {
+          "best_partitions": [
+            [
+              0,
+              1
+            ]
+          ],
+          "min_bits": 1,
+          "min_reachable_states": 2,
+          "quotient_count": 1,
+          "valid_count": 1
+        }
+      },
+      "regions": {
+        "R1": "R_const0_1state",
+        "R2": "R_toggle_unusedport"
+      }
+    },
+    "varying_initial_set_pair": {
+      "costs": {
+        "T1": {
+          "R1": {
+            "bits": 0,
+            "layer_counts": [
+              1,
+              1
+            ],
+            "max_layer_states": 1,
+            "mode": "layered_T1",
+            "table_states": 2
+          },
+          "R2": {
+            "bits": 1,
+            "layer_counts": [
+              2,
+              1
+            ],
+            "max_layer_states": 2,
+            "mode": "layered_T1",
+            "table_states": 3
+          }
+        },
+        "T2": {
+          "R1": {
+            "bits": 0,
+            "layer_counts": [
+              1,
+              1,
+              1
+            ],
+            "max_layer_states": 1,
+            "mode": "layered_T2",
+            "table_states": 3
+          },
+          "R2": {
+            "bits": 1,
+            "layer_counts": [
+              2,
+              2,
+              1
+            ],
+            "max_layer_states": 2,
+            "mode": "layered_T2",
+            "table_states": 5
+          }
+        },
+        "stationary": {
+          "R1": {
+            "bits": 0,
+            "mode": "stationary",
+            "states": 1,
+            "table_states": 1
+          },
+          "R2": {
+            "bits": 1,
+            "mode": "stationary",
+            "states": 2,
+            "table_states": 2
+          }
+        }
+      },
+      "label": "varying_initial_set_all_states",
+      "profiles": {
+        "R1": {
+          "profile_indexed_size": 1,
+          "profile_set_size": 1,
+          "profile_sha256": "d87a5186f4e6fe8be9ce7264d1fabfb8e61f3e61f1d11b1843c813ad4276c307"
+        },
+        "R2": {
+          "profile_indexed_size": 2,
+          "profile_set_size": 2,
+          "profile_sha256": "1168da457a517c7f877739b0831e63d1212edb211d7e1791c8410929e2d92590"
+        },
+        "equal": false
+      },
+      "quotient_costs": {
+        "R1_fixed": {
+          "best_partitions": [
+            [
+              0
+            ]
+          ],
+          "min_bits": 0,
+          "min_reachable_states": 1,
+          "quotient_count": 1,
+          "valid_count": 1
+        },
+        "R2_fixed": {
+          "best_partitions": [
+            [
+              0,
+              1
+            ]
+          ],
+          "min_bits": 0,
+          "min_reachable_states": 1,
+          "quotient_count": 1,
+          "valid_count": 1
+        },
+        "R2_varying": {
+          "best_partitions": [
+            [
+              0,
+              1
+            ]
+          ],
+          "min_bits": 1,
+          "min_reachable_states": 2,
+          "quotient_count": 1,
+          "valid_count": 1
+        }
+      }
+    }
+  },
+  "fixture_tables": {
+    "E_empty_fixed0": {
+      "external_inputs": [
+        "0"
+      ],
+      "external_outputs": [
+        "0"
+      ],
+      "initial": [
+        "0"
+      ],
+      "interface_inputs": [
+        "0",
+        "1"
+      ],
+      "interface_output": [
+        [
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "interface_outputs": [
+        "0",
+        "1"
+      ],
+      "name": "E_empty_fixed0",
+      "observation": [
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "1",
+          "0"
+        ]
+      ],
+      "states": [
+        "0"
+      ],
+      "transition": [
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "1",
+          "0"
+        ]
+      ]
+    },
+    "E_full": {
+      "external_inputs": [
+        "0",
+        "1"
+      ],
+      "external_outputs": [
+        "0",
+        "1"
+      ],
+      "initial": [
+        "0"
+      ],
+      "interface_inputs": [
+        "0",
+        "1"
+      ],
+      "interface_output": [
+        [
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1",
+          "1"
+        ]
+      ],
+      "interface_outputs": [
+        "0",
+        "1"
+      ],
+      "name": "E_full",
+      "observation": [
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "1",
+          "1"
+        ],
+        [
+          "0",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1",
+          "1",
+          "1"
+        ]
+      ],
+      "states": [
+        "0"
+      ],
+      "transition": [
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1",
+          "1",
+          "0"
+        ]
+      ]
+    },
+    "E_multi_init": {
+      "external_inputs": [
+        "0"
+      ],
+      "external_outputs": [
+        "0",
+        "1"
+      ],
+      "initial": [
+        "'q0'",
+        "'q1'"
+      ],
+      "interface_inputs": [
+        "0",
+        "1"
+      ],
+      "interface_output": [
+        [
+          "'q0'",
+          "0",
+          "0"
+        ],
+        [
+          "'q1'",
+          "0",
+          "1"
+        ]
+      ],
+      "interface_outputs": [
+        "0",
+        "1"
+      ],
+      "name": "E_multi_init",
+      "observation": [
+        [
+          "'q0'",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "'q0'",
+          "0",
+          "1",
+          "1"
+        ],
+        [
+          "'q1'",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "'q1'",
+          "0",
+          "1",
+          "1"
+        ]
+      ],
+      "states": [
+        "'q0'",
+        "'q1'"
+      ],
+      "transition": [
+        [
+          "'q0'",
+          "0",
+          "0",
+          "'q0'"
+        ],
+        [
+          "'q0'",
+          "0",
+          "1",
+          "'q0'"
+        ],
+        [
+          "'q1'",
+          "0",
+          "0",
+          "'q1'"
+        ],
+        [
+          "'q1'",
+          "0",
+          "1",
+          "'q1'"
+        ]
+      ]
+    },
+    "E_parity_coarse_single": {
+      "external_inputs": [
+        "0"
+      ],
+      "external_outputs": [
+        "0",
+        "1"
+      ],
+      "initial": [
+        "0"
+      ],
+      "interface_inputs": [
+        "0"
+      ],
+      "interface_output": [
+        [
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "interface_outputs": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "name": "E_parity_coarse_single",
+      "observation": [
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "1",
+          "1"
+        ],
+        [
+          "0",
+          "0",
+          "2",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "3",
+          "1"
+        ]
+      ],
+      "states": [
+        "0"
+      ],
+      "transition": [
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "2",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "3",
+          "0"
+        ]
+      ]
+    },
+    "E_phase_mask": {
+      "external_inputs": [
+        "0",
+        "1"
+      ],
+      "external_outputs": [
+        "0",
+        "1"
+      ],
+      "initial": [
+        "0"
+      ],
+      "interface_inputs": [
+        "0",
+        "1"
+      ],
+      "interface_output": [
+        [
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "1",
+          "1"
+        ]
+      ],
+      "interface_outputs": [
+        "0",
+        "1"
+      ],
+      "name": "E_phase_mask",
+      "observation": [
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "1",
+          "1"
+        ],
+        [
+          "0",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1",
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "1",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "1",
+          "1",
+          "0"
+        ]
+      ],
+      "states": [
+        "0",
+        "1"
+      ],
+      "transition": [
+        [
+          "0",
+          "0",
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "0",
+          "1",
+          "1"
+        ],
+        [
+          "0",
+          "1",
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1",
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "1",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "1",
+          "1",
+          "0"
+        ]
+      ]
+    },
+    "R_const0_1state": {
+      "initial": [
+        "0"
+      ],
+      "inputs": [
+        "0",
+        "1"
+      ],
+      "name": "R_const0_1state",
+      "output": [
+        [
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1",
+          "0"
+        ]
+      ],
+      "outputs": [
+        "0",
+        "1"
+      ],
+      "states": [
+        "0"
+      ],
+      "transition": [
+        [
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1",
+          "0"
+        ]
+      ]
+    },
+    "R_delay2": {
+      "initial": [
+        "0"
+      ],
+      "inputs": [
+        "0",
+        "1"
+      ],
+      "name": "R_delay2",
+      "output": [
+        [
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "1",
+          "0"
+        ],
+        [
+          "2",
+          "0",
+          "1"
+        ],
+        [
+          "2",
+          "1",
+          "1"
+        ]
+      ],
+      "outputs": [
+        "0",
+        "1"
+      ],
+      "states": [
+        "0",
+        "1",
+        "2"
+      ],
+      "transition": [
+        [
+          "0",
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "0",
+          "2"
+        ],
+        [
+          "1",
+          "1",
+          "2"
+        ],
+        [
+          "2",
+          "0",
+          "2"
+        ],
+        [
+          "2",
+          "1",
+          "2"
+        ]
+      ]
+    },
+    "R_delayed_switch": {
+      "initial": [
+        "0"
+      ],
+      "inputs": [
+        "0",
+        "1"
+      ],
+      "name": "R_delayed_switch",
+      "output": [
+        [
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "1",
+          "0",
+          "1"
+        ],
+        [
+          "1",
+          "1",
+          "1"
+        ]
+      ],
+      "outputs": [
+        "0",
+        "1"
+      ],
+      "states": [
+        "0",
+        "1"
+      ],
+      "transition": [
+        [
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "0",
+          "1"
+        ],
+        [
+          "1",
+          "1",
+          "1"
+        ]
+      ]
+    },
+    "R_not_a": {
+      "initial": [
+        "0"
+      ],
+      "inputs": [
+        "0",
+        "1"
+      ],
+      "name": "R_not_a",
+      "output": [
+        [
+          "0",
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1",
+          "0"
+        ]
+      ],
+      "outputs": [
+        "0",
+        "1"
+      ],
+      "states": [
+        "0"
+      ],
+      "transition": [
+        [
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1",
+          "0"
+        ]
+      ]
+    },
+    "R_parity2": {
+      "initial": [
+        "0"
+      ],
+      "inputs": [
+        "0"
+      ],
+      "name": "R_parity2",
+      "output": [
+        [
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "0",
+          "1"
+        ]
+      ],
+      "outputs": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "states": [
+        "0",
+        "1"
+      ],
+      "transition": [
+        [
+          "0",
+          "0",
+          "1"
+        ],
+        [
+          "1",
+          "0",
+          "0"
+        ]
+      ]
+    },
+    "R_parity4": {
+      "initial": [
+        "0"
+      ],
+      "inputs": [
+        "0"
+      ],
+      "name": "R_parity4",
+      "output": [
+        [
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "0",
+          "1"
+        ],
+        [
+          "2",
+          "0",
+          "2"
+        ],
+        [
+          "3",
+          "0",
+          "3"
+        ]
+      ],
+      "outputs": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "states": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "transition": [
+        [
+          "0",
+          "0",
+          "1"
+        ],
+        [
+          "1",
+          "0",
+          "2"
+        ],
+        [
+          "2",
+          "0",
+          "3"
+        ],
+        [
+          "3",
+          "0",
+          "0"
+        ]
+      ]
+    },
+    "R_parity_accumulate": {
+      "initial": [
+        "0"
+      ],
+      "inputs": [
+        "0",
+        "1"
+      ],
+      "name": "R_parity_accumulate",
+      "output": [
+        [
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "0",
+          "1"
+        ],
+        [
+          "1",
+          "1",
+          "0"
+        ]
+      ],
+      "outputs": [
+        "0",
+        "1"
+      ],
+      "states": [
+        "0",
+        "1"
+      ],
+      "transition": [
+        [
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "0",
+          "1"
+        ],
+        [
+          "1",
+          "1",
+          "0"
+        ]
+      ]
+    },
+    "R_toggle_unusedport": {
+      "initial": [
+        "0"
+      ],
+      "inputs": [
+        "0",
+        "1"
+      ],
+      "name": "R_toggle_unusedport",
+      "output": [
+        [
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "1",
+          "1"
+        ]
+      ],
+      "outputs": [
+        "0",
+        "1"
+      ],
+      "states": [
+        "0",
+        "1"
+      ],
+      "transition": [
+        [
+          "0",
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "1",
+          "1"
+        ]
+      ]
+    },
+    "R_toggle_visible": {
+      "initial": [
+        "0"
+      ],
+      "inputs": [
+        "0",
+        "1"
+      ],
+      "name": "R_toggle_visible",
+      "output": [
+        [
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "1",
+          "0",
+          "1"
+        ],
+        [
+          "1",
+          "1",
+          "1"
+        ]
+      ],
+      "outputs": [
+        "0",
+        "1"
+      ],
+      "states": [
+        "0",
+        "1"
+      ],
+      "transition": [
+        [
+          "0",
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "1",
+          "0"
+        ]
+      ]
+    },
+    "R_two_consts": {
+      "initial": [
+        "0"
+      ],
+      "inputs": [
+        "0",
+        "1"
+      ],
+      "name": "R_two_consts",
+      "output": [
+        [
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "1",
+          "0",
+          "1"
+        ],
+        [
+          "1",
+          "1",
+          "1"
+        ]
+      ],
+      "outputs": [
+        "0",
+        "1"
+      ],
+      "states": [
+        "0",
+        "1"
+      ],
+      "transition": [
+        [
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "1",
+          "0",
+          "1"
+        ],
+        [
+          "1",
+          "1",
+          "1"
+        ]
+      ]
+    }
+  },
+  "results_content_sha256": "3158713457d899f496415fdc7ad2ef2b810090ef7b9fb9f1420c3ef7331fc667",
+  "summary_checks": {
+    "distributional_costs_differ": true,
+    "distributional_equal_all_lengths": true,
+    "distributional_pointwise_differs": true,
+    "exhaustive_collapse_no_violations": true,
+    "exhaustive_full_env_quotient_no_violations": true,
+    "exhaustive_quotient_witness_found": true,
+    "fixed_initial_E_response_equal": true,
+    "fixed_initial_costs_equal": true,
+    "hidden_init_R1_zero_bits": true,
+    "hidden_init_R2_no_one_state": true,
+    "hidden_init_R2_two_state_valid": true,
+    "hidden_init_full_response_differs": true,
+    "hidden_init_q0_response_equal": true,
+    "horizon_T2_layered_costs_equal": true,
+    "horizon_T2_response_equal": true,
+    "horizon_T3_response_differs": true,
+    "horizon_stationary_costs_differ": true,
+    "parity_pair_E_response_equal_all_horizons": true,
+    "parity_pair_arbitrary_costs_equal_all_horizons": true,
+    "parity_pair_quotient_differs": true,
+    "phase_mask_E_response_equal": true,
+    "phase_mask_bounded_feasible_sets_equal": true,
+    "phase_mask_one_state_valid_both": true,
+    "phase_mask_quotient_differs": true,
+    "unobserved_port_E_response_equal": true,
+    "unobserved_port_arbitrary_costs_equal": true,
+    "unobserved_port_bounded_feasible_sets_equal": true,
+    "unobserved_port_quotient_differs": true,
+    "varying_initial_costs_differ": true,
+    "varying_initial_profiles_differ": true
+  }
+}

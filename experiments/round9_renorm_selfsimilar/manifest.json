@@ -1,0 +1,133 @@
+{
+  "command": "python3 -m experiments.round9_renorm_selfsimilar.run_all",
+  "lane": "round9_renorm_selfsimilar",
+  "parameters": {
+    "doubling_defect": {
+      "T": "0..4",
+      "widths": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8
+      ]
+    },
+    "frobenius_line": {
+      "T": "2^k",
+      "k": "0..6"
+    },
+    "frobenius_ring": {
+      "k": "0..4 with 2^k<=N",
+      "widths": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        12,
+        16,
+        17
+      ]
+    },
+    "open_block_affine_offset": {
+      "k": [
+        1,
+        2
+      ],
+      "widths": [
+        2,
+        4,
+        8
+      ]
+    },
+    "open_block_anomaly": {
+      "k": "1..5 with 2^k<=w",
+      "widths": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        16
+      ]
+    },
+    "rank_formula_grid": {
+      "T": "0..6",
+      "rules": 16,
+      "w": "1..8"
+    },
+    "reflection_symmetry": {
+      "N": [
+        3,
+        4,
+        5,
+        8
+      ],
+      "pairs": 4
+    },
+    "ring_decimation_operator": {
+      "k": "0..4 with 2^k|N",
+      "widths": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        9,
+        12,
+        16
+      ]
+    },
+    "ring_decimation_transition_factor": {
+      "k": "1..3 with 2^k|N",
+      "widths": [
+        2,
+        4,
+        6,
+        8
+      ]
+    },
+    "ring_state_dimension_sequence": {
+      "N": 16,
+      "k": "0..4"
+    },
+    "scaled_profile": {
+      "T": "floor(rho*w)",
+      "k": "0..10",
+      "rhos": [
+        "1/4",
+        "1/2",
+        "1",
+        "2"
+      ],
+      "w": "2^k"
+    },
+    "within_alpha_table_stats": {
+      "N": [
+        3,
+        4
+      ]
+    }
+  },
+  "results_file": "data/results.json",
+  "results_sha256": "ff5db26a1908112d9e0f4fce35bb554e242924ab72ba26d5d6e59195a6bfeef7",
+  "source_sha256": {
+    "experiments/round9_renorm_selfsimilar/__init__.py": "215f82debdf3752846c06b81215966d395290a69aadde49fc3eff1384c01f2bc",
+    "experiments/round9_renorm_selfsimilar/claims.tsv": "47269bbfed263a103c8ee9e9af51c73ad1107054fb3b25fec0d79d88ce19765e",
+    "experiments/round9_renorm_selfsimilar/core.py": "8f9b47802d1621ffec062243a3731f12fdfffbfd3d077963761c1339cf268156",
+    "experiments/round9_renorm_selfsimilar/notes.md": "f4521e245479fdc6af4ed89f77daa930e80c33f002a84b6c74a18b701700d810",
+    "experiments/round9_renorm_selfsimilar/run_all.py": "dcc4d6d23712b6519821d2b1a7c4e7f72281eb070207dc3d16e38cff4ee1f547",
+    "tests/test_round9_renorm_selfsimilar.py": "cd90bffce7bdfbaeba1355852f92bb9ce0c99dc9982c9e4992e6ffcf0441dcff"
+  }
+}

@@ -157,6 +157,18 @@ ID_PREFIX = {
     "experiments/round11_adv/claims.tsv": "R11ADV-",
     "experiments/round11_sim_intrinsic_adv/claims.tsv": "R11SIADV-",
     "experiments/round11_spec_adv/claims.tsv": "R11SPECADV-",
+    "experiments/round12_closure_model/claims.tsv": "R12CLOS-",
+    "experiments/round12_rule110_closure/claims.tsv": "R12R110-",
+    "experiments/round12_panel_closure/claims.tsv": "R12PANEL-",
+    "experiments/round12_sustained/claims.tsv": "R12SUS-",
+    "experiments/round12_conserved_bridge/claims.tsv": "R12BRIDGE-",
+    "experiments/round12_cybernetic/claims.tsv": "R12CYB-",
+    "experiments/round12_hierarchy/claims.tsv": "R12HIER-",
+    "sources/round12_claims.tsv": "R12SOURCE-",
+    "proofs/lean/round12/claims.tsv": "R12LEAN-",
+    "experiments/round12_bench/claims.tsv": "R12BENCH-",
+    "experiments/round12_adv/claims.tsv": "R12ADV-",
+    "experiments/round12_spec_adv/claims.tsv": "R12SPECADV-",
 }
 
 LEDGERS = [
@@ -310,6 +322,18 @@ LEDGERS = [
     "experiments/round11_adv/claims.tsv",
     "experiments/round11_sim_intrinsic_adv/claims.tsv",
     "experiments/round11_spec_adv/claims.tsv",
+    "experiments/round12_closure_model/claims.tsv",
+    "experiments/round12_rule110_closure/claims.tsv",
+    "experiments/round12_panel_closure/claims.tsv",
+    "experiments/round12_sustained/claims.tsv",
+    "experiments/round12_conserved_bridge/claims.tsv",
+    "experiments/round12_cybernetic/claims.tsv",
+    "experiments/round12_hierarchy/claims.tsv",
+    "sources/round12_claims.tsv",
+    "proofs/lean/round12/claims.tsv",
+    "experiments/round12_bench/claims.tsv",
+    "experiments/round12_adv/claims.tsv",
+    "experiments/round12_spec_adv/claims.tsv",
 ]
 
 

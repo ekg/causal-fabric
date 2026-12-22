@@ -1,0 +1,452 @@
+{
+  "checks": {
+    "circuit_surrogate": {
+      "cases": 4,
+      "checks": 14,
+      "failures": 0,
+      "surrogate_collision_witness": {
+        "buggy_parity": 1,
+        "circuit_parity": 0,
+        "corrected_parity": 0
+      },
+      "witnesses": []
+    },
+    "mask_representations": {
+      "checks": 10040,
+      "failures": 0,
+      "max_mask_nodes_created_H_le_4": 13,
+      "size_bound": "nodes_created <= 16*(H+1)+4 for H<=4",
+      "witnesses": []
+    },
+    "obstructions": {
+      "checks": 55,
+      "failures": 0,
+      "witnesses": []
+    },
+    "rule102_submask_formula": {
+      "checks": 2674,
+      "failures": 0,
+      "witnesses": []
+    },
+    "subset_sum_slp_gadget": {
+      "checks": 333,
+      "failures": 0,
+      "instances": 41,
+      "max_word_length": 36,
+      "witnesses": []
+    },
+    "total": {
+      "checks": 15144,
+      "failures": 0
+    },
+    "two_slp_query": {
+      "checks": 2028,
+      "failures": 0,
+      "witnesses": []
+    }
+  },
+  "cost_units": "exact SLP node counts, exact GF(2) matrix/vector operations, exact Frobenius submask sizes, exact subset-sum items/counts; no floating point, sampling, or wall-clock claims",
+  "examples": {
+    "all_residues_table": [
+      {
+        "L": 2,
+        "all_residues_covered": true,
+        "canonical_dyadic": false,
+        "distinct_residues": 2,
+        "g": 5,
+        "k": 1,
+        "length": 5,
+        "one_count": 2
+      },
+      {
+        "L": 4,
+        "all_residues_covered": true,
+        "canonical_dyadic": false,
+        "distinct_residues": 4,
+        "g": 9,
+        "k": 2,
+        "length": 19,
+        "one_count": 4
+      },
+      {
+        "L": 8,
+        "all_residues_covered": true,
+        "canonical_dyadic": false,
+        "distinct_residues": 8,
+        "g": 13,
+        "k": 3,
+        "length": 71,
+        "one_count": 8
+      },
+      {
+        "L": 16,
+        "all_residues_covered": true,
+        "canonical_dyadic": false,
+        "distinct_residues": 16,
+        "g": 17,
+        "k": 4,
+        "length": 271,
+        "one_count": 16
+      },
+      {
+        "L": 32,
+        "all_residues_covered": true,
+        "canonical_dyadic": false,
+        "distinct_residues": 32,
+        "g": 21,
+        "k": 5,
+        "length": 1055,
+        "one_count": 32
+      }
+    ],
+    "circuit_reduction_example": {
+      "H": 19,
+      "T_bit_length": 19,
+      "circuit_parity": 1,
+      "gates": [
+        [
+          "NOT",
+          [
+            0
+          ],
+          1
+        ]
+      ],
+      "k": 14,
+      "log2_slp_length": 18,
+      "n_inputs": 1,
+      "num_linear_equations": 8,
+      "num_linear_vars": 4,
+      "num_subset_items": 8,
+      "output_var": 1,
+      "rule102_query": 1,
+      "slp_g": 71,
+      "slp_length": 252294,
+      "submask_support_size": 32,
+      "subset_base": 3,
+      "subset_parity": 1,
+      "subset_target": 3280
+    },
+    "mask_slp_stats_table": [
+      {
+        "H": 1,
+        "T": 0,
+        "distinct_state_level_pairs": 3,
+        "i": 0,
+        "mask_length": 2,
+        "nodes_created": 3
+      },
+      {
+        "H": 1,
+        "T": 1,
+        "distinct_state_level_pairs": 3,
+        "i": 0,
+        "mask_length": 2,
+        "nodes_created": 2
+      },
+      {
+        "H": 1,
+        "T": 0,
+        "distinct_state_level_pairs": 3,
+        "i": 1,
+        "mask_length": 2,
+        "nodes_created": 3
+      },
+      {
+        "H": 2,
+        "T": 0,
+        "distinct_state_level_pairs": 6,
+        "i": 0,
+        "mask_length": 4,
+        "nodes_created": 5
+      },
+      {
+        "H": 2,
+        "T": 3,
+        "distinct_state_level_pairs": 5,
+        "i": 0,
+        "mask_length": 4,
+        "nodes_created": 3
+      },
+      {
+        "H": 2,
+        "T": 2,
+        "distinct_state_level_pairs": 6,
+        "i": 1,
+        "mask_length": 4,
+        "nodes_created": 4
+      },
+      {
+        "H": 3,
+        "T": 0,
+        "distinct_state_level_pairs": 9,
+        "i": 0,
+        "mask_length": 8,
+        "nodes_created": 7
+      },
+      {
+        "H": 3,
+        "T": 7,
+        "distinct_state_level_pairs": 7,
+        "i": 0,
+        "mask_length": 8,
+        "nodes_created": 4
+      },
+      {
+        "H": 3,
+        "T": 6,
+        "distinct_state_level_pairs": 8,
+        "i": 1,
+        "mask_length": 8,
+        "nodes_created": 5
+      },
+      {
+        "H": 4,
+        "T": 0,
+        "distinct_state_level_pairs": 12,
+        "i": 0,
+        "mask_length": 16,
+        "nodes_created": 9
+      },
+      {
+        "H": 4,
+        "T": 15,
+        "distinct_state_level_pairs": 9,
+        "i": 0,
+        "mask_length": 16,
+        "nodes_created": 5
+      },
+      {
+        "H": 4,
+        "T": 14,
+        "distinct_state_level_pairs": 10,
+        "i": 1,
+        "mask_length": 16,
+        "nodes_created": 6
+      }
+    ],
+    "shift_span_table": [
+      {
+        "H": 1,
+        "N": 2,
+        "N_minus_T": 2,
+        "T": 0,
+        "shift_span_rank": 2
+      },
+      {
+        "H": 1,
+        "N": 2,
+        "N_minus_T": 1,
+        "T": 1,
+        "shift_span_rank": 1
+      },
+      {
+        "H": 2,
+        "N": 4,
+        "N_minus_T": 4,
+        "T": 0,
+        "shift_span_rank": 4
+      },
+      {
+        "H": 2,
+        "N": 4,
+        "N_minus_T": 3,
+        "T": 1,
+        "shift_span_rank": 3
+      },
+      {
+        "H": 2,
+        "N": 4,
+        "N_minus_T": 2,
+        "T": 2,
+        "shift_span_rank": 2
+      },
+      {
+        "H": 2,
+        "N": 4,
+        "N_minus_T": 1,
+        "T": 3,
+        "shift_span_rank": 1
+      },
+      {
+        "H": 3,
+        "N": 8,
+        "N_minus_T": 8,
+        "T": 0,
+        "shift_span_rank": 8
+      },
+      {
+        "H": 3,
+        "N": 8,
+        "N_minus_T": 7,
+        "T": 1,
+        "shift_span_rank": 7
+      },
+      {
+        "H": 3,
+        "N": 8,
+        "N_minus_T": 4,
+        "T": 4,
+        "shift_span_rank": 4
+      },
+      {
+        "H": 3,
+        "N": 8,
+        "N_minus_T": 1,
+        "T": 7,
+        "shift_span_rank": 1
+      },
+      {
+        "H": 4,
+        "N": 16,
+        "N_minus_T": 16,
+        "T": 0,
+        "shift_span_rank": 16
+      },
+      {
+        "H": 4,
+        "N": 16,
+        "N_minus_T": 15,
+        "T": 1,
+        "shift_span_rank": 15
+      },
+      {
+        "H": 4,
+        "N": 16,
+        "N_minus_T": 8,
+        "T": 8,
+        "shift_span_rank": 8
+      },
+      {
+        "H": 4,
+        "N": 16,
+        "N_minus_T": 1,
+        "T": 15,
+        "shift_span_rank": 1
+      }
+    ],
+    "subset_sum_reduction_example": {
+      "H": 6,
+      "L": 8,
+      "N": 29,
+      "T": 56,
+      "g": 11,
+      "k": 3,
+      "pads": [
+        0,
+        7,
+        7
+      ],
+      "position_count": 8,
+      "position_residues": [
+        0,
+        1,
+        1,
+        2,
+        2,
+        3,
+        3,
+        4
+      ],
+      "query_rows": [
+        {
+          "B": 0,
+          "parity_subsets_mod_L": 1,
+          "query": 1
+        },
+        {
+          "B": 1,
+          "parity_subsets_mod_L": 0,
+          "query": 0
+        },
+        {
+          "B": 2,
+          "parity_subsets_mod_L": 0,
+          "query": 0
+        },
+        {
+          "B": 3,
+          "parity_subsets_mod_L": 0,
+          "query": 0
+        },
+        {
+          "B": 4,
+          "parity_subsets_mod_L": 1,
+          "query": 1
+        },
+        {
+          "B": 5,
+          "parity_subsets_mod_L": 0,
+          "query": 0
+        },
+        {
+          "B": 6,
+          "parity_subsets_mod_L": 0,
+          "query": 0
+        },
+        {
+          "B": 7,
+          "parity_subsets_mod_L": 0,
+          "query": 0
+        }
+      ],
+      "shifts": [
+        1,
+        9,
+        18
+      ],
+      "subset_sums_mod_L": [
+        0,
+        1,
+        1,
+        2,
+        2,
+        3,
+        3,
+        4
+      ],
+      "weights": [
+        1,
+        1,
+        2
+      ]
+    },
+    "surrogate_collision_witness": {
+      "buggy_allocator": {
+        "agrees_with_circuit": false,
+        "items": 12,
+        "num_vars": 6,
+        "subset_parity": 1
+      },
+      "circuit": {
+        "gates": [
+          [
+            "NOT",
+            [
+              1
+            ],
+            2
+          ],
+          [
+            "NOT",
+            [
+              0
+            ],
+            3
+          ]
+        ],
+        "n_inputs": 2,
+        "output_var": 3
+      },
+      "circuit_parity": 0,
+      "corrected_allocator": {
+        "agrees_with_circuit": true,
+        "items": 16,
+        "num_vars": 8,
+        "subset_parity": 0
+      }
+    }
+  },
+  "lane": "round8_additive_theory",
+  "status_labels": "proved, independently reproduced, numerically supported, conjectural, refuted"
+}

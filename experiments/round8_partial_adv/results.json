@@ -1,0 +1,1174 @@
+{
+  "all_checks_passed": true,
+  "checks": {
+    "bus_trace_formula": {
+      "layouts": 3,
+      "observed_commutation_checks": 86700,
+      "observed_commutation_mismatches": 0,
+      "processes": 85,
+      "trace_formula_checks": 21675,
+      "trace_formula_mismatches": 0
+    },
+    "clock_phase_checks": {
+      "bare_tick_relabeling": {
+        "base_profile": {
+          "bits": 2,
+          "entries": 5,
+          "layer_sizes": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "states": 3
+        },
+        "base_trace_count": 6,
+        "profiles_equal": true,
+        "relabeled_profile": {
+          "bits": 2,
+          "entries": 5,
+          "layer_sizes": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "states": 3
+        },
+        "relabeled_trace_count": 6,
+        "trace_bijection": true
+      },
+      "hidden_tick_bounded_search": {
+        "T": 3,
+        "explicit_source_matches": true,
+        "matches_by_states": {
+          "1": {
+            "examined": 8,
+            "example": null,
+            "matches": 0
+          },
+          "2": {
+            "examined": 729,
+            "example": null,
+            "matches": 0
+          }
+        }
+      },
+      "min_acyclic_source_T1": {
+        "T": 1,
+        "bits": 1,
+        "examined": 7,
+        "min_states": 2
+      },
+      "min_acyclic_source_T2": {
+        "T": 2,
+        "bits": 2,
+        "examined": 2097,
+        "min_states": 3
+      },
+      "min_acyclic_source_T3_bounded": {
+        "T": 3,
+        "construction_bits": 2,
+        "construction_states": 4,
+        "counts_no_hit": {
+          "1": 8,
+          "2": 729
+        },
+        "min_states": null,
+        "searched_up_to": 2
+      },
+      "phase_clock_cost_table": {
+        "bit_difference_T": [
+          1,
+          2,
+          4,
+          8
+        ],
+        "powers_of_two_below_max": [
+          1,
+          2,
+          4,
+          8
+        ],
+        "rows": [
+          {
+            "T": 1,
+            "acyclic_bits": 1,
+            "acyclic_entries": 1,
+            "acyclic_states": 2,
+            "bit_difference": 1,
+            "cyclic_bits": 0,
+            "cyclic_entries": 1,
+            "cyclic_states": 1
+          },
+          {
+            "T": 2,
+            "acyclic_bits": 2,
+            "acyclic_entries": 2,
+            "acyclic_states": 3,
+            "bit_difference": 1,
+            "cyclic_bits": 1,
+            "cyclic_entries": 2,
+            "cyclic_states": 2
+          },
+          {
+            "T": 3,
+            "acyclic_bits": 2,
+            "acyclic_entries": 3,
+            "acyclic_states": 4,
+            "bit_difference": 0,
+            "cyclic_bits": 2,
+            "cyclic_entries": 3,
+            "cyclic_states": 3
+          },
+          {
+            "T": 4,
+            "acyclic_bits": 3,
+            "acyclic_entries": 4,
+            "acyclic_states": 5,
+            "bit_difference": 1,
+            "cyclic_bits": 2,
+            "cyclic_entries": 4,
+            "cyclic_states": 4
+          },
+          {
+            "T": 5,
+            "acyclic_bits": 3,
+            "acyclic_entries": 5,
+            "acyclic_states": 6,
+            "bit_difference": 0,
+            "cyclic_bits": 3,
+            "cyclic_entries": 5,
+            "cyclic_states": 5
+          },
+          {
+            "T": 6,
+            "acyclic_bits": 3,
+            "acyclic_entries": 6,
+            "acyclic_states": 7,
+            "bit_difference": 0,
+            "cyclic_bits": 3,
+            "cyclic_entries": 6,
+            "cyclic_states": 6
+          },
+          {
+            "T": 7,
+            "acyclic_bits": 3,
+            "acyclic_entries": 7,
+            "acyclic_states": 8,
+            "bit_difference": 0,
+            "cyclic_bits": 3,
+            "cyclic_entries": 7,
+            "cyclic_states": 7
+          },
+          {
+            "T": 8,
+            "acyclic_bits": 4,
+            "acyclic_entries": 8,
+            "acyclic_states": 9,
+            "bit_difference": 1,
+            "cyclic_bits": 3,
+            "cyclic_entries": 8,
+            "cyclic_states": 8
+          }
+        ]
+      },
+      "phase_partial_observation_witness": {
+        "full_realized_event_traces": 4,
+        "full_region_exact": true,
+        "full_region_one_state_candidates": 0,
+        "full_region_states": 2,
+        "full_source_event_traces": 4,
+        "partial_observed_language": [
+          [],
+          [
+            "O"
+          ],
+          [
+            "O",
+            "O"
+          ]
+        ],
+        "partial_observed_length2_traces": [
+          [
+            "O",
+            "O"
+          ]
+        ],
+        "partial_region_realized_traces": 8,
+        "partial_region_states": 1,
+        "q_full_layers": [
+          1,
+          2,
+          1
+        ],
+        "q_full_observation": 2,
+        "q_partial_layers": [
+          1,
+          1,
+          1
+        ],
+        "q_partial_observation": 1
+      }
+    },
+    "exact_vs_distributional": {
+      "uniform_two_mode": {
+        "A_equality_stat": {
+          "0": "0",
+          "1": "1"
+        },
+        "A_per_step_marginals": [
+          {
+            "0": "1/2",
+            "1": "1/2"
+          },
+          {
+            "0": "1/2",
+            "1": "1/2"
+          }
+        ],
+        "A_trace_distribution": {
+          "('0', '0')": "1/2",
+          "('1', '1')": "1/2"
+        },
+        "B_equality_stat": {
+          "0": "1",
+          "1": "0"
+        },
+        "B_per_step_marginals": [
+          {
+            "0": "1/2",
+            "1": "1/2"
+          },
+          {
+            "0": "1/2",
+            "1": "1/2"
+          }
+        ],
+        "B_trace_distribution": {
+          "('0', '1')": "1/2",
+          "('1', '0')": "1/2"
+        },
+        "equality_stat_differs": true,
+        "per_step_marginals_equal": true,
+        "trace_distributions_equal": false
+      },
+      "zero_weight_mode": {
+        "M0_cost": {
+          "bits": 0,
+          "entries": 1,
+          "layer_sizes": [
+            1,
+            1
+          ],
+          "states": 1
+        },
+        "M0_distribution_at_1": {
+          "('0',)": "1"
+        },
+        "M0_matches_zero_weight_distribution": true,
+        "distributional_min_states": 1,
+        "exact_per_initial_min_states": 2,
+        "one_state_per_initial_hits": 0,
+        "one_state_tested": 4,
+        "source_per_initial_languages": {
+          "0": [
+            [],
+            [
+              "0"
+            ]
+          ],
+          "1": [
+            [],
+            [
+              "1"
+            ]
+          ]
+        },
+        "source_weighted_distribution_at_1": {
+          "('0',)": "1"
+        },
+        "weights": {
+          "0": "1",
+          "1": "0"
+        }
+      }
+    },
+    "feedback_well_definedness": {
+      "delayed_feedback": {
+        "token_distinguishable": true,
+        "trajectories_by_initial_token": {
+          "0": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "1": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        "unique_per_token": true
+      },
+      "event_bus_determinism": {
+        "examples": [],
+        "mismatches": 0,
+        "products_checked": 85
+      },
+      "event_bus_vs_fixpoint": {
+        "bus_contains_both": true,
+        "bus_equals_greatest": false,
+        "bus_equals_least": false,
+        "event_bus_word_count": 15,
+        "greatest_fixpoint_word_count": 4,
+        "least_equals_greatest": false,
+        "least_fixpoint_word_count": 4
+      },
+      "observation_well_definedness": {
+        "coarse_current_observation_unique": true,
+        "coarse_t0_observed": [
+          "O"
+        ],
+        "future_time_indexed_observation_nonunique": true,
+        "raw_t0_observed": [
+          0,
+          1
+        ],
+        "solutions": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "state_nonunique": true,
+        "time_indexed_two_step_traces": [
+          [
+            "O",
+            0
+          ],
+          [
+            "O",
+            1
+          ]
+        ]
+      },
+      "pair_feedback_table": {
+        "count_histogram": {
+          "0": 2,
+          "1": 12,
+          "2": 2
+        },
+        "nonunique": [
+          {
+            "count": 2,
+            "f": "id",
+            "g": "id",
+            "solutions": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                1
+              ]
+            ]
+          },
+          {
+            "count": 2,
+            "f": "not",
+            "g": "not",
+            "solutions": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ]
+            ]
+          }
+        ],
+        "pairs": 16,
+        "unsatisfiable": [
+          {
+            "count": 0,
+            "f": "id",
+            "g": "not",
+            "solutions": []
+          },
+          {
+            "count": 0,
+            "f": "not",
+            "g": "id",
+            "solutions": []
+          }
+        ]
+      },
+      "pairwise_vs_global": {
+        "global_solutions": [],
+        "global_unsatisfiable": true,
+        "pairwise_all_satisfiable": true,
+        "pairwise_solution_counts": {
+          "a=b;b=c": 2,
+          "a=b;c=1-a": 2,
+          "b=c;c=1-a": 2
+        }
+      }
+    },
+    "finite_horizon_cycle_reuse": {
+      "horizon2_target": [
+        [],
+        [
+          "O"
+        ],
+        [
+          "O",
+          "O"
+        ]
+      ],
+      "loop_horizon3": [
+        [],
+        [
+          "O"
+        ],
+        [
+          "O",
+          "O"
+        ],
+        [
+          "O",
+          "O",
+          "O"
+        ]
+      ],
+      "naive_state_residual_count": 3,
+      "naive_state_residuals": {
+        "0": [
+          [],
+          [
+            "O"
+          ],
+          [
+            "O",
+            "O"
+          ]
+        ],
+        "1": [
+          [],
+          [
+            "O"
+          ]
+        ],
+        "2": [
+          []
+        ]
+      },
+      "one_state_loop_cost": {
+        "bits": 0,
+        "entries": 2,
+        "layer_sizes": [
+          1,
+          1,
+          1
+        ],
+        "states": 1
+      },
+      "one_state_loop_fails_horizon3": true,
+      "one_state_loop_horizon2": [
+        [],
+        [
+          "O"
+        ],
+        [
+          "O",
+          "O"
+        ]
+      ],
+      "one_state_loop_matches_horizon2": true,
+      "source_horizon3": [
+        [],
+        [
+          "O"
+        ],
+        [
+          "O",
+          "O"
+        ]
+      ]
+    },
+    "hidden_observation_quotient": {
+      "hidden_transition_targets": {
+        "from1": 2,
+        "from2": 0
+      },
+      "hidden_transition_well_defined_on_merged_class": false,
+      "observed_classes": {
+        "((), ('O',))": [
+          1,
+          2
+        ],
+        "((),)": [
+          0
+        ]
+      },
+      "observed_languages_by_state": {
+        "0": [
+          []
+        ],
+        "1": [
+          [],
+          [
+            "O"
+          ]
+        ],
+        "2": [
+          [],
+          [
+            "O"
+          ]
+        ]
+      },
+      "one_state_replacements_matching": 0,
+      "one_state_replacements_tested": 4,
+      "reachable_layers": [
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          0
+        ],
+        []
+      ],
+      "target_language_horizon2": [
+        [],
+        [
+          "O"
+        ]
+      ],
+      "two_state_matches": true,
+      "two_state_replacement_language": [
+        [],
+        [
+          "O"
+        ]
+      ]
+    },
+    "initial_sets_union_vs_per_initial": {
+      "M1_cost": {
+        "bits": 0,
+        "entries": 2,
+        "layer_sizes": [
+          1,
+          1
+        ],
+        "states": 1
+      },
+      "M1_language_from_single_initial": [
+        [],
+        [
+          "O0"
+        ],
+        [
+          "O1"
+        ]
+      ],
+      "M1_per_initial_fails_both": true,
+      "M1_union_matches": true,
+      "M2_cost": {
+        "bits": 1,
+        "entries": 2,
+        "layer_sizes": [
+          2,
+          2
+        ],
+        "states": 2
+      },
+      "M2_per_initial_matches": true,
+      "one_state_per_initial_hits": 0,
+      "one_state_processes": 4,
+      "per_initial_min_states": 2,
+      "source_per_initial_languages": {
+        "0": [
+          [],
+          [
+            "O0"
+          ]
+        ],
+        "1": [
+          [],
+          [
+            "O1"
+          ]
+        ]
+      },
+      "source_union_language": [
+        [],
+        [
+          "O0"
+        ],
+        [
+          "O1"
+        ]
+      ],
+      "union_min_states": 1
+    },
+    "observation_congruence_boundaries": {
+      "global_horizon_restricted_partner_scan": {
+        "checks": 765,
+        "minimal_witness": {
+          "component_observed_equal": true,
+          "component_observed_language": [
+            [],
+            [
+              "V"
+            ]
+          ],
+          "observed_horizon_2_language_P1": [
+            [],
+            [
+              "V"
+            ],
+            [
+              "V",
+              "V"
+            ]
+          ],
+          "observed_horizon_2_language_P2": [
+            [],
+            [
+              "V"
+            ]
+          ],
+          "observed_horizon_differs_for_raw_horizon_pair": true,
+          "product_language_P1": [
+            [],
+            [
+              "P"
+            ],
+            [
+              "P",
+              "P"
+            ],
+            [
+              "V"
+            ]
+          ],
+          "product_language_P2": [
+            [],
+            [
+              "P"
+            ],
+            [
+              "P",
+              "P"
+            ],
+            [
+              "P",
+              "V"
+            ],
+            [
+              "V"
+            ],
+            [
+              "V",
+              "P"
+            ]
+          ],
+          "product_observed_differs": true
+        },
+        "mismatches": 96,
+        "observed_language_groups": 3,
+        "partners": 85,
+        "selected_pairs": 9
+      },
+      "horizon_convention": {
+        "observed_horizon_1_language_P": [
+          [],
+          [
+            "O"
+          ]
+        ],
+        "observed_horizon_1_language_empty": [
+          []
+        ],
+        "observed_horizon_differs": true,
+        "raw_horizon_1_language": [
+          []
+        ],
+        "raw_horizon_1_languages_equal": true
+      },
+      "witness": {
+        "local_observed_equal": true,
+        "local_observed_language": [
+          [],
+          [
+            "A"
+          ],
+          [
+            "A",
+            "A"
+          ]
+        ],
+        "product_observed_differs": true,
+        "product_with_hidden_partner_P": [
+          [],
+          [
+            "A"
+          ],
+          [
+            "A",
+            "A"
+          ],
+          [
+            "A",
+            "A",
+            "A"
+          ],
+          [
+            "A",
+            "O"
+          ],
+          [
+            "O"
+          ],
+          [
+            "O",
+            "A"
+          ],
+          [
+            "O",
+            "O"
+          ]
+        ],
+        "product_with_hidden_partner_P_no_h": [
+          [],
+          [
+            "A"
+          ],
+          [
+            "A",
+            "A"
+          ],
+          [
+            "A",
+            "A",
+            "A"
+          ]
+        ]
+      }
+    },
+    "partial_cover_scan": {
+      "S3": {
+        "bits_cover": 1,
+        "bits_partition": 2,
+        "brute_force": {
+          "bits": 1,
+          "counts_examined_before_hit": {
+            "1": 2,
+            "2": 25
+          },
+          "min_states": 2,
+          "witness": {
+            "initial_map": {
+              "0": 0,
+              "1": 0
+            },
+            "out": {
+              "(0, 'a')": 0,
+              "(1, 'a')": 1
+            },
+            "states": 2,
+            "trans": {
+              "(0, 'a')": 1,
+              "(1, 'a')": 0
+            },
+            "validated": {
+              "errors": [],
+              "ok": true,
+              "tested": 8
+            }
+          }
+        },
+        "compatibility": {
+          "0~0": true,
+          "0~1": true,
+          "0~2": true,
+          "1~0": true,
+          "1~1": true,
+          "1~2": false,
+          "2~0": true,
+          "2~1": false,
+          "2~2": true
+        },
+        "cover_gap_states": 2,
+        "min_closed_cover": {
+          "bits": 1,
+          "blocks": 2,
+          "cover": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ]
+        },
+        "min_partition_congruence": {
+          "bits": 2,
+          "blocks": 3,
+          "partition": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ]
+          ]
+        },
+        "partition_gap_states": 3
+      },
+      "n2_free_transition_scan": {
+        "cover_blocks_histogram": {
+          "1": 63,
+          "2": 18
+        },
+        "gap_examples": [],
+        "gaps": 0,
+        "n": 2,
+        "partition_blocks_histogram": {
+          "1": 63,
+          "2": 18
+        },
+        "total_specs": 81
+      },
+      "n2_total_transition_scan": {
+        "cover_blocks_histogram": {
+          "1": 28,
+          "2": 8
+        },
+        "gap_examples": [],
+        "gaps": 0,
+        "n": 2,
+        "partition_blocks_histogram": {
+          "1": 28,
+          "2": 8
+        },
+        "total_specs": 36
+      },
+      "n3_free_transition_scan": {
+        "cover_blocks_histogram": {
+          "1": 960,
+          "2": 648,
+          "3": 120
+        },
+        "gap_examples": [
+          [
+            [
+              0,
+              2,
+              1
+            ],
+            [
+              "*DC*",
+              0,
+              1
+            ],
+            2,
+            3
+          ],
+          [
+            [
+              0,
+              2,
+              1
+            ],
+            [
+              "*DC*",
+              1,
+              0
+            ],
+            2,
+            3
+          ],
+          [
+            [
+              1,
+              0,
+              2
+            ],
+            [
+              0,
+              1,
+              "*DC*"
+            ],
+            2,
+            3
+          ],
+          [
+            [
+              1,
+              0,
+              2
+            ],
+            [
+              1,
+              0,
+              "*DC*"
+            ],
+            2,
+            3
+          ],
+          [
+            [
+              2,
+              1,
+              0
+            ],
+            [
+              0,
+              "*DC*",
+              1
+            ],
+            2,
+            3
+          ],
+          [
+            [
+              2,
+              1,
+              0
+            ],
+            [
+              1,
+              "*DC*",
+              0
+            ],
+            2,
+            3
+          ]
+        ],
+        "gaps": 6,
+        "n": 3,
+        "partition_blocks_histogram": {
+          "1": 960,
+          "2": 642,
+          "3": 126
+        },
+        "total_specs": 1728
+      },
+      "n3_total_gap_isomorphism_classes": 1,
+      "n3_total_gaps_all_S3": true,
+      "n3_total_transition_scan": {
+        "cover_blocks_histogram": {
+          "1": 405,
+          "2": 228,
+          "3": 96
+        },
+        "gap_examples": [
+          [
+            [
+              0,
+              2,
+              1
+            ],
+            [
+              "*DC*",
+              0,
+              1
+            ],
+            2,
+            3
+          ],
+          [
+            [
+              0,
+              2,
+              1
+            ],
+            [
+              "*DC*",
+              1,
+              0
+            ],
+            2,
+            3
+          ],
+          [
+            [
+              1,
+              0,
+              2
+            ],
+            [
+              0,
+              1,
+              "*DC*"
+            ],
+            2,
+            3
+          ],
+          [
+            [
+              1,
+              0,
+              2
+            ],
+            [
+              1,
+              0,
+              "*DC*"
+            ],
+            2,
+            3
+          ],
+          [
+            [
+              2,
+              1,
+              0
+            ],
+            [
+              0,
+              "*DC*",
+              1
+            ],
+            2,
+            3
+          ],
+          [
+            [
+              2,
+              1,
+              0
+            ],
+            [
+              1,
+              "*DC*",
+              0
+            ],
+            2,
+            3
+          ]
+        ],
+        "gaps": 6,
+        "n": 3,
+        "partition_blocks_histogram": {
+          "1": 405,
+          "2": 222,
+          "3": 102
+        },
+        "total_specs": 729
+      }
+    },
+    "time_indexed_vs_static_observation": {
+      "injective_static_maps_considered": 4,
+      "source_raw_trace_input_aa": [
+        0,
+        1
+      ],
+      "static_identity_map": {
+        "min_states": 2,
+        "one_state_valid": {
+          "0": false,
+          "1": false,
+          "2": false
+        },
+        "seq_2_1_valid": false
+      },
+      "static_identity_source_2_state_valid": true,
+      "static_maps_considered": 15,
+      "static_maps_matching_time_validity_pattern": 0,
+      "static_min_state_histogram": {
+        "needs_two_or_more": 10,
+        "one_state_possible": 5
+      },
+      "time_indexed_min_states": 1,
+      "time_indexed_one_state_valid_outputs": [
+        1
+      ],
+      "time_validity_pattern": {
+        "const0": false,
+        "const1": true,
+        "const2": false,
+        "seq_2_1": true
+      }
+    }
+  },
+  "lane": "round8-lane-C4-partial-adv",
+  "status_labels": [
+    "proved",
+    "independently reproduced",
+    "numerically supported",
+    "conjectural",
+    "refuted"
+  ],
+  "summary": {
+    "bare_tick_relabeling": true,
+    "bus_trace_formula_zero_mismatch": true,
+    "clock_convention_split": true,
+    "clock_min_source_T1_T2": true,
+    "event_bus_vs_fixpoint_distinct": true,
+    "exact_vs_distributional_separation": true,
+    "feedback_bus_deterministic": true,
+    "feedback_histogram_2_12_2": true,
+    "feedback_observation_well_definedness": true,
+    "feedback_pairwise_not_global": true,
+    "finite_horizon_cycle_reuse": true,
+    "hidden_quotient_min_replacement_two": true,
+    "hidden_quotient_not_right_congruent": true,
+    "hidden_tick_no_2state_match": true,
+    "horizon_convention_separation": true,
+    "initial_set_union_vs_per_initial": true,
+    "observed_congruence_counterexample": true,
+    "observed_congruence_restricted_partner_counterexample": true,
+    "partial_S3_cover_gap": true,
+    "partial_exhaustive_counts": true,
+    "phase_partial_observation_collapse": true,
+    "time_indexed_vs_static_separation": true
+  }
+}

@@ -1,0 +1,1775 @@
+{
+  "batteries": [
+    {
+      "axis_count": 11,
+      "checks": 23,
+      "declaration_errors": [],
+      "failures": 0,
+      "forbidden_identification_count": 9,
+      "name": "model_registry",
+      "registry": {
+        "axes": {
+          "boundary": [
+            "periodic_ring",
+            "zero_padded_line"
+          ],
+          "c_feedback": [
+            "open_loop",
+            "closed_bus"
+          ],
+          "c_observation": [
+            "total",
+            "hidden",
+            "coarsened"
+          ],
+          "c_phase": [
+            "free_clock_layered",
+            "time_invariant",
+            "explicit_clock"
+          ],
+          "cost_unit": [
+            "slp_node_visits",
+            "blackbox_cell_queries",
+            "local_rule_evaluations",
+            "input_bits",
+            "output_bits",
+            "memory_bits",
+            "persistent_state_bits",
+            "table_entries",
+            "program_bits",
+            "sensor_channels",
+            "actuator_channels",
+            "read_events",
+            "horizon_ticks",
+            "wallclock_durations",
+            "gadget_width",
+            "gadget_time_dilation",
+            "clock_stream_bits",
+            "rule_table_bits"
+          ],
+          "output": [
+            "single_bit",
+            "whole_row",
+            "light_cone_field"
+          ],
+          "reduction_kind": [
+            "decision_reduction",
+            "local_gadget_homomorphism",
+            "block_simulation"
+          ],
+          "row_representation": [
+            "explicit",
+            "slp_arbitrary",
+            "slp_seed_padding",
+            "pure_periodic"
+          ],
+          "rule_encoding": [
+            "fixed_8bit_eca",
+            "rule_in_input_8bit",
+            "fixed_qary_universal",
+            "rule_table_in_input_qary"
+          ],
+          "slp_access": [
+            "black_box_cell_queries",
+            "slp_structure"
+          ],
+          "time_encoding": [
+            "unary_T",
+            "binary_T"
+          ]
+        },
+        "forbidden_identifications": [
+          {
+            "bridge": "finite_eca_fixed_input_collapse",
+            "counterexample": "rule_table_bits_and_eca_lookup",
+            "forbidden": "treating fixed-ECA and q-ary rule-table-input complexity as one axis",
+            "id": "fixed_rule_vs_rule_input"
+          },
+          {
+            "bridge": "pure_periodic_collapse_with_binary_T",
+            "counterexample": "time_encoding_input_bits",
+            "forbidden": "transferring a unary-T P-completeness statement to binary T unchanged",
+            "id": "unary_T_vs_binary_T"
+          },
+          {
+            "bridge": "explicit_to_slp_reduction_preserves",
+            "counterexample": "explicit_vs_slp_size",
+            "forbidden": "identifying explicit-row and SLP-row complexity at binary T",
+            "id": "explicit_row_vs_slp_row"
+          },
+          {
+            "bridge": "window_lemma_nonwrapping_cone",
+            "counterexample": "boundary_line_ring_witnesses",
+            "forbidden": "using line prediction formulas on a wrapping ring",
+            "id": "ring_vs_zero_padded_line"
+          },
+          {
+            "bridge": "ca_block_interface_embedding",
+            "counterexample": "rule102_queries_vs_channels",
+            "forbidden": "identifying A black-box cell queries with C sensor channels or READ events",
+            "id": "query_vs_sensor_channel"
+          },
+          {
+            "bridge": "ring_feedback_bus_isomorphism",
+            "counterexample": "observation_feedback_factorial",
+            "forbidden": "identifying hiding/coarsening observation with cyclic feedback wiring",
+            "id": "observation_vs_feedback"
+          },
+          {
+            "bridge": "cost_vector_required",
+            "counterexample": "cost_unit_witnesses",
+            "forbidden": "scalarising persistent bits and transition/program entries",
+            "id": "state_bits_vs_table_entries"
+          },
+          {
+            "bridge": "event_interface_separation",
+            "counterexample": "event_units_witness",
+            "forbidden": "treating interaction event count/horizon as wall-clock duration",
+            "id": "horizon_vs_wallclock"
+          },
+          {
+            "bridge": "cvp_qary_reduction_small_check",
+            "counterexample": "block_gadget_obstruction",
+            "forbidden": "reading a q-ary rule-in-input decision reduction as a fixed binary Rule-110 gadget",
+            "id": "reduction_vs_gadget_homomorphism"
+          }
+        ],
+        "models": {
+          "A": {
+            "boundary": [
+              "periodic_ring",
+              "zero_padded_line"
+            ],
+            "name": "A_slp_ca_prediction",
+            "output": [
+              "single_bit",
+              "whole_row",
+              "light_cone_field"
+            ],
+            "row_representation": [
+              "explicit",
+              "slp_arbitrary",
+              "slp_seed_padding",
+              "pure_periodic"
+            ],
+            "rule_encoding": [
+              "fixed_8bit_eca",
+              "rule_in_input_8bit"
+            ],
+            "slp_access": [
+              "black_box_cell_queries",
+              "slp_structure"
+            ],
+            "target_quantity": "one output bit w_T[i] after T synchronous rule applications",
+            "time_encoding": [
+              "unary_T",
+              "binary_T"
+            ]
+          },
+          "B": {
+            "boundary": [
+              "periodic_ring",
+              "zero_padded_line"
+            ],
+            "claimed_transfer": "instance-answer preservation (decision reduction) or trajectory commutation E o F_q^t = F_bin^t o E (gadget); these are distinct properties",
+            "hypotheses": [
+              "H1",
+              "H110_ring",
+              "none_for_local_lemmas"
+            ],
+            "name": "B_rule110_reduction_gadget",
+            "reduction_kind": [
+              "decision_reduction",
+              "local_gadget_homomorphism",
+              "block_simulation"
+            ],
+            "row_representation": [
+              "explicit",
+              "slp_arbitrary",
+              "slp_seed_padding",
+              "pure_periodic"
+            ],
+            "rule_encoding": [
+              "fixed_8bit_eca",
+              "fixed_qary_universal",
+              "rule_table_in_input_qary"
+            ],
+            "time_encoding": [
+              "unary_T",
+              "binary_T"
+            ]
+          },
+          "C": {
+            "c_feedback": [
+              "open_loop",
+              "closed_bus"
+            ],
+            "c_observation": [
+              "total",
+              "hidden",
+              "coarsened"
+            ],
+            "c_phase": [
+              "free_clock_layered",
+              "time_invariant",
+              "explicit_clock"
+            ],
+            "cost_units": [
+              "persistent_state_bits",
+              "table_entries",
+              "program_bits",
+              "sensor_channels",
+              "actuator_channels",
+              "read_events",
+              "horizon_ticks",
+              "wallclock_durations",
+              "clock_stream_bits"
+            ],
+            "interface": "partial deterministic interface process P=(Pi,Sigma,S,S0,delta); bus events with partial projections; observation projection pi_O; feedback is event sharing on a cyclic bus",
+            "name": "C_clockfree_partial_feedback",
+            "validity": "for every source initial state and every allowed environment trace up to declared horizon h, observed realization traces equal source traces"
+          }
+        }
+      }
+    },
+    {
+      "checks": 63823,
+      "failures": 0,
+      "name": "time_encoding_and_periodic_homomorphism",
+      "periodic_repetition_equivariance": {
+        "checks": 62976,
+        "max_t": 2,
+        "mismatches": 0,
+        "periods": [
+          1,
+          2,
+          3
+        ],
+        "repeat": 2,
+        "rules": 256
+      },
+      "pure_periodic_binary_t": {
+        "checks": 826,
+        "ether_block": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "mismatches": 0,
+        "rules": {
+          "110": {
+            "T_2pow20_value_index5": 1,
+            "T_2pow40_plus_12345_value_index5": 0,
+            "period": 7,
+            "preperiod": 0,
+            "state_space_bound": 16384,
+            "within_bound": true
+          },
+          "30": {
+            "T_2pow20_value_index5": 0,
+            "T_2pow40_plus_12345_value_index5": 0,
+            "period": 1428,
+            "preperiod": 51,
+            "state_space_bound": 16384,
+            "within_bound": true
+          }
+        }
+      },
+      "time_encoding": {
+        "T_2pow20": {
+          "T": 1048576,
+          "binary_bits": 21,
+          "cone_rule_evaluations_T2": 1099511627776,
+          "unary_bits": 1048576
+        },
+        "T_2pow60": {
+          "T": 1152921504606846976,
+          "binary_bits": 61,
+          "unary_bits": 1152921504606846976
+        },
+        "all_unary_at_least_binary_for_T_gt_0": true,
+        "rows": [
+          {
+            "T": 0,
+            "binary_bits": 1,
+            "unary_bits": 0,
+            "unary_ge_binary_for_T_gt_0": true
+          },
+          {
+            "T": 1,
+            "binary_bits": 1,
+            "unary_bits": 1,
+            "unary_ge_binary_for_T_gt_0": true
+          },
+          {
+            "T": 2,
+            "binary_bits": 2,
+            "unary_bits": 2,
+            "unary_ge_binary_for_T_gt_0": true
+          },
+          {
+            "T": 3,
+            "binary_bits": 2,
+            "unary_bits": 3,
+            "unary_ge_binary_for_T_gt_0": true
+          },
+          {
+            "T": 4,
+            "binary_bits": 3,
+            "unary_bits": 4,
+            "unary_ge_binary_for_T_gt_0": true
+          },
+          {
+            "T": 7,
+            "binary_bits": 3,
+            "unary_bits": 7,
+            "unary_ge_binary_for_T_gt_0": true
+          },
+          {
+            "T": 8,
+            "binary_bits": 4,
+            "unary_bits": 8,
+            "unary_ge_binary_for_T_gt_0": true
+          },
+          {
+            "T": 15,
+            "binary_bits": 4,
+            "unary_bits": 15,
+            "unary_ge_binary_for_T_gt_0": true
+          },
+          {
+            "T": 16,
+            "binary_bits": 5,
+            "unary_bits": 16,
+            "unary_ge_binary_for_T_gt_0": true
+          },
+          {
+            "T": 255,
+            "binary_bits": 8,
+            "unary_bits": 255,
+            "unary_ge_binary_for_T_gt_0": true
+          },
+          {
+            "T": 256,
+            "binary_bits": 9,
+            "unary_bits": 256,
+            "unary_ge_binary_for_T_gt_0": true
+          },
+          {
+            "T": 1023,
+            "binary_bits": 10,
+            "unary_bits": 1023,
+            "unary_ge_binary_for_T_gt_0": true
+          },
+          {
+            "T": 1024,
+            "binary_bits": 11,
+            "unary_bits": 1024,
+            "unary_ge_binary_for_T_gt_0": true
+          },
+          {
+            "T": 1048576,
+            "binary_bits": 21,
+            "unary_bits": 1048576,
+            "unary_ge_binary_for_T_gt_0": true
+          }
+        ]
+      }
+    },
+    {
+      "checks": 10,
+      "failures": 0,
+      "name": "rule_encoding_fixed_vs_input",
+      "rule_encoding_table": {
+        "eca_fixed_input_class_collapse": {
+          "finite_max_polynomial_exists": true,
+          "finite_rule_count": 256,
+          "reason": "For 256 fixed rules, max_R p_R(n) is a polynomial whenever each p_R is; an 8-bit rule dispatch gives a single R-uniform algorithm."
+        },
+        "eca_fixed_rule_bits": 8,
+        "eca_fixed_rule_count": 256,
+        "qary_fixed_vs_input_separation": {
+          "q3_formatted_table_bits": 54,
+          "q3_min_description_bits": 43,
+          "q_ge_3_table_bits_exceed_eca_8bits": true
+        },
+        "rows": [
+          {
+            "description_fits_formatted_table": true,
+            "entry_bits": 1,
+            "formatted_table_bits": 8,
+            "min_description_bits": 8,
+            "number_of_rules": 256,
+            "number_of_rules_bit_length": 9,
+            "q": 2,
+            "rule_table_entries": 8
+          },
+          {
+            "description_fits_formatted_table": true,
+            "entry_bits": 2,
+            "formatted_table_bits": 54,
+            "min_description_bits": 43,
+            "number_of_rules": 7625597484987,
+            "number_of_rules_bit_length": 43,
+            "q": 3,
+            "rule_table_entries": 27
+          },
+          {
+            "description_fits_formatted_table": true,
+            "entry_bits": 2,
+            "formatted_table_bits": 128,
+            "min_description_bits": 128,
+            "number_of_rules": null,
+            "number_of_rules_bit_length": 129,
+            "q": 4,
+            "rule_table_entries": 64
+          },
+          {
+            "description_fits_formatted_table": true,
+            "entry_bits": 3,
+            "formatted_table_bits": 1536,
+            "min_description_bits": 1536,
+            "number_of_rules": null,
+            "number_of_rules_bit_length": 1537,
+            "q": 8,
+            "rule_table_entries": 512
+          }
+        ]
+      }
+    },
+    {
+      "checks": 75269,
+      "explicit_to_slp": {
+        "checks": 75264,
+        "depth_bound_violations": 0,
+        "max_depth_observed": 3,
+        "max_n": 4,
+        "max_nodes_observed": 5,
+        "max_query_visits_observed": 3,
+        "max_t": 2,
+        "mismatches": 0,
+        "nodes_bound_violations": 0,
+        "query_bound_violations": 0,
+        "rules": 256
+      },
+      "failures": 0,
+      "name": "explicit_to_slp_reduction",
+      "seed_padding": {
+        "all_queries_match": true,
+        "node_growth_by_logN": [
+          20,
+          40
+        ],
+        "rows": [
+          {
+            "N": 1024,
+            "expected_query_values_match": true,
+            "explicit_row_bits": 1024,
+            "queries": {
+              "pos0": {
+                "value": 1,
+                "visits": 11
+              },
+              "pos_first_zero": {
+                "value": 0,
+                "visits": 10
+              },
+              "pos_last": {
+                "value": 0,
+                "visits": 11
+              },
+              "pos_seed_end": {
+                "value": 1,
+                "visits": 12
+              }
+            },
+            "seed": [
+              1,
+              0,
+              1,
+              1,
+              0,
+              1
+            ],
+            "slp_depth": 12,
+            "slp_nodes": 22
+          },
+          {
+            "N": 1048576,
+            "expected_query_values_match": true,
+            "explicit_row_bits": 1048576,
+            "queries": {
+              "pos0": {
+                "value": 1,
+                "visits": 21
+              },
+              "pos_first_zero": {
+                "value": 0,
+                "visits": 20
+              },
+              "pos_last": {
+                "value": 0,
+                "visits": 21
+              },
+              "pos_seed_end": {
+                "value": 1,
+                "visits": 22
+              }
+            },
+            "seed": [
+              1,
+              0,
+              1,
+              1,
+              0,
+              1
+            ],
+            "slp_depth": 22,
+            "slp_nodes": 42
+          },
+          {
+            "N": 1099511627776,
+            "expected_query_values_match": true,
+            "explicit_row_bits": 1099511627776,
+            "queries": {
+              "pos0": {
+                "value": 1,
+                "visits": 41
+              },
+              "pos_first_zero": {
+                "value": 0,
+                "visits": 40
+              },
+              "pos_last": {
+                "value": 0,
+                "visits": 41
+              },
+              "pos_seed_end": {
+                "value": 1,
+                "visits": 42
+              }
+            },
+            "seed": [
+              1,
+              0,
+              1,
+              1,
+              0,
+              1
+            ],
+            "slp_depth": 42,
+            "slp_nodes": 82
+          }
+        ]
+      }
+    },
+    {
+      "checks": 317442,
+      "failures": 0,
+      "invariance": {
+        "boundary_witnesses": {
+          "rule170_N3_T1_i2": {
+            "N": 3,
+            "T": 1,
+            "i": 2,
+            "line": 0,
+            "ring": 1,
+            "row": [
+              1,
+              0,
+              0
+            ],
+            "rule": 170
+          },
+          "rule90_N2_T1_i1": {
+            "N": 2,
+            "T": 1,
+            "i": 1,
+            "line": 1,
+            "ring": 0,
+            "row": [
+              1,
+              0
+            ],
+            "rule": 90
+          }
+        },
+        "max_n": 4,
+        "max_t": 2,
+        "nonwrap_checks": 35328,
+        "nonwrap_mismatches": 0,
+        "predictions": 150528,
+        "rules": 256,
+        "symmetry_checks": 150528,
+        "symmetry_mismatches": 0
+      },
+      "name": "window_line_ring_symmetry_bridges",
+      "outside_cone_flips": {
+        "checks": 16384,
+        "mismatches": 0,
+        "n": 5,
+        "rules": 256,
+        "t": 1,
+        "target": 2
+      }
+    },
+    {
+      "checks": 71824,
+      "failures": 0,
+      "interface_examples": [
+        {
+          "rule": 0,
+          "w1": {
+            "horizon": 1,
+            "mismatches": 0,
+            "observation": "endpoints",
+            "rule": 0,
+            "state_checks": 8,
+            "trajectory_checks": 8,
+            "width": 1
+          },
+          "w2": {
+            "horizon": 1,
+            "mismatches": 0,
+            "observation": "endpoints",
+            "rule": 0,
+            "state_checks": 16,
+            "trajectory_checks": 16,
+            "width": 2
+          }
+        },
+        {
+          "rule": 1,
+          "w1": {
+            "horizon": 1,
+            "mismatches": 0,
+            "observation": "endpoints",
+            "rule": 1,
+            "state_checks": 8,
+            "trajectory_checks": 8,
+            "width": 1
+          },
+          "w2": {
+            "horizon": 1,
+            "mismatches": 0,
+            "observation": "endpoints",
+            "rule": 1,
+            "state_checks": 16,
+            "trajectory_checks": 16,
+            "width": 2
+          }
+        },
+        {
+          "rule": 27,
+          "w1": {
+            "horizon": 1,
+            "mismatches": 0,
+            "observation": "endpoints",
+            "rule": 27,
+            "state_checks": 8,
+            "trajectory_checks": 8,
+            "width": 1
+          },
+          "w2": {
+            "horizon": 1,
+            "mismatches": 0,
+            "observation": "endpoints",
+            "rule": 27,
+            "state_checks": 16,
+            "trajectory_checks": 16,
+            "width": 2
+          }
+        },
+        {
+          "rule": 30,
+          "w1": {
+            "horizon": 1,
+            "mismatches": 0,
+            "observation": "endpoints",
+            "rule": 30,
+            "state_checks": 8,
+            "trajectory_checks": 8,
+            "width": 1
+          },
+          "w2": {
+            "horizon": 1,
+            "mismatches": 0,
+            "observation": "endpoints",
+            "rule": 30,
+            "state_checks": 16,
+            "trajectory_checks": 16,
+            "width": 2
+          }
+        },
+        {
+          "rule": 51,
+          "w1": {
+            "horizon": 1,
+            "mismatches": 0,
+            "observation": "endpoints",
+            "rule": 51,
+            "state_checks": 8,
+            "trajectory_checks": 8,
+            "width": 1
+          },
+          "w2": {
+            "horizon": 1,
+            "mismatches": 0,
+            "observation": "endpoints",
+            "rule": 51,
+            "state_checks": 16,
+            "trajectory_checks": 16,
+            "width": 2
+          }
+        },
+        {
+          "rule": 90,
+          "w1": {
+            "horizon": 1,
+            "mismatches": 0,
+            "observation": "endpoints",
+            "rule": 90,
+            "state_checks": 8,
+            "trajectory_checks": 8,
+            "width": 1
+          },
+          "w2": {
+            "horizon": 1,
+            "mismatches": 0,
+            "observation": "endpoints",
+            "rule": 90,
+            "state_checks": 16,
+            "trajectory_checks": 16,
+            "width": 2
+          }
+        },
+        {
+          "rule": 110,
+          "w1": {
+            "horizon": 1,
+            "mismatches": 0,
+            "observation": "endpoints",
+            "rule": 110,
+            "state_checks": 8,
+            "trajectory_checks": 8,
+            "width": 1
+          },
+          "w2": {
+            "horizon": 1,
+            "mismatches": 0,
+            "observation": "endpoints",
+            "rule": 110,
+            "state_checks": 16,
+            "trajectory_checks": 16,
+            "width": 2
+          }
+        },
+        {
+          "rule": 204,
+          "w1": {
+            "horizon": 1,
+            "mismatches": 0,
+            "observation": "endpoints",
+            "rule": 204,
+            "state_checks": 8,
+            "trajectory_checks": 8,
+            "width": 1
+          },
+          "w2": {
+            "horizon": 1,
+            "mismatches": 0,
+            "observation": "endpoints",
+            "rule": 204,
+            "state_checks": 16,
+            "trajectory_checks": 16,
+            "width": 2
+          }
+        },
+        {
+          "rule": 255,
+          "w1": {
+            "horizon": 1,
+            "mismatches": 0,
+            "observation": "endpoints",
+            "rule": 255,
+            "state_checks": 8,
+            "trajectory_checks": 8,
+            "width": 1
+          },
+          "w2": {
+            "horizon": 1,
+            "mismatches": 0,
+            "observation": "endpoints",
+            "rule": 255,
+            "state_checks": 16,
+            "trajectory_checks": 16,
+            "width": 2
+          }
+        }
+      ],
+      "name": "ca_interface_embedding_and_ring_feedback",
+      "ring_bus_examples": [
+        {
+          "checks": 32,
+          "exterior": 1,
+          "horizon": 2,
+          "mismatches": 0,
+          "product_state_checks": 16,
+          "rule": 0,
+          "trace_checks": 16,
+          "width": 2
+        },
+        {
+          "checks": 32,
+          "exterior": 1,
+          "horizon": 2,
+          "mismatches": 0,
+          "product_state_checks": 16,
+          "rule": 1,
+          "trace_checks": 16,
+          "width": 2
+        },
+        {
+          "checks": 32,
+          "exterior": 1,
+          "horizon": 2,
+          "mismatches": 0,
+          "product_state_checks": 16,
+          "rule": 27,
+          "trace_checks": 16,
+          "width": 2
+        },
+        {
+          "checks": 32,
+          "exterior": 1,
+          "horizon": 2,
+          "mismatches": 0,
+          "product_state_checks": 16,
+          "rule": 30,
+          "trace_checks": 16,
+          "width": 2
+        },
+        {
+          "checks": 32,
+          "exterior": 1,
+          "horizon": 2,
+          "mismatches": 0,
+          "product_state_checks": 16,
+          "rule": 51,
+          "trace_checks": 16,
+          "width": 2
+        },
+        {
+          "checks": 32,
+          "exterior": 1,
+          "horizon": 2,
+          "mismatches": 0,
+          "product_state_checks": 16,
+          "rule": 90,
+          "trace_checks": 16,
+          "width": 2
+        },
+        {
+          "checks": 32,
+          "exterior": 1,
+          "horizon": 2,
+          "mismatches": 0,
+          "product_state_checks": 16,
+          "rule": 110,
+          "trace_checks": 16,
+          "width": 2
+        },
+        {
+          "checks": 32,
+          "exterior": 1,
+          "horizon": 2,
+          "mismatches": 0,
+          "product_state_checks": 16,
+          "rule": 204,
+          "trace_checks": 16,
+          "width": 2
+        },
+        {
+          "checks": 32,
+          "exterior": 1,
+          "horizon": 2,
+          "mismatches": 0,
+          "product_state_checks": 16,
+          "rule": 255,
+          "trace_checks": 16,
+          "width": 2
+        }
+      ],
+      "ring_feedback_w2_m1_h2": {
+        "checks": 4096,
+        "exterior": 1,
+        "horizon": 2,
+        "mismatches": 0,
+        "ring_size": 3,
+        "rules": 256,
+        "width": 2
+      },
+      "ring_feedback_w3_m1_h1": {
+        "checks": 4096,
+        "exterior": 1,
+        "horizon": 1,
+        "mismatches": 0,
+        "ring_size": 4,
+        "rules": 256,
+        "width": 3
+      },
+      "round7_bus_cross_check": {
+        "checks": 144,
+        "mismatches": 0,
+        "rules": [
+          0,
+          1,
+          27,
+          30,
+          51,
+          90,
+          110,
+          204,
+          255
+        ]
+      }
+    },
+    {
+      "affine_support": {
+        "checks": 32,
+        "mismatches": 0,
+        "rows": [
+          {
+            "T": 1,
+            "popcount": 1,
+            "rule150_closed_form_expected": 3,
+            "rule150_support": 3,
+            "two_term_support": 2
+          },
+          {
+            "T": 2,
+            "popcount": 1,
+            "rule150_closed_form_expected": 3,
+            "rule150_support": 3,
+            "two_term_support": 2
+          },
+          {
+            "T": 3,
+            "popcount": 2,
+            "rule150_closed_form_expected": 5,
+            "rule150_support": 5,
+            "two_term_support": 4
+          },
+          {
+            "T": 4,
+            "popcount": 1,
+            "rule150_closed_form_expected": 3,
+            "rule150_support": 3,
+            "two_term_support": 2
+          },
+          {
+            "T": 7,
+            "popcount": 3,
+            "rule150_closed_form_expected": 11,
+            "rule150_support": 11,
+            "two_term_support": 8
+          },
+          {
+            "T": 8,
+            "popcount": 1,
+            "rule150_closed_form_expected": 3,
+            "rule150_support": 3,
+            "two_term_support": 2
+          },
+          {
+            "T": 15,
+            "popcount": 4,
+            "rule150_closed_form_expected": 21,
+            "rule150_support": 21,
+            "two_term_support": 16
+          },
+          {
+            "T": 16,
+            "popcount": 1,
+            "rule150_closed_form_expected": 3,
+            "rule150_support": 3,
+            "two_term_support": 2
+          }
+        ]
+      },
+      "c_state_and_entry_witnesses": {
+        "checks": 3,
+        "mismatches": 0,
+        "rows": [
+          {
+            "free_clock_persistent_bits": 0,
+            "horizon": 2,
+            "input_alphabet_size": 1,
+            "layered_class_counts": [
+              1,
+              1,
+              1
+            ],
+            "layered_table_entries": 2,
+            "min_stationary_states": 2,
+            "stationary_table_entries": 2,
+            "time_invariant_bits": 1,
+            "witness": "toggle_two_phase"
+          },
+          {
+            "free_clock_persistent_bits": 2,
+            "horizon": 3,
+            "input_alphabet_size": 1,
+            "layered_class_counts": [
+              3,
+              3,
+              2,
+              1
+            ],
+            "layered_table_entries": 8,
+            "min_stationary_states": 3,
+            "stationary_table_entries": 3,
+            "time_invariant_bits": 2,
+            "witness": "split_residual_q_achieved"
+          },
+          {
+            "free_clock_persistent_bits": 2,
+            "horizon": 2,
+            "input_alphabet_size": 1,
+            "layered_class_counts": [
+              3,
+              2,
+              1
+            ],
+            "layered_table_entries": 5,
+            "min_stationary_states": 4,
+            "stationary_table_entries": 4,
+            "time_invariant_bits": 2,
+            "witness": "bit_equal_state_gap"
+          }
+        ]
+      },
+      "ca_rule51_prediction_vs_trace": {
+        "free_clock_persistent_bits": 0,
+        "horizon": 2,
+        "initial_state": 0,
+        "layered_class_counts": [
+          1,
+          1,
+          1
+        ],
+        "observed_trace_epochs_0_to_2": [
+          0,
+          1,
+          0
+        ],
+        "prediction_bit_T2": 0,
+        "rule": 51,
+        "time_invariant_persistent_bits": 1,
+        "time_invariant_states": 2,
+        "width": 1
+      },
+      "checks": 47,
+      "event_units": {
+        "duration_changes_behavior": false,
+        "horizon_lt_physical_event_count": true,
+        "horizon_ticks": 2,
+        "observed_event_count": 0,
+        "observed_outputs_equal_A_B": true,
+        "physical_event_count": 7,
+        "reads": 0,
+        "rule": 1,
+        "total_wallclock_A": 7,
+        "total_wallclock_B": 35,
+        "w": 2,
+        "writes": 0,
+        "x0": 0
+      },
+      "failures": 0,
+      "name": "cost_units_A_and_C",
+      "rule102_queries_vs_channels": {
+        "adaptive_max_queries_verified": 3,
+        "adaptive_policy_leaves": 8,
+        "adaptive_policy_nodes": 21,
+        "adaptive_verification_mismatches": 0,
+        "adaptive_verified_trajectories": 128,
+        "h": 2,
+        "min_adaptive_READ_events": 3,
+        "min_sensor_channels": 1,
+        "optimal_masks": [
+          1
+        ],
+        "restriction": "hidden_END",
+        "rule": 102,
+        "trajectory_count": 128,
+        "units_incomparable": true,
+        "w": 3
+      },
+      "rule128": {
+        "rows": [
+          {
+            "N": 512,
+            "T": 255,
+            "blackbox_cell_queries": 511,
+            "blackbox_queries_equal_cone_width": true,
+            "cone_field_cells": 65536,
+            "cone_rule_evaluations": 65025,
+            "g": 10,
+            "i": 256,
+            "slp_range_query_visits": 18,
+            "slp_visit_bound_4g_plus_1": 41,
+            "slp_visits_within_bound": true,
+            "value": 1
+          },
+          {
+            "N": 524288,
+            "T": 262143,
+            "blackbox_cell_queries": 524287,
+            "blackbox_queries_equal_cone_width": true,
+            "cone_field_cells": 68719476736,
+            "cone_rule_evaluations": 68718952449,
+            "g": 20,
+            "i": 262144,
+            "slp_range_query_visits": 38,
+            "slp_visit_bound_4g_plus_1": 81,
+            "slp_visits_within_bound": true,
+            "value": 1
+          },
+          {
+            "N": 9223372036854775808,
+            "T": 4611686018427387903,
+            "blackbox_cell_queries": 9223372036854775807,
+            "blackbox_queries_equal_cone_width": true,
+            "cone_field_cells": 21267647932558653966460912964485513216,
+            "cone_rule_evaluations": 21267647932558653957237540927630737409,
+            "g": 64,
+            "i": 4611686018427387904,
+            "slp_range_query_visits": 126,
+            "slp_visit_bound_4g_plus_1": 257,
+            "slp_visits_within_bound": true,
+            "value": 1
+          }
+        ],
+        "rule": 128,
+        "separation_statement": "At g=64, N=2^63, T=2^62-1: black-box queries 2T+1 ~ 2^63, cone rule evaluations T^2 ~ 2^124, SLP range-query visits <= 257."
+      }
+    },
+    {
+      "checks": 12,
+      "factorial": {
+        "distributions": {
+          "free_hidden": {
+            "1": 8,
+            "2": 248
+          },
+          "free_visible": {
+            "0": 256
+          },
+          "ring_hidden": {
+            "1": 26,
+            "2": 230
+          },
+          "ring_visible": {
+            "0": 256
+          }
+        },
+        "feedback_effect_hidden": {
+          "equal": 238,
+          "higher": 0,
+          "lower": 18
+        },
+        "feedback_effect_visible": {
+          "equal": 256,
+          "higher": 0,
+          "lower": 0
+        },
+        "feedback_wins_hidden_count": 18,
+        "feedback_wins_hidden_rules": [
+          27,
+          38,
+          39,
+          43,
+          52,
+          53,
+          83,
+          113,
+          142,
+          154,
+          155,
+          166,
+          180,
+          184,
+          210,
+          211,
+          212,
+          226
+        ],
+        "h": 2,
+        "interaction_rules_count": 18,
+        "observation_effect_free": {
+          "equal": 0,
+          "higher": 0,
+          "lower": 256
+        },
+        "observation_effect_ring": {
+          "equal": 0,
+          "higher": 0,
+          "lower": 256
+        },
+        "ring_size": 3,
+        "rule27_witness": {
+          "free_hidden": 2,
+          "free_visible": 0,
+          "ring_hidden": 1,
+          "ring_visible": 0
+        },
+        "rule_count": 256,
+        "w": 2
+      },
+      "failures": 0,
+      "name": "observation_vs_feedback_factorial",
+      "quotient_witness": {
+        "h": 2,
+        "rows": [
+          {
+            "end_map": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "layered_class_counts": [
+              4,
+              4,
+              4
+            ],
+            "layered_max_classes": 4,
+            "layered_persistent_bits": 2,
+            "layered_replay_mismatches": 0,
+            "layered_transition_entries": 32,
+            "layered_transition_errors": 0,
+            "observation_map": "identity",
+            "time_invariant_classes": 4,
+            "time_invariant_errors": 0,
+            "time_invariant_persistent_bits": 2,
+            "time_invariant_transition_entries": 16
+          },
+          {
+            "end_map": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "layered_class_counts": [
+              4,
+              3,
+              2
+            ],
+            "layered_max_classes": 4,
+            "layered_persistent_bits": 2,
+            "layered_replay_mismatches": 0,
+            "layered_transition_entries": 28,
+            "layered_transition_errors": 0,
+            "observation_map": "left_endpoint_only",
+            "time_invariant_classes": 4,
+            "time_invariant_errors": 0,
+            "time_invariant_persistent_bits": 2,
+            "time_invariant_transition_entries": 16
+          },
+          {
+            "end_map": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "layered_class_counts": [
+              1,
+              1,
+              1
+            ],
+            "layered_max_classes": 1,
+            "layered_persistent_bits": 0,
+            "layered_replay_mismatches": 0,
+            "layered_transition_entries": 8,
+            "layered_transition_errors": 0,
+            "observation_map": "constant",
+            "time_invariant_classes": 1,
+            "time_invariant_errors": 0,
+            "time_invariant_persistent_bits": 0,
+            "time_invariant_transition_entries": 4
+          }
+        ],
+        "rule": 30,
+        "w": 2
+      }
+    },
+    {
+      "block_gadget": {
+        "encoding_lower_bounds": [
+          {
+            "block_width": 1,
+            "q": 2,
+            "q_le_2powb": true
+          },
+          {
+            "block_width": 2,
+            "q": 3,
+            "q_le_2powb": true
+          },
+          {
+            "block_width": 2,
+            "q": 4,
+            "q_le_2powb": true
+          },
+          {
+            "block_width": 3,
+            "q": 5,
+            "q_le_2powb": true
+          },
+          {
+            "block_width": 3,
+            "q": 8,
+            "q_le_2powb": true
+          }
+        ],
+        "rule_center_identity": {
+          "block_width": 2,
+          "distinct_binary_rules": [
+            76,
+            204,
+            205
+          ],
+          "encodings_checked": 24,
+          "examples": [
+            {
+              "binary_rule": 76,
+              "encoding": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  1
+                ]
+              ]
+            },
+            {
+              "binary_rule": 204,
+              "encoding": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  1
+                ]
+              ]
+            },
+            {
+              "binary_rule": 204,
+              "encoding": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "binary_rule": 76,
+              "encoding": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  0
+                ]
+              ]
+            }
+          ],
+          "q": 3,
+          "simulator_count": 36,
+          "triple_evaluations": 165888
+        },
+        "rule_full_left_mod3": {
+          "block_width": 2,
+          "distinct_binary_rules": [],
+          "encodings_checked": 24,
+          "examples": [],
+          "q": 3,
+          "simulator_count": 0,
+          "triple_evaluations": 165888
+        },
+        "time_dilation_window": {
+          "rows": [
+            {
+              "block_width": 1,
+              "max_distinguishable": 2,
+              "necessary_condition_holds": true,
+              "neighbour_bits_visible": 1,
+              "q": 2,
+              "time_dilation": 1
+            },
+            {
+              "block_width": 2,
+              "max_distinguishable": 2,
+              "necessary_condition_holds": false,
+              "neighbour_bits_visible": 1,
+              "q": 3,
+              "time_dilation": 1
+            },
+            {
+              "block_width": 2,
+              "max_distinguishable": 4,
+              "necessary_condition_holds": true,
+              "neighbour_bits_visible": 2,
+              "q": 3,
+              "time_dilation": 2
+            },
+            {
+              "block_width": 2,
+              "max_distinguishable": 2,
+              "necessary_condition_holds": false,
+              "neighbour_bits_visible": 1,
+              "q": 4,
+              "time_dilation": 1
+            },
+            {
+              "block_width": 2,
+              "max_distinguishable": 4,
+              "necessary_condition_holds": true,
+              "neighbour_bits_visible": 2,
+              "q": 4,
+              "time_dilation": 2
+            },
+            {
+              "block_width": 3,
+              "max_distinguishable": 2,
+              "necessary_condition_holds": false,
+              "neighbour_bits_visible": 1,
+              "q": 5,
+              "time_dilation": 1
+            },
+            {
+              "block_width": 3,
+              "max_distinguishable": 4,
+              "necessary_condition_holds": false,
+              "neighbour_bits_visible": 2,
+              "q": 5,
+              "time_dilation": 2
+            },
+            {
+              "block_width": 3,
+              "max_distinguishable": 8,
+              "necessary_condition_holds": true,
+              "neighbour_bits_visible": 3,
+              "q": 5,
+              "time_dilation": 3
+            }
+          ]
+        }
+      },
+      "checks": 30,
+      "cvp_small": [
+        {
+          "all_match": true,
+          "ca_output": 1,
+          "expected": 1,
+          "input": [
+            0
+          ],
+          "name": "not1",
+          "q_ca": 14,
+          "rule_table_entries": 2744,
+          "target_cell": 1,
+          "tm_output": 1,
+          "tm_steps": 3
+        },
+        {
+          "all_match": true,
+          "ca_output": 0,
+          "expected": 0,
+          "input": [
+            1
+          ],
+          "name": "not1",
+          "q_ca": 14,
+          "rule_table_entries": 2744,
+          "target_cell": 1,
+          "tm_output": 0,
+          "tm_steps": 3
+        },
+        {
+          "all_match": true,
+          "ca_output": 0,
+          "expected": 0,
+          "input": [
+            0,
+            0
+          ],
+          "name": "and2",
+          "q_ca": 30,
+          "rule_table_entries": 27000,
+          "target_cell": 2,
+          "tm_output": 0,
+          "tm_steps": 5
+        },
+        {
+          "all_match": true,
+          "ca_output": 0,
+          "expected": 0,
+          "input": [
+            0,
+            1
+          ],
+          "name": "and2",
+          "q_ca": 30,
+          "rule_table_entries": 27000,
+          "target_cell": 2,
+          "tm_output": 0,
+          "tm_steps": 5
+        },
+        {
+          "all_match": true,
+          "ca_output": 0,
+          "expected": 0,
+          "input": [
+            1,
+            0
+          ],
+          "name": "and2",
+          "q_ca": 30,
+          "rule_table_entries": 27000,
+          "target_cell": 2,
+          "tm_output": 0,
+          "tm_steps": 5
+        },
+        {
+          "all_match": true,
+          "ca_output": 1,
+          "expected": 1,
+          "input": [
+            1,
+            1
+          ],
+          "name": "and2",
+          "q_ca": 30,
+          "rule_table_entries": 27000,
+          "target_cell": 2,
+          "tm_output": 1,
+          "tm_steps": 5
+        }
+      ],
+      "failures": 0,
+      "h1_arithmetic": {
+        "all_poly_degree_bounds_hold": true,
+        "max_slp_nodes_bits": 14,
+        "max_t_ca_bits": 110,
+        "rows": [
+          {
+            "block_len": 324,
+            "explicit_row_len_bits": 17,
+            "log2_t_ca_upper_bound": 10,
+            "machine_time_exponent_bits": 1,
+            "n": 1,
+            "overhead_degree": 4,
+            "poly_degree_bound_holds": true,
+            "q_bits": 9,
+            "seed_len": 348,
+            "slp_nodes_bits": 10,
+            "slp_nodes_bound": 752,
+            "t_ca_bits": 8,
+            "t_m_bits": 2,
+            "target_index_bits": 12
+          },
+          {
+            "block_len": 324,
+            "explicit_row_len_bits": 19,
+            "log2_t_ca_upper_bound": 12,
+            "machine_time_exponent_bits": 1,
+            "n": 1,
+            "overhead_degree": 6,
+            "poly_degree_bound_holds": true,
+            "q_bits": 9,
+            "seed_len": 348,
+            "slp_nodes_bits": 10,
+            "slp_nodes_bound": 768,
+            "t_ca_bits": 10,
+            "t_m_bits": 2,
+            "target_index_bits": 14
+          },
+          {
+            "block_len": 1024,
+            "explicit_row_len_bits": 36,
+            "log2_t_ca_upper_bound": 27,
+            "machine_time_exponent_bits": 4,
+            "n": 2,
+            "overhead_degree": 4,
+            "poly_degree_bound_holds": true,
+            "q_bits": 16,
+            "seed_len": 1056,
+            "slp_nodes_bits": 12,
+            "slp_nodes_bound": 2296,
+            "t_ca_bits": 25,
+            "t_m_bits": 5,
+            "target_index_bits": 29
+          },
+          {
+            "block_len": 1024,
+            "explicit_row_len_bits": 44,
+            "log2_t_ca_upper_bound": 35,
+            "machine_time_exponent_bits": 4,
+            "n": 2,
+            "overhead_degree": 6,
+            "poly_degree_bound_holds": true,
+            "q_bits": 16,
+            "seed_len": 1056,
+            "slp_nodes_bits": 12,
+            "slp_nodes_bound": 2360,
+            "t_ca_bits": 33,
+            "t_m_bits": 5,
+            "target_index_bits": 37
+          },
+          {
+            "block_len": 2500,
+            "explicit_row_len_bits": 60,
+            "log2_t_ca_upper_bound": 49,
+            "machine_time_exponent_bits": 9,
+            "n": 3,
+            "overhead_degree": 4,
+            "poly_degree_bound_holds": true,
+            "q_bits": 25,
+            "seed_len": 2540,
+            "slp_nodes_bits": 13,
+            "slp_nodes_bound": 5432,
+            "t_ca_bits": 47,
+            "t_m_bits": 10,
+            "target_index_bits": 51
+          },
+          {
+            "block_len": 2500,
+            "explicit_row_len_bits": 78,
+            "log2_t_ca_upper_bound": 67,
+            "machine_time_exponent_bits": 9,
+            "n": 3,
+            "overhead_degree": 6,
+            "poly_degree_bound_holds": true,
+            "q_bits": 25,
+            "seed_len": 2540,
+            "slp_nodes_bits": 13,
+            "slp_nodes_bound": 5576,
+            "t_ca_bits": 65,
+            "t_m_bits": 10,
+            "target_index_bits": 69
+          },
+          {
+            "block_len": 5184,
+            "explicit_row_len_bits": 91,
+            "log2_t_ca_upper_bound": 80,
+            "machine_time_exponent_bits": 16,
+            "n": 4,
+            "overhead_degree": 4,
+            "poly_degree_bound_holds": true,
+            "q_bits": 36,
+            "seed_len": 5232,
+            "slp_nodes_bits": 14,
+            "slp_nodes_bound": 11056,
+            "t_ca_bits": 78,
+            "t_m_bits": 17,
+            "target_index_bits": 82
+          },
+          {
+            "block_len": 5184,
+            "explicit_row_len_bits": 123,
+            "log2_t_ca_upper_bound": 112,
+            "machine_time_exponent_bits": 16,
+            "n": 4,
+            "overhead_degree": 6,
+            "poly_degree_bound_holds": true,
+            "q_bits": 36,
+            "seed_len": 5232,
+            "slp_nodes_bits": 14,
+            "slp_nodes_bound": 11312,
+            "t_ca_bits": 110,
+            "t_m_bits": 17,
+            "target_index_bits": 114
+          }
+        ]
+      },
+      "name": "block_gadget_cvp_reduction_and_H1_arithmetic"
+    }
+  ],
+  "lane": "X4_model_bridge",
+  "parameters": {
+    "block_gadget_b": 2,
+    "block_gadget_q": 3,
+    "explicit_to_slp_max_n": 4,
+    "explicit_to_slp_max_t": 2,
+    "interface_horizon": 2,
+    "interface_rules": 256,
+    "interface_w": [
+      1,
+      2
+    ],
+    "observation_factorial_h": 2,
+    "observation_factorial_rules": 256,
+    "observation_factorial_w": 2,
+    "outside_cone_n": 5,
+    "outside_cone_t": 1,
+    "periodic_k": 2,
+    "periodic_max_t": 2,
+    "periodic_p": [
+      1,
+      2,
+      3
+    ],
+    "periodic_rules": 256,
+    "ring_feedback_w2_m1_h2_rules": 256,
+    "ring_feedback_w3_m1_h1_rules": 256,
+    "window_line_ring_max_n": 4,
+    "window_line_ring_max_t": 2
+  },
+  "reproduction": {
+    "run": "python3 -m experiments.round8_bridge.run_all",
+    "tests": "python3 -m pytest -q tests/test_round8_bridge.py"
+  },
+  "status_labels": "proved, independently reproduced, numerically supported, conjectural, refuted",
+  "total_checks": 528480,
+  "total_failures": 0
+}

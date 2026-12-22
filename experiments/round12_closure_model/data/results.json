@@ -1,0 +1,2426 @@
+{
+  "axiom_census": [
+    {
+      "id": "A1",
+      "role": "rule semantics",
+      "statement": "ECA rule convention f_R(l,c,h)=(R>>(4*l+2*c+h))&1 on synchronous radius-one finite rings/declared open blocks."
+    },
+    {
+      "id": "A2",
+      "role": "geometry and velocity sign convention",
+      "statement": "Ring cell i is bit i; cell 0 leftmost; neighbours mod N; shift_s(w)[i]=w[(i-s) mod p] moves patterns right for s>0."
+    },
+    {
+      "id": "A3",
+      "role": "background orbit equivalence",
+      "statement": "A background is a minimal temporal cycle of minimal-period spatial words, canonical under uniform spatial rotation and temporal origin rotation; pure-shift backgrounds satisfy F_R(B_t)=shift_s(B_t) with L=p/gcd(p,s)."
+    },
+    {
+      "id": "A4",
+      "role": "species trajectory definition",
+      "statement": "Defect relative to a declared background phase is D_t=X_t XOR B_t; a rigid localized species has minimal temporal period q, displacement d, normalized support shape cycle and anchor steps with sum(steps)=d."
+    },
+    {
+      "id": "A5",
+      "role": "canonicalization equivalence relation",
+      "statement": "Species equivalence quotients spatial translation (anchor choice), temporal phase shift and background-orbit phase/spatial rotation; it preserves rule, background orbit, q, d, canonical shape/step cycle, minimal periodic window width and declared readout."
+    },
+    {
+      "id": "A6",
+      "role": "reflection symmetry restriction",
+      "statement": "Left-right reflection is quotiented out ONLY when the rule is reflection symmetric (reflected_rule(R)=R); for Rule 110 reflected_rule(110)=124!=110 so reflection is not a species symmetry (Round-11 refutation preserved)."
+    },
+    {
+      "id": "A7",
+      "role": "canonical ID determinism",
+      "statement": "Canonical IDs are deterministic R{rule}-{sha256(canonical payload)[:prefix]} with a collision-free prefix registry recording any prefix extension; full canonical SHA-256 is stored as provenance."
+    },
+    {
+      "id": "A8",
+      "role": "language data model",
+      "statement": "Language state L=(rule, backgrounds, species set S, reaction table R keyed by species pair/alignment/separation scale/horizon plus declared arity-3 probes, conservation basis C, caps, provenance DAG)."
+    },
+    {
+      "id": "A9",
+      "role": "update operator semantics",
+      "statement": "One application of Phi is synchronous: declared keys are generated from S at the start of the application; new persistent products enter S and the declared collision domain at the next application; conservation nullspace is recomputed from resolved rows over the resulting species set."
+    },
+    {
+      "id": "A10",
+      "role": "collision outcome classification",
+      "statement": "Outcome classes are annihilation, resolved_known, non_colliding, emergent_resolved (known/new), unresolved and foreign; foreign carries an exact cap-escape witness; emergent products carry exact persistence/localization certificates."
+    },
+    {
+      "id": "A11",
+      "role": "conservation scope",
+      "statement": "Conservation basis C is the exact rational nullspace of count equations count_out-count_in=0 over the declared resolved reaction subtable only; unresolved/foreign/uncatalogued rows are excluded and counted; no microscopic or physical conservation claim is made."
+    },
+    {
+      "id": "A12",
+      "role": "closure modality scope and finite-observation limit",
+      "statement": "Closure modalities strong_closure, weak_closure/round_fixed_point, hierarchy, non_closure and vacuous are evaluated only within declared finite caps/horizon/rounds; finite observation cannot prove unbounded hierarchy or asymptotic completeness."
+    },
+    {
+      "id": "A13",
+      "role": "provenance DAG semantics",
+      "statement": "Provenance DAG records first-discovery edges (participant species -> producer collision key -> newly discovered product species); first-discovery edges are acyclic by construction and verified."
+    },
+    {
+      "id": "A14",
+      "role": "exactness declaration",
+      "statement": "All arithmetic and hashing are exact integer/boolean/rational (Fraction) arithmetic with SHA-256 over deterministic ASCII JSON; no floating point or wall-clock dependence."
+    }
+  ],
+  "canonicalization_invariance": {
+    "anchor_failures": 0,
+    "background_failures": 0,
+    "background_phase_failures": 0,
+    "balanced_width_examples": [
+      {
+        "balanced_min_width": 15,
+        "balanced_schedule": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "canonical_id": "R110-174fa8851bba",
+        "periodic_min_width": 14
+      },
+      {
+        "balanced_min_width": 15,
+        "balanced_schedule": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "canonical_id": "R110-36c51d6909ef",
+        "periodic_min_width": 14
+      },
+      {
+        "balanced_min_width": 21,
+        "balanced_schedule": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "canonical_id": "R110-3d4e233537d7",
+        "periodic_min_width": 20
+      }
+    ],
+    "checks": 82,
+    "failures": 0,
+    "id_registry_check": {
+      "forced_prefix1_final_prefix_length": 3,
+      "forced_prefix1_resolved": true,
+      "forced_prefix1_unique_ids": 23,
+      "prefix12_collisions": 0,
+      "prefix12_length": 12
+    },
+    "idempotence_failures": 0,
+    "reflection": {
+      "forced_reflection_on_nonsymmetric_rule_rejected": true,
+      "reflected_cycle_canonical_id_under_rule110": "R110-3da610b0f562",
+      "reflected_cycle_shapes": [
+        [
+          0,
+          3,
+          4,
+          6,
+          7,
+          11,
+          13,
+          14,
+          15
+        ],
+        [
+          0,
+          2,
+          4,
+          5,
+          6,
+          7,
+          9,
+          11,
+          12
+        ],
+        [
+          0,
+          1,
+          3,
+          7,
+          9,
+          10,
+          11,
+          12,
+          14
+        ]
+      ],
+      "reflected_cycle_steps": [
+        -1,
+        -1,
+        0
+      ],
+      "reflected_displacement": -2,
+      "reflected_rule": 124,
+      "rule": 110,
+      "rule110_reflection_changes_id": true,
+      "rule110_reflection_symmetric": false,
+      "sample_species_id": "R110-01a4bb0be30b"
+    },
+    "rotation_failures": 0,
+    "rule110_reflection_declaration_rejected": true,
+    "rule110_reflection_not_quotiented": true,
+    "symmetric_rule90_reflection_quotiented_when_declared": true,
+    "undeclared_reflection_keeps_mirror_orientations_distinct": true
+  },
+  "caps": {
+    "round11_real_data": {
+      "arity3_probes": [],
+      "backward_verify_steps": 6,
+      "horizon": 220,
+      "initial_margin": 14,
+      "max_keys": 2000,
+      "pair_domain": "approaching_only",
+      "q_max": 32,
+      "residual_min_checks": 15,
+      "residual_q_max": 30,
+      "residual_span_max": 80,
+      "residual_window": 90,
+      "ring_periods": 70,
+      "separation_scales": [
+        0,
+        1
+      ],
+      "verification_margin": 14,
+      "width_max": 40
+    },
+    "synthetic_scan": {
+      "horizon": 12,
+      "min_checks": 4,
+      "q_max": 4,
+      "ring_periods": 40,
+      "seed_len_max": 2,
+      "span_max": 4,
+      "t0_max": 2
+    }
+  },
+  "checks_summary": {
+    "all_checks_passed": true,
+    "canonicalization_invariance_checks": 82,
+    "canonicalization_invariance_failures": 0,
+    "direct_replays_passed": 4,
+    "direct_replays_total": 4,
+    "mapping_table_rows": 23,
+    "phi_repeat_deterministic": true,
+    "real_data_failures": 0,
+    "reconciliation_failures": 0,
+    "registry_species_count": 23,
+    "synthetic_closure_case_failures": 0,
+    "total_failures": 0
+  },
+  "conventions": {
+    "background": "minimal temporal cycle of minimal spatial period words; pure-shift has F_R(B_t)=shift_s(B_t), L=p/gcd(p,s)",
+    "defect": "D_t = X_t XOR B_t relative to declared background phase",
+    "eca_rule": "f_R(l,c,h)=(R>>(4*l+2*c+h))&1",
+    "labels": [
+      "proved",
+      "independently reproduced",
+      "numerically supported",
+      "conjectural",
+      "refuted"
+    ],
+    "ring": "cell i is bit i of integer; x'[i]=f(x[i-1],x[i],x[i+1]) mod N",
+    "shift": "shift_s(w)[i]=w[(i-s) mod p] (pattern moves right for s>0)",
+    "species": "rigid defect D_{t+q}=shift_d(D_t) with canonical shape/step cycle and minimal window width"
+  },
+  "evidence_type": "exact integer/boolean/rational arithmetic and SHA-256 over finite rings; no floating point",
+  "formalism": {
+    "closure_modalities": {
+      "hierarchy": "at least two consecutive growth rounds adding new canonical species with strictly increasing measured defect width; bounded evidence only",
+      "non_closure": "exact witness of a foreign/cap-escaping product or declared-domain growth escape",
+      "strong_closure": "non-empty S, full declared-domain coverage, every outcome resolved in S, no unresolved/foreign/uncatalogued outcomes",
+      "vacuous": "no persistent localized species in declared caps",
+      "weak_closure/round_fixed_point": "Phi(L)=L (stabilized projection) with no new species; unresolved outcomes permitted and reported"
+    },
+    "finite_observation_scope": "bounded scans/caps/rounds give exact bounded evidence only; induction/invariant hypotheses would be needed for unbounded claims",
+    "label": "scoping/model milestone; no closure theorem claim yet",
+    "language_state_fields": [
+      "rule",
+      "backgrounds",
+      "species",
+      "alignments",
+      "reaction_table",
+      "conservation_basis",
+      "caps",
+      "provenance"
+    ],
+    "outcome_classes": [
+      "annihilation",
+      "resolved_known",
+      "non_colliding",
+      "emergent_resolved (known/new)",
+      "unresolved",
+      "foreign (cap escape witness)"
+    ],
+    "reaction_key_fields": {
+      "alignment": "left/right (phase, anchor_residue)",
+      "arity": "2 (or declared arity-3 probes)",
+      "horizon": "declared exact evolution horizon",
+      "separation_scale": "integer multiple of background period p",
+      "species_pair": "ordered canonical species IDs"
+    },
+    "species_representative_fields": [
+      "rule",
+      "background_orbit",
+      "temporal_period_q",
+      "displacement_d",
+      "reduced_velocity",
+      "canonical_shape_cycle",
+      "canonical_anchor_steps",
+      "minimal_window_width",
+      "window_width_convention",
+      "readout",
+      "reflection_symmetry_allowed",
+      "canonical_payload_sha256",
+      "id"
+    ],
+    "termination_rules": "iterate to stabilized round fixed point or explicit max_rounds cap; every search declares q_max, width_max, horizon, separation scales, max_keys, ring periods and residual caps"
+  },
+  "lane": "round12-closure-model",
+  "round": 12,
+  "round11_real_data": {
+    "caps": {
+      "arity3_probes": [],
+      "backward_verify_steps": 6,
+      "horizon": 220,
+      "initial_margin": 14,
+      "max_keys": 2000,
+      "pair_domain": "approaching_only",
+      "q_max": 32,
+      "residual_min_checks": 15,
+      "residual_q_max": 30,
+      "residual_span_max": 80,
+      "residual_window": 90,
+      "ring_periods": 70,
+      "separation_scales": [
+        0,
+        1
+      ],
+      "verification_margin": 14,
+      "width_max": 40
+    },
+    "checks": {
+      "conservation_basis_space_equal_committed": true,
+      "conservation_rank_nullity_match_committed": true,
+      "conservation_row_failures": 0,
+      "direct_replay_failures": 0,
+      "direct_replays_count": 4,
+      "failures": 0,
+      "new_species_equal_expected_emergent": true,
+      "outcome_counts_match_committed": true,
+      "phi_repeat_deterministic": true,
+      "provenance_dag_acyclic": true,
+      "removed_species_count": 0,
+      "species_inflation_S_subset_PhiS": true,
+      "table_duplicate_tags": 0,
+      "table_entries": 544,
+      "table_unique_keys": 544
+    },
+    "conservation_validation": {
+      "basis_space_equal_to_committed": true,
+      "committed_basis_vectors_in_committed_order": [
+        [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          -1,
+          1,
+          0,
+          0,
+          -1,
+          -1,
+          -1,
+          -1
+        ]
+      ],
+      "committed_basis_vectors_reordered_to_our_variables": [
+        [
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          -1,
+          1,
+          1,
+          -1,
+          -1,
+          -1,
+          -1
+        ]
+      ],
+      "committed_nullity": 3,
+      "committed_rank": 7,
+      "committed_species_order": [
+        "R110-N01",
+        "R110-N02",
+        "R110-N03",
+        "R110-S01",
+        "R110-S03",
+        "R110-S04",
+        "R110-S05",
+        "R110-S06",
+        "R110-S07",
+        "R110-S08"
+      ],
+      "committed_species_order_canonical": [
+        "R110-19f59f8ec126",
+        "R110-590cfe045843",
+        "R110-3d4e233537d7",
+        "R110-792fdc74cbde",
+        "R110-36c51d6909ef",
+        "R110-174fa8851bba",
+        "R110-d0db176d2662",
+        "R110-7cccf562ce63",
+        "R110-9bcc085feef8",
+        "R110-fda1782b46e8"
+      ],
+      "committed_vectors_satisfy_all_our_resolved_rows": {
+        "checks": 1002,
+        "failures": 0
+      },
+      "excluded_counts": {
+        "foreign": 0,
+        "uncatalogued": 0,
+        "unresolved": 210
+      },
+      "note": "Round-11 conserved lane reported 353 equations (334 collision rows + 19 controls) with the same rank 7 / nullity 3; this lane uses the 334 collision rows only.",
+      "our_basis_vectors": [
+        [
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          -1,
+          0,
+          2,
+          0,
+          -1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "our_equations": 334,
+      "our_nullity": 3,
+      "our_rank": 7,
+      "our_variables": [
+        "R110-174fa8851bba",
+        "R110-19f59f8ec126",
+        "R110-36c51d6909ef",
+        "R110-3d4e233537d7",
+        "R110-590cfe045843",
+        "R110-792fdc74cbde",
+        "R110-7cccf562ce63",
+        "R110-9bcc085feef8",
+        "R110-d0db176d2662",
+        "R110-fda1782b46e8"
+      ],
+      "rank_values_equal": true
+    },
+    "direct_replays": [
+      {
+        "certificate": {
+          "constant_defect_cells": 13,
+          "e": -8,
+          "horizon_rows": 91,
+          "interior_margin_checks": 61,
+          "min_checks": 15,
+          "q": 30,
+          "rigidity_checks": 61,
+          "span_max": 80,
+          "t0": 0,
+          "type": "rigid_defect_cycle"
+        },
+        "collision_onset_t_committed": 35,
+        "collision_onset_t_direct": 35,
+        "committed_emergent_id": "R110-19f59f8ec126",
+        "committed_outcome_kind": "emergent_resolved",
+        "committed_outgoing_known": [],
+        "direct_emergent_id": "R110-19f59f8ec126",
+        "direct_outcome_kind": "emergent_resolved",
+        "direct_outgoing_known": [],
+        "emergent_match": true,
+        "hashes": {
+          "defect_spacetime_sha256": "5ba97530b0a02e9f1035699dadb0202278ba176aa27a7394c8d429446b4e800a",
+          "final_row_sha256": "27d9dd6e56ccc5b93cf8746ca6257e2cd46c6d604eddcd134d2dac8272aa65e1",
+          "initial_row_sha256": "56f5e5970ced5f4e8a6c70a2e4781422b352af68be1d1862b7dd567d9b34af26",
+          "spacetime_sha256": "cc756cf9b59acbf2a34ce20b97b19086a91b8405ec29ff902b03493497a2d277"
+        },
+        "horizon": 220,
+        "initial_anchors_committed": [
+          -5,
+          26
+        ],
+        "initial_anchors_direct": [
+          -5,
+          26
+        ],
+        "kind_match": true,
+        "outgoing_match": true,
+        "residual_kind_committed": "rigid_emergent",
+        "residual_kind_direct": "rigid_emergent",
+        "ring_size": 980,
+        "tag": "R110-00001"
+      },
+      {
+        "certificate": null,
+        "collision_onset_t_committed": 13,
+        "collision_onset_t_direct": 13,
+        "committed_emergent_id": null,
+        "committed_outcome_kind": "annihilation",
+        "committed_outgoing_known": [],
+        "direct_emergent_id": null,
+        "direct_outcome_kind": "annihilation",
+        "direct_outgoing_known": [],
+        "emergent_match": true,
+        "hashes": {
+          "defect_spacetime_sha256": "1c9e47185cc6393f88f3d60be032dfad91b395c7db77c90ca0a9598ff6b04dc9",
+          "final_row_sha256": "153a90aa5adc67f1e08ac35bb5567fb18050743c98a2c26ad6f67162b0290374",
+          "initial_row_sha256": "a4e8a4376a91287ca8829e7707351f7b386db14b43ba7cff4e9118ac1fcbd7b2",
+          "spacetime_sha256": "bb25f10bdf44586bc0cec5ebb1e84d5c4626585f9c8e28ce4e5f224ce9c298db"
+        },
+        "horizon": 220,
+        "initial_anchors_committed": [
+          -10,
+          12
+        ],
+        "initial_anchors_direct": [
+          -10,
+          12
+        ],
+        "kind_match": true,
+        "outgoing_match": true,
+        "residual_kind_committed": "none",
+        "residual_kind_direct": "none",
+        "ring_size": 980,
+        "tag": "R110-00113"
+      },
+      {
+        "certificate": null,
+        "collision_onset_t_committed": 37,
+        "collision_onset_t_direct": 37,
+        "committed_emergent_id": null,
+        "committed_outcome_kind": "unresolved",
+        "committed_outgoing_known": [],
+        "direct_emergent_id": null,
+        "direct_outcome_kind": "unresolved",
+        "direct_outgoing_known": [],
+        "emergent_match": true,
+        "hashes": {
+          "defect_spacetime_sha256": "b64ce87850715651f50ede472264ba8974d28ce61b9f769cb26cdb33c70c349c",
+          "final_row_sha256": "32c73f83225e2fde4cb7319052a67a75a1b84d54149d7d3826fec38a48284082",
+          "initial_row_sha256": "2add92784d2a818c3549fe731babda8d35ca5f7fe6cc770a812bd7cd3a2b22b0",
+          "spacetime_sha256": "ebe9d37480761f4781695a2b3e29955078cc5534886d7a09fceb883ed6b0772b"
+        },
+        "horizon": 220,
+        "initial_anchors_committed": [
+          -10,
+          23
+        ],
+        "initial_anchors_direct": [
+          -10,
+          23
+        ],
+        "kind_match": true,
+        "outgoing_match": true,
+        "residual_kind_committed": "unresolved",
+        "residual_kind_direct": "unresolved",
+        "ring_size": 980,
+        "tag": "R110-00137"
+      },
+      {
+        "certificate": {
+          "constant_defect_cells": 11,
+          "e": 0,
+          "horizon_rows": 91,
+          "interior_margin_checks": 84,
+          "min_checks": 15,
+          "q": 7,
+          "rigidity_checks": 84,
+          "span_max": 80,
+          "t0": 0,
+          "type": "rigid_defect_cycle"
+        },
+        "collision_onset_t_committed": 19,
+        "collision_onset_t_direct": 19,
+        "committed_emergent_id": "R110-3d4e233537d7",
+        "committed_outcome_kind": "emergent_resolved",
+        "committed_outgoing_known": [],
+        "direct_emergent_id": "R110-3d4e233537d7",
+        "direct_outcome_kind": "emergent_resolved",
+        "direct_outgoing_known": [],
+        "emergent_match": true,
+        "hashes": {
+          "defect_spacetime_sha256": "875f0d9eb7143dae7bf78982648d38ca24ec982090f6d57612e5caf2238f1801",
+          "final_row_sha256": "8e9e801c2dc844e0bd33175d9e17130df772d0e6b62a5549e78e69f3e6501af8",
+          "initial_row_sha256": "507675d990494ecd20ff8ecf1ebb4a475d147abcf0f68f3b6f76f4c019dbcec8",
+          "spacetime_sha256": "6c74f65034019be45365b8522dea6ec4e1c999832d3cbdfae39ea26d92a8f5c4"
+        },
+        "horizon": 220,
+        "initial_anchors_committed": [
+          -10,
+          14
+        ],
+        "initial_anchors_direct": [
+          -10,
+          14
+        ],
+        "kind_match": true,
+        "outgoing_match": true,
+        "residual_kind_committed": "rigid_emergent",
+        "residual_kind_direct": "rigid_emergent",
+        "ring_size": 980,
+        "tag": "R110-00179"
+      }
+    ],
+    "input_state": {
+      "removed_species_ids": [],
+      "species_count": 7,
+      "species_ids": [
+        "R110-174fa8851bba",
+        "R110-36c51d6909ef",
+        "R110-792fdc74cbde",
+        "R110-7cccf562ce63",
+        "R110-9bcc085feef8",
+        "R110-d0db176d2662",
+        "R110-fda1782b46e8"
+      ],
+      "species_inflation_S_subset_PhiS": true
+    },
+    "phi_determinism": {
+      "repeat_equal": true,
+      "repeat_state_hash": "9749f8d744c6952be57062dd011cd1ef83307e97a5c18785e9d6876b3ede7df9",
+      "state_hash": "9749f8d744c6952be57062dd011cd1ef83307e97a5c18785e9d6876b3ede7df9"
+    },
+    "phi_state": {
+      "committed_outcome_counts": {
+        "annihilation": 96,
+        "emergent_resolved": 238,
+        "unresolved": 210
+      },
+      "new_species_equal_expected": true,
+      "new_species_expected_from_committed_emergent": [
+        "R110-19f59f8ec126",
+        "R110-3d4e233537d7",
+        "R110-590cfe045843"
+      ],
+      "new_species_ids": [
+        "R110-19f59f8ec126",
+        "R110-3d4e233537d7",
+        "R110-590cfe045843"
+      ],
+      "outcome_counts": {
+        "annihilation": 96,
+        "emergent_resolved": 238,
+        "unresolved": 210
+      },
+      "outcome_subkind_counts": {
+        "new": 238
+      },
+      "reaction_table_entries": 544,
+      "reaction_table_sha256": "35a3c7d94c88a6b245c0a889dd0f5baa4021ae3cce63b2637ae87ff9b79948bb",
+      "species": [
+        {
+          "canonical_id": "R110-174fa8851bba",
+          "d": 0,
+          "q": 7,
+          "reduced_velocity": "0/1",
+          "round11_labels": {
+            "catalog_rule110": [
+              "S08"
+            ],
+            "collision_rule110_species": [
+              "R110-S04"
+            ]
+          },
+          "width": 14
+        },
+        {
+          "canonical_id": "R110-19f59f8ec126",
+          "d": -8,
+          "q": 30,
+          "reduced_velocity": "-4/15",
+          "round11_labels": {
+            "collision_rule110_emergent": [
+              "R110-N01"
+            ]
+          },
+          "width": 38
+        },
+        {
+          "canonical_id": "R110-36c51d6909ef",
+          "d": 0,
+          "q": 7,
+          "reduced_velocity": "0/1",
+          "round11_labels": {
+            "catalog_rule110": [
+              "S09"
+            ],
+            "collision_rule110_species": [
+              "R110-S03"
+            ]
+          },
+          "width": 14
+        },
+        {
+          "canonical_id": "R110-3d4e233537d7",
+          "d": 0,
+          "q": 7,
+          "reduced_velocity": "0/1",
+          "round11_labels": {
+            "collision_rule110_emergent": [
+              "R110-N03"
+            ]
+          },
+          "width": 20
+        },
+        {
+          "canonical_id": "R110-590cfe045843",
+          "d": -2,
+          "q": 4,
+          "reduced_velocity": "-1/2",
+          "round11_labels": {
+            "collision_rule110_emergent": [
+              "R110-N02"
+            ]
+          },
+          "width": 37
+        },
+        {
+          "canonical_id": "R110-792fdc74cbde",
+          "d": -2,
+          "q": 4,
+          "reduced_velocity": "-1/2",
+          "round11_labels": {
+            "collision_rule110_species": [
+              "R110-S01"
+            ]
+          },
+          "width": 27
+        },
+        {
+          "canonical_id": "R110-7cccf562ce63",
+          "d": 2,
+          "q": 3,
+          "reduced_velocity": "2/3",
+          "round11_labels": {
+            "catalog_rule110": [
+              "S05"
+            ],
+            "collision_rule110_species": [
+              "R110-S06"
+            ]
+          },
+          "width": 12
+        },
+        {
+          "canonical_id": "R110-9bcc085feef8",
+          "d": 2,
+          "q": 3,
+          "reduced_velocity": "2/3",
+          "round11_labels": {
+            "catalog_rule110": [
+              "S03"
+            ],
+            "collision_rule110_species": [
+              "R110-S07"
+            ]
+          },
+          "width": 12
+        },
+        {
+          "canonical_id": "R110-d0db176d2662",
+          "d": 2,
+          "q": 3,
+          "reduced_velocity": "2/3",
+          "round11_labels": {
+            "catalog_rule110": [
+              "S01"
+            ],
+            "collision_rule110_species": [
+              "R110-S05"
+            ]
+          },
+          "width": 7
+        },
+        {
+          "canonical_id": "R110-fda1782b46e8",
+          "d": 2,
+          "q": 3,
+          "reduced_velocity": "2/3",
+          "round11_labels": {
+            "catalog_rule110": [
+              "S10"
+            ],
+            "collision_rule110_species": [
+              "R110-S08"
+            ]
+          },
+          "width": 16
+        }
+      ],
+      "species_count": 10,
+      "species_ids": [
+        "R110-174fa8851bba",
+        "R110-19f59f8ec126",
+        "R110-36c51d6909ef",
+        "R110-3d4e233537d7",
+        "R110-590cfe045843",
+        "R110-792fdc74cbde",
+        "R110-7cccf562ce63",
+        "R110-9bcc085feef8",
+        "R110-d0db176d2662",
+        "R110-fda1782b46e8"
+      ],
+      "state_hashes": {
+        "input_state_hash": "b1d2b9f77527cdee283716ac29fba251b99df1ff9ed73ce21882fac7e8bc5b1b",
+        "phi_projection_hash": "6a737a0348fcc53084ddbc1fc6299c6cd7b20151ae670b51a3ace4e09b079c55",
+        "phi_repeat_state_hash": "9749f8d744c6952be57062dd011cd1ef83307e97a5c18785e9d6876b3ede7df9",
+        "phi_state_hash": "9749f8d744c6952be57062dd011cd1ef83307e97a5c18785e9d6876b3ede7df9"
+      }
+    },
+    "provenance_summary": {
+      "dag_acyclic": true,
+      "dag_edge_count": 714,
+      "dag_node_count": 247,
+      "dag_sha256": "be53634a8ca9c55c1e1eed89f35c17d277e213e2f8d9f49b1b27e2e02c8e54c1",
+      "discovery_edges_count": 238,
+      "species_origins_count": 10
+    }
+  },
+  "round11_reconciliation": {
+    "background_checks": {
+      "rule110_L": 7,
+      "rule110_catalog_vs_collision_equal": true,
+      "rule110_p": 14,
+      "rule110_pure_shift": true,
+      "rule110_shift_s": 10
+    },
+    "backgrounds": {
+      "rule110_ether": {
+        "L": 7,
+        "canonical_sha256": "0979692bc76dc32fcb13dfd7e8e1fa7541f1f131baa5368f0804dcd524ac86bc",
+        "canonical_words": [
+          "00010011011111",
+          "00110111110001",
+          "01111100010011",
+          "11000100110111",
+          "01001101111100",
+          "11011111000100",
+          "11110001001101"
+        ],
+        "p": 14,
+        "pure_shift": true,
+        "rule": 110,
+        "shift_s": 10
+      },
+      "rule184_alternating": {
+        "L": 2,
+        "canonical_sha256": "fbd3b27d82fee8914431d3870066a2a4aa35ca81171ff5ec14a0d24292e41463",
+        "canonical_words": [
+          "01",
+          "10"
+        ],
+        "p": 2,
+        "pure_shift": true,
+        "rule": 184,
+        "shift_s": 1
+      },
+      "rule184_zero": {
+        "L": 1,
+        "canonical_sha256": "b22561de2ded7b4b46713dafe3be91629754ee12d0e12d61b7985a1ba51939d2",
+        "canonical_words": [
+          "0"
+        ],
+        "p": 1,
+        "pure_shift": true,
+        "rule": 184,
+        "shift_s": 0
+      },
+      "rule54_background": {
+        "L": 4,
+        "canonical_sha256": "0c4bb716d6e3609c791148aa1b157030519394a2c3345e0513099b158f8aca03",
+        "canonical_words": [
+          "0001",
+          "1011",
+          "0100",
+          "1110"
+        ],
+        "p": 4,
+        "pure_shift": false,
+        "rule": 54,
+        "shift_s": null
+      }
+    },
+    "canonical_to_round11": {
+      "R110-01a4bb0be30b": {
+        "catalog_rule110": [
+          "S12"
+        ]
+      },
+      "R110-174fa8851bba": {
+        "catalog_rule110": [
+          "S08"
+        ],
+        "collision_rule110_species": [
+          "R110-S04"
+        ]
+      },
+      "R110-19f59f8ec126": {
+        "collision_rule110_emergent": [
+          "R110-N01"
+        ]
+      },
+      "R110-36c51d6909ef": {
+        "catalog_rule110": [
+          "S09"
+        ],
+        "collision_rule110_species": [
+          "R110-S03"
+        ]
+      },
+      "R110-3b48b3036369": {
+        "collision_rule110_species": [
+          "R110-S02"
+        ]
+      },
+      "R110-3d4e233537d7": {
+        "collision_rule110_emergent": [
+          "R110-N03"
+        ]
+      },
+      "R110-3f852027915e": {
+        "catalog_rule110": [
+          "S02"
+        ]
+      },
+      "R110-41f0fbff04e0": {
+        "catalog_rule110": [
+          "S06"
+        ]
+      },
+      "R110-590cfe045843": {
+        "collision_rule110_emergent": [
+          "R110-N02"
+        ]
+      },
+      "R110-5a26e0fe5056": {
+        "catalog_rule110": [
+          "S11"
+        ]
+      },
+      "R110-70e394afafd3": {
+        "catalog_rule110": [
+          "S07"
+        ]
+      },
+      "R110-792fdc74cbde": {
+        "collision_rule110_species": [
+          "R110-S01"
+        ]
+      },
+      "R110-7cccf562ce63": {
+        "catalog_rule110": [
+          "S05"
+        ],
+        "collision_rule110_species": [
+          "R110-S06"
+        ]
+      },
+      "R110-8601d71f1892": {
+        "catalog_rule110": [
+          "S04"
+        ]
+      },
+      "R110-9bcc085feef8": {
+        "catalog_rule110": [
+          "S03"
+        ],
+        "collision_rule110_species": [
+          "R110-S07"
+        ]
+      },
+      "R110-d0db176d2662": {
+        "catalog_rule110": [
+          "S01"
+        ],
+        "collision_rule110_species": [
+          "R110-S05"
+        ]
+      },
+      "R110-fda1782b46e8": {
+        "catalog_rule110": [
+          "S10"
+        ],
+        "collision_rule110_species": [
+          "R110-S08"
+        ]
+      },
+      "R184-3748105d3de8": {
+        "collision_rule184_alternating_species": [
+          "R184-S02"
+        ]
+      },
+      "R184-9df527b92e6d": {
+        "collision_rule184_zero_species": [
+          "R184Z-S01"
+        ]
+      },
+      "R184-d92e18594a01": {
+        "collision_rule184_alternating_species": [
+          "R184-S01"
+        ]
+      },
+      "R54-17802c6b1eaa": {
+        "collision_rule54_species": [
+          "R54-S01"
+        ]
+      },
+      "R54-8f61ae9554d1": {
+        "collision_rule54_species": [
+          "R54-S03"
+        ]
+      },
+      "R54-ae7824a19380": {
+        "collision_rule54_species": [
+          "R54-S02"
+        ]
+      }
+    },
+    "catalog_to_canonical": {
+      "S01": "R110-d0db176d2662",
+      "S02": "R110-3f852027915e",
+      "S03": "R110-9bcc085feef8",
+      "S04": "R110-8601d71f1892",
+      "S05": "R110-7cccf562ce63",
+      "S06": "R110-41f0fbff04e0",
+      "S07": "R110-70e394afafd3",
+      "S08": "R110-174fa8851bba",
+      "S09": "R110-36c51d6909ef",
+      "S10": "R110-fda1782b46e8",
+      "S11": "R110-5a26e0fe5056",
+      "S12": "R110-01a4bb0be30b"
+    },
+    "checks": {
+      "background_rule110_equal": true,
+      "catalog_mapping_injective": true,
+      "catalog_s01_equals_collision_s05": true,
+      "collision_mapping_injective": true,
+      "failures": 0,
+      "q4_e_minus2_absent_from_catalog": true,
+      "registry_collision_free": true,
+      "registry_min_prefix": 12,
+      "registry_prefix_length": 12,
+      "shapes_cyclic_match_all": true,
+      "steps_sum_d_all": true,
+      "width_match_all": true
+    },
+    "collision_to_canonical": {
+      "R110-N01": "R110-19f59f8ec126",
+      "R110-N02": "R110-590cfe045843",
+      "R110-N03": "R110-3d4e233537d7",
+      "R110-S01": "R110-792fdc74cbde",
+      "R110-S02": "R110-3b48b3036369",
+      "R110-S03": "R110-36c51d6909ef",
+      "R110-S04": "R110-174fa8851bba",
+      "R110-S05": "R110-d0db176d2662",
+      "R110-S06": "R110-7cccf562ce63",
+      "R110-S07": "R110-9bcc085feef8",
+      "R110-S08": "R110-fda1782b46e8",
+      "R184-S01": "R184-d92e18594a01",
+      "R184-S02": "R184-3748105d3de8",
+      "R184Z-S01": "R184-9df527b92e6d",
+      "R54-S01": "R54-17802c6b1eaa",
+      "R54-S02": "R54-ae7824a19380",
+      "R54-S03": "R54-8f61ae9554d1"
+    },
+    "mapping_table": [
+      {
+        "background_orbit_sha256": "0c4bb716d6e3609c791148aa1b157030519394a2c3345e0513099b158f8aca03",
+        "canonical_id": "R54-17802c6b1eaa",
+        "canonical_sha256": "17802c6b1eaaa465d7fcf28979fcc2bba435fc4de0d65d184a401757747497fb",
+        "checks": {
+          "shapes_cyclic_match": true,
+          "steps_sum_d": true,
+          "width_match": true
+        },
+        "committed_widths": [
+          2
+        ],
+        "displacement_d": -1,
+        "minimal_window_width": 2,
+        "reduced_velocity": "-1/1",
+        "round11_catalog_id": null,
+        "round11_catalog_ids": [],
+        "round11_collision_id": "R54-S01",
+        "round11_collision_ids": [
+          "R54-S01"
+        ],
+        "round11_labels": {
+          "collision_rule54_species": [
+            "R54-S01"
+          ]
+        },
+        "rule": 54,
+        "temporal_period_q": 1
+      },
+      {
+        "background_orbit_sha256": "0c4bb716d6e3609c791148aa1b157030519394a2c3345e0513099b158f8aca03",
+        "canonical_id": "R54-8f61ae9554d1",
+        "canonical_sha256": "8f61ae9554d158761a912efcd6cf8590c2b00a0d54fc90ea13b147c65d83d087",
+        "checks": {
+          "shapes_cyclic_match": true,
+          "steps_sum_d": true,
+          "width_match": true
+        },
+        "committed_widths": [
+          2
+        ],
+        "displacement_d": 1,
+        "minimal_window_width": 2,
+        "reduced_velocity": "1/1",
+        "round11_catalog_id": null,
+        "round11_catalog_ids": [],
+        "round11_collision_id": "R54-S03",
+        "round11_collision_ids": [
+          "R54-S03"
+        ],
+        "round11_labels": {
+          "collision_rule54_species": [
+            "R54-S03"
+          ]
+        },
+        "rule": 54,
+        "temporal_period_q": 1
+      },
+      {
+        "background_orbit_sha256": "0c4bb716d6e3609c791148aa1b157030519394a2c3345e0513099b158f8aca03",
+        "canonical_id": "R54-ae7824a19380",
+        "canonical_sha256": "ae7824a193809de83a7e7536fd223ad068dd5b2818b6e55567165ae3a6a89f24",
+        "checks": {
+          "shapes_cyclic_match": true,
+          "steps_sum_d": true,
+          "width_match": true
+        },
+        "committed_widths": [
+          4
+        ],
+        "displacement_d": 0,
+        "minimal_window_width": 4,
+        "reduced_velocity": "0/1",
+        "round11_catalog_id": null,
+        "round11_catalog_ids": [],
+        "round11_collision_id": "R54-S02",
+        "round11_collision_ids": [
+          "R54-S02"
+        ],
+        "round11_labels": {
+          "collision_rule54_species": [
+            "R54-S02"
+          ]
+        },
+        "rule": 54,
+        "temporal_period_q": 4
+      },
+      {
+        "background_orbit_sha256": "0979692bc76dc32fcb13dfd7e8e1fa7541f1f131baa5368f0804dcd524ac86bc",
+        "canonical_id": "R110-01a4bb0be30b",
+        "canonical_sha256": "01a4bb0be30ba462a8891baf1ff6af2e2f522a7851dbdcdb8dfd8b94e4e7caf3",
+        "checks": {
+          "shapes_cyclic_match": true,
+          "steps_sum_d": true,
+          "width_match": true
+        },
+        "committed_widths": [
+          16
+        ],
+        "displacement_d": 2,
+        "minimal_window_width": 16,
+        "reduced_velocity": "2/3",
+        "round11_catalog_id": "S12",
+        "round11_catalog_ids": [
+          "S12"
+        ],
+        "round11_collision_id": null,
+        "round11_collision_ids": [],
+        "round11_labels": {
+          "catalog_rule110": [
+            "S12"
+          ]
+        },
+        "rule": 110,
+        "temporal_period_q": 3
+      },
+      {
+        "background_orbit_sha256": "0979692bc76dc32fcb13dfd7e8e1fa7541f1f131baa5368f0804dcd524ac86bc",
+        "canonical_id": "R110-3f852027915e",
+        "canonical_sha256": "3f852027915ec00b48b59e0d23a3db74df1449676c80486adff2933f65ca232f",
+        "checks": {
+          "shapes_cyclic_match": true,
+          "steps_sum_d": true,
+          "width_match": true
+        },
+        "committed_widths": [
+          12
+        ],
+        "displacement_d": 2,
+        "minimal_window_width": 12,
+        "reduced_velocity": "2/3",
+        "round11_catalog_id": "S02",
+        "round11_catalog_ids": [
+          "S02"
+        ],
+        "round11_collision_id": null,
+        "round11_collision_ids": [],
+        "round11_labels": {
+          "catalog_rule110": [
+            "S02"
+          ]
+        },
+        "rule": 110,
+        "temporal_period_q": 3
+      },
+      {
+        "background_orbit_sha256": "0979692bc76dc32fcb13dfd7e8e1fa7541f1f131baa5368f0804dcd524ac86bc",
+        "canonical_id": "R110-41f0fbff04e0",
+        "canonical_sha256": "41f0fbff04e09a7323086901f7726af986f6399cfa9c0e27dc6e811241afb0a1",
+        "checks": {
+          "shapes_cyclic_match": true,
+          "steps_sum_d": true,
+          "width_match": true
+        },
+        "committed_widths": [
+          12
+        ],
+        "displacement_d": 2,
+        "minimal_window_width": 12,
+        "reduced_velocity": "2/3",
+        "round11_catalog_id": "S06",
+        "round11_catalog_ids": [
+          "S06"
+        ],
+        "round11_collision_id": null,
+        "round11_collision_ids": [],
+        "round11_labels": {
+          "catalog_rule110": [
+            "S06"
+          ]
+        },
+        "rule": 110,
+        "temporal_period_q": 3
+      },
+      {
+        "background_orbit_sha256": "0979692bc76dc32fcb13dfd7e8e1fa7541f1f131baa5368f0804dcd524ac86bc",
+        "canonical_id": "R110-5a26e0fe5056",
+        "canonical_sha256": "5a26e0fe5056d9b4a61fad5d0f3f6b6e1cc05da66b56d843b82971f6c0974ba8",
+        "checks": {
+          "shapes_cyclic_match": true,
+          "steps_sum_d": true,
+          "width_match": true
+        },
+        "committed_widths": [
+          16
+        ],
+        "displacement_d": 2,
+        "minimal_window_width": 16,
+        "reduced_velocity": "2/3",
+        "round11_catalog_id": "S11",
+        "round11_catalog_ids": [
+          "S11"
+        ],
+        "round11_collision_id": null,
+        "round11_collision_ids": [],
+        "round11_labels": {
+          "catalog_rule110": [
+            "S11"
+          ]
+        },
+        "rule": 110,
+        "temporal_period_q": 3
+      },
+      {
+        "background_orbit_sha256": "0979692bc76dc32fcb13dfd7e8e1fa7541f1f131baa5368f0804dcd524ac86bc",
+        "canonical_id": "R110-70e394afafd3",
+        "canonical_sha256": "70e394afafd306c5d3e9e1945a4305b650e3922c25381d35f8660377132545a0",
+        "checks": {
+          "shapes_cyclic_match": true,
+          "steps_sum_d": true,
+          "width_match": true
+        },
+        "committed_widths": [
+          12
+        ],
+        "displacement_d": 2,
+        "minimal_window_width": 12,
+        "reduced_velocity": "2/3",
+        "round11_catalog_id": "S07",
+        "round11_catalog_ids": [
+          "S07"
+        ],
+        "round11_collision_id": null,
+        "round11_collision_ids": [],
+        "round11_labels": {
+          "catalog_rule110": [
+            "S07"
+          ]
+        },
+        "rule": 110,
+        "temporal_period_q": 3
+      },
+      {
+        "background_orbit_sha256": "0979692bc76dc32fcb13dfd7e8e1fa7541f1f131baa5368f0804dcd524ac86bc",
+        "canonical_id": "R110-7cccf562ce63",
+        "canonical_sha256": "7cccf562ce63ffbc4ce5138bc756236f7ea61609e8b85516936e1124066efa98",
+        "checks": {
+          "shapes_cyclic_match": true,
+          "steps_sum_d": true,
+          "width_match": true
+        },
+        "committed_widths": [
+          12
+        ],
+        "displacement_d": 2,
+        "minimal_window_width": 12,
+        "reduced_velocity": "2/3",
+        "round11_catalog_id": "S05",
+        "round11_catalog_ids": [
+          "S05"
+        ],
+        "round11_collision_id": "R110-S06",
+        "round11_collision_ids": [
+          "R110-S06"
+        ],
+        "round11_labels": {
+          "catalog_rule110": [
+            "S05"
+          ],
+          "collision_rule110_species": [
+            "R110-S06"
+          ]
+        },
+        "rule": 110,
+        "temporal_period_q": 3
+      },
+      {
+        "background_orbit_sha256": "0979692bc76dc32fcb13dfd7e8e1fa7541f1f131baa5368f0804dcd524ac86bc",
+        "canonical_id": "R110-8601d71f1892",
+        "canonical_sha256": "8601d71f18925cf8fb50b05d60ca04659fe73d95d0807fa4bfa96d7a33ca1b95",
+        "checks": {
+          "shapes_cyclic_match": true,
+          "steps_sum_d": true,
+          "width_match": true
+        },
+        "committed_widths": [
+          12
+        ],
+        "displacement_d": 2,
+        "minimal_window_width": 12,
+        "reduced_velocity": "2/3",
+        "round11_catalog_id": "S04",
+        "round11_catalog_ids": [
+          "S04"
+        ],
+        "round11_collision_id": null,
+        "round11_collision_ids": [],
+        "round11_labels": {
+          "catalog_rule110": [
+            "S04"
+          ]
+        },
+        "rule": 110,
+        "temporal_period_q": 3
+      },
+      {
+        "background_orbit_sha256": "0979692bc76dc32fcb13dfd7e8e1fa7541f1f131baa5368f0804dcd524ac86bc",
+        "canonical_id": "R110-9bcc085feef8",
+        "canonical_sha256": "9bcc085feef827793b5b46396e37758330c55ef74eded289bca37546270e58f4",
+        "checks": {
+          "shapes_cyclic_match": true,
+          "steps_sum_d": true,
+          "width_match": true
+        },
+        "committed_widths": [
+          12
+        ],
+        "displacement_d": 2,
+        "minimal_window_width": 12,
+        "reduced_velocity": "2/3",
+        "round11_catalog_id": "S03",
+        "round11_catalog_ids": [
+          "S03"
+        ],
+        "round11_collision_id": "R110-S07",
+        "round11_collision_ids": [
+          "R110-S07"
+        ],
+        "round11_labels": {
+          "catalog_rule110": [
+            "S03"
+          ],
+          "collision_rule110_species": [
+            "R110-S07"
+          ]
+        },
+        "rule": 110,
+        "temporal_period_q": 3
+      },
+      {
+        "background_orbit_sha256": "0979692bc76dc32fcb13dfd7e8e1fa7541f1f131baa5368f0804dcd524ac86bc",
+        "canonical_id": "R110-d0db176d2662",
+        "canonical_sha256": "d0db176d2662a06dbca4d5a0f99dee659023d538b13f4c62fcc40a341a36a359",
+        "checks": {
+          "shapes_cyclic_match": true,
+          "steps_sum_d": true,
+          "width_match": true
+        },
+        "committed_widths": [
+          7
+        ],
+        "displacement_d": 2,
+        "minimal_window_width": 7,
+        "reduced_velocity": "2/3",
+        "round11_catalog_id": "S01",
+        "round11_catalog_ids": [
+          "S01"
+        ],
+        "round11_collision_id": "R110-S05",
+        "round11_collision_ids": [
+          "R110-S05"
+        ],
+        "round11_labels": {
+          "catalog_rule110": [
+            "S01"
+          ],
+          "collision_rule110_species": [
+            "R110-S05"
+          ]
+        },
+        "rule": 110,
+        "temporal_period_q": 3
+      },
+      {
+        "background_orbit_sha256": "0979692bc76dc32fcb13dfd7e8e1fa7541f1f131baa5368f0804dcd524ac86bc",
+        "canonical_id": "R110-fda1782b46e8",
+        "canonical_sha256": "fda1782b46e80b1d6006b8b088aeba94282e05f60a9270279e87f45b8491b0a2",
+        "checks": {
+          "shapes_cyclic_match": true,
+          "steps_sum_d": true,
+          "width_match": true
+        },
+        "committed_widths": [
+          16
+        ],
+        "displacement_d": 2,
+        "minimal_window_width": 16,
+        "reduced_velocity": "2/3",
+        "round11_catalog_id": "S10",
+        "round11_catalog_ids": [
+          "S10"
+        ],
+        "round11_collision_id": "R110-S08",
+        "round11_collision_ids": [
+          "R110-S08"
+        ],
+        "round11_labels": {
+          "catalog_rule110": [
+            "S10"
+          ],
+          "collision_rule110_species": [
+            "R110-S08"
+          ]
+        },
+        "rule": 110,
+        "temporal_period_q": 3
+      },
+      {
+        "background_orbit_sha256": "0979692bc76dc32fcb13dfd7e8e1fa7541f1f131baa5368f0804dcd524ac86bc",
+        "canonical_id": "R110-590cfe045843",
+        "canonical_sha256": "590cfe0458437f7e057fcd61b14dec26675d95c31f47cd2e2500a59c955f47b1",
+        "checks": {
+          "shapes_cyclic_match": true,
+          "steps_sum_d": true,
+          "width_match": true
+        },
+        "committed_widths": [
+          37
+        ],
+        "displacement_d": -2,
+        "minimal_window_width": 37,
+        "reduced_velocity": "-1/2",
+        "round11_catalog_id": null,
+        "round11_catalog_ids": [],
+        "round11_collision_id": "R110-N02",
+        "round11_collision_ids": [
+          "R110-N02"
+        ],
+        "round11_labels": {
+          "collision_rule110_emergent": [
+            "R110-N02"
+          ]
+        },
+        "rule": 110,
+        "temporal_period_q": 4
+      },
+      {
+        "background_orbit_sha256": "0979692bc76dc32fcb13dfd7e8e1fa7541f1f131baa5368f0804dcd524ac86bc",
+        "canonical_id": "R110-792fdc74cbde",
+        "canonical_sha256": "792fdc74cbde4dbd7ca96a56a0908aa20df5cf998267a10f7291b6e7ec9b62f3",
+        "checks": {
+          "shapes_cyclic_match": true,
+          "steps_sum_d": true,
+          "width_match": true
+        },
+        "committed_widths": [
+          27
+        ],
+        "displacement_d": -2,
+        "minimal_window_width": 27,
+        "reduced_velocity": "-1/2",
+        "round11_catalog_id": null,
+        "round11_catalog_ids": [],
+        "round11_collision_id": "R110-S01",
+        "round11_collision_ids": [
+          "R110-S01"
+        ],
+        "round11_labels": {
+          "collision_rule110_species": [
+            "R110-S01"
+          ]
+        },
+        "rule": 110,
+        "temporal_period_q": 4
+      },
+      {
+        "background_orbit_sha256": "0979692bc76dc32fcb13dfd7e8e1fa7541f1f131baa5368f0804dcd524ac86bc",
+        "canonical_id": "R110-174fa8851bba",
+        "canonical_sha256": "174fa8851bba2c0fa3dc2cdd695a57375a58794711f7f144be22b80809174078",
+        "checks": {
+          "shapes_cyclic_match": true,
+          "steps_sum_d": true,
+          "width_match": true
+        },
+        "committed_widths": [
+          14
+        ],
+        "displacement_d": 0,
+        "minimal_window_width": 14,
+        "reduced_velocity": "0/1",
+        "round11_catalog_id": "S08",
+        "round11_catalog_ids": [
+          "S08"
+        ],
+        "round11_collision_id": "R110-S04",
+        "round11_collision_ids": [
+          "R110-S04"
+        ],
+        "round11_labels": {
+          "catalog_rule110": [
+            "S08"
+          ],
+          "collision_rule110_species": [
+            "R110-S04"
+          ]
+        },
+        "rule": 110,
+        "temporal_period_q": 7
+      },
+      {
+        "background_orbit_sha256": "0979692bc76dc32fcb13dfd7e8e1fa7541f1f131baa5368f0804dcd524ac86bc",
+        "canonical_id": "R110-36c51d6909ef",
+        "canonical_sha256": "36c51d6909ef28828cea6d99c7b36c6070a6746a60978d4f471c6e7fe40460a5",
+        "checks": {
+          "shapes_cyclic_match": true,
+          "steps_sum_d": true,
+          "width_match": true
+        },
+        "committed_widths": [
+          14
+        ],
+        "displacement_d": 0,
+        "minimal_window_width": 14,
+        "reduced_velocity": "0/1",
+        "round11_catalog_id": "S09",
+        "round11_catalog_ids": [
+          "S09"
+        ],
+        "round11_collision_id": "R110-S03",
+        "round11_collision_ids": [
+          "R110-S03"
+        ],
+        "round11_labels": {
+          "catalog_rule110": [
+            "S09"
+          ],
+          "collision_rule110_species": [
+            "R110-S03"
+          ]
+        },
+        "rule": 110,
+        "temporal_period_q": 7
+      },
+      {
+        "background_orbit_sha256": "0979692bc76dc32fcb13dfd7e8e1fa7541f1f131baa5368f0804dcd524ac86bc",
+        "canonical_id": "R110-3d4e233537d7",
+        "canonical_sha256": "3d4e233537d7cf82d82fafc6f99983f1a76df9967c693fc81b32b5ff2994c157",
+        "checks": {
+          "shapes_cyclic_match": true,
+          "steps_sum_d": true,
+          "width_match": true
+        },
+        "committed_widths": [
+          20
+        ],
+        "displacement_d": 0,
+        "minimal_window_width": 20,
+        "reduced_velocity": "0/1",
+        "round11_catalog_id": null,
+        "round11_catalog_ids": [],
+        "round11_collision_id": "R110-N03",
+        "round11_collision_ids": [
+          "R110-N03"
+        ],
+        "round11_labels": {
+          "collision_rule110_emergent": [
+            "R110-N03"
+          ]
+        },
+        "rule": 110,
+        "temporal_period_q": 7
+      },
+      {
+        "background_orbit_sha256": "0979692bc76dc32fcb13dfd7e8e1fa7541f1f131baa5368f0804dcd524ac86bc",
+        "canonical_id": "R110-19f59f8ec126",
+        "canonical_sha256": "19f59f8ec126b6c834c83f0dd137daa336a997e939c438dfbc600868b503bdbe",
+        "checks": {
+          "shapes_cyclic_match": true,
+          "steps_sum_d": true,
+          "width_match": true
+        },
+        "committed_widths": [
+          38
+        ],
+        "displacement_d": -8,
+        "minimal_window_width": 38,
+        "reduced_velocity": "-4/15",
+        "round11_catalog_id": null,
+        "round11_catalog_ids": [],
+        "round11_collision_id": "R110-N01",
+        "round11_collision_ids": [
+          "R110-N01"
+        ],
+        "round11_labels": {
+          "collision_rule110_emergent": [
+            "R110-N01"
+          ]
+        },
+        "rule": 110,
+        "temporal_period_q": 30
+      },
+      {
+        "background_orbit_sha256": "0979692bc76dc32fcb13dfd7e8e1fa7541f1f131baa5368f0804dcd524ac86bc",
+        "canonical_id": "R110-3b48b3036369",
+        "canonical_sha256": "3b48b303636936585768116db4c0c5d81eebbe80efc3e23a9d24afe173d0c34f",
+        "checks": {
+          "shapes_cyclic_match": true,
+          "steps_sum_d": true,
+          "width_match": true
+        },
+        "committed_widths": [
+          31
+        ],
+        "displacement_d": -8,
+        "minimal_window_width": 31,
+        "reduced_velocity": "-4/15",
+        "round11_catalog_id": null,
+        "round11_catalog_ids": [],
+        "round11_collision_id": "R110-S02",
+        "round11_collision_ids": [
+          "R110-S02"
+        ],
+        "round11_labels": {
+          "collision_rule110_species": [
+            "R110-S02"
+          ]
+        },
+        "rule": 110,
+        "temporal_period_q": 30
+      },
+      {
+        "background_orbit_sha256": "fbd3b27d82fee8914431d3870066a2a4aa35ca81171ff5ec14a0d24292e41463",
+        "canonical_id": "R184-d92e18594a01",
+        "canonical_sha256": "d92e18594a01931072150005ce068800acfd3ef2c2b7db11dca7e35c5c9516fb",
+        "checks": {
+          "shapes_cyclic_match": true,
+          "steps_sum_d": true,
+          "width_match": true
+        },
+        "committed_widths": [
+          1
+        ],
+        "displacement_d": -1,
+        "minimal_window_width": 1,
+        "reduced_velocity": "-1/1",
+        "round11_catalog_id": null,
+        "round11_catalog_ids": [],
+        "round11_collision_id": "R184-S01",
+        "round11_collision_ids": [
+          "R184-S01"
+        ],
+        "round11_labels": {
+          "collision_rule184_alternating_species": [
+            "R184-S01"
+          ]
+        },
+        "rule": 184,
+        "temporal_period_q": 1
+      },
+      {
+        "background_orbit_sha256": "fbd3b27d82fee8914431d3870066a2a4aa35ca81171ff5ec14a0d24292e41463",
+        "canonical_id": "R184-3748105d3de8",
+        "canonical_sha256": "3748105d3de8ad13c1aefe72150966ba544a420f6c94fafed22cd7f55b725629",
+        "checks": {
+          "shapes_cyclic_match": true,
+          "steps_sum_d": true,
+          "width_match": true
+        },
+        "committed_widths": [
+          1
+        ],
+        "displacement_d": 1,
+        "minimal_window_width": 1,
+        "reduced_velocity": "1/1",
+        "round11_catalog_id": null,
+        "round11_catalog_ids": [],
+        "round11_collision_id": "R184-S02",
+        "round11_collision_ids": [
+          "R184-S02"
+        ],
+        "round11_labels": {
+          "collision_rule184_alternating_species": [
+            "R184-S02"
+          ]
+        },
+        "rule": 184,
+        "temporal_period_q": 1
+      },
+      {
+        "background_orbit_sha256": "b22561de2ded7b4b46713dafe3be91629754ee12d0e12d61b7985a1ba51939d2",
+        "canonical_id": "R184-9df527b92e6d",
+        "canonical_sha256": "9df527b92e6dcc0b616a737053edd6d30f02e022125cea37a3812d70bc657e65",
+        "checks": {
+          "shapes_cyclic_match": true,
+          "steps_sum_d": true,
+          "width_match": true
+        },
+        "committed_widths": [
+          1
+        ],
+        "displacement_d": 1,
+        "minimal_window_width": 1,
+        "reduced_velocity": "1/1",
+        "round11_catalog_id": null,
+        "round11_catalog_ids": [],
+        "round11_collision_id": "R184Z-S01",
+        "round11_collision_ids": [
+          "R184Z-S01"
+        ],
+        "round11_labels": {
+          "collision_rule184_zero_species": [
+            "R184Z-S01"
+          ]
+        },
+        "rule": 184,
+        "temporal_period_q": 1
+      }
+    ],
+    "mismatch_witnesses": {
+      "catalog_S01_equals_collision_R110_S05": {
+        "catalog_canonical_id": "R110-d0db176d2662",
+        "catalog_id": "S01",
+        "collision_canonical_id": "R110-d0db176d2662",
+        "collision_id": "R110-S05",
+        "equal": true
+      },
+      "catalog_only_canonical_ids": [
+        "R110-01a4bb0be30b",
+        "R110-3f852027915e",
+        "R110-41f0fbff04e0",
+        "R110-5a26e0fe5056",
+        "R110-70e394afafd3",
+        "R110-8601d71f1892"
+      ],
+      "collision_only_canonical_ids": [
+        "R110-19f59f8ec126",
+        "R110-3b48b3036369",
+        "R110-3d4e233537d7",
+        "R110-590cfe045843",
+        "R110-792fdc74cbde",
+        "R184-3748105d3de8",
+        "R184-9df527b92e6d",
+        "R184-d92e18594a01",
+        "R54-17802c6b1eaa",
+        "R54-8f61ae9554d1",
+        "R54-ae7824a19380"
+      ],
+      "q30_e_minus8_species_absent_from_catalog": {
+        "absent_from_catalog": true,
+        "canonical_id": "R110-3b48b3036369",
+        "collision_id": "R110-S02",
+        "displacement_d": -8,
+        "minimal_window_width": 31,
+        "round11_catalog_id": null,
+        "temporal_period_q": 30
+      },
+      "q4_e_minus2_species_absent_from_catalog": {
+        "absent_from_catalog": true,
+        "canonical_id": "R110-792fdc74cbde",
+        "collision_id": "R110-S01",
+        "displacement_d": -2,
+        "minimal_window_width": 27,
+        "round11_catalog_id": null,
+        "temporal_period_q": 4
+      }
+    },
+    "registry": {
+      "collisions_at_min_prefix": [],
+      "collisions_resolved": false,
+      "id_by_sha256": {
+        "01a4bb0be30ba462a8891baf1ff6af2e2f522a7851dbdcdb8dfd8b94e4e7caf3": "R110-01a4bb0be30b",
+        "174fa8851bba2c0fa3dc2cdd695a57375a58794711f7f144be22b80809174078": "R110-174fa8851bba",
+        "17802c6b1eaaa465d7fcf28979fcc2bba435fc4de0d65d184a401757747497fb": "R54-17802c6b1eaa",
+        "19f59f8ec126b6c834c83f0dd137daa336a997e939c438dfbc600868b503bdbe": "R110-19f59f8ec126",
+        "36c51d6909ef28828cea6d99c7b36c6070a6746a60978d4f471c6e7fe40460a5": "R110-36c51d6909ef",
+        "3748105d3de8ad13c1aefe72150966ba544a420f6c94fafed22cd7f55b725629": "R184-3748105d3de8",
+        "3b48b303636936585768116db4c0c5d81eebbe80efc3e23a9d24afe173d0c34f": "R110-3b48b3036369",
+        "3d4e233537d7cf82d82fafc6f99983f1a76df9967c693fc81b32b5ff2994c157": "R110-3d4e233537d7",
+        "3f852027915ec00b48b59e0d23a3db74df1449676c80486adff2933f65ca232f": "R110-3f852027915e",
+        "41f0fbff04e09a7323086901f7726af986f6399cfa9c0e27dc6e811241afb0a1": "R110-41f0fbff04e0",
+        "590cfe0458437f7e057fcd61b14dec26675d95c31f47cd2e2500a59c955f47b1": "R110-590cfe045843",
+        "5a26e0fe5056d9b4a61fad5d0f3f6b6e1cc05da66b56d843b82971f6c0974ba8": "R110-5a26e0fe5056",
+        "70e394afafd306c5d3e9e1945a4305b650e3922c25381d35f8660377132545a0": "R110-70e394afafd3",
+        "792fdc74cbde4dbd7ca96a56a0908aa20df5cf998267a10f7291b6e7ec9b62f3": "R110-792fdc74cbde",
+        "7cccf562ce63ffbc4ce5138bc756236f7ea61609e8b85516936e1124066efa98": "R110-7cccf562ce63",
+        "8601d71f18925cf8fb50b05d60ca04659fe73d95d0807fa4bfa96d7a33ca1b95": "R110-8601d71f1892",
+        "8f61ae9554d158761a912efcd6cf8590c2b00a0d54fc90ea13b147c65d83d087": "R54-8f61ae9554d1",
+        "9bcc085feef827793b5b46396e37758330c55ef74eded289bca37546270e58f4": "R110-9bcc085feef8",
+        "9df527b92e6dcc0b616a737053edd6d30f02e022125cea37a3812d70bc657e65": "R184-9df527b92e6d",
+        "ae7824a193809de83a7e7536fd223ad068dd5b2818b6e55567165ae3a6a89f24": "R54-ae7824a19380",
+        "d0db176d2662a06dbca4d5a0f99dee659023d538b13f4c62fcc40a341a36a359": "R110-d0db176d2662",
+        "d92e18594a01931072150005ce068800acfd3ef2c2b7db11dca7e35c5c9516fb": "R184-d92e18594a01",
+        "fda1782b46e80b1d6006b8b088aeba94282e05f60a9270279e87f45b8491b0a2": "R110-fda1782b46e8"
+      },
+      "min_prefix": 12,
+      "prefix_length": 12,
+      "registry_sha256": "4297a15c88a6cf2c4825442c2e4b8dee80dd573ff37db7ffc9229ab013ff1153",
+      "species_count": 23
+    },
+    "source_files": {
+      "experiments/round11_collisions/data/results.json": {
+        "bytes": 2709104,
+        "path": "experiments/round11_collisions/data/results.json",
+        "sha256": "4cd1bf1530e7d86575ef5f0234bcbd16c8203a7379ada38b2e6d38f5b3b34ccf"
+      },
+      "experiments/round11_conserved/data/results.json": {
+        "bytes": 897379,
+        "path": "experiments/round11_conserved/data/results.json",
+        "sha256": "092943312117ab09367a2f944d2fd83a8fd2a7974466a2d247dee886dfa4c948"
+      },
+      "experiments/round11_rule110_catalog/data/results.json": {
+        "bytes": 233379,
+        "path": "experiments/round11_rule110_catalog/data/results.json",
+        "sha256": "703593824e60494a85243857de4c2d44532ffee9ced1e47f48ad33f2ef0d4891"
+      }
+    }
+  },
+  "synthetic_closure_cases": {
+    "cases": {
+      "dedup": {
+        "passed": true,
+        "species": [
+          "R184-8402552a2cd3"
+        ]
+      },
+      "foreign_witness": {
+        "passed": true,
+        "status": {
+          "coverage": {
+            "coverage_complete": true,
+            "expected_keys": 1,
+            "missing_keys": 0
+          },
+          "escape_witnesses": [
+            {
+              "q": 99,
+              "q_cap": 8,
+              "type": "synthetic_foreign_witness",
+              "width": 99,
+              "width_cap": 32
+            }
+          ],
+          "foreign_count": 1,
+          "hierarchy": false,
+          "hierarchy_evidence": null,
+          "max_declared_rounds_reached": false,
+          "non_closure": true,
+          "outcome_counts": {
+            "foreign": 1
+          },
+          "primary": "non_closure",
+          "round_fixed_point": false,
+          "scope_note": "exact within declared finite caps/horizon; finite observation does not prove unbounded claims",
+          "species_count": 1,
+          "strong_closure": false,
+          "uncatalogued": [],
+          "unresolved_count": 0,
+          "vacuous": false,
+          "weak_closure": false
+        }
+      },
+      "hierarchy": {
+        "history": [
+          {
+            "conservation_nullity": 1,
+            "conservation_rank": 1,
+            "foreign_count": 0,
+            "new_species": [
+              {
+                "cells": 4,
+                "d": 0,
+                "id": "R184-d603f7ede875",
+                "q": 1,
+                "reduced_velocity": "0/1",
+                "width": 4
+              }
+            ],
+            "outcome_counts": {
+              "emergent_resolved": 1
+            },
+            "projection_hash": "688280de364d539edde642684d748270a3d3dd971a9f79d9f382636aadbd4663",
+            "removed_species": [],
+            "round": 1,
+            "species_after": 2,
+            "species_before": 1,
+            "state_hash": "8f09377f3e379397fba57097f0d2302811685d4d19ece5c897f365ee5de3cce3",
+            "unresolved_count": 0
+          },
+          {
+            "conservation_nullity": 0,
+            "conservation_rank": 3,
+            "foreign_count": 0,
+            "new_species": [
+              {
+                "cells": 6,
+                "d": 0,
+                "id": "R184-f539f1052ccd",
+                "q": 1,
+                "reduced_velocity": "0/1",
+                "width": 6
+              }
+            ],
+            "outcome_counts": {
+              "annihilation": 2,
+              "emergent_resolved": 2
+            },
+            "projection_hash": "cf9099d705c1ca35d346b8473709883080b6797cb0e62260ffe9a039b34ffbaf",
+            "removed_species": [],
+            "round": 2,
+            "species_after": 3,
+            "species_before": 2,
+            "state_hash": "9aac8bd0bc9962ec040b38003870a87fbde4cee8627132b52fe9fd3618d38ea1",
+            "unresolved_count": 0
+          },
+          {
+            "conservation_nullity": 0,
+            "conservation_rank": 3,
+            "foreign_count": 0,
+            "new_species": [],
+            "outcome_counts": {
+              "annihilation": 7,
+              "emergent_resolved": 2
+            },
+            "projection_hash": "46add2dd7d682f2605287e6d570f3a59351f5f2bc5961e858f6bf5f2f2794345",
+            "removed_species": [],
+            "round": 3,
+            "species_after": 3,
+            "species_before": 3,
+            "state_hash": "1768bfa66fbf1fc26b4fe9988635b4c813a347508d6d3e813f195802ead968aa",
+            "unresolved_count": 0
+          },
+          {
+            "conservation_nullity": 0,
+            "conservation_rank": 3,
+            "foreign_count": 0,
+            "new_species": [],
+            "outcome_counts": {
+              "annihilation": 7,
+              "emergent_resolved": 2
+            },
+            "projection_hash": "46add2dd7d682f2605287e6d570f3a59351f5f2bc5961e858f6bf5f2f2794345",
+            "removed_species": [],
+            "round": 4,
+            "species_after": 3,
+            "species_before": 3,
+            "state_hash": "1768bfa66fbf1fc26b4fe9988635b4c813a347508d6d3e813f195802ead968aa",
+            "unresolved_count": 0
+          }
+        ],
+        "passed": true,
+        "status": {
+          "coverage": {
+            "coverage_complete": true,
+            "expected_keys": 9,
+            "missing_keys": 0
+          },
+          "escape_witnesses": [],
+          "foreign_count": 0,
+          "hierarchy": true,
+          "hierarchy_evidence": {
+            "bounded_evidence_only": true,
+            "growth_rounds": [
+              {
+                "max_defect_cells": 4,
+                "max_width": 4,
+                "min_width": 4,
+                "new_species": [
+                  "R184-d603f7ede875"
+                ],
+                "new_species_count": 1,
+                "round": 1
+              },
+              {
+                "max_defect_cells": 6,
+                "max_width": 6,
+                "min_width": 6,
+                "new_species": [
+                  "R184-f539f1052ccd"
+                ],
+                "new_species_count": 1,
+                "round": 2
+              }
+            ],
+            "increasing_streak": [
+              {
+                "max_defect_cells": 4,
+                "max_width": 4,
+                "min_width": 4,
+                "new_species": [
+                  "R184-d603f7ede875"
+                ],
+                "new_species_count": 1,
+                "round": 1
+              },
+              {
+                "max_defect_cells": 6,
+                "max_width": 6,
+                "min_width": 6,
+                "new_species": [
+                  "R184-f539f1052ccd"
+                ],
+                "new_species_count": 1,
+                "round": 2
+              }
+            ],
+            "note": "finite declared rounds; no unbounded hierarchy/exponent claim",
+            "strict_width_increase": true
+          },
+          "max_declared_rounds_reached": false,
+          "non_closure": false,
+          "outcome_counts": {
+            "annihilation": 7,
+            "emergent_resolved": 2
+          },
+          "primary": "hierarchy",
+          "round_fixed_point": true,
+          "scope_note": "exact within declared finite caps/horizon; finite observation does not prove unbounded claims",
+          "species_count": 3,
+          "strong_closure": true,
+          "uncatalogued": [],
+          "unresolved_count": 0,
+          "vacuous": false,
+          "weak_closure": true
+        },
+        "termination": "round_fixed_point"
+      },
+      "minimize": {
+        "minimization_removed": {
+          "R184-757e171f7e87": {
+            "component_a": "R184-8402552a2cd3",
+            "component_b": "R184-8402552a2cd3",
+            "offset_a": 0,
+            "offset_b": 1
+          }
+        },
+        "minimize_off_species": [
+          "R184-757e171f7e87",
+          "R184-8402552a2cd3"
+        ],
+        "minimize_on_species": [
+          "R184-8402552a2cd3"
+        ],
+        "passed": true
+      },
+      "non_closure_width_escape": {
+        "passed": true,
+        "status": {
+          "coverage": {
+            "coverage_complete": true,
+            "expected_keys": 1,
+            "missing_keys": 0
+          },
+          "escape_witnesses": [
+            {
+              "d": 0,
+              "emergent_id": "R184-f539f1052ccd",
+              "producer_key": "R184-757e171f7e87+R184-757e171f7e87|L0/0|R0/0|s0|T10",
+              "q": 1,
+              "q_cap": 8,
+              "type": "persistent_product_exceeds_declared_caps",
+              "width": 6,
+              "width_cap": 2
+            }
+          ],
+          "foreign_count": 1,
+          "hierarchy": false,
+          "hierarchy_evidence": null,
+          "max_declared_rounds_reached": false,
+          "non_closure": true,
+          "outcome_counts": {
+            "foreign": 1
+          },
+          "primary": "non_closure",
+          "round_fixed_point": false,
+          "scope_note": "exact within declared finite caps/horizon; finite observation does not prove unbounded claims",
+          "species_count": 1,
+          "strong_closure": false,
+          "uncatalogued": [
+            {
+              "key": {
+                "alignment": {
+                  "left": {
+                    "anchor_residue": 0,
+                    "phase": 0
+                  },
+                  "right": {
+                    "anchor_residue": 0,
+                    "phase": 0
+                  }
+                },
+                "arity": 2,
+                "horizon": 10,
+                "separation_scale": 0,
+                "species_pair": [
+                  "R184-757e171f7e87",
+                  "R184-757e171f7e87"
+                ]
+              },
+              "outcome_kind": "foreign",
+              "species": "R184-f539f1052ccd"
+            }
+          ],
+          "unresolved_count": 0,
+          "vacuous": false,
+          "weak_closure": false
+        }
+      },
+      "rule184_zero_positive_control": {
+        "non_vacuous": true,
+        "seeds_accepted": 4,
+        "seeds_tested": 4,
+        "species_count": 2,
+        "species_ids": [
+          "R184-9df527b92e6d",
+          "R184-e3ca51677752"
+        ]
+      },
+      "strong_closure": {
+        "history": [
+          {
+            "conservation_nullity": 0,
+            "conservation_rank": 2,
+            "foreign_count": 0,
+            "new_species": [],
+            "outcome_counts": {
+              "annihilation": 1,
+              "resolved_known": 3
+            },
+            "projection_hash": "537a495b51ac256c778c2e836d33c89dc3053ae34c31eaa6cefc740438095aa2",
+            "removed_species": [],
+            "round": 1,
+            "species_after": 2,
+            "species_before": 2,
+            "state_hash": "a1a5397b81bf4f858f9d4a3ffdfa4561a0e25b1b706fc94a1a9e7a256575d9a6",
+            "unresolved_count": 0
+          },
+          {
+            "conservation_nullity": 0,
+            "conservation_rank": 2,
+            "foreign_count": 0,
+            "new_species": [],
+            "outcome_counts": {
+              "annihilation": 1,
+              "resolved_known": 3
+            },
+            "projection_hash": "537a495b51ac256c778c2e836d33c89dc3053ae34c31eaa6cefc740438095aa2",
+            "removed_species": [],
+            "round": 2,
+            "species_after": 2,
+            "species_before": 2,
+            "state_hash": "a1a5397b81bf4f858f9d4a3ffdfa4561a0e25b1b706fc94a1a9e7a256575d9a6",
+            "unresolved_count": 0
+          }
+        ],
+        "passed": true,
+        "status": {
+          "coverage": {
+            "coverage_complete": true,
+            "expected_keys": 4,
+            "missing_keys": 0
+          },
+          "escape_witnesses": [],
+          "foreign_count": 0,
+          "hierarchy": false,
+          "hierarchy_evidence": {
+            "bounded_evidence_only": true,
+            "growth_rounds": [],
+            "increasing_streak": [],
+            "note": "finite declared rounds; no unbounded hierarchy/exponent claim",
+            "strict_width_increase": false
+          },
+          "max_declared_rounds_reached": false,
+          "non_closure": false,
+          "outcome_counts": {
+            "annihilation": 1,
+            "resolved_known": 3
+          },
+          "primary": "strong_closure",
+          "round_fixed_point": true,
+          "scope_note": "exact within declared finite caps/horizon; finite observation does not prove unbounded claims",
+          "species_count": 2,
+          "strong_closure": true,
+          "uncatalogued": [],
+          "unresolved_count": 0,
+          "vacuous": false,
+          "weak_closure": true
+        },
+        "termination": "round_fixed_point"
+      },
+      "vacuous_empty_species": {
+        "passed": true,
+        "status": {
+          "coverage": {
+            "coverage_complete": true,
+            "expected_keys": 0,
+            "missing_keys": 0
+          },
+          "escape_witnesses": [],
+          "foreign_count": 0,
+          "hierarchy": false,
+          "hierarchy_evidence": null,
+          "max_declared_rounds_reached": false,
+          "non_closure": false,
+          "outcome_counts": {},
+          "primary": "vacuous",
+          "round_fixed_point": false,
+          "scope_note": "exact within declared finite caps/horizon; finite observation does not prove unbounded claims",
+          "species_count": 0,
+          "strong_closure": false,
+          "uncatalogued": [],
+          "unresolved_count": 0,
+          "vacuous": true,
+          "weak_closure": false
+        }
+      },
+      "vacuous_real_controls": {
+        "0": {
+          "seeds_accepted": 0,
+          "seeds_tested": 4,
+          "species_count": 0,
+          "species_ids": [],
+          "vacuous": true
+        },
+        "255": {
+          "seeds_accepted": 0,
+          "seeds_tested": 4,
+          "species_count": 0,
+          "species_ids": [],
+          "vacuous": true
+        },
+        "90": {
+          "seeds_accepted": 0,
+          "seeds_tested": 4,
+          "species_count": 0,
+          "species_ids": [],
+          "vacuous": true
+        }
+      },
+      "weak_closure_unresolved": {
+        "history": [
+          {
+            "conservation_nullity": 1,
+            "conservation_rank": 0,
+            "foreign_count": 0,
+            "new_species": [],
+            "outcome_counts": {
+              "unresolved": 1
+            },
+            "projection_hash": "0e13fcb72621ef2d7eb36de7b1c09e6808cbd8f8c15af5fc202f86b872446bc7",
+            "removed_species": [],
+            "round": 1,
+            "species_after": 1,
+            "species_before": 1,
+            "state_hash": "a18d7a2ebfd87973e4fdf5ce85b0d01da0a35150044583eb96b6784331fcdbeb",
+            "unresolved_count": 1
+          },
+          {
+            "conservation_nullity": 1,
+            "conservation_rank": 0,
+            "foreign_count": 0,
+            "new_species": [],
+            "outcome_counts": {
+              "unresolved": 1
+            },
+            "projection_hash": "0e13fcb72621ef2d7eb36de7b1c09e6808cbd8f8c15af5fc202f86b872446bc7",
+            "removed_species": [],
+            "round": 2,
+            "species_after": 1,
+            "species_before": 1,
+            "state_hash": "a18d7a2ebfd87973e4fdf5ce85b0d01da0a35150044583eb96b6784331fcdbeb",
+            "unresolved_count": 1
+          }
+        ],
+        "passed": true,
+        "status": {
+          "coverage": {
+            "coverage_complete": true,
+            "expected_keys": 1,
+            "missing_keys": 0
+          },
+          "escape_witnesses": [],
+          "foreign_count": 0,
+          "hierarchy": false,
+          "hierarchy_evidence": {
+            "bounded_evidence_only": true,
+            "growth_rounds": [],
+            "increasing_streak": [],
+            "note": "finite declared rounds; no unbounded hierarchy/exponent claim",
+            "strict_width_increase": false
+          },
+          "max_declared_rounds_reached": false,
+          "non_closure": false,
+          "outcome_counts": {
+            "unresolved": 1
+          },
+          "primary": "weak_closure",
+          "round_fixed_point": true,
+          "scope_note": "exact within declared finite caps/horizon; finite observation does not prove unbounded claims",
+          "species_count": 1,
+          "strong_closure": false,
+          "uncatalogued": [],
+          "unresolved_count": 1,
+          "vacuous": false,
+          "weak_closure": true
+        },
+        "termination": "round_fixed_point"
+      }
+    },
+    "failures": 0,
+    "passed": true,
+    "synthetic_species": {
+      "A": "R184-757e171f7e87",
+      "A0": "R184-8402552a2cd3",
+      "B": "R184-d603f7ede875",
+      "C": "R184-f539f1052ccd",
+      "composite": "R184-757e171f7e87"
+    }
+  }
+}

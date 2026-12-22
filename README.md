@@ -1,29 +1,61 @@
 # causal-fabric
 
-Research program on the structure, cost, and operational use of multipartite dependence in finite spacetime regions treated as transducers.
+Autonomous mathematical and computational research on the structure, cost, and operational use of multipartite dependence in finite spacetime regions treated as transducers.
+
+## Read first
+
+- **`report.md`** — concise scientific account, strongest answer, worked example, most damaging counterexample, allowed operations, next experiment.
+- **`sources.md`** — source-audited theorem ledger and preprint/formalization caveats; full entries in `sources/`.
+- **`claims.tsv`** — integrated claim ledger (179 rows; labels: proved, independently reproduced, numerically supported, conjectural, refuted).
+- **`BRIEF.md`** and **`context.md`** — full research brief and canonical conventions.
 
 ## Quick reproduction
 
 ```bash
+bash tools/reproduce.sh --quick
+# equivalently:
 python3 seed.py
 python3 -m pytest -q tests
+(cd proofs/lean && lake build)
+python3 tools/verify_manifests.py
 ```
 
-The first command runs the auditable calibration fixture for Rules 90, 102, and 170 and the scaled output-shift checks for t = 1, 2, 4.
+`--quick` runs the supplied calibration seed, the full integrated test suite, the Lean algebraic certificates, and SHA-256 checks of committed data manifests.
+
+## Full reproduction
+
+```bash
+bash tools/reproduce.sh --full
+```
+
+This regenerates all experiment outputs/manifests, reruns the ring atlas, frame tables, causal benchmarks, source-linked claim merge, tests, Lean build, and manifest verification. See `experiments/*/notes.md` for lane-specific commands and evidence labels.
 
 ## Layout
 
-- `BRIEF.md` — full research brief and constraints.
-- `context.md` — canonical conventions, allowed operations, ownership, and handoff rules.
-- `seed.py` — supplied calibration seed; do not silently alter it.
-- `experiments/` — lane implementations and exact/numerical data generators.
-- `proofs/` — checkable derivations and Lean files where appropriate.
-- `tests/` — cross-lane tests and certificate checks.
-- `data/` — compact generated data and manifests.
-- `sources.md`, `sources/` — source audit and claim ledger pieces.
-- `claims.tsv` — integrated claim ledger.
-- `reports/` — round reports; final synthesis in `report.md`.
+- `seed.py` — supplied calibration fixture (untouched).
+- `experiments/reference/` — independent exact interpreter, sparse tensor engine, shared fixtures.
+- `experiments/matroids/` — packed GF(2), matroid flattening identity, tripartite stabilizer counts, ordinary-time Rule 90 characterization.
+- `experiments/geometry/` — Euclidean/tripod price algebra, restrictions, rank bounds, nonlinear projection search.
+- `experiments/ring_atlas/` — finite ring atlas, all-256 small-ring enumeration, linear scaling, staged matched pairs (data + manifest).
+- `experiments/transducer/` — open-rectangle gluing, causal quotient/memory benchmark, light-cone and environment checks.
+- `experiments/observability/` — grouped sensors, active probing, feedback forcing.
+- `experiments/composition/` — gluing witnesses, exact/distributional coarse-graining.
+- `experiments/adversarial/` — independent replication and Round-2 witness/port-bundling checks.
+- `experiments/frames/` — frame/wiring ablation and nonfactorized-gap search.
+- `proofs/lean/` — Lean 4 algebraic certificates (no Mathlib).
+- `tests/` — integrated exact/numerical tests and Round-2 cross-checks.
+- `tools/` — claim-ledger merger, manifest verifier, reproduction driver.
+- `sources/` — structured source audit files and lane-4 claim ledger.
+- `data/`, `reports/`, `notes/` — auxiliary data/working notes.
 
-## Status labels
+## Central findings (short)
 
-Every substantive claim must be labeled one of: proved, independently reproduced, numerically supported, conjectural, refuted. Estimates are never silently promoted to certificates.
+- Rules 90 and 102 at \(t=1\) have identical grouped party-cut spectra but exact tensor ranks 4 versus 7; Rule 170 is locally equivalent to the \(2\times2\) matrix-multiplication tensor.
+- At \(t=2^k\), party cuts remain flat of log-rank \(2t\) and output entropy is \(2t\), but Rule 90 and Rule 102 differ by an output block shift \(S^t\). Free output translations/reflections collapse the gap; charging nearest-neighbor wiring makes it model-dependent.
+- The \(N=9,t=3\) connected dihedral-robust witness has exact gap \(\log_2(16/7)=1.192645\) bits, but arbitrary port rebundling collapses/reverses it and local invertible equivalence decomposes it into bounded \(t=1\) factors. No extensive irreducible gap was found.
+- Euclidean price is a negative control on EPR/GHZ normal forms; tripod \(8/3\) and the OpenAI \(\omega=9/4\) lower bound are unverified preprint/contact claims and remain conditional.
+- Operational experiments give exact causal quotients and measured sensor/control gains from grouping/feedback, but no proved bridge from tensor geometry/\(g\) to a causal or predictive advantage.
+
+## Evidence discipline
+
+Estimates are never silently promoted to certificates. Modular ranks are lower bounds; numerical eigenvalues are tolerance-checked support only; exact rational/integer values and Lean theorems are explicitly scoped. External literature facts vs locally proved facts vs unverified preprints are separated in `sources.md` and `claims.tsv`.

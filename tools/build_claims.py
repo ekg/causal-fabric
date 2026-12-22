@@ -28,8 +28,27 @@ LEDGERS = [
     "experiments/observability/claims.tsv",
     "experiments/composition/claims.tsv",
     "experiments/adversarial/claims.tsv",
+    "experiments/adversarial/round2_claims.tsv",
     "experiments/frames/claims.tsv",
 ]
+
+
+def canonical_status(raw: str) -> str:
+    """Map ledger-specific status phrasing to the five required labels."""
+    low = raw.strip().lower()
+    if "refuted" in low:
+        return "refuted"
+    if "missing evidence" in low or "preprint claim" in low or "preprint source" in low:
+        return "conjectural"
+    if "conjectural" in low:
+        return "conjectural"
+    if "numerically supported" in low:
+        return "numerically supported"
+    if "independently reproduced" in low:
+        return "independently reproduced"
+    if low.startswith("proved") or low.startswith("derived") or low.startswith("formalization scope"):
+        return "proved"
+    raise SystemExit(f"unclassified claim status: {raw!r}")
 
 
 def main() -> None:
@@ -53,6 +72,7 @@ def main() -> None:
                     raise SystemExit(f"duplicate claim id {cid!r} in {rel} and {seen[cid]}")
                 seen[cid] = rel
                 row["id"] = cid
+                row["status"] = canonical_status(row.get("status") or "")
                 rows.append({col: (row.get(col) or "").strip() for col in COLUMNS})
     out = ROOT / "claims.tsv"
     with out.open("w", newline="", encoding="utf-8") as f:

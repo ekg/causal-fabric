@@ -297,7 +297,7 @@ verified policies:**
    rule, yet exact grouped cost varies.  Linear output entropy equals
    observability rank (`H = rank` bits) and does not see grouping structure.
 3. **Cut profiles and g fail to determine operational sensor cost:**
-   - Nonlinear `Rule 15` vs `Rule 30` (`n=3,T=2`): both are nonlinear; both have
+   - Affine `Rule 15` vs genuinely nonlinear `Rule 30` (`n=3,T=2`): both have
      identical exact three-party cut profiles of the one-step graph tensor
      (`log2(rank)=[2,2,2]`, flat normalized squared `1/4` repeated 4 on every
      cut), identical full-trace entropy 3 bits, identical individual cost 3.
@@ -308,7 +308,14 @@ verified policies:**
      `(rank [[2,2,2]], flat)` has 28 rules with costs `{1,2}`;
      `(rank [[2,2,2]], nonflat)` has 160 rules with costs `{1,2,3}`;
      non-power-of-two rank (64 rules) has costs `{2,3}`; rank-0 (4 rules) has
-     cost `3`.  `g` is undefined for these nonlinear non-stabilizer states.
+     cost `3`.
+     **Round-2 correction (adversarial replay):** Rule 15 is affine linear
+     (`1 xor l`), bijective, and an affine-coset graph/stabilizer state with
+     `g=0, e=(1,1,1), s=(2,2,2)`; Rule 30 is nonlinear, non-bijective (image 5)
+     and non-stabilizer.  Thus `g` is defined for Rule 15, and conventional
+     affineness/bijectivity/image size already separate the pair.  The finite
+     scan still shows that the static cut profile alone does not determine
+     sensor cost, but this cited pair is not matched on conventional dynamics.
    - Linear `g` is not a general operational predictor either: degenerate
      linear rules 0 and 204 have `g=0` yet exact grouped sensor cost 3 (same
      `g=0` as rules 60/102/170/240 which cost 1).  `g` also ignores the
@@ -349,9 +356,10 @@ verified policies:**
   or trace subspaces (explicit linear witnesses).
 - No adaptive-over-open-loop advantage for initial-state identification in the
   scanned `n=3,T=2` nonlinear rules (0 cases); adaptivity did improve forcing.
-- `g`/cut profiles are insufficient for operational grouped sensor cost and
-  `g` is not defined for nonlinear rules; statements from the calibration
-  pair are not generalized.
+- `g`/cut profiles are insufficient for operational grouped sensor cost.
+  `g` is defined only for affine/stabilizer states, not for genuinely
+  nonlinear rules; Rule 15 is affine (corrected in Round 2), while Rule 30 is
+  non-stabilizer.  Statements from the calibration pair are not generalized.
 - Scope limits: linear CA table `n<=6`, `T=n-1`; nonlinear scans `n<=4,T=2`
   (detailed causal witnesses at `n=3,T=2`); random linear scan 1600 instances;
   no asymptotic claims.  Cost model charges one per location trace and one per

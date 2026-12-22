@@ -425,3 +425,31 @@ Files:
   stronger matrix-multiplication rank bounds could change the open
   `t=5,9,11,15,17` entries.  A single counterexample settles only its case;
   no exponent or universality conclusion is drawn.
+
+## 8. Round-2 corrections from independent replication
+
+- The `N=9,t=3` witness's party-cut `s=4` means `log2` flattening rank; the
+  actual flattening matrix rank is **16**.  The lab cuts have rank 64.
+- Rule 90 frame `(0,4)` is locally `diag_4 tensor M_2` (four copies of `M_2`);
+  its 28-term explicit decomposition is optimal under the Alder-Strassen bound
+  `2*dim(A)-t(A)`, giving exact rank 28 (conditional on that standard theorem)
+  and closing the dihedral price to `log2 28`.  Rule 102's optimized frame is
+  `diag_64` with exact rank 64, so the exact dihedral gap is
+  `log2(64/28) = log2(16/7) = 1.192645...` bits (the original certified
+  upper/lower gap `6-(2+log2 7)` is the same number without needing the lower
+  theorem for the exactness of the minimum).
+- Under all 1680 permutations of output bits into the three party blocks,
+  Rule 90 stays at rank 28 while Rule 102 reaches rank 56 (8 copies of `M_2`),
+  shrinking the exact gap to `1` bit (conditional on Alder-Strassen for the
+  lower side); fixed lab gives a certified gap `>= log2(127)-6 = 0.9887` bits.
+- The `N=9,t=3` witness is connected in the original cell-dependency graph but
+  algebraically decomposes into bounded `t=1` normal-form factors under local
+  Clifford/invertible equivalence (`Rule90(0,4) = Rule90 t=1 tensor M_2 tensor
+  |0>^2`).  It is therefore **not** irreducible in the strong sense required
+  for an extensive nonfactorized family.
+- Arbitrary port rebundling refutes invariance: residue-orbit bundling
+  `{0,3,6},{1,4,7},{2,5,8}` makes both rules reach `[6,6]`; bundling
+  `{0,4,8},{1,5,6},{2,3,7}` reverses the ordering.  The gap is relative to the
+  declared contiguous 3-block port grouping and the chosen frame/relabeling
+  group, not a bare dependency-graph invariant.  Charged one-shot wiring also
+  favors the fixed lab frame under 1:1 additive conventions.

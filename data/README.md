@@ -1,0 +1,18 @@
+# Data index
+
+Generated datasets are kept next to their lane code and accompanied by SHA-256 manifests:
+
+- `experiments/ring_atlas/data/` — `detailed_cases.jsonl.gz` (792 rows), `enumeration_256.jsonl.gz` (4608 rows), `linear_scaling.jsonl.gz` (392 rows), `matched_pairs.json`, `manifest.json`.
+- `experiments/frames/results/` — frame calibration CSV/JSON, charged wiring comparison, observer-access profile, ring/open scans, certified gaps, `manifest.json`.
+- `experiments/transducer/results.json` — exact open-transducer gluing, cut profiles, memory quotient, environment, and apex-message results.
+- `experiments/observability/results.json` — linear/grouped sensors, active probing and control scans.
+- `experiments/composition/data/results.json` and `summary_tables.md` — gluing witness, coarse-graining and approximation tables.
+- `experiments/adversarial/results.json` and `round2_results.json` — independent replication and port-rebundling checks.
+- `experiments/matroids/enumeration_summary.json`, `round2_results.json` — subspace/stabilizer enumerations and ordinary-time characterization.
+- `experiments/reference/fixture.json` — canonical calibration fixture.
+
+Verify the two manifest-backed datasets with:
+
+```bash
+python3 tools/verify_manifests.py
+```

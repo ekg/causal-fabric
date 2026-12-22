@@ -79,10 +79,14 @@ def _sort_linear(rows):
 
 def write_jsonl_gz(path, rows):
     path.parent.mkdir(parents=True, exist_ok=True)
-    with gzip.open(path, "wt", encoding="utf-8", compresslevel=9) as fh:
-        for row in rows:
-            fh.write(json.dumps(row, separators=(",", ":"), sort_keys=True))
-            fh.write("\n")
+    payload = "".join(
+        json.dumps(row, separators=(",", ":"), sort_keys=True) + "\n"
+        for row in rows
+    ).encode("utf-8")
+    # Fixed mtime/header makes the compressed bytes reproducible across runs.
+    with path.open("wb") as raw:
+        with gzip.GzipFile(filename="", mode="wb", fileobj=raw, compresslevel=9, mtime=0) as fh:
+            fh.write(payload)
     return sha256_file(path), path.stat().st_size
 
 

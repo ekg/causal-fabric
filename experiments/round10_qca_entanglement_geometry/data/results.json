@@ -1,0 +1,3795 @@
+{
+  "lane": "round10_qca_entanglement_geometry",
+  "scope": {
+    "arithmetic": "exact Q for dense amplitudes (Fraction + gcd-normalised integer elimination), exact GF(2) for linear/stabilizer subspaces; exact integer certificates for flat spectra; numeric purity-entropy bounds only as rounded supporting values",
+    "bounded_claims": "all finite scans are bounded and exact; no continuum or asymptotic claim is made",
+    "clifford_gate_set": [
+      "H",
+      "CZ",
+      "CNOT",
+      "SWAP",
+      "S",
+      "X",
+      "Z"
+    ],
+    "dense_rational_gate_set": [
+      "R1(3/5,4/5)",
+      "R2(5/13,12/13)",
+      "DENSE2",
+      "CNOT",
+      "CZ",
+      "SWAP",
+      "X"
+    ],
+    "depth_scan": [
+      1,
+      2,
+      3
+    ],
+    "geometries": [
+      "open_chain",
+      "even_ring",
+      "patch_2x2",
+      "patch_2x3",
+      "patch_2x4"
+    ],
+    "n_qubits": [
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  "sections": {
+    "area_law": {
+      "clifford_rational_crosschecks": [
+        {
+          "kind": "state",
+          "mask": 1,
+          "match": true,
+          "n": 3,
+          "rational_entropy_bits_int": 1,
+          "rational_flat": true,
+          "rational_rank": 2,
+          "stabilizer_entropy_bits": 1
+        },
+        {
+          "a_qubits": [
+            0
+          ],
+          "kind": "operator",
+          "match": true,
+          "n": 3,
+          "rational_flat": true,
+          "rational_operator_rank": 2,
+          "stabilizer_entropy_bits": 1,
+          "stabilizer_operator_rank": 2
+        },
+        {
+          "kind": "state",
+          "mask": 3,
+          "match": true,
+          "n": 4,
+          "rational_entropy_bits_int": 1,
+          "rational_flat": true,
+          "rational_rank": 2,
+          "stabilizer_entropy_bits": 1
+        },
+        {
+          "a_qubits": [
+            0,
+            1
+          ],
+          "kind": "operator",
+          "match": true,
+          "n": 4,
+          "rational_flat": true,
+          "rational_operator_rank": 2,
+          "stabilizer_entropy_bits": 1,
+          "stabilizer_operator_rank": 2
+        }
+      ],
+      "equality_witnesses": [
+        {
+          "bond_bound_bits": 1,
+          "exact_entropy_bits_int": 1,
+          "flat_spectrum": true,
+          "n_qubits": 2,
+          "num_bonds": 1,
+          "purity": "1/2",
+          "rank": 2,
+          "tight": true,
+          "witness": "m_bell_pairs_cut_dim_2"
+        },
+        {
+          "bond_bound_bits": 2,
+          "exact_entropy_bits_int": 2,
+          "flat_spectrum": true,
+          "n_qubits": 4,
+          "num_bonds": 2,
+          "purity": "1/4",
+          "rank": 4,
+          "tight": true,
+          "witness": "m_bell_pairs_cut_dim_2"
+        },
+        {
+          "bond_bound_bits": 3,
+          "exact_entropy_bits_int": 3,
+          "flat_spectrum": true,
+          "n_qubits": 6,
+          "num_bonds": 3,
+          "purity": "1/8",
+          "rank": 8,
+          "tight": true,
+          "witness": "m_bell_pairs_cut_dim_2"
+        },
+        {
+          "bond_bound_bits": 4,
+          "exact_entropy_bits_int": 4,
+          "flat_spectrum": true,
+          "n_qubits": 8,
+          "num_bonds": 4,
+          "purity": "1/16",
+          "rank": 16,
+          "tight": true,
+          "witness": "m_bell_pairs_cut_dim_2"
+        },
+        {
+          "bond_bound_bits": "log2(3)",
+          "bond_dimension_chi": 3,
+          "exact_entropy_bits_int": null,
+          "exact_entropy_log2_arg": 3,
+          "flat_spectrum": true,
+          "num_bonds": 1,
+          "purity": "1/3",
+          "rank": 3,
+          "tight": true,
+          "witness": "single_qudit_bond_chi_3"
+        },
+        {
+          "bond_bound_bits": 1,
+          "exact_entropy_bits_int": 1,
+          "flat_spectrum": true,
+          "mask": 1,
+          "n_qubits": 3,
+          "rank": 2,
+          "tight": true,
+          "witness": "ghz_stabilizer_cut"
+        },
+        {
+          "bond_bound_bits": 1,
+          "exact_entropy_bits_int": 1,
+          "flat_spectrum": true,
+          "mask": 3,
+          "n_qubits": 3,
+          "rank": 2,
+          "tight": true,
+          "witness": "ghz_stabilizer_cut"
+        },
+        {
+          "bond_bound_bits": 1,
+          "exact_entropy_bits_int": 1,
+          "flat_spectrum": true,
+          "mask": 1,
+          "n_qubits": 4,
+          "rank": 2,
+          "tight": true,
+          "witness": "ghz_stabilizer_cut"
+        },
+        {
+          "bond_bound_bits": 1,
+          "exact_entropy_bits_int": 1,
+          "flat_spectrum": true,
+          "mask": 7,
+          "n_qubits": 4,
+          "rank": 2,
+          "tight": true,
+          "witness": "ghz_stabilizer_cut"
+        },
+        {
+          "bond_bound_bits": 2,
+          "exact_entropy_bits_int": 0,
+          "flat_spectrum": true,
+          "mask": 3,
+          "n_qubits": 4,
+          "rank": 1,
+          "tight": false,
+          "witness": "product_state_slack"
+        }
+      ],
+      "mps_bond_checks": {
+        "configs": [
+          {
+            "bond_dims": [
+              1,
+              2,
+              2,
+              2,
+              1
+            ],
+            "cuts": [
+              {
+                "bond_dimension_chi": 2,
+                "cut": 1,
+                "flat_spectrum": false,
+                "flattening_rank": 2,
+                "rank_le_chi": true,
+                "saturated_rank": true
+              },
+              {
+                "bond_dimension_chi": 2,
+                "cut": 2,
+                "flat_spectrum": false,
+                "flattening_rank": 2,
+                "rank_le_chi": true,
+                "saturated_rank": true
+              },
+              {
+                "bond_dimension_chi": 2,
+                "cut": 3,
+                "flat_spectrum": false,
+                "flattening_rank": 2,
+                "rank_le_chi": true,
+                "saturated_rank": true
+              }
+            ],
+            "n": 4,
+            "seed": 1
+          },
+          {
+            "bond_dims": [
+              1,
+              3,
+              3,
+              3,
+              1
+            ],
+            "cuts": [
+              {
+                "bond_dimension_chi": 3,
+                "cut": 1,
+                "flat_spectrum": false,
+                "flattening_rank": 2,
+                "rank_le_chi": true,
+                "saturated_rank": false
+              },
+              {
+                "bond_dimension_chi": 3,
+                "cut": 2,
+                "flat_spectrum": false,
+                "flattening_rank": 3,
+                "rank_le_chi": true,
+                "saturated_rank": true
+              },
+              {
+                "bond_dimension_chi": 3,
+                "cut": 3,
+                "flat_spectrum": false,
+                "flattening_rank": 2,
+                "rank_le_chi": true,
+                "saturated_rank": false
+              }
+            ],
+            "n": 4,
+            "seed": 2
+          },
+          {
+            "bond_dims": [
+              1,
+              2,
+              3,
+              2,
+              1
+            ],
+            "cuts": [
+              {
+                "bond_dimension_chi": 2,
+                "cut": 1,
+                "flat_spectrum": false,
+                "flattening_rank": 2,
+                "rank_le_chi": true,
+                "saturated_rank": true
+              },
+              {
+                "bond_dimension_chi": 3,
+                "cut": 2,
+                "flat_spectrum": false,
+                "flattening_rank": 3,
+                "rank_le_chi": true,
+                "saturated_rank": true
+              },
+              {
+                "bond_dimension_chi": 2,
+                "cut": 3,
+                "flat_spectrum": false,
+                "flattening_rank": 2,
+                "rank_le_chi": true,
+                "saturated_rank": true
+              }
+            ],
+            "n": 4,
+            "seed": 3
+          },
+          {
+            "bond_dims": [
+              1,
+              2,
+              2,
+              2,
+              2,
+              1
+            ],
+            "cuts": [
+              {
+                "bond_dimension_chi": 2,
+                "cut": 1,
+                "flat_spectrum": false,
+                "flattening_rank": 2,
+                "rank_le_chi": true,
+                "saturated_rank": true
+              },
+              {
+                "bond_dimension_chi": 2,
+                "cut": 2,
+                "flat_spectrum": false,
+                "flattening_rank": 2,
+                "rank_le_chi": true,
+                "saturated_rank": true
+              },
+              {
+                "bond_dimension_chi": 2,
+                "cut": 3,
+                "flat_spectrum": false,
+                "flattening_rank": 2,
+                "rank_le_chi": true,
+                "saturated_rank": true
+              },
+              {
+                "bond_dimension_chi": 2,
+                "cut": 4,
+                "flat_spectrum": false,
+                "flattening_rank": 2,
+                "rank_le_chi": true,
+                "saturated_rank": true
+              }
+            ],
+            "n": 5,
+            "seed": 4
+          },
+          {
+            "bond_dims": [
+              1,
+              3,
+              2,
+              3,
+              2,
+              1
+            ],
+            "cuts": [
+              {
+                "bond_dimension_chi": 3,
+                "cut": 1,
+                "flat_spectrum": false,
+                "flattening_rank": 2,
+                "rank_le_chi": true,
+                "saturated_rank": false
+              },
+              {
+                "bond_dimension_chi": 2,
+                "cut": 2,
+                "flat_spectrum": false,
+                "flattening_rank": 2,
+                "rank_le_chi": true,
+                "saturated_rank": true
+              },
+              {
+                "bond_dimension_chi": 3,
+                "cut": 3,
+                "flat_spectrum": false,
+                "flattening_rank": 3,
+                "rank_le_chi": true,
+                "saturated_rank": true
+              },
+              {
+                "bond_dimension_chi": 2,
+                "cut": 4,
+                "flat_spectrum": false,
+                "flattening_rank": 2,
+                "rank_le_chi": true,
+                "saturated_rank": true
+              }
+            ],
+            "n": 5,
+            "seed": 5
+          }
+        ],
+        "description": "Exact rational MPS states with declared bond dimensions; flattening rank <= bond dimension at every cut."
+      }
+    },
+    "boundary_bridge": {
+      "affine_rules": [
+        {
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "constant": 0,
+          "rule": 0
+        },
+        {
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "constant": 1,
+          "rule": 15
+        },
+        {
+          "a": 0,
+          "b": 1,
+          "c": 0,
+          "constant": 1,
+          "rule": 51
+        },
+        {
+          "a": 1,
+          "b": 1,
+          "c": 0,
+          "constant": 0,
+          "rule": 60
+        },
+        {
+          "a": 0,
+          "b": 0,
+          "c": 1,
+          "constant": 1,
+          "rule": 85
+        },
+        {
+          "a": 1,
+          "b": 0,
+          "c": 1,
+          "constant": 0,
+          "rule": 90
+        },
+        {
+          "a": 0,
+          "b": 1,
+          "c": 1,
+          "constant": 0,
+          "rule": 102
+        },
+        {
+          "a": 1,
+          "b": 1,
+          "c": 1,
+          "constant": 1,
+          "rule": 105
+        },
+        {
+          "a": 1,
+          "b": 1,
+          "c": 1,
+          "constant": 0,
+          "rule": 150
+        },
+        {
+          "a": 0,
+          "b": 1,
+          "c": 1,
+          "constant": 1,
+          "rule": 153
+        },
+        {
+          "a": 1,
+          "b": 0,
+          "c": 1,
+          "constant": 1,
+          "rule": 165
+        },
+        {
+          "a": 0,
+          "b": 0,
+          "c": 1,
+          "constant": 0,
+          "rule": 170
+        },
+        {
+          "a": 1,
+          "b": 1,
+          "c": 0,
+          "constant": 1,
+          "rule": 195
+        },
+        {
+          "a": 0,
+          "b": 1,
+          "c": 0,
+          "constant": 0,
+          "rule": 204
+        },
+        {
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "constant": 0,
+          "rule": 240
+        },
+        {
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "constant": 1,
+          "rule": 255
+        }
+      ],
+      "boundary_graph_entropy_scan": {
+        "T_values": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "checks": 384,
+        "failure_details": [],
+        "failures": 0,
+        "identity": "S(initial-vs-boundary graph stabilizer state) = log2 rank of graph code = observability rank = formula_rank",
+        "w_values": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          8
+        ]
+      },
+      "rank_formula_scan": {
+        "T_range": "0..8",
+        "checks": 1440,
+        "failure_details": [],
+        "failures": 0,
+        "rules": 16,
+        "w_range": "1..10"
+      },
+      "scaled_three_party_cut": [
+        {
+          "N": 3,
+          "all_maximal": true,
+          "party_entropies": [
+            2,
+            2,
+            2
+          ],
+          "party_qubit_bound": 2,
+          "rule": 90,
+          "steps": 1,
+          "t": 1
+        },
+        {
+          "N": 6,
+          "all_maximal": true,
+          "party_entropies": [
+            4,
+            4,
+            4
+          ],
+          "party_qubit_bound": 4,
+          "rule": 90,
+          "steps": 2,
+          "t": 2
+        },
+        {
+          "N": 3,
+          "all_maximal": true,
+          "party_entropies": [
+            2,
+            2,
+            2
+          ],
+          "party_qubit_bound": 2,
+          "rule": 102,
+          "steps": 1,
+          "t": 1
+        },
+        {
+          "N": 6,
+          "all_maximal": true,
+          "party_entropies": [
+            4,
+            4,
+            4
+          ],
+          "party_qubit_bound": 4,
+          "rule": 102,
+          "steps": 2,
+          "t": 2
+        },
+        {
+          "N": 3,
+          "all_maximal": true,
+          "party_entropies": [
+            2,
+            2,
+            2
+          ],
+          "party_qubit_bound": 2,
+          "rule": 170,
+          "steps": 1,
+          "t": 1
+        },
+        {
+          "N": 6,
+          "all_maximal": true,
+          "party_entropies": [
+            4,
+            4,
+            4
+          ],
+          "party_qubit_bound": 4,
+          "rule": 170,
+          "steps": 2,
+          "t": 2
+        }
+      ],
+      "structural_vs_exact_cone": {
+        "equal_to_structural_cone_rows": 280,
+        "examples": [
+          {
+            "T": 0,
+            "a": 1,
+            "b": 0,
+            "c": 1,
+            "exact_entropy_bits": 2,
+            "exact_influence_columns": [
+              0,
+              7
+            ],
+            "exact_influence_size": 2,
+            "formula_rank": 2,
+            "rule": 90,
+            "strictly_below_structural_cone": false,
+            "structural_cone_width": 2,
+            "w": 8
+          },
+          {
+            "T": 1,
+            "a": 1,
+            "b": 0,
+            "c": 1,
+            "exact_entropy_bits": 4,
+            "exact_influence_columns": [
+              0,
+              1,
+              6,
+              7
+            ],
+            "exact_influence_size": 4,
+            "formula_rank": 4,
+            "rule": 90,
+            "strictly_below_structural_cone": false,
+            "structural_cone_width": 4,
+            "w": 8
+          },
+          {
+            "T": 2,
+            "a": 1,
+            "b": 0,
+            "c": 1,
+            "exact_entropy_bits": 6,
+            "exact_influence_columns": [
+              0,
+              1,
+              2,
+              5,
+              6,
+              7
+            ],
+            "exact_influence_size": 6,
+            "formula_rank": 6,
+            "rule": 90,
+            "strictly_below_structural_cone": false,
+            "structural_cone_width": 6,
+            "w": 8
+          },
+          {
+            "T": 3,
+            "a": 1,
+            "b": 0,
+            "c": 1,
+            "exact_entropy_bits": 8,
+            "exact_influence_columns": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "exact_influence_size": 8,
+            "formula_rank": 8,
+            "rule": 90,
+            "strictly_below_structural_cone": false,
+            "structural_cone_width": 8,
+            "w": 8
+          },
+          {
+            "T": 2,
+            "a": 1,
+            "b": 0,
+            "c": 1,
+            "exact_entropy_bits": 4,
+            "exact_influence_columns": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "exact_influence_size": 4,
+            "formula_rank": 4,
+            "rule": 90,
+            "strictly_below_structural_cone": false,
+            "structural_cone_width": 4,
+            "w": 4
+          },
+          {
+            "T": 0,
+            "a": 0,
+            "b": 1,
+            "c": 1,
+            "exact_entropy_bits": 2,
+            "exact_influence_columns": [
+              0,
+              7
+            ],
+            "exact_influence_size": 2,
+            "formula_rank": 2,
+            "rule": 102,
+            "strictly_below_structural_cone": false,
+            "structural_cone_width": 2,
+            "w": 8
+          },
+          {
+            "T": 1,
+            "a": 0,
+            "b": 1,
+            "c": 1,
+            "exact_entropy_bits": 3,
+            "exact_influence_columns": [
+              0,
+              1,
+              7
+            ],
+            "exact_influence_size": 3,
+            "formula_rank": 3,
+            "rule": 102,
+            "strictly_below_structural_cone": true,
+            "structural_cone_width": 4,
+            "w": 8
+          },
+          {
+            "T": 2,
+            "a": 0,
+            "b": 1,
+            "c": 1,
+            "exact_entropy_bits": 4,
+            "exact_influence_columns": [
+              0,
+              1,
+              2,
+              7
+            ],
+            "exact_influence_size": 4,
+            "formula_rank": 4,
+            "rule": 102,
+            "strictly_below_structural_cone": true,
+            "structural_cone_width": 6,
+            "w": 8
+          },
+          {
+            "T": 3,
+            "a": 0,
+            "b": 1,
+            "c": 1,
+            "exact_entropy_bits": 5,
+            "exact_influence_columns": [
+              0,
+              1,
+              2,
+              3,
+              7
+            ],
+            "exact_influence_size": 5,
+            "formula_rank": 5,
+            "rule": 102,
+            "strictly_below_structural_cone": true,
+            "structural_cone_width": 8,
+            "w": 8
+          },
+          {
+            "T": 2,
+            "a": 0,
+            "b": 1,
+            "c": 1,
+            "exact_entropy_bits": 4,
+            "exact_influence_columns": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "exact_influence_size": 4,
+            "formula_rank": 4,
+            "rule": 102,
+            "strictly_below_structural_cone": false,
+            "structural_cone_width": 4,
+            "w": 4
+          },
+          {
+            "T": 0,
+            "a": 0,
+            "b": 0,
+            "c": 1,
+            "exact_entropy_bits": 2,
+            "exact_influence_columns": [
+              0,
+              7
+            ],
+            "exact_influence_size": 2,
+            "formula_rank": 2,
+            "rule": 170,
+            "strictly_below_structural_cone": false,
+            "structural_cone_width": 2,
+            "w": 8
+          },
+          {
+            "T": 1,
+            "a": 0,
+            "b": 0,
+            "c": 1,
+            "exact_entropy_bits": 3,
+            "exact_influence_columns": [
+              0,
+              1,
+              7
+            ],
+            "exact_influence_size": 3,
+            "formula_rank": 3,
+            "rule": 170,
+            "strictly_below_structural_cone": true,
+            "structural_cone_width": 4,
+            "w": 8
+          },
+          {
+            "T": 2,
+            "a": 0,
+            "b": 0,
+            "c": 1,
+            "exact_entropy_bits": 4,
+            "exact_influence_columns": [
+              0,
+              1,
+              2,
+              7
+            ],
+            "exact_influence_size": 4,
+            "formula_rank": 4,
+            "rule": 170,
+            "strictly_below_structural_cone": true,
+            "structural_cone_width": 6,
+            "w": 8
+          },
+          {
+            "T": 3,
+            "a": 0,
+            "b": 0,
+            "c": 1,
+            "exact_entropy_bits": 5,
+            "exact_influence_columns": [
+              0,
+              1,
+              2,
+              3,
+              7
+            ],
+            "exact_influence_size": 5,
+            "formula_rank": 5,
+            "rule": 170,
+            "strictly_below_structural_cone": true,
+            "structural_cone_width": 8,
+            "w": 8
+          },
+          {
+            "T": 2,
+            "a": 0,
+            "b": 0,
+            "c": 1,
+            "exact_entropy_bits": 4,
+            "exact_influence_columns": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "exact_influence_size": 4,
+            "formula_rank": 4,
+            "rule": 170,
+            "strictly_below_structural_cone": false,
+            "structural_cone_width": 4,
+            "w": 4
+          },
+          {
+            "T": 0,
+            "a": 1,
+            "b": 1,
+            "c": 1,
+            "exact_entropy_bits": 2,
+            "exact_influence_columns": [
+              0,
+              7
+            ],
+            "exact_influence_size": 2,
+            "formula_rank": 2,
+            "rule": 150,
+            "strictly_below_structural_cone": false,
+            "structural_cone_width": 2,
+            "w": 8
+          },
+          {
+            "T": 1,
+            "a": 1,
+            "b": 1,
+            "c": 1,
+            "exact_entropy_bits": 4,
+            "exact_influence_columns": [
+              0,
+              1,
+              6,
+              7
+            ],
+            "exact_influence_size": 4,
+            "formula_rank": 4,
+            "rule": 150,
+            "strictly_below_structural_cone": false,
+            "structural_cone_width": 4,
+            "w": 8
+          },
+          {
+            "T": 2,
+            "a": 1,
+            "b": 1,
+            "c": 1,
+            "exact_entropy_bits": 6,
+            "exact_influence_columns": [
+              0,
+              1,
+              2,
+              5,
+              6,
+              7
+            ],
+            "exact_influence_size": 6,
+            "formula_rank": 6,
+            "rule": 150,
+            "strictly_below_structural_cone": false,
+            "structural_cone_width": 6,
+            "w": 8
+          },
+          {
+            "T": 3,
+            "a": 1,
+            "b": 1,
+            "c": 1,
+            "exact_entropy_bits": 8,
+            "exact_influence_columns": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "exact_influence_size": 8,
+            "formula_rank": 8,
+            "rule": 150,
+            "strictly_below_structural_cone": false,
+            "structural_cone_width": 8,
+            "w": 8
+          },
+          {
+            "T": 2,
+            "a": 1,
+            "b": 1,
+            "c": 1,
+            "exact_entropy_bits": 4,
+            "exact_influence_columns": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "exact_influence_size": 4,
+            "formula_rank": 4,
+            "rule": 150,
+            "strictly_below_structural_cone": false,
+            "structural_cone_width": 4,
+            "w": 4
+          },
+          {
+            "T": 0,
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "exact_entropy_bits": 2,
+            "exact_influence_columns": [
+              0,
+              7
+            ],
+            "exact_influence_size": 2,
+            "formula_rank": 2,
+            "rule": 60,
+            "strictly_below_structural_cone": false,
+            "structural_cone_width": 2,
+            "w": 8
+          },
+          {
+            "T": 1,
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "exact_entropy_bits": 3,
+            "exact_influence_columns": [
+              0,
+              6,
+              7
+            ],
+            "exact_influence_size": 3,
+            "formula_rank": 3,
+            "rule": 60,
+            "strictly_below_structural_cone": true,
+            "structural_cone_width": 4,
+            "w": 8
+          },
+          {
+            "T": 2,
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "exact_entropy_bits": 4,
+            "exact_influence_columns": [
+              0,
+              5,
+              6,
+              7
+            ],
+            "exact_influence_size": 4,
+            "formula_rank": 4,
+            "rule": 60,
+            "strictly_below_structural_cone": true,
+            "structural_cone_width": 6,
+            "w": 8
+          },
+          {
+            "T": 3,
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "exact_entropy_bits": 5,
+            "exact_influence_columns": [
+              0,
+              4,
+              5,
+              6,
+              7
+            ],
+            "exact_influence_size": 5,
+            "formula_rank": 5,
+            "rule": 60,
+            "strictly_below_structural_cone": true,
+            "structural_cone_width": 8,
+            "w": 8
+          },
+          {
+            "T": 2,
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "exact_entropy_bits": 4,
+            "exact_influence_columns": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "exact_influence_size": 4,
+            "formula_rank": 4,
+            "rule": 60,
+            "strictly_below_structural_cone": false,
+            "structural_cone_width": 4,
+            "w": 4
+          },
+          {
+            "T": 0,
+            "a": 0,
+            "b": 1,
+            "c": 0,
+            "exact_entropy_bits": 2,
+            "exact_influence_columns": [
+              0,
+              7
+            ],
+            "exact_influence_size": 2,
+            "formula_rank": 2,
+            "rule": 204,
+            "strictly_below_structural_cone": false,
+            "structural_cone_width": 2,
+            "w": 8
+          },
+          {
+            "T": 1,
+            "a": 0,
+            "b": 1,
+            "c": 0,
+            "exact_entropy_bits": 2,
+            "exact_influence_columns": [
+              0,
+              7
+            ],
+            "exact_influence_size": 2,
+            "formula_rank": 2,
+            "rule": 204,
+            "strictly_below_structural_cone": true,
+            "structural_cone_width": 4,
+            "w": 8
+          },
+          {
+            "T": 2,
+            "a": 0,
+            "b": 1,
+            "c": 0,
+            "exact_entropy_bits": 2,
+            "exact_influence_columns": [
+              0,
+              7
+            ],
+            "exact_influence_size": 2,
+            "formula_rank": 2,
+            "rule": 204,
+            "strictly_below_structural_cone": true,
+            "structural_cone_width": 6,
+            "w": 8
+          },
+          {
+            "T": 3,
+            "a": 0,
+            "b": 1,
+            "c": 0,
+            "exact_entropy_bits": 2,
+            "exact_influence_columns": [
+              0,
+              7
+            ],
+            "exact_influence_size": 2,
+            "formula_rank": 2,
+            "rule": 204,
+            "strictly_below_structural_cone": true,
+            "structural_cone_width": 8,
+            "w": 8
+          },
+          {
+            "T": 2,
+            "a": 0,
+            "b": 1,
+            "c": 0,
+            "exact_entropy_bits": 2,
+            "exact_influence_columns": [
+              0,
+              3
+            ],
+            "exact_influence_size": 2,
+            "formula_rank": 2,
+            "rule": 204,
+            "strictly_below_structural_cone": true,
+            "structural_cone_width": 4,
+            "w": 4
+          }
+        ],
+        "failure_details": [],
+        "failures": 0,
+        "scan_rows": 384,
+        "strictly_below_structural_cone_rows": 104
+      },
+      "support_flattening_checks": {
+        "T_values": [
+          0,
+          1
+        ],
+        "checks": 96,
+        "failure_details": [],
+        "failures": 0,
+        "flat_rank_equals_2_lambda": 96,
+        "w_values": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    "counterexamples": {
+      "nonlocal_gate_counterexample": {
+        "clifford_witness": {
+          "flat_spectrum": true,
+          "gates": [
+            "H_0",
+            "H_1",
+            "CNOT_0_to_2",
+            "CNOT_1_to_3"
+          ],
+          "schmidt_rank": 4,
+          "state_entropy_bits": 2,
+          "strictly_exceeds_naive_bound": true
+        },
+        "cut_mask": 3,
+        "geometry": "open_chain_n4",
+        "n": 4,
+        "naive_nn_bound_bits": 1,
+        "nearest_neighbour_chain_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "nearest_neighbour_crossing_edges": [
+          [
+            1,
+            2
+          ]
+        ],
+        "rational_witness": {
+          "entropy_lower_renyi2_bits_num": "1.782215",
+          "flat_spectrum": false,
+          "gates": [
+            "R1_0",
+            "R1_1",
+            "CNOT_0_to_2",
+            "CNOT_1_to_3"
+          ],
+          "purity": "113569/390625",
+          "purity_lt_1_over_2": true,
+          "schmidt_rank": 4,
+          "strictly_exceeds_naive_bound": true
+        }
+      },
+      "positive_and_tightness_witnesses": {
+        "additive_rule_tightness": [
+          {
+            "T": 1,
+            "exact_entropy_bits": 4,
+            "rule": 90,
+            "structural_cone_width": 4,
+            "tight": true,
+            "w": 8
+          },
+          {
+            "T": 1,
+            "exact_entropy_bits": 3,
+            "rule": 170,
+            "structural_cone_width": 4,
+            "tight": false,
+            "w": 8
+          },
+          {
+            "T": 2,
+            "exact_entropy_bits": 6,
+            "rule": 90,
+            "structural_cone_width": 6,
+            "tight": true,
+            "w": 8
+          },
+          {
+            "T": 2,
+            "exact_entropy_bits": 4,
+            "rule": 170,
+            "structural_cone_width": 6,
+            "tight": false,
+            "w": 8
+          }
+        ],
+        "nearest_neighbour_circuit": [
+          {
+            "crossing_occurrences": 1,
+            "cut_mask": 3,
+            "cut_rank_bound_bits": 1,
+            "depth": 2,
+            "geometry": "open",
+            "n": 4,
+            "operator_entropy_bits": 1,
+            "operator_tight": true,
+            "state_entropy_bits": 1,
+            "state_tight": true,
+            "witness": "nearest_neighbour_brickwork_open_n4_depth2"
+          }
+        ]
+      },
+      "single_multiqubit_gate_counterexample": {
+        "corrected_bound_bits": 2,
+        "corrected_cut_bond_rank": 4,
+        "cut": "A={0,1}|B={2,3}",
+        "declared_single_gate": "G = CNOT(0->2) tensor CNOT(1->3), arity 4",
+        "n": 4,
+        "naive_gate_count_capacity_bits": 1,
+        "operator_entropy_bits": 2,
+        "operator_flat_spectrum": true,
+        "operator_schmidt_rank": 4,
+        "strictly_exceeds_naive_gate_count_bound": true,
+        "tight_for_corrected_bound": true
+      }
+    },
+    "finite_experiments": {
+      "clifford_circuits": [
+        {
+          "crossing_occurrences": 0,
+          "cut_mask": 3,
+          "cut_rank_bound": 1,
+          "cut_rank_bound_bits": 0,
+          "depth": 1,
+          "geometry": "open",
+          "n": 4,
+          "operator_entropy_bits": 0,
+          "operator_schmidt_rank": 1,
+          "operator_tight": true,
+          "operator_wire_bound_bits": 4,
+          "state_entropy_bits": 0,
+          "state_schmidt_rank": 1,
+          "state_tight": true,
+          "wire_bound_bits": 2
+        },
+        {
+          "crossing_occurrences": 1,
+          "cut_mask": 3,
+          "cut_rank_bound": 2,
+          "cut_rank_bound_bits": 1,
+          "depth": 2,
+          "geometry": "open",
+          "n": 4,
+          "operator_entropy_bits": 1,
+          "operator_schmidt_rank": 2,
+          "operator_tight": true,
+          "operator_wire_bound_bits": 4,
+          "state_entropy_bits": 1,
+          "state_schmidt_rank": 2,
+          "state_tight": true,
+          "wire_bound_bits": 2
+        },
+        {
+          "crossing_occurrences": 1,
+          "cut_mask": 3,
+          "cut_rank_bound": 2,
+          "cut_rank_bound_bits": 1,
+          "depth": 3,
+          "geometry": "open",
+          "n": 4,
+          "operator_entropy_bits": 1,
+          "operator_schmidt_rank": 2,
+          "operator_tight": true,
+          "operator_wire_bound_bits": 4,
+          "state_entropy_bits": 1,
+          "state_schmidt_rank": 2,
+          "state_tight": true,
+          "wire_bound_bits": 2
+        },
+        {
+          "crossing_occurrences": 0,
+          "cut_mask": 3,
+          "cut_rank_bound": 1,
+          "cut_rank_bound_bits": 0,
+          "depth": 1,
+          "geometry": "open",
+          "n": 5,
+          "operator_entropy_bits": 0,
+          "operator_schmidt_rank": 1,
+          "operator_tight": true,
+          "operator_wire_bound_bits": 4,
+          "state_entropy_bits": 0,
+          "state_schmidt_rank": 1,
+          "state_tight": true,
+          "wire_bound_bits": 2
+        },
+        {
+          "crossing_occurrences": 1,
+          "cut_mask": 3,
+          "cut_rank_bound": 2,
+          "cut_rank_bound_bits": 1,
+          "depth": 2,
+          "geometry": "open",
+          "n": 5,
+          "operator_entropy_bits": 1,
+          "operator_schmidt_rank": 2,
+          "operator_tight": true,
+          "operator_wire_bound_bits": 4,
+          "state_entropy_bits": 1,
+          "state_schmidt_rank": 2,
+          "state_tight": true,
+          "wire_bound_bits": 2
+        },
+        {
+          "crossing_occurrences": 1,
+          "cut_mask": 3,
+          "cut_rank_bound": 2,
+          "cut_rank_bound_bits": 1,
+          "depth": 3,
+          "geometry": "open",
+          "n": 5,
+          "operator_entropy_bits": 1,
+          "operator_schmidt_rank": 2,
+          "operator_tight": true,
+          "operator_wire_bound_bits": 4,
+          "state_entropy_bits": 1,
+          "state_schmidt_rank": 2,
+          "state_tight": true,
+          "wire_bound_bits": 2
+        },
+        {
+          "crossing_occurrences": 1,
+          "cut_mask": 7,
+          "cut_rank_bound": 2,
+          "cut_rank_bound_bits": 1,
+          "depth": 1,
+          "geometry": "open",
+          "n": 6,
+          "operator_entropy_bits": 1,
+          "operator_schmidt_rank": 2,
+          "operator_tight": true,
+          "operator_wire_bound_bits": 6,
+          "state_entropy_bits": 1,
+          "state_schmidt_rank": 2,
+          "state_tight": true,
+          "wire_bound_bits": 3
+        },
+        {
+          "crossing_occurrences": 1,
+          "cut_mask": 7,
+          "cut_rank_bound": 2,
+          "cut_rank_bound_bits": 1,
+          "depth": 2,
+          "geometry": "open",
+          "n": 6,
+          "operator_entropy_bits": 1,
+          "operator_schmidt_rank": 2,
+          "operator_tight": true,
+          "operator_wire_bound_bits": 6,
+          "state_entropy_bits": 1,
+          "state_schmidt_rank": 2,
+          "state_tight": true,
+          "wire_bound_bits": 3
+        },
+        {
+          "crossing_occurrences": 2,
+          "cut_mask": 7,
+          "cut_rank_bound": 4,
+          "cut_rank_bound_bits": 2,
+          "depth": 3,
+          "geometry": "open",
+          "n": 6,
+          "operator_entropy_bits": 2,
+          "operator_schmidt_rank": 4,
+          "operator_tight": true,
+          "operator_wire_bound_bits": 6,
+          "state_entropy_bits": 2,
+          "state_schmidt_rank": 4,
+          "state_tight": true,
+          "wire_bound_bits": 3
+        },
+        {
+          "crossing_occurrences": 1,
+          "cut_mask": 7,
+          "cut_rank_bound": 2,
+          "cut_rank_bound_bits": 1,
+          "depth": 1,
+          "geometry": "open",
+          "n": 7,
+          "operator_entropy_bits": 1,
+          "operator_schmidt_rank": 2,
+          "operator_tight": true,
+          "operator_wire_bound_bits": 6,
+          "state_entropy_bits": 1,
+          "state_schmidt_rank": 2,
+          "state_tight": true,
+          "wire_bound_bits": 3
+        },
+        {
+          "crossing_occurrences": 1,
+          "cut_mask": 7,
+          "cut_rank_bound": 2,
+          "cut_rank_bound_bits": 1,
+          "depth": 2,
+          "geometry": "open",
+          "n": 7,
+          "operator_entropy_bits": 1,
+          "operator_schmidt_rank": 2,
+          "operator_tight": true,
+          "operator_wire_bound_bits": 6,
+          "state_entropy_bits": 1,
+          "state_schmidt_rank": 2,
+          "state_tight": true,
+          "wire_bound_bits": 3
+        },
+        {
+          "crossing_occurrences": 2,
+          "cut_mask": 7,
+          "cut_rank_bound": 4,
+          "cut_rank_bound_bits": 2,
+          "depth": 3,
+          "geometry": "open",
+          "n": 7,
+          "operator_entropy_bits": 2,
+          "operator_schmidt_rank": 4,
+          "operator_tight": true,
+          "operator_wire_bound_bits": 6,
+          "state_entropy_bits": 2,
+          "state_schmidt_rank": 4,
+          "state_tight": true,
+          "wire_bound_bits": 3
+        },
+        {
+          "crossing_occurrences": 0,
+          "cut_mask": 15,
+          "cut_rank_bound": 1,
+          "cut_rank_bound_bits": 0,
+          "depth": 1,
+          "geometry": "open",
+          "n": 8,
+          "operator_entropy_bits": 0,
+          "operator_schmidt_rank": 1,
+          "operator_tight": true,
+          "operator_wire_bound_bits": 8,
+          "state_entropy_bits": 0,
+          "state_schmidt_rank": 1,
+          "state_tight": true,
+          "wire_bound_bits": 4
+        },
+        {
+          "crossing_occurrences": 1,
+          "cut_mask": 15,
+          "cut_rank_bound": 2,
+          "cut_rank_bound_bits": 1,
+          "depth": 2,
+          "geometry": "open",
+          "n": 8,
+          "operator_entropy_bits": 1,
+          "operator_schmidt_rank": 2,
+          "operator_tight": true,
+          "operator_wire_bound_bits": 8,
+          "state_entropy_bits": 1,
+          "state_schmidt_rank": 2,
+          "state_tight": true,
+          "wire_bound_bits": 4
+        },
+        {
+          "crossing_occurrences": 1,
+          "cut_mask": 15,
+          "cut_rank_bound": 2,
+          "cut_rank_bound_bits": 1,
+          "depth": 3,
+          "geometry": "open",
+          "n": 8,
+          "operator_entropy_bits": 1,
+          "operator_schmidt_rank": 2,
+          "operator_tight": true,
+          "operator_wire_bound_bits": 8,
+          "state_entropy_bits": 1,
+          "state_schmidt_rank": 2,
+          "state_tight": true,
+          "wire_bound_bits": 4
+        },
+        {
+          "crossing_occurrences": 0,
+          "cut_mask": 3,
+          "cut_rank_bound": 1,
+          "cut_rank_bound_bits": 0,
+          "depth": 1,
+          "geometry": "ring_even",
+          "n": 4,
+          "operator_entropy_bits": 0,
+          "operator_schmidt_rank": 1,
+          "operator_tight": true,
+          "operator_wire_bound_bits": 4,
+          "state_entropy_bits": 0,
+          "state_schmidt_rank": 1,
+          "state_tight": true,
+          "wire_bound_bits": 2
+        },
+        {
+          "crossing_occurrences": 2,
+          "cut_mask": 3,
+          "cut_rank_bound": 4,
+          "cut_rank_bound_bits": 2,
+          "depth": 2,
+          "geometry": "ring_even",
+          "n": 4,
+          "operator_entropy_bits": 2,
+          "operator_schmidt_rank": 4,
+          "operator_tight": true,
+          "operator_wire_bound_bits": 4,
+          "state_entropy_bits": 2,
+          "state_schmidt_rank": 4,
+          "state_tight": true,
+          "wire_bound_bits": 2
+        },
+        {
+          "crossing_occurrences": 2,
+          "cut_mask": 3,
+          "cut_rank_bound": 4,
+          "cut_rank_bound_bits": 2,
+          "depth": 3,
+          "geometry": "ring_even",
+          "n": 4,
+          "operator_entropy_bits": 2,
+          "operator_schmidt_rank": 4,
+          "operator_tight": true,
+          "operator_wire_bound_bits": 4,
+          "state_entropy_bits": 2,
+          "state_schmidt_rank": 4,
+          "state_tight": true,
+          "wire_bound_bits": 2
+        },
+        {
+          "crossing_occurrences": 1,
+          "cut_mask": 7,
+          "cut_rank_bound": 2,
+          "cut_rank_bound_bits": 1,
+          "depth": 1,
+          "geometry": "ring_even",
+          "n": 6,
+          "operator_entropy_bits": 1,
+          "operator_schmidt_rank": 2,
+          "operator_tight": true,
+          "operator_wire_bound_bits": 6,
+          "state_entropy_bits": 1,
+          "state_schmidt_rank": 2,
+          "state_tight": true,
+          "wire_bound_bits": 3
+        },
+        {
+          "crossing_occurrences": 2,
+          "cut_mask": 7,
+          "cut_rank_bound": 4,
+          "cut_rank_bound_bits": 2,
+          "depth": 2,
+          "geometry": "ring_even",
+          "n": 6,
+          "operator_entropy_bits": 2,
+          "operator_schmidt_rank": 4,
+          "operator_tight": true,
+          "operator_wire_bound_bits": 6,
+          "state_entropy_bits": 2,
+          "state_schmidt_rank": 4,
+          "state_tight": true,
+          "wire_bound_bits": 3
+        },
+        {
+          "crossing_occurrences": 3,
+          "cut_mask": 7,
+          "cut_rank_bound": 8,
+          "cut_rank_bound_bits": 3,
+          "depth": 3,
+          "geometry": "ring_even",
+          "n": 6,
+          "operator_entropy_bits": 3,
+          "operator_schmidt_rank": 8,
+          "operator_tight": true,
+          "operator_wire_bound_bits": 6,
+          "state_entropy_bits": 3,
+          "state_schmidt_rank": 8,
+          "state_tight": true,
+          "wire_bound_bits": 3
+        },
+        {
+          "crossing_occurrences": 0,
+          "cut_mask": 15,
+          "cut_rank_bound": 1,
+          "cut_rank_bound_bits": 0,
+          "depth": 1,
+          "geometry": "ring_even",
+          "n": 8,
+          "operator_entropy_bits": 0,
+          "operator_schmidt_rank": 1,
+          "operator_tight": true,
+          "operator_wire_bound_bits": 8,
+          "state_entropy_bits": 0,
+          "state_schmidt_rank": 1,
+          "state_tight": true,
+          "wire_bound_bits": 4
+        },
+        {
+          "crossing_occurrences": 2,
+          "cut_mask": 15,
+          "cut_rank_bound": 4,
+          "cut_rank_bound_bits": 2,
+          "depth": 2,
+          "geometry": "ring_even",
+          "n": 8,
+          "operator_entropy_bits": 2,
+          "operator_schmidt_rank": 4,
+          "operator_tight": true,
+          "operator_wire_bound_bits": 8,
+          "state_entropy_bits": 2,
+          "state_schmidt_rank": 4,
+          "state_tight": true,
+          "wire_bound_bits": 4
+        },
+        {
+          "crossing_occurrences": 2,
+          "cut_mask": 15,
+          "cut_rank_bound": 4,
+          "cut_rank_bound_bits": 2,
+          "depth": 3,
+          "geometry": "ring_even",
+          "n": 8,
+          "operator_entropy_bits": 2,
+          "operator_schmidt_rank": 4,
+          "operator_tight": true,
+          "operator_wire_bound_bits": 8,
+          "state_entropy_bits": 2,
+          "state_schmidt_rank": 4,
+          "state_tight": true,
+          "wire_bound_bits": 4
+        },
+        {
+          "crossing_occurrences": 2,
+          "cut_mask": 5,
+          "cut_rank_bound": 4,
+          "cut_rank_bound_bits": 2,
+          "depth": 1,
+          "geometry": "patch_2x2",
+          "n": 4,
+          "operator_entropy_bits": 2,
+          "operator_schmidt_rank": 4,
+          "operator_tight": true,
+          "operator_wire_bound_bits": 4,
+          "state_entropy_bits": 2,
+          "state_schmidt_rank": 4,
+          "state_tight": true,
+          "wire_bound_bits": 2
+        },
+        {
+          "crossing_occurrences": 2,
+          "cut_mask": 5,
+          "cut_rank_bound": 4,
+          "cut_rank_bound_bits": 2,
+          "depth": 2,
+          "geometry": "patch_2x2",
+          "n": 4,
+          "operator_entropy_bits": 2,
+          "operator_schmidt_rank": 4,
+          "operator_tight": true,
+          "operator_wire_bound_bits": 4,
+          "state_entropy_bits": 2,
+          "state_schmidt_rank": 4,
+          "state_tight": true,
+          "wire_bound_bits": 2
+        },
+        {
+          "crossing_occurrences": 2,
+          "cut_mask": 5,
+          "cut_rank_bound": 4,
+          "cut_rank_bound_bits": 2,
+          "depth": 3,
+          "geometry": "patch_2x2",
+          "n": 4,
+          "operator_entropy_bits": 2,
+          "operator_schmidt_rank": 4,
+          "operator_tight": true,
+          "operator_wire_bound_bits": 4,
+          "state_entropy_bits": 2,
+          "state_schmidt_rank": 4,
+          "state_tight": true,
+          "wire_bound_bits": 2
+        },
+        {
+          "crossing_occurrences": 2,
+          "cut_mask": 9,
+          "cut_rank_bound": 4,
+          "cut_rank_bound_bits": 2,
+          "depth": 1,
+          "geometry": "patch_2x3",
+          "n": 6,
+          "operator_entropy_bits": 2,
+          "operator_schmidt_rank": 4,
+          "operator_tight": true,
+          "operator_wire_bound_bits": 4,
+          "state_entropy_bits": 2,
+          "state_schmidt_rank": 4,
+          "state_tight": true,
+          "wire_bound_bits": 2
+        },
+        {
+          "crossing_occurrences": 2,
+          "cut_mask": 9,
+          "cut_rank_bound": 4,
+          "cut_rank_bound_bits": 2,
+          "depth": 2,
+          "geometry": "patch_2x3",
+          "n": 6,
+          "operator_entropy_bits": 2,
+          "operator_schmidt_rank": 4,
+          "operator_tight": true,
+          "operator_wire_bound_bits": 4,
+          "state_entropy_bits": 2,
+          "state_schmidt_rank": 4,
+          "state_tight": true,
+          "wire_bound_bits": 2
+        },
+        {
+          "crossing_occurrences": 2,
+          "cut_mask": 9,
+          "cut_rank_bound": 4,
+          "cut_rank_bound_bits": 2,
+          "depth": 3,
+          "geometry": "patch_2x3",
+          "n": 6,
+          "operator_entropy_bits": 2,
+          "operator_schmidt_rank": 4,
+          "operator_tight": true,
+          "operator_wire_bound_bits": 4,
+          "state_entropy_bits": 2,
+          "state_schmidt_rank": 4,
+          "state_tight": true,
+          "wire_bound_bits": 2
+        },
+        {
+          "crossing_occurrences": 0,
+          "cut_mask": 51,
+          "cut_rank_bound": 1,
+          "cut_rank_bound_bits": 0,
+          "depth": 1,
+          "geometry": "patch_2x4",
+          "n": 8,
+          "operator_entropy_bits": 0,
+          "operator_schmidt_rank": 1,
+          "operator_tight": true,
+          "operator_wire_bound_bits": 8,
+          "state_entropy_bits": 0,
+          "state_schmidt_rank": 1,
+          "state_tight": true,
+          "wire_bound_bits": 4
+        },
+        {
+          "crossing_occurrences": 0,
+          "cut_mask": 51,
+          "cut_rank_bound": 1,
+          "cut_rank_bound_bits": 0,
+          "depth": 2,
+          "geometry": "patch_2x4",
+          "n": 8,
+          "operator_entropy_bits": 0,
+          "operator_schmidt_rank": 1,
+          "operator_tight": true,
+          "operator_wire_bound_bits": 8,
+          "state_entropy_bits": 0,
+          "state_schmidt_rank": 1,
+          "state_tight": true,
+          "wire_bound_bits": 4
+        },
+        {
+          "crossing_occurrences": 2,
+          "cut_mask": 51,
+          "cut_rank_bound": 4,
+          "cut_rank_bound_bits": 2,
+          "depth": 3,
+          "geometry": "patch_2x4",
+          "n": 8,
+          "operator_entropy_bits": 2,
+          "operator_schmidt_rank": 4,
+          "operator_tight": true,
+          "operator_wire_bound_bits": 8,
+          "state_entropy_bits": 2,
+          "state_schmidt_rank": 4,
+          "state_tight": true,
+          "wire_bound_bits": 4
+        }
+      ],
+      "clifford_lightcone": {
+        "containment_failures": 0,
+        "failure_details": [],
+        "geometry_depth_configs": [
+          {
+            "depth": 1,
+            "gates": 6,
+            "geometry": "open",
+            "n": 4
+          },
+          {
+            "depth": 2,
+            "gates": 11,
+            "geometry": "open",
+            "n": 4
+          },
+          {
+            "depth": 3,
+            "gates": 17,
+            "geometry": "open",
+            "n": 4
+          },
+          {
+            "depth": 1,
+            "gates": 7,
+            "geometry": "open",
+            "n": 5
+          },
+          {
+            "depth": 2,
+            "gates": 14,
+            "geometry": "open",
+            "n": 5
+          },
+          {
+            "depth": 3,
+            "gates": 21,
+            "geometry": "open",
+            "n": 5
+          },
+          {
+            "depth": 1,
+            "gates": 9,
+            "geometry": "open",
+            "n": 6
+          },
+          {
+            "depth": 2,
+            "gates": 17,
+            "geometry": "open",
+            "n": 6
+          },
+          {
+            "depth": 3,
+            "gates": 26,
+            "geometry": "open",
+            "n": 6
+          },
+          {
+            "depth": 1,
+            "gates": 10,
+            "geometry": "open",
+            "n": 7
+          },
+          {
+            "depth": 2,
+            "gates": 20,
+            "geometry": "open",
+            "n": 7
+          },
+          {
+            "depth": 3,
+            "gates": 30,
+            "geometry": "open",
+            "n": 7
+          },
+          {
+            "depth": 1,
+            "gates": 12,
+            "geometry": "open",
+            "n": 8
+          },
+          {
+            "depth": 2,
+            "gates": 23,
+            "geometry": "open",
+            "n": 8
+          },
+          {
+            "depth": 3,
+            "gates": 35,
+            "geometry": "open",
+            "n": 8
+          },
+          {
+            "depth": 1,
+            "gates": 6,
+            "geometry": "ring_even",
+            "n": 4
+          },
+          {
+            "depth": 2,
+            "gates": 12,
+            "geometry": "ring_even",
+            "n": 4
+          },
+          {
+            "depth": 3,
+            "gates": 18,
+            "geometry": "ring_even",
+            "n": 4
+          },
+          {
+            "depth": 1,
+            "gates": 9,
+            "geometry": "ring_even",
+            "n": 6
+          },
+          {
+            "depth": 2,
+            "gates": 18,
+            "geometry": "ring_even",
+            "n": 6
+          },
+          {
+            "depth": 3,
+            "gates": 27,
+            "geometry": "ring_even",
+            "n": 6
+          },
+          {
+            "depth": 1,
+            "gates": 12,
+            "geometry": "ring_even",
+            "n": 8
+          },
+          {
+            "depth": 2,
+            "gates": 24,
+            "geometry": "ring_even",
+            "n": 8
+          },
+          {
+            "depth": 3,
+            "gates": 36,
+            "geometry": "ring_even",
+            "n": 8
+          },
+          {
+            "depth": 1,
+            "gates": 6,
+            "geometry": "patch_2x2",
+            "n": 4
+          },
+          {
+            "depth": 2,
+            "gates": 12,
+            "geometry": "patch_2x2",
+            "n": 4
+          },
+          {
+            "depth": 3,
+            "gates": 16,
+            "geometry": "patch_2x2",
+            "n": 4
+          },
+          {
+            "depth": 1,
+            "gates": 8,
+            "geometry": "patch_2x3",
+            "n": 6
+          },
+          {
+            "depth": 2,
+            "gates": 17,
+            "geometry": "patch_2x3",
+            "n": 6
+          },
+          {
+            "depth": 3,
+            "gates": 25,
+            "geometry": "patch_2x3",
+            "n": 6
+          },
+          {
+            "depth": 1,
+            "gates": 12,
+            "geometry": "patch_2x4",
+            "n": 8
+          },
+          {
+            "depth": 2,
+            "gates": 24,
+            "geometry": "patch_2x4",
+            "n": 8
+          },
+          {
+            "depth": 3,
+            "gates": 34,
+            "geometry": "patch_2x4",
+            "n": 8
+          }
+        ],
+        "max_exact_support_size": 6,
+        "max_structural_support_size": 6,
+        "support_saturated_structural_cone": 230,
+        "support_strictly_inside_structural_cone": 364,
+        "total_single_site_pauli_tests": 594
+      },
+      "clifford_mpo_bond_dims": [
+        {
+          "depth": 2,
+          "geometry": "open",
+          "n": 4,
+          "operator_mpo_bond_dims": [
+            {
+              "cut": 1,
+              "cut_rank_bound_bits": 1,
+              "operator_entropy_bits": 1,
+              "operator_schmidt_rank": 2,
+              "operator_wire_bound_bits": 2
+            },
+            {
+              "cut": 2,
+              "cut_rank_bound_bits": 1,
+              "operator_entropy_bits": 1,
+              "operator_schmidt_rank": 2,
+              "operator_wire_bound_bits": 4
+            },
+            {
+              "cut": 3,
+              "cut_rank_bound_bits": 1,
+              "operator_entropy_bits": 1,
+              "operator_schmidt_rank": 2,
+              "operator_wire_bound_bits": 2
+            }
+          ],
+          "state_mps_bond_dims": [
+            {
+              "cut": 1,
+              "entropy_bits": 1,
+              "schmidt_rank": 2,
+              "wire_bound_bits": 1
+            },
+            {
+              "cut": 2,
+              "entropy_bits": 1,
+              "schmidt_rank": 2,
+              "wire_bound_bits": 2
+            },
+            {
+              "cut": 3,
+              "entropy_bits": 1,
+              "schmidt_rank": 2,
+              "wire_bound_bits": 1
+            }
+          ]
+        },
+        {
+          "depth": 3,
+          "geometry": "open",
+          "n": 6,
+          "operator_mpo_bond_dims": [
+            {
+              "cut": 1,
+              "cut_rank_bound_bits": 2,
+              "operator_entropy_bits": 1,
+              "operator_schmidt_rank": 2,
+              "operator_wire_bound_bits": 2
+            },
+            {
+              "cut": 2,
+              "cut_rank_bound_bits": 1,
+              "operator_entropy_bits": 1,
+              "operator_schmidt_rank": 2,
+              "operator_wire_bound_bits": 4
+            },
+            {
+              "cut": 3,
+              "cut_rank_bound_bits": 2,
+              "operator_entropy_bits": 2,
+              "operator_schmidt_rank": 4,
+              "operator_wire_bound_bits": 6
+            },
+            {
+              "cut": 4,
+              "cut_rank_bound_bits": 1,
+              "operator_entropy_bits": 1,
+              "operator_schmidt_rank": 2,
+              "operator_wire_bound_bits": 4
+            },
+            {
+              "cut": 5,
+              "cut_rank_bound_bits": 2,
+              "operator_entropy_bits": 1,
+              "operator_schmidt_rank": 2,
+              "operator_wire_bound_bits": 2
+            }
+          ],
+          "state_mps_bond_dims": [
+            {
+              "cut": 1,
+              "entropy_bits": 1,
+              "schmidt_rank": 2,
+              "wire_bound_bits": 1
+            },
+            {
+              "cut": 2,
+              "entropy_bits": 1,
+              "schmidt_rank": 2,
+              "wire_bound_bits": 2
+            },
+            {
+              "cut": 3,
+              "entropy_bits": 2,
+              "schmidt_rank": 4,
+              "wire_bound_bits": 3
+            },
+            {
+              "cut": 4,
+              "entropy_bits": 1,
+              "schmidt_rank": 2,
+              "wire_bound_bits": 2
+            },
+            {
+              "cut": 5,
+              "entropy_bits": 1,
+              "schmidt_rank": 2,
+              "wire_bound_bits": 1
+            }
+          ]
+        },
+        {
+          "depth": 2,
+          "geometry": "ring_even",
+          "n": 6,
+          "operator_mpo_bond_dims": [
+            {
+              "cut": 1,
+              "cut_rank_bound_bits": 2,
+              "operator_entropy_bits": 2,
+              "operator_schmidt_rank": 4,
+              "operator_wire_bound_bits": 2
+            },
+            {
+              "cut": 2,
+              "cut_rank_bound_bits": 2,
+              "operator_entropy_bits": 2,
+              "operator_schmidt_rank": 4,
+              "operator_wire_bound_bits": 4
+            },
+            {
+              "cut": 3,
+              "cut_rank_bound_bits": 2,
+              "operator_entropy_bits": 2,
+              "operator_schmidt_rank": 4,
+              "operator_wire_bound_bits": 6
+            },
+            {
+              "cut": 4,
+              "cut_rank_bound_bits": 2,
+              "operator_entropy_bits": 2,
+              "operator_schmidt_rank": 4,
+              "operator_wire_bound_bits": 4
+            },
+            {
+              "cut": 5,
+              "cut_rank_bound_bits": 2,
+              "operator_entropy_bits": 2,
+              "operator_schmidt_rank": 4,
+              "operator_wire_bound_bits": 2
+            }
+          ],
+          "state_mps_bond_dims": [
+            {
+              "cut": 1,
+              "entropy_bits": 1,
+              "schmidt_rank": 2,
+              "wire_bound_bits": 1
+            },
+            {
+              "cut": 2,
+              "entropy_bits": 2,
+              "schmidt_rank": 4,
+              "wire_bound_bits": 2
+            },
+            {
+              "cut": 3,
+              "entropy_bits": 2,
+              "schmidt_rank": 4,
+              "wire_bound_bits": 3
+            },
+            {
+              "cut": 4,
+              "entropy_bits": 2,
+              "schmidt_rank": 4,
+              "wire_bound_bits": 2
+            },
+            {
+              "cut": 5,
+              "entropy_bits": 1,
+              "schmidt_rank": 2,
+              "wire_bound_bits": 1
+            }
+          ]
+        },
+        {
+          "depth": 2,
+          "geometry": "patch_2x3",
+          "n": 6,
+          "operator_mpo_bond_dims": [
+            {
+              "cut": 1,
+              "cut_rank_bound_bits": 2,
+              "operator_entropy_bits": 2,
+              "operator_schmidt_rank": 4,
+              "operator_wire_bound_bits": 2
+            },
+            {
+              "cut": 2,
+              "cut_rank_bound_bits": 2,
+              "operator_entropy_bits": 2,
+              "operator_schmidt_rank": 4,
+              "operator_wire_bound_bits": 4
+            },
+            {
+              "cut": 3,
+              "cut_rank_bound_bits": 3,
+              "operator_entropy_bits": 3,
+              "operator_schmidt_rank": 8,
+              "operator_wire_bound_bits": 6
+            },
+            {
+              "cut": 4,
+              "cut_rank_bound_bits": 3,
+              "operator_entropy_bits": 3,
+              "operator_schmidt_rank": 8,
+              "operator_wire_bound_bits": 4
+            },
+            {
+              "cut": 5,
+              "cut_rank_bound_bits": 1,
+              "operator_entropy_bits": 1,
+              "operator_schmidt_rank": 2,
+              "operator_wire_bound_bits": 2
+            }
+          ],
+          "state_mps_bond_dims": [
+            {
+              "cut": 1,
+              "entropy_bits": 1,
+              "schmidt_rank": 2,
+              "wire_bound_bits": 1
+            },
+            {
+              "cut": 2,
+              "entropy_bits": 2,
+              "schmidt_rank": 4,
+              "wire_bound_bits": 2
+            },
+            {
+              "cut": 3,
+              "entropy_bits": 2,
+              "schmidt_rank": 4,
+              "wire_bound_bits": 3
+            },
+            {
+              "cut": 4,
+              "entropy_bits": 1,
+              "schmidt_rank": 2,
+              "wire_bound_bits": 2
+            },
+            {
+              "cut": 5,
+              "entropy_bits": 0,
+              "schmidt_rank": 1,
+              "wire_bound_bits": 1
+            }
+          ]
+        }
+      ],
+      "dense_circuits_operator": [
+        {
+          "a_qubits": [
+            0,
+            1
+          ],
+          "crossing_occurrences": 0,
+          "cut_rank_bound": 1,
+          "cut_rank_bound_bits": 0,
+          "depth": 1,
+          "entropy_lower_renyi2_bits_num": null,
+          "entropy_upper_rank_bits_num": null,
+          "exact_entropy_bits_int": 0,
+          "exact_entropy_log2_arg": 1,
+          "flat_spectrum": true,
+          "geometry": "open",
+          "n": 4,
+          "operator_schmidt_rank": 1,
+          "operator_wire_bound_bits": 4,
+          "purity": "1/1",
+          "rank_tight_with_cut_rank_bound": true
+        },
+        {
+          "a_qubits": [
+            0,
+            1
+          ],
+          "crossing_occurrences": 1,
+          "cut_rank_bound": 4,
+          "cut_rank_bound_bits": 2,
+          "depth": 2,
+          "entropy_lower_renyi2_bits_num": "1.642038",
+          "entropy_upper_rank_bits_num": "2.000000",
+          "exact_entropy_bits_int": null,
+          "exact_entropy_log2_arg": null,
+          "flat_spectrum": false,
+          "geometry": "open",
+          "n": 4,
+          "operator_schmidt_rank": 4,
+          "operator_wire_bound_bits": 4,
+          "purity": "2915932952323458161/9100814500969140625",
+          "rank_tight_with_cut_rank_bound": true
+        },
+        {
+          "a_qubits": [
+            0,
+            1
+          ],
+          "crossing_occurrences": 1,
+          "cut_rank_bound": 4,
+          "cut_rank_bound_bits": 2,
+          "depth": 3,
+          "entropy_lower_renyi2_bits_num": "1.642038",
+          "entropy_upper_rank_bits_num": "2.000000",
+          "exact_entropy_bits_int": null,
+          "exact_entropy_log2_arg": null,
+          "flat_spectrum": false,
+          "geometry": "open",
+          "n": 4,
+          "operator_schmidt_rank": 4,
+          "operator_wire_bound_bits": 4,
+          "purity": "2915932952323458161/9100814500969140625",
+          "rank_tight_with_cut_rank_bound": true
+        },
+        {
+          "a_qubits": [
+            0
+          ],
+          "crossing_occurrences": 1,
+          "cut_rank_bound": 4,
+          "cut_rank_bound_bits": 2,
+          "depth": 2,
+          "entropy_lower_renyi2_bits_num": "1.642038",
+          "entropy_upper_rank_bits_num": "2.000000",
+          "exact_entropy_bits_int": null,
+          "exact_entropy_log2_arg": null,
+          "flat_spectrum": false,
+          "geometry": "open",
+          "n": 4,
+          "operator_schmidt_rank": 4,
+          "operator_wire_bound_bits": 2,
+          "purity": "2915932952323458161/9100814500969140625",
+          "rank_tight_with_cut_rank_bound": true
+        },
+        {
+          "a_qubits": [
+            0,
+            1,
+            2
+          ],
+          "crossing_occurrences": 1,
+          "cut_rank_bound": 4,
+          "cut_rank_bound_bits": 2,
+          "depth": 2,
+          "entropy_lower_renyi2_bits_num": "1.642038",
+          "entropy_upper_rank_bits_num": "2.000000",
+          "exact_entropy_bits_int": null,
+          "exact_entropy_log2_arg": null,
+          "flat_spectrum": false,
+          "geometry": "open",
+          "n": 4,
+          "operator_schmidt_rank": 4,
+          "operator_wire_bound_bits": 2,
+          "purity": "2915932952323458161/9100814500969140625",
+          "rank_tight_with_cut_rank_bound": true
+        },
+        {
+          "a_qubits": [
+            0,
+            1,
+            2
+          ],
+          "crossing_occurrences": 1,
+          "cut_rank_bound": 4,
+          "cut_rank_bound_bits": 2,
+          "depth": 1,
+          "entropy_lower_renyi2_bits_num": "1.642038",
+          "entropy_upper_rank_bits_num": "2.000000",
+          "exact_entropy_bits_int": null,
+          "exact_entropy_log2_arg": null,
+          "flat_spectrum": false,
+          "geometry": "open",
+          "n": 6,
+          "operator_schmidt_rank": 4,
+          "operator_wire_bound_bits": 6,
+          "purity": "2915932952323458161/9100814500969140625",
+          "rank_tight_with_cut_rank_bound": true
+        },
+        {
+          "a_qubits": [
+            0,
+            1,
+            2
+          ],
+          "crossing_occurrences": 1,
+          "cut_rank_bound": 4,
+          "cut_rank_bound_bits": 2,
+          "depth": 2,
+          "entropy_lower_renyi2_bits_num": "1.642038",
+          "entropy_upper_rank_bits_num": "2.000000",
+          "exact_entropy_bits_int": null,
+          "exact_entropy_log2_arg": null,
+          "flat_spectrum": false,
+          "geometry": "open",
+          "n": 6,
+          "operator_schmidt_rank": 4,
+          "operator_wire_bound_bits": 6,
+          "purity": "2915932952323458161/9100814500969140625",
+          "rank_tight_with_cut_rank_bound": true
+        },
+        {
+          "a_qubits": [
+            0,
+            1
+          ],
+          "crossing_occurrences": 2,
+          "cut_rank_bound": 16,
+          "cut_rank_bound_bits": 4,
+          "depth": 2,
+          "entropy_lower_renyi2_bits_num": "3.284076",
+          "entropy_upper_rank_bits_num": "4.000000",
+          "exact_entropy_bits_int": null,
+          "exact_entropy_log2_arg": null,
+          "flat_spectrum": false,
+          "geometry": "ring_even",
+          "n": 4,
+          "operator_schmidt_rank": 16,
+          "operator_wire_bound_bits": 4,
+          "purity": "8502664982445798924611067725917501921/82824824581050188106017358551025390625",
+          "rank_tight_with_cut_rank_bound": true
+        },
+        {
+          "a_qubits": [
+            0,
+            2
+          ],
+          "crossing_occurrences": 2,
+          "cut_rank_bound": 16,
+          "cut_rank_bound_bits": 4,
+          "depth": 2,
+          "entropy_lower_renyi2_bits_num": "3.284076",
+          "entropy_upper_rank_bits_num": "4.000000",
+          "exact_entropy_bits_int": null,
+          "exact_entropy_log2_arg": null,
+          "flat_spectrum": false,
+          "geometry": "patch_2x2",
+          "n": 4,
+          "operator_schmidt_rank": 16,
+          "operator_wire_bound_bits": 4,
+          "purity": "8502664982445798924611067725917501921/82824824581050188106017358551025390625",
+          "rank_tight_with_cut_rank_bound": true
+        }
+      ],
+      "dense_circuits_state": [
+        {
+          "crossing_occurrences": 0,
+          "cut_mask": 3,
+          "cut_rank_bound": 1,
+          "cut_rank_bound_bits": 0,
+          "depth": 1,
+          "entropy_lower_renyi2_bits_num": null,
+          "entropy_upper_rank_bits_num": null,
+          "exact_entropy_bits_int": 0,
+          "exact_entropy_log2_arg": 1,
+          "flat_spectrum": true,
+          "geometry": "open",
+          "n": 4,
+          "purity": "1/1",
+          "rank_tight_with_cut_rank_bound": true,
+          "schmidt_rank": 1,
+          "wire_bound_bits": 2
+        },
+        {
+          "crossing_occurrences": 1,
+          "cut_mask": 3,
+          "cut_rank_bound": 4,
+          "cut_rank_bound_bits": 2,
+          "depth": 2,
+          "entropy_lower_renyi2_bits_num": "0.684139",
+          "entropy_upper_rank_bits_num": "2.000000",
+          "exact_entropy_bits_int": null,
+          "exact_entropy_log2_arg": null,
+          "flat_spectrum": false,
+          "geometry": "open",
+          "n": 4,
+          "purity": "71583763450566883786978593965503104888067512224973583652236402460497/115016687711707592682337136293076186217522263177670538425445556640625",
+          "rank_tight_with_cut_rank_bound": true,
+          "schmidt_rank": 4,
+          "wire_bound_bits": 2
+        },
+        {
+          "crossing_occurrences": 0,
+          "cut_mask": 3,
+          "cut_rank_bound": 1,
+          "cut_rank_bound_bits": 0,
+          "depth": 1,
+          "entropy_lower_renyi2_bits_num": null,
+          "entropy_upper_rank_bits_num": null,
+          "exact_entropy_bits_int": 0,
+          "exact_entropy_log2_arg": 1,
+          "flat_spectrum": true,
+          "geometry": "open",
+          "n": 5,
+          "purity": "1/1",
+          "rank_tight_with_cut_rank_bound": true,
+          "schmidt_rank": 1,
+          "wire_bound_bits": 2
+        },
+        {
+          "crossing_occurrences": 1,
+          "cut_mask": 3,
+          "cut_rank_bound": 4,
+          "cut_rank_bound_bits": 2,
+          "depth": 2,
+          "entropy_lower_renyi2_bits_num": "0.684139",
+          "entropy_upper_rank_bits_num": "2.000000",
+          "exact_entropy_bits_int": null,
+          "exact_entropy_log2_arg": null,
+          "flat_spectrum": false,
+          "geometry": "open",
+          "n": 5,
+          "purity": "71583763450566883786978593965503104888067512224973583652236402460497/115016687711707592682337136293076186217522263177670538425445556640625",
+          "rank_tight_with_cut_rank_bound": true,
+          "schmidt_rank": 4,
+          "wire_bound_bits": 2
+        },
+        {
+          "crossing_occurrences": 1,
+          "cut_mask": 7,
+          "cut_rank_bound": 4,
+          "cut_rank_bound_bits": 2,
+          "depth": 1,
+          "entropy_lower_renyi2_bits_num": "0.390563",
+          "entropy_upper_rank_bits_num": "1.000000",
+          "exact_entropy_bits_int": null,
+          "exact_entropy_log2_arg": null,
+          "flat_spectrum": false,
+          "geometry": "open",
+          "n": 6,
+          "purity": "173559820022949489673/227520362524228515625",
+          "rank_tight_with_cut_rank_bound": false,
+          "schmidt_rank": 2,
+          "wire_bound_bits": 3
+        },
+        {
+          "crossing_occurrences": 1,
+          "cut_mask": 7,
+          "cut_rank_bound": 4,
+          "cut_rank_bound_bits": 2,
+          "depth": 2,
+          "entropy_lower_renyi2_bits_num": "0.390563",
+          "entropy_upper_rank_bits_num": "1.000000",
+          "exact_entropy_bits_int": null,
+          "exact_entropy_log2_arg": null,
+          "flat_spectrum": false,
+          "geometry": "open",
+          "n": 6,
+          "purity": "173559820022949489673/227520362524228515625",
+          "rank_tight_with_cut_rank_bound": false,
+          "schmidt_rank": 2,
+          "wire_bound_bits": 3
+        },
+        {
+          "crossing_occurrences": 1,
+          "cut_mask": 7,
+          "cut_rank_bound": 4,
+          "cut_rank_bound_bits": 2,
+          "depth": 1,
+          "entropy_lower_renyi2_bits_num": "0.390563",
+          "entropy_upper_rank_bits_num": "1.000000",
+          "exact_entropy_bits_int": null,
+          "exact_entropy_log2_arg": null,
+          "flat_spectrum": false,
+          "geometry": "open",
+          "n": 7,
+          "purity": "173559820022949489673/227520362524228515625",
+          "rank_tight_with_cut_rank_bound": false,
+          "schmidt_rank": 2,
+          "wire_bound_bits": 3
+        },
+        {
+          "crossing_occurrences": 1,
+          "cut_mask": 7,
+          "cut_rank_bound": 4,
+          "cut_rank_bound_bits": 2,
+          "depth": 2,
+          "entropy_lower_renyi2_bits_num": "0.390563",
+          "entropy_upper_rank_bits_num": "1.000000",
+          "exact_entropy_bits_int": null,
+          "exact_entropy_log2_arg": null,
+          "flat_spectrum": false,
+          "geometry": "open",
+          "n": 7,
+          "purity": "173559820022949489673/227520362524228515625",
+          "rank_tight_with_cut_rank_bound": false,
+          "schmidt_rank": 2,
+          "wire_bound_bits": 3
+        },
+        {
+          "crossing_occurrences": 0,
+          "cut_mask": 15,
+          "cut_rank_bound": 1,
+          "cut_rank_bound_bits": 0,
+          "depth": 1,
+          "entropy_lower_renyi2_bits_num": null,
+          "entropy_upper_rank_bits_num": null,
+          "exact_entropy_bits_int": 0,
+          "exact_entropy_log2_arg": 1,
+          "flat_spectrum": true,
+          "geometry": "open",
+          "n": 8,
+          "purity": "1/1",
+          "rank_tight_with_cut_rank_bound": true,
+          "schmidt_rank": 1,
+          "wire_bound_bits": 4
+        },
+        {
+          "crossing_occurrences": 1,
+          "cut_mask": 15,
+          "cut_rank_bound": 4,
+          "cut_rank_bound_bits": 2,
+          "depth": 2,
+          "entropy_lower_renyi2_bits_num": "0.684139",
+          "entropy_upper_rank_bits_num": "2.000000",
+          "exact_entropy_bits_int": null,
+          "exact_entropy_log2_arg": null,
+          "flat_spectrum": false,
+          "geometry": "open",
+          "n": 8,
+          "purity": "71583763450566883786978593965503104888067512224973583652236402460497/115016687711707592682337136293076186217522263177670538425445556640625",
+          "rank_tight_with_cut_rank_bound": true,
+          "schmidt_rank": 4,
+          "wire_bound_bits": 4
+        },
+        {
+          "crossing_occurrences": 0,
+          "cut_mask": 3,
+          "cut_rank_bound": 1,
+          "cut_rank_bound_bits": 0,
+          "depth": 1,
+          "entropy_lower_renyi2_bits_num": null,
+          "entropy_upper_rank_bits_num": null,
+          "exact_entropy_bits_int": 0,
+          "exact_entropy_log2_arg": 1,
+          "flat_spectrum": true,
+          "geometry": "ring_even",
+          "n": 4,
+          "purity": "1/1",
+          "rank_tight_with_cut_rank_bound": true,
+          "schmidt_rank": 1,
+          "wire_bound_bits": 2
+        },
+        {
+          "crossing_occurrences": 2,
+          "cut_mask": 3,
+          "cut_rank_bound": 16,
+          "cut_rank_bound_bits": 4,
+          "depth": 2,
+          "entropy_lower_renyi2_bits_num": "0.478152",
+          "entropy_upper_rank_bits_num": "2.000000",
+          "exact_entropy_bits_int": null,
+          "exact_entropy_log2_arg": null,
+          "flat_spectrum": false,
+          "geometry": "ring_even",
+          "n": 4,
+          "purity": "6423468670960718389021866689119825013766155025401263484322901001117378158092159313705607809/8947624740038211318963737120955114812006921632334989491486254564733826555311679840087890625",
+          "rank_tight_with_cut_rank_bound": false,
+          "schmidt_rank": 4,
+          "wire_bound_bits": 2
+        },
+        {
+          "crossing_occurrences": 1,
+          "cut_mask": 7,
+          "cut_rank_bound": 4,
+          "cut_rank_bound_bits": 2,
+          "depth": 1,
+          "entropy_lower_renyi2_bits_num": "0.390563",
+          "entropy_upper_rank_bits_num": "1.000000",
+          "exact_entropy_bits_int": null,
+          "exact_entropy_log2_arg": null,
+          "flat_spectrum": false,
+          "geometry": "ring_even",
+          "n": 6,
+          "purity": "173559820022949489673/227520362524228515625",
+          "rank_tight_with_cut_rank_bound": false,
+          "schmidt_rank": 2,
+          "wire_bound_bits": 3
+        },
+        {
+          "crossing_occurrences": 2,
+          "cut_mask": 7,
+          "cut_rank_bound": 16,
+          "cut_rank_bound_bits": 4,
+          "depth": 2,
+          "entropy_lower_renyi2_bits_num": "1.074702",
+          "entropy_upper_rank_bits_num": "3.000000",
+          "exact_entropy_bits_int": null,
+          "exact_entropy_log2_arg": null,
+          "flat_spectrum": false,
+          "geometry": "ring_even",
+          "n": 6,
+          "purity": "12424065101045778088092182657970861467897491193492355876170925119216217372161847691947481/26168638484503690596446545501347741096522720127090650610313105062232352793216705322265625",
+          "rank_tight_with_cut_rank_bound": false,
+          "schmidt_rank": 8,
+          "wire_bound_bits": 3
+        },
+        {
+          "crossing_occurrences": 0,
+          "cut_mask": 15,
+          "cut_rank_bound": 1,
+          "cut_rank_bound_bits": 0,
+          "depth": 1,
+          "entropy_lower_renyi2_bits_num": null,
+          "entropy_upper_rank_bits_num": null,
+          "exact_entropy_bits_int": 0,
+          "exact_entropy_log2_arg": 1,
+          "flat_spectrum": true,
+          "geometry": "ring_even",
+          "n": 8,
+          "purity": "1/1",
+          "rank_tight_with_cut_rank_bound": true,
+          "schmidt_rank": 1,
+          "wire_bound_bits": 4
+        },
+        {
+          "crossing_occurrences": 2,
+          "cut_mask": 15,
+          "cut_rank_bound": 16,
+          "cut_rank_bound_bits": 4,
+          "depth": 2,
+          "entropy_lower_renyi2_bits_num": "1.368278",
+          "entropy_upper_rank_bits_num": "4.000000",
+          "exact_entropy_bits_int": null,
+          "exact_entropy_log2_arg": null,
+          "flat_spectrum": false,
+          "geometry": "ring_even",
+          "n": 8,
+          "purity": "5124235189746715252321753078508282632997126998621709116468046862604208559754727403118745966392205444554308421476376796113417035645487009/13228838452172468352663419148681672826895029214344258832369502065173466759656376044707509886792264064414581525852554477751255035400390625",
+          "rank_tight_with_cut_rank_bound": true,
+          "schmidt_rank": 16,
+          "wire_bound_bits": 4
+        },
+        {
+          "crossing_occurrences": 2,
+          "cut_mask": 5,
+          "cut_rank_bound": 16,
+          "cut_rank_bound_bits": 4,
+          "depth": 1,
+          "entropy_lower_renyi2_bits_num": "0.781125",
+          "entropy_upper_rank_bits_num": "2.000000",
+          "exact_entropy_bits_int": null,
+          "exact_entropy_log2_arg": null,
+          "flat_spectrum": false,
+          "geometry": "patch_2x2",
+          "n": 4,
+          "purity": "30123011126398618594002156796251133646929/51765515363156367566260849094390869140625",
+          "rank_tight_with_cut_rank_bound": false,
+          "schmidt_rank": 4,
+          "wire_bound_bits": 2
+        },
+        {
+          "crossing_occurrences": 2,
+          "cut_mask": 5,
+          "cut_rank_bound": 16,
+          "cut_rank_bound_bits": 4,
+          "depth": 2,
+          "entropy_lower_renyi2_bits_num": "0.781125",
+          "entropy_upper_rank_bits_num": "2.000000",
+          "exact_entropy_bits_int": null,
+          "exact_entropy_log2_arg": null,
+          "flat_spectrum": false,
+          "geometry": "patch_2x2",
+          "n": 4,
+          "purity": "30123011126398618594002156796251133646929/51765515363156367566260849094390869140625",
+          "rank_tight_with_cut_rank_bound": false,
+          "schmidt_rank": 4,
+          "wire_bound_bits": 2
+        },
+        {
+          "crossing_occurrences": 2,
+          "cut_mask": 9,
+          "cut_rank_bound": 16,
+          "cut_rank_bound_bits": 4,
+          "depth": 1,
+          "entropy_lower_renyi2_bits_num": "0.781125",
+          "entropy_upper_rank_bits_num": "2.000000",
+          "exact_entropy_bits_int": null,
+          "exact_entropy_log2_arg": null,
+          "flat_spectrum": false,
+          "geometry": "patch_2x3",
+          "n": 6,
+          "purity": "30123011126398618594002156796251133646929/51765515363156367566260849094390869140625",
+          "rank_tight_with_cut_rank_bound": false,
+          "schmidt_rank": 4,
+          "wire_bound_bits": 2
+        },
+        {
+          "crossing_occurrences": 2,
+          "cut_mask": 9,
+          "cut_rank_bound": 16,
+          "cut_rank_bound_bits": 4,
+          "depth": 2,
+          "entropy_lower_renyi2_bits_num": "0.781125",
+          "entropy_upper_rank_bits_num": "2.000000",
+          "exact_entropy_bits_int": null,
+          "exact_entropy_log2_arg": null,
+          "flat_spectrum": false,
+          "geometry": "patch_2x3",
+          "n": 6,
+          "purity": "30123011126398618594002156796251133646929/51765515363156367566260849094390869140625",
+          "rank_tight_with_cut_rank_bound": false,
+          "schmidt_rank": 4,
+          "wire_bound_bits": 2
+        },
+        {
+          "crossing_occurrences": 0,
+          "cut_mask": 51,
+          "cut_rank_bound": 1,
+          "cut_rank_bound_bits": 0,
+          "depth": 1,
+          "entropy_lower_renyi2_bits_num": null,
+          "entropy_upper_rank_bits_num": null,
+          "exact_entropy_bits_int": 0,
+          "exact_entropy_log2_arg": 1,
+          "flat_spectrum": true,
+          "geometry": "patch_2x4",
+          "n": 8,
+          "purity": "1/1",
+          "rank_tight_with_cut_rank_bound": true,
+          "schmidt_rank": 1,
+          "wire_bound_bits": 4
+        },
+        {
+          "crossing_occurrences": 0,
+          "cut_mask": 51,
+          "cut_rank_bound": 1,
+          "cut_rank_bound_bits": 0,
+          "depth": 2,
+          "entropy_lower_renyi2_bits_num": null,
+          "entropy_upper_rank_bits_num": null,
+          "exact_entropy_bits_int": 0,
+          "exact_entropy_log2_arg": 1,
+          "flat_spectrum": true,
+          "geometry": "patch_2x4",
+          "n": 8,
+          "purity": "1/1",
+          "rank_tight_with_cut_rank_bound": true,
+          "schmidt_rank": 1,
+          "wire_bound_bits": 4
+        }
+      ],
+      "graph_states": [
+        {
+          "cell_cut_wire_bound_bits": 4,
+          "cut_cells": 2,
+          "entropy_bits": 0,
+          "flat_spectrum": true,
+          "n": 4,
+          "ring": false,
+          "rule": 0,
+          "schmidt_rank": 1
+        },
+        {
+          "cell_cut_wire_bound_bits": 4,
+          "cut_cells": 2,
+          "entropy_bits": 0,
+          "flat_spectrum": true,
+          "n": 4,
+          "ring": true,
+          "rule": 0,
+          "schmidt_rank": 1
+        },
+        {
+          "cell_cut_wire_bound_bits": 4,
+          "cut_cells": 2,
+          "entropy_bits": 0,
+          "flat_spectrum": true,
+          "n": 5,
+          "ring": false,
+          "rule": 0,
+          "schmidt_rank": 1
+        },
+        {
+          "cell_cut_wire_bound_bits": 4,
+          "cut_cells": 2,
+          "entropy_bits": 0,
+          "flat_spectrum": true,
+          "n": 5,
+          "ring": true,
+          "rule": 0,
+          "schmidt_rank": 1
+        },
+        {
+          "cell_cut_wire_bound_bits": 6,
+          "cut_cells": 3,
+          "entropy_bits": 0,
+          "flat_spectrum": true,
+          "n": 6,
+          "ring": false,
+          "rule": 0,
+          "schmidt_rank": 1
+        },
+        {
+          "cell_cut_wire_bound_bits": 6,
+          "cut_cells": 3,
+          "entropy_bits": 0,
+          "flat_spectrum": true,
+          "n": 6,
+          "ring": true,
+          "rule": 0,
+          "schmidt_rank": 1
+        },
+        {
+          "cell_cut_wire_bound_bits": 6,
+          "cut_cells": 3,
+          "entropy_bits": 0,
+          "flat_spectrum": true,
+          "n": 7,
+          "ring": false,
+          "rule": 0,
+          "schmidt_rank": 1
+        },
+        {
+          "cell_cut_wire_bound_bits": 6,
+          "cut_cells": 3,
+          "entropy_bits": 0,
+          "flat_spectrum": true,
+          "n": 7,
+          "ring": true,
+          "rule": 0,
+          "schmidt_rank": 1
+        },
+        {
+          "cell_cut_wire_bound_bits": 8,
+          "cut_cells": 4,
+          "entropy_bits": 0,
+          "flat_spectrum": true,
+          "n": 8,
+          "ring": false,
+          "rule": 0,
+          "schmidt_rank": 1
+        },
+        {
+          "cell_cut_wire_bound_bits": 8,
+          "cut_cells": 4,
+          "entropy_bits": 0,
+          "flat_spectrum": true,
+          "n": 8,
+          "ring": true,
+          "rule": 0,
+          "schmidt_rank": 1
+        },
+        {
+          "cell_cut_wire_bound_bits": 4,
+          "cut_cells": 2,
+          "entropy_bits": 1,
+          "flat_spectrum": true,
+          "n": 4,
+          "ring": false,
+          "rule": 60,
+          "schmidt_rank": 2
+        },
+        {
+          "cell_cut_wire_bound_bits": 4,
+          "cut_cells": 2,
+          "entropy_bits": 2,
+          "flat_spectrum": true,
+          "n": 4,
+          "ring": true,
+          "rule": 60,
+          "schmidt_rank": 4
+        },
+        {
+          "cell_cut_wire_bound_bits": 4,
+          "cut_cells": 2,
+          "entropy_bits": 1,
+          "flat_spectrum": true,
+          "n": 5,
+          "ring": false,
+          "rule": 60,
+          "schmidt_rank": 2
+        },
+        {
+          "cell_cut_wire_bound_bits": 4,
+          "cut_cells": 2,
+          "entropy_bits": 2,
+          "flat_spectrum": true,
+          "n": 5,
+          "ring": true,
+          "rule": 60,
+          "schmidt_rank": 4
+        },
+        {
+          "cell_cut_wire_bound_bits": 6,
+          "cut_cells": 3,
+          "entropy_bits": 1,
+          "flat_spectrum": true,
+          "n": 6,
+          "ring": false,
+          "rule": 60,
+          "schmidt_rank": 2
+        },
+        {
+          "cell_cut_wire_bound_bits": 6,
+          "cut_cells": 3,
+          "entropy_bits": 2,
+          "flat_spectrum": true,
+          "n": 6,
+          "ring": true,
+          "rule": 60,
+          "schmidt_rank": 4
+        },
+        {
+          "cell_cut_wire_bound_bits": 6,
+          "cut_cells": 3,
+          "entropy_bits": 1,
+          "flat_spectrum": true,
+          "n": 7,
+          "ring": false,
+          "rule": 60,
+          "schmidt_rank": 2
+        },
+        {
+          "cell_cut_wire_bound_bits": 6,
+          "cut_cells": 3,
+          "entropy_bits": 2,
+          "flat_spectrum": true,
+          "n": 7,
+          "ring": true,
+          "rule": 60,
+          "schmidt_rank": 4
+        },
+        {
+          "cell_cut_wire_bound_bits": 8,
+          "cut_cells": 4,
+          "entropy_bits": 1,
+          "flat_spectrum": true,
+          "n": 8,
+          "ring": false,
+          "rule": 60,
+          "schmidt_rank": 2
+        },
+        {
+          "cell_cut_wire_bound_bits": 8,
+          "cut_cells": 4,
+          "entropy_bits": 2,
+          "flat_spectrum": true,
+          "n": 8,
+          "ring": true,
+          "rule": 60,
+          "schmidt_rank": 4
+        },
+        {
+          "cell_cut_wire_bound_bits": 4,
+          "cut_cells": 2,
+          "entropy_bits": 2,
+          "flat_spectrum": true,
+          "n": 4,
+          "ring": false,
+          "rule": 90,
+          "schmidt_rank": 4
+        },
+        {
+          "cell_cut_wire_bound_bits": 4,
+          "cut_cells": 2,
+          "entropy_bits": 4,
+          "flat_spectrum": true,
+          "n": 4,
+          "ring": true,
+          "rule": 90,
+          "schmidt_rank": 16
+        },
+        {
+          "cell_cut_wire_bound_bits": 4,
+          "cut_cells": 2,
+          "entropy_bits": 2,
+          "flat_spectrum": true,
+          "n": 5,
+          "ring": false,
+          "rule": 90,
+          "schmidt_rank": 4
+        },
+        {
+          "cell_cut_wire_bound_bits": 4,
+          "cut_cells": 2,
+          "entropy_bits": 4,
+          "flat_spectrum": true,
+          "n": 5,
+          "ring": true,
+          "rule": 90,
+          "schmidt_rank": 16
+        },
+        {
+          "cell_cut_wire_bound_bits": 6,
+          "cut_cells": 3,
+          "entropy_bits": 2,
+          "flat_spectrum": true,
+          "n": 6,
+          "ring": false,
+          "rule": 90,
+          "schmidt_rank": 4
+        },
+        {
+          "cell_cut_wire_bound_bits": 6,
+          "cut_cells": 3,
+          "entropy_bits": 4,
+          "flat_spectrum": true,
+          "n": 6,
+          "ring": true,
+          "rule": 90,
+          "schmidt_rank": 16
+        },
+        {
+          "cell_cut_wire_bound_bits": 6,
+          "cut_cells": 3,
+          "entropy_bits": 2,
+          "flat_spectrum": true,
+          "n": 7,
+          "ring": false,
+          "rule": 90,
+          "schmidt_rank": 4
+        },
+        {
+          "cell_cut_wire_bound_bits": 6,
+          "cut_cells": 3,
+          "entropy_bits": 4,
+          "flat_spectrum": true,
+          "n": 7,
+          "ring": true,
+          "rule": 90,
+          "schmidt_rank": 16
+        },
+        {
+          "cell_cut_wire_bound_bits": 8,
+          "cut_cells": 4,
+          "entropy_bits": 2,
+          "flat_spectrum": true,
+          "n": 8,
+          "ring": false,
+          "rule": 90,
+          "schmidt_rank": 4
+        },
+        {
+          "cell_cut_wire_bound_bits": 8,
+          "cut_cells": 4,
+          "entropy_bits": 4,
+          "flat_spectrum": true,
+          "n": 8,
+          "ring": true,
+          "rule": 90,
+          "schmidt_rank": 16
+        },
+        {
+          "cell_cut_wire_bound_bits": 4,
+          "cut_cells": 2,
+          "entropy_bits": 1,
+          "flat_spectrum": true,
+          "n": 4,
+          "ring": false,
+          "rule": 102,
+          "schmidt_rank": 2
+        },
+        {
+          "cell_cut_wire_bound_bits": 4,
+          "cut_cells": 2,
+          "entropy_bits": 2,
+          "flat_spectrum": true,
+          "n": 4,
+          "ring": true,
+          "rule": 102,
+          "schmidt_rank": 4
+        },
+        {
+          "cell_cut_wire_bound_bits": 4,
+          "cut_cells": 2,
+          "entropy_bits": 1,
+          "flat_spectrum": true,
+          "n": 5,
+          "ring": false,
+          "rule": 102,
+          "schmidt_rank": 2
+        },
+        {
+          "cell_cut_wire_bound_bits": 4,
+          "cut_cells": 2,
+          "entropy_bits": 2,
+          "flat_spectrum": true,
+          "n": 5,
+          "ring": true,
+          "rule": 102,
+          "schmidt_rank": 4
+        },
+        {
+          "cell_cut_wire_bound_bits": 6,
+          "cut_cells": 3,
+          "entropy_bits": 1,
+          "flat_spectrum": true,
+          "n": 6,
+          "ring": false,
+          "rule": 102,
+          "schmidt_rank": 2
+        },
+        {
+          "cell_cut_wire_bound_bits": 6,
+          "cut_cells": 3,
+          "entropy_bits": 2,
+          "flat_spectrum": true,
+          "n": 6,
+          "ring": true,
+          "rule": 102,
+          "schmidt_rank": 4
+        },
+        {
+          "cell_cut_wire_bound_bits": 6,
+          "cut_cells": 3,
+          "entropy_bits": 1,
+          "flat_spectrum": true,
+          "n": 7,
+          "ring": false,
+          "rule": 102,
+          "schmidt_rank": 2
+        },
+        {
+          "cell_cut_wire_bound_bits": 6,
+          "cut_cells": 3,
+          "entropy_bits": 2,
+          "flat_spectrum": true,
+          "n": 7,
+          "ring": true,
+          "rule": 102,
+          "schmidt_rank": 4
+        },
+        {
+          "cell_cut_wire_bound_bits": 8,
+          "cut_cells": 4,
+          "entropy_bits": 1,
+          "flat_spectrum": true,
+          "n": 8,
+          "ring": false,
+          "rule": 102,
+          "schmidt_rank": 2
+        },
+        {
+          "cell_cut_wire_bound_bits": 8,
+          "cut_cells": 4,
+          "entropy_bits": 2,
+          "flat_spectrum": true,
+          "n": 8,
+          "ring": true,
+          "rule": 102,
+          "schmidt_rank": 4
+        },
+        {
+          "cell_cut_wire_bound_bits": 4,
+          "cut_cells": 2,
+          "entropy_bits": 2,
+          "flat_spectrum": true,
+          "n": 4,
+          "ring": false,
+          "rule": 150,
+          "schmidt_rank": 4
+        },
+        {
+          "cell_cut_wire_bound_bits": 4,
+          "cut_cells": 2,
+          "entropy_bits": 4,
+          "flat_spectrum": true,
+          "n": 4,
+          "ring": true,
+          "rule": 150,
+          "schmidt_rank": 16
+        },
+        {
+          "cell_cut_wire_bound_bits": 4,
+          "cut_cells": 2,
+          "entropy_bits": 2,
+          "flat_spectrum": true,
+          "n": 5,
+          "ring": false,
+          "rule": 150,
+          "schmidt_rank": 4
+        },
+        {
+          "cell_cut_wire_bound_bits": 4,
+          "cut_cells": 2,
+          "entropy_bits": 4,
+          "flat_spectrum": true,
+          "n": 5,
+          "ring": true,
+          "rule": 150,
+          "schmidt_rank": 16
+        },
+        {
+          "cell_cut_wire_bound_bits": 6,
+          "cut_cells": 3,
+          "entropy_bits": 2,
+          "flat_spectrum": true,
+          "n": 6,
+          "ring": false,
+          "rule": 150,
+          "schmidt_rank": 4
+        },
+        {
+          "cell_cut_wire_bound_bits": 6,
+          "cut_cells": 3,
+          "entropy_bits": 4,
+          "flat_spectrum": true,
+          "n": 6,
+          "ring": true,
+          "rule": 150,
+          "schmidt_rank": 16
+        },
+        {
+          "cell_cut_wire_bound_bits": 6,
+          "cut_cells": 3,
+          "entropy_bits": 2,
+          "flat_spectrum": true,
+          "n": 7,
+          "ring": false,
+          "rule": 150,
+          "schmidt_rank": 4
+        },
+        {
+          "cell_cut_wire_bound_bits": 6,
+          "cut_cells": 3,
+          "entropy_bits": 4,
+          "flat_spectrum": true,
+          "n": 7,
+          "ring": true,
+          "rule": 150,
+          "schmidt_rank": 16
+        },
+        {
+          "cell_cut_wire_bound_bits": 8,
+          "cut_cells": 4,
+          "entropy_bits": 2,
+          "flat_spectrum": true,
+          "n": 8,
+          "ring": false,
+          "rule": 150,
+          "schmidt_rank": 4
+        },
+        {
+          "cell_cut_wire_bound_bits": 8,
+          "cut_cells": 4,
+          "entropy_bits": 4,
+          "flat_spectrum": true,
+          "n": 8,
+          "ring": true,
+          "rule": 150,
+          "schmidt_rank": 16
+        },
+        {
+          "cell_cut_wire_bound_bits": 4,
+          "cut_cells": 2,
+          "entropy_bits": 1,
+          "flat_spectrum": true,
+          "n": 4,
+          "ring": false,
+          "rule": 170,
+          "schmidt_rank": 2
+        },
+        {
+          "cell_cut_wire_bound_bits": 4,
+          "cut_cells": 2,
+          "entropy_bits": 2,
+          "flat_spectrum": true,
+          "n": 4,
+          "ring": true,
+          "rule": 170,
+          "schmidt_rank": 4
+        },
+        {
+          "cell_cut_wire_bound_bits": 4,
+          "cut_cells": 2,
+          "entropy_bits": 1,
+          "flat_spectrum": true,
+          "n": 5,
+          "ring": false,
+          "rule": 170,
+          "schmidt_rank": 2
+        },
+        {
+          "cell_cut_wire_bound_bits": 4,
+          "cut_cells": 2,
+          "entropy_bits": 2,
+          "flat_spectrum": true,
+          "n": 5,
+          "ring": true,
+          "rule": 170,
+          "schmidt_rank": 4
+        },
+        {
+          "cell_cut_wire_bound_bits": 6,
+          "cut_cells": 3,
+          "entropy_bits": 1,
+          "flat_spectrum": true,
+          "n": 6,
+          "ring": false,
+          "rule": 170,
+          "schmidt_rank": 2
+        },
+        {
+          "cell_cut_wire_bound_bits": 6,
+          "cut_cells": 3,
+          "entropy_bits": 2,
+          "flat_spectrum": true,
+          "n": 6,
+          "ring": true,
+          "rule": 170,
+          "schmidt_rank": 4
+        },
+        {
+          "cell_cut_wire_bound_bits": 6,
+          "cut_cells": 3,
+          "entropy_bits": 1,
+          "flat_spectrum": true,
+          "n": 7,
+          "ring": false,
+          "rule": 170,
+          "schmidt_rank": 2
+        },
+        {
+          "cell_cut_wire_bound_bits": 6,
+          "cut_cells": 3,
+          "entropy_bits": 2,
+          "flat_spectrum": true,
+          "n": 7,
+          "ring": true,
+          "rule": 170,
+          "schmidt_rank": 4
+        },
+        {
+          "cell_cut_wire_bound_bits": 8,
+          "cut_cells": 4,
+          "entropy_bits": 1,
+          "flat_spectrum": true,
+          "n": 8,
+          "ring": false,
+          "rule": 170,
+          "schmidt_rank": 2
+        },
+        {
+          "cell_cut_wire_bound_bits": 8,
+          "cut_cells": 4,
+          "entropy_bits": 2,
+          "flat_spectrum": true,
+          "n": 8,
+          "ring": true,
+          "rule": 170,
+          "schmidt_rank": 4
+        },
+        {
+          "cell_cut_wire_bound_bits": 4,
+          "cut_cells": 2,
+          "entropy_bits": 0,
+          "flat_spectrum": true,
+          "n": 4,
+          "ring": false,
+          "rule": 204,
+          "schmidt_rank": 1
+        },
+        {
+          "cell_cut_wire_bound_bits": 4,
+          "cut_cells": 2,
+          "entropy_bits": 0,
+          "flat_spectrum": true,
+          "n": 4,
+          "ring": true,
+          "rule": 204,
+          "schmidt_rank": 1
+        },
+        {
+          "cell_cut_wire_bound_bits": 4,
+          "cut_cells": 2,
+          "entropy_bits": 0,
+          "flat_spectrum": true,
+          "n": 5,
+          "ring": false,
+          "rule": 204,
+          "schmidt_rank": 1
+        },
+        {
+          "cell_cut_wire_bound_bits": 4,
+          "cut_cells": 2,
+          "entropy_bits": 0,
+          "flat_spectrum": true,
+          "n": 5,
+          "ring": true,
+          "rule": 204,
+          "schmidt_rank": 1
+        },
+        {
+          "cell_cut_wire_bound_bits": 6,
+          "cut_cells": 3,
+          "entropy_bits": 0,
+          "flat_spectrum": true,
+          "n": 6,
+          "ring": false,
+          "rule": 204,
+          "schmidt_rank": 1
+        },
+        {
+          "cell_cut_wire_bound_bits": 6,
+          "cut_cells": 3,
+          "entropy_bits": 0,
+          "flat_spectrum": true,
+          "n": 6,
+          "ring": true,
+          "rule": 204,
+          "schmidt_rank": 1
+        },
+        {
+          "cell_cut_wire_bound_bits": 6,
+          "cut_cells": 3,
+          "entropy_bits": 0,
+          "flat_spectrum": true,
+          "n": 7,
+          "ring": false,
+          "rule": 204,
+          "schmidt_rank": 1
+        },
+        {
+          "cell_cut_wire_bound_bits": 6,
+          "cut_cells": 3,
+          "entropy_bits": 0,
+          "flat_spectrum": true,
+          "n": 7,
+          "ring": true,
+          "rule": 204,
+          "schmidt_rank": 1
+        },
+        {
+          "cell_cut_wire_bound_bits": 8,
+          "cut_cells": 4,
+          "entropy_bits": 0,
+          "flat_spectrum": true,
+          "n": 8,
+          "ring": false,
+          "rule": 204,
+          "schmidt_rank": 1
+        },
+        {
+          "cell_cut_wire_bound_bits": 8,
+          "cut_cells": 4,
+          "entropy_bits": 0,
+          "flat_spectrum": true,
+          "n": 8,
+          "ring": true,
+          "rule": 204,
+          "schmidt_rank": 1
+        }
+      ]
+    },
+    "operator_entanglement": {
+      "clifford_vs_dense_growth_open_n4": {
+        "clifford": [
+          {
+            "clifford_operator_entropy_bits": 0,
+            "clifford_state_entropy_bits": 0,
+            "crossing_occurrences": 0,
+            "cut_rank_bound_bits": 0,
+            "depth": 1
+          },
+          {
+            "clifford_operator_entropy_bits": 1,
+            "clifford_state_entropy_bits": 1,
+            "crossing_occurrences": 1,
+            "cut_rank_bound_bits": 1,
+            "depth": 2
+          },
+          {
+            "clifford_operator_entropy_bits": 1,
+            "clifford_state_entropy_bits": 1,
+            "crossing_occurrences": 1,
+            "cut_rank_bound_bits": 1,
+            "depth": 3
+          }
+        ],
+        "dense_rational": [
+          {
+            "crossing_occurrences": 0,
+            "cut_rank_bound_bits": 0,
+            "dense_operator_entropy_bits_int": 0,
+            "dense_operator_flat": true,
+            "dense_operator_schmidt_rank": 1,
+            "dense_state_entropy_bits_int": 0,
+            "dense_state_flat": true,
+            "dense_state_schmidt_rank": 1,
+            "depth": 1
+          },
+          {
+            "crossing_occurrences": 1,
+            "cut_rank_bound_bits": 2,
+            "dense_operator_entropy_bits_int": null,
+            "dense_operator_flat": false,
+            "dense_operator_schmidt_rank": 4,
+            "dense_state_entropy_bits_int": null,
+            "dense_state_flat": false,
+            "dense_state_schmidt_rank": 4,
+            "depth": 2
+          },
+          {
+            "crossing_occurrences": 1,
+            "cut_rank_bound_bits": 2,
+            "dense_operator_entropy_bits_int": null,
+            "dense_operator_flat": false,
+            "dense_operator_schmidt_rank": 4,
+            "dense_state_entropy_bits_int": null,
+            "dense_state_flat": false,
+            "dense_state_schmidt_rank": 4,
+            "depth": 3
+          }
+        ]
+      },
+      "pauli_string_checks": {
+        "evolved_paulis_rank_one_tested": 120,
+        "failure_details": [],
+        "failures": 0,
+        "linearity_checks": 160,
+        "pauli_strings_rank_one_tested": 67,
+        "symplectic_checks": 160
+      },
+      "two_qubit_gate_table": [
+        {
+          "entropy_lower_renyi2_bits_num": null,
+          "entropy_upper_rank_bits_num": null,
+          "exact_entropy_bits_int": 1,
+          "exact_entropy_log2_arg": 2,
+          "flat_spectrum": true,
+          "gate": "CNOT",
+          "operator_schmidt_rank": 2,
+          "purity": "1/2"
+        },
+        {
+          "entropy_lower_renyi2_bits_num": null,
+          "entropy_upper_rank_bits_num": null,
+          "exact_entropy_bits_int": 1,
+          "exact_entropy_log2_arg": 2,
+          "flat_spectrum": true,
+          "gate": "CZ",
+          "operator_schmidt_rank": 2,
+          "purity": "1/2"
+        },
+        {
+          "entropy_lower_renyi2_bits_num": null,
+          "entropy_upper_rank_bits_num": null,
+          "exact_entropy_bits_int": 2,
+          "exact_entropy_log2_arg": 4,
+          "flat_spectrum": true,
+          "gate": "SWAP",
+          "operator_schmidt_rank": 4,
+          "purity": "1/4"
+        },
+        {
+          "entropy_lower_renyi2_bits_num": "1.642038",
+          "entropy_upper_rank_bits_num": "2.000000",
+          "exact_entropy_bits_int": null,
+          "exact_entropy_log2_arg": null,
+          "flat_spectrum": false,
+          "gate": "DENSE2",
+          "operator_schmidt_rank": 4,
+          "purity": "2915932952323458161/9100814500969140625"
+        }
+      ]
+    }
+  },
+  "totals": {
+    "checks": 3678,
+    "failure_details": [],
+    "failures": 0
+  }
+}

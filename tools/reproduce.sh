@@ -270,6 +270,7 @@ python3 -m experiments.round14_org_formalism.run_all >/tmp/causal_fabric_round14
 python3 -m experiments.round14_org_discovery.run_all >/tmp/causal_fabric_round14_org_discovery.log
 python3 -m experiments.round14_panel_org.run_all >/tmp/causal_fabric_round14_panel_org.log
 python3 -m experiments.round14_bench.run_all >/tmp/causal_fabric_round14_bench.log
+python3 -m experiments.round14_competitive_org.run_all >/tmp/causal_fabric_round14_competitive_org.log
 CMDS
   run_batch <<'CMDS'
 python3 -m experiments.round14_perturbation.run_all >/tmp/causal_fabric_round14_perturbation.log

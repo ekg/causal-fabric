@@ -17,7 +17,7 @@ For Rule 90 at time T, the Frobenius expansion has support size 2^popcount(T), w
 
 For T=2^k-1, the kernel is all offsets of one parity, so a parity/partition monoid evaluation over an SLP may compute the answer in O(g) (if the query is a contiguous window; cyclic/row offsets must be handled). For general T, the submask/automatic mask depends on bits of T; its finite monoid/automaton size must be bounded by poly(log T), and SLP evaluation cost by poly(g, log T). If that fails for a rule/time, record it as a counterexample to the target rather than silently using T-step expansion.
 
-Nonlinear rules need separate structural proofs or reductions. Do not infer hardness from a failed search; fixed-rule vs rule-as-input and binary vs unary T must be explicit.
+Nonlinear rules need separate structural proofs or reductions. Do not infer hardness from a failed search; fixed-rule vs rule-as-input and binary vs unary T must be explicit. Important baseline: for ordinary explicit initial configurations, unary-T prediction for Rule 110 is P-complete (Neary–Woods) and binary-T prediction for a fixed universal CA is PSPACE-complete in the usual finite-configuration setup. Thus a poly(g,log N,log T) algorithm for Rule 110 with an initial row given by an SLP of size g≈N would put PSPACE in P unless P=PSPACE; any such claim must be checked against that reduction. For additive rules the question is subtler because the initial row can be succinct even when T is not; the SLP/automatic-kernel DP rather than light-cone expansion is mandatory.
 
 ## Task tracking
 

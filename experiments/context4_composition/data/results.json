@@ -1,0 +1,718 @@
+{
+  "additive_bound_revisit": {
+    "additive_state_count_refuted": true,
+    "bit_bound_holds": true,
+    "component_costs": {
+      "r1": [
+        2,
+        1
+      ],
+      "r2": [
+        3,
+        2
+      ]
+    },
+    "composite_cost": [
+      6,
+      3
+    ],
+    "minimality": {
+      "note": "every product of two 2-state components has <=4 classes = 2+2; 2x3=6>5 is smallest component pair refuting state-count additivity",
+      "two_by_two_state_max": 4,
+      "two_by_two_state_sum": 4
+    },
+    "state_count_product": 6,
+    "state_count_sum": 5
+  },
+  "algebraic_feedback": {
+    "constant_zero_region_with_identity_feedback": {
+      "initial_solution_set": [
+        [
+          0,
+          0
+        ]
+      ],
+      "solution_sizes": [
+        1
+      ],
+      "well_defined": true
+    },
+    "delay_repairs_ill_defined": {
+      "identity_negation_feedback_no_solution_without_delay": true,
+      "identity_negation_feedback_well_defined_with_delay": true
+    },
+    "delayed_causal_controller": {
+      "delayed_negation_strictly_causal": true,
+      "identity_trace": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "identity_well_defined": true,
+      "negation_well_defined": true,
+      "strictly_causal": true
+    },
+    "identity_region_with_delayed_negation": {
+      "initial_solution_set": [
+        [
+          1,
+          1
+        ]
+      ],
+      "solution_sizes": [
+        1
+      ],
+      "well_defined": true
+    },
+    "identity_region_with_identity_feedback": {
+      "initial_solution_set": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "solution_sizes": [
+        2
+      ],
+      "well_defined": false
+    },
+    "identity_region_with_negation_feedback": {
+      "initial_solution_set": [],
+      "solution_sizes": [
+        0
+      ],
+      "well_defined": false
+    },
+    "negation_region_with_delayed_negation": {
+      "initial_solution_set": [
+        [
+          1,
+          0
+        ]
+      ],
+      "solution_sizes": [
+        1
+      ],
+      "well_defined": true
+    },
+    "negation_region_with_identity_feedback": {
+      "initial_solution_set": [],
+      "solution_sizes": [
+        0
+      ],
+      "well_defined": false
+    },
+    "negation_region_with_negation_feedback": {
+      "initial_solution_set": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "solution_sizes": [
+        2
+      ],
+      "well_defined": false
+    },
+    "possible_traces_empty_identity_negation": {
+      "()": [
+        []
+      ],
+      "(0, 0)": [],
+      "(0,)": []
+    },
+    "possible_traces_nonunique_identity": {
+      "()": [
+        []
+      ],
+      "(0, 0)": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "(0,)": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ]
+    },
+    "pure_delay_identity_traces": {
+      "()": [
+        []
+      ],
+      "(0, 0)": [
+        [
+          1,
+          0
+        ]
+      ],
+      "(0, 0, 0)": [
+        [
+          1,
+          0,
+          1
+        ]
+      ],
+      "(0, 0, 0, 0)": [
+        [
+          1,
+          0,
+          1,
+          0
+        ]
+      ],
+      "(0,)": [
+        [
+          1
+        ]
+      ]
+    },
+    "pure_delay_negation_traces": {
+      "()": [
+        []
+      ],
+      "(0, 0)": [
+        [
+          0,
+          0
+        ]
+      ],
+      "(0, 0, 0)": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "(0, 0, 0, 0)": [
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "(0,)": [
+        [
+          0
+        ]
+      ]
+    }
+  },
+  "algebraic_pathology_scan": {
+    "empty_solution_pairs": 2,
+    "multiple_solution_pairs": 2,
+    "region_controller_pairs": 16,
+    "solution_size_histogram": {
+      "0": 2,
+      "1": 12,
+      "2": 2
+    },
+    "well_defined_pairs": 12
+  },
+  "composition_quotient_gap": {
+    "arbitrary_cost_upper_bound": [
+      2,
+      1
+    ],
+    "component_cost_product": 4,
+    "component_costs": {
+      "r2": [
+        2,
+        1
+      ],
+      "r_min": [
+        2,
+        1
+      ]
+    },
+    "composite_product_states": 4,
+    "composite_quotient_cost": [
+      4,
+      2
+    ],
+    "gap_persists": true,
+    "one_state_composite_replacement_count": 0,
+    "product_replacement_states": 2,
+    "product_replacement_valid": true
+  },
+  "cost_invariance_checks": {
+    "arbitrary_cost_checks": 12096,
+    "arbitrary_cost_mismatches": 0,
+    "behavior_equal_pairs": 1512,
+    "environment_restricted_behavior_checks": 12096,
+    "environment_restricted_behavior_failures": 0,
+    "environments_checked": 8,
+    "machines_checked": 256,
+    "quotient_cost_checks": 12096,
+    "quotient_cost_mismatches": 0
+  },
+  "cost_units": "C_quot = classes of coarsest E-congruence; C_arb = minimum states of an arbitrary valid replacement; bits = ceil(log2 states); table bits reported separately",
+  "exact_arithmetic": "integer/boolean tables only; no floating point or numerical rank",
+  "minimal_domain_gap_scan": {
+    "example_nonconstant_feedback_env": [
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimal_state_counts": {
+      "environment_states": 2,
+      "external_inputs": 1,
+      "region_inputs": 1,
+      "region_outputs": 2,
+      "region_states": 2
+    },
+    "one_state_env_checks": 64,
+    "one_state_env_gap_cases": 0,
+    "one_state_region_gap_impossible": true,
+    "two_state_env_checks": 256,
+    "two_state_env_gap_cases": 62,
+    "two_state_feedback_gap_cases": 50,
+    "two_state_machines_in_domain": 16,
+    "two_state_nonconstant_trace_feedback_gap_cases": 18
+  },
+  "minimal_quotient_obstruction": {
+    "arbitrary_cost_region": [
+      1,
+      0
+    ],
+    "closed_loop_trace_one_state": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      1
+    ],
+    "closed_loop_trace_region": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      1
+    ],
+    "closure_machine_matches_coupled_trace": true,
+    "closure_machine_trace": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      1
+    ],
+    "closure_reachable_states": 2,
+    "environment_states": 2,
+    "exact_environment_behavior_equal": true,
+    "external_input_alphabet_size": 1,
+    "feedback_is_strictly_causal": true,
+    "feedback_well_defined": true,
+    "full_interface_behavior_equal": false,
+    "gap_vanishes_with_raw_observation": true,
+    "one_state_replacement_valid": true,
+    "one_state_valid_replacement_count": 1,
+    "quotient_blocks_region": [
+      [
+        0
+      ],
+      [
+        1
+      ]
+    ],
+    "quotient_cost_one_state_replacement": [
+      1,
+      0
+    ],
+    "quotient_cost_region": [
+      2,
+      1
+    ],
+    "rank_one_quotient_optimal": false,
+    "raw_observation_arbitrary_cost": [
+      2,
+      1
+    ],
+    "raw_observation_closed_loop_one_state": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "raw_observation_closed_loop_region": [
+      1,
+      0,
+      1,
+      0,
+      1,
+      0
+    ],
+    "raw_observation_one_state_valid_count": 0,
+    "raw_observation_quotient_cost": [
+      2,
+      1
+    ],
+    "region_input_alphabet_size": 1,
+    "region_output_alphabet_size": 2,
+    "region_states": 2
+  },
+  "model": "finite deterministic Mealy regions and feedback environments/controllers (Round-3 lane-5 model extended by unified algebraic/delayed feedback)",
+  "observation_difference": {
+    "coarse_external_behavior_equal": true,
+    "coarse_observed_behavior_equal": true,
+    "coarse_trace_r0": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "coarse_trace_r1": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "feedback_external_behavior_equal": false,
+    "feedback_trace_r0": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "feedback_trace_r1": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      1
+    ],
+    "raw_external_behavior_equal": false,
+    "raw_trace_r0": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "raw_trace_r1": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "parity_feedback_scope_audit": {
+    "arbitrary_cost_upper_bound": [
+      2,
+      1
+    ],
+    "closed_loop_trace_region": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "e_congruence_quotient_cost_feedback": [
+      2,
+      1
+    ],
+    "e_congruence_quotient_cost_replacement": [
+      2,
+      1
+    ],
+    "e_congruence_quotient_optimal_in_this_model": true,
+    "exact_environment_behavior_equal": true,
+    "feedback_is_open_loop": false,
+    "full_mealy_quotient_cost": [
+      4,
+      2
+    ],
+    "one_state_replacement_count": 0,
+    "open_loop_e_congruence_quotient_cost": [
+      2,
+      1
+    ],
+    "region_states": 4,
+    "replacement_states": 2,
+    "round3_full_quotient_gap_exists": true,
+    "same_experiment_profile_as_open_loop": true,
+    "two_state_replacement_valid": true
+  },
+  "preservation_checks": {
+    "behavior_equal_pairs_exhaustive": 1512,
+    "cascade_checks": 12096,
+    "cascade_failures": 0,
+    "delayed_feedback_checks": 6048,
+    "delayed_feedback_failures": 0,
+    "parallel_checks": 12096,
+    "parallel_failures": 0,
+    "quotient_cost_checks": 6048,
+    "quotient_cost_failures": 0,
+    "relational_trace_family_checks": 6048,
+    "relational_trace_family_failures": 0,
+    "unique_feedback_closure_checks": 6048,
+    "unique_feedback_closure_failures": 0,
+    "unique_feedback_defined_pair_checks": 3784
+  },
+  "rectangular_trim_bound_check": {
+    "bound_failures": 0,
+    "full_context_bound_checks": 300,
+    "full_context_bound_failures": 0,
+    "rect_cheaper_than_full_context_cases": 13,
+    "strict_inequality_cases": 98,
+    "trials": 300
+  },
+  "table_accounting_audit": {
+    "r6_revisit": {
+      "coarse_cheaper_no_map": true,
+      "coarse_cheaper_with_map": true,
+      "coarse_context_cost": [
+        2,
+        1
+      ],
+      "coarse_no_map": {
+        "active_input_count": 2,
+        "classes": 2,
+        "external_interface_map_bits": 0,
+        "full_table_bits": 60,
+        "full_total_bits": 63,
+        "quotient_runtime_bits": 13,
+        "quotient_total_bits": 19,
+        "state_encoder_interface_bits": 6,
+        "states": 6
+      },
+      "coarse_with_map": {
+        "active_input_count": 2,
+        "classes": 2,
+        "external_interface_map_bits": 4,
+        "full_table_bits": 60,
+        "full_total_bits": 63,
+        "quotient_runtime_bits": 13,
+        "quotient_total_bits": 23,
+        "state_encoder_interface_bits": 6,
+        "states": 6
+      },
+      "consistent_full_total_bits_with_register": 63,
+      "glued_context_cost": [
+        5,
+        3
+      ],
+      "glued_more_expensive_no_map": true,
+      "glued_more_expensive_with_map": true,
+      "glued_no_map": {
+        "active_input_count": 2,
+        "classes": 5,
+        "external_interface_map_bits": 0,
+        "full_table_bits": 60,
+        "full_total_bits": 63,
+        "quotient_runtime_bits": 53,
+        "quotient_total_bits": 71,
+        "state_encoder_interface_bits": 18,
+        "states": 6
+      },
+      "glued_with_map": {
+        "active_input_count": 2,
+        "classes": 5,
+        "external_interface_map_bits": 8,
+        "full_table_bits": 60,
+        "full_total_bits": 63,
+        "quotient_runtime_bits": 53,
+        "quotient_total_bits": 79,
+        "state_encoder_interface_bits": 18,
+        "states": 6
+      },
+      "lane5_full_table_bits_no_register": 60,
+      "verdicts_unchanged_under_consistent_register": true
+    },
+    "small_flip_witness": {
+      "accounting": {
+        "active_input_count": 1,
+        "classes": 3,
+        "external_interface_map_bits": 0,
+        "full_table_bits": 12,
+        "full_total_bits": 14,
+        "quotient_runtime_bits": 11,
+        "quotient_total_bits": 19,
+        "state_encoder_interface_bits": 8,
+        "states": 4
+      },
+      "flip_after_encoder": true,
+      "identity_accounting": {
+        "active_input_count": 1,
+        "classes": 4,
+        "external_interface_map_bits": 0,
+        "full_table_bits": 12,
+        "full_total_bits": 14,
+        "quotient_runtime_bits": 14,
+        "quotient_total_bits": 14,
+        "state_encoder_interface_bits": 0,
+        "states": 4
+      },
+      "identity_matches_full_only_with_register": true,
+      "quotient_blocks": [
+        [
+          2,
+          3
+        ],
+        [
+          1
+        ],
+        [
+          0
+        ]
+      ],
+      "quotient_cost": [
+        3,
+        2
+      ],
+      "region_states": 4,
+      "runtime_looks_cheaper_than_full_table": true
+    }
+  },
+  "trimmed_bound_revisit": {
+    "actual_coupled_product_states": [
+      [
+        [
+          0,
+          0
+        ],
+        0
+      ],
+      [
+        [
+          1,
+          0
+        ],
+        1
+      ]
+    ],
+    "actual_coupled_region_states": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "actual_coupled_trace_prefix": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "composite_conservative_cost": [
+      3,
+      2
+    ],
+    "conservative_reachable_states": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "one_state_composite_replacement_count": 1,
+    "open_loop_environment": true,
+    "operational_arbitrary_cost": [
+      1,
+      0
+    ],
+    "operational_bound_failure_vanishes": true,
+    "rectangular_trim_bound_holds": true,
+    "rectangular_trim_component_costs": {
+      "r1": [
+        2,
+        1
+      ],
+      "r2": [
+        2,
+        1
+      ]
+    },
+    "rectangular_trim_product_bound": 4,
+    "trimmed_bound_fails_conservative": true,
+    "trimmed_component_costs": {
+      "r1": [
+        2,
+        1
+      ],
+      "r2": [
+        1,
+        0
+      ]
+    },
+    "trimmed_product_bound": 2
+  }
+}

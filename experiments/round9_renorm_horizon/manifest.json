@@ -1,0 +1,92 @@
+{
+  "command": "python3 -m experiments.round9_renorm_horizon.run_all",
+  "lane": "round9_renorm_horizon",
+  "parameters": {
+    "behavioral_quotient": {
+      "T": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "extra_w4_T": [
+        0,
+        1,
+        2
+      ],
+      "w": [
+        1,
+        2,
+        3
+      ]
+    },
+    "blocking_cost_example": {
+      "T": 7,
+      "rule": 90,
+      "taus": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "w": 8
+    },
+    "compression": {
+      "T": "0..4",
+      "dyadic_k": "1..10",
+      "w1_w2": "1..6"
+    },
+    "cost_tables_k": "0..6",
+    "formula_grid_exhaustive": {
+      "T": "0..8",
+      "rules": 16,
+      "w": "1..10"
+    },
+    "formula_grid_extended": {
+      "T": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        8,
+        12,
+        16
+      ],
+      "w": [
+        12,
+        16,
+        20,
+        24,
+        32
+      ]
+    },
+    "temporal_blocking": {
+      "L_rule": "1,2,3,tau,2*tau,3*tau,tau+1 clipped to <=10",
+      "taus": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "widths": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        8
+      ]
+    }
+  },
+  "results_file": "data/results.json",
+  "results_sha256": "7b1420e7bb930ee674ae96a1b32bff9573007dca06e72df4aedc22410444713d",
+  "source_sha256": {
+    "experiments/round9_renorm_horizon/__init__.py": "b0025e004868b2e510fed818cb1d6b166092a38389c798bfa06ae516c56ea487",
+    "experiments/round9_renorm_horizon/claims.tsv": "bafb511bded4eba8bb563f694a20a0ef76d4b1d3272465adaa736d62d12c007d",
+    "experiments/round9_renorm_horizon/core.py": "fec36bd8daa9ca9c02db7a4a5cc7945cde29dbf02b3d7659a2cc7372502da9cd",
+    "experiments/round9_renorm_horizon/notes.md": "fea267b37a5a96cfdd91fbde569004418dc1098910f17f02d53f80d23ed60400",
+    "experiments/round9_renorm_horizon/run_all.py": "5775317c996e6f8ceb38825f9f1cafeeba4d9b324313987176cdb56cfcbf005c",
+    "tests/test_round9_renorm_horizon.py": "f3cc4cd66a64d93a320025486a58ac22eb16d7d430f6aa5a8248f74bee330804"
+  }
+}

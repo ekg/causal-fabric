@@ -1,0 +1,6046 @@
+{
+  "actuators_memory": {
+    "full_word_readout": {
+      "minimal_class_members": {
+        "0": [
+          "00"
+        ],
+        "1": [
+          "01"
+        ],
+        "2": [
+          "10"
+        ],
+        "3": [
+          "11"
+        ]
+      },
+      "minimal_outputs": {
+        "0": "00",
+        "1": "01",
+        "2": "10",
+        "3": "11"
+      },
+      "minimal_state_count": 4,
+      "output_change_inputs_from_state": {
+        "00": [
+          "01",
+          "10",
+          "11"
+        ],
+        "01": [
+          "00",
+          "01",
+          "10",
+          "11"
+        ],
+        "10": [
+          "01",
+          "10"
+        ],
+        "11": [
+          "00",
+          "01",
+          "10",
+          "11"
+        ]
+      },
+      "output_channel_controlled_by_state": true,
+      "output_is_state_readout": true,
+      "output_mode": "window_word",
+      "reachable_readout_values": 4,
+      "residual_memory_bits": 2
+    },
+    "leading_bit_readout": {
+      "minimal_class_members": {
+        "0": [
+          "00",
+          "10"
+        ],
+        "1": [
+          "01",
+          "11"
+        ]
+      },
+      "minimal_outputs": {
+        "0": "0",
+        "1": "1"
+      },
+      "minimal_state_count": 2,
+      "output_change_inputs_from_state": {
+        "00": [
+          "01",
+          "10",
+          "11"
+        ],
+        "01": [
+          "00",
+          "01",
+          "10",
+          "11"
+        ],
+        "10": [
+          "01",
+          "10"
+        ],
+        "11": [
+          "00",
+          "01",
+          "10",
+          "11"
+        ]
+      },
+      "output_channel_controlled_by_state": true,
+      "output_is_state_readout": false,
+      "output_mode": "leading_bit",
+      "reachable_readout_values": 2,
+      "residual_memory_bits": 1
+    }
+  },
+  "adversarial": {
+    "alternative_objects": {
+      "left_moving_glider": {
+        "defect_sites": [
+          24,
+          25
+        ],
+        "discovery_moving_count": 1,
+        "object": {
+          "background_t0_word": "0001",
+          "cycle_id": "s4_p4_0001",
+          "defect_sets": [
+            [
+              24,
+              25
+            ],
+            [
+              23,
+              24
+            ],
+            [
+              22,
+              23
+            ],
+            [
+              21,
+              22
+            ],
+            [
+              20,
+              21
+            ],
+            [
+              19,
+              20
+            ],
+            [
+              18,
+              19
+            ],
+            [
+              17,
+              18
+            ],
+            [
+              16,
+              17
+            ],
+            [
+              15,
+              16
+            ],
+            [
+              14,
+              15
+            ],
+            [
+              13,
+              14
+            ],
+            [
+              12,
+              13
+            ],
+            [
+              11,
+              12
+            ],
+            [
+              10,
+              11
+            ],
+            [
+              9,
+              10
+            ],
+            [
+              8,
+              9
+            ],
+            [
+              7,
+              8
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "defect_sizes_by_t": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "max_defect_cells": 2,
+          "motion": {
+            "anchor_at_t0": 24,
+            "defect_size_max": 2,
+            "defect_size_min": 2,
+            "displacement": -1,
+            "integer_velocity": true,
+            "max_abs_displacement": 6,
+            "max_defect_period": 4,
+            "moving": true,
+            "period": 1,
+            "shape_offsets_by_phase": [
+              [
+                0,
+                1
+              ]
+            ],
+            "shapes_consistent": true,
+            "velocity": "-1",
+            "velocity_den": 1,
+            "velocity_num": -1
+          },
+          "moving": true,
+          "phase": 0,
+          "proposed_window": {
+            "anchor": 24,
+            "boundary_input_stream": [
+              "01",
+              "01",
+              "01",
+              "01",
+              "01",
+              "01",
+              "01",
+              "01",
+              "01",
+              "01",
+              "01",
+              "01",
+              "01",
+              "01",
+              "01",
+              "01",
+              "01",
+              "01",
+              "01",
+              "01"
+            ],
+            "boundary_input_stream_set": [
+              "01"
+            ],
+            "boundary_output_stream": [
+              "11",
+              "00",
+              "11",
+              "00",
+              "11",
+              "00",
+              "11",
+              "00",
+              "11",
+              "00",
+              "11",
+              "00",
+              "11",
+              "00",
+              "11",
+              "00",
+              "11",
+              "00",
+              "11",
+              "00"
+            ],
+            "boundary_output_stream_set": [
+              "00",
+              "11"
+            ],
+            "defect_contained_all_times": true,
+            "found": true,
+            "input_offsets": [
+              -2,
+              -1
+            ],
+            "integer_speed": true,
+            "v": -1,
+            "w": 2,
+            "window_word_period": 2,
+            "window_word_set": [
+              "00",
+              "11"
+            ],
+            "window_words": [
+              "11",
+              "00",
+              "11",
+              "00",
+              "11",
+              "00",
+              "11",
+              "00",
+              "11",
+              "00",
+              "11",
+              "00",
+              "11",
+              "00",
+              "11",
+              "00",
+              "11",
+              "00",
+              "11",
+              "00",
+              "11"
+            ]
+          },
+          "spatial_period": 4,
+          "temporal_period": 4
+        },
+        "proposed_window": {
+          "anchor": 24,
+          "boundary_input_stream": [
+            "01",
+            "01",
+            "01",
+            "01",
+            "01",
+            "01",
+            "01",
+            "01",
+            "01",
+            "01",
+            "01",
+            "01",
+            "01",
+            "01",
+            "01",
+            "01",
+            "01",
+            "01",
+            "01",
+            "01"
+          ],
+          "boundary_input_stream_set": [
+            "01"
+          ],
+          "boundary_output_stream": [
+            "11",
+            "00",
+            "11",
+            "00",
+            "11",
+            "00",
+            "11",
+            "00",
+            "11",
+            "00",
+            "11",
+            "00",
+            "11",
+            "00",
+            "11",
+            "00",
+            "11",
+            "00",
+            "11",
+            "00"
+          ],
+          "boundary_output_stream_set": [
+            "00",
+            "11"
+          ],
+          "defect_contained_all_times": true,
+          "found": true,
+          "input_offsets": [
+            -2,
+            -1
+          ],
+          "integer_speed": true,
+          "v": -1,
+          "w": 2,
+          "window_word_period": 2,
+          "window_word_set": [
+            "00",
+            "11"
+          ],
+          "window_words": [
+            "11",
+            "00",
+            "11",
+            "00",
+            "11",
+            "00",
+            "11",
+            "00",
+            "11",
+            "00",
+            "11",
+            "00",
+            "11",
+            "00",
+            "11",
+            "00",
+            "11",
+            "00",
+            "11",
+            "00",
+            "11"
+          ]
+        },
+        "seed_row": "0001000100010001000100011101000100010001000100010001000100010001"
+      },
+      "static_bound_defect": {
+        "discovery_static_count": 1,
+        "object": {
+          "background_t0_word": "0001",
+          "cycle_id": "s4_p4_0001",
+          "defect_sets": [
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              3,
+              4
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              0,
+              1,
+              3
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              3,
+              4
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              0,
+              1,
+              3
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              3,
+              4
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              0,
+              1,
+              3
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              3,
+              4
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              0,
+              1,
+              3
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              3,
+              4
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              0,
+              1,
+              3
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "defect_sizes_by_t": [
+            2,
+            3,
+            2,
+            3,
+            2,
+            3,
+            2,
+            3,
+            2,
+            3,
+            2,
+            3,
+            2,
+            3,
+            2,
+            3,
+            2,
+            3,
+            2,
+            3,
+            2
+          ],
+          "max_defect_cells": 3,
+          "motion": {
+            "anchor_at_t0": 1,
+            "defect_size_max": 3,
+            "defect_size_min": 2,
+            "displacement": 0,
+            "integer_velocity": true,
+            "max_abs_displacement": 6,
+            "max_defect_period": 4,
+            "moving": false,
+            "period": 4,
+            "shape_offsets_by_phase": [
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                2,
+                3
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                -1,
+                0,
+                2
+              ]
+            ],
+            "shapes_consistent": true,
+            "velocity": "0",
+            "velocity_den": 1,
+            "velocity_num": 0
+          },
+          "moving": false,
+          "phase": 0,
+          "proposed_window": {
+            "anchor": 0,
+            "boundary_input_stream": [
+              "10",
+              "10",
+              "01",
+              "01",
+              "10",
+              "10",
+              "01",
+              "01",
+              "10",
+              "10",
+              "01",
+              "01",
+              "10",
+              "10",
+              "01",
+              "01",
+              "10",
+              "10",
+              "01",
+              "01"
+            ],
+            "boundary_input_stream_set": [
+              "01",
+              "10"
+            ],
+            "boundary_output_stream": [
+              "01000",
+              "11100",
+              "00010",
+              "00111",
+              "01000",
+              "11100",
+              "00010",
+              "00111",
+              "01000",
+              "11100",
+              "00010",
+              "00111",
+              "01000",
+              "11100",
+              "00010",
+              "00111",
+              "01000",
+              "11100",
+              "00010",
+              "00111"
+            ],
+            "boundary_output_stream_set": [
+              "00010",
+              "00111",
+              "01000",
+              "11100"
+            ],
+            "defect_contained_all_times": true,
+            "found": true,
+            "input_offsets": [
+              -1,
+              5
+            ],
+            "integer_speed": true,
+            "v": 0,
+            "w": 5,
+            "window_word_period": 4,
+            "window_word_set": [
+              "00010",
+              "00111",
+              "01000",
+              "11100"
+            ],
+            "window_words": [
+              "01000",
+              "11100",
+              "00010",
+              "00111",
+              "01000",
+              "11100",
+              "00010",
+              "00111",
+              "01000",
+              "11100",
+              "00010",
+              "00111",
+              "01000",
+              "11100",
+              "00010",
+              "00111",
+              "01000",
+              "11100",
+              "00010",
+              "00111",
+              "01000"
+            ]
+          },
+          "spatial_period": 4,
+          "temporal_period": 4
+        },
+        "seed_row": "0100000100010001000100010001000100010001000100010001000100010001"
+      }
+    },
+    "anchor_shift_w2_v1_at0": {
+      "certificate": {
+        "background": "periodic ether background 0001 (see certificate.object.background)",
+        "boundary_input_sha256": "a2576c5f0f3db24f4d8de2bb09e2672e7b431d26e6c4fc5b5b16a841f49395d1",
+        "boundary_input_stream": [
+          "11",
+          "01",
+          "11",
+          "01",
+          "11",
+          "01",
+          "11",
+          "01"
+        ],
+        "boundary_input_stream_set": [
+          "01",
+          "11"
+        ],
+        "boundary_output_sha256": "4950266024e526d7ecb511a8fdeaaf4e0a36c51d5570f7f148d75c900e1e7929",
+        "boundary_output_stream": [
+          "01",
+          "00",
+          "01",
+          "00",
+          "01",
+          "00",
+          "01",
+          "00"
+        ],
+        "boundary_output_stream_set": [
+          "00",
+          "01"
+        ],
+        "horizon": 8,
+        "initial_row_sha256": "89b9a3ac91e12a6de22415e523b929839be8b9c36adbf9757ce637554f335580",
+        "initial_row_string": "0111000100010001000100010001000100010001000100010001000100010001",
+        "input_offsets": [
+          2,
+          3
+        ],
+        "ring_size": 64,
+        "ring_spacetime_sha256": "0c577fe73c88d6e8ef78f693db287aba637a4f7adf888808bb2708ec91b72234",
+        "rule": 54,
+        "spacetime_cell_count": 18,
+        "spacetime_sha256": "75bba9686df448207f61752cdf75d146c6c61d9fc8b3e32ce0fb02af0fdf5949",
+        "window": {
+          "anchor": 0,
+          "v": 1,
+          "w": 2
+        },
+        "window_word_period": 2,
+        "window_word_set": [
+          "00",
+          "01"
+        ],
+        "window_word_sha256": "bd3e48d95288d9a52522b9b906b60dd979ffb17829945f9eda1a5462935555e3",
+        "window_words": [
+          "01",
+          "00",
+          "01",
+          "00",
+          "01",
+          "00",
+          "01",
+          "00",
+          "01"
+        ]
+      },
+      "defect_cells_inside_window_by_t": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "defect_contained_all_times": false,
+      "minimal_word_period": 2
+    },
+    "anchor_shift_w2_v1_at3": {
+      "certificate": {
+        "background": "periodic ether background 0001 (see certificate.object.background)",
+        "boundary_input_sha256": "ecd3d7cb2d288b1c167689f40e31979e607ed4e410a1ace5c02679654b70001a",
+        "boundary_input_stream": [
+          "00",
+          "11",
+          "00",
+          "11",
+          "00",
+          "11",
+          "00",
+          "11"
+        ],
+        "boundary_input_stream_set": [
+          "00",
+          "11"
+        ],
+        "boundary_output_sha256": "87f99c2ad30e2af640d17412a960a663200f56b63e1e54b0de57f2d4f3f1179e",
+        "boundary_output_stream": [
+          "10",
+          "10",
+          "10",
+          "10",
+          "10",
+          "10",
+          "10",
+          "10"
+        ],
+        "boundary_output_stream_set": [
+          "10"
+        ],
+        "horizon": 8,
+        "initial_row_sha256": "89b9a3ac91e12a6de22415e523b929839be8b9c36adbf9757ce637554f335580",
+        "initial_row_string": "0111000100010001000100010001000100010001000100010001000100010001",
+        "input_offsets": [
+          2,
+          3
+        ],
+        "ring_size": 64,
+        "ring_spacetime_sha256": "0c577fe73c88d6e8ef78f693db287aba637a4f7adf888808bb2708ec91b72234",
+        "rule": 54,
+        "spacetime_cell_count": 18,
+        "spacetime_sha256": "dc45472382729d1977f833b706d8d7ac88f6415e8a05fa19a3173105ded5fd8e",
+        "window": {
+          "anchor": 3,
+          "v": 1,
+          "w": 2
+        },
+        "window_word_period": 1,
+        "window_word_set": [
+          "10"
+        ],
+        "window_word_sha256": "11ca6b7e4d0a8043e47d9f50ec620bcf1a09853f7d8e22f9c5d500764dc2231c",
+        "window_words": [
+          "10",
+          "10",
+          "10",
+          "10",
+          "10",
+          "10",
+          "10",
+          "10",
+          "10"
+        ]
+      },
+      "defect_cells_inside_window_by_t": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "defect_contained_all_times": false,
+      "minimal_word_period": 1
+    },
+    "cost_table": [
+      {
+        "cost": {
+          "clock_bits_declared": 0,
+          "full_window_retained_bits": 2,
+          "initial_state_bits": 2,
+          "input_bits_per_step": 2,
+          "interface_bits_per_step": 4,
+          "output_bits_per_step": 2,
+          "program_bits_table_encoding": 64,
+          "q_minimal_states": 4,
+          "state_bits": 2,
+          "transition_entries": 16
+        },
+        "initial_word": "11",
+        "input_offsets": [
+          2,
+          3
+        ],
+        "minimal_states": 4,
+        "name": "canonical_w2_v1_11",
+        "output_mode": "window_word",
+        "reachable_state_count": 4,
+        "v": 1,
+        "w": 2
+      },
+      {
+        "cost": {
+          "clock_bits_declared": 0,
+          "full_window_retained_bits": 2,
+          "initial_state_bits": 1,
+          "input_bits_per_step": 2,
+          "interface_bits_per_step": 3,
+          "output_bits_per_step": 1,
+          "program_bits_table_encoding": 16,
+          "q_minimal_states": 2,
+          "state_bits": 1,
+          "transition_entries": 8
+        },
+        "initial_word": "11",
+        "input_offsets": [
+          2,
+          3
+        ],
+        "minimal_states": 2,
+        "name": "canonical_w2_v1_11_leading",
+        "output_mode": "leading_bit",
+        "reachable_state_count": 4,
+        "v": 1,
+        "w": 2
+      },
+      {
+        "cost": {
+          "clock_bits_declared": 0,
+          "full_window_retained_bits": 2,
+          "initial_state_bits": 2,
+          "input_bits_per_step": 2,
+          "interface_bits_per_step": 3,
+          "output_bits_per_step": 1,
+          "program_bits_table_encoding": 48,
+          "q_minimal_states": 4,
+          "state_bits": 2,
+          "transition_entries": 16
+        },
+        "initial_word": "11",
+        "input_offsets": [
+          2,
+          3
+        ],
+        "minimal_states": 4,
+        "name": "canonical_w2_v1_11_trailing",
+        "output_mode": "trailing_bit",
+        "reachable_state_count": 4,
+        "v": 1,
+        "w": 2
+      },
+      {
+        "cost": {
+          "clock_bits_declared": 0,
+          "full_window_retained_bits": 1,
+          "initial_state_bits": 1,
+          "input_bits_per_step": 2,
+          "interface_bits_per_step": 3,
+          "output_bits_per_step": 1,
+          "program_bits_table_encoding": 16,
+          "q_minimal_states": 2,
+          "state_bits": 1,
+          "transition_entries": 8
+        },
+        "initial_word": "1",
+        "input_offsets": [
+          1,
+          2
+        ],
+        "minimal_states": 2,
+        "name": "narrow_w1_v1_1",
+        "output_mode": "window_word",
+        "reachable_state_count": 2,
+        "v": 1,
+        "w": 1
+      },
+      {
+        "cost": {
+          "clock_bits_declared": 0,
+          "full_window_retained_bits": 3,
+          "initial_state_bits": 3,
+          "input_bits_per_step": 2,
+          "interface_bits_per_step": 5,
+          "output_bits_per_step": 3,
+          "program_bits_table_encoding": 192,
+          "q_minimal_states": 8,
+          "state_bits": 3,
+          "transition_entries": 32
+        },
+        "initial_word": "011",
+        "input_offsets": [
+          3,
+          4
+        ],
+        "minimal_states": 8,
+        "name": "wide_w3_v1_011",
+        "output_mode": "window_word",
+        "reachable_state_count": 8,
+        "v": 1,
+        "w": 3
+      },
+      {
+        "cost": {
+          "clock_bits_declared": 0,
+          "full_window_retained_bits": 4,
+          "initial_state_bits": 4,
+          "input_bits_per_step": 2,
+          "interface_bits_per_step": 6,
+          "output_bits_per_step": 4,
+          "program_bits_table_encoding": 512,
+          "q_minimal_states": 16,
+          "state_bits": 4,
+          "transition_entries": 64
+        },
+        "initial_word": "0111",
+        "input_offsets": [
+          4,
+          5
+        ],
+        "minimal_states": 16,
+        "name": "wide_w4_v1_0111",
+        "output_mode": "window_word",
+        "reachable_state_count": 16,
+        "v": 1,
+        "w": 4
+      },
+      {
+        "cost": {
+          "clock_bits_declared": 0,
+          "full_window_retained_bits": 2,
+          "initial_state_bits": 2,
+          "input_bits_per_step": 2,
+          "interface_bits_per_step": 4,
+          "output_bits_per_step": 2,
+          "program_bits_table_encoding": 64,
+          "q_minimal_states": 4,
+          "state_bits": 2,
+          "transition_entries": 16
+        },
+        "initial_word": "01",
+        "input_offsets": [
+          2,
+          3
+        ],
+        "minimal_states": 4,
+        "name": "anchor_shift_w2_v1_01_at0",
+        "output_mode": "window_word",
+        "reachable_state_count": 4,
+        "v": 1,
+        "w": 2
+      },
+      {
+        "cost": {
+          "clock_bits_declared": 0,
+          "full_window_retained_bits": 2,
+          "initial_state_bits": 2,
+          "input_bits_per_step": 2,
+          "interface_bits_per_step": 4,
+          "output_bits_per_step": 2,
+          "program_bits_table_encoding": 64,
+          "q_minimal_states": 4,
+          "state_bits": 2,
+          "transition_entries": 16
+        },
+        "initial_word": "10",
+        "input_offsets": [
+          2,
+          3
+        ],
+        "minimal_states": 4,
+        "name": "anchor_shift_w2_v1_10_at3",
+        "output_mode": "window_word",
+        "reachable_state_count": 4,
+        "v": 1,
+        "w": 2
+      },
+      {
+        "cost": {
+          "clock_bits_declared": 0,
+          "full_window_retained_bits": 2,
+          "initial_state_bits": 2,
+          "input_bits_per_step": 2,
+          "interface_bits_per_step": 4,
+          "output_bits_per_step": 2,
+          "program_bits_table_encoding": 64,
+          "q_minimal_states": 4,
+          "state_bits": 2,
+          "transition_entries": 16
+        },
+        "initial_word": "11",
+        "input_offsets": [
+          -1,
+          2
+        ],
+        "minimal_states": 4,
+        "name": "static_w2_v0_11",
+        "output_mode": "window_word",
+        "reachable_state_count": 4,
+        "v": 0,
+        "w": 2
+      },
+      {
+        "cost": {
+          "clock_bits_declared": 0,
+          "full_window_retained_bits": 2,
+          "initial_state_bits": 2,
+          "input_bits_per_step": 3,
+          "interface_bits_per_step": 5,
+          "output_bits_per_step": 2,
+          "program_bits_table_encoding": 128,
+          "q_minimal_states": 4,
+          "state_bits": 2,
+          "transition_entries": 32
+        },
+        "initial_word": "11",
+        "input_offsets": [
+          2,
+          3,
+          4
+        ],
+        "minimal_states": 4,
+        "name": "wrong_speed_w2_v2_11",
+        "output_mode": "window_word",
+        "reachable_state_count": 4,
+        "v": 2,
+        "w": 2
+      },
+      {
+        "cost": {
+          "clock_bits_declared": 0,
+          "full_window_retained_bits": 2,
+          "initial_state_bits": 2,
+          "input_bits_per_step": 2,
+          "interface_bits_per_step": 4,
+          "output_bits_per_step": 2,
+          "program_bits_table_encoding": 64,
+          "q_minimal_states": 4,
+          "state_bits": 2,
+          "transition_entries": 16
+        },
+        "initial_word": "11",
+        "input_offsets": [
+          -2,
+          -1
+        ],
+        "minimal_states": 4,
+        "name": "wrong_speed_w2_vm1_11",
+        "output_mode": "window_word",
+        "reachable_state_count": 4,
+        "v": -1,
+        "w": 2
+      }
+    ],
+    "narrow1_w1_v1_anchor1": {
+      "certificate": {
+        "background": "periodic ether background 0001 (see certificate.object.background)",
+        "boundary_input_sha256": "a2576c5f0f3db24f4d8de2bb09e2672e7b431d26e6c4fc5b5b16a841f49395d1",
+        "boundary_input_stream": [
+          "11",
+          "01",
+          "11",
+          "01",
+          "11",
+          "01",
+          "11",
+          "01"
+        ],
+        "boundary_input_stream_set": [
+          "01",
+          "11"
+        ],
+        "boundary_output_sha256": "2d647d8c6202a968752ddb264c30bfba19ab62f5a999735973f9308888751d85",
+        "boundary_output_stream": [
+          "1",
+          "0",
+          "1",
+          "0",
+          "1",
+          "0",
+          "1",
+          "0"
+        ],
+        "boundary_output_stream_set": [
+          "0",
+          "1"
+        ],
+        "horizon": 8,
+        "initial_row_sha256": "89b9a3ac91e12a6de22415e523b929839be8b9c36adbf9757ce637554f335580",
+        "initial_row_string": "0111000100010001000100010001000100010001000100010001000100010001",
+        "input_offsets": [
+          1,
+          2
+        ],
+        "ring_size": 64,
+        "ring_spacetime_sha256": "0c577fe73c88d6e8ef78f693db287aba637a4f7adf888808bb2708ec91b72234",
+        "rule": 54,
+        "spacetime_cell_count": 9,
+        "spacetime_sha256": "ded5c20fad52889c5a729ca32eb518890e4a1a3d167f841f90ba19534604af74",
+        "window": {
+          "anchor": 1,
+          "v": 1,
+          "w": 1
+        },
+        "window_word_period": 2,
+        "window_word_set": [
+          "0",
+          "1"
+        ],
+        "window_word_sha256": "07a0a9019b54a3718998f8d0e6d23a94ff7c60c7608a4c5cbd10b38b58d47f7b",
+        "window_words": [
+          "1",
+          "0",
+          "1",
+          "0",
+          "1",
+          "0",
+          "1",
+          "0",
+          "1"
+        ]
+      },
+      "defect_cells_inside_window_by_t": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "defect_contained_all_times": false,
+      "minimal_word_period": 2
+    },
+    "static_behind": {
+      "certificate": {
+        "background": "periodic ether background 0001 (see certificate.object.background)",
+        "boundary_input_sha256": "c0dbb46d2525b6c06e4a01974ef7401985ebb04b01b9feed9cf96fe672973284",
+        "boundary_input_stream": [
+          "00",
+          "01",
+          "10",
+          "11",
+          "00",
+          "01",
+          "10",
+          "11",
+          "00",
+          "01",
+          "10",
+          "11",
+          "00",
+          "01",
+          "10",
+          "11",
+          "00",
+          "01",
+          "10",
+          "11"
+        ],
+        "boundary_input_stream_set": [
+          "00",
+          "01",
+          "10",
+          "11"
+        ],
+        "boundary_output_sha256": "464d786b750ce992670c2ee918937cd102b9f16816145f6d4bc730cfb8747561",
+        "boundary_output_stream": [
+          "01",
+          "11",
+          "00",
+          "10",
+          "01",
+          "11",
+          "00",
+          "10",
+          "01",
+          "11",
+          "00",
+          "10",
+          "01",
+          "11",
+          "00",
+          "10",
+          "01",
+          "11",
+          "00",
+          "10"
+        ],
+        "boundary_output_stream_set": [
+          "00",
+          "01",
+          "10",
+          "11"
+        ],
+        "horizon": 20,
+        "initial_row_sha256": "89b9a3ac91e12a6de22415e523b929839be8b9c36adbf9757ce637554f335580",
+        "initial_row_string": "0111000100010001000100010001000100010001000100010001000100010001",
+        "input_offsets": [
+          -1,
+          2
+        ],
+        "ring_size": 64,
+        "ring_spacetime_sha256": "86abc7ec659f80c1652eaaf3b4ad34f003782e46ec8da834ff58811471477ec1",
+        "rule": 54,
+        "spacetime_cell_count": 42,
+        "spacetime_sha256": "e47d296ace3f2583a54c42cb16d32be6ef05cf92a219587505e56afcc0901d4a",
+        "window": {
+          "anchor": 30,
+          "v": 0,
+          "w": 2
+        },
+        "window_word_period": 4,
+        "window_word_set": [
+          "00",
+          "01",
+          "10",
+          "11"
+        ],
+        "window_word_sha256": "0aef2c3d5de235e2526c32fb3b6b5552c1a7ba19f9010d12f273ce07ecacc6b9",
+        "window_words": [
+          "01",
+          "11",
+          "00",
+          "10",
+          "01",
+          "11",
+          "00",
+          "10",
+          "01",
+          "11",
+          "00",
+          "10",
+          "01",
+          "11",
+          "00",
+          "10",
+          "01",
+          "11",
+          "00",
+          "10",
+          "01"
+        ]
+      },
+      "defect_cells_inside_window_by_t": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "defect_contained_all_times": false,
+      "minimal_word_period": 4
+    },
+    "static_far_ahead": {
+      "certificate": {
+        "background": "periodic ether background 0001 (see certificate.object.background)",
+        "boundary_input_sha256": "ba5d71a2042b08ace47e21ab0949562cf008a3c8c1bc92ac669f1127e71fb41c",
+        "boundary_input_stream": [
+          "10",
+          "11",
+          "00",
+          "01",
+          "10",
+          "11",
+          "00",
+          "01",
+          "10",
+          "11",
+          "00",
+          "01",
+          "10",
+          "11",
+          "00",
+          "01",
+          "10",
+          "11",
+          "00",
+          "01"
+        ],
+        "boundary_input_stream_set": [
+          "00",
+          "01",
+          "10",
+          "11"
+        ],
+        "boundary_output_sha256": "c0219dddda18c6d4fd8ae6791ac6ef9405a40c65bee814b260722a0030f835ab",
+        "boundary_output_stream": [
+          "00",
+          "10",
+          "01",
+          "11",
+          "00",
+          "10",
+          "01",
+          "11",
+          "00",
+          "10",
+          "01",
+          "11",
+          "00",
+          "10",
+          "01",
+          "11",
+          "00",
+          "10",
+          "01",
+          "11"
+        ],
+        "boundary_output_stream_set": [
+          "00",
+          "01",
+          "10",
+          "11"
+        ],
+        "horizon": 20,
+        "initial_row_sha256": "89b9a3ac91e12a6de22415e523b929839be8b9c36adbf9757ce637554f335580",
+        "initial_row_string": "0111000100010001000100010001000100010001000100010001000100010001",
+        "input_offsets": [
+          -1,
+          2
+        ],
+        "ring_size": 64,
+        "ring_spacetime_sha256": "86abc7ec659f80c1652eaaf3b4ad34f003782e46ec8da834ff58811471477ec1",
+        "rule": 54,
+        "spacetime_cell_count": 42,
+        "spacetime_sha256": "ea8fc8f9f319e60cdc4264e41dfa428d1b1e7f2d43967d31c3cbca82b1a98aed",
+        "window": {
+          "anchor": 40,
+          "v": 0,
+          "w": 2
+        },
+        "window_word_period": 4,
+        "window_word_set": [
+          "00",
+          "01",
+          "10",
+          "11"
+        ],
+        "window_word_sha256": "81044f220fb292c70ef6cb905a8dcfd4d67f5fc958bc804df788e75c10aaa3ca",
+        "window_words": [
+          "00",
+          "10",
+          "01",
+          "11",
+          "00",
+          "10",
+          "01",
+          "11",
+          "00",
+          "10",
+          "01",
+          "11",
+          "00",
+          "10",
+          "01",
+          "11",
+          "00",
+          "10",
+          "01",
+          "11",
+          "00"
+        ]
+      },
+      "defect_cells_inside_window_by_t": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "defect_contained_all_times": false,
+      "minimal_word_period": 4
+    },
+    "static_on_path": {
+      "certificate": {
+        "background": "periodic ether background 0001 (see certificate.object.background)",
+        "boundary_input_sha256": "b6887bac99d6ab93afb68c141e4526a2f61ce2e1c40d54b11492a979937400b5",
+        "boundary_input_stream": [
+          "01",
+          "10",
+          "01",
+          "10",
+          "01",
+          "11",
+          "00",
+          "10"
+        ],
+        "boundary_input_stream_set": [
+          "00",
+          "01",
+          "10",
+          "11"
+        ],
+        "boundary_output_sha256": "d56915a7f1d8f78443c751892e4b88483ddb56920c6455e0a4941b9061a3aa20",
+        "boundary_output_stream": [
+          "11",
+          "00",
+          "10",
+          "11",
+          "00",
+          "01",
+          "10",
+          "11"
+        ],
+        "boundary_output_stream_set": [
+          "00",
+          "01",
+          "10",
+          "11"
+        ],
+        "horizon": 8,
+        "initial_row_sha256": "89b9a3ac91e12a6de22415e523b929839be8b9c36adbf9757ce637554f335580",
+        "initial_row_string": "0111000100010001000100010001000100010001000100010001000100010001",
+        "input_offsets": [
+          -1,
+          2
+        ],
+        "ring_size": 64,
+        "ring_spacetime_sha256": "0c577fe73c88d6e8ef78f693db287aba637a4f7adf888808bb2708ec91b72234",
+        "rule": 54,
+        "spacetime_cell_count": 18,
+        "spacetime_sha256": "42b9c503dd292f64549107b9bdbef475b1f75c4d9e249b276f99f442a3695793",
+        "window": {
+          "anchor": 1,
+          "v": 0,
+          "w": 2
+        },
+        "window_word_period": null,
+        "window_word_set": [
+          "00",
+          "01",
+          "10",
+          "11"
+        ],
+        "window_word_sha256": "90c1ee476ece798560f2fb670297d97ba1c7314b9aab5e233b29701fea402826",
+        "window_words": [
+          "11",
+          "00",
+          "10",
+          "11",
+          "00",
+          "01",
+          "10",
+          "11",
+          "00"
+        ]
+      },
+      "defect_cells_inside_window_by_t": [
+        2,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "defect_contained_all_times": false,
+      "minimal_word_period": null
+    },
+    "wide3_w3_v1_anchor0": {
+      "certificate": {
+        "background": "periodic ether background 0001 (see certificate.object.background)",
+        "boundary_input_sha256": "87f99c2ad30e2af640d17412a960a663200f56b63e1e54b0de57f2d4f3f1179e",
+        "boundary_input_stream": [
+          "10",
+          "10",
+          "10",
+          "10",
+          "10",
+          "10",
+          "10",
+          "10"
+        ],
+        "boundary_input_stream_set": [
+          "10"
+        ],
+        "boundary_output_sha256": "dc4b7df2e7b399da71c22a77d658eb4fb5593fe07af9384af599da0f7e4710b0",
+        "boundary_output_stream": [
+          "011",
+          "000",
+          "011",
+          "000",
+          "011",
+          "000",
+          "011",
+          "000"
+        ],
+        "boundary_output_stream_set": [
+          "000",
+          "011"
+        ],
+        "horizon": 8,
+        "initial_row_sha256": "89b9a3ac91e12a6de22415e523b929839be8b9c36adbf9757ce637554f335580",
+        "initial_row_string": "0111000100010001000100010001000100010001000100010001000100010001",
+        "input_offsets": [
+          3,
+          4
+        ],
+        "ring_size": 64,
+        "ring_spacetime_sha256": "0c577fe73c88d6e8ef78f693db287aba637a4f7adf888808bb2708ec91b72234",
+        "rule": 54,
+        "spacetime_cell_count": 27,
+        "spacetime_sha256": "8824be823998b23d1678c04dd61ea661d00076380f39893a461799e3c03f99aa",
+        "window": {
+          "anchor": 0,
+          "v": 1,
+          "w": 3
+        },
+        "window_word_period": 2,
+        "window_word_set": [
+          "000",
+          "011"
+        ],
+        "window_word_sha256": "5c786834b3a3b501cde730773882cc43d6857c2f0a5ae3d578395b41f23c0318",
+        "window_words": [
+          "011",
+          "000",
+          "011",
+          "000",
+          "011",
+          "000",
+          "011",
+          "000",
+          "011"
+        ]
+      },
+      "defect_cells_inside_window_by_t": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "defect_contained_all_times": true,
+      "minimal_word_period": 2
+    },
+    "wide4_w4_v1_anchor0": {
+      "certificate": {
+        "background": "periodic ether background 0001 (see certificate.object.background)",
+        "boundary_input_sha256": "97ca805f3379003023e39ea2e25f48b7ac3aeae58f5d7e41660829cdfb06ed51",
+        "boundary_input_stream": [
+          "00",
+          "01",
+          "00",
+          "01",
+          "00",
+          "01",
+          "00",
+          "01"
+        ],
+        "boundary_input_stream_set": [
+          "00",
+          "01"
+        ],
+        "boundary_output_sha256": "7b1bdf99eb5e3d0506a19a5e4fd836cc765b75edf2a65cac545accd74b33db29",
+        "boundary_output_stream": [
+          "0111",
+          "0001",
+          "0111",
+          "0001",
+          "0111",
+          "0001",
+          "0111",
+          "0001"
+        ],
+        "boundary_output_stream_set": [
+          "0001",
+          "0111"
+        ],
+        "horizon": 8,
+        "initial_row_sha256": "89b9a3ac91e12a6de22415e523b929839be8b9c36adbf9757ce637554f335580",
+        "initial_row_string": "0111000100010001000100010001000100010001000100010001000100010001",
+        "input_offsets": [
+          4,
+          5
+        ],
+        "ring_size": 64,
+        "ring_spacetime_sha256": "0c577fe73c88d6e8ef78f693db287aba637a4f7adf888808bb2708ec91b72234",
+        "rule": 54,
+        "spacetime_cell_count": 36,
+        "spacetime_sha256": "d0ce41321e0af10e28439d20aa85592828e705b31f03766e9c0d70f5e3a38cfb",
+        "window": {
+          "anchor": 0,
+          "v": 1,
+          "w": 4
+        },
+        "window_word_period": 2,
+        "window_word_set": [
+          "0001",
+          "0111"
+        ],
+        "window_word_sha256": "b60c563bdd3df8c00b6b258f69030f7e2f352c8eda26b345a265fca105fa8300",
+        "window_words": [
+          "0111",
+          "0001",
+          "0111",
+          "0001",
+          "0111",
+          "0001",
+          "0111",
+          "0001",
+          "0111"
+        ]
+      },
+      "defect_cells_inside_window_by_t": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "defect_contained_all_times": true,
+      "minimal_word_period": 2
+    },
+    "wrong_speed_v2": {
+      "certificate": {
+        "background": "periodic ether background 0001 (see certificate.object.background)",
+        "boundary_input_sha256": "885adf1fdb98fba07176890158ea4d859899217c572c1988268e5aeb6fb98b6d",
+        "boundary_input_stream": [
+          "100",
+          "011",
+          "001",
+          "110",
+          "100",
+          "011",
+          "001",
+          "110"
+        ],
+        "boundary_input_stream_set": [
+          "001",
+          "011",
+          "100",
+          "110"
+        ],
+        "boundary_output_sha256": "6da4b13b019fbfe693451d7f0dfe023bda6e7d3ec61def6ce9b6dd5092dbb013",
+        "boundary_output_stream": [
+          "11",
+          "01",
+          "10",
+          "01",
+          "00",
+          "11",
+          "10",
+          "01"
+        ],
+        "boundary_output_stream_set": [
+          "00",
+          "01",
+          "10",
+          "11"
+        ],
+        "horizon": 8,
+        "initial_row_sha256": "89b9a3ac91e12a6de22415e523b929839be8b9c36adbf9757ce637554f335580",
+        "initial_row_string": "0111000100010001000100010001000100010001000100010001000100010001",
+        "input_offsets": [
+          2,
+          3,
+          4
+        ],
+        "ring_size": 64,
+        "ring_spacetime_sha256": "0c577fe73c88d6e8ef78f693db287aba637a4f7adf888808bb2708ec91b72234",
+        "rule": 54,
+        "spacetime_cell_count": 18,
+        "spacetime_sha256": "c6f240a08fa3d22f86c3e8d3c94d23f4c63cf7e44062e4ddd0b6add05d19292c",
+        "window": {
+          "anchor": 1,
+          "v": 2,
+          "w": 2
+        },
+        "window_word_period": null,
+        "window_word_set": [
+          "00",
+          "01",
+          "10",
+          "11"
+        ],
+        "window_word_sha256": "0f4bb663e874dee8270bd22df15478cd8721ad604aeb0be08402bdd59caa4542",
+        "window_words": [
+          "11",
+          "01",
+          "10",
+          "01",
+          "00",
+          "11",
+          "10",
+          "01",
+          "00"
+        ]
+      },
+      "defect_cells_inside_window_by_t": [
+        2,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "defect_contained_all_times": false,
+      "minimal_word_period": null
+    },
+    "wrong_speed_vm1": {
+      "certificate": {
+        "background": "periodic ether background 0001 (see certificate.object.background)",
+        "boundary_input_sha256": "ebf0b2ce88420821e32428228c3c2612fcbdf3afada982378e814b11e66fd1fe",
+        "boundary_input_stream": [
+          "10",
+          "11",
+          "10",
+          "11",
+          "10",
+          "11",
+          "10",
+          "11"
+        ],
+        "boundary_input_stream_set": [
+          "10",
+          "11"
+        ],
+        "boundary_output_sha256": "97e0050909a3ad972b66da86edfa8cee6713a6a4282fca55e6d872f968e4370e",
+        "boundary_output_stream": [
+          "11",
+          "10",
+          "00",
+          "10",
+          "00",
+          "10",
+          "00",
+          "10"
+        ],
+        "boundary_output_stream_set": [
+          "00",
+          "10",
+          "11"
+        ],
+        "horizon": 8,
+        "initial_row_sha256": "89b9a3ac91e12a6de22415e523b929839be8b9c36adbf9757ce637554f335580",
+        "initial_row_string": "0111000100010001000100010001000100010001000100010001000100010001",
+        "input_offsets": [
+          -2,
+          -1
+        ],
+        "ring_size": 64,
+        "ring_spacetime_sha256": "0c577fe73c88d6e8ef78f693db287aba637a4f7adf888808bb2708ec91b72234",
+        "rule": 54,
+        "spacetime_cell_count": 18,
+        "spacetime_sha256": "2be1ec85594b1a90a7939becaa418f5d6d09e023983cc7a4cb588d92630ecb77",
+        "window": {
+          "anchor": 1,
+          "v": -1,
+          "w": 2
+        },
+        "window_word_period": null,
+        "window_word_set": [
+          "00",
+          "10",
+          "11"
+        ],
+        "window_word_sha256": "2ccc840265b97d8f41b80b4969afd8d9b68511b5f74f44d126c298987b7e62d0",
+        "window_words": [
+          "11",
+          "10",
+          "00",
+          "10",
+          "00",
+          "10",
+          "00",
+          "10",
+          "00"
+        ]
+      },
+      "defect_cells_inside_window_by_t": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "defect_contained_all_times": false,
+      "minimal_word_period": null
+    }
+  },
+  "background_cycles": {
+    "count": 5,
+    "cycles": [
+      {
+        "cycle_id": "s1_p1_0",
+        "cycle_words": [
+          "0"
+        ],
+        "spatial_period": 1,
+        "temporal_period": 1
+      },
+      {
+        "cycle_id": "s4_p2_0011",
+        "cycle_words": [
+          "0011",
+          "1100"
+        ],
+        "spatial_period": 4,
+        "temporal_period": 2
+      },
+      {
+        "cycle_id": "s4_p2_0110",
+        "cycle_words": [
+          "0110",
+          "1001"
+        ],
+        "spatial_period": 4,
+        "temporal_period": 2
+      },
+      {
+        "cycle_id": "s4_p4_0001",
+        "cycle_words": [
+          "0001",
+          "1011",
+          "0100",
+          "1110"
+        ],
+        "spatial_period": 4,
+        "temporal_period": 4
+      },
+      {
+        "cycle_id": "s4_p4_0010",
+        "cycle_words": [
+          "0010",
+          "0111",
+          "1000",
+          "1101"
+        ],
+        "spatial_period": 4,
+        "temporal_period": 4
+      }
+    ],
+    "ether_cycle": {
+      "cycle_id": "s4_p4_0001",
+      "cycle_words": [
+        "0001",
+        "1011",
+        "0100",
+        "1110"
+      ],
+      "spatial_period": 4,
+      "temporal_period": 4
+    }
+  },
+  "canonical_seed": {
+    "defect_seed_sites": [
+      1,
+      2
+    ],
+    "ether_row": "0001000100010001000100010001000100010001000100010001000100010001",
+    "initial_row_string": "0111000100010001000100010001000100010001000100010001000100010001",
+    "positions_by_t": [
+      [
+        1,
+        2,
+        3,
+        7,
+        11,
+        15,
+        19,
+        23,
+        27,
+        31,
+        35,
+        39,
+        43,
+        47,
+        51,
+        55,
+        59,
+        63
+      ],
+      [
+        0,
+        4,
+        6,
+        7,
+        8,
+        10,
+        11,
+        12,
+        14,
+        15,
+        16,
+        18,
+        19,
+        20,
+        22,
+        23,
+        24,
+        26,
+        27,
+        28,
+        30,
+        31,
+        32,
+        34,
+        35,
+        36,
+        38,
+        39,
+        40,
+        42,
+        43,
+        44,
+        46,
+        47,
+        48,
+        50,
+        51,
+        52,
+        54,
+        55,
+        56,
+        58,
+        59,
+        60,
+        62,
+        63
+      ],
+      [
+        1,
+        3,
+        4,
+        5,
+        9,
+        13,
+        17,
+        21,
+        25,
+        29,
+        33,
+        37,
+        41,
+        45,
+        49,
+        53,
+        57,
+        61
+      ],
+      [
+        0,
+        1,
+        2,
+        6,
+        8,
+        9,
+        10,
+        12,
+        13,
+        14,
+        16,
+        17,
+        18,
+        20,
+        21,
+        22,
+        24,
+        25,
+        26,
+        28,
+        29,
+        30,
+        32,
+        33,
+        34,
+        36,
+        37,
+        38,
+        40,
+        41,
+        42,
+        44,
+        45,
+        46,
+        48,
+        49,
+        50,
+        52,
+        53,
+        54,
+        56,
+        57,
+        58,
+        60,
+        61,
+        62
+      ],
+      [
+        3,
+        5,
+        6,
+        7,
+        11,
+        15,
+        19,
+        23,
+        27,
+        31,
+        35,
+        39,
+        43,
+        47,
+        51,
+        55,
+        59,
+        63
+      ],
+      [
+        0,
+        2,
+        3,
+        4,
+        8,
+        10,
+        11,
+        12,
+        14,
+        15,
+        16,
+        18,
+        19,
+        20,
+        22,
+        23,
+        24,
+        26,
+        27,
+        28,
+        30,
+        31,
+        32,
+        34,
+        35,
+        36,
+        38,
+        39,
+        40,
+        42,
+        43,
+        44,
+        46,
+        47,
+        48,
+        50,
+        51,
+        52,
+        54,
+        55,
+        56,
+        58,
+        59,
+        60,
+        62,
+        63
+      ],
+      [
+        1,
+        5,
+        7,
+        8,
+        9,
+        13,
+        17,
+        21,
+        25,
+        29,
+        33,
+        37,
+        41,
+        45,
+        49,
+        53,
+        57,
+        61
+      ],
+      [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6,
+        10,
+        12,
+        13,
+        14,
+        16,
+        17,
+        18,
+        20,
+        21,
+        22,
+        24,
+        25,
+        26,
+        28,
+        29,
+        30,
+        32,
+        33,
+        34,
+        36,
+        37,
+        38,
+        40,
+        41,
+        42,
+        44,
+        45,
+        46,
+        48,
+        49,
+        50,
+        52,
+        53,
+        54,
+        56,
+        57,
+        58,
+        60,
+        61,
+        62
+      ],
+      [
+        3,
+        7,
+        9,
+        10,
+        11,
+        15,
+        19,
+        23,
+        27,
+        31,
+        35,
+        39,
+        43,
+        47,
+        51,
+        55,
+        59,
+        63
+      ],
+      [
+        0,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        12,
+        14,
+        15,
+        16,
+        18,
+        19,
+        20,
+        22,
+        23,
+        24,
+        26,
+        27,
+        28,
+        30,
+        31,
+        32,
+        34,
+        35,
+        36,
+        38,
+        39,
+        40,
+        42,
+        43,
+        44,
+        46,
+        47,
+        48,
+        50,
+        51,
+        52,
+        54,
+        55,
+        56,
+        58,
+        59,
+        60,
+        62,
+        63
+      ],
+      [
+        1,
+        5,
+        9,
+        11,
+        12,
+        13,
+        17,
+        21,
+        25,
+        29,
+        33,
+        37,
+        41,
+        45,
+        49,
+        53,
+        57,
+        61
+      ],
+      [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6,
+        8,
+        9,
+        10,
+        14,
+        16,
+        17,
+        18,
+        20,
+        21,
+        22,
+        24,
+        25,
+        26,
+        28,
+        29,
+        30,
+        32,
+        33,
+        34,
+        36,
+        37,
+        38,
+        40,
+        41,
+        42,
+        44,
+        45,
+        46,
+        48,
+        49,
+        50,
+        52,
+        53,
+        54,
+        56,
+        57,
+        58,
+        60,
+        61,
+        62
+      ],
+      [
+        3,
+        7,
+        11,
+        13,
+        14,
+        15,
+        19,
+        23,
+        27,
+        31,
+        35,
+        39,
+        43,
+        47,
+        51,
+        55,
+        59,
+        63
+      ],
+      [
+        0,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        10,
+        11,
+        12,
+        16,
+        18,
+        19,
+        20,
+        22,
+        23,
+        24,
+        26,
+        27,
+        28,
+        30,
+        31,
+        32,
+        34,
+        35,
+        36,
+        38,
+        39,
+        40,
+        42,
+        43,
+        44,
+        46,
+        47,
+        48,
+        50,
+        51,
+        52,
+        54,
+        55,
+        56,
+        58,
+        59,
+        60,
+        62,
+        63
+      ],
+      [
+        1,
+        5,
+        9,
+        13,
+        15,
+        16,
+        17,
+        21,
+        25,
+        29,
+        33,
+        37,
+        41,
+        45,
+        49,
+        53,
+        57,
+        61
+      ],
+      [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6,
+        8,
+        9,
+        10,
+        12,
+        13,
+        14,
+        18,
+        20,
+        21,
+        22,
+        24,
+        25,
+        26,
+        28,
+        29,
+        30,
+        32,
+        33,
+        34,
+        36,
+        37,
+        38,
+        40,
+        41,
+        42,
+        44,
+        45,
+        46,
+        48,
+        49,
+        50,
+        52,
+        53,
+        54,
+        56,
+        57,
+        58,
+        60,
+        61,
+        62
+      ],
+      [
+        3,
+        7,
+        11,
+        15,
+        17,
+        18,
+        19,
+        23,
+        27,
+        31,
+        35,
+        39,
+        43,
+        47,
+        51,
+        55,
+        59,
+        63
+      ],
+      [
+        0,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        10,
+        11,
+        12,
+        14,
+        15,
+        16,
+        20,
+        22,
+        23,
+        24,
+        26,
+        27,
+        28,
+        30,
+        31,
+        32,
+        34,
+        35,
+        36,
+        38,
+        39,
+        40,
+        42,
+        43,
+        44,
+        46,
+        47,
+        48,
+        50,
+        51,
+        52,
+        54,
+        55,
+        56,
+        58,
+        59,
+        60,
+        62,
+        63
+      ],
+      [
+        1,
+        5,
+        9,
+        13,
+        17,
+        19,
+        20,
+        21,
+        25,
+        29,
+        33,
+        37,
+        41,
+        45,
+        49,
+        53,
+        57,
+        61
+      ],
+      [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6,
+        8,
+        9,
+        10,
+        12,
+        13,
+        14,
+        16,
+        17,
+        18,
+        22,
+        24,
+        25,
+        26,
+        28,
+        29,
+        30,
+        32,
+        33,
+        34,
+        36,
+        37,
+        38,
+        40,
+        41,
+        42,
+        44,
+        45,
+        46,
+        48,
+        49,
+        50,
+        52,
+        53,
+        54,
+        56,
+        57,
+        58,
+        60,
+        61,
+        62
+      ],
+      [
+        3,
+        7,
+        11,
+        15,
+        19,
+        21,
+        22,
+        23,
+        27,
+        31,
+        35,
+        39,
+        43,
+        47,
+        51,
+        55,
+        59,
+        63
+      ]
+    ],
+    "ring_size": 64,
+    "row_sha256": "89b9a3ac91e12a6de22415e523b929839be8b9c36adbf9757ce637554f335580"
+  },
+  "certificate": {
+    "long_horizon_input_constant": true,
+    "long_horizon_word_alternates": true,
+    "object": {
+      "background": {
+        "cycle_id": "s4_p4_0001",
+        "cycle_words": [
+          "0001",
+          "1011",
+          "0100",
+          "1110"
+        ],
+        "phase": 0,
+        "spatial_period": 4,
+        "t0_word": "0001",
+        "temporal_period": 4
+      },
+      "boundary_input_sequence": [
+        "10",
+        "10",
+        "10",
+        "10",
+        "10",
+        "10",
+        "10",
+        "10",
+        "10",
+        "10",
+        "10",
+        "10",
+        "10",
+        "10",
+        "10",
+        "10",
+        "10",
+        "10",
+        "10",
+        "10"
+      ],
+      "boundary_output_sequence": [
+        "11",
+        "00",
+        "11",
+        "00",
+        "11",
+        "00",
+        "11",
+        "00",
+        "11",
+        "00",
+        "11",
+        "00",
+        "11",
+        "00",
+        "11",
+        "00",
+        "11",
+        "00",
+        "11",
+        "00"
+      ],
+      "defect": {
+        "anchor_at_t0": 1,
+        "defect_cell_count": 2,
+        "defect_sizes_by_t": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "displacement": 1,
+        "period": 1,
+        "phase_at_t0": 0,
+        "shape_offsets_by_phase": [
+          [
+            0,
+            1
+          ]
+        ],
+        "velocity": "1",
+        "velocity_den": 1,
+        "velocity_num": 1
+      },
+      "name": "rule54_right_glider",
+      "selection_criterion": "discovery-derived: minimal contiguous comoving window covering every discovered defect cell at every observed time (no shape/velocity hardcoded)",
+      "window": {
+        "anchor": 1,
+        "v": 1,
+        "w": 2
+      },
+      "window_word_period": 2,
+      "window_word_sequence": [
+        "11",
+        "00",
+        "11",
+        "00",
+        "11",
+        "00",
+        "11",
+        "00",
+        "11",
+        "00",
+        "11",
+        "00",
+        "11",
+        "00",
+        "11",
+        "00",
+        "11",
+        "00",
+        "11",
+        "00",
+        "11"
+      ]
+    },
+    "region": {
+      "background": "periodic ether background 0001 (see certificate.object.background)",
+      "boundary_input_sha256": "7fbf5e11d80445bba73d504518a3b810b2ea1759a29e6f72bf9e9fe952e8467a",
+      "boundary_input_stream": [
+        "10",
+        "10",
+        "10",
+        "10",
+        "10",
+        "10",
+        "10",
+        "10",
+        "10",
+        "10",
+        "10",
+        "10",
+        "10",
+        "10",
+        "10",
+        "10",
+        "10",
+        "10",
+        "10",
+        "10"
+      ],
+      "boundary_input_stream_set": [
+        "10"
+      ],
+      "boundary_output_sha256": "ac7233b4402ccb637d00bb8a8a6c385420800b5713c2814e580e5ea377ea784a",
+      "boundary_output_stream": [
+        "11",
+        "00",
+        "11",
+        "00",
+        "11",
+        "00",
+        "11",
+        "00",
+        "11",
+        "00",
+        "11",
+        "00",
+        "11",
+        "00",
+        "11",
+        "00",
+        "11",
+        "00",
+        "11",
+        "00"
+      ],
+      "boundary_output_stream_set": [
+        "00",
+        "11"
+      ],
+      "horizon": 20,
+      "initial_row_sha256": "89b9a3ac91e12a6de22415e523b929839be8b9c36adbf9757ce637554f335580",
+      "initial_row_string": "0111000100010001000100010001000100010001000100010001000100010001",
+      "input_offsets": [
+        2,
+        3
+      ],
+      "ring_size": 64,
+      "ring_spacetime_sha256": "86abc7ec659f80c1652eaaf3b4ad34f003782e46ec8da834ff58811471477ec1",
+      "rule": 54,
+      "spacetime_cell_count": 42,
+      "spacetime_sha256": "2350cbce7a2668190982e01772c705c90fac00594b0ea2934a136a37a5568eb1",
+      "window": {
+        "anchor": 1,
+        "v": 1,
+        "w": 2
+      },
+      "window_word_period": 2,
+      "window_word_set": [
+        "00",
+        "11"
+      ],
+      "window_word_sha256": "61afe0d8025864013457d2c4fdefe832cada65fa882e417bd34d581efcc811bb",
+      "window_words": [
+        "11",
+        "00",
+        "11",
+        "00",
+        "11",
+        "00",
+        "11",
+        "00",
+        "11",
+        "00",
+        "11",
+        "00",
+        "11",
+        "00",
+        "11",
+        "00",
+        "11",
+        "00",
+        "11",
+        "00",
+        "11"
+      ]
+    },
+    "velocity_refutation_table": [
+      {
+        "D0": [
+          1,
+          2
+        ],
+        "D1": [
+          2,
+          3
+        ],
+        "matches": false,
+        "matches_expected_true_speed": true,
+        "shifted_D0_by_v": [
+          0,
+          63
+        ],
+        "v": -2
+      },
+      {
+        "D0": [
+          1,
+          2
+        ],
+        "D1": [
+          2,
+          3
+        ],
+        "matches": false,
+        "matches_expected_true_speed": true,
+        "shifted_D0_by_v": [
+          0,
+          1
+        ],
+        "v": -1
+      },
+      {
+        "D0": [
+          1,
+          2
+        ],
+        "D1": [
+          2,
+          3
+        ],
+        "matches": false,
+        "matches_expected_true_speed": true,
+        "shifted_D0_by_v": [
+          1,
+          2
+        ],
+        "v": 0
+      },
+      {
+        "D0": [
+          1,
+          2
+        ],
+        "D1": [
+          2,
+          3
+        ],
+        "matches": true,
+        "matches_expected_true_speed": true,
+        "shifted_D0_by_v": [
+          2,
+          3
+        ],
+        "v": 1
+      },
+      {
+        "D0": [
+          1,
+          2
+        ],
+        "D1": [
+          2,
+          3
+        ],
+        "matches": false,
+        "matches_expected_true_speed": true,
+        "shifted_D0_by_v": [
+          3,
+          4
+        ],
+        "v": 2
+      }
+    ]
+  },
+  "controls": {
+    "random_rule110_seed101": {
+      "accepted_backgrounds": [],
+      "accepted_bounded_defect_count": 0,
+      "background_only_count": 0,
+      "best_candidate_max_defect_cells": 38,
+      "candidate_background_count": 5,
+      "initial_row_sha256": "0d7d77de26b5514c952ec115506c1530a09d115eafa89b8a172fc88390db847b",
+      "initial_row_string": "0111101000100111100101010100011110110111011100100100000101010111",
+      "kind": "deterministic pseudo-random row",
+      "moving_object_count": 0,
+      "object_count": 0,
+      "rejected": true,
+      "ring_size": 64,
+      "rule": 110,
+      "seed": 101
+    },
+    "random_rule110_seed102": {
+      "accepted_backgrounds": [],
+      "accepted_bounded_defect_count": 0,
+      "background_only_count": 0,
+      "best_candidate_max_defect_cells": 37,
+      "candidate_background_count": 5,
+      "initial_row_sha256": "16f7a9331d7dcf8f7c61a84a9b7b0deab6a050dd9a10f0e0c5a736157915063d",
+      "initial_row_string": "1110111100110001011010011101011010100111000010101111111001110100",
+      "kind": "deterministic pseudo-random row",
+      "moving_object_count": 0,
+      "object_count": 0,
+      "rejected": true,
+      "ring_size": 64,
+      "rule": 110,
+      "seed": 102
+    },
+    "random_rule110_seed103": {
+      "accepted_backgrounds": [],
+      "accepted_bounded_defect_count": 0,
+      "background_only_count": 0,
+      "best_candidate_max_defect_cells": 37,
+      "candidate_background_count": 5,
+      "initial_row_sha256": "3c8f8008e58dfe6145b0fc11965d75ee0f92f8bfc95472a38ad4bc1d3c347c11",
+      "initial_row_string": "1110000000101101100000100000100100100100010111110110010110101010",
+      "kind": "deterministic pseudo-random row",
+      "moving_object_count": 0,
+      "object_count": 0,
+      "rejected": true,
+      "ring_size": 64,
+      "rule": 110,
+      "seed": 103
+    },
+    "random_rule54_seed101": {
+      "accepted_backgrounds": [],
+      "accepted_bounded_defect_count": 0,
+      "background_only_count": 0,
+      "best_candidate_max_defect_cells": 32,
+      "candidate_background_count": 13,
+      "initial_row_sha256": "0d7d77de26b5514c952ec115506c1530a09d115eafa89b8a172fc88390db847b",
+      "initial_row_string": "0111101000100111100101010100011110110111011100100100000101010111",
+      "kind": "deterministic pseudo-random row",
+      "moving_object_count": 0,
+      "object_count": 0,
+      "rejected": true,
+      "ring_size": 64,
+      "rule": 54,
+      "seed": 101
+    },
+    "random_rule54_seed102": {
+      "accepted_backgrounds": [],
+      "accepted_bounded_defect_count": 0,
+      "background_only_count": 0,
+      "best_candidate_max_defect_cells": 36,
+      "candidate_background_count": 13,
+      "initial_row_sha256": "16f7a9331d7dcf8f7c61a84a9b7b0deab6a050dd9a10f0e0c5a736157915063d",
+      "initial_row_string": "1110111100110001011010011101011010100111000010101111111001110100",
+      "kind": "deterministic pseudo-random row",
+      "moving_object_count": 0,
+      "object_count": 0,
+      "rejected": true,
+      "ring_size": 64,
+      "rule": 54,
+      "seed": 102
+    },
+    "random_rule54_seed103": {
+      "accepted_backgrounds": [],
+      "accepted_bounded_defect_count": 0,
+      "background_only_count": 0,
+      "best_candidate_max_defect_cells": 32,
+      "candidate_background_count": 13,
+      "initial_row_sha256": "3c8f8008e58dfe6145b0fc11965d75ee0f92f8bfc95472a38ad4bc1d3c347c11",
+      "initial_row_string": "1110000000101101100000100000100100100100010111110110010110101010",
+      "kind": "deterministic pseudo-random row",
+      "moving_object_count": 0,
+      "object_count": 0,
+      "rejected": true,
+      "ring_size": 64,
+      "rule": 54,
+      "seed": 103
+    },
+    "random_rule90_seed101": {
+      "accepted_backgrounds": [],
+      "accepted_bounded_defect_count": 0,
+      "background_only_count": 0,
+      "best_candidate_max_defect_cells": 38,
+      "candidate_background_count": 4,
+      "initial_row_sha256": "0d7d77de26b5514c952ec115506c1530a09d115eafa89b8a172fc88390db847b",
+      "initial_row_string": "0111101000100111100101010100011110110111011100100100000101010111",
+      "kind": "deterministic pseudo-random row",
+      "moving_object_count": 0,
+      "object_count": 0,
+      "rejected": true,
+      "ring_size": 64,
+      "rule": 90,
+      "seed": 101
+    },
+    "random_rule90_seed102": {
+      "accepted_backgrounds": [],
+      "accepted_bounded_defect_count": 0,
+      "background_only_count": 0,
+      "best_candidate_max_defect_cells": 37,
+      "candidate_background_count": 4,
+      "initial_row_sha256": "16f7a9331d7dcf8f7c61a84a9b7b0deab6a050dd9a10f0e0c5a736157915063d",
+      "initial_row_string": "1110111100110001011010011101011010100111000010101111111001110100",
+      "kind": "deterministic pseudo-random row",
+      "moving_object_count": 0,
+      "object_count": 0,
+      "rejected": true,
+      "ring_size": 64,
+      "rule": 90,
+      "seed": 102
+    },
+    "random_rule90_seed103": {
+      "accepted_backgrounds": [],
+      "accepted_bounded_defect_count": 0,
+      "background_only_count": 0,
+      "best_candidate_max_defect_cells": 38,
+      "candidate_background_count": 4,
+      "initial_row_sha256": "3c8f8008e58dfe6145b0fc11965d75ee0f92f8bfc95472a38ad4bc1d3c347c11",
+      "initial_row_string": "1110000000101101100000100000100100100100010111110110010110101010",
+      "kind": "deterministic pseudo-random row",
+      "moving_object_count": 0,
+      "object_count": 0,
+      "rejected": true,
+      "ring_size": 64,
+      "rule": 90,
+      "seed": 103
+    },
+    "rule54_0011_background_perturbed": {
+      "accepted_backgrounds": [],
+      "accepted_bounded_defect_count": 0,
+      "background_only_count": 0,
+      "best_candidate_max_defect_cells": 18,
+      "candidate_background_count": 13,
+      "initial_row_sha256": "1843f0e1eca95ed79e99c1d8bfff3bdcafa85c2a29b9a4b8f5cabd5cfcdbffb9",
+      "initial_row_string": "1011001100110011001100110011001100110011001100110011001100110011",
+      "kind": "alternative periodic background with localized perturbation",
+      "moving_object_count": 0,
+      "object_count": 0,
+      "rejected": true,
+      "ring_size": 64,
+      "rule": 54
+    },
+    "rule54_all_zero_ring": {
+      "accepted_backgrounds": [],
+      "accepted_bounded_defect_count": 0,
+      "background_only_count": 1,
+      "best_candidate_max_defect_cells": 0,
+      "candidate_background_count": 13,
+      "initial_row_sha256": "827d096d92f3deeaa0e8070d79f45beb176768e57a958a1cd325f5f4b754b048",
+      "initial_row_string": "0000000000000000000000000000000000000000000000000000000000000000",
+      "kind": "zero background",
+      "moving_object_count": 0,
+      "object_count": 0,
+      "rejected": true,
+      "ring_size": 64,
+      "rule": 54
+    },
+    "rule54_ether_only": {
+      "accepted_backgrounds": [],
+      "accepted_bounded_defect_count": 0,
+      "background_only_count": 1,
+      "best_candidate_max_defect_cells": 0,
+      "candidate_background_count": 13,
+      "initial_row_sha256": "2e53d4c089687ab312cb9c90701158f45fc43112274b98888bb827cc9c03a398",
+      "initial_row_string": "0001000100010001000100010001000100010001000100010001000100010001",
+      "kind": "background only",
+      "moving_object_count": 0,
+      "object_count": 0,
+      "rejected": true,
+      "ring_size": 64,
+      "rule": 54
+    },
+    "rule54_zero_bg_defect_seed": {
+      "accepted_backgrounds": [],
+      "accepted_bounded_defect_count": 0,
+      "background_only_count": 0,
+      "best_candidate_max_defect_cells": 30,
+      "candidate_background_count": 13,
+      "initial_row_sha256": "6c9952d798de56a93855539357db375b26e17a93f08e511e81df2b6d30ecb8b8",
+      "initial_row_string": "0110000000000000000000000000000000000000000000000000000000000000",
+      "kind": "same perturbation without ether background",
+      "moving_object_count": 0,
+      "object_count": 0,
+      "rejected": true,
+      "ring_size": 64,
+      "rule": 54
+    }
+  },
+  "discovery": {
+    "accepted_bounded_defect_count": 1,
+    "accepted_bounded_defects": [
+      {
+        "background_t0_word": "0001",
+        "cycle_id": "s4_p4_0001",
+        "defect_sizes_by_t": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "max_defect_cells": 2,
+        "min_defect_cells": 2,
+        "phase": 0,
+        "spatial_period": 4,
+        "temporal_period": 4,
+        "total_defect_cells": 42
+      }
+    ],
+    "background_only_count": 0,
+    "candidate_background_count": 13,
+    "candidate_backgrounds": [
+      {
+        "background_only": false,
+        "background_t0_word": "0001",
+        "bounded": true,
+        "cycle_id": "s4_p4_0001",
+        "max_defect_cells": 2,
+        "phase": 0,
+        "spatial_period": 4,
+        "temporal_period": 4,
+        "total_defect_cells": 42
+      },
+      {
+        "background_only": false,
+        "background_t0_word": "0111",
+        "bounded": false,
+        "cycle_id": "s4_p4_0010",
+        "max_defect_cells": 30,
+        "phase": 1,
+        "spatial_period": 4,
+        "temporal_period": 4,
+        "total_defect_cells": 630
+      },
+      {
+        "background_only": false,
+        "background_t0_word": "0100",
+        "bounded": false,
+        "cycle_id": "s4_p4_0001",
+        "max_defect_cells": 32,
+        "phase": 2,
+        "spatial_period": 4,
+        "temporal_period": 4,
+        "total_defect_cells": 672
+      },
+      {
+        "background_only": false,
+        "background_t0_word": "1101",
+        "bounded": false,
+        "cycle_id": "s4_p4_0010",
+        "max_defect_cells": 32,
+        "phase": 3,
+        "spatial_period": 4,
+        "temporal_period": 4,
+        "total_defect_cells": 672
+      },
+      {
+        "background_only": false,
+        "background_t0_word": "0010",
+        "bounded": false,
+        "cycle_id": "s4_p4_0010",
+        "max_defect_cells": 34,
+        "phase": 0,
+        "spatial_period": 4,
+        "temporal_period": 4,
+        "total_defect_cells": 692
+      },
+      {
+        "background_only": false,
+        "background_t0_word": "1000",
+        "bounded": false,
+        "cycle_id": "s4_p4_0010",
+        "max_defect_cells": 34,
+        "phase": 2,
+        "spatial_period": 4,
+        "temporal_period": 4,
+        "total_defect_cells": 694
+      },
+      {
+        "background_only": false,
+        "background_t0_word": "0",
+        "bounded": false,
+        "cycle_id": "s1_p1_0",
+        "max_defect_cells": 46,
+        "phase": 0,
+        "spatial_period": 1,
+        "temporal_period": 1,
+        "total_defect_cells": 658
+      },
+      {
+        "background_only": false,
+        "background_t0_word": "0011",
+        "bounded": false,
+        "cycle_id": "s4_p2_0011",
+        "max_defect_cells": 48,
+        "phase": 0,
+        "spatial_period": 4,
+        "temporal_period": 2,
+        "total_defect_cells": 656
+      },
+      {
+        "background_only": false,
+        "background_t0_word": "0110",
+        "bounded": false,
+        "cycle_id": "s4_p2_0110",
+        "max_defect_cells": 48,
+        "phase": 0,
+        "spatial_period": 4,
+        "temporal_period": 2,
+        "total_defect_cells": 686
+      },
+      {
+        "background_only": false,
+        "background_t0_word": "1100",
+        "bounded": false,
+        "cycle_id": "s4_p2_0011",
+        "max_defect_cells": 48,
+        "phase": 1,
+        "spatial_period": 4,
+        "temporal_period": 2,
+        "total_defect_cells": 688
+      },
+      {
+        "background_only": false,
+        "background_t0_word": "1001",
+        "bounded": false,
+        "cycle_id": "s4_p2_0110",
+        "max_defect_cells": 48,
+        "phase": 1,
+        "spatial_period": 4,
+        "temporal_period": 2,
+        "total_defect_cells": 658
+      },
+      {
+        "background_only": false,
+        "background_t0_word": "1011",
+        "bounded": false,
+        "cycle_id": "s4_p4_0001",
+        "max_defect_cells": 62,
+        "phase": 1,
+        "spatial_period": 4,
+        "temporal_period": 4,
+        "total_defect_cells": 972
+      },
+      {
+        "background_only": false,
+        "background_t0_word": "1110",
+        "bounded": false,
+        "cycle_id": "s4_p4_0001",
+        "max_defect_cells": 62,
+        "phase": 3,
+        "spatial_period": 4,
+        "temporal_period": 4,
+        "total_defect_cells": 1002
+      }
+    ],
+    "cycle_count": 5,
+    "moving_objects": [
+      {
+        "background_t0_word": "0001",
+        "cycle_id": "s4_p4_0001",
+        "defect_sets": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            10,
+            11
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            12,
+            13
+          ],
+          [
+            13,
+            14
+          ],
+          [
+            14,
+            15
+          ],
+          [
+            15,
+            16
+          ],
+          [
+            16,
+            17
+          ],
+          [
+            17,
+            18
+          ],
+          [
+            18,
+            19
+          ],
+          [
+            19,
+            20
+          ],
+          [
+            20,
+            21
+          ],
+          [
+            21,
+            22
+          ]
+        ],
+        "defect_sizes_by_t": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "max_defect_cells": 2,
+        "motion": {
+          "anchor_at_t0": 1,
+          "defect_size_max": 2,
+          "defect_size_min": 2,
+          "displacement": 1,
+          "integer_velocity": true,
+          "max_abs_displacement": 6,
+          "max_defect_period": 4,
+          "moving": true,
+          "period": 1,
+          "shape_offsets_by_phase": [
+            [
+              0,
+              1
+            ]
+          ],
+          "shapes_consistent": true,
+          "velocity": "1",
+          "velocity_den": 1,
+          "velocity_num": 1
+        },
+        "moving": true,
+        "phase": 0,
+        "proposed_window": {
+          "anchor": 1,
+          "boundary_input_stream": [
+            "10",
+            "10",
+            "10",
+            "10",
+            "10",
+            "10",
+            "10",
+            "10",
+            "10",
+            "10",
+            "10",
+            "10",
+            "10",
+            "10",
+            "10",
+            "10",
+            "10",
+            "10",
+            "10",
+            "10"
+          ],
+          "boundary_input_stream_set": [
+            "10"
+          ],
+          "boundary_output_stream": [
+            "11",
+            "00",
+            "11",
+            "00",
+            "11",
+            "00",
+            "11",
+            "00",
+            "11",
+            "00",
+            "11",
+            "00",
+            "11",
+            "00",
+            "11",
+            "00",
+            "11",
+            "00",
+            "11",
+            "00"
+          ],
+          "boundary_output_stream_set": [
+            "00",
+            "11"
+          ],
+          "defect_contained_all_times": true,
+          "found": true,
+          "input_offsets": [
+            2,
+            3
+          ],
+          "integer_speed": true,
+          "v": 1,
+          "w": 2,
+          "window_word_period": 2,
+          "window_word_set": [
+            "00",
+            "11"
+          ],
+          "window_words": [
+            "11",
+            "00",
+            "11",
+            "00",
+            "11",
+            "00",
+            "11",
+            "00",
+            "11",
+            "00",
+            "11",
+            "00",
+            "11",
+            "00",
+            "11",
+            "00",
+            "11",
+            "00",
+            "11",
+            "00",
+            "11"
+          ]
+        },
+        "spatial_period": 4,
+        "temporal_period": 4
+      }
+    ],
+    "objects": [
+      {
+        "background_t0_word": "0001",
+        "cycle_id": "s4_p4_0001",
+        "defect_sets": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            10,
+            11
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            12,
+            13
+          ],
+          [
+            13,
+            14
+          ],
+          [
+            14,
+            15
+          ],
+          [
+            15,
+            16
+          ],
+          [
+            16,
+            17
+          ],
+          [
+            17,
+            18
+          ],
+          [
+            18,
+            19
+          ],
+          [
+            19,
+            20
+          ],
+          [
+            20,
+            21
+          ],
+          [
+            21,
+            22
+          ]
+        ],
+        "defect_sizes_by_t": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "max_defect_cells": 2,
+        "motion": {
+          "anchor_at_t0": 1,
+          "defect_size_max": 2,
+          "defect_size_min": 2,
+          "displacement": 1,
+          "integer_velocity": true,
+          "max_abs_displacement": 6,
+          "max_defect_period": 4,
+          "moving": true,
+          "period": 1,
+          "shape_offsets_by_phase": [
+            [
+              0,
+              1
+            ]
+          ],
+          "shapes_consistent": true,
+          "velocity": "1",
+          "velocity_den": 1,
+          "velocity_num": 1
+        },
+        "moving": true,
+        "phase": 0,
+        "proposed_window": {
+          "anchor": 1,
+          "boundary_input_stream": [
+            "10",
+            "10",
+            "10",
+            "10",
+            "10",
+            "10",
+            "10",
+            "10",
+            "10",
+            "10",
+            "10",
+            "10",
+            "10",
+            "10",
+            "10",
+            "10",
+            "10",
+            "10",
+            "10",
+            "10"
+          ],
+          "boundary_input_stream_set": [
+            "10"
+          ],
+          "boundary_output_stream": [
+            "11",
+            "00",
+            "11",
+            "00",
+            "11",
+            "00",
+            "11",
+            "00",
+            "11",
+            "00",
+            "11",
+            "00",
+            "11",
+            "00",
+            "11",
+            "00",
+            "11",
+            "00",
+            "11",
+            "00"
+          ],
+          "boundary_output_stream_set": [
+            "00",
+            "11"
+          ],
+          "defect_contained_all_times": true,
+          "found": true,
+          "input_offsets": [
+            2,
+            3
+          ],
+          "integer_speed": true,
+          "v": 1,
+          "w": 2,
+          "window_word_period": 2,
+          "window_word_set": [
+            "00",
+            "11"
+          ],
+          "window_words": [
+            "11",
+            "00",
+            "11",
+            "00",
+            "11",
+            "00",
+            "11",
+            "00",
+            "11",
+            "00",
+            "11",
+            "00",
+            "11",
+            "00",
+            "11",
+            "00",
+            "11",
+            "00",
+            "11",
+            "00",
+            "11"
+          ]
+        },
+        "spatial_period": 4,
+        "temporal_period": 4
+      }
+    ],
+    "static_objects": []
+  },
+  "environment": {
+    "actual_boundary_input_stream": [
+      "10",
+      "10",
+      "10",
+      "10",
+      "10",
+      "10",
+      "10",
+      "10",
+      "10",
+      "10",
+      "10",
+      "10",
+      "10",
+      "10",
+      "10",
+      "10",
+      "10",
+      "10",
+      "10",
+      "10"
+    ],
+    "actual_boundary_input_stream_set": [
+      "10"
+    ],
+    "constant_input_orbits_from_initial_state": {
+      "00": {
+        "last_state_after_8_steps": "01",
+        "period_of_8_step_sequence": 2,
+        "state_sequence": [
+          "11",
+          "01",
+          "11",
+          "01",
+          "11",
+          "01",
+          "11",
+          "01"
+        ],
+        "state_set": [
+          "01",
+          "11"
+        ],
+        "tail_constant_last_3": false
+      },
+      "01": {
+        "last_state_after_8_steps": "01",
+        "period_of_8_step_sequence": 2,
+        "state_sequence": [
+          "11",
+          "01",
+          "11",
+          "01",
+          "11",
+          "01",
+          "11",
+          "01"
+        ],
+        "state_set": [
+          "01",
+          "11"
+        ],
+        "tail_constant_last_3": false
+      },
+      "10": {
+        "last_state_after_8_steps": "00",
+        "period_of_8_step_sequence": 2,
+        "state_sequence": [
+          "11",
+          "00",
+          "11",
+          "00",
+          "11",
+          "00",
+          "11",
+          "00"
+        ],
+        "state_set": [
+          "00",
+          "11"
+        ],
+        "tail_constant_last_3": false
+      },
+      "11": {
+        "last_state_after_8_steps": "10",
+        "period_of_8_step_sequence": null,
+        "state_sequence": [
+          "11",
+          "00",
+          "10",
+          "10",
+          "10",
+          "10",
+          "10",
+          "10"
+        ],
+        "state_set": [
+          "00",
+          "10",
+          "11"
+        ],
+        "tail_constant_last_3": true
+      }
+    },
+    "declared_external_input_offsets": [
+      2,
+      3
+    ],
+    "input_offsets_nonnegative": true,
+    "zero_background_same_perturbation": {
+      "accepted_bounded_defect_count": 0,
+      "best_candidate_max_defect_cells": 30,
+      "object_count": 0,
+      "ones_count_by_t": [
+        2,
+        2,
+        6,
+        2,
+        6,
+        4,
+        12,
+        4,
+        12,
+        6,
+        18,
+        6,
+        18,
+        8,
+        24,
+        8,
+        24,
+        10,
+        30,
+        10,
+        30
+      ],
+      "rejected": true,
+      "seed_sites": [
+        1,
+        2
+      ]
+    }
+  },
+  "lane": "round9_object_rule54",
+  "model": {
+    "background": "spatially periodic word on a temporal cycle of the rule",
+    "boundary_model": "external input at step t = row bits in backward-cone(W_{t+1}) minus W_t; backward cone radius 1 per ECA convention",
+    "cost_vector_separate": [
+      "q_minimal_states",
+      "state_bits",
+      "input_bits_per_step",
+      "output_bits_per_step",
+      "interface_bits_per_step",
+      "transition_entries",
+      "program_bits_table_encoding",
+      "clock_bits_declared",
+      "initial_state_bits",
+      "full_window_retained_bits"
+    ],
+    "defect": "D_t = {i : rows[t][i] != B_t[i mod s]}",
+    "formula_checks": [
+      {
+        "formula": 0,
+        "match": true,
+        "out": 0,
+        "triple": "000"
+      },
+      {
+        "formula": 1,
+        "match": true,
+        "out": 1,
+        "triple": "001"
+      },
+      {
+        "formula": 1,
+        "match": true,
+        "out": 1,
+        "triple": "010"
+      },
+      {
+        "formula": 0,
+        "match": true,
+        "out": 0,
+        "triple": "011"
+      },
+      {
+        "formula": 1,
+        "match": true,
+        "out": 1,
+        "triple": "100"
+      },
+      {
+        "formula": 1,
+        "match": true,
+        "out": 1,
+        "triple": "101"
+      },
+      {
+        "formula": 0,
+        "match": true,
+        "out": 0,
+        "triple": "110"
+      },
+      {
+        "formula": 0,
+        "match": true,
+        "out": 0,
+        "triple": "111"
+      }
+    ],
+    "output_conventions": [
+      "window_word",
+      "leading_bit",
+      "trailing_bit"
+    ],
+    "ring": "periodic ring of declared length N; exact integer wraparound",
+    "rule54_formula": "(l | h) ^ c",
+    "rule_convention": "f_R(l,c,h) = (R >> (4*l + 2*c + h)) & 1",
+    "transducer": "deterministic Moore machine: state=window word, input=external bits, output=declared readout",
+    "window": "W_t = [anchor + v*t, anchor + v*t + w - 1] mod N"
+  },
+  "on_trajectory": {
+    "behavioral_state_bits": 2,
+    "observed_window_word_period": 2,
+    "observed_window_word_set": [
+      "00",
+      "11"
+    ],
+    "observed_window_words": [
+      "11",
+      "00",
+      "11",
+      "00",
+      "11",
+      "00",
+      "11",
+      "00",
+      "11",
+      "00",
+      "11",
+      "00",
+      "11",
+      "00",
+      "11",
+      "00",
+      "11",
+      "00",
+      "11",
+      "00",
+      "11"
+    ],
+    "reachable_state_count": 4,
+    "visited_state_bits": 1,
+    "visited_state_count": 2,
+    "visited_states_are_reachable": true
+  },
+  "rule": 54,
+  "scope": {
+    "caps": {
+      "candidate_velocities": [
+        -2,
+        -1,
+        0,
+        1,
+        2
+      ],
+      "horizon": 20,
+      "max_abs_displacement": 6,
+      "max_defect_cells": 4,
+      "max_defect_period": 4,
+      "max_spatial_period": 4,
+      "max_temporal_period": 4,
+      "max_window_period": 4,
+      "negative_control_random_seeds": [
+        101,
+        102,
+        103
+      ],
+      "ring_size": 64,
+      "steps": 20,
+      "velocities": [
+        -2,
+        -1,
+        0,
+        1,
+        2
+      ],
+      "widths": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "exact_arithmetic": "integer/rational/bit; no floating point or numerical tolerance",
+    "finiteness": "every statement about discovery, motion, localization, controls and minimization is an exact finite statement inside the declared caps; the moving-region certificate is for the declared region on the ring of length 64 over t=0..20 and does not establish an infinite-line theorem",
+    "not_claimed": [
+      "general ECA object taxonomy",
+      "asymptotic absence or classification of gliders beyond the bounded horizon and caps",
+      "physical energy or protocol cost from the transducer cost vector",
+      "agency or functional interpretation beyond the declared interface readout",
+      "that every bounded defect is a glider: static bound defects are also reported"
+    ]
+  },
+  "sensors": {
+    "full_word_readout": {
+      "declared_input_bits": 2,
+      "declared_input_offsets": [
+        2,
+        3
+      ],
+      "interface_is_minimal": true,
+      "max_distinct_next_states": 4,
+      "min_input_bits_needed": 2,
+      "min_input_symbols_needed": 4,
+      "per_state": {
+        "00": {
+          "bit_sensitive": [
+            true,
+            true
+          ],
+          "distinct_next_state_count": 4,
+          "distinct_next_states": [
+            "00",
+            "01",
+            "10",
+            "11"
+          ],
+          "min_input_bits_for_state": 2,
+          "min_input_symbols_for_state": 4,
+          "witnesses": {
+            "bit_0": {
+              "input_a": "00",
+              "input_b": "10",
+              "next_a": "00",
+              "next_b": "11"
+            },
+            "bit_1": {
+              "input_a": "00",
+              "input_b": "01",
+              "next_a": "00",
+              "next_b": "01"
+            }
+          }
+        },
+        "01": {
+          "bit_sensitive": [
+            true,
+            false
+          ],
+          "distinct_next_state_count": 2,
+          "distinct_next_states": [
+            "00",
+            "11"
+          ],
+          "min_input_bits_for_state": 1,
+          "min_input_symbols_for_state": 2,
+          "witnesses": {
+            "bit_0": {
+              "input_a": "00",
+              "input_b": "10",
+              "next_a": "11",
+              "next_b": "00"
+            }
+          }
+        },
+        "10": {
+          "bit_sensitive": [
+            true,
+            true
+          ],
+          "distinct_next_state_count": 2,
+          "distinct_next_states": [
+            "10",
+            "11"
+          ],
+          "min_input_bits_for_state": 1,
+          "min_input_symbols_for_state": 2,
+          "witnesses": {
+            "bit_0": {
+              "input_a": "00",
+              "input_b": "10",
+              "next_a": "10",
+              "next_b": "11"
+            },
+            "bit_1": {
+              "input_a": "00",
+              "input_b": "01",
+              "next_a": "10",
+              "next_b": "11"
+            }
+          }
+        },
+        "11": {
+          "bit_sensitive": [
+            true,
+            false
+          ],
+          "distinct_next_state_count": 2,
+          "distinct_next_states": [
+            "00",
+            "01"
+          ],
+          "min_input_bits_for_state": 1,
+          "min_input_symbols_for_state": 2,
+          "witnesses": {
+            "bit_0": {
+              "input_a": "00",
+              "input_b": "10",
+              "next_a": "01",
+              "next_b": "00"
+            }
+          }
+        }
+      }
+    },
+    "leading_bit_readout": {
+      "declared_input_bits": 2,
+      "declared_input_offsets": [
+        2,
+        3
+      ],
+      "interface_is_minimal": true,
+      "max_distinct_next_states": 4,
+      "min_input_bits_needed": 2,
+      "min_input_symbols_needed": 4,
+      "per_state": {
+        "00": {
+          "bit_sensitive": [
+            true,
+            true
+          ],
+          "distinct_next_state_count": 4,
+          "distinct_next_states": [
+            "00",
+            "01",
+            "10",
+            "11"
+          ],
+          "min_input_bits_for_state": 2,
+          "min_input_symbols_for_state": 4,
+          "witnesses": {
+            "bit_0": {
+              "input_a": "00",
+              "input_b": "10",
+              "next_a": "00",
+              "next_b": "11"
+            },
+            "bit_1": {
+              "input_a": "00",
+              "input_b": "01",
+              "next_a": "00",
+              "next_b": "01"
+            }
+          }
+        },
+        "01": {
+          "bit_sensitive": [
+            true,
+            false
+          ],
+          "distinct_next_state_count": 2,
+          "distinct_next_states": [
+            "00",
+            "11"
+          ],
+          "min_input_bits_for_state": 1,
+          "min_input_symbols_for_state": 2,
+          "witnesses": {
+            "bit_0": {
+              "input_a": "00",
+              "input_b": "10",
+              "next_a": "11",
+              "next_b": "00"
+            }
+          }
+        },
+        "10": {
+          "bit_sensitive": [
+            true,
+            true
+          ],
+          "distinct_next_state_count": 2,
+          "distinct_next_states": [
+            "10",
+            "11"
+          ],
+          "min_input_bits_for_state": 1,
+          "min_input_symbols_for_state": 2,
+          "witnesses": {
+            "bit_0": {
+              "input_a": "00",
+              "input_b": "10",
+              "next_a": "10",
+              "next_b": "11"
+            },
+            "bit_1": {
+              "input_a": "00",
+              "input_b": "01",
+              "next_a": "10",
+              "next_b": "11"
+            }
+          }
+        },
+        "11": {
+          "bit_sensitive": [
+            true,
+            false
+          ],
+          "distinct_next_state_count": 2,
+          "distinct_next_states": [
+            "00",
+            "01"
+          ],
+          "min_input_bits_for_state": 1,
+          "min_input_symbols_for_state": 2,
+          "witnesses": {
+            "bit_0": {
+              "input_a": "00",
+              "input_b": "10",
+              "next_a": "01",
+              "next_b": "00"
+            }
+          }
+        }
+      }
+    }
+  },
+  "summary": {
+    "accepted_bounded_defect_count": 1,
+    "all_controls_rejected_as_objects": true,
+    "all_random_controls_rejected": true,
+    "canonical_moving_object_count": 1,
+    "canonical_static_object_count": 0,
+    "control_count": 13,
+    "random_control_count": 9,
+    "transducer_count": 11
+  },
+  "transducers": {
+    "anchor_shift_w2_v1_01_at0": {
+      "all_window_words": [
+        "00",
+        "01",
+        "10",
+        "11"
+      ],
+      "alphabet": [
+        "00",
+        "01",
+        "10",
+        "11"
+      ],
+      "cost": {
+        "clock_bits_declared": 0,
+        "full_window_retained_bits": 2,
+        "initial_state_bits": 2,
+        "input_bits_per_step": 2,
+        "interface_bits_per_step": 4,
+        "output_bits_per_step": 2,
+        "program_bits_table_encoding": 64,
+        "q_minimal_states": 4,
+        "state_bits": 2,
+        "transition_entries": 16
+      },
+      "initial_word": "01",
+      "input_bits_per_step": 2,
+      "input_offsets": [
+        2,
+        3
+      ],
+      "minimal_class_members": {
+        "0": [
+          "00"
+        ],
+        "1": [
+          "01"
+        ],
+        "2": [
+          "10"
+        ],
+        "3": [
+          "11"
+        ]
+      },
+      "minimal_outputs": {
+        "0": "00",
+        "1": "01",
+        "2": "10",
+        "3": "11"
+      },
+      "minimal_state_representatives": {
+        "0": "00",
+        "1": "01",
+        "2": "10",
+        "3": "11"
+      },
+      "minimal_states": 4,
+      "minimal_transition_table": {
+        "0": {
+          "00": 0,
+          "01": 1,
+          "10": 3,
+          "11": 2
+        },
+        "1": {
+          "00": 3,
+          "01": 3,
+          "10": 0,
+          "11": 0
+        },
+        "2": {
+          "00": 2,
+          "01": 3,
+          "10": 3,
+          "11": 2
+        },
+        "3": {
+          "00": 1,
+          "01": 1,
+          "10": 0,
+          "11": 0
+        }
+      },
+      "name": "anchor_shift_w2_v1_01_at0",
+      "output_mode": "window_word",
+      "reachable_state_count": 4,
+      "reachable_states": [
+        "00",
+        "01",
+        "10",
+        "11"
+      ],
+      "reachable_transition_table": {
+        "00": {
+          "00": "00",
+          "01": "01",
+          "10": "11",
+          "11": "10"
+        },
+        "01": {
+          "00": "11",
+          "01": "11",
+          "10": "00",
+          "11": "00"
+        },
+        "10": {
+          "00": "10",
+          "01": "11",
+          "10": "11",
+          "11": "10"
+        },
+        "11": {
+          "00": "01",
+          "01": "01",
+          "10": "00",
+          "11": "00"
+        }
+      },
+      "rule": 54,
+      "v": 1,
+      "w": 2
+    },
+    "anchor_shift_w2_v1_10_at3": {
+      "all_window_words": [
+        "00",
+        "01",
+        "10",
+        "11"
+      ],
+      "alphabet": [
+        "00",
+        "01",
+        "10",
+        "11"
+      ],
+      "cost": {
+        "clock_bits_declared": 0,
+        "full_window_retained_bits": 2,
+        "initial_state_bits": 2,
+        "input_bits_per_step": 2,
+        "interface_bits_per_step": 4,
+        "output_bits_per_step": 2,
+        "program_bits_table_encoding": 64,
+        "q_minimal_states": 4,
+        "state_bits": 2,
+        "transition_entries": 16
+      },
+      "initial_word": "10",
+      "input_bits_per_step": 2,
+      "input_offsets": [
+        2,
+        3
+      ],
+      "minimal_class_members": {
+        "0": [
+          "00"
+        ],
+        "1": [
+          "01"
+        ],
+        "2": [
+          "10"
+        ],
+        "3": [
+          "11"
+        ]
+      },
+      "minimal_outputs": {
+        "0": "00",
+        "1": "01",
+        "2": "10",
+        "3": "11"
+      },
+      "minimal_state_representatives": {
+        "0": "00",
+        "1": "01",
+        "2": "10",
+        "3": "11"
+      },
+      "minimal_states": 4,
+      "minimal_transition_table": {
+        "0": {
+          "00": 0,
+          "01": 1,
+          "10": 3,
+          "11": 2
+        },
+        "1": {
+          "00": 3,
+          "01": 3,
+          "10": 0,
+          "11": 0
+        },
+        "2": {
+          "00": 2,
+          "01": 3,
+          "10": 3,
+          "11": 2
+        },
+        "3": {
+          "00": 1,
+          "01": 1,
+          "10": 0,
+          "11": 0
+        }
+      },
+      "name": "anchor_shift_w2_v1_10_at3",
+      "output_mode": "window_word",
+      "reachable_state_count": 4,
+      "reachable_states": [
+        "00",
+        "01",
+        "10",
+        "11"
+      ],
+      "reachable_transition_table": {
+        "00": {
+          "00": "00",
+          "01": "01",
+          "10": "11",
+          "11": "10"
+        },
+        "01": {
+          "00": "11",
+          "01": "11",
+          "10": "00",
+          "11": "00"
+        },
+        "10": {
+          "00": "10",
+          "01": "11",
+          "10": "11",
+          "11": "10"
+        },
+        "11": {
+          "00": "01",
+          "01": "01",
+          "10": "00",
+          "11": "00"
+        }
+      },
+      "rule": 54,
+      "v": 1,
+      "w": 2
+    },
+    "canonical_w2_v1_11": {
+      "all_window_words": [
+        "00",
+        "01",
+        "10",
+        "11"
+      ],
+      "alphabet": [
+        "00",
+        "01",
+        "10",
+        "11"
+      ],
+      "cost": {
+        "clock_bits_declared": 0,
+        "full_window_retained_bits": 2,
+        "initial_state_bits": 2,
+        "input_bits_per_step": 2,
+        "interface_bits_per_step": 4,
+        "output_bits_per_step": 2,
+        "program_bits_table_encoding": 64,
+        "q_minimal_states": 4,
+        "state_bits": 2,
+        "transition_entries": 16
+      },
+      "initial_word": "11",
+      "input_bits_per_step": 2,
+      "input_offsets": [
+        2,
+        3
+      ],
+      "minimal_class_members": {
+        "0": [
+          "00"
+        ],
+        "1": [
+          "01"
+        ],
+        "2": [
+          "10"
+        ],
+        "3": [
+          "11"
+        ]
+      },
+      "minimal_outputs": {
+        "0": "00",
+        "1": "01",
+        "2": "10",
+        "3": "11"
+      },
+      "minimal_state_representatives": {
+        "0": "00",
+        "1": "01",
+        "2": "10",
+        "3": "11"
+      },
+      "minimal_states": 4,
+      "minimal_transition_table": {
+        "0": {
+          "00": 0,
+          "01": 1,
+          "10": 3,
+          "11": 2
+        },
+        "1": {
+          "00": 3,
+          "01": 3,
+          "10": 0,
+          "11": 0
+        },
+        "2": {
+          "00": 2,
+          "01": 3,
+          "10": 3,
+          "11": 2
+        },
+        "3": {
+          "00": 1,
+          "01": 1,
+          "10": 0,
+          "11": 0
+        }
+      },
+      "name": "canonical_w2_v1_11",
+      "output_mode": "window_word",
+      "reachable_state_count": 4,
+      "reachable_states": [
+        "00",
+        "01",
+        "10",
+        "11"
+      ],
+      "reachable_transition_table": {
+        "00": {
+          "00": "00",
+          "01": "01",
+          "10": "11",
+          "11": "10"
+        },
+        "01": {
+          "00": "11",
+          "01": "11",
+          "10": "00",
+          "11": "00"
+        },
+        "10": {
+          "00": "10",
+          "01": "11",
+          "10": "11",
+          "11": "10"
+        },
+        "11": {
+          "00": "01",
+          "01": "01",
+          "10": "00",
+          "11": "00"
+        }
+      },
+      "rule": 54,
+      "v": 1,
+      "w": 2
+    },
+    "canonical_w2_v1_11_leading": {
+      "all_window_words": [
+        "00",
+        "01",
+        "10",
+        "11"
+      ],
+      "alphabet": [
+        "00",
+        "01",
+        "10",
+        "11"
+      ],
+      "cost": {
+        "clock_bits_declared": 0,
+        "full_window_retained_bits": 2,
+        "initial_state_bits": 1,
+        "input_bits_per_step": 2,
+        "interface_bits_per_step": 3,
+        "output_bits_per_step": 1,
+        "program_bits_table_encoding": 16,
+        "q_minimal_states": 2,
+        "state_bits": 1,
+        "transition_entries": 8
+      },
+      "initial_word": "11",
+      "input_bits_per_step": 2,
+      "input_offsets": [
+        2,
+        3
+      ],
+      "minimal_class_members": {
+        "0": [
+          "00",
+          "10"
+        ],
+        "1": [
+          "01",
+          "11"
+        ]
+      },
+      "minimal_outputs": {
+        "0": "0",
+        "1": "1"
+      },
+      "minimal_state_representatives": {
+        "0": "00",
+        "1": "01"
+      },
+      "minimal_states": 2,
+      "minimal_transition_table": {
+        "0": {
+          "00": 0,
+          "01": 1,
+          "10": 1,
+          "11": 0
+        },
+        "1": {
+          "00": 1,
+          "01": 1,
+          "10": 0,
+          "11": 0
+        }
+      },
+      "name": "canonical_w2_v1_11_leading",
+      "output_mode": "leading_bit",
+      "reachable_state_count": 4,
+      "reachable_states": [
+        "00",
+        "01",
+        "10",
+        "11"
+      ],
+      "reachable_transition_table": {
+        "00": {
+          "00": "00",
+          "01": "01",
+          "10": "11",
+          "11": "10"
+        },
+        "01": {
+          "00": "11",
+          "01": "11",
+          "10": "00",
+          "11": "00"
+        },
+        "10": {
+          "00": "10",
+          "01": "11",
+          "10": "11",
+          "11": "10"
+        },
+        "11": {
+          "00": "01",
+          "01": "01",
+          "10": "00",
+          "11": "00"
+        }
+      },
+      "rule": 54,
+      "v": 1,
+      "w": 2
+    },
+    "canonical_w2_v1_11_trailing": {
+      "all_window_words": [
+        "00",
+        "01",
+        "10",
+        "11"
+      ],
+      "alphabet": [
+        "00",
+        "01",
+        "10",
+        "11"
+      ],
+      "cost": {
+        "clock_bits_declared": 0,
+        "full_window_retained_bits": 2,
+        "initial_state_bits": 2,
+        "input_bits_per_step": 2,
+        "interface_bits_per_step": 3,
+        "output_bits_per_step": 1,
+        "program_bits_table_encoding": 48,
+        "q_minimal_states": 4,
+        "state_bits": 2,
+        "transition_entries": 16
+      },
+      "initial_word": "11",
+      "input_bits_per_step": 2,
+      "input_offsets": [
+        2,
+        3
+      ],
+      "minimal_class_members": {
+        "0": [
+          "00"
+        ],
+        "1": [
+          "01"
+        ],
+        "2": [
+          "10"
+        ],
+        "3": [
+          "11"
+        ]
+      },
+      "minimal_outputs": {
+        "0": "0",
+        "1": "0",
+        "2": "1",
+        "3": "1"
+      },
+      "minimal_state_representatives": {
+        "0": "00",
+        "1": "01",
+        "2": "10",
+        "3": "11"
+      },
+      "minimal_states": 4,
+      "minimal_transition_table": {
+        "0": {
+          "00": 0,
+          "01": 1,
+          "10": 3,
+          "11": 2
+        },
+        "1": {
+          "00": 3,
+          "01": 3,
+          "10": 0,
+          "11": 0
+        },
+        "2": {
+          "00": 2,
+          "01": 3,
+          "10": 3,
+          "11": 2
+        },
+        "3": {
+          "00": 1,
+          "01": 1,
+          "10": 0,
+          "11": 0
+        }
+      },
+      "name": "canonical_w2_v1_11_trailing",
+      "output_mode": "trailing_bit",
+      "reachable_state_count": 4,
+      "reachable_states": [
+        "00",
+        "01",
+        "10",
+        "11"
+      ],
+      "reachable_transition_table": {
+        "00": {
+          "00": "00",
+          "01": "01",
+          "10": "11",
+          "11": "10"
+        },
+        "01": {
+          "00": "11",
+          "01": "11",
+          "10": "00",
+          "11": "00"
+        },
+        "10": {
+          "00": "10",
+          "01": "11",
+          "10": "11",
+          "11": "10"
+        },
+        "11": {
+          "00": "01",
+          "01": "01",
+          "10": "00",
+          "11": "00"
+        }
+      },
+      "rule": 54,
+      "v": 1,
+      "w": 2
+    },
+    "narrow_w1_v1_1": {
+      "all_window_words": [
+        "0",
+        "1"
+      ],
+      "alphabet": [
+        "00",
+        "01",
+        "10",
+        "11"
+      ],
+      "cost": {
+        "clock_bits_declared": 0,
+        "full_window_retained_bits": 1,
+        "initial_state_bits": 1,
+        "input_bits_per_step": 2,
+        "interface_bits_per_step": 3,
+        "output_bits_per_step": 1,
+        "program_bits_table_encoding": 16,
+        "q_minimal_states": 2,
+        "state_bits": 1,
+        "transition_entries": 8
+      },
+      "initial_word": "1",
+      "input_bits_per_step": 2,
+      "input_offsets": [
+        1,
+        2
+      ],
+      "minimal_class_members": {
+        "0": [
+          "0"
+        ],
+        "1": [
+          "1"
+        ]
+      },
+      "minimal_outputs": {
+        "0": "0",
+        "1": "1"
+      },
+      "minimal_state_representatives": {
+        "0": "0",
+        "1": "1"
+      },
+      "minimal_states": 2,
+      "minimal_transition_table": {
+        "0": {
+          "00": 0,
+          "01": 1,
+          "10": 1,
+          "11": 0
+        },
+        "1": {
+          "00": 1,
+          "01": 1,
+          "10": 0,
+          "11": 0
+        }
+      },
+      "name": "narrow_w1_v1_1",
+      "output_mode": "window_word",
+      "reachable_state_count": 2,
+      "reachable_states": [
+        "0",
+        "1"
+      ],
+      "reachable_transition_table": {
+        "0": {
+          "00": "0",
+          "01": "1",
+          "10": "1",
+          "11": "0"
+        },
+        "1": {
+          "00": "1",
+          "01": "1",
+          "10": "0",
+          "11": "0"
+        }
+      },
+      "rule": 54,
+      "v": 1,
+      "w": 1
+    },
+    "static_w2_v0_11": {
+      "all_window_words": [
+        "00",
+        "01",
+        "10",
+        "11"
+      ],
+      "alphabet": [
+        "00",
+        "01",
+        "10",
+        "11"
+      ],
+      "cost": {
+        "clock_bits_declared": 0,
+        "full_window_retained_bits": 2,
+        "initial_state_bits": 2,
+        "input_bits_per_step": 2,
+        "interface_bits_per_step": 4,
+        "output_bits_per_step": 2,
+        "program_bits_table_encoding": 64,
+        "q_minimal_states": 4,
+        "state_bits": 2,
+        "transition_entries": 16
+      },
+      "initial_word": "11",
+      "input_bits_per_step": 2,
+      "input_offsets": [
+        -1,
+        2
+      ],
+      "minimal_class_members": {
+        "0": [
+          "00"
+        ],
+        "1": [
+          "01"
+        ],
+        "2": [
+          "10"
+        ],
+        "3": [
+          "11"
+        ]
+      },
+      "minimal_outputs": {
+        "0": "00",
+        "1": "01",
+        "2": "10",
+        "3": "11"
+      },
+      "minimal_state_representatives": {
+        "0": "00",
+        "1": "01",
+        "2": "10",
+        "3": "11"
+      },
+      "minimal_states": 4,
+      "minimal_transition_table": {
+        "0": {
+          "00": 0,
+          "01": 1,
+          "10": 2,
+          "11": 3
+        },
+        "1": {
+          "00": 3,
+          "01": 2,
+          "10": 3,
+          "11": 2
+        },
+        "2": {
+          "00": 3,
+          "01": 3,
+          "10": 1,
+          "11": 1
+        },
+        "3": {
+          "00": 0,
+          "01": 0,
+          "10": 0,
+          "11": 0
+        }
+      },
+      "name": "static_w2_v0_11",
+      "output_mode": "window_word",
+      "reachable_state_count": 4,
+      "reachable_states": [
+        "00",
+        "01",
+        "10",
+        "11"
+      ],
+      "reachable_transition_table": {
+        "00": {
+          "00": "00",
+          "01": "01",
+          "10": "10",
+          "11": "11"
+        },
+        "01": {
+          "00": "11",
+          "01": "10",
+          "10": "11",
+          "11": "10"
+        },
+        "10": {
+          "00": "11",
+          "01": "11",
+          "10": "01",
+          "11": "01"
+        },
+        "11": {
+          "00": "00",
+          "01": "00",
+          "10": "00",
+          "11": "00"
+        }
+      },
+      "rule": 54,
+      "v": 0,
+      "w": 2
+    },
+    "wide_w3_v1_011": {
+      "all_window_words": [
+        "000",
+        "001",
+        "010",
+        "011",
+        "100",
+        "101",
+        "110",
+        "111"
+      ],
+      "alphabet": [
+        "00",
+        "01",
+        "10",
+        "11"
+      ],
+      "cost": {
+        "clock_bits_declared": 0,
+        "full_window_retained_bits": 3,
+        "initial_state_bits": 3,
+        "input_bits_per_step": 2,
+        "interface_bits_per_step": 5,
+        "output_bits_per_step": 3,
+        "program_bits_table_encoding": 192,
+        "q_minimal_states": 8,
+        "state_bits": 3,
+        "transition_entries": 32
+      },
+      "initial_word": "011",
+      "input_bits_per_step": 2,
+      "input_offsets": [
+        3,
+        4
+      ],
+      "minimal_class_members": {
+        "0": [
+          "000"
+        ],
+        "1": [
+          "001"
+        ],
+        "2": [
+          "010"
+        ],
+        "3": [
+          "011"
+        ],
+        "4": [
+          "100"
+        ],
+        "5": [
+          "101"
+        ],
+        "6": [
+          "110"
+        ],
+        "7": [
+          "111"
+        ]
+      },
+      "minimal_outputs": {
+        "0": "000",
+        "1": "001",
+        "2": "010",
+        "3": "011",
+        "4": "100",
+        "5": "101",
+        "6": "110",
+        "7": "111"
+      },
+      "minimal_state_representatives": {
+        "0": "000",
+        "1": "001",
+        "2": "010",
+        "3": "011",
+        "4": "100",
+        "5": "101",
+        "6": "110",
+        "7": "111"
+      },
+      "minimal_states": 8,
+      "minimal_transition_table": {
+        "0": {
+          "00": 0,
+          "01": 1,
+          "10": 3,
+          "11": 2
+        },
+        "1": {
+          "00": 7,
+          "01": 7,
+          "10": 4,
+          "11": 4
+        },
+        "2": {
+          "00": 6,
+          "01": 7,
+          "10": 7,
+          "11": 6
+        },
+        "3": {
+          "00": 1,
+          "01": 1,
+          "10": 0,
+          "11": 0
+        },
+        "4": {
+          "00": 4,
+          "01": 5,
+          "10": 7,
+          "11": 6
+        },
+        "5": {
+          "00": 7,
+          "01": 7,
+          "10": 4,
+          "11": 4
+        },
+        "6": {
+          "00": 2,
+          "01": 3,
+          "10": 3,
+          "11": 2
+        },
+        "7": {
+          "00": 1,
+          "01": 1,
+          "10": 0,
+          "11": 0
+        }
+      },
+      "name": "wide_w3_v1_011",
+      "output_mode": "window_word",
+      "reachable_state_count": 8,
+      "reachable_states": [
+        "000",
+        "001",
+        "010",
+        "011",
+        "100",
+        "101",
+        "110",
+        "111"
+      ],
+      "reachable_transition_table": {
+        "000": {
+          "00": "000",
+          "01": "001",
+          "10": "011",
+          "11": "010"
+        },
+        "001": {
+          "00": "111",
+          "01": "111",
+          "10": "100",
+          "11": "100"
+        },
+        "010": {
+          "00": "110",
+          "01": "111",
+          "10": "111",
+          "11": "110"
+        },
+        "011": {
+          "00": "001",
+          "01": "001",
+          "10": "000",
+          "11": "000"
+        },
+        "100": {
+          "00": "100",
+          "01": "101",
+          "10": "111",
+          "11": "110"
+        },
+        "101": {
+          "00": "111",
+          "01": "111",
+          "10": "100",
+          "11": "100"
+        },
+        "110": {
+          "00": "010",
+          "01": "011",
+          "10": "011",
+          "11": "010"
+        },
+        "111": {
+          "00": "001",
+          "01": "001",
+          "10": "000",
+          "11": "000"
+        }
+      },
+      "rule": 54,
+      "v": 1,
+      "w": 3
+    },
+    "wide_w4_v1_0111": {
+      "all_window_words": [
+        "0000",
+        "0001",
+        "0010",
+        "0011",
+        "0100",
+        "0101",
+        "0110",
+        "0111",
+        "1000",
+        "1001",
+        "1010",
+        "1011",
+        "1100",
+        "1101",
+        "1110",
+        "1111"
+      ],
+      "alphabet": [
+        "00",
+        "01",
+        "10",
+        "11"
+      ],
+      "cost": {
+        "clock_bits_declared": 0,
+        "full_window_retained_bits": 4,
+        "initial_state_bits": 4,
+        "input_bits_per_step": 2,
+        "interface_bits_per_step": 6,
+        "output_bits_per_step": 4,
+        "program_bits_table_encoding": 512,
+        "q_minimal_states": 16,
+        "state_bits": 4,
+        "transition_entries": 64
+      },
+      "initial_word": "0111",
+      "input_bits_per_step": 2,
+      "input_offsets": [
+        4,
+        5
+      ],
+      "minimal_class_members": {
+        "0": [
+          "0000"
+        ],
+        "1": [
+          "0001"
+        ],
+        "10": [
+          "1010"
+        ],
+        "11": [
+          "1011"
+        ],
+        "12": [
+          "1100"
+        ],
+        "13": [
+          "1101"
+        ],
+        "14": [
+          "1110"
+        ],
+        "15": [
+          "1111"
+        ],
+        "2": [
+          "0010"
+        ],
+        "3": [
+          "0011"
+        ],
+        "4": [
+          "0100"
+        ],
+        "5": [
+          "0101"
+        ],
+        "6": [
+          "0110"
+        ],
+        "7": [
+          "0111"
+        ],
+        "8": [
+          "1000"
+        ],
+        "9": [
+          "1001"
+        ]
+      },
+      "minimal_outputs": {
+        "0": "0000",
+        "1": "0001",
+        "10": "1010",
+        "11": "1011",
+        "12": "1100",
+        "13": "1101",
+        "14": "1110",
+        "15": "1111",
+        "2": "0010",
+        "3": "0011",
+        "4": "0100",
+        "5": "0101",
+        "6": "0110",
+        "7": "0111",
+        "8": "1000",
+        "9": "1001"
+      },
+      "minimal_state_representatives": {
+        "0": "0000",
+        "1": "0001",
+        "10": "1010",
+        "11": "1011",
+        "12": "1100",
+        "13": "1101",
+        "14": "1110",
+        "15": "1111",
+        "2": "0010",
+        "3": "0011",
+        "4": "0100",
+        "5": "0101",
+        "6": "0110",
+        "7": "0111",
+        "8": "1000",
+        "9": "1001"
+      },
+      "minimal_states": 16,
+      "minimal_transition_table": {
+        "0": {
+          "00": 0,
+          "01": 1,
+          "10": 3,
+          "11": 2
+        },
+        "1": {
+          "00": 7,
+          "01": 7,
+          "10": 4,
+          "11": 4
+        },
+        "10": {
+          "00": 14,
+          "01": 15,
+          "10": 15,
+          "11": 14
+        },
+        "11": {
+          "00": 9,
+          "01": 9,
+          "10": 8,
+          "11": 8
+        },
+        "12": {
+          "00": 4,
+          "01": 5,
+          "10": 7,
+          "11": 6
+        },
+        "13": {
+          "00": 7,
+          "01": 7,
+          "10": 4,
+          "11": 4
+        },
+        "14": {
+          "00": 2,
+          "01": 3,
+          "10": 3,
+          "11": 2
+        },
+        "15": {
+          "00": 1,
+          "01": 1,
+          "10": 0,
+          "11": 0
+        },
+        "2": {
+          "00": 14,
+          "01": 15,
+          "10": 15,
+          "11": 14
+        },
+        "3": {
+          "00": 9,
+          "01": 9,
+          "10": 8,
+          "11": 8
+        },
+        "4": {
+          "00": 12,
+          "01": 13,
+          "10": 15,
+          "11": 14
+        },
+        "5": {
+          "00": 15,
+          "01": 15,
+          "10": 12,
+          "11": 12
+        },
+        "6": {
+          "00": 2,
+          "01": 3,
+          "10": 3,
+          "11": 2
+        },
+        "7": {
+          "00": 1,
+          "01": 1,
+          "10": 0,
+          "11": 0
+        },
+        "8": {
+          "00": 8,
+          "01": 9,
+          "10": 11,
+          "11": 10
+        },
+        "9": {
+          "00": 15,
+          "01": 15,
+          "10": 12,
+          "11": 12
+        }
+      },
+      "name": "wide_w4_v1_0111",
+      "output_mode": "window_word",
+      "reachable_state_count": 16,
+      "reachable_states": [
+        "0000",
+        "0001",
+        "0010",
+        "0011",
+        "0100",
+        "0101",
+        "0110",
+        "0111",
+        "1000",
+        "1001",
+        "1010",
+        "1011",
+        "1100",
+        "1101",
+        "1110",
+        "1111"
+      ],
+      "reachable_transition_table": {
+        "0000": {
+          "00": "0000",
+          "01": "0001",
+          "10": "0011",
+          "11": "0010"
+        },
+        "0001": {
+          "00": "0111",
+          "01": "0111",
+          "10": "0100",
+          "11": "0100"
+        },
+        "0010": {
+          "00": "1110",
+          "01": "1111",
+          "10": "1111",
+          "11": "1110"
+        },
+        "0011": {
+          "00": "1001",
+          "01": "1001",
+          "10": "1000",
+          "11": "1000"
+        },
+        "0100": {
+          "00": "1100",
+          "01": "1101",
+          "10": "1111",
+          "11": "1110"
+        },
+        "0101": {
+          "00": "1111",
+          "01": "1111",
+          "10": "1100",
+          "11": "1100"
+        },
+        "0110": {
+          "00": "0010",
+          "01": "0011",
+          "10": "0011",
+          "11": "0010"
+        },
+        "0111": {
+          "00": "0001",
+          "01": "0001",
+          "10": "0000",
+          "11": "0000"
+        },
+        "1000": {
+          "00": "1000",
+          "01": "1001",
+          "10": "1011",
+          "11": "1010"
+        },
+        "1001": {
+          "00": "1111",
+          "01": "1111",
+          "10": "1100",
+          "11": "1100"
+        },
+        "1010": {
+          "00": "1110",
+          "01": "1111",
+          "10": "1111",
+          "11": "1110"
+        },
+        "1011": {
+          "00": "1001",
+          "01": "1001",
+          "10": "1000",
+          "11": "1000"
+        },
+        "1100": {
+          "00": "0100",
+          "01": "0101",
+          "10": "0111",
+          "11": "0110"
+        },
+        "1101": {
+          "00": "0111",
+          "01": "0111",
+          "10": "0100",
+          "11": "0100"
+        },
+        "1110": {
+          "00": "0010",
+          "01": "0011",
+          "10": "0011",
+          "11": "0010"
+        },
+        "1111": {
+          "00": "0001",
+          "01": "0001",
+          "10": "0000",
+          "11": "0000"
+        }
+      },
+      "rule": 54,
+      "v": 1,
+      "w": 4
+    },
+    "wrong_speed_w2_v2_11": {
+      "all_window_words": [
+        "00",
+        "01",
+        "10",
+        "11"
+      ],
+      "alphabet": [
+        "000",
+        "001",
+        "010",
+        "011",
+        "100",
+        "101",
+        "110",
+        "111"
+      ],
+      "cost": {
+        "clock_bits_declared": 0,
+        "full_window_retained_bits": 2,
+        "initial_state_bits": 2,
+        "input_bits_per_step": 3,
+        "interface_bits_per_step": 5,
+        "output_bits_per_step": 2,
+        "program_bits_table_encoding": 128,
+        "q_minimal_states": 4,
+        "state_bits": 2,
+        "transition_entries": 32
+      },
+      "initial_word": "11",
+      "input_bits_per_step": 3,
+      "input_offsets": [
+        2,
+        3,
+        4
+      ],
+      "minimal_class_members": {
+        "0": [
+          "00"
+        ],
+        "1": [
+          "01"
+        ],
+        "2": [
+          "10"
+        ],
+        "3": [
+          "11"
+        ]
+      },
+      "minimal_outputs": {
+        "0": "00",
+        "1": "01",
+        "2": "10",
+        "3": "11"
+      },
+      "minimal_state_representatives": {
+        "0": "00",
+        "1": "01",
+        "2": "10",
+        "3": "11"
+      },
+      "minimal_states": 4,
+      "minimal_transition_table": {
+        "0": {
+          "000": 0,
+          "001": 1,
+          "010": 3,
+          "011": 2,
+          "100": 3,
+          "101": 3,
+          "110": 0,
+          "111": 0
+        },
+        "1": {
+          "000": 2,
+          "001": 3,
+          "010": 3,
+          "011": 2,
+          "100": 1,
+          "101": 1,
+          "110": 0,
+          "111": 0
+        },
+        "2": {
+          "000": 0,
+          "001": 1,
+          "010": 3,
+          "011": 2,
+          "100": 3,
+          "101": 3,
+          "110": 0,
+          "111": 0
+        },
+        "3": {
+          "000": 2,
+          "001": 3,
+          "010": 3,
+          "011": 2,
+          "100": 1,
+          "101": 1,
+          "110": 0,
+          "111": 0
+        }
+      },
+      "name": "wrong_speed_w2_v2_11",
+      "output_mode": "window_word",
+      "reachable_state_count": 4,
+      "reachable_states": [
+        "00",
+        "01",
+        "10",
+        "11"
+      ],
+      "reachable_transition_table": {
+        "00": {
+          "000": "00",
+          "001": "01",
+          "010": "11",
+          "011": "10",
+          "100": "11",
+          "101": "11",
+          "110": "00",
+          "111": "00"
+        },
+        "01": {
+          "000": "10",
+          "001": "11",
+          "010": "11",
+          "011": "10",
+          "100": "01",
+          "101": "01",
+          "110": "00",
+          "111": "00"
+        },
+        "10": {
+          "000": "00",
+          "001": "01",
+          "010": "11",
+          "011": "10",
+          "100": "11",
+          "101": "11",
+          "110": "00",
+          "111": "00"
+        },
+        "11": {
+          "000": "10",
+          "001": "11",
+          "010": "11",
+          "011": "10",
+          "100": "01",
+          "101": "01",
+          "110": "00",
+          "111": "00"
+        }
+      },
+      "rule": 54,
+      "v": 2,
+      "w": 2
+    },
+    "wrong_speed_w2_vm1_11": {
+      "all_window_words": [
+        "00",
+        "01",
+        "10",
+        "11"
+      ],
+      "alphabet": [
+        "00",
+        "01",
+        "10",
+        "11"
+      ],
+      "cost": {
+        "clock_bits_declared": 0,
+        "full_window_retained_bits": 2,
+        "initial_state_bits": 2,
+        "input_bits_per_step": 2,
+        "interface_bits_per_step": 4,
+        "output_bits_per_step": 2,
+        "program_bits_table_encoding": 64,
+        "q_minimal_states": 4,
+        "state_bits": 2,
+        "transition_entries": 16
+      },
+      "initial_word": "11",
+      "input_bits_per_step": 2,
+      "input_offsets": [
+        -2,
+        -1
+      ],
+      "minimal_class_members": {
+        "0": [
+          "00"
+        ],
+        "1": [
+          "01"
+        ],
+        "2": [
+          "10"
+        ],
+        "3": [
+          "11"
+        ]
+      },
+      "minimal_outputs": {
+        "0": "00",
+        "1": "01",
+        "2": "10",
+        "3": "11"
+      },
+      "minimal_state_representatives": {
+        "0": "00",
+        "1": "01",
+        "2": "10",
+        "3": "11"
+      },
+      "minimal_states": 4,
+      "minimal_transition_table": {
+        "0": {
+          "00": 0,
+          "01": 3,
+          "10": 2,
+          "11": 1
+        },
+        "1": {
+          "00": 1,
+          "01": 3,
+          "10": 3,
+          "11": 1
+        },
+        "2": {
+          "00": 3,
+          "01": 0,
+          "10": 3,
+          "11": 0
+        },
+        "3": {
+          "00": 2,
+          "01": 0,
+          "10": 2,
+          "11": 0
+        }
+      },
+      "name": "wrong_speed_w2_vm1_11",
+      "output_mode": "window_word",
+      "reachable_state_count": 4,
+      "reachable_states": [
+        "00",
+        "01",
+        "10",
+        "11"
+      ],
+      "reachable_transition_table": {
+        "00": {
+          "00": "00",
+          "01": "11",
+          "10": "10",
+          "11": "01"
+        },
+        "01": {
+          "00": "01",
+          "01": "11",
+          "10": "11",
+          "11": "01"
+        },
+        "10": {
+          "00": "11",
+          "01": "00",
+          "10": "11",
+          "11": "00"
+        },
+        "11": {
+          "00": "10",
+          "01": "00",
+          "10": "10",
+          "11": "00"
+        }
+      },
+      "rule": 54,
+      "v": -1,
+      "w": 2
+    }
+  }
+}

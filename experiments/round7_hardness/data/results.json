@@ -1,0 +1,2086 @@
+{
+  "checks": {
+    "explicit_to_slp_reduction": {
+      "doubling_chain_ok": true,
+      "doubling_chain_rows": 12,
+      "failure_count": 0,
+      "formula_checks": 168960,
+      "larger_case_predictions": 9216,
+      "predictions_checked_all_rules": 75264,
+      "scope": "all 256 rules, every row N=1..4, T=0..2, every target; plus focus rules N=5..7 sampled rows",
+      "size_bound_checks": 30,
+      "slp_transform_ok": true,
+      "slp_transform_rows": 8
+    },
+    "lift_arithmetic": {
+      "all_lift_poly_bounds_hold": true,
+      "failure_count": 0,
+      "large_slp_rows": [
+        {
+          "count_bits": 11,
+          "explicit_row_bits": 3072,
+          "length_bits": 12,
+          "slp_nodes": 14,
+          "slp_total_bits": 142
+        },
+        {
+          "count_bits": 21,
+          "explicit_row_bits": 3145728,
+          "length_bits": 22,
+          "slp_nodes": 24,
+          "slp_total_bits": 297
+        },
+        {
+          "count_bits": 41,
+          "explicit_row_bits": 3298534883328,
+          "length_bits": 42,
+          "slp_nodes": 44,
+          "slp_total_bits": 642
+        },
+        {
+          "count_bits": 81,
+          "explicit_row_bits": 3626777458843887524118528,
+          "length_bits": 82,
+          "slp_nodes": 84,
+          "slp_total_bits": 1407
+        }
+      ],
+      "lift_arithmetic_checks": 32,
+      "window_node_checks": 5
+    },
+    "periodic_slp_and_collapse": {
+      "cycle_checks": 3584,
+      "expansion_checks": 22,
+      "failure_count": 0,
+      "huge_t_cycle_checks": 90,
+      "periodic_ring_checks": 278528,
+      "scope": "all 256 rules; p=1..3 all blocks; steps=0,1,3,17; k=1,2,5; huge T=2^20,2^40+12345 checked for cycle bounds and focus rules",
+      "slp_checks": 99
+    },
+    "rule_symmetry_transfer": {
+      "all_orbits_close_under_group": true,
+      "complement_checks": 75264,
+      "failure_count": 0,
+      "involution_checks": 1024,
+      "orbit_intersection_empty": true,
+      "orbit_size_distribution": {
+        "1": 8,
+        "2": 36,
+        "4": 44
+      },
+      "reflect_checks": 75264,
+      "rule_110_orbit": [
+        110,
+        124,
+        137,
+        193
+      ],
+      "rule_30_orbit": [
+        30,
+        86,
+        135,
+        149
+      ]
+    },
+    "structural_guards": {
+      "affine_rule_count": 16,
+      "failure_count": 0,
+      "linear_rules": [
+        0,
+        60,
+        90,
+        102,
+        150,
+        170,
+        204,
+        240
+      ],
+      "rule110_affine": false,
+      "rule110_left_permutive": false,
+      "rule30_affine": false,
+      "rule30_left_permutive": true,
+      "rule_110_orbit": [
+        110,
+        124,
+        137,
+        193
+      ],
+      "rule_30_orbit": [
+        30,
+        86,
+        135,
+        149
+      ],
+      "structural_checks": 23
+    },
+    "upper_bound_arithmetic": {
+      "all_space_bounds_linear": true,
+      "cone_count_checks": 288,
+      "failure_count": 0,
+      "input_size_rows": [
+        {
+          "binary_t_max": 1,
+          "exptime_time_updates_bound": 1,
+          "input_bits_m": 1,
+          "pspace_space_bits_bound": 2,
+          "slp_binary_cone_quadratic_bound": 1
+        },
+        {
+          "binary_t_max": 3,
+          "exptime_time_updates_bound": 6,
+          "input_bits_m": 2,
+          "pspace_space_bits_bound": 4,
+          "slp_binary_cone_quadratic_bound": 9
+        },
+        {
+          "binary_t_max": 7,
+          "exptime_time_updates_bound": 21,
+          "input_bits_m": 3,
+          "pspace_space_bits_bound": 6,
+          "slp_binary_cone_quadratic_bound": 49
+        },
+        {
+          "binary_t_max": 15,
+          "exptime_time_updates_bound": 60,
+          "input_bits_m": 4,
+          "pspace_space_bits_bound": 8,
+          "slp_binary_cone_quadratic_bound": 225
+        },
+        {
+          "binary_t_max": 31,
+          "exptime_time_updates_bound": 155,
+          "input_bits_m": 5,
+          "pspace_space_bits_bound": 10,
+          "slp_binary_cone_quadratic_bound": 961
+        },
+        {
+          "binary_t_max": 63,
+          "exptime_time_updates_bound": 378,
+          "input_bits_m": 6,
+          "pspace_space_bits_bound": 12,
+          "slp_binary_cone_quadratic_bound": 3969
+        },
+        {
+          "binary_t_max": 127,
+          "exptime_time_updates_bound": 889,
+          "input_bits_m": 7,
+          "pspace_space_bits_bound": 14,
+          "slp_binary_cone_quadratic_bound": 16129
+        },
+        {
+          "binary_t_max": 255,
+          "exptime_time_updates_bound": 2040,
+          "input_bits_m": 8,
+          "pspace_space_bits_bound": 16,
+          "slp_binary_cone_quadratic_bound": 65025
+        }
+      ],
+      "no_wrap_t_squared_checks": 25
+    },
+    "window_padding": {
+      "cone_flip_checks": 133120,
+      "failure_count": 0,
+      "periodic_seed_window_checks": 864,
+      "ring_vs_window_checks": 40960,
+      "scope": "all rules N=5,T=2 and N=7,T=1 exhaustive rows; focus rules N=7,T=2 exhaustive rows with flips; periodic+seed windows T=1..3 interior targets"
+    }
+  },
+  "cost_units": "exact SLP node counts and declared serialization bits; exact CA local rule evaluation counts, SLP point-query counts and node visits; exact integer input-size and succinct-lift bounds; no floating-point certificates, no heuristic search and no wall-clock claims",
+  "examples": {
+    "additive_rule_table": {
+      "affine_count": 16,
+      "affine_in_110_orbit": [],
+      "affine_in_30_orbit": [],
+      "affine_rules": [
+        0,
+        15,
+        51,
+        60,
+        85,
+        90,
+        102,
+        105,
+        150,
+        153,
+        165,
+        170,
+        195,
+        204,
+        240,
+        255
+      ],
+      "linear_count": 8,
+      "linear_in_110_orbit": [],
+      "linear_in_30_orbit": [],
+      "linear_rules": [
+        0,
+        60,
+        90,
+        102,
+        150,
+        170,
+        204,
+        240
+      ]
+    },
+    "all_rule_orbits": {
+      "orbit_count": 88,
+      "orbit_intersection": [],
+      "orbit_size_distribution": {
+        "1": 8,
+        "2": 36,
+        "4": 44
+      },
+      "rule_110_orbit": [
+        110,
+        124,
+        137,
+        193
+      ],
+      "rule_30_orbit": [
+        30,
+        86,
+        135,
+        149
+      ]
+    },
+    "citation_boundary_table": [
+      {
+        "item": "Neary-Woods Theorem 1",
+        "scope_here": "cited base for M1/M2 P-hardness; not reproved locally; does not assert PSPACE/EXPTIME hardness",
+        "source": "primary PDF read: Neary-Woods BCRI-04-06, Definition 1 and Theorem 1; Lemma 1 (clockwise TM O(T^2)), Lemma 2 (cyclic tag system O(|Q| T^2 log T)), Lemma 3 (logspace reduction and periodic-block initial row description)",
+        "statement": "Rule 110 prediction is logspace-complete for P with explicit bounded initial configuration and T in unary.",
+        "status": "cited external theorem (primary text read)"
+      },
+      {
+        "item": "Cook 2004 / 2009 Rule 110 universality",
+        "scope_here": "source for the simulation structure behind H1; the glider compiler was not re-implemented or re-verified in this lane",
+        "source": "primary PDFs read: Cook, Complex Systems 15 (2004) 1-40; Cook, EPTCS 1 (2009) 31-55 (arXiv:0906.3248v1)",
+        "statement": "Rule 110 simulates cyclic tag systems; 2009 paper gives an explicit compiler from Turing machines to Rule 110 initial states, with blocks stored as 30 bit strings each.",
+        "status": "cited construction; local verification open"
+      },
+      {
+        "item": "Succinct circuit value / iterated circuit value",
+        "scope_here": "scaling analogy; the lifting theorem in notes.md is proved directly from the simulation hypothesis",
+        "source": "standard complexity fact; used only as context for the lifting theorem's class boundaries, not as a black-box reduction",
+        "statement": "Succinct versions of P-complete circuit problems become EXPTIME-complete; iterating an explicitly given circuit for binary T steps is PSPACE-complete.",
+        "status": "cited/standard context (no theorem number claimed)"
+      },
+      {
+        "item": "Rule 30 hardness",
+        "scope_here": "no hardness claim; H_sim30 is an explicitly conjectural sufficient hypothesis",
+        "source": "no primary hardness source located; structural check in this lane shows Rule 30 left-permutive, non-affine, and its symmetry orbit {30,86,135,149} disjoint from Rule 110 orbit",
+        "statement": "Rule 30 is left-permutive and chaotic in informal/statistical discussions, but no P-complete, PSPACE-hard or EXPTIME-hard reduction is known to this lane; Wolfram's universality question is not settled here.",
+        "status": "open / conjectural"
+      }
+    ],
+    "constant_period_collapse": {
+      "all_ether_same_cycle": true,
+      "all_ether_within_state_bound": true,
+      "ether_rows": [
+        {
+          "period": 7,
+          "period_block_length": 14,
+          "preperiod": 0,
+          "preperiod_plus_period_within_2powp": true,
+          "rule": 110,
+          "same_cycle_params": true,
+          "state_space_bound": 16384,
+          "value_t0": 0,
+          "value_t_2_20": 1,
+          "value_t_2_40_plus": 0
+        },
+        {
+          "period": 1428,
+          "period_block_length": 14,
+          "preperiod": 51,
+          "preperiod_plus_period_within_2powp": true,
+          "rule": 30,
+          "same_cycle_params": true,
+          "state_space_bound": 16384,
+          "value_t0": 0,
+          "value_t_2_20": 0,
+          "value_t_2_40_plus": 0
+        },
+        {
+          "period": 14,
+          "period_block_length": 14,
+          "preperiod": 1,
+          "preperiod_plus_period_within_2powp": true,
+          "rule": 90,
+          "same_cycle_params": true,
+          "state_space_bound": 16384,
+          "value_t0": 0,
+          "value_t_2_20": 1,
+          "value_t_2_40_plus": 0
+        },
+        {
+          "period": 1,
+          "period_block_length": 14,
+          "preperiod": 1,
+          "preperiod_plus_period_within_2powp": true,
+          "rule": 0,
+          "same_cycle_params": true,
+          "state_space_bound": 16384,
+          "value_t0": 0,
+          "value_t_2_20": 0,
+          "value_t_2_40_plus": 0
+        },
+        {
+          "period": 1,
+          "period_block_length": 14,
+          "preperiod": 1,
+          "preperiod_plus_period_within_2powp": true,
+          "rule": 255,
+          "same_cycle_params": true,
+          "state_space_bound": 16384,
+          "value_t0": 0,
+          "value_t_2_20": 1,
+          "value_t_2_40_plus": 1
+        }
+      ],
+      "periodic_ring_checks": 5148,
+      "periodic_ring_failures": 0
+    },
+    "doubling_chain": {
+      "all_attain_bound": true,
+      "all_depth_g": true,
+      "all_expansions_ok": true,
+      "max_g": 12,
+      "rows": [
+        {
+          "attains_2pow_g_minus_1": true,
+          "depth": 1,
+          "expanded_length": 1,
+          "expansion_ok": true,
+          "g": 1,
+          "nodes": 1,
+          "query_visits_at_last": 1,
+          "query_visits_at_zero": 1,
+          "total_bits": 5
+        },
+        {
+          "attains_2pow_g_minus_1": true,
+          "depth": 2,
+          "expanded_length": 2,
+          "expansion_ok": true,
+          "g": 2,
+          "nodes": 2,
+          "query_visits_at_last": 2,
+          "query_visits_at_zero": 2,
+          "total_bits": 10
+        },
+        {
+          "attains_2pow_g_minus_1": true,
+          "depth": 3,
+          "expanded_length": 4,
+          "expansion_ok": true,
+          "g": 3,
+          "nodes": 3,
+          "query_visits_at_last": 3,
+          "query_visits_at_zero": 3,
+          "total_bits": 20
+        },
+        {
+          "attains_2pow_g_minus_1": true,
+          "depth": 4,
+          "expanded_length": 8,
+          "expansion_ok": true,
+          "g": 4,
+          "nodes": 4,
+          "query_visits_at_last": 4,
+          "query_visits_at_zero": 4,
+          "total_bits": 27
+        },
+        {
+          "attains_2pow_g_minus_1": true,
+          "depth": 5,
+          "expanded_length": 16,
+          "expansion_ok": true,
+          "g": 5,
+          "nodes": 5,
+          "query_visits_at_last": 5,
+          "query_visits_at_zero": 5,
+          "total_bits": 43
+        },
+        {
+          "attains_2pow_g_minus_1": true,
+          "depth": 6,
+          "expanded_length": 32,
+          "expansion_ok": true,
+          "g": 6,
+          "nodes": 6,
+          "query_visits_at_last": 6,
+          "query_visits_at_zero": 6,
+          "total_bits": 52
+        },
+        {
+          "attains_2pow_g_minus_1": true,
+          "depth": 7,
+          "expanded_length": 64,
+          "expansion_ok": true,
+          "g": 7,
+          "nodes": 7,
+          "query_visits_at_last": 7,
+          "query_visits_at_zero": 7,
+          "total_bits": 61
+        },
+        {
+          "attains_2pow_g_minus_1": true,
+          "depth": 8,
+          "expanded_length": 128,
+          "expansion_ok": true,
+          "g": 8,
+          "nodes": 8,
+          "query_visits_at_last": 8,
+          "query_visits_at_zero": 8,
+          "total_bits": 70
+        },
+        {
+          "attains_2pow_g_minus_1": true,
+          "depth": 9,
+          "expanded_length": 256,
+          "expansion_ok": true,
+          "g": 9,
+          "nodes": 9,
+          "query_visits_at_last": 9,
+          "query_visits_at_zero": 9,
+          "total_bits": 96
+        },
+        {
+          "attains_2pow_g_minus_1": true,
+          "depth": 10,
+          "expanded_length": 512,
+          "expansion_ok": true,
+          "g": 10,
+          "nodes": 10,
+          "query_visits_at_last": 10,
+          "query_visits_at_zero": 10,
+          "total_bits": 107
+        },
+        {
+          "attains_2pow_g_minus_1": true,
+          "depth": 11,
+          "expanded_length": 1024,
+          "expansion_ok": true,
+          "g": 11,
+          "nodes": 11,
+          "query_visits_at_last": 11,
+          "query_visits_at_zero": 11,
+          "total_bits": 118
+        },
+        {
+          "attains_2pow_g_minus_1": true,
+          "depth": 12,
+          "expanded_length": 2048,
+          "expansion_ok": true,
+          "g": 12,
+          "nodes": 12,
+          "query_visits_at_last": 12,
+          "query_visits_at_zero": 12,
+          "total_bits": 129
+        }
+      ]
+    },
+    "explicit_to_slp": {
+      "all_expansions_ok": true,
+      "max_balanced_depth": 5,
+      "max_balanced_nodes": 13,
+      "rows": [
+        {
+          "balanced_depth": 1,
+          "balanced_expansion_ok": true,
+          "balanced_max_visits": 1,
+          "balanced_min_visits": 1,
+          "balanced_nodes": 1,
+          "balanced_nodes_within_2n_minus_1": true,
+          "balanced_total_bits": 5,
+          "depth_bound_balanced": 1,
+          "left_depth": 1,
+          "left_expansion_ok": true,
+          "left_max_visits": 1,
+          "left_min_visits": 1,
+          "left_nodes": 1,
+          "left_nodes_within_2n_minus_1": true,
+          "left_total_bits": 5,
+          "length": 1,
+          "name": "n1_0",
+          "word": [
+            0
+          ]
+        },
+        {
+          "balanced_depth": 1,
+          "balanced_expansion_ok": true,
+          "balanced_max_visits": 1,
+          "balanced_min_visits": 1,
+          "balanced_nodes": 1,
+          "balanced_nodes_within_2n_minus_1": true,
+          "balanced_total_bits": 5,
+          "depth_bound_balanced": 1,
+          "left_depth": 1,
+          "left_expansion_ok": true,
+          "left_max_visits": 1,
+          "left_min_visits": 1,
+          "left_nodes": 1,
+          "left_nodes_within_2n_minus_1": true,
+          "left_total_bits": 5,
+          "length": 1,
+          "name": "n1_1",
+          "word": [
+            1
+          ]
+        },
+        {
+          "balanced_depth": 3,
+          "balanced_expansion_ok": true,
+          "balanced_max_visits": 3,
+          "balanced_min_visits": 3,
+          "balanced_nodes": 4,
+          "balanced_nodes_within_2n_minus_1": true,
+          "balanced_total_bits": 23,
+          "depth_bound_balanced": 3,
+          "left_depth": 4,
+          "left_expansion_ok": true,
+          "left_max_visits": 4,
+          "left_min_visits": 2,
+          "left_nodes": 5,
+          "left_nodes_within_2n_minus_1": true,
+          "left_total_bits": 36,
+          "length": 4,
+          "name": "n4_alternating",
+          "word": [
+            1,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "balanced_depth": 4,
+          "balanced_expansion_ok": true,
+          "balanced_max_visits": 4,
+          "balanced_min_visits": 4,
+          "balanced_nodes": 8,
+          "balanced_nodes_within_2n_minus_1": true,
+          "balanced_total_bits": 61,
+          "depth_bound_balanced": 4,
+          "left_depth": 8,
+          "left_expansion_ok": true,
+          "left_max_visits": 8,
+          "left_min_visits": 2,
+          "left_nodes": 9,
+          "left_nodes_within_2n_minus_1": true,
+          "left_total_bits": 84,
+          "length": 8,
+          "name": "n8_aperiodic",
+          "word": [
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "balanced_depth": 5,
+          "balanced_expansion_ok": true,
+          "balanced_max_visits": 5,
+          "balanced_min_visits": 5,
+          "balanced_nodes": 13,
+          "balanced_nodes_within_2n_minus_1": true,
+          "balanced_total_bits": 125,
+          "depth_bound_balanced": 5,
+          "left_depth": 16,
+          "left_expansion_ok": true,
+          "left_max_visits": 16,
+          "left_min_visits": 2,
+          "left_nodes": 17,
+          "left_nodes_within_2n_minus_1": true,
+          "left_total_bits": 196,
+          "length": 16,
+          "name": "n16_aperiodic",
+          "word": [
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "balanced_depth": 5,
+          "balanced_expansion_ok": true,
+          "balanced_max_visits": 5,
+          "balanced_min_visits": 5,
+          "balanced_nodes": 5,
+          "balanced_nodes_within_2n_minus_1": true,
+          "balanced_total_bits": 43,
+          "depth_bound_balanced": 5,
+          "left_depth": 16,
+          "left_expansion_ok": true,
+          "left_max_visits": 16,
+          "left_min_visits": 2,
+          "left_nodes": 16,
+          "left_nodes_within_2n_minus_1": true,
+          "left_total_bits": 162,
+          "length": 16,
+          "name": "n16_constant",
+          "word": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    "focus_rules_structural_table": [
+      {
+        "affine": false,
+        "f000": 0,
+        "left_permutive": false,
+        "linear": false,
+        "orbit": [
+          110,
+          124,
+          137,
+          193
+        ],
+        "right_permutive": false,
+        "rule": 110
+      },
+      {
+        "affine": false,
+        "f000": 0,
+        "left_permutive": false,
+        "linear": false,
+        "orbit": [
+          110,
+          124,
+          137,
+          193
+        ],
+        "right_permutive": false,
+        "rule": 124
+      },
+      {
+        "affine": false,
+        "f000": 1,
+        "left_permutive": false,
+        "linear": false,
+        "orbit": [
+          110,
+          124,
+          137,
+          193
+        ],
+        "right_permutive": false,
+        "rule": 137
+      },
+      {
+        "affine": false,
+        "f000": 1,
+        "left_permutive": false,
+        "linear": false,
+        "orbit": [
+          110,
+          124,
+          137,
+          193
+        ],
+        "right_permutive": false,
+        "rule": 193
+      },
+      {
+        "affine": false,
+        "f000": 0,
+        "left_permutive": true,
+        "linear": false,
+        "orbit": [
+          30,
+          86,
+          135,
+          149
+        ],
+        "right_permutive": false,
+        "rule": 30
+      },
+      {
+        "affine": false,
+        "f000": 0,
+        "left_permutive": false,
+        "linear": false,
+        "orbit": [
+          30,
+          86,
+          135,
+          149
+        ],
+        "right_permutive": true,
+        "rule": 86
+      },
+      {
+        "affine": false,
+        "f000": 1,
+        "left_permutive": true,
+        "linear": false,
+        "orbit": [
+          30,
+          86,
+          135,
+          149
+        ],
+        "right_permutive": false,
+        "rule": 135
+      },
+      {
+        "affine": false,
+        "f000": 1,
+        "left_permutive": false,
+        "linear": false,
+        "orbit": [
+          30,
+          86,
+          135,
+          149
+        ],
+        "right_permutive": true,
+        "rule": 149
+      },
+      {
+        "affine": true,
+        "f000": 0,
+        "left_permutive": true,
+        "linear": true,
+        "orbit": [
+          90,
+          165
+        ],
+        "right_permutive": true,
+        "rule": 90
+      },
+      {
+        "affine": true,
+        "f000": 0,
+        "left_permutive": true,
+        "linear": true,
+        "orbit": [
+          150
+        ],
+        "right_permutive": true,
+        "rule": 150
+      },
+      {
+        "affine": true,
+        "f000": 0,
+        "left_permutive": false,
+        "linear": true,
+        "orbit": [
+          204
+        ],
+        "right_permutive": false,
+        "rule": 204
+      },
+      {
+        "affine": true,
+        "f000": 0,
+        "left_permutive": false,
+        "linear": true,
+        "orbit": [
+          0,
+          255
+        ],
+        "right_permutive": false,
+        "rule": 0
+      },
+      {
+        "affine": true,
+        "f000": 1,
+        "left_permutive": false,
+        "linear": false,
+        "orbit": [
+          0,
+          255
+        ],
+        "right_permutive": false,
+        "rule": 255
+      }
+    ],
+    "input_size_table": {
+      "first_k_unary_exceeds_binary": 2,
+      "max_k": 20,
+      "rows": [
+        {
+          "cone_initial_cells_no_wrap": 3,
+          "cone_rule_evals_no_wrap": 1,
+          "explicit_ring_updates": 3,
+          "k": 0,
+          "no_wrap_ring_width": 3,
+          "t": 1,
+          "t_binary_bits": 1,
+          "t_unary_bits": 1,
+          "unary_over_binary_bits_exact": [
+            1,
+            1
+          ]
+        },
+        {
+          "cone_initial_cells_no_wrap": 5,
+          "cone_rule_evals_no_wrap": 4,
+          "explicit_ring_updates": 10,
+          "k": 1,
+          "no_wrap_ring_width": 5,
+          "t": 2,
+          "t_binary_bits": 2,
+          "t_unary_bits": 2,
+          "unary_over_binary_bits_exact": [
+            2,
+            2
+          ]
+        },
+        {
+          "cone_initial_cells_no_wrap": 9,
+          "cone_rule_evals_no_wrap": 16,
+          "explicit_ring_updates": 36,
+          "k": 2,
+          "no_wrap_ring_width": 9,
+          "t": 4,
+          "t_binary_bits": 3,
+          "t_unary_bits": 4,
+          "unary_over_binary_bits_exact": [
+            4,
+            3
+          ]
+        },
+        {
+          "cone_initial_cells_no_wrap": 17,
+          "cone_rule_evals_no_wrap": 64,
+          "explicit_ring_updates": 136,
+          "k": 3,
+          "no_wrap_ring_width": 17,
+          "t": 8,
+          "t_binary_bits": 4,
+          "t_unary_bits": 8,
+          "unary_over_binary_bits_exact": [
+            8,
+            4
+          ]
+        },
+        {
+          "cone_initial_cells_no_wrap": 33,
+          "cone_rule_evals_no_wrap": 256,
+          "explicit_ring_updates": 528,
+          "k": 4,
+          "no_wrap_ring_width": 33,
+          "t": 16,
+          "t_binary_bits": 5,
+          "t_unary_bits": 16,
+          "unary_over_binary_bits_exact": [
+            16,
+            5
+          ]
+        },
+        {
+          "cone_initial_cells_no_wrap": 65,
+          "cone_rule_evals_no_wrap": 1024,
+          "explicit_ring_updates": 2080,
+          "k": 5,
+          "no_wrap_ring_width": 65,
+          "t": 32,
+          "t_binary_bits": 6,
+          "t_unary_bits": 32,
+          "unary_over_binary_bits_exact": [
+            32,
+            6
+          ]
+        },
+        {
+          "cone_initial_cells_no_wrap": 129,
+          "cone_rule_evals_no_wrap": 4096,
+          "explicit_ring_updates": 8256,
+          "k": 6,
+          "no_wrap_ring_width": 129,
+          "t": 64,
+          "t_binary_bits": 7,
+          "t_unary_bits": 64,
+          "unary_over_binary_bits_exact": [
+            64,
+            7
+          ]
+        },
+        {
+          "cone_initial_cells_no_wrap": 257,
+          "cone_rule_evals_no_wrap": 16384,
+          "explicit_ring_updates": 32896,
+          "k": 7,
+          "no_wrap_ring_width": 257,
+          "t": 128,
+          "t_binary_bits": 8,
+          "t_unary_bits": 128,
+          "unary_over_binary_bits_exact": [
+            128,
+            8
+          ]
+        },
+        {
+          "cone_initial_cells_no_wrap": 513,
+          "cone_rule_evals_no_wrap": 65536,
+          "explicit_ring_updates": 131328,
+          "k": 8,
+          "no_wrap_ring_width": 513,
+          "t": 256,
+          "t_binary_bits": 9,
+          "t_unary_bits": 256,
+          "unary_over_binary_bits_exact": [
+            256,
+            9
+          ]
+        },
+        {
+          "cone_initial_cells_no_wrap": 1025,
+          "cone_rule_evals_no_wrap": 262144,
+          "explicit_ring_updates": 524800,
+          "k": 9,
+          "no_wrap_ring_width": 1025,
+          "t": 512,
+          "t_binary_bits": 10,
+          "t_unary_bits": 512,
+          "unary_over_binary_bits_exact": [
+            512,
+            10
+          ]
+        },
+        {
+          "cone_initial_cells_no_wrap": 2049,
+          "cone_rule_evals_no_wrap": 1048576,
+          "explicit_ring_updates": 2098176,
+          "k": 10,
+          "no_wrap_ring_width": 2049,
+          "t": 1024,
+          "t_binary_bits": 11,
+          "t_unary_bits": 1024,
+          "unary_over_binary_bits_exact": [
+            1024,
+            11
+          ]
+        },
+        {
+          "cone_initial_cells_no_wrap": 4097,
+          "cone_rule_evals_no_wrap": 4194304,
+          "explicit_ring_updates": 8390656,
+          "k": 11,
+          "no_wrap_ring_width": 4097,
+          "t": 2048,
+          "t_binary_bits": 12,
+          "t_unary_bits": 2048,
+          "unary_over_binary_bits_exact": [
+            2048,
+            12
+          ]
+        },
+        {
+          "cone_initial_cells_no_wrap": 8193,
+          "cone_rule_evals_no_wrap": 16777216,
+          "explicit_ring_updates": 33558528,
+          "k": 12,
+          "no_wrap_ring_width": 8193,
+          "t": 4096,
+          "t_binary_bits": 13,
+          "t_unary_bits": 4096,
+          "unary_over_binary_bits_exact": [
+            4096,
+            13
+          ]
+        },
+        {
+          "cone_initial_cells_no_wrap": 16385,
+          "cone_rule_evals_no_wrap": 67108864,
+          "explicit_ring_updates": 134225920,
+          "k": 13,
+          "no_wrap_ring_width": 16385,
+          "t": 8192,
+          "t_binary_bits": 14,
+          "t_unary_bits": 8192,
+          "unary_over_binary_bits_exact": [
+            8192,
+            14
+          ]
+        },
+        {
+          "cone_initial_cells_no_wrap": 32769,
+          "cone_rule_evals_no_wrap": 268435456,
+          "explicit_ring_updates": 536887296,
+          "k": 14,
+          "no_wrap_ring_width": 32769,
+          "t": 16384,
+          "t_binary_bits": 15,
+          "t_unary_bits": 16384,
+          "unary_over_binary_bits_exact": [
+            16384,
+            15
+          ]
+        },
+        {
+          "cone_initial_cells_no_wrap": 65537,
+          "cone_rule_evals_no_wrap": 1073741824,
+          "explicit_ring_updates": 2147516416,
+          "k": 15,
+          "no_wrap_ring_width": 65537,
+          "t": 32768,
+          "t_binary_bits": 16,
+          "t_unary_bits": 32768,
+          "unary_over_binary_bits_exact": [
+            32768,
+            16
+          ]
+        },
+        {
+          "cone_initial_cells_no_wrap": 131073,
+          "cone_rule_evals_no_wrap": 4294967296,
+          "explicit_ring_updates": 8590000128,
+          "k": 16,
+          "no_wrap_ring_width": 131073,
+          "t": 65536,
+          "t_binary_bits": 17,
+          "t_unary_bits": 65536,
+          "unary_over_binary_bits_exact": [
+            65536,
+            17
+          ]
+        },
+        {
+          "cone_initial_cells_no_wrap": 262145,
+          "cone_rule_evals_no_wrap": 17179869184,
+          "explicit_ring_updates": 34359869440,
+          "k": 17,
+          "no_wrap_ring_width": 262145,
+          "t": 131072,
+          "t_binary_bits": 18,
+          "t_unary_bits": 131072,
+          "unary_over_binary_bits_exact": [
+            131072,
+            18
+          ]
+        },
+        {
+          "cone_initial_cells_no_wrap": 524289,
+          "cone_rule_evals_no_wrap": 68719476736,
+          "explicit_ring_updates": 137439215616,
+          "k": 18,
+          "no_wrap_ring_width": 524289,
+          "t": 262144,
+          "t_binary_bits": 19,
+          "t_unary_bits": 262144,
+          "unary_over_binary_bits_exact": [
+            262144,
+            19
+          ]
+        },
+        {
+          "cone_initial_cells_no_wrap": 1048577,
+          "cone_rule_evals_no_wrap": 274877906944,
+          "explicit_ring_updates": 549756338176,
+          "k": 19,
+          "no_wrap_ring_width": 1048577,
+          "t": 524288,
+          "t_binary_bits": 20,
+          "t_unary_bits": 524288,
+          "unary_over_binary_bits_exact": [
+            524288,
+            20
+          ]
+        },
+        {
+          "cone_initial_cells_no_wrap": 2097153,
+          "cone_rule_evals_no_wrap": 1099511627776,
+          "explicit_ring_updates": 2199024304128,
+          "k": 20,
+          "no_wrap_ring_width": 2097153,
+          "t": 1048576,
+          "t_binary_bits": 21,
+          "t_unary_bits": 1048576,
+          "unary_over_binary_bits_exact": [
+            1048576,
+            21
+          ]
+        }
+      ],
+      "t_2_20_binary_bits": 21,
+      "t_2_20_cone_rule_evals": 1099511627776,
+      "t_2_20_unary_bits": 1048576
+    },
+    "lift_table": {
+      "all_poly_degree_bounds_hold": true,
+      "max_slp_nodes_bits": 14,
+      "max_t_ca_bits": 110,
+      "rows": [
+        {
+          "block_len": 324,
+          "explicit_row_len_bits": 17,
+          "log2_t_ca_upper_bound": 10,
+          "machine_time_exponent_bits": 1,
+          "n": 1,
+          "overhead_degree": 4,
+          "poly_degree_bound_holds": true,
+          "q_bits": 9,
+          "seed_len": 348,
+          "slp_nodes_bits": 10,
+          "slp_nodes_bound": 752,
+          "t_ca_bits": 8,
+          "t_m_bits": 2,
+          "target_index_bits": 12
+        },
+        {
+          "block_len": 324,
+          "explicit_row_len_bits": 19,
+          "log2_t_ca_upper_bound": 12,
+          "machine_time_exponent_bits": 1,
+          "n": 1,
+          "overhead_degree": 6,
+          "poly_degree_bound_holds": true,
+          "q_bits": 9,
+          "seed_len": 348,
+          "slp_nodes_bits": 10,
+          "slp_nodes_bound": 768,
+          "t_ca_bits": 10,
+          "t_m_bits": 2,
+          "target_index_bits": 14
+        },
+        {
+          "block_len": 1024,
+          "explicit_row_len_bits": 36,
+          "log2_t_ca_upper_bound": 27,
+          "machine_time_exponent_bits": 4,
+          "n": 2,
+          "overhead_degree": 4,
+          "poly_degree_bound_holds": true,
+          "q_bits": 16,
+          "seed_len": 1056,
+          "slp_nodes_bits": 12,
+          "slp_nodes_bound": 2296,
+          "t_ca_bits": 25,
+          "t_m_bits": 5,
+          "target_index_bits": 29
+        },
+        {
+          "block_len": 1024,
+          "explicit_row_len_bits": 44,
+          "log2_t_ca_upper_bound": 35,
+          "machine_time_exponent_bits": 4,
+          "n": 2,
+          "overhead_degree": 6,
+          "poly_degree_bound_holds": true,
+          "q_bits": 16,
+          "seed_len": 1056,
+          "slp_nodes_bits": 12,
+          "slp_nodes_bound": 2360,
+          "t_ca_bits": 33,
+          "t_m_bits": 5,
+          "target_index_bits": 37
+        },
+        {
+          "block_len": 2500,
+          "explicit_row_len_bits": 60,
+          "log2_t_ca_upper_bound": 49,
+          "machine_time_exponent_bits": 9,
+          "n": 3,
+          "overhead_degree": 4,
+          "poly_degree_bound_holds": true,
+          "q_bits": 25,
+          "seed_len": 2540,
+          "slp_nodes_bits": 13,
+          "slp_nodes_bound": 5432,
+          "t_ca_bits": 47,
+          "t_m_bits": 10,
+          "target_index_bits": 51
+        },
+        {
+          "block_len": 2500,
+          "explicit_row_len_bits": 78,
+          "log2_t_ca_upper_bound": 67,
+          "machine_time_exponent_bits": 9,
+          "n": 3,
+          "overhead_degree": 6,
+          "poly_degree_bound_holds": true,
+          "q_bits": 25,
+          "seed_len": 2540,
+          "slp_nodes_bits": 13,
+          "slp_nodes_bound": 5576,
+          "t_ca_bits": 65,
+          "t_m_bits": 10,
+          "target_index_bits": 69
+        },
+        {
+          "block_len": 5184,
+          "explicit_row_len_bits": 91,
+          "log2_t_ca_upper_bound": 80,
+          "machine_time_exponent_bits": 16,
+          "n": 4,
+          "overhead_degree": 4,
+          "poly_degree_bound_holds": true,
+          "q_bits": 36,
+          "seed_len": 5232,
+          "slp_nodes_bits": 14,
+          "slp_nodes_bound": 11056,
+          "t_ca_bits": 78,
+          "t_m_bits": 17,
+          "target_index_bits": 82
+        },
+        {
+          "block_len": 5184,
+          "explicit_row_len_bits": 123,
+          "log2_t_ca_upper_bound": 112,
+          "machine_time_exponent_bits": 16,
+          "n": 4,
+          "overhead_degree": 6,
+          "poly_degree_bound_holds": true,
+          "q_bits": 36,
+          "seed_len": 5232,
+          "slp_nodes_bits": 14,
+          "slp_nodes_bound": 11312,
+          "t_ca_bits": 110,
+          "t_m_bits": 17,
+          "target_index_bits": 114
+        }
+      ]
+    },
+    "model_matrix": [
+      {
+        "hardness": "Rule 110 (and orbit 110,124,137,193) P-complete, logspace-complete for P (Neary-Woods Thm 1, cited)",
+        "initial_row": "explicit N-bit word",
+        "model": "M1_explicit_unary",
+        "rule_input": "fixed or 8-bit rule",
+        "status": "proved here: upper bound and orbit transfer; base theorem cited from primary PDF",
+        "time_encoding": "T unary",
+        "upper_bound": "P for every fixed elementary rule; O(T^2 + g*min(N,2T+1)) cone work with g=O(N) SLP query"
+      },
+      {
+        "hardness": "Rule 110 orbit P-hard by explicit->SLP reduction, hence P-complete",
+        "initial_row": "binary-concatenation SLP size g; N binary",
+        "model": "M2_slp_unary",
+        "rule_input": "fixed or 8-bit rule",
+        "status": "proved here from cited M1 base plus explicit->SLP and symmetry reductions",
+        "time_encoding": "T unary",
+        "upper_bound": "P for every fixed rule via causal cone; at most min(N,2T+1) SLP point queries"
+      },
+      {
+        "hardness": "Rule 110 orbit P-hard trivially; EXPTIME-hard only if space-efficient simulation H_space holds (not established); if PSPACE != EXPTIME it is not EXPTIME-hard",
+        "initial_row": "explicit N-bit word",
+        "model": "M3_explicit_binary",
+        "rule_input": "fixed or 8-bit rule",
+        "status": "proved here: upper bounds and conditional exclusion; PSPACE-completeness open",
+        "time_encoding": "T binary",
+        "upper_bound": "PSPACE (O(N+log T) space, O(N*T) time) and hence EXPTIME; not known PSPACE-hard here"
+      },
+      {
+        "hardness": "Rule 110 orbit EXPTIME-hard conditional on SLP-lift hypothesis H1 for Neary-Woods/Cook reduction; exact completeness conditional",
+        "initial_row": "SLP size g; N binary",
+        "model": "M4_slp_binary",
+        "rule_input": "fixed or 8-bit rule",
+        "status": "proved here: EXPTIME upper bound and conditional lifting theorem; H1 structural premise cited/not re-verified",
+        "time_encoding": "T binary",
+        "upper_bound": "EXPTIME for every fixed rule via causal cone; O(T^2 + g*min(N,2T+1)) = 2^{O(input size)}"
+      },
+      {
+        "hardness": "Cannot be EXPTIME-hard unless P=EXPTIME; cannot be PSPACE-hard unless P=PSPACE",
+        "initial_row": "p-periodic repeated row, p explicit constant (e.g. all-zero or 14-cell ether), N binary",
+        "model": "M5_constant_period_binary",
+        "rule_input": "fixed or 8-bit rule",
+        "status": "proved here",
+        "time_encoding": "T binary",
+        "upper_bound": "P for each fixed constant p via 2^p-state functional graph and T mod period; O(2^p p + log T) time"
+      },
+      {
+        "hardness": "Hardness of one fixed rule (e.g. 110) transfers to rule-as-input; no uniform hardness over all nonlinear rules (affine rules excluded)",
+        "initial_row": "as any row above",
+        "model": "M6_rule_as_input",
+        "rule_input": "r in 0..255 part of input",
+        "status": "proved here by finite lookup and verified orbit/affine tables",
+        "time_encoding": "as any time encoding above",
+        "upper_bound": "Same class as maximum over the 256 fixed rules; finite lookup overhead"
+      }
+    ],
+    "periodic_seed_slp": {
+      "all_expansions_ok": true,
+      "all_queries_ok": true,
+      "max_depth": 35,
+      "max_slp_nodes": 61,
+      "rows": [
+        {
+          "expansions_ok": true,
+          "explicit_row_bits": 12,
+          "left_count": 1,
+          "right_count": 1,
+          "sampled_queries_ok": true,
+          "slp_depth": 6,
+          "slp_nodes": 11,
+          "slp_total_bits": 104,
+          "total_length": 12
+        },
+        {
+          "expansions_ok": true,
+          "explicit_row_bits": 22,
+          "left_count": 3,
+          "right_count": 2,
+          "sampled_queries_ok": true,
+          "slp_depth": 7,
+          "slp_nodes": 14,
+          "slp_total_bits": 135,
+          "total_length": 22
+        },
+        {
+          "expansions_ok": true,
+          "explicit_row_bits": 49,
+          "left_count": 8,
+          "right_count": 5,
+          "sampled_queries_ok": true,
+          "slp_depth": 8,
+          "slp_nodes": 17,
+          "slp_total_bits": 197,
+          "total_length": 49
+        },
+        {
+          "expansions_ok": true,
+          "explicit_row_bits": 11269,
+          "left_count": 1024,
+          "right_count": 2048,
+          "sampled_queries_ok": true,
+          "slp_depth": 15,
+          "slp_nodes": 32,
+          "slp_total_bits": 385,
+          "total_length": 11269
+        },
+        {
+          "expansions_ok": true,
+          "explicit_row_bits": 3225419781,
+          "left_count": 1073741824,
+          "right_count": 1048576,
+          "sampled_queries_ok": true,
+          "slp_depth": 35,
+          "slp_nodes": 61,
+          "slp_total_bits": 870,
+          "total_length": 3225419781
+        }
+      ]
+    },
+    "periodic_slp": {
+      "all_expansions_ok": true,
+      "all_queries_ok": true,
+      "large_count_rows": [
+        {
+          "block": "b_10",
+          "block_length": 2,
+          "count": 1024,
+          "count_bits": 11,
+          "expansion_ok": true,
+          "explicit_row_bits": 2048,
+          "sampled_queries_ok": true,
+          "slp_depth": 12,
+          "slp_nodes": 13,
+          "slp_total_bits": 132,
+          "total_length": 2048,
+          "total_length_bits": 12
+        },
+        {
+          "block": "b_10",
+          "block_length": 2,
+          "count": 1048576,
+          "count_bits": 21,
+          "expansion_ok": true,
+          "explicit_row_bits": 2097152,
+          "sampled_queries_ok": true,
+          "slp_depth": 22,
+          "slp_nodes": 23,
+          "slp_total_bits": 285,
+          "total_length": 2097152,
+          "total_length_bits": 22
+        },
+        {
+          "block": "b_10",
+          "block_length": 2,
+          "count": 1099511627776,
+          "count_bits": 41,
+          "expansion_ok": true,
+          "explicit_row_bits": 2199023255552,
+          "sampled_queries_ok": true,
+          "slp_depth": 42,
+          "slp_nodes": 43,
+          "slp_total_bits": 628,
+          "total_length": 2199023255552,
+          "total_length_bits": 42
+        }
+      ],
+      "max_nodes_any_count": 45,
+      "rows": [
+        {
+          "block": "b_10",
+          "block_length": 2,
+          "count": 1,
+          "count_bits": 1,
+          "expansion_ok": true,
+          "explicit_row_bits": 2,
+          "sampled_queries_ok": true,
+          "slp_depth": 2,
+          "slp_nodes": 3,
+          "slp_total_bits": 16,
+          "total_length": 2,
+          "total_length_bits": 2
+        },
+        {
+          "block": "b_10",
+          "block_length": 2,
+          "count": 2,
+          "count_bits": 2,
+          "expansion_ok": true,
+          "explicit_row_bits": 4,
+          "sampled_queries_ok": true,
+          "slp_depth": 3,
+          "slp_nodes": 4,
+          "slp_total_bits": 23,
+          "total_length": 4,
+          "total_length_bits": 3
+        },
+        {
+          "block": "b_10",
+          "block_length": 2,
+          "count": 3,
+          "count_bits": 2,
+          "expansion_ok": true,
+          "explicit_row_bits": 6,
+          "sampled_queries_ok": true,
+          "slp_depth": 4,
+          "slp_nodes": 5,
+          "slp_total_bits": 36,
+          "total_length": 6,
+          "total_length_bits": 3
+        },
+        {
+          "block": "b_10",
+          "block_length": 2,
+          "count": 4,
+          "count_bits": 3,
+          "expansion_ok": true,
+          "explicit_row_bits": 8,
+          "sampled_queries_ok": true,
+          "slp_depth": 4,
+          "slp_nodes": 5,
+          "slp_total_bits": 37,
+          "total_length": 8,
+          "total_length_bits": 4
+        },
+        {
+          "block": "b_10",
+          "block_length": 2,
+          "count": 7,
+          "count_bits": 3,
+          "expansion_ok": true,
+          "explicit_row_bits": 14,
+          "sampled_queries_ok": true,
+          "slp_depth": 5,
+          "slp_nodes": 7,
+          "slp_total_bits": 53,
+          "total_length": 14,
+          "total_length_bits": 4
+        },
+        {
+          "block": "b_10",
+          "block_length": 2,
+          "count": 8,
+          "count_bits": 4,
+          "expansion_ok": true,
+          "explicit_row_bits": 16,
+          "sampled_queries_ok": true,
+          "slp_depth": 5,
+          "slp_nodes": 6,
+          "slp_total_bits": 46,
+          "total_length": 16,
+          "total_length_bits": 5
+        },
+        {
+          "block": "b_10",
+          "block_length": 2,
+          "count": 16,
+          "count_bits": 5,
+          "expansion_ok": true,
+          "explicit_row_bits": 32,
+          "sampled_queries_ok": true,
+          "slp_depth": 6,
+          "slp_nodes": 7,
+          "slp_total_bits": 55,
+          "total_length": 32,
+          "total_length_bits": 6
+        },
+        {
+          "block": "b_10",
+          "block_length": 2,
+          "count": 64,
+          "count_bits": 7,
+          "expansion_ok": true,
+          "explicit_row_bits": 128,
+          "sampled_queries_ok": true,
+          "slp_depth": 8,
+          "slp_nodes": 9,
+          "slp_total_bits": 88,
+          "total_length": 128,
+          "total_length_bits": 8
+        },
+        {
+          "block": "b_10",
+          "block_length": 2,
+          "count": 1024,
+          "count_bits": 11,
+          "expansion_ok": true,
+          "explicit_row_bits": 2048,
+          "sampled_queries_ok": true,
+          "slp_depth": 12,
+          "slp_nodes": 13,
+          "slp_total_bits": 132,
+          "total_length": 2048,
+          "total_length_bits": 12
+        },
+        {
+          "block": "b_10",
+          "block_length": 2,
+          "count": 1048576,
+          "count_bits": 21,
+          "expansion_ok": true,
+          "explicit_row_bits": 2097152,
+          "sampled_queries_ok": true,
+          "slp_depth": 22,
+          "slp_nodes": 23,
+          "slp_total_bits": 285,
+          "total_length": 2097152,
+          "total_length_bits": 22
+        },
+        {
+          "block": "b_10",
+          "block_length": 2,
+          "count": 1099511627776,
+          "count_bits": 41,
+          "expansion_ok": true,
+          "explicit_row_bits": 2199023255552,
+          "sampled_queries_ok": true,
+          "slp_depth": 42,
+          "slp_nodes": 43,
+          "slp_total_bits": 628,
+          "total_length": 2199023255552,
+          "total_length_bits": 42
+        },
+        {
+          "block": "b_110",
+          "block_length": 3,
+          "count": 1,
+          "count_bits": 1,
+          "expansion_ok": true,
+          "explicit_row_bits": 3,
+          "sampled_queries_ok": true,
+          "slp_depth": 3,
+          "slp_nodes": 4,
+          "slp_total_bits": 22,
+          "total_length": 3,
+          "total_length_bits": 2
+        },
+        {
+          "block": "b_110",
+          "block_length": 3,
+          "count": 2,
+          "count_bits": 2,
+          "expansion_ok": true,
+          "explicit_row_bits": 6,
+          "sampled_queries_ok": true,
+          "slp_depth": 4,
+          "slp_nodes": 5,
+          "slp_total_bits": 36,
+          "total_length": 6,
+          "total_length_bits": 3
+        },
+        {
+          "block": "b_110",
+          "block_length": 3,
+          "count": 3,
+          "count_bits": 2,
+          "expansion_ok": true,
+          "explicit_row_bits": 9,
+          "sampled_queries_ok": true,
+          "slp_depth": 5,
+          "slp_nodes": 6,
+          "slp_total_bits": 45,
+          "total_length": 9,
+          "total_length_bits": 4
+        },
+        {
+          "block": "b_110",
+          "block_length": 3,
+          "count": 4,
+          "count_bits": 3,
+          "expansion_ok": true,
+          "explicit_row_bits": 12,
+          "sampled_queries_ok": true,
+          "slp_depth": 5,
+          "slp_nodes": 6,
+          "slp_total_bits": 45,
+          "total_length": 12,
+          "total_length_bits": 4
+        },
+        {
+          "block": "b_110",
+          "block_length": 3,
+          "count": 7,
+          "count_bits": 3,
+          "expansion_ok": true,
+          "explicit_row_bits": 21,
+          "sampled_queries_ok": true,
+          "slp_depth": 6,
+          "slp_nodes": 8,
+          "slp_total_bits": 62,
+          "total_length": 21,
+          "total_length_bits": 5
+        },
+        {
+          "block": "b_110",
+          "block_length": 3,
+          "count": 8,
+          "count_bits": 4,
+          "expansion_ok": true,
+          "explicit_row_bits": 24,
+          "sampled_queries_ok": true,
+          "slp_depth": 6,
+          "slp_nodes": 7,
+          "slp_total_bits": 54,
+          "total_length": 24,
+          "total_length_bits": 5
+        },
+        {
+          "block": "b_110",
+          "block_length": 3,
+          "count": 16,
+          "count_bits": 5,
+          "expansion_ok": true,
+          "explicit_row_bits": 48,
+          "sampled_queries_ok": true,
+          "slp_depth": 7,
+          "slp_nodes": 8,
+          "slp_total_bits": 63,
+          "total_length": 48,
+          "total_length_bits": 6
+        },
+        {
+          "block": "b_110",
+          "block_length": 3,
+          "count": 64,
+          "count_bits": 7,
+          "expansion_ok": true,
+          "explicit_row_bits": 192,
+          "sampled_queries_ok": true,
+          "slp_depth": 9,
+          "slp_nodes": 10,
+          "slp_total_bits": 98,
+          "total_length": 192,
+          "total_length_bits": 8
+        },
+        {
+          "block": "b_110",
+          "block_length": 3,
+          "count": 1024,
+          "count_bits": 11,
+          "expansion_ok": true,
+          "explicit_row_bits": 3072,
+          "sampled_queries_ok": true,
+          "slp_depth": 13,
+          "slp_nodes": 14,
+          "slp_total_bits": 142,
+          "total_length": 3072,
+          "total_length_bits": 12
+        },
+        {
+          "block": "b_110",
+          "block_length": 3,
+          "count": 1048576,
+          "count_bits": 21,
+          "expansion_ok": true,
+          "explicit_row_bits": 3145728,
+          "sampled_queries_ok": true,
+          "slp_depth": 23,
+          "slp_nodes": 24,
+          "slp_total_bits": 297,
+          "total_length": 3145728,
+          "total_length_bits": 22
+        },
+        {
+          "block": "b_110",
+          "block_length": 3,
+          "count": 1099511627776,
+          "count_bits": 41,
+          "expansion_ok": true,
+          "explicit_row_bits": 3298534883328,
+          "sampled_queries_ok": true,
+          "slp_depth": 43,
+          "slp_nodes": 44,
+          "slp_total_bits": 642,
+          "total_length": 3298534883328,
+          "total_length_bits": 42
+        },
+        {
+          "block": "b_0001",
+          "block_length": 4,
+          "count": 1,
+          "count_bits": 1,
+          "expansion_ok": true,
+          "explicit_row_bits": 4,
+          "sampled_queries_ok": true,
+          "slp_depth": 3,
+          "slp_nodes": 5,
+          "slp_total_bits": 36,
+          "total_length": 4,
+          "total_length_bits": 3
+        },
+        {
+          "block": "b_0001",
+          "block_length": 4,
+          "count": 2,
+          "count_bits": 2,
+          "expansion_ok": true,
+          "explicit_row_bits": 8,
+          "sampled_queries_ok": true,
+          "slp_depth": 4,
+          "slp_nodes": 6,
+          "slp_total_bits": 45,
+          "total_length": 8,
+          "total_length_bits": 4
+        },
+        {
+          "block": "b_0001",
+          "block_length": 4,
+          "count": 3,
+          "count_bits": 2,
+          "expansion_ok": true,
+          "explicit_row_bits": 12,
+          "sampled_queries_ok": true,
+          "slp_depth": 5,
+          "slp_nodes": 7,
+          "slp_total_bits": 53,
+          "total_length": 12,
+          "total_length_bits": 4
+        },
+        {
+          "block": "b_0001",
+          "block_length": 4,
+          "count": 4,
+          "count_bits": 3,
+          "expansion_ok": true,
+          "explicit_row_bits": 16,
+          "sampled_queries_ok": true,
+          "slp_depth": 5,
+          "slp_nodes": 7,
+          "slp_total_bits": 54,
+          "total_length": 16,
+          "total_length_bits": 5
+        },
+        {
+          "block": "b_0001",
+          "block_length": 4,
+          "count": 7,
+          "count_bits": 3,
+          "expansion_ok": true,
+          "explicit_row_bits": 28,
+          "sampled_queries_ok": true,
+          "slp_depth": 6,
+          "slp_nodes": 9,
+          "slp_total_bits": 85,
+          "total_length": 28,
+          "total_length_bits": 5
+        },
+        {
+          "block": "b_0001",
+          "block_length": 4,
+          "count": 8,
+          "count_bits": 4,
+          "expansion_ok": true,
+          "explicit_row_bits": 32,
+          "sampled_queries_ok": true,
+          "slp_depth": 6,
+          "slp_nodes": 8,
+          "slp_total_bits": 63,
+          "total_length": 32,
+          "total_length_bits": 6
+        },
+        {
+          "block": "b_0001",
+          "block_length": 4,
+          "count": 16,
+          "count_bits": 5,
+          "expansion_ok": true,
+          "explicit_row_bits": 64,
+          "sampled_queries_ok": true,
+          "slp_depth": 7,
+          "slp_nodes": 9,
+          "slp_total_bits": 87,
+          "total_length": 64,
+          "total_length_bits": 7
+        },
+        {
+          "block": "b_0001",
+          "block_length": 4,
+          "count": 64,
+          "count_bits": 7,
+          "expansion_ok": true,
+          "explicit_row_bits": 256,
+          "sampled_queries_ok": true,
+          "slp_depth": 9,
+          "slp_nodes": 11,
+          "slp_total_bits": 109,
+          "total_length": 256,
+          "total_length_bits": 9
+        },
+        {
+          "block": "b_0001",
+          "block_length": 4,
+          "count": 1024,
+          "count_bits": 11,
+          "expansion_ok": true,
+          "explicit_row_bits": 4096,
+          "sampled_queries_ok": true,
+          "slp_depth": 13,
+          "slp_nodes": 15,
+          "slp_total_bits": 153,
+          "total_length": 4096,
+          "total_length_bits": 13
+        },
+        {
+          "block": "b_0001",
+          "block_length": 4,
+          "count": 1048576,
+          "count_bits": 21,
+          "expansion_ok": true,
+          "explicit_row_bits": 4194304,
+          "sampled_queries_ok": true,
+          "slp_depth": 23,
+          "slp_nodes": 25,
+          "slp_total_bits": 310,
+          "total_length": 4194304,
+          "total_length_bits": 23
+        },
+        {
+          "block": "b_0001",
+          "block_length": 4,
+          "count": 1099511627776,
+          "count_bits": 41,
+          "expansion_ok": true,
+          "explicit_row_bits": 4398046511104,
+          "sampled_queries_ok": true,
+          "slp_depth": 43,
+          "slp_nodes": 45,
+          "slp_total_bits": 657,
+          "total_length": 4398046511104,
+          "total_length_bits": 43
+        }
+      ]
+    },
+    "reduction_certificate_table": [
+      {
+        "evidence": "75,264 all-rule predictions + 9,216 larger predictions + 30 size checks + doubling chain g=1..12, 0 failures",
+        "from_model": "M1 explicit row (any fixed rule)",
+        "id": "R1_explicit_to_slp",
+        "mapping": "balanced binary-concatenation SLP, at most 2N-1 nodes and depth <= ceil_log2(N)+1; expansion and prediction preserved",
+        "overhead": "O(N) nodes, O(N log N) declared bits",
+        "status": "proved locally",
+        "to_model": "M2 SLP row (same rule)"
+      },
+      {
+        "evidence": "1,024 involution checks + 75,264 reflection + 75,264 complement comparisons + 8 SLP transform rows, 0 failures",
+        "from_model": "M1/M2/M3/M4 for rule r",
+        "id": "R2_reflect_complement",
+        "mapping": "reverse row and index N-1-i, or complement row and flip output bit; SLP reversal swaps children, complementation flips terminals",
+        "overhead": "same N/g/T; SLP node count not increased",
+        "status": "proved locally",
+        "to_model": "same model for r^rev or r^comp"
+      },
+      {
+        "evidence": "40,960 ring-vs-window checks + 133,120 outside-cone flips + 864 periodic+seed windows, 0 failures",
+        "from_model": "infinite-line / ring prediction at (i,T)",
+        "id": "R3_window_padding",
+        "mapping": "slice initial cells [i-T,i+T]; if original ring is shorter, list residues in order; outside-cone cells irrelevant",
+        "overhead": "window length 2T+1; SLP size via R4 if row is periodic-block+seed",
+        "status": "proved locally",
+        "to_model": "ring window of width 2T+1 (or padded larger ring)"
+      },
+      {
+        "evidence": "99 SLP checks + 22 expansions; b_10^(2^40) = 43 nodes/628 bits for 2,199,023,255,552 cells; toy Neary-Woods-style row 61 nodes/870 bits for 3,225,419,781 cells",
+        "from_model": "row b1^k1 ... seed ... bm^km with binary counts",
+        "id": "R4_periodic_block_slp",
+        "mapping": "binary-doubling repeat nodes + concatenation; point queries by descent",
+        "overhead": "O(sum |bj| + |seed| + sum log kj) nodes and depth O(log(max kj)+max |bj|)",
+        "status": "proved locally",
+        "to_model": "SLP row in M2/M4"
+      },
+      {
+        "evidence": "all 256 rules, blocks p=1..3, 278,528 periodic-ring comparisons + 3,584 cycle checks + 90 huge-T checks, 0 failures",
+        "from_model": "M5 pure p-periodic row, fixed p",
+        "id": "U4_constant_period_cycle",
+        "mapping": "shift invariance F(u^(N/p)) = F(u)^(N/p); reduce T modulo cycle length <= 2^p",
+        "overhead": "O(p 2^p + log T) time for fixed p",
+        "status": "proved locally",
+        "to_model": "p-cell ring functional graph"
+      },
+      {
+        "evidence": "Theorem L proof in notes.md; lift_table arithmetic n=1..4, degrees 4 and 6, all polynomial bit bounds; 32 arithmetic checks",
+        "from_model": "arbitrary EXPTIME language with time 2^p(n)",
+        "id": "L_succinct_lift",
+        "mapping": "apply H1 at simulated time T_M=2^p(n); build SLP for periodic-block target window (pad to 2T_CA+1); output binary N,i,T_CA",
+        "overhead": "SLP size O(poly(n)); N,i,T_CA bit lengths poly(n); reduction time poly(n)",
+        "status": "conditional theorem proved locally; premise H1 conjectural",
+        "to_model": "M4 SLP+binary T for a rule satisfying H1"
+      },
+      {
+        "evidence": "primary texts read; glider compiler not re-implemented; target/phase uniformity not verified",
+        "from_model": "Neary-Woods/Cook Rule 110 reduction",
+        "id": "H1_structural_premise",
+        "mapping": "Lemma 3 describes contiguous input seed, left constant word repeated O(t), right cyclic tag system program repeated O(t); Cook 2009 gives blocks as 30-row bit strings",
+        "overhead": "claimed poly(n)+log t SLP nodes and poly(log t) target/time formulas (not locally verified)",
+        "status": "conjectural / cited-structural",
+        "to_model": "SLP-liftable reduction required by L"
+      },
+      {
+        "evidence": "no reduction known; Rule 30 orbit disjoint from Rule 110 orbit; structural checks only",
+        "from_model": "SLP-liftable universal CA simulation",
+        "id": "H_sim30_conditional",
+        "mapping": "none constructed; if Rule 30 simulates an H1-compatible universal CA with polynomial overhead, Theorem L applies",
+        "overhead": "polynomial by hypothesis",
+        "status": "open / conjectural",
+        "to_model": "M4 for Rule 30"
+      }
+    ],
+    "slp_transform": {
+      "all_depths_not_increased": true,
+      "all_expansions_ok": true,
+      "all_nodes_not_increased": true,
+      "rows": [
+        {
+          "complement": false,
+          "depth_not_increased": true,
+          "expands_to_expected": true,
+          "name": "n8_aperiodic",
+          "nodes_not_increased": true,
+          "original_depth": 4,
+          "original_nodes": 8,
+          "reverse": false,
+          "transformed_depth": 4,
+          "transformed_nodes": 8
+        },
+        {
+          "complement": true,
+          "depth_not_increased": true,
+          "expands_to_expected": true,
+          "name": "n8_aperiodic",
+          "nodes_not_increased": true,
+          "original_depth": 4,
+          "original_nodes": 8,
+          "reverse": false,
+          "transformed_depth": 4,
+          "transformed_nodes": 8
+        },
+        {
+          "complement": false,
+          "depth_not_increased": true,
+          "expands_to_expected": true,
+          "name": "n8_aperiodic",
+          "nodes_not_increased": true,
+          "original_depth": 4,
+          "original_nodes": 8,
+          "reverse": true,
+          "transformed_depth": 4,
+          "transformed_nodes": 8
+        },
+        {
+          "complement": true,
+          "depth_not_increased": true,
+          "expands_to_expected": true,
+          "name": "n8_aperiodic",
+          "nodes_not_increased": true,
+          "original_depth": 4,
+          "original_nodes": 8,
+          "reverse": true,
+          "transformed_depth": 4,
+          "transformed_nodes": 8
+        },
+        {
+          "complement": false,
+          "depth_not_increased": true,
+          "expands_to_expected": true,
+          "name": "n16_aperiodic",
+          "nodes_not_increased": true,
+          "original_depth": 5,
+          "original_nodes": 13,
+          "reverse": false,
+          "transformed_depth": 5,
+          "transformed_nodes": 13
+        },
+        {
+          "complement": true,
+          "depth_not_increased": true,
+          "expands_to_expected": true,
+          "name": "n16_aperiodic",
+          "nodes_not_increased": true,
+          "original_depth": 5,
+          "original_nodes": 13,
+          "reverse": false,
+          "transformed_depth": 5,
+          "transformed_nodes": 13
+        },
+        {
+          "complement": false,
+          "depth_not_increased": true,
+          "expands_to_expected": true,
+          "name": "n16_aperiodic",
+          "nodes_not_increased": true,
+          "original_depth": 5,
+          "original_nodes": 13,
+          "reverse": true,
+          "transformed_depth": 5,
+          "transformed_nodes": 13
+        },
+        {
+          "complement": true,
+          "depth_not_increased": true,
+          "expands_to_expected": true,
+          "name": "n16_aperiodic",
+          "nodes_not_increased": true,
+          "original_depth": 5,
+          "original_nodes": 13,
+          "reverse": true,
+          "transformed_depth": 5,
+          "transformed_nodes": 13
+        }
+      ]
+    }
+  },
+  "lane": "round7_hardness",
+  "status_labels": "proved, independently reproduced, numerically supported, conjectural, refuted"
+}

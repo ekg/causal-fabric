@@ -1,0 +1,204 @@
+{
+ "checks": {
+  "lane1_threshold_grid": {
+   "checked": 2401,
+   "grid_limit": 6,
+   "method": "fresh first_strict_a_win brute-forced n=1..200 (run_all reports same)",
+   "mismatches_vs_bruteforce": 0
+  },
+  "lane2_held_out_storage_vs_runtime_ops": {
+   "rows": 272,
+   "task_anf_vs_full_otf": {
+    "baseline_a_wins": 166,
+    "baseline_no_a_win": 106,
+    "runtime_weight1_loss_to_win": 0,
+    "runtime_weight1_nstar_changed": 86,
+    "runtime_weight1_win_to_loss": 80
+   },
+   "task_obdd_vs_full_otf": {
+    "baseline_a_wins": 166,
+    "baseline_no_a_win": 106,
+    "runtime_weight1_loss_to_win": 0,
+    "runtime_weight1_nstar_changed": 93,
+    "runtime_weight1_win_to_loss": 59
+   },
+   "task_per_instance_tables_vs_full_otf": {
+    "baseline_a_wins": 16,
+    "baseline_no_a_win": 256,
+    "runtime_weight1_loss_to_win": 51
+   },
+   "task_shared_tables_vs_full_otf": {
+    "baseline_a_wins": 166,
+    "baseline_no_a_win": 106,
+    "runtime_weight1_loss_to_win": 106,
+    "runtime_weight1_nstar_changed": 150,
+    "runtime_weight1_win_to_loss": 0
+   },
+   "task_shared_tables_vs_uncontextual_shared_tables": {
+    "baseline_a_wins": 123,
+    "baseline_no_a_win": 149,
+    "runtime_weight1_loss_to_win": 5,
+    "runtime_weight1_nstar_changed": 17
+   }
+  },
+  "lane2_rule_table_charge_plus8": {
+   "task_anf": {
+    "baseline_a_wins": 166,
+    "changed_rows": 166
+   },
+   "task_obdd": {
+    "baseline_a_wins": 166,
+    "changed_rows": 157
+   },
+   "task_shared_tables": {
+    "baseline_a_wins": 166,
+    "changed_rows": 150
+   }
+  },
+  "lane2_threshold_distribution_task_shared_vs_full_otf": {
+   "count_gt1": 150,
+   "gt100": 21,
+   "gt20": 84,
+   "le5": 51,
+   "max": 209,
+   "median": 26,
+   "min": 2
+  },
+  "lane4_status": "modules processes/analysis/tasks/accounting existed; no results.json/checker/claims/notes at snapshot; not audited",
+  "lane5_examples_run": {
+   "ca_examples_rule30_widths_3_4_times_1_2_4": {
+    "cone_bruteforce_checks": 992,
+    "cone_bruteforce_failures": 0,
+    "layer_w3_flat_bits": 31,
+    "layer_w3_program_bits": 92,
+    "layer_w4_flat_bits": 73,
+    "layer_w4_program_bits": 124,
+    "time_w5_t2_flat_bits": 169,
+    "time_w5_t2_repeat_bits": 173,
+    "time_w6_t4_flat_bits": 393,
+    "time_w6_t4_repeat_bits": 204
+   },
+   "parity_circuit_examples_nmax8": {
+    "all_correct": true,
+    "first_n_program_bits_less_than_flat": 8,
+    "n2_flat_bits": 10,
+    "n2_program_bits": 66,
+    "n8_program_nodes": null,
+    "note": "program bits exceed flat table through n=7; CSE query work O(n)"
+   }
+  },
+  "lane6_hierarchical_spot_checks": {
+   "open_checks": 1200,
+   "open_errors": 0,
+   "open_shapes": [
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ]
+   ],
+   "ring_checks": 648,
+   "ring_errors": 0,
+   "ring_shapes": [
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ]
+   ],
+   "rules": [
+    30,
+    45,
+    110,
+    90,
+    150,
+    20,
+    102,
+    184,
+    235
+   ]
+  },
+  "lane7_status": "proofs/lean/Round5.lean and tests/test_round5_lean.py existed; Lean build not run in this timebox; not audited"
+ },
+ "snapshot_note": "Round-5 sibling lanes were still uncommitted when audited; hashes identify the exact files read. Lane 4 boundary-CA modules existed but no results/claims/checker yet; lane 7 Lean file existed but was not built/checked here.",
+ "sources": {
+  "lane1_model": {
+   "path": "experiments/round5_amortized_theory/model.py",
+   "sha256": "a0cc82f848ffb121bc0b0b8d5e10d0bd7391f12f9c0ba3a07fa337d226586438"
+  },
+  "lane2_core": {
+   "path": "experiments/round5_shared_program/core.py",
+   "sha256": "38dbcd10052f277549d40373f2895ec22fd96327cd35ecb228f6c612aa13fd2f"
+  },
+  "lane2_results": {
+   "path": "experiments/round5_shared_program/results.json",
+   "sha256": "94b9a7faef87319ac0754b0c778c35434195971782cb0a2f9c7f38f98eac95ae"
+  },
+  "lane3_core": {
+   "path": "experiments/round5_boundary_theory/core.py",
+   "sha256": "adab0b5e3fa389c97311e2ca252cfb63a6751b99d9d94e8de9170c49669dfe1b"
+  },
+  "lane3_fixtures": {
+   "path": "experiments/round5_boundary_theory/fixtures.py",
+   "sha256": "0e1f44256d9f7e44a4fbe8ed6765bad43339a0802a85d945b5fb85f61a781bd0"
+  },
+  "lane4_analysis": {
+   "path": "experiments/round5_boundary_ca/analysis.py",
+   "sha256": "42a270601aa82b8572259db5a97b28c9abfb9505e84d7eca9283e86406e45a21"
+  },
+  "lane4_processes": {
+   "path": "experiments/round5_boundary_ca/processes.py",
+   "sha256": "521a4d2cf7559111c446c3d204512fb53ff5e54f7ed4dc11b9dbfe365e70dfde"
+  },
+  "lane5_core": {
+   "path": "experiments/round5_hierarchy_theory/core.py",
+   "sha256": "9da800ae18d43442ea94d41d4ce36622151846b2d72763883cc502c4f6a9a664"
+  },
+  "lane5_examples": {
+   "path": "experiments/round5_hierarchy_theory/examples.py",
+   "sha256": "1e061e557553805df733060beab27d7dea8c8768e46e5d6bc52925ff3ebc0cdd"
+  },
+  "lane6_ca": {
+   "path": "experiments/round5_hierarchy_bench/ca.py",
+   "sha256": "7f7e1e4a8ebf2436c85512b25fb747d26936490c855d76d26aa4926b2c0dc1d2"
+  },
+  "lane6_hierarchical": {
+   "path": "experiments/round5_hierarchy_bench/hierarchical.py",
+   "sha256": "085b1450e8b630c880d085eebba6749f5bc0995284f4e64f13efdc223fd35160"
+  },
+  "lane7_lean": {
+   "path": "proofs/lean/Round5.lean",
+   "sha256": "f90b8e396e690bd2162fb57ed02fcaa99bb09001f4b4833a5d6a2f08025f3805"
+  }
+ }
+}

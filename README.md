@@ -4,7 +4,9 @@ Autonomous mathematical and computational research on the structure, cost, and o
 
 ## Read first
 
-- **`report.md`** — concise scientific account, strongest answer, worked example, most damaging counterexample, allowed operations, next experiment.
+- **`report_round3.md`** — latest Round-3 account of contextual computational complexity \(C(R\mid E)\), collapse results, CA context atlas, operational benchmark, and required closing summary.
+- **`report.md`** — Round 1–2 calibration, tensor geometry, frames, transducers, composition, and causal baselines.
+- **`ROUND3_BRIEF.md`** and **`LANE_BOARD_ROUND3.md`** — Round-3 program and lane ownership.
 - **`sources.md`** — source-audited theorem ledger and preprint/formalization caveats; full entries in `sources/`.
 - **`claims.tsv`** — integrated claim ledger (179 rows; labels: proved, independently reproduced, numerically supported, conjectural, refuted).
 - **`BRIEF.md`** and **`context.md`** — full research brief and canonical conventions.

@@ -44,10 +44,27 @@ def verify_frames() -> int:
     return n
 
 
+def verify_generic(base_rel: str, key: str) -> int:
+    base = ROOT / base_rel
+    manifest = json.loads((base / "manifest.json").read_text())
+    n = 0
+    for name, meta in manifest[key].items():
+        got = sha256(base / name)
+        want = meta["sha256"] if isinstance(meta, dict) else meta
+        if got != want:
+            raise SystemExit(f"hash mismatch {base_rel}/{name}: {got} != {want}")
+        n += 1
+    return n
+
+
 def main() -> None:
-    n1 = verify_ring_atlas()
-    n2 = verify_frames()
-    print(f"Manifest hashes verified: ring_atlas={n1}, frames={n2}")
+    counts = {
+        "ring_atlas": verify_ring_atlas(),
+        "frames": verify_frames(),
+        "contextual_ca": verify_generic("experiments/contextual_ca/data", "data_files"),
+        "contextual_use": verify_generic("experiments/contextual_use", "files"),
+    }
+    print("Manifest hashes verified:", ", ".join(f"{k}={v}" for k, v in counts.items()))
 
 
 if __name__ == "__main__":

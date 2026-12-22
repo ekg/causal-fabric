@@ -1,5 +1,7 @@
 # What does it cost to realize a pattern of dependence?
 
+> **Latest update:** Round 3 (contextual computational complexity) is reported in **`report_round3.md`**. Its main result is a task-relative collapse: deterministic finite-state contextual quotient = relative Moore/Myhill–Nerode minimization; linear context = restricted observability/Hankel rank; unrestricted linear tensor replacement rank = `rank(W T|_U)`. Context dependence produces real ordering reversals under observation/input/feedback restrictions, but no demonstrated operational advantage survives full interface/storage accounting, and the cut-matched CA witnesses are separated by conventional output behavior.
+
 **Round 1–2 scientific account.** Status labels follow `claims.tsv`: proved, independently reproduced, numerically supported, conjectural, refuted. “Proved” in this report means proved under the stated assumptions and allowed operations; externally cited theorems are identified as such.
 
 ## 1. Scope and allowed operations

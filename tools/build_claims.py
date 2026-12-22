@@ -18,6 +18,18 @@ COLUMNS = [
     "owner",
     "round",
 ]
+ID_PREFIX = {
+    "experiments/contextual_theory/claims.tsv": "R3THEORY-",
+    "experiments/contextual_ca/claims.tsv": "R3CA-",
+    "experiments/contextual_tensor/claims.tsv": "R3TENSOR-",
+    "experiments/contextual_control/claims.tsv": "R3CONTROL-",
+    "experiments/contextual_composition/claims.tsv": "R3COMP-",
+    "sources/round3_claims.tsv": "R3SOURCE-",
+    "experiments/contextual_adversarial/claims.tsv": "R3ADV-",
+    "experiments/contextual_bridge/claims.tsv": "R3BRIDGE-",
+    "experiments/contextual_use/claims.tsv": "R3USE-",
+}
+
 LEDGERS = [
     "experiments/reference/claims.tsv",
     "experiments/matroids/claims.tsv",
@@ -30,6 +42,16 @@ LEDGERS = [
     "experiments/adversarial/claims.tsv",
     "experiments/adversarial/round2_claims.tsv",
     "experiments/frames/claims.tsv",
+    "experiments/contextual_theory/claims.tsv",
+    "experiments/contextual_ca/claims.tsv",
+    "experiments/contextual_tensor/claims.tsv",
+    "experiments/contextual_control/claims.tsv",
+    "experiments/contextual_composition/claims.tsv",
+    "sources/round3_claims.tsv",
+    "experiments/contextual_adversarial/claims.tsv",
+    "experiments/contextual_bridge/claims.tsv",
+    "experiments/contextual_use/claims.tsv",
+    "proofs/lean/contextual_claims.tsv",
 ]
 
 
@@ -38,7 +60,14 @@ def canonical_status(raw: str) -> str:
     low = raw.strip().lower()
     if "refuted" in low:
         return "refuted"
-    if "missing evidence" in low or "preprint claim" in low or "preprint source" in low:
+    if (
+        "missing evidence" in low
+        or "preprint claim" in low
+        or "preprint source" in low
+        or "reported" in low
+        or "interpretation" in low
+        or low.startswith("conditional")
+    ):
         return "conjectural"
     if "conjectural" in low:
         return "conjectural"
@@ -68,6 +97,7 @@ def main() -> None:
                 cid = row["id"].strip()
                 if not cid:
                     continue
+                cid = ID_PREFIX.get(rel, "") + cid
                 if cid in seen:
                     raise SystemExit(f"duplicate claim id {cid!r} in {rel} and {seen[cid]}")
                 seen[cid] = rel

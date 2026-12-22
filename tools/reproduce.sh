@@ -23,6 +23,15 @@ run_full() {
   python3 experiments/adversarial/run_adversarial.py >/tmp/causal_fabric_adversarial.log
   python3 experiments/adversarial/run_round2.py >/tmp/causal_fabric_adversarial_r2.log
   python3 experiments/frames/run_frames.py --full >/tmp/causal_fabric_frames.log
+  python3 -m experiments.contextual_theory.checker >/tmp/causal_fabric_contextual_theory.log
+  python3 -m experiments.contextual_ca.run_all >/tmp/causal_fabric_contextual_ca.log
+  python3 -m experiments.contextual_tensor.run_checks >/tmp/causal_fabric_contextual_tensor.log
+  python3 -m experiments.contextual_tensor.search --full-exact >/tmp/causal_fabric_contextual_tensor_search.log
+  python3 -m experiments.contextual_control.run_experiments --json experiments/contextual_control/results.json >/tmp/causal_fabric_contextual_control.log
+  python3 -m experiments.contextual_composition.run_all >/tmp/causal_fabric_contextual_composition.log
+  python3 -m experiments.contextual_adversarial.run_all >/tmp/causal_fabric_contextual_adversarial.log
+  python3 -m experiments.contextual_bridge.run_experiments >/tmp/causal_fabric_contextual_bridge.log
+  python3 -m experiments.contextual_use.run_benchmark >/tmp/causal_fabric_contextual_use.log
   python3 tools/verify_manifests.py
   python3 tools/build_claims.py
 }

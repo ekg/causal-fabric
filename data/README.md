@@ -9,6 +9,10 @@ Generated datasets are kept next to their lane code and accompanied by SHA-256 m
 - `experiments/composition/data/results.json` and `summary_tables.md` — gluing witness, coarse-graining and approximation tables.
 - `experiments/adversarial/results.json` and `round2_results.json` — independent replication and port-rebundling checks.
 - `experiments/matroids/enumeration_summary.json`, `round2_results.json` — subspace/stabilizer enumerations and ordinary-time characterization.
+- `experiments/contextual_ca/data/` — Round-3 CA context atlas JSON files + `manifest.json` (13 files).
+- `experiments/contextual_tensor/data/` — linear contextual rank certificates and CA-rectangle search summary.
+- `experiments/contextual_use/` — operational benchmark `results.json` + `manifest.json`.
+- `experiments/contextual_theory/`, `contextual_control/`, `contextual_composition/`, `contextual_bridge/`, `contextual_adversarial/` — exact witness/quotient/policy result JSONs.
 - `experiments/reference/fixture.json` — canonical calibration fixture.
 
 Verify the two manifest-backed datasets with:
@@ -16,3 +20,5 @@ Verify the two manifest-backed datasets with:
 ```bash
 python3 tools/verify_manifests.py
 ```
+
+Round-3 manifests verified: `contextual_ca` (13 files) and `contextual_use` (1 file), in addition to `ring_atlas` and `frames`.

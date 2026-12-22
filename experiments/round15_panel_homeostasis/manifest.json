@@ -1,0 +1,107 @@
+{
+  "command": "python3 -m experiments.round15_panel_homeostasis.run_all",
+  "lane": "round15_panel_homeostasis",
+  "owner": "round15-panel-homeostasis",
+  "parameters": {
+    "background_policy": {
+      "general_cycle_declaration": "Rule-54 declared general temporal 4-cycle is evaluated separately from the pure-shift primary background and reported explicitly",
+      "pure_shift_census": "enumerate all binary words of minimal spatial period p<=p_max by exact F_R(w)=shift_s(w); canonical spatial rotation; deduplicate; scan at most backgrounds_scan_max in ascending (p, canonical_word)",
+      "selection_score_maximized": "(velocity_class_count, species_count, -p, lexicographically smaller canonical word)"
+    },
+    "caps": {
+      "background": {
+        "backgrounds_scan_max": 8,
+        "order": "ascending (p, canonical_word)",
+        "p_max": 14,
+        "pure_shift_only": true,
+        "selection_score": "(velocity_class_count, species_count, -p, lexicographically smaller canonical word)"
+      },
+      "general_cycle_rule54": {
+        "background_words": [
+          "1000",
+          "1101",
+          "0010",
+          "0111"
+        ],
+        "catalog_order_max": 12,
+        "cycle_detection_cap": 6000,
+        "max_growth_order": 8,
+        "overgrowth_extra_resources": 2,
+        "ring_width": 80,
+        "safe_anchor_margin": 8,
+        "spatial_period_p": 4,
+        "temporal_period_L": 4
+      },
+      "organization": {
+        "damage_cells_per_phase": 2,
+        "delocalized_span_cap": 28,
+        "excess_block_len": 3,
+        "external_restoration_gap": 2,
+        "fluctuation_gap": 2,
+        "fluctuation_rounds": 3,
+        "fluctuation_separation": 4,
+        "fluctuation_stride": 8,
+        "horizon": 30,
+        "injection_horizon": 40,
+        "match_lookahead": 2,
+        "max_phases_tested": 4,
+        "recovery_horizon": 40,
+        "resource_gaps": [
+          2,
+          3
+        ],
+        "resource_sides": [
+          "right",
+          "left"
+        ],
+        "ring_width_min": 128
+      },
+      "species_scan": {
+        "horizon": 24,
+        "min_checks": 6,
+        "q_max": 8,
+        "ring_width_min": 128,
+        "seed_len_max": 4,
+        "span_max": 14,
+        "t0_max": 12
+      }
+    },
+    "categories": [
+      "non_regulating",
+      "persistent_only",
+      "externally_controlled_only",
+      "endogenous_homeostatic_candidate",
+      "unresolved/non_closure"
+    ],
+    "panel": [
+      110,
+      54,
+      184,
+      30,
+      45,
+      22,
+      90,
+      0,
+      255,
+      170,
+      204,
+      60,
+      102,
+      232,
+      8
+    ]
+  },
+  "results_bytes": 483230,
+  "results_file": "data/results.json",
+  "results_sha256": "042d8fc16dd801e73e1897751e5bfa08c3a09257930d1d4a0b1e8d066f26a98a",
+  "round": 15,
+  "source_sha256": {
+    "experiments/round15_panel_homeostasis/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/round15_panel_homeostasis/claims.tsv": "8f4b78badcc7a3c3adbc569c96471edca122c6610708f85155a7b306a9913f0f",
+    "experiments/round15_panel_homeostasis/core.py": "6925c13ffe6e6b648ee5b4d0fb43477d58ae1d5731f4395d55e7f3233450d21f",
+    "experiments/round15_panel_homeostasis/notes.md": "144431fc73d3108ce69b9b85847f8f3deefd5992452017363bd427d1593f18dc",
+    "experiments/round15_panel_homeostasis/run_all.py": "ab69e45bc1c1b0fab1b555d2612036ca66fe4386ba4367f19b09bb9af7bc8295",
+    "tests/test_round15_panel_homeostasis.py": "52c82b6f9fc8e72fd9d3f3f9f3a4a0cdf75566ac3e894fc86c3f04c09c897208"
+  },
+  "test_command": "python3 -m pytest -q tests/test_round15_panel_homeostasis.py"
+}

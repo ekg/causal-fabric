@@ -1,0 +1,983 @@
+{
+  "arithmetic_field": "Q(zeta_8) = Q(i, sqrt(2)), z^4 = -1; exact fractions.Fraction",
+  "axiom_census": [
+    {
+      "name": "A1_state_space",
+      "statement": "States of N sites of local dimension d form C^{d^N} with the standard positive-definite Hermitian inner product.",
+      "status": "assumed"
+    },
+    {
+      "name": "A2_tensor_factor",
+      "statement": "The state space of disjoint subsystems factorises as C^{d^N} = tensor product of local spaces with the product inner product and local operator action.",
+      "status": "assumed"
+    },
+    {
+      "name": "A3_local_unitary",
+      "statement": "Closed-system one-step dynamics is a finite-depth local unitary circuit (unitary gates on disjoint local supports), declared by lattice, local dimension, layers and boundary condition.",
+      "status": "assumed"
+    },
+    {
+      "name": "A4_born",
+      "statement": "For a normalised state psi and POVM effect E, the probability of the corresponding outcome is P(E)=<psi|E|psi>=Tr(rho E).",
+      "status": "assumed"
+    },
+    {
+      "name": "A5_measurement",
+      "statement": "A measurement is declared by a POVM: Hermitian positive-semidefinite effects summing to the identity.  An instrument is declared by Kraus operators K_{o,j} with sum_{o,j} K_{o,j}^dag K_{o,j}=I and outcome map rho -> sum_j K_{o,j} rho K_{o,j}^dag.",
+      "status": "assumed"
+    },
+    {
+      "name": "A6_probability_axioms",
+      "statement": "Outcome probabilities are non-negative, normalised to 1 per measurement, and additive for declared coarse-grainings/refinements of mutually orthogonal effects.",
+      "status": "assumed (for the non-uniqueness analysis; weaker than A4)"
+    }
+  ],
+  "derived_consequences": [
+    {
+      "derivation": "linearity of the inner product and matrix trace, assuming A4",
+      "name": "D1_linearity_expectation",
+      "statement": "For observables A,B and real scalars, expectation <A+B>=<A>+<B>; for POVM effects P(sum E_o)=sum P(E_o).",
+      "status": "derived"
+    },
+    {
+      "derivation": "A4 plus A5 sum-to-identity",
+      "name": "D2_probability_conservation",
+      "statement": "P(sum_o E_o)=<psi|I|psi>/<psi|psi>=1 for every POVM.",
+      "status": "derived"
+    },
+    {
+      "derivation": "A1 positivity plus A5 PSD (Kraus certificate)",
+      "name": "D3_positivity",
+      "statement": "P(E)=<psi|E|psi> >= 0 for every PSD effect E and every state.",
+      "status": "derived"
+    },
+    {
+      "derivation": "A1-A3 and the tensor product structure; exact finite checks",
+      "name": "D4_nosignaling_local_operations",
+      "statement": "For a bipartite state, marginal outcome probabilities on A are independent of the choice of local POVM/instrument on B; for spacelike-separated local QCA regions, the reduced state of A is invariant under local operations on B.",
+      "status": "derived (conditional on A1-A3)"
+    },
+    {
+      "derivation": "A2 plus compatibility of local operator action",
+      "name": "D5_tensor_factorisation",
+      "statement": "Inner products, norms and unitary evolution factorise across tensor factors; product states remain product.",
+      "status": "derived"
+    },
+    {
+      "derivation": "finite distributivity of matrix multiplication; exact finite check",
+      "name": "D6_path_sum_identity",
+      "statement": "For a finite-depth local unitary circuit, the amplitude obtained by summing over all intermediate configurations of products of local matrix elements equals the corresponding matrix element of the product of layer unitaries.",
+      "status": "derived"
+    },
+    {
+      "derivation": "A5 and cyclicity of trace",
+      "name": "D7_trace_preservation",
+      "statement": "An instrument declared with Kraus operators satisfying sum_{o,j} K_{o,j}^dag K_{o,j}=I preserves trace; summing outcome probabilities gives 1.",
+      "status": "derived"
+    },
+    {
+      "derivation": "exact block-matrix algebra; dimension count",
+      "name": "D8_single_system_realification",
+      "statement": "For single systems, the map C^n -> R^{2n} is an exact isomorphism for inner products and Born probabilities; however it is not a tensor-product functor (realified composite dimension 2 d_A d_B differs from (2 d_A)(2 d_B)).",
+      "status": "derived / proved finite"
+    }
+  ],
+  "lane": "round10-qm-hilbert-born",
+  "model": {
+    "graph_tensor_declaration": {
+      "N_sites": 3,
+      "lattice": "ring Z_3",
+      "local_dimension": 4,
+      "normalisation": "2^{-N/2} only for probabilities/entropies",
+      "party_grouping": "party i holds (x_i, y_i)"
+    },
+    "local_dimension_checks": [
+      2,
+      3,
+      4
+    ],
+    "qca_declaration": {
+      "N_sites": 3,
+      "arithmetic": "exact Q(zeta_8)",
+      "boundary_condition": "periodic",
+      "continuum_limit": "not declared; finite exact checks only",
+      "lattice": "ring Z_3 (periodic)",
+      "layers": "three finite-depth layers: single-site H,H,H; CNOT(0,1)+S(2); CNOT(1,2)+Y(0)",
+      "local_dimension": 2,
+      "step_locality_radius": 1
+    },
+    "state_space": "C^{d^N}, exact dense vectors over Q(zeta_8)"
+  },
+  "sections": {
+    "ca_graph_tensor_link": {
+      "all_affine_rules": [
+        {
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "constant": 0,
+          "flattening_rank_Q": 1,
+          "lambda": 0,
+          "r_A": 1,
+          "r_R": 2,
+          "rule": 0
+        },
+        {
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "constant": 1,
+          "flattening_rank_Q": 4,
+          "lambda": 2,
+          "r_A": 2,
+          "r_R": 3,
+          "rule": 15
+        },
+        {
+          "a": 0,
+          "b": 1,
+          "c": 0,
+          "constant": 1,
+          "flattening_rank_Q": 1,
+          "lambda": 0,
+          "r_A": 1,
+          "r_R": 2,
+          "rule": 51
+        },
+        {
+          "a": 1,
+          "b": 1,
+          "c": 0,
+          "constant": 0,
+          "flattening_rank_Q": 4,
+          "lambda": 2,
+          "r_A": 2,
+          "r_R": 3,
+          "rule": 60
+        },
+        {
+          "a": 0,
+          "b": 0,
+          "c": 1,
+          "constant": 1,
+          "flattening_rank_Q": 4,
+          "lambda": 2,
+          "r_A": 2,
+          "r_R": 3,
+          "rule": 85
+        },
+        {
+          "a": 1,
+          "b": 0,
+          "c": 1,
+          "constant": 0,
+          "flattening_rank_Q": 4,
+          "lambda": 2,
+          "r_A": 2,
+          "r_R": 3,
+          "rule": 90
+        },
+        {
+          "a": 0,
+          "b": 1,
+          "c": 1,
+          "constant": 0,
+          "flattening_rank_Q": 4,
+          "lambda": 2,
+          "r_A": 2,
+          "r_R": 3,
+          "rule": 102
+        },
+        {
+          "a": 1,
+          "b": 1,
+          "c": 1,
+          "constant": 1,
+          "flattening_rank_Q": 4,
+          "lambda": 2,
+          "r_A": 2,
+          "r_R": 3,
+          "rule": 105
+        },
+        {
+          "a": 1,
+          "b": 1,
+          "c": 1,
+          "constant": 0,
+          "flattening_rank_Q": 4,
+          "lambda": 2,
+          "r_A": 2,
+          "r_R": 3,
+          "rule": 150
+        },
+        {
+          "a": 0,
+          "b": 1,
+          "c": 1,
+          "constant": 1,
+          "flattening_rank_Q": 4,
+          "lambda": 2,
+          "r_A": 2,
+          "r_R": 3,
+          "rule": 153
+        },
+        {
+          "a": 1,
+          "b": 0,
+          "c": 1,
+          "constant": 1,
+          "flattening_rank_Q": 4,
+          "lambda": 2,
+          "r_A": 2,
+          "r_R": 3,
+          "rule": 165
+        },
+        {
+          "a": 0,
+          "b": 0,
+          "c": 1,
+          "constant": 0,
+          "flattening_rank_Q": 4,
+          "lambda": 2,
+          "r_A": 2,
+          "r_R": 3,
+          "rule": 170
+        },
+        {
+          "a": 1,
+          "b": 1,
+          "c": 0,
+          "constant": 1,
+          "flattening_rank_Q": 4,
+          "lambda": 2,
+          "r_A": 2,
+          "r_R": 3,
+          "rule": 195
+        },
+        {
+          "a": 0,
+          "b": 1,
+          "c": 0,
+          "constant": 0,
+          "flattening_rank_Q": 1,
+          "lambda": 0,
+          "r_A": 1,
+          "r_R": 2,
+          "rule": 204
+        },
+        {
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "constant": 0,
+          "flattening_rank_Q": 4,
+          "lambda": 2,
+          "r_A": 2,
+          "r_R": 3,
+          "rule": 240
+        },
+        {
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "constant": 1,
+          "flattening_rank_Q": 1,
+          "lambda": 0,
+          "r_A": 1,
+          "r_R": 2,
+          "rule": 255
+        }
+      ],
+      "checks": 330,
+      "declaration": {
+        "N": 3,
+        "arithmetic": "exact Q(zeta_8)/Q",
+        "lattice": "ring Z_3",
+        "normalisation": "2^{-N/2} = 2^{-3/2} exact in Q(zeta_8)",
+        "party_grouping": "party i holds (x_i,y_i), local dimension 4"
+      },
+      "failures": [],
+      "note": "Static graph-tensor Born probabilities and flattening ranks are a different object from Round-9 dynamical finite-horizon boundary quotients; both are tested against their own definitions.",
+      "selected_rules": {
+        "102": {
+          "F_table": [
+            0,
+            5,
+            3,
+            6,
+            6,
+            3,
+            5,
+            0
+          ],
+          "flattening_rank_Q": 4,
+          "lambda": 2,
+          "party_A_outcome_count": 4,
+          "party_A_outcome_probabilities": {
+            "(0,)": "1/4",
+            "(1,)": "1/4",
+            "(2,)": "1/4",
+            "(3,)": "1/4"
+          },
+          "r_A": 2,
+          "r_R": 3
+        },
+        "170": {
+          "F_table": [
+            0,
+            4,
+            1,
+            5,
+            2,
+            6,
+            3,
+            7
+          ],
+          "flattening_rank_Q": 4,
+          "lambda": 2,
+          "party_A_outcome_count": 4,
+          "party_A_outcome_probabilities": {
+            "(0,)": "1/4",
+            "(1,)": "1/4",
+            "(2,)": "1/4",
+            "(3,)": "1/4"
+          },
+          "r_A": 2,
+          "r_R": 3
+        },
+        "90": {
+          "F_table": [
+            0,
+            6,
+            5,
+            3,
+            3,
+            5,
+            6,
+            0
+          ],
+          "flattening_rank_Q": 4,
+          "lambda": 2,
+          "party_A_outcome_count": 4,
+          "party_A_outcome_probabilities": {
+            "(0,)": "1/4",
+            "(1,)": "1/4",
+            "(2,)": "1/4",
+            "(3,)": "1/4"
+          },
+          "r_A": 2,
+          "r_R": 3
+        }
+      }
+    },
+    "complex_vs_real": {
+      "checks": 199,
+      "failures": [],
+      "single_system_isomorphism": {
+        "identities": [
+          "R(A v)=R(A)R(v)",
+          "R(A B)=R(A)R(B)",
+          "R(A^dag)=R(A)^T",
+          "R(A)J=J R(A), J^2=-I, J orthogonal skew",
+          "Re<u|v>_C = <Ru,Rv>_R = <Ru,Rv>_R + i<J Ru,Rv>_R decomposition",
+          "single-system Born probabilities preserved exactly"
+        ],
+        "map": "v_j = a_j + i b_j -> (a_0,b_0,a_1,b_1,...); rho_j = R(A_j)",
+        "status": "proved exact finite isomorphism for single systems"
+      },
+      "tensor_factorisation_obstruction": {
+        "real_dimensions": {
+          "R(C^2)": 4,
+          "R(C^2)\u2297_R R(C^2)": 16,
+          "R(C^4)": 8,
+          "R^2\u2297_R R^2": 4
+        },
+        "status": "proved exact finite obstruction: realification is not a tensor-product functor and local complex phases leave the real subspace",
+        "witness_state_complex_phase": [
+          "1/2*sqrt(2)",
+          "0",
+          "1/2*z+1/2*z^3",
+          "0"
+        ]
+      }
+    },
+    "contextuality_magic_square": {
+      "checks": 56,
+      "column_product_signs": [
+        1,
+        1,
+        -1
+      ],
+      "exhaustive_assignments_checked": 512,
+      "failures": [],
+      "noncontextual_assignments_satisfying_all_six": 0,
+      "observables": "Mermin-Peres magic square on two qubits (d=4), 9 commuting-in-context Pauli observables",
+      "quantum_expectations_phi_plus": [
+        [
+          "0",
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "0",
+          "-1"
+        ]
+      ],
+      "row_product_signs": [
+        1,
+        1,
+        1
+      ],
+      "status": "proved exact finite contextuality obstruction"
+    },
+    "field": {
+      "arithmetic": "exact fractions.Fraction only; no floats",
+      "checks": 169,
+      "failures": [],
+      "field": "Q(zeta_8) = Q(i, sqrt(2)), z^4 = -1"
+    },
+    "gates": {
+      "checks": 11,
+      "failures": []
+    },
+    "gleason_contrast": {
+      "checks": 18,
+      "dim2_obstruction": {
+        "family": "f(n)=(1+n_z^3)/2 on unit vectors n in R^3 (Bloch sphere)",
+        "implied_rz_values": [
+          "16/25",
+          "16/25",
+          "144/169"
+        ],
+        "properties": [
+          "f(n)+f(-n)=1 exactly for every n (all orthonormal bases of C^2 are {n,-n})",
+          "0 <= f <= 1 and f is continuous",
+          "not of Born form (1+r.n)/2 because n_z^3 is not affine in n"
+        ],
+        "rational_sample_directions": [
+          {
+            "f": "189/250",
+            "n": [
+              "3/5",
+              "0",
+              "4/5"
+            ]
+          },
+          {
+            "f": "189/250",
+            "n": [
+              "0",
+              "3/5",
+              "4/5"
+            ]
+          },
+          {
+            "f": "1/2",
+            "n": [
+              "4/5",
+              "3/5",
+              "0"
+            ]
+          },
+          {
+            "f": "1/2",
+            "n": [
+              "5/13",
+              "12/13",
+              "0"
+            ]
+          },
+          {
+            "f": "3925/4394",
+            "n": [
+              "0",
+              "5/13",
+              "12/13"
+            ]
+          }
+        ],
+        "status": "proved exact finite obstruction in dimension 2"
+      },
+      "failures": [],
+      "gleason_dimension_ge_3": {
+        "caveat": "Bounded finite checks on a few bases in d=3 do not establish Gleason's theorem. No finite verification of the d>=3 theorem is claimed.",
+        "source": "Gleason, A. M. (1957), J. Math. Mech. 6(6), 885-893, Theorem 1",
+        "statement": "Gleason (1957), Theorem 1: for a separable complex Hilbert space of dimension d >= 3, every non-negative countably additive frame function on closed subspaces (equivalently, every finitely additive probability measure on the lattice of closed subspaces with total weight 1) is of the form f(P)=Tr(rho P) for a unique density operator rho.",
+        "status": "cited standard theorem; NOT proved and NOT finitely verified in this lane; primary-source audit owned by round-10 source-audit lane"
+      }
+    },
+    "inner_product_and_tensor": {
+      "checks": 10,
+      "failures": []
+    },
+    "no_signaling": {
+      "checks": 214,
+      "failures": [],
+      "qca_nosignal_witness": {
+        "N_sites": 6,
+        "layer_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "region_A": [
+          0
+        ],
+        "region_B": [
+          2,
+          3,
+          4
+        ],
+        "site0_invariant": true,
+        "site3_marginal_changed": true,
+        "site3_marginal_with": {
+          "(0,)": "1"
+        },
+        "site3_marginal_without": {
+          "(0,)": "1/2",
+          "(1,)": "1/2"
+        },
+        "spacelike_condition": "region_B disjoint from radius-1 causal input cone {0,1} of region_A",
+        "state": "GHZ_6 = (|0^6>+|1^6>)/sqrt(2)"
+      }
+    },
+    "nonuniqueness_d2": {
+      "checks": 15,
+      "failures": [],
+      "witness_A": {
+        "alternative_assignment": {
+          "X": [
+            "1",
+            "0"
+          ],
+          "Z": [
+            "1",
+            "0"
+          ]
+        },
+        "born_on_state_0": {
+          "X": [
+            "1/2",
+            "1/2"
+          ],
+          "Z": [
+            "1",
+            "0"
+          ]
+        },
+        "declared_axioms": [
+          "positivity",
+          "normalization",
+          "additivity within each basis"
+        ],
+        "measurements": [
+          "Z basis {P0,P1}",
+          "X basis {P+,P-}"
+        ],
+        "non_born_reason": "p(Z=0)=1 forces rho=|0><0|, which gives p(X=+)=1/2"
+      },
+      "witness_B": {
+        "POVM3_matrices": [
+          [
+            [
+              "1/2",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ],
+          [
+            [
+              "1/4",
+              "1/4"
+            ],
+            [
+              "1/4",
+              "1/4"
+            ]
+          ],
+          [
+            [
+              "1/4",
+              "-1/4"
+            ],
+            [
+              "-1/4",
+              "3/4"
+            ]
+          ]
+        ],
+        "alternative_assignment": [
+          "1/2",
+          "1/2",
+          "0"
+        ],
+        "alternative_coarsened": [
+          "1",
+          "0"
+        ],
+        "axioms_satisfied": [
+          "positivity",
+          "normalization",
+          "additivity E1+E2",
+          "additivity E3"
+        ],
+        "born_maximally_mixed": [
+          "1/4",
+          "1/4",
+          "1/2"
+        ],
+        "born_state_0": [
+          "1/2",
+          "1/4",
+          "1/4"
+        ],
+        "declared_coarsening": "{E1+E2, E3}",
+        "non_born_reason": "rho00=1 and Re(rho01)=1/2 violate rho00*rho11 >= |rho01|^2",
+        "povm": "E1=(1/2)|0><0|, E2=(1/2)|+><+|, E3=I-E1-E2"
+      }
+    },
+    "order_effects": {
+      "X_then_Z_joint": [
+        [
+          "1/2",
+          "1/2"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "Z_then_X_joint": [
+        [
+          "1/4",
+          "1/4"
+        ],
+        [
+          "1/4",
+          "1/4"
+        ]
+      ],
+      "checks": 16,
+      "failures": [],
+      "nonprojective_3outcome_Kraus": [
+        "I/sqrt2",
+        "Z/2",
+        "X/2"
+      ],
+      "nonprojective_probs_on_plus": [
+        "1/2",
+        "1/4",
+        "1/4"
+      ],
+      "order_effect_detected": true,
+      "state": "|+> = (|0>+|1>)/sqrt(2)",
+      "status": "proved exact finite order-effect witness"
+    },
+    "path_sum_qca": {
+      "boundary_X_outcome_probabilities": {
+        "++": "0",
+        "+-": "0",
+        "-+": "1/2",
+        "--": "1/2"
+      },
+      "boundary_outcome_probabilities": {
+        "00": "1/4",
+        "01": "1/4",
+        "10": "1/4",
+        "11": "1/4"
+      },
+      "checks": 474,
+      "computational_probabilities": [
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8"
+      ],
+      "declaration": {
+        "N_sites": 3,
+        "arithmetic": "Q(zeta_8) exact",
+        "boundary_condition": "periodic",
+        "continuum_limit": "none declared (finite exact semantics only)",
+        "lattice": "ring Z_3 (periodic)",
+        "layers": [
+          [
+            [
+              [
+                0
+              ],
+              "gate_matrix_exact_Q(zeta_8)"
+            ],
+            [
+              [
+                1
+              ],
+              "gate_matrix_exact_Q(zeta_8)"
+            ],
+            [
+              [
+                2
+              ],
+              "gate_matrix_exact_Q(zeta_8)"
+            ]
+          ],
+          [
+            [
+              [
+                0,
+                1
+              ],
+              "gate_matrix_exact_Q(zeta_8)"
+            ],
+            [
+              [
+                2
+              ],
+              "gate_matrix_exact_Q(zeta_8)"
+            ]
+          ],
+          [
+            [
+              [
+                1,
+                2
+              ],
+              "gate_matrix_exact_Q(zeta_8)"
+            ],
+            [
+              [
+                0
+              ],
+              "gate_matrix_exact_Q(zeta_8)"
+            ]
+          ]
+        ],
+        "local_dimension": 2,
+        "step_locality_radius": 1,
+        "time_steps": 3
+      },
+      "failures": [],
+      "final_state_amplitudes": [
+        "-1/4*z-1/4*z^3",
+        "1/4*sqrt(2)",
+        "1/4*sqrt(2)",
+        "-1/4*z-1/4*z^3",
+        "1/4*z+1/4*z^3",
+        "-1/4*sqrt(2)",
+        "-1/4*sqrt(2)",
+        "1/4*z+1/4*z^3"
+      ],
+      "final_state_norm_sq": "1",
+      "local_product_path_checks": 64,
+      "path_sum_checks": 192
+    },
+    "povm_born": {
+      "checks": 119,
+      "failures": []
+    },
+    "round9_transducer_link": {
+      "checks": 498,
+      "failures": [],
+      "note": "The finite-horizon quotient counts reproduce the Round-9 additive formula 2^r(w,T) for affine radius-one rules.  The relation tensor is a static uniform superposition encoding the one-step transducer transition table; its computational-basis Born probabilities are uniform on the transducer graph and are not a claim of a physical QCA dynamics.",
+      "quotient_rows_count": 144,
+      "quotient_sample": [
+        {
+          "T": 0,
+          "classes": 2,
+          "rank": 1,
+          "rule": 0,
+          "w": 1
+        },
+        {
+          "T": 1,
+          "classes": 2,
+          "rank": 1,
+          "rule": 0,
+          "w": 1
+        },
+        {
+          "T": 2,
+          "classes": 2,
+          "rank": 1,
+          "rule": 0,
+          "w": 1
+        },
+        {
+          "T": 0,
+          "classes": 4,
+          "rank": 2,
+          "rule": 0,
+          "w": 2
+        },
+        {
+          "T": 1,
+          "classes": 4,
+          "rank": 2,
+          "rule": 0,
+          "w": 2
+        },
+        {
+          "T": 2,
+          "classes": 4,
+          "rank": 2,
+          "rule": 0,
+          "w": 2
+        },
+        {
+          "T": 0,
+          "classes": 4,
+          "rank": 2,
+          "rule": 0,
+          "w": 3
+        },
+        {
+          "T": 1,
+          "classes": 4,
+          "rank": 2,
+          "rule": 0,
+          "w": 3
+        },
+        {
+          "T": 2,
+          "classes": 4,
+          "rank": 2,
+          "rule": 0,
+          "w": 3
+        },
+        {
+          "T": 0,
+          "classes": 2,
+          "rank": 1,
+          "rule": 15,
+          "w": 1
+        },
+        {
+          "T": 1,
+          "classes": 2,
+          "rank": 1,
+          "rule": 15,
+          "w": 1
+        },
+        {
+          "T": 2,
+          "classes": 2,
+          "rank": 1,
+          "rule": 15,
+          "w": 1
+        }
+      ],
+      "relation_table_checks": 72,
+      "relation_table_links": [
+        {
+          "input_bits": 3,
+          "output_bits": 1,
+          "output_marginal": {
+            "(0,)": "1/2",
+            "(1,)": "1/2"
+          },
+          "per_outcome_probability": "1/8",
+          "rule": 90,
+          "support_size": 8,
+          "w": 1
+        },
+        {
+          "input_bits": 3,
+          "output_bits": 1,
+          "output_marginal": {
+            "(0,)": "1/2",
+            "(1,)": "1/2"
+          },
+          "per_outcome_probability": "1/8",
+          "rule": 102,
+          "support_size": 8,
+          "w": 1
+        },
+        {
+          "input_bits": 3,
+          "output_bits": 1,
+          "output_marginal": {
+            "(0,)": "1/2",
+            "(1,)": "1/2"
+          },
+          "per_outcome_probability": "1/8",
+          "rule": 170,
+          "support_size": 8,
+          "w": 1
+        },
+        {
+          "input_bits": 4,
+          "output_bits": 2,
+          "output_marginal": {
+            "(0, 0)": "1/4",
+            "(0, 1)": "1/4",
+            "(1, 0)": "1/4",
+            "(1, 1)": "1/4"
+          },
+          "per_outcome_probability": "1/16",
+          "rule": 90,
+          "support_size": 16,
+          "w": 2
+        },
+        {
+          "input_bits": 4,
+          "output_bits": 2,
+          "output_marginal": {
+            "(0, 0)": "1/4",
+            "(0, 1)": "1/4",
+            "(1, 0)": "1/4",
+            "(1, 1)": "1/4"
+          },
+          "per_outcome_probability": "1/16",
+          "rule": 102,
+          "support_size": 16,
+          "w": 2
+        },
+        {
+          "input_bits": 4,
+          "output_bits": 2,
+          "output_marginal": {
+            "(0, 0)": "1/4",
+            "(0, 1)": "1/4",
+            "(1, 0)": "1/4",
+            "(1, 1)": "1/4"
+          },
+          "per_outcome_probability": "1/16",
+          "rule": 170,
+          "support_size": 16,
+          "w": 2
+        }
+      ],
+      "round9_crosscheck": {
+        "all_equal": true,
+        "available": true,
+        "checks": 192
+      }
+    }
+  },
+  "totals": {
+    "failures": [],
+    "total_checks": 2129,
+    "total_failures": 0
+  }
+}

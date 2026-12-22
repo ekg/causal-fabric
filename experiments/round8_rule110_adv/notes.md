@@ -26,7 +26,8 @@ they are not proofs of complexity classes or external citations.
 
 Files:
 
-- `experiments/round8_rule110_adv/audit_checks.py` — independent implementations and six batteries;
+- `experiments/round8_rule110_adv/audit_checks.py` — independent implementations and six core batteries;
+- `experiments/round8_rule110_adv/b3_audit.py` — independent follow-up audit of B3's BlockCA hardness claim;
 - `experiments/round8_rule110_adv/run_all.py` — writes `data/results.json` + `manifest.json`;
 - `experiments/round8_rule110_adv/claims.tsv` — claim ledger;
 - `tests/test_round8_rule110_adv.py` — committed-results/manifest and spot checks.
@@ -38,9 +39,10 @@ python3 -m experiments.round8_rule110_adv.run_all
 python3 -m pytest -q tests/test_round8_rule110_adv.py
 ```
 
-Committed result: **139,555 checks, 0 failures** across six batteries:
+Committed result: **211,015 checks, 0 failures** across seven batteries:
 `rule_axis` 84,598; `qary_encoding` 7,145; `horizon_target` 19,144;
-`periodic_seed` 21,825; `slp_wrapper` 5,372; `reductions` 1,471.
+`periodic_seed` 21,825; `slp_wrapper` 5,372; `reductions` 1,471; and the
+follow-up `b3_audit` 71,460 (see Section 2.8).
 
 ---
 
@@ -56,6 +58,7 @@ Committed result: **139,555 checks, 0 failures** across six batteries:
 | Target-cell / horizon mapping | **pass** | centered window at `N=2T+1` (10,752 rows), rotation `N>2T+1`, CVP `output_pos`/`steps_to_halt`, sweep target 0 at `T=N`; `N=1` sweep boundary excluded |
 | Reduction correctness | **pass** (bounded); H1 **open** | fresh CVP circuits through TM→CA; sweep DFAs over all binary words `N=2..5`; Rule-110 Wang cylinders; H1 glider/ether gadget absent |
 | Rule-110 local structure | **pass** | non-affine, neither permutive, `f(0,0,0)=0`; ether `(preperiod,period)=(0,7)`; Rule-30 ether `(51,1428)` |
+| B3 BlockCA hardness claim | **conditional pass with gaps; target-B wording only partially satisfied** | independent encoding/no-go/recoding checks pass; H-UTM under-specified; abstract F_U not materialized; nonlinearity of F_U unproven (degenerate compiled TM rule is affine degree 1); BlockCA(b≥2) is not single-cell binary radius-one |
 
 ---
 
@@ -213,6 +216,24 @@ rule is still absent. No local check supports the binary Rule-110 lift
   CVP EXPTIME-completeness, and fixed universal TM existence are external
   dependencies and were not reproved here.
 
+### 2.8 Follow-up audit of B3's BlockCA hardness claim
+
+B3 worktree inspected: branch `pi-subagents/round8-b3-nonlinear-hardness-f19d67e-36c9-s0-t0`, commit `89d9eba`, files `experiments/round8_nonlinear_hardness/{block_ca,reductions,theorems,checks}.py`, `notes.md`, `claims.tsv`. B3's own test suite was run in that worktree:
+`python3 -m pytest -q tests/test_round8_nonlinear_hardness.py` → **11 passed**; its committed results report 371,009 checks / 0 failures. Our independent implementation (`b3_audit.py`) adds **71,460 checks / 0 failures** (block_encoding 19,351; no_go 50,953; hardness_structure 1,156) and does not import B3 code.
+
+**Passes (independent):**
+- **Encoding Theorem 1:** all 256 `q=2,b=1` rules and small ring trajectories match; selected q=3,4,5,8 nonlinear rules match on small rows; valid triples stay in the q-ary alphabet; unused block codes default to 0; flatten/decode inverse exact; table-bit inequalities `qary_bits <= block_bits <= 8*b*q^3` and rule counts reproduce.
+- **No-go Theorem 2 (bounded):** all 24 injective `L=2` encodings for q=3 and q=4 × all 256 binary rules (12,288 pairs) show last-bit left invariance, first-bit right invariance, witness non-commutation, and signature factorization; fixed rule `(l*c+r) mod q` fails all 256 binary rules; witness ANF degrees q=3/4 are 6/2; q=5,8 `L=3` identity samples pass; q=2,`L=1` positive boundary passes. The theorem is correctly scoped to zero-overhead one-step symbolwise codes; auxiliary-cell/time-dilation simulations are not excluded.
+- **Fixed width/table and recoding:** for a fixed U, `q=A+A*Q` and `b=ceil_log2(q)` are constants, block table is fixed `2^(3b)` entries; compiled test instances q=14,30,64,66 give b=4,5,6,7. Independent CVP→TM→qary→block trajectories for 4 fresh circuits match direct evaluation; block centered-window checks pass; block seed+padding width `2^30` blocks (`2^32` bits), seed `[1,2,3]`, q=14,b=4 reproduces **64 block-SLP nodes / 70 binary-SLP nodes**, point queries exact, max bit query visits 34; bit recoding length/small expansion/rejection checks pass.
+- **B3 structure/non-claim audit:** B3 does not claim a Rule-110 lift or a single-cell binary radius-one theorem; Rule-30 hardness is explicitly left open; table/rule-count separation is labeled model-level, not class-level. Those non-claims are accurate.
+
+**Gaps / refutations / source audit:**
+1. **Target-B wording verdict.** Target B asks to make fixed binary radius-one Rule-110 SLP-row binary-T hardness unconditional via H1/H110-ring, *or prove a comparable new hardness theorem for another nonlinear CA*. B3 does not do the former, and its BlockCA(b≥2) is a radius-one CA over b-bit blocks (alphabet `2^b >= 4`), explicitly not a single-cell binary radius-one CA. It is essentially a trivial block relabeling of the **already-proved Round-7B fixed q-ary universal rule theorem** (R7BH-07/08), with an abstract universal rule `F_U`. Under the **weak reading** (any fixed finite-alphabet radius-one CA; standard efficient UTM existence accepted), this is a comparable complexity-level theorem conditional on H-UTM. Under the **strong reading** (a concrete fixed nonlinear CA rule/table, or fixed binary radius-one), it is **not satisfied**: no concrete `U`/`F_U` table is materialized, and fixed binary radius-one Rule-110/elementary-rule binary-T hardness remains open/conditional on H1/H110-ring. B3's notes are mostly honest about not transferring to single-bit radius-one, but the label "another nonlinear CA" is not established (see next item).
+2. **Nonlinearity of the abstract fixed block rule is unproven.** B3 verifies nonlinearity only for concrete small compiled circuit/DFA rules and bitwise Rule-30 lifts. Nonlinearity is not automatic from the Round-7B `tm_ca_step_symbol` compiler: a degenerate `A=2,Q=1` move-0 identity TM compiles to an **affine degree-1** block rule equal to the center block (our independent ANF check). Small nontrivial instances do give high degree (`not1` degree 10 matches B3; `nand2` degree 13). To call the fixed universal rule nonlinear, one must prove `F_U` nonlinear for an efficient universal `U` (or exhibit/check a concrete `U` table and its ANF degree); this is a missing proof step in B3-T4's "another nonlinear CA" reading.
+3. **H-UTM is under-specified for complexity claims.** B3's H-UTM says a fixed universal TM exists that simulates `M` and writes an answer before absorbing halt. P/PSPACE/EXPTIME completeness additionally needs polynomial time/space overhead, polynomial-time encoding of `<M,x>`, answer cell at a fixed/poly target with no wrap, and a cyclic-tape boundary-marker/space encoding. Standard efficient UTMs satisfy these, and B3 notes an unverified ring re-encoding overhead, but as written H-UTM is weaker than required; the theorem is conditional on the strengthened standard-efficient-UTM version plus the unverified ring encoding.
+4. **External citations not reproved:** `H-CM-PSPACE` (Lohrey 2006 Cor. 6.7) is reported, not re-read; succinct CVP/CVP P-completeness and efficient universal TM existence are standard external facts; no concrete universal rule table or universal TM transition table is committed. B3's 371,009 checks validate local encodings/small instances, not the asymptotic hardness claims.
+5. **No refutation of B3's central local theorems:** we found no counterexample to Theorem 1 (block encoding), Theorem 2 (direct-simulation obstruction under its scope), or the conditional existence theorem given an efficient UTM. The strongest adversarial control is the degenerate affine compiled TM, which invalidates only the implicit "compiled rule hence nonlinear" step, not universal-rule hardness existence.
+
 ---
 
 ## 3. Strongest objections and residual risks
@@ -238,6 +259,9 @@ rule is still absent. No local check supports the binary Rule-110 lift
    shrinking-window algorithm cost (`T^2` or `N*T`) differ on small rings
    (`N <= 2T`); notes should state which object is being counted.
 
+7. **B3 BlockCA gap.** For target B, B3 supplies a conditional block-alphabet hardness theorem, not a fixed single-cell binary radius-one or concrete nonlinear-rule theorem; H-UTM must be strengthened to an efficient UTM + verified ring encoding, and the fixed universal block rule's nonlinearity/concrete table is unverified (degenerate compiled TM rule can be affine degree 1).
+8. **B3 target-B classification.** Report B3 as a block/q-ary model-level result and a direct-simulation obstruction; do not count it as resolving Rule-110/H1 or as a concrete fixed nonlinear single-cell CA theorem without the missing nonlinearity/table and efficiency hypotheses.
+
 ## 4. Recommended next experiments
 
 1. Implement an explicit finite Rule-110 block/gadget or q-ary→binary block
@@ -250,3 +274,13 @@ rule is still absent. No local check supports the binary Rule-110 lift
    sentence with the refined lemma; preserve the `T^2` vs `N*T` distinction.
 4. Keep the external-source audit separate; do not upgrade conditional
    EXPTIME/PSPACE claims without primary-text verification and gadget checks.
+5. Strengthen B3's H-UTM to an efficient fixed UTM with polynomial time/space
+   overhead plus an explicit ring/no-wrap encoding, and materialize one small
+   UTM transition table (or prove nonlinearity of F_U for an arbitrary
+   efficient universal U) before counting B3 as a fixed nonlinear CA theorem.
+6. Decide target-B accounting explicitly: record B3 as a conditional
+   block-alphabet/q-ary model result and direct-simulation obstruction, not
+   as a fixed single-cell binary radius-one Rule-110/H1 resolution.
+7. If a fixed block rule F_U is materialized, compute its block table and ANF
+   degree directly and test the seed+padding -> block SLP path on its actual
+   symbols, not only on the q=14 compiled `not1` instance.

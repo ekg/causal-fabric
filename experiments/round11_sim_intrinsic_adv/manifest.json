@@ -1,0 +1,65 @@
+{
+  "command": "python3 -m experiments.round11_sim_intrinsic_adv.run_all",
+  "lane": "round11_sim_intrinsic_adv",
+  "owner": "round11-sim-intrinsic-adv",
+  "parameters": {
+    "declared_benchmark_subset": "see bench_adv.run_replication()['declared_subset'] in data/results.json",
+    "target_caps": {
+      "bench_block_p_max": 4,
+      "bench_p_max": 14,
+      "conserved_gf2_n_max": 12,
+      "conserved_support_max": 6,
+      "intrinsic_background_l_max": 14,
+      "intrinsic_background_p_max": 14,
+      "simulator_declared_configs": 10,
+      "simulator_reaction_entries": 556
+    }
+  },
+  "results_file": "data/results.json",
+  "results_sha256": "1848eba4e82cca1c99128b90621dd1871ccb33b439e73e402b94e4153904c8f2",
+  "round": 11,
+  "source_sha256": {
+    "experiments/round11_sim_intrinsic_adv/__init__.py": "0b37f739c1115441090c00b348f76fbd18e7531db16b45c0008d95e5fd490db3",
+    "experiments/round11_sim_intrinsic_adv/bench_adv.py": "2b7036d6aa9505c30c860ea020961f1a4ec36a804197872b904429352fdb12ab",
+    "experiments/round11_sim_intrinsic_adv/claims.tsv": "df2771d6cb6fe8cf8ea03d1ec74a008fbab09f9cd7c387228521335a8c6aed81",
+    "experiments/round11_sim_intrinsic_adv/conserved_adv.py": "6f4b3b78a766fef4283195601d1cdca7c087f8300a0f5be625099b91dd2d1622",
+    "experiments/round11_sim_intrinsic_adv/core.py": "e8682d943c0466394d1d443a6c9522c6b2209ff2a8edd4765521cc354d793344",
+    "experiments/round11_sim_intrinsic_adv/intrinsic_adv.py": "8c151d3108e3308e71af5f4f71ac986b9deb134c5f07fab8670f1cb5a58a6049",
+    "experiments/round11_sim_intrinsic_adv/notes.md": "9facfe03f995e78bfd6644f8d42e9e84c09c63b64829458da246afea4fb4ccab",
+    "experiments/round11_sim_intrinsic_adv/run_all.py": "f58de8599d2aad3df4966aa37b4e9850e6463e60ddd7a0d7bfeb0d2c1b12153f",
+    "experiments/round11_sim_intrinsic_adv/sim_adv.py": "b6e6a68b3b6be7fab2336b5d32a24db4d8f42311e30c901e9e4a8ff3639ece1b",
+    "tests/test_round11_sim_intrinsic_adv.py": "9bc5c38f670053fa44bfe66b79890286f2487efe05e65b33ead92c727e005f6b"
+  },
+  "summary": {
+    "all_sections_run": true,
+    "bench_census_all_match": true,
+    "bench_external_vectors_all_match": true,
+    "bench_failure_controls_all_match": true,
+    "bench_heldout_species_all_match": true,
+    "conserved_candidates_all_match": true,
+    "conserved_linear_systems_all_match": true,
+    "conserved_micro_replay_hash_failures": 0,
+    "conserved_microscopic_all_match": true,
+    "hash_bound_all_results_match": true,
+    "hash_bound_all_sources_match": true,
+    "intrinsic_background_family_all_match": true,
+    "intrinsic_c1_c2_c3_all_match": true,
+    "intrinsic_checks_match_reported": true,
+    "intrinsic_gauge_identifiability_all_match": true,
+    "simulator_adversarial_alignment_combos": 173,
+    "simulator_adversarial_no_onset_count": 0,
+    "simulator_declared_configs_all_replicated": true,
+    "simulator_failure_witnesses_all_replicated": true,
+    "simulator_reaction_validation": {
+      "entries": 556,
+      "onsets": 556,
+      "pre_onset_checks": 23215,
+      "resolved_verified": 346
+    },
+    "verdict_counts": {
+      "qualified": 2,
+      "replicated": 25
+    }
+  },
+  "test_command": "python3 -m pytest -q tests/test_round11_sim_intrinsic_adv.py"
+}

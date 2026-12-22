@@ -1,0 +1,159 @@
+{
+ "command": "python3 -m experiments.round15_regulatory_mechanisms.run_all",
+ "lane": "round15_regulatory_mechanisms",
+ "missing_source_files": [],
+ "owner": "round15-regulatory-mechanisms",
+ "parameters": {
+  "caps": {
+   "construct": {
+    "ablation_clauses": [
+     "refuse",
+     "repair",
+     "hole_fill",
+     "shedding"
+    ],
+    "alternating_schedule_T": 200,
+    "ballistic_all_sites_T": 20,
+    "block_start": 8,
+    "combined_schedule_T": 240,
+    "injection_resolution_horizon": 30,
+    "prediction_direct_T": 400,
+    "prediction_long_T": 2000,
+    "radius": 3,
+    "ring_n": 24,
+    "setpoint_length": 3,
+    "states": 4
+   },
+   "panel": {
+    "ring_check_widths": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "rule184_ring_n": 12,
+    "rule232_block_lengths": [
+     1,
+     2,
+     3,
+     4,
+     8
+    ],
+    "rule232_horizon": 12,
+    "rule232_ring_n": 16,
+    "stepper_check_rules": [
+     54,
+     232,
+     184,
+     170,
+     204,
+     0,
+     255
+    ],
+    "stepper_check_widths": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "rule54": {
+    "all_anchor_count_per_species": 20,
+    "all_anchor_orders": [
+     4
+    ],
+    "catalog_order_max": 12,
+    "cycle_cap": 6000,
+    "experiment_cycle_cap": 6000,
+    "growth_chain_rounds": 8,
+    "phases": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "readout_orders": [
+     5,
+     6
+    ],
+    "repair_horizon": 300,
+    "repair_orders": [
+     4,
+     5,
+     6,
+     7
+    ],
+    "ring_n": 80,
+    "safe_margin": 8,
+    "safe_uptake_orders": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ]
+   }
+  },
+  "cost_encoding": {
+   "construct": {
+    "actuator_output_bits": 2,
+    "clock_bits_endogenous": 0,
+    "memory_run_count_bits": 1,
+    "memory_run_length_bits": 2,
+    "organization_state_action_entries": 21,
+    "raw_local_window_bits": 14,
+    "raw_rule_table_entries": 16384,
+    "reduced_sensor_alphabet_categories": null
+   },
+   "panel": {
+    "rule232_local_table_entries": 8,
+    "rule232_local_window_bits": 3,
+    "rule232_memory_bits": 0,
+    "rule232_output_bits": 1
+   },
+   "rule": "bits_for(k) = 0 if k <= 1 else ceil(log2(k)); no combined scalar score",
+   "rule54": {
+    "actuator_bits": 1,
+    "anchor_bits": 5,
+    "background_phase_frame_bits": 2,
+    "clock_bits_endogenous": 0,
+    "local_sensor_bits": 3,
+    "local_table_entries": 8,
+    "memory_order_bits": 4,
+    "memory_phase_bits": 2,
+    "organization_readout_bits": 4,
+    "resource_species_bits": 1
+   }
+  },
+  "prior_provenance_files": [
+   "experiments/round15_rule54_thermostat/data/results.json",
+   "experiments/round15_competitive_thermostat/data/results.json",
+   "experiments/round15_panel_homeostasis/data/results.json",
+   "experiments/round15_homeo_formalism/data/results.json",
+   "experiments/round15_minimal_conditions/data/results.json",
+   "experiments/round15_bench/data/results.json",
+   "experiments/round14_competitive_hunt/data/results.json"
+  ]
+ },
+ "results_bytes": 235241,
+ "results_file": "data/results.json",
+ "results_sha256": "7a8d398ee57e551096e66b61e1f6a36d1f042741b3c69c88baa4a32e4c398c8d",
+ "round": 15,
+ "source_sha256": {
+  "experiments/round15_regulatory_mechanisms/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "experiments/round15_regulatory_mechanisms/claims.tsv": "353408138fa763f1a9291518a702332f2bcf08de3fb4403c745b45bd2baf5901",
+  "experiments/round15_regulatory_mechanisms/core.py": "87af49d10b562dbd92c161c59bf31ec8831816a2da5be750f6f93d96a903efe6",
+  "experiments/round15_regulatory_mechanisms/experiments.py": "25e4f240b724a4ec053b3f432f777b8af3d8a05358b0d6d23ed36af27f11a8e5",
+  "experiments/round15_regulatory_mechanisms/notes.md": "8835d56facf7e1f48d9eb041331a8b1f516b1a69ebc6bf304c356927ca590895",
+  "experiments/round15_regulatory_mechanisms/run_all.py": "269e1b429d69f28d084d5a17f69666d3ae90123cee238c51f059bed86155702c",
+  "tests/test_round15_regulatory_mechanisms.py": "7cc40f57fcdb12a5c4aebc60f3654628634f2d4311716b183efe1dcf71b841c7"
+ },
+ "test_command": "python3 -m pytest -q tests/test_round15_regulatory_mechanisms.py"
+}

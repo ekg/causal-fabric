@@ -1,0 +1,402 @@
+{
+ "audit_lane": "round7_adversarial",
+ "discrepancies_and_findings": [
+  {
+   "evidence": "experiments/round7_adversarial/clockfree_audit.py::clock_source_minimality_audit; sibling spot checks lane1/lane2",
+   "finding": "Lane 1 charges the acyclic one-shot phase source as T+1 states / ceil log2(T+1) bits, while lane 2 clock_port_report uses T states / ceil log2(T) bits. Both are internally consistent under their stated conventions: T+1 is minimal for exact prefix trace language quiescent at T; T states suffice for cyclic/holding sources (and for closed-loop products whose environment blocks after T). Bit charges differ at T=1,2,4,8,...; e.g. T=4 is 3 bits vs 2 bits.",
+   "id": "F1_clock_source_convention_split"
+  },
+  {
+   "evidence": "experiments/round7_adversarial/clockfree_audit.py::blocking_quiescence_audit",
+   "finding": "Lane 1 quiescence is partial 'no enabled events' (table entries 0 for a one-state halt); lane 2 quiescence is total absorbing constant-output state (|A|*|C| entries and nonempty constant output stream). Same state count, different suchness observable/output language and table entries. Cross-lane cost comparisons must declare which quiescence semantics is used.",
+   "id": "F2_quiescence_definition_gap"
+  },
+  {
+   "evidence": "experiments/round7_adversarial/slp_audit.py::additive_formula_audit.open_boundary_naive_truncation and ::boundary_model_audit; lane5 C7",
+   "finding": "A fixed-zero open boundary and an infinite line whose initial row is zero outside [0,N) are different models: in the latter, affine rules with constant term do not preserve finite support (rule 15 takes an all-zero line to all-ones in one step and back in two; rule 51 likewise). The naive Frobenius offset formula with out-of-range terms dropped already fails at N=2, T=2, rule 90, x=1 (want 1, naive 0) for the open fixed-zero model because finite-boundary shifts do not commute. Lane 5 explicitly separates ring/infinite/open models and correctly handles the affine constant background.",
+   "id": "F3_open_boundary_vs_infinite_line"
+  },
+  {
+   "evidence": "experiments/round7_adversarial/nonlinear_audit.py::spatial_constancy_audit; slp_audit.py::closed_form_and_support_audit; lane10 RULE_INFO spot check",
+   "finding": "Rule 128 is AND-cone and is not nilpotent: both all-zero and all-one states are fixed; its lane-10 internal RULE_INFO class label 'nonlinear_nilpotent' is misleading. Lane 4's 'exactly six rules become spatially constant by T=2' holds for local maps/infinite line or rings with N>2T+1 (six: 0,8,64,239,253,255), but fails on small rings: at T=2, N=4 adds {90,128,165,254}; N=5 adds {128,254}; N=3 has 64 such rules.",
+   "id": "F4_rule128_label_and_small_ring_constancy"
+  },
+  {
+   "evidence": "experiments/round7_adversarial/slp_audit.py::frobenius_slp_query_audit; external_audit.py spot check lane5",
+   "finding": "Lane 5's polynomial-in-(g,H,log T) 4x4-matrix query is restricted to canonical dyadic grammars (root length 2^H and every cat exactly equal power-of-two halves). Arbitrary SLPs (including non-power-of-two ring widths or unbalanced grammars) fall back to Frobenius term enumeration, whose explicit support 2^popcount(T) can equal T+1=2^L at T=2^L-1; no poly(g,logN,logT) claim for arbitrary SLP follows from the dyadic path. Bounded smoke checks of lane 5 predict_dyadic on all dyadic rows H<=2 x 16 affine rules x T<=17 (ring and infinite) found 0 mismatches.",
+   "id": "F5_dyadic_algorithm_scope"
+  },
+  {
+   "evidence": "experiments/round7_adversarial/hardness_audit.py::all_hardness_audits; lane7 notes/claims",
+   "finding": "Lane 7's M4 Rule-110 EXPTIME-hardness is conditional on unverified hypothesis H1 (glider-level compiler uniformity/phase/succinct target computability). No unconditional EXPTIME-hardness is asserted; unconditional M1-M2 P-completeness rests on cited Neary-Woods P-completeness plus local explicit->SLP/window reductions. Rule 30 has no reduction. Fixed-rule vs rule-as-input differ only by an 8-bit constant lookup for ECA; a toy two-rule system shows rule-as-answer reductions cannot substitute for fixed-rule constructions.",
+   "id": "F6_hardness_claims_conditional"
+  },
+  {
+   "evidence": "experiments/round7_adversarial/slp_audit.py::boundary_model_audit; hardness_audit.py rule_as_answer_toy",
+   "finding": "For affine complement literal rules (e.g. 15,51,85) on the infinite zero-background line, output outside the initial support is not zero when T mod 2 = 1; only the w0 argument is zero-padded. Lane 4's phrasing 'zero padding outside [0,N-1]' is correct if read as w0 padding plus the xor(T mod2) term, but would be wrong if read as zero output padding; our rule-15 boundary audit gives the exact separation at T=2.",
+   "id": "F7_affine_orbit_literal_formula_padding"
+  }
+ ],
+ "independent_cross_checks": {
+  "clock_cost_T_plus_1_vs_T_discrepancy_T_values_1_to_8": [
+   1,
+   2,
+   4,
+   8
+  ],
+  "cone_B_8_5": 8,
+  "cone_E_8_5": 24,
+  "decision_tree_depth_histogram": {
+   "0": 2,
+   "1": 6,
+   "2": 54,
+   "3": 194
+  },
+  "lane1_clock_source_T4_expected_bits": 3,
+  "lane1_clock_source_T4_expected_states": 5,
+  "lane2_phase_generator_T4_bits": 2,
+  "lane2_phase_generator_T4_states": 4,
+  "local_constant_map_rules_T2": [
+   0,
+   8,
+   64,
+   239,
+   253,
+   255
+  ],
+  "monotone_unate_self_dual_counts": {
+   "monotone": 20,
+   "self_dual": 16,
+   "unate": 104
+  },
+  "open_fixed_zero_vs_infinite_zero_background_rule15_T2": {
+   "infinite_zero_bg": 0,
+   "open_fixed_zero": 1
+  },
+  "rule128_all_one_fixed_not_nilpotent": true,
+  "rule150_support_sequence_k1_to_10": [
+   3,
+   5,
+   11,
+   21,
+   43,
+   85,
+   171,
+   341,
+   683,
+   1365
+  ],
+  "rule60_90_102_dense_support_k10": 1024,
+  "small_ring_N4_extra_constant_rules_T2": [
+   90,
+   128,
+   165,
+   254
+  ],
+  "small_ring_N5_extra_constant_rules_T2": [
+   128,
+   254
+  ]
+ },
+ "sibling_snapshot": {
+  "lane10_goal_bench": {
+   "branch": "pi-subagents/round7-l10-goal-bench-3ffb6b1-e2b3-s0-t0",
+   "commit": "0da70258009dae3a6d2dc36a0e6893214cfc9832",
+   "files": {
+    "experiments/round7_goal_bench/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/round7_goal_bench/benchmark.py": "6205ff6088ab062e63199a2ceb792cf4d758298878c7c71ba4e2f86b4ef33faf",
+    "experiments/round7_goal_bench/ca.py": "06b1477e83ec7ad01c5f8db0fe5af9f4bb113e7551b093e4b2cafc4d3ce98b17",
+    "experiments/round7_goal_bench/claims.tsv": "9fbd0e4fa4d7ce3579c9fe539042d8fdde7139c9db241809c07b81c6712ee09c",
+    "experiments/round7_goal_bench/data/results.json": "f5fd100d06eb2f1726cf99da17889bdd977da75f614e4812274920f7e7a4db94",
+    "experiments/round7_goal_bench/evaluate_queue.py": "c7348ff7b7865539b799cc2bcfeb6ef757012ca8d6e7adf2f2776ff29725ae32",
+    "experiments/round7_goal_bench/grammars.py": "cf6f2a795fb78532555a9efce2bc324fd43f248a1637854cb19c57bf5ea975cf",
+    "experiments/round7_goal_bench/manifest.json": "30e9b8319056450322210a1f210db53b4aa32d484d8964f0be0a457acecf949a",
+    "experiments/round7_goal_bench/notes.md": "4c3cec8ec4617dbcfc8bf213a0591029597d5ed6f973a62e62a13599a0ca710f",
+    "experiments/round7_goal_bench/run_all.py": "6095bf63512af27bbf7011d6692091953fcfb7bda0293120c3e00dc89e7c835b",
+    "experiments/round7_goal_bench/slp.py": "3aef516a19d86ef9f46e8c4069623d1e0ebfc5beef50560ba9ce7bc9453a9515",
+    "tests/test_round7_goal_bench.py": "9b42fdc4977dbf50281e4b080992276b3bef2a53cf564c35a5b008d3a96e41c9"
+   },
+   "worktree": "pi-worktree-3ffb6b1c-fd9f-486c-947b-60d47225ed2d-s0-0"
+  },
+  "lane1_clockfree_theory": {
+   "branch": "pi-subagents/round7-l1-clockfree-theory-f212a64-7c7e-s0-t0",
+   "commit": "34594ca8fb73b03c541bcae0ab70c6527b5d56a8",
+   "files": {
+    "experiments/round7_clockfree_theory/__init__.py": "ff23a8ff1a8a0402be9b351d749502c60849df26309169ebf105ec0c3f8d094b",
+    "experiments/round7_clockfree_theory/checks.py": "6268ca59be9093c6842c2286b7570da0ad413a415f635f23b07875c894a670b2",
+    "experiments/round7_clockfree_theory/claims.tsv": "17964b9d3af6734915ab719e006c10f2bf8a2103deb92d412234efe70b1fbdef",
+    "experiments/round7_clockfree_theory/core.py": "747d5fbfba34b8c7a66e38970f439901f55be8fd0c25afc1fba759d3171caf5f",
+    "experiments/round7_clockfree_theory/manifest.json": "a4457886f67fadb1c74d11708e70409c02e4347051ee011ea5392f97e7adefa4",
+    "experiments/round7_clockfree_theory/notes.md": "667fb5d04c53ab3c5d84dce095f35079435ac07895ef90073a16c96843a29066",
+    "experiments/round7_clockfree_theory/results.json": "b1be130dca4818f4653cd93245f21aefb2c2855333cc162780d5769e954fb7b8",
+    "experiments/round7_clockfree_theory/run_all.py": "7c31c6b4bd40000148f0afdcd1838875bccc6b2ce3f893f0834e67f522d4902f",
+    "tests/test_round7_clockfree_theory.py": "3710ba87eca2ac69f8de3da9040b76f8abcf2c8fe6e0000d7696a8d6c6dc6e83"
+   },
+   "worktree": "pi-worktree-f212a645-177f-4422-803f-1008773e081a-s0-0"
+  },
+  "lane2_clockfree_models": {
+   "branch": "pi-subagents/round7-l2-clockfree-models-c65242b-a067-s0-t0",
+   "commit": "1fa9dc9a3b3369f72c31b4d3ad336c548a1a5bbe",
+   "files": {
+    "experiments/round7_clockfree_models/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/round7_clockfree_models/analysis.py": "27757a82651207e07a78f712323790d268db3f7fef39fb8393a2e7f592bcefc1",
+    "experiments/round7_clockfree_models/claims.tsv": "252db49315e9546044c8e97e14af6eca703fa60f00fb216f452684de0d8fffbc",
+    "experiments/round7_clockfree_models/core.py": "3f5d3930ecbb2e8efacb02f33e126a1abbd5695cc9a83f80f9a5a8c538a23404",
+    "experiments/round7_clockfree_models/manifest.json": "b0a361b88016271bef46ef1db2baca16c96c271518bdd64fa4e0ea3f12d79eaa",
+    "experiments/round7_clockfree_models/notes.md": "fb55b41234f56926ccf4d12bc7a39ed3b2044c7c311068cd0becdd236aaab11e",
+    "experiments/round7_clockfree_models/results.json": "d5d8b5d518f34457e5367daa3c06ca38daab1151bc0787af87a5143a82d8deee",
+    "experiments/round7_clockfree_models/run_all.py": "4114f61dd729d1187af78fcf242b91f39e43b9313da2011ad9defb8a66d472a6",
+    "experiments/round7_clockfree_models/witnesses.py": "7856d88b5d79f6f6cf7688cca7d1ae37e26612df76c09d16a312c1a509e80ec6",
+    "tests/test_round7_clockfree_models.py": "13920f8e31411615111b69f8fbaff7ba485122d544a6c2ae4c2bb789991ca6c5"
+   },
+   "worktree": "pi-worktree-c65242b0-2a33-469b-b90f-d6c1e4afbd2a-s0-0"
+  },
+  "lane3_lean_clockfree": {
+   "branch": "pi-subagents/round7-l3-lean-clockfree-cdde2ec-b9e3-s0-t0",
+   "commit": "8369e78828258f3484244588d6d9305e0792bce2",
+   "files": {
+    "tests/test_round7_lean.py": "888c2201f8b4b587954abbbbf9ba5c69bee729d851f57590e647f2f0e1bd9960"
+   },
+   "worktree": "pi-worktree-cdde2ec4-41c4-47f8-8270-07dadf3ca63c-s0-0"
+  },
+  "lane4_compressed_theory": {
+   "branch": "pi-subagents/round7-l4-compressed-theory-c015250-95f9-s0-t0",
+   "commit": "06bbc593593b869b03f276833f3de7be1793b3f5",
+   "files": {
+    "experiments/round7_compressed_theory/__init__.py": "8394c712a5375b48b5c84f66cc3885496bc87c29f49bf9b7e567bea2705544d5",
+    "experiments/round7_compressed_theory/checks.py": "56a50b6c2d725b457840ca9cf12e136db191eb59de041f156dd709370226b32f",
+    "experiments/round7_compressed_theory/claims.tsv": "674f2a63d6a21abf71dad51410d764c3bc603b6300c0de0f450851e2bfb97031",
+    "experiments/round7_compressed_theory/core.py": "b3dc33558e205c11bd1c21de5f990c2e16169372d4862247e755ac3e34dd8c05",
+    "experiments/round7_compressed_theory/data/results.json": "bae345c724f6162ebbfdaed08a42fc50ecb4cc056afc82ffe060bdbe5342a611",
+    "experiments/round7_compressed_theory/examples.py": "c5e806cdb7b7e42bc4a7ca9dbf22cbd2acf37d4ead746ae42efb107930470185",
+    "experiments/round7_compressed_theory/manifest.json": "ef32ce61f4ab2ec0dd17cb35d028ffeac0f4e3e12ea380547edd85d5a486b355",
+    "experiments/round7_compressed_theory/notes.md": "13ed9cc50462cc855a5e94b6f2799b2a273d43ba2b22384d4c79601e9019da72",
+    "experiments/round7_compressed_theory/run_all.py": "63bf51c658919504bbbc4ab0c9ab17063f317fa99f2fd66d990448cbbccb24c0",
+    "tests/test_round7_compressed_theory.py": "402ac95ff0de8569ce13fb5dc5f1a6e79941b52ea02b5f6b195ce2f0763119ce"
+   },
+   "worktree": "pi-worktree-c015250d-b18c-4359-86de-f6f2213e115d-s0-0"
+  },
+  "lane5_slp_algorithms": {
+   "branch": "pi-subagents/round7-l5-slp-algorithms-ffd28e0-6525-s0-t0",
+   "commit": "267b016fba1763b0e70e629c53cfe32d331f9168",
+   "files": {
+    "experiments/round7_slp_algorithms/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/round7_slp_algorithms/checks.py": "1b93d4f06a03e433e5464956ef54c8d5561e6f1f3ae04bab8256c30e544fb2fe",
+    "experiments/round7_slp_algorithms/claims.tsv": "837e5e673511bfd80080ab9f7ea167ec3a229e33a99db574aeea04d356aeb8d1",
+    "experiments/round7_slp_algorithms/core.py": "48be142c69543435f8b2ebce9e6c092a6631a8583c99fa3ed3b921c18f9c6de4",
+    "experiments/round7_slp_algorithms/data/results.json": "8408efa011205636e8b4e5a2c02703c6d4b874cbd122eed184fa428219c1d9e5",
+    "experiments/round7_slp_algorithms/examples.py": "4f3b4d19c75a6e1e59365c7e428b366ae1113e9a314ef153fe731847c86a50c7",
+    "experiments/round7_slp_algorithms/manifest.json": "14902f2938e1fd266d63ad85c2c2694101304f6d2743bacd35b62f14c7bb6960",
+    "experiments/round7_slp_algorithms/notes.md": "b070ac5617fba483ea64565fcaaa72b5cefb46c9dd6085b332396010f5e07c2e",
+    "experiments/round7_slp_algorithms/run_all.py": "8ec528592a5e838563bc1c930dd44657d4db96c2b88c32f9f66c9ab60fa160ca",
+    "tests/test_round7_slp_algorithms.py": "e55c8f2c6bc486536f99c46e43a28c3648ce25ebdecbddc63d2ab895a046cbaa"
+   },
+   "worktree": "pi-worktree-ffd28e0e-fe64-40e8-a510-d67360af0fd4-s0-0"
+  },
+  "lane6_nonlinear_screen": {
+   "branch": "pi-subagents/round7-l6-nonlinear-screen-3a4a196-3227-s0-t0",
+   "commit": "de41ab52033a70e614ad32c59f4558d8c0836fe5",
+   "files": {
+    "experiments/round7_nonlinear_screen/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/round7_nonlinear_screen/checks.py": "7a24d485c1070831afaf1605ca35056c235c7e71df24cc8f0460242993e43791",
+    "experiments/round7_nonlinear_screen/claims.tsv": "7635c949ba41305b0e85461ce1107cc0be68677322f65957667073ab6c6962c5",
+    "experiments/round7_nonlinear_screen/data/results.json": "03df68b794b8aa0c9b6331879094293ce5ee5635be56f490a8e516b1c867420d",
+    "experiments/round7_nonlinear_screen/dynamics.py": "095dfb0d88bef483e86d43ecfd204fdcd60f33f1b168af5cdbf2a99ed0cd75cb",
+    "experiments/round7_nonlinear_screen/notes.md": "94a1d8c581c5ef2b30f60d03670bd03e7531593220e8bf1e3b917ff5e148e57d",
+    "experiments/round7_nonlinear_screen/queries.py": "8ecb3d1636bd9b6c4f292d179a0e137b8928b60943fa6f3d76fd2506b1f1debe",
+    "experiments/round7_nonlinear_screen/rules.py": "9f9e9c6ea9228e444a3ebee1dda28c0eaf4ff32190cf6b40a9079860d8ccd3f3",
+    "experiments/round7_nonlinear_screen/run_all.py": "2625d35a3dffc3088fdc4ea436ed177b41e1705bf79c351c2de1c2ac25a92504",
+    "experiments/round7_nonlinear_screen/slp.py": "ca25a8daab5eddcc95cdc0579a5072a1104f0ce2aeff6d3a488914d85d8b982d",
+    "experiments/round7_nonlinear_screen/structure.py": "aa49bb3a00fc20546759e76ef130ac2ec3869f4145a65682f36447b845693ea2",
+    "tests/test_round7_nonlinear_screen.py": "f56405ff390993eac549e871a97de7f28a86c671df3badbc98a7b74c8ce0d729"
+   },
+   "worktree": "pi-worktree-3a4a1966-1615-413a-87aa-96f504b1f356-s0-0"
+  },
+  "lane7_hardness": {
+   "branch": "pi-subagents/round7-l7-hardness-af1172f-7d12-s0-t0",
+   "commit": "b15dcfb0df5b886811a40b4a47afb00247bfee6b",
+   "files": {
+    "experiments/round7_hardness/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/round7_hardness/checks.py": "e28ea561fc5ac3b18462ea5a65515323c84446d020654ad8c047e58e6619af0f",
+    "experiments/round7_hardness/claims.tsv": "dbdbf332a7fbc52498f5b471f431cc712a31595eda29e727524ad5d7f3fbda5d",
+    "experiments/round7_hardness/core.py": "caf6df82119b1b340729bdc3d9a528df43265f078dc1cb64d257b54e747b6ec0",
+    "experiments/round7_hardness/data/results.json": "8ff098b38bab1c5bad746f1b8403e571363a5a4aebe0c29d9d5118717c35b843",
+    "experiments/round7_hardness/examples.py": "9c2bc4970721eb9ec2da662f534ff2575a17f1e2e2ecc8c2c9ca4403eef7a496",
+    "experiments/round7_hardness/manifest.json": "c2e84ac964197158ab798c90b534bf5babbf22d85169a66d71ee4d470f052061",
+    "experiments/round7_hardness/notes.md": "59c3fd7cc907e29ec8fa44ca44f18626ae0428d7a0d241af2c281bbb1fab8f2f",
+    "experiments/round7_hardness/run_all.py": "15dcd967dcbaa5b9ac8a714c0aaeb8ccf85bbc5ffdbe774476cceb96738cca24",
+    "tests/test_round7_hardness.py": "df168bb0733d00cf4e44b28d3632d726f4b28a70037b73d2a34a99c02b7a4627"
+   },
+   "worktree": "pi-worktree-af1172f5-a0bb-48e2-ab53-bc40152d87ef-s0-0"
+  },
+  "lane8_source": {
+   "branch": "pi-subagents/round7-l8-source-79a34b3-a120-s0-t0",
+   "commit": "292c0a96e36e281fc30e352bdf26da8d4510f61f",
+   "files": {},
+   "worktree": "pi-worktree-79a34b3e-9f42-487c-a35f-d5cacecfa6e2-s0-0"
+  }
+ },
+ "snapshot_note": "Read-only snapshot of sibling Round-7 worktrees at audit time. Hash records exact files read; spot checks used pure functions under PYTHONDONTWRITEBYTECODE=1 with bounded inputs; no sibling file was modified.",
+ "spot_check_results": {
+  "lane1": {
+   "data": {
+    "T": 4,
+    "clock_states": 5,
+    "clock_transition_entries": 4,
+    "cost_state_bits": 3,
+    "cost_states_le_h": 5,
+    "cost_table_entries": 4,
+    "search_min_states_T3_max3": null,
+    "search_min_states_T4_max4": null
+   },
+   "ok": true
+  },
+  "lane10": {
+   "data": {
+    "D_rule102": [
+     -1,
+     0
+    ],
+    "D_rule60": [
+     0,
+     1
+    ],
+    "D_rule90": [
+     -1,
+     1
+    ],
+    "cone_base_8_5": 8,
+    "cone_evals_8_5": 24,
+    "rule128_D": null,
+    "rule128_class_label": "nonlinear_nilpotent",
+    "rule150_support_k10": 1365,
+    "rule90_support_k10": 1024,
+    "rule_eval_15_000": 1,
+    "rule_eval_15_100": 0
+   },
+   "ok": true
+  },
+  "lane2": {
+   "data": {
+    "clock_alphabet_size": 4,
+    "clock_stream_info_bits": 8,
+    "phase_generator_program_entries": 4,
+    "phase_generator_state_bits": 2,
+    "phase_generator_states": 4
+   },
+   "ok": true
+  },
+  "lane5": {
+   "data": {
+    "checks": 22176,
+    "fails": [],
+    "huge_T_rule150_bit": 1,
+    "huge_T_rule90_linear_bit": 0,
+    "nonaffine_rejected": true,
+    "nondyadic_rejected": true
+   },
+   "ok": true
+  },
+  "lane6": {
+   "data": {
+    "focus": {
+     "110": {
+      "affine": false,
+      "anf_degree": 3
+     },
+     "128": {
+      "affine": false,
+      "anf_degree": 3
+     },
+     "251": {
+      "affine": false,
+      "anf_degree": 3
+     },
+     "30": {
+      "affine": false,
+      "anf_degree": 2
+     },
+     "32": {
+      "affine": false,
+      "anf_degree": 3
+     }
+    },
+    "relation_count_max_total4": 72,
+    "relation_nonlinear_count": 64,
+    "relation_rules": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     8,
+     10,
+     12,
+     15
+    ],
+    "window_specs": {
+     "128": "centered_and_all",
+     "136": "right_and_all",
+     "160": "centered_parity2_and",
+     "192": "left_and_all",
+     "238": "right_or_all",
+     "250": "centered_parity2_or",
+     "251": "centered_alternating_or",
+     "252": "left_or_all",
+     "254": "centered_or_all",
+     "32": "centered_alternating_and"
+    }
+   },
+   "ok": true
+  },
+  "lane7": {
+   "data": {
+    "affine_count": 16,
+    "cone_value": 1,
+    "direct_ring_value": 1,
+    "lift_small": {
+     "block_len": 16,
+     "explicit_row_len_bits": 27,
+     "log2_t_ca_upper_bound": 24,
+     "machine_time_exponent_bits": 4,
+     "n": 2,
+     "overhead_degree": 4,
+     "q_bits": 2,
+     "seed_len": 48,
+     "slp_nodes_bits": 9,
+     "slp_nodes_bound": 256,
+     "t_ca_bits": 22,
+     "t_m_bits": 5,
+     "target_index_bits": 26
+    },
+    "linear_rules": [
+     0,
+     60,
+     90,
+     102,
+     150,
+     170,
+     204,
+     240
+    ],
+    "orbit110": [
+     110,
+     124,
+     137,
+     193
+    ],
+    "orbit30": [
+     30,
+     86,
+     135,
+     149
+    ],
+    "slp_depth": 4,
+    "slp_nodes": 8,
+    "structural_guard_failures": 0
+   },
+   "ok": true
+  }
+ }
+}

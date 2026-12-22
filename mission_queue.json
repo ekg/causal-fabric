@@ -1,0 +1,717 @@
+{
+  "schema_version": "round7-mission-queue-v1",
+  "updated_round": 7,
+  "current_round": 7,
+  "priorities": [
+    "G1",
+    "G2",
+    "G3"
+  ],
+  "protocol": {
+    "status_labels": [
+      "proved",
+      "independently reproduced",
+      "numerically supported",
+      "conjectural",
+      "refuted"
+    ],
+    "goal_statuses": [
+      "active",
+      "queued",
+      "blocked",
+      "done"
+    ],
+    "task_statuses": [
+      "queued",
+      "active",
+      "done",
+      "redirected"
+    ],
+    "stop_after_rounds_without_progress": 2,
+    "report_fields": [
+      "objective",
+      "model_assumptions",
+      "exact_certificate",
+      "baselines",
+      "measured_or_proved_result",
+      "strongest_objection",
+      "status_label",
+      "next_experiment"
+    ],
+    "evaluator": {
+      "command": "python3 -m experiments.round7_goal_bench.evaluate_queue",
+      "queue_path": "mission_queue.json",
+      "deterministic": true,
+      "checks": [
+        "schema and required goal/task fields",
+        "unique goal/task/criterion ids",
+        "allowed status labels and workflow statuses",
+        "dependency existence and acyclicity",
+        "priority order respects goal dependencies",
+        "non-empty stop rules with explicit redirects",
+        "two-round stall policy requires obstruction_record",
+        "acceptance criteria against files, claim ledgers and JSON fields"
+      ]
+    }
+  },
+  "queue_checks": [
+    {
+      "id": "Q-1",
+      "description": "Mission queue file exists",
+      "kind": "file_exists",
+      "path": "mission_queue.json"
+    },
+    {
+      "id": "Q-2",
+      "description": "Queue declares the Round-7 schema version",
+      "kind": "text_contains",
+      "path": "mission_queue.json",
+      "needle": "round7-mission-queue-v1"
+    },
+    {
+      "id": "Q-3",
+      "description": "Deterministic queue evaluator is present",
+      "kind": "file_exists",
+      "path": "experiments/round7_goal_bench/evaluate_queue.py"
+    },
+    {
+      "id": "Q-4",
+      "description": "Lane-10 operational benchmark is present",
+      "kind": "file_exists",
+      "path": "experiments/round7_goal_bench/benchmark.py"
+    },
+    {
+      "id": "Q-5",
+      "description": "Lane-10 notes and claims ledger are present",
+      "kind": "file_exists",
+      "path": "experiments/round7_goal_bench/notes.md"
+    },
+    {
+      "id": "Q-6",
+      "description": "Lane-10 claims ledger is present",
+      "kind": "file_exists",
+      "path": "experiments/round7_goal_bench/claims.tsv"
+    },
+    {
+      "id": "Q-7",
+      "description": "Lane-10 tests are present",
+      "kind": "file_exists",
+      "path": "tests/test_round7_goal_bench.py"
+    },
+    {
+      "id": "Q-8",
+      "description": "Queue-evaluator claim is proved in the lane ledger",
+      "kind": "claim_status",
+      "ledger": "experiments/round7_goal_bench/claims.tsv",
+      "claim_id": "G7-L10-C4",
+      "allowed_statuses": [
+        "proved"
+      ]
+    },
+    {
+      "id": "Q-9",
+      "description": "Committed benchmark results declare the lane and zero verification failures",
+      "kind": "json_value_equals",
+      "path": "experiments/round7_goal_bench/data/results.json",
+      "json_path": "checks.verification.failure_count",
+      "expected": 0
+    }
+  ],
+  "goals": [
+    {
+      "id": "G1",
+      "title": "Clock-free interaction-based contextual realization",
+      "priority": 1,
+      "status": "active",
+      "status_label": "conjectural",
+      "last_progress_round": 7,
+      "objective": "Define contextual realization for a finite spacetime region as a time-invariant interactive transducer over a declared interface protocol with events/handshakes or an explicit clock port, eliminate any uncharged global clock, define composition, feedback, observation, initial/quiescent states and cost, and relate the model exactly to the Round-3-6 layered/free-clock model.",
+      "model_assumptions": [
+        "Finite region boundary ports communicate through a declared event protocol; no global layer index is free.",
+        "Any synchronous clock or phase index must appear as an explicit port/event stream whose information, program and state cost is charged.",
+        "Cost models are declared separately for state bits, program bits, interface/encoder bits and runtime; no physical exchange rate is asserted.",
+        "Round-6 fixed baseline: b_free <= b_stat <= b_free + ceil(log2 T), tight on chain_family(T)."
+      ],
+      "dependencies": [],
+      "success_certificate": "Exact definition + composition/feedback theorem + at least one minimal finite witness where clock-free/interface cost differs from free-clock cost + proof that explicit-clock interface recovers layered cost up to stated overhead + adversarial check + Lean formalization of a core lemma where feasible.",
+      "baselines": [
+        "Round-6 total-observation contextual quotient with free clock/layer transitions.",
+        "Round-6 time-invariant minimum state count N_T and additive ceil(log2 T) gap.",
+        "Ordinary time-invariant transducer with protocol environment (collapse baseline).",
+        "Retaining all w bits with explicit synchronous clock port charged as interface bits."
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "G1-AC1",
+          "description": "Clock-free definitions, composition/feedback semantics and recovery/cost theorem are written",
+          "kind": "file_exists",
+          "path": "experiments/round7_clockfree_theory/notes.md"
+        },
+        {
+          "id": "G1-AC2",
+          "description": "Exact finite witnesses and interface/clock experiments are recorded with caps",
+          "kind": "file_exists",
+          "path": "experiments/round7_clockfree_models/notes.md"
+        },
+        {
+          "id": "G1-AC3",
+          "description": "Core Lean lemma is present or its infeasibility is recorded with exact scope",
+          "kind": "file_exists",
+          "path": "proofs/lean/Round7.lean"
+        }
+      ],
+      "stop_rules": [
+        {
+          "condition": "The model collapses to ordinary time-invariant transducers with a protocol environment, or two rounds pass without a new invariant or strict cost separation.",
+          "redirect": "State the exact collapse theorem and what remains; record the obstruction with model/accounting and do not search alternatives after two rounds without a new invariant.",
+          "max_rounds_without_progress": 2
+        },
+        {
+          "condition": "A claimed clock-free/interface cost difference depends on uncharged clock, observation or port-bundling conventions.",
+          "redirect": "Retract to conjectural, re-declare free operations and accounting, and rerun the finite witness before further theory."
+        }
+      ],
+      "next_experiment": "Test the interface model on the Round-6 chain/toggle witnesses and CA blocks, then prove the exact recovery overhead of an explicit clock/event port and search for the first minimal strict separation.",
+      "tasks": [
+        {
+          "id": "G1-T1",
+          "title": "Clock-free definitions, composition/feedback and recovery theorem",
+          "owner_lane": "lane1-clockfree-theory",
+          "status": "queued",
+          "deliverable": "Exact time-invariant interactive-transducer definition, composition/feedback/observation/cost semantics, explicit-clock recovery theorem and strongest-objection audit.",
+          "evidence": [
+            "experiments/round7_clockfree_theory/notes.md",
+            "experiments/round7_clockfree_theory/claims.tsv"
+          ],
+          "acceptance_criteria": [
+            {
+              "id": "G1-T1-A1",
+              "description": "Theory notes are present",
+              "kind": "file_exists",
+              "path": "experiments/round7_clockfree_theory/notes.md"
+            },
+            {
+              "id": "G1-T1-A2",
+              "description": "Lane claim ledger is present",
+              "kind": "file_exists",
+              "path": "experiments/round7_clockfree_theory/claims.tsv"
+            }
+          ]
+        },
+        {
+          "id": "G1-T2",
+          "title": "Exact finite witnesses and composition/feedback interface experiments",
+          "owner_lane": "lane2-clockfree-models",
+          "status": "queued",
+          "deliverable": "Exact small witnesses, explicit-clock recovery instances, composition/feedback tests and caps.",
+          "evidence": [
+            "experiments/round7_clockfree_models/notes.md",
+            "experiments/round7_clockfree_models/claims.tsv",
+            "tests/test_round7_clockfree_models.py"
+          ],
+          "acceptance_criteria": [
+            {
+              "id": "G1-T2-A1",
+              "description": "Model experiment notes are present",
+              "kind": "file_exists",
+              "path": "experiments/round7_clockfree_models/notes.md"
+            },
+            {
+              "id": "G1-T2-A2",
+              "description": "Model experiment tests are present",
+              "kind": "file_exists",
+              "path": "tests/test_round7_clockfree_models.py"
+            }
+          ]
+        },
+        {
+          "id": "G1-T3",
+          "title": "Narrow Lean core for clock-free interface semantics",
+          "owner_lane": "lane3-clockfree-lean",
+          "status": "queued",
+          "deliverable": "Narrow formal core and build/test evidence.",
+          "evidence": [
+            "proofs/lean/Round7.lean",
+            "tests/test_round7_lean.py"
+          ],
+          "acceptance_criteria": [
+            {
+              "id": "G1-T3-A1",
+              "description": "Lean file is present",
+              "kind": "file_exists",
+              "path": "proofs/lean/Round7.lean"
+            },
+            {
+              "id": "G1-T3-A2",
+              "description": "Lean test harness is present",
+              "kind": "file_exists",
+              "path": "tests/test_round7_lean.py"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "G2",
+      "title": "Compressed nonlinear spacetime prediction",
+      "priority": 2,
+      "status": "active",
+      "status_label": "conjectural",
+      "last_progress_round": 7,
+      "objective": "Given a fixed radius-one CA rule R, an initial row w0 of length N given by a binary-concatenation SLP of size g, cell index i and binary horizon T, predict w_T[i] exactly and classify rules/regimes where time and space are polynomial in g, log N and log T, with exact algorithms for additive/affine/trivial classes, structural screening of all 256 elementary rules, and explicit hardness reductions or conditional lower bounds for nonlinear rules.",
+      "model_assumptions": [
+        "Fixed radius-one CA on a declared finite closed ring or infinite line; rule convention f_r(l,c,h) = (r >> (4*l + 2*c + h)) & 1.",
+        "Initial row given by a hash-consed binary-concatenation SLP with declared serialization and point-query costs.",
+        "Target query is a single cell w_T[i]; full-row output has Omega(N) cost and is not the target.",
+        "Operation counts are exact declared units (rule evaluations, SLP node visits, support XOR insertions, metadata node visits); no wall-clock or floating-point fit is a certificate.",
+        "Hardness claims require an explicit reduction under a named conjecture/model; failed heuristic search is not impossibility."
+      ],
+      "dependencies": [],
+      "success_certificate": "Matched upper/lower bounds for at least one nontrivial nonlinear family; exact algorithms for additive/affine/trivial classes with query complexity; explicit hardness reduction or conditional lower bound for universal/nonlinear rules under a stated model; bounded exact validation on grammar-compressed rows against brute force with caps.",
+      "baselines": [
+        "Expanded full simulation: O(N+g+T*N) operations, 2N row-buffer bits, exact counts.",
+        "Expanded causal cone: O(N+g+T^2) for N >= 2T+1, exact counts.",
+        "Grammar-compressed SLP causal cone: E(N,T)+g*min(N,2T+1) upper bound, E(N,T)=m^2+(T-m)N with m=min(T,floor(N/2)).",
+        "Additive support enumeration via Frobenius p(S)^(2^j) modulo S^N-1, exact support <= min(N, |D|^popcount(T)).",
+        "Trivial/affine closed forms and Rule-128 AND-cone range query (O(g) metadata and range visits)."
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "G2-AC1",
+          "description": "Lane-10 operational benchmark validates exact algorithms and reports poly(g,logN,logT) regimes and failures",
+          "kind": "json_value_equals",
+          "path": "experiments/round7_goal_bench/data/results.json",
+          "json_path": "checks.verification.failure_count",
+          "expected": 0
+        },
+        {
+          "id": "G2-AC2",
+          "description": "Additive/affine SLP algorithm lane deliverable exists",
+          "kind": "file_exists",
+          "path": "experiments/round7_slp_algorithms/notes.md"
+        },
+        {
+          "id": "G2-AC3",
+          "description": "Structural screening lane deliverable exists",
+          "kind": "file_exists",
+          "path": "experiments/round7_nonlinear_screen/notes.md"
+        },
+        {
+          "id": "G2-AC4",
+          "description": "Hardness reduction lane deliverable exists",
+          "kind": "file_exists",
+          "path": "experiments/round7_hardness/notes.md"
+        },
+        {
+          "id": "G2-AC5",
+          "description": "Compressed-prediction theory lane deliverable exists",
+          "kind": "file_exists",
+          "path": "experiments/round7_compressed_theory/notes.md"
+        }
+      ],
+      "stop_rules": [
+        {
+          "condition": "No new structural theorem or explicit reduction appears after two consecutive rounds on a branch.",
+          "redirect": "Record the obstruction with exact model/caps and redirect to finite exact classification or a conditional statement under a named conjecture; never infer hardness from failed heuristic searches.",
+          "max_rounds_without_progress": 2
+        },
+        {
+          "condition": "Universal/chaotic rule hardness is inferred from a randomness/universality score or from benchmark failure alone.",
+          "redirect": "Downgrade to conjectural, require an explicit reduction and named hypothesis/model, and report the negative exact benchmark with caps.",
+          "max_rounds_without_progress": 2
+        },
+        {
+          "condition": "A compressed algorithm cost omits grammar/input serialization or mixes operation units (rule evals, node visits, bit operations).",
+          "redirect": "Re-declare exact units and re-run exact finite verification plus manifest reproduction before reporting."
+        }
+      ],
+      "next_experiment": "Extend the exact support/closed-form classification to additional affine or nilpotent nonlinear rules (e.g. Rule-128-like AND/OR cones) and determine whether any nontrivial nonlinear family admits poly(g,logN,logT) prediction; otherwise build an explicit conditional hardness reduction for Rule 90/150 dense horizons or Rule 110.",
+      "tasks": [
+        {
+          "id": "G2-T1",
+          "title": "Affine/additive SLP query algorithms",
+          "owner_lane": "lane5-additive-slp",
+          "status": "queued",
+          "deliverable": "Exact affine/additive grammar random-access and query algorithms with poly(g,logN,logT) cost where possible and caps.",
+          "evidence": [
+            "experiments/round7_slp_algorithms/notes.md",
+            "experiments/round7_slp_algorithms/claims.tsv",
+            "tests/test_round7_slp_algorithms.py"
+          ],
+          "acceptance_criteria": [
+            {
+              "id": "G2-T1-A1",
+              "description": "Additive SLP notes are present",
+              "kind": "file_exists",
+              "path": "experiments/round7_slp_algorithms/notes.md"
+            },
+            {
+              "id": "G2-T1-A2",
+              "description": "Additive SLP tests are present",
+              "kind": "file_exists",
+              "path": "tests/test_round7_slp_algorithms.py"
+            }
+          ]
+        },
+        {
+          "id": "G2-T2",
+          "title": "Screen all 256 elementary rules for structural properties",
+          "owner_lane": "lane6-nonlinear-screen",
+          "status": "queued",
+          "deliverable": "Structural classification (additivity/affinity, permutivity, nilpotence, finiteness, conserved quantities, block conjugacy) and candidate nonlinear families with caps.",
+          "evidence": [
+            "experiments/round7_nonlinear_screen/notes.md",
+            "experiments/round7_nonlinear_screen/claims.tsv",
+            "tests/test_round7_nonlinear_screen.py"
+          ],
+          "acceptance_criteria": [
+            {
+              "id": "G2-T2-A1",
+              "description": "Nonlinear screening notes are present",
+              "kind": "file_exists",
+              "path": "experiments/round7_nonlinear_screen/notes.md"
+            },
+            {
+              "id": "G2-T2-A2",
+              "description": "Nonlinear screening tests are present",
+              "kind": "file_exists",
+              "path": "tests/test_round7_nonlinear_screen.py"
+            }
+          ]
+        },
+        {
+          "id": "G2-T3",
+          "title": "Explicit hardness reductions for compressed nonlinear prediction",
+          "owner_lane": "lane7-hardness",
+          "status": "queued",
+          "depends_on": [
+            "G2-T2"
+          ],
+          "deliverable": "Explicit reductions or conditional lower bounds with exact model, hypotheses and negative-result ledger.",
+          "evidence": [
+            "experiments/round7_hardness/notes.md",
+            "experiments/round7_hardness/claims.tsv",
+            "tests/test_round7_hardness.py"
+          ],
+          "acceptance_criteria": [
+            {
+              "id": "G2-T3-A1",
+              "description": "Hardness reduction notes are present",
+              "kind": "file_exists",
+              "path": "experiments/round7_hardness/notes.md"
+            },
+            {
+              "id": "G2-T3-A2",
+              "description": "Hardness reduction tests are present",
+              "kind": "file_exists",
+              "path": "tests/test_round7_hardness.py"
+            }
+          ]
+        },
+        {
+          "id": "G2-T4",
+          "title": "Compressed prediction model and classification theorems",
+          "owner_lane": "lane4-compressed-theory",
+          "status": "queued",
+          "deliverable": "Formal problem model, structural characterizations and exact/border/asymptotic separation.",
+          "evidence": [
+            "experiments/round7_compressed_theory/notes.md",
+            "experiments/round7_compressed_theory/claims.tsv",
+            "tests/test_round7_compressed_theory.py"
+          ],
+          "acceptance_criteria": [
+            {
+              "id": "G2-T4-A1",
+              "description": "Compressed theory notes are present",
+              "kind": "file_exists",
+              "path": "experiments/round7_compressed_theory/notes.md"
+            },
+            {
+              "id": "G2-T4-A2",
+              "description": "Compressed theory tests are present",
+              "kind": "file_exists",
+              "path": "tests/test_round7_compressed_theory.py"
+            }
+          ]
+        },
+        {
+          "id": "G2-T5",
+          "title": "Operational compressed spacetime query benchmark and goal protocol",
+          "owner_lane": "lane10-goal-bench",
+          "status": "done",
+          "deliverable": "Machine-readable mission_queue.json with prioritized G1/G2/G3 goals, dependencies, structured acceptance criteria and stop/redirect rules; deterministic evaluator checking evidence/status/files; exact operational benchmark comparing expanded simulation against compressed algorithms for additive, trivial/affine and selected nonlinear rules with finite boundaries and notes/claims/tests.",
+          "evidence": [
+            "mission_queue.json",
+            "experiments/round7_goal_bench/benchmark.py",
+            "experiments/round7_goal_bench/slp.py",
+            "experiments/round7_goal_bench/ca.py",
+            "experiments/round7_goal_bench/grammars.py",
+            "experiments/round7_goal_bench/evaluate_queue.py",
+            "experiments/round7_goal_bench/run_all.py",
+            "experiments/round7_goal_bench/notes.md",
+            "experiments/round7_goal_bench/claims.tsv",
+            "experiments/round7_goal_bench/data/results.json",
+            "experiments/round7_goal_bench/manifest.json",
+            "tests/test_round7_goal_bench.py"
+          ],
+          "acceptance_criteria": [
+            {
+              "id": "G2-T5-A1",
+              "description": "Mission queue exists and declares G1, G2, G3",
+              "kind": "text_contains",
+              "path": "mission_queue.json",
+              "needle": "\"id\": \"G3\""
+            },
+            {
+              "id": "G2-T5-A2",
+              "description": "Deterministic queue evaluator exists",
+              "kind": "file_exists",
+              "path": "experiments/round7_goal_bench/evaluate_queue.py"
+            },
+            {
+              "id": "G2-T5-A3",
+              "description": "Benchmark notes exist",
+              "kind": "file_exists",
+              "path": "experiments/round7_goal_bench/notes.md"
+            },
+            {
+              "id": "G2-T5-A4",
+              "description": "Lane claims ledger exists",
+              "kind": "file_exists",
+              "path": "experiments/round7_goal_bench/claims.tsv"
+            },
+            {
+              "id": "G2-T5-A5",
+              "description": "Tests exist",
+              "kind": "file_exists",
+              "path": "tests/test_round7_goal_bench.py"
+            },
+            {
+              "id": "G2-T5-A6",
+              "description": "Closed-form/trivial poly claim is proved",
+              "kind": "claim_status",
+              "ledger": "experiments/round7_goal_bench/claims.tsv",
+              "claim_id": "G7-L10-C1",
+              "allowed_statuses": [
+                "proved"
+              ]
+            },
+            {
+              "id": "G2-T5-A7",
+              "description": "Additive sparse/dense claim is proved",
+              "kind": "claim_status",
+              "ledger": "experiments/round7_goal_bench/claims.tsv",
+              "claim_id": "G7-L10-C2",
+              "allowed_statuses": [
+                "proved"
+              ]
+            },
+            {
+              "id": "G2-T5-A8",
+              "description": "Nonlinear cone failure claim is proved",
+              "kind": "claim_status",
+              "ledger": "experiments/round7_goal_bench/claims.tsv",
+              "claim_id": "G7-L10-C3",
+              "allowed_statuses": [
+                "proved"
+              ]
+            },
+            {
+              "id": "G2-T5-A9",
+              "description": "Queue evaluator self-validation claim is proved",
+              "kind": "claim_status",
+              "ledger": "experiments/round7_goal_bench/claims.tsv",
+              "claim_id": "G7-L10-C4",
+              "allowed_statuses": [
+                "proved"
+              ]
+            },
+            {
+              "id": "G2-T5-A10",
+              "description": "Finite verification claim is proved",
+              "kind": "claim_status",
+              "ledger": "experiments/round7_goal_bench/claims.tsv",
+              "claim_id": "G7-L10-C5",
+              "allowed_statuses": [
+                "proved"
+              ]
+            },
+            {
+              "id": "G2-T5-A11",
+              "description": "Scope/negative-boundary claim is proved",
+              "kind": "claim_status",
+              "ledger": "experiments/round7_goal_bench/claims.tsv",
+              "claim_id": "G7-L10-C6",
+              "allowed_statuses": [
+                "proved"
+              ]
+            },
+            {
+              "id": "G2-T5-A12",
+              "description": "Benchmark results declare zero verification failures",
+              "kind": "json_value_equals",
+              "path": "experiments/round7_goal_bench/data/results.json",
+              "json_path": "checks.verification.failure_count",
+              "expected": 0
+            },
+            {
+              "id": "G2-T5-A13",
+              "description": "Benchmark results declare zero large closed-form failures",
+              "kind": "json_value_equals",
+              "path": "experiments/round7_goal_bench/data/results.json",
+              "json_path": "checks.large_closed_form.failure_count",
+              "expected": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "G3",
+      "title": "Next frontier: clock-free partial-observation complexity and structural classification of nonlinear compressed prediction",
+      "priority": 3,
+      "status": "queued",
+      "status_label": "conjectural",
+      "last_progress_round": 7,
+      "objective": "Record the next-wave frontier tasks that remain after G1 and G2: characterize time-invariant contextual complexity under partial observation/don't-care and feedback with clock-free interfaces, and either find a natural nontrivial nonlinear CA family with poly(g,logN,logT) SLP prediction or prove an explicit conditional lower bound for dense nonlinear horizons.",
+      "model_assumptions": [
+        "Depends on G1's declared clock-free interface/protocol semantics and G2's declared SLP/query cost model.",
+        "Any claimed separation must survive the declared protocol, observation and accounting conventions.",
+        "No new universal complexity scalar is introduced; claims remain exact/model-indexed or conditional on a named conjecture.",
+        "Bounded searches report caps and negative results."
+      ],
+      "dependencies": [
+        "G1",
+        "G2"
+      ],
+      "success_certificate": "Either an exact collapse theorem or a strict minimal finite witness for clock-free partial/feedback complexity, plus either a proved poly(g,logN,logT) algorithm for a nontrivial nonlinear rule family or an explicit reduction from a named hard problem/conjecture with exact model and finite validation.",
+      "baselines": [
+        "G1 clock-free total-observation interface model and Round-6 partial-observation chain D_ow <= C_arb <= Q_lit.",
+        "G2 additive support enumeration, generic SLP causal cone E(N,T) and trivial/closed-form predictors.",
+        "Rule-128 AND-cone O(g) predictor as the only nonlinear closed form in the Round-7 benchmark.",
+        "Round-6 next-experiment recommendation and Round-7 lane results."
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "G3-AC1",
+          "description": "Clock-free partial-observation/feedback definition or exact collapse statement exists",
+          "kind": "file_exists",
+          "path": "experiments/round8_clockfree_partial/notes.md"
+        },
+        {
+          "id": "G3-AC2",
+          "description": "Nonlinear compressed prediction classification/conditional lower bound exists",
+          "kind": "file_exists",
+          "path": "experiments/round8_nonlinear_prediction/notes.md"
+        },
+        {
+          "id": "G3-AC3",
+          "description": "Adversarial replication of the new frontier claim exists",
+          "kind": "file_exists",
+          "path": "experiments/round8_adversarial/notes.md"
+        }
+      ],
+      "stop_rules": [
+        {
+          "condition": "After two rounds the frontier goal produces no new exact separation, collapse, or explicit conditional reduction.",
+          "redirect": "Record the obstruction and exact negative map; redirect to the strongest surviving open question rather than adding variants.",
+          "max_rounds_without_progress": 2
+        },
+        {
+          "condition": "A new separation disappears under the declared observation/feedback protocol or port/serialization accounting.",
+          "redirect": "Retract the claim, preserve the counterexample in the ledger, and require a protocol-invariant statement before relaunch."
+        }
+      ],
+      "next_experiment": "Combine the Round-6 task/free-clock gap with partial observation and feedback under the G1 clock-free interface model, and classify which nonlinear rules (beyond Rule-128 AND-cones) can be predicted from SLP-compressed rows without expanding.",
+      "tasks": [
+        {
+          "id": "G3-T1",
+          "title": "Clock-free partial-observation and feedback complexity",
+          "owner_lane": "next-wave-clockfree-partial",
+          "status": "queued",
+          "depends_on": [
+            "G1-T1",
+            "G1-T2"
+          ],
+          "deliverable": "Exact definition, collapse theorem or minimal witnesses combining time-invariant gap with partial observation/feedback under clock-free interfaces.",
+          "evidence": [
+            "experiments/round8_clockfree_partial/notes.md",
+            "experiments/round8_clockfree_partial/claims.tsv"
+          ],
+          "acceptance_criteria": [
+            {
+              "id": "G3-T1-A1",
+              "description": "Clock-free partial notes are present",
+              "kind": "file_exists",
+              "path": "experiments/round8_clockfree_partial/notes.md"
+            },
+            {
+              "id": "G3-T1-A2",
+              "description": "Clock-free partial claims ledger is present",
+              "kind": "file_exists",
+              "path": "experiments/round8_clockfree_partial/claims.tsv"
+            }
+          ]
+        },
+        {
+          "id": "G3-T2",
+          "title": "Nonlinear compressed prediction classification or conditional lower bound",
+          "owner_lane": "next-wave-nonlinear-prediction",
+          "status": "queued",
+          "depends_on": [
+            "G2-T1",
+            "G2-T2"
+          ],
+          "deliverable": "Proved algorithm for a nontrivial nonlinear family or explicit reduction/conditional lower bound with exact model and finite validation.",
+          "evidence": [
+            "experiments/round8_nonlinear_prediction/notes.md",
+            "experiments/round8_nonlinear_prediction/claims.tsv"
+          ],
+          "acceptance_criteria": [
+            {
+              "id": "G3-T2-A1",
+              "description": "Nonlinear prediction notes are present",
+              "kind": "file_exists",
+              "path": "experiments/round8_nonlinear_prediction/notes.md"
+            },
+            {
+              "id": "G3-T2-A2",
+              "description": "Nonlinear prediction claims ledger is present",
+              "kind": "file_exists",
+              "path": "experiments/round8_nonlinear_prediction/claims.tsv"
+            }
+          ]
+        },
+        {
+          "id": "G3-T3",
+          "title": "Adversarial replication of frontier claims",
+          "owner_lane": "next-wave-adversarial",
+          "status": "queued",
+          "depends_on": [
+            "G3-T1",
+            "G3-T2"
+          ],
+          "deliverable": "Independent mutation/audit tests of any frontier separation/collapse/algorithm claim under declared semantics.",
+          "evidence": [
+            "experiments/round8_adversarial/notes.md",
+            "tests/test_round8_adversarial.py"
+          ],
+          "acceptance_criteria": [
+            {
+              "id": "G3-T3-A1",
+              "description": "Adversarial notes are present",
+              "kind": "file_exists",
+              "path": "experiments/round8_adversarial/notes.md"
+            },
+            {
+              "id": "G3-T3-A2",
+              "description": "Adversarial tests are present",
+              "kind": "file_exists",
+              "path": "tests/test_round8_adversarial.py"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

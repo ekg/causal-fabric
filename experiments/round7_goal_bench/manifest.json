@@ -1,0 +1,62 @@
+{
+  "command": "python3 -m experiments.round7_goal_bench.run_all",
+  "parameters": {
+    "additive_k_max": 10,
+    "benchmark_rules": [
+      0,
+      30,
+      51,
+      60,
+      90,
+      102,
+      110,
+      128,
+      150,
+      170,
+      204,
+      240,
+      255
+    ],
+    "large_N_log2": 30,
+    "nonlinear_k_max": 8,
+    "queue_schema_version": "round7-mission-queue-v1",
+    "verification_medium_grids": [
+      {
+        "N": 32,
+        "T_values": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          8,
+          12
+        ],
+        "grammars": [
+          "periodic_01",
+          "single_seed",
+          "thue_morse_k5",
+          "lcg"
+        ]
+      },
+      {
+        "N": 64,
+        "T_values": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "grammars": [
+          "periodic_01",
+          "thue_morse_k6"
+        ]
+      }
+    ],
+    "verification_small_N_max": 10,
+    "verification_small_T_max": 6
+  },
+  "results_bytes": 634839,
+  "results_file": "results.json",
+  "results_sha256": "f5fd100d06eb2f1726cf99da17889bdd977da75f614e4812274920f7e7a4db94"
+}

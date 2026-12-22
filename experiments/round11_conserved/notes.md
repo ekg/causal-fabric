@@ -222,7 +222,7 @@ so it is algebraically determined by species construction, not an independent pr
 Independent replay (lane-local CA primitives from parsed JSON parameters) reproduces every
 recorded hash for selected entries: Rule-110 `R110-00001` (emergent) and `R110-00113`
 (annihilation), Rule-54 `R54-00001` and `R54-00005`, both Rule-184 alternating collisions,
-and three controls plus the Rule-184 adjacent-cluster witness (0 hash failures).  Incoming
+and four controls (one per dataset, including control-R184zero-same-R184Z-S01) plus the Rule-184 adjacent-cluster witness (0 hash failures).  Incoming
 and outgoing defect-cell counts match recorded accounting exactly.
 
 **Rule-184 alternating bridge (proved under explicit hypotheses).** On a ring with the

@@ -405,7 +405,7 @@ Same pattern for `r184_car`: `leading` readout gives `state_bits = 1` for
   `word` readout restores identifiability of the width via `state_bits = w`.
 - **W8 — causal-state blindness.** For every rule and `k in {1, 2}` the fibre
   of the background past word contains distinct past words (defects) with the
-  same causal state. E.g. Rule 184, `k = 1`: the past word `01000`
+  same causal state. E.g. Rule 184, `k = 1`: the past word `00010`
   (`past_word = 8`, a car one site ahead of the centre) maps to the future
   readout `000`, identical to the empty background. A depth-`k` causal state
   cannot see such defects; the past word is not recoverable from the causal
@@ -532,3 +532,14 @@ what exactly it would have to identify — is left open. Bounded scans at
 Machine-readable ledger: `experiments/round11_intrinsic_boundaries/claims.tsv`
 (IDs `IB-01`..`IB-16`; integration prefixes with the lane owner
 `round11-intrinsic-boundaries`).
+
+
+### Addendum (integration erratum, from sim-intrinsic `ADV-11`)
+
+- The W2 background-dependence table additionally contains a third row not previously
+  highlighted: `r184_car` under the alternating word `10` has `max_defect = 11`, one
+  component, best hull width 21, and still no localized rigid object under `width_cap = 16`.
+- The C3 skip note for `r110_stationary` was inaccurate as originally written; the
+  declared machine entries at `q=7` are `2^w * 2^14` in `{32768, 65536, 131072, 262144}`
+  for `w=1..4` (all `<=` the cap `262144`). The skip is a declared candidate-budget choice,
+  not forced by the machine-entry cap.

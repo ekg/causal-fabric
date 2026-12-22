@@ -1,0 +1,2146 @@
+{
+  "conventions": {
+    "arithmetic": "exact integer/Boolean; SHA-256 over deterministic ASCII; no floats",
+    "background": "temporal-cycle ether; B_t[i] = B_0[(i - s*t) mod p] modulo temporal period",
+    "collision_schedule_requirement": "at least two collisions per recurrence block for a non-trivial periodic collision schedule",
+    "defect": "D_t = X_t XOR B_t",
+    "eca_rule": "f_R(l,c,h) = (R >> (4*l + 2*c + h)) & 1",
+    "ring": "cell i is bit i, cell 0 leftmost, neighbours i-1,i+1 mod N",
+    "species": "canonical (q,e,canonical_shape_rotation) signature; alignments (phase, anchor_residue)"
+  },
+  "evidence_type": "exact finite certificates within declared caps; bounded scans are supporting evidence only",
+  "lane": "round12_sustained",
+  "obstruction_summary": {
+    "periodic_collision_schedule": "not achieved in either declared construction; reported as explicit obstruction",
+    "rule110": "collision-free sustained periodic interface schedule (0 events, collisions_per_period=0); no >=2-collision periodic schedule found within declared Rule-110 caps",
+    "rule54": "one certified prelude regenerative collision S12+L -> L+R+R; thereafter collision-free free separation to T=10000; collision_recurrent=False"
+  },
+  "round": 12,
+  "rule110": {
+    "extended_10species_sample": {
+      "entries_sample": [
+        {
+          "D_T_size": 13,
+          "alignment_pair": [
+            {
+              "anchor_residue": 9,
+              "phase": 0
+            },
+            {
+              "anchor_residue": 12,
+              "phase": 0
+            }
+          ],
+          "kind": "free1",
+          "onset": 35,
+          "pair": [
+            "R110-S03",
+            "R110-S01"
+          ],
+          "separation": 31
+        },
+        {
+          "D_T_size": 42,
+          "alignment_pair": [
+            {
+              "anchor_residue": 9,
+              "phase": 0
+            },
+            {
+              "anchor_residue": 13,
+              "phase": 0
+            }
+          ],
+          "kind": "unresolved_or_other",
+          "onset": 42,
+          "pair": [
+            "R110-S03",
+            "R110-N01"
+          ],
+          "separation": 32
+        },
+        {
+          "D_T_size": 43,
+          "alignment_pair": [
+            {
+              "anchor_residue": 9,
+              "phase": 0
+            },
+            {
+              "anchor_residue": 12,
+              "phase": 0
+            }
+          ],
+          "kind": "unresolved_or_other",
+          "onset": 35,
+          "pair": [
+            "R110-S03",
+            "R110-N02"
+          ],
+          "separation": 31
+        },
+        {
+          "D_T_size": 16,
+          "alignment_pair": [
+            {
+              "anchor_residue": 0,
+              "phase": 0
+            },
+            {
+              "anchor_residue": 12,
+              "phase": 0
+            }
+          ],
+          "kind": "free1",
+          "onset": 59,
+          "pair": [
+            "R110-S04",
+            "R110-S01"
+          ],
+          "separation": 40
+        },
+        {
+          "D_T_size": 49,
+          "alignment_pair": [
+            {
+              "anchor_residue": 0,
+              "phase": 0
+            },
+            {
+              "anchor_residue": 13,
+              "phase": 0
+            }
+          ],
+          "kind": "unresolved_or_other",
+          "onset": 84,
+          "pair": [
+            "R110-S04",
+            "R110-N01"
+          ],
+          "separation": 41
+        },
+        {
+          "D_T_size": 21,
+          "alignment_pair": [
+            {
+              "anchor_residue": 0,
+              "phase": 0
+            },
+            {
+              "anchor_residue": 12,
+              "phase": 0
+            }
+          ],
+          "kind": "unresolved_or_other",
+          "onset": 59,
+          "pair": [
+            "R110-S04",
+            "R110-N02"
+          ],
+          "separation": 40
+        },
+        {
+          "D_T_size": 0,
+          "alignment_pair": [
+            {
+              "anchor_residue": 4,
+              "phase": 0
+            },
+            {
+              "anchor_residue": 12,
+              "phase": 0
+            }
+          ],
+          "kind": "free0",
+          "onset": 13,
+          "pair": [
+            "R110-S05",
+            "R110-S01"
+          ],
+          "separation": 22
+        },
+        {
+          "D_T_size": 47,
+          "alignment_pair": [
+            {
+              "anchor_residue": 4,
+              "phase": 0
+            },
+            {
+              "anchor_residue": 9,
+              "phase": 0
+            }
+          ],
+          "kind": "unresolved_or_other",
+          "onset": 37,
+          "pair": [
+            "R110-S05",
+            "R110-S03"
+          ],
+          "separation": 33
+        },
+        {
+          "D_T_size": 13,
+          "alignment_pair": [
+            {
+              "anchor_residue": 4,
+              "phase": 0
+            },
+            {
+              "anchor_residue": 0,
+              "phase": 0
+            }
+          ],
+          "kind": "free1",
+          "onset": 19,
+          "pair": [
+            "R110-S05",
+            "R110-S04"
+          ],
+          "separation": 24
+        },
+        {
+          "D_T_size": 16,
+          "alignment_pair": [
+            {
+              "anchor_residue": 4,
+              "phase": 0
+            },
+            {
+              "anchor_residue": 13,
+              "phase": 0
+            }
+          ],
+          "kind": "unresolved_or_other",
+          "onset": 10,
+          "pair": [
+            "R110-S05",
+            "R110-N01"
+          ],
+          "separation": 23
+        },
+        {
+          "D_T_size": 0,
+          "alignment_pair": [
+            {
+              "anchor_residue": 4,
+              "phase": 0
+            },
+            {
+              "anchor_residue": 12,
+              "phase": 0
+            }
+          ],
+          "kind": "free0",
+          "onset": 13,
+          "pair": [
+            "R110-S05",
+            "R110-N02"
+          ],
+          "separation": 22
+        },
+        {
+          "D_T_size": 14,
+          "alignment_pair": [
+            {
+              "anchor_residue": 4,
+              "phase": 0
+            },
+            {
+              "anchor_residue": 0,
+              "phase": 0
+            }
+          ],
+          "kind": "unresolved_or_other",
+          "onset": 19,
+          "pair": [
+            "R110-S05",
+            "R110-N03"
+          ],
+          "separation": 24
+        },
+        {
+          "D_T_size": 0,
+          "alignment_pair": [
+            {
+              "anchor_residue": 4,
+              "phase": 0
+            },
+            {
+              "anchor_residue": 12,
+              "phase": 0
+            }
+          ],
+          "kind": "free0",
+          "onset": 21,
+          "pair": [
+            "R110-S06",
+            "R110-S01"
+          ],
+          "separation": 36
+        },
+        {
+          "D_T_size": 47,
+          "alignment_pair": [
+            {
+              "anchor_residue": 4,
+              "phase": 0
+            },
+            {
+              "anchor_residue": 9,
+              "phase": 0
+            }
+          ],
+          "kind": "unresolved_or_other",
+          "onset": 30,
+          "pair": [
+            "R110-S06",
+            "R110-S03"
+          ],
+          "separation": 33
+        },
+        {
+          "D_T_size": 13,
+          "alignment_pair": [
+            {
+              "anchor_residue": 4,
+              "phase": 0
+            },
+            {
+              "anchor_residue": 0,
+              "phase": 0
+            }
+          ],
+          "kind": "free1",
+          "onset": 33,
+          "pair": [
+            "R110-S06",
+            "R110-S04"
+          ],
+          "separation": 38
+        },
+        {
+          "D_T_size": 12,
+          "alignment_pair": [
+            {
+              "anchor_residue": 4,
+              "phase": 0
+            },
+            {
+              "anchor_residue": 13,
+              "phase": 0
+            }
+          ],
+          "kind": "unresolved_or_other",
+          "onset": 20,
+          "pair": [
+            "R110-S06",
+            "R110-N01"
+          ],
+          "separation": 37
+        },
+        {
+          "D_T_size": 0,
+          "alignment_pair": [
+            {
+              "anchor_residue": 4,
+              "phase": 0
+            },
+            {
+              "anchor_residue": 12,
+              "phase": 0
+            }
+          ],
+          "kind": "free0",
+          "onset": 21,
+          "pair": [
+            "R110-S06",
+            "R110-N02"
+          ],
+          "separation": 36
+        },
+        {
+          "D_T_size": 14,
+          "alignment_pair": [
+            {
+              "anchor_residue": 4,
+              "phase": 0
+            },
+            {
+              "anchor_residue": 0,
+              "phase": 0
+            }
+          ],
+          "kind": "unresolved_or_other",
+          "onset": 33,
+          "pair": [
+            "R110-S06",
+            "R110-N03"
+          ],
+          "separation": 38
+        },
+        {
+          "D_T_size": 0,
+          "alignment_pair": [
+            {
+              "anchor_residue": 4,
+              "phase": 0
+            },
+            {
+              "anchor_residue": 12,
+              "phase": 0
+            }
+          ],
+          "kind": "free0",
+          "onset": 21,
+          "pair": [
+            "R110-S07",
+            "R110-S01"
+          ],
+          "separation": 36
+        },
+        {
+          "D_T_size": 43,
+          "alignment_pair": [
+            {
+              "anchor_residue": 4,
+              "phase": 0
+            },
+            {
+              "anchor_residue": 9,
+              "phase": 0
+            }
+          ],
+          "kind": "unresolved_or_other",
+          "onset": 30,
+          "pair": [
+            "R110-S07",
+            "R110-S03"
+          ],
+          "separation": 33
+        }
+      ],
+      "source": "experiments/round11_collisions/data/results.json",
+      "source_sha256": "4cd1bf1530e7d86575ef5f0234bcbd16c8203a7379ada38b2e6d38f5b3b34ccf",
+      "summary": {
+        "caps": {
+          "horizon": 220,
+          "pair_alignment": "first_valid",
+          "ring_width": 980,
+          "separation_scale": 0,
+          "verification_margin": 14
+        },
+        "kinds": {
+          "free0": 8,
+          "free1": 5,
+          "unresolved_or_other": 22
+        },
+        "multi_outgoing_resolved": 0,
+        "pairs_sampled": 35,
+        "species_count": 10
+      }
+    },
+    "sustained_domain_interface": {
+      "committed_initial_row_sha256": "a7c19ee134bbfda4e076987fa01eabd0feca7e5926434c372a5a6907126c8417",
+      "committed_spot_hash_match": {
+        "3000": true,
+        "10000": true,
+        "50000": true,
+        "100000": true
+      },
+      "cost": {
+        "direct_horizon_cell_steps_used": 112000000,
+        "direct_verification_cell_steps": 2240000,
+        "event_driven_interface_operations": 700000,
+        "hypothetical_direct_cell_steps": 112000000,
+        "predictor_base_lattice_steps": 3
+      },
+      "declared": {
+        "cut_alignments": [
+          6,
+          0,
+          4,
+          11,
+          5,
+          9,
+          3
+        ],
+        "cut_positions": [
+          160,
+          322,
+          480,
+          641,
+          803,
+          961,
+          1109
+        ],
+        "domain_phases": [
+          0,
+          8,
+          2,
+          10,
+          4,
+          12,
+          6
+        ],
+        "ether_word": "00010011011111",
+        "interface_count": 7,
+        "p": 14,
+        "ring_n": 1120,
+        "rule": 110,
+        "s_raw": 10
+      },
+      "direct_verification": {
+        "direct_series_sha256": "74c022407a907dac2e208c58836620a1c9c8ae9265f35a197f4dc574d257a804",
+        "exact": true,
+        "first_mismatch": null,
+        "mismatches": 0,
+        "predicted_series_sha256": "74c022407a907dac2e208c58836620a1c9c8ae9265f35a197f4dc574d257a804",
+        "rows_compared": 2001,
+        "t_verify": 2000
+      },
+      "initial_hash_matches_committed": true,
+      "initial_row_sha256": "a7c19ee134bbfda4e076987fa01eabd0feca7e5926434c372a5a6907126c8417",
+      "interface_schedule": {
+        "collision_recurrent": false,
+        "collisions_per_period": 0,
+        "domain_lengths_at_r": [
+          [
+            162,
+            158,
+            161,
+            162,
+            158,
+            148,
+            171
+          ],
+          [
+            162,
+            157,
+            158,
+            162,
+            161,
+            148,
+            172
+          ],
+          [
+            162,
+            158,
+            157,
+            162,
+            158,
+            148,
+            175
+          ],
+          [
+            162,
+            161,
+            158,
+            162,
+            157,
+            148,
+            172
+          ]
+        ],
+        "events": 0,
+        "label": "sustained periodic interface schedule (collision-free); does not meet >=2 collisions per recurrence block",
+        "period_steps": 4,
+        "sustained": true
+      },
+      "negative_control_flip_575": {
+        "mismatch_cells": 2,
+        "t": 1
+      },
+      "recurrence": {
+        "base_cut_positions_r0_to_r3": [
+          [
+            160,
+            322,
+            480,
+            641,
+            803,
+            961,
+            1109
+          ],
+          [
+            161,
+            323,
+            480,
+            638,
+            800,
+            961,
+            1109
+          ],
+          [
+            161,
+            323,
+            481,
+            638,
+            800,
+            958,
+            1106
+          ],
+          [
+            158,
+            320,
+            481,
+            639,
+            801,
+            958,
+            1106
+          ]
+        ],
+        "base_cuts_match_declared_at_r0": true,
+        "base_rows_sha256": [
+          "90f3d1bc40fcbe5278106357ee5c263df213984942a348a3deea30871d6f4cb8",
+          "b31aa4ac13d1fe8d31066cc0ae657857b5dd342c32fa24c9bb6e8e09a6f48c90",
+          "5fd5dcd51b5ab07245a0e9ecafe199651261be420c8544c724a6a1e526e48172",
+          "fa035a5ef7fd7213e2c0f8e85331f13fff9b2dbb24a41656c8faf7f0a9bfeb84"
+        ],
+        "checks": 5,
+        "displacement": -2,
+        "failures": 0,
+        "period": 4
+      },
+      "source": "experiments/round13_domain_sim/data/results.json",
+      "source_sha256": "78722daaa964ace0dc8179430e47eda19fbd8ce9d4559a64ef8c985fdae985c5",
+      "spot_checks": [
+        {
+          "match": true,
+          "row_sha256": "80f0faa6ead2f207cc5f5a860f61ac410ffee60f7afbb15c0c04631b024713ab",
+          "t": 3000
+        },
+        {
+          "match": true,
+          "row_sha256": "ea368679fc15ea85aa44bb4e348516aad0fc974b0382371782079f6ccb6195b2",
+          "t": 10000
+        },
+        {
+          "match": true,
+          "row_sha256": "b4010d8d7bcef568b9f60f35239c426d5405b1b7d1bacdedca9eb3ac6fdd543c",
+          "t": 50000
+        },
+        {
+          "match": true,
+          "row_sha256": "1cf6374a5ef85b5884a28e4a02b715785164dd2bb61b17baf7e7d956e35986d8",
+          "t": 100000
+        }
+      ],
+      "spot_mismatches": 0
+    },
+    "table_obstruction": {
+      "source": "experiments/round11_collisions/data/results.json",
+      "source_sha256": "4cd1bf1530e7d86575ef5f0234bcbd16c8203a7379ada38b2e6d38f5b3b34ccf",
+      "structural_obstruction": {
+        "entries": 544,
+        "outcome_counts": {
+          "annihilation": 96,
+          "emergent_resolved": 238,
+          "unresolved": 210
+        },
+        "resolved_entities_with_more_than_one_outgoing": 0,
+        "resolved_known_elastic_entries": 0,
+        "resolved_outgoing_multiset_size_counts": {
+          "0": 96,
+          "1": 238
+        },
+        "rule": 110,
+        "statement": "Every resolved outcome in the committed 544-entry Rule-110 table has at most one outgoing species (annihilation: 0; emergent: 1; resolved_known: 0). Therefore under the declared table and caps a finite particle multiset loses at least one particle at every collision; on a finite ring the number of collisions is bounded by the initial particle count and terminates in a collision-free tail."
+      },
+      "witnesses": {
+        "annihilation": {
+          "alignment_pair": {
+            "left": {
+              "anchor_residue": 4,
+              "phase": 0
+            },
+            "right": {
+              "anchor_residue": 12,
+              "phase": 0
+            }
+          },
+          "collision_onset_t": 13,
+          "final_row_sha256": "153a90aa5adc67f1e08ac35bb5567fb18050743c98a2c26ad6f67162b0290374",
+          "outcome_kind": "annihilation",
+          "outgoing_species_multiset": [],
+          "separation_scale": 0,
+          "spacetime_sha256": "e0efa92957f47124f5a9a6da6a0eaf85a7789c0c9fe29f873a76980984e9ca63",
+          "species_pair": [
+            "R110-S05",
+            "R110-S01"
+          ],
+          "tag": "R110-00113"
+        },
+        "emergent_resolved": {
+          "alignment_pair": {
+            "left": {
+              "anchor_residue": 9,
+              "phase": 0
+            },
+            "right": {
+              "anchor_residue": 12,
+              "phase": 0
+            }
+          },
+          "collision_onset_t": 35,
+          "final_row_sha256": "27d9dd6e56ccc5b93cf8746ca6257e2cd46c6d604eddcd134d2dac8272aa65e1",
+          "outcome_kind": "emergent_resolved",
+          "outgoing_species_multiset": [
+            "R110-N01"
+          ],
+          "separation_scale": 0,
+          "spacetime_sha256": "044b70f414b20bd6cdc9d7997e728b6041659b56c44ab6ee4380e1ea529a21af",
+          "species_pair": [
+            "R110-S03",
+            "R110-S01"
+          ],
+          "tag": "R110-00001"
+        },
+        "unresolved": {
+          "alignment_pair": {
+            "left": {
+              "anchor_residue": 4,
+              "phase": 0
+            },
+            "right": {
+              "anchor_residue": 9,
+              "phase": 0
+            }
+          },
+          "collision_onset_t": 37,
+          "final_row_sha256": "32c73f83225e2fde4cb7319052a67a75a1b84d54149d7d3826fec38a48284082",
+          "outcome_kind": "unresolved",
+          "residual": {
+            "cells_at_T": 47,
+            "kind": "unresolved",
+            "last_window_sizes": [
+              43,
+              41,
+              46,
+              46,
+              45,
+              47,
+              46,
+              48,
+              51,
+              47
+            ],
+            "span_at_T": 86
+          },
+          "separation_scale": 0,
+          "spacetime_sha256": "8c3af5ca119445d1e5a4a95bed65222233052feea85df2e9b750ef05d6455f27",
+          "species_pair": [
+            "R110-S05",
+            "R110-S03"
+          ],
+          "tag": "R110-00137"
+        }
+      }
+    }
+  },
+  "rule54": {
+    "collision_certificate": {
+      "caps": {
+        "horizon": 120,
+        "initial_margin": 4,
+        "max_parts": 5,
+        "ring_periods": 250,
+        "separation": 40,
+        "tail": 15
+      },
+      "entries": [
+        {
+          "alignment_left": {
+            "anchor_residue": 1,
+            "phase": 0
+          },
+          "alignment_right": {
+            "anchor_residue": 1,
+            "phase": 1
+          },
+          "entry_center": 500,
+          "entry_ring_n": 1000,
+          "kind": "absorption",
+          "left": "R",
+          "onset": 38,
+          "outgoing_multiset": [
+            "Q"
+          ],
+          "parts_relative": [
+            {
+              "anchor_rel_center": 19,
+              "e": 0,
+              "label": "Q",
+              "phase": 3
+            }
+          ],
+          "right": "P",
+          "separation": 40,
+          "settle_time": 120
+        },
+        {
+          "alignment_left": {
+            "anchor_residue": 1,
+            "phase": 0
+          },
+          "alignment_right": {
+            "anchor_residue": 3,
+            "phase": 3
+          },
+          "entry_center": 500,
+          "entry_ring_n": 1000,
+          "kind": "absorption",
+          "left": "R",
+          "onset": 40,
+          "outgoing_multiset": [
+            "Q"
+          ],
+          "parts_relative": [
+            {
+              "anchor_rel_center": 21,
+              "e": 0,
+              "label": "Q",
+              "phase": 1
+            }
+          ],
+          "right": "P",
+          "separation": 42,
+          "settle_time": 120
+        },
+        {
+          "alignment_left": {
+            "anchor_residue": 1,
+            "phase": 0
+          },
+          "alignment_right": {
+            "anchor_residue": 1,
+            "phase": 1
+          },
+          "entry_center": null,
+          "entry_ring_n": null,
+          "kind": "unresolved_or_other",
+          "left": "R",
+          "onset": 38,
+          "outgoing_multiset": null,
+          "parts_relative": null,
+          "right": "Q",
+          "separation": 40,
+          "settle_time": null
+        },
+        {
+          "alignment_left": {
+            "anchor_residue": 1,
+            "phase": 0
+          },
+          "alignment_right": {
+            "anchor_residue": 3,
+            "phase": 3
+          },
+          "entry_center": null,
+          "entry_ring_n": null,
+          "kind": "unresolved_or_other",
+          "left": "R",
+          "onset": 40,
+          "outgoing_multiset": null,
+          "parts_relative": null,
+          "right": "Q",
+          "separation": 42,
+          "settle_time": null
+        },
+        {
+          "alignment_left": {
+            "anchor_residue": 1,
+            "phase": 0
+          },
+          "alignment_right": {
+            "anchor_residue": 1,
+            "phase": 1
+          },
+          "entry_center": null,
+          "entry_ring_n": null,
+          "kind": "unresolved_or_other",
+          "left": "R",
+          "onset": 38,
+          "outgoing_multiset": null,
+          "parts_relative": null,
+          "right": "S12",
+          "separation": 40,
+          "settle_time": null
+        },
+        {
+          "alignment_left": {
+            "anchor_residue": 1,
+            "phase": 0
+          },
+          "alignment_right": {
+            "anchor_residue": 3,
+            "phase": 3
+          },
+          "entry_center": null,
+          "entry_ring_n": null,
+          "kind": "unresolved_or_other",
+          "left": "R",
+          "onset": 40,
+          "outgoing_multiset": null,
+          "parts_relative": null,
+          "right": "S12",
+          "separation": 42,
+          "settle_time": null
+        },
+        {
+          "alignment_left": {
+            "anchor_residue": 1,
+            "phase": 0
+          },
+          "alignment_right": {
+            "anchor_residue": 0,
+            "phase": 1
+          },
+          "entry_center": 500,
+          "entry_ring_n": 1000,
+          "kind": "creation",
+          "left": "R",
+          "onset": 42,
+          "outgoing_multiset": [
+            "L",
+            "L",
+            "R"
+          ],
+          "parts_relative": [
+            {
+              "anchor_rel_center": -44,
+              "e": -1,
+              "label": "L",
+              "phase": 0
+            },
+            {
+              "anchor_rel_center": -36,
+              "e": -1,
+              "label": "L",
+              "phase": 0
+            },
+            {
+              "anchor_rel_center": 93,
+              "e": 1,
+              "label": "R",
+              "phase": 0
+            }
+          ],
+          "right": "S12m",
+          "separation": 43,
+          "settle_time": 120
+        },
+        {
+          "alignment_left": {
+            "anchor_residue": 1,
+            "phase": 0
+          },
+          "alignment_right": {
+            "anchor_residue": 2,
+            "phase": 3
+          },
+          "entry_center": 500,
+          "entry_ring_n": 1000,
+          "kind": "creation",
+          "left": "R",
+          "onset": 40,
+          "outgoing_multiset": [
+            "L",
+            "L",
+            "R"
+          ],
+          "parts_relative": [
+            {
+              "anchor_rel_center": -48,
+              "e": -1,
+              "label": "L",
+              "phase": 0
+            },
+            {
+              "anchor_rel_center": -40,
+              "e": -1,
+              "label": "L",
+              "phase": 0
+            },
+            {
+              "anchor_rel_center": 93,
+              "e": 1,
+              "label": "R",
+              "phase": 0
+            }
+          ],
+          "right": "S12m",
+          "separation": 41,
+          "settle_time": 120
+        },
+        {
+          "alignment_left": {
+            "anchor_residue": 1,
+            "phase": 0
+          },
+          "alignment_right": {
+            "anchor_residue": 0,
+            "phase": 0
+          },
+          "entry_center": 500,
+          "entry_ring_n": 1000,
+          "kind": "annihilation",
+          "left": "R",
+          "onset": 21,
+          "outgoing_multiset": [],
+          "parts_relative": [],
+          "right": "L",
+          "separation": 43,
+          "settle_time": 120
+        },
+        {
+          "alignment_left": {
+            "anchor_residue": 1,
+            "phase": 0
+          },
+          "alignment_right": {
+            "anchor_residue": 0,
+            "phase": 0
+          },
+          "entry_center": 500,
+          "entry_ring_n": 1000,
+          "kind": "absorption",
+          "left": "R",
+          "onset": 21,
+          "outgoing_multiset": [
+            "L"
+          ],
+          "parts_relative": [
+            {
+              "anchor_rel_center": -88,
+              "e": -1,
+              "label": "L",
+              "phase": 0
+            }
+          ],
+          "right": "CL",
+          "separation": 43,
+          "settle_time": 120
+        },
+        {
+          "alignment_left": {
+            "anchor_residue": 1,
+            "phase": 0
+          },
+          "alignment_right": {
+            "anchor_residue": 1,
+            "phase": 1
+          },
+          "entry_center": null,
+          "entry_ring_n": null,
+          "kind": "unresolved_or_other",
+          "left": "CR",
+          "onset": 30,
+          "outgoing_multiset": null,
+          "parts_relative": null,
+          "right": "P",
+          "separation": 40,
+          "settle_time": null
+        },
+        {
+          "alignment_left": {
+            "anchor_residue": 1,
+            "phase": 0
+          },
+          "alignment_right": {
+            "anchor_residue": 3,
+            "phase": 3
+          },
+          "entry_center": null,
+          "entry_ring_n": null,
+          "kind": "unresolved_or_other",
+          "left": "CR",
+          "onset": 32,
+          "outgoing_multiset": null,
+          "parts_relative": null,
+          "right": "P",
+          "separation": 42,
+          "settle_time": null
+        },
+        {
+          "alignment_left": {
+            "anchor_residue": 1,
+            "phase": 0
+          },
+          "alignment_right": {
+            "anchor_residue": 1,
+            "phase": 1
+          },
+          "entry_center": null,
+          "entry_ring_n": null,
+          "kind": "unresolved_or_other",
+          "left": "CR",
+          "onset": 30,
+          "outgoing_multiset": null,
+          "parts_relative": null,
+          "right": "Q",
+          "separation": 40,
+          "settle_time": null
+        },
+        {
+          "alignment_left": {
+            "anchor_residue": 1,
+            "phase": 0
+          },
+          "alignment_right": {
+            "anchor_residue": 3,
+            "phase": 3
+          },
+          "entry_center": null,
+          "entry_ring_n": null,
+          "kind": "unresolved_or_other",
+          "left": "CR",
+          "onset": 32,
+          "outgoing_multiset": null,
+          "parts_relative": null,
+          "right": "Q",
+          "separation": 42,
+          "settle_time": null
+        },
+        {
+          "alignment_left": {
+            "anchor_residue": 1,
+            "phase": 0
+          },
+          "alignment_right": {
+            "anchor_residue": 1,
+            "phase": 1
+          },
+          "entry_center": null,
+          "entry_ring_n": null,
+          "kind": "unresolved_or_other",
+          "left": "CR",
+          "onset": 30,
+          "outgoing_multiset": null,
+          "parts_relative": null,
+          "right": "S12",
+          "separation": 40,
+          "settle_time": null
+        },
+        {
+          "alignment_left": {
+            "anchor_residue": 1,
+            "phase": 0
+          },
+          "alignment_right": {
+            "anchor_residue": 3,
+            "phase": 3
+          },
+          "entry_center": null,
+          "entry_ring_n": null,
+          "kind": "unresolved_or_other",
+          "left": "CR",
+          "onset": 32,
+          "outgoing_multiset": null,
+          "parts_relative": null,
+          "right": "S12",
+          "separation": 42,
+          "settle_time": null
+        },
+        {
+          "alignment_left": {
+            "anchor_residue": 1,
+            "phase": 0
+          },
+          "alignment_right": {
+            "anchor_residue": 0,
+            "phase": 1
+          },
+          "entry_center": 500,
+          "entry_ring_n": 1000,
+          "kind": "creation",
+          "left": "CR",
+          "onset": 34,
+          "outgoing_multiset": [
+            "L",
+            "L",
+            "R"
+          ],
+          "parts_relative": [
+            {
+              "anchor_rel_center": -48,
+              "e": -1,
+              "label": "L",
+              "phase": 0
+            },
+            {
+              "anchor_rel_center": -44,
+              "e": -1,
+              "label": "L",
+              "phase": 0
+            },
+            {
+              "anchor_rel_center": 101,
+              "e": 1,
+              "label": "R",
+              "phase": 0
+            }
+          ],
+          "right": "S12m",
+          "separation": 43,
+          "settle_time": 120
+        },
+        {
+          "alignment_left": {
+            "anchor_residue": 1,
+            "phase": 0
+          },
+          "alignment_right": {
+            "anchor_residue": 2,
+            "phase": 3
+          },
+          "entry_center": 500,
+          "entry_ring_n": 1000,
+          "kind": "creation",
+          "left": "CR",
+          "onset": 32,
+          "outgoing_multiset": [
+            "L",
+            "L",
+            "R"
+          ],
+          "parts_relative": [
+            {
+              "anchor_rel_center": -52,
+              "e": -1,
+              "label": "L",
+              "phase": 0
+            },
+            {
+              "anchor_rel_center": -48,
+              "e": -1,
+              "label": "L",
+              "phase": 0
+            },
+            {
+              "anchor_rel_center": 101,
+              "e": 1,
+              "label": "R",
+              "phase": 0
+            }
+          ],
+          "right": "S12m",
+          "separation": 41,
+          "settle_time": 120
+        },
+        {
+          "alignment_left": {
+            "anchor_residue": 1,
+            "phase": 0
+          },
+          "alignment_right": {
+            "anchor_residue": 0,
+            "phase": 0
+          },
+          "entry_center": 500,
+          "entry_ring_n": 1000,
+          "kind": "absorption",
+          "left": "CR",
+          "onset": 17,
+          "outgoing_multiset": [
+            "R"
+          ],
+          "parts_relative": [
+            {
+              "anchor_rel_center": 101,
+              "e": 1,
+              "label": "R",
+              "phase": 0
+            }
+          ],
+          "right": "L",
+          "separation": 43,
+          "settle_time": 120
+        },
+        {
+          "alignment_left": {
+            "anchor_residue": 1,
+            "phase": 0
+          },
+          "alignment_right": {
+            "anchor_residue": 0,
+            "phase": 0
+          },
+          "entry_center": 500,
+          "entry_ring_n": 1000,
+          "kind": "annihilation",
+          "left": "CR",
+          "onset": 17,
+          "outgoing_multiset": [],
+          "parts_relative": [],
+          "right": "CL",
+          "separation": 43,
+          "settle_time": 120
+        },
+        {
+          "alignment_left": {
+            "anchor_residue": 1,
+            "phase": 1
+          },
+          "alignment_right": {
+            "anchor_residue": 0,
+            "phase": 0
+          },
+          "entry_center": 500,
+          "entry_ring_n": 1000,
+          "kind": "absorption",
+          "left": "P",
+          "onset": 40,
+          "outgoing_multiset": [
+            "Q"
+          ],
+          "parts_relative": [
+            {
+              "anchor_rel_center": -19,
+              "e": 0,
+              "label": "Q",
+              "phase": 1
+            }
+          ],
+          "right": "L",
+          "separation": 43,
+          "settle_time": 120
+        },
+        {
+          "alignment_left": {
+            "anchor_residue": 3,
+            "phase": 3
+          },
+          "alignment_right": {
+            "anchor_residue": 0,
+            "phase": 0
+          },
+          "entry_center": 500,
+          "entry_ring_n": 1000,
+          "kind": "absorption",
+          "left": "P",
+          "onset": 38,
+          "outgoing_multiset": [
+            "Q"
+          ],
+          "parts_relative": [
+            {
+              "anchor_rel_center": -17,
+              "e": 0,
+              "label": "Q",
+              "phase": 3
+            }
+          ],
+          "right": "L",
+          "separation": 41,
+          "settle_time": 120
+        },
+        {
+          "alignment_left": {
+            "anchor_residue": 1,
+            "phase": 1
+          },
+          "alignment_right": {
+            "anchor_residue": 0,
+            "phase": 0
+          },
+          "entry_center": null,
+          "entry_ring_n": null,
+          "kind": "unresolved_or_other",
+          "left": "P",
+          "onset": 40,
+          "outgoing_multiset": null,
+          "parts_relative": null,
+          "right": "CL",
+          "separation": 43,
+          "settle_time": null
+        },
+        {
+          "alignment_left": {
+            "anchor_residue": 3,
+            "phase": 3
+          },
+          "alignment_right": {
+            "anchor_residue": 0,
+            "phase": 0
+          },
+          "entry_center": null,
+          "entry_ring_n": null,
+          "kind": "unresolved_or_other",
+          "left": "P",
+          "onset": 38,
+          "outgoing_multiset": null,
+          "parts_relative": null,
+          "right": "CL",
+          "separation": 41,
+          "settle_time": null
+        },
+        {
+          "alignment_left": {
+            "anchor_residue": 1,
+            "phase": 1
+          },
+          "alignment_right": {
+            "anchor_residue": 0,
+            "phase": 0
+          },
+          "entry_center": null,
+          "entry_ring_n": null,
+          "kind": "unresolved_or_other",
+          "left": "Q",
+          "onset": 38,
+          "outgoing_multiset": null,
+          "parts_relative": null,
+          "right": "L",
+          "separation": 43,
+          "settle_time": null
+        },
+        {
+          "alignment_left": {
+            "anchor_residue": 3,
+            "phase": 3
+          },
+          "alignment_right": {
+            "anchor_residue": 0,
+            "phase": 0
+          },
+          "entry_center": null,
+          "entry_ring_n": null,
+          "kind": "unresolved_or_other",
+          "left": "Q",
+          "onset": 36,
+          "outgoing_multiset": null,
+          "parts_relative": null,
+          "right": "L",
+          "separation": 41,
+          "settle_time": null
+        },
+        {
+          "alignment_left": {
+            "anchor_residue": 1,
+            "phase": 1
+          },
+          "alignment_right": {
+            "anchor_residue": 0,
+            "phase": 0
+          },
+          "entry_center": null,
+          "entry_ring_n": null,
+          "kind": "unresolved_or_other",
+          "left": "Q",
+          "onset": 38,
+          "outgoing_multiset": null,
+          "parts_relative": null,
+          "right": "CL",
+          "separation": 43,
+          "settle_time": null
+        },
+        {
+          "alignment_left": {
+            "anchor_residue": 3,
+            "phase": 3
+          },
+          "alignment_right": {
+            "anchor_residue": 0,
+            "phase": 0
+          },
+          "entry_center": null,
+          "entry_ring_n": null,
+          "kind": "unresolved_or_other",
+          "left": "Q",
+          "onset": 36,
+          "outgoing_multiset": null,
+          "parts_relative": null,
+          "right": "CL",
+          "separation": 41,
+          "settle_time": null
+        },
+        {
+          "alignment_left": {
+            "anchor_residue": 1,
+            "phase": 1
+          },
+          "alignment_right": {
+            "anchor_residue": 0,
+            "phase": 0
+          },
+          "entry_center": 500,
+          "entry_ring_n": 1000,
+          "kind": "creation",
+          "left": "S12",
+          "onset": 32,
+          "outgoing_multiset": [
+            "L",
+            "R",
+            "R"
+          ],
+          "parts_relative": [
+            {
+              "anchor_rel_center": -88,
+              "e": -1,
+              "label": "L",
+              "phase": 0
+            },
+            {
+              "anchor_rel_center": 61,
+              "e": 1,
+              "label": "R",
+              "phase": 0
+            },
+            {
+              "anchor_rel_center": 69,
+              "e": 1,
+              "label": "R",
+              "phase": 0
+            }
+          ],
+          "right": "L",
+          "separation": 43,
+          "settle_time": 120
+        },
+        {
+          "alignment_left": {
+            "anchor_residue": 3,
+            "phase": 3
+          },
+          "alignment_right": {
+            "anchor_residue": 0,
+            "phase": 0
+          },
+          "entry_center": 500,
+          "entry_ring_n": 1000,
+          "kind": "creation",
+          "left": "S12",
+          "onset": 30,
+          "outgoing_multiset": [
+            "L",
+            "R",
+            "R"
+          ],
+          "parts_relative": [
+            {
+              "anchor_rel_center": -88,
+              "e": -1,
+              "label": "L",
+              "phase": 0
+            },
+            {
+              "anchor_rel_center": 65,
+              "e": 1,
+              "label": "R",
+              "phase": 0
+            },
+            {
+              "anchor_rel_center": 73,
+              "e": 1,
+              "label": "R",
+              "phase": 0
+            }
+          ],
+          "right": "L",
+          "separation": 41,
+          "settle_time": 120
+        },
+        {
+          "alignment_left": {
+            "anchor_residue": 1,
+            "phase": 1
+          },
+          "alignment_right": {
+            "anchor_residue": 0,
+            "phase": 0
+          },
+          "entry_center": 500,
+          "entry_ring_n": 1000,
+          "kind": "creation",
+          "left": "S12",
+          "onset": 32,
+          "outgoing_multiset": [
+            "L",
+            "R",
+            "R"
+          ],
+          "parts_relative": [
+            {
+              "anchor_rel_center": -88,
+              "e": -1,
+              "label": "L",
+              "phase": 0
+            },
+            {
+              "anchor_rel_center": 61,
+              "e": 1,
+              "label": "R",
+              "phase": 0
+            },
+            {
+              "anchor_rel_center": 65,
+              "e": 1,
+              "label": "R",
+              "phase": 0
+            }
+          ],
+          "right": "CL",
+          "separation": 43,
+          "settle_time": 120
+        },
+        {
+          "alignment_left": {
+            "anchor_residue": 3,
+            "phase": 3
+          },
+          "alignment_right": {
+            "anchor_residue": 0,
+            "phase": 0
+          },
+          "entry_center": 500,
+          "entry_ring_n": 1000,
+          "kind": "creation",
+          "left": "S12",
+          "onset": 30,
+          "outgoing_multiset": [
+            "L",
+            "R",
+            "R"
+          ],
+          "parts_relative": [
+            {
+              "anchor_rel_center": -88,
+              "e": -1,
+              "label": "L",
+              "phase": 0
+            },
+            {
+              "anchor_rel_center": 65,
+              "e": 1,
+              "label": "R",
+              "phase": 0
+            },
+            {
+              "anchor_rel_center": 69,
+              "e": 1,
+              "label": "R",
+              "phase": 0
+            }
+          ],
+          "right": "CL",
+          "separation": 41,
+          "settle_time": 120
+        },
+        {
+          "alignment_left": {
+            "anchor_residue": 0,
+            "phase": 1
+          },
+          "alignment_right": {
+            "anchor_residue": 0,
+            "phase": 0
+          },
+          "entry_center": null,
+          "entry_ring_n": null,
+          "kind": "unresolved_or_other",
+          "left": "S12m",
+          "onset": 28,
+          "outgoing_multiset": null,
+          "parts_relative": null,
+          "right": "L",
+          "separation": 40,
+          "settle_time": null
+        },
+        {
+          "alignment_left": {
+            "anchor_residue": 2,
+            "phase": 3
+          },
+          "alignment_right": {
+            "anchor_residue": 0,
+            "phase": 0
+          },
+          "entry_center": null,
+          "entry_ring_n": null,
+          "kind": "unresolved_or_other",
+          "left": "S12m",
+          "onset": 30,
+          "outgoing_multiset": null,
+          "parts_relative": null,
+          "right": "L",
+          "separation": 42,
+          "settle_time": null
+        },
+        {
+          "alignment_left": {
+            "anchor_residue": 0,
+            "phase": 1
+          },
+          "alignment_right": {
+            "anchor_residue": 0,
+            "phase": 0
+          },
+          "entry_center": null,
+          "entry_ring_n": null,
+          "kind": "unresolved_or_other",
+          "left": "S12m",
+          "onset": 28,
+          "outgoing_multiset": null,
+          "parts_relative": null,
+          "right": "CL",
+          "separation": 40,
+          "settle_time": null
+        },
+        {
+          "alignment_left": {
+            "anchor_residue": 2,
+            "phase": 3
+          },
+          "alignment_right": {
+            "anchor_residue": 0,
+            "phase": 0
+          },
+          "entry_center": null,
+          "entry_ring_n": null,
+          "kind": "unresolved_or_other",
+          "left": "S12m",
+          "onset": 30,
+          "outgoing_multiset": null,
+          "parts_relative": null,
+          "right": "CL",
+          "separation": 42,
+          "settle_time": null
+        }
+      ],
+      "entry_count": 36,
+      "ether_cycle": {
+        "L": 4,
+        "p": 4,
+        "pure_shift": false,
+        "rule": 54,
+        "shift_s": null,
+        "words": [
+          "0001",
+          "1011",
+          "0100",
+          "1110"
+        ]
+      },
+      "kind_counts": {
+        "absorption": 6,
+        "annihilation": 2,
+        "creation": 8,
+        "unresolved_or_other": 20
+      },
+      "reflected_rule_max_4": 54,
+      "reflection_symmetric": true,
+      "rule": 54,
+      "species": {
+        "CL": {
+          "alignments": [
+            {
+              "anchor_residue": 0,
+              "phase": 0
+            }
+          ],
+          "canonical_id": "R54-360f3867e0c8",
+          "d": -1,
+          "defect_width": 10,
+          "q": 1,
+          "reduced_velocity": "-1",
+          "round11_alias": null
+        },
+        "CR": {
+          "alignments": [
+            {
+              "anchor_residue": 1,
+              "phase": 0
+            }
+          ],
+          "canonical_id": "R54-ac0105dd7b7c",
+          "d": 1,
+          "defect_width": 10,
+          "q": 1,
+          "reduced_velocity": "1",
+          "round11_alias": null
+        },
+        "L": {
+          "alignments": [
+            {
+              "anchor_residue": 0,
+              "phase": 0
+            }
+          ],
+          "canonical_id": "R54-06ffd50da866",
+          "d": -1,
+          "defect_width": 2,
+          "q": 1,
+          "reduced_velocity": "-1",
+          "round11_alias": "R54-S01"
+        },
+        "P": {
+          "alignments": [
+            {
+              "anchor_residue": 1,
+              "phase": 1
+            },
+            {
+              "anchor_residue": 3,
+              "phase": 3
+            }
+          ],
+          "canonical_id": "R54-6732647fe14d",
+          "d": 0,
+          "defect_width": 4,
+          "q": 4,
+          "reduced_velocity": "0",
+          "round11_alias": "R54-S02"
+        },
+        "Q": {
+          "alignments": [
+            {
+              "anchor_residue": 1,
+              "phase": 1
+            },
+            {
+              "anchor_residue": 3,
+              "phase": 3
+            }
+          ],
+          "canonical_id": "R54-7cd349a2ff77",
+          "d": 0,
+          "defect_width": 7,
+          "q": 4,
+          "reduced_velocity": "0",
+          "round11_alias": "R54-N01"
+        },
+        "R": {
+          "alignments": [
+            {
+              "anchor_residue": 1,
+              "phase": 0
+            }
+          ],
+          "canonical_id": "R54-7b91305eb490",
+          "d": 1,
+          "defect_width": 2,
+          "q": 1,
+          "reduced_velocity": "1",
+          "round11_alias": "R54-S03"
+        },
+        "S12": {
+          "alignments": [
+            {
+              "anchor_residue": 1,
+              "phase": 1
+            },
+            {
+              "anchor_residue": 3,
+              "phase": 3
+            }
+          ],
+          "canonical_id": "R54-22f04e564329",
+          "d": 0,
+          "defect_width": 12,
+          "q": 4,
+          "reduced_velocity": "0",
+          "round11_alias": null
+        },
+        "S12m": {
+          "alignments": [
+            {
+              "anchor_residue": 0,
+              "phase": 1
+            },
+            {
+              "anchor_residue": 2,
+              "phase": 3
+            }
+          ],
+          "canonical_id": "R54-67c902add35f",
+          "d": 0,
+          "defect_width": 12,
+          "q": 4,
+          "reduced_velocity": "0",
+          "round11_alias": null
+        }
+      },
+      "witnesses": {
+        "absorption_example": {
+          "alignment_left": {
+            "anchor_residue": 1,
+            "phase": 0
+          },
+          "alignment_right": {
+            "anchor_residue": 1,
+            "phase": 1
+          },
+          "entry_center": 500,
+          "entry_ring_n": 1000,
+          "kind": "absorption",
+          "left": "R",
+          "onset": 38,
+          "outgoing_multiset": [
+            "Q"
+          ],
+          "parts_relative": [
+            {
+              "anchor_rel_center": 19,
+              "e": 0,
+              "label": "Q",
+              "phase": 3
+            }
+          ],
+          "right": "P",
+          "separation": 40,
+          "settle_time": 120
+        },
+        "annihilation_R_plus_L": {
+          "alignment_left": {
+            "anchor_residue": 1,
+            "phase": 0
+          },
+          "alignment_right": {
+            "anchor_residue": 0,
+            "phase": 0
+          },
+          "entry_center": 500,
+          "entry_ring_n": 1000,
+          "kind": "annihilation",
+          "left": "R",
+          "onset": 21,
+          "outgoing_multiset": [],
+          "parts_relative": [],
+          "right": "L",
+          "separation": 43,
+          "settle_time": 120
+        },
+        "mirror_S12m_plus_R": {
+          "alignment_left": {
+            "anchor_residue": 1,
+            "phase": 0
+          },
+          "alignment_right": {
+            "anchor_residue": 0,
+            "phase": 1
+          },
+          "entry_center": 500,
+          "entry_ring_n": 1000,
+          "kind": "creation",
+          "left": "R",
+          "onset": 42,
+          "outgoing_multiset": [
+            "L",
+            "L",
+            "R"
+          ],
+          "parts_relative": [
+            {
+              "anchor_rel_center": -44,
+              "e": -1,
+              "label": "L",
+              "phase": 0
+            },
+            {
+              "anchor_rel_center": -36,
+              "e": -1,
+              "label": "L",
+              "phase": 0
+            },
+            {
+              "anchor_rel_center": 93,
+              "e": 1,
+              "label": "R",
+              "phase": 0
+            }
+          ],
+          "right": "S12m",
+          "separation": 43,
+          "settle_time": 120
+        },
+        "regenerative_S12_plus_L": {
+          "alignment_left": {
+            "anchor_residue": 1,
+            "phase": 1
+          },
+          "alignment_right": {
+            "anchor_residue": 0,
+            "phase": 0
+          },
+          "entry_center": 500,
+          "entry_ring_n": 1000,
+          "kind": "creation",
+          "left": "S12",
+          "onset": 32,
+          "outgoing_multiset": [
+            "L",
+            "R",
+            "R"
+          ],
+          "parts_relative": [
+            {
+              "anchor_rel_center": -88,
+              "e": -1,
+              "label": "L",
+              "phase": 0
+            },
+            {
+              "anchor_rel_center": 61,
+              "e": 1,
+              "label": "R",
+              "phase": 0
+            },
+            {
+              "anchor_rel_center": 69,
+              "e": 1,
+              "label": "R",
+              "phase": 0
+            }
+          ],
+          "right": "L",
+          "separation": 43,
+          "settle_time": 120
+        }
+      }
+    },
+    "long_horizon": {
+      "collision_schedule": {
+        "collision_recurrent": false,
+        "collisions_per_period": 0,
+        "event_count": 1,
+        "period": null,
+        "prelude_events": [
+          {
+            "incoming": [
+              "S12",
+              "L"
+            ],
+            "outgoing": [
+              "L",
+              "R",
+              "R"
+            ],
+            "outgoing_particles": [
+              {
+                "anchor": 23912,
+                "label": "L",
+                "phase": 0,
+                "species_id": "R54-06ffd50da866"
+              },
+              {
+                "anchor": 24061,
+                "label": "R",
+                "phase": 0,
+                "species_id": "R54-7b91305eb490"
+              },
+              {
+                "anchor": 24069,
+                "label": "R",
+                "phase": 0,
+                "species_id": "R54-7b91305eb490"
+              }
+            ],
+            "t_onset": 32,
+            "t_settle": 120
+          }
+        ],
+        "statement": "prelude with one regenerative collision S12+L -> L+2R; then exact collision-free separation of one L and two R particles; NOT a >=2-collision periodic schedule",
+        "survivors": [
+          "L",
+          "R",
+          "R"
+        ]
+      },
+      "cost": {
+        "direct_horizon_cell_steps_used": 480000000,
+        "direct_verification_cell_steps": 14400000,
+        "event_driven_collision_lookups": 1,
+        "event_driven_particle_advances": 11,
+        "hypothetical_direct_cell_steps": 480000000,
+        "predictor_base_lattice_steps": 0
+      },
+      "direct_verification": {
+        "collision_window": [
+          32,
+          120
+        ],
+        "exact": true,
+        "first_mismatch": null,
+        "mismatches": 0,
+        "rows_compared_outside_collision_window": 213,
+        "t_verify": 300
+      },
+      "ether_word_cycle": [
+        "0001",
+        "1011",
+        "0100",
+        "1110"
+      ],
+      "initial_particles": [
+        {
+          "anchor": 23981,
+          "label": "S12",
+          "phase": 1,
+          "species_id": "R54-22f04e564329"
+        },
+        {
+          "anchor": 24024,
+          "label": "L",
+          "phase": 0,
+          "species_id": "R54-06ffd50da866"
+        }
+      ],
+      "initial_row_sha256": "e51c2db765a314ba645f006d86ed2c53c03491554535ccd486ce233ac55dd95d",
+      "negative_controls": {
+        "declared_placement_mask_overlap_bits": 0,
+        "far_cell_flip_first_mismatch": {
+          "mismatch_cells": 3,
+          "t": 1
+        },
+        "overlapping_placement_mask_overlap_bits": 1,
+        "overlapping_placement_rejected": true
+      },
+      "predicted_final_particles": [
+        {
+          "anchor": 14032,
+          "label": "L",
+          "phase": 0,
+          "species_id": "R54-06ffd50da866"
+        },
+        {
+          "anchor": 33941,
+          "label": "R",
+          "phase": 0,
+          "species_id": "R54-7b91305eb490"
+        },
+        {
+          "anchor": 33949,
+          "label": "R",
+          "phase": 0,
+          "species_id": "R54-7b91305eb490"
+        }
+      ],
+      "predicted_final_row_sha256": "e2d084617566b56ea9fad8af57eb94da4de87a903da487dc8c333422e8008540",
+      "ring_n": 48000,
+      "rule": 54,
+      "separation_checks": {
+        "checks": 21,
+        "failures": 0
+      },
+      "spot_checks": [
+        {
+          "match": true,
+          "row_sha256": "d3a4fb5072768690e9a9f92324e5b70068c6222387ec4329d41198d526775746",
+          "t": 1000
+        },
+        {
+          "match": true,
+          "row_sha256": "83ee6efa935db78773103ff1d3c9b6fc94d3f63122b21b0e9ba3ae776bdbd1bd",
+          "t": 5000
+        },
+        {
+          "match": true,
+          "row_sha256": "e2d084617566b56ea9fad8af57eb94da4de87a903da487dc8c333422e8008540",
+          "t": 10000
+        }
+      ],
+      "spot_mismatches": 0
+    }
+  }
+}

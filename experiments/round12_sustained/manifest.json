@@ -1,0 +1,49 @@
+{
+  "command": "python3 -m experiments.round12_sustained.run_all",
+  "lane": "round12_sustained",
+  "parameters": {
+    "rule110_sustained": {
+      "horizon": 100000,
+      "ring_n": 1120,
+      "spot_times": [
+        3000,
+        10000,
+        50000,
+        100000
+      ],
+      "t_verify": 2000
+    },
+    "rule54_collision_caps": {
+      "horizon": 120,
+      "initial_margin": 4,
+      "max_parts": 5,
+      "ring_periods": 250,
+      "separation": 40,
+      "tail": 15
+    },
+    "rule54_long_horizon": {
+      "horizon": 10000,
+      "ring_periods": 12000,
+      "spot_times": [
+        1000,
+        5000,
+        10000
+      ],
+      "t_verify": 300
+    }
+  },
+  "results_bytes": 53781,
+  "results_file": "data/results.json",
+  "results_sha256": "5f6b3656bc9dce16f1482a75a678198d26f0684a230a6097781adb2634741cee",
+  "source_sha256": {
+    "experiments/round12_sustained/__init__.py": "bc951ffceca5c6e5acdf761e3b7208d75b34b9ffed209f76191c59e86e24b8fa",
+    "experiments/round12_sustained/claims.tsv": "8f819afe696d33a4297ecc290a6b6aef1581a80c6d850e4cbed80a295f033fea",
+    "experiments/round12_sustained/core.py": "bd9ece531e3a173e417e12785364f392ab56b88226e3f876adf5bf5a0f880cf8",
+    "experiments/round12_sustained/notes.md": "5c242e0686dc584a83382f571f09ac708a3d579f72886e660bef71a9ae048ed2",
+    "experiments/round12_sustained/rule110.py": "3f894149c5f75bbfd0c149eadae6061a85f8f2716501a113eaddfd03854c88ba",
+    "experiments/round12_sustained/rule54.py": "2172a346317aca36bc758e3d8ceeaaf1febaf31c0f0512802a4b5865b0a8d934",
+    "experiments/round12_sustained/run_all.py": "60f3d50b927ba50005a6007d3c6f9ed981b61604f660abfe0f39672d35555a16",
+    "tests/test_round12_sustained.py": "0dfef767a63071aeace659e96444d75ed46c155552f73a2c0c1799611a0f79ad"
+  },
+  "test_command": "python3 -m pytest -q tests/test_round12_sustained.py"
+}

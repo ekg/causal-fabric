@@ -1,0 +1,3308 @@
+{
+ "caps": {
+  "block_policy_cap": 100000,
+  "block_regulation_k_enter": 1,
+  "canonical_transducer_horizon_cap": 3,
+  "chain_tightness_n": [
+   4,
+   8
+  ],
+  "closure_demo_max_rounds": 6,
+  "finite_closure_exhaustive_n": 2,
+  "glider_d": 2,
+  "glider_defect_support": [
+   152,
+   154,
+   155
+  ],
+  "glider_direct_horizon": 90,
+  "glider_direct_window": 600,
+  "glider_mode_width_cap": 7,
+  "glider_perturbation_cells": [
+   150,
+   151,
+   152,
+   153,
+   154,
+   155,
+   156,
+   157
+  ],
+  "glider_perturbation_horizon": 60,
+  "glider_q": 3,
+  "glider_t0": 0,
+  "mass_multiset_max_size": 4,
+  "modular_charge_moduli": [
+   2,
+   4,
+   7,
+   14
+  ],
+  "panel_entries": 12,
+  "resource_bfs_depth": 4,
+  "rule110_background_s": 10,
+  "rule110_background_word": "00010011011111",
+  "rule184_alternating_horizon": 45,
+  "rule184_alternating_interval": [
+   30,
+   40
+  ],
+  "rule184_alternating_ring": 80,
+  "rule184_car_d": 1,
+  "rule184_car_horizon": 60,
+  "rule184_car_mode_width_cap": 6,
+  "rule184_car_perturbation_cells": [
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23
+  ],
+  "rule184_car_position": 20,
+  "rule184_car_q": 1,
+  "rule184_car_window": 160,
+  "rule184_conservation_max_n": 8,
+  "rule184_open_line_max_n": 6,
+  "rule30_horizon": 30,
+  "rule30_rigidity_max_d": 6,
+  "rule30_rigidity_max_q": 6,
+  "rule30_seed_position": 60,
+  "rule30_window": 160,
+  "rule90_lucas_horizon": 32,
+  "rule90_lucas_window": 90,
+  "rule90_scan_padding": 4,
+  "rule90_scan_window_width": 9,
+  "self_modification_input_length": 5
+ },
+ "checks": {
+  "failed": 0,
+  "failed_keys": [],
+  "total": 49,
+  "verdicts": {
+   "block_actuators_state_controlled": true,
+   "block_constant_maintaining_inputs_exact": true,
+   "block_constant_open_loop_works_without_sensing": true,
+   "block_environment_not_invariant_open_loop": true,
+   "block_memory_no_hidden": true,
+   "block_regulation_first_policy_certified": true,
+   "block_regulation_parity_policies_exist": true,
+   "block_regulation_word_policies_exist": true,
+   "block_sensors_both_ports": true,
+   "block_zero_input_open_loop_fails": true,
+   "chain_tightness_4": true,
+   "chain_tightness_8": true,
+   "concat_constant_grammar_grows": true,
+   "concat_truncated_fixed_point_not_global": true,
+   "delay2_control_hidden_memory": true,
+   "delay2_control_sensor_delayed_2": true,
+   "feedthrough_control_actuator_feedthrough": true,
+   "feedthrough_control_sensor_immediate": true,
+   "finite_closure_exhaustive_holds": true,
+   "ground_table_closed": true,
+   "latch_control_no_hidden_memory": true,
+   "latch_control_sensor_delayed_1": true,
+   "mass_multiplicity_obstruction": true,
+   "modular_charge_obstruction": true,
+   "panel_classification_agrees": true,
+   "reaction_network_autocatalytic_present": true,
+   "reaction_network_charge_resolved_clean": true,
+   "reaction_network_core_closed": true,
+   "rule110_background_certified": true,
+   "rule110_glider_direct_matches": true,
+   "rule110_glider_induction": true,
+   "rule110_glider_restored_count_zero": true,
+   "rule184_car_direct_matches": true,
+   "rule184_car_induction": true,
+   "rule184_car_restored_count_zero": true,
+   "rule184_conservation_obstruction": true,
+   "rule184_domain_wall_count_conserved": true,
+   "rule184_domain_wall_finite_cycle": true,
+   "rule184_domain_wall_piecewise": true,
+   "rule30_no_rigid_candidates": true,
+   "rule30_spans_2t_plus_1": true,
+   "rule90_duplicates": true,
+   "rule90_lucas_matches": true,
+   "rule90_scan_16_rules": true,
+   "self_modification_input_independent": true,
+   "self_modification_laws_differ": true,
+   "self_modification_negative_control": true,
+   "self_modification_switch_occurs": true,
+   "stage_a_self_constructing_balanced": true
+  }
+ },
+ "command": "python3 -m experiments.round13_cybernetics.run_all",
+ "conventions": {
+  "actuator_channel": "output port p is state_controlled iff its bit depends on the state; feedthrough iff input-dependent but not state-dependent; constant otherwise",
+  "arithmetic": "exact integer/Boolean/finite-set/Fraction-free enumeration and SHA-256; no floating point and no random sampling",
+  "background": "pure-shift periodic word w of minimal period p with F_R(w)=shift_s(w); temporal period L=p/gcd(p,s); phase formula F_R^t(w)[i]=w[(i-s t) mod p]",
+  "eca_rule": "f_R(l,c,h) = (R >> (4*l + 2*c + h)) & 1",
+  "label_scope": "every bounded finite scan is reported with its caps and is never an asymptotic claim",
+  "line": "cells 0..width-1, declared constant boundary padding, synchronous radius-one update",
+  "regulation": "deterministic policy pi: observed readout -> actuator input; valid iff accepting mode A is forward invariant and every declared state enters A within k_enter closed-loop steps",
+  "ring": "cell i is bit i; neighbours (i-1) mod N and (i+1) mod N; synchronous radius-one update",
+  "self_modification": "a change of the internal program index in a declared finite program-indexed machine with no external program port",
+  "self_reproduction": "a declared object X is duplicated if a configuration contains two separated copies of X (CA) or a rule/chain strictly increases the multiplicity of X (reaction model)",
+  "sensor_channel": "input port p is a sensor iff exists q in S, u,u' differing only at p and finite common continuation w with different output traces; differ_step is the 0-indexed output position of the first difference",
+  "shift": "shift_s(w)[i] = w[(i-s) mod p] (pattern moves right for s>0)",
+  "stage_a_ingest": "committed Stage-A and Round-11 JSON parsed as data only; no cross-lane code imports; SHA-256 and byte sizes recorded",
+  "transducer": "finite Mealy machine (Q, input bits u, delta, output lam); output trace on z_1..z_m from q is [lam(q,z_1), lam(delta(q,z_1),z_2), ...]"
+ },
+ "evidence_type": "exact integer/Boolean/finite-state enumeration and SHA-256; bounded finite caps only; no floating point, no sampling, no asymptotic inference",
+ "lane": "round13_cybernetics",
+ "level2_chemistry": {
+  "abstract_demos": {
+   "chain_grammar_tightness": {
+    "4": {
+     "bound_n_minus_1": 3,
+     "n": 4,
+     "rounds": [
+      {
+       "P_size": 2,
+       "fixed_point_reached": false,
+       "new_species": [
+        "s1"
+       ],
+       "round": 1
+      },
+      {
+       "P_size": 3,
+       "fixed_point_reached": false,
+       "new_species": [
+        "s2"
+       ],
+       "round": 2
+      },
+      {
+       "P_size": 4,
+       "fixed_point_reached": false,
+       "new_species": [
+        "s3"
+       ],
+       "round": 3
+      },
+      {
+       "P_size": 4,
+       "fixed_point_reached": true,
+       "new_species": [],
+       "round": 4
+      }
+     ],
+     "rounds_run": 4,
+     "strict_rounds": 3,
+     "tight": true
+    },
+    "8": {
+     "bound_n_minus_1": 7,
+     "n": 8,
+     "rounds": [
+      {
+       "P_size": 2,
+       "fixed_point_reached": false,
+       "new_species": [
+        "s1"
+       ],
+       "round": 1
+      },
+      {
+       "P_size": 3,
+       "fixed_point_reached": false,
+       "new_species": [
+        "s2"
+       ],
+       "round": 2
+      },
+      {
+       "P_size": 4,
+       "fixed_point_reached": false,
+       "new_species": [
+        "s3"
+       ],
+       "round": 3
+      },
+      {
+       "P_size": 5,
+       "fixed_point_reached": false,
+       "new_species": [
+        "s4"
+       ],
+       "round": 4
+      },
+      {
+       "P_size": 6,
+       "fixed_point_reached": false,
+       "new_species": [
+        "s5"
+       ],
+       "round": 5
+      },
+      {
+       "P_size": 7,
+       "fixed_point_reached": false,
+       "new_species": [
+        "s6"
+       ],
+       "round": 6
+      },
+      {
+       "P_size": 8,
+       "fixed_point_reached": false,
+       "new_species": [
+        "s7"
+       ],
+       "round": 7
+      },
+      {
+       "P_size": 8,
+       "fixed_point_reached": true,
+       "new_species": [],
+       "round": 8
+      }
+     ],
+     "rounds_run": 8,
+     "strict_rounds": 7,
+     "tight": true
+    }
+   },
+   "concatenation_schema": {
+    "constant_grammar_growing_species": true,
+    "grammar_description": "(x,y) -> x+y on unary lengths; elementary {1}",
+    "grammar_size": 2,
+    "max_rounds": 6,
+    "rounds": [
+     {
+      "matches_2_pow_n": true,
+      "max_width": 1,
+      "new_species_count": 0,
+      "predicted_count_2_pow_n": 1,
+      "predicted_max_width_2_pow_n": 1,
+      "round": 0,
+      "species_count": 1
+     },
+     {
+      "matches_2_pow_n": true,
+      "max_width": 2,
+      "new_species_count": 1,
+      "predicted_count_2_pow_n": 2,
+      "predicted_max_width_2_pow_n": 2,
+      "round": 1,
+      "species_count": 2
+     },
+     {
+      "matches_2_pow_n": true,
+      "max_width": 4,
+      "new_species_count": 2,
+      "predicted_count_2_pow_n": 4,
+      "predicted_max_width_2_pow_n": 4,
+      "round": 2,
+      "species_count": 4
+     },
+     {
+      "matches_2_pow_n": true,
+      "max_width": 8,
+      "new_species_count": 4,
+      "predicted_count_2_pow_n": 8,
+      "predicted_max_width_2_pow_n": 8,
+      "round": 3,
+      "species_count": 8
+     },
+     {
+      "matches_2_pow_n": true,
+      "max_width": 16,
+      "new_species_count": 8,
+      "predicted_count_2_pow_n": 16,
+      "predicted_max_width_2_pow_n": 16,
+      "round": 4,
+      "species_count": 16
+     },
+     {
+      "matches_2_pow_n": true,
+      "max_width": 32,
+      "new_species_count": 16,
+      "predicted_count_2_pow_n": 32,
+      "predicted_max_width_2_pow_n": 32,
+      "round": 5,
+      "species_count": 32
+     },
+     {
+      "matches_2_pow_n": true,
+      "max_width": 64,
+      "new_species_count": 32,
+      "predicted_count_2_pow_n": 64,
+      "predicted_max_width_2_pow_n": 64,
+      "round": 6,
+      "species_count": 64
+     }
+    ],
+    "truncated_fixed_point_not_global": true,
+    "truncated_ignored_next_round": [
+     3,
+     4
+    ],
+    "truncated_width_2_fixed_point": true
+   },
+   "finite_closure_exhaustive_n2": {
+    "failures": 0,
+    "grammars_enumerated": 16,
+    "holds": true,
+    "max_rounds_by_start_size": {
+     "0": 0,
+     "1": 1,
+     "2": 0
+    },
+    "n": 2,
+    "orbits_checked": 64,
+    "starts_per_grammar": 4
+   },
+   "finite_ground_table": {
+    "closed": true,
+    "closure": {
+     "P": [
+      "a",
+      "b",
+      "c"
+     ],
+     "P_size": 3,
+     "rounds": [
+      {
+       "P_size": 3,
+       "fixed_point_reached": false,
+       "new_species": [
+        "c"
+       ],
+       "round": 1
+      },
+      {
+       "P_size": 3,
+       "fixed_point_reached": true,
+       "new_species": [],
+       "round": 2
+      }
+     ],
+     "rounds_run": 2,
+     "stabilized": true,
+     "strict_rounds": 1,
+     "truncated_products_ignored": false
+    },
+    "elementary": [
+     "a",
+     "b"
+    ],
+    "grammar_size": 5,
+    "rules": {
+     "a+a": [
+      [
+       "b"
+      ]
+     ],
+     "a+b": [
+      [
+       "c"
+      ]
+     ],
+     "c+a": [
+      [
+       "c"
+      ]
+     ]
+    },
+    "stabilized_in_one_round": true
+   }
+  },
+  "panel_classification": {
+   "agreement_count": 12,
+   "all_agree": true,
+   "class_counts": {
+    "ballistic_no_reaction": 3,
+    "open_growing_combinatorial": 1,
+    "vacuum_no_species": 7,
+    "weak_partial_fixed_point": 1
+   },
+   "classification_criteria": {
+    "ballistic_no_reaction": "elementary > 0 and distinct_productive_reaction_rules == 0",
+    "open_growing_combinatorial": "productive rules > 0 and growing_species_repeated_rounds or product_cap_truncated_final_round flag",
+    "strong_finite_closure": "productive rules > 0 and finite_closure_strong flag",
+    "vacuum_no_species": "elementary_species_count == 0",
+    "weak_partial_fixed_point": "productive rules > 0 and Stage-A weak_fixed_point flag"
+   },
+   "entry_count": 12,
+   "mapping_to_stage_a_labels": {
+    "ballistic_no_reaction": "ballistic_no_approaching_products_within_caps",
+    "open_growing_combinatorial": "combinatorial_chemistry_within_caps",
+    "strong_finite_closure": "finite_closure",
+    "vacuum_no_species": "vacuous",
+    "weak_partial_fixed_point": "weak_fixed_point_with_unresolved"
+   },
+   "scope_note": "All counts are exact observations inside the committed Stage-A caps (Rule-110 primary rounds 266/591/900; panel caps as recorded in the Stage-A results JSON); they are not asymptotic claims.",
+   "table": [
+    {
+     "agrees_with_stage_a": true,
+     "closure_status_stage_a": "vacuous",
+     "composite_species": 0,
+     "distinct_productive_reaction_rules": 0,
+     "elementary_species": 0,
+     "final_round_unresolved_fraction": null,
+     "flags": {
+      "breakdown_present_final_round": false,
+      "finite_closure_strong": false,
+      "growing_species_repeated_rounds": false,
+      "no_approaching_products": false,
+      "product_cap_truncated_final_round": false,
+      "self_constructing_witness_found": false,
+      "species_cap_reached": false,
+      "weak_fixed_point": false
+     },
+     "generating_grammar_size": 0,
+     "grammar_to_species_ratio": null,
+     "mapped_stage_a_label": "vacuous",
+     "our_class": "vacuum_no_species",
+     "role": "negative_trivial_fixed_0",
+     "round_cap_truncated": [],
+     "round_count": 0,
+     "round_new_species_counts": [],
+     "rule": 0,
+     "species_total": 0,
+     "stage_a_class": "vacuous"
+    },
+    {
+     "agrees_with_stage_a": true,
+     "closure_status_stage_a": "vacuous",
+     "composite_species": 0,
+     "distinct_productive_reaction_rules": 0,
+     "elementary_species": 0,
+     "final_round_unresolved_fraction": null,
+     "flags": {
+      "breakdown_present_final_round": false,
+      "finite_closure_strong": false,
+      "growing_species_repeated_rounds": false,
+      "no_approaching_products": false,
+      "product_cap_truncated_final_round": false,
+      "self_constructing_witness_found": false,
+      "species_cap_reached": false,
+      "weak_fixed_point": false
+     },
+     "generating_grammar_size": 0,
+     "grammar_to_species_ratio": null,
+     "mapped_stage_a_label": "vacuous",
+     "our_class": "vacuum_no_species",
+     "role": "negative_trivial_fixed_0",
+     "round_cap_truncated": [],
+     "round_count": 0,
+     "round_new_species_counts": [],
+     "rule": 8,
+     "species_total": 0,
+     "stage_a_class": "vacuous"
+    },
+    {
+     "agrees_with_stage_a": true,
+     "closure_status_stage_a": "vacuous",
+     "composite_species": 0,
+     "distinct_productive_reaction_rules": 0,
+     "elementary_species": 0,
+     "final_round_unresolved_fraction": null,
+     "flags": {
+      "breakdown_present_final_round": false,
+      "finite_closure_strong": false,
+      "growing_species_repeated_rounds": false,
+      "no_approaching_products": false,
+      "product_cap_truncated_final_round": false,
+      "self_constructing_witness_found": false,
+      "species_cap_reached": false,
+      "weak_fixed_point": false
+     },
+     "generating_grammar_size": 0,
+     "grammar_to_species_ratio": null,
+     "mapped_stage_a_label": "vacuous",
+     "our_class": "vacuum_no_species",
+     "role": "required_chaotic",
+     "round_cap_truncated": [],
+     "round_count": 0,
+     "round_new_species_counts": [],
+     "rule": 22,
+     "species_total": 0,
+     "stage_a_class": "vacuous"
+    },
+    {
+     "agrees_with_stage_a": true,
+     "closure_status_stage_a": "vacuous",
+     "composite_species": 0,
+     "distinct_productive_reaction_rules": 0,
+     "elementary_species": 0,
+     "final_round_unresolved_fraction": null,
+     "flags": {
+      "breakdown_present_final_round": false,
+      "finite_closure_strong": false,
+      "growing_species_repeated_rounds": false,
+      "no_approaching_products": false,
+      "product_cap_truncated_final_round": false,
+      "self_constructing_witness_found": false,
+      "species_cap_reached": false,
+      "weak_fixed_point": false
+     },
+     "generating_grammar_size": 0,
+     "grammar_to_species_ratio": null,
+     "mapped_stage_a_label": "vacuous",
+     "our_class": "vacuum_no_species",
+     "role": "required_chaotic",
+     "round_cap_truncated": [],
+     "round_count": 0,
+     "round_new_species_counts": [],
+     "rule": 30,
+     "species_total": 0,
+     "stage_a_class": "vacuous"
+    },
+    {
+     "agrees_with_stage_a": true,
+     "closure_status_stage_a": "vacuous",
+     "composite_species": 0,
+     "distinct_productive_reaction_rules": 0,
+     "elementary_species": 0,
+     "final_round_unresolved_fraction": null,
+     "flags": {
+      "breakdown_present_final_round": false,
+      "finite_closure_strong": false,
+      "growing_species_repeated_rounds": false,
+      "no_approaching_products": false,
+      "product_cap_truncated_final_round": false,
+      "self_constructing_witness_found": false,
+      "species_cap_reached": false,
+      "weak_fixed_point": false
+     },
+     "generating_grammar_size": 0,
+     "grammar_to_species_ratio": null,
+     "mapped_stage_a_label": "vacuous",
+     "our_class": "vacuum_no_species",
+     "role": "required_chaotic",
+     "round_cap_truncated": [],
+     "round_count": 0,
+     "round_new_species_counts": [],
+     "rule": 45,
+     "species_total": 0,
+     "stage_a_class": "vacuous"
+    },
+    {
+     "agrees_with_stage_a": true,
+     "closure_status_stage_a": "weak_fixed_point",
+     "composite_species": 1,
+     "distinct_productive_reaction_rules": 4,
+     "elementary_species": 10,
+     "final_round_unresolved_fraction": "17/28",
+     "flags": {
+      "breakdown_present_final_round": true,
+      "finite_closure_strong": false,
+      "growing_species_repeated_rounds": false,
+      "no_approaching_products": false,
+      "product_cap_truncated_final_round": false,
+      "self_constructing_witness_found": false,
+      "species_cap_reached": false,
+      "weak_fixed_point": true
+     },
+     "generating_grammar_size": 14,
+     "grammar_to_species_ratio": "14/11",
+     "mapped_stage_a_label": "weak_fixed_point_with_unresolved",
+     "our_class": "weak_partial_fixed_point",
+     "role": "required_ether_temporal_cycle",
+     "round_cap_truncated": [
+      false,
+      false
+     ],
+     "round_count": 2,
+     "round_new_species_counts": [
+      1,
+      0
+     ],
+     "rule": 54,
+     "species_total": 11,
+     "stage_a_class": "weak_fixed_point_with_unresolved"
+    },
+    {
+     "agrees_with_stage_a": true,
+     "closure_status_stage_a": "vacuous",
+     "composite_species": 0,
+     "distinct_productive_reaction_rules": 0,
+     "elementary_species": 0,
+     "final_round_unresolved_fraction": null,
+     "flags": {
+      "breakdown_present_final_round": false,
+      "finite_closure_strong": false,
+      "growing_species_repeated_rounds": false,
+      "no_approaching_products": false,
+      "product_cap_truncated_final_round": false,
+      "self_constructing_witness_found": false,
+      "species_cap_reached": false,
+      "weak_fixed_point": false
+     },
+     "generating_grammar_size": 0,
+     "grammar_to_species_ratio": null,
+     "mapped_stage_a_label": "vacuous",
+     "our_class": "vacuum_no_species",
+     "role": "required_additive",
+     "round_cap_truncated": [],
+     "round_count": 0,
+     "round_new_species_counts": [],
+     "rule": 90,
+     "species_total": 0,
+     "stage_a_class": "vacuous"
+    },
+    {
+     "agrees_with_stage_a": true,
+     "closure_status_stage_a": "capped_open",
+     "composite_species": 25,
+     "distinct_productive_reaction_rules": 131,
+     "elementary_species": 19,
+     "final_round_unresolved_fraction": "232/900",
+     "flags": {
+      "breakdown_present_final_round": true,
+      "finite_closure_strong": false,
+      "growing_species_repeated_rounds": true,
+      "no_approaching_products": false,
+      "product_cap_truncated_final_round": true,
+      "self_constructing_witness_found": true,
+      "species_cap_reached": false,
+      "weak_fixed_point": false
+     },
+     "generating_grammar_size": 150,
+     "grammar_to_species_ratio": "150/44",
+     "mapped_stage_a_label": "combinatorial_chemistry_within_caps",
+     "our_class": "open_growing_combinatorial",
+     "role": "required_primary_ether",
+     "round_cap_truncated": [
+      false,
+      false,
+      true
+     ],
+     "round_count": 3,
+     "round_new_species_counts": [
+      13,
+      11,
+      1
+     ],
+     "rule": 110,
+     "species_total": 44,
+     "stage_a_class": "combinatorial_chemistry_within_caps"
+    },
+    {
+     "agrees_with_stage_a": true,
+     "closure_status_stage_a": "no_approaching_products_within_caps",
+     "composite_species": 0,
+     "distinct_productive_reaction_rules": 0,
+     "elementary_species": 16,
+     "final_round_unresolved_fraction": null,
+     "flags": {
+      "breakdown_present_final_round": false,
+      "finite_closure_strong": false,
+      "growing_species_repeated_rounds": false,
+      "no_approaching_products": true,
+      "product_cap_truncated_final_round": false,
+      "self_constructing_witness_found": false,
+      "species_cap_reached": false,
+      "weak_fixed_point": false
+     },
+     "generating_grammar_size": 16,
+     "grammar_to_species_ratio": "16/16",
+     "mapped_stage_a_label": "ballistic_no_approaching_products_within_caps",
+     "our_class": "ballistic_no_reaction",
+     "role": "control_all_primitive_shift",
+     "round_cap_truncated": [],
+     "round_count": 0,
+     "round_new_species_counts": [],
+     "rule": 170,
+     "species_total": 16,
+     "stage_a_class": "ballistic_no_approaching_products_within_caps"
+    },
+    {
+     "agrees_with_stage_a": true,
+     "closure_status_stage_a": "no_approaching_products_within_caps",
+     "composite_species": 0,
+     "distinct_productive_reaction_rules": 0,
+     "elementary_species": 61,
+     "final_round_unresolved_fraction": null,
+     "flags": {
+      "breakdown_present_final_round": false,
+      "finite_closure_strong": false,
+      "growing_species_repeated_rounds": false,
+      "no_approaching_products": true,
+      "product_cap_truncated_final_round": false,
+      "self_constructing_witness_found": false,
+      "species_cap_reached": false,
+      "weak_fixed_point": false
+     },
+     "generating_grammar_size": 61,
+     "grammar_to_species_ratio": "61/61",
+     "mapped_stage_a_label": "ballistic_no_approaching_products_within_caps",
+     "our_class": "ballistic_no_reaction",
+     "role": "required_shift_ether_rich",
+     "round_cap_truncated": [],
+     "round_count": 0,
+     "round_new_species_counts": [],
+     "rule": 184,
+     "species_total": 61,
+     "stage_a_class": "ballistic_no_approaching_products_within_caps"
+    },
+    {
+     "agrees_with_stage_a": true,
+     "closure_status_stage_a": "no_approaching_products_within_caps",
+     "composite_species": 0,
+     "distinct_productive_reaction_rules": 0,
+     "elementary_species": 16,
+     "final_round_unresolved_fraction": null,
+     "flags": {
+      "breakdown_present_final_round": false,
+      "finite_closure_strong": false,
+      "growing_species_repeated_rounds": false,
+      "no_approaching_products": true,
+      "product_cap_truncated_final_round": false,
+      "self_constructing_witness_found": false,
+      "species_cap_reached": false,
+      "weak_fixed_point": false
+     },
+     "generating_grammar_size": 16,
+     "grammar_to_species_ratio": "16/16",
+     "mapped_stage_a_label": "ballistic_no_approaching_products_within_caps",
+     "our_class": "ballistic_no_reaction",
+     "role": "control_all_primitive_fixed",
+     "round_cap_truncated": [],
+     "round_count": 0,
+     "round_new_species_counts": [],
+     "rule": 204,
+     "species_total": 16,
+     "stage_a_class": "ballistic_no_approaching_products_within_caps"
+    },
+    {
+     "agrees_with_stage_a": true,
+     "closure_status_stage_a": "vacuous",
+     "composite_species": 0,
+     "distinct_productive_reaction_rules": 0,
+     "elementary_species": 0,
+     "final_round_unresolved_fraction": null,
+     "flags": {
+      "breakdown_present_final_round": false,
+      "finite_closure_strong": false,
+      "growing_species_repeated_rounds": false,
+      "no_approaching_products": false,
+      "product_cap_truncated_final_round": false,
+      "self_constructing_witness_found": false,
+      "species_cap_reached": false,
+      "weak_fixed_point": false
+     },
+     "generating_grammar_size": 0,
+     "grammar_to_species_ratio": null,
+     "mapped_stage_a_label": "vacuous",
+     "our_class": "vacuum_no_species",
+     "role": "negative_trivial_fixed_1",
+     "round_cap_truncated": [],
+     "round_count": 0,
+     "round_new_species_counts": [],
+     "rule": 255,
+     "species_total": 0,
+     "stage_a_class": "vacuous"
+    }
+   ]
+  },
+  "reaction_network_rule110": {
+   "ambiguous_incoming_multisets": [
+    {
+     "incoming": [
+      "R110-I-07dbafa7275e",
+      "R110-I-07dbafa7275e",
+      "R110-I-ac19a3d60b1b"
+     ],
+     "outcome_count": 2
+    },
+    {
+     "incoming": [
+      "R110-I-07dbafa7275e",
+      "R110-I-ac19a3d60b1b",
+      "R110-I-ac19a3d60b1b"
+     ],
+     "outcome_count": 2
+    },
+    {
+     "incoming": [
+      "R110-I-07dbafa7275e",
+      "R110-I-ac19a3d60b1b",
+      "R110-I-c841871a0878"
+     ],
+     "outcome_count": 2
+    },
+    {
+     "incoming": [
+      "R110-M-1b970adf3481",
+      "R110-M-99789fd17b08"
+     ],
+     "outcome_count": 2
+    },
+    {
+     "incoming": [
+      "R110-M-1b970adf3481",
+      "R110-M-b03e3ef3236c"
+     ],
+     "outcome_count": 2
+    }
+   ],
+   "ambiguous_incoming_multisets_count": 10,
+   "autocatalytic_reaction_count": 4,
+   "autocatalytic_reactions": [
+    {
+     "experiment_id": "R110-round1-exp0256",
+     "incoming_counts": {
+      "R110-I-8daef6ce84d2": 1,
+      "R110-I-ac19a3d60b1b": 1,
+      "R110-I-c841871a0878": 1
+     },
+     "outgoing_counts": {
+      "R110-I-ac19a3d60b1b": 2,
+      "R110-I-ad0723260fe9": 1
+     },
+     "species_multiplied": [
+      "R110-I-ac19a3d60b1b"
+     ]
+    },
+    {
+     "experiment_id": "R110-round1-exp0260",
+     "incoming_counts": {
+      "R110-I-07dbafa7275e": 1,
+      "R110-I-9e8668668a26": 1,
+      "R110-I-ac19a3d60b1b": 1
+     },
+     "outgoing_counts": {
+      "R110-I-9e8668668a26": 2
+     },
+     "species_multiplied": [
+      "R110-I-9e8668668a26"
+     ]
+    },
+    {
+     "experiment_id": "R110-round2-exp0581",
+     "incoming_counts": {
+      "R110-I-8daef6ce84d2": 1,
+      "R110-I-ac19a3d60b1b": 1,
+      "R110-I-c841871a0878": 1
+     },
+     "outgoing_counts": {
+      "R110-I-ac19a3d60b1b": 2,
+      "R110-I-ad0723260fe9": 1
+     },
+     "species_multiplied": [
+      "R110-I-ac19a3d60b1b"
+     ]
+    },
+    {
+     "experiment_id": "R110-round2-exp0585",
+     "incoming_counts": {
+      "R110-I-07dbafa7275e": 1,
+      "R110-I-9e8668668a26": 1,
+      "R110-I-ac19a3d60b1b": 1
+     },
+     "outgoing_counts": {
+      "R110-I-9e8668668a26": 2
+     },
+     "species_multiplied": [
+      "R110-I-9e8668668a26"
+     ]
+    }
+   ],
+   "catalytic_reaction_count": 42,
+   "catalytic_reaction_witnesses": [
+    "R110-round1-exp0248",
+    "R110-round1-exp0249",
+    "R110-round1-exp0251",
+    "R110-round1-exp0252",
+    "R110-round1-exp0253"
+   ],
+   "catalytic_synthesis_count": 40,
+   "catalytic_synthesis_witnesses": [
+    {
+     "experiment_id": "R110-round1-exp0248",
+     "new_products": [
+      "R110-I-9e8668668a26"
+     ],
+     "outcome_class": "domain_interface",
+     "retained": [
+      "R110-I-ac19a3d60b1b"
+     ]
+    },
+    {
+     "experiment_id": "R110-round1-exp0249",
+     "new_products": [
+      "R110-I-df7bdf9ddd4b"
+     ],
+     "outcome_class": "domain_interface",
+     "retained": [
+      "R110-I-ac19a3d60b1b"
+     ]
+    },
+    {
+     "experiment_id": "R110-round1-exp0251",
+     "new_products": [
+      "R110-I-df7bdf9ddd4b"
+     ],
+     "outcome_class": "domain_interface",
+     "retained": [
+      "R110-I-ac19a3d60b1b"
+     ]
+    },
+    {
+     "experiment_id": "R110-round1-exp0252",
+     "new_products": [
+      "R110-I-ad0723260fe9"
+     ],
+     "outcome_class": "domain_interface",
+     "retained": [
+      "R110-I-ac19a3d60b1b"
+     ]
+    },
+    {
+     "experiment_id": "R110-round1-exp0253",
+     "new_products": [
+      "R110-I-94587e770b17"
+     ],
+     "outcome_class": "domain_interface",
+     "retained": [
+      "R110-I-ac19a3d60b1b"
+     ]
+    }
+   ],
+   "charge_modulus": 14,
+   "coarse_template_class_transition_count": 412,
+   "coarse_template_class_transition_witnesses": [
+    {
+     "experiment_id": "R110-round1-exp0021",
+     "from": "R110-M-4844a947ca02",
+     "to": "R110-M-b03e3ef3236c"
+    },
+    {
+     "experiment_id": "R110-round1-exp0022",
+     "from": "R110-M-4844a947ca02",
+     "to": "R110-M-b03e3ef3236c"
+    },
+    {
+     "experiment_id": "R110-round1-exp0023",
+     "from": "R110-M-4844a947ca02",
+     "to": "R110-M-b03e3ef3236c"
+    },
+    {
+     "experiment_id": "R110-round1-exp0024",
+     "from": "R110-M-4844a947ca02",
+     "to": "R110-M-b03e3ef3236c"
+    },
+    {
+     "experiment_id": "R110-round1-exp0025",
+     "from": "R110-M-4844a947ca02",
+     "to": "R110-M-b03e3ef3236c"
+    }
+   ],
+   "composite_species_count": 25,
+   "distinct_incoming_multisets": 246,
+   "distinct_multiset_rules": 256,
+   "elementary_never_produced": [
+    "R110-M-022c27cb28c7",
+    "R110-M-107fc8bb6399",
+    "R110-M-1b970adf3481",
+    "R110-M-4844a947ca02",
+    "R110-M-56b612e2ef61",
+    "R110-M-f629e41c4f10"
+   ],
+   "elementary_never_produced_count": 6,
+   "elementary_species_count": 19,
+   "outcome_class_counts": {
+    "annihilation": 13,
+    "composite_bound": 4,
+    "domain_interface": 832,
+    "emergent_known": 408,
+    "emergent_new": 1,
+    "unresolved": 499
+   },
+   "resolved_charge_checks": 1258,
+   "resolved_charge_failures": 0,
+   "resolved_experiments": 1258,
+   "self_sustaining_core_kind_counts": {
+    "interface": 20,
+    "molecule": 1
+   },
+   "self_sustaining_core_product_leaks": 0,
+   "self_sustaining_core_rule_count": 108,
+   "self_sustaining_core_size": 21,
+   "self_sustaining_core_species": [
+    "R110-I-07dbafa7275e",
+    "R110-I-0d8636b5fcce",
+    "R110-I-17fef48c7c08",
+    "R110-I-3196ea0383b1",
+    "R110-I-59ea3b7697a1",
+    "R110-I-6e2898e9f090",
+    "R110-I-711ccaddfda6",
+    "R110-I-8daef6ce84d2",
+    "R110-I-94587e770b17",
+    "R110-I-995b542d88f0",
+    "R110-I-9e8668668a26",
+    "R110-I-a398b2c4e686",
+    "R110-I-ac19a3d60b1b",
+    "R110-I-acdb3f702307",
+    "R110-I-ad0723260fe9",
+    "R110-I-b6778b091769",
+    "R110-I-c26f50768a38",
+    "R110-I-c4c1c77fdf28",
+    "R110-I-c841871a0878",
+    "R110-I-df7bdf9ddd4b",
+    "R110-M-1cc2df9ef62b"
+   ],
+   "self_sustaining_pruning_iterations": 7,
+   "self_sustaining_pruning_log": [
+    {
+     "iteration": 1,
+     "removed": 6
+    },
+    {
+     "iteration": 2,
+     "removed": 6
+    },
+    {
+     "iteration": 3,
+     "removed": 8
+    },
+    {
+     "iteration": 4,
+     "removed": 1
+    },
+    {
+     "iteration": 5,
+     "removed": 1
+    },
+    {
+     "iteration": 6,
+     "removed": 1
+    }
+   ],
+   "species_count": 44,
+   "total_experiments": 1757,
+   "unresolved_or_foreign_charge_failures": 133,
+   "unresolved_or_foreign_experiments": 499
+  },
+  "self_constructing_witness_charges": {
+   "all_charge_balanced": true,
+   "charge_checks": 4,
+   "charge_failures": 0,
+   "witness_count": 4,
+   "witnesses": [
+    {
+     "charge_balanced": true,
+     "duplicated_species_charge": [
+      2
+     ],
+     "experiment_id": "R110-round1-exp0256",
+     "incoming_charge_sum_mod_p": 10,
+     "incoming_counts": {
+      "R110-I-8daef6ce84d2": 1,
+      "R110-I-ac19a3d60b1b": 1,
+      "R110-I-c841871a0878": 1
+     },
+     "outgoing_charge_sum_mod_p": 10,
+     "outgoing_counts": {
+      "R110-I-ac19a3d60b1b": 2,
+      "R110-I-ad0723260fe9": 1
+     },
+     "species_multiplied": [
+      "R110-I-ac19a3d60b1b"
+     ]
+    },
+    {
+     "charge_balanced": true,
+     "duplicated_species_charge": [
+      4
+     ],
+     "experiment_id": "R110-round1-exp0260",
+     "incoming_charge_sum_mod_p": 8,
+     "incoming_counts": {
+      "R110-I-07dbafa7275e": 1,
+      "R110-I-9e8668668a26": 1,
+      "R110-I-ac19a3d60b1b": 1
+     },
+     "outgoing_charge_sum_mod_p": 8,
+     "outgoing_counts": {
+      "R110-I-9e8668668a26": 2
+     },
+     "species_multiplied": [
+      "R110-I-9e8668668a26"
+     ]
+    },
+    {
+     "charge_balanced": true,
+     "duplicated_species_charge": [
+      2
+     ],
+     "experiment_id": "R110-round2-exp0581",
+     "incoming_charge_sum_mod_p": 10,
+     "incoming_counts": {
+      "R110-I-8daef6ce84d2": 1,
+      "R110-I-ac19a3d60b1b": 1,
+      "R110-I-c841871a0878": 1
+     },
+     "outgoing_charge_sum_mod_p": 10,
+     "outgoing_counts": {
+      "R110-I-ac19a3d60b1b": 2,
+      "R110-I-ad0723260fe9": 1
+     },
+     "species_multiplied": [
+      "R110-I-ac19a3d60b1b"
+     ]
+    },
+    {
+     "charge_balanced": true,
+     "duplicated_species_charge": [
+      4
+     ],
+     "experiment_id": "R110-round2-exp0585",
+     "incoming_charge_sum_mod_p": 8,
+     "incoming_counts": {
+      "R110-I-07dbafa7275e": 1,
+      "R110-I-9e8668668a26": 1,
+      "R110-I-ac19a3d60b1b": 1
+     },
+     "outgoing_charge_sum_mod_p": 8,
+     "outgoing_counts": {
+      "R110-I-9e8668668a26": 2
+     },
+     "species_multiplied": [
+      "R110-I-9e8668668a26"
+     ]
+    }
+   ]
+  }
+ },
+ "level3_cybernetics": {
+  "canonical_transducer_controls": {
+   "delay2_memory": {
+    "actuator_channels": {
+     "0": {
+      "kind": "state_controlled",
+      "state_dependent": true
+     }
+    },
+    "memory": {
+     "finite_horizon_classes": {
+      "1": 2,
+      "2": 4,
+      "3": 4
+     },
+     "hidden_memory": true,
+     "q_eventual": 4,
+     "q_io_signature_classes": 2
+    },
+    "n_in_ports": 1,
+    "n_out_ports": 1,
+    "sensor_channels": {
+     "0": {
+      "differ_step": 2,
+      "is_sensor": true
+     }
+    },
+    "states": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   "feedthrough": {
+    "actuator_channels": {
+     "0": {
+      "kind": "feedthrough",
+      "state_dependent": false
+     }
+    },
+    "memory": {
+     "finite_horizon_classes": {
+      "1": 1,
+      "2": 1,
+      "3": 1
+     },
+     "hidden_memory": false,
+     "q_eventual": 1,
+     "q_io_signature_classes": 1
+    },
+    "n_in_ports": 1,
+    "n_out_ports": 1,
+    "sensor_channels": {
+     "0": {
+      "differ_step": 0,
+      "is_sensor": true
+     }
+    },
+    "states": [
+     0
+    ]
+   },
+   "latch_accumulator": {
+    "actuator_channels": {
+     "0": {
+      "kind": "state_controlled",
+      "state_dependent": true
+     }
+    },
+    "memory": {
+     "finite_horizon_classes": {
+      "1": 2,
+      "2": 2,
+      "3": 2
+     },
+     "hidden_memory": false,
+     "q_eventual": 2,
+     "q_io_signature_classes": 2
+    },
+    "n_in_ports": 1,
+    "n_out_ports": 1,
+    "sensor_channels": {
+     "0": {
+      "differ_step": 1,
+      "is_sensor": true
+     }
+    },
+    "states": [
+     0,
+     1
+    ]
+   }
+  },
+  "persistent_modes": {
+   "rule110_ether_pure_shift_certificate": {
+    "L": 7,
+    "matches": [
+     10
+    ],
+    "p": 14,
+    "pure_shift": true,
+    "s": 10,
+    "word": "00010011011111"
+   },
+   "rule110_glider": {
+    "direct_simulation_closed_form_check": {
+     "block_times_checked": 31,
+     "cell_comparisons": 18600,
+     "matches_closed_form": true,
+     "mismatches": 0
+    },
+    "induction_certificate": {
+     "background_word": "00010011011111",
+     "closed_form": "X_{t0+q n}[i] = B_{t0+q n}[i] XOR 1[i - d n in D0] for all n >= 0",
+     "d": 2,
+     "defect_support_t0": [
+      152,
+      154,
+      155
+     ],
+     "p": 14,
+     "q": 3,
+     "relative_phase_delta_mod_p": 0,
+     "residue_class_count": 1,
+     "residues_checked": [
+      {
+       "comparisons": 16,
+       "mismatches": 0,
+       "n_representative": 0,
+       "relative_phase": 0,
+       "t": 0,
+       "window": [
+        146,
+        161
+       ],
+       "window_width": 16
+      }
+     ],
+     "rule": 110,
+     "shift_per_step": 10,
+     "t0": 0,
+     "total_comparisons": 16,
+     "total_mismatches": 0,
+     "verified": true
+    },
+    "perturbation_scan": {
+     "annihilated": 1,
+     "background_word": "00010011011111",
+     "base_defect_spans_first_cycle": [
+      4,
+      5,
+      7,
+      4,
+      5,
+      7,
+      4,
+      5,
+      7,
+      4,
+      5,
+      7,
+      4,
+      5
+     ],
+     "base_max_defect_span": 7,
+     "defect_positions": [
+      152,
+      154,
+      155
+     ],
+     "flip_positions": [
+      150,
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157
+     ],
+     "horizon": 60,
+     "mode_width_cap": 7,
+     "outcome_counts": {
+      "annihilates": 1,
+      "spreading": 7
+     },
+     "perturbations": [
+      {
+       "annihilates_to_background": false,
+       "bounded_within_mode_width_cap": false,
+       "final_defect_count": 33,
+       "final_defect_span": 77,
+       "final_support": [
+        119,
+        120,
+        124,
+        125,
+        129,
+        133,
+        136,
+        138,
+        139,
+        140
+       ],
+       "flip_cell": 150,
+       "identical_trajectory": false,
+       "max_defect_span": 77,
+       "outcome": "spreading"
+      },
+      {
+       "annihilates_to_background": false,
+       "bounded_within_mode_width_cap": false,
+       "final_defect_count": 36,
+       "final_defect_span": 71,
+       "final_support": [
+        125,
+        126,
+        128,
+        129,
+        131,
+        132,
+        133,
+        134,
+        137,
+        138
+       ],
+       "flip_cell": 151,
+       "identical_trajectory": false,
+       "max_defect_span": 71,
+       "outcome": "spreading"
+      },
+      {
+       "annihilates_to_background": false,
+       "bounded_within_mode_width_cap": false,
+       "final_defect_count": 44,
+       "final_defect_span": 74,
+       "final_support": [
+        122,
+        123,
+        124,
+        125,
+        127,
+        129,
+        130,
+        131,
+        132,
+        134
+       ],
+       "flip_cell": 152,
+       "identical_trajectory": false,
+       "max_defect_span": 74,
+       "outcome": "spreading"
+      },
+      {
+       "annihilates_to_background": false,
+       "bounded_within_mode_width_cap": false,
+       "final_defect_count": 44,
+       "final_defect_span": 74,
+       "final_support": [
+        122,
+        123,
+        124,
+        125,
+        128,
+        129,
+        133,
+        134,
+        136,
+        137
+       ],
+       "flip_cell": 153,
+       "identical_trajectory": false,
+       "max_defect_span": 74,
+       "outcome": "spreading"
+      },
+      {
+       "annihilates_to_background": false,
+       "bounded_within_mode_width_cap": false,
+       "final_defect_count": 40,
+       "final_defect_span": 68,
+       "final_support": [
+        128,
+        129,
+        133,
+        134,
+        136,
+        137,
+        138,
+        139,
+        142,
+        143
+       ],
+       "flip_cell": 154,
+       "identical_trajectory": false,
+       "max_defect_span": 68,
+       "outcome": "spreading"
+      },
+      {
+       "annihilates_to_background": false,
+       "bounded_within_mode_width_cap": false,
+       "final_defect_count": 11,
+       "final_defect_span": 19,
+       "final_support": [
+        140,
+        142,
+        144,
+        145,
+        147,
+        151,
+        152,
+        153,
+        154,
+        156
+       ],
+       "flip_cell": 155,
+       "identical_trajectory": false,
+       "max_defect_span": 31,
+       "outcome": "spreading"
+      },
+      {
+       "annihilates_to_background": false,
+       "bounded_within_mode_width_cap": false,
+       "final_defect_count": 11,
+       "final_defect_span": 21,
+       "final_support": [
+        139,
+        141,
+        142,
+        143,
+        147,
+        149,
+        150,
+        152,
+        155,
+        157
+       ],
+       "flip_cell": 156,
+       "identical_trajectory": false,
+       "max_defect_span": 31,
+       "outcome": "spreading"
+      },
+      {
+       "annihilates_to_background": true,
+       "bounded_within_mode_width_cap": false,
+       "final_defect_count": 0,
+       "final_defect_span": 0,
+       "final_support": [],
+       "flip_cell": 157,
+       "identical_trajectory": false,
+       "max_defect_span": 8,
+       "outcome": "annihilates"
+      }
+     ],
+     "restored_to_identical": 0,
+     "rule": 110,
+     "window_len": 600
+    }
+   },
+   "rule184_alternating_domain_wall": {
+    "boundary_formula": "a(t) = 30 - t, b(t) = 40 + t (mod 80)",
+    "eventual_cycle": {
+     "cycle_hash_bits": [
+      "01010101010101010101010101010101010101010101010101010101010101010101010101010101",
+      "10101010101010101010101010101010101010101010101010101010101010101010101010101010"
+     ],
+     "cycle_is_pure_alternating_background": true,
+     "cycle_length": 2,
+     "cycle_particle_count": 40,
+     "transient_length": 35
+    },
+    "horizon": 45,
+    "interval_t0": [
+     30,
+     40
+    ],
+    "particle_count": 40,
+    "particle_count_conserved": true,
+    "piecewise_checked_steps": 20,
+    "piecewise_total_steps": 20,
+    "piecewise_two_domain_all_checked": true,
+    "ring_n": 80,
+    "rule": 184
+   },
+   "rule184_car": {
+    "direct_simulation_closed_form_check": {
+     "block_times_checked": 61,
+     "cell_comparisons": 9760,
+     "matches_closed_form": true,
+     "mismatches": 0
+    },
+    "induction_certificate": {
+     "background_word": "0",
+     "closed_form": "X_{t0+q n}[i] = B_{t0+q n}[i] XOR 1[i - d n in D0] for all n >= 0",
+     "d": 1,
+     "defect_support_t0": [
+      20
+     ],
+     "p": 1,
+     "q": 1,
+     "relative_phase_delta_mod_p": 0,
+     "residue_class_count": 1,
+     "residues_checked": [
+      {
+       "comparisons": 5,
+       "mismatches": 0,
+       "n_representative": 0,
+       "relative_phase": 0,
+       "t": 0,
+       "window": [
+        18,
+        22
+       ],
+       "window_width": 5
+      }
+     ],
+     "rule": 184,
+     "shift_per_step": 0,
+     "t0": 0,
+     "total_comparisons": 5,
+     "total_mismatches": 0,
+     "verified": true
+    },
+    "perturbation_scan": {
+     "annihilated": 1,
+     "background_word": "0",
+     "base_defect_spans_first_cycle": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "base_max_defect_span": 1,
+     "defect_positions": [
+      20
+     ],
+     "flip_positions": [
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+     ],
+     "horizon": 60,
+     "mode_width_cap": 6,
+     "outcome_counts": {
+      "annihilates": 1,
+      "bounded_other": 6
+     },
+     "perturbations": [
+      {
+       "annihilates_to_background": false,
+       "bounded_within_mode_width_cap": true,
+       "final_defect_count": 2,
+       "final_defect_span": 4,
+       "final_support": [
+        77,
+        80
+       ],
+       "flip_cell": 17,
+       "identical_trajectory": false,
+       "max_defect_span": 4,
+       "outcome": "bounded_other"
+      },
+      {
+       "annihilates_to_background": false,
+       "bounded_within_mode_width_cap": true,
+       "final_defect_count": 2,
+       "final_defect_span": 3,
+       "final_support": [
+        78,
+        80
+       ],
+       "flip_cell": 18,
+       "identical_trajectory": false,
+       "max_defect_span": 3,
+       "outcome": "bounded_other"
+      },
+      {
+       "annihilates_to_background": false,
+       "bounded_within_mode_width_cap": true,
+       "final_defect_count": 2,
+       "final_defect_span": 3,
+       "final_support": [
+        78,
+        80
+       ],
+       "flip_cell": 19,
+       "identical_trajectory": false,
+       "max_defect_span": 3,
+       "outcome": "bounded_other"
+      },
+      {
+       "annihilates_to_background": true,
+       "bounded_within_mode_width_cap": true,
+       "final_defect_count": 0,
+       "final_defect_span": 0,
+       "final_support": [],
+       "flip_cell": 20,
+       "identical_trajectory": false,
+       "max_defect_span": 0,
+       "outcome": "annihilates"
+      },
+      {
+       "annihilates_to_background": false,
+       "bounded_within_mode_width_cap": true,
+       "final_defect_count": 2,
+       "final_defect_span": 3,
+       "final_support": [
+        79,
+        81
+       ],
+       "flip_cell": 21,
+       "identical_trajectory": false,
+       "max_defect_span": 3,
+       "outcome": "bounded_other"
+      },
+      {
+       "annihilates_to_background": false,
+       "bounded_within_mode_width_cap": true,
+       "final_defect_count": 2,
+       "final_defect_span": 3,
+       "final_support": [
+        80,
+        82
+       ],
+       "flip_cell": 22,
+       "identical_trajectory": false,
+       "max_defect_span": 3,
+       "outcome": "bounded_other"
+      },
+      {
+       "annihilates_to_background": false,
+       "bounded_within_mode_width_cap": true,
+       "final_defect_count": 2,
+       "final_defect_span": 4,
+       "final_support": [
+        80,
+        83
+       ],
+       "flip_cell": 23,
+       "identical_trajectory": false,
+       "max_defect_span": 4,
+       "outcome": "bounded_other"
+      }
+     ],
+     "restored_to_identical": 0,
+     "rule": 184,
+     "single_particle_mode_restored": 0,
+     "window_len": 160
+    }
+   },
+   "rule30_spread_negative_control": {
+    "checks": 2731,
+    "defect_spans_t0_to_horizon": [
+     1,
+     3,
+     5,
+     7,
+     9,
+     11,
+     13,
+     15,
+     17,
+     19,
+     21,
+     23,
+     25,
+     27,
+     29,
+     31,
+     33,
+     35,
+     37,
+     39,
+     41,
+     43,
+     45,
+     47,
+     49,
+     51,
+     53,
+     55,
+     57,
+     59,
+     61
+    ],
+    "diagnostic_only": true,
+    "horizon": 30,
+    "max_d": 6,
+    "max_q": 6,
+    "rigid_candidates": [],
+    "spans_match_2t_plus_1": true,
+    "window_len": 160
+   },
+   "separating_composite_stage_a": {
+    "charge_sum_mod_p": 0,
+    "checkpoint_times": [
+     0,
+     84,
+     168,
+     252,
+     336,
+     420
+    ],
+    "defect_counts_match": true,
+    "left_interface_charge": 8,
+    "left_velocity": "-1/2",
+    "observed_defect_counts": {
+     "0": 11,
+     "168": 123,
+     "252": 179,
+     "336": 235,
+     "420": 291,
+     "84": 67
+    },
+    "piecewise_formula_failures": 0,
+    "right_interface_charge": 6,
+    "right_velocity": "2/3",
+    "ring_row_sha256_t0": "08ac3fb98e9fdc97bb43fd29222ae5dc08cfbb3a8ce25f4b07eb97e0635e7bbe",
+    "ring_row_sha256_t420": "9b9f7c72e85053b66799ce052cc587a80d58963b69f20788e8d74d46f68796f1",
+    "ring_size": 1120
+   }
+  },
+  "rule184_block_cybernetics": {
+   "accepting_mode": [
+    1,
+    2
+   ],
+   "accepting_mode_description": "exactly one car in the two-cell block (states 01 and 10)",
+   "actuator_channels": {
+    "0": {
+     "kind": "state_controlled",
+     "state_dependent": true
+    },
+    "1": {
+     "kind": "state_controlled",
+     "state_dependent": true
+    }
+   },
+   "constant_inputs_maintaining_A_without_sensing": [
+    1
+   ],
+   "environment_dependency": {
+    "accepting_states": [
+     1,
+     2
+    ],
+    "background_input": 0,
+    "invariance_violations": [
+     {
+      "next_state": 0,
+      "state": 2
+     }
+    ],
+    "invariant_under_background": false,
+    "min_perturbation_hamming_weight": 0,
+    "min_perturbation_witness_count": 1,
+    "min_perturbation_witnesses": [
+     {
+      "changed_ports": [],
+      "input": 0,
+      "next_state": 0,
+      "state": 2
+     }
+    ],
+    "single_port_perturbations": {
+     "0": {
+      "input": 1,
+      "pushes_out": false,
+      "witnesses": []
+     },
+     "1": {
+      "input": 2,
+      "pushes_out": false,
+      "witnesses": []
+     }
+    }
+   },
+   "machine_description": "2-cell Rule-184 block; state = block word (cell0 | cell1<<1); input bits = (left boundary neighbour, right boundary neighbour); Moore readout = current block word",
+   "memory": {
+    "excess_memory_bits": 0,
+    "finite_horizon_classes": {
+     "1": 4,
+     "2": 4,
+     "3": 4
+    },
+    "hidden_memory": false,
+    "q_eventual": 4,
+    "q_io_signature_classes": 4,
+    "state_bits_eventual": 2,
+    "state_bits_io": 2
+   },
+   "open_loop_by_constant_input": {
+    "0": {
+     "all_states_enter_A_within_3": false,
+     "invariant_on_A": false,
+     "per_state": {
+      "0": {
+       "enters_A": false,
+       "stays_in_A": false,
+       "trajectory": [
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      "1": {
+       "enters_A": true,
+       "stays_in_A": false,
+       "trajectory": [
+        1,
+        2,
+        0,
+        0
+       ]
+      },
+      "2": {
+       "enters_A": true,
+       "stays_in_A": false,
+       "trajectory": [
+        2,
+        0,
+        0,
+        0
+       ]
+      },
+      "3": {
+       "enters_A": true,
+       "stays_in_A": false,
+       "trajectory": [
+        3,
+        1,
+        2,
+        0
+       ]
+      }
+     }
+    },
+    "1": {
+     "all_states_enter_A_within_3": true,
+     "invariant_on_A": true,
+     "per_state": {
+      "0": {
+       "enters_A": true,
+       "stays_in_A": false,
+       "trajectory": [
+        0,
+        1,
+        2,
+        1
+       ]
+      },
+      "1": {
+       "enters_A": true,
+       "stays_in_A": true,
+       "trajectory": [
+        1,
+        2,
+        1,
+        2
+       ]
+      },
+      "2": {
+       "enters_A": true,
+       "stays_in_A": true,
+       "trajectory": [
+        2,
+        1,
+        2,
+        1
+       ]
+      },
+      "3": {
+       "enters_A": true,
+       "stays_in_A": false,
+       "trajectory": [
+        3,
+        1,
+        2,
+        1
+       ]
+      }
+     }
+    },
+    "2": {
+     "all_states_enter_A_within_3": false,
+     "invariant_on_A": true,
+     "per_state": {
+      "0": {
+       "enters_A": false,
+       "stays_in_A": false,
+       "trajectory": [
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      "1": {
+       "enters_A": true,
+       "stays_in_A": true,
+       "trajectory": [
+        1,
+        2,
+        2,
+        2
+       ]
+      },
+      "2": {
+       "enters_A": true,
+       "stays_in_A": true,
+       "trajectory": [
+        2,
+        2,
+        2,
+        2
+       ]
+      },
+      "3": {
+       "enters_A": false,
+       "stays_in_A": false,
+       "trajectory": [
+        3,
+        3,
+        3,
+        3
+       ]
+      }
+     }
+    },
+    "3": {
+     "all_states_enter_A_within_3": false,
+     "invariant_on_A": false,
+     "per_state": {
+      "0": {
+       "enters_A": true,
+       "stays_in_A": false,
+       "trajectory": [
+        0,
+        1,
+        2,
+        3
+       ]
+      },
+      "1": {
+       "enters_A": true,
+       "stays_in_A": false,
+       "trajectory": [
+        1,
+        2,
+        3,
+        3
+       ]
+      },
+      "2": {
+       "enters_A": true,
+       "stays_in_A": false,
+       "trajectory": [
+        2,
+        3,
+        3,
+        3
+       ]
+      },
+      "3": {
+       "enters_A": false,
+       "stays_in_A": false,
+       "trajectory": [
+        3,
+        3,
+        3,
+        3
+       ]
+      }
+     }
+    }
+   },
+   "open_loop_constant_input_works_without_sensing": true,
+   "regulation_policy_searches": {
+    "left_bit": {
+     "first_valid_policy": {
+      "all_enter_within_k": true,
+      "all_invariant": true,
+      "invariance_checks": [
+       {
+        "in_A": true,
+        "next_state": 2,
+        "state": 1
+       },
+       {
+        "in_A": true,
+        "next_state": 1,
+        "state": 2
+       }
+      ],
+      "policy_inputs": [
+       1,
+       0
+      ],
+      "policy_map": {
+       "0": 1,
+       "1": 0
+      },
+      "policy_outputs": [
+       0,
+       1
+      ],
+      "state_table": {
+       "0": {
+        "enters_A_in_steps": 1,
+        "input": 1,
+        "next_state": 1,
+        "readout": 0
+       },
+       "1": {
+        "enters_A_in_steps": 0,
+        "input": 0,
+        "next_state": 2,
+        "readout": 1
+       },
+       "2": {
+        "enters_A_in_steps": 0,
+        "input": 1,
+        "next_state": 1,
+        "readout": 0
+       },
+       "3": {
+        "enters_A_in_steps": 1,
+        "input": 0,
+        "next_state": 1,
+        "readout": 1
+       }
+      }
+     },
+     "input_space": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "output_space": [
+      0,
+      1
+     ],
+     "policies_enumerated": 16,
+     "policy_cap": 100000,
+     "policy_space_size": 16,
+     "search_exhaustive": true,
+     "valid_constant_inputs_without_sensing": [
+      1
+     ],
+     "valid_policy_count": 2
+    },
+    "parity": {
+     "first_valid_policy": {
+      "all_enter_within_k": true,
+      "all_invariant": true,
+      "invariance_checks": [
+       {
+        "in_A": true,
+        "next_state": 2,
+        "state": 1
+       },
+       {
+        "in_A": true,
+        "next_state": 1,
+        "state": 2
+       }
+      ],
+      "policy_inputs": [
+       1,
+       1
+      ],
+      "policy_map": {
+       "0": 1,
+       "1": 1
+      },
+      "policy_outputs": [
+       0,
+       1
+      ],
+      "state_table": {
+       "0": {
+        "enters_A_in_steps": 1,
+        "input": 1,
+        "next_state": 1,
+        "readout": 0
+       },
+       "1": {
+        "enters_A_in_steps": 0,
+        "input": 1,
+        "next_state": 2,
+        "readout": 1
+       },
+       "2": {
+        "enters_A_in_steps": 0,
+        "input": 1,
+        "next_state": 1,
+        "readout": 1
+       },
+       "3": {
+        "enters_A_in_steps": 1,
+        "input": 1,
+        "next_state": 1,
+        "readout": 0
+       }
+      }
+     },
+     "input_space": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "output_space": [
+      0,
+      1
+     ],
+     "policies_enumerated": 16,
+     "policy_cap": 100000,
+     "policy_space_size": 16,
+     "search_exhaustive": true,
+     "valid_constant_inputs_without_sensing": [
+      1
+     ],
+     "valid_policy_count": 2
+    },
+    "right_bit": {
+     "first_valid_policy": {
+      "all_enter_within_k": true,
+      "all_invariant": true,
+      "invariance_checks": [
+       {
+        "in_A": true,
+        "next_state": 2,
+        "state": 1
+       },
+       {
+        "in_A": true,
+        "next_state": 1,
+        "state": 2
+       }
+      ],
+      "policy_inputs": [
+       1,
+       1
+      ],
+      "policy_map": {
+       "0": 1,
+       "1": 1
+      },
+      "policy_outputs": [
+       0,
+       1
+      ],
+      "state_table": {
+       "0": {
+        "enters_A_in_steps": 1,
+        "input": 1,
+        "next_state": 1,
+        "readout": 0
+       },
+       "1": {
+        "enters_A_in_steps": 0,
+        "input": 1,
+        "next_state": 2,
+        "readout": 0
+       },
+       "2": {
+        "enters_A_in_steps": 0,
+        "input": 1,
+        "next_state": 1,
+        "readout": 1
+       },
+       "3": {
+        "enters_A_in_steps": 1,
+        "input": 1,
+        "next_state": 1,
+        "readout": 1
+       }
+      }
+     },
+     "input_space": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "output_space": [
+      0,
+      1
+     ],
+     "policies_enumerated": 16,
+     "policy_cap": 100000,
+     "policy_space_size": 16,
+     "search_exhaustive": true,
+     "valid_constant_inputs_without_sensing": [
+      1
+     ],
+     "valid_policy_count": 2
+    },
+    "word": {
+     "first_valid_policy": {
+      "all_enter_within_k": true,
+      "all_invariant": true,
+      "invariance_checks": [
+       {
+        "in_A": true,
+        "next_state": 2,
+        "state": 1
+       },
+       {
+        "in_A": true,
+        "next_state": 1,
+        "state": 2
+       }
+      ],
+      "policy_inputs": [
+       1,
+       0,
+       1,
+       0
+      ],
+      "policy_map": {
+       "0": 1,
+       "1": 0,
+       "2": 1,
+       "3": 0
+      },
+      "policy_outputs": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "state_table": {
+       "0": {
+        "enters_A_in_steps": 1,
+        "input": 1,
+        "next_state": 1,
+        "readout": 0
+       },
+       "1": {
+        "enters_A_in_steps": 0,
+        "input": 0,
+        "next_state": 2,
+        "readout": 1
+       },
+       "2": {
+        "enters_A_in_steps": 0,
+        "input": 1,
+        "next_state": 1,
+        "readout": 2
+       },
+       "3": {
+        "enters_A_in_steps": 1,
+        "input": 0,
+        "next_state": 1,
+        "readout": 3
+       }
+      }
+     },
+     "input_space": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "output_space": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "policies_enumerated": 256,
+     "policy_cap": 100000,
+     "policy_space_size": 256,
+     "search_exhaustive": true,
+     "valid_constant_inputs_without_sensing": [
+      1
+     ],
+     "valid_policy_count": 32
+    }
+   },
+   "sensor_channels": {
+    "0": {
+     "differ_step": 1,
+     "is_sensor": true
+    },
+    "1": {
+     "differ_step": 1,
+     "is_sensor": true
+    }
+   },
+   "sensor_witnesses": {
+    "0": {
+     "differ_step": 1,
+     "is_sensor": true,
+     "witness": {
+      "continuation": [
+       0
+      ],
+      "state": 0,
+      "trace_u": [
+       0,
+       0
+      ],
+      "trace_u_prime": [
+       0,
+       1
+      ],
+      "u": 0,
+      "u_prime": 1
+     }
+    },
+    "1": {
+     "differ_step": 1,
+     "is_sensor": true,
+     "witness": {
+      "continuation": [
+       0
+      ],
+      "state": 2,
+      "trace_u": [
+       2,
+       0
+      ],
+      "trace_u_prime": [
+       2,
+       2
+      ],
+      "u": 0,
+      "u_prime": 2
+     }
+    }
+   },
+   "states": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "zero_input_open_loop_fails": true
+  },
+  "self_modification": {
+   "input_alphabet": [
+    0,
+    1
+   ],
+   "input_sequences_checked": 32,
+   "input_sequences_with_same_program_timing": 32,
+   "negative_control_fixed_program_switches": 0,
+   "negative_control_zero_self_modification": true,
+   "program_dynamics_input_independent": true,
+   "program_laws_differ": true,
+   "program_sequence_all_ones": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "self_modification_step": 3,
+   "start_state": [
+    "p0",
+    0
+   ],
+   "states": [
+    [
+     "p0",
+     0
+    ],
+    [
+     "p0",
+     1
+    ],
+    [
+     "p0",
+     2
+    ],
+    [
+     "p1",
+     0
+    ],
+    [
+     "p1",
+     1
+    ]
+   ],
+   "switch_steps": [
+    3
+   ],
+   "trajectory_all_ones": [
+    [
+     "p0",
+     0
+    ],
+    [
+     "p0",
+     1
+    ],
+    [
+     "p0",
+     2
+    ],
+    [
+     "p1",
+     0
+    ],
+    [
+     "p1",
+     1
+    ],
+    [
+     "p1",
+     1
+    ],
+    [
+     "p1",
+     1
+    ]
+   ],
+   "transition_law_differing_entries": 5
+  },
+  "self_reproduction": {
+   "mass_multiplicity_obstruction": {
+    "can_reach_two_copies_by_mass_balance": false,
+    "can_reach_two_copies_mult_increasing_mass_balanced": false,
+    "can_reach_two_copies_multiplicity_nonincreasing": false,
+    "mass_balance_pair_checks": 196,
+    "mass_balance_pair_failures": 0,
+    "mass_balanced_outputs_from_single_X": [
+     [
+      "X"
+     ],
+     [
+      "R"
+     ]
+    ],
+    "masses": {
+     "R": 1,
+     "X": 1
+    },
+    "mult_increasing_mass_balanced_outputs_from_single_X": [],
+    "multisets_enumerated": 14,
+    "nonincreasing_outputs_from_single_X": [
+     [
+      "X"
+     ],
+     [
+      "R"
+     ]
+    ],
+    "obstructions_hold": true,
+    "resource_bfs_reached": [
+     [
+      "X",
+      "R"
+     ],
+     [
+      "X",
+      "X"
+     ]
+    ],
+    "resource_bfs_transitions": [
+     {
+      "from": [
+       "X",
+       "R"
+      ],
+      "step": 1,
+      "to": [
+       "X",
+       "X"
+      ]
+     }
+    ],
+    "resource_reaches_two_copies": true,
+    "resource_rule": [
+     [
+      "X",
+      "R"
+     ],
+     [
+      "X",
+      "X"
+     ]
+    ],
+    "resource_rule_mass_balanced": true,
+    "single_copy_state": [
+     "X"
+    ],
+    "species": [
+     "X",
+     "R"
+    ]
+   },
+   "modular_charge_obstruction": {
+    "checks": 81,
+    "condition": "(n - m) * q == 0 mod p for m copies -> n copies of charge q",
+    "p14_nonzero_charge_single_copy_duplication_impossible": true,
+    "p14_single_copy_duplication_allowed_charges": [
+     0
+    ],
+    "table": {
+     "14": [
+      {
+       "allowed_charges": [
+        0
+       ],
+       "allows_nonzero_charge": false,
+       "m": 1,
+       "n": 2
+      },
+      {
+       "allowed_charges": [
+        0,
+        7
+       ],
+       "allows_nonzero_charge": true,
+       "m": 1,
+       "n": 3
+      },
+      {
+       "allowed_charges": [
+        0
+       ],
+       "allows_nonzero_charge": false,
+       "m": 2,
+       "n": 3
+      }
+     ],
+     "2": [
+      {
+       "allowed_charges": [
+        0
+       ],
+       "allows_nonzero_charge": false,
+       "m": 1,
+       "n": 2
+      },
+      {
+       "allowed_charges": [
+        0,
+        1
+       ],
+       "allows_nonzero_charge": true,
+       "m": 1,
+       "n": 3
+      },
+      {
+       "allowed_charges": [
+        0
+       ],
+       "allows_nonzero_charge": false,
+       "m": 2,
+       "n": 3
+      }
+     ],
+     "4": [
+      {
+       "allowed_charges": [
+        0
+       ],
+       "allows_nonzero_charge": false,
+       "m": 1,
+       "n": 2
+      },
+      {
+       "allowed_charges": [
+        0,
+        2
+       ],
+       "allows_nonzero_charge": true,
+       "m": 1,
+       "n": 3
+      },
+      {
+       "allowed_charges": [
+        0
+       ],
+       "allows_nonzero_charge": false,
+       "m": 2,
+       "n": 3
+      }
+     ],
+     "7": [
+      {
+       "allowed_charges": [
+        0
+       ],
+       "allows_nonzero_charge": false,
+       "m": 1,
+       "n": 2
+      },
+      {
+       "allowed_charges": [
+        0
+       ],
+       "allows_nonzero_charge": false,
+       "m": 1,
+       "n": 3
+      },
+      {
+       "allowed_charges": [
+        0
+       ],
+       "allows_nonzero_charge": false,
+       "m": 2,
+       "n": 3
+      }
+     ]
+    }
+   },
+   "rule184_particle_number_obstruction": {
+    "local_identity": "f_184(l,c,h) - c = l - l*c + c*h - c",
+    "local_identity_failures": 0,
+    "max_n": 8,
+    "obstruction_holds": true,
+    "open_line_loss_identity_failures": 0,
+    "open_line_states_checked": 126,
+    "ring_conservation_failures": 0,
+    "ring_states_checked": 510,
+    "single_particle_failures": 0,
+    "single_particle_states_checked": 36
+   },
+   "rule90_duplication_scan": {
+    "bit_characterisation": [
+     18,
+     26,
+     50,
+     58,
+     82,
+     90,
+     114,
+     122,
+     146,
+     154,
+     178,
+     186,
+     210,
+     218,
+     242,
+     250
+    ],
+    "bit_characterisation_matches_scan": true,
+    "duplicating_rule_count": 16,
+    "duplicating_rules": [
+     18,
+     26,
+     50,
+     58,
+     82,
+     90,
+     114,
+     122,
+     146,
+     154,
+     178,
+     186,
+     210,
+     218,
+     242,
+     250
+    ],
+    "initial_word": "000010000",
+    "padding": 4,
+    "rule90_duplicates_in_one_step": true,
+    "rule90_one_counts": [
+     1,
+     2,
+     2,
+     4
+    ],
+    "rule90_positions": [
+     [
+      4
+     ],
+     [
+      3,
+      5
+     ],
+     [
+      2,
+      6
+     ],
+     [
+      1,
+      3,
+      5,
+      7
+     ]
+    ],
+    "rule90_rows": [
+     "000010000",
+     "000101000",
+     "001000100",
+     "010101010"
+    ],
+    "rules_scanned": 256,
+    "window_width": 9
+   },
+   "rule90_lucas_closed_form": {
+    "center": 45,
+    "closed_form": "F_90^t(1 at p)[i] = 1 iff i = p + 2k - t and k is a bit-submask of t",
+    "horizon": 32,
+    "matches_lucas_closed_form": true,
+    "mismatches": 0,
+    "time_steps_checked": 33,
+    "window": 90
+   },
+   "stage_a_self_constructing_witness_charges": {
+    "all_charge_balanced": true,
+    "charge_checks": 4,
+    "charge_failures": 0,
+    "witness_count": 4,
+    "witnesses": [
+     {
+      "charge_balanced": true,
+      "duplicated_species_charge": [
+       2
+      ],
+      "experiment_id": "R110-round1-exp0256",
+      "incoming_charge_sum_mod_p": 10,
+      "incoming_counts": {
+       "R110-I-8daef6ce84d2": 1,
+       "R110-I-ac19a3d60b1b": 1,
+       "R110-I-c841871a0878": 1
+      },
+      "outgoing_charge_sum_mod_p": 10,
+      "outgoing_counts": {
+       "R110-I-ac19a3d60b1b": 2,
+       "R110-I-ad0723260fe9": 1
+      },
+      "species_multiplied": [
+       "R110-I-ac19a3d60b1b"
+      ]
+     },
+     {
+      "charge_balanced": true,
+      "duplicated_species_charge": [
+       4
+      ],
+      "experiment_id": "R110-round1-exp0260",
+      "incoming_charge_sum_mod_p": 8,
+      "incoming_counts": {
+       "R110-I-07dbafa7275e": 1,
+       "R110-I-9e8668668a26": 1,
+       "R110-I-ac19a3d60b1b": 1
+      },
+      "outgoing_charge_sum_mod_p": 8,
+      "outgoing_counts": {
+       "R110-I-9e8668668a26": 2
+      },
+      "species_multiplied": [
+       "R110-I-9e8668668a26"
+      ]
+     },
+     {
+      "charge_balanced": true,
+      "duplicated_species_charge": [
+       2
+      ],
+      "experiment_id": "R110-round2-exp0581",
+      "incoming_charge_sum_mod_p": 10,
+      "incoming_counts": {
+       "R110-I-8daef6ce84d2": 1,
+       "R110-I-ac19a3d60b1b": 1,
+       "R110-I-c841871a0878": 1
+      },
+      "outgoing_charge_sum_mod_p": 10,
+      "outgoing_counts": {
+       "R110-I-ac19a3d60b1b": 2,
+       "R110-I-ad0723260fe9": 1
+      },
+      "species_multiplied": [
+       "R110-I-ac19a3d60b1b"
+      ]
+     },
+     {
+      "charge_balanced": true,
+      "duplicated_species_charge": [
+       4
+      ],
+      "experiment_id": "R110-round2-exp0585",
+      "incoming_charge_sum_mod_p": 8,
+      "incoming_counts": {
+       "R110-I-07dbafa7275e": 1,
+       "R110-I-9e8668668a26": 1,
+       "R110-I-ac19a3d60b1b": 1
+      },
+      "outgoing_charge_sum_mod_p": 8,
+      "outgoing_counts": {
+       "R110-I-9e8668668a26": 2
+      },
+      "species_multiplied": [
+       "R110-I-9e8668668a26"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "limitations": [
+  "All Stage-A panel counts are exact observations inside the committed Stage-A caps; no asymptotic claim is implied.",
+  "The Rule-110 pure-shift background word is taken from Stage-A data and certified locally as the declared pure-shift phase; background selection is a declared policy, not intrinsic.",
+  "All-time persistence certificates are exact for the declared infinite pure-shift background and the declared compact defect support; they are not claims about arbitrary configurations.",
+  "Single-bit perturbation scans are bounded finite scans over declared cells and horizons and do not prove no error-correcting structure exists at other sizes.",
+  "The regulation policy is found on a declared 2-cell Rule-184 block transducer with declared readouts; it is not a general controller synthesis theorem for arbitrary CA objects. In this tiny block the constant open-loop boundary input u=1 (left=1, right=0) also maintains A and drives every state into A within 1 step, so sensing is a verified channel property but is not necessary for regulation here.",
+  "Self-modification is operationalized on a declared finite program-indexed machine with no external program port; the chemistry-side coarse template-class count uses a declared observable equivalence (kind, charge, q, e) and is not an identity of physical objects.",
+  "The 21-species self-sustaining core is computed exactly on the committed resolved reaction records inside Stage-A caps; unresolved entries are excluded and the core is not a global chemistry claim.",
+  "No biological reproduction, agency, universal computation or physical-constant claim is made."
+ ],
+ "negative_controls": {
+  "constant_open_loop_inputs_maintain_mode_without_sensing": [
+   1
+  ],
+  "fixed_program_machine_zero_self_modification": true,
+  "rule30_no_bound_state_within_caps": true,
+  "single_bit_perturbations_restore_modes": {
+   "rule110_glider": 0,
+   "rule184_car": 0
+  },
+  "truncated_width_cap_not_global_closure": true,
+  "unresolved_rows_excluded_from_charge_check": true,
+  "vacuous_panel_rules": [
+   0,
+   8,
+   22,
+   30,
+   45,
+   90,
+   255
+  ],
+  "zero_background_open_loop_block_regulation_fails": true
+ },
+ "owner": "round13-cybernetics",
+ "round": 13,
+ "stage_a_provenance": {
+  "closure_chemistry_primary": {
+   "background": {
+    "L": 7,
+    "p": 14,
+    "p_max": 14,
+    "pure_shift_classes_within_p_max": 5,
+    "s": 10,
+    "signed_s": -4,
+    "word": "00010011011111"
+   },
+   "classification_closure_status": "capped_open",
+   "classification_primary_class": "combinatorial_chemistry_within_caps",
+   "experiments_total": 1757,
+   "grammar_vs_molecule_count": {
+    "composite_species_count": 25,
+    "distinct_productive_reaction_rules": 131,
+    "elementary_species_count": 19,
+    "generating_grammar_size": 150,
+    "species_total": 44
+   },
+   "rounds_summary": [
+    {
+     "cap_truncated": false,
+     "conservation": {
+      "charge_checks": 178,
+      "charge_conservation_failures": 0,
+      "nullity_over_GF2": 2,
+      "nullity_over_Q": 1,
+      "resolved_rows": 178
+     },
+     "experiments_run": 266,
+     "new_species_count": 13,
+     "outcome_class_counts": {
+      "annihilation": 2,
+      "composite_bound": 2,
+      "domain_interface": 112,
+      "emergent_known": 62,
+      "unresolved": 88
+     },
+     "round": 1
+    },
+    {
+     "cap_truncated": false,
+     "conservation": {
+      "charge_checks": 412,
+      "charge_conservation_failures": 0,
+      "nullity_over_GF2": 1,
+      "nullity_over_Q": 0,
+      "resolved_rows": 412
+     },
+     "experiments_run": 591,
+     "new_species_count": 11,
+     "outcome_class_counts": {
+      "annihilation": 5,
+      "composite_bound": 2,
+      "domain_interface": 242,
+      "emergent_known": 162,
+      "emergent_new": 1,
+      "unresolved": 179
+     },
+     "round": 2
+    },
+    {
+     "cap_truncated": true,
+     "conservation": {
+      "charge_checks": 668,
+      "charge_conservation_failures": 0,
+      "nullity_over_GF2": 2,
+      "nullity_over_Q": 1,
+      "resolved_rows": 668
+     },
+     "experiments_run": 900,
+     "new_species_count": 1,
+     "outcome_class_counts": {
+      "annihilation": 6,
+      "domain_interface": 478,
+      "emergent_known": 184,
+      "unresolved": 232
+     },
+     "round": 3
+    }
+   ],
+   "rule": 110,
+   "self_constructing_witness_count": 4,
+   "species_kind_counts": {
+    "interface": 33,
+    "molecule": 11
+   },
+   "species_total": 44
+  },
+  "closure_chemistry_ring1120_witness": {
+   "charge_sum_mod_p": 0,
+   "checkpoint_times": [
+    0,
+    84,
+    168,
+    252,
+    336,
+    420
+   ],
+   "defect_counts_match": true,
+   "left_interface_charge": 8,
+   "left_velocity": "-1/2",
+   "observed_defect_counts": {
+    "0": 11,
+    "168": 123,
+    "252": 179,
+    "336": 235,
+    "420": 291,
+    "84": 67
+   },
+   "piecewise_formula_failures": 0,
+   "right_interface_charge": 6,
+   "right_velocity": "2/3",
+   "ring_row_sha256_t0": "08ac3fb98e9fdc97bb43fd29222ae5dc08cfbb3a8ce25f4b07eb97e0635e7bbe",
+   "ring_row_sha256_t420": "9b9f7c72e85053b66799ce052cc587a80d58963b69f20788e8d74d46f68796f1",
+   "ring_size": 1120
+  },
+  "closure_theory_rule110_certificate_summary": {
+   "entries_total": 544,
+   "partial_closure_size": 10,
+   "resolved_entries": 334,
+   "table_species_count": 7,
+   "undeclared_pair_count": 5,
+   "unresolved_entries": 210
+  },
+  "closure_theory_rule184_closed": true,
+  "closure_theory_rule54_closure": {
+   "entries_total": 10,
+   "partial_closure_added": [
+    "R54-N01"
+   ]
+  },
+  "closure_theory_summary": {
+   "checks_failed": 0,
+   "checks_total": 38,
+   "cnf_grammars_checked": 1024,
+   "eca_duplicating_rules": 16,
+   "grammars_n3_checked": 19683,
+   "rule110_partial_closure_size": 10,
+   "rule110_undeclared_pairs": 5,
+   "rule110_unresolved_entries": 210,
+   "theorems": 14
+  },
+  "intrinsic_id_witnesses": {
+   "r110_glider_a_construction": "ether tiled on 280-ring; block 0111 at cells 152..155",
+   "r110_glider_a_horizon": 30,
+   "r110_glider_a_n": 280,
+   "r110_glider_a_reference_biased_max_defect": 5,
+   "r110_glider_kinematics": {
+    "charges": {
+     "left_wall_Q": 6,
+     "p": 14,
+     "right_wall_Q": 8,
+     "sum_mod_p": 0
+    },
+    "gap_length_histogram": {
+     "0": 429
+    },
+    "inner_domain_lengths_at_0_84_420": [
+     19,
+     117,
+     509
+    ],
+    "interpretation": "two same-orbit phase interfaces bounding an intermediate phase domain; charges 6 and 8 sum to 0 mod 14; the intermediate domain grows at 7/6 per step, so the pair is a separating composite (not a bound state); the boundary cut lies anywhere in the overlap interval, so only the charge and the rational velocity are invariant",
+    "left_boundary_best_exact_recurrence": {
+     "d": -2,
+     "mismatches": 0,
+     "q": 4
+    },
+    "left_internal_domain_growth_rate_exact": "7/6",
+    "left_velocity": "-1/2",
+    "n_steps_checked": 429,
+    "outer_domain_lengths_at_0_84_420": [
+     1098,
+     1000,
+     608
+    ],
+    "overlap_length_histogram": {
+     "1": 36,
+     "2": 72,
+     "3": 107,
+     "4": 107,
+     "5": 71,
+     "6": 36
+    },
+    "right_boundary_best_exact_recurrence": {
+     "d": 2,
+     "mismatches": 0,
+     "q": 3
+    },
+    "right_velocity": "2/3"
+   }
+  },
+  "provenance": {
+   "closure_chemistry": {
+    "bytes": 2137043,
+    "path": "experiments/round13_closure_chemistry/data/results.json",
+    "sha256": "9a68b88c09d4c6becc900b27fac5b82084e9367d31af1807f2f8d8e35183376c"
+   },
+   "closure_theory": {
+    "bytes": 48471,
+    "path": "experiments/round13_closure_theory/data/results.json",
+    "sha256": "a05fd6dc6289457087aa2f3c02044f8095e0ab8ab3a4ae34ab936cf342b327d9"
+   },
+   "intrinsic_id": {
+    "bytes": 166213,
+    "path": "experiments/round13_intrinsic_id/data/results.json",
+    "sha256": "aa198d12c931ab1786cd854054b2755899f2299d9281806c8a9ff487750df770"
+   },
+   "refdom_discovery": {
+    "bytes": 460944,
+    "path": "experiments/round13_refdom_discovery/data/results.json",
+    "sha256": "545fc6534e8b793a6e5417194ba653083138ee0294dc7be4163843fb1499b8cb"
+   },
+   "round11_conserved": {
+    "bytes": 897379,
+    "path": "experiments/round11_conserved/data/results.json",
+    "sha256": "092943312117ab09367a2f944d2fd83a8fd2a7974466a2d247dee886dfa4c948"
+   },
+   "round11_intrinsic_boundaries": {
+    "bytes": 279839,
+    "path": "experiments/round11_intrinsic_boundaries/data/results.json",
+    "sha256": "e59794a8ad3245ee50600638fadff20e40737819518ec5549b22570edf3bc936"
+   },
+   "topo_charges": {
+    "bytes": 92749,
+    "path": "experiments/round13_topo_charges/data/results.json",
+    "sha256": "36589dab8cd531ca702fa72d5fe16ac0f3318d84b0ddfcafc9fec98a72517342"
+   }
+  },
+  "refdom_discovery_summary": {
+   "panel_segmentation_checks": 37645,
+   "panel_segmentation_failures": 0,
+   "witness110_charge_sum_mod_p": 0,
+   "witness110_charges": [
+    8,
+    6
+   ],
+   "witness110_segmentation_checks": 472362,
+   "witness110_segmentation_failures": 0
+  },
+  "round11_baselines": {
+   "round11_conserved_has_microscopic": true,
+   "round11_intrinsic_boundaries_has_checks": true
+  },
+  "topo_charges_rule110_witness_summary": {
+   "charges": {
+    "balanced_lift_sum": 0,
+    "balanced_representatives": [
+     6,
+     -6
+    ],
+    "left_interface": 6,
+    "raw_lift_sum": 14,
+    "right_interface": 8,
+    "sum_mod_p": 0
+   },
+   "horizon": 420,
+   "left_boundary_engine": {
+    "a(t+2)-a(t)": -1,
+    "e": -1,
+    "ether_frame_residue_mod_p": 7,
+    "q": 2,
+    "velocity": "-1/2"
+   },
+   "piecewise_exact_all_t": true,
+   "right_boundary_engine": {
+    "b(t+3)-b(t)": 2,
+    "e": 2,
+    "ether_frame_residue_mod_p": 0,
+    "q": 3,
+    "velocity": "2/3"
+   },
+   "ring_size": 1120
+  },
+  "topo_charges_rule184_alternating": {
+   "background": {
+    "L": 2,
+    "is_minimal_period": true,
+    "minimal_spatial_period": 2,
+    "one_step_equals_shift": true,
+    "p": 2,
+    "phase_formula_checks": 2,
+    "phase_formula_failures": 0,
+    "rule": 184,
+    "s_raw": 1,
+    "s_signed_balanced": 1,
+    "temporal_period_from_p_s": 2,
+    "temporal_period_matches": true,
+    "verified": true,
+    "word": "01"
+   },
+   "charges": {
+    "left_interface": 1,
+    "right_interface": 1,
+    "sum_mod_p": 0
+   },
+   "clean_horizon": 19,
+   "clean_piecewise_checks": 20,
+   "clean_piecewise_failures": 0,
+   "particle_count_conserved_all_checked": true,
+   "particle_count_value_ring": 40,
+   "ring_size": 80
+  }
+ },
+ "summary": {
+  "catalytic_autocatalytic_counts": {
+   "autocatalytic": 4,
+   "catalytic": 42,
+   "catalytic_synthesis": 40
+  },
+  "checks_failed": 0,
+  "checks_total": 49,
+  "level2_classes": {
+   "ballistic_no_reaction": 3,
+   "open_growing_combinatorial": 1,
+   "vacuum_no_species": 7,
+   "weak_partial_fixed_point": 1
+  },
+  "panel_classification_agreement": "12/12",
+  "persistent_modes_verified": {
+   "rule110_glider": true,
+   "rule184_car": true
+  },
+  "reaction_network_distinct_rules": 256,
+  "reaction_network_self_sustaining_core_size": 21,
+  "regulation_valid_policies": {
+   "left_bit": 2,
+   "parity": 2,
+   "right_bit": 2,
+   "word": 32
+  },
+  "rule90_duplicating_rules": 16
+ },
+ "three_level_programme": {
+  "level_III_cybernetics": {
+   "achieved": "exact sensor/actuator/memory channels; exhaustive regulation policy on a declared 2-cell Rule-184 block for word and 1-bit readouts; all-time persistence certificates for the Rule-184 car and Rule-110 glider; exact self-modification machine; exact self-reproduction construction and three obstructions",
+   "not_achieved_or_refuted": "no autonomous restoration of the persistent modes under single-bit lattice perturbations without actuation; on the declared 2-cell block the constant open-loop boundary input u=1 already maintains/restores the accepting mode, so sensing is a verified channel property but not necessary for regulation there; no general self-reproducing glider/composite construction was found; no biological/agency/universal-computation claim",
+   "operational_notions": {
+    "actuation": "exact state-controlled/feedthrough/constant output-port classification",
+    "persistent_self_maintenance": "all-time induction certificate for a localized defect on a pure-shift background, plus bounded single-bit perturbation scans",
+    "regulation_or_maintenance": "exhaustive deterministic output->input policy search certifying invariance and entry into a declared accepting mode within k_enter steps",
+    "self_modification": "internally triggered program-index switch in a finite program-indexed machine with no external program port",
+    "self_reproduction": "Rule-90 single-cell duplication construction, Rule-184 particle-number obstruction, modular charge obstruction, mass/multiplicity obstruction",
+    "sensing": "exact input-port sensor decision with delay in a declared finite transducer"
+   },
+   "witnessed_in": [
+    "level3_cybernetics.canonical_transducer_controls",
+    "level3_cybernetics.persistent_modes",
+    "level3_cybernetics.rule184_block_cybernetics",
+    "level3_cybernetics.self_modification",
+    "level3_cybernetics.self_reproduction"
+   ]
+  },
+  "level_II_effective_chemistry": {
+   "achieved": "finite reaction network with composites, non-deterministic grammar, catalysis/autocatalysis, a closed 21-species self-sustaining core inside committed caps, and cross-panel classification",
+   "not_claimed": "no asymptotic chemistry, no exhaustive species closure, no global fixed point beyond declared caps",
+   "operational_notions": {
+    "catalysis_and_templating": "input species retained in output (catalytic), autocatalytic if multiplicity grows, catalytic synthesis if a new species also appears",
+    "composite_formation": "products of resolved reactions; elementary species are origin=seed",
+    "generative_grammar_vs_species_count": "grammar size g = |elementary| + |distinct productive rules| reported separately from |V|",
+    "reaction_network": "partial relation on input multisets -> output multisets from resolved experiments",
+    "self_sustaining_core": "greatest subset S where every species has a resolved producing rule with all reactants in S",
+    "species": "declared finite vocabulary V with kind/charge/kinematics metadata",
+    "stable_aggregate_or_bound_state": "localized defect support with bounded comoving window and exact all-time persistence certificate",
+    "template_class_transition": "declared coarse observable analogue: input/output species sharing (kind, charge, q, e) with distinct IDs"
+   },
+   "witnessed_in": [
+    "level2_chemistry.abstract_demos",
+    "level2_chemistry.reaction_network_rule110",
+    "level2_chemistry.panel_classification"
+   ]
+  },
+  "level_I_effective_physics": {
+   "declared_objects": "vacuum phases/domains, interfaces/domain walls, morphisms A --p--> B",
+   "operational_certificate": "exact ring/line CA simulation of the declared phase formula and interfaces",
+   "source": "Stage-A reference-free formalism parsed as data (hashes in stage_a_provenance)"
+  }
+ }
+}

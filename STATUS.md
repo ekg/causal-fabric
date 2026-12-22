@@ -1,25 +1,153 @@
-# Status — active goal mxyur03v-2jhokw
+# Status — active goal mxz4e06s-h5puhk
 
-**Updated:** Round-12 iterated particle-ontology closure integrated (including the added `round12_cycle` lane that **achieves** the sustained interacting periodic collision schedule: Rule 54 p=8 domain-phase interfaces on ring N=320, 4 elastic collisions per 250-step recurrence block at onsets 42,87,132,163, `X_{t+250}=shift_238 X_t`, event-driven prediction to T=100000 with 0 predictor lattice steps, 1,600 collision events, direct base 250/250 + prefix 2,501/2,501 rows 0 mismatches, direct spots 25000/50000/75000/100000 all match, 5 negative controls refuted; the earlier Rule-110 and Rule-54 8-species ether obstructions remain preserved for those declarations): exact species canonicalization/IDs and Round-11 cross-lane reconciliation; bounded iterated closure from the rule alone on Rule 110 (8→15→30 species, domain-cap escape; 544/544 committed collision-table replay; resolved-table nullity 3→0) and on the Round-11 table seed; 13-rule panel closure classification (strong 5, weak 2, vacuous 6) with structural lemmas and cap/background/reflection witnesses; sustained long-horizon with explicit periodic-collision-schedule obstruction (Rule 110 table ≤1 outgoing species per resolved outcome and collision-free seven-domain recurrence `X_{t+4}=shift_{-2}X_t` on N=1120 verified to T=100000; Rule 54 36-entry regenerative collision certificate and one prelude collision `S12+L→L+R+R` on N=48000 to T=10000); microscopic conservation bridges/refutations (Rule-184 exact particle-number bridge; Rule-54/110 no nontrivial local additive Q invariant k≤8; Rule-54 mod-2 torsion; Rule-110 nullity 3 killed by velocity moments; Sausedo-Solorio 2010 full 12-page UAEH PDF obtained and hash-verified (HTTP 200, 551,524 bytes, SHA-256 91da2a83...; coordinator re-fetch confirmed) — 83 printed relations: 76 zero-residual, 3 alpha=14, 4 extra residuals, all-83+alpha nullity 0); closure-based cybernetic criteria (`FIN/FF/TOT/SEP/FIX/ESC`, `T1`–`T6` theorems, representation witnesses); bounded composite-hierarchy growth evidence with unbounded hierarchy open; Lean `Round12` (33 public theorems, no `sorryAx`, 49 Lake jobs); deterministic benchmark; source-audited novelty (26 claims, `partially novel at most`); independent adversarial replication (`round12_adv`, `round12_spec_adv`).
+**Updated:** Round-14 automatic discovery of self-maintaining organizations in
+cellular spacetime integrated: exact operational separation of algebraic,
+dynamical and organizational closure/self-maintenance; bounded rule-only
+discovery on the declared ECA panel (Rule-110 19/19 species, 4 reaction-network
+organizations sizes 9/17/18/21, bounded ring-realization obstruction; 13-rule
+panel vacuous 2 / algebraic_only 6 / dynamically_closed_no_maintenance 4 /
+unresolved 1 / self-maintaining 0; 14-rule cybernetic consolidation vacuous 2 /
+algebraic_only 9 / dynamic 3 / 0); exact perturbation/damage-repair/resource
+recruitment results (Rule-110 glider baseline 7 spreading/1 annihilation/0
+identical preserved and extended; Rule-54 p=8 5-wall organization 3/320
+alignment-slack restores + q=4 recruitment 5→7/9 walls; Rule-184 conservation
+obstruction; Rule-232 homogeneous control; competitive-hunt Rule-54
+general-cycle `A_n` oscillator organization with resource-recruited growth
+255/255, repair 118/118, repeated maintenance 4/4); bounded reproduction and
+heredity criteria (Rule-90 heritable-variation copying 3 waves/14 copies,
+all-256 16 one-step duplicating rules, conservation obstructions, 11-state
+non-ECA self-construction construct; plain ECA heritable self-construction
+absent in caps); sustained organization long-horizon (Rule-54 p=8
+repeated-perturbation protocol, T=100000/T_verify=2500: 1,600 events all
+recovered, 1,600 collisions continuing, prefix 2,501/2,501 rows 0 mismatches,
+recurrence 2,251/0, spots 12/12, 0 predictor lattice steps; robust arbitrary
+repair refuted within caps); closure-based cybernetic criteria (1,728 models,
+54 valid/366 countermodels, O1–O7 obstruction certificates, perturbation
+universality, 7 gauge flips); Lean `Round14` (40 public + 27 private theorems,
+no `sorryAx`, 53 Lake jobs); deterministic bench (2,225 held-out checks 0
+failures); primary-source novelty audit (54 entries, 30 claims, every candidate
+`partially novel at most`); independent adversarial replication and
+specification audit.
 
-**Prior goals:** `mxyv6a1e-ppco3y` (Round 13) complete and auditor-approved; Round 11 (`mxyrp0b8-bk4d2n`), Round 10 (`mxymxm54-gtdrei`), Round 9 (`mxyix18n-ylh23w`) and Round 8 (`mxyg3lem-z1tb6w`) complete and audited.
+**Prior goals:** Round-13 (`mxyv6a1e-ppco3y`), Round-12 (`mxyur03v-2jhokw`,
+including `round12_cycle` periodic collision schedule at `3a8f6e5`), Round-11
+(`mxyrp0b8-bk4d2n`), Round-10 (`mxymxm54-gtdrei`), Round-9
+(`mxyix18n-ylh23w`), and Round-8 (`mxyg3lem-z1tb6w`) all complete and audited.
 
 ## Selected frontier results
 
-1. **Closure formalism, canonical IDs and Round-11 reconciliation** (`round12_closure_model`, `round12_rule110_closure`): species equivalence quotients spatial anchor, temporal phase and background-orbit rotation (reflection only for declared symmetric rules; Rule 110 reflected rule 124 ≠ 110 so reflection is rejected); deterministic IDs `R{rule}-{sha256(payload)[:12]}` (lane-local payload namespaces; Stage C refutes global cross-lane ID identity — joins via exact kinematics/alias maps; A1 23-row mapping omits retained Rule-54 emergent `R54-N01` = `R54-2bc507f9e5c7` in hierarchy/panel); 23 committed Round-11 species canonicalize with 0 prefix collisions at 12 hex (82 invariance checks, 0 failures); catalogue `S01` = collision `R110-S05` = `R110-d0db176d2662`, catalogue `S09` = collision `R110-S03` = `R110-36c51d6909ef`; collision `R110-S01` (`q=4,e=-2,w=27`) and `q=30,e=-8` absent from catalogue; 14-item axiom census; 4/4 committed collision replays; language state `L`, update operator `Phi`, outcome classes and five closure modalities; exact conservation nullspace over 334 resolved Round-11 rows rank 7/nullity 3 matching committed.
-2. **Rule-110 iterated closure from the rule alone** (`round12_rule110_closure`): ether re-derived over p≤14 (32,766 words, 36 pure-shift hits, 5 orbits; `00010011011111`, p=14, raw s=10, L=7); 8 canonical species from rule+ether alone; 544/544 committed Round-11 collision table reproduced; primary `Phi`: round 1 2,350 keys (2,344 pair + 6 arity-3), 8→15 species (579 emergent NEW, 192 annihilation, 60 resolved_known, 1,346 unresolved, 173 foreign), round 2 15,798 keys → 30 species, round 3 `domain_cap_escape` (68,790 > 16,000 keys); secondary Round-11 table seed: round 1 550 keys adds `N01,N02,N03`, round 2 → 21 species, domain-cap escape; conservation nullity collapses 3→0 (primary round 1 rank 15/nullity 0 on 15 species; round 2 3,708 equations rank 30/nullity 0); negative controls Rules 0/255/30/90 vacuous, Rule-184 zero-background positive control non-vacuous; 610 primary foreign escapes width 41..75 (> width_max 40), 116 secondary width 41..45; bounded `non_closure`, asymptotic hierarchy open.
-3. **13-rule panel closure classification** (`round12_panel_closure`, `round12_bench`): panel `[110,54,184,30,45,22,90,0,255,170,204,60,102]`; background census 425,958 states / 3,564 canonical orbits (120 scanned); strong_closure 5 (184,45,22,170,204; 45/22/170/204 degenerate), weak_closure 2 (110,54), vacuous 6 (30,90,0,255,60,102); Rule-184 exact particle/hole conservation and superposition (3,584 checks, 0 failures); Rule-45 species `R45-909fd47e900e` (`q=6,d=6,w=5`), Rule-22 three stationary species; Rule-110 weak closure 2 ether species (`= S01`/`S09`); exact cap/background/reflection witnesses; bench: 9 rules, 7,202 seeds, 778 accepted, 12 unique species, 222 event-driven checks 0 failures, 9 transducers built/3 skipped, 27 holdout checks 0 failures.
-4. **Sustained interacting long-horizon with explicit obstruction** (`round12_sustained`): Rule-54 temporal-cycle ether `0001/1011/0100/1110`; 36-entry regenerative collision certificate over 8 species (creation 8, absorption 6, annihilation 2, unresolved_or_other 20; witnesses `S12+L→L+R+R`, `R+S12m→L+L+R`, `R+L→[]`, absorption→`Q`); declared N=48000, T=10000 trajectory with one prelude collision `[32,120]` then collision-free separation of `L+R+R` (21 separation checks 0 failures); direct prefix verification t≤300 compares 213 rows outside collision window with 0 mismatches, spot checks t=1000/5000/10000 match; cost 480M hypothetical cell-steps / 14.4M prefix / 480M direct horizon / 1 lookup + 11 particle advances / 0 base-lattice steps; `event_count=1`, `collision_recurrent=false`. Rule-110: committed 544-entry table outcomes emergent 238 / annihilation 96 / unresolved 210, 0 resolved outcomes with >1 outgoing species, 0 resolved-to-known elastic entries; extended 10-species sample 35 pairs (`free0 8`, `free1 5`, `unresolved_or_other 22`, `multi_outgoing_resolved 0`); structural obstruction (resolved collisions never increase particle count → finite-ring tail); independent reconstruction of sustained seven-domain N=1120 recurrence `X_{t+4}=shift_{-2}X_t` (phases 0,8,2,10,4,12,6; cuts 160,322,480,641,803,961,1109), 5 recurrence checks 0 failures, direct verification t≤2000 (2,001 rows, 0 mismatches), spot hashes 3000/10000/50000/100000 match committed Round-13 hashes, 0 events; cost 112M hypothetical / 2.24M prefix / 112M direct horizon / 700k interface ops / 3 base rows. **Neither construction has a ≥2-collision periodic schedule; explicit obstruction reported.**
-4b. **Achieved periodic collision schedule** (`round12_cycle`): Rule 54, background `00010111` (p=8, s=5 signed -3, L=8), sharp domain-phase interfaces I1 (charge +1, q=3, e=-1) and I4 (charge +4, q=2, e=+2), ring N=320 initial cuts `[40,96,152,208,248]` phases `[0,1,2,3,4]` (charge 8 = 0 mod 8); free kinematics certified 2,353 checks 0 failures; pair lookup elastic `I4+I1 -> I1+I4` with 5-step trace (offsets -12..+12) and scattering shifts I4 -3 / I1 time-offset -4 (displacement +4/3), outgoing checks 3/3; events at onsets 42,87,132,163 (positions 82,124,166,194), next-block event at 292/0; base-block event-driven prediction 250/250 rows exact; recurrence `X_{t+250}=shift_238 X_t` direct X_250 check + shift-commutation induction, 2,251/2,251 direct checks 0 failures; **4 collisions per 250-step block (>=2), collision_recurrent=true, periodic_collision_schedule=true**; horizon T=100000 with 1,600 collision events, 2,000 interface-block advances, 400 recurrence shifts, 0 predictor lattice steps; direct prefix 2,501/2,501 rows and direct spots at 25000/50000/75000/100000 all match; costs: 32,000,000 hypothetical direct cell-steps, base 80,000, prefix 800,320, spot/horizon 32,000,000 cell-steps; negative controls all refuted; 10 claims, 6 tests, manifest.
-5. **Microscopic conservation bridge** (`round12_conserved_bridge`): Rule-184 exact particle-number bridge on ring/open/superposition (8,190+8,190 states, 9,548 state-time checks, 0 failures; local continuity 0 failures); Rule-54 no nontrivial Q local additive density k≤8 / staggered k≤6, mod-2 torsion (count nullity 1, mod-2 nullity 2, 1 torsion-only vector), table charge `[1,0,1,0]` needs alignment-less `R54-N01`, total ones changes `1000→1101`; Rule-110 resolved-table count nullity 3 killed by velocity-moment nullity 0, no Q local additive density k≤8, no raw-spin invariant n=3..12 over GF(2/3/5/7/Q), zero-extension of 210 unresolved residuals fails 168/42/210, no microscopic additive bridge in caps; Sausedo-Solorio 2010 full text obtained by B2 and coordinator re-fetch verified (UAEH PDF, HTTP 200, 551,524 bytes, 12 pages, SHA-256 `91da2a83cdd11a029aec779333cd23bb076b5b578904eefc03c33e24ebca41cd`; supersedes Stage-A abstract-only), 83 printed relations only 76 zero-residual (3 use alpha=14; 4 residuals +4,+14,−14,−14), all-83+alpha nullity 0, count+moment nullity 0 (69/74 velocity-moment violations; external Table 2 speeds not embedded = qualified); Round-11 comparison partial/name-dependent.
-6. **Closure-based cybernetic criteria** (`round12_cybernetic`): predicates `FIN,FF,TOT,SEP,FIX,ESC` → `STRONG,WEAK,HIER,FOREIGN,SUFFICIENT`; truth-table 64 models, 15 implications, 95 non-implications; `T1` sufficiency theorem (`FIN & FF & TOT & SEP` ⇒ exact event-driven reproduction; 2,259 reproduction checks 0 failures; 396 FF checks 0 failures; 1 separation failure witness retained); `T2` bounded obstruction (`ESC` or not-`FIX` ⇒ not strongly closed); `T3` Rule-90 width obstruction (`span=2t+1`); `T4` compactness gap (`K=3`, 364 histories, infinitely many unbounded continuations); `T5` failure precisions; `T6` intrinsic vs representation; `T7` one-round growth witness (7 species max width 27 → 3 new max width 38, survive second round false); representation witnesses w1–w5 (Rule-110 cap flip weak/strong/vacuous; Rule-54 background flip vacuous/strong; Rule-184 discovery 2 vs 6 species; Rule-204 reflection; Rule-184 objective); Rule-184 touching-shock foreign witness; Rule 0/255 exhaustive 256 configs ring 8; panel verdicts 110 weak, 54/184/204 strong, 30/45/22/90/0/255 vacuous.
-7. **Composite hierarchy growth** (`round12_hierarchy`): 80 checks 0 failures; provenance DAG/composition layers/growth metrics; Rule-110 bounded growth (round-1 max new width 38 depth 1; round-2 max new width 45 depth 2; width-41/45 products escape `width_max=40`: 3 species, 116 keys; accepted max width 37); Rule-54 4 rounds with width growth breaking at round 4 while depth continues, multi-component minimization removes retained width-26 movers; Rule-184 no growth; bench cross-lane Rule-110 2-species weak closure (cap sensitivity); unbounded hierarchy `conjectural`/open with explicit theorem schema and finite obstruction requirements.
-8. **Lean, source audit, adversarial** (`proofs/lean/Round12.lean`, `sources/round12_*`, `round12_adv`, `round12_spec_adv`): Lean 33 public theorems (+19 private lemmas), no `sorryAx`, 49 Lake jobs (finite closure iteration/cardinality/fixed point, phase-code/canonical word, width-cap obstruction, Rule-110 table/event-driven agreement, collision weight conservation & count-not-conserved, provenance injectivity); source audit 26 claims, every ingredient prior, `partially novel at most` (Sausedo-Solorio rows C05/C19/C23/C26 updated at integration to record B2 full-text fetch and audit); `closure-adv` fresh non-importing AST-audited code: 6,605 check counts / 0 mismatches over 15 target artifacts (closure-model 380; rule110 63 + 544 direct replays; panel/bench 145; sustained Rule-110 20 + 1,997 recurrence + 40 extended, Rule-54 24 + 213 prefix + 9,700 tail; conservation 183 + 176 raw-spin + 54 local-additive + 27 open-block + 15 Sausedo; cybernetic 83; hierarchy 58), verdicts replicated (one cap-relative qualification, one qualified audit, data limits), global cross-lane ID identity refuted (7 witnesses), discrepancies D1–D8 recorded; `spec-adv` 664 schema contract checks (0 violations after CYB-05 repair; initial 1), 656 additional checks 0 violations, 127 rederivation checks 0 failures (12/12 catalogue species, 14/14 collision species, 544-table 96/238/210, 7 replays, rational nullspaces Rule-110 353/7/3, Rule-54 16/3/1, Rule-184 alt 5/1/1 & zero 1/0/1, local additive Q dims, raw-spin 65,472 enumerations), 32 reconciliation + 44 sustained checks 0 failures, 12 convention witnesses, 9 declaration gaps, 36 ledger entries (22 consistent, 10 needs_qualification, 2 consistent_with_declared_scope, 1 consistent_with_hygiene, 1 consistent_with_qualification, 0 conflict), 0 adjudicated overclaims / 0 positive quantum/SR/physics or novelty hits, 5 non-contract hygiene deviations (manifest lane/owner naming bench/sustained, owner/board naming cybernetic/hierarchy, 13 shared bare claim IDs uniquely prefixed in integrated ledger); Sausedo access conflict resolved by PDF re-fetch/hash verification and source-ledger update; conserved_bridge stale Stage-A note repaired (`absent_in_this_worktree=[]`, historical `absent_at_lane_start`).
+1. **Closure-kind formalism and separation** (`round14_org_formalism`): exact
+   operational data model for algebraic closure `(S,R,Phi)` (strong/weak/
+   cap-escape/foreign/vacuous), dynamical realization `(rule,background,row,
+   horizon,readout)`, and organizational closure `O` with predicates
+   `NONEMPTY,FIX,ESC,UNRESOLVED,FIN,ALG,REAL,PERSIST,PERTURB_RECOVER,REPAIR,
+   RECRUIT,REPRODUCE,MAINTAIN`; 12 base/9 derived predicates in cybernetic lane;
+   128-model truth table (8 valid implications, 64 non-implications with
+   countermodels; 19/19 invalid implications covered by concrete synthetic
+   cases); 91 exact checks 0 failures; gauge witnesses; 15 claims, 22 tests.
+2. **Automatic bounded discovery and panel classification**
+   (`round14_org_discovery`, `round14_panel_org`, `round14_bench`,
+   `round14_competitive_org`): Rule-110 `00010011011111` (p=14, s=10/-4, L=7),
+   Rule-54 `00010111` (p=8, s=5/-3, L=8), Rule-184 control `01`; 19/19 committed
+   Rule-110 elementary species IDs/alignments reproduced; finite reaction
+   networks with organization cores sizes 7/19 and Round-13 1,757-experiment
+   table parsed to 1,258 reactions and 4 organizations sizes 9/17/18/21
+   (minimal 9/17; 9-species core 0 unresolved internal pairs); ring-1120
+   witness exact (defect counts [11,67,123,179,235,291], unique parsed
+   multiset); bounded 14-configuration ring search found no full organization
+   realization (max 3/9, 2/17, 2/19 coverage): Rule 110 `algebraic_only`,
+   Rules 54/184 `non_vacuous_no_algebraic_organization_within_caps`; 13-rule
+   panel (5,481 orbits/425,958 states, 936 seeds/162 accepted, 28 species,
+   868 template checks 0 failures, 28,672 affine checks): vacuous 2 (`0,255`),
+   algebraic_only 6 (`30,45,22,90,60,102`), dynamically_closed_no_maintenance
+   4 (`54,184,170,204`), unresolved_non_closure 1 (`110`), organizational
+   self-maintaining 0; CE1–CE9, cap/background/reflection witnesses; bench
+   2,225 held-out checks 0 failures, 81 molecule + 26 interface species,
+   925 probes, separated cost coordinates/cap sensitivity.
+3. **Perturbation, damage repair, resource recruitment**
+   (`round14_perturbation`, `round14_competitive_org`,
+   `round14_competitive_hunt`): Rule-110 glider baseline 7 spreading/1
+   annihilation/0 identical preserved; full 600-cell line scan horizon 60: 204
+   restored_exact/391 spreading/5 annihilated (interior cone 160/315/5),
+   ring-602 exact cycle period 903 = 3·301 (canonical period 3 shift 2; 280
+   restored/314 cap/8 decayed); Rule-184 particle conservation exact on 510
+   ring states, restoration 0 (12,960 step-checks 0 failures); Rule-54 p=8
+   5-wall cycle restores 3/320 single cells only at [39,41,43] (2 exact, 1
+   gauge alignment-slack), q=4 recruitment to 7 walls (period 252 shift 240)
+   and 9 walls (period 254 shift 242), 13 component/damage ops 0 restores;
+   competitive-hunt Rule-54 general temporal-cycle `1000/1101/0010/0111`
+   oscillator catalog `A_2..A_12` on N=80 with `A_4` persistence 8/8, growth
+   `A_n + M/P -> A_{n+1}` 255/255, damage repair `A_4 -> A_3 -> A_4` 118/118,
+   repeated maintenance 4/4, bounded phase/damage/reproduction obstructions;
+   Rule-232 homogeneous 16/16 single-hole repair control (flagged off-panel).
+4. **Reproduction and heredity** (`round14_reproduction`): exact criteria
+   (copying vs self-construction, viability, heritable variation transmission);
+   ECA line scan 104 rule-template runs, 29 copy-competent pairs (Rules
+   90/60/102 all 8 templates; Rules 54/22 `{1,111}`; Rule 30 `{11}`; Rules
+   110/45/184/170/204/0/255 none); Rule-90 waves `(2,2),(6,4),(14,8)`,
+   mutation `11->111` gives `REPRODUCE_HV=true` copying-class 3 waves/14
+   copies; mutation scan 24 edges/312 evaluations/50 heritable (Rule 90 24/24,
+   Rules 60/102 13/24); all-256 16 one-step duplicating rules (56 ever-exact/46
+   multi-wave); conservation obstructions Rules 170/204/184 on all rings N=1..10
+   (2,046 states each); 11-state non-ECA self-construction construct over 3
+   generations; 6 readout/aliasing witnesses; plain ECA heritable
+   self-construction absent in caps.
+5. **Sustained organization long-horizon** (`round14_sustained_org`,
+   `round14_competitive_org`, `round14_competitive_hunt`): Rule-54 p=8 5-wall
+   cycle + repeated perturbation protocol 4 single-cell modules per 250-step
+   block at phases [0,50,100,190] on cells [39,87,133,217]+238b mod 320;
+   T=100000, T_verify=2500: 1,600 events in [0,T) (1,601 inclusive) all
+   recovered before T, 1,600 continuing collisions; unperturbed/perturbed base
+   250/250, prefix 2,501/2,501 0 mismatches, recurrence 2,251/0, horizon spots
+   12/12, prediction path verified with 0 lattice steps (monkeypatched
+   `ring_step`/`line_step`); phase-0 scan 3/320 restores, exhaustive
+   80,000 scan/delay-8: 16 initial_gauge, 428 exact_same_time, 222 gauge,
+   79,334 no_reentry; robust arbitrary single-cell/regional self-maintenance
+   refuted within caps; positive repeated maintenance explicitly qualified as
+   alignment-slack transient-defect erasure.
+6. **Closure-based cybernetic criteria** (`round14_cybernetic`): 12 base + 9
+   derived predicates, 4 axioms; 4,096 assignments -> 1,728 models, 21 atoms,
+   420 ordered implications (54 valid, 366 non-implication countermodels);
+   27 exact finite models; 50-entry ledger 36/36 invalid covered; obstructions
+   `O1–O7` all pass (ALG⇏REAL Rule 0; REAL⇏ALG Rule 90; ORG_UNIT&PERSIST⇏
+   PERTURB_RECOVER/REPAIR/MAINTAIN Rule-184 ring-12 cycle 0/4,0/2,0/4;
+   finite-cap growth unary widths `2^r`; perturbation universality `PR ⇔
+   reachable cycles ⊆ A` proved, 63,002 map checks 0 mismatches; conservation/
+   monotonicity Rule 184 4,606 states/4,084 non-weight-1 states; compactness
+   ring-4 weight≤1 16 signatures size16 0 vs 8, weight≤2 128 signatures size2
+   0 vs 128; Rule-184 horizon gap H=7 true/H=8 false; Rule-110 weight quotient
+   non-congruent); 7 gauge flips (reflection 3,840 conjugacy checks); sufficient
+   conditions 3,840+3,840+288+27 checks 0 failures; reproduction sufficiency
+   448 traces/14 true; 14-rule panel vacuous 2/algebraic_only 9/dynamic 3/0;
+   15 claims, 21 tests.
+7. **Lean core, source audit, adversarial** (`proofs/lean/Round14.lean`,
+   `sources/round14_*`, `round14_adv`, `round14_spec_adv`): Lean 40 public
+   theorems + 27 private helpers, no `sorry`/`admit`, import `Contextual`
+   only, Lake `Round14` target 53 jobs, 15 claims, 3 tests; source audit 54
+   entries `R14-S01..S54` (23 Direct, 29 Abstract/metadata, 2 Reported), 30
+   claims (15 proved/11 conjectural/4 refuted), every candidate `partially
+   novel at most`, broad autopoiesis/RAF/CA self-reproduction/repair/individual
+   novelty refuted; `org-adv` fresh non-importing AST-audited code: 1,086
+   field checks, 1,083 matched / 3 mismatched (2 A1 combined hash payloads
+   underdetermined + 1 manifest metadata), 1,065 replicated, 19
+   replicated_with_qualification, 0 refuted, 2 underdetermined, 6 tests;
+   `spec-adv`: 373 schema checks 0 contract violations, 142 convention anchors
+   0 failed, 12 witnesses, 15 axiom checks 0 failed, 79 rederivation checks 0
+   failed, 30 ledger entries (17 consistent, 5 consistent_with_declared_scope,
+   8 needs_qualification, 0 conflict), 16 hygiene deviations, 12 tests; no
+   central claim refuted; crosswalk qualifications W03/W05/W06/W07/W10/AX07/
+   W11 recorded in report §6.
 
 ## Verification checkpoint
 
-- Full integrated quick suite: **2029 passed** across 170 test files in 41.9 s with `REPRO_JOBS=16`; Lake build **49 jobs** (including `Round10`, `Round12`, `Round13`); manifests verified (**100 Round-12 hashes** across 11 manifests plus all prior manifests).
-- `claims.tsv`: **2629** integrated claims (173 Round-12: 127 proved, 27 independently reproduced, 11 refuted, 8 conjectural), 13 Round-12 ledgers.
-- Report: `report_round12.md`; certificates: `experiments/round12_*`; source ledger `sources/round12_findings.md`; Lean `proofs/lean/Round12.lean`.
+- Full integrated quick suite: **2,202 passed** across 183 test files in ~60 s
+  with `REPRO_JOBS=16`; Lake build **53 jobs** (including `Round10`–`Round14`);
+  manifests verified (**105 Round-14 hashes** across 12 manifests plus all prior
+  manifests).
+- `claims.tsv`: **2,852** integrated claims (223 Round-14: 168 proved, 26
+  independently reproduced, 15 refuted, 14 conjectural), 14 Round-14 ledgers.
+- Report: `report_round14.md`; certificates: `experiments/round14_*`; source
+  ledger `sources/round14_findings.md`; Lean `proofs/lean/Round14.lean`.
 - Reproduce contract: `bash tools/reproduce.sh --quick`.
-- Repository checkpoint committed and pushed to `origin/main`; `git status` clean after final commit.
+- Repository checkpoint committed and pushed to `origin/main`; `git status`
+  clean after final commit.

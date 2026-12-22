@@ -330,13 +330,69 @@ reproduction.
 
 ## 6. Adversarial replication and specification audit
 
-(Stage C: `round14_org-adv` fresh-code non-importing replication/attack and
-`round14_spec_adv` convention/axiom/schema audit. Final verdicts, field-check
-counts, discrepancies and any repairs are recorded after merge in §6.1 and the
-lane results/claims; `round14_adv` and `round14_spec_adv` are integrated in
-REPRODUCE --full waves.)
+**C1 `round14_org-adv` (fresh non-importing code; AST audit 86 imports, 0 target-lane
+import violations; 10 target lanes parsed as data with SHA-256 provenance):**
 
-### 6.1 (to be finalized after Stage-C merge)
+- **Checks/verdicts:** 1,086 field checks, **1,083 matched, 3 mismatched**;
+  verdict ledger **1,065 replicated, 19 replicated_with_qualification, 0
+  refuted, 2 underdetermined**. The 3 mismatches are 2 A1 combined trajectory
+  hash payloads (row contents and all per-row SHA-256 hashes matched exactly;
+  the combined canonical serialization is private → underdetermined) and 1
+  qualified manifest-metadata discrepancy.
+- **Independent replication:** re-derived pure-shift census counts
+  (Rule 110: 5 classes; Rule 54: 4/6; Rule 184: 33/353), A1 128-model
+  truth-table (8 valid/64 non-implications), B4 1,728-model truth-table (54
+  valid/366 non-implications), Rule-54 p=8 initial row hash `8a09...` and 751
+  recurrence checks, 80,000 distinct cycle rows, exact reproduction scan
+  ever-exact 56 / one-step 16 / multi-wave 46, 2,220 perturbation entries and
+  sums, 90 recorded path-hash pairs, prediction-path AST excluding
+  `ring_step`/`line_step`; all 8 novelty verdict rows read "Partially novel at
+  most".
+- **Discrepancies/qualifications:** A3 vs B4 panel categories agree 11/13
+  (differences Rules 110/54 due declared class/caps; algebraic counts agree
+  13/13); A4 Rule-184 background selection differs from A2/A3
+  (`00000001` vs `01`, declared background gauge); species/organization counts
+  differ by vocabulary/caps (7 vs 19 vs 9/17/18/21 vs 28 vs 107);
+  `round14_bench` claim ids are prefixed `BENCH-xx`; `competitive_org` manifest
+  lacks `test_command`; `org_discovery` manifest lacks `owner`; A2 discovery,
+  A4 proxy discovery, B3 competitive-hunt search/reproduction and B4
+  sufficiency-trace counts were data-crosschecked with qualification rather
+  than fully re-enumerated. 6 tests passed (38.8s).
+
+**C2 `round14_spec_adv` (read-only specification, axiom, reconciliation and
+schema audit of 10 experiment lanes + source ledger + Lean):**
+
+- **Totals:** 373 schema checks **0 failed / 0 contract violations**, 16
+  non-contract hygiene deviations, 142 convention anchors **0 failed**, 12
+  conflict witnesses, 15 axiom checks 0 failed, 79 independent rederivation
+  checks 0 failed, 30 ledger entries (**17 consistent, 5
+  consistent_with_declared_scope, 8 needs_qualification, 0 conflict**), 12
+  tests passed; Lean `Round14.lean` 40 public + 27 private theorems, 0
+  sorry/admit/axiom tokens.
+- **Crosswalk qualifications (must accompany summaries):**
+  - **W03/W05:** Rule-54 `00010111` pure-shift primary differs from general
+    temporal cycles `0001`/`1000`; species/organization IDs are lane-local
+    canonical payload hashes, though kinematic classes reconcile.
+  - **W06:** Rule-54 pass-through exclusion vs elastic reaction changes the
+    organization count from 0 (A2 pure-shift `00010111` reaction network) to
+    `organizational_maintenance=true` (A5 p=8 5-wall interface organization).
+  - **W10:** initial-gauge counting makes A5/B3 "3/18" restorations vs B1 "2
+    strict" (the third is class-level gauge rejoin).
+  - **W07/RC04:** panel categories agree 11/13; algebraic counts agree 13/13;
+    differences on Rules 110/54 attributed to declared class/caps.
+  - **AX07:** B4 classification precedence leaves 144/1,728 constrained
+    truth-table models unclassified (panel classification unaffected).
+  - **W11:** species/organization counts 7/19/9,17,18,21/28/107 are
+    universe/cap/vocabulary dependent.
+  - **Hygiene only:** 10 underscore-vs-hyphen manifest/owner spellings, missing
+    manifest `owner` ×1 / `round` ×2 / `test_command` ×1, 12 `BENCH-*` claim
+    ids, 15 bare claim ids shared across 9 lanes; no contract violation and no
+    conflict.
+- **Result:** no central Round-14 claim was refuted; every qualification is a
+  declared cap/background/readout/gauge/vocabulary boundary and is preserved
+  in the lane claim ledgers and this report. Target lanes were left unchanged
+  (audit is read-only); `round14_adv` and `round14_spec_adv` are integrated in
+  the `--full` reproduce waves and manifest verification.
 
 ## 7. Open map and next decisive experiment
 
@@ -370,5 +426,12 @@ REPRODUCE --full waves.)
 - All Round-14 lane results are deterministic exact outputs of their
   `python3 -m experiments.round14_<lane>.run_all` commands; source/results
   SHA-256 hashes are in each lane `manifest.json`.
-- Final integrated counts at the Round-14 checkpoint: *(filled at final
-  verification)*.
+- Final integrated counts at the Round-14 checkpoint: `claims.tsv` **2,852**
+  claims (223 Round-14: 168 proved, 26 independently reproduced, 15 refuted,
+  14 conjectural), 14 Round-14 ledgers; 12 Round-14 experimental manifests
+  (**105 Round-14 manifest hashes** plus all prior manifests); Lean build
+  **53 jobs** (including `Round14`); quick suite **2,202 passed across 183
+  files**, 0 failures. Stage-C verdicts: `round14_adv` 1,083/1,086 matched,
+  1,065 replicated/19 qualified/0 refuted/2 underdetermined; `round14_spec_adv`
+  0 contract violations, 0 conflicts, 8 needs_qualification, 16 hygiene
+  deviations.

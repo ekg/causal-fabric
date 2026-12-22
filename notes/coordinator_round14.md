@@ -45,3 +45,11 @@ heritable self-construction absent in caps; broad novelty refuted (source audit
 Final docs: report_round14.md, GOAL_SPEC G9, ASSUMPTIONS/COUNTEREXAMPLES/
 REFINEMENT R22-R23, STATUS, README, this file; final quick verification and
 push recorded after Stage-C merge.
+
+
+## Stage-C integration and final synthesis
+
+- `round14_spec_adv` merged at `c4beaeb` (commit `4f57326`): 373 schema checks 0 contract violations, 142 convention anchors 0 failed, 12 witnesses, 15 axiom checks 0 failed, 79 rederivation checks 0 failed, 30 ledger entries (17 consistent, 5 consistent_with_declared_scope, 8 needs_qualification, 0 conflict), 16 hygiene deviations, 12 tests. Key qualifications: W03 pure-shift vs general cycles; W05 lane-local IDs; W06 Rule-54 pass-through exclusion vs elastic reaction (org count 0 vs >0); W10 initial-gauge counting (3/18 vs 2 strict); W07/RC04 panel categories 11/13 (110/54) and algebraic counts 13/13; AX07 B4 144/1728 truth-table models unclassified by precedence; W11 species/organization counts universe-dependent.
+- `round14_org-adv` merged at `0ab7295` (commit `89d348e`): 1,086 field checks, 1,083 matched/3 mismatched; verdicts 1,065 replicated, 19 replicated_with_qualification, 0 refuted, 2 underdetermined; AST audit 86 imports 0 target violations; 6 tests (38.8s). Mismatches: 2 A1 combined trajectory-hash payload serializations (rows/per-row hashes matched) and 1 manifest metadata; declared discrepancies on panel categories (110/54), Rule-184 background selection, species counts, bench ids, manifest metadata and data-crosschecked counts.
+- No central Round-14 claim refuted; all qualifications preserved in report_round14.md §6, GOAL_SPEC G9, ASSUMPTIONS, COUNTEREXAMPLES, lane ledgers.
+- Final verification: `bash tools/reproduce.sh --quick` — **2,202 passed across 183 test files**, Lake build **53 jobs**, manifests **105 Round-14 hashes** across 12 manifests + all prior; `claims.tsv` **2,852** claims (223 Round-14: 168 proved, 26 independently reproduced, 15 refuted, 14 conjectural), 14 Round-14 ledgers; report_round14.md, GOAL_SPEC G9, ASSUMPTIONS, COUNTEREXAMPLES, REFINEMENT R22–R23, STATUS, README updated; committed and pushed `origin/main`, git clean.

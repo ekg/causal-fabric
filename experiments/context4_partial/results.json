@@ -1,0 +1,1429 @@
+{
+  "exhaustive_closed_cover_checks": {
+    "n2_freeT": {
+      "constructed_replacement_invalid": 0,
+      "cover_bruteforce_min_mismatches": 0,
+      "gap_canonical_forms_under_state_relabeling": 0,
+      "no_dc_gaps": 0,
+      "partition_below_cover_violations": 0,
+      "spec_count": 81,
+      "strict_cover_beats_partition_gaps": 0
+    },
+    "n2_totalT": {
+      "constructed_replacement_invalid": 0,
+      "cover_bruteforce_min_mismatches": 0,
+      "gap_canonical_forms_under_state_relabeling": 0,
+      "no_dc_gaps": 0,
+      "partition_below_cover_violations": 0,
+      "spec_count": 36,
+      "strict_cover_beats_partition_gaps": 0
+    },
+    "n3_freeT": {
+      "constructed_replacement_invalid": 0,
+      "cover_bruteforce_min_mismatches": 0,
+      "gap_canonical_forms_under_state_relabeling": 1,
+      "no_dc_gaps": 0,
+      "partition_below_cover_violations": 0,
+      "spec_count": 1728,
+      "strict_cover_beats_partition_gaps": 6
+    },
+    "n3_totalT": {
+      "constructed_replacement_invalid": 0,
+      "cover_bruteforce_min_mismatches": 0,
+      "gap_canonical_forms_under_state_relabeling": 1,
+      "no_dc_gaps": 0,
+      "partition_below_cover_violations": 0,
+      "spec_count": 729,
+      "strict_cover_beats_partition_gaps": 6
+    },
+    "n3_totalT_gap_machines": [
+      {
+        "output": {
+          "(0, 0)": "DC",
+          "(1, 0)": 0,
+          "(2, 0)": 1
+        },
+        "transition": {
+          "(0, 0)": 0,
+          "(1, 0)": 2,
+          "(2, 0)": 1
+        }
+      },
+      {
+        "output": {
+          "(0, 0)": "DC",
+          "(1, 0)": 1,
+          "(2, 0)": 0
+        },
+        "transition": {
+          "(0, 0)": 0,
+          "(1, 0)": 2,
+          "(2, 0)": 1
+        }
+      },
+      {
+        "output": {
+          "(0, 0)": 0,
+          "(1, 0)": 1,
+          "(2, 0)": "DC"
+        },
+        "transition": {
+          "(0, 0)": 1,
+          "(1, 0)": 0,
+          "(2, 0)": 2
+        }
+      },
+      {
+        "output": {
+          "(0, 0)": 1,
+          "(1, 0)": 0,
+          "(2, 0)": "DC"
+        },
+        "transition": {
+          "(0, 0)": 1,
+          "(1, 0)": 0,
+          "(2, 0)": 2
+        }
+      },
+      {
+        "output": {
+          "(0, 0)": 0,
+          "(1, 0)": "DC",
+          "(2, 0)": 1
+        },
+        "transition": {
+          "(0, 0)": 2,
+          "(1, 0)": 1,
+          "(2, 0)": 0
+        }
+      },
+      {
+        "output": {
+          "(0, 0)": 1,
+          "(1, 0)": "DC",
+          "(2, 0)": 0
+        },
+        "transition": {
+          "(0, 0)": 2,
+          "(1, 0)": 1,
+          "(2, 0)": 0
+        }
+      }
+    ]
+  },
+  "hardness_family": {
+    "exhaustive_n_1_to_4": {
+      "graph_count": 75,
+      "mismatch_count": 0,
+      "mismatches": []
+    },
+    "formula": "min_closed_cover(graph_coloring_machine(G)) == chi(G) + 2",
+    "selected": [
+      {
+        "chi": 1,
+        "cover": [
+          [
+            5
+          ],
+          [
+            6
+          ],
+          [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        "cover_certificate_ok": true,
+        "edges": [],
+        "expected_chi_plus_2": 3,
+        "match": true,
+        "min_cover_states": 3,
+        "n": 5,
+        "name": "empty5"
+      },
+      {
+        "chi": 5,
+        "cover": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            4
+          ],
+          [
+            5
+          ],
+          [
+            6
+          ]
+        ],
+        "cover_certificate_ok": true,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "expected_chi_plus_2": 7,
+        "match": true,
+        "min_cover_states": 7,
+        "n": 5,
+        "name": "K5"
+      },
+      {
+        "chi": 3,
+        "cover": [
+          [
+            5
+          ],
+          [
+            6
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "cover_certificate_ok": true,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            0
+          ]
+        ],
+        "expected_chi_plus_2": 5,
+        "match": true,
+        "min_cover_states": 5,
+        "n": 5,
+        "name": "C5"
+      },
+      {
+        "chi": 2,
+        "cover": [
+          [
+            6
+          ],
+          [
+            7
+          ],
+          [
+            0,
+            2,
+            4
+          ],
+          [
+            1,
+            3,
+            5
+          ]
+        ],
+        "cover_certificate_ok": true,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            0
+          ]
+        ],
+        "expected_chi_plus_2": 4,
+        "match": true,
+        "min_cover_states": 4,
+        "n": 6,
+        "name": "C6"
+      },
+      {
+        "chi": 2,
+        "cover": [
+          [
+            6
+          ],
+          [
+            7
+          ],
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            3,
+            4,
+            5
+          ]
+        ],
+        "cover_certificate_ok": true,
+        "edges": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ]
+        ],
+        "expected_chi_plus_2": 4,
+        "match": true,
+        "min_cover_states": 4,
+        "n": 6,
+        "name": "K33"
+      }
+    ],
+    "total_mismatches": 0
+  },
+  "lane": "round4-lane2-partial-observation-dont-care",
+  "model": {
+    "context": "one-state open-loop partial-observation context (allowed_inputs, observation_map, unbounded horizon)",
+    "cost": "reachable replacement states in coupled product; persistent bits = ceil(log2(states))",
+    "don't_care": "DC = free wildcard output/transition; no constraint at or beyond that entry",
+    "region": "total finite deterministic Mealy machine",
+    "replacement_classes": [
+      "arbitrary total deterministic Mealy replacement (minimum = minimum closed cover)",
+      "partition quotient of the induced don't-care spec",
+      "full-interface Mealy congruence quotient of R (Round-3 quotient-of-R class)"
+    ],
+    "undefined": "UNDEF = observable abort; run stops; exact domain+output equivalence, not wildcard"
+  },
+  "nonunique_minimum": {
+    "cover_a": {
+      "blocks": [
+        [
+          2
+        ],
+        [
+          0,
+          1,
+          3
+        ]
+      ],
+      "certificate": {
+        "errors": [],
+        "ok": true
+      },
+      "initial": [
+        0,
+        1
+      ],
+      "ok": true,
+      "output": {
+        "(0, 'a')": 0,
+        "(1, 'a')": 1
+      },
+      "transition": {
+        "(0, 'a')": 1,
+        "(1, 'a')": 1
+      }
+    },
+    "cover_b": {
+      "blocks": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "certificate": {
+        "errors": [],
+        "ok": true
+      },
+      "initial": [
+        0,
+        1
+      ],
+      "ok": true,
+      "output": {
+        "(0, 'a')": 0,
+        "(1, 'a')": 1
+      },
+      "transition": {
+        "(0, 'a')": 0,
+        "(1, 'a')": 0
+      }
+    },
+    "min_closed_cover": {
+      "bits": 1,
+      "cover_count": 9,
+      "covers": [
+        [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            3
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            3
+          ]
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            1,
+            3
+          ]
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            3
+          ]
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        [
+          [
+            2
+          ],
+          [
+            0,
+            1,
+            3
+          ]
+        ]
+      ],
+      "states": 2
+    },
+    "min_partition_quotient": {
+      "bits": 1,
+      "states": 2
+    },
+    "nonisomorphic_minimum_replacements": true,
+    "replacements_isomorphic": false,
+    "spec": {
+      "initial": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "inputs": [
+        "a"
+      ],
+      "name": "nonunique4",
+      "output": {
+        "(0, 'a')": "DC",
+        "(1, 'a')": "DC",
+        "(2, 'a')": 0,
+        "(3, 'a')": 1
+      },
+      "outputs": [
+        0,
+        1
+      ],
+      "states": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "transition": {
+        "(0, 'a')": 0,
+        "(1, 'a')": 0,
+        "(2, 'a')": 0,
+        "(3, 'a')": 0
+      }
+    }
+  },
+  "sanity_limits": {
+    "empty_observation": {
+      "arbitrary_replacement_bits": 0,
+      "arbitrary_replacement_states": 1,
+      "failures": 0,
+      "region_count": 16,
+      "region_quotient_reachable_values": [
+        1,
+        2
+      ]
+    },
+    "full_observation": {
+      "failures": 0,
+      "region_count": 16,
+      "rule": "min_closed_cover == min_partition_quotient == min_quotient_of_region == ordinary_mealy_minimization"
+    },
+    "zero_interaction": {
+      "induced_inputs": [],
+      "induced_states": [
+        0
+      ],
+      "min_closed_cover_bits": 0,
+      "min_closed_cover_states": 1,
+      "min_partition_quotient_states": 1,
+      "min_quotient_of_region_reachable_states": 1,
+      "replacement_ok": true,
+      "replacement_reachable_states": 1
+    }
+  },
+  "undefined_vs_dontcare": {
+    "distinction_holds": true,
+    "missing_output_example": {
+      "description": "3-state don't-care witness reinterpreted as abort-on-DC",
+      "free_dontcare_bits": 1,
+      "free_dontcare_states": 2,
+      "undefined_bits": 2,
+      "undefined_state_count": 3
+    },
+    "missing_transition_example": {
+      "free_dontcare_interpretation_min_bits": 0,
+      "free_dontcare_interpretation_min_states": 1,
+      "free_replacement_ok": true,
+      "free_replacement_output": {
+        "(0, 'a')": 0
+      },
+      "free_replacement_transition": {
+        "(0, 'a')": 0
+      },
+      "machine": {
+        "initial": [
+          0,
+          1
+        ],
+        "inputs": [
+          "a"
+        ],
+        "name": "P2_missing_transition",
+        "output": {
+          "(0, 'a')": 0
+        },
+        "outputs": [
+          0,
+          1
+        ],
+        "states": [
+          0,
+          1
+        ],
+        "transition": {
+          "(0, 'a')": 0
+        }
+      },
+      "one_state_abort_conflict": [
+        false,
+        [
+          "a"
+        ]
+      ],
+      "undefined_bruteforce": {
+        "examined_by_k": {
+          "1": 3,
+          "2": 25
+        },
+        "min_bits": 1,
+        "min_states": 2
+      },
+      "undefined_classes": {
+        "class_count": 2,
+        "classes": {
+          "0": [
+            0
+          ],
+          "1": [
+            1
+          ]
+        },
+        "persistent_bits": 1
+      },
+      "undefined_quotient_check_counterexample": null,
+      "undefined_quotient_check_ok": true
+    }
+  },
+  "witness_2state_hidden_output": {
+    "bruteforce_raw": {
+      "examined_by_k": {
+        "1": 2
+      },
+      "examples": {},
+      "found": true,
+      "min_bits": 0,
+      "min_states": 1
+    },
+    "context": {
+      "allowed_inputs": [
+        "a"
+      ],
+      "name": "E2_hide_raw1",
+      "observation_map": {
+        "0": 0,
+        "1": "DC"
+      }
+    },
+    "context_replacement": {
+      "initial": [
+        0
+      ],
+      "initial_map": {
+        "0": 0,
+        "1": 0
+      },
+      "ok": true,
+      "output": {
+        "(0, 'a')": 0
+      },
+      "persistent_bits": 0,
+      "reachable_states": 1,
+      "transition": {
+        "(0, 'a')": 0
+      }
+    },
+    "induced_spec": {
+      "initial": [
+        0,
+        1
+      ],
+      "inputs": [
+        "a"
+      ],
+      "name": "induced(R2_hidden_output,E2_hide_raw1)",
+      "output": {
+        "(0, 'a')": "DC",
+        "(1, 'a')": 0
+      },
+      "outputs": [
+        0
+      ],
+      "states": [
+        0,
+        1
+      ],
+      "transition": {
+        "(0, 'a')": 0,
+        "(1, 'a')": 1
+      }
+    },
+    "min_closed_cover": {
+      "bits": 0,
+      "covers": [
+        [
+          [
+            0,
+            1
+          ]
+        ]
+      ],
+      "states": 1
+    },
+    "min_partition_quotient": {
+      "bits": 0,
+      "states": 1
+    },
+    "min_quotient_of_region": {
+      "best_partitions": [
+        [
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ]
+      ],
+      "bits": 1,
+      "states": 2
+    },
+    "region": {
+      "initial": [
+        0,
+        1
+      ],
+      "inputs": [
+        "a"
+      ],
+      "name": "R2_hidden_output",
+      "output": {
+        "(0, 'a')": 1,
+        "(1, 'a')": 0
+      },
+      "outputs": [
+        0,
+        1
+      ],
+      "states": [
+        0,
+        1
+      ],
+      "transition": {
+        "(0, 'a')": 0,
+        "(1, 'a')": 1
+      }
+    }
+  },
+  "witness_2state_input_restriction": {
+    "context": {
+      "allowed_inputs": [
+        "a"
+      ],
+      "name": "E2_only_input_a",
+      "observation_map": {
+        "0": 0,
+        "1": 1
+      }
+    },
+    "context_replacement": {
+      "initial": [
+        0
+      ],
+      "initial_map": {
+        "0": 0,
+        "1": 0
+      },
+      "ok": true,
+      "output": {
+        "(0, 'a')": 0,
+        "(0, 'b')": 0
+      },
+      "persistent_bits": 0,
+      "reachable_states": 1,
+      "transition": {
+        "(0, 'a')": 0,
+        "(0, 'b')": 0
+      }
+    },
+    "induced_spec": {
+      "initial": [
+        0,
+        1
+      ],
+      "inputs": [
+        "a"
+      ],
+      "name": "induced(R2_input_restricted,E2_only_input_a)",
+      "output": {
+        "(0, 'a')": 0,
+        "(1, 'a')": 0
+      },
+      "outputs": [
+        0,
+        1
+      ],
+      "states": [
+        0,
+        1
+      ],
+      "transition": {
+        "(0, 'a')": 0,
+        "(1, 'a')": 1
+      }
+    },
+    "min_closed_cover": {
+      "bits": 0,
+      "covers": [
+        [
+          [
+            0,
+            1
+          ]
+        ]
+      ],
+      "states": 1
+    },
+    "min_partition_quotient": {
+      "bits": 0,
+      "states": 1
+    },
+    "min_quotient_of_region": {
+      "best_partitions": [
+        [
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ]
+      ],
+      "bits": 1,
+      "states": 2
+    },
+    "region": {
+      "initial": [
+        0,
+        1
+      ],
+      "inputs": [
+        "a",
+        "b"
+      ],
+      "name": "R2_input_restricted",
+      "output": {
+        "(0, 'a')": 0,
+        "(0, 'b')": 0,
+        "(1, 'a')": 0,
+        "(1, 'b')": 1
+      },
+      "outputs": [
+        0,
+        1
+      ],
+      "states": [
+        0,
+        1
+      ],
+      "transition": {
+        "(0, 'a')": 0,
+        "(0, 'b')": 0,
+        "(1, 'a')": 1,
+        "(1, 'b')": 1
+      }
+    }
+  },
+  "witness_3state": {
+    "all_small_partition_failures": [
+      {
+        "block_count": 1,
+        "partition": [
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        "reason": "incompatible_pair",
+        "witness": {
+          "pair": [
+            1,
+            2
+          ],
+          "word": [
+            "a"
+          ]
+        }
+      },
+      {
+        "block_count": 2,
+        "partition": [
+          [
+            0,
+            1
+          ],
+          [
+            2
+          ]
+        ],
+        "reason": "transition_splits_block",
+        "witness": {
+          "block": [
+            0,
+            1
+          ],
+          "input": "a",
+          "target_blocks": [
+            0,
+            1
+          ],
+          "targets": [
+            0,
+            2
+          ]
+        }
+      },
+      {
+        "block_count": 2,
+        "partition": [
+          [
+            0,
+            2
+          ],
+          [
+            1
+          ]
+        ],
+        "reason": "transition_splits_block",
+        "witness": {
+          "block": [
+            0,
+            2
+          ],
+          "input": "a",
+          "target_blocks": [
+            0,
+            1
+          ],
+          "targets": [
+            0,
+            1
+          ]
+        }
+      },
+      {
+        "block_count": 2,
+        "partition": [
+          [
+            0
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "reason": "incompatible_pair",
+        "witness": {
+          "pair": [
+            1,
+            2
+          ],
+          "word": [
+            "a"
+          ]
+        }
+      }
+    ],
+    "bruteforce_context_raw": {
+      "examined_by_k": {
+        "1": 3,
+        "2": 36
+      },
+      "examples": {},
+      "found": true,
+      "min_bits": 1,
+      "min_states": 2
+    },
+    "bruteforce_direct": {
+      "examined_by_k": {
+        "1": 2,
+        "2": 16
+      },
+      "examples": {},
+      "found": true,
+      "min_bits": 1,
+      "min_states": 2
+    },
+    "compatibility": {
+      "0-0": true,
+      "0-1": true,
+      "0-2": true,
+      "1-0": true,
+      "1-1": true,
+      "1-2": false,
+      "2-0": true,
+      "2-1": false,
+      "2-2": true
+    },
+    "context": {
+      "allowed_inputs": [
+        "a"
+      ],
+      "name": "E_witness3_hidden_output",
+      "observation_map": {
+        "0": 0,
+        "1": 1,
+        "2": "DC"
+      }
+    },
+    "context_replacement": {
+      "counterexample": null,
+      "initial": [
+        0
+      ],
+      "initial_map": {
+        "0": 0,
+        "1": 0
+      },
+      "ok": true,
+      "output": {
+        "(0, 'a')": 0,
+        "(1, 'a')": 1
+      },
+      "persistent_bits": 1,
+      "reachable_replacement_states": 2,
+      "transition": {
+        "(0, 'a')": 1,
+        "(1, 'a')": 0
+      }
+    },
+    "cover_certificate": {
+      "errors": [],
+      "ok": true
+    },
+    "direct_replacement": {
+      "counterexample": null,
+      "initial": [
+        0
+      ],
+      "initial_map": {
+        "0": 0,
+        "1": 0
+      },
+      "ok": true,
+      "output": {
+        "(0, 'a')": 0,
+        "(1, 'a')": 1
+      },
+      "persistent_bits": 1,
+      "reachable_states": 2,
+      "transition": {
+        "(0, 'a')": 1,
+        "(1, 'a')": 0
+      }
+    },
+    "direct_spec": {
+      "initial": [
+        0,
+        1
+      ],
+      "inputs": [
+        "a"
+      ],
+      "name": "witness3_direct",
+      "output": {
+        "(0, 'a')": "DC",
+        "(1, 'a')": 0,
+        "(2, 'a')": 1
+      },
+      "outputs": [
+        0,
+        1
+      ],
+      "states": [
+        0,
+        1,
+        2
+      ],
+      "transition": {
+        "(0, 'a')": 0,
+        "(1, 'a')": 2,
+        "(2, 'a')": 1
+      }
+    },
+    "incompatible_pair_witnesses": {
+      "1-2": [
+        "a"
+      ]
+    },
+    "induced_equals_direct": true,
+    "induced_spec": {
+      "initial": [
+        0,
+        1
+      ],
+      "inputs": [
+        "a"
+      ],
+      "name": "induced(R_witness3,E_witness3_hidden_output)",
+      "output": {
+        "(0, 'a')": "DC",
+        "(1, 'a')": 0,
+        "(2, 'a')": 1
+      },
+      "outputs": [
+        0,
+        1
+      ],
+      "states": [
+        0,
+        1,
+        2
+      ],
+      "transition": {
+        "(0, 'a')": 0,
+        "(1, 'a')": 2,
+        "(2, 'a')": 1
+      }
+    },
+    "min_closed_cover": {
+      "compatibility": {
+        "(0, 0)": true,
+        "(0, 1)": true,
+        "(0, 2)": true,
+        "(1, 0)": true,
+        "(1, 1)": true,
+        "(1, 2)": false,
+        "(2, 0)": true,
+        "(2, 1)": false,
+        "(2, 2)": true
+      },
+      "compatible_sets": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      "covers": [
+        [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      ],
+      "min_bits": 1,
+      "min_states": 2,
+      "reachable_states": [
+        0,
+        1,
+        2
+      ]
+    },
+    "min_partition_quotient": {
+      "failures_small": [
+        {
+          "block_count": 1,
+          "partition": [
+            [
+              0,
+              1,
+              2
+            ]
+          ],
+          "reason": "incompatible_pair",
+          "witness": {
+            "pair": [
+              1,
+              2
+            ],
+            "word": [
+              "a"
+            ]
+          }
+        },
+        {
+          "block_count": 2,
+          "partition": [
+            [
+              0,
+              1
+            ],
+            [
+              2
+            ]
+          ],
+          "reason": "transition_splits_block",
+          "witness": {
+            "block": [
+              0,
+              1
+            ],
+            "input": "a",
+            "target_blocks": [
+              0,
+              1
+            ],
+            "targets": [
+              0,
+              2
+            ]
+          }
+        },
+        {
+          "block_count": 2,
+          "partition": [
+            [
+              0,
+              2
+            ],
+            [
+              1
+            ]
+          ],
+          "reason": "transition_splits_block",
+          "witness": {
+            "block": [
+              0,
+              2
+            ],
+            "input": "a",
+            "target_blocks": [
+              0,
+              1
+            ],
+            "targets": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "block_count": 2,
+          "partition": [
+            [
+              0
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "reason": "incompatible_pair",
+          "witness": {
+            "pair": [
+              1,
+              2
+            ],
+            "word": [
+              "a"
+            ]
+          }
+        }
+      ],
+      "min_bits": 2,
+      "min_states": 3,
+      "partition_count_total": 5,
+      "partitions": [
+        [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ]
+      ],
+      "reachable_states": [
+        0,
+        1,
+        2
+      ]
+    },
+    "min_quotient_of_region": {
+      "best_partitions": [
+        [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ]
+      ],
+      "congruence_count": 1,
+      "min_bits": 2,
+      "min_reachable_states": 3
+    },
+    "partition_equals_region_quotient": true,
+    "region": {
+      "initial": [
+        0,
+        1
+      ],
+      "inputs": [
+        "a"
+      ],
+      "name": "R_witness3",
+      "output": {
+        "(0, 'a')": 2,
+        "(1, 'a')": 0,
+        "(2, 'a')": 1
+      },
+      "outputs": [
+        0,
+        1,
+        2
+      ],
+      "states": [
+        0,
+        1,
+        2
+      ],
+      "transition": {
+        "(0, 'a')": 0,
+        "(1, 'a')": 2,
+        "(2, 'a')": 1
+      }
+    },
+    "strict_cover_beats_partition": true,
+    "strict_cover_beats_region_quotient": true
+  }
+}

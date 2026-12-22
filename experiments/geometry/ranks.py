@@ -115,16 +115,40 @@ def verification_t1():
 
 
 def alder_strassen_rank_lower_bound(n: int) -> int:
-    """Standard lower bound rank(<n,n,n>) >= 2 n^2 - n (Alder-Strassen)."""
-    return 2 * n * n - n
+    """Alder-Strassen lower bound for the multiplication tensor of M_n(C).
+
+    For a finite-dimensional algebra A, rank(A) >= 2 dim A - t(A), where t(A)
+    is the number of maximal two-sided ideals.  For M_n(C), dim = n^2 and
+    t = 1, hence rank(<n,n,n>) >= 2*n^2 - 1.  In particular n=2 gives 7
+    (sharp), n=4 gives 31 and n=8 gives 127.  This is an external theorem,
+    not re-proved in this lane; source lane should pin theorem/assumptions.
+    """
+    return 2 * n * n - 1
+
+
+def alder_strassen_direct_sum_rank_lower_bound(g: int, k: int) -> int:
+    """Bound for the normal form diag_{2^g} tensor M_2^{tensor k}.
+
+    This tensor is locally the multiplication tensor of the algebra
+    M_{2^k}(C)^{direct sum 2^g}: dimension 2^g * 4^k, number of maximal
+    two-sided ideals 2^g.  Alder-Strassen gives
+
+        rank >= 2 * (2^g * 4^k) - 2^g = 2^g * (2 * 4^k - 1).
+
+    For k=0 this is 2^g (diagonal tensor exact rank); for k=1 it is 7*2^g,
+    matching the explicit 7^k * 2^g construction and giving exact rank.
+    """
+    return (2 ** g) * (2 * (4 ** k) - 1)
 
 
 def rule102_rank_bounds(t: int) -> Dict[str, object]:
     """Exact-rank bounds for <2^t,2^t,2^t> (t copies of <2,2,2>).
 
     t=1: exact 7 (established).
-    t>=2: exact rank is not known in general; lower bound from Alder-Strassen
-    2*4^t - 2^t; upper bound 7^t; asymptotic rank = 2^(omega t).
+    t>=2: exact rank of the matrix multiplication tensor <2^t,2^t,2^t> is not
+    known in general; Alder-Strassen gives the multiplication-tensor lower
+    bound 2*(2^t)^2 - 1 = 2*4^t - 1; upper bound 7^t; asymptotic rank
+    2^(omega t).
     """
     if t < 1:
         raise ValueError("t must be >= 1")
@@ -135,7 +159,7 @@ def rule102_rank_bounds(t: int) -> Dict[str, object]:
         "t": t,
         "n": n,
         "exact_rank": 7 if t == 1 else None,
-        "exact_rank_lower_bound": lower if t >= 2 else 7,
+        "exact_rank_lower_bound": lower,
         "exact_rank_upper_bound": upper,
         "border_rank_t1": 7 if t == 1 else None,
         "asymptotic_rank_log2_per_triple": "omega",

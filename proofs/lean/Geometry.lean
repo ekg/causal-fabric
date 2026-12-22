@@ -164,4 +164,64 @@ theorem t1_normalized_bounds :
       ∧ (3 / 8) * (2 * ((0 : Rat) + 0 + 0) + (8 / 3) * (2 * 1)) = 2 := by
   constructor <;> grind
 
+/-! ## Round 2: N=9, t=3 frame-witness arithmetic
+
+All statements are integer-scaled exact identities; a rational formula p/q is
+represented by its cross-multiplied integer equation.  For example,
+`6*E + 8*g = 34` says `3*P_tripod = 34`, i.e. `P_tripod = 34/3`; and
+`4*34 = 8*17` says `P_tripod/(8/3) = 17/4`. -/
+
+/-- Rule 90 frame (0,4): g=2, e_total=3, s_sum=12.
+    3*P_tripod=34 (so P_tripod=34/3); normalized P/(8/3)=17/4;
+    Euclidean unit-arm price 12 and its normalization 4;
+    3*s_sum - g = 34 matches 3*P_tripod. -/
+theorem witness_rule90_frame_prices :
+    (6 * 3 + 8 * 2 = (34 : Int))
+      ∧ (4 * 34 = 8 * 17)
+      ∧ (2 * 3 + 3 * 2 = 12)
+      ∧ (12 = 3 * 4)
+      ∧ (3 * 12 - 2 = 34) := by
+  decide
+
+/-- Rule 102 optimized dihedral frame (1,1): g=6, e=0.
+    3*P_tripod=48 (P_tripod=16); normalized 6; Euclidean 18 and 18/3=6. -/
+theorem witness_rule102_opt_prices :
+    (6 * 0 + 8 * 6 = (48 : Int))
+      ∧ (48 = 8 * 6)
+      ∧ (2 * 0 + 3 * 6 = 18)
+      ∧ (18 = 3 * 6) := by
+  decide
+
+/-- Arbitrary-output-permutation Rule 102 minimum: g=3, e_total=3.
+    3*P_tripod=42 (P_tripod=14); normalized 21/4 via 4*42=8*21;
+    Euclidean 15 and 15/3=5. -/
+theorem witness_rule102_perm_prices :
+    (6 * 3 + 8 * 3 = (42 : Int))
+      ∧ (4 * 42 = 8 * 21)
+      ∧ (2 * 3 + 3 * 3 = 15)
+      ∧ (15 = 3 * 5) := by
+  decide
+
+/-- Fixed-lab pair has equal Euclidean price 18 at s=(6,6,6); tripod price
+    separates g=6 (3P=48 -> P=16) from g=0,e_total=9 (3P=54 -> P=18),
+    normalized 54/8=27/4 via 4*54=8*27. -/
+theorem witness_lab_prices :
+    (2 * 0 + 3 * 6 = (18 : Int))
+      ∧ (2 * 9 + 0 = 18)
+      ∧ (6 * 0 + 8 * 6 = 48)
+      ∧ (6 * 9 + 8 * 0 = 54)
+      ∧ (4 * 54 = 8 * 27) := by
+  decide
+
+/-- Alder-Strassen arithmetic for the witness:
+    M_2^{direct sum 4}: 2*16-4=28; M_2^{direct sum 8}: 2*32-8=56;
+    M_8: 2*64-1=127; rank ratios 64/28=16/7 and 56/28=2. -/
+theorem witness_alder_strassen_arithmetic :
+    (2 * 16 - 4 = (28 : Int))
+      ∧ (2 * 32 - 8 = (56 : Int))
+      ∧ (2 * 64 - 1 = (127 : Int))
+      ∧ (64 * 7 = 28 * 16)
+      ∧ (56 = 28 * 2) := by
+  decide
+
 end GeometryProofs

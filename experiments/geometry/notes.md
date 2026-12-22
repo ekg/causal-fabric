@@ -263,11 +263,15 @@ no protocol and no price for arbitrary nonlinear tensors from a wire picture.
   smaller than border/exact rank (known algorithms give `omega < log2 7`, so
   `2^omega < 7`; at t=1 exact=border=7 but asymptotic <7). Exact, border and
   asymptotic rank are therefore not interchangeable.
-- At `t>=2`, `<2^t,2^t,2^t>` exact rank is open in general. Bounds recorded:
-  upper `7^t`; cited Alder-Strassen lower `2*4^t - 2^t` (`t=2: 28<=R<=49`;
-  `t=4: 496<=R<=2401`); asymptotic rank `2^{omega t}`. Rule 90 remains
-  exact=border=asymptotic=`4^t`. Alder-Strassen is a cited standard bound,
-  not locally re-proved; central claims only need exact ranks 4 and 7 at `t=1`.
+- At `t>=2`, `<2^t,2^t,2^t>` exact rank is open in general. Bounds recorded
+  (corrected in round 2; the round-1 draft mistakenly used `2*4^t - 2^t`):
+  upper `7^t`; cited Alder-Strassen lower `2*4^t - 1` (`t=2: 31<=R<=49`;
+  `t=4: 511<=R<=2401`); asymptotic rank `2^{omega t}`. Rule 90 remains
+  exact=border=asymptotic=`4^t`. Alder-Strassen for the multiplication tensor
+  of `M_n(C)` is `2 n^2 - 1` (dim `n^2`, one maximal two-sided ideal), not
+  `2 n^2 - n`; `2 n^2 - n` is the border-rank bound of Landsberg-Ottaviani.
+  Alder-Strassen is a cited standard bound, not locally re-proved; central
+  claims only need exact ranks 4 and 7 at `t=1`.
 
 ## 4. Restrictions, protocols, obstacles (audit of logic)
 

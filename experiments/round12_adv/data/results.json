@@ -1,0 +1,3224 @@
+{
+ "ast_import_audit": {
+  "files_scanned": 7,
+  "forbidden_count": 0,
+  "forbidden_target_lane_imports": [],
+  "imports": [
+   "__future__",
+   "ast",
+   "fractions",
+   "hashlib",
+   "json",
+   "math",
+   "pathlib",
+   "re",
+   "typing"
+  ],
+  "passed": true
+ },
+ "bounded_counts": {
+  "b1_rule110_direct_horizon": 100000,
+  "b1_rule54_direct_horizon": 10000,
+  "b2_local_additive_support": "target k=1..8, controls k=1..6",
+  "b2_raw_spin_ring_sizes": "n=3..12 (GF(2)), n=3..8 (GF(3)/Q)",
+  "b4_rule110_round2_keys_arithmetic_only": 3492,
+  "round11_collision_entries_replayed_directly": 544,
+  "target_lanes_checked": 15
+ },
+ "canonical_id_namespaces": {
+  "distinct_namespace_witnesses": 7,
+  "note": "Canonical species IDs are lane-local hashes of different declared payloads; cross-lane joins must use exact kinematics/canonical shape cycles, not bare IDs.",
+  "witnesses": [
+   {
+    "ids_by_lane": {
+     "bench/cybernetic": "R110-5ae936beac9d",
+     "closure-model/rule110-closure/panel-closure": "R110-d0db176d2662"
+    },
+    "kinematics": {
+     "d": 2,
+     "q": 3,
+     "rule": 110,
+     "width": 7
+    },
+    "note": "bench canonical key includes extended cycle/background payload; A1 key includes anchor steps"
+   },
+   {
+    "ids_by_lane": {
+     "bench/cybernetic": "R110-b172d9ca65a4",
+     "closure-model/rule110-closure/panel-closure": "R110-174fa8851bba"
+    },
+    "kinematics": {
+     "d": 0,
+     "q": 7,
+     "rule": 110,
+     "width": 14
+    },
+    "note": ""
+   },
+   {
+    "ids_by_lane": {
+     "bench": "",
+     "closure-model/rule110-closure/panel-closure": "R54-17802c6b1eaa",
+     "sustained": "R54-06ffd50da866"
+    },
+    "kinematics": {
+     "d": -1,
+     "q": 1,
+     "rule": 54,
+     "width": 2
+    },
+    "note": ""
+   },
+   {
+    "ids_by_lane": {
+     "bench": "R54-ce5410bab8b4",
+     "closure-model/rule110-closure/panel-closure": "R54-8f61ae9554d1",
+     "sustained": "R54-7b91305eb490"
+    },
+    "kinematics": {
+     "d": 1,
+     "q": 1,
+     "rule": 54,
+     "width": 2
+    },
+    "note": ""
+   },
+   {
+    "ids_by_lane": {
+     "closure-model/rule110-closure/panel-closure": "R54-ae7824a19380",
+     "sustained": "R54-6732647fe14d"
+    },
+    "kinematics": {
+     "d": 0,
+     "q": 4,
+     "rule": 54,
+     "width": 4
+    },
+    "note": ""
+   },
+   {
+    "ids_by_lane": {
+     "panel-closure/hierarchy": "R54-2bc507f9e5c7",
+     "sustained": "R54-7cd349a2ff77"
+    },
+    "kinematics": {
+     "d": 0,
+     "q": 4,
+     "rule": 54,
+     "width": 7
+    },
+    "note": ""
+   },
+   {
+    "ids_by_lane": {
+     "bench": "R184-4012e8778d1a",
+     "closure-model": "R184-d92e18594a01"
+    },
+    "kinematics": {
+     "d": -1,
+     "q": 1,
+     "rule": 184,
+     "width": 1
+    },
+    "note": ""
+   }
+  ]
+ },
+ "closure_model": {
+  "a1_collision_classes": 17,
+  "catalog_collision_matches": {
+   "S01": [
+    "R110-S05"
+   ],
+   "S03": [
+    "R110-S07"
+   ],
+   "S05": [
+    "R110-S06"
+   ],
+   "S08": [
+    "R110-S04"
+   ],
+   "S09": [
+    "R110-S03"
+   ],
+   "S10": [
+    "R110-S08"
+   ]
+  },
+  "checks": 380,
+  "collision_record_structural_checks": 195,
+  "collision_record_structural_failures": 0,
+  "committed_basis_checks": 1002,
+  "committed_basis_failures": 0,
+  "mapping_row_field_checks": 115,
+  "mapping_row_field_failures": 0,
+  "mapping_rows": 23,
+  "mismatch_examples": [],
+  "mismatches": 0,
+  "own_collision_classes": 17,
+  "realdata_combined_basis_rank": 3,
+  "realdata_count_nullity": 3,
+  "realdata_count_rank": 7,
+  "realdata_resolved_rows": 334,
+  "reflected_rules": {
+   "0": 0,
+   "102": 60,
+   "110": 124,
+   "170": 240,
+   "184": 226,
+   "204": 204,
+   "22": 22,
+   "255": 255,
+   "30": 86,
+   "45": 101,
+   "54": 54,
+   "90": 90
+  },
+  "registry_checks": 23,
+  "round11_outcome_counts": {
+   "annihilation": 96,
+   "emergent_resolved": 238,
+   "unresolved": 210
+  },
+  "rule54_mirror_merge": {
+   "with_reflection_equal": true,
+   "without_reflection_equal": false
+  },
+  "source_hash_checks": 3,
+  "source_hash_failures": 3,
+  "status": "replicated"
+ },
+ "command": "python3 -m experiments.round12_adv.run_all",
+ "conservation": {
+  "bridge_status": {
+   "rule110": "resolved-subtable count charge only; count+moment nullity 0 (rechecked)",
+   "rule184": "microscopic particle-number bridge proved and independently rechecked",
+   "rule54": "table-relative only; no microscopic additive/staggered/linear lift in caps (rechecked)"
+  },
+  "checks": 183,
+  "committed_basis_checks": 1002,
+  "committed_basis_failures": 0,
+  "current_identity_failures": 0,
+  "kp_q1_counterexample": {
+   "Q1_initial": 2,
+   "Q1_next": 0,
+   "initial_word": "110000",
+   "next_word": "001001"
+  },
+  "local_additive": {
+   "checks": 0,
+   "mismatch_examples": [],
+   "mismatches": 0,
+   "records": [
+    {
+     "constraint_rows": 5,
+     "full_nullity": 2,
+     "nontrivial_dim": 1,
+     "rank_mod_prime": 0,
+     "rule": 184,
+     "support_k": 1,
+     "trivial_dim": 1,
+     "variables": 2
+    },
+    {
+     "constraint_rows": 9,
+     "full_nullity": 3,
+     "nontrivial_dim": 1,
+     "rank_mod_prime": 1,
+     "rule": 184,
+     "support_k": 2,
+     "trivial_dim": 2,
+     "variables": 4
+    },
+    {
+     "constraint_rows": 17,
+     "full_nullity": 5,
+     "nontrivial_dim": 1,
+     "rank_mod_prime": 3,
+     "rule": 184,
+     "support_k": 3,
+     "trivial_dim": 4,
+     "variables": 8
+    },
+    {
+     "constraint_rows": 33,
+     "full_nullity": 9,
+     "nontrivial_dim": 1,
+     "rank_mod_prime": 7,
+     "rule": 184,
+     "support_k": 4,
+     "trivial_dim": 8,
+     "variables": 16
+    },
+    {
+     "constraint_rows": 65,
+     "full_nullity": 17,
+     "nontrivial_dim": 1,
+     "rank_mod_prime": 15,
+     "rule": 184,
+     "support_k": 5,
+     "trivial_dim": 16,
+     "variables": 32
+    },
+    {
+     "constraint_rows": 129,
+     "full_nullity": 33,
+     "nontrivial_dim": 1,
+     "rank_mod_prime": 31,
+     "rule": 184,
+     "support_k": 6,
+     "trivial_dim": 32,
+     "variables": 64
+    },
+    {
+     "constraint_rows": 257,
+     "full_nullity": 65,
+     "nontrivial_dim": 1,
+     "rank_mod_prime": 63,
+     "rule": 184,
+     "support_k": 7,
+     "trivial_dim": 64,
+     "variables": 128
+    },
+    {
+     "constraint_rows": 513,
+     "full_nullity": 129,
+     "nontrivial_dim": 1,
+     "rank_mod_prime": 127,
+     "rule": 184,
+     "support_k": 8,
+     "trivial_dim": 128,
+     "variables": 256
+    },
+    {
+     "constraint_rows": 5,
+     "full_nullity": 1,
+     "nontrivial_dim": 0,
+     "rank_mod_prime": 1,
+     "rule": 54,
+     "support_k": 1,
+     "trivial_dim": 1,
+     "variables": 2
+    },
+    {
+     "constraint_rows": 9,
+     "full_nullity": 2,
+     "nontrivial_dim": 0,
+     "rank_mod_prime": 2,
+     "rule": 54,
+     "support_k": 2,
+     "trivial_dim": 2,
+     "variables": 4
+    },
+    {
+     "constraint_rows": 17,
+     "full_nullity": 4,
+     "nontrivial_dim": 0,
+     "rank_mod_prime": 4,
+     "rule": 54,
+     "support_k": 3,
+     "trivial_dim": 4,
+     "variables": 8
+    },
+    {
+     "constraint_rows": 33,
+     "full_nullity": 8,
+     "nontrivial_dim": 0,
+     "rank_mod_prime": 8,
+     "rule": 54,
+     "support_k": 4,
+     "trivial_dim": 8,
+     "variables": 16
+    },
+    {
+     "constraint_rows": 65,
+     "full_nullity": 16,
+     "nontrivial_dim": 0,
+     "rank_mod_prime": 16,
+     "rule": 54,
+     "support_k": 5,
+     "trivial_dim": 16,
+     "variables": 32
+    },
+    {
+     "constraint_rows": 129,
+     "full_nullity": 32,
+     "nontrivial_dim": 0,
+     "rank_mod_prime": 32,
+     "rule": 54,
+     "support_k": 6,
+     "trivial_dim": 32,
+     "variables": 64
+    },
+    {
+     "constraint_rows": 257,
+     "full_nullity": 64,
+     "nontrivial_dim": 0,
+     "rank_mod_prime": 64,
+     "rule": 54,
+     "support_k": 7,
+     "trivial_dim": 64,
+     "variables": 128
+    },
+    {
+     "constraint_rows": 513,
+     "full_nullity": 128,
+     "nontrivial_dim": 0,
+     "rank_mod_prime": 128,
+     "rule": 54,
+     "support_k": 8,
+     "trivial_dim": 128,
+     "variables": 256
+    },
+    {
+     "constraint_rows": 5,
+     "full_nullity": 1,
+     "nontrivial_dim": 0,
+     "rank_mod_prime": 1,
+     "rule": 110,
+     "support_k": 1,
+     "trivial_dim": 1,
+     "variables": 2
+    },
+    {
+     "constraint_rows": 9,
+     "full_nullity": 2,
+     "nontrivial_dim": 0,
+     "rank_mod_prime": 2,
+     "rule": 110,
+     "support_k": 2,
+     "trivial_dim": 2,
+     "variables": 4
+    },
+    {
+     "constraint_rows": 17,
+     "full_nullity": 4,
+     "nontrivial_dim": 0,
+     "rank_mod_prime": 4,
+     "rule": 110,
+     "support_k": 3,
+     "trivial_dim": 4,
+     "variables": 8
+    },
+    {
+     "constraint_rows": 33,
+     "full_nullity": 8,
+     "nontrivial_dim": 0,
+     "rank_mod_prime": 8,
+     "rule": 110,
+     "support_k": 4,
+     "trivial_dim": 8,
+     "variables": 16
+    },
+    {
+     "constraint_rows": 65,
+     "full_nullity": 16,
+     "nontrivial_dim": 0,
+     "rank_mod_prime": 16,
+     "rule": 110,
+     "support_k": 5,
+     "trivial_dim": 16,
+     "variables": 32
+    },
+    {
+     "constraint_rows": 129,
+     "full_nullity": 32,
+     "nontrivial_dim": 0,
+     "rank_mod_prime": 32,
+     "rule": 110,
+     "support_k": 6,
+     "trivial_dim": 32,
+     "variables": 64
+    },
+    {
+     "constraint_rows": 257,
+     "full_nullity": 64,
+     "nontrivial_dim": 0,
+     "rank_mod_prime": 64,
+     "rule": 110,
+     "support_k": 7,
+     "trivial_dim": 64,
+     "variables": 128
+    },
+    {
+     "constraint_rows": 513,
+     "full_nullity": 128,
+     "nontrivial_dim": 0,
+     "rank_mod_prime": 128,
+     "rule": 110,
+     "support_k": 8,
+     "trivial_dim": 128,
+     "variables": 256
+    },
+    {
+     "constraint_rows": 5,
+     "full_nullity": 1,
+     "nontrivial_dim": 0,
+     "rank_mod_prime": 1,
+     "rule": 90,
+     "support_k": 1,
+     "trivial_dim": 1,
+     "variables": 2
+    },
+    {
+     "constraint_rows": 9,
+     "full_nullity": 2,
+     "nontrivial_dim": 0,
+     "rank_mod_prime": 2,
+     "rule": 90,
+     "support_k": 2,
+     "trivial_dim": 2,
+     "variables": 4
+    },
+    {
+     "constraint_rows": 17,
+     "full_nullity": 4,
+     "nontrivial_dim": 0,
+     "rank_mod_prime": 4,
+     "rule": 90,
+     "support_k": 3,
+     "trivial_dim": 4,
+     "variables": 8
+    },
+    {
+     "constraint_rows": 33,
+     "full_nullity": 8,
+     "nontrivial_dim": 0,
+     "rank_mod_prime": 8,
+     "rule": 90,
+     "support_k": 4,
+     "trivial_dim": 8,
+     "variables": 16
+    },
+    {
+     "constraint_rows": 65,
+     "full_nullity": 16,
+     "nontrivial_dim": 0,
+     "rank_mod_prime": 16,
+     "rule": 90,
+     "support_k": 5,
+     "trivial_dim": 16,
+     "variables": 32
+    },
+    {
+     "constraint_rows": 129,
+     "full_nullity": 32,
+     "nontrivial_dim": 0,
+     "rank_mod_prime": 32,
+     "rule": 90,
+     "support_k": 6,
+     "trivial_dim": 32,
+     "variables": 64
+    },
+    {
+     "constraint_rows": 5,
+     "full_nullity": 1,
+     "nontrivial_dim": 0,
+     "rank_mod_prime": 1,
+     "rule": 102,
+     "support_k": 1,
+     "trivial_dim": 1,
+     "variables": 2
+    },
+    {
+     "constraint_rows": 9,
+     "full_nullity": 2,
+     "nontrivial_dim": 0,
+     "rank_mod_prime": 2,
+     "rule": 102,
+     "support_k": 2,
+     "trivial_dim": 2,
+     "variables": 4
+    },
+    {
+     "constraint_rows": 17,
+     "full_nullity": 4,
+     "nontrivial_dim": 0,
+     "rank_mod_prime": 4,
+     "rule": 102,
+     "support_k": 3,
+     "trivial_dim": 4,
+     "variables": 8
+    },
+    {
+     "constraint_rows": 33,
+     "full_nullity": 8,
+     "nontrivial_dim": 0,
+     "rank_mod_prime": 8,
+     "rule": 102,
+     "support_k": 4,
+     "trivial_dim": 8,
+     "variables": 16
+    },
+    {
+     "constraint_rows": 65,
+     "full_nullity": 16,
+     "nontrivial_dim": 0,
+     "rank_mod_prime": 16,
+     "rule": 102,
+     "support_k": 5,
+     "trivial_dim": 16,
+     "variables": 32
+    },
+    {
+     "constraint_rows": 129,
+     "full_nullity": 32,
+     "nontrivial_dim": 0,
+     "rank_mod_prime": 32,
+     "rule": 102,
+     "support_k": 6,
+     "trivial_dim": 32,
+     "variables": 64
+    },
+    {
+     "constraint_rows": 5,
+     "full_nullity": 2,
+     "nontrivial_dim": 1,
+     "rank_mod_prime": 0,
+     "rule": 170,
+     "support_k": 1,
+     "trivial_dim": 1,
+     "variables": 2
+    },
+    {
+     "constraint_rows": 9,
+     "full_nullity": 4,
+     "nontrivial_dim": 2,
+     "rank_mod_prime": 0,
+     "rule": 170,
+     "support_k": 2,
+     "trivial_dim": 2,
+     "variables": 4
+    },
+    {
+     "constraint_rows": 17,
+     "full_nullity": 8,
+     "nontrivial_dim": 4,
+     "rank_mod_prime": 0,
+     "rule": 170,
+     "support_k": 3,
+     "trivial_dim": 4,
+     "variables": 8
+    },
+    {
+     "constraint_rows": 33,
+     "full_nullity": 16,
+     "nontrivial_dim": 8,
+     "rank_mod_prime": 0,
+     "rule": 170,
+     "support_k": 4,
+     "trivial_dim": 8,
+     "variables": 16
+    },
+    {
+     "constraint_rows": 65,
+     "full_nullity": 32,
+     "nontrivial_dim": 16,
+     "rank_mod_prime": 0,
+     "rule": 170,
+     "support_k": 5,
+     "trivial_dim": 16,
+     "variables": 32
+    },
+    {
+     "constraint_rows": 129,
+     "full_nullity": 64,
+     "nontrivial_dim": 32,
+     "rank_mod_prime": 0,
+     "rule": 170,
+     "support_k": 6,
+     "trivial_dim": 32,
+     "variables": 64
+    },
+    {
+     "constraint_rows": 5,
+     "full_nullity": 1,
+     "nontrivial_dim": 0,
+     "rank_mod_prime": 1,
+     "rule": 0,
+     "support_k": 1,
+     "trivial_dim": 1,
+     "variables": 2
+    },
+    {
+     "constraint_rows": 9,
+     "full_nullity": 2,
+     "nontrivial_dim": 0,
+     "rank_mod_prime": 2,
+     "rule": 0,
+     "support_k": 2,
+     "trivial_dim": 2,
+     "variables": 4
+    },
+    {
+     "constraint_rows": 17,
+     "full_nullity": 4,
+     "nontrivial_dim": 0,
+     "rank_mod_prime": 4,
+     "rule": 0,
+     "support_k": 3,
+     "trivial_dim": 4,
+     "variables": 8
+    },
+    {
+     "constraint_rows": 33,
+     "full_nullity": 8,
+     "nontrivial_dim": 0,
+     "rank_mod_prime": 8,
+     "rule": 0,
+     "support_k": 4,
+     "trivial_dim": 8,
+     "variables": 16
+    },
+    {
+     "constraint_rows": 65,
+     "full_nullity": 16,
+     "nontrivial_dim": 0,
+     "rank_mod_prime": 16,
+     "rule": 0,
+     "support_k": 5,
+     "trivial_dim": 16,
+     "variables": 32
+    },
+    {
+     "constraint_rows": 129,
+     "full_nullity": 32,
+     "nontrivial_dim": 0,
+     "rank_mod_prime": 32,
+     "rule": 0,
+     "support_k": 6,
+     "trivial_dim": 32,
+     "variables": 64
+    },
+    {
+     "constraint_rows": 5,
+     "full_nullity": 1,
+     "nontrivial_dim": 0,
+     "rank_mod_prime": 1,
+     "rule": 255,
+     "support_k": 1,
+     "trivial_dim": 1,
+     "variables": 2
+    },
+    {
+     "constraint_rows": 9,
+     "full_nullity": 2,
+     "nontrivial_dim": 0,
+     "rank_mod_prime": 2,
+     "rule": 255,
+     "support_k": 2,
+     "trivial_dim": 2,
+     "variables": 4
+    },
+    {
+     "constraint_rows": 17,
+     "full_nullity": 4,
+     "nontrivial_dim": 0,
+     "rank_mod_prime": 4,
+     "rule": 255,
+     "support_k": 3,
+     "trivial_dim": 4,
+     "variables": 8
+    },
+    {
+     "constraint_rows": 33,
+     "full_nullity": 8,
+     "nontrivial_dim": 0,
+     "rank_mod_prime": 8,
+     "rule": 255,
+     "support_k": 4,
+     "trivial_dim": 8,
+     "variables": 16
+    },
+    {
+     "constraint_rows": 65,
+     "full_nullity": 16,
+     "nontrivial_dim": 0,
+     "rank_mod_prime": 16,
+     "rule": 255,
+     "support_k": 5,
+     "trivial_dim": 16,
+     "variables": 32
+    },
+    {
+     "constraint_rows": 129,
+     "full_nullity": 32,
+     "nontrivial_dim": 0,
+     "rank_mod_prime": 32,
+     "rule": 255,
+     "support_k": 6,
+     "trivial_dim": 32,
+     "variables": 64
+    }
+   ]
+  },
+  "local_additive_checks": 54,
+  "local_additive_mismatches": 0,
+  "mismatch_examples": [],
+  "mismatches": 0,
+  "modular_certificates": [
+   {
+    "certified": true,
+    "k": 7,
+    "max_rank": 64,
+    "rank_mod": 64,
+    "rule": 54
+   },
+   {
+    "certified": true,
+    "k": 8,
+    "max_rank": 128,
+    "rank_mod": 128,
+    "rule": 54
+   },
+   {
+    "certified": true,
+    "k": 7,
+    "max_rank": 64,
+    "rank_mod": 64,
+    "rule": 110
+   },
+   {
+    "certified": true,
+    "k": 8,
+    "max_rank": 128,
+    "rank_mod": 128,
+    "rule": 110
+   }
+  ],
+  "negative_results_count": 8,
+  "open_block_checks": 27,
+  "open_block_failures": 0,
+  "raw_spin": {
+   "Q_checks": 0,
+   "Q_mismatches": 0,
+   "field2_checks": 0,
+   "field2_mismatches": 0,
+   "field3_checks": 0,
+   "field3_mismatches": 0,
+   "mismatch_examples": [],
+   "nullities": {
+    "0": {
+     "10": {
+      "gf2_nullity": 0
+     },
+     "11": {
+      "gf2_nullity": 0
+     },
+     "12": {
+      "gf2_nullity": 0
+     },
+     "3": {
+      "Q_nullity": 0,
+      "gf2_nullity": 0,
+      "gf3_nullity": 0
+     },
+     "4": {
+      "Q_nullity": 0,
+      "gf2_nullity": 0,
+      "gf3_nullity": 0
+     },
+     "5": {
+      "Q_nullity": 0,
+      "gf2_nullity": 0,
+      "gf3_nullity": 0
+     },
+     "6": {
+      "Q_nullity": 0,
+      "gf2_nullity": 0,
+      "gf3_nullity": 0
+     },
+     "7": {
+      "Q_nullity": 0,
+      "gf2_nullity": 0,
+      "gf3_nullity": 0
+     },
+     "8": {
+      "Q_nullity": 0,
+      "gf2_nullity": 0,
+      "gf3_nullity": 0
+     },
+     "9": {
+      "gf2_nullity": 0
+     }
+    },
+    "102": {
+     "10": {
+      "gf2_nullity": 0
+     },
+     "11": {
+      "gf2_nullity": 0
+     },
+     "12": {
+      "gf2_nullity": 0
+     },
+     "3": {
+      "Q_nullity": 0,
+      "gf2_nullity": 0,
+      "gf3_nullity": 0
+     },
+     "4": {
+      "Q_nullity": 0,
+      "gf2_nullity": 0,
+      "gf3_nullity": 0
+     },
+     "5": {
+      "Q_nullity": 0,
+      "gf2_nullity": 0,
+      "gf3_nullity": 0
+     },
+     "6": {
+      "Q_nullity": 0,
+      "gf2_nullity": 0,
+      "gf3_nullity": 0
+     },
+     "7": {
+      "Q_nullity": 0,
+      "gf2_nullity": 0,
+      "gf3_nullity": 0
+     },
+     "8": {
+      "Q_nullity": 0,
+      "gf2_nullity": 0,
+      "gf3_nullity": 0
+     },
+     "9": {
+      "gf2_nullity": 0
+     }
+    },
+    "110": {
+     "10": {
+      "gf2_nullity": 0
+     },
+     "11": {
+      "gf2_nullity": 0
+     },
+     "12": {
+      "gf2_nullity": 0
+     },
+     "3": {
+      "Q_nullity": 0,
+      "gf2_nullity": 0,
+      "gf3_nullity": 0
+     },
+     "4": {
+      "Q_nullity": 0,
+      "gf2_nullity": 0,
+      "gf3_nullity": 0
+     },
+     "5": {
+      "Q_nullity": 0,
+      "gf2_nullity": 0,
+      "gf3_nullity": 0
+     },
+     "6": {
+      "Q_nullity": 0,
+      "gf2_nullity": 0,
+      "gf3_nullity": 0
+     },
+     "7": {
+      "Q_nullity": 0,
+      "gf2_nullity": 0,
+      "gf3_nullity": 0
+     },
+     "8": {
+      "Q_nullity": 0,
+      "gf2_nullity": 0,
+      "gf3_nullity": 0
+     },
+     "9": {
+      "gf2_nullity": 0
+     }
+    },
+    "170": {
+     "10": {
+      "gf2_nullity": 1
+     },
+     "11": {
+      "gf2_nullity": 1
+     },
+     "12": {
+      "gf2_nullity": 1
+     },
+     "3": {
+      "Q_nullity": 1,
+      "gf2_nullity": 1,
+      "gf3_nullity": 1
+     },
+     "4": {
+      "Q_nullity": 1,
+      "gf2_nullity": 1,
+      "gf3_nullity": 1
+     },
+     "5": {
+      "Q_nullity": 1,
+      "gf2_nullity": 1,
+      "gf3_nullity": 1
+     },
+     "6": {
+      "Q_nullity": 1,
+      "gf2_nullity": 1,
+      "gf3_nullity": 1
+     },
+     "7": {
+      "Q_nullity": 1,
+      "gf2_nullity": 1,
+      "gf3_nullity": 1
+     },
+     "8": {
+      "Q_nullity": 1,
+      "gf2_nullity": 1,
+      "gf3_nullity": 1
+     },
+     "9": {
+      "gf2_nullity": 1
+     }
+    },
+    "184": {
+     "10": {
+      "gf2_nullity": 1
+     },
+     "11": {
+      "gf2_nullity": 1
+     },
+     "12": {
+      "gf2_nullity": 1
+     },
+     "3": {
+      "Q_nullity": 1,
+      "gf2_nullity": 1,
+      "gf3_nullity": 1
+     },
+     "4": {
+      "Q_nullity": 1,
+      "gf2_nullity": 1,
+      "gf3_nullity": 1
+     },
+     "5": {
+      "Q_nullity": 1,
+      "gf2_nullity": 1,
+      "gf3_nullity": 1
+     },
+     "6": {
+      "Q_nullity": 1,
+      "gf2_nullity": 1,
+      "gf3_nullity": 1
+     },
+     "7": {
+      "Q_nullity": 1,
+      "gf2_nullity": 1,
+      "gf3_nullity": 1
+     },
+     "8": {
+      "Q_nullity": 1,
+      "gf2_nullity": 1,
+      "gf3_nullity": 1
+     },
+     "9": {
+      "gf2_nullity": 1
+     }
+    },
+    "255": {
+     "10": {
+      "gf2_nullity": 0
+     },
+     "11": {
+      "gf2_nullity": 0
+     },
+     "12": {
+      "gf2_nullity": 0
+     },
+     "3": {
+      "Q_nullity": 0,
+      "gf2_nullity": 0,
+      "gf3_nullity": 0
+     },
+     "4": {
+      "Q_nullity": 0,
+      "gf2_nullity": 0,
+      "gf3_nullity": 0
+     },
+     "5": {
+      "Q_nullity": 0,
+      "gf2_nullity": 0,
+      "gf3_nullity": 0
+     },
+     "6": {
+      "Q_nullity": 0,
+      "gf2_nullity": 0,
+      "gf3_nullity": 0
+     },
+     "7": {
+      "Q_nullity": 0,
+      "gf2_nullity": 0,
+      "gf3_nullity": 0
+     },
+     "8": {
+      "Q_nullity": 0,
+      "gf2_nullity": 0,
+      "gf3_nullity": 0
+     },
+     "9": {
+      "gf2_nullity": 0
+     }
+    },
+    "54": {
+     "10": {
+      "gf2_nullity": 0
+     },
+     "11": {
+      "gf2_nullity": 0
+     },
+     "12": {
+      "gf2_nullity": 0
+     },
+     "3": {
+      "Q_nullity": 0,
+      "gf2_nullity": 0,
+      "gf3_nullity": 0
+     },
+     "4": {
+      "Q_nullity": 0,
+      "gf2_nullity": 2,
+      "gf3_nullity": 0
+     },
+     "5": {
+      "Q_nullity": 0,
+      "gf2_nullity": 0,
+      "gf3_nullity": 0
+     },
+     "6": {
+      "Q_nullity": 0,
+      "gf2_nullity": 0,
+      "gf3_nullity": 0
+     },
+     "7": {
+      "Q_nullity": 0,
+      "gf2_nullity": 0,
+      "gf3_nullity": 0
+     },
+     "8": {
+      "Q_nullity": 0,
+      "gf2_nullity": 0,
+      "gf3_nullity": 0
+     },
+     "9": {
+      "gf2_nullity": 0
+     }
+    },
+    "90": {
+     "10": {
+      "gf2_nullity": 0
+     },
+     "11": {
+      "gf2_nullity": 0
+     },
+     "12": {
+      "gf2_nullity": 2
+     },
+     "3": {
+      "Q_nullity": 0,
+      "gf2_nullity": 2,
+      "gf3_nullity": 0
+     },
+     "4": {
+      "Q_nullity": 0,
+      "gf2_nullity": 0,
+      "gf3_nullity": 0
+     },
+     "5": {
+      "Q_nullity": 0,
+      "gf2_nullity": 0,
+      "gf3_nullity": 0
+     },
+     "6": {
+      "Q_nullity": 0,
+      "gf2_nullity": 2,
+      "gf3_nullity": 0
+     },
+     "7": {
+      "Q_nullity": 0,
+      "gf2_nullity": 0,
+      "gf3_nullity": 0
+     },
+     "8": {
+      "Q_nullity": 0,
+      "gf2_nullity": 0,
+      "gf3_nullity": 0
+     },
+     "9": {
+      "gf2_nullity": 2
+     }
+    }
+   }
+  },
+  "raw_spin_checks": 176,
+  "raw_spin_mismatches": 0,
+  "rule110_table": {
+   "count_nullity": 3,
+   "count_rank": 7,
+   "count_velocity_nullity": 0,
+   "count_velocity_rank": 10,
+   "resolved_rows": 334
+  },
+  "rule170_open_failures": 0,
+  "rule184_open_failures": 0,
+  "rule184_ring": {
+   "failures": 0,
+   "states_checked": 8190
+  },
+  "rule184_species_charges": {
+   "R184-S01": [
+    1
+   ],
+   "R184-S02": [
+    -1
+   ]
+  },
+  "rule184_superposition": {
+   "checks": 9548,
+   "failures": 0,
+   "states": 1364
+  },
+  "rule184_table_bridge": {
+   "checks": 2,
+   "failures": 0
+  },
+  "rule54_table": {
+   "count_nullity": 1,
+   "count_rank": 3,
+   "count_velocity_nullity": 1,
+   "entries": 10
+  },
+  "sausedo_solorio": {
+   "E2_G2_fig4": {
+    "B_plus_E_equals_E2": true,
+    "B_plus_G_equals_G2": true,
+    "C1_plus_Bbar_equals_2B_plus_F": true,
+    "xiA_plus_xiB_zero": true
+   },
+   "all_83_with_alpha_rank_nullity": [
+    17,
+    0
+   ],
+   "checks": 15,
+   "consistent_76_basis": [
+    [
+     -2,
+     2,
+     2,
+     1,
+     -3,
+     -1,
+     1,
+     1,
+     3,
+     3,
+     5,
+     7,
+     -5,
+     6,
+     8,
+     1
+    ]
+   ],
+   "consistent_76_rank_nullity": [
+    15,
+    1
+   ],
+   "consistent_79_with_alpha_rank_nullity": [
+    16,
+    1
+   ],
+   "extra_inconsistent": {
+    "B \u2295H \u2192Ebar": 4,
+    "Bbar8 \u2295C1 \u2192A + 2 Ebar": 14,
+    "C1 \u2295G \u21923A + F": -14,
+    "C3 \u2295Ebar \u21922C1": -14
+   },
+   "mismatch_examples": [],
+   "mismatches": 0,
+   "non_special_80_rank_nullity": [
+    16,
+    0
+   ],
+   "nonzero_residuals": {
+    "A \u2295F \u21924B + C2": 14,
+    "B \u2295H \u2192Ebar": 4,
+    "Bbar8 \u2295C1 \u2192A + 2 Ebar": 14,
+    "C1 \u2295G \u21923A + F": -14,
+    "C3 \u2295Ebar \u21922C1": -14,
+    "E \u2295G \u2192F": -14,
+    "Ebar \u2295G \u21924A + Ebar": -14
+   },
+   "status": "replicated",
+   "velocity_moment_audit": {
+    "declared_violations": 69,
+    "reason": "B2's 69/74 velocity-violation count depends on Mart\u00ednez et al. 2007 Table 2 speeds (external PDF) that are not embedded in B2 results.json; only the recorded five example violations are present. Not independently recomputed here.",
+    "replicated": false
+   },
+   "zero_residual_relations": 76
+  },
+  "staggered_ring_failures": 0,
+  "staggered_ring_records": [
+   {
+    "k": 1,
+    "nontrivial_dim": 0,
+    "nullity": 1,
+    "ring_n": 8,
+    "rule": 184,
+    "trivial_dim": 1
+   },
+   {
+    "k": 2,
+    "nontrivial_dim": 0,
+    "nullity": 2,
+    "ring_n": 8,
+    "rule": 184,
+    "trivial_dim": 2
+   },
+   {
+    "k": 3,
+    "nontrivial_dim": 0,
+    "nullity": 4,
+    "ring_n": 8,
+    "rule": 184,
+    "trivial_dim": 4
+   },
+   {
+    "k": 4,
+    "nontrivial_dim": 0,
+    "nullity": 8,
+    "ring_n": 8,
+    "rule": 184,
+    "trivial_dim": 8
+   },
+   {
+    "k": 1,
+    "nontrivial_dim": 0,
+    "nullity": 1,
+    "ring_n": 8,
+    "rule": 54,
+    "trivial_dim": 1
+   },
+   {
+    "k": 2,
+    "nontrivial_dim": 0,
+    "nullity": 2,
+    "ring_n": 8,
+    "rule": 54,
+    "trivial_dim": 2
+   },
+   {
+    "k": 3,
+    "nontrivial_dim": 0,
+    "nullity": 4,
+    "ring_n": 8,
+    "rule": 54,
+    "trivial_dim": 4
+   },
+   {
+    "k": 4,
+    "nontrivial_dim": 0,
+    "nullity": 8,
+    "ring_n": 8,
+    "rule": 54,
+    "trivial_dim": 8
+   },
+   {
+    "k": 1,
+    "nontrivial_dim": 0,
+    "nullity": 1,
+    "ring_n": 8,
+    "rule": 110,
+    "trivial_dim": 1
+   },
+   {
+    "k": 2,
+    "nontrivial_dim": 0,
+    "nullity": 2,
+    "ring_n": 8,
+    "rule": 110,
+    "trivial_dim": 2
+   },
+   {
+    "k": 3,
+    "nontrivial_dim": 0,
+    "nullity": 4,
+    "ring_n": 8,
+    "rule": 110,
+    "trivial_dim": 4
+   },
+   {
+    "k": 4,
+    "nontrivial_dim": 0,
+    "nullity": 8,
+    "ring_n": 8,
+    "rule": 110,
+    "trivial_dim": 8
+   },
+   {
+    "k": 1,
+    "nontrivial_dim": 0,
+    "nullity": 1,
+    "ring_n": 8,
+    "rule": 90,
+    "trivial_dim": 1
+   },
+   {
+    "k": 2,
+    "nontrivial_dim": 0,
+    "nullity": 2,
+    "ring_n": 8,
+    "rule": 90,
+    "trivial_dim": 2
+   },
+   {
+    "k": 3,
+    "nontrivial_dim": 0,
+    "nullity": 4,
+    "ring_n": 8,
+    "rule": 90,
+    "trivial_dim": 4
+   },
+   {
+    "k": 4,
+    "nontrivial_dim": 0,
+    "nullity": 8,
+    "ring_n": 8,
+    "rule": 90,
+    "trivial_dim": 8
+   },
+   {
+    "k": 1,
+    "nontrivial_dim": 0,
+    "nullity": 1,
+    "ring_n": 8,
+    "rule": 102,
+    "trivial_dim": 1
+   },
+   {
+    "k": 2,
+    "nontrivial_dim": 0,
+    "nullity": 2,
+    "ring_n": 8,
+    "rule": 102,
+    "trivial_dim": 2
+   },
+   {
+    "k": 3,
+    "nontrivial_dim": 0,
+    "nullity": 4,
+    "ring_n": 8,
+    "rule": 102,
+    "trivial_dim": 4
+   },
+   {
+    "k": 4,
+    "nontrivial_dim": 0,
+    "nullity": 8,
+    "ring_n": 8,
+    "rule": 102,
+    "trivial_dim": 8
+   },
+   {
+    "k": 1,
+    "nontrivial_dim": 0,
+    "nullity": 1,
+    "ring_n": 8,
+    "rule": 170,
+    "trivial_dim": 1
+   },
+   {
+    "k": 2,
+    "nontrivial_dim": 0,
+    "nullity": 2,
+    "ring_n": 8,
+    "rule": 170,
+    "trivial_dim": 2
+   },
+   {
+    "k": 3,
+    "nontrivial_dim": 0,
+    "nullity": 4,
+    "ring_n": 8,
+    "rule": 170,
+    "trivial_dim": 4
+   },
+   {
+    "k": 4,
+    "nontrivial_dim": 0,
+    "nullity": 8,
+    "ring_n": 8,
+    "rule": 170,
+    "trivial_dim": 8
+   },
+   {
+    "k": 1,
+    "nontrivial_dim": 0,
+    "nullity": 1,
+    "ring_n": 8,
+    "rule": 0,
+    "trivial_dim": 1
+   },
+   {
+    "k": 2,
+    "nontrivial_dim": 0,
+    "nullity": 2,
+    "ring_n": 8,
+    "rule": 0,
+    "trivial_dim": 2
+   },
+   {
+    "k": 3,
+    "nontrivial_dim": 0,
+    "nullity": 4,
+    "ring_n": 8,
+    "rule": 0,
+    "trivial_dim": 4
+   },
+   {
+    "k": 4,
+    "nontrivial_dim": 0,
+    "nullity": 8,
+    "ring_n": 8,
+    "rule": 0,
+    "trivial_dim": 8
+   },
+   {
+    "k": 1,
+    "nontrivial_dim": 0,
+    "nullity": 1,
+    "ring_n": 8,
+    "rule": 255,
+    "trivial_dim": 1
+   },
+   {
+    "k": 2,
+    "nontrivial_dim": 0,
+    "nullity": 2,
+    "ring_n": 8,
+    "rule": 255,
+    "trivial_dim": 2
+   },
+   {
+    "k": 3,
+    "nontrivial_dim": 0,
+    "nullity": 4,
+    "ring_n": 8,
+    "rule": 255,
+    "trivial_dim": 4
+   },
+   {
+    "k": 4,
+    "nontrivial_dim": 0,
+    "nullity": 8,
+    "ring_n": 8,
+    "rule": 255,
+    "trivial_dim": 8
+   }
+  ],
+  "status": "replicated",
+  "witnesses": {
+   "110_1000": "1001",
+   "110_non_inj_a": "111",
+   "110_non_inj_b": "111",
+   "184_non_inj_a": "0101",
+   "184_non_inj_b": "0101",
+   "54_1000": "1101",
+   "54_non_inj_a": "111",
+   "54_non_inj_b": "111"
+  }
+ },
+ "conventions": {
+  "arithmetic_fields": "exact integers/rationals; GF(p) prime 1,000,000,007 modular rank certificates",
+  "background": "pure-shift and general temporal-cycle orbits; phase formula B_t[i] = w[(i - s*t) mod p]",
+  "defect": "D_t = X_t XOR B_t",
+  "eca_rule": "f_R(l,c,h) = (R >> (4*l + 2*c + h)) & 1",
+  "fresh_code": "no target lane module imported; results.json parsed as data with recorded SHA-256",
+  "ring": "cell i = bit i, cell 0 leftmost, neighbours i-1,i+1 mod N",
+  "shift": "shift_s(w)[i] = w[(i-s) mod p] (right for s>0)",
+  "species_equivalence": "own canonical class: spatial translation, temporal phase and background-orbit rotation quotiented; reflection only when declared and reflected_rule(R)=R"
+ },
+ "cybernetic": {
+  "B3_vs_bench_verdict_mismatches": [],
+  "W4_reflection": {
+   "declared": null,
+   "distinct_without_reflection": true,
+   "equal_with_reflection": true
+  },
+  "checks": 83,
+  "compactness_gap": {
+   "C_14_3": 364,
+   "strictly_increasing_histories": 364
+  },
+  "implication_count": 15,
+  "implications": [
+   "ESC=>FOREIGN",
+   "FOREIGN=>ESC",
+   "STRONG=>FF",
+   "STRONG=>FIN",
+   "STRONG=>FIX",
+   "STRONG=>SEP",
+   "STRONG=>SUFFICIENT",
+   "STRONG=>TOT",
+   "SUFFICIENT=>FF",
+   "SUFFICIENT=>FIN",
+   "SUFFICIENT=>SEP",
+   "SUFFICIENT=>TOT",
+   "WEAK=>FF",
+   "WEAK=>FIN",
+   "WEAK=>FIX"
+  ],
+  "mismatch_examples": [],
+  "mismatches": 0,
+  "non_implication_count": 95,
+  "panel_verdict_checks": 10,
+  "rule0_255_exhaustive": true,
+  "rule184_touching": {
+   "1": {
+    "defect_cells": 82,
+    "span": 82
+   },
+   "3": {
+    "defect_cells": 2,
+    "span": 84
+   }
+  },
+  "rule184_touching_declared": {
+   "delta1": 82,
+   "delta3": 2
+  },
+  "rule204_identity": {
+   "identity_all_n_le_8": true,
+   "k_cell_decomposes": true
+  },
+  "rule54_ff_independent": {
+   "aligned_checks": 2,
+   "aligned_failures": 0,
+   "misaligned_failures": 2
+  },
+  "rule90_spans": [
+   1,
+   3,
+   5,
+   7,
+   9,
+   11,
+   13,
+   15,
+   17,
+   19,
+   21,
+   23,
+   25,
+   27,
+   29,
+   31
+  ],
+  "status": "replicated",
+  "suffcheck_totals_own": {
+   "ff_checks": 396,
+   "ff_failures": 0,
+   "reproduction_checks": 2259,
+   "reproduction_failures": 0,
+   "sep_checks": 34,
+   "sep_failures": 1
+  },
+  "verdict_model_counts": {
+   "hierarchy_bounded": 16,
+   "non_closure_foreign": 32,
+   "strong_closure": 1,
+   "undetermined_within_caps": 13,
+   "vacuous": 64,
+   "weak_closure": 2
+  }
+ },
+ "discrepancies": [
+  {
+   "evidence": [
+    {
+     "ids_by_lane": {
+      "bench/cybernetic": "R110-5ae936beac9d",
+      "closure-model/rule110-closure/panel-closure": "R110-d0db176d2662"
+     },
+     "kinematics": {
+      "d": 2,
+      "q": 3,
+      "rule": 110,
+      "width": 7
+     },
+     "note": "bench canonical key includes extended cycle/background payload; A1 key includes anchor steps"
+    },
+    {
+     "ids_by_lane": {
+      "bench/cybernetic": "R110-b172d9ca65a4",
+      "closure-model/rule110-closure/panel-closure": "R110-174fa8851bba"
+     },
+     "kinematics": {
+      "d": 0,
+      "q": 7,
+      "rule": 110,
+      "width": 14
+     },
+     "note": ""
+    },
+    {
+     "ids_by_lane": {
+      "bench": "",
+      "closure-model/rule110-closure/panel-closure": "R54-17802c6b1eaa",
+      "sustained": "R54-06ffd50da866"
+     },
+     "kinematics": {
+      "d": -1,
+      "q": 1,
+      "rule": 54,
+      "width": 2
+     },
+     "note": ""
+    },
+    {
+     "ids_by_lane": {
+      "bench": "R54-ce5410bab8b4",
+      "closure-model/rule110-closure/panel-closure": "R54-8f61ae9554d1",
+      "sustained": "R54-7b91305eb490"
+     },
+     "kinematics": {
+      "d": 1,
+      "q": 1,
+      "rule": 54,
+      "width": 2
+     },
+     "note": ""
+    },
+    {
+     "ids_by_lane": {
+      "closure-model/rule110-closure/panel-closure": "R54-ae7824a19380",
+      "sustained": "R54-6732647fe14d"
+     },
+     "kinematics": {
+      "d": 0,
+      "q": 4,
+      "rule": 54,
+      "width": 4
+     },
+     "note": ""
+    },
+    {
+     "ids_by_lane": {
+      "panel-closure/hierarchy": "R54-2bc507f9e5c7",
+      "sustained": "R54-7cd349a2ff77"
+     },
+     "kinematics": {
+      "d": 0,
+      "q": 4,
+      "rule": 54,
+      "width": 7
+     },
+     "note": ""
+    },
+    {
+     "ids_by_lane": {
+      "bench": "R184-4012e8778d1a",
+      "closure-model": "R184-d92e18594a01"
+     },
+     "kinematics": {
+      "d": -1,
+      "q": 1,
+      "rule": 184,
+      "width": 1
+     },
+     "note": ""
+    }
+   ],
+   "id": "D1",
+   "impact": "Naive ID joins across lanes mis-map or duplicate species (e.g. A1/A2/A3 R110 q3,d2,w7 = R110-d0db176d2662 vs bench/B3 R110-5ae936beac9d). Use kinematic signatures.",
+   "kind": "cross_lane_identifier_namespace",
+   "summary": "Canonical species IDs are lane-local hashes of different payloads; identical species carry different IDs across lanes."
+  },
+  {
+   "evidence": {
+    "A1_mapping_contains_R54_N01": false,
+    "hierarchy_absent_from_a1": true,
+    "hierarchy_canonical_id": "R54-2bc507f9e5c7",
+    "round11_rule54_n01_present": true
+   },
+   "id": "D2",
+   "impact": "Round-11 Rule-54 emergent N01 must be joined through B4/panel canonical id R54-2bc507f9e5c7; A1's 23-species namespace is not complete for Round-11 emergents.",
+   "kind": "missing_species_in_A1_reconciliation",
+   "summary": "A1 Round-11 reconciliation maps only 17 collision species and omits Rule-54 emergent R54-N01 (absent from collision_to_canonical)."
+  },
+  {
+   "evidence": [
+    {
+     "bench": "vacuous",
+     "panel_closure": "strong_closure",
+     "rule": 22
+    },
+    {
+     "bench": "vacuous",
+     "panel_closure": "strong_closure",
+     "rule": 45
+    },
+    {
+     "bench": "strong_closure",
+     "panel_closure": "weak_closure",
+     "rule": 54
+    }
+   ],
+   "id": "D3",
+   "impact": "Both are exact within their declared caps; reports must state the cap/background family (e.g. Rule 54 baseline weak_closure at p=4 temporal-cycle family vs strong_closure on bench p=8 pure-shift ether; Rules 45/22 species discovered on high-L backgrounds only in A3).",
+   "kind": "bounded_verdict_difference_panel_vs_bench",
+   "summary": "A3 panel-closure and A6 bench/B3 verdicts disagree on Rules 54, 45, 22 under their differently declared caps/background families."
+  },
+  {
+   "evidence": {
+    "initial_hash_matches_round13_committed": true,
+    "own_spot_matches": {
+     "10000": true,
+     "100000": true,
+     "3000": true,
+     "50000": true
+    },
+    "source": "experiments/round13_domain_sim/data/results.json"
+   },
+   "id": "D4",
+   "impact": "Independent verification reproduced the hashes from the declared parameters, so the certificate stands; provenance is cross-round and should be labelled.",
+   "kind": "round13_provenance_dependency",
+   "summary": "B1 Rule-110 sustained certificate compares its initial-row/spot hashes against committed Round-13 domain-sim data, not a Round-12 artifact."
+  },
+  {
+   "evidence": {
+    "rule110_schedule": {
+     "collisions_per_period": 0,
+     "events": 0,
+     "sustained": true
+    },
+    "rule54_schedule": {
+     "collision_recurrent": false,
+     "event_count": 1,
+     "tail_mismatches": 0,
+     "tail_rows_checked": 9700
+    }
+   },
+   "id": "D5",
+   "impact": "Central target remains an open construction; B1's honest obstruction statement is corroborated.",
+   "kind": "sustained_schedule_obstruction",
+   "summary": "Neither B1 construction meets the >=2-collisions-per-recurrence-block target: Rule-110 sustained interface has 0 collisions; Rule-54 has exactly 1 prelude collision then collision-free separation to T=10000."
+  },
+  {
+   "evidence": {
+    "declared_violations": 69,
+    "reason": "B2's 69/74 velocity-violation count depends on Mart\u00ednez et al. 2007 Table 2 speeds (external PDF) that are not embedded in B2 results.json; only the recorded five example violations are present. Not independently recomputed here.",
+    "replicated": false
+   },
+   "id": "D6",
+   "impact": "Printed Table 2/3/4 residual and rank claims were independently reproduced; the velocity-moment and PDF-transcription claims remain source-audit (qualified).",
+   "kind": "qualified_external_audit",
+   "summary": "B2 Sausedo-Solorio velocity-moment audit (69/74 violations) is not reproducible from committed data because external Mart\u00ednez et al. 2007 Table 2 speeds are not embedded."
+  },
+  {
+   "evidence": {
+    "algebraic_false_positive_witness": true,
+    "note": "A1 function not imported or executed (fresh-code rule); static source inspection plus exact algebraic witness.",
+    "source_inspection_ignores_rule_background": true
+   },
+   "id": "D7",
+   "impact": "Finding is sound at source level; fresh-code discipline prevents direct execution of the target function.",
+   "kind": "source_inspection_only_finding",
+   "summary": "B4 H-ALIAS-01 (A1 decomposable_species ignores rule/background) was verified by static source inspection plus an exact algebraic witness, not by executing A1 code."
+  },
+  {
+   "evidence": {
+    "acyclic": true,
+    "depth_by_species": {
+     "R54-163254ca09b1": 1,
+     "R54-17802c6b1eaa": 0,
+     "R54-2bc507f9e5c7": 1,
+     "R54-446eb0f09127": 1,
+     "R54-7e1f460eb7b2": 2,
+     "R54-8f61ae9554d1": 0,
+     "R54-ae7824a19380": 0,
+     "R54-fb683b83b5ad": 2
+    },
+    "edge_count_declared": 36,
+    "edges_absent": true,
+    "max_depth": 2,
+    "node_count_declared": 20,
+    "root_count": 3,
+    "species_nodes": 8
+   },
+   "id": "D8",
+   "impact": "Declared node_count=20/edge_count=36 are data-only; depth sequence and root count were independently checked.",
+   "kind": "missing_stored_edges",
+   "summary": "B4 rule54.unminimized_branch_dag stores no edges list; node/edge counts could not be recomputed (depth/root sequence was recomputed from parent sets)."
+  }
+ ],
+ "evidence_type": "exact integer / rational (Fraction) / GF(p) / boolean arithmetic plus SHA-256 over deterministic ASCII serialisations; no floating point, no random sampling, no wall-clock dependence; fresh code reading target results.json files as data only",
+ "file_field_crosscheck_counts": {
+  "closure_model_checks": 380,
+  "closure_model_collision_structural_checks": 195,
+  "closure_model_collision_structural_mismatches": 0,
+  "closure_model_mapping_row_field_checks": 115,
+  "closure_model_mapping_row_field_mismatches": 0,
+  "closure_model_mismatches": 0,
+  "closure_model_realdata_basis_checks": 1002,
+  "closure_model_realdata_basis_mismatches": 0,
+  "conservation_checks": 183,
+  "conservation_local_additive_mismatches": 0,
+  "conservation_local_additive_records": 54,
+  "conservation_mismatches": 0,
+  "conservation_open_block_checks": 27,
+  "conservation_open_block_failures": 0,
+  "conservation_raw_spin_field_checks": 176,
+  "conservation_raw_spin_mismatches": 0,
+  "conservation_sausedo_checks": 15,
+  "conservation_sausedo_mismatches": 0,
+  "cybernetic_checks": 83,
+  "cybernetic_mismatches": 0,
+  "hierarchy_checks": 58,
+  "hierarchy_mismatches": 0,
+  "panel_and_bench_checks": 145,
+  "panel_and_bench_mismatches": 0,
+  "rule110_closure_checks": 63,
+  "rule110_closure_mismatches": 0,
+  "rule110_round11_direct_classification_checks": 544,
+  "rule110_round11_direct_classification_mismatches": 0,
+  "rule110_round11_direct_onset_checks": 544,
+  "rule110_round11_direct_onset_mismatches": 0,
+  "rule110_round11_direct_residual_cell_checks": 544,
+  "rule110_round11_direct_residual_cell_mismatches": 0,
+  "rule110_round11_direct_residual_span_mismatches": 0,
+  "rule110_round11_unresolved_last_window_checks": 210,
+  "rule110_round11_unresolved_last_window_mismatches": 0,
+  "rule110_species_structural_checks": 240,
+  "rule110_species_structural_mismatches": 0,
+  "sustained_rule110_checks": 20,
+  "sustained_rule110_extended_sample_checks": 40,
+  "sustained_rule110_extended_sample_mismatches": 0,
+  "sustained_rule110_mismatches": 0,
+  "sustained_rule110_recurrence_checks": 1997,
+  "sustained_rule54_checks": 24,
+  "sustained_rule54_mismatches": 0,
+  "sustained_rule54_prefix_rows_compared": 213,
+  "sustained_rule54_tail_rows_checked": 9700,
+  "total_mismatches": 0
+ },
+ "hierarchy": {
+  "A1_mapping_gap": {
+   "A1_mapping_contains_R54_N01": false,
+   "hierarchy_absent_from_a1": true,
+   "hierarchy_canonical_id": "R54-2bc507f9e5c7",
+   "round11_rule54_n01_present": true
+  },
+  "H_ALIAS_01": {
+   "algebraic_false_positive_witness": true,
+   "note": "A1 function not imported or executed (fresh-code rule); static source inspection plus exact algebraic witness.",
+   "source_inspection_ignores_rule_background": true
+  },
+  "cap_sensitivity_keys": [
+   "bench_cap_verdict_change",
+   "bench_no_particle_rules",
+   "rule110_round1_width_cap_thresholds",
+   "rule110_round2_declared_width_cap",
+   "rule110_round2_q_cap_thresholds",
+   "rule110_round2_width_cap_thresholds",
+   "rule54_cap_escape_total",
+   "rule54_round4_cap_escape_count",
+   "rule54_round4_cap_escape_details",
+   "rule54_round4_max_foreign_q",
+   "rule54_round4_max_foreign_width"
+  ],
+  "checks": 58,
+  "dag_checks": 6,
+  "dag_recomputations": {
+   "rule110.closure_round0_dag": {
+    "acyclic": true,
+    "depth_by_species": {
+     "R110-06740003f525": 2,
+     "R110-07aa5c26bae2": 2,
+     "R110-11e75b5234e5": 2,
+     "R110-174fa8851bba": 0,
+     "R110-1866facc34b4": 2,
+     "R110-19f59f8ec126": 1,
+     "R110-36c51d6909ef": 0,
+     "R110-3b48b3036369": 2,
+     "R110-3d4e233537d7": 1,
+     "R110-4081f47491ed": 2,
+     "R110-590cfe045843": 1,
+     "R110-792fdc74cbde": 0,
+     "R110-7cccf562ce63": 0,
+     "R110-859784583cde": 2,
+     "R110-91aefc37e4a8": 2,
+     "R110-9bcc085feef8": 0,
+     "R110-a2412a1b8ecf": 2,
+     "R110-a999561ff799": 2,
+     "R110-c9adba6d6489": 2,
+     "R110-d0db176d2662": 0,
+     "R110-db3f6c5c01af": 2,
+     "R110-f77de795a718": 2,
+     "R110-fb09d4d07c02": 2,
+     "R110-fda1782b46e8": 0
+    },
+    "edge_count": 87,
+    "event_node_count": 29,
+    "max_depth": 2,
+    "node_count": 53,
+    "root_count": 7
+   },
+   "rule110.wider_initial_scan_round0_dag": {
+    "acyclic": true,
+    "depth_by_species": {
+     "R110-01a4bb0be30b": 0,
+     "R110-06740003f525": 2,
+     "R110-07aa5c26bae2": 2,
+     "R110-11e75b5234e5": 2,
+     "R110-174fa8851bba": 0,
+     "R110-1866facc34b4": 2,
+     "R110-19f59f8ec126": 1,
+     "R110-36c51d6909ef": 0,
+     "R110-3b48b3036369": 0,
+     "R110-3d4e233537d7": 1,
+     "R110-3f852027915e": 0,
+     "R110-4081f47491ed": 2,
+     "R110-41f0fbff04e0": 0,
+     "R110-590cfe045843": 1,
+     "R110-5a26e0fe5056": 0,
+     "R110-70e394afafd3": 0,
+     "R110-792fdc74cbde": 0,
+     "R110-7cccf562ce63": 0,
+     "R110-859784583cde": 2,
+     "R110-8601d71f1892": 0,
+     "R110-91aefc37e4a8": 2,
+     "R110-9bcc085feef8": 0,
+     "R110-a2412a1b8ecf": 2,
+     "R110-a999561ff799": 2,
+     "R110-c9adba6d6489": 2,
+     "R110-d0db176d2662": 0,
+     "R110-db3f6c5c01af": 2,
+     "R110-f77de795a718": 2,
+     "R110-fb09d4d07c02": 2,
+     "R110-fda1782b46e8": 0
+    },
+    "edge_count": 75,
+    "event_node_count": 25,
+    "max_depth": 2,
+    "node_count": 55,
+    "root_count": 14
+   },
+   "rule184.alternating_dag": {
+    "acyclic": true,
+    "depth_by_species": {
+     "R184-3748105d3de8": 0,
+     "R184-d92e18594a01": 0
+    },
+    "edge_count": 0,
+    "max_depth": 0,
+    "node_count": 2,
+    "root_count": 2
+   },
+   "rule184.zero_background_dag": {
+    "acyclic": true,
+    "depth_by_species": {
+     "R184-9df527b92e6d": 0
+    },
+    "edge_count": 0,
+    "max_depth": 0,
+    "node_count": 1,
+    "root_count": 1
+   },
+   "rule54.minimized_dag": {
+    "acyclic": true,
+    "depth_by_species": {
+     "R54-00b11f17abba": 4,
+     "R54-1137fe1f06f7": 2,
+     "R54-13ae21927be6": 2,
+     "R54-163254ca09b1": 1,
+     "R54-17802c6b1eaa": 0,
+     "R54-20addcc5b2de": 1,
+     "R54-2bc507f9e5c7": 1,
+     "R54-30a2f7d665d7": 3,
+     "R54-38727e709954": 3,
+     "R54-41452b3356ee": 2,
+     "R54-446eb0f09127": 1,
+     "R54-5613434489bc": 2,
+     "R54-68d154894ea5": 4,
+     "R54-72fc80e75caa": 1,
+     "R54-7519941f7aae": 3,
+     "R54-7e1f460eb7b2": 3,
+     "R54-82968d7a7e34": 3,
+     "R54-88f4ae81020e": 4,
+     "R54-8ee37ccb5d1f": 4,
+     "R54-8f61ae9554d1": 0,
+     "R54-8fbeae37af53": 2,
+     "R54-9210d7236c0f": 3,
+     "R54-ae7824a19380": 0,
+     "R54-c2cf7b110e6f": 4,
+     "R54-cab53a8eef80": 3,
+     "R54-cc4a05209490": 4,
+     "R54-d53b2dff7aa6": 2,
+     "R54-e2bff9acaf17": 1,
+     "R54-f3569884ee24": 1,
+     "R54-fb683b83b5ad": 2
+    },
+    "edge_count": 138,
+    "event_node_count": 50,
+    "max_depth": 4,
+    "node_count": 80,
+    "root_count": 3
+   },
+   "rule54.unminimized_branch_dag": {
+    "acyclic": true,
+    "depth_by_species": {
+     "R54-163254ca09b1": 1,
+     "R54-17802c6b1eaa": 0,
+     "R54-2bc507f9e5c7": 1,
+     "R54-446eb0f09127": 1,
+     "R54-7e1f460eb7b2": 2,
+     "R54-8f61ae9554d1": 0,
+     "R54-ae7824a19380": 0,
+     "R54-fb683b83b5ad": 2
+    },
+    "edge_count_declared": 36,
+    "edges_absent": true,
+    "max_depth": 2,
+    "node_count_declared": 20,
+    "root_count": 3,
+    "species_nodes": 8
+   }
+  },
+  "equivalence_sensitivity_keys": [
+   "alignment_dedup",
+   "coarse_equivalence_classes",
+   "cross_lane_namespace",
+   "decomposability_cross_rule",
+   "minimization_choice",
+   "multi_component_decomposition",
+   "phase_rotation",
+   "reflection",
+   "round0_boundary",
+   "temporal_period_doubling",
+   "temporal_period_doubling_n01"
+  ],
+  "mismatch_examples": [],
+  "mismatches": 0,
+  "rule110_combined_outcomes_sum": 3492,
+  "rule110_relaxed_outcomes_sum": 3492,
+  "rule110_round2_summary": {
+   "accepted_species": 11,
+   "cap_exceeding_species": 3,
+   "involving_new_keys": 2948,
+   "raw_outcomes": {
+    "annihilation": 156,
+    "emergent_resolved": 874,
+    "resolved_known": 30,
+    "unresolved": 1888
+   },
+   "relaxed_species": 14,
+   "roots_keys": 544,
+   "total": 3492
+  },
+  "rule54_minimized_dag_recomputed": {
+   "acyclic": true,
+   "depth_by_species": {
+    "R54-00b11f17abba": 4,
+    "R54-1137fe1f06f7": 2,
+    "R54-13ae21927be6": 2,
+    "R54-163254ca09b1": 1,
+    "R54-17802c6b1eaa": 0,
+    "R54-20addcc5b2de": 1,
+    "R54-2bc507f9e5c7": 1,
+    "R54-30a2f7d665d7": 3,
+    "R54-38727e709954": 3,
+    "R54-41452b3356ee": 2,
+    "R54-446eb0f09127": 1,
+    "R54-5613434489bc": 2,
+    "R54-68d154894ea5": 4,
+    "R54-72fc80e75caa": 1,
+    "R54-7519941f7aae": 3,
+    "R54-7e1f460eb7b2": 3,
+    "R54-82968d7a7e34": 3,
+    "R54-88f4ae81020e": 4,
+    "R54-8ee37ccb5d1f": 4,
+    "R54-8f61ae9554d1": 0,
+    "R54-8fbeae37af53": 2,
+    "R54-9210d7236c0f": 3,
+    "R54-ae7824a19380": 0,
+    "R54-c2cf7b110e6f": 4,
+    "R54-cab53a8eef80": 3,
+    "R54-cc4a05209490": 4,
+    "R54-d53b2dff7aa6": 2,
+    "R54-e2bff9acaf17": 1,
+    "R54-f3569884ee24": 1,
+    "R54-fb683b83b5ad": 2
+   },
+   "edge_count": 138,
+   "event_node_count": 50,
+   "max_depth": 4,
+   "node_count": 80,
+   "root_count": 3
+  },
+  "rule54_round_depths": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "rule54_round_identity_failures": 0,
+  "rule54_round_widths": [
+   7,
+   8,
+   26,
+   19
+  ],
+  "status": "replicated",
+  "witness_replays": [
+   {
+    "declared_anchors_relative_center": [
+     -13,
+     24
+    ],
+    "declared_onset": 28,
+    "declared_residual": {
+     "cells_at_T": 21,
+     "emergent_e": -8,
+     "emergent_q": 30,
+     "emergent_reduced_velocity": "-4/15",
+     "emergent_width": 45,
+     "kind": "rigid_emergent",
+     "span_at_T": 37
+    },
+    "match": true,
+    "own_anchors_relative_center": [
+     -13,
+     24
+    ],
+    "own_onset": 28,
+    "own_rigid_cycle": {
+     "checks": 61,
+     "constant_cells_at_t0_plus_q": true,
+     "e": -8,
+     "q": 30,
+     "t0": 0,
+     "width": 45
+    },
+    "species_id": "R110-a999561ff799"
+   },
+   {
+    "declared_anchors_relative_center": [
+     -14,
+     15
+    ],
+    "declared_onset": 59,
+    "declared_residual": {
+     "cells_at_T": 12,
+     "emergent_e": 0,
+     "emergent_q": 7,
+     "emergent_reduced_velocity": "0/1",
+     "emergent_width": 24,
+     "kind": "rigid_emergent",
+     "span_at_T": 22
+    },
+    "match": true,
+    "own_anchors_relative_center": [
+     -14,
+     15
+    ],
+    "own_onset": 59,
+    "own_rigid_cycle": {
+     "checks": 77,
+     "constant_cells_at_t0_plus_q": true,
+     "e": 0,
+     "q": 7,
+     "t0": 7,
+     "width": 24
+    },
+    "species_id": "R110-1866facc34b4"
+   },
+   {
+    "declared_anchors_relative_center": [
+     -14,
+     22
+    ],
+    "declared_onset": 51,
+    "declared_residual": {
+     "cells_at_T": 12,
+     "emergent_e": -8,
+     "emergent_q": 30,
+     "emergent_reduced_velocity": "-4/15",
+     "emergent_width": 31,
+     "kind": "rigid_emergent",
+     "span_at_T": 25
+    },
+    "match": true,
+    "own_anchors_relative_center": [
+     -14,
+     22
+    ],
+    "own_onset": 51,
+    "own_rigid_cycle": {
+     "checks": 25,
+     "constant_cells_at_t0_plus_q": true,
+     "e": -8,
+     "q": 30,
+     "t0": 36,
+     "width": 31
+    },
+    "species_id": "R110-3b48b3036369"
+   },
+   {
+    "declared_anchors_relative_center": [
+     -14,
+     15
+    ],
+    "declared_onset": 38,
+    "declared_residual": {
+     "cells_at_T": 24,
+     "emergent_e": -2,
+     "emergent_q": 4,
+     "emergent_reduced_velocity": "-1/2",
+     "emergent_width": 41,
+     "kind": "rigid_emergent",
+     "span_at_T": 38
+    },
+    "match": true,
+    "own_anchors_relative_center": [
+     -14,
+     15
+    ],
+    "own_onset": 38,
+    "own_rigid_cycle": {
+     "checks": 87,
+     "constant_cells_at_t0_plus_q": true,
+     "e": -2,
+     "q": 4,
+     "t0": 0,
+     "width": 41
+    },
+    "species_id": "R110-06740003f525"
+   }
+  ]
+ },
+ "lane": "round12-closure-adv",
+ "panel_and_bench": {
+  "affine_rules": [
+   0,
+   60,
+   90,
+   102,
+   170,
+   204,
+   255
+  ],
+  "bench_panel": {
+   "0": {
+    "final_species_ids": [],
+    "species_count": 0,
+    "verdict": "vacuous"
+   },
+   "22": {
+    "final_species_ids": [],
+    "species_count": 0,
+    "verdict": "vacuous"
+   },
+   "30": {
+    "final_species_ids": [],
+    "species_count": 0,
+    "verdict": "vacuous"
+   },
+   "45": {
+    "final_species_ids": [],
+    "species_count": 0,
+    "verdict": "vacuous"
+   },
+   "54": {
+    "final_species_ids": [
+     "R54-22ce909b725b",
+     "R54-2bdcc88c12f8",
+     "R54-2c7c3ae30e9e",
+     "R54-ce5410bab8b4"
+    ],
+    "species_count": 4,
+    "verdict": "strong_closure"
+   },
+   "90": {
+    "final_species_ids": [],
+    "species_count": 0,
+    "verdict": "vacuous"
+   },
+   "110": {
+    "final_species_ids": [
+     "R110-5ae936beac9d",
+     "R110-b172d9ca65a4"
+    ],
+    "species_count": 2,
+    "verdict": "weak_closure"
+   },
+   "184": {
+    "final_species_ids": [
+     "R184-0a107ff7dbea",
+     "R184-1387fc43726e",
+     "R184-4012e8778d1a",
+     "R184-48e7fedbcc05",
+     "R184-52a8e2e4209f",
+     "R184-e5d56bff7ba8"
+    ],
+    "species_count": 6,
+    "verdict": "strong_closure"
+   },
+   "255": {
+    "final_species_ids": [],
+    "species_count": 0,
+    "verdict": "vacuous"
+   }
+  },
+  "bench_verdict_counts": {
+   "strong_closure": 2,
+   "vacuous": 6,
+   "weak_closure": 1
+  },
+  "checks": 145,
+  "mismatch_examples": [],
+  "mismatches": 0,
+  "nonlinear_witnesses": {
+   "110": [
+    0,
+    1,
+    2
+   ],
+   "184": [
+    0,
+    1,
+    2
+   ],
+   "22": [
+    0,
+    1,
+    6
+   ],
+   "30": [
+    0,
+    1,
+    2
+   ],
+   "45": [
+    0,
+    1,
+    2
+   ],
+   "54": [
+    0,
+    1,
+    2
+   ]
+  },
+  "panel_rules": [
+   {
+    "background_L": 7,
+    "background_p": 14,
+    "final_species_ids": [
+     "R110-36c51d6909ef",
+     "R110-d0db176d2662"
+    ],
+    "interaction_domain_empty": false,
+    "outcomes": {
+     "unresolved": 21
+    },
+    "reflected_rule": 124,
+    "reflection_symmetric": false,
+    "rule": 110,
+    "species_count": 2,
+    "verdict": "weak_closure"
+   },
+   {
+    "background_L": 4,
+    "background_p": 4,
+    "final_species_ids": [
+     "R54-163254ca09b1",
+     "R54-17802c6b1eaa",
+     "R54-2bc507f9e5c7",
+     "R54-446eb0f09127",
+     "R54-8f61ae9554d1",
+     "R54-ae7824a19380",
+     "R54-fb683b83b5ad"
+    ],
+    "interaction_domain_empty": false,
+    "outcomes": {
+     "annihilation": 2,
+     "resolved_known": 14,
+     "unresolved": 4
+    },
+    "reflected_rule": 54,
+    "reflection_symmetric": true,
+    "rule": 54,
+    "species_count": 7,
+    "verdict": "weak_closure"
+   },
+   {
+    "background_L": 2,
+    "background_p": 2,
+    "final_species_ids": [
+     "R184-023e8713dc13",
+     "R184-3748105d3de8",
+     "R184-7509aae9a5e4",
+     "R184-c2098e67163a",
+     "R184-d92e18594a01",
+     "R184-e6a440af174e"
+    ],
+    "interaction_domain_empty": false,
+    "outcomes": {
+     "annihilation": 5,
+     "resolved_known": 4
+    },
+    "reflected_rule": 226,
+    "reflection_symmetric": false,
+    "rule": 184,
+    "species_count": 6,
+    "verdict": "strong_closure"
+   },
+   {
+    "background_L": 1,
+    "background_p": 1,
+    "final_species_ids": [],
+    "interaction_domain_empty": true,
+    "outcomes": {},
+    "reflected_rule": 86,
+    "reflection_symmetric": false,
+    "rule": 30,
+    "species_count": 0,
+    "verdict": "vacuous"
+   },
+   {
+    "background_L": 12,
+    "background_p": 12,
+    "final_species_ids": [
+     "R45-909fd47e900e"
+    ],
+    "interaction_domain_empty": true,
+    "outcomes": {},
+    "reflected_rule": 101,
+    "reflection_symmetric": false,
+    "rule": 45,
+    "species_count": 1,
+    "verdict": "strong_closure"
+   },
+   {
+    "background_L": 4,
+    "background_p": 10,
+    "final_species_ids": [
+     "R22-1b9ee719b9ac",
+     "R22-c6f61d80f248",
+     "R22-ef503260a30b"
+    ],
+    "interaction_domain_empty": true,
+    "outcomes": {},
+    "reflected_rule": 22,
+    "reflection_symmetric": true,
+    "rule": 22,
+    "species_count": 3,
+    "verdict": "strong_closure"
+   },
+   {
+    "background_L": 1,
+    "background_p": 1,
+    "final_species_ids": [],
+    "interaction_domain_empty": true,
+    "outcomes": {},
+    "reflected_rule": 90,
+    "reflection_symmetric": true,
+    "rule": 90,
+    "species_count": 0,
+    "verdict": "vacuous"
+   },
+   {
+    "background_L": 1,
+    "background_p": 1,
+    "final_species_ids": [],
+    "interaction_domain_empty": true,
+    "outcomes": {},
+    "reflected_rule": 0,
+    "reflection_symmetric": true,
+    "rule": 0,
+    "species_count": 0,
+    "verdict": "vacuous"
+   },
+   {
+    "background_L": 1,
+    "background_p": 1,
+    "final_species_ids": [],
+    "interaction_domain_empty": true,
+    "outcomes": {},
+    "reflected_rule": 255,
+    "reflection_symmetric": true,
+    "rule": 255,
+    "species_count": 0,
+    "verdict": "vacuous"
+   },
+   {
+    "background_L": 1,
+    "background_p": 1,
+    "final_species_ids": [
+     "R170-25a588b07ab6",
+     "R170-3f9e876fd853",
+     "R170-7b8a2142eb5e",
+     "R170-89068ce76b99",
+     "R170-95de38586b08",
+     "R170-9f95e50ca3c4",
+     "R170-b00cbd6f626a",
+     "R170-cc2b4b725ba7"
+    ],
+    "interaction_domain_empty": true,
+    "outcomes": {},
+    "reflected_rule": 240,
+    "reflection_symmetric": false,
+    "rule": 170,
+    "species_count": 8,
+    "verdict": "strong_closure"
+   },
+   {
+    "background_L": 1,
+    "background_p": 1,
+    "final_species_ids": [
+     "R204-2a4125398356",
+     "R204-365cb266b86b",
+     "R204-4c1b508a221b",
+     "R204-6730cc65c34b",
+     "R204-89cf1a259157",
+     "R204-b774fc5d065f",
+     "R204-b934191fec57",
+     "R204-e3d38607b51b"
+    ],
+    "interaction_domain_empty": true,
+    "outcomes": {},
+    "reflected_rule": 204,
+    "reflection_symmetric": true,
+    "rule": 204,
+    "species_count": 8,
+    "verdict": "strong_closure"
+   },
+   {
+    "background_L": 1,
+    "background_p": 1,
+    "final_species_ids": [],
+    "interaction_domain_empty": true,
+    "outcomes": {},
+    "reflected_rule": 102,
+    "reflection_symmetric": false,
+    "rule": 60,
+    "species_count": 0,
+    "verdict": "vacuous"
+   },
+   {
+    "background_L": 1,
+    "background_p": 1,
+    "final_species_ids": [],
+    "interaction_domain_empty": true,
+    "outcomes": {},
+    "reflected_rule": 60,
+    "reflection_symmetric": false,
+    "rule": 102,
+    "species_count": 0,
+    "verdict": "vacuous"
+   }
+  ],
+  "panel_vs_bench_disagreements": [
+   {
+    "bench": "vacuous",
+    "panel_closure": "strong_closure",
+    "rule": 22
+   },
+   {
+    "bench": "vacuous",
+    "panel_closure": "strong_closure",
+    "rule": 45
+   },
+   {
+    "bench": "strong_closure",
+    "panel_closure": "weak_closure",
+    "rule": 54
+   }
+  ],
+  "panel_vs_bench_id_compare": {
+   "0": {
+    "bench_ids": [],
+    "ids_equal": true,
+    "panel_ids": []
+   },
+   "110": {
+    "bench_ids": [
+     "R110-5ae936beac9d",
+     "R110-b172d9ca65a4"
+    ],
+    "ids_equal": false,
+    "panel_ids": [
+     "R110-36c51d6909ef",
+     "R110-d0db176d2662"
+    ]
+   },
+   "184": {
+    "bench_ids": [
+     "R184-0a107ff7dbea",
+     "R184-1387fc43726e",
+     "R184-4012e8778d1a",
+     "R184-48e7fedbcc05",
+     "R184-52a8e2e4209f",
+     "R184-e5d56bff7ba8"
+    ],
+    "ids_equal": false,
+    "panel_ids": [
+     "R184-023e8713dc13",
+     "R184-3748105d3de8",
+     "R184-7509aae9a5e4",
+     "R184-c2098e67163a",
+     "R184-d92e18594a01",
+     "R184-e6a440af174e"
+    ]
+   },
+   "22": {
+    "bench_ids": [],
+    "ids_equal": false,
+    "panel_ids": [
+     "R22-1b9ee719b9ac",
+     "R22-c6f61d80f248",
+     "R22-ef503260a30b"
+    ]
+   },
+   "255": {
+    "bench_ids": [],
+    "ids_equal": true,
+    "panel_ids": []
+   },
+   "30": {
+    "bench_ids": [],
+    "ids_equal": true,
+    "panel_ids": []
+   },
+   "45": {
+    "bench_ids": [],
+    "ids_equal": false,
+    "panel_ids": [
+     "R45-909fd47e900e"
+    ]
+   },
+   "54": {
+    "bench_ids": [
+     "R54-22ce909b725b",
+     "R54-2bdcc88c12f8",
+     "R54-2c7c3ae30e9e",
+     "R54-ce5410bab8b4"
+    ],
+    "ids_equal": false,
+    "panel_ids": [
+     "R54-163254ca09b1",
+     "R54-17802c6b1eaa",
+     "R54-2bc507f9e5c7",
+     "R54-446eb0f09127",
+     "R54-8f61ae9554d1",
+     "R54-ae7824a19380",
+     "R54-fb683b83b5ad"
+    ]
+   },
+   "90": {
+    "bench_ids": [],
+    "ids_equal": true,
+    "panel_ids": []
+   }
+  },
+  "rule184_ring_failures": 0,
+  "rule184_ring_states_checked": 510,
+  "rule184_signed_charge_checks": 336,
+  "rule184_signed_charge_failures": 0,
+  "rule54_panel_reflection_classes": {
+   "baseline": 5,
+   "with_reflection": 3
+  },
+  "rule90_spans": [
+   1,
+   3,
+   5,
+   7,
+   9,
+   11,
+   13,
+   15,
+   17,
+   19,
+   21,
+   23,
+   25,
+   27,
+   29,
+   31
+  ],
+  "status": "replicated"
+ },
+ "round": 12,
+ "rule110_closure": {
+  "A1_reconciliation_mismatches": {
+   "catalog": 0,
+   "collision": 0
+  },
+  "checks": 63,
+  "ether_census": {
+   "orbits": 5,
+   "orbits_table": [
+    {
+     "L": 1,
+     "canonical_word": "0",
+     "p": 1,
+     "shift_s": 0,
+     "shift_s_signed": 0
+    },
+    {
+     "L": 2,
+     "canonical_word": "0111",
+     "p": 4,
+     "shift_s": 2,
+     "shift_s_signed": 2
+    },
+    {
+     "L": 8,
+     "canonical_word": "00101111",
+     "p": 8,
+     "shift_s": 5,
+     "shift_s_signed": -3
+    },
+    {
+     "L": 3,
+     "canonical_word": "001111011",
+     "p": 9,
+     "shift_s": 3,
+     "shift_s_signed": 3
+    },
+    {
+     "L": 7,
+     "canonical_word": "00010011011111",
+     "p": 14,
+     "shift_s": 10,
+     "shift_s_signed": -4
+    }
+   ],
+   "primitive_words": 32476,
+   "pure_shift_hits": 36,
+   "words_enumerated": 32766
+  },
+  "ether_selected": {
+   "L": 7,
+   "canonical_word": "00010011011111",
+   "p": 14,
+   "shift_s": 10,
+   "shift_s_signed": -4
+  },
+  "mismatch_examples": [],
+  "mismatches": 0,
+  "phase_formula_cells": 98,
+  "phase_formula_failures": 0,
+  "primary_rounds": [
+   {
+    "conservation_equations": 831,
+    "conservation_nullity": 0,
+    "conservation_rank": 15,
+    "new_species_count": 7,
+    "new_width_max": 38,
+    "outcome_counts_class": {
+     "annihilation": 192,
+     "emergent_new": 579,
+     "foreign": 173,
+     "resolved_known": 60,
+     "unresolved": 1346
+    },
+    "round": 1,
+    "species_after": 15,
+    "species_before": 8,
+    "state_hash": "25dffdc30bdec38f764c53c5b8f80385777c4e993611d0fb73720b4a92e88b72",
+    "total_keys": 2350
+   },
+   {
+    "conservation_equations": 3708,
+    "conservation_nullity": 0,
+    "conservation_rank": 30,
+    "new_species_count": 15,
+    "new_width_max": 39,
+    "outcome_counts_class": {
+     "annihilation": 412,
+     "emergent_new": 1332,
+     "foreign": 437,
+     "non_colliding": 2,
+     "resolved_known": 1962,
+     "unresolved": 11653
+    },
+    "round": 2,
+    "species_after": 30,
+    "species_before": 15,
+    "state_hash": "66abf024e8a9ed9516163d4b0274770582db9df42e57eb61f9ad9b760b6246a6",
+    "total_keys": 15798
+   }
+  ],
+  "recomputed_status": {
+   "domain_cap_escape": true,
+   "growth_widths": [
+    38,
+    39
+   ],
+   "hierarchy": true,
+   "non_closure": true,
+   "strong_closure": false,
+   "weak_closure": false
+  },
+  "round11_replay": {
+   "annihilation_mismatches": 0,
+   "classification_checks": 544,
+   "classification_mismatches": 0,
+   "entries": 544,
+   "mismatch_examples": [],
+   "onset_checks": 544,
+   "onset_mismatches": 0,
+   "outcome_counts": {},
+   "own_classification_counts": {
+    "annihilation": 96,
+    "emergent_resolved": 238,
+    "unresolved": 210
+   },
+   "own_committed_kind_counts": {
+    "annihilation": 96,
+    "emergent_resolved": 238,
+    "unresolved": 210
+   },
+   "residual_cells_checks": 544,
+   "residual_cells_mismatches": 0,
+   "residual_span_mismatches": 0,
+   "unresolved_last_window_checks": 210,
+   "unresolved_last_window_mismatches": 0
+  },
+  "species_reps_count": 30,
+  "species_structural_checks": 240,
+  "species_structural_failures": 0,
+  "status": "replicated",
+  "witness_replays": [
+   {
+    "expected": {
+     "e": -8,
+     "q": 30,
+     "width": 59
+    },
+    "kind": "foreign_escape",
+    "match": true,
+    "own_rigid_cycle": {
+     "checks": 30,
+     "constant_cells_at_t0_plus_q": true,
+     "e": -8,
+     "q": 30,
+     "t0": 31,
+     "width": 59
+    },
+    "separation_actual": 30,
+    "species_pair": [
+     "R110-174fa8851bba",
+     "R110-3b48b3036369"
+    ]
+   },
+   {
+    "expected": {
+     "cells_at_T": 96,
+     "kind": "unresolved",
+     "last_window_sizes": [
+      89,
+      92,
+      91,
+      89,
+      91,
+      92,
+      95,
+      91,
+      91,
+      96
+     ],
+     "span_at_T": 214
+    },
+    "kind": "unresolved_growing",
+    "match": true,
+    "own_cells_at_T": 96,
+    "own_last_window_sizes": [
+     89,
+     92,
+     91,
+     89,
+     91,
+     92,
+     95,
+     91,
+     91,
+     96
+    ],
+    "own_rigid_cycle": null,
+    "own_span_at_T": 214,
+    "species_pair": [
+     "R110-9bcc085feef8",
+     "R110-80b407c795f7"
+    ]
+   }
+  ]
+ },
+ "sustained": {
+  "rule110": {
+   "alternative_phase_indexing_matches": false,
+   "checks": 20,
+   "extended_sample_checks": 40,
+   "extended_sample_failures": 0,
+   "mismatch_examples": [],
+   "mismatches": 0,
+   "negative_control_flip_575": {
+    "mismatch_cells": 2,
+    "t": 1
+   },
+   "own_initial_row_sha256": "a7c19ee134bbfda4e076987fa01eabd0feca7e5926434c372a5a6907126c8417",
+   "recurrence_checks": 1997,
+   "recurrence_failures": 0,
+   "spot_hash_matches": {
+    "10000": true,
+    "100000": true,
+    "3000": true,
+    "50000": true
+   },
+   "status": "replicated"
+  },
+  "rule54": {
+   "S12_hash_match_candidates": 1,
+   "S12_hash_selected": true,
+   "S12_shapes": [
+    [
+     0,
+     1,
+     3,
+     7,
+     8,
+     11
+    ],
+    [
+     0,
+     2,
+     6,
+     7,
+     10
+    ],
+    [
+     0,
+     2,
+     3,
+     5,
+     8,
+     9,
+     10,
+     11
+    ],
+    [
+     0,
+     2,
+     4,
+     5,
+     8,
+     9
+    ]
+   ],
+   "S12_steps": [
+    1,
+    0,
+    0,
+    -1
+   ],
+   "checks": 24,
+   "far_cell_flip": {
+    "mismatch_cells": 3
+   },
+   "final_particles": {
+    "declared": [
+     [
+      0,
+      14032
+     ],
+     [
+      0,
+      33941
+     ],
+     [
+      0,
+      33949
+     ]
+    ],
+    "own": [
+     [
+      0,
+      14032
+     ],
+     [
+      0,
+      33941
+     ],
+     [
+      0,
+      33949
+     ]
+    ]
+   },
+   "mask_overlaps": {
+    "declared": 0,
+    "overlapping_placement": 1
+   },
+   "mismatch_examples": [],
+   "mismatches": 0,
+   "own_ether_cycle": [
+    "0001",
+    "1011",
+    "0100",
+    "1110"
+   ],
+   "prefix": {
+    "first_mismatch_any": 32,
+    "first_mismatch_outside": null,
+    "mismatches": 0,
+    "rows_compared_outside_window": 213,
+    "window": [
+     32,
+     120
+    ]
+   },
+   "stationary_w12_candidates": {
+    "matching_declared_alignments": 4,
+    "total": 8
+   },
+   "status": "replicated",
+   "tail": {
+    "mismatches": 0,
+    "rows_checked": 9700
+   }
+  }
+ },
+ "target_provenance": {
+  "round11_collisions": {
+   "path": "experiments/round11_collisions/data/results.json",
+   "sha256": "4cd1bf1530e7d86575ef5f0234bcbd16c8203a7379ada38b2e6d38f5b3b34ccf"
+  },
+  "round11_conserved": {
+   "path": "experiments/round11_conserved/data/results.json",
+   "sha256": "092943312117ab09367a2f944d2fd83a8fd2a7974466a2d247dee886dfa4c948"
+  },
+  "round11_intrinsic_boundaries": {
+   "path": "experiments/round11_intrinsic_boundaries/data/results.json",
+   "sha256": "e59794a8ad3245ee50600638fadff20e40737819518ec5549b22570edf3bc936"
+  },
+  "round11_object_discovery": {
+   "path": "experiments/round11_object_discovery/data/results.json",
+   "sha256": "ba534c4f878f24b43f32e4e13829242c7b212b0ba69a20a392cb638ead5c438d"
+  },
+  "round11_rule110_catalog": {
+   "path": "experiments/round11_rule110_catalog/data/results.json",
+   "sha256": "703593824e60494a85243857de4c2d44532ffee9ced1e47f48ad33f2ef0d4891"
+  },
+  "round11_vacuum_discovery": {
+   "path": "experiments/round11_vacuum_discovery/data/results.json",
+   "sha256": "b78c5886cd406b77b55ecd32362f843a560fbaaebdd159335e6d9b706f041dc4"
+  },
+  "round12_bench": {
+   "path": "experiments/round12_bench/data/results.json",
+   "sha256": "da7a5f0f6c152f17d63e9096bdbe8542340ae789217963a6ea0d8d2dcfb6b496"
+  },
+  "round12_closure_model": {
+   "path": "experiments/round12_closure_model/data/results.json",
+   "sha256": "69961d93000549f50bb2910dc4fc14e50f2df69bd497e66e4dec90de9b6888bb"
+  },
+  "round12_conserved_bridge": {
+   "path": "experiments/round12_conserved_bridge/data/results.json",
+   "sha256": "ab8fd23c50a3b1a0d86b4bf85a707d70dd3e66c51bc5d99a47b1b4eec37de712"
+  },
+  "round12_cybernetic": {
+   "path": "experiments/round12_cybernetic/data/results.json",
+   "sha256": "4178777ae0002ca48043eaaa8862a8cb185e6ff45ab059a6fc79af6895521593"
+  },
+  "round12_hierarchy": {
+   "path": "experiments/round12_hierarchy/data/results.json",
+   "sha256": "9c9ef5e878dac52bbb2d400f6c2bdc0aa1c2e4d82a6c5274c9dc432c05b778ce"
+  },
+  "round12_panel_closure": {
+   "path": "experiments/round12_panel_closure/data/results.json",
+   "sha256": "bb5753fb985794c154404104efd3227b8aa0977666ec1d0c5cf2e293acd009f6"
+  },
+  "round12_rule110_closure": {
+   "path": "experiments/round12_rule110_closure/data/results.json",
+   "sha256": "412092366ac2da41e56a5fc9c46aadf681e2d71029cc0c714f9691763635f01a"
+  },
+  "round12_sustained": {
+   "path": "experiments/round12_sustained/data/results.json",
+   "sha256": "5f6b3656bc9dce16f1482a75a678198d26f0684a230a6097781adb2634741cee"
+  },
+  "round13_domain_sim": {
+   "path": "experiments/round13_domain_sim/data/results.json",
+   "sha256": "78722daaa964ace0dc8179430e47eda19fbd8ce9d4559a64ef8c985fdae985c5"
+  }
+ },
+ "verdict_ledger": [
+  {
+   "claim": "A1 closure model, species canonicalisation, Round-11 reconciliation and real-data Phi checks",
+   "evidence": "own checks 380 mismatches 0; 17 Round-11 collision records partitioned into 17 own canonical classes matching A1's 17 collision classes; 23/23 mapping rows field-consistent; registry/prefix/id format consistent; Round-11 outcome counts {'emergent_resolved': 238, 'annihilation': 96, 'unresolved': 210}; 334 resolved count rows rank 7 nullity 3; committed basis 1002/0 row checks; S01=S05 and q4/q30 catalog absences reproduced; reflection rejects Rule 110 and merges the Rule-54 mirror pair.",
+   "qualification": "canonical-ID hash payloads remain A1's declared convention; own canonical equivalence classes and all reported numerical fields were independently recomputed.",
+   "target_lane_or_object": "round12_closure_model",
+   "verdict": "replicated"
+  },
+  {
+   "claim": "A2 Rule-110 closure iterations: ether derivation, 8->15->30 species rounds, outcome/status/caps and witnesses",
+   "evidence": "own p<=14 pure-shift census 32766/32476/36/5 and selected (p=14,L=7,s=10,signed -4) match; all 30 species records satisfy q/steps/width/velocity/ether-residue/id structure (240 checks); per-round count identities, conservation rank+nullity and status precedence recomputed; foreign width-59 escape witness and growing unresolved witness replayed directly; 544/544 committed Round-11 entries re-evaluated directly (onset 544, residual cells 544, classification 544, unresolved last-window 210, all 0 mismatches).",
+   "qualification": "the 15,798 round-2 pair keys were not all re-evaluated directly; round-2 arithmetic, status, external witnesses and the 544-entry base table were independently checked. Finite caps only.",
+   "target_lane_or_object": "round12_rule110_closure",
+   "verdict": "replicated"
+  },
+  {
+   "claim": "A3 panel closure classification and A6 bench closure table (per-rule verdicts, affine split, Rule-184 charge, Rule-90 light cone)",
+   "evidence": "own checks 145 mismatches 0; A3 verdict precedence recomputed on all 13 panel rules; affine panel split [0, 60, 90, 102, 170, 204, 255] with nonlinear witnesses; Rule-184 exhaustive 510 ring states 0 failures and 336 signed-charge checks 0 failures; Rule-90 spans 2t+1; Rule-54 reflection quotient 5->3 classes; bench verdict counts match; A3 vs bench differs exactly on rules 22,45,54.",
+   "qualification": "verdict disagreements on rules 22/45/54 are cap/background-family/seed-cap differences (both lanes declare bounded caps), not contradictions; panel and bench canonical IDs use different lane-local hash payloads.",
+   "target_lane_or_object": "round12_panel_closure / round12_bench",
+   "verdict": "replicated_with_cap_relative_qualification"
+  },
+  {
+   "claim": "B1 Rule-110 sustained seven-domain interface certificate to T=100000 (exact recurrence and 4 spot hashes)",
+   "evidence": "row reconstructed from ether+phases+cut positions; own initial-row hash matches recorded (header 'sustained'); period-4 displacement -2 recurrence 1997 checks 0 failures; 4/4 deep spot hashes at t=3000,10000,50000,100000 reproduced by direct evolution; negative-control flip 575 gives 2 mismatch cells at t=1; 20 extended-sample entries replayed (40 checks, 0 failures); cost arithmetic exact.",
+   "qualification": "this is a collision-free periodic interface schedule (0 collisions), explicitly an honest obstruction to the >=2-collision schedule requirement; initial hash provenance is Round-13 committed data.",
+   "target_lane_or_object": "round12_sustained",
+   "verdict": "replicated"
+  },
+  {
+   "claim": "B1 Rule-54 regenerative collision and interacting long horizon to T=10000 (direct prefix 213 rows, spot hashes, tail collision-free)",
+   "evidence": "Rule-54 ether cycle and L/R templates recovered; bounded own stationary w=12 discovery gives {'total': 8, 'matching_declared_alignments': 4} candidates and the declared hash selects exactly one S12 (1 hash match); prefix rows compared 213 mismatches 0; first divergence at t=32; 3/3 spot hashes and all 9,700 post-settle rows match; final particles and negative controls match; cost arithmetic exact.",
+   "qualification": "exactly one prelude collision then a collision-free tail (verified to T=10000); NOT a non-trivial periodic >=2-collision schedule, exactly as B1 reports.",
+   "target_lane_or_object": "round12_sustained",
+   "verdict": "replicated"
+  },
+  {
+   "claim": "B2 microscopic vs table-relative conservation: raw-spin/GF(p)/Q nullities, de Bruijn local additive Q, staggered/open densities, Rule-184/170 identities, table linear algebra, Sausedo-Solorio table arithmetic",
+   "evidence": "own checks 183 mismatches 0; raw-spin field checks 176 (0 mismatches); local additive Q records 54 (0 mismatches) incl. k=7,8 modular certificates True; staggered n=8 trivial-only across 8 rules; open-block 27/27 constant-only; Rule-184 ring 8190 states 0 failures; Rule-184 superposition 9548 checks 0 failures; Rule-110 334 resolved rank 7/nullity 3 and count+velocity nullity 0; Rule-54 nullity 1/1; Sausedo 76 zero relations, 4 extra inconsistent relations, ranks 15/16/17/16 and 79+alpha generator reproduced.",
+   "qualification": "B2's 69/74 Sausedo velocity-moment audit depends on external Mart\u00ednez et al. 2007 Table 2 speeds not embedded in results.json and was NOT independently recomputed; species-template alignment-independent density image-rank 0 for Rule 110 was not re-solved from scratch.",
+   "target_lane_or_object": "round12_conserved_bridge",
+   "verdict": "replicated_with_one_qualified_audit"
+  },
+  {
+   "claim": "B3 cybernetic closure criterion: 6-predicate truth table, verdict precedence, sufficiency/obstruction logic and panel predicates",
+   "evidence": "own checks 83 mismatches 0; 64 base models, 110 implications, 15 valid / 95 refuted, verdict model counts {'vacuous': 64, 'hierarchy_bounded': 16, 'undetermined_within_caps': 13, 'weak_closure': 2, 'strong_closure': 1, 'non_closure_foreign': 32}; panel predicates and verdicts consistent for all 10 rows; suffcheck totals 396/34(1 failure)/2259 reproduced; Rule-0/255 exhaustive, Rule-90 span 2t+1, Rule-204 identity+generator, compactness C(14,3)=364, Rule-204 reflection merge and Rule-184 touching shock (82 cells delta=1, 2 cells delta=3).",
+   "qualification": "logical criteria are definitional bookkeeping; bounded rule statements are finite-cap only; B3 canonical IDs differ from A1/A2/A3 namespace (bench-local scheme).",
+   "target_lane_or_object": "round12_cybernetic",
+   "verdict": "replicated"
+  },
+  {
+   "claim": "B4 hierarchy-growth: provenance DAGs, composite detection, growth metrics, Rule-110 round-2 arithmetic and witness replays",
+   "evidence": "own checks 58 mismatches 0; 5 DAGs recomputed node/edge/acyclic/depth exactly, 1 DAG without stored edges depth-checked from parent sets; Rule-54 widths [7, 8, 26, 19] and depth sequence [1, 2, 3, 4]; Rule-110 round-2 domain 544+2948=3492 and outcome sums 3492; 4/4 B4 witness replays reproduce anchors, onset and rigid cycle; H-ALIAS-01 confirmed by static source inspection + algebraic witness.",
+   "qualification": "B4 unminimized-branch DAG omits the edges list so its node/edge counts are declaration-only; H-ALIAS-01 was not executed via A1 import (fresh-code rule).",
+   "target_lane_or_object": "round12_hierarchy",
+   "verdict": "replicated_with_data_limits"
+  },
+  {
+   "claim": "Cross-lane canonical species ID namespaces are distinct for identical physical species",
+   "evidence": "7 exact kinematic-signature witnesses with distinct canonical IDs across closure-model/rule110-closure/panel-closure vs bench/cybernetic vs sustained.",
+   "qualification": "IDs remain valid inside each lane's declared payload convention; cross-lane joins must use exact (rule, background, q, d, canonical shape cycle) instead of bare IDs.",
+   "target_lane_or_object": "all Round-12 lanes",
+   "verdict": "refuted_as_global_identifier"
+  }
+ ]
+}

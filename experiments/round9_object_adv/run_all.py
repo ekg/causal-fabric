@@ -38,6 +38,7 @@ def build_results() -> Dict[str, Any]:
     adversarial = rep.adversarial_tests(rule184_rep, theory_rep)
     reconciliation = rep.cross_lane_reconciliation(rule184_rep, theory_rep)
     cross = rep.cross_check_targets(rule184_rep, theory_rep)
+    rule110_present = rep.RULE110_DIR.exists()
 
     rule184_checks = [
         c for c in cross["checks"] if c["id"].startswith("rule184.")
@@ -97,6 +98,10 @@ def build_results() -> Dict[str, Any]:
                 "profile_collision_scan": {"rules": "0..255", "widths": [1, 2, 3], "speeds": [-1, 0, 1]},
             },
             "rule110_target": (
+                "experiments/round9_object_rule110 is present in this integrated checkout "
+                "(merged after this lane ran); this lane did not replicate Rule-110.  "
+                "All available targets (round9_object_rule184, round9_object_theory) were replicated."
+                if rule110_present else
                 "experiments/round9_object_rule110 is absent in this checkout; "
                 "no Rule-110 glider replication was possible.  All available targets "
                 "(round9_object_rule184, round9_object_theory) were replicated."
@@ -134,7 +139,11 @@ def build_results() -> Dict[str, Any]:
                 "rule184_particle_discovery": rule184_verdict,
                 "object_theory_frames_extraction_economy": theory_verdict,
                 "object_theory_natural_boundaries": nb_verdict,
-                "rule110_glider": "not replicated: target lane absent in worktree",
+                "rule110_glider": (
+                    "not replicated by this lane: Rule-110 lane was merged after object-adv ran; see report_round9.md section 5"
+                    if rule110_present else
+                    "not replicated: target lane absent in worktree"
+                ),
                 "cross_lane_conventions": (
                     "reconciled: declared initial-state-set (reachable vs all 2**w) "
                     "and readout (full word vs edge pair) differences explain the "
@@ -173,7 +182,11 @@ def main() -> None:
         "target_lanes": [
             "experiments/round9_object_rule184",
             "experiments/round9_object_theory",
-            "experiments/round9_object_rule110 (absent in worktree)",
+            (
+                "experiments/round9_object_rule110"
+                if results["cross_check"]["target_files"]["round9_object_rule110"] != "absent"
+                else "experiments/round9_object_rule110 (absent in worktree)"
+            ),
         ],
         "parameters": {
             "rule184_caps": results["rule184_replication"]["caps"],

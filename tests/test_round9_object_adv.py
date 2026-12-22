@@ -540,7 +540,11 @@ def test_committed_results_and_manifest(computed):
     assert vs["adversarial_tests_total"] == 11
     assert vs["adversarial_tests_passed"] == 11
     cc = committed["cross_check"]
-    assert cc["target_files"]["round9_object_rule110"] == "absent"
+    rule110_rel = "experiments/round9_object_rule110"
+    if (ROOT / rule110_rel).exists():
+        assert cc["target_files"]["round9_object_rule110"] == rule110_rel
+    else:
+        assert cc["target_files"]["round9_object_rule110"] == "absent"
     if cc["target_rule184_results_present"]:
         assert cc["checked_count"] == 504
         assert cc["mismatch_count"] == 0

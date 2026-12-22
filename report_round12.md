@@ -99,7 +99,7 @@ obstruction for the declared constructions rather than overclaimed.**
      stationary `S12` and one `L` mover at certified alignment) has **one**
      prelude regenerative collision `S12+L -> L+R+R` in window `[32,120]`,
      then collision-free separation of one `L` and two `R` particles (21
-     separation checks, 0 failures mainly because masks stay disjoint). Direct
+     separation checks, 0 failures). Direct
      CA verification through `t_verify=300` matches the event-driven
      prediction on all 213 rows outside the collision window (0 mismatches);
      direct spot checks at `t=1000,5000,10000` match. Cost: 480,000,000

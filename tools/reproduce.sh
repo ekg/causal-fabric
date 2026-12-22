@@ -225,6 +225,26 @@ python3 -m experiments.round11_sim_intrinsic_adv.run_all >/tmp/causal_fabric_rou
 python3 -m experiments.round11_spec_adv.run_all >/tmp/causal_fabric_round11_spec_adv.log
 CMDS
 
+  # ---- Round 13: reference-free domains, morphisms, closure/chemistry, identifiability
+  run_batch <<'CMDS'
+python3 -m experiments.round13_refdom_formalism.run_all >/tmp/causal_fabric_round13_refdom_formalism.log
+python3 -m experiments.round13_refdom_discovery.run_all >/tmp/causal_fabric_round13_refdom_discovery.log
+python3 -m experiments.round13_closure_chemistry.run_all >/tmp/causal_fabric_round13_closure_chemistry.log
+python3 -m experiments.round13_closure_theory.run_all >/tmp/causal_fabric_round13_closure_theory.log
+python3 -m experiments.round13_topo_charges.run_all >/tmp/causal_fabric_round13_topo_charges.log
+python3 -m experiments.round13_intrinsic_id.run_all >/tmp/causal_fabric_round13_intrinsic_id.log
+python3 -m experiments.round13_bench.run_all >/tmp/causal_fabric_round13_bench.log
+CMDS
+  run_batch <<'CMDS'
+python3 -m experiments.round13_domain_sim.run_all >/tmp/causal_fabric_round13_domain_sim.log
+python3 -m experiments.round13_cybernetics.run_all >/tmp/causal_fabric_round13_cybernetics.log
+python3 -m experiments.round13_unified.run_all >/tmp/causal_fabric_round13_unified.log
+CMDS
+  run_batch <<'CMDS'
+python3 -m experiments.round13_adv.run_all >/tmp/causal_fabric_round13_adv.log
+python3 -m experiments.round13_spec_adv.run_all >/tmp/causal_fabric_round13_spec_adv.log
+CMDS
+
   python3 tools/verify_manifests.py
   python3 tools/build_claims.py
 }

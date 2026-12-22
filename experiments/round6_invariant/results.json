@@ -1,0 +1,3697 @@
+{
+  "checks": {
+    "all_scan_bounds_and_profile_checks_passed": true,
+    "brute_force_matches_solver_on_small_scans": true,
+    "mapping_criterion_matches_solver_on_two_state_scans": true,
+    "total_scan_rows": 52728,
+    "witness_bounds_and_congruence_ok": true,
+    "witness_brute_force_ok": true,
+    "witness_mapping_matches_solver": true,
+    "witnesses_match_expected_N": true,
+    "witnesses_valid": true
+  },
+  "lane": "round6-lane1-time-invariant-vs-layered",
+  "model": {
+    "bounds": "q <= N_T <= min(source_reachable, sum_{t<T} q_t, T*q)",
+    "context": "open-loop full input alphabet and full output trace",
+    "free_clock_cost": "ceil(log2(max_t q_t))",
+    "region": "finite deterministic Mealy machine with nonempty S0",
+    "stationary_cost": "ceil(log2(N_T)), N_T = min states reachable <= T"
+  },
+  "round": 6,
+  "scans": {
+    "three_state_1in_2out_all_S0": {
+      "T2": {
+        "distribution_q_N_bits": {
+          "q=1,N=1,b_free=0,b_stat=0": 720,
+          "q=1,N=2,b_free=0,b_stat=1": 234,
+          "q=2,N=2,b_free=1,b_stat=1": 414,
+          "q=2,N=3,b_free=1,b_stat=2": 72,
+          "q=3,N=3,b_free=2,b_stat=2": 72
+        },
+        "first_witness_by_bit_gap": {
+          "0": {
+            "N": 1,
+            "bit_gap": 0,
+            "class_counts": [
+              1,
+              1,
+              1
+            ],
+            "free_bits": 0,
+            "initial": [
+              0
+            ],
+            "layered_nodes": 2,
+            "q": 1,
+            "source_reach": 1,
+            "stat_bits": 0,
+            "state_gap": 0
+          },
+          "1": {
+            "N": 2,
+            "bit_gap": 1,
+            "class_counts": [
+              1,
+              1,
+              1
+            ],
+            "free_bits": 0,
+            "initial": [
+              2
+            ],
+            "layered_nodes": 2,
+            "q": 1,
+            "source_reach": 2,
+            "stat_bits": 1,
+            "state_gap": 1
+          }
+        },
+        "first_witness_by_gap": {
+          "bit_gap=0,state_gap=0,q=1,N=1": {
+            "N": 1,
+            "bit_gap": 0,
+            "class_counts": [
+              1,
+              1,
+              1
+            ],
+            "free_bits": 0,
+            "initial": [
+              0
+            ],
+            "layered_nodes": 2,
+            "machine": {
+              "initial": [
+                0
+              ],
+              "inputs": [
+                0
+              ],
+              "name": "three-state-1in-1",
+              "output": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  2,
+                  0,
+                  0
+                ]
+              ],
+              "outputs": [
+                0,
+                1
+              ],
+              "states": [
+                0,
+                1,
+                2
+              ],
+              "transition": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  2,
+                  0,
+                  0
+                ]
+              ]
+            },
+            "q": 1,
+            "source_reach": 1,
+            "stat_bits": 0,
+            "state_gap": 0
+          },
+          "bit_gap=0,state_gap=0,q=2,N=2": {
+            "N": 2,
+            "bit_gap": 0,
+            "class_counts": [
+              2,
+              1,
+              1
+            ],
+            "free_bits": 1,
+            "initial": [
+              0,
+              2
+            ],
+            "layered_nodes": 3,
+            "machine": {
+              "initial": [
+                0,
+                2
+              ],
+              "inputs": [
+                0
+              ],
+              "name": "three-state-1in-5",
+              "output": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  2,
+                  0,
+                  1
+                ]
+              ],
+              "outputs": [
+                0,
+                1
+              ],
+              "states": [
+                0,
+                1,
+                2
+              ],
+              "transition": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  2,
+                  0,
+                  0
+                ]
+              ]
+            },
+            "q": 2,
+            "source_reach": 2,
+            "stat_bits": 1,
+            "state_gap": 0
+          },
+          "bit_gap=0,state_gap=0,q=3,N=3": {
+            "N": 3,
+            "bit_gap": 0,
+            "class_counts": [
+              3,
+              2,
+              1
+            ],
+            "free_bits": 2,
+            "initial": [
+              0,
+              1,
+              2
+            ],
+            "layered_nodes": 5,
+            "machine": {
+              "initial": [
+                0,
+                1,
+                2
+              ],
+              "inputs": [
+                0
+              ],
+              "name": "three-state-1in-7",
+              "output": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  1
+                ],
+                [
+                  2,
+                  0,
+                  0
+                ]
+              ],
+              "outputs": [
+                0,
+                1
+              ],
+              "states": [
+                0,
+                1,
+                2
+              ],
+              "transition": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  2,
+                  0,
+                  1
+                ]
+              ]
+            },
+            "q": 3,
+            "source_reach": 3,
+            "stat_bits": 2,
+            "state_gap": 0
+          },
+          "bit_gap=1,state_gap=1,q=1,N=2": {
+            "N": 2,
+            "bit_gap": 1,
+            "class_counts": [
+              1,
+              1,
+              1
+            ],
+            "free_bits": 0,
+            "initial": [
+              2
+            ],
+            "layered_nodes": 2,
+            "machine": {
+              "initial": [
+                2
+              ],
+              "inputs": [
+                0
+              ],
+              "name": "three-state-1in-4",
+              "output": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  2,
+                  0,
+                  1
+                ]
+              ],
+              "outputs": [
+                0,
+                1
+              ],
+              "states": [
+                0,
+                1,
+                2
+              ],
+              "transition": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  2,
+                  0,
+                  0
+                ]
+              ]
+            },
+            "q": 1,
+            "source_reach": 2,
+            "stat_bits": 1,
+            "state_gap": 1
+          },
+          "bit_gap=1,state_gap=1,q=2,N=3": {
+            "N": 3,
+            "bit_gap": 1,
+            "class_counts": [
+              2,
+              2,
+              1
+            ],
+            "free_bits": 1,
+            "initial": [
+              0,
+              2
+            ],
+            "layered_nodes": 4,
+            "machine": {
+              "initial": [
+                0,
+                2
+              ],
+              "inputs": [
+                0
+              ],
+              "name": "three-state-1in-5",
+              "output": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  1
+                ],
+                [
+                  2,
+                  0,
+                  0
+                ]
+              ],
+              "outputs": [
+                0,
+                1
+              ],
+              "states": [
+                0,
+                1,
+                2
+              ],
+              "transition": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  2,
+                  0,
+                  1
+                ]
+              ]
+            },
+            "q": 2,
+            "source_reach": 3,
+            "stat_bits": 2,
+            "state_gap": 1
+          }
+        },
+        "first_witness_by_state_gap": {
+          "0": {
+            "N": 1,
+            "bit_gap": 0,
+            "class_counts": [
+              1,
+              1,
+              1
+            ],
+            "free_bits": 0,
+            "initial": [
+              0
+            ],
+            "layered_nodes": 2,
+            "q": 1,
+            "source_reach": 1,
+            "stat_bits": 0,
+            "state_gap": 0
+          },
+          "1": {
+            "N": 2,
+            "bit_gap": 1,
+            "class_counts": [
+              1,
+              1,
+              1
+            ],
+            "free_bits": 0,
+            "initial": [
+              2
+            ],
+            "layered_nodes": 2,
+            "q": 1,
+            "source_reach": 2,
+            "stat_bits": 1,
+            "state_gap": 1
+          }
+        },
+        "horizon": 2,
+        "machines": 1512,
+        "max_bit_gap": 1,
+        "max_state_gap": 1,
+        "violations": {
+          "brute_force": 0,
+          "congruence": 0,
+          "layered_total": 0,
+          "lower": 0,
+          "profile_row_mismatch": 0,
+          "source_upper": 0,
+          "upper": 0
+        }
+      },
+      "T3": {
+        "distribution_q_N_bits": {
+          "q=1,N=1,b_free=0,b_stat=0": 684,
+          "q=1,N=2,b_free=0,b_stat=1": 234,
+          "q=1,N=3,b_free=0,b_stat=2": 36,
+          "q=2,N=2,b_free=1,b_stat=1": 342,
+          "q=2,N=3,b_free=1,b_stat=2": 144,
+          "q=3,N=3,b_free=2,b_stat=2": 72
+        },
+        "first_witness_by_bit_gap": {
+          "0": {
+            "N": 1,
+            "bit_gap": 0,
+            "class_counts": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "free_bits": 0,
+            "initial": [
+              0
+            ],
+            "layered_nodes": 3,
+            "q": 1,
+            "source_reach": 1,
+            "stat_bits": 0,
+            "state_gap": 0
+          },
+          "1": {
+            "N": 2,
+            "bit_gap": 1,
+            "class_counts": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "free_bits": 0,
+            "initial": [
+              2
+            ],
+            "layered_nodes": 3,
+            "q": 1,
+            "source_reach": 2,
+            "stat_bits": 1,
+            "state_gap": 1
+          },
+          "2": {
+            "N": 3,
+            "bit_gap": 2,
+            "class_counts": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "free_bits": 0,
+            "initial": [
+              2
+            ],
+            "layered_nodes": 3,
+            "q": 1,
+            "source_reach": 3,
+            "stat_bits": 2,
+            "state_gap": 2
+          }
+        },
+        "first_witness_by_gap": {
+          "bit_gap=0,state_gap=0,q=1,N=1": {
+            "N": 1,
+            "bit_gap": 0,
+            "class_counts": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "free_bits": 0,
+            "initial": [
+              0
+            ],
+            "layered_nodes": 3,
+            "machine": {
+              "initial": [
+                0
+              ],
+              "inputs": [
+                0
+              ],
+              "name": "three-state-1in-1",
+              "output": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  2,
+                  0,
+                  0
+                ]
+              ],
+              "outputs": [
+                0,
+                1
+              ],
+              "states": [
+                0,
+                1,
+                2
+              ],
+              "transition": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  2,
+                  0,
+                  0
+                ]
+              ]
+            },
+            "q": 1,
+            "source_reach": 1,
+            "stat_bits": 0,
+            "state_gap": 0
+          },
+          "bit_gap=0,state_gap=0,q=2,N=2": {
+            "N": 2,
+            "bit_gap": 0,
+            "class_counts": [
+              2,
+              1,
+              1,
+              1
+            ],
+            "free_bits": 1,
+            "initial": [
+              0,
+              2
+            ],
+            "layered_nodes": 4,
+            "machine": {
+              "initial": [
+                0,
+                2
+              ],
+              "inputs": [
+                0
+              ],
+              "name": "three-state-1in-5",
+              "output": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  2,
+                  0,
+                  1
+                ]
+              ],
+              "outputs": [
+                0,
+                1
+              ],
+              "states": [
+                0,
+                1,
+                2
+              ],
+              "transition": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  2,
+                  0,
+                  0
+                ]
+              ]
+            },
+            "q": 2,
+            "source_reach": 2,
+            "stat_bits": 1,
+            "state_gap": 0
+          },
+          "bit_gap=0,state_gap=0,q=3,N=3": {
+            "N": 3,
+            "bit_gap": 0,
+            "class_counts": [
+              3,
+              2,
+              1,
+              1
+            ],
+            "free_bits": 2,
+            "initial": [
+              0,
+              1,
+              2
+            ],
+            "layered_nodes": 6,
+            "machine": {
+              "initial": [
+                0,
+                1,
+                2
+              ],
+              "inputs": [
+                0
+              ],
+              "name": "three-state-1in-7",
+              "output": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  1
+                ],
+                [
+                  2,
+                  0,
+                  0
+                ]
+              ],
+              "outputs": [
+                0,
+                1
+              ],
+              "states": [
+                0,
+                1,
+                2
+              ],
+              "transition": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  2,
+                  0,
+                  1
+                ]
+              ]
+            },
+            "q": 3,
+            "source_reach": 3,
+            "stat_bits": 2,
+            "state_gap": 0
+          },
+          "bit_gap=1,state_gap=1,q=1,N=2": {
+            "N": 2,
+            "bit_gap": 1,
+            "class_counts": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "free_bits": 0,
+            "initial": [
+              2
+            ],
+            "layered_nodes": 3,
+            "machine": {
+              "initial": [
+                2
+              ],
+              "inputs": [
+                0
+              ],
+              "name": "three-state-1in-4",
+              "output": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  2,
+                  0,
+                  1
+                ]
+              ],
+              "outputs": [
+                0,
+                1
+              ],
+              "states": [
+                0,
+                1,
+                2
+              ],
+              "transition": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  2,
+                  0,
+                  0
+                ]
+              ]
+            },
+            "q": 1,
+            "source_reach": 2,
+            "stat_bits": 1,
+            "state_gap": 1
+          },
+          "bit_gap=1,state_gap=1,q=2,N=3": {
+            "N": 3,
+            "bit_gap": 1,
+            "class_counts": [
+              2,
+              2,
+              1,
+              1
+            ],
+            "free_bits": 1,
+            "initial": [
+              0,
+              2
+            ],
+            "layered_nodes": 5,
+            "machine": {
+              "initial": [
+                0,
+                2
+              ],
+              "inputs": [
+                0
+              ],
+              "name": "three-state-1in-5",
+              "output": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  1
+                ],
+                [
+                  2,
+                  0,
+                  0
+                ]
+              ],
+              "outputs": [
+                0,
+                1
+              ],
+              "states": [
+                0,
+                1,
+                2
+              ],
+              "transition": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  2,
+                  0,
+                  1
+                ]
+              ]
+            },
+            "q": 2,
+            "source_reach": 3,
+            "stat_bits": 2,
+            "state_gap": 1
+          },
+          "bit_gap=2,state_gap=2,q=1,N=3": {
+            "N": 3,
+            "bit_gap": 2,
+            "class_counts": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "free_bits": 0,
+            "initial": [
+              2
+            ],
+            "layered_nodes": 3,
+            "machine": {
+              "initial": [
+                2
+              ],
+              "inputs": [
+                0
+              ],
+              "name": "three-state-1in-4",
+              "output": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  1
+                ],
+                [
+                  2,
+                  0,
+                  1
+                ]
+              ],
+              "outputs": [
+                0,
+                1
+              ],
+              "states": [
+                0,
+                1,
+                2
+              ],
+              "transition": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  2,
+                  0,
+                  1
+                ]
+              ]
+            },
+            "q": 1,
+            "source_reach": 3,
+            "stat_bits": 2,
+            "state_gap": 2
+          }
+        },
+        "first_witness_by_state_gap": {
+          "0": {
+            "N": 1,
+            "bit_gap": 0,
+            "class_counts": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "free_bits": 0,
+            "initial": [
+              0
+            ],
+            "layered_nodes": 3,
+            "q": 1,
+            "source_reach": 1,
+            "stat_bits": 0,
+            "state_gap": 0
+          },
+          "1": {
+            "N": 2,
+            "bit_gap": 1,
+            "class_counts": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "free_bits": 0,
+            "initial": [
+              2
+            ],
+            "layered_nodes": 3,
+            "q": 1,
+            "source_reach": 2,
+            "stat_bits": 1,
+            "state_gap": 1
+          },
+          "2": {
+            "N": 3,
+            "bit_gap": 2,
+            "class_counts": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "free_bits": 0,
+            "initial": [
+              2
+            ],
+            "layered_nodes": 3,
+            "q": 1,
+            "source_reach": 3,
+            "stat_bits": 2,
+            "state_gap": 2
+          }
+        },
+        "horizon": 3,
+        "machines": 1512,
+        "max_bit_gap": 2,
+        "max_state_gap": 2,
+        "violations": {
+          "brute_force": 0,
+          "congruence": 0,
+          "layered_total": 0,
+          "lower": 0,
+          "profile_row_mismatch": 0,
+          "source_upper": 0,
+          "upper": 0
+        }
+      },
+      "T4": {
+        "distribution_q_N_bits": {
+          "q=1,N=1,b_free=0,b_stat=0": 684,
+          "q=1,N=2,b_free=0,b_stat=1": 198,
+          "q=1,N=3,b_free=0,b_stat=2": 72,
+          "q=2,N=2,b_free=1,b_stat=1": 342,
+          "q=2,N=3,b_free=1,b_stat=2": 144,
+          "q=3,N=3,b_free=2,b_stat=2": 72
+        },
+        "first_witness_by_bit_gap": {
+          "0": {
+            "N": 1,
+            "bit_gap": 0,
+            "class_counts": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "free_bits": 0,
+            "initial": [
+              0
+            ],
+            "layered_nodes": 4,
+            "q": 1,
+            "source_reach": 1,
+            "stat_bits": 0,
+            "state_gap": 0
+          },
+          "1": {
+            "N": 2,
+            "bit_gap": 1,
+            "class_counts": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "free_bits": 0,
+            "initial": [
+              2
+            ],
+            "layered_nodes": 4,
+            "q": 1,
+            "source_reach": 2,
+            "stat_bits": 1,
+            "state_gap": 1
+          },
+          "2": {
+            "N": 3,
+            "bit_gap": 2,
+            "class_counts": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "free_bits": 0,
+            "initial": [
+              2
+            ],
+            "layered_nodes": 4,
+            "q": 1,
+            "source_reach": 3,
+            "stat_bits": 2,
+            "state_gap": 2
+          }
+        },
+        "first_witness_by_gap": {
+          "bit_gap=0,state_gap=0,q=1,N=1": {
+            "N": 1,
+            "bit_gap": 0,
+            "class_counts": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "free_bits": 0,
+            "initial": [
+              0
+            ],
+            "layered_nodes": 4,
+            "machine": {
+              "initial": [
+                0
+              ],
+              "inputs": [
+                0
+              ],
+              "name": "three-state-1in-1",
+              "output": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  2,
+                  0,
+                  0
+                ]
+              ],
+              "outputs": [
+                0,
+                1
+              ],
+              "states": [
+                0,
+                1,
+                2
+              ],
+              "transition": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  2,
+                  0,
+                  0
+                ]
+              ]
+            },
+            "q": 1,
+            "source_reach": 1,
+            "stat_bits": 0,
+            "state_gap": 0
+          },
+          "bit_gap=0,state_gap=0,q=2,N=2": {
+            "N": 2,
+            "bit_gap": 0,
+            "class_counts": [
+              2,
+              1,
+              1,
+              1,
+              1
+            ],
+            "free_bits": 1,
+            "initial": [
+              0,
+              2
+            ],
+            "layered_nodes": 5,
+            "machine": {
+              "initial": [
+                0,
+                2
+              ],
+              "inputs": [
+                0
+              ],
+              "name": "three-state-1in-5",
+              "output": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  2,
+                  0,
+                  1
+                ]
+              ],
+              "outputs": [
+                0,
+                1
+              ],
+              "states": [
+                0,
+                1,
+                2
+              ],
+              "transition": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  2,
+                  0,
+                  0
+                ]
+              ]
+            },
+            "q": 2,
+            "source_reach": 2,
+            "stat_bits": 1,
+            "state_gap": 0
+          },
+          "bit_gap=0,state_gap=0,q=3,N=3": {
+            "N": 3,
+            "bit_gap": 0,
+            "class_counts": [
+              3,
+              2,
+              1,
+              1,
+              1
+            ],
+            "free_bits": 2,
+            "initial": [
+              0,
+              1,
+              2
+            ],
+            "layered_nodes": 7,
+            "machine": {
+              "initial": [
+                0,
+                1,
+                2
+              ],
+              "inputs": [
+                0
+              ],
+              "name": "three-state-1in-7",
+              "output": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  1
+                ],
+                [
+                  2,
+                  0,
+                  0
+                ]
+              ],
+              "outputs": [
+                0,
+                1
+              ],
+              "states": [
+                0,
+                1,
+                2
+              ],
+              "transition": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  2,
+                  0,
+                  1
+                ]
+              ]
+            },
+            "q": 3,
+            "source_reach": 3,
+            "stat_bits": 2,
+            "state_gap": 0
+          },
+          "bit_gap=1,state_gap=1,q=1,N=2": {
+            "N": 2,
+            "bit_gap": 1,
+            "class_counts": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "free_bits": 0,
+            "initial": [
+              2
+            ],
+            "layered_nodes": 4,
+            "machine": {
+              "initial": [
+                2
+              ],
+              "inputs": [
+                0
+              ],
+              "name": "three-state-1in-4",
+              "output": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  2,
+                  0,
+                  1
+                ]
+              ],
+              "outputs": [
+                0,
+                1
+              ],
+              "states": [
+                0,
+                1,
+                2
+              ],
+              "transition": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  2,
+                  0,
+                  0
+                ]
+              ]
+            },
+            "q": 1,
+            "source_reach": 2,
+            "stat_bits": 1,
+            "state_gap": 1
+          },
+          "bit_gap=1,state_gap=1,q=2,N=3": {
+            "N": 3,
+            "bit_gap": 1,
+            "class_counts": [
+              2,
+              2,
+              1,
+              1,
+              1
+            ],
+            "free_bits": 1,
+            "initial": [
+              0,
+              2
+            ],
+            "layered_nodes": 6,
+            "machine": {
+              "initial": [
+                0,
+                2
+              ],
+              "inputs": [
+                0
+              ],
+              "name": "three-state-1in-5",
+              "output": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  1
+                ],
+                [
+                  2,
+                  0,
+                  0
+                ]
+              ],
+              "outputs": [
+                0,
+                1
+              ],
+              "states": [
+                0,
+                1,
+                2
+              ],
+              "transition": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  2,
+                  0,
+                  1
+                ]
+              ]
+            },
+            "q": 2,
+            "source_reach": 3,
+            "stat_bits": 2,
+            "state_gap": 1
+          },
+          "bit_gap=2,state_gap=2,q=1,N=3": {
+            "N": 3,
+            "bit_gap": 2,
+            "class_counts": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "free_bits": 0,
+            "initial": [
+              2
+            ],
+            "layered_nodes": 4,
+            "machine": {
+              "initial": [
+                2
+              ],
+              "inputs": [
+                0
+              ],
+              "name": "three-state-1in-4",
+              "output": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  1
+                ],
+                [
+                  2,
+                  0,
+                  0
+                ]
+              ],
+              "outputs": [
+                0,
+                1
+              ],
+              "states": [
+                0,
+                1,
+                2
+              ],
+              "transition": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  2,
+                  0,
+                  1
+                ]
+              ]
+            },
+            "q": 1,
+            "source_reach": 3,
+            "stat_bits": 2,
+            "state_gap": 2
+          }
+        },
+        "first_witness_by_state_gap": {
+          "0": {
+            "N": 1,
+            "bit_gap": 0,
+            "class_counts": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "free_bits": 0,
+            "initial": [
+              0
+            ],
+            "layered_nodes": 4,
+            "q": 1,
+            "source_reach": 1,
+            "stat_bits": 0,
+            "state_gap": 0
+          },
+          "1": {
+            "N": 2,
+            "bit_gap": 1,
+            "class_counts": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "free_bits": 0,
+            "initial": [
+              2
+            ],
+            "layered_nodes": 4,
+            "q": 1,
+            "source_reach": 2,
+            "stat_bits": 1,
+            "state_gap": 1
+          },
+          "2": {
+            "N": 3,
+            "bit_gap": 2,
+            "class_counts": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "free_bits": 0,
+            "initial": [
+              2
+            ],
+            "layered_nodes": 4,
+            "q": 1,
+            "source_reach": 3,
+            "stat_bits": 2,
+            "state_gap": 2
+          }
+        },
+        "horizon": 4,
+        "machines": 1512,
+        "max_bit_gap": 2,
+        "max_state_gap": 2,
+        "violations": {
+          "brute_force": 0,
+          "congruence": 0,
+          "layered_total": 0,
+          "lower": 0,
+          "profile_row_mismatch": 0,
+          "source_upper": 0,
+          "upper": 0
+        }
+      }
+    },
+    "three_state_2in_2out_S0_singleton": {
+      "T2": {
+        "distribution_q_N_bits": {
+          "q=1,N=1,b_free=0,b_stat=0": 13608,
+          "q=1,N=2,b_free=0,b_stat=1": 9720,
+          "q=2,N=2,b_free=1,b_stat=1": 19440,
+          "q=2,N=3,b_free=1,b_stat=2": 3888
+        },
+        "first_witness_by_gap": {
+          "bit_gap=0,state_gap=0,q=1,N=1": {
+            "N": 1,
+            "bit_gap": 0,
+            "class_counts": [
+              1,
+              1,
+              1
+            ],
+            "free_bits": 0,
+            "initial": [
+              0
+            ],
+            "layered_nodes": 2,
+            "machine": {
+              "initial": [
+                0
+              ],
+              "inputs": [
+                0,
+                1
+              ],
+              "name": "three-state-2in-singleton",
+              "output": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  0,
+                  0
+                ],
+                [
+                  2,
+                  1,
+                  0
+                ]
+              ],
+              "outputs": [
+                0,
+                1
+              ],
+              "states": [
+                0,
+                1,
+                2
+              ],
+              "transition": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  0,
+                  0
+                ],
+                [
+                  2,
+                  1,
+                  0
+                ]
+              ]
+            },
+            "q": 1,
+            "source_reach": 1,
+            "stat_bits": 0,
+            "state_gap": 0
+          },
+          "bit_gap=0,state_gap=0,q=2,N=2": {
+            "N": 2,
+            "bit_gap": 0,
+            "class_counts": [
+              1,
+              2,
+              1
+            ],
+            "free_bits": 1,
+            "initial": [
+              0
+            ],
+            "layered_nodes": 3,
+            "machine": {
+              "initial": [
+                0
+              ],
+              "inputs": [
+                0,
+                1
+              ],
+              "name": "three-state-2in-singleton",
+              "output": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  0,
+                  0
+                ],
+                [
+                  2,
+                  1,
+                  0
+                ]
+              ],
+              "outputs": [
+                0,
+                1
+              ],
+              "states": [
+                0,
+                1,
+                2
+              ],
+              "transition": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  0,
+                  0
+                ],
+                [
+                  2,
+                  1,
+                  0
+                ]
+              ]
+            },
+            "q": 2,
+            "source_reach": 2,
+            "stat_bits": 1,
+            "state_gap": 0
+          },
+          "bit_gap=1,state_gap=1,q=1,N=2": {
+            "N": 2,
+            "bit_gap": 1,
+            "class_counts": [
+              1,
+              1,
+              1
+            ],
+            "free_bits": 0,
+            "initial": [
+              0
+            ],
+            "layered_nodes": 2,
+            "machine": {
+              "initial": [
+                0
+              ],
+              "inputs": [
+                0,
+                1
+              ],
+              "name": "three-state-2in-singleton",
+              "output": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  0,
+                  0
+                ],
+                [
+                  2,
+                  1,
+                  0
+                ]
+              ],
+              "outputs": [
+                0,
+                1
+              ],
+              "states": [
+                0,
+                1,
+                2
+              ],
+              "transition": [
+                [
+                  0,
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  0,
+                  0
+                ],
+                [
+                  2,
+                  1,
+                  0
+                ]
+              ]
+            },
+            "q": 1,
+            "source_reach": 2,
+            "stat_bits": 1,
+            "state_gap": 1
+          },
+          "bit_gap=1,state_gap=1,q=2,N=3": {
+            "N": 3,
+            "bit_gap": 1,
+            "class_counts": [
+              1,
+              2,
+              1
+            ],
+            "free_bits": 1,
+            "initial": [
+              0
+            ],
+            "layered_nodes": 3,
+            "machine": {
+              "initial": [
+                0
+              ],
+              "inputs": [
+                0,
+                1
+              ],
+              "name": "three-state-2in-singleton",
+              "output": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  0,
+                  1
+                ],
+                [
+                  2,
+                  1,
+                  0
+                ]
+              ],
+              "outputs": [
+                0,
+                1
+              ],
+              "states": [
+                0,
+                1,
+                2
+              ],
+              "transition": [
+                [
+                  0,
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  0,
+                  0
+                ],
+                [
+                  2,
+                  1,
+                  0
+                ]
+              ]
+            },
+            "q": 2,
+            "source_reach": 3,
+            "stat_bits": 2,
+            "state_gap": 1
+          }
+        },
+        "horizon": 2,
+        "machines": 46656,
+        "max_bit_gap": 1,
+        "max_state_gap": 1,
+        "violations": {
+          "congruence": 0,
+          "layered_total": 0,
+          "lower": 0,
+          "source_upper": 0,
+          "upper": 0
+        }
+      }
+    },
+    "two_state_2in_2out_all_S0": {
+      "T2": {
+        "distribution_q_N_bits": {
+          "q=1,N=1,b_free=0,b_stat=0": 288,
+          "q=1,N=2,b_free=0,b_stat=1": 96,
+          "q=2,N=2,b_free=1,b_stat=1": 384
+        },
+        "first_witness_by_bit_gap": {
+          "0": {
+            "N": 1,
+            "bit_gap": 0,
+            "class_counts": [
+              1,
+              1,
+              1
+            ],
+            "free_bits": 0,
+            "initial": [
+              0
+            ],
+            "layered_nodes": 2,
+            "q": 1,
+            "source_reach": 1,
+            "stat_bits": 0,
+            "state_gap": 0
+          },
+          "1": {
+            "N": 2,
+            "bit_gap": 1,
+            "class_counts": [
+              1,
+              1,
+              1
+            ],
+            "free_bits": 0,
+            "initial": [
+              1
+            ],
+            "layered_nodes": 2,
+            "q": 1,
+            "source_reach": 2,
+            "stat_bits": 1,
+            "state_gap": 1
+          }
+        },
+        "first_witness_by_gap": {
+          "bit_gap=0,state_gap=0,q=1,N=1": {
+            "N": 1,
+            "bit_gap": 0,
+            "class_counts": [
+              1,
+              1,
+              1
+            ],
+            "free_bits": 0,
+            "initial": [
+              0
+            ],
+            "layered_nodes": 2,
+            "machine": {
+              "initial": [
+                0
+              ],
+              "inputs": [
+                0,
+                1
+              ],
+              "name": "two-state-1",
+              "output": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1,
+                  0
+                ]
+              ],
+              "outputs": [
+                0,
+                1
+              ],
+              "states": [
+                0,
+                1
+              ],
+              "transition": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1,
+                  0
+                ]
+              ]
+            },
+            "q": 1,
+            "source_reach": 1,
+            "stat_bits": 0,
+            "state_gap": 0
+          },
+          "bit_gap=0,state_gap=0,q=2,N=2": {
+            "N": 2,
+            "bit_gap": 0,
+            "class_counts": [
+              2,
+              1,
+              1
+            ],
+            "free_bits": 1,
+            "initial": [
+              0,
+              1
+            ],
+            "layered_nodes": 3,
+            "machine": {
+              "initial": [
+                0,
+                1
+              ],
+              "inputs": [
+                0,
+                1
+              ],
+              "name": "two-state-3",
+              "output": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1,
+                  1
+                ]
+              ],
+              "outputs": [
+                0,
+                1
+              ],
+              "states": [
+                0,
+                1
+              ],
+              "transition": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1,
+                  0
+                ]
+              ]
+            },
+            "q": 2,
+            "source_reach": 2,
+            "stat_bits": 1,
+            "state_gap": 0
+          },
+          "bit_gap=1,state_gap=1,q=1,N=2": {
+            "N": 2,
+            "bit_gap": 1,
+            "class_counts": [
+              1,
+              1,
+              1
+            ],
+            "free_bits": 0,
+            "initial": [
+              1
+            ],
+            "layered_nodes": 2,
+            "machine": {
+              "initial": [
+                1
+              ],
+              "inputs": [
+                0,
+                1
+              ],
+              "name": "two-state-2",
+              "output": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1,
+                  1
+                ]
+              ],
+              "outputs": [
+                0,
+                1
+              ],
+              "states": [
+                0,
+                1
+              ],
+              "transition": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1,
+                  0
+                ]
+              ]
+            },
+            "q": 1,
+            "source_reach": 2,
+            "stat_bits": 1,
+            "state_gap": 1
+          }
+        },
+        "horizon": 2,
+        "machines": 768,
+        "mapping_checked": 768,
+        "mapping_skipped": 0,
+        "max_bit_gap": 1,
+        "max_state_gap": 1,
+        "violations": {
+          "brute_force": 0,
+          "congruence": 0,
+          "layered_total": 0,
+          "lower": 0,
+          "mapping_criterion": 0,
+          "profile_row_mismatch": 0,
+          "source_upper": 0,
+          "upper": 0
+        }
+      },
+      "T3": {
+        "distribution_q_N_bits": {
+          "q=1,N=1,b_free=0,b_stat=0": 288,
+          "q=1,N=2,b_free=0,b_stat=1": 48,
+          "q=2,N=2,b_free=1,b_stat=1": 432
+        },
+        "first_witness_by_bit_gap": {
+          "0": {
+            "N": 1,
+            "bit_gap": 0,
+            "class_counts": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "free_bits": 0,
+            "initial": [
+              0
+            ],
+            "layered_nodes": 3,
+            "q": 1,
+            "source_reach": 1,
+            "stat_bits": 0,
+            "state_gap": 0
+          },
+          "1": {
+            "N": 2,
+            "bit_gap": 1,
+            "class_counts": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "free_bits": 0,
+            "initial": [
+              1
+            ],
+            "layered_nodes": 3,
+            "q": 1,
+            "source_reach": 2,
+            "stat_bits": 1,
+            "state_gap": 1
+          }
+        },
+        "first_witness_by_gap": {
+          "bit_gap=0,state_gap=0,q=1,N=1": {
+            "N": 1,
+            "bit_gap": 0,
+            "class_counts": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "free_bits": 0,
+            "initial": [
+              0
+            ],
+            "layered_nodes": 3,
+            "machine": {
+              "initial": [
+                0
+              ],
+              "inputs": [
+                0,
+                1
+              ],
+              "name": "two-state-1",
+              "output": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1,
+                  0
+                ]
+              ],
+              "outputs": [
+                0,
+                1
+              ],
+              "states": [
+                0,
+                1
+              ],
+              "transition": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1,
+                  0
+                ]
+              ]
+            },
+            "q": 1,
+            "source_reach": 1,
+            "stat_bits": 0,
+            "state_gap": 0
+          },
+          "bit_gap=0,state_gap=0,q=2,N=2": {
+            "N": 2,
+            "bit_gap": 0,
+            "class_counts": [
+              2,
+              1,
+              1,
+              1
+            ],
+            "free_bits": 1,
+            "initial": [
+              0,
+              1
+            ],
+            "layered_nodes": 4,
+            "machine": {
+              "initial": [
+                0,
+                1
+              ],
+              "inputs": [
+                0,
+                1
+              ],
+              "name": "two-state-3",
+              "output": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1,
+                  1
+                ]
+              ],
+              "outputs": [
+                0,
+                1
+              ],
+              "states": [
+                0,
+                1
+              ],
+              "transition": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1,
+                  0
+                ]
+              ]
+            },
+            "q": 2,
+            "source_reach": 2,
+            "stat_bits": 1,
+            "state_gap": 0
+          },
+          "bit_gap=1,state_gap=1,q=1,N=2": {
+            "N": 2,
+            "bit_gap": 1,
+            "class_counts": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "free_bits": 0,
+            "initial": [
+              1
+            ],
+            "layered_nodes": 3,
+            "machine": {
+              "initial": [
+                1
+              ],
+              "inputs": [
+                0,
+                1
+              ],
+              "name": "two-state-2",
+              "output": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1,
+                  1
+                ]
+              ],
+              "outputs": [
+                0,
+                1
+              ],
+              "states": [
+                0,
+                1
+              ],
+              "transition": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1,
+                  0
+                ]
+              ]
+            },
+            "q": 1,
+            "source_reach": 2,
+            "stat_bits": 1,
+            "state_gap": 1
+          }
+        },
+        "horizon": 3,
+        "machines": 768,
+        "mapping_checked": 768,
+        "mapping_skipped": 0,
+        "max_bit_gap": 1,
+        "max_state_gap": 1,
+        "violations": {
+          "brute_force": 0,
+          "congruence": 0,
+          "layered_total": 0,
+          "lower": 0,
+          "mapping_criterion": 0,
+          "profile_row_mismatch": 0,
+          "source_upper": 0,
+          "upper": 0
+        }
+      }
+    }
+  },
+  "witnesses": {
+    "cases": [
+      {
+        "N": 2,
+        "bit_gap": 1,
+        "bounds_ok": true,
+        "brute_force": {
+          "implied_min_states": 2,
+          "initial_map": null,
+          "machines_tested": null,
+          "min_states": null,
+          "verified": true
+        },
+        "class_counts": [
+          1,
+          1,
+          1
+        ],
+        "congruence_ok": true,
+        "expected_N": 2,
+        "free_bits": 0,
+        "horizon": 2,
+        "layered_nodes": 2,
+        "mapping_criterion": {
+          "achievable": false,
+          "assignments_checked": 1,
+          "max_layers": [
+            0,
+            1,
+            2
+          ],
+          "q": 1,
+          "skipped": false,
+          "witness": null
+        },
+        "matches_expected_N": true,
+        "n_source_states": 2,
+        "name": "toggle_two_phase",
+        "q": 1,
+        "source_reach": 2,
+        "stat_bits": 1,
+        "state_gap": 1,
+        "verification": {
+          "initial_map": {
+            "0": 0
+          },
+          "reachable_state_count": 2,
+          "reachable_states": [
+            0,
+            1
+          ],
+          "valid": true
+        }
+      },
+      {
+        "N": 2,
+        "bit_gap": 1,
+        "bounds_ok": true,
+        "brute_force": {
+          "implied_min_states": 2,
+          "initial_map": null,
+          "machines_tested": null,
+          "min_states": null,
+          "verified": true
+        },
+        "class_counts": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "congruence_ok": true,
+        "expected_N": 2,
+        "free_bits": 0,
+        "horizon": 3,
+        "layered_nodes": 3,
+        "mapping_criterion": {
+          "achievable": false,
+          "assignments_checked": 1,
+          "max_layers": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "q": 1,
+          "skipped": false,
+          "witness": null
+        },
+        "matches_expected_N": true,
+        "n_source_states": 2,
+        "name": "toggle_two_phase",
+        "q": 1,
+        "source_reach": 2,
+        "stat_bits": 1,
+        "state_gap": 1,
+        "verification": {
+          "initial_map": {
+            "0": 0
+          },
+          "reachable_state_count": 2,
+          "reachable_states": [
+            0,
+            1
+          ],
+          "valid": true
+        }
+      },
+      {
+        "N": 3,
+        "bit_gap": 1,
+        "bounds_ok": true,
+        "brute_force": {
+          "implied_min_states": 3,
+          "initial_map": null,
+          "machines_tested": null,
+          "min_states": null,
+          "verified": true
+        },
+        "class_counts": [
+          1,
+          2,
+          1
+        ],
+        "congruence_ok": true,
+        "expected_N": 3,
+        "free_bits": 1,
+        "horizon": 2,
+        "layered_nodes": 3,
+        "mapping_criterion": {
+          "achievable": false,
+          "assignments_checked": 0,
+          "max_layers": [
+            1
+          ],
+          "q": 2,
+          "skipped": false
+        },
+        "matches_expected_N": true,
+        "n_source_states": 3,
+        "name": "branch_hidden_phase",
+        "q": 2,
+        "source_reach": 3,
+        "stat_bits": 2,
+        "state_gap": 1,
+        "verification": {
+          "initial_map": {
+            "0": 0
+          },
+          "reachable_state_count": 3,
+          "reachable_states": [
+            0,
+            1,
+            2
+          ],
+          "valid": true
+        }
+      },
+      {
+        "N": 3,
+        "bit_gap": 1,
+        "bounds_ok": true,
+        "brute_force": {
+          "implied_min_states": 3,
+          "initial_map": null,
+          "machines_tested": null,
+          "min_states": null,
+          "verified": true
+        },
+        "class_counts": [
+          1,
+          2,
+          2,
+          1
+        ],
+        "congruence_ok": true,
+        "expected_N": 3,
+        "free_bits": 1,
+        "horizon": 3,
+        "layered_nodes": 5,
+        "mapping_criterion": {
+          "achievable": false,
+          "assignments_checked": 0,
+          "max_layers": [
+            1,
+            2
+          ],
+          "q": 2,
+          "skipped": false
+        },
+        "matches_expected_N": true,
+        "n_source_states": 3,
+        "name": "branch_hidden_phase",
+        "q": 2,
+        "source_reach": 3,
+        "stat_bits": 2,
+        "state_gap": 1,
+        "verification": {
+          "initial_map": {
+            "0": 0
+          },
+          "reachable_state_count": 3,
+          "reachable_states": [
+            0,
+            1,
+            2
+          ],
+          "valid": true
+        }
+      },
+      {
+        "N": 3,
+        "bit_gap": 1,
+        "bounds_ok": true,
+        "brute_force": {
+          "implied_min_states": 3,
+          "initial_map": null,
+          "machines_tested": null,
+          "min_states": null,
+          "verified": true
+        },
+        "class_counts": [
+          2,
+          2,
+          1
+        ],
+        "congruence_ok": true,
+        "expected_N": 3,
+        "free_bits": 1,
+        "horizon": 2,
+        "layered_nodes": 4,
+        "mapping_criterion": {
+          "achievable": false,
+          "assignments_checked": 1,
+          "max_layers": [
+            0,
+            1
+          ],
+          "q": 2,
+          "skipped": false
+        },
+        "matches_expected_N": true,
+        "n_source_states": 3,
+        "name": "single_input_three_state_witness",
+        "q": 2,
+        "source_reach": 3,
+        "stat_bits": 2,
+        "state_gap": 1,
+        "verification": {
+          "initial_map": {
+            "0": 0,
+            "2": 1
+          },
+          "reachable_state_count": 3,
+          "reachable_states": [
+            0,
+            1,
+            2
+          ],
+          "valid": true
+        }
+      },
+      {
+        "N": 3,
+        "bit_gap": 0,
+        "bounds_ok": true,
+        "brute_force": {
+          "implied_min_states": 3,
+          "initial_map": null,
+          "machines_tested": null,
+          "min_states": null,
+          "verified": true
+        },
+        "class_counts": [
+          3,
+          3,
+          2,
+          1
+        ],
+        "congruence_ok": true,
+        "expected_N": 3,
+        "free_bits": 2,
+        "horizon": 3,
+        "layered_nodes": 8,
+        "mapping_criterion": {
+          "achievable": true,
+          "assignments_checked": 6,
+          "q": 3,
+          "skipped": false,
+          "witness": {
+            "delta": {
+              "(0,0)": 0,
+              "(1,0)": 2,
+              "(2,0)": 1
+            },
+            "labels": [
+              0,
+              1,
+              2,
+              0,
+              1,
+              2,
+              0,
+              1,
+              2
+            ],
+            "situations": [
+              [
+                0,
+                "0"
+              ],
+              [
+                0,
+                "1"
+              ],
+              [
+                0,
+                "2"
+              ],
+              [
+                1,
+                "0"
+              ],
+              [
+                1,
+                "1"
+              ],
+              [
+                1,
+                "2"
+              ],
+              [
+                2,
+                "0"
+              ],
+              [
+                2,
+                "1"
+              ],
+              [
+                2,
+                "2"
+              ]
+            ],
+            "t_star": 0
+          }
+        },
+        "matches_expected_N": true,
+        "n_source_states": 3,
+        "name": "split_residual_q_achieved",
+        "q": 3,
+        "source_reach": 3,
+        "stat_bits": 2,
+        "state_gap": 0,
+        "verification": {
+          "initial_map": {
+            "0": 0,
+            "1": 1,
+            "2": 2
+          },
+          "reachable_state_count": 3,
+          "reachable_states": [
+            0,
+            1,
+            2
+          ],
+          "valid": true
+        }
+      },
+      {
+        "N": 4,
+        "bit_gap": 0,
+        "bounds_ok": true,
+        "brute_force": {
+          "implied_min_states": 4,
+          "initial_map": null,
+          "machines_tested": null,
+          "min_states": null,
+          "verified": true
+        },
+        "class_counts": [
+          3,
+          2,
+          1
+        ],
+        "congruence_ok": true,
+        "expected_N": 4,
+        "free_bits": 2,
+        "horizon": 2,
+        "layered_nodes": 5,
+        "mapping_criterion": {
+          "achievable": false,
+          "assignments_checked": 0,
+          "max_layers": [
+            0
+          ],
+          "q": 3,
+          "skipped": false
+        },
+        "matches_expected_N": true,
+        "n_source_states": 4,
+        "name": "bit_equal_state_gap_witness",
+        "q": 3,
+        "source_reach": 4,
+        "stat_bits": 2,
+        "state_gap": 1,
+        "verification": {
+          "initial_map": {
+            "0": 0,
+            "2": 1,
+            "3": 2
+          },
+          "reachable_state_count": 4,
+          "reachable_states": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "valid": true
+        }
+      },
+      {
+        "N": 1,
+        "bit_gap": 0,
+        "bounds_ok": true,
+        "class_counts": [
+          1,
+          1
+        ],
+        "congruence_ok": true,
+        "expected_N": 1,
+        "free_bits": 0,
+        "horizon": 1,
+        "layered_nodes": 1,
+        "mapping_criterion": {
+          "achievable": true,
+          "assignments_checked": 1,
+          "max_layers": [
+            0,
+            1
+          ],
+          "q": 1,
+          "skipped": false,
+          "witness": {
+            "delta": {
+              "(0,0)": 0
+            },
+            "labels": [
+              0
+            ],
+            "t_star": 0
+          }
+        },
+        "matches_expected_N": true,
+        "n_source_states": 1,
+        "name": "chain_T1",
+        "q": 1,
+        "source_reach": 1,
+        "stat_bits": 0,
+        "state_gap": 0,
+        "verification": {
+          "initial_map": {
+            "0": 0
+          },
+          "reachable_state_count": 1,
+          "reachable_states": [
+            0
+          ],
+          "valid": true
+        }
+      },
+      {
+        "N": 2,
+        "bit_gap": 1,
+        "bounds_ok": true,
+        "brute_force": {
+          "implied_min_states": 2,
+          "initial_map": null,
+          "machines_tested": null,
+          "min_states": null,
+          "verified": true
+        },
+        "class_counts": [
+          1,
+          1,
+          1
+        ],
+        "congruence_ok": true,
+        "expected_N": 2,
+        "free_bits": 0,
+        "horizon": 2,
+        "layered_nodes": 2,
+        "mapping_criterion": {
+          "achievable": false,
+          "assignments_checked": 1,
+          "max_layers": [
+            0,
+            1,
+            2
+          ],
+          "q": 1,
+          "skipped": false,
+          "witness": null
+        },
+        "matches_expected_N": true,
+        "n_source_states": 2,
+        "name": "chain_T2",
+        "q": 1,
+        "source_reach": 2,
+        "stat_bits": 1,
+        "state_gap": 1,
+        "verification": {
+          "initial_map": {
+            "0": 0
+          },
+          "reachable_state_count": 2,
+          "reachable_states": [
+            0,
+            1
+          ],
+          "valid": true
+        }
+      },
+      {
+        "N": 3,
+        "bit_gap": 2,
+        "bounds_ok": true,
+        "brute_force": {
+          "implied_min_states": 3,
+          "initial_map": null,
+          "machines_tested": null,
+          "min_states": null,
+          "verified": true
+        },
+        "class_counts": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "congruence_ok": true,
+        "expected_N": 3,
+        "free_bits": 0,
+        "horizon": 3,
+        "layered_nodes": 3,
+        "mapping_criterion": {
+          "achievable": false,
+          "assignments_checked": 1,
+          "max_layers": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "q": 1,
+          "skipped": false,
+          "witness": null
+        },
+        "matches_expected_N": true,
+        "n_source_states": 3,
+        "name": "chain_T3",
+        "q": 1,
+        "source_reach": 3,
+        "stat_bits": 2,
+        "state_gap": 2,
+        "verification": {
+          "initial_map": {
+            "0": 0
+          },
+          "reachable_state_count": 3,
+          "reachable_states": [
+            0,
+            1,
+            2
+          ],
+          "valid": true
+        }
+      },
+      {
+        "N": 5,
+        "bit_gap": 3,
+        "bounds_ok": true,
+        "class_counts": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "congruence_ok": true,
+        "expected_N": 5,
+        "free_bits": 0,
+        "horizon": 5,
+        "layered_nodes": 5,
+        "mapping_criterion": {
+          "achievable": false,
+          "assignments_checked": 1,
+          "max_layers": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "q": 1,
+          "skipped": false,
+          "witness": null
+        },
+        "matches_expected_N": true,
+        "n_source_states": 5,
+        "name": "chain_T5",
+        "q": 1,
+        "source_reach": 5,
+        "stat_bits": 3,
+        "state_gap": 4,
+        "verification": {
+          "initial_map": {
+            "0": 0
+          },
+          "reachable_state_count": 5,
+          "reachable_states": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "valid": true
+        }
+      },
+      {
+        "N": 8,
+        "bit_gap": 3,
+        "bounds_ok": true,
+        "class_counts": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "congruence_ok": true,
+        "expected_N": 8,
+        "free_bits": 0,
+        "horizon": 8,
+        "layered_nodes": 8,
+        "mapping_criterion": {
+          "achievable": false,
+          "assignments_checked": 1,
+          "max_layers": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "q": 1,
+          "skipped": false,
+          "witness": null
+        },
+        "matches_expected_N": true,
+        "n_source_states": 8,
+        "name": "chain_T8",
+        "q": 1,
+        "source_reach": 8,
+        "stat_bits": 3,
+        "state_gap": 7,
+        "verification": {
+          "initial_map": {
+            "0": 0
+          },
+          "reachable_state_count": 8,
+          "reachable_states": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "valid": true
+        }
+      },
+      {
+        "N": 9,
+        "bit_gap": 4,
+        "bounds_ok": true,
+        "class_counts": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "congruence_ok": true,
+        "expected_N": 9,
+        "free_bits": 0,
+        "horizon": 9,
+        "layered_nodes": 9,
+        "mapping_criterion": {
+          "achievable": false,
+          "assignments_checked": 1,
+          "max_layers": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "q": 1,
+          "skipped": false,
+          "witness": null
+        },
+        "matches_expected_N": true,
+        "n_source_states": 9,
+        "name": "chain_T9",
+        "q": 1,
+        "source_reach": 9,
+        "stat_bits": 4,
+        "state_gap": 8,
+        "verification": {
+          "initial_map": {
+            "0": 0
+          },
+          "reachable_state_count": 9,
+          "reachable_states": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "valid": true
+        }
+      },
+      {
+        "N": 16,
+        "bit_gap": 4,
+        "bounds_ok": true,
+        "class_counts": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "congruence_ok": true,
+        "expected_N": 16,
+        "free_bits": 0,
+        "horizon": 16,
+        "layered_nodes": 16,
+        "mapping_criterion": {
+          "achievable": false,
+          "assignments_checked": 1,
+          "max_layers": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "q": 1,
+          "skipped": false,
+          "witness": null
+        },
+        "matches_expected_N": true,
+        "n_source_states": 16,
+        "name": "chain_T16",
+        "q": 1,
+        "source_reach": 16,
+        "stat_bits": 4,
+        "state_gap": 15,
+        "verification": {
+          "initial_map": {
+            "0": 0
+          },
+          "reachable_state_count": 16,
+          "reachable_states": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "valid": true
+        }
+      },
+      {
+        "N": 4,
+        "bit_gap": 1,
+        "bounds_ok": true,
+        "brute_force": {
+          "implied_min_states": 4,
+          "initial_map": null,
+          "machines_tested": null,
+          "min_states": null,
+          "verified": true
+        },
+        "class_counts": [
+          2,
+          2,
+          1
+        ],
+        "congruence_ok": true,
+        "expected_N": 4,
+        "free_bits": 1,
+        "horizon": 2,
+        "layered_nodes": 4,
+        "mapping_criterion": {
+          "achievable": false,
+          "assignments_checked": 0,
+          "max_layers": [
+            0,
+            1
+          ],
+          "q": 2,
+          "skipped": false
+        },
+        "matches_expected_N": true,
+        "n_source_states": 4,
+        "name": "product_phase_T2_q2",
+        "q": 2,
+        "source_reach": 4,
+        "stat_bits": 2,
+        "state_gap": 2,
+        "verification": {
+          "initial_map": {
+            "0": 0,
+            "1": 1
+          },
+          "reachable_state_count": 4,
+          "reachable_states": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "valid": true
+        }
+      },
+      {
+        "N": 6,
+        "bit_gap": 1,
+        "bounds_ok": true,
+        "class_counts": [
+          3,
+          3,
+          1
+        ],
+        "congruence_ok": true,
+        "expected_N": 6,
+        "free_bits": 2,
+        "horizon": 2,
+        "layered_nodes": 6,
+        "mapping_criterion": {
+          "achievable": false,
+          "assignments_checked": 0,
+          "max_layers": [
+            0,
+            1
+          ],
+          "q": 3,
+          "skipped": false
+        },
+        "matches_expected_N": true,
+        "n_source_states": 6,
+        "name": "product_phase_T2_q3",
+        "q": 3,
+        "source_reach": 6,
+        "stat_bits": 3,
+        "state_gap": 3,
+        "verification": {
+          "initial_map": {
+            "0": 0,
+            "1": 1,
+            "2": 2
+          },
+          "reachable_state_count": 6,
+          "reachable_states": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "valid": true
+        }
+      },
+      {
+        "N": 6,
+        "bit_gap": 2,
+        "bounds_ok": true,
+        "class_counts": [
+          2,
+          2,
+          2,
+          1
+        ],
+        "congruence_ok": true,
+        "expected_N": 6,
+        "free_bits": 1,
+        "horizon": 3,
+        "layered_nodes": 6,
+        "mapping_criterion": {
+          "achievable": false,
+          "assignments_checked": 0,
+          "max_layers": [
+            0,
+            1,
+            2
+          ],
+          "q": 2,
+          "skipped": false
+        },
+        "matches_expected_N": true,
+        "n_source_states": 6,
+        "name": "product_phase_T3_q2",
+        "q": 2,
+        "source_reach": 6,
+        "stat_bits": 3,
+        "state_gap": 4,
+        "verification": {
+          "initial_map": {
+            "0": 0,
+            "1": 1
+          },
+          "reachable_state_count": 6,
+          "reachable_states": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "valid": true
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,742 @@
+{
+ "certificates": {
+  "bell_local": {
+   "T_rows": [
+    1,
+    2,
+    4,
+    8
+   ],
+   "U_basis": [
+    9
+   ],
+   "W_rows": [
+    1,
+    2,
+    4,
+    8
+   ],
+   "all_exact_satisfy_theorem_condition": true,
+   "exact_local_replacements": 6,
+   "exact_replacements_satisfy_A_Bt_eq_I": 6,
+   "field": "GF(2)",
+   "local_candidates_checked": 256,
+   "local_examples": [
+    {
+     "A_rows": [
+      2,
+      1
+     ],
+     "B_rows": [
+      2,
+      1
+     ],
+     "rank": 4
+    },
+    {
+     "A_rows": [
+      3,
+      1
+     ],
+     "B_rows": [
+      2,
+      3
+     ],
+     "rank": 4
+    },
+    {
+     "A_rows": [
+      1,
+      2
+     ],
+     "B_rows": [
+      1,
+      2
+     ],
+     "rank": 4
+    }
+   ],
+   "local_min_rank": 4,
+   "local_rank_histogram": {
+    "4": 6
+   },
+   "minimal_dimension": "2x2 bipartite; if either local dimension is 1, every map is local and there is no product obstruction",
+   "name": "bell_local_operator_2x2_gf2",
+   "p": 4,
+   "proof_note": "(A (x) B) sum_k e_k (x) e_k = sum_{i,j} (A B^T)_{i,j} e_i (x) e_j, so exactness means A B^T = I.  Then A and B are invertible, hence rank(A (x) B) = 2*2 = 4 over GF(2) and over Q/C.",
+   "q": 4,
+   "status": "proved exact",
+   "strict_gap": true,
+   "target_rank": 1,
+   "target_rows": [
+    1,
+    0,
+    0,
+    1
+   ],
+   "unrestricted_example_rank": 1,
+   "unrestricted_example_rows": [
+    1,
+    0,
+    0,
+    1
+   ],
+   "unrestricted_example_verifies": true,
+   "unrestricted_min_rank": 1
+  },
+  "block_diagonal": {
+   "aligned_feasible": {
+    "T_rows": [
+     3,
+     2,
+     4
+    ],
+    "U_basis": [
+     1,
+     2,
+     4
+    ],
+    "W_rows": [
+     1,
+     2,
+     4
+    ],
+    "formula": {
+     "block_ranks": [
+      2,
+      1
+     ],
+     "decomposition_valid": true,
+     "feasible": true,
+     "min_rank": 3,
+     "offblock_nonzero_count": 0,
+     "target_rank": 3
+    },
+    "input_blocks": [
+     [
+      0,
+      1
+     ],
+     [
+      2
+     ]
+    ],
+    "matches_support_solver": true,
+    "output_blocks": [
+     [
+      0,
+      1
+     ],
+     [
+      2
+     ]
+    ],
+    "support_solver": {
+     "feasible": true,
+     "min_rank": 3,
+     "target_rank": 3,
+     "witness_rows": [
+      3,
+      2,
+      4
+     ]
+    }
+   },
+   "aligned_infeasible": {
+    "T_rows": [
+     3,
+     2
+    ],
+    "U_basis": [
+     1,
+     2
+    ],
+    "W_rows": [
+     1,
+     2
+    ],
+    "formula": {
+     "decomposition_valid": true,
+     "feasible": false,
+     "min_rank": null,
+     "offblock_nonzero_count": 1,
+     "target_rank": 2
+    },
+    "matches_support_solver": true,
+    "support_solver": {
+     "feasible": false,
+     "min_rank": null,
+     "target_rank": 2
+    }
+   },
+   "name": "block_diagonal_direct_sum",
+   "non_aligned_W": {
+    "decomposition_invalid_example_constrained": 2,
+    "decomposition_invalid_example_rank": 1,
+    "description": "W=[1,1] mixes two 1x1 output blocks; decomposition_valid=False; this is the diagonal witness with gap 1 vs 2",
+    "strict_gap_when_not_aligned": true
+   },
+   "status": "proved exact; aligned cases attain rank(A) or are infeasible"
+  },
+  "block_diagonal_exhaustive": {
+   "all_ok": true,
+   "cases": 1024,
+   "decomposition_invalid_cases": 448,
+   "mismatch_count": 0,
+   "mismatches": [],
+   "mixing_U_flagged_invalid": true
+  },
+  "diagonal_gf2": {
+   "T_rows": [
+    1,
+    2
+   ],
+   "U_basis": [
+    1,
+    2
+   ],
+   "W_rows": [
+    3
+   ],
+   "constrained_feasible": true,
+   "constrained_min_rank": 2,
+   "constrained_nullity": 0,
+   "constrained_rank_histogram": {
+    "2": 1
+   },
+   "constrained_witness_rows": [
+    1,
+    2
+   ],
+   "field": "GF(2)",
+   "minimal_dimension": "2x2; at 1x1 the diagonal class is all maps",
+   "name": "diagonal_sparse_minimal_gf2",
+   "p": 2,
+   "q": 2,
+   "status": "proved exact",
+   "strict_gap": true,
+   "support_description": "diagonal entries only",
+   "support_rows": [
+    1,
+    2
+   ],
+   "target_rank": 1,
+   "target_rows": [
+    3
+   ],
+   "unrestricted_example_rank": 1,
+   "unrestricted_example_rows": [
+    3,
+    0
+   ],
+   "unrestricted_example_verifies": true,
+   "unrestricted_min_rank": 1
+  },
+  "diagonal_q": {
+   "constrained_min_rank": 2,
+   "diag_forced_entries": [
+    1,
+    1
+   ],
+   "field": "Q",
+   "name": "diagonal_sparse_minimal_q",
+   "status": "proved exact",
+   "strict_gap": true,
+   "target_rank": 1,
+   "unrestricted_WS": [
+    1,
+    1
+   ],
+   "unrestricted_example_S": [
+    [
+     1,
+     1
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "unrestricted_example_rank": 1
+  },
+  "hankel_partial_realization": {
+   "T_rank": 1,
+   "T_rows": [
+    2,
+    0
+   ],
+   "U_basis": [
+    1,
+    2
+   ],
+   "W_rows": [
+    1
+   ],
+   "field": "GF(2) exhaustive; Q determinant",
+   "hankel_feasible_h": [
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     1
+    ]
+   ],
+   "hankel_min_rank": 2,
+   "hankel_rank_histogram": {
+    "2": 2
+   },
+   "minimal_dimension": "2x2; at 1x1 the Hankel constraint is vacuous",
+   "name": "hankel_partial_realization_2x2",
+   "p": 2,
+   "partial_realization_note": "Hankel-structured replacements represent time-invariant realization structure (H[i,j] = h_{i+j}).  The observed first row has rank 1, but every rank-1 Hankel completion would need S[1,0]=S[0,1]=1 and therefore determinant -1, so the minimal Hankel realization rank is 2 > rank(observed row).",
+   "q": 2,
+   "q_example_matrices": [
+    [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   ],
+   "q_example_ranks": [
+    2,
+    2
+   ],
+   "status": "proved exact",
+   "strict_gap": true,
+   "target_rank": 1,
+   "target_rows": [
+    2
+   ],
+   "unrestricted_min_rank": 1
+  },
+  "nonlinear_observation": {
+   "T_rows": [
+    1,
+    2
+   ],
+   "U_basis": [
+    1,
+    2
+   ],
+   "feasible_count": 6,
+   "feasible_examples": [
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "feasible_ranks": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "field": "GF(2)",
+   "linear_candidates_checked": 16,
+   "linear_observation": {
+    "W_rows": [
+     1
+    ],
+    "min_rank": 1
+   },
+   "name": "nonlinear_or_observation_scope",
+   "nonlinear_min_rank": 2,
+   "nonlinear_observation_definition": "E_or(y) = 1 iff y != 0",
+   "scope_note": "The linear contextual formula rank(W T|_U) is undefined for a nonlinear environment map E.  Over linear replacement maps the minimum here is 2: E_or(Sx)=E_or(x) for all x forces S to be invertible.  No general nonlinear tensor price is claimed.",
+   "status": "proved exact",
+   "strictly_larger_than_linear": true
+  },
+  "projection_mask": {
+   "combined_feasible": {
+    "formula": {
+     "feasible": true,
+     "input_factor_ok": true,
+     "min_rank": 1,
+     "output_image_ok": true,
+     "target_rank": 1
+    },
+    "matches": true,
+    "support_solver": {
+     "feasible": true,
+     "min_rank": 1
+    }
+   },
+   "input_only_feasible": {
+    "formula": {
+     "feasible": true,
+     "input_factor_ok": true,
+     "min_rank": 1,
+     "output_image_ok": true,
+     "target_rank": 1
+    },
+    "matches": true,
+    "support_solver": {
+     "feasible": true,
+     "min_rank": 1
+    }
+   },
+   "input_only_infeasible": {
+    "formula": {
+     "feasible": false,
+     "input_factor_ok": false,
+     "min_rank": null,
+     "output_image_ok": true,
+     "target_rank": 2
+    },
+    "matches": true,
+    "support_solver": {
+     "feasible": false,
+     "min_rank": null
+    }
+   },
+   "name": "projection_mask_exact_cases",
+   "output_only_feasible": {
+    "formula": {
+     "feasible": true,
+     "input_factor_ok": true,
+     "min_rank": 1,
+     "output_image_ok": true,
+     "target_rank": 1
+    },
+    "matches": true,
+    "support_solver": {
+     "feasible": true,
+     "min_rank": 1
+    }
+   },
+   "output_only_infeasible": {
+    "formula": {
+     "feasible": false,
+     "input_factor_ok": true,
+     "min_rank": null,
+     "output_image_ok": false,
+     "target_rank": 2
+    },
+    "matches": true,
+    "support_solver": {
+     "feasible": false,
+     "min_rank": null
+    }
+   },
+   "status": "proved exact: feasible iff two span conditions, then rank(A)"
+  },
+  "projection_mask_exhaustive": {
+   "all_ok": true,
+   "cases": 20480,
+   "feasible_cases": 13022,
+   "infeasible_cases": 7458,
+   "mismatch_count": 0,
+   "mismatches": []
+  },
+  "summary": {
+   "all_strict_gaps_verified": true,
+   "block_exhaustive_ok": true,
+   "projection_exhaustive_ok": true,
+   "scope_contrasts": {
+    "bell_context": {
+     "local_product_min_rank": 4,
+     "unrestricted_min_rank": 1
+    },
+    "diagonal_context": {
+     "diagonal_min_rank": 2,
+     "unrestricted_min_rank": 1
+    },
+    "hankel_context": {
+     "hankel_min_rank": 2,
+     "unrestricted_min_rank": 1
+    },
+    "nonlinear_observation": {
+     "linear_obs_min_rank": 1,
+     "or_obs_min_rank": 2
+    },
+    "w_state_same_tensor": {
+     "chain_mps_max_bond": 2,
+     "cp_rank": 3,
+     "flattening_rank": 2
+    }
+   },
+   "unrestricted_exhaustive_ok": true,
+   "wire_topology_contrast_verified": true
+  },
+  "support_free_entry": {
+   "T_rows": [
+    6,
+    5,
+    4
+   ],
+   "U_basis": [
+    7,
+    1
+   ],
+   "W_rows": [
+    3
+   ],
+   "constrained_feasible": true,
+   "constrained_feasible_count": 2,
+   "constrained_min_rank": 2,
+   "constrained_nullity": 1,
+   "constrained_rank_histogram": {
+    "2": 2
+   },
+   "constrained_witness_rows": [
+    1,
+    4,
+    0
+   ],
+   "constrained_witness_verifies": true,
+   "field": "GF(2)",
+   "free_entry_observation": "one allowed entry (2,2) is unconstrained (nullity 1); the gap survives free entries, unlike the 2x2 exhaustive scan",
+   "name": "support_free_entry_3x3_gf2",
+   "p": 3,
+   "q": 3,
+   "status": "proved exact",
+   "strict_gap": true,
+   "support_entries": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "support_rows": [
+    1,
+    4,
+    4
+   ],
+   "target_rank": 1,
+   "target_rows": [
+    2
+   ],
+   "unrestricted_example_rank": 1,
+   "unrestricted_example_rows": [
+    3,
+    0,
+    0
+   ],
+   "unrestricted_example_verifies": true,
+   "unrestricted_min_rank": 1
+  },
+  "support_gap_scan_2x2": {
+   "all_gap_nullities_zero": true,
+   "cases": 20480,
+   "contexts": 1280,
+   "coverage_note": "Exhaustive over GF(2)^2 maps/contexts and all 16 coordinate support patterns.  Every strict gap found has nullity 0 (all allowed entries constrained); the 3x3 witness shows free-entry gaps do occur at dimension 3.",
+   "free_entry_gap_count": 0,
+   "free_entry_gaps": [],
+   "gap_nullity_histogram": {
+    "0": 72
+   },
+   "infeasible_cases": 4782,
+   "strict_gap_cases": 72,
+   "support_patterns": 16
+  },
+  "unrestricted_formula_exhaustive": {
+   "all_ok": true,
+   "cases": 1280,
+   "mismatch_count": 0,
+   "mismatches": []
+  },
+  "w_state_cp": {
+   "all_rank1_distinct": true,
+   "constrained_min_cp_rank": 3,
+   "contextual_flattening_rank_full_observation": 2,
+   "cp_rank_gf2": 3,
+   "cp_rank_q_or_c": 3,
+   "field": "GF(2) exhaustive; Q/C slice proof",
+   "flattening": {
+    "0": {
+     "gf2_rank": 2,
+     "q_rank": 2
+    },
+    "1": {
+     "gf2_rank": 2,
+     "q_rank": 2
+    },
+    "2": {
+     "gf2_rank": 2,
+     "q_rank": 2
+    }
+   },
+   "flattening_max_rank": 2,
+   "minimal_dimension": "2x2x2 is the smallest multipartite size where CP rank can exceed flattening rank: for two parties CP rank equals matrix rank",
+   "name": "w_state_cp_rank_2x2x2",
+   "rank1_count_gf2": 27,
+   "rank1_matches_w": false,
+   "representable_with_le_2_terms_gf2": false,
+   "slice_basis": [
+    [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    [
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   ],
+   "slice_determinant_grid_ok": true,
+   "slice_span_formula": "general slice beta*[[1,0],[0,0]] + alpha*[[0,1],[1,0]] = [[beta,alpha],[alpha,0]], det = -alpha^2; rank-1 only when alpha=0",
+   "status": "proved exact",
+   "strict_gap_over_gf2": true,
+   "strict_gap_over_q_or_c": true,
+   "sums_of_at_most_2_rank1_checked": 378,
+   "three_term_decomposition_matches_gf2": true,
+   "w_state_entries": [
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0
+   ]
+  },
+  "w_state_mps": {
+   "A0": [
+    [
+     1,
+     0
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "A0_shape": [
+    2,
+    2
+   ],
+   "A1": [
+    [
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      1
+     ]
+    ],
+    [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   ],
+   "A1_shape": [
+    2,
+    2,
+    2
+   ],
+   "A2": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "A2_shape": [
+    2,
+    2
+   ],
+   "bond_dimensions": [
+    2,
+    2
+   ],
+   "contraction": [
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0
+   ],
+   "contraction_matches_w_state": true,
+   "cp_rank": 3,
+   "cut_flattening_ranks": {
+    "cut_AB_C_rank": 2,
+    "cut_A_BC_rank": 2,
+    "min_max_bond_dim": 2
+   },
+   "max_bond_dimension": 2,
+   "min_max_bond_dim_theorem_check": true,
+   "name": "w_state_mps_chain_bond_2",
+   "same_tensor_two_network_costs": {
+    "chain_mps_max_bond": 2,
+    "cp_rank": 3
+   },
+   "scope_note": "For a fixed open-chain ordering and full observation, minimum max bond dimension of an exact MPS equals the maximum flattening rank across the chain cuts; CP uses a star topology with cost number of product terms.  The same tensor therefore has two different exact network costs.",
+   "status": "proved exact"
+  }
+ },
+ "metadata": {
+  "arithmetic": "exact GF(2) row rank and exact Q Fractions; no numerical SVD",
+  "code_sha256": {
+   "__init__.py": "3f4184c9e95585e7f6e49fc2bd00b5dec3fe98583cbd449603ed78467f5e638c",
+   "core.py": "3810a881a8c23452709834dcbc734a9e4384a29daa0062c1c1e726c09181763b",
+   "run_checks.py": "a3b25dec14915b0d80b12490ae694e3b0622483702936a75ee0ff4d5dc3e303b",
+   "witnesses.py": "0e03b8f78aaa7e0630bf7962d66439a1d194cdb71b5b2f3885211dc50fad0cb2"
+  },
+  "created_by": "experiments.context4_tensor.run_checks",
+  "runtime_seconds": 0.605,
+  "schema": "context4-tensor-lane5-v1"
+ }
+}

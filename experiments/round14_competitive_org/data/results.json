@@ -1,0 +1,3613 @@
+{
+ "algebraic_closure": {
+  "closure_from_seeds_I1_I4": {
+   "cap_truncated": false,
+   "closure": [
+    "I1",
+    "I4"
+   ],
+   "max_rounds": 8,
+   "new_species_by_round": [],
+   "nonempty_rounds": 0,
+   "seed_species": [
+    "I1",
+    "I4"
+   ],
+   "stabilized": true
+  },
+  "closure_from_seeds_I1_only": {
+   "cap_truncated": false,
+   "closure": [
+    "I1"
+   ],
+   "max_rounds": 8,
+   "new_species_by_round": [],
+   "nonempty_rounds": 0,
+   "seed_species": [
+    "I1"
+   ],
+   "stabilized": true
+  },
+  "organization_reactions": [
+   {
+    "charge_conserved": true,
+    "charge_incoming_mod_p": 5,
+    "charge_outgoing_mod_p": 5,
+    "incoming": [
+     "I1",
+     "I4"
+    ],
+    "kind": "elastic_passthrough_2to2",
+    "outgoing": [
+     "I1",
+     "I4"
+    ]
+   }
+  ],
+  "synthetic_grammar_demo": {
+   "ground": {
+    "cap_truncated": false,
+    "closure": [
+     "A",
+     "B"
+    ],
+    "max_rounds": 6,
+    "new_species_by_round": [],
+    "nonempty_rounds": 0,
+    "seed_species": [
+     "A",
+     "B"
+    ],
+    "stabilized": true
+   },
+   "ground_stabilized_with_zero_new_rounds": true,
+   "two_step": {
+    "cap_truncated": false,
+    "closure": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "max_rounds": 6,
+    "new_species_by_round": [
+     [
+      "C"
+     ],
+     [
+      "D"
+     ]
+    ],
+    "nonempty_rounds": 2,
+    "seed_species": [
+     "A",
+     "B"
+    ],
+    "stabilized": true
+   },
+   "two_step_closure": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "two_step_nonempty_rounds": 2,
+   "unbounded_doubling_cap_truncated": true,
+   "unbounded_doubling_species_counts_by_round": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  }
+ },
+ "bounded_search": {
+  "background_cap_per_rule": 12,
+  "background_p_cap": 8,
+  "charge_markers": [
+   1,
+   2,
+   4
+  ],
+  "horizon": 300,
+  "low_cap_vacuity_run": {
+   "horizon": 1,
+   "scope_note": "zero hits under a horizon cap of 1 is vacuous: it demonstrates that a zero-hit bounded search is not evidence of absence",
+   "totals": {
+    "backgrounds": 107,
+    "cap_no_cycle": 632,
+    "nontranslational_cycle": 0,
+    "seeds": 1092,
+    "shift_fixed_point": 460
+   },
+   "vacuity": true
+  },
+  "named_backgrounds": [
+   [
+    110,
+    "00010011011111"
+   ],
+   [
+    54,
+    "00010111"
+   ]
+  ],
+  "per_rule": [
+   {
+    "background_words_used": [
+     "0",
+     "0111",
+     "1011",
+     "1101",
+     "1110",
+     "00101111",
+     "01011110",
+     "01111001",
+     "10010111",
+     "10111100",
+     "11001011",
+     "11100101",
+     "00010011011111"
+    ],
+    "counts": {
+     "backgrounds": 13,
+     "cap_no_cycle": 1,
+     "nontranslational_cycle": 123,
+     "seeds": 159,
+     "shift_fixed_point": 35
+    },
+    "rule": 110,
+    "witnesses": [
+     {
+      "background_p": 4,
+      "background_s_raw": 2,
+      "background_word": "0111",
+      "canonical_classes_in_prefix": 7,
+      "droplet_charge": 1,
+      "droplet_len": 4,
+      "droplet_pos": 2,
+      "period": 4,
+      "ring_n": 8,
+      "seed_kind": "droplet_q1",
+      "seed_row_sha256": "a5ce8d1d3f4b5ff3edfdeb2a4037435b20db4a0167db2e119237aa3086794ddc",
+      "shift": 6,
+      "transient": 3
+     },
+     {
+      "background_p": 4,
+      "background_s_raw": 2,
+      "background_word": "0111",
+      "canonical_classes_in_prefix": 4,
+      "droplet_charge": 2,
+      "droplet_len": 4,
+      "droplet_pos": 2,
+      "period": 4,
+      "ring_n": 8,
+      "seed_kind": "droplet_q2",
+      "seed_row_sha256": "89c1531ee0bd93aefb7d6cbe04d6e8af01e7ea4474f8c3b31f2f3d95223ae243",
+      "shift": 6,
+      "transient": 0
+     },
+     {
+      "background_p": 4,
+      "background_s_raw": 2,
+      "background_word": "0111",
+      "canonical_classes_in_prefix": 7,
+      "droplet_charge": 3,
+      "droplet_len": 4,
+      "droplet_pos": 2,
+      "period": 4,
+      "ring_n": 8,
+      "seed_kind": "droplet_q3",
+      "seed_row_sha256": "7c26d7f6d66d7a738d09831592f509d88241a9d12435d7d0cc8559b511ecd526",
+      "shift": 6,
+      "transient": 3
+     }
+    ]
+   },
+   {
+    "background_words_used": [
+     "0",
+     "0011",
+     "0110",
+     "1001",
+     "1100",
+     "00010111",
+     "00011101",
+     "00101110",
+     "00111010",
+     "01000111",
+     "01011100",
+     "01110001"
+    ],
+    "counts": {
+     "backgrounds": 12,
+     "cap_no_cycle": 0,
+     "nontranslational_cycle": 104,
+     "seeds": 154,
+     "shift_fixed_point": 50
+    },
+    "rule": 54,
+    "witnesses": [
+     {
+      "background_p": 4,
+      "background_s_raw": 2,
+      "background_word": "0011",
+      "canonical_classes_in_prefix": 4,
+      "droplet_charge": 2,
+      "droplet_len": 4,
+      "droplet_pos": 2,
+      "period": 3,
+      "ring_n": 8,
+      "seed_kind": "droplet_q2",
+      "seed_row_sha256": "1dc6865af0755579bce4b2e1d4868cdedba41890e63b06a1f933551796115ae7",
+      "shift": 4,
+      "transient": 1
+     },
+     {
+      "background_p": 4,
+      "background_s_raw": 2,
+      "background_word": "0011",
+      "canonical_classes_in_prefix": 3,
+      "droplet_charge": 3,
+      "droplet_len": 4,
+      "droplet_pos": 2,
+      "period": 2,
+      "ring_n": 8,
+      "seed_kind": "droplet_q3",
+      "seed_row_sha256": "b8fba9db75a14cd6d1f3c505b8a5ac13fbf47d6d51246944969732656986e9ec",
+      "shift": 4,
+      "transient": 1
+     },
+     {
+      "background_p": 4,
+      "background_s_raw": 2,
+      "background_word": "0011",
+      "canonical_classes_in_prefix": 19,
+      "droplet_charge": 1,
+      "droplet_len": 4,
+      "droplet_pos": 3,
+      "period": 2,
+      "ring_n": 12,
+      "seed_kind": "droplet_q1",
+      "seed_row_sha256": "2b504ba52116f796b47c13824c09d02d34a82d5e7047a971ed75af22bb0fbd8b",
+      "shift": 2,
+      "transient": 17
+     }
+    ]
+   },
+   {
+    "background_words_used": [
+     "0",
+     "1",
+     "01",
+     "10",
+     "001",
+     "010",
+     "011",
+     "100",
+     "101",
+     "110",
+     "0001",
+     "0010"
+    ],
+    "counts": {
+     "backgrounds": 12,
+     "cap_no_cycle": 0,
+     "nontranslational_cycle": 0,
+     "seeds": 92,
+     "shift_fixed_point": 92
+    },
+    "rule": 184,
+    "witnesses": []
+   },
+   {
+    "background_words_used": [
+     "0",
+     "01",
+     "10",
+     "0011",
+     "0110",
+     "1001",
+     "1100",
+     "0001011",
+     "0001101",
+     "0010110",
+     "0011010",
+     "0100011"
+    ],
+    "counts": {
+     "backgrounds": 12,
+     "cap_no_cycle": 0,
+     "nontranslational_cycle": 54,
+     "seeds": 136,
+     "shift_fixed_point": 82
+    },
+    "rule": 22,
+    "witnesses": [
+     {
+      "background_p": 4,
+      "background_s_raw": 2,
+      "background_word": "0011",
+      "canonical_classes_in_prefix": 2,
+      "droplet_charge": 1,
+      "droplet_len": 4,
+      "droplet_pos": 2,
+      "period": 2,
+      "ring_n": 8,
+      "seed_kind": "droplet_q1",
+      "seed_row_sha256": "34361770ea4c68d05b11c7b33199e7a61fa7b7f10353c8e0ae02a919f350e4ee",
+      "shift": 4,
+      "transient": 0
+     },
+     {
+      "background_p": 4,
+      "background_s_raw": 2,
+      "background_word": "0011",
+      "canonical_classes_in_prefix": 4,
+      "droplet_charge": 2,
+      "droplet_len": 4,
+      "droplet_pos": 2,
+      "period": 3,
+      "ring_n": 8,
+      "seed_kind": "droplet_q2",
+      "seed_row_sha256": "1dc6865af0755579bce4b2e1d4868cdedba41890e63b06a1f933551796115ae7",
+      "shift": 4,
+      "transient": 1
+     },
+     {
+      "background_p": 4,
+      "background_s_raw": 2,
+      "background_word": "0011",
+      "canonical_classes_in_prefix": 4,
+      "droplet_charge": 3,
+      "droplet_len": 4,
+      "droplet_pos": 2,
+      "period": 2,
+      "ring_n": 8,
+      "seed_kind": "droplet_q3",
+      "seed_row_sha256": "b8fba9db75a14cd6d1f3c505b8a5ac13fbf47d6d51246944969732656986e9ec",
+      "shift": 4,
+      "transient": 2
+     }
+    ]
+   },
+   {
+    "background_words_used": [
+     "001",
+     "010",
+     "011",
+     "100",
+     "101",
+     "110",
+     "00010111",
+     "00101110",
+     "01011100",
+     "01110001",
+     "10001011",
+     "10111000"
+    ],
+    "counts": {
+     "backgrounds": 12,
+     "cap_no_cycle": 72,
+     "nontranslational_cycle": 36,
+     "seeds": 144,
+     "shift_fixed_point": 36
+    },
+    "rule": 45,
+    "witnesses": [
+     {
+      "background_p": 3,
+      "background_s_raw": 0,
+      "background_word": "001",
+      "canonical_classes_in_prefix": 4,
+      "droplet_charge": 1,
+      "droplet_len": 3,
+      "droplet_pos": 1,
+      "period": 3,
+      "ring_n": 6,
+      "seed_kind": "droplet_q1",
+      "seed_row_sha256": "1e6c30ab91d1f1d61996ae17bc9af1ca8bcded8a0414de79258dc0c52d2215ee",
+      "shift": 5,
+      "transient": 1
+     },
+     {
+      "background_p": 3,
+      "background_s_raw": 0,
+      "background_word": "001",
+      "canonical_classes_in_prefix": 4,
+      "droplet_charge": 2,
+      "droplet_len": 3,
+      "droplet_pos": 1,
+      "period": 3,
+      "ring_n": 6,
+      "seed_kind": "droplet_q2",
+      "seed_row_sha256": "969dec739dc7361d7100168b1adc48f69a2158ad065b4524ede34e40f6c626c9",
+      "shift": 5,
+      "transient": 1
+     },
+     {
+      "background_p": 3,
+      "background_s_raw": 0,
+      "background_word": "001",
+      "canonical_classes_in_prefix": 56,
+      "droplet_charge": 1,
+      "droplet_len": 3,
+      "droplet_pos": 2,
+      "period": 56,
+      "ring_n": 9,
+      "seed_kind": "droplet_q1",
+      "seed_row_sha256": "0f1e6d141fc89b58d805f19d090b9907e1b176cbd22c22afa7fd39fad2da5f1f",
+      "shift": 2,
+      "transient": 0
+     }
+    ]
+   },
+   {
+    "background_words_used": [
+     "0",
+     "1",
+     "01",
+     "10",
+     "001",
+     "010",
+     "011",
+     "100",
+     "101",
+     "110",
+     "0001",
+     "0010"
+    ],
+    "counts": {
+     "backgrounds": 12,
+     "cap_no_cycle": 0,
+     "nontranslational_cycle": 0,
+     "seeds": 92,
+     "shift_fixed_point": 92
+    },
+    "rule": 170,
+    "witnesses": []
+   },
+   {
+    "background_words_used": [
+     "0",
+     "1",
+     "01",
+     "10",
+     "001",
+     "010",
+     "011",
+     "100",
+     "101",
+     "110",
+     "0001",
+     "0010"
+    ],
+    "counts": {
+     "backgrounds": 12,
+     "cap_no_cycle": 0,
+     "nontranslational_cycle": 0,
+     "seeds": 92,
+     "shift_fixed_point": 92
+    },
+    "rule": 204,
+    "witnesses": []
+   },
+   {
+    "background_words_used": [
+     "0"
+    ],
+    "counts": {
+     "backgrounds": 1,
+     "cap_no_cycle": 0,
+     "nontranslational_cycle": 0,
+     "seeds": 1,
+     "shift_fixed_point": 1
+    },
+    "rule": 0,
+    "witnesses": []
+   },
+   {
+    "background_words_used": [
+     "1"
+    ],
+    "counts": {
+     "backgrounds": 1,
+     "cap_no_cycle": 0,
+     "nontranslational_cycle": 0,
+     "seeds": 1,
+     "shift_fixed_point": 1
+    },
+    "rule": 255,
+    "witnesses": []
+   },
+   {
+    "background_words_used": [
+     "0",
+     "01",
+     "10",
+     "00111",
+     "01110",
+     "10011",
+     "11001",
+     "11100"
+    ],
+    "counts": {
+     "backgrounds": 8,
+     "cap_no_cycle": 15,
+     "nontranslational_cycle": 33,
+     "seeds": 73,
+     "shift_fixed_point": 25
+    },
+    "rule": 30,
+    "witnesses": [
+     {
+      "background_p": 2,
+      "background_s_raw": 0,
+      "background_word": "01",
+      "canonical_classes_in_prefix": 3,
+      "droplet_charge": 1,
+      "droplet_len": 2,
+      "droplet_pos": 1,
+      "period": 2,
+      "ring_n": 4,
+      "seed_kind": "droplet_q1",
+      "seed_row_sha256": "a8d0b6f0939cfd883251f62b265f971ef8a5ab97eee32b91460f08b965601d93",
+      "shift": 3,
+      "transient": 1
+     },
+     {
+      "background_p": 2,
+      "background_s_raw": 0,
+      "background_word": "01",
+      "canonical_classes_in_prefix": 12,
+      "droplet_charge": 1,
+      "droplet_len": 2,
+      "droplet_pos": 2,
+      "period": 5,
+      "ring_n": 8,
+      "seed_kind": "droplet_q1",
+      "seed_row_sha256": "c210ee457de0ebbda425b4ab0a08f4d06ccd6af6b8fc0fbab5dd04115cf78581",
+      "shift": 3,
+      "transient": 7
+     },
+     {
+      "background_p": 2,
+      "background_s_raw": 0,
+      "background_word": "10",
+      "canonical_classes_in_prefix": 3,
+      "droplet_charge": 1,
+      "droplet_len": 2,
+      "droplet_pos": 1,
+      "period": 2,
+      "ring_n": 4,
+      "seed_kind": "droplet_q1",
+      "seed_row_sha256": "ab9828ca390581b72629069049793ba3c99bb8e5e9e7b97a55c71957e04df9a3",
+      "shift": 3,
+      "transient": 1
+     }
+    ]
+   },
+   {
+    "background_words_used": [
+     "0",
+     "011",
+     "101",
+     "110",
+     "000101",
+     "001010",
+     "001111",
+     "010001",
+     "010100",
+     "011110",
+     "100010",
+     "100111"
+    ],
+    "counts": {
+     "backgrounds": 12,
+     "cap_no_cycle": 0,
+     "nontranslational_cycle": 108,
+     "seeds": 148,
+     "shift_fixed_point": 40
+    },
+    "rule": 90,
+    "witnesses": [
+     {
+      "background_p": 3,
+      "background_s_raw": 0,
+      "background_word": "011",
+      "canonical_classes_in_prefix": 7,
+      "droplet_charge": 1,
+      "droplet_len": 3,
+      "droplet_pos": 2,
+      "period": 7,
+      "ring_n": 9,
+      "seed_kind": "droplet_q1",
+      "seed_row_sha256": "b68d7613d1c0f45a3ef2f623ab4fbc51fe6a7b6dbd9b3bc6374c607e7698a9e6",
+      "shift": 0,
+      "transient": 0
+     },
+     {
+      "background_p": 3,
+      "background_s_raw": 0,
+      "background_word": "011",
+      "canonical_classes_in_prefix": 7,
+      "droplet_charge": 2,
+      "droplet_len": 3,
+      "droplet_pos": 2,
+      "period": 7,
+      "ring_n": 9,
+      "seed_kind": "droplet_q2",
+      "seed_row_sha256": "59651124b2956770637f2274018bbdc28c0faa74c8f393538b84c92aae0a4da9",
+      "shift": 0,
+      "transient": 0
+     },
+     {
+      "background_p": 3,
+      "background_s_raw": 0,
+      "background_word": "011",
+      "canonical_classes_in_prefix": 4,
+      "droplet_charge": 1,
+      "droplet_len": 3,
+      "droplet_pos": 3,
+      "period": 2,
+      "ring_n": 12,
+      "seed_kind": "droplet_q1",
+      "seed_row_sha256": "92e7d6b44ab16e461545202c9e6df27dc0c2371a5438713f50049da0ed40025a",
+      "shift": 6,
+      "transient": 2
+     }
+    ]
+   }
+  ],
+  "ring_max": 32,
+  "ring_min": 4,
+  "ring_multipliers": [
+   2,
+   3,
+   4
+  ],
+  "rules": [
+   110,
+   54,
+   184,
+   22,
+   45,
+   170,
+   204,
+   0,
+   255,
+   30,
+   90
+  ],
+  "totals": {
+   "backgrounds": 107,
+   "cap_no_cycle": 88,
+   "nontranslational_cycle": 458,
+   "seeds": 1092,
+   "shift_fixed_point": 546
+  }
+ },
+ "caps": {
+  "algebraic_max_rounds": 8,
+  "control_rules": [
+   0,
+   255,
+   30,
+   90
+  ],
+  "iterated_recruitment_positions": [
+   100,
+   20
+  ],
+  "low_cap_vacuity_horizon": 1,
+  "perturbation_region_horizon": 1000,
+  "perturbation_region_lengths": [
+   2,
+   3
+  ],
+  "perturbation_region_starts": [
+   38,
+   39,
+   40,
+   41,
+   42,
+   80,
+   120,
+   200,
+   300
+  ],
+  "perturbation_single_cell_horizon": 2500,
+  "recruitment_charges": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "recruitment_horizon": 1500,
+  "recruitment_interface_window_cycle": 10,
+  "recruitment_interface_window_initial": 8,
+  "recruitment_length": 8,
+  "recruitment_position": 280,
+  "recruitment_position_length_lengths": [
+   4,
+   8,
+   12
+  ],
+  "recruitment_position_length_positions": [
+   100,
+   280,
+   300
+  ],
+  "recruitment_sample_times": [
+   0,
+   20,
+   60,
+   120,
+   200,
+   400,
+   800,
+   1500
+  ],
+  "rule30_horizon": 30,
+  "rule30_line_width": 160,
+  "rule30_seed_position": 60,
+  "rule54_anchor_phase": 4,
+  "rule54_background_p": 8,
+  "rule54_background_word": "00010111",
+  "rule54_direct_t_verify": 2500,
+  "rule54_interface_window": 10,
+  "rule54_ring_n": 320,
+  "rule54_walls": [
+   [
+    40,
+    4
+   ],
+   [
+    96,
+    1
+   ],
+   [
+    152,
+    1
+   ],
+   [
+    208,
+    1
+   ],
+   [
+    248,
+    1
+   ]
+  ],
+  "rule90_horizon": 32,
+  "rule90_line_width": 90,
+  "rule90_seed_position": 45,
+  "search_background_cap_per_rule": 12,
+  "search_background_p_cap": 8,
+  "search_charge_markers": [
+   1,
+   2,
+   4
+  ],
+  "search_horizon": 300,
+  "search_named_backgrounds": [
+   [
+    110,
+    "00010011011111"
+   ],
+   [
+    54,
+    "00010111"
+   ]
+  ],
+  "search_ring_max": 32,
+  "search_ring_min": 4,
+  "search_ring_multipliers": [
+   2,
+   3,
+   4
+  ],
+  "search_rules": [
+   110,
+   54,
+   184,
+   22,
+   45,
+   170,
+   204
+  ],
+  "small_ring_census_rules": [
+   110,
+   54,
+   184,
+   22,
+   45,
+   170,
+   204,
+   0,
+   255,
+   30,
+   90
+  ],
+  "small_ring_census_sizes": [
+   8,
+   10,
+   12
+  ],
+  "synthetic_grammar_max_rounds": 6
+ },
+ "checks": {
+  "failed": 0,
+  "failed_keys": [],
+  "total": 41,
+  "verdicts": {
+   "algebraic_closure_i1_only_excludes_i4": true,
+   "algebraic_closure_org_stable": true,
+   "perturbation_exact_two_gauge_one_dynamic": true,
+   "perturbation_no_i1_wall_restoration": true,
+   "perturbation_no_initial_gauge_single_cell": true,
+   "perturbation_region_one_initial_gauge_two_dynamic": true,
+   "perturbation_region_restored_three": true,
+   "perturbation_restored_cells_all_i4_slack": true,
+   "perturbation_restored_three": true,
+   "predicate_logical_checks": true,
+   "recruitment_iterated_nine_interfaces": true,
+   "recruitment_only_q4_cycles": true,
+   "recruitment_position_length_q4_cycles_at_least_8": true,
+   "recruitment_q4_cycle_multiset_conserved": true,
+   "recruitment_q4_cyclic_order_changes": true,
+   "recruitment_q4_period_252_shift_240": true,
+   "recruitment_q4_seven_interfaces": true,
+   "recruitment_vocabulary_only_q4": true,
+   "reproduction_base_multiset_conserved": true,
+   "reproduction_closure_members": true,
+   "reproduction_episodes_2to2_conserving": true,
+   "reproduction_no_two_copy_found": true,
+   "reproduction_recruited_multiset_conserved": true,
+   "rule0_absorbs": true,
+   "rule255_absorbs": true,
+   "rule30_spans_2t_plus_1": true,
+   "rule54_background_certified": true,
+   "rule54_cycle_250_classes": true,
+   "rule54_episodes_align_with_prior_onsets": true,
+   "rule54_episodes_elastic_same_multiset": true,
+   "rule54_episodes_four_per_block": true,
+   "rule54_five_interfaces_initial": true,
+   "rule54_initial_row_matches_prior": true,
+   "rule54_recurrence_exact": true,
+   "rule54_x250_matches_prior": true,
+   "rule90_lucas_counts": true,
+   "search_controls_no_nontranslational": true,
+   "search_low_cap_vacuous": true,
+   "small_ring_controls_zero_nontranslation": true,
+   "synthetic_grammar_two_step": true,
+   "synthetic_grammar_unbounded_cap_truncated": true
+  }
+ },
+ "command": "python3 -m experiments.round14_competitive_org.run_all",
+ "conventions": {
+  "algebraic_closure": "P_{n+1} = P_n U Products(P_n,P_n) with species-set semantics (reaction enabled iff incoming species set is a subset of P_n); bounded by max_rounds",
+  "arithmetic": "exact integer/Boolean/finite-set/finite-state enumeration and SHA-256 over deterministic ASCII; no floating point and no random sampling",
+  "background": "pure-shift periodic word w of minimal period p with F_R(w)=shift_s(w); temporal period L=p/gcd(p,s); phase phi pattern phase_phi[i]=w[(i-phi) mod p]",
+  "eca_rule": "f_R(l,c,h) = (R >> (4*l + 2*c + h)) & 1",
+  "interface": "sharp phase wall: unique phase phi_L on a left window of length W and unique phi_R != phi_L on a right window; charge (phi_R-phi_L) mod p; window W is declared per scan",
+  "line": "cells 0..width-1 with declared constant boundary padding; synchronous radius-one update",
+  "organizational_maintenance": "persistence AND recurrent internal interactions AND at least one declared maintenance operation (autonomous repair witness or exogenous resource recruitment); components reported separately",
+  "prior_ingest": "committed round-12/round-13 JSON is parsed as data only (no cross-lane code imports); SHA-256 and byte sizes recorded",
+  "recruitment": "exogenous phase droplet of charge q inserted at a declared cut; recruited iff the enlarged configuration enters an exact canonical cycle within the declared horizon with more persistent interfaces than before",
+  "reproduction": "a declared organization reproduces if a reaction or self-contained trajectory produces a count-increasing copy of its member multiset without exogenous insertion; reactions here are the observed interface transitions",
+  "restoration": "perturbed row y_t restores iff y_t == shift_s(cycle_rows[u]) for some cycle state u and shift s; exact rejoin means u==t and s==0, otherwise gauge rejoin (same cycle, different time origin and/or spatial alignment)",
+  "ring": "cell i is bit i, cell 0 leftmost; neighbours (i-1) mod N and (i+1) mod N; synchronous radius-one update",
+  "shift": "shift_s(w)[i] = w[(i-s) mod p] (pattern moves right for s>0)",
+  "velocity_and_frame": "all statements are in the laboratory ring frame; canonical cycles are taken modulo spatial translation (min_rotation). No velocity/ether-frame claims are made for the collision schedule beyond the measured cycle period and shift"
+ },
+ "evidence_type": "exact integer/Boolean/finite-state enumeration and SHA-256 over deterministic ASCII; bounded finite caps only; no floating point, no sampling, no asymptotic inference",
+ "lane": "round14_competitive_org",
+ "limitations": [
+  "All bounded scans are exact for the declared rules, seeds, windows, horizons and ring sizes; no non-existence or asymptotic claim is made beyond those caps.",
+  "The Rule-54 organization witness is a multi-domain interface ring (5 interfaces); it is not localized relative to a single pure background phase, and the interface detector is a declared window detector whose counts are exact for the declared window and rows.",
+  "The single-cell and region restoration counts include gauge rejoins (same cycle, different time origin and/or spatial alignment) and, for regions, initial gauge-equivalent representatives. Of 320 single-cell flips, 3 restore dynamically (2 exact same-time rejoins, 1 gauge rejoin), all in the alignment-slack neighbourhood of the I4 wall; 0/320 inside domains or at I1 walls. Of 18 declared region flips, 1 is already a gauge-equivalent cycle state at t=0 (no defect), 1 is an exact dynamic rejoin and 1 a gauge dynamic rejoin; no other declared region restores within the caps.",
+  "Recruitment of an exogenous charge-4 droplet produces larger periodic organizations (7 then 9 interfaces) only because the inserted walls belong to the existing {I1,I4} vocabulary and total charge is 0 mod 8. This is exogenous resource recruitment, not self-reproduction.",
+  "The reproduction obstruction is a bounded search result plus an exact conservation statement for the declared reaction vocabulary {I1,I4} with the observed 2->2 elastic reaction; it is not a universal impossibility theorem for arbitrary CA organizations.",
+  "The structured bounded search classification 'nontranslational_cycle' is a coarse canonical-cycle property and includes small-ring artifacts; it is a candidate-discovery scan, not an organization classification by itself. The concrete organization claim rests on the separately certified Rule-54 witnesses.",
+  "No biological-agency, actual-life, physical-constant, completed-theory or universal-computation claim is made; 'organization', 'maintenance', 'repair', 'recruitment' and 'reproduction' are operational terms under the declared finite definitions and caps."
+ ],
+ "negative_controls": {
+  "rule0_absorbs_to_zero_one_step": true,
+  "rule255_absorbs_to_ones_one_step": true,
+  "rule30_spread_negative_control": {
+   "horizon": 30,
+   "nonzero_counts": [
+    1,
+    3,
+    3,
+    6,
+    4,
+    9,
+    5,
+    12,
+    7,
+    12,
+    11,
+    14,
+    12,
+    19,
+    13,
+    22,
+    15,
+    19,
+    20,
+    24,
+    21,
+    23,
+    23,
+    28,
+    26,
+    27,
+    26,
+    33,
+    30,
+    34,
+    31
+   ],
+   "rows_sha256": "39e9d7cdb11466f8eb03e7e49321be971cdc16429dec3a848b3027fdfa7bb951",
+   "rule": 30,
+   "seed_position": 60,
+   "spans": [
+    1,
+    3,
+    5,
+    7,
+    9,
+    11,
+    13,
+    15,
+    17,
+    19,
+    21,
+    23,
+    25,
+    27,
+    29,
+    31,
+    33,
+    35,
+    37,
+    39,
+    41,
+    43,
+    45,
+    47,
+    49,
+    51,
+    53,
+    55,
+    57,
+    59,
+    61
+   ],
+   "spans_equal_2t_plus_1": true,
+   "width": 160
+  },
+  "rule90_additive_spread_negative_control": {
+   "counts_equal_lucas_2_popcount": true,
+   "horizon": 32,
+   "nonzero_counts": [
+    1,
+    2,
+    2,
+    4,
+    2,
+    4,
+    4,
+    8,
+    2,
+    4,
+    4,
+    8,
+    4,
+    8,
+    8,
+    16,
+    2,
+    4,
+    4,
+    8,
+    4,
+    8,
+    8,
+    16,
+    4,
+    8,
+    8,
+    16,
+    8,
+    16,
+    16,
+    32,
+    2
+   ],
+   "rows_sha256": "43bec3260c5d64a42323715b6b218386f575b9040871e9da7f3868e2f356853a",
+   "rule": 90,
+   "seed_position": 45,
+   "spans": [
+    1,
+    3,
+    5,
+    7,
+    9,
+    11,
+    13,
+    15,
+    17,
+    19,
+    21,
+    23,
+    25,
+    27,
+    29,
+    31,
+    33,
+    35,
+    37,
+    39,
+    41,
+    43,
+    45,
+    47,
+    49,
+    51,
+    53,
+    55,
+    57,
+    59,
+    61,
+    63,
+    65
+   ],
+   "width": 90
+  },
+  "small_ring_exhaustive_census": [
+   {
+    "cycle_count": 6,
+    "fixed_point_cycles": 1,
+    "max_cycle_length": 16,
+    "nontranslational_cycles": 2,
+    "nontranslational_witnesses": [
+     {
+      "canonical_classes": 4,
+      "cycle_start_sha256": "5e45bc514e6d375cfaca6a872077e9e8321eb17a0f92f44c64bcbb1263d9a0a0",
+      "period": 16
+     },
+     {
+      "canonical_classes": 4,
+      "cycle_start_sha256": "94dede033521c2744497998cd5b34651457809e90fa9ac8bab552642e0e11ed1",
+      "period": 16
+     }
+    ],
+    "ring_n": 8,
+    "rule": 110,
+    "state_count": 256,
+    "translation_cycles": 3
+   },
+   {
+    "cycle_count": 15,
+    "fixed_point_cycles": 1,
+    "max_cycle_length": 25,
+    "nontranslational_cycles": 14,
+    "nontranslational_witnesses": [
+     {
+      "canonical_classes": 5,
+      "cycle_start_sha256": "9b6d4ebe1c96c5d5d24963a7d4d9dd905f8f658f22293c94170f1780fea2f43d",
+      "period": 25
+     },
+     {
+      "canonical_classes": 5,
+      "cycle_start_sha256": "01b6f3a4e083c81fe126039a97832b65857351d033f851d72f6873d45a3bf80b",
+      "period": 25
+     },
+     {
+      "canonical_classes": 5,
+      "cycle_start_sha256": "47aeb7b2929c1936d0030069b00441d04523d0c3f78b7f13d50484b69f2bc0ea",
+      "period": 5
+     }
+    ],
+    "ring_n": 10,
+    "rule": 110,
+    "state_count": 1024,
+    "translation_cycles": 0
+   },
+   {
+    "cycle_count": 11,
+    "fixed_point_cycles": 1,
+    "max_cycle_length": 18,
+    "nontranslational_cycles": 8,
+    "nontranslational_witnesses": [
+     {
+      "canonical_classes": 3,
+      "cycle_start_sha256": "00af45b46acbdbe77a1d8191d89472cabb05bc84b147cacc0220f21f8233e522",
+      "period": 9
+     },
+     {
+      "canonical_classes": 3,
+      "cycle_start_sha256": "d400d47f66b27c4937b3a2314b62defeb1873eed039c428fcd10e245aab3e29b",
+      "period": 9
+     },
+     {
+      "canonical_classes": 3,
+      "cycle_start_sha256": "e078c24e69352c09d7b5cd5ac459635a783e225272b0e1398f5a69073c9fe157",
+      "period": 9
+     }
+    ],
+    "ring_n": 12,
+    "rule": 110,
+    "state_count": 4096,
+    "translation_cycles": 2
+   },
+   {
+    "cycle_count": 15,
+    "fixed_point_cycles": 1,
+    "max_cycle_length": 8,
+    "nontranslational_cycles": 10,
+    "nontranslational_witnesses": [
+     {
+      "canonical_classes": 2,
+      "cycle_start_sha256": "b9a942dbda21cd3335343183b691ac0dcb7a7a91513c6035ec2fcd4dbc15f2ec",
+      "period": 4
+     },
+     {
+      "canonical_classes": 2,
+      "cycle_start_sha256": "505d684e5b4054d664db281967c980a7f2cde71aef2980d13cb8a07043f1c762",
+      "period": 4
+     },
+     {
+      "canonical_classes": 3,
+      "cycle_start_sha256": "fe87a77625b901682780c0c10f8dfdcdc5bb36de8abfd36248f29d51391d7679",
+      "period": 6
+     }
+    ],
+    "ring_n": 8,
+    "rule": 54,
+    "state_count": 256,
+    "translation_cycles": 4
+   },
+   {
+    "cycle_count": 18,
+    "fixed_point_cycles": 1,
+    "max_cycle_length": 30,
+    "nontranslational_cycles": 17,
+    "nontranslational_witnesses": [
+     {
+      "canonical_classes": 4,
+      "cycle_start_sha256": "a02bd9d2c7e3b4938d0e471b5839f97567be7159978bc427fbf6e74080476d30",
+      "period": 4
+     },
+     {
+      "canonical_classes": 4,
+      "cycle_start_sha256": "ab00fd702505a539f686686a2aecbb4e52115a47e0d114adb06e404c28154888",
+      "period": 4
+     },
+     {
+      "canonical_classes": 2,
+      "cycle_start_sha256": "58a33a2ea2eb881d8f96918102b2054e1f44dd61e245c51bd1b0cc2a2c20dcf9",
+      "period": 4
+     }
+    ],
+    "ring_n": 10,
+    "rule": 54,
+    "state_count": 1024,
+    "translation_cycles": 0
+   },
+   {
+    "cycle_count": 33,
+    "fixed_point_cycles": 1,
+    "max_cycle_length": 12,
+    "nontranslational_cycles": 30,
+    "nontranslational_witnesses": [
+     {
+      "canonical_classes": 2,
+      "cycle_start_sha256": "11e68266f07450117906494b98f830ba22b0e1c6c1de9095258fee693451dc10",
+      "period": 4
+     },
+     {
+      "canonical_classes": 2,
+      "cycle_start_sha256": "f196b0aa4a649c60f63961e2f3d15e1baa59f5a88c0c199119e96750795f94b2",
+      "period": 4
+     },
+     {
+      "canonical_classes": 5,
+      "cycle_start_sha256": "c55a113c5b48fb1c164f506ec70b04d2ec0b7b63a8450aeb8db03125ca748455",
+      "period": 10
+     }
+    ],
+    "ring_n": 12,
+    "rule": 54,
+    "state_count": 4096,
+    "translation_cycles": 2
+   },
+   {
+    "cycle_count": 15,
+    "fixed_point_cycles": 2,
+    "max_cycle_length": 8,
+    "nontranslational_cycles": 0,
+    "nontranslational_witnesses": [],
+    "ring_n": 8,
+    "rule": 184,
+    "state_count": 256,
+    "translation_cycles": 13
+   },
+   {
+    "cycle_count": 29,
+    "fixed_point_cycles": 2,
+    "max_cycle_length": 10,
+    "nontranslational_cycles": 0,
+    "nontranslational_witnesses": [],
+    "ring_n": 10,
+    "rule": 184,
+    "state_count": 1024,
+    "translation_cycles": 27
+   },
+   {
+    "cycle_count": 61,
+    "fixed_point_cycles": 2,
+    "max_cycle_length": 12,
+    "nontranslational_cycles": 0,
+    "nontranslational_witnesses": [],
+    "ring_n": 12,
+    "rule": 184,
+    "state_count": 4096,
+    "translation_cycles": 59
+   },
+   {
+    "cycle_count": 13,
+    "fixed_point_cycles": 3,
+    "max_cycle_length": 6,
+    "nontranslational_cycles": 8,
+    "nontranslational_witnesses": [
+     {
+      "canonical_classes": 3,
+      "cycle_start_sha256": "fe87a77625b901682780c0c10f8dfdcdc5bb36de8abfd36248f29d51391d7679",
+      "period": 6
+     },
+     {
+      "canonical_classes": 2,
+      "cycle_start_sha256": "f16b614903647c5067ca6e2c38d73bd8ff0ab060730401ec8cddf0e54d42953b",
+      "period": 4
+     },
+     {
+      "canonical_classes": 3,
+      "cycle_start_sha256": "897c711841ec6b2b45b99887cd754f33c932b2f5361c1fc58f2a55b243aa1f1f",
+      "period": 6
+     }
+    ],
+    "ring_n": 8,
+    "rule": 22,
+    "state_count": 256,
+    "translation_cycles": 2
+   },
+   {
+    "cycle_count": 28,
+    "fixed_point_cycles": 3,
+    "max_cycle_length": 6,
+    "nontranslational_cycles": 25,
+    "nontranslational_witnesses": [
+     {
+      "canonical_classes": 4,
+      "cycle_start_sha256": "a02bd9d2c7e3b4938d0e471b5839f97567be7159978bc427fbf6e74080476d30",
+      "period": 4
+     },
+     {
+      "canonical_classes": 4,
+      "cycle_start_sha256": "ab00fd702505a539f686686a2aecbb4e52115a47e0d114adb06e404c28154888",
+      "period": 4
+     },
+     {
+      "canonical_classes": 2,
+      "cycle_start_sha256": "58a33a2ea2eb881d8f96918102b2054e1f44dd61e245c51bd1b0cc2a2c20dcf9",
+      "period": 4
+     }
+    ],
+    "ring_n": 10,
+    "rule": 22,
+    "state_count": 1024,
+    "translation_cycles": 0
+   },
+   {
+    "cycle_count": 23,
+    "fixed_point_cycles": 3,
+    "max_cycle_length": 5,
+    "nontranslational_cycles": 18,
+    "nontranslational_witnesses": [
+     {
+      "canonical_classes": 2,
+      "cycle_start_sha256": "9f975b1af1e69ba52b19463f0dfed8e52396b2f8f7d3a541386337870d04b7dd",
+      "period": 4
+     },
+     {
+      "canonical_classes": 2,
+      "cycle_start_sha256": "c8d9a5c75739e4fddc0a97416a56f1df86b45cd6463958ef9da038a156f2bd96",
+      "period": 4
+     },
+     {
+      "canonical_classes": 5,
+      "cycle_start_sha256": "90748f22699b7888dd56297c30b40d11478edca8c5d2faa48cadcd741a2d79ce",
+      "period": 5
+     }
+    ],
+    "ring_n": 12,
+    "rule": 22,
+    "state_count": 4096,
+    "translation_cycles": 2
+   },
+   {
+    "cycle_count": 7,
+    "fixed_point_cycles": 0,
+    "max_cycle_length": 32,
+    "nontranslational_cycles": 5,
+    "nontranslational_witnesses": [
+     {
+      "canonical_classes": 2,
+      "cycle_start_sha256": "7e071fd9b023ed8f18458a73613a0834f6220bd5cc50357ba3493c6040a9ea8c",
+      "period": 2
+     },
+     {
+      "canonical_classes": 4,
+      "cycle_start_sha256": "1f95f543c15d22e19e8a9f959f603469ac31026f75400df7d5a0f12eecbe1217",
+      "period": 32
+     },
+     {
+      "canonical_classes": 6,
+      "cycle_start_sha256": "809c8f259f563c0dd284523f0c336c86af08555565e94430e5d1aa85a83ef50b",
+      "period": 24
+     }
+    ],
+    "ring_n": 8,
+    "rule": 45,
+    "state_count": 256,
+    "translation_cycles": 2
+   },
+   {
+    "cycle_count": 9,
+    "fixed_point_cycles": 0,
+    "max_cycle_length": 430,
+    "nontranslational_cycles": 9,
+    "nontranslational_witnesses": [
+     {
+      "canonical_classes": 2,
+      "cycle_start_sha256": "84d9c4b849506b6d8f8075a9000e7e0a254be71060ea889fad3c88395988f4fc",
+      "period": 2
+     },
+     {
+      "canonical_classes": 43,
+      "cycle_start_sha256": "52a5d4a071d82caea87329868d22f6b8390ac3d227c6fde0d4525e69510ec479",
+      "period": 430
+     },
+     {
+      "canonical_classes": 12,
+      "cycle_start_sha256": "1790a8ab9cb2090c89ebaecb6ddfcfefef153ec309bf7cb6e7c67efc547624a6",
+      "period": 60
+     }
+    ],
+    "ring_n": 10,
+    "rule": 45,
+    "state_count": 1024,
+    "translation_cycles": 0
+   },
+   {
+    "cycle_count": 33,
+    "fixed_point_cycles": 3,
+    "max_cycle_length": 240,
+    "nontranslational_cycles": 29,
+    "nontranslational_witnesses": [
+     {
+      "canonical_classes": 2,
+      "cycle_start_sha256": "f7b11509f4d675c3c44f0dd37ca830bb02e8cfa58f04c46283c4bfcbdce1ff45",
+      "period": 2
+     },
+     {
+      "canonical_classes": 3,
+      "cycle_start_sha256": "2d116d1ed3b2a24c1522f95733ebbe492e3cfb3181479d6cd911d426689bffcf",
+      "period": 18
+     },
+     {
+      "canonical_classes": 13,
+      "cycle_start_sha256": "ff0b9ae5c3a7a08da77981ae5abf78cdcc28c8ee9b9c0c5314c456b5239baa9d",
+      "period": 156
+     }
+    ],
+    "ring_n": 12,
+    "rule": 45,
+    "state_count": 4096,
+    "translation_cycles": 1
+   },
+   {
+    "cycle_count": 36,
+    "fixed_point_cycles": 2,
+    "max_cycle_length": 8,
+    "nontranslational_cycles": 0,
+    "nontranslational_witnesses": [],
+    "ring_n": 8,
+    "rule": 170,
+    "state_count": 256,
+    "translation_cycles": 34
+   },
+   {
+    "cycle_count": 108,
+    "fixed_point_cycles": 2,
+    "max_cycle_length": 10,
+    "nontranslational_cycles": 0,
+    "nontranslational_witnesses": [],
+    "ring_n": 10,
+    "rule": 170,
+    "state_count": 1024,
+    "translation_cycles": 106
+   },
+   {
+    "cycle_count": 352,
+    "fixed_point_cycles": 2,
+    "max_cycle_length": 12,
+    "nontranslational_cycles": 0,
+    "nontranslational_witnesses": [],
+    "ring_n": 12,
+    "rule": 170,
+    "state_count": 4096,
+    "translation_cycles": 350
+   },
+   {
+    "cycle_count": 256,
+    "fixed_point_cycles": 256,
+    "max_cycle_length": 1,
+    "nontranslational_cycles": 0,
+    "nontranslational_witnesses": [],
+    "ring_n": 8,
+    "rule": 204,
+    "state_count": 256,
+    "translation_cycles": 0
+   },
+   {
+    "cycle_count": 1024,
+    "fixed_point_cycles": 1024,
+    "max_cycle_length": 1,
+    "nontranslational_cycles": 0,
+    "nontranslational_witnesses": [],
+    "ring_n": 10,
+    "rule": 204,
+    "state_count": 1024,
+    "translation_cycles": 0
+   },
+   {
+    "cycle_count": 4096,
+    "fixed_point_cycles": 4096,
+    "max_cycle_length": 1,
+    "nontranslational_cycles": 0,
+    "nontranslational_witnesses": [],
+    "ring_n": 12,
+    "rule": 204,
+    "state_count": 4096,
+    "translation_cycles": 0
+   },
+   {
+    "cycle_count": 1,
+    "fixed_point_cycles": 1,
+    "max_cycle_length": 1,
+    "nontranslational_cycles": 0,
+    "nontranslational_witnesses": [],
+    "ring_n": 8,
+    "rule": 0,
+    "state_count": 256,
+    "translation_cycles": 0
+   },
+   {
+    "cycle_count": 1,
+    "fixed_point_cycles": 1,
+    "max_cycle_length": 1,
+    "nontranslational_cycles": 0,
+    "nontranslational_witnesses": [],
+    "ring_n": 10,
+    "rule": 0,
+    "state_count": 1024,
+    "translation_cycles": 0
+   },
+   {
+    "cycle_count": 1,
+    "fixed_point_cycles": 1,
+    "max_cycle_length": 1,
+    "nontranslational_cycles": 0,
+    "nontranslational_witnesses": [],
+    "ring_n": 12,
+    "rule": 0,
+    "state_count": 4096,
+    "translation_cycles": 0
+   },
+   {
+    "cycle_count": 1,
+    "fixed_point_cycles": 1,
+    "max_cycle_length": 1,
+    "nontranslational_cycles": 0,
+    "nontranslational_witnesses": [],
+    "ring_n": 8,
+    "rule": 255,
+    "state_count": 256,
+    "translation_cycles": 0
+   },
+   {
+    "cycle_count": 1,
+    "fixed_point_cycles": 1,
+    "max_cycle_length": 1,
+    "nontranslational_cycles": 0,
+    "nontranslational_witnesses": [],
+    "ring_n": 10,
+    "rule": 255,
+    "state_count": 1024,
+    "translation_cycles": 0
+   },
+   {
+    "cycle_count": 1,
+    "fixed_point_cycles": 1,
+    "max_cycle_length": 1,
+    "nontranslational_cycles": 0,
+    "nontranslational_witnesses": [],
+    "ring_n": 12,
+    "rule": 255,
+    "state_count": 4096,
+    "translation_cycles": 0
+   },
+   {
+    "cycle_count": 5,
+    "fixed_point_cycles": 3,
+    "max_cycle_length": 40,
+    "nontranslational_cycles": 2,
+    "nontranslational_witnesses": [
+     {
+      "canonical_classes": 5,
+      "cycle_start_sha256": "ec933a9cf9b142fbb44421916b8eddcbaddbb3f9cbb47a946e463c92d98e7b25",
+      "period": 40
+     },
+     {
+      "canonical_classes": 2,
+      "cycle_start_sha256": "4bfa1a09ac70d3b9342ebd344d5548ddcf1435475ec86a8b045988b8303eb0ae",
+      "period": 8
+     }
+    ],
+    "ring_n": 8,
+    "rule": 30,
+    "state_count": 256,
+    "translation_cycles": 0
+   },
+   {
+    "cycle_count": 6,
+    "fixed_point_cycles": 3,
+    "max_cycle_length": 15,
+    "nontranslational_cycles": 2,
+    "nontranslational_witnesses": [
+     {
+      "canonical_classes": 3,
+      "cycle_start_sha256": "f35975af1a8560b16442ab232d06d5f8d401ea42066da0eca67b9771906e22ec",
+      "period": 15
+     },
+     {
+      "canonical_classes": 3,
+      "cycle_start_sha256": "2b364df3755e0d43c2eebc5e35bde9a291d5fb72cafcb0f055ba1cff3813f40e",
+      "period": 15
+     }
+    ],
+    "ring_n": 10,
+    "rule": 30,
+    "state_count": 1024,
+    "translation_cycles": 1
+   },
+   {
+    "cycle_count": 12,
+    "fixed_point_cycles": 3,
+    "max_cycle_length": 102,
+    "nontranslational_cycles": 5,
+    "nontranslational_witnesses": [
+     {
+      "canonical_classes": 34,
+      "cycle_start_sha256": "a11014cb08eb7ed118198fc71ad4570e1c255c115b4765d7dd1b984aee9f2930",
+      "period": 102
+     },
+     {
+      "canonical_classes": 34,
+      "cycle_start_sha256": "04bad1a07c8be886fd4cf17a9f2fa3c2df137c8c308142da355262bbd9a5d79f",
+      "period": 102
+     },
+     {
+      "canonical_classes": 34,
+      "cycle_start_sha256": "591d8c036d86eb391a1def1b0df0442405a368892e79822941452899a884b912",
+      "period": 102
+     }
+    ],
+    "ring_n": 12,
+    "rule": 30,
+    "state_count": 4096,
+    "translation_cycles": 4
+   },
+   {
+    "cycle_count": 1,
+    "fixed_point_cycles": 1,
+    "max_cycle_length": 1,
+    "nontranslational_cycles": 0,
+    "nontranslational_witnesses": [],
+    "ring_n": 8,
+    "rule": 90,
+    "state_count": 256,
+    "translation_cycles": 0
+   },
+   {
+    "cycle_count": 46,
+    "fixed_point_cycles": 1,
+    "max_cycle_length": 6,
+    "nontranslational_cycles": 45,
+    "nontranslational_witnesses": [
+     {
+      "canonical_classes": 3,
+      "cycle_start_sha256": "0a4cbe79f5d5559861c34dabd577f63a078d7d9c1d00a743131b2e6ed221c40e",
+      "period": 6
+     },
+     {
+      "canonical_classes": 3,
+      "cycle_start_sha256": "f74d46c18f5e165d82a033b7691ce8be00827ccab2d3bc4afb612523e5260785",
+      "period": 6
+     },
+     {
+      "canonical_classes": 3,
+      "cycle_start_sha256": "2ef3b2a8d012fffdd56d99ba8cc5432e068daf3ec6a65f77c3b738b94881e311",
+      "period": 6
+     }
+    ],
+    "ring_n": 10,
+    "rule": 90,
+    "state_count": 1024,
+    "translation_cycles": 0
+   },
+   {
+    "cycle_count": 70,
+    "fixed_point_cycles": 4,
+    "max_cycle_length": 4,
+    "nontranslational_cycles": 60,
+    "nontranslational_witnesses": [
+     {
+      "canonical_classes": 2,
+      "cycle_start_sha256": "9f975b1af1e69ba52b19463f0dfed8e52396b2f8f7d3a541386337870d04b7dd",
+      "period": 4
+     },
+     {
+      "canonical_classes": 2,
+      "cycle_start_sha256": "c8d9a5c75739e4fddc0a97416a56f1df86b45cd6463958ef9da038a156f2bd96",
+      "period": 4
+     },
+     {
+      "canonical_classes": 2,
+      "cycle_start_sha256": "0ac72557f79ea29339c6b79347b9081176e3ff1a00a89e498707a8d949315929",
+      "period": 4
+     }
+    ],
+    "ring_n": 12,
+    "rule": 90,
+    "state_count": 4096,
+    "translation_cycles": 6
+   }
+  ]
+ },
+ "owner": "round14-competitive-org",
+ "perturbation_repair": {
+  "i1_wall_adjacent_restorations": 0,
+  "i1_wall_cuts": [
+   96,
+   152,
+   208,
+   248
+  ],
+  "i4_slack_zone_cells": [
+   37,
+   38,
+   39,
+   40,
+   41,
+   42,
+   43
+  ],
+  "prefix_witnesses": [
+   {
+    "baseline_cycle_time": 2,
+    "cell": 39,
+    "exact_rejoin": true,
+    "mismatch_count_by_time": [
+     1,
+     3,
+     0
+    ],
+    "spatial_shift": 0,
+    "t_restore": 2,
+    "time_offset": 0
+   },
+   {
+    "baseline_cycle_time": 4,
+    "cell": 41,
+    "exact_rejoin": true,
+    "mismatch_count_by_time": [
+     1,
+     1,
+     1,
+     3,
+     0
+    ],
+    "spatial_shift": 0,
+    "t_restore": 4,
+    "time_offset": 0
+   },
+   {
+    "baseline_cycle_time": 4,
+    "cell": 43,
+    "exact_rejoin": false,
+    "mismatch_count_by_time": [
+     3,
+     0
+    ],
+    "spatial_shift": 1,
+    "t_restore": 1,
+    "time_offset": 3
+   }
+  ],
+  "region_scan": {
+   "dynamic_restored_count": 2,
+   "entries": [
+    {
+     "final_popcount": 198,
+     "final_row_sha256": "7e053e1d866a0b4f6196627244da53542d98e9f905bee04ec1762cc541bf92e6",
+     "length": 2,
+     "start": 38,
+     "t_restore": null
+    },
+    {
+     "final_popcount": 227,
+     "final_row_sha256": "ca73b795817b57b33e80110d06cf1105db43207d21870bedd447734a186a1976",
+     "length": 3,
+     "start": 38,
+     "t_restore": null
+    },
+    {
+     "final_popcount": 228,
+     "final_row_sha256": "7a1f27e66a99c14faf213870c12af6990ab03150b87dd020115ebe45e63c3b1c",
+     "length": 2,
+     "start": 39,
+     "t_restore": null
+    },
+    {
+     "baseline_cycle_time": 2,
+     "length": 3,
+     "spatial_shift": 319,
+     "start": 39,
+     "t_restore": 5,
+     "time_offset": -3
+    },
+    {
+     "final_popcount": 119,
+     "final_row_sha256": "bf9f8ac1b8017ea6b5bbda53bc3cc9147957d74b1124ef2c265f5c662063859d",
+     "length": 2,
+     "start": 40,
+     "t_restore": null
+    },
+    {
+     "final_popcount": 91,
+     "final_row_sha256": "beb5c4edc00bfb02148b412c6ff4a5474b5c2ac16e64a6175cb60cc79fcfd5e9",
+     "length": 3,
+     "start": 40,
+     "t_restore": null
+    },
+    {
+     "baseline_cycle_time": 3,
+     "length": 2,
+     "spatial_shift": 1,
+     "start": 41,
+     "t_restore": 0,
+     "time_offset": 3
+    },
+    {
+     "final_popcount": 115,
+     "final_row_sha256": "e40a89b78c64cefcf5d8fc9495a7dae698696da4fbb2ced4039903f1ad59aaf8",
+     "length": 3,
+     "start": 41,
+     "t_restore": null
+    },
+    {
+     "baseline_cycle_time": 4,
+     "length": 2,
+     "spatial_shift": 0,
+     "start": 42,
+     "t_restore": 4,
+     "time_offset": 0
+    },
+    {
+     "final_popcount": 198,
+     "final_row_sha256": "7e053e1d866a0b4f6196627244da53542d98e9f905bee04ec1762cc541bf92e6",
+     "length": 3,
+     "start": 42,
+     "t_restore": null
+    },
+    {
+     "final_popcount": 117,
+     "final_row_sha256": "f40ce6611642b9e38c7550dd8fcdc288ecee850036082218c65078bdc01cd8f9",
+     "length": 2,
+     "start": 80,
+     "t_restore": null
+    },
+    {
+     "final_popcount": 151,
+     "final_row_sha256": "d63a7787fb7767fff54284979c2b60b715e89843532e576d9a53f73c7691c136",
+     "length": 3,
+     "start": 80,
+     "t_restore": null
+    },
+    {
+     "final_popcount": 108,
+     "final_row_sha256": "88b3191c94417a28fde143604473810dd610b71130b1cd2465cbc0d227a0e30c",
+     "length": 2,
+     "start": 120,
+     "t_restore": null
+    },
+    {
+     "final_popcount": 236,
+     "final_row_sha256": "2781201187785a6000937c5ec60a11668e75bc3b18ade8a73dca63b49140717f",
+     "length": 3,
+     "start": 120,
+     "t_restore": null
+    },
+    {
+     "final_popcount": 86,
+     "final_row_sha256": "9f0d25acfaba67e29227887495ebc98901e44737dfe1d277bbe4b18fbbdcb4d7",
+     "length": 2,
+     "start": 200,
+     "t_restore": null
+    },
+    {
+     "final_popcount": 136,
+     "final_row_sha256": "2ac3a8612bfaa695db79fc08c676c3a1ba7fff94a003ec87f2be68419531124d",
+     "length": 3,
+     "start": 200,
+     "t_restore": null
+    },
+    {
+     "final_popcount": 110,
+     "final_row_sha256": "a91e4bda6b54ca674cdd4087fef55828555359a1bbfb4a21b1b90dcdef37389a",
+     "length": 2,
+     "start": 300,
+     "t_restore": null
+    },
+    {
+     "final_popcount": 203,
+     "final_row_sha256": "24bdf507e1820405576b363b0b9dcb03a4948eb869c8dff228c231485a352583",
+     "length": 3,
+     "start": 300,
+     "t_restore": null
+    }
+   ],
+   "exact_dynamic_restoration_count": 1,
+   "horizon": 1000,
+   "initial_gauge_count": 1,
+   "regions_scanned": 18,
+   "restorations": [
+    {
+     "baseline_cycle_time": 2,
+     "length": 3,
+     "spatial_shift": 319,
+     "start": 39,
+     "t_restore": 5,
+     "time_offset": -3
+    },
+    {
+     "baseline_cycle_time": 3,
+     "length": 2,
+     "spatial_shift": 1,
+     "start": 41,
+     "t_restore": 0,
+     "time_offset": 3
+    },
+    {
+     "baseline_cycle_time": 4,
+     "length": 2,
+     "spatial_shift": 0,
+     "start": 42,
+     "t_restore": 4,
+     "time_offset": 0
+    }
+   ],
+   "restored_count": 3
+  },
+  "restored_cells": [
+   39,
+   41,
+   43
+  ],
+  "restored_cells_inside_i4_slack_zone": true,
+  "single_cell_scan": {
+   "cells_scanned": 320,
+   "dynamic_restored_count": 3,
+   "exact_dynamic_restoration_count": 2,
+   "exact_restoration_count": 2,
+   "gauge_dynamic_restoration_count": 1,
+   "gauge_restoration_count": 1,
+   "horizon": 2500,
+   "initial_gauge_count": 0,
+   "non_restored_cells": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    40,
+    42,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    129,
+    130,
+    131,
+    132,
+    133,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141,
+    142,
+    143,
+    144,
+    145,
+    146,
+    147,
+    148,
+    149,
+    150,
+    151,
+    152,
+    153,
+    154,
+    155,
+    156,
+    157,
+    158,
+    159,
+    160,
+    161,
+    162,
+    163,
+    164,
+    165,
+    166,
+    167,
+    168,
+    169,
+    170,
+    171,
+    172,
+    173,
+    174,
+    175,
+    176,
+    177,
+    178,
+    179,
+    180,
+    181,
+    182,
+    183,
+    184,
+    185,
+    186,
+    187,
+    188,
+    189,
+    190,
+    191,
+    192,
+    193,
+    194,
+    195,
+    196,
+    197,
+    198,
+    199,
+    200,
+    201,
+    202,
+    203,
+    204,
+    205,
+    206,
+    207,
+    208,
+    209,
+    210,
+    211,
+    212,
+    213,
+    214,
+    215,
+    216,
+    217,
+    218,
+    219,
+    220,
+    221,
+    222,
+    223,
+    224,
+    225,
+    226,
+    227,
+    228,
+    229,
+    230,
+    231,
+    232,
+    233,
+    234,
+    235,
+    236,
+    237,
+    238,
+    239,
+    240,
+    241,
+    242,
+    243,
+    244,
+    245,
+    246,
+    247,
+    248,
+    249,
+    250,
+    251,
+    252,
+    253,
+    254,
+    255,
+    256,
+    257,
+    258,
+    259,
+    260,
+    261,
+    262,
+    263,
+    264,
+    265,
+    266,
+    267,
+    268,
+    269,
+    270,
+    271,
+    272,
+    273,
+    274,
+    275,
+    276,
+    277,
+    278,
+    279,
+    280,
+    281,
+    282,
+    283,
+    284,
+    285,
+    286,
+    287,
+    288,
+    289,
+    290,
+    291,
+    292,
+    293,
+    294,
+    295,
+    296,
+    297,
+    298,
+    299,
+    300,
+    301,
+    302,
+    303,
+    304,
+    305,
+    306,
+    307,
+    308,
+    309,
+    310,
+    311,
+    312,
+    313,
+    314,
+    315,
+    316,
+    317,
+    318,
+    319
+   ],
+   "non_restored_count": 317,
+   "non_restored_final_rows_sha256": "d33d092ee0e73483173e2ca6e870b4ee24fe303bdc0ffca3f5efd2c760d45db5",
+   "restorations": [
+    {
+     "baseline_cycle_time": 2,
+     "cell": 39,
+     "spatial_shift": 0,
+     "t_restore": 2,
+     "time_offset": 0
+    },
+    {
+     "baseline_cycle_time": 4,
+     "cell": 41,
+     "spatial_shift": 0,
+     "t_restore": 4,
+     "time_offset": 0
+    },
+    {
+     "baseline_cycle_time": 4,
+     "cell": 43,
+     "spatial_shift": 1,
+     "t_restore": 1,
+     "time_offset": 3
+    }
+   ],
+   "restored_count": 3
+  },
+  "state_map_size": 80000
+ },
+ "predicate_separation": {
+  "logical_checks": {
+   "algebraic_and_dynamical_without_organizational_witness": true,
+   "algebraic_without_dynamical_witness": true,
+   "all_eight_triple_combinations_realized_except_impossible": true,
+   "dynamical_without_algebraic_witness": true,
+   "dynamical_without_organizational_witness": true,
+   "organizational_implies_dynamical": true,
+   "organizational_witness_exists": true,
+   "triples_observed": [
+    {
+     "algebraic": false,
+     "dynamical": false,
+     "organizational": false
+    },
+    {
+     "algebraic": false,
+     "dynamical": true,
+     "organizational": false
+    },
+    {
+     "algebraic": true,
+     "dynamical": false,
+     "organizational": false
+    },
+    {
+     "algebraic": true,
+     "dynamical": true,
+     "organizational": false
+    },
+    {
+     "algebraic": true,
+     "dynamical": true,
+     "organizational": true
+    }
+   ]
+  },
+  "observed_triples": [
+   {
+    "algebraic": false,
+    "dynamical": false,
+    "organizational": false
+   },
+   {
+    "algebraic": false,
+    "dynamical": true,
+    "organizational": false
+   },
+   {
+    "algebraic": true,
+    "dynamical": false,
+    "organizational": false
+   },
+   {
+    "algebraic": true,
+    "dynamical": true,
+    "organizational": false
+   },
+   {
+    "algebraic": true,
+    "dynamical": true,
+    "organizational": true
+   }
+  ],
+  "rows": [
+   {
+    "algebraic_member": true,
+    "description": "Rule-54 p=8 5-interface ring-320 organization",
+    "dynamically_realized": true,
+    "id": "rule54_org_5wall",
+    "organizational_maintenance": true,
+    "persistence": true,
+    "recruitment_witness": true,
+    "recurrent_internal_interactions": true,
+    "repair_witness_count": 3,
+    "witness": "initial_sha256=8a09d02c6a12964593132c17f09ad3a3e363159f908a50ad8e4eb066d09358c6; recurrence period=250 shift=238; episodes=4; repair=3/320; recruitment q=4"
+   },
+   {
+    "algebraic_member": true,
+    "description": "Rule-54 p=8 recruited 7-interface ring-320 organization",
+    "dynamically_realized": true,
+    "id": "rule54_recruited_org_7wall",
+    "organizational_maintenance": true,
+    "persistence": true,
+    "recruitment_witness": true,
+    "recurrent_internal_interactions": true,
+    "repair_witness_count": 0,
+    "witness": "initial_sha256=a045fa474eeedf4ee7e1fe0638ca279b500ba2fc1e32ac4445b7a7dc06f4fd67; recurrence period=252 shift=240; distinct cyclic arrangements=3; further q=4 recruitment to 9-interface cycle"
+   },
+   {
+    "algebraic_member": true,
+    "description": "Isolated charge-4 droplet (two I4 walls) on pure Rule-54 background",
+    "dynamically_realized": true,
+    "id": "rule54_isolated_i4_droplet",
+    "organizational_maintenance": false,
+    "persistence": true,
+    "recruitment_witness": false,
+    "recurrent_internal_interactions": false,
+    "repair_witness_count": 0,
+    "witness": "cycle={'kind': 'cycle', 'transient': 0, 'period': 2, 'shift': 2, 'canonical_classes_in_prefix': 2, 'rows_generated': 2, 'seed_row_sha256': 'ceeb307151686d33d67d31ab6d4339de90b0b4dfd9eeb1964b0042a756e9ba46'}; two walls of the same species; no distinct-species reaction and no declared maintenance operation"
+   },
+   {
+    "algebraic_member": false,
+    "description": "Pure Rule-54 p=8 background phase orbit",
+    "dynamically_realized": true,
+    "id": "rule54_pure_ether_background",
+    "organizational_maintenance": false,
+    "persistence": true,
+    "recruitment_witness": false,
+    "recurrent_internal_interactions": false,
+    "repair_witness_count": 0,
+    "witness": "background={'pure_shift': True, 'word': '00010111', 'p': 8, 'rule': 54, 's_raw': 5, 's_signed': -3, 'temporal_period': 8, 'shifts_found': [5]}; canonical cycle=cycle period=1; no interfaces or reactions"
+   },
+   {
+    "algebraic_member": false,
+    "description": "Species I4 under the seed-{I1} algebraic grammar",
+    "dynamically_realized": true,
+    "id": "rule54_i4_from_i1_only_grammar",
+    "organizational_maintenance": false,
+    "persistence": true,
+    "recruitment_witness": false,
+    "recurrent_internal_interactions": false,
+    "repair_witness_count": 0,
+    "witness": "seed_closures=['I1']; I4 realized in 8a09d02c6a12964593132c17f09ad3a3e363159f908a50ad8e4eb066d09358c6"
+   },
+   {
+    "algebraic_member": true,
+    "description": "Synthetic species D from A+B->C, C+C->D",
+    "dynamically_realized": false,
+    "id": "synthetic_grammar_D",
+    "organizational_maintenance": false,
+    "persistence": false,
+    "recruitment_witness": false,
+    "recurrent_internal_interactions": false,
+    "repair_witness_count": 0,
+    "witness": "closure=['A', 'B', 'C', 'D']; no declared CA realization"
+   },
+   {
+    "algebraic_member": false,
+    "description": "Synthetic species Z outside the algebra and unrealized",
+    "dynamically_realized": false,
+    "id": "synthetic_unrealized_nonmember_Z",
+    "organizational_maintenance": false,
+    "persistence": false,
+    "recruitment_witness": false,
+    "recurrent_internal_interactions": false,
+    "repair_witness_count": 0,
+    "witness": "not in any declared closure and no declared CA realization"
+   }
+  ]
+ },
+ "prior_provenance": {
+  "extracted": {
+   "round12_cycle": {
+    "background_p": 8,
+    "background_s_raw": 5,
+    "background_s_signed": -3,
+    "background_word": "00010111",
+    "base_events": [
+     42,
+     87,
+     132,
+     163
+    ],
+    "base_period": 250,
+    "base_shift": 238,
+    "collisions_per_recurrence_block": 4,
+    "initial_row_sha256": "8a09d02c6a12964593132c17f09ad3a3e363159f908a50ad8e4eb066d09358c6",
+    "pair_charge_conservation": {
+     "incoming_sum": 5,
+     "mod_p": 5,
+     "outgoing_sum": 5
+    },
+    "pair_incoming_species": [
+     "I4",
+     "I1"
+    ],
+    "pair_kind": "elastic_passthrough",
+    "pair_outgoing_species": [
+     "I1",
+     "I4"
+    ],
+    "recurrence_checks": 2251,
+    "recurrence_failures": 0,
+    "recurrence_period": 250,
+    "recurrence_shift": 238,
+    "recurrence_shifted_x0_sha256": "9b6e6ef4268eb62be505992e1b605e4c8104391a93406d776eb733306c84751b",
+    "ring_n": 320,
+    "rule": 54
+   },
+   "round13_closure_chemistry_rule54": {
+    "experiments_run": 21,
+    "interface_charges": [
+     1,
+     2,
+     4
+    ],
+    "interface_velocities": [
+     "-1/3",
+     "1/1"
+    ],
+    "round": 1,
+    "species_total": 11
+   }
+  },
+  "provenance": {
+   "experiments/round12_cycle/data/results.json": {
+    "bytes": 10709,
+    "sha256": "753b9a906e32d17504824cbb03f76856357e787da0705205cc3cee28ce2e2983"
+   },
+   "experiments/round13_closure_chemistry/data/results.json": {
+    "bytes": 2137043,
+    "sha256": "9a68b88c09d4c6becc900b27fac5b82084e9367d31af1807f2f8d8e35183376c"
+   }
+  }
+ },
+ "recruitment": {
+  "all_charges_both_walls_in_species_vocabulary": {
+   "1": false,
+   "2": false,
+   "3": false,
+   "4": true,
+   "5": false,
+   "6": false,
+   "7": false
+  },
+  "charge_scan": [
+   {
+    "charge": 1,
+    "cycle": {
+     "final_popcount": 99,
+     "final_row_sha256": "f3122a4dedb6b547660bdeb5eca9fdea2ab3e5ccc6a3930fa7339ea506c558a2",
+     "horizon": 1500,
+     "kind": "cap_no_cycle",
+     "rows_generated": 1500,
+     "seed_row_sha256": "3aa866630399e9dca9c6a2d80c8155b1b4c390911977e5451bf1383d7ff90445"
+    },
+    "sample_interface_counts_window8": {
+     "0": 7,
+     "120": 5,
+     "1500": 0,
+     "20": 6,
+     "200": 3,
+     "400": 0,
+     "60": 7,
+     "800": 1
+    },
+    "seed_row_sha256": "3aa866630399e9dca9c6a2d80c8155b1b4c390911977e5451bf1383d7ff90445"
+   },
+   {
+    "charge": 2,
+    "cycle": {
+     "final_popcount": 233,
+     "final_row_sha256": "4d0cb574e5536bdcd521f0fdd000f5e207a8179fad151d28e5cdc20a975b9621",
+     "horizon": 1500,
+     "kind": "cap_no_cycle",
+     "rows_generated": 1500,
+     "seed_row_sha256": "b350a570c95a1a684e8ba02578f3caf472bd8b2bbc81c7ab75af74e912a10512"
+    },
+    "sample_interface_counts_window8": {
+     "0": 7,
+     "120": 4,
+     "1500": 0,
+     "20": 5,
+     "200": 2,
+     "400": 2,
+     "60": 5,
+     "800": 1
+    },
+    "seed_row_sha256": "b350a570c95a1a684e8ba02578f3caf472bd8b2bbc81c7ab75af74e912a10512"
+   },
+   {
+    "charge": 3,
+    "cycle": {
+     "final_popcount": 204,
+     "final_row_sha256": "db3b821619a5ff907c8f27587ff4b03203c37b6e1f8695c4f284e7b8003be720",
+     "horizon": 1500,
+     "kind": "cap_no_cycle",
+     "rows_generated": 1500,
+     "seed_row_sha256": "7aac2bbeca62c738a1a9300898cac92ff5337a6cb24413d668d24700be062c86"
+    },
+    "sample_interface_counts_window8": {
+     "0": 7,
+     "120": 5,
+     "1500": 0,
+     "20": 6,
+     "200": 3,
+     "400": 2,
+     "60": 6,
+     "800": 0
+    },
+    "seed_row_sha256": "7aac2bbeca62c738a1a9300898cac92ff5337a6cb24413d668d24700be062c86"
+   },
+   {
+    "charge": 4,
+    "cycle": {
+     "canonical_classes_in_prefix": 252,
+     "kind": "cycle",
+     "period": 252,
+     "rows_generated": 252,
+     "seed_row_sha256": "a045fa474eeedf4ee7e1fe0638ca279b500ba2fc1e32ac4445b7a7dc06f4fd67",
+     "shift": 240,
+     "transient": 0
+    },
+    "sample_interface_counts_window8": {
+     "0": 7,
+     "120": 7,
+     "1500": 7,
+     "20": 7,
+     "200": 5,
+     "400": 4,
+     "60": 7,
+     "800": 5
+    },
+    "seed_row_sha256": "a045fa474eeedf4ee7e1fe0638ca279b500ba2fc1e32ac4445b7a7dc06f4fd67"
+   },
+   {
+    "charge": 5,
+    "cycle": {
+     "final_popcount": 219,
+     "final_row_sha256": "9a951375428d1102e79c5927af87f325d7ecfc28588f3a41898be383c405ad74",
+     "horizon": 1500,
+     "kind": "cap_no_cycle",
+     "rows_generated": 1500,
+     "seed_row_sha256": "a024011901fc39e8ca3f70ebae0b50afca8c2e135bc054bbe2de95b38ad3f76c"
+    },
+    "sample_interface_counts_window8": {
+     "0": 7,
+     "120": 7,
+     "1500": 1,
+     "20": 8,
+     "200": 5,
+     "400": 1,
+     "60": 8,
+     "800": 0
+    },
+    "seed_row_sha256": "a024011901fc39e8ca3f70ebae0b50afca8c2e135bc054bbe2de95b38ad3f76c"
+   },
+   {
+    "charge": 6,
+    "cycle": {
+     "final_popcount": 93,
+     "final_row_sha256": "24ea9933969cf56105b58d8b1d35565fd06bcc301e7a7289c2129707f7975f39",
+     "horizon": 1500,
+     "kind": "cap_no_cycle",
+     "rows_generated": 1500,
+     "seed_row_sha256": "c49af25b96e69189d453c8bbc790a027baf4e1c58b7b8b3dd26ef500a89726a9"
+    },
+    "sample_interface_counts_window8": {
+     "0": 7,
+     "120": 4,
+     "1500": 2,
+     "20": 5,
+     "200": 2,
+     "400": 2,
+     "60": 5,
+     "800": 1
+    },
+    "seed_row_sha256": "c49af25b96e69189d453c8bbc790a027baf4e1c58b7b8b3dd26ef500a89726a9"
+   },
+   {
+    "charge": 7,
+    "cycle": {
+     "final_popcount": 208,
+     "final_row_sha256": "be9f85820a905733200af8b0e9efb2128000b648de59ea8df687acb2cf3395ac",
+     "horizon": 1500,
+     "kind": "cap_no_cycle",
+     "rows_generated": 1500,
+     "seed_row_sha256": "3cfc8407d187b7e7ec29d27d03c8d99fab65564e767c3d97c46844e40b8882cd"
+    },
+    "sample_interface_counts_window8": {
+     "0": 7,
+     "120": 6,
+     "1500": 0,
+     "20": 6,
+     "200": 1,
+     "400": 1,
+     "60": 7,
+     "800": 0
+    },
+    "seed_row_sha256": "3cfc8407d187b7e7ec29d27d03c8d99fab65564e767c3d97c46844e40b8882cd"
+   }
+  ],
+  "iterated_recruitment": [
+   {
+    "canonical_classes_in_cycle": 254,
+    "cycle": {
+     "canonical_classes_in_prefix": 254,
+     "kind": "cycle",
+     "period": 254,
+     "rows_generated": 254,
+     "seed_row_sha256": "a7bdee80acf8c14c9ed117339a6ee3950d2cd6960b5a1007d1f7f01161ce14ad",
+     "shift": 242,
+     "transient": 0
+    },
+    "initial_interface_inventory": {
+     "charge_multiset": {
+      "Q1": 4,
+      "Q4": 5
+     },
+     "charges_cyclic": [
+      4,
+      1,
+      4,
+      4,
+      1,
+      1,
+      1,
+      4,
+      4
+     ],
+     "cluster_count": 9,
+     "clusters": [
+      {
+       "charge": 4,
+       "cut_end": 41,
+       "cut_start": 39,
+       "phi_left": 4,
+       "phi_right": 0
+      },
+      {
+       "charge": 1,
+       "cut_end": 94,
+       "cut_start": 94,
+       "phi_left": 0,
+       "phi_right": 1
+      },
+      {
+       "charge": 4,
+       "cut_end": 102,
+       "cut_start": 102,
+       "phi_left": 1,
+       "phi_right": 5
+      },
+      {
+       "charge": 4,
+       "cut_end": 110,
+       "cut_start": 108,
+       "phi_left": 5,
+       "phi_right": 1
+      },
+      {
+       "charge": 1,
+       "cut_end": 153,
+       "cut_start": 151,
+       "phi_left": 1,
+       "phi_right": 2
+      },
+      {
+       "charge": 1,
+       "cut_end": 210,
+       "cut_start": 208,
+       "phi_left": 2,
+       "phi_right": 3
+      },
+      {
+       "charge": 1,
+       "cut_end": 248,
+       "cut_start": 248,
+       "phi_left": 3,
+       "phi_right": 4
+      },
+      {
+       "charge": 4,
+       "cut_end": 281,
+       "cut_start": 279,
+       "phi_left": 4,
+       "phi_right": 0
+      },
+      {
+       "charge": 4,
+       "cut_end": 289,
+       "cut_start": 287,
+       "phi_left": 0,
+       "phi_right": 4
+      }
+     ]
+    },
+    "insert_position": 100,
+    "recurrence": {
+     "cell_comparisons": 81600,
+     "checks": 255,
+     "failures": 0,
+     "first_failure": null,
+     "period": 254,
+     "shift": 242
+    },
+    "seed_row_sha256": "a7bdee80acf8c14c9ed117339a6ee3950d2cd6960b5a1007d1f7f01161ce14ad"
+   },
+   {
+    "canonical_classes_in_cycle": 254,
+    "cycle": {
+     "canonical_classes_in_prefix": 254,
+     "kind": "cycle",
+     "period": 254,
+     "rows_generated": 254,
+     "seed_row_sha256": "c28af20288f5a933fe0b2704d634db25aeadcd15d509d0843a1fea3df90a4f89",
+     "shift": 242,
+     "transient": 0
+    },
+    "initial_interface_inventory": {
+     "charge_multiset": {
+      "Q1": 4,
+      "Q4": 5
+     },
+     "charges_cyclic": [
+      4,
+      4,
+      4,
+      1,
+      1,
+      1,
+      1,
+      4,
+      4
+     ],
+     "cluster_count": 9,
+     "clusters": [
+      {
+       "charge": 4,
+       "cut_end": 21,
+       "cut_start": 19,
+       "phi_left": 4,
+       "phi_right": 0
+      },
+      {
+       "charge": 4,
+       "cut_end": 29,
+       "cut_start": 27,
+       "phi_left": 0,
+       "phi_right": 4
+      },
+      {
+       "charge": 4,
+       "cut_end": 41,
+       "cut_start": 39,
+       "phi_left": 4,
+       "phi_right": 0
+      },
+      {
+       "charge": 1,
+       "cut_end": 96,
+       "cut_start": 94,
+       "phi_left": 0,
+       "phi_right": 1
+      },
+      {
+       "charge": 1,
+       "cut_end": 153,
+       "cut_start": 151,
+       "phi_left": 1,
+       "phi_right": 2
+      },
+      {
+       "charge": 1,
+       "cut_end": 210,
+       "cut_start": 208,
+       "phi_left": 2,
+       "phi_right": 3
+      },
+      {
+       "charge": 1,
+       "cut_end": 248,
+       "cut_start": 248,
+       "phi_left": 3,
+       "phi_right": 4
+      },
+      {
+       "charge": 4,
+       "cut_end": 281,
+       "cut_start": 279,
+       "phi_left": 4,
+       "phi_right": 0
+      },
+      {
+       "charge": 4,
+       "cut_end": 289,
+       "cut_start": 287,
+       "phi_left": 0,
+       "phi_right": 4
+      }
+     ]
+    },
+    "insert_position": 20,
+    "recurrence": {
+     "cell_comparisons": 81600,
+     "checks": 255,
+     "failures": 0,
+     "first_failure": null,
+     "period": 254,
+     "shift": 242
+    },
+    "seed_row_sha256": "c28af20288f5a933fe0b2704d634db25aeadcd15d509d0843a1fea3df90a4f89"
+   }
+  ],
+  "position_length_scan_q4": [
+   {
+    "cycle": {
+     "final_popcount": 171,
+     "final_row_sha256": "c5fdd5f51e6a20e21bbe11a108f6209aad98cf030d939a71085bf1f0caeb8c1c",
+     "horizon": 1500,
+     "kind": "cap_no_cycle",
+     "rows_generated": 1500,
+     "seed_row_sha256": "291f419ffff1f0d87a31039d996d96b97d62b63a78a61275b6ef70108b7babd5"
+    },
+    "length": 4,
+    "position": 100,
+    "seed_row_sha256": "291f419ffff1f0d87a31039d996d96b97d62b63a78a61275b6ef70108b7babd5"
+   },
+   {
+    "cycle": {
+     "canonical_classes_in_prefix": 252,
+     "kind": "cycle",
+     "period": 252,
+     "rows_generated": 252,
+     "seed_row_sha256": "aa713ec902afff8a5cf74c6717cba6576d9005a9d9f597619889b171b37e23e4",
+     "shift": 240,
+     "transient": 0
+    },
+    "length": 8,
+    "position": 100,
+    "seed_row_sha256": "aa713ec902afff8a5cf74c6717cba6576d9005a9d9f597619889b171b37e23e4"
+   },
+   {
+    "cycle": {
+     "canonical_classes_in_prefix": 252,
+     "kind": "cycle",
+     "period": 252,
+     "rows_generated": 252,
+     "seed_row_sha256": "e8b494d09ef6461594b1609cb2fef5ffff8d55e877d5822e2485084bad286b47",
+     "shift": 240,
+     "transient": 0
+    },
+    "length": 12,
+    "position": 100,
+    "seed_row_sha256": "e8b494d09ef6461594b1609cb2fef5ffff8d55e877d5822e2485084bad286b47"
+   },
+   {
+    "cycle": {
+     "final_popcount": 109,
+     "final_row_sha256": "69c26e65f41afdcdbcb1f079cc9edbc7431b21647c8b1050bae8ab0670f37cdd",
+     "horizon": 1500,
+     "kind": "cap_no_cycle",
+     "rows_generated": 1500,
+     "seed_row_sha256": "66ab30ee61e400ed12beaf71d2bbfcacbddfbd2d31b00c8141dc4ebff996de3b"
+    },
+    "length": 4,
+    "position": 280,
+    "seed_row_sha256": "66ab30ee61e400ed12beaf71d2bbfcacbddfbd2d31b00c8141dc4ebff996de3b"
+   },
+   {
+    "cycle": {
+     "canonical_classes_in_prefix": 252,
+     "kind": "cycle",
+     "period": 252,
+     "rows_generated": 252,
+     "seed_row_sha256": "a045fa474eeedf4ee7e1fe0638ca279b500ba2fc1e32ac4445b7a7dc06f4fd67",
+     "shift": 240,
+     "transient": 0
+    },
+    "length": 8,
+    "position": 280,
+    "seed_row_sha256": "a045fa474eeedf4ee7e1fe0638ca279b500ba2fc1e32ac4445b7a7dc06f4fd67"
+   },
+   {
+    "cycle": {
+     "canonical_classes_in_prefix": 252,
+     "kind": "cycle",
+     "period": 252,
+     "rows_generated": 252,
+     "seed_row_sha256": "455e498bacd80b5f08422924cdfbea767f6995391f1f83c5f5a0829dedfd8492",
+     "shift": 240,
+     "transient": 0
+    },
+    "length": 12,
+    "position": 280,
+    "seed_row_sha256": "455e498bacd80b5f08422924cdfbea767f6995391f1f83c5f5a0829dedfd8492"
+   },
+   {
+    "cycle": {
+     "final_popcount": 196,
+     "final_row_sha256": "d1a1d9b80e62e89da9056144e12f903a9a2ca9f5240be719f260fac38a3b53fc",
+     "horizon": 1500,
+     "kind": "cap_no_cycle",
+     "rows_generated": 1500,
+     "seed_row_sha256": "2d32c10fc6494803ee64bf1e64f7e8dc186a0738023c2dc74a2f4b6bbd987370"
+    },
+    "length": 4,
+    "position": 300,
+    "seed_row_sha256": "2d32c10fc6494803ee64bf1e64f7e8dc186a0738023c2dc74a2f4b6bbd987370"
+   },
+   {
+    "cycle": {
+     "canonical_classes_in_prefix": 252,
+     "kind": "cycle",
+     "period": 252,
+     "rows_generated": 252,
+     "seed_row_sha256": "081621ba563d893a204e686298c390d38e34effa46bc7ea24ef702639490f961",
+     "shift": 240,
+     "transient": 0
+    },
+    "length": 8,
+    "position": 300,
+    "seed_row_sha256": "081621ba563d893a204e686298c390d38e34effa46bc7ea24ef702639490f961"
+   },
+   {
+    "cycle": {
+     "canonical_classes_in_prefix": 252,
+     "kind": "cycle",
+     "period": 252,
+     "rows_generated": 252,
+     "seed_row_sha256": "68f203875df1112a63de692b9e657a83e48fce6c1185f4f3ff3deb39f84d2534",
+     "shift": 240,
+     "transient": 0
+    },
+    "length": 12,
+    "position": 300,
+    "seed_row_sha256": "68f203875df1112a63de692b9e657a83e48fce6c1185f4f3ff3deb39f84d2534"
+   }
+  ],
+  "q4_recruited_organization": {
+   "canonical_classes_in_cycle": 252,
+   "cycle": {
+    "canonical_classes_in_prefix": 252,
+    "kind": "cycle",
+    "period": 252,
+    "rows_generated": 252,
+    "seed_row_sha256": "a045fa474eeedf4ee7e1fe0638ca279b500ba2fc1e32ac4445b7a7dc06f4fd67",
+    "shift": 240,
+    "transient": 0
+   },
+   "free_time_charge_multiset_counts": {
+    "[('Q1', 4), ('Q4', 3)]": 108
+   },
+   "free_time_count_window_cycle": 108,
+   "free_time_cyclic_sequence_counts": {
+    "[1, 1, 1, 1, 4, 4, 4]": 53,
+    "[1, 1, 1, 4, 4, 1, 4]": 48,
+    "[1, 1, 4, 1, 1, 4, 4]": 7
+   },
+   "free_time_cyclic_sequence_distinct": 3,
+   "initial_interface_inventory": {
+    "charge_multiset": {
+     "Q1": 4,
+     "Q4": 3
+    },
+    "charges_cyclic": [
+     4,
+     1,
+     1,
+     1,
+     1,
+     4,
+     4
+    ],
+    "cluster_count": 7,
+    "clusters": [
+     {
+      "charge": 4,
+      "cut_end": 41,
+      "cut_start": 39,
+      "phi_left": 4,
+      "phi_right": 0
+     },
+     {
+      "charge": 1,
+      "cut_end": 96,
+      "cut_start": 94,
+      "phi_left": 0,
+      "phi_right": 1
+     },
+     {
+      "charge": 1,
+      "cut_end": 153,
+      "cut_start": 151,
+      "phi_left": 1,
+      "phi_right": 2
+     },
+     {
+      "charge": 1,
+      "cut_end": 210,
+      "cut_start": 208,
+      "phi_left": 2,
+      "phi_right": 3
+     },
+     {
+      "charge": 1,
+      "cut_end": 248,
+      "cut_start": 248,
+      "phi_left": 3,
+      "phi_right": 4
+     },
+     {
+      "charge": 4,
+      "cut_end": 281,
+      "cut_start": 279,
+      "phi_left": 4,
+      "phi_right": 0
+     },
+     {
+      "charge": 4,
+      "cut_end": 289,
+      "cut_start": 287,
+      "phi_left": 0,
+      "phi_right": 4
+     }
+    ]
+   },
+   "initial_row_sha256": "a045fa474eeedf4ee7e1fe0638ca279b500ba2fc1e32ac4445b7a7dc06f4fd67",
+   "initial_species_multiset": {
+    "I1": 4,
+    "I4": 3
+   },
+   "recurrence": {
+    "cell_comparisons": 80960,
+    "checks": 253,
+    "failures": 0,
+    "first_failure": null,
+    "period": 252,
+    "shift": 240
+   }
+  },
+  "vocabulary_admissible_charges": [
+   4
+  ]
+ },
+ "reproduction_obstruction": {
+  "algebraic_closure_of_members": {
+   "cap_truncated": false,
+   "closure": [
+    "I1",
+    "I4"
+   ],
+   "max_rounds": 8,
+   "new_species_by_round": [],
+   "nonempty_rounds": 0,
+   "seed_species": [
+    "I1",
+    "I4"
+   ],
+   "stabilized": true
+  },
+  "base_cycle_free_time_multiset_unique": true,
+  "base_cycle_free_time_species_multisets": [
+   {
+    "charge_multiset": {
+     "Q1": 4,
+     "Q4": 1
+    },
+    "species_multiset": {
+     "I1": 4,
+     "I4": 1
+    }
+   }
+  ],
+  "bounded_self_reproduction_search": {
+   "bounded_only": true,
+   "count_increasing_reaction_observed": false,
+   "droplet_charges_scanned": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "max_member_count_source": "exogenous q=4 droplet insertions (5 -> 7 -> 9 interfaces), not self-produced",
+   "max_persistent_member_count_observed": 9,
+   "position_length_cases_scanned": 9,
+   "self_produced_heritable_variation_found": false,
+   "single_cell_flips_scanned": 320,
+   "two_copy_organization_found": false
+  },
+  "declared_reactions": [
+   {
+    "charge_in_mod_8": 5,
+    "charge_out_mod_8": 5,
+    "count_increasing": false,
+    "incoming": [
+     "I1",
+     "I4"
+    ],
+    "incoming_count": 2,
+    "outgoing": [
+     "I1",
+     "I4"
+    ],
+    "outgoing_count": 2
+   }
+  ],
+  "episode_endpoint_checks_all_2to2_conserving": true,
+  "obstruction_statement": "Within the declared Rule-54 interface vocabulary {I1,I4} and the observed elastic reaction I4+I1 -> I1+I4 (2->2), the member multiset is invariant under reactions and free-time member counts are constant along each certified cycle. Member-count growth in the bounded scans occurs only through exogenous phase-droplet insertion (5->7->9 interfaces), not through a count-increasing reaction; no self-produced offspring with heritable variation was found within the declared caps. This is a bounded obstruction, not a global impossibility theorem.",
+  "recruited_cycle_free_time_charge_multiset_counts": {
+   "[('Q1', 4), ('Q4', 3)]": 108
+  },
+  "recruited_cycle_free_time_multiset_unique": true
+ },
+ "round": 14,
+ "rule54_organization": {
+  "anchor_phase": 4,
+  "background_certificate": {
+   "p": 8,
+   "pure_shift": true,
+   "rule": 54,
+   "s_raw": 5,
+   "s_signed": -3,
+   "shifts_found": [
+    5
+   ],
+   "temporal_period": 8,
+   "word": "00010111"
+  },
+  "canonical_classes_in_cycle": 250,
+  "direct_cell_comparisons": 800320,
+  "direct_t_verify": 2500,
+  "episode_endpoint_checks": [
+   {
+    "charge_multiset": {
+     "Q1": 4,
+     "Q4": 1
+    },
+    "charges_cyclic": [
+     4,
+     1,
+     1,
+     1,
+     1
+    ],
+    "cluster_count": 5,
+    "t": 35
+   },
+   {
+    "charge_multiset": {
+     "Q1": 4,
+     "Q4": 1
+    },
+    "charges_cyclic": [
+     1,
+     4,
+     1,
+     1,
+     1
+    ],
+    "cluster_count": 5,
+    "t": 52
+   },
+   {
+    "charge_multiset": {
+     "Q1": 4,
+     "Q4": 1
+    },
+    "charges_cyclic": [
+     1,
+     4,
+     1,
+     1,
+     1
+    ],
+    "cluster_count": 5,
+    "t": 80
+   },
+   {
+    "charge_multiset": {
+     "Q1": 4,
+     "Q4": 1
+    },
+    "charges_cyclic": [
+     1,
+     1,
+     4,
+     1,
+     1
+    ],
+    "cluster_count": 5,
+    "t": 97
+   },
+   {
+    "charge_multiset": {
+     "Q1": 4,
+     "Q4": 1
+    },
+    "charges_cyclic": [
+     1,
+     1,
+     4,
+     1,
+     1
+    ],
+    "cluster_count": 5,
+    "t": 125
+   },
+   {
+    "charge_multiset": {
+     "Q1": 4,
+     "Q4": 1
+    },
+    "charges_cyclic": [
+     1,
+     1,
+     1,
+     4,
+     1
+    ],
+    "cluster_count": 5,
+    "t": 142
+   },
+   {
+    "charge_multiset": {
+     "Q1": 4,
+     "Q4": 1
+    },
+    "charges_cyclic": [
+     1,
+     1,
+     1,
+     4,
+     1
+    ],
+    "cluster_count": 5,
+    "t": 156
+   },
+   {
+    "charge_multiset": {
+     "Q1": 4,
+     "Q4": 1
+    },
+    "charges_cyclic": [
+     1,
+     1,
+     1,
+     1,
+     4
+    ],
+    "cluster_count": 5,
+    "t": 173
+   }
+  ],
+  "episode_endpoints_all_elastic_same_multiset": true,
+  "episode_prior_alignment": [
+   {
+    "episode": [
+     36,
+     51
+    ],
+    "onset_inside_episode": true,
+    "prior_onset": 42
+   },
+   {
+    "episode": [
+     81,
+     96
+    ],
+    "onset_inside_episode": true,
+    "prior_onset": 87
+   },
+   {
+    "episode": [
+     126,
+     141
+    ],
+    "onset_inside_episode": true,
+    "prior_onset": 132
+   },
+   {
+    "episode": [
+     157,
+     172
+    ],
+    "onset_inside_episode": true,
+    "prior_onset": 163
+   }
+  ],
+  "free_time_species_multisets": [
+   {
+    "charge_multiset": {
+     "Q1": 4,
+     "Q4": 1
+    },
+    "species_multiset": {
+     "I1": 4,
+     "I4": 1
+    }
+   }
+  ],
+  "initial_interface_inventory": {
+   "charge_multiset": {
+    "Q1": 4,
+    "Q4": 1
+   },
+   "charges_cyclic": [
+    4,
+    1,
+    1,
+    1,
+    1
+   ],
+   "cluster_count": 5,
+   "clusters": [
+    {
+     "charge": 4,
+     "cut_end": 41,
+     "cut_start": 39,
+     "phi_left": 4,
+     "phi_right": 0
+    },
+    {
+     "charge": 1,
+     "cut_end": 96,
+     "cut_start": 94,
+     "phi_left": 0,
+     "phi_right": 1
+    },
+    {
+     "charge": 1,
+     "cut_end": 153,
+     "cut_start": 151,
+     "phi_left": 1,
+     "phi_right": 2
+    },
+    {
+     "charge": 1,
+     "cut_end": 210,
+     "cut_start": 208,
+     "phi_left": 2,
+     "phi_right": 3
+    },
+    {
+     "charge": 1,
+     "cut_end": 248,
+     "cut_start": 248,
+     "phi_left": 3,
+     "phi_right": 4
+    }
+   ]
+  },
+  "initial_row_matches_prior_round12": true,
+  "initial_row_sha256": "8a09d02c6a12964593132c17f09ad3a3e363159f908a50ad8e4eb066d09358c6",
+  "initial_species_multiset": {
+   "I1": 4,
+   "I4": 1
+  },
+  "interaction_episodes": {
+   "count_distribution": {
+    "3": 48,
+    "4": 16,
+    "5": 186
+   },
+   "episode_count": 4,
+   "episodes": [
+    [
+     36,
+     51
+    ],
+    [
+     81,
+     96
+    ],
+    [
+     126,
+     141
+    ],
+    [
+     157,
+     172
+    ]
+   ],
+   "free_interface_count": 5,
+   "high_count_times": [],
+   "max_count": 5,
+   "min_count": 3,
+   "window": 10
+  },
+  "prior_comparison": {
+   "background_p": 8,
+   "background_s_raw": 5,
+   "background_s_signed": -3,
+   "background_word": "00010111",
+   "base_events": [
+    42,
+    87,
+    132,
+    163
+   ],
+   "base_period": 250,
+   "base_shift": 238,
+   "pair_kind": "elastic_passthrough",
+   "recurrence_checks": 2251,
+   "ring_n": 320,
+   "round13_rule54_registry": {
+    "experiments_run": 21,
+    "interface_charges": [
+     1,
+     2,
+     4
+    ],
+    "interface_velocities": [
+     "-1/3",
+     "1/1"
+    ],
+    "round": 1,
+    "species_total": 11
+   }
+  },
+  "recurrence": {
+   "cell_comparisons": 720320,
+   "checks": 2251,
+   "failures": 0,
+   "first_failure": null,
+   "period": 250,
+   "shift": 238
+  },
+  "ring_n": 320,
+  "rule": 54,
+  "species_charge_map": {
+   "I1": 1,
+   "I4": 4
+  },
+  "walls": [
+   [
+    40,
+    4
+   ],
+   [
+    96,
+    1
+   ],
+   [
+    152,
+    1
+   ],
+   [
+    208,
+    1
+   ],
+   [
+    248,
+    1
+   ]
+  ],
+  "x250_matches_prior_round12": true,
+  "x250_row_sha256": "9b6e6ef4268eb62be505992e1b605e4c8104391a93406d776eb733306c84751b"
+ },
+ "summary": {
+  "bounded_search_low_cap_vacuity": {
+   "horizon": 1,
+   "scope_note": "zero hits under a horizon cap of 1 is vacuous: it demonstrates that a zero-hit bounded search is not evidence of absence",
+   "totals": {
+    "backgrounds": 107,
+    "cap_no_cycle": 632,
+    "nontranslational_cycle": 0,
+    "seeds": 1092,
+    "shift_fixed_point": 460
+   },
+   "vacuity": true
+  },
+  "bounded_search_totals": {
+   "backgrounds": 107,
+   "cap_no_cycle": 88,
+   "nontranslational_cycle": 458,
+   "seeds": 1092,
+   "shift_fixed_point": 546
+  },
+  "checks_failed": 0,
+  "checks_total": 41,
+  "organization_witness": {
+   "background": "00010111",
+   "episodes_per_block": 4,
+   "initial_row_sha256": "8a09d02c6a12964593132c17f09ad3a3e363159f908a50ad8e4eb066d09358c6",
+   "interfaces": 5,
+   "p": 8,
+   "recurrence_period": 250,
+   "recurrence_shift": 238,
+   "ring_n": 320,
+   "rule": 54,
+   "s_raw": 5,
+   "s_signed": -3,
+   "species": {
+    "I1": 4,
+    "I4": 1
+   }
+  },
+  "recruitment": {
+   "charges_absorbed": [
+    4
+   ],
+   "iterated_cycle_periods": [
+    250,
+    252,
+    254
+   ],
+   "iterated_cycle_shifts": [
+    238,
+    240,
+    242
+   ],
+   "iterated_interface_counts": [
+    5,
+    7,
+    9
+   ]
+  },
+  "region_perturbation": {
+   "dynamic_restored": 2,
+   "exact_dynamic_restored": 1,
+   "horizon": 1000,
+   "initial_gauge": 1,
+   "restored": 3,
+   "scanned": 18
+  },
+  "single_cell_perturbation": {
+   "dynamic_restored": 3,
+   "exact_dynamic_restored": 2,
+   "gauge_dynamic_restored": 1,
+   "horizon": 2500,
+   "initial_gauge": 0,
+   "non_restored": 317,
+   "restored": 3,
+   "restored_cells": [
+    39,
+    41,
+    43
+   ],
+   "scanned": 320
+  }
+ }
+}

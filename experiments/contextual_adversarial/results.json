@@ -1,0 +1,2075 @@
+{
+  "finite_state": {
+    "empty_and_full_context_limits": {
+      "empty_observation_bits": 0,
+      "empty_observation_classes": 1,
+      "empty_state_count_interval": [
+        1,
+        1
+      ],
+      "full_context_classes": 3,
+      "full_ordinary_classes": 3,
+      "note": "Empty-observation cost is 0 only in persistent bits; the minimal realisation still has 1 class/state, not 0 states."
+    },
+    "feedback_monotonicity_counterexample": {
+      "E1_observation": "0,1->0; 2->1",
+      "E1_product_bits": 2,
+      "E1_product_classes": 4,
+      "E1_product_reachable": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "E2_observation": "identity (strictly finer)",
+      "E2_product_bits": 2,
+      "E2_product_classes": 3,
+      "E2_product_reachable": [
+        0,
+        2,
+        5
+      ],
+      "note": "Same Q, mu, eta as a function of the observed label; only the environment's observation is refined. E2 steers into fewer reachable product states, so C drops from 4 to 3. Monotonicity requires fixed reachability/transition policy or observation-independent dynamics, not merely observation refinement."
+    },
+    "minimal_context_vs_ordinary_mealy": {
+      "explanation": "Ordinary minimisation distinguishes states 0,1 by output on b; the environment supplies only a, where every output is 0. This is standard constrained-input automaton minimisation; reachable-state restriction does not explain it because both states are reachable under {a}.",
+      "full_context_partition_classes": 2,
+      "full_ordinary_bits": 1,
+      "full_ordinary_classes": 2,
+      "reachable_under_restricted_alphabet": [
+        0,
+        1
+      ],
+      "replacement_matches_all_words_len_le_4": true,
+      "replacement_one_state_outputs_on_a": 0,
+      "restricted_context_bits": 0,
+      "restricted_context_classes": 1,
+      "witness": "2-state Mealy, alphabet {a,b}, restrict context to {a}"
+    },
+    "monotonicity_initial_set_counterexample": {
+      "E1": {
+        "bits": 1,
+        "classes": 2,
+        "initial": [
+          0,
+          1,
+          2
+        ],
+        "obs": "0,1->0; 2->1"
+      },
+      "E2": {
+        "bits": 0,
+        "classes": 1,
+        "initial": [
+          0
+        ],
+        "obs": "identity (finer)"
+      },
+      "initial_sets_nested": false,
+      "note": "E2 observation refines E1, but E2 starts only in state 0; C(E1)=2 > C(E2)=1. Monotonicity requires nested initial/reachable sets."
+    },
+    "observation_filter_witness": {
+      "explanation": "All states are reachable; the reduction is exactly ordinary minimisation after output coarsening (partial observation).",
+      "filtered_bits": 1,
+      "filtered_classes": 2,
+      "full_ordinary_classes": 3,
+      "reachable": [
+        0,
+        1,
+        2
+      ],
+      "witness": "3-state identity Moore machine, filter 0,1->u and 2->v"
+    },
+    "verify_limits_and_monotonicity_exhaustive": {
+      "mealy_context_le_ordinary_checks": 4608,
+      "mealy_empty_limit_checks": 768,
+      "mealy_full_limit_checks": 768,
+      "mealy_machines": 256,
+      "moore_context_le_ordinary_checks": 2304,
+      "moore_empty_limit_checks": 576,
+      "moore_full_limit_checks": 192,
+      "moore_machines": 64,
+      "moore_monotonicity_failures": 0,
+      "moore_monotonicity_pairs_checked": 16800
+    }
+  },
+  "identical_cut_spectra_gluing": {
+    "gluing_comparisons": {
+      "copy_neighbor_port_2_all_equal": true,
+      "note": "The cut-profile separation appears only when the declared glued port is original party C (port 2). Gluing the same blocks on port A or B makes all seven declared four-party cut signatures identical (the full composite tensors still differ). Copy neighbor hides the difference on every cut. Thus the gluing cut-profile witness is port/frame-dependent.",
+      "parity_neighbor_by_block_port": {
+        "block_port_0": {
+          "T1_profile": {
+            "pair_01": {
+              "gram_charpoly": [
+                "1",
+                "-16",
+                "32",
+                "0",
+                "0"
+              ],
+              "norm2": "16",
+              "rank": 2
+            },
+            "pair_02": {
+              "gram_charpoly": [
+                "1",
+                "-16",
+                "56",
+                "-64",
+                "16"
+              ],
+              "norm2": "16",
+              "rank": 4
+            },
+            "pair_03": {
+              "gram_charpoly": [
+                "1",
+                "-16",
+                "56",
+                "-64",
+                "16"
+              ],
+              "norm2": "16",
+              "rank": 4
+            },
+            "single_0": {
+              "gram_charpoly": [
+                "1",
+                "-16",
+                "32"
+              ],
+              "norm2": "16",
+              "rank": 2
+            },
+            "single_1": {
+              "gram_charpoly": [
+                "1",
+                "-16",
+                "32"
+              ],
+              "norm2": "16",
+              "rank": 2
+            },
+            "single_2": {
+              "gram_charpoly": [
+                "1",
+                "-16",
+                "48"
+              ],
+              "norm2": "16",
+              "rank": 2
+            },
+            "single_3": {
+              "gram_charpoly": [
+                "1",
+                "-16",
+                "48"
+              ],
+              "norm2": "16",
+              "rank": 2
+            }
+          },
+          "T2_profile": {
+            "pair_01": {
+              "gram_charpoly": [
+                "1",
+                "-16",
+                "32",
+                "0",
+                "0"
+              ],
+              "norm2": "16",
+              "rank": 2
+            },
+            "pair_02": {
+              "gram_charpoly": [
+                "1",
+                "-16",
+                "56",
+                "-64",
+                "16"
+              ],
+              "norm2": "16",
+              "rank": 4
+            },
+            "pair_03": {
+              "gram_charpoly": [
+                "1",
+                "-16",
+                "56",
+                "-64",
+                "16"
+              ],
+              "norm2": "16",
+              "rank": 4
+            },
+            "single_0": {
+              "gram_charpoly": [
+                "1",
+                "-16",
+                "32"
+              ],
+              "norm2": "16",
+              "rank": 2
+            },
+            "single_1": {
+              "gram_charpoly": [
+                "1",
+                "-16",
+                "32"
+              ],
+              "norm2": "16",
+              "rank": 2
+            },
+            "single_2": {
+              "gram_charpoly": [
+                "1",
+                "-16",
+                "48"
+              ],
+              "norm2": "16",
+              "rank": 2
+            },
+            "single_3": {
+              "gram_charpoly": [
+                "1",
+                "-16",
+                "48"
+              ],
+              "norm2": "16",
+              "rank": 2
+            }
+          },
+          "all_seven_cut_signatures_equal": true,
+          "composite_party_order": [
+            1,
+            2,
+            "D",
+            "E"
+          ],
+          "differing_cuts": [],
+          "full_composites_equal": false
+        },
+        "block_port_1": {
+          "T1_profile": {
+            "pair_01": {
+              "gram_charpoly": [
+                "1",
+                "-16",
+                "32",
+                "0",
+                "0"
+              ],
+              "norm2": "16",
+              "rank": 2
+            },
+            "pair_02": {
+              "gram_charpoly": [
+                "1",
+                "-16",
+                "56",
+                "-64",
+                "16"
+              ],
+              "norm2": "16",
+              "rank": 4
+            },
+            "pair_03": {
+              "gram_charpoly": [
+                "1",
+                "-16",
+                "56",
+                "-64",
+                "16"
+              ],
+              "norm2": "16",
+              "rank": 4
+            },
+            "single_0": {
+              "gram_charpoly": [
+                "1",
+                "-16",
+                "32"
+              ],
+              "norm2": "16",
+              "rank": 2
+            },
+            "single_1": {
+              "gram_charpoly": [
+                "1",
+                "-16",
+                "32"
+              ],
+              "norm2": "16",
+              "rank": 2
+            },
+            "single_2": {
+              "gram_charpoly": [
+                "1",
+                "-16",
+                "48"
+              ],
+              "norm2": "16",
+              "rank": 2
+            },
+            "single_3": {
+              "gram_charpoly": [
+                "1",
+                "-16",
+                "48"
+              ],
+              "norm2": "16",
+              "rank": 2
+            }
+          },
+          "T2_profile": {
+            "pair_01": {
+              "gram_charpoly": [
+                "1",
+                "-16",
+                "32",
+                "0",
+                "0"
+              ],
+              "norm2": "16",
+              "rank": 2
+            },
+            "pair_02": {
+              "gram_charpoly": [
+                "1",
+                "-16",
+                "56",
+                "-64",
+                "16"
+              ],
+              "norm2": "16",
+              "rank": 4
+            },
+            "pair_03": {
+              "gram_charpoly": [
+                "1",
+                "-16",
+                "56",
+                "-64",
+                "16"
+              ],
+              "norm2": "16",
+              "rank": 4
+            },
+            "single_0": {
+              "gram_charpoly": [
+                "1",
+                "-16",
+                "32"
+              ],
+              "norm2": "16",
+              "rank": 2
+            },
+            "single_1": {
+              "gram_charpoly": [
+                "1",
+                "-16",
+                "32"
+              ],
+              "norm2": "16",
+              "rank": 2
+            },
+            "single_2": {
+              "gram_charpoly": [
+                "1",
+                "-16",
+                "48"
+              ],
+              "norm2": "16",
+              "rank": 2
+            },
+            "single_3": {
+              "gram_charpoly": [
+                "1",
+                "-16",
+                "48"
+              ],
+              "norm2": "16",
+              "rank": 2
+            }
+          },
+          "all_seven_cut_signatures_equal": true,
+          "composite_party_order": [
+            0,
+            2,
+            "D",
+            "E"
+          ],
+          "differing_cuts": [],
+          "full_composites_equal": false
+        },
+        "block_port_2": {
+          "T1_profile": {
+            "pair_01": {
+              "gram_charpoly": [
+                "1",
+                "-16",
+                "32",
+                "0",
+                "0"
+              ],
+              "norm2": "16",
+              "rank": 2
+            },
+            "pair_02": {
+              "gram_charpoly": [
+                "1",
+                "-16",
+                "64",
+                "-64",
+                "0"
+              ],
+              "norm2": "16",
+              "rank": 3
+            },
+            "pair_03": {
+              "gram_charpoly": [
+                "1",
+                "-16",
+                "64",
+                "-64",
+                "0"
+              ],
+              "norm2": "16",
+              "rank": 3
+            },
+            "single_0": {
+              "gram_charpoly": [
+                "1",
+                "-16",
+                "32"
+              ],
+              "norm2": "16",
+              "rank": 2
+            },
+            "single_1": {
+              "gram_charpoly": [
+                "1",
+                "-16",
+                "32"
+              ],
+              "norm2": "16",
+              "rank": 2
+            },
+            "single_2": {
+              "gram_charpoly": [
+                "1",
+                "-16",
+                "48"
+              ],
+              "norm2": "16",
+              "rank": 2
+            },
+            "single_3": {
+              "gram_charpoly": [
+                "1",
+                "-16",
+                "48"
+              ],
+              "norm2": "16",
+              "rank": 2
+            }
+          },
+          "T2_profile": {
+            "pair_01": {
+              "gram_charpoly": [
+                "1",
+                "-16",
+                "32",
+                "0",
+                "0"
+              ],
+              "norm2": "16",
+              "rank": 2
+            },
+            "pair_02": {
+              "gram_charpoly": [
+                "1",
+                "-16",
+                "56",
+                "-64",
+                "16"
+              ],
+              "norm2": "16",
+              "rank": 4
+            },
+            "pair_03": {
+              "gram_charpoly": [
+                "1",
+                "-16",
+                "56",
+                "-64",
+                "16"
+              ],
+              "norm2": "16",
+              "rank": 4
+            },
+            "single_0": {
+              "gram_charpoly": [
+                "1",
+                "-16",
+                "32"
+              ],
+              "norm2": "16",
+              "rank": 2
+            },
+            "single_1": {
+              "gram_charpoly": [
+                "1",
+                "-16",
+                "32"
+              ],
+              "norm2": "16",
+              "rank": 2
+            },
+            "single_2": {
+              "gram_charpoly": [
+                "1",
+                "-16",
+                "48"
+              ],
+              "norm2": "16",
+              "rank": 2
+            },
+            "single_3": {
+              "gram_charpoly": [
+                "1",
+                "-16",
+                "48"
+              ],
+              "norm2": "16",
+              "rank": 2
+            }
+          },
+          "all_seven_cut_signatures_equal": false,
+          "composite_party_order": [
+            0,
+            1,
+            "D",
+            "E"
+          ],
+          "differing_cuts": [
+            {
+              "T1": {
+                "gram_charpoly": [
+                  "1",
+                  "-16",
+                  "64",
+                  "-64",
+                  "0"
+                ],
+                "norm2": "16",
+                "rank": 3
+              },
+              "T2": {
+                "gram_charpoly": [
+                  "1",
+                  "-16",
+                  "56",
+                  "-64",
+                  "16"
+                ],
+                "norm2": "16",
+                "rank": 4
+              },
+              "cut": "pair_02"
+            },
+            {
+              "T1": {
+                "gram_charpoly": [
+                  "1",
+                  "-16",
+                  "64",
+                  "-64",
+                  "0"
+                ],
+                "norm2": "16",
+                "rank": 3
+              },
+              "T2": {
+                "gram_charpoly": [
+                  "1",
+                  "-16",
+                  "56",
+                  "-64",
+                  "16"
+                ],
+                "norm2": "16",
+                "rank": 4
+              },
+              "cut": "pair_03"
+            }
+          ],
+          "full_composites_equal": false
+        }
+      },
+      "party_permutation_glue_port_2": [
+        {
+          "differing_cuts": [
+            "pair_02",
+            "pair_03"
+          ],
+          "glued_original_port": 2,
+          "permutation": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "differing_cuts": [],
+          "glued_original_port": 1,
+          "permutation": [
+            0,
+            2,
+            1
+          ]
+        },
+        {
+          "differing_cuts": [
+            "pair_02",
+            "pair_03"
+          ],
+          "glued_original_port": 2,
+          "permutation": [
+            1,
+            0,
+            2
+          ]
+        },
+        {
+          "differing_cuts": [],
+          "glued_original_port": 0,
+          "permutation": [
+            1,
+            2,
+            0
+          ]
+        },
+        {
+          "differing_cuts": [],
+          "glued_original_port": 1,
+          "permutation": [
+            2,
+            0,
+            1
+          ]
+        },
+        {
+          "differing_cuts": [],
+          "glued_original_port": 0,
+          "permutation": [
+            2,
+            1,
+            0
+          ]
+        }
+      ]
+    },
+    "main_witness": {
+      "T1_amplitudes": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        2
+      ],
+      "T2_amplitudes": [
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        2,
+        1
+      ],
+      "conventional_invariant_separates_before_gluing": true,
+      "slocc_T1": "W",
+      "slocc_T2": "GHZ",
+      "summaries_equal": true,
+      "summary_T1": [
+        {
+          "gram_charpoly": [
+            "1",
+            "-8",
+            "8"
+          ],
+          "norm2": "8",
+          "rank": 2
+        },
+        {
+          "gram_charpoly": [
+            "1",
+            "-8",
+            "8"
+          ],
+          "norm2": "8",
+          "rank": 2
+        },
+        {
+          "gram_charpoly": [
+            "1",
+            "-8",
+            "8"
+          ],
+          "norm2": "8",
+          "rank": 2
+        }
+      ],
+      "summary_T2": [
+        {
+          "gram_charpoly": [
+            "1",
+            "-8",
+            "8"
+          ],
+          "norm2": "8",
+          "rank": 2
+        },
+        {
+          "gram_charpoly": [
+            "1",
+            "-8",
+            "8"
+          ],
+          "norm2": "8",
+          "rank": 2
+        },
+        {
+          "gram_charpoly": [
+            "1",
+            "-8",
+            "8"
+          ],
+          "norm2": "8",
+          "rank": 2
+        }
+      ],
+      "tangle_normalized_T1": "0",
+      "tangle_normalized_T2": "1/2",
+      "tangle_raw_T1": 0,
+      "tangle_raw_T2": 32
+    },
+    "minimal_slocc_collision_search": {
+      "collision_classes": 744,
+      "collision_classes_by_min_support": {
+        "1": 2,
+        "2": 15,
+        "3": 50,
+        "4": 128,
+        "5": 172,
+        "6": 221,
+        "7": 114,
+        "8": 42
+      },
+      "domain": "{0,1,2}^8 minus zero",
+      "minimum_max_amplitude": 2,
+      "minimum_total_L1": 12,
+      "minimum_total_support": 10,
+      "nonzero_tensors": 6560,
+      "note": "Bounded exhaustive search reproduces lane 8's minimum: no pair with total support < 10 has different genuine SLOCC class, and the minimum pair is exactly T1/T2 (total support 5+5, L1 6+6).",
+      "pair": {
+        "first": [
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          2,
+          1
+        ],
+        "first_slocc": "GHZ",
+        "second": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          2
+        ],
+        "second_slocc": "W"
+      },
+      "pair_matches_T1_T2": true,
+      "summary_classes": 745
+    },
+    "support4_frame_witness": {
+      "F1_amplitudes": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "F2_amplitudes": [
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "corrected_C_matrix": [
+        [
+          "1/2",
+          "1/2"
+        ],
+        [
+          "-1/2",
+          "1/2"
+        ]
+      ],
+      "interface_corrected_composite_equals_A0_image": true,
+      "local_map_F1_equals_2F2": true,
+      "local_matrices": {
+        "A": [
+          [
+            1,
+            -1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "B": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "C": [
+          [
+            1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ]
+      },
+      "note": "The smaller support-4 equal-weight collision is local-frame equivalent: A0 (x) I (x) A2 maps F1 to 2*F2 exactly, and the opposite interface correction A2^{-T} on the neighbor port restores exact composite equality.",
+      "summaries_equal": true,
+      "summary_F1": [
+        {
+          "gram_charpoly": [
+            "1",
+            "-4",
+            "3"
+          ],
+          "norm2": "4",
+          "rank": 2
+        },
+        {
+          "gram_charpoly": [
+            "1",
+            "-4",
+            "3"
+          ],
+          "norm2": "4",
+          "rank": 2
+        },
+        {
+          "gram_charpoly": [
+            "1",
+            "-4",
+            "3"
+          ],
+          "norm2": "4",
+          "rank": 2
+        }
+      ],
+      "summary_F2": [
+        {
+          "gram_charpoly": [
+            "1",
+            "-4",
+            "3"
+          ],
+          "norm2": "4",
+          "rank": 2
+        },
+        {
+          "gram_charpoly": [
+            "1",
+            "-4",
+            "3"
+          ],
+          "norm2": "4",
+          "rank": 2
+        },
+        {
+          "gram_charpoly": [
+            "1",
+            "-4",
+            "3"
+          ],
+          "norm2": "4",
+          "rank": 2
+        }
+      ]
+    }
+  },
+  "lane": "round3-l7-contextual-adversarial",
+  "linear_context": {
+    "integrator_context_sweep": {
+      "hankel_rank": 1,
+      "kalman_dim": 1,
+      "note": "The same 1-state system has contextual matrix rank 3, 1, or 0 depending on declared U and W; memory/state dimension is 1.",
+      "observability_rank": 1,
+      "reachability_rank": 1,
+      "system": "integrator_1d H=3 over GF(2)",
+      "transfer_rank_values": {
+        "full_input_full_output": 3,
+        "full_input_observe_y0": 1,
+        "input_u0_full_output": 1,
+        "zero_input": 0
+      }
+    },
+    "linear_system_examples": {
+      "autonomous_observable": {
+        "A": [
+          [
+            1
+          ]
+        ],
+        "B": [
+          [
+            0
+          ]
+        ],
+        "C": [
+          [
+            1
+          ]
+        ],
+        "H": 2,
+        "description": "A=1, B=0, C=1; no input, observable state",
+        "gf2": {
+          "H": 2,
+          "field": "gf2",
+          "hankel_matrix": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ],
+          "hankel_rank": 0,
+          "kalman_reachable_observable_dim": 0,
+          "observability_rank": 1,
+          "reachability_rank": 0,
+          "transfer_matrix": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ],
+          "transfer_rank": 0
+        },
+        "q": {
+          "H": 2,
+          "field": "q",
+          "hankel_matrix": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ],
+          "hankel_rank": 0,
+          "kalman_reachable_observable_dim": 0,
+          "observability_rank": 1,
+          "reachability_rank": 0,
+          "transfer_matrix": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ],
+          "transfer_rank": 0
+        }
+      },
+      "delayed_diag": {
+        "A": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "B": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "C": [
+          [
+            1,
+            1
+          ]
+        ],
+        "H": 2,
+        "description": "A=diag(0,1), B=[1,1]^T, C=[1,1]; 2 states",
+        "gf2": {
+          "H": 2,
+          "field": "gf2",
+          "hankel_matrix": [
+            [
+              "0",
+              "1"
+            ],
+            [
+              "1",
+              "1"
+            ]
+          ],
+          "hankel_rank": 2,
+          "kalman_reachable_observable_dim": 2,
+          "observability_rank": 2,
+          "reachability_rank": 2,
+          "transfer_matrix": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "0"
+            ]
+          ],
+          "transfer_rank": 1
+        },
+        "q": {
+          "H": 2,
+          "field": "q",
+          "hankel_matrix": [
+            [
+              "2",
+              "1"
+            ],
+            [
+              "1",
+              "1"
+            ]
+          ],
+          "hankel_rank": 2,
+          "kalman_reachable_observable_dim": 2,
+          "observability_rank": 2,
+          "reachability_rank": 2,
+          "transfer_matrix": [
+            [
+              "2",
+              "0"
+            ],
+            [
+              "1",
+              "2"
+            ]
+          ],
+          "transfer_rank": 2
+        }
+      },
+      "driven_unobservable": {
+        "A": [
+          [
+            1
+          ]
+        ],
+        "B": [
+          [
+            1
+          ]
+        ],
+        "C": [
+          [
+            0
+          ]
+        ],
+        "H": 2,
+        "description": "A=1, B=1, C=0; input, no observed output",
+        "gf2": {
+          "H": 2,
+          "field": "gf2",
+          "hankel_matrix": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ],
+          "hankel_rank": 0,
+          "kalman_reachable_observable_dim": 0,
+          "observability_rank": 0,
+          "reachability_rank": 1,
+          "transfer_matrix": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ],
+          "transfer_rank": 0
+        },
+        "q": {
+          "H": 2,
+          "field": "q",
+          "hankel_matrix": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ],
+          "hankel_rank": 0,
+          "kalman_reachable_observable_dim": 0,
+          "observability_rank": 0,
+          "reachability_rank": 1,
+          "transfer_matrix": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ],
+          "transfer_rank": 0
+        }
+      },
+      "integrator_1d": {
+        "A": [
+          [
+            1
+          ]
+        ],
+        "B": [
+          [
+            1
+          ]
+        ],
+        "C": [
+          [
+            1
+          ]
+        ],
+        "H": 3,
+        "description": "A=1, B=1, C=1; SISO integrator, 1 state",
+        "gf2": {
+          "H": 3,
+          "field": "gf2",
+          "hankel_matrix": [
+            [
+              "1",
+              "1",
+              "1"
+            ],
+            [
+              "1",
+              "1",
+              "1"
+            ],
+            [
+              "1",
+              "1",
+              "1"
+            ]
+          ],
+          "hankel_rank": 1,
+          "kalman_reachable_observable_dim": 1,
+          "observability_rank": 1,
+          "reachability_rank": 1,
+          "transfer_matrix": [
+            [
+              "1",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "1",
+              "0"
+            ],
+            [
+              "1",
+              "1",
+              "1"
+            ]
+          ],
+          "transfer_rank": 3
+        },
+        "q": {
+          "H": 3,
+          "field": "q",
+          "hankel_matrix": [
+            [
+              "1",
+              "1",
+              "1"
+            ],
+            [
+              "1",
+              "1",
+              "1"
+            ],
+            [
+              "1",
+              "1",
+              "1"
+            ]
+          ],
+          "hankel_rank": 1,
+          "kalman_reachable_observable_dim": 1,
+          "observability_rank": 1,
+          "reachability_rank": 1,
+          "transfer_matrix": [
+            [
+              "1",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "1",
+              "0"
+            ],
+            [
+              "1",
+              "1",
+              "1"
+            ]
+          ],
+          "transfer_rank": 3
+        }
+      }
+    },
+    "structured_diagonal_failure_gf2": {
+      "T": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "U_basis": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "W_rows": [
+        [
+          1,
+          1
+        ]
+      ],
+      "diagonal_matching_replacements": [
+        {
+          "matrix": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "rank": 2
+        }
+      ],
+      "min_rank_over_diagonal_allowed_blocks": 2,
+      "note": "The formula is exact for dense unrestricted S; a declared diagonal (coordinate-wise) block constraint forces S=I of rank 2 while the unrestricted lower bound is 1.",
+      "observed_outputs": [
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "unrestricted_contextual_rank": 1,
+      "unrestricted_rank_1_replacement": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "unrestricted_rank_theorem_gf2": {
+      "cases_checked": 256,
+      "matrices_T": 16,
+      "mismatches": 0,
+      "observations_W": 4,
+      "subspaces_U": 4,
+      "theorem_holds": true
+    }
+  },
+  "rule90_coarse_grain": {
+    "closed_ring": {
+      "initial_set_and_window_attacks": {
+        "initial_set_cases": {
+          "all_states": {
+            "bits": 1,
+            "classes": 2,
+            "initial_states": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "reachable": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          "even_parity_initial": {
+            "bits": 0,
+            "classes": 1,
+            "initial_states": [
+              0,
+              3,
+              5,
+              6
+            ],
+            "reachable": [
+              0,
+              3,
+              5,
+              6
+            ]
+          },
+          "odd_parity_initial": {
+            "bits": 1,
+            "classes": 2,
+            "initial_states": [
+              1,
+              2,
+              4,
+              7
+            ],
+            "reachable": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          "single_state_0": {
+            "bits": 0,
+            "classes": 1,
+            "initial_states": [
+              0
+            ],
+            "reachable": [
+              0
+            ]
+          },
+          "single_state_1": {
+            "bits": 1,
+            "classes": 2,
+            "initial_states": [
+              1
+            ],
+            "reachable": [
+              1,
+              6
+            ]
+          }
+        },
+        "note": "Restricting the initial set to even parity (reachable invariant subset) or observing parity only after >=1 step reduces the closed-ring cost from 1 bit to 0 bits. The 1-bit cost requires unextended initial parity to be observed.",
+        "time_window_cases": {
+          "parity_after_1_steps": {
+            "bits": 0,
+            "classes": 1,
+            "outputs": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "parity_after_2_steps": {
+            "bits": 0,
+            "classes": 1,
+            "outputs": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "parity_quotients": {
+        "counts_by_classes": {
+          "2": 1,
+          "3": 7,
+          "4": 13,
+          "5": 19,
+          "6": 13,
+          "7": 6
+        },
+        "min_classes": 2,
+        "observable": "parity",
+        "rule": 90,
+        "steps": 1,
+        "total_proper_quotients": 59
+      },
+      "parity_witness": {
+        "G_on_classes": [
+          0,
+          0
+        ],
+        "bits": 1,
+        "classes": 2,
+        "cost_classes_2": {
+          "G_table_bits": 2,
+          "cheaper_state_bits": true,
+          "cheaper_total_bits": true,
+          "class_bits": 1,
+          "classes": 2,
+          "decoder_h_bits": 2,
+          "encoder_P_bits": 8,
+          "full_table_bits": 32,
+          "quotient_total_bits": 12,
+          "savings_total_bits": 20
+        },
+        "cost_table": [
+          {
+            "G_table_bits": 2,
+            "cheaper_state_bits": true,
+            "cheaper_total_bits": true,
+            "class_bits": 1,
+            "classes": 2,
+            "decoder_h_bits": 2,
+            "encoder_P_bits": 8,
+            "full_table_bits": 32,
+            "quotient_total_bits": 12,
+            "savings_total_bits": 20
+          },
+          {
+            "G_table_bits": 6,
+            "cheaper_state_bits": true,
+            "cheaper_total_bits": true,
+            "class_bits": 2,
+            "classes": 3,
+            "decoder_h_bits": 3,
+            "encoder_P_bits": 16,
+            "full_table_bits": 32,
+            "quotient_total_bits": 25,
+            "savings_total_bits": 7
+          },
+          {
+            "G_table_bits": 8,
+            "cheaper_state_bits": true,
+            "cheaper_total_bits": true,
+            "class_bits": 2,
+            "classes": 4,
+            "decoder_h_bits": 4,
+            "encoder_P_bits": 16,
+            "full_table_bits": 32,
+            "quotient_total_bits": 28,
+            "savings_total_bits": 4
+          },
+          {
+            "G_table_bits": 15,
+            "cheaper_state_bits": false,
+            "cheaper_total_bits": false,
+            "class_bits": 3,
+            "classes": 5,
+            "decoder_h_bits": 5,
+            "encoder_P_bits": 24,
+            "full_table_bits": 32,
+            "quotient_total_bits": 44,
+            "savings_total_bits": -12
+          },
+          {
+            "G_table_bits": 18,
+            "cheaper_state_bits": false,
+            "cheaper_total_bits": false,
+            "class_bits": 3,
+            "classes": 6,
+            "decoder_h_bits": 6,
+            "encoder_P_bits": 24,
+            "full_table_bits": 32,
+            "quotient_total_bits": 48,
+            "savings_total_bits": -16
+          },
+          {
+            "G_table_bits": 21,
+            "cheaper_state_bits": false,
+            "cheaper_total_bits": false,
+            "class_bits": 3,
+            "classes": 7,
+            "decoder_h_bits": 7,
+            "encoder_P_bits": 24,
+            "full_table_bits": 32,
+            "quotient_total_bits": 52,
+            "savings_total_bits": -20
+          }
+        ],
+        "exact_pointwise_checks": true,
+        "h_on_classes": [
+          0,
+          1
+        ],
+        "parity_partition": [
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        "rule": 90
+      },
+      "site0_quotients": {
+        "counts_by_classes": {
+          "4": 1,
+          "5": 2,
+          "6": 3,
+          "7": 2
+        },
+        "min_classes": 4,
+        "observable": "site0",
+        "rule": 90,
+        "steps": 1,
+        "total_proper_quotients": 8
+      }
+    },
+    "open_block": {
+      "failure_witness": {
+        "boundary_LR": [
+          0,
+          0
+        ],
+        "final_outputs_differ": true,
+        "full_outputs_differ": true,
+        "note": "Both states have even parity, but endpoint traces (0,0) vs (0,1) and final states 000 vs 111 differ with boundary L=R=0; the closed parity quotient cannot support the trace-preserving interface.",
+        "outputs": {
+          "final": {
+            "x_a": 0,
+            "x_b": 7
+          },
+          "full": {
+            "x_a": [
+              0,
+              0,
+              0
+            ],
+            "x_b": [
+              0,
+              1,
+              7
+            ]
+          },
+          "traces": {
+            "x_a": [
+              0,
+              0
+            ],
+            "x_b": [
+              0,
+              1
+            ]
+          }
+        },
+        "same_parity": true,
+        "states": {
+          "x_a": {
+            "bits": [
+              0,
+              0,
+              0
+            ],
+            "integer": 0,
+            "parity": 0
+          },
+          "x_b": {
+            "bits": [
+              0,
+              1,
+              1
+            ],
+            "integer": 6,
+            "parity": 0
+          }
+        },
+        "trace_outputs_differ": true
+      },
+      "final_quotients": {
+        "alphabet_subset": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "c2_partitions": [],
+        "counts_by_classes": {
+          "4": 1,
+          "5": 4,
+          "6": 6,
+          "7": 4
+        },
+        "min_classes": 4,
+        "rule": 90,
+        "total_proper_quotients": 15,
+        "variant": "final"
+      },
+      "full_quotients": {
+        "alphabet_subset": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "c2_partitions": [],
+        "counts_by_classes": {},
+        "min_classes": null,
+        "rule": 90,
+        "total_proper_quotients": 0,
+        "variant": "full"
+      },
+      "initial_and_interface_attacks": {
+        "interface_variant_counts": {
+          "endpoint_parity": {
+            "c2_partitions": [
+              [
+                0,
+                1,
+                0,
+                1,
+                1,
+                0,
+                1,
+                0
+              ]
+            ],
+            "counts_by_classes": {
+              "2": 1,
+              "3": 2,
+              "4": 7,
+              "5": 8,
+              "6": 6,
+              "7": 4
+            },
+            "min_classes": 2,
+            "total_proper_quotients": 28
+          },
+          "final": {
+            "c2_partitions": [],
+            "counts_by_classes": {
+              "4": 1,
+              "5": 4,
+              "6": 6,
+              "7": 4
+            },
+            "min_classes": 4,
+            "total_proper_quotients": 15
+          },
+          "final_endpoints": {
+            "c2_partitions": [],
+            "counts_by_classes": {
+              "4": 1,
+              "5": 4,
+              "6": 6,
+              "7": 4
+            },
+            "min_classes": 4,
+            "total_proper_quotients": 15
+          },
+          "final_middle": {
+            "c2_partitions": [
+              [
+                0,
+                1,
+                0,
+                1,
+                1,
+                0,
+                1,
+                0
+              ]
+            ],
+            "counts_by_classes": {
+              "2": 1,
+              "3": 2,
+              "4": 7,
+              "5": 8,
+              "6": 6,
+              "7": 4
+            },
+            "min_classes": 2,
+            "total_proper_quotients": 28
+          },
+          "final_parity": {
+            "c2_partitions": [
+              [
+                0,
+                1,
+                0,
+                1,
+                1,
+                0,
+                1,
+                0
+              ]
+            ],
+            "counts_by_classes": {
+              "2": 1,
+              "3": 2,
+              "4": 7,
+              "5": 8,
+              "6": 6,
+              "7": 4
+            },
+            "min_classes": 2,
+            "total_proper_quotients": 28
+          },
+          "full": {
+            "c2_partitions": [],
+            "counts_by_classes": {},
+            "min_classes": null,
+            "total_proper_quotients": 0
+          },
+          "trace_xor_and_final": {
+            "c2_partitions": [],
+            "counts_by_classes": {
+              "4": 1,
+              "5": 4,
+              "6": 6,
+              "7": 4
+            },
+            "min_classes": 4,
+            "total_proper_quotients": 15
+          },
+          "traces": {
+            "c2_partitions": [],
+            "counts_by_classes": {},
+            "min_classes": null,
+            "total_proper_quotients": 0
+          }
+        },
+        "note": "Every singleton initial state reaches all 8 states under the full boundary alphabet, so alternative initial sets do not explain the open obstruction. Coarsening the interface (e.g. final_parity) does restore a 2-class quotient: C(R|E) is interface-encoding-dependent. Periodic closure L=x2,R=x0 recovers the closed ring.",
+        "periodic_closure_equals_ring_step": true,
+        "reachability_by_boundary_alphabet": {
+          "[0, 1, 2, 3]": {
+            "from_all_states": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "from_singleton_0": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          "[0, 3]": {
+            "from_all_states": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "from_singleton_0": [
+              0,
+              5
+            ]
+          },
+          "[0]": {
+            "from_all_states": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "from_singleton_0": [
+              0
+            ]
+          },
+          "[1, 2]": {
+            "from_all_states": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "from_singleton_0": [
+              0,
+              1,
+              3,
+              4,
+              6
+            ]
+          }
+        },
+        "reachability_single_initial_all_boundaries": {
+          "0": {
+            "reachable": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "size": 8
+          },
+          "1": {
+            "reachable": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "size": 8
+          },
+          "2": {
+            "reachable": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "size": 8
+          },
+          "3": {
+            "reachable": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "size": 8
+          },
+          "4": {
+            "reachable": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "size": 8
+          },
+          "5": {
+            "reachable": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "size": 8
+          },
+          "6": {
+            "reachable": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "size": 8
+          },
+          "7": {
+            "reachable": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "size": 8
+          }
+        }
+      },
+      "minimal_replacement": {
+        "boundary_alphabet": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "final_class_signature": "(x1, x0 xor x2)",
+        "final_classes_as_sets": [
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            3,
+            6
+          ]
+        ],
+        "final_minimal_bits": 2,
+        "final_minimal_classes": 4,
+        "full_output_minimal_bits": 3,
+        "full_output_minimal_classes": 8,
+        "full_output_single_step_injective_for_u0": true,
+        "note": "Mealy/Moore pair-marking and partition refinement agree: full and trace-preserving interfaces require all 8 states (3 bits); the final-only interface needs exactly 4 classes (2 bits). No cheaper arbitrary transducer exists for full/traces.",
+        "traces_minimal_bits": 3,
+        "traces_minimal_classes": 8
+      },
+      "traces_quotients": {
+        "alphabet_subset": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "c2_partitions": [],
+        "counts_by_classes": {},
+        "min_classes": null,
+        "rule": 90,
+        "total_proper_quotients": 0,
+        "variant": "traces"
+      }
+    }
+  }
+}

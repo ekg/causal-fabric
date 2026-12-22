@@ -1,0 +1,4009 @@
+{
+  "coverage_limits": [
+    "w=3,h=2 not exhaustively scanned (bounded small domain; planned w=3,h=2 sweep cancelled to stay bounded)",
+    "w=3,h=1 equality checked on 256 rules for one ring context only plus algebraic h=1 lemma",
+    "closed ring N=3,h=2 checked on 14 curated rules x 4 observation modes only, plus autonomous-system lemma",
+    "ring coupled rollout verification performed for the two explicit witnesses (rule 6 valid, rule 207 killed), not for every prescribed-scan candidate",
+    "only homogeneous ring embeddings at pos=0 without frozen exterior; heterogeneous cell rules and nonzero pos not exhaustively tested",
+    "no probabilistic/stochastic environment, asymptotic claim, or general NP-hardness proof in this lane"
+  ],
+  "lane": "round4-lane3-ca-partial",
+  "model": "exact finite CA block/ring contexts; prescribed and coupled layered replacements",
+  "scans": {
+    "closed_ring_N3_h2_curated": {
+      "any_gap_count": 0,
+      "bit_gap_count": 0,
+      "by_mode": {
+        "ends/full": {
+          "any_gap_count": 0,
+          "any_gap_rules": [],
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": null
+        },
+        "none/full": {
+          "any_gap_count": 0,
+          "any_gap_rules": [],
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": null
+        },
+        "parity/parity": {
+          "any_gap_count": 0,
+          "any_gap_rules": [],
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": null
+        },
+        "site0/parity": {
+          "any_gap_count": 0,
+          "any_gap_rules": [],
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": null
+        }
+      },
+      "checks": 56,
+      "description": {
+        "N": 3,
+        "h": 2,
+        "initial_mode": "all",
+        "kind": "closed_ring",
+        "observation_modes": "ring modes selected 4",
+        "rules": "curated 14"
+      },
+      "h": 2,
+      "mode_pair_count": 4,
+      "name": "closed_ring_N3_h2_curated",
+      "rule_count": 14,
+      "w": 3
+    },
+    "feedback_w2_h2_delay_right_to_left": {
+      "any_gap_count": 296,
+      "bit_gap_count": 50,
+      "by_mode": {
+        "none/full": {
+          "any_gap_count": 162,
+          "bit_gap_count": 7,
+          "bit_gap_example": {
+            "arbitrary_persistent_bits": 1,
+            "arbitrary_profile": [
+              2,
+              2,
+              2
+            ],
+            "quotient_persistent_bits": 2,
+            "quotient_profile": [
+              3,
+              2,
+              2
+            ],
+            "rule": 66
+          },
+          "bit_gap_rules": [
+            66,
+            96,
+            117,
+            125,
+            157,
+            213,
+            215
+          ],
+          "example": {
+            "arbitrary_persistent_bits": 2,
+            "arbitrary_profile": [
+              2,
+              3,
+              4
+            ],
+            "persistent_bit_gap": false,
+            "quotient_persistent_bits": 2,
+            "quotient_profile": [
+              3,
+              3,
+              4
+            ],
+            "rule": 3
+          }
+        },
+        "none/parity": {
+          "any_gap_count": 120,
+          "bit_gap_count": 43,
+          "bit_gap_example": {
+            "arbitrary_persistent_bits": 1,
+            "arbitrary_profile": [
+              2,
+              2,
+              2
+            ],
+            "quotient_persistent_bits": 2,
+            "quotient_profile": [
+              4,
+              2,
+              2
+            ],
+            "rule": 5
+          },
+          "bit_gap_rules": [
+            5,
+            7,
+            18,
+            20,
+            24,
+            26,
+            50,
+            53,
+            56,
+            58,
+            66,
+            71,
+            74,
+            81,
+            88,
+            89,
+            91,
+            96,
+            101,
+            104,
+            117,
+            124,
+            125,
+            146,
+            148,
+            152,
+            154,
+            169,
+            173,
+            181,
+            184,
+            189,
+            190,
+            194,
+            197,
+            202,
+            213,
+            215,
+            224,
+            231,
+            237,
+            242,
+            250
+          ],
+          "example": {
+            "arbitrary_persistent_bits": 2,
+            "arbitrary_profile": [
+              2,
+              3,
+              2
+            ],
+            "persistent_bit_gap": false,
+            "quotient_persistent_bits": 2,
+            "quotient_profile": [
+              3,
+              2,
+              2
+            ],
+            "rule": 3
+          }
+        },
+        "pair/full": {
+          "any_gap_count": 0,
+          "any_gap_rules": [],
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": null
+        },
+        "parity/parity": {
+          "any_gap_count": 14,
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": {
+            "arbitrary_persistent_bits": 2,
+            "arbitrary_profile": [
+              3,
+              3,
+              2
+            ],
+            "persistent_bit_gap": false,
+            "quotient_persistent_bits": 2,
+            "quotient_profile": [
+              4,
+              3,
+              2
+            ],
+            "rule": 37
+          }
+        }
+      },
+      "checks": 1024,
+      "description": {
+        "env_name": "delay_right_to_left",
+        "h": 2,
+        "initial_mode": "all",
+        "kind": "simple_feedback",
+        "observation_modes": "selected 4 modes",
+        "w": 2
+      },
+      "h": 2,
+      "mode_pair_count": 4,
+      "name": "feedback_w2_h2_delay_right_to_left",
+      "rule_count": 256,
+      "w": 2
+    },
+    "feedback_w2_h2_memoryless_cross": {
+      "any_gap_count": 0,
+      "bit_gap_count": 0,
+      "by_mode": {
+        "none/full": {
+          "any_gap_count": 0,
+          "any_gap_rules": [],
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": null
+        },
+        "none/parity": {
+          "any_gap_count": 0,
+          "any_gap_rules": [],
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": null
+        },
+        "pair/full": {
+          "any_gap_count": 0,
+          "any_gap_rules": [],
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": null
+        },
+        "parity/parity": {
+          "any_gap_count": 0,
+          "any_gap_rules": [],
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": null
+        }
+      },
+      "checks": 1024,
+      "description": {
+        "env_name": "memoryless_cross",
+        "h": 2,
+        "initial_mode": "all",
+        "kind": "simple_feedback",
+        "observation_modes": "selected 4 modes",
+        "w": 2
+      },
+      "h": 2,
+      "mode_pair_count": 4,
+      "name": "feedback_w2_h2_memoryless_cross",
+      "rule_count": 256,
+      "w": 2
+    },
+    "feedback_w2_h2_memoryless_left_to_right": {
+      "any_gap_count": 48,
+      "bit_gap_count": 0,
+      "by_mode": {
+        "none/full": {
+          "any_gap_count": 32,
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": {
+            "arbitrary_persistent_bits": 1,
+            "arbitrary_profile": [
+              1,
+              2,
+              2
+            ],
+            "persistent_bit_gap": false,
+            "quotient_persistent_bits": 1,
+            "quotient_profile": [
+              2,
+              2,
+              2
+            ],
+            "rule": 6
+          }
+        },
+        "none/parity": {
+          "any_gap_count": 16,
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": {
+            "arbitrary_persistent_bits": 1,
+            "arbitrary_profile": [
+              1,
+              2,
+              2
+            ],
+            "persistent_bit_gap": false,
+            "quotient_persistent_bits": 1,
+            "quotient_profile": [
+              2,
+              2,
+              2
+            ],
+            "rule": 6
+          }
+        },
+        "pair/full": {
+          "any_gap_count": 0,
+          "any_gap_rules": [],
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": null
+        },
+        "parity/parity": {
+          "any_gap_count": 0,
+          "any_gap_rules": [],
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": null
+        }
+      },
+      "checks": 1024,
+      "description": {
+        "env_name": "memoryless_left_to_right",
+        "h": 2,
+        "initial_mode": "all",
+        "kind": "simple_feedback",
+        "observation_modes": "selected 4 modes",
+        "w": 2
+      },
+      "h": 2,
+      "mode_pair_count": 4,
+      "name": "feedback_w2_h2_memoryless_left_to_right",
+      "rule_count": 256,
+      "w": 2
+    },
+    "feedback_w2_h2_memoryless_parity_same": {
+      "any_gap_count": 128,
+      "bit_gap_count": 0,
+      "by_mode": {
+        "none/full": {
+          "any_gap_count": 64,
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": {
+            "arbitrary_persistent_bits": 1,
+            "arbitrary_profile": [
+              1,
+              2,
+              2
+            ],
+            "persistent_bit_gap": false,
+            "quotient_persistent_bits": 1,
+            "quotient_profile": [
+              2,
+              2,
+              2
+            ],
+            "rule": 8
+          }
+        },
+        "none/parity": {
+          "any_gap_count": 64,
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": {
+            "arbitrary_persistent_bits": 1,
+            "arbitrary_profile": [
+              1,
+              2,
+              2
+            ],
+            "persistent_bit_gap": false,
+            "quotient_persistent_bits": 1,
+            "quotient_profile": [
+              2,
+              2,
+              2
+            ],
+            "rule": 8
+          }
+        },
+        "pair/full": {
+          "any_gap_count": 0,
+          "any_gap_rules": [],
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": null
+        },
+        "parity/parity": {
+          "any_gap_count": 0,
+          "any_gap_rules": [],
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": null
+        }
+      },
+      "checks": 1024,
+      "description": {
+        "env_name": "memoryless_parity_same",
+        "h": 2,
+        "initial_mode": "all",
+        "kind": "simple_feedback",
+        "observation_modes": "selected 4 modes",
+        "w": 2
+      },
+      "h": 2,
+      "mode_pair_count": 4,
+      "name": "feedback_w2_h2_memoryless_parity_same",
+      "rule_count": 256,
+      "w": 2
+    },
+    "feedback_w2_h2_parity_same_memory": {
+      "any_gap_count": 307,
+      "bit_gap_count": 46,
+      "by_mode": {
+        "none/full": {
+          "any_gap_count": 183,
+          "bit_gap_count": 8,
+          "bit_gap_example": {
+            "arbitrary_persistent_bits": 1,
+            "arbitrary_profile": [
+              1,
+              2,
+              2
+            ],
+            "quotient_persistent_bits": 2,
+            "quotient_profile": [
+              3,
+              2,
+              2
+            ],
+            "rule": 22
+          },
+          "bit_gap_rules": [
+            22,
+            104,
+            108,
+            126,
+            129,
+            147,
+            151,
+            233
+          ],
+          "example": {
+            "arbitrary_persistent_bits": 2,
+            "arbitrary_profile": [
+              2,
+              3,
+              3
+            ],
+            "persistent_bit_gap": false,
+            "quotient_persistent_bits": 2,
+            "quotient_profile": [
+              3,
+              2,
+              3
+            ],
+            "rule": 2
+          }
+        },
+        "none/parity": {
+          "any_gap_count": 124,
+          "bit_gap_count": 38,
+          "bit_gap_example": {
+            "arbitrary_persistent_bits": 1,
+            "arbitrary_profile": [
+              2,
+              2,
+              2
+            ],
+            "quotient_persistent_bits": 2,
+            "quotient_profile": [
+              3,
+              2,
+              2
+            ],
+            "rule": 25
+          },
+          "bit_gap_rules": [
+            25,
+            26,
+            30,
+            41,
+            45,
+            47,
+            61,
+            62,
+            67,
+            82,
+            86,
+            97,
+            101,
+            103,
+            117,
+            118,
+            138,
+            140,
+            152,
+            155,
+            158,
+            166,
+            167,
+            180,
+            181,
+            186,
+            188,
+            194,
+            196,
+            206,
+            207,
+            208,
+            211,
+            214,
+            220,
+            221,
+            230,
+            242
+          ],
+          "example": {
+            "arbitrary_persistent_bits": 2,
+            "arbitrary_profile": [
+              2,
+              3,
+              2
+            ],
+            "persistent_bit_gap": false,
+            "quotient_persistent_bits": 2,
+            "quotient_profile": [
+              3,
+              2,
+              2
+            ],
+            "rule": 2
+          }
+        },
+        "pair/full": {
+          "any_gap_count": 0,
+          "any_gap_rules": [],
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": null
+        },
+        "parity/parity": {
+          "any_gap_count": 0,
+          "any_gap_rules": [],
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": null
+        }
+      },
+      "checks": 1024,
+      "description": {
+        "env_name": "parity_same_memory",
+        "h": 2,
+        "initial_mode": "all",
+        "kind": "simple_feedback",
+        "observation_modes": "selected 4 modes",
+        "w": 2
+      },
+      "h": 2,
+      "mode_pair_count": 4,
+      "name": "feedback_w2_h2_parity_same_memory",
+      "rule_count": 256,
+      "w": 2
+    },
+    "h1_ring_w2_N4_all": {
+      "any_gap_count": 0,
+      "bit_gap_count": 0,
+      "by_mode": {
+        "left/full": {
+          "any_gap_count": 0,
+          "any_gap_rules": [],
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": null
+        },
+        "none/parity": {
+          "any_gap_count": 0,
+          "any_gap_rules": [],
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": null
+        }
+      },
+      "checks": 512,
+      "description": {
+        "N": 4,
+        "h": 1,
+        "initial_mode": "all",
+        "kind": "periodic_ring",
+        "observation_modes": "selected 2 modes",
+        "w": 2
+      },
+      "h": 1,
+      "mode_pair_count": 2,
+      "name": "h1_ring_w2_N4_all",
+      "rule_count": 256,
+      "w": 2
+    },
+    "h1_ring_w3_N4_all": {
+      "any_gap_count": 0,
+      "bit_gap_count": 0,
+      "by_mode": {
+        "left/full": {
+          "any_gap_count": 0,
+          "any_gap_rules": [],
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": null
+        },
+        "none/parity": {
+          "any_gap_count": 0,
+          "any_gap_rules": [],
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": null
+        }
+      },
+      "checks": 512,
+      "description": {
+        "N": 4,
+        "h": 1,
+        "initial_mode": "all",
+        "kind": "periodic_ring",
+        "observation_modes": "selected 2 modes",
+        "w": 3
+      },
+      "h": 1,
+      "mode_pair_count": 2,
+      "name": "h1_ring_w3_N4_all",
+      "rule_count": 256,
+      "w": 3
+    },
+    "open_w2_h2_total_input": {
+      "any_gap_count": 0,
+      "bit_gap_count": 0,
+      "by_mode": {
+        "left/full": {
+          "any_gap_count": 0,
+          "any_gap_rules": [],
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": null
+        },
+        "none/full": {
+          "any_gap_count": 0,
+          "any_gap_rules": [],
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": null
+        },
+        "none/parity": {
+          "any_gap_count": 0,
+          "any_gap_rules": [],
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": null
+        },
+        "none/site0": {
+          "any_gap_count": 0,
+          "any_gap_rules": [],
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": null
+        },
+        "pair/full": {
+          "any_gap_count": 0,
+          "any_gap_rules": [],
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": null
+        },
+        "pair/parity": {
+          "any_gap_count": 0,
+          "any_gap_rules": [],
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": null
+        }
+      },
+      "checks": 1536,
+      "description": {
+        "boundary_alphabet": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "cartesian": true,
+        "h": 2,
+        "initial_states": "all",
+        "kind": "open_block",
+        "w": 2
+      },
+      "h": 2,
+      "mode_pair_count": 6,
+      "name": "open_w2_h2_total_input",
+      "rule_count": 256,
+      "w": 2
+    },
+    "ring_w2_h2_N4_all": {
+      "any_gap_count": 824,
+      "bit_gap_count": 254,
+      "by_mode": {
+        "left/full": {
+          "any_gap_count": 24,
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": {
+            "arbitrary_persistent_bits": 2,
+            "arbitrary_profile": [
+              3,
+              3,
+              4
+            ],
+            "persistent_bit_gap": false,
+            "quotient_persistent_bits": 2,
+            "quotient_profile": [
+              4,
+              3,
+              4
+            ],
+            "rule": 7
+          }
+        },
+        "left/none": {
+          "any_gap_count": 0,
+          "any_gap_rules": [],
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": null
+        },
+        "left/parity": {
+          "any_gap_count": 22,
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": {
+            "arbitrary_persistent_bits": 2,
+            "arbitrary_profile": [
+              3,
+              3,
+              2
+            ],
+            "persistent_bit_gap": false,
+            "quotient_persistent_bits": 2,
+            "quotient_profile": [
+              4,
+              3,
+              2
+            ],
+            "rule": 7
+          }
+        },
+        "left/site0": {
+          "any_gap_count": 22,
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": {
+            "arbitrary_persistent_bits": 2,
+            "arbitrary_profile": [
+              3,
+              3,
+              2
+            ],
+            "persistent_bit_gap": false,
+            "quotient_persistent_bits": 2,
+            "quotient_profile": [
+              4,
+              3,
+              2
+            ],
+            "rule": 7
+          }
+        },
+        "left/siteR": {
+          "any_gap_count": 20,
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": {
+            "arbitrary_persistent_bits": 2,
+            "arbitrary_profile": [
+              3,
+              3,
+              2
+            ],
+            "persistent_bit_gap": false,
+            "quotient_persistent_bits": 2,
+            "quotient_profile": [
+              4,
+              3,
+              2
+            ],
+            "rule": 11
+          }
+        },
+        "none/full": {
+          "any_gap_count": 160,
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": {
+            "arbitrary_persistent_bits": 2,
+            "arbitrary_profile": [
+              3,
+              3,
+              4
+            ],
+            "persistent_bit_gap": false,
+            "quotient_persistent_bits": 2,
+            "quotient_profile": [
+              4,
+              3,
+              4
+            ],
+            "rule": 6
+          }
+        },
+        "none/none": {
+          "any_gap_count": 0,
+          "any_gap_rules": [],
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": null
+        },
+        "none/parity": {
+          "any_gap_count": 158,
+          "bit_gap_count": 86,
+          "bit_gap_example": {
+            "arbitrary_persistent_bits": 1,
+            "arbitrary_profile": [
+              2,
+              2,
+              2
+            ],
+            "quotient_persistent_bits": 2,
+            "quotient_profile": [
+              4,
+              3,
+              2
+            ],
+            "rule": 6
+          },
+          "bit_gap_rules": [
+            6,
+            7,
+            13,
+            18,
+            20,
+            21,
+            24,
+            26,
+            29,
+            31,
+            32,
+            38,
+            41,
+            46,
+            50,
+            52,
+            56,
+            57,
+            66,
+            69,
+            71,
+            72,
+            73,
+            78,
+            79,
+            82,
+            87,
+            92,
+            93,
+            94,
+            97,
+            98,
+            99,
+            107,
+            108,
+            109,
+            110,
+            116,
+            121,
+            124,
+            132,
+            133,
+            134,
+            137,
+            139,
+            141,
+            146,
+            148,
+            152,
+            155,
+            156,
+            158,
+            159,
+            164,
+            167,
+            168,
+            179,
+            181,
+            182,
+            183,
+            184,
+            185,
+            188,
+            189,
+            193,
+            194,
+            197,
+            198,
+            200,
+            201,
+            209,
+            211,
+            214,
+            215,
+            218,
+            222,
+            224,
+            226,
+            227,
+            230,
+            231,
+            234,
+            236,
+            237,
+            248,
+            251
+          ],
+          "example": {
+            "arbitrary_persistent_bits": 2,
+            "arbitrary_profile": [
+              3,
+              2,
+              2
+            ],
+            "persistent_bit_gap": false,
+            "quotient_persistent_bits": 2,
+            "quotient_profile": [
+              3,
+              3,
+              2
+            ],
+            "rule": 3
+          }
+        },
+        "none/site0": {
+          "any_gap_count": 162,
+          "bit_gap_count": 84,
+          "bit_gap_example": {
+            "arbitrary_persistent_bits": 1,
+            "arbitrary_profile": [
+              2,
+              2,
+              2
+            ],
+            "quotient_persistent_bits": 2,
+            "quotient_profile": [
+              3,
+              2,
+              2
+            ],
+            "rule": 7
+          },
+          "bit_gap_rules": [
+            7,
+            11,
+            13,
+            18,
+            24,
+            26,
+            27,
+            29,
+            30,
+            31,
+            33,
+            38,
+            39,
+            41,
+            43,
+            44,
+            46,
+            47,
+            56,
+            57,
+            62,
+            66,
+            70,
+            71,
+            72,
+            74,
+            79,
+            82,
+            86,
+            88,
+            94,
+            96,
+            99,
+            104,
+            106,
+            107,
+            113,
+            116,
+            120,
+            123,
+            131,
+            132,
+            133,
+            135,
+            139,
+            142,
+            146,
+            149,
+            152,
+            154,
+            155,
+            156,
+            157,
+            166,
+            167,
+            169,
+            173,
+            180,
+            181,
+            182,
+            183,
+            184,
+            188,
+            189,
+            194,
+            198,
+            203,
+            209,
+            210,
+            212,
+            216,
+            222,
+            224,
+            225,
+            226,
+            227,
+            228,
+            229,
+            230,
+            231,
+            233,
+            237,
+            248,
+            249
+          ],
+          "example": {
+            "arbitrary_persistent_bits": 2,
+            "arbitrary_profile": [
+              3,
+              2,
+              2
+            ],
+            "persistent_bit_gap": false,
+            "quotient_persistent_bits": 2,
+            "quotient_profile": [
+              4,
+              2,
+              2
+            ],
+            "rule": 6
+          }
+        },
+        "none/siteR": {
+          "any_gap_count": 162,
+          "bit_gap_count": 84,
+          "bit_gap_example": {
+            "arbitrary_persistent_bits": 1,
+            "arbitrary_profile": [
+              2,
+              2,
+              2
+            ],
+            "quotient_persistent_bits": 2,
+            "quotient_profile": [
+              3,
+              2,
+              2
+            ],
+            "rule": 18
+          },
+          "bit_gap_rules": [
+            18,
+            21,
+            24,
+            26,
+            28,
+            29,
+            30,
+            33,
+            40,
+            43,
+            46,
+            52,
+            53,
+            57,
+            66,
+            69,
+            71,
+            72,
+            74,
+            81,
+            82,
+            83,
+            86,
+            87,
+            88,
+            93,
+            94,
+            97,
+            98,
+            99,
+            100,
+            104,
+            106,
+            113,
+            116,
+            117,
+            118,
+            120,
+            121,
+            123,
+            132,
+            133,
+            135,
+            139,
+            142,
+            145,
+            146,
+            149,
+            152,
+            154,
+            156,
+            166,
+            167,
+            168,
+            169,
+            172,
+            173,
+            180,
+            181,
+            182,
+            183,
+            184,
+            185,
+            188,
+            189,
+            194,
+            198,
+            199,
+            202,
+            209,
+            210,
+            211,
+            212,
+            217,
+            222,
+            225,
+            226,
+            229,
+            230,
+            231,
+            233,
+            234,
+            235,
+            237
+          ],
+          "example": {
+            "arbitrary_persistent_bits": 2,
+            "arbitrary_profile": [
+              2,
+              3,
+              2
+            ],
+            "persistent_bit_gap": false,
+            "quotient_persistent_bits": 2,
+            "quotient_profile": [
+              4,
+              3,
+              2
+            ],
+            "rule": 6
+          }
+        },
+        "pair/full": {
+          "any_gap_count": 0,
+          "any_gap_rules": [],
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": null
+        },
+        "pair/none": {
+          "any_gap_count": 0,
+          "any_gap_rules": [],
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": null
+        },
+        "pair/parity": {
+          "any_gap_count": 0,
+          "any_gap_rules": [],
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": null
+        },
+        "pair/site0": {
+          "any_gap_count": 0,
+          "any_gap_rules": [],
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": null
+        },
+        "pair/siteR": {
+          "any_gap_count": 0,
+          "any_gap_rules": [],
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": null
+        },
+        "parity/full": {
+          "any_gap_count": 2,
+          "any_gap_rules": [
+            94,
+            133
+          ],
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": {
+            "arbitrary_persistent_bits": 2,
+            "arbitrary_profile": [
+              3,
+              3,
+              3
+            ],
+            "persistent_bit_gap": false,
+            "quotient_persistent_bits": 2,
+            "quotient_profile": [
+              4,
+              3,
+              3
+            ],
+            "rule": 94
+          }
+        },
+        "parity/none": {
+          "any_gap_count": 0,
+          "any_gap_rules": [],
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": null
+        },
+        "parity/parity": {
+          "any_gap_count": 0,
+          "any_gap_rules": [],
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": null
+        },
+        "parity/site0": {
+          "any_gap_count": 2,
+          "any_gap_rules": [
+            94,
+            133
+          ],
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": {
+            "arbitrary_persistent_bits": 2,
+            "arbitrary_profile": [
+              3,
+              3,
+              2
+            ],
+            "persistent_bit_gap": false,
+            "quotient_persistent_bits": 2,
+            "quotient_profile": [
+              4,
+              3,
+              2
+            ],
+            "rule": 94
+          }
+        },
+        "parity/siteR": {
+          "any_gap_count": 2,
+          "any_gap_rules": [
+            94,
+            133
+          ],
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": {
+            "arbitrary_persistent_bits": 2,
+            "arbitrary_profile": [
+              3,
+              3,
+              2
+            ],
+            "persistent_bit_gap": false,
+            "quotient_persistent_bits": 2,
+            "quotient_profile": [
+              4,
+              3,
+              2
+            ],
+            "rule": 94
+          }
+        },
+        "right/full": {
+          "any_gap_count": 24,
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": {
+            "arbitrary_persistent_bits": 2,
+            "arbitrary_profile": [
+              3,
+              3,
+              4
+            ],
+            "persistent_bit_gap": false,
+            "quotient_persistent_bits": 2,
+            "quotient_profile": [
+              4,
+              3,
+              4
+            ],
+            "rule": 21
+          }
+        },
+        "right/none": {
+          "any_gap_count": 0,
+          "any_gap_rules": [],
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": null
+        },
+        "right/parity": {
+          "any_gap_count": 22,
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": {
+            "arbitrary_persistent_bits": 2,
+            "arbitrary_profile": [
+              3,
+              3,
+              2
+            ],
+            "persistent_bit_gap": false,
+            "quotient_persistent_bits": 2,
+            "quotient_profile": [
+              4,
+              3,
+              2
+            ],
+            "rule": 21
+          }
+        },
+        "right/site0": {
+          "any_gap_count": 20,
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": {
+            "arbitrary_persistent_bits": 2,
+            "arbitrary_profile": [
+              3,
+              4,
+              2
+            ],
+            "persistent_bit_gap": false,
+            "quotient_persistent_bits": 2,
+            "quotient_profile": [
+              4,
+              4,
+              2
+            ],
+            "rule": 38
+          }
+        },
+        "right/siteR": {
+          "any_gap_count": 22,
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": {
+            "arbitrary_persistent_bits": 2,
+            "arbitrary_profile": [
+              3,
+              3,
+              2
+            ],
+            "persistent_bit_gap": false,
+            "quotient_persistent_bits": 2,
+            "quotient_profile": [
+              4,
+              3,
+              2
+            ],
+            "rule": 21
+          }
+        }
+      },
+      "checks": 6400,
+      "description": {
+        "N": 4,
+        "h": 2,
+        "homogeneous": true,
+        "initial_mode": "all",
+        "kind": "periodic_ring",
+        "observation_modes": "all 25 open trace/final combinations",
+        "pos": 0,
+        "w": 2
+      },
+      "h": 2,
+      "mode_pair_count": 25,
+      "name": "ring_w2_h2_N4_all",
+      "rule_count": 256,
+      "w": 2
+    },
+    "ring_w2_h2_N4_ext_zero": {
+      "any_gap_count": 138,
+      "bit_gap_count": 14,
+      "by_mode": {
+        "left/full": {
+          "any_gap_count": 7,
+          "bit_gap_count": 1,
+          "bit_gap_example": {
+            "arbitrary_persistent_bits": 1,
+            "arbitrary_profile": [
+              2,
+              2,
+              2
+            ],
+            "quotient_persistent_bits": 2,
+            "quotient_profile": [
+              3,
+              2,
+              2
+            ],
+            "rule": 207
+          },
+          "bit_gap_rules": [
+            207
+          ],
+          "example": {
+            "arbitrary_persistent_bits": 2,
+            "arbitrary_profile": [
+              3,
+              3,
+              3
+            ],
+            "persistent_bit_gap": false,
+            "quotient_persistent_bits": 2,
+            "quotient_profile": [
+              4,
+              3,
+              3
+            ],
+            "rule": 75
+          }
+        },
+        "left/none": {
+          "any_gap_count": 0,
+          "any_gap_rules": [],
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": null
+        },
+        "left/parity": {
+          "any_gap_count": 4,
+          "any_gap_rules": [
+            79,
+            203,
+            207,
+            235
+          ],
+          "bit_gap_count": 2,
+          "bit_gap_example": {
+            "arbitrary_persistent_bits": 1,
+            "arbitrary_profile": [
+              2,
+              2,
+              2
+            ],
+            "quotient_persistent_bits": 2,
+            "quotient_profile": [
+              3,
+              2,
+              2
+            ],
+            "rule": 79
+          },
+          "bit_gap_rules": [
+            79,
+            207
+          ],
+          "example": {
+            "arbitrary_persistent_bits": 1,
+            "arbitrary_profile": [
+              2,
+              2,
+              2
+            ],
+            "persistent_bit_gap": true,
+            "quotient_persistent_bits": 2,
+            "quotient_profile": [
+              3,
+              2,
+              2
+            ],
+            "rule": 79
+          }
+        },
+        "left/site0": {
+          "any_gap_count": 4,
+          "any_gap_rules": [
+            75,
+            79,
+            107,
+            111
+          ],
+          "bit_gap_count": 2,
+          "bit_gap_example": {
+            "arbitrary_persistent_bits": 1,
+            "arbitrary_profile": [
+              2,
+              2,
+              2
+            ],
+            "quotient_persistent_bits": 2,
+            "quotient_profile": [
+              3,
+              2,
+              2
+            ],
+            "rule": 79
+          },
+          "bit_gap_rules": [
+            79,
+            111
+          ],
+          "example": {
+            "arbitrary_persistent_bits": 2,
+            "arbitrary_profile": [
+              3,
+              3,
+              2
+            ],
+            "persistent_bit_gap": false,
+            "quotient_persistent_bits": 2,
+            "quotient_profile": [
+              4,
+              3,
+              2
+            ],
+            "rule": 75
+          }
+        },
+        "left/siteR": {
+          "any_gap_count": 6,
+          "bit_gap_count": 2,
+          "bit_gap_example": {
+            "arbitrary_persistent_bits": 1,
+            "arbitrary_profile": [
+              2,
+              2,
+              2
+            ],
+            "quotient_persistent_bits": 2,
+            "quotient_profile": [
+              3,
+              2,
+              2
+            ],
+            "rule": 111
+          },
+          "bit_gap_rules": [
+            111,
+            207
+          ],
+          "example": {
+            "arbitrary_persistent_bits": 2,
+            "arbitrary_profile": [
+              3,
+              3,
+              2
+            ],
+            "persistent_bit_gap": false,
+            "quotient_persistent_bits": 2,
+            "quotient_profile": [
+              4,
+              3,
+              2
+            ],
+            "rule": 75
+          }
+        },
+        "none/full": {
+          "any_gap_count": 0,
+          "any_gap_rules": [],
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": null
+        },
+        "none/none": {
+          "any_gap_count": 0,
+          "any_gap_rules": [],
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": null
+        },
+        "none/parity": {
+          "any_gap_count": 0,
+          "any_gap_rules": [],
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": null
+        },
+        "none/site0": {
+          "any_gap_count": 0,
+          "any_gap_rules": [],
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": null
+        },
+        "none/siteR": {
+          "any_gap_count": 0,
+          "any_gap_rules": [],
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": null
+        },
+        "pair/full": {
+          "any_gap_count": 0,
+          "any_gap_rules": [],
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": null
+        },
+        "pair/none": {
+          "any_gap_count": 0,
+          "any_gap_rules": [],
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": null
+        },
+        "pair/parity": {
+          "any_gap_count": 0,
+          "any_gap_rules": [],
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": null
+        },
+        "pair/site0": {
+          "any_gap_count": 0,
+          "any_gap_rules": [],
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": null
+        },
+        "pair/siteR": {
+          "any_gap_count": 0,
+          "any_gap_rules": [],
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": null
+        },
+        "parity/full": {
+          "any_gap_count": 32,
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": {
+            "arbitrary_persistent_bits": 2,
+            "arbitrary_profile": [
+              3,
+              3,
+              2
+            ],
+            "persistent_bit_gap": false,
+            "quotient_persistent_bits": 2,
+            "quotient_profile": [
+              4,
+              3,
+              2
+            ],
+            "rule": 3
+          }
+        },
+        "parity/none": {
+          "any_gap_count": 0,
+          "any_gap_rules": [],
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": null
+        },
+        "parity/parity": {
+          "any_gap_count": 16,
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": {
+            "arbitrary_persistent_bits": 2,
+            "arbitrary_profile": [
+              3,
+              3,
+              2
+            ],
+            "persistent_bit_gap": false,
+            "quotient_persistent_bits": 2,
+            "quotient_profile": [
+              4,
+              3,
+              2
+            ],
+            "rule": 3
+          }
+        },
+        "parity/site0": {
+          "any_gap_count": 24,
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": {
+            "arbitrary_persistent_bits": 2,
+            "arbitrary_profile": [
+              3,
+              3,
+              2
+            ],
+            "persistent_bit_gap": false,
+            "quotient_persistent_bits": 2,
+            "quotient_profile": [
+              4,
+              3,
+              2
+            ],
+            "rule": 17
+          }
+        },
+        "parity/siteR": {
+          "any_gap_count": 24,
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": {
+            "arbitrary_persistent_bits": 2,
+            "arbitrary_profile": [
+              3,
+              3,
+              2
+            ],
+            "persistent_bit_gap": false,
+            "quotient_persistent_bits": 2,
+            "quotient_profile": [
+              4,
+              3,
+              2
+            ],
+            "rule": 3
+          }
+        },
+        "right/full": {
+          "any_gap_count": 7,
+          "bit_gap_count": 1,
+          "bit_gap_example": {
+            "arbitrary_persistent_bits": 1,
+            "arbitrary_profile": [
+              2,
+              2,
+              2
+            ],
+            "quotient_persistent_bits": 2,
+            "quotient_profile": [
+              3,
+              2,
+              2
+            ],
+            "rule": 221
+          },
+          "bit_gap_rules": [
+            221
+          ],
+          "example": {
+            "arbitrary_persistent_bits": 2,
+            "arbitrary_profile": [
+              3,
+              3,
+              3
+            ],
+            "persistent_bit_gap": false,
+            "quotient_persistent_bits": 2,
+            "quotient_profile": [
+              4,
+              3,
+              3
+            ],
+            "rule": 89
+          }
+        },
+        "right/none": {
+          "any_gap_count": 0,
+          "any_gap_rules": [],
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": null
+        },
+        "right/parity": {
+          "any_gap_count": 4,
+          "any_gap_rules": [
+            93,
+            217,
+            221,
+            249
+          ],
+          "bit_gap_count": 2,
+          "bit_gap_example": {
+            "arbitrary_persistent_bits": 1,
+            "arbitrary_profile": [
+              2,
+              2,
+              2
+            ],
+            "quotient_persistent_bits": 2,
+            "quotient_profile": [
+              3,
+              2,
+              2
+            ],
+            "rule": 93
+          },
+          "bit_gap_rules": [
+            93,
+            221
+          ],
+          "example": {
+            "arbitrary_persistent_bits": 1,
+            "arbitrary_profile": [
+              2,
+              2,
+              2
+            ],
+            "persistent_bit_gap": true,
+            "quotient_persistent_bits": 2,
+            "quotient_profile": [
+              3,
+              2,
+              2
+            ],
+            "rule": 93
+          }
+        },
+        "right/site0": {
+          "any_gap_count": 6,
+          "bit_gap_count": 2,
+          "bit_gap_example": {
+            "arbitrary_persistent_bits": 1,
+            "arbitrary_profile": [
+              2,
+              2,
+              2
+            ],
+            "quotient_persistent_bits": 2,
+            "quotient_profile": [
+              3,
+              2,
+              2
+            ],
+            "rule": 125
+          },
+          "bit_gap_rules": [
+            125,
+            221
+          ],
+          "example": {
+            "arbitrary_persistent_bits": 2,
+            "arbitrary_profile": [
+              3,
+              3,
+              2
+            ],
+            "persistent_bit_gap": false,
+            "quotient_persistent_bits": 2,
+            "quotient_profile": [
+              4,
+              3,
+              2
+            ],
+            "rule": 89
+          }
+        },
+        "right/siteR": {
+          "any_gap_count": 4,
+          "any_gap_rules": [
+            89,
+            93,
+            121,
+            125
+          ],
+          "bit_gap_count": 2,
+          "bit_gap_example": {
+            "arbitrary_persistent_bits": 1,
+            "arbitrary_profile": [
+              2,
+              2,
+              2
+            ],
+            "quotient_persistent_bits": 2,
+            "quotient_profile": [
+              3,
+              2,
+              2
+            ],
+            "rule": 93
+          },
+          "bit_gap_rules": [
+            93,
+            125
+          ],
+          "example": {
+            "arbitrary_persistent_bits": 2,
+            "arbitrary_profile": [
+              3,
+              3,
+              2
+            ],
+            "persistent_bit_gap": false,
+            "quotient_persistent_bits": 2,
+            "quotient_profile": [
+              4,
+              3,
+              2
+            ],
+            "rule": 89
+          }
+        }
+      },
+      "checks": 6400,
+      "description": {
+        "N": 4,
+        "h": 2,
+        "homogeneous": true,
+        "initial_mode": "ext_zero",
+        "kind": "periodic_ring",
+        "observation_modes": "all 25 open trace/final combinations",
+        "pos": 0,
+        "w": 2
+      },
+      "h": 2,
+      "mode_pair_count": 25,
+      "name": "ring_w2_h2_N4_ext_zero",
+      "rule_count": 256,
+      "w": 2
+    },
+    "ring_w2_h2_N5_all": {
+      "any_gap_count": 620,
+      "bit_gap_count": 40,
+      "by_mode": {
+        "left/full": {
+          "any_gap_count": 8,
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": {
+            "arbitrary_persistent_bits": 2,
+            "arbitrary_profile": [
+              3,
+              4,
+              4
+            ],
+            "persistent_bit_gap": false,
+            "quotient_persistent_bits": 2,
+            "quotient_profile": [
+              4,
+              4,
+              4
+            ],
+            "rule": 11
+          }
+        },
+        "left/none": {
+          "any_gap_count": 0,
+          "any_gap_rules": [],
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": null
+        },
+        "left/parity": {
+          "any_gap_count": 16,
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": {
+            "arbitrary_persistent_bits": 2,
+            "arbitrary_profile": [
+              3,
+              4,
+              2
+            ],
+            "persistent_bit_gap": false,
+            "quotient_persistent_bits": 2,
+            "quotient_profile": [
+              4,
+              4,
+              2
+            ],
+            "rule": 11
+          }
+        },
+        "left/site0": {
+          "any_gap_count": 26,
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": {
+            "arbitrary_persistent_bits": 2,
+            "arbitrary_profile": [
+              3,
+              3,
+              2
+            ],
+            "persistent_bit_gap": false,
+            "quotient_persistent_bits": 2,
+            "quotient_profile": [
+              4,
+              3,
+              2
+            ],
+            "rule": 11
+          }
+        },
+        "left/siteR": {
+          "any_gap_count": 14,
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": {
+            "arbitrary_persistent_bits": 2,
+            "arbitrary_profile": [
+              3,
+              3,
+              2
+            ],
+            "persistent_bit_gap": false,
+            "quotient_persistent_bits": 2,
+            "quotient_profile": [
+              4,
+              3,
+              2
+            ],
+            "rule": 7
+          }
+        },
+        "none/full": {
+          "any_gap_count": 64,
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": {
+            "arbitrary_persistent_bits": 2,
+            "arbitrary_profile": [
+              3,
+              3,
+              4
+            ],
+            "persistent_bit_gap": false,
+            "quotient_persistent_bits": 2,
+            "quotient_profile": [
+              4,
+              4,
+              4
+            ],
+            "rule": 7
+          }
+        },
+        "none/none": {
+          "any_gap_count": 0,
+          "any_gap_rules": [],
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": null
+        },
+        "none/parity": {
+          "any_gap_count": 156,
+          "bit_gap_count": 12,
+          "bit_gap_example": {
+            "arbitrary_persistent_bits": 1,
+            "arbitrary_profile": [
+              1,
+              2,
+              2
+            ],
+            "quotient_persistent_bits": 2,
+            "quotient_profile": [
+              3,
+              2,
+              2
+            ],
+            "rule": 22
+          },
+          "bit_gap_rules": [
+            22,
+            32,
+            33,
+            50,
+            104,
+            122,
+            123,
+            151,
+            161,
+            179,
+            233,
+            251
+          ],
+          "example": {
+            "arbitrary_persistent_bits": 2,
+            "arbitrary_profile": [
+              2,
+              3,
+              2
+            ],
+            "persistent_bit_gap": false,
+            "quotient_persistent_bits": 2,
+            "quotient_profile": [
+              4,
+              3,
+              2
+            ],
+            "rule": 6
+          }
+        },
+        "none/site0": {
+          "any_gap_count": 134,
+          "bit_gap_count": 14,
+          "bit_gap_example": {
+            "arbitrary_persistent_bits": 1,
+            "arbitrary_profile": [
+              2,
+              2,
+              2
+            ],
+            "quotient_persistent_bits": 2,
+            "quotient_profile": [
+              3,
+              2,
+              2
+            ],
+            "rule": 11
+          },
+          "bit_gap_rules": [
+            11,
+            24,
+            27,
+            39,
+            47,
+            96,
+            144,
+            176,
+            224,
+            231,
+            242,
+            246,
+            248,
+            249
+          ],
+          "example": {
+            "arbitrary_persistent_bits": 1,
+            "arbitrary_profile": [
+              2,
+              2,
+              2
+            ],
+            "persistent_bit_gap": true,
+            "quotient_persistent_bits": 2,
+            "quotient_profile": [
+              3,
+              2,
+              2
+            ],
+            "rule": 11
+          }
+        },
+        "none/siteR": {
+          "any_gap_count": 134,
+          "bit_gap_count": 14,
+          "bit_gap_example": {
+            "arbitrary_persistent_bits": 1,
+            "arbitrary_profile": [
+              2,
+              2,
+              2
+            ],
+            "quotient_persistent_bits": 2,
+            "quotient_profile": [
+              4,
+              2,
+              2
+            ],
+            "rule": 40
+          },
+          "bit_gap_rules": [
+            40,
+            53,
+            66,
+            81,
+            83,
+            117,
+            130,
+            162,
+            168,
+            186,
+            189,
+            190,
+            234,
+            235
+          ],
+          "example": {
+            "arbitrary_persistent_bits": 2,
+            "arbitrary_profile": [
+              3,
+              3,
+              2
+            ],
+            "persistent_bit_gap": false,
+            "quotient_persistent_bits": 2,
+            "quotient_profile": [
+              4,
+              3,
+              2
+            ],
+            "rule": 6
+          }
+        },
+        "pair/full": {
+          "any_gap_count": 0,
+          "any_gap_rules": [],
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": null
+        },
+        "pair/none": {
+          "any_gap_count": 0,
+          "any_gap_rules": [],
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": null
+        },
+        "pair/parity": {
+          "any_gap_count": 0,
+          "any_gap_rules": [],
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": null
+        },
+        "pair/site0": {
+          "any_gap_count": 0,
+          "any_gap_rules": [],
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": null
+        },
+        "pair/siteR": {
+          "any_gap_count": 0,
+          "any_gap_rules": [],
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": null
+        },
+        "parity/full": {
+          "any_gap_count": 0,
+          "any_gap_rules": [],
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": null
+        },
+        "parity/none": {
+          "any_gap_count": 0,
+          "any_gap_rules": [],
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": null
+        },
+        "parity/parity": {
+          "any_gap_count": 4,
+          "any_gap_rules": [
+            94,
+            122,
+            133,
+            161
+          ],
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": {
+            "arbitrary_persistent_bits": 2,
+            "arbitrary_profile": [
+              3,
+              3,
+              2
+            ],
+            "persistent_bit_gap": false,
+            "quotient_persistent_bits": 2,
+            "quotient_profile": [
+              4,
+              3,
+              2
+            ],
+            "rule": 94
+          }
+        },
+        "parity/site0": {
+          "any_gap_count": 0,
+          "any_gap_rules": [],
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": null
+        },
+        "parity/siteR": {
+          "any_gap_count": 0,
+          "any_gap_rules": [],
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": null
+        },
+        "right/full": {
+          "any_gap_count": 8,
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": {
+            "arbitrary_persistent_bits": 2,
+            "arbitrary_profile": [
+              3,
+              4,
+              4
+            ],
+            "persistent_bit_gap": false,
+            "quotient_persistent_bits": 2,
+            "quotient_profile": [
+              4,
+              3,
+              4
+            ],
+            "rule": 46
+          }
+        },
+        "right/none": {
+          "any_gap_count": 0,
+          "any_gap_rules": [],
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": null
+        },
+        "right/parity": {
+          "any_gap_count": 16,
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": {
+            "arbitrary_persistent_bits": 2,
+            "arbitrary_profile": [
+              3,
+              3,
+              2
+            ],
+            "persistent_bit_gap": false,
+            "quotient_persistent_bits": 2,
+            "quotient_profile": [
+              4,
+              3,
+              2
+            ],
+            "rule": 33
+          }
+        },
+        "right/site0": {
+          "any_gap_count": 14,
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": {
+            "arbitrary_persistent_bits": 2,
+            "arbitrary_profile": [
+              3,
+              3,
+              2
+            ],
+            "persistent_bit_gap": false,
+            "quotient_persistent_bits": 2,
+            "quotient_profile": [
+              4,
+              3,
+              2
+            ],
+            "rule": 21
+          }
+        },
+        "right/siteR": {
+          "any_gap_count": 26,
+          "bit_gap_count": 0,
+          "bit_gap_example": null,
+          "bit_gap_rules": [],
+          "example": {
+            "arbitrary_persistent_bits": 2,
+            "arbitrary_profile": [
+              3,
+              3,
+              2
+            ],
+            "persistent_bit_gap": false,
+            "quotient_persistent_bits": 2,
+            "quotient_profile": [
+              4,
+              3,
+              2
+            ],
+            "rule": 25
+          }
+        }
+      },
+      "checks": 6400,
+      "description": {
+        "N": 5,
+        "h": 2,
+        "homogeneous": true,
+        "initial_mode": "all",
+        "kind": "periodic_ring",
+        "observation_modes": "all 25 open trace/final combinations",
+        "pos": 0,
+        "w": 2
+      },
+      "h": 2,
+      "mode_pair_count": 25,
+      "name": "ring_w2_h2_N5_all",
+      "rule_count": 256,
+      "w": 2
+    }
+  },
+  "spurious_prescribed_candidate": {
+    "N": 4,
+    "coupled_lower_bound": {
+      "min_U0_states": 3,
+      "persistent_bits": 2,
+      "reason": "initial exterior is zero for all x0; x0=1 and x0=3 have the same observed left trace 1 and same initial environment state but different R final full observations (1 vs 3), so they cannot share a U0 state; left-0 group {0,2} is trace-separated from left-1 states, requiring a third U0 state"
+    },
+    "coupled_verification_of_total_extension": {
+      "errors": [
+        "g0=3: observation tuple [1, 1, 1] != region [1, 1, 3]"
+      ],
+      "first_rollout": {
+        "coupled_inputs": [
+          0,
+          3
+        ],
+        "initial_block": 0,
+        "initial_global": 0,
+        "interface_outputs": [
+          0,
+          2
+        ],
+        "region_block_states": [
+          0,
+          3,
+          3
+        ],
+        "region_inputs": [
+          0,
+          3
+        ],
+        "region_observations": [
+          0,
+          1,
+          3
+        ],
+        "replacement_observations": [
+          0,
+          1,
+          3
+        ],
+        "replacement_states": [
+          0,
+          0,
+          1
+        ]
+      },
+      "ok": false,
+      "rollout_count": 4
+    },
+    "final_mode": "full",
+    "h": 2,
+    "initial_mode": "ext_zero",
+    "name": "rule207_ring4_extzero_left_full_prescribed_spurious",
+    "pos": 0,
+    "prescribed_arbitrary": {
+      "class_counts": [
+        2,
+        2,
+        2
+      ],
+      "initial_map": {
+        "0": 0,
+        "1": 1,
+        "2": 0,
+        "3": 1
+      },
+      "persistent_bits": 1,
+      "rollout_check": {
+        "ok": true,
+        "rollout_count": 4
+      },
+      "transition_table": [
+        {
+          "0,0": 0,
+          "1,0": 1
+        },
+        {
+          "0,2": 1,
+          "0,3": 1,
+          "1,2": 1,
+          "1,3": 0
+        }
+      ]
+    },
+    "quotient": {
+      "bruteforce_crosscheck": {
+        "candidate_partition_counts": [
+          4,
+          2,
+          1
+        ],
+        "class_counts": [
+          3,
+          2,
+          2
+        ],
+        "max_class_count": 3,
+        "method": "independent_bruteforce_layer_partition_dp",
+        "optimal_sequence_count": 1,
+        "persistent_bits": 2
+      },
+      "class_counts": [
+        3,
+        2,
+        2
+      ],
+      "class_of": [
+        {
+          "0": 0,
+          "1": 1,
+          "2": 0,
+          "3": 2
+        },
+        {
+          "1": 0,
+          "3": 1
+        },
+        {
+          "1": 0,
+          "3": 1
+        }
+      ],
+      "classes": [
+        [
+          [
+            0,
+            2
+          ],
+          [
+            1
+          ],
+          [
+            3
+          ]
+        ],
+        [
+          [
+            1
+          ],
+          [
+            3
+          ]
+        ],
+        [
+          [
+            1
+          ],
+          [
+            3
+          ]
+        ]
+      ],
+      "persistent_bits": 2,
+      "transition_table": [
+        [
+          {
+            "0": 1
+          },
+          {
+            "0": 0
+          },
+          {
+            "0": 1
+          }
+        ],
+        [
+          {
+            "3": 0
+          },
+          {
+            "2": 1,
+            "3": 1
+          }
+        ]
+      ]
+    },
+    "reachable_states": [
+      [
+        0,
+        1,
+        2,
+        3
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        3
+      ]
+    ],
+    "rule": 207,
+    "trace_modes": [
+      "left",
+      "left"
+    ],
+    "trajectories": [
+      {
+        "inputs": [
+          0,
+          3
+        ],
+        "states": [
+          0,
+          3,
+          3
+        ]
+      },
+      {
+        "inputs": [
+          0,
+          3
+        ],
+        "states": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "inputs": [
+          0,
+          2
+        ],
+        "states": [
+          2,
+          3,
+          3
+        ]
+      },
+      {
+        "inputs": [
+          0,
+          2
+        ],
+        "states": [
+          3,
+          3,
+          3
+        ]
+      }
+    ],
+    "w": 2
+  },
+  "witness": {
+    "N": 4,
+    "baselines": {
+      "complete_observation_ring": {
+        "context": "same ring, trace='pair', final='full'",
+        "prescribed_arbitrary_class_counts": [
+          4,
+          4,
+          4
+        ],
+        "prescribed_arbitrary_persistent_bits": 2,
+        "quotient_class_counts": [
+          4,
+          4,
+          4
+        ],
+        "quotient_persistent_bits": 2,
+        "separation": false
+      },
+      "total_input_open_block": {
+        "context": "open block w=2,h=2 init=all boundary alphabet {0,1,2,3}",
+        "prescribed_arbitrary_class_counts": [
+          4,
+          4,
+          2
+        ],
+        "prescribed_arbitrary_persistent_bits": 2,
+        "quotient_class_counts": [
+          4,
+          4,
+          2
+        ],
+        "quotient_persistent_bits": 2,
+        "separation": false
+      }
+    },
+    "coupled_replacement": {
+      "accounting": {
+        "class_counts": [
+          2,
+          2,
+          2
+        ],
+        "conservative_description_with_lifting_bits": 41,
+        "final_output_storage_bits": 2,
+        "full_state_transition_table_bits_free_alphabet": 32,
+        "initial_encoder_bits": 4,
+        "interface_output_table_bits": 8,
+        "lifting_relation_bits_noninitial": 11,
+        "lifting_relation_pairs_noninitial": 11,
+        "note": "persistent bits are online state width; description bits are separate units; conservative lifting charges a non-functional per-layer relation for layers >=1",
+        "persistent_bits": 1,
+        "standalone_description_bits": 30,
+        "standalone_description_bits_constant_interface_compressed": 22,
+        "trace_output_storage_bits": 0,
+        "transition_table_bits_full_alphabet": 16
+      },
+      "class_counts": [
+        2,
+        2,
+        2
+      ],
+      "exact_coupled_persistent_bits": 1,
+      "final_class_labels": {
+        "0": 0,
+        "1": 1
+      },
+      "initial_map": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 1
+      },
+      "interface_outputs": [
+        {
+          "0": 0,
+          "1": 0
+        },
+        {
+          "0": 0,
+          "1": 0
+        }
+      ],
+      "lifting_relation_pairs": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            0
+          ]
+        ]
+      ],
+      "persistent_bits": 1,
+      "rollout_check": {
+        "errors": [],
+        "initial_global_count": 16,
+        "ok": true,
+        "rollout_count": 16,
+        "rollouts": [
+          {
+            "coupled_inputs": [
+              0,
+              0
+            ],
+            "initial_block": 0,
+            "initial_global": 0,
+            "interface_outputs": [
+              0,
+              0
+            ],
+            "region_block_states": [
+              0,
+              0,
+              0
+            ],
+            "region_inputs": [
+              0,
+              0
+            ],
+            "region_observations": [
+              0,
+              0,
+              0
+            ],
+            "replacement_observations": [
+              0,
+              0,
+              0
+            ],
+            "replacement_states": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "coupled_inputs": [
+              0,
+              0
+            ],
+            "initial_block": 1,
+            "initial_global": 1,
+            "interface_outputs": [
+              0,
+              0
+            ],
+            "region_block_states": [
+              1,
+              1,
+              0
+            ],
+            "region_inputs": [
+              0,
+              2
+            ],
+            "region_observations": [
+              0,
+              0,
+              0
+            ],
+            "replacement_observations": [
+              0,
+              0,
+              0
+            ],
+            "replacement_states": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "coupled_inputs": [
+              0,
+              0
+            ],
+            "initial_block": 2,
+            "initial_global": 2,
+            "interface_outputs": [
+              0,
+              0
+            ],
+            "region_block_states": [
+              2,
+              3,
+              0
+            ],
+            "region_inputs": [
+              0,
+              0
+            ],
+            "region_observations": [
+              0,
+              0,
+              0
+            ],
+            "replacement_observations": [
+              0,
+              0,
+              0
+            ],
+            "replacement_states": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "coupled_inputs": [
+              0,
+              0
+            ],
+            "initial_block": 3,
+            "initial_global": 3,
+            "interface_outputs": [
+              0,
+              0
+            ],
+            "region_block_states": [
+              3,
+              0,
+              0
+            ],
+            "region_inputs": [
+              0,
+              2
+            ],
+            "region_observations": [
+              0,
+              0,
+              0
+            ],
+            "replacement_observations": [
+              0,
+              0,
+              0
+            ],
+            "replacement_states": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "coupled_inputs": [
+              1,
+              1
+            ],
+            "initial_block": 0,
+            "initial_global": 4,
+            "interface_outputs": [
+              0,
+              0
+            ],
+            "region_block_states": [
+              0,
+              2,
+              1
+            ],
+            "region_inputs": [
+              1,
+              1
+            ],
+            "region_observations": [
+              0,
+              0,
+              1
+            ],
+            "replacement_observations": [
+              0,
+              0,
+              1
+            ],
+            "replacement_states": [
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "coupled_inputs": [
+              1,
+              1
+            ],
+            "initial_block": 1,
+            "initial_global": 5,
+            "interface_outputs": [
+              0,
+              0
+            ],
+            "region_block_states": [
+              1,
+              1,
+              1
+            ],
+            "region_inputs": [
+              1,
+              1
+            ],
+            "region_observations": [
+              0,
+              0,
+              1
+            ],
+            "replacement_observations": [
+              0,
+              0,
+              1
+            ],
+            "replacement_states": [
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "coupled_inputs": [
+              1,
+              1
+            ],
+            "initial_block": 2,
+            "initial_global": 6,
+            "interface_outputs": [
+              0,
+              0
+            ],
+            "region_block_states": [
+              2,
+              1,
+              1
+            ],
+            "region_inputs": [
+              1,
+              0
+            ],
+            "region_observations": [
+              0,
+              0,
+              1
+            ],
+            "replacement_observations": [
+              0,
+              0,
+              1
+            ],
+            "replacement_states": [
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "coupled_inputs": [
+              1,
+              1
+            ],
+            "initial_block": 3,
+            "initial_global": 7,
+            "interface_outputs": [
+              0,
+              0
+            ],
+            "region_block_states": [
+              3,
+              0,
+              0
+            ],
+            "region_inputs": [
+              1,
+              0
+            ],
+            "region_observations": [
+              0,
+              0,
+              0
+            ],
+            "replacement_observations": [
+              0,
+              0,
+              0
+            ],
+            "replacement_states": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "coupled_inputs": [
+              2,
+              3
+            ],
+            "initial_block": 0,
+            "initial_global": 8,
+            "interface_outputs": [
+              0,
+              0
+            ],
+            "region_block_states": [
+              0,
+              0,
+              2
+            ],
+            "region_inputs": [
+              2,
+              3
+            ],
+            "region_observations": [
+              0,
+              0,
+              1
+            ],
+            "replacement_observations": [
+              0,
+              0,
+              1
+            ],
+            "replacement_states": [
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "coupled_inputs": [
+              2,
+              3
+            ],
+            "initial_block": 1,
+            "initial_global": 9,
+            "interface_outputs": [
+              0,
+              0
+            ],
+            "region_block_states": [
+              1,
+              0,
+              2
+            ],
+            "region_inputs": [
+              2,
+              1
+            ],
+            "region_observations": [
+              0,
+              0,
+              1
+            ],
+            "replacement_observations": [
+              0,
+              0,
+              1
+            ],
+            "replacement_states": [
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "coupled_inputs": [
+              2,
+              3
+            ],
+            "initial_block": 2,
+            "initial_global": 10,
+            "interface_outputs": [
+              0,
+              0
+            ],
+            "region_block_states": [
+              2,
+              2,
+              2
+            ],
+            "region_inputs": [
+              2,
+              2
+            ],
+            "region_observations": [
+              0,
+              0,
+              1
+            ],
+            "replacement_observations": [
+              0,
+              0,
+              1
+            ],
+            "replacement_states": [
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "coupled_inputs": [
+              2,
+              3
+            ],
+            "initial_block": 3,
+            "initial_global": 11,
+            "interface_outputs": [
+              0,
+              0
+            ],
+            "region_block_states": [
+              3,
+              0,
+              0
+            ],
+            "region_inputs": [
+              2,
+              0
+            ],
+            "region_observations": [
+              0,
+              0,
+              0
+            ],
+            "replacement_observations": [
+              0,
+              0,
+              0
+            ],
+            "replacement_states": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "coupled_inputs": [
+              3,
+              0
+            ],
+            "initial_block": 0,
+            "initial_global": 12,
+            "interface_outputs": [
+              0,
+              0
+            ],
+            "region_block_states": [
+              0,
+              2,
+              3
+            ],
+            "region_inputs": [
+              3,
+              0
+            ],
+            "region_observations": [
+              0,
+              0,
+              0
+            ],
+            "replacement_observations": [
+              0,
+              0,
+              0
+            ],
+            "replacement_states": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "coupled_inputs": [
+              3,
+              0
+            ],
+            "initial_block": 1,
+            "initial_global": 13,
+            "interface_outputs": [
+              0,
+              0
+            ],
+            "region_block_states": [
+              1,
+              0,
+              0
+            ],
+            "region_inputs": [
+              3,
+              0
+            ],
+            "region_observations": [
+              0,
+              0,
+              0
+            ],
+            "replacement_observations": [
+              0,
+              0,
+              0
+            ],
+            "replacement_states": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "coupled_inputs": [
+              3,
+              0
+            ],
+            "initial_block": 2,
+            "initial_global": 14,
+            "interface_outputs": [
+              0,
+              0
+            ],
+            "region_block_states": [
+              2,
+              0,
+              0
+            ],
+            "region_inputs": [
+              3,
+              0
+            ],
+            "region_observations": [
+              0,
+              0,
+              0
+            ],
+            "replacement_observations": [
+              0,
+              0,
+              0
+            ],
+            "replacement_states": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "coupled_inputs": [
+              3,
+              0
+            ],
+            "initial_block": 3,
+            "initial_global": 15,
+            "interface_outputs": [
+              0,
+              0
+            ],
+            "region_block_states": [
+              3,
+              0,
+              0
+            ],
+            "region_inputs": [
+              3,
+              0
+            ],
+            "region_observations": [
+              0,
+              0,
+              0
+            ],
+            "replacement_observations": [
+              0,
+              0,
+              0
+            ],
+            "replacement_states": [
+              1,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "terminal_lower_bound_bits": 1,
+      "trace_class_labels": [
+        {
+          "0": 0,
+          "1": 0
+        },
+        {
+          "0": 0,
+          "1": 0
+        }
+      ],
+      "transition_table": [
+        {
+          "0,0": 0,
+          "0,1": 1,
+          "0,2": 1,
+          "0,3": 0,
+          "1,0": 0,
+          "1,1": 0,
+          "1,2": 0,
+          "1,3": 0
+        },
+        {
+          "0,0": 0,
+          "0,1": 0,
+          "0,2": 0,
+          "0,3": 0,
+          "1,0": 0,
+          "1,1": 1,
+          "1,2": 0,
+          "1,3": 1
+        }
+      ]
+    },
+    "final_mode": "parity",
+    "h": 2,
+    "initial_mode": "all",
+    "name": "rule6_ring4_all_none_parity",
+    "pos": 0,
+    "prescribed_arbitrary": {
+      "class_counts": [
+        2,
+        2,
+        2
+      ],
+      "final_class_labels": {
+        "0": 0,
+        "1": 1
+      },
+      "initial_map": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 1
+      },
+      "persistent_bits": 1,
+      "rollout_check": {
+        "errors": [],
+        "ok": true,
+        "rollout_count": 16
+      },
+      "trace_class_labels": [
+        {
+          "0": 0,
+          "1": 0
+        },
+        {
+          "0": 0,
+          "1": 0
+        }
+      ],
+      "transition_table": [
+        {
+          "0,0": 0,
+          "0,1": 1,
+          "0,2": 1,
+          "0,3": 0,
+          "1,0": 0,
+          "1,1": 0,
+          "1,2": 0,
+          "1,3": 0
+        },
+        {
+          "0,0": 0,
+          "0,2": 0,
+          "1,0": 1,
+          "1,1": 1,
+          "1,2": 1,
+          "1,3": 1
+        }
+      ]
+    },
+    "quotient": {
+      "accounting": {
+        "build_rule_cell_evaluations": 60,
+        "build_state_input_pairs": 30,
+        "class_counts": [
+          4,
+          3,
+          2
+        ],
+        "encoder_table_bits_full_domain": 20,
+        "encoder_table_bits_reachable": 20,
+        "final_output_storage_bits": 2,
+        "free_clock_assumption": true,
+        "full_state_persistent_bits": 2,
+        "full_state_runtime_cell_evals_per_step": 2,
+        "full_state_transition_table_bits_free_alphabet": 32,
+        "max_class_count": 4,
+        "persistent_bits": 2,
+        "quotient_runtime_cell_evals_per_step": 0,
+        "quotient_runtime_table_lookup_ops_per_step": 1,
+        "quotient_total_description_bits_exercised_incl_encoder": 64,
+        "quotient_transition_entries_exercised_by_layer": [
+          16,
+          10
+        ],
+        "quotient_transition_entries_exercised_total": 26,
+        "quotient_transition_entries_full_alphabet_by_layer": [
+          16,
+          12
+        ],
+        "quotient_transition_table_bits_exercised_total": 42,
+        "quotient_transition_table_bits_full_alphabet_total": 44,
+        "reachable_state_bits_optimistic": 2,
+        "reachable_state_counts": [
+          4,
+          4,
+          4
+        ],
+        "trace_output_storage_bits": 0
+      },
+      "bruteforce_crosscheck": {
+        "candidate_partition_counts": [
+          15,
+          15,
+          4
+        ],
+        "class_counts": [
+          4,
+          3,
+          2
+        ],
+        "max_class_count": 4,
+        "method": "independent_bruteforce_layer_partition_dp",
+        "optimal_sequence_count": 2,
+        "persistent_bits": 2
+      },
+      "class_counts": [
+        4,
+        3,
+        2
+      ],
+      "class_of": [
+        {
+          "0": 0,
+          "1": 1,
+          "2": 2,
+          "3": 3
+        },
+        {
+          "0": 0,
+          "1": 1,
+          "2": 2,
+          "3": 0
+        },
+        {
+          "0": 0,
+          "1": 1,
+          "2": 1,
+          "3": 0
+        }
+      ],
+      "classes": [
+        [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ]
+        ],
+        [
+          [
+            0,
+            3
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ],
+        [
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      ],
+      "final_class_labels": [
+        0,
+        1
+      ],
+      "method": "exact_partition_dp",
+      "optimal_sequence_count": 2,
+      "persistent_bits": 2,
+      "trace_class_labels": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "transition_table": [
+        [
+          {
+            "0": 0,
+            "1": 2,
+            "2": 0,
+            "3": 2
+          },
+          {
+            "0": 1,
+            "1": 1,
+            "2": 0,
+            "3": 0
+          },
+          {
+            "0": 0,
+            "1": 1,
+            "2": 2,
+            "3": 0
+          },
+          {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "3": 0
+          }
+        ],
+        [
+          {
+            "0": 0,
+            "1": 1,
+            "2": 0,
+            "3": 1
+          },
+          {
+            "0": 1,
+            "1": 1,
+            "2": 0
+          },
+          {
+            "0": 0,
+            "1": 1,
+            "2": 1
+          }
+        ]
+      ]
+    },
+    "reachable_state_counts": [
+      4,
+      4,
+      4
+    ],
+    "reachable_states": [
+      [
+        0,
+        1,
+        2,
+        3
+      ],
+      [
+        0,
+        1,
+        2,
+        3
+      ],
+      [
+        0,
+        1,
+        2,
+        3
+      ]
+    ],
+    "rule": 6,
+    "trace_modes": [
+      "none",
+      "none"
+    ],
+    "trajectories": [
+      {
+        "inputs": [
+          0,
+          0
+        ],
+        "states": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "inputs": [
+          2,
+          3
+        ],
+        "states": [
+          0,
+          0,
+          2
+        ]
+      },
+      {
+        "inputs": [
+          1,
+          1
+        ],
+        "states": [
+          0,
+          2,
+          1
+        ]
+      },
+      {
+        "inputs": [
+          3,
+          0
+        ],
+        "states": [
+          0,
+          2,
+          3
+        ]
+      },
+      {
+        "inputs": [
+          3,
+          0
+        ],
+        "states": [
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "inputs": [
+          2,
+          1
+        ],
+        "states": [
+          1,
+          0,
+          2
+        ]
+      },
+      {
+        "inputs": [
+          0,
+          2
+        ],
+        "states": [
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "inputs": [
+          1,
+          1
+        ],
+        "states": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "inputs": [
+          3,
+          0
+        ],
+        "states": [
+          2,
+          0,
+          0
+        ]
+      },
+      {
+        "inputs": [
+          1,
+          0
+        ],
+        "states": [
+          2,
+          1,
+          1
+        ]
+      },
+      {
+        "inputs": [
+          2,
+          2
+        ],
+        "states": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "inputs": [
+          0,
+          0
+        ],
+        "states": [
+          2,
+          3,
+          0
+        ]
+      },
+      {
+        "inputs": [
+          0,
+          2
+        ],
+        "states": [
+          3,
+          0,
+          0
+        ]
+      },
+      {
+        "inputs": [
+          1,
+          0
+        ],
+        "states": [
+          3,
+          0,
+          0
+        ]
+      },
+      {
+        "inputs": [
+          2,
+          0
+        ],
+        "states": [
+          3,
+          0,
+          0
+        ]
+      },
+      {
+        "inputs": [
+          3,
+          0
+        ],
+        "states": [
+          3,
+          0,
+          0
+        ]
+      }
+    ],
+    "w": 2
+  }
+}

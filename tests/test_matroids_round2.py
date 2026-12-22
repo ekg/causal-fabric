@@ -13,14 +13,10 @@ from pathlib import Path
 import sys
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-MATROID_DIR = REPO_ROOT / "experiments" / "matroids"
-if str(MATROID_DIR) not in sys.path:
-    sys.path.insert(0, str(MATROID_DIR))
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
 
-import ca_families
-import gf2
-import round2
-import stabilizer
+from experiments.matroids import ca_families, gf2, round2, stabilizer
 
 
 RULE90_EXPECTED = [

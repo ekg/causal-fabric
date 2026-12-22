@@ -21,10 +21,7 @@ from functools import lru_cache
 import json
 import math
 
-import ca_families
-import gf2
-import linear_codes
-import stabilizer
+from experiments.matroids import ca_families, gf2, linear_codes, stabilizer
 
 
 # ---------------------------------------------------------------------------

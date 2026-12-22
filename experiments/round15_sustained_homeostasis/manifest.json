@@ -1,0 +1,116 @@
+{
+  "command": "python3 -m experiments.round15_sustained_homeostasis.run_all",
+  "lane": "round15_sustained_homeostasis",
+  "owner": "round15-sustained-homeostasis",
+  "parameters": {
+    "construct": {
+      "background": "all-zero; spatial period p=1; raw/signed s=0; temporal L=1",
+      "block_start_rule": "n//3",
+      "event_patch_range": [
+        -14,
+        10
+      ],
+      "excess_control_horizon": 100000,
+      "horizon": 100000,
+      "out_of_target_horizon": 100,
+      "primary_ring_n": 24,
+      "radius": 3,
+      "ring_scaling": [
+        16,
+        24,
+        32,
+        40
+      ],
+      "schedule_period": 50,
+      "setpoint_length": 3,
+      "spot_times": [
+        25000,
+        25002,
+        25005,
+        25010,
+        25014,
+        25018,
+        25028,
+        25040,
+        25045,
+        25049,
+        50000,
+        75000,
+        99999,
+        100000
+      ],
+      "states": 4,
+      "t_verify": 2500,
+      "window_cells": 7
+    },
+    "rule54": {
+      "background_spatial_period": 4,
+      "background_temporal_period": 4,
+      "background_words": [
+        "1000",
+        "1101",
+        "0010",
+        "0111"
+      ],
+      "component_deletion_horizon": 300,
+      "cycle_cap": 6000,
+      "pure_shift_applicable": false,
+      "region_horizon": 300,
+      "region_lengths": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "region_phase": 0,
+      "repeated_supply_sequences": [
+        [
+          "M"
+        ],
+        [
+          "P"
+        ],
+        [
+          "M",
+          "P"
+        ]
+      ],
+      "ring_n": 80,
+      "rule": 54,
+      "safe_anchor_margin": 8,
+      "stepper_rules": [
+        54,
+        110,
+        184,
+        30,
+        90,
+        0,
+        255
+      ],
+      "stepper_widths": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  },
+  "results_bytes": 73728,
+  "results_file": "data/results.json",
+  "results_sha256": "81717ba6e0babff7f245cf6b444db9c7e5ba3093e94e0217b03b426563f308c9",
+  "round": 15,
+  "source_sha256": {
+    "experiments/round15_sustained_homeostasis/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/round15_sustained_homeostasis/claims.tsv": "83a2cf99a595c5fedeba28e8a12466e8ba50980cb04d117d5393269d102e0b9b",
+    "experiments/round15_sustained_homeostasis/core.py": "be47a7f33651e477cd5c3cf8c3999f7f65c8ab4fb488fce14210dc577cffa016",
+    "experiments/round15_sustained_homeostasis/notes.md": "7bf6c5948521f0b1051017f2be189ba5395048005504c9d9d0c99ee62043fea5",
+    "experiments/round15_sustained_homeostasis/run_all.py": "802c8a245a070e89dfb8e745c6fe27513c2828099b98696289c4907d7bcb324e",
+    "tests/test_round15_sustained_homeostasis.py": "20f2ef23533872b00c0b2fccf60c1b2fb0324691711c095cbfc115633bbe978d"
+  },
+  "test_command": "python3 -m pytest -q tests/test_round15_sustained_homeostasis.py"
+}

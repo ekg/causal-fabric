@@ -1,0 +1,2553 @@
+{
+  "caps": {
+    "construct": {
+      "background": "all-zero; spatial period p=1; raw/signed s=0; temporal L=1",
+      "block_start_rule": "n//3",
+      "event_patch_range": [
+        -14,
+        10
+      ],
+      "excess_control_horizon": 100000,
+      "horizon": 100000,
+      "out_of_target_horizon": 100,
+      "primary_ring_n": 24,
+      "radius": 3,
+      "ring_scaling": [
+        16,
+        24,
+        32,
+        40
+      ],
+      "schedule_period": 50,
+      "setpoint_length": 3,
+      "spot_times": [
+        25000,
+        25002,
+        25005,
+        25010,
+        25014,
+        25018,
+        25028,
+        25040,
+        25045,
+        25049,
+        50000,
+        75000,
+        99999,
+        100000
+      ],
+      "states": 4,
+      "t_verify": 2500,
+      "window_cells": 7
+    },
+    "rule54": {
+      "background_spatial_period": 4,
+      "background_temporal_period": 4,
+      "background_words": [
+        "1000",
+        "1101",
+        "0010",
+        "0111"
+      ],
+      "component_deletion_horizon": 300,
+      "cycle_cap": 6000,
+      "pure_shift_applicable": false,
+      "region_horizon": 300,
+      "region_lengths": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "region_phase": 0,
+      "repeated_supply_sequences": [
+        [
+          "M"
+        ],
+        [
+          "P"
+        ],
+        [
+          "M",
+          "P"
+        ]
+      ],
+      "ring_n": 80,
+      "rule": 54,
+      "safe_anchor_margin": 8,
+      "stepper_rules": [
+        54,
+        110,
+        184,
+        30,
+        90,
+        0,
+        255
+      ],
+      "stepper_widths": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  },
+  "checks": {
+    "failed": 0,
+    "items": [
+      {
+        "detail": "5 files",
+        "name": "prior_files_hashed",
+        "passed": true
+      },
+      {
+        "detail": "",
+        "name": "rule54_background",
+        "passed": true
+      },
+      {
+        "detail": "checks=434",
+        "name": "rule54_stepper_434",
+        "passed": true
+      },
+      {
+        "detail": "",
+        "name": "rule54_A4_identity",
+        "passed": true
+      },
+      {
+        "detail": "trials=114",
+        "name": "rule54_A4_uptake_unconditional",
+        "passed": true
+      },
+      {
+        "detail": "",
+        "name": "rule54_overgrowth_repeated_supply",
+        "passed": true
+      },
+      {
+        "detail": "{'1': 33, '2': 0, '3': 16, '4': 0, '5': 1, '6': 0, '7': 0, '8': 0}",
+        "name": "rule54_region_scan_obstruction",
+        "passed": true
+      },
+      {
+        "detail": "",
+        "name": "rule54_A5_component_deletion_interior_only",
+        "passed": true
+      },
+      {
+        "detail": "",
+        "name": "rule54_competitive_obstruction_extracts",
+        "passed": true
+      },
+      {
+        "detail": "",
+        "name": "rule54_sustained_protocols_external_only",
+        "passed": true
+      },
+      {
+        "detail": "3b78b8f706299b793c7418f68414be870fbb57574b14bacc7f7641432036d55c",
+        "name": "construct_rule_table_sha",
+        "passed": true
+      },
+      {
+        "detail": "",
+        "name": "construct_background_trivial",
+        "passed": true
+      },
+      {
+        "detail": "checks=576",
+        "name": "construct_free_particle_motion_576",
+        "passed": true
+      },
+      {
+        "detail": "",
+        "name": "construct_target_stability_rings",
+        "passed": true
+      },
+      {
+        "detail": "",
+        "name": "construct_translation_covariance_25",
+        "passed": true
+      },
+      {
+        "detail": "resources_per_block=11",
+        "name": "schedule_period_events_disjoint",
+        "passed": true
+      },
+      {
+        "detail": "{'target': {'s_count': 3, 'run_lengths': [3], 'n_runs': 1, 'max_s_run': 3}, 'left_damage': {'s_count': 2, 'run_lengths': [2], 'n_runs': 1, 'max_s_run': 2}, 'hole': {'s_count': 2, 'run_lengths': [1, 1], 'n_runs': 2, 'max_s_run': 1}, 'overgrown': {'s_count': 4, 'run_lengths': [4], 'n_runs': 1, 'max_s_run': 4}}",
+        "name": "organization_readout_definitions",
+        "passed": true
+      },
+      {
+        "detail": "{'16': {'rows_checked': 51, 'mismatches': 0}, '24': {'rows_checked': 51, 'mismatches': 0}, '32': {'rows_checked': 51, 'mismatches': 0}, '40': {'rows_checked': 51, 'mismatches': 0}}",
+        "name": "event_patch_lookup_local_matches_rings",
+        "passed": true
+      },
+      {
+        "detail": "kinematics_checks=2688",
+        "name": "free_kinematics_and_interaction_certificates",
+        "passed": true
+      },
+      {
+        "detail": "",
+        "name": "base_block_recurrence_and_pre_events",
+        "passed": true
+      },
+      {
+        "detail": "prefix_mismatches=0",
+        "name": "long_horizon_T_100000_prefix",
+        "passed": true
+      },
+      {
+        "detail": "recurrence_checks=99951",
+        "name": "long_horizon_full_direct_and_recurrence",
+        "passed": true
+      },
+      {
+        "detail": "",
+        "name": "long_horizon_spot_checks",
+        "passed": true
+      },
+      {
+        "detail": "target_rows=34000",
+        "name": "maintenance_verdict",
+        "passed": true
+      },
+      {
+        "detail": "",
+        "name": "induction_certificate_fields",
+        "passed": true
+      },
+      {
+        "detail": "[(16, 0), (24, 0), (32, 0), (40, 0)]",
+        "name": "ring_scaling_predictor_matches",
+        "passed": true
+      },
+      {
+        "detail": "P_refusal_steps=2, P_repair_steps=3",
+        "name": "internal_state_conditioned_uptake_repair",
+        "passed": true
+      },
+      {
+        "detail": "main_excess_batch_max_run=3",
+        "name": "overgrowth_resistance_excess",
+        "passed": true
+      },
+      {
+        "detail": "target_rows=2",
+        "name": "negative_control_no_resources_fails",
+        "passed": true
+      },
+      {
+        "detail": "forced_writes=4000",
+        "name": "negative_control_forced_actuator_exogenous",
+        "passed": true
+      },
+      {
+        "detail": "",
+        "name": "negative_control_out_of_target_obstruction",
+        "passed": true
+      },
+      {
+        "detail": "",
+        "name": "background_and_gauge_control",
+        "passed": true
+      },
+      {
+        "detail": "lookups=66001 cell_steps=2400000",
+        "name": "cost_accounting_separate_coordinates",
+        "passed": true
+      }
+    ],
+    "total": 33
+  },
+  "command": "python3 -m experiments.round15_sustained_homeostasis.run_all",
+  "construct_independent": {
+    "background": {
+      "all_zero_fixed_rings": 4,
+      "background_phase_note": "declared construct background is the single all-zero phase (trivial); non-trivial background-phase fluctuation is vacuous",
+      "pure_shift_s": 0,
+      "signed_s": 0,
+      "spatial_period_p": 1,
+      "state": "all-zero",
+      "temporal_period_L": 1
+    },
+    "comparisons": {
+      "background_trivial_matches_committed": true,
+      "free_motion_matches_committed": true,
+      "rule_table_matches_committed": true,
+      "target_stability_matches_committed": true,
+      "translation_covariance_matches_committed": true
+    },
+    "event_patch_lookup": {
+      "boundary_left_delete_P_repair": [
+        {
+          "-2": 3,
+          "0": 0
+        },
+        {
+          "-1": 3,
+          "0": 0
+        },
+        {
+          "0": 3
+        }
+      ],
+      "boundary_right_delete_M_repair": [
+        {
+          "2": 0,
+          "3": 2
+        },
+        {
+          "2": 2
+        }
+      ],
+      "excess_M_batch": [
+        {
+          "4": 2,
+          "5": 2,
+          "6": 2
+        },
+        {
+          "3": 2,
+          "5": 2,
+          "6": 2
+        },
+        {
+          "4": 2,
+          "6": 2
+        },
+        {
+          "3": 2,
+          "5": 2
+        },
+        {
+          "4": 2
+        },
+        {
+          "3": 2
+        }
+      ],
+      "excess_P_batch": [
+        {
+          "-4": 3,
+          "-3": 3,
+          "-2": 3
+        },
+        {
+          "-4": 3,
+          "-3": 3,
+          "-1": 3
+        },
+        {
+          "-4": 3,
+          "-2": 3
+        },
+        {
+          "-3": 3,
+          "-1": 3
+        },
+        {
+          "-2": 3
+        },
+        {
+          "-1": 3
+        }
+      ],
+      "hole_delete": [
+        {
+          "1": 0
+        }
+      ],
+      "long_transit_P_refusal": [
+        {
+          "-10": 3
+        },
+        {
+          "-9": 3
+        },
+        {
+          "-8": 3
+        },
+        {
+          "-7": 3
+        },
+        {
+          "-6": 3
+        },
+        {
+          "-5": 3
+        },
+        {
+          "-4": 3
+        },
+        {
+          "-3": 3
+        },
+        {
+          "-2": 3
+        },
+        {
+          "-1": 3
+        }
+      ],
+      "overgrowth_add": [
+        {
+          "-1": 1
+        }
+      ],
+      "refusal_probe_M": [
+        {
+          "4": 2
+        },
+        {
+          "3": 2
+        }
+      ],
+      "refusal_probe_P": [
+        {
+          "-2": 3
+        },
+        {
+          "-1": 3
+        }
+      ]
+    },
+    "event_patch_lookup_certification": {
+      "16": {
+        "mismatches": 0,
+        "rows_checked": 51
+      },
+      "24": {
+        "mismatches": 0,
+        "rows_checked": 51
+      },
+      "32": {
+        "mismatches": 0,
+        "rows_checked": 51
+      },
+      "40": {
+        "mismatches": 0,
+        "rows_checked": 51
+      }
+    },
+    "free_kinematics_scaling": {
+      "checks": 2688,
+      "failures": []
+    },
+    "free_particle_motion": {
+      "checks": 576,
+      "failures": []
+    },
+    "interaction_lookup": {
+      "checks": 8,
+      "failures": [],
+      "table": {
+        "M_run1": {
+          "center": 2,
+          "expected": 1,
+          "out": 1,
+          "refuse": false,
+          "repair": true,
+          "window": [
+            0,
+            0,
+            1,
+            2,
+            0,
+            0,
+            0
+          ]
+        },
+        "M_run2": {
+          "center": 2,
+          "expected": 1,
+          "out": 1,
+          "refuse": false,
+          "repair": true,
+          "window": [
+            0,
+            1,
+            1,
+            2,
+            0,
+            0,
+            0
+          ]
+        },
+        "M_run3": {
+          "center": 2,
+          "expected": 0,
+          "out": 0,
+          "refuse": true,
+          "repair": false,
+          "window": [
+            1,
+            1,
+            1,
+            2,
+            0,
+            0,
+            0
+          ]
+        },
+        "M_run4": {
+          "center": 2,
+          "expected": 0,
+          "out": 0,
+          "refuse": true,
+          "repair": false,
+          "window": [
+            1,
+            1,
+            1,
+            2,
+            0,
+            0,
+            0
+          ]
+        },
+        "P_run1": {
+          "center": 3,
+          "expected": 1,
+          "out": 1,
+          "refuse": false,
+          "repair": true,
+          "window": [
+            0,
+            0,
+            0,
+            3,
+            1,
+            0,
+            0
+          ]
+        },
+        "P_run2": {
+          "center": 3,
+          "expected": 1,
+          "out": 1,
+          "refuse": false,
+          "repair": true,
+          "window": [
+            0,
+            0,
+            0,
+            3,
+            1,
+            1,
+            0
+          ]
+        },
+        "P_run3": {
+          "center": 3,
+          "expected": 0,
+          "out": 0,
+          "refuse": true,
+          "repair": false,
+          "window": [
+            0,
+            0,
+            0,
+            3,
+            1,
+            1,
+            1
+          ]
+        },
+        "P_run4": {
+          "center": 3,
+          "expected": 0,
+          "out": 0,
+          "refuse": true,
+          "repair": false,
+          "window": [
+            0,
+            0,
+            0,
+            3,
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    "rule_table": {
+      "neighborhood_entries": 16384,
+      "output_counts": {
+        "0": 8015,
+        "1": 4785,
+        "2": 1792,
+        "3": 1792
+      },
+      "radius": 3,
+      "rule_table_bytes": 180224,
+      "rule_table_sha256": "3b78b8f706299b793c7418f68414be870fbb57574b14bacc7f7641432036d55c",
+      "states": 4,
+      "window_cells": 7
+    },
+    "target_stability_rings": 4,
+    "target_words": {
+      "16": ".....SSS........",
+      "24": "........SSS.............",
+      "32": "..........SSS...................",
+      "40": ".............SSS........................"
+    },
+    "translation_covariance": {
+      "checks": 25,
+      "failures": []
+    }
+  },
+  "conventions": {
+    "construct_background": "declared all-zero; p=1, raw/signed s=0, L=1",
+    "construct_ring": "cell i is base-4 digit i; cell 0 leftmost; radius 3",
+    "construct_states": "0 background, S=1 structure, M=2 left resource, P=3 right resource",
+    "defect": "Rule-54 D_t = X_t XOR B_t; components maximal cyclic runs",
+    "eca_rule": "f_R(l,c,h) = (R >> (4*l + 2*c + h)) & 1",
+    "gauge": "Rule-54 translation + temporal-origin/cycle phase (reflection not quotiented); construct translation covariance, fixed laboratory frame with set-point at block start b=n//3",
+    "rule54_background": "general temporal 4-cycle B0=1000 -> B1=1101 -> B2=0010 -> B3=0111; p=4, L=4; not pure-shift, raw/signed s null",
+    "rule54_ring": "cell i is bit i, cell 0 leftmost; neighbours i-1,i+1 mod N"
+  },
+  "cost_accounting": {
+    "coordinates_separate": true,
+    "direct_cell_steps": {
+      "excess_continuous_full_horizon_direct": 2400000,
+      "external_forced_full_horizon_direct": 2400000,
+      "main_full_horizon_direct": 2400000,
+      "main_full_horizon_steps": 100000,
+      "main_prefix_direct_rows_only": 2501,
+      "no_resources_full_horizon_direct": 2400000,
+      "ring_scaling_direct_cell_steps": 28000
+    },
+    "event_and_prediction_operations": {
+      "damage_writes_exclusive_T": 8000,
+      "damage_writes_inclusive_T": 8001,
+      "event_starts_inclusive_T": 18001,
+      "forced_external_actuator_repair_writes": 4000,
+      "main_external_actuator_repair_writes": 0,
+      "prediction_baseline_rows": 34000,
+      "prediction_event_patch_lookups": 66001,
+      "prediction_lattice_steps": 0,
+      "prediction_period_reductions": 100001,
+      "recurrence_blocks": 2000,
+      "resources_injected_exclusive_T": 22000
+    },
+    "note": "cell-steps count direct microscopic verification runs only; event operations count the event-driven prediction path / certificate and are not equated to cell-steps"
+  },
+  "evidence_type": "exact integer/Boolean/finite-set arithmetic and SHA-256 over deterministic ASCII; no floating point, RNG or sibling-lane code imports; prior committed JSON read as data only with SHA-256",
+  "lane": "round15_sustained_homeostasis",
+  "long_horizon_certificate": {
+    "T": 100000,
+    "T_verify": 2500,
+    "internal_state_conditioned_probes": {
+      "intact_M_refusal": {
+        "final_s_count": 3,
+        "final_target": true,
+        "initial_internal_state": {
+          "max_s_run": 3,
+          "n_runs": 1,
+          "run_lengths": [
+            3
+          ],
+          "s_count": 3
+        },
+        "initial_target": false,
+        "max_resource_count": 1,
+        "resource_consumed": true,
+        "steps_to_target": 2,
+        "trajectory_sha256": "aab04c6c008893fe487321bee18c92a764bead6baffc09c73c53d0bfff724480",
+        "trajectory_words": [
+          "........SSS.M...........",
+          "........SSSM............",
+          "........SSS.............",
+          "........SSS.............",
+          "........SSS.............",
+          "........SSS.............",
+          "........SSS............."
+        ]
+      },
+      "intact_P_refusal": {
+        "final_s_count": 3,
+        "final_target": true,
+        "initial_internal_state": {
+          "max_s_run": 3,
+          "n_runs": 1,
+          "run_lengths": [
+            3
+          ],
+          "s_count": 3
+        },
+        "initial_target": false,
+        "max_resource_count": 1,
+        "resource_consumed": true,
+        "steps_to_target": 2,
+        "trajectory_sha256": "46efa96141fafc3bae86438bc55e5e142f47cb12e0d7b9ee2df0c4934989889f",
+        "trajectory_words": [
+          "......P.SSS.............",
+          ".......PSSS.............",
+          "........SSS.............",
+          "........SSS.............",
+          "........SSS.............",
+          "........SSS.............",
+          "........SSS............."
+        ]
+      },
+      "internal_state_conditioned": true,
+      "left_boundary_damage_P_repair": {
+        "final_s_count": 3,
+        "final_target": true,
+        "initial_internal_state": {
+          "max_s_run": 2,
+          "n_runs": 1,
+          "run_lengths": [
+            2
+          ],
+          "s_count": 2
+        },
+        "initial_target": false,
+        "max_resource_count": 1,
+        "resource_consumed": true,
+        "steps_to_target": 3,
+        "trajectory_sha256": "6bb53311c1378dd41fbb935628be128b9b842cfdb4b45c9db61187bae1838575",
+        "trajectory_words": [
+          "......P..SS.............",
+          ".......P.SS.............",
+          "........PSS.............",
+          "........SSS.............",
+          "........SSS.............",
+          "........SSS.............",
+          "........SSS............."
+        ]
+      },
+      "right_boundary_damage_M_repair": {
+        "final_s_count": 3,
+        "final_target": true,
+        "initial_internal_state": {
+          "max_s_run": 2,
+          "n_runs": 1,
+          "run_lengths": [
+            2
+          ],
+          "s_count": 2
+        },
+        "initial_target": false,
+        "max_resource_count": 1,
+        "resource_consumed": true,
+        "steps_to_target": 2,
+        "trajectory_sha256": "5f9eef077ee309b4c386894fa0f93f88b62c0a2065a97f784369c86b383344df",
+        "trajectory_words": [
+          "........SS.M............",
+          "........SSM.............",
+          "........SSS.............",
+          "........SSS.............",
+          "........SSS.............",
+          "........SSS.............",
+          "........SSS............."
+        ]
+      }
+    },
+    "maintenance": {
+      "T": 100000,
+      "T_verify": 2500,
+      "base_block_direct_sha256": "006bb2c6efdd2e9e0aa4dc58b3b309b559770ff5b4eab743c097a37f97c6c920",
+      "base_block_prediction_sha256": "006bb2c6efdd2e9e0aa4dc58b3b309b559770ff5b4eab743c097a37f97c6c920",
+      "base_block_return_X50_eq_X0": true,
+      "block_boundaries_checked": 2000,
+      "block_boundary_rows_target_all": true,
+      "blocks": 2000,
+      "criterion": "base/pre-event target at each event; non-vacuous transient; exact return to declared target class within duration before next event; internal-state-conditioned refusal/repair; excess overgrowth resisted; exact period-50 recurrence to T=100000",
+      "direct_counts": {
+        "actuator_repair_writes": 0,
+        "cell_steps": 2400000,
+        "damage_writes": 8001,
+        "events_applied": 18001,
+        "lattice_steps": 100000,
+        "resource_writes": 22000
+      },
+      "event_recovery_checks": 9,
+      "event_recovery_expected": 9,
+      "full_direct_vs_prediction_mismatches": 0,
+      "full_direct_vs_prediction_rows": 100001,
+      "full_horizon_direct_sha256": "bf84c0d335a3649c608366c034d865ba94dea09609f129eafb4df8deb35ca90a",
+      "induction_certificate": {
+        "base_block_return_exact": true,
+        "period": 50,
+        "pre_event_base_states_target": 9,
+        "statement": "The external schedule is periodic with period 50, the local rule is deterministic radius-3 and time-independent, and the direct base block satisfies X_50 = X_0 with every pre-event base state equal to the target. Hence X_{t+50} = X_t for all t >= 0.",
+        "status": "proved",
+        "type": "exact_base_block_recurrence_plus_deterministic_induction"
+      },
+      "main_direct_flags": {
+        "max_s_run_over_rows": 4,
+        "organization_intact_rows": 86000,
+        "rows": 100001,
+        "target_rows": 34000
+      },
+      "maintenance_verdict": true,
+      "period": 50,
+      "pre_event_target_checks": 9,
+      "pre_event_target_expected": 9,
+      "prediction_operations": {
+        "damage_writes_exclusive": 8000,
+        "damage_writes_inclusive": 8001,
+        "event_starts_inclusive": 18001,
+        "prediction_baseline_rows": 34000,
+        "prediction_event_patch_lookups": 66001,
+        "prediction_lattice_steps": 0,
+        "prediction_period_reductions": 100001,
+        "prediction_rows_evaluated": 100001,
+        "recurrence_blocks": 2000,
+        "resources_injected_exclusive": 22000
+      },
+      "prefix_mismatches": 0,
+      "prefix_rows_checked": 2501,
+      "recurrence_checks": 99951,
+      "recurrence_failures": 0,
+      "spot_checks": 14,
+      "spot_mismatches": 0
+    },
+    "negative_controls": {
+      "background_and_gauge": {
+        "background_phase_changes": "vacuous (single declared all-zero phase)",
+        "background_pure_shift_s": 0,
+        "background_signed_s": 0,
+        "background_spatial_period_p": 1,
+        "background_temporal_period_L": 1,
+        "gauge_note": "target set-point is declared at block start b=n//3 in the fixed laboratory frame; the radius-3 construct rule is translation-covariant, so a translated target/schedule has the same dynamics",
+        "translation_covariance_checks": 25,
+        "translation_covariance_failures": 0
+      },
+      "external_forced_actuator": {
+        "counts": {
+          "actuator_repair_writes": 4000,
+          "cell_steps": 2400000,
+          "damage_writes": 8001,
+          "events_applied": 18001,
+          "lattice_steps": 100000,
+          "resource_writes": 0
+        },
+        "description": "boundary damage restored by declared external actuator writes of the missing S cell at phases 5 and 18 (no resources, no endogenous repair mechanism used for boundary damage)",
+        "endogenous_mechanism": false,
+        "external_repair_writes": 4000,
+        "flags": {
+          "max_s_run_over_rows": 4,
+          "organization_intact_rows": 92000,
+          "rows": 100001,
+          "target_rows": 92000
+        },
+        "forced_schedule_restores_target": true,
+        "free_phase_rows_all_target": true,
+        "horizon": 100000,
+        "trajectory_sha256": "994ccd95f3d1492907c6bab0ec54e0a157c55448e4c08f5cbfed563d2e25c241"
+      },
+      "main_endogenous_vs_forced": {
+        "main_endogenous_mechanism": true,
+        "main_external_actuator_repair_writes": 0,
+        "note": "external writes in the main protocol are a declared periodic environment schedule (damage perturbations + resource species cells); no external write ever restores a missing S cell"
+      },
+      "no_resources": {
+        "block_boundary_target_hits": 0,
+        "counts": {
+          "actuator_repair_writes": 0,
+          "cell_steps": 2400000,
+          "damage_writes": 8001,
+          "events_applied": 18001,
+          "lattice_steps": 100000,
+          "resource_writes": 0
+        },
+        "description": "same period-50 structure perturbation schedule with all resource injections disabled",
+        "final_row_word": ".......S................",
+        "final_s_count": 1,
+        "flags": {
+          "max_s_run_over_rows": 4,
+          "organization_intact_rows": 2,
+          "rows": 100001,
+          "target_rows": 2
+        },
+        "horizon": 100000,
+        "maintenance_fails": true,
+        "trajectory_sha256": "ad74f2ca40f124a5bc87b88559b7e648613c2e02e1853887d5d2094dc951a581"
+      },
+      "out_of_target_obstruction": {
+        "all_not_restored": true,
+        "cases": [
+          {
+            "delete_offsets": [
+              0,
+              1
+            ],
+            "final_row_word": "........................",
+            "final_s_count": 0,
+            "horizon": 100,
+            "max_s_count": 1,
+            "s_count_from_t1_max": 0,
+            "supply": "none",
+            "target_hits": 0
+          },
+          {
+            "delete_offsets": [
+              0,
+              1
+            ],
+            "final_row_word": "..........P.............",
+            "final_s_count": 0,
+            "horizon": 100,
+            "max_s_count": 1,
+            "s_count_from_t1_max": 0,
+            "supply": "ambient_P_at_-2",
+            "target_hits": 0
+          },
+          {
+            "delete_offsets": [
+              0,
+              1
+            ],
+            "final_row_word": "...........P............",
+            "final_s_count": 0,
+            "horizon": 100,
+            "max_s_count": 1,
+            "s_count_from_t1_max": 0,
+            "supply": "ambient_P_at_-1",
+            "target_hits": 0
+          },
+          {
+            "delete_offsets": [
+              0,
+              1
+            ],
+            "final_row_word": "........................",
+            "final_s_count": 0,
+            "horizon": 100,
+            "max_s_count": 1,
+            "s_count_from_t1_max": 1,
+            "supply": "ambient_M_at_+3",
+            "target_hits": 0
+          },
+          {
+            "delete_offsets": [
+              0,
+              1
+            ],
+            "final_row_word": "........M...............",
+            "final_s_count": 0,
+            "horizon": 100,
+            "max_s_count": 1,
+            "s_count_from_t1_max": 0,
+            "supply": "ambient_M_at_+4",
+            "target_hits": 0
+          },
+          {
+            "delete_offsets": [
+              1,
+              2
+            ],
+            "final_row_word": "........................",
+            "final_s_count": 0,
+            "horizon": 100,
+            "max_s_count": 1,
+            "s_count_from_t1_max": 0,
+            "supply": "none",
+            "target_hits": 0
+          },
+          {
+            "delete_offsets": [
+              1,
+              2
+            ],
+            "final_row_word": "..........P.............",
+            "final_s_count": 0,
+            "horizon": 100,
+            "max_s_count": 1,
+            "s_count_from_t1_max": 0,
+            "supply": "ambient_P_at_-2",
+            "target_hits": 0
+          },
+          {
+            "delete_offsets": [
+              1,
+              2
+            ],
+            "final_row_word": "........................",
+            "final_s_count": 0,
+            "horizon": 100,
+            "max_s_count": 1,
+            "s_count_from_t1_max": 1,
+            "supply": "ambient_P_at_-1",
+            "target_hits": 0
+          },
+          {
+            "delete_offsets": [
+              1,
+              2
+            ],
+            "final_row_word": ".......M................",
+            "final_s_count": 0,
+            "horizon": 100,
+            "max_s_count": 1,
+            "s_count_from_t1_max": 0,
+            "supply": "ambient_M_at_+3",
+            "target_hits": 0
+          },
+          {
+            "delete_offsets": [
+              1,
+              2
+            ],
+            "final_row_word": "........M...............",
+            "final_s_count": 0,
+            "horizon": 100,
+            "max_s_count": 1,
+            "s_count_from_t1_max": 0,
+            "supply": "ambient_M_at_+4",
+            "target_hits": 0
+          },
+          {
+            "delete_offsets": [
+              0,
+              1,
+              2
+            ],
+            "final_row_word": "........................",
+            "final_s_count": 0,
+            "horizon": 100,
+            "max_s_count": 0,
+            "s_count_from_t1_max": 0,
+            "supply": "none",
+            "target_hits": 0
+          },
+          {
+            "delete_offsets": [
+              0,
+              1,
+              2
+            ],
+            "final_row_word": "..........P.............",
+            "final_s_count": 0,
+            "horizon": 100,
+            "max_s_count": 0,
+            "s_count_from_t1_max": 0,
+            "supply": "ambient_P_at_-2",
+            "target_hits": 0
+          },
+          {
+            "delete_offsets": [
+              0,
+              1,
+              2
+            ],
+            "final_row_word": "...........P............",
+            "final_s_count": 0,
+            "horizon": 100,
+            "max_s_count": 0,
+            "s_count_from_t1_max": 0,
+            "supply": "ambient_P_at_-1",
+            "target_hits": 0
+          },
+          {
+            "delete_offsets": [
+              0,
+              1,
+              2
+            ],
+            "final_row_word": ".......M................",
+            "final_s_count": 0,
+            "horizon": 100,
+            "max_s_count": 0,
+            "s_count_from_t1_max": 0,
+            "supply": "ambient_M_at_+3",
+            "target_hits": 0
+          },
+          {
+            "delete_offsets": [
+              0,
+              1,
+              2
+            ],
+            "final_row_word": "........M...............",
+            "final_s_count": 0,
+            "horizon": 100,
+            "max_s_count": 0,
+            "s_count_from_t1_max": 0,
+            "supply": "ambient_M_at_+4",
+            "target_hits": 0
+          }
+        ],
+        "description": "out-of-target structure deletions leaving <=1 S cell, under no supply and ambient resource supplies; horizon 100",
+        "max_s_count_over_all_cases": 1,
+        "obstruction": "any deletion leaving fewer than two S cells within distance 2 is not restored: a remaining single S dies in at most one CA step (S count never exceeds 1, target requires 3) and the declared rule can create S only adjacent to an existing S run or by filling a hole between two S cells"
+      }
+    },
+    "overgrowth_resistance": {
+      "excess_continuous_control": {
+        "counts": {
+          "actuator_repair_writes": 0,
+          "cell_steps": 2400000,
+          "damage_writes": 0,
+          "events_applied": 0,
+          "lattice_steps": 100000,
+          "resource_writes": 0
+        },
+        "description": "continuous deterministic 4-channel resource supply at offsets -4(P), +5(M), -8(P), +9(M) into background cells, no structure perturbations, horizon 100000",
+        "final_resource_count": 12,
+        "final_row_word": "PPPPP.P.SSSM.MMMMM......",
+        "flags": {
+          "max_s_run_over_rows": 3,
+          "organization_intact_rows": 100001,
+          "rows": 100001,
+          "target_rows": 0
+        },
+        "horizon": 100000,
+        "max_s_run": 3,
+        "organization_intact_all_rows": true,
+        "overgrowth_resisted": true,
+        "trajectory_sha256": "0aa53bf47258ba7ce101bcdddf2aa9f5641153d000bb6a3abb295a423792266f"
+      },
+      "main_schedule_excess_batch_max_s_run": 3,
+      "main_schedule_excess_batch_rows_checked": 12,
+      "main_schedule_full_max_s_run": 4,
+      "note": "excess-resource batches alone keep max S-run 3; the only max-run-4 rows in the main schedule are the declared overgrowth_add perturbation rows, shed back in one step"
+    },
+    "ring_scaling": [
+      {
+        "block_mismatches": 0,
+        "direct_cell_steps": 4000,
+        "period_50_return": true,
+        "prefix_mismatches": 0,
+        "ring_n": 16,
+        "rows_checked": 251
+      },
+      {
+        "block_mismatches": 0,
+        "direct_cell_steps": 6000,
+        "period_50_return": true,
+        "prefix_mismatches": 0,
+        "ring_n": 24,
+        "rows_checked": 251
+      },
+      {
+        "block_mismatches": 0,
+        "direct_cell_steps": 8000,
+        "period_50_return": true,
+        "prefix_mismatches": 0,
+        "ring_n": 32,
+        "rows_checked": 251
+      },
+      {
+        "block_mismatches": 0,
+        "direct_cell_steps": 10000,
+        "period_50_return": true,
+        "prefix_mismatches": 0,
+        "ring_n": 40,
+        "rows_checked": 251
+      }
+    ],
+    "schedule": {
+      "M_resources_per_block": 5,
+      "P_resources_per_block": 6,
+      "active_transient_rows_per_block": 33,
+      "background_phase_changes": "vacuous: declared construct background is the single all-zero phase with p=1, s=0, L=1",
+      "damage_writes_per_block": 4,
+      "event_windows": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          13,
+          15
+        ],
+        [
+          17,
+          19
+        ],
+        [
+          22,
+          32
+        ],
+        [
+          35,
+          41
+        ],
+        [
+          42,
+          48
+        ]
+      ],
+      "event_windows_disjoint": true,
+      "events_per_block": 9,
+      "other_resource_species": "not applicable (declared alphabet {0,S,M,P})",
+      "period": 50,
+      "resource_off_phases": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        10,
+        11,
+        12,
+        14,
+        15,
+        16,
+        18,
+        19,
+        20,
+        21,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49
+      ],
+      "resource_on_phases": [
+        4,
+        9,
+        13,
+        17,
+        22,
+        35,
+        42
+      ],
+      "resource_species_sequence_per_block": [
+        "P",
+        "P",
+        "M",
+        "M",
+        "P",
+        "P",
+        "P",
+        "P",
+        "M",
+        "M",
+        "M"
+      ],
+      "resources_per_block": 11
+    },
+    "spots": [
+      {
+        "active_event": "overgrowth_add",
+        "direct_matches_prediction": true,
+        "is_target_class": false,
+        "organization_intact": false,
+        "phase": 0,
+        "row_sha256": "8ed2373201c467ded2489b74e4403f26b05ead09fbc7e618965d81bb7e0b3660",
+        "row_word": ".......SSSS.............",
+        "t": 25000
+      },
+      {
+        "active_event": "hole_delete",
+        "direct_matches_prediction": true,
+        "is_target_class": false,
+        "organization_intact": false,
+        "phase": 2,
+        "row_sha256": "44b63c3d2979504eabd500bd7d93f40ad8104d79de6172f9f90b9cb0e89ff20e",
+        "row_word": "........S.S.............",
+        "t": 25002
+      },
+      {
+        "active_event": null,
+        "direct_matches_prediction": true,
+        "is_target_class": false,
+        "organization_intact": false,
+        "phase": 5,
+        "row_sha256": "cb123177f708c9020a3361a2c78f94dcf725f389a658a7f662fc4a4606367f27",
+        "row_word": ".......P.SS.............",
+        "t": 25005
+      },
+      {
+        "active_event": null,
+        "direct_matches_prediction": true,
+        "is_target_class": false,
+        "organization_intact": true,
+        "phase": 10,
+        "row_sha256": "d68ff283f802b0c2f4f21da7057249582fc382163ad2f27eeb2fc90a141f5894",
+        "row_word": ".......PSSS.............",
+        "t": 25010
+      },
+      {
+        "active_event": null,
+        "direct_matches_prediction": true,
+        "is_target_class": false,
+        "organization_intact": true,
+        "phase": 14,
+        "row_sha256": "d5438f0ea8f803e55a66016e3ee0bb447ade4cbcc7c13dc021dc9f04c86b9746",
+        "row_word": "........SSSM............",
+        "t": 25014
+      },
+      {
+        "active_event": null,
+        "direct_matches_prediction": true,
+        "is_target_class": false,
+        "organization_intact": false,
+        "phase": 18,
+        "row_sha256": "59ae121b1b5374900a3558f348c005c731345dab8d5404f985e2628c1b8d9937",
+        "row_word": "........SSM.............",
+        "t": 25018
+      },
+      {
+        "active_event": null,
+        "direct_matches_prediction": true,
+        "is_target_class": false,
+        "organization_intact": true,
+        "phase": 28,
+        "row_sha256": "f983101dbb6780a2bd9f91bbf34cd3ab968758b4230ae3d495b63bc557fef91a",
+        "row_word": "....P...SSS.............",
+        "t": 25028
+      },
+      {
+        "active_event": null,
+        "direct_matches_prediction": true,
+        "is_target_class": false,
+        "organization_intact": true,
+        "phase": 40,
+        "row_sha256": "d68ff283f802b0c2f4f21da7057249582fc382163ad2f27eeb2fc90a141f5894",
+        "row_word": ".......PSSS.............",
+        "t": 25040
+      },
+      {
+        "active_event": null,
+        "direct_matches_prediction": true,
+        "is_target_class": false,
+        "organization_intact": true,
+        "phase": 45,
+        "row_sha256": "5d230ce2eef4f12a95d2fe8d3c3ac8feb8820b061ff64ede4b912b42971660d8",
+        "row_word": "........SSSM.M..........",
+        "t": 25045
+      },
+      {
+        "active_event": null,
+        "direct_matches_prediction": true,
+        "is_target_class": true,
+        "organization_intact": true,
+        "phase": 49,
+        "row_sha256": "979930dec80fbc9aa3ed2f533b4be02d420272eda830124e12fdfdac25554774",
+        "row_word": "........SSS.............",
+        "t": 25049
+      },
+      {
+        "active_event": "overgrowth_add",
+        "direct_matches_prediction": true,
+        "is_target_class": false,
+        "organization_intact": false,
+        "phase": 0,
+        "row_sha256": "8ed2373201c467ded2489b74e4403f26b05ead09fbc7e618965d81bb7e0b3660",
+        "row_word": ".......SSSS.............",
+        "t": 50000
+      },
+      {
+        "active_event": "overgrowth_add",
+        "direct_matches_prediction": true,
+        "is_target_class": false,
+        "organization_intact": false,
+        "phase": 0,
+        "row_sha256": "8ed2373201c467ded2489b74e4403f26b05ead09fbc7e618965d81bb7e0b3660",
+        "row_word": ".......SSSS.............",
+        "t": 75000
+      },
+      {
+        "active_event": null,
+        "direct_matches_prediction": true,
+        "is_target_class": true,
+        "organization_intact": true,
+        "phase": 49,
+        "row_sha256": "979930dec80fbc9aa3ed2f533b4be02d420272eda830124e12fdfdac25554774",
+        "row_word": "........SSS.............",
+        "t": 99999
+      },
+      {
+        "active_event": "overgrowth_add",
+        "direct_matches_prediction": true,
+        "is_target_class": false,
+        "organization_intact": false,
+        "phase": 0,
+        "row_sha256": "8ed2373201c467ded2489b74e4403f26b05ead09fbc7e618965d81bb7e0b3660",
+        "row_word": ".......SSSS.............",
+        "t": 100000
+      }
+    ]
+  },
+  "owner": "round15-sustained-homeostasis",
+  "prior_provenance": {
+    "extracted_read_only": {
+      "competitive_thermostat": {
+        "background": {
+          "F_of_1000": "1101",
+          "background_checks": 4,
+          "period_checks": 4,
+          "pure_shift_applicable": false,
+          "pure_shift_s": null
+        },
+        "component_damage_phase0_totals": {
+          "checks": 118,
+          "failures": [],
+          "refusals_same": 0,
+          "success_to_target": 118
+        },
+        "construct_primitive": {
+          "background": {
+            "phase_group": "trivial (single all-zero background)",
+            "pure_shift_s": 0,
+            "signed_s": 0,
+            "spatial_period_p": 1,
+            "state": 0,
+            "temporal_period_L": 1
+          },
+          "checks": {
+            "all_zero_fixed": 4,
+            "target_stable_rings": 4,
+            "translation_covariance": 25
+          },
+          "failures": [],
+          "free_particle_motion": {
+            "checks": 576,
+            "failures": []
+          },
+          "rule_table": {
+            "neighborhood_entries": 16384,
+            "output_counts": {
+              "0": 8015,
+              "1": 4785,
+              "2": 1792,
+              "3": 1792
+            },
+            "radius": 3,
+            "rule_table_bytes": 180224,
+            "rule_table_sha256": "3b78b8f706299b793c7418f68414be870fbb57574b14bacc7f7641432036d55c",
+            "states": 4,
+            "window_cells": 7
+          },
+          "target_words": {
+            "16": ".....SSS........",
+            "24": "........SSS.............",
+            "32": "..........SSS...................",
+            "40": ".............SSS........................"
+          },
+          "translation_covariance": {
+            "checks": 25,
+            "failures": []
+          }
+        },
+        "construct_property1_summary": {
+          "boundary_damaged_outcome": {
+            "final_target_class": true,
+            "outcome": "RESTORED_TO_SETPOINT",
+            "resource_consumed": true,
+            "s_count_change": [
+              2,
+              3
+            ]
+          },
+          "fixed_external_action": {
+            "horizon": 30,
+            "initial_time": 0,
+            "site": 2,
+            "species": "P"
+          },
+          "intact_outcome": {
+            "final_target_class": true,
+            "max_s_run": 3,
+            "outcome": "REFUSAL_OR_STABLE_AT_SETPOINT",
+            "resource_consumed": true
+          },
+          "internal_state_conditioned": true,
+          "outcome_counts": {
+            "NOT_RESTORED": 5,
+            "REFUSAL_OR_STABLE_AT_SETPOINT": 3,
+            "RESTORED_TO_SETPOINT": 7,
+            "SHED_TO_SETPOINT": 6
+          }
+        },
+        "construct_property4": {
+          "alternating_supply_schedule": {
+            "checkpoint_words": [
+              "........SSS.............",
+              "....P..PSSS.............",
+              "...P..P.SSS.............",
+              ".....P..SSS.............",
+              "....P..PSSS.............",
+              "...P..P.SSS.............",
+              ".....P..SSS.............",
+              "....P..PSSS.............",
+              "...P..P.SSS.............",
+              ".....P..SSS............."
+            ],
+            "checkpoints": 10,
+            "final_organization_intact": true,
+            "final_resource_count": 2,
+            "horizon": 200,
+            "injections": 117,
+            "intact_checkpoints": 10,
+            "max_s_run_over_trajectory": 3,
+            "persistence_ok": true,
+            "trajectory_sha256": "3ae11a94befe17c5bc3fcac0d800ee407fc01445d402003e8598a2b25f5dc0ed"
+          },
+          "background_phase": "trivial p=1,s=0,L=1; gauge = ring translation/time origin",
+          "block_start": 8,
+          "combined_supply_and_damage_schedule": {
+            "bounded_transient_note": "simultaneous opposite-species attachment to a damaged length-2 block can transiently create length 4; one CA step sheds back to 3",
+            "checkpoint_words": [
+              "........SSS.............",
+              ".......PSSS.............",
+              ".......PSSS.............",
+              ".......PSSS.............",
+              ".......PSSS.............",
+              ".......PSSSM............",
+              ".......PSSS.M...........",
+              ".......PSSS.............",
+              ".......P.SSS............",
+              ".......P.SSS............",
+              ".......PSSS.............",
+              ".......PSSS............."
+            ],
+            "checkpoints": 12,
+            "events": {
+              "damage_events": 6,
+              "injections": 83,
+              "recoveries": 6
+            },
+            "final_organization_intact": true,
+            "final_resource_count": 1,
+            "horizon": 240,
+            "intact_checkpoints": 12,
+            "max_s_run_over_trajectory": 4,
+            "persistence_ok": true,
+            "trajectory_sha256": "e27174981f87f1a1e77c457e54567913fdf0d9020e8799e674f7f1fe564a5a18",
+            "transient_run4_witness": {
+              "next_row_max_s_run": 3,
+              "next_row_word": "....P...SSS.............",
+              "row_max_s_run": 4,
+              "row_word": "...P...SSSS.............",
+              "step": 116
+            }
+          },
+          "periodic_damage_repair": {
+            "final_target_class": true,
+            "ok_rounds": 12,
+            "persistence_ok": true,
+            "recovery_steps": [
+              7,
+              6,
+              6,
+              5,
+              5,
+              4,
+              4,
+              3,
+              3,
+              2,
+              2,
+              1
+            ],
+            "rounds": 12,
+            "total_cell_steps": 1152,
+            "total_steps": 48,
+            "trajectory_sha256": "56ff978d7a908b3dc98b38cee620c37f80137e93ee01b1b80484a54ca8deed9f"
+          },
+          "ring_n": 24,
+          "ring_scaling_persistence": [
+            {
+              "final_organization_intact": true,
+              "final_resource_count": 1,
+              "ring_n": 16
+            },
+            {
+              "final_organization_intact": true,
+              "final_resource_count": 1,
+              "ring_n": 24
+            },
+            {
+              "final_organization_intact": true,
+              "final_resource_count": 1,
+              "ring_n": 32
+            },
+            {
+              "final_organization_intact": true,
+              "final_resource_count": 1,
+              "ring_n": 40
+            }
+          ]
+        },
+        "fixed_channel_supply": {
+          "M": {
+            "order_sequence": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ],
+            "outcome_labels": [
+              "A5",
+              "A6",
+              "A7",
+              "A8",
+              "A9",
+              "A10",
+              "A11",
+              "A12",
+              "A13",
+              "A14"
+            ],
+            "refusal_or_same_order_events": 0,
+            "strictly_increasing_order": true
+          },
+          "P": {
+            "order_sequence": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ],
+            "outcome_labels": [
+              "A5",
+              "A6",
+              "A7",
+              "A8",
+              "A9",
+              "A10",
+              "A11",
+              "A12",
+              "A13",
+              "A14"
+            ],
+            "refusal_or_same_order_events": 0,
+            "strictly_increasing_order": true
+          }
+        },
+        "lane": "round15_competitive_thermostat",
+        "localized_refusal_scan_totals": {
+          "CAP": 0,
+          "GROWTH": 2485,
+          "OTHER_NON_GROWTH": 56,
+          "REFUSAL_SAME": 0,
+          "candidates": 24,
+          "candidates_A_family": 7,
+          "candidates_other_localized": 17,
+          "safe_injections": 2541
+        },
+        "stepper_verification": {
+          "checks": 240,
+          "failures": [],
+          "rules": [
+            54,
+            0,
+            255,
+            204,
+            184,
+            90,
+            30,
+            110
+          ],
+          "widths": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        "unconditioned_uptake_totals": {
+          "checks": 1122,
+          "failures": [],
+          "outcome_labels": {
+            "A10": 94,
+            "A11": 90,
+            "A12": 86,
+            "A13": 82,
+            "A3": 122,
+            "A4": 118,
+            "A5": 114,
+            "A6": 110,
+            "A7": 106,
+            "A8": 102,
+            "A9": 98
+          },
+          "refusal_same_order": 0,
+          "success_to_next_order": 1122
+        }
+      },
+      "round14_competitive_hunt": {
+        "lane": "round14_competitive_hunt",
+        "organization_witness_A4": {
+          "component_counts": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "cycle_key_sha256": "c9f37e71ba67815d8829bdd7922a50524232c738525a571ab0e2d27f738ac6b9",
+          "cycle_rows_sha256": "ae0636d7eb8879e6cbf55abfab4be14b9f49962f8cc72ad8b32387c3e8389d47",
+          "cycle_start_t": 0,
+          "defect_counts": [
+            4,
+            5,
+            4,
+            5
+          ],
+          "period": 4
+        }
+      },
+      "rule54_thermostat": {
+        "A4_witness": {
+          "component_counts": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "cycle_key_sha256": "c9f37e71ba67815d8829bdd7922a50524232c738525a571ab0e2d27f738ac6b9",
+          "cycle_rows_sha256": "ae0636d7eb8879e6cbf55abfab4be14b9f49962f8cc72ad8b32387c3e8389d47",
+          "defect_counts": [
+            4,
+            5,
+            4,
+            5
+          ]
+        },
+        "background": {
+          "F_of_1000": "1101",
+          "background_checks": 4,
+          "background_failures": [],
+          "minimal_spatial_period_4": true,
+          "period_checks": 4,
+          "pure_shift_applicable": false,
+          "pure_shift_s": null
+        },
+        "catalog_orders_reproduced": 11,
+        "component_deletion_A5_rows": [
+          {
+            "framed_aligned_restored_count": 1,
+            "phase": 0,
+            "raw_orbit_restored_count": 1,
+            "raw_restored_steps": [
+              4
+            ],
+            "restored_component_indices": [
+              2
+            ]
+          },
+          {
+            "framed_aligned_restored_count": 1,
+            "phase": 1,
+            "raw_orbit_restored_count": 1,
+            "raw_restored_steps": [
+              3
+            ],
+            "restored_component_indices": [
+              2
+            ]
+          },
+          {
+            "framed_aligned_restored_count": 1,
+            "phase": 2,
+            "raw_orbit_restored_count": 1,
+            "raw_restored_steps": [
+              2
+            ],
+            "restored_component_indices": [
+              2
+            ]
+          },
+          {
+            "framed_aligned_restored_count": 0,
+            "phase": 3,
+            "raw_orbit_restored_count": 0,
+            "raw_restored_steps": [],
+            "restored_component_indices": []
+          }
+        ],
+        "component_deletion_totals": {
+          "deletions": 308,
+          "restored_boundary_components": 0,
+          "restored_framed_aligned": 108,
+          "restored_interior_components": 108,
+          "restored_raw_orbit": 108
+        },
+        "lane": "round15_rule54_thermostat",
+        "no_resource_persistence": [
+          {
+            "cell_step_cost": 25600,
+            "checks": 320,
+            "failures": 0,
+            "final_row_sha256": "ec0cba498abf2fdbe794763ca900dddc5ca6d05cc726e12ddc79f751323ada1d",
+            "order": 4,
+            "steps": 320
+          },
+          {
+            "cell_step_cost": 25600,
+            "checks": 320,
+            "failures": 0,
+            "final_row_sha256": "cbe81bcf01b61c3fcdacdde918745a26865d7ebb719de08fdaf04bf37595a365",
+            "order": 6,
+            "steps": 320
+          }
+        ],
+        "overgrowth_repeated_safe_supply": [
+          {
+            "cell_step_cost": 17920,
+            "final_order": 32,
+            "resource_uptake_events": 28,
+            "rounds_completed": 28,
+            "species_sequence": [
+              "M"
+            ],
+            "total_evolution_steps": 224,
+            "trajectory_sha256": "7fefd5661b411eecbee533513cab51623f562b329ff0dda3bf160e3d8b2cf488"
+          },
+          {
+            "cell_step_cost": 78960,
+            "final_order": 33,
+            "resource_uptake_events": 29,
+            "rounds_completed": 29,
+            "species_sequence": [
+              "P"
+            ],
+            "total_evolution_steps": 987,
+            "trajectory_sha256": "20b3f4fb815ebabb25c4fd19ca814d53accddd2af071109d3308404f33444433"
+          },
+          {
+            "cell_step_cost": 47040,
+            "final_order": 32,
+            "resource_uptake_events": 28,
+            "rounds_completed": 28,
+            "species_sequence": [
+              "M",
+              "P"
+            ],
+            "total_evolution_steps": 588,
+            "trajectory_sha256": "46ffbfe3dc978988f487921032174c46ea1083c4e05473502b80c07cac4b12af"
+          }
+        ],
+        "region_scan_A4_phase0": {
+          "1": 33,
+          "2": 0,
+          "3": 16,
+          "4": 0,
+          "5": 1,
+          "6": 0,
+          "7": 0,
+          "8": 0
+        },
+        "stepper_verification": {
+          "checks": 434,
+          "failures": []
+        },
+        "sustained_protocols": {
+          "all_M_safe_damage_each_round": {
+            "all_rounds_framed_ok": true,
+            "all_rounds_raw_ok": true,
+            "endogenous_feedback": false,
+            "externally_imposed_schedule": true,
+            "rounds": [
+              {
+                "damage_cells": 1,
+                "framed_aligned": true,
+                "framed_label_at_cycle_entry": "A4",
+                "ok": true,
+                "raw_component_counts_at_cycle_entry": [
+                  4,
+                  4,
+                  4,
+                  4
+                ],
+                "recovery_steps": 9,
+                "resource_cells": [
+                  17,
+                  18
+                ],
+                "round": 0,
+                "species": "M",
+                "used_safe_anchor": true
+              },
+              {
+                "damage_cells": 1,
+                "framed_aligned": true,
+                "framed_label_at_cycle_entry": "A4",
+                "ok": true,
+                "raw_component_counts_at_cycle_entry": [
+                  4,
+                  4,
+                  4,
+                  4
+                ],
+                "recovery_steps": 9,
+                "resource_cells": [
+                  17,
+                  18
+                ],
+                "round": 1,
+                "species": "M",
+                "used_safe_anchor": true
+              },
+              {
+                "damage_cells": 1,
+                "framed_aligned": true,
+                "framed_label_at_cycle_entry": "A4",
+                "ok": true,
+                "raw_component_counts_at_cycle_entry": [
+                  4,
+                  4,
+                  4,
+                  4
+                ],
+                "recovery_steps": 9,
+                "resource_cells": [
+                  17,
+                  18
+                ],
+                "round": 2,
+                "species": "M",
+                "used_safe_anchor": true
+              },
+              {
+                "damage_cells": 1,
+                "framed_aligned": true,
+                "framed_label_at_cycle_entry": "A4",
+                "ok": true,
+                "raw_component_counts_at_cycle_entry": [
+                  4,
+                  4,
+                  4,
+                  4
+                ],
+                "recovery_steps": 9,
+                "resource_cells": [
+                  17,
+                  18
+                ],
+                "round": 3,
+                "species": "M",
+                "used_safe_anchor": true
+              }
+            ],
+            "rounds_requested": 4,
+            "total_recovery_steps": 36,
+            "trajectory_sha256": "f2bcf6a473404f9dd265e6b769f88dcfcef8b7e21bed23c83d2f07d23c407a9a"
+          },
+          "alternating_MP_safe_damage_each_round": {
+            "all_rounds_framed_ok": true,
+            "all_rounds_raw_ok": true,
+            "endogenous_feedback": false,
+            "externally_imposed_schedule": true,
+            "rounds": [
+              {
+                "damage_cells": 1,
+                "framed_aligned": true,
+                "framed_label_at_cycle_entry": "A4",
+                "ok": true,
+                "raw_component_counts_at_cycle_entry": [
+                  4,
+                  4,
+                  4,
+                  4
+                ],
+                "recovery_steps": 9,
+                "resource_cells": [
+                  17,
+                  18
+                ],
+                "round": 0,
+                "species": "M",
+                "used_safe_anchor": true
+              },
+              {
+                "damage_cells": 1,
+                "framed_aligned": true,
+                "framed_label_at_cycle_entry": "A4",
+                "ok": true,
+                "raw_component_counts_at_cycle_entry": [
+                  4,
+                  4,
+                  4,
+                  4
+                ],
+                "recovery_steps": 65,
+                "resource_cells": [
+                  14,
+                  15
+                ],
+                "round": 1,
+                "species": "P",
+                "used_safe_anchor": true
+              },
+              {
+                "damage_cells": 1,
+                "framed_aligned": true,
+                "framed_label_at_cycle_entry": "A4",
+                "ok": true,
+                "raw_component_counts_at_cycle_entry": [
+                  4,
+                  4,
+                  4,
+                  4
+                ],
+                "recovery_steps": 9,
+                "resource_cells": [
+                  17,
+                  18
+                ],
+                "round": 2,
+                "species": "M",
+                "used_safe_anchor": true
+              },
+              {
+                "damage_cells": 1,
+                "framed_aligned": true,
+                "framed_label_at_cycle_entry": "A4",
+                "ok": true,
+                "raw_component_counts_at_cycle_entry": [
+                  4,
+                  4,
+                  4,
+                  4
+                ],
+                "recovery_steps": 65,
+                "resource_cells": [
+                  14,
+                  15
+                ],
+                "round": 3,
+                "species": "P",
+                "used_safe_anchor": true
+              }
+            ],
+            "rounds_requested": 4,
+            "total_recovery_steps": 148,
+            "trajectory_sha256": "1dd870ce697e020e1ae7e3c726c169c6fe8c7c8c2547332573f0d1d0abb2856c"
+          },
+          "no_resource_damage_each_round": {
+            "all_rounds_framed_ok": false,
+            "all_rounds_raw_ok": false,
+            "endogenous_feedback": false,
+            "externally_imposed_schedule": true,
+            "rounds": [
+              {
+                "bounded_outcome": "A3",
+                "cycle_entry_steps": 0,
+                "damage_cells": 1,
+                "horizon": 320,
+                "ok": false,
+                "reason": "no_target_raw_orbit_within_horizon",
+                "resource_cells": null,
+                "round": 0,
+                "species": "M"
+              }
+            ],
+            "rounds_requested": 4,
+            "total_recovery_steps": 0,
+            "trajectory_sha256": "2febd309b8ce379ea4d4ecb7215182454fa84dbf5c9d97d896b32bc17313c020"
+          },
+          "on_off_M_alternating_rounds": {
+            "all_rounds_framed_ok": false,
+            "all_rounds_raw_ok": false,
+            "endogenous_feedback": false,
+            "externally_imposed_schedule": true,
+            "rounds": [
+              {
+                "damage_cells": 1,
+                "framed_aligned": true,
+                "framed_label_at_cycle_entry": "A4",
+                "ok": true,
+                "raw_component_counts_at_cycle_entry": [
+                  4,
+                  4,
+                  4,
+                  4
+                ],
+                "recovery_steps": 9,
+                "resource_cells": [
+                  17,
+                  18
+                ],
+                "round": 0,
+                "species": "M",
+                "used_safe_anchor": true
+              },
+              {
+                "bounded_outcome": "A3",
+                "cycle_entry_steps": 0,
+                "damage_cells": 1,
+                "horizon": 320,
+                "ok": false,
+                "reason": "no_target_raw_orbit_within_horizon",
+                "resource_cells": null,
+                "round": 1,
+                "species": "M"
+              }
+            ],
+            "rounds_requested": 4,
+            "total_recovery_steps": 9,
+            "trajectory_sha256": "c8b9441d50dca0a5ecb79e95b26a9bc09e168b815e4d11b6fd959f4ce855ab7f"
+          },
+          "resource_without_damage": {
+            "all_rounds_framed_ok": false,
+            "all_rounds_raw_ok": false,
+            "endogenous_feedback": false,
+            "externally_imposed_schedule": true,
+            "rounds": [
+              {
+                "bounded_outcome": "A5",
+                "cycle_entry_steps": 9,
+                "damage_cells": 0,
+                "horizon": 320,
+                "ok": false,
+                "reason": "no_target_raw_orbit_within_horizon",
+                "resource_cells": [
+                  17,
+                  18
+                ],
+                "round": 0,
+                "species": "M"
+              }
+            ],
+            "rounds_requested": 4,
+            "total_recovery_steps": 0,
+            "trajectory_sha256": "dea5799f1239fc1b08f01ee17a8b47ef09b851481cce1abfd7a2afe85e890bdf"
+          },
+          "unsafe_anchor_M_damage_each_round": {
+            "all_rounds_framed_ok": false,
+            "all_rounds_raw_ok": false,
+            "endogenous_feedback": false,
+            "externally_imposed_schedule": true,
+            "rounds": [
+              {
+                "bounded_outcome": "OTHER(p=80,cc=3-3,dc=6-6)",
+                "cycle_entry_steps": 5,
+                "damage_cells": 1,
+                "horizon": 320,
+                "ok": false,
+                "reason": "no_target_raw_orbit_within_horizon",
+                "resource_cells": [
+                  1,
+                  2
+                ],
+                "round": 0,
+                "species": "M"
+              }
+            ],
+            "rounds_requested": 4,
+            "total_recovery_steps": 0,
+            "trajectory_sha256": "f137a06d75370b9c541a3e8580c9877fd96223557da928f7633904d076c5fa09"
+          }
+        },
+        "uptake_A4_rows": {
+          "0": {
+            "M": 14,
+            "P": 15
+          },
+          "1": {
+            "M": 14,
+            "P": 14
+          },
+          "2": {
+            "M": 15,
+            "P": 14
+          },
+          "3": {
+            "M": 14,
+            "P": 14
+          }
+        },
+        "uptake_safe_totals": {
+          "aligned_readout_target": 1040,
+          "misaligned_readout_trials": 0,
+          "raw_class_target": 1040,
+          "trials": 1040
+        },
+        "verdict_note": "All scheduled protocols are externally imposed scripts; the CA rule implements no internal moment-to-moment controller in the A_n family."
+      }
+    },
+    "files": {
+      "experiments/round14_competitive_hunt/data/results.json": {
+        "bytes": 138990,
+        "sha256": "23d1395c21d6d1669a2e4b20460c04d82cafa370b74f0af4cb93ab571a769afb"
+      },
+      "experiments/round15_competitive_thermostat/data/results.json": {
+        "bytes": 197547,
+        "sha256": "a603512ba6a36c14e3e9fd9b62067583063117660f94faef90f0ab6d8eaa7cc9"
+      },
+      "experiments/round15_competitive_thermostat/manifest.json": {
+        "bytes": 4589,
+        "sha256": "fc3cbf1c025611e20a815dd2cee3d01acdc542934ef7e0d28ba5e956920be4de"
+      },
+      "experiments/round15_rule54_thermostat/data/results.json": {
+        "bytes": 341225,
+        "sha256": "409d7b5ca3488bd3bc02e8b13d8c5ac26fd7a3fb3d7c987ba1b8200532d2845d"
+      },
+      "experiments/round15_rule54_thermostat/manifest.json": {
+        "bytes": 4056,
+        "sha256": "4702d79f92c71ecbcdc68649e77ec2792e6f3212c91456fa04fa7bfede924440"
+      }
+    }
+  },
+  "round": 15,
+  "rule54_independent": {
+    "A4": {
+      "component_counts": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "cycle_key_sha256": "c9f37e71ba67815d8829bdd7922a50524232c738525a571ab0e2d27f738ac6b9",
+      "cycle_rows_sha256": "ae0636d7eb8879e6cbf55abfab4be14b9f49962f8cc72ad8b32387c3e8389d47",
+      "cycle_start_t": 0,
+      "defect_counts": [
+        4,
+        5,
+        4,
+        5
+      ],
+      "period": 4
+    },
+    "A4_uptake_by_phase_species": {
+      "0": {
+        "M": {
+          "hits_A5": 14,
+          "n_safe_anchors": 14
+        },
+        "P": {
+          "hits_A5": 15,
+          "n_safe_anchors": 15
+        }
+      },
+      "1": {
+        "M": {
+          "hits_A5": 14,
+          "n_safe_anchors": 14
+        },
+        "P": {
+          "hits_A5": 14,
+          "n_safe_anchors": 14
+        }
+      },
+      "2": {
+        "M": {
+          "hits_A5": 15,
+          "n_safe_anchors": 15
+        },
+        "P": {
+          "hits_A5": 14,
+          "n_safe_anchors": 14
+        }
+      },
+      "3": {
+        "M": {
+          "hits_A5": 14,
+          "n_safe_anchors": 14
+        },
+        "P": {
+          "hits_A5": 14,
+          "n_safe_anchors": 14
+        }
+      }
+    },
+    "A4_uptake_totals": {
+      "hits_A5_raw_orbit": 114,
+      "refusal_same_order": 0,
+      "trials": 114
+    },
+    "A5_component_deletion": [
+      {
+        "framed_aligned_restored_count": 1,
+        "n_components": 5,
+        "phase": 0,
+        "raw_orbit_restored_count": 1,
+        "raw_restored_steps": [
+          4
+        ],
+        "restored_component_indices": [
+          2
+        ]
+      },
+      {
+        "framed_aligned_restored_count": 1,
+        "n_components": 5,
+        "phase": 1,
+        "raw_orbit_restored_count": 1,
+        "raw_restored_steps": [
+          3
+        ],
+        "restored_component_indices": [
+          2
+        ]
+      },
+      {
+        "framed_aligned_restored_count": 1,
+        "n_components": 5,
+        "phase": 2,
+        "raw_orbit_restored_count": 1,
+        "raw_restored_steps": [
+          2
+        ],
+        "restored_component_indices": [
+          2
+        ]
+      },
+      {
+        "framed_aligned_restored_count": 0,
+        "n_components": 5,
+        "phase": 3,
+        "raw_orbit_restored_count": 0,
+        "raw_restored_steps": [],
+        "restored_component_indices": []
+      }
+    ],
+    "background": {
+      "F_of_1000": "1101",
+      "background_checks": 4,
+      "background_failures": [],
+      "background_words": [
+        "1000",
+        "1101",
+        "0010",
+        "0111"
+      ],
+      "minimal_spatial_period_4": true,
+      "note": "general temporal 4-cycle B_0=1000 -> B_1=1101 -> B_2=0010 -> B_3=0111; spatial period p=4, temporal period L=4; not pure-shift, so raw s and signed representative are not applicable",
+      "period_checks": 4,
+      "pure_shift_applicable": false,
+      "pure_shift_s": null,
+      "signed_s": null,
+      "spatial_period_p": 4,
+      "temporal_period_L": 4
+    },
+    "bounded_rule54_verdict": {
+      "claim": "the Rule-54 A_n general-cycle baseline implements sustained endogenous homeostasis (state-conditioned safe uptake/refusal, overgrowth resistance, autonomous sustained restoration) within the declared Stage-A caps",
+      "obstructions": [
+        "safe resource uptake is unconditional growth (114/114 on A4); committed cap-wide 1040/1040 and 1122/1122 with 0 refusals",
+        "repeated safe supply grows monotonically to A32/A33 with no set-point; exact trajectory SHAs reproduced for M/P/MP",
+        "A4 phase-0 region damage restores 0/80 for even lengths 2,4,6,7,8; A5 component deletion restores only interior indices (phase counts 1,1,1,0)",
+        "committed sustained fluctuation protocols require externally imposed schedules (endogenous_feedback=false) and fail under no-resource, on/off and always-on supply controls"
+      ],
+      "status": "refuted"
+    },
+    "comparisons": {
+      "A4_identity_matches_committed": true,
+      "A4_uptake_matches_committed": true,
+      "A5_component_deletion_matches_committed": true,
+      "background_matches_committed": true,
+      "competitive_obstruction_extracts": true,
+      "region_scan_matches_committed": true,
+      "repeated_supply_matches_committed": true,
+      "stepper_matches_committed": true,
+      "sustained_protocols_external_only": true
+    },
+    "region_scan_A4_phase0": {
+      "1": 33,
+      "2": 0,
+      "3": 16,
+      "4": 0,
+      "5": 1,
+      "6": 0,
+      "7": 0,
+      "8": 0
+    },
+    "repeated_safe_supply": [
+      {
+        "cell_step_cost": 17920,
+        "final_order": 32,
+        "rounds_completed": 28,
+        "rounds_sample": [
+          {
+            "hit_steps": 9,
+            "safe_anchor": 4,
+            "species": "M",
+            "to_order": 5
+          },
+          {
+            "hit_steps": 7,
+            "safe_anchor": 4,
+            "species": "M",
+            "to_order": 6
+          },
+          {
+            "hit_steps": 9,
+            "safe_anchor": 5,
+            "species": "M",
+            "to_order": 7
+          },
+          {
+            "hit_steps": 7,
+            "safe_anchor": 5,
+            "species": "M",
+            "to_order": 8
+          },
+          {
+            "hit_steps": 9,
+            "safe_anchor": 6,
+            "species": "M",
+            "to_order": 9
+          }
+        ],
+        "species_sequence": [
+          "M"
+        ],
+        "total_evolution_steps": 224,
+        "trajectory_sha256": "7fefd5661b411eecbee533513cab51623f562b329ff0dda3bf160e3d8b2cf488"
+      },
+      {
+        "cell_step_cost": 78960,
+        "final_order": 33,
+        "rounds_completed": 29,
+        "rounds_sample": [
+          {
+            "hit_steps": 63,
+            "safe_anchor": 3,
+            "species": "P",
+            "to_order": 5
+          },
+          {
+            "hit_steps": 59,
+            "safe_anchor": 4,
+            "species": "P",
+            "to_order": 6
+          },
+          {
+            "hit_steps": 59,
+            "safe_anchor": 4,
+            "species": "P",
+            "to_order": 7
+          },
+          {
+            "hit_steps": 55,
+            "safe_anchor": 5,
+            "species": "P",
+            "to_order": 8
+          },
+          {
+            "hit_steps": 55,
+            "safe_anchor": 5,
+            "species": "P",
+            "to_order": 9
+          }
+        ],
+        "species_sequence": [
+          "P"
+        ],
+        "total_evolution_steps": 987,
+        "trajectory_sha256": "20b3f4fb815ebabb25c4fd19ca814d53accddd2af071109d3308404f33444433"
+      },
+      {
+        "cell_step_cost": 47040,
+        "final_order": 32,
+        "rounds_completed": 28,
+        "rounds_sample": [
+          {
+            "hit_steps": 9,
+            "safe_anchor": 4,
+            "species": "M",
+            "to_order": 5
+          },
+          {
+            "hit_steps": 59,
+            "safe_anchor": 4,
+            "species": "P",
+            "to_order": 6
+          },
+          {
+            "hit_steps": 9,
+            "safe_anchor": 5,
+            "species": "M",
+            "to_order": 7
+          },
+          {
+            "hit_steps": 55,
+            "safe_anchor": 5,
+            "species": "P",
+            "to_order": 8
+          },
+          {
+            "hit_steps": 9,
+            "safe_anchor": 6,
+            "species": "M",
+            "to_order": 9
+          }
+        ],
+        "species_sequence": [
+          "M",
+          "P"
+        ],
+        "total_evolution_steps": 588,
+        "trajectory_sha256": "46ffbfe3dc978988f487921032174c46ea1083c4e05473502b80c07cac4b12af"
+      }
+    ],
+    "stepper_verification": {
+      "checks": 434,
+      "failures": []
+    }
+  },
+  "scope": {
+    "background_scope": "construct background is the declared all-zero trivial phase (p=1, s=0, L=1); background-phase fluctuations are vacuous there. The Rule-54 background is the declared general temporal 4-cycle.",
+    "bounded_caps": true,
+    "external_environment_vs_endogenous": "resource supply and structure perturbation timing are a declared external periodic environment schedule; the endogenous claim is the internal-state-conditioned refusal/repair/shedding response implemented by the local CA rule with no external structural repair writes",
+    "forbidden_overclaims": "no biological-agency, actual-life, physical-thermostat/hardware, physical-constant, completed-theory-of-regulation, or absolute 'first thermostat in the universe' claim is made",
+    "positive_witness_class": "declared 4-state radius-3 non-ECA 1D CA construct; not an Elementary Cellular Automaton and not Rule 54",
+    "repair_basin_scope": "repair basin is bounded to single-boundary deletion, interior hole, and left overgrowth pulses; out-of-target deletions leaving <2 S cells are explicitly not restored",
+    "resource_scope": "declared resource alphabet is {M,P}; no other resource species exists in the construct",
+    "rule54_status": "bounded refutation of sustained endogenous homeostasis for the declared Rule-54 A_n general-cycle baseline within Stage-A caps"
+  },
+  "witness_summary": {
+    "construct_base_block_direct_sha256": "006bb2c6efdd2e9e0aa4dc58b3b309b559770ff5b4eab743c097a37f97c6c920",
+    "construct_base_block_prediction_sha256": "006bb2c6efdd2e9e0aa4dc58b3b309b559770ff5b4eab743c097a37f97c6c920",
+    "construct_full_horizon_direct_sha256": "bf84c0d335a3649c608366c034d865ba94dea09609f129eafb4df8deb35ca90a",
+    "construct_rule_table_sha256": "3b78b8f706299b793c7418f68414be870fbb57574b14bacc7f7641432036d55c",
+    "prediction_lattice_steps": 0,
+    "rule54_A4_cycle_key_sha256": "c9f37e71ba67815d8829bdd7922a50524232c738525a571ab0e2d27f738ac6b9",
+    "rule54_A4_cycle_rows_sha256": "ae0636d7eb8879e6cbf55abfab4be14b9f49962f8cc72ad8b32387c3e8389d47",
+    "rule54_repeated_M_trajectory_sha256": "7fefd5661b411eecbee533513cab51623f562b329ff0dda3bf160e3d8b2cf488"
+  }
+}

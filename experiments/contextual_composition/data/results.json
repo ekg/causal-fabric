@@ -1,0 +1,417 @@
+{
+  "bit_rounding": {
+    "max_n": 128,
+    "strict_examples": [
+      [
+        3,
+        5
+      ],
+      [
+        3,
+        9
+      ],
+      [
+        3,
+        10
+      ],
+      [
+        3,
+        17
+      ],
+      [
+        3,
+        18
+      ],
+      [
+        3,
+        19
+      ],
+      [
+        3,
+        20
+      ],
+      [
+        3,
+        21
+      ],
+      [
+        3,
+        33
+      ],
+      [
+        3,
+        34
+      ],
+      [
+        3,
+        35
+      ],
+      [
+        3,
+        36
+      ]
+    ],
+    "violations": 0
+  },
+  "cascade_strict": {
+    "below_max_component": true,
+    "component_costs": {
+      "r1_full_context": [
+        2,
+        1
+      ],
+      "r2_full_context": [
+        2,
+        1
+      ]
+    },
+    "composite_cost": [
+      1,
+      0
+    ],
+    "product_bound": 4,
+    "quotient_traces_match": true,
+    "strict": true
+  },
+  "cascade_trimmed_failure": {
+    "composite_cost": [
+      3,
+      2
+    ],
+    "full_bound_holds": true,
+    "full_component_costs": {
+      "r1": [
+        2,
+        1
+      ],
+      "r2": [
+        2,
+        1
+      ]
+    },
+    "full_product_bound": 4,
+    "open_loop_environment": true,
+    "quotient_traces_match": true,
+    "trimmed_bound_fails": true,
+    "trimmed_component_costs": {
+      "r1": [
+        2,
+        1
+      ],
+      "r2": [
+        1,
+        0
+      ]
+    },
+    "trimmed_product_bound": 2
+  },
+  "composition_theorems": {
+    "cascade_checks": 60,
+    "cascade_failures": 0,
+    "cascade_strict_instances": 21,
+    "parallel_checks": 60,
+    "parallel_failures": 0
+  },
+  "congruence_minimality": {
+    "congruences_checked": 56,
+    "minimality_failures": 0
+  },
+  "cost_units": "C_states = number of classes of coarsest E-congruence; C_bits = ceil(log2 C_states); table bits reported separately",
+  "feedback_cheaper": {
+    "feedback_cheaper": true,
+    "feedback_cost": [
+      2,
+      1
+    ],
+    "feedback_is_open": false,
+    "feedback_profile": [
+      [
+        0,
+        [
+          0,
+          0,
+          1,
+          0
+        ]
+      ]
+    ],
+    "open_loop_cost": [
+      4,
+      2
+    ],
+    "open_loop_is_open": true,
+    "open_loop_profile": [
+      [
+        1,
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ]
+    ],
+    "quotient_traces_match_feedback": true,
+    "quotient_traces_match_open": true
+  },
+  "feedback_projection_monotonicity": {
+    "checks": 10240,
+    "monotonicity_failures": 0
+  },
+  "feedback_raising": {
+    "feedback_cost": [
+      2,
+      1
+    ],
+    "feedback_open_loop": false,
+    "feedback_profile": [
+      [
+        0,
+        [
+          0,
+          1
+        ]
+      ],
+      [
+        1,
+        [
+          0,
+          1
+        ]
+      ]
+    ],
+    "profile_refines": true,
+    "projection_cost": [
+      1,
+      0
+    ],
+    "projection_open_loop": true,
+    "projection_profile": [
+      [
+        0,
+        [
+          0,
+          0
+        ]
+      ]
+    ],
+    "raising": true
+  },
+  "gluing_interface": {
+    "accounting": {
+      "coarse_c2_no_map": {
+        "external_interface_map_bits": 0,
+        "full_machine_bits": 60,
+        "quotient_runtime_bits": 13,
+        "quotient_total_bits": 19,
+        "state_encoder_interface_bits": 6
+      },
+      "coarse_c2_with_map": {
+        "external_interface_map_bits": 4,
+        "full_machine_bits": 60,
+        "quotient_runtime_bits": 13,
+        "quotient_total_bits": 23,
+        "state_encoder_interface_bits": 6
+      },
+      "glued_c5_no_map": {
+        "external_interface_map_bits": 0,
+        "full_machine_bits": 60,
+        "quotient_runtime_bits": 53,
+        "quotient_total_bits": 71,
+        "state_encoder_interface_bits": 18
+      },
+      "glued_c5_with_map": {
+        "external_interface_map_bits": 8,
+        "full_machine_bits": 60,
+        "quotient_runtime_bits": 53,
+        "quotient_total_bits": 79,
+        "state_encoder_interface_bits": 18
+      }
+    },
+    "coarse_context_blocks": [
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        3,
+        4,
+        5
+      ]
+    ],
+    "coarse_context_cost": [
+      2,
+      1
+    ],
+    "coarse_replacement_cheaper_after_interface": true,
+    "full_bits": 60,
+    "glued_context_blocks": [
+      [
+        0,
+        1
+      ],
+      [
+        2
+      ],
+      [
+        3
+      ],
+      [
+        4
+      ],
+      [
+        5
+      ]
+    ],
+    "glued_context_cost": [
+      5,
+      3
+    ],
+    "glued_raw_runtime_looks_cheaper": true,
+    "glued_replacement_more_expensive_after_encoder": true,
+    "glued_replacement_more_expensive_with_map": true,
+    "profile_refinement_coarse_to_full": true,
+    "quotient_traces_match_coarse": true,
+    "quotient_traces_match_full": true
+  },
+  "model": "finite deterministic Mealy region + finite deterministic feedback environment (machines.py)",
+  "monotonicity": {
+    "comparable_refinement_pairs": 3328,
+    "machine_env_pairs_checked": 6400,
+    "monotonicity_failures": 0
+  },
+  "ordering_reversal": {
+    "search": {
+      "cost_distribution": {
+        "1,1": 144,
+        "1,2": 48,
+        "2,1": 48,
+        "2,2": 16
+      },
+      "machine_count": 256,
+      "pair_count": 32640,
+      "strict_reversal_pairs": 2304
+    },
+    "witness": {
+      "machine_a": {
+        "delta": {
+          "0,0": 1,
+          "0,1": 1,
+          "1,0": 0,
+          "1,1": 0
+        },
+        "inputs": [
+          0,
+          1
+        ],
+        "lambda": {
+          "0,0": 0,
+          "0,1": 0,
+          "1,0": 0,
+          "1,1": 1
+        },
+        "outputs": [
+          0,
+          1
+        ],
+        "states": [
+          0,
+          1
+        ]
+      },
+      "machine_b": {
+        "delta": {
+          "0,0": 1,
+          "0,1": 1,
+          "1,0": 0,
+          "1,1": 0
+        },
+        "inputs": [
+          0,
+          1
+        ],
+        "lambda": {
+          "0,0": 0,
+          "0,1": 0,
+          "1,0": 1,
+          "1,1": 0
+        },
+        "outputs": [
+          0,
+          1
+        ],
+        "states": [
+          0,
+          1
+        ]
+      }
+    }
+  },
+  "parallel_additive_counterexample": {
+    "additive_state_count_refuted": true,
+    "bit_bound_holds": true,
+    "component_costs": {
+      "r1": [
+        2,
+        1
+      ],
+      "r2": [
+        3,
+        2
+      ]
+    },
+    "composite_cost": [
+      6,
+      3
+    ],
+    "state_count_product": 6,
+    "state_count_sum": 5
+  },
+  "parallel_reachability_gap": {
+    "component_costs": {
+      "r1": 2,
+      "r2": 2
+    },
+    "component_product": 4,
+    "composite_cost": 3,
+    "equals_realized_class_pairs": true,
+    "reachable_product_states": 3,
+    "realized_class_pairs": 3,
+    "strictly_below_product": true
+  },
+  "parallel_tight": {
+    "component_costs": {
+      "r1": [
+        2,
+        1
+      ],
+      "r2": [
+        2,
+        1
+      ]
+    },
+    "composite_cost": [
+      4,
+      2
+    ],
+    "exact_multiplicativity": true,
+    "product": 4,
+    "reachable_class_pairs": 4
+  },
+  "profile_invariance": {
+    "cost_mismatches": 0,
+    "machines_checked": 256,
+    "profile_invariance_holds": true,
+    "same_profile_count": 256
+  },
+  "quotient_validation": {
+    "checks": 80,
+    "trace_failures": 0
+  },
+  "sanity_limits": {
+    "empty_env_failures": 0,
+    "full_env_failures": 0,
+    "machines_checked": 256
+  }
+}

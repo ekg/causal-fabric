@@ -1,0 +1,2913 @@
+{
+  "lane": "round6-lane2-feedback-bounds",
+  "model_declarations": {
+    "all_computations_exact": true,
+    "bounded_solvers": "exact open-loop arbitrary replacement for horizon <= 2 (all partitions of S0, exact bucket coloring); feedback replacement exhaustive search for horizon <= 2 with declared max_states per nonterminal layer; no floats, randomness, SVD, or asymptotic extrapolation",
+    "open_loop_partial_observation": "finite deterministic Mealy region R=(S,A,B,delta,lambda,S0), horizon T, free layer clock, per-step observation maps mu_t: B -> labels U {DC}, layered arbitrary replacement with occurrence splitting and raw outputs, persistent bits ceil(log2(max_t reachable replacement states))",
+    "output_feedback": "R coupled to deterministic Moore environment E=(Q,omega,Phi,Q0); a_t=omega(q_t); q_{t+1}=Phi(q_t,b_t); coupled semantics uses the replacement's raw output b_t in Phi, prescribed relaxation uses R's raw output and fixed R x E paths; validity quantified over all (s0,q0) in S0 x Q0; initial map rho0: S0 -> U0"
+  },
+  "output_feedback": {
+    "full_observation_equivalence_scan": {
+      "all_equal": true,
+      "description": "16 two-state one-input two-output regions x 16 two-state environments, horizon 2, identity observation, all replacements with nominal k0,k1 <= 2 tested in coupled and prescribed modes",
+      "environment_count": 16,
+      "mismatch_count": 0,
+      "mismatches": [],
+      "region_count": 16,
+      "region_environment_pairs_checked": 256,
+      "replacements_checked": 78848
+    },
+    "witness_FB_W1": {
+      "coupled_search": {
+        "canonical_one_bit_replacement": {
+          "replacement": {
+            "initial_map": [
+              {
+                "state": 0,
+                "u": 0
+              },
+              {
+                "state": 1,
+                "u": 1
+              }
+            ],
+            "output_table": [
+              [
+                {
+                  "a": 0,
+                  "raw_output": 0,
+                  "u": 0
+                },
+                {
+                  "a": 1,
+                  "raw_output": 0,
+                  "u": 0
+                },
+                {
+                  "a": 0,
+                  "raw_output": 1,
+                  "u": 1
+                },
+                {
+                  "a": 1,
+                  "raw_output": 1,
+                  "u": 1
+                }
+              ],
+              [
+                {
+                  "a": 0,
+                  "raw_output": 0,
+                  "u": 0
+                },
+                {
+                  "a": 1,
+                  "raw_output": 1,
+                  "u": 0
+                }
+              ]
+            ],
+            "persistent_bits": 1,
+            "state_counts": [
+              2,
+              1,
+              1
+            ],
+            "transition_table": [
+              [
+                {
+                  "a": 0,
+                  "next": 0,
+                  "u": 0
+                },
+                {
+                  "a": 1,
+                  "next": 0,
+                  "u": 0
+                },
+                {
+                  "a": 0,
+                  "next": 0,
+                  "u": 1
+                },
+                {
+                  "a": 1,
+                  "next": 0,
+                  "u": 1
+                }
+              ],
+              [
+                {
+                  "a": 0,
+                  "next": 0,
+                  "u": 0
+                },
+                {
+                  "a": 1,
+                  "next": 0,
+                  "u": 0
+                }
+              ]
+            ]
+          },
+          "verification_by_Q0": {
+            "Q0=[0, 1]": {
+              "errors": [],
+              "ok": true,
+              "reachable_state_counts": [
+                2,
+                1,
+                1
+              ],
+              "rollout_count": 4,
+              "rollouts": [
+                {
+                  "initial_env": 0,
+                  "initial_state": 0,
+                  "inputs": [
+                    0,
+                    0
+                  ],
+                  "observed": [
+                    "DC",
+                    0
+                  ],
+                  "replacement_states": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "initial_env": 1,
+                  "initial_state": 0,
+                  "inputs": [
+                    1,
+                    0
+                  ],
+                  "observed": [
+                    "DC",
+                    0
+                  ],
+                  "replacement_states": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "initial_env": 0,
+                  "initial_state": 1,
+                  "inputs": [
+                    0,
+                    1
+                  ],
+                  "observed": [
+                    "DC",
+                    1
+                  ],
+                  "replacement_states": [
+                    1,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "initial_env": 1,
+                  "initial_state": 1,
+                  "inputs": [
+                    1,
+                    1
+                  ],
+                  "observed": [
+                    "DC",
+                    1
+                  ],
+                  "replacement_states": [
+                    1,
+                    0,
+                    0
+                  ]
+                }
+              ]
+            },
+            "Q0=[0]": {
+              "errors": [],
+              "ok": true,
+              "reachable_state_counts": [
+                2,
+                1,
+                1
+              ],
+              "rollout_count": 2,
+              "rollouts": [
+                {
+                  "initial_env": 0,
+                  "initial_state": 0,
+                  "inputs": [
+                    0,
+                    0
+                  ],
+                  "observed": [
+                    "DC",
+                    0
+                  ],
+                  "replacement_states": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "initial_env": 0,
+                  "initial_state": 1,
+                  "inputs": [
+                    0,
+                    1
+                  ],
+                  "observed": [
+                    "DC",
+                    1
+                  ],
+                  "replacement_states": [
+                    1,
+                    0,
+                    0
+                  ]
+                }
+              ]
+            },
+            "Q0=[1]": {
+              "errors": [],
+              "ok": true,
+              "reachable_state_counts": [
+                2,
+                1,
+                1
+              ],
+              "rollout_count": 2,
+              "rollouts": [
+                {
+                  "initial_env": 1,
+                  "initial_state": 0,
+                  "inputs": [
+                    1,
+                    0
+                  ],
+                  "observed": [
+                    "DC",
+                    0
+                  ],
+                  "replacement_states": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "initial_env": 1,
+                  "initial_state": 1,
+                  "inputs": [
+                    1,
+                    1
+                  ],
+                  "observed": [
+                    "DC",
+                    1
+                  ],
+                  "replacement_states": [
+                    1,
+                    0,
+                    0
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "max_states_1": {
+          "best_profile": null,
+          "candidates_checked": 16,
+          "persistent_bits": null,
+          "valid_candidates": 0
+        },
+        "max_states_2": {
+          "best_profile": [
+            2,
+            1,
+            1
+          ],
+          "candidates_checked": 16912,
+          "persistent_bits": 1,
+          "replacement": {
+            "initial_map": [
+              {
+                "state": 0,
+                "u": 0
+              },
+              {
+                "state": 1,
+                "u": 1
+              }
+            ],
+            "output_table": [
+              [
+                {
+                  "a": 0,
+                  "raw_output": 0,
+                  "u": 0
+                },
+                {
+                  "a": 1,
+                  "raw_output": 0,
+                  "u": 0
+                },
+                {
+                  "a": 0,
+                  "raw_output": 1,
+                  "u": 1
+                },
+                {
+                  "a": 1,
+                  "raw_output": 0,
+                  "u": 1
+                }
+              ],
+              [
+                {
+                  "a": 0,
+                  "raw_output": 0,
+                  "u": 0
+                },
+                {
+                  "a": 1,
+                  "raw_output": 1,
+                  "u": 0
+                }
+              ]
+            ],
+            "persistent_bits": 1,
+            "state_counts": [
+              2,
+              1,
+              1
+            ],
+            "transition_table": [
+              [
+                {
+                  "a": 0,
+                  "next": 0,
+                  "u": 0
+                },
+                {
+                  "a": 1,
+                  "next": 0,
+                  "u": 0
+                },
+                {
+                  "a": 0,
+                  "next": 0,
+                  "u": 1
+                },
+                {
+                  "a": 1,
+                  "next": 0,
+                  "u": 1
+                }
+              ],
+              [
+                {
+                  "a": 0,
+                  "next": 0,
+                  "u": 0
+                },
+                {
+                  "a": 1,
+                  "next": 0,
+                  "u": 0
+                }
+              ]
+            ]
+          },
+          "valid_candidates": 1552,
+          "verification": {
+            "errors": [],
+            "ok": true,
+            "reachable_state_counts": [
+              2,
+              1,
+              1
+            ],
+            "rollout_count": 2,
+            "rollouts": [
+              {
+                "initial_env": 0,
+                "initial_state": 0,
+                "inputs": [
+                  0,
+                  0
+                ],
+                "observed": [
+                  "DC",
+                  0
+                ],
+                "replacement_states": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "initial_env": 0,
+                "initial_state": 1,
+                "inputs": [
+                  0,
+                  1
+                ],
+                "observed": [
+                  "DC",
+                  1
+                ],
+                "replacement_states": [
+                  1,
+                  0,
+                  0
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "declared_model": {
+        "both_region_and_environment_initial_sets_stated": true,
+        "environment": {
+          "Q0": [
+            0
+          ],
+          "emit": "omega(q)=q",
+          "states": [
+            0,
+            1
+          ],
+          "update": "Phi(q,b)=b (depends on the raw interface output b)"
+        },
+        "horizon": 2,
+        "observation_schedule": "mu_0(b)=DC for all b; mu_1(b)=b",
+        "region": {
+          "S0": [
+            0,
+            1
+          ],
+          "inputs": [
+            0,
+            1
+          ],
+          "output": "lambda(s,a)=s",
+          "outputs": [
+            0,
+            1
+          ],
+          "states": [
+            0,
+            1
+          ],
+          "transition": "self-loop"
+        }
+      },
+      "feedback_residual_table": {
+        "initial_pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "literal_bits": 1,
+        "max_compatibility_messages": 1,
+        "max_literal_classes": 2,
+        "one_way_bits": 0,
+        "per_layer": [
+          {
+            "bits_literal": 1,
+            "bits_messages": 0,
+            "compatibility_messages": 1,
+            "literal_distinct_functions": 2,
+            "message_blocks": [
+              [
+                0,
+                1
+              ]
+            ],
+            "pair_count": 2,
+            "rows": [
+              {
+                "input_word": [
+                  0,
+                  0
+                ],
+                "observed": [
+                  "DC",
+                  0
+                ],
+                "pair": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "input_word": [
+                  0,
+                  1
+                ],
+                "observed": [
+                  "DC",
+                  1
+                ],
+                "pair": [
+                  1,
+                  0
+                ]
+              }
+            ],
+            "t": 0
+          },
+          {
+            "bits_literal": 1,
+            "bits_messages": 0,
+            "compatibility_messages": 1,
+            "literal_distinct_functions": 2,
+            "message_blocks": [
+              [
+                0,
+                1
+              ]
+            ],
+            "pair_count": 2,
+            "rows": [
+              {
+                "input_word": [
+                  0
+                ],
+                "observed": [
+                  0
+                ],
+                "pair": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "input_word": [
+                  1
+                ],
+                "observed": [
+                  1
+                ],
+                "pair": [
+                  1,
+                  1
+                ]
+              }
+            ],
+            "t": 1
+          },
+          {
+            "bits_literal": 0,
+            "bits_messages": 0,
+            "compatibility_messages": 1,
+            "literal_distinct_functions": 1,
+            "message_blocks": [
+              [
+                0,
+                1
+              ]
+            ],
+            "pair_count": 2,
+            "rows": [
+              {
+                "input_word": [],
+                "observed": [],
+                "pair": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "input_word": [],
+                "observed": [],
+                "pair": [
+                  1,
+                  1
+                ]
+              }
+            ],
+            "t": 2
+          }
+        ],
+        "reachable_pair_counts": [
+          2,
+          2,
+          2
+        ]
+      },
+      "initial_set_sensitivity": [
+        {
+          "Q0": [
+            0
+          ],
+          "S0": [
+            0
+          ],
+          "coupled_bits_exact": 0,
+          "coupled_max1_profile": [
+            1,
+            1,
+            1
+          ],
+          "coupled_zero_bit_replacement_exists": true,
+          "feedback_literal_bits": 0,
+          "feedback_one_way_bits": 0,
+          "open_loop_C_arb_bits": 0,
+          "open_loop_literal_bits": 0,
+          "open_loop_one_way_bits": 0,
+          "prescribed_bits_exact": 0,
+          "prescribed_max1_profile": [
+            1,
+            1,
+            1
+          ],
+          "prescribed_zero_bit_replacement_exists": true
+        },
+        {
+          "Q0": [
+            1
+          ],
+          "S0": [
+            0
+          ],
+          "coupled_bits_exact": 0,
+          "coupled_max1_profile": [
+            1,
+            1,
+            1
+          ],
+          "coupled_zero_bit_replacement_exists": true,
+          "feedback_literal_bits": 0,
+          "feedback_one_way_bits": 0,
+          "open_loop_C_arb_bits": 0,
+          "open_loop_literal_bits": 0,
+          "open_loop_one_way_bits": 0,
+          "prescribed_bits_exact": 0,
+          "prescribed_max1_profile": [
+            1,
+            1,
+            1
+          ],
+          "prescribed_zero_bit_replacement_exists": true
+        },
+        {
+          "Q0": [
+            0,
+            1
+          ],
+          "S0": [
+            0
+          ],
+          "coupled_bits_exact": 0,
+          "coupled_max1_profile": [
+            1,
+            1,
+            1
+          ],
+          "coupled_zero_bit_replacement_exists": true,
+          "feedback_literal_bits": 1,
+          "feedback_one_way_bits": 0,
+          "open_loop_C_arb_bits": 0,
+          "open_loop_literal_bits": 0,
+          "open_loop_one_way_bits": 0,
+          "prescribed_bits_exact": 0,
+          "prescribed_max1_profile": [
+            1,
+            1,
+            1
+          ],
+          "prescribed_zero_bit_replacement_exists": true
+        },
+        {
+          "Q0": [
+            0
+          ],
+          "S0": [
+            1
+          ],
+          "coupled_bits_exact": 0,
+          "coupled_max1_profile": [
+            1,
+            1,
+            1
+          ],
+          "coupled_zero_bit_replacement_exists": true,
+          "feedback_literal_bits": 0,
+          "feedback_one_way_bits": 0,
+          "open_loop_C_arb_bits": 0,
+          "open_loop_literal_bits": 0,
+          "open_loop_one_way_bits": 0,
+          "prescribed_bits_exact": 0,
+          "prescribed_max1_profile": [
+            1,
+            1,
+            1
+          ],
+          "prescribed_zero_bit_replacement_exists": true
+        },
+        {
+          "Q0": [
+            1
+          ],
+          "S0": [
+            1
+          ],
+          "coupled_bits_exact": 0,
+          "coupled_max1_profile": [
+            1,
+            1,
+            1
+          ],
+          "coupled_zero_bit_replacement_exists": true,
+          "feedback_literal_bits": 0,
+          "feedback_one_way_bits": 0,
+          "open_loop_C_arb_bits": 0,
+          "open_loop_literal_bits": 0,
+          "open_loop_one_way_bits": 0,
+          "prescribed_bits_exact": 0,
+          "prescribed_max1_profile": [
+            1,
+            1,
+            1
+          ],
+          "prescribed_zero_bit_replacement_exists": true
+        },
+        {
+          "Q0": [
+            0,
+            1
+          ],
+          "S0": [
+            1
+          ],
+          "coupled_bits_exact": 0,
+          "coupled_max1_profile": [
+            1,
+            1,
+            1
+          ],
+          "coupled_zero_bit_replacement_exists": true,
+          "feedback_literal_bits": 1,
+          "feedback_one_way_bits": 0,
+          "open_loop_C_arb_bits": 0,
+          "open_loop_literal_bits": 0,
+          "open_loop_one_way_bits": 0,
+          "prescribed_bits_exact": 0,
+          "prescribed_max1_profile": [
+            1,
+            1,
+            1
+          ],
+          "prescribed_zero_bit_replacement_exists": true
+        },
+        {
+          "Q0": [
+            0
+          ],
+          "S0": [
+            0,
+            1
+          ],
+          "coupled_bits_exact": 1,
+          "coupled_max1_profile": null,
+          "coupled_zero_bit_replacement_exists": false,
+          "feedback_literal_bits": 1,
+          "feedback_one_way_bits": 0,
+          "open_loop_C_arb_bits": 1,
+          "open_loop_literal_bits": 1,
+          "open_loop_one_way_bits": 1,
+          "prescribed_bits_exact": 0,
+          "prescribed_max1_profile": [
+            1,
+            1,
+            1
+          ],
+          "prescribed_zero_bit_replacement_exists": true
+        },
+        {
+          "Q0": [
+            1
+          ],
+          "S0": [
+            0,
+            1
+          ],
+          "coupled_bits_exact": 1,
+          "coupled_max1_profile": null,
+          "coupled_zero_bit_replacement_exists": false,
+          "feedback_literal_bits": 1,
+          "feedback_one_way_bits": 0,
+          "open_loop_C_arb_bits": 1,
+          "open_loop_literal_bits": 1,
+          "open_loop_one_way_bits": 1,
+          "prescribed_bits_exact": 0,
+          "prescribed_max1_profile": [
+            1,
+            1,
+            1
+          ],
+          "prescribed_zero_bit_replacement_exists": true
+        },
+        {
+          "Q0": [
+            0,
+            1
+          ],
+          "S0": [
+            0,
+            1
+          ],
+          "coupled_bits_exact": 1,
+          "coupled_max1_profile": null,
+          "coupled_zero_bit_replacement_exists": false,
+          "feedback_literal_bits": 2,
+          "feedback_one_way_bits": 0,
+          "open_loop_C_arb_bits": 1,
+          "open_loop_literal_bits": 1,
+          "open_loop_one_way_bits": 1,
+          "prescribed_bits_exact": 0,
+          "prescribed_max1_profile": [
+            1,
+            1,
+            1
+          ],
+          "prescribed_zero_bit_replacement_exists": true
+        }
+      ],
+      "name": "FB-W1_feedback_partial_hidden_step0",
+      "observation_schedule_sensitivity": [
+        {
+          "coupled_C_arb_bits": 1,
+          "feedback_literal_bits": 1,
+          "feedback_one_way_bits": 0,
+          "full_observation_equivalence_holds": null,
+          "open_loop_C_arb_bits": 1,
+          "open_loop_literal_bits": 1,
+          "open_loop_one_way_bits": 1,
+          "prescribed_C_arb_bits": 0,
+          "schedule": "DC_then_identity"
+        },
+        {
+          "coupled_C_arb_bits": 1,
+          "feedback_literal_bits": 1,
+          "feedback_one_way_bits": 1,
+          "full_observation_equivalence_holds": true,
+          "open_loop_C_arb_bits": 1,
+          "open_loop_literal_bits": 1,
+          "open_loop_one_way_bits": 1,
+          "prescribed_C_arb_bits": 1,
+          "schedule": "identity_both"
+        },
+        {
+          "coupled_C_arb_bits": 0,
+          "feedback_literal_bits": 0,
+          "feedback_one_way_bits": 0,
+          "full_observation_equivalence_holds": null,
+          "open_loop_C_arb_bits": 0,
+          "open_loop_literal_bits": 0,
+          "open_loop_one_way_bits": 0,
+          "prescribed_C_arb_bits": 0,
+          "schedule": "DC_both"
+        },
+        {
+          "coupled_C_arb_bits": 1,
+          "feedback_literal_bits": 1,
+          "feedback_one_way_bits": 1,
+          "full_observation_equivalence_holds": null,
+          "open_loop_C_arb_bits": 1,
+          "open_loop_literal_bits": 1,
+          "open_loop_one_way_bits": 1,
+          "prescribed_C_arb_bits": 1,
+          "schedule": "identity_then_DC"
+        }
+      ],
+      "open_loop_reference": {
+        "C_arb_bits": 1,
+        "C_arb_profile": [
+          2,
+          2,
+          1
+        ],
+        "literal_bits": 1,
+        "literal_profile": [
+          2,
+          2,
+          1
+        ],
+        "one_way_bits": 1,
+        "one_way_messages": [
+          2,
+          2,
+          1
+        ],
+        "replacement_verifies": true
+      },
+      "prescribed_search": {
+        "max_states_1": {
+          "best_profile": [
+            1,
+            1,
+            1
+          ],
+          "candidates_checked": 16,
+          "persistent_bits": 0,
+          "replacement": {
+            "initial_map": [
+              {
+                "state": 0,
+                "u": 0
+              },
+              {
+                "state": 1,
+                "u": 0
+              }
+            ],
+            "output_table": [
+              [
+                {
+                  "a": 0,
+                  "raw_output": 0,
+                  "u": 0
+                },
+                {
+                  "a": 1,
+                  "raw_output": 0,
+                  "u": 0
+                }
+              ],
+              [
+                {
+                  "a": 0,
+                  "raw_output": 0,
+                  "u": 0
+                },
+                {
+                  "a": 1,
+                  "raw_output": 1,
+                  "u": 0
+                }
+              ]
+            ],
+            "persistent_bits": 0,
+            "state_counts": [
+              1,
+              1,
+              1
+            ],
+            "transition_table": [
+              [
+                {
+                  "a": 0,
+                  "next": 0,
+                  "u": 0
+                },
+                {
+                  "a": 1,
+                  "next": 0,
+                  "u": 0
+                }
+              ],
+              [
+                {
+                  "a": 0,
+                  "next": 0,
+                  "u": 0
+                },
+                {
+                  "a": 1,
+                  "next": 0,
+                  "u": 0
+                }
+              ]
+            ]
+          },
+          "valid_candidates": 4,
+          "verification": {
+            "errors": [],
+            "ok": true,
+            "reachable_state_counts": [
+              1,
+              1,
+              1
+            ],
+            "rollout_count": 2,
+            "rollouts": [
+              {
+                "initial_env": 0,
+                "initial_state": 0,
+                "inputs": [
+                  0,
+                  0
+                ],
+                "observed": [
+                  "DC",
+                  0
+                ],
+                "replacement_states": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "initial_env": 0,
+                "initial_state": 1,
+                "inputs": [
+                  0,
+                  1
+                ],
+                "observed": [
+                  "DC",
+                  1
+                ],
+                "replacement_states": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ]
+          }
+        },
+        "max_states_2": {
+          "best_profile": [
+            1,
+            1,
+            1
+          ],
+          "candidates_checked": 16912,
+          "persistent_bits": 0,
+          "valid_candidates": 4228
+        }
+      },
+      "strict_feedback_separations": {
+        "coupled_C_arb_bits": 1,
+        "feedback_literal_bits": 1,
+        "feedback_one_way_bits": 0,
+        "one_way_prescribed_below_coupled_C_arb": true,
+        "prescribed_C_arb_below_coupled_C_arb": true,
+        "prescribed_C_arb_bits": 0
+      }
+    },
+    "witness_FB_W2": {
+      "coupled_search_max1": {
+        "best_profile": [
+          1,
+          1,
+          1
+        ],
+        "candidates_checked": 16,
+        "persistent_bits": 0,
+        "replacement": {
+          "initial_map": [
+            {
+              "state": 0,
+              "u": 0
+            },
+            {
+              "state": 1,
+              "u": 0
+            }
+          ],
+          "output_table": [
+            [
+              {
+                "a": "a",
+                "raw_output": 0,
+                "u": 0
+              },
+              {
+                "a": "b",
+                "raw_output": 0,
+                "u": 0
+              }
+            ],
+            [
+              {
+                "a": "a",
+                "raw_output": 0,
+                "u": 0
+              },
+              {
+                "a": "b",
+                "raw_output": 0,
+                "u": 0
+              }
+            ]
+          ],
+          "persistent_bits": 0,
+          "state_counts": [
+            1,
+            1,
+            1
+          ],
+          "transition_table": [
+            [
+              {
+                "a": "a",
+                "next": 0,
+                "u": 0
+              },
+              {
+                "a": "b",
+                "next": 0,
+                "u": 0
+              }
+            ],
+            [
+              {
+                "a": "a",
+                "next": 0,
+                "u": 0
+              },
+              {
+                "a": "b",
+                "next": 0,
+                "u": 0
+              }
+            ]
+          ]
+        },
+        "valid_candidates": 4,
+        "verification": {
+          "errors": [],
+          "ok": true,
+          "reachable_state_counts": [
+            1,
+            1,
+            1
+          ],
+          "rollout_count": 2,
+          "rollouts": [
+            {
+              "initial_env": "q",
+              "initial_state": 0,
+              "inputs": [
+                "a",
+                "a"
+              ],
+              "observed": [
+                0,
+                0
+              ],
+              "replacement_states": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "initial_env": "q",
+              "initial_state": 1,
+              "inputs": [
+                "a",
+                "a"
+              ],
+              "observed": [
+                0,
+                0
+              ],
+              "replacement_states": [
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "declared_model": {
+        "environment": {
+          "Q0": [
+            "q"
+          ],
+          "emit": "omega(q)=a",
+          "states": [
+            "q"
+          ],
+          "update": "Phi(q,b)=q (ignores raw output)"
+        },
+        "horizon": 2,
+        "observation_schedule": "full identity at t=0 and t=1",
+        "region": {
+          "S0": [
+            0,
+            1
+          ],
+          "inputs": [
+            "a",
+            "b"
+          ],
+          "output": "lambda(0,a)=0, lambda(1,a)=0, lambda(0,b)=0, lambda(1,b)=1",
+          "outputs": [
+            0,
+            1
+          ],
+          "states": [
+            0,
+            1
+          ],
+          "transition": "self-loop"
+        }
+      },
+      "feedback_residual_table": {
+        "initial_pairs": [
+          [
+            0,
+            "q"
+          ],
+          [
+            1,
+            "q"
+          ]
+        ],
+        "literal_bits": 0,
+        "max_compatibility_messages": 1,
+        "max_literal_classes": 1,
+        "one_way_bits": 0,
+        "per_layer": [
+          {
+            "bits_literal": 0,
+            "bits_messages": 0,
+            "compatibility_messages": 1,
+            "literal_distinct_functions": 1,
+            "message_blocks": [
+              [
+                0,
+                1
+              ]
+            ],
+            "pair_count": 2,
+            "rows": [
+              {
+                "input_word": [
+                  "a",
+                  "a"
+                ],
+                "observed": [
+                  0,
+                  0
+                ],
+                "pair": [
+                  0,
+                  "q"
+                ]
+              },
+              {
+                "input_word": [
+                  "a",
+                  "a"
+                ],
+                "observed": [
+                  0,
+                  0
+                ],
+                "pair": [
+                  1,
+                  "q"
+                ]
+              }
+            ],
+            "t": 0
+          },
+          {
+            "bits_literal": 0,
+            "bits_messages": 0,
+            "compatibility_messages": 1,
+            "literal_distinct_functions": 1,
+            "message_blocks": [
+              [
+                0,
+                1
+              ]
+            ],
+            "pair_count": 2,
+            "rows": [
+              {
+                "input_word": [
+                  "a"
+                ],
+                "observed": [
+                  0
+                ],
+                "pair": [
+                  0,
+                  "q"
+                ]
+              },
+              {
+                "input_word": [
+                  "a"
+                ],
+                "observed": [
+                  0
+                ],
+                "pair": [
+                  1,
+                  "q"
+                ]
+              }
+            ],
+            "t": 1
+          },
+          {
+            "bits_literal": 0,
+            "bits_messages": 0,
+            "compatibility_messages": 1,
+            "literal_distinct_functions": 1,
+            "message_blocks": [
+              [
+                0,
+                1
+              ]
+            ],
+            "pair_count": 2,
+            "rows": [
+              {
+                "input_word": [],
+                "observed": [],
+                "pair": [
+                  0,
+                  "q"
+                ]
+              },
+              {
+                "input_word": [],
+                "observed": [],
+                "pair": [
+                  1,
+                  "q"
+                ]
+              }
+            ],
+            "t": 2
+          }
+        ],
+        "reachable_pair_counts": [
+          2,
+          2,
+          2
+        ]
+      },
+      "initial_set_sensitivity": [
+        {
+          "S0": [
+            0
+          ],
+          "coupled_bits_for_max1": 0,
+          "coupled_max1_profile": [
+            1,
+            1,
+            1
+          ],
+          "feedback_literal_bits": 0,
+          "feedback_one_way_bits": 0,
+          "open_loop_C_arb_bits": 0,
+          "open_loop_C_arb_profile": [
+            1,
+            1,
+            1
+          ],
+          "open_loop_literal_bits": 0,
+          "open_loop_literal_profile": [
+            1,
+            1,
+            1
+          ],
+          "open_loop_one_way_bits": 0
+        },
+        {
+          "S0": [
+            1
+          ],
+          "coupled_bits_for_max1": 0,
+          "coupled_max1_profile": [
+            1,
+            1,
+            1
+          ],
+          "feedback_literal_bits": 0,
+          "feedback_one_way_bits": 0,
+          "open_loop_C_arb_bits": 0,
+          "open_loop_C_arb_profile": [
+            1,
+            1,
+            1
+          ],
+          "open_loop_literal_bits": 0,
+          "open_loop_literal_profile": [
+            1,
+            1,
+            1
+          ],
+          "open_loop_one_way_bits": 0
+        },
+        {
+          "S0": [
+            0,
+            1
+          ],
+          "coupled_bits_for_max1": 0,
+          "coupled_max1_profile": [
+            1,
+            1,
+            1
+          ],
+          "feedback_literal_bits": 0,
+          "feedback_one_way_bits": 0,
+          "open_loop_C_arb_bits": 1,
+          "open_loop_C_arb_profile": [
+            2,
+            2,
+            1
+          ],
+          "open_loop_literal_bits": 1,
+          "open_loop_literal_profile": [
+            2,
+            2,
+            1
+          ],
+          "open_loop_one_way_bits": 1
+        }
+      ],
+      "name": "FB-W2_feedback_restriction_h2",
+      "open_loop_chain": {
+        "C_arb_bits": 1,
+        "C_arb_profile": [
+          2,
+          2,
+          1
+        ],
+        "literal_bits": 1,
+        "literal_profile": [
+          2,
+          2,
+          1
+        ],
+        "one_way_bits": 1,
+        "one_way_messages": [
+          2,
+          2,
+          1
+        ],
+        "replacement_verifies": true
+      },
+      "prescribed_search_max1": {
+        "best_profile": [
+          1,
+          1,
+          1
+        ],
+        "candidates_checked": 16,
+        "persistent_bits": 0,
+        "valid_candidates": 4
+      },
+      "strict_feedback_restriction": {
+        "feedback_C_arb_bits": 0,
+        "feedback_chain_bits": 0,
+        "feedback_strictly_below_open_loop": true,
+        "full_observation_coupled_equals_prescribed": true,
+        "open_loop_chain_bits": 1
+      }
+    },
+    "witness_FB_W3": {
+      "coupled_search_max1": {
+        "best_profile": [
+          1,
+          1
+        ],
+        "candidates_checked": 4,
+        "persistent_bits": 0,
+        "replacement": {
+          "initial_map": [
+            {
+              "state": "s",
+              "u": 0
+            }
+          ],
+          "output_table": [
+            [
+              {
+                "a": 0,
+                "raw_output": 0,
+                "u": 0
+              },
+              {
+                "a": 1,
+                "raw_output": 1,
+                "u": 0
+              }
+            ]
+          ],
+          "persistent_bits": 0,
+          "state_counts": [
+            1,
+            1
+          ],
+          "transition_table": [
+            [
+              {
+                "a": 0,
+                "next": 0,
+                "u": 0
+              },
+              {
+                "a": 1,
+                "next": 0,
+                "u": 0
+              }
+            ]
+          ]
+        },
+        "valid_candidates": 1,
+        "verification": {
+          "errors": [],
+          "ok": true,
+          "reachable_state_counts": [
+            1,
+            1
+          ],
+          "rollout_count": 2,
+          "rollouts": [
+            {
+              "initial_env": 0,
+              "initial_state": "s",
+              "inputs": [
+                0
+              ],
+              "observed": [
+                0
+              ],
+              "replacement_states": [
+                0,
+                0
+              ]
+            },
+            {
+              "initial_env": 1,
+              "initial_state": "s",
+              "inputs": [
+                1
+              ],
+              "observed": [
+                1
+              ],
+              "replacement_states": [
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "declared_model": {
+        "environment": {
+          "Q0": [
+            0,
+            1
+          ],
+          "emit": "omega(q)=q",
+          "states": [
+            0,
+            1
+          ],
+          "update": "Phi(q,b)=q (ignores raw output)"
+        },
+        "horizon": 1,
+        "observation_schedule": "full identity",
+        "region": {
+          "S0": [
+            "s"
+          ],
+          "inputs": [
+            0,
+            1
+          ],
+          "output": "lambda(s,a)=a",
+          "outputs": [
+            0,
+            1
+          ],
+          "states": [
+            "s"
+          ],
+          "transition": "self-loop"
+        }
+      },
+      "feedback_residual_table": {
+        "initial_pairs": [
+          [
+            "s",
+            0
+          ],
+          [
+            "s",
+            1
+          ]
+        ],
+        "literal_bits": 1,
+        "max_compatibility_messages": 1,
+        "max_literal_classes": 2,
+        "one_way_bits": 0,
+        "per_layer": [
+          {
+            "bits_literal": 1,
+            "bits_messages": 0,
+            "compatibility_messages": 1,
+            "literal_distinct_functions": 2,
+            "message_blocks": [
+              [
+                0,
+                1
+              ]
+            ],
+            "pair_count": 2,
+            "rows": [
+              {
+                "input_word": [
+                  0
+                ],
+                "observed": [
+                  0
+                ],
+                "pair": [
+                  "s",
+                  0
+                ]
+              },
+              {
+                "input_word": [
+                  1
+                ],
+                "observed": [
+                  1
+                ],
+                "pair": [
+                  "s",
+                  1
+                ]
+              }
+            ],
+            "t": 0
+          },
+          {
+            "bits_literal": 0,
+            "bits_messages": 0,
+            "compatibility_messages": 1,
+            "literal_distinct_functions": 1,
+            "message_blocks": [
+              [
+                0,
+                1
+              ]
+            ],
+            "pair_count": 2,
+            "rows": [
+              {
+                "input_word": [],
+                "observed": [],
+                "pair": [
+                  "s",
+                  0
+                ]
+              },
+              {
+                "input_word": [],
+                "observed": [],
+                "pair": [
+                  "s",
+                  1
+                ]
+              }
+            ],
+            "t": 1
+          }
+        ],
+        "reachable_pair_counts": [
+          2,
+          2
+        ]
+      },
+      "initial_set_sensitivity": [
+        {
+          "Q0": [
+            0
+          ],
+          "coupled_bits_for_max1": 0,
+          "coupled_max1_profile": [
+            1,
+            1
+          ],
+          "feedback_literal_bits": 0,
+          "feedback_literal_functions": [
+            1,
+            1
+          ],
+          "feedback_one_way_bits": 0
+        },
+        {
+          "Q0": [
+            1
+          ],
+          "coupled_bits_for_max1": 0,
+          "coupled_max1_profile": [
+            1,
+            1
+          ],
+          "feedback_literal_bits": 0,
+          "feedback_literal_functions": [
+            1,
+            1
+          ],
+          "feedback_one_way_bits": 0
+        },
+        {
+          "Q0": [
+            0,
+            1
+          ],
+          "coupled_bits_for_max1": 0,
+          "coupled_max1_profile": [
+            1,
+            1
+          ],
+          "feedback_literal_bits": 1,
+          "feedback_literal_functions": [
+            2,
+            1
+          ],
+          "feedback_one_way_bits": 0
+        }
+      ],
+      "name": "FB-W3_feedback_single_region_two_env_h1",
+      "open_loop_chain": {
+        "C_arb_bits": 0,
+        "C_arb_profile": [
+          1,
+          1
+        ],
+        "literal_bits": 0,
+        "literal_profile": [
+          1,
+          1
+        ],
+        "one_way_bits": 0,
+        "one_way_messages": [
+          1,
+          1
+        ],
+        "replacement_verifies": true
+      },
+      "prescribed_search_max1": {
+        "best_profile": [
+          1,
+          1
+        ],
+        "persistent_bits": 0,
+        "valid_candidates": 1
+      },
+      "strict_feedback_residual_separation": {
+        "coupled_C_arb_bits": 0,
+        "feedback_literal_above_coupled": true,
+        "feedback_literal_above_open_loop": true,
+        "feedback_literal_bits": 1,
+        "feedback_one_way_bits": 0,
+        "open_loop_C_arb_bits": 0,
+        "open_loop_literal_bits": 0
+      }
+    }
+  },
+  "partial_observation": {
+    "scan": {
+      "all_inequalities_hold": true,
+      "all_total_observation_equalities_hold": true,
+      "families": [
+        {
+          "checks": 2352,
+          "description": "all 48 two-state one-input two-output machines (all nonempty initial sets), horizon 2, 7x7 observation schedules",
+          "machine_count": 48,
+          "name": "family_a",
+          "strict_counts": {
+            "Carb_lt_literal": 120,
+            "messages_lt_Carb": 0
+          },
+          "violation_count": 0
+        },
+        {
+          "checks": 5376,
+          "description": "all 768 two-state two-input two-output machines, horizon 1, 7 observation maps",
+          "machine_count": 768,
+          "name": "family_b",
+          "strict_counts": {
+            "Carb_lt_literal": 384,
+            "messages_lt_Carb": 0
+          },
+          "violation_count": 0
+        },
+        {
+          "checks": 10584,
+          "description": "all 216 three-state one-input two-output machines (initial set all three states), horizon 2, 7x7 observation schedules",
+          "machine_count": 216,
+          "name": "family_c",
+          "strict_counts": {
+            "Carb_lt_literal": 3060,
+            "messages_lt_Carb": 0
+          },
+          "violation_count": 0
+        }
+      ],
+      "strict_witness_counts": {
+        "Carb_lt_literal": 3564,
+        "messages_lt_Carb": 0
+      },
+      "total_checks": 18312,
+      "total_observation_equality_checks": 2592,
+      "total_observation_equality_failure_count": 0,
+      "total_observation_equality_failures": [],
+      "violations_sample": []
+    },
+    "witness_P_W1": {
+      "arbitrary_replacement": {
+        "completion_obdd": {
+          "bits": 0,
+          "class_counts": [
+            1,
+            1
+          ],
+          "max_classes": 1,
+          "reachable_counts": [
+            1,
+            1
+          ]
+        },
+        "min_max": 1,
+        "persistent_bits": 0,
+        "profile": [
+          1,
+          1
+        ],
+        "replacement": {
+          "blocks_layer0": [
+            [
+              0,
+              1
+            ]
+          ],
+          "initial_map": [
+            {
+              "state": 0,
+              "u": 0
+            },
+            {
+              "state": 1,
+              "u": 0
+            }
+          ],
+          "output_table": [
+            [
+              {
+                "a": "a",
+                "raw_output": 0,
+                "u": 0
+              }
+            ]
+          ],
+          "persistent_bits": 0,
+          "state_counts": [
+            1,
+            1
+          ],
+          "transition_table": [
+            [
+              {
+                "a": "a",
+                "next": 0,
+                "u": 0
+              }
+            ]
+          ]
+        },
+        "verification": {
+          "errors": [],
+          "ok": true,
+          "reachable_state_counts": [
+            1,
+            1
+          ],
+          "words_checked": 2
+        }
+      },
+      "completion_obdd_bits": 0,
+      "declared_model": {
+        "S0": [
+          0,
+          1
+        ],
+        "horizon": 1,
+        "inputs": [
+          "a"
+        ],
+        "observation_schedule": "mu_0(0)=0, mu_0(1)=DC",
+        "output": "state 0 emits raw 1 (hidden DC); state 1 emits raw 0 (observed 0)",
+        "outputs": [
+          0,
+          1
+        ],
+        "states": [
+          0,
+          1
+        ],
+        "transition": "self-loop on every input"
+      },
+      "initial_set_sensitivity": [
+        {
+          "C_arb_bits": 0,
+          "C_arb_profile": [
+            1,
+            1
+          ],
+          "S0": [
+            0
+          ],
+          "literal_bits": 0,
+          "literal_profile": [
+            1,
+            1
+          ],
+          "one_way_bits": 0,
+          "one_way_messages": [
+            1,
+            1
+          ],
+          "replacement_verifies": true
+        },
+        {
+          "C_arb_bits": 0,
+          "C_arb_profile": [
+            1,
+            1
+          ],
+          "S0": [
+            1
+          ],
+          "literal_bits": 0,
+          "literal_profile": [
+            1,
+            1
+          ],
+          "one_way_bits": 0,
+          "one_way_messages": [
+            1,
+            1
+          ],
+          "replacement_verifies": true
+        },
+        {
+          "C_arb_bits": 0,
+          "C_arb_profile": [
+            1,
+            1
+          ],
+          "S0": [
+            0,
+            1
+          ],
+          "literal_bits": 1,
+          "literal_profile": [
+            2,
+            1
+          ],
+          "one_way_bits": 0,
+          "one_way_messages": [
+            1,
+            1
+          ],
+          "replacement_verifies": true
+        }
+      ],
+      "literal_partial_obdd_bits": 1,
+      "literal_quotient": {
+        "bits": 1,
+        "class_counts": [
+          2,
+          1
+        ],
+        "classes": [
+          [
+            [
+              0
+            ],
+            [
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              1
+            ]
+          ]
+        ],
+        "max_classes": 2
+      },
+      "name": "P-W1_partial_hidden_output_h1",
+      "one_way_messages": {
+        "bits": 0,
+        "max_messages": 1,
+        "per_layer_messages": [
+          1,
+          1
+        ]
+      },
+      "streaming_completion_memory_bits": 0,
+      "total_observation_comparison": {
+        "C_arb_bits": 1,
+        "C_arb_profile": [
+          2,
+          1
+        ],
+        "chain_equal": true,
+        "literal_bits": 1,
+        "literal_profile": [
+          2,
+          1
+        ],
+        "one_way_bits": 1,
+        "one_way_messages": [
+          2,
+          1
+        ]
+      }
+    },
+    "witness_P_W2": {
+      "arbitrary_replacement": {
+        "best_cost": [
+          3,
+          6,
+          [
+            2,
+            3,
+            1
+          ]
+        ],
+        "candidates_checked_partitions": 15,
+        "completion_obdd": {
+          "bits": 2,
+          "class_counts": [
+            2,
+            3,
+            1
+          ],
+          "max_classes": 3,
+          "reachable_counts": [
+            2,
+            3,
+            1
+          ]
+        },
+        "min_max": 3,
+        "persistent_bits": 2,
+        "profile": [
+          2,
+          3,
+          1
+        ],
+        "replacement": {
+          "blocks_layer0": [
+            [
+              "p1",
+              "p2"
+            ],
+            [
+              "q1",
+              "q2"
+            ]
+          ],
+          "bucket_coloring": [
+            {
+              "block": 0,
+              "color": 1,
+              "input": 0,
+              "successor_states": [
+                "a1",
+                "b2"
+              ]
+            },
+            {
+              "block": 0,
+              "color": 2,
+              "input": 1,
+              "successor_states": [
+                "a2",
+                "b3"
+              ]
+            },
+            {
+              "block": 0,
+              "color": 0,
+              "input": 2,
+              "successor_states": [
+                "a3",
+                "b1"
+              ]
+            },
+            {
+              "block": 1,
+              "color": 1,
+              "input": 0,
+              "successor_states": [
+                "a1"
+              ]
+            },
+            {
+              "block": 1,
+              "color": 1,
+              "input": 1,
+              "successor_states": [
+                "a1"
+              ]
+            },
+            {
+              "block": 1,
+              "color": 1,
+              "input": 2,
+              "successor_states": [
+                "a1"
+              ]
+            }
+          ],
+          "initial_map": [
+            {
+              "state": "p1",
+              "u": 0
+            },
+            {
+              "state": "p2",
+              "u": 0
+            },
+            {
+              "state": "q1",
+              "u": 1
+            },
+            {
+              "state": "q2",
+              "u": 1
+            }
+          ],
+          "output_table": [
+            [
+              {
+                "a": 0,
+                "raw_output": 0,
+                "u": 0
+              },
+              {
+                "a": 1,
+                "raw_output": 0,
+                "u": 0
+              },
+              {
+                "a": 2,
+                "raw_output": 0,
+                "u": 0
+              },
+              {
+                "a": 0,
+                "raw_output": 1,
+                "u": 1
+              },
+              {
+                "a": 1,
+                "raw_output": 1,
+                "u": 1
+              },
+              {
+                "a": 2,
+                "raw_output": 1,
+                "u": 1
+              }
+            ],
+            [
+              {
+                "a": 0,
+                "raw_output": 1,
+                "u": 0
+              },
+              {
+                "a": 1,
+                "raw_output": 0,
+                "u": 0
+              },
+              {
+                "a": 2,
+                "raw_output": 0,
+                "u": 0
+              },
+              {
+                "a": 0,
+                "raw_output": 0,
+                "u": 1
+              },
+              {
+                "a": 1,
+                "raw_output": 1,
+                "u": 1
+              },
+              {
+                "a": 2,
+                "raw_output": 0,
+                "u": 1
+              },
+              {
+                "a": 0,
+                "raw_output": 0,
+                "u": 2
+              },
+              {
+                "a": 1,
+                "raw_output": 0,
+                "u": 2
+              },
+              {
+                "a": 2,
+                "raw_output": 1,
+                "u": 2
+              }
+            ]
+          ],
+          "persistent_bits": 2,
+          "state_counts": [
+            2,
+            3,
+            1
+          ],
+          "transition_table": [
+            [
+              {
+                "a": 0,
+                "next": 1,
+                "u": 0
+              },
+              {
+                "a": 1,
+                "next": 2,
+                "u": 0
+              },
+              {
+                "a": 2,
+                "next": 0,
+                "u": 0
+              },
+              {
+                "a": 0,
+                "next": 1,
+                "u": 1
+              },
+              {
+                "a": 1,
+                "next": 1,
+                "u": 1
+              },
+              {
+                "a": 2,
+                "next": 1,
+                "u": 1
+              }
+            ],
+            [
+              {
+                "a": 0,
+                "next": 0,
+                "u": 0
+              },
+              {
+                "a": 1,
+                "next": 0,
+                "u": 0
+              },
+              {
+                "a": 2,
+                "next": 0,
+                "u": 0
+              },
+              {
+                "a": 0,
+                "next": 0,
+                "u": 1
+              },
+              {
+                "a": 1,
+                "next": 0,
+                "u": 1
+              },
+              {
+                "a": 2,
+                "next": 0,
+                "u": 1
+              },
+              {
+                "a": 0,
+                "next": 0,
+                "u": 2
+              },
+              {
+                "a": 1,
+                "next": 0,
+                "u": 2
+              },
+              {
+                "a": 2,
+                "next": 0,
+                "u": 2
+              }
+            ]
+          ]
+        },
+        "verification": {
+          "errors": [],
+          "ok": true,
+          "reachable_state_counts": [
+            2,
+            3,
+            1
+          ],
+          "words_checked": 36
+        }
+      },
+      "completion_obdd_bits": 2,
+      "declared_model": {
+        "S0": [
+          "p1",
+          "p2",
+          "q1",
+          "q2"
+        ],
+        "horizon": 2,
+        "inputs": [
+          0,
+          1,
+          2
+        ],
+        "layer0_logic": "p1,p2 output 0; q1,q2 output 1; p1/p2 route inputs 0,1,2 to (a1,b2),(a2,b3),(a3,b1); q1,q2 route all inputs to a1",
+        "layer1_logic": "a_i specifies 0 on input i and h elsewhere; b_i specifies 1 on input i and h elsewhere",
+        "observation_schedule": "mu_0: 0->0,1->1,h->DC; mu_1: same",
+        "raw_outputs": [
+          0,
+          1,
+          "h"
+        ]
+      },
+      "initial_set_sensitivity": [
+        {
+          "C_arb_bits": 0,
+          "C_arb_profile": [
+            1,
+            1,
+            1
+          ],
+          "S0": [
+            "p1"
+          ],
+          "literal_bits": 2,
+          "literal_profile": [
+            1,
+            3,
+            1
+          ],
+          "one_way_bits": 0,
+          "one_way_messages": [
+            1,
+            1,
+            1
+          ],
+          "replacement_verifies": true
+        },
+        {
+          "C_arb_bits": 0,
+          "C_arb_profile": [
+            1,
+            1,
+            1
+          ],
+          "S0": [
+            "p2"
+          ],
+          "literal_bits": 2,
+          "literal_profile": [
+            1,
+            3,
+            1
+          ],
+          "one_way_bits": 0,
+          "one_way_messages": [
+            1,
+            1,
+            1
+          ],
+          "replacement_verifies": true
+        },
+        {
+          "C_arb_bits": 0,
+          "C_arb_profile": [
+            1,
+            1,
+            1
+          ],
+          "S0": [
+            "q1"
+          ],
+          "literal_bits": 0,
+          "literal_profile": [
+            1,
+            1,
+            1
+          ],
+          "one_way_bits": 0,
+          "one_way_messages": [
+            1,
+            1,
+            1
+          ],
+          "replacement_verifies": true
+        },
+        {
+          "C_arb_bits": 0,
+          "C_arb_profile": [
+            1,
+            1,
+            1
+          ],
+          "S0": [
+            "q2"
+          ],
+          "literal_bits": 0,
+          "literal_profile": [
+            1,
+            1,
+            1
+          ],
+          "one_way_bits": 0,
+          "one_way_messages": [
+            1,
+            1,
+            1
+          ],
+          "replacement_verifies": true
+        },
+        {
+          "C_arb_bits": 1,
+          "C_arb_profile": [
+            2,
+            2,
+            1
+          ],
+          "S0": [
+            "p1",
+            "p2"
+          ],
+          "literal_bits": 3,
+          "literal_profile": [
+            2,
+            6,
+            1
+          ],
+          "one_way_bits": 1,
+          "one_way_messages": [
+            1,
+            2,
+            1
+          ],
+          "replacement_verifies": true
+        },
+        {
+          "C_arb_bits": 1,
+          "C_arb_profile": [
+            2,
+            1,
+            1
+          ],
+          "S0": [
+            "p1",
+            "q1"
+          ],
+          "literal_bits": 2,
+          "literal_profile": [
+            2,
+            3,
+            1
+          ],
+          "one_way_bits": 1,
+          "one_way_messages": [
+            2,
+            1,
+            1
+          ],
+          "replacement_verifies": true
+        },
+        {
+          "C_arb_bits": 1,
+          "C_arb_profile": [
+            2,
+            1,
+            1
+          ],
+          "S0": [
+            "p1",
+            "q2"
+          ],
+          "literal_bits": 2,
+          "literal_profile": [
+            2,
+            3,
+            1
+          ],
+          "one_way_bits": 1,
+          "one_way_messages": [
+            2,
+            1,
+            1
+          ],
+          "replacement_verifies": true
+        },
+        {
+          "C_arb_bits": 1,
+          "C_arb_profile": [
+            2,
+            2,
+            1
+          ],
+          "S0": [
+            "p2",
+            "q1"
+          ],
+          "literal_bits": 2,
+          "literal_profile": [
+            2,
+            4,
+            1
+          ],
+          "one_way_bits": 1,
+          "one_way_messages": [
+            2,
+            2,
+            1
+          ],
+          "replacement_verifies": true
+        },
+        {
+          "C_arb_bits": 1,
+          "C_arb_profile": [
+            2,
+            2,
+            1
+          ],
+          "S0": [
+            "p2",
+            "q2"
+          ],
+          "literal_bits": 2,
+          "literal_profile": [
+            2,
+            4,
+            1
+          ],
+          "one_way_bits": 1,
+          "one_way_messages": [
+            2,
+            2,
+            1
+          ],
+          "replacement_verifies": true
+        },
+        {
+          "C_arb_bits": 0,
+          "C_arb_profile": [
+            1,
+            1,
+            1
+          ],
+          "S0": [
+            "q1",
+            "q2"
+          ],
+          "literal_bits": 0,
+          "literal_profile": [
+            1,
+            1,
+            1
+          ],
+          "one_way_bits": 0,
+          "one_way_messages": [
+            1,
+            1,
+            1
+          ],
+          "replacement_verifies": true
+        },
+        {
+          "C_arb_bits": 2,
+          "C_arb_profile": [
+            2,
+            3,
+            1
+          ],
+          "S0": [
+            "p1",
+            "p2",
+            "q1"
+          ],
+          "literal_bits": 3,
+          "literal_profile": [
+            3,
+            6,
+            1
+          ],
+          "one_way_bits": 1,
+          "one_way_messages": [
+            2,
+            2,
+            1
+          ],
+          "replacement_verifies": true
+        },
+        {
+          "C_arb_bits": 2,
+          "C_arb_profile": [
+            2,
+            3,
+            1
+          ],
+          "S0": [
+            "p1",
+            "p2",
+            "q2"
+          ],
+          "literal_bits": 3,
+          "literal_profile": [
+            3,
+            6,
+            1
+          ],
+          "one_way_bits": 1,
+          "one_way_messages": [
+            2,
+            2,
+            1
+          ],
+          "replacement_verifies": true
+        },
+        {
+          "C_arb_bits": 1,
+          "C_arb_profile": [
+            2,
+            1,
+            1
+          ],
+          "S0": [
+            "p1",
+            "q1",
+            "q2"
+          ],
+          "literal_bits": 2,
+          "literal_profile": [
+            2,
+            3,
+            1
+          ],
+          "one_way_bits": 1,
+          "one_way_messages": [
+            2,
+            1,
+            1
+          ],
+          "replacement_verifies": true
+        },
+        {
+          "C_arb_bits": 1,
+          "C_arb_profile": [
+            2,
+            2,
+            1
+          ],
+          "S0": [
+            "p2",
+            "q1",
+            "q2"
+          ],
+          "literal_bits": 2,
+          "literal_profile": [
+            2,
+            4,
+            1
+          ],
+          "one_way_bits": 1,
+          "one_way_messages": [
+            2,
+            2,
+            1
+          ],
+          "replacement_verifies": true
+        },
+        {
+          "C_arb_bits": 2,
+          "C_arb_profile": [
+            2,
+            3,
+            1
+          ],
+          "S0": [
+            "p1",
+            "p2",
+            "q1",
+            "q2"
+          ],
+          "literal_bits": 3,
+          "literal_profile": [
+            3,
+            6,
+            1
+          ],
+          "one_way_bits": 1,
+          "one_way_messages": [
+            2,
+            2,
+            1
+          ],
+          "replacement_verifies": true
+        }
+      ],
+      "layer1_incompatible_pairs": [
+        [
+          "a1",
+          "b1"
+        ],
+        [
+          "a2",
+          "b2"
+        ],
+        [
+          "a3",
+          "b3"
+        ]
+      ],
+      "literal_partial_obdd_bits": 3,
+      "literal_quotient": {
+        "bits": 3,
+        "class_counts": [
+          3,
+          6,
+          1
+        ],
+        "classes": [
+          [
+            [
+              "p1"
+            ],
+            [
+              "p2"
+            ],
+            [
+              "q1",
+              "q2"
+            ]
+          ],
+          [
+            [
+              "a1"
+            ],
+            [
+              "a2"
+            ],
+            [
+              "a3"
+            ],
+            [
+              "b1"
+            ],
+            [
+              "b2"
+            ],
+            [
+              "b3"
+            ]
+          ],
+          [
+            [
+              "a1",
+              "a2",
+              "a3",
+              "b1",
+              "b2",
+              "b3"
+            ]
+          ]
+        ],
+        "direct_distinct_row_counts": [
+          3,
+          6,
+          1
+        ],
+        "direct_matches_backward": true,
+        "max_classes": 6
+      },
+      "name": "P-W2_partial_chain_three_levels_h2",
+      "one_way_messages": {
+        "bits": 1,
+        "max_messages": 2,
+        "per_layer_bit_costs": [
+          1,
+          1,
+          0
+        ],
+        "per_layer_blocks": [
+          [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              3,
+              4,
+              5
+            ]
+          ],
+          [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          ]
+        ],
+        "per_layer_messages": [
+          2,
+          2,
+          1
+        ]
+      },
+      "streaming_completion_memory_bits": 2,
+      "strict_chain_bits": {
+        "arbitrary_replacement": 2,
+        "literal_quotient": 3,
+        "one_way_messages": 1,
+        "strict_ordering": true
+      }
+    }
+  },
+  "scope_limits": [
+    "open-loop exact arbitrary replacement is solved for horizon <= 2; the horizon-1 and horizon-2 witnesses are exact certificates, while scans cover declared small machine families only",
+    "feedback replacement search enumerates all nominal layers with at most max_states states per nonterminal layer for horizon <= 2; lower bounds for 0-bit/1-bit witnesses are exact within that declared bound and match analytic arguments in notes.md",
+    "feedback semantics uses raw interface output in the environment update; if the environment instead observed only the external observation map, the FB-W1 separation would need rechecking because the unobserved raw symbol could not steer the environment",
+    "no time-invariant single-machine minimisation, transition/output table storage, runtime cost, probabilistic/randomised protocol, or nonlinear tensor claim is included",
+    "initial sets are declared explicitly for every witness and sensitivity tables vary S0 and Q0 only over the declared finite sets"
+  ],
+  "verdict": {
+    "output_feedback": {
+      "failure_mechanism": "feedback restricts trajectories and makes residual paths partial even under full observation; under partial observation the replacement's raw unobserved output steers the environment, so the fixed-trajectory prescribed table and one-way/OBDD/streaming relaxation can underestimate the true coupled layered replacement",
+      "full_observation_coupled_equals_prescribed": true,
+      "full_observation_inequalities_messages_le_C_arb_le_literal": true,
+      "strict_witness_FB_W1_partial_observation": "prescribed C_arb 0 = prescribed one-way 0 < coupled C_arb 1 = literal 1",
+      "strict_witness_FB_W2_restriction": "open-loop chain 1 bit strictly above feedback chain 0 bits",
+      "strict_witness_FB_W3_literal": "feedback literal path classes 1 bit > one-way 0 = coupled C_arb 0 = open-loop 0"
+    },
+    "partial_observation": {
+      "failure_mechanism": "free DC makes residual compatibility non-transitive; literal equality classes (partial OBDD width) can overcount minimum replacement, and transition obligations across layers can force more arbitrary-replacement states than the per-layer one-way clique cover number",
+      "inequalities_messages_le_C_arb_le_literal_bits": true,
+      "literal_quotient_equals_one_way_under_total_observation": true,
+      "strict_chain_witness_P_W1": "literal 1 > C_arb/streaming/messages/completion-obdd 0",
+      "strict_chain_witness_P_W2": "one-way 1 < C_arb/streaming/completion-obdd 2 < literal 3"
+    }
+  }
+}

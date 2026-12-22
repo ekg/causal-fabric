@@ -1,0 +1,4953 @@
+{
+  "arithmetic": "exact Q (Fraction), Q(i), Q(sqrt(369/625)), Q(sqrt2), truncated univariate and bivariate formal power series over Q, exact GF(2) linear algebra; no floating point in any certificate",
+  "command": "python3 -m experiments.round10_spec_adv.run_all",
+  "lane": "round10-qca-spec-adv",
+  "scope": "Read-only adversarial audit of the eleven merged Round-10 wave-1 lanes: schema/path compliance, convention declarations and conflicts, axiom-vs-derived discipline, independent re-derivations with exact witnesses, and cross-lane numeric reconciliation.",
+  "sections": {
+    "axioms": {
+      "adjudicated_findings": [
+        {
+          "claim_id": "DIA-02",
+          "finding": "The claim text reads 'mass gap at k=0 is 2 theta/tau (continuum 2 m c^2)', which uses the identification theta = m c^2 tau/hbar declared only in DIA-04; the assumptions row of DIA-02 declares the branch and c=a/tau only.",
+          "id": "S1_qca_dirac_DIA-02_undeclared_mass_identification",
+          "lane": "round10_qca_dirac",
+          "verdict": "needs_qualification",
+          "witness": {
+            "assumptions": "principal branch Omega in [theta,pi-theta] subset (0,pi); c=a/tau",
+            "mass_identification_in_assumptions": false,
+            "mass_wording_in_claim": true
+          }
+        },
+        {
+          "claim_id": "C04,C06,C10",
+          "finding": "C04 (positive branch / analyticity), C10 (analyticity, entire symbol) and C06 (m = 2 beta/c mass relation) rely on declarations made in C02/C06 evidence rather than in their own assumptions rows.  All are declared somewhere in the lane.",
+          "id": "S2_sr_continuum_limit_shared_declarations_not_repeated",
+          "lane": "round10_sr_continuum_limit",
+          "verdict": "needs_qualification",
+          "witness": {
+            "C04_branch_in_assumptions": false,
+            "C06_mass_relation_in_assumptions": false,
+            "C10_analytic_in_assumptions": false
+          }
+        },
+        {
+          "claim_id": "all",
+          "finding": "Only a subset of the 16 rows cites the global axioms A1-A6 in their assumptions column; the rest rely on the global census in HB05.  The axioms are genuinely assumed (A4 Born is marked assumed, not derived), so this is a traceability gap, not an overclaim.",
+          "id": "S3_qm_hilbert_born_per_row_axiom_citations_incomplete",
+          "lane": "round10_qm_hilbert_born",
+          "verdict": "needs_qualification",
+          "witness": {
+            "rows_citing_A1_to_A6": [
+              "HB04",
+              "HB05",
+              "HB06",
+              "HB07"
+            ],
+            "rows_not_citing": [
+              "HB01",
+              "HB02",
+              "HB03",
+              "HB08",
+              "HB09",
+              "HB10",
+              "HB11",
+              "HB12",
+              "HB13",
+              "HB14",
+              "HB15",
+              "HB16"
+            ],
+            "rows_total": 16
+          }
+        },
+        {
+          "claim_id": "see witness rows",
+          "finding": "Declaration / convention / bookkeeping rows carry the status label 'proved' (definitional statements are not proved theorems).  The mathematical content of those rows is fine; the label conflates assumed/declared with derived.",
+          "id": "S4_declarations_and_scope_rows_labelled_proved",
+          "lane": "multiple",
+          "verdict": "needs_qualification",
+          "witness": {
+            "rows": [
+              {
+                "claim_id": "01",
+                "lane": "round10_qca_model",
+                "phrase_found": true,
+                "status": "proved"
+              },
+              {
+                "claim_id": "11",
+                "lane": "round10_qca_model",
+                "phrase_found": true,
+                "status": "proved"
+              },
+              {
+                "claim_id": "12",
+                "lane": "round10_qca_model",
+                "phrase_found": true,
+                "status": "proved"
+              },
+              {
+                "claim_id": "N01",
+                "lane": "round10_qca_nosignal",
+                "phrase_found": true,
+                "status": "proved"
+              },
+              {
+                "claim_id": "N09",
+                "lane": "round10_qca_nosignal",
+                "phrase_found": true,
+                "status": "proved"
+              },
+              {
+                "claim_id": "HB05",
+                "lane": "round10_qm_hilbert_born",
+                "phrase_found": true,
+                "status": "proved"
+              },
+              {
+                "claim_id": "HB16",
+                "lane": "round10_qm_hilbert_born",
+                "phrase_found": true,
+                "status": "proved"
+              },
+              {
+                "claim_id": "C01",
+                "lane": "round10_sr_continuum_limit",
+                "phrase_found": true,
+                "status": "proved"
+              },
+              {
+                "claim_id": "DIA-05",
+                "lane": "round10_qca_dirac",
+                "phrase_found": true,
+                "status": "proved"
+              }
+            ]
+          }
+        }
+      ],
+      "all_declaration_phrases_found": true,
+      "axiom_census_cross_check": {
+        "round10_qca_model": {
+          "axiom_ids": [
+            "AX-HILBERT",
+            "AX-BORN",
+            "AX-UNITARY",
+            "AX-LOCALITY",
+            "AX-FIELD",
+            "AX-CONTINUUM",
+            "AX-FRAME",
+            "AX-BRIDGE",
+            "AX-OBSERVERS",
+            "AX-UNITS"
+          ],
+          "born_axiom_status": [
+            "assumed"
+          ],
+          "derived_items": [
+            {
+              "detail": "U^dagger U = I verified exactly over Q(i) on declared finite instances.",
+              "id": "D-UNITARITY",
+              "item": "exact unitarity of declared finite gates/circuits/ring rules",
+              "status": "derived_finite_check"
+            },
+            {
+              "detail": "Heisenberg support propagation by intersecting gate supports is exact; containment in the declared radius ball checked on finite circuits.",
+              "id": "D-CONE",
+              "item": "finite-depth light-cone support containment",
+              "status": "derived_finite_circuit"
+            },
+            {
+              "detail": "SI-QCA symbol U(k)=sum A_m z^m is a Laurent polynomial matrix; exact agreement with ring evolution on z^N=1 plane waves is checked.",
+              "id": "D-SYMBOL",
+              "item": "symbol as Laurent polynomial / ring plane-wave agreement",
+              "status": "derived"
+            },
+            {
+              "detail": "Literal spacetime path enumeration over x_0..x_T equals direct statevector evolution for declared small circuits.",
+              "id": "D-PATHSUM",
+              "item": "path-sum and direct circuit amplitude equality",
+              "status": "derived_finite_check"
+            },
+            {
+              "detail": "Partial trace exact; rho_keep = V V^dagger and Tr rho_keep = 1 verified for normalized states.",
+              "id": "D-REDUCED",
+              "item": "reduced-state Hermiticity, normalization, Gram positivity witness",
+              "status": "derived_finite_check"
+            },
+            {
+              "detail": "Additive CA linear part, Frobenius A^{2^k}, permutation QCA Heisenberg symplectic map, graph-code flattening ranks, Lagrangian stabilizer generators and MPO bond dimensions checked exactly on small instances.",
+              "id": "D-BRIDGE",
+              "item": "GF(2)/Frobenius/graph-tensor/stabilizer bridge instances",
+              "status": "derived_finite_check"
+            }
+          ],
+          "hypothesis_ids": [
+            "HQ-ARITH-1",
+            "HQ-BRIDGE-1",
+            "HQ-BRIDGE-2",
+            "HQ-MODEL-1",
+            "HQ-QCA-1",
+            "HQ-QCA-2",
+            "HQ-QCA-3",
+            "HQ-QCA-4",
+            "HQ-QCA-5",
+            "HQ-QM-1",
+            "HQ-QM-2",
+            "HQ-SR-1"
+          ]
+        },
+        "round10_qm_hilbert_born": {
+          "all_axioms_marked_assumed": true,
+          "all_derived_marked_derived": true,
+          "axiom_count": 6,
+          "axioms": [
+            "A1_state_space",
+            "A2_tensor_factor",
+            "A3_local_unitary",
+            "A4_born",
+            "A5_measurement",
+            "A6_probability_axioms"
+          ],
+          "born_rule_is_assumed_not_derived": true,
+          "derived": [
+            "D1_linearity_expectation",
+            "D2_probability_conservation",
+            "D3_positivity",
+            "D4_nosignaling_local_operations",
+            "D5_tensor_factorisation",
+            "D6_path_sum_identity",
+            "D7_trace_preservation",
+            "D8_single_system_realification"
+          ],
+          "derived_count": 8
+        }
+      },
+      "declaration_labelled_proved": [
+        {
+          "claim_excerpt": "Round-10 canonical QCA model defines two separated model sectors over exact arithmetic: TP-QCA on (C^d)^{otimes N} with finite-depth local c",
+          "claim_id": "01",
+          "declaration_phrase_found": true,
+          "lane": "round10_qca_model",
+          "status": "proved"
+        },
+        {
+          "claim_excerpt": "The lane records a separated axiom/assumption census: 10 assumed axioms (complex Hilbert space/tensor product, Born/measurement, unitarity, ",
+          "claim_id": "11",
+          "declaration_phrase_found": true,
+          "lane": "round10_qca_model",
+          "status": "proved"
+        },
+        {
+          "claim_excerpt": "This lane makes no continuum, Lorentz/Poincare, dispersion-asymptotic, fermion-doubling, Born-rule derivation or physical-constant claim; th",
+          "claim_id": "12",
+          "declaration_phrase_found": true,
+          "lane": "round10_qca_model",
+          "status": "proved"
+        },
+        {
+          "claim_excerpt": "Declared qca-nosignal model convention: local Hilbert space H_site=C^d with exact matrix routines implemented for d=2 qubit, exact arithmeti",
+          "claim_id": "N01",
+          "declaration_phrase_found": true,
+          "lane": "round10_qca_nosignal",
+          "status": "proved"
+        },
+        {
+          "claim_excerpt": "Scope, labels and limitations: all claims are exact Gaussian-rational or proved structural statements under declared finite-lattice, finite-",
+          "claim_id": "N09",
+          "declaration_phrase_found": true,
+          "lane": "round10_qca_nosignal",
+          "status": "proved"
+        },
+        {
+          "claim_excerpt": "Axiom-vs-derived separation is explicit: A1 state space/inner product, A2 tensor factorisation, A3 finite-depth local unitary dynamics, A4 B",
+          "claim_id": "HB05",
+          "declaration_phrase_found": true,
+          "lane": "round10_qm_hilbert_born",
+          "status": "proved"
+        },
+        {
+          "claim_excerpt": "Limitations and negative results preserved: all claims are finite exact checks over Q(zeta_8); no continuum/asymptotic theorem, no derivatio",
+          "claim_id": "HB16",
+          "declaration_phrase_found": true,
+          "lane": "round10_qm_hilbert_born",
+          "status": "proved"
+        },
+        {
+          "claim_excerpt": "Declared family: 1+1D split-step Dirac QCA with local space C^2, lattice Z (infinite line; ring Z_N for finite-size study), finite radius r=",
+          "claim_id": "C01",
+          "declaration_phrase_found": true,
+          "lane": "round10_sr_continuum_limit",
+          "status": "proved"
+        },
+        {
+          "claim_excerpt": "The 1+1D coin-to-spinor map alpha=sigma_z, beta=sigma_x (standard representation after Hadamard rotation gives alpha=sigma_x, beta=sigma_z) ",
+          "claim_id": "DIA-05",
+          "declaration_phrase_found": true,
+          "lane": "round10_qca_dirac",
+          "status": "proved"
+        }
+      ],
+      "disclaimer_matches_negated": 10,
+      "lanes": {
+        "round10_qca_dirac": {
+          "assumptions_nonempty": true,
+          "claim_count": 15,
+          "evidence_nonempty": true,
+          "overclaim_candidates": [],
+          "status_counts": {
+            "proved": 15
+          }
+        },
+        "round10_qca_model": {
+          "assumptions_nonempty": true,
+          "claim_count": 12,
+          "evidence_nonempty": true,
+          "overclaim_candidates": [],
+          "status_counts": {
+            "proved": 12
+          }
+        },
+        "round10_qca_nosignal": {
+          "assumptions_nonempty": true,
+          "claim_count": 9,
+          "evidence_nonempty": true,
+          "overclaim_candidates": [],
+          "status_counts": {
+            "proved": 9
+          }
+        },
+        "round10_qm_hilbert_born": {
+          "assumptions_nonempty": true,
+          "claim_count": 16,
+          "evidence_nonempty": true,
+          "overclaim_candidates": [],
+          "status_counts": {
+            "independently reproduced": 1,
+            "proved": 15
+          }
+        },
+        "round10_sr_continuum_limit": {
+          "assumptions_nonempty": true,
+          "claim_count": 14,
+          "evidence_nonempty": true,
+          "overclaim_candidates": [],
+          "status_counts": {
+            "numerically supported": 1,
+            "proved": 13
+          }
+        }
+      },
+      "notes": "Overclaim scan: a pattern match preceded (within 140 chars) or followed (within 45 chars) by a negation word is counted as a disclaimer, not as an overclaim.  Silent-assumption candidates are a keyword heuristic and are adjudicated in 'adjudicated_findings'.",
+      "overclaim_candidate_count": 0,
+      "overclaim_candidates": [],
+      "silent_assumption_candidate_count": 45,
+      "silent_assumption_candidates": [
+        {
+          "assumptions_excerpt": "A finite circuit check does not establish a path-integral measure, a continuum limit or a claim about physical dynamics beyond the declared circuit",
+          "claim_id": "HB02",
+          "claim_keywords": [
+            "born"
+          ],
+          "concept": "born_rule",
+          "lane": "round10_qm_hilbert_born"
+        },
+        {
+          "assumptions_excerpt": "A finite circuit check does not establish a path-integral measure, a continuum limit or a claim about physical dynamics beyond the declared circuit",
+          "claim_id": "HB02",
+          "claim_keywords": [
+            "finite-depth"
+          ],
+          "concept": "locality_radius",
+          "lane": "round10_qm_hilbert_born"
+        },
+        {
+          "assumptions_excerpt": "Checks are finite; positive semidefiniteness is certified by explicit Kraus decompositions or exact 2x2 trace/determinant tests, not by a general algorithm for ",
+          "claim_id": "HB03",
+          "claim_keywords": [
+            "born",
+            "povm"
+          ],
+          "concept": "born_rule",
+          "lane": "round10_qm_hilbert_born"
+        },
+        {
+          "assumptions_excerpt": "Finite state/POVM/region checks are not a proof for arbitrary states/regions; the general no-signaling implication is standard linear algebra under A1-A3",
+          "claim_id": "HB04",
+          "claim_keywords": [
+            "radius"
+          ],
+          "concept": "locality_radius",
+          "lane": "round10_qm_hilbert_born"
+        },
+        {
+          "assumptions_excerpt": "The separation is a declared logical accounting, not a proof that A1-A5 are physically necessary or that CA primitives uniquely select them",
+          "claim_id": "HB05",
+          "claim_keywords": [
+            "born",
+            "povm"
+          ],
+          "concept": "born_rule",
+          "lane": "round10_qm_hilbert_born"
+        },
+        {
+          "assumptions_excerpt": "The separation is a declared logical accounting, not a proof that A1-A5 are physically necessary or that CA primitives uniquely select them",
+          "claim_id": "HB05",
+          "claim_keywords": [
+            "finite-depth"
+          ],
+          "concept": "locality_radius",
+          "lane": "round10_qm_hilbert_born"
+        },
+        {
+          "assumptions_excerpt": "Order dependence is shown for the declared instruments/state; it is not claimed as a resource theorem or a universal dynamical statement",
+          "claim_id": "HB11",
+          "claim_keywords": [
+            "povm"
+          ],
+          "concept": "born_rule",
+          "lane": "round10_qm_hilbert_born"
+        },
+        {
+          "assumptions_excerpt": "The isomorphism covers single systems without a tensor-product or local-dimension constraint; it is not a claim that real and complex quantum theories are opera",
+          "claim_id": "HB12",
+          "claim_keywords": [
+            "born"
+          ],
+          "concept": "born_rule",
+          "lane": "round10_qm_hilbert_born"
+        },
+        {
+          "assumptions_excerpt": "The obstruction is proved in the declared tensor-setting; a full classification of all real/complex operational theories (Hardy-type reconstruction) is not clai",
+          "claim_id": "HB13",
+          "claim_keywords": [
+            "complex amplitude"
+          ],
+          "concept": "complex_hilbert",
+          "lane": "round10_qm_hilbert_born"
+        },
+        {
+          "assumptions_excerpt": "The obstruction is proved in the declared tensor-setting; a full classification of all real/complex operational theories (Hardy-type reconstruction) is not clai",
+          "claim_id": "HB13",
+          "claim_keywords": [
+            "tensor_factor"
+          ],
+          "concept": "tensor_factorisation",
+          "lane": "round10_qm_hilbert_born"
+        },
+        {
+          "assumptions_excerpt": "for static graph tensors only; this is not a dynamical QCA derivation and does not conflate static flattening rank with Round-9 finite-horizon transducer rank",
+          "claim_id": "HB14",
+          "claim_keywords": [
+            "born"
+          ],
+          "concept": "born_rule",
+          "lane": "round10_qm_hilbert_born"
+        },
+        {
+          "assumptions_excerpt": "for static graph tensors only; this is not a dynamical QCA derivation and does not conflate static flattening rank with Round-9 finite-horizon transducer rank",
+          "claim_id": "HB14",
+          "claim_keywords": [
+            "radius"
+          ],
+          "concept": "locality_radius",
+          "lane": "round10_qm_hilbert_born"
+        },
+        {
+          "assumptions_excerpt": "Finite-horizon behavioral equivalence is not time-invariant congruence equivalence in general; the 144-row scan does not prove the formula for all w,T (the form",
+          "claim_id": "HB15",
+          "claim_keywords": [
+            "born"
+          ],
+          "concept": "born_rule",
+          "lane": "round10_qm_hilbert_born"
+        },
+        {
+          "assumptions_excerpt": "The lane deliberately stops at finite exact semantics; a reader wanting a derivation of quantum axioms from CA must look to other Round-10 lanes, and this lane ",
+          "claim_id": "HB16",
+          "claim_keywords": [
+            "born"
+          ],
+          "concept": "born_rule",
+          "lane": "round10_qm_hilbert_born"
+        },
+        {
+          "assumptions_excerpt": "The lane deliberately stops at finite exact semantics; a reader wanting a derivation of quantum axioms from CA must look to other Round-10 lanes, and this lane ",
+          "claim_id": "HB16",
+          "claim_keywords": [
+            "hilbert"
+          ],
+          "concept": "complex_hilbert",
+          "lane": "round10_qm_hilbert_born"
+        },
+        {
+          "assumptions_excerpt": "HQ-ARITH-1, HQ-QCA-1, HQ-QCA-2, HQ-QCA-3, HQ-QCA-4, HQ-MODEL-1",
+          "claim_id": "01",
+          "claim_keywords": [
+            "c^d"
+          ],
+          "concept": "complex_hilbert",
+          "lane": "round10_qca_model"
+        },
+        {
+          "assumptions_excerpt": "HQ-ARITH-1, HQ-QCA-1, HQ-QCA-2, HQ-QCA-3, HQ-QCA-4, HQ-MODEL-1",
+          "claim_id": "01",
+          "claim_keywords": [
+            "otimes"
+          ],
+          "concept": "tensor_factorisation",
+          "lane": "round10_qca_model"
+        },
+        {
+          "assumptions_excerpt": "HQ-ARITH-1, HQ-QCA-1, HQ-QCA-2, HQ-QCA-3, HQ-QCA-4, HQ-MODEL-1",
+          "claim_id": "01",
+          "claim_keywords": [
+            "finite-depth"
+          ],
+          "concept": "locality_radius",
+          "lane": "round10_qca_model"
+        },
+        {
+          "assumptions_excerpt": "HQ-ARITH-1, HQ-QCA-1, HQ-QCA-2, HQ-QCA-3",
+          "claim_id": "07",
+          "claim_keywords": [
+            "radius"
+          ],
+          "concept": "locality_radius",
+          "lane": "round10_qca_model"
+        },
+        {
+          "assumptions_excerpt": "HQ-MODEL-1",
+          "claim_id": "11",
+          "claim_keywords": [
+            "born"
+          ],
+          "concept": "born_rule",
+          "lane": "round10_qca_model"
+        },
+        {
+          "assumptions_excerpt": "HQ-MODEL-1",
+          "claim_id": "11",
+          "claim_keywords": [
+            "hilbert"
+          ],
+          "concept": "complex_hilbert",
+          "lane": "round10_qca_model"
+        },
+        {
+          "assumptions_excerpt": "HQ-MODEL-1",
+          "claim_id": "11",
+          "claim_keywords": [
+            "tensor product"
+          ],
+          "concept": "tensor_factorisation",
+          "lane": "round10_qca_model"
+        },
+        {
+          "assumptions_excerpt": "HQ-MODEL-1",
+          "claim_id": "11",
+          "claim_keywords": [
+            "smooth"
+          ],
+          "concept": "smoothness_analyticity",
+          "lane": "round10_qca_model"
+        },
+        {
+          "assumptions_excerpt": "HQ-MODEL-1",
+          "claim_id": "11",
+          "claim_keywords": [
+            "finite-depth",
+            "locality"
+          ],
+          "concept": "locality_radius",
+          "lane": "round10_qca_model"
+        },
+        {
+          "assumptions_excerpt": "HQ-MODEL-1",
+          "claim_id": "11",
+          "claim_keywords": [
+            "scaling"
+          ],
+          "concept": "continuum_limit",
+          "lane": "round10_qca_model"
+        },
+        {
+          "assumptions_excerpt": "HQ-MODEL-1, HQ-QCA-5",
+          "claim_id": "12",
+          "claim_keywords": [
+            "born"
+          ],
+          "concept": "born_rule",
+          "lane": "round10_qca_model"
+        },
+        {
+          "assumptions_excerpt": "d=2 exact matrix routines, exact Q(i) arithmetic, finite lattices for matrices, disjoint gate supports per layer, declared metric conventions",
+          "claim_id": "N01",
+          "claim_keywords": [
+            "hilbert",
+            "c^d"
+          ],
+          "concept": "complex_hilbert",
+          "lane": "round10_qca_nosignal"
+        },
+        {
+          "assumptions_excerpt": "d=2 exact matrix routines, exact Q(i) arithmetic, finite lattices for matrices, disjoint gate supports per layer, declared metric conventions",
+          "claim_id": "N01",
+          "claim_keywords": [
+            "radius"
+          ],
+          "concept": "locality_radius",
+          "lane": "round10_qca_nosignal"
+        },
+        {
+          "assumptions_excerpt": "exact unitary gates, finite depth, finite gate support inside declared lattice, pairwise-disjoint gate supports per layer, gate diameter <= r in declared lattic",
+          "claim_id": "N02",
+          "claim_keywords": [
+            "radius"
+          ],
+          "concept": "locality_radius",
+          "lane": "round10_qca_nosignal"
+        },
+        {
+          "assumptions_excerpt": "Theorem 1 hypotheses; local operators at single sites or disjoint tensor-factor regions; exact Q(i) matrix commutators",
+          "claim_id": "N05",
+          "claim_keywords": [
+            "radius"
+          ],
+          "concept": "locality_radius",
+          "lane": "round10_qca_nosignal"
+        },
+        {
+          "assumptions_excerpt": "finite-dimensional Hilbert tensor factorization, density-operator states, CPTP local operations, trace cyclicity; exact Q(i) matrices for finite checks",
+          "claim_id": "N06",
+          "claim_keywords": [
+            "povm"
+          ],
+          "concept": "born_rule",
+          "lane": "round10_qca_nosignal"
+        },
+        {
+          "assumptions_excerpt": "declared exact finite states/channels/circuits; bounded caps N<=5 and declared channel/state lists",
+          "claim_id": "N07",
+          "claim_keywords": [
+            "povm"
+          ],
+          "concept": "born_rule",
+          "lane": "round10_qca_nosignal"
+        },
+        {
+          "assumptions_excerpt": "declared exact finite states/channels/circuits; bounded caps N<=5 and declared channel/state lists",
+          "claim_id": "N07",
+          "claim_keywords": [
+            "tensor product"
+          ],
+          "concept": "tensor_factorisation",
+          "lane": "round10_qca_nosignal"
+        },
+        {
+          "assumptions_excerpt": "declared caps N<=5, depth<=3 for exact matrices, finite causal configs; d=2 only for exact matrix routines",
+          "claim_id": "N09",
+          "claim_keywords": [
+            "finite-depth"
+          ],
+          "concept": "locality_radius",
+          "lane": "round10_qca_nosignal"
+        },
+        {
+          "assumptions_excerpt": "exact formal power series over Q; positive-coefficient G composition; declared massless boundary mu=0, nu=1",
+          "claim_id": "C04",
+          "claim_keywords": [
+            "analytic"
+          ],
+          "concept": "smoothness_analyticity",
+          "lane": "round10_sr_continuum_limit"
+        },
+        {
+          "assumptions_excerpt": "exact formal power series over Q; positive-coefficient G composition; declared massless boundary mu=0, nu=1",
+          "claim_id": "C04",
+          "claim_keywords": [
+            "branch"
+          ],
+          "concept": "band_branch",
+          "lane": "round10_sr_continuum_limit"
+        },
+        {
+          "assumptions_excerpt": "declared scaling schedule mu=beta a, x=p a; declared box |beta|<=1, |p|<=2, 0<a<=1/8",
+          "claim_id": "C06",
+          "claim_keywords": [
+            "m^2 c^4"
+          ],
+          "concept": "mass_parameter",
+          "lane": "round10_sr_continuum_limit"
+        },
+        {
+          "assumptions_excerpt": "finite-range shift-invariant unitary symbol; exact relativistic dispersion as identity for all k or on the BZ; declared 2x2 family for c4 witness",
+          "claim_id": "C10",
+          "claim_keywords": [
+            "analytic",
+            "entire"
+          ],
+          "concept": "smoothness_analyticity",
+          "lane": "round10_sr_continuum_limit"
+        },
+        {
+          "assumptions_excerpt": "finite-range shift-invariant unitary symbol; exact relativistic dispersion as identity for all k or on the BZ; declared 2x2 family for c4 witness",
+          "claim_id": "C10",
+          "claim_keywords": [
+            "branch"
+          ],
+          "concept": "band_branch",
+          "lane": "round10_sr_continuum_limit"
+        },
+        {
+          "assumptions_excerpt": "declared tolerance 1e-12; float eigenvalues/reconstructions only; all exact claims in C01-C13",
+          "claim_id": "C14",
+          "claim_keywords": [
+            "band"
+          ],
+          "concept": "band_branch",
+          "lane": "round10_sr_continuum_limit"
+        },
+        {
+          "assumptions_excerpt": "principal branch Omega in [theta,pi-theta] subset (0,pi); c=a/tau",
+          "claim_id": "DIA-02",
+          "claim_keywords": [
+            "mass gap",
+            "m c^2"
+          ],
+          "concept": "mass_parameter",
+          "lane": "round10_qca_dirac"
+        },
+        {
+          "assumptions_excerpt": "declared co-final scaling a=c tau->0, fixed c,m,p; elementary Taylor remainder lemmas stated in notes.md",
+          "claim_id": "DIA-04",
+          "claim_keywords": [
+            "m c^2",
+            "m^2 c^4"
+          ],
+          "concept": "mass_parameter",
+          "lane": "round10_qca_dirac"
+        },
+        {
+          "assumptions_excerpt": "declared basis identification and principal matrix log",
+          "claim_id": "DIA-05",
+          "claim_keywords": [
+            "m c^2"
+          ],
+          "concept": "mass_parameter",
+          "lane": "round10_qca_dirac"
+        },
+        {
+          "assumptions_excerpt": "declared stencil and units hbar=c=1 in series; kx=a p_x, ky=a p_y",
+          "claim_id": "DIA-07",
+          "claim_keywords": [
+            "mass gap"
+          ],
+          "concept": "mass_parameter",
+          "lane": "round10_qca_dirac"
+        },
+        {
+          "assumptions_excerpt": "declared 3D stencil and order of factors; theta=m c^2 tau/hbar, k_i=a p_i",
+          "claim_id": "DIA-09",
+          "claim_keywords": [
+            "continuum limit"
+          ],
+          "concept": "continuum_limit",
+          "lane": "round10_qca_dirac"
+        }
+      ]
+    },
+    "conventions": {
+      "anchor_missing": [],
+      "declaration_table": {
+        "round10_qca_bench": {
+          "arithmetic": {
+            "anchor": "Q(zeta_24)",
+            "anchor_found": true,
+            "declared": true,
+            "value": "exact Q, Q(i), Q(zeta_8), Q(zeta_24)"
+          },
+          "lattice_boundary": {
+            "anchor": "torus",
+            "anchor_found": true,
+            "declared": true,
+            "value": "periodic rings/tori up to 64-dimensional space"
+          },
+          "local_dim": {
+            "anchor": "d=4",
+            "anchor_found": true,
+            "declared": true,
+            "value": "d=2 and d=4 walk/circuit primitives"
+          },
+          "locality": {
+            "anchor": "stencil",
+            "anchor_found": true,
+            "declared": true,
+            "value": "block-stencil walks (radius<=2) and layered local-gate circuits"
+          },
+          "symbol": {
+            "anchor": "z_a = exp(i k_a)",
+            "anchor_found": true,
+            "declared": true,
+            "value": "U(z) = sum_delta A_delta z^delta, z_a = exp(i k_a), psi[cell m] = z^m v"
+          },
+          "units": {
+            "anchor": "a = tau = 1",
+            "anchor_found": true,
+            "declared": true,
+            "value": "conventions a = tau = 1, lambda = exp(-i omega tau)"
+          }
+        },
+        "round10_qca_dirac": {
+          "arithmetic": {
+            "anchor": "Q(i)",
+            "anchor_found": true,
+            "declared": true,
+            "value": "Q(i), Q(zeta_8), Q(zeta_16) exact; rational series"
+          },
+          "lattice_boundary": {
+            "anchor": "torus",
+            "anchor_found": true,
+            "declared": true,
+            "value": "infinite line, ring Z_N, torus N x N"
+          },
+          "local_dim": {
+            "anchor": "C^4",
+            "anchor_found": true,
+            "declared": true,
+            "value": "d=2 coin (1+1D), d=2 Weyl (2+1D), d=4 Dirac (3+1D)"
+          },
+          "locality": {
+            "anchor": "range-1",
+            "anchor_found": true,
+            "declared": true,
+            "value": "range-1 coin+shift / split-step stencils"
+          },
+          "symbol": {
+            "anchor": "exp(-i omega(k) tau)",
+            "anchor_found": true,
+            "declared": true,
+            "value": "U(k) = diag(e^{-ik}, e^{ik})(cos theta I - i sin theta sigma_x); eigenvalues exp(-i Omega)"
+          },
+          "units": {
+            "anchor": "theta=m c^2 tau/hbar",
+            "anchor_found": true,
+            "declared": true,
+            "value": "theta = m c^2 tau/hbar, k = a p, a = c tau"
+          }
+        },
+        "round10_qca_doubling": {
+          "arithmetic": {
+            "anchor": "Q(i,sqrt2)",
+            "anchor_found": true,
+            "declared": true,
+            "value": "exact Q(i, sqrt2) (FieldNum)"
+          },
+          "lattice_boundary": {
+            "anchor": "Brillouin zone",
+            "anchor_found": true,
+            "declared": true,
+            "value": "Brillouin zone T^d, periodic rings Z_N"
+          },
+          "local_dim": {
+            "anchor": "chiral basis",
+            "anchor_found": true,
+            "declared": true,
+            "value": "2-component Dirac/Weyl symbols and 4-component chiral Dirac symbol"
+          },
+          "locality": {
+            "anchor": "radius-1",
+            "anchor_found": true,
+            "declared": true,
+            "value": "radius-1 finite-difference Hamiltonians and one-step coined-walk QCA"
+          },
+          "symbol": {
+            "anchor": "z = exp(i theta)",
+            "anchor_found": true,
+            "declared": true,
+            "value": "Fourier convention |k> = sum_n exp(-i k a n)|n>, right shift has symbol z = exp(i theta)"
+          },
+          "units": {
+            "anchor": "c=a/tau",
+            "anchor_found": true,
+            "declared": true,
+            "value": "a, tau, c = a/tau; dimensionless theta = k*a"
+          }
+        },
+        "round10_qca_entanglement_geometry": {
+          "arithmetic": {
+            "anchor": "exact rational",
+            "anchor_found": true,
+            "declared": true,
+            "value": "exact rational Q amplitudes and exact GF(2)"
+          },
+          "lattice_boundary": {
+            "anchor": "patch_2x2",
+            "anchor_found": true,
+            "declared": true,
+            "value": "open chains, even rings, 2D patches 2x2/2x3/2x4"
+          },
+          "local_dim": {
+            "anchor": "qudit",
+            "anchor_found": true,
+            "declared": true,
+            "value": "qubits d=2 plus qudit chi=3 witness"
+          },
+          "locality": {
+            "anchor": "brickwork",
+            "anchor_found": true,
+            "declared": true,
+            "value": "brickwork matchings, depth 1..3"
+          },
+          "symbol": {
+            "anchor": "cut set",
+            "anchor_found": true,
+            "declared": true,
+            "value": "no Bloch symbol; tensor-network cut sets"
+          },
+          "units": {
+            "anchor": "asymptotic",
+            "anchor_found": true,
+            "declared": true,
+            "value": "not applicable"
+          }
+        },
+        "round10_qca_model": {
+          "arithmetic": {
+            "anchor": "Q(i)",
+            "anchor_found": true,
+            "declared": true,
+            "value": "exact Q(i) and Laurent polynomials over Q(i)"
+          },
+          "lattice_boundary": {
+            "anchor": "zero-padded",
+            "anchor_found": true,
+            "declared": true,
+            "value": "ring Z_N, open block {0..N-1} (zero-padded truncation non-unitary), line symbolic"
+          },
+          "local_dim": {
+            "anchor": "C^d",
+            "anchor_found": true,
+            "declared": true,
+            "value": "d=2 qubit / d=4 coin (TP-QCA (C^d)^{otimes N}; SI-QCA C^{|Lambda|} otimes C^d)"
+          },
+          "locality": {
+            "anchor": "kernel radius",
+            "anchor_found": true,
+            "declared": true,
+            "value": "finite-depth disjoint-gate layers; SI kernel radius = max |m|"
+          },
+          "symbol": {
+            "anchor": "z = exp(i k)",
+            "anchor_found": true,
+            "declared": true,
+            "value": "U(k) = sum_m A_m z^m with z = exp(i k); shift right by s acts as z^{-s}"
+          },
+          "units": {
+            "anchor": "c=a/tau",
+            "anchor_found": true,
+            "declared": true,
+            "value": "a, tau declared; c = a/tau"
+          }
+        },
+        "round10_qca_nosignal": {
+          "arithmetic": {
+            "anchor": "site 0 least significant",
+            "anchor_found": true,
+            "declared": true,
+            "value": "exact Gaussian rationals Q(i), site 0 least significant"
+          },
+          "lattice_boundary": {
+            "anchor": "circular metric",
+            "anchor_found": true,
+            "declared": true,
+            "value": "open block path metric, ring Z_N circular metric, line structural"
+          },
+          "local_dim": {
+            "anchor": "C^d",
+            "anchor_found": true,
+            "declared": true,
+            "value": "d=2 exact matrix routines, H_site=C^d generally"
+          },
+          "locality": {
+            "anchor": "pairwise-disjoint",
+            "anchor_found": true,
+            "declared": true,
+            "value": "depth-D layers of pairwise-disjoint gates; gate radius = support diameter; r = max gate radius"
+          },
+          "symbol": {
+            "anchor": null,
+            "anchor_found": null,
+            "declared": false,
+            "value": "no Bloch symbol; only TP-QCA amplitudes (product state, channel, circuit)"
+          },
+          "units": {
+            "anchor": null,
+            "anchor_found": null,
+            "declared": false,
+            "value": "no a, tau or c=a/tau declared (purely finite lattice-distance units)"
+          }
+        },
+        "round10_qm_hilbert_born": {
+          "arithmetic": {
+            "anchor": "Q(zeta_8)",
+            "anchor_found": true,
+            "declared": true,
+            "value": "exact Q(zeta_8) = Q(i, sqrt(2))"
+          },
+          "lattice_boundary": {
+            "anchor": "Z_3",
+            "anchor_found": true,
+            "declared": true,
+            "value": "periodic Z_3 ring and 6-qubit ring for the QCA checks"
+          },
+          "local_dim": {
+            "anchor": "C^{d^N}",
+            "anchor_found": true,
+            "declared": true,
+            "value": "d <= 4 finite registers, C^{d^N}"
+          },
+          "locality": {
+            "anchor": "layers",
+            "anchor_found": true,
+            "declared": true,
+            "value": "3 declared layers of local gates on Z_3"
+          },
+          "symbol": {
+            "anchor": "site 0 most significant",
+            "anchor_found": true,
+            "declared": true,
+            "value": "no Bloch symbol; dense statevectors, site 0 most significant"
+          },
+          "units": {
+            "anchor": "continuum",
+            "anchor_found": true,
+            "declared": true,
+            "value": "not applicable (no continuum)"
+          }
+        },
+        "round10_qm_stabilizer_clifford": {
+          "arithmetic": {
+            "anchor": "Q(zeta_8)",
+            "anchor_found": true,
+            "declared": true,
+            "value": "GF(2), integer, Fraction, Q(zeta_8) = Q(i, sqrt2)"
+          },
+          "lattice_boundary": {
+            "anchor": "periodic",
+            "anchor_found": true,
+            "declared": true,
+            "value": "periodic rings Z_N (N even >= 4 for brickwork)"
+          },
+          "local_dim": {
+            "anchor": "qubit",
+            "anchor_found": true,
+            "declared": true,
+            "value": "n qubits (d=2)"
+          },
+          "locality": {
+            "anchor": "layer radii",
+            "anchor_found": true,
+            "declared": true,
+            "value": "finite-depth nearest-neighbour layered circuits, step radius R=sum d_l"
+          },
+          "symbol": {
+            "anchor": "phi_U",
+            "anchor_found": true,
+            "declared": true,
+            "value": "no Bloch symbol; Heisenberg phi_U(sigma) = U^dag sigma U"
+          },
+          "units": {
+            "anchor": null,
+            "anchor_found": null,
+            "declared": false,
+            "value": "no a, tau or c=a/tau declared (discrete finite-ring statement)"
+          }
+        },
+        "round10_relativistic_objects": {
+          "arithmetic": {
+            "anchor": "formal power series",
+            "anchor_found": true,
+            "declared": true,
+            "value": "exact Q(i) states, Q rational power series to degree 12"
+          },
+          "lattice_boundary": {
+            "anchor": "Z_64",
+            "anchor_found": true,
+            "declared": true,
+            "value": "Z or ring Z_N (Z_64, Z_8, Z_16 for scans)"
+          },
+          "local_dim": {
+            "anchor": "cos theta=3/5",
+            "anchor_found": true,
+            "declared": true,
+            "value": "d=2 coin C(theta) with cos theta=3/5, sin theta=4/5"
+          },
+          "locality": {
+            "anchor": "radius-one",
+            "anchor_found": true,
+            "declared": true,
+            "value": "radius-1 coin+shift U=S(C tensor I)"
+          },
+          "symbol": {
+            "anchor": "exp(-i omega(k) tau)",
+            "anchor_found": true,
+            "declared": true,
+            "value": "U(k)=diag(z^{-1},z)C with z=exp(ik); lambda = exp(-i omega(k) tau)"
+          },
+          "units": {
+            "anchor": "c = a/tau",
+            "anchor_found": true,
+            "declared": true,
+            "value": "c = a/tau; double scaling theta->0, k = theta q"
+          }
+        },
+        "round10_sr_continuum_limit": {
+          "arithmetic": {
+            "anchor": "Q(zeta_m)",
+            "anchor_found": true,
+            "declared": true,
+            "value": "Q(zeta_m), m in {1,2,3,4,6,12}; exact rational series over Q"
+          },
+          "lattice_boundary": {
+            "anchor": "Z_N",
+            "anchor_found": true,
+            "declared": true,
+            "value": "infinite line Z (ring Z_N for finite-size study)"
+          },
+          "local_dim": {
+            "anchor": "C^2",
+            "anchor_found": true,
+            "declared": true,
+            "value": "C^2 split-step Dirac QCA, 2x2 symbol"
+          },
+          "locality": {
+            "anchor": "S_2",
+            "anchor_found": true,
+            "declared": true,
+            "value": "radius r=1, U(k)=S_2 C(theta) S_1 C(theta)"
+          },
+          "symbol": {
+            "anchor": "exp(-i omega tau)",
+            "anchor_found": true,
+            "declared": true,
+            "value": "eigenvalues exp(-i omega tau), y=omega*tau, x=k*a"
+          },
+          "units": {
+            "anchor": "c = a/tau",
+            "anchor_found": true,
+            "declared": true,
+            "value": "c = a/tau; scaling mu = beta*a, x = p*a"
+          }
+        },
+        "round10_sr_discrete_boost": {
+          "arithmetic": {
+            "anchor": "exact Fraction",
+            "anchor_found": true,
+            "declared": true,
+            "value": "exact Q and Z, bounded caps"
+          },
+          "lattice_boundary": {
+            "anchor": "Z^2",
+            "anchor_found": true,
+            "declared": true,
+            "value": "null lattice Z^2 and (Z/NZ)^2"
+          },
+          "local_dim": {
+            "anchor": "2x2",
+            "anchor_found": true,
+            "declared": true,
+            "value": "kinematic lane: 2x2 rational matrices, no Hilbert space"
+          },
+          "locality": {
+            "anchor": "boost",
+            "anchor_found": true,
+            "declared": true,
+            "value": "not applicable (no dynamics)"
+          },
+          "symbol": {
+            "anchor": "u = c*t + x",
+            "anchor_found": true,
+            "declared": true,
+            "value": "null coordinates u = c*t + x, v = c*t - x; q = u*v = c^2 t^2 - x^2"
+          },
+          "units": {
+            "anchor": "c>0",
+            "anchor_found": true,
+            "declared": true,
+            "value": "c > 0 rational, t and x in their own units"
+          }
+        }
+      },
+      "notes": "A 'needs_qualification' verdict on a convention item means the lanes are internally consistent but a cross-lane reader must not compare numbers across them without the stated relabeling; witnesses give the exact values.",
+      "undeclared_fields": [
+        "round10_qca_nosignal.symbol",
+        "round10_qca_nosignal.units",
+        "round10_qm_stabilizer_clifford.units"
+      ],
+      "verdict_counts": {
+        "consistent": 3,
+        "needs_qualification": 5
+      },
+      "witness_count": 8,
+      "witnesses": [
+        {
+          "claim": "The same textual circuit does not denote the same matrix across lanes: global site order is site-0-least-significant in qca-model (TP-QCA), qca-nosignal, qca-bench and qm-stabilizer-clifford (qubit q <-> bit q), but site-0-most-significant in qm-hilbert-born; and the local two-site gate index is first-site-least-significant in qca-nosignal but first-site-most-significant in qca-bench.",
+          "exact_evidence": "CNOT(0->1) under local index bit(s0)+2*bit(s1) maps basis index 1 <-> 3; under 2*bit(s0)+bit(s1) it maps 2 <-> 3.  The two 4x4 matrices are conjugate by the two-qubit SWAP (bit reversal) and are not equal.",
+          "id": "W1_site_and_local_gate_index_convention",
+          "lanes": [
+            "round10_qca_model",
+            "round10_qca_nosignal",
+            "round10_qm_hilbert_born",
+            "round10_qm_stabilizer_clifford",
+            "round10_qca_bench"
+          ],
+          "observed": true,
+          "verdict": "needs_qualification",
+          "witness": {
+            "CNOT_0_to_1_bench_local_msb_matrix": "[[\"1+0i\", \"0+0i\", \"0+0i\", \"0+0i\"], [\"0+0i\", \"1+0i\", \"0+0i\", \"0+0i\"], [\"0+0i\", \"0+0i\", \"0+0i\", \"1+0i\"], [\"0+0i\", \"0+0i\", \"1+0i\", \"0+0i\"]]",
+            "CNOT_0_to_1_nosignal_local_lsb_matrix": "[[\"1+0i\", \"0+0i\", \"0+0i\", \"0+0i\"], [\"0+0i\", \"0+0i\", \"0+0i\", \"1+0i\"], [\"0+0i\", \"0+0i\", \"1+0i\", \"0+0i\"], [\"0+0i\", \"1+0i\", \"0+0i\", \"0+0i\"]]",
+            "matrices_equal": false,
+            "msb_equals_swap_conjugate_of_lsb": true
+          }
+        },
+        {
+          "claim": "Lanes disagree on the sign of the momentum label attached to a plane wave: qca-model/qca-dirac/relativistic-objects/qca-bench use psi_j = z^j with z = e^{ik} (right shift eigenvalue z^{-1}); qca-doubling uses |k> = sum_n e^{-ikan}|n> (right shift eigenvalue z = e^{ika}).  Even dispersion laws are unaffected; any odd-in-k quantity (Weyl velocity, chirality) flips sign under the relabeling.",
+          "exact_evidence": "At z = i: the model convention's right shift has symbol z^{-1} = -i; the doubling convention's right shift has symbol z = +i.  z^{-1}*z = 1 exactly, i.e. the labels differ by k -> -k.",
+          "id": "W2_fourier_momentum_label_sign",
+          "lanes": [
+            "round10_qca_model",
+            "round10_qca_dirac",
+            "round10_relativistic_objects",
+            "round10_qca_bench",
+            "round10_qca_doubling"
+          ],
+          "observed": true,
+          "verdict": "needs_qualification",
+          "witness": {
+            "doubling_symbol_is_plus_i": true,
+            "exact_check": true,
+            "model_symbol_is_minus_i": true,
+            "product_of_the_two_symbols": "z^{-1} * z = 1 exactly",
+            "relation": "symbol_model(k) = symbol_doubling(-k)",
+            "right_shift_symbol_at_z_eq_i_doubling_k_ket": "z = +i (amplitude e^{-ikn})",
+            "right_shift_symbol_at_z_eq_i_model_psi_j_eq_z_pow_j": "z^{-1} = -i (amplitude e^{+ikn})"
+          }
+        },
+        {
+          "claim": "Both lanes use B(u,v) = (lambda u, v/lambda) and beta(lambda) = (lambda^2-1)/(lambda^2+1), but assign u to opposite null directions: sr-discrete-boost has u = c*t + x, relativistic-objects has u = x - c*t. Consequently the boost of a rest point carries coordinate velocity +beta in one lane and -beta in the other.",
+          "exact_evidence": "lambda=3, beta=4/5: rest point (ct,x)=(1,0) maps to x'/t' = +4/5 in sr-discrete-boost and -4/5 in relativistic-objects; |x'/t'| = beta in both.",
+          "id": "W3_null_coordinate_sign_convention",
+          "lanes": [
+            "round10_sr_discrete_boost",
+            "round10_relativistic_objects"
+          ],
+          "observed": true,
+          "verdict": "needs_qualification",
+          "witness": {
+            "beta": "4/5",
+            "both_abs_equal_beta": true,
+            "lambda": "3",
+            "opposite": true,
+            "rest_point_image_velocity_relativistic_objects": "-4/5",
+            "rest_point_image_velocity_sr_discrete_boost": "4/5"
+          }
+        },
+        {
+          "claim": "lambda (sr-discrete-boost B02/B03, relativistic-objects B_r), s = (lambda-1)/(lambda+1) and beta = (lambda^2-1)/(lambda^2+1) = 2s/(1+s^2) are mutually consistent, and beta(lambda1*lambda2) = (beta1+beta2)/(1+beta1*beta2) holds exactly.",
+          "exact_evidence": "Exact rational identities checked on declared samples; rapidity eta = log(lambda) is transcendental for rational lambda != 1 (Lindemann-Weierstrass, as sr-discrete-boost B04 states).",
+          "id": "W4_boost_parameterisations_reconciled",
+          "lanes": [
+            "round10_sr_discrete_boost",
+            "round10_relativistic_objects",
+            "round10_sr_continuum_limit"
+          ],
+          "observed": false,
+          "verdict": "consistent",
+          "witness": {
+            "all_identities_hold": true,
+            "lambda_s_beta_rows": [
+              {
+                "beta": "0",
+                "beta_equals_2s_over_1_plus_s2": true,
+                "lambda": "1",
+                "s": "0"
+              },
+              {
+                "beta": "3/5",
+                "beta_equals_2s_over_1_plus_s2": true,
+                "lambda": "2",
+                "s": "1/3"
+              },
+              {
+                "beta": "4/5",
+                "beta_equals_2s_over_1_plus_s2": true,
+                "lambda": "3",
+                "s": "1/2"
+              },
+              {
+                "beta": "5/13",
+                "beta_equals_2s_over_1_plus_s2": true,
+                "lambda": "3/2",
+                "s": "1/5"
+              },
+              {
+                "beta": "8/17",
+                "beta_equals_2s_over_1_plus_s2": true,
+                "lambda": "5/3",
+                "s": "1/4"
+              },
+              {
+                "beta": "33/65",
+                "beta_equals_2s_over_1_plus_s2": true,
+                "lambda": "7/4",
+                "s": "3/11"
+              }
+            ],
+            "velocity_addition_rows": [
+              {
+                "beta12": "35/37",
+                "equals_addition_law": true,
+                "l1": "3",
+                "l2": "2"
+              },
+              {
+                "beta12": "91/109",
+                "equals_addition_law": true,
+                "l1": "5/3",
+                "l2": "2"
+              },
+              {
+                "beta12": "3/5",
+                "equals_addition_law": true,
+                "l1": "3/2",
+                "l2": "4/3"
+              },
+              {
+                "beta12": "45/53",
+                "equals_addition_law": true,
+                "l1": "7/5",
+                "l2": "5/2"
+              }
+            ]
+          }
+        },
+        {
+          "claim": "Declared fields are nested: Q(i) (qca-model, qca-nosignal, qca-dirac) subset Q(zeta_8)=Q(i,sqrt2) (qm-hilbert-born, qm-stabilizer-clifford, qca-doubling) subset Q(zeta_24) (qca-bench); Q(zeta_m) with m in {1,2,3,4,6,12} (sr-continuum-limit) also sits inside Q(zeta_24) because m divides 24.  qm-hilbert-born's exclusion of sqrt3 from Q(zeta_8) is correct.",
+          "exact_evidence": "Exact polynomial arithmetic modulo Phi_8(x) = x^4 + 1 and Phi_24(x) = x^8 - x^4 + 1: in Q[x]/(Phi_8): (x^2)^2 = -1 so i = x^2; (x - x^3)^2 = 2 so sqrt2 = x + x^{-1}.  In Q[x]/(Phi_24): x^12 = -1, (x^6)^2 = -1 (i = x^6), (x^3 + x^{-3})^2 = 2 (zeta_8 = x^3), (x^2 + x^{-2})^2 = 3 (sqrt3 in Q(zeta_24)).",
+          "id": "W5_arithmetic_field_containment",
+          "lanes": [
+            "round10_qca_model",
+            "round10_qca_nosignal",
+            "round10_qca_dirac",
+            "round10_qm_hilbert_born",
+            "round10_qm_stabilizer_clifford",
+            "round10_qca_bench",
+            "round10_qca_doubling",
+            "round10_sr_continuum_limit"
+          ],
+          "observed": false,
+          "verdict": "consistent",
+          "witness": {
+            "all_ok": true,
+            "checks": {
+              "i_equals_zeta24_pow6": true,
+              "i_equals_zeta8_pow2_in_Q_zeta8": true,
+              "phi24_is_x8_minus_x4_plus_1": true,
+              "phi8_is_x4_plus_1": true,
+              "sqrt2_in_Q_zeta24": true,
+              "sqrt2_in_Q_zeta8": true,
+              "sqrt3_in_Q_zeta24": true,
+              "zeta24_pow12_is_minus_one": true,
+              "zeta8_equals_zeta24_pow3": true
+            },
+            "containment_chain": "Q subset Q(i) subset Q(zeta_8) = Q(i,sqrt2) subset Q(zeta_24)",
+            "quadratic_subfields_of_Q_zeta8": [
+              "Q(i)",
+              "Q(sqrt2)",
+              "Q(sqrt(-2))"
+            ],
+            "sqrt3_in_Q_zeta24": true,
+            "sqrt3_in_Q_zeta8": false,
+            "subfield_argument": "Gal(Q(zeta_8)/Q) = (Z/8)^x has three index-2 subgroups, giving quadratic subfields Q(i), Q(sqrt2), Q(sqrt(-2)); 3 is not a square in any of them, so sqrt3 is not in Q(zeta_8) (consistent with qm-hilbert-born HB03)."
+          }
+        },
+        {
+          "claim": "qca-nosignal declares gate radius = lattice support diameter, which equals the max displacement (+-1 per step) only for 1- and 2-site gates.  For a 3-site gate {0,1,2} the declared radius is 2 while the reachable displacement per layer is 1.",
+          "exact_evidence": "diameter({0,1,2}) = 2 > 1 = max displacement; the light-cone bound stays valid but is loose by a factor 2 for k-site gates with k >= 3.",
+          "id": "W6_gate_radius_diameter_vs_displacement",
+          "lanes": [
+            "round10_qca_nosignal",
+            "round10_qca_model",
+            "round10_qca_dirac"
+          ],
+          "observed": true,
+          "verdict": "needs_qualification",
+          "witness": {
+            "declared_radius_diameter": 2,
+            "diameter_exceeds_displacement": true,
+            "max_reachable_displacement_per_layer": 1,
+            "sites": [
+              0,
+              1,
+              2
+            ]
+          }
+        },
+        {
+          "claim": "The single-coin family (qca-dirac, relativistic-objects, qca-doubling) has gap theta/tau and dispersion series coefficient 3/8 at (cos,sin)=(3/5,4/5); the split-step family (sr-continuum-limit) has gap 2 arcsin(mu)/tau ~ 2 mu/tau and coefficient r2 = 3/16.  The factor 2 is exactly the doubling of the gap (mu = theta/2 at equal physical mass), not a contradiction.",
+          "exact_evidence": "Exact series (Section 4) of the two symbols; ratio 3/8 : 3/16 = 2 equals the gap ratio y0_split / y0_single = 2 arcsin(mu)/theta = 2 at mu -> theta/2.",
+          "id": "W7_mass_gap_parameter_reconciliation",
+          "lanes": [
+            "round10_qca_dirac",
+            "round10_relativistic_objects",
+            "round10_sr_continuum_limit",
+            "round10_qca_doubling"
+          ],
+          "observed": false,
+          "verdict": "consistent",
+          "witness": {
+            "gap_ratio": "2 * arcsin(4/5) / arcsin(4/5) = 2",
+            "ratio": "2",
+            "single_coin_k2_coefficient": "3/8",
+            "split_step_x2_coefficient": "3/16"
+          }
+        },
+        {
+          "claim": "Declaration families use three different shift symbols at z=i: diag(z^{-1},z) (qca-model SI-QCA, qca-dirac, relativistic-objects), diag(z,z^{-1}) (qca-doubling), and z*I_2 (qca-bench shift_d2).  Trace/dispersion formulas are therefore only comparable after an explicit basis/sign alignment.",
+          "exact_evidence": "At z=i: diag(z^{-1},z) = diag(-i,i), diag(z,z^{-1}) = diag(i,-i), z*I_2 = i*I_2; no two are equal (exact entry comparison); traces 0, 0, 2i and determinants 1, 1, -1.",
+          "id": "W8_shift_symbol_conventions",
+          "lanes": [
+            "round10_qca_model",
+            "round10_qca_dirac",
+            "round10_relativistic_objects",
+            "round10_qca_doubling",
+            "round10_qca_bench"
+          ],
+          "observed": true,
+          "verdict": "needs_qualification",
+          "witness": {
+            "any_pair_equal": false,
+            "determinants": {
+              "diag_z_zinv": "1+0i",
+              "diag_zinv_z": "1+0i",
+              "z_times_I2": "-1+0i"
+            },
+            "diag_z_zinv_at_z_eq_i": "[[\"0+1i\", \"0+0i\"], [\"0+0i\", \"0-1i\"]]",
+            "diag_zinv_z_at_z_eq_i": "[[\"0-1i\", \"0+0i\"], [\"0+0i\", \"0+1i\"]]",
+            "traces": {
+              "diag_z_zinv": "0+0i",
+              "diag_zinv_z": "0+0i",
+              "z_times_I2": "0+2i"
+            },
+            "z_times_I2_at_z_eq_i": "[[\"0+1i\", \"0+0i\"], [\"0+0i\", \"0+1i\"]]"
+          }
+        }
+      ]
+    },
+    "cross_lane": {
+      "item_count": 8,
+      "items": [
+        {
+          "evidence": "exact check 9/25 + 16/25 = 1; all listing lanes use the same rational point",
+          "id": "X1_coin_parameter",
+          "lanes": {
+            "round10_qca_bench": true,
+            "round10_qca_dirac": true,
+            "round10_qca_doubling": true,
+            "round10_qca_entanglement_geometry": true,
+            "round10_qca_model": true,
+            "round10_qca_nosignal": true,
+            "round10_relativistic_objects": true,
+            "round10_sr_continuum_limit": true,
+            "round10_sr_discrete_boost": true
+          },
+          "quantity": "declared rational coin (cos theta, sin theta) = (3/5, 4/5)",
+          "recomputed": "3/5^2 + 4/5^2 = 1 exactly; the single declared Pythagorean point",
+          "verdict": "consistent"
+        },
+        {
+          "claimed": {
+            "round10_qca_dirac:DIA-03": "(1/3)yz",
+            "round10_qca_doubling:D08": "(1/3) theta_c^2 (ka)^2",
+            "round10_relativistic_objects:02": "(3/8)k^2",
+            "round10_sr_continuum_limit:C03": "3/16"
+          },
+          "evidence": "3/8 (single coin: relativistic-objects, qca-dirac, qca-doubling) and 3/16 (split step: sr-continuum-limit) differ by exactly the gap ratio 2; both recomputed exactly.",
+          "id": "X2_dispersion_leading_coefficients",
+          "quantity": "k^2 coefficient of the dispersion for the declared coin",
+          "recomputed": {
+            "qca_dirac_F_yz": "-1/3",
+            "single_coin_g_k2": "3/8",
+            "split_step_r2": "3/16"
+          },
+          "verdict": "consistent_with_documented_factor_2"
+        },
+        {
+          "claimed": {
+            "round10_qca_bench:QB-06": {
+              "naive_fd_derivative_1d": "2 zero momenta -> 1 doubler",
+              "naive_fd_dirac_1d": "2 zero momenta -> 1 doubler",
+              "naive_fd_dirac_2d": "four corners -> 3 doublers"
+            },
+            "round10_qca_dirac:DIA-08": "2+1D Weyl: exactly four gapless corners",
+            "round10_qca_doubling:D03": {
+              "d=1": "2 zero momenta",
+              "d=2": "4 zero momenta",
+              "d=3": "8 zero momenta"
+            }
+          },
+          "evidence": "qca-doubling counts zero momenta (2^d); qca-bench counts doublers = zero momenta - 1 (2-1=1, 4-1=3); d=2 gives 4 corners in both qca-doubling and qca-dirac's 2+1D Weyl.",
+          "id": "X3_doubling_counts",
+          "quantity": "naive zero-mode / doubler counts",
+          "recomputed": {
+            "qca_bench": {
+              "naive_fd_derivative_1d_doublers_n_minus_1": 1,
+              "naive_fd_derivative_1d_zero_count": 2,
+              "naive_fd_derivative_1d_zero_momenta": [
+                0,
+                1
+              ],
+              "naive_fd_dirac_1d_doublers_n_minus_1": 1,
+              "naive_fd_dirac_1d_kernel_dim_at_zero": 2,
+              "naive_fd_dirac_1d_zero_momenta": [
+                0,
+                1
+              ],
+              "naive_fd_dirac_2d_corners": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ]
+              ],
+              "naive_fd_dirac_2d_doublers_n_minus_1": 3,
+              "naive_fd_laplacian_1d_doublers_n_minus_1": 0,
+              "naive_fd_laplacian_1d_zero_momenta": [
+                0
+              ]
+            },
+            "zero_momenta": {
+              "d=1": 2,
+              "d=2": 4,
+              "d=3": 8
+            }
+          },
+          "verdict": "consistent_after_convention_mapping"
+        },
+        {
+          "claimed": {
+            "round10_qca_entanglement_geometry:EG-04": {
+              "CNOT": 2,
+              "CZ": 2,
+              "SWAP": 4
+            },
+            "round10_qca_model:09": {
+              "CNOT": 2,
+              "SWAP": 4
+            }
+          },
+          "evidence": "exact rank of the reshuffled 4x4 gate; CNOT 2, CZ 2, SWAP 4, all flat-spectrum.",
+          "id": "X4_operator_schmidt_ranks",
+          "quantity": "operator Schmidt rank of 2-qubit gates",
+          "recomputed": {
+            "CNOT": 2,
+            "CZ": 2,
+            "SWAP": 4
+          },
+          "verdict": "consistent"
+        },
+        {
+          "claimed": {
+            "round10_qca_entanglement_geometry:EG-02": "rank formula 1440 checks",
+            "round10_qca_model:08": "Frobenius identity, 160 checks",
+            "round10_qm_hilbert_born:HB15": "rank formula cross-checks",
+            "round10_qm_stabilizer_clifford:S03": "rank formula, 448 own checks",
+            "round10_qm_stabilizer_clifford:S04": "Frobenius identity, 320 checks"
+          },
+          "evidence": "independent recomputation: Frobenius 320/320, rank formula 448/448, cone counts 104/280 matching entanglement-geometry EG-03.",
+          "id": "X5_additive_rank_and_frobenius",
+          "quantity": "r(w,T) = min(w,(a+c)T+2) and A^{2^k} = a L^{2^k} + b I + c R^{2^k}",
+          "recomputed": {
+            "frobenius": {
+              "all_match": true,
+              "checks": 320,
+              "failures": 0,
+              "matrix_counts_match_qm_stabilizer_clifford_S04": true
+            },
+            "observability_rank": {
+              "all_match": true,
+              "checks": 448
+            },
+            "structural_vs_exact_cone": {
+              "equal": 280,
+              "formula_W_struct": "min(w, 2(T+1))",
+              "matches_entanglement_geometry_EG_03_counts": true,
+              "rows": 384,
+              "strict": 104
+            }
+          },
+          "verdict": "consistent"
+        },
+        {
+          "claimed": {
+            "round10_qm_stabilizer_clifford:S07": "cluster ring6 cuts [0] -> rank 2, [0,1] -> 4",
+            "round10_qm_stabilizer_clifford:S08": "S(A) = min(|A|, N-|A|, 2) for cycle C_N"
+          },
+          "evidence": "independent GF(2) stabilizer-rank entropy on all contiguous intervals N=4..10 matches the formula.",
+          "id": "X6_cluster_state_entropy",
+          "quantity": "S(A) for the cycle/path cluster state intervals",
+          "recomputed": {
+            "all_match": true,
+            "cluster_ring_N6_spot": {
+              "[0, 1, 2, 3]": {
+                "S_bits": 2,
+                "flattening_rank": 4
+              },
+              "[0, 1, 2]": {
+                "S_bits": 2,
+                "flattening_rank": 4
+              },
+              "[0, 1]": {
+                "S_bits": 2,
+                "flattening_rank": 4
+              },
+              "[0]": {
+                "S_bits": 1,
+                "flattening_rank": 2
+              },
+              "[1, 2]": {
+                "S_bits": 2,
+                "flattening_rank": 4
+              }
+            },
+            "cycle_checks": 322
+          },
+          "verdict": "consistent"
+        },
+        {
+          "claimed": {
+            "round10_qca_nosignal:N08": {
+              "local": "337/625 before and after",
+              "nonlocal": "16/25 -> 9/25 (delta -7/25)"
+            }
+          },
+          "evidence": "independent dense statevector in exact Q(i) with the declared gates reproduces every value.",
+          "id": "X7_no_signaling_invariants",
+          "quantity": "qca-nosignal N08 exact probabilities P(bit0=1)",
+          "recomputed": {
+            "local_after_X3": "337/625",
+            "local_before": "337/625",
+            "nonlocal_after_X3": "9/25",
+            "nonlocal_before": "16/25",
+            "nonlocal_delta": "-7/25"
+          },
+          "verdict": "consistent"
+        },
+        {
+          "evidence": "identical gate lists and amplitudes give 337/625 vs 16/25 under the two declared global site orders; cross-lane transfer of exact rationals requires the order map.",
+          "id": "X8_convention_dependent_rational",
+          "quantity": "the same textual local-circuit P(bit0=1) under two global site orders",
+          "recomputed": {
+            "different": true,
+            "site0_least_significant (qca-nosignal)": "337/625",
+            "site0_most_significant (qm-hilbert-born)": "16/25"
+          },
+          "verdict": "needs_qualification"
+        }
+      ],
+      "mismatch_count": 1,
+      "verdict_counts": {
+        "consistent": 5,
+        "consistent_after_convention_mapping": 1,
+        "consistent_with_documented_factor_2": 1,
+        "needs_qualification": 1
+      }
+    },
+    "rederivation": {
+      "boost_and_lattice_obstructions": {
+        "diagonal_lattice_obstruction": {
+          "lambdas_with_integral_image": [
+            "-1",
+            "1"
+          ],
+          "matches_plus_minus_one": true,
+          "pairs_scanned": 46
+        },
+        "galilean_contrast": {
+          "deviation_formula_matches_grid": true,
+          "light_speed_image": "1/2",
+          "lightlike_1_0_maps_to": {
+            "u'": "1/2",
+            "uv": "3/4",
+            "v'": "3/2"
+          },
+          "maps_to_future_timelike": true,
+          "rows": [
+            {
+              "deviation": "-1/4",
+              "t": 1,
+              "u'v'": "3/4",
+              "uv": "1",
+              "x": 0
+            },
+            {
+              "deviation": "0",
+              "t": 0,
+              "u'v'": "-1",
+              "uv": "-1",
+              "x": 1
+            },
+            {
+              "deviation": "3/4",
+              "t": 1,
+              "u'v'": "3/4",
+              "uv": "0",
+              "x": 1
+            },
+            {
+              "deviation": "-3",
+              "t": 2,
+              "u'v'": "0",
+              "uv": "3",
+              "x": -1
+            }
+          ]
+        },
+        "integral_lorentz_group": {
+          "all_solutions_preserve_form_on_grid": true,
+          "bound": 2,
+          "equals_klein_four_group": true,
+          "group_closure_holds": true,
+          "solutions": [
+            [
+              [
+                -1,
+                0
+              ],
+              [
+                0,
+                -1
+              ]
+            ],
+            [
+              [
+                0,
+                -1
+              ],
+              [
+                -1,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            [
+              [
+                1,
+                0
+              ],
+              [
+                0,
+                1
+              ]
+            ]
+          ]
+        },
+        "modular_counts": {
+          "3": {
+            "anti_diagonal": 2,
+            "diagonal_unit": 2,
+            "extra": [],
+            "matches_prime_formula": true,
+            "prime_formula_2p_minus_1_times": 4,
+            "total": 4
+          },
+          "4": {
+            "anti_diagonal": 2,
+            "diagonal_unit": 2,
+            "extra": [],
+            "matches_prime_formula": null,
+            "prime_formula_2p_minus_1_times": null,
+            "total": 4
+          },
+          "5": {
+            "anti_diagonal": 4,
+            "diagonal_unit": 4,
+            "extra": [],
+            "matches_prime_formula": true,
+            "prime_formula_2p_minus_1_times": 8,
+            "total": 8
+          },
+          "6": {
+            "anti_diagonal": 2,
+            "diagonal_unit": 2,
+            "extra": [
+              [
+                [
+                  2,
+                  3
+                ],
+                [
+                  3,
+                  2
+                ]
+              ],
+              [
+                [
+                  3,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ]
+              ],
+              [
+                [
+                  3,
+                  4
+                ],
+                [
+                  4,
+                  3
+                ]
+              ],
+              [
+                [
+                  4,
+                  3
+                ],
+                [
+                  3,
+                  4
+                ]
+              ]
+            ],
+            "matches_prime_formula": null,
+            "prime_formula_2p_minus_1_times": null,
+            "total": 8
+          },
+          "7": {
+            "anti_diagonal": 6,
+            "diagonal_unit": 6,
+            "extra": [],
+            "matches_prime_formula": true,
+            "prime_formula_2p_minus_1_times": 12,
+            "total": 12
+          },
+          "8": {
+            "anti_diagonal": 4,
+            "diagonal_unit": 4,
+            "extra": [],
+            "matches_prime_formula": null,
+            "prime_formula_2p_minus_1_times": null,
+            "total": 8
+          },
+          "9": {
+            "anti_diagonal": 6,
+            "diagonal_unit": 6,
+            "extra": [],
+            "matches_prime_formula": null,
+            "prime_formula_2p_minus_1_times": null,
+            "total": 12
+          }
+        },
+        "sublattice_image": {
+          "all_ok": true,
+          "rows": [
+            {
+              "bijective_on_grid": true,
+              "image_in_pZ_x_qZ": true,
+              "p": 2,
+              "q": 3
+            },
+            {
+              "bijective_on_grid": true,
+              "image_in_pZ_x_qZ": true,
+              "p": 3,
+              "q": 2
+            },
+            {
+              "bijective_on_grid": true,
+              "image_in_pZ_x_qZ": true,
+              "p": 2,
+              "q": 1
+            },
+            {
+              "bijective_on_grid": true,
+              "image_in_pZ_x_qZ": true,
+              "p": 1,
+              "q": 2
+            }
+          ]
+        }
+      },
+      "doubling_and_gap_closing": {
+        "coined_walk_rows": [
+          {
+            "c": "1",
+            "det_unit_circle_identity": true,
+            "factorization_lambda_plus_minus": true,
+            "gap_closings_zero": false,
+            "note_c_zero": null,
+            "r_minus": "1",
+            "r_plus": "1",
+            "s": "0",
+            "t": "0",
+            "unit_circle_roots": [
+              true,
+              true
+            ]
+          },
+          {
+            "c": "3/5",
+            "det_unit_circle_identity": true,
+            "factorization_lambda_plus_minus": true,
+            "gap_closings_zero": true,
+            "note_c_zero": null,
+            "r_minus": "1/3",
+            "r_plus": "3",
+            "s": "4/5",
+            "t": "1/2",
+            "unit_circle_roots": [
+              false,
+              false
+            ]
+          },
+          {
+            "c": "4/5",
+            "det_unit_circle_identity": true,
+            "factorization_lambda_plus_minus": true,
+            "gap_closings_zero": true,
+            "note_c_zero": null,
+            "r_minus": "1/2",
+            "r_plus": "2",
+            "s": "3/5",
+            "t": "1/3",
+            "unit_circle_roots": [
+              false,
+              false
+            ]
+          },
+          {
+            "c": "-3/5",
+            "det_unit_circle_identity": true,
+            "factorization_lambda_plus_minus": true,
+            "gap_closings_zero": true,
+            "note_c_zero": null,
+            "r_minus": "-1/3",
+            "r_plus": "-3",
+            "s": "4/5",
+            "t": "2",
+            "unit_circle_roots": [
+              false,
+              false
+            ]
+          },
+          {
+            "c": "0",
+            "det_unit_circle_identity": true,
+            "factorization_lambda_plus_minus": true,
+            "gap_closings_zero": true,
+            "note_c_zero": "c = 0 (t = +-1, theta_c = +-pi/2): P_lambda(z) = 2 z has no root on the unit circle, so there are 0 gap closings",
+            "r_minus": null,
+            "r_plus": null,
+            "s": "1",
+            "t": "1",
+            "unit_circle_roots": [
+              null,
+              null
+            ]
+          }
+        ],
+        "corner_counts_2_to_the_d": true,
+        "corner_tables": {
+          "d=1": {
+            "chiralities": [
+              1,
+              -1
+            ],
+            "four_component_kernel_dim_each": 4,
+            "negative_count": 1,
+            "net_chirality": 0,
+            "positive_count": 1,
+            "two_component_kernel_dim_each": 2,
+            "zero_momentum_count": 2
+          },
+          "d=2": {
+            "chiralities": [
+              1,
+              -1,
+              -1,
+              1
+            ],
+            "four_component_kernel_dim_each": 4,
+            "negative_count": 2,
+            "net_chirality": 0,
+            "positive_count": 2,
+            "two_component_kernel_dim_each": 2,
+            "zero_momentum_count": 4
+          },
+          "d=3": {
+            "chiralities": [
+              1,
+              -1,
+              -1,
+              1,
+              -1,
+              1,
+              1,
+              -1
+            ],
+            "four_component_kernel_dim_each": 4,
+            "negative_count": 4,
+            "net_chirality": 0,
+            "positive_count": 4,
+            "two_component_kernel_dim_each": 2,
+            "zero_momentum_count": 8
+          }
+        },
+        "hadamard_walk": {
+          "det": {
+            "0": "Quad(-1,0,sqrt(2))"
+          },
+          "det_U_minus_I_is_zinv_minus_z_over_sqrt2": true,
+          "det_U_plus_I_is_z_minus_zinv_over_sqrt2": true,
+          "det_equals_minus_one": true,
+          "trace": {
+            "-1": "Quad(0,-1/2,sqrt(2))",
+            "1": "Quad(0,1/2,sqrt(2))"
+          },
+          "trace_is_z_minus_zinv_over_sqrt2": true,
+          "v_minus_is_minus1_eigenvector": true,
+          "v_plus_is_plus1_eigenvector": true
+        },
+        "naive_d1_H_squared": {
+          "identity": "H^2 = (sin^2 theta_1 + m^2) I_2, det H = -(sin^2 theta_1 + m^2)",
+          "matches_sum_s_sq_plus_m_sq_times_I": true
+        },
+        "naive_d2_H_squared": {
+          "identity": "H^2 = (sin^2 theta_1 + sin^2 theta_2 + m^2) I_2",
+          "matches_sum_s_sq_plus_m_sq_times_I": true
+        },
+        "naive_d3_dirac_H_squared": {
+          "matches_sum_s_sq_plus_m_sq_times_I": true
+        },
+        "naive_d3_weyl_H_squared": {
+          "matches_sum_s_sq_times_I": true
+        },
+        "net_chirality_zero_at_m0": true,
+        "staggered_antiperiodicity": {
+          "detail": "replacing z by -z multiplies every entry of diag(z, z^{-1}) C by -1 exactly",
+          "statement": "S(theta+pi) = diag(-z, -z^{-1}) = -S(theta), so U(theta+pi) = -U(theta) for U = S C and U = C S C with any momentum-independent coin C.",
+          "verified_symbolically": true
+        },
+        "t_half_roots_match_claim": true,
+        "unit_circle_criterion": {
+          "expression": "|r_+|^2 - 1 = 2 s (1+s) / c^2",
+          "qualification": "The 'iff t = 0' statement of qca-doubling D07 holds for finite rational t; the separately declared antipodal point t = infinity (C = -I) also has |r_+| = 1 (r_+ = -1), and the lane's own table indeed lists 2 gap-closing pairs there.",
+          "t_equals_infinity_abs_r_plus_sq_minus_1": "0",
+          "t_equals_infinity_r_plus": "-1",
+          "verdict": "needs_qualification",
+          "zero_iff_t_zero_for_finite_t": true
+        },
+        "wilson_family": {
+          "d=1": {
+            "fixed_m0_r1_net_chirality": 1,
+            "fixed_m0_r1_zero_corners": 1,
+            "net_chirality_along_mass_axis": 0,
+            "rows": [
+              {
+                "K": 0,
+                "chirality_each": 1,
+                "corners": 1,
+                "mass": 0
+              },
+              {
+                "K": 1,
+                "chirality_each": -1,
+                "corners": 1,
+                "mass": -2
+              }
+            ]
+          },
+          "d=2": {
+            "fixed_m0_r1_net_chirality": 1,
+            "fixed_m0_r1_zero_corners": 1,
+            "net_chirality_along_mass_axis": 0,
+            "rows": [
+              {
+                "K": 0,
+                "chirality_each": 1,
+                "corners": 1,
+                "mass": 0
+              },
+              {
+                "K": 1,
+                "chirality_each": -1,
+                "corners": 2,
+                "mass": -2
+              },
+              {
+                "K": 2,
+                "chirality_each": 1,
+                "corners": 1,
+                "mass": -4
+              }
+            ]
+          },
+          "d=3": {
+            "fixed_m0_r1_net_chirality": 1,
+            "fixed_m0_r1_zero_corners": 1,
+            "net_chirality_along_mass_axis": 0,
+            "rows": [
+              {
+                "K": 0,
+                "chirality_each": 1,
+                "corners": 1,
+                "mass": 0
+              },
+              {
+                "K": 1,
+                "chirality_each": -1,
+                "corners": 3,
+                "mass": -2
+              },
+              {
+                "K": 2,
+                "chirality_each": 1,
+                "corners": 3,
+                "mass": -4
+              },
+              {
+                "K": 3,
+                "chirality_each": -1,
+                "corners": 1,
+                "mass": -6
+              }
+            ]
+          }
+        },
+        "wilson_fixed_m0_single_corner_net_plus_one": true,
+        "wilson_mass_axis_net_zero": true
+      },
+      "entanglement": {
+        "bell_and_qudit": {
+          "m=1": {
+            "entropy_bits": 1,
+            "flat": true,
+            "rank": 2
+          },
+          "m=2": {
+            "entropy_bits": 2,
+            "flat": true,
+            "rank": 4
+          },
+          "m=3": {
+            "entropy_bits": 3,
+            "flat": true,
+            "rank": 8
+          },
+          "m=4": {
+            "entropy_bits": 4,
+            "flat": true,
+            "rank": 16
+          },
+          "qudit_chi_3": {
+            "entropy": "log2 3",
+            "flat": true,
+            "rank": 3
+          }
+        },
+        "cluster_ring_N6_spot": {
+          "[0, 1, 2, 3]": {
+            "S_bits": 2,
+            "flattening_rank": 4
+          },
+          "[0, 1, 2]": {
+            "S_bits": 2,
+            "flattening_rank": 4
+          },
+          "[0, 1]": {
+            "S_bits": 2,
+            "flattening_rank": 4
+          },
+          "[0]": {
+            "S_bits": 1,
+            "flattening_rank": 2
+          },
+          "[1, 2]": {
+            "S_bits": 2,
+            "flattening_rank": 4
+          }
+        },
+        "cluster_state_cycle": {
+          "all_match_min_interval_2": true,
+          "checks": 322,
+          "failure_count": 0,
+          "failures": [],
+          "formula": "S(A) = min(|A|, N-|A|, 2) for proper contiguous intervals of the cycle C_N cluster state"
+        },
+        "ghz": {
+          "n=3": {
+            "S_first_qubit": 1,
+            "expected_1": true
+          },
+          "n=4": {
+            "S_first_qubit": 1,
+            "expected_1": true
+          }
+        },
+        "two_qubit_gate_operator_schmidt": {
+          "all_flat": true,
+          "cnot_rank_2": true,
+          "cz_rank_2": true,
+          "rows": {
+            "CNOT": {
+              "flat_spectrum": true,
+              "operator_schmidt_rank": 2,
+              "row_sq_norms": [
+                "2",
+                "2"
+              ]
+            },
+            "CZ": {
+              "flat_spectrum": true,
+              "operator_schmidt_rank": 2,
+              "row_sq_norms": [
+                "2",
+                "2"
+              ]
+            },
+            "SWAP": {
+              "flat_spectrum": true,
+              "operator_schmidt_rank": 4,
+              "row_sq_norms": [
+                "1",
+                "1",
+                "1",
+                "1"
+              ]
+            }
+          },
+          "swap_rank_4": true
+        }
+      },
+      "gf2_bridge": {
+        "frobenius": {
+          "all_match": true,
+          "checks": 320,
+          "failures": 0,
+          "matrix_counts_match_qm_stabilizer_clifford_S04": true
+        },
+        "graph_tensors_N3": {
+          "all_cuts_lambda_2_for_90_102_150_170": true,
+          "all_three_party_cuts_lambda_2_for_90_102_150_170": true,
+          "flattening_rank_equals_2_to_r_A_all_rules": true,
+          "note": "single-site party cuts give lambda = 2 and rank 4 = 2^lambda (12 cuts for rules 90/102/150/170, matching qca-model claim 09); two-site cuts have r_A = 3, r_R = 2, lambda = 2 and rank 8",
+          "per_rule_cuts": {
+            "0": [
+              {
+                "flattening_rank": 2,
+                "lambda": 0,
+                "party": [
+                  0
+                ],
+                "r_A": 1,
+                "r_R": 2
+              },
+              {
+                "flattening_rank": 2,
+                "lambda": 0,
+                "party": [
+                  1
+                ],
+                "r_A": 1,
+                "r_R": 2
+              },
+              {
+                "flattening_rank": 2,
+                "lambda": 0,
+                "party": [
+                  2
+                ],
+                "r_A": 1,
+                "r_R": 2
+              },
+              {
+                "flattening_rank": 4,
+                "lambda": 0,
+                "party": [
+                  0,
+                  1
+                ],
+                "r_A": 2,
+                "r_R": 1
+              },
+              {
+                "flattening_rank": 4,
+                "lambda": 0,
+                "party": [
+                  1,
+                  2
+                ],
+                "r_A": 2,
+                "r_R": 1
+              },
+              {
+                "flattening_rank": 4,
+                "lambda": 0,
+                "party": [
+                  0,
+                  2
+                ],
+                "r_A": 2,
+                "r_R": 1
+              }
+            ],
+            "102": [
+              {
+                "flattening_rank": 4,
+                "lambda": 2,
+                "party": [
+                  0
+                ],
+                "r_A": 2,
+                "r_R": 3
+              },
+              {
+                "flattening_rank": 4,
+                "lambda": 2,
+                "party": [
+                  1
+                ],
+                "r_A": 2,
+                "r_R": 3
+              },
+              {
+                "flattening_rank": 4,
+                "lambda": 2,
+                "party": [
+                  2
+                ],
+                "r_A": 2,
+                "r_R": 3
+              },
+              {
+                "flattening_rank": 8,
+                "lambda": 2,
+                "party": [
+                  0,
+                  1
+                ],
+                "r_A": 3,
+                "r_R": 2
+              },
+              {
+                "flattening_rank": 8,
+                "lambda": 2,
+                "party": [
+                  1,
+                  2
+                ],
+                "r_A": 3,
+                "r_R": 2
+              },
+              {
+                "flattening_rank": 8,
+                "lambda": 2,
+                "party": [
+                  0,
+                  2
+                ],
+                "r_A": 3,
+                "r_R": 2
+              }
+            ],
+            "150": [
+              {
+                "flattening_rank": 4,
+                "lambda": 2,
+                "party": [
+                  0
+                ],
+                "r_A": 2,
+                "r_R": 3
+              },
+              {
+                "flattening_rank": 4,
+                "lambda": 2,
+                "party": [
+                  1
+                ],
+                "r_A": 2,
+                "r_R": 3
+              },
+              {
+                "flattening_rank": 4,
+                "lambda": 2,
+                "party": [
+                  2
+                ],
+                "r_A": 2,
+                "r_R": 3
+              },
+              {
+                "flattening_rank": 8,
+                "lambda": 2,
+                "party": [
+                  0,
+                  1
+                ],
+                "r_A": 3,
+                "r_R": 2
+              },
+              {
+                "flattening_rank": 8,
+                "lambda": 2,
+                "party": [
+                  1,
+                  2
+                ],
+                "r_A": 3,
+                "r_R": 2
+              },
+              {
+                "flattening_rank": 8,
+                "lambda": 2,
+                "party": [
+                  0,
+                  2
+                ],
+                "r_A": 3,
+                "r_R": 2
+              }
+            ],
+            "170": [
+              {
+                "flattening_rank": 4,
+                "lambda": 2,
+                "party": [
+                  0
+                ],
+                "r_A": 2,
+                "r_R": 3
+              },
+              {
+                "flattening_rank": 4,
+                "lambda": 2,
+                "party": [
+                  1
+                ],
+                "r_A": 2,
+                "r_R": 3
+              },
+              {
+                "flattening_rank": 4,
+                "lambda": 2,
+                "party": [
+                  2
+                ],
+                "r_A": 2,
+                "r_R": 3
+              },
+              {
+                "flattening_rank": 8,
+                "lambda": 2,
+                "party": [
+                  0,
+                  1
+                ],
+                "r_A": 3,
+                "r_R": 2
+              },
+              {
+                "flattening_rank": 8,
+                "lambda": 2,
+                "party": [
+                  1,
+                  2
+                ],
+                "r_A": 3,
+                "r_R": 2
+              },
+              {
+                "flattening_rank": 8,
+                "lambda": 2,
+                "party": [
+                  0,
+                  2
+                ],
+                "r_A": 3,
+                "r_R": 2
+              }
+            ],
+            "204": [
+              {
+                "flattening_rank": 2,
+                "lambda": 0,
+                "party": [
+                  0
+                ],
+                "r_A": 1,
+                "r_R": 2
+              },
+              {
+                "flattening_rank": 2,
+                "lambda": 0,
+                "party": [
+                  1
+                ],
+                "r_A": 1,
+                "r_R": 2
+              },
+              {
+                "flattening_rank": 2,
+                "lambda": 0,
+                "party": [
+                  2
+                ],
+                "r_A": 1,
+                "r_R": 2
+              },
+              {
+                "flattening_rank": 4,
+                "lambda": 0,
+                "party": [
+                  0,
+                  1
+                ],
+                "r_A": 2,
+                "r_R": 1
+              },
+              {
+                "flattening_rank": 4,
+                "lambda": 0,
+                "party": [
+                  1,
+                  2
+                ],
+                "r_A": 2,
+                "r_R": 1
+              },
+              {
+                "flattening_rank": 4,
+                "lambda": 0,
+                "party": [
+                  0,
+                  2
+                ],
+                "r_A": 2,
+                "r_R": 1
+              }
+            ],
+            "240": [
+              {
+                "flattening_rank": 2,
+                "lambda": 0,
+                "party": [
+                  0
+                ],
+                "r_A": 1,
+                "r_R": 2
+              },
+              {
+                "flattening_rank": 2,
+                "lambda": 0,
+                "party": [
+                  1
+                ],
+                "r_A": 1,
+                "r_R": 2
+              },
+              {
+                "flattening_rank": 2,
+                "lambda": 0,
+                "party": [
+                  2
+                ],
+                "r_A": 1,
+                "r_R": 2
+              },
+              {
+                "flattening_rank": 4,
+                "lambda": 0,
+                "party": [
+                  0,
+                  1
+                ],
+                "r_A": 2,
+                "r_R": 1
+              },
+              {
+                "flattening_rank": 4,
+                "lambda": 0,
+                "party": [
+                  1,
+                  2
+                ],
+                "r_A": 2,
+                "r_R": 1
+              },
+              {
+                "flattening_rank": 4,
+                "lambda": 0,
+                "party": [
+                  0,
+                  2
+                ],
+                "r_A": 2,
+                "r_R": 1
+              }
+            ],
+            "60": [
+              {
+                "flattening_rank": 4,
+                "lambda": 2,
+                "party": [
+                  0
+                ],
+                "r_A": 2,
+                "r_R": 3
+              },
+              {
+                "flattening_rank": 4,
+                "lambda": 2,
+                "party": [
+                  1
+                ],
+                "r_A": 2,
+                "r_R": 3
+              },
+              {
+                "flattening_rank": 4,
+                "lambda": 2,
+                "party": [
+                  2
+                ],
+                "r_A": 2,
+                "r_R": 3
+              },
+              {
+                "flattening_rank": 8,
+                "lambda": 2,
+                "party": [
+                  0,
+                  1
+                ],
+                "r_A": 3,
+                "r_R": 2
+              },
+              {
+                "flattening_rank": 8,
+                "lambda": 2,
+                "party": [
+                  1,
+                  2
+                ],
+                "r_A": 3,
+                "r_R": 2
+              },
+              {
+                "flattening_rank": 8,
+                "lambda": 2,
+                "party": [
+                  0,
+                  2
+                ],
+                "r_A": 3,
+                "r_R": 2
+              }
+            ],
+            "90": [
+              {
+                "flattening_rank": 4,
+                "lambda": 2,
+                "party": [
+                  0
+                ],
+                "r_A": 2,
+                "r_R": 3
+              },
+              {
+                "flattening_rank": 4,
+                "lambda": 2,
+                "party": [
+                  1
+                ],
+                "r_A": 2,
+                "r_R": 3
+              },
+              {
+                "flattening_rank": 4,
+                "lambda": 2,
+                "party": [
+                  2
+                ],
+                "r_A": 2,
+                "r_R": 3
+              },
+              {
+                "flattening_rank": 8,
+                "lambda": 2,
+                "party": [
+                  0,
+                  1
+                ],
+                "r_A": 3,
+                "r_R": 2
+              },
+              {
+                "flattening_rank": 8,
+                "lambda": 2,
+                "party": [
+                  1,
+                  2
+                ],
+                "r_A": 3,
+                "r_R": 2
+              },
+              {
+                "flattening_rank": 8,
+                "lambda": 2,
+                "party": [
+                  0,
+                  2
+                ],
+                "r_A": 3,
+                "r_R": 2
+              }
+            ]
+          },
+          "r_A_2_r_R_3_for_90_102_170_single_site_cuts": true,
+          "single_site_cut_count_for_90_102_150_170": 12
+        },
+        "observability_rank": {
+          "all_match": true,
+          "checks": 448,
+          "failures": [],
+          "formula": "r(w,T) = min(w, (a+c)T + 2) with the w=1 special case min(w, 1 if w==1 else 2) when a=c=0",
+          "matrix_counts_match_qm_stabilizer_clifford_S03": true
+        },
+        "structural_vs_exact_cone": {
+          "equal": 280,
+          "formula_W_struct": "min(w, 2(T+1))",
+          "matches_entanglement_geometry_EG_03_counts": true,
+          "rows": 384,
+          "strict": 104
+        }
+      },
+      "light_cone_and_nosignal": {
+        "nonlocal_gate_support_violation": {
+          "declared_r1_cone": [
+            0,
+            1,
+            4
+          ],
+          "gate": "SWAP(0,3) on ring Z_5",
+          "gate_radius_diameter": 2,
+          "support_of_X0": [
+            3
+          ],
+          "violates_r1_cone": true
+        },
+        "nosignal_witnesses": {
+          "convention_changes_rational": true,
+          "local_after_X3": "337/625",
+          "local_after_under_site0_MSB_convention": "16/25",
+          "local_before": "337/625",
+          "local_before_under_site0_MSB_convention": "16/25",
+          "matches_claim_16_over_25_to_9_over_25": true,
+          "matches_claim_337_over_625": true,
+          "matches_claim_delta_minus_7_over_25": true,
+          "nonlocal_after_X3": "9/25",
+          "nonlocal_before": "16/25",
+          "nonlocal_delta": "-7/25"
+        },
+        "overlapping_layer_witness": {
+          "cone_r1_depth1": [
+            0,
+            1
+          ],
+          "declared_gate_radius": 1,
+          "finding": "With two overlapping radius-1 gates in one 'layer' the support of X_0 reaches site 2, distance 2 > r*D = 1.  The light-cone bound needs the pairwise-disjoint layer hypothesis and the sequential depth (here 2 gates, not 1 layer).",
+          "inside_cone": false,
+          "layer": [
+            [
+              "CNOT",
+              [
+                0,
+                1
+              ]
+            ],
+            [
+              "CNOT",
+              [
+                1,
+                2
+              ]
+            ]
+          ],
+          "support_of_X0": [
+            0,
+            1,
+            2
+          ],
+          "verdict": "needs_qualification"
+        },
+        "spacelike_commutator_local": {
+          "claim_zero_commutator": true,
+          "commutes_with_X3": true,
+          "phi_1_of_Z0_support": [
+            0
+          ]
+        },
+        "spacelike_commutator_nonlocal": {
+          "claim_nonzero_commutator": true,
+          "commutes_with_X3": false,
+          "phi_1_of_Z0_support": [
+            0,
+            3
+          ]
+        },
+        "support_containment": {
+          "all_inside_cone": true,
+          "checks": 432,
+          "failure_count": 0,
+          "failures": [],
+          "radius_convention": "gate radius = support diameter (2-site NN gate -> r = 1)"
+        },
+        "tightness_witness": {
+          "heisenberg_witness": {
+            "distance": 2,
+            "start": 1,
+            "support": [
+              3
+            ]
+          },
+          "layers": [
+            [
+              [
+                "SWAP",
+                [
+                  0,
+                  1
+                ]
+              ],
+              [
+                "SWAP",
+                [
+                  2,
+                  3
+                ]
+              ]
+            ],
+            [
+              [
+                "SWAP",
+                [
+                  1,
+                  2
+                ]
+              ],
+              [
+                "SWAP",
+                [
+                  3,
+                  4
+                ]
+              ]
+            ]
+          ],
+          "note": "Heisenberg propagation runs opposite to Schroedinger propagation; start site chosen to realise the maximal displacement",
+          "r_times_D": 2,
+          "tight": true
+        }
+      },
+      "naive_finite_difference": {
+        "C13_x_pi_counterexample": {
+          "exact_witness": "4 * sin(pi/2)^2 = 4; sin(pi)^2 = 0",
+          "finding": "C13 (and the lane's results.json central_difference_kg.exact_point_x_pi) states that at x = pi the central-difference Klein-Gordon scheme has y^2 = mu^2. Exact value: y(pi)^2 = mu^2 + 4 sin^2(pi/2) = mu^2 + 4, not mu^2.",
+          "scope": "The refutation conclusion (no match with the Lorentz quadratic form mu^2 + pi^2) is unaffected: mu^2 + 4 != mu^2 + pi^2 since pi^2 > 9 > 4.",
+          "verdict": "counterexample_found"
+        },
+        "central_difference_kg": {
+          "claim_says_mu_sq": false,
+          "taylor": {
+            "x^2": "1",
+            "x^4": "-1/12",
+            "x^6": "1/360",
+            "x^8": "-1/20160"
+          },
+          "taylor_matches_claim": true,
+          "y_pi_sq_minus_mu_sq": "4"
+        },
+        "forward_difference_weyl": {
+          "claim_says_mu_sq": true,
+          "taylor": {
+            "x^2": "1",
+            "x^4": "-1/3",
+            "x^6": "2/45"
+          },
+          "taylor_matches_claim": true,
+          "y_pi_sq_minus_mu_sq": "0"
+        },
+        "qca_bench_QB_06_naive_schemes": {
+          "naive_fd_derivative_1d_doublers_n_minus_1": 1,
+          "naive_fd_derivative_1d_zero_count": 2,
+          "naive_fd_derivative_1d_zero_momenta": [
+            0,
+            1
+          ],
+          "naive_fd_dirac_1d_doublers_n_minus_1": 1,
+          "naive_fd_dirac_1d_kernel_dim_at_zero": 2,
+          "naive_fd_dirac_1d_zero_momenta": [
+            0,
+            1
+          ],
+          "naive_fd_dirac_2d_corners": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "naive_fd_dirac_2d_doublers_n_minus_1": 3,
+          "naive_fd_laplacian_1d_doublers_n_minus_1": 0,
+          "naive_fd_laplacian_1d_zero_momenta": [
+            0
+          ]
+        },
+        "quarter_laplacian_weyl": {
+          "matches_claim": true,
+          "x4_coefficient": "-1/12"
+        }
+      },
+      "obstruction_rederivation": {
+        "C08_Delta_series": {
+          "x^1_const": {
+            "claimed": "-1",
+            "match": true,
+            "recomputed": "-1"
+          },
+          "x^1_y0_coeff": {
+            "claimed": "3/8",
+            "match": true,
+            "recomputed": "3/8"
+          },
+          "x^3_const": {
+            "claimed": "9/128",
+            "match": true,
+            "recomputed": "9/128"
+          },
+          "x^3_y0_coeff": {
+            "claimed": "-43/1024",
+            "match": true,
+            "recomputed": "-43/1024"
+          },
+          "x^5_const": {
+            "claimed": "-387/32768",
+            "match": true,
+            "recomputed": "-387/32768"
+          },
+          "x^5_y0_coeff": {
+            "claimed": "8221/1310720",
+            "match": true,
+            "recomputed": "8221/1310720"
+          }
+        },
+        "C09_boost_residual": {
+          "leading_coeff_2mnu_minus_nu2_y0": true,
+          "x^1_rational_part": {
+            "claimed": "24/25",
+            "match": true,
+            "recomputed": "24/25"
+          },
+          "x^1_y0_coeff": "-9/25",
+          "x^1_y0_coeff_claim": "-9/25",
+          "x^3_rational_part": {
+            "claimed": "-3/25",
+            "match": true,
+            "recomputed": "-3/25"
+          },
+          "x^3_y0_coeff": "3/50",
+          "x^3_y0_coeff_claim": "3/50",
+          "x^5_rational_part": "7/6400",
+          "x^5_y0_coeff": "-3/1000"
+        },
+        "C10_c4_nonvanishing": {
+          "c4_const": "9/256",
+          "c4_y0_coeff": "-43/2048",
+          "massless_mu_zero_symbol": "diag(z, z^{-1}) with eigenvalues e^{+-i x}, y = +-x exactly",
+          "matches_claim": true,
+          "y0_transcendental": "e^{i y0} = cos y0 + i sin y0 = -7/25 + (24/25) i is algebraic with y0 != 0, so y0 is transcendental (Lindemann-Weierstrass); hence c4 != 0 exactly"
+        },
+        "C11_discrete_symmetry": {
+          "c_equals_nu2_a_over_s1": "Quad(0,25/41,sqrt(369/625))",
+          "cos_y0": "-7/25",
+          "cos_y1": "-16/25",
+          "only_solution_M_zero": true,
+          "s1_squared_equals_1_minus_mu4": true,
+          "sin_y0": "24/25",
+          "sin_y0_nonzero": true,
+          "slope_at_0": "0 (exact: nu^2 sin x / sin y(x) vanishes at x=0)",
+          "slope_pi2_squared": {
+            "claimed": "9/41",
+            "match": true,
+            "recomputed": "9/41"
+          },
+          "step4_forces_c_zero": true,
+          "y0_and_y1_nonzero": true
+        },
+        "C12_finite_dimensional_triviality": {
+          "general_argument": "For a common eigenvector v of P and H (exists since [P,H]=0 and both Hermitian), <v|[K,H]|v> = 0 gives i<v|P|v> = 0, and <v|[K,P]|v> = 0 gives i<v|H|v>/c^2 = 0; hence every joint eigenvalue of P and H is 0, so P = H = 0.",
+          "matrices_scanned": 81,
+          "nonzero_P_or_H_solutions": 0,
+          "solutions_found": 81,
+          "trivial_only": true
+        },
+        "O1_net_chirality": {
+          "general_argument": "Sign-changing simple zeros of a continuous periodic function come in pairs, so sum sign(h'(theta_*)) = 0; this holds for the naive family and fails for Wilson at m=0 because H4 (constant mass coefficient) is dropped.",
+          "naive_d1_chiralities": [
+            1,
+            -1
+          ],
+          "naive_d1_net_chirality": 0,
+          "naive_d1_net_zero": true,
+          "naive_d1_zero_momenta": [
+            0,
+            1
+          ],
+          "wilson_d1_chiralities": [
+            1
+          ],
+          "wilson_d1_m0_r1_zero_indices": [
+            0
+          ],
+          "wilson_d1_net_chirality": 1,
+          "wilson_single_corner_net_plus_one": true
+        }
+      },
+      "qca_doubling_D08_joint_expansion": {
+        "claimed_formula": "omega^2 tau^2 = theta_c^2 + (k a)^2 - (1/3) theta_c^2 (k a)^2 + O(6)",
+        "exact_terms_total_degree_le_4": {
+          "k^2": "1",
+          "theta^2": "1",
+          "theta^2 k^2": "-1/3"
+        },
+        "fixed_theta_coefficient_series": {
+          "theta^0": "1",
+          "theta^2": "-1/3",
+          "theta^4": "-1/45",
+          "theta^6": "-2/945"
+        },
+        "observed": true,
+        "qualification": "The displayed expression is a joint total-degree expansion in (theta_c, k a): the coefficient of (k a)^2 at FIXED theta_c is theta_c*cot(theta_c) = 1 - theta_c^2/3 - theta_c^4/45 - 2 theta_c^6/945 - ... , not 1.  'O(6)' must be read as total degree 6 in (theta_c, k a).",
+        "verdict": "needs_qualification",
+        "witness": "At cos theta_c = 3/5 the k^2 coefficient is (3/4)*arccos(3/5) ~ 0.69547 (transcendental), which lies strictly between the joint expansion's 1 - theta_c^2/3 ~ 0.71335 and 0, and is not 1."
+      },
+      "relativistic_objects_band_bounds": {
+        "both_match": true,
+        "strict_bound_reason": "1 - cos^2 t cos^2 k - cos^2 t sin^2 k = sin^2 t = 16/25 > 0 (exact)",
+        "v_g_sq_over_c2_at_cosk_3over5": {
+          "claimed": "9/34",
+          "match": true,
+          "recomputed": "9/34"
+        },
+        "v_g_sq_over_c2_supremum": {
+          "claimed": "9/25",
+          "match": true,
+          "recomputed": "9/25"
+        }
+      },
+      "scaling_and_boost": {
+        "boost_residual_first_nonzero": {
+          "claim_degree4_coeff_3_over_32": true,
+          "coefficient": "3/32",
+          "degree": 4,
+          "next": [
+            [
+              6,
+              "-3/512"
+            ],
+            [
+              8,
+              "21/102400"
+            ]
+          ]
+        },
+        "per_q": {
+          "3/4": {
+            "beta": "3/5",
+            "f_eps1_matches_gamma": true,
+            "f_eps3": "-3/40",
+            "f_eps3_matches_minus_q2_over_6gamma": true,
+            "gamma": "5/4",
+            "x_eps0_matches_beta": true,
+            "x_eps2": "-41/250",
+            "x_eps2_claim": "-41/250",
+            "x_eps2_matches_claim": true
+          },
+          "35/12": {
+            "beta": "35/37",
+            "f_eps1_matches_gamma": true,
+            "f_eps3": "-1225/2664",
+            "f_eps3_matches_minus_q2_over_6gamma": true,
+            "gamma": "37/12",
+            "x_eps0_matches_beta": true,
+            "x_eps2": "-52955/303918",
+            "x_eps2_claim": "-52955/303918",
+            "x_eps2_matches_claim": true
+          },
+          "4/3": {
+            "beta": "4/5",
+            "f_eps1_matches_gamma": true,
+            "f_eps3": "-8/45",
+            "f_eps3_matches_minus_q2_over_6gamma": true,
+            "gamma": "5/3",
+            "x_eps0_matches_beta": true,
+            "x_eps2": "-68/375",
+            "x_eps2_claim": "-68/375",
+            "x_eps2_matches_claim": true
+          }
+        },
+        "q_3over4_energy_eps3": {
+          "claimed": "-3/40",
+          "match": true,
+          "recomputed": "-3/40"
+        },
+        "q_3over4_velocity_eps2": {
+          "claimed": "-41/250",
+          "match": true,
+          "recomputed": "-41/250"
+        },
+        "two_boost_composition": {
+          "a1": "-68/375",
+          "a12": "-52955/303918",
+          "a2": "-41/250",
+          "beta1": "4/5",
+          "beta12": "35/37",
+          "beta2": "3/5",
+          "composition_exact_relativistic": true,
+          "difference": "-23884/253265",
+          "matches_minus_23884_over_253265": true,
+          "matches_minus_3283_over_41070": true,
+          "propagated_eps2_correction": "-3283/41070"
+        }
+      },
+      "single_coin_dispersion": {
+        "DIA_03_all_match": true,
+        "DIA_03_extra_terms_through_total_degree_8": {},
+        "g_all_match": true,
+        "g_series": {
+          "k^2": {
+            "claimed": "3/8",
+            "match": true,
+            "recomputed": "3/8"
+          },
+          "k^4": {
+            "claimed": "-43/512",
+            "match": true,
+            "recomputed": "-43/512"
+          },
+          "k^6": {
+            "claimed": "8221/245760",
+            "match": true,
+            "recomputed": "8221/245760"
+          },
+          "k^8": {
+            "claimed": "-3822463/220200960",
+            "match": true,
+            "recomputed": "-3822463/220200960"
+          }
+        },
+        "group_velocity_series": {
+          "k^1": {
+            "claimed": "3/4",
+            "match": true,
+            "recomputed": "3/4"
+          },
+          "k^3": {
+            "claimed": "-43/128",
+            "match": true,
+            "recomputed": "-43/128"
+          },
+          "k^5": {
+            "claimed": "8221/40960",
+            "match": true,
+            "recomputed": "8221/40960"
+          },
+          "k^7": {
+            "claimed": "-3822463/27525120",
+            "match": true,
+            "recomputed": "-3822463/27525120"
+          }
+        },
+        "qca_dirac_DIA_03_F_series": {
+          "y^0z^1": {
+            "claimed": "1",
+            "match": true,
+            "recomputed": "1"
+          },
+          "y^1z^0": {
+            "claimed": "1",
+            "match": true,
+            "recomputed": "1"
+          },
+          "y^1z^1": {
+            "claimed": "-1/3",
+            "match": true,
+            "recomputed": "-1/3"
+          },
+          "y^1z^2": {
+            "claimed": "-1/45",
+            "match": true,
+            "recomputed": "-1/45"
+          },
+          "y^1z^3": {
+            "claimed": "-2/945",
+            "match": true,
+            "recomputed": "-2/945"
+          },
+          "y^2z^1": {
+            "claimed": "-1/45",
+            "match": true,
+            "recomputed": "-1/45"
+          },
+          "y^2z^2": {
+            "claimed": "4/945",
+            "match": true,
+            "recomputed": "4/945"
+          },
+          "y^3z^1": {
+            "claimed": "-2/945",
+            "match": true,
+            "recomputed": "-2/945"
+          }
+        },
+        "vg_all_match": true
+      },
+      "split_step_family": {
+        "C04_all_match": true,
+        "C04_bivariate_series": {
+          "mu^0x^2": {
+            "claimed": "1",
+            "match": true,
+            "recomputed": "1"
+          },
+          "mu^2x^0": {
+            "claimed": "4",
+            "match": true,
+            "recomputed": "4"
+          },
+          "mu^2x^2": {
+            "claimed": "-1/3",
+            "match": true,
+            "recomputed": "-1/3"
+          },
+          "mu^2x^4": {
+            "claimed": "-1/180",
+            "match": true,
+            "recomputed": "-1/180"
+          },
+          "mu^2x^6": {
+            "claimed": "-1/7560",
+            "match": true,
+            "recomputed": "-1/7560"
+          },
+          "mu^4x^0": {
+            "claimed": "4/3",
+            "match": true,
+            "recomputed": "4/3"
+          },
+          "mu^4x^2": {
+            "claimed": "-2/15",
+            "match": true,
+            "recomputed": "-2/15"
+          },
+          "mu^4x^4": {
+            "claimed": "-1/1260",
+            "match": true,
+            "recomputed": "-1/1260"
+          },
+          "mu^6x^0": {
+            "claimed": "32/45",
+            "match": true,
+            "recomputed": "32/45"
+          },
+          "mu^6x^2": {
+            "claimed": "-8/105",
+            "match": true,
+            "recomputed": "-8/105"
+          },
+          "mu^8x^0": {
+            "claimed": "16/35",
+            "match": true,
+            "recomputed": "16/35"
+          }
+        },
+        "C04_extra_terms": {},
+        "C05_remainder_chain": {
+          "3_over_4_le_49_over_64": true,
+          "F_disk": "29569/40000",
+          "F_disk_equals_29569_over_40000": true,
+          "F_disk_lt_3_over_4": true,
+          "M_G_le_11449_over_2500": true,
+          "arcsin_7_8_le_107_over_100": true,
+          "sinh_half_lt_21_over_40": true,
+          "two_M_G": "11449/1250",
+          "two_M_G_le_10": true
+        },
+        "C06_constant": {
+          "C6_claim": "761580037/8847360",
+          "C_E": "10338817/1769472",
+          "C_sin_truncation": "32/135",
+          "C_tail": "80",
+          "sum": "761580037/8847360",
+          "sum_equals_C6": true
+        },
+        "c2_c4_c6_identities": {
+          "c2_ok": true,
+          "c4_ok": true,
+          "c6_ok": true
+        },
+        "r_all_match": true,
+        "r_series": {
+          "x^10": {
+            "claimed": "3186307321/162349763788800",
+            "match": true,
+            "recomputed": "3186307321/162349763788800"
+          },
+          "x^12": {
+            "claimed": "-4178362872883/1371530804487782400",
+            "match": true,
+            "recomputed": "-4178362872883/1371530804487782400"
+          },
+          "x^2": {
+            "claimed": "3/16",
+            "match": true,
+            "recomputed": "3/16"
+          },
+          "x^4": {
+            "claimed": "-43/4096",
+            "match": true,
+            "recomputed": "-43/4096"
+          },
+          "x^6": {
+            "claimed": "8221/7864320",
+            "match": true,
+            "recomputed": "8221/7864320"
+          },
+          "x^8": {
+            "claimed": "-3822463/28185722880",
+            "match": true,
+            "recomputed": "-3822463/28185722880"
+          }
+        }
+      },
+      "symbol_spot_certificates": {
+        "qca_dirac_DIA_01": {
+          "all_ok": true,
+          "identity": "U(k)=diag(e^{-ik},e^{ik})(cos theta I - i sin theta sigma_x); U^dag U = I, det = 1, tr = 2 cos theta cos k",
+          "per_root": {
+            "-1": {
+              "det_is_one": true,
+              "trace_is_c_times_z_plus_zinv": true,
+              "unitary": true
+            },
+            "1": {
+              "det_is_one": true,
+              "trace_is_c_times_z_plus_zinv": true,
+              "unitary": true
+            },
+            "i": {
+              "det_is_one": true,
+              "trace_is_c_times_z_plus_zinv": true,
+              "unitary": true
+            },
+            "i_conj": {
+              "det_is_one": true,
+              "trace_is_c_times_z_plus_zinv": true,
+              "unitary": true
+            }
+          }
+        },
+        "qca_dirac_DIA_08_weyl_corners": {
+          "corners": [
+            {
+              "U2_is_scalar_sign": 1,
+              "expected_sign": 1,
+              "jacobian_det": "1",
+              "k": [
+                0,
+                0
+              ]
+            },
+            {
+              "U2_is_scalar_sign": -1,
+              "expected_sign": -1,
+              "jacobian_det": "1",
+              "k": [
+                1,
+                0
+              ]
+            },
+            {
+              "U2_is_scalar_sign": -1,
+              "expected_sign": -1,
+              "jacobian_det": "1",
+              "k": [
+                0,
+                1
+              ]
+            },
+            {
+              "U2_is_scalar_sign": 1,
+              "expected_sign": 1,
+              "jacobian_det": "1",
+              "k": [
+                1,
+                1
+              ]
+            }
+          ],
+          "doubling_corner_count": 4,
+          "jacobian_det_one_at_all_corners": true,
+          "pattern_plus_minus_minus_plus": true
+        },
+        "qca_model_claim_03_eigenvalues": {
+          "all_ok": true,
+          "per_root": {
+            "-1": {
+              "claimed_eigenvalues_satisfy_charpoly": true,
+              "determinant": "1+0i",
+              "eigenvalues_distinct": true,
+              "trace": "-6/5+0i"
+            },
+            "1": {
+              "claimed_eigenvalues_satisfy_charpoly": true,
+              "determinant": "1+0i",
+              "eigenvalues_distinct": true,
+              "trace": "6/5+0i"
+            },
+            "i": {
+              "claimed_eigenvalues_satisfy_charpoly": true,
+              "determinant": "1+0i",
+              "eigenvalues_distinct": true,
+              "trace": "0+0i"
+            }
+          }
+        }
+      }
+    },
+    "schema_compliance": {
+      "checks": 220,
+      "deviations": [
+        {
+          "check": "manifest_lane_field_matches_claims_owner",
+          "detail": "manifest='round10_sr_discrete_boost' claims_owner='round10-sr-discrete-boost'",
+          "lane": "round10_sr_discrete_boost"
+        },
+        {
+          "check": "source_map_records_init_py",
+          "detail": "[]",
+          "lane": "round10_sr_continuum_limit"
+        },
+        {
+          "check": "source_map_records_init_py",
+          "detail": "[]",
+          "lane": "round10_qca_dirac"
+        },
+        {
+          "check": "manifest_lane_field_matches_claims_owner",
+          "detail": "manifest='round10_qca_entanglement_geometry' claims_owner='round10-qca-entanglement-geometry'",
+          "lane": "round10_qca_entanglement_geometry"
+        },
+        {
+          "check": "source_map_names_a_core_module",
+          "detail": "['algebras.py', 'checks.py', 'dispersion.py', 'fields.py', 'observables.py', 'panel.py', 'primitives.py']",
+          "lane": "round10_qca_bench"
+        },
+        {
+          "check": "manifest_lane_field_matches_claims_owner",
+          "detail": "manifest='round10_qca_bench' claims_owner='round10-qca-bench'",
+          "lane": "round10_qca_bench"
+        }
+      ],
+      "failures": 6,
+      "lanes": {
+        "round10_qca_bench": {
+          "checks": [
+            {
+              "detail": "experiments/round10_qca_bench/manifest.json",
+              "name": "manifest_parses",
+              "ok": true
+            },
+            {
+              "detail": "missing=[]",
+              "name": "manifest_required_keys",
+              "ok": true
+            },
+            {
+              "detail": "data/results.json",
+              "name": "results_file_is_data_results_json",
+              "ok": true
+            },
+            {
+              "detail": "experiments/round10_qca_bench/data/results.json",
+              "name": "results_exists_and_sha_matches",
+              "ok": true
+            },
+            {
+              "detail": "inconsistent=[]",
+              "name": "source_sha256_all_files_match",
+              "ok": true
+            },
+            {
+              "detail": "missing=[] impl_modules=7",
+              "name": "source_map_covers_implementation_run_all_notes_claims_test",
+              "ok": true
+            },
+            {
+              "detail": "['algebras.py', 'checks.py', 'dispersion.py', 'fields.py', 'observables.py', 'panel.py', 'primitives.py']",
+              "name": "source_map_names_a_core_module",
+              "ok": false
+            },
+            {
+              "detail": "id\tclaim\tstatus\tevidence\tsource\tassumptions\tstrongest_object",
+              "name": "claims_header_exact_9_columns",
+              "ok": true
+            },
+            {
+              "detail": "rows=11",
+              "name": "claims_rows_have_9_fields",
+              "ok": true
+            },
+            {
+              "detail": "empty=[]",
+              "name": "claims_required_fields_nonempty",
+              "ok": true
+            },
+            {
+              "detail": "bad=[]",
+              "name": "claims_statuses_allowed",
+              "ok": true
+            },
+            {
+              "detail": "dups=[]",
+              "name": "claims_ids_unique",
+              "ok": true
+            },
+            {
+              "detail": "prefixed=[]",
+              "name": "claims_ids_unprefixed",
+              "ok": true
+            },
+            {
+              "detail": "['round10-qca-bench']",
+              "name": "claims_owner_canonical",
+              "ok": true
+            },
+            {
+              "detail": "['10']",
+              "name": "claims_round_is_10",
+              "ok": true
+            },
+            {
+              "detail": "tests/test_round10_qca_bench.py",
+              "name": "test_file_exists",
+              "ok": true
+            },
+            {
+              "detail": "python3 -m experiments.round10_qca_bench.run_all",
+              "name": "run_all_command_matches_module_path",
+              "ok": true
+            },
+            {
+              "detail": "[]",
+              "name": "assumption_identifiers_resolve",
+              "ok": true
+            },
+            {
+              "detail": "manifest='round10_qca_bench' claims_owner='round10-qca-bench'",
+              "name": "manifest_lane_field_matches_claims_owner",
+              "ok": false
+            },
+            {
+              "detail": "['experiments/round10_qca_bench/__init__.py']",
+              "name": "source_map_records_init_py",
+              "ok": true
+            }
+          ],
+          "claim_count": 11,
+          "failures": [
+            "source_map_names_a_core_module",
+            "manifest_lane_field_matches_claims_owner"
+          ],
+          "manifest_lane_field": "round10_qca_bench",
+          "source_entries": 12,
+          "status_counts": {
+            "proved": 11
+          }
+        },
+        "round10_qca_dirac": {
+          "checks": [
+            {
+              "detail": "experiments/round10_qca_dirac/manifest.json",
+              "name": "manifest_parses",
+              "ok": true
+            },
+            {
+              "detail": "missing=[]",
+              "name": "manifest_required_keys",
+              "ok": true
+            },
+            {
+              "detail": "data/results.json",
+              "name": "results_file_is_data_results_json",
+              "ok": true
+            },
+            {
+              "detail": "experiments/round10_qca_dirac/data/results.json",
+              "name": "results_exists_and_sha_matches",
+              "ok": true
+            },
+            {
+              "detail": "inconsistent=[]",
+              "name": "source_sha256_all_files_match",
+              "ok": true
+            },
+            {
+              "detail": "missing=[] impl_modules=2",
+              "name": "source_map_covers_implementation_run_all_notes_claims_test",
+              "ok": true
+            },
+            {
+              "detail": "['core.py', 'exact.py']",
+              "name": "source_map_names_a_core_module",
+              "ok": true
+            },
+            {
+              "detail": "id\tclaim\tstatus\tevidence\tsource\tassumptions\tstrongest_object",
+              "name": "claims_header_exact_9_columns",
+              "ok": true
+            },
+            {
+              "detail": "rows=15",
+              "name": "claims_rows_have_9_fields",
+              "ok": true
+            },
+            {
+              "detail": "empty=[]",
+              "name": "claims_required_fields_nonempty",
+              "ok": true
+            },
+            {
+              "detail": "bad=[]",
+              "name": "claims_statuses_allowed",
+              "ok": true
+            },
+            {
+              "detail": "dups=[]",
+              "name": "claims_ids_unique",
+              "ok": true
+            },
+            {
+              "detail": "prefixed=[]",
+              "name": "claims_ids_unprefixed",
+              "ok": true
+            },
+            {
+              "detail": "['round10-qca-dirac']",
+              "name": "claims_owner_canonical",
+              "ok": true
+            },
+            {
+              "detail": "['10']",
+              "name": "claims_round_is_10",
+              "ok": true
+            },
+            {
+              "detail": "tests/test_round10_qca_dirac.py",
+              "name": "test_file_exists",
+              "ok": true
+            },
+            {
+              "detail": "python3 -m experiments.round10_qca_dirac.run_all",
+              "name": "run_all_command_matches_module_path",
+              "ok": true
+            },
+            {
+              "detail": "[]",
+              "name": "assumption_identifiers_resolve",
+              "ok": true
+            },
+            {
+              "detail": "manifest='round10-qca-dirac' claims_owner='round10-qca-dirac'",
+              "name": "manifest_lane_field_matches_claims_owner",
+              "ok": true
+            },
+            {
+              "detail": "[]",
+              "name": "source_map_records_init_py",
+              "ok": false
+            }
+          ],
+          "claim_count": 15,
+          "failures": [
+            "source_map_records_init_py"
+          ],
+          "manifest_lane_field": "round10-qca-dirac",
+          "source_entries": 6,
+          "status_counts": {
+            "proved": 15
+          }
+        },
+        "round10_qca_doubling": {
+          "checks": [
+            {
+              "detail": "experiments/round10_qca_doubling/manifest.json",
+              "name": "manifest_parses",
+              "ok": true
+            },
+            {
+              "detail": "missing=[]",
+              "name": "manifest_required_keys",
+              "ok": true
+            },
+            {
+              "detail": "data/results.json",
+              "name": "results_file_is_data_results_json",
+              "ok": true
+            },
+            {
+              "detail": "experiments/round10_qca_doubling/data/results.json",
+              "name": "results_exists_and_sha_matches",
+              "ok": true
+            },
+            {
+              "detail": "inconsistent=[]",
+              "name": "source_sha256_all_files_match",
+              "ok": true
+            },
+            {
+              "detail": "missing=[] impl_modules=1",
+              "name": "source_map_covers_implementation_run_all_notes_claims_test",
+              "ok": true
+            },
+            {
+              "detail": "['core.py']",
+              "name": "source_map_names_a_core_module",
+              "ok": true
+            },
+            {
+              "detail": "id\tclaim\tstatus\tevidence\tsource\tassumptions\tstrongest_object",
+              "name": "claims_header_exact_9_columns",
+              "ok": true
+            },
+            {
+              "detail": "rows=14",
+              "name": "claims_rows_have_9_fields",
+              "ok": true
+            },
+            {
+              "detail": "empty=[]",
+              "name": "claims_required_fields_nonempty",
+              "ok": true
+            },
+            {
+              "detail": "bad=[]",
+              "name": "claims_statuses_allowed",
+              "ok": true
+            },
+            {
+              "detail": "dups=[]",
+              "name": "claims_ids_unique",
+              "ok": true
+            },
+            {
+              "detail": "prefixed=[]",
+              "name": "claims_ids_unprefixed",
+              "ok": true
+            },
+            {
+              "detail": "['round10-qca-doubling']",
+              "name": "claims_owner_canonical",
+              "ok": true
+            },
+            {
+              "detail": "['10']",
+              "name": "claims_round_is_10",
+              "ok": true
+            },
+            {
+              "detail": "tests/test_round10_qca_doubling.py",
+              "name": "test_file_exists",
+              "ok": true
+            },
+            {
+              "detail": "python3 -m experiments.round10_qca_doubling.run_all",
+              "name": "run_all_command_matches_module_path",
+              "ok": true
+            },
+            {
+              "detail": "[]",
+              "name": "assumption_identifiers_resolve",
+              "ok": true
+            },
+            {
+              "detail": "manifest='round10-qca-doubling' claims_owner='round10-qca-doubling'",
+              "name": "manifest_lane_field_matches_claims_owner",
+              "ok": true
+            },
+            {
+              "detail": "['experiments/round10_qca_doubling/__init__.py']",
+              "name": "source_map_records_init_py",
+              "ok": true
+            }
+          ],
+          "claim_count": 14,
+          "failures": [],
+          "manifest_lane_field": "round10-qca-doubling",
+          "source_entries": 6,
+          "status_counts": {
+            "numerically supported": 1,
+            "proved": 12,
+            "refuted": 1
+          }
+        },
+        "round10_qca_entanglement_geometry": {
+          "checks": [
+            {
+              "detail": "experiments/round10_qca_entanglement_geometry/manifest.json",
+              "name": "manifest_parses",
+              "ok": true
+            },
+            {
+              "detail": "missing=[]",
+              "name": "manifest_required_keys",
+              "ok": true
+            },
+            {
+              "detail": "data/results.json",
+              "name": "results_file_is_data_results_json",
+              "ok": true
+            },
+            {
+              "detail": "experiments/round10_qca_entanglement_geometry/data/results.json",
+              "name": "results_exists_and_sha_matches",
+              "ok": true
+            },
+            {
+              "detail": "inconsistent=[]",
+              "name": "source_sha256_all_files_match",
+              "ok": true
+            },
+            {
+              "detail": "missing=[] impl_modules=1",
+              "name": "source_map_covers_implementation_run_all_notes_claims_test",
+              "ok": true
+            },
+            {
+              "detail": "['core.py']",
+              "name": "source_map_names_a_core_module",
+              "ok": true
+            },
+            {
+              "detail": "id\tclaim\tstatus\tevidence\tsource\tassumptions\tstrongest_object",
+              "name": "claims_header_exact_9_columns",
+              "ok": true
+            },
+            {
+              "detail": "rows=9",
+              "name": "claims_rows_have_9_fields",
+              "ok": true
+            },
+            {
+              "detail": "empty=[]",
+              "name": "claims_required_fields_nonempty",
+              "ok": true
+            },
+            {
+              "detail": "bad=[]",
+              "name": "claims_statuses_allowed",
+              "ok": true
+            },
+            {
+              "detail": "dups=[]",
+              "name": "claims_ids_unique",
+              "ok": true
+            },
+            {
+              "detail": "prefixed=[]",
+              "name": "claims_ids_unprefixed",
+              "ok": true
+            },
+            {
+              "detail": "['round10-qca-entanglement-geometry']",
+              "name": "claims_owner_canonical",
+              "ok": true
+            },
+            {
+              "detail": "['10']",
+              "name": "claims_round_is_10",
+              "ok": true
+            },
+            {
+              "detail": "tests/test_round10_qca_entanglement_geometry.py",
+              "name": "test_file_exists",
+              "ok": true
+            },
+            {
+              "detail": "python3 -m experiments.round10_qca_entanglement_geometry.run_all",
+              "name": "run_all_command_matches_module_path",
+              "ok": true
+            },
+            {
+              "detail": "[]",
+              "name": "assumption_identifiers_resolve",
+              "ok": true
+            },
+            {
+              "detail": "manifest='round10_qca_entanglement_geometry' claims_owner='round10-qca-entanglement-geometry'",
+              "name": "manifest_lane_field_matches_claims_owner",
+              "ok": false
+            },
+            {
+              "detail": "['experiments/round10_qca_entanglement_geometry/__init__.py']",
+              "name": "source_map_records_init_py",
+              "ok": true
+            }
+          ],
+          "claim_count": 9,
+          "failures": [
+            "manifest_lane_field_matches_claims_owner"
+          ],
+          "manifest_lane_field": "round10_qca_entanglement_geometry",
+          "source_entries": 6,
+          "status_counts": {
+            "proved": 9
+          }
+        },
+        "round10_qca_model": {
+          "checks": [
+            {
+              "detail": "experiments/round10_qca_model/manifest.json",
+              "name": "manifest_parses",
+              "ok": true
+            },
+            {
+              "detail": "missing=[]",
+              "name": "manifest_required_keys",
+              "ok": true
+            },
+            {
+              "detail": "data/results.json",
+              "name": "results_file_is_data_results_json",
+              "ok": true
+            },
+            {
+              "detail": "experiments/round10_qca_model/data/results.json",
+              "name": "results_exists_and_sha_matches",
+              "ok": true
+            },
+            {
+              "detail": "inconsistent=[]",
+              "name": "source_sha256_all_files_match",
+              "ok": true
+            },
+            {
+              "detail": "missing=[] impl_modules=1",
+              "name": "source_map_covers_implementation_run_all_notes_claims_test",
+              "ok": true
+            },
+            {
+              "detail": "['core.py']",
+              "name": "source_map_names_a_core_module",
+              "ok": true
+            },
+            {
+              "detail": "id\tclaim\tstatus\tevidence\tsource\tassumptions\tstrongest_object",
+              "name": "claims_header_exact_9_columns",
+              "ok": true
+            },
+            {
+              "detail": "rows=12",
+              "name": "claims_rows_have_9_fields",
+              "ok": true
+            },
+            {
+              "detail": "empty=[]",
+              "name": "claims_required_fields_nonempty",
+              "ok": true
+            },
+            {
+              "detail": "bad=[]",
+              "name": "claims_statuses_allowed",
+              "ok": true
+            },
+            {
+              "detail": "dups=[]",
+              "name": "claims_ids_unique",
+              "ok": true
+            },
+            {
+              "detail": "prefixed=[]",
+              "name": "claims_ids_unprefixed",
+              "ok": true
+            },
+            {
+              "detail": "['round10-qca-model']",
+              "name": "claims_owner_canonical",
+              "ok": true
+            },
+            {
+              "detail": "['10']",
+              "name": "claims_round_is_10",
+              "ok": true
+            },
+            {
+              "detail": "tests/test_round10_qca_model.py",
+              "name": "test_file_exists",
+              "ok": true
+            },
+            {
+              "detail": "python3 -m experiments.round10_qca_model.run_all",
+              "name": "run_all_command_matches_module_path",
+              "ok": true
+            },
+            {
+              "detail": "[]",
+              "name": "assumption_identifiers_resolve",
+              "ok": true
+            },
+            {
+              "detail": "manifest='round10-qca-model' claims_owner='round10-qca-model'",
+              "name": "manifest_lane_field_matches_claims_owner",
+              "ok": true
+            },
+            {
+              "detail": "['experiments/round10_qca_model/__init__.py']",
+              "name": "source_map_records_init_py",
+              "ok": true
+            }
+          ],
+          "claim_count": 12,
+          "failures": [],
+          "manifest_lane_field": "round10-qca-model",
+          "source_entries": 6,
+          "status_counts": {
+            "proved": 12
+          }
+        },
+        "round10_qca_nosignal": {
+          "checks": [
+            {
+              "detail": "experiments/round10_qca_nosignal/manifest.json",
+              "name": "manifest_parses",
+              "ok": true
+            },
+            {
+              "detail": "missing=[]",
+              "name": "manifest_required_keys",
+              "ok": true
+            },
+            {
+              "detail": "data/results.json",
+              "name": "results_file_is_data_results_json",
+              "ok": true
+            },
+            {
+              "detail": "experiments/round10_qca_nosignal/data/results.json",
+              "name": "results_exists_and_sha_matches",
+              "ok": true
+            },
+            {
+              "detail": "inconsistent=[]",
+              "name": "source_sha256_all_files_match",
+              "ok": true
+            },
+            {
+              "detail": "missing=[] impl_modules=1",
+              "name": "source_map_covers_implementation_run_all_notes_claims_test",
+              "ok": true
+            },
+            {
+              "detail": "['core.py']",
+              "name": "source_map_names_a_core_module",
+              "ok": true
+            },
+            {
+              "detail": "id\tclaim\tstatus\tevidence\tsource\tassumptions\tstrongest_object",
+              "name": "claims_header_exact_9_columns",
+              "ok": true
+            },
+            {
+              "detail": "rows=9",
+              "name": "claims_rows_have_9_fields",
+              "ok": true
+            },
+            {
+              "detail": "empty=[]",
+              "name": "claims_required_fields_nonempty",
+              "ok": true
+            },
+            {
+              "detail": "bad=[]",
+              "name": "claims_statuses_allowed",
+              "ok": true
+            },
+            {
+              "detail": "dups=[]",
+              "name": "claims_ids_unique",
+              "ok": true
+            },
+            {
+              "detail": "prefixed=[]",
+              "name": "claims_ids_unprefixed",
+              "ok": true
+            },
+            {
+              "detail": "['round10-qca-nosignal']",
+              "name": "claims_owner_canonical",
+              "ok": true
+            },
+            {
+              "detail": "['10']",
+              "name": "claims_round_is_10",
+              "ok": true
+            },
+            {
+              "detail": "tests/test_round10_qca_nosignal.py",
+              "name": "test_file_exists",
+              "ok": true
+            },
+            {
+              "detail": "python3 -m experiments.round10_qca_nosignal.run_all",
+              "name": "run_all_command_matches_module_path",
+              "ok": true
+            },
+            {
+              "detail": "[]",
+              "name": "assumption_identifiers_resolve",
+              "ok": true
+            },
+            {
+              "detail": "manifest='round10-qca-nosignal' claims_owner='round10-qca-nosignal'",
+              "name": "manifest_lane_field_matches_claims_owner",
+              "ok": true
+            },
+            {
+              "detail": "['experiments/round10_qca_nosignal/__init__.py']",
+              "name": "source_map_records_init_py",
+              "ok": true
+            }
+          ],
+          "claim_count": 9,
+          "failures": [],
+          "manifest_lane_field": "round10-qca-nosignal",
+          "source_entries": 6,
+          "status_counts": {
+            "proved": 9
+          }
+        },
+        "round10_qm_hilbert_born": {
+          "checks": [
+            {
+              "detail": "experiments/round10_qm_hilbert_born/manifest.json",
+              "name": "manifest_parses",
+              "ok": true
+            },
+            {
+              "detail": "missing=[]",
+              "name": "manifest_required_keys",
+              "ok": true
+            },
+            {
+              "detail": "data/results.json",
+              "name": "results_file_is_data_results_json",
+              "ok": true
+            },
+            {
+              "detail": "experiments/round10_qm_hilbert_born/data/results.json",
+              "name": "results_exists_and_sha_matches",
+              "ok": true
+            },
+            {
+              "detail": "inconsistent=[]",
+              "name": "source_sha256_all_files_match",
+              "ok": true
+            },
+            {
+              "detail": "missing=[] impl_modules=1",
+              "name": "source_map_covers_implementation_run_all_notes_claims_test",
+              "ok": true
+            },
+            {
+              "detail": "['core.py']",
+              "name": "source_map_names_a_core_module",
+              "ok": true
+            },
+            {
+              "detail": "id\tclaim\tstatus\tevidence\tsource\tassumptions\tstrongest_object",
+              "name": "claims_header_exact_9_columns",
+              "ok": true
+            },
+            {
+              "detail": "rows=16",
+              "name": "claims_rows_have_9_fields",
+              "ok": true
+            },
+            {
+              "detail": "empty=[]",
+              "name": "claims_required_fields_nonempty",
+              "ok": true
+            },
+            {
+              "detail": "bad=[]",
+              "name": "claims_statuses_allowed",
+              "ok": true
+            },
+            {
+              "detail": "dups=[]",
+              "name": "claims_ids_unique",
+              "ok": true
+            },
+            {
+              "detail": "prefixed=[]",
+              "name": "claims_ids_unprefixed",
+              "ok": true
+            },
+            {
+              "detail": "['round10-qm-hilbert-born']",
+              "name": "claims_owner_canonical",
+              "ok": true
+            },
+            {
+              "detail": "['10']",
+              "name": "claims_round_is_10",
+              "ok": true
+            },
+            {
+              "detail": "tests/test_round10_qm_hilbert_born.py",
+              "name": "test_file_exists",
+              "ok": true
+            },
+            {
+              "detail": "python3 -m experiments.round10_qm_hilbert_born.run_all",
+              "name": "run_all_command_matches_module_path",
+              "ok": true
+            },
+            {
+              "detail": "[]",
+              "name": "assumption_identifiers_resolve",
+              "ok": true
+            },
+            {
+              "detail": "manifest='round10-qm-hilbert-born' claims_owner='round10-qm-hilbert-born'",
+              "name": "manifest_lane_field_matches_claims_owner",
+              "ok": true
+            },
+            {
+              "detail": "['experiments/round10_qm_hilbert_born/__init__.py']",
+              "name": "source_map_records_init_py",
+              "ok": true
+            }
+          ],
+          "claim_count": 16,
+          "failures": [],
+          "manifest_lane_field": "round10-qm-hilbert-born",
+          "source_entries": 6,
+          "status_counts": {
+            "independently reproduced": 1,
+            "proved": 15
+          }
+        },
+        "round10_qm_stabilizer_clifford": {
+          "checks": [
+            {
+              "detail": "experiments/round10_qm_stabilizer_clifford/manifest.json",
+              "name": "manifest_parses",
+              "ok": true
+            },
+            {
+              "detail": "missing=[]",
+              "name": "manifest_required_keys",
+              "ok": true
+            },
+            {
+              "detail": "data/results.json",
+              "name": "results_file_is_data_results_json",
+              "ok": true
+            },
+            {
+              "detail": "experiments/round10_qm_stabilizer_clifford/data/results.json",
+              "name": "results_exists_and_sha_matches",
+              "ok": true
+            },
+            {
+              "detail": "inconsistent=[]",
+              "name": "source_sha256_all_files_match",
+              "ok": true
+            },
+            {
+              "detail": "missing=[] impl_modules=1",
+              "name": "source_map_covers_implementation_run_all_notes_claims_test",
+              "ok": true
+            },
+            {
+              "detail": "['core.py']",
+              "name": "source_map_names_a_core_module",
+              "ok": true
+            },
+            {
+              "detail": "id\tclaim\tstatus\tevidence\tsource\tassumptions\tstrongest_object",
+              "name": "claims_header_exact_9_columns",
+              "ok": true
+            },
+            {
+              "detail": "rows=12",
+              "name": "claims_rows_have_9_fields",
+              "ok": true
+            },
+            {
+              "detail": "empty=[]",
+              "name": "claims_required_fields_nonempty",
+              "ok": true
+            },
+            {
+              "detail": "bad=[]",
+              "name": "claims_statuses_allowed",
+              "ok": true
+            },
+            {
+              "detail": "dups=[]",
+              "name": "claims_ids_unique",
+              "ok": true
+            },
+            {
+              "detail": "prefixed=[]",
+              "name": "claims_ids_unprefixed",
+              "ok": true
+            },
+            {
+              "detail": "['round10-qm-stabilizer-clifford']",
+              "name": "claims_owner_canonical",
+              "ok": true
+            },
+            {
+              "detail": "['10']",
+              "name": "claims_round_is_10",
+              "ok": true
+            },
+            {
+              "detail": "tests/test_round10_qm_stabilizer_clifford.py",
+              "name": "test_file_exists",
+              "ok": true
+            },
+            {
+              "detail": "python3 -m experiments.round10_qm_stabilizer_clifford.run_all",
+              "name": "run_all_command_matches_module_path",
+              "ok": true
+            },
+            {
+              "detail": "[]",
+              "name": "assumption_identifiers_resolve",
+              "ok": true
+            },
+            {
+              "detail": "manifest='round10-qm-stabilizer-clifford' claims_owner='round10-qm-stabilizer-clifford'",
+              "name": "manifest_lane_field_matches_claims_owner",
+              "ok": true
+            },
+            {
+              "detail": "['experiments/round10_qm_stabilizer_clifford/__init__.py']",
+              "name": "source_map_records_init_py",
+              "ok": true
+            }
+          ],
+          "claim_count": 12,
+          "failures": [],
+          "manifest_lane_field": "round10-qm-stabilizer-clifford",
+          "source_entries": 6,
+          "status_counts": {
+            "independently reproduced": 2,
+            "numerically supported": 1,
+            "proved": 9
+          }
+        },
+        "round10_relativistic_objects": {
+          "checks": [
+            {
+              "detail": "experiments/round10_relativistic_objects/manifest.json",
+              "name": "manifest_parses",
+              "ok": true
+            },
+            {
+              "detail": "missing=[]",
+              "name": "manifest_required_keys",
+              "ok": true
+            },
+            {
+              "detail": "data/results.json",
+              "name": "results_file_is_data_results_json",
+              "ok": true
+            },
+            {
+              "detail": "experiments/round10_relativistic_objects/data/results.json",
+              "name": "results_exists_and_sha_matches",
+              "ok": true
+            },
+            {
+              "detail": "inconsistent=[]",
+              "name": "source_sha256_all_files_match",
+              "ok": true
+            },
+            {
+              "detail": "missing=[] impl_modules=1",
+              "name": "source_map_covers_implementation_run_all_notes_claims_test",
+              "ok": true
+            },
+            {
+              "detail": "['core.py']",
+              "name": "source_map_names_a_core_module",
+              "ok": true
+            },
+            {
+              "detail": "id\tclaim\tstatus\tevidence\tsource\tassumptions\tstrongest_object",
+              "name": "claims_header_exact_9_columns",
+              "ok": true
+            },
+            {
+              "detail": "rows=16",
+              "name": "claims_rows_have_9_fields",
+              "ok": true
+            },
+            {
+              "detail": "empty=[]",
+              "name": "claims_required_fields_nonempty",
+              "ok": true
+            },
+            {
+              "detail": "bad=[]",
+              "name": "claims_statuses_allowed",
+              "ok": true
+            },
+            {
+              "detail": "dups=[]",
+              "name": "claims_ids_unique",
+              "ok": true
+            },
+            {
+              "detail": "prefixed=[]",
+              "name": "claims_ids_unprefixed",
+              "ok": true
+            },
+            {
+              "detail": "['round10-relativistic-objects']",
+              "name": "claims_owner_canonical",
+              "ok": true
+            },
+            {
+              "detail": "['10']",
+              "name": "claims_round_is_10",
+              "ok": true
+            },
+            {
+              "detail": "tests/test_round10_relativistic_objects.py",
+              "name": "test_file_exists",
+              "ok": true
+            },
+            {
+              "detail": "python3 -m experiments.round10_relativistic_objects.run_all",
+              "name": "run_all_command_matches_module_path",
+              "ok": true
+            },
+            {
+              "detail": "[]",
+              "name": "assumption_identifiers_resolve",
+              "ok": true
+            },
+            {
+              "detail": "manifest='round10-relativistic-objects' claims_owner='round10-relativistic-objects'",
+              "name": "manifest_lane_field_matches_claims_owner",
+              "ok": true
+            },
+            {
+              "detail": "['experiments/round10_relativistic_objects/__init__.py']",
+              "name": "source_map_records_init_py",
+              "ok": true
+            }
+          ],
+          "claim_count": 16,
+          "failures": [],
+          "manifest_lane_field": "round10-relativistic-objects",
+          "source_entries": 6,
+          "status_counts": {
+            "independently reproduced": 1,
+            "proved": 14,
+            "refuted": 1
+          }
+        },
+        "round10_sr_continuum_limit": {
+          "checks": [
+            {
+              "detail": "experiments/round10_sr_continuum_limit/manifest.json",
+              "name": "manifest_parses",
+              "ok": true
+            },
+            {
+              "detail": "missing=[]",
+              "name": "manifest_required_keys",
+              "ok": true
+            },
+            {
+              "detail": "data/results.json",
+              "name": "results_file_is_data_results_json",
+              "ok": true
+            },
+            {
+              "detail": "experiments/round10_sr_continuum_limit/data/results.json",
+              "name": "results_exists_and_sha_matches",
+              "ok": true
+            },
+            {
+              "detail": "inconsistent=[]",
+              "name": "source_sha256_all_files_match",
+              "ok": true
+            },
+            {
+              "detail": "missing=[] impl_modules=1",
+              "name": "source_map_covers_implementation_run_all_notes_claims_test",
+              "ok": true
+            },
+            {
+              "detail": "['core.py']",
+              "name": "source_map_names_a_core_module",
+              "ok": true
+            },
+            {
+              "detail": "id\tclaim\tstatus\tevidence\tsource\tassumptions\tstrongest_object",
+              "name": "claims_header_exact_9_columns",
+              "ok": true
+            },
+            {
+              "detail": "rows=14",
+              "name": "claims_rows_have_9_fields",
+              "ok": true
+            },
+            {
+              "detail": "empty=[]",
+              "name": "claims_required_fields_nonempty",
+              "ok": true
+            },
+            {
+              "detail": "bad=[]",
+              "name": "claims_statuses_allowed",
+              "ok": true
+            },
+            {
+              "detail": "dups=[]",
+              "name": "claims_ids_unique",
+              "ok": true
+            },
+            {
+              "detail": "prefixed=[]",
+              "name": "claims_ids_unprefixed",
+              "ok": true
+            },
+            {
+              "detail": "['round10-sr-continuum-limit']",
+              "name": "claims_owner_canonical",
+              "ok": true
+            },
+            {
+              "detail": "['10']",
+              "name": "claims_round_is_10",
+              "ok": true
+            },
+            {
+              "detail": "tests/test_round10_sr_continuum_limit.py",
+              "name": "test_file_exists",
+              "ok": true
+            },
+            {
+              "detail": "python3 -m experiments.round10_sr_continuum_limit.run_all",
+              "name": "run_all_command_matches_module_path",
+              "ok": true
+            },
+            {
+              "detail": "[]",
+              "name": "assumption_identifiers_resolve",
+              "ok": true
+            },
+            {
+              "detail": "manifest='round10-sr-continuum-limit' claims_owner='round10-sr-continuum-limit'",
+              "name": "manifest_lane_field_matches_claims_owner",
+              "ok": true
+            },
+            {
+              "detail": "[]",
+              "name": "source_map_records_init_py",
+              "ok": false
+            }
+          ],
+          "claim_count": 14,
+          "failures": [
+            "source_map_records_init_py"
+          ],
+          "manifest_lane_field": "round10-sr-continuum-limit",
+          "source_entries": 5,
+          "status_counts": {
+            "numerically supported": 1,
+            "proved": 13
+          }
+        },
+        "round10_sr_discrete_boost": {
+          "checks": [
+            {
+              "detail": "experiments/round10_sr_discrete_boost/manifest.json",
+              "name": "manifest_parses",
+              "ok": true
+            },
+            {
+              "detail": "missing=[]",
+              "name": "manifest_required_keys",
+              "ok": true
+            },
+            {
+              "detail": "data/results.json",
+              "name": "results_file_is_data_results_json",
+              "ok": true
+            },
+            {
+              "detail": "experiments/round10_sr_discrete_boost/data/results.json",
+              "name": "results_exists_and_sha_matches",
+              "ok": true
+            },
+            {
+              "detail": "inconsistent=[]",
+              "name": "source_sha256_all_files_match",
+              "ok": true
+            },
+            {
+              "detail": "missing=[] impl_modules=1",
+              "name": "source_map_covers_implementation_run_all_notes_claims_test",
+              "ok": true
+            },
+            {
+              "detail": "['core.py']",
+              "name": "source_map_names_a_core_module",
+              "ok": true
+            },
+            {
+              "detail": "id\tclaim\tstatus\tevidence\tsource\tassumptions\tstrongest_object",
+              "name": "claims_header_exact_9_columns",
+              "ok": true
+            },
+            {
+              "detail": "rows=14",
+              "name": "claims_rows_have_9_fields",
+              "ok": true
+            },
+            {
+              "detail": "empty=[]",
+              "name": "claims_required_fields_nonempty",
+              "ok": true
+            },
+            {
+              "detail": "bad=[]",
+              "name": "claims_statuses_allowed",
+              "ok": true
+            },
+            {
+              "detail": "dups=[]",
+              "name": "claims_ids_unique",
+              "ok": true
+            },
+            {
+              "detail": "prefixed=[]",
+              "name": "claims_ids_unprefixed",
+              "ok": true
+            },
+            {
+              "detail": "['round10-sr-discrete-boost']",
+              "name": "claims_owner_canonical",
+              "ok": true
+            },
+            {
+              "detail": "['10']",
+              "name": "claims_round_is_10",
+              "ok": true
+            },
+            {
+              "detail": "tests/test_round10_sr_discrete_boost.py",
+              "name": "test_file_exists",
+              "ok": true
+            },
+            {
+              "detail": "python3 -m experiments.round10_sr_discrete_boost.run_all",
+              "name": "run_all_command_matches_module_path",
+              "ok": true
+            },
+            {
+              "detail": "[]",
+              "name": "assumption_identifiers_resolve",
+              "ok": true
+            },
+            {
+              "detail": "manifest='round10_sr_discrete_boost' claims_owner='round10-sr-discrete-boost'",
+              "name": "manifest_lane_field_matches_claims_owner",
+              "ok": false
+            },
+            {
+              "detail": "['experiments/round10_sr_discrete_boost/__init__.py']",
+              "name": "source_map_records_init_py",
+              "ok": true
+            }
+          ],
+          "claim_count": 14,
+          "failures": [
+            "manifest_lane_field_matches_claims_owner"
+          ],
+          "manifest_lane_field": "round10_sr_discrete_boost",
+          "source_entries": 6,
+          "status_counts": {
+            "proved": 14
+          }
+        }
+      },
+      "notes": "Read-only audit.  'manifest_lane_field_matches_claims_owner' and 'source_map_records_init_py' are hygiene checks beyond the hard brief contract; failures there are recorded as deviations, not as contract violations.",
+      "required_claims_header": "id\tclaim\tstatus\tevidence\tsource\tassumptions\tstrongest_objection\towner\tround"
+    }
+  },
+  "totals": {
+    "axiom_adjudicated_findings": 4,
+    "axiom_disclaimer_matches": 10,
+    "axiom_overclaim_candidates": 0,
+    "boost_residual_degree4_3_over_32": true,
+    "cone_counts_match": true,
+    "convention_anchor_missing": 0,
+    "convention_witness_count": 8,
+    "cross_lane_items": 8,
+    "doubling_identities_all_match": true,
+    "frobenius_all_match": true,
+    "ledger_counterexamples": 1,
+    "ledger_entries": 20,
+    "ledger_needs_qualification": 19,
+    "light_cone_all_inside": true,
+    "nosignal_values_match": true,
+    "obstruction_rederivation_ok": true,
+    "rank_formula_all_match": true,
+    "scaling_claims_match": true,
+    "schema_checks": 220,
+    "schema_failures": 6,
+    "single_coin_all_match": true,
+    "split_step_all_match": true,
+    "symbol_spot_certificates_ok": true,
+    "two_boost_composition_match": true
+  },
+  "verdict_ledger": {
+    "counterexample_count": 1,
+    "entries": [
+      {
+        "area": "rederivation",
+        "detail": "C13 (and the lane's results.json central_difference_kg.exact_point_x_pi) states that at x = pi the central-difference Klein-Gordon scheme has y^2 = mu^2. Exact value: y(pi)^2 = mu^2 + 4 sin^2(pi/2) = mu^2 + 4, not mu^2.",
+        "id": "L01_sr_continuum_limit_C13_x_pi_central_difference",
+        "scope": "The refutation conclusion (no match with the Lorentz quadratic form mu^2 + pi^2) is unaffected: mu^2 + 4 != mu^2 + pi^2 since pi^2 > 9 > 4.",
+        "target": "round10_sr_continuum_limit claim C13 / results.json central_difference_kg",
+        "verdict": "counterexample_found",
+        "witness": "4 * sin(pi/2)^2 = 4; sin(pi)^2 = 0"
+      },
+      {
+        "area": "rederivation",
+        "detail": "The displayed expression is a joint total-degree expansion in (theta_c, k a): the coefficient of (k a)^2 at FIXED theta_c is theta_c*cot(theta_c) = 1 - theta_c^2/3 - theta_c^4/45 - 2 theta_c^6/945 - ... , not 1.  'O(6)' must be read as total degree 6 in (theta_c, k a).",
+        "id": "L02_qca_doubling_D08_joint_expansion_reading",
+        "target": "round10_qca_doubling claim D08",
+        "verdict": "needs_qualification",
+        "witness": "At cos theta_c = 3/5 the k^2 coefficient is (3/4)*arccos(3/5) ~ 0.69547 (transcendental), which lies strictly between the joint expansion's 1 - theta_c^2/3 ~ 0.71335 and 0, and is not 1."
+      },
+      {
+        "area": "rederivation",
+        "detail": "The 'iff t = 0' statement of qca-doubling D07 holds for finite rational t; the separately declared antipodal point t = infinity (C = -I) also has |r_+| = 1 (r_+ = -1), and the lane's own table indeed lists 2 gap-closing pairs there.",
+        "id": "L03_qca_doubling_D07_unit_circle_criterion_at_t_infinity",
+        "target": "round10_qca_doubling claim D07",
+        "verdict": "needs_qualification",
+        "witness": "t = infinity: r_+ = -1, |r_+|^2 - 1 = 0"
+      },
+      {
+        "area": "rederivation",
+        "detail": "With two overlapping radius-1 gates in one 'layer' the support of X_0 reaches site 2, distance 2 > r*D = 1.  The light-cone bound needs the pairwise-disjoint layer hypothesis and the sequential depth (here 2 gates, not 1 layer).",
+        "id": "L04_qca_nosignal_layer_hypothesis_needed",
+        "target": "round10_qca_nosignal claim N02 (Theorem 1 hypotheses)",
+        "verdict": "needs_qualification",
+        "witness": "support [0, 1, 2] outside cone [0, 1]"
+      },
+      {
+        "area": "conventions",
+        "detail": "The same textual circuit does not denote the same matrix across lanes: global site order is site-0-least-significant in qca-model (TP-QCA), qca-nosignal, qca-bench and qm-stabilizer-clifford (qubit q <-> bit q), but site-0-most-significant in qm-hilbert-born; ",
+        "id": "L_conv_W1_site_and_local_gate_index_convention",
+        "target": "round10_qca_model, round10_qca_nosignal, round10_qm_hilbert_born, round10_qm_stabilizer_clifford, round10_qca_bench",
+        "verdict": "needs_qualification",
+        "witness": "{\"CNOT_0_to_1_nosignal_local_lsb_matrix\": \"[[\\\"1+0i\\\", \\\"0+0i\\\", \\\"0+0i\\\", \\\"0+0i\\\"], [\\\"0+0i\\\", \\\"0+0i\\\", \\\"0+0i\\\", \\\"1+0i\\\"], [\\\"0+0i\\\", \\\"0+0i\\\", \\\"1+0i\\\", \\\"0+0i\\\"], [\\\"0+0i\\\", \\\"1+0i\\\", \\\"0+0i\\\", \\\"0+0i\\\"]]\", \"CNOT_"
+      },
+      {
+        "area": "conventions",
+        "detail": "Lanes disagree on the sign of the momentum label attached to a plane wave: qca-model/qca-dirac/relativistic-objects/qca-bench use psi_j = z^j with z = e^{ik} (right shift eigenvalue z^{-1}); qca-doubling uses |k> = sum_n e^{-ikan}|n> (right shift eigenvalue z ",
+        "id": "L_conv_W2_fourier_momentum_label_sign",
+        "target": "round10_qca_model, round10_qca_dirac, round10_relativistic_objects, round10_qca_bench, round10_qca_doubling",
+        "verdict": "needs_qualification",
+        "witness": "{\"right_shift_symbol_at_z_eq_i_model_psi_j_eq_z_pow_j\": \"z^{-1} = -i (amplitude e^{+ikn})\", \"right_shift_symbol_at_z_eq_i_doubling_k_ket\": \"z = +i (amplitude e^{-ikn})\", \"product_of_the_two_symbols\": \"z^{-1} * z = 1 exac"
+      },
+      {
+        "area": "conventions",
+        "detail": "Both lanes use B(u,v) = (lambda u, v/lambda) and beta(lambda) = (lambda^2-1)/(lambda^2+1), but assign u to opposite null directions: sr-discrete-boost has u = c*t + x, relativistic-objects has u = x - c*t. Consequently the boost of a rest point carries coordin",
+        "id": "L_conv_W3_null_coordinate_sign_convention",
+        "target": "round10_sr_discrete_boost, round10_relativistic_objects",
+        "verdict": "needs_qualification",
+        "witness": "{\"lambda\": \"3\", \"beta\": \"4/5\", \"rest_point_image_velocity_sr_discrete_boost\": \"4/5\", \"rest_point_image_velocity_relativistic_objects\": \"-4/5\", \"opposite\": true, \"both_abs_equal_beta\": true}"
+      },
+      {
+        "area": "conventions",
+        "detail": "qca-nosignal declares gate radius = lattice support diameter, which equals the max displacement (+-1 per step) only for 1- and 2-site gates.  For a 3-site gate {0,1,2} the declared radius is 2 while the reachable displacement per layer is 1.",
+        "id": "L_conv_W6_gate_radius_diameter_vs_displacement",
+        "target": "round10_qca_nosignal, round10_qca_model, round10_qca_dirac",
+        "verdict": "needs_qualification",
+        "witness": "{\"sites\": [0, 1, 2], \"declared_radius_diameter\": 2, \"max_reachable_displacement_per_layer\": 1, \"diameter_exceeds_displacement\": true}"
+      },
+      {
+        "area": "conventions",
+        "detail": "Declaration families use three different shift symbols at z=i: diag(z^{-1},z) (qca-model SI-QCA, qca-dirac, relativistic-objects), diag(z,z^{-1}) (qca-doubling), and z*I_2 (qca-bench shift_d2).  Trace/dispersion formulas are therefore only comparable after an ",
+        "id": "L_conv_W8_shift_symbol_conventions",
+        "target": "round10_qca_model, round10_qca_dirac, round10_relativistic_objects, round10_qca_doubling, round10_qca_bench",
+        "verdict": "needs_qualification",
+        "witness": "{\"diag_zinv_z_at_z_eq_i\": \"[[\\\"0-1i\\\", \\\"0+0i\\\"], [\\\"0+0i\\\", \\\"0+1i\\\"]]\", \"diag_z_zinv_at_z_eq_i\": \"[[\\\"0+1i\\\", \\\"0+0i\\\"], [\\\"0+0i\\\", \\\"0-1i\\\"]]\", \"z_times_I2_at_z_eq_i\": \"[[\\\"0+1i\\\", \\\"0+0i\\\"], [\\\"0+0i\\\", \\\"0+1i\\\"]]\", \""
+      },
+      {
+        "area": "axioms",
+        "detail": "The claim text reads 'mass gap at k=0 is 2 theta/tau (continuum 2 m c^2)', which uses the identification theta = m c^2 tau/hbar declared only in DIA-04; the assumptions row of DIA-02 declares the branch and c=a/tau only.",
+        "id": "L_axiom_S1_qca_dirac_DIA-02_undeclared_mass_identification",
+        "target": "round10_qca_dirac",
+        "verdict": "needs_qualification",
+        "witness": "{\"mass_wording_in_claim\": true, \"mass_identification_in_assumptions\": false, \"assumptions\": \"principal branch Omega in [theta,pi-theta] subset (0,pi); c=a/tau\"}"
+      },
+      {
+        "area": "axioms",
+        "detail": "C04 (positive branch / analyticity), C10 (analyticity, entire symbol) and C06 (m = 2 beta/c mass relation) rely on declarations made in C02/C06 evidence rather than in their own assumptions rows.  All are declared somewhere in the lane.",
+        "id": "L_axiom_S2_sr_continuum_limit_shared_declarations_not_repeated",
+        "target": "round10_sr_continuum_limit",
+        "verdict": "needs_qualification",
+        "witness": "{\"C04_branch_in_assumptions\": false, \"C06_mass_relation_in_assumptions\": false, \"C10_analytic_in_assumptions\": false}"
+      },
+      {
+        "area": "axioms",
+        "detail": "Only a subset of the 16 rows cites the global axioms A1-A6 in their assumptions column; the rest rely on the global census in HB05.  The axioms are genuinely assumed (A4 Born is marked assumed, not derived), so this is a traceability gap, not an overclaim.",
+        "id": "L_axiom_S3_qm_hilbert_born_per_row_axiom_citations_incomplete",
+        "target": "round10_qm_hilbert_born",
+        "verdict": "needs_qualification",
+        "witness": "{\"rows_citing_A1_to_A6\": [\"HB04\", \"HB05\", \"HB06\", \"HB07\"], \"rows_total\": 16, \"rows_not_citing\": [\"HB01\", \"HB02\", \"HB03\", \"HB08\", \"HB09\", \"HB10\", \"HB11\", \"HB12\", \"HB13\", \"HB14\", \"HB15\", \"HB16\"]}"
+      },
+      {
+        "area": "axioms",
+        "detail": "Declaration / convention / bookkeeping rows carry the status label 'proved' (definitional statements are not proved theorems).  The mathematical content of those rows is fine; the label conflates assumed/declared with derived.",
+        "id": "L_axiom_S4_declarations_and_scope_rows_labelled_proved",
+        "target": "multiple",
+        "verdict": "needs_qualification",
+        "witness": "{\"rows\": [{\"lane\": \"round10_qca_model\", \"claim_id\": \"01\", \"status\": \"proved\", \"phrase_found\": true}, {\"lane\": \"round10_qca_model\", \"claim_id\": \"11\", \"status\": \"proved\", \"phrase_found\": true}, {\"lane\": \"round10_qca_model\""
+      },
+      {
+        "area": "cross_lane",
+        "detail": "identical gate lists and amplitudes give 337/625 vs 16/25 under the two declared global site orders; cross-lane transfer of exact rationals requires the order map.",
+        "id": "L_cross_X8_convention_dependent_rational",
+        "target": "the same textual local-circuit P(bit0=1) under two global site orders",
+        "verdict": "needs_qualification",
+        "witness": "{\"site0_least_significant (qca-nosignal)\": \"337/625\", \"site0_most_significant (qm-hilbert-born)\": \"16/25\", \"different\": true}"
+      },
+      {
+        "area": "schema",
+        "detail": "schema/path hygiene: manifest_lane_field_matches_claims_owner",
+        "id": "L_schema_round10_sr_discrete_boost_manifest_lane_field_matches_claims_owner",
+        "target": "round10_sr_discrete_boost",
+        "verdict": "needs_qualification",
+        "witness": "manifest='round10_sr_discrete_boost' claims_owner='round10-sr-discrete-boost'"
+      },
+      {
+        "area": "schema",
+        "detail": "schema/path hygiene: source_map_records_init_py",
+        "id": "L_schema_round10_sr_continuum_limit_source_map_records_init_py",
+        "target": "round10_sr_continuum_limit",
+        "verdict": "needs_qualification",
+        "witness": "[]"
+      },
+      {
+        "area": "schema",
+        "detail": "schema/path hygiene: source_map_records_init_py",
+        "id": "L_schema_round10_qca_dirac_source_map_records_init_py",
+        "target": "round10_qca_dirac",
+        "verdict": "needs_qualification",
+        "witness": "[]"
+      },
+      {
+        "area": "schema",
+        "detail": "schema/path hygiene: manifest_lane_field_matches_claims_owner",
+        "id": "L_schema_round10_qca_entanglement_geometry_manifest_lane_field_matches_claims_owner",
+        "target": "round10_qca_entanglement_geometry",
+        "verdict": "needs_qualification",
+        "witness": "manifest='round10_qca_entanglement_geometry' claims_owner='round10-qca-entanglement-geometry'"
+      },
+      {
+        "area": "schema",
+        "detail": "schema/path hygiene: source_map_names_a_core_module",
+        "id": "L_schema_round10_qca_bench_source_map_names_a_core_module",
+        "target": "round10_qca_bench",
+        "verdict": "needs_qualification",
+        "witness": "['algebras.py', 'checks.py', 'dispersion.py', 'fields.py', 'observables.py', 'panel.py', 'primitives.py']"
+      },
+      {
+        "area": "schema",
+        "detail": "schema/path hygiene: manifest_lane_field_matches_claims_owner",
+        "id": "L_schema_round10_qca_bench_manifest_lane_field_matches_claims_owner",
+        "target": "round10_qca_bench",
+        "verdict": "needs_qualification",
+        "witness": "manifest='round10_qca_bench' claims_owner='round10-qca-bench'"
+      }
+    ],
+    "entry_count": 20,
+    "needs_qualification_count": 19,
+    "verdict_counts": {
+      "counterexample_found": 1,
+      "needs_qualification": 19
+    }
+  }
+}

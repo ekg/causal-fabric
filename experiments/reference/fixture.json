@@ -1,0 +1,843 @@
+{
+  "conventions": {
+    "amplitude_convention": "amplitudes are exact integers/rationals where used in fixtures; Python complex is supported for Gaussian-integer checks; entropy values are exact integers when distributions are uniform on a power-of-two support",
+    "copy_tensor": "COPY_k = sum_{b in {0,1}} |b>^{otimes k}",
+    "graph_tensor": "T_F = sum_{x in GF(2)^N} |x_0,y_0>_A ... |x_{N-1},y_{N-1}>_C, amplitude 1 per x; for t=1 N=3 parties are (x0,y0),(x1,y1),(x2,y2); unnormalized",
+    "graph_tensor_legs_t1": [
+      "x0",
+      "y0",
+      "x1",
+      "y1",
+      "x2",
+      "y2"
+    ],
+    "hadamard_unnormalized": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        -1
+      ]
+    ],
+    "neighbours": "periodic ring; l = x_{i-1}, c = x_i, h = x_{i+1}; bit values are 0/1 over GF(2)",
+    "normalization": "divide graph tensor amplitudes by 2^(-N/2) only when computing entropies; N is the number of cells and norm^2 of the unnormalized graph tensor is 2^N; normalized squared Schmidt coefficients equal Gram eigenvalues divided by 2^N",
+    "party_basis_order": "local basis (first_leg, second_leg) has index 2*first+second; for t=1 party basis index = 2*x_i + y_i",
+    "party_grouping_t1": {
+      "A": [
+        "x0",
+        "y0"
+      ],
+      "B": [
+        "x1",
+        "y1"
+      ],
+      "C": [
+        "x2",
+        "y2"
+      ]
+    },
+    "rule102_local_map": "same party permutation (x_i,y_i)->(x_i,y_i XOR x_i) maps T_102 to T_170 and T_170 to T_102",
+    "rule90_local_map": "apply party permutation (x_i,y_i)->(x_i,z_i=x_i XOR y_i) at all three parties; apply unnormalized H on each x_i leg giving b_i; apply diagonal sign gate (-1)^(b0*z0) at party A; final tensor is 4 * sum_{q in {0,1}^2} |q>_A|q>_B|q>_C in party basis (b_i,z_i)",
+    "rule_encoding": "f_r(l,c,h) = (r >> (4*l + 2*c + h)) & 1",
+    "scaled_party_grouping": "for N=3t: A holds cells 0..t-1, B cells t..2t-1, C cells 2t..3t-1; each cell contributes legs (x_i, y_i) in cell order, so 2t bits per party",
+    "triangle_equality": "E = |00>+|11>; triangle tensor has legs (a_ab,a_ca,b_ab,b_bc,c_bc,c_ca) with a_ab=b_ab, b_bc=c_bc, c_ca=a_ca; swapping the two bits of party A maps it to T_170"
+  },
+  "copy_tensor_checks": {
+    "factorization": "COPY_3 on (a,b,c) equals E_{a,b} * E_{b,c} with shared b",
+    "flattening_rank_any_nontrivial_cut": 2,
+    "normalized_squared_schmidt_each": "1/2"
+  },
+  "exact_tensor_ranks_t1": {
+    "rule102_normal_form": {
+      "asymptotic_rank": "2^omega (not evaluated numerically; omega is the matrix multiplication exponent)",
+      "border_rank": 7,
+      "exact_rank": 7,
+      "lower_bound": "Winograd (1971) established rank >= 7 (cited, not re-proved here)",
+      "status": "upper bound independently verified; lower bound and border rank cited from established 2x2 results",
+      "tensor": "triangle equality pairs = 2x2 matrix multiplication tensor M_2 up to local relabeling",
+      "upper_bound": "Strassen 7-term decomposition verified exactly"
+    },
+    "rule90_normal_form": {
+      "border_rank": 4,
+      "exact_rank": 4,
+      "lower_bound": "flattening rank A|BC = 4",
+      "status": "proved in this lane by flattening rank and explicit 4-term decomposition",
+      "tensor": "GHZ_4 = sum_{q=0}^3 |q,q,q> = GHZ_2 tensor GHZ_2",
+      "upper_bound": "4 rank-one terms |q,q,q>"
+    }
+  },
+  "fixture_version": 1,
+  "rules": {
+    "102": {
+      "formula": "y_i = x_i XOR x_{i+1}",
+      "name": "Rule 102",
+      "truth_table_lch_lexicographic": [
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0
+      ]
+    },
+    "170": {
+      "formula": "y_i = x_{i+1}",
+      "name": "Rule 170",
+      "truth_table_lch_lexicographic": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ]
+    },
+    "90": {
+      "formula": "y_i = x_{i-1} XOR x_{i+1}",
+      "name": "Rule 90",
+      "truth_table_lch_lexicographic": [
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0
+      ]
+    }
+  },
+  "scaled": {
+    "examples": {
+      "1": {
+        "N": 3,
+        "explicit_formula_ok": true,
+        "frobenius_checks": {
+          "M102_equals_I_plus_St": true,
+          "M170_equals_St": true,
+          "M90_equals_Sminus_t_plus_St": true,
+          "M90_equals_St_M102": true,
+          "S_order_divides_n": true,
+          "direct_matches_matrix": true
+        },
+        "image_102_equals_block_even_parity": true,
+        "image_90_equals_block_even_parity": true,
+        "output_distinct_102": 4,
+        "output_distinct_170": 8,
+        "output_distinct_90": 4,
+        "output_entropy_bits_102": 2,
+        "output_entropy_bits_170": 3,
+        "output_entropy_bits_90": 2,
+        "output_uniform_multiplicity_170": 1,
+        "output_uniform_multiplicity_90_102": 2,
+        "party_cut_spectra": {
+          "all_entropies_equal": true,
+          "all_flat": true,
+          "all_normalized_equal": true,
+          "all_ranks_equal": true,
+          "all_scalars_equal": true,
+          "cuts": [
+            "A|BC",
+            "B|AC",
+            "C|AB"
+          ],
+          "entropy_bits_each": 2,
+          "gram_scalar_each": 2,
+          "normalized_squared_schmidt_each": "1/4",
+          "rank_each": 4,
+          "rules": [
+            90,
+            102,
+            170
+          ]
+        },
+        "shift_relation_ok": true
+      },
+      "2": {
+        "N": 6,
+        "explicit_formula_ok": true,
+        "frobenius_checks": {
+          "M102_equals_I_plus_St": true,
+          "M170_equals_St": true,
+          "M90_equals_Sminus_t_plus_St": true,
+          "M90_equals_St_M102": true,
+          "S_order_divides_n": true,
+          "direct_matches_matrix": true
+        },
+        "image_102_equals_block_even_parity": true,
+        "image_90_equals_block_even_parity": true,
+        "output_distinct_102": 16,
+        "output_distinct_170": 64,
+        "output_distinct_90": 16,
+        "output_entropy_bits_102": 4,
+        "output_entropy_bits_170": 6,
+        "output_entropy_bits_90": 4,
+        "output_uniform_multiplicity_170": 1,
+        "output_uniform_multiplicity_90_102": 4,
+        "party_cut_spectra": {
+          "all_entropies_equal": true,
+          "all_flat": true,
+          "all_normalized_equal": true,
+          "all_ranks_equal": true,
+          "all_scalars_equal": true,
+          "cuts": [
+            "A|BC",
+            "B|AC",
+            "C|AB"
+          ],
+          "entropy_bits_each": 4,
+          "gram_scalar_each": 4,
+          "normalized_squared_schmidt_each": "1/16",
+          "rank_each": 16,
+          "rules": [
+            90,
+            102,
+            170
+          ]
+        },
+        "shift_relation_ok": true
+      },
+      "4": {
+        "N": 12,
+        "explicit_formula_ok": true,
+        "frobenius_checks": {
+          "M102_equals_I_plus_St": true,
+          "M170_equals_St": true,
+          "M90_equals_Sminus_t_plus_St": true,
+          "M90_equals_St_M102": true,
+          "S_order_divides_n": true,
+          "direct_matches_matrix": true
+        },
+        "image_102_equals_block_even_parity": true,
+        "image_90_equals_block_even_parity": true,
+        "output_distinct_102": 256,
+        "output_distinct_170": 4096,
+        "output_distinct_90": 256,
+        "output_entropy_bits_102": 8,
+        "output_entropy_bits_170": 12,
+        "output_entropy_bits_90": 8,
+        "output_uniform_multiplicity_170": 1,
+        "output_uniform_multiplicity_90_102": 16,
+        "party_cut_spectra": {
+          "all_entropies_equal": true,
+          "all_flat": true,
+          "all_normalized_equal": true,
+          "all_ranks_equal": true,
+          "all_scalars_equal": true,
+          "cuts": [
+            "A|BC",
+            "B|AC",
+            "C|AB"
+          ],
+          "entropy_bits_each": 8,
+          "gram_scalar_each": 16,
+          "normalized_squared_schmidt_each": "1/256",
+          "rank_each": 256,
+          "rules": [
+            90,
+            102,
+            170
+          ]
+        },
+        "shift_relation_ok": true
+      }
+    },
+    "formula": {
+      "output_entropy_102": "2*t",
+      "output_entropy_170": "3*t",
+      "output_entropy_90": "2*t",
+      "output_multiplicity_170": "1",
+      "output_multiplicity_90_102": "2^t",
+      "party_cut_dimension": "2^(2*t)",
+      "party_cut_entropy_bits": "2*t",
+      "party_cut_gram_scalar": "2^t",
+      "party_cut_normalized_squared_each": "2^(-2*t)",
+      "party_cut_rank": "2^(2*t)"
+    },
+    "frobenius": {
+      "rule102": "M102^t = I + S^t",
+      "rule170": "M170^t = S^t",
+      "rule90": "M90^t = S^(-t) + S^t"
+    },
+    "shift": "y90 = rotate_left(y102, t); M90 = S^t M102; S^(3t) = I",
+    "t_values": [
+      1,
+      2,
+      4
+    ]
+  },
+  "t1_calibration": {
+    "output_entropy_bits_t1": {
+      "102": 2,
+      "170": 3,
+      "90": 2
+    },
+    "output_shift_t1": "evolve(x,90,1) == rotate_left(evolve(x,102,1), 1)",
+    "party_cuts_by_rule": {
+      "102": {
+        "A|BC": {
+          "dimension": 4,
+          "entropy_bits": 2,
+          "flat_gram": true,
+          "gram": [
+            [
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              2
+            ]
+          ],
+          "gram_scalar": 2,
+          "norm_squared": 8,
+          "normalized_squared_schmidt_each": "1/4",
+          "rank": 4
+        },
+        "B|AC": {
+          "dimension": 4,
+          "entropy_bits": 2,
+          "flat_gram": true,
+          "gram": [
+            [
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              2
+            ]
+          ],
+          "gram_scalar": 2,
+          "norm_squared": 8,
+          "normalized_squared_schmidt_each": "1/4",
+          "rank": 4
+        },
+        "C|AB": {
+          "dimension": 4,
+          "entropy_bits": 2,
+          "flat_gram": true,
+          "gram": [
+            [
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              2
+            ]
+          ],
+          "gram_scalar": 2,
+          "norm_squared": 8,
+          "normalized_squared_schmidt_each": "1/4",
+          "rank": 4
+        }
+      },
+      "170": {
+        "A|BC": {
+          "dimension": 4,
+          "entropy_bits": 2,
+          "flat_gram": true,
+          "gram": [
+            [
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              2
+            ]
+          ],
+          "gram_scalar": 2,
+          "norm_squared": 8,
+          "normalized_squared_schmidt_each": "1/4",
+          "rank": 4
+        },
+        "B|AC": {
+          "dimension": 4,
+          "entropy_bits": 2,
+          "flat_gram": true,
+          "gram": [
+            [
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              2
+            ]
+          ],
+          "gram_scalar": 2,
+          "norm_squared": 8,
+          "normalized_squared_schmidt_each": "1/4",
+          "rank": 4
+        },
+        "C|AB": {
+          "dimension": 4,
+          "entropy_bits": 2,
+          "flat_gram": true,
+          "gram": [
+            [
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              2
+            ]
+          ],
+          "gram_scalar": 2,
+          "norm_squared": 8,
+          "normalized_squared_schmidt_each": "1/4",
+          "rank": 4
+        }
+      },
+      "90": {
+        "A|BC": {
+          "dimension": 4,
+          "entropy_bits": 2,
+          "flat_gram": true,
+          "gram": [
+            [
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              2
+            ]
+          ],
+          "gram_scalar": 2,
+          "norm_squared": 8,
+          "normalized_squared_schmidt_each": "1/4",
+          "rank": 4
+        },
+        "B|AC": {
+          "dimension": 4,
+          "entropy_bits": 2,
+          "flat_gram": true,
+          "gram": [
+            [
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              2
+            ]
+          ],
+          "gram_scalar": 2,
+          "norm_squared": 8,
+          "normalized_squared_schmidt_each": "1/4",
+          "rank": 4
+        },
+        "C|AB": {
+          "dimension": 4,
+          "entropy_bits": 2,
+          "flat_gram": true,
+          "gram": [
+            [
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              2
+            ]
+          ],
+          "gram_scalar": 2,
+          "norm_squared": 8,
+          "normalized_squared_schmidt_each": "1/4",
+          "rank": 4
+        }
+      }
+    },
+    "party_cuts_identical_across_90_102_170": true,
+    "party_dimension": 4,
+    "rule170_entries": [
+      [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        1
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        1
+      ],
+      [
+        [
+          0,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        1
+      ],
+      [
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        1
+      ],
+      [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        1
+      ],
+      [
+        [
+          1,
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        1
+      ],
+      [
+        [
+          1,
+          1,
+          1,
+          0,
+          0,
+          1
+        ],
+        1
+      ],
+      [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        1
+      ]
+    ],
+    "rule170_triangle_matches": true,
+    "rule90_after_hadamard_entries": [
+      [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        4
+      ],
+      [
+        [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1
+        ],
+        4
+      ],
+      [
+        [
+          1,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        4
+      ],
+      [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        -4
+      ]
+    ],
+    "rule90_final_entries": [
+      [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        4
+      ],
+      [
+        [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1
+        ],
+        4
+      ],
+      [
+        [
+          1,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        4
+      ],
+      [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        4
+      ]
+    ],
+    "rule90_final_matches_scalar4_ghz2": true,
+    "rule90_final_tensor": "4 * sum_{q in {0,1}^2} |q>_A|q>_B|q>_C",
+    "rule90_ghz2_equals_two_copies_of_G": "G^{otimes 2}, G = |000>+|111>",
+    "rule90_parity_form_matches_expected": true,
+    "rule90_scalar": 4,
+    "rule90_sign_gate_entries": [
+      [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        4
+      ],
+      [
+        [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1
+        ],
+        4
+      ],
+      [
+        [
+          1,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        4
+      ],
+      [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        4
+      ]
+    ],
+    "unnormalized_norm_squared": 8
+  }
+}

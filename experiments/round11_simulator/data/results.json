@@ -1,0 +1,4540 @@
+{
+ "background_reconciliation": {
+  "rule110": {
+   "collisions_background": {
+    "L": 7,
+    "p": 14,
+    "s": 10,
+    "word": "00010011011111"
+   },
+   "matches_rule110_catalog": true,
+   "matches_vacuum_discovery": true,
+   "rule110_catalog_ether": {
+    "L": 7,
+    "p": 14,
+    "s": 10,
+    "word": "00010011011111"
+   },
+   "vacuum_discovery_rule110_ether": {
+    "discovered_L": 7,
+    "discovered_p": 14,
+    "discovered_s_raw": 10,
+    "witness_word": "00010011011111"
+   }
+  },
+  "rule184_alternating_background": {
+   "L": 2,
+   "p": 2,
+   "shift_s": 1,
+   "words": [
+    "01",
+    "10"
+   ]
+  },
+  "rule54_background": {
+   "L": 4,
+   "p": 4,
+   "pure_shift": false,
+   "words": [
+    "0001",
+    "1011",
+    "0100",
+    "1110"
+   ]
+  }
+ },
+ "caps": {
+  "cost_scaling_horizons": [
+   250,
+   500,
+   1000,
+   2000
+  ],
+  "dataset_caps": {
+   "rule110": {
+    "max_events": 64,
+    "max_horizon": 2000,
+    "max_particles": 16,
+    "max_species_width": 48,
+    "min_ring_size": 448
+   },
+   "rule184_alternating": {
+    "max_events": 64,
+    "max_horizon": 2000,
+    "max_particles": 16,
+    "max_species_width": 48,
+    "min_ring_size": 32
+   },
+   "rule54": {
+    "max_events": 64,
+    "max_horizon": 2000,
+    "max_particles": 16,
+    "max_species_width": 48,
+    "min_ring_size": 64
+   }
+  },
+  "declared_configs": [
+   {
+    "N": 1960,
+    "horizon": 1000,
+    "name": "r110_free_equal_velocity"
+   },
+   {
+    "N": 1960,
+    "horizon": 400,
+    "name": "r110_annihilation_pair"
+   },
+   {
+    "N": 1960,
+    "horizon": 400,
+    "name": "r110_emergent_pair"
+   },
+   {
+    "N": 2800,
+    "horizon": 600,
+    "name": "r110_two_annihilation_pairs"
+   },
+   {
+    "N": 2800,
+    "horizon": 500,
+    "name": "r110_emergent_plus_spectator"
+   },
+   {
+    "N": 2800,
+    "horizon": 500,
+    "name": "r110_sequence_s05_s06_s01"
+   },
+   {
+    "N": 320,
+    "horizon": 60,
+    "name": "r54_annihilation_pair"
+   },
+   {
+    "N": 320,
+    "horizon": 80,
+    "name": "r54_emergent_pair"
+   },
+   {
+    "N": 320,
+    "horizon": 120,
+    "name": "r54_free_stationary_pair"
+   },
+   {
+    "N": 80,
+    "horizon": 80,
+    "name": "r184_annihilation_pair"
+   }
+  ],
+  "failure_witnesses": [
+   {
+    "N": 1960,
+    "caps": null,
+    "horizon": 100,
+    "name": "w_uncatalogued_species"
+   },
+   {
+    "N": 1960,
+    "caps": null,
+    "horizon": 200,
+    "name": "w_uncatalogued_collision"
+   },
+   {
+    "N": 1960,
+    "caps": null,
+    "horizon": 300,
+    "name": "w_unresolved_collision"
+   },
+   {
+    "N": 1960,
+    "caps": null,
+    "horizon": 300,
+    "name": "w_overlapping_collisions"
+   },
+   {
+    "N": 28,
+    "caps": {
+     "min_ring_size": 14
+    },
+    "horizon": 100,
+    "name": "w_ring_wrap_aliasing"
+   },
+   {
+    "N": 1960,
+    "caps": {
+     "max_species_width": 30
+    },
+    "horizon": 100,
+    "name": "w_cap_species_width"
+   },
+   {
+    "N": 1960,
+    "caps": null,
+    "horizon": 5000,
+    "name": "w_cap_horizon"
+   },
+   {
+    "N": 1961,
+    "caps": null,
+    "horizon": 100,
+    "name": "w_boundary_inconsistent"
+   },
+   {
+    "N": 1960,
+    "caps": null,
+    "horizon": 100,
+    "name": "w_initial_overlap"
+   }
+  ],
+  "settle_lag": {
+   "rule110": 80,
+   "rule184_alternating": 0,
+   "rule54": 1
+  },
+  "uncatalogued_contact_clearance": {
+   "rule110": 90,
+   "rule184_alternating": 42,
+   "rule54": 42
+  }
+ },
+ "command": "python3 -m experiments.round11_simulator.run_all",
+ "config_simulations": [
+  {
+   "N": 1960,
+   "dataset": "rule110",
+   "description": "two same-velocity Rule-110 species on a large ring; no collision within horizon",
+   "horizon": 1000,
+   "initial_particles": [
+    {
+     "lab_anchor": 494,
+     "phase": 0,
+     "species_id": "R110-S05"
+    },
+    {
+     "lab_anchor": 1390,
+     "phase": 0,
+     "species_id": "R110-S06"
+    }
+   ],
+   "name": "r110_free_equal_velocity",
+   "simulator": {
+    "caps": {
+     "max_events": 64,
+     "max_horizon": 2000,
+     "max_particles": 16,
+     "max_species_width": 48,
+     "min_ring_size": 448
+    },
+    "collision_windows": [],
+    "cost": {
+     "events": 0,
+     "pair_schedules": 0,
+     "reaction_lookups": 0,
+     "segments": 1,
+     "state_advances": 0
+    },
+    "events": [],
+    "segments": [
+     {
+      "particle_count": 2,
+      "t_end": 1000,
+      "t_start": 0
+     }
+    ]
+   },
+   "trace_check": {
+    "N": 1960,
+    "checked_free_times": 1001,
+    "collision_windows": [],
+    "cost_accounting": {
+     "cost_coordinates_separate": "direct=N*T cell-rule evaluations; event_driven=counted particle-level state advances/pair schedules/reaction lookups/events/segments",
+     "direct": {
+      "cell_updates": 1960000,
+      "cells": 1960,
+      "rows": 1001,
+      "rule_evaluations": 1960000,
+      "steps": 1000
+     },
+     "direct_cell_updates_per_event_op": "1960000/1",
+     "event_driven": {
+      "events": 0,
+      "pair_schedules": 0,
+      "reaction_lookups": 0,
+      "segments": 1,
+      "state_advances": 0
+     },
+     "event_operation_count": 1
+    },
+    "dataset": "rule110",
+    "events": [],
+    "exact_full_row_agreement": true,
+    "first_mismatch": null,
+    "hashes": {
+     "direct_defect_spacetime_sha256": "8d0b74807b85fbee02be2d6f4d9cb6a2b58321e35084fcfb3d2987d437ca93be",
+     "direct_rows_sha256": [
+      "ecf2203284f8dd128f777581d0d97cb6f701380ae55573c3e3b459d1d04f23cf",
+      "bef13ab7d1e29738dd4322e89a876103c308ff072e111b1dca0d06bc5696b73b"
+     ],
+     "direct_spacetime_sha256": "4c9b24f00a47d059f075a887c190e54ad56fd21e1217e576b80bfa2dedc333c9",
+     "simulator_event_log_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "horizon": 1000,
+    "mismatch_count": 0,
+    "mismatches": [],
+    "rule": 110,
+    "sample_checks": [
+     {
+      "actual_defect_cells": 14,
+      "defect_matches_xor_of_templates": true,
+      "particle_count": 2,
+      "particle_list": [
+       {
+        "lab_anchor_mod_N": 494,
+        "phase": 0,
+        "species_id": "R110-S05"
+       },
+       {
+        "lab_anchor_mod_N": 1390,
+        "phase": 0,
+        "species_id": "R110-S06"
+       }
+      ],
+      "predicted_defect_cells": 14,
+      "t": 0,
+      "templates_pairwise_disjoint": true,
+      "window_rows_bits_checked": 19,
+      "window_rows_match": true
+     },
+     {
+      "actual_defect_cells": 8,
+      "defect_matches_xor_of_templates": true,
+      "particle_count": 2,
+      "particle_list": [
+       {
+        "lab_anchor_mod_N": 100,
+        "phase": 1,
+        "species_id": "R110-S06"
+       },
+       {
+        "lab_anchor_mod_N": 1164,
+        "phase": 1,
+        "species_id": "R110-S05"
+       }
+      ],
+      "predicted_defect_cells": 8,
+      "t": 1000,
+      "templates_pairwise_disjoint": true,
+      "window_rows_bits_checked": 12,
+      "window_rows_match": true
+     }
+    ],
+    "sample_checks_all_pass": true,
+    "skipped_window_times": 0,
+    "window_rows_all_match": true
+   }
+  },
+  {
+   "N": 1960,
+   "dataset": "rule110",
+   "description": "S05 (v=2/3) behind S01 (v=-1/2); catalogued annihilation",
+   "horizon": 400,
+   "initial_particles": [
+    {
+     "lab_anchor": 494,
+     "phase": 0,
+     "species_id": "R110-S05"
+    },
+    {
+     "lab_anchor": 614,
+     "phase": 0,
+     "species_id": "R110-S01"
+    }
+   ],
+   "name": "r110_annihilation_pair",
+   "simulator": {
+    "caps": {
+     "max_events": 64,
+     "max_horizon": 2000,
+     "max_particles": 16,
+     "max_species_width": 48,
+     "min_ring_size": 448
+    },
+    "collision_windows": [
+     [
+      97,
+      177
+     ]
+    ],
+    "cost": {
+     "events": 1,
+     "pair_schedules": 1,
+     "reaction_lookups": 1,
+     "segments": 2,
+     "state_advances": 52
+    },
+    "events": [
+     {
+      "event_index": 0,
+      "incoming": [
+       {
+        "frame_pos_mod_N": 1552,
+        "lab_anchor_mod_N": 562,
+        "phase": 1,
+        "species_id": "R110-S05"
+       },
+       {
+        "frame_pos_mod_N": 1555,
+        "lab_anchor_mod_N": 565,
+        "phase": 1,
+        "species_id": "R110-S01"
+       }
+      ],
+      "onset_conditions": 1,
+      "outcome": "annihilation",
+      "outgoing": [],
+      "settle_lag": 80,
+      "source_entries": 24,
+      "species_pair": [
+       "R110-S05",
+       "R110-S01"
+      ],
+      "t_onset": 97,
+      "t_react": 177
+     }
+    ],
+    "segments": [
+     {
+      "particle_count": 2,
+      "t_end": 96,
+      "t_start": 0
+     },
+     {
+      "particle_count": 0,
+      "t_end": 400,
+      "t_start": 177
+     }
+    ]
+   },
+   "trace_check": {
+    "N": 1960,
+    "checked_free_times": 321,
+    "collision_windows": [
+     [
+      97,
+      177
+     ]
+    ],
+    "cost_accounting": {
+     "cost_coordinates_separate": "direct=N*T cell-rule evaluations; event_driven=counted particle-level state advances/pair schedules/reaction lookups/events/segments",
+     "direct": {
+      "cell_updates": 784000,
+      "cells": 1960,
+      "rows": 401,
+      "rule_evaluations": 784000,
+      "steps": 400
+     },
+     "direct_cell_updates_per_event_op": "784000/57",
+     "event_driven": {
+      "events": 1,
+      "pair_schedules": 1,
+      "reaction_lookups": 1,
+      "segments": 2,
+      "state_advances": 52
+     },
+     "event_operation_count": 57
+    },
+    "dataset": "rule110",
+    "events": [
+     {
+      "event_index": 0,
+      "incoming": [
+       {
+        "frame_pos_mod_N": 1552,
+        "lab_anchor_mod_N": 562,
+        "phase": 1,
+        "species_id": "R110-S05"
+       },
+       {
+        "frame_pos_mod_N": 1555,
+        "lab_anchor_mod_N": 565,
+        "phase": 1,
+        "species_id": "R110-S01"
+       }
+      ],
+      "onset_conditions": 1,
+      "outcome": "annihilation",
+      "outgoing": [],
+      "settle_lag": 80,
+      "source_entries": 24,
+      "species_pair": [
+       "R110-S05",
+       "R110-S01"
+      ],
+      "t_onset": 97,
+      "t_react": 177
+     }
+    ],
+    "exact_full_row_agreement": true,
+    "first_mismatch": null,
+    "hashes": {
+     "direct_defect_spacetime_sha256": "99ee9f0b0518bd9ea3e591b25e1c4a78eb00e262b3a11d19efd8c966c8236e4e",
+     "direct_rows_sha256": [
+      "a07e14f750b30bd87dfbace97223b5f1aa2b1feeeb8f3279dffaa713590d3fef",
+      "ca19210d675062d1ff7f4ce70630e8e8e29229631409dad4e1b20f68a648b966"
+     ],
+     "direct_spacetime_sha256": "e6a30812519106855cc4a861b93e0179de2774014be594af6db83b96dd68bdc7",
+     "simulator_event_log_sha256": "c3f79a447c152a3305055399eac4f1b984275140e76fadb963218f79f4ae38a0"
+    },
+    "horizon": 400,
+    "mismatch_count": 0,
+    "mismatches": [],
+    "rule": 110,
+    "sample_checks": [
+     {
+      "actual_defect_cells": 21,
+      "defect_matches_xor_of_templates": true,
+      "particle_count": 2,
+      "particle_list": [
+       {
+        "lab_anchor_mod_N": 494,
+        "phase": 0,
+        "species_id": "R110-S05"
+       },
+       {
+        "lab_anchor_mod_N": 614,
+        "phase": 0,
+        "species_id": "R110-S01"
+       }
+      ],
+      "predicted_defect_cells": 21,
+      "t": 0,
+      "templates_pairwise_disjoint": true,
+      "window_rows_bits_checked": 31,
+      "window_rows_match": true
+     },
+     {
+      "actual_defect_cells": 21,
+      "defect_matches_xor_of_templates": true,
+      "particle_count": 2,
+      "particle_list": [
+       {
+        "lab_anchor_mod_N": 558,
+        "phase": 0,
+        "species_id": "R110-S05"
+       },
+       {
+        "lab_anchor_mod_N": 566,
+        "phase": 0,
+        "species_id": "R110-S01"
+       }
+      ],
+      "predicted_defect_cells": 21,
+      "t": 96,
+      "templates_pairwise_disjoint": true,
+      "window_rows_bits_checked": 31,
+      "window_rows_match": true
+     },
+     {
+      "actual_defect_cells": 0,
+      "defect_matches_xor_of_templates": true,
+      "particle_count": 0,
+      "particle_list": [],
+      "predicted_defect_cells": 0,
+      "t": 177,
+      "templates_pairwise_disjoint": true,
+      "window_rows_bits_checked": 0,
+      "window_rows_match": true
+     },
+     {
+      "actual_defect_cells": 0,
+      "defect_matches_xor_of_templates": true,
+      "particle_count": 0,
+      "particle_list": [],
+      "predicted_defect_cells": 0,
+      "t": 400,
+      "templates_pairwise_disjoint": true,
+      "window_rows_bits_checked": 0,
+      "window_rows_match": true
+     }
+    ],
+    "sample_checks_all_pass": true,
+    "skipped_window_times": 80,
+    "window_rows_all_match": true
+   }
+  },
+  {
+   "N": 1960,
+   "dataset": "rule110",
+   "description": "S03 (v=0) behind S01 (v=-1/2); catalogued emergent R110-N01",
+   "horizon": 400,
+   "initial_particles": [
+    {
+     "lab_anchor": 499,
+     "phase": 0,
+     "species_id": "R110-S03"
+    },
+    {
+     "lab_anchor": 600,
+     "phase": 0,
+     "species_id": "R110-S01"
+    }
+   ],
+   "name": "r110_emergent_pair",
+   "simulator": {
+    "caps": {
+     "max_events": 64,
+     "max_horizon": 2000,
+     "max_particles": 16,
+     "max_species_width": 48,
+     "min_ring_size": 448
+    },
+    "collision_windows": [
+     [
+      175,
+      255
+     ]
+    ],
+    "cost": {
+     "events": 1,
+     "pair_schedules": 1,
+     "reaction_lookups": 1,
+     "segments": 2,
+     "state_advances": 116
+    },
+    "events": [
+     {
+      "event_index": 0,
+      "incoming": [
+       {
+        "frame_pos_mod_N": 709,
+        "lab_anchor_mod_N": 499,
+        "phase": 0,
+        "species_id": "R110-S03"
+       },
+       {
+        "frame_pos_mod_N": 723,
+        "lab_anchor_mod_N": 513,
+        "phase": 3,
+        "species_id": "R110-S01"
+       }
+      ],
+      "onset_conditions": 1,
+      "outcome": "emergent",
+      "outgoing": [
+       {
+        "frame_pos_mod_N": 1859,
+        "lab_anchor_mod_N": 489,
+        "phase": 16,
+        "species_id": "R110-N01"
+       }
+      ],
+      "settle_lag": 80,
+      "source_entries": 56,
+      "species_pair": [
+       "R110-S03",
+       "R110-S01"
+      ],
+      "t_onset": 175,
+      "t_react": 255
+     }
+    ],
+    "segments": [
+     {
+      "particle_count": 2,
+      "t_end": 174,
+      "t_start": 0
+     },
+     {
+      "particle_count": 1,
+      "t_end": 400,
+      "t_start": 255
+     }
+    ]
+   },
+   "trace_check": {
+    "N": 1960,
+    "checked_free_times": 321,
+    "collision_windows": [
+     [
+      175,
+      255
+     ]
+    ],
+    "cost_accounting": {
+     "cost_coordinates_separate": "direct=N*T cell-rule evaluations; event_driven=counted particle-level state advances/pair schedules/reaction lookups/events/segments",
+     "direct": {
+      "cell_updates": 784000,
+      "cells": 1960,
+      "rows": 401,
+      "rule_evaluations": 784000,
+      "steps": 400
+     },
+     "direct_cell_updates_per_event_op": "784000/121",
+     "event_driven": {
+      "events": 1,
+      "pair_schedules": 1,
+      "reaction_lookups": 1,
+      "segments": 2,
+      "state_advances": 116
+     },
+     "event_operation_count": 121
+    },
+    "dataset": "rule110",
+    "events": [
+     {
+      "event_index": 0,
+      "incoming": [
+       {
+        "frame_pos_mod_N": 709,
+        "lab_anchor_mod_N": 499,
+        "phase": 0,
+        "species_id": "R110-S03"
+       },
+       {
+        "frame_pos_mod_N": 723,
+        "lab_anchor_mod_N": 513,
+        "phase": 3,
+        "species_id": "R110-S01"
+       }
+      ],
+      "onset_conditions": 1,
+      "outcome": "emergent",
+      "outgoing": [
+       {
+        "frame_pos_mod_N": 1859,
+        "lab_anchor_mod_N": 489,
+        "phase": 16,
+        "species_id": "R110-N01"
+       }
+      ],
+      "settle_lag": 80,
+      "source_entries": 56,
+      "species_pair": [
+       "R110-S03",
+       "R110-S01"
+      ],
+      "t_onset": 175,
+      "t_react": 255
+     }
+    ],
+    "exact_full_row_agreement": true,
+    "first_mismatch": null,
+    "hashes": {
+     "direct_defect_spacetime_sha256": "01cef6d0bbae66797c61c1f389cb934ccab94bed6f5965b54145fe0fac493fcf",
+     "direct_rows_sha256": [
+      "e8a5f81655890d98fc6f33bfeab763ac3a733dd47b8fcc06ab92e8280b664068",
+      "dc3411c2a25bce0ec3a58dc40bc9698091b805547a312b683153b535ae0a8ef3"
+     ],
+     "direct_spacetime_sha256": "1ad8929230d650cc958702050513040a2a40b62efcabfa64377d8e42b203967c",
+     "simulator_event_log_sha256": "d93b56b7cbe1432ee7b2dd8f7fe9e899805ce30403caf83ec4c05f14ecb622ba"
+    },
+    "horizon": 400,
+    "mismatch_count": 0,
+    "mismatches": [],
+    "rule": 110,
+    "sample_checks": [
+     {
+      "actual_defect_cells": 28,
+      "defect_matches_xor_of_templates": true,
+      "particle_count": 2,
+      "particle_list": [
+       {
+        "lab_anchor_mod_N": 499,
+        "phase": 0,
+        "species_id": "R110-S03"
+       },
+       {
+        "lab_anchor_mod_N": 600,
+        "phase": 0,
+        "species_id": "R110-S01"
+       }
+      ],
+      "predicted_defect_cells": 28,
+      "t": 0,
+      "templates_pairwise_disjoint": true,
+      "window_rows_bits_checked": 36,
+      "window_rows_match": true
+     },
+     {
+      "actual_defect_cells": 16,
+      "defect_matches_xor_of_templates": true,
+      "particle_count": 2,
+      "particle_list": [
+       {
+        "lab_anchor_mod_N": 498,
+        "phase": 6,
+        "species_id": "R110-S03"
+       },
+       {
+        "lab_anchor_mod_N": 512,
+        "phase": 2,
+        "species_id": "R110-S01"
+       }
+      ],
+      "predicted_defect_cells": 16,
+      "t": 174,
+      "templates_pairwise_disjoint": true,
+      "window_rows_bits_checked": 40,
+      "window_rows_match": true
+     },
+     {
+      "actual_defect_cells": 18,
+      "defect_matches_xor_of_templates": true,
+      "particle_count": 1,
+      "particle_list": [
+       {
+        "lab_anchor_mod_N": 489,
+        "phase": 16,
+        "species_id": "R110-N01"
+       }
+      ],
+      "predicted_defect_cells": 18,
+      "t": 255,
+      "templates_pairwise_disjoint": true,
+      "window_rows_bits_checked": 29,
+      "window_rows_match": true
+     },
+     {
+      "actual_defect_cells": 18,
+      "defect_matches_xor_of_templates": true,
+      "particle_count": 1,
+      "particle_list": [
+       {
+        "lab_anchor_mod_N": 448,
+        "phase": 11,
+        "species_id": "R110-N01"
+       }
+      ],
+      "predicted_defect_cells": 18,
+      "t": 400,
+      "templates_pairwise_disjoint": true,
+      "window_rows_bits_checked": 29,
+      "window_rows_match": true
+     }
+    ],
+    "sample_checks_all_pass": true,
+    "skipped_window_times": 80,
+    "window_rows_all_match": true
+   }
+  },
+  {
+   "N": 2800,
+   "dataset": "rule110",
+   "description": "two staggered independent annihilation pairs",
+   "horizon": 600,
+   "initial_particles": [
+    {
+     "lab_anchor": 494,
+     "phase": 0,
+     "species_id": "R110-S05"
+    },
+    {
+     "lab_anchor": 586,
+     "phase": 0,
+     "species_id": "R110-S01"
+    },
+    {
+     "lab_anchor": 1684,
+     "phase": 0,
+     "species_id": "R110-S06"
+    },
+    {
+     "lab_anchor": 2084,
+     "phase": 0,
+     "species_id": "R110-S01"
+    }
+   ],
+   "name": "r110_two_annihilation_pairs",
+   "simulator": {
+    "caps": {
+     "max_events": 64,
+     "max_horizon": 2000,
+     "max_particles": 16,
+     "max_species_width": 48,
+     "min_ring_size": 448
+    },
+    "collision_windows": [
+     [
+      73,
+      153
+     ],
+     [
+      333,
+      413
+     ]
+    ],
+    "cost": {
+     "events": 2,
+     "pair_schedules": 5,
+     "reaction_lookups": 5,
+     "segments": 3,
+     "state_advances": 258
+    },
+    "events": [
+     {
+      "event_index": 0,
+      "incoming": [
+       {
+        "frame_pos_mod_N": 2616,
+        "lab_anchor_mod_N": 546,
+        "phase": 1,
+        "species_id": "R110-S05"
+       },
+       {
+        "frame_pos_mod_N": 2619,
+        "lab_anchor_mod_N": 549,
+        "phase": 1,
+        "species_id": "R110-S01"
+       }
+      ],
+      "onset_conditions": 1,
+      "outcome": "annihilation",
+      "outgoing": [],
+      "settle_lag": 80,
+      "source_entries": 24,
+      "species_pair": [
+       "R110-S05",
+       "R110-S01"
+      ],
+      "t_onset": 73,
+      "t_react": 153
+     },
+     {
+      "event_index": 1,
+      "incoming": [
+       {
+        "frame_pos_mod_N": 1376,
+        "lab_anchor_mod_N": 1906,
+        "phase": 0,
+        "species_id": "R110-S06"
+       },
+       {
+        "frame_pos_mod_N": 1387,
+        "lab_anchor_mod_N": 1917,
+        "phase": 1,
+        "species_id": "R110-S01"
+       }
+      ],
+      "onset_conditions": 1,
+      "outcome": "annihilation",
+      "outgoing": [],
+      "settle_lag": 80,
+      "source_entries": 24,
+      "species_pair": [
+       "R110-S06",
+       "R110-S01"
+      ],
+      "t_onset": 333,
+      "t_react": 413
+     }
+    ],
+    "segments": [
+     {
+      "particle_count": 4,
+      "t_end": 72,
+      "t_start": 0
+     },
+     {
+      "particle_count": 2,
+      "t_end": 332,
+      "t_start": 153
+     },
+     {
+      "particle_count": 0,
+      "t_end": 600,
+      "t_start": 413
+     }
+    ]
+   },
+   "trace_check": {
+    "N": 2800,
+    "checked_free_times": 441,
+    "collision_windows": [
+     [
+      73,
+      153
+     ],
+     [
+      333,
+      413
+     ]
+    ],
+    "cost_accounting": {
+     "cost_coordinates_separate": "direct=N*T cell-rule evaluations; event_driven=counted particle-level state advances/pair schedules/reaction lookups/events/segments",
+     "direct": {
+      "cell_updates": 1680000,
+      "cells": 2800,
+      "rows": 601,
+      "rule_evaluations": 1680000,
+      "steps": 600
+     },
+     "direct_cell_updates_per_event_op": "1680000/273",
+     "event_driven": {
+      "events": 2,
+      "pair_schedules": 5,
+      "reaction_lookups": 5,
+      "segments": 3,
+      "state_advances": 258
+     },
+     "event_operation_count": 273
+    },
+    "dataset": "rule110",
+    "events": [
+     {
+      "event_index": 0,
+      "incoming": [
+       {
+        "frame_pos_mod_N": 2616,
+        "lab_anchor_mod_N": 546,
+        "phase": 1,
+        "species_id": "R110-S05"
+       },
+       {
+        "frame_pos_mod_N": 2619,
+        "lab_anchor_mod_N": 549,
+        "phase": 1,
+        "species_id": "R110-S01"
+       }
+      ],
+      "onset_conditions": 1,
+      "outcome": "annihilation",
+      "outgoing": [],
+      "settle_lag": 80,
+      "source_entries": 24,
+      "species_pair": [
+       "R110-S05",
+       "R110-S01"
+      ],
+      "t_onset": 73,
+      "t_react": 153
+     },
+     {
+      "event_index": 1,
+      "incoming": [
+       {
+        "frame_pos_mod_N": 1376,
+        "lab_anchor_mod_N": 1906,
+        "phase": 0,
+        "species_id": "R110-S06"
+       },
+       {
+        "frame_pos_mod_N": 1387,
+        "lab_anchor_mod_N": 1917,
+        "phase": 1,
+        "species_id": "R110-S01"
+       }
+      ],
+      "onset_conditions": 1,
+      "outcome": "annihilation",
+      "outgoing": [],
+      "settle_lag": 80,
+      "source_entries": 24,
+      "species_pair": [
+       "R110-S06",
+       "R110-S01"
+      ],
+      "t_onset": 333,
+      "t_react": 413
+     }
+    ],
+    "exact_full_row_agreement": true,
+    "first_mismatch": null,
+    "hashes": {
+     "direct_defect_spacetime_sha256": "e6aff4818d6989c695c781b3360677f6381e9669c2a5ca465767c4860bd2e20b",
+     "direct_rows_sha256": [
+      "fdd3720d387e3d96f65b3f98d0d40a2aa9886793e06e51b717e6119e26c29aa4",
+      "1bb90c1852047afec868a5c914ef566df7eed70a0376dd468497be1f14891e0b"
+     ],
+     "direct_spacetime_sha256": "030a11bfd3c1b86dbc367df927dc2f875714caad7e820e5f54ff9409720c42b6",
+     "simulator_event_log_sha256": "cab1e02a9b10ce1be069e01dacd870a02fdb98d727197ed5fb25cdc1f0e5401b"
+    },
+    "horizon": 600,
+    "mismatch_count": 0,
+    "mismatches": [],
+    "rule": 110,
+    "sample_checks": [
+     {
+      "actual_defect_cells": 46,
+      "defect_matches_xor_of_templates": true,
+      "particle_count": 4,
+      "particle_list": [
+       {
+        "lab_anchor_mod_N": 494,
+        "phase": 0,
+        "species_id": "R110-S05"
+       },
+       {
+        "lab_anchor_mod_N": 586,
+        "phase": 0,
+        "species_id": "R110-S01"
+       },
+       {
+        "lab_anchor_mod_N": 1684,
+        "phase": 0,
+        "species_id": "R110-S06"
+       },
+       {
+        "lab_anchor_mod_N": 2084,
+        "phase": 0,
+        "species_id": "R110-S01"
+       }
+      ],
+      "predicted_defect_cells": 46,
+      "t": 0,
+      "templates_pairwise_disjoint": true,
+      "window_rows_bits_checked": 67,
+      "window_rows_match": true
+     },
+     {
+      "actual_defect_cells": 46,
+      "defect_matches_xor_of_templates": true,
+      "particle_count": 4,
+      "particle_list": [
+       {
+        "lab_anchor_mod_N": 542,
+        "phase": 0,
+        "species_id": "R110-S05"
+       },
+       {
+        "lab_anchor_mod_N": 550,
+        "phase": 0,
+        "species_id": "R110-S01"
+       },
+       {
+        "lab_anchor_mod_N": 1732,
+        "phase": 0,
+        "species_id": "R110-S06"
+       },
+       {
+        "lab_anchor_mod_N": 2048,
+        "phase": 0,
+        "species_id": "R110-S01"
+       }
+      ],
+      "predicted_defect_cells": 46,
+      "t": 72,
+      "templates_pairwise_disjoint": true,
+      "window_rows_bits_checked": 67,
+      "window_rows_match": true
+     },
+     {
+      "actual_defect_cells": 26,
+      "defect_matches_xor_of_templates": true,
+      "particle_count": 2,
+      "particle_list": [
+       {
+        "lab_anchor_mod_N": 1786,
+        "phase": 0,
+        "species_id": "R110-S06"
+       },
+       {
+        "lab_anchor_mod_N": 2007,
+        "phase": 1,
+        "species_id": "R110-S01"
+       }
+      ],
+      "predicted_defect_cells": 26,
+      "t": 153,
+      "templates_pairwise_disjoint": true,
+      "window_rows_bits_checked": 37,
+      "window_rows_match": true
+     },
+     {
+      "actual_defect_cells": 21,
+      "defect_matches_xor_of_templates": true,
+      "particle_count": 2,
+      "particle_list": [
+       {
+        "lab_anchor_mod_N": 1907,
+        "phase": 2,
+        "species_id": "R110-S06"
+       },
+       {
+        "lab_anchor_mod_N": 1918,
+        "phase": 0,
+        "species_id": "R110-S01"
+       }
+      ],
+      "predicted_defect_cells": 21,
+      "t": 332,
+      "templates_pairwise_disjoint": true,
+      "window_rows_bits_checked": 34,
+      "window_rows_match": true
+     },
+     {
+      "actual_defect_cells": 0,
+      "defect_matches_xor_of_templates": true,
+      "particle_count": 0,
+      "particle_list": [],
+      "predicted_defect_cells": 0,
+      "t": 413,
+      "templates_pairwise_disjoint": true,
+      "window_rows_bits_checked": 0,
+      "window_rows_match": true
+     },
+     {
+      "actual_defect_cells": 0,
+      "defect_matches_xor_of_templates": true,
+      "particle_count": 0,
+      "particle_list": [],
+      "predicted_defect_cells": 0,
+      "t": 600,
+      "templates_pairwise_disjoint": true,
+      "window_rows_bits_checked": 0,
+      "window_rows_match": true
+     }
+    ],
+    "sample_checks_all_pass": true,
+    "skipped_window_times": 160,
+    "window_rows_all_match": true
+   }
+  },
+  {
+   "N": 2800,
+   "dataset": "rule110",
+   "description": "S03+S01 emergent pair plus far S06 spectator",
+   "horizon": 500,
+   "initial_particles": [
+    {
+     "lab_anchor": 905,
+     "phase": 0,
+     "species_id": "R110-S03"
+    },
+    {
+     "lab_anchor": 1006,
+     "phase": 0,
+     "species_id": "R110-S01"
+    },
+    {
+     "lab_anchor": 1992,
+     "phase": 0,
+     "species_id": "R110-S06"
+    }
+   ],
+   "name": "r110_emergent_plus_spectator",
+   "simulator": {
+    "caps": {
+     "max_events": 64,
+     "max_horizon": 2000,
+     "max_particles": 16,
+     "max_species_width": 48,
+     "min_ring_size": 448
+    },
+    "collision_windows": [
+     [
+      175,
+      255
+     ]
+    ],
+    "cost": {
+     "events": 1,
+     "pair_schedules": 3,
+     "reaction_lookups": 3,
+     "segments": 2,
+     "state_advances": 254
+    },
+    "events": [
+     {
+      "event_index": 0,
+      "incoming": [
+       {
+        "frame_pos_mod_N": 1955,
+        "lab_anchor_mod_N": 905,
+        "phase": 0,
+        "species_id": "R110-S03"
+       },
+       {
+        "frame_pos_mod_N": 1969,
+        "lab_anchor_mod_N": 919,
+        "phase": 3,
+        "species_id": "R110-S01"
+       }
+      ],
+      "onset_conditions": 1,
+      "outcome": "emergent",
+      "outgoing": [
+       {
+        "frame_pos_mod_N": 1145,
+        "lab_anchor_mod_N": 895,
+        "phase": 16,
+        "species_id": "R110-N01"
+       }
+      ],
+      "settle_lag": 80,
+      "source_entries": 56,
+      "species_pair": [
+       "R110-S03",
+       "R110-S01"
+      ],
+      "t_onset": 175,
+      "t_react": 255
+     }
+    ],
+    "segments": [
+     {
+      "particle_count": 3,
+      "t_end": 174,
+      "t_start": 0
+     },
+     {
+      "particle_count": 2,
+      "t_end": 500,
+      "t_start": 255
+     }
+    ]
+   },
+   "trace_check": {
+    "N": 2800,
+    "checked_free_times": 421,
+    "collision_windows": [
+     [
+      175,
+      255
+     ]
+    ],
+    "cost_accounting": {
+     "cost_coordinates_separate": "direct=N*T cell-rule evaluations; event_driven=counted particle-level state advances/pair schedules/reaction lookups/events/segments",
+     "direct": {
+      "cell_updates": 1400000,
+      "cells": 2800,
+      "rows": 501,
+      "rule_evaluations": 1400000,
+      "steps": 500
+     },
+     "direct_cell_updates_per_event_op": "1400000/263",
+     "event_driven": {
+      "events": 1,
+      "pair_schedules": 3,
+      "reaction_lookups": 3,
+      "segments": 2,
+      "state_advances": 254
+     },
+     "event_operation_count": 263
+    },
+    "dataset": "rule110",
+    "events": [
+     {
+      "event_index": 0,
+      "incoming": [
+       {
+        "frame_pos_mod_N": 1955,
+        "lab_anchor_mod_N": 905,
+        "phase": 0,
+        "species_id": "R110-S03"
+       },
+       {
+        "frame_pos_mod_N": 1969,
+        "lab_anchor_mod_N": 919,
+        "phase": 3,
+        "species_id": "R110-S01"
+       }
+      ],
+      "onset_conditions": 1,
+      "outcome": "emergent",
+      "outgoing": [
+       {
+        "frame_pos_mod_N": 1145,
+        "lab_anchor_mod_N": 895,
+        "phase": 16,
+        "species_id": "R110-N01"
+       }
+      ],
+      "settle_lag": 80,
+      "source_entries": 56,
+      "species_pair": [
+       "R110-S03",
+       "R110-S01"
+      ],
+      "t_onset": 175,
+      "t_react": 255
+     }
+    ],
+    "exact_full_row_agreement": true,
+    "first_mismatch": null,
+    "hashes": {
+     "direct_defect_spacetime_sha256": "be0aca6b099bc02c510dcc152fc2a731658a57a566c9ff293df24ec04512ee26",
+     "direct_rows_sha256": [
+      "8c0428714047adc2e0fc9c4c17985c636be69e832cd7cacab424cafd8908608d",
+      "7b736a40d200f563e4c5d4b61033088b6e2fe9e648661b3a5a05760b8457a668"
+     ],
+     "direct_spacetime_sha256": "c8877fd8de8cc106a335c8ce6eca362d2e5c65b0c8012c877a7d48024beea61c",
+     "simulator_event_log_sha256": "9bc68887b3996b1038a267ca80531021597428826b5cf5a94a003b7137b6f080"
+    },
+    "horizon": 500,
+    "mismatch_count": 0,
+    "mismatches": [],
+    "rule": 110,
+    "sample_checks": [
+     {
+      "actual_defect_cells": 37,
+      "defect_matches_xor_of_templates": true,
+      "particle_count": 3,
+      "particle_list": [
+       {
+        "lab_anchor_mod_N": 905,
+        "phase": 0,
+        "species_id": "R110-S03"
+       },
+       {
+        "lab_anchor_mod_N": 1006,
+        "phase": 0,
+        "species_id": "R110-S01"
+       },
+       {
+        "lab_anchor_mod_N": 1992,
+        "phase": 0,
+        "species_id": "R110-S06"
+       }
+      ],
+      "predicted_defect_cells": 37,
+      "t": 0,
+      "templates_pairwise_disjoint": true,
+      "window_rows_bits_checked": 48,
+      "window_rows_match": true
+     },
+     {
+      "actual_defect_cells": 25,
+      "defect_matches_xor_of_templates": true,
+      "particle_count": 3,
+      "particle_list": [
+       {
+        "lab_anchor_mod_N": 904,
+        "phase": 6,
+        "species_id": "R110-S03"
+       },
+       {
+        "lab_anchor_mod_N": 918,
+        "phase": 2,
+        "species_id": "R110-S01"
+       },
+       {
+        "lab_anchor_mod_N": 2108,
+        "phase": 0,
+        "species_id": "R110-S06"
+       }
+      ],
+      "predicted_defect_cells": 25,
+      "t": 174,
+      "templates_pairwise_disjoint": true,
+      "window_rows_bits_checked": 52,
+      "window_rows_match": true
+     },
+     {
+      "actual_defect_cells": 27,
+      "defect_matches_xor_of_templates": true,
+      "particle_count": 2,
+      "particle_list": [
+       {
+        "lab_anchor_mod_N": 895,
+        "phase": 16,
+        "species_id": "R110-N01"
+       },
+       {
+        "lab_anchor_mod_N": 2162,
+        "phase": 0,
+        "species_id": "R110-S06"
+       }
+      ],
+      "predicted_defect_cells": 27,
+      "t": 255,
+      "templates_pairwise_disjoint": true,
+      "window_rows_bits_checked": 41,
+      "window_rows_match": true
+     },
+     {
+      "actual_defect_cells": 27,
+      "defect_matches_xor_of_templates": true,
+      "particle_count": 2,
+      "particle_list": [
+       {
+        "lab_anchor_mod_N": 826,
+        "phase": 21,
+        "species_id": "R110-N01"
+       },
+       {
+        "lab_anchor_mod_N": 2327,
+        "phase": 2,
+        "species_id": "R110-S06"
+       }
+      ],
+      "predicted_defect_cells": 27,
+      "t": 500,
+      "templates_pairwise_disjoint": true,
+      "window_rows_bits_checked": 45,
+      "window_rows_match": true
+     }
+    ],
+    "sample_checks_all_pass": true,
+    "skipped_window_times": 80,
+    "window_rows_all_match": true
+   }
+  },
+  {
+   "N": 2800,
+   "dataset": "rule110",
+   "description": "S06+S01 annihilate first, leaving spectator S05",
+   "horizon": 500,
+   "initial_particles": [
+    {
+     "lab_anchor": 298,
+     "phase": 0,
+     "species_id": "R110-S05"
+    },
+    {
+     "lab_anchor": 998,
+     "phase": 0,
+     "species_id": "R110-S06"
+    },
+    {
+     "lab_anchor": 1090,
+     "phase": 0,
+     "species_id": "R110-S01"
+    }
+   ],
+   "name": "r110_sequence_s05_s06_s01",
+   "simulator": {
+    "caps": {
+     "max_events": 64,
+     "max_horizon": 2000,
+     "max_particles": 16,
+     "max_species_width": 48,
+     "min_ring_size": 448
+    },
+    "collision_windows": [
+     [
+      69,
+      149
+     ]
+    ],
+    "cost": {
+     "events": 1,
+     "pair_schedules": 2,
+     "reaction_lookups": 2,
+     "segments": 2,
+     "state_advances": 104
+    },
+    "events": [
+     {
+      "event_index": 0,
+      "incoming": [
+       {
+        "frame_pos_mod_N": 354,
+        "lab_anchor_mod_N": 1044,
+        "phase": 0,
+        "species_id": "R110-S06"
+       },
+       {
+        "frame_pos_mod_N": 365,
+        "lab_anchor_mod_N": 1055,
+        "phase": 1,
+        "species_id": "R110-S01"
+       }
+      ],
+      "onset_conditions": 1,
+      "outcome": "annihilation",
+      "outgoing": [],
+      "settle_lag": 80,
+      "source_entries": 24,
+      "species_pair": [
+       "R110-S06",
+       "R110-S01"
+      ],
+      "t_onset": 69,
+      "t_react": 149
+     }
+    ],
+    "segments": [
+     {
+      "particle_count": 3,
+      "t_end": 68,
+      "t_start": 0
+     },
+     {
+      "particle_count": 1,
+      "t_end": 500,
+      "t_start": 149
+     }
+    ]
+   },
+   "trace_check": {
+    "N": 2800,
+    "checked_free_times": 421,
+    "collision_windows": [
+     [
+      69,
+      149
+     ]
+    ],
+    "cost_accounting": {
+     "cost_coordinates_separate": "direct=N*T cell-rule evaluations; event_driven=counted particle-level state advances/pair schedules/reaction lookups/events/segments",
+     "direct": {
+      "cell_updates": 1400000,
+      "cells": 2800,
+      "rows": 501,
+      "rule_evaluations": 1400000,
+      "steps": 500
+     },
+     "direct_cell_updates_per_event_op": "1400000/111",
+     "event_driven": {
+      "events": 1,
+      "pair_schedules": 2,
+      "reaction_lookups": 2,
+      "segments": 2,
+      "state_advances": 104
+     },
+     "event_operation_count": 111
+    },
+    "dataset": "rule110",
+    "events": [
+     {
+      "event_index": 0,
+      "incoming": [
+       {
+        "frame_pos_mod_N": 354,
+        "lab_anchor_mod_N": 1044,
+        "phase": 0,
+        "species_id": "R110-S06"
+       },
+       {
+        "frame_pos_mod_N": 365,
+        "lab_anchor_mod_N": 1055,
+        "phase": 1,
+        "species_id": "R110-S01"
+       }
+      ],
+      "onset_conditions": 1,
+      "outcome": "annihilation",
+      "outgoing": [],
+      "settle_lag": 80,
+      "source_entries": 24,
+      "species_pair": [
+       "R110-S06",
+       "R110-S01"
+      ],
+      "t_onset": 69,
+      "t_react": 149
+     }
+    ],
+    "exact_full_row_agreement": true,
+    "first_mismatch": null,
+    "hashes": {
+     "direct_defect_spacetime_sha256": "452da8bda1901fca90045c5884c344628128d1b28ffaadae06c2089fab919256",
+     "direct_rows_sha256": [
+      "d918908e7c62a1de52cd90b77c50e025f7f65602a174ce9d66d7a86edb513c28",
+      "75a4a1edeee285ed713e460013e75a36d0e9a246424fa77744f6b0427492f4bb"
+     ],
+     "direct_spacetime_sha256": "a6b46ade2d2e34001babbc3cceaee028150a2631ed79b46ceb28b76b3a6a6857",
+     "simulator_event_log_sha256": "cd883dd26a2a5034b232de2089b9408ea740b2ee5d6904b77b9b929ca64cf905"
+    },
+    "horizon": 500,
+    "mismatch_count": 0,
+    "mismatches": [],
+    "rule": 110,
+    "sample_checks": [
+     {
+      "actual_defect_cells": 30,
+      "defect_matches_xor_of_templates": true,
+      "particle_count": 3,
+      "particle_list": [
+       {
+        "lab_anchor_mod_N": 298,
+        "phase": 0,
+        "species_id": "R110-S05"
+       },
+       {
+        "lab_anchor_mod_N": 998,
+        "phase": 0,
+        "species_id": "R110-S06"
+       },
+       {
+        "lab_anchor_mod_N": 1090,
+        "phase": 0,
+        "species_id": "R110-S01"
+       }
+      ],
+      "predicted_defect_cells": 30,
+      "t": 0,
+      "templates_pairwise_disjoint": true,
+      "window_rows_bits_checked": 43,
+      "window_rows_match": true
+     },
+     {
+      "actual_defect_cells": 24,
+      "defect_matches_xor_of_templates": true,
+      "particle_count": 3,
+      "particle_list": [
+       {
+        "lab_anchor_mod_N": 345,
+        "phase": 2,
+        "species_id": "R110-S05"
+       },
+       {
+        "lab_anchor_mod_N": 1045,
+        "phase": 2,
+        "species_id": "R110-S06"
+       },
+       {
+        "lab_anchor_mod_N": 1056,
+        "phase": 0,
+        "species_id": "R110-S01"
+       }
+      ],
+      "predicted_defect_cells": 24,
+      "t": 68,
+      "templates_pairwise_disjoint": true,
+      "window_rows_bits_checked": 39,
+      "window_rows_match": true
+     },
+     {
+      "actual_defect_cells": 3,
+      "defect_matches_xor_of_templates": true,
+      "particle_count": 1,
+      "particle_list": [
+       {
+        "lab_anchor_mod_N": 399,
+        "phase": 2,
+        "species_id": "R110-S05"
+       }
+      ],
+      "predicted_defect_cells": 3,
+      "t": 149,
+      "templates_pairwise_disjoint": true,
+      "window_rows_bits_checked": 5,
+      "window_rows_match": true
+     },
+     {
+      "actual_defect_cells": 3,
+      "defect_matches_xor_of_templates": true,
+      "particle_count": 1,
+      "particle_list": [
+       {
+        "lab_anchor_mod_N": 633,
+        "phase": 2,
+        "species_id": "R110-S05"
+       }
+      ],
+      "predicted_defect_cells": 3,
+      "t": 500,
+      "templates_pairwise_disjoint": true,
+      "window_rows_bits_checked": 5,
+      "window_rows_match": true
+     }
+    ],
+    "sample_checks_all_pass": true,
+    "skipped_window_times": 80,
+    "window_rows_all_match": true
+   }
+  },
+  {
+   "N": 320,
+   "dataset": "rule54",
+   "description": "Rule-54 right-mover S03 behind left-mover S01; annihilation",
+   "horizon": 60,
+   "initial_particles": [
+    {
+     "lab_anchor": 101,
+     "phase": 0,
+     "species_id": "R54-S03"
+    },
+    {
+     "lab_anchor": 124,
+     "phase": 0,
+     "species_id": "R54-S01"
+    }
+   ],
+   "name": "r54_annihilation_pair",
+   "simulator": {
+    "caps": {
+     "max_events": 64,
+     "max_horizon": 2000,
+     "max_particles": 16,
+     "max_species_width": 48,
+     "min_ring_size": 64
+    },
+    "collision_windows": [
+     [
+      11,
+      12
+     ]
+    ],
+    "cost": {
+     "events": 1,
+     "pair_schedules": 1,
+     "reaction_lookups": 1,
+     "segments": 2,
+     "state_advances": 20
+    },
+    "events": [
+     {
+      "event_index": 0,
+      "incoming": [
+       {
+        "frame_pos_mod_N": 112,
+        "lab_anchor_mod_N": 112,
+        "phase": 0,
+        "species_id": "R54-S03"
+       },
+       {
+        "frame_pos_mod_N": 113,
+        "lab_anchor_mod_N": 113,
+        "phase": 0,
+        "species_id": "R54-S01"
+       }
+      ],
+      "onset_conditions": 2,
+      "outcome": "annihilation",
+      "outgoing": [],
+      "settle_lag": 1,
+      "source_entries": 2,
+      "species_pair": [
+       "R54-S03",
+       "R54-S01"
+      ],
+      "t_onset": 11,
+      "t_react": 12
+     }
+    ],
+    "segments": [
+     {
+      "particle_count": 2,
+      "t_end": 10,
+      "t_start": 0
+     },
+     {
+      "particle_count": 0,
+      "t_end": 60,
+      "t_start": 12
+     }
+    ]
+   },
+   "trace_check": {
+    "N": 320,
+    "checked_free_times": 60,
+    "collision_windows": [
+     [
+      11,
+      12
+     ]
+    ],
+    "cost_accounting": {
+     "cost_coordinates_separate": "direct=N*T cell-rule evaluations; event_driven=counted particle-level state advances/pair schedules/reaction lookups/events/segments",
+     "direct": {
+      "cell_updates": 19200,
+      "cells": 320,
+      "rows": 61,
+      "rule_evaluations": 19200,
+      "steps": 60
+     },
+     "direct_cell_updates_per_event_op": "19200/25",
+     "event_driven": {
+      "events": 1,
+      "pair_schedules": 1,
+      "reaction_lookups": 1,
+      "segments": 2,
+      "state_advances": 20
+     },
+     "event_operation_count": 25
+    },
+    "dataset": "rule54",
+    "events": [
+     {
+      "event_index": 0,
+      "incoming": [
+       {
+        "frame_pos_mod_N": 112,
+        "lab_anchor_mod_N": 112,
+        "phase": 0,
+        "species_id": "R54-S03"
+       },
+       {
+        "frame_pos_mod_N": 113,
+        "lab_anchor_mod_N": 113,
+        "phase": 0,
+        "species_id": "R54-S01"
+       }
+      ],
+      "onset_conditions": 2,
+      "outcome": "annihilation",
+      "outgoing": [],
+      "settle_lag": 1,
+      "source_entries": 2,
+      "species_pair": [
+       "R54-S03",
+       "R54-S01"
+      ],
+      "t_onset": 11,
+      "t_react": 12
+     }
+    ],
+    "exact_full_row_agreement": true,
+    "first_mismatch": null,
+    "hashes": {
+     "direct_defect_spacetime_sha256": "2ad8392e4c0739b50617d085695d53bb46b827faa52a0c6158e5ae65a5c2d19b",
+     "direct_rows_sha256": [
+      "d210cb10e9fec007f7bcdde2d6da03bbd9f389d54b8f4caec02ba8b8eb5afc2c",
+      "f6c8e38ee3d40e8820af157339080d2bf479c9b1dbb50a8a7355297d55cdb13e"
+     ],
+     "direct_spacetime_sha256": "297445ab04c3def862333828bf72248aa12ca05750230618fcd275afb23e93a1",
+     "simulator_event_log_sha256": "973f7d05a28b80b408f0961bb2b1188b7fdeec83a3fb0f5d7c6ba7687ee74afe"
+    },
+    "horizon": 60,
+    "mismatch_count": 0,
+    "mismatches": [],
+    "rule": 54,
+    "sample_checks": [
+     {
+      "actual_defect_cells": 4,
+      "defect_matches_xor_of_templates": true,
+      "particle_count": 2,
+      "particle_list": [
+       {
+        "lab_anchor_mod_N": 101,
+        "phase": 0,
+        "species_id": "R54-S03"
+       },
+       {
+        "lab_anchor_mod_N": 124,
+        "phase": 0,
+        "species_id": "R54-S01"
+       }
+      ],
+      "predicted_defect_cells": 4,
+      "t": 0,
+      "templates_pairwise_disjoint": true,
+      "window_rows_bits_checked": 4,
+      "window_rows_match": true
+     },
+     {
+      "actual_defect_cells": 4,
+      "defect_matches_xor_of_templates": true,
+      "particle_count": 2,
+      "particle_list": [
+       {
+        "lab_anchor_mod_N": 111,
+        "phase": 0,
+        "species_id": "R54-S03"
+       },
+       {
+        "lab_anchor_mod_N": 114,
+        "phase": 0,
+        "species_id": "R54-S01"
+       }
+      ],
+      "predicted_defect_cells": 4,
+      "t": 10,
+      "templates_pairwise_disjoint": true,
+      "window_rows_bits_checked": 4,
+      "window_rows_match": true
+     },
+     {
+      "actual_defect_cells": 0,
+      "defect_matches_xor_of_templates": true,
+      "particle_count": 0,
+      "particle_list": [],
+      "predicted_defect_cells": 0,
+      "t": 12,
+      "templates_pairwise_disjoint": true,
+      "window_rows_bits_checked": 0,
+      "window_rows_match": true
+     },
+     {
+      "actual_defect_cells": 0,
+      "defect_matches_xor_of_templates": true,
+      "particle_count": 0,
+      "particle_list": [],
+      "predicted_defect_cells": 0,
+      "t": 60,
+      "templates_pairwise_disjoint": true,
+      "window_rows_bits_checked": 0,
+      "window_rows_match": true
+     }
+    ],
+    "sample_checks_all_pass": true,
+    "skipped_window_times": 1,
+    "window_rows_all_match": true
+   }
+  },
+  {
+   "N": 320,
+   "dataset": "rule54",
+   "description": "Rule-54 stationary S02 behind left-mover S01; emergent R54-N01",
+   "horizon": 80,
+   "initial_particles": [
+    {
+     "lab_anchor": 101,
+     "phase": 1,
+     "species_id": "R54-S02"
+    },
+    {
+     "lab_anchor": 128,
+     "phase": 0,
+     "species_id": "R54-S01"
+    }
+   ],
+   "name": "r54_emergent_pair",
+   "simulator": {
+    "caps": {
+     "max_events": 64,
+     "max_horizon": 2000,
+     "max_particles": 16,
+     "max_species_width": 48,
+     "min_ring_size": 64
+    },
+    "collision_windows": [
+     [
+      24,
+      25
+     ]
+    ],
+    "cost": {
+     "events": 1,
+     "pair_schedules": 1,
+     "reaction_lookups": 1,
+     "segments": 2,
+     "state_advances": 20
+    },
+    "events": [
+     {
+      "event_index": 0,
+      "incoming": [
+       {
+        "frame_pos_mod_N": 101,
+        "lab_anchor_mod_N": 101,
+        "phase": 1,
+        "species_id": "R54-S02"
+       },
+       {
+        "frame_pos_mod_N": 104,
+        "lab_anchor_mod_N": 104,
+        "phase": 0,
+        "species_id": "R54-S01"
+       }
+      ],
+      "onset_conditions": 2,
+      "outcome": "emergent",
+      "outgoing": [
+       {
+        "frame_pos_mod_N": 101,
+        "lab_anchor_mod_N": 101,
+        "phase": 2,
+        "species_id": "R54-N01"
+       }
+      ],
+      "settle_lag": 1,
+      "source_entries": 4,
+      "species_pair": [
+       "R54-S02",
+       "R54-S01"
+      ],
+      "t_onset": 24,
+      "t_react": 25
+     }
+    ],
+    "segments": [
+     {
+      "particle_count": 2,
+      "t_end": 23,
+      "t_start": 0
+     },
+     {
+      "particle_count": 1,
+      "t_end": 80,
+      "t_start": 25
+     }
+    ]
+   },
+   "trace_check": {
+    "N": 320,
+    "checked_free_times": 80,
+    "collision_windows": [
+     [
+      24,
+      25
+     ]
+    ],
+    "cost_accounting": {
+     "cost_coordinates_separate": "direct=N*T cell-rule evaluations; event_driven=counted particle-level state advances/pair schedules/reaction lookups/events/segments",
+     "direct": {
+      "cell_updates": 25600,
+      "cells": 320,
+      "rows": 81,
+      "rule_evaluations": 25600,
+      "steps": 80
+     },
+     "direct_cell_updates_per_event_op": "25600/25",
+     "event_driven": {
+      "events": 1,
+      "pair_schedules": 1,
+      "reaction_lookups": 1,
+      "segments": 2,
+      "state_advances": 20
+     },
+     "event_operation_count": 25
+    },
+    "dataset": "rule54",
+    "events": [
+     {
+      "event_index": 0,
+      "incoming": [
+       {
+        "frame_pos_mod_N": 101,
+        "lab_anchor_mod_N": 101,
+        "phase": 1,
+        "species_id": "R54-S02"
+       },
+       {
+        "frame_pos_mod_N": 104,
+        "lab_anchor_mod_N": 104,
+        "phase": 0,
+        "species_id": "R54-S01"
+       }
+      ],
+      "onset_conditions": 2,
+      "outcome": "emergent",
+      "outgoing": [
+       {
+        "frame_pos_mod_N": 101,
+        "lab_anchor_mod_N": 101,
+        "phase": 2,
+        "species_id": "R54-N01"
+       }
+      ],
+      "settle_lag": 1,
+      "source_entries": 4,
+      "species_pair": [
+       "R54-S02",
+       "R54-S01"
+      ],
+      "t_onset": 24,
+      "t_react": 25
+     }
+    ],
+    "exact_full_row_agreement": true,
+    "first_mismatch": null,
+    "hashes": {
+     "direct_defect_spacetime_sha256": "e3efad4e7d978244653a81c4c337a96bfda3a92d13c3432e7b76b0545e40ddbe",
+     "direct_rows_sha256": [
+      "ca097119a126fcf71072023a1983f6a10c082f25944e9b8f67a6c8845a3e1e44",
+      "8410dd626617efe0c3bc801cf64a160271a04a80828944778754a24055d3a16b"
+     ],
+     "direct_spacetime_sha256": "0e0da6ed73f473cdab7dce1847b5712da680c7e88988ffe72ea5d538184942cf",
+     "simulator_event_log_sha256": "88fd96aff1d0000d1bcbb92d9b593fe9b3b653aa41dd327fcf02c14f6881bb6f"
+    },
+    "horizon": 80,
+    "mismatch_count": 0,
+    "mismatches": [],
+    "rule": 54,
+    "sample_checks": [
+     {
+      "actual_defect_cells": 4,
+      "defect_matches_xor_of_templates": true,
+      "particle_count": 2,
+      "particle_list": [
+       {
+        "lab_anchor_mod_N": 101,
+        "phase": 1,
+        "species_id": "R54-S02"
+       },
+       {
+        "lab_anchor_mod_N": 128,
+        "phase": 0,
+        "species_id": "R54-S01"
+       }
+      ],
+      "predicted_defect_cells": 4,
+      "t": 0,
+      "templates_pairwise_disjoint": true,
+      "window_rows_bits_checked": 5,
+      "window_rows_match": true
+     },
+     {
+      "actual_defect_cells": 5,
+      "defect_matches_xor_of_templates": true,
+      "particle_count": 2,
+      "particle_list": [
+       {
+        "lab_anchor_mod_N": 100,
+        "phase": 0,
+        "species_id": "R54-S02"
+       },
+       {
+        "lab_anchor_mod_N": 105,
+        "phase": 0,
+        "species_id": "R54-S01"
+       }
+      ],
+      "predicted_defect_cells": 5,
+      "t": 23,
+      "templates_pairwise_disjoint": true,
+      "window_rows_bits_checked": 6,
+      "window_rows_match": true
+     },
+     {
+      "actual_defect_cells": 3,
+      "defect_matches_xor_of_templates": true,
+      "particle_count": 1,
+      "particle_list": [
+       {
+        "lab_anchor_mod_N": 101,
+        "phase": 2,
+        "species_id": "R54-N01"
+       }
+      ],
+      "predicted_defect_cells": 3,
+      "t": 25,
+      "templates_pairwise_disjoint": true,
+      "window_rows_bits_checked": 5,
+      "window_rows_match": true
+     },
+     {
+      "actual_defect_cells": 3,
+      "defect_matches_xor_of_templates": true,
+      "particle_count": 1,
+      "particle_list": [
+       {
+        "lab_anchor_mod_N": 101,
+        "phase": 1,
+        "species_id": "R54-N01"
+       }
+      ],
+      "predicted_defect_cells": 3,
+      "t": 80,
+      "templates_pairwise_disjoint": true,
+      "window_rows_bits_checked": 5,
+      "window_rows_match": true
+     }
+    ],
+    "sample_checks_all_pass": true,
+    "skipped_window_times": 1,
+    "window_rows_all_match": true
+   }
+  },
+  {
+   "N": 320,
+   "dataset": "rule54",
+   "description": "two equal-velocity Rule-54 stationary particles; free ballistic evolution",
+   "horizon": 120,
+   "initial_particles": [
+    {
+     "lab_anchor": 101,
+     "phase": 1,
+     "species_id": "R54-S02"
+    },
+    {
+     "lab_anchor": 163,
+     "phase": 3,
+     "species_id": "R54-S02"
+    }
+   ],
+   "name": "r54_free_stationary_pair",
+   "simulator": {
+    "caps": {
+     "max_events": 64,
+     "max_horizon": 2000,
+     "max_particles": 16,
+     "max_species_width": 48,
+     "min_ring_size": 64
+    },
+    "collision_windows": [],
+    "cost": {
+     "events": 0,
+     "pair_schedules": 0,
+     "reaction_lookups": 0,
+     "segments": 1,
+     "state_advances": 0
+    },
+    "events": [],
+    "segments": [
+     {
+      "particle_count": 2,
+      "t_end": 120,
+      "t_start": 0
+     }
+    ]
+   },
+   "trace_check": {
+    "N": 320,
+    "checked_free_times": 121,
+    "collision_windows": [],
+    "cost_accounting": {
+     "cost_coordinates_separate": "direct=N*T cell-rule evaluations; event_driven=counted particle-level state advances/pair schedules/reaction lookups/events/segments",
+     "direct": {
+      "cell_updates": 38400,
+      "cells": 320,
+      "rows": 121,
+      "rule_evaluations": 38400,
+      "steps": 120
+     },
+     "direct_cell_updates_per_event_op": "38400/1",
+     "event_driven": {
+      "events": 0,
+      "pair_schedules": 0,
+      "reaction_lookups": 0,
+      "segments": 1,
+      "state_advances": 0
+     },
+     "event_operation_count": 1
+    },
+    "dataset": "rule54",
+    "events": [],
+    "exact_full_row_agreement": true,
+    "first_mismatch": null,
+    "hashes": {
+     "direct_defect_spacetime_sha256": "bed268a34ff9a289a3a4470b9b299f05e3b390e6c43090ed1f9f49019f50d883",
+     "direct_rows_sha256": [
+      "b5f5f4bada88ff7b44f9e47f2e1c197688178f251573919854fd59ac3957dc48",
+      "b5f5f4bada88ff7b44f9e47f2e1c197688178f251573919854fd59ac3957dc48"
+     ],
+     "direct_spacetime_sha256": "aa51b4c4463266a8b1b8578b789e566071749d360bbc644bf1f041bc09962c00",
+     "simulator_event_log_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "horizon": 120,
+    "mismatch_count": 0,
+    "mismatches": [],
+    "rule": 54,
+    "sample_checks": [
+     {
+      "actual_defect_cells": 4,
+      "defect_matches_xor_of_templates": true,
+      "particle_count": 2,
+      "particle_list": [
+       {
+        "lab_anchor_mod_N": 101,
+        "phase": 1,
+        "species_id": "R54-S02"
+       },
+       {
+        "lab_anchor_mod_N": 163,
+        "phase": 3,
+        "species_id": "R54-S02"
+       }
+      ],
+      "predicted_defect_cells": 4,
+      "t": 0,
+      "templates_pairwise_disjoint": true,
+      "window_rows_bits_checked": 6,
+      "window_rows_match": true
+     },
+     {
+      "actual_defect_cells": 4,
+      "defect_matches_xor_of_templates": true,
+      "particle_count": 2,
+      "particle_list": [
+       {
+        "lab_anchor_mod_N": 101,
+        "phase": 1,
+        "species_id": "R54-S02"
+       },
+       {
+        "lab_anchor_mod_N": 163,
+        "phase": 3,
+        "species_id": "R54-S02"
+       }
+      ],
+      "predicted_defect_cells": 4,
+      "t": 120,
+      "templates_pairwise_disjoint": true,
+      "window_rows_bits_checked": 6,
+      "window_rows_match": true
+     }
+    ],
+    "sample_checks_all_pass": true,
+    "skipped_window_times": 0,
+    "window_rows_all_match": true
+   }
+  },
+  {
+   "N": 80,
+   "dataset": "rule184_alternating",
+   "description": "Rule-184 alternating-background particle/hole annihilation",
+   "horizon": 80,
+   "initial_particles": [
+    {
+     "lab_anchor": 41,
+     "phase": 0,
+     "species_id": "R184-S02"
+    },
+    {
+     "lab_anchor": 70,
+     "phase": 0,
+     "species_id": "R184-S01"
+    }
+   ],
+   "name": "r184_annihilation_pair",
+   "simulator": {
+    "caps": {
+     "max_events": 64,
+     "max_horizon": 2000,
+     "max_particles": 16,
+     "max_species_width": 48,
+     "min_ring_size": 32
+    },
+    "collision_windows": [],
+    "cost": {
+     "events": 1,
+     "pair_schedules": 1,
+     "reaction_lookups": 1,
+     "segments": 2,
+     "state_advances": 8
+    },
+    "events": [
+     {
+      "event_index": 0,
+      "incoming": [
+       {
+        "frame_pos_mod_N": 41,
+        "lab_anchor_mod_N": 56,
+        "phase": 0,
+        "species_id": "R184-S02"
+       },
+       {
+        "frame_pos_mod_N": 40,
+        "lab_anchor_mod_N": 55,
+        "phase": 0,
+        "species_id": "R184-S01"
+       }
+      ],
+      "onset_conditions": 1,
+      "outcome": "annihilation",
+      "outgoing": [],
+      "settle_lag": 0,
+      "source_entries": 2,
+      "species_pair": [
+       "R184-S02",
+       "R184-S01"
+      ],
+      "t_onset": 15,
+      "t_react": 15
+     }
+    ],
+    "segments": [
+     {
+      "particle_count": 2,
+      "t_end": 14,
+      "t_start": 0
+     },
+     {
+      "particle_count": 0,
+      "t_end": 80,
+      "t_start": 15
+     }
+    ]
+   },
+   "trace_check": {
+    "N": 80,
+    "checked_free_times": 81,
+    "collision_windows": [],
+    "cost_accounting": {
+     "cost_coordinates_separate": "direct=N*T cell-rule evaluations; event_driven=counted particle-level state advances/pair schedules/reaction lookups/events/segments",
+     "direct": {
+      "cell_updates": 6400,
+      "cells": 80,
+      "rows": 81,
+      "rule_evaluations": 6400,
+      "steps": 80
+     },
+     "direct_cell_updates_per_event_op": "6400/13",
+     "event_driven": {
+      "events": 1,
+      "pair_schedules": 1,
+      "reaction_lookups": 1,
+      "segments": 2,
+      "state_advances": 8
+     },
+     "event_operation_count": 13
+    },
+    "dataset": "rule184_alternating",
+    "events": [
+     {
+      "event_index": 0,
+      "incoming": [
+       {
+        "frame_pos_mod_N": 41,
+        "lab_anchor_mod_N": 56,
+        "phase": 0,
+        "species_id": "R184-S02"
+       },
+       {
+        "frame_pos_mod_N": 40,
+        "lab_anchor_mod_N": 55,
+        "phase": 0,
+        "species_id": "R184-S01"
+       }
+      ],
+      "onset_conditions": 1,
+      "outcome": "annihilation",
+      "outgoing": [],
+      "settle_lag": 0,
+      "source_entries": 2,
+      "species_pair": [
+       "R184-S02",
+       "R184-S01"
+      ],
+      "t_onset": 15,
+      "t_react": 15
+     }
+    ],
+    "exact_full_row_agreement": true,
+    "first_mismatch": null,
+    "hashes": {
+     "direct_defect_spacetime_sha256": "91084abf1fb9f5610b951745b3131bf6f5da49d83b16b2b776bfe14dbcbb478a",
+     "direct_rows_sha256": [
+      "ccf58c52f3d357d47562aa2fc09cf37eb8218c943e0cf51c40bf5a230a1b1c03",
+      "96861d353bf436e77f1bce5bbf9dca435565338de28b539489c38d21cce99144"
+     ],
+     "direct_spacetime_sha256": "f6dedebfede1da21f97c4e091b9485198bb8cd1a78cb686f41a50e6a70b283d8",
+     "simulator_event_log_sha256": "4659a9c64e85adb7ab9ddc44f01d0aa66598efa4c244e2d3b05d96227ac3ad16"
+    },
+    "horizon": 80,
+    "mismatch_count": 0,
+    "mismatches": [],
+    "rule": 184,
+    "sample_checks": [
+     {
+      "actual_defect_cells": 2,
+      "defect_matches_xor_of_templates": true,
+      "particle_count": 2,
+      "particle_list": [
+       {
+        "lab_anchor_mod_N": 41,
+        "phase": 0,
+        "species_id": "R184-S02"
+       },
+       {
+        "lab_anchor_mod_N": 70,
+        "phase": 0,
+        "species_id": "R184-S01"
+       }
+      ],
+      "predicted_defect_cells": 2,
+      "t": 0,
+      "templates_pairwise_disjoint": true,
+      "window_rows_bits_checked": 2,
+      "window_rows_match": true
+     },
+     {
+      "actual_defect_cells": 2,
+      "defect_matches_xor_of_templates": true,
+      "particle_count": 2,
+      "particle_list": [
+       {
+        "lab_anchor_mod_N": 55,
+        "phase": 0,
+        "species_id": "R184-S02"
+       },
+       {
+        "lab_anchor_mod_N": 56,
+        "phase": 0,
+        "species_id": "R184-S01"
+       }
+      ],
+      "predicted_defect_cells": 2,
+      "t": 14,
+      "templates_pairwise_disjoint": true,
+      "window_rows_bits_checked": 2,
+      "window_rows_match": true
+     },
+     {
+      "actual_defect_cells": 0,
+      "defect_matches_xor_of_templates": true,
+      "particle_count": 0,
+      "particle_list": [],
+      "predicted_defect_cells": 0,
+      "t": 15,
+      "templates_pairwise_disjoint": true,
+      "window_rows_bits_checked": 0,
+      "window_rows_match": true
+     },
+     {
+      "actual_defect_cells": 0,
+      "defect_matches_xor_of_templates": true,
+      "particle_count": 0,
+      "particle_list": [],
+      "predicted_defect_cells": 0,
+      "t": 80,
+      "templates_pairwise_disjoint": true,
+      "window_rows_bits_checked": 0,
+      "window_rows_match": true
+     }
+    ],
+    "sample_checks_all_pass": true,
+    "skipped_window_times": 0,
+    "window_rows_all_match": true
+   }
+  }
+ ],
+ "conventions": {
+  "background": "B_t = B_{t mod L}; pure-shift backgrounds additionally satisfy F(B_0)=shift_s(B_0), L=p/gcd(p,s)",
+  "collision_onset": "compiled from merged collision-table entries: onset state (phases, frame residues, exact separation; plus t mod L for non-pure-shift backgrounds)",
+  "cost_coordinates": "direct = N*T cell-rule evaluations; event-driven = counted particle-level state advances, pair schedules, reaction lookups, events, segments",
+  "defect": "D_t = X_t XOR B_t",
+  "eca_rule": "f_R(l,c,h) = (R >> (4*l + 2*c + h)) & 1",
+  "frame": "pure-shift: frame anchor = lab_anchor - s*t (epoch-0 aligned, time-independent G=shift_{-s} F); general temporal cycle: lab coordinates with background phase t mod L",
+  "reaction_time": "t_react = collision_onset_t + settle_lag (settle_lag declared per dataset and verified by exact direct CA)",
+  "ring": "cell i is bit i of an integer; x'[i]=f(x[i-1],x[i],x[i+1]) mod N",
+  "shift": "shift_s(w)[i] = w[(i-s) mod p] (pattern moves right for s>0)"
+ },
+ "cost_scaling": [
+  {
+   "checked_free_times": 251,
+   "direct_cell_updates": 490000,
+   "event_cost": {
+    "events": 0,
+    "pair_schedules": 0,
+    "reaction_lookups": 0,
+    "segments": 1,
+    "state_advances": 0
+   },
+   "event_operation_count": 1,
+   "exact_full_row_agreement": true,
+   "horizon": 250
+  },
+  {
+   "checked_free_times": 501,
+   "direct_cell_updates": 980000,
+   "event_cost": {
+    "events": 0,
+    "pair_schedules": 0,
+    "reaction_lookups": 0,
+    "segments": 1,
+    "state_advances": 0
+   },
+   "event_operation_count": 1,
+   "exact_full_row_agreement": true,
+   "horizon": 500
+  },
+  {
+   "checked_free_times": 1001,
+   "direct_cell_updates": 1960000,
+   "event_cost": {
+    "events": 0,
+    "pair_schedules": 0,
+    "reaction_lookups": 0,
+    "segments": 1,
+    "state_advances": 0
+   },
+   "event_operation_count": 1,
+   "exact_full_row_agreement": true,
+   "horizon": 1000
+  },
+  {
+   "checked_free_times": 2001,
+   "direct_cell_updates": 3920000,
+   "event_cost": {
+    "events": 0,
+    "pair_schedules": 0,
+    "reaction_lookups": 0,
+    "segments": 1,
+    "state_advances": 0
+   },
+   "event_operation_count": 1,
+   "exact_full_row_agreement": true,
+   "horizon": 2000
+  }
+ ],
+ "evidence_type": "exact integer/boolean/rational arithmetic on finite rings plus SHA-256 over deterministic serializations; no floating point",
+ "failure_witnesses": [
+  {
+   "N": 1960,
+   "caps": null,
+   "dataset": "rule110",
+   "description": "excitation from the Stage-A rule110_catalog lane (id S10) absent from the compiled collision automaton",
+   "evidence": {
+    "rule110_catalog_species_count": 12,
+    "species_in_compiled_collision_catalogue": false,
+    "species_in_rule110_catalog_lane": true
+   },
+   "expected_code": "uncatalogued_species",
+   "failure": {
+    "code": "uncatalogued_species",
+    "detail": {
+     "species_id": "S10"
+    },
+    "message": "species 'S10' is not in the compiled species catalogue"
+   },
+   "horizon": 100,
+   "initial_particles": [
+    {
+     "lab_anchor": 494,
+     "phase": 0,
+     "species_id": "S10"
+    }
+   ],
+   "name": "w_uncatalogued_species",
+   "observed_code": "uncatalogued_species",
+   "passed": true
+  },
+  {
+   "N": 1960,
+   "caps": null,
+   "dataset": "rule110",
+   "description": "approaching pair (R110-S02, R110-S01) absent from the merged reaction table",
+   "expected_code": "uncatalogued_collision",
+   "failure": {
+    "code": "uncatalogued_collision",
+    "detail": {
+     "pair": [
+      "R110-S02",
+      "R110-S01"
+     ],
+     "particles": [
+      0,
+      1
+     ],
+     "t_contact": 0,
+     "t_cur": 0
+    },
+    "message": "approaching uncatalogued species pair ('R110-S02', 'R110-S01') contacts within horizon at t=0"
+   },
+   "horizon": 200,
+   "initial_particles": [
+    {
+     "lab_anchor": 489,
+     "phase": 0,
+     "species_id": "R110-S02"
+    },
+    {
+     "lab_anchor": 544,
+     "phase": 0,
+     "species_id": "R110-S01"
+    }
+   ],
+   "name": "w_uncatalogued_collision",
+   "observed_code": "uncatalogued_collision",
+   "passed": true
+  },
+  {
+   "N": 1960,
+   "caps": null,
+   "dataset": "rule110",
+   "description": "ordered pair (R110-S05, R110-S03) whose merged table outcome is unresolved growth",
+   "expected_code": "unresolved_collision",
+   "failure": {
+    "code": "unresolved_collision",
+    "detail": {
+     "pair": [
+      "R110-S05",
+      "R110-S03"
+     ],
+     "reason": null,
+     "t_onset": 100
+    },
+    "message": "ordered pair ('R110-S05', 'R110-S03') reaches a merged-table unresolved collision at t=100"
+   },
+   "horizon": 300,
+   "initial_particles": [
+    {
+     "lab_anchor": 494,
+     "phase": 0,
+     "species_id": "R110-S05"
+    },
+    {
+     "lab_anchor": 569,
+     "phase": 0,
+     "species_id": "R110-S03"
+    }
+   ],
+   "name": "w_unresolved_collision",
+   "observed_code": "unresolved_collision",
+   "passed": true
+  },
+  {
+   "N": 1960,
+   "caps": null,
+   "dataset": "rule110",
+   "description": "S05 and S06 both approach the same S01 with onsets 76 steps apart inside settle_lag=80",
+   "expected_code": "overlapping_collisions",
+   "failure": {
+    "code": "overlapping_collisions",
+    "detail": {
+     "other_onset": 145,
+     "other_pair": [
+      "R110-S05",
+      "R110-S01"
+     ],
+     "primary_onset": 69,
+     "primary_pair": [
+      "R110-S06",
+      "R110-S01"
+     ],
+     "settle_lag": 80
+    },
+    "message": "collision ('R110-S05', 'R110-S01') at t=145 overlaps collision ('R110-S06', 'R110-S01') window [69, 149)"
+   },
+   "horizon": 300,
+   "initial_particles": [
+    {
+     "lab_anchor": 494,
+     "phase": 0,
+     "species_id": "R110-S05"
+    },
+    {
+     "lab_anchor": 578,
+     "phase": 0,
+     "species_id": "R110-S06"
+    },
+    {
+     "lab_anchor": 670,
+     "phase": 0,
+     "species_id": "R110-S01"
+    }
+   ],
+   "name": "w_overlapping_collisions",
+   "observed_code": "overlapping_collisions",
+   "passed": true
+  },
+  {
+   "N": 28,
+   "caps": {
+    "min_ring_size": 14
+   },
+   "dataset": "rule110",
+   "description": "species R110-N01 width 38 on N=28 ring: template wraps onto itself",
+   "evidence": {
+    "phase0_expected_cells": 17,
+    "phase0_template_popcount_on_small_ring": 17,
+    "phase1_expected_cells": 13,
+    "phase1_template_popcount_on_small_ring": 12,
+    "ring_size": 28,
+    "species_defect_width": 38
+   },
+   "expected_code": "ring_wrap_aliasing",
+   "failure": {
+    "code": "ring_wrap_aliasing",
+    "detail": {
+     "N": 28,
+     "species_id": "R110-N01",
+     "width": 38
+    },
+    "message": "species R110-N01 width 38 >= N=28; template aliases itself around the ring"
+   },
+   "horizon": 100,
+   "initial_particles": [
+    {
+     "lab_anchor": 13,
+     "phase": 0,
+     "species_id": "R110-N01"
+    }
+   ],
+   "name": "w_ring_wrap_aliasing",
+   "observed_code": "ring_wrap_aliasing",
+   "passed": true
+  },
+  {
+   "N": 1960,
+   "caps": {
+    "max_species_width": 30
+   },
+   "dataset": "rule110",
+   "description": "particle species width 38 exceeds a declared max_species_width cap of 30",
+   "expected_code": "cap_exceeded",
+   "failure": {
+    "code": "cap_exceeded",
+    "detail": {
+     "cap": 30,
+     "species_id": "R110-N01",
+     "width": 38
+    },
+    "message": "species R110-N01 width 38 exceeds max_species_width=30"
+   },
+   "horizon": 100,
+   "initial_particles": [
+    {
+     "lab_anchor": 489,
+     "phase": 0,
+     "species_id": "R110-N01"
+    }
+   ],
+   "name": "w_cap_species_width",
+   "observed_code": "cap_exceeded",
+   "passed": true
+  },
+  {
+   "N": 1960,
+   "caps": null,
+   "dataset": "rule110",
+   "description": "declared horizon 5000 exceeds max_horizon=2000",
+   "expected_code": "cap_exceeded",
+   "failure": {
+    "code": "cap_exceeded",
+    "detail": {
+     "cap": 2000,
+     "horizon": 5000
+    },
+    "message": "horizon 5000 exceeds max_horizon=2000"
+   },
+   "horizon": 5000,
+   "initial_particles": [
+    {
+     "lab_anchor": 494,
+     "phase": 0,
+     "species_id": "R110-S05"
+    }
+   ],
+   "name": "w_cap_horizon",
+   "observed_code": "cap_exceeded",
+   "passed": true
+  },
+  {
+   "N": 1961,
+   "caps": null,
+   "dataset": "rule110",
+   "description": "ring size not a multiple of background period p=14",
+   "expected_code": "boundary_inconsistent",
+   "failure": {
+    "code": "boundary_inconsistent",
+    "detail": {
+     "N": 1961,
+     "p": 14
+    },
+    "message": "ring size N=1961 is not a positive multiple of background period p=14"
+   },
+   "horizon": 100,
+   "initial_particles": [
+    {
+     "lab_anchor": 494,
+     "phase": 0,
+     "species_id": "R110-S05"
+    }
+   ],
+   "name": "w_boundary_inconsistent",
+   "observed_code": "boundary_inconsistent",
+   "passed": true
+  },
+  {
+   "N": 1960,
+   "caps": null,
+   "dataset": "rule110",
+   "description": "two coincident initial excitations with overlapping defect supports",
+   "expected_code": "initial_overlap",
+   "failure": {
+    "code": "initial_overlap",
+    "detail": {
+     "pair": [
+      0,
+      1
+     ]
+    },
+    "message": "initial defect supports of particles 0 and 1 overlap on N=1960"
+   },
+   "horizon": 100,
+   "initial_particles": [
+    {
+     "lab_anchor": 494,
+     "phase": 0,
+     "species_id": "R110-S05"
+    },
+    {
+     "lab_anchor": 494,
+     "phase": 0,
+     "species_id": "R110-S05"
+    }
+   ],
+   "name": "w_initial_overlap",
+   "observed_code": "initial_overlap",
+   "passed": true
+  }
+ ],
+ "free_flow_validation": {
+  "rule110": {
+   "all_ok": true,
+   "checks": 101,
+   "closure_failures": 0,
+   "failures": 0,
+   "ring_size": 336,
+   "rule": 110,
+   "species": [
+    {
+     "alignment_counts_by_background_phase": {
+      "0": 30
+     },
+     "checks": 30,
+     "closure_failures": 0,
+     "failures": 0,
+     "species_id": "R110-N01"
+    },
+    {
+     "alignment_counts_by_background_phase": {
+      "0": 4
+     },
+     "checks": 4,
+     "closure_failures": 0,
+     "failures": 0,
+     "species_id": "R110-N02"
+    },
+    {
+     "alignment_counts_by_background_phase": {
+      "0": 7
+     },
+     "checks": 7,
+     "closure_failures": 0,
+     "failures": 0,
+     "species_id": "R110-N03"
+    },
+    {
+     "alignment_counts_by_background_phase": {
+      "0": 4
+     },
+     "checks": 4,
+     "closure_failures": 0,
+     "failures": 0,
+     "species_id": "R110-S01"
+    },
+    {
+     "alignment_counts_by_background_phase": {
+      "0": 30
+     },
+     "checks": 30,
+     "closure_failures": 0,
+     "failures": 0,
+     "species_id": "R110-S02"
+    },
+    {
+     "alignment_counts_by_background_phase": {
+      "0": 7
+     },
+     "checks": 7,
+     "closure_failures": 0,
+     "failures": 0,
+     "species_id": "R110-S03"
+    },
+    {
+     "alignment_counts_by_background_phase": {
+      "0": 7
+     },
+     "checks": 7,
+     "closure_failures": 0,
+     "failures": 0,
+     "species_id": "R110-S04"
+    },
+    {
+     "alignment_counts_by_background_phase": {
+      "0": 3
+     },
+     "checks": 3,
+     "closure_failures": 0,
+     "failures": 0,
+     "species_id": "R110-S05"
+    },
+    {
+     "alignment_counts_by_background_phase": {
+      "0": 3
+     },
+     "checks": 3,
+     "closure_failures": 0,
+     "failures": 0,
+     "species_id": "R110-S06"
+    },
+    {
+     "alignment_counts_by_background_phase": {
+      "0": 3
+     },
+     "checks": 3,
+     "closure_failures": 0,
+     "failures": 0,
+     "species_id": "R110-S07"
+    },
+    {
+     "alignment_counts_by_background_phase": {
+      "0": 3
+     },
+     "checks": 3,
+     "closure_failures": 0,
+     "failures": 0,
+     "species_id": "R110-S08"
+    }
+   ]
+  },
+  "rule184_alternating": {
+   "all_ok": true,
+   "checks": 2,
+   "closure_failures": 0,
+   "failures": 0,
+   "ring_size": 160,
+   "rule": 184,
+   "species": [
+    {
+     "alignment_counts_by_background_phase": {
+      "0": 1
+     },
+     "checks": 1,
+     "closure_failures": 0,
+     "failures": 0,
+     "species_id": "R184-S01"
+    },
+    {
+     "alignment_counts_by_background_phase": {
+      "0": 1
+     },
+     "checks": 1,
+     "closure_failures": 0,
+     "failures": 0,
+     "species_id": "R184-S02"
+    }
+   ]
+  },
+  "rule54": {
+   "all_ok": true,
+   "checks": 24,
+   "closure_failures": 0,
+   "failures": 0,
+   "ring_size": 160,
+   "rule": 54,
+   "species": [
+    {
+     "alignment_counts_by_background_phase": {
+      "0": 2,
+      "1": 2,
+      "2": 2,
+      "3": 2
+     },
+     "checks": 8,
+     "closure_failures": 0,
+     "failures": 0,
+     "species_id": "R54-N01"
+    },
+    {
+     "alignment_counts_by_background_phase": {
+      "0": 1,
+      "1": 1,
+      "2": 1,
+      "3": 1
+     },
+     "checks": 4,
+     "closure_failures": 0,
+     "failures": 0,
+     "species_id": "R54-S01"
+    },
+    {
+     "alignment_counts_by_background_phase": {
+      "0": 2,
+      "1": 2,
+      "2": 2,
+      "3": 2
+     },
+     "checks": 8,
+     "closure_failures": 0,
+     "failures": 0,
+     "species_id": "R54-S02"
+    },
+    {
+     "alignment_counts_by_background_phase": {
+      "0": 1,
+      "1": 1,
+      "2": 1,
+      "3": 1
+     },
+     "checks": 4,
+     "closure_failures": 0,
+     "failures": 0,
+     "species_id": "R54-S03"
+    }
+   ]
+  }
+ },
+ "lane": "round11_simulator",
+ "reaction_table_validation": {
+  "all_onset_ok": true,
+  "all_pre_onset_ok": true,
+  "all_resolved_ok": true,
+  "entries_checked": 556,
+  "max_required_lag": {
+   "rule110": 80,
+   "rule184_alternating": 0,
+   "rule54": 1
+  },
+  "onset_checks": 556,
+  "onset_failures": [],
+  "onset_matches": 556,
+  "pre_onset_checks": 23215,
+  "pre_onset_failures": [],
+  "resolved_entries": 346,
+  "resolved_failures": [],
+  "resolved_verified": 346,
+  "settle_lag_declared": {
+   "rule110": 80,
+   "rule184_alternating": 0,
+   "rule54": 1
+  },
+  "source_entries_skipped": 0,
+  "unresolved_entries": 210
+ },
+ "reaction_tables": {
+  "rule110": {
+   "background": {
+    "L": 7,
+    "p": 14,
+    "pure_shift": true,
+    "shift_s": 10,
+    "words": [
+     "00010011011111",
+     "00110111110001",
+     "01111100010011",
+     "11000100110111",
+     "01001101111100",
+     "11011111000100",
+     "11110001001101"
+    ]
+   },
+   "derived_metadata": {
+    "alignment_checks": []
+   },
+   "reactions": [
+    {
+     "inconsistent": null,
+     "onset_condition_count": 1,
+     "onset_conditions": [
+      [
+       0,
+       9,
+       3,
+       9,
+       14
+      ]
+     ],
+     "outcome": "emergent",
+     "outgoing": [
+      {
+       "frame_offset": -810,
+       "phase_at_t_react": 16,
+       "species_id": "R110-N01"
+      }
+     ],
+     "settle_lag": 80,
+     "source_entry_count": 56,
+     "species_pair": [
+      "R110-S03",
+      "R110-S01"
+     ],
+     "unresolved": false
+    },
+    {
+     "inconsistent": null,
+     "onset_condition_count": 1,
+     "onset_conditions": [
+      [
+       3,
+       9,
+       3,
+       9,
+       14
+      ]
+     ],
+     "outcome": "emergent",
+     "outgoing": [
+      {
+       "frame_offset": -831,
+       "phase_at_t_react": 2,
+       "species_id": "R110-N02"
+      }
+     ],
+     "settle_lag": 80,
+     "source_entry_count": 56,
+     "species_pair": [
+      "R110-S04",
+      "R110-S01"
+     ],
+     "unresolved": false
+    },
+    {
+     "inconsistent": null,
+     "onset_condition_count": 1,
+     "onset_conditions": [
+      [
+       1,
+       12,
+       1,
+       1,
+       3
+      ]
+     ],
+     "outcome": "annihilation",
+     "outgoing": [],
+     "settle_lag": 80,
+     "source_entry_count": 24,
+     "species_pair": [
+      "R110-S05",
+      "R110-S01"
+     ],
+     "unresolved": false
+    },
+    {
+     "inconsistent": null,
+     "onset_condition_count": 1,
+     "onset_conditions": [
+      [
+       1,
+       12,
+       2,
+       1,
+       3
+      ]
+     ],
+     "outcome": "unresolved",
+     "outgoing": [],
+     "settle_lag": 80,
+     "source_entry_count": 42,
+     "species_pair": [
+      "R110-S05",
+      "R110-S03"
+     ],
+     "unresolved": true
+    },
+    {
+     "inconsistent": null,
+     "onset_condition_count": 1,
+     "onset_conditions": [
+      [
+       1,
+       12,
+       5,
+       1,
+       3
+      ]
+     ],
+     "outcome": "emergent",
+     "outgoing": [
+      {
+       "frame_offset": -801,
+       "phase_at_t_react": 3,
+       "species_id": "R110-N03"
+      }
+     ],
+     "settle_lag": 80,
+     "source_entry_count": 42,
+     "species_pair": [
+      "R110-S05",
+      "R110-S04"
+     ],
+     "unresolved": false
+    },
+    {
+     "inconsistent": null,
+     "onset_condition_count": 1,
+     "onset_conditions": [
+      [
+       0,
+       4,
+       1,
+       1,
+       11
+      ]
+     ],
+     "outcome": "annihilation",
+     "outgoing": [],
+     "settle_lag": 80,
+     "source_entry_count": 24,
+     "species_pair": [
+      "R110-S06",
+      "R110-S01"
+     ],
+     "unresolved": false
+    },
+    {
+     "inconsistent": null,
+     "onset_condition_count": 1,
+     "onset_conditions": [
+      [
+       0,
+       4,
+       2,
+       1,
+       11
+      ]
+     ],
+     "outcome": "unresolved",
+     "outgoing": [],
+     "settle_lag": 80,
+     "source_entry_count": 42,
+     "species_pair": [
+      "R110-S06",
+      "R110-S03"
+     ],
+     "unresolved": true
+    },
+    {
+     "inconsistent": null,
+     "onset_condition_count": 1,
+     "onset_conditions": [
+      [
+       0,
+       4,
+       5,
+       1,
+       11
+      ]
+     ],
+     "outcome": "emergent",
+     "outgoing": [
+      {
+       "frame_offset": -793,
+       "phase_at_t_react": 3,
+       "species_id": "R110-N03"
+      }
+     ],
+     "settle_lag": 80,
+     "source_entry_count": 42,
+     "species_pair": [
+      "R110-S06",
+      "R110-S04"
+     ],
+     "unresolved": false
+    },
+    {
+     "inconsistent": null,
+     "onset_condition_count": 1,
+     "onset_conditions": [
+      [
+       0,
+       4,
+       1,
+       1,
+       11
+      ]
+     ],
+     "outcome": "annihilation",
+     "outgoing": [],
+     "settle_lag": 80,
+     "source_entry_count": 24,
+     "species_pair": [
+      "R110-S07",
+      "R110-S01"
+     ],
+     "unresolved": false
+    },
+    {
+     "inconsistent": null,
+     "onset_condition_count": 1,
+     "onset_conditions": [
+      [
+       0,
+       4,
+       2,
+       1,
+       11
+      ]
+     ],
+     "outcome": "unresolved",
+     "outgoing": [],
+     "settle_lag": 80,
+     "source_entry_count": 42,
+     "species_pair": [
+      "R110-S07",
+      "R110-S03"
+     ],
+     "unresolved": true
+    },
+    {
+     "inconsistent": null,
+     "onset_condition_count": 1,
+     "onset_conditions": [
+      [
+       0,
+       4,
+       5,
+       1,
+       11
+      ]
+     ],
+     "outcome": "emergent",
+     "outgoing": [
+      {
+       "frame_offset": -793,
+       "phase_at_t_react": 3,
+       "species_id": "R110-N03"
+      }
+     ],
+     "settle_lag": 80,
+     "source_entry_count": 42,
+     "species_pair": [
+      "R110-S07",
+      "R110-S04"
+     ],
+     "unresolved": false
+    },
+    {
+     "inconsistent": null,
+     "onset_condition_count": 1,
+     "onset_conditions": [
+      [
+       2,
+       1,
+       1,
+       1,
+       14
+      ]
+     ],
+     "outcome": "annihilation",
+     "outgoing": [],
+     "settle_lag": 80,
+     "source_entry_count": 24,
+     "species_pair": [
+      "R110-S08",
+      "R110-S01"
+     ],
+     "unresolved": false
+    },
+    {
+     "inconsistent": null,
+     "onset_condition_count": 1,
+     "onset_conditions": [
+      [
+       2,
+       1,
+       2,
+       1,
+       14
+      ]
+     ],
+     "outcome": "unresolved",
+     "outgoing": [],
+     "settle_lag": 80,
+     "source_entry_count": 42,
+     "species_pair": [
+      "R110-S08",
+      "R110-S03"
+     ],
+     "unresolved": true
+    },
+    {
+     "inconsistent": null,
+     "onset_condition_count": 1,
+     "onset_conditions": [
+      [
+       2,
+       1,
+       5,
+       1,
+       14
+      ]
+     ],
+     "outcome": "unresolved",
+     "outgoing": [],
+     "settle_lag": 80,
+     "source_entry_count": 42,
+     "species_pair": [
+      "R110-S08",
+      "R110-S04"
+     ],
+     "unresolved": true
+    }
+   ],
+   "rule": 110,
+   "settle_lag": 80,
+   "species": [
+    {
+     "alignments": [
+      [
+       0,
+       13
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       3,
+       8
+      ],
+      [
+       4,
+       11
+      ],
+      [
+       5,
+       0
+      ],
+      [
+       6,
+       3
+      ],
+      [
+       7,
+       6
+      ],
+      [
+       8,
+       9
+      ],
+      [
+       9,
+       12
+      ],
+      [
+       10,
+       1
+      ],
+      [
+       11,
+       4
+      ],
+      [
+       12,
+       10
+      ],
+      [
+       13,
+       2
+      ],
+      [
+       14,
+       5
+      ],
+      [
+       15,
+       8
+      ],
+      [
+       16,
+       11
+      ],
+      [
+       17,
+       0
+      ],
+      [
+       18,
+       3
+      ],
+      [
+       19,
+       6
+      ],
+      [
+       20,
+       9
+      ],
+      [
+       21,
+       12
+      ],
+      [
+       22,
+       1
+      ],
+      [
+       23,
+       4
+      ],
+      [
+       24,
+       12
+      ],
+      [
+       25,
+       1
+      ],
+      [
+       26,
+       4
+      ],
+      [
+       27,
+       12
+      ],
+      [
+       28,
+       1
+      ],
+      [
+       29,
+       4
+      ]
+     ],
+     "defect_width": 38,
+     "e": -8,
+     "q": 30,
+     "reduced_velocity": "-4/15",
+     "source": "emergent",
+     "species_id": "R110-N01",
+     "steps": [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      2,
+      2,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      4,
+      -1,
+      -1,
+      4,
+      -1,
+      -1,
+      5
+     ]
+    },
+    {
+     "alignments": [
+      [
+       0,
+       12
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       9
+      ]
+     ],
+     "defect_width": 37,
+     "e": -2,
+     "q": 4,
+     "reduced_velocity": "-1/2",
+     "source": "emergent",
+     "species_id": "R110-N02",
+     "steps": [
+      -1,
+      -1,
+      1,
+      -1
+     ]
+    },
+    {
+     "alignments": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       3,
+       9
+      ],
+      [
+       4,
+       12
+      ],
+      [
+       5,
+       1
+      ],
+      [
+       6,
+       4
+      ]
+     ],
+     "defect_width": 20,
+     "e": 0,
+     "q": 7,
+     "reduced_velocity": "0/1",
+     "source": "emergent",
+     "species_id": "R110-N03",
+     "steps": [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      6
+     ]
+    },
+    {
+     "alignments": [
+      [
+       0,
+       12
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       9
+      ]
+     ],
+     "defect_width": 27,
+     "e": -2,
+     "q": 4,
+     "reduced_velocity": "-1/2",
+     "source": "seed",
+     "species_id": "R110-S01",
+     "steps": [
+      -1,
+      -1,
+      1,
+      -1
+     ]
+    },
+    {
+     "alignments": [
+      [
+       0,
+       13
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       3,
+       8
+      ],
+      [
+       4,
+       11
+      ],
+      [
+       5,
+       0
+      ],
+      [
+       6,
+       3
+      ],
+      [
+       7,
+       6
+      ],
+      [
+       8,
+       9
+      ],
+      [
+       9,
+       12
+      ],
+      [
+       10,
+       1
+      ],
+      [
+       11,
+       4
+      ],
+      [
+       12,
+       10
+      ],
+      [
+       13,
+       2
+      ],
+      [
+       14,
+       5
+      ],
+      [
+       15,
+       8
+      ],
+      [
+       16,
+       11
+      ],
+      [
+       17,
+       0
+      ],
+      [
+       18,
+       3
+      ],
+      [
+       19,
+       6
+      ],
+      [
+       20,
+       9
+      ],
+      [
+       21,
+       12
+      ],
+      [
+       22,
+       1
+      ],
+      [
+       23,
+       4
+      ],
+      [
+       24,
+       12
+      ],
+      [
+       25,
+       1
+      ],
+      [
+       26,
+       4
+      ],
+      [
+       27,
+       12
+      ],
+      [
+       28,
+       1
+      ],
+      [
+       29,
+       4
+      ]
+     ],
+     "defect_width": 31,
+     "e": -8,
+     "q": 30,
+     "reduced_velocity": "-4/15",
+     "source": "seed",
+     "species_id": "R110-S02",
+     "steps": [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      2,
+      2,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      4,
+      -1,
+      -1,
+      4,
+      -1,
+      -1,
+      5
+     ]
+    },
+    {
+     "alignments": [
+      [
+       0,
+       9
+      ],
+      [
+       1,
+       12
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       4,
+       10
+      ],
+      [
+       5,
+       1
+      ],
+      [
+       6,
+       4
+      ]
+     ],
+     "defect_width": 14,
+     "e": 0,
+     "q": 7,
+     "reduced_velocity": "0/1",
+     "source": "seed",
+     "species_id": "R110-S03",
+     "steps": [
+      -1,
+      -1,
+      -1,
+      2,
+      1,
+      -1,
+      1
+     ]
+    },
+    {
+     "alignments": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       3,
+       9
+      ],
+      [
+       4,
+       12
+      ],
+      [
+       5,
+       1
+      ],
+      [
+       6,
+       4
+      ]
+     ],
+     "defect_width": 14,
+     "e": 0,
+     "q": 7,
+     "reduced_velocity": "0/1",
+     "source": "seed",
+     "species_id": "R110-S04",
+     "steps": [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      6
+     ]
+    },
+    {
+     "alignments": [
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       12
+      ],
+      [
+       2,
+       1
+      ]
+     ],
+     "defect_width": 7,
+     "e": 2,
+     "q": 3,
+     "reduced_velocity": "2/3",
+     "source": "seed",
+     "species_id": "R110-S05",
+     "steps": [
+      4,
+      -1,
+      -1
+     ]
+    },
+    {
+     "alignments": [
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       12
+      ],
+      [
+       2,
+       1
+      ]
+     ],
+     "defect_width": 12,
+     "e": 2,
+     "q": 3,
+     "reduced_velocity": "2/3",
+     "source": "seed",
+     "species_id": "R110-S06",
+     "steps": [
+      4,
+      -1,
+      -1
+     ]
+    },
+    {
+     "alignments": [
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       12
+      ],
+      [
+       2,
+       1
+      ]
+     ],
+     "defect_width": 12,
+     "e": 2,
+     "q": 3,
+     "reduced_velocity": "2/3",
+     "source": "seed",
+     "species_id": "R110-S07",
+     "steps": [
+      4,
+      -1,
+      -1
+     ]
+    },
+    {
+     "alignments": [
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       12
+      ],
+      [
+       2,
+       1
+      ]
+     ],
+     "defect_width": 16,
+     "e": 2,
+     "q": 3,
+     "reduced_velocity": "2/3",
+     "source": "seed",
+     "species_id": "R110-S08",
+     "steps": [
+      4,
+      -1,
+      -1
+     ]
+    }
+   ],
+   "species_count": 11,
+   "table_species_ids": [
+    "R110-S03",
+    "R110-S01",
+    "R110-S04",
+    "R110-S05",
+    "R110-S06",
+    "R110-S07",
+    "R110-S08"
+   ]
+  },
+  "rule184_alternating": {
+   "background": {
+    "L": 2,
+    "p": 2,
+    "pure_shift": true,
+    "shift_s": 1,
+    "words": [
+     "01",
+     "10"
+    ]
+   },
+   "derived_metadata": {
+    "alignment_checks": []
+   },
+   "reactions": [
+    {
+     "inconsistent": null,
+     "onset_condition_count": 1,
+     "onset_conditions": [
+      [
+       0,
+       1,
+       0,
+       0,
+       -1
+      ]
+     ],
+     "outcome": "annihilation",
+     "outgoing": [],
+     "settle_lag": 0,
+     "source_entry_count": 2,
+     "species_pair": [
+      "R184-S02",
+      "R184-S01"
+     ],
+     "unresolved": false
+    }
+   ],
+   "rule": 184,
+   "settle_lag": 0,
+   "species": [
+    {
+     "alignments": [
+      [
+       0,
+       0
+      ]
+     ],
+     "defect_width": 1,
+     "e": -1,
+     "q": 1,
+     "reduced_velocity": "-1/1",
+     "source": "seed",
+     "species_id": "R184-S01",
+     "steps": [
+      -1
+     ]
+    },
+    {
+     "alignments": [
+      [
+       0,
+       1
+      ]
+     ],
+     "defect_width": 1,
+     "e": 1,
+     "q": 1,
+     "reduced_velocity": "1/1",
+     "source": "seed",
+     "species_id": "R184-S02",
+     "steps": [
+      1
+     ]
+    }
+   ],
+   "species_count": 2,
+   "table_species_ids": [
+    "R184-S02",
+    "R184-S01"
+   ]
+  },
+  "rule54": {
+   "background": {
+    "L": 4,
+    "p": 4,
+    "pure_shift": false,
+    "shift_s": null,
+    "words": [
+     "0001",
+     "1011",
+     "0100",
+     "1110"
+    ]
+   },
+   "derived_metadata": {
+    "alignment_checks": [
+     {
+      "alignment_count": 2,
+      "alignments": [
+       [
+        1,
+        1
+       ],
+       [
+        3,
+        3
+       ]
+      ],
+      "background_phase": 0,
+      "horizon": 32,
+      "reason": "background_phase_for_detection",
+      "species_id": "R54-N01"
+     }
+    ]
+   },
+   "reactions": [
+    {
+     "inconsistent": null,
+     "onset_condition_count": 2,
+     "onset_conditions": [
+      [
+       0,
+       1,
+       1,
+       0,
+       0,
+       3
+      ],
+      [
+       2,
+       1,
+       3,
+       0,
+       2,
+       3
+      ]
+     ],
+     "outcome": "emergent",
+     "outgoing": [
+      {
+       "frame_offset": 0,
+       "phase_at_t_react": 2,
+       "species_id": "R54-N01"
+      }
+     ],
+     "settle_lag": 1,
+     "source_entry_count": 4,
+     "species_pair": [
+      "R54-S02",
+      "R54-S01"
+     ],
+     "unresolved": false
+    },
+    {
+     "inconsistent": null,
+     "onset_condition_count": 2,
+     "onset_conditions": [
+      [
+       1,
+       0,
+       2,
+       0,
+       3,
+       1
+      ],
+      [
+       3,
+       0,
+       0,
+       0,
+       1,
+       1
+      ]
+     ],
+     "outcome": "annihilation",
+     "outgoing": [],
+     "settle_lag": 1,
+     "source_entry_count": 2,
+     "species_pair": [
+      "R54-S03",
+      "R54-S01"
+     ],
+     "unresolved": false
+    },
+    {
+     "inconsistent": null,
+     "onset_condition_count": 2,
+     "onset_conditions": [
+      [
+       0,
+       0,
+       1,
+       3,
+       3,
+       2
+      ],
+      [
+       2,
+       0,
+       3,
+       3,
+       1,
+       2
+      ]
+     ],
+     "outcome": "emergent",
+     "outgoing": [
+      {
+       "frame_offset": 0,
+       "phase_at_t_react": 2,
+       "species_id": "R54-N01"
+      }
+     ],
+     "settle_lag": 1,
+     "source_entry_count": 4,
+     "species_pair": [
+      "R54-S03",
+      "R54-S02"
+     ],
+     "unresolved": false
+    }
+   ],
+   "rule": 54,
+   "settle_lag": 1,
+   "species": [
+    {
+     "alignments": [
+      [
+       1,
+       1
+      ],
+      [
+       3,
+       3
+      ]
+     ],
+     "defect_width": 7,
+     "e": 0,
+     "q": 4,
+     "reduced_velocity": "0/1",
+     "source": "emergent",
+     "species_id": "R54-N01",
+     "steps": [
+      1,
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "alignments": [
+      [
+       0,
+       0
+      ]
+     ],
+     "defect_width": 2,
+     "e": -1,
+     "q": 1,
+     "reduced_velocity": "-1/1",
+     "source": "seed",
+     "species_id": "R54-S01",
+     "steps": [
+      -1
+     ]
+    },
+    {
+     "alignments": [
+      [
+       1,
+       1
+      ],
+      [
+       3,
+       3
+      ]
+     ],
+     "defect_width": 4,
+     "e": 0,
+     "q": 4,
+     "reduced_velocity": "0/1",
+     "source": "seed",
+     "species_id": "R54-S02",
+     "steps": [
+      1,
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "alignments": [
+      [
+       0,
+       1
+      ]
+     ],
+     "defect_width": 2,
+     "e": 1,
+     "q": 1,
+     "reduced_velocity": "1/1",
+     "source": "seed",
+     "species_id": "R54-S03",
+     "steps": [
+      1
+     ]
+    }
+   ],
+   "species_count": 4,
+   "table_species_ids": [
+    "R54-S02",
+    "R54-S01",
+    "R54-S03"
+   ]
+  }
+ },
+ "round": 11,
+ "stage_a_sources": {
+  "collisions": {
+   "path": "experiments/round11_collisions/data/results.json",
+   "present": true,
+   "sha256": "4cd1bf1530e7d86575ef5f0234bcbd16c8203a7379ada38b2e6d38f5b3b34ccf"
+  },
+  "object_discovery": {
+   "path": "experiments/round11_object_discovery/data/results.json",
+   "present": true,
+   "sha256": "ba534c4f878f24b43f32e4e13829242c7b212b0ba69a20a392cb638ead5c438d"
+  },
+  "rule110_catalog": {
+   "path": "experiments/round11_rule110_catalog/data/results.json",
+   "present": true,
+   "sha256": "703593824e60494a85243857de4c2d44532ffee9ced1e47f48ad33f2ef0d4891"
+  },
+  "vacuum_discovery": {
+   "path": "experiments/round11_vacuum_discovery/data/results.json",
+   "present": true,
+   "sha256": "b78c5886cd406b77b55ecd32362f843a560fbaaebdd159335e6d9b706f041dc4"
+  }
+ },
+ "summary": {
+  "cost_scaling_all_exact": true,
+  "datasets": [
+   "rule110",
+   "rule184_alternating",
+   "rule54"
+  ],
+  "declared_config_events": 9,
+  "declared_configs": 10,
+  "declared_configs_all_exact": true,
+  "failure_witnesses": 9,
+  "failure_witnesses_all_expected": true,
+  "free_flow_checks": {
+   "rule110": 101,
+   "rule184_alternating": 2,
+   "rule54": 24
+  },
+  "free_flow_failures": {
+   "rule110": 0,
+   "rule184_alternating": 0,
+   "rule54": 0
+  },
+  "reaction_onset_matches": 556,
+  "reaction_table_entries_validated": 556,
+  "resolved_entries_verified": 346,
+  "unresolved_entries": 210
+ }
+}

@@ -1,0 +1,8989 @@
+{
+  "actuators_memory": {
+    "minimal_class_members": {
+      "0": [
+        "01"
+      ],
+      "1": [
+        "10"
+      ],
+      "2": [
+        "11"
+      ]
+    },
+    "minimal_outputs": {
+      "0": "01",
+      "1": "10",
+      "2": "11"
+    },
+    "minimal_state_count": 3,
+    "output_change_inputs_from_state": {
+      "01": [
+        "10",
+        "11"
+      ],
+      "10": [
+        "11"
+      ],
+      "11": [
+        "00",
+        "01",
+        "10"
+      ]
+    },
+    "output_channel_controlled_by_state": true,
+    "output_is_state_readout": true,
+    "output_mode": "window_word",
+    "reachable_readout_values": 3,
+    "residual_memory_bits": 2
+  },
+  "adversarial": {
+    "cost_table": [
+      {
+        "cost": {
+          "clock_bits_declared": 0,
+          "full_window_retained_bits": 2,
+          "initial_state_bits": 2,
+          "input_bits_per_step": 2,
+          "interface_bits_per_step": 4,
+          "output_bits_per_step": 2,
+          "program_bits_table_encoding": 48,
+          "q_minimal_states": 3,
+          "state_bits": 2,
+          "transition_entries": 12
+        },
+        "initial_word": "10",
+        "input_offsets": [
+          2,
+          3
+        ],
+        "minimal_states": 3,
+        "name": "canonical_w2_v1_10",
+        "output_mode": "window_word",
+        "reachable_state_count": 3,
+        "v": 1,
+        "w": 2
+      },
+      {
+        "cost": {
+          "clock_bits_declared": 0,
+          "full_window_retained_bits": 2,
+          "initial_state_bits": 1,
+          "input_bits_per_step": 2,
+          "interface_bits_per_step": 3,
+          "output_bits_per_step": 1,
+          "program_bits_table_encoding": 16,
+          "q_minimal_states": 2,
+          "state_bits": 1,
+          "transition_entries": 8
+        },
+        "initial_word": "10",
+        "input_offsets": [
+          2,
+          3
+        ],
+        "minimal_states": 2,
+        "name": "canonical_w2_v1_10_leading",
+        "output_mode": "leading_bit",
+        "reachable_state_count": 3,
+        "v": 1,
+        "w": 2
+      },
+      {
+        "cost": {
+          "clock_bits_declared": 0,
+          "full_window_retained_bits": 2,
+          "initial_state_bits": 2,
+          "input_bits_per_step": 2,
+          "interface_bits_per_step": 3,
+          "output_bits_per_step": 1,
+          "program_bits_table_encoding": 36,
+          "q_minimal_states": 3,
+          "state_bits": 2,
+          "transition_entries": 12
+        },
+        "initial_word": "10",
+        "input_offsets": [
+          2,
+          3
+        ],
+        "minimal_states": 3,
+        "name": "canonical_w2_v1_10_trailing",
+        "output_mode": "trailing_bit",
+        "reachable_state_count": 3,
+        "v": 1,
+        "w": 2
+      },
+      {
+        "cost": {
+          "clock_bits_declared": 0,
+          "full_window_retained_bits": 1,
+          "initial_state_bits": 1,
+          "input_bits_per_step": 2,
+          "interface_bits_per_step": 3,
+          "output_bits_per_step": 1,
+          "program_bits_table_encoding": 16,
+          "q_minimal_states": 2,
+          "state_bits": 1,
+          "transition_entries": 8
+        },
+        "initial_word": "1",
+        "input_offsets": [
+          1,
+          2
+        ],
+        "minimal_states": 2,
+        "name": "narrow_w1_v1_1",
+        "output_mode": "window_word",
+        "reachable_state_count": 2,
+        "v": 1,
+        "w": 1
+      },
+      {
+        "cost": {
+          "clock_bits_declared": 0,
+          "full_window_retained_bits": 3,
+          "initial_state_bits": 3,
+          "input_bits_per_step": 2,
+          "interface_bits_per_step": 5,
+          "output_bits_per_step": 3,
+          "program_bits_table_encoding": 144,
+          "q_minimal_states": 6,
+          "state_bits": 3,
+          "transition_entries": 24
+        },
+        "initial_word": "100",
+        "input_offsets": [
+          3,
+          4
+        ],
+        "minimal_states": 6,
+        "name": "wide_w3_v1_100",
+        "output_mode": "window_word",
+        "reachable_state_count": 6,
+        "v": 1,
+        "w": 3
+      },
+      {
+        "cost": {
+          "clock_bits_declared": 0,
+          "full_window_retained_bits": 4,
+          "initial_state_bits": 4,
+          "input_bits_per_step": 2,
+          "interface_bits_per_step": 6,
+          "output_bits_per_step": 4,
+          "program_bits_table_encoding": 320,
+          "q_minimal_states": 10,
+          "state_bits": 4,
+          "transition_entries": 40
+        },
+        "initial_word": "1000",
+        "input_offsets": [
+          4,
+          5
+        ],
+        "minimal_states": 10,
+        "name": "wide_w4_v1_1000",
+        "output_mode": "window_word",
+        "reachable_state_count": 10,
+        "v": 1,
+        "w": 4
+      },
+      {
+        "cost": {
+          "clock_bits_declared": 0,
+          "full_window_retained_bits": 2,
+          "initial_state_bits": 2,
+          "input_bits_per_step": 2,
+          "interface_bits_per_step": 4,
+          "output_bits_per_step": 2,
+          "program_bits_table_encoding": 48,
+          "q_minimal_states": 3,
+          "state_bits": 2,
+          "transition_entries": 12
+        },
+        "initial_word": "01",
+        "input_offsets": [
+          2,
+          3
+        ],
+        "minimal_states": 3,
+        "name": "anchored_leading_w2_v1_01",
+        "output_mode": "window_word",
+        "reachable_state_count": 3,
+        "v": 1,
+        "w": 2
+      },
+      {
+        "cost": {
+          "clock_bits_declared": 0,
+          "full_window_retained_bits": 2,
+          "initial_state_bits": 2,
+          "input_bits_per_step": 2,
+          "interface_bits_per_step": 4,
+          "output_bits_per_step": 2,
+          "program_bits_table_encoding": 64,
+          "q_minimal_states": 4,
+          "state_bits": 2,
+          "transition_entries": 16
+        },
+        "initial_word": "10",
+        "input_offsets": [
+          -1,
+          2
+        ],
+        "minimal_states": 4,
+        "name": "static_w2_v0_10",
+        "output_mode": "window_word",
+        "reachable_state_count": 4,
+        "v": 0,
+        "w": 2
+      },
+      {
+        "cost": {
+          "clock_bits_declared": 0,
+          "full_window_retained_bits": 2,
+          "initial_state_bits": 2,
+          "input_bits_per_step": 3,
+          "interface_bits_per_step": 5,
+          "output_bits_per_step": 2,
+          "program_bits_table_encoding": 128,
+          "q_minimal_states": 4,
+          "state_bits": 2,
+          "transition_entries": 32
+        },
+        "initial_word": "10",
+        "input_offsets": [
+          2,
+          3,
+          4
+        ],
+        "minimal_states": 4,
+        "name": "wrong_speed_w2_v2_10",
+        "output_mode": "window_word",
+        "reachable_state_count": 4,
+        "v": 2,
+        "w": 2
+      },
+      {
+        "cost": {
+          "clock_bits_declared": 0,
+          "full_window_retained_bits": 2,
+          "initial_state_bits": 2,
+          "input_bits_per_step": 2,
+          "interface_bits_per_step": 4,
+          "output_bits_per_step": 2,
+          "program_bits_table_encoding": 48,
+          "q_minimal_states": 3,
+          "state_bits": 2,
+          "transition_entries": 12
+        },
+        "initial_word": "10",
+        "input_offsets": [
+          -2,
+          -1
+        ],
+        "minimal_states": 3,
+        "name": "wrong_speed_w2_vm1_10",
+        "output_mode": "window_word",
+        "reachable_state_count": 3,
+        "v": -1,
+        "w": 2
+      }
+    ],
+    "interaction_cases": {
+      "adjacent_pair_11": {
+        "moving_records_minimal_onset": [
+          {
+            "anchor_count": 2,
+            "anchors": [
+              -1,
+              1
+            ],
+            "moving": true,
+            "onset": 1,
+            "p": 1,
+            "pattern": "1",
+            "v": 1,
+            "w": 1
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              1
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "1",
+            "v": 1,
+            "w": 1
+          },
+          {
+            "anchor_count": 2,
+            "anchors": [
+              -2,
+              0
+            ],
+            "moving": true,
+            "onset": 1,
+            "p": 1,
+            "pattern": "01",
+            "v": 1,
+            "w": 2
+          },
+          {
+            "anchor_count": 2,
+            "anchors": [
+              -1,
+              1
+            ],
+            "moving": true,
+            "onset": 1,
+            "p": 1,
+            "pattern": "10",
+            "v": 1,
+            "w": 2
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              1
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "10",
+            "v": 1,
+            "w": 2
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              -3
+            ],
+            "moving": true,
+            "onset": 1,
+            "p": 1,
+            "pattern": "001",
+            "v": 1,
+            "w": 3
+          },
+          {
+            "anchor_count": 2,
+            "anchors": [
+              -2,
+              0
+            ],
+            "moving": true,
+            "onset": 1,
+            "p": 1,
+            "pattern": "010",
+            "v": 1,
+            "w": 3
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              1
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "100",
+            "v": 1,
+            "w": 3
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              -1
+            ],
+            "moving": true,
+            "onset": 1,
+            "p": 1,
+            "pattern": "101",
+            "v": 1,
+            "w": 3
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              -4
+            ],
+            "moving": true,
+            "onset": 1,
+            "p": 1,
+            "pattern": "0001",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              -3
+            ],
+            "moving": true,
+            "onset": 1,
+            "p": 1,
+            "pattern": "0010",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              0
+            ],
+            "moving": true,
+            "onset": 1,
+            "p": 1,
+            "pattern": "0100",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              -2
+            ],
+            "moving": true,
+            "onset": 1,
+            "p": 1,
+            "pattern": "0101",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              1
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "1000",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              -1
+            ],
+            "moving": true,
+            "onset": 1,
+            "p": 1,
+            "pattern": "1010",
+            "v": 1,
+            "w": 4
+          }
+        ],
+        "onset0_moving_count": 4,
+        "onset0_moving_records": [
+          {
+            "anchor_count": 1,
+            "anchors": [
+              1
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "1",
+            "v": 1,
+            "w": 1
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              1
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "10",
+            "v": 1,
+            "w": 2
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              1
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "100",
+            "v": 1,
+            "w": 3
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              1
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "1000",
+            "v": 1,
+            "w": 4
+          }
+        ],
+        "positions_by_t": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            7,
+            9
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            9,
+            11
+          ],
+          [
+            10,
+            12
+          ],
+          [
+            11,
+            13
+          ],
+          [
+            12,
+            14
+          ],
+          [
+            13,
+            15
+          ],
+          [
+            14,
+            16
+          ],
+          [
+            15,
+            17
+          ]
+        ],
+        "raw_record_count": 43,
+        "records": [
+          {
+            "anchor_count": 1,
+            "anchors": [
+              1
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "1",
+            "v": 1,
+            "w": 1
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              1
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "10",
+            "v": 1,
+            "w": 2
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              1
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "100",
+            "v": 1,
+            "w": 3
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              1
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "1000",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 2,
+            "anchors": [
+              -1,
+              1
+            ],
+            "moving": true,
+            "onset": 1,
+            "p": 1,
+            "pattern": "1",
+            "v": 1,
+            "w": 1
+          },
+          {
+            "anchor_count": 2,
+            "anchors": [
+              -2,
+              0
+            ],
+            "moving": true,
+            "onset": 1,
+            "p": 1,
+            "pattern": "01",
+            "v": 1,
+            "w": 2
+          },
+          {
+            "anchor_count": 2,
+            "anchors": [
+              -1,
+              1
+            ],
+            "moving": true,
+            "onset": 1,
+            "p": 1,
+            "pattern": "10",
+            "v": 1,
+            "w": 2
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              -3
+            ],
+            "moving": true,
+            "onset": 1,
+            "p": 1,
+            "pattern": "001",
+            "v": 1,
+            "w": 3
+          },
+          {
+            "anchor_count": 2,
+            "anchors": [
+              -2,
+              0
+            ],
+            "moving": true,
+            "onset": 1,
+            "p": 1,
+            "pattern": "010",
+            "v": 1,
+            "w": 3
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              1
+            ],
+            "moving": true,
+            "onset": 1,
+            "p": 1,
+            "pattern": "100",
+            "v": 1,
+            "w": 3
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              -1
+            ],
+            "moving": true,
+            "onset": 1,
+            "p": 1,
+            "pattern": "101",
+            "v": 1,
+            "w": 3
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              -4
+            ],
+            "moving": true,
+            "onset": 1,
+            "p": 1,
+            "pattern": "0001",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              -3
+            ],
+            "moving": true,
+            "onset": 1,
+            "p": 1,
+            "pattern": "0010",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              0
+            ],
+            "moving": true,
+            "onset": 1,
+            "p": 1,
+            "pattern": "0100",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              -2
+            ],
+            "moving": true,
+            "onset": 1,
+            "p": 1,
+            "pattern": "0101",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              1
+            ],
+            "moving": true,
+            "onset": 1,
+            "p": 1,
+            "pattern": "1000",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              -1
+            ],
+            "moving": true,
+            "onset": 1,
+            "p": 1,
+            "pattern": "1010",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 2,
+            "anchors": [
+              -1,
+              1
+            ],
+            "moving": true,
+            "onset": 2,
+            "p": 1,
+            "pattern": "1",
+            "v": 1,
+            "w": 1
+          },
+          {
+            "anchor_count": 2,
+            "anchors": [
+              -2,
+              0
+            ],
+            "moving": true,
+            "onset": 2,
+            "p": 1,
+            "pattern": "01",
+            "v": 1,
+            "w": 2
+          },
+          {
+            "anchor_count": 2,
+            "anchors": [
+              -1,
+              1
+            ],
+            "moving": true,
+            "onset": 2,
+            "p": 1,
+            "pattern": "10",
+            "v": 1,
+            "w": 2
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              -3
+            ],
+            "moving": true,
+            "onset": 2,
+            "p": 1,
+            "pattern": "001",
+            "v": 1,
+            "w": 3
+          },
+          {
+            "anchor_count": 2,
+            "anchors": [
+              -2,
+              0
+            ],
+            "moving": true,
+            "onset": 2,
+            "p": 1,
+            "pattern": "010",
+            "v": 1,
+            "w": 3
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              1
+            ],
+            "moving": true,
+            "onset": 2,
+            "p": 1,
+            "pattern": "100",
+            "v": 1,
+            "w": 3
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              -1
+            ],
+            "moving": true,
+            "onset": 2,
+            "p": 1,
+            "pattern": "101",
+            "v": 1,
+            "w": 3
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              -4
+            ],
+            "moving": true,
+            "onset": 2,
+            "p": 1,
+            "pattern": "0001",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              -3
+            ],
+            "moving": true,
+            "onset": 2,
+            "p": 1,
+            "pattern": "0010",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              0
+            ],
+            "moving": true,
+            "onset": 2,
+            "p": 1,
+            "pattern": "0100",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              -2
+            ],
+            "moving": true,
+            "onset": 2,
+            "p": 1,
+            "pattern": "0101",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              1
+            ],
+            "moving": true,
+            "onset": 2,
+            "p": 1,
+            "pattern": "1000",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              -1
+            ],
+            "moving": true,
+            "onset": 2,
+            "p": 1,
+            "pattern": "1010",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 2,
+            "anchors": [
+              -1,
+              1
+            ],
+            "moving": true,
+            "onset": 3,
+            "p": 1,
+            "pattern": "1",
+            "v": 1,
+            "w": 1
+          },
+          {
+            "anchor_count": 2,
+            "anchors": [
+              -2,
+              0
+            ],
+            "moving": true,
+            "onset": 3,
+            "p": 1,
+            "pattern": "01",
+            "v": 1,
+            "w": 2
+          },
+          {
+            "anchor_count": 2,
+            "anchors": [
+              -1,
+              1
+            ],
+            "moving": true,
+            "onset": 3,
+            "p": 1,
+            "pattern": "10",
+            "v": 1,
+            "w": 2
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              -3
+            ],
+            "moving": true,
+            "onset": 3,
+            "p": 1,
+            "pattern": "001",
+            "v": 1,
+            "w": 3
+          },
+          {
+            "anchor_count": 2,
+            "anchors": [
+              -2,
+              0
+            ],
+            "moving": true,
+            "onset": 3,
+            "p": 1,
+            "pattern": "010",
+            "v": 1,
+            "w": 3
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              1
+            ],
+            "moving": true,
+            "onset": 3,
+            "p": 1,
+            "pattern": "100",
+            "v": 1,
+            "w": 3
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              -1
+            ],
+            "moving": true,
+            "onset": 3,
+            "p": 1,
+            "pattern": "101",
+            "v": 1,
+            "w": 3
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              -4
+            ],
+            "moving": true,
+            "onset": 3,
+            "p": 1,
+            "pattern": "0001",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              -3
+            ],
+            "moving": true,
+            "onset": 3,
+            "p": 1,
+            "pattern": "0010",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              0
+            ],
+            "moving": true,
+            "onset": 3,
+            "p": 1,
+            "pattern": "0100",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              -2
+            ],
+            "moving": true,
+            "onset": 3,
+            "p": 1,
+            "pattern": "0101",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              1
+            ],
+            "moving": true,
+            "onset": 3,
+            "p": 1,
+            "pattern": "1000",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              -1
+            ],
+            "moving": true,
+            "onset": 3,
+            "p": 1,
+            "pattern": "1010",
+            "v": 1,
+            "w": 4
+          }
+        ],
+        "records_minimal_onset": [
+          {
+            "anchor_count": 2,
+            "anchors": [
+              -1,
+              1
+            ],
+            "moving": true,
+            "onset": 1,
+            "p": 1,
+            "pattern": "1",
+            "v": 1,
+            "w": 1
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              1
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "1",
+            "v": 1,
+            "w": 1
+          },
+          {
+            "anchor_count": 2,
+            "anchors": [
+              -2,
+              0
+            ],
+            "moving": true,
+            "onset": 1,
+            "p": 1,
+            "pattern": "01",
+            "v": 1,
+            "w": 2
+          },
+          {
+            "anchor_count": 2,
+            "anchors": [
+              -1,
+              1
+            ],
+            "moving": true,
+            "onset": 1,
+            "p": 1,
+            "pattern": "10",
+            "v": 1,
+            "w": 2
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              1
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "10",
+            "v": 1,
+            "w": 2
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              -3
+            ],
+            "moving": true,
+            "onset": 1,
+            "p": 1,
+            "pattern": "001",
+            "v": 1,
+            "w": 3
+          },
+          {
+            "anchor_count": 2,
+            "anchors": [
+              -2,
+              0
+            ],
+            "moving": true,
+            "onset": 1,
+            "p": 1,
+            "pattern": "010",
+            "v": 1,
+            "w": 3
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              1
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "100",
+            "v": 1,
+            "w": 3
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              -1
+            ],
+            "moving": true,
+            "onset": 1,
+            "p": 1,
+            "pattern": "101",
+            "v": 1,
+            "w": 3
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              -4
+            ],
+            "moving": true,
+            "onset": 1,
+            "p": 1,
+            "pattern": "0001",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              -3
+            ],
+            "moving": true,
+            "onset": 1,
+            "p": 1,
+            "pattern": "0010",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              0
+            ],
+            "moving": true,
+            "onset": 1,
+            "p": 1,
+            "pattern": "0100",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              -2
+            ],
+            "moving": true,
+            "onset": 1,
+            "p": 1,
+            "pattern": "0101",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              1
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "1000",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              -1
+            ],
+            "moving": true,
+            "onset": 1,
+            "p": 1,
+            "pattern": "1010",
+            "v": 1,
+            "w": 4
+          }
+        ],
+        "scanned_candidates": 2920,
+        "seed": [
+          0,
+          1
+        ],
+        "static_record_count": 0
+      },
+      "sensor_trigger_1011": {
+        "moving_records_minimal_onset": [
+          {
+            "anchor_count": 3,
+            "anchors": [
+              -1,
+              1,
+              3
+            ],
+            "moving": true,
+            "onset": 2,
+            "p": 1,
+            "pattern": "1",
+            "v": 1,
+            "w": 1
+          },
+          {
+            "anchor_count": 2,
+            "anchors": [
+              1,
+              3
+            ],
+            "moving": true,
+            "onset": 1,
+            "p": 1,
+            "pattern": "1",
+            "v": 1,
+            "w": 1
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              3
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "1",
+            "v": 1,
+            "w": 1
+          },
+          {
+            "anchor_count": 3,
+            "anchors": [
+              -2,
+              0,
+              2
+            ],
+            "moving": true,
+            "onset": 2,
+            "p": 1,
+            "pattern": "01",
+            "v": 1,
+            "w": 2
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              2
+            ],
+            "moving": true,
+            "onset": 1,
+            "p": 1,
+            "pattern": "01",
+            "v": 1,
+            "w": 2
+          },
+          {
+            "anchor_count": 3,
+            "anchors": [
+              -1,
+              1,
+              3
+            ],
+            "moving": true,
+            "onset": 2,
+            "p": 1,
+            "pattern": "10",
+            "v": 1,
+            "w": 2
+          },
+          {
+            "anchor_count": 2,
+            "anchors": [
+              1,
+              3
+            ],
+            "moving": true,
+            "onset": 1,
+            "p": 1,
+            "pattern": "10",
+            "v": 1,
+            "w": 2
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              3
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "10",
+            "v": 1,
+            "w": 2
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              -3
+            ],
+            "moving": true,
+            "onset": 2,
+            "p": 1,
+            "pattern": "001",
+            "v": 1,
+            "w": 3
+          },
+          {
+            "anchor_count": 3,
+            "anchors": [
+              -2,
+              0,
+              2
+            ],
+            "moving": true,
+            "onset": 2,
+            "p": 1,
+            "pattern": "010",
+            "v": 1,
+            "w": 3
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              2
+            ],
+            "moving": true,
+            "onset": 1,
+            "p": 1,
+            "pattern": "010",
+            "v": 1,
+            "w": 3
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              3
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "100",
+            "v": 1,
+            "w": 3
+          },
+          {
+            "anchor_count": 2,
+            "anchors": [
+              -1,
+              1
+            ],
+            "moving": true,
+            "onset": 2,
+            "p": 1,
+            "pattern": "101",
+            "v": 1,
+            "w": 3
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              1
+            ],
+            "moving": true,
+            "onset": 1,
+            "p": 1,
+            "pattern": "101",
+            "v": 1,
+            "w": 3
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              -4
+            ],
+            "moving": true,
+            "onset": 2,
+            "p": 1,
+            "pattern": "0001",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              -3
+            ],
+            "moving": true,
+            "onset": 2,
+            "p": 1,
+            "pattern": "0010",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              2
+            ],
+            "moving": true,
+            "onset": 1,
+            "p": 1,
+            "pattern": "0100",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 2,
+            "anchors": [
+              -2,
+              0
+            ],
+            "moving": true,
+            "onset": 2,
+            "p": 1,
+            "pattern": "0101",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              3
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "1000",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 2,
+            "anchors": [
+              -1,
+              1
+            ],
+            "moving": true,
+            "onset": 2,
+            "p": 1,
+            "pattern": "1010",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              1
+            ],
+            "moving": true,
+            "onset": 1,
+            "p": 1,
+            "pattern": "1010",
+            "v": 1,
+            "w": 4
+          }
+        ],
+        "onset0_moving_count": 4,
+        "onset0_moving_records": [
+          {
+            "anchor_count": 1,
+            "anchors": [
+              3
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "1",
+            "v": 1,
+            "w": 1
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              3
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "10",
+            "v": 1,
+            "w": 2
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              3
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "100",
+            "v": 1,
+            "w": 3
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              3
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "1000",
+            "v": 1,
+            "w": 4
+          }
+        ],
+        "positions_by_t": [
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            1,
+            2,
+            4
+          ],
+          [
+            1,
+            3,
+            5
+          ],
+          [
+            2,
+            4,
+            6
+          ],
+          [
+            3,
+            5,
+            7
+          ],
+          [
+            4,
+            6,
+            8
+          ],
+          [
+            5,
+            7,
+            9
+          ],
+          [
+            6,
+            8,
+            10
+          ],
+          [
+            7,
+            9,
+            11
+          ],
+          [
+            8,
+            10,
+            12
+          ],
+          [
+            9,
+            11,
+            13
+          ],
+          [
+            10,
+            12,
+            14
+          ],
+          [
+            11,
+            13,
+            15
+          ],
+          [
+            12,
+            14,
+            16
+          ],
+          [
+            13,
+            15,
+            17
+          ],
+          [
+            14,
+            16,
+            18
+          ],
+          [
+            15,
+            17,
+            19
+          ]
+        ],
+        "raw_record_count": 39,
+        "records": [
+          {
+            "anchor_count": 1,
+            "anchors": [
+              3
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "1",
+            "v": 1,
+            "w": 1
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              3
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "10",
+            "v": 1,
+            "w": 2
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              3
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "100",
+            "v": 1,
+            "w": 3
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              3
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "1000",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 2,
+            "anchors": [
+              1,
+              3
+            ],
+            "moving": true,
+            "onset": 1,
+            "p": 1,
+            "pattern": "1",
+            "v": 1,
+            "w": 1
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              2
+            ],
+            "moving": true,
+            "onset": 1,
+            "p": 1,
+            "pattern": "01",
+            "v": 1,
+            "w": 2
+          },
+          {
+            "anchor_count": 2,
+            "anchors": [
+              1,
+              3
+            ],
+            "moving": true,
+            "onset": 1,
+            "p": 1,
+            "pattern": "10",
+            "v": 1,
+            "w": 2
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              2
+            ],
+            "moving": true,
+            "onset": 1,
+            "p": 1,
+            "pattern": "010",
+            "v": 1,
+            "w": 3
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              3
+            ],
+            "moving": true,
+            "onset": 1,
+            "p": 1,
+            "pattern": "100",
+            "v": 1,
+            "w": 3
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              1
+            ],
+            "moving": true,
+            "onset": 1,
+            "p": 1,
+            "pattern": "101",
+            "v": 1,
+            "w": 3
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              2
+            ],
+            "moving": true,
+            "onset": 1,
+            "p": 1,
+            "pattern": "0100",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              3
+            ],
+            "moving": true,
+            "onset": 1,
+            "p": 1,
+            "pattern": "1000",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              1
+            ],
+            "moving": true,
+            "onset": 1,
+            "p": 1,
+            "pattern": "1010",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 3,
+            "anchors": [
+              -1,
+              1,
+              3
+            ],
+            "moving": true,
+            "onset": 2,
+            "p": 1,
+            "pattern": "1",
+            "v": 1,
+            "w": 1
+          },
+          {
+            "anchor_count": 3,
+            "anchors": [
+              -2,
+              0,
+              2
+            ],
+            "moving": true,
+            "onset": 2,
+            "p": 1,
+            "pattern": "01",
+            "v": 1,
+            "w": 2
+          },
+          {
+            "anchor_count": 3,
+            "anchors": [
+              -1,
+              1,
+              3
+            ],
+            "moving": true,
+            "onset": 2,
+            "p": 1,
+            "pattern": "10",
+            "v": 1,
+            "w": 2
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              -3
+            ],
+            "moving": true,
+            "onset": 2,
+            "p": 1,
+            "pattern": "001",
+            "v": 1,
+            "w": 3
+          },
+          {
+            "anchor_count": 3,
+            "anchors": [
+              -2,
+              0,
+              2
+            ],
+            "moving": true,
+            "onset": 2,
+            "p": 1,
+            "pattern": "010",
+            "v": 1,
+            "w": 3
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              3
+            ],
+            "moving": true,
+            "onset": 2,
+            "p": 1,
+            "pattern": "100",
+            "v": 1,
+            "w": 3
+          },
+          {
+            "anchor_count": 2,
+            "anchors": [
+              -1,
+              1
+            ],
+            "moving": true,
+            "onset": 2,
+            "p": 1,
+            "pattern": "101",
+            "v": 1,
+            "w": 3
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              -4
+            ],
+            "moving": true,
+            "onset": 2,
+            "p": 1,
+            "pattern": "0001",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              -3
+            ],
+            "moving": true,
+            "onset": 2,
+            "p": 1,
+            "pattern": "0010",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              2
+            ],
+            "moving": true,
+            "onset": 2,
+            "p": 1,
+            "pattern": "0100",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 2,
+            "anchors": [
+              -2,
+              0
+            ],
+            "moving": true,
+            "onset": 2,
+            "p": 1,
+            "pattern": "0101",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              3
+            ],
+            "moving": true,
+            "onset": 2,
+            "p": 1,
+            "pattern": "1000",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 2,
+            "anchors": [
+              -1,
+              1
+            ],
+            "moving": true,
+            "onset": 2,
+            "p": 1,
+            "pattern": "1010",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 3,
+            "anchors": [
+              -1,
+              1,
+              3
+            ],
+            "moving": true,
+            "onset": 3,
+            "p": 1,
+            "pattern": "1",
+            "v": 1,
+            "w": 1
+          },
+          {
+            "anchor_count": 3,
+            "anchors": [
+              -2,
+              0,
+              2
+            ],
+            "moving": true,
+            "onset": 3,
+            "p": 1,
+            "pattern": "01",
+            "v": 1,
+            "w": 2
+          },
+          {
+            "anchor_count": 3,
+            "anchors": [
+              -1,
+              1,
+              3
+            ],
+            "moving": true,
+            "onset": 3,
+            "p": 1,
+            "pattern": "10",
+            "v": 1,
+            "w": 2
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              -3
+            ],
+            "moving": true,
+            "onset": 3,
+            "p": 1,
+            "pattern": "001",
+            "v": 1,
+            "w": 3
+          },
+          {
+            "anchor_count": 3,
+            "anchors": [
+              -2,
+              0,
+              2
+            ],
+            "moving": true,
+            "onset": 3,
+            "p": 1,
+            "pattern": "010",
+            "v": 1,
+            "w": 3
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              3
+            ],
+            "moving": true,
+            "onset": 3,
+            "p": 1,
+            "pattern": "100",
+            "v": 1,
+            "w": 3
+          },
+          {
+            "anchor_count": 2,
+            "anchors": [
+              -1,
+              1
+            ],
+            "moving": true,
+            "onset": 3,
+            "p": 1,
+            "pattern": "101",
+            "v": 1,
+            "w": 3
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              -4
+            ],
+            "moving": true,
+            "onset": 3,
+            "p": 1,
+            "pattern": "0001",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              -3
+            ],
+            "moving": true,
+            "onset": 3,
+            "p": 1,
+            "pattern": "0010",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              2
+            ],
+            "moving": true,
+            "onset": 3,
+            "p": 1,
+            "pattern": "0100",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 2,
+            "anchors": [
+              -2,
+              0
+            ],
+            "moving": true,
+            "onset": 3,
+            "p": 1,
+            "pattern": "0101",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              3
+            ],
+            "moving": true,
+            "onset": 3,
+            "p": 1,
+            "pattern": "1000",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 2,
+            "anchors": [
+              -1,
+              1
+            ],
+            "moving": true,
+            "onset": 3,
+            "p": 1,
+            "pattern": "1010",
+            "v": 1,
+            "w": 4
+          }
+        ],
+        "records_minimal_onset": [
+          {
+            "anchor_count": 3,
+            "anchors": [
+              -1,
+              1,
+              3
+            ],
+            "moving": true,
+            "onset": 2,
+            "p": 1,
+            "pattern": "1",
+            "v": 1,
+            "w": 1
+          },
+          {
+            "anchor_count": 2,
+            "anchors": [
+              1,
+              3
+            ],
+            "moving": true,
+            "onset": 1,
+            "p": 1,
+            "pattern": "1",
+            "v": 1,
+            "w": 1
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              3
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "1",
+            "v": 1,
+            "w": 1
+          },
+          {
+            "anchor_count": 3,
+            "anchors": [
+              -2,
+              0,
+              2
+            ],
+            "moving": true,
+            "onset": 2,
+            "p": 1,
+            "pattern": "01",
+            "v": 1,
+            "w": 2
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              2
+            ],
+            "moving": true,
+            "onset": 1,
+            "p": 1,
+            "pattern": "01",
+            "v": 1,
+            "w": 2
+          },
+          {
+            "anchor_count": 3,
+            "anchors": [
+              -1,
+              1,
+              3
+            ],
+            "moving": true,
+            "onset": 2,
+            "p": 1,
+            "pattern": "10",
+            "v": 1,
+            "w": 2
+          },
+          {
+            "anchor_count": 2,
+            "anchors": [
+              1,
+              3
+            ],
+            "moving": true,
+            "onset": 1,
+            "p": 1,
+            "pattern": "10",
+            "v": 1,
+            "w": 2
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              3
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "10",
+            "v": 1,
+            "w": 2
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              -3
+            ],
+            "moving": true,
+            "onset": 2,
+            "p": 1,
+            "pattern": "001",
+            "v": 1,
+            "w": 3
+          },
+          {
+            "anchor_count": 3,
+            "anchors": [
+              -2,
+              0,
+              2
+            ],
+            "moving": true,
+            "onset": 2,
+            "p": 1,
+            "pattern": "010",
+            "v": 1,
+            "w": 3
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              2
+            ],
+            "moving": true,
+            "onset": 1,
+            "p": 1,
+            "pattern": "010",
+            "v": 1,
+            "w": 3
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              3
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "100",
+            "v": 1,
+            "w": 3
+          },
+          {
+            "anchor_count": 2,
+            "anchors": [
+              -1,
+              1
+            ],
+            "moving": true,
+            "onset": 2,
+            "p": 1,
+            "pattern": "101",
+            "v": 1,
+            "w": 3
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              1
+            ],
+            "moving": true,
+            "onset": 1,
+            "p": 1,
+            "pattern": "101",
+            "v": 1,
+            "w": 3
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              -4
+            ],
+            "moving": true,
+            "onset": 2,
+            "p": 1,
+            "pattern": "0001",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              -3
+            ],
+            "moving": true,
+            "onset": 2,
+            "p": 1,
+            "pattern": "0010",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              2
+            ],
+            "moving": true,
+            "onset": 1,
+            "p": 1,
+            "pattern": "0100",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 2,
+            "anchors": [
+              -2,
+              0
+            ],
+            "moving": true,
+            "onset": 2,
+            "p": 1,
+            "pattern": "0101",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              3
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "1000",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 2,
+            "anchors": [
+              -1,
+              1
+            ],
+            "moving": true,
+            "onset": 2,
+            "p": 1,
+            "pattern": "1010",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              1
+            ],
+            "moving": true,
+            "onset": 1,
+            "p": 1,
+            "pattern": "1010",
+            "v": 1,
+            "w": 4
+          }
+        ],
+        "scanned_candidates": 3080,
+        "seed": [
+          0,
+          2,
+          3
+        ],
+        "static_record_count": 0
+      },
+      "two_cars_gap_101": {
+        "moving_records_minimal_onset": [
+          {
+            "anchor_count": 2,
+            "anchors": [
+              0,
+              2
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "1",
+            "v": 1,
+            "w": 1
+          },
+          {
+            "anchor_count": 2,
+            "anchors": [
+              -1,
+              1
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "01",
+            "v": 1,
+            "w": 2
+          },
+          {
+            "anchor_count": 2,
+            "anchors": [
+              0,
+              2
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "10",
+            "v": 1,
+            "w": 2
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              -2
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "001",
+            "v": 1,
+            "w": 3
+          },
+          {
+            "anchor_count": 2,
+            "anchors": [
+              -1,
+              1
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "010",
+            "v": 1,
+            "w": 3
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              2
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "100",
+            "v": 1,
+            "w": 3
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              0
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "101",
+            "v": 1,
+            "w": 3
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              -3
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "0001",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              -2
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "0010",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              1
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "0100",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              -1
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "0101",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              2
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "1000",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              0
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "1010",
+            "v": 1,
+            "w": 4
+          }
+        ],
+        "onset0_moving_count": 13,
+        "onset0_moving_records": [
+          {
+            "anchor_count": 2,
+            "anchors": [
+              0,
+              2
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "1",
+            "v": 1,
+            "w": 1
+          },
+          {
+            "anchor_count": 2,
+            "anchors": [
+              -1,
+              1
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "01",
+            "v": 1,
+            "w": 2
+          },
+          {
+            "anchor_count": 2,
+            "anchors": [
+              0,
+              2
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "10",
+            "v": 1,
+            "w": 2
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              -2
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "001",
+            "v": 1,
+            "w": 3
+          },
+          {
+            "anchor_count": 2,
+            "anchors": [
+              -1,
+              1
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "010",
+            "v": 1,
+            "w": 3
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              2
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "100",
+            "v": 1,
+            "w": 3
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              0
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "101",
+            "v": 1,
+            "w": 3
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              -3
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "0001",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              -2
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "0010",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              1
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "0100",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              -1
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "0101",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              2
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "1000",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              0
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "1010",
+            "v": 1,
+            "w": 4
+          }
+        ],
+        "positions_by_t": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            7,
+            9
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            9,
+            11
+          ],
+          [
+            10,
+            12
+          ],
+          [
+            11,
+            13
+          ],
+          [
+            12,
+            14
+          ],
+          [
+            13,
+            15
+          ],
+          [
+            14,
+            16
+          ],
+          [
+            15,
+            17
+          ],
+          [
+            16,
+            18
+          ]
+        ],
+        "raw_record_count": 52,
+        "records": [
+          {
+            "anchor_count": 2,
+            "anchors": [
+              0,
+              2
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "1",
+            "v": 1,
+            "w": 1
+          },
+          {
+            "anchor_count": 2,
+            "anchors": [
+              -1,
+              1
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "01",
+            "v": 1,
+            "w": 2
+          },
+          {
+            "anchor_count": 2,
+            "anchors": [
+              0,
+              2
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "10",
+            "v": 1,
+            "w": 2
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              -2
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "001",
+            "v": 1,
+            "w": 3
+          },
+          {
+            "anchor_count": 2,
+            "anchors": [
+              -1,
+              1
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "010",
+            "v": 1,
+            "w": 3
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              2
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "100",
+            "v": 1,
+            "w": 3
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              0
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "101",
+            "v": 1,
+            "w": 3
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              -3
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "0001",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              -2
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "0010",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              1
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "0100",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              -1
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "0101",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              2
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "1000",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              0
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "1010",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 2,
+            "anchors": [
+              0,
+              2
+            ],
+            "moving": true,
+            "onset": 1,
+            "p": 1,
+            "pattern": "1",
+            "v": 1,
+            "w": 1
+          },
+          {
+            "anchor_count": 2,
+            "anchors": [
+              -1,
+              1
+            ],
+            "moving": true,
+            "onset": 1,
+            "p": 1,
+            "pattern": "01",
+            "v": 1,
+            "w": 2
+          },
+          {
+            "anchor_count": 2,
+            "anchors": [
+              0,
+              2
+            ],
+            "moving": true,
+            "onset": 1,
+            "p": 1,
+            "pattern": "10",
+            "v": 1,
+            "w": 2
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              -2
+            ],
+            "moving": true,
+            "onset": 1,
+            "p": 1,
+            "pattern": "001",
+            "v": 1,
+            "w": 3
+          },
+          {
+            "anchor_count": 2,
+            "anchors": [
+              -1,
+              1
+            ],
+            "moving": true,
+            "onset": 1,
+            "p": 1,
+            "pattern": "010",
+            "v": 1,
+            "w": 3
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              2
+            ],
+            "moving": true,
+            "onset": 1,
+            "p": 1,
+            "pattern": "100",
+            "v": 1,
+            "w": 3
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              0
+            ],
+            "moving": true,
+            "onset": 1,
+            "p": 1,
+            "pattern": "101",
+            "v": 1,
+            "w": 3
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              -3
+            ],
+            "moving": true,
+            "onset": 1,
+            "p": 1,
+            "pattern": "0001",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              -2
+            ],
+            "moving": true,
+            "onset": 1,
+            "p": 1,
+            "pattern": "0010",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              1
+            ],
+            "moving": true,
+            "onset": 1,
+            "p": 1,
+            "pattern": "0100",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              -1
+            ],
+            "moving": true,
+            "onset": 1,
+            "p": 1,
+            "pattern": "0101",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              2
+            ],
+            "moving": true,
+            "onset": 1,
+            "p": 1,
+            "pattern": "1000",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              0
+            ],
+            "moving": true,
+            "onset": 1,
+            "p": 1,
+            "pattern": "1010",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 2,
+            "anchors": [
+              0,
+              2
+            ],
+            "moving": true,
+            "onset": 2,
+            "p": 1,
+            "pattern": "1",
+            "v": 1,
+            "w": 1
+          },
+          {
+            "anchor_count": 2,
+            "anchors": [
+              -1,
+              1
+            ],
+            "moving": true,
+            "onset": 2,
+            "p": 1,
+            "pattern": "01",
+            "v": 1,
+            "w": 2
+          },
+          {
+            "anchor_count": 2,
+            "anchors": [
+              0,
+              2
+            ],
+            "moving": true,
+            "onset": 2,
+            "p": 1,
+            "pattern": "10",
+            "v": 1,
+            "w": 2
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              -2
+            ],
+            "moving": true,
+            "onset": 2,
+            "p": 1,
+            "pattern": "001",
+            "v": 1,
+            "w": 3
+          },
+          {
+            "anchor_count": 2,
+            "anchors": [
+              -1,
+              1
+            ],
+            "moving": true,
+            "onset": 2,
+            "p": 1,
+            "pattern": "010",
+            "v": 1,
+            "w": 3
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              2
+            ],
+            "moving": true,
+            "onset": 2,
+            "p": 1,
+            "pattern": "100",
+            "v": 1,
+            "w": 3
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              0
+            ],
+            "moving": true,
+            "onset": 2,
+            "p": 1,
+            "pattern": "101",
+            "v": 1,
+            "w": 3
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              -3
+            ],
+            "moving": true,
+            "onset": 2,
+            "p": 1,
+            "pattern": "0001",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              -2
+            ],
+            "moving": true,
+            "onset": 2,
+            "p": 1,
+            "pattern": "0010",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              1
+            ],
+            "moving": true,
+            "onset": 2,
+            "p": 1,
+            "pattern": "0100",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              -1
+            ],
+            "moving": true,
+            "onset": 2,
+            "p": 1,
+            "pattern": "0101",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              2
+            ],
+            "moving": true,
+            "onset": 2,
+            "p": 1,
+            "pattern": "1000",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              0
+            ],
+            "moving": true,
+            "onset": 2,
+            "p": 1,
+            "pattern": "1010",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 2,
+            "anchors": [
+              0,
+              2
+            ],
+            "moving": true,
+            "onset": 3,
+            "p": 1,
+            "pattern": "1",
+            "v": 1,
+            "w": 1
+          },
+          {
+            "anchor_count": 2,
+            "anchors": [
+              -1,
+              1
+            ],
+            "moving": true,
+            "onset": 3,
+            "p": 1,
+            "pattern": "01",
+            "v": 1,
+            "w": 2
+          },
+          {
+            "anchor_count": 2,
+            "anchors": [
+              0,
+              2
+            ],
+            "moving": true,
+            "onset": 3,
+            "p": 1,
+            "pattern": "10",
+            "v": 1,
+            "w": 2
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              -2
+            ],
+            "moving": true,
+            "onset": 3,
+            "p": 1,
+            "pattern": "001",
+            "v": 1,
+            "w": 3
+          },
+          {
+            "anchor_count": 2,
+            "anchors": [
+              -1,
+              1
+            ],
+            "moving": true,
+            "onset": 3,
+            "p": 1,
+            "pattern": "010",
+            "v": 1,
+            "w": 3
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              2
+            ],
+            "moving": true,
+            "onset": 3,
+            "p": 1,
+            "pattern": "100",
+            "v": 1,
+            "w": 3
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              0
+            ],
+            "moving": true,
+            "onset": 3,
+            "p": 1,
+            "pattern": "101",
+            "v": 1,
+            "w": 3
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              -3
+            ],
+            "moving": true,
+            "onset": 3,
+            "p": 1,
+            "pattern": "0001",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              -2
+            ],
+            "moving": true,
+            "onset": 3,
+            "p": 1,
+            "pattern": "0010",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              1
+            ],
+            "moving": true,
+            "onset": 3,
+            "p": 1,
+            "pattern": "0100",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              -1
+            ],
+            "moving": true,
+            "onset": 3,
+            "p": 1,
+            "pattern": "0101",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              2
+            ],
+            "moving": true,
+            "onset": 3,
+            "p": 1,
+            "pattern": "1000",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              0
+            ],
+            "moving": true,
+            "onset": 3,
+            "p": 1,
+            "pattern": "1010",
+            "v": 1,
+            "w": 4
+          }
+        ],
+        "records_minimal_onset": [
+          {
+            "anchor_count": 2,
+            "anchors": [
+              0,
+              2
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "1",
+            "v": 1,
+            "w": 1
+          },
+          {
+            "anchor_count": 2,
+            "anchors": [
+              -1,
+              1
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "01",
+            "v": 1,
+            "w": 2
+          },
+          {
+            "anchor_count": 2,
+            "anchors": [
+              0,
+              2
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "10",
+            "v": 1,
+            "w": 2
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              -2
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "001",
+            "v": 1,
+            "w": 3
+          },
+          {
+            "anchor_count": 2,
+            "anchors": [
+              -1,
+              1
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "010",
+            "v": 1,
+            "w": 3
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              2
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "100",
+            "v": 1,
+            "w": 3
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              0
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "101",
+            "v": 1,
+            "w": 3
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              -3
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "0001",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              -2
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "0010",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              1
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "0100",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              -1
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "0101",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              2
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "1000",
+            "v": 1,
+            "w": 4
+          },
+          {
+            "anchor_count": 1,
+            "anchors": [
+              0
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "1010",
+            "v": 1,
+            "w": 4
+          }
+        ],
+        "scanned_candidates": 3000,
+        "seed": [
+          0,
+          2
+        ],
+        "static_record_count": 0
+      }
+    },
+    "leading_anchor_w2_01": {
+      "reachable_states": [
+        "01",
+        "10",
+        "11"
+      ],
+      "transducer_cost": {
+        "clock_bits_declared": 0,
+        "full_window_retained_bits": 2,
+        "initial_state_bits": 2,
+        "input_bits_per_step": 2,
+        "interface_bits_per_step": 4,
+        "output_bits_per_step": 2,
+        "program_bits_table_encoding": 48,
+        "q_minimal_states": 3,
+        "state_bits": 2,
+        "transition_entries": 12
+      }
+    },
+    "narrower_window": {
+      "w1_records": [
+        {
+          "anchor_count": 1,
+          "anchors": [
+            0
+          ],
+          "moving": true,
+          "onset": 0,
+          "p": 1,
+          "pattern": "1",
+          "v": 1,
+          "w": 1
+        }
+      ],
+      "w1_transducer_cost": {
+        "clock_bits_declared": 0,
+        "full_window_retained_bits": 1,
+        "initial_state_bits": 1,
+        "input_bits_per_step": 2,
+        "interface_bits_per_step": 3,
+        "output_bits_per_step": 1,
+        "program_bits_table_encoding": 16,
+        "q_minimal_states": 2,
+        "state_bits": 1,
+        "transition_entries": 8
+      }
+    },
+    "sensor_trigger_witness": {
+      "ahead_bits_t0_offsets_2_3": "11",
+      "matches_transition": true,
+      "word_t0_window_0_1": "10",
+      "word_t1_window_1_2": "11"
+    },
+    "static_behind_zero_signal": {
+      "all_window_words_zero": true,
+      "certificate": {
+        "background": 0,
+        "boundary_input_sha256": "4c43e1e9f0767cd79de0e38d1f7dd4cf44c3fb93876644435ff01e83d4fbe716",
+        "boundary_input_stream": [
+          "00",
+          "00",
+          "00",
+          "00"
+        ],
+        "boundary_input_stream_set": [
+          "00"
+        ],
+        "boundary_output_sha256": "4c43e1e9f0767cd79de0e38d1f7dd4cf44c3fb93876644435ff01e83d4fbe716",
+        "boundary_output_stream": [
+          "00",
+          "00",
+          "00",
+          "00"
+        ],
+        "boundary_output_stream_set": [
+          "00"
+        ],
+        "horizon": 4,
+        "input_offsets": [
+          -1,
+          2
+        ],
+        "rule": 184,
+        "seed": [
+          0
+        ],
+        "spacetime_cell_count": 10,
+        "spacetime_sha256": "4d02ec4f7e9a847d05408f574690de4f0d509eb557b3aff8b353412f124631d2",
+        "window": {
+          "anchor": -6,
+          "v": 0,
+          "w": 2
+        },
+        "window_word_set": [
+          "00"
+        ],
+        "window_word_sha256": "a83c8f0f0d6eb0dfdcedba4f78e9027647385af1a4357cd197e9de61046b6107",
+        "window_words": [
+          "00",
+          "00",
+          "00",
+          "00",
+          "00"
+        ]
+      }
+    },
+    "static_far_ahead_zero_signal": {
+      "all_window_words_zero": true,
+      "certificate": {
+        "background": 0,
+        "boundary_input_sha256": "4c43e1e9f0767cd79de0e38d1f7dd4cf44c3fb93876644435ff01e83d4fbe716",
+        "boundary_input_stream": [
+          "00",
+          "00",
+          "00",
+          "00"
+        ],
+        "boundary_input_stream_set": [
+          "00"
+        ],
+        "boundary_output_sha256": "4c43e1e9f0767cd79de0e38d1f7dd4cf44c3fb93876644435ff01e83d4fbe716",
+        "boundary_output_stream": [
+          "00",
+          "00",
+          "00",
+          "00"
+        ],
+        "boundary_output_stream_set": [
+          "00"
+        ],
+        "horizon": 4,
+        "input_offsets": [
+          -1,
+          2
+        ],
+        "rule": 184,
+        "seed": [
+          0
+        ],
+        "spacetime_cell_count": 10,
+        "spacetime_sha256": "362da2a0a6315c5f25d9b5282aa61cb71cbb478175153c85efe4991f60cc8bf8",
+        "window": {
+          "anchor": 12,
+          "v": 0,
+          "w": 2
+        },
+        "window_word_set": [
+          "00"
+        ],
+        "window_word_sha256": "a83c8f0f0d6eb0dfdcedba4f78e9027647385af1a4357cd197e9de61046b6107",
+        "window_words": [
+          "00",
+          "00",
+          "00",
+          "00",
+          "00"
+        ]
+      }
+    },
+    "static_on_path_transient": {
+      "certificate": {
+        "background": 0,
+        "boundary_input_sha256": "a6a40f2d766bc46d895754c6df9cd82095996a519b0174e0542db174800a145d",
+        "boundary_input_stream": [
+          "00",
+          "00",
+          "01",
+          "00",
+          "00",
+          "00"
+        ],
+        "boundary_input_stream_set": [
+          "00",
+          "01"
+        ],
+        "boundary_output_sha256": "a4b480b0e03c2eb6e42c32b1764d2397b240f6b059f1618a34baf0d8bf1090a8",
+        "boundary_output_stream": [
+          "10",
+          "01",
+          "00",
+          "00",
+          "00",
+          "00"
+        ],
+        "boundary_output_stream_set": [
+          "00",
+          "01",
+          "10"
+        ],
+        "horizon": 6,
+        "input_offsets": [
+          -1,
+          2
+        ],
+        "rule": 184,
+        "seed": [
+          0
+        ],
+        "spacetime_cell_count": 14,
+        "spacetime_sha256": "3f23a5d8c21d2df6c9cbf7176bfcf5e1c72894b6a2dced560d74d1f46cbf81cd",
+        "window": {
+          "anchor": 0,
+          "v": 0,
+          "w": 2
+        },
+        "window_word_set": [
+          "00",
+          "01",
+          "10"
+        ],
+        "window_word_sha256": "e389411d61e4674c9ff06c95c259184f33c874ed6fbfd17b8c937c6d0810cbe7",
+        "window_words": [
+          "10",
+          "01",
+          "00",
+          "00",
+          "00",
+          "00",
+          "00"
+        ]
+      },
+      "periodic_from_t0": false,
+      "words": [
+        "10",
+        "01",
+        "00",
+        "00",
+        "00",
+        "00",
+        "00"
+      ]
+    },
+    "wider_windows": {
+      "w3_records": [
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -2
+          ],
+          "moving": true,
+          "onset": 0,
+          "p": 1,
+          "pattern": "001",
+          "v": 1,
+          "w": 3
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -1
+          ],
+          "moving": true,
+          "onset": 0,
+          "p": 1,
+          "pattern": "010",
+          "v": 1,
+          "w": 3
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            0
+          ],
+          "moving": true,
+          "onset": 0,
+          "p": 1,
+          "pattern": "100",
+          "v": 1,
+          "w": 3
+        }
+      ],
+      "w3_transducer_cost": {
+        "clock_bits_declared": 0,
+        "full_window_retained_bits": 3,
+        "initial_state_bits": 3,
+        "input_bits_per_step": 2,
+        "interface_bits_per_step": 5,
+        "output_bits_per_step": 3,
+        "program_bits_table_encoding": 144,
+        "q_minimal_states": 6,
+        "state_bits": 3,
+        "transition_entries": 24
+      },
+      "w4_records": [
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -3
+          ],
+          "moving": true,
+          "onset": 0,
+          "p": 1,
+          "pattern": "0001",
+          "v": 1,
+          "w": 4
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -2
+          ],
+          "moving": true,
+          "onset": 0,
+          "p": 1,
+          "pattern": "0010",
+          "v": 1,
+          "w": 4
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -1
+          ],
+          "moving": true,
+          "onset": 0,
+          "p": 1,
+          "pattern": "0100",
+          "v": 1,
+          "w": 4
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            0
+          ],
+          "moving": true,
+          "onset": 0,
+          "p": 1,
+          "pattern": "1000",
+          "v": 1,
+          "w": 4
+        }
+      ],
+      "w4_transducer_cost": {
+        "clock_bits_declared": 0,
+        "full_window_retained_bits": 4,
+        "initial_state_bits": 4,
+        "input_bits_per_step": 2,
+        "interface_bits_per_step": 6,
+        "output_bits_per_step": 4,
+        "program_bits_table_encoding": 320,
+        "q_minimal_states": 10,
+        "state_bits": 4,
+        "transition_entries": 40
+      }
+    },
+    "wrong_speed_v2": {
+      "certificate": {
+        "background": 0,
+        "boundary_input_sha256": "5314863a0861b8c6d90a3eb3959f35940faa04ce06f99f81ea4a2a4676328198",
+        "boundary_input_stream": [
+          "000",
+          "000",
+          "000",
+          "000",
+          "000",
+          "000"
+        ],
+        "boundary_input_stream_set": [
+          "000"
+        ],
+        "boundary_output_sha256": "25754bbce5df3b9a12328b759dd074c13b1312323180ac59ef8d139df64ac6b6",
+        "boundary_output_stream": [
+          "10",
+          "00",
+          "00",
+          "00",
+          "00",
+          "00"
+        ],
+        "boundary_output_stream_set": [
+          "00",
+          "10"
+        ],
+        "horizon": 6,
+        "input_offsets": [
+          2,
+          3,
+          4
+        ],
+        "rule": 184,
+        "seed": [
+          0
+        ],
+        "spacetime_cell_count": 14,
+        "spacetime_sha256": "a9bc28033027e8546b570ea0806aa713bb8b5631881ed01dc5103bffe12676a9",
+        "window": {
+          "anchor": 0,
+          "v": 2,
+          "w": 2
+        },
+        "window_word_set": [
+          "00",
+          "10"
+        ],
+        "window_word_sha256": "8d432a03854ab2c08a6d86fd0318605b20b80ea817b6d9fe1411029b7cacfa4c",
+        "window_words": [
+          "10",
+          "00",
+          "00",
+          "00",
+          "00",
+          "00",
+          "00"
+        ]
+      },
+      "has_10_in_discovery": false,
+      "periodic_from_t0": false,
+      "words": [
+        "10",
+        "00",
+        "00",
+        "00",
+        "00",
+        "00",
+        "00"
+      ]
+    },
+    "wrong_speed_vm1": {
+      "certificate": {
+        "background": 0,
+        "boundary_input_sha256": "17f604a1ac2a7fa4f9e09c7eca6ae7984dff839493c0a767a847bcd578893af0",
+        "boundary_input_stream": [
+          "00",
+          "00",
+          "00",
+          "00",
+          "00",
+          "00"
+        ],
+        "boundary_input_stream_set": [
+          "00"
+        ],
+        "boundary_output_sha256": "25754bbce5df3b9a12328b759dd074c13b1312323180ac59ef8d139df64ac6b6",
+        "boundary_output_stream": [
+          "10",
+          "00",
+          "00",
+          "00",
+          "00",
+          "00"
+        ],
+        "boundary_output_stream_set": [
+          "00",
+          "10"
+        ],
+        "horizon": 6,
+        "input_offsets": [
+          -2,
+          -1
+        ],
+        "rule": 184,
+        "seed": [
+          0
+        ],
+        "spacetime_cell_count": 14,
+        "spacetime_sha256": "e249d4880eeabfbbfd3cc239df96f6c0d6f625c02595cc62170c58fb519891fa",
+        "window": {
+          "anchor": 0,
+          "v": -1,
+          "w": 2
+        },
+        "window_word_set": [
+          "00",
+          "10"
+        ],
+        "window_word_sha256": "8d432a03854ab2c08a6d86fd0318605b20b80ea817b6d9fe1411029b7cacfa4c",
+        "window_words": [
+          "10",
+          "00",
+          "00",
+          "00",
+          "00",
+          "00",
+          "00"
+        ]
+      },
+      "has_10_in_discovery": false,
+      "periodic_from_t0": false,
+      "words": [
+        "10",
+        "00",
+        "00",
+        "00",
+        "00",
+        "00",
+        "00"
+      ]
+    }
+  },
+  "certificate": {
+    "long_horizon_input_constant": true,
+    "long_horizon_word_constant": true,
+    "object": {
+      "moving": true,
+      "pattern": "10",
+      "period_exact": 1,
+      "selection_criterion": "minimal-width rigid window with the moving 1 at the trailing edge and w >= 2 so the immediate site ahead (the causal precondition) is inside; the width-1 '1' window is retained as the narrower alternative",
+      "velocity_exact": 1,
+      "window": {
+        "anchor": 0,
+        "v": 1,
+        "w": 2
+      }
+    },
+    "region": {
+      "background": 0,
+      "boundary_input_sha256": "d4e2c284281c3c8ab11cc3c0b5742cb70299c15656dd767a27bf7942b83e1a4f",
+      "boundary_input_stream": [
+        "00",
+        "00",
+        "00",
+        "00",
+        "00",
+        "00",
+        "00",
+        "00",
+        "00",
+        "00",
+        "00",
+        "00",
+        "00",
+        "00",
+        "00",
+        "00"
+      ],
+      "boundary_input_stream_set": [
+        "00"
+      ],
+      "boundary_output_sha256": "a8b9dd7f292ea1a75d04913152c7dacd5541293b15dca5ca57c61b138fbee69a",
+      "boundary_output_stream": [
+        "10",
+        "10",
+        "10",
+        "10",
+        "10",
+        "10",
+        "10",
+        "10",
+        "10",
+        "10",
+        "10",
+        "10",
+        "10",
+        "10",
+        "10",
+        "10"
+      ],
+      "boundary_output_stream_set": [
+        "10"
+      ],
+      "horizon": 16,
+      "input_offsets": [
+        2,
+        3
+      ],
+      "rule": 184,
+      "seed": [
+        0
+      ],
+      "spacetime_cell_count": 34,
+      "spacetime_sha256": "6160a7d70b9e5d90655a1b75f3aca00742258941e209b094d84adac89a070fcb",
+      "window": {
+        "anchor": 0,
+        "v": 1,
+        "w": 2
+      },
+      "window_word_set": [
+        "10"
+      ],
+      "window_word_sha256": "bc9c687782e01710176f842327db2e1d42e1a90fd535e302cae22757cdbe11aa",
+      "window_words": [
+        "10",
+        "10",
+        "10",
+        "10",
+        "10",
+        "10",
+        "10",
+        "10",
+        "10",
+        "10",
+        "10",
+        "10",
+        "10",
+        "10",
+        "10",
+        "10",
+        "10"
+      ]
+    },
+    "velocity_refutation_table": [
+      {
+        "matches": false,
+        "matches_expected_true_speed": true,
+        "v": -2,
+        "word_t0_at_anchor": "10",
+        "word_t1_at_anchor_plus_v": "00"
+      },
+      {
+        "matches": false,
+        "matches_expected_true_speed": true,
+        "v": -1,
+        "word_t0_at_anchor": "10",
+        "word_t1_at_anchor_plus_v": "00"
+      },
+      {
+        "matches": false,
+        "matches_expected_true_speed": true,
+        "v": 0,
+        "word_t0_at_anchor": "10",
+        "word_t1_at_anchor_plus_v": "01"
+      },
+      {
+        "matches": true,
+        "matches_expected_true_speed": true,
+        "v": 1,
+        "word_t0_at_anchor": "10",
+        "word_t1_at_anchor_plus_v": "10"
+      },
+      {
+        "matches": false,
+        "matches_expected_true_speed": true,
+        "v": 2,
+        "word_t0_at_anchor": "10",
+        "word_t1_at_anchor_plus_v": "00"
+      }
+    ]
+  },
+  "controls": {
+    "rule0_single_car_seed": {
+      "collapsed_moving_records": [],
+      "collapsed_moving_velocities": [],
+      "collapsed_record_count": 0,
+      "collapsed_static_records": [],
+      "collapsed_static_velocities": [],
+      "localized_moving_count": 0,
+      "localized_record_count": 0,
+      "localized_records": [],
+      "localized_static_count": 0,
+      "nonlocalized_examples": [],
+      "nonlocalized_record_count": 0,
+      "raw_record_count": 0,
+      "records": [],
+      "rule": 0,
+      "scanned_candidates": 1420,
+      "seed": [
+        0
+      ]
+    },
+    "rule170_single_car_seed": {
+      "collapsed_moving_records": [
+        {
+          "anchor_count": 1,
+          "anchors": [
+            0
+          ],
+          "moving": true,
+          "onset": 0,
+          "p": 1,
+          "pattern": "1",
+          "v": -1,
+          "w": 1
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -1
+          ],
+          "moving": true,
+          "onset": 0,
+          "p": 1,
+          "pattern": "01",
+          "v": -1,
+          "w": 2
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            0
+          ],
+          "moving": true,
+          "onset": 0,
+          "p": 1,
+          "pattern": "10",
+          "v": -1,
+          "w": 2
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -2
+          ],
+          "moving": true,
+          "onset": 0,
+          "p": 1,
+          "pattern": "001",
+          "v": -1,
+          "w": 3
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -1
+          ],
+          "moving": true,
+          "onset": 0,
+          "p": 1,
+          "pattern": "010",
+          "v": -1,
+          "w": 3
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            0
+          ],
+          "moving": true,
+          "onset": 0,
+          "p": 1,
+          "pattern": "100",
+          "v": -1,
+          "w": 3
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -3
+          ],
+          "moving": true,
+          "onset": 0,
+          "p": 1,
+          "pattern": "0001",
+          "v": -1,
+          "w": 4
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -2
+          ],
+          "moving": true,
+          "onset": 0,
+          "p": 1,
+          "pattern": "0010",
+          "v": -1,
+          "w": 4
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -1
+          ],
+          "moving": true,
+          "onset": 0,
+          "p": 1,
+          "pattern": "0100",
+          "v": -1,
+          "w": 4
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            0
+          ],
+          "moving": true,
+          "onset": 0,
+          "p": 1,
+          "pattern": "1000",
+          "v": -1,
+          "w": 4
+        }
+      ],
+      "collapsed_moving_velocities": [
+        -1
+      ],
+      "collapsed_record_count": 10,
+      "collapsed_static_records": [],
+      "collapsed_static_velocities": [],
+      "localized_moving_count": 10,
+      "localized_record_count": 10,
+      "localized_records": [
+        {
+          "localization": {
+            "localized": true,
+            "max_outside": 0,
+            "outside_counts_by_t": {
+              "0": 0,
+              "1": 0,
+              "10": 0,
+              "11": 0,
+              "12": 0,
+              "13": 0,
+              "14": 0,
+              "15": 0,
+              "16": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0,
+              "6": 0,
+              "7": 0,
+              "8": 0,
+              "9": 0
+            },
+            "total_outside": 0
+          },
+          "record": {
+            "anchor_count": 1,
+            "anchors": [
+              0
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "1",
+            "v": -1,
+            "w": 1
+          }
+        },
+        {
+          "localization": {
+            "localized": true,
+            "max_outside": 0,
+            "outside_counts_by_t": {
+              "0": 0,
+              "1": 0,
+              "10": 0,
+              "11": 0,
+              "12": 0,
+              "13": 0,
+              "14": 0,
+              "15": 0,
+              "16": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0,
+              "6": 0,
+              "7": 0,
+              "8": 0,
+              "9": 0
+            },
+            "total_outside": 0
+          },
+          "record": {
+            "anchor_count": 1,
+            "anchors": [
+              -1
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "01",
+            "v": -1,
+            "w": 2
+          }
+        },
+        {
+          "localization": {
+            "localized": true,
+            "max_outside": 0,
+            "outside_counts_by_t": {
+              "0": 0,
+              "1": 0,
+              "10": 0,
+              "11": 0,
+              "12": 0,
+              "13": 0,
+              "14": 0,
+              "15": 0,
+              "16": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0,
+              "6": 0,
+              "7": 0,
+              "8": 0,
+              "9": 0
+            },
+            "total_outside": 0
+          },
+          "record": {
+            "anchor_count": 1,
+            "anchors": [
+              0
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "10",
+            "v": -1,
+            "w": 2
+          }
+        },
+        {
+          "localization": {
+            "localized": true,
+            "max_outside": 0,
+            "outside_counts_by_t": {
+              "0": 0,
+              "1": 0,
+              "10": 0,
+              "11": 0,
+              "12": 0,
+              "13": 0,
+              "14": 0,
+              "15": 0,
+              "16": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0,
+              "6": 0,
+              "7": 0,
+              "8": 0,
+              "9": 0
+            },
+            "total_outside": 0
+          },
+          "record": {
+            "anchor_count": 1,
+            "anchors": [
+              -2
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "001",
+            "v": -1,
+            "w": 3
+          }
+        },
+        {
+          "localization": {
+            "localized": true,
+            "max_outside": 0,
+            "outside_counts_by_t": {
+              "0": 0,
+              "1": 0,
+              "10": 0,
+              "11": 0,
+              "12": 0,
+              "13": 0,
+              "14": 0,
+              "15": 0,
+              "16": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0,
+              "6": 0,
+              "7": 0,
+              "8": 0,
+              "9": 0
+            },
+            "total_outside": 0
+          },
+          "record": {
+            "anchor_count": 1,
+            "anchors": [
+              -1
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "010",
+            "v": -1,
+            "w": 3
+          }
+        },
+        {
+          "localization": {
+            "localized": true,
+            "max_outside": 0,
+            "outside_counts_by_t": {
+              "0": 0,
+              "1": 0,
+              "10": 0,
+              "11": 0,
+              "12": 0,
+              "13": 0,
+              "14": 0,
+              "15": 0,
+              "16": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0,
+              "6": 0,
+              "7": 0,
+              "8": 0,
+              "9": 0
+            },
+            "total_outside": 0
+          },
+          "record": {
+            "anchor_count": 1,
+            "anchors": [
+              0
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "100",
+            "v": -1,
+            "w": 3
+          }
+        },
+        {
+          "localization": {
+            "localized": true,
+            "max_outside": 0,
+            "outside_counts_by_t": {
+              "0": 0,
+              "1": 0,
+              "10": 0,
+              "11": 0,
+              "12": 0,
+              "13": 0,
+              "14": 0,
+              "15": 0,
+              "16": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0,
+              "6": 0,
+              "7": 0,
+              "8": 0,
+              "9": 0
+            },
+            "total_outside": 0
+          },
+          "record": {
+            "anchor_count": 1,
+            "anchors": [
+              -3
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "0001",
+            "v": -1,
+            "w": 4
+          }
+        },
+        {
+          "localization": {
+            "localized": true,
+            "max_outside": 0,
+            "outside_counts_by_t": {
+              "0": 0,
+              "1": 0,
+              "10": 0,
+              "11": 0,
+              "12": 0,
+              "13": 0,
+              "14": 0,
+              "15": 0,
+              "16": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0,
+              "6": 0,
+              "7": 0,
+              "8": 0,
+              "9": 0
+            },
+            "total_outside": 0
+          },
+          "record": {
+            "anchor_count": 1,
+            "anchors": [
+              -2
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "0010",
+            "v": -1,
+            "w": 4
+          }
+        },
+        {
+          "localization": {
+            "localized": true,
+            "max_outside": 0,
+            "outside_counts_by_t": {
+              "0": 0,
+              "1": 0,
+              "10": 0,
+              "11": 0,
+              "12": 0,
+              "13": 0,
+              "14": 0,
+              "15": 0,
+              "16": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0,
+              "6": 0,
+              "7": 0,
+              "8": 0,
+              "9": 0
+            },
+            "total_outside": 0
+          },
+          "record": {
+            "anchor_count": 1,
+            "anchors": [
+              -1
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "0100",
+            "v": -1,
+            "w": 4
+          }
+        },
+        {
+          "localization": {
+            "localized": true,
+            "max_outside": 0,
+            "outside_counts_by_t": {
+              "0": 0,
+              "1": 0,
+              "10": 0,
+              "11": 0,
+              "12": 0,
+              "13": 0,
+              "14": 0,
+              "15": 0,
+              "16": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0,
+              "6": 0,
+              "7": 0,
+              "8": 0,
+              "9": 0
+            },
+            "total_outside": 0
+          },
+          "record": {
+            "anchor_count": 1,
+            "anchors": [
+              0
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "1000",
+            "v": -1,
+            "w": 4
+          }
+        }
+      ],
+      "localized_static_count": 0,
+      "nonlocalized_examples": [],
+      "nonlocalized_record_count": 0,
+      "raw_record_count": 20,
+      "records": [
+        {
+          "anchor_count": 1,
+          "anchors": [
+            0
+          ],
+          "moving": true,
+          "onset": 0,
+          "p": 1,
+          "pattern": "1",
+          "v": -1,
+          "w": 1
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -1
+          ],
+          "moving": true,
+          "onset": 0,
+          "p": 1,
+          "pattern": "01",
+          "v": -1,
+          "w": 2
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            0
+          ],
+          "moving": true,
+          "onset": 0,
+          "p": 1,
+          "pattern": "10",
+          "v": -1,
+          "w": 2
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -2
+          ],
+          "moving": true,
+          "onset": 0,
+          "p": 1,
+          "pattern": "001",
+          "v": -1,
+          "w": 3
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -1
+          ],
+          "moving": true,
+          "onset": 0,
+          "p": 1,
+          "pattern": "010",
+          "v": -1,
+          "w": 3
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            0
+          ],
+          "moving": true,
+          "onset": 0,
+          "p": 1,
+          "pattern": "100",
+          "v": -1,
+          "w": 3
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -3
+          ],
+          "moving": true,
+          "onset": 0,
+          "p": 1,
+          "pattern": "0001",
+          "v": -1,
+          "w": 4
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -2
+          ],
+          "moving": true,
+          "onset": 0,
+          "p": 1,
+          "pattern": "0010",
+          "v": -1,
+          "w": 4
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -1
+          ],
+          "moving": true,
+          "onset": 0,
+          "p": 1,
+          "pattern": "0100",
+          "v": -1,
+          "w": 4
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            0
+          ],
+          "moving": true,
+          "onset": 0,
+          "p": 1,
+          "pattern": "1000",
+          "v": -1,
+          "w": 4
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            0
+          ],
+          "moving": true,
+          "onset": 1,
+          "p": 1,
+          "pattern": "1",
+          "v": -1,
+          "w": 1
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -1
+          ],
+          "moving": true,
+          "onset": 1,
+          "p": 1,
+          "pattern": "01",
+          "v": -1,
+          "w": 2
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            0
+          ],
+          "moving": true,
+          "onset": 1,
+          "p": 1,
+          "pattern": "10",
+          "v": -1,
+          "w": 2
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -2
+          ],
+          "moving": true,
+          "onset": 1,
+          "p": 1,
+          "pattern": "001",
+          "v": -1,
+          "w": 3
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -1
+          ],
+          "moving": true,
+          "onset": 1,
+          "p": 1,
+          "pattern": "010",
+          "v": -1,
+          "w": 3
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            0
+          ],
+          "moving": true,
+          "onset": 1,
+          "p": 1,
+          "pattern": "100",
+          "v": -1,
+          "w": 3
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -3
+          ],
+          "moving": true,
+          "onset": 1,
+          "p": 1,
+          "pattern": "0001",
+          "v": -1,
+          "w": 4
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -2
+          ],
+          "moving": true,
+          "onset": 1,
+          "p": 1,
+          "pattern": "0010",
+          "v": -1,
+          "w": 4
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -1
+          ],
+          "moving": true,
+          "onset": 1,
+          "p": 1,
+          "pattern": "0100",
+          "v": -1,
+          "w": 4
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            0
+          ],
+          "moving": true,
+          "onset": 1,
+          "p": 1,
+          "pattern": "1000",
+          "v": -1,
+          "w": 4
+        }
+      ],
+      "rule": 170,
+      "scanned_candidates": 1420,
+      "seed": [
+        0
+      ]
+    },
+    "rule184_all_ones_bg_single_hole": {
+      "background": 1,
+      "hole_positions_by_t": [
+        [
+          0
+        ],
+        [
+          -1
+        ],
+        [
+          -2
+        ],
+        [
+          -3
+        ],
+        [
+          -4
+        ],
+        [
+          -5
+        ],
+        [
+          -6
+        ],
+        [
+          -7
+        ],
+        [
+          -8
+        ]
+      ],
+      "hole_velocity": -1,
+      "marked_hole": 0,
+      "moving_records": [
+        {
+          "anchor_count": 1,
+          "anchors": [
+            0
+          ],
+          "moving": true,
+          "onset": 0,
+          "p": 1,
+          "pattern": "0",
+          "v": -1,
+          "w": 1
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            0
+          ],
+          "moving": true,
+          "onset": 0,
+          "p": 1,
+          "pattern": "01",
+          "v": -1,
+          "w": 2
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -1
+          ],
+          "moving": true,
+          "onset": 0,
+          "p": 1,
+          "pattern": "10",
+          "v": -1,
+          "w": 2
+        }
+      ],
+      "moving_velocities": [
+        -1
+      ],
+      "record_count": 3,
+      "records": [
+        {
+          "anchor_count": 1,
+          "anchors": [
+            0
+          ],
+          "moving": true,
+          "onset": 0,
+          "p": 1,
+          "pattern": "0",
+          "v": -1,
+          "w": 1
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            0
+          ],
+          "moving": true,
+          "onset": 0,
+          "p": 1,
+          "pattern": "01",
+          "v": -1,
+          "w": 2
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -1
+          ],
+          "moving": true,
+          "onset": 0,
+          "p": 1,
+          "pattern": "10",
+          "v": -1,
+          "w": 2
+        }
+      ],
+      "rule": 184,
+      "scanned_candidates": 365,
+      "static_records": []
+    },
+    "rule184_empty_seed": {
+      "record_count": 0,
+      "records": [],
+      "rule": 184,
+      "scanned_candidates": 1420,
+      "seed": []
+    },
+    "rule204_single_car_seed": {
+      "collapsed_moving_records": [],
+      "collapsed_moving_velocities": [],
+      "collapsed_record_count": 10,
+      "collapsed_static_records": [
+        {
+          "anchor_count": 1,
+          "anchors": [
+            0
+          ],
+          "moving": false,
+          "onset": 0,
+          "p": 1,
+          "pattern": "1",
+          "v": 0,
+          "w": 1
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -1
+          ],
+          "moving": false,
+          "onset": 0,
+          "p": 1,
+          "pattern": "01",
+          "v": 0,
+          "w": 2
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            0
+          ],
+          "moving": false,
+          "onset": 0,
+          "p": 1,
+          "pattern": "10",
+          "v": 0,
+          "w": 2
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -2
+          ],
+          "moving": false,
+          "onset": 0,
+          "p": 1,
+          "pattern": "001",
+          "v": 0,
+          "w": 3
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -1
+          ],
+          "moving": false,
+          "onset": 0,
+          "p": 1,
+          "pattern": "010",
+          "v": 0,
+          "w": 3
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            0
+          ],
+          "moving": false,
+          "onset": 0,
+          "p": 1,
+          "pattern": "100",
+          "v": 0,
+          "w": 3
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -3
+          ],
+          "moving": false,
+          "onset": 0,
+          "p": 1,
+          "pattern": "0001",
+          "v": 0,
+          "w": 4
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -2
+          ],
+          "moving": false,
+          "onset": 0,
+          "p": 1,
+          "pattern": "0010",
+          "v": 0,
+          "w": 4
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -1
+          ],
+          "moving": false,
+          "onset": 0,
+          "p": 1,
+          "pattern": "0100",
+          "v": 0,
+          "w": 4
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            0
+          ],
+          "moving": false,
+          "onset": 0,
+          "p": 1,
+          "pattern": "1000",
+          "v": 0,
+          "w": 4
+        }
+      ],
+      "collapsed_static_velocities": [
+        0
+      ],
+      "localized_moving_count": 0,
+      "localized_record_count": 10,
+      "localized_records": [
+        {
+          "localization": {
+            "localized": true,
+            "max_outside": 0,
+            "outside_counts_by_t": {
+              "0": 0,
+              "1": 0,
+              "10": 0,
+              "11": 0,
+              "12": 0,
+              "13": 0,
+              "14": 0,
+              "15": 0,
+              "16": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0,
+              "6": 0,
+              "7": 0,
+              "8": 0,
+              "9": 0
+            },
+            "total_outside": 0
+          },
+          "record": {
+            "anchor_count": 1,
+            "anchors": [
+              0
+            ],
+            "moving": false,
+            "onset": 0,
+            "p": 1,
+            "pattern": "1",
+            "v": 0,
+            "w": 1
+          }
+        },
+        {
+          "localization": {
+            "localized": true,
+            "max_outside": 0,
+            "outside_counts_by_t": {
+              "0": 0,
+              "1": 0,
+              "10": 0,
+              "11": 0,
+              "12": 0,
+              "13": 0,
+              "14": 0,
+              "15": 0,
+              "16": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0,
+              "6": 0,
+              "7": 0,
+              "8": 0,
+              "9": 0
+            },
+            "total_outside": 0
+          },
+          "record": {
+            "anchor_count": 1,
+            "anchors": [
+              -1
+            ],
+            "moving": false,
+            "onset": 0,
+            "p": 1,
+            "pattern": "01",
+            "v": 0,
+            "w": 2
+          }
+        },
+        {
+          "localization": {
+            "localized": true,
+            "max_outside": 0,
+            "outside_counts_by_t": {
+              "0": 0,
+              "1": 0,
+              "10": 0,
+              "11": 0,
+              "12": 0,
+              "13": 0,
+              "14": 0,
+              "15": 0,
+              "16": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0,
+              "6": 0,
+              "7": 0,
+              "8": 0,
+              "9": 0
+            },
+            "total_outside": 0
+          },
+          "record": {
+            "anchor_count": 1,
+            "anchors": [
+              0
+            ],
+            "moving": false,
+            "onset": 0,
+            "p": 1,
+            "pattern": "10",
+            "v": 0,
+            "w": 2
+          }
+        },
+        {
+          "localization": {
+            "localized": true,
+            "max_outside": 0,
+            "outside_counts_by_t": {
+              "0": 0,
+              "1": 0,
+              "10": 0,
+              "11": 0,
+              "12": 0,
+              "13": 0,
+              "14": 0,
+              "15": 0,
+              "16": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0,
+              "6": 0,
+              "7": 0,
+              "8": 0,
+              "9": 0
+            },
+            "total_outside": 0
+          },
+          "record": {
+            "anchor_count": 1,
+            "anchors": [
+              -2
+            ],
+            "moving": false,
+            "onset": 0,
+            "p": 1,
+            "pattern": "001",
+            "v": 0,
+            "w": 3
+          }
+        },
+        {
+          "localization": {
+            "localized": true,
+            "max_outside": 0,
+            "outside_counts_by_t": {
+              "0": 0,
+              "1": 0,
+              "10": 0,
+              "11": 0,
+              "12": 0,
+              "13": 0,
+              "14": 0,
+              "15": 0,
+              "16": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0,
+              "6": 0,
+              "7": 0,
+              "8": 0,
+              "9": 0
+            },
+            "total_outside": 0
+          },
+          "record": {
+            "anchor_count": 1,
+            "anchors": [
+              -1
+            ],
+            "moving": false,
+            "onset": 0,
+            "p": 1,
+            "pattern": "010",
+            "v": 0,
+            "w": 3
+          }
+        },
+        {
+          "localization": {
+            "localized": true,
+            "max_outside": 0,
+            "outside_counts_by_t": {
+              "0": 0,
+              "1": 0,
+              "10": 0,
+              "11": 0,
+              "12": 0,
+              "13": 0,
+              "14": 0,
+              "15": 0,
+              "16": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0,
+              "6": 0,
+              "7": 0,
+              "8": 0,
+              "9": 0
+            },
+            "total_outside": 0
+          },
+          "record": {
+            "anchor_count": 1,
+            "anchors": [
+              0
+            ],
+            "moving": false,
+            "onset": 0,
+            "p": 1,
+            "pattern": "100",
+            "v": 0,
+            "w": 3
+          }
+        },
+        {
+          "localization": {
+            "localized": true,
+            "max_outside": 0,
+            "outside_counts_by_t": {
+              "0": 0,
+              "1": 0,
+              "10": 0,
+              "11": 0,
+              "12": 0,
+              "13": 0,
+              "14": 0,
+              "15": 0,
+              "16": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0,
+              "6": 0,
+              "7": 0,
+              "8": 0,
+              "9": 0
+            },
+            "total_outside": 0
+          },
+          "record": {
+            "anchor_count": 1,
+            "anchors": [
+              -3
+            ],
+            "moving": false,
+            "onset": 0,
+            "p": 1,
+            "pattern": "0001",
+            "v": 0,
+            "w": 4
+          }
+        },
+        {
+          "localization": {
+            "localized": true,
+            "max_outside": 0,
+            "outside_counts_by_t": {
+              "0": 0,
+              "1": 0,
+              "10": 0,
+              "11": 0,
+              "12": 0,
+              "13": 0,
+              "14": 0,
+              "15": 0,
+              "16": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0,
+              "6": 0,
+              "7": 0,
+              "8": 0,
+              "9": 0
+            },
+            "total_outside": 0
+          },
+          "record": {
+            "anchor_count": 1,
+            "anchors": [
+              -2
+            ],
+            "moving": false,
+            "onset": 0,
+            "p": 1,
+            "pattern": "0010",
+            "v": 0,
+            "w": 4
+          }
+        },
+        {
+          "localization": {
+            "localized": true,
+            "max_outside": 0,
+            "outside_counts_by_t": {
+              "0": 0,
+              "1": 0,
+              "10": 0,
+              "11": 0,
+              "12": 0,
+              "13": 0,
+              "14": 0,
+              "15": 0,
+              "16": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0,
+              "6": 0,
+              "7": 0,
+              "8": 0,
+              "9": 0
+            },
+            "total_outside": 0
+          },
+          "record": {
+            "anchor_count": 1,
+            "anchors": [
+              -1
+            ],
+            "moving": false,
+            "onset": 0,
+            "p": 1,
+            "pattern": "0100",
+            "v": 0,
+            "w": 4
+          }
+        },
+        {
+          "localization": {
+            "localized": true,
+            "max_outside": 0,
+            "outside_counts_by_t": {
+              "0": 0,
+              "1": 0,
+              "10": 0,
+              "11": 0,
+              "12": 0,
+              "13": 0,
+              "14": 0,
+              "15": 0,
+              "16": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0,
+              "6": 0,
+              "7": 0,
+              "8": 0,
+              "9": 0
+            },
+            "total_outside": 0
+          },
+          "record": {
+            "anchor_count": 1,
+            "anchors": [
+              0
+            ],
+            "moving": false,
+            "onset": 0,
+            "p": 1,
+            "pattern": "1000",
+            "v": 0,
+            "w": 4
+          }
+        }
+      ],
+      "localized_static_count": 10,
+      "nonlocalized_examples": [],
+      "nonlocalized_record_count": 0,
+      "raw_record_count": 20,
+      "records": [
+        {
+          "anchor_count": 1,
+          "anchors": [
+            0
+          ],
+          "moving": false,
+          "onset": 0,
+          "p": 1,
+          "pattern": "1",
+          "v": 0,
+          "w": 1
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -1
+          ],
+          "moving": false,
+          "onset": 0,
+          "p": 1,
+          "pattern": "01",
+          "v": 0,
+          "w": 2
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            0
+          ],
+          "moving": false,
+          "onset": 0,
+          "p": 1,
+          "pattern": "10",
+          "v": 0,
+          "w": 2
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -2
+          ],
+          "moving": false,
+          "onset": 0,
+          "p": 1,
+          "pattern": "001",
+          "v": 0,
+          "w": 3
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -1
+          ],
+          "moving": false,
+          "onset": 0,
+          "p": 1,
+          "pattern": "010",
+          "v": 0,
+          "w": 3
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            0
+          ],
+          "moving": false,
+          "onset": 0,
+          "p": 1,
+          "pattern": "100",
+          "v": 0,
+          "w": 3
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -3
+          ],
+          "moving": false,
+          "onset": 0,
+          "p": 1,
+          "pattern": "0001",
+          "v": 0,
+          "w": 4
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -2
+          ],
+          "moving": false,
+          "onset": 0,
+          "p": 1,
+          "pattern": "0010",
+          "v": 0,
+          "w": 4
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -1
+          ],
+          "moving": false,
+          "onset": 0,
+          "p": 1,
+          "pattern": "0100",
+          "v": 0,
+          "w": 4
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            0
+          ],
+          "moving": false,
+          "onset": 0,
+          "p": 1,
+          "pattern": "1000",
+          "v": 0,
+          "w": 4
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            0
+          ],
+          "moving": false,
+          "onset": 1,
+          "p": 1,
+          "pattern": "1",
+          "v": 0,
+          "w": 1
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -1
+          ],
+          "moving": false,
+          "onset": 1,
+          "p": 1,
+          "pattern": "01",
+          "v": 0,
+          "w": 2
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            0
+          ],
+          "moving": false,
+          "onset": 1,
+          "p": 1,
+          "pattern": "10",
+          "v": 0,
+          "w": 2
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -2
+          ],
+          "moving": false,
+          "onset": 1,
+          "p": 1,
+          "pattern": "001",
+          "v": 0,
+          "w": 3
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -1
+          ],
+          "moving": false,
+          "onset": 1,
+          "p": 1,
+          "pattern": "010",
+          "v": 0,
+          "w": 3
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            0
+          ],
+          "moving": false,
+          "onset": 1,
+          "p": 1,
+          "pattern": "100",
+          "v": 0,
+          "w": 3
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -3
+          ],
+          "moving": false,
+          "onset": 1,
+          "p": 1,
+          "pattern": "0001",
+          "v": 0,
+          "w": 4
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -2
+          ],
+          "moving": false,
+          "onset": 1,
+          "p": 1,
+          "pattern": "0010",
+          "v": 0,
+          "w": 4
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -1
+          ],
+          "moving": false,
+          "onset": 1,
+          "p": 1,
+          "pattern": "0100",
+          "v": 0,
+          "w": 4
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            0
+          ],
+          "moving": false,
+          "onset": 1,
+          "p": 1,
+          "pattern": "1000",
+          "v": 0,
+          "w": 4
+        }
+      ],
+      "rule": 204,
+      "scanned_candidates": 1420,
+      "seed": [
+        0
+      ]
+    },
+    "rule90_single_car_seed": {
+      "collapsed_moving_records": [
+        {
+          "anchor_count": 1,
+          "anchors": [
+            0
+          ],
+          "moving": true,
+          "onset": 0,
+          "p": 1,
+          "pattern": "1",
+          "v": -1,
+          "w": 1
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            2
+          ],
+          "moving": true,
+          "onset": 1,
+          "p": 2,
+          "pattern": "1",
+          "v": -1,
+          "w": 1
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            0
+          ],
+          "moving": true,
+          "onset": 0,
+          "p": 1,
+          "pattern": "1",
+          "v": 1,
+          "w": 1
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -2
+          ],
+          "moving": true,
+          "onset": 1,
+          "p": 2,
+          "pattern": "1",
+          "v": 1,
+          "w": 1
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -1
+          ],
+          "moving": true,
+          "onset": 0,
+          "p": 1,
+          "pattern": "01",
+          "v": -1,
+          "w": 2
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            0
+          ],
+          "moving": true,
+          "onset": 0,
+          "p": 1,
+          "pattern": "10",
+          "v": -1,
+          "w": 2
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            1
+          ],
+          "moving": true,
+          "onset": 1,
+          "p": 2,
+          "pattern": "01",
+          "v": -1,
+          "w": 2
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            2
+          ],
+          "moving": true,
+          "onset": 1,
+          "p": 2,
+          "pattern": "10",
+          "v": -1,
+          "w": 2
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -1
+          ],
+          "moving": true,
+          "onset": 0,
+          "p": 1,
+          "pattern": "01",
+          "v": 1,
+          "w": 2
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            0
+          ],
+          "moving": true,
+          "onset": 0,
+          "p": 1,
+          "pattern": "10",
+          "v": 1,
+          "w": 2
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -3
+          ],
+          "moving": true,
+          "onset": 1,
+          "p": 2,
+          "pattern": "01",
+          "v": 1,
+          "w": 2
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -2
+          ],
+          "moving": true,
+          "onset": 1,
+          "p": 2,
+          "pattern": "10",
+          "v": 1,
+          "w": 2
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -2
+          ],
+          "moving": true,
+          "onset": 0,
+          "p": 1,
+          "pattern": "001",
+          "v": -1,
+          "w": 3
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -1
+          ],
+          "moving": true,
+          "onset": 0,
+          "p": 1,
+          "pattern": "010",
+          "v": -1,
+          "w": 3
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            1
+          ],
+          "moving": true,
+          "onset": 1,
+          "p": 2,
+          "pattern": "010",
+          "v": -1,
+          "w": 3
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            0
+          ],
+          "moving": true,
+          "onset": 0,
+          "p": 2,
+          "pattern": "100",
+          "v": -1,
+          "w": 3
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            0
+          ],
+          "moving": true,
+          "onset": 1,
+          "p": 2,
+          "pattern": "101",
+          "v": -1,
+          "w": 3
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -1
+          ],
+          "moving": true,
+          "onset": 0,
+          "p": 1,
+          "pattern": "010",
+          "v": 1,
+          "w": 3
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            0
+          ],
+          "moving": true,
+          "onset": 0,
+          "p": 1,
+          "pattern": "100",
+          "v": 1,
+          "w": 3
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -2
+          ],
+          "moving": true,
+          "onset": 0,
+          "p": 2,
+          "pattern": "001",
+          "v": 1,
+          "w": 3
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -3
+          ],
+          "moving": true,
+          "onset": 1,
+          "p": 2,
+          "pattern": "010",
+          "v": 1,
+          "w": 3
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -2
+          ],
+          "moving": true,
+          "onset": 1,
+          "p": 2,
+          "pattern": "101",
+          "v": 1,
+          "w": 3
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -3
+          ],
+          "moving": true,
+          "onset": 0,
+          "p": 1,
+          "pattern": "0001",
+          "v": -1,
+          "w": 4
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -2
+          ],
+          "moving": true,
+          "onset": 0,
+          "p": 1,
+          "pattern": "0010",
+          "v": -1,
+          "w": 4
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -1
+          ],
+          "moving": true,
+          "onset": 0,
+          "p": 2,
+          "pattern": "0100",
+          "v": -1,
+          "w": 4
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -1
+          ],
+          "moving": true,
+          "onset": 1,
+          "p": 2,
+          "pattern": "0101",
+          "v": -1,
+          "w": 4
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            0
+          ],
+          "moving": true,
+          "onset": 0,
+          "p": 2,
+          "pattern": "1000",
+          "v": -1,
+          "w": 4
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            0
+          ],
+          "moving": true,
+          "onset": 1,
+          "p": 2,
+          "pattern": "1010",
+          "v": -1,
+          "w": 4
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -1
+          ],
+          "moving": true,
+          "onset": 0,
+          "p": 1,
+          "pattern": "0100",
+          "v": 1,
+          "w": 4
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            0
+          ],
+          "moving": true,
+          "onset": 0,
+          "p": 1,
+          "pattern": "1000",
+          "v": 1,
+          "w": 4
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -3
+          ],
+          "moving": true,
+          "onset": 0,
+          "p": 2,
+          "pattern": "0001",
+          "v": 1,
+          "w": 4
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -2
+          ],
+          "moving": true,
+          "onset": 0,
+          "p": 2,
+          "pattern": "0010",
+          "v": 1,
+          "w": 4
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -3
+          ],
+          "moving": true,
+          "onset": 1,
+          "p": 2,
+          "pattern": "0101",
+          "v": 1,
+          "w": 4
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -2
+          ],
+          "moving": true,
+          "onset": 1,
+          "p": 2,
+          "pattern": "1010",
+          "v": 1,
+          "w": 4
+        }
+      ],
+      "collapsed_moving_velocities": [
+        -1,
+        1
+      ],
+      "collapsed_record_count": 34,
+      "collapsed_static_records": [],
+      "collapsed_static_velocities": [],
+      "interpretation": "raw rigidity scan admits light-cone edge rays as constant word '1' windows at velocities +1 and -1 even though the additive fractal is not a localized particle; the declared support-containment localization filter removes them. Rigidity alone is therefore not sufficient for a localized object.",
+      "localized_moving_count": 0,
+      "localized_record_count": 0,
+      "localized_records": [],
+      "localized_static_count": 0,
+      "nonlocalized_examples": [
+        {
+          "localization": {
+            "localized": false,
+            "max_outside": 15,
+            "outside_counts_by_t": {
+              "0": 0,
+              "1": 1,
+              "10": 3,
+              "11": 7,
+              "12": 3,
+              "13": 7,
+              "14": 7,
+              "15": 15,
+              "16": 1,
+              "2": 1,
+              "3": 3,
+              "4": 1,
+              "5": 3,
+              "6": 3,
+              "7": 7,
+              "8": 1,
+              "9": 3
+            },
+            "total_outside": 66
+          },
+          "record": {
+            "anchor_count": 1,
+            "anchors": [
+              0
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "1",
+            "v": -1,
+            "w": 1
+          }
+        },
+        {
+          "localization": {
+            "localized": false,
+            "max_outside": 15,
+            "outside_counts_by_t": {
+              "1": 1,
+              "10": 4,
+              "11": 7,
+              "12": 4,
+              "13": 7,
+              "14": 8,
+              "15": 15,
+              "16": 2,
+              "2": 2,
+              "3": 3,
+              "4": 2,
+              "5": 3,
+              "6": 4,
+              "7": 7,
+              "8": 2,
+              "9": 3
+            },
+            "total_outside": 74
+          },
+          "record": {
+            "anchor_count": 1,
+            "anchors": [
+              2
+            ],
+            "moving": true,
+            "onset": 1,
+            "p": 2,
+            "pattern": "1",
+            "v": -1,
+            "w": 1
+          }
+        },
+        {
+          "localization": {
+            "localized": false,
+            "max_outside": 15,
+            "outside_counts_by_t": {
+              "0": 0,
+              "1": 1,
+              "10": 3,
+              "11": 7,
+              "12": 3,
+              "13": 7,
+              "14": 7,
+              "15": 15,
+              "16": 1,
+              "2": 1,
+              "3": 3,
+              "4": 1,
+              "5": 3,
+              "6": 3,
+              "7": 7,
+              "8": 1,
+              "9": 3
+            },
+            "total_outside": 66
+          },
+          "record": {
+            "anchor_count": 1,
+            "anchors": [
+              0
+            ],
+            "moving": true,
+            "onset": 0,
+            "p": 1,
+            "pattern": "1",
+            "v": 1,
+            "w": 1
+          }
+        }
+      ],
+      "nonlocalized_record_count": 34,
+      "raw_record_count": 48,
+      "records": [
+        {
+          "anchor_count": 1,
+          "anchors": [
+            0
+          ],
+          "moving": true,
+          "onset": 0,
+          "p": 1,
+          "pattern": "1",
+          "v": -1,
+          "w": 1
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            0
+          ],
+          "moving": true,
+          "onset": 0,
+          "p": 1,
+          "pattern": "1",
+          "v": 1,
+          "w": 1
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -1
+          ],
+          "moving": true,
+          "onset": 0,
+          "p": 1,
+          "pattern": "01",
+          "v": -1,
+          "w": 2
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            0
+          ],
+          "moving": true,
+          "onset": 0,
+          "p": 1,
+          "pattern": "10",
+          "v": -1,
+          "w": 2
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -1
+          ],
+          "moving": true,
+          "onset": 0,
+          "p": 1,
+          "pattern": "01",
+          "v": 1,
+          "w": 2
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            0
+          ],
+          "moving": true,
+          "onset": 0,
+          "p": 1,
+          "pattern": "10",
+          "v": 1,
+          "w": 2
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -2
+          ],
+          "moving": true,
+          "onset": 0,
+          "p": 1,
+          "pattern": "001",
+          "v": -1,
+          "w": 3
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -1
+          ],
+          "moving": true,
+          "onset": 0,
+          "p": 1,
+          "pattern": "010",
+          "v": -1,
+          "w": 3
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            0
+          ],
+          "moving": true,
+          "onset": 0,
+          "p": 2,
+          "pattern": "100",
+          "v": -1,
+          "w": 3
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -1
+          ],
+          "moving": true,
+          "onset": 0,
+          "p": 1,
+          "pattern": "010",
+          "v": 1,
+          "w": 3
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            0
+          ],
+          "moving": true,
+          "onset": 0,
+          "p": 1,
+          "pattern": "100",
+          "v": 1,
+          "w": 3
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -2
+          ],
+          "moving": true,
+          "onset": 0,
+          "p": 2,
+          "pattern": "001",
+          "v": 1,
+          "w": 3
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -3
+          ],
+          "moving": true,
+          "onset": 0,
+          "p": 1,
+          "pattern": "0001",
+          "v": -1,
+          "w": 4
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -2
+          ],
+          "moving": true,
+          "onset": 0,
+          "p": 1,
+          "pattern": "0010",
+          "v": -1,
+          "w": 4
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -1
+          ],
+          "moving": true,
+          "onset": 0,
+          "p": 2,
+          "pattern": "0100",
+          "v": -1,
+          "w": 4
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            0
+          ],
+          "moving": true,
+          "onset": 0,
+          "p": 2,
+          "pattern": "1000",
+          "v": -1,
+          "w": 4
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -1
+          ],
+          "moving": true,
+          "onset": 0,
+          "p": 1,
+          "pattern": "0100",
+          "v": 1,
+          "w": 4
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            0
+          ],
+          "moving": true,
+          "onset": 0,
+          "p": 1,
+          "pattern": "1000",
+          "v": 1,
+          "w": 4
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -3
+          ],
+          "moving": true,
+          "onset": 0,
+          "p": 2,
+          "pattern": "0001",
+          "v": 1,
+          "w": 4
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -2
+          ],
+          "moving": true,
+          "onset": 0,
+          "p": 2,
+          "pattern": "0010",
+          "v": 1,
+          "w": 4
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            0
+          ],
+          "moving": true,
+          "onset": 1,
+          "p": 1,
+          "pattern": "1",
+          "v": -1,
+          "w": 1
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            2
+          ],
+          "moving": true,
+          "onset": 1,
+          "p": 2,
+          "pattern": "1",
+          "v": -1,
+          "w": 1
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            0
+          ],
+          "moving": true,
+          "onset": 1,
+          "p": 1,
+          "pattern": "1",
+          "v": 1,
+          "w": 1
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -2
+          ],
+          "moving": true,
+          "onset": 1,
+          "p": 2,
+          "pattern": "1",
+          "v": 1,
+          "w": 1
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -1
+          ],
+          "moving": true,
+          "onset": 1,
+          "p": 1,
+          "pattern": "01",
+          "v": -1,
+          "w": 2
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            0
+          ],
+          "moving": true,
+          "onset": 1,
+          "p": 1,
+          "pattern": "10",
+          "v": -1,
+          "w": 2
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            1
+          ],
+          "moving": true,
+          "onset": 1,
+          "p": 2,
+          "pattern": "01",
+          "v": -1,
+          "w": 2
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            2
+          ],
+          "moving": true,
+          "onset": 1,
+          "p": 2,
+          "pattern": "10",
+          "v": -1,
+          "w": 2
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -1
+          ],
+          "moving": true,
+          "onset": 1,
+          "p": 1,
+          "pattern": "01",
+          "v": 1,
+          "w": 2
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            0
+          ],
+          "moving": true,
+          "onset": 1,
+          "p": 1,
+          "pattern": "10",
+          "v": 1,
+          "w": 2
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -3
+          ],
+          "moving": true,
+          "onset": 1,
+          "p": 2,
+          "pattern": "01",
+          "v": 1,
+          "w": 2
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -2
+          ],
+          "moving": true,
+          "onset": 1,
+          "p": 2,
+          "pattern": "10",
+          "v": 1,
+          "w": 2
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -2
+          ],
+          "moving": true,
+          "onset": 1,
+          "p": 1,
+          "pattern": "001",
+          "v": -1,
+          "w": 3
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -1
+          ],
+          "moving": true,
+          "onset": 1,
+          "p": 1,
+          "pattern": "010",
+          "v": -1,
+          "w": 3
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            1
+          ],
+          "moving": true,
+          "onset": 1,
+          "p": 2,
+          "pattern": "010",
+          "v": -1,
+          "w": 3
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            0
+          ],
+          "moving": true,
+          "onset": 1,
+          "p": 2,
+          "pattern": "101",
+          "v": -1,
+          "w": 3
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -1
+          ],
+          "moving": true,
+          "onset": 1,
+          "p": 1,
+          "pattern": "010",
+          "v": 1,
+          "w": 3
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            0
+          ],
+          "moving": true,
+          "onset": 1,
+          "p": 1,
+          "pattern": "100",
+          "v": 1,
+          "w": 3
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -3
+          ],
+          "moving": true,
+          "onset": 1,
+          "p": 2,
+          "pattern": "010",
+          "v": 1,
+          "w": 3
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -2
+          ],
+          "moving": true,
+          "onset": 1,
+          "p": 2,
+          "pattern": "101",
+          "v": 1,
+          "w": 3
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -3
+          ],
+          "moving": true,
+          "onset": 1,
+          "p": 1,
+          "pattern": "0001",
+          "v": -1,
+          "w": 4
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -2
+          ],
+          "moving": true,
+          "onset": 1,
+          "p": 1,
+          "pattern": "0010",
+          "v": -1,
+          "w": 4
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -1
+          ],
+          "moving": true,
+          "onset": 1,
+          "p": 2,
+          "pattern": "0101",
+          "v": -1,
+          "w": 4
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            0
+          ],
+          "moving": true,
+          "onset": 1,
+          "p": 2,
+          "pattern": "1010",
+          "v": -1,
+          "w": 4
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -1
+          ],
+          "moving": true,
+          "onset": 1,
+          "p": 1,
+          "pattern": "0100",
+          "v": 1,
+          "w": 4
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            0
+          ],
+          "moving": true,
+          "onset": 1,
+          "p": 1,
+          "pattern": "1000",
+          "v": 1,
+          "w": 4
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -3
+          ],
+          "moving": true,
+          "onset": 1,
+          "p": 2,
+          "pattern": "0101",
+          "v": 1,
+          "w": 4
+        },
+        {
+          "anchor_count": 1,
+          "anchors": [
+            -2
+          ],
+          "moving": true,
+          "onset": 1,
+          "p": 2,
+          "pattern": "1010",
+          "v": 1,
+          "w": 4
+        }
+      ],
+      "rule": 90,
+      "scanned_candidates": 1420,
+      "seed": [
+        0
+      ]
+    }
+  },
+  "lane": "round9_object_rule184",
+  "model": {
+    "boundary_model": "external input at step t = row bits in backward-cone(W_{t+1}) minus W_t; backward cone radius 1 per ECA convention",
+    "cost_vector_separate": [
+      "q_minimal_states",
+      "state_bits",
+      "input_bits_per_step",
+      "output_bits_per_step",
+      "interface_bits_per_step",
+      "transition_entries",
+      "program_bits_table_encoding",
+      "clock_bits_declared",
+      "initial_state_bits",
+      "full_window_retained_bits"
+    ],
+    "line": "infinite zero-padded line; finite-support seeds; exact padding steps+2",
+    "output_conventions": [
+      "window_word",
+      "leading_bit",
+      "trailing_bit"
+    ],
+    "rule_convention": "f_R(l,c,h) = (R >> (4*l + 2*c + h)) & 1",
+    "traffic_semantics_checks": [
+      {
+        "formula": 0,
+        "match": true,
+        "out": 0,
+        "triple": "000"
+      },
+      {
+        "formula": 0,
+        "match": true,
+        "out": 0,
+        "triple": "001"
+      },
+      {
+        "formula": 0,
+        "match": true,
+        "out": 0,
+        "triple": "010"
+      },
+      {
+        "formula": 1,
+        "match": true,
+        "out": 1,
+        "triple": "011"
+      },
+      {
+        "formula": 1,
+        "match": true,
+        "out": 1,
+        "triple": "100"
+      },
+      {
+        "formula": 1,
+        "match": true,
+        "out": 1,
+        "triple": "101"
+      },
+      {
+        "formula": 0,
+        "match": true,
+        "out": 0,
+        "triple": "110"
+      },
+      {
+        "formula": 1,
+        "match": true,
+        "out": 1,
+        "triple": "111"
+      }
+    ],
+    "transducer": "deterministic Moore machine: state=window word, input=external bits, output=declared readout",
+    "window": "W_t = [anchor + v*t, anchor + v*t + w - 1], state = w-bit word"
+  },
+  "rule": 184,
+  "scope": {
+    "caps": {
+      "anchor_scan": "all anchors with the t=0 window inside the finite simulated range; windows may leave the range later because bit_at is exact background there",
+      "certificate_horizon": 16,
+      "control_onsets": [
+        0,
+        1
+      ],
+      "horizon": 16,
+      "interaction_onsets": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "localization_filter": "support_outside_window(sim,t,anchor,v,w)==0 for all t in [onset,horizon]",
+      "max_period": 3,
+      "single_car_onsets": [
+        0
+      ],
+      "steps": 16,
+      "velocities": [
+        -2,
+        -1,
+        0,
+        1,
+        2
+      ],
+      "widths": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "exact_arithmetic": "integer/bit; no floating point or numerical tolerance",
+    "not_claimed": [
+      "general ECA object taxonomy",
+      "asymptotic absence of other moving objects beyond the bounded horizon and caps",
+      "physical energy or protocol cost from transducer cost vector",
+      "agency/functional interpretation beyond declared interface readout"
+    ]
+  },
+  "sensors": {
+    "full_word_readout": {
+      "declared_input_bits": 2,
+      "declared_input_offsets": [
+        2,
+        3
+      ],
+      "interface_is_minimal": true,
+      "max_distinct_next_states": 3,
+      "min_input_bits_needed": 2,
+      "min_input_symbols_needed": 3,
+      "per_state": {
+        "01": {
+          "bit_sensitive": [
+            true,
+            true
+          ],
+          "distinct_next_state_count": 3,
+          "distinct_next_states": [
+            "01",
+            "10",
+            "11"
+          ],
+          "min_input_bits_for_state": 2,
+          "min_input_symbols_for_state": 3,
+          "witnesses": {
+            "bit_0": {
+              "input_a": "00",
+              "input_b": "10",
+              "next_a": "01",
+              "next_b": "10"
+            },
+            "bit_1": {
+              "input_a": "10",
+              "input_b": "11",
+              "next_a": "10",
+              "next_b": "11"
+            }
+          }
+        },
+        "10": {
+          "bit_sensitive": [
+            true,
+            true
+          ],
+          "distinct_next_state_count": 2,
+          "distinct_next_states": [
+            "10",
+            "11"
+          ],
+          "min_input_bits_for_state": 1,
+          "min_input_symbols_for_state": 2,
+          "witnesses": {
+            "bit_0": {
+              "input_a": "01",
+              "input_b": "11",
+              "next_a": "10",
+              "next_b": "11"
+            },
+            "bit_1": {
+              "input_a": "10",
+              "input_b": "11",
+              "next_a": "10",
+              "next_b": "11"
+            }
+          }
+        },
+        "11": {
+          "bit_sensitive": [
+            true,
+            true
+          ],
+          "distinct_next_state_count": 3,
+          "distinct_next_states": [
+            "01",
+            "10",
+            "11"
+          ],
+          "min_input_bits_for_state": 2,
+          "min_input_symbols_for_state": 3,
+          "witnesses": {
+            "bit_0": {
+              "input_a": "00",
+              "input_b": "10",
+              "next_a": "01",
+              "next_b": "10"
+            },
+            "bit_1": {
+              "input_a": "10",
+              "input_b": "11",
+              "next_a": "10",
+              "next_b": "11"
+            }
+          }
+        }
+      }
+    },
+    "leading_bit_readout": {
+      "declared_input_bits": 2,
+      "declared_input_offsets": [
+        2,
+        3
+      ],
+      "interface_is_minimal": true,
+      "max_distinct_next_states": 3,
+      "min_input_bits_needed": 2,
+      "min_input_symbols_needed": 3,
+      "per_state": {
+        "01": {
+          "bit_sensitive": [
+            true,
+            true
+          ],
+          "distinct_next_state_count": 3,
+          "distinct_next_states": [
+            "01",
+            "10",
+            "11"
+          ],
+          "min_input_bits_for_state": 2,
+          "min_input_symbols_for_state": 3,
+          "witnesses": {
+            "bit_0": {
+              "input_a": "00",
+              "input_b": "10",
+              "next_a": "01",
+              "next_b": "10"
+            },
+            "bit_1": {
+              "input_a": "10",
+              "input_b": "11",
+              "next_a": "10",
+              "next_b": "11"
+            }
+          }
+        },
+        "10": {
+          "bit_sensitive": [
+            true,
+            true
+          ],
+          "distinct_next_state_count": 2,
+          "distinct_next_states": [
+            "10",
+            "11"
+          ],
+          "min_input_bits_for_state": 1,
+          "min_input_symbols_for_state": 2,
+          "witnesses": {
+            "bit_0": {
+              "input_a": "01",
+              "input_b": "11",
+              "next_a": "10",
+              "next_b": "11"
+            },
+            "bit_1": {
+              "input_a": "10",
+              "input_b": "11",
+              "next_a": "10",
+              "next_b": "11"
+            }
+          }
+        },
+        "11": {
+          "bit_sensitive": [
+            true,
+            true
+          ],
+          "distinct_next_state_count": 3,
+          "distinct_next_states": [
+            "01",
+            "10",
+            "11"
+          ],
+          "min_input_bits_for_state": 2,
+          "min_input_symbols_for_state": 3,
+          "witnesses": {
+            "bit_0": {
+              "input_a": "00",
+              "input_b": "10",
+              "next_a": "01",
+              "next_b": "10"
+            },
+            "bit_1": {
+              "input_a": "10",
+              "input_b": "11",
+              "next_a": "10",
+              "next_b": "11"
+            }
+          }
+        }
+      }
+    }
+  },
+  "single_car": {
+    "canonical_w2_v1_localization": {
+      "localized": true,
+      "max_outside": 0,
+      "outside_counts_by_t": {
+        "0": 0,
+        "1": 0,
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "13": 0,
+        "14": 0,
+        "15": 0,
+        "16": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0,
+        "8": 0,
+        "9": 0
+      },
+      "total_outside": 0
+    },
+    "canonical_w2_v1_record": {
+      "anchor_count": 1,
+      "anchors": [
+        0
+      ],
+      "moving": true,
+      "onset": 0,
+      "p": 1,
+      "pattern": "10",
+      "v": 1,
+      "w": 2
+    },
+    "discovery_moving_records": [
+      {
+        "anchor_count": 1,
+        "anchors": [
+          0
+        ],
+        "moving": true,
+        "onset": 0,
+        "p": 1,
+        "pattern": "1",
+        "v": 1,
+        "w": 1
+      },
+      {
+        "anchor_count": 1,
+        "anchors": [
+          -1
+        ],
+        "moving": true,
+        "onset": 0,
+        "p": 1,
+        "pattern": "01",
+        "v": 1,
+        "w": 2
+      },
+      {
+        "anchor_count": 1,
+        "anchors": [
+          0
+        ],
+        "moving": true,
+        "onset": 0,
+        "p": 1,
+        "pattern": "10",
+        "v": 1,
+        "w": 2
+      },
+      {
+        "anchor_count": 1,
+        "anchors": [
+          -2
+        ],
+        "moving": true,
+        "onset": 0,
+        "p": 1,
+        "pattern": "001",
+        "v": 1,
+        "w": 3
+      },
+      {
+        "anchor_count": 1,
+        "anchors": [
+          -1
+        ],
+        "moving": true,
+        "onset": 0,
+        "p": 1,
+        "pattern": "010",
+        "v": 1,
+        "w": 3
+      },
+      {
+        "anchor_count": 1,
+        "anchors": [
+          0
+        ],
+        "moving": true,
+        "onset": 0,
+        "p": 1,
+        "pattern": "100",
+        "v": 1,
+        "w": 3
+      },
+      {
+        "anchor_count": 1,
+        "anchors": [
+          -3
+        ],
+        "moving": true,
+        "onset": 0,
+        "p": 1,
+        "pattern": "0001",
+        "v": 1,
+        "w": 4
+      },
+      {
+        "anchor_count": 1,
+        "anchors": [
+          -2
+        ],
+        "moving": true,
+        "onset": 0,
+        "p": 1,
+        "pattern": "0010",
+        "v": 1,
+        "w": 4
+      },
+      {
+        "anchor_count": 1,
+        "anchors": [
+          -1
+        ],
+        "moving": true,
+        "onset": 0,
+        "p": 1,
+        "pattern": "0100",
+        "v": 1,
+        "w": 4
+      },
+      {
+        "anchor_count": 1,
+        "anchors": [
+          0
+        ],
+        "moving": true,
+        "onset": 0,
+        "p": 1,
+        "pattern": "1000",
+        "v": 1,
+        "w": 4
+      }
+    ],
+    "discovery_record_count": 10,
+    "discovery_scanned_candidates": 710,
+    "discovery_static_records": [],
+    "distinct_moving_periods": [
+      1
+    ],
+    "distinct_moving_velocities": [
+      1
+    ],
+    "distinct_moving_widths": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "exact_single_one_at_t": true,
+    "moving_record_count": 10,
+    "positions_by_t": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2
+      ],
+      [
+        3
+      ],
+      [
+        4
+      ],
+      [
+        5
+      ],
+      [
+        6
+      ],
+      [
+        7
+      ],
+      [
+        8
+      ],
+      [
+        9
+      ],
+      [
+        10
+      ],
+      [
+        11
+      ],
+      [
+        12
+      ],
+      [
+        13
+      ],
+      [
+        14
+      ],
+      [
+        15
+      ],
+      [
+        16
+      ]
+    ],
+    "seed": [
+      0
+    ],
+    "static_record_count": 0
+  },
+  "static_decay": {
+    "initial": "10",
+    "zero_input_sequence": [
+      "10",
+      "01",
+      "00",
+      "00",
+      "00"
+    ]
+  },
+  "transducers": {
+    "anchored_leading_w2_v1_01": {
+      "all_window_words": [
+        "00",
+        "01",
+        "10",
+        "11"
+      ],
+      "alphabet": [
+        "00",
+        "01",
+        "10",
+        "11"
+      ],
+      "cost": {
+        "clock_bits_declared": 0,
+        "full_window_retained_bits": 2,
+        "initial_state_bits": 2,
+        "input_bits_per_step": 2,
+        "interface_bits_per_step": 4,
+        "output_bits_per_step": 2,
+        "program_bits_table_encoding": 48,
+        "q_minimal_states": 3,
+        "state_bits": 2,
+        "transition_entries": 12
+      },
+      "initial_word": "01",
+      "input_bits_per_step": 2,
+      "input_offsets": [
+        2,
+        3
+      ],
+      "minimal_class_members": {
+        "0": [
+          "01"
+        ],
+        "1": [
+          "10"
+        ],
+        "2": [
+          "11"
+        ]
+      },
+      "minimal_outputs": {
+        "0": "01",
+        "1": "10",
+        "2": "11"
+      },
+      "minimal_state_representatives": {
+        "0": "01",
+        "1": "10",
+        "2": "11"
+      },
+      "minimal_states": 3,
+      "minimal_transition_table": {
+        "0": {
+          "00": 0,
+          "01": 0,
+          "10": 1,
+          "11": 2
+        },
+        "1": {
+          "00": 1,
+          "01": 1,
+          "10": 1,
+          "11": 2
+        },
+        "2": {
+          "00": 0,
+          "01": 0,
+          "10": 1,
+          "11": 2
+        }
+      },
+      "name": "anchored_leading_w2_v1_01",
+      "output_mode": "window_word",
+      "reachable_state_count": 3,
+      "reachable_states": [
+        "01",
+        "10",
+        "11"
+      ],
+      "reachable_transition_table": {
+        "01": {
+          "00": "01",
+          "01": "01",
+          "10": "10",
+          "11": "11"
+        },
+        "10": {
+          "00": "10",
+          "01": "10",
+          "10": "10",
+          "11": "11"
+        },
+        "11": {
+          "00": "01",
+          "01": "01",
+          "10": "10",
+          "11": "11"
+        }
+      },
+      "rule": 184,
+      "v": 1,
+      "w": 2
+    },
+    "canonical_w2_v1_10": {
+      "all_window_words": [
+        "00",
+        "01",
+        "10",
+        "11"
+      ],
+      "alphabet": [
+        "00",
+        "01",
+        "10",
+        "11"
+      ],
+      "cost": {
+        "clock_bits_declared": 0,
+        "full_window_retained_bits": 2,
+        "initial_state_bits": 2,
+        "input_bits_per_step": 2,
+        "interface_bits_per_step": 4,
+        "output_bits_per_step": 2,
+        "program_bits_table_encoding": 48,
+        "q_minimal_states": 3,
+        "state_bits": 2,
+        "transition_entries": 12
+      },
+      "initial_word": "10",
+      "input_bits_per_step": 2,
+      "input_offsets": [
+        2,
+        3
+      ],
+      "minimal_class_members": {
+        "0": [
+          "01"
+        ],
+        "1": [
+          "10"
+        ],
+        "2": [
+          "11"
+        ]
+      },
+      "minimal_outputs": {
+        "0": "01",
+        "1": "10",
+        "2": "11"
+      },
+      "minimal_state_representatives": {
+        "0": "01",
+        "1": "10",
+        "2": "11"
+      },
+      "minimal_states": 3,
+      "minimal_transition_table": {
+        "0": {
+          "00": 0,
+          "01": 0,
+          "10": 1,
+          "11": 2
+        },
+        "1": {
+          "00": 1,
+          "01": 1,
+          "10": 1,
+          "11": 2
+        },
+        "2": {
+          "00": 0,
+          "01": 0,
+          "10": 1,
+          "11": 2
+        }
+      },
+      "name": "canonical_w2_v1_10",
+      "output_mode": "window_word",
+      "reachable_state_count": 3,
+      "reachable_states": [
+        "01",
+        "10",
+        "11"
+      ],
+      "reachable_transition_table": {
+        "01": {
+          "00": "01",
+          "01": "01",
+          "10": "10",
+          "11": "11"
+        },
+        "10": {
+          "00": "10",
+          "01": "10",
+          "10": "10",
+          "11": "11"
+        },
+        "11": {
+          "00": "01",
+          "01": "01",
+          "10": "10",
+          "11": "11"
+        }
+      },
+      "rule": 184,
+      "v": 1,
+      "w": 2
+    },
+    "canonical_w2_v1_10_leading": {
+      "all_window_words": [
+        "00",
+        "01",
+        "10",
+        "11"
+      ],
+      "alphabet": [
+        "00",
+        "01",
+        "10",
+        "11"
+      ],
+      "cost": {
+        "clock_bits_declared": 0,
+        "full_window_retained_bits": 2,
+        "initial_state_bits": 1,
+        "input_bits_per_step": 2,
+        "interface_bits_per_step": 3,
+        "output_bits_per_step": 1,
+        "program_bits_table_encoding": 16,
+        "q_minimal_states": 2,
+        "state_bits": 1,
+        "transition_entries": 8
+      },
+      "initial_word": "10",
+      "input_bits_per_step": 2,
+      "input_offsets": [
+        2,
+        3
+      ],
+      "minimal_class_members": {
+        "0": [
+          "01",
+          "11"
+        ],
+        "1": [
+          "10"
+        ]
+      },
+      "minimal_outputs": {
+        "0": "1",
+        "1": "0"
+      },
+      "minimal_state_representatives": {
+        "0": "01",
+        "1": "10"
+      },
+      "minimal_states": 2,
+      "minimal_transition_table": {
+        "0": {
+          "00": 0,
+          "01": 0,
+          "10": 1,
+          "11": 0
+        },
+        "1": {
+          "00": 1,
+          "01": 1,
+          "10": 1,
+          "11": 0
+        }
+      },
+      "name": "canonical_w2_v1_10_leading",
+      "output_mode": "leading_bit",
+      "reachable_state_count": 3,
+      "reachable_states": [
+        "01",
+        "10",
+        "11"
+      ],
+      "reachable_transition_table": {
+        "01": {
+          "00": "01",
+          "01": "01",
+          "10": "10",
+          "11": "11"
+        },
+        "10": {
+          "00": "10",
+          "01": "10",
+          "10": "10",
+          "11": "11"
+        },
+        "11": {
+          "00": "01",
+          "01": "01",
+          "10": "10",
+          "11": "11"
+        }
+      },
+      "rule": 184,
+      "v": 1,
+      "w": 2
+    },
+    "canonical_w2_v1_10_trailing": {
+      "all_window_words": [
+        "00",
+        "01",
+        "10",
+        "11"
+      ],
+      "alphabet": [
+        "00",
+        "01",
+        "10",
+        "11"
+      ],
+      "cost": {
+        "clock_bits_declared": 0,
+        "full_window_retained_bits": 2,
+        "initial_state_bits": 2,
+        "input_bits_per_step": 2,
+        "interface_bits_per_step": 3,
+        "output_bits_per_step": 1,
+        "program_bits_table_encoding": 36,
+        "q_minimal_states": 3,
+        "state_bits": 2,
+        "transition_entries": 12
+      },
+      "initial_word": "10",
+      "input_bits_per_step": 2,
+      "input_offsets": [
+        2,
+        3
+      ],
+      "minimal_class_members": {
+        "0": [
+          "01"
+        ],
+        "1": [
+          "10"
+        ],
+        "2": [
+          "11"
+        ]
+      },
+      "minimal_outputs": {
+        "0": "0",
+        "1": "1",
+        "2": "1"
+      },
+      "minimal_state_representatives": {
+        "0": "01",
+        "1": "10",
+        "2": "11"
+      },
+      "minimal_states": 3,
+      "minimal_transition_table": {
+        "0": {
+          "00": 0,
+          "01": 0,
+          "10": 1,
+          "11": 2
+        },
+        "1": {
+          "00": 1,
+          "01": 1,
+          "10": 1,
+          "11": 2
+        },
+        "2": {
+          "00": 0,
+          "01": 0,
+          "10": 1,
+          "11": 2
+        }
+      },
+      "name": "canonical_w2_v1_10_trailing",
+      "output_mode": "trailing_bit",
+      "reachable_state_count": 3,
+      "reachable_states": [
+        "01",
+        "10",
+        "11"
+      ],
+      "reachable_transition_table": {
+        "01": {
+          "00": "01",
+          "01": "01",
+          "10": "10",
+          "11": "11"
+        },
+        "10": {
+          "00": "10",
+          "01": "10",
+          "10": "10",
+          "11": "11"
+        },
+        "11": {
+          "00": "01",
+          "01": "01",
+          "10": "10",
+          "11": "11"
+        }
+      },
+      "rule": 184,
+      "v": 1,
+      "w": 2
+    },
+    "narrow_w1_v1_1": {
+      "all_window_words": [
+        "0",
+        "1"
+      ],
+      "alphabet": [
+        "00",
+        "01",
+        "10",
+        "11"
+      ],
+      "cost": {
+        "clock_bits_declared": 0,
+        "full_window_retained_bits": 1,
+        "initial_state_bits": 1,
+        "input_bits_per_step": 2,
+        "interface_bits_per_step": 3,
+        "output_bits_per_step": 1,
+        "program_bits_table_encoding": 16,
+        "q_minimal_states": 2,
+        "state_bits": 1,
+        "transition_entries": 8
+      },
+      "initial_word": "1",
+      "input_bits_per_step": 2,
+      "input_offsets": [
+        1,
+        2
+      ],
+      "minimal_class_members": {
+        "0": [
+          "0"
+        ],
+        "1": [
+          "1"
+        ]
+      },
+      "minimal_outputs": {
+        "0": "0",
+        "1": "1"
+      },
+      "minimal_state_representatives": {
+        "0": "0",
+        "1": "1"
+      },
+      "minimal_states": 2,
+      "minimal_transition_table": {
+        "0": {
+          "00": 0,
+          "01": 0,
+          "10": 0,
+          "11": 1
+        },
+        "1": {
+          "00": 1,
+          "01": 1,
+          "10": 0,
+          "11": 1
+        }
+      },
+      "name": "narrow_w1_v1_1",
+      "output_mode": "window_word",
+      "reachable_state_count": 2,
+      "reachable_states": [
+        "0",
+        "1"
+      ],
+      "reachable_transition_table": {
+        "0": {
+          "00": "0",
+          "01": "0",
+          "10": "0",
+          "11": "1"
+        },
+        "1": {
+          "00": "1",
+          "01": "1",
+          "10": "0",
+          "11": "1"
+        }
+      },
+      "rule": 184,
+      "v": 1,
+      "w": 1
+    },
+    "static_w2_v0_10": {
+      "all_window_words": [
+        "00",
+        "01",
+        "10",
+        "11"
+      ],
+      "alphabet": [
+        "00",
+        "01",
+        "10",
+        "11"
+      ],
+      "cost": {
+        "clock_bits_declared": 0,
+        "full_window_retained_bits": 2,
+        "initial_state_bits": 2,
+        "input_bits_per_step": 2,
+        "interface_bits_per_step": 4,
+        "output_bits_per_step": 2,
+        "program_bits_table_encoding": 64,
+        "q_minimal_states": 4,
+        "state_bits": 2,
+        "transition_entries": 16
+      },
+      "initial_word": "10",
+      "input_bits_per_step": 2,
+      "input_offsets": [
+        -1,
+        2
+      ],
+      "minimal_class_members": {
+        "0": [
+          "00"
+        ],
+        "1": [
+          "01"
+        ],
+        "2": [
+          "10"
+        ],
+        "3": [
+          "11"
+        ]
+      },
+      "minimal_outputs": {
+        "0": "00",
+        "1": "01",
+        "2": "10",
+        "3": "11"
+      },
+      "minimal_state_representatives": {
+        "0": "00",
+        "1": "01",
+        "2": "10",
+        "3": "11"
+      },
+      "minimal_states": 4,
+      "minimal_transition_table": {
+        "0": {
+          "00": 0,
+          "01": 0,
+          "10": 2,
+          "11": 2
+        },
+        "1": {
+          "00": 0,
+          "01": 1,
+          "10": 2,
+          "11": 3
+        },
+        "2": {
+          "00": 1,
+          "01": 1,
+          "10": 1,
+          "11": 1
+        },
+        "3": {
+          "00": 2,
+          "01": 3,
+          "10": 2,
+          "11": 3
+        }
+      },
+      "name": "static_w2_v0_10",
+      "output_mode": "window_word",
+      "reachable_state_count": 4,
+      "reachable_states": [
+        "00",
+        "01",
+        "10",
+        "11"
+      ],
+      "reachable_transition_table": {
+        "00": {
+          "00": "00",
+          "01": "00",
+          "10": "10",
+          "11": "10"
+        },
+        "01": {
+          "00": "00",
+          "01": "01",
+          "10": "10",
+          "11": "11"
+        },
+        "10": {
+          "00": "01",
+          "01": "01",
+          "10": "01",
+          "11": "01"
+        },
+        "11": {
+          "00": "10",
+          "01": "11",
+          "10": "10",
+          "11": "11"
+        }
+      },
+      "rule": 184,
+      "v": 0,
+      "w": 2
+    },
+    "wide_w3_v1_100": {
+      "all_window_words": [
+        "000",
+        "001",
+        "010",
+        "011",
+        "100",
+        "101",
+        "110",
+        "111"
+      ],
+      "alphabet": [
+        "00",
+        "01",
+        "10",
+        "11"
+      ],
+      "cost": {
+        "clock_bits_declared": 0,
+        "full_window_retained_bits": 3,
+        "initial_state_bits": 3,
+        "input_bits_per_step": 2,
+        "interface_bits_per_step": 5,
+        "output_bits_per_step": 3,
+        "program_bits_table_encoding": 144,
+        "q_minimal_states": 6,
+        "state_bits": 3,
+        "transition_entries": 24
+      },
+      "initial_word": "100",
+      "input_bits_per_step": 2,
+      "input_offsets": [
+        3,
+        4
+      ],
+      "minimal_class_members": {
+        "0": [
+          "010"
+        ],
+        "1": [
+          "011"
+        ],
+        "2": [
+          "100"
+        ],
+        "3": [
+          "101"
+        ],
+        "4": [
+          "110"
+        ],
+        "5": [
+          "111"
+        ]
+      },
+      "minimal_outputs": {
+        "0": "010",
+        "1": "011",
+        "2": "100",
+        "3": "101",
+        "4": "110",
+        "5": "111"
+      },
+      "minimal_state_representatives": {
+        "0": "010",
+        "1": "011",
+        "2": "100",
+        "3": "101",
+        "4": "110",
+        "5": "111"
+      },
+      "minimal_states": 6,
+      "minimal_transition_table": {
+        "0": {
+          "00": 0,
+          "01": 0,
+          "10": 0,
+          "11": 1
+        },
+        "1": {
+          "00": 3,
+          "01": 3,
+          "10": 4,
+          "11": 5
+        },
+        "2": {
+          "00": 2,
+          "01": 2,
+          "10": 2,
+          "11": 3
+        },
+        "3": {
+          "00": 3,
+          "01": 3,
+          "10": 4,
+          "11": 5
+        },
+        "4": {
+          "00": 0,
+          "01": 0,
+          "10": 0,
+          "11": 1
+        },
+        "5": {
+          "00": 3,
+          "01": 3,
+          "10": 4,
+          "11": 5
+        }
+      },
+      "name": "wide_w3_v1_100",
+      "output_mode": "window_word",
+      "reachable_state_count": 6,
+      "reachable_states": [
+        "010",
+        "011",
+        "100",
+        "101",
+        "110",
+        "111"
+      ],
+      "reachable_transition_table": {
+        "010": {
+          "00": "010",
+          "01": "010",
+          "10": "010",
+          "11": "011"
+        },
+        "011": {
+          "00": "101",
+          "01": "101",
+          "10": "110",
+          "11": "111"
+        },
+        "100": {
+          "00": "100",
+          "01": "100",
+          "10": "100",
+          "11": "101"
+        },
+        "101": {
+          "00": "101",
+          "01": "101",
+          "10": "110",
+          "11": "111"
+        },
+        "110": {
+          "00": "010",
+          "01": "010",
+          "10": "010",
+          "11": "011"
+        },
+        "111": {
+          "00": "101",
+          "01": "101",
+          "10": "110",
+          "11": "111"
+        }
+      },
+      "rule": 184,
+      "v": 1,
+      "w": 3
+    },
+    "wide_w4_v1_1000": {
+      "all_window_words": [
+        "0000",
+        "0001",
+        "0010",
+        "0011",
+        "0100",
+        "0101",
+        "0110",
+        "0111",
+        "1000",
+        "1001",
+        "1010",
+        "1011",
+        "1100",
+        "1101",
+        "1110",
+        "1111"
+      ],
+      "alphabet": [
+        "00",
+        "01",
+        "10",
+        "11"
+      ],
+      "cost": {
+        "clock_bits_declared": 0,
+        "full_window_retained_bits": 4,
+        "initial_state_bits": 4,
+        "input_bits_per_step": 2,
+        "interface_bits_per_step": 6,
+        "output_bits_per_step": 4,
+        "program_bits_table_encoding": 320,
+        "q_minimal_states": 10,
+        "state_bits": 4,
+        "transition_entries": 40
+      },
+      "initial_word": "1000",
+      "input_bits_per_step": 2,
+      "input_offsets": [
+        4,
+        5
+      ],
+      "minimal_class_members": {
+        "0": [
+          "0101"
+        ],
+        "1": [
+          "0110"
+        ],
+        "2": [
+          "0111"
+        ],
+        "3": [
+          "1000"
+        ],
+        "4": [
+          "1001"
+        ],
+        "5": [
+          "1010"
+        ],
+        "6": [
+          "1011"
+        ],
+        "7": [
+          "1101"
+        ],
+        "8": [
+          "1110"
+        ],
+        "9": [
+          "1111"
+        ]
+      },
+      "minimal_outputs": {
+        "0": "0101",
+        "1": "0110",
+        "2": "0111",
+        "3": "1000",
+        "4": "1001",
+        "5": "1010",
+        "6": "1011",
+        "7": "1101",
+        "8": "1110",
+        "9": "1111"
+      },
+      "minimal_state_representatives": {
+        "0": "0101",
+        "1": "0110",
+        "2": "0111",
+        "3": "1000",
+        "4": "1001",
+        "5": "1010",
+        "6": "1011",
+        "7": "1101",
+        "8": "1110",
+        "9": "1111"
+      },
+      "minimal_states": 10,
+      "minimal_transition_table": {
+        "0": {
+          "00": 0,
+          "01": 0,
+          "10": 1,
+          "11": 2
+        },
+        "1": {
+          "00": 5,
+          "01": 5,
+          "10": 5,
+          "11": 6
+        },
+        "2": {
+          "00": 7,
+          "01": 7,
+          "10": 8,
+          "11": 9
+        },
+        "3": {
+          "00": 3,
+          "01": 3,
+          "10": 3,
+          "11": 4
+        },
+        "4": {
+          "00": 4,
+          "01": 4,
+          "10": 5,
+          "11": 6
+        },
+        "5": {
+          "00": 5,
+          "01": 5,
+          "10": 5,
+          "11": 6
+        },
+        "6": {
+          "00": 7,
+          "01": 7,
+          "10": 8,
+          "11": 9
+        },
+        "7": {
+          "00": 0,
+          "01": 0,
+          "10": 1,
+          "11": 2
+        },
+        "8": {
+          "00": 5,
+          "01": 5,
+          "10": 5,
+          "11": 6
+        },
+        "9": {
+          "00": 7,
+          "01": 7,
+          "10": 8,
+          "11": 9
+        }
+      },
+      "name": "wide_w4_v1_1000",
+      "output_mode": "window_word",
+      "reachable_state_count": 10,
+      "reachable_states": [
+        "0101",
+        "0110",
+        "0111",
+        "1000",
+        "1001",
+        "1010",
+        "1011",
+        "1101",
+        "1110",
+        "1111"
+      ],
+      "reachable_transition_table": {
+        "0101": {
+          "00": "0101",
+          "01": "0101",
+          "10": "0110",
+          "11": "0111"
+        },
+        "0110": {
+          "00": "1010",
+          "01": "1010",
+          "10": "1010",
+          "11": "1011"
+        },
+        "0111": {
+          "00": "1101",
+          "01": "1101",
+          "10": "1110",
+          "11": "1111"
+        },
+        "1000": {
+          "00": "1000",
+          "01": "1000",
+          "10": "1000",
+          "11": "1001"
+        },
+        "1001": {
+          "00": "1001",
+          "01": "1001",
+          "10": "1010",
+          "11": "1011"
+        },
+        "1010": {
+          "00": "1010",
+          "01": "1010",
+          "10": "1010",
+          "11": "1011"
+        },
+        "1011": {
+          "00": "1101",
+          "01": "1101",
+          "10": "1110",
+          "11": "1111"
+        },
+        "1101": {
+          "00": "0101",
+          "01": "0101",
+          "10": "0110",
+          "11": "0111"
+        },
+        "1110": {
+          "00": "1010",
+          "01": "1010",
+          "10": "1010",
+          "11": "1011"
+        },
+        "1111": {
+          "00": "1101",
+          "01": "1101",
+          "10": "1110",
+          "11": "1111"
+        }
+      },
+      "rule": 184,
+      "v": 1,
+      "w": 4
+    },
+    "wrong_speed_w2_v2_10": {
+      "all_window_words": [
+        "00",
+        "01",
+        "10",
+        "11"
+      ],
+      "alphabet": [
+        "000",
+        "001",
+        "010",
+        "011",
+        "100",
+        "101",
+        "110",
+        "111"
+      ],
+      "cost": {
+        "clock_bits_declared": 0,
+        "full_window_retained_bits": 2,
+        "initial_state_bits": 2,
+        "input_bits_per_step": 3,
+        "interface_bits_per_step": 5,
+        "output_bits_per_step": 2,
+        "program_bits_table_encoding": 128,
+        "q_minimal_states": 4,
+        "state_bits": 2,
+        "transition_entries": 32
+      },
+      "initial_word": "10",
+      "input_bits_per_step": 3,
+      "input_offsets": [
+        2,
+        3,
+        4
+      ],
+      "minimal_class_members": {
+        "0": [
+          "00"
+        ],
+        "1": [
+          "01"
+        ],
+        "2": [
+          "10"
+        ],
+        "3": [
+          "11"
+        ]
+      },
+      "minimal_outputs": {
+        "0": "00",
+        "1": "01",
+        "2": "10",
+        "3": "11"
+      },
+      "minimal_state_representatives": {
+        "0": "00",
+        "1": "01",
+        "2": "10",
+        "3": "11"
+      },
+      "minimal_states": 4,
+      "minimal_transition_table": {
+        "0": {
+          "000": 0,
+          "001": 0,
+          "010": 0,
+          "011": 1,
+          "100": 1,
+          "101": 1,
+          "110": 2,
+          "111": 3
+        },
+        "1": {
+          "000": 2,
+          "001": 2,
+          "010": 2,
+          "011": 3,
+          "100": 1,
+          "101": 1,
+          "110": 2,
+          "111": 3
+        },
+        "2": {
+          "000": 0,
+          "001": 0,
+          "010": 0,
+          "011": 1,
+          "100": 1,
+          "101": 1,
+          "110": 2,
+          "111": 3
+        },
+        "3": {
+          "000": 2,
+          "001": 2,
+          "010": 2,
+          "011": 3,
+          "100": 1,
+          "101": 1,
+          "110": 2,
+          "111": 3
+        }
+      },
+      "name": "wrong_speed_w2_v2_10",
+      "output_mode": "window_word",
+      "reachable_state_count": 4,
+      "reachable_states": [
+        "00",
+        "01",
+        "10",
+        "11"
+      ],
+      "reachable_transition_table": {
+        "00": {
+          "000": "00",
+          "001": "00",
+          "010": "00",
+          "011": "01",
+          "100": "01",
+          "101": "01",
+          "110": "10",
+          "111": "11"
+        },
+        "01": {
+          "000": "10",
+          "001": "10",
+          "010": "10",
+          "011": "11",
+          "100": "01",
+          "101": "01",
+          "110": "10",
+          "111": "11"
+        },
+        "10": {
+          "000": "00",
+          "001": "00",
+          "010": "00",
+          "011": "01",
+          "100": "01",
+          "101": "01",
+          "110": "10",
+          "111": "11"
+        },
+        "11": {
+          "000": "10",
+          "001": "10",
+          "010": "10",
+          "011": "11",
+          "100": "01",
+          "101": "01",
+          "110": "10",
+          "111": "11"
+        }
+      },
+      "rule": 184,
+      "v": 2,
+      "w": 2
+    },
+    "wrong_speed_w2_vm1_10": {
+      "all_window_words": [
+        "00",
+        "01",
+        "10",
+        "11"
+      ],
+      "alphabet": [
+        "00",
+        "01",
+        "10",
+        "11"
+      ],
+      "cost": {
+        "clock_bits_declared": 0,
+        "full_window_retained_bits": 2,
+        "initial_state_bits": 2,
+        "input_bits_per_step": 2,
+        "interface_bits_per_step": 4,
+        "output_bits_per_step": 2,
+        "program_bits_table_encoding": 48,
+        "q_minimal_states": 3,
+        "state_bits": 2,
+        "transition_entries": 12
+      },
+      "initial_word": "10",
+      "input_bits_per_step": 2,
+      "input_offsets": [
+        -2,
+        -1
+      ],
+      "minimal_class_members": {
+        "0": [
+          "00"
+        ],
+        "1": [
+          "01"
+        ],
+        "2": [
+          "10"
+        ]
+      },
+      "minimal_outputs": {
+        "0": "00",
+        "1": "01",
+        "2": "10"
+      },
+      "minimal_state_representatives": {
+        "0": "00",
+        "1": "01",
+        "2": "10"
+      },
+      "minimal_states": 3,
+      "minimal_transition_table": {
+        "0": {
+          "00": 0,
+          "01": 1,
+          "10": 2,
+          "11": 1
+        },
+        "1": {
+          "00": 0,
+          "01": 1,
+          "10": 2,
+          "11": 1
+        },
+        "2": {
+          "00": 0,
+          "01": 2,
+          "10": 2,
+          "11": 2
+        }
+      },
+      "name": "wrong_speed_w2_vm1_10",
+      "output_mode": "window_word",
+      "reachable_state_count": 3,
+      "reachable_states": [
+        "00",
+        "01",
+        "10"
+      ],
+      "reachable_transition_table": {
+        "00": {
+          "00": "00",
+          "01": "01",
+          "10": "10",
+          "11": "01"
+        },
+        "01": {
+          "00": "00",
+          "01": "01",
+          "10": "10",
+          "11": "01"
+        },
+        "10": {
+          "00": "00",
+          "01": "10",
+          "10": "10",
+          "11": "10"
+        }
+      },
+      "rule": 184,
+      "v": -1,
+      "w": 2
+    }
+  }
+}

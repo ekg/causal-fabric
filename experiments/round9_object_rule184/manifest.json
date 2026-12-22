@@ -1,0 +1,48 @@
+{
+  "command": "python3 -m experiments.round9_object_rule184.run_all",
+  "lane": "round9_object_rule184",
+  "parameters": {
+    "anchor_scan": "all anchors with the t=0 window inside the finite simulated range; windows may leave the range later because bit_at is exact background there",
+    "certificate_horizon": 16,
+    "control_onsets": [
+      0,
+      1
+    ],
+    "horizon": 16,
+    "interaction_onsets": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "localization_filter": "support_outside_window(sim,t,anchor,v,w)==0 for all t in [onset,horizon]",
+    "max_period": 3,
+    "single_car_onsets": [
+      0
+    ],
+    "steps": 16,
+    "velocities": [
+      -2,
+      -1,
+      0,
+      1,
+      2
+    ],
+    "widths": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "results_bytes": 185935,
+  "results_file": "data/results.json",
+  "results_sha256": "9eaaca322f70844bfd6d6a18f31ebc4a7e7f2d9518c1c8b720dac3ef9f5c9485",
+  "source_sha256": {
+    "experiments/round9_object_rule184/claims.tsv": "1d9bd4d5d5221260fb79fccc842681995484cf828024b00d69174853ed80d284",
+    "experiments/round9_object_rule184/core.py": "aa1ec12df98558bb5f9eb38a7ad140ade7d669659bec7bb210e8c7be0cab1ac0",
+    "experiments/round9_object_rule184/notes.md": "f099adbcff4282c9eb5af44069f80ebf43af7d818a5866639961abc747f6c949",
+    "experiments/round9_object_rule184/run_all.py": "b49c35b5952d072a51324f43eee941824bd09ceae4cbec32e234e42cf1ac27b4",
+    "tests/test_round9_object_rule184.py": "42c93f2acd6a552bd4abcd03f44ca7dd3c5c49c37eca5d588fe12c2d185df44b"
+  }
+}

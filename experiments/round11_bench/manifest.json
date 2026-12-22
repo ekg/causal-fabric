@@ -1,0 +1,156 @@
+{
+  "command": "python3 -m experiments.round11_bench.run_all",
+  "counts": {
+    "block_shift_checks_total": 232,
+    "block_shift_failures_total": 0,
+    "census_candidates_total": 397,
+    "census_checks_total": 61166,
+    "census_failures_total": 0,
+    "certificate_checks_total": 41082,
+    "certificate_failures_total": 0,
+    "certificate_ring_shift_expected_mismatches_total": 463,
+    "certificates_non_spacetime_rigid_total": 18,
+    "certificates_total": 204,
+    "collision_checks_total": 3248,
+    "collision_detected_total": 8,
+    "collision_failures_total": 0,
+    "collision_probes_total": 56,
+    "external_vector_checks_total": 138,
+    "external_vector_failures_total": 0,
+    "holdout_species_checks_total": 3491,
+    "holdout_species_failures_total": 0,
+    "padding_threshold_checks_total": 722,
+    "padding_threshold_failures_total": 0,
+    "random_row_control_checks_total": 459,
+    "random_row_control_failures_total": 0,
+    "scan_backgrounds_total": 33,
+    "scan_checks_total": 1431773,
+    "scan_failures_total": 0,
+    "scan_seeds_accepted_total": 2802,
+    "scan_seeds_empty_defect_at_horizon_total": 697,
+    "scan_seeds_tested_total": 15120,
+    "scan_species_total": 204,
+    "transducer_independent_checks_total": 58704,
+    "transducer_independent_failures_total": 0,
+    "transducer_quotient_checks_total": 86180,
+    "transducer_quotient_failures_total": 0,
+    "transducer_quotient_holdout_checks_total": 142,
+    "transducer_quotient_holdout_failures_total": 0,
+    "transducer_trajectory_checks_total": 8488,
+    "transducer_trajectory_failures_total": 0,
+    "transducers_built_total": 147
+  },
+  "lane": "round11_bench",
+  "missing_source_files": [],
+  "parameters": {
+    "block_shift": {
+      "p_max": 4,
+      "panel": [
+        110,
+        54,
+        184,
+        30,
+        45,
+        22,
+        90,
+        0,
+        255
+      ]
+    },
+    "census": {
+      "p_max": 14,
+      "panel": [
+        110,
+        54,
+        184,
+        30,
+        45,
+        22,
+        90,
+        0,
+        255
+      ]
+    },
+    "certificate": {
+      "exact_scan_q_max": 3,
+      "schedule_offset_bound": 16
+    },
+    "collision": {
+      "classification_tail": 8,
+      "component_gap": 6,
+      "horizon": 48,
+      "max_backgrounds_per_rule": 4,
+      "max_species_per_background": 2,
+      "min_rigid_checks": 5,
+      "q_max": 8,
+      "ring_periods_min": 12,
+      "ring_width_min": 280,
+      "separations": [
+        10,
+        20
+      ]
+    },
+    "failure_control": {
+      "caps_reduced_horizon": 2,
+      "caps_reduced_min_rigid_checks": 3,
+      "caps_reduced_q_max": 2,
+      "caps_reduced_seed_len_max": 4,
+      "naive_q_max": 4,
+      "naive_witness_max_per_background": 3,
+      "padded_line_horizon": 6,
+      "padded_line_insufficient_pad": 1,
+      "rule90_ring_width": 64,
+      "rule90_seed_cell": 32,
+      "rule90_span_horizon": 15,
+      "rule90_wrap_horizon": 12,
+      "rule90_wrap_ring_width": 16,
+      "rule90_wrap_seed_cell": 8,
+      "spreading_horizon": 14
+    },
+    "holdout": {
+      "padded_line_species_per_background": 1,
+      "phase_formula_candidates": "all",
+      "species_per_background": 2,
+      "transducer_holdout_per_rule": 2
+    },
+    "object_scan": {
+      "block_background_p_max": 4,
+      "horizon": 30,
+      "min_rigid_checks": 10,
+      "q_max": 12,
+      "ring_periods_min": 12,
+      "ring_width_min": 96,
+      "seed_len_max": 6,
+      "span_max": 14
+    },
+    "observation": {
+      "horizon": 80,
+      "lcg_seed": 20240917,
+      "ring_width": 56,
+      "trial_stride": 7919,
+      "trials": 4,
+      "weak_margin": "1/100",
+      "window": [
+        40,
+        80
+      ]
+    },
+    "transducer": {
+      "distinguishing_class_pairs_max": 64,
+      "exhaustive_table_entries_max": 8192,
+      "q_max": 3,
+      "w_max": 8
+    }
+  },
+  "results_file": "data/results.json",
+  "results_sha256": "94a6fbe3131dc9203ee03e350f6aa54f3a6a78bed86e27f3ba3b03ed4ad8824b",
+  "source_sha256": {
+    "experiments/round11_bench/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/round11_bench/bench.py": "71e0beebaf7ef909e2d0c3bea07e01dc3bf5df1c309a761c87ffbaca2ede74d7",
+    "experiments/round11_bench/claims.tsv": "2edd12b9b714f8daf05aeb54f342899bd2e52aae575a642ca0496602ca06eaf4",
+    "experiments/round11_bench/notes.md": "cb3c4d5a1cb606546aed2e25f2b65cf0a1acb8b04cbbc343f3acdcb91ea37411",
+    "experiments/round11_bench/rules.py": "0b109836033be2231f0a23ca926214e48b5aa7088356eef6ad8c40520e9a1605",
+    "experiments/round11_bench/run_all.py": "27e4843ea6c0cf98de2238e108e46c32c47996810bc9da33355e11ef3f267d73",
+    "tests/test_round11_bench.py": "6577ab7e16f1d1d208dcd4e821d9cb95ff646e39fe235b9f8bf1af58ac7e238c"
+  }
+}

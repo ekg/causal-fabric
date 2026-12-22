@@ -126,8 +126,11 @@ verdict (matrix row X1-X4):
   64, direct output all-zero (query zero for `T in {1,2,3,7,15,31,63}`).
 
 Therefore explicit support blow-up refutes **term enumeration**, not the
-existence of a compressed query algorithm.  Arbitrary-SLP additive/affine
-prediction remains **unverified/open** (matrix X1-A8, ledger `conjectural`).
+existence of a compressed query algorithm.  **Superseded by the Round-8
+follow-up (Section 9):** A1 and A3 independently give conditional
+`oplusP`-hardness/`oplusP`-completeness for arbitrary-SLP binary-`T` Rule
+60/90/102 prediction under `P != oplusP`, so the arbitrary-SLP case for those
+rules is resolved in the conditional negative; Rule 150/105 remain open.
 Strongest objection to any lower-bound route: for a fixed additive rule the
 Frobenius support family has only O(T) possible sets and a poly-size
 description; periodic/structured SLPs with maximal support have easy queries,
@@ -346,18 +349,22 @@ required.
   emitting next region input): **33,782 closed-loop runs over 260 contexts
   (18 for constant alphabet), 0 mismatches**.
 
-This supports a restricted theorem: exact observed-trace equivalence over all
+This supports a restricted theorem: exact observed-trace equality over all
 feedback-visible ports is a congruence for causal unit-delay feedback.  It does
 not cover free-DC refinement, hidden feedback ports, or unbounded machine
-classes; the general target C theorem remains **unverified** and must declare
-all clauses listed in X1-C9.
+classes.  **Follow-up (Section 9):** C1 provides a scoped fixed-context
+profile/realization theorem with an observation-respecting congruence boundary
+and raw-quotient gap; C4 refutes the unqualified universal substitutes.  An
+unqualified universal partial-observation/feedback theorem remains refuted
+(matrix X1-C9), while the scoped C1 theorem survives with explicit qualifiers
+(matrix X1-C15).
 
-## 5. Pass/refute matrix
+## 5. Pass/refute matrix (initial pre-integration snapshot)
 
-Full machine-readable matrix is in `results.json["pass_refute_matrix"]`;
-33 rows: **6 pass, 19 refute, 3 model-dependent, 1 conditional, 4 unverified**.
-Strongest objections and minimal witnesses below are abbreviated; exact fields
-are in the JSON and `claims.tsv`.
+The table below records the initial 33-row snapshot.  **The live refreshed
+matrix (Section 9) has 50 rows**, including the A1/A3/B3/C1/C4 follow-up rows
+and updated verdicts for X1-R0/A8/C9; exact machine-readable fields are in
+`results.json["pass_refute_matrix"]` and `claims.tsv` (49 claim rows).
 
 | ID | Target | Verdict | Frontier claim | Strongest objection | Minimal witness |
 |---|---|---|---|---|---|
@@ -463,3 +470,179 @@ extrapolation, Track-C clock accounting/feedback witnesses/S3 replacement
 classes/partial-observation quotient congruence, matrix schema and exact
 verdicts, claims.tsv schema/statuses, claim snapshot reader, and committed
 results/manifest reproduction.
+
+
+## 9. Round-8 follow-up refresh against merged sibling artifacts (main)
+
+This section supersedes stale rows in the initial snapshot after main merged
+A3 (`round8_additive_bounds`), A1 (`round8_additive_theory`), B3
+(`round8_nonlinear_hardness`), C1 (`round8_partial_feedback`), C4
+(`round8_partial_adv`) and the B4/C4 follow-up audits.  All new checks are
+independent reimplementations in `followup_audit.py`; main was read only.
+
+### 9.1 Strongest surviving claim: A1+A3 target-A certificate
+
+**A1** (`round8_additive_theory`) proves conditional `oplusP`-hardness for
+fixed Rule-102 arbitrary-SLP binary-`T` prediction on the zero-padded infinite
+line.  **A3** (`round8_additive_bounds`) independently proves conditional
+`oplusP`-hardness/completeness for fixed Rules 60/90/102 on dyadic rings,
+the zero-padded line and open absorbing blocks with interior cones (plus
+affine complements 195/165/153).  Their reductions are different but agree:
+
+| item | A1 | A3 |
+|---|---|---|
+| source gadget | Boolean circuit -> 0/1 selector linear system -> complement-variable base-B subset sum -> superincreasing shift SLP | CNF clauses<=3 -> base-10 digit subset sum -> subset-sum block SLP |
+| query | Rule 102 at `T=2^H-L, i=B` selects residue `B mod L` | Rule 60 at `T=(2^m-1)2^L, i=T+t` selects residue `t mod B`; Rule 90/102 mapped |
+| boundaries | zero-padded line only (ring/open open in lane A1) | dyadic ring, line, open interior cone |
+| rules | Rule 102; Rule 60/195 mirror; affine 153 | Rules 60/90/102; affine 195/165/153; Rule 150/105 open |
+| hard SLP | non-canonical dyadic in NOT/AND/XOR end-to-end instances | non-canonical; named CNF N=2^37 g=177 support16384; `[1,2,4,8]` g=14 vs 16 B-blocks/50 aligned blocks |
+| condition | `P != oplusP` | `P != oplusP` |
+
+Our independent A1 audit (`followup_audit.audit_a1_theory`) reproduces:
+- Rule-102 Frobenius submask formula: **686 checks, 0 mismatches**;
+- residue-selection lemma `T=2^H-2^k, i=B`: **2,212 checks, 0 mismatches**;
+- 4-state DFA and transposed mask SLP: **168 checks, 0 mismatches**, max mask
+  SLP nodes 9 for `H<=3` (well below bound `16(H+1)+4`);
+- superincreasing subset-sum gadget: positions/residues/parities all match,
+  including `[1,1,2], k=3` shifts `[1,9,18]`, pads `[0,7,7]`, g=11, length 29;
+- circuit -> 0/1 linear system -> subset-sum parsimony: NOT count 1=1, AND
+  1=1, XOR count 2=2; base 3/5 no carries;
+- end-to-end tiny circuit reductions: NOT `N=252,294`, `g=68`, `k=14`,
+  target `3280`, T bits 19, parity 1 matches; AND `N=34,213,372,632`, `g=195`
+  matches 1; XOR `N=34,213,372,757`, `g=197` matches 0; all non-canonical;
+- shift-span rank formula `dim = N-T`: 14 checks, 0 mismatches.
+
+Our independent A3 audit (`audit_a3_reduction`) reproduces: rule identities
+1,290/0; CNF gadget 7/0; SLP queries/boundaries 0 mismatches; guess-verify
+upper bound 3/0; affine complements 1,176/0; named parity-0 and parity-1
+4-var/3-clause CNFs both match all three rules; `[1,2,4,8]` has g=14 vs 16
+length-B blocks / 50 aligned blocks.
+
+**Agreement/contradiction:** A1 and A3 have **no contradiction** on the shared
+fixed Rule-102 line claim; A1's lower bound is line-only and leaves
+ring/open/Rule90/150 open in-lane, while A3 supplies ring/open/Rule90 for
+60/90/102.  Rule 150/105 remain open in both.  Both exclude canonical dyadic
+from the lower bound and condition on `P != oplusP`.
+
+**No inadvertent polynomial algorithm:** A1's `O(16H)` mask SLP represents
+only the mask operand; its inner product with an arbitrary input SLP is
+exactly the hard query, and A1 explicitly notes it does not solve arbitrary
+two-SLP inner product.  Hard input SLPs in A1 are non-canonical; A3's hard
+horizon has trailing ones 0 and support `2^m`, defeating interval/residue
+summaries.  Our audit confirms `poly_algorithm_implied_by_a1_or_a3=false`;
+both lanes give conditional hardness only.
+
+**Minor A1 wording correction:** the Claim that every Lemma 3.2 gadget is
+non-canonical dyadic is false for weights `[1,2]`, `k=2` (shifts `[1,2]`,
+pads `[0,0]`, length 4, g=3, canonical dyadic true).  Hard circuit instances
+NOT/AND/XOR are non-canonical, so the conditional lower bound is unaffected;
+A1 should state non-canonicality only for the hard family/all-residues family.
+
+### 9.2 B3 fixed BlockCA claim under H-UTM
+
+Independent B3 audit (`audit_b3_blockca`):
+- block encoding checks 1,002/0; no-go exhaustive q=3,4 L=2 pairs 12,288/0;
+  table-size checks 11/0; rule counts exact; Rule 30 ring image counts
+  `[1,3,5,11,26,52]` for N=1..6; identity/permutivity facts match.
+- B3's fixed-claim evidence gap: B3-06 claims fixed `BlockCA(b>=2)` with fixed
+  `F_U` P/PSPACE/EXPTIME-complete **under H-UTM**, but explicit reductions use
+  q = `[14,30,30,64,66]` / block widths `[4,5,5,6,7]` (not fixed), no concrete
+  fixed UTM/F_U formula or nonlinearity proof is materialized, and the
+  space-bounded cyclic/boundary ring encoding is unverified.  H-UTM bundles
+  universal-TM existence, compiler correctness, ring overhead and answer-halt
+  uniformity.  The theorem is conditional; target B is not resolved as a
+  concrete fixed nonlinear CA or Rule-110 theorem.  Main synthesis claims of
+  explicit-row binary-T Rule-110 PSPACE-completeness remain unsupported by
+  R7H-07/source audit B4 and are not fixed by B3.
+
+### 9.3 C1 vs C4
+
+Independent C1/C4 audit (`audit_c1_c4`):
+- C1 W2 raw-reading feedback trace table matches exactly (`R1`: HIDDEN,HIDDEN;
+  `R2`: HIDDEN,0; observation-respecting equal HIDDEN,HIDDEN).
+- C1 W3: all 9 one-state candidates fail (0 hits), explicit M2 matches, raw
+  quotient 3 classes, strict gap `C_arb=2 < C_quot=3`.
+- C4 counterexamples reproduced: RP1/RP2 equal `Obs_2={(),(V,)}` but products
+  differ (PV/VP only in RP2); phase residuals full `[1,2,1]` vs constant
+  `[1,1,1]` (`q=2` vs `q_obs=1`); chain horizon-2 1-state loop matches but
+  horizon-3 overproduces OOO; C1 clock table T=1..4 matches.
+- **No formal contradiction C1 vs C4**, but **six scope qualifiers** are
+  required: (i) C1-003 "partial-observation equality" must be exact
+  input-output behavior-tree/profile equality, not observed-language set
+  equality (C4-02/03); (ii) C1-004 is fixed-context feasible-set invariance,
+  not universal substitutivity (C4-15); (iii) C1-009/C1-012 phase q is
+  full-observation-chain-specific; C4-13 refutes observation-independent
+  general q; (iv) C1-002 deterministic state-solution semantics is stronger
+  than observation-relative well-definedness (C4-11); (v) C1-006 uses raw
+  interface quotient, while C4-04 refutes observed-language quotient;
+  (vi) C1-005 "output-word marginal" means full trace-word law, unlike C4
+  per-step marginals.  C1's scoped profile theorem survives; untested universal
+  partial-observation/feedback substitutivity is refuted (X1-C9).
+
+### 9.4 Updated matrix and target-resolution verdict
+
+Refreshed matrix: **50 rows — 12 pass, 4 conditional, 4 model-dependent,
+28 refute, 2 unverified** (see `results.json`).  Changed/new rows:
+- Superseded: X1-R0 (no unconditional resolution), X1-A8 (full-class claim
+  refuted: Rule150/105 open), X1-C9 (unqualified universal theorem refuted).
+- New target-A rows: X1-A10 (A3 pass), X1-A11 (A1+A3 leading conditional
+  target-A certificate), X1-A12 (A5-C13 vs A3 conflict), X1-A13 (A1 pass),
+  X1-A14 (A1/A3 no contradiction), X1-A15 (no inadvertent poly algorithm),
+  X1-A16 (A1 gadget noncanonical wording correction).
+- New target-B rows: X1-B11 (B3 encoding/no-go pass), X1-B12 (B3-06
+  conditional H-UTM), X1-B13 (target B not resolved as concrete/Rule110).
+- New target-C rows: X1-C10 (C1 W2 pass), X1-C11 (C1 W3 pass), X1-C12 (C4
+  counterexamples pass), X1-C13 (C1/C4 compatible, no fatal contradiction),
+  X1-C14 (observation-independent q refuted), X1-C15 (C1 scoped theorem
+  model-dependent) and X1-X5 (target-resolution summary).
+
+**Verdict on which target is actually resolved:**
+- **Target A:** **resolved conditionally for fixed Rules 60/90/102** (and
+  affine complements 195/165/153) by the independent A1+A3 certificate under
+  the standard hypothesis `P != oplusP`; **not** resolved for Rule 150/105,
+  and no unconditional lower bound.  This is the strongest surviving claim
+  and the only frontier target with a complete conditional classification for
+  a nontrivial rule family.
+- **Target B:** **not resolved** as a concrete fixed/Rule-110 theorem.  B3's
+  unconditional contributions (block encoding, symbolwise one-step no-go,
+  rule-count/model separation, Rule-30 finite facts) pass, but fixed
+  BlockCA(b>=2) P/PSPACE/EXPTIME hardness is conditional on the unremoved
+  H-UTM bundle and lacks a concrete fixed `F_U`/nonlinearity check; explicit
+  reductions use varying q.  Rule 110 / single-cell binary radius-one remains
+  open.
+- **Target C:** **resolved only in C1's scoped fixed-context profile-relative
+  form** (congruence boundary, raw-quotient gap, cost vector/clock table,
+  bounded scan), **not** as universal partial-observation substitutivity;
+  C4's counterexamples refute unqualified substitutes and force six explicit
+  qualifiers.
+
+### 9.5 Contradictions requiring reconciliation in main
+
+1. **A5-C13 vs A3 AB-12**: A5 says arbitrary-SLP poly prediction and matching
+   unrestricted lower bound remain unestablished; A3 proves conditional
+   `oplusP`-hardness/complete for Rules 60/90/102.  Reword A5 to
+   "unconditional lower bound / Rule 150/105" or reconcile.
+2. **A1-C9 vs A3 AB-12 scope**: A1 lists ring/open and Rule90/150 reductions
+   as open in-lane; A3 proves ring/open/Rule90 for 60/90/102.  Not a
+   mathematical contradiction, but merged reports must attribute ring/open to
+   A3 and keep Rule150 open.
+3. **A1 Lemma 3.2 noncanonical wording** (X1-A16): counterexample weights
+   `[1,2],k=2` is canonical dyadic; hard circuit instances remain noncanonical.
+4. **B3-06 vs B3-07/B3-11**: fixed `F_U` claim vs explicit checks using varying
+   q/block widths and B3's own open item "materialize concrete UTM/universal
+   rule to remove H-UTM".  Conditional only; no concrete fixed nonlinear rule.
+5. **Synthesis Rule-110 PSPACE claim vs R7H-07/source B4**: unchanged and
+   still unsupported; B3 proves a fixed BlockCA/q-ary universal-rule analogue,
+   not Rule 110.
+6. **C1 vs C4 scope wording**: six qualifiers above; no formal contradiction if
+   C1's declared Mealy/profile semantics are kept explicit.
+
+## 10. Updated validation summary
+
+`python3 -m experiments.round8_global_adv.run_all` passes all internal
+assertions (including follow-up A1/A3/B3/C1-C4 checks) and writes deterministic
+`results.json`/`manifest.json`.  `python3 -m pytest -q
+tests/test_round8_global_adv.py` passes **21 tests**, adding follow-up tests
+for A1 (mask SLP/subset-sum/circuit reduction/e2e/noncanonical witness),
+A3 (CNF/SLP/boundary/affine/dyadic gap), B3 (block encoding/no-go/counts/claim
+gaps) and C1/C4 (W2/W3/C4 witnesses/clock/horizon/scope tensions).

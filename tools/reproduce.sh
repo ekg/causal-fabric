@@ -277,6 +277,7 @@ python3 -m experiments.round14_perturbation.run_all >/tmp/causal_fabric_round14_
 python3 -m experiments.round14_reproduction.run_all >/tmp/causal_fabric_round14_reproduction.log
 python3 -m experiments.round14_sustained_org.run_all >/tmp/causal_fabric_round14_sustained_org.log
 python3 -m experiments.round14_cybernetic.run_all >/tmp/causal_fabric_round14_cybernetic.log
+python3 -m experiments.round14_competitive_hunt.run_all >/tmp/causal_fabric_round14_competitive_hunt.log
 CMDS
   run_batch <<'CMDS'
 python3 -m experiments.round14_adv.run_all >/tmp/causal_fabric_round14_adv.log

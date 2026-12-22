@@ -1,0 +1,62 @@
+{
+  "command": "python3 -m experiments.round15_homeo_formalism.run_all",
+  "lane": "round15_homeo_formalism",
+  "owner": "round15-homeostasis-formalism",
+  "parameters": {
+    "base_atoms": 8,
+    "ca_gauge_temporal_origin_shift": 2,
+    "ca_gauge_translation_shifts": [
+      1,
+      2,
+      3
+    ],
+    "ca_gauge_window_sensitivity": {
+      "hi": 2,
+      "lo": 0
+    },
+    "ca_ring_horizon_max": 6,
+    "ca_ring_n": 8,
+    "ca_uptake_probe_steps": 1,
+    "ca_uptake_ring_n": 7,
+    "derived_predicates": 5,
+    "deterministic_seed": "none (no RNG used)",
+    "finite_damage_horizon_max": 10,
+    "finite_damage_trials_max": 2,
+    "finite_env_levels": {
+      "excess": 2,
+      "nominal": 1,
+      "none": 0
+    },
+    "finite_excess_horizon_max": 8,
+    "finite_fluctuation_episode_steps_max": 5,
+    "finite_fluctuation_episodes_max": 3,
+    "finite_memory_states": [
+      "H",
+      "S"
+    ],
+    "finite_persist_horizon_max": 8,
+    "finite_structure_levels": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "truth_table_assignments_total": 256,
+    "uptake_probe_steps_max": 1
+  },
+  "results_bytes": 335462,
+  "results_file": "data/results.json",
+  "results_sha256": "52ce5bed08c6a31f48e3defa820226c5920423db88eb2db3b5929722f53ad3e4",
+  "round": 15,
+  "source_sha256": {
+    "experiments/round15_homeo_formalism/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/round15_homeo_formalism/cases.py": "bac76eb53c199977ad25994ca0c51763d2a8b010cc612e88a15e42d46bd080cf",
+    "experiments/round15_homeo_formalism/claims.tsv": "3fe5e36a323e6b3422e38ac48765de148089dcc3eeaa847526fdb60c116691d5",
+    "experiments/round15_homeo_formalism/core.py": "e549136f7f3516c66d5597a3a2d47180e465eef3323e8a0cffaf2789a703cec9",
+    "experiments/round15_homeo_formalism/notes.md": "0ed117447e88a7e9db815e025dcc195d3dec657e5216f3ba592063c28e7e550c",
+    "experiments/round15_homeo_formalism/run_all.py": "89d99bf8dd5557f2b9316bf44defc35a5ba0dd691457fc5f3d3f65682ee15bd8",
+    "tests/test_round15_homeo_formalism.py": "5319649682dd11561cce30673f3a949f2ca8c2b57b430b81f7704d2f0e1f43e4"
+  },
+  "test_command": "python3 -m pytest -q tests/test_round15_homeo_formalism.py"
+}

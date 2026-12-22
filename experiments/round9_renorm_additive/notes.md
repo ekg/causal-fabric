@@ -50,7 +50,7 @@ Now let `w>=2`. Write `e_i^T` for the standard row vectors.
 
 **Case 1: `a=c=0` (`alpha=0`).** Then `A=bI_w`. Hence `e_0^T A^t = b^t e_0^T` and `e_{w-1}^T A^t = b^t e_{w-1}^T`. Every row lies in `span{e_0^T, e_{w-1}^T}`; at `t=0` both `e_0^T` and `e_{w-1}^T` occur and are linearly independent because `w>=2`. Thus `r(w,T)=2=min(w,2)` for all `T>=0`.
 
-**Case 2: exactly one of `a,c` is 1 (`alpha=1`).** Reflection symmetry `i -> w-1-i` exchanges `a` and `c` and preserves the two-edge output pair, so assume without loss of generality `a=1, c=0`. Let `D` be the lower shift matrix with `D_{i,i-1}=1` for `i>=1` and zero elsewhere. Then `A=bI+D`, with `D` nilpotent and commuting with `I`, and row-vector action `e_k^T D = e_{k+1}^T` for `k<=w-2`, `e_{w-1}^T D = 0`. Over GF(2),
+**Case 2: exactly one of `a,c` is 1 (`alpha=1`).** Reflection symmetry `i -> w-1-i` exchanges `a` and `c` and preserves the two-edge output pair, so assume without loss of generality `a=0, c=1`. Let `D` be the upper shift matrix with `D_{i,i+1}=1` for `i<=w-2` and zero elsewhere. Then `A=bI+D`, with `D` nilpotent and commuting with `I`, and row-vector action `e_k^T D = e_{k+1}^T` for `k<=w-2`, `e_{w-1}^T D = 0`. (Integration erratum: an earlier phrasing of this line said `a=1,c=0`; the row-span argument is identical up to reflection with the two edges exchanged. The mirror case `a=1,c=0` is obtained by `i -> w-1-i`.) Over GF(2),
 
 `e_0^T A^t = e_0^T (bI+D)^t = sum_{j=0}^{min(t,w-1)} binom(t,j) b^{t-j} e_j^T`.
 

@@ -101,6 +101,24 @@ run_full() {
   python3 -m experiments.round8_bridge.run_all >/tmp/causal_fabric_round8_bridge.log
   python3 -m experiments.round8_certcheck.run_all >/tmp/causal_fabric_round8_certcheck.log
   python3 -m experiments.round8_goal.run_all >/tmp/causal_fabric_round8_goal.log
+  python3 -m experiments.round9_coord_horizon.run_all >/tmp/causal_fabric_round9_coord_horizon.log
+  python3 -m experiments.round9_renorm_model.run_all >/tmp/causal_fabric_round9_renorm_model.log
+  python3 -m experiments.round9_renorm_compose.run_all >/tmp/causal_fabric_round9_renorm_compose.log
+  python3 -m experiments.round9_renorm_additive.run_all >/tmp/causal_fabric_round9_renorm_additive.log
+  python3 -m experiments.round9_renorm_nonlinear.run_all >/tmp/causal_fabric_round9_renorm_nonlinear.log
+  python3 -m experiments.round9_renorm_frame.run_all >/tmp/causal_fabric_round9_renorm_frame.log
+  python3 -m experiments.round9_object_theory.run_all >/tmp/causal_fabric_round9_object_theory.log
+  python3 -m experiments.round9_object_rule184.run_all >/tmp/causal_fabric_round9_object_rule184.log
+  python3 -m experiments.round9_renorm_bench.run_all >/tmp/causal_fabric_round9_renorm_bench.log
+  python3 -m experiments.round9_renorm_horizon.run_all >/tmp/causal_fabric_round9_renorm_horizon.log
+  python3 -m experiments.round9_renorm_geometry.run_all >/tmp/causal_fabric_round9_renorm_geometry.log
+  python3 -m experiments.round9_renorm_natural_boundaries.run_all >/tmp/causal_fabric_round9_renorm_natural_boundaries.log
+  python3 -m experiments.round9_renorm_selfsimilar.run_all >/tmp/causal_fabric_round9_renorm_selfsimilar.log
+  python3 -m experiments.round9_object_rule54.run_all >/tmp/causal_fabric_round9_object_rule54.log
+  python3 -m experiments.round9_object_intervention.run_all >/tmp/causal_fabric_round9_object_intervention.log
+  python3 -m experiments.round9_renorm_spec_adv.run_all >/tmp/causal_fabric_round9_renorm_spec_adv.log
+  python3 -m experiments.round9_renorm_adv.run_all >/tmp/causal_fabric_round9_renorm_adv.log
+  python3 -m experiments.round9_object_adv.run_all >/tmp/causal_fabric_round9_object_adv.log
   python3 tools/verify_manifests.py
   python3 tools/build_claims.py
 }

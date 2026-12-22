@@ -1,0 +1,5336 @@
+{
+  "caps": {
+    "backgrounds_scan_max": 8,
+    "collision_horizon": 64,
+    "collision_ring_width_min": 256,
+    "collision_separation": 20,
+    "component_gap": 4,
+    "contact_horizon": 40,
+    "contact_offset_max": 8,
+    "contact_ring_width_min": 128,
+    "contact_settle": 4,
+    "d_max": 4,
+    "extra_witness_rules": [
+      204
+    ],
+    "horizon": 28,
+    "max_outgoing_components": 4,
+    "max_rounds": 3,
+    "max_species": 8,
+    "min_rigid_checks": 8,
+    "p_max": 14,
+    "panel": [
+      110,
+      54,
+      184,
+      30,
+      45,
+      22,
+      90,
+      0,
+      255
+    ],
+    "q_max": 8,
+    "ring_width_min": 96,
+    "seed_len_max": 4,
+    "sim_horizon": 40,
+    "sim_ring_width_min": 160,
+    "span_max": 14,
+    "tail_len": 8
+  },
+  "checks_summary": {
+    "all_ok": true,
+    "logical_verdict_functional": true,
+    "panel_ff_failures": 0,
+    "panel_sep_failures": 1,
+    "rule0_rule255_exhaustive_ok": true,
+    "rule204_family_failures": 0,
+    "rule204_one_generator_exact": true,
+    "rule90_light_cone_ok": true,
+    "suff_ff_failures": 0,
+    "suff_reproduction_failures": 0,
+    "suff_sep_failures": 1,
+    "touching_shock_foreign": true
+  },
+  "controls": {
+    "bounded_counts": {
+      "closure_rounds_executed": 4,
+      "composite_total": 11,
+      "generator_total": 9,
+      "logical_models_enumerated": 64,
+      "rules_classified": 10,
+      "species_total": 20
+    },
+    "negative_controls": {
+      "misaligned_alignment_law_holds": {
+        "184": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "54": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "reflection_quotient_refused_for_asymmetric_rules": {
+        "0": true,
+        "110": false,
+        "184": false,
+        "22": true,
+        "255": true,
+        "30": false,
+        "45": false,
+        "54": true,
+        "90": true
+      },
+      "rule0_rule255_exhaustive": {
+        "0": {
+          "all_configs_map_to_uniform_in_one_step_and_fixed": true,
+          "configs_checked": 256,
+          "ring_width": 8
+        },
+        "255": {
+          "all_configs_map_to_uniform_in_one_step_and_fixed": true,
+          "configs_checked": 256,
+          "ring_width": 8
+        }
+      },
+      "rule90_light_cone_certificate_accepted": false,
+      "rule90_span_sequence_matches_2t_plus_1": true,
+      "rule90_tuple_simulation_matches": true,
+      "vacuous_rules_within_caps": [
+        0,
+        22,
+        30,
+        45,
+        90,
+        255
+      ]
+    }
+  },
+  "conventions": {
+    "background": "minimal-period word w with F_R(w) = shift_s(w); temporal period L = p/gcd(p,s); F_R^t(w)[i] = w[(i-s*t) mod p]",
+    "defect": "D_t = X_t XOR B_t; comoving E_t = shift_{-s*t}(D_t)",
+    "eca_rule": "f_R(l,c,h) = (R >> (4*l + 2*c + h)) & 1",
+    "labels": [
+      "proved",
+      "independently reproduced",
+      "numerically supported",
+      "conjectural",
+      "refuted"
+    ],
+    "ring": "cell i is bit i, cell 0 leftmost, neighbours i-1,i+1 mod N",
+    "shift": "shift_s(w)[i] = w[(i-s) mod N]; patterns move right for s > 0",
+    "species": "canonical representative of a periodic localized defect trajectory; equivalence quotients temporal phase shift, background-orbit phase and translation by multiples of p only; reflection never quotiented in this lane"
+  },
+  "criteria_logic": {
+    "base_predicates": [
+      "FIN",
+      "FF",
+      "TOT",
+      "SEP",
+      "FIX",
+      "ESC"
+    ],
+    "derived_predicates": [
+      [
+        "STRONG",
+        "FIN and FF and TOT and SEP and FIX and not ESC"
+      ],
+      [
+        "WEAK",
+        "FIN and FF and FIX and not TOT"
+      ],
+      [
+        "HIER",
+        "not FIX"
+      ],
+      [
+        "FOREIGN",
+        "ESC"
+      ],
+      [
+        "SUFFICIENT",
+        "FIN and FF and TOT and SEP"
+      ]
+    ],
+    "implication_count": 15,
+    "implications": [
+      [
+        "ESC",
+        "FOREIGN"
+      ],
+      [
+        "FOREIGN",
+        "ESC"
+      ],
+      [
+        "STRONG",
+        "FF"
+      ],
+      [
+        "STRONG",
+        "FIN"
+      ],
+      [
+        "STRONG",
+        "FIX"
+      ],
+      [
+        "STRONG",
+        "SEP"
+      ],
+      [
+        "STRONG",
+        "SUFFICIENT"
+      ],
+      [
+        "STRONG",
+        "TOT"
+      ],
+      [
+        "SUFFICIENT",
+        "FF"
+      ],
+      [
+        "SUFFICIENT",
+        "FIN"
+      ],
+      [
+        "SUFFICIENT",
+        "SEP"
+      ],
+      [
+        "SUFFICIENT",
+        "TOT"
+      ],
+      [
+        "WEAK",
+        "FF"
+      ],
+      [
+        "WEAK",
+        "FIN"
+      ],
+      [
+        "WEAK",
+        "FIX"
+      ]
+    ],
+    "models_total": 64,
+    "non_implication_count": 95,
+    "non_implications": [
+      {
+        "claim": "FIN => FF",
+        "countermodel": {
+          "ESC": false,
+          "FF": false,
+          "FIN": true,
+          "FIX": false,
+          "FOREIGN": false,
+          "HIER": true,
+          "SEP": false,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": false,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "FIN => TOT",
+        "concrete_witness": "refuted by Rule 110: 2 finite species, 1 unresolved pair",
+        "countermodel": {
+          "ESC": false,
+          "FF": false,
+          "FIN": true,
+          "FIX": false,
+          "FOREIGN": false,
+          "HIER": true,
+          "SEP": false,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": false,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "FIN => SEP",
+        "concrete_witness": "refuted by Rule 110: the unresolved pair is classified foreign at separation +2p",
+        "countermodel": {
+          "ESC": false,
+          "FF": false,
+          "FIN": true,
+          "FIX": false,
+          "FOREIGN": false,
+          "HIER": true,
+          "SEP": false,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": false,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "FIN => FIX",
+        "concrete_witness": "abstract countermodel: a round still adding species inside a finite class",
+        "countermodel": {
+          "ESC": false,
+          "FF": false,
+          "FIN": true,
+          "FIX": false,
+          "FOREIGN": false,
+          "HIER": true,
+          "SEP": false,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": false,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "FIN => ESC",
+        "countermodel": {
+          "ESC": false,
+          "FF": false,
+          "FIN": true,
+          "FIX": false,
+          "FOREIGN": false,
+          "HIER": true,
+          "SEP": false,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": false,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "FIN => STRONG",
+        "countermodel": {
+          "ESC": false,
+          "FF": false,
+          "FIN": true,
+          "FIX": false,
+          "FOREIGN": false,
+          "HIER": true,
+          "SEP": false,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": false,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "FIN => WEAK",
+        "countermodel": {
+          "ESC": false,
+          "FF": false,
+          "FIN": true,
+          "FIX": false,
+          "FOREIGN": false,
+          "HIER": true,
+          "SEP": false,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": false,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "FIN => HIER",
+        "countermodel": {
+          "ESC": false,
+          "FF": false,
+          "FIN": true,
+          "FIX": true,
+          "FOREIGN": false,
+          "HIER": false,
+          "SEP": false,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": false,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "FIN => FOREIGN",
+        "countermodel": {
+          "ESC": false,
+          "FF": false,
+          "FIN": true,
+          "FIX": false,
+          "FOREIGN": false,
+          "HIER": true,
+          "SEP": false,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": false,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "FIN => SUFFICIENT",
+        "countermodel": {
+          "ESC": false,
+          "FF": false,
+          "FIN": true,
+          "FIX": false,
+          "FOREIGN": false,
+          "HIER": true,
+          "SEP": false,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": false,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "FF => FIN",
+        "countermodel": {
+          "ESC": false,
+          "FF": true,
+          "FIN": false,
+          "FIX": false,
+          "FOREIGN": false,
+          "HIER": true,
+          "SEP": false,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": false,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "FF => TOT",
+        "concrete_witness": "abstract countermodel: rigid species whose pair probe is unresolved (Rule 110)",
+        "countermodel": {
+          "ESC": false,
+          "FF": true,
+          "FIN": false,
+          "FIX": false,
+          "FOREIGN": false,
+          "HIER": true,
+          "SEP": false,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": false,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "FF => SEP",
+        "countermodel": {
+          "ESC": false,
+          "FF": true,
+          "FIN": false,
+          "FIX": false,
+          "FOREIGN": false,
+          "HIER": true,
+          "SEP": false,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": false,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "FF => FIX",
+        "countermodel": {
+          "ESC": false,
+          "FF": true,
+          "FIN": false,
+          "FIX": false,
+          "FOREIGN": false,
+          "HIER": true,
+          "SEP": false,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": false,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "FF => ESC",
+        "countermodel": {
+          "ESC": false,
+          "FF": true,
+          "FIN": false,
+          "FIX": false,
+          "FOREIGN": false,
+          "HIER": true,
+          "SEP": false,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": false,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "FF => STRONG",
+        "countermodel": {
+          "ESC": false,
+          "FF": true,
+          "FIN": false,
+          "FIX": false,
+          "FOREIGN": false,
+          "HIER": true,
+          "SEP": false,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": false,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "FF => WEAK",
+        "countermodel": {
+          "ESC": false,
+          "FF": true,
+          "FIN": false,
+          "FIX": false,
+          "FOREIGN": false,
+          "HIER": true,
+          "SEP": false,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": false,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "FF => HIER",
+        "countermodel": {
+          "ESC": false,
+          "FF": true,
+          "FIN": false,
+          "FIX": true,
+          "FOREIGN": false,
+          "HIER": false,
+          "SEP": false,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": false,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "FF => FOREIGN",
+        "countermodel": {
+          "ESC": false,
+          "FF": true,
+          "FIN": false,
+          "FIX": false,
+          "FOREIGN": false,
+          "HIER": true,
+          "SEP": false,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": false,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "FF => SUFFICIENT",
+        "countermodel": {
+          "ESC": false,
+          "FF": true,
+          "FIN": false,
+          "FIX": false,
+          "FOREIGN": false,
+          "HIER": true,
+          "SEP": false,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": false,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "TOT => FIN",
+        "countermodel": {
+          "ESC": false,
+          "FF": false,
+          "FIN": false,
+          "FIX": false,
+          "FOREIGN": false,
+          "HIER": true,
+          "SEP": false,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": true,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "TOT => FF",
+        "countermodel": {
+          "ESC": false,
+          "FF": false,
+          "FIN": false,
+          "FIX": false,
+          "FOREIGN": false,
+          "HIER": true,
+          "SEP": false,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": true,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "TOT => SEP",
+        "concrete_witness": "refuted by Rule 184 on the alternating background: the declared separated table is total (20/21 rows resolved, 1 annihilation, 1 emergent) yet the touching offset +1 composite of the two width-1 species spreads to 82 defect cells (> span_max 14) and is foreign",
+        "countermodel": {
+          "ESC": false,
+          "FF": false,
+          "FIN": false,
+          "FIX": false,
+          "FOREIGN": false,
+          "HIER": true,
+          "SEP": false,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": true,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "TOT => FIX",
+        "concrete_witness": "abstract countermodel: a total table whose next round adds a species",
+        "countermodel": {
+          "ESC": false,
+          "FF": false,
+          "FIN": false,
+          "FIX": false,
+          "FOREIGN": false,
+          "HIER": true,
+          "SEP": false,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": true,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "TOT => ESC",
+        "countermodel": {
+          "ESC": false,
+          "FF": false,
+          "FIN": false,
+          "FIX": false,
+          "FOREIGN": false,
+          "HIER": true,
+          "SEP": false,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": true,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "TOT => STRONG",
+        "countermodel": {
+          "ESC": false,
+          "FF": false,
+          "FIN": false,
+          "FIX": false,
+          "FOREIGN": false,
+          "HIER": true,
+          "SEP": false,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": true,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "TOT => WEAK",
+        "countermodel": {
+          "ESC": false,
+          "FF": false,
+          "FIN": false,
+          "FIX": false,
+          "FOREIGN": false,
+          "HIER": true,
+          "SEP": false,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": true,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "TOT => HIER",
+        "countermodel": {
+          "ESC": false,
+          "FF": false,
+          "FIN": false,
+          "FIX": true,
+          "FOREIGN": false,
+          "HIER": false,
+          "SEP": false,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": true,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "TOT => FOREIGN",
+        "countermodel": {
+          "ESC": false,
+          "FF": false,
+          "FIN": false,
+          "FIX": false,
+          "FOREIGN": false,
+          "HIER": true,
+          "SEP": false,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": true,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "TOT => SUFFICIENT",
+        "countermodel": {
+          "ESC": false,
+          "FF": false,
+          "FIN": false,
+          "FIX": false,
+          "FOREIGN": false,
+          "HIER": true,
+          "SEP": false,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": true,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "SEP => FIN",
+        "countermodel": {
+          "ESC": false,
+          "FF": false,
+          "FIN": false,
+          "FIX": false,
+          "FOREIGN": false,
+          "HIER": true,
+          "SEP": true,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": false,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "SEP => FF",
+        "countermodel": {
+          "ESC": false,
+          "FF": false,
+          "FIN": false,
+          "FIX": false,
+          "FOREIGN": false,
+          "HIER": true,
+          "SEP": true,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": false,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "SEP => TOT",
+        "concrete_witness": "refuted by Rule 110 (free rows hold at both separations, the interacting row does not)",
+        "countermodel": {
+          "ESC": false,
+          "FF": false,
+          "FIN": false,
+          "FIX": false,
+          "FOREIGN": false,
+          "HIER": true,
+          "SEP": true,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": false,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "SEP => FIX",
+        "countermodel": {
+          "ESC": false,
+          "FF": false,
+          "FIN": false,
+          "FIX": false,
+          "FOREIGN": false,
+          "HIER": true,
+          "SEP": true,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": false,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "SEP => ESC",
+        "countermodel": {
+          "ESC": false,
+          "FF": false,
+          "FIN": false,
+          "FIX": false,
+          "FOREIGN": false,
+          "HIER": true,
+          "SEP": true,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": false,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "SEP => STRONG",
+        "countermodel": {
+          "ESC": false,
+          "FF": false,
+          "FIN": false,
+          "FIX": false,
+          "FOREIGN": false,
+          "HIER": true,
+          "SEP": true,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": false,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "SEP => WEAK",
+        "countermodel": {
+          "ESC": false,
+          "FF": false,
+          "FIN": false,
+          "FIX": false,
+          "FOREIGN": false,
+          "HIER": true,
+          "SEP": true,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": false,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "SEP => HIER",
+        "countermodel": {
+          "ESC": false,
+          "FF": false,
+          "FIN": false,
+          "FIX": true,
+          "FOREIGN": false,
+          "HIER": false,
+          "SEP": true,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": false,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "SEP => FOREIGN",
+        "countermodel": {
+          "ESC": false,
+          "FF": false,
+          "FIN": false,
+          "FIX": false,
+          "FOREIGN": false,
+          "HIER": true,
+          "SEP": true,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": false,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "SEP => SUFFICIENT",
+        "countermodel": {
+          "ESC": false,
+          "FF": false,
+          "FIN": false,
+          "FIX": false,
+          "FOREIGN": false,
+          "HIER": true,
+          "SEP": true,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": false,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "FIX => FIN",
+        "countermodel": {
+          "ESC": false,
+          "FF": false,
+          "FIN": false,
+          "FIX": true,
+          "FOREIGN": false,
+          "HIER": false,
+          "SEP": false,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": false,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "FIX => FF",
+        "countermodel": {
+          "ESC": false,
+          "FF": false,
+          "FIN": false,
+          "FIX": true,
+          "FOREIGN": false,
+          "HIER": false,
+          "SEP": false,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": false,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "FIX => TOT",
+        "concrete_witness": "refuted by Rule 110: the species set is a round fixed point with 1 unresolved row",
+        "countermodel": {
+          "ESC": false,
+          "FF": false,
+          "FIN": false,
+          "FIX": true,
+          "FOREIGN": false,
+          "HIER": false,
+          "SEP": false,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": false,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "FIX => SEP",
+        "countermodel": {
+          "ESC": false,
+          "FF": false,
+          "FIN": false,
+          "FIX": true,
+          "FOREIGN": false,
+          "HIER": false,
+          "SEP": false,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": false,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "FIX => ESC",
+        "countermodel": {
+          "ESC": false,
+          "FF": false,
+          "FIN": false,
+          "FIX": true,
+          "FOREIGN": false,
+          "HIER": false,
+          "SEP": false,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": false,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "FIX => STRONG",
+        "countermodel": {
+          "ESC": false,
+          "FF": false,
+          "FIN": false,
+          "FIX": true,
+          "FOREIGN": false,
+          "HIER": false,
+          "SEP": false,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": false,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "FIX => WEAK",
+        "countermodel": {
+          "ESC": false,
+          "FF": false,
+          "FIN": false,
+          "FIX": true,
+          "FOREIGN": false,
+          "HIER": false,
+          "SEP": false,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": false,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "FIX => HIER",
+        "countermodel": {
+          "ESC": false,
+          "FF": false,
+          "FIN": false,
+          "FIX": true,
+          "FOREIGN": false,
+          "HIER": false,
+          "SEP": false,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": false,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "FIX => FOREIGN",
+        "countermodel": {
+          "ESC": false,
+          "FF": false,
+          "FIN": false,
+          "FIX": true,
+          "FOREIGN": false,
+          "HIER": false,
+          "SEP": false,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": false,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "FIX => SUFFICIENT",
+        "countermodel": {
+          "ESC": false,
+          "FF": false,
+          "FIN": false,
+          "FIX": true,
+          "FOREIGN": false,
+          "HIER": false,
+          "SEP": false,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": false,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "ESC => FIN",
+        "countermodel": {
+          "ESC": true,
+          "FF": false,
+          "FIN": false,
+          "FIX": false,
+          "FOREIGN": true,
+          "HIER": true,
+          "SEP": false,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": false,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "ESC => FF",
+        "countermodel": {
+          "ESC": true,
+          "FF": false,
+          "FIN": false,
+          "FIX": false,
+          "FOREIGN": true,
+          "HIER": true,
+          "SEP": false,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": false,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "ESC => TOT",
+        "countermodel": {
+          "ESC": true,
+          "FF": false,
+          "FIN": false,
+          "FIX": false,
+          "FOREIGN": true,
+          "HIER": true,
+          "SEP": false,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": false,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "ESC => SEP",
+        "countermodel": {
+          "ESC": true,
+          "FF": false,
+          "FIN": false,
+          "FIX": false,
+          "FOREIGN": true,
+          "HIER": true,
+          "SEP": false,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": false,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "ESC => FIX",
+        "countermodel": {
+          "ESC": true,
+          "FF": false,
+          "FIN": false,
+          "FIX": false,
+          "FOREIGN": true,
+          "HIER": true,
+          "SEP": false,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": false,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "ESC => STRONG",
+        "countermodel": {
+          "ESC": true,
+          "FF": false,
+          "FIN": false,
+          "FIX": false,
+          "FOREIGN": true,
+          "HIER": true,
+          "SEP": false,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": false,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "ESC => WEAK",
+        "countermodel": {
+          "ESC": true,
+          "FF": false,
+          "FIN": false,
+          "FIX": false,
+          "FOREIGN": true,
+          "HIER": true,
+          "SEP": false,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": false,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "ESC => HIER",
+        "countermodel": {
+          "ESC": true,
+          "FF": false,
+          "FIN": false,
+          "FIX": true,
+          "FOREIGN": true,
+          "HIER": false,
+          "SEP": false,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": false,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "ESC => SUFFICIENT",
+        "countermodel": {
+          "ESC": true,
+          "FF": false,
+          "FIN": false,
+          "FIX": false,
+          "FOREIGN": true,
+          "HIER": true,
+          "SEP": false,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": false,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "STRONG => ESC",
+        "countermodel": {
+          "ESC": false,
+          "FF": true,
+          "FIN": true,
+          "FIX": true,
+          "FOREIGN": false,
+          "HIER": false,
+          "SEP": true,
+          "STRONG": true,
+          "SUFFICIENT": true,
+          "TOT": true,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "STRONG => WEAK",
+        "countermodel": {
+          "ESC": false,
+          "FF": true,
+          "FIN": true,
+          "FIX": true,
+          "FOREIGN": false,
+          "HIER": false,
+          "SEP": true,
+          "STRONG": true,
+          "SUFFICIENT": true,
+          "TOT": true,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "STRONG => HIER",
+        "countermodel": {
+          "ESC": false,
+          "FF": true,
+          "FIN": true,
+          "FIX": true,
+          "FOREIGN": false,
+          "HIER": false,
+          "SEP": true,
+          "STRONG": true,
+          "SUFFICIENT": true,
+          "TOT": true,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "STRONG => FOREIGN",
+        "countermodel": {
+          "ESC": false,
+          "FF": true,
+          "FIN": true,
+          "FIX": true,
+          "FOREIGN": false,
+          "HIER": false,
+          "SEP": true,
+          "STRONG": true,
+          "SUFFICIENT": true,
+          "TOT": true,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "WEAK => TOT",
+        "countermodel": {
+          "ESC": false,
+          "FF": true,
+          "FIN": true,
+          "FIX": true,
+          "FOREIGN": false,
+          "HIER": false,
+          "SEP": false,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": false,
+          "WEAK": true
+        }
+      },
+      {
+        "claim": "WEAK => SEP",
+        "countermodel": {
+          "ESC": false,
+          "FF": true,
+          "FIN": true,
+          "FIX": true,
+          "FOREIGN": false,
+          "HIER": false,
+          "SEP": false,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": false,
+          "WEAK": true
+        }
+      },
+      {
+        "claim": "WEAK => ESC",
+        "countermodel": {
+          "ESC": false,
+          "FF": true,
+          "FIN": true,
+          "FIX": true,
+          "FOREIGN": false,
+          "HIER": false,
+          "SEP": false,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": false,
+          "WEAK": true
+        }
+      },
+      {
+        "claim": "WEAK => STRONG",
+        "countermodel": {
+          "ESC": false,
+          "FF": true,
+          "FIN": true,
+          "FIX": true,
+          "FOREIGN": false,
+          "HIER": false,
+          "SEP": false,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": false,
+          "WEAK": true
+        }
+      },
+      {
+        "claim": "WEAK => HIER",
+        "countermodel": {
+          "ESC": false,
+          "FF": true,
+          "FIN": true,
+          "FIX": true,
+          "FOREIGN": false,
+          "HIER": false,
+          "SEP": false,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": false,
+          "WEAK": true
+        }
+      },
+      {
+        "claim": "WEAK => FOREIGN",
+        "countermodel": {
+          "ESC": false,
+          "FF": true,
+          "FIN": true,
+          "FIX": true,
+          "FOREIGN": false,
+          "HIER": false,
+          "SEP": false,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": false,
+          "WEAK": true
+        }
+      },
+      {
+        "claim": "WEAK => SUFFICIENT",
+        "countermodel": {
+          "ESC": false,
+          "FF": true,
+          "FIN": true,
+          "FIX": true,
+          "FOREIGN": false,
+          "HIER": false,
+          "SEP": false,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": false,
+          "WEAK": true
+        }
+      },
+      {
+        "claim": "HIER => FIN",
+        "countermodel": {
+          "ESC": false,
+          "FF": false,
+          "FIN": false,
+          "FIX": false,
+          "FOREIGN": false,
+          "HIER": true,
+          "SEP": false,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": false,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "HIER => FF",
+        "countermodel": {
+          "ESC": false,
+          "FF": false,
+          "FIN": false,
+          "FIX": false,
+          "FOREIGN": false,
+          "HIER": true,
+          "SEP": false,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": false,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "HIER => TOT",
+        "countermodel": {
+          "ESC": false,
+          "FF": false,
+          "FIN": false,
+          "FIX": false,
+          "FOREIGN": false,
+          "HIER": true,
+          "SEP": false,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": false,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "HIER => SEP",
+        "countermodel": {
+          "ESC": false,
+          "FF": false,
+          "FIN": false,
+          "FIX": false,
+          "FOREIGN": false,
+          "HIER": true,
+          "SEP": false,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": false,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "HIER => FIX",
+        "countermodel": {
+          "ESC": false,
+          "FF": false,
+          "FIN": false,
+          "FIX": false,
+          "FOREIGN": false,
+          "HIER": true,
+          "SEP": false,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": false,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "HIER => ESC",
+        "countermodel": {
+          "ESC": false,
+          "FF": false,
+          "FIN": false,
+          "FIX": false,
+          "FOREIGN": false,
+          "HIER": true,
+          "SEP": false,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": false,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "HIER => STRONG",
+        "countermodel": {
+          "ESC": false,
+          "FF": false,
+          "FIN": false,
+          "FIX": false,
+          "FOREIGN": false,
+          "HIER": true,
+          "SEP": false,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": false,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "HIER => WEAK",
+        "countermodel": {
+          "ESC": false,
+          "FF": false,
+          "FIN": false,
+          "FIX": false,
+          "FOREIGN": false,
+          "HIER": true,
+          "SEP": false,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": false,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "HIER => FOREIGN",
+        "countermodel": {
+          "ESC": false,
+          "FF": false,
+          "FIN": false,
+          "FIX": false,
+          "FOREIGN": false,
+          "HIER": true,
+          "SEP": false,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": false,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "HIER => SUFFICIENT",
+        "countermodel": {
+          "ESC": false,
+          "FF": false,
+          "FIN": false,
+          "FIX": false,
+          "FOREIGN": false,
+          "HIER": true,
+          "SEP": false,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": false,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "FOREIGN => FIN",
+        "countermodel": {
+          "ESC": true,
+          "FF": false,
+          "FIN": false,
+          "FIX": false,
+          "FOREIGN": true,
+          "HIER": true,
+          "SEP": false,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": false,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "FOREIGN => FF",
+        "countermodel": {
+          "ESC": true,
+          "FF": false,
+          "FIN": false,
+          "FIX": false,
+          "FOREIGN": true,
+          "HIER": true,
+          "SEP": false,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": false,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "FOREIGN => TOT",
+        "countermodel": {
+          "ESC": true,
+          "FF": false,
+          "FIN": false,
+          "FIX": false,
+          "FOREIGN": true,
+          "HIER": true,
+          "SEP": false,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": false,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "FOREIGN => SEP",
+        "countermodel": {
+          "ESC": true,
+          "FF": false,
+          "FIN": false,
+          "FIX": false,
+          "FOREIGN": true,
+          "HIER": true,
+          "SEP": false,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": false,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "FOREIGN => FIX",
+        "countermodel": {
+          "ESC": true,
+          "FF": false,
+          "FIN": false,
+          "FIX": false,
+          "FOREIGN": true,
+          "HIER": true,
+          "SEP": false,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": false,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "FOREIGN => STRONG",
+        "countermodel": {
+          "ESC": true,
+          "FF": false,
+          "FIN": false,
+          "FIX": false,
+          "FOREIGN": true,
+          "HIER": true,
+          "SEP": false,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": false,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "FOREIGN => WEAK",
+        "countermodel": {
+          "ESC": true,
+          "FF": false,
+          "FIN": false,
+          "FIX": false,
+          "FOREIGN": true,
+          "HIER": true,
+          "SEP": false,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": false,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "FOREIGN => HIER",
+        "countermodel": {
+          "ESC": true,
+          "FF": false,
+          "FIN": false,
+          "FIX": true,
+          "FOREIGN": true,
+          "HIER": false,
+          "SEP": false,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": false,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "FOREIGN => SUFFICIENT",
+        "countermodel": {
+          "ESC": true,
+          "FF": false,
+          "FIN": false,
+          "FIX": false,
+          "FOREIGN": true,
+          "HIER": true,
+          "SEP": false,
+          "STRONG": false,
+          "SUFFICIENT": false,
+          "TOT": false,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "SUFFICIENT => FIX",
+        "countermodel": {
+          "ESC": false,
+          "FF": true,
+          "FIN": true,
+          "FIX": false,
+          "FOREIGN": false,
+          "HIER": true,
+          "SEP": true,
+          "STRONG": false,
+          "SUFFICIENT": true,
+          "TOT": true,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "SUFFICIENT => ESC",
+        "countermodel": {
+          "ESC": false,
+          "FF": true,
+          "FIN": true,
+          "FIX": false,
+          "FOREIGN": false,
+          "HIER": true,
+          "SEP": true,
+          "STRONG": false,
+          "SUFFICIENT": true,
+          "TOT": true,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "SUFFICIENT => STRONG",
+        "countermodel": {
+          "ESC": false,
+          "FF": true,
+          "FIN": true,
+          "FIX": false,
+          "FOREIGN": false,
+          "HIER": true,
+          "SEP": true,
+          "STRONG": false,
+          "SUFFICIENT": true,
+          "TOT": true,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "SUFFICIENT => WEAK",
+        "countermodel": {
+          "ESC": false,
+          "FF": true,
+          "FIN": true,
+          "FIX": false,
+          "FOREIGN": false,
+          "HIER": true,
+          "SEP": true,
+          "STRONG": false,
+          "SUFFICIENT": true,
+          "TOT": true,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "SUFFICIENT => HIER",
+        "countermodel": {
+          "ESC": false,
+          "FF": true,
+          "FIN": true,
+          "FIX": true,
+          "FOREIGN": false,
+          "HIER": false,
+          "SEP": true,
+          "STRONG": true,
+          "SUFFICIENT": true,
+          "TOT": true,
+          "WEAK": false
+        }
+      },
+      {
+        "claim": "SUFFICIENT => FOREIGN",
+        "countermodel": {
+          "ESC": false,
+          "FF": true,
+          "FIN": true,
+          "FIX": false,
+          "FOREIGN": false,
+          "HIER": true,
+          "SEP": true,
+          "STRONG": false,
+          "SUFFICIENT": true,
+          "TOT": true,
+          "WEAK": false
+        }
+      }
+    ],
+    "note": "The truth table is definitional bookkeeping of the declared predicates, precedence and derived verdicts; the substantive content of the criteria is in the concrete witnesses and certificates of this lane.",
+    "verdict_functional": true,
+    "verdict_model_counts": {
+      "hierarchy_bounded": 16,
+      "non_closure_foreign": 32,
+      "strong_closure": 1,
+      "undetermined_within_caps": 13,
+      "vacuous": 64,
+      "weak_closure": 2
+    },
+    "verdict_precedence": [
+      [
+        "vacuous",
+        "not species_present"
+      ],
+      [
+        "strong_closure",
+        "FIN and FF and TOT and SEP and FIX and not ESC"
+      ],
+      [
+        "non_closure_foreign",
+        "ESC"
+      ],
+      [
+        "hierarchy_bounded",
+        "not FIX"
+      ],
+      [
+        "weak_closure",
+        "FIN and FF and FIX and not TOT"
+      ],
+      [
+        "undetermined_within_caps",
+        "True"
+      ]
+    ]
+  },
+  "data_sources": {
+    "bench_results": {
+      "path": "experiments/round12_bench/data/results.json",
+      "sha256": "da7a5f0f6c152f17d63e9096bdbe8542340ae789217963a6ea0d8d2dcfb6b496",
+      "use": "cross-check only (this lane recomputes every number with its own code)"
+    },
+    "closure_model_results": {
+      "path": "experiments/round12_closure_model/data/results.json",
+      "sha256": "69961d93000549f50bb2910dc4fc14e50f2df69bd497e66e4dec90de9b6888bb",
+      "use": "Round-11 Rule-110 growth-round witness (parsed as data)"
+    }
+  },
+  "evidence_type": "exact Boolean/integer/rational arithmetic over bounded finite rings and finite model enumeration; SHA-256 over deterministic ASCII serializations; no floating point, no randomness",
+  "intrinsic_statements": {
+    "compactness_gap": {
+      "K": 3,
+      "bounded_continuations_per_history": 1,
+      "decidable_from_finite_history": false,
+      "example_history": [
+        1,
+        2,
+        3
+      ],
+      "strictly_increasing_histories": 364,
+      "unbounded_continuations": "infinitely many",
+      "uniformity_requirement": "An unbounded no-go needs a uniform generative scheme: an explicit family {s_k} with a proof for every k (e.g. Rule-90 span=2t+1, Rule-204 k-cell composites) or Koenig's lemma over a finitely branching derivation tree with proofs at every depth; a bounded round scan supplies neither.",
+      "width_bound": 14
+    },
+    "rule0_rule255_argument": "F_0(w)=0 and F_255(w)=1 for every word, so every pure-shift background is uniform and every defect vanishes after one step; no persistent localized subsystem exists at any cap (proved vacuous)",
+    "rule0_rule255_exhaustive": {
+      "0": {
+        "all_configs_map_to_uniform_in_one_step_and_fixed": true,
+        "configs_checked": 256,
+        "ring_width": 8
+      },
+      "255": {
+        "all_configs_map_to_uniform_in_one_step_and_fixed": true,
+        "configs_checked": 256,
+        "ring_width": 8
+      }
+    },
+    "rule184_touching_shock": {
+      "any_foreign": true,
+      "background": "01",
+      "claim": "TOT on declared separated keys does not imply SEP for touching composites; the coverage hypothesis is independent",
+      "declared_separation_table_total": true,
+      "rule": 184,
+      "species_left": "R184-4012e8778d1a",
+      "species_right": "R184-52a8e2e4209f",
+      "touching_offset_witnesses": [
+        {
+          "delta": 1,
+          "final_component_count": 1,
+          "final_defect_count": 82,
+          "interaction_time": 1,
+          "reason": "width_exceeds_span_cap",
+          "ring_width": 128,
+          "span_max": 14,
+          "status": "foreign"
+        },
+        {
+          "delta": 3,
+          "final_component_count": 2,
+          "final_defect_count": 2,
+          "interaction_time": null,
+          "reason": null,
+          "ring_width": 128,
+          "span_max": 14,
+          "status": "free_passthrough"
+        }
+      ]
+    },
+    "rule204_identity_family": {
+      "argument": "F_204(w) = w for every word w, so D_t = D_0 = XOR of one-cell species at the defect anchors for all t; the event-driven description (1 species, q=1, d=0, all pairs free_passthrough) is exact for every configuration and horizon.",
+      "background": "0",
+      "description_with_one_generator_exact": true,
+      "failures": 0,
+      "rows": [
+        {
+          "decomposes_into_k_single_cells": true,
+          "rigid_identity": true,
+          "span": 1,
+          "width": 1
+        },
+        {
+          "decomposes_into_k_single_cells": true,
+          "rigid_identity": true,
+          "span": 2,
+          "width": 2
+        },
+        {
+          "decomposes_into_k_single_cells": true,
+          "rigid_identity": true,
+          "span": 3,
+          "width": 3
+        },
+        {
+          "decomposes_into_k_single_cells": true,
+          "rigid_identity": true,
+          "span": 4,
+          "width": 4
+        },
+        {
+          "decomposes_into_k_single_cells": true,
+          "rigid_identity": true,
+          "span": 5,
+          "width": 5
+        },
+        {
+          "decomposes_into_k_single_cells": true,
+          "rigid_identity": true,
+          "span": 6,
+          "width": 6
+        }
+      ],
+      "rule": 204,
+      "single_generator_width": 1,
+      "widths_tested": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "rule90_argument": "Rule 90 is additive over GF(2) with A = S_{-1} + S_{+1}; A^{2^m} = S_{-2^m} + S_{+2^m}, so any non-zero finite defect has width >= 2^{m+1} at t = 2^m for large m: no bounded-width rigid defect exists relative to the uniform background (proved)",
+    "rule90_light_cone": {
+      "certificate_accepted": false,
+      "first_exceeds_span_cap": 7,
+      "horizon": 15,
+      "ring_width": 64,
+      "rule": 90,
+      "seed_cell": 32,
+      "span_cap": 14,
+      "span_expected_2t_plus_1": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15,
+        17,
+        19,
+        21,
+        23,
+        25,
+        27,
+        29,
+        31
+      ],
+      "span_sequence": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15,
+        17,
+        19,
+        21,
+        23,
+        25,
+        27,
+        29,
+        31
+      ],
+      "span_sequence_matches": true,
+      "tuple_simulation_matches": true
+    }
+  },
+  "lane": "round12-cybernetic",
+  "obstruction_instances": {
+    "free_flow_failure_witness": {
+      "perturbations": [
+        {
+          "checks": 33,
+          "declared_d": 3,
+          "declared_q": 3,
+          "failures": 33,
+          "perturbation": "d_off_by_one",
+          "refuted": true,
+          "witness": [
+            {
+              "anchor_shift_blocks": 0,
+              "t": 0
+            }
+          ]
+        },
+        {
+          "checks": 33,
+          "declared_d": 2,
+          "declared_q": 4,
+          "failures": 33,
+          "perturbation": "q_off_by_one",
+          "refuted": true,
+          "witness": [
+            {
+              "anchor_shift_blocks": 0,
+              "t": 0
+            }
+          ]
+        }
+      ],
+      "species": "R110-5ae936beac9d"
+    },
+    "max_width_round_trace_110": {
+      "max_width_per_round": [
+        14
+      ],
+      "new_species_per_round": [
+        0
+      ],
+      "rule": 110
+    },
+    "rule54_wider_span_census": {
+      "cap_hit": false,
+      "decompositions": {
+        "R54-2bdcc88c12f8": {
+          "k": 2,
+          "placements": [
+            [
+              0,
+              "R54-ce5410bab8b4"
+            ],
+            [
+              8,
+              "R54-ce5410bab8b4"
+            ]
+          ]
+        },
+        "R54-2c7c3ae30e9e": {
+          "k": 2,
+          "placements": [
+            [
+              0,
+              "R54-ce5410bab8b4"
+            ],
+            [
+              8,
+              "R54-22ce909b725b"
+            ]
+          ]
+        },
+        "R54-69fb8953dd55": {
+          "k": 3,
+          "placements": [
+            [
+              0,
+              "R54-ce5410bab8b4"
+            ],
+            [
+              8,
+              "R54-ce5410bab8b4"
+            ],
+            [
+              16,
+              "R54-ce5410bab8b4"
+            ]
+          ]
+        },
+        "R54-f1af055cbcae": {
+          "k": 3,
+          "placements": [
+            [
+              0,
+              "R54-ce5410bab8b4"
+            ],
+            [
+              16,
+              "R54-ce5410bab8b4"
+            ],
+            [
+              8,
+              "R54-22ce909b725b"
+            ]
+          ]
+        },
+        "R54-fe126e059662": {
+          "k": 3,
+          "placements": [
+            [
+              0,
+              "R54-ce5410bab8b4"
+            ],
+            [
+              8,
+              "R54-22ce909b725b"
+            ],
+            [
+              16,
+              "R54-22ce909b725b"
+            ]
+          ]
+        }
+      },
+      "generator_count": 2,
+      "generator_ids": [
+        "R54-22ce909b725b",
+        "R54-ce5410bab8b4"
+      ],
+      "interpretation": "the census grows with the width cap yet the irreducible generator set stays at two species, so 'species wider than the cap' does not by itself obstruct a finite description",
+      "max_generator_width": 6,
+      "naive_obstruction_refuted": true,
+      "obstruction_bounds_vs_span_cap_14": {
+        "escapes": true,
+        "escaping_widths": [
+          18,
+          18,
+          22
+        ],
+        "family_widths": [
+          2,
+          6,
+          10,
+          14,
+          18,
+          18,
+          22
+        ],
+        "finite_description_possible_in_class": false,
+        "smallest_escaping_width": 18,
+        "width_bound": 14
+      },
+      "span_max": 30,
+      "species_total": 7,
+      "species_widths": [
+        2,
+        6,
+        10,
+        14,
+        18,
+        18,
+        22
+      ],
+      "verdict": "strong_closure"
+    },
+    "rule90_proved_no_bounded_width_species": {
+      "certificate_accepted": false,
+      "first_exceeds_span_cap": 7,
+      "horizon": 15,
+      "ring_width": 64,
+      "rule": 90,
+      "seed_cell": 32,
+      "span_cap": 14,
+      "span_expected_2t_plus_1": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15,
+        17,
+        19,
+        21,
+        23,
+        25,
+        27,
+        29,
+        31
+      ],
+      "span_sequence": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15,
+        17,
+        19,
+        21,
+        23,
+        25,
+        27,
+        29,
+        31
+      ],
+      "span_sequence_matches": true,
+      "tuple_simulation_matches": true
+    }
+  },
+  "panel_classification": {
+    "extra_witness_rules": [
+      204
+    ],
+    "panel": [
+      110,
+      54,
+      184,
+      30,
+      45,
+      22,
+      90,
+      0,
+      255
+    ],
+    "rules": [
+      {
+        "background": "00010011011111",
+        "background_p": 14,
+        "background_s": 10,
+        "collision_status_counts": {
+          "free_passthrough": 2,
+          "unresolved": 1
+        },
+        "composite_count": 0,
+        "costs": {
+          "checks_total": 195,
+          "detected_total": 1,
+          "probes_total": 3,
+          "rounds_executed": 1
+        },
+        "decompositions": {},
+        "ff_checks": 66,
+        "ff_failures": 0,
+        "generations": 2,
+        "generator_count": 2,
+        "generator_ids": [
+          "R110-5ae936beac9d",
+          "R110-b172d9ca65a4"
+        ],
+        "max_generator_width": 14,
+        "max_width_per_round": [
+          14
+        ],
+        "new_species_per_round": [
+          0
+        ],
+        "predicates": {
+          "ESC": false,
+          "FF": true,
+          "FIN": true,
+          "FIX": true,
+          "SEP": false,
+          "TOT": false
+        },
+        "record_sha256": "454c1ffe46a3a41ab8d5b284b5a5cc40bdc3b9425527183b59fb04be90150a98",
+        "rounds_executed": 1,
+        "rule": 110,
+        "sep_checks": 3,
+        "sep_failures": 1,
+        "species_ids": [
+          "R110-5ae936beac9d",
+          "R110-b172d9ca65a4"
+        ],
+        "species_total": 2,
+        "species_widths": [
+          7,
+          14
+        ],
+        "verdict": "weak_closure"
+      },
+      {
+        "background": "00010111",
+        "background_p": 8,
+        "background_s": 5,
+        "collision_status_counts": {
+          "free_passthrough": 10
+        },
+        "composite_count": 2,
+        "costs": {
+          "checks_total": 650,
+          "detected_total": 0,
+          "probes_total": 10,
+          "rounds_executed": 1
+        },
+        "decompositions": {
+          "R54-2bdcc88c12f8": {
+            "k": 2,
+            "placements": [
+              [
+                0,
+                "R54-ce5410bab8b4"
+              ],
+              [
+                8,
+                "R54-ce5410bab8b4"
+              ]
+            ]
+          },
+          "R54-2c7c3ae30e9e": {
+            "k": 2,
+            "placements": [
+              [
+                0,
+                "R54-ce5410bab8b4"
+              ],
+              [
+                8,
+                "R54-22ce909b725b"
+              ]
+            ]
+          }
+        },
+        "ff_checks": 132,
+        "ff_failures": 0,
+        "generations": 4,
+        "generator_count": 2,
+        "generator_ids": [
+          "R54-22ce909b725b",
+          "R54-ce5410bab8b4"
+        ],
+        "max_generator_width": 6,
+        "max_width_per_round": [
+          14
+        ],
+        "new_species_per_round": [
+          0
+        ],
+        "predicates": {
+          "ESC": false,
+          "FF": true,
+          "FIN": true,
+          "FIX": true,
+          "SEP": true,
+          "TOT": true
+        },
+        "record_sha256": "0fe96c5e906562b2f472bb5f4110ef80580aa58d8d7b8cc5f80152855a82fc21",
+        "rounds_executed": 1,
+        "rule": 54,
+        "sep_checks": 10,
+        "sep_failures": 0,
+        "species_ids": [
+          "R54-ce5410bab8b4",
+          "R54-22ce909b725b",
+          "R54-2bdcc88c12f8",
+          "R54-2c7c3ae30e9e"
+        ],
+        "species_total": 4,
+        "species_widths": [
+          2,
+          6,
+          10,
+          14
+        ],
+        "verdict": "strong_closure"
+      },
+      {
+        "background": "01",
+        "background_p": 2,
+        "background_s": 1,
+        "collision_status_counts": {
+          "annihilation": 1,
+          "emergent_resolved": 1,
+          "free_passthrough": 19
+        },
+        "composite_count": 2,
+        "costs": {
+          "checks_total": 1365,
+          "detected_total": 2,
+          "probes_total": 21,
+          "rounds_executed": 1
+        },
+        "decompositions": {
+          "R184-1387fc43726e": {
+            "k": 2,
+            "placements": [
+              [
+                0,
+                "R184-4012e8778d1a"
+              ],
+              [
+                2,
+                "R184-4012e8778d1a"
+              ]
+            ]
+          },
+          "R184-48e7fedbcc05": {
+            "k": 2,
+            "placements": [
+              [
+                0,
+                "R184-52a8e2e4209f"
+              ],
+              [
+                2,
+                "R184-52a8e2e4209f"
+              ]
+            ]
+          }
+        },
+        "ff_checks": 198,
+        "ff_failures": 0,
+        "generations": 6,
+        "generator_count": 4,
+        "generator_ids": [
+          "R184-0a107ff7dbea",
+          "R184-4012e8778d1a",
+          "R184-52a8e2e4209f",
+          "R184-e5d56bff7ba8"
+        ],
+        "max_generator_width": 3,
+        "max_width_per_round": [
+          3
+        ],
+        "new_species_per_round": [
+          0
+        ],
+        "predicates": {
+          "ESC": false,
+          "FF": true,
+          "FIN": true,
+          "FIX": true,
+          "SEP": true,
+          "TOT": true
+        },
+        "record_sha256": "83a0dc8ab5da97d5ae6636e2e899a6de930f9c72eca1abe88973785c2243f05b",
+        "rounds_executed": 1,
+        "rule": 184,
+        "sep_checks": 21,
+        "sep_failures": 0,
+        "species_ids": [
+          "R184-4012e8778d1a",
+          "R184-52a8e2e4209f",
+          "R184-1387fc43726e",
+          "R184-e5d56bff7ba8",
+          "R184-0a107ff7dbea",
+          "R184-48e7fedbcc05"
+        ],
+        "species_total": 6,
+        "species_widths": [
+          1,
+          1,
+          3,
+          3,
+          3,
+          3
+        ],
+        "verdict": "strong_closure"
+      },
+      {
+        "background": "0",
+        "background_p": 1,
+        "background_s": 0,
+        "collision_status_counts": {},
+        "composite_count": 0,
+        "costs": {
+          "checks_total": 0,
+          "detected_total": 0,
+          "probes_total": 0,
+          "rounds_executed": 0
+        },
+        "decompositions": {},
+        "ff_checks": 0,
+        "ff_failures": 0,
+        "generations": 0,
+        "generator_count": 0,
+        "generator_ids": [],
+        "max_generator_width": 0,
+        "max_width_per_round": [],
+        "new_species_per_round": [],
+        "predicates": {
+          "ESC": false,
+          "FF": true,
+          "FIN": false,
+          "FIX": true,
+          "SEP": true,
+          "TOT": true
+        },
+        "record_sha256": "3f66c19bb3c3428aa8d5164347ac00477e14a08dd7899443047638251224486a",
+        "rounds_executed": 0,
+        "rule": 30,
+        "sep_checks": 0,
+        "sep_failures": 0,
+        "species_ids": [],
+        "species_total": 0,
+        "species_widths": [],
+        "verdict": "vacuous"
+      },
+      {
+        "background": "001",
+        "background_p": 3,
+        "background_s": 0,
+        "collision_status_counts": {},
+        "composite_count": 0,
+        "costs": {
+          "checks_total": 0,
+          "detected_total": 0,
+          "probes_total": 0,
+          "rounds_executed": 0
+        },
+        "decompositions": {},
+        "ff_checks": 0,
+        "ff_failures": 0,
+        "generations": 0,
+        "generator_count": 0,
+        "generator_ids": [],
+        "max_generator_width": 0,
+        "max_width_per_round": [],
+        "new_species_per_round": [],
+        "predicates": {
+          "ESC": false,
+          "FF": true,
+          "FIN": false,
+          "FIX": true,
+          "SEP": true,
+          "TOT": true
+        },
+        "record_sha256": "d014f8c3655ac467e724051c9777c30f0ce301c02ade0bb5c2f66e1ff84146b5",
+        "rounds_executed": 0,
+        "rule": 45,
+        "sep_checks": 0,
+        "sep_failures": 0,
+        "species_ids": [],
+        "species_total": 0,
+        "species_widths": [],
+        "verdict": "vacuous"
+      },
+      {
+        "background": "0",
+        "background_p": 1,
+        "background_s": 0,
+        "collision_status_counts": {},
+        "composite_count": 0,
+        "costs": {
+          "checks_total": 0,
+          "detected_total": 0,
+          "probes_total": 0,
+          "rounds_executed": 0
+        },
+        "decompositions": {},
+        "ff_checks": 0,
+        "ff_failures": 0,
+        "generations": 0,
+        "generator_count": 0,
+        "generator_ids": [],
+        "max_generator_width": 0,
+        "max_width_per_round": [],
+        "new_species_per_round": [],
+        "predicates": {
+          "ESC": false,
+          "FF": true,
+          "FIN": false,
+          "FIX": true,
+          "SEP": true,
+          "TOT": true
+        },
+        "record_sha256": "43c2dc219862d19ad91065d3d745ddf0a805802035e1d25a6427130f3ad3e3d3",
+        "rounds_executed": 0,
+        "rule": 22,
+        "sep_checks": 0,
+        "sep_failures": 0,
+        "species_ids": [],
+        "species_total": 0,
+        "species_widths": [],
+        "verdict": "vacuous"
+      },
+      {
+        "background": "0",
+        "background_p": 1,
+        "background_s": 0,
+        "collision_status_counts": {},
+        "composite_count": 0,
+        "costs": {
+          "checks_total": 0,
+          "detected_total": 0,
+          "probes_total": 0,
+          "rounds_executed": 0
+        },
+        "decompositions": {},
+        "ff_checks": 0,
+        "ff_failures": 0,
+        "generations": 0,
+        "generator_count": 0,
+        "generator_ids": [],
+        "max_generator_width": 0,
+        "max_width_per_round": [],
+        "new_species_per_round": [],
+        "predicates": {
+          "ESC": false,
+          "FF": true,
+          "FIN": false,
+          "FIX": true,
+          "SEP": true,
+          "TOT": true
+        },
+        "record_sha256": "842169cd23ba79a0ca98c1b2ab8a60dab701fe440f8984349c489a68dbd81f23",
+        "rounds_executed": 0,
+        "rule": 90,
+        "sep_checks": 0,
+        "sep_failures": 0,
+        "species_ids": [],
+        "species_total": 0,
+        "species_widths": [],
+        "verdict": "vacuous"
+      },
+      {
+        "background": "0",
+        "background_p": 1,
+        "background_s": 0,
+        "collision_status_counts": {},
+        "composite_count": 0,
+        "costs": {
+          "checks_total": 0,
+          "detected_total": 0,
+          "probes_total": 0,
+          "rounds_executed": 0
+        },
+        "decompositions": {},
+        "ff_checks": 0,
+        "ff_failures": 0,
+        "generations": 0,
+        "generator_count": 0,
+        "generator_ids": [],
+        "max_generator_width": 0,
+        "max_width_per_round": [],
+        "new_species_per_round": [],
+        "predicates": {
+          "ESC": false,
+          "FF": true,
+          "FIN": false,
+          "FIX": true,
+          "SEP": true,
+          "TOT": true
+        },
+        "record_sha256": "82cb87cab078303e1198b22898a62c5d6d5588819067b1196d8e048bfc4503a5",
+        "rounds_executed": 0,
+        "rule": 0,
+        "sep_checks": 0,
+        "sep_failures": 0,
+        "species_ids": [],
+        "species_total": 0,
+        "species_widths": [],
+        "verdict": "vacuous"
+      },
+      {
+        "background": "1",
+        "background_p": 1,
+        "background_s": 0,
+        "collision_status_counts": {},
+        "composite_count": 0,
+        "costs": {
+          "checks_total": 0,
+          "detected_total": 0,
+          "probes_total": 0,
+          "rounds_executed": 0
+        },
+        "decompositions": {},
+        "ff_checks": 0,
+        "ff_failures": 0,
+        "generations": 0,
+        "generator_count": 0,
+        "generator_ids": [],
+        "max_generator_width": 0,
+        "max_width_per_round": [],
+        "new_species_per_round": [],
+        "predicates": {
+          "ESC": false,
+          "FF": true,
+          "FIN": false,
+          "FIX": true,
+          "SEP": true,
+          "TOT": true
+        },
+        "record_sha256": "116501da109d9c6e76fdbacb6d6b8d9cffe4fd4e6193665d59d23213452de55e",
+        "rounds_executed": 0,
+        "rule": 255,
+        "sep_checks": 0,
+        "sep_failures": 0,
+        "species_ids": [],
+        "species_total": 0,
+        "species_widths": [],
+        "verdict": "vacuous"
+      },
+      {
+        "background": "0",
+        "background_p": 1,
+        "background_s": 0,
+        "collision_status_counts": {
+          "free_passthrough": 36
+        },
+        "composite_count": 7,
+        "costs": {
+          "checks_total": 2340,
+          "detected_total": 0,
+          "probes_total": 36,
+          "rounds_executed": 1
+        },
+        "decompositions": {
+          "R204-153e9f071fc2": {
+            "k": 2,
+            "placements": [
+              [
+                0,
+                "R204-8bca83930bbc"
+              ],
+              [
+                3,
+                "R204-8bca83930bbc"
+              ]
+            ]
+          },
+          "R204-327523c186e7": {
+            "k": 2,
+            "placements": [
+              [
+                0,
+                "R204-8bca83930bbc"
+              ],
+              [
+                2,
+                "R204-8bca83930bbc"
+              ]
+            ]
+          },
+          "R204-5da2e1fa2c0b": {
+            "k": 4,
+            "placements": [
+              [
+                0,
+                "R204-8bca83930bbc"
+              ],
+              [
+                1,
+                "R204-8bca83930bbc"
+              ],
+              [
+                2,
+                "R204-8bca83930bbc"
+              ],
+              [
+                3,
+                "R204-8bca83930bbc"
+              ]
+            ]
+          },
+          "R204-7e017bcb8369": {
+            "k": 3,
+            "placements": [
+              [
+                0,
+                "R204-8bca83930bbc"
+              ],
+              [
+                2,
+                "R204-8bca83930bbc"
+              ],
+              [
+                3,
+                "R204-8bca83930bbc"
+              ]
+            ]
+          },
+          "R204-7f935fa7a0bf": {
+            "k": 3,
+            "placements": [
+              [
+                0,
+                "R204-8bca83930bbc"
+              ],
+              [
+                1,
+                "R204-8bca83930bbc"
+              ],
+              [
+                2,
+                "R204-8bca83930bbc"
+              ]
+            ]
+          },
+          "R204-9b41173cecda": {
+            "k": 3,
+            "placements": [
+              [
+                0,
+                "R204-8bca83930bbc"
+              ],
+              [
+                1,
+                "R204-8bca83930bbc"
+              ],
+              [
+                3,
+                "R204-8bca83930bbc"
+              ]
+            ]
+          },
+          "R204-fcce741c2cb9": {
+            "k": 2,
+            "placements": [
+              [
+                0,
+                "R204-8bca83930bbc"
+              ],
+              [
+                1,
+                "R204-8bca83930bbc"
+              ]
+            ]
+          }
+        },
+        "ff_checks": 264,
+        "ff_failures": 0,
+        "generations": 8,
+        "generator_count": 1,
+        "generator_ids": [
+          "R204-8bca83930bbc"
+        ],
+        "max_generator_width": 1,
+        "max_width_per_round": [
+          4
+        ],
+        "new_species_per_round": [
+          0
+        ],
+        "predicates": {
+          "ESC": false,
+          "FF": true,
+          "FIN": true,
+          "FIX": true,
+          "SEP": true,
+          "TOT": true
+        },
+        "record_sha256": "d755bdb4412a5471b1958c219b2584257083f96fca8145b45f793fd09c7f161b",
+        "rounds_executed": 1,
+        "rule": 204,
+        "sep_checks": 36,
+        "sep_failures": 0,
+        "species_ids": [
+          "R204-8bca83930bbc",
+          "R204-fcce741c2cb9",
+          "R204-327523c186e7",
+          "R204-7f935fa7a0bf",
+          "R204-153e9f071fc2",
+          "R204-5da2e1fa2c0b",
+          "R204-7e017bcb8369",
+          "R204-9b41173cecda"
+        ],
+        "species_total": 8,
+        "species_widths": [
+          1,
+          2,
+          3,
+          3,
+          4,
+          4,
+          4,
+          4
+        ],
+        "verdict": "strong_closure"
+      }
+    ],
+    "totals": {
+      "composite_total": 11,
+      "ff_checks": 660,
+      "ff_failures": 0,
+      "generator_total": 9,
+      "rules": 10,
+      "sep_checks": 70,
+      "sep_failures": 1,
+      "species_total": 20
+    },
+    "verdict_counts": {
+      "strong_closure": 3,
+      "vacuous": 6,
+      "weak_closure": 1
+    }
+  },
+  "representation_witnesses": {
+    "w1_cap_flip_rule110": {
+      "collision_horizon_16": {
+        "collision_horizon": 16,
+        "collision_status_counts": {
+          "free_passthrough": 3
+        },
+        "species_total": 2,
+        "verdict": "strong_closure"
+      },
+      "declared_caps": {
+        "collision_horizon": 64,
+        "collision_status_counts": {
+          "free_passthrough": 2,
+          "unresolved": 1
+        },
+        "q_max": 8,
+        "verdict": "weak_closure"
+      },
+      "mechanism": "the declared horizon decides whether the one genuine interaction is observed at all; the period cap decides whether either species is discovered",
+      "q_max_2": {
+        "q_max": 2,
+        "species_total": 0,
+        "verdict": "vacuous"
+      },
+      "verdict_flipped": true
+    },
+    "w2_background_flip_rule54": {
+      "background_0": {
+        "species_total": 0,
+        "verdict": "vacuous"
+      },
+      "background_00010111": {
+        "generator_count": 2,
+        "species_total": 4,
+        "verdict": "strong_closure"
+      },
+      "background_0011": {
+        "species_total": 0,
+        "verdict": "vacuous"
+      },
+      "mechanism": "the same rule is a no-subsystem universe relative to the uniform background and a strongly closed particle universe relative to its period-8 ether; the background is part of the declared representation",
+      "verdict_flipped": true
+    },
+    "w3_discovery_procedure_rule184": {
+      "mechanism": "the seed-length cap decides which composites are reported as species; the discovered set is representation-dependent while the verdict here is invariant",
+      "seed_len_max_1": {
+        "generator_count": 2,
+        "species_ids": [
+          "R184-4012e8778d1a",
+          "R184-52a8e2e4209f"
+        ],
+        "species_total": 2,
+        "verdict": "strong_closure"
+      },
+      "seed_len_max_4": {
+        "generator_count": 4,
+        "species_ids": [
+          "R184-4012e8778d1a",
+          "R184-52a8e2e4209f",
+          "R184-1387fc43726e",
+          "R184-e5d56bff7ba8",
+          "R184-0a107ff7dbea",
+          "R184-48e7fedbcc05"
+        ],
+        "species_total": 6,
+        "verdict": "strong_closure"
+      },
+      "species_set_changed": true,
+      "verdict_changed": false
+    },
+    "w4_equivalence_reflection_rule204": {
+      "background": "0",
+      "mechanism": "declaring reflection inside the species equivalence merges mirror pairs; the species set and canonical ids change while the closure verdict in this instance does not",
+      "merged_classes": 7,
+      "merged_pairs_or_groups": {
+        "0,1,3": [
+          "R204-7e017bcb8369",
+          "R204-9b41173cecda"
+        ]
+      },
+      "reflection_quotient_declared": true,
+      "rule": 204,
+      "rule_reflection_symmetric": true,
+      "species_count_changed": true,
+      "species_patches": [
+        {
+          "id": "R204-8bca83930bbc",
+          "mirror_patch0": [
+            0
+          ],
+          "patch0": [
+            0
+          ]
+        },
+        {
+          "id": "R204-fcce741c2cb9",
+          "mirror_patch0": [
+            0,
+            1
+          ],
+          "patch0": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": "R204-327523c186e7",
+          "mirror_patch0": [
+            0,
+            2
+          ],
+          "patch0": [
+            0,
+            2
+          ]
+        },
+        {
+          "id": "R204-7f935fa7a0bf",
+          "mirror_patch0": [
+            0,
+            1,
+            2
+          ],
+          "patch0": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "id": "R204-153e9f071fc2",
+          "mirror_patch0": [
+            0,
+            3
+          ],
+          "patch0": [
+            0,
+            3
+          ]
+        },
+        {
+          "id": "R204-5da2e1fa2c0b",
+          "mirror_patch0": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "patch0": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "R204-7e017bcb8369",
+          "mirror_patch0": [
+            0,
+            1,
+            3
+          ],
+          "patch0": [
+            0,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "R204-9b41173cecda",
+          "mirror_patch0": [
+            0,
+            2,
+            3
+          ],
+          "patch0": [
+            0,
+            1,
+            3
+          ]
+        }
+      ],
+      "species_total": 8,
+      "verdict_changed": false
+    },
+    "w5_objective_background_selection_rule184": {
+      "declared_objective": "(velocity_class_count, species_count, -p)",
+      "mechanism": "the declared objective selects the alternating background (2 velocity classes, 6 species) even though 001/0001/0111 admit more species (11/17) with a single velocity class; ranking rules by species count alone would select a different universe",
+      "rows": [
+        {
+          "p": 1,
+          "species_count": 5,
+          "velocity_class_count": 1,
+          "word": "0"
+        },
+        {
+          "p": 1,
+          "species_count": 5,
+          "velocity_class_count": 1,
+          "word": "1"
+        },
+        {
+          "p": 2,
+          "species_count": 6,
+          "velocity_class_count": 2,
+          "word": "01"
+        },
+        {
+          "p": 3,
+          "species_count": 11,
+          "velocity_class_count": 1,
+          "word": "001"
+        },
+        {
+          "p": 3,
+          "species_count": 11,
+          "velocity_class_count": 1,
+          "word": "011"
+        }
+      ],
+      "selected_background": "01",
+      "selected_species_count": 6
+    }
+  },
+  "round": 12,
+  "round11_growth_witness": {
+    "available": true,
+    "bounded_rounds": 1,
+    "caps": {
+      "arity3_probes": [],
+      "backward_verify_steps": 6,
+      "horizon": 220,
+      "initial_margin": 14,
+      "max_keys": 2000,
+      "pair_domain": "approaching_only",
+      "q_max": 32,
+      "residual_min_checks": 15,
+      "residual_q_max": 30,
+      "residual_span_max": 80,
+      "residual_window": 90,
+      "ring_periods": 70,
+      "separation_scales": [
+        0,
+        1
+      ],
+      "verification_margin": 14,
+      "width_max": 40
+    },
+    "committed_outcome_counts": {
+      "annihilation": 96,
+      "emergent_resolved": 238,
+      "unresolved": 210
+    },
+    "growth_round_observed": true,
+    "input_max_width": 27,
+    "input_species_count": 7,
+    "input_species_widths": [
+      7,
+      12,
+      12,
+      14,
+      14,
+      16,
+      27
+    ],
+    "label": "bounded evidence: one growth round with strictly increasing irreducible width; no unbounded-hierarchy claim",
+    "new_max_width": 38,
+    "new_species": [
+      {
+        "d": -8,
+        "id": "R110-19f59f8ec126",
+        "q": 30,
+        "width": 38
+      },
+      {
+        "d": 0,
+        "id": "R110-3d4e233537d7",
+        "q": 7,
+        "width": 20
+      },
+      {
+        "d": -2,
+        "id": "R110-590cfe045843",
+        "q": 4,
+        "width": 37
+      }
+    ],
+    "new_species_count": 3,
+    "new_species_survive_second_round": false,
+    "outcome_counts": {
+      "annihilation": 96,
+      "emergent_resolved": 238,
+      "unresolved": 210
+    },
+    "path": "experiments/round12_closure_model/data/results.json",
+    "rule": 110,
+    "source_sha256": "69961d93000549f50bb2910dc4fc14e50f2df69bd497e66e4dec90de9b6888bb",
+    "strict_width_increase": true
+  },
+  "suffcheck": {
+    "rules": {
+      "110": {
+        "free_flow": {
+          "all_certified": true,
+          "certificates": [
+            {
+              "checks": 33,
+              "d": 2,
+              "failure_witnesses": [],
+              "failures": 0,
+              "misaligned_probe": {
+                "anchor_offset": 1,
+                "checks": 11,
+                "failures": 11,
+                "first_failure_time": 0,
+                "law_holds_when_misaligned": false
+              },
+              "p": 14,
+              "q": 3,
+              "species": "R110-5ae936beac9d"
+            },
+            {
+              "checks": 33,
+              "d": 0,
+              "failure_witnesses": [],
+              "failures": 0,
+              "misaligned_probe": {
+                "anchor_offset": 1,
+                "checks": 11,
+                "failures": 11,
+                "first_failure_time": 0,
+                "law_holds_when_misaligned": false
+              },
+              "p": 14,
+              "q": 7,
+              "species": "R110-b172d9ca65a4"
+            }
+          ],
+          "checks": 66,
+          "failures": 0,
+          "rule": 110,
+          "species_total": 2
+        },
+        "reproduction": {
+          "all_resolved_rows_predicted": true,
+          "background": "00010011011111",
+          "blocked_unresolved_rows": 1,
+          "checks": 0,
+          "declared_restriction": "event-driven advance implemented for q = 1 species only",
+          "failures": 0,
+          "rows": [],
+          "rule": 110,
+          "skipped_q_gt_1_rows": 2
+        },
+        "separation_holdout": {
+          "background": "00010011011111",
+          "checks": 3,
+          "failures": 1,
+          "rows": [
+            {
+              "expected_time_shift": 0,
+              "holdout_horizon": 64,
+              "holdout_separation": 56,
+              "interaction_time_declared": null,
+              "interaction_time_holdout": null,
+              "key": [
+                "R110-5ae936beac9d",
+                "R110-5ae936beac9d"
+              ],
+              "observed_time_shift": null,
+              "ok": true,
+              "outgoing_same": true,
+              "status_declared": "free_passthrough",
+              "status_holdout": "free_passthrough"
+            },
+            {
+              "expected_time_shift": 14,
+              "holdout_horizon": 78,
+              "holdout_separation": 56,
+              "interaction_time_declared": 32,
+              "interaction_time_holdout": 74,
+              "key": [
+                "R110-5ae936beac9d",
+                "R110-b172d9ca65a4"
+              ],
+              "observed_time_shift": 42,
+              "ok": false,
+              "outgoing_same": true,
+              "status_declared": "unresolved",
+              "status_holdout": "foreign"
+            },
+            {
+              "expected_time_shift": 0,
+              "holdout_horizon": 64,
+              "holdout_separation": 56,
+              "interaction_time_declared": null,
+              "interaction_time_holdout": null,
+              "key": [
+                "R110-b172d9ca65a4",
+                "R110-b172d9ca65a4"
+              ],
+              "observed_time_shift": null,
+              "ok": true,
+              "outgoing_same": true,
+              "status_declared": "free_passthrough",
+              "status_holdout": "free_passthrough"
+            }
+          ],
+          "rule": 110,
+          "sep_holds_on_declared_keys": false
+        }
+      },
+      "184": {
+        "free_flow": {
+          "all_certified": true,
+          "certificates": [
+            {
+              "checks": 33,
+              "d": -1,
+              "failure_witnesses": [],
+              "failures": 0,
+              "misaligned_probe": {
+                "anchor_offset": 1,
+                "checks": 11,
+                "failures": 11,
+                "first_failure_time": 0,
+                "law_holds_when_misaligned": false
+              },
+              "p": 2,
+              "q": 1,
+              "species": "R184-4012e8778d1a"
+            },
+            {
+              "checks": 33,
+              "d": 1,
+              "failure_witnesses": [],
+              "failures": 0,
+              "misaligned_probe": {
+                "anchor_offset": 1,
+                "checks": 11,
+                "failures": 11,
+                "first_failure_time": 0,
+                "law_holds_when_misaligned": false
+              },
+              "p": 2,
+              "q": 1,
+              "species": "R184-52a8e2e4209f"
+            },
+            {
+              "checks": 33,
+              "d": -1,
+              "failure_witnesses": [],
+              "failures": 0,
+              "misaligned_probe": {
+                "anchor_offset": 1,
+                "checks": 11,
+                "failures": 11,
+                "first_failure_time": 0,
+                "law_holds_when_misaligned": false
+              },
+              "p": 2,
+              "q": 1,
+              "species": "R184-1387fc43726e"
+            },
+            {
+              "checks": 33,
+              "d": -1,
+              "failure_witnesses": [],
+              "failures": 0,
+              "misaligned_probe": {
+                "anchor_offset": 1,
+                "checks": 11,
+                "failures": 11,
+                "first_failure_time": 0,
+                "law_holds_when_misaligned": false
+              },
+              "p": 2,
+              "q": 1,
+              "species": "R184-e5d56bff7ba8"
+            },
+            {
+              "checks": 33,
+              "d": 1,
+              "failure_witnesses": [],
+              "failures": 0,
+              "misaligned_probe": {
+                "anchor_offset": 1,
+                "checks": 11,
+                "failures": 11,
+                "first_failure_time": 0,
+                "law_holds_when_misaligned": false
+              },
+              "p": 2,
+              "q": 1,
+              "species": "R184-0a107ff7dbea"
+            },
+            {
+              "checks": 33,
+              "d": 1,
+              "failure_witnesses": [],
+              "failures": 0,
+              "misaligned_probe": {
+                "anchor_offset": 1,
+                "checks": 11,
+                "failures": 11,
+                "first_failure_time": 0,
+                "law_holds_when_misaligned": false
+              },
+              "p": 2,
+              "q": 1,
+              "species": "R184-48e7fedbcc05"
+            }
+          ],
+          "checks": 198,
+          "failures": 0,
+          "rule": 184,
+          "species_total": 6
+        },
+        "reproduction": {
+          "all_resolved_rows_predicted": true,
+          "background": "01",
+          "blocked_unresolved_rows": 0,
+          "checks": 1489,
+          "declared_restriction": "event-driven advance implemented for q = 1 species only",
+          "failures": 0,
+          "rows": [
+            {
+              "checks": 77,
+              "extra_steps": 12,
+              "failures": 0,
+              "horizon": 64,
+              "key": [
+                "R184-4012e8778d1a",
+                "R184-4012e8778d1a"
+              ],
+              "ok": true,
+              "prediction_start_time": 0,
+              "status": "free_passthrough"
+            },
+            {
+              "checks": 77,
+              "extra_steps": 12,
+              "failures": 0,
+              "horizon": 64,
+              "key": [
+                "R184-4012e8778d1a",
+                "R184-52a8e2e4209f"
+              ],
+              "ok": true,
+              "prediction_start_time": 0,
+              "status": "free_passthrough"
+            },
+            {
+              "checks": 77,
+              "extra_steps": 12,
+              "failures": 0,
+              "horizon": 64,
+              "key": [
+                "R184-4012e8778d1a",
+                "R184-1387fc43726e"
+              ],
+              "ok": true,
+              "prediction_start_time": 0,
+              "status": "free_passthrough"
+            },
+            {
+              "checks": 77,
+              "extra_steps": 12,
+              "failures": 0,
+              "horizon": 64,
+              "key": [
+                "R184-4012e8778d1a",
+                "R184-e5d56bff7ba8"
+              ],
+              "ok": true,
+              "prediction_start_time": 0,
+              "status": "free_passthrough"
+            },
+            {
+              "checks": 77,
+              "extra_steps": 12,
+              "failures": 0,
+              "horizon": 64,
+              "key": [
+                "R184-4012e8778d1a",
+                "R184-0a107ff7dbea"
+              ],
+              "ok": true,
+              "prediction_start_time": 0,
+              "status": "free_passthrough"
+            },
+            {
+              "checks": 77,
+              "extra_steps": 12,
+              "failures": 0,
+              "horizon": 64,
+              "key": [
+                "R184-4012e8778d1a",
+                "R184-48e7fedbcc05"
+              ],
+              "ok": true,
+              "prediction_start_time": 0,
+              "status": "free_passthrough"
+            },
+            {
+              "checks": 77,
+              "extra_steps": 12,
+              "failures": 0,
+              "horizon": 64,
+              "key": [
+                "R184-52a8e2e4209f",
+                "R184-52a8e2e4209f"
+              ],
+              "ok": true,
+              "prediction_start_time": 0,
+              "status": "free_passthrough"
+            },
+            {
+              "checks": 13,
+              "extra_steps": 12,
+              "failures": 0,
+              "horizon": 64,
+              "key": [
+                "R184-52a8e2e4209f",
+                "R184-1387fc43726e"
+              ],
+              "ok": true,
+              "prediction_start_time": 64,
+              "status": "emergent_resolved"
+            },
+            {
+              "checks": 13,
+              "extra_steps": 12,
+              "failures": 0,
+              "horizon": 64,
+              "key": [
+                "R184-52a8e2e4209f",
+                "R184-e5d56bff7ba8"
+              ],
+              "ok": true,
+              "prediction_start_time": 64,
+              "status": "annihilation"
+            },
+            {
+              "checks": 77,
+              "extra_steps": 12,
+              "failures": 0,
+              "horizon": 64,
+              "key": [
+                "R184-52a8e2e4209f",
+                "R184-0a107ff7dbea"
+              ],
+              "ok": true,
+              "prediction_start_time": 0,
+              "status": "free_passthrough"
+            },
+            {
+              "checks": 77,
+              "extra_steps": 12,
+              "failures": 0,
+              "horizon": 64,
+              "key": [
+                "R184-52a8e2e4209f",
+                "R184-48e7fedbcc05"
+              ],
+              "ok": true,
+              "prediction_start_time": 0,
+              "status": "free_passthrough"
+            },
+            {
+              "checks": 77,
+              "extra_steps": 12,
+              "failures": 0,
+              "horizon": 64,
+              "key": [
+                "R184-1387fc43726e",
+                "R184-1387fc43726e"
+              ],
+              "ok": true,
+              "prediction_start_time": 0,
+              "status": "free_passthrough"
+            },
+            {
+              "checks": 77,
+              "extra_steps": 12,
+              "failures": 0,
+              "horizon": 64,
+              "key": [
+                "R184-1387fc43726e",
+                "R184-e5d56bff7ba8"
+              ],
+              "ok": true,
+              "prediction_start_time": 0,
+              "status": "free_passthrough"
+            },
+            {
+              "checks": 77,
+              "extra_steps": 12,
+              "failures": 0,
+              "horizon": 64,
+              "key": [
+                "R184-1387fc43726e",
+                "R184-0a107ff7dbea"
+              ],
+              "ok": true,
+              "prediction_start_time": 0,
+              "status": "free_passthrough"
+            },
+            {
+              "checks": 77,
+              "extra_steps": 12,
+              "failures": 0,
+              "horizon": 64,
+              "key": [
+                "R184-1387fc43726e",
+                "R184-48e7fedbcc05"
+              ],
+              "ok": true,
+              "prediction_start_time": 0,
+              "status": "free_passthrough"
+            },
+            {
+              "checks": 77,
+              "extra_steps": 12,
+              "failures": 0,
+              "horizon": 64,
+              "key": [
+                "R184-e5d56bff7ba8",
+                "R184-e5d56bff7ba8"
+              ],
+              "ok": true,
+              "prediction_start_time": 0,
+              "status": "free_passthrough"
+            },
+            {
+              "checks": 77,
+              "extra_steps": 12,
+              "failures": 0,
+              "horizon": 64,
+              "key": [
+                "R184-e5d56bff7ba8",
+                "R184-0a107ff7dbea"
+              ],
+              "ok": true,
+              "prediction_start_time": 0,
+              "status": "free_passthrough"
+            },
+            {
+              "checks": 77,
+              "extra_steps": 12,
+              "failures": 0,
+              "horizon": 64,
+              "key": [
+                "R184-e5d56bff7ba8",
+                "R184-48e7fedbcc05"
+              ],
+              "ok": true,
+              "prediction_start_time": 0,
+              "status": "free_passthrough"
+            },
+            {
+              "checks": 77,
+              "extra_steps": 12,
+              "failures": 0,
+              "horizon": 64,
+              "key": [
+                "R184-0a107ff7dbea",
+                "R184-0a107ff7dbea"
+              ],
+              "ok": true,
+              "prediction_start_time": 0,
+              "status": "free_passthrough"
+            },
+            {
+              "checks": 77,
+              "extra_steps": 12,
+              "failures": 0,
+              "horizon": 64,
+              "key": [
+                "R184-0a107ff7dbea",
+                "R184-48e7fedbcc05"
+              ],
+              "ok": true,
+              "prediction_start_time": 0,
+              "status": "free_passthrough"
+            },
+            {
+              "checks": 77,
+              "extra_steps": 12,
+              "failures": 0,
+              "horizon": 64,
+              "key": [
+                "R184-48e7fedbcc05",
+                "R184-48e7fedbcc05"
+              ],
+              "ok": true,
+              "prediction_start_time": 0,
+              "status": "free_passthrough"
+            }
+          ],
+          "rule": 184,
+          "skipped_q_gt_1_rows": 0
+        },
+        "separation_holdout": {
+          "background": "01",
+          "checks": 21,
+          "failures": 0,
+          "rows": [
+            {
+              "expected_time_shift": 0,
+              "holdout_horizon": 64,
+              "holdout_separation": 24,
+              "interaction_time_declared": null,
+              "interaction_time_holdout": null,
+              "key": [
+                "R184-4012e8778d1a",
+                "R184-4012e8778d1a"
+              ],
+              "observed_time_shift": null,
+              "ok": true,
+              "outgoing_same": true,
+              "status_declared": "free_passthrough",
+              "status_holdout": "free_passthrough"
+            },
+            {
+              "expected_time_shift": 2,
+              "holdout_horizon": 66,
+              "holdout_separation": 24,
+              "interaction_time_declared": null,
+              "interaction_time_holdout": null,
+              "key": [
+                "R184-4012e8778d1a",
+                "R184-52a8e2e4209f"
+              ],
+              "observed_time_shift": null,
+              "ok": true,
+              "outgoing_same": true,
+              "status_declared": "free_passthrough",
+              "status_holdout": "free_passthrough"
+            },
+            {
+              "expected_time_shift": 0,
+              "holdout_horizon": 64,
+              "holdout_separation": 24,
+              "interaction_time_declared": null,
+              "interaction_time_holdout": null,
+              "key": [
+                "R184-4012e8778d1a",
+                "R184-1387fc43726e"
+              ],
+              "observed_time_shift": null,
+              "ok": true,
+              "outgoing_same": true,
+              "status_declared": "free_passthrough",
+              "status_holdout": "free_passthrough"
+            },
+            {
+              "expected_time_shift": 0,
+              "holdout_horizon": 64,
+              "holdout_separation": 24,
+              "interaction_time_declared": null,
+              "interaction_time_holdout": null,
+              "key": [
+                "R184-4012e8778d1a",
+                "R184-e5d56bff7ba8"
+              ],
+              "observed_time_shift": null,
+              "ok": true,
+              "outgoing_same": true,
+              "status_declared": "free_passthrough",
+              "status_holdout": "free_passthrough"
+            },
+            {
+              "expected_time_shift": 2,
+              "holdout_horizon": 66,
+              "holdout_separation": 24,
+              "interaction_time_declared": null,
+              "interaction_time_holdout": null,
+              "key": [
+                "R184-4012e8778d1a",
+                "R184-0a107ff7dbea"
+              ],
+              "observed_time_shift": null,
+              "ok": true,
+              "outgoing_same": true,
+              "status_declared": "free_passthrough",
+              "status_holdout": "free_passthrough"
+            },
+            {
+              "expected_time_shift": 2,
+              "holdout_horizon": 66,
+              "holdout_separation": 24,
+              "interaction_time_declared": null,
+              "interaction_time_holdout": null,
+              "key": [
+                "R184-4012e8778d1a",
+                "R184-48e7fedbcc05"
+              ],
+              "observed_time_shift": null,
+              "ok": true,
+              "outgoing_same": true,
+              "status_declared": "free_passthrough",
+              "status_holdout": "free_passthrough"
+            },
+            {
+              "expected_time_shift": 0,
+              "holdout_horizon": 64,
+              "holdout_separation": 24,
+              "interaction_time_declared": null,
+              "interaction_time_holdout": null,
+              "key": [
+                "R184-52a8e2e4209f",
+                "R184-52a8e2e4209f"
+              ],
+              "observed_time_shift": null,
+              "ok": true,
+              "outgoing_same": true,
+              "status_declared": "free_passthrough",
+              "status_holdout": "free_passthrough"
+            },
+            {
+              "expected_time_shift": 2,
+              "holdout_horizon": 66,
+              "holdout_separation": 24,
+              "interaction_time_declared": 11,
+              "interaction_time_holdout": 13,
+              "key": [
+                "R184-52a8e2e4209f",
+                "R184-1387fc43726e"
+              ],
+              "observed_time_shift": 2,
+              "ok": true,
+              "outgoing_same": true,
+              "status_declared": "emergent_resolved",
+              "status_holdout": "emergent_resolved"
+            },
+            {
+              "expected_time_shift": 2,
+              "holdout_horizon": 66,
+              "holdout_separation": 24,
+              "interaction_time_declared": 11,
+              "interaction_time_holdout": 13,
+              "key": [
+                "R184-52a8e2e4209f",
+                "R184-e5d56bff7ba8"
+              ],
+              "observed_time_shift": 2,
+              "ok": true,
+              "outgoing_same": true,
+              "status_declared": "annihilation",
+              "status_holdout": "annihilation"
+            },
+            {
+              "expected_time_shift": 0,
+              "holdout_horizon": 64,
+              "holdout_separation": 24,
+              "interaction_time_declared": null,
+              "interaction_time_holdout": null,
+              "key": [
+                "R184-52a8e2e4209f",
+                "R184-0a107ff7dbea"
+              ],
+              "observed_time_shift": null,
+              "ok": true,
+              "outgoing_same": true,
+              "status_declared": "free_passthrough",
+              "status_holdout": "free_passthrough"
+            },
+            {
+              "expected_time_shift": 0,
+              "holdout_horizon": 64,
+              "holdout_separation": 24,
+              "interaction_time_declared": null,
+              "interaction_time_holdout": null,
+              "key": [
+                "R184-52a8e2e4209f",
+                "R184-48e7fedbcc05"
+              ],
+              "observed_time_shift": null,
+              "ok": true,
+              "outgoing_same": true,
+              "status_declared": "free_passthrough",
+              "status_holdout": "free_passthrough"
+            },
+            {
+              "expected_time_shift": 0,
+              "holdout_horizon": 64,
+              "holdout_separation": 24,
+              "interaction_time_declared": null,
+              "interaction_time_holdout": null,
+              "key": [
+                "R184-1387fc43726e",
+                "R184-1387fc43726e"
+              ],
+              "observed_time_shift": null,
+              "ok": true,
+              "outgoing_same": true,
+              "status_declared": "free_passthrough",
+              "status_holdout": "free_passthrough"
+            },
+            {
+              "expected_time_shift": 0,
+              "holdout_horizon": 64,
+              "holdout_separation": 24,
+              "interaction_time_declared": null,
+              "interaction_time_holdout": null,
+              "key": [
+                "R184-1387fc43726e",
+                "R184-e5d56bff7ba8"
+              ],
+              "observed_time_shift": null,
+              "ok": true,
+              "outgoing_same": true,
+              "status_declared": "free_passthrough",
+              "status_holdout": "free_passthrough"
+            },
+            {
+              "expected_time_shift": 2,
+              "holdout_horizon": 66,
+              "holdout_separation": 24,
+              "interaction_time_declared": null,
+              "interaction_time_holdout": null,
+              "key": [
+                "R184-1387fc43726e",
+                "R184-0a107ff7dbea"
+              ],
+              "observed_time_shift": null,
+              "ok": true,
+              "outgoing_same": true,
+              "status_declared": "free_passthrough",
+              "status_holdout": "free_passthrough"
+            },
+            {
+              "expected_time_shift": 2,
+              "holdout_horizon": 66,
+              "holdout_separation": 24,
+              "interaction_time_declared": null,
+              "interaction_time_holdout": null,
+              "key": [
+                "R184-1387fc43726e",
+                "R184-48e7fedbcc05"
+              ],
+              "observed_time_shift": null,
+              "ok": true,
+              "outgoing_same": true,
+              "status_declared": "free_passthrough",
+              "status_holdout": "free_passthrough"
+            },
+            {
+              "expected_time_shift": 0,
+              "holdout_horizon": 64,
+              "holdout_separation": 24,
+              "interaction_time_declared": null,
+              "interaction_time_holdout": null,
+              "key": [
+                "R184-e5d56bff7ba8",
+                "R184-e5d56bff7ba8"
+              ],
+              "observed_time_shift": null,
+              "ok": true,
+              "outgoing_same": true,
+              "status_declared": "free_passthrough",
+              "status_holdout": "free_passthrough"
+            },
+            {
+              "expected_time_shift": 2,
+              "holdout_horizon": 66,
+              "holdout_separation": 24,
+              "interaction_time_declared": null,
+              "interaction_time_holdout": null,
+              "key": [
+                "R184-e5d56bff7ba8",
+                "R184-0a107ff7dbea"
+              ],
+              "observed_time_shift": null,
+              "ok": true,
+              "outgoing_same": true,
+              "status_declared": "free_passthrough",
+              "status_holdout": "free_passthrough"
+            },
+            {
+              "expected_time_shift": 2,
+              "holdout_horizon": 66,
+              "holdout_separation": 24,
+              "interaction_time_declared": null,
+              "interaction_time_holdout": null,
+              "key": [
+                "R184-e5d56bff7ba8",
+                "R184-48e7fedbcc05"
+              ],
+              "observed_time_shift": null,
+              "ok": true,
+              "outgoing_same": true,
+              "status_declared": "free_passthrough",
+              "status_holdout": "free_passthrough"
+            },
+            {
+              "expected_time_shift": 0,
+              "holdout_horizon": 64,
+              "holdout_separation": 24,
+              "interaction_time_declared": null,
+              "interaction_time_holdout": null,
+              "key": [
+                "R184-0a107ff7dbea",
+                "R184-0a107ff7dbea"
+              ],
+              "observed_time_shift": null,
+              "ok": true,
+              "outgoing_same": true,
+              "status_declared": "free_passthrough",
+              "status_holdout": "free_passthrough"
+            },
+            {
+              "expected_time_shift": 0,
+              "holdout_horizon": 64,
+              "holdout_separation": 24,
+              "interaction_time_declared": null,
+              "interaction_time_holdout": null,
+              "key": [
+                "R184-0a107ff7dbea",
+                "R184-48e7fedbcc05"
+              ],
+              "observed_time_shift": null,
+              "ok": true,
+              "outgoing_same": true,
+              "status_declared": "free_passthrough",
+              "status_holdout": "free_passthrough"
+            },
+            {
+              "expected_time_shift": 0,
+              "holdout_horizon": 64,
+              "holdout_separation": 24,
+              "interaction_time_declared": null,
+              "interaction_time_holdout": null,
+              "key": [
+                "R184-48e7fedbcc05",
+                "R184-48e7fedbcc05"
+              ],
+              "observed_time_shift": null,
+              "ok": true,
+              "outgoing_same": true,
+              "status_declared": "free_passthrough",
+              "status_holdout": "free_passthrough"
+            }
+          ],
+          "rule": 184,
+          "sep_holds_on_declared_keys": true
+        }
+      },
+      "54": {
+        "free_flow": {
+          "all_certified": true,
+          "certificates": [
+            {
+              "checks": 33,
+              "d": 1,
+              "failure_witnesses": [],
+              "failures": 0,
+              "misaligned_probe": {
+                "anchor_offset": 1,
+                "checks": 11,
+                "failures": 11,
+                "first_failure_time": 0,
+                "law_holds_when_misaligned": false
+              },
+              "p": 8,
+              "q": 1,
+              "species": "R54-ce5410bab8b4"
+            },
+            {
+              "checks": 33,
+              "d": 1,
+              "failure_witnesses": [],
+              "failures": 0,
+              "misaligned_probe": {
+                "anchor_offset": 1,
+                "checks": 11,
+                "failures": 11,
+                "first_failure_time": 0,
+                "law_holds_when_misaligned": false
+              },
+              "p": 8,
+              "q": 1,
+              "species": "R54-22ce909b725b"
+            },
+            {
+              "checks": 33,
+              "d": 1,
+              "failure_witnesses": [],
+              "failures": 0,
+              "misaligned_probe": {
+                "anchor_offset": 1,
+                "checks": 11,
+                "failures": 11,
+                "first_failure_time": 0,
+                "law_holds_when_misaligned": false
+              },
+              "p": 8,
+              "q": 1,
+              "species": "R54-2bdcc88c12f8"
+            },
+            {
+              "checks": 33,
+              "d": 1,
+              "failure_witnesses": [],
+              "failures": 0,
+              "misaligned_probe": {
+                "anchor_offset": 1,
+                "checks": 11,
+                "failures": 11,
+                "first_failure_time": 0,
+                "law_holds_when_misaligned": false
+              },
+              "p": 8,
+              "q": 1,
+              "species": "R54-2c7c3ae30e9e"
+            }
+          ],
+          "checks": 132,
+          "failures": 0,
+          "rule": 54,
+          "species_total": 4
+        },
+        "reproduction": {
+          "all_resolved_rows_predicted": true,
+          "background": "00010111",
+          "blocked_unresolved_rows": 0,
+          "checks": 770,
+          "declared_restriction": "event-driven advance implemented for q = 1 species only",
+          "failures": 0,
+          "rows": [
+            {
+              "checks": 77,
+              "extra_steps": 12,
+              "failures": 0,
+              "horizon": 64,
+              "key": [
+                "R54-ce5410bab8b4",
+                "R54-ce5410bab8b4"
+              ],
+              "ok": true,
+              "prediction_start_time": 0,
+              "status": "free_passthrough"
+            },
+            {
+              "checks": 77,
+              "extra_steps": 12,
+              "failures": 0,
+              "horizon": 64,
+              "key": [
+                "R54-ce5410bab8b4",
+                "R54-22ce909b725b"
+              ],
+              "ok": true,
+              "prediction_start_time": 0,
+              "status": "free_passthrough"
+            },
+            {
+              "checks": 77,
+              "extra_steps": 12,
+              "failures": 0,
+              "horizon": 64,
+              "key": [
+                "R54-ce5410bab8b4",
+                "R54-2bdcc88c12f8"
+              ],
+              "ok": true,
+              "prediction_start_time": 0,
+              "status": "free_passthrough"
+            },
+            {
+              "checks": 77,
+              "extra_steps": 12,
+              "failures": 0,
+              "horizon": 64,
+              "key": [
+                "R54-ce5410bab8b4",
+                "R54-2c7c3ae30e9e"
+              ],
+              "ok": true,
+              "prediction_start_time": 0,
+              "status": "free_passthrough"
+            },
+            {
+              "checks": 77,
+              "extra_steps": 12,
+              "failures": 0,
+              "horizon": 64,
+              "key": [
+                "R54-22ce909b725b",
+                "R54-22ce909b725b"
+              ],
+              "ok": true,
+              "prediction_start_time": 0,
+              "status": "free_passthrough"
+            },
+            {
+              "checks": 77,
+              "extra_steps": 12,
+              "failures": 0,
+              "horizon": 64,
+              "key": [
+                "R54-22ce909b725b",
+                "R54-2bdcc88c12f8"
+              ],
+              "ok": true,
+              "prediction_start_time": 0,
+              "status": "free_passthrough"
+            },
+            {
+              "checks": 77,
+              "extra_steps": 12,
+              "failures": 0,
+              "horizon": 64,
+              "key": [
+                "R54-22ce909b725b",
+                "R54-2c7c3ae30e9e"
+              ],
+              "ok": true,
+              "prediction_start_time": 0,
+              "status": "free_passthrough"
+            },
+            {
+              "checks": 77,
+              "extra_steps": 12,
+              "failures": 0,
+              "horizon": 64,
+              "key": [
+                "R54-2bdcc88c12f8",
+                "R54-2bdcc88c12f8"
+              ],
+              "ok": true,
+              "prediction_start_time": 0,
+              "status": "free_passthrough"
+            },
+            {
+              "checks": 77,
+              "extra_steps": 12,
+              "failures": 0,
+              "horizon": 64,
+              "key": [
+                "R54-2bdcc88c12f8",
+                "R54-2c7c3ae30e9e"
+              ],
+              "ok": true,
+              "prediction_start_time": 0,
+              "status": "free_passthrough"
+            },
+            {
+              "checks": 77,
+              "extra_steps": 12,
+              "failures": 0,
+              "horizon": 64,
+              "key": [
+                "R54-2c7c3ae30e9e",
+                "R54-2c7c3ae30e9e"
+              ],
+              "ok": true,
+              "prediction_start_time": 0,
+              "status": "free_passthrough"
+            }
+          ],
+          "rule": 54,
+          "skipped_q_gt_1_rows": 0
+        },
+        "separation_holdout": {
+          "background": "00010111",
+          "checks": 10,
+          "failures": 0,
+          "rows": [
+            {
+              "expected_time_shift": 0,
+              "holdout_horizon": 64,
+              "holdout_separation": 40,
+              "interaction_time_declared": null,
+              "interaction_time_holdout": null,
+              "key": [
+                "R54-ce5410bab8b4",
+                "R54-ce5410bab8b4"
+              ],
+              "observed_time_shift": null,
+              "ok": true,
+              "outgoing_same": true,
+              "status_declared": "free_passthrough",
+              "status_holdout": "free_passthrough"
+            },
+            {
+              "expected_time_shift": 0,
+              "holdout_horizon": 64,
+              "holdout_separation": 40,
+              "interaction_time_declared": null,
+              "interaction_time_holdout": null,
+              "key": [
+                "R54-ce5410bab8b4",
+                "R54-22ce909b725b"
+              ],
+              "observed_time_shift": null,
+              "ok": true,
+              "outgoing_same": true,
+              "status_declared": "free_passthrough",
+              "status_holdout": "free_passthrough"
+            },
+            {
+              "expected_time_shift": 0,
+              "holdout_horizon": 64,
+              "holdout_separation": 40,
+              "interaction_time_declared": null,
+              "interaction_time_holdout": null,
+              "key": [
+                "R54-ce5410bab8b4",
+                "R54-2bdcc88c12f8"
+              ],
+              "observed_time_shift": null,
+              "ok": true,
+              "outgoing_same": true,
+              "status_declared": "free_passthrough",
+              "status_holdout": "free_passthrough"
+            },
+            {
+              "expected_time_shift": 0,
+              "holdout_horizon": 64,
+              "holdout_separation": 40,
+              "interaction_time_declared": null,
+              "interaction_time_holdout": null,
+              "key": [
+                "R54-ce5410bab8b4",
+                "R54-2c7c3ae30e9e"
+              ],
+              "observed_time_shift": null,
+              "ok": true,
+              "outgoing_same": true,
+              "status_declared": "free_passthrough",
+              "status_holdout": "free_passthrough"
+            },
+            {
+              "expected_time_shift": 0,
+              "holdout_horizon": 64,
+              "holdout_separation": 40,
+              "interaction_time_declared": null,
+              "interaction_time_holdout": null,
+              "key": [
+                "R54-22ce909b725b",
+                "R54-22ce909b725b"
+              ],
+              "observed_time_shift": null,
+              "ok": true,
+              "outgoing_same": true,
+              "status_declared": "free_passthrough",
+              "status_holdout": "free_passthrough"
+            },
+            {
+              "expected_time_shift": 0,
+              "holdout_horizon": 64,
+              "holdout_separation": 40,
+              "interaction_time_declared": null,
+              "interaction_time_holdout": null,
+              "key": [
+                "R54-22ce909b725b",
+                "R54-2bdcc88c12f8"
+              ],
+              "observed_time_shift": null,
+              "ok": true,
+              "outgoing_same": true,
+              "status_declared": "free_passthrough",
+              "status_holdout": "free_passthrough"
+            },
+            {
+              "expected_time_shift": 0,
+              "holdout_horizon": 64,
+              "holdout_separation": 40,
+              "interaction_time_declared": null,
+              "interaction_time_holdout": null,
+              "key": [
+                "R54-22ce909b725b",
+                "R54-2c7c3ae30e9e"
+              ],
+              "observed_time_shift": null,
+              "ok": true,
+              "outgoing_same": true,
+              "status_declared": "free_passthrough",
+              "status_holdout": "free_passthrough"
+            },
+            {
+              "expected_time_shift": 0,
+              "holdout_horizon": 64,
+              "holdout_separation": 40,
+              "interaction_time_declared": null,
+              "interaction_time_holdout": null,
+              "key": [
+                "R54-2bdcc88c12f8",
+                "R54-2bdcc88c12f8"
+              ],
+              "observed_time_shift": null,
+              "ok": true,
+              "outgoing_same": true,
+              "status_declared": "free_passthrough",
+              "status_holdout": "free_passthrough"
+            },
+            {
+              "expected_time_shift": 0,
+              "holdout_horizon": 64,
+              "holdout_separation": 40,
+              "interaction_time_declared": null,
+              "interaction_time_holdout": null,
+              "key": [
+                "R54-2bdcc88c12f8",
+                "R54-2c7c3ae30e9e"
+              ],
+              "observed_time_shift": null,
+              "ok": true,
+              "outgoing_same": true,
+              "status_declared": "free_passthrough",
+              "status_holdout": "free_passthrough"
+            },
+            {
+              "expected_time_shift": 0,
+              "holdout_horizon": 64,
+              "holdout_separation": 40,
+              "interaction_time_declared": null,
+              "interaction_time_holdout": null,
+              "key": [
+                "R54-2c7c3ae30e9e",
+                "R54-2c7c3ae30e9e"
+              ],
+              "observed_time_shift": null,
+              "ok": true,
+              "outgoing_same": true,
+              "status_declared": "free_passthrough",
+              "status_holdout": "free_passthrough"
+            }
+          ],
+          "rule": 54,
+          "sep_holds_on_declared_keys": true
+        }
+      }
+    },
+    "totals": {
+      "ff_checks": 396,
+      "ff_failures": 0,
+      "reproduction_checks": 2259,
+      "reproduction_failures": 0,
+      "sep_checks": 34,
+      "sep_failures": 1
+    }
+  },
+  "theorems": [
+    {
+      "alignment": "Round-11 `round11_simulator` reproduction theorem H1-H6 (same induction on event intervals)",
+      "hypotheses": [
+        "H1 background/ring: declared pure-shift background, ring width a multiple of p",
+        "H2 catalogued species: every instance is a species of S at a declared alignment (FF)",
+        "H3 table coverage: every interacting pair has a resolved table row (TOT)",
+        "H4 non-overlap: instances are pairwise separated outside collision windows (SEP)",
+        "H5 caps/readout: horizon, event and width caps respected; readout at integer times outside windows",
+        "H6 outgoing certificate: the row's outgoing state at its last tail time is the XOR of species of S at recorded anchors"
+      ],
+      "id": "T1_sufficiency",
+      "label": "proved",
+      "machine_check": {
+        "ff_checks": 396,
+        "ff_failures": 0,
+        "reproduction_checks": 2259,
+        "reproduction_failures": 0,
+        "sep_checks": 34,
+        "sep_failures": 1
+      },
+      "statement": "In a declared representation eta, FIN + FF + TOT + SEP imply that the event-driven simulator (advance along certified kinematics to contact, apply the certified table row, repeat) reproduces the microscopic ring evolution outside collision windows for every horizon and every configuration of pairwise separated species instances."
+    },
+    {
+      "id": "T2_bounded_obstruction",
+      "label": "proved",
+      "machine_check": {
+        "implication_ESC_not_STRONG": true,
+        "truth_table_models": "criteria.enumerate_logical_relations"
+      },
+      "statement": "If a closure round within the declared caps produces a product that escapes the declared width/period class (ESC), or the round cap is reached while species are still being added (not FIX), then no description inside that cap family is strongly closed: ESC implies not STRONG and not FIX implies not FIX."
+    },
+    {
+      "bounded_instance": "Rule 90: no bounded-width rigid defect exists at all (span at t = 2^m is at least 2^{m+1}); machine check: exact span sequence 2t+1 for t <= 15 and tuple cross-check",
+      "id": "T3_width_obstruction",
+      "label": "proved",
+      "machine_check": {
+        "compactness_gap": {
+          "K": 3,
+          "bounded_continuations_per_history": 1,
+          "decidable_from_finite_history": false,
+          "example_history": [
+            1,
+            2,
+            3
+          ],
+          "strictly_increasing_histories": 364,
+          "unbounded_continuations": "infinitely many",
+          "uniformity_requirement": "An unbounded no-go needs a uniform generative scheme: an explicit family {s_k} with a proof for every k (e.g. Rule-90 span=2t+1, Rule-204 k-cell composites) or Koenig's lemma over a finitely branching derivation tree with proofs at every depth; a bounded round scan supplies neither.",
+          "width_bound": 14
+        },
+        "rule0_rule255_argument": "F_0(w)=0 and F_255(w)=1 for every word, so every pure-shift background is uniform and every defect vanishes after one step; no persistent localized subsystem exists at any cap (proved vacuous)",
+        "rule0_rule255_exhaustive": {
+          "0": {
+            "all_configs_map_to_uniform_in_one_step_and_fixed": true,
+            "configs_checked": 256,
+            "ring_width": 8
+          },
+          "255": {
+            "all_configs_map_to_uniform_in_one_step_and_fixed": true,
+            "configs_checked": 256,
+            "ring_width": 8
+          }
+        },
+        "rule184_touching_shock": {
+          "any_foreign": true,
+          "background": "01",
+          "claim": "TOT on declared separated keys does not imply SEP for touching composites; the coverage hypothesis is independent",
+          "declared_separation_table_total": true,
+          "rule": 184,
+          "species_left": "R184-4012e8778d1a",
+          "species_right": "R184-52a8e2e4209f",
+          "touching_offset_witnesses": [
+            {
+              "delta": 1,
+              "final_component_count": 1,
+              "final_defect_count": 82,
+              "interaction_time": 1,
+              "reason": "width_exceeds_span_cap",
+              "ring_width": 128,
+              "span_max": 14,
+              "status": "foreign"
+            },
+            {
+              "delta": 3,
+              "final_component_count": 2,
+              "final_defect_count": 2,
+              "interaction_time": null,
+              "reason": null,
+              "ring_width": 128,
+              "span_max": 14,
+              "status": "free_passthrough"
+            }
+          ]
+        },
+        "rule204_identity_family": {
+          "argument": "F_204(w) = w for every word w, so D_t = D_0 = XOR of one-cell species at the defect anchors for all t; the event-driven description (1 species, q=1, d=0, all pairs free_passthrough) is exact for every configuration and horizon.",
+          "background": "0",
+          "description_with_one_generator_exact": true,
+          "failures": 0,
+          "rows": [
+            {
+              "decomposes_into_k_single_cells": true,
+              "rigid_identity": true,
+              "span": 1,
+              "width": 1
+            },
+            {
+              "decomposes_into_k_single_cells": true,
+              "rigid_identity": true,
+              "span": 2,
+              "width": 2
+            },
+            {
+              "decomposes_into_k_single_cells": true,
+              "rigid_identity": true,
+              "span": 3,
+              "width": 3
+            },
+            {
+              "decomposes_into_k_single_cells": true,
+              "rigid_identity": true,
+              "span": 4,
+              "width": 4
+            },
+            {
+              "decomposes_into_k_single_cells": true,
+              "rigid_identity": true,
+              "span": 5,
+              "width": 5
+            },
+            {
+              "decomposes_into_k_single_cells": true,
+              "rigid_identity": true,
+              "span": 6,
+              "width": 6
+            }
+          ],
+          "rule": 204,
+          "single_generator_width": 1,
+          "widths_tested": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "rule90_argument": "Rule 90 is additive over GF(2) with A = S_{-1} + S_{+1}; A^{2^m} = S_{-2^m} + S_{+2^m}, so any non-zero finite defect has width >= 2^{m+1} at t = 2^m for large m: no bounded-width rigid defect exists relative to the uniform background (proved)",
+        "rule90_light_cone": {
+          "certificate_accepted": false,
+          "first_exceeds_span_cap": 7,
+          "horizon": 15,
+          "ring_width": 64,
+          "rule": 90,
+          "seed_cell": 32,
+          "span_cap": 14,
+          "span_expected_2t_plus_1": [
+            1,
+            3,
+            5,
+            7,
+            9,
+            11,
+            13,
+            15,
+            17,
+            19,
+            21,
+            23,
+            25,
+            27,
+            29,
+            31
+          ],
+          "span_sequence": [
+            1,
+            3,
+            5,
+            7,
+            9,
+            11,
+            13,
+            15,
+            17,
+            19,
+            21,
+            23,
+            25,
+            27,
+            29,
+            31
+          ],
+          "span_sequence_matches": true,
+          "tuple_simulation_matches": true
+        }
+      },
+      "refuted_naive_form": "The naive form 'unbounded SPECIES CENSUS implies no finite closed description' is refuted: Rule 204 (identity) has infinitely many rigid species, all composites of one width-1 generator, and its one-generator description is exact; Rule 54 at span_max = 30 reports 7 species (widths 2..22) with only 2 irreducible generators.",
+      "statement": "If a declared representation admits an infinite family {s_k} of pairwise inequivalent IRREDUCIBLE rigid species with strictly increasing minimal width, then no finitely closed description with a bounded species class exists: a finite species set has a maximum width W*, and any member wider than W* is not covered."
+    },
+    {
+      "id": "T4_compactness_gap",
+      "label": "proved",
+      "machine_check": {
+        "K": 3,
+        "bounded_continuations_per_history": 1,
+        "decidable_from_finite_history": false,
+        "example_history": [
+          1,
+          2,
+          3
+        ],
+        "strictly_increasing_histories": 364,
+        "unbounded_continuations": "infinitely many",
+        "uniformity_requirement": "An unbounded no-go needs a uniform generative scheme: an explicit family {s_k} with a proof for every k (e.g. Rule-90 span=2t+1, Rule-204 k-cell composites) or Koenig's lemma over a finitely branching derivation tree with proofs at every depth; a bounded round scan supplies neither.",
+        "width_bound": 14
+      },
+      "statement": "No finite round-by-round record of strictly increasing irreducible widths decides unboundedness: every finite strictly increasing history has both a bounded and an unbounded continuation. An unbounded no-go therefore needs a uniform generative scheme proved for every k (or Koenig's lemma over a finitely branching derivation tree with certificates at every depth)."
+    },
+    {
+      "id": "T5_failure_precisions",
+      "label": "proved (each witness exact)",
+      "machine_check": {
+        "w1_cap_flip_rule110": {
+          "collision_horizon_16": {
+            "collision_horizon": 16,
+            "collision_status_counts": {
+              "free_passthrough": 3
+            },
+            "species_total": 2,
+            "verdict": "strong_closure"
+          },
+          "declared_caps": {
+            "collision_horizon": 64,
+            "collision_status_counts": {
+              "free_passthrough": 2,
+              "unresolved": 1
+            },
+            "q_max": 8,
+            "verdict": "weak_closure"
+          },
+          "mechanism": "the declared horizon decides whether the one genuine interaction is observed at all; the period cap decides whether either species is discovered",
+          "q_max_2": {
+            "q_max": 2,
+            "species_total": 0,
+            "verdict": "vacuous"
+          },
+          "verdict_flipped": true
+        },
+        "w2_background_flip_rule54": {
+          "background_0": {
+            "species_total": 0,
+            "verdict": "vacuous"
+          },
+          "background_00010111": {
+            "generator_count": 2,
+            "species_total": 4,
+            "verdict": "strong_closure"
+          },
+          "background_0011": {
+            "species_total": 0,
+            "verdict": "vacuous"
+          },
+          "mechanism": "the same rule is a no-subsystem universe relative to the uniform background and a strongly closed particle universe relative to its period-8 ether; the background is part of the declared representation",
+          "verdict_flipped": true
+        },
+        "w3_discovery_procedure_rule184": {
+          "mechanism": "the seed-length cap decides which composites are reported as species; the discovered set is representation-dependent while the verdict here is invariant",
+          "seed_len_max_1": {
+            "generator_count": 2,
+            "species_ids": [
+              "R184-4012e8778d1a",
+              "R184-52a8e2e4209f"
+            ],
+            "species_total": 2,
+            "verdict": "strong_closure"
+          },
+          "seed_len_max_4": {
+            "generator_count": 4,
+            "species_ids": [
+              "R184-4012e8778d1a",
+              "R184-52a8e2e4209f",
+              "R184-1387fc43726e",
+              "R184-e5d56bff7ba8",
+              "R184-0a107ff7dbea",
+              "R184-48e7fedbcc05"
+            ],
+            "species_total": 6,
+            "verdict": "strong_closure"
+          },
+          "species_set_changed": true,
+          "verdict_changed": false
+        },
+        "w4_equivalence_reflection_rule204": {
+          "background": "0",
+          "mechanism": "declaring reflection inside the species equivalence merges mirror pairs; the species set and canonical ids change while the closure verdict in this instance does not",
+          "merged_classes": 7,
+          "merged_pairs_or_groups": {
+            "0,1,3": [
+              "R204-7e017bcb8369",
+              "R204-9b41173cecda"
+            ]
+          },
+          "reflection_quotient_declared": true,
+          "rule": 204,
+          "rule_reflection_symmetric": true,
+          "species_count_changed": true,
+          "species_patches": [
+            {
+              "id": "R204-8bca83930bbc",
+              "mirror_patch0": [
+                0
+              ],
+              "patch0": [
+                0
+              ]
+            },
+            {
+              "id": "R204-fcce741c2cb9",
+              "mirror_patch0": [
+                0,
+                1
+              ],
+              "patch0": [
+                0,
+                1
+              ]
+            },
+            {
+              "id": "R204-327523c186e7",
+              "mirror_patch0": [
+                0,
+                2
+              ],
+              "patch0": [
+                0,
+                2
+              ]
+            },
+            {
+              "id": "R204-7f935fa7a0bf",
+              "mirror_patch0": [
+                0,
+                1,
+                2
+              ],
+              "patch0": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "id": "R204-153e9f071fc2",
+              "mirror_patch0": [
+                0,
+                3
+              ],
+              "patch0": [
+                0,
+                3
+              ]
+            },
+            {
+              "id": "R204-5da2e1fa2c0b",
+              "mirror_patch0": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "patch0": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            {
+              "id": "R204-7e017bcb8369",
+              "mirror_patch0": [
+                0,
+                1,
+                3
+              ],
+              "patch0": [
+                0,
+                2,
+                3
+              ]
+            },
+            {
+              "id": "R204-9b41173cecda",
+              "mirror_patch0": [
+                0,
+                2,
+                3
+              ],
+              "patch0": [
+                0,
+                1,
+                3
+              ]
+            }
+          ],
+          "species_total": 8,
+          "verdict_changed": false
+        },
+        "w5_objective_background_selection_rule184": {
+          "declared_objective": "(velocity_class_count, species_count, -p)",
+          "mechanism": "the declared objective selects the alternating background (2 velocity classes, 6 species) even though 001/0001/0111 admit more species (11/17) with a single velocity class; ranking rules by species count alone would select a different universe",
+          "rows": [
+            {
+              "p": 1,
+              "species_count": 5,
+              "velocity_class_count": 1,
+              "word": "0"
+            },
+            {
+              "p": 1,
+              "species_count": 5,
+              "velocity_class_count": 1,
+              "word": "1"
+            },
+            {
+              "p": 2,
+              "species_count": 6,
+              "velocity_class_count": 2,
+              "word": "01"
+            },
+            {
+              "p": 3,
+              "species_count": 11,
+              "velocity_class_count": 1,
+              "word": "001"
+            },
+            {
+              "p": 3,
+              "species_count": 11,
+              "velocity_class_count": 1,
+              "word": "011"
+            }
+          ],
+          "selected_background": "01",
+          "selected_species_count": 6
+        }
+      },
+      "statement": "Each hypothesis of T1 is an exactly falsifiable predicate with a finite witness: not FIN (Rule 90 light cone), not FF (mis-declared kinematics), not TOT (Rule 110 unresolved pair), not SEP (Rule 184 touching composite shock, and the Rule-110 separation-dependent classification), not FIX (Rule-110 Round-11 growth round)."
+    },
+    {
+      "id": "T6_intrinsic_vs_representation",
+      "label": "proved",
+      "machine_check": {
+        "intrinsic": {
+          "compactness_gap": {
+            "K": 3,
+            "bounded_continuations_per_history": 1,
+            "decidable_from_finite_history": false,
+            "example_history": [
+              1,
+              2,
+              3
+            ],
+            "strictly_increasing_histories": 364,
+            "unbounded_continuations": "infinitely many",
+            "uniformity_requirement": "An unbounded no-go needs a uniform generative scheme: an explicit family {s_k} with a proof for every k (e.g. Rule-90 span=2t+1, Rule-204 k-cell composites) or Koenig's lemma over a finitely branching derivation tree with proofs at every depth; a bounded round scan supplies neither.",
+            "width_bound": 14
+          },
+          "rule0_rule255_argument": "F_0(w)=0 and F_255(w)=1 for every word, so every pure-shift background is uniform and every defect vanishes after one step; no persistent localized subsystem exists at any cap (proved vacuous)",
+          "rule0_rule255_exhaustive": {
+            "0": {
+              "all_configs_map_to_uniform_in_one_step_and_fixed": true,
+              "configs_checked": 256,
+              "ring_width": 8
+            },
+            "255": {
+              "all_configs_map_to_uniform_in_one_step_and_fixed": true,
+              "configs_checked": 256,
+              "ring_width": 8
+            }
+          },
+          "rule184_touching_shock": {
+            "any_foreign": true,
+            "background": "01",
+            "claim": "TOT on declared separated keys does not imply SEP for touching composites; the coverage hypothesis is independent",
+            "declared_separation_table_total": true,
+            "rule": 184,
+            "species_left": "R184-4012e8778d1a",
+            "species_right": "R184-52a8e2e4209f",
+            "touching_offset_witnesses": [
+              {
+                "delta": 1,
+                "final_component_count": 1,
+                "final_defect_count": 82,
+                "interaction_time": 1,
+                "reason": "width_exceeds_span_cap",
+                "ring_width": 128,
+                "span_max": 14,
+                "status": "foreign"
+              },
+              {
+                "delta": 3,
+                "final_component_count": 2,
+                "final_defect_count": 2,
+                "interaction_time": null,
+                "reason": null,
+                "ring_width": 128,
+                "span_max": 14,
+                "status": "free_passthrough"
+              }
+            ]
+          },
+          "rule204_identity_family": {
+            "argument": "F_204(w) = w for every word w, so D_t = D_0 = XOR of one-cell species at the defect anchors for all t; the event-driven description (1 species, q=1, d=0, all pairs free_passthrough) is exact for every configuration and horizon.",
+            "background": "0",
+            "description_with_one_generator_exact": true,
+            "failures": 0,
+            "rows": [
+              {
+                "decomposes_into_k_single_cells": true,
+                "rigid_identity": true,
+                "span": 1,
+                "width": 1
+              },
+              {
+                "decomposes_into_k_single_cells": true,
+                "rigid_identity": true,
+                "span": 2,
+                "width": 2
+              },
+              {
+                "decomposes_into_k_single_cells": true,
+                "rigid_identity": true,
+                "span": 3,
+                "width": 3
+              },
+              {
+                "decomposes_into_k_single_cells": true,
+                "rigid_identity": true,
+                "span": 4,
+                "width": 4
+              },
+              {
+                "decomposes_into_k_single_cells": true,
+                "rigid_identity": true,
+                "span": 5,
+                "width": 5
+              },
+              {
+                "decomposes_into_k_single_cells": true,
+                "rigid_identity": true,
+                "span": 6,
+                "width": 6
+              }
+            ],
+            "rule": 204,
+            "single_generator_width": 1,
+            "widths_tested": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          "rule90_argument": "Rule 90 is additive over GF(2) with A = S_{-1} + S_{+1}; A^{2^m} = S_{-2^m} + S_{+2^m}, so any non-zero finite defect has width >= 2^{m+1} at t = 2^m for large m: no bounded-width rigid defect exists relative to the uniform background (proved)",
+          "rule90_light_cone": {
+            "certificate_accepted": false,
+            "first_exceeds_span_cap": 7,
+            "horizon": 15,
+            "ring_width": 64,
+            "rule": 90,
+            "seed_cell": 32,
+            "span_cap": 14,
+            "span_expected_2t_plus_1": [
+              1,
+              3,
+              5,
+              7,
+              9,
+              11,
+              13,
+              15,
+              17,
+              19,
+              21,
+              23,
+              25,
+              27,
+              29,
+              31
+            ],
+            "span_sequence": [
+              1,
+              3,
+              5,
+              7,
+              9,
+              11,
+              13,
+              15,
+              17,
+              19,
+              21,
+              23,
+              25,
+              27,
+              29,
+              31
+            ],
+            "span_sequence_matches": true,
+            "tuple_simulation_matches": true
+          }
+        },
+        "panel": {
+          "strong_closure": 3,
+          "vacuous": 6,
+          "weak_closure": 1
+        },
+        "representation_witnesses": {
+          "w1_cap_flip_rule110": {
+            "collision_horizon_16": {
+              "collision_horizon": 16,
+              "collision_status_counts": {
+                "free_passthrough": 3
+              },
+              "species_total": 2,
+              "verdict": "strong_closure"
+            },
+            "declared_caps": {
+              "collision_horizon": 64,
+              "collision_status_counts": {
+                "free_passthrough": 2,
+                "unresolved": 1
+              },
+              "q_max": 8,
+              "verdict": "weak_closure"
+            },
+            "mechanism": "the declared horizon decides whether the one genuine interaction is observed at all; the period cap decides whether either species is discovered",
+            "q_max_2": {
+              "q_max": 2,
+              "species_total": 0,
+              "verdict": "vacuous"
+            },
+            "verdict_flipped": true
+          },
+          "w2_background_flip_rule54": {
+            "background_0": {
+              "species_total": 0,
+              "verdict": "vacuous"
+            },
+            "background_00010111": {
+              "generator_count": 2,
+              "species_total": 4,
+              "verdict": "strong_closure"
+            },
+            "background_0011": {
+              "species_total": 0,
+              "verdict": "vacuous"
+            },
+            "mechanism": "the same rule is a no-subsystem universe relative to the uniform background and a strongly closed particle universe relative to its period-8 ether; the background is part of the declared representation",
+            "verdict_flipped": true
+          },
+          "w3_discovery_procedure_rule184": {
+            "mechanism": "the seed-length cap decides which composites are reported as species; the discovered set is representation-dependent while the verdict here is invariant",
+            "seed_len_max_1": {
+              "generator_count": 2,
+              "species_ids": [
+                "R184-4012e8778d1a",
+                "R184-52a8e2e4209f"
+              ],
+              "species_total": 2,
+              "verdict": "strong_closure"
+            },
+            "seed_len_max_4": {
+              "generator_count": 4,
+              "species_ids": [
+                "R184-4012e8778d1a",
+                "R184-52a8e2e4209f",
+                "R184-1387fc43726e",
+                "R184-e5d56bff7ba8",
+                "R184-0a107ff7dbea",
+                "R184-48e7fedbcc05"
+              ],
+              "species_total": 6,
+              "verdict": "strong_closure"
+            },
+            "species_set_changed": true,
+            "verdict_changed": false
+          },
+          "w4_equivalence_reflection_rule204": {
+            "background": "0",
+            "mechanism": "declaring reflection inside the species equivalence merges mirror pairs; the species set and canonical ids change while the closure verdict in this instance does not",
+            "merged_classes": 7,
+            "merged_pairs_or_groups": {
+              "0,1,3": [
+                "R204-7e017bcb8369",
+                "R204-9b41173cecda"
+              ]
+            },
+            "reflection_quotient_declared": true,
+            "rule": 204,
+            "rule_reflection_symmetric": true,
+            "species_count_changed": true,
+            "species_patches": [
+              {
+                "id": "R204-8bca83930bbc",
+                "mirror_patch0": [
+                  0
+                ],
+                "patch0": [
+                  0
+                ]
+              },
+              {
+                "id": "R204-fcce741c2cb9",
+                "mirror_patch0": [
+                  0,
+                  1
+                ],
+                "patch0": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "id": "R204-327523c186e7",
+                "mirror_patch0": [
+                  0,
+                  2
+                ],
+                "patch0": [
+                  0,
+                  2
+                ]
+              },
+              {
+                "id": "R204-7f935fa7a0bf",
+                "mirror_patch0": [
+                  0,
+                  1,
+                  2
+                ],
+                "patch0": [
+                  0,
+                  1,
+                  2
+                ]
+              },
+              {
+                "id": "R204-153e9f071fc2",
+                "mirror_patch0": [
+                  0,
+                  3
+                ],
+                "patch0": [
+                  0,
+                  3
+                ]
+              },
+              {
+                "id": "R204-5da2e1fa2c0b",
+                "mirror_patch0": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "patch0": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              },
+              {
+                "id": "R204-7e017bcb8369",
+                "mirror_patch0": [
+                  0,
+                  1,
+                  3
+                ],
+                "patch0": [
+                  0,
+                  2,
+                  3
+                ]
+              },
+              {
+                "id": "R204-9b41173cecda",
+                "mirror_patch0": [
+                  0,
+                  2,
+                  3
+                ],
+                "patch0": [
+                  0,
+                  1,
+                  3
+                ]
+              }
+            ],
+            "species_total": 8,
+            "verdict_changed": false
+          },
+          "w5_objective_background_selection_rule184": {
+            "declared_objective": "(velocity_class_count, species_count, -p)",
+            "mechanism": "the declared objective selects the alternating background (2 velocity classes, 6 species) even though 001/0001/0111 admit more species (11/17) with a single velocity class; ranking rules by species count alone would select a different universe",
+            "rows": [
+              {
+                "p": 1,
+                "species_count": 5,
+                "velocity_class_count": 1,
+                "word": "0"
+              },
+              {
+                "p": 1,
+                "species_count": 5,
+                "velocity_class_count": 1,
+                "word": "1"
+              },
+              {
+                "p": 2,
+                "species_count": 6,
+                "velocity_class_count": 2,
+                "word": "01"
+              },
+              {
+                "p": 3,
+                "species_count": 11,
+                "velocity_class_count": 1,
+                "word": "001"
+              },
+              {
+                "p": 3,
+                "species_count": 11,
+                "velocity_class_count": 1,
+                "word": "011"
+              }
+            ],
+            "selected_background": "01",
+            "selected_species_count": 6
+          }
+        }
+      },
+      "statement": "Verdicts are properties of a universe TOGETHER with a declared representation eta = (background, equivalence, caps, discovery procedure, objective, readout). Proved representation-independent statements in this lane: Rules 0 and 255 are vacuous; Rule 90 has no bounded-width rigid defect; Rule 204 admits an exact one-generator description with unbounded species census. Verdict flips under a change of representation are witnessed explicitly (caps: Rule 110; background: Rule 54; equivalence: Rule 204; discovery procedure and objective: Rule 184)."
+    },
+    {
+      "id": "T7_growth_witness",
+      "label": "bounded evidence (one round)",
+      "machine_check": {
+        "available": true,
+        "bounded_rounds": 1,
+        "caps": {
+          "arity3_probes": [],
+          "backward_verify_steps": 6,
+          "horizon": 220,
+          "initial_margin": 14,
+          "max_keys": 2000,
+          "pair_domain": "approaching_only",
+          "q_max": 32,
+          "residual_min_checks": 15,
+          "residual_q_max": 30,
+          "residual_span_max": 80,
+          "residual_window": 90,
+          "ring_periods": 70,
+          "separation_scales": [
+            0,
+            1
+          ],
+          "verification_margin": 14,
+          "width_max": 40
+        },
+        "committed_outcome_counts": {
+          "annihilation": 96,
+          "emergent_resolved": 238,
+          "unresolved": 210
+        },
+        "growth_round_observed": true,
+        "input_max_width": 27,
+        "input_species_count": 7,
+        "input_species_widths": [
+          7,
+          12,
+          12,
+          14,
+          14,
+          16,
+          27
+        ],
+        "label": "bounded evidence: one growth round with strictly increasing irreducible width; no unbounded-hierarchy claim",
+        "new_max_width": 38,
+        "new_species": [
+          {
+            "d": -8,
+            "id": "R110-19f59f8ec126",
+            "q": 30,
+            "width": 38
+          },
+          {
+            "d": 0,
+            "id": "R110-3d4e233537d7",
+            "q": 7,
+            "width": 20
+          },
+          {
+            "d": -2,
+            "id": "R110-590cfe045843",
+            "q": 4,
+            "width": 37
+          }
+        ],
+        "new_species_count": 3,
+        "new_species_survive_second_round": false,
+        "outcome_counts": {
+          "annihilation": 96,
+          "emergent_resolved": 238,
+          "unresolved": 210
+        },
+        "path": "experiments/round12_closure_model/data/results.json",
+        "rule": 110,
+        "source_sha256": "69961d93000549f50bb2910dc4fc14e50f2df69bd497e66e4dec90de9b6888bb",
+        "strict_width_increase": true
+      },
+      "statement": "Within declared caps, one strictly growing closure round is certified for Rule 110 using the committed Round-11 table as data: three new canonical species (widths 38, 37, 20) exceed the widest input species (width 27). This is bounded evidence for one hierarchy step, not an unbounded-hierarchy proof."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+# Coordinator working notes — Round 9 (emergent computational structure / CRG)
+
+Goal id: `mxyix18n-ylh23w`. Active goal tasks: `renorm-model`, `renorm-dynamics`, `object-discovery`, `scale-geometry`, `adversarial-novelty`, `verification-synthesis`.
+
+## Wave state (working)
+
+Round-9 brief/lane board committed on `main` at `73744f9`. Twenty isolated worktrees/branches `round9/<lane>` launched in two 12+8 CLI swarms because the pi-subagents core tool was unavailable in the parent session; each worker owns only its lane dir/test and commits in its worktree. Wave-1 lanes:
+
+`renorm-model`, `renorm-compose`, `renorm-additive`, `renorm-nonlinear`, `renorm-frame`, `object-theory`, `object-rule110`, `object-rule184`, `source-audit`, `lean-renorm`, `renorm-bench`, `renorm-spec-adv`, `renorm-horizon`, `renorm-natural-boundaries`, `renorm-selfsimilar`, `object-rule54`, `object-intervention`, `renorm-geometry`, `renorm-adv`, `object-adv`.
+
+Logs: `/tmp/round9_logs/<lane>.log`; exit codes `/tmp/round9_results/<lane>.exit`; prompts `/tmp/round9_prompts/<lane>.md`; runner scripts `/tmp/round9_wave1.sh`, `/tmp/round9_wave1b.sh`; processes `round9-wave1`, `round9-wave1b`.
+
+## Provisional mathematical picture (coordinator scratch; not a claim until lane proof/audit)
+
+Canonical block transducer: width \(w\), state \(x\in\mathrm{GF}(2)^w\), boundary input \(u=(u_L,u_R)\), output current boundary edge pair \(y=(x_0,x_{w-1})\). For radius-one linear rule coefficients \((a,b,c)\) (`a` left, `b` center, `c` right):
+\[
+x_{t+1}=A_w x_t+B_w u_t,\qquad y_t=C_w x_t,
+\]
+where \(A_w\) is tridiagonal with diagonal \(b\), subdiagonal \(a\), superdiagonal \(c\); \(C_w\) has rows \(e_0^T,e_{w-1}^T\). For finite horizon with observations \(t=0,\ldots,T\), states are equivalent iff their difference lies in \(\bigcap_{t=0}^T\ker(C_w A_w^t)\); exact linear quotient dimension \(r(w,T)=\operatorname{rank}(C,CA,\ldots,CA^T)\), state count \(2^{r}\), state bits \(r\) (except w=1 output rank 1).
+
+Coordinator small exact diagnostic suggests (to be verified/proved by lanes, not yet claim):
+- linear parts with \(a=c=0\) (Rules 0/204 and affine complement 255): \(r(w,T)=\min(w,2)\) for \(w\ge2\), 1 for \(w=1\), independent of T → H1 constant.
+- one-sided propagation rules (linear parts 60/102/170/240): \(r(w,T)=\min(w,T+2)\) for \(w\ge2\) (with declared output convention observations 0..T), yielding fixed-T saturation constant in w, log scaling if \(T=\Theta(\log w)\), and linear/boundary-proportional when \(T\ge w\).
+- two-sided Rules 90/150: \(r(w,T)=\min(w,2T+2)\) for \(w\ge2\): two boundary wavefronts advance one cell per step → slope 2; fixed-T saturation; log/linear regimes under horizon scaling; dyadic self-similarity candidates under Frobenius/block renormalization.
+- Spatial merge/compose-minimize: composing minimized subblocks then minimizing globally must equal direct width composite behavior; local product state dimensions can exceed direct exact \(r(kw,T)\); overlap/redundancy removal yields strict compression and scale sequence \(r_k\min(2^k,\alpha T+2)\). This is a candidate exact composition+minimization CRG theorem for additive blocks.
+- Further checks needed for nonlinear rules, fixed-background vs all-states, output conventions, ring/open vs port gluing, and clock/interface accounting.
+
+## Required upcoming integration
+
+- Merge selected lane branches; inspect notes/claims/tests/manifests; reconcile model conventions into one canonical `renorm-model` reference.
+- Ensure at least one complete proved/all-scale theorem or explicit counterexample for `renorm-dynamics` (candidate: exact finite-horizon additive observability theorem + composition/minimization compression and hypothesis regimes/counterexamples).
+- Ensure `object-discovery` has constructive algorithm + exact moving-object certificate (Rule 110/184/54) with sensors/actuators/memory/environment and alternative candidates; `object-theory`/`object-adv`/`object-intervention` supply precise definitions/negative controls.
+- `scale-geometry`: frame/coarse-graining/natural-boundary/effective-geometry exact results.
+- `adversarial-novelty`: independent adversarial lane(s) + source ledger `sources/round9_*`.
+- `verification-synthesis`: integrate all claims via `tools/build_claims.py` with unique Round-9 prefixes, extend `tools/verify_manifests.py`, add `Round9` Lake target if Lean core delivered, update `tools/reproduce.sh` full, `GOAL_SPEC/ASSUMPTIONS/COUNTEREXAMPLES/REFINEMENT/STATUS/README`, write `report_round9.md` with required closing fields, run quick reproduction, push `origin/main`, then evaluate goal tasks/completion with independent auditor.

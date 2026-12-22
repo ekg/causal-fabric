@@ -1,0 +1,4441 @@
+{
+  "command": "python3 -m experiments.round11_spec_adv.run_all",
+  "evidence_type": "read-only audit: exact integer/Boolean/Fraction/GF(p) recomputation, SHA-256 hash checks and schema parsing; no floating point or random sampling",
+  "lane": "round11-spec-adv",
+  "owner": "round11-spec-adv",
+  "round": 11,
+  "scope": {
+    "additional_artifacts": [
+      "sources/round11_claims.tsv",
+      "sources/round11_findings.md",
+      "sources/round11_sources.md",
+      "proofs/lean/Round11.lean",
+      "proofs/lean/round11/claims.tsv",
+      "tests/test_round11_lean.py"
+    ],
+    "lanes_audited": [
+      "round11_vacuum_discovery",
+      "round11_object_discovery",
+      "round11_rule110_catalog",
+      "round11_collisions",
+      "round11_intrinsic_boundaries",
+      "round11_bench",
+      "round11_conserved",
+      "round11_simulator",
+      "round11_rule110_long"
+    ],
+    "read_only": true
+  },
+  "sections": {
+    "axioms": {
+      "claim_discipline": {
+        "round11_bench": {
+          "assumptions_nonempty": true,
+          "evidence_nonempty": true,
+          "rows": 14,
+          "statuses": {
+            "independently reproduced": 1,
+            "proved": 13
+          },
+          "strongest_objection_nonempty": true
+        },
+        "round11_collisions": {
+          "assumptions_nonempty": true,
+          "evidence_nonempty": true,
+          "rows": 11,
+          "statuses": {
+            "proved": 10,
+            "refuted": 1
+          },
+          "strongest_objection_nonempty": true
+        },
+        "round11_conserved": {
+          "assumptions_nonempty": true,
+          "evidence_nonempty": true,
+          "rows": 16,
+          "statuses": {
+            "independently reproduced": 1,
+            "proved": 14,
+            "refuted": 1
+          },
+          "strongest_objection_nonempty": true
+        },
+        "round11_intrinsic_boundaries": {
+          "assumptions_nonempty": true,
+          "evidence_nonempty": true,
+          "rows": 16,
+          "statuses": {
+            "conjectural": 1,
+            "proved": 14,
+            "refuted": 1
+          },
+          "strongest_objection_nonempty": true
+        },
+        "round11_object_discovery": {
+          "assumptions_nonempty": true,
+          "evidence_nonempty": true,
+          "rows": 12,
+          "statuses": {
+            "conjectural": 1,
+            "proved": 11
+          },
+          "strongest_objection_nonempty": true
+        },
+        "round11_rule110_catalog": {
+          "assumptions_nonempty": true,
+          "evidence_nonempty": true,
+          "rows": 15,
+          "statuses": {
+            "conjectural": 1,
+            "independently reproduced": 1,
+            "proved": 10,
+            "refuted": 3
+          },
+          "strongest_objection_nonempty": true
+        },
+        "round11_rule110_long": {
+          "assumptions_nonempty": true,
+          "evidence_nonempty": true,
+          "rows": 12,
+          "statuses": {
+            "independently reproduced": 1,
+            "proved": 11
+          },
+          "strongest_objection_nonempty": true
+        },
+        "round11_simulator": {
+          "assumptions_nonempty": true,
+          "evidence_nonempty": true,
+          "rows": 10,
+          "statuses": {
+            "independently reproduced": 1,
+            "proved": 9
+          },
+          "strongest_objection_nonempty": true
+        },
+        "round11_vacuum_discovery": {
+          "assumptions_nonempty": true,
+          "evidence_nonempty": true,
+          "rows": 12,
+          "statuses": {
+            "conjectural": 1,
+            "independently reproduced": 2,
+            "numerically supported": 1,
+            "proved": 8
+          },
+          "strongest_objection_nonempty": true
+        }
+      },
+      "dangling_source_refs": [],
+      "findings": [
+        {
+          "action": "read as open conjectural extensions, not asserted results",
+          "area": "claim_phrasing",
+          "id": "Q01",
+          "issue": "open extrapolation hypotheses are phrased in affirmative present tense with status conjectural, while the analogous hypothesis in collisions is labelled refuted",
+          "lanes": [
+            "round11_vacuum_discovery",
+            "round11_rule110_catalog",
+            "round11_object_discovery"
+          ],
+          "verdict": "needs_qualification",
+          "witness": {
+            "collisions_11_status": "refuted",
+            "object_discovery_12": "The exact finite results extend to asymptotic ECA object classification ...",
+            "rule110_catalog_15": "The bounded 12-species catalogue is a complete Cook A-H classification ...",
+            "strongest_objection_columns": "all three state finite caps cannot establish the claim",
+            "vacuum_11": "Bounded p<=16 enumeration extends to an asymptotic classification ..."
+          }
+        },
+        {
+          "action": "prediction path verified to perform zero lattice updates; costs reported separately",
+          "area": "scope_no_simulation",
+          "id": "Q02",
+          "issue": "'no intervening spacetime' means the prediction path only; offline certification, direct verification to T_verify and one-period species checks still use exact CA evolution",
+          "lanes": [
+            "round11_rule110_long"
+          ],
+          "verdict": "needs_qualification",
+          "witness": {
+            "direct_verification_cell_steps_used": 1120000,
+            "prediction_path_lattice_updates": 0,
+            "species_cycle_verification_cell_steps": 35000,
+            "table_certification_cell_steps": 5174400
+          }
+        },
+        {
+          "action": "read as finite-table statements; lane explicitly disclaims physical conserved quantities",
+          "area": "conserved_label_scope",
+          "id": "Q03",
+          "issue": "'conserved' is table-relative; no microscopic additive/linear charge or velocity-compatible charge was found for Rules 110/54, and ether-residue sum is vacuous",
+          "lanes": [
+            "round11_conserved"
+          ],
+          "verdict": "needs_qualification",
+          "witness": {
+            "bridges_not_found": [
+              "rule54",
+              "rule110"
+            ],
+            "ether_residue_vacuous": true,
+            "rule110_count_nullity": 3,
+            "rule110_count_velocity_nullity": 0
+          }
+        },
+        {
+          "action": "no representation-free uniqueness claim; read as conditional finite criterion",
+          "area": "intrinsic_terminology",
+          "id": "Q04",
+          "issue": "'intrinsic' criteria are declared objectives relative to a specified background/readout/weight and bounded caps; lane documents gauge and identifiability limits",
+          "lanes": [
+            "round11_intrinsic_boundaries"
+          ],
+          "verdict": "needs_qualification",
+          "witness": {
+            "checks": {
+              "c1_r110_glider_a_rigid_q3_d2": true,
+              "c1_r110_stationary_rigid_q7_d0": true,
+              "c1_r184_rigid_q1_d1": true,
+              "c1_r30_not_localized": true,
+              "c1_r54_rigid_q1_d1": true,
+              "c2_dilation_identity_all": true,
+              "c2_residual_identity_fails_some_k1": true,
+              "c2_residual_identity_k0_all": true,
+              "c3_r184_profile_collision": true,
+              "c3_r54_threshold_gamma_1": true,
+              "gauge_background_phase_ties": true,
+              "gauge_reflection_leading_asymmetric": true,
+              "gauge_reflection_word_equal": true,
+              "gauge_translation_all_shifts": true,
+              "ident_w1_all_widths_leak_zero": true,
+              "ident_w1_anchor_bundling": true,
+              "ident_w2_background_flips_verdict": true,
+              "ident_w5_hull_tie": true,
+              "ident_w8_causal_state_blind": true,
+              "static_beta0_gauge_all_rules": true,
+              "static_collapse_all_rules": true
+            },
+            "open_problem": "deriving intrinsic boundaries without declaring background family, readout, weight and causal depth",
+            "synthesis_status": "conjectural"
+          }
+        },
+        {
+          "action": "no positive novelty claim found; source-audit verdicts are 'partially novel at most' or 'prior'",
+          "area": "novelty_discipline",
+          "id": "Q05",
+          "issue": "novelty wording scan",
+          "lanes": [
+            "round11_vacuum_discovery",
+            "round11_object_discovery",
+            "round11_rule110_catalog",
+            "round11_collisions",
+            "round11_intrinsic_boundaries",
+            "round11_bench",
+            "round11_conserved",
+            "round11_simulator",
+            "round11_rule110_long"
+          ],
+          "verdict": "consistent",
+          "witness": {
+            "conserved_cites_prior_R11_S10": "no novelty is claimed for a glider charge",
+            "novelty_disclaimers": 5,
+            "positive_novelty_flags": 0,
+            "source_audit_verdict_ids": [
+              "C22",
+              "C23",
+              "C24",
+              "C25",
+              "C26",
+              "C27",
+              "C28",
+              "C29"
+            ],
+            "source_audit_verdict_rows": 8
+          }
+        },
+        {
+          "action": "no quantum/SR/field-theory claim in Round-11 lanes",
+          "area": "round10_separation",
+          "id": "Q06",
+          "issue": "quantum / SR / field-theory contamination scan",
+          "lanes": [
+            "round11_vacuum_discovery",
+            "round11_object_discovery",
+            "round11_rule110_catalog",
+            "round11_collisions",
+            "round11_intrinsic_boundaries",
+            "round11_bench",
+            "round11_conserved",
+            "round11_simulator",
+            "round11_rule110_long"
+          ],
+          "verdict": "consistent",
+          "witness": {
+            "hits": 0
+          }
+        }
+      ],
+      "novelty_audit": {
+        "disclaimer_hits": 5,
+        "positive_novelty_claims": [],
+        "source_audit_rows": 33,
+        "source_audit_verdict_rows": [
+          {
+            "claim_prefix": "Verdict (search-based) for Round-11 candidate 1 (rule-derived vacuum/background enumeration): partially novel at most. P",
+            "id": "C22",
+            "status": "conjectural"
+          },
+          {
+            "claim_prefix": "Verdict (search-based) for Round-11 candidate 2 (general bounded object discovery): prior for the discovery concept and ",
+            "id": "C23",
+            "status": "conjectural"
+          },
+          {
+            "claim_prefix": "Verdict (search-based) for Round-11 candidate 3 (Rule-110 species catalogue): prior. Ether p=14, canonical glider shapes",
+            "id": "C24",
+            "status": "conjectural"
+          },
+          {
+            "claim_prefix": "Verdict (search-based) for Round-11 candidate 4 (collision automaton): prior for collision catalogs, pair scattering and",
+            "id": "C25",
+            "status": "conjectural"
+          },
+          {
+            "claim_prefix": "Verdict (search-based) for Round-11 candidate 5 (conserved-law inference): prior for CA conservation laws and specifical",
+            "id": "C26",
+            "status": "conjectural"
+          },
+          {
+            "claim_prefix": "Verdict (search-based) for Round-11 candidate 6 (event-driven simulator / reproduction theorem): partially novel at most",
+            "id": "C27",
+            "status": "conjectural"
+          },
+          {
+            "claim_prefix": "Verdict (search-based) for Round-11 candidate 7 (long-horizon Rule-110 prediction via particle interactions to T>=10^3):",
+            "id": "C28",
+            "status": "conjectural"
+          },
+          {
+            "claim_prefix": "Verdict (search-based) for Round-11 candidate 8 (intrinsic boundary criterion): prior at concept/criterion level (causal",
+            "id": "C29",
+            "status": "conjectural"
+          }
+        ]
+      },
+      "overclaim_scan": {
+        "adjudicated_overclaims": 0,
+        "adjudications": [
+          {
+            "adjudication": "not_an_overclaim",
+            "file": "notes.md",
+            "lane": "round11_intrinsic_boundaries",
+            "line": 105,
+            "pattern": "intrinsic boundary",
+            "reason": "technical name of the declared C1/C2/C3 criterion; lane documents representation/gauge dependence and identifiability limits"
+          },
+          {
+            "adjudication": "not_an_overclaim",
+            "file": "notes.md",
+            "lane": "round11_rule110_long",
+            "line": 344,
+            "pattern": "all gliders",
+            "reason": "sentence fragment inside an explicit non-claim or negative statement"
+          }
+        ],
+        "candidate_overclaims": 2,
+        "negated_matches": 11,
+        "pattern_matches": 13
+      },
+      "round10_contamination_scan": {
+        "hits": [],
+        "physical_claim_hits": 0,
+        "terms": [
+          "quantum",
+          "lorentz",
+          "special relativity",
+          "relativistic",
+          "dirac",
+          "planck",
+          "qft",
+          "field theory",
+          "hilbert space",
+          "born rule",
+          "clifford",
+          "speed of light"
+        ]
+      },
+      "universal_proved_adjudications": [
+        {
+          "adjudication": "not_an_overclaim",
+          "claim_prefix": "Over all integer period-q window schedules with drift d per period, the exact minimal moving-window width equals the maximum per-phase defect span; the catalogu",
+          "id": "03",
+          "lane": "round11_rule110_catalog",
+          "reason": "structural proof over all integer period-q schedules in notes 4.1; not a bounded scan"
+        },
+        {
+          "adjudication": "not_an_overclaim",
+          "claim_prefix": "Causal states are strictly coarser than the past word and blind to defects inside the fibre: for every rule and k in {1,2} the fibre of the background past word",
+          "id": "IB-15",
+          "lane": "round11_intrinsic_boundaries",
+          "reason": "quantified over the four declared presentation rules and full past-word quotient 4k+1<=9; finite exhaustive, not asymptotic"
+        },
+        {
+          "adjudication": "not_an_overclaim",
+          "claim_prefix": "The lane manifest records exact SHA-256 hashes for data/results.json and every owned source, notes, claims and test file, and the lane command is python3 -m exp",
+          "id": "BENCH-13",
+          "lane": "round11_bench",
+          "reason": "manifest hash statement verified by this audit (0 contract violations); not a mathematical universal"
+        },
+        {
+          "adjudication": "not_an_overclaim",
+          "claim_prefix": "The tail after prelude final time 345 is exactly recurrent: two R110-S06 defects satisfy X_{t+3}=shift_2(X_t) with direct recurrence 153 checks 0 failures and p",
+          "id": "07",
+          "lane": "round11_rule110_long",
+          "reason": "recurrence for the specific declared configuration with 153 direct checks plus determinism induction; claim 09 disclaims universality"
+        }
+      ],
+      "universal_proved_candidates": [
+        {
+          "claim_prefix": "Over all integer period-q window schedules with drift d per period, the exact minimal moving-window width equals the maximum per-phase defect span; the catalogu",
+          "id": "03",
+          "lane": "round11_rule110_catalog"
+        },
+        {
+          "claim_prefix": "Causal states are strictly coarser than the past word and blind to defects inside the fibre: for every rule and k in {1,2} the fibre of the background past word",
+          "id": "IB-15",
+          "lane": "round11_intrinsic_boundaries"
+        },
+        {
+          "claim_prefix": "The lane manifest records exact SHA-256 hashes for data/results.json and every owned source, notes, claims and test file, and the lane command is python3 -m exp",
+          "id": "BENCH-13",
+          "lane": "round11_bench"
+        },
+        {
+          "claim_prefix": "The tail after prelude final time 345 is exactly recurrent: two R110-S06 defects satisfy X_{t+3}=shift_2(X_t) with direct recurrence 153 checks 0 failures and p",
+          "id": "07",
+          "lane": "round11_rule110_long"
+        }
+      ]
+    },
+    "conventions": {
+      "convention_gaps": [
+        {
+          "field": "ether_signed_shift",
+          "id": "G01",
+          "issue": "signed representative of the ether shift s is not reported by these lanes (raw s=10 only)",
+          "lanes": [
+            "round11_collisions",
+            "round11_intrinsic_boundaries",
+            "round11_simulator"
+          ],
+          "verdict": "needs_qualification",
+          "witness": {
+            "non_reporters": {
+              "round11_collisions": 10,
+              "round11_intrinsic_boundaries": 10,
+              "round11_simulator": 10
+            },
+            "signed_reporters": {
+              "round11_bench": -4,
+              "round11_object_discovery": -4,
+              "round11_rule110_catalog": -4,
+              "round11_rule110_long": -4,
+              "round11_vacuum_discovery": -4
+            },
+            "signed_value": -4
+          }
+        }
+      ],
+      "declaration_table": {
+        "round11_bench": {
+          "arithmetic_field": {
+            "anchor_found": "nofloatingpoint",
+            "applicable": true,
+            "declared": true,
+            "value": "exact integer/Boolean enumeration + deterministic LCG; no floating point"
+          },
+          "bit_order_ring": {
+            "anchor_found": "cell0leftmost",
+            "applicable": true,
+            "declared": true,
+            "value": "cell i=bit i; cell 0 leftmost; shift_s(w)[i]=w[(i-s) mod n]"
+          },
+          "caps": {
+            "anchor_found": "pmax",
+            "applicable": true,
+            "declared": true,
+            "value": "pure-shift p<=14; object q<=12,span<=14,horizon 30; collision q<=8,T=48; transducer q<=3,w<=8"
+          },
+          "causal_interface": {
+            "anchor_found": "backwardcone",
+            "applicable": true,
+            "declared": true,
+            "value": "block-step state=window word; input=2q exterior causal-cone bits"
+          },
+          "ether_signed_shift": {
+            "anchor_found": "(-p/2,p/2]",
+            "applicable": true,
+            "declared": true,
+            "value": "background_pure_shift reports raw s and signed s; block_shift q,d"
+          },
+          "ether_velocity": {
+            "anchor_found": "etherresidue",
+            "applicable": true,
+            "declared": true,
+            "value": "ether-frame velocity (d-(q/block_q)*block_d)/q; phase_locked iff displacement 0 mod p"
+          },
+          "lab_velocity": {
+            "anchor_found": "labvelocity",
+            "applicable": true,
+            "declared": true,
+            "value": "lab velocity d/q"
+          },
+          "moving_window": {
+            "anchor_found": "movingwindow",
+            "applicable": true,
+            "declared": true,
+            "value": "W_t=[a_t,a_t+w-1] periodic schedule of block q and displacement d"
+          },
+          "object_certificate": {
+            "anchor_found": "rigiddefect",
+            "applicable": true,
+            "declared": true,
+            "value": "D_{t+q}=shift_d(D_t) AND X_{t+q}=shift_d(X_t), nonempty defect, cyclic span<=span_max"
+          },
+          "rule_convention": {
+            "anchor_found": "f_r(l,c,h)=(r>>(4*l+2*c+h))&1",
+            "applicable": true,
+            "declared": true,
+            "value": "f_R(l,c,h)=(R>>(4*l+2*c+h))&1"
+          },
+          "shift_convention": {
+            "anchor_found": "(i-s)mod",
+            "applicable": true,
+            "declared": true,
+            "value": "shift_s(w)[i]=w[(i-s) mod n]"
+          }
+        },
+        "round11_collisions": {
+          "arithmetic_field": {
+            "anchor_found": "nofloatingpoint",
+            "applicable": true,
+            "declared": true,
+            "value": "exact integer/Boolean + SHA-256"
+          },
+          "bit_order_ring": {
+            "anchor_found": "cell0leftmost",
+            "applicable": true,
+            "declared": true,
+            "value": "cell i=bit i; cell 0 leftmost; x'[i]=f(x[i-1],x[i],x[i+1]) mod N"
+          },
+          "caps": {
+            "anchor_found": "p_max",
+            "applicable": true,
+            "declared": true,
+            "value": "p<=14,L<=14 for Rule110; collision T=220; ring 980; species q<=30,width<=40"
+          },
+          "causal_interface": {
+            "anchor_found": null,
+            "applicable": false,
+            "declared": false,
+            "value": "not declared (collision catalog only)"
+          },
+          "ether_signed_shift": {
+            "anchor_found": null,
+            "applicable": true,
+            "declared": false,
+            "value": "s=10 raw for Rule 110 ether"
+          },
+          "ether_velocity": {
+            "anchor_found": "ether-frameresidue",
+            "applicable": true,
+            "declared": true,
+            "value": "ether residue (e-s*q) mod p for pure-shift backgrounds"
+          },
+          "lab_velocity": {
+            "anchor_found": "labvelocity",
+            "applicable": true,
+            "declared": true,
+            "value": "lab velocity e/q"
+          },
+          "moving_window": {
+            "anchor_found": "d_{t+q}=shift",
+            "applicable": true,
+            "declared": true,
+            "value": "rigid defect D_{t+q}=shift_e(D_t); anchor residues modulo p"
+          },
+          "object_certificate": {
+            "anchor_found": "rigiddefect",
+            "applicable": true,
+            "declared": true,
+            "value": "rigid defect D_{t+q}=shift_e(D_t); minimal (q,e) and canonical shape cycle"
+          },
+          "rule_convention": {
+            "anchor_found": "f_r(l,c,h)=(r>>(4*l+2*c+h))&1",
+            "applicable": true,
+            "declared": true,
+            "value": "f_R(l,c,h)=(R>>(4*l+2*c+h))&1"
+          },
+          "shift_convention": {
+            "anchor_found": "(i-s)mod",
+            "applicable": true,
+            "declared": true,
+            "value": "shift_s(w)[i]=w[(i-s) mod p]"
+          }
+        },
+        "round11_conserved": {
+          "arithmetic_field": {
+            "anchor_found": "nofloatingpoint",
+            "applicable": true,
+            "declared": true,
+            "value": "exact integer, GF(2), GF(p), rational Fraction; no floating point/SVD"
+          },
+          "bit_order_ring": {
+            "anchor_found": "cell0leftmost",
+            "applicable": true,
+            "declared": true,
+            "value": "cell i=bit i; cell 0 leftmost; x'[i]=f(x[i-1],x[i],x[i+1]) mod N"
+          },
+          "caps": {
+            "anchor_found": "caps",
+            "applicable": true,
+            "declared": true,
+            "value": "GF2 linear n=3..12; local additive support<=6; modular primes 2,3,5,7"
+          },
+          "causal_interface": {
+            "anchor_found": null,
+            "applicable": false,
+            "declared": false,
+            "value": "not declared (conservation analysis only)"
+          },
+          "ether_signed_shift": {
+            "anchor_found": "(-p/2,p/2]",
+            "applicable": true,
+            "declared": true,
+            "value": "signed residue representative in (-p/2,p/2]"
+          },
+          "ether_velocity": {
+            "anchor_found": "ether-frameresidue",
+            "applicable": true,
+            "declared": true,
+            "value": "ether residue (e-s*q) mod p; ether-frame velocity sum uses v-s"
+          },
+          "lab_velocity": {
+            "anchor_found": "labvelocity",
+            "applicable": true,
+            "declared": true,
+            "value": "exact rational e/q"
+          },
+          "moving_window": {
+            "anchor_found": null,
+            "applicable": false,
+            "declared": false,
+            "value": "not a discovery lane; parses merged species/collision tables"
+          },
+          "object_certificate": {
+            "anchor_found": null,
+            "applicable": false,
+            "declared": false,
+            "value": "uses merged rigid species and collision tables"
+          },
+          "rule_convention": {
+            "anchor_found": "f_r(l,c,h)=(r>>(4*l+2*c+h))&1",
+            "applicable": true,
+            "declared": true,
+            "value": "f_R(l,c,h)=(R>>(4*l+2*c+h))&1"
+          },
+          "shift_convention": {
+            "anchor_found": "(i-s)mod",
+            "applicable": true,
+            "declared": true,
+            "value": "shift_s(w)[i]=w[(i-s) mod p]"
+          }
+        },
+        "round11_intrinsic_boundaries": {
+          "arithmetic_field": {
+            "anchor_found": "nofloatingpoint",
+            "applicable": true,
+            "declared": true,
+            "value": "exact integer/Boolean/Fraction + SHA-256"
+          },
+          "bit_order_ring": {
+            "anchor_found": "cell0leftmost",
+            "applicable": true,
+            "declared": true,
+            "value": "cell i=bit i; cell 0 leftmost; ring N; zero-padded open chain for C3 static"
+          },
+          "caps": {
+            "anchor_found": "p_max",
+            "applicable": true,
+            "declared": true,
+            "value": "background p<=14,L<=14; C1 width<=16,q<=8,|d|<=4,c1 checks>=2; C3 width<=8, entries<=262144"
+          },
+          "causal_interface": {
+            "anchor_found": "backwardcone",
+            "applicable": true,
+            "declared": true,
+            "value": "input 2q external conic cells; readout=window word or edge ports"
+          },
+          "ether_signed_shift": {
+            "anchor_found": null,
+            "applicable": true,
+            "declared": false,
+            "value": "Rule 110 ether p=14,s=10,L=7 (raw s only); Rule54 general cycle"
+          },
+          "ether_velocity": {
+            "anchor_found": "ether-frameresidue",
+            "applicable": true,
+            "declared": true,
+            "value": "residue (d-s*q) mod p"
+          },
+          "lab_velocity": {
+            "anchor_found": "labvelocity",
+            "applicable": true,
+            "declared": true,
+            "value": "block-time lab_velocity d/q"
+          },
+          "moving_window": {
+            "anchor_found": "movingwindow",
+            "applicable": true,
+            "declared": true,
+            "value": "block-time moving frame (w,q,d); state=window word; readout options word/edge/leading/trailing"
+          },
+          "object_certificate": {
+            "anchor_found": "rigidity",
+            "applicable": true,
+            "declared": true,
+            "value": "C1 symmetry-defect component; hull widths; rigid (q,d); C2 causal state depth k"
+          },
+          "rule_convention": {
+            "anchor_found": "f_r(l,c,h)=(r>>(4*l+2*c+h))&1",
+            "applicable": true,
+            "declared": true,
+            "value": "f_R(l,c,h)=(R>>(4*l+2*c+h))&1"
+          },
+          "shift_convention": {
+            "anchor_found": "(i-s)mod",
+            "applicable": true,
+            "declared": true,
+            "value": "shift_s(w)[i]=w[(i-s) mod p]"
+          }
+        },
+        "round11_object_discovery": {
+          "arithmetic_field": {
+            "anchor_found": "nofloatingpoint",
+            "applicable": true,
+            "declared": true,
+            "value": "exact integer/Boolean/rational + SHA-256; no floating point"
+          },
+          "bit_order_ring": {
+            "anchor_found": "cell0leftmost",
+            "applicable": true,
+            "declared": true,
+            "value": "cell i=bit i; cell 0 leftmost; ring N multiple of p, target 168; open cone shrink"
+          },
+          "caps": {
+            "anchor_found": "p_max",
+            "applicable": true,
+            "declared": true,
+            "value": "p<=14,L<=10,T=30,span<=24,q<=4,seed_len<=4,ring 168"
+          },
+          "causal_interface": {
+            "anchor_found": "backwardcone",
+            "applicable": true,
+            "declared": true,
+            "value": "block of q steps: 2q exterior backward-cone bits; readout window word"
+          },
+          "ether_signed_shift": {
+            "anchor_found": "(-p/2,p/2]",
+            "applicable": true,
+            "declared": true,
+            "value": "s_raw 0..p-1 and s_signed in (-p/2,p/2]"
+          },
+          "ether_velocity": {
+            "anchor_found": "ether-frameresidue",
+            "applicable": true,
+            "declared": true,
+            "value": "residue (d-s*q) mod p; ether_velocity_raw=-28/3 and ether_velocity_signed=14/3 for Rule 110 glider"
+          },
+          "lab_velocity": {
+            "anchor_found": "labvelocity",
+            "applicable": true,
+            "declared": true,
+            "value": "d/q cells per lab step (right positive)"
+          },
+          "moving_window": {
+            "anchor_found": "movingwindow",
+            "applicable": true,
+            "declared": true,
+            "value": "W_t=[a_0+floor(d*t/q), +w-1]; exact moving-window certificate"
+          },
+          "object_certificate": {
+            "anchor_found": "rigiddefect",
+            "applicable": true,
+            "declared": true,
+            "value": "D_{t+q}=shift_d(D_t) rigid defect with containment, localization, periodicity checks"
+          },
+          "rule_convention": {
+            "anchor_found": "f_r(l,c,h)=(r>>(4*l+2*c+h))&1",
+            "applicable": true,
+            "declared": true,
+            "value": "f_R(l,c,h)=(R>>(4*l+2*c+h))&1"
+          },
+          "shift_convention": {
+            "anchor_found": "(i-s)mod",
+            "applicable": true,
+            "declared": true,
+            "value": "shift_s(w)[i]=w[(i-s) mod p]"
+          }
+        },
+        "round11_rule110_catalog": {
+          "arithmetic_field": {
+            "anchor_found": "nofloatingpoint",
+            "applicable": true,
+            "declared": true,
+            "value": "exact integer/Boolean + SHA-256; no floating point"
+          },
+          "bit_order_ring": {
+            "anchor_found": "cell0leftmost",
+            "applicable": true,
+            "declared": true,
+            "value": "cell i=bit i; cell 0 leftmost; ring 1120"
+          },
+          "caps": {
+            "anchor_found": "p_max",
+            "applicable": true,
+            "declared": true,
+            "value": "p<=16,L<=8,T<=50,span<=16,q<=24,interfaces state cap 250000"
+          },
+          "causal_interface": {
+            "anchor_found": "backwardcone",
+            "applicable": true,
+            "declared": true,
+            "value": "per step: row on (backward cone of W_{t+1}) minus W_t; n_L=max(0,1-Delta), n_R=max(0,1+Delta)"
+          },
+          "ether_signed_shift": {
+            "anchor_found": "(-p/2,p/2]",
+            "applicable": true,
+            "declared": true,
+            "value": "p=14, s=10, signed -4, L=7"
+          },
+          "ether_velocity": {
+            "anchor_found": "ether-frameresidue",
+            "applicable": true,
+            "declared": true,
+            "value": "raw displacement d-s*q=-28, residue mod p=0, lifted velocity 0"
+          },
+          "lab_velocity": {
+            "anchor_found": "labvelocity",
+            "applicable": true,
+            "declared": true,
+            "value": "exact rational d/q; ten species 2/3, two species 0"
+          },
+          "moving_window": {
+            "anchor_found": "movingwindow",
+            "applicable": true,
+            "declared": true,
+            "value": "periodic schedule offsets c_r with c_0=0; minimal periodic width = max phase span; balanced linear increments in {floor(d/q),ceil(d/q)}"
+          },
+          "object_certificate": {
+            "anchor_found": "rigiddefect",
+            "applicable": true,
+            "declared": true,
+            "value": "D_{t+q}=shift_d D_t; X_{t+q}=shift_d X_t when phase-locked"
+          },
+          "rule_convention": {
+            "anchor_found": "f_r(l,c,h)=(r>>(4*l+2*c+h))&1",
+            "applicable": true,
+            "declared": true,
+            "value": "f_R(l,c,h)=(R>>(4*l+2*c+h))&1"
+          },
+          "shift_convention": {
+            "anchor_found": "(i-s)mod",
+            "applicable": true,
+            "declared": true,
+            "value": "shift_s[i]=x[(i-s) mod n]"
+          }
+        },
+        "round11_rule110_long": {
+          "arithmetic_field": {
+            "anchor_found": "nofloatingpoint",
+            "applicable": true,
+            "declared": true,
+            "value": "exact integer/Boolean + SHA-256; no floating point/SVD"
+          },
+          "bit_order_ring": {
+            "anchor_found": "cell0leftmost",
+            "applicable": true,
+            "declared": true,
+            "value": "cell i=bit i; cell 0 leftmost; ring N=2240"
+          },
+          "caps": {
+            "anchor_found": "caps",
+            "applicable": true,
+            "declared": true,
+            "value": "T_declared=100000,T_verify=500,ring 2240,scattering entries 24,separation 60..218"
+          },
+          "causal_interface": {
+            "anchor_found": null,
+            "applicable": false,
+            "declared": false,
+            "value": "not declared; event schedule from collision-table onset"
+          },
+          "ether_signed_shift": {
+            "anchor_found": "signed-4",
+            "applicable": true,
+            "declared": true,
+            "value": "background p=14,s=10,L=7"
+          },
+          "ether_velocity": {
+            "anchor_found": "ether-frameresidue",
+            "applicable": true,
+            "declared": true,
+            "value": "ether_frame_residue_mod_p (e-s*q) mod p; ether_frame_signed_velocity (e-s*q)/q"
+          },
+          "lab_velocity": {
+            "anchor_found": "labvelocity",
+            "applicable": true,
+            "declared": true,
+            "value": "lab_velocity e/q cells per step"
+          },
+          "moving_window": {
+            "anchor_found": "d_{t+q}=shift",
+            "applicable": true,
+            "declared": true,
+            "value": "species kinematics phase/anchor advance; certified collision patch at declared onset (no explicit W_t formula; inherits catalog windows)"
+          },
+          "object_certificate": {
+            "anchor_found": "d_{t+q}=shift",
+            "applicable": true,
+            "declared": true,
+            "value": "declared initial particles with alignments; certified one-period species cycle"
+          },
+          "rule_convention": {
+            "anchor_found": "f_r(l,c,h)=(r>>(4*l+2*c+h))&1",
+            "applicable": true,
+            "declared": true,
+            "value": "f_R(l,c,h)=(R>>(4*l+2*c+h))&1; R=110"
+          },
+          "shift_convention": {
+            "anchor_found": "(i-s)mod",
+            "applicable": true,
+            "declared": true,
+            "value": "shift_s(w)[i]=w[(i-s) mod n]"
+          }
+        },
+        "round11_simulator": {
+          "arithmetic_field": {
+            "anchor_found": "nofloatingpoint",
+            "applicable": true,
+            "declared": true,
+            "value": "exact integer/Boolean/rational + SHA-256"
+          },
+          "bit_order_ring": {
+            "anchor_found": "cell0leftmost",
+            "applicable": true,
+            "declared": true,
+            "value": "cell i=bit i; cell 0 leftmost; ring N"
+          },
+          "caps": {
+            "anchor_found": "caps",
+            "applicable": true,
+            "declared": true,
+            "value": "max_horizon 2000; max_events 64; max_particles 16; min_ring_size 448/64/32"
+          },
+          "causal_interface": {
+            "anchor_found": null,
+            "applicable": false,
+            "declared": false,
+            "value": "not declared; reaction onset time t_onset plus declared settle_lag"
+          },
+          "ether_signed_shift": {
+            "anchor_found": null,
+            "applicable": true,
+            "declared": false,
+            "value": "pure-shift frame anchor=lab_anchor-s*t; general cycle lab coordinates"
+          },
+          "ether_velocity": {
+            "anchor_found": "frameanchor=lab_anchor-s",
+            "applicable": true,
+            "declared": true,
+            "value": "phase-locked residue modulo p in frame coordinates"
+          },
+          "lab_velocity": {
+            "anchor_found": "labvelocity",
+            "applicable": true,
+            "declared": true,
+            "value": "closed-form integer kinematics per species"
+          },
+          "moving_window": {
+            "anchor_found": null,
+            "applicable": false,
+            "declared": false,
+            "value": "not a moving-window lane; event-driven particle records (species, phase, frame_pos) with collision lookup"
+          },
+          "object_certificate": {
+            "anchor_found": "free_flow",
+            "applicable": true,
+            "declared": true,
+            "value": "compiled catalog entries and free-flow certificates"
+          },
+          "rule_convention": {
+            "anchor_found": "f_r(l,c,h)=(r>>(4*l+2*c+h))&1",
+            "applicable": true,
+            "declared": true,
+            "value": "f_R(l,c,h)=(R>>(4*l+2*c+h))&1"
+          },
+          "shift_convention": {
+            "anchor_found": "(i-s)mod",
+            "applicable": true,
+            "declared": true,
+            "value": "shift_s(w)[i]=w[(i-s) mod p]"
+          }
+        },
+        "round11_vacuum_discovery": {
+          "arithmetic_field": {
+            "anchor_found": "nofloatingpoint",
+            "applicable": true,
+            "declared": true,
+            "value": "exact integer / Boolean enumeration + SHA-256"
+          },
+          "bit_order_ring": {
+            "anchor_found": "cell0leftmost",
+            "applicable": true,
+            "declared": true,
+            "value": "cell i=bit i; cell 0 leftmost; synchronous ring radius 1"
+          },
+          "caps": {
+            "anchor_found": "p_max",
+            "applicable": true,
+            "declared": true,
+            "value": "p_max=16; basin rings n<=14; LCG horizon 160; seed 20261101"
+          },
+          "causal_interface": {
+            "anchor_found": null,
+            "applicable": false,
+            "declared": false,
+            "value": "not applicable (background census)"
+          },
+          "ether_signed_shift": {
+            "anchor_found": "(-p/2,p/2]",
+            "applicable": true,
+            "declared": true,
+            "value": "classification by least shift return (q,d): fixed q=1,d=0; shift_ether q=1,d!=0; general q>1; s raw 0..p-1 and signed (-p/2,p/2]"
+          },
+          "ether_velocity": {
+            "anchor_found": null,
+            "applicable": false,
+            "declared": false,
+            "value": "not used as velocity; shift return (q,d) with L=q*p/gcd(p,d) formula only"
+          },
+          "lab_velocity": {
+            "anchor_found": null,
+            "applicable": false,
+            "declared": false,
+            "value": "not used (backgrounds only); displacement d per q steps reported"
+          },
+          "moving_window": {
+            "anchor_found": null,
+            "applicable": false,
+            "declared": false,
+            "value": "not applicable (background census)"
+          },
+          "object_certificate": {
+            "anchor_found": "free-flow",
+            "applicable": false,
+            "declared": false,
+            "value": "not applicable (background census)"
+          },
+          "rule_convention": {
+            "anchor_found": "f_r(l,c,h)=(r>>(4*l+2*c+h))&1",
+            "applicable": true,
+            "declared": true,
+            "value": "f_R(l,c,h)=(R>>(4*l+2*c+h))&1; R in 0..255"
+          },
+          "shift_convention": {
+            "anchor_found": "(i-s)mod",
+            "applicable": true,
+            "declared": true,
+            "value": "shift_s[i]=x[(i-s) mod p]"
+          }
+        }
+      },
+      "fields": [
+        "rule_convention",
+        "bit_order_ring",
+        "shift_convention",
+        "ether_signed_shift",
+        "lab_velocity",
+        "ether_velocity",
+        "moving_window",
+        "causal_interface",
+        "object_certificate",
+        "caps",
+        "arithmetic_field"
+      ],
+      "missing_or_undeclared_fields": [
+        "round11_collisions:ether_signed_shift",
+        "round11_intrinsic_boundaries:ether_signed_shift",
+        "round11_simulator:ether_signed_shift"
+      ],
+      "not_applicable_fields": [
+        "round11_vacuum_discovery:lab_velocity",
+        "round11_vacuum_discovery:ether_velocity",
+        "round11_vacuum_discovery:moving_window",
+        "round11_vacuum_discovery:causal_interface",
+        "round11_vacuum_discovery:object_certificate",
+        "round11_collisions:causal_interface",
+        "round11_conserved:moving_window",
+        "round11_conserved:causal_interface",
+        "round11_conserved:object_certificate",
+        "round11_simulator:moving_window",
+        "round11_simulator:causal_interface",
+        "round11_rule110_long:causal_interface"
+      ],
+      "witness_counts": {
+        "consistent": 9,
+        "needs_qualification": 7
+      },
+      "witnesses": [
+        {
+          "id": "W01",
+          "issue": "ECA rule convention across all lanes",
+          "lanes": [
+            "round11_vacuum_discovery",
+            "round11_object_discovery",
+            "round11_rule110_catalog",
+            "round11_collisions",
+            "round11_intrinsic_boundaries",
+            "round11_bench",
+            "round11_conserved",
+            "round11_simulator",
+            "round11_rule110_long"
+          ],
+          "note": "all nine lanes declare f_R(l,c,h)=(R>>(4*l+2*c+h))&1",
+          "verdict": "consistent",
+          "witness": {
+            "f_110(0,0,0)": 0,
+            "f_110(1,1,1)": 0,
+            "f_184(1,0,1)": 1,
+            "f_54(0,0,1)": 1
+          }
+        },
+        {
+          "id": "W02",
+          "issue": "bit order and ring update (cell i = bit i, cell 0 leftmost)",
+          "lanes": [
+            "round11_vacuum_discovery",
+            "round11_object_discovery",
+            "round11_rule110_catalog",
+            "round11_collisions",
+            "round11_intrinsic_boundaries",
+            "round11_bench",
+            "round11_conserved",
+            "round11_simulator",
+            "round11_rule110_long"
+          ],
+          "verdict": "consistent",
+          "witness": {
+            "F_110_equals_shift_10": true,
+            "fastpath_vs_slow_rule110": true,
+            "word": "00010011011111"
+          }
+        },
+        {
+          "id": "W03",
+          "issue": "ring shift_s sign and raw vs signed representative",
+          "lanes": [
+            "round11_vacuum_discovery",
+            "round11_collisions",
+            "round11_rule110_catalog",
+            "round11_rule110_long",
+            "round11_bench"
+          ],
+          "verdict": "consistent",
+          "witness": {
+            "L": 7,
+            "all_lanes_report_same_p_s_L": true,
+            "lane_p_s_L_claims": {
+              "bench": [
+                14,
+                10,
+                7
+              ],
+              "catalog": [
+                14,
+                10,
+                7
+              ],
+              "collisions": [
+                14,
+                10,
+                7
+              ],
+              "long": [
+                14,
+                10,
+                7
+              ],
+              "vacuum": [
+                14,
+                10,
+                7
+              ]
+            },
+            "p": 14,
+            "phase_formula_checks": 98,
+            "s_raw": 10,
+            "s_signed": -4,
+            "word": "00010011011111"
+          }
+        },
+        {
+          "id": "W04",
+          "issue": "ether phase and time-origin conventions (canonical rotations vs discovery t0)",
+          "lanes": [
+            "round11_vacuum_discovery",
+            "round11_collisions",
+            "round11_rule110_catalog",
+            "round11_object_discovery",
+            "round11_rule110_long"
+          ],
+          "note": "time origins differ by declared phase rotations; alignment residues and shape cycles agree after rotation",
+          "verdict": "consistent",
+          "witness": {
+            "all_alignment_residues_match": true,
+            "catalog_S01_canonical_t": 2,
+            "catalog_S05_matches_collisions_R110_S06_shape_cycle": true,
+            "long_initial_alignment_checks": [
+              {
+                "anchor_mod_14": 12,
+                "expected_residue": 12,
+                "id": 0,
+                "ok": true,
+                "phase": 1,
+                "species": "R110-S06"
+              },
+              {
+                "anchor_mod_14": 12,
+                "expected_residue": 12,
+                "id": 1,
+                "ok": true,
+                "phase": 1,
+                "species": "R110-S06"
+              },
+              {
+                "anchor_mod_14": 9,
+                "expected_residue": 9,
+                "id": 2,
+                "ok": true,
+                "phase": 3,
+                "species": "R110-S01"
+              },
+              {
+                "anchor_mod_14": 12,
+                "expected_residue": 12,
+                "id": 3,
+                "ok": true,
+                "phase": 1,
+                "species": "R110-S06"
+              },
+              {
+                "anchor_mod_14": 9,
+                "expected_residue": 9,
+                "id": 4,
+                "ok": true,
+                "phase": 3,
+                "species": "R110-S01"
+              },
+              {
+                "anchor_mod_14": 12,
+                "expected_residue": 12,
+                "id": 5,
+                "ok": true,
+                "phase": 1,
+                "species": "R110-S06"
+              },
+              {
+                "anchor_mod_14": 4,
+                "expected_residue": 4,
+                "id": 6,
+                "ok": true,
+                "phase": 0,
+                "species": "R110-S06"
+              },
+              {
+                "anchor_mod_14": 4,
+                "expected_residue": 4,
+                "id": 7,
+                "ok": true,
+                "phase": 2,
+                "species": "R110-S01"
+              }
+            ]
+          }
+        },
+        {
+          "id": "W05",
+          "issue": "lab-frame vs ether-frame velocity definitions and representative of s",
+          "lanes": [
+            "round11_object_discovery",
+            "round11_rule110_catalog",
+            "round11_rule110_long",
+            "round11_bench",
+            "round11_collisions",
+            "round11_conserved"
+          ],
+          "note": "lab velocity d/q is unique; (d-s*q) mod p is representative-independent; the signed ether-frame velocity (d-s*q)/q changes by p=14 cells/step between s_raw=10 (-28/3) and s_signed=-4 (+14/3), both reported by object_discovery; any cross-lane use must fix the shift representative",
+          "verdict": "needs_qualification",
+          "witness": {
+            "long_horizon_R110_S06": {
+              "e": 2,
+              "ether_frame_residue_mod_p": 0,
+              "q": 3
+            },
+            "object_discovery_Rule110_certificate": {
+              "d": 2,
+              "ether_displacement_raw_num": -28,
+              "ether_displacement_signed_num": 14,
+              "ether_velocity_raw": "-28/3",
+              "ether_velocity_signed": "14/3",
+              "q": 3,
+              "residue_mod_p": 0
+            },
+            "signed_minus_raw_cells_per_step": 14
+          }
+        },
+        {
+          "id": "W06",
+          "issue": "species identifier namespace collision across lanes",
+          "lanes": [
+            "round11_collisions",
+            "round11_rule110_catalog",
+            "round11_rule110_long",
+            "round11_simulator"
+          ],
+          "note": "same bare species string R110-S01 denotes different objects in collisions and rule110_catalog; only long-horizon carries an explicit catalogue_cross_reference",
+          "verdict": "needs_qualification",
+          "witness": {
+            "R110-S01_collisions": {
+              "defect_width": 27,
+              "e": -2,
+              "lab_velocity": "-1/2",
+              "q": 4
+            },
+            "R110-S06_collisions_maps_to_catalog_S05": {
+              "catalog": {
+                "d": 2,
+                "id": "S05",
+                "q": 3,
+                "width": 12
+              },
+              "collisions": {
+                "e": 2,
+                "q": 3,
+                "width": 12
+              },
+              "long_catalogue_cross_reference": {
+                "catalog_id": "S05",
+                "d": 2,
+                "min_window_width_balanced": 12,
+                "min_window_width_periodic": 12,
+                "q": 3,
+                "shape_cycle_matches_up_to_phase_rotation": true
+              }
+            },
+            "catalog_S01": {
+              "d": 2,
+              "lab_velocity": "2/3",
+              "min_window_width_balanced": 7,
+              "q": 3
+            },
+            "long_R110_S01_cross_reference": null
+          }
+        },
+        {
+          "id": "W07",
+          "issue": "background census counts across lanes (p_max, fixed point inclusion, L filter)",
+          "lanes": [
+            "round11_vacuum_discovery",
+            "round11_collisions",
+            "round11_rule110_catalog",
+            "round11_bench",
+            "round11_intrinsic_boundaries"
+          ],
+          "note": "counts agree once p_max (14 vs 16), fixed-point inclusion and L<=14 cycle filter are stated; 'census' is not a single quantity",
+          "verdict": "needs_qualification",
+          "witness": {
+            "bench_all_panel_p14_pure_shift_total": 397,
+            "bench_rule110_p14_pure_shift_incl_fixed": 5,
+            "catalog_rule110_p16_nontrivial_pure_shift": 4,
+            "collisions_rule110_p14_L14_cycles": 12,
+            "intrinsic_rule110_p14_orbits_shift": {
+              "orbits": 12,
+              "shift": 5
+            },
+            "vacuum_rule110_p16_fixed_shift_general": {
+              "fixed": 1,
+              "general": 21,
+              "shift": 4
+            },
+            "vacuum_rule110_p16_total": 26
+          }
+        },
+        {
+          "id": "W08",
+          "issue": "moving-window width and schedule definitions (periodic / balanced / block-time / floor schedule)",
+          "lanes": [
+            "round11_rule110_catalog",
+            "round11_object_discovery",
+            "round11_bench",
+            "round11_rule110_long"
+          ],
+          "note": "at least three distinct 'minimal window' notions occur; balanced increments are phase-origin dependent (catalog [1,0,1] rotates to object floor schedule [0,1,1] for S01)",
+          "verdict": "needs_qualification",
+          "witness": {
+            "S01_catalog_balanced_increments": [
+              1,
+              0,
+              1
+            ],
+            "S01_object_floor_schedule_increments": [
+              0,
+              1,
+              1
+            ],
+            "S01_widths": {
+              "balanced": 7,
+              "block_time": 4,
+              "periodic": 7
+            },
+            "S08_widths": {
+              "balanced": 15,
+              "block_time": 8,
+              "periodic": 14
+            },
+            "object_comoving_window_cycle": [
+              "1110111",
+              "1011101",
+              "1101110"
+            ],
+            "rotation_check": true
+          }
+        },
+        {
+          "id": "W09",
+          "issue": "object certificate rigidity: D rigid vs X rigid",
+          "lanes": [
+            "round11_bench",
+            "round11_collisions",
+            "round11_object_discovery",
+            "round11_rule110_catalog",
+            "round11_rule110_long"
+          ],
+          "verdict": "needs_qualification",
+          "witness": {
+            "algebraic_equivalence": "for a minimal-period-p pure-shift background B_{t+q}=shift_{s q}(B_t): X_{t+q}=shift_d X_t with D rigid iff d == s q (mod p)",
+            "bench_object_certificate_requires": [
+              "D_{t+q}=shift_d(D_t)",
+              "X_{t+q}=shift_d(X_t)"
+            ],
+            "current_data_consistent": true,
+            "non_phase_locked_example_consequence": "a rigid defect with residue != 0 is accepted by brief/collisions/object_discovery D-rigidity but rejected by bench's stronger certificate",
+            "rule110_all_discovered_species_phase_locked": true
+          }
+        },
+        {
+          "id": "W10",
+          "issue": "causal-interface input offsets per step vs per q-step block",
+          "lanes": [
+            "round11_rule110_catalog",
+            "round11_object_discovery",
+            "round11_bench"
+          ],
+          "verdict": "consistent",
+          "witness": {
+            "block_external_offsets": {
+              "left_count": 0,
+              "left_offsets": [
+                -1,
+                -1
+              ],
+              "right_count": 5,
+              "right_offsets": [
+                7,
+                11
+              ]
+            },
+            "d": 2,
+            "per_step_left_right": [
+              1,
+              5
+            ],
+            "q": 3,
+            "total": 6,
+            "w": 7
+          }
+        },
+        {
+          "id": "W11",
+          "issue": "temporal period formula L=q*p/gcd(p,d) and Rule-54/Rule-184 background classes",
+          "lanes": [
+            "round11_vacuum_discovery",
+            "round11_bench",
+            "round11_collisions",
+            "round11_object_discovery"
+          ],
+          "verdict": "consistent",
+          "witness": {
+            "formula_checks": {
+              "rule110": true,
+              "rule184": true,
+              "rule54": true
+            },
+            "rule110_ether_L": 7,
+            "rule184_word_01_L": 2,
+            "rule54_word_0001": {
+              "L": 4,
+              "cycle_words": [
+                "0001",
+                "1011",
+                "0100",
+                "1110"
+              ],
+              "kind": "general_temporal_cycle",
+              "shift_return_d": 2,
+              "shift_return_q": 2
+            }
+          }
+        },
+        {
+          "id": "W12",
+          "issue": "ether residue (mod p) vs ether-frame velocity fields",
+          "lanes": [
+            "round11_conserved",
+            "round11_collisions",
+            "round11_rule110_catalog",
+            "round11_rule110_long",
+            "round11_bench",
+            "round11_object_discovery"
+          ],
+          "note": "residue mod p and signed velocity (e-s*q)/q carry different information; see W05 for representative dependence",
+          "verdict": "needs_qualification",
+          "witness": {
+            "S01_q": 3,
+            "S01_raw_displacement": -28,
+            "S01_residue_mod_p": 0,
+            "conserved_candidate_ether_residue_sum_mod_p": "vacuous (all weights 0)",
+            "identity": "(e-s*q) = q*(ether-frame velocity) = -28",
+            "raw_velocity": "-28/3"
+          }
+        },
+        {
+          "id": "W13",
+          "issue": "species count differences across lanes (catalog 12 vs collisions 8 vs table 7)",
+          "lanes": [
+            "round11_rule110_catalog",
+            "round11_collisions",
+            "round11_rule110_long"
+          ],
+          "note": "counts are cap-relative: collisions R110-S01 (w=27) and R110-S02 (w=31) exceed catalog span/window cap 16; R110-S02 (w=31) exceeds collision table width cap 30",
+          "verdict": "needs_qualification",
+          "witness": {
+            "catalog_span_cap": 16,
+            "catalog_species": 12,
+            "catalog_widths": [
+              7,
+              12,
+              12,
+              12,
+              12,
+              12,
+              12,
+              15,
+              15,
+              16,
+              16,
+              16
+            ],
+            "collision_table_width_cap": 30,
+            "collisions_species": 8,
+            "collisions_table_species": 7,
+            "collisions_widths": [
+              7,
+              12,
+              12,
+              14,
+              14,
+              16,
+              27,
+              31
+            ],
+            "excluded_from_table": [
+              "R110-S02"
+            ]
+          }
+        },
+        {
+          "id": "W14",
+          "issue": "exact arithmetic field declarations",
+          "lanes": [
+            "round11_vacuum_discovery",
+            "round11_object_discovery",
+            "round11_rule110_catalog",
+            "round11_collisions",
+            "round11_intrinsic_boundaries",
+            "round11_bench",
+            "round11_conserved",
+            "round11_simulator",
+            "round11_rule110_long"
+          ],
+          "verdict": "consistent",
+          "witness": {
+            "declared_exact_all_lanes": true,
+            "float_source_hits": []
+          }
+        },
+        {
+          "id": "W15",
+          "issue": "Rule-54 0001 ether is a general temporal cycle / block shift, not q=1 pure shift",
+          "lanes": [
+            "round11_vacuum_discovery",
+            "round11_bench",
+            "round11_collisions",
+            "round11_object_discovery",
+            "round11_intrinsic_boundaries"
+          ],
+          "verdict": "consistent",
+          "witness": {
+            "all_not_q1_pure_shift": true,
+            "bench_block_shift": {
+              "block_d": 2,
+              "block_q": 2,
+              "cycle_words": [
+                "0001",
+                "1011",
+                "0100",
+                "1110"
+              ],
+              "kind": "block_shift",
+              "p": 4,
+              "signed_block_d": 2,
+              "temporal_period": 4,
+              "word": "0001",
+              "word_int": 8
+            },
+            "collisions_rule54_cycle": [
+              "0001",
+              "1011",
+              "0100",
+              "1110"
+            ],
+            "object_pure_shift": false,
+            "vacuum_kind": "general_temporal_cycle",
+            "vacuum_shift_return": [
+              2,
+              2
+            ]
+          }
+        },
+        {
+          "id": "W16",
+          "issue": "Rule-184 alternating/zero background and species conventions",
+          "lanes": [
+            "round11_vacuum_discovery",
+            "round11_collisions",
+            "round11_object_discovery",
+            "round11_conserved",
+            "round11_bench"
+          ],
+          "verdict": "consistent",
+          "witness": {
+            "collisions_alternating_words": [
+              "01",
+              "10"
+            ],
+            "collisions_species": [
+              [
+                "R184-S01",
+                -1
+              ],
+              [
+                "R184-S02",
+                1
+              ]
+            ],
+            "conserved_charge_basis": [
+              [
+                1,
+                -1
+              ]
+            ],
+            "object_certificate_word": "0",
+            "vacuum_01_p2_s1_L2": true
+          }
+        }
+      ]
+    },
+    "cross_lane": {
+      "counts": {
+        "consistent": 13,
+        "needs_qualification": 1
+      },
+      "items": [
+        {
+          "claimed": {
+            "L": 7,
+            "p": 14,
+            "s_raw": 10,
+            "s_signed": -4,
+            "word": "00010011011111"
+          },
+          "id": "R01",
+          "independent": {
+            "F_equals_shift_10": true,
+            "L": 7,
+            "minimal_period": 14,
+            "phase_formula_cells": 98,
+            "s_signed": -4
+          },
+          "lanes": [
+            "round11_vacuum_discovery",
+            "round11_collisions",
+            "round11_rule110_catalog",
+            "round11_object_discovery",
+            "round11_rule110_long",
+            "round11_simulator"
+          ],
+          "note": "cycle words identical across all six lanes",
+          "quantity": "Rule-110 ether word / p / s / L across vacuum, collisions, catalog, object_discovery, long, simulator",
+          "verdict": "consistent"
+        },
+        {
+          "claimed": {
+            "bench_p14_pure_shift_total": 397,
+            "collisions_rule110_p14_L14": 12,
+            "vacuum_p16": {
+              "0": 1,
+              "8": 1,
+              "22": 24,
+              "30": 31,
+              "45": 72,
+              "54": 53,
+              "90": 163,
+              "110": 26,
+              "170": 8800,
+              "184": 803,
+              "204": 8800,
+              "255": 1
+            }
+          },
+          "id": "R02",
+          "independent": {
+            "p14_pure": {
+              "0": 1,
+              "110": 5,
+              "170": 2538,
+              "184": 353,
+              "204": 2538,
+              "22": 7,
+              "255": 1,
+              "30": 5,
+              "45": 5,
+              "54": 6,
+              "8": 1,
+              "90": 14
+            },
+            "p14_total": {
+              "0": 1,
+              "110": 20,
+              "170": 2538,
+              "184": 353,
+              "204": 2538,
+              "22": 19,
+              "255": 1,
+              "30": 23,
+              "45": 41,
+              "54": 35,
+              "8": 1,
+              "90": 86
+            },
+            "p16": {
+              "0": 1,
+              "110": 26,
+              "170": 8800,
+              "184": 803,
+              "204": 8800,
+              "22": 24,
+              "255": 1,
+              "30": 31,
+              "45": 72,
+              "54": 53,
+              "8": 1,
+              "90": 163
+            },
+            "primitive_necklaces_p16": 8800
+          },
+          "lanes": [
+            "round11_vacuum_discovery",
+            "round11_bench",
+            "round11_collisions",
+            "round11_intrinsic_boundaries"
+          ],
+          "note": "exact own functional-graph census; counts are cap-relative (W07)",
+          "quantity": "ECA background census counts",
+          "verdict": "consistent"
+        },
+        {
+          "claimed": {
+            "rule184_01": {
+              "L": 2,
+              "p": 2,
+              "s": 1
+            },
+            "rule54_cycle": [
+              "0001",
+              "1011",
+              "0100",
+              "1110"
+            ],
+            "rule54_shift_return": [
+              2,
+              2
+            ]
+          },
+          "id": "R03",
+          "independent": {
+            "rule184_01_shift1_L2": true,
+            "rule54_cycle": [
+              "0001",
+              "1011",
+              "0100",
+              "1110"
+            ],
+            "rule54_shift_return_q2_d2": true
+          },
+          "lanes": [
+            "round11_vacuum_discovery",
+            "round11_bench",
+            "round11_collisions",
+            "round11_object_discovery"
+          ],
+          "note": "",
+          "quantity": "Rule-54 and Rule-184 background classes",
+          "verdict": "consistent"
+        },
+        {
+          "claimed": {
+            "catalog_species": 12,
+            "collisions_species": 8,
+            "table_species": 7
+          },
+          "id": "R04",
+          "independent": {
+            "catalog_checks": 180,
+            "catalog_failures": 0,
+            "shape_cycle_mapping": {
+              "R110-S01": [],
+              "R110-S02": [],
+              "R110-S03": [
+                "S09"
+              ],
+              "R110-S04": [
+                "S08"
+              ],
+              "R110-S05": [
+                "S01"
+              ],
+              "R110-S06": [
+                "S05"
+              ],
+              "R110-S07": [
+                "S03"
+              ],
+              "R110-S08": [
+                "S10"
+              ]
+            },
+            "unmatched_collision_species": [
+              "R110-S01",
+              "R110-S02"
+            ]
+          },
+          "lanes": [
+            "round11_rule110_catalog",
+            "round11_collisions",
+            "round11_rule110_long"
+          ],
+          "note": "species identifiers collide across lanes; counts differ by caps (W06, W13)",
+          "quantity": "Rule-110 species catalogue / collision species mapping",
+          "verdict": "needs_qualification"
+        },
+        {
+          "claimed": {
+            "entries": 544,
+            "outcomes": {
+              "annihilation": 96,
+              "emergent_resolved": 238,
+              "unresolved": 210
+            },
+            "resolved": 334,
+            "unresolved": 210
+          },
+          "id": "R05",
+          "independent": {
+            "controls": 19,
+            "entries": 544,
+            "hash_failures": 0,
+            "onset_failures": 0,
+            "outcome_counts": {
+              "annihilation": 96,
+              "emergent_resolved": 238,
+              "non_colliding": 19,
+              "unresolved": 210
+            }
+          },
+          "lanes": [
+            "round11_collisions",
+            "round11_rule110_long",
+            "round11_simulator"
+          ],
+          "note": "2925 total hash/onset checks across tables; failures=0",
+          "quantity": "Rule-110 collision table (544 entries) hashes and onset times",
+          "verdict": "consistent"
+        },
+        {
+          "claimed": {
+            "rule184_alt_entries": 2,
+            "rule184_zero_controls": 1,
+            "rule54_entries": 10
+          },
+          "id": "R06",
+          "independent": {
+            "rule184_alternating": {
+              "controls": 3,
+              "entries": 2,
+              "hash_failures": 0,
+              "onset_failures": 0,
+              "outcome_counts": {
+                "annihilation": 2,
+                "non_colliding": 3
+              }
+            },
+            "rule184_zero": {
+              "controls": 1,
+              "entries": 0,
+              "hash_failures": 0,
+              "onset_failures": 0,
+              "outcome_counts": {
+                "non_colliding": 1
+              }
+            },
+            "rule54": {
+              "controls": 6,
+              "entries": 10,
+              "hash_failures": 0,
+              "onset_failures": 0,
+              "outcome_counts": {
+                "annihilation": 2,
+                "emergent_resolved": 8,
+                "non_colliding": 6
+              }
+            }
+          },
+          "lanes": [
+            "round11_collisions",
+            "round11_simulator",
+            "round11_conserved"
+          ],
+          "note": "",
+          "quantity": "Rule-54 / Rule-184 collision tables and controls",
+          "verdict": "consistent"
+        },
+        {
+          "claimed": {
+            "rule110_count_nullity": 3,
+            "rule110_count_velocity_nullity": 0,
+            "rule184_alt_count_nullity": 1,
+            "rule54_count_nullity": 1
+          },
+          "id": "R07",
+          "independent": {
+            "gf2_linear_nullity_by_rule": {
+              "102": {
+                "10": 0,
+                "11": 0,
+                "12": 0,
+                "3": 0,
+                "4": 0,
+                "5": 0,
+                "6": 0,
+                "7": 0,
+                "8": 0,
+                "9": 0
+              },
+              "110": {
+                "10": 0,
+                "11": 0,
+                "12": 0,
+                "3": 0,
+                "4": 0,
+                "5": 0,
+                "6": 0,
+                "7": 0,
+                "8": 0,
+                "9": 0
+              },
+              "170": {
+                "10": 1,
+                "11": 1,
+                "12": 1,
+                "3": 1,
+                "4": 1,
+                "5": 1,
+                "6": 1,
+                "7": 1,
+                "8": 1,
+                "9": 1
+              },
+              "184": {
+                "10": 1,
+                "11": 1,
+                "12": 1,
+                "3": 1,
+                "4": 1,
+                "5": 1,
+                "6": 1,
+                "7": 1,
+                "8": 1,
+                "9": 1
+              },
+              "54": {
+                "10": 0,
+                "11": 0,
+                "12": 0,
+                "3": 0,
+                "4": 2,
+                "5": 0,
+                "6": 0,
+                "7": 0,
+                "8": 0,
+                "9": 0
+              },
+              "90": {
+                "10": 0,
+                "11": 0,
+                "12": 2,
+                "3": 2,
+                "4": 0,
+                "5": 0,
+                "6": 2,
+                "7": 0,
+                "8": 0,
+                "9": 2
+              }
+            },
+            "linear_systems": {
+              "rule110": {
+                "candidate_violations": {
+                  "ether_residue_sum_mod_p": {
+                    "vacuous": true,
+                    "violations": 0
+                  },
+                  "lab_velocity_sum": 278,
+                  "particle_number": 334,
+                  "signed_count": 126
+                },
+                "count_nullity": 3,
+                "count_rank": 7,
+                "count_velocity_nullity": 0,
+                "count_velocity_rank": 10,
+                "modular_nullities": {
+                  "2": 3,
+                  "3": 3,
+                  "5": 3,
+                  "7": 3
+                }
+              },
+              "rule184_alternating": {
+                "candidate_violations": {
+                  "ether_residue_sum_mod_p": {
+                    "vacuous": true,
+                    "violations": 0
+                  },
+                  "lab_velocity_sum": 0,
+                  "particle_number": 2,
+                  "signed_count": 0
+                },
+                "count_nullity": 1,
+                "count_rank": 1,
+                "count_velocity_nullity": 0,
+                "count_velocity_rank": 2,
+                "modular_nullities": {
+                  "2": 1,
+                  "3": 1,
+                  "5": 1,
+                  "7": 1
+                }
+              },
+              "rule184_zero": {
+                "candidate_violations": {
+                  "ether_residue_sum_mod_p": {
+                    "vacuous": true,
+                    "violations": 0
+                  },
+                  "lab_velocity_sum": 0,
+                  "particle_number": 0,
+                  "signed_count": 0
+                },
+                "count_nullity": 1,
+                "count_rank": 0,
+                "count_velocity_nullity": 1,
+                "count_velocity_rank": 0,
+                "modular_nullities": {
+                  "2": 1,
+                  "3": 1,
+                  "5": 1,
+                  "7": 1
+                }
+              },
+              "rule54": {
+                "candidate_violations": {
+                  "ether_residue_sum_mod_p": null,
+                  "lab_velocity_sum": 8,
+                  "particle_number": 10,
+                  "signed_count": 8
+                },
+                "count_nullity": 1,
+                "count_rank": 3,
+                "count_velocity_nullity": 1,
+                "count_velocity_rank": 3,
+                "modular_nullities": {
+                  "2": 2,
+                  "3": 1,
+                  "5": 1,
+                  "7": 1
+                }
+              }
+            },
+            "local_additive_q_dimensions": {
+              "110:k1": 1,
+              "110:k2": 2,
+              "110:k3": 4,
+              "110:k4": 8,
+              "184:k1": 2,
+              "184:k2": 3,
+              "184:k3": 5,
+              "184:k4": 9,
+              "54:k1": 1,
+              "54:k2": 2,
+              "54:k3": 4,
+              "54:k4": 8
+            },
+            "rule184_particle_number": {
+              "open_loss_failures": 0,
+              "open_states_checked": 8190,
+              "ring_failures": 0,
+              "ring_states_checked": 8190
+            }
+          },
+          "lanes": [
+            "round11_conserved",
+            "round11_collisions"
+          ],
+          "note": "",
+          "quantity": "conserved table charges and microscopic invariants",
+          "verdict": "consistent"
+        },
+        {
+          "claimed": {
+            "declared_configs": 10,
+            "reaction_onset_matches": 556,
+            "resolved_entries_verified": 346,
+            "unresolved_entries": 210
+          },
+          "id": "R08",
+          "independent": {
+            "config_hashes": {
+              "checked": 10,
+              "failures": 0
+            },
+            "event_outcomes": {
+              "checked": 5,
+              "failures": 0
+            },
+            "free_flow": {
+              "checked": 2,
+              "failures": 0
+            },
+            "reaction_totals": {
+              "entries": 556,
+              "resolved": 346,
+              "unresolved": 210
+            }
+          },
+          "lanes": [
+            "round11_simulator",
+            "round11_collisions"
+          ],
+          "note": "",
+          "quantity": "simulator reaction counts and declared config traces",
+          "verdict": "consistent"
+        },
+        {
+          "claimed": {
+            "T_declared": 100000,
+            "T_verify": 500,
+            "direct_mismatches": 0,
+            "event_completions": [
+              129,
+              238,
+              345
+            ],
+            "event_times": [
+              72,
+              181,
+              288
+            ],
+            "predicted_rows_sha256": "5331fad9d5e3aa5511cd7d154ac6341b55b805fa784752eeac8b92e878c0e737"
+          },
+          "id": "R09",
+          "independent": {
+            "direct_rows_sha256": "5331fad9d5e3aa5511cd7d154ac6341b55b805fa784752eeac8b92e878c0e737",
+            "direct_verification_rows": 501,
+            "event_completions_checked": 3,
+            "query_hashes": {
+              "1000": "7d826c356ab54ca83da912fea6e5729f8f58c473eda955d02ce791cd9df0fe41",
+              "10000": "74f7d12b72619ac1c3baf4abd14732badcc89b2b8897418900bd9aa26d29d80b",
+              "100000": "711005a87fe418dfbf40e938caaafa6c1bb4674df843ab3936a00ceebe2cae22",
+              "500": "40cdbb33ff9f817fbebd767f02c80591dca197b807f63d664c7bdc32cfcdc8fc",
+              "50000": "e970a9504637d469735ba7f4d63e245b7dc6ac018834d8953346fe280d5ba280"
+            },
+            "query_mask_matches": 5,
+            "query_rows_checked": 5,
+            "scattering_table_entries_checked": 24,
+            "tail_recurrence_checks": 153,
+            "tail_recurrence_failures": 0
+          },
+          "lanes": [
+            "round11_rule110_long",
+            "round11_collisions"
+          ],
+          "note": "own direct CA through t=100000 reproduces predicted row hashes and defect masks at 500/1000/10000/50000/100000",
+          "quantity": "long-horizon Rule-110 prediction and direct verification",
+          "verdict": "consistent"
+        },
+        {
+          "claimed": {
+            "round9_displacement": 2,
+            "round9_lab_velocity": "2/3",
+            "round9_temporal_period": 3,
+            "rule110_q_d": [
+              3,
+              2
+            ],
+            "rule110_window_cycle": [
+              "1110111",
+              "1011101",
+              "1101110"
+            ]
+          },
+          "id": "R10",
+          "independent": {
+            "checks": 30,
+            "failures": 0,
+            "per_rule": {
+              "106": {
+                "checks": 30,
+                "d": -1,
+                "mismatches": [],
+                "q": 1,
+                "spans": [
+                  1
+                ],
+                "width": 1
+              },
+              "110": {
+                "checks": 8,
+                "d": 2,
+                "mismatches": [],
+                "q": 3,
+                "spans": [
+                  4,
+                  5,
+                  7
+                ],
+                "width": 7
+              },
+              "184": {
+                "checks": 22,
+                "d": 1,
+                "mismatches": [],
+                "q": 1,
+                "spans": [
+                  1
+                ],
+                "width": 1
+              },
+              "54": {
+                "checks": 14,
+                "d": 1,
+                "mismatches": [],
+                "q": 1,
+                "spans": [
+                  2
+                ],
+                "width": 2
+              }
+            }
+          },
+          "lanes": [
+            "round11_object_discovery",
+            "round9_object_rule110"
+          ],
+          "note": "",
+          "quantity": "object-discovery Rule-110/54/184/106 certificates and Round-9 window cycle",
+          "verdict": "consistent"
+        },
+        {
+          "claimed": {
+            "IB_03_hull_widths": "{4,5,7}",
+            "IB_05_dilation_mismatches": 0,
+            "c3_minimizer_weight_points": 36,
+            "c3_static_beta0_ties": 16
+          },
+          "id": "R11",
+          "independent": {
+            "c1_hull_widths": [
+              4,
+              5,
+              7
+            ],
+            "c2": {
+              "0": {
+                "counts_match_intrinsic": true,
+                "dilation_mismatches": 0
+              },
+              "1": {
+                "counts_match_intrinsic": true,
+                "dilation_mismatches": 0
+              },
+              "2": {
+                "counts_match_intrinsic": true,
+                "dilation_mismatches": 0
+              }
+            },
+            "c3_objective": {
+              "checked": 36,
+              "failures": 0
+            },
+            "c3_static": {
+              "checked": 28,
+              "failures": 0
+            }
+          },
+          "lanes": [
+            "round11_intrinsic_boundaries",
+            "round11_object_discovery"
+          ],
+          "note": "",
+          "quantity": "intrinsic C1 hull widths / C2 causal-state counts / C3 objective arithmetic",
+          "verdict": "consistent"
+        },
+        {
+          "claimed": {
+            "block_shift_checks_total": 232,
+            "census_candidates_total": 397,
+            "certificates_total": 204,
+            "collision_checks_total": 3248,
+            "first_span_exceeds_cap_time": 7,
+            "ring_vs_line_first_difference": {
+              "ring_cell": 0,
+              "t": 8
+            },
+            "rule90_spans": "1,3,...,31"
+          },
+          "id": "R12",
+          "independent": {
+            "checks": 28,
+            "failures": 0,
+            "ring_vs_line": {
+              "causal_interior_checks": 56,
+              "causal_interior_failures": 0,
+              "first_difference": {
+                "distance_to_seam": 0,
+                "ring_cell": 0,
+                "t": 8
+              }
+            },
+            "rule90_spans": [
+              1,
+              3,
+              5,
+              7,
+              9,
+              11,
+              13,
+              15,
+              17,
+              19,
+              21,
+              23,
+              25,
+              27,
+              29,
+              31
+            ]
+          },
+          "lanes": [
+            "round11_bench"
+          ],
+          "note": "",
+          "quantity": "bench internal counts and failure controls",
+          "verdict": "consistent"
+        },
+        {
+          "claimed": {
+            "positive_novelty_claims": 0,
+            "source_audit_verdict_rows": 8
+          },
+          "id": "R13",
+          "independent": {
+            "disclaimer_hits": 5,
+            "source_verdicts": [
+              {
+                "id": "C22",
+                "prefix": "Verdict (search-based) for Round-11 candidate 1 (rule-derived vacuum/background enumeration): partially novel at most. P",
+                "status": "conjectural"
+              },
+              {
+                "id": "C23",
+                "prefix": "Verdict (search-based) for Round-11 candidate 2 (general bounded object discovery): prior for the discovery concept and ",
+                "status": "conjectural"
+              },
+              {
+                "id": "C24",
+                "prefix": "Verdict (search-based) for Round-11 candidate 3 (Rule-110 species catalogue): prior. Ether p=14, canonical glider shapes",
+                "status": "conjectural"
+              },
+              {
+                "id": "C25",
+                "prefix": "Verdict (search-based) for Round-11 candidate 4 (collision automaton): prior for collision catalogs, pair scattering and",
+                "status": "conjectural"
+              },
+              {
+                "id": "C26",
+                "prefix": "Verdict (search-based) for Round-11 candidate 5 (conserved-law inference): prior for CA conservation laws and specifical",
+                "status": "conjectural"
+              },
+              {
+                "id": "C27",
+                "prefix": "Verdict (search-based) for Round-11 candidate 6 (event-driven simulator / reproduction theorem): partially novel at most",
+                "status": "conjectural"
+              },
+              {
+                "id": "C28",
+                "prefix": "Verdict (search-based) for Round-11 candidate 7 (long-horizon Rule-110 prediction via particle interactions to T>=10^3):",
+                "status": "conjectural"
+              },
+              {
+                "id": "C29",
+                "prefix": "Verdict (search-based) for Round-11 candidate 8 (intrinsic boundary criterion): prior at concept/criterion level (causal",
+                "status": "conjectural"
+              }
+            ]
+          },
+          "lanes": [
+            "round11-source-audit",
+            "round11_vacuum_discovery",
+            "round11_object_discovery",
+            "round11_rule110_catalog",
+            "round11_collisions",
+            "round11_intrinsic_boundaries",
+            "round11_bench",
+            "round11_conserved",
+            "round11_simulator",
+            "round11_rule110_long"
+          ],
+          "note": "all source candidate verdicts are 'partially novel at most' or 'prior'; lanes make no positive novelty claim",
+          "quantity": "novelty verdicts vs source audit",
+          "verdict": "consistent"
+        },
+        {
+          "claimed": {
+            "round10_claims_mixed_into_round11": 0
+          },
+          "id": "R14",
+          "independent": {
+            "hits": [],
+            "physical_claim_hits": 0,
+            "terms": [
+              "quantum",
+              "lorentz",
+              "special relativity",
+              "relativistic",
+              "dirac",
+              "planck",
+              "qft",
+              "field theory",
+              "hilbert space",
+              "born rule",
+              "clifford",
+              "speed of light"
+            ]
+          },
+          "lanes": [
+            "round11_vacuum_discovery",
+            "round11_object_discovery",
+            "round11_rule110_catalog",
+            "round11_collisions",
+            "round11_intrinsic_boundaries",
+            "round11_bench",
+            "round11_conserved",
+            "round11_simulator",
+            "round11_rule110_long"
+          ],
+          "note": "",
+          "quantity": "Round-10 quantum/SR/field-theory separation",
+          "verdict": "consistent"
+        }
+      ]
+    },
+    "rederivation": {
+      "background_census": {
+        "bench_mismatches": [],
+        "checks": 25,
+        "failures": 0,
+        "rule110_reflected_rule": 124,
+        "rule184_01_shift1_L2": true,
+        "rule54_cycle_words": [
+          "0001",
+          "1011",
+          "0100",
+          "1110"
+        ],
+        "rule54_shift_return_q2_d2": true,
+        "summary": {
+          "p_max_14_pure": {
+            "0": 1,
+            "110": 5,
+            "170": 2538,
+            "184": 353,
+            "204": 2538,
+            "22": 7,
+            "255": 1,
+            "30": 5,
+            "45": 5,
+            "54": 6,
+            "8": 1,
+            "90": 14
+          },
+          "p_max_14_total": {
+            "0": 1,
+            "110": 20,
+            "170": 2538,
+            "184": 353,
+            "204": 2538,
+            "22": 19,
+            "255": 1,
+            "30": 23,
+            "45": 41,
+            "54": 35,
+            "8": 1,
+            "90": 86
+          },
+          "p_max_16": {
+            "0": {
+              "classes": 1,
+              "fixed": 1,
+              "general": 0,
+              "shift": 0
+            },
+            "110": {
+              "classes": 26,
+              "fixed": 1,
+              "general": 21,
+              "shift": 4
+            },
+            "170": {
+              "classes": 8800,
+              "fixed": 2,
+              "general": 0,
+              "shift": 8798
+            },
+            "184": {
+              "classes": 803,
+              "fixed": 2,
+              "general": 0,
+              "shift": 801
+            },
+            "204": {
+              "classes": 8800,
+              "fixed": 8800,
+              "general": 0,
+              "shift": 0
+            },
+            "22": {
+              "classes": 24,
+              "fixed": 2,
+              "general": 17,
+              "shift": 5
+            },
+            "255": {
+              "classes": 1,
+              "fixed": 1,
+              "general": 0,
+              "shift": 0
+            },
+            "30": {
+              "classes": 31,
+              "fixed": 2,
+              "general": 25,
+              "shift": 4
+            },
+            "45": {
+              "classes": 72,
+              "fixed": 1,
+              "general": 67,
+              "shift": 4
+            },
+            "54": {
+              "classes": 53,
+              "fixed": 1,
+              "general": 45,
+              "shift": 7
+            },
+            "8": {
+              "classes": 1,
+              "fixed": 1,
+              "general": 0,
+              "shift": 0
+            },
+            "90": {
+              "classes": 163,
+              "fixed": 2,
+              "general": 147,
+              "shift": 14
+            }
+          },
+          "primitive_necklaces_p16": 8800
+        },
+        "vacuum_mismatches": []
+      },
+      "bench": {
+        "checks": 28,
+        "failures": 0,
+        "mismatches": [],
+        "ring_vs_line": {
+          "causal_interior_checks": 56,
+          "causal_interior_failures": 0,
+          "first_difference": {
+            "distance_to_seam": 0,
+            "ring_cell": 0,
+            "t": 8
+          }
+        },
+        "rule90_spans": [
+          1,
+          3,
+          5,
+          7,
+          9,
+          11,
+          13,
+          15,
+          17,
+          19,
+          21,
+          23,
+          25,
+          27,
+          29,
+          31
+        ]
+      },
+      "catalog_species": {
+        "checks": 180,
+        "failures": 0,
+        "mismatches": [],
+        "species": [
+          {
+            "d": 2,
+            "id": "S01",
+            "mismatches": [],
+            "q": 3
+          },
+          {
+            "d": 2,
+            "id": "S02",
+            "mismatches": [],
+            "q": 3
+          },
+          {
+            "d": 2,
+            "id": "S03",
+            "mismatches": [],
+            "q": 3
+          },
+          {
+            "d": 2,
+            "id": "S04",
+            "mismatches": [],
+            "q": 3
+          },
+          {
+            "d": 2,
+            "id": "S05",
+            "mismatches": [],
+            "q": 3
+          },
+          {
+            "d": 2,
+            "id": "S06",
+            "mismatches": [],
+            "q": 3
+          },
+          {
+            "d": 2,
+            "id": "S07",
+            "mismatches": [],
+            "q": 3
+          },
+          {
+            "d": 0,
+            "id": "S08",
+            "mismatches": [],
+            "q": 7
+          },
+          {
+            "d": 0,
+            "id": "S09",
+            "mismatches": [],
+            "q": 7
+          },
+          {
+            "d": 2,
+            "id": "S10",
+            "mismatches": [],
+            "q": 3
+          },
+          {
+            "d": 2,
+            "id": "S11",
+            "mismatches": [],
+            "q": 3
+          },
+          {
+            "d": 2,
+            "id": "S12",
+            "mismatches": [],
+            "q": 3
+          }
+        ],
+        "species_verified": 12
+      },
+      "collision_tables": {
+        "checks": 2925,
+        "failures": 0,
+        "mismatches": [],
+        "per_dataset": {
+          "rule110": {
+            "controls": 19,
+            "entries": 544,
+            "hash_failures": 0,
+            "onset_failures": 0,
+            "outcome_counts": {
+              "annihilation": 96,
+              "emergent_resolved": 238,
+              "non_colliding": 19,
+              "unresolved": 210
+            }
+          },
+          "rule184_alternating": {
+            "controls": 3,
+            "entries": 2,
+            "hash_failures": 0,
+            "onset_failures": 0,
+            "outcome_counts": {
+              "annihilation": 2,
+              "non_colliding": 3
+            }
+          },
+          "rule184_zero": {
+            "controls": 1,
+            "entries": 0,
+            "hash_failures": 0,
+            "onset_failures": 0,
+            "outcome_counts": {
+              "non_colliding": 1
+            }
+          },
+          "rule54": {
+            "controls": 6,
+            "entries": 10,
+            "hash_failures": 0,
+            "onset_failures": 0,
+            "outcome_counts": {
+              "annihilation": 2,
+              "emergent_resolved": 8,
+              "non_colliding": 6
+            }
+          }
+        },
+        "total_controls": 29,
+        "total_entries": 556
+      },
+      "conserved": {
+        "checks": 68,
+        "failures": 0,
+        "gf2_linear_nullity_by_rule": {
+          "102": {
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 0,
+            "9": 0
+          },
+          "110": {
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 0,
+            "9": 0
+          },
+          "170": {
+            "10": 1,
+            "11": 1,
+            "12": 1,
+            "3": 1,
+            "4": 1,
+            "5": 1,
+            "6": 1,
+            "7": 1,
+            "8": 1,
+            "9": 1
+          },
+          "184": {
+            "10": 1,
+            "11": 1,
+            "12": 1,
+            "3": 1,
+            "4": 1,
+            "5": 1,
+            "6": 1,
+            "7": 1,
+            "8": 1,
+            "9": 1
+          },
+          "54": {
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "3": 0,
+            "4": 2,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 0,
+            "9": 0
+          },
+          "90": {
+            "10": 0,
+            "11": 0,
+            "12": 2,
+            "3": 2,
+            "4": 0,
+            "5": 0,
+            "6": 2,
+            "7": 0,
+            "8": 0,
+            "9": 2
+          }
+        },
+        "linear_systems": {
+          "rule110": {
+            "basis": [
+              [
+                "1",
+                "0",
+                "0",
+                "0",
+                "1",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "1",
+                "1",
+                "0",
+                "0",
+                "1",
+                "0",
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "-1",
+                "-1",
+                "1",
+                "-1",
+                "0",
+                "0",
+                "1",
+                "1",
+                "1",
+                "1"
+              ]
+            ],
+            "candidate_violations": {
+              "ether_residue_sum_mod_p": {
+                "vacuous": true,
+                "violations": 0
+              },
+              "lab_velocity_sum": 278,
+              "particle_number": 334,
+              "signed_count": 126
+            },
+            "count_nullity": 3,
+            "count_rank": 7,
+            "count_velocity_nullity": 0,
+            "count_velocity_rank": 10,
+            "equations": 353,
+            "modular_nullities": {
+              "2": 3,
+              "3": 3,
+              "5": 3,
+              "7": 3
+            }
+          },
+          "rule184_alternating": {
+            "basis": [
+              [
+                "-1",
+                "1"
+              ]
+            ],
+            "candidate_violations": {
+              "ether_residue_sum_mod_p": {
+                "vacuous": true,
+                "violations": 0
+              },
+              "lab_velocity_sum": 0,
+              "particle_number": 2,
+              "signed_count": 0
+            },
+            "count_nullity": 1,
+            "count_rank": 1,
+            "count_velocity_nullity": 0,
+            "count_velocity_rank": 2,
+            "equations": 5,
+            "modular_nullities": {
+              "2": 1,
+              "3": 1,
+              "5": 1,
+              "7": 1
+            }
+          },
+          "rule184_zero": {
+            "basis": [
+              [
+                "1"
+              ]
+            ],
+            "candidate_violations": {
+              "ether_residue_sum_mod_p": {
+                "vacuous": true,
+                "violations": 0
+              },
+              "lab_velocity_sum": 0,
+              "particle_number": 0,
+              "signed_count": 0
+            },
+            "count_nullity": 1,
+            "count_rank": 0,
+            "count_velocity_nullity": 1,
+            "count_velocity_rank": 0,
+            "equations": 1,
+            "modular_nullities": {
+              "2": 1,
+              "3": 1,
+              "5": 1,
+              "7": 1
+            }
+          },
+          "rule54": {
+            "basis": [
+              [
+                "1",
+                "0",
+                "1",
+                "0"
+              ]
+            ],
+            "candidate_violations": {
+              "ether_residue_sum_mod_p": null,
+              "lab_velocity_sum": 8,
+              "particle_number": 10,
+              "signed_count": 8
+            },
+            "count_nullity": 1,
+            "count_rank": 3,
+            "count_velocity_nullity": 1,
+            "count_velocity_rank": 3,
+            "equations": 16,
+            "modular_nullities": {
+              "2": 2,
+              "3": 1,
+              "5": 1,
+              "7": 1
+            }
+          }
+        },
+        "local_additive_q_dimensions": {
+          "110:k1": 1,
+          "110:k2": 2,
+          "110:k3": 4,
+          "110:k4": 8,
+          "184:k1": 2,
+          "184:k2": 3,
+          "184:k3": 5,
+          "184:k4": 9,
+          "54:k1": 1,
+          "54:k2": 2,
+          "54:k3": 4,
+          "54:k4": 8
+        },
+        "mismatches": [],
+        "rule184_particle_number": {
+          "open_loss_failures": 0,
+          "open_states_checked": 8190,
+          "ring_failures": 0,
+          "ring_states_checked": 8190
+        }
+      },
+      "intrinsic_boundaries": {
+        "c1_hull_widths": [
+          4,
+          5,
+          7
+        ],
+        "c2": {
+          "0": {
+            "counts_match_intrinsic": true,
+            "dilation_mismatches": 0
+          },
+          "1": {
+            "counts_match_intrinsic": true,
+            "dilation_mismatches": 0
+          },
+          "2": {
+            "counts_match_intrinsic": true,
+            "dilation_mismatches": 0
+          }
+        },
+        "c3_objective": {
+          "checked": 36,
+          "failures": 0
+        },
+        "c3_static": {
+          "checked": 28,
+          "failures": 0
+        },
+        "checks": 79,
+        "failures": 0,
+        "mismatches": []
+      },
+      "long_horizon": {
+        "checks": 27,
+        "direct_rows_sha256": "5331fad9d5e3aa5511cd7d154ac6341b55b805fa784752eeac8b92e878c0e737",
+        "direct_verification_rows": 501,
+        "event_completion_failures": 0,
+        "event_completions_checked": 3,
+        "failures": 0,
+        "hypothetical_direct_cell_steps_full_T": 224000000,
+        "mismatches": [],
+        "query_hashes": {
+          "1000": "7d826c356ab54ca83da912fea6e5729f8f58c473eda955d02ce791cd9df0fe41",
+          "10000": "74f7d12b72619ac1c3baf4abd14732badcc89b2b8897418900bd9aa26d29d80b",
+          "100000": "711005a87fe418dfbf40e938caaafa6c1bb4674df843ab3936a00ceebe2cae22",
+          "500": "40cdbb33ff9f817fbebd767f02c80591dca197b807f63d664c7bdc32cfcdc8fc",
+          "50000": "e970a9504637d469735ba7f4d63e245b7dc6ac018834d8953346fe280d5ba280"
+        },
+        "query_mask_matches": 5,
+        "query_rows_checked": 5,
+        "scattering_table_entries_checked": 24,
+        "scattering_table_failures": 0,
+        "tail_recurrence_checks": 153,
+        "tail_recurrence_failures": 0
+      },
+      "object_discovery": {
+        "checks": 30,
+        "failures": 0,
+        "mismatches": [],
+        "per_rule": {
+          "106": {
+            "checks": 30,
+            "d": -1,
+            "mismatches": [],
+            "q": 1,
+            "spans": [
+              1
+            ],
+            "width": 1
+          },
+          "110": {
+            "checks": 8,
+            "d": 2,
+            "mismatches": [],
+            "q": 3,
+            "spans": [
+              4,
+              5,
+              7
+            ],
+            "width": 7
+          },
+          "184": {
+            "checks": 22,
+            "d": 1,
+            "mismatches": [],
+            "q": 1,
+            "spans": [
+              1
+            ],
+            "width": 1
+          },
+          "54": {
+            "checks": 14,
+            "d": 1,
+            "mismatches": [],
+            "q": 1,
+            "spans": [
+              2
+            ],
+            "width": 2
+          }
+        }
+      },
+      "rule110_basin_ring14": {
+        "basin": {
+          "basin_size": 8442,
+          "ring_states": 16384
+        },
+        "checks": 1,
+        "failures": 0
+      },
+      "rule110_ether": {
+        "checks": 7,
+        "cycle_words_equal_across_lanes": true,
+        "failures": 0,
+        "lane_words": {
+          "catalog": [
+            "00010011011111",
+            "00110111110001",
+            "01111100010011",
+            "11000100110111",
+            "01001101111100",
+            "11011111000100",
+            "11110001001101"
+          ],
+          "collisions": [
+            "00010011011111",
+            "00110111110001",
+            "01111100010011",
+            "11000100110111",
+            "01001101111100",
+            "11011111000100",
+            "11110001001101"
+          ],
+          "long": [
+            "00010011011111",
+            "00110111110001",
+            "01111100010011",
+            "11000100110111",
+            "01001101111100",
+            "11011111000100",
+            "11110001001101"
+          ],
+          "object": [
+            "00010011011111",
+            "00110111110001",
+            "01111100010011",
+            "11000100110111",
+            "01001101111100",
+            "11011111000100",
+            "11110001001101"
+          ],
+          "simulator": [
+            "00010011011111",
+            "00110111110001",
+            "01111100010011",
+            "11000100110111",
+            "01001101111100",
+            "11011111000100",
+            "11110001001101"
+          ],
+          "vacuum": [
+            "00010011011111",
+            "00110111110001",
+            "01111100010011",
+            "11000100110111",
+            "01001101111100",
+            "11011111000100",
+            "11110001001101"
+          ]
+        },
+        "witness": {
+          "F_equals_shift_10": true,
+          "L": 7,
+          "minimal_period": 14,
+          "phase_formula_cells": 98,
+          "s_signed": -4
+        }
+      },
+      "simulator": {
+        "checks": 46,
+        "config_hashes": {
+          "checked": 10,
+          "failures": 0
+        },
+        "event_outcomes": {
+          "checked": 5,
+          "failures": 0
+        },
+        "failures": 0,
+        "free_flow": {
+          "checked": 2,
+          "failures": 0
+        },
+        "mismatches": [],
+        "reaction_totals": {
+          "entries": 556,
+          "resolved": 346,
+          "unresolved": 210
+        }
+      },
+      "totals": {
+        "checks": 3416,
+        "failures": 0
+      }
+    },
+    "schema_compliance": {
+      "additional_checks": 17,
+      "additional_violations": [],
+      "contract_checks": 252,
+      "contract_violations": [],
+      "cross_lane_duplicate_claim_ids": 15,
+      "hygiene_deviations": [
+        {
+          "detail": "manifest.lane='round11_vacuum_discovery' claims.owner='round11-vacuum-discovery'",
+          "kind": "manifest_lane_spelling",
+          "lane": "round11_vacuum_discovery"
+        },
+        {
+          "detail": "manifest.lane='round11_collisions' claims.owner='round11-collisions'",
+          "kind": "manifest_lane_spelling",
+          "lane": "round11_collisions"
+        },
+        {
+          "detail": "board lane='collision-catalog' expected_owner='round11-collision-catalog' actual='round11-collisions'",
+          "kind": "owner_not_board_lane",
+          "lane": "round11_collisions"
+        },
+        {
+          "detail": "manifest.lane='round11_intrinsic_boundaries' claims.owner='round11-intrinsic-boundaries'",
+          "kind": "manifest_lane_spelling",
+          "lane": "round11_intrinsic_boundaries"
+        },
+        {
+          "detail": "manifest.lane='round11_bench' claims.owner='round11-bench'",
+          "kind": "manifest_lane_spelling",
+          "lane": "round11_bench"
+        },
+        {
+          "detail": "manifest.lane='round11_conserved' claims.owner='round11-conservation-laws'",
+          "kind": "manifest_lane_spelling",
+          "lane": "round11_conserved"
+        },
+        {
+          "detail": "manifest.lane='round11_simulator' claims.owner='round11-simulator'",
+          "kind": "manifest_lane_spelling",
+          "lane": "round11_simulator"
+        },
+        {
+          "detail": "board lane='emergent-simulator' expected_owner='round11-emergent-simulator' actual='round11-simulator'",
+          "kind": "owner_not_board_lane",
+          "lane": "round11_simulator"
+        },
+        {
+          "detail": "15 claim ids shared across lanes; examples: 01, 02, 03, 04, 05, 06, 07, 08",
+          "kind": "cross_lane_duplicate_claim_ids",
+          "lane": null
+        },
+        {
+          "detail": "accounting.outgoing_species_counts is a dict for annihilation/non_colliding/unresolved entries but a list of species ids for emergent_resolved entries: {\"rule110:annihilation:dict\": 96, \"rule110:emergent_resolved:list\": 238, \"rule110:unresolved:dict\": 210, \"rule54:annihilation:dict\": 2, \"rule54:emergent_resolved:list\": 8}",
+          "kind": "collision_accounting_field_type",
+          "lane": "round11_collisions"
+        },
+        {
+          "detail": "missing_stage_b_artifacts_note still states the worktree lacks round11_conserved/round11_simulator although both are merged",
+          "kind": "stale_stage_b_absence_note",
+          "lane": "round11_rule110_long"
+        }
+      ],
+      "lanes_audited": [
+        "round11_vacuum_discovery",
+        "round11_object_discovery",
+        "round11_rule110_catalog",
+        "round11_collisions",
+        "round11_intrinsic_boundaries",
+        "round11_bench",
+        "round11_conserved",
+        "round11_simulator",
+        "round11_rule110_long"
+      ],
+      "lean": {
+        "claims_rows": 10,
+        "public_theorems": 35,
+        "sorry_admit_tokens": 0
+      },
+      "per_lane": {
+        "round11_bench": {
+          "board_lane": "bench",
+          "checks": 28,
+          "claims_owner": "round11-bench",
+          "claims_rows": 14,
+          "manifest_lane": "round11_bench",
+          "results_bytes": 1481254,
+          "source_map_entries": 7
+        },
+        "round11_collisions": {
+          "board_lane": "collision-catalog",
+          "checks": 28,
+          "claims_owner": "round11-collisions",
+          "claims_rows": 11,
+          "manifest_lane": "round11_collisions",
+          "results_bytes": 2709104,
+          "source_map_entries": 7
+        },
+        "round11_conserved": {
+          "board_lane": "conservation-laws",
+          "checks": 28,
+          "claims_owner": "round11-conservation-laws",
+          "claims_rows": 16,
+          "manifest_lane": "round11_conserved",
+          "results_bytes": 897379,
+          "source_map_entries": 7
+        },
+        "round11_intrinsic_boundaries": {
+          "board_lane": "intrinsic-boundaries",
+          "checks": 28,
+          "claims_owner": "round11-intrinsic-boundaries",
+          "claims_rows": 16,
+          "manifest_lane": "round11_intrinsic_boundaries",
+          "results_bytes": 279839,
+          "source_map_entries": 8
+        },
+        "round11_object_discovery": {
+          "board_lane": "object-discovery-general",
+          "checks": 28,
+          "claims_owner": "round11-object-discovery-general",
+          "claims_rows": 12,
+          "manifest_lane": "round11-object-discovery-general",
+          "results_bytes": 627405,
+          "source_map_entries": 8
+        },
+        "round11_rule110_catalog": {
+          "board_lane": "rule110-catalog",
+          "checks": 28,
+          "claims_owner": "round11-rule110-catalog",
+          "claims_rows": 15,
+          "manifest_lane": "round11-rule110-catalog",
+          "results_bytes": 233379,
+          "source_map_entries": 10
+        },
+        "round11_rule110_long": {
+          "board_lane": "rule110-long-horizon",
+          "checks": 28,
+          "claims_owner": "round11-rule110-long-horizon",
+          "claims_rows": 12,
+          "manifest_lane": "round11-rule110-long-horizon",
+          "results_bytes": 58577,
+          "source_map_entries": 8
+        },
+        "round11_simulator": {
+          "board_lane": "emergent-simulator",
+          "checks": 28,
+          "claims_owner": "round11-simulator",
+          "claims_rows": 10,
+          "manifest_lane": "round11_simulator",
+          "results_bytes": 91973,
+          "source_map_entries": 11
+        },
+        "round11_vacuum_discovery": {
+          "board_lane": "vacuum-discovery",
+          "checks": 28,
+          "claims_owner": "round11-vacuum-discovery",
+          "claims_rows": 12,
+          "manifest_lane": "round11_vacuum_discovery",
+          "results_bytes": 1277699,
+          "source_map_entries": 6
+        }
+      },
+      "source_audit": {
+        "claims_rows": 33
+      }
+    }
+  },
+  "totals": {
+    "claims_rows_total": 118,
+    "claims_status_counts": {
+      "conjectural": 4,
+      "independently reproduced": 7,
+      "numerically supported": 1,
+      "proved": 100,
+      "refuted": 6
+    },
+    "convention_fields": 99,
+    "convention_gaps": 1,
+    "convention_missing_anchors": 3,
+    "convention_not_applicable_fields": 12,
+    "convention_witness_verdicts": {
+      "consistent": 9,
+      "needs_qualification": 7
+    },
+    "convention_witnesses": 16,
+    "cross_lane_duplicate_claim_ids": 15,
+    "dangling_source_refs": 0,
+    "ledger_entries": 36,
+    "ledger_verdicts": {
+      "consistent": 12,
+      "needs_qualification": 24
+    },
+    "novelty_positive_claims": 0,
+    "overclaim_adjudicated": 0,
+    "overclaim_candidates": 2,
+    "overclaim_pattern_matches": 13,
+    "quantum_sr_field_theory_hits": 0,
+    "reconciliation_items": 14,
+    "reconciliation_verdicts": {
+      "consistent": 13,
+      "needs_qualification": 1
+    },
+    "rederivation_checks": 3416,
+    "rederivation_failures": 0,
+    "rederivation_failures_by_section": {
+      "background_census": 0,
+      "bench": 0,
+      "catalog_species": 0,
+      "collision_tables": 0,
+      "conserved": 0,
+      "intrinsic_boundaries": 0,
+      "long_horizon": 0,
+      "object_discovery": 0,
+      "rule110_basin_ring14": 0,
+      "rule110_ether": 0,
+      "simulator": 0,
+      "totals": 0
+    },
+    "schema_additional_checks": 17,
+    "schema_additional_violations": 0,
+    "schema_contract_checks": 252,
+    "schema_contract_violations": 0,
+    "schema_hygiene_deviations": 11,
+    "universal_overclaims_adjudicated": 0,
+    "universal_proved_candidates": 4
+  },
+  "verdict_ledger": [
+    {
+      "action": "reported read-only; no target-lane edit",
+      "area": "schema_hygiene",
+      "id": "SL01",
+      "item": "manifest_lane_spelling",
+      "lanes": [
+        "round11_vacuum_discovery"
+      ],
+      "verdict": "needs_qualification",
+      "witness": "manifest.lane='round11_vacuum_discovery' claims.owner='round11-vacuum-discovery'"
+    },
+    {
+      "action": "reported read-only; no target-lane edit",
+      "area": "schema_hygiene",
+      "id": "SL02",
+      "item": "manifest_lane_spelling",
+      "lanes": [
+        "round11_collisions"
+      ],
+      "verdict": "needs_qualification",
+      "witness": "manifest.lane='round11_collisions' claims.owner='round11-collisions'"
+    },
+    {
+      "action": "reported read-only; no target-lane edit",
+      "area": "schema_hygiene",
+      "id": "SL03",
+      "item": "owner_not_board_lane",
+      "lanes": [
+        "round11_collisions"
+      ],
+      "verdict": "needs_qualification",
+      "witness": "board lane='collision-catalog' expected_owner='round11-collision-catalog' actual='round11-collisions'"
+    },
+    {
+      "action": "reported read-only; no target-lane edit",
+      "area": "schema_hygiene",
+      "id": "SL04",
+      "item": "manifest_lane_spelling",
+      "lanes": [
+        "round11_intrinsic_boundaries"
+      ],
+      "verdict": "needs_qualification",
+      "witness": "manifest.lane='round11_intrinsic_boundaries' claims.owner='round11-intrinsic-boundaries'"
+    },
+    {
+      "action": "reported read-only; no target-lane edit",
+      "area": "schema_hygiene",
+      "id": "SL05",
+      "item": "manifest_lane_spelling",
+      "lanes": [
+        "round11_bench"
+      ],
+      "verdict": "needs_qualification",
+      "witness": "manifest.lane='round11_bench' claims.owner='round11-bench'"
+    },
+    {
+      "action": "reported read-only; no target-lane edit",
+      "area": "schema_hygiene",
+      "id": "SL06",
+      "item": "manifest_lane_spelling",
+      "lanes": [
+        "round11_conserved"
+      ],
+      "verdict": "needs_qualification",
+      "witness": "manifest.lane='round11_conserved' claims.owner='round11-conservation-laws'"
+    },
+    {
+      "action": "reported read-only; no target-lane edit",
+      "area": "schema_hygiene",
+      "id": "SL07",
+      "item": "manifest_lane_spelling",
+      "lanes": [
+        "round11_simulator"
+      ],
+      "verdict": "needs_qualification",
+      "witness": "manifest.lane='round11_simulator' claims.owner='round11-simulator'"
+    },
+    {
+      "action": "reported read-only; no target-lane edit",
+      "area": "schema_hygiene",
+      "id": "SL08",
+      "item": "owner_not_board_lane",
+      "lanes": [
+        "round11_simulator"
+      ],
+      "verdict": "needs_qualification",
+      "witness": "board lane='emergent-simulator' expected_owner='round11-emergent-simulator' actual='round11-simulator'"
+    },
+    {
+      "action": "reported read-only; no target-lane edit",
+      "area": "schema_hygiene",
+      "id": "SL09",
+      "item": "cross_lane_duplicate_claim_ids",
+      "lanes": [],
+      "verdict": "needs_qualification",
+      "witness": "15 claim ids shared across lanes; examples: 01, 02, 03, 04, 05, 06, 07, 08"
+    },
+    {
+      "action": "reported read-only; no target-lane edit",
+      "area": "schema_hygiene",
+      "id": "SL10",
+      "item": "collision_accounting_field_type",
+      "lanes": [
+        "round11_collisions"
+      ],
+      "verdict": "needs_qualification",
+      "witness": "accounting.outgoing_species_counts is a dict for annihilation/non_colliding/unresolved entries but a list of species ids for emergent_resolved entries: {\"rule110:annihilation:dict\": 96, \"rule110:emergent_resolved:list\": 238, \"rule110:unresolved:dict\": 210, \"rule54:annihilation:dict\": 2, \"rule54:emergent_resolved:list\": 8}"
+    },
+    {
+      "action": "reported read-only; no target-lane edit",
+      "area": "schema_hygiene",
+      "id": "SL11",
+      "item": "stale_stage_b_absence_note",
+      "lanes": [
+        "round11_rule110_long"
+      ],
+      "verdict": "needs_qualification",
+      "witness": "missing_stage_b_artifacts_note still states the worktree lacks round11_conserved/round11_simulator although both are merged"
+    },
+    {
+      "action": "",
+      "area": "convention",
+      "id": "SL12",
+      "item": "W01: ECA rule convention across all lanes",
+      "lanes": [
+        "round11_vacuum_discovery",
+        "round11_object_discovery",
+        "round11_rule110_catalog",
+        "round11_collisions",
+        "round11_intrinsic_boundaries",
+        "round11_bench",
+        "round11_conserved",
+        "round11_simulator",
+        "round11_rule110_long"
+      ],
+      "verdict": "consistent",
+      "witness": {
+        "note": "all nine lanes declare f_R(l,c,h)=(R>>(4*l+2*c+h))&1",
+        "witness": {
+          "f_110(0,0,0)": 0,
+          "f_110(1,1,1)": 0,
+          "f_184(1,0,1)": 1,
+          "f_54(0,0,1)": 1
+        }
+      }
+    },
+    {
+      "action": "",
+      "area": "convention",
+      "id": "SL13",
+      "item": "W02: bit order and ring update (cell i = bit i, cell 0 leftmost)",
+      "lanes": [
+        "round11_vacuum_discovery",
+        "round11_object_discovery",
+        "round11_rule110_catalog",
+        "round11_collisions",
+        "round11_intrinsic_boundaries",
+        "round11_bench",
+        "round11_conserved",
+        "round11_simulator",
+        "round11_rule110_long"
+      ],
+      "verdict": "consistent",
+      "witness": {
+        "note": "",
+        "witness": {
+          "F_110_equals_shift_10": true,
+          "fastpath_vs_slow_rule110": true,
+          "word": "00010011011111"
+        }
+      }
+    },
+    {
+      "action": "",
+      "area": "convention",
+      "id": "SL14",
+      "item": "W03: ring shift_s sign and raw vs signed representative",
+      "lanes": [
+        "round11_vacuum_discovery",
+        "round11_collisions",
+        "round11_rule110_catalog",
+        "round11_rule110_long",
+        "round11_bench"
+      ],
+      "verdict": "consistent",
+      "witness": {
+        "note": "",
+        "witness": {
+          "L": 7,
+          "all_lanes_report_same_p_s_L": true,
+          "lane_p_s_L_claims": {
+            "bench": [
+              14,
+              10,
+              7
+            ],
+            "catalog": [
+              14,
+              10,
+              7
+            ],
+            "collisions": [
+              14,
+              10,
+              7
+            ],
+            "long": [
+              14,
+              10,
+              7
+            ],
+            "vacuum": [
+              14,
+              10,
+              7
+            ]
+          },
+          "p": 14,
+          "phase_formula_checks": 98,
+          "s_raw": 10,
+          "s_signed": -4,
+          "word": "00010011011111"
+        }
+      }
+    },
+    {
+      "action": "",
+      "area": "convention",
+      "id": "SL15",
+      "item": "W04: ether phase and time-origin conventions (canonical rotations vs discovery t0)",
+      "lanes": [
+        "round11_vacuum_discovery",
+        "round11_collisions",
+        "round11_rule110_catalog",
+        "round11_object_discovery",
+        "round11_rule110_long"
+      ],
+      "verdict": "consistent",
+      "witness": {
+        "note": "time origins differ by declared phase rotations; alignment residues and shape cycles agree after rotation",
+        "witness": {
+          "all_alignment_residues_match": true,
+          "catalog_S01_canonical_t": 2,
+          "catalog_S05_matches_collisions_R110_S06_shape_cycle": true,
+          "long_initial_alignment_checks": [
+            {
+              "anchor_mod_14": 12,
+              "expected_residue": 12,
+              "id": 0,
+              "ok": true,
+              "phase": 1,
+              "species": "R110-S06"
+            },
+            {
+              "anchor_mod_14": 12,
+              "expected_residue": 12,
+              "id": 1,
+              "ok": true,
+              "phase": 1,
+              "species": "R110-S06"
+            },
+            {
+              "anchor_mod_14": 9,
+              "expected_residue": 9,
+              "id": 2,
+              "ok": true,
+              "phase": 3,
+              "species": "R110-S01"
+            },
+            {
+              "anchor_mod_14": 12,
+              "expected_residue": 12,
+              "id": 3,
+              "ok": true,
+              "phase": 1,
+              "species": "R110-S06"
+            },
+            {
+              "anchor_mod_14": 9,
+              "expected_residue": 9,
+              "id": 4,
+              "ok": true,
+              "phase": 3,
+              "species": "R110-S01"
+            },
+            {
+              "anchor_mod_14": 12,
+              "expected_residue": 12,
+              "id": 5,
+              "ok": true,
+              "phase": 1,
+              "species": "R110-S06"
+            },
+            {
+              "anchor_mod_14": 4,
+              "expected_residue": 4,
+              "id": 6,
+              "ok": true,
+              "phase": 0,
+              "species": "R110-S06"
+            },
+            {
+              "anchor_mod_14": 4,
+              "expected_residue": 4,
+              "id": 7,
+              "ok": true,
+              "phase": 2,
+              "species": "R110-S01"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "action": "reconcile before cross-lane numeric comparison",
+      "area": "convention",
+      "id": "SL16",
+      "item": "W05: lab-frame vs ether-frame velocity definitions and representative of s",
+      "lanes": [
+        "round11_object_discovery",
+        "round11_rule110_catalog",
+        "round11_rule110_long",
+        "round11_bench",
+        "round11_collisions",
+        "round11_conserved"
+      ],
+      "verdict": "needs_qualification",
+      "witness": {
+        "note": "lab velocity d/q is unique; (d-s*q) mod p is representative-independent; the signed ether-frame velocity (d-s*q)/q changes by p=14 cells/step between s_raw=10 (-28/3) and s_signed=-4 (+14/3), both reported by object_discovery; any cross-lane use must fix the shift representative",
+        "witness": {
+          "long_horizon_R110_S06": {
+            "e": 2,
+            "ether_frame_residue_mod_p": 0,
+            "q": 3
+          },
+          "object_discovery_Rule110_certificate": {
+            "d": 2,
+            "ether_displacement_raw_num": -28,
+            "ether_displacement_signed_num": 14,
+            "ether_velocity_raw": "-28/3",
+            "ether_velocity_signed": "14/3",
+            "q": 3,
+            "residue_mod_p": 0
+          },
+          "signed_minus_raw_cells_per_step": 14
+        }
+      }
+    },
+    {
+      "action": "reconcile before cross-lane numeric comparison",
+      "area": "convention",
+      "id": "SL17",
+      "item": "W06: species identifier namespace collision across lanes",
+      "lanes": [
+        "round11_collisions",
+        "round11_rule110_catalog",
+        "round11_rule110_long",
+        "round11_simulator"
+      ],
+      "verdict": "needs_qualification",
+      "witness": {
+        "note": "same bare species string R110-S01 denotes different objects in collisions and rule110_catalog; only long-horizon carries an explicit catalogue_cross_reference",
+        "witness": {
+          "R110-S01_collisions": {
+            "defect_width": 27,
+            "e": -2,
+            "lab_velocity": "-1/2",
+            "q": 4
+          },
+          "R110-S06_collisions_maps_to_catalog_S05": {
+            "catalog": {
+              "d": 2,
+              "id": "S05",
+              "q": 3,
+              "width": 12
+            },
+            "collisions": {
+              "e": 2,
+              "q": 3,
+              "width": 12
+            },
+            "long_catalogue_cross_reference": {
+              "catalog_id": "S05",
+              "d": 2,
+              "min_window_width_balanced": 12,
+              "min_window_width_periodic": 12,
+              "q": 3,
+              "shape_cycle_matches_up_to_phase_rotation": true
+            }
+          },
+          "catalog_S01": {
+            "d": 2,
+            "lab_velocity": "2/3",
+            "min_window_width_balanced": 7,
+            "q": 3
+          },
+          "long_R110_S01_cross_reference": null
+        }
+      }
+    },
+    {
+      "action": "reconcile before cross-lane numeric comparison",
+      "area": "convention",
+      "id": "SL18",
+      "item": "W07: background census counts across lanes (p_max, fixed point inclusion, L filter)",
+      "lanes": [
+        "round11_vacuum_discovery",
+        "round11_collisions",
+        "round11_rule110_catalog",
+        "round11_bench",
+        "round11_intrinsic_boundaries"
+      ],
+      "verdict": "needs_qualification",
+      "witness": {
+        "note": "counts agree once p_max (14 vs 16), fixed-point inclusion and L<=14 cycle filter are stated; 'census' is not a single quantity",
+        "witness": {
+          "bench_all_panel_p14_pure_shift_total": 397,
+          "bench_rule110_p14_pure_shift_incl_fixed": 5,
+          "catalog_rule110_p16_nontrivial_pure_shift": 4,
+          "collisions_rule110_p14_L14_cycles": 12,
+          "intrinsic_rule110_p14_orbits_shift": {
+            "orbits": 12,
+            "shift": 5
+          },
+          "vacuum_rule110_p16_fixed_shift_general": {
+            "fixed": 1,
+            "general": 21,
+            "shift": 4
+          },
+          "vacuum_rule110_p16_total": 26
+        }
+      }
+    },
+    {
+      "action": "reconcile before cross-lane numeric comparison",
+      "area": "convention",
+      "id": "SL19",
+      "item": "W08: moving-window width and schedule definitions (periodic / balanced / block-time / floor schedule)",
+      "lanes": [
+        "round11_rule110_catalog",
+        "round11_object_discovery",
+        "round11_bench",
+        "round11_rule110_long"
+      ],
+      "verdict": "needs_qualification",
+      "witness": {
+        "note": "at least three distinct 'minimal window' notions occur; balanced increments are phase-origin dependent (catalog [1,0,1] rotates to object floor schedule [0,1,1] for S01)",
+        "witness": {
+          "S01_catalog_balanced_increments": [
+            1,
+            0,
+            1
+          ],
+          "S01_object_floor_schedule_increments": [
+            0,
+            1,
+            1
+          ],
+          "S01_widths": {
+            "balanced": 7,
+            "block_time": 4,
+            "periodic": 7
+          },
+          "S08_widths": {
+            "balanced": 15,
+            "block_time": 8,
+            "periodic": 14
+          },
+          "object_comoving_window_cycle": [
+            "1110111",
+            "1011101",
+            "1101110"
+          ],
+          "rotation_check": true
+        }
+      }
+    },
+    {
+      "action": "reconcile before cross-lane numeric comparison",
+      "area": "convention",
+      "id": "SL20",
+      "item": "W09: object certificate rigidity: D rigid vs X rigid",
+      "lanes": [
+        "round11_bench",
+        "round11_collisions",
+        "round11_object_discovery",
+        "round11_rule110_catalog",
+        "round11_rule110_long"
+      ],
+      "verdict": "needs_qualification",
+      "witness": {
+        "note": "",
+        "witness": {
+          "algebraic_equivalence": "for a minimal-period-p pure-shift background B_{t+q}=shift_{s q}(B_t): X_{t+q}=shift_d X_t with D rigid iff d == s q (mod p)",
+          "bench_object_certificate_requires": [
+            "D_{t+q}=shift_d(D_t)",
+            "X_{t+q}=shift_d(X_t)"
+          ],
+          "current_data_consistent": true,
+          "non_phase_locked_example_consequence": "a rigid defect with residue != 0 is accepted by brief/collisions/object_discovery D-rigidity but rejected by bench's stronger certificate",
+          "rule110_all_discovered_species_phase_locked": true
+        }
+      }
+    },
+    {
+      "action": "",
+      "area": "convention",
+      "id": "SL21",
+      "item": "W10: causal-interface input offsets per step vs per q-step block",
+      "lanes": [
+        "round11_rule110_catalog",
+        "round11_object_discovery",
+        "round11_bench"
+      ],
+      "verdict": "consistent",
+      "witness": {
+        "note": "",
+        "witness": {
+          "block_external_offsets": {
+            "left_count": 0,
+            "left_offsets": [
+              -1,
+              -1
+            ],
+            "right_count": 5,
+            "right_offsets": [
+              7,
+              11
+            ]
+          },
+          "d": 2,
+          "per_step_left_right": [
+            1,
+            5
+          ],
+          "q": 3,
+          "total": 6,
+          "w": 7
+        }
+      }
+    },
+    {
+      "action": "",
+      "area": "convention",
+      "id": "SL22",
+      "item": "W11: temporal period formula L=q*p/gcd(p,d) and Rule-54/Rule-184 background classes",
+      "lanes": [
+        "round11_vacuum_discovery",
+        "round11_bench",
+        "round11_collisions",
+        "round11_object_discovery"
+      ],
+      "verdict": "consistent",
+      "witness": {
+        "note": "",
+        "witness": {
+          "formula_checks": {
+            "rule110": true,
+            "rule184": true,
+            "rule54": true
+          },
+          "rule110_ether_L": 7,
+          "rule184_word_01_L": 2,
+          "rule54_word_0001": {
+            "L": 4,
+            "cycle_words": [
+              "0001",
+              "1011",
+              "0100",
+              "1110"
+            ],
+            "kind": "general_temporal_cycle",
+            "shift_return_d": 2,
+            "shift_return_q": 2
+          }
+        }
+      }
+    },
+    {
+      "action": "reconcile before cross-lane numeric comparison",
+      "area": "convention",
+      "id": "SL23",
+      "item": "W12: ether residue (mod p) vs ether-frame velocity fields",
+      "lanes": [
+        "round11_conserved",
+        "round11_collisions",
+        "round11_rule110_catalog",
+        "round11_rule110_long",
+        "round11_bench",
+        "round11_object_discovery"
+      ],
+      "verdict": "needs_qualification",
+      "witness": {
+        "note": "residue mod p and signed velocity (e-s*q)/q carry different information; see W05 for representative dependence",
+        "witness": {
+          "S01_q": 3,
+          "S01_raw_displacement": -28,
+          "S01_residue_mod_p": 0,
+          "conserved_candidate_ether_residue_sum_mod_p": "vacuous (all weights 0)",
+          "identity": "(e-s*q) = q*(ether-frame velocity) = -28",
+          "raw_velocity": "-28/3"
+        }
+      }
+    },
+    {
+      "action": "reconcile before cross-lane numeric comparison",
+      "area": "convention",
+      "id": "SL24",
+      "item": "W13: species count differences across lanes (catalog 12 vs collisions 8 vs table 7)",
+      "lanes": [
+        "round11_rule110_catalog",
+        "round11_collisions",
+        "round11_rule110_long"
+      ],
+      "verdict": "needs_qualification",
+      "witness": {
+        "note": "counts are cap-relative: collisions R110-S01 (w=27) and R110-S02 (w=31) exceed catalog span/window cap 16; R110-S02 (w=31) exceeds collision table width cap 30",
+        "witness": {
+          "catalog_span_cap": 16,
+          "catalog_species": 12,
+          "catalog_widths": [
+            7,
+            12,
+            12,
+            12,
+            12,
+            12,
+            12,
+            15,
+            15,
+            16,
+            16,
+            16
+          ],
+          "collision_table_width_cap": 30,
+          "collisions_species": 8,
+          "collisions_table_species": 7,
+          "collisions_widths": [
+            7,
+            12,
+            12,
+            14,
+            14,
+            16,
+            27,
+            31
+          ],
+          "excluded_from_table": [
+            "R110-S02"
+          ]
+        }
+      }
+    },
+    {
+      "action": "",
+      "area": "convention",
+      "id": "SL25",
+      "item": "W14: exact arithmetic field declarations",
+      "lanes": [
+        "round11_vacuum_discovery",
+        "round11_object_discovery",
+        "round11_rule110_catalog",
+        "round11_collisions",
+        "round11_intrinsic_boundaries",
+        "round11_bench",
+        "round11_conserved",
+        "round11_simulator",
+        "round11_rule110_long"
+      ],
+      "verdict": "consistent",
+      "witness": {
+        "note": "",
+        "witness": {
+          "declared_exact_all_lanes": true,
+          "float_source_hits": []
+        }
+      }
+    },
+    {
+      "action": "",
+      "area": "convention",
+      "id": "SL26",
+      "item": "W15: Rule-54 0001 ether is a general temporal cycle / block shift, not q=1 pure shift",
+      "lanes": [
+        "round11_vacuum_discovery",
+        "round11_bench",
+        "round11_collisions",
+        "round11_object_discovery",
+        "round11_intrinsic_boundaries"
+      ],
+      "verdict": "consistent",
+      "witness": {
+        "note": "",
+        "witness": {
+          "all_not_q1_pure_shift": true,
+          "bench_block_shift": {
+            "block_d": 2,
+            "block_q": 2,
+            "cycle_words": [
+              "0001",
+              "1011",
+              "0100",
+              "1110"
+            ],
+            "kind": "block_shift",
+            "p": 4,
+            "signed_block_d": 2,
+            "temporal_period": 4,
+            "word": "0001",
+            "word_int": 8
+          },
+          "collisions_rule54_cycle": [
+            "0001",
+            "1011",
+            "0100",
+            "1110"
+          ],
+          "object_pure_shift": false,
+          "vacuum_kind": "general_temporal_cycle",
+          "vacuum_shift_return": [
+            2,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "action": "",
+      "area": "convention",
+      "id": "SL27",
+      "item": "W16: Rule-184 alternating/zero background and species conventions",
+      "lanes": [
+        "round11_vacuum_discovery",
+        "round11_collisions",
+        "round11_object_discovery",
+        "round11_conserved",
+        "round11_bench"
+      ],
+      "verdict": "consistent",
+      "witness": {
+        "note": "",
+        "witness": {
+          "collisions_alternating_words": [
+            "01",
+            "10"
+          ],
+          "collisions_species": [
+            [
+              "R184-S01",
+              -1
+            ],
+            [
+              "R184-S02",
+              1
+            ]
+          ],
+          "conserved_charge_basis": [
+            [
+              1,
+              -1
+            ]
+          ],
+          "object_certificate_word": "0",
+          "vacuum_01_p2_s1_L2": true
+        }
+      }
+    },
+    {
+      "action": "declare or qualify cross-lane convention",
+      "area": "convention_gap",
+      "id": "SL28",
+      "item": "G01: signed representative of the ether shift s is not reported by these lanes (raw s=10 only)",
+      "lanes": [
+        "round11_collisions",
+        "round11_intrinsic_boundaries",
+        "round11_simulator"
+      ],
+      "verdict": "needs_qualification",
+      "witness": {
+        "non_reporters": {
+          "round11_collisions": 10,
+          "round11_intrinsic_boundaries": 10,
+          "round11_simulator": 10
+        },
+        "signed_reporters": {
+          "round11_bench": -4,
+          "round11_object_discovery": -4,
+          "round11_rule110_catalog": -4,
+          "round11_rule110_long": -4,
+          "round11_vacuum_discovery": -4
+        },
+        "signed_value": -4
+      }
+    },
+    {
+      "action": "read as open conjectural extensions, not asserted results",
+      "area": "axiom_scope",
+      "id": "SL29",
+      "item": "Q01: open extrapolation hypotheses are phrased in affirmative present tense with status conjectural, while the analogous hypothesis in collisions is labelled refuted",
+      "lanes": [
+        "round11_vacuum_discovery",
+        "round11_rule110_catalog",
+        "round11_object_discovery"
+      ],
+      "verdict": "needs_qualification",
+      "witness": {
+        "collisions_11_status": "refuted",
+        "object_discovery_12": "The exact finite results extend to asymptotic ECA object classification ...",
+        "rule110_catalog_15": "The bounded 12-species catalogue is a complete Cook A-H classification ...",
+        "strongest_objection_columns": "all three state finite caps cannot establish the claim",
+        "vacuum_11": "Bounded p<=16 enumeration extends to an asymptotic classification ..."
+      }
+    },
+    {
+      "action": "prediction path verified to perform zero lattice updates; costs reported separately",
+      "area": "axiom_scope",
+      "id": "SL30",
+      "item": "Q02: 'no intervening spacetime' means the prediction path only; offline certification, direct verification to T_verify and one-period species checks still use exact CA evolution",
+      "lanes": [
+        "round11_rule110_long"
+      ],
+      "verdict": "needs_qualification",
+      "witness": {
+        "direct_verification_cell_steps_used": 1120000,
+        "prediction_path_lattice_updates": 0,
+        "species_cycle_verification_cell_steps": 35000,
+        "table_certification_cell_steps": 5174400
+      }
+    },
+    {
+      "action": "read as finite-table statements; lane explicitly disclaims physical conserved quantities",
+      "area": "axiom_scope",
+      "id": "SL31",
+      "item": "Q03: 'conserved' is table-relative; no microscopic additive/linear charge or velocity-compatible charge was found for Rules 110/54, and ether-residue sum is vacuous",
+      "lanes": [
+        "round11_conserved"
+      ],
+      "verdict": "needs_qualification",
+      "witness": {
+        "bridges_not_found": [
+          "rule54",
+          "rule110"
+        ],
+        "ether_residue_vacuous": true,
+        "rule110_count_nullity": 3,
+        "rule110_count_velocity_nullity": 0
+      }
+    },
+    {
+      "action": "no representation-free uniqueness claim; read as conditional finite criterion",
+      "area": "axiom_scope",
+      "id": "SL32",
+      "item": "Q04: 'intrinsic' criteria are declared objectives relative to a specified background/readout/weight and bounded caps; lane documents gauge and identifiability limits",
+      "lanes": [
+        "round11_intrinsic_boundaries"
+      ],
+      "verdict": "needs_qualification",
+      "witness": {
+        "checks": {
+          "c1_r110_glider_a_rigid_q3_d2": true,
+          "c1_r110_stationary_rigid_q7_d0": true,
+          "c1_r184_rigid_q1_d1": true,
+          "c1_r30_not_localized": true,
+          "c1_r54_rigid_q1_d1": true,
+          "c2_dilation_identity_all": true,
+          "c2_residual_identity_fails_some_k1": true,
+          "c2_residual_identity_k0_all": true,
+          "c3_r184_profile_collision": true,
+          "c3_r54_threshold_gamma_1": true,
+          "gauge_background_phase_ties": true,
+          "gauge_reflection_leading_asymmetric": true,
+          "gauge_reflection_word_equal": true,
+          "gauge_translation_all_shifts": true,
+          "ident_w1_all_widths_leak_zero": true,
+          "ident_w1_anchor_bundling": true,
+          "ident_w2_background_flips_verdict": true,
+          "ident_w5_hull_tie": true,
+          "ident_w8_causal_state_blind": true,
+          "static_beta0_gauge_all_rules": true,
+          "static_collapse_all_rules": true
+        },
+        "open_problem": "deriving intrinsic boundaries without declaring background family, readout, weight and causal depth",
+        "synthesis_status": "conjectural"
+      }
+    },
+    {
+      "action": "no positive novelty claim found; source-audit verdicts are 'partially novel at most' or 'prior'",
+      "area": "axiom_scope",
+      "id": "SL33",
+      "item": "Q05: novelty wording scan",
+      "lanes": [
+        "round11_vacuum_discovery",
+        "round11_object_discovery",
+        "round11_rule110_catalog",
+        "round11_collisions",
+        "round11_intrinsic_boundaries",
+        "round11_bench",
+        "round11_conserved",
+        "round11_simulator",
+        "round11_rule110_long"
+      ],
+      "verdict": "consistent",
+      "witness": {
+        "conserved_cites_prior_R11_S10": "no novelty is claimed for a glider charge",
+        "novelty_disclaimers": 5,
+        "positive_novelty_flags": 0,
+        "source_audit_verdict_ids": [
+          "C22",
+          "C23",
+          "C24",
+          "C25",
+          "C26",
+          "C27",
+          "C28",
+          "C29"
+        ],
+        "source_audit_verdict_rows": 8
+      }
+    },
+    {
+      "action": "no quantum/SR/field-theory claim in Round-11 lanes",
+      "area": "axiom_scope",
+      "id": "SL34",
+      "item": "Q06: quantum / SR / field-theory contamination scan",
+      "lanes": [
+        "round11_vacuum_discovery",
+        "round11_object_discovery",
+        "round11_rule110_catalog",
+        "round11_collisions",
+        "round11_intrinsic_boundaries",
+        "round11_bench",
+        "round11_conserved",
+        "round11_simulator",
+        "round11_rule110_long"
+      ],
+      "verdict": "consistent",
+      "witness": {
+        "hits": 0
+      }
+    },
+    {
+      "action": "qualify cross-lane comparison",
+      "area": "cross_lane",
+      "id": "SL35",
+      "item": "R04: Rule-110 species catalogue / collision species mapping",
+      "lanes": [
+        "round11_rule110_catalog",
+        "round11_collisions",
+        "round11_rule110_long"
+      ],
+      "verdict": "needs_qualification",
+      "witness": "species identifiers collide across lanes; counts differ by caps (W06, W13)"
+    },
+    {
+      "action": "",
+      "area": "scope",
+      "id": "SL36",
+      "item": "read-only audit scope; no edits to other lanes; no asymptotic/physical/quantum claim",
+      "lanes": [
+        "round11_vacuum_discovery",
+        "round11_object_discovery",
+        "round11_rule110_catalog",
+        "round11_collisions",
+        "round11_intrinsic_boundaries",
+        "round11_bench",
+        "round11_conserved",
+        "round11_simulator",
+        "round11_rule110_long"
+      ],
+      "verdict": "consistent",
+      "witness": {
+        "contract_checks": 252,
+        "lanes_audited": 9,
+        "rederivation_checks": 3416,
+        "rederivation_failures": 0
+      }
+    }
+  ]
+}

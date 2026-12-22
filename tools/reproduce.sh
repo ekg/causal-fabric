@@ -205,6 +205,26 @@ python3 -m experiments.round10_qm_adv.run_all >/tmp/causal_fabric_round10_qm_adv
 python3 -m experiments.round10_spec_adv.run_all >/tmp/causal_fabric_round10_spec_adv.log
 CMDS
 
+  # ---- Round 11: automatic particle physics from classical CA rules (staged waves)
+  run_batch <<'CMDS'
+python3 -m experiments.round11_vacuum_discovery.run_all >/tmp/causal_fabric_round11_vacuum_discovery.log
+python3 -m experiments.round11_object_discovery.run_all >/tmp/causal_fabric_round11_object_discovery.log
+python3 -m experiments.round11_rule110_catalog.run_all >/tmp/causal_fabric_round11_rule110_catalog.log
+python3 -m experiments.round11_collisions.run_all >/tmp/causal_fabric_round11_collisions.log
+python3 -m experiments.round11_intrinsic_boundaries.run_all >/tmp/causal_fabric_round11_intrinsic_boundaries.log
+python3 -m experiments.round11_bench.run_all >/tmp/causal_fabric_round11_bench.log
+CMDS
+  run_batch <<'CMDS'
+python3 -m experiments.round11_conserved.run_all >/tmp/causal_fabric_round11_conserved.log
+python3 -m experiments.round11_simulator.run_all >/tmp/causal_fabric_round11_simulator.log
+python3 -m experiments.round11_rule110_long.run_all >/tmp/causal_fabric_round11_rule110_long.log
+CMDS
+  run_batch <<'CMDS'
+python3 -m experiments.round11_adv.run_all >/tmp/causal_fabric_round11_adv.log
+python3 -m experiments.round11_sim_intrinsic_adv.run_all >/tmp/causal_fabric_round11_sim_intrinsic_adv.log
+python3 -m experiments.round11_spec_adv.run_all >/tmp/causal_fabric_round11_spec_adv.log
+CMDS
+
   python3 tools/verify_manifests.py
   python3 tools/build_claims.py
 }

@@ -1,0 +1,89 @@
+{
+  "command": "python3 -m experiments.round11_rule110_catalog.run_all",
+  "lane": "round11-rule110-catalog",
+  "parameters": {
+    "catalogue": {
+      "block_pair_d_abs_max": 12,
+      "block_pair_horizon": 60,
+      "block_pair_q_max": 9,
+      "ether_phase_rotations": 14,
+      "frame_horizons": [
+        3,
+        6,
+        9,
+        12
+      ],
+      "frame_velocities": [
+        "-1",
+        "-2/3",
+        "-1/2",
+        "-1/3",
+        "0",
+        "1/3",
+        "1/2",
+        "2/3",
+        "1"
+      ],
+      "narrow_window_scan_max": 16,
+      "spacetime_hash_horizon": 60,
+      "trajectory_horizon": 96
+    },
+    "controls": {
+      "fixed_point_window_seed": 20240917,
+      "fixed_point_window_stride": 7919,
+      "fixed_point_window_trials": 32,
+      "random_row_seed": 20240918,
+      "random_row_stride": 7919,
+      "random_row_trials": 32,
+      "rule30_ring_periods": 80,
+      "window_growth_widths": [
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    "ether": {
+      "obs_horizon": 300,
+      "obs_lcg_seed": 20240917,
+      "obs_ring_width": 504,
+      "obs_trial_stride": 7919,
+      "obs_trials": 20,
+      "obs_window": [
+        200,
+        300
+      ],
+      "p_max": 16,
+      "rule": 110
+    },
+    "interfaces": {
+      "reachable_state_cap": 250000,
+      "recovery_horizon_blocks": 3,
+      "registration_example_output_bits": 2,
+      "sensor_horizon_blocks": 3
+    },
+    "scan": {
+      "horizon": 50,
+      "min_rigid_checks": 12,
+      "q_max": 24,
+      "ring_periods": 80,
+      "rule": 110,
+      "seed_len_max": 8,
+      "span_max": 16
+    }
+  },
+  "results_file": "data/results.json",
+  "results_sha256": "703593824e60494a85243857de4c2d44532ffee9ced1e47f48ad33f2ef0d4891",
+  "source_sha256": {
+    "experiments/round11_rule110_catalog/__init__.py": "58fc12857715c6205460aec6109aa9ece0e601d6a2fcc1b417ac09fe4e42cac4",
+    "experiments/round11_rule110_catalog/claims.tsv": "3b6678d0789e7f90d4f89ae497b18f7aba62fa751beb51b5ae33a273fb0cbd1d",
+    "experiments/round11_rule110_catalog/controls.py": "bcdbeba5d2fe7e73cd049254958d6bdb493b90e4a0c2a6e453782ed676f95854",
+    "experiments/round11_rule110_catalog/ether.py": "cbd187ca6394ca697a26e254b93f35173ef8bcbf4925b15077945caeade66d63",
+    "experiments/round11_rule110_catalog/interfaces.py": "dda2af1fe88433b5d683d4c88b0ee76d8d5b05cb1b81a38f9a1954860daad5a0",
+    "experiments/round11_rule110_catalog/notes.md": "f3f31bd5a36cbdfce36ca5ddf5668e0ced5a589872c0541de62928bfa5d6147b",
+    "experiments/round11_rule110_catalog/rules.py": "c93a5fc762e775873ccf60e6e833df23a64466b51e8f01324ad7bcaa8085af5a",
+    "experiments/round11_rule110_catalog/run_all.py": "4542765cc418bc1ee4becafdff324a18a648fd63e3cc96a91980f15278c141e4",
+    "experiments/round11_rule110_catalog/species.py": "450258cff62f9b7c5f53cf05eb9cf80d076f52aac3c1f4f19ca6e829e312faa2",
+    "tests/test_round11_rule110_catalog.py": "caeff818c22f5a993ace4560b85bf296de6d48ea6d47421601c21155b96ce765"
+  }
+}

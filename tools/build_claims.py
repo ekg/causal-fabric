@@ -169,6 +169,20 @@ ID_PREFIX = {
     "experiments/round12_bench/claims.tsv": "R12BENCH-",
     "experiments/round12_adv/claims.tsv": "R12ADV-",
     "experiments/round12_spec_adv/claims.tsv": "R12SPECADV-",
+    "experiments/round13_refdom_formalism/claims.tsv": "R13FORM-",
+    "experiments/round13_refdom_discovery/claims.tsv": "R13DISC-",
+    "experiments/round13_closure_chemistry/claims.tsv": "R13CHEM-",
+    "experiments/round13_closure_theory/claims.tsv": "R13CTH-",
+    "experiments/round13_topo_charges/claims.tsv": "R13TOPQ-",
+    "experiments/round13_intrinsic_id/claims.tsv": "R13INTID-",
+    "sources/round13_claims.tsv": "R13SOURCE-",
+    "proofs/lean/round13/claims.tsv": "R13LEAN-",
+    "experiments/round13_bench/claims.tsv": "R13BENCH-",
+    "experiments/round13_domain_sim/claims.tsv": "R13DSIM-",
+    "experiments/round13_cybernetics/claims.tsv": "R13CYB-",
+    "experiments/round13_unified/claims.tsv": "R13UNIF-",
+    "experiments/round13_adv/claims.tsv": "R13ADV-",
+    "experiments/round13_spec_adv/claims.tsv": "R13SPECADV-",
 }
 
 LEDGERS = [
@@ -334,6 +348,20 @@ LEDGERS = [
     "experiments/round12_bench/claims.tsv",
     "experiments/round12_adv/claims.tsv",
     "experiments/round12_spec_adv/claims.tsv",
+    "experiments/round13_refdom_formalism/claims.tsv",
+    "experiments/round13_refdom_discovery/claims.tsv",
+    "experiments/round13_closure_chemistry/claims.tsv",
+    "experiments/round13_closure_theory/claims.tsv",
+    "experiments/round13_topo_charges/claims.tsv",
+    "experiments/round13_intrinsic_id/claims.tsv",
+    "sources/round13_claims.tsv",
+    "proofs/lean/round13/claims.tsv",
+    "experiments/round13_bench/claims.tsv",
+    "experiments/round13_domain_sim/claims.tsv",
+    "experiments/round13_cybernetics/claims.tsv",
+    "experiments/round13_unified/claims.tsv",
+    "experiments/round13_adv/claims.tsv",
+    "experiments/round13_spec_adv/claims.tsv",
 ]
 
 

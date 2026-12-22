@@ -32,6 +32,14 @@ run_full() {
   python3 -m experiments.contextual_adversarial.run_all >/tmp/causal_fabric_contextual_adversarial.log
   python3 -m experiments.contextual_bridge.run_experiments >/tmp/causal_fabric_contextual_bridge.log
   python3 -m experiments.contextual_use.run_benchmark >/tmp/causal_fabric_contextual_use.log
+  python3 -m experiments.context4_collapse.checker >/tmp/causal_fabric_context4_collapse.log
+  python3 -m experiments.context4_partial.run_all >/tmp/causal_fabric_context4_partial.log
+  python3 -m experiments.context4_ca_partial.run_all >/tmp/causal_fabric_context4_ca_partial.log
+  python3 -m experiments.context4_scan.run_checks >/tmp/causal_fabric_context4_scan.log
+  python3 -m experiments.context4_tensor.run_checks >/tmp/causal_fabric_context4_tensor.log
+  python3 -m experiments.context4_composition.run_all >/tmp/causal_fabric_context4_composition.log
+  python3 -m experiments.context4_adversarial.run_all >/tmp/causal_fabric_context4_adversarial.log
+  python3 -m experiments.context4_use.run_benchmark >/tmp/causal_fabric_context4_use.log
   python3 tools/verify_manifests.py
   python3 tools/build_claims.py
 }

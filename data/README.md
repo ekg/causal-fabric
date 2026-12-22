@@ -12,7 +12,8 @@ Generated datasets are kept next to their lane code and accompanied by SHA-256 m
 - `experiments/contextual_ca/data/` — Round-3 CA context atlas JSON files + `manifest.json` (13 files).
 - `experiments/contextual_tensor/data/` — linear contextual rank certificates and CA-rectangle search summary.
 - `experiments/contextual_use/` — operational benchmark `results.json` + `manifest.json`.
-- `experiments/contextual_theory/`, `contextual_control/`, `contextual_composition/`, `contextual_bridge/`, `contextual_adversarial/` — exact witness/quotient/policy result JSONs.
+- `experiments/contextual_theory/`, `contextual_control/`, `contextual_composition/`, `contextual_bridge/`, `contextual_adversarial/` — Round-3 exact witness/quotient/policy result JSONs.
+- `experiments/context4_collapse/`, `context4_partial/`, `context4_ca_partial/`, `context4_scan/`, `context4_tensor/`, `context4_composition/`, `context4_adversarial/`, `context4_use/` — Round-4 collapse, closed-cover, CA partial, response-scan, constrained tensor, feedback invariance, adversarial, and benchmark results/manifests.
 - `experiments/reference/fixture.json` — canonical calibration fixture.
 
 Verify the two manifest-backed datasets with:
@@ -21,4 +22,4 @@ Verify the two manifest-backed datasets with:
 python3 tools/verify_manifests.py
 ```
 
-Round-3 manifests verified: `contextual_ca` (13 files) and `contextual_use` (1 file), in addition to `ring_atlas` and `frames`.
+Round-3/4 manifests verified: `contextual_ca` (13 files), `contextual_use` (1), `context4_use` (1), `context4_ca_partial` (1), in addition to `ring_atlas` and `frames`.

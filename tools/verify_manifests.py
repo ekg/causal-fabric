@@ -57,12 +57,25 @@ def verify_generic(base_rel: str, key: str) -> int:
     return n
 
 
+def verify_context4_ca_partial() -> int:
+    base = ROOT / "experiments/context4_ca_partial/data"
+    manifest = json.loads((base / "manifest.json").read_text())
+    name = manifest["results_file"]
+    got = sha256(base / name)
+    want = manifest["results_sha256"]
+    if got != want:
+        raise SystemExit(f"hash mismatch context4_ca_partial/{name}: {got} != {want}")
+    return 1
+
+
 def main() -> None:
     counts = {
         "ring_atlas": verify_ring_atlas(),
         "frames": verify_frames(),
         "contextual_ca": verify_generic("experiments/contextual_ca/data", "data_files"),
         "contextual_use": verify_generic("experiments/contextual_use", "files"),
+        "context4_use": verify_generic("experiments/context4_use", "files"),
+        "context4_ca_partial": verify_context4_ca_partial(),
     }
     print("Manifest hashes verified:", ", ".join(f"{k}={v}" for k, v in counts.items()))
 

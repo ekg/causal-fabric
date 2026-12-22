@@ -28,6 +28,16 @@ ID_PREFIX = {
     "experiments/contextual_adversarial/claims.tsv": "R3ADV-",
     "experiments/contextual_bridge/claims.tsv": "R3BRIDGE-",
     "experiments/contextual_use/claims.tsv": "R3USE-",
+    "experiments/context4_collapse/claims.tsv": "R4COLLAPSE-",
+    "experiments/context4_partial/claims.tsv": "R4PARTIAL-",
+    "experiments/context4_ca_partial/claims.tsv": "R4CAPART-",
+    "experiments/context4_scan/claims.tsv": "R4SCAN-",
+    "experiments/context4_tensor/claims.tsv": "R4TENSOR-",
+    "experiments/context4_composition/claims.tsv": "R4COMP-",
+    "experiments/context4_adversarial/claims.tsv": "R4ADV-",
+    "sources/round4_claims.tsv": "R4SOURCE-",
+    "experiments/context4_use/claims.tsv": "R4USE-",
+    "proofs/lean/context4_claims.tsv": "R4LEAN-",
 }
 
 LEDGERS = [
@@ -52,6 +62,16 @@ LEDGERS = [
     "experiments/contextual_bridge/claims.tsv",
     "experiments/contextual_use/claims.tsv",
     "proofs/lean/contextual_claims.tsv",
+    "experiments/context4_collapse/claims.tsv",
+    "experiments/context4_partial/claims.tsv",
+    "experiments/context4_ca_partial/claims.tsv",
+    "experiments/context4_scan/claims.tsv",
+    "experiments/context4_tensor/claims.tsv",
+    "experiments/context4_composition/claims.tsv",
+    "experiments/context4_adversarial/claims.tsv",
+    "sources/round4_claims.tsv",
+    "experiments/context4_use/claims.tsv",
+    "proofs/lean/context4_claims.tsv",
 ]
 
 
@@ -69,7 +89,7 @@ def canonical_status(raw: str) -> str:
         or low.startswith("conditional")
     ):
         return "conjectural"
-    if "conjectural" in low:
+    if "conjectural" in low or "coverage-limited negative" in low:
         return "conjectural"
     if "numerically supported" in low:
         return "numerically supported"

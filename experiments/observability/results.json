@@ -1,0 +1,4549 @@
+{
+  "conventions": {
+    "field": "GF(2) for all linear algebra; exact integer/finite enumeration",
+    "linear_model": "x_{t+1} = A x_t + B u_t; rows of A are e_i^T A",
+    "observability_rows": "C A^j for j = 0..T inclusive",
+    "reachability_columns": "A^j B for j = 0..T inclusive",
+    "grouped_cost": "one location trace charged once (cost 1)",
+    "individual_cost": "one (location, time) observation charged once (cost 1)",
+    "nonlinear_model": "x_{t+1} = F(x_t) XOR u_t; cost = total popcount(u_t)",
+    "nonlinear_observation": "sensor cells observed at times 0..T inclusive"
+  },
+  "calibration_scaled": [
+    {
+      "rule": 90,
+      "t": 1,
+      "n": 3,
+      "cut_log2_ranks": [
+        2,
+        2,
+        2
+      ],
+      "flat_certified": [
+        true,
+        true,
+        true
+      ],
+      "normalized_squared_singular_value": [
+        0.25,
+        0.25,
+        0.25
+      ],
+      "multiplicity": [
+        4,
+        4,
+        4
+      ],
+      "g": 2,
+      "s_schmidt": [
+        2,
+        2,
+        2
+      ],
+      "e": {
+        "e_AB": 0,
+        "e_BC": 0,
+        "e_CA": 0
+      }
+    },
+    {
+      "rule": 102,
+      "t": 1,
+      "n": 3,
+      "cut_log2_ranks": [
+        2,
+        2,
+        2
+      ],
+      "flat_certified": [
+        true,
+        true,
+        true
+      ],
+      "normalized_squared_singular_value": [
+        0.25,
+        0.25,
+        0.25
+      ],
+      "multiplicity": [
+        4,
+        4,
+        4
+      ],
+      "g": 0,
+      "s_schmidt": [
+        2,
+        2,
+        2
+      ],
+      "e": {
+        "e_AB": 1,
+        "e_BC": 1,
+        "e_CA": 1
+      }
+    },
+    {
+      "rule": 150,
+      "t": 1,
+      "n": 3,
+      "cut_log2_ranks": [
+        2,
+        2,
+        2
+      ],
+      "flat_certified": [
+        true,
+        true,
+        true
+      ],
+      "normalized_squared_singular_value": [
+        0.25,
+        0.25,
+        0.25
+      ],
+      "multiplicity": [
+        4,
+        4,
+        4
+      ],
+      "g": 2,
+      "s_schmidt": [
+        2,
+        2,
+        2
+      ],
+      "e": {
+        "e_AB": 0,
+        "e_BC": 0,
+        "e_CA": 0
+      }
+    },
+    {
+      "rule": 170,
+      "t": 1,
+      "n": 3,
+      "cut_log2_ranks": [
+        2,
+        2,
+        2
+      ],
+      "flat_certified": [
+        true,
+        true,
+        true
+      ],
+      "normalized_squared_singular_value": [
+        0.25,
+        0.25,
+        0.25
+      ],
+      "multiplicity": [
+        4,
+        4,
+        4
+      ],
+      "g": 0,
+      "s_schmidt": [
+        2,
+        2,
+        2
+      ],
+      "e": {
+        "e_AB": 1,
+        "e_BC": 1,
+        "e_CA": 1
+      }
+    },
+    {
+      "rule": 90,
+      "t": 2,
+      "n": 6,
+      "cut_log2_ranks": [
+        4,
+        4,
+        4
+      ],
+      "flat_certified": [
+        true,
+        true,
+        true
+      ],
+      "normalized_squared_singular_value": [
+        0.0625,
+        0.0625,
+        0.0625
+      ],
+      "multiplicity": [
+        16,
+        16,
+        16
+      ],
+      "g": 4,
+      "s_schmidt": [
+        4,
+        4,
+        4
+      ],
+      "e": {
+        "e_AB": 0,
+        "e_BC": 0,
+        "e_CA": 0
+      }
+    },
+    {
+      "rule": 102,
+      "t": 2,
+      "n": 6,
+      "cut_log2_ranks": [
+        4,
+        4,
+        4
+      ],
+      "flat_certified": [
+        true,
+        true,
+        true
+      ],
+      "normalized_squared_singular_value": [
+        0.0625,
+        0.0625,
+        0.0625
+      ],
+      "multiplicity": [
+        16,
+        16,
+        16
+      ],
+      "g": 0,
+      "s_schmidt": [
+        4,
+        4,
+        4
+      ],
+      "e": {
+        "e_AB": 2,
+        "e_BC": 2,
+        "e_CA": 2
+      }
+    },
+    {
+      "rule": 150,
+      "t": 2,
+      "n": 6,
+      "cut_log2_ranks": [
+        4,
+        4,
+        4
+      ],
+      "flat_certified": [
+        true,
+        true,
+        true
+      ],
+      "normalized_squared_singular_value": [
+        0.0625,
+        0.0625,
+        0.0625
+      ],
+      "multiplicity": [
+        16,
+        16,
+        16
+      ],
+      "g": 4,
+      "s_schmidt": [
+        4,
+        4,
+        4
+      ],
+      "e": {
+        "e_AB": 0,
+        "e_BC": 0,
+        "e_CA": 0
+      }
+    },
+    {
+      "rule": 170,
+      "t": 2,
+      "n": 6,
+      "cut_log2_ranks": [
+        4,
+        4,
+        4
+      ],
+      "flat_certified": [
+        true,
+        true,
+        true
+      ],
+      "normalized_squared_singular_value": [
+        0.0625,
+        0.0625,
+        0.0625
+      ],
+      "multiplicity": [
+        16,
+        16,
+        16
+      ],
+      "g": 0,
+      "s_schmidt": [
+        4,
+        4,
+        4
+      ],
+      "e": {
+        "e_AB": 2,
+        "e_BC": 2,
+        "e_CA": 2
+      }
+    }
+  ],
+  "linear_ca": [
+    {
+      "rule": 0,
+      "n": 3,
+      "t_horizon": 2,
+      "trace_dims": [
+        1,
+        1,
+        1
+      ],
+      "observable_dim": 3,
+      "fully_observable": true,
+      "individual_min_observations": 3,
+      "exact_grouped_cost": 3,
+      "exact_optimal_subsets": [
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "greedy_grouped_cost": 3,
+      "greedy_grouped_chosen": [
+        0,
+        1,
+        2
+      ],
+      "greedy_suboptimal": false,
+      "output_map_rank": 0,
+      "g": 0,
+      "e": {
+        "e_AB": 0,
+        "e_BC": 0,
+        "e_CA": 0
+      },
+      "cut_log2_ranks": [
+        0,
+        0,
+        0
+      ],
+      "cut_flat": [
+        true,
+        true,
+        true
+      ],
+      "cut_normalized_squared": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "rule": 60,
+      "n": 3,
+      "t_horizon": 2,
+      "trace_dims": [
+        3,
+        3,
+        3
+      ],
+      "observable_dim": 3,
+      "fully_observable": true,
+      "individual_min_observations": 3,
+      "exact_grouped_cost": 1,
+      "exact_optimal_subsets": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      "greedy_grouped_cost": 1,
+      "greedy_grouped_chosen": [
+        0
+      ],
+      "greedy_suboptimal": false,
+      "output_map_rank": 2,
+      "g": 0,
+      "e": {
+        "e_AB": 1,
+        "e_BC": 1,
+        "e_CA": 1
+      },
+      "cut_log2_ranks": [
+        2,
+        2,
+        2
+      ],
+      "cut_flat": [
+        true,
+        true,
+        true
+      ],
+      "cut_normalized_squared": [
+        0.25,
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "rule": 90,
+      "n": 3,
+      "t_horizon": 2,
+      "trace_dims": [
+        2,
+        2,
+        2
+      ],
+      "observable_dim": 3,
+      "fully_observable": true,
+      "individual_min_observations": 3,
+      "exact_grouped_cost": 2,
+      "exact_optimal_subsets": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "greedy_grouped_cost": 2,
+      "greedy_grouped_chosen": [
+        0,
+        1
+      ],
+      "greedy_suboptimal": false,
+      "output_map_rank": 2,
+      "g": 2,
+      "e": {
+        "e_AB": 0,
+        "e_BC": 0,
+        "e_CA": 0
+      },
+      "cut_log2_ranks": [
+        2,
+        2,
+        2
+      ],
+      "cut_flat": [
+        true,
+        true,
+        true
+      ],
+      "cut_normalized_squared": [
+        0.25,
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "rule": 102,
+      "n": 3,
+      "t_horizon": 2,
+      "trace_dims": [
+        3,
+        3,
+        3
+      ],
+      "observable_dim": 3,
+      "fully_observable": true,
+      "individual_min_observations": 3,
+      "exact_grouped_cost": 1,
+      "exact_optimal_subsets": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      "greedy_grouped_cost": 1,
+      "greedy_grouped_chosen": [
+        0
+      ],
+      "greedy_suboptimal": false,
+      "output_map_rank": 2,
+      "g": 0,
+      "e": {
+        "e_AB": 1,
+        "e_BC": 1,
+        "e_CA": 1
+      },
+      "cut_log2_ranks": [
+        2,
+        2,
+        2
+      ],
+      "cut_flat": [
+        true,
+        true,
+        true
+      ],
+      "cut_normalized_squared": [
+        0.25,
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "rule": 150,
+      "n": 3,
+      "t_horizon": 2,
+      "trace_dims": [
+        2,
+        2,
+        2
+      ],
+      "observable_dim": 3,
+      "fully_observable": true,
+      "individual_min_observations": 3,
+      "exact_grouped_cost": 2,
+      "exact_optimal_subsets": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "greedy_grouped_cost": 2,
+      "greedy_grouped_chosen": [
+        0,
+        1
+      ],
+      "greedy_suboptimal": false,
+      "output_map_rank": 1,
+      "g": 2,
+      "e": {
+        "e_AB": 0,
+        "e_BC": 0,
+        "e_CA": 0
+      },
+      "cut_log2_ranks": [
+        2,
+        2,
+        2
+      ],
+      "cut_flat": [
+        true,
+        true,
+        true
+      ],
+      "cut_normalized_squared": [
+        0.25,
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "rule": 170,
+      "n": 3,
+      "t_horizon": 2,
+      "trace_dims": [
+        3,
+        3,
+        3
+      ],
+      "observable_dim": 3,
+      "fully_observable": true,
+      "individual_min_observations": 3,
+      "exact_grouped_cost": 1,
+      "exact_optimal_subsets": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      "greedy_grouped_cost": 1,
+      "greedy_grouped_chosen": [
+        0
+      ],
+      "greedy_suboptimal": false,
+      "output_map_rank": 3,
+      "g": 0,
+      "e": {
+        "e_AB": 1,
+        "e_BC": 1,
+        "e_CA": 1
+      },
+      "cut_log2_ranks": [
+        2,
+        2,
+        2
+      ],
+      "cut_flat": [
+        true,
+        true,
+        true
+      ],
+      "cut_normalized_squared": [
+        0.25,
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "rule": 204,
+      "n": 3,
+      "t_horizon": 2,
+      "trace_dims": [
+        1,
+        1,
+        1
+      ],
+      "observable_dim": 3,
+      "fully_observable": true,
+      "individual_min_observations": 3,
+      "exact_grouped_cost": 3,
+      "exact_optimal_subsets": [
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "greedy_grouped_cost": 3,
+      "greedy_grouped_chosen": [
+        0,
+        1,
+        2
+      ],
+      "greedy_suboptimal": false,
+      "output_map_rank": 3,
+      "g": 0,
+      "e": {
+        "e_AB": 0,
+        "e_BC": 0,
+        "e_CA": 0
+      },
+      "cut_log2_ranks": [
+        0,
+        0,
+        0
+      ],
+      "cut_flat": [
+        true,
+        true,
+        true
+      ],
+      "cut_normalized_squared": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "rule": 240,
+      "n": 3,
+      "t_horizon": 2,
+      "trace_dims": [
+        3,
+        3,
+        3
+      ],
+      "observable_dim": 3,
+      "fully_observable": true,
+      "individual_min_observations": 3,
+      "exact_grouped_cost": 1,
+      "exact_optimal_subsets": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      "greedy_grouped_cost": 1,
+      "greedy_grouped_chosen": [
+        0
+      ],
+      "greedy_suboptimal": false,
+      "output_map_rank": 3,
+      "g": 0,
+      "e": {
+        "e_AB": 1,
+        "e_BC": 1,
+        "e_CA": 1
+      },
+      "cut_log2_ranks": [
+        2,
+        2,
+        2
+      ],
+      "cut_flat": [
+        true,
+        true,
+        true
+      ],
+      "cut_normalized_squared": [
+        0.25,
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "rule": 0,
+      "n": 4,
+      "t_horizon": 3,
+      "trace_dims": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "observable_dim": 4,
+      "fully_observable": true,
+      "individual_min_observations": 4,
+      "exact_grouped_cost": 4,
+      "exact_optimal_subsets": [
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "greedy_grouped_cost": 4,
+      "greedy_grouped_chosen": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "greedy_suboptimal": false,
+      "output_map_rank": 0
+    },
+    {
+      "rule": 60,
+      "n": 4,
+      "t_horizon": 3,
+      "trace_dims": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "observable_dim": 4,
+      "fully_observable": true,
+      "individual_min_observations": 4,
+      "exact_grouped_cost": 1,
+      "exact_optimal_subsets": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "greedy_grouped_cost": 1,
+      "greedy_grouped_chosen": [
+        0
+      ],
+      "greedy_suboptimal": false,
+      "output_map_rank": 3
+    },
+    {
+      "rule": 90,
+      "n": 4,
+      "t_horizon": 3,
+      "trace_dims": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "observable_dim": 4,
+      "fully_observable": true,
+      "individual_min_observations": 4,
+      "exact_grouped_cost": 2,
+      "exact_optimal_subsets": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "greedy_grouped_cost": 2,
+      "greedy_grouped_chosen": [
+        0,
+        1
+      ],
+      "greedy_suboptimal": false,
+      "output_map_rank": 2
+    },
+    {
+      "rule": 102,
+      "n": 4,
+      "t_horizon": 3,
+      "trace_dims": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "observable_dim": 4,
+      "fully_observable": true,
+      "individual_min_observations": 4,
+      "exact_grouped_cost": 1,
+      "exact_optimal_subsets": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "greedy_grouped_cost": 1,
+      "greedy_grouped_chosen": [
+        0
+      ],
+      "greedy_suboptimal": false,
+      "output_map_rank": 3
+    },
+    {
+      "rule": 150,
+      "n": 4,
+      "t_horizon": 3,
+      "trace_dims": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "observable_dim": 4,
+      "fully_observable": true,
+      "individual_min_observations": 4,
+      "exact_grouped_cost": 2,
+      "exact_optimal_subsets": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "greedy_grouped_cost": 2,
+      "greedy_grouped_chosen": [
+        0,
+        1
+      ],
+      "greedy_suboptimal": false,
+      "output_map_rank": 4
+    },
+    {
+      "rule": 170,
+      "n": 4,
+      "t_horizon": 3,
+      "trace_dims": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "observable_dim": 4,
+      "fully_observable": true,
+      "individual_min_observations": 4,
+      "exact_grouped_cost": 1,
+      "exact_optimal_subsets": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "greedy_grouped_cost": 1,
+      "greedy_grouped_chosen": [
+        0
+      ],
+      "greedy_suboptimal": false,
+      "output_map_rank": 4
+    },
+    {
+      "rule": 204,
+      "n": 4,
+      "t_horizon": 3,
+      "trace_dims": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "observable_dim": 4,
+      "fully_observable": true,
+      "individual_min_observations": 4,
+      "exact_grouped_cost": 4,
+      "exact_optimal_subsets": [
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "greedy_grouped_cost": 4,
+      "greedy_grouped_chosen": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "greedy_suboptimal": false,
+      "output_map_rank": 4
+    },
+    {
+      "rule": 240,
+      "n": 4,
+      "t_horizon": 3,
+      "trace_dims": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "observable_dim": 4,
+      "fully_observable": true,
+      "individual_min_observations": 4,
+      "exact_grouped_cost": 1,
+      "exact_optimal_subsets": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "greedy_grouped_cost": 1,
+      "greedy_grouped_chosen": [
+        0
+      ],
+      "greedy_suboptimal": false,
+      "output_map_rank": 4
+    },
+    {
+      "rule": 0,
+      "n": 5,
+      "t_horizon": 4,
+      "trace_dims": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "observable_dim": 5,
+      "fully_observable": true,
+      "individual_min_observations": 5,
+      "exact_grouped_cost": 5,
+      "exact_optimal_subsets": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      ],
+      "greedy_grouped_cost": 5,
+      "greedy_grouped_chosen": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "greedy_suboptimal": false,
+      "output_map_rank": 0
+    },
+    {
+      "rule": 60,
+      "n": 5,
+      "t_horizon": 4,
+      "trace_dims": [
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "observable_dim": 5,
+      "fully_observable": true,
+      "individual_min_observations": 5,
+      "exact_grouped_cost": 1,
+      "exact_optimal_subsets": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ]
+      ],
+      "greedy_grouped_cost": 1,
+      "greedy_grouped_chosen": [
+        0
+      ],
+      "greedy_suboptimal": false,
+      "output_map_rank": 4
+    },
+    {
+      "rule": 90,
+      "n": 5,
+      "t_horizon": 4,
+      "trace_dims": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "observable_dim": 5,
+      "fully_observable": true,
+      "individual_min_observations": 5,
+      "exact_grouped_cost": 2,
+      "exact_optimal_subsets": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "greedy_grouped_cost": 2,
+      "greedy_grouped_chosen": [
+        0,
+        1
+      ],
+      "greedy_suboptimal": false,
+      "output_map_rank": 4
+    },
+    {
+      "rule": 102,
+      "n": 5,
+      "t_horizon": 4,
+      "trace_dims": [
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "observable_dim": 5,
+      "fully_observable": true,
+      "individual_min_observations": 5,
+      "exact_grouped_cost": 1,
+      "exact_optimal_subsets": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ]
+      ],
+      "greedy_grouped_cost": 1,
+      "greedy_grouped_chosen": [
+        0
+      ],
+      "greedy_suboptimal": false,
+      "output_map_rank": 4
+    },
+    {
+      "rule": 150,
+      "n": 5,
+      "t_horizon": 4,
+      "trace_dims": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "observable_dim": 5,
+      "fully_observable": true,
+      "individual_min_observations": 5,
+      "exact_grouped_cost": 2,
+      "exact_optimal_subsets": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "greedy_grouped_cost": 2,
+      "greedy_grouped_chosen": [
+        0,
+        1
+      ],
+      "greedy_suboptimal": false,
+      "output_map_rank": 5
+    },
+    {
+      "rule": 170,
+      "n": 5,
+      "t_horizon": 4,
+      "trace_dims": [
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "observable_dim": 5,
+      "fully_observable": true,
+      "individual_min_observations": 5,
+      "exact_grouped_cost": 1,
+      "exact_optimal_subsets": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ]
+      ],
+      "greedy_grouped_cost": 1,
+      "greedy_grouped_chosen": [
+        0
+      ],
+      "greedy_suboptimal": false,
+      "output_map_rank": 5
+    },
+    {
+      "rule": 204,
+      "n": 5,
+      "t_horizon": 4,
+      "trace_dims": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "observable_dim": 5,
+      "fully_observable": true,
+      "individual_min_observations": 5,
+      "exact_grouped_cost": 5,
+      "exact_optimal_subsets": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      ],
+      "greedy_grouped_cost": 5,
+      "greedy_grouped_chosen": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "greedy_suboptimal": false,
+      "output_map_rank": 5
+    },
+    {
+      "rule": 240,
+      "n": 5,
+      "t_horizon": 4,
+      "trace_dims": [
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "observable_dim": 5,
+      "fully_observable": true,
+      "individual_min_observations": 5,
+      "exact_grouped_cost": 1,
+      "exact_optimal_subsets": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ]
+      ],
+      "greedy_grouped_cost": 1,
+      "greedy_grouped_chosen": [
+        0
+      ],
+      "greedy_suboptimal": false,
+      "output_map_rank": 5
+    },
+    {
+      "rule": 0,
+      "n": 6,
+      "t_horizon": 5,
+      "trace_dims": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "observable_dim": 6,
+      "fully_observable": true,
+      "individual_min_observations": 6,
+      "exact_grouped_cost": 6,
+      "exact_optimal_subsets": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      ],
+      "greedy_grouped_cost": 6,
+      "greedy_grouped_chosen": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "greedy_suboptimal": false,
+      "output_map_rank": 0
+    },
+    {
+      "rule": 60,
+      "n": 6,
+      "t_horizon": 5,
+      "trace_dims": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "observable_dim": 6,
+      "fully_observable": true,
+      "individual_min_observations": 6,
+      "exact_grouped_cost": 1,
+      "exact_optimal_subsets": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ]
+      ],
+      "greedy_grouped_cost": 1,
+      "greedy_grouped_chosen": [
+        0
+      ],
+      "greedy_suboptimal": false,
+      "output_map_rank": 5
+    },
+    {
+      "rule": 90,
+      "n": 6,
+      "t_horizon": 5,
+      "trace_dims": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "observable_dim": 6,
+      "fully_observable": true,
+      "individual_min_observations": 6,
+      "exact_grouped_cost": 2,
+      "exact_optimal_subsets": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "greedy_grouped_cost": 2,
+      "greedy_grouped_chosen": [
+        0,
+        1
+      ],
+      "greedy_suboptimal": false,
+      "output_map_rank": 4
+    },
+    {
+      "rule": 102,
+      "n": 6,
+      "t_horizon": 5,
+      "trace_dims": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "observable_dim": 6,
+      "fully_observable": true,
+      "individual_min_observations": 6,
+      "exact_grouped_cost": 1,
+      "exact_optimal_subsets": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ]
+      ],
+      "greedy_grouped_cost": 1,
+      "greedy_grouped_chosen": [
+        0
+      ],
+      "greedy_suboptimal": false,
+      "output_map_rank": 5
+    },
+    {
+      "rule": 150,
+      "n": 6,
+      "t_horizon": 5,
+      "trace_dims": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "observable_dim": 6,
+      "fully_observable": true,
+      "individual_min_observations": 6,
+      "exact_grouped_cost": 2,
+      "exact_optimal_subsets": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "greedy_grouped_cost": 2,
+      "greedy_grouped_chosen": [
+        0,
+        1
+      ],
+      "greedy_suboptimal": false,
+      "output_map_rank": 4
+    },
+    {
+      "rule": 170,
+      "n": 6,
+      "t_horizon": 5,
+      "trace_dims": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "observable_dim": 6,
+      "fully_observable": true,
+      "individual_min_observations": 6,
+      "exact_grouped_cost": 1,
+      "exact_optimal_subsets": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ]
+      ],
+      "greedy_grouped_cost": 1,
+      "greedy_grouped_chosen": [
+        0
+      ],
+      "greedy_suboptimal": false,
+      "output_map_rank": 6
+    },
+    {
+      "rule": 204,
+      "n": 6,
+      "t_horizon": 5,
+      "trace_dims": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "observable_dim": 6,
+      "fully_observable": true,
+      "individual_min_observations": 6,
+      "exact_grouped_cost": 6,
+      "exact_optimal_subsets": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      ],
+      "greedy_grouped_cost": 6,
+      "greedy_grouped_chosen": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "greedy_suboptimal": false,
+      "output_map_rank": 6
+    },
+    {
+      "rule": 240,
+      "n": 6,
+      "t_horizon": 5,
+      "trace_dims": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "observable_dim": 6,
+      "fully_observable": true,
+      "individual_min_observations": 6,
+      "exact_grouped_cost": 1,
+      "exact_optimal_subsets": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ]
+      ],
+      "greedy_grouped_cost": 1,
+      "greedy_grouped_chosen": [
+        0
+      ],
+      "greedy_suboptimal": false,
+      "output_map_rank": 6
+    }
+  ],
+  "linear_reachability": [
+    {
+      "rule": 0,
+      "n": 3,
+      "t_horizon": 2,
+      "trace_dims": [
+        1,
+        1,
+        1
+      ],
+      "reachable_dim": 3,
+      "fully_controllable": true,
+      "individual_min_control_columns": 3,
+      "exact_grouped_actuators": 3,
+      "exact_optimal_actuator_subsets": [
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "greedy_grouped_actuators": 3,
+      "greedy_actuator_chosen": [
+        0,
+        1,
+        2
+      ],
+      "greedy_suboptimal": false
+    },
+    {
+      "rule": 60,
+      "n": 3,
+      "t_horizon": 2,
+      "trace_dims": [
+        3,
+        3,
+        3
+      ],
+      "reachable_dim": 3,
+      "fully_controllable": true,
+      "individual_min_control_columns": 3,
+      "exact_grouped_actuators": 1,
+      "exact_optimal_actuator_subsets": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      "greedy_grouped_actuators": 1,
+      "greedy_actuator_chosen": [
+        0
+      ],
+      "greedy_suboptimal": false
+    },
+    {
+      "rule": 90,
+      "n": 3,
+      "t_horizon": 2,
+      "trace_dims": [
+        2,
+        2,
+        2
+      ],
+      "reachable_dim": 3,
+      "fully_controllable": true,
+      "individual_min_control_columns": 3,
+      "exact_grouped_actuators": 2,
+      "exact_optimal_actuator_subsets": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "greedy_grouped_actuators": 2,
+      "greedy_actuator_chosen": [
+        0,
+        1
+      ],
+      "greedy_suboptimal": false
+    },
+    {
+      "rule": 102,
+      "n": 3,
+      "t_horizon": 2,
+      "trace_dims": [
+        3,
+        3,
+        3
+      ],
+      "reachable_dim": 3,
+      "fully_controllable": true,
+      "individual_min_control_columns": 3,
+      "exact_grouped_actuators": 1,
+      "exact_optimal_actuator_subsets": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      "greedy_grouped_actuators": 1,
+      "greedy_actuator_chosen": [
+        0
+      ],
+      "greedy_suboptimal": false
+    },
+    {
+      "rule": 150,
+      "n": 3,
+      "t_horizon": 2,
+      "trace_dims": [
+        2,
+        2,
+        2
+      ],
+      "reachable_dim": 3,
+      "fully_controllable": true,
+      "individual_min_control_columns": 3,
+      "exact_grouped_actuators": 2,
+      "exact_optimal_actuator_subsets": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "greedy_grouped_actuators": 2,
+      "greedy_actuator_chosen": [
+        0,
+        1
+      ],
+      "greedy_suboptimal": false
+    },
+    {
+      "rule": 170,
+      "n": 3,
+      "t_horizon": 2,
+      "trace_dims": [
+        3,
+        3,
+        3
+      ],
+      "reachable_dim": 3,
+      "fully_controllable": true,
+      "individual_min_control_columns": 3,
+      "exact_grouped_actuators": 1,
+      "exact_optimal_actuator_subsets": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      "greedy_grouped_actuators": 1,
+      "greedy_actuator_chosen": [
+        0
+      ],
+      "greedy_suboptimal": false
+    },
+    {
+      "rule": 204,
+      "n": 3,
+      "t_horizon": 2,
+      "trace_dims": [
+        1,
+        1,
+        1
+      ],
+      "reachable_dim": 3,
+      "fully_controllable": true,
+      "individual_min_control_columns": 3,
+      "exact_grouped_actuators": 3,
+      "exact_optimal_actuator_subsets": [
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "greedy_grouped_actuators": 3,
+      "greedy_actuator_chosen": [
+        0,
+        1,
+        2
+      ],
+      "greedy_suboptimal": false
+    },
+    {
+      "rule": 240,
+      "n": 3,
+      "t_horizon": 2,
+      "trace_dims": [
+        3,
+        3,
+        3
+      ],
+      "reachable_dim": 3,
+      "fully_controllable": true,
+      "individual_min_control_columns": 3,
+      "exact_grouped_actuators": 1,
+      "exact_optimal_actuator_subsets": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      "greedy_grouped_actuators": 1,
+      "greedy_actuator_chosen": [
+        0
+      ],
+      "greedy_suboptimal": false
+    },
+    {
+      "rule": 0,
+      "n": 4,
+      "t_horizon": 3,
+      "trace_dims": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "reachable_dim": 4,
+      "fully_controllable": true,
+      "individual_min_control_columns": 4,
+      "exact_grouped_actuators": 4,
+      "exact_optimal_actuator_subsets": [
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "greedy_grouped_actuators": 4,
+      "greedy_actuator_chosen": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "greedy_suboptimal": false
+    },
+    {
+      "rule": 60,
+      "n": 4,
+      "t_horizon": 3,
+      "trace_dims": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "reachable_dim": 4,
+      "fully_controllable": true,
+      "individual_min_control_columns": 4,
+      "exact_grouped_actuators": 1,
+      "exact_optimal_actuator_subsets": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "greedy_grouped_actuators": 1,
+      "greedy_actuator_chosen": [
+        0
+      ],
+      "greedy_suboptimal": false
+    },
+    {
+      "rule": 90,
+      "n": 4,
+      "t_horizon": 3,
+      "trace_dims": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "reachable_dim": 4,
+      "fully_controllable": true,
+      "individual_min_control_columns": 4,
+      "exact_grouped_actuators": 2,
+      "exact_optimal_actuator_subsets": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "greedy_grouped_actuators": 2,
+      "greedy_actuator_chosen": [
+        0,
+        1
+      ],
+      "greedy_suboptimal": false
+    },
+    {
+      "rule": 102,
+      "n": 4,
+      "t_horizon": 3,
+      "trace_dims": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "reachable_dim": 4,
+      "fully_controllable": true,
+      "individual_min_control_columns": 4,
+      "exact_grouped_actuators": 1,
+      "exact_optimal_actuator_subsets": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "greedy_grouped_actuators": 1,
+      "greedy_actuator_chosen": [
+        0
+      ],
+      "greedy_suboptimal": false
+    },
+    {
+      "rule": 150,
+      "n": 4,
+      "t_horizon": 3,
+      "trace_dims": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "reachable_dim": 4,
+      "fully_controllable": true,
+      "individual_min_control_columns": 4,
+      "exact_grouped_actuators": 2,
+      "exact_optimal_actuator_subsets": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "greedy_grouped_actuators": 2,
+      "greedy_actuator_chosen": [
+        0,
+        1
+      ],
+      "greedy_suboptimal": false
+    },
+    {
+      "rule": 170,
+      "n": 4,
+      "t_horizon": 3,
+      "trace_dims": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "reachable_dim": 4,
+      "fully_controllable": true,
+      "individual_min_control_columns": 4,
+      "exact_grouped_actuators": 1,
+      "exact_optimal_actuator_subsets": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "greedy_grouped_actuators": 1,
+      "greedy_actuator_chosen": [
+        0
+      ],
+      "greedy_suboptimal": false
+    },
+    {
+      "rule": 204,
+      "n": 4,
+      "t_horizon": 3,
+      "trace_dims": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "reachable_dim": 4,
+      "fully_controllable": true,
+      "individual_min_control_columns": 4,
+      "exact_grouped_actuators": 4,
+      "exact_optimal_actuator_subsets": [
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "greedy_grouped_actuators": 4,
+      "greedy_actuator_chosen": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "greedy_suboptimal": false
+    },
+    {
+      "rule": 240,
+      "n": 4,
+      "t_horizon": 3,
+      "trace_dims": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "reachable_dim": 4,
+      "fully_controllable": true,
+      "individual_min_control_columns": 4,
+      "exact_grouped_actuators": 1,
+      "exact_optimal_actuator_subsets": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "greedy_grouped_actuators": 1,
+      "greedy_actuator_chosen": [
+        0
+      ],
+      "greedy_suboptimal": false
+    },
+    {
+      "rule": 0,
+      "n": 5,
+      "t_horizon": 4,
+      "trace_dims": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "reachable_dim": 5,
+      "fully_controllable": true,
+      "individual_min_control_columns": 5,
+      "exact_grouped_actuators": 5,
+      "exact_optimal_actuator_subsets": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      ],
+      "greedy_grouped_actuators": 5,
+      "greedy_actuator_chosen": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "greedy_suboptimal": false
+    },
+    {
+      "rule": 60,
+      "n": 5,
+      "t_horizon": 4,
+      "trace_dims": [
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "reachable_dim": 5,
+      "fully_controllable": true,
+      "individual_min_control_columns": 5,
+      "exact_grouped_actuators": 1,
+      "exact_optimal_actuator_subsets": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ]
+      ],
+      "greedy_grouped_actuators": 1,
+      "greedy_actuator_chosen": [
+        0
+      ],
+      "greedy_suboptimal": false
+    },
+    {
+      "rule": 90,
+      "n": 5,
+      "t_horizon": 4,
+      "trace_dims": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "reachable_dim": 5,
+      "fully_controllable": true,
+      "individual_min_control_columns": 5,
+      "exact_grouped_actuators": 2,
+      "exact_optimal_actuator_subsets": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "greedy_grouped_actuators": 2,
+      "greedy_actuator_chosen": [
+        0,
+        1
+      ],
+      "greedy_suboptimal": false
+    },
+    {
+      "rule": 102,
+      "n": 5,
+      "t_horizon": 4,
+      "trace_dims": [
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "reachable_dim": 5,
+      "fully_controllable": true,
+      "individual_min_control_columns": 5,
+      "exact_grouped_actuators": 1,
+      "exact_optimal_actuator_subsets": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ]
+      ],
+      "greedy_grouped_actuators": 1,
+      "greedy_actuator_chosen": [
+        0
+      ],
+      "greedy_suboptimal": false
+    },
+    {
+      "rule": 150,
+      "n": 5,
+      "t_horizon": 4,
+      "trace_dims": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "reachable_dim": 5,
+      "fully_controllable": true,
+      "individual_min_control_columns": 5,
+      "exact_grouped_actuators": 2,
+      "exact_optimal_actuator_subsets": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "greedy_grouped_actuators": 2,
+      "greedy_actuator_chosen": [
+        0,
+        1
+      ],
+      "greedy_suboptimal": false
+    },
+    {
+      "rule": 170,
+      "n": 5,
+      "t_horizon": 4,
+      "trace_dims": [
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "reachable_dim": 5,
+      "fully_controllable": true,
+      "individual_min_control_columns": 5,
+      "exact_grouped_actuators": 1,
+      "exact_optimal_actuator_subsets": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ]
+      ],
+      "greedy_grouped_actuators": 1,
+      "greedy_actuator_chosen": [
+        0
+      ],
+      "greedy_suboptimal": false
+    },
+    {
+      "rule": 204,
+      "n": 5,
+      "t_horizon": 4,
+      "trace_dims": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "reachable_dim": 5,
+      "fully_controllable": true,
+      "individual_min_control_columns": 5,
+      "exact_grouped_actuators": 5,
+      "exact_optimal_actuator_subsets": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      ],
+      "greedy_grouped_actuators": 5,
+      "greedy_actuator_chosen": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "greedy_suboptimal": false
+    },
+    {
+      "rule": 240,
+      "n": 5,
+      "t_horizon": 4,
+      "trace_dims": [
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "reachable_dim": 5,
+      "fully_controllable": true,
+      "individual_min_control_columns": 5,
+      "exact_grouped_actuators": 1,
+      "exact_optimal_actuator_subsets": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ]
+      ],
+      "greedy_grouped_actuators": 1,
+      "greedy_actuator_chosen": [
+        0
+      ],
+      "greedy_suboptimal": false
+    },
+    {
+      "rule": 0,
+      "n": 6,
+      "t_horizon": 5,
+      "trace_dims": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "reachable_dim": 6,
+      "fully_controllable": true,
+      "individual_min_control_columns": 6,
+      "exact_grouped_actuators": 6,
+      "exact_optimal_actuator_subsets": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      ],
+      "greedy_grouped_actuators": 6,
+      "greedy_actuator_chosen": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "greedy_suboptimal": false
+    },
+    {
+      "rule": 60,
+      "n": 6,
+      "t_horizon": 5,
+      "trace_dims": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "reachable_dim": 6,
+      "fully_controllable": true,
+      "individual_min_control_columns": 6,
+      "exact_grouped_actuators": 1,
+      "exact_optimal_actuator_subsets": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ]
+      ],
+      "greedy_grouped_actuators": 1,
+      "greedy_actuator_chosen": [
+        0
+      ],
+      "greedy_suboptimal": false
+    },
+    {
+      "rule": 90,
+      "n": 6,
+      "t_horizon": 5,
+      "trace_dims": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "reachable_dim": 6,
+      "fully_controllable": true,
+      "individual_min_control_columns": 6,
+      "exact_grouped_actuators": 2,
+      "exact_optimal_actuator_subsets": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "greedy_grouped_actuators": 2,
+      "greedy_actuator_chosen": [
+        0,
+        1
+      ],
+      "greedy_suboptimal": false
+    },
+    {
+      "rule": 102,
+      "n": 6,
+      "t_horizon": 5,
+      "trace_dims": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "reachable_dim": 6,
+      "fully_controllable": true,
+      "individual_min_control_columns": 6,
+      "exact_grouped_actuators": 1,
+      "exact_optimal_actuator_subsets": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ]
+      ],
+      "greedy_grouped_actuators": 1,
+      "greedy_actuator_chosen": [
+        0
+      ],
+      "greedy_suboptimal": false
+    },
+    {
+      "rule": 150,
+      "n": 6,
+      "t_horizon": 5,
+      "trace_dims": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "reachable_dim": 6,
+      "fully_controllable": true,
+      "individual_min_control_columns": 6,
+      "exact_grouped_actuators": 2,
+      "exact_optimal_actuator_subsets": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "greedy_grouped_actuators": 2,
+      "greedy_actuator_chosen": [
+        0,
+        1
+      ],
+      "greedy_suboptimal": false
+    },
+    {
+      "rule": 170,
+      "n": 6,
+      "t_horizon": 5,
+      "trace_dims": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "reachable_dim": 6,
+      "fully_controllable": true,
+      "individual_min_control_columns": 6,
+      "exact_grouped_actuators": 1,
+      "exact_optimal_actuator_subsets": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ]
+      ],
+      "greedy_grouped_actuators": 1,
+      "greedy_actuator_chosen": [
+        0
+      ],
+      "greedy_suboptimal": false
+    },
+    {
+      "rule": 204,
+      "n": 6,
+      "t_horizon": 5,
+      "trace_dims": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "reachable_dim": 6,
+      "fully_controllable": true,
+      "individual_min_control_columns": 6,
+      "exact_grouped_actuators": 6,
+      "exact_optimal_actuator_subsets": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      ],
+      "greedy_grouped_actuators": 6,
+      "greedy_actuator_chosen": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "greedy_suboptimal": false
+    },
+    {
+      "rule": 240,
+      "n": 6,
+      "t_horizon": 5,
+      "trace_dims": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "reachable_dim": 6,
+      "fully_controllable": true,
+      "individual_min_control_columns": 6,
+      "exact_grouped_actuators": 1,
+      "exact_optimal_actuator_subsets": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ]
+      ],
+      "greedy_grouped_actuators": 1,
+      "greedy_actuator_chosen": [
+        0
+      ],
+      "greedy_suboptimal": false
+    }
+  ],
+  "linear_force": [
+    {
+      "rule": 0,
+      "n": 3,
+      "t_deadline": 2,
+      "target_cell": 0,
+      "desired": 1,
+      "desired_0": {
+        "possible": true,
+        "min_interventions": 0,
+        "reason": "output already matches for every state in uncertainty set"
+      },
+      "desired_1": {
+        "possible": true,
+        "min_interventions": 1,
+        "reason": "one control bit flips deadline output prediction"
+      }
+    },
+    {
+      "rule": 60,
+      "n": 3,
+      "t_deadline": 2,
+      "target_cell": 0,
+      "desired": 1,
+      "desired_0": {
+        "possible": false,
+        "min_interventions": null,
+        "reason": "initial-state uncertainty affects deadline output"
+      },
+      "desired_1": {
+        "possible": false,
+        "min_interventions": null,
+        "reason": "initial-state uncertainty affects deadline output"
+      }
+    },
+    {
+      "rule": 90,
+      "n": 3,
+      "t_deadline": 2,
+      "target_cell": 0,
+      "desired": 1,
+      "desired_0": {
+        "possible": false,
+        "min_interventions": null,
+        "reason": "initial-state uncertainty affects deadline output"
+      },
+      "desired_1": {
+        "possible": false,
+        "min_interventions": null,
+        "reason": "initial-state uncertainty affects deadline output"
+      }
+    },
+    {
+      "rule": 102,
+      "n": 3,
+      "t_deadline": 2,
+      "target_cell": 0,
+      "desired": 1,
+      "desired_0": {
+        "possible": false,
+        "min_interventions": null,
+        "reason": "initial-state uncertainty affects deadline output"
+      },
+      "desired_1": {
+        "possible": false,
+        "min_interventions": null,
+        "reason": "initial-state uncertainty affects deadline output"
+      }
+    },
+    {
+      "rule": 150,
+      "n": 3,
+      "t_deadline": 2,
+      "target_cell": 0,
+      "desired": 1,
+      "desired_0": {
+        "possible": false,
+        "min_interventions": null,
+        "reason": "initial-state uncertainty affects deadline output"
+      },
+      "desired_1": {
+        "possible": false,
+        "min_interventions": null,
+        "reason": "initial-state uncertainty affects deadline output"
+      }
+    },
+    {
+      "rule": 170,
+      "n": 3,
+      "t_deadline": 2,
+      "target_cell": 0,
+      "desired": 1,
+      "desired_0": {
+        "possible": false,
+        "min_interventions": null,
+        "reason": "initial-state uncertainty affects deadline output"
+      },
+      "desired_1": {
+        "possible": false,
+        "min_interventions": null,
+        "reason": "initial-state uncertainty affects deadline output"
+      }
+    },
+    {
+      "rule": 204,
+      "n": 3,
+      "t_deadline": 2,
+      "target_cell": 0,
+      "desired": 1,
+      "desired_0": {
+        "possible": false,
+        "min_interventions": null,
+        "reason": "initial-state uncertainty affects deadline output"
+      },
+      "desired_1": {
+        "possible": false,
+        "min_interventions": null,
+        "reason": "initial-state uncertainty affects deadline output"
+      }
+    },
+    {
+      "rule": 240,
+      "n": 3,
+      "t_deadline": 2,
+      "target_cell": 0,
+      "desired": 1,
+      "desired_0": {
+        "possible": false,
+        "min_interventions": null,
+        "reason": "initial-state uncertainty affects deadline output"
+      },
+      "desired_1": {
+        "possible": false,
+        "min_interventions": null,
+        "reason": "initial-state uncertainty affects deadline output"
+      }
+    }
+  ],
+  "linear_witnesses": {
+    "greedy_witness_dim4": {
+      "a_rows": [
+        0,
+        1,
+        4,
+        4
+      ],
+      "c_rows": [
+        5,
+        2,
+        8
+      ],
+      "t_horizon": 1,
+      "trace_dims": [
+        2,
+        2,
+        2
+      ],
+      "exact_cost": 2,
+      "exact_optimal_subsets": [
+        [
+          1,
+          2
+        ]
+      ],
+      "greedy_cost": 3,
+      "greedy_chosen": [
+        0,
+        1,
+        2
+      ],
+      "individual_min_observations": 4
+    },
+    "greedy_witness_dim6_strict": {
+      "a_rows": [
+        3,
+        2,
+        1,
+        16,
+        24,
+        8
+      ],
+      "c_rows": [
+        9,
+        4,
+        32
+      ],
+      "t_horizon": 3,
+      "trace_dims": [
+        4,
+        3,
+        3
+      ],
+      "exact_cost": 2,
+      "exact_optimal_subsets": [
+        [
+          1,
+          2
+        ]
+      ],
+      "greedy_cost": 3,
+      "greedy_chosen": [
+        0,
+        1,
+        2
+      ],
+      "individual_min_observations": 6
+    },
+    "exchange_failure_witness": {
+      "a_rows": [
+        0,
+        2
+      ],
+      "c_rows": [
+        3,
+        1,
+        2
+      ],
+      "t_horizon": 1,
+      "traces": [
+        [
+          1,
+          2
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      "all_sets_augmentation_holds": false,
+      "singleton_ranks": [
+        2,
+        1,
+        1
+      ],
+      "submodular": true
+    }
+  },
+  "sensor_library_dependence": {
+    "a_rows": [
+      2,
+      14,
+      12,
+      12
+    ],
+    "n": 4,
+    "t_horizon": 2,
+    "libraries": {
+      "C1": {
+        "c_rows": [
+          11,
+          14,
+          13
+        ],
+        "trace_dims": [
+          1,
+          1,
+          3
+        ],
+        "observable_dim": 4,
+        "fully_observable": true,
+        "individual_min_observations": 4,
+        "exact_grouped_cost": 2,
+        "exact_optimal_subsets": [
+          [
+            0,
+            2
+          ]
+        ],
+        "greedy_grouped_cost": 2
+      },
+      "C2": {
+        "c_rows": [
+          15,
+          8,
+          2
+        ],
+        "trace_dims": [
+          2,
+          2,
+          2
+        ],
+        "observable_dim": 4,
+        "fully_observable": true,
+        "individual_min_observations": 4,
+        "exact_grouped_cost": 3,
+        "exact_optimal_subsets": [
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        "greedy_grouped_cost": 3
+      }
+    }
+  },
+  "subspace_minimality": [
+    {
+      "n": 3,
+      "num_subspaces": 16,
+      "ordered_triples": 4096,
+      "greedy_failures": 0,
+      "strict_first_pick_failures": 0,
+      "example": null,
+      "strict_example": null
+    },
+    {
+      "n": 4,
+      "num_subspaces": 67,
+      "ordered_triples": 300763,
+      "greedy_failures": 5040,
+      "strict_first_pick_failures": 0,
+      "example": {
+        "subspaces": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            8
+          ]
+        ],
+        "dims": [
+          2,
+          2,
+          2
+        ],
+        "exact": 2,
+        "greedy": 3
+      },
+      "strict_example": null
+    }
+  ],
+  "random_linear_scan": {
+    "seed": 20241218,
+    "per_shape": {
+      "n=4,m=3": {
+        "trials": 100,
+        "greedy_suboptimal": 4,
+        "grouped_beats_individual_count": 100
+      },
+      "n=4,m=4": {
+        "trials": 100,
+        "greedy_suboptimal": 2,
+        "grouped_beats_individual_count": 100
+      },
+      "n=4,m=5": {
+        "trials": 100,
+        "greedy_suboptimal": 4,
+        "grouped_beats_individual_count": 100
+      },
+      "n=4,m=6": {
+        "trials": 100,
+        "greedy_suboptimal": 1,
+        "grouped_beats_individual_count": 100
+      },
+      "n=5,m=3": {
+        "trials": 100,
+        "greedy_suboptimal": 3,
+        "grouped_beats_individual_count": 100
+      },
+      "n=5,m=4": {
+        "trials": 100,
+        "greedy_suboptimal": 1,
+        "grouped_beats_individual_count": 100
+      },
+      "n=5,m=5": {
+        "trials": 100,
+        "greedy_suboptimal": 2,
+        "grouped_beats_individual_count": 100
+      },
+      "n=5,m=6": {
+        "trials": 100,
+        "greedy_suboptimal": 3,
+        "grouped_beats_individual_count": 100
+      },
+      "n=6,m=3": {
+        "trials": 100,
+        "greedy_suboptimal": 2,
+        "grouped_beats_individual_count": 100
+      },
+      "n=6,m=4": {
+        "trials": 100,
+        "greedy_suboptimal": 10,
+        "grouped_beats_individual_count": 100
+      },
+      "n=6,m=5": {
+        "trials": 100,
+        "greedy_suboptimal": 12,
+        "grouped_beats_individual_count": 100
+      },
+      "n=6,m=6": {
+        "trials": 100,
+        "greedy_suboptimal": 16,
+        "grouped_beats_individual_count": 100
+      },
+      "n=7,m=3": {
+        "trials": 100,
+        "greedy_suboptimal": 1,
+        "grouped_beats_individual_count": 100
+      },
+      "n=7,m=4": {
+        "trials": 100,
+        "greedy_suboptimal": 3,
+        "grouped_beats_individual_count": 100
+      },
+      "n=7,m=5": {
+        "trials": 100,
+        "greedy_suboptimal": 8,
+        "grouped_beats_individual_count": 100
+      },
+      "n=7,m=6": {
+        "trials": 100,
+        "greedy_suboptimal": 3,
+        "grouped_beats_individual_count": 100
+      }
+    },
+    "total_trials": 1600,
+    "greedy_suboptimal": 75,
+    "grouped_cost_below_individual_cost": 1600
+  },
+  "nonlinear_cut_profile_scan": {
+    "profile_classes": [
+      {
+        "cut_log2_ranks": [
+          0,
+          0,
+          0
+        ],
+        "flat_flags": [
+          true,
+          true,
+          true
+        ],
+        "num_rules": 4,
+        "min_sensor_costs": [
+          3
+        ],
+        "sample_rules": [
+          0,
+          51,
+          204,
+          255
+        ]
+      },
+      {
+        "cut_log2_ranks": [
+          2,
+          2,
+          2
+        ],
+        "flat_flags": [
+          false,
+          false,
+          false
+        ],
+        "num_rules": 160,
+        "min_sensor_costs": [
+          1,
+          2,
+          3
+        ],
+        "sample_rules": [
+          5,
+          6,
+          7,
+          9,
+          11,
+          13,
+          14,
+          20
+        ]
+      },
+      {
+        "cut_log2_ranks": [
+          2,
+          2,
+          2
+        ],
+        "flat_flags": [
+          true,
+          true,
+          true
+        ],
+        "num_rules": 28,
+        "min_sensor_costs": [
+          1,
+          2
+        ],
+        "sample_rules": [
+          15,
+          30,
+          45,
+          60,
+          75,
+          85,
+          86,
+          89
+        ]
+      },
+      {
+        "cut_log2_ranks": [
+          null,
+          null,
+          null
+        ],
+        "flat_flags": [
+          false,
+          false,
+          false
+        ],
+        "num_rules": 64,
+        "min_sensor_costs": [
+          2,
+          3
+        ],
+        "sample_rules": [
+          1,
+          2,
+          3,
+          4,
+          8,
+          10,
+          12,
+          16
+        ]
+      }
+    ],
+    "witness_15_vs_30": {
+      "15": {
+        "cut_log2_ranks": [
+          2,
+          2,
+          2
+        ],
+        "flat_flags": [
+          true,
+          true,
+          true
+        ],
+        "normalized_squared": [
+          0.25,
+          0.25,
+          0.25
+        ],
+        "exact_min_sensors": 1,
+        "optimal_sensor_sets": [
+          1,
+          2,
+          4
+        ],
+        "full_sensor_entropy_bits": 3.0,
+        "individual_min_observations": 3
+      },
+      "30": {
+        "cut_log2_ranks": [
+          2,
+          2,
+          2
+        ],
+        "flat_flags": [
+          true,
+          true,
+          true
+        ],
+        "normalized_squared": [
+          0.25,
+          0.25,
+          0.25
+        ],
+        "exact_min_sensors": 2,
+        "optimal_sensor_sets": [
+          3,
+          5,
+          6
+        ],
+        "full_sensor_entropy_bits": 3.0,
+        "individual_min_observations": 3
+      }
+    }
+  },
+  "nonlinear_passive_scan_n4": {
+    "n": 4,
+    "t_horizon": 2,
+    "passive_min_sensor_distribution": {
+      "2": 52,
+      "3": 42,
+      "4": 162
+    },
+    "greedy_suboptimal_counts": {
+      "entropy": 0,
+      "classes": 0,
+      "pairs": 0
+    }
+  },
+  "nonlinear_rule_scan_n3": {
+    "passive_min_sensor_distribution": {
+      "1": 14,
+      "2": 100,
+      "3": 142
+    },
+    "greedy_suboptimal_counts": {
+      "entropy": 0,
+      "classes": 0,
+      "pairs": 0
+    },
+    "active_identify_improves_total": [
+      {
+        "rule": 29,
+        "passive_min_sensors": 3,
+        "best_total_sensors_plus_interventions": 2,
+        "detail": {
+          "rule": 29,
+          "sensor_mask": 1,
+          "sensor_count": 1,
+          "interventions": 1,
+          "control": [
+            1,
+            0
+          ]
+        }
+      },
+      {
+        "rule": 71,
+        "passive_min_sensors": 3,
+        "best_total_sensors_plus_interventions": 2,
+        "detail": {
+          "rule": 71,
+          "sensor_mask": 1,
+          "sensor_count": 1,
+          "interventions": 1,
+          "control": [
+            1,
+            0
+          ]
+        }
+      }
+    ],
+    "adaptive_better_than_open_loop_identify_count": 0,
+    "adaptive_better_examples": [],
+    "open_loop_identify_gain_count": 6,
+    "open_loop_identify_gain_examples": [
+      {
+        "rule": 29,
+        "passive_min_sensors": 3,
+        "sensor_mask": 1,
+        "sensors": 1,
+        "interventions": 1,
+        "control": [
+          1,
+          0
+        ],
+        "passive_classes": 4
+      },
+      {
+        "rule": 29,
+        "passive_min_sensors": 3,
+        "sensor_mask": 2,
+        "sensors": 1,
+        "interventions": 1,
+        "control": [
+          2,
+          0
+        ],
+        "passive_classes": 4
+      },
+      {
+        "rule": 29,
+        "passive_min_sensors": 3,
+        "sensor_mask": 4,
+        "sensors": 1,
+        "interventions": 1,
+        "control": [
+          4,
+          0
+        ],
+        "passive_classes": 4
+      },
+      {
+        "rule": 71,
+        "passive_min_sensors": 3,
+        "sensor_mask": 1,
+        "sensors": 1,
+        "interventions": 1,
+        "control": [
+          1,
+          0
+        ],
+        "passive_classes": 4
+      },
+      {
+        "rule": 71,
+        "passive_min_sensors": 3,
+        "sensor_mask": 2,
+        "sensors": 1,
+        "interventions": 1,
+        "control": [
+          2,
+          0
+        ],
+        "passive_classes": 4
+      },
+      {
+        "rule": 71,
+        "passive_min_sensors": 3,
+        "sensor_mask": 4,
+        "sensors": 1,
+        "interventions": 1,
+        "control": [
+          4,
+          0
+        ],
+        "passive_classes": 4
+      }
+    ]
+  },
+  "nonlinear_forcing_scan_n3": {
+    "target_cell": 0,
+    "desired": 1,
+    "t_deadline": 2,
+    "open_loop_possible_cost_distribution": {
+      "0": 10,
+      "1": 30,
+      "2": 26,
+      "3": 6
+    },
+    "open_loop_impossible_count": 184,
+    "adaptive_full_sensor_cost_distribution": {
+      "0": 10,
+      "1": 246
+    },
+    "open_impossible_but_adaptive_full_possible": 184,
+    "adaptive_better_when_both_possible": [
+      {
+        "rule": 1,
+        "open_loop_cost": 2,
+        "adaptive_full_sensor_cost": 1,
+        "open_loop_control": [
+          1,
+          1
+        ]
+      },
+      {
+        "rule": 2,
+        "open_loop_cost": 2,
+        "adaptive_full_sensor_cost": 1,
+        "open_loop_control": [
+          1,
+          1
+        ]
+      },
+      {
+        "rule": 4,
+        "open_loop_cost": 2,
+        "adaptive_full_sensor_cost": 1,
+        "open_loop_control": [
+          2,
+          1
+        ]
+      },
+      {
+        "rule": 9,
+        "open_loop_cost": 3,
+        "adaptive_full_sensor_cost": 1,
+        "open_loop_control": [
+          5,
+          1
+        ]
+      },
+      {
+        "rule": 10,
+        "open_loop_cost": 2,
+        "adaptive_full_sensor_cost": 1,
+        "open_loop_control": [
+          4,
+          1
+        ]
+      },
+      {
+        "rule": 12,
+        "open_loop_cost": 2,
+        "adaptive_full_sensor_cost": 1,
+        "open_loop_control": [
+          4,
+          1
+        ]
+      },
+      {
+        "rule": 16,
+        "open_loop_cost": 2,
+        "adaptive_full_sensor_cost": 1,
+        "open_loop_control": [
+          1,
+          1
+        ]
+      },
+      {
+        "rule": 33,
+        "open_loop_cost": 3,
+        "adaptive_full_sensor_cost": 1,
+        "open_loop_control": [
+          3,
+          1
+        ]
+      },
+      {
+        "rule": 34,
+        "open_loop_cost": 2,
+        "adaptive_full_sensor_cost": 1,
+        "open_loop_control": [
+          1,
+          1
+        ]
+      },
+      {
+        "rule": 40,
+        "open_loop_cost": 2,
+        "adaptive_full_sensor_cost": 1,
+        "open_loop_control": [
+          1,
+          1
+        ]
+      },
+      {
+        "rule": 41,
+        "open_loop_cost": 2,
+        "adaptive_full_sensor_cost": 1,
+        "open_loop_control": [
+          2,
+          1
+        ]
+      },
+      {
+        "rule": 48,
+        "open_loop_cost": 2,
+        "adaptive_full_sensor_cost": 1,
+        "open_loop_control": [
+          1,
+          1
+        ]
+      },
+      {
+        "rule": 65,
+        "open_loop_cost": 3,
+        "adaptive_full_sensor_cost": 1,
+        "open_loop_control": [
+          3,
+          1
+        ]
+      },
+      {
+        "rule": 68,
+        "open_loop_cost": 2,
+        "adaptive_full_sensor_cost": 1,
+        "open_loop_control": [
+          2,
+          1
+        ]
+      },
+      {
+        "rule": 72,
+        "open_loop_cost": 2,
+        "adaptive_full_sensor_cost": 1,
+        "open_loop_control": [
+          1,
+          1
+        ]
+      },
+      {
+        "rule": 73,
+        "open_loop_cost": 2,
+        "adaptive_full_sensor_cost": 1,
+        "open_loop_control": [
+          1,
+          1
+        ]
+      },
+      {
+        "rule": 80,
+        "open_loop_cost": 2,
+        "adaptive_full_sensor_cost": 1,
+        "open_loop_control": [
+          2,
+          1
+        ]
+      },
+      {
+        "rule": 96,
+        "open_loop_cost": 2,
+        "adaptive_full_sensor_cost": 1,
+        "open_loop_control": [
+          1,
+          1
+        ]
+      },
+      {
+        "rule": 97,
+        "open_loop_cost": 2,
+        "adaptive_full_sensor_cost": 1,
+        "open_loop_control": [
+          4,
+          1
+        ]
+      },
+      {
+        "rule": 111,
+        "open_loop_cost": 2,
+        "adaptive_full_sensor_cost": 1,
+        "open_loop_control": [
+          5,
+          0
+        ]
+      },
+      {
+        "rule": 123,
+        "open_loop_cost": 2,
+        "adaptive_full_sensor_cost": 1,
+        "open_loop_control": [
+          3,
+          0
+        ]
+      },
+      {
+        "rule": 125,
+        "open_loop_cost": 2,
+        "adaptive_full_sensor_cost": 1,
+        "open_loop_control": [
+          3,
+          0
+        ]
+      },
+      {
+        "rule": 128,
+        "open_loop_cost": 2,
+        "adaptive_full_sensor_cost": 1,
+        "open_loop_control": [
+          1,
+          1
+        ]
+      },
+      {
+        "rule": 130,
+        "open_loop_cost": 2,
+        "adaptive_full_sensor_cost": 1,
+        "open_loop_control": [
+          1,
+          1
+        ]
+      },
+      {
+        "rule": 132,
+        "open_loop_cost": 2,
+        "adaptive_full_sensor_cost": 1,
+        "open_loop_control": [
+          2,
+          1
+        ]
+      },
+      {
+        "rule": 134,
+        "open_loop_cost": 3,
+        "adaptive_full_sensor_cost": 1,
+        "open_loop_control": [
+          3,
+          1
+        ]
+      },
+      {
+        "rule": 144,
+        "open_loop_cost": 2,
+        "adaptive_full_sensor_cost": 1,
+        "open_loop_control": [
+          1,
+          1
+        ]
+      },
+      {
+        "rule": 146,
+        "open_loop_cost": 3,
+        "adaptive_full_sensor_cost": 1,
+        "open_loop_control": [
+          6,
+          1
+        ]
+      },
+      {
+        "rule": 148,
+        "open_loop_cost": 3,
+        "adaptive_full_sensor_cost": 1,
+        "open_loop_control": [
+          5,
+          1
+        ]
+      },
+      {
+        "rule": 158,
+        "open_loop_cost": 2,
+        "adaptive_full_sensor_cost": 1,
+        "open_loop_control": [
+          3,
+          0
+        ]
+      },
+      {
+        "rule": 182,
+        "open_loop_cost": 2,
+        "adaptive_full_sensor_cost": 1,
+        "open_loop_control": [
+          6,
+          0
+        ]
+      },
+      {
+        "rule": 214,
+        "open_loop_cost": 2,
+        "adaptive_full_sensor_cost": 1,
+        "open_loop_control": [
+          5,
+          0
+        ]
+      }
+    ],
+    "open_impossible_examples": [
+      {
+        "rule": 3,
+        "adaptive_full_cost": 1
+      },
+      {
+        "rule": 5,
+        "adaptive_full_cost": 1
+      },
+      {
+        "rule": 7,
+        "adaptive_full_cost": 1
+      },
+      {
+        "rule": 11,
+        "adaptive_full_cost": 1
+      },
+      {
+        "rule": 13,
+        "adaptive_full_cost": 1
+      },
+      {
+        "rule": 14,
+        "adaptive_full_cost": 1
+      },
+      {
+        "rule": 15,
+        "adaptive_full_cost": 1
+      },
+      {
+        "rule": 17,
+        "adaptive_full_cost": 1
+      },
+      {
+        "rule": 19,
+        "adaptive_full_cost": 1
+      },
+      {
+        "rule": 21,
+        "adaptive_full_cost": 1
+      }
+    ]
+  },
+  "nonlinear_selected_witnesses": {
+    "rule29_active_identification": {
+      "rule": 29,
+      "n": 3,
+      "t_horizon": 2,
+      "passive_min_sensors": 3,
+      "passive_optimal_sensor_sets": [
+        7
+      ],
+      "single_sensor_passive_classes": 4,
+      "active_sensor_mask": 1,
+      "active_min_interventions": 1,
+      "active_control_sequence": [
+        1,
+        0
+      ],
+      "signatures": {
+        "0": {
+          "passive_cell0": [
+            0,
+            1,
+            0
+          ],
+          "active_cell0_control_1_0": [
+            0,
+            0,
+            0
+          ]
+        },
+        "1": {
+          "passive_cell0": [
+            1,
+            1,
+            1
+          ],
+          "active_cell0_control_1_0": [
+            1,
+            0,
+            0
+          ]
+        },
+        "2": {
+          "passive_cell0": [
+            0,
+            0,
+            0
+          ],
+          "active_cell0_control_1_0": [
+            0,
+            1,
+            0
+          ]
+        },
+        "3": {
+          "passive_cell0": [
+            1,
+            1,
+            1
+          ],
+          "active_cell0_control_1_0": [
+            1,
+            0,
+            1
+          ]
+        },
+        "4": {
+          "passive_cell0": [
+            0,
+            1,
+            0
+          ],
+          "active_cell0_control_1_0": [
+            0,
+            0,
+            1
+          ]
+        },
+        "5": {
+          "passive_cell0": [
+            1,
+            0,
+            1
+          ],
+          "active_cell0_control_1_0": [
+            1,
+            1,
+            0
+          ]
+        },
+        "6": {
+          "passive_cell0": [
+            0,
+            0,
+            0
+          ],
+          "active_cell0_control_1_0": [
+            0,
+            1,
+            1
+          ]
+        },
+        "7": {
+          "passive_cell0": [
+            1,
+            0,
+            1
+          ],
+          "active_cell0_control_1_0": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    "rule9_forcing": {
+      "rule": 9,
+      "n": 3,
+      "t_deadline": 2,
+      "target_cell": 0,
+      "desired": 1,
+      "open_loop": {
+        "possible": true,
+        "min_interventions": 3,
+        "example_control": [
+          5,
+          1
+        ],
+        "sequences_checked": 36
+      },
+      "adaptive_full_sensor": {
+        "possible": true,
+        "min_interventions": 1,
+        "policy": {
+          "t": 0,
+          "observation_branches": {
+            "0": {
+              "t": 0,
+              "belief": [
+                0
+              ],
+              "u_mask": 0,
+              "children": {
+                "7": {
+                  "t": 1,
+                  "belief": [
+                    7
+                  ],
+                  "u_mask": 1,
+                  "children": {
+                    "1": {
+                      "terminal": true,
+                      "belief": [
+                        1
+                      ],
+                      "all_desired": true
+                    }
+                  }
+                }
+              }
+            },
+            "1": {
+              "t": 0,
+              "belief": [
+                1
+              ],
+              "u_mask": 0,
+              "children": {
+                "0": {
+                  "t": 1,
+                  "belief": [
+                    0
+                  ],
+                  "u_mask": 0,
+                  "children": {
+                    "7": {
+                      "terminal": true,
+                      "belief": [
+                        7
+                      ],
+                      "all_desired": true
+                    }
+                  }
+                }
+              }
+            },
+            "2": {
+              "t": 0,
+              "belief": [
+                2
+              ],
+              "u_mask": 0,
+              "children": {
+                "0": {
+                  "t": 1,
+                  "belief": [
+                    0
+                  ],
+                  "u_mask": 0,
+                  "children": {
+                    "7": {
+                      "terminal": true,
+                      "belief": [
+                        7
+                      ],
+                      "all_desired": true
+                    }
+                  }
+                }
+              }
+            },
+            "3": {
+              "t": 0,
+              "belief": [
+                3
+              ],
+              "u_mask": 0,
+              "children": {
+                "1": {
+                  "t": 1,
+                  "belief": [
+                    1
+                  ],
+                  "u_mask": 1,
+                  "children": {
+                    "1": {
+                      "terminal": true,
+                      "belief": [
+                        1
+                      ],
+                      "all_desired": true
+                    }
+                  }
+                }
+              }
+            },
+            "4": {
+              "t": 0,
+              "belief": [
+                4
+              ],
+              "u_mask": 0,
+              "children": {
+                "0": {
+                  "t": 1,
+                  "belief": [
+                    0
+                  ],
+                  "u_mask": 0,
+                  "children": {
+                    "7": {
+                      "terminal": true,
+                      "belief": [
+                        7
+                      ],
+                      "all_desired": true
+                    }
+                  }
+                }
+              }
+            },
+            "5": {
+              "t": 0,
+              "belief": [
+                5
+              ],
+              "u_mask": 0,
+              "children": {
+                "4": {
+                  "t": 1,
+                  "belief": [
+                    4
+                  ],
+                  "u_mask": 1,
+                  "children": {
+                    "1": {
+                      "terminal": true,
+                      "belief": [
+                        1
+                      ],
+                      "all_desired": true
+                    }
+                  }
+                }
+              }
+            },
+            "6": {
+              "t": 0,
+              "belief": [
+                6
+              ],
+              "u_mask": 0,
+              "children": {
+                "2": {
+                  "t": 1,
+                  "belief": [
+                    2
+                  ],
+                  "u_mask": 1,
+                  "children": {
+                    "1": {
+                      "terminal": true,
+                      "belief": [
+                        1
+                      ],
+                      "all_desired": true
+                    }
+                  }
+                }
+              }
+            },
+            "7": {
+              "t": 0,
+              "belief": [
+                7
+              ],
+              "u_mask": 0,
+              "children": {
+                "0": {
+                  "t": 1,
+                  "belief": [
+                    0
+                  ],
+                  "u_mask": 0,
+                  "children": {
+                    "7": {
+                      "terminal": true,
+                      "belief": [
+                        7
+                      ],
+                      "all_desired": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "simulation": {
+          "verified": true,
+          "failures": [],
+          "max_interventions_on_paths": 1
+        }
+      },
+      "adaptive_by_sensor_mask": {
+        "0": 3,
+        "1": 2,
+        "2": 2,
+        "3": 2,
+        "4": 2,
+        "5": 2,
+        "6": 2,
+        "7": 1
+      }
+    },
+    "rule30_forcing": {
+      "rule": 30,
+      "n": 3,
+      "t_deadline": 2,
+      "target_cell": 0,
+      "desired": 1,
+      "open_loop_possible": false,
+      "adaptive_sensor_mask": 3,
+      "adaptive_possible": true,
+      "adaptive_min_interventions": 1,
+      "policy": {
+        "t": 0,
+        "observation_branches": {
+          "0": {
+            "t": 0,
+            "belief": [
+              0,
+              4
+            ],
+            "u_mask": 0,
+            "children": {
+              "0": {
+                "t": 1,
+                "belief": [
+                  0
+                ],
+                "u_mask": 1,
+                "children": {
+                  "1": {
+                    "terminal": true,
+                    "belief": [
+                      1
+                    ],
+                    "all_desired": true
+                  }
+                }
+              },
+              "3": {
+                "t": 1,
+                "belief": [
+                  7
+                ],
+                "u_mask": 1,
+                "children": {
+                  "1": {
+                    "terminal": true,
+                    "belief": [
+                      1
+                    ],
+                    "all_desired": true
+                  }
+                }
+              }
+            }
+          },
+          "1": {
+            "t": 0,
+            "belief": [
+              1,
+              5
+            ],
+            "u_mask": 0,
+            "children": {
+              "0": {
+                "t": 1,
+                "belief": [
+                  4
+                ],
+                "u_mask": 0,
+                "children": {
+                  "3": {
+                    "terminal": true,
+                    "belief": [
+                      7
+                    ],
+                    "all_desired": true
+                  }
+                }
+              },
+              "3": {
+                "t": 1,
+                "belief": [
+                  7
+                ],
+                "u_mask": 1,
+                "children": {
+                  "1": {
+                    "terminal": true,
+                    "belief": [
+                      1
+                    ],
+                    "all_desired": true
+                  }
+                }
+              }
+            }
+          },
+          "2": {
+            "t": 0,
+            "belief": [
+              2,
+              6
+            ],
+            "u_mask": 0,
+            "children": {
+              "2": {
+                "t": 1,
+                "belief": [
+                  2
+                ],
+                "u_mask": 0,
+                "children": {
+                  "3": {
+                    "terminal": true,
+                    "belief": [
+                      7
+                    ],
+                    "all_desired": true
+                  }
+                }
+              },
+              "3": {
+                "t": 1,
+                "belief": [
+                  7
+                ],
+                "u_mask": 1,
+                "children": {
+                  "1": {
+                    "terminal": true,
+                    "belief": [
+                      1
+                    ],
+                    "all_desired": true
+                  }
+                }
+              }
+            }
+          },
+          "3": {
+            "t": 0,
+            "belief": [
+              3,
+              7
+            ],
+            "u_mask": 0,
+            "children": {
+              "0": {
+                "t": 1,
+                "belief": [
+                  0
+                ],
+                "u_mask": 1,
+                "children": {
+                  "1": {
+                    "terminal": true,
+                    "belief": [
+                      1
+                    ],
+                    "all_desired": true
+                  }
+                }
+              },
+              "1": {
+                "t": 1,
+                "belief": [
+                  1
+                ],
+                "u_mask": 0,
+                "children": {
+                  "3": {
+                    "terminal": true,
+                    "belief": [
+                      7
+                    ],
+                    "all_desired": true
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "simulation": {
+        "verified": true,
+        "failures": [],
+        "max_interventions_on_paths": 1
+      },
+      "adaptive_by_sensor_mask": {
+        "0": null,
+        "1": null,
+        "2": null,
+        "3": 1,
+        "4": 2,
+        "5": 1,
+        "6": 1,
+        "7": 1
+      }
+    }
+  }
+}

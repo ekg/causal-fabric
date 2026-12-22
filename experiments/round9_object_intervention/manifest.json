@@ -1,0 +1,54 @@
+{
+  "command": "python3 -m experiments.round9_object_intervention.run_all",
+  "dependency_sha256": {
+    "experiments/round9_object_theory/cybernetics.py": "0148a62c8a71c0dbb94aa80cb701560f72fdb3c08514092fd1a429a91a5aa612",
+    "experiments/round9_object_theory/objects.py": "ebb8dfe277dfa985a689d00a32d5d3903bff2408f1c4ca8d21a2c6a12d96ae5b",
+    "experiments/round9_object_theory/transducers.py": "e198e8242889ea2d0ca8c7629c63fce3467c629a986f7cd3e618f0f050c98ced"
+  },
+  "lane": "round9_object_intervention",
+  "owner": "round9-object-intervention",
+  "parameters": {
+    "background_symbol": 0,
+    "bounded_searches": {
+      "actuator_forcing_scan": "exhaustive over all input words of length horizon",
+      "finite_horizon_sensor_scan": "exhaustive over initial states x others x continuation words per port",
+      "protocol_table": "finite named policy battery per region",
+      "sensor_exact_eventual": "full state-pair product BFS per declared machine (finite, exact)"
+    },
+    "configurations": [
+      "rule184_w2_v1_particle",
+      "rule184_w1_v1_particle",
+      "rule184_w3_v1_particle",
+      "rule184_w1_v0_transient",
+      "rule0_w2_v1_inert_control",
+      "rule0_w1_v1_inert_control",
+      "rule204_w1_v0_static_bit"
+    ],
+    "horizon": 3,
+    "not_claimed": [
+      "asymptotic scaling or absence of objects beyond declared caps",
+      "physical/protocol cost or energy from the declared transducer cost tuple",
+      "agency from low description length or raw internal state counts",
+      "identifiability of internal mechanism beyond declared boundary interventions"
+    ],
+    "sensor_horizon_ladder": [
+      1,
+      2,
+      3
+    ],
+    "toy_policy_horizon": 3
+  },
+  "results_bytes": 454516,
+  "results_file": "data/results.json",
+  "results_sha256": "337ca7ba770524e4a7f0ae3041a92789387ef1858d4815fbf0edeb35cff485ce",
+  "round": 9,
+  "source_sha256": {
+    "experiments/round9_object_intervention/__init__.py": "e6cca155deca684a494914b5d0b59c1761ea2707c2364673b4f203b6cd13e65b",
+    "experiments/round9_object_intervention/claims.tsv": "8e84ca13b422d324b80f080e14265c75ce9e3fff0a936b513445a8bbad4c08df",
+    "experiments/round9_object_intervention/core.py": "0302557a5e01e66c16768da6a450c91348ed131504be675a2b73ea89e4f12d81",
+    "experiments/round9_object_intervention/notes.md": "e0433e0e8172e1fb337eb6245847b7113bb262102d09401bc4683f1296689c94",
+    "experiments/round9_object_intervention/run_all.py": "9470dba7a1b02116a5b7dd9c69bb1d6e5386ac73880bff126de59c3a85f41e6c",
+    "tests/test_round9_object_intervention.py": "1523a16e4b15afb5673702d633885364f596395f24aebb9f6b0e9247cb0342fa"
+  },
+  "test_command": "python3 -m pytest tests/test_round9_object_intervention.py -q"
+}

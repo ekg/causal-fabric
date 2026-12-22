@@ -1,0 +1,59 @@
+{
+  "command": "python3 -m experiments.round10_qca_entanglement_geometry.run_all",
+  "lane": "round10_qca_entanglement_geometry",
+  "owner": "round10-qca-entanglement-geometry",
+  "parameters": {
+    "arithmetic": "exact Q for dense amplitudes (Fraction + gcd-normalised integer elimination), exact GF(2) for linear/stabilizer subspaces; exact integer certificates for flat spectra; numeric purity-entropy bounds only as rounded supporting values",
+    "bounded_claims": "all finite scans are bounded and exact; no continuum or asymptotic claim is made",
+    "clifford_gate_set": [
+      "H",
+      "CZ",
+      "CNOT",
+      "SWAP",
+      "S",
+      "X",
+      "Z"
+    ],
+    "dense_rational_gate_set": [
+      "R1(3/5,4/5)",
+      "R2(5/13,12/13)",
+      "DENSE2",
+      "CNOT",
+      "CZ",
+      "SWAP",
+      "X"
+    ],
+    "depth_scan": [
+      1,
+      2,
+      3
+    ],
+    "geometries": [
+      "open_chain",
+      "even_ring",
+      "patch_2x2",
+      "patch_2x3",
+      "patch_2x4"
+    ],
+    "n_qubits": [
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  "results_bytes": 102806,
+  "results_file": "data/results.json",
+  "results_sha256": "8a535954d0edf94cdad9fd658b705bc19ab9d4319bd790e087e51f812781dfdb",
+  "round": 10,
+  "source_sha256": {
+    "experiments/round10_qca_entanglement_geometry/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/round10_qca_entanglement_geometry/claims.tsv": "c568639e48aad9bcc262455d71353df43c89e0e4d83bb3938b28562a8bf363c3",
+    "experiments/round10_qca_entanglement_geometry/core.py": "f249e6d96b238095178e82195cbcad6afbb334e8819890554de663becbfa63bf",
+    "experiments/round10_qca_entanglement_geometry/notes.md": "587bf4b38d3f74b317309c0a4fd7624d3114de24f0c0f8594886109044c08353",
+    "experiments/round10_qca_entanglement_geometry/run_all.py": "aac145377fa45d2e62e733d5324c6c7ed726d48b39b08057989a0bb3716d72a9",
+    "tests/test_round10_qca_entanglement_geometry.py": "4f9769b85f88689fd86826ea6a693f0737629f9d8030826146548ff746c27b5e"
+  },
+  "test_command": "python3 -m pytest -q tests/test_round10_qca_entanglement_geometry.py"
+}

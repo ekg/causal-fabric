@@ -67,6 +67,23 @@ run_full() {
   python3 -m experiments.round6_approx_cascade.run_all >/tmp/causal_fabric_round6_approx.log
   python3 experiments/round6_causal_generator/run_experiments.py >/tmp/causal_fabric_round6_causal.log
   python3 -m experiments.round6_adversarial.run_all >/tmp/causal_fabric_round6_adversarial.log
+  python3 -m experiments.round7_clockfree_theory.run_all >/tmp/causal_fabric_round7_clockfree_theory.log
+  python3 -m experiments.round7_clockfree_models.run_all >/tmp/causal_fabric_round7_clockfree_models.log
+  python3 -m experiments.round7_compressed_theory.run_all >/tmp/causal_fabric_round7_compressed_theory.log
+  python3 -m experiments.round7_slp_algorithms.run_all >/tmp/causal_fabric_round7_slp_algorithms.log
+  python3 -m experiments.round7_nonlinear_screen.run_all >/tmp/causal_fabric_round7_nonlinear_screen.log
+  python3 -m experiments.round7_hardness.run_all >/tmp/causal_fabric_round7_hardness.log
+  python3 -m experiments.round7_adversarial.run_all >/tmp/causal_fabric_round7_adversarial.log
+  python3 -m experiments.round7_goal_bench.run_all >/tmp/causal_fabric_round7_goal_bench.log
+  python3 -m experiments.round7b_async.run_experiments >/tmp/causal_fabric_round7b_async.log
+  python3 -m experiments.round7b_observe.run_experiments >/tmp/causal_fabric_round7b_observe.log
+  python3 -m experiments.round7b_clock_cost.run_all >/tmp/causal_fabric_round7b_clock_cost.log
+  python3 -m experiments.round7b_nonlinear_algebra.run_all >/tmp/causal_fabric_round7b_nonlinear_algebra.log
+  python3 -m experiments.round7b_slp_bounds.run_all >/tmp/causal_fabric_round7b_slp_bounds.log
+  python3 -m experiments.round7b_nonlinear_families.run_all >/tmp/causal_fabric_round7b_nonlinear_families.log
+  python3 -m experiments.round7b_hardness.run_all >/tmp/causal_fabric_round7b_hardness.log
+  python3 -m experiments.round7b_bench.run_all >/tmp/causal_fabric_round7b_bench.log
+  python3 -m experiments.round7b_goals.run_all >/tmp/causal_fabric_round7b_goals.log
   python3 tools/verify_manifests.py
   python3 tools/build_claims.py
 }

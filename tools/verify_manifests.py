@@ -37,7 +37,7 @@ def verify_frames() -> int:
     manifest = json.loads((base / "manifest.json").read_text())
     n = 0
     for name, want in manifest["sha256"].items():
-        got = sha256(base / name)
+        got = sha256(_existing(base, name))
         if got != want:
             raise SystemExit(f"frames hash mismatch {name}: {got} != {want}")
         n += 1
@@ -49,7 +49,7 @@ def verify_generic(base_rel: str, key: str) -> int:
     manifest = json.loads((base / "manifest.json").read_text())
     n = 0
     for name, meta in manifest[key].items():
-        got = sha256(base / name)
+        got = sha256(_existing(base, name))
         want = meta["sha256"] if isinstance(meta, dict) else meta
         if got != want:
             raise SystemExit(f"hash mismatch {base_rel}/{name}: {got} != {want}")
@@ -61,12 +61,21 @@ def verify_context4_ca_partial() -> int:
     base = ROOT / "experiments/context4_ca_partial/data"
     manifest = json.loads((base / "manifest.json").read_text())
     name = manifest["results_file"]
-    got = sha256(base / name)
+    got = sha256(_existing(base, name))
     want = manifest["results_sha256"]
     if got != want:
         raise SystemExit(f"hash mismatch context4_ca_partial/{name}: {got} != {want}")
     return 1
 
+
+def _existing(base: Path, name: str) -> Path:
+    p = base / name
+    if p.exists():
+        return p
+    p2 = base / "data" / name
+    if p2.exists():
+        return p2
+    return p
 
 def verify_auto_manifest(base_rel: str, manifest_rel: str | None = None) -> int:
     base = ROOT / base_rel
@@ -75,26 +84,26 @@ def verify_auto_manifest(base_rel: str, manifest_rel: str | None = None) -> int:
     n = 0
     if "results_sha256" in manifest:
         name = manifest.get("results_file", "results.json")
-        got = sha256(base / name)
+        got = sha256(_existing(base, name))
         if got != manifest["results_sha256"]:
             raise SystemExit(f"hash mismatch {base_rel}/{name}: {got} != {manifest['results_sha256']}")
         n += 1
     files = manifest.get("files")
     if isinstance(files, dict):
         for name, meta in files.items():
-            got = sha256(base / name)
+            got = sha256(_existing(base, name))
             want = meta["sha256"] if isinstance(meta, dict) else meta
             if got != want:
                 raise SystemExit(f"hash mismatch {base_rel}/{name}: {got} != {want}")
             n += 1
     top_results = manifest.get("results.json")
     if isinstance(top_results, dict) and "sha256" in top_results:
-        got = sha256(base / "results.json")
+        got = sha256(_existing(base, "results.json"))
         if got != top_results["sha256"]:
             raise SystemExit(f"hash mismatch {base_rel}/results.json: {got} != {top_results['sha256']}")
         n += 1
     elif isinstance(top_results, str):
-        got = sha256(base / "results.json")
+        got = sha256(_existing(base, "results.json"))
         if got != top_results:
             raise SystemExit(f"hash mismatch {base_rel}/results.json: {got} != {top_results}")
         n += 1
@@ -127,6 +136,20 @@ def main() -> None:
         ("r6_query", "experiments/round6_query_bounds/data", "experiments/round6_query_bounds/manifest.json"),
         ("r6_library", "experiments/round6_library_hardness"),
         ("r6_causal", "experiments/round6_causal_generator"),
+        ("round7_adversarial", "experiments/round7_adversarial"),
+        ("round7_clockfree_models", "experiments/round7_clockfree_models"),
+        ("round7_clockfree_theory", "experiments/round7_clockfree_theory"),
+        ("round7_compressed_theory", "experiments/round7_compressed_theory"),
+        ("round7_goal_bench", "experiments/round7_goal_bench"),
+        ("round7_hardness", "experiments/round7_hardness"),
+        ("round7_slp_algorithms", "experiments/round7_slp_algorithms"),
+        ("round7b_async", "experiments/round7b_async"),
+        ("round7b_bench", "experiments/round7b_bench"),
+        ("round7b_clock_cost", "experiments/round7b_clock_cost"),
+        ("round7b_hardness", "experiments/round7b_hardness"),
+        ("r7b_nonlin_fam", "experiments/round7b_nonlinear_families/data"),
+        ("round7b_observe", "experiments/round7b_observe"),
+        ("round7b_slp_bounds", "experiments/round7b_slp_bounds"),
     ]:
         label, rel = item[0], item[1]
         mrel = item[2] if len(item) > 2 else None

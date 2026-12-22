@@ -480,9 +480,11 @@ def test_queue_evaluator_report_cli_and_mutations():
         assert by_id[f"Q-{i}"]["status"] == "passed"
     for suffix in ("A1", "A2", "A3", "A4", "A5", "A6", "A7", "A8", "A9", "A10", "A11", "A12", "A13"):
         assert by_id[f"G2-T5-{suffix}"]["status"] == "passed"
-    # Planned evidence is pending, not failed.
-    assert by_id["G1-AC1"]["status"] == "pending"
-    assert by_id["G2-AC2"]["status"] == "pending"
+    # Evidence produced by the merged Round-7 lanes has moved G1/G2 criteria
+    # from planned/pending to passed; G3 remains planned future evidence.
+    assert by_id["G1-AC1"]["status"] == "passed"
+    assert by_id["G2-AC2"]["status"] == "passed"
+    assert by_id["G3-AC1"]["status"] == "pending"
 
     # CLI returns 0 on the committed queue and non-zero on a malformed queue.
     assert eq.main(["--queue", str(QUEUE_PATH), "--root", str(ROOT)]) == 0

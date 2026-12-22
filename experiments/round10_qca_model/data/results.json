@@ -1,0 +1,932 @@
+{
+  "axiom_census": {
+    "assumed": [
+      {
+        "detail": "Finite-dimensional C^d factors, standard inner product, tensor product factorization; assumed by HQ-QCA-1/HQ-QM-2; not derived here.",
+        "id": "AX-HILBERT",
+        "item": "complex Hilbert space and tensor product",
+        "status": "assumed"
+      },
+      {
+        "detail": "Probability Tr(rho P) and post-measurement update; HQ-QM-1; sibling lane qm-hilbert-born studies what is conditional/derived.",
+        "id": "AX-BORN",
+        "item": "Born rule and measurement",
+        "status": "assumed"
+      },
+      {
+        "detail": "U^dagger U = I for the declared one-step/circuit unitary; checked exactly on finite instances, assumed for theorems.",
+        "id": "AX-UNITARY",
+        "item": "unitary evolution",
+        "status": "assumed"
+      },
+      {
+        "detail": "Gate layers act on declared finite site sets; finite-radius kernel; light-cone containment is derived for finite circuits.",
+        "id": "AX-LOCALITY",
+        "item": "local finite-depth structure",
+        "status": "assumed"
+      },
+      {
+        "detail": "Q(i) for finite checks; formal Laurent polynomials in z for SI-QCA symbol; HQ-ARITH-1.",
+        "id": "AX-FIELD",
+        "item": "exact arithmetic declaration",
+        "status": "assumed"
+      },
+      {
+        "detail": "a,tau->0 schedule, analyticity/Taylor differentiability and remainder control are required for continuum statements; HQ-QCA-5; no continuum theorem in this lane.",
+        "id": "AX-CONTINUUM",
+        "item": "continuum limit smoothness and scaling",
+        "status": "assumed_for_later_lanes"
+      },
+      {
+        "detail": "HQ-SR-1; translation covariance of shift-invariant rules is checked, but exact Lorentz/boost covariance is not assumed or claimed.",
+        "id": "AX-FRAME",
+        "item": "frame/boost covariance",
+        "status": "assumed_for_later_lanes"
+      },
+      {
+        "detail": "Bijectivity is required for a permutation QCA embedding of a classical CA (HQ-BRIDGE-1); non-bijective CA are not represented as unitaries.",
+        "id": "AX-BRIDGE",
+        "item": "classical-to-quantum embedding restrictions",
+        "status": "declared_scope"
+      },
+      {
+        "detail": "Separate past/future access, reduced boundary states, and no-signaling statements require explicit operational definitions in sibling lanes.",
+        "id": "AX-OBSERVERS",
+        "item": "observer access / boundary ports",
+        "status": "assumed_for_later_lanes"
+      },
+      {
+        "detail": "HQ-MODEL-1: all parameters are model units; no physical constants or experimental predictions.",
+        "id": "AX-UNITS",
+        "item": "model units / no physical claim",
+        "status": "assumed"
+      }
+    ],
+    "derived_here": [
+      {
+        "detail": "U^dagger U = I verified exactly over Q(i) on declared finite instances.",
+        "id": "D-UNITARITY",
+        "item": "exact unitarity of declared finite gates/circuits/ring rules",
+        "status": "derived_finite_check"
+      },
+      {
+        "detail": "Heisenberg support propagation by intersecting gate supports is exact; containment in the declared radius ball checked on finite circuits.",
+        "id": "D-CONE",
+        "item": "finite-depth light-cone support containment",
+        "status": "derived_finite_circuit"
+      },
+      {
+        "detail": "SI-QCA symbol U(k)=sum A_m z^m is a Laurent polynomial matrix; exact agreement with ring evolution on z^N=1 plane waves is checked.",
+        "id": "D-SYMBOL",
+        "item": "symbol as Laurent polynomial / ring plane-wave agreement",
+        "status": "derived"
+      },
+      {
+        "detail": "Literal spacetime path enumeration over x_0..x_T equals direct statevector evolution for declared small circuits.",
+        "id": "D-PATHSUM",
+        "item": "path-sum and direct circuit amplitude equality",
+        "status": "derived_finite_check"
+      },
+      {
+        "detail": "Partial trace exact; rho_keep = V V^dagger and Tr rho_keep = 1 verified for normalized states.",
+        "id": "D-REDUCED",
+        "item": "reduced-state Hermiticity, normalization, Gram positivity witness",
+        "status": "derived_finite_check"
+      },
+      {
+        "detail": "Additive CA linear part, Frobenius A^{2^k}, permutation QCA Heisenberg symplectic map, graph-code flattening ranks, Lagrangian stabilizer generators and MPO bond dimensions checked exactly on small instances.",
+        "id": "D-BRIDGE",
+        "item": "GF(2)/Frobenius/graph-tensor/stabilizer bridge instances",
+        "status": "derived_finite_check"
+      }
+    ],
+    "hypotheses": {
+      "HQ-ARITH-1": {
+        "name": "exact arithmetic field",
+        "statement": "All finite certificates are exact in a declared field Q, Q(i), Q(zeta_m), or formal Laurent series with rational coefficients; floating point/tolerance-swept numerics are supporting evidence only."
+      },
+      "HQ-BRIDGE-1": {
+        "name": "classical CA to QCA embedding",
+        "statement": "A deterministic classical CA embeds as a permutation unitary QCA exactly when its step is bijective (e.g. invertible additive linear map); non-bijective CA is a non-unitary channel or requires dilation, not a unitary QCA."
+      },
+      "HQ-BRIDGE-2": {
+        "name": "tensor network semantics",
+        "statement": "Graph tensors are unnormalised sums over support; entropy normalization uses 2^{-N/2}; flattening rank equals minimal MPO bond dimension across the cut; modular ranks lower-bound rational rank."
+      },
+      "HQ-MODEL-1": {
+        "name": "model units and physical scope",
+        "statement": "a, tau, c, k, mass and energy are declared model units; no physical constants, hardware runtime, or experimental prediction is claimed."
+      },
+      "HQ-QCA-1": {
+        "name": "local Hilbert space and tensor product",
+        "statement": "Local Hilbert space C^d with declared d; TP-QCA Hilbert space is (C^d)^{otimes N} with standard inner product; SI-QCA Hilbert space is C^{N} otimes C^d (single-cell/single-particle sector)."
+      },
+      "HQ-QCA-2": {
+        "name": "lattice and boundary condition",
+        "statement": "Lattice is Z, ring Z_N, or open block {0..N-1}; periodic/open/zero-padded boundary is declared; finite-N computational statements are bounded."
+      },
+      "HQ-QCA-3": {
+        "name": "unitary finite-depth locality",
+        "statement": "One-step evolution is unitary (U^dagger U = I), given by a finite-depth local circuit with declared layers/sites or a shift-invariant finite kernel with declared radius r."
+      },
+      "HQ-QCA-4": {
+        "name": "Bloch symbol and dispersion convention",
+        "statement": "For SI-QCA, U(k)=sum_m A_m z^m with z=e^{ik}; eigenvalues are exp(-i omega(k) tau) with declared branch and band; the symbol is a Laurent polynomial matrix and periodic in k."
+      },
+      "HQ-QCA-5": {
+        "name": "continuum scaling parameters",
+        "statement": "Lattice spacing a>0, time step tau>0, c=a/tau, momentum k, fixed macroscopic x=a*j, t=tau*n, scaling schedule a,tau->0 with announced uniform remainder bounds; no continuum claim follows from finite checks alone."
+      },
+      "HQ-QM-1": {
+        "name": "Born and measurement axioms (assumed by qm-hilbert-born)",
+        "statement": "Outcome probabilities are Tr(rho P) for declared projectors/POVMs with post-measurement state update; these axioms are assumed, not derived in this lane."
+      },
+      "HQ-QM-2": {
+        "name": "subsystem factorization",
+        "statement": "Independent subsystems compose by tensor product; local operations act on local factors and commute on spacelike-disjoint factors."
+      },
+      "HQ-SR-1": {
+        "name": "discrete frames and boosts",
+        "statement": "A frame/boost transformation is a declared lattice map; exact covariance must be proved for that declared map; no exact continuous Lorentz symmetry is assumed at finite a."
+      }
+    }
+  },
+  "bridge": {
+    "dictionary": [
+      {
+        "id": "BR-01",
+        "primitive": "boundary transducer / behavioral quotient of a finite spacetime region",
+        "qca": "TP-QCA reduced boundary state (partial trace) and Heisenberg algebra of local boundary observables; behavioral equivalence corresponds to equality of all boundary observable expectation/probability functions, not to equality of state vectors",
+        "qualification": "For a non-bijective classical CA the boundary map is a stochastic/deterministic classical channel, not a unitary QCA (HQ-BRIDGE-1); exact correspondence is checked for invertible additive CA and finite circuits.",
+        "round": 9
+      },
+      {
+        "id": "BR-02",
+        "primitive": "monoid composition / temporal cascade / coarse-graining / frame shift",
+        "qca": "circuit composition -> unitary product; time blocking -> U^T; spatial blocking -> blocking isometry/MPO regroup; frame shift -> lattice translation T (and conjugated moving-frame step T^{-v} U)",
+        "qualification": "Translation covariance holds for shift-invariant SI-QCA; generic TP-QCA only if each layer commutes with T. Clock/wiring costs are not quantum energies.",
+        "round": 9
+      },
+      {
+        "id": "BR-03",
+        "primitive": "structural causal cone and exact GF(2) observable cone",
+        "qca": "Heisenberg support of local operators under finite-depth unitary; exact finite propagation support contained in the radius ball r*t; spacelike-disjoint local observables commute",
+        "qualification": "Operator support uses a declared local operator basis (Pauli for d=2); support is the exact union of non-identity local factors.",
+        "round": 9
+      },
+      {
+        "id": "BR-04",
+        "primitive": "additive GF(2) CA linear part (a,b,c) and Frobenius A^{2^k}=aL^{2^k}+bI+cR^{2^k}",
+        "qca": "GF(2)-linear permutation QCA U_A|x>=|Ax> when A is invertible; Heisenberg action on Z/X strings is the symplectic map (x,z)->(A^{-1}x, A^T z); n-step QCA A^n matches A^{2^k} in the Frobenius regime",
+        "qualification": "If A is not invertible the classical step is not a permutation unitary; only the GF(2) matrix/Frobenius identity, not unitary QCA realization, is claimed.",
+        "round": 8
+      },
+      {
+        "id": "BR-05",
+        "primitive": "complex-amplitude graph tensor T_F = sum_x |x,y=F(x)> over GF(2) linear F",
+        "qca": "Stabilizer graph state of the graph code C_F={(x,Ax)}; flattening rank across a coordinate cut equals 2^{matroid connectivity lambda(S)} and equals the minimal MPO bond dimension across that cut",
+        "qualification": "Exact for linear GF(2) maps; modular GF(2) ranks lower-bound rational ranks; non-linear tensors require separate analysis.",
+        "round": 1
+      },
+      {
+        "id": "BR-06",
+        "primitive": "stabilizer normal forms (g, EPR, GHZ counts) and MPO bond dimension",
+        "qca": "Pauli/Clifford Heisenberg dynamics and stabilizer generators of graph/subspace states; exact operator Schmidt rank = MPO bond dimension across a site cut; entropy normalization 2^{-N/2} only when computing entropies",
+        "qualification": "Exact checks are finite d=2 instances; Clifford QCA symplectic dynamics belongs to qm-stabilizer-clifford.",
+        "round": 2
+      },
+      {
+        "id": "BR-07",
+        "primitive": "moving objects (Rule 184/54/110 gliders) and moving-region transducers",
+        "qca": "Translation-covariant localized SI-QCA mode/wavepacket; group velocity from symbol derivative; Rule 170 shift pattern maps to the one-excitation sector of a shift permutation QCA",
+        "qualification": "Classical pattern velocity d/p and quantum group velocity are different definitions; equality is not assumed and is studied in relativistic-objects.",
+        "round": 9
+      },
+      {
+        "id": "BR-08",
+        "primitive": "finite-horizon observability rank r(w,T) of an additive open block",
+        "qca": "Rank of GF(2) span of Heisenberg-evolved edge Z observables under the linear QCA (or of rows of A^t for the classical linear map); matches the Round-9 formula for declared affine linear parts",
+        "qualification": "Quantum observable rank and classical observability rank coincide here because of the linear GF(2) structure; not a general quantum statement.",
+        "round": 9
+      },
+      {
+        "id": "BR-09",
+        "primitive": "separated cost tuple (state bits, table/program/interface/clock/encoder)",
+        "qca": "Separate QCA resources: local dimension d, bond/MPO bond dimension, circuit depth/layers, light-cone radius, gate count, symbol polynomial degree, interface/port bits; no scalar 'complexity' is formed",
+        "qualification": "Round-9 classical bits and QCA quantum resources are different cost categories and are kept separate.",
+        "round": 9
+      }
+    ],
+    "execution": {
+      "checks": [
+        {
+          "detail": {
+            "checks": 160,
+            "failures": 0
+          },
+          "name": "frobenius_additive_ring",
+          "ok": true
+        },
+        {
+          "detail": [
+            {
+              "N": 3,
+              "X_images_ok": true,
+              "Z_images_ok": true,
+              "name": "rule170_N3",
+              "pauli_checked": true,
+              "power_map_ok": true,
+              "unitary": true
+            },
+            {
+              "N": 4,
+              "X_images_ok": true,
+              "Z_images_ok": true,
+              "name": "rule150_N4",
+              "pauli_checked": false,
+              "power_map_ok": true,
+              "unitary": true
+            }
+          ],
+          "name": "linear_permutation_qca_heisenberg",
+          "ok": true
+        },
+        {
+          "detail": {
+            "checks": 384,
+            "failures": 0
+          },
+          "name": "round9_observability_rank_formula",
+          "ok": true
+        },
+        {
+          "detail": {
+            "checks": 12,
+            "failures": 0,
+            "sample": [
+              {
+                "cut": "A",
+                "expected": 4,
+                "flattening_rank": 4,
+                "lambda": 2,
+                "ok": true,
+                "rule": "rule90"
+              },
+              {
+                "cut": "B",
+                "expected": 4,
+                "flattening_rank": 4,
+                "lambda": 2,
+                "ok": true,
+                "rule": "rule90"
+              },
+              {
+                "cut": "C",
+                "expected": 4,
+                "flattening_rank": 4,
+                "lambda": 2,
+                "ok": true,
+                "rule": "rule90"
+              },
+              {
+                "cut": "A",
+                "expected": 4,
+                "flattening_rank": 4,
+                "lambda": 2,
+                "ok": true,
+                "rule": "rule102"
+              }
+            ]
+          },
+          "name": "graph_tensor_flattening_matroid",
+          "ok": true
+        },
+        {
+          "detail": {
+            "checks": 4,
+            "failures": 0,
+            "sample": [
+              {
+                "expected_rank": 6,
+                "generator_count": 6,
+                "isotropic": true,
+                "lagrangian": true,
+                "rank": 6,
+                "rule": "rule90"
+              },
+              {
+                "expected_rank": 6,
+                "generator_count": 6,
+                "isotropic": true,
+                "lagrangian": true,
+                "rank": 6,
+                "rule": "rule102"
+              }
+            ]
+          },
+          "name": "graph_state_stabilizer_lagrangian",
+          "ok": true
+        },
+        {
+          "detail": {
+            "cnot": 2,
+            "swap": 4
+          },
+          "name": "mpo_operator_schmidt_rank",
+          "ok": true
+        },
+        {
+          "detail": {
+            "commutes_with_site3": true,
+            "trace1": [
+              [
+                0
+              ],
+              [
+                0,
+                1
+              ]
+            ],
+            "trace2": [
+              [
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                2
+              ]
+            ]
+          },
+          "name": "light_cone_support_and_spacelike_commutation",
+          "ok": true
+        },
+        {
+          "detail": {
+            "N": 4,
+            "commutes": true
+          },
+          "name": "translation_covariance_si_rule",
+          "ok": true
+        }
+      ],
+      "failures": [],
+      "total_checks": 8
+    }
+  },
+  "bridge_dictionary": [
+    {
+      "id": "BR-01",
+      "primitive": "boundary transducer / behavioral quotient of a finite spacetime region",
+      "qca": "TP-QCA reduced boundary state (partial trace) and Heisenberg algebra of local boundary observables; behavioral equivalence corresponds to equality of all boundary observable expectation/probability functions, not to equality of state vectors",
+      "qualification": "For a non-bijective classical CA the boundary map is a stochastic/deterministic classical channel, not a unitary QCA (HQ-BRIDGE-1); exact correspondence is checked for invertible additive CA and finite circuits.",
+      "round": 9
+    },
+    {
+      "id": "BR-02",
+      "primitive": "monoid composition / temporal cascade / coarse-graining / frame shift",
+      "qca": "circuit composition -> unitary product; time blocking -> U^T; spatial blocking -> blocking isometry/MPO regroup; frame shift -> lattice translation T (and conjugated moving-frame step T^{-v} U)",
+      "qualification": "Translation covariance holds for shift-invariant SI-QCA; generic TP-QCA only if each layer commutes with T. Clock/wiring costs are not quantum energies.",
+      "round": 9
+    },
+    {
+      "id": "BR-03",
+      "primitive": "structural causal cone and exact GF(2) observable cone",
+      "qca": "Heisenberg support of local operators under finite-depth unitary; exact finite propagation support contained in the radius ball r*t; spacelike-disjoint local observables commute",
+      "qualification": "Operator support uses a declared local operator basis (Pauli for d=2); support is the exact union of non-identity local factors.",
+      "round": 9
+    },
+    {
+      "id": "BR-04",
+      "primitive": "additive GF(2) CA linear part (a,b,c) and Frobenius A^{2^k}=aL^{2^k}+bI+cR^{2^k}",
+      "qca": "GF(2)-linear permutation QCA U_A|x>=|Ax> when A is invertible; Heisenberg action on Z/X strings is the symplectic map (x,z)->(A^{-1}x, A^T z); n-step QCA A^n matches A^{2^k} in the Frobenius regime",
+      "qualification": "If A is not invertible the classical step is not a permutation unitary; only the GF(2) matrix/Frobenius identity, not unitary QCA realization, is claimed.",
+      "round": 8
+    },
+    {
+      "id": "BR-05",
+      "primitive": "complex-amplitude graph tensor T_F = sum_x |x,y=F(x)> over GF(2) linear F",
+      "qca": "Stabilizer graph state of the graph code C_F={(x,Ax)}; flattening rank across a coordinate cut equals 2^{matroid connectivity lambda(S)} and equals the minimal MPO bond dimension across that cut",
+      "qualification": "Exact for linear GF(2) maps; modular GF(2) ranks lower-bound rational ranks; non-linear tensors require separate analysis.",
+      "round": 1
+    },
+    {
+      "id": "BR-06",
+      "primitive": "stabilizer normal forms (g, EPR, GHZ counts) and MPO bond dimension",
+      "qca": "Pauli/Clifford Heisenberg dynamics and stabilizer generators of graph/subspace states; exact operator Schmidt rank = MPO bond dimension across a site cut; entropy normalization 2^{-N/2} only when computing entropies",
+      "qualification": "Exact checks are finite d=2 instances; Clifford QCA symplectic dynamics belongs to qm-stabilizer-clifford.",
+      "round": 2
+    },
+    {
+      "id": "BR-07",
+      "primitive": "moving objects (Rule 184/54/110 gliders) and moving-region transducers",
+      "qca": "Translation-covariant localized SI-QCA mode/wavepacket; group velocity from symbol derivative; Rule 170 shift pattern maps to the one-excitation sector of a shift permutation QCA",
+      "qualification": "Classical pattern velocity d/p and quantum group velocity are different definitions; equality is not assumed and is studied in relativistic-objects.",
+      "round": 9
+    },
+    {
+      "id": "BR-08",
+      "primitive": "finite-horizon observability rank r(w,T) of an additive open block",
+      "qca": "Rank of GF(2) span of Heisenberg-evolved edge Z observables under the linear QCA (or of rows of A^t for the classical linear map); matches the Round-9 formula for declared affine linear parts",
+      "qualification": "Quantum observable rank and classical observability rank coincide here because of the linear GF(2) structure; not a general quantum statement.",
+      "round": 9
+    },
+    {
+      "id": "BR-09",
+      "primitive": "separated cost tuple (state bits, table/program/interface/clock/encoder)",
+      "qca": "Separate QCA resources: local dimension d, bond/MPO bond dimension, circuit depth/layers, light-cone radius, gate count, symbol polynomial degree, interface/port bits; no scalar 'complexity' is formed",
+      "qualification": "Round-9 classical bits and QCA quantum resources are different cost categories and are kept separate.",
+      "round": 9
+    }
+  ],
+  "exact_checks": {
+    "heisenberg": {
+      "basis_size": 16,
+      "checks": 16,
+      "failures": [],
+      "sample": [
+        {
+          "in": "II",
+          "out_terms": {
+            "II": {
+              "im": "0",
+              "re": "1"
+            }
+          }
+        },
+        {
+          "in": "IX",
+          "out_terms": {
+            "IX": {
+              "im": "0",
+              "re": "-1"
+            }
+          }
+        },
+        {
+          "in": "IY",
+          "out_terms": {
+            "XY": {
+              "im": "0",
+              "re": "-24/25"
+            },
+            "ZY": {
+              "im": "0",
+              "re": "7/25"
+            }
+          }
+        },
+        {
+          "in": "IZ",
+          "out_terms": {
+            "XZ": {
+              "im": "0",
+              "re": "24/25"
+            },
+            "ZZ": {
+              "im": "0",
+              "re": "-7/25"
+            }
+          }
+        }
+      ]
+    },
+    "light_cone": {
+      "checks": 2,
+      "failures": [],
+      "rows": [
+        {
+          "commutes_with_site3": true,
+          "name": "N4_open_X0_t2",
+          "ok": true,
+          "pauli_support": [
+            0,
+            2
+          ],
+          "radius": 1,
+          "support_trace": [
+            [
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              2
+            ]
+          ],
+          "within_ball": true
+        },
+        {
+          "name": "SI_ring_N7_coin_walk",
+          "ok": true,
+          "radius": 1,
+          "support_trace": [
+            [
+              0
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              0,
+              2,
+              5
+            ]
+          ]
+        }
+      ]
+    },
+    "path_sum": {
+      "checks": 2,
+      "failures": [],
+      "rows": [
+        {
+          "direct": {
+            "im": "0",
+            "re": "-7/50"
+          },
+          "dp": {
+            "im": "0",
+            "re": "-7/50"
+          },
+          "literal": {
+            "im": "0",
+            "re": "-7/50"
+          },
+          "name": "N2_open",
+          "ok": true,
+          "paths": 64
+        },
+        {
+          "direct": {
+            "im": "168/625",
+            "re": "21/100"
+          },
+          "dp": {
+            "im": "168/625",
+            "re": "21/100"
+          },
+          "literal": {
+            "im": "168/625",
+            "re": "21/100"
+          },
+          "name": "N3_ring",
+          "ok": true,
+          "paths": 512
+        }
+      ]
+    },
+    "reduced_state": {
+      "checks": 3,
+      "failures": [],
+      "normalized_norm2": {
+        "im": "0",
+        "re": "1"
+      },
+      "rows": [
+        {
+          "gram_positive_witness": true,
+          "hermitian": true,
+          "keep_sites": [
+            0
+          ],
+          "ok": true,
+          "purity": {
+            "im": "0",
+            "re": "376513/390625"
+          },
+          "schmidt_rank": 2,
+          "trace": {
+            "im": "0",
+            "re": "1"
+          }
+        },
+        {
+          "gram_positive_witness": true,
+          "hermitian": true,
+          "keep_sites": [
+            0,
+            1
+          ],
+          "ok": true,
+          "purity": {
+            "im": "0",
+            "re": "196513/390625"
+          },
+          "schmidt_rank": 2,
+          "trace": {
+            "im": "0",
+            "re": "1"
+          }
+        },
+        {
+          "keep_sites": [
+            0
+          ],
+          "local_unitary_on_complement_invariant": true,
+          "ok": true
+        }
+      ]
+    },
+    "symbol": {
+      "checks": 7,
+      "eigenpair_failures": [],
+      "eigenpairs_rational_walk": [
+        {
+          "all_ok": true,
+          "det": {
+            "im": "0",
+            "re": "1"
+          },
+          "det_unit_modulus": true,
+          "expected_roots": [
+            {
+              "char_zero": true,
+              "eigenspace_rank": 1,
+              "lambda": {
+                "im": "4/5",
+                "re": "3/5"
+              }
+            },
+            {
+              "char_zero": true,
+              "eigenspace_rank": 1,
+              "lambda": {
+                "im": "-4/5",
+                "re": "3/5"
+              }
+            }
+          ],
+          "trace": {
+            "im": "0",
+            "re": "6/5"
+          },
+          "unitary_at_root": true,
+          "z": "z=1"
+        },
+        {
+          "all_ok": true,
+          "det": {
+            "im": "0",
+            "re": "1"
+          },
+          "det_unit_modulus": true,
+          "expected_roots": [
+            {
+              "char_zero": true,
+              "eigenspace_rank": 1,
+              "lambda": {
+                "im": "4/5",
+                "re": "-3/5"
+              }
+            },
+            {
+              "char_zero": true,
+              "eigenspace_rank": 1,
+              "lambda": {
+                "im": "-4/5",
+                "re": "-3/5"
+              }
+            }
+          ],
+          "trace": {
+            "im": "0",
+            "re": "-6/5"
+          },
+          "unitary_at_root": true,
+          "z": "z=-1"
+        },
+        {
+          "all_ok": true,
+          "det": {
+            "im": "0",
+            "re": "1"
+          },
+          "det_unit_modulus": true,
+          "expected_roots": [
+            {
+              "char_zero": true,
+              "eigenspace_rank": 1,
+              "lambda": {
+                "im": "1",
+                "re": "0"
+              }
+            },
+            {
+              "char_zero": true,
+              "eigenspace_rank": 1,
+              "lambda": {
+                "im": "-1",
+                "re": "0"
+              }
+            }
+          ],
+          "trace": {
+            "im": "0",
+            "re": "0"
+          },
+          "unitary_at_root": true,
+          "z": "z=i"
+        },
+        {
+          "all_ok": true,
+          "det": {
+            "im": "0",
+            "re": "1"
+          },
+          "det_unit_modulus": true,
+          "expected_roots": [
+            {
+              "char_zero": true,
+              "eigenspace_rank": 1,
+              "lambda": {
+                "im": "1",
+                "re": "0"
+              }
+            },
+            {
+              "char_zero": true,
+              "eigenspace_rank": 1,
+              "lambda": {
+                "im": "-1",
+                "re": "0"
+              }
+            }
+          ],
+          "trace": {
+            "im": "0",
+            "re": "0"
+          },
+          "unitary_at_root": true,
+          "z": "z=-i"
+        }
+      ],
+      "failures": [],
+      "open_block_note": "zero-padded truncation of a shift rule is not unitary in general; use a local circuit for unitary open-block dynamics",
+      "open_block_zero_padded_N3_is_unitary": false,
+      "rules": [
+        {
+          "kernel_exponents": [
+            -1,
+            1
+          ],
+          "kernel_radius_ok": true,
+          "name": "rational_coin_walk",
+          "radius": 1,
+          "ring_N4_is_unitary": true,
+          "ring_symbol_consistency_checks": 64,
+          "ring_symbol_consistency_failures": 0,
+          "symbol_is_unitary": true
+        },
+        {
+          "kernel_exponents": [
+            -1,
+            1
+          ],
+          "kernel_radius_ok": true,
+          "name": "complex_coin_walk",
+          "radius": 1,
+          "ring_N4_is_unitary": true,
+          "ring_symbol_consistency_checks": 64,
+          "ring_symbol_consistency_failures": 0,
+          "symbol_is_unitary": true
+        }
+      ]
+    },
+    "unitarity": {
+      "checks": 14,
+      "failures": [],
+      "rows": [
+        {
+          "det_norm2": "1",
+          "name": "I2",
+          "ok": true
+        },
+        {
+          "det_norm2": "1",
+          "name": "X",
+          "ok": true
+        },
+        {
+          "det_norm2": "1",
+          "name": "Y",
+          "ok": true
+        },
+        {
+          "det_norm2": "1",
+          "name": "Z",
+          "ok": true
+        },
+        {
+          "det_norm2": "1",
+          "name": "S",
+          "ok": true
+        },
+        {
+          "det_norm2": "1",
+          "name": "rot_3_5",
+          "ok": true
+        },
+        {
+          "det_norm2": "1",
+          "name": "complex_coin_3_5",
+          "ok": true
+        },
+        {
+          "det_norm2": "1",
+          "name": "CNOT",
+          "ok": true
+        },
+        {
+          "det_norm2": "1",
+          "name": "SWAP",
+          "ok": true
+        },
+        {
+          "det_norm2": "1",
+          "name": "CZ",
+          "ok": true
+        },
+        {
+          "det_norm2": "1",
+          "name": "CPhase_i",
+          "ok": true
+        },
+        {
+          "det_norm2": "1",
+          "name": "coin_d4",
+          "ok": true
+        },
+        {
+          "depth": 3,
+          "name": "local_circuit_N3_ring",
+          "ok": true,
+          "radius": 1
+        },
+        {
+          "name": "local_circuit_N2_open",
+          "ok": true
+        }
+      ]
+    }
+  },
+  "model": {
+    "arithmetic_field": "Gaussian rationals Q(i) for finite checks; Laurent polynomials in z=e^{ik} over Q(i) for SI-QCA symbols",
+    "conventions": {
+      "classical_ca": "f_R(l,c,h) = (R >> (4*l + 2*c + h)) & 1",
+      "etiquette": "TP-QCA Hilbert space and SI-QCA Bloch symbol are declared separately; no general d x d symbol is claimed for TP-QCA",
+      "phase": "on |z|=1, z^{-1} = conj(z); symbol adjoint replaces z->z^{-1} and conjugates coefficients"
+    },
+    "name": "Round-10 canonical QCA model (qca-model lane)",
+    "sectors": {
+      "SI-QCA": {
+        "basis_index": "j*d + alpha (site-major)",
+        "checks": [
+          "Laurent-polynomial unitarity",
+          "ring plane-wave vs symbol equality",
+          "exact eigenvalues at fourth roots",
+          "finite-radius support"
+        ],
+        "dynamics": "shift-invariant finite kernel (U psi)_{j,beta} = sum_{m,alpha} A_m[beta,alpha] psi_{j+m,alpha}",
+        "hilbert_space": "C^N otimes C^d (single-cell/single-particle sector)",
+        "lattice": "ring Z_N, open zero-padded block, or infinite line (symbolic kernel)",
+        "symbol": "U(k) = sum_m A_m z^m, z = exp(i k)"
+      },
+      "TP-QCA": {
+        "basis_index": "sum_j a_j d^j (site 0 least significant)",
+        "checks": [
+          "exact unitarity",
+          "Heisenberg Pauli action",
+          "path-sum amplitude",
+          "reduced density matrix",
+          "light-cone support"
+        ],
+        "dynamics": "finite-depth local circuit with declared layers",
+        "hilbert_space": "(C^d)^{otimes N}",
+        "lattice": "ring Z_N or open block {0..N-1}"
+      }
+    }
+  },
+  "totals": {
+    "axiom_census_entries": 10,
+    "bridge_checks": 8,
+    "bridge_dictionary_entries": 9,
+    "derived_entries": 6,
+    "heisenberg_checks": 16,
+    "hypotheses": 12,
+    "light_cone_checks": 2,
+    "path_sum_checks": 2,
+    "reduced_checks": 3,
+    "symbol_checks": 7,
+    "unitarity_checks": 14
+  }
+}

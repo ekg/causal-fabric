@@ -1,0 +1,3598 @@
+{
+  "alternatives": {
+    "block_pair_alternatives": [
+      {
+        "admissible_causal_block": true,
+        "clock_bits": 2,
+        "cost_vector_full": {
+          "clock_bits": 2,
+          "encoder_bits_declared": 16,
+          "frame_block_time_q": 3,
+          "frame_displacement_d": 2,
+          "frame_velocity_lab": "2/3",
+          "input_alphabet_bits_per_block": 6,
+          "input_alphabet_size": 64,
+          "input_bits_per_lab_step": 2,
+          "output_bits_per_block": 6,
+          "output_bits_per_lab_step": 2,
+          "output_convention": "layers",
+          "program_bits_declared": 106496,
+          "quotient_states": 128,
+          "state_bits": 7,
+          "transition_table_entries": 8192,
+          "window_width_w": 7
+        },
+        "d": 2,
+        "input_alphabet_size": 64,
+        "input_bits_per_block": 6,
+        "q": 3,
+        "quotient_computed": true,
+        "quotient_states_full": 128,
+        "state_bits_full": 7,
+        "transition_table_entries": 8192,
+        "transition_table_entries_unminimized": 8192,
+        "window_width_w": 7
+      },
+      {
+        "admissible_causal_block": true,
+        "clock_bits": 3,
+        "d": 4,
+        "input_alphabet_size": 4096,
+        "input_bits_per_block": 12,
+        "q": 6,
+        "quotient_computed": false,
+        "quotient_note": "input alphabet too large for exact enumeration under lane caps",
+        "state_bits_upper_bound": 7,
+        "state_space_size_upper_bound": 128,
+        "transition_table_entries_unminimized": 524288,
+        "window_width_w": 7
+      },
+      {
+        "admissible_causal_block": true,
+        "clock_bits": 4,
+        "d": 6,
+        "input_alphabet_size": 262144,
+        "input_bits_per_block": 18,
+        "q": 9,
+        "quotient_computed": false,
+        "quotient_note": "input alphabet too large for exact enumeration under lane caps",
+        "state_bits_upper_bound": 7,
+        "state_space_size_upper_bound": 128,
+        "transition_table_entries_unminimized": 33554432,
+        "window_width_w": 7
+      }
+    ],
+    "frame_velocity_table": {
+      "balanced_schedule_witnesses": {
+        "-1": [
+          -1
+        ],
+        "-1/2": [
+          0,
+          -1
+        ],
+        "-1/3": [
+          0,
+          -1,
+          0
+        ],
+        "-2/3": [
+          -1,
+          -1,
+          0
+        ],
+        "0": [
+          0
+        ],
+        "1": [
+          1
+        ],
+        "1/2": [
+          1,
+          0
+        ],
+        "1/3": [
+          0,
+          0,
+          1
+        ],
+        "2/3": [
+          1,
+          0,
+          1
+        ]
+      },
+      "horizons": [
+        3,
+        6,
+        9,
+        12
+      ],
+      "inadmissible_frames": [
+        {
+          "reason": "ether pattern phase velocity 10 = 0 mod 14; |v| > 1 is not a causal boundary velocity",
+          "velocity": "10"
+        },
+        {
+          "reason": "ether pattern phase velocity -4 = 10 mod 14; |v| > 1 is not a causal boundary velocity",
+          "velocity": "-4"
+        }
+      ],
+      "selected_exact_scan": {
+        "method": "exhaustive_offset_scan",
+        "min_width": 7,
+        "offset_bound": 64,
+        "witness_increments": [
+          -3,
+          1,
+          4
+        ],
+        "witness_offsets": [
+          0,
+          -3,
+          -2
+        ]
+      },
+      "selected_velocity": "2/3",
+      "velocity_grid": [
+        "-1",
+        "-2/3",
+        "-1/2",
+        "-1/3",
+        "0",
+        "1/3",
+        "1/2",
+        "2/3",
+        "1"
+      ],
+      "width_by_velocity_and_horizon": {
+        "-1": {
+          "12": 24,
+          "3": 9,
+          "6": 14,
+          "9": 19
+        },
+        "-1/2": {
+          "12": 19,
+          "3": 8,
+          "6": 12,
+          "9": 15
+        },
+        "-1/3": {
+          "12": 17,
+          "3": 8,
+          "6": 11,
+          "9": 14
+        },
+        "-2/3": {
+          "12": 20,
+          "3": 8,
+          "6": 12,
+          "9": 16
+        },
+        "0": {
+          "12": 14,
+          "3": 8,
+          "6": 10,
+          "9": 12
+        },
+        "1": {
+          "12": 11,
+          "3": 8,
+          "6": 9,
+          "9": 10
+        },
+        "1/2": {
+          "12": 9,
+          "3": 7,
+          "6": 8,
+          "9": 8
+        },
+        "1/3": {
+          "12": 10,
+          "3": 7,
+          "6": 8,
+          "9": 9
+        },
+        "2/3": {
+          "12": 7,
+          "3": 7,
+          "6": 7,
+          "9": 7
+        }
+      }
+    },
+    "narrow_window_leakage": {
+      "block_time_defect_span_width": 4,
+      "minimal_spacetime_tube_width": 7,
+      "note": "a block-time-only window of width 4 contains the defect at block times but leaks defect cells at the two intermediate lab phases",
+      "schedule_increments": [
+        0,
+        1,
+        1
+      ],
+      "table": [
+        {
+          "alignment_a0": 575,
+          "contains_defect_all_phases": false,
+          "min_max_phase_exterior_defect_cells": 4,
+          "min_total_exterior_defect_cells_over_cycle": 8,
+          "window_width_w": 1
+        },
+        {
+          "alignment_a0": 571,
+          "contains_defect_all_phases": false,
+          "min_max_phase_exterior_defect_cells": 4,
+          "min_total_exterior_defect_cells_over_cycle": 7,
+          "window_width_w": 2
+        },
+        {
+          "alignment_a0": 570,
+          "contains_defect_all_phases": false,
+          "min_max_phase_exterior_defect_cells": 3,
+          "min_total_exterior_defect_cells_over_cycle": 6,
+          "window_width_w": 3
+        },
+        {
+          "alignment_a0": 572,
+          "contains_defect_all_phases": false,
+          "min_max_phase_exterior_defect_cells": 3,
+          "min_total_exterior_defect_cells_over_cycle": 4,
+          "window_width_w": 4
+        },
+        {
+          "alignment_a0": 571,
+          "contains_defect_all_phases": false,
+          "min_max_phase_exterior_defect_cells": 2,
+          "min_total_exterior_defect_cells_over_cycle": 2,
+          "window_width_w": 5
+        },
+        {
+          "alignment_a0": 570,
+          "contains_defect_all_phases": false,
+          "min_max_phase_exterior_defect_cells": 1,
+          "min_total_exterior_defect_cells_over_cycle": 1,
+          "window_width_w": 6
+        },
+        {
+          "alignment_a0": 569,
+          "contains_defect_all_phases": true,
+          "min_max_phase_exterior_defect_cells": 0,
+          "min_total_exterior_defect_cells_over_cycle": 0,
+          "window_width_w": 7
+        }
+      ]
+    },
+    "selected_species": {
+      "canonical_shape_cycle": [
+        [
+          0,
+          1,
+          2,
+          4,
+          6
+        ],
+        [
+          0,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          4
+        ]
+      ],
+      "d": 2,
+      "defect_sizes_by_phase": [
+        3,
+        3,
+        5
+      ],
+      "defect_spans_by_phase": [
+        4,
+        5,
+        7
+      ],
+      "first_hit": {
+        "full_shift_ok": true,
+        "seed_bits_int": 14,
+        "seed_len": 4,
+        "seed_offset": 12,
+        "seed_pos": 572,
+        "seed_word": "0111",
+        "t0": 0
+      },
+      "occurrences": 12,
+      "phase_locked": true,
+      "q": 3,
+      "width_method": "exhaustive_offset_scan",
+      "width_witness": {
+        "method": "exhaustive_offset_scan",
+        "min_width": 7,
+        "offset_bound": 64,
+        "witness_increments": [
+          -3,
+          1,
+          4
+        ],
+        "witness_offsets": [
+          0,
+          -3,
+          -2
+        ]
+      },
+      "window_width": 7
+    },
+    "species_alternatives": [
+      {
+        "canonical_shape_cycle": [
+          [
+            0,
+            1,
+            2,
+            4,
+            6
+          ],
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            0,
+            1,
+            4
+          ]
+        ],
+        "d": 2,
+        "defect_sizes_by_phase": [
+          3,
+          3,
+          5
+        ],
+        "defect_spans_by_phase": [
+          4,
+          5,
+          7
+        ],
+        "first_hit": {
+          "full_shift_ok": true,
+          "seed_bits_int": 14,
+          "seed_len": 4,
+          "seed_offset": 12,
+          "seed_pos": 572,
+          "seed_word": "0111",
+          "t0": 0
+        },
+        "occurrences": 12,
+        "phase_locked": true,
+        "q": 3,
+        "width_method": "exhaustive_offset_scan",
+        "width_witness": {
+          "method": "exhaustive_offset_scan",
+          "min_width": 7,
+          "offset_bound": 64,
+          "witness_increments": [
+            -3,
+            1,
+            4
+          ],
+          "witness_offsets": [
+            0,
+            -3,
+            -2
+          ]
+        },
+        "window_width": 7
+      },
+      {
+        "canonical_shape_cycle": [
+          [
+            0,
+            1,
+            2,
+            5,
+            8,
+            10,
+            11
+          ],
+          [
+            0,
+            2,
+            3,
+            4,
+            7
+          ],
+          [
+            0,
+            1,
+            5,
+            7,
+            9
+          ]
+        ],
+        "d": 2,
+        "defect_sizes_by_phase": [
+          5,
+          5,
+          7
+        ],
+        "defect_spans_by_phase": [
+          8,
+          10,
+          12
+        ],
+        "first_hit": {
+          "full_shift_ok": true,
+          "seed_bits_int": 14,
+          "seed_len": 5,
+          "seed_offset": 6,
+          "seed_pos": 566,
+          "seed_word": "01110",
+          "t0": 2
+        },
+        "occurrences": 3,
+        "phase_locked": true,
+        "q": 3,
+        "width_method": "exhaustive_offset_scan",
+        "width_witness": {
+          "method": "exhaustive_offset_scan",
+          "min_width": 12,
+          "offset_bound": 64,
+          "witness_increments": [
+            -3,
+            1,
+            4
+          ],
+          "witness_offsets": [
+            0,
+            -3,
+            -2
+          ]
+        },
+        "window_width": 12
+      },
+      {
+        "canonical_shape_cycle": [
+          [
+            0,
+            1,
+            2,
+            4,
+            6,
+            8,
+            9,
+            10,
+            11
+          ],
+          [
+            0,
+            2,
+            3,
+            6,
+            7
+          ],
+          [
+            0,
+            1,
+            4,
+            8,
+            9
+          ]
+        ],
+        "d": 2,
+        "defect_sizes_by_phase": [
+          5,
+          5,
+          9
+        ],
+        "defect_spans_by_phase": [
+          8,
+          10,
+          12
+        ],
+        "first_hit": {
+          "full_shift_ok": true,
+          "seed_bits_int": 2,
+          "seed_len": 5,
+          "seed_offset": 6,
+          "seed_pos": 566,
+          "seed_word": "01000",
+          "t0": 2
+        },
+        "occurrences": 3,
+        "phase_locked": true,
+        "q": 3,
+        "width_method": "exhaustive_offset_scan",
+        "width_witness": {
+          "method": "exhaustive_offset_scan",
+          "min_width": 12,
+          "offset_bound": 64,
+          "witness_increments": [
+            -3,
+            1,
+            4
+          ],
+          "witness_offsets": [
+            0,
+            -3,
+            -2
+          ]
+        },
+        "window_width": 12
+      },
+      {
+        "canonical_shape_cycle": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            6,
+            7
+          ],
+          [
+            0,
+            5,
+            6,
+            7,
+            8
+          ],
+          [
+            0,
+            1,
+            5,
+            7,
+            9,
+            10
+          ],
+          [
+            0,
+            1,
+            2,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          [
+            0,
+            1,
+            3,
+            4,
+            5,
+            10
+          ],
+          [
+            0,
+            2,
+            3,
+            4,
+            6,
+            10,
+            11,
+            12
+          ],
+          [
+            0,
+            1,
+            2,
+            4,
+            5,
+            7,
+            10,
+            13
+          ]
+        ],
+        "d": 0,
+        "defect_sizes_by_phase": [
+          7,
+          5,
+          6,
+          10,
+          6,
+          8,
+          8
+        ],
+        "defect_spans_by_phase": [
+          8,
+          9,
+          11,
+          12,
+          11,
+          13,
+          14
+        ],
+        "first_hit": {
+          "full_shift_ok": true,
+          "seed_bits_int": 5,
+          "seed_len": 6,
+          "seed_offset": 8,
+          "seed_pos": 568,
+          "seed_word": "101000",
+          "t0": 2
+        },
+        "occurrences": 1,
+        "phase_locked": true,
+        "q": 7,
+        "width_method": "balanced_schedule_scan",
+        "width_witness": {
+          "method": "balanced_schedule_scan",
+          "min_width": 15,
+          "witness_increments": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "window_width": 15
+      },
+      {
+        "canonical_shape_cycle": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          [
+            0,
+            1,
+            6,
+            10
+          ],
+          [
+            0,
+            2,
+            7,
+            10,
+            11,
+            12
+          ],
+          [
+            0,
+            1,
+            2,
+            3,
+            7,
+            8,
+            9,
+            10,
+            13
+          ],
+          [
+            0,
+            1,
+            4,
+            8,
+            10,
+            11
+          ],
+          [
+            0,
+            1,
+            2,
+            3,
+            7,
+            8,
+            9,
+            10
+          ],
+          [
+            0,
+            1,
+            4,
+            7,
+            9,
+            11,
+            12
+          ]
+        ],
+        "d": 0,
+        "defect_sizes_by_phase": [
+          4,
+          6,
+          9,
+          6,
+          8,
+          7,
+          12
+        ],
+        "defect_spans_by_phase": [
+          11,
+          13,
+          14,
+          12,
+          11,
+          13,
+          12
+        ],
+        "first_hit": {
+          "full_shift_ok": true,
+          "seed_bits_int": 10,
+          "seed_len": 4,
+          "seed_offset": 11,
+          "seed_pos": 571,
+          "seed_word": "0101",
+          "t0": 12
+        },
+        "occurrences": 17,
+        "phase_locked": true,
+        "q": 7,
+        "width_method": "balanced_schedule_scan",
+        "width_witness": {
+          "method": "balanced_schedule_scan",
+          "min_width": 15,
+          "witness_increments": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "window_width": 15
+      },
+      {
+        "canonical_shape_cycle": [
+          [
+            0,
+            1,
+            2,
+            4,
+            6,
+            7,
+            8,
+            12,
+            15
+          ],
+          [
+            0,
+            4,
+            7,
+            10,
+            12
+          ],
+          [
+            0,
+            1,
+            4,
+            7,
+            9,
+            10,
+            11,
+            13,
+            14
+          ]
+        ],
+        "d": 2,
+        "defect_sizes_by_phase": [
+          9,
+          9,
+          5
+        ],
+        "defect_spans_by_phase": [
+          15,
+          16,
+          13
+        ],
+        "first_hit": {
+          "full_shift_ok": true,
+          "seed_bits_int": 41,
+          "seed_len": 6,
+          "seed_offset": 0,
+          "seed_pos": 560,
+          "seed_word": "100101",
+          "t0": 11
+        },
+        "occurrences": 1,
+        "phase_locked": true,
+        "q": 3,
+        "width_method": "exhaustive_offset_scan",
+        "width_witness": {
+          "method": "exhaustive_offset_scan",
+          "min_width": 16,
+          "offset_bound": 64,
+          "witness_increments": [
+            -1,
+            1,
+            2
+          ],
+          "witness_offsets": [
+            0,
+            -1,
+            0
+          ]
+        },
+        "window_width": 16
+      }
+    ],
+    "valid_block_pairs_grid": {
+      "check_start_time": 0,
+      "checks": 387,
+      "d_abs_max": 12,
+      "horizon": 60,
+      "minimal_pair": {
+        "d": 2,
+        "q": 3
+      },
+      "q_max": 9,
+      "ring_width": 1120,
+      "valid_pairs": [
+        {
+          "d": 2,
+          "q": 3
+        },
+        {
+          "d": 4,
+          "q": 6
+        },
+        {
+          "d": 6,
+          "q": 9
+        }
+      ]
+    },
+    "window_width_scan_full_quotients": [
+      {
+        "class_size_distribution": {
+          "1": 128
+        },
+        "cost_vector_full": {
+          "clock_bits": 2,
+          "encoder_bits_declared": 16,
+          "frame_block_time_q": 3,
+          "frame_displacement_d": 2,
+          "frame_velocity_lab": "2/3",
+          "input_alphabet_bits_per_block": 6,
+          "input_alphabet_size": 64,
+          "input_bits_per_lab_step": 2,
+          "output_bits_per_block": 6,
+          "output_bits_per_lab_step": 2,
+          "output_convention": "layers",
+          "program_bits_declared": 106496,
+          "quotient_states": 128,
+          "state_bits": 7,
+          "transition_table_entries": 8192,
+          "window_width_w": 7
+        },
+        "input_alphabet_size": 64,
+        "iterations": 2,
+        "quotient_states_full": 128,
+        "residual_memory_bits_beyond_output": 1,
+        "state_bits_full": 7,
+        "state_space_size": 128,
+        "transition_table_entries_full": 8192,
+        "window_width_w": 7
+      },
+      {
+        "class_size_distribution": {
+          "1": 256
+        },
+        "cost_vector_full": {
+          "clock_bits": 2,
+          "encoder_bits_declared": 17,
+          "frame_block_time_q": 3,
+          "frame_displacement_d": 2,
+          "frame_velocity_lab": "2/3",
+          "input_alphabet_bits_per_block": 6,
+          "input_alphabet_size": 64,
+          "input_bits_per_lab_step": 2,
+          "output_bits_per_block": 6,
+          "output_bits_per_lab_step": 2,
+          "output_convention": "layers",
+          "program_bits_declared": 229376,
+          "quotient_states": 256,
+          "state_bits": 8,
+          "transition_table_entries": 16384,
+          "window_width_w": 8
+        },
+        "input_alphabet_size": 64,
+        "iterations": 2,
+        "quotient_states_full": 256,
+        "residual_memory_bits_beyond_output": 2,
+        "state_bits_full": 8,
+        "state_space_size": 256,
+        "transition_table_entries_full": 16384,
+        "window_width_w": 8
+      },
+      {
+        "class_size_distribution": {
+          "1": 496,
+          "2": 8
+        },
+        "cost_vector_full": {
+          "clock_bits": 2,
+          "encoder_bits_declared": 18,
+          "frame_block_time_q": 3,
+          "frame_displacement_d": 2,
+          "frame_velocity_lab": "2/3",
+          "input_alphabet_bits_per_block": 6,
+          "input_alphabet_size": 64,
+          "input_bits_per_lab_step": 2,
+          "output_bits_per_block": 6,
+          "output_bits_per_lab_step": 2,
+          "output_convention": "layers",
+          "program_bits_declared": 483840,
+          "quotient_states": 504,
+          "state_bits": 9,
+          "transition_table_entries": 32256,
+          "window_width_w": 9
+        },
+        "input_alphabet_size": 64,
+        "iterations": 3,
+        "quotient_states_full": 504,
+        "residual_memory_bits_beyond_output": 3,
+        "state_bits_full": 9,
+        "state_space_size": 512,
+        "transition_table_entries_full": 32256,
+        "window_width_w": 9
+      },
+      {
+        "class_size_distribution": {
+          "1": 922,
+          "2": 51
+        },
+        "cost_vector_full": {
+          "clock_bits": 2,
+          "encoder_bits_declared": 19,
+          "frame_block_time_q": 3,
+          "frame_displacement_d": 2,
+          "frame_velocity_lab": "2/3",
+          "input_alphabet_bits_per_block": 6,
+          "input_alphabet_size": 64,
+          "input_bits_per_lab_step": 2,
+          "output_bits_per_block": 6,
+          "output_bits_per_lab_step": 2,
+          "output_convention": "layers",
+          "program_bits_declared": 996352,
+          "quotient_states": 973,
+          "state_bits": 10,
+          "transition_table_entries": 62272,
+          "window_width_w": 10
+        },
+        "input_alphabet_size": 64,
+        "iterations": 3,
+        "quotient_states_full": 973,
+        "residual_memory_bits_beyond_output": 4,
+        "state_bits_full": 10,
+        "state_space_size": 1024,
+        "transition_table_entries_full": 62272,
+        "window_width_w": 10
+      }
+    ]
+  },
+  "background_discovery": {
+    "background": {
+      "p": 14,
+      "phase_formula": "F^t(word)[i] = word[(i - s*t) mod p]",
+      "s": 10,
+      "temporal_period": 7,
+      "word": "00010011011111",
+      "word_int": 16072
+    },
+    "basin_checks": 4,
+    "basin_failures": 0,
+    "caps": {
+      "obs_horizon": 400,
+      "obs_lcg_seed": 20240917,
+      "obs_ring_width": 56,
+      "obs_trial_stride": 7919,
+      "obs_trials": 20,
+      "obs_window": [
+        300,
+        400
+      ],
+      "p_max": 16,
+      "rule": 110
+    },
+    "census_candidates": [
+      {
+        "own_ring_basin": {
+          "basin_den": 16,
+          "basin_fraction": "3/4",
+          "basin_num": 12,
+          "p": 4
+        },
+        "p": 4,
+        "s": 2,
+        "spatial_orbit_size": 2,
+        "temporal_cycle_length": 2,
+        "temporal_cycles_in_shift_orbit": 2,
+        "word": "0111"
+      },
+      {
+        "own_ring_basin": {
+          "basin_den": 256,
+          "basin_fraction": "1/32",
+          "basin_num": 8,
+          "p": 8
+        },
+        "p": 8,
+        "s": 5,
+        "spatial_orbit_size": 8,
+        "temporal_cycle_length": 8,
+        "temporal_cycles_in_shift_orbit": 1,
+        "word": "00101111"
+      },
+      {
+        "own_ring_basin": {
+          "basin_den": 512,
+          "basin_fraction": "9/256",
+          "basin_num": 18,
+          "p": 9
+        },
+        "p": 9,
+        "s": 3,
+        "spatial_orbit_size": 3,
+        "temporal_cycle_length": 3,
+        "temporal_cycles_in_shift_orbit": 3,
+        "word": "001111011"
+      },
+      {
+        "own_ring_basin": {
+          "basin_den": 16384,
+          "basin_fraction": "4221/8192",
+          "basin_num": 8442,
+          "p": 14
+        },
+        "p": 14,
+        "s": 10,
+        "spatial_orbit_size": 7,
+        "temporal_cycle_length": 7,
+        "temporal_cycles_in_shift_orbit": 2,
+        "word": "00010011011111"
+      }
+    ],
+    "census_checks": 197,
+    "census_failures": 0,
+    "observation_fit": {
+      "horizon": 400,
+      "lcg_seed": 20240917,
+      "ring_width": 56,
+      "scores": [
+        {
+          "agree_cells": 92960,
+          "agreement_fraction": "83/100",
+          "agreement_fraction_by_trial": [
+            "1",
+            "1",
+            "669/1120",
+            "118/175",
+            "1",
+            "3579/5600",
+            "3551/5600",
+            "1",
+            "155/224",
+            "4257/5600",
+            "1",
+            "1",
+            "1",
+            "801/1120",
+            "121/200",
+            "3677/5600",
+            "3873/5600",
+            "1",
+            "1",
+            "2617/2800"
+          ],
+          "agreement_rounded": 0.83,
+          "p": 14,
+          "phase_offset_by_trial": [
+            4,
+            13,
+            5,
+            1,
+            4,
+            10,
+            7,
+            3,
+            10,
+            7,
+            9,
+            7,
+            11,
+            13,
+            1,
+            9,
+            8,
+            5,
+            8,
+            11
+          ],
+          "s": 10,
+          "total_cells": 112000,
+          "word": "00010011011111"
+        },
+        {
+          "agree_cells": 65990,
+          "agreement_fraction": "6599/11200",
+          "agreement_fraction_by_trial": [
+            "17/28",
+            "17/28",
+            "3261/5600",
+            "1559/2800",
+            "17/28",
+            "3153/5600",
+            "3039/5600",
+            "17/28",
+            "3503/5600",
+            "3029/5600",
+            "17/28",
+            "17/28",
+            "17/28",
+            "3163/5600",
+            "191/350",
+            "3179/5600",
+            "3123/5600",
+            "17/28",
+            "17/28",
+            "269/400"
+          ],
+          "agreement_rounded": 0.5892,
+          "p": 4,
+          "phase_offset_by_trial": [
+            0,
+            1,
+            1,
+            3,
+            0,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            1,
+            1,
+            1,
+            3,
+            3,
+            2,
+            1,
+            0,
+            3
+          ],
+          "s": 2,
+          "total_cells": 112000,
+          "word": "0111"
+        },
+        {
+          "agree_cells": 58466,
+          "agreement_fraction": "29233/56000",
+          "agreement_fraction_by_trial": [
+            "29/56",
+            "29/56",
+            "423/800",
+            "1471/2800",
+            "29/56",
+            "17/32",
+            "2921/5600",
+            "29/56",
+            "591/1120",
+            "2893/5600",
+            "29/56",
+            "29/56",
+            "29/56",
+            "419/800",
+            "293/560",
+            "2977/5600",
+            "587/1120",
+            "29/56",
+            "29/56",
+            "92/175"
+          ],
+          "agreement_rounded": 0.522,
+          "p": 8,
+          "phase_offset_by_trial": [
+            0,
+            0,
+            5,
+            5,
+            0,
+            7,
+            7,
+            0,
+            1,
+            5,
+            0,
+            0,
+            0,
+            5,
+            0,
+            5,
+            2,
+            0,
+            0,
+            0
+          ],
+          "s": 5,
+          "total_cells": 112000,
+          "word": "00101111"
+        }
+      ],
+      "selected_p": 14,
+      "selected_phase_offsets_by_trial": [
+        4,
+        13,
+        5,
+        1,
+        4,
+        10,
+        7,
+        3,
+        10,
+        7,
+        9,
+        7,
+        11,
+        13,
+        1,
+        9,
+        8,
+        5,
+        8,
+        11
+      ],
+      "selected_s": 10,
+      "selected_word": "00010011011111",
+      "trial_stride": 7919,
+      "trials": 20,
+      "window": [
+        300,
+        400
+      ]
+    },
+    "scoreable_candidates": [
+      "0111",
+      "00101111",
+      "00010011011111"
+    ],
+    "unscoreable_candidates": [
+      {
+        "p": 9,
+        "reason": "minimal period 9 does not divide observation ring 56",
+        "s": 3,
+        "word": "001111011"
+      }
+    ],
+    "verification": {
+      "F_temporal_period_equals_word": true,
+      "F_word_equals_shift_s_word": true,
+      "minimal_spatial_period": 14,
+      "own_ring_basin": {
+        "basin_den": 16384,
+        "basin_fraction": "4221/8192",
+        "basin_num": 8442,
+        "p": 14
+      },
+      "p": 14,
+      "phase_formula": "F^t(word)[i] = word[(i - s*t) mod p]",
+      "phase_formula_checks": 98,
+      "phase_formula_failures": 0,
+      "s": 10,
+      "temporal_period_length": 7,
+      "word": "00010011011111"
+    }
+  },
+  "boundary_transducer": {
+    "actuators": {
+      "distinct_lag0_output_words_across_states": 64,
+      "fixed_points_under_natural_input": [
+        28,
+        29,
+        31,
+        100,
+        101,
+        113,
+        118,
+        119,
+        125
+      ],
+      "horizon_blocks": 4,
+      "lag0_output_word_count_max": 64,
+      "orbit_periods_under_natural_input": {
+        "1": 128
+      },
+      "output_bits": 6,
+      "output_channels_state_controllable": {
+        "0": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "1": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "2": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "3": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "4": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "5": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "state_bit_flip_effects_from_xstar": [
+        {
+          "changed_channel_count": 5,
+          "changed_channels": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ]
+          ],
+          "state_bit": 0
+        },
+        {
+          "changed_channel_count": 5,
+          "changed_channels": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ]
+          ],
+          "state_bit": 1
+        },
+        {
+          "changed_channel_count": 10,
+          "changed_channels": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              4,
+              2
+            ]
+          ],
+          "state_bit": 2
+        },
+        {
+          "changed_channel_count": 10,
+          "changed_channels": [
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              4,
+              3
+            ]
+          ],
+          "state_bit": 3
+        },
+        {
+          "changed_channel_count": 13,
+          "changed_channels": [
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              4,
+              4
+            ]
+          ],
+          "state_bit": 4
+        },
+        {
+          "changed_channel_count": 10,
+          "changed_channels": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              4,
+              4
+            ]
+          ],
+          "state_bit": 5
+        },
+        {
+          "changed_channel_count": 13,
+          "changed_channels": [
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "state_bit": 6
+        }
+      ],
+      "state_space_size": 128
+    },
+    "cost_vector_full_layers": {
+      "clock_bits": 2,
+      "encoder_bits_declared": 16,
+      "frame_block_time_q": 3,
+      "frame_displacement_d": 2,
+      "frame_velocity_lab": "2/3",
+      "input_alphabet_bits_per_block": 6,
+      "input_alphabet_size": 64,
+      "input_bits_per_lab_step": 2,
+      "output_bits_per_block": 6,
+      "output_bits_per_lab_step": 2,
+      "output_convention": "layers",
+      "program_bits_declared": 106496,
+      "quotient_states": 128,
+      "state_bits": 7,
+      "transition_table_entries": 8192,
+      "window_width_w": 7
+    },
+    "declared_initial_state_sets": {
+      "Omega_all": {
+        "class_size_distribution": {
+          "1": 128
+        },
+        "definition": "all 2**w window configurations",
+        "fingerprint_sha256": "b8c60e20e3cd72bad66473744770663990436e97ab48073f10b55f834bed1186",
+        "iterations": 2,
+        "quotient_states": 128,
+        "state_bits": 7,
+        "states": 128
+      },
+      "Omega_all_natural_input_only": {
+        "definition": "all states, input alphabet restricted to the natural stream u*",
+        "quotient_states": 128,
+        "state_bits": 7,
+        "states": 128
+      },
+      "Omega_object_orbit": {
+        "definition": "the discovered object state xstar alone under the natural stream (closed fixed point)",
+        "note": "under arbitrary inputs the reachable set is Omega_reach_from_xstar",
+        "quotient_states": 1,
+        "state_bits": 0,
+        "states": 1
+      },
+      "Omega_reach_from_xstar": {
+        "class_size_distribution": {
+          "1": 112
+        },
+        "definition": "states reachable from xstar under all input words",
+        "quotient_states": 112,
+        "state_bits": 7,
+        "states": 112
+      }
+    },
+    "environment": {
+      "constant_streams_preserving_xstar_after_horizon": 18,
+      "examples": {
+        "all_one": {
+          "equals_xstar": false,
+          "input_word": 63,
+          "state_after_horizon": 50
+        },
+        "all_zero": {
+          "equals_xstar": false,
+          "input_word": 0,
+          "state_after_horizon": 0
+        },
+        "natural": {
+          "equals_xstar": true,
+          "input_word": 36,
+          "state_after_horizon": 119
+        }
+      },
+      "horizon_blocks": 8,
+      "input_alphabet_size": 64,
+      "inputs_preserving_xstar_in_one_block": [
+        4,
+        5,
+        6,
+        7,
+        16,
+        17,
+        22,
+        23,
+        28,
+        29,
+        36,
+        37,
+        48,
+        49,
+        54,
+        55,
+        60,
+        61
+      ],
+      "natural_input_word": 36,
+      "single_block_perturbation_recovery": {
+        "not_recovered": 46,
+        "recovered_within_horizon": 18,
+        "recovery_time_distribution": {
+          "1": 18,
+          "unrecovered": 46
+        }
+      },
+      "single_block_preserving_count": 18
+    },
+    "fixed_point_landscape": {
+      "all_orbits_cycle_period_1": true,
+      "basin_sizes": {
+        "100": 45,
+        "101": 3,
+        "113": 4,
+        "118": 3,
+        "119": 1,
+        "125": 8,
+        "28": 3,
+        "29": 3,
+        "31": 58
+      },
+      "fixed_point_count": 9,
+      "fixed_point_outputs": {
+        "100": 36,
+        "101": 37,
+        "113": 49,
+        "118": 54,
+        "119": 55,
+        "125": 61,
+        "28": 28,
+        "29": 29,
+        "31": 31
+      },
+      "fixed_points": [
+        28,
+        29,
+        31,
+        100,
+        101,
+        113,
+        118,
+        119,
+        125
+      ],
+      "natural_input_word": 36,
+      "state_space_size": 128,
+      "xstar_basin_size": 1,
+      "xstar_is_fixed_point": true
+    },
+    "functional_input_ports": {
+      "declared_input_bits": 6,
+      "functional_influence_exists_by_input_bit": [
+        false,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "functional_input_alphabet_size": 32,
+      "functional_input_bit_count": 5,
+      "functional_input_bits": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "note": "input bit 0 is the single left/trailing boundary cell; it has zero Boolean influence on the block transition over all states and inputs",
+      "reduced_quotient_state_bits": 7,
+      "reduced_quotient_states": 128
+    },
+    "minimal_stream_generators": {
+      "block_step_stream": {
+        "incoming_stream_word": 36,
+        "input_alphabet_bits_per_block": 6,
+        "minimal_stream_period_states": 1,
+        "outgoing_stream_word": 55,
+        "output_bits_per_block": 6,
+        "state_bits": 0
+      },
+      "object_orbit_block_frame": {
+        "note": "the discovered state xstar is a fixed point of the block map under the natural stream",
+        "state_bits": 0,
+        "states": 1
+      },
+      "per_lab_step_stream": {
+        "clock_bits": 2,
+        "incoming_stream": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "input_alphabet_bits_per_step": 2,
+        "minimal_stream_period_states": 3,
+        "outgoing_edge_stream": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "output_bits_per_step": 2,
+        "state_bits": 2
+      }
+    },
+    "output_convention_sensitivity": [
+      {
+        "edges_output_bits": 2,
+        "edges_quotient_states": 88,
+        "layers_output_bits": 6,
+        "layers_quotient_states": 128,
+        "window_width_w": 7
+      },
+      {
+        "edges_output_bits": 2,
+        "edges_quotient_states": 160,
+        "layers_output_bits": 6,
+        "layers_quotient_states": 256,
+        "window_width_w": 8
+      }
+    ],
+    "output_ports": {
+      "declared_output_bits": 6,
+      "drop_one_bit": [
+        {
+          "dropped_output_bit": 0,
+          "preserves_full_quotient": false,
+          "quotient_states": 64
+        },
+        {
+          "dropped_output_bit": 1,
+          "preserves_full_quotient": false,
+          "quotient_states": 111
+        },
+        {
+          "dropped_output_bit": 2,
+          "preserves_full_quotient": false,
+          "quotient_states": 127
+        },
+        {
+          "dropped_output_bit": 3,
+          "preserves_full_quotient": true,
+          "quotient_states": 128
+        },
+        {
+          "dropped_output_bit": 4,
+          "preserves_full_quotient": true,
+          "quotient_states": 128
+        },
+        {
+          "dropped_output_bit": 5,
+          "preserves_full_quotient": true,
+          "quotient_states": 128
+        }
+      ],
+      "full_quotient_states": 128,
+      "minimal_output_bit_count_preserving_quotient": 4,
+      "minimal_output_subsets": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          4
+        ]
+      ],
+      "note": "output bits are the declared outgoing boundary layers; a subset of output bits may preserve the behavioural quotient exactly"
+    },
+    "sensors": {
+      "horizon_blocks": 8,
+      "input_alphabet_size": 64,
+      "input_bits": 6,
+      "lag0_input_independent": true,
+      "output_bits": 6,
+      "output_channels_varying_with_input": {
+        "0": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "1": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "2": [
+          2,
+          3
+        ],
+        "3": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "4": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "5": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "per_input_channel": [
+        {
+          "earliest_output_block_lag": null,
+          "influenced_channel_count": 0,
+          "influenced_channels_by_output_bit": {
+            "0": [],
+            "1": [],
+            "2": [],
+            "3": [],
+            "4": [],
+            "5": []
+          },
+          "input_bit": 0
+        },
+        {
+          "earliest_output_block_lag": 1,
+          "influenced_channel_count": 40,
+          "influenced_channels_by_output_bit": {
+            "0": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "1": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "2": [
+              2,
+              3
+            ],
+            "3": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "4": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "5": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          },
+          "input_bit": 1
+        },
+        {
+          "earliest_output_block_lag": 1,
+          "influenced_channel_count": 40,
+          "influenced_channels_by_output_bit": {
+            "0": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "1": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "2": [
+              2,
+              3
+            ],
+            "3": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "4": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "5": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          },
+          "input_bit": 2
+        },
+        {
+          "earliest_output_block_lag": 1,
+          "influenced_channel_count": 39,
+          "influenced_channels_by_output_bit": {
+            "0": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "1": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "2": [
+              2,
+              3
+            ],
+            "3": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "4": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "5": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          },
+          "input_bit": 3
+        },
+        {
+          "earliest_output_block_lag": 1,
+          "influenced_channel_count": 38,
+          "influenced_channels_by_output_bit": {
+            "0": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "1": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "2": [
+              2,
+              3
+            ],
+            "3": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "4": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "5": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          },
+          "input_bit": 4
+        },
+        {
+          "earliest_output_block_lag": 1,
+          "influenced_channel_count": 35,
+          "influenced_channels_by_output_bit": {
+            "0": [
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "1": [
+              2,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "2": [
+              2,
+              3
+            ],
+            "3": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "4": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "5": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          },
+          "input_bit": 5
+        }
+      ]
+    },
+    "width_scan_full_quotients": [
+      {
+        "class_size_distribution": {
+          "1": 128
+        },
+        "cost_vector_full": {
+          "clock_bits": 2,
+          "encoder_bits_declared": 16,
+          "frame_block_time_q": 3,
+          "frame_displacement_d": 2,
+          "frame_velocity_lab": "2/3",
+          "input_alphabet_bits_per_block": 6,
+          "input_alphabet_size": 64,
+          "input_bits_per_lab_step": 2,
+          "output_bits_per_block": 6,
+          "output_bits_per_lab_step": 2,
+          "output_convention": "layers",
+          "program_bits_declared": 106496,
+          "quotient_states": 128,
+          "state_bits": 7,
+          "transition_table_entries": 8192,
+          "window_width_w": 7
+        },
+        "input_alphabet_size": 64,
+        "iterations": 2,
+        "quotient_states_full": 128,
+        "residual_memory_bits_beyond_output": 1,
+        "state_bits_full": 7,
+        "state_space_size": 128,
+        "transition_table_entries_full": 8192,
+        "window_width_w": 7
+      },
+      {
+        "class_size_distribution": {
+          "1": 256
+        },
+        "cost_vector_full": {
+          "clock_bits": 2,
+          "encoder_bits_declared": 17,
+          "frame_block_time_q": 3,
+          "frame_displacement_d": 2,
+          "frame_velocity_lab": "2/3",
+          "input_alphabet_bits_per_block": 6,
+          "input_alphabet_size": 64,
+          "input_bits_per_lab_step": 2,
+          "output_bits_per_block": 6,
+          "output_bits_per_lab_step": 2,
+          "output_convention": "layers",
+          "program_bits_declared": 229376,
+          "quotient_states": 256,
+          "state_bits": 8,
+          "transition_table_entries": 16384,
+          "window_width_w": 8
+        },
+        "input_alphabet_size": 64,
+        "iterations": 2,
+        "quotient_states_full": 256,
+        "residual_memory_bits_beyond_output": 2,
+        "state_bits_full": 8,
+        "state_space_size": 256,
+        "transition_table_entries_full": 16384,
+        "window_width_w": 8
+      },
+      {
+        "class_size_distribution": {
+          "1": 496,
+          "2": 8
+        },
+        "cost_vector_full": {
+          "clock_bits": 2,
+          "encoder_bits_declared": 18,
+          "frame_block_time_q": 3,
+          "frame_displacement_d": 2,
+          "frame_velocity_lab": "2/3",
+          "input_alphabet_bits_per_block": 6,
+          "input_alphabet_size": 64,
+          "input_bits_per_lab_step": 2,
+          "output_bits_per_block": 6,
+          "output_bits_per_lab_step": 2,
+          "output_convention": "layers",
+          "program_bits_declared": 483840,
+          "quotient_states": 504,
+          "state_bits": 9,
+          "transition_table_entries": 32256,
+          "window_width_w": 9
+        },
+        "input_alphabet_size": 64,
+        "iterations": 3,
+        "quotient_states_full": 504,
+        "residual_memory_bits_beyond_output": 3,
+        "state_bits_full": 9,
+        "state_space_size": 512,
+        "transition_table_entries_full": 32256,
+        "window_width_w": 9
+      },
+      {
+        "class_size_distribution": {
+          "1": 922,
+          "2": 51
+        },
+        "cost_vector_full": {
+          "clock_bits": 2,
+          "encoder_bits_declared": 19,
+          "frame_block_time_q": 3,
+          "frame_displacement_d": 2,
+          "frame_velocity_lab": "2/3",
+          "input_alphabet_bits_per_block": 6,
+          "input_alphabet_size": 64,
+          "input_bits_per_lab_step": 2,
+          "output_bits_per_block": 6,
+          "output_bits_per_lab_step": 2,
+          "output_convention": "layers",
+          "program_bits_declared": 996352,
+          "quotient_states": 973,
+          "state_bits": 10,
+          "transition_table_entries": 62272,
+          "window_width_w": 10
+        },
+        "input_alphabet_size": 64,
+        "iterations": 3,
+        "quotient_states_full": 973,
+        "residual_memory_bits_beyond_output": 4,
+        "state_bits_full": 10,
+        "state_space_size": 1024,
+        "transition_table_entries_full": 62272,
+        "window_width_w": 10
+      }
+    ]
+  },
+  "caps": {
+    "background": {
+      "obs_horizon": 400,
+      "obs_lcg_seed": 20240917,
+      "obs_ring_width": 56,
+      "obs_trial_stride": 7919,
+      "obs_trials": 20,
+      "obs_window": [
+        300,
+        400
+      ],
+      "p_max": 16,
+      "rule": 110
+    },
+    "certificate": {
+      "block_pair_d_abs_max": 12,
+      "block_pair_q_max": 9,
+      "frame_horizons": [
+        3,
+        6,
+        9,
+        12
+      ],
+      "frame_velocity_grid": [
+        "-1",
+        "-2/3",
+        "-1/2",
+        "-1/3",
+        "0",
+        "1/3",
+        "1/2",
+        "2/3",
+        "1"
+      ],
+      "horizon": 60,
+      "negative_random_trials": 32,
+      "ring_periods": 80,
+      "rule30_ring_periods": 80,
+      "schedule_offset_bound": 64
+    },
+    "glider": {
+      "horizon": 50,
+      "min_rigid_checks": 12,
+      "q_max": 24,
+      "ring_periods": 80,
+      "seed_len_max": 6,
+      "span_max": 40
+    }
+  },
+  "certificate": {
+    "background": {
+      "p": 14,
+      "s": 10,
+      "temporal_period": 7,
+      "word": "00010011011111"
+    },
+    "boundary_streams": {
+      "block_step": {
+        "constant_over_blocks": true,
+        "constant_stream_checks": 20,
+        "constant_stream_failures": 0,
+        "input_bits": 6,
+        "input_bits_per_lab_step": 2,
+        "input_left_width": 1,
+        "input_right_width": 5,
+        "output_bits": 6,
+        "output_bits_per_lab_step": 2,
+        "output_left_width": 5,
+        "output_right_width": 1,
+        "u_left": [
+          0
+        ],
+        "u_right": [
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        "u_word_int_LSB_first": 36,
+        "y_left": [
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        "y_right": [
+          1
+        ],
+        "y_word_int_LSB_first": 55
+      },
+      "per_lab_step": {
+        "horizon_phases": 3,
+        "incoming_cells": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "incoming_cells_per_step": 2,
+        "incoming_minimal_period": 3,
+        "outgoing_edge_bits_per_step": 2,
+        "outgoing_edge_minimal_period": 3,
+        "outgoing_edge_pair": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "schedule_increments": [
+          0,
+          1,
+          1
+        ]
+      }
+    },
+    "caps": {
+      "block_pair_d_abs_max": 12,
+      "block_pair_q_max": 9,
+      "frame_horizons": [
+        3,
+        6,
+        9,
+        12
+      ],
+      "frame_velocity_grid": [
+        "-1",
+        "-2/3",
+        "-1/2",
+        "-1/3",
+        "0",
+        "1/3",
+        "1/2",
+        "2/3",
+        "1"
+      ],
+      "horizon": 60,
+      "negative_random_trials": 32,
+      "ring_periods": 80,
+      "ring_width": 1120,
+      "rule30_ring_periods": 80,
+      "schedule_offset_bound": 64,
+      "seed_center": 560
+    },
+    "defect_support_cycle": [
+      [
+        572,
+        574,
+        575
+      ],
+      [
+        571,
+        572,
+        575
+      ],
+      [
+        570,
+        571,
+        572,
+        574,
+        576
+      ]
+    ],
+    "hashes": {
+      "boundary_stream_sha256": "a294191f9d8939f30369d7dde100ac6e323967c6bde980580adcf8090442d912",
+      "comoving_window_cycle_sha256": "002dd2c33e5781f388eb4c380618769fd5bd18920518654b66144bf215dab59a",
+      "defect_support_cycle_sha256": "1212800ad7206988b453790a9936d7ce48cfe939c7e0cc7de7d3670d76b46643",
+      "full_lab_spacetime_sha256": "710dd9d8aaef8d9584b371e025de521208669ab41a94cb6c1ecae1bd8b21d3b8"
+    },
+    "initial_state": {
+      "background_phase": 0,
+      "background_word": "00010011011111",
+      "initial_ring_row_sha256": "0dc4fee9133e74548e8a2123325bb72891d52618f8e7140257e562d4f14d83d6",
+      "initial_window_bits": "1110111",
+      "initial_window_left_absolute": 569,
+      "initial_window_sha256": "699df1d35dff2d3e68581f6c67e6c4533c310d1dab6b7e34358abde47b0971db",
+      "initial_window_width": 7,
+      "ring_width": 1120,
+      "seed_position_absolute": 572,
+      "seed_word": "0111",
+      "time_origin_t0": 0
+    },
+    "moving_frame": {
+      "a0_absolute": 569,
+      "block_time_lab_steps": 3,
+      "displacement_per_block": 2,
+      "exterior_defect_cells_over_cycle": 0,
+      "schedule_formula": "a_t = a_0 + floor(d*t/q)",
+      "schedule_increments": [
+        0,
+        1,
+        1
+      ],
+      "schedule_increments_sum_to_d": true,
+      "velocity_lab": "2/3",
+      "velocity_lab_parts": {
+        "denominator": 3,
+        "numerator": 2
+      },
+      "window_contains_defect_at_all_phases": true,
+      "window_width_w": 7
+    },
+    "object_state": {
+      "block_fixed_point_check": true,
+      "u_nat_int_LSB_first": 36,
+      "xstar_bits": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1
+      ],
+      "xstar_ether_xor_bits": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1
+      ],
+      "xstar_int_LSB_first": 119,
+      "y_nat_int_LSB_first": 55
+    },
+    "periodicity": {
+      "block_frame_fixed_point": true,
+      "comoving_window_cycle": [
+        "1110111",
+        "1011101",
+        "1101110"
+      ],
+      "comoving_window_period_checks": 58,
+      "comoving_window_period_failures": 0,
+      "spacetime_translation": {
+        "displacement_d": 2,
+        "time_q": 3
+      },
+      "spacetime_translation_checks": 58,
+      "spacetime_translation_failures": 0,
+      "spacetime_translation_formula": "X_{t+q} = shift_d(X_t) on the declared ring",
+      "temporal_period_q": 3
+    },
+    "rule": 110,
+    "seed": {
+      "background_ring_width": 1120,
+      "seed_bits_int": 14,
+      "seed_center": 560,
+      "seed_len": 4,
+      "seed_offset": 12,
+      "seed_pos_absolute": 572,
+      "seed_word": "0111",
+      "t0": 0
+    },
+    "velocity_in_ether_frame": {
+      "displacement_per_period": -28,
+      "ether_frame_shift_note": "lab displacement d per q steps minus the ether pattern shift s*q; the residue d-s*q is 0 mod p (phase lock)",
+      "phase_lock_congruence": true,
+      "velocity": "-28/3",
+      "velocity_parts": {
+        "denominator": 3,
+        "numerator": -28
+      }
+    }
+  },
+  "checks_summary": {
+    "background_basin_checks": 4,
+    "background_basin_failures": 0,
+    "background_census_checks": 197,
+    "background_census_failures": 0,
+    "background_phase_formula_checks": 98,
+    "background_phase_formula_failures": 0,
+    "certificate_block_stream_checks": 20,
+    "certificate_block_stream_failures": 0,
+    "certificate_translation_checks": 58,
+    "certificate_translation_failures": 0,
+    "certificate_window_period_checks": 58,
+    "certificate_window_period_failures": 0,
+    "glider_full_shift_checks": 1481,
+    "glider_full_shift_failures": 0,
+    "glider_rigidity_checks": 4750,
+    "glider_seeds_accepted": 37,
+    "glider_seeds_rejected": 1643,
+    "glider_seeds_tested": 1680,
+    "negative_controls_summary": {
+      "random_ring_rows_with_translation": 0,
+      "rule110_rejected_seeds": 1643,
+      "rule30_accepted_seeds": 0
+    },
+    "transducer_quotient_full": 128,
+    "transducer_states_full": 128,
+    "valid_block_pair_grid_checks": 387
+  },
+  "evidence_type": "exact integer/rational/boolean enumeration; deterministic LCG ensemble; no floating point, no sampling-based inference, no wall-clock dependence",
+  "glider_discovery": {
+    "background": {
+      "p": 14,
+      "s": 10,
+      "word": "00010011011111"
+    },
+    "by_seed_len": {
+      "1": {
+        "accepted": 0,
+        "empty_defect_at_horizon": 3,
+        "rejected": 14,
+        "tested": 14
+      },
+      "2": {
+        "accepted": 0,
+        "empty_defect_at_horizon": 11,
+        "rejected": 42,
+        "tested": 42
+      },
+      "3": {
+        "accepted": 0,
+        "empty_defect_at_horizon": 25,
+        "rejected": 98,
+        "tested": 98
+      },
+      "4": {
+        "accepted": 2,
+        "empty_defect_at_horizon": 46,
+        "rejected": 208,
+        "tested": 210
+      },
+      "5": {
+        "accepted": 11,
+        "empty_defect_at_horizon": 81,
+        "rejected": 423,
+        "tested": 434
+      },
+      "6": {
+        "accepted": 24,
+        "empty_defect_at_horizon": 147,
+        "rejected": 858,
+        "tested": 882
+      }
+    },
+    "caps": {
+      "horizon": 50,
+      "min_rigid_checks": 12,
+      "q_max": 24,
+      "ring_periods": 80,
+      "ring_width": 1120,
+      "seed_center": 560,
+      "seed_len_max": 6,
+      "span_max": 40
+    },
+    "first_shift_checks": 73582,
+    "full_shift_checks": 1481,
+    "full_shift_failures": 0,
+    "rigidity_checks": 4750,
+    "rule": 110,
+    "seeds_accepted": 37,
+    "seeds_rejected": 1643,
+    "seeds_tested": 1680,
+    "seeds_with_empty_defect_at_horizon": 313,
+    "species": [
+      {
+        "canonical_key": {
+          "d": 2,
+          "q": 3,
+          "shape_cycle": [
+            [
+              0,
+              1,
+              2,
+              4,
+              6
+            ],
+            [
+              0,
+              2,
+              3
+            ],
+            [
+              0,
+              1,
+              4
+            ]
+          ]
+        },
+        "canonical_shape_cycle": [
+          [
+            0,
+            1,
+            2,
+            4,
+            6
+          ],
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            0,
+            1,
+            4
+          ]
+        ],
+        "d": 2,
+        "defect_sizes_by_phase": [
+          3,
+          3,
+          5
+        ],
+        "defect_spans_by_phase": [
+          4,
+          5,
+          7
+        ],
+        "first_hit": {
+          "full_shift_ok": true,
+          "seed_bits_int": 14,
+          "seed_len": 4,
+          "seed_offset": 12,
+          "seed_pos": 572,
+          "seed_word": "0111",
+          "t0": 0
+        },
+        "occurrences": 12,
+        "phase_locked": true,
+        "q": 3
+      },
+      {
+        "canonical_key": {
+          "d": 2,
+          "q": 3,
+          "shape_cycle": [
+            [
+              0,
+              1,
+              2,
+              5,
+              8,
+              10,
+              11
+            ],
+            [
+              0,
+              2,
+              3,
+              4,
+              7
+            ],
+            [
+              0,
+              1,
+              5,
+              7,
+              9
+            ]
+          ]
+        },
+        "canonical_shape_cycle": [
+          [
+            0,
+            1,
+            2,
+            5,
+            8,
+            10,
+            11
+          ],
+          [
+            0,
+            2,
+            3,
+            4,
+            7
+          ],
+          [
+            0,
+            1,
+            5,
+            7,
+            9
+          ]
+        ],
+        "d": 2,
+        "defect_sizes_by_phase": [
+          5,
+          5,
+          7
+        ],
+        "defect_spans_by_phase": [
+          8,
+          10,
+          12
+        ],
+        "first_hit": {
+          "full_shift_ok": true,
+          "seed_bits_int": 14,
+          "seed_len": 5,
+          "seed_offset": 6,
+          "seed_pos": 566,
+          "seed_word": "01110",
+          "t0": 2
+        },
+        "occurrences": 3,
+        "phase_locked": true,
+        "q": 3
+      },
+      {
+        "canonical_key": {
+          "d": 2,
+          "q": 3,
+          "shape_cycle": [
+            [
+              0,
+              1,
+              2,
+              4,
+              6,
+              8,
+              9,
+              10,
+              11
+            ],
+            [
+              0,
+              2,
+              3,
+              6,
+              7
+            ],
+            [
+              0,
+              1,
+              4,
+              8,
+              9
+            ]
+          ]
+        },
+        "canonical_shape_cycle": [
+          [
+            0,
+            1,
+            2,
+            4,
+            6,
+            8,
+            9,
+            10,
+            11
+          ],
+          [
+            0,
+            2,
+            3,
+            6,
+            7
+          ],
+          [
+            0,
+            1,
+            4,
+            8,
+            9
+          ]
+        ],
+        "d": 2,
+        "defect_sizes_by_phase": [
+          5,
+          5,
+          9
+        ],
+        "defect_spans_by_phase": [
+          8,
+          10,
+          12
+        ],
+        "first_hit": {
+          "full_shift_ok": true,
+          "seed_bits_int": 2,
+          "seed_len": 5,
+          "seed_offset": 6,
+          "seed_pos": 566,
+          "seed_word": "01000",
+          "t0": 2
+        },
+        "occurrences": 3,
+        "phase_locked": true,
+        "q": 3
+      },
+      {
+        "canonical_key": {
+          "d": 2,
+          "q": 3,
+          "shape_cycle": [
+            [
+              0,
+              1,
+              2,
+              4,
+              6,
+              7,
+              8,
+              12,
+              15
+            ],
+            [
+              0,
+              4,
+              7,
+              10,
+              12
+            ],
+            [
+              0,
+              1,
+              4,
+              7,
+              9,
+              10,
+              11,
+              13,
+              14
+            ]
+          ]
+        },
+        "canonical_shape_cycle": [
+          [
+            0,
+            1,
+            2,
+            4,
+            6,
+            7,
+            8,
+            12,
+            15
+          ],
+          [
+            0,
+            4,
+            7,
+            10,
+            12
+          ],
+          [
+            0,
+            1,
+            4,
+            7,
+            9,
+            10,
+            11,
+            13,
+            14
+          ]
+        ],
+        "d": 2,
+        "defect_sizes_by_phase": [
+          9,
+          9,
+          5
+        ],
+        "defect_spans_by_phase": [
+          15,
+          16,
+          13
+        ],
+        "first_hit": {
+          "full_shift_ok": true,
+          "seed_bits_int": 41,
+          "seed_len": 6,
+          "seed_offset": 0,
+          "seed_pos": 560,
+          "seed_word": "100101",
+          "t0": 11
+        },
+        "occurrences": 1,
+        "phase_locked": true,
+        "q": 3
+      },
+      {
+        "canonical_key": {
+          "d": 0,
+          "q": 7,
+          "shape_cycle": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              6,
+              7
+            ],
+            [
+              0,
+              5,
+              6,
+              7,
+              8
+            ],
+            [
+              0,
+              1,
+              5,
+              7,
+              9,
+              10
+            ],
+            [
+              0,
+              1,
+              2,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ],
+            [
+              0,
+              1,
+              3,
+              4,
+              5,
+              10
+            ],
+            [
+              0,
+              2,
+              3,
+              4,
+              6,
+              10,
+              11,
+              12
+            ],
+            [
+              0,
+              1,
+              2,
+              4,
+              5,
+              7,
+              10,
+              13
+            ]
+          ]
+        },
+        "canonical_shape_cycle": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            6,
+            7
+          ],
+          [
+            0,
+            5,
+            6,
+            7,
+            8
+          ],
+          [
+            0,
+            1,
+            5,
+            7,
+            9,
+            10
+          ],
+          [
+            0,
+            1,
+            2,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          [
+            0,
+            1,
+            3,
+            4,
+            5,
+            10
+          ],
+          [
+            0,
+            2,
+            3,
+            4,
+            6,
+            10,
+            11,
+            12
+          ],
+          [
+            0,
+            1,
+            2,
+            4,
+            5,
+            7,
+            10,
+            13
+          ]
+        ],
+        "d": 0,
+        "defect_sizes_by_phase": [
+          7,
+          5,
+          6,
+          10,
+          6,
+          8,
+          8
+        ],
+        "defect_spans_by_phase": [
+          8,
+          9,
+          11,
+          12,
+          11,
+          13,
+          14
+        ],
+        "first_hit": {
+          "full_shift_ok": true,
+          "seed_bits_int": 5,
+          "seed_len": 6,
+          "seed_offset": 8,
+          "seed_pos": 568,
+          "seed_word": "101000",
+          "t0": 2
+        },
+        "occurrences": 1,
+        "phase_locked": true,
+        "q": 7
+      },
+      {
+        "canonical_key": {
+          "d": 0,
+          "q": 7,
+          "shape_cycle": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ],
+            [
+              0,
+              1,
+              6,
+              10
+            ],
+            [
+              0,
+              2,
+              7,
+              10,
+              11,
+              12
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              7,
+              8,
+              9,
+              10,
+              13
+            ],
+            [
+              0,
+              1,
+              4,
+              8,
+              10,
+              11
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              7,
+              8,
+              9,
+              10
+            ],
+            [
+              0,
+              1,
+              4,
+              7,
+              9,
+              11,
+              12
+            ]
+          ]
+        },
+        "canonical_shape_cycle": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          [
+            0,
+            1,
+            6,
+            10
+          ],
+          [
+            0,
+            2,
+            7,
+            10,
+            11,
+            12
+          ],
+          [
+            0,
+            1,
+            2,
+            3,
+            7,
+            8,
+            9,
+            10,
+            13
+          ],
+          [
+            0,
+            1,
+            4,
+            8,
+            10,
+            11
+          ],
+          [
+            0,
+            1,
+            2,
+            3,
+            7,
+            8,
+            9,
+            10
+          ],
+          [
+            0,
+            1,
+            4,
+            7,
+            9,
+            11,
+            12
+          ]
+        ],
+        "d": 0,
+        "defect_sizes_by_phase": [
+          4,
+          6,
+          9,
+          6,
+          8,
+          7,
+          12
+        ],
+        "defect_spans_by_phase": [
+          11,
+          13,
+          14,
+          12,
+          11,
+          13,
+          12
+        ],
+        "first_hit": {
+          "full_shift_ok": true,
+          "seed_bits_int": 10,
+          "seed_len": 4,
+          "seed_offset": 11,
+          "seed_pos": 571,
+          "seed_word": "0101",
+          "t0": 12
+        },
+        "occurrences": 17,
+        "phase_locked": true,
+        "q": 7
+      }
+    ],
+    "species_count": 6
+  },
+  "lane": "round9_object_rule110",
+  "model": {
+    "behavioral_quotient": "exact Moore/Mealy equivalence (partition refinement over all finite input words) on a declared initial-state set Omega",
+    "bit_encoding": "cell i = bit i of an integer; cell 0 leftmost; shift_s[i] = x[i-s]",
+    "block_transducer_input": "u_L = Y[-n_L..-1], n_L = max(0, q-d); u_R = Y[w..w+n_R-1], n_R = max(0, q+d); total 2*q bits; transition delta(x,u) = shrink_row(u_L + x + u_R, rule, q)",
+    "block_transducer_output_edges": "sensitivity alternative: y = (x[0], x[w-1])",
+    "block_transducer_output_layers": "y_L = x[0..q+d-1], y_R = x[w-(q-d)..w-1]; total 2*q bits",
+    "block_transducer_state": "x in {0,1}^w window contents at block time k",
+    "cost_vector_fields": [
+      "frame_block_time_q",
+      "frame_displacement_d",
+      "frame_velocity_lab",
+      "window_width_w",
+      "quotient_states",
+      "state_bits",
+      "input_alphabet_bits_per_block",
+      "output_bits_per_block",
+      "input_bits_per_lab_step",
+      "output_bits_per_lab_step",
+      "input_alphabet_size",
+      "transition_table_entries",
+      "program_bits_declared",
+      "clock_bits",
+      "encoder_bits_declared"
+    ],
+    "evidence_type": "exact integer/rational/boolean enumeration; deterministic LCG ensemble; no floating point, no sampling-based inference, no wall-clock dependence",
+    "labels": "proved, independently reproduced, numerically supported, conjectural, refuted",
+    "moving_frame_block_map": "Y_k[j] = X_{k*q}[a_0 + d*k + j]; G(Y)[j] = F_R^q(Y)[j + d]",
+    "ring_boundary": "synchronous radius-one ring, cell i neighbours i-1 and i+1 mod n",
+    "rule_convention": "f_R(l,c,h) = (R >> (4*l + 2*c + h)) & 1; Rule 110 = 110"
+  },
+  "negative_controls": {
+    "random_ring_translation_control": {
+      "d_abs_max": 12,
+      "horizon": 60,
+      "q_max": 9,
+      "ring_width": 1120,
+      "rows_with_any_valid_block_pair": 0,
+      "rows_with_bounded_defect_span_at_t0": 0,
+      "trials": 32
+    },
+    "random_window_fixed_point_control": {
+      "object_xstar_is_fixed": true,
+      "random_windows_fixed_under_natural_input": 3,
+      "trials": 32
+    },
+    "rule110_seed_rejection": {
+      "by_seed_len": {
+        "1": {
+          "accepted": 0,
+          "empty_defect_at_horizon": 3,
+          "rejected": 14,
+          "tested": 14
+        },
+        "2": {
+          "accepted": 0,
+          "empty_defect_at_horizon": 11,
+          "rejected": 42,
+          "tested": 42
+        },
+        "3": {
+          "accepted": 0,
+          "empty_defect_at_horizon": 25,
+          "rejected": 98,
+          "tested": 98
+        },
+        "4": {
+          "accepted": 2,
+          "empty_defect_at_horizon": 46,
+          "rejected": 208,
+          "tested": 210
+        },
+        "5": {
+          "accepted": 11,
+          "empty_defect_at_horizon": 81,
+          "rejected": 423,
+          "tested": 434
+        },
+        "6": {
+          "accepted": 24,
+          "empty_defect_at_horizon": 147,
+          "rejected": 858,
+          "tested": 882
+        }
+      },
+      "seeds_accepted": 37,
+      "seeds_rejected": 1643,
+      "seeds_tested": 1680,
+      "seeds_with_empty_defect_at_horizon": 313,
+      "single_cell_tests": {
+        "accepted": 0,
+        "empty_defect_at_horizon": 3,
+        "rejected": 14,
+        "tested": 14
+      }
+    },
+    "rule30_growth_control": {
+      "background": "all zero ring (fixed point p=1, s=0)",
+      "note": "growing Rule-30 triangles exceed the span cap and are rejected",
+      "rule": 30,
+      "seeds_accepted": 0,
+      "seeds_rejected": 120,
+      "seeds_tested": 120,
+      "species_count": 0
+    }
+  },
+  "status_labels": "proved, independently reproduced, numerically supported, conjectural, refuted"
+}

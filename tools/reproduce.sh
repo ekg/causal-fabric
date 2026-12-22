@@ -57,6 +57,16 @@ run_full() {
   python3 -m experiments.r5b_library.run_benchmark >/tmp/causal_fabric_r5b_library.log
   python3 -m experiments.r5b_grammar_infer.run_all >/tmp/causal_fabric_r5b_grammar.log
   python3 -m experiments.r5b_incompressibility.run_scan --mode full --workers 32 >/tmp/causal_fabric_r5b_incompress.log
+  python3 -m experiments.round6_invariant.run_all >/tmp/causal_fabric_round6_invariant.log
+  python3 -m experiments.round6_feedback_bounds.run_all >/tmp/causal_fabric_round6_feedback.log
+  python3 -m experiments.round6_predictors.run_all >/tmp/causal_fabric_round6_predictors.log
+  python3 -m experiments.round6_partitions.run_checks >/tmp/causal_fabric_round6_partitions.log
+  python3 -m experiments.round6_linear_grammar.run_all >/tmp/causal_fabric_round6_linear_grammar.log
+  python3 -m experiments.round6_query_bounds.run_all >/tmp/causal_fabric_round6_query_bounds.log
+  python3 -m experiments.round6_library_hardness.run_benchmark >/tmp/causal_fabric_round6_library.log
+  python3 -m experiments.round6_approx_cascade.run_all >/tmp/causal_fabric_round6_approx.log
+  python3 experiments/round6_causal_generator/run_experiments.py >/tmp/causal_fabric_round6_causal.log
+  python3 -m experiments.round6_adversarial.run_all >/tmp/causal_fabric_round6_adversarial.log
   python3 tools/verify_manifests.py
   python3 tools/build_claims.py
 }

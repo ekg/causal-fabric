@@ -122,6 +122,11 @@ def main() -> None:
         ("r5b_library", "experiments/r5b_library"),
         ("r5b_grammar", "experiments/r5b_grammar_infer/data"),
         ("r5b_incompress", "experiments/r5b_incompressibility/data"),
+        ("r6_invariant", "experiments/round6_invariant"),
+        ("r6_feedback", "experiments/round6_feedback_bounds"),
+        ("r6_query", "experiments/round6_query_bounds/data", "experiments/round6_query_bounds/manifest.json"),
+        ("r6_library", "experiments/round6_library_hardness"),
+        ("r6_causal", "experiments/round6_causal_generator"),
     ]:
         label, rel = item[0], item[1]
         mrel = item[2] if len(item) > 2 else None

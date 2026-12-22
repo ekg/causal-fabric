@@ -58,6 +58,16 @@ ID_PREFIX = {
     "experiments/r5b_grammar_infer/claims.tsv": "R5BGRAM-",
     "experiments/r5b_incompressibility/claims.tsv": "R5BINCOMP-",
     "sources/round5b_claims.tsv": "R5BSOURCE-",
+    "experiments/round6_invariant/claims.tsv": "R6INV-",
+    "experiments/round6_feedback_bounds/claims.tsv": "R6FB-",
+    "experiments/round6_predictors/claims.tsv": "R6PRED-",
+    "experiments/round6_partitions/claims.tsv": "R6PART-",
+    "experiments/round6_linear_grammar/claims.tsv": "R6LINGRAM-",
+    "experiments/round6_query_bounds/claims.tsv": "R6QUERY-",
+    "experiments/round6_library_hardness/claims.tsv": "R6LIBH-",
+    "experiments/round6_approx_cascade/claims.tsv": "R6APPROX-",
+    "experiments/round6_causal_generator/claims.tsv": "R6CAUSAL-",
+    "experiments/round6_adversarial/claims.tsv": "R6ADV-",
 }
 
 LEDGERS = [
@@ -112,6 +122,16 @@ LEDGERS = [
     "experiments/r5b_grammar_infer/claims.tsv",
     "experiments/r5b_incompressibility/claims.tsv",
     "sources/round5b_claims.tsv",
+    "experiments/round6_invariant/claims.tsv",
+    "experiments/round6_feedback_bounds/claims.tsv",
+    "experiments/round6_predictors/claims.tsv",
+    "experiments/round6_partitions/claims.tsv",
+    "experiments/round6_linear_grammar/claims.tsv",
+    "experiments/round6_query_bounds/claims.tsv",
+    "experiments/round6_library_hardness/claims.tsv",
+    "experiments/round6_approx_cascade/claims.tsv",
+    "experiments/round6_causal_generator/claims.tsv",
+    "experiments/round6_adversarial/claims.tsv",
 ]
 
 
@@ -137,7 +157,7 @@ def canonical_status(raw: str) -> str:
         return "numerically supported"
     if "independently reproduced" in low:
         return "independently reproduced"
-    if low.startswith("proved") or low.startswith("derived") or low.startswith("formalization") or low.startswith("standard"):
+    if low.startswith("proved") or low.startswith("derived") or low.startswith("formalization") or low.startswith("standard") or low.startswith("exact"):
         return "proved"
     raise SystemExit(f"unclassified claim status: {raw!r}")
 

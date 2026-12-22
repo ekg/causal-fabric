@@ -15,6 +15,7 @@ Generated datasets are kept next to their lane code and accompanied by SHA-256 m
 - `experiments/contextual_theory/`, `contextual_control/`, `contextual_composition/`, `contextual_bridge/`, `contextual_adversarial/` — Round-3 exact witness/quotient/policy result JSONs.
 - `experiments/context4_collapse/`, `context4_partial/`, `context4_ca_partial/`, `context4_scan/`, `context4_tensor/`, `context4_composition/`, `context4_adversarial/`, `context4_use/` — Round-4 collapse, closed-cover, CA partial, response-scan, constrained tensor, feedback invariance, adversarial, and benchmark results/manifests.
 - `experiments/round5_*` and `experiments/r5b_*` — Round-5/5B shared-program economics, boundary processes, hierarchy/grammar compression, predictors, port partitions, approximation, unknown environments, lower bounds, causal/stochastic, library caching, grammar inference, and incompressibility data/manifests.
+- `experiments/round6_*` — Round-6 time-invariant bounds, feedback/partial lower-bound splits, compact predictors, general partitions, additive-CA grammar, query bounds, library hardness, cascade errors, causal/generator separation, and adversarial audit.
 - `experiments/reference/fixture.json` — canonical calibration fixture.
 
 Verify the two manifest-backed datasets with:

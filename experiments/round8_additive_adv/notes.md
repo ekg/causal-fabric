@@ -376,3 +376,183 @@ qualification and N>=2 edge correction.
 - No sibling Round-8 A1–A4 files were present in the base tree at audit time;
   the checker suite is self-contained and ready to apply to their claims once
   integrated.  No sibling files were modified.
+
+---
+
+## 7. Round-8 follow-up — adversarial audit of A3 and A1 ⊕P reductions
+
+This follow-up attacks both landed reductions from their definitions:
+
+- **A3** (`experiments/round8_additive_bounds/`): CNF (clauses `<=3`)
+  -> base-10 parsimonious SubsetSum -> one-hot subset-sum SLP of size
+  `O(m(m+L))`, query `T=(2^m-1)B`, `i=T+t`, for fixed Rules 60/90/102 on
+  dyadic ring / zero-padded line / open cone-interior.
+- **A1** (`experiments/round8_additive_theory/`): Boolean circuit
+  (NOT/AND/OR/XOR fan-in `<=2`) -> 0/1 linear system with gate selectors ->
+  base-`B` subset sum -> superincreasing-shift subset-sum SLP of size
+  `O(qk)`, query `T=2^H-2^k`, `i=W0`, fixed Rule 102 on the zero-padded
+  infinite line only, with the `O(16H)` transposed 4-state mask SLP.
+
+Fresh implementations are in `a3_audit.py` and `a1_audit.py` (no import of
+landed A1/A3 code; optional read-only adapters are present and report
+unavailable in this isolated branch).  Reproduction:
+
+```bash
+python3 -m experiments.round8_additive_adv.run_all
+python3 -m pytest -q tests/test_round8_additive_adv.py
+```
+
+`run_all` still takes about 12 s; the suite has 9 tests and takes about 14.6 s.
+All committed `failure_totals` are 0; the 9 overclaims are intentional
+recorded refutations.
+
+### 7.1 A3 reduction: actual counterexample and missing preconditions
+
+**Verdict: REFUTED as unqualified; PASS on repaired nonempty-clause domain.**
+
+Minimal counterexample (`a3_audit.audit_cnf_gadget_and_reduction`):
+
+| field | value |
+|---|---|
+| input CNF | `nvars=0`, `clauses=[()]` (one empty clause of size 0) |
+| CNF -> SubsetSum | weights `[1, 2]`, total `3`, target `t=4`, `L=2`, `B=4` |
+| violated Lemma 6.1 precondition | `0<=t<B` fails: `t=4=B` |
+| SLP word | length `N=16`, `T=12`, ones `{0,5,10,15}`, `g=8` |
+| query cells | Rule60 `i60=16=N`, Rule90 `i90=10`, Rule102 `i102=4` |
+| SAT parity | `0` (empty clause unsatisfiable) |
+| subset-sum parity | `0` (no subset of `{1,2}` sums to 4) |
+| ring Rule60/90/102 bits | `1, 1, 1` (all wrong) |
+| cone-inside flags | `False, False, False` (target cell 16 is outside `[0,15]`) |
+
+Also `nvars=0, clauses=[]` gives zero weights; `build_subset_sum_slp` raises
+`ValueError: at least one weight required` while the empty formula parity is
+1 (missing trivial-instance branch).  `nvars=3, clauses=[()]` gives
+`target=4111 > B=4096` and `cone_inside_60=False` (the ring bit happens to be
+0, but the claimed cone-interior reduction is already invalid).  In total 4
+of 654 tested CNF gadgets had `target>=B`, all involving an empty clause.
+Read-only run on landed main (`e9eb35c`/`57c2200`) confirmed
+`hardness_instance_from_cnf(0,[()])` returns `all_equal=false` with
+`rule60=rule90=rule102=1` vs `sat=subset=0`, and
+`build_subset_sum_slp([1,2],4)` accepts `target_cell=16=N`.
+
+**Missing assumptions / repair:** exclude empty clauses (or branch on empty
+clause/zero-weight formula as a trivial constant instance), require at least
+one weight, and enforce `0<=t<B` in `build_subset_sum_slp`.  For standard
+3CNF (nonempty clauses of size 3) every clause digit has total weight digit
+`k+3>=4` vs target digit 4, so `target<=total<B` automatically; the
+conditional hardness statement survives on that domain.
+
+**What passes independently (repaired domain):**
+
+- Parsimony / no carries: 654 CNFs tested (including empty clauses, repeated
+  literals, tautologies), 0 `sat_parity` vs `subset_parity` mismatches, 0
+  carry failures (max weight-column digit `<10`; code uses base 10); all
+  nonempty-clause gadgets satisfy `target<B` and `target<=total`.
+- End-to-end: 307 valid nonempty-clause CNFs (all nonempty single clauses
+  `n=1,2`; all nonempty pairs `n=1`; named 4-var/3-clause; deterministic
+  random small CNFs) have 0 failures across Rule 60/90/102, cone-interior
+  checks, and ring/line/open brute outputs for small `N`.
+- Named 4-var/3-clause instance reproduced exactly: weights count 14,
+  `L=23`, `g=178`, `N=2^37`, `T_bits=37`, `popcount_T=14`, support `2^14`;
+  fresh builder also gets `g=178`.
+- Mask selection `T=(2^m-1)B`: over six weight families and all valid
+  `t in [0,B)`, submasks of `T` are exactly `{qB}`, T has popcount `m`,
+  trailing ones 0, bitlength `m+L`; Rule60/102/90 support offsets and source
+  sets are exactly `{qB+t}`, outputs equal subset parity, cone inside true.
+  At `t=B` cone flags are false and ring outputs fail (`[1,2]`: bits 1 vs
+  parity 0).
+- SLP size: 46 weight families including huge gaps (`10^100` weight,
+  `L=333`, `N_log2=335`, `g=671 <= bound 4046`; `2^201` weight) all satisfy
+  `g <= 4M(M+L+2)+4(M+L)+10`; gaps positive.
+- Rule identities and boundaries: 2,832 exhaustive ring/line identity checks
+  (N<=4,T<=3) 0 failures; 4,300 boundary checks (1,948 cone-interior
+  agreements, 2,352 one-sided open=line) 0 failures; A3 Theorem 4.5 witness
+  values reproduced (Rule90 open T2 i0=1, Rule60 open T4 i2=0).
+- Conditional implication: fixed rule, binary T, single-cell output,
+  `T_bits=M+L`, `popcount_T=M<=T_bits`, `g<=4M(M+L+...)`; `⊕P` upper guess
+  has `M<=T_bits` bits and SLP descent; under `P!=⊕P` a poly algorithm would
+  imply `P=⊕P`.  No unconditional separation claimed.
+
+### 7.2 A1 reduction: actual counterexample and missing precondition
+
+**Verdict: REFUTED as unqualified implementation; PASS on repaired domain;
+agrees with A3 on the common zero-padded-line Rule-102 model.**
+
+Fresh A1 component replay:
+
+- Rule-102 mask DFA vs mask definition: 10,080 checks (H=1..4 all i,T,j plus
+  selected H=5..8) 0 failures; mask SLP expands exactly and has 3,5,7,7,8,
+  10,11,13,14,16 nodes for H=1..10 (well inside `16(H+1)+4`).
+- `T=2^H-L` residue-selection lemma: 3,738 checks / 1,596 selection cases
+  across k=1..3, N<=12 using all basis rows, zero/all-one/alternating rows,
+  every B<L, submask parity vs residue XOR vs direct line simulation
+  (small cases): 0 failures.
+- Superincreasing-shift SLP gadget: 12 bounded circuits replayed end-to-end
+  (144 checks) with exact parity **and exact solution counts**, no base
+  carries, binary T/i, and query bit = circuit parity for all repaired cases.
+  Representative exact rows:
+  - NOT n=1: q=8, g=71, N=252,294, H=19, T_bits=19, i_bits=12,
+    T_popcount=5, support=32, parity=1, count=1.
+  - AND n=2: q=14, g=202, N=34,213,372,632, H=36, T_bits=36, i_bits=26,
+    T_popcount=8, support=256, parity=1, count=1.
+  - OR n=2: same sizes, parity=1, count=3.
+  - XOR n=2: g=203, parity=0, count=2.
+  - NOT/NOT n=2: q=16, g=197, support=512, parity=0, count=2.
+  - 3-input unused-input circuit: q=12, g=108, parity=0, count=4.
+- **Minimal landed implementation bug:** `linear_system_from_circuit`'s
+  no-gates special case returns `num_vars = output_var + 1` instead of
+  including all input variables.  For valid circuit `n_inputs=2, gates=[],
+  output_var=0` (output `x0`):
+  - circuit parity = `0`, satisfying count = `2` (over 4 assignments);
+  - landed branch: `nv=1`, weights `[4,3]`, target `4`, subset parity = `1`,
+    subset count = `1`; `parity_mismatch=True`, `count_mismatch=True`.
+  For `n_inputs=3, gates=[], output_var=1`, count is 4 vs 2 (parity both 0).
+  Read-only run on landed main (`8501a6d`) confirmed the same mismatch in
+  `linear_system_from_circuit` + `subset_sum_from_equations` and full query
+  replay (`rule102_query_via_support_queries` bit 1 vs circuit parity 0).
+  **Fix:** use `num_vars=max(n_inputs, output_var+1)` in the no-gates branch
+  (or require at least one gate; a dummy gate can always be added).  All
+  tested circuits with `>=1` gate pass fresh replay.
+
+### 7.3 A1 vs A3 model/parameter agreement and hidden-shortcut check
+
+**Agreement on the common model:** both are fixed-rule, arbitrary-SLP,
+binary-`T`, binary-`i`, single-cell, exponential-`N`, polynomial-`g/logN/logT`
+conditional `P=⊕P` hardness reductions with hard noncanonical-dyadic SLPs.
+A1 covers Rule102 on the zero-padded line only; A3 covers Rules60/90/102 and
+(cone-interior) ring/line/open.  A1's source is Boolean circuits; A3's source
+is CNF/3SAT.  T masks differ (`2^H-2^k` residue mod `2^k` vs
+`(2^M-1)2^L` residue mod `2^L`).  No conflicting parameter or hypothesis.
+
+**Mask-SLP / two-SLP inner-product shortcut:** the fresh mask SLP is real and
+`O(H)` nodes, and bounded two-SLP GF(2) inner products match Rule-102 line
+queries (2,040 checks, 0 failures).  But the bounded helper expands
+`Theta(2^H)=Theta(N)` word positions and is not a polynomial algorithm.  The
+hard input SLPs are noncanonical dyadic: A1 small gadget `N=1052,g=27` has
+133 distinct aligned canonical blocks after padding to 2048; A3 gadget
+`[1,2,4,8]` `N=256,g=14` has 50 canonical blocks.  Both lanes explicitly
+avoid claiming a mask-SLP algorithm; if a polynomial arbitrary-SLP inner
+product with this mask SLP existed, composing it with either reduction would
+put `⊕CircuitSAT`/`⊕3SAT` in `P` (i.e. `P=⊕P`).  **No hidden polynomial
+shortcut is claimed or found**; absence of a bounded shortcut is not itself a
+lower bound, the conditional reduction supplies that argument.  Rule 150
+remains open.
+
+### 7.4 Follow-up validation totals
+
+| audit | checks / coverage | failures / verdict |
+|---|---:|---|
+| A3 identities | 2,832 ring/line identity checks | 0 |
+| A3 masks | 576 valid-target mask/query checks over six weight families | 0 |
+| A3 SLP size | 46 weight families incl huge gaps | 0 |
+| A3 CNF/reduction | 654 CNF parsimony (0 mismatch, 0 carries); 307 valid nonempty CNF replay | 0 valid; 4 target>=B edge witnesses, 1 minimal wrong ring bit |
+| A3 boundaries | 4,300 checks (1,948 cone; 2,352 one-sided) | 0 |
+| A1 masks | 10,080 DFA/mask-SLP checks + larger-H scaling | 0 |
+| A1 mask selection | 3,738 checks / 1,596 selection cases | 0 |
+| A1 circuit replay | 12 circuits, 144 checks, parity+count exact | 0 fresh; 1 landed no-gates defect |
+| A1 shortcut/model | 2,040 two-SLP checks; mask O(H); model agreement | 0; no shortcut found |
+
+Both reductions are therefore **refuted only on their unqualified edge
+implementations** (A3 empty clause / target `>=B`; A1 no-gates allocator),
+while their **conditional hardness theorems pass independent bounded replay
+and agree on the common model** once those trivial edge guards are repaired.

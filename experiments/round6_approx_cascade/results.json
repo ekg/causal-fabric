@@ -1,0 +1,2124 @@
+{
+  "lane": "round6-lane8-approximate-cascade-error-theory",
+  "model": {
+    "arithmetic": "exact integers and fractions.Fraction only; no floating point",
+    "derived_quantity": "A_T(M) = max output-trace Hamming distance over input word pairs in X^T differing at exactly one coordinate, computed by finite enumeration",
+    "error_regimes": [
+      "pointwise worst-case per-step discrepancy",
+      "pointwise worst-case trace Hamming distance and rate",
+      "distributional marginal trace TV under an explicit input law",
+      "distributional same-input expected trace Hamming and rate",
+      "exact pointwise = zero worst-case trace error"
+    ],
+    "objects": [
+      "finite deterministic Mealy machines over exact tables",
+      "stationary replacement Candidate with initial map",
+      "cascade down o up with same-external-word coupling",
+      "feedback Environment convention from contextual_theory.model",
+      "product product with flat tuple outputs and additive nested discrete metric"
+    ]
+  },
+  "witnesses": {
+    "amplification_tightness": {
+      "amplification_reports_T4": {
+        "delay1": {
+          "amplification_constant": 1,
+          "horizon": 4,
+          "influence_by_coordinate": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "witness": {
+            "coordinate": 0,
+            "distance": 1,
+            "initial_state": 0,
+            "neighbor": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "neighbor_trace": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "trace": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "word": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "latch": {
+          "amplification_constant": 4,
+          "horizon": 4,
+          "influence_by_coordinate": [
+            4,
+            3,
+            2,
+            1
+          ],
+          "witness": {
+            "coordinate": 0,
+            "distance": 4,
+            "initial_state": 0,
+            "neighbor": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "neighbor_trace": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "trace": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "word": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "window_parity_m1": {
+          "amplification_constant": 2,
+          "horizon": 4,
+          "influence_by_coordinate": [
+            2,
+            2,
+            2,
+            1
+          ],
+          "witness": {
+            "coordinate": 0,
+            "distance": 2,
+            "initial_state": [
+              0
+            ],
+            "neighbor": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "neighbor_trace": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "trace": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "word": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "window_parity_m2": {
+          "amplification_constant": 3,
+          "horizon": 4,
+          "influence_by_coordinate": [
+            3,
+            3,
+            2,
+            1
+          ],
+          "witness": {
+            "coordinate": 0,
+            "distance": 3,
+            "initial_state": [
+              0,
+              0
+            ],
+            "neighbor": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "neighbor_trace": [
+              1,
+              1,
+              1,
+              0
+            ],
+            "trace": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "word": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "wire": {
+          "amplification_constant": 1,
+          "horizon": 4,
+          "influence_by_coordinate": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "witness": {
+            "coordinate": 0,
+            "distance": 1,
+            "initial_state": 0,
+            "neighbor": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "neighbor_trace": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "trace": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "word": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "headline": {
+        "T8_delay1_worst_trace": 1,
+        "T8_latch_worst_trace": 8,
+        "T8_window_m1_worst_trace": 2,
+        "T8_window_m2_worst_trace": 3,
+        "T8_wire_worst_trace": 1,
+        "latch_equals_A_T_all_T": true,
+        "window_m1_constant_two_from_T2": true,
+        "window_m2_equals_min_T_3": true
+      },
+      "rows": [
+        {
+          "T": 2,
+          "downstreams": {
+            "delay1": {
+              "A_T": 1,
+              "attains_A_T_times_upstream_worst": true,
+              "cascade_distribution_tv": "1",
+              "cascade_expected_hamming": "1",
+              "cascade_worst_step": 1,
+              "cascade_worst_trace": 1,
+              "kind": "unit delay"
+            },
+            "latch": {
+              "A_T": 2,
+              "attains_A_T_times_upstream_worst": true,
+              "cascade_distribution_tv": "1",
+              "cascade_expected_hamming": "2",
+              "cascade_worst_step": 1,
+              "cascade_worst_trace": 2,
+              "kind": "unbounded-memory immediate latch"
+            },
+            "window_parity_m1": {
+              "A_T": 2,
+              "attains_A_T_times_upstream_worst": true,
+              "cascade_distribution_tv": "1",
+              "cascade_expected_hamming": "2",
+              "cascade_worst_step": 1,
+              "cascade_worst_trace": 2,
+              "kind": "window m=1"
+            },
+            "window_parity_m2": {
+              "A_T": 2,
+              "attains_A_T_times_upstream_worst": true,
+              "cascade_distribution_tv": "1",
+              "cascade_expected_hamming": "2",
+              "cascade_worst_step": 1,
+              "cascade_worst_trace": 2,
+              "kind": "window m=2"
+            },
+            "wire": {
+              "A_T": 1,
+              "attains_A_T_times_upstream_worst": true,
+              "cascade_distribution_tv": "1",
+              "cascade_expected_hamming": "1",
+              "cascade_worst_step": 1,
+              "cascade_worst_trace": 1,
+              "kind": "memoryless exact"
+            }
+          },
+          "upstream": {
+            "distribution_tv": "1",
+            "expected_hamming": "1",
+            "worst_step": 1,
+            "worst_trace": 1
+          }
+        },
+        {
+          "T": 3,
+          "downstreams": {
+            "delay1": {
+              "A_T": 1,
+              "attains_A_T_times_upstream_worst": true,
+              "cascade_distribution_tv": "1",
+              "cascade_expected_hamming": "1",
+              "cascade_worst_step": 1,
+              "cascade_worst_trace": 1,
+              "kind": "unit delay"
+            },
+            "latch": {
+              "A_T": 3,
+              "attains_A_T_times_upstream_worst": true,
+              "cascade_distribution_tv": "1",
+              "cascade_expected_hamming": "3",
+              "cascade_worst_step": 1,
+              "cascade_worst_trace": 3,
+              "kind": "unbounded-memory immediate latch"
+            },
+            "window_parity_m1": {
+              "A_T": 2,
+              "attains_A_T_times_upstream_worst": true,
+              "cascade_distribution_tv": "1",
+              "cascade_expected_hamming": "2",
+              "cascade_worst_step": 1,
+              "cascade_worst_trace": 2,
+              "kind": "window m=1"
+            },
+            "window_parity_m2": {
+              "A_T": 3,
+              "attains_A_T_times_upstream_worst": true,
+              "cascade_distribution_tv": "1",
+              "cascade_expected_hamming": "3",
+              "cascade_worst_step": 1,
+              "cascade_worst_trace": 3,
+              "kind": "window m=2"
+            },
+            "wire": {
+              "A_T": 1,
+              "attains_A_T_times_upstream_worst": true,
+              "cascade_distribution_tv": "1",
+              "cascade_expected_hamming": "1",
+              "cascade_worst_step": 1,
+              "cascade_worst_trace": 1,
+              "kind": "memoryless exact"
+            }
+          },
+          "upstream": {
+            "distribution_tv": "1",
+            "expected_hamming": "1",
+            "worst_step": 1,
+            "worst_trace": 1
+          }
+        },
+        {
+          "T": 4,
+          "downstreams": {
+            "delay1": {
+              "A_T": 1,
+              "attains_A_T_times_upstream_worst": true,
+              "cascade_distribution_tv": "1",
+              "cascade_expected_hamming": "1",
+              "cascade_worst_step": 1,
+              "cascade_worst_trace": 1,
+              "kind": "unit delay"
+            },
+            "latch": {
+              "A_T": 4,
+              "attains_A_T_times_upstream_worst": true,
+              "cascade_distribution_tv": "1",
+              "cascade_expected_hamming": "4",
+              "cascade_worst_step": 1,
+              "cascade_worst_trace": 4,
+              "kind": "unbounded-memory immediate latch"
+            },
+            "window_parity_m1": {
+              "A_T": 2,
+              "attains_A_T_times_upstream_worst": true,
+              "cascade_distribution_tv": "1",
+              "cascade_expected_hamming": "2",
+              "cascade_worst_step": 1,
+              "cascade_worst_trace": 2,
+              "kind": "window m=1"
+            },
+            "window_parity_m2": {
+              "A_T": 3,
+              "attains_A_T_times_upstream_worst": true,
+              "cascade_distribution_tv": "1",
+              "cascade_expected_hamming": "3",
+              "cascade_worst_step": 1,
+              "cascade_worst_trace": 3,
+              "kind": "window m=2"
+            },
+            "wire": {
+              "A_T": 1,
+              "attains_A_T_times_upstream_worst": true,
+              "cascade_distribution_tv": "1",
+              "cascade_expected_hamming": "1",
+              "cascade_worst_step": 1,
+              "cascade_worst_trace": 1,
+              "kind": "memoryless exact"
+            }
+          },
+          "upstream": {
+            "distribution_tv": "1",
+            "expected_hamming": "1",
+            "worst_step": 1,
+            "worst_trace": 1
+          }
+        },
+        {
+          "T": 5,
+          "downstreams": {
+            "delay1": {
+              "A_T": 1,
+              "attains_A_T_times_upstream_worst": true,
+              "cascade_distribution_tv": "1",
+              "cascade_expected_hamming": "1",
+              "cascade_worst_step": 1,
+              "cascade_worst_trace": 1,
+              "kind": "unit delay"
+            },
+            "latch": {
+              "A_T": 5,
+              "attains_A_T_times_upstream_worst": true,
+              "cascade_distribution_tv": "1",
+              "cascade_expected_hamming": "5",
+              "cascade_worst_step": 1,
+              "cascade_worst_trace": 5,
+              "kind": "unbounded-memory immediate latch"
+            },
+            "window_parity_m1": {
+              "A_T": 2,
+              "attains_A_T_times_upstream_worst": true,
+              "cascade_distribution_tv": "1",
+              "cascade_expected_hamming": "2",
+              "cascade_worst_step": 1,
+              "cascade_worst_trace": 2,
+              "kind": "window m=1"
+            },
+            "window_parity_m2": {
+              "A_T": 3,
+              "attains_A_T_times_upstream_worst": true,
+              "cascade_distribution_tv": "1",
+              "cascade_expected_hamming": "3",
+              "cascade_worst_step": 1,
+              "cascade_worst_trace": 3,
+              "kind": "window m=2"
+            },
+            "wire": {
+              "A_T": 1,
+              "attains_A_T_times_upstream_worst": true,
+              "cascade_distribution_tv": "1",
+              "cascade_expected_hamming": "1",
+              "cascade_worst_step": 1,
+              "cascade_worst_trace": 1,
+              "kind": "memoryless exact"
+            }
+          },
+          "upstream": {
+            "distribution_tv": "1",
+            "expected_hamming": "1",
+            "worst_step": 1,
+            "worst_trace": 1
+          }
+        },
+        {
+          "T": 6,
+          "downstreams": {
+            "delay1": {
+              "A_T": 1,
+              "attains_A_T_times_upstream_worst": true,
+              "cascade_distribution_tv": "1",
+              "cascade_expected_hamming": "1",
+              "cascade_worst_step": 1,
+              "cascade_worst_trace": 1,
+              "kind": "unit delay"
+            },
+            "latch": {
+              "A_T": 6,
+              "attains_A_T_times_upstream_worst": true,
+              "cascade_distribution_tv": "1",
+              "cascade_expected_hamming": "6",
+              "cascade_worst_step": 1,
+              "cascade_worst_trace": 6,
+              "kind": "unbounded-memory immediate latch"
+            },
+            "window_parity_m1": {
+              "A_T": 2,
+              "attains_A_T_times_upstream_worst": true,
+              "cascade_distribution_tv": "1",
+              "cascade_expected_hamming": "2",
+              "cascade_worst_step": 1,
+              "cascade_worst_trace": 2,
+              "kind": "window m=1"
+            },
+            "window_parity_m2": {
+              "A_T": 3,
+              "attains_A_T_times_upstream_worst": true,
+              "cascade_distribution_tv": "1",
+              "cascade_expected_hamming": "3",
+              "cascade_worst_step": 1,
+              "cascade_worst_trace": 3,
+              "kind": "window m=2"
+            },
+            "wire": {
+              "A_T": 1,
+              "attains_A_T_times_upstream_worst": true,
+              "cascade_distribution_tv": "1",
+              "cascade_expected_hamming": "1",
+              "cascade_worst_step": 1,
+              "cascade_worst_trace": 1,
+              "kind": "memoryless exact"
+            }
+          },
+          "upstream": {
+            "distribution_tv": "1",
+            "expected_hamming": "1",
+            "worst_step": 1,
+            "worst_trace": 1
+          }
+        },
+        {
+          "T": 7,
+          "downstreams": {
+            "delay1": {
+              "A_T": 1,
+              "attains_A_T_times_upstream_worst": true,
+              "cascade_distribution_tv": "1",
+              "cascade_expected_hamming": "1",
+              "cascade_worst_step": 1,
+              "cascade_worst_trace": 1,
+              "kind": "unit delay"
+            },
+            "latch": {
+              "A_T": 7,
+              "attains_A_T_times_upstream_worst": true,
+              "cascade_distribution_tv": "1",
+              "cascade_expected_hamming": "7",
+              "cascade_worst_step": 1,
+              "cascade_worst_trace": 7,
+              "kind": "unbounded-memory immediate latch"
+            },
+            "window_parity_m1": {
+              "A_T": 2,
+              "attains_A_T_times_upstream_worst": true,
+              "cascade_distribution_tv": "1",
+              "cascade_expected_hamming": "2",
+              "cascade_worst_step": 1,
+              "cascade_worst_trace": 2,
+              "kind": "window m=1"
+            },
+            "window_parity_m2": {
+              "A_T": 3,
+              "attains_A_T_times_upstream_worst": true,
+              "cascade_distribution_tv": "1",
+              "cascade_expected_hamming": "3",
+              "cascade_worst_step": 1,
+              "cascade_worst_trace": 3,
+              "kind": "window m=2"
+            },
+            "wire": {
+              "A_T": 1,
+              "attains_A_T_times_upstream_worst": true,
+              "cascade_distribution_tv": "1",
+              "cascade_expected_hamming": "1",
+              "cascade_worst_step": 1,
+              "cascade_worst_trace": 1,
+              "kind": "memoryless exact"
+            }
+          },
+          "upstream": {
+            "distribution_tv": "1",
+            "expected_hamming": "1",
+            "worst_step": 1,
+            "worst_trace": 1
+          }
+        },
+        {
+          "T": 8,
+          "downstreams": {
+            "delay1": {
+              "A_T": 1,
+              "attains_A_T_times_upstream_worst": true,
+              "cascade_distribution_tv": "1",
+              "cascade_expected_hamming": "1",
+              "cascade_worst_step": 1,
+              "cascade_worst_trace": 1,
+              "kind": "unit delay"
+            },
+            "latch": {
+              "A_T": 8,
+              "attains_A_T_times_upstream_worst": true,
+              "cascade_distribution_tv": "1",
+              "cascade_expected_hamming": "8",
+              "cascade_worst_step": 1,
+              "cascade_worst_trace": 8,
+              "kind": "unbounded-memory immediate latch"
+            },
+            "window_parity_m1": {
+              "A_T": 2,
+              "attains_A_T_times_upstream_worst": true,
+              "cascade_distribution_tv": "1",
+              "cascade_expected_hamming": "2",
+              "cascade_worst_step": 1,
+              "cascade_worst_trace": 2,
+              "kind": "window m=1"
+            },
+            "window_parity_m2": {
+              "A_T": 3,
+              "attains_A_T_times_upstream_worst": true,
+              "cascade_distribution_tv": "1",
+              "cascade_expected_hamming": "3",
+              "cascade_worst_step": 1,
+              "cascade_worst_trace": 3,
+              "kind": "window m=2"
+            },
+            "wire": {
+              "A_T": 1,
+              "attains_A_T_times_upstream_worst": true,
+              "cascade_distribution_tv": "1",
+              "cascade_expected_hamming": "1",
+              "cascade_worst_step": 1,
+              "cascade_worst_trace": 1,
+              "kind": "memoryless exact"
+            }
+          },
+          "upstream": {
+            "distribution_tv": "1",
+            "expected_hamming": "1",
+            "worst_step": 1,
+            "worst_trace": 1
+          }
+        }
+      ],
+      "upstream_machines": {
+        "base": "R_const0_unary (1 state, output 0)",
+        "replacement": "R_init1_then_zero (2 states, outputs 1,0,0,...)"
+      }
+    },
+    "feedback_amplification": {
+      "headline": {
+        "T1_closed_latch_worst_trace": 1,
+        "T8_closed_latch_worst_trace": 8,
+        "T8_closed_mask_worst_trace": 0,
+        "T8_component_on_true_path_worst_trace": 1,
+        "T8_open_loop_worst_trace": 8,
+        "amplification_starts_at_T2": true,
+        "closed_latch_equals_T_all_T": true,
+        "component_on_true_path_equals_one_all_T": true
+      },
+      "machines": {
+        "feedback_latch_env": "2 states; omega(q)=q, eta=OR latch, nu=eta",
+        "feedback_mask_env": "1 state; omega=1 always, nu=y",
+        "region": "R_const1_on_01 (1 state, output 1)",
+        "replacement": "R_wire01 (1 state, output = input)"
+      },
+      "rows": [
+        {
+          "T": 1,
+          "closed_loop_latch_env": {
+            "distribution_tv": "1",
+            "expected_hamming": "1",
+            "worst_step": 1,
+            "worst_trace": 1
+          },
+          "closed_loop_mask_env": {
+            "distribution_tv": "0",
+            "expected_hamming": "0",
+            "worst_step": 0,
+            "worst_trace": 0
+          },
+          "component_on_mask_interface_law": {
+            "distribution_tv": "0",
+            "expected_hamming": "0",
+            "worst_step": 0,
+            "worst_trace": 0
+          },
+          "component_on_true_interface_law": {
+            "distribution_tv": "1",
+            "expected_hamming": "1",
+            "worst_step": 1,
+            "worst_trace": 1
+          },
+          "open_loop_worst_component": {
+            "sup_law_tv": "1",
+            "worst_step": 1,
+            "worst_trace": 1,
+            "worst_word": [
+              0
+            ]
+          },
+          "true_latch_interface_words": [
+            [
+              0
+            ]
+          ]
+        },
+        {
+          "T": 2,
+          "closed_loop_latch_env": {
+            "distribution_tv": "1",
+            "expected_hamming": "2",
+            "worst_step": 1,
+            "worst_trace": 2
+          },
+          "closed_loop_mask_env": {
+            "distribution_tv": "0",
+            "expected_hamming": "0",
+            "worst_step": 0,
+            "worst_trace": 0
+          },
+          "component_on_mask_interface_law": {
+            "distribution_tv": "0",
+            "expected_hamming": "0",
+            "worst_step": 0,
+            "worst_trace": 0
+          },
+          "component_on_true_interface_law": {
+            "distribution_tv": "1",
+            "expected_hamming": "1",
+            "worst_step": 1,
+            "worst_trace": 1
+          },
+          "open_loop_worst_component": {
+            "sup_law_tv": "1",
+            "worst_step": 1,
+            "worst_trace": 2,
+            "worst_word": [
+              0,
+              0
+            ]
+          },
+          "true_latch_interface_words": [
+            [
+              0,
+              1
+            ]
+          ]
+        },
+        {
+          "T": 3,
+          "closed_loop_latch_env": {
+            "distribution_tv": "1",
+            "expected_hamming": "3",
+            "worst_step": 1,
+            "worst_trace": 3
+          },
+          "closed_loop_mask_env": {
+            "distribution_tv": "0",
+            "expected_hamming": "0",
+            "worst_step": 0,
+            "worst_trace": 0
+          },
+          "component_on_mask_interface_law": {
+            "distribution_tv": "0",
+            "expected_hamming": "0",
+            "worst_step": 0,
+            "worst_trace": 0
+          },
+          "component_on_true_interface_law": {
+            "distribution_tv": "1",
+            "expected_hamming": "1",
+            "worst_step": 1,
+            "worst_trace": 1
+          },
+          "open_loop_worst_component": {
+            "sup_law_tv": "1",
+            "worst_step": 1,
+            "worst_trace": 3,
+            "worst_word": [
+              0,
+              0,
+              0
+            ]
+          },
+          "true_latch_interface_words": [
+            [
+              0,
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "T": 4,
+          "closed_loop_latch_env": {
+            "distribution_tv": "1",
+            "expected_hamming": "4",
+            "worst_step": 1,
+            "worst_trace": 4
+          },
+          "closed_loop_mask_env": {
+            "distribution_tv": "0",
+            "expected_hamming": "0",
+            "worst_step": 0,
+            "worst_trace": 0
+          },
+          "component_on_mask_interface_law": {
+            "distribution_tv": "0",
+            "expected_hamming": "0",
+            "worst_step": 0,
+            "worst_trace": 0
+          },
+          "component_on_true_interface_law": {
+            "distribution_tv": "1",
+            "expected_hamming": "1",
+            "worst_step": 1,
+            "worst_trace": 1
+          },
+          "open_loop_worst_component": {
+            "sup_law_tv": "1",
+            "worst_step": 1,
+            "worst_trace": 4,
+            "worst_word": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "true_latch_interface_words": [
+            [
+              0,
+              1,
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "T": 5,
+          "closed_loop_latch_env": {
+            "distribution_tv": "1",
+            "expected_hamming": "5",
+            "worst_step": 1,
+            "worst_trace": 5
+          },
+          "closed_loop_mask_env": {
+            "distribution_tv": "0",
+            "expected_hamming": "0",
+            "worst_step": 0,
+            "worst_trace": 0
+          },
+          "component_on_mask_interface_law": {
+            "distribution_tv": "0",
+            "expected_hamming": "0",
+            "worst_step": 0,
+            "worst_trace": 0
+          },
+          "component_on_true_interface_law": {
+            "distribution_tv": "1",
+            "expected_hamming": "1",
+            "worst_step": 1,
+            "worst_trace": 1
+          },
+          "open_loop_worst_component": {
+            "sup_law_tv": "1",
+            "worst_step": 1,
+            "worst_trace": 5,
+            "worst_word": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "true_latch_interface_words": [
+            [
+              0,
+              1,
+              1,
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "T": 6,
+          "closed_loop_latch_env": {
+            "distribution_tv": "1",
+            "expected_hamming": "6",
+            "worst_step": 1,
+            "worst_trace": 6
+          },
+          "closed_loop_mask_env": {
+            "distribution_tv": "0",
+            "expected_hamming": "0",
+            "worst_step": 0,
+            "worst_trace": 0
+          },
+          "component_on_mask_interface_law": {
+            "distribution_tv": "0",
+            "expected_hamming": "0",
+            "worst_step": 0,
+            "worst_trace": 0
+          },
+          "component_on_true_interface_law": {
+            "distribution_tv": "1",
+            "expected_hamming": "1",
+            "worst_step": 1,
+            "worst_trace": 1
+          },
+          "open_loop_worst_component": {
+            "sup_law_tv": "1",
+            "worst_step": 1,
+            "worst_trace": 6,
+            "worst_word": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "true_latch_interface_words": [
+            [
+              0,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "T": 7,
+          "closed_loop_latch_env": {
+            "distribution_tv": "1",
+            "expected_hamming": "7",
+            "worst_step": 1,
+            "worst_trace": 7
+          },
+          "closed_loop_mask_env": {
+            "distribution_tv": "0",
+            "expected_hamming": "0",
+            "worst_step": 0,
+            "worst_trace": 0
+          },
+          "component_on_mask_interface_law": {
+            "distribution_tv": "0",
+            "expected_hamming": "0",
+            "worst_step": 0,
+            "worst_trace": 0
+          },
+          "component_on_true_interface_law": {
+            "distribution_tv": "1",
+            "expected_hamming": "1",
+            "worst_step": 1,
+            "worst_trace": 1
+          },
+          "open_loop_worst_component": {
+            "sup_law_tv": "1",
+            "worst_step": 1,
+            "worst_trace": 7,
+            "worst_word": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "true_latch_interface_words": [
+            [
+              0,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "T": 8,
+          "closed_loop_latch_env": {
+            "distribution_tv": "1",
+            "expected_hamming": "8",
+            "worst_step": 1,
+            "worst_trace": 8
+          },
+          "closed_loop_mask_env": {
+            "distribution_tv": "0",
+            "expected_hamming": "0",
+            "worst_step": 0,
+            "worst_trace": 0
+          },
+          "component_on_mask_interface_law": {
+            "distribution_tv": "0",
+            "expected_hamming": "0",
+            "worst_step": 0,
+            "worst_trace": 0
+          },
+          "component_on_true_interface_law": {
+            "distribution_tv": "1",
+            "expected_hamming": "1",
+            "worst_step": 1,
+            "worst_trace": 1
+          },
+          "open_loop_worst_component": {
+            "sup_law_tv": "1",
+            "worst_step": 1,
+            "worst_trace": 8,
+            "worst_word": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "true_latch_interface_words": [
+            [
+              0,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    "feedback_raw_y_bounded_search": {
+      "component_pairs": 12,
+      "domain": "memoryless ternary->binary component pairs with same uniform marginal (12 pairs) x all 729 environments omega:{0,1}x{0,1,2}->{0,1,2} with q'=y, uniform external words in {0,1,2}^T, T=2,3",
+      "environments": 729,
+      "found_count": 0,
+      "found_positive_closed_tv_with_zero_component_tv": [],
+      "horizons": [
+        2,
+        3
+      ]
+    },
+    "feedback_tv_observation_failure": {
+      "headline": {
+        "T2_closed_observation_tv": "1",
+        "T2_closed_raw_y_tv": "0",
+        "T2_component_tv": "0",
+        "closed_observation_tv_all_one": true,
+        "closed_raw_y_tv_all_zero": true,
+        "component_tv_under_induced_law_all_zero": true
+      },
+      "machines": {
+        "environment": "E_feedback_symmetric (2 states; x=u XOR q, q'=y, z=1[y==x])",
+        "region": "R_wire01 (identity, 1 state)",
+        "replacement": "R_not01 (1-state NOT)"
+      },
+      "rows": [
+        {
+          "T": 1,
+          "closed_loop_observation": {
+            "distribution_tv": "1",
+            "expected_hamming": "1",
+            "worst_step": 1,
+            "worst_trace": 1
+          },
+          "closed_loop_raw_y_tv": "0",
+          "component_under_induced_interface_law": {
+            "distribution_tv": "0",
+            "expected_hamming": "1",
+            "worst_step": 1,
+            "worst_trace": 1
+          },
+          "induced_interface_law_support_size": 2,
+          "raw_y_replacement_support_size": 2,
+          "raw_y_true_support_size": 2
+        },
+        {
+          "T": 2,
+          "closed_loop_observation": {
+            "distribution_tv": "1",
+            "expected_hamming": "2",
+            "worst_step": 1,
+            "worst_trace": 2
+          },
+          "closed_loop_raw_y_tv": "0",
+          "component_under_induced_interface_law": {
+            "distribution_tv": "0",
+            "expected_hamming": "2",
+            "worst_step": 1,
+            "worst_trace": 2
+          },
+          "induced_interface_law_support_size": 4,
+          "raw_y_replacement_support_size": 4,
+          "raw_y_true_support_size": 4
+        },
+        {
+          "T": 3,
+          "closed_loop_observation": {
+            "distribution_tv": "1",
+            "expected_hamming": "3",
+            "worst_step": 1,
+            "worst_trace": 3
+          },
+          "closed_loop_raw_y_tv": "0",
+          "component_under_induced_interface_law": {
+            "distribution_tv": "0",
+            "expected_hamming": "3",
+            "worst_step": 1,
+            "worst_trace": 3
+          },
+          "induced_interface_law_support_size": 8,
+          "raw_y_replacement_support_size": 8,
+          "raw_y_true_support_size": 8
+        }
+      ]
+    },
+    "memoryless_additive_tight_witness": {
+      "Q_repl_support": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "Q_true_support": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "T": 2,
+      "cascade": {
+        "distribution_tv": "3/4",
+        "expected_hamming": "1",
+        "worst_step": 1,
+        "worst_trace": 2
+      },
+      "component_upstream": {
+        "distribution_tv": "1/2",
+        "expected_hamming": "3/4",
+        "worst_step": 1,
+        "worst_trace": 1
+      },
+      "downstream_replacement_law": {
+        "distribution_tv": "3/4",
+        "expected_hamming": "1",
+        "worst_step": 1,
+        "worst_trace": 2
+      },
+      "downstream_true_law": {
+        "distribution_tv": "1/4",
+        "expected_hamming": "1/4",
+        "worst_step": 1,
+        "worst_trace": 1
+      },
+      "tight": {
+        "distribution_tv_additive": true,
+        "expected_hamming_additive": true,
+        "worst_trace_additive": true
+      },
+      "upstream_replacement_traces_by_word": {
+        "00": [
+          0,
+          0
+        ],
+        "01": [
+          0,
+          1
+        ],
+        "10": [
+          1,
+          0
+        ],
+        "11": [
+          1,
+          1
+        ]
+      },
+      "upstream_true_traces_by_word": {
+        "00": [
+          0,
+          0
+        ],
+        "01": [
+          0,
+          0
+        ],
+        "10": [
+          0,
+          0
+        ],
+        "11": [
+          0,
+          1
+        ]
+      }
+    },
+    "memoryless_contraction_scan": {
+      "approx_downstream_comparisons": 16384,
+      "approx_eh_bound_violations": 0,
+      "approx_pointwise_bound_violations": 0,
+      "approx_trace_bound_tight_word_count": 31232,
+      "approx_tv_bound_violations": 0,
+      "domain": "all 256 two-state binary Mealy machines initial (0,) x 4 one-state binary replacement maps; external alphabet {0,1}, horizon T=2, uniform iid law; downstream memoryless maps {00,01,10,11}",
+      "exact_downstream_comparisons": 4096,
+      "exact_tight_counts": {
+        "distribution_tv": 2480,
+        "expected_hamming": 2272,
+        "worst_step": 2272,
+        "worst_trace": 2272
+      },
+      "exact_violation_total": 0,
+      "exact_violations": {
+        "distribution_tv": 0,
+        "expected_hamming": 0,
+        "worst_step": 0,
+        "worst_trace": 0
+      },
+      "upstream_pairs_checked": 1024
+    },
+    "minimality_scan": {
+      "headline": {
+        "T4_two_state_machines_with_A_eq_T": 28,
+        "no_one_state_amplification_above_one": true,
+        "two_state_reaches_T_each_scanned_T": true
+      },
+      "one_state_binary_machines": {
+        "count": 4,
+        "max_A_T_all_le_one": true,
+        "rows": [
+          {
+            "T": 1,
+            "distribution": {
+              "0": 2,
+              "1": 2
+            },
+            "max_A_T": 1
+          },
+          {
+            "T": 2,
+            "distribution": {
+              "0": 2,
+              "1": 2
+            },
+            "max_A_T": 1
+          },
+          {
+            "T": 3,
+            "distribution": {
+              "0": 2,
+              "1": 2
+            },
+            "max_A_T": 1
+          },
+          {
+            "T": 4,
+            "distribution": {
+              "0": 2,
+              "1": 2
+            },
+            "max_A_T": 1
+          }
+        ]
+      },
+      "two_state_binary_machines": {
+        "max_A_T_equals_T_all_scanned": true,
+        "rows": [
+          {
+            "T": 1,
+            "count_A_T_equal_T": 128,
+            "distribution": {
+              "0": 128,
+              "1": 128
+            },
+            "machine_count": 256,
+            "max_A_T": 1
+          },
+          {
+            "T": 2,
+            "count_A_T_equal_T": 48,
+            "distribution": {
+              "0": 64,
+              "1": 144,
+              "2": 48
+            },
+            "machine_count": 256,
+            "max_A_T": 2
+          },
+          {
+            "T": 3,
+            "count_A_T_equal_T": 28,
+            "distribution": {
+              "0": 60,
+              "1": 100,
+              "2": 68,
+              "3": 28
+            },
+            "machine_count": 256,
+            "max_A_T": 3
+          },
+          {
+            "T": 4,
+            "count_A_T_equal_T": 28,
+            "distribution": {
+              "0": 60,
+              "1": 92,
+              "2": 40,
+              "3": 36,
+              "4": 28
+            },
+            "machine_count": 256,
+            "max_A_T": 4
+          }
+        ]
+      },
+      "witness_state_counts": {
+        "downstream_latch_states": 2,
+        "feedback_latch_env_states": 2,
+        "feedback_mask_env_states": 1,
+        "minimal_environment_states_for_state_memory": 2,
+        "upstream_base_states": 1,
+        "upstream_replacement_states": 2
+      }
+    },
+    "parallel_reuse": {
+      "const0_parallel_rows": [
+        {
+          "distribution_tv": "1/2",
+          "expected_hamming": "1/2",
+          "formula_eh": "1/2",
+          "formula_tv": "1/2",
+          "m": 1,
+          "worst_step": 1,
+          "worst_trace": 1
+        },
+        {
+          "distribution_tv": "3/4",
+          "expected_hamming": "1",
+          "formula_eh": "1",
+          "formula_tv": "3/4",
+          "m": 2,
+          "worst_step": 2,
+          "worst_trace": 2
+        },
+        {
+          "distribution_tv": "7/8",
+          "expected_hamming": "3/2",
+          "formula_eh": "3/2",
+          "formula_tv": "7/8",
+          "m": 3,
+          "worst_step": 3,
+          "worst_trace": 3
+        }
+      ],
+      "headline": {
+        "const0_eh_formula_matches": true,
+        "const0_tv_formula_matches": true,
+        "const0_tv_growth": [
+          "1/2",
+          "3/4",
+          "7/8"
+        ],
+        "const0_tv_subadditive": true,
+        "not_m3_eh": "6",
+        "not_m3_tv": "0",
+        "not_m3_worst_trace": 6,
+        "parity_component_tv": "0",
+        "parity_m2_approx_persistent_bits": 0,
+        "parity_m2_exact_persistent_bits": 2,
+        "parity_m2_expected_hamming": "1",
+        "parity_m2_tv": "0",
+        "parity_m2_worst_trace": 2
+      },
+      "not_parallel_rows": [
+        {
+          "distribution_tv": "0",
+          "expected_hamming": "2",
+          "m": 1,
+          "worst_step": 1,
+          "worst_trace": 2
+        },
+        {
+          "distribution_tv": "0",
+          "expected_hamming": "4",
+          "m": 2,
+          "worst_step": 2,
+          "worst_trace": 4
+        },
+        {
+          "distribution_tv": "0",
+          "expected_hamming": "6",
+          "m": 3,
+          "worst_step": 3,
+          "worst_trace": 6
+        }
+      ],
+      "parity_module": {
+        "component_report_T2": {
+          "distribution_tv": "0",
+          "expected_hamming": "1/2",
+          "worst_step": 1,
+          "worst_trace": 1
+        },
+        "parallel_rows": [
+          {
+            "T": 2,
+            "approx": {
+              "distribution_tv": "0",
+              "expected_hamming": "1/2",
+              "replacement_persistent_bits": 0,
+              "replacement_table_bits": 2,
+              "worst_step": 1,
+              "worst_trace": 1
+            },
+            "exact": {
+              "persistent_bits": 1,
+              "reachable_states": 2,
+              "table_bits": 8
+            },
+            "m": 1
+          },
+          {
+            "T": 2,
+            "approx": {
+              "distribution_tv": "0",
+              "expected_hamming": "1",
+              "replacement_persistent_bits": 0,
+              "replacement_table_bits": 8,
+              "worst_step": 2,
+              "worst_trace": 2
+            },
+            "exact": {
+              "persistent_bits": 2,
+              "reachable_states": 4,
+              "table_bits": 64
+            },
+            "m": 2
+          }
+        ],
+        "shared_program_note": "Standalone module table accounting: exact 2-state module has 8 table bits and 1 persistent state bit; approximate 1-state map has 2 table bits and 0 persistent bits. Shared compiled program is paid once; state registers multiply."
+      }
+    },
+    "rare_event_tv_eh": {
+      "T4_traces": {
+        "latch": {
+          "replacement_trace_on_w0": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "true_trace_on_w0": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "wire": {
+          "replacement_trace_on_w0": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "true_trace_on_w0": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "headline": {
+        "latch_T6": {
+          "cascade_distribution_tv": "1/2",
+          "cascade_expected_hamming": "3",
+          "cascade_worst_step": 1,
+          "cascade_worst_trace": 6
+        },
+        "latch_eh_equals_pT": true,
+        "tv_preserved_all_T": true,
+        "upstream_T6": {
+          "distribution_tv": "1/2",
+          "expected_hamming": "1/2",
+          "worst_step": 1,
+          "worst_trace": 1
+        },
+        "wire_T6": {
+          "cascade_distribution_tv": "1/2",
+          "cascade_expected_hamming": "1/2",
+          "cascade_worst_step": 1,
+          "cascade_worst_trace": 1
+        }
+      },
+      "rows": [
+        {
+          "T": 1,
+          "downstreams": {
+            "latch": {
+              "cascade_distribution_tv": "1/2",
+              "cascade_expected_hamming": "1/2",
+              "cascade_worst_step": 1,
+              "cascade_worst_trace": 1
+            },
+            "wire": {
+              "cascade_distribution_tv": "1/2",
+              "cascade_expected_hamming": "1/2",
+              "cascade_worst_step": 1,
+              "cascade_worst_trace": 1
+            }
+          },
+          "law_support": [
+            [
+              0
+            ],
+            [
+              1
+            ]
+          ],
+          "upstream": {
+            "distribution_tv": "1/2",
+            "expected_hamming": "1/2",
+            "worst_step": 1,
+            "worst_trace": 1
+          }
+        },
+        {
+          "T": 2,
+          "downstreams": {
+            "latch": {
+              "cascade_distribution_tv": "1/2",
+              "cascade_expected_hamming": "1",
+              "cascade_worst_step": 1,
+              "cascade_worst_trace": 2
+            },
+            "wire": {
+              "cascade_distribution_tv": "1/2",
+              "cascade_expected_hamming": "1/2",
+              "cascade_worst_step": 1,
+              "cascade_worst_trace": 1
+            }
+          },
+          "law_support": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "upstream": {
+            "distribution_tv": "1/2",
+            "expected_hamming": "1/2",
+            "worst_step": 1,
+            "worst_trace": 1
+          }
+        },
+        {
+          "T": 3,
+          "downstreams": {
+            "latch": {
+              "cascade_distribution_tv": "1/2",
+              "cascade_expected_hamming": "3/2",
+              "cascade_worst_step": 1,
+              "cascade_worst_trace": 3
+            },
+            "wire": {
+              "cascade_distribution_tv": "1/2",
+              "cascade_expected_hamming": "1/2",
+              "cascade_worst_step": 1,
+              "cascade_worst_trace": 1
+            }
+          },
+          "law_support": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "upstream": {
+            "distribution_tv": "1/2",
+            "expected_hamming": "1/2",
+            "worst_step": 1,
+            "worst_trace": 1
+          }
+        },
+        {
+          "T": 4,
+          "downstreams": {
+            "latch": {
+              "cascade_distribution_tv": "1/2",
+              "cascade_expected_hamming": "2",
+              "cascade_worst_step": 1,
+              "cascade_worst_trace": 4
+            },
+            "wire": {
+              "cascade_distribution_tv": "1/2",
+              "cascade_expected_hamming": "1/2",
+              "cascade_worst_step": 1,
+              "cascade_worst_trace": 1
+            }
+          },
+          "law_support": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0
+            ]
+          ],
+          "upstream": {
+            "distribution_tv": "1/2",
+            "expected_hamming": "1/2",
+            "worst_step": 1,
+            "worst_trace": 1
+          }
+        },
+        {
+          "T": 5,
+          "downstreams": {
+            "latch": {
+              "cascade_distribution_tv": "1/2",
+              "cascade_expected_hamming": "5/2",
+              "cascade_worst_step": 1,
+              "cascade_worst_trace": 5
+            },
+            "wire": {
+              "cascade_distribution_tv": "1/2",
+              "cascade_expected_hamming": "1/2",
+              "cascade_worst_step": 1,
+              "cascade_worst_trace": 1
+            }
+          },
+          "law_support": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "upstream": {
+            "distribution_tv": "1/2",
+            "expected_hamming": "1/2",
+            "worst_step": 1,
+            "worst_trace": 1
+          }
+        },
+        {
+          "T": 6,
+          "downstreams": {
+            "latch": {
+              "cascade_distribution_tv": "1/2",
+              "cascade_expected_hamming": "3",
+              "cascade_worst_step": 1,
+              "cascade_worst_trace": 6
+            },
+            "wire": {
+              "cascade_distribution_tv": "1/2",
+              "cascade_expected_hamming": "1/2",
+              "cascade_worst_step": 1,
+              "cascade_worst_trace": 1
+            }
+          },
+          "law_support": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "upstream": {
+            "distribution_tv": "1/2",
+            "expected_hamming": "1/2",
+            "worst_step": 1,
+            "worst_trace": 1
+          }
+        }
+      ]
+    },
+    "sequential_reuse_cancellation": {
+      "component_vector_T1_biased": {
+        "distribution_tv": "1/2",
+        "expected_hamming": 1,
+        "worst_step": 1,
+        "worst_trace": 1
+      },
+      "headline": {
+        "even_stages_exact": true,
+        "m1_tv": "1/2",
+        "m2_error": 0,
+        "m2_tv": "0",
+        "odd_stages_match_component": true
+      },
+      "rows": [
+        {
+          "distribution_tv": "1/2",
+          "exact_zero_error": false,
+          "expected_hamming": "1",
+          "stages": 1,
+          "worst_step": 1,
+          "worst_trace": 1
+        },
+        {
+          "distribution_tv": "0",
+          "exact_zero_error": true,
+          "expected_hamming": "0",
+          "stages": 2,
+          "worst_step": 0,
+          "worst_trace": 0
+        },
+        {
+          "distribution_tv": "1/2",
+          "exact_zero_error": false,
+          "expected_hamming": "1",
+          "stages": 3,
+          "worst_step": 1,
+          "worst_trace": 1
+        },
+        {
+          "distribution_tv": "0",
+          "exact_zero_error": true,
+          "expected_hamming": "0",
+          "stages": 4,
+          "worst_step": 0,
+          "worst_trace": 0
+        }
+      ]
+    },
+    "true_law_stateful_failure": {
+      "headline": {
+        "T8_cascade": {
+          "distribution_tv": "1",
+          "expected_hamming": "7",
+          "worst_step": 1,
+          "worst_trace": 7
+        },
+        "T8_replacement_law_bound": 7,
+        "T8_replacement_law_bound_tight": true,
+        "T8_true_law_bound": 1,
+        "T8_tv_bound_holds": true,
+        "all_replacement_law_bounds_tight": true,
+        "first_T_true_law_bound_violated": 3
+      },
+      "machines": {
+        "downstream_base": "R_delay1 (2 states)",
+        "downstream_replacement": "R_latch01 (2 states)",
+        "upstream_base": "R_const0_unary (1 state)",
+        "upstream_replacement": "R_init1_then_zero (2 states)"
+      },
+      "rows": [
+        {
+          "A_T": 1,
+          "T": 2,
+          "bound_with_replacement_law_downstream": 1,
+          "bound_with_true_law_downstream": 1,
+          "cascade": {
+            "distribution_tv": "1",
+            "expected_hamming": "1",
+            "worst_step": 1,
+            "worst_trace": 1
+          },
+          "downstream_replacement_law": {
+            "distribution_tv": "0",
+            "expected_hamming": "0",
+            "worst_step": 0,
+            "worst_trace": 0
+          },
+          "downstream_true_law": {
+            "distribution_tv": "0",
+            "expected_hamming": "0",
+            "worst_step": 0,
+            "worst_trace": 0
+          },
+          "replacement_Q": [
+            [
+              1,
+              0
+            ]
+          ],
+          "replacement_law_bound_tight": true,
+          "true_Q": [
+            [
+              0,
+              0
+            ]
+          ],
+          "true_law_bound_violated": false,
+          "tv_bound_holds": true,
+          "upstream_worst_trace": 1
+        },
+        {
+          "A_T": 1,
+          "T": 3,
+          "bound_with_replacement_law_downstream": 2,
+          "bound_with_true_law_downstream": 1,
+          "cascade": {
+            "distribution_tv": "1",
+            "expected_hamming": "2",
+            "worst_step": 1,
+            "worst_trace": 2
+          },
+          "downstream_replacement_law": {
+            "distribution_tv": "1",
+            "expected_hamming": "1",
+            "worst_step": 1,
+            "worst_trace": 1
+          },
+          "downstream_true_law": {
+            "distribution_tv": "0",
+            "expected_hamming": "0",
+            "worst_step": 0,
+            "worst_trace": 0
+          },
+          "replacement_Q": [
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "replacement_law_bound_tight": true,
+          "true_Q": [
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "true_law_bound_violated": true,
+          "tv_bound_holds": true,
+          "upstream_worst_trace": 1
+        },
+        {
+          "A_T": 1,
+          "T": 4,
+          "bound_with_replacement_law_downstream": 3,
+          "bound_with_true_law_downstream": 1,
+          "cascade": {
+            "distribution_tv": "1",
+            "expected_hamming": "3",
+            "worst_step": 1,
+            "worst_trace": 3
+          },
+          "downstream_replacement_law": {
+            "distribution_tv": "1",
+            "expected_hamming": "2",
+            "worst_step": 1,
+            "worst_trace": 2
+          },
+          "downstream_true_law": {
+            "distribution_tv": "0",
+            "expected_hamming": "0",
+            "worst_step": 0,
+            "worst_trace": 0
+          },
+          "replacement_Q": [
+            [
+              1,
+              0,
+              0,
+              0
+            ]
+          ],
+          "replacement_law_bound_tight": true,
+          "true_Q": [
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "true_law_bound_violated": true,
+          "tv_bound_holds": true,
+          "upstream_worst_trace": 1
+        },
+        {
+          "A_T": 1,
+          "T": 5,
+          "bound_with_replacement_law_downstream": 4,
+          "bound_with_true_law_downstream": 1,
+          "cascade": {
+            "distribution_tv": "1",
+            "expected_hamming": "4",
+            "worst_step": 1,
+            "worst_trace": 4
+          },
+          "downstream_replacement_law": {
+            "distribution_tv": "1",
+            "expected_hamming": "3",
+            "worst_step": 1,
+            "worst_trace": 3
+          },
+          "downstream_true_law": {
+            "distribution_tv": "0",
+            "expected_hamming": "0",
+            "worst_step": 0,
+            "worst_trace": 0
+          },
+          "replacement_Q": [
+            [
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "replacement_law_bound_tight": true,
+          "true_Q": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "true_law_bound_violated": true,
+          "tv_bound_holds": true,
+          "upstream_worst_trace": 1
+        },
+        {
+          "A_T": 1,
+          "T": 6,
+          "bound_with_replacement_law_downstream": 5,
+          "bound_with_true_law_downstream": 1,
+          "cascade": {
+            "distribution_tv": "1",
+            "expected_hamming": "5",
+            "worst_step": 1,
+            "worst_trace": 5
+          },
+          "downstream_replacement_law": {
+            "distribution_tv": "1",
+            "expected_hamming": "4",
+            "worst_step": 1,
+            "worst_trace": 4
+          },
+          "downstream_true_law": {
+            "distribution_tv": "0",
+            "expected_hamming": "0",
+            "worst_step": 0,
+            "worst_trace": 0
+          },
+          "replacement_Q": [
+            [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "replacement_law_bound_tight": true,
+          "true_Q": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "true_law_bound_violated": true,
+          "tv_bound_holds": true,
+          "upstream_worst_trace": 1
+        },
+        {
+          "A_T": 1,
+          "T": 7,
+          "bound_with_replacement_law_downstream": 6,
+          "bound_with_true_law_downstream": 1,
+          "cascade": {
+            "distribution_tv": "1",
+            "expected_hamming": "6",
+            "worst_step": 1,
+            "worst_trace": 6
+          },
+          "downstream_replacement_law": {
+            "distribution_tv": "1",
+            "expected_hamming": "5",
+            "worst_step": 1,
+            "worst_trace": 5
+          },
+          "downstream_true_law": {
+            "distribution_tv": "0",
+            "expected_hamming": "0",
+            "worst_step": 0,
+            "worst_trace": 0
+          },
+          "replacement_Q": [
+            [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "replacement_law_bound_tight": true,
+          "true_Q": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "true_law_bound_violated": true,
+          "tv_bound_holds": true,
+          "upstream_worst_trace": 1
+        },
+        {
+          "A_T": 1,
+          "T": 8,
+          "bound_with_replacement_law_downstream": 7,
+          "bound_with_true_law_downstream": 1,
+          "cascade": {
+            "distribution_tv": "1",
+            "expected_hamming": "7",
+            "worst_step": 1,
+            "worst_trace": 7
+          },
+          "downstream_replacement_law": {
+            "distribution_tv": "1",
+            "expected_hamming": "6",
+            "worst_step": 1,
+            "worst_trace": 6
+          },
+          "downstream_true_law": {
+            "distribution_tv": "0",
+            "expected_hamming": "0",
+            "worst_step": 0,
+            "worst_trace": 0
+          },
+          "replacement_Q": [
+            [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "replacement_law_bound_tight": true,
+          "true_Q": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "true_law_bound_violated": true,
+          "tv_bound_holds": true,
+          "upstream_worst_trace": 1
+        }
+      ]
+    }
+  }
+}

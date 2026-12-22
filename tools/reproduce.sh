@@ -264,6 +264,24 @@ python3 -m experiments.round13_adv.run_all >/tmp/causal_fabric_round13_adv.log
 python3 -m experiments.round13_spec_adv.run_all >/tmp/causal_fabric_round13_spec_adv.log
 CMDS
 
+  # ---- Round 14: self-maintaining organizations in cellular spacetime (staged waves)
+  run_batch <<'CMDS'
+python3 -m experiments.round14_org_formalism.run_all >/tmp/causal_fabric_round14_org_formalism.log
+python3 -m experiments.round14_org_discovery.run_all >/tmp/causal_fabric_round14_org_discovery.log
+python3 -m experiments.round14_panel_org.run_all >/tmp/causal_fabric_round14_panel_org.log
+python3 -m experiments.round14_bench.run_all >/tmp/causal_fabric_round14_bench.log
+CMDS
+  run_batch <<'CMDS'
+python3 -m experiments.round14_perturbation.run_all >/tmp/causal_fabric_round14_perturbation.log
+python3 -m experiments.round14_reproduction.run_all >/tmp/causal_fabric_round14_reproduction.log
+python3 -m experiments.round14_sustained_org.run_all >/tmp/causal_fabric_round14_sustained_org.log
+python3 -m experiments.round14_cybernetic.run_all >/tmp/causal_fabric_round14_cybernetic.log
+CMDS
+  run_batch <<'CMDS'
+python3 -m experiments.round14_adv.run_all >/tmp/causal_fabric_round14_adv.log
+python3 -m experiments.round14_spec_adv.run_all >/tmp/causal_fabric_round14_spec_adv.log
+CMDS
+
   python3 tools/verify_manifests.py
   python3 tools/build_claims.py
 }

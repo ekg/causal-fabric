@@ -184,6 +184,18 @@ ID_PREFIX = {
     "experiments/round13_unified/claims.tsv": "R13UNIF-",
     "experiments/round13_adv/claims.tsv": "R13ADV-",
     "experiments/round13_spec_adv/claims.tsv": "R13SPECADV-",
+    "experiments/round14_org_formalism/claims.tsv": "R14FORM-",
+    "experiments/round14_org_discovery/claims.tsv": "R14DISC-",
+    "experiments/round14_panel_org/claims.tsv": "R14PANEL-",
+    "experiments/round14_bench/claims.tsv": "R14BENCH-",
+    "experiments/round14_perturbation/claims.tsv": "R14PERT-",
+    "experiments/round14_reproduction/claims.tsv": "R14REPRO-",
+    "experiments/round14_sustained_org/claims.tsv": "R14SUST-",
+    "experiments/round14_cybernetic/claims.tsv": "R14CYB-",
+    "sources/round14_claims.tsv": "R14SOURCE-",
+    "proofs/lean/round14/claims.tsv": "R14LEAN-",
+    "experiments/round14_adv/claims.tsv": "R14ADV-",
+    "experiments/round14_spec_adv/claims.tsv": "R14SPECADV-",
 }
 
 LEDGERS = [
@@ -364,6 +376,18 @@ LEDGERS = [
     "experiments/round13_unified/claims.tsv",
     "experiments/round13_adv/claims.tsv",
     "experiments/round13_spec_adv/claims.tsv",
+    "experiments/round14_org_formalism/claims.tsv",
+    "experiments/round14_org_discovery/claims.tsv",
+    "experiments/round14_panel_org/claims.tsv",
+    "experiments/round14_bench/claims.tsv",
+    "experiments/round14_perturbation/claims.tsv",
+    "experiments/round14_reproduction/claims.tsv",
+    "experiments/round14_sustained_org/claims.tsv",
+    "experiments/round14_cybernetic/claims.tsv",
+    "sources/round14_claims.tsv",
+    "proofs/lean/round14/claims.tsv",
+    "experiments/round14_adv/claims.tsv",
+    "experiments/round14_spec_adv/claims.tsv",
 ]
 
 

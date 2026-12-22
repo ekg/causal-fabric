@@ -1,0 +1,199 @@
+{
+  "command": "python3 -m experiments.round11_simulator.run_all",
+  "lane": "round11_simulator",
+  "parameters": {
+    "cost_scaling_horizons": [
+      250,
+      500,
+      1000,
+      2000
+    ],
+    "dataset_caps": {
+      "rule110": {
+        "max_events": 64,
+        "max_horizon": 2000,
+        "max_particles": 16,
+        "max_species_width": 48,
+        "min_ring_size": 448
+      },
+      "rule184_alternating": {
+        "max_events": 64,
+        "max_horizon": 2000,
+        "max_particles": 16,
+        "max_species_width": 48,
+        "min_ring_size": 32
+      },
+      "rule54": {
+        "max_events": 64,
+        "max_horizon": 2000,
+        "max_particles": 16,
+        "max_species_width": 48,
+        "min_ring_size": 64
+      }
+    },
+    "declared_configs": [
+      {
+        "N": 1960,
+        "horizon": 1000,
+        "name": "r110_free_equal_velocity"
+      },
+      {
+        "N": 1960,
+        "horizon": 400,
+        "name": "r110_annihilation_pair"
+      },
+      {
+        "N": 1960,
+        "horizon": 400,
+        "name": "r110_emergent_pair"
+      },
+      {
+        "N": 2800,
+        "horizon": 600,
+        "name": "r110_two_annihilation_pairs"
+      },
+      {
+        "N": 2800,
+        "horizon": 500,
+        "name": "r110_emergent_plus_spectator"
+      },
+      {
+        "N": 2800,
+        "horizon": 500,
+        "name": "r110_sequence_s05_s06_s01"
+      },
+      {
+        "N": 320,
+        "horizon": 60,
+        "name": "r54_annihilation_pair"
+      },
+      {
+        "N": 320,
+        "horizon": 80,
+        "name": "r54_emergent_pair"
+      },
+      {
+        "N": 320,
+        "horizon": 120,
+        "name": "r54_free_stationary_pair"
+      },
+      {
+        "N": 80,
+        "horizon": 80,
+        "name": "r184_annihilation_pair"
+      }
+    ],
+    "failure_witnesses": [
+      {
+        "N": 1960,
+        "caps": null,
+        "horizon": 100,
+        "name": "w_uncatalogued_species"
+      },
+      {
+        "N": 1960,
+        "caps": null,
+        "horizon": 200,
+        "name": "w_uncatalogued_collision"
+      },
+      {
+        "N": 1960,
+        "caps": null,
+        "horizon": 300,
+        "name": "w_unresolved_collision"
+      },
+      {
+        "N": 1960,
+        "caps": null,
+        "horizon": 300,
+        "name": "w_overlapping_collisions"
+      },
+      {
+        "N": 28,
+        "caps": {
+          "min_ring_size": 14
+        },
+        "horizon": 100,
+        "name": "w_ring_wrap_aliasing"
+      },
+      {
+        "N": 1960,
+        "caps": {
+          "max_species_width": 30
+        },
+        "horizon": 100,
+        "name": "w_cap_species_width"
+      },
+      {
+        "N": 1960,
+        "caps": null,
+        "horizon": 5000,
+        "name": "w_cap_horizon"
+      },
+      {
+        "N": 1961,
+        "caps": null,
+        "horizon": 100,
+        "name": "w_boundary_inconsistent"
+      },
+      {
+        "N": 1960,
+        "caps": null,
+        "horizon": 100,
+        "name": "w_initial_overlap"
+      }
+    ],
+    "settle_lag": {
+      "rule110": 80,
+      "rule184_alternating": 0,
+      "rule54": 1
+    },
+    "uncatalogued_contact_clearance": {
+      "rule110": 90,
+      "rule184_alternating": 42,
+      "rule54": 42
+    }
+  },
+  "results_file": "data/results.json",
+  "results_sha256": "11c38ecf3975efd85178c84cb6e12fcb34cf712136bc384d1f137c529439717e",
+  "source_sha256": {
+    "experiments/round11_simulator/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/round11_simulator/catalog.py": "9bc14e3e7c052ee3ae3fbb2846a7cfa5562c361b712172954f7def6c0634fbee",
+    "experiments/round11_simulator/claims.tsv": "0b102a5a7373e2304b8c6c38c08fa012eb11d3d18094caf553d2aa5187bac8fd",
+    "experiments/round11_simulator/core.py": "620d16a64332a978cdd604f829525360fcc57493137cc0874684d23476d1e382",
+    "experiments/round11_simulator/direct_ca.py": "375db2b108a9da1a93aab12dff7f31884809eeded7c29a87b9446e6439677bc6",
+    "experiments/round11_simulator/notes.md": "db4354c995d25663c296fc9db8bd4142123a4002906236ffa801c115ed4f3a4a",
+    "experiments/round11_simulator/run_all.py": "e1d29e107b0a1900101c8e2bf00dd9f3cd260b06b35d581e0f1f2a14e11387b0",
+    "experiments/round11_simulator/simulator.py": "9babb8edcaa19a011ffe27aa398059eb8c8fb425c84999e05982fd27962d182a",
+    "experiments/round11_simulator/trace_checker.py": "477e863a858fe7e38d85d20bf3c92dae16548bfce0010be12139051a497b58db",
+    "experiments/round11_simulator/validation.py": "2a38b6d0bcbf5df50c8952b7e9ec3079d88246706107c32fdf6b92c4533bd35c",
+    "tests/test_round11_simulator.py": "32a7fd3217987732ef2127fa2c439eb5e5e00848a61a553e17e2f6422f1f28ee"
+  },
+  "summary": {
+    "cost_scaling_all_exact": true,
+    "datasets": [
+      "rule110",
+      "rule184_alternating",
+      "rule54"
+    ],
+    "declared_config_events": 9,
+    "declared_configs": 10,
+    "declared_configs_all_exact": true,
+    "failure_witnesses": 9,
+    "failure_witnesses_all_expected": true,
+    "free_flow_checks": {
+      "rule110": 101,
+      "rule184_alternating": 2,
+      "rule54": 24
+    },
+    "free_flow_failures": {
+      "rule110": 0,
+      "rule184_alternating": 0,
+      "rule54": 0
+    },
+    "reaction_onset_matches": 556,
+    "reaction_table_entries_validated": 556,
+    "resolved_entries_verified": 346,
+    "unresolved_entries": 210
+  }
+}

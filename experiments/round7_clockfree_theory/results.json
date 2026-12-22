@@ -1,0 +1,5684 @@
+{
+  "acceptance_criteria": {
+    "all_satisfied": true,
+    "criteria": {
+      "AC1_definitions_complete": {
+        "description": "Interface process, bus composition, observation, feedback, blocking, quiescence, initial states, cost vector, explicit clock source defined.",
+        "evidence": "experiments/round7_clockfree_theory/core.py module docstrings and definitions; notes.md Section 1-3.",
+        "satisfied": true
+      },
+      "AC2_composition_theorems": {
+        "description": "Trace compositionality, enabled-event/blocking/quiescence formulas, associativity/commutativity, observation compatibility, trace congruence.",
+        "evidence": "composition checks=195, enabled-formula checks=462, associativity=True, substitutivity=True",
+        "satisfied": true
+      },
+      "AC3_collapse_theorem_exact": {
+        "description": "Unclocked open-loop interface model is exactly isomorphic to Round-6 time-invariant Mealy replacement (states/table/behavior), hence min state count = N_T and bits = b_stat.",
+        "evidence": "witness cases=18 all_ok=True; 2-state scans: h2 rows=48, h3 rows=48",
+        "satisfied": true
+      },
+      "AC4_recovery_and_cost_relation": {
+        "description": "Phase-clock region recovers free-clock optimum exactly (q states, b_free bits, sum q_t|A| entries); charged clock source has T+1 states, T entries, T events, ceil log2(T+1) bits; bare tick cannot reduce N_T; exact cost inequalities and coincidence conditions.",
+        "evidence": "explicit phase clock/source checks=True; adversarial accounting=True",
+        "satisfied": true
+      },
+      "AC5_minimal_finite_witnesses": {
+        "description": "Minimal finite witnesses exact-checked: toggle 0->1 bit; branch/single-input 1->2 bits; chain tight additive gap; product phase Tq; bit-equal/state-different; split residual; program-entry equal vs strict.",
+        "evidence": "interface BF no-smaller checks=3 all_ok=True; witness list includes toggle, branch, single_input, split_residual, bit_equal, chain T=1..16, product phase",
+        "satisfied": true
+      },
+      "AC6_bounded_exact_only": {
+        "description": "All checks are exact finite tables/integer arithmetic with explicit bounded enumeration caps; no float/randomness/asymptotic extrapolation.",
+        "evidence": "core.py/checks.py use frozensets, dicts, itertools over bounded products, ceil_log2 integer arithmetic; bounds recorded per check.",
+        "satisfied": true
+      },
+      "AC7_reproducibility_and_reporting": {
+        "description": "notes.md, claims.tsv, tests, results/manifest, branch/commit report produced.",
+        "evidence": "experiments/round7_clockfree_theory/notes.md, claims.tsv, run_all.py; tests/test_round7_clockfree_theory.py",
+        "satisfied": true
+      }
+    },
+    "details": {
+      "adversarial": {
+        "all_ok": true,
+        "bare_tick_entries": 1,
+        "bare_tick_state_bits": 0,
+        "bare_tick_states": 1,
+        "base_protocol_alphabet": 2,
+        "clock_entries": 2,
+        "clock_states": 3,
+        "no_1_state_interface": true,
+        "phase_region_alphabet": 4,
+        "toggle_free_bits": 0,
+        "toggle_stationary_bits": 1
+      },
+      "associativity": {
+        "all_ok": true,
+        "associativity_ok": true,
+        "commutativity_ok": true,
+        "flat_states": 4,
+        "flat_trace_count": 55,
+        "inner_states": 4,
+        "max_len": 4,
+        "nested_states": 4,
+        "observation_commutes_ok": true,
+        "single_component_state_isomorphism": true,
+        "swapped_states": 4
+      },
+      "blocking_quiescence_feedback": {
+        "all_ok": true,
+        "deadlock": {
+          "P_enabled": [
+            "x"
+          ],
+          "Q_enabled": [
+            "y"
+          ],
+          "each_factor_nonquiescent": true,
+          "product_enabled": [],
+          "product_quiescent": true,
+          "product_traces": [
+            []
+          ]
+        },
+        "deadlocked_loop_traces": [
+          []
+        ],
+        "feedback_blocking_deadlock_quiescent": true,
+        "handshake_expected_ok": true,
+        "handshake_feedback_traces": [
+          [],
+          [
+            "req"
+          ],
+          [
+            "req",
+            "ack"
+          ],
+          [
+            "req",
+            "ack",
+            "req"
+          ],
+          [
+            "req",
+            "ack",
+            "req",
+            "ack"
+          ]
+        ],
+        "handshake_quiescent_states": 2,
+        "handshake_state_count": 4
+      },
+      "compositionality": {
+        "all_ok": true,
+        "checks": 195,
+        "enabled_formula_checks": 462
+      },
+      "minimal_witness": {
+        "all_ok": true,
+        "negative_checks": [
+          {
+            "horizon": 2,
+            "label": "toggle_two_phase_T2_no_1_state",
+            "max_states": 1,
+            "min_states_found": null,
+            "no_smaller": true,
+            "processes_tested": 4,
+            "source": "toggle_two_phase"
+          },
+          {
+            "horizon": 2,
+            "label": "branch_hidden_phase_T2_no_<=2_state",
+            "max_states": 2,
+            "min_states_found": null,
+            "no_smaller": true,
+            "processes_tested": 6561,
+            "source": "branch_hidden_phase"
+          },
+          {
+            "horizon": 2,
+            "label": "single_input_T2_no_<=2_state",
+            "max_states": 2,
+            "min_states_found": null,
+            "no_smaller": true,
+            "processes_tested": 81,
+            "source": "single_input_three_state_witness"
+          }
+        ],
+        "phase_region_checks": [
+          {
+            "horizon": 2,
+            "label": "phase_toggle_T2_1_state_exists",
+            "max_states": 1,
+            "min_states_found": 1,
+            "processes_tested": 10,
+            "source": "toggle_two_phase"
+          },
+          {
+            "horizon": 2,
+            "label": "phase_branch_T2_no_1_state",
+            "max_states": 1,
+            "min_states_found": null,
+            "processes_tested": 256,
+            "source": "branch_hidden_phase"
+          },
+          {
+            "horizon": 2,
+            "label": "phase_single_input_T2_no_1_state",
+            "max_states": 1,
+            "min_states_found": null,
+            "processes_tested": 16,
+            "source": "single_input_three_state_witness"
+          },
+          {
+            "horizon": 3,
+            "label": "phase_chain_T3_1_state_exists",
+            "max_states": 1,
+            "min_states_found": 1,
+            "processes_tested": 42,
+            "source": "chain_T3"
+          }
+        ],
+        "phase_region_ok": true,
+        "positive_checks": [
+          {
+            "expected_states": 2,
+            "horizon": 2,
+            "source": "toggle_two_phase",
+            "states": 2,
+            "valid": true
+          },
+          {
+            "expected_states": 3,
+            "horizon": 2,
+            "source": "branch_hidden_phase",
+            "states": 3,
+            "valid": true
+          },
+          {
+            "expected_states": 3,
+            "horizon": 2,
+            "source": "single_input_three_state_witness",
+            "states": 3,
+            "valid": true
+          }
+        ]
+      },
+      "phase_source": {
+        "all_ok": true,
+        "constructions": [
+          {
+            "declared_alphabet_size": 2,
+            "equals_T_plus_1": true,
+            "horizon": 2,
+            "state_bits": 2,
+            "states_le_h": 3,
+            "table_entries": 2
+          },
+          {
+            "declared_alphabet_size": 3,
+            "equals_T_plus_1": true,
+            "horizon": 3,
+            "state_bits": 2,
+            "states_le_h": 4,
+            "table_entries": 3
+          },
+          {
+            "declared_alphabet_size": 4,
+            "equals_T_plus_1": true,
+            "horizon": 4,
+            "state_bits": 3,
+            "states_le_h": 5,
+            "table_entries": 4
+          }
+        ],
+        "searches": [
+          {
+            "horizon": 2,
+            "max_states_searched": 2,
+            "min_states_found": null,
+            "no_smaller_than_T_plus_1": true,
+            "processes_tested": 5
+          },
+          {
+            "horizon": 3,
+            "max_states_searched": 3,
+            "min_states_found": null,
+            "no_smaller_than_T_plus_1": true,
+            "processes_tested": 36
+          }
+        ]
+      },
+      "scan_h2": {
+        "all_ok": true,
+        "rows": 48
+      },
+      "scan_h3": {
+        "all_ok": true,
+        "rows": 48
+      },
+      "substitutivity": {
+        "all_ok": true,
+        "component_trace_equal": true,
+        "observed_equal": true,
+        "product_trace_equal": true,
+        "state_counts": [
+          2,
+          1,
+          4,
+          2
+        ]
+      },
+      "witness_case_count": 18
+    }
+  },
+  "associativity": {
+    "all_ok": true,
+    "associativity_ok": true,
+    "commutativity_ok": true,
+    "flat_states": 4,
+    "flat_trace_count": 55,
+    "inner_states": 4,
+    "max_len": 4,
+    "nested_states": 4,
+    "observation_commutes_ok": true,
+    "single_component_state_isomorphism": true,
+    "swapped_states": 4
+  },
+  "blocking_quiescence_feedback": {
+    "all_ok": true,
+    "deadlock": {
+      "P_enabled": [
+        "x"
+      ],
+      "Q_enabled": [
+        "y"
+      ],
+      "each_factor_nonquiescent": true,
+      "product_enabled": [],
+      "product_quiescent": true,
+      "product_traces": [
+        []
+      ]
+    },
+    "deadlocked_loop_traces": [
+      []
+    ],
+    "feedback_blocking_deadlock_quiescent": true,
+    "handshake_expected_ok": true,
+    "handshake_feedback_traces": [
+      [],
+      [
+        "req"
+      ],
+      [
+        "req",
+        "ack"
+      ],
+      [
+        "req",
+        "ack",
+        "req"
+      ],
+      [
+        "req",
+        "ack",
+        "req",
+        "ack"
+      ]
+    ],
+    "handshake_quiescent_states": 2,
+    "handshake_state_count": 4
+  },
+  "bounded_scans": {
+    "two_state_one_input_horizon2": {
+      "all_ok": true,
+      "failures": [],
+      "gap_distribution": {
+        "bit_gap=0,state_gap=0,N=1,q=1,table_coincide=False": 32,
+        "bit_gap=0,state_gap=0,N=2,q=2,table_coincide=False": 8,
+        "bit_gap=1,state_gap=1,N=2,q=1,table_coincide=True": 8
+      },
+      "horizon": 2,
+      "rows": 48
+    },
+    "two_state_one_input_horizon3": {
+      "all_ok": true,
+      "failures": [],
+      "gap_distribution": {
+        "bit_gap=0,state_gap=0,N=1,q=1,table_coincide=False": 32,
+        "bit_gap=0,state_gap=0,N=2,q=2,table_coincide=False": 8,
+        "bit_gap=1,state_gap=1,N=2,q=1,table_coincide=False": 8
+      },
+      "horizon": 3,
+      "rows": 48
+    }
+  },
+  "compositionality": {
+    "all_ok": true,
+    "blocking_monotone_checks": 924,
+    "blocking_monotone_failure_count": 0,
+    "composition_checks": 195,
+    "enabled_formula_checks": 462,
+    "enabled_formula_mismatch_count": 0,
+    "max_len": 3,
+    "process_count": 85,
+    "trace_mismatch_count": 0,
+    "trace_mismatches": []
+  },
+  "lane": "round7-lane1-clockfree-theory",
+  "minimal_witness_checks": {
+    "all_ok": true,
+    "negative_checks": [
+      {
+        "horizon": 2,
+        "label": "toggle_two_phase_T2_no_1_state",
+        "max_states": 1,
+        "min_states_found": null,
+        "no_smaller": true,
+        "processes_tested": 4,
+        "source": "toggle_two_phase"
+      },
+      {
+        "horizon": 2,
+        "label": "branch_hidden_phase_T2_no_<=2_state",
+        "max_states": 2,
+        "min_states_found": null,
+        "no_smaller": true,
+        "processes_tested": 6561,
+        "source": "branch_hidden_phase"
+      },
+      {
+        "horizon": 2,
+        "label": "single_input_T2_no_<=2_state",
+        "max_states": 2,
+        "min_states_found": null,
+        "no_smaller": true,
+        "processes_tested": 81,
+        "source": "single_input_three_state_witness"
+      }
+    ],
+    "phase_region_checks": [
+      {
+        "horizon": 2,
+        "label": "phase_toggle_T2_1_state_exists",
+        "max_states": 1,
+        "min_states_found": 1,
+        "processes_tested": 10,
+        "source": "toggle_two_phase"
+      },
+      {
+        "horizon": 2,
+        "label": "phase_branch_T2_no_1_state",
+        "max_states": 1,
+        "min_states_found": null,
+        "processes_tested": 256,
+        "source": "branch_hidden_phase"
+      },
+      {
+        "horizon": 2,
+        "label": "phase_single_input_T2_no_1_state",
+        "max_states": 1,
+        "min_states_found": null,
+        "processes_tested": 16,
+        "source": "single_input_three_state_witness"
+      },
+      {
+        "horizon": 3,
+        "label": "phase_chain_T3_1_state_exists",
+        "max_states": 1,
+        "min_states_found": 1,
+        "processes_tested": 42,
+        "source": "chain_T3"
+      }
+    ],
+    "phase_region_ok": true,
+    "positive_checks": [
+      {
+        "expected_states": 2,
+        "horizon": 2,
+        "source": "toggle_two_phase",
+        "states": 2,
+        "valid": true
+      },
+      {
+        "expected_states": 3,
+        "horizon": 2,
+        "source": "branch_hidden_phase",
+        "states": 3,
+        "valid": true
+      },
+      {
+        "expected_states": 3,
+        "horizon": 2,
+        "source": "single_input_three_state_witness",
+        "states": 3,
+        "valid": true
+      }
+    ]
+  },
+  "model": {
+    "clock": "explicit phase source process emitting ('phase', t) for t=0..T-1 then quiescent, charged T+1 states, T entries, T events, ceil(log2(T+1)) state bits",
+    "composition": "synchronous bus composition with partial event projections; blocking when a projected local event is undefined; quiescence when no global bus event is enabled",
+    "cost_vector": [
+      "states_le_h",
+      "state_bits",
+      "table_entries",
+      "declared_alphabet_size",
+      "used_event_count",
+      "port_count"
+    ],
+    "feedback": "event wiring/sharing on the bus (cyclic buses allowed); no implicit clock",
+    "observation": "projection of global traces to declared observable events/labels; internal events hidden without state change",
+    "region": "time-invariant deterministic interface process (states, initial set, declared port-event alphabet, partial transition)"
+  },
+  "phase_source_checks": {
+    "all_ok": true,
+    "constructions": [
+      {
+        "declared_alphabet_size": 2,
+        "equals_T_plus_1": true,
+        "horizon": 2,
+        "state_bits": 2,
+        "states_le_h": 3,
+        "table_entries": 2
+      },
+      {
+        "declared_alphabet_size": 3,
+        "equals_T_plus_1": true,
+        "horizon": 3,
+        "state_bits": 2,
+        "states_le_h": 4,
+        "table_entries": 3
+      },
+      {
+        "declared_alphabet_size": 4,
+        "equals_T_plus_1": true,
+        "horizon": 4,
+        "state_bits": 3,
+        "states_le_h": 5,
+        "table_entries": 4
+      }
+    ],
+    "searches": [
+      {
+        "horizon": 2,
+        "max_states_searched": 2,
+        "min_states_found": null,
+        "no_smaller_than_T_plus_1": true,
+        "processes_tested": 5
+      },
+      {
+        "horizon": 3,
+        "max_states_searched": 3,
+        "min_states_found": null,
+        "no_smaller_than_T_plus_1": true,
+        "processes_tested": 36
+      }
+    ]
+  },
+  "status_labels": [
+    "proved",
+    "independently reproduced",
+    "conjectural",
+    "refuted"
+  ],
+  "substitutivity": {
+    "all_ok": true,
+    "component_trace_equal": true,
+    "observed_equal": true,
+    "product_trace_equal": true,
+    "state_counts": [
+      2,
+      1,
+      4,
+      2
+    ]
+  },
+  "theorems": {
+    "T1_trace_compositionality": "Tr(compose(P_i)) = {w in E* : pi_i(w) in Tr(P_i) for all i}",
+    "T2_blocking_quiescence": "En(product state) = {e in E : for all projecting i, pi_i(e) in En_i(s_i)}; product quiescent iff intersection empty; composition only removes enabled events",
+    "T3_trace_congruence": "equality of truncated trace languages is a congruence for bus composition and observation, hence local minimization is contextually sound",
+    "T4_collapse": "unclocked open-loop interface model is exactly isomorphic to Round-6 time-invariant Mealy replacement: min states N_T, min bits b_stat, min entries N_T*|A|, min alphabet |A|*|B|",
+    "T5_recovery": "explicit phase-clock region has exact min states q=max_t q_t, bits b_free, entries sum_{t<T} q_t*|A| (free-clock optimum); explicit clock adds charged source cost; bare tick does not reduce N_T",
+    "T6_cost_relations": "q<=N_T<=sum_{t<T}q_t<=T*q; b_free<=b_stat<=b_free+ceil(log2 T); b_free+ceil(log2(T+1))>=b_stat; sum_{t<T}q_t+1>=N_T; stationary entries N_T*|A| <= layered entries sum_{t<T}q_t*|A|; equality conditions stated"
+  },
+  "witness_reports": {
+    "all_ok": true,
+    "case_count": 18,
+    "cases": [
+      {
+        "all_relations_ok": true,
+        "coincidence": {
+          "state_bits_coincide": false,
+          "state_counts_coincide": false,
+          "table_entries_coincide": true
+        },
+        "deltas": {
+          "explicit_separate_minus_stationary_bits": 1,
+          "joint_phase_minus_stationary_states": 1,
+          "stationary_minus_free_bits": 1,
+          "stationary_minus_layered_table_entries": 0
+        },
+        "explicit_phase_clock": {
+          "clock": {
+            "declared_alphabet_size": 2,
+            "horizon": 2,
+            "port_count": 1,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1
+            ],
+            "state_bits": 2,
+            "states_le_h": 3,
+            "states_lt_h": 2,
+            "table_entries": 2,
+            "total_transition_entries": 2,
+            "used_event_count": 2
+          },
+          "environment": {
+            "declared_alphabet_size": 1,
+            "horizon": 2,
+            "port_count": 1,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1
+            ],
+            "state_bits": 2,
+            "states_le_h": 3,
+            "states_lt_h": 2,
+            "table_entries": 2,
+            "total_transition_entries": 2,
+            "used_event_count": 1
+          },
+          "joint": {
+            "declared_alphabet_size": 4,
+            "horizon": 2,
+            "port_count": 3,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1
+            ],
+            "state_bits": 2,
+            "states_le_h": 3,
+            "states_lt_h": 2,
+            "table_entries": 2,
+            "total_transition_entries": 4,
+            "used_event_count": 2
+          },
+          "region": {
+            "declared_alphabet_size": 4,
+            "horizon": 2,
+            "port_count": 3,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1
+            ],
+            "state_bits": 0,
+            "states_le_h": 1,
+            "states_lt_h": 1,
+            "table_entries": 2,
+            "total_transition_entries": 2,
+            "used_event_count": 2
+          },
+          "separate_state_bits": 2,
+          "separate_states": 4,
+          "separate_table_entries": 4
+        },
+        "free_clock": {
+          "clock_cost": 0,
+          "protocol_alphabet_size": 2,
+          "q": 1,
+          "q_t_counts": [
+            1,
+            1,
+            1
+          ],
+          "state_bits": 0,
+          "state_count": 1,
+          "table_entries": 2
+        },
+        "horizon": 2,
+        "n_inputs": 1,
+        "n_outputs": 2,
+        "name": "toggle_two_phase",
+        "no_clock": {
+          "environment": {
+            "declared_alphabet_size": 1,
+            "horizon": 2,
+            "port_count": 1,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1
+            ],
+            "state_bits": 2,
+            "states_le_h": 3,
+            "states_lt_h": 2,
+            "table_entries": 2,
+            "total_transition_entries": 2,
+            "used_event_count": 1
+          },
+          "joint": {
+            "declared_alphabet_size": 2,
+            "horizon": 2,
+            "port_count": 2,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1
+            ],
+            "state_bits": 2,
+            "states_le_h": 3,
+            "states_lt_h": 2,
+            "table_entries": 2,
+            "total_transition_entries": 4,
+            "used_event_count": 2
+          },
+          "region": {
+            "declared_alphabet_size": 2,
+            "horizon": 2,
+            "port_count": 2,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1
+            ],
+            "state_bits": 1,
+            "states_le_h": 2,
+            "states_lt_h": 2,
+            "table_entries": 2,
+            "total_transition_entries": 2,
+            "used_event_count": 2
+          },
+          "state_bits": 1,
+          "state_count": 2,
+          "table_entries": 2
+        },
+        "phase_system": {
+          "per_initial": [
+            {
+              "expected_trace_count": 3,
+              "initial_vector": [
+                0,
+                0,
+                0
+              ],
+              "observed_trace_count": 3,
+              "phases_ok": true,
+              "quiescent_at_horizon": true,
+              "source_initial": "0",
+              "valid": true
+            }
+          ],
+          "q": 1,
+          "q_t_counts": [
+            1,
+            1
+          ]
+        },
+        "relations": {
+          "clock_alphabet_eq_T": true,
+          "clock_bits_eq_ceil_log2_T_plus_1": true,
+          "clock_entries_eq_T": true,
+          "clock_states_eq_T_plus_1": true,
+          "joint_phase_bits_eq_ceil_log2_sum_plus_1": true,
+          "joint_phase_bits_ge_stat": true,
+          "joint_phase_entries_eq_layered": true,
+          "joint_phase_states_eq_sum_plus_1": true,
+          "phase_region_bits_eq_free": true,
+          "phase_region_entries_eq_layered": true,
+          "phase_region_layers_match_q_t": true,
+          "phase_region_states_eq_q": true,
+          "phase_valid": true,
+          "round6_bit_bounds": true,
+          "round6_bounds": true,
+          "separate_bits_ge_stat": true,
+          "separate_entries_ge_stationary": true,
+          "stationary_entries_le_layered": true,
+          "unclocked_region_bits_eq_stat": true,
+          "unclocked_region_entries_eq_N_A": true,
+          "unclocked_region_states_eq_N": true,
+          "unclocked_valid": true,
+          "witness_reach_le_equals_N": true,
+          "witness_reach_lt_equals_N": true
+        },
+        "round6": {
+          "bit_gap": 1,
+          "bounds_ok": true,
+          "class_counts": [
+            1,
+            1,
+            1
+          ],
+          "congruence_ok": true,
+          "free_bits": 0,
+          "layered_nonterminal_nodes": 2,
+          "min_stationary_states": 2,
+          "q": 1,
+          "source_reachable_states": 2,
+          "state_gap": 1,
+          "stationary_bits": 1,
+          "witness_reach_le": 2,
+          "witness_reach_lt": 2
+        },
+        "source_states": 2,
+        "unclocked_system": {
+          "per_initial": [
+            {
+              "expected_trace_count": 3,
+              "initial_vector": [
+                0,
+                0
+              ],
+              "observed_trace_count": 3,
+              "quiescent_at_horizon": true,
+              "source_initial": "0",
+              "valid": true
+            }
+          ],
+          "verification": {
+            "alphabet_ok": true,
+            "horizon": 2,
+            "initial_map": {
+              "0": 0
+            },
+            "states_checked": 2,
+            "valid": true
+          }
+        },
+        "witness_machine": {
+          "initial_map": {
+            "0": 0
+          },
+          "name": "toggle_two_phase/stationary-min-2",
+          "states": 2
+        }
+      },
+      {
+        "all_relations_ok": true,
+        "coincidence": {
+          "state_bits_coincide": false,
+          "state_counts_coincide": false,
+          "table_entries_coincide": false
+        },
+        "deltas": {
+          "explicit_separate_minus_stationary_bits": 1,
+          "joint_phase_minus_stationary_states": 2,
+          "stationary_minus_free_bits": 1,
+          "stationary_minus_layered_table_entries": -1
+        },
+        "explicit_phase_clock": {
+          "clock": {
+            "declared_alphabet_size": 3,
+            "horizon": 3,
+            "port_count": 1,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "state_bits": 2,
+            "states_le_h": 4,
+            "states_lt_h": 3,
+            "table_entries": 3,
+            "total_transition_entries": 3,
+            "used_event_count": 3
+          },
+          "environment": {
+            "declared_alphabet_size": 1,
+            "horizon": 3,
+            "port_count": 1,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "state_bits": 2,
+            "states_le_h": 4,
+            "states_lt_h": 3,
+            "table_entries": 3,
+            "total_transition_entries": 3,
+            "used_event_count": 1
+          },
+          "joint": {
+            "declared_alphabet_size": 6,
+            "horizon": 3,
+            "port_count": 3,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "state_bits": 2,
+            "states_le_h": 4,
+            "states_lt_h": 3,
+            "table_entries": 3,
+            "total_transition_entries": 9,
+            "used_event_count": 3
+          },
+          "region": {
+            "declared_alphabet_size": 6,
+            "horizon": 3,
+            "port_count": 3,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "state_bits": 0,
+            "states_le_h": 1,
+            "states_lt_h": 1,
+            "table_entries": 3,
+            "total_transition_entries": 3,
+            "used_event_count": 3
+          },
+          "separate_state_bits": 2,
+          "separate_states": 5,
+          "separate_table_entries": 6
+        },
+        "free_clock": {
+          "clock_cost": 0,
+          "protocol_alphabet_size": 2,
+          "q": 1,
+          "q_t_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "state_bits": 0,
+          "state_count": 1,
+          "table_entries": 3
+        },
+        "horizon": 3,
+        "n_inputs": 1,
+        "n_outputs": 2,
+        "name": "toggle_two_phase",
+        "no_clock": {
+          "environment": {
+            "declared_alphabet_size": 1,
+            "horizon": 3,
+            "port_count": 1,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "state_bits": 2,
+            "states_le_h": 4,
+            "states_lt_h": 3,
+            "table_entries": 3,
+            "total_transition_entries": 3,
+            "used_event_count": 1
+          },
+          "joint": {
+            "declared_alphabet_size": 2,
+            "horizon": 3,
+            "port_count": 2,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "state_bits": 2,
+            "states_le_h": 4,
+            "states_lt_h": 3,
+            "table_entries": 3,
+            "total_transition_entries": 6,
+            "used_event_count": 2
+          },
+          "region": {
+            "declared_alphabet_size": 2,
+            "horizon": 3,
+            "port_count": 2,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "state_bits": 1,
+            "states_le_h": 2,
+            "states_lt_h": 2,
+            "table_entries": 2,
+            "total_transition_entries": 2,
+            "used_event_count": 2
+          },
+          "state_bits": 1,
+          "state_count": 2,
+          "table_entries": 2
+        },
+        "phase_system": {
+          "per_initial": [
+            {
+              "expected_trace_count": 4,
+              "initial_vector": [
+                0,
+                0,
+                0
+              ],
+              "observed_trace_count": 4,
+              "phases_ok": true,
+              "quiescent_at_horizon": true,
+              "source_initial": "0",
+              "valid": true
+            }
+          ],
+          "q": 1,
+          "q_t_counts": [
+            1,
+            1,
+            1
+          ]
+        },
+        "relations": {
+          "clock_alphabet_eq_T": true,
+          "clock_bits_eq_ceil_log2_T_plus_1": true,
+          "clock_entries_eq_T": true,
+          "clock_states_eq_T_plus_1": true,
+          "joint_phase_bits_eq_ceil_log2_sum_plus_1": true,
+          "joint_phase_bits_ge_stat": true,
+          "joint_phase_entries_eq_layered": true,
+          "joint_phase_states_eq_sum_plus_1": true,
+          "phase_region_bits_eq_free": true,
+          "phase_region_entries_eq_layered": true,
+          "phase_region_layers_match_q_t": true,
+          "phase_region_states_eq_q": true,
+          "phase_valid": true,
+          "round6_bit_bounds": true,
+          "round6_bounds": true,
+          "separate_bits_ge_stat": true,
+          "separate_entries_ge_stationary": true,
+          "stationary_entries_le_layered": true,
+          "unclocked_region_bits_eq_stat": true,
+          "unclocked_region_entries_eq_N_A": true,
+          "unclocked_region_states_eq_N": true,
+          "unclocked_valid": true,
+          "witness_reach_le_equals_N": true,
+          "witness_reach_lt_equals_N": true
+        },
+        "round6": {
+          "bit_gap": 1,
+          "bounds_ok": true,
+          "class_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "congruence_ok": true,
+          "free_bits": 0,
+          "layered_nonterminal_nodes": 3,
+          "min_stationary_states": 2,
+          "q": 1,
+          "source_reachable_states": 2,
+          "state_gap": 1,
+          "stationary_bits": 1,
+          "witness_reach_le": 2,
+          "witness_reach_lt": 2
+        },
+        "source_states": 2,
+        "unclocked_system": {
+          "per_initial": [
+            {
+              "expected_trace_count": 4,
+              "initial_vector": [
+                0,
+                0
+              ],
+              "observed_trace_count": 4,
+              "quiescent_at_horizon": true,
+              "source_initial": "0",
+              "valid": true
+            }
+          ],
+          "verification": {
+            "alphabet_ok": true,
+            "horizon": 3,
+            "initial_map": {
+              "0": 0
+            },
+            "states_checked": 3,
+            "valid": true
+          }
+        },
+        "witness_machine": {
+          "initial_map": {
+            "0": 0
+          },
+          "name": "toggle_two_phase/stationary-min-3",
+          "states": 2
+        }
+      },
+      {
+        "all_relations_ok": true,
+        "coincidence": {
+          "state_bits_coincide": false,
+          "state_counts_coincide": false,
+          "table_entries_coincide": true
+        },
+        "deltas": {
+          "explicit_separate_minus_stationary_bits": 1,
+          "joint_phase_minus_stationary_states": 1,
+          "stationary_minus_free_bits": 1,
+          "stationary_minus_layered_table_entries": 0
+        },
+        "explicit_phase_clock": {
+          "clock": {
+            "declared_alphabet_size": 2,
+            "horizon": 2,
+            "port_count": 1,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1
+            ],
+            "state_bits": 2,
+            "states_le_h": 3,
+            "states_lt_h": 2,
+            "table_entries": 2,
+            "total_transition_entries": 2,
+            "used_event_count": 2
+          },
+          "environment": {
+            "declared_alphabet_size": 2,
+            "horizon": 2,
+            "port_count": 1,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1
+            ],
+            "state_bits": 2,
+            "states_le_h": 3,
+            "states_lt_h": 2,
+            "table_entries": 4,
+            "total_transition_entries": 4,
+            "used_event_count": 2
+          },
+          "joint": {
+            "declared_alphabet_size": 8,
+            "horizon": 2,
+            "port_count": 3,
+            "reachable_counts_by_length": [
+              1,
+              2,
+              1
+            ],
+            "state_bits": 2,
+            "states_le_h": 4,
+            "states_lt_h": 3,
+            "table_entries": 6,
+            "total_transition_entries": 12,
+            "used_event_count": 6
+          },
+          "region": {
+            "declared_alphabet_size": 8,
+            "horizon": 2,
+            "port_count": 3,
+            "reachable_counts_by_length": [
+              1,
+              2,
+              1
+            ],
+            "state_bits": 1,
+            "states_le_h": 2,
+            "states_lt_h": 2,
+            "table_entries": 6,
+            "total_transition_entries": 6,
+            "used_event_count": 6
+          },
+          "separate_state_bits": 3,
+          "separate_states": 5,
+          "separate_table_entries": 8
+        },
+        "free_clock": {
+          "clock_cost": 0,
+          "protocol_alphabet_size": 4,
+          "q": 2,
+          "q_t_counts": [
+            1,
+            2,
+            1
+          ],
+          "state_bits": 1,
+          "state_count": 2,
+          "table_entries": 6
+        },
+        "horizon": 2,
+        "n_inputs": 2,
+        "n_outputs": 2,
+        "name": "branch_hidden_phase",
+        "no_clock": {
+          "environment": {
+            "declared_alphabet_size": 2,
+            "horizon": 2,
+            "port_count": 1,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1
+            ],
+            "state_bits": 2,
+            "states_le_h": 3,
+            "states_lt_h": 2,
+            "table_entries": 4,
+            "total_transition_entries": 4,
+            "used_event_count": 2
+          },
+          "joint": {
+            "declared_alphabet_size": 4,
+            "horizon": 2,
+            "port_count": 2,
+            "reachable_counts_by_length": [
+              1,
+              2,
+              2
+            ],
+            "state_bits": 3,
+            "states_le_h": 5,
+            "states_lt_h": 3,
+            "table_entries": 6,
+            "total_transition_entries": 12,
+            "used_event_count": 4
+          },
+          "region": {
+            "declared_alphabet_size": 4,
+            "horizon": 2,
+            "port_count": 2,
+            "reachable_counts_by_length": [
+              1,
+              2,
+              2
+            ],
+            "state_bits": 2,
+            "states_le_h": 3,
+            "states_lt_h": 3,
+            "table_entries": 6,
+            "total_transition_entries": 6,
+            "used_event_count": 4
+          },
+          "state_bits": 2,
+          "state_count": 3,
+          "table_entries": 6
+        },
+        "phase_system": {
+          "per_initial": [
+            {
+              "expected_trace_count": 7,
+              "initial_vector": [
+                0,
+                0,
+                0
+              ],
+              "observed_trace_count": 7,
+              "phases_ok": true,
+              "quiescent_at_horizon": true,
+              "source_initial": "0",
+              "valid": true
+            }
+          ],
+          "q": 2,
+          "q_t_counts": [
+            1,
+            2
+          ]
+        },
+        "relations": {
+          "clock_alphabet_eq_T": true,
+          "clock_bits_eq_ceil_log2_T_plus_1": true,
+          "clock_entries_eq_T": true,
+          "clock_states_eq_T_plus_1": true,
+          "joint_phase_bits_eq_ceil_log2_sum_plus_1": true,
+          "joint_phase_bits_ge_stat": true,
+          "joint_phase_entries_eq_layered": true,
+          "joint_phase_states_eq_sum_plus_1": true,
+          "phase_region_bits_eq_free": true,
+          "phase_region_entries_eq_layered": true,
+          "phase_region_layers_match_q_t": true,
+          "phase_region_states_eq_q": true,
+          "phase_valid": true,
+          "round6_bit_bounds": true,
+          "round6_bounds": true,
+          "separate_bits_ge_stat": true,
+          "separate_entries_ge_stationary": true,
+          "stationary_entries_le_layered": true,
+          "unclocked_region_bits_eq_stat": true,
+          "unclocked_region_entries_eq_N_A": true,
+          "unclocked_region_states_eq_N": true,
+          "unclocked_valid": true,
+          "witness_reach_le_equals_N": true,
+          "witness_reach_lt_equals_N": true
+        },
+        "round6": {
+          "bit_gap": 1,
+          "bounds_ok": true,
+          "class_counts": [
+            1,
+            2,
+            1
+          ],
+          "congruence_ok": true,
+          "free_bits": 1,
+          "layered_nonterminal_nodes": 3,
+          "min_stationary_states": 3,
+          "q": 2,
+          "source_reachable_states": 3,
+          "state_gap": 1,
+          "stationary_bits": 2,
+          "witness_reach_le": 3,
+          "witness_reach_lt": 3
+        },
+        "source_states": 3,
+        "unclocked_system": {
+          "per_initial": [
+            {
+              "expected_trace_count": 7,
+              "initial_vector": [
+                0,
+                0
+              ],
+              "observed_trace_count": 7,
+              "quiescent_at_horizon": true,
+              "source_initial": "0",
+              "valid": true
+            }
+          ],
+          "verification": {
+            "alphabet_ok": true,
+            "horizon": 2,
+            "initial_map": {
+              "0": 0
+            },
+            "states_checked": 3,
+            "valid": true
+          }
+        },
+        "witness_machine": {
+          "initial_map": {
+            "0": 0
+          },
+          "name": "branch_hidden_phase/stationary-min-2",
+          "states": 3
+        }
+      },
+      {
+        "all_relations_ok": true,
+        "coincidence": {
+          "state_bits_coincide": false,
+          "state_counts_coincide": false,
+          "table_entries_coincide": false
+        },
+        "deltas": {
+          "explicit_separate_minus_stationary_bits": 1,
+          "joint_phase_minus_stationary_states": 3,
+          "stationary_minus_free_bits": 1,
+          "stationary_minus_layered_table_entries": -4
+        },
+        "explicit_phase_clock": {
+          "clock": {
+            "declared_alphabet_size": 3,
+            "horizon": 3,
+            "port_count": 1,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "state_bits": 2,
+            "states_le_h": 4,
+            "states_lt_h": 3,
+            "table_entries": 3,
+            "total_transition_entries": 3,
+            "used_event_count": 3
+          },
+          "environment": {
+            "declared_alphabet_size": 2,
+            "horizon": 3,
+            "port_count": 1,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "state_bits": 2,
+            "states_le_h": 4,
+            "states_lt_h": 3,
+            "table_entries": 6,
+            "total_transition_entries": 6,
+            "used_event_count": 2
+          },
+          "joint": {
+            "declared_alphabet_size": 12,
+            "horizon": 3,
+            "port_count": 3,
+            "reachable_counts_by_length": [
+              1,
+              2,
+              2,
+              1
+            ],
+            "state_bits": 3,
+            "states_le_h": 6,
+            "states_lt_h": 5,
+            "table_entries": 10,
+            "total_transition_entries": 30,
+            "used_event_count": 10
+          },
+          "region": {
+            "declared_alphabet_size": 12,
+            "horizon": 3,
+            "port_count": 3,
+            "reachable_counts_by_length": [
+              1,
+              2,
+              2,
+              1
+            ],
+            "state_bits": 1,
+            "states_le_h": 2,
+            "states_lt_h": 2,
+            "table_entries": 10,
+            "total_transition_entries": 10,
+            "used_event_count": 10
+          },
+          "separate_state_bits": 3,
+          "separate_states": 6,
+          "separate_table_entries": 13
+        },
+        "free_clock": {
+          "clock_cost": 0,
+          "protocol_alphabet_size": 4,
+          "q": 2,
+          "q_t_counts": [
+            1,
+            2,
+            2,
+            1
+          ],
+          "state_bits": 1,
+          "state_count": 2,
+          "table_entries": 10
+        },
+        "horizon": 3,
+        "n_inputs": 2,
+        "n_outputs": 2,
+        "name": "branch_hidden_phase",
+        "no_clock": {
+          "environment": {
+            "declared_alphabet_size": 2,
+            "horizon": 3,
+            "port_count": 1,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "state_bits": 2,
+            "states_le_h": 4,
+            "states_lt_h": 3,
+            "table_entries": 6,
+            "total_transition_entries": 6,
+            "used_event_count": 2
+          },
+          "joint": {
+            "declared_alphabet_size": 4,
+            "horizon": 3,
+            "port_count": 2,
+            "reachable_counts_by_length": [
+              1,
+              2,
+              2,
+              2
+            ],
+            "state_bits": 3,
+            "states_le_h": 7,
+            "states_lt_h": 5,
+            "table_entries": 10,
+            "total_transition_entries": 18,
+            "used_event_count": 4
+          },
+          "region": {
+            "declared_alphabet_size": 4,
+            "horizon": 3,
+            "port_count": 2,
+            "reachable_counts_by_length": [
+              1,
+              2,
+              2,
+              2
+            ],
+            "state_bits": 2,
+            "states_le_h": 3,
+            "states_lt_h": 3,
+            "table_entries": 6,
+            "total_transition_entries": 6,
+            "used_event_count": 4
+          },
+          "state_bits": 2,
+          "state_count": 3,
+          "table_entries": 6
+        },
+        "phase_system": {
+          "per_initial": [
+            {
+              "expected_trace_count": 15,
+              "initial_vector": [
+                0,
+                0,
+                0
+              ],
+              "observed_trace_count": 15,
+              "phases_ok": true,
+              "quiescent_at_horizon": true,
+              "source_initial": "0",
+              "valid": true
+            }
+          ],
+          "q": 2,
+          "q_t_counts": [
+            1,
+            2,
+            2
+          ]
+        },
+        "relations": {
+          "clock_alphabet_eq_T": true,
+          "clock_bits_eq_ceil_log2_T_plus_1": true,
+          "clock_entries_eq_T": true,
+          "clock_states_eq_T_plus_1": true,
+          "joint_phase_bits_eq_ceil_log2_sum_plus_1": true,
+          "joint_phase_bits_ge_stat": true,
+          "joint_phase_entries_eq_layered": true,
+          "joint_phase_states_eq_sum_plus_1": true,
+          "phase_region_bits_eq_free": true,
+          "phase_region_entries_eq_layered": true,
+          "phase_region_layers_match_q_t": true,
+          "phase_region_states_eq_q": true,
+          "phase_valid": true,
+          "round6_bit_bounds": true,
+          "round6_bounds": true,
+          "separate_bits_ge_stat": true,
+          "separate_entries_ge_stationary": true,
+          "stationary_entries_le_layered": true,
+          "unclocked_region_bits_eq_stat": true,
+          "unclocked_region_entries_eq_N_A": true,
+          "unclocked_region_states_eq_N": true,
+          "unclocked_valid": true,
+          "witness_reach_le_equals_N": true,
+          "witness_reach_lt_equals_N": true
+        },
+        "round6": {
+          "bit_gap": 1,
+          "bounds_ok": true,
+          "class_counts": [
+            1,
+            2,
+            2,
+            1
+          ],
+          "congruence_ok": true,
+          "free_bits": 1,
+          "layered_nonterminal_nodes": 5,
+          "min_stationary_states": 3,
+          "q": 2,
+          "source_reachable_states": 3,
+          "state_gap": 1,
+          "stationary_bits": 2,
+          "witness_reach_le": 3,
+          "witness_reach_lt": 3
+        },
+        "source_states": 3,
+        "unclocked_system": {
+          "per_initial": [
+            {
+              "expected_trace_count": 15,
+              "initial_vector": [
+                0,
+                0
+              ],
+              "observed_trace_count": 15,
+              "quiescent_at_horizon": true,
+              "source_initial": "0",
+              "valid": true
+            }
+          ],
+          "verification": {
+            "alphabet_ok": true,
+            "horizon": 3,
+            "initial_map": {
+              "0": 0
+            },
+            "states_checked": 5,
+            "valid": true
+          }
+        },
+        "witness_machine": {
+          "initial_map": {
+            "0": 0
+          },
+          "name": "branch_hidden_phase/stationary-min-3",
+          "states": 3
+        }
+      },
+      {
+        "all_relations_ok": true,
+        "coincidence": {
+          "state_bits_coincide": false,
+          "state_counts_coincide": false,
+          "table_entries_coincide": false
+        },
+        "deltas": {
+          "explicit_separate_minus_stationary_bits": 1,
+          "joint_phase_minus_stationary_states": 2,
+          "stationary_minus_free_bits": 1,
+          "stationary_minus_layered_table_entries": -1
+        },
+        "explicit_phase_clock": {
+          "clock": {
+            "declared_alphabet_size": 2,
+            "horizon": 2,
+            "port_count": 1,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1
+            ],
+            "state_bits": 2,
+            "states_le_h": 3,
+            "states_lt_h": 2,
+            "table_entries": 2,
+            "total_transition_entries": 2,
+            "used_event_count": 2
+          },
+          "environment": {
+            "declared_alphabet_size": 1,
+            "horizon": 2,
+            "port_count": 1,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1
+            ],
+            "state_bits": 2,
+            "states_le_h": 3,
+            "states_lt_h": 2,
+            "table_entries": 2,
+            "total_transition_entries": 2,
+            "used_event_count": 1
+          },
+          "joint": {
+            "declared_alphabet_size": 4,
+            "horizon": 2,
+            "port_count": 3,
+            "reachable_counts_by_length": [
+              2,
+              2,
+              1
+            ],
+            "state_bits": 3,
+            "states_le_h": 5,
+            "states_lt_h": 4,
+            "table_entries": 4,
+            "total_transition_entries": 8,
+            "used_event_count": 3
+          },
+          "region": {
+            "declared_alphabet_size": 4,
+            "horizon": 2,
+            "port_count": 3,
+            "reachable_counts_by_length": [
+              2,
+              2,
+              1
+            ],
+            "state_bits": 1,
+            "states_le_h": 2,
+            "states_lt_h": 2,
+            "table_entries": 4,
+            "total_transition_entries": 4,
+            "used_event_count": 3
+          },
+          "separate_state_bits": 3,
+          "separate_states": 5,
+          "separate_table_entries": 6
+        },
+        "free_clock": {
+          "clock_cost": 0,
+          "protocol_alphabet_size": 2,
+          "q": 2,
+          "q_t_counts": [
+            2,
+            2,
+            1
+          ],
+          "state_bits": 1,
+          "state_count": 2,
+          "table_entries": 4
+        },
+        "horizon": 2,
+        "n_inputs": 1,
+        "n_outputs": 2,
+        "name": "single_input_three_state_witness",
+        "no_clock": {
+          "environment": {
+            "declared_alphabet_size": 1,
+            "horizon": 2,
+            "port_count": 1,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1
+            ],
+            "state_bits": 2,
+            "states_le_h": 3,
+            "states_lt_h": 2,
+            "table_entries": 2,
+            "total_transition_entries": 2,
+            "used_event_count": 1
+          },
+          "joint": {
+            "declared_alphabet_size": 2,
+            "horizon": 2,
+            "port_count": 2,
+            "reachable_counts_by_length": [
+              2,
+              2,
+              2
+            ],
+            "state_bits": 3,
+            "states_le_h": 6,
+            "states_lt_h": 4,
+            "table_entries": 4,
+            "total_transition_entries": 6,
+            "used_event_count": 2
+          },
+          "region": {
+            "declared_alphabet_size": 2,
+            "horizon": 2,
+            "port_count": 2,
+            "reachable_counts_by_length": [
+              2,
+              2,
+              2
+            ],
+            "state_bits": 2,
+            "states_le_h": 3,
+            "states_lt_h": 3,
+            "table_entries": 3,
+            "total_transition_entries": 3,
+            "used_event_count": 2
+          },
+          "state_bits": 2,
+          "state_count": 3,
+          "table_entries": 3
+        },
+        "phase_system": {
+          "per_initial": [
+            {
+              "expected_trace_count": 3,
+              "initial_vector": [
+                0,
+                0,
+                0
+              ],
+              "observed_trace_count": 3,
+              "phases_ok": true,
+              "quiescent_at_horizon": true,
+              "source_initial": "0",
+              "valid": true
+            },
+            {
+              "expected_trace_count": 3,
+              "initial_vector": [
+                1,
+                0,
+                0
+              ],
+              "observed_trace_count": 3,
+              "phases_ok": true,
+              "quiescent_at_horizon": true,
+              "source_initial": "2",
+              "valid": true
+            }
+          ],
+          "q": 2,
+          "q_t_counts": [
+            2,
+            2
+          ]
+        },
+        "relations": {
+          "clock_alphabet_eq_T": true,
+          "clock_bits_eq_ceil_log2_T_plus_1": true,
+          "clock_entries_eq_T": true,
+          "clock_states_eq_T_plus_1": true,
+          "joint_phase_bits_eq_ceil_log2_sum_plus_1": true,
+          "joint_phase_bits_ge_stat": true,
+          "joint_phase_entries_eq_layered": true,
+          "joint_phase_states_eq_sum_plus_1": true,
+          "phase_region_bits_eq_free": true,
+          "phase_region_entries_eq_layered": true,
+          "phase_region_layers_match_q_t": true,
+          "phase_region_states_eq_q": true,
+          "phase_valid": true,
+          "round6_bit_bounds": true,
+          "round6_bounds": true,
+          "separate_bits_ge_stat": true,
+          "separate_entries_ge_stationary": true,
+          "stationary_entries_le_layered": true,
+          "unclocked_region_bits_eq_stat": true,
+          "unclocked_region_entries_eq_N_A": true,
+          "unclocked_region_states_eq_N": true,
+          "unclocked_valid": true,
+          "witness_reach_le_equals_N": true,
+          "witness_reach_lt_equals_N": true
+        },
+        "round6": {
+          "bit_gap": 1,
+          "bounds_ok": true,
+          "class_counts": [
+            2,
+            2,
+            1
+          ],
+          "congruence_ok": true,
+          "free_bits": 1,
+          "layered_nonterminal_nodes": 4,
+          "min_stationary_states": 3,
+          "q": 2,
+          "source_reachable_states": 3,
+          "state_gap": 1,
+          "stationary_bits": 2,
+          "witness_reach_le": 3,
+          "witness_reach_lt": 3
+        },
+        "source_states": 3,
+        "unclocked_system": {
+          "per_initial": [
+            {
+              "expected_trace_count": 3,
+              "initial_vector": [
+                0,
+                0
+              ],
+              "observed_trace_count": 3,
+              "quiescent_at_horizon": true,
+              "source_initial": "0",
+              "valid": true
+            },
+            {
+              "expected_trace_count": 3,
+              "initial_vector": [
+                1,
+                0
+              ],
+              "observed_trace_count": 3,
+              "quiescent_at_horizon": true,
+              "source_initial": "2",
+              "valid": true
+            }
+          ],
+          "verification": {
+            "alphabet_ok": true,
+            "horizon": 2,
+            "initial_map": {
+              "0": 0,
+              "2": 1
+            },
+            "states_checked": 4,
+            "valid": true
+          }
+        },
+        "witness_machine": {
+          "initial_map": {
+            "0": 0,
+            "2": 1
+          },
+          "name": "single_input_three_state_witness/stationary-min-2",
+          "states": 3
+        }
+      },
+      {
+        "all_relations_ok": true,
+        "coincidence": {
+          "state_bits_coincide": true,
+          "state_counts_coincide": true,
+          "table_entries_coincide": false
+        },
+        "deltas": {
+          "explicit_separate_minus_stationary_bits": 2,
+          "joint_phase_minus_stationary_states": 6,
+          "stationary_minus_free_bits": 0,
+          "stationary_minus_layered_table_entries": -5
+        },
+        "explicit_phase_clock": {
+          "clock": {
+            "declared_alphabet_size": 3,
+            "horizon": 3,
+            "port_count": 1,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "state_bits": 2,
+            "states_le_h": 4,
+            "states_lt_h": 3,
+            "table_entries": 3,
+            "total_transition_entries": 3,
+            "used_event_count": 3
+          },
+          "environment": {
+            "declared_alphabet_size": 1,
+            "horizon": 3,
+            "port_count": 1,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "state_bits": 2,
+            "states_le_h": 4,
+            "states_lt_h": 3,
+            "table_entries": 3,
+            "total_transition_entries": 3,
+            "used_event_count": 1
+          },
+          "joint": {
+            "declared_alphabet_size": 6,
+            "horizon": 3,
+            "port_count": 3,
+            "reachable_counts_by_length": [
+              3,
+              3,
+              2,
+              1
+            ],
+            "state_bits": 4,
+            "states_le_h": 9,
+            "states_lt_h": 8,
+            "table_entries": 8,
+            "total_transition_entries": 24,
+            "used_event_count": 6
+          },
+          "region": {
+            "declared_alphabet_size": 6,
+            "horizon": 3,
+            "port_count": 3,
+            "reachable_counts_by_length": [
+              3,
+              3,
+              2,
+              1
+            ],
+            "state_bits": 2,
+            "states_le_h": 3,
+            "states_lt_h": 3,
+            "table_entries": 8,
+            "total_transition_entries": 8,
+            "used_event_count": 6
+          },
+          "separate_state_bits": 4,
+          "separate_states": 7,
+          "separate_table_entries": 11
+        },
+        "free_clock": {
+          "clock_cost": 0,
+          "protocol_alphabet_size": 2,
+          "q": 3,
+          "q_t_counts": [
+            3,
+            3,
+            2,
+            1
+          ],
+          "state_bits": 2,
+          "state_count": 3,
+          "table_entries": 8
+        },
+        "horizon": 3,
+        "n_inputs": 1,
+        "n_outputs": 2,
+        "name": "split_residual_q_achieved",
+        "no_clock": {
+          "environment": {
+            "declared_alphabet_size": 1,
+            "horizon": 3,
+            "port_count": 1,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "state_bits": 2,
+            "states_le_h": 4,
+            "states_lt_h": 3,
+            "table_entries": 3,
+            "total_transition_entries": 3,
+            "used_event_count": 1
+          },
+          "joint": {
+            "declared_alphabet_size": 2,
+            "horizon": 3,
+            "port_count": 2,
+            "reachable_counts_by_length": [
+              3,
+              3,
+              3,
+              3
+            ],
+            "state_bits": 4,
+            "states_le_h": 12,
+            "states_lt_h": 9,
+            "table_entries": 9,
+            "total_transition_entries": 9,
+            "used_event_count": 2
+          },
+          "region": {
+            "declared_alphabet_size": 2,
+            "horizon": 3,
+            "port_count": 2,
+            "reachable_counts_by_length": [
+              3,
+              3,
+              3,
+              3
+            ],
+            "state_bits": 2,
+            "states_le_h": 3,
+            "states_lt_h": 3,
+            "table_entries": 3,
+            "total_transition_entries": 3,
+            "used_event_count": 2
+          },
+          "state_bits": 2,
+          "state_count": 3,
+          "table_entries": 3
+        },
+        "phase_system": {
+          "per_initial": [
+            {
+              "expected_trace_count": 4,
+              "initial_vector": [
+                0,
+                0,
+                0
+              ],
+              "observed_trace_count": 4,
+              "phases_ok": true,
+              "quiescent_at_horizon": true,
+              "source_initial": "0",
+              "valid": true
+            },
+            {
+              "expected_trace_count": 4,
+              "initial_vector": [
+                1,
+                0,
+                0
+              ],
+              "observed_trace_count": 4,
+              "phases_ok": true,
+              "quiescent_at_horizon": true,
+              "source_initial": "1",
+              "valid": true
+            },
+            {
+              "expected_trace_count": 4,
+              "initial_vector": [
+                2,
+                0,
+                0
+              ],
+              "observed_trace_count": 4,
+              "phases_ok": true,
+              "quiescent_at_horizon": true,
+              "source_initial": "2",
+              "valid": true
+            }
+          ],
+          "q": 3,
+          "q_t_counts": [
+            3,
+            3,
+            2
+          ]
+        },
+        "relations": {
+          "clock_alphabet_eq_T": true,
+          "clock_bits_eq_ceil_log2_T_plus_1": true,
+          "clock_entries_eq_T": true,
+          "clock_states_eq_T_plus_1": true,
+          "joint_phase_bits_eq_ceil_log2_sum_plus_1": true,
+          "joint_phase_bits_ge_stat": true,
+          "joint_phase_entries_eq_layered": true,
+          "joint_phase_states_eq_sum_plus_1": true,
+          "phase_region_bits_eq_free": true,
+          "phase_region_entries_eq_layered": true,
+          "phase_region_layers_match_q_t": true,
+          "phase_region_states_eq_q": true,
+          "phase_valid": true,
+          "round6_bit_bounds": true,
+          "round6_bounds": true,
+          "separate_bits_ge_stat": true,
+          "separate_entries_ge_stationary": true,
+          "stationary_entries_le_layered": true,
+          "unclocked_region_bits_eq_stat": true,
+          "unclocked_region_entries_eq_N_A": true,
+          "unclocked_region_states_eq_N": true,
+          "unclocked_valid": true,
+          "witness_reach_le_equals_N": true,
+          "witness_reach_lt_equals_N": true
+        },
+        "round6": {
+          "bit_gap": 0,
+          "bounds_ok": true,
+          "class_counts": [
+            3,
+            3,
+            2,
+            1
+          ],
+          "congruence_ok": true,
+          "free_bits": 2,
+          "layered_nonterminal_nodes": 8,
+          "min_stationary_states": 3,
+          "q": 3,
+          "source_reachable_states": 3,
+          "state_gap": 0,
+          "stationary_bits": 2,
+          "witness_reach_le": 3,
+          "witness_reach_lt": 3
+        },
+        "source_states": 3,
+        "unclocked_system": {
+          "per_initial": [
+            {
+              "expected_trace_count": 4,
+              "initial_vector": [
+                0,
+                0
+              ],
+              "observed_trace_count": 4,
+              "quiescent_at_horizon": true,
+              "source_initial": "0",
+              "valid": true
+            },
+            {
+              "expected_trace_count": 4,
+              "initial_vector": [
+                1,
+                0
+              ],
+              "observed_trace_count": 4,
+              "quiescent_at_horizon": true,
+              "source_initial": "1",
+              "valid": true
+            },
+            {
+              "expected_trace_count": 4,
+              "initial_vector": [
+                2,
+                0
+              ],
+              "observed_trace_count": 4,
+              "quiescent_at_horizon": true,
+              "source_initial": "2",
+              "valid": true
+            }
+          ],
+          "verification": {
+            "alphabet_ok": true,
+            "horizon": 3,
+            "initial_map": {
+              "0": 0,
+              "1": 1,
+              "2": 2
+            },
+            "states_checked": 9,
+            "valid": true
+          }
+        },
+        "witness_machine": {
+          "initial_map": {
+            "0": 0,
+            "1": 1,
+            "2": 2
+          },
+          "name": "split_residual_q_achieved/stationary-min-3",
+          "states": 3
+        }
+      },
+      {
+        "all_relations_ok": true,
+        "coincidence": {
+          "state_bits_coincide": true,
+          "state_counts_coincide": false,
+          "table_entries_coincide": false
+        },
+        "deltas": {
+          "explicit_separate_minus_stationary_bits": 2,
+          "joint_phase_minus_stationary_states": 2,
+          "stationary_minus_free_bits": 0,
+          "stationary_minus_layered_table_entries": -1
+        },
+        "explicit_phase_clock": {
+          "clock": {
+            "declared_alphabet_size": 2,
+            "horizon": 2,
+            "port_count": 1,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1
+            ],
+            "state_bits": 2,
+            "states_le_h": 3,
+            "states_lt_h": 2,
+            "table_entries": 2,
+            "total_transition_entries": 2,
+            "used_event_count": 2
+          },
+          "environment": {
+            "declared_alphabet_size": 1,
+            "horizon": 2,
+            "port_count": 1,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1
+            ],
+            "state_bits": 2,
+            "states_le_h": 3,
+            "states_lt_h": 2,
+            "table_entries": 2,
+            "total_transition_entries": 2,
+            "used_event_count": 1
+          },
+          "joint": {
+            "declared_alphabet_size": 6,
+            "horizon": 2,
+            "port_count": 3,
+            "reachable_counts_by_length": [
+              3,
+              2,
+              1
+            ],
+            "state_bits": 3,
+            "states_le_h": 6,
+            "states_lt_h": 5,
+            "table_entries": 5,
+            "total_transition_entries": 10,
+            "used_event_count": 4
+          },
+          "region": {
+            "declared_alphabet_size": 6,
+            "horizon": 2,
+            "port_count": 3,
+            "reachable_counts_by_length": [
+              3,
+              2,
+              1
+            ],
+            "state_bits": 2,
+            "states_le_h": 3,
+            "states_lt_h": 3,
+            "table_entries": 5,
+            "total_transition_entries": 5,
+            "used_event_count": 4
+          },
+          "separate_state_bits": 4,
+          "separate_states": 6,
+          "separate_table_entries": 7
+        },
+        "free_clock": {
+          "clock_cost": 0,
+          "protocol_alphabet_size": 3,
+          "q": 3,
+          "q_t_counts": [
+            3,
+            2,
+            1
+          ],
+          "state_bits": 2,
+          "state_count": 3,
+          "table_entries": 5
+        },
+        "horizon": 2,
+        "n_inputs": 1,
+        "n_outputs": 3,
+        "name": "bit_equal_state_gap_witness",
+        "no_clock": {
+          "environment": {
+            "declared_alphabet_size": 1,
+            "horizon": 2,
+            "port_count": 1,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1
+            ],
+            "state_bits": 2,
+            "states_le_h": 3,
+            "states_lt_h": 2,
+            "table_entries": 2,
+            "total_transition_entries": 2,
+            "used_event_count": 1
+          },
+          "joint": {
+            "declared_alphabet_size": 3,
+            "horizon": 2,
+            "port_count": 2,
+            "reachable_counts_by_length": [
+              3,
+              2,
+              2
+            ],
+            "state_bits": 3,
+            "states_le_h": 7,
+            "states_lt_h": 5,
+            "table_entries": 5,
+            "total_transition_entries": 8,
+            "used_event_count": 3
+          },
+          "region": {
+            "declared_alphabet_size": 3,
+            "horizon": 2,
+            "port_count": 2,
+            "reachable_counts_by_length": [
+              3,
+              2,
+              2
+            ],
+            "state_bits": 2,
+            "states_le_h": 4,
+            "states_lt_h": 4,
+            "table_entries": 4,
+            "total_transition_entries": 4,
+            "used_event_count": 3
+          },
+          "state_bits": 2,
+          "state_count": 4,
+          "table_entries": 4
+        },
+        "phase_system": {
+          "per_initial": [
+            {
+              "expected_trace_count": 3,
+              "initial_vector": [
+                0,
+                0,
+                0
+              ],
+              "observed_trace_count": 3,
+              "phases_ok": true,
+              "quiescent_at_horizon": true,
+              "source_initial": "0",
+              "valid": true
+            },
+            {
+              "expected_trace_count": 3,
+              "initial_vector": [
+                1,
+                0,
+                0
+              ],
+              "observed_trace_count": 3,
+              "phases_ok": true,
+              "quiescent_at_horizon": true,
+              "source_initial": "2",
+              "valid": true
+            },
+            {
+              "expected_trace_count": 3,
+              "initial_vector": [
+                2,
+                0,
+                0
+              ],
+              "observed_trace_count": 3,
+              "phases_ok": true,
+              "quiescent_at_horizon": true,
+              "source_initial": "3",
+              "valid": true
+            }
+          ],
+          "q": 3,
+          "q_t_counts": [
+            3,
+            2
+          ]
+        },
+        "relations": {
+          "clock_alphabet_eq_T": true,
+          "clock_bits_eq_ceil_log2_T_plus_1": true,
+          "clock_entries_eq_T": true,
+          "clock_states_eq_T_plus_1": true,
+          "joint_phase_bits_eq_ceil_log2_sum_plus_1": true,
+          "joint_phase_bits_ge_stat": true,
+          "joint_phase_entries_eq_layered": true,
+          "joint_phase_states_eq_sum_plus_1": true,
+          "phase_region_bits_eq_free": true,
+          "phase_region_entries_eq_layered": true,
+          "phase_region_layers_match_q_t": true,
+          "phase_region_states_eq_q": true,
+          "phase_valid": true,
+          "round6_bit_bounds": true,
+          "round6_bounds": true,
+          "separate_bits_ge_stat": true,
+          "separate_entries_ge_stationary": true,
+          "stationary_entries_le_layered": true,
+          "unclocked_region_bits_eq_stat": true,
+          "unclocked_region_entries_eq_N_A": true,
+          "unclocked_region_states_eq_N": true,
+          "unclocked_valid": true,
+          "witness_reach_le_equals_N": true,
+          "witness_reach_lt_equals_N": true
+        },
+        "round6": {
+          "bit_gap": 0,
+          "bounds_ok": true,
+          "class_counts": [
+            3,
+            2,
+            1
+          ],
+          "congruence_ok": true,
+          "free_bits": 2,
+          "layered_nonterminal_nodes": 5,
+          "min_stationary_states": 4,
+          "q": 3,
+          "source_reachable_states": 4,
+          "state_gap": 1,
+          "stationary_bits": 2,
+          "witness_reach_le": 4,
+          "witness_reach_lt": 4
+        },
+        "source_states": 4,
+        "unclocked_system": {
+          "per_initial": [
+            {
+              "expected_trace_count": 3,
+              "initial_vector": [
+                0,
+                0
+              ],
+              "observed_trace_count": 3,
+              "quiescent_at_horizon": true,
+              "source_initial": "0",
+              "valid": true
+            },
+            {
+              "expected_trace_count": 3,
+              "initial_vector": [
+                1,
+                0
+              ],
+              "observed_trace_count": 3,
+              "quiescent_at_horizon": true,
+              "source_initial": "2",
+              "valid": true
+            },
+            {
+              "expected_trace_count": 3,
+              "initial_vector": [
+                2,
+                0
+              ],
+              "observed_trace_count": 3,
+              "quiescent_at_horizon": true,
+              "source_initial": "3",
+              "valid": true
+            }
+          ],
+          "verification": {
+            "alphabet_ok": true,
+            "horizon": 2,
+            "initial_map": {
+              "0": 0,
+              "2": 1,
+              "3": 2
+            },
+            "states_checked": 5,
+            "valid": true
+          }
+        },
+        "witness_machine": {
+          "initial_map": {
+            "0": 0,
+            "2": 1,
+            "3": 2
+          },
+          "name": "bit_equal_state_gap_witness/stationary-min-2",
+          "states": 4
+        }
+      },
+      {
+        "all_relations_ok": true,
+        "coincidence": {
+          "state_bits_coincide": true,
+          "state_counts_coincide": true,
+          "table_entries_coincide": true
+        },
+        "deltas": {
+          "explicit_separate_minus_stationary_bits": 1,
+          "joint_phase_minus_stationary_states": 1,
+          "stationary_minus_free_bits": 0,
+          "stationary_minus_layered_table_entries": 0
+        },
+        "explicit_phase_clock": {
+          "clock": {
+            "declared_alphabet_size": 1,
+            "horizon": 1,
+            "port_count": 1,
+            "reachable_counts_by_length": [
+              1,
+              1
+            ],
+            "state_bits": 1,
+            "states_le_h": 2,
+            "states_lt_h": 1,
+            "table_entries": 1,
+            "total_transition_entries": 1,
+            "used_event_count": 1
+          },
+          "environment": {
+            "declared_alphabet_size": 1,
+            "horizon": 1,
+            "port_count": 1,
+            "reachable_counts_by_length": [
+              1,
+              1
+            ],
+            "state_bits": 1,
+            "states_le_h": 2,
+            "states_lt_h": 1,
+            "table_entries": 1,
+            "total_transition_entries": 1,
+            "used_event_count": 1
+          },
+          "joint": {
+            "declared_alphabet_size": 2,
+            "horizon": 1,
+            "port_count": 3,
+            "reachable_counts_by_length": [
+              1,
+              1
+            ],
+            "state_bits": 1,
+            "states_le_h": 2,
+            "states_lt_h": 1,
+            "table_entries": 1,
+            "total_transition_entries": 1,
+            "used_event_count": 1
+          },
+          "region": {
+            "declared_alphabet_size": 2,
+            "horizon": 1,
+            "port_count": 3,
+            "reachable_counts_by_length": [
+              1,
+              1
+            ],
+            "state_bits": 0,
+            "states_le_h": 1,
+            "states_lt_h": 1,
+            "table_entries": 1,
+            "total_transition_entries": 1,
+            "used_event_count": 1
+          },
+          "separate_state_bits": 1,
+          "separate_states": 3,
+          "separate_table_entries": 2
+        },
+        "free_clock": {
+          "clock_cost": 0,
+          "protocol_alphabet_size": 2,
+          "q": 1,
+          "q_t_counts": [
+            1,
+            1
+          ],
+          "state_bits": 0,
+          "state_count": 1,
+          "table_entries": 1
+        },
+        "horizon": 1,
+        "n_inputs": 1,
+        "n_outputs": 2,
+        "name": "chain_T1",
+        "no_clock": {
+          "environment": {
+            "declared_alphabet_size": 1,
+            "horizon": 1,
+            "port_count": 1,
+            "reachable_counts_by_length": [
+              1,
+              1
+            ],
+            "state_bits": 1,
+            "states_le_h": 2,
+            "states_lt_h": 1,
+            "table_entries": 1,
+            "total_transition_entries": 1,
+            "used_event_count": 1
+          },
+          "joint": {
+            "declared_alphabet_size": 2,
+            "horizon": 1,
+            "port_count": 2,
+            "reachable_counts_by_length": [
+              1,
+              1
+            ],
+            "state_bits": 1,
+            "states_le_h": 2,
+            "states_lt_h": 1,
+            "table_entries": 1,
+            "total_transition_entries": 1,
+            "used_event_count": 1
+          },
+          "region": {
+            "declared_alphabet_size": 2,
+            "horizon": 1,
+            "port_count": 2,
+            "reachable_counts_by_length": [
+              1,
+              1
+            ],
+            "state_bits": 0,
+            "states_le_h": 1,
+            "states_lt_h": 1,
+            "table_entries": 1,
+            "total_transition_entries": 1,
+            "used_event_count": 1
+          },
+          "state_bits": 0,
+          "state_count": 1,
+          "table_entries": 1
+        },
+        "phase_system": {
+          "per_initial": [
+            {
+              "expected_trace_count": 2,
+              "initial_vector": [
+                0,
+                0,
+                0
+              ],
+              "observed_trace_count": 2,
+              "phases_ok": true,
+              "quiescent_at_horizon": true,
+              "source_initial": "0",
+              "valid": true
+            }
+          ],
+          "q": 1,
+          "q_t_counts": [
+            1
+          ]
+        },
+        "relations": {
+          "clock_alphabet_eq_T": true,
+          "clock_bits_eq_ceil_log2_T_plus_1": true,
+          "clock_entries_eq_T": true,
+          "clock_states_eq_T_plus_1": true,
+          "joint_phase_bits_eq_ceil_log2_sum_plus_1": true,
+          "joint_phase_bits_ge_stat": true,
+          "joint_phase_entries_eq_layered": true,
+          "joint_phase_states_eq_sum_plus_1": true,
+          "phase_region_bits_eq_free": true,
+          "phase_region_entries_eq_layered": true,
+          "phase_region_layers_match_q_t": true,
+          "phase_region_states_eq_q": true,
+          "phase_valid": true,
+          "round6_bit_bounds": true,
+          "round6_bounds": true,
+          "separate_bits_ge_stat": true,
+          "separate_entries_ge_stationary": true,
+          "stationary_entries_le_layered": true,
+          "unclocked_region_bits_eq_stat": true,
+          "unclocked_region_entries_eq_N_A": true,
+          "unclocked_region_states_eq_N": true,
+          "unclocked_valid": true,
+          "witness_reach_le_equals_N": true,
+          "witness_reach_lt_equals_N": true
+        },
+        "round6": {
+          "bit_gap": 0,
+          "bounds_ok": true,
+          "class_counts": [
+            1,
+            1
+          ],
+          "congruence_ok": true,
+          "free_bits": 0,
+          "layered_nonterminal_nodes": 1,
+          "min_stationary_states": 1,
+          "q": 1,
+          "source_reachable_states": 1,
+          "state_gap": 0,
+          "stationary_bits": 0,
+          "witness_reach_le": 1,
+          "witness_reach_lt": 1
+        },
+        "source_states": 1,
+        "unclocked_system": {
+          "per_initial": [
+            {
+              "expected_trace_count": 2,
+              "initial_vector": [
+                0,
+                0
+              ],
+              "observed_trace_count": 2,
+              "quiescent_at_horizon": true,
+              "source_initial": "0",
+              "valid": true
+            }
+          ],
+          "verification": {
+            "alphabet_ok": true,
+            "horizon": 1,
+            "initial_map": {
+              "0": 0
+            },
+            "states_checked": 1,
+            "valid": true
+          }
+        },
+        "witness_machine": {
+          "initial_map": {
+            "0": 0
+          },
+          "name": "chain_T1/stationary-min-1",
+          "states": 1
+        }
+      },
+      {
+        "all_relations_ok": true,
+        "coincidence": {
+          "state_bits_coincide": false,
+          "state_counts_coincide": false,
+          "table_entries_coincide": true
+        },
+        "deltas": {
+          "explicit_separate_minus_stationary_bits": 1,
+          "joint_phase_minus_stationary_states": 1,
+          "stationary_minus_free_bits": 1,
+          "stationary_minus_layered_table_entries": 0
+        },
+        "explicit_phase_clock": {
+          "clock": {
+            "declared_alphabet_size": 2,
+            "horizon": 2,
+            "port_count": 1,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1
+            ],
+            "state_bits": 2,
+            "states_le_h": 3,
+            "states_lt_h": 2,
+            "table_entries": 2,
+            "total_transition_entries": 2,
+            "used_event_count": 2
+          },
+          "environment": {
+            "declared_alphabet_size": 1,
+            "horizon": 2,
+            "port_count": 1,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1
+            ],
+            "state_bits": 2,
+            "states_le_h": 3,
+            "states_lt_h": 2,
+            "table_entries": 2,
+            "total_transition_entries": 2,
+            "used_event_count": 1
+          },
+          "joint": {
+            "declared_alphabet_size": 4,
+            "horizon": 2,
+            "port_count": 3,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1
+            ],
+            "state_bits": 2,
+            "states_le_h": 3,
+            "states_lt_h": 2,
+            "table_entries": 2,
+            "total_transition_entries": 4,
+            "used_event_count": 2
+          },
+          "region": {
+            "declared_alphabet_size": 4,
+            "horizon": 2,
+            "port_count": 3,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1
+            ],
+            "state_bits": 0,
+            "states_le_h": 1,
+            "states_lt_h": 1,
+            "table_entries": 2,
+            "total_transition_entries": 2,
+            "used_event_count": 2
+          },
+          "separate_state_bits": 2,
+          "separate_states": 4,
+          "separate_table_entries": 4
+        },
+        "free_clock": {
+          "clock_cost": 0,
+          "protocol_alphabet_size": 2,
+          "q": 1,
+          "q_t_counts": [
+            1,
+            1,
+            1
+          ],
+          "state_bits": 0,
+          "state_count": 1,
+          "table_entries": 2
+        },
+        "horizon": 2,
+        "n_inputs": 1,
+        "n_outputs": 2,
+        "name": "chain_T2",
+        "no_clock": {
+          "environment": {
+            "declared_alphabet_size": 1,
+            "horizon": 2,
+            "port_count": 1,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1
+            ],
+            "state_bits": 2,
+            "states_le_h": 3,
+            "states_lt_h": 2,
+            "table_entries": 2,
+            "total_transition_entries": 2,
+            "used_event_count": 1
+          },
+          "joint": {
+            "declared_alphabet_size": 2,
+            "horizon": 2,
+            "port_count": 2,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1
+            ],
+            "state_bits": 2,
+            "states_le_h": 3,
+            "states_lt_h": 2,
+            "table_entries": 2,
+            "total_transition_entries": 4,
+            "used_event_count": 2
+          },
+          "region": {
+            "declared_alphabet_size": 2,
+            "horizon": 2,
+            "port_count": 2,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1
+            ],
+            "state_bits": 1,
+            "states_le_h": 2,
+            "states_lt_h": 2,
+            "table_entries": 2,
+            "total_transition_entries": 2,
+            "used_event_count": 2
+          },
+          "state_bits": 1,
+          "state_count": 2,
+          "table_entries": 2
+        },
+        "phase_system": {
+          "per_initial": [
+            {
+              "expected_trace_count": 3,
+              "initial_vector": [
+                0,
+                0,
+                0
+              ],
+              "observed_trace_count": 3,
+              "phases_ok": true,
+              "quiescent_at_horizon": true,
+              "source_initial": "0",
+              "valid": true
+            }
+          ],
+          "q": 1,
+          "q_t_counts": [
+            1,
+            1
+          ]
+        },
+        "relations": {
+          "clock_alphabet_eq_T": true,
+          "clock_bits_eq_ceil_log2_T_plus_1": true,
+          "clock_entries_eq_T": true,
+          "clock_states_eq_T_plus_1": true,
+          "joint_phase_bits_eq_ceil_log2_sum_plus_1": true,
+          "joint_phase_bits_ge_stat": true,
+          "joint_phase_entries_eq_layered": true,
+          "joint_phase_states_eq_sum_plus_1": true,
+          "phase_region_bits_eq_free": true,
+          "phase_region_entries_eq_layered": true,
+          "phase_region_layers_match_q_t": true,
+          "phase_region_states_eq_q": true,
+          "phase_valid": true,
+          "round6_bit_bounds": true,
+          "round6_bounds": true,
+          "separate_bits_ge_stat": true,
+          "separate_entries_ge_stationary": true,
+          "stationary_entries_le_layered": true,
+          "unclocked_region_bits_eq_stat": true,
+          "unclocked_region_entries_eq_N_A": true,
+          "unclocked_region_states_eq_N": true,
+          "unclocked_valid": true,
+          "witness_reach_le_equals_N": true,
+          "witness_reach_lt_equals_N": true
+        },
+        "round6": {
+          "bit_gap": 1,
+          "bounds_ok": true,
+          "class_counts": [
+            1,
+            1,
+            1
+          ],
+          "congruence_ok": true,
+          "free_bits": 0,
+          "layered_nonterminal_nodes": 2,
+          "min_stationary_states": 2,
+          "q": 1,
+          "source_reachable_states": 2,
+          "state_gap": 1,
+          "stationary_bits": 1,
+          "witness_reach_le": 2,
+          "witness_reach_lt": 2
+        },
+        "source_states": 2,
+        "unclocked_system": {
+          "per_initial": [
+            {
+              "expected_trace_count": 3,
+              "initial_vector": [
+                0,
+                0
+              ],
+              "observed_trace_count": 3,
+              "quiescent_at_horizon": true,
+              "source_initial": "0",
+              "valid": true
+            }
+          ],
+          "verification": {
+            "alphabet_ok": true,
+            "horizon": 2,
+            "initial_map": {
+              "0": 0
+            },
+            "states_checked": 2,
+            "valid": true
+          }
+        },
+        "witness_machine": {
+          "initial_map": {
+            "0": 0
+          },
+          "name": "chain_T2/stationary-min-2",
+          "states": 2
+        }
+      },
+      {
+        "all_relations_ok": true,
+        "coincidence": {
+          "state_bits_coincide": false,
+          "state_counts_coincide": false,
+          "table_entries_coincide": true
+        },
+        "deltas": {
+          "explicit_separate_minus_stationary_bits": 0,
+          "joint_phase_minus_stationary_states": 1,
+          "stationary_minus_free_bits": 2,
+          "stationary_minus_layered_table_entries": 0
+        },
+        "explicit_phase_clock": {
+          "clock": {
+            "declared_alphabet_size": 3,
+            "horizon": 3,
+            "port_count": 1,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "state_bits": 2,
+            "states_le_h": 4,
+            "states_lt_h": 3,
+            "table_entries": 3,
+            "total_transition_entries": 3,
+            "used_event_count": 3
+          },
+          "environment": {
+            "declared_alphabet_size": 1,
+            "horizon": 3,
+            "port_count": 1,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "state_bits": 2,
+            "states_le_h": 4,
+            "states_lt_h": 3,
+            "table_entries": 3,
+            "total_transition_entries": 3,
+            "used_event_count": 1
+          },
+          "joint": {
+            "declared_alphabet_size": 6,
+            "horizon": 3,
+            "port_count": 3,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "state_bits": 2,
+            "states_le_h": 4,
+            "states_lt_h": 3,
+            "table_entries": 3,
+            "total_transition_entries": 9,
+            "used_event_count": 3
+          },
+          "region": {
+            "declared_alphabet_size": 6,
+            "horizon": 3,
+            "port_count": 3,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "state_bits": 0,
+            "states_le_h": 1,
+            "states_lt_h": 1,
+            "table_entries": 3,
+            "total_transition_entries": 3,
+            "used_event_count": 3
+          },
+          "separate_state_bits": 2,
+          "separate_states": 5,
+          "separate_table_entries": 6
+        },
+        "free_clock": {
+          "clock_cost": 0,
+          "protocol_alphabet_size": 2,
+          "q": 1,
+          "q_t_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "state_bits": 0,
+          "state_count": 1,
+          "table_entries": 3
+        },
+        "horizon": 3,
+        "n_inputs": 1,
+        "n_outputs": 2,
+        "name": "chain_T3",
+        "no_clock": {
+          "environment": {
+            "declared_alphabet_size": 1,
+            "horizon": 3,
+            "port_count": 1,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "state_bits": 2,
+            "states_le_h": 4,
+            "states_lt_h": 3,
+            "table_entries": 3,
+            "total_transition_entries": 3,
+            "used_event_count": 1
+          },
+          "joint": {
+            "declared_alphabet_size": 2,
+            "horizon": 3,
+            "port_count": 2,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "state_bits": 2,
+            "states_le_h": 4,
+            "states_lt_h": 3,
+            "table_entries": 3,
+            "total_transition_entries": 9,
+            "used_event_count": 2
+          },
+          "region": {
+            "declared_alphabet_size": 2,
+            "horizon": 3,
+            "port_count": 2,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "state_bits": 2,
+            "states_le_h": 3,
+            "states_lt_h": 3,
+            "table_entries": 3,
+            "total_transition_entries": 3,
+            "used_event_count": 2
+          },
+          "state_bits": 2,
+          "state_count": 3,
+          "table_entries": 3
+        },
+        "phase_system": {
+          "per_initial": [
+            {
+              "expected_trace_count": 4,
+              "initial_vector": [
+                0,
+                0,
+                0
+              ],
+              "observed_trace_count": 4,
+              "phases_ok": true,
+              "quiescent_at_horizon": true,
+              "source_initial": "0",
+              "valid": true
+            }
+          ],
+          "q": 1,
+          "q_t_counts": [
+            1,
+            1,
+            1
+          ]
+        },
+        "relations": {
+          "clock_alphabet_eq_T": true,
+          "clock_bits_eq_ceil_log2_T_plus_1": true,
+          "clock_entries_eq_T": true,
+          "clock_states_eq_T_plus_1": true,
+          "joint_phase_bits_eq_ceil_log2_sum_plus_1": true,
+          "joint_phase_bits_ge_stat": true,
+          "joint_phase_entries_eq_layered": true,
+          "joint_phase_states_eq_sum_plus_1": true,
+          "phase_region_bits_eq_free": true,
+          "phase_region_entries_eq_layered": true,
+          "phase_region_layers_match_q_t": true,
+          "phase_region_states_eq_q": true,
+          "phase_valid": true,
+          "round6_bit_bounds": true,
+          "round6_bounds": true,
+          "separate_bits_ge_stat": true,
+          "separate_entries_ge_stationary": true,
+          "stationary_entries_le_layered": true,
+          "unclocked_region_bits_eq_stat": true,
+          "unclocked_region_entries_eq_N_A": true,
+          "unclocked_region_states_eq_N": true,
+          "unclocked_valid": true,
+          "witness_reach_le_equals_N": true,
+          "witness_reach_lt_equals_N": true
+        },
+        "round6": {
+          "bit_gap": 2,
+          "bounds_ok": true,
+          "class_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "congruence_ok": true,
+          "free_bits": 0,
+          "layered_nonterminal_nodes": 3,
+          "min_stationary_states": 3,
+          "q": 1,
+          "source_reachable_states": 3,
+          "state_gap": 2,
+          "stationary_bits": 2,
+          "witness_reach_le": 3,
+          "witness_reach_lt": 3
+        },
+        "source_states": 3,
+        "unclocked_system": {
+          "per_initial": [
+            {
+              "expected_trace_count": 4,
+              "initial_vector": [
+                0,
+                0
+              ],
+              "observed_trace_count": 4,
+              "quiescent_at_horizon": true,
+              "source_initial": "0",
+              "valid": true
+            }
+          ],
+          "verification": {
+            "alphabet_ok": true,
+            "horizon": 3,
+            "initial_map": {
+              "0": 0
+            },
+            "states_checked": 3,
+            "valid": true
+          }
+        },
+        "witness_machine": {
+          "initial_map": {
+            "0": 0
+          },
+          "name": "chain_T3/stationary-min-3",
+          "states": 3
+        }
+      },
+      {
+        "all_relations_ok": true,
+        "coincidence": {
+          "state_bits_coincide": false,
+          "state_counts_coincide": false,
+          "table_entries_coincide": true
+        },
+        "deltas": {
+          "explicit_separate_minus_stationary_bits": 1,
+          "joint_phase_minus_stationary_states": 1,
+          "stationary_minus_free_bits": 2,
+          "stationary_minus_layered_table_entries": 0
+        },
+        "explicit_phase_clock": {
+          "clock": {
+            "declared_alphabet_size": 4,
+            "horizon": 4,
+            "port_count": 1,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "state_bits": 3,
+            "states_le_h": 5,
+            "states_lt_h": 4,
+            "table_entries": 4,
+            "total_transition_entries": 4,
+            "used_event_count": 4
+          },
+          "environment": {
+            "declared_alphabet_size": 1,
+            "horizon": 4,
+            "port_count": 1,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "state_bits": 3,
+            "states_le_h": 5,
+            "states_lt_h": 4,
+            "table_entries": 4,
+            "total_transition_entries": 4,
+            "used_event_count": 1
+          },
+          "joint": {
+            "declared_alphabet_size": 8,
+            "horizon": 4,
+            "port_count": 3,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "state_bits": 3,
+            "states_le_h": 5,
+            "states_lt_h": 4,
+            "table_entries": 4,
+            "total_transition_entries": 16,
+            "used_event_count": 4
+          },
+          "region": {
+            "declared_alphabet_size": 8,
+            "horizon": 4,
+            "port_count": 3,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "state_bits": 0,
+            "states_le_h": 1,
+            "states_lt_h": 1,
+            "table_entries": 4,
+            "total_transition_entries": 4,
+            "used_event_count": 4
+          },
+          "separate_state_bits": 3,
+          "separate_states": 6,
+          "separate_table_entries": 8
+        },
+        "free_clock": {
+          "clock_cost": 0,
+          "protocol_alphabet_size": 2,
+          "q": 1,
+          "q_t_counts": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "state_bits": 0,
+          "state_count": 1,
+          "table_entries": 4
+        },
+        "horizon": 4,
+        "n_inputs": 1,
+        "n_outputs": 2,
+        "name": "chain_T4",
+        "no_clock": {
+          "environment": {
+            "declared_alphabet_size": 1,
+            "horizon": 4,
+            "port_count": 1,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "state_bits": 3,
+            "states_le_h": 5,
+            "states_lt_h": 4,
+            "table_entries": 4,
+            "total_transition_entries": 4,
+            "used_event_count": 1
+          },
+          "joint": {
+            "declared_alphabet_size": 2,
+            "horizon": 4,
+            "port_count": 2,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "state_bits": 3,
+            "states_le_h": 5,
+            "states_lt_h": 4,
+            "table_entries": 4,
+            "total_transition_entries": 16,
+            "used_event_count": 2
+          },
+          "region": {
+            "declared_alphabet_size": 2,
+            "horizon": 4,
+            "port_count": 2,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "state_bits": 2,
+            "states_le_h": 4,
+            "states_lt_h": 4,
+            "table_entries": 4,
+            "total_transition_entries": 4,
+            "used_event_count": 2
+          },
+          "state_bits": 2,
+          "state_count": 4,
+          "table_entries": 4
+        },
+        "phase_system": {
+          "per_initial": [
+            {
+              "expected_trace_count": 5,
+              "initial_vector": [
+                0,
+                0,
+                0
+              ],
+              "observed_trace_count": 5,
+              "phases_ok": true,
+              "quiescent_at_horizon": true,
+              "source_initial": "0",
+              "valid": true
+            }
+          ],
+          "q": 1,
+          "q_t_counts": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "relations": {
+          "clock_alphabet_eq_T": true,
+          "clock_bits_eq_ceil_log2_T_plus_1": true,
+          "clock_entries_eq_T": true,
+          "clock_states_eq_T_plus_1": true,
+          "joint_phase_bits_eq_ceil_log2_sum_plus_1": true,
+          "joint_phase_bits_ge_stat": true,
+          "joint_phase_entries_eq_layered": true,
+          "joint_phase_states_eq_sum_plus_1": true,
+          "phase_region_bits_eq_free": true,
+          "phase_region_entries_eq_layered": true,
+          "phase_region_layers_match_q_t": true,
+          "phase_region_states_eq_q": true,
+          "phase_valid": true,
+          "round6_bit_bounds": true,
+          "round6_bounds": true,
+          "separate_bits_ge_stat": true,
+          "separate_entries_ge_stationary": true,
+          "stationary_entries_le_layered": true,
+          "unclocked_region_bits_eq_stat": true,
+          "unclocked_region_entries_eq_N_A": true,
+          "unclocked_region_states_eq_N": true,
+          "unclocked_valid": true,
+          "witness_reach_le_equals_N": true,
+          "witness_reach_lt_equals_N": true
+        },
+        "round6": {
+          "bit_gap": 2,
+          "bounds_ok": true,
+          "class_counts": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "congruence_ok": true,
+          "free_bits": 0,
+          "layered_nonterminal_nodes": 4,
+          "min_stationary_states": 4,
+          "q": 1,
+          "source_reachable_states": 4,
+          "state_gap": 3,
+          "stationary_bits": 2,
+          "witness_reach_le": 4,
+          "witness_reach_lt": 4
+        },
+        "source_states": 4,
+        "unclocked_system": {
+          "per_initial": [
+            {
+              "expected_trace_count": 5,
+              "initial_vector": [
+                0,
+                0
+              ],
+              "observed_trace_count": 5,
+              "quiescent_at_horizon": true,
+              "source_initial": "0",
+              "valid": true
+            }
+          ],
+          "verification": {
+            "alphabet_ok": true,
+            "horizon": 4,
+            "initial_map": {
+              "0": 0
+            },
+            "states_checked": 4,
+            "valid": true
+          }
+        },
+        "witness_machine": {
+          "initial_map": {
+            "0": 0
+          },
+          "name": "chain_T4/stationary-min-4",
+          "states": 4
+        }
+      },
+      {
+        "all_relations_ok": true,
+        "coincidence": {
+          "state_bits_coincide": false,
+          "state_counts_coincide": false,
+          "table_entries_coincide": true
+        },
+        "deltas": {
+          "explicit_separate_minus_stationary_bits": 0,
+          "joint_phase_minus_stationary_states": 1,
+          "stationary_minus_free_bits": 3,
+          "stationary_minus_layered_table_entries": 0
+        },
+        "explicit_phase_clock": {
+          "clock": {
+            "declared_alphabet_size": 5,
+            "horizon": 5,
+            "port_count": 1,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "state_bits": 3,
+            "states_le_h": 6,
+            "states_lt_h": 5,
+            "table_entries": 5,
+            "total_transition_entries": 5,
+            "used_event_count": 5
+          },
+          "environment": {
+            "declared_alphabet_size": 1,
+            "horizon": 5,
+            "port_count": 1,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "state_bits": 3,
+            "states_le_h": 6,
+            "states_lt_h": 5,
+            "table_entries": 5,
+            "total_transition_entries": 5,
+            "used_event_count": 1
+          },
+          "joint": {
+            "declared_alphabet_size": 10,
+            "horizon": 5,
+            "port_count": 3,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "state_bits": 3,
+            "states_le_h": 6,
+            "states_lt_h": 5,
+            "table_entries": 5,
+            "total_transition_entries": 25,
+            "used_event_count": 5
+          },
+          "region": {
+            "declared_alphabet_size": 10,
+            "horizon": 5,
+            "port_count": 3,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "state_bits": 0,
+            "states_le_h": 1,
+            "states_lt_h": 1,
+            "table_entries": 5,
+            "total_transition_entries": 5,
+            "used_event_count": 5
+          },
+          "separate_state_bits": 3,
+          "separate_states": 7,
+          "separate_table_entries": 10
+        },
+        "free_clock": {
+          "clock_cost": 0,
+          "protocol_alphabet_size": 2,
+          "q": 1,
+          "q_t_counts": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "state_bits": 0,
+          "state_count": 1,
+          "table_entries": 5
+        },
+        "horizon": 5,
+        "n_inputs": 1,
+        "n_outputs": 2,
+        "name": "chain_T5",
+        "no_clock": {
+          "environment": {
+            "declared_alphabet_size": 1,
+            "horizon": 5,
+            "port_count": 1,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "state_bits": 3,
+            "states_le_h": 6,
+            "states_lt_h": 5,
+            "table_entries": 5,
+            "total_transition_entries": 5,
+            "used_event_count": 1
+          },
+          "joint": {
+            "declared_alphabet_size": 2,
+            "horizon": 5,
+            "port_count": 2,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "state_bits": 3,
+            "states_le_h": 6,
+            "states_lt_h": 5,
+            "table_entries": 5,
+            "total_transition_entries": 25,
+            "used_event_count": 2
+          },
+          "region": {
+            "declared_alphabet_size": 2,
+            "horizon": 5,
+            "port_count": 2,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "state_bits": 3,
+            "states_le_h": 5,
+            "states_lt_h": 5,
+            "table_entries": 5,
+            "total_transition_entries": 5,
+            "used_event_count": 2
+          },
+          "state_bits": 3,
+          "state_count": 5,
+          "table_entries": 5
+        },
+        "phase_system": {
+          "per_initial": [
+            {
+              "expected_trace_count": 6,
+              "initial_vector": [
+                0,
+                0,
+                0
+              ],
+              "observed_trace_count": 6,
+              "phases_ok": true,
+              "quiescent_at_horizon": true,
+              "source_initial": "0",
+              "valid": true
+            }
+          ],
+          "q": 1,
+          "q_t_counts": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "relations": {
+          "clock_alphabet_eq_T": true,
+          "clock_bits_eq_ceil_log2_T_plus_1": true,
+          "clock_entries_eq_T": true,
+          "clock_states_eq_T_plus_1": true,
+          "joint_phase_bits_eq_ceil_log2_sum_plus_1": true,
+          "joint_phase_bits_ge_stat": true,
+          "joint_phase_entries_eq_layered": true,
+          "joint_phase_states_eq_sum_plus_1": true,
+          "phase_region_bits_eq_free": true,
+          "phase_region_entries_eq_layered": true,
+          "phase_region_layers_match_q_t": true,
+          "phase_region_states_eq_q": true,
+          "phase_valid": true,
+          "round6_bit_bounds": true,
+          "round6_bounds": true,
+          "separate_bits_ge_stat": true,
+          "separate_entries_ge_stationary": true,
+          "stationary_entries_le_layered": true,
+          "unclocked_region_bits_eq_stat": true,
+          "unclocked_region_entries_eq_N_A": true,
+          "unclocked_region_states_eq_N": true,
+          "unclocked_valid": true,
+          "witness_reach_le_equals_N": true,
+          "witness_reach_lt_equals_N": true
+        },
+        "round6": {
+          "bit_gap": 3,
+          "bounds_ok": true,
+          "class_counts": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "congruence_ok": true,
+          "free_bits": 0,
+          "layered_nonterminal_nodes": 5,
+          "min_stationary_states": 5,
+          "q": 1,
+          "source_reachable_states": 5,
+          "state_gap": 4,
+          "stationary_bits": 3,
+          "witness_reach_le": 5,
+          "witness_reach_lt": 5
+        },
+        "source_states": 5,
+        "unclocked_system": {
+          "per_initial": [
+            {
+              "expected_trace_count": 6,
+              "initial_vector": [
+                0,
+                0
+              ],
+              "observed_trace_count": 6,
+              "quiescent_at_horizon": true,
+              "source_initial": "0",
+              "valid": true
+            }
+          ],
+          "verification": {
+            "alphabet_ok": true,
+            "horizon": 5,
+            "initial_map": {
+              "0": 0
+            },
+            "states_checked": 5,
+            "valid": true
+          }
+        },
+        "witness_machine": {
+          "initial_map": {
+            "0": 0
+          },
+          "name": "chain_T5/stationary-min-5",
+          "states": 5
+        }
+      },
+      {
+        "all_relations_ok": true,
+        "coincidence": {
+          "state_bits_coincide": false,
+          "state_counts_coincide": false,
+          "table_entries_coincide": true
+        },
+        "deltas": {
+          "explicit_separate_minus_stationary_bits": 1,
+          "joint_phase_minus_stationary_states": 1,
+          "stationary_minus_free_bits": 3,
+          "stationary_minus_layered_table_entries": 0
+        },
+        "explicit_phase_clock": {
+          "clock": {
+            "declared_alphabet_size": 8,
+            "horizon": 8,
+            "port_count": 1,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "state_bits": 4,
+            "states_le_h": 9,
+            "states_lt_h": 8,
+            "table_entries": 8,
+            "total_transition_entries": 8,
+            "used_event_count": 8
+          },
+          "environment": {
+            "declared_alphabet_size": 1,
+            "horizon": 8,
+            "port_count": 1,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "state_bits": 4,
+            "states_le_h": 9,
+            "states_lt_h": 8,
+            "table_entries": 8,
+            "total_transition_entries": 8,
+            "used_event_count": 1
+          },
+          "joint": {
+            "declared_alphabet_size": 16,
+            "horizon": 8,
+            "port_count": 3,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "state_bits": 4,
+            "states_le_h": 9,
+            "states_lt_h": 8,
+            "table_entries": 8,
+            "total_transition_entries": 64,
+            "used_event_count": 8
+          },
+          "region": {
+            "declared_alphabet_size": 16,
+            "horizon": 8,
+            "port_count": 3,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "state_bits": 0,
+            "states_le_h": 1,
+            "states_lt_h": 1,
+            "table_entries": 8,
+            "total_transition_entries": 8,
+            "used_event_count": 8
+          },
+          "separate_state_bits": 4,
+          "separate_states": 10,
+          "separate_table_entries": 16
+        },
+        "free_clock": {
+          "clock_cost": 0,
+          "protocol_alphabet_size": 2,
+          "q": 1,
+          "q_t_counts": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "state_bits": 0,
+          "state_count": 1,
+          "table_entries": 8
+        },
+        "horizon": 8,
+        "n_inputs": 1,
+        "n_outputs": 2,
+        "name": "chain_T8",
+        "no_clock": {
+          "environment": {
+            "declared_alphabet_size": 1,
+            "horizon": 8,
+            "port_count": 1,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "state_bits": 4,
+            "states_le_h": 9,
+            "states_lt_h": 8,
+            "table_entries": 8,
+            "total_transition_entries": 8,
+            "used_event_count": 1
+          },
+          "joint": {
+            "declared_alphabet_size": 2,
+            "horizon": 8,
+            "port_count": 2,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "state_bits": 4,
+            "states_le_h": 9,
+            "states_lt_h": 8,
+            "table_entries": 8,
+            "total_transition_entries": 64,
+            "used_event_count": 2
+          },
+          "region": {
+            "declared_alphabet_size": 2,
+            "horizon": 8,
+            "port_count": 2,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "state_bits": 3,
+            "states_le_h": 8,
+            "states_lt_h": 8,
+            "table_entries": 8,
+            "total_transition_entries": 8,
+            "used_event_count": 2
+          },
+          "state_bits": 3,
+          "state_count": 8,
+          "table_entries": 8
+        },
+        "phase_system": {
+          "per_initial": [
+            {
+              "expected_trace_count": 9,
+              "initial_vector": [
+                0,
+                0,
+                0
+              ],
+              "observed_trace_count": 9,
+              "phases_ok": true,
+              "quiescent_at_horizon": true,
+              "source_initial": "0",
+              "valid": true
+            }
+          ],
+          "q": 1,
+          "q_t_counts": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "relations": {
+          "clock_alphabet_eq_T": true,
+          "clock_bits_eq_ceil_log2_T_plus_1": true,
+          "clock_entries_eq_T": true,
+          "clock_states_eq_T_plus_1": true,
+          "joint_phase_bits_eq_ceil_log2_sum_plus_1": true,
+          "joint_phase_bits_ge_stat": true,
+          "joint_phase_entries_eq_layered": true,
+          "joint_phase_states_eq_sum_plus_1": true,
+          "phase_region_bits_eq_free": true,
+          "phase_region_entries_eq_layered": true,
+          "phase_region_layers_match_q_t": true,
+          "phase_region_states_eq_q": true,
+          "phase_valid": true,
+          "round6_bit_bounds": true,
+          "round6_bounds": true,
+          "separate_bits_ge_stat": true,
+          "separate_entries_ge_stationary": true,
+          "stationary_entries_le_layered": true,
+          "unclocked_region_bits_eq_stat": true,
+          "unclocked_region_entries_eq_N_A": true,
+          "unclocked_region_states_eq_N": true,
+          "unclocked_valid": true,
+          "witness_reach_le_equals_N": true,
+          "witness_reach_lt_equals_N": true
+        },
+        "round6": {
+          "bit_gap": 3,
+          "bounds_ok": true,
+          "class_counts": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "congruence_ok": true,
+          "free_bits": 0,
+          "layered_nonterminal_nodes": 8,
+          "min_stationary_states": 8,
+          "q": 1,
+          "source_reachable_states": 8,
+          "state_gap": 7,
+          "stationary_bits": 3,
+          "witness_reach_le": 8,
+          "witness_reach_lt": 8
+        },
+        "source_states": 8,
+        "unclocked_system": {
+          "per_initial": [
+            {
+              "expected_trace_count": 9,
+              "initial_vector": [
+                0,
+                0
+              ],
+              "observed_trace_count": 9,
+              "quiescent_at_horizon": true,
+              "source_initial": "0",
+              "valid": true
+            }
+          ],
+          "verification": {
+            "alphabet_ok": true,
+            "horizon": 8,
+            "initial_map": {
+              "0": 0
+            },
+            "states_checked": 8,
+            "valid": true
+          }
+        },
+        "witness_machine": {
+          "initial_map": {
+            "0": 0
+          },
+          "name": "chain_T8/stationary-min-8",
+          "states": 8
+        }
+      },
+      {
+        "all_relations_ok": true,
+        "coincidence": {
+          "state_bits_coincide": false,
+          "state_counts_coincide": false,
+          "table_entries_coincide": true
+        },
+        "deltas": {
+          "explicit_separate_minus_stationary_bits": 0,
+          "joint_phase_minus_stationary_states": 1,
+          "stationary_minus_free_bits": 4,
+          "stationary_minus_layered_table_entries": 0
+        },
+        "explicit_phase_clock": {
+          "clock": {
+            "declared_alphabet_size": 9,
+            "horizon": 9,
+            "port_count": 1,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "state_bits": 4,
+            "states_le_h": 10,
+            "states_lt_h": 9,
+            "table_entries": 9,
+            "total_transition_entries": 9,
+            "used_event_count": 9
+          },
+          "environment": {
+            "declared_alphabet_size": 1,
+            "horizon": 9,
+            "port_count": 1,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "state_bits": 4,
+            "states_le_h": 10,
+            "states_lt_h": 9,
+            "table_entries": 9,
+            "total_transition_entries": 9,
+            "used_event_count": 1
+          },
+          "joint": {
+            "declared_alphabet_size": 18,
+            "horizon": 9,
+            "port_count": 3,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "state_bits": 4,
+            "states_le_h": 10,
+            "states_lt_h": 9,
+            "table_entries": 9,
+            "total_transition_entries": 81,
+            "used_event_count": 9
+          },
+          "region": {
+            "declared_alphabet_size": 18,
+            "horizon": 9,
+            "port_count": 3,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "state_bits": 0,
+            "states_le_h": 1,
+            "states_lt_h": 1,
+            "table_entries": 9,
+            "total_transition_entries": 9,
+            "used_event_count": 9
+          },
+          "separate_state_bits": 4,
+          "separate_states": 11,
+          "separate_table_entries": 18
+        },
+        "free_clock": {
+          "clock_cost": 0,
+          "protocol_alphabet_size": 2,
+          "q": 1,
+          "q_t_counts": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "state_bits": 0,
+          "state_count": 1,
+          "table_entries": 9
+        },
+        "horizon": 9,
+        "n_inputs": 1,
+        "n_outputs": 2,
+        "name": "chain_T9",
+        "no_clock": {
+          "environment": {
+            "declared_alphabet_size": 1,
+            "horizon": 9,
+            "port_count": 1,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "state_bits": 4,
+            "states_le_h": 10,
+            "states_lt_h": 9,
+            "table_entries": 9,
+            "total_transition_entries": 9,
+            "used_event_count": 1
+          },
+          "joint": {
+            "declared_alphabet_size": 2,
+            "horizon": 9,
+            "port_count": 2,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "state_bits": 4,
+            "states_le_h": 10,
+            "states_lt_h": 9,
+            "table_entries": 9,
+            "total_transition_entries": 81,
+            "used_event_count": 2
+          },
+          "region": {
+            "declared_alphabet_size": 2,
+            "horizon": 9,
+            "port_count": 2,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "state_bits": 4,
+            "states_le_h": 9,
+            "states_lt_h": 9,
+            "table_entries": 9,
+            "total_transition_entries": 9,
+            "used_event_count": 2
+          },
+          "state_bits": 4,
+          "state_count": 9,
+          "table_entries": 9
+        },
+        "phase_system": {
+          "per_initial": [
+            {
+              "expected_trace_count": 10,
+              "initial_vector": [
+                0,
+                0,
+                0
+              ],
+              "observed_trace_count": 10,
+              "phases_ok": true,
+              "quiescent_at_horizon": true,
+              "source_initial": "0",
+              "valid": true
+            }
+          ],
+          "q": 1,
+          "q_t_counts": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "relations": {
+          "clock_alphabet_eq_T": true,
+          "clock_bits_eq_ceil_log2_T_plus_1": true,
+          "clock_entries_eq_T": true,
+          "clock_states_eq_T_plus_1": true,
+          "joint_phase_bits_eq_ceil_log2_sum_plus_1": true,
+          "joint_phase_bits_ge_stat": true,
+          "joint_phase_entries_eq_layered": true,
+          "joint_phase_states_eq_sum_plus_1": true,
+          "phase_region_bits_eq_free": true,
+          "phase_region_entries_eq_layered": true,
+          "phase_region_layers_match_q_t": true,
+          "phase_region_states_eq_q": true,
+          "phase_valid": true,
+          "round6_bit_bounds": true,
+          "round6_bounds": true,
+          "separate_bits_ge_stat": true,
+          "separate_entries_ge_stationary": true,
+          "stationary_entries_le_layered": true,
+          "unclocked_region_bits_eq_stat": true,
+          "unclocked_region_entries_eq_N_A": true,
+          "unclocked_region_states_eq_N": true,
+          "unclocked_valid": true,
+          "witness_reach_le_equals_N": true,
+          "witness_reach_lt_equals_N": true
+        },
+        "round6": {
+          "bit_gap": 4,
+          "bounds_ok": true,
+          "class_counts": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "congruence_ok": true,
+          "free_bits": 0,
+          "layered_nonterminal_nodes": 9,
+          "min_stationary_states": 9,
+          "q": 1,
+          "source_reachable_states": 9,
+          "state_gap": 8,
+          "stationary_bits": 4,
+          "witness_reach_le": 9,
+          "witness_reach_lt": 9
+        },
+        "source_states": 9,
+        "unclocked_system": {
+          "per_initial": [
+            {
+              "expected_trace_count": 10,
+              "initial_vector": [
+                0,
+                0
+              ],
+              "observed_trace_count": 10,
+              "quiescent_at_horizon": true,
+              "source_initial": "0",
+              "valid": true
+            }
+          ],
+          "verification": {
+            "alphabet_ok": true,
+            "horizon": 9,
+            "initial_map": {
+              "0": 0
+            },
+            "states_checked": 9,
+            "valid": true
+          }
+        },
+        "witness_machine": {
+          "initial_map": {
+            "0": 0
+          },
+          "name": "chain_T9/stationary-min-9",
+          "states": 9
+        }
+      },
+      {
+        "all_relations_ok": true,
+        "coincidence": {
+          "state_bits_coincide": false,
+          "state_counts_coincide": false,
+          "table_entries_coincide": true
+        },
+        "deltas": {
+          "explicit_separate_minus_stationary_bits": 1,
+          "joint_phase_minus_stationary_states": 1,
+          "stationary_minus_free_bits": 4,
+          "stationary_minus_layered_table_entries": 0
+        },
+        "explicit_phase_clock": {
+          "clock": {
+            "declared_alphabet_size": 16,
+            "horizon": 16,
+            "port_count": 1,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "state_bits": 5,
+            "states_le_h": 17,
+            "states_lt_h": 16,
+            "table_entries": 16,
+            "total_transition_entries": 16,
+            "used_event_count": 16
+          },
+          "environment": {
+            "declared_alphabet_size": 1,
+            "horizon": 16,
+            "port_count": 1,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "state_bits": 5,
+            "states_le_h": 17,
+            "states_lt_h": 16,
+            "table_entries": 16,
+            "total_transition_entries": 16,
+            "used_event_count": 1
+          },
+          "joint": {
+            "declared_alphabet_size": 32,
+            "horizon": 16,
+            "port_count": 3,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "state_bits": 5,
+            "states_le_h": 17,
+            "states_lt_h": 16,
+            "table_entries": 16,
+            "total_transition_entries": 256,
+            "used_event_count": 16
+          },
+          "region": {
+            "declared_alphabet_size": 32,
+            "horizon": 16,
+            "port_count": 3,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "state_bits": 0,
+            "states_le_h": 1,
+            "states_lt_h": 1,
+            "table_entries": 16,
+            "total_transition_entries": 16,
+            "used_event_count": 16
+          },
+          "separate_state_bits": 5,
+          "separate_states": 18,
+          "separate_table_entries": 32
+        },
+        "free_clock": {
+          "clock_cost": 0,
+          "protocol_alphabet_size": 2,
+          "q": 1,
+          "q_t_counts": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "state_bits": 0,
+          "state_count": 1,
+          "table_entries": 16
+        },
+        "horizon": 16,
+        "n_inputs": 1,
+        "n_outputs": 2,
+        "name": "chain_T16",
+        "no_clock": {
+          "environment": {
+            "declared_alphabet_size": 1,
+            "horizon": 16,
+            "port_count": 1,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "state_bits": 5,
+            "states_le_h": 17,
+            "states_lt_h": 16,
+            "table_entries": 16,
+            "total_transition_entries": 16,
+            "used_event_count": 1
+          },
+          "joint": {
+            "declared_alphabet_size": 2,
+            "horizon": 16,
+            "port_count": 2,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "state_bits": 5,
+            "states_le_h": 17,
+            "states_lt_h": 16,
+            "table_entries": 16,
+            "total_transition_entries": 256,
+            "used_event_count": 2
+          },
+          "region": {
+            "declared_alphabet_size": 2,
+            "horizon": 16,
+            "port_count": 2,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "state_bits": 4,
+            "states_le_h": 16,
+            "states_lt_h": 16,
+            "table_entries": 16,
+            "total_transition_entries": 16,
+            "used_event_count": 2
+          },
+          "state_bits": 4,
+          "state_count": 16,
+          "table_entries": 16
+        },
+        "phase_system": {
+          "per_initial": [
+            {
+              "expected_trace_count": 17,
+              "initial_vector": [
+                0,
+                0,
+                0
+              ],
+              "observed_trace_count": 17,
+              "phases_ok": true,
+              "quiescent_at_horizon": true,
+              "source_initial": "0",
+              "valid": true
+            }
+          ],
+          "q": 1,
+          "q_t_counts": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "relations": {
+          "clock_alphabet_eq_T": true,
+          "clock_bits_eq_ceil_log2_T_plus_1": true,
+          "clock_entries_eq_T": true,
+          "clock_states_eq_T_plus_1": true,
+          "joint_phase_bits_eq_ceil_log2_sum_plus_1": true,
+          "joint_phase_bits_ge_stat": true,
+          "joint_phase_entries_eq_layered": true,
+          "joint_phase_states_eq_sum_plus_1": true,
+          "phase_region_bits_eq_free": true,
+          "phase_region_entries_eq_layered": true,
+          "phase_region_layers_match_q_t": true,
+          "phase_region_states_eq_q": true,
+          "phase_valid": true,
+          "round6_bit_bounds": true,
+          "round6_bounds": true,
+          "separate_bits_ge_stat": true,
+          "separate_entries_ge_stationary": true,
+          "stationary_entries_le_layered": true,
+          "unclocked_region_bits_eq_stat": true,
+          "unclocked_region_entries_eq_N_A": true,
+          "unclocked_region_states_eq_N": true,
+          "unclocked_valid": true,
+          "witness_reach_le_equals_N": true,
+          "witness_reach_lt_equals_N": true
+        },
+        "round6": {
+          "bit_gap": 4,
+          "bounds_ok": true,
+          "class_counts": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "congruence_ok": true,
+          "free_bits": 0,
+          "layered_nonterminal_nodes": 16,
+          "min_stationary_states": 16,
+          "q": 1,
+          "source_reachable_states": 16,
+          "state_gap": 15,
+          "stationary_bits": 4,
+          "witness_reach_le": 16,
+          "witness_reach_lt": 16
+        },
+        "source_states": 16,
+        "unclocked_system": {
+          "per_initial": [
+            {
+              "expected_trace_count": 17,
+              "initial_vector": [
+                0,
+                0
+              ],
+              "observed_trace_count": 17,
+              "quiescent_at_horizon": true,
+              "source_initial": "0",
+              "valid": true
+            }
+          ],
+          "verification": {
+            "alphabet_ok": true,
+            "horizon": 16,
+            "initial_map": {
+              "0": 0
+            },
+            "states_checked": 16,
+            "valid": true
+          }
+        },
+        "witness_machine": {
+          "initial_map": {
+            "0": 0
+          },
+          "name": "chain_T16/stationary-min-16",
+          "states": 16
+        }
+      },
+      {
+        "all_relations_ok": true,
+        "coincidence": {
+          "state_bits_coincide": false,
+          "state_counts_coincide": false,
+          "table_entries_coincide": true
+        },
+        "deltas": {
+          "explicit_separate_minus_stationary_bits": 1,
+          "joint_phase_minus_stationary_states": 1,
+          "stationary_minus_free_bits": 1,
+          "stationary_minus_layered_table_entries": 0
+        },
+        "explicit_phase_clock": {
+          "clock": {
+            "declared_alphabet_size": 2,
+            "horizon": 2,
+            "port_count": 1,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1
+            ],
+            "state_bits": 2,
+            "states_le_h": 3,
+            "states_lt_h": 2,
+            "table_entries": 2,
+            "total_transition_entries": 2,
+            "used_event_count": 2
+          },
+          "environment": {
+            "declared_alphabet_size": 1,
+            "horizon": 2,
+            "port_count": 1,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1
+            ],
+            "state_bits": 2,
+            "states_le_h": 3,
+            "states_lt_h": 2,
+            "table_entries": 2,
+            "total_transition_entries": 2,
+            "used_event_count": 1
+          },
+          "joint": {
+            "declared_alphabet_size": 8,
+            "horizon": 2,
+            "port_count": 3,
+            "reachable_counts_by_length": [
+              2,
+              2,
+              1
+            ],
+            "state_bits": 3,
+            "states_le_h": 5,
+            "states_lt_h": 4,
+            "table_entries": 4,
+            "total_transition_entries": 8,
+            "used_event_count": 4
+          },
+          "region": {
+            "declared_alphabet_size": 8,
+            "horizon": 2,
+            "port_count": 3,
+            "reachable_counts_by_length": [
+              2,
+              2,
+              1
+            ],
+            "state_bits": 1,
+            "states_le_h": 2,
+            "states_lt_h": 2,
+            "table_entries": 4,
+            "total_transition_entries": 4,
+            "used_event_count": 4
+          },
+          "separate_state_bits": 3,
+          "separate_states": 5,
+          "separate_table_entries": 6
+        },
+        "free_clock": {
+          "clock_cost": 0,
+          "protocol_alphabet_size": 4,
+          "q": 2,
+          "q_t_counts": [
+            2,
+            2,
+            1
+          ],
+          "state_bits": 1,
+          "state_count": 2,
+          "table_entries": 4
+        },
+        "horizon": 2,
+        "n_inputs": 1,
+        "n_outputs": 4,
+        "name": "product_phase_T2_q2",
+        "no_clock": {
+          "environment": {
+            "declared_alphabet_size": 1,
+            "horizon": 2,
+            "port_count": 1,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1
+            ],
+            "state_bits": 2,
+            "states_le_h": 3,
+            "states_lt_h": 2,
+            "table_entries": 2,
+            "total_transition_entries": 2,
+            "used_event_count": 1
+          },
+          "joint": {
+            "declared_alphabet_size": 4,
+            "horizon": 2,
+            "port_count": 2,
+            "reachable_counts_by_length": [
+              2,
+              2,
+              2
+            ],
+            "state_bits": 3,
+            "states_le_h": 6,
+            "states_lt_h": 4,
+            "table_entries": 4,
+            "total_transition_entries": 8,
+            "used_event_count": 4
+          },
+          "region": {
+            "declared_alphabet_size": 4,
+            "horizon": 2,
+            "port_count": 2,
+            "reachable_counts_by_length": [
+              2,
+              2,
+              2
+            ],
+            "state_bits": 2,
+            "states_le_h": 4,
+            "states_lt_h": 4,
+            "table_entries": 4,
+            "total_transition_entries": 4,
+            "used_event_count": 4
+          },
+          "state_bits": 2,
+          "state_count": 4,
+          "table_entries": 4
+        },
+        "phase_system": {
+          "per_initial": [
+            {
+              "expected_trace_count": 3,
+              "initial_vector": [
+                0,
+                0,
+                0
+              ],
+              "observed_trace_count": 3,
+              "phases_ok": true,
+              "quiescent_at_horizon": true,
+              "source_initial": "0",
+              "valid": true
+            },
+            {
+              "expected_trace_count": 3,
+              "initial_vector": [
+                1,
+                0,
+                0
+              ],
+              "observed_trace_count": 3,
+              "phases_ok": true,
+              "quiescent_at_horizon": true,
+              "source_initial": "1",
+              "valid": true
+            }
+          ],
+          "q": 2,
+          "q_t_counts": [
+            2,
+            2
+          ]
+        },
+        "relations": {
+          "clock_alphabet_eq_T": true,
+          "clock_bits_eq_ceil_log2_T_plus_1": true,
+          "clock_entries_eq_T": true,
+          "clock_states_eq_T_plus_1": true,
+          "joint_phase_bits_eq_ceil_log2_sum_plus_1": true,
+          "joint_phase_bits_ge_stat": true,
+          "joint_phase_entries_eq_layered": true,
+          "joint_phase_states_eq_sum_plus_1": true,
+          "phase_region_bits_eq_free": true,
+          "phase_region_entries_eq_layered": true,
+          "phase_region_layers_match_q_t": true,
+          "phase_region_states_eq_q": true,
+          "phase_valid": true,
+          "round6_bit_bounds": true,
+          "round6_bounds": true,
+          "separate_bits_ge_stat": true,
+          "separate_entries_ge_stationary": true,
+          "stationary_entries_le_layered": true,
+          "unclocked_region_bits_eq_stat": true,
+          "unclocked_region_entries_eq_N_A": true,
+          "unclocked_region_states_eq_N": true,
+          "unclocked_valid": true,
+          "witness_reach_le_equals_N": true,
+          "witness_reach_lt_equals_N": true
+        },
+        "round6": {
+          "bit_gap": 1,
+          "bounds_ok": true,
+          "class_counts": [
+            2,
+            2,
+            1
+          ],
+          "congruence_ok": true,
+          "free_bits": 1,
+          "layered_nonterminal_nodes": 4,
+          "min_stationary_states": 4,
+          "q": 2,
+          "source_reachable_states": 4,
+          "state_gap": 2,
+          "stationary_bits": 2,
+          "witness_reach_le": 4,
+          "witness_reach_lt": 4
+        },
+        "source_states": 4,
+        "unclocked_system": {
+          "per_initial": [
+            {
+              "expected_trace_count": 3,
+              "initial_vector": [
+                0,
+                0
+              ],
+              "observed_trace_count": 3,
+              "quiescent_at_horizon": true,
+              "source_initial": "0",
+              "valid": true
+            },
+            {
+              "expected_trace_count": 3,
+              "initial_vector": [
+                1,
+                0
+              ],
+              "observed_trace_count": 3,
+              "quiescent_at_horizon": true,
+              "source_initial": "1",
+              "valid": true
+            }
+          ],
+          "verification": {
+            "alphabet_ok": true,
+            "horizon": 2,
+            "initial_map": {
+              "0": 0,
+              "1": 1
+            },
+            "states_checked": 4,
+            "valid": true
+          }
+        },
+        "witness_machine": {
+          "initial_map": {
+            "0": 0,
+            "1": 1
+          },
+          "name": "product_phase_T2_q2/stationary-min-2",
+          "states": 4
+        }
+      },
+      {
+        "all_relations_ok": true,
+        "coincidence": {
+          "state_bits_coincide": false,
+          "state_counts_coincide": false,
+          "table_entries_coincide": true
+        },
+        "deltas": {
+          "explicit_separate_minus_stationary_bits": 1,
+          "joint_phase_minus_stationary_states": 1,
+          "stationary_minus_free_bits": 1,
+          "stationary_minus_layered_table_entries": 0
+        },
+        "explicit_phase_clock": {
+          "clock": {
+            "declared_alphabet_size": 2,
+            "horizon": 2,
+            "port_count": 1,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1
+            ],
+            "state_bits": 2,
+            "states_le_h": 3,
+            "states_lt_h": 2,
+            "table_entries": 2,
+            "total_transition_entries": 2,
+            "used_event_count": 2
+          },
+          "environment": {
+            "declared_alphabet_size": 1,
+            "horizon": 2,
+            "port_count": 1,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1
+            ],
+            "state_bits": 2,
+            "states_le_h": 3,
+            "states_lt_h": 2,
+            "table_entries": 2,
+            "total_transition_entries": 2,
+            "used_event_count": 1
+          },
+          "joint": {
+            "declared_alphabet_size": 12,
+            "horizon": 2,
+            "port_count": 3,
+            "reachable_counts_by_length": [
+              3,
+              3,
+              1
+            ],
+            "state_bits": 3,
+            "states_le_h": 7,
+            "states_lt_h": 6,
+            "table_entries": 6,
+            "total_transition_entries": 12,
+            "used_event_count": 6
+          },
+          "region": {
+            "declared_alphabet_size": 12,
+            "horizon": 2,
+            "port_count": 3,
+            "reachable_counts_by_length": [
+              3,
+              3,
+              1
+            ],
+            "state_bits": 2,
+            "states_le_h": 3,
+            "states_lt_h": 3,
+            "table_entries": 6,
+            "total_transition_entries": 6,
+            "used_event_count": 6
+          },
+          "separate_state_bits": 4,
+          "separate_states": 6,
+          "separate_table_entries": 8
+        },
+        "free_clock": {
+          "clock_cost": 0,
+          "protocol_alphabet_size": 6,
+          "q": 3,
+          "q_t_counts": [
+            3,
+            3,
+            1
+          ],
+          "state_bits": 2,
+          "state_count": 3,
+          "table_entries": 6
+        },
+        "horizon": 2,
+        "n_inputs": 1,
+        "n_outputs": 6,
+        "name": "product_phase_T2_q3",
+        "no_clock": {
+          "environment": {
+            "declared_alphabet_size": 1,
+            "horizon": 2,
+            "port_count": 1,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1
+            ],
+            "state_bits": 2,
+            "states_le_h": 3,
+            "states_lt_h": 2,
+            "table_entries": 2,
+            "total_transition_entries": 2,
+            "used_event_count": 1
+          },
+          "joint": {
+            "declared_alphabet_size": 6,
+            "horizon": 2,
+            "port_count": 2,
+            "reachable_counts_by_length": [
+              3,
+              3,
+              3
+            ],
+            "state_bits": 4,
+            "states_le_h": 9,
+            "states_lt_h": 6,
+            "table_entries": 6,
+            "total_transition_entries": 12,
+            "used_event_count": 6
+          },
+          "region": {
+            "declared_alphabet_size": 6,
+            "horizon": 2,
+            "port_count": 2,
+            "reachable_counts_by_length": [
+              3,
+              3,
+              3
+            ],
+            "state_bits": 3,
+            "states_le_h": 6,
+            "states_lt_h": 6,
+            "table_entries": 6,
+            "total_transition_entries": 6,
+            "used_event_count": 6
+          },
+          "state_bits": 3,
+          "state_count": 6,
+          "table_entries": 6
+        },
+        "phase_system": {
+          "per_initial": [
+            {
+              "expected_trace_count": 3,
+              "initial_vector": [
+                0,
+                0,
+                0
+              ],
+              "observed_trace_count": 3,
+              "phases_ok": true,
+              "quiescent_at_horizon": true,
+              "source_initial": "0",
+              "valid": true
+            },
+            {
+              "expected_trace_count": 3,
+              "initial_vector": [
+                1,
+                0,
+                0
+              ],
+              "observed_trace_count": 3,
+              "phases_ok": true,
+              "quiescent_at_horizon": true,
+              "source_initial": "1",
+              "valid": true
+            },
+            {
+              "expected_trace_count": 3,
+              "initial_vector": [
+                2,
+                0,
+                0
+              ],
+              "observed_trace_count": 3,
+              "phases_ok": true,
+              "quiescent_at_horizon": true,
+              "source_initial": "2",
+              "valid": true
+            }
+          ],
+          "q": 3,
+          "q_t_counts": [
+            3,
+            3
+          ]
+        },
+        "relations": {
+          "clock_alphabet_eq_T": true,
+          "clock_bits_eq_ceil_log2_T_plus_1": true,
+          "clock_entries_eq_T": true,
+          "clock_states_eq_T_plus_1": true,
+          "joint_phase_bits_eq_ceil_log2_sum_plus_1": true,
+          "joint_phase_bits_ge_stat": true,
+          "joint_phase_entries_eq_layered": true,
+          "joint_phase_states_eq_sum_plus_1": true,
+          "phase_region_bits_eq_free": true,
+          "phase_region_entries_eq_layered": true,
+          "phase_region_layers_match_q_t": true,
+          "phase_region_states_eq_q": true,
+          "phase_valid": true,
+          "round6_bit_bounds": true,
+          "round6_bounds": true,
+          "separate_bits_ge_stat": true,
+          "separate_entries_ge_stationary": true,
+          "stationary_entries_le_layered": true,
+          "unclocked_region_bits_eq_stat": true,
+          "unclocked_region_entries_eq_N_A": true,
+          "unclocked_region_states_eq_N": true,
+          "unclocked_valid": true,
+          "witness_reach_le_equals_N": true,
+          "witness_reach_lt_equals_N": true
+        },
+        "round6": {
+          "bit_gap": 1,
+          "bounds_ok": true,
+          "class_counts": [
+            3,
+            3,
+            1
+          ],
+          "congruence_ok": true,
+          "free_bits": 2,
+          "layered_nonterminal_nodes": 6,
+          "min_stationary_states": 6,
+          "q": 3,
+          "source_reachable_states": 6,
+          "state_gap": 3,
+          "stationary_bits": 3,
+          "witness_reach_le": 6,
+          "witness_reach_lt": 6
+        },
+        "source_states": 6,
+        "unclocked_system": {
+          "per_initial": [
+            {
+              "expected_trace_count": 3,
+              "initial_vector": [
+                0,
+                0
+              ],
+              "observed_trace_count": 3,
+              "quiescent_at_horizon": true,
+              "source_initial": "0",
+              "valid": true
+            },
+            {
+              "expected_trace_count": 3,
+              "initial_vector": [
+                1,
+                0
+              ],
+              "observed_trace_count": 3,
+              "quiescent_at_horizon": true,
+              "source_initial": "1",
+              "valid": true
+            },
+            {
+              "expected_trace_count": 3,
+              "initial_vector": [
+                2,
+                0
+              ],
+              "observed_trace_count": 3,
+              "quiescent_at_horizon": true,
+              "source_initial": "2",
+              "valid": true
+            }
+          ],
+          "verification": {
+            "alphabet_ok": true,
+            "horizon": 2,
+            "initial_map": {
+              "0": 0,
+              "1": 1,
+              "2": 2
+            },
+            "states_checked": 6,
+            "valid": true
+          }
+        },
+        "witness_machine": {
+          "initial_map": {
+            "0": 0,
+            "1": 1,
+            "2": 2
+          },
+          "name": "product_phase_T2_q3/stationary-min-2",
+          "states": 6
+        }
+      },
+      {
+        "all_relations_ok": true,
+        "coincidence": {
+          "state_bits_coincide": false,
+          "state_counts_coincide": false,
+          "table_entries_coincide": true
+        },
+        "deltas": {
+          "explicit_separate_minus_stationary_bits": 0,
+          "joint_phase_minus_stationary_states": 1,
+          "stationary_minus_free_bits": 2,
+          "stationary_minus_layered_table_entries": 0
+        },
+        "explicit_phase_clock": {
+          "clock": {
+            "declared_alphabet_size": 3,
+            "horizon": 3,
+            "port_count": 1,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "state_bits": 2,
+            "states_le_h": 4,
+            "states_lt_h": 3,
+            "table_entries": 3,
+            "total_transition_entries": 3,
+            "used_event_count": 3
+          },
+          "environment": {
+            "declared_alphabet_size": 1,
+            "horizon": 3,
+            "port_count": 1,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "state_bits": 2,
+            "states_le_h": 4,
+            "states_lt_h": 3,
+            "table_entries": 3,
+            "total_transition_entries": 3,
+            "used_event_count": 1
+          },
+          "joint": {
+            "declared_alphabet_size": 12,
+            "horizon": 3,
+            "port_count": 3,
+            "reachable_counts_by_length": [
+              2,
+              2,
+              2,
+              1
+            ],
+            "state_bits": 3,
+            "states_le_h": 7,
+            "states_lt_h": 6,
+            "table_entries": 6,
+            "total_transition_entries": 18,
+            "used_event_count": 6
+          },
+          "region": {
+            "declared_alphabet_size": 12,
+            "horizon": 3,
+            "port_count": 3,
+            "reachable_counts_by_length": [
+              2,
+              2,
+              2,
+              1
+            ],
+            "state_bits": 1,
+            "states_le_h": 2,
+            "states_lt_h": 2,
+            "table_entries": 6,
+            "total_transition_entries": 6,
+            "used_event_count": 6
+          },
+          "separate_state_bits": 3,
+          "separate_states": 6,
+          "separate_table_entries": 9
+        },
+        "free_clock": {
+          "clock_cost": 0,
+          "protocol_alphabet_size": 4,
+          "q": 2,
+          "q_t_counts": [
+            2,
+            2,
+            2,
+            1
+          ],
+          "state_bits": 1,
+          "state_count": 2,
+          "table_entries": 6
+        },
+        "horizon": 3,
+        "n_inputs": 1,
+        "n_outputs": 4,
+        "name": "product_phase_T3_q2",
+        "no_clock": {
+          "environment": {
+            "declared_alphabet_size": 1,
+            "horizon": 3,
+            "port_count": 1,
+            "reachable_counts_by_length": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "state_bits": 2,
+            "states_le_h": 4,
+            "states_lt_h": 3,
+            "table_entries": 3,
+            "total_transition_entries": 3,
+            "used_event_count": 1
+          },
+          "joint": {
+            "declared_alphabet_size": 4,
+            "horizon": 3,
+            "port_count": 2,
+            "reachable_counts_by_length": [
+              2,
+              2,
+              2,
+              2
+            ],
+            "state_bits": 3,
+            "states_le_h": 8,
+            "states_lt_h": 6,
+            "table_entries": 6,
+            "total_transition_entries": 18,
+            "used_event_count": 4
+          },
+          "region": {
+            "declared_alphabet_size": 4,
+            "horizon": 3,
+            "port_count": 2,
+            "reachable_counts_by_length": [
+              2,
+              2,
+              2,
+              2
+            ],
+            "state_bits": 3,
+            "states_le_h": 6,
+            "states_lt_h": 6,
+            "table_entries": 6,
+            "total_transition_entries": 6,
+            "used_event_count": 4
+          },
+          "state_bits": 3,
+          "state_count": 6,
+          "table_entries": 6
+        },
+        "phase_system": {
+          "per_initial": [
+            {
+              "expected_trace_count": 4,
+              "initial_vector": [
+                0,
+                0,
+                0
+              ],
+              "observed_trace_count": 4,
+              "phases_ok": true,
+              "quiescent_at_horizon": true,
+              "source_initial": "0",
+              "valid": true
+            },
+            {
+              "expected_trace_count": 4,
+              "initial_vector": [
+                1,
+                0,
+                0
+              ],
+              "observed_trace_count": 4,
+              "phases_ok": true,
+              "quiescent_at_horizon": true,
+              "source_initial": "1",
+              "valid": true
+            }
+          ],
+          "q": 2,
+          "q_t_counts": [
+            2,
+            2,
+            2
+          ]
+        },
+        "relations": {
+          "clock_alphabet_eq_T": true,
+          "clock_bits_eq_ceil_log2_T_plus_1": true,
+          "clock_entries_eq_T": true,
+          "clock_states_eq_T_plus_1": true,
+          "joint_phase_bits_eq_ceil_log2_sum_plus_1": true,
+          "joint_phase_bits_ge_stat": true,
+          "joint_phase_entries_eq_layered": true,
+          "joint_phase_states_eq_sum_plus_1": true,
+          "phase_region_bits_eq_free": true,
+          "phase_region_entries_eq_layered": true,
+          "phase_region_layers_match_q_t": true,
+          "phase_region_states_eq_q": true,
+          "phase_valid": true,
+          "round6_bit_bounds": true,
+          "round6_bounds": true,
+          "separate_bits_ge_stat": true,
+          "separate_entries_ge_stationary": true,
+          "stationary_entries_le_layered": true,
+          "unclocked_region_bits_eq_stat": true,
+          "unclocked_region_entries_eq_N_A": true,
+          "unclocked_region_states_eq_N": true,
+          "unclocked_valid": true,
+          "witness_reach_le_equals_N": true,
+          "witness_reach_lt_equals_N": true
+        },
+        "round6": {
+          "bit_gap": 2,
+          "bounds_ok": true,
+          "class_counts": [
+            2,
+            2,
+            2,
+            1
+          ],
+          "congruence_ok": true,
+          "free_bits": 1,
+          "layered_nonterminal_nodes": 6,
+          "min_stationary_states": 6,
+          "q": 2,
+          "source_reachable_states": 6,
+          "state_gap": 4,
+          "stationary_bits": 3,
+          "witness_reach_le": 6,
+          "witness_reach_lt": 6
+        },
+        "source_states": 6,
+        "unclocked_system": {
+          "per_initial": [
+            {
+              "expected_trace_count": 4,
+              "initial_vector": [
+                0,
+                0
+              ],
+              "observed_trace_count": 4,
+              "quiescent_at_horizon": true,
+              "source_initial": "0",
+              "valid": true
+            },
+            {
+              "expected_trace_count": 4,
+              "initial_vector": [
+                1,
+                0
+              ],
+              "observed_trace_count": 4,
+              "quiescent_at_horizon": true,
+              "source_initial": "1",
+              "valid": true
+            }
+          ],
+          "verification": {
+            "alphabet_ok": true,
+            "horizon": 3,
+            "initial_map": {
+              "0": 0,
+              "1": 1
+            },
+            "states_checked": 6,
+            "valid": true
+          }
+        },
+        "witness_machine": {
+          "initial_map": {
+            "0": 0,
+            "1": 1
+          },
+          "name": "product_phase_T3_q2/stationary-min-3",
+          "states": 6
+        }
+      }
+    ],
+    "failures": []
+  }
+}

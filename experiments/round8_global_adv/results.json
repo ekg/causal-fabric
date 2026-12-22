@@ -32,7 +32,24 @@
    "X1-X1",
    "X1-X2",
    "X1-X3",
-   "X1-X4"
+   "X1-X4",
+   "X1-A10",
+   "X1-A11",
+   "X1-A12",
+   "X1-B11",
+   "X1-B12",
+   "X1-B13",
+   "X1-C10",
+   "X1-C11",
+   "X1-C12",
+   "X1-C13",
+   "X1-C14",
+   "X1-C15",
+   "X1-X5",
+   "X1-A13",
+   "X1-A14",
+   "X1-A15",
+   "X1-A16"
   ],
   "header": [
    "id",
@@ -47,19 +64,1737 @@
   ],
   "live_sibling_snapshot_note": "Run python -m experiments.round8_global_adv.claim_ingest or snapshot_round8_claims(root) to ingest sibling Round-8 claims when present; not embedded in committed results so reproduction survives integration.",
   "path": "experiments/round8_global_adv/claims.tsv",
-  "row_count": 32,
-  "sha256": "674c17c36c816667d0cc7d1983eef93768f1ff351c78a534fa659656d6d7aabd"
+  "row_count": 49,
+  "sha256": "9d4bd4046e1f3aa25aa754e431a470f6d5d73f2befdcb5f6592211e3a40789de"
+ },
+ "followup_audit": {
+  "a1_theory_audit": {
+   "circuit_linear_system_subset_sum": {
+    "mismatch_count": 0,
+    "mismatches": [],
+    "rows": [
+     {
+      "base": 3,
+      "linear_system_exact_solutions": 1,
+      "max_digit_sum": 2,
+      "max_rhs": 1,
+      "n_system_equations": 4,
+      "n_system_variables": 4,
+      "name": "NOT",
+      "no_carries": true,
+      "sat_count": 1,
+      "sat_parity": 1,
+      "subset_count": 1,
+      "subset_items": 8,
+      "subset_parity": 1
+     },
+     {
+      "base": 5,
+      "linear_system_exact_solutions": 1,
+      "max_digit_sum": 4,
+      "max_rhs": 2,
+      "n_system_equations": 5,
+      "n_system_variables": 7,
+      "name": "AND",
+      "no_carries": true,
+      "sat_count": 1,
+      "sat_parity": 1,
+      "subset_count": 1,
+      "subset_items": 14,
+      "subset_parity": 1
+     },
+     {
+      "base": 5,
+      "linear_system_exact_solutions": 2,
+      "max_digit_sum": 4,
+      "max_rhs": 2,
+      "n_system_equations": 5,
+      "n_system_variables": 7,
+      "name": "XOR",
+      "no_carries": true,
+      "sat_count": 2,
+      "sat_parity": 0,
+      "subset_count": 2,
+      "subset_items": 14,
+      "subset_parity": 0
+     },
+     {
+      "base": 3,
+      "linear_system_exact_solutions": 1,
+      "max_digit_sum": 2,
+      "max_rhs": 1,
+      "n_system_equations": 10,
+      "n_system_variables": 10,
+      "name": "NOT_NOT_chain",
+      "no_carries": true,
+      "sat_count": 1,
+      "sat_parity": 1,
+      "subset_count": null,
+      "subset_items": 20,
+      "subset_parity": null
+     },
+     {
+      "base": 5,
+      "linear_system_exact_solutions": null,
+      "max_digit_sum": 4,
+      "max_rhs": 2,
+      "n_system_equations": 12,
+      "n_system_variables": 15,
+      "name": "multi",
+      "no_carries": true,
+      "sat_count": 3,
+      "sat_parity": 1,
+      "subset_count": null,
+      "subset_items": 30,
+      "subset_parity": null
+     }
+    ]
+   },
+   "comparison_with_a3": {
+    "a1_boundaries": [
+     "infinite_zero_padded_line"
+    ],
+    "a1_conclusion": "fixed Rule102 arbitrary-SLP binary-T prediction on zero-padded infinite line is oplusP-hard; Rule60/195 mirror; condition P!=oplusP",
+    "a1_leaves_open_in_lane": [
+     "ring/open boundary for Rule102",
+     "Rule90/150 explicit reductions",
+     "general-additive mask implementation/exhaustive checks",
+     "unconditional lower bound"
+    ],
+    "a1_reduction_gadgets": [
+     "Boolean circuit -> 0/1 selector linear system -> complement-variable base-B subset sum -> superincreasing shift SLP -> Rule102 residue query T=2^H-L, i=B"
+    ],
+    "a1_rules": [
+     102,
+     60,
+     195
+    ],
+    "a3_boundaries": [
+     "dyadic_ring",
+     "infinite_zero_padded_line",
+     "open_absorbing_interior_cone"
+    ],
+    "a3_conclusion": "fixed Rules 60/90/102 arbitrary-SLP binary-T prediction is oplusP-complete on dyadic ring/zero-padded line/open interior (cones); affine complements 195/165/153 inherit; condition P!=oplusP",
+    "a3_reduction_gadgets": [
+     "CNF <=3 -> base-10 digit subset sum -> subset-sum block SLP N=2^(m+L) -> Rule60 query T=(2^m-1)2^L, i=T+t; Rule90/102 mapped queries"
+    ],
+    "a3_rules": [
+     60,
+     90,
+     102,
+     195,
+     165,
+     153
+    ],
+    "a3_supplies": [
+     "ring/open cones via interior cone",
+     "Rule90 via double-time/target identity",
+     "explicit Rules60/90/102 small/named checks"
+    ],
+    "agreement_on_shared_claim": true,
+    "contradictions": [],
+    "non_dyadic_both": true,
+    "notes": [
+     "A1 primary lower bound is line-only; A3 proves ring/open interior for same rules, so no contradiction with A1-C9's in-lane 'open/not proved' list.",
+     "A1 leaves Rule90/150 explicit reductions open in-lane; A3 supplies Rule90 (Rule150 remains open in both).",
+     "Both exclude canonical dyadic from lower bound; both condition on P!=oplusP; both use binary T and single-cell output.",
+     "A1 mask SLP is only O(16H) nodes but represents one operand; arbitrary input SLP inner product with it remains the hard query; neither lane yields a poly algorithm."
+    ],
+    "shared_claim": "fixed Rule102 arbitrary-SLP binary-T single-cell prediction is oplusP-hard on zero-padded infinite line unless P=oplusP"
+   },
+   "end_to_end_reduction": {
+    "mismatch_count": 0,
+    "mismatches": [],
+    "rows": [
+     {
+      "L": "16384",
+      "N": 252294,
+      "T_binary_bits": 19,
+      "canonical_dyadic": false,
+      "g": 68,
+      "k": 14,
+      "log2_N_upper": 19,
+      "matches": true,
+      "name": "NOT",
+      "positions_scanned": 16,
+      "query_parity": 1,
+      "sat_parity": 1,
+      "subset_target": "3280"
+     },
+     {
+      "L": "268435456",
+      "N": 34213372632,
+      "T_binary_bits": 36,
+      "canonical_dyadic": false,
+      "g": 195,
+      "k": 28,
+      "log2_N_upper": 36,
+      "matches": true,
+      "name": "AND",
+      "positions_scanned": 128,
+      "query_parity": 1,
+      "sat_parity": 1,
+      "subset_target": "61035186"
+     },
+     {
+      "L": "268435456",
+      "N": 34213372757,
+      "T_binary_bits": 36,
+      "canonical_dyadic": false,
+      "g": 197,
+      "k": 28,
+      "log2_N_upper": 36,
+      "matches": true,
+      "name": "XOR",
+      "positions_scanned": 128,
+      "query_parity": 0,
+      "sat_parity": 0,
+      "subset_target": "61035311"
+     }
+    ]
+   },
+   "hard_instances_noncanonical": true,
+   "mask_representations": {
+    "checks": 168,
+    "max_mask_slp_nodes_H_le_3": 9,
+    "mismatch_count": 0,
+    "mismatches": []
+   },
+   "no_poly_algorithm_check": {
+    "a1_mask_slp_is_log_size": true,
+    "a1_reduction_produces_non_canonical_slp": true,
+    "a3_hard_instances_trailing_ones_zero": true,
+    "a3_model_s_interval_algorithms_fail_hard_family": true,
+    "mask_slp_alone_solves_two_slp_inner_product": false,
+    "note": "A1 note is explicit: mask SLP alone does not solve arbitrary two-SLP inner product; A3 hard T=(2^m-1)2^L has trailing_ones=0 and support 2^m, defeating interval summaries; both reductions are conditional hardness only.",
+    "poly_algorithm_implied_by_a1_or_a3": false
+   },
+   "noncanonical_gadget_counterexample": {
+    "L": 4,
+    "k": 2,
+    "length": 4,
+    "nodes": 3,
+    "weights": [
+     1,
+     2
+    ]
+   },
+   "residue_selection_lemma": {
+    "checks": 2212,
+    "mismatch_count": 0,
+    "mismatches": []
+   },
+   "rule102_submask_formula": {
+    "checks": 686,
+    "mismatch_count": 0,
+    "mismatches": []
+   },
+   "shift_span_rank": {
+    "checks": 14,
+    "mismatch_count": 0,
+    "mismatches": []
+   },
+   "subset_sum_slp_gadget": {
+    "mismatch_count": 0,
+    "mismatches": [],
+    "rows": [
+     {
+      "H": 6,
+      "L": 8,
+      "T": 56,
+      "canonical_dyadic": false,
+      "k": 3,
+      "length": 29,
+      "nodes": 11,
+      "pads": [
+       0,
+       7,
+       7
+      ],
+      "parities": [
+       {
+        "B": 0,
+        "direct": 1,
+        "exact_parity": 1,
+        "residue_parity": 1
+       },
+       {
+        "B": 1,
+        "direct": 0,
+        "exact_parity": 0,
+        "residue_parity": 0
+       },
+       {
+        "B": 2,
+        "direct": 0,
+        "exact_parity": 0,
+        "residue_parity": 0
+       },
+       {
+        "B": 3,
+        "direct": 0,
+        "exact_parity": 0,
+        "residue_parity": 0
+       },
+       {
+        "B": 4,
+        "direct": 1,
+        "exact_parity": 1,
+        "residue_parity": 1
+       },
+       {
+        "B": 5,
+        "direct": 0,
+        "exact_parity": 0,
+        "residue_parity": 0
+       },
+       {
+        "B": 6,
+        "direct": 0,
+        "exact_parity": 0,
+        "residue_parity": 0
+       },
+       {
+        "B": 7,
+        "direct": 0,
+        "exact_parity": 0,
+        "residue_parity": 0
+       }
+      ],
+      "positions_ok": true,
+      "residues_ok": true,
+      "shifts": [
+       1,
+       9,
+       18
+      ],
+      "weights": [
+       1,
+       1,
+       2
+      ]
+     },
+     {
+      "H": 4,
+      "L": 4,
+      "T": 12,
+      "canonical_dyadic": true,
+      "k": 2,
+      "length": 4,
+      "nodes": 3,
+      "pads": [
+       0,
+       0
+      ],
+      "parities": [
+       {
+        "B": 0,
+        "direct": 1,
+        "exact_parity": 1,
+        "residue_parity": 1
+       },
+       {
+        "B": 1,
+        "direct": 1,
+        "exact_parity": 1,
+        "residue_parity": 1
+       },
+       {
+        "B": 2,
+        "direct": 1,
+        "exact_parity": 1,
+        "residue_parity": 1
+       },
+       {
+        "B": 3,
+        "direct": 1,
+        "exact_parity": 1,
+        "residue_parity": 1
+       }
+      ],
+      "positions_ok": true,
+      "residues_ok": true,
+      "shifts": [
+       1,
+       2
+      ],
+      "weights": [
+       1,
+       2
+      ]
+     },
+     {
+      "H": 4,
+      "L": 4,
+      "T": 12,
+      "canonical_dyadic": false,
+      "k": 2,
+      "length": 7,
+      "nodes": 7,
+      "pads": [
+       0,
+       3
+      ],
+      "parities": [
+       {
+        "B": 0,
+        "direct": 1,
+        "exact_parity": 1,
+        "residue_parity": 1
+       },
+       {
+        "B": 1,
+        "direct": 0,
+        "exact_parity": 0,
+        "residue_parity": 0
+       },
+       {
+        "B": 2,
+        "direct": 1,
+        "exact_parity": 1,
+        "residue_parity": 1
+       },
+       {
+        "B": 3,
+        "direct": 0,
+        "exact_parity": 0,
+        "residue_parity": 0
+       }
+      ],
+      "positions_ok": true,
+      "residues_ok": true,
+      "shifts": [
+       1,
+       5
+      ],
+      "weights": [
+       1,
+       1
+      ]
+     },
+     {
+      "H": 5,
+      "L": 8,
+      "T": 24,
+      "canonical_dyadic": false,
+      "k": 3,
+      "length": 15,
+      "nodes": 9,
+      "pads": [
+       1,
+       0,
+       3
+      ],
+      "parities": [
+       {
+        "B": 0,
+        "direct": 1,
+        "exact_parity": 1,
+        "residue_parity": 1
+       },
+       {
+        "B": 1,
+        "direct": 1,
+        "exact_parity": 1,
+        "residue_parity": 1
+       },
+       {
+        "B": 2,
+        "direct": 1,
+        "exact_parity": 1,
+        "residue_parity": 1
+       },
+       {
+        "B": 3,
+        "direct": 0,
+        "exact_parity": 0,
+        "residue_parity": 0
+       },
+       {
+        "B": 4,
+        "direct": 1,
+        "exact_parity": 1,
+        "residue_parity": 1
+       },
+       {
+        "B": 5,
+        "direct": 1,
+        "exact_parity": 1,
+        "residue_parity": 1
+       },
+       {
+        "B": 6,
+        "direct": 1,
+        "exact_parity": 1,
+        "residue_parity": 1
+       },
+       {
+        "B": 7,
+        "direct": 0,
+        "exact_parity": 0,
+        "residue_parity": 0
+       }
+      ],
+      "positions_ok": true,
+      "residues_ok": true,
+      "shifts": [
+       2,
+       3,
+       9
+      ],
+      "weights": [
+       2,
+       3,
+       1
+      ]
+     }
+    ]
+   }
+  },
+  "a3_bounds_audit": {
+   "affine_complements": {
+    "checks": 1176,
+    "mismatch_count": 0,
+    "mismatches": []
+   },
+   "canonical_dyadic_gap_witness": {
+    "B": 16,
+    "L": 4,
+    "N": 256,
+    "aligned_blocks_total_distinct": 50,
+    "distinct_B_blocks": 16,
+    "distinct_blocks_by_level": {
+     "1": 2,
+     "128": 2,
+     "16": 16,
+     "2": 3,
+     "256": 1,
+     "32": 8,
+     "4": 5,
+     "64": 4,
+     "8": 9
+    },
+    "general_slp_nodes": 14,
+    "not_canonical_dyadic": true,
+    "weights": [
+     1,
+     2,
+     4,
+     8
+    ]
+   },
+   "cnf_gadget": {
+    "checks": 7,
+    "mismatch_count": 0,
+    "mismatches": [],
+    "rows": [
+     {
+      "B": "8192",
+      "clauses": [
+       [
+        1,
+        2
+       ],
+       [
+        -1,
+        2
+       ]
+      ],
+      "max_digit": 5,
+      "n_vars": 2,
+      "n_weights": 8,
+      "no_carries": true,
+      "sat_parity": 0,
+      "subset_sum_parity": 0,
+      "target": "4411",
+      "target_le_sum_weights": true,
+      "target_lt_B": true
+     },
+     {
+      "B": "65536",
+      "clauses": [
+       [
+        1
+       ],
+       [
+        -1,
+        2
+       ],
+       [
+        -2
+       ]
+      ],
+      "max_digit": 5,
+      "n_vars": 2,
+      "n_weights": 10,
+      "no_carries": true,
+      "sat_parity": 0,
+      "subset_sum_parity": 0,
+      "target": "44411",
+      "target_le_sum_weights": true,
+      "target_lt_B": true
+     },
+     {
+      "B": "1048576",
+      "clauses": [
+       [
+        1,
+        2
+       ],
+       [
+        -1,
+        3
+       ],
+       [
+        -2,
+        -3
+       ]
+      ],
+      "max_digit": 5,
+      "n_vars": 3,
+      "n_weights": 12,
+      "no_carries": true,
+      "sat_parity": 0,
+      "subset_sum_parity": 0,
+      "target": "444111",
+      "target_le_sum_weights": true,
+      "target_lt_B": true
+     },
+     {
+      "B": "131072",
+      "clauses": [
+       [
+        1,
+        2,
+        3
+       ],
+       [
+        -1,
+        -2,
+        3
+       ]
+      ],
+      "max_digit": 6,
+      "n_vars": 3,
+      "n_weights": 10,
+      "no_carries": true,
+      "sat_parity": 0,
+      "subset_sum_parity": 0,
+      "target": "44111",
+      "target_le_sum_weights": true,
+      "target_lt_B": true
+     },
+     {
+      "B": "8388608",
+      "clauses": [
+       [
+        1,
+        2,
+        3
+       ],
+       [
+        -1,
+        2,
+        4
+       ],
+       [
+        -2,
+        -3,
+        -4
+       ]
+      ],
+      "max_digit": 6,
+      "n_vars": 4,
+      "n_weights": 14,
+      "no_carries": true,
+      "sat_parity": 0,
+      "subset_sum_parity": 0,
+      "target": "4441111",
+      "target_le_sum_weights": true,
+      "target_lt_B": true
+     },
+     {
+      "B": "512",
+      "clauses": [
+       []
+      ],
+      "max_digit": 3,
+      "n_vars": 2,
+      "n_weights": 6,
+      "no_carries": true,
+      "sat_parity": 0,
+      "subset_sum_parity": 0,
+      "target": "411",
+      "target_le_sum_weights": false,
+      "target_lt_B": true
+     },
+     {
+      "B": "64",
+      "clauses": [
+       [
+        1,
+        -1
+       ]
+      ],
+      "max_digit": 5,
+      "n_vars": 1,
+      "n_weights": 4,
+      "no_carries": true,
+      "sat_parity": 0,
+      "subset_sum_parity": 0,
+      "target": "41",
+      "target_le_sum_weights": true,
+      "target_lt_B": true
+     }
+    ]
+   },
+   "guess_verify_upper_bound": {
+    "checks": 3,
+    "mismatch_count": 0,
+    "mismatches": []
+   },
+   "named_cnf_end_to_end": {
+    "B": "8388608",
+    "L": 23,
+    "N_binary_bits": 37,
+    "N_is_power_of_two": true,
+    "T_binary_bits": 37,
+    "T_popcount": 14,
+    "T_trailing_ones": 0,
+    "clauses": [
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      -1,
+      2,
+      4
+     ],
+     [
+      -2,
+      -3,
+      -4
+     ]
+    ],
+    "cone_inside": true,
+    "i_target": "137435005975",
+    "m": 14,
+    "n_vars": 4,
+    "n_weights": 14,
+    "predictions": {
+     "102": {
+      "bit": 0,
+      "query_T": 137430564864,
+      "query_i": 4441111,
+      "rule": 102,
+      "support": 16384,
+      "visits": 858303
+     },
+     "60": {
+      "bit": 0,
+      "query_T": 137430564864,
+      "query_i": 137435005975,
+      "rule": 60,
+      "support": 16384,
+      "visits": 858303
+     },
+     "90": {
+      "bit": 0,
+      "query_T": 68715282432,
+      "query_i": 68719723543,
+      "rule": 90,
+      "support": 16384,
+      "visits": 858303
+     }
+    },
+    "sat_parity": 0,
+    "slp_nodes": 177,
+    "subset_sum_parity": 0,
+    "target": "4441111",
+    "target_t_lt_B": true,
+    "weights_digits": 5
+   },
+   "named_cnf_parity1": {
+    "L": 23,
+    "N_binary_bits": 37,
+    "T_binary_bits": 37,
+    "clauses": [
+     [
+      1
+     ],
+     [
+      2
+     ],
+     [
+      3,
+      4
+     ]
+    ],
+    "cone_inside": true,
+    "m": 14,
+    "n_vars": 4,
+    "n_weights": 14,
+    "predictions": {
+     "102": {
+      "bit": 1,
+      "query_T": 137430564864,
+      "query_i": 4441111,
+      "rule": 102,
+      "support": 16384
+     },
+     "60": {
+      "bit": 1,
+      "query_T": 137430564864,
+      "query_i": 137435005975,
+      "rule": 60,
+      "support": 16384
+     },
+     "90": {
+      "bit": 1,
+      "query_T": 68715282432,
+      "query_i": 68719723543,
+      "rule": 90,
+      "support": 16384
+     }
+    },
+    "sat_parity": 1,
+    "slp_nodes": 177,
+    "subset_sum_parity": 1
+   },
+   "rule_identity": {
+    "checks": 1290,
+    "mismatch_count": 0,
+    "mismatches": []
+   },
+   "subset_sum_slp": {
+    "boundary_mismatch_count": 0,
+    "boundary_mismatches": [],
+    "position_mismatches": [],
+    "query_mismatch_count": 0,
+    "query_mismatches": [],
+    "rows": [
+     {
+      "B": 4,
+      "L": 2,
+      "N": 16,
+      "T": 12,
+      "T_binary_bits": 4,
+      "m": 2,
+      "nodes": 10,
+      "positions_match": true,
+      "queries": [
+       {
+        "boundaries_agree": true,
+        "cone_inside": true,
+        "cone_max": 12,
+        "cone_min": 0,
+        "direct_parity": 1,
+        "predictions": {
+         "102": 1,
+         "60": 1,
+         "90": 1
+        },
+        "queries": {
+         "102": {
+          "T": 12,
+          "i": 0,
+          "rule": 102
+         },
+         "60": {
+          "T": 12,
+          "i": 12,
+          "rule": 60
+         },
+         "90": {
+          "T": 6,
+          "i": 6,
+          "rule": 90
+         }
+        },
+        "t": 0
+       },
+       {
+        "boundaries_agree": true,
+        "cone_inside": true,
+        "cone_max": 13,
+        "cone_min": 1,
+        "direct_parity": 0,
+        "predictions": {
+         "102": 0,
+         "60": 0,
+         "90": 0
+        },
+        "queries": {
+         "102": {
+          "T": 12,
+          "i": 1,
+          "rule": 102
+         },
+         "60": {
+          "T": 12,
+          "i": 13,
+          "rule": 60
+         },
+         "90": {
+          "T": 6,
+          "i": 7,
+          "rule": 90
+         }
+        },
+        "t": 1
+       },
+       {
+        "boundaries_agree": true,
+        "cone_inside": true,
+        "cone_max": 14,
+        "cone_min": 2,
+        "direct_parity": 1,
+        "predictions": {
+         "102": 1,
+         "60": 1,
+         "90": 1
+        },
+        "queries": {
+         "102": {
+          "T": 12,
+          "i": 2,
+          "rule": 102
+         },
+         "60": {
+          "T": 12,
+          "i": 14,
+          "rule": 60
+         },
+         "90": {
+          "T": 6,
+          "i": 8,
+          "rule": 90
+         }
+        },
+        "t": 2
+       },
+       {
+        "boundaries_agree": true,
+        "cone_inside": true,
+        "cone_max": 15,
+        "cone_min": 3,
+        "direct_parity": 0,
+        "predictions": {
+         "102": 0,
+         "60": 0,
+         "90": 0
+        },
+        "queries": {
+         "102": {
+          "T": 12,
+          "i": 3,
+          "rule": 102
+         },
+         "60": {
+          "T": 12,
+          "i": 15,
+          "rule": 60
+         },
+         "90": {
+          "T": 6,
+          "i": 9,
+          "rule": 90
+         }
+        },
+        "t": 3
+       }
+      ],
+      "support_expected": 4,
+      "unpadded_length": 15,
+      "weights": [
+       1,
+       1
+      ]
+     },
+     {
+      "B": 4,
+      "L": 2,
+      "N": 16,
+      "T": 12,
+      "T_binary_bits": 4,
+      "m": 2,
+      "nodes": 8,
+      "positions_match": true,
+      "queries": [
+       {
+        "boundaries_agree": true,
+        "cone_inside": true,
+        "cone_max": 12,
+        "cone_min": 0,
+        "direct_parity": 1,
+        "predictions": {
+         "102": 1,
+         "60": 1,
+         "90": 1
+        },
+        "queries": {
+         "102": {
+          "T": 12,
+          "i": 0,
+          "rule": 102
+         },
+         "60": {
+          "T": 12,
+          "i": 12,
+          "rule": 60
+         },
+         "90": {
+          "T": 6,
+          "i": 6,
+          "rule": 90
+         }
+        },
+        "t": 0
+       },
+       {
+        "boundaries_agree": true,
+        "cone_inside": true,
+        "cone_max": 13,
+        "cone_min": 1,
+        "direct_parity": 1,
+        "predictions": {
+         "102": 1,
+         "60": 1,
+         "90": 1
+        },
+        "queries": {
+         "102": {
+          "T": 12,
+          "i": 1,
+          "rule": 102
+         },
+         "60": {
+          "T": 12,
+          "i": 13,
+          "rule": 60
+         },
+         "90": {
+          "T": 6,
+          "i": 7,
+          "rule": 90
+         }
+        },
+        "t": 1
+       },
+       {
+        "boundaries_agree": true,
+        "cone_inside": true,
+        "cone_max": 15,
+        "cone_min": 3,
+        "direct_parity": 1,
+        "predictions": {
+         "102": 1,
+         "60": 1,
+         "90": 1
+        },
+        "queries": {
+         "102": {
+          "T": 12,
+          "i": 3,
+          "rule": 102
+         },
+         "60": {
+          "T": 12,
+          "i": 15,
+          "rule": 60
+         },
+         "90": {
+          "T": 6,
+          "i": 9,
+          "rule": 90
+         }
+        },
+        "t": 3
+       }
+      ],
+      "support_expected": 4,
+      "unpadded_length": 16,
+      "weights": [
+       1,
+       2
+      ]
+     },
+     {
+      "B": 16,
+      "L": 4,
+      "N": 256,
+      "T": 240,
+      "T_binary_bits": 8,
+      "m": 4,
+      "nodes": 14,
+      "positions_match": true,
+      "queries": [
+       {
+        "boundaries_agree": true,
+        "cone_inside": true,
+        "cone_max": 240,
+        "cone_min": 0,
+        "direct_parity": 1,
+        "predictions": {
+         "102": 1,
+         "60": 1,
+         "90": 1
+        },
+        "queries": {
+         "102": {
+          "T": 240,
+          "i": 0,
+          "rule": 102
+         },
+         "60": {
+          "T": 240,
+          "i": 240,
+          "rule": 60
+         },
+         "90": {
+          "T": 120,
+          "i": 120,
+          "rule": 90
+         }
+        },
+        "t": 0
+       },
+       {
+        "boundaries_agree": true,
+        "cone_inside": true,
+        "cone_max": 241,
+        "cone_min": 1,
+        "direct_parity": 1,
+        "predictions": {
+         "102": 1,
+         "60": 1,
+         "90": 1
+        },
+        "queries": {
+         "102": {
+          "T": 240,
+          "i": 1,
+          "rule": 102
+         },
+         "60": {
+          "T": 240,
+          "i": 241,
+          "rule": 60
+         },
+         "90": {
+          "T": 120,
+          "i": 121,
+          "rule": 90
+         }
+        },
+        "t": 1
+       },
+       {
+        "boundaries_agree": true,
+        "cone_inside": true,
+        "cone_max": 247,
+        "cone_min": 7,
+        "direct_parity": 1,
+        "predictions": {
+         "102": 1,
+         "60": 1,
+         "90": 1
+        },
+        "queries": {
+         "102": {
+          "T": 240,
+          "i": 7,
+          "rule": 102
+         },
+         "60": {
+          "T": 240,
+          "i": 247,
+          "rule": 60
+         },
+         "90": {
+          "T": 120,
+          "i": 127,
+          "rule": 90
+         }
+        },
+        "t": 7
+       },
+       {
+        "boundaries_agree": true,
+        "cone_inside": true,
+        "cone_max": 255,
+        "cone_min": 15,
+        "direct_parity": 1,
+        "predictions": {
+         "102": 1,
+         "60": 1,
+         "90": 1
+        },
+        "queries": {
+         "102": {
+          "T": 240,
+          "i": 15,
+          "rule": 102
+         },
+         "60": {
+          "T": 240,
+          "i": 255,
+          "rule": 60
+         },
+         "90": {
+          "T": 120,
+          "i": 135,
+          "rule": 90
+         }
+        },
+        "t": 15
+       }
+      ],
+      "support_expected": 16,
+      "unpadded_length": 256,
+      "weights": [
+       1,
+       2,
+       4,
+       8
+      ]
+     },
+     {
+      "B": 8,
+      "L": 3,
+      "N": 128,
+      "T": 120,
+      "T_binary_bits": 7,
+      "m": 4,
+      "nodes": 15,
+      "positions_match": true,
+      "queries": [
+       {
+        "boundaries_agree": true,
+        "cone_inside": true,
+        "cone_max": 120,
+        "cone_min": 0,
+        "direct_parity": 1,
+        "predictions": {
+         "102": 1,
+         "60": 1,
+         "90": 1
+        },
+        "queries": {
+         "102": {
+          "T": 120,
+          "i": 0,
+          "rule": 102
+         },
+         "60": {
+          "T": 120,
+          "i": 120,
+          "rule": 60
+         },
+         "90": {
+          "T": 60,
+          "i": 60,
+          "rule": 90
+         }
+        },
+        "t": 0
+       },
+       {
+        "boundaries_agree": true,
+        "cone_inside": true,
+        "cone_max": 121,
+        "cone_min": 1,
+        "direct_parity": 0,
+        "predictions": {
+         "102": 0,
+         "60": 0,
+         "90": 0
+        },
+        "queries": {
+         "102": {
+          "T": 120,
+          "i": 1,
+          "rule": 102
+         },
+         "60": {
+          "T": 120,
+          "i": 121,
+          "rule": 60
+         },
+         "90": {
+          "T": 60,
+          "i": 61,
+          "rule": 90
+         }
+        },
+        "t": 1
+       },
+       {
+        "boundaries_agree": true,
+        "cone_inside": true,
+        "cone_max": 123,
+        "cone_min": 3,
+        "direct_parity": 1,
+        "predictions": {
+         "102": 1,
+         "60": 1,
+         "90": 1
+        },
+        "queries": {
+         "102": {
+          "T": 120,
+          "i": 3,
+          "rule": 102
+         },
+         "60": {
+          "T": 120,
+          "i": 123,
+          "rule": 60
+         },
+         "90": {
+          "T": 60,
+          "i": 63,
+          "rule": 90
+         }
+        },
+        "t": 3
+       },
+       {
+        "boundaries_agree": true,
+        "cone_inside": true,
+        "cone_max": 127,
+        "cone_min": 7,
+        "direct_parity": 1,
+        "predictions": {
+         "102": 1,
+         "60": 1,
+         "90": 1
+        },
+        "queries": {
+         "102": {
+          "T": 120,
+          "i": 7,
+          "rule": 102
+         },
+         "60": {
+          "T": 120,
+          "i": 127,
+          "rule": 60
+         },
+         "90": {
+          "T": 60,
+          "i": 67,
+          "rule": 90
+         }
+        },
+        "t": 7
+       }
+      ],
+      "support_expected": 16,
+      "unpadded_length": 128,
+      "weights": [
+       1,
+       1,
+       2,
+       3
+      ]
+     }
+    ]
+   }
+  },
+  "b3_blockca_audit": {
+   "block_encoding": {
+    "checks": 1002,
+    "mismatch_count": 0,
+    "mismatches": []
+   },
+   "claim_gap_audit": {
+    "b3_fixed_claim": "fixed binary BlockCA(b>=2) P/PSPACE/EXPTIME completeness under H-UTM",
+    "b3_t4_proof_status_in_lane": "proved under H-UTM (cited, not materialized)",
+    "concrete_fixed_utm_rule_materialized": false,
+    "explicit_block_widths": [
+     4,
+     5,
+     5,
+     6,
+     7
+    ],
+    "explicit_circuit_q_values": [
+     14,
+     30,
+     30,
+     64,
+     66
+    ],
+    "explicit_rules_are_fixed": false,
+    "fixed_block_rule_nonlinearity_proved": false,
+    "h_utm_bundle": [
+     "existence of fixed universal TM",
+     "fixed-rule TM->q-ary CA compiler correctness for arbitrary UTM",
+     "space-bounded cyclic-tape/boundary-marker encoding polynomial overhead",
+     "answer-at-designated-cell absorbing halt uniformity"
+    ],
+    "single_cell_binary_radius_one_resolved": false,
+    "target_b_rule110_resolved": false
+   },
+   "model_counts": {
+    "blockca2_rules": 340282366920938463463374607431768211456,
+    "blockca3_rules": 2410312426921032588580116606028314112912093247945688951359675039065257391591803200669085024107346049663448766280888004787862416978794958324969612987890774651455213339381625224770782077917681499676845543137387820057597345857904599109461387122099507964997815641342300677629473355281617428411794163967785870370368969109221591943054232011562758450080579587850900993714892283476646631181515063804873375182260506246992837898705971012525843324401232986857004760339316736,
+    "eca_256": 256,
+    "q3_12_bound": 531441,
+    "q3_rules": 7625597484987,
+    "q4_16_bound": 4294967296,
+    "q4_rules": 340282366920938463463374607431768211456,
+    "signature_gap": {
+     "q3": 7625596953546,
+     "q4": 340282366920938463463374607427473244160
+    }
+   },
+   "no_go": {
+    "mismatch_count": 0,
+    "mismatches": [],
+    "pairs": 12288
+   },
+   "rule30": {
+    "identity_ok": true,
+    "image_counts": [
+     {
+      "N": 1,
+      "image_count": 1,
+      "state_count": 2
+     },
+     {
+      "N": 2,
+      "image_count": 3,
+      "state_count": 4
+     },
+     {
+      "N": 3,
+      "image_count": 5,
+      "state_count": 8
+     },
+     {
+      "N": 4,
+      "image_count": 11,
+      "state_count": 16
+     },
+     {
+      "N": 5,
+      "image_count": 26,
+      "state_count": 32
+     },
+     {
+      "N": 6,
+      "image_count": 52,
+      "state_count": 64
+     }
+    ],
+    "left_permutive": true,
+    "right_permutive": false
+   },
+   "table_sizes": {
+    "checks": 11,
+    "mismatch_count": 0,
+    "mismatches": []
+   }
+  },
+  "c1_c4_audit": {
+   "c1_c4_contradictions": [
+    {
+     "c1_claim": "R8-C1-003: observation-respecting partial congruence for equal open-loop mu-observed behavior for every input word",
+     "c4_claim": "C4-02/C4-03: observed-language equality under static event observation is not a congruence (global or observed horizon)",
+     "status": "not a formal contradiction if behaviour-tree/input-output equality is used; C1 must not be read as observed-language set equality",
+     "topic": "partial-observation equality notion"
+    },
+    {
+     "c1_claim": "R8-C1-004: feasible-set collapse relative to fixed context response profile Phi_C^sigma",
+     "c4_claim": "C4-15: only raw truncated trace equality is universally safe substitutivity",
+     "status": "compatible: C1-004 is a fixed-context profile theorem (near-tautological), not universal substitutivity",
+     "topic": "contextual collapse vs universal substitutivity"
+    },
+    {
+     "c1_claim": "R8-C1-009: transient chain full-observation clock recovery (q_t=1, q=1) and C1-012 relation to Round7 Theorem B",
+     "c4_claim": "C4-13: explicit phase lower bound q=max_t q_t is observation-dependent (full [1,2,1] q=2 vs constant [1,1,1] q_obs=1)",
+     "status": "C4 refutes any observation-independent general q claim; C1-009 chain witness is full-observation specific and needs that qualifier",
+     "topic": "phase-clock lower bound q"
+    },
+    {
+     "c1_claim": "R8-C1-002: deterministic closed loop iff every reachable pair has exactly one solution",
+     "c4_claim": "C4-11: state nonuniqueness is not observation well-definedness; two solutions can agree under coarse observation",
+     "status": "compatible if deterministic state semantics declared; observation-relative well-definedness is a weaker notion",
+     "topic": "feedback well-definedness notion"
+    },
+    {
+     "c1_claim": "R8-C1-006: full-interface raw quotient valid in every context; strict C_arb<C_quot witness",
+     "c4_claim": "C4-04: quotient by state observed languages is not right-congruent on hidden events",
+     "status": "compatible: C1 uses raw-interface homomorphism, C4 refutes observed-language quotient",
+     "topic": "observed-language quotient"
+    },
+    {
+     "c1_claim": "R8-C1-005: output-word marginal laws can equal while exact/joint laws differ",
+     "c4_claim": "C4-09: per-step output marginals can equal while joint trace distributions differ",
+     "status": "compatible: 'output-word marginal' in C1 is full trace-word law; C4 uses per-step marginals",
+     "topic": "marginallaw terminology"
+    }
+   ],
+   "c1_clock_table": [
+    {
+     "T": 1,
+     "acyclic_clock_bits": 1,
+     "acyclic_clock_states": 2,
+     "cyclic_clock_bits": 0,
+     "cyclic_clock_states": 1,
+     "joint_entries": 1,
+     "joint_states": 2,
+     "modular_bits": 1,
+     "modular_entries": 2,
+     "modular_states": 3,
+     "stationary_bits": 0,
+     "stationary_entries": 1,
+     "stationary_states": 1
+    },
+    {
+     "T": 2,
+     "acyclic_clock_bits": 2,
+     "acyclic_clock_states": 3,
+     "cyclic_clock_bits": 1,
+     "cyclic_clock_states": 2,
+     "joint_entries": 2,
+     "joint_states": 3,
+     "modular_bits": 2,
+     "modular_entries": 4,
+     "modular_states": 4,
+     "stationary_bits": 1,
+     "stationary_entries": 2,
+     "stationary_states": 2
+    },
+    {
+     "T": 3,
+     "acyclic_clock_bits": 2,
+     "acyclic_clock_states": 4,
+     "cyclic_clock_bits": 2,
+     "cyclic_clock_states": 3,
+     "joint_entries": 3,
+     "joint_states": 4,
+     "modular_bits": 2,
+     "modular_entries": 6,
+     "modular_states": 5,
+     "stationary_bits": 2,
+     "stationary_entries": 3,
+     "stationary_states": 3
+    },
+    {
+     "T": 4,
+     "acyclic_clock_bits": 3,
+     "acyclic_clock_states": 5,
+     "cyclic_clock_bits": 2,
+     "cyclic_clock_states": 4,
+     "joint_entries": 4,
+     "joint_states": 5,
+     "modular_bits": 3,
+     "modular_entries": 8,
+     "modular_states": 6,
+     "stationary_bits": 2,
+     "stationary_entries": 4,
+     "stationary_states": 4
+    }
+   ],
+   "c4_horizon_cycle_reuse": {
+    "chain_h2_language": [
+     [],
+     [
+      "O"
+     ],
+     [
+      "O",
+      "O"
+     ]
+    ],
+    "chain_h3_language": [
+     [],
+     [
+      "O"
+     ],
+     [
+      "O",
+      "O"
+     ]
+    ],
+    "h2_match": true,
+    "h3_match": false,
+    "one_state_loop_h2_language": [
+     [],
+     [
+      "O"
+     ],
+     [
+      "O",
+      "O"
+     ]
+    ],
+    "one_state_loop_h3_language": [
+     [],
+     [
+      "O"
+     ],
+     [
+      "O",
+      "O"
+     ],
+     [
+      "O",
+      "O",
+      "O"
+     ]
+    ]
+   },
+   "c4_observed_language_counterexample": {
+    "open_observed_languages_equal": true,
+    "product_languages_differ": true,
+    "product_rp1_rq_obs_h2": [
+     [],
+     [
+      "P"
+     ],
+     [
+      "P",
+      "P"
+     ],
+     [
+      "V"
+     ]
+    ],
+    "product_rp2_rq_obs_h2": [
+     [],
+     [
+      "P"
+     ],
+     [
+      "P",
+      "P"
+     ],
+     [
+      "P",
+      "V"
+     ],
+     [
+      "V"
+     ],
+     [
+      "V",
+      "P"
+     ]
+    ],
+    "rp1_lacks_PV_and_VP": true,
+    "rp1_obs_h2": [
+     [],
+     [
+      "V"
+     ]
+    ],
+    "rp2_has_PV_and_VP": true,
+    "rp2_obs_h2": [
+     [],
+     [
+      "V"
+     ]
+    ]
+   },
+   "c4_phase_observation_dependence": {
+    "constant_observation_layered_residual_counts": [
+     1,
+     1,
+     1
+    ],
+    "constant_q": 1,
+    "full_observation_layered_residual_counts": [
+     1,
+     2,
+     1
+    ],
+    "full_q": 2,
+    "observation_dependent": true
+   },
+   "w2_raw_feedback": {
+    "expected": {
+     "R1_obs_respecting_feedback": [
+      "HIDDEN",
+      "HIDDEN"
+     ],
+     "R1_open": [
+      "HIDDEN",
+      "HIDDEN"
+     ],
+     "R1_raw_feedback": [
+      "HIDDEN",
+      "HIDDEN"
+     ],
+     "R2_obs_respecting_feedback": [
+      "HIDDEN",
+      "HIDDEN"
+     ],
+     "R2_open": [
+      "HIDDEN",
+      "HIDDEN"
+     ],
+     "R2_raw_feedback": [
+      "HIDDEN",
+      "0"
+     ]
+    },
+    "matches_expected": true,
+    "obs_respecting_equal": true,
+    "raw_feedback_separates": true,
+    "traces": {
+     "R1_obs_respecting_feedback": [
+      "HIDDEN",
+      "HIDDEN"
+     ],
+     "R1_open": [
+      "HIDDEN",
+      "HIDDEN"
+     ],
+     "R1_raw_feedback": [
+      "HIDDEN",
+      "HIDDEN"
+     ],
+     "R2_obs_respecting_feedback": [
+      "HIDDEN",
+      "HIDDEN"
+     ],
+     "R2_open": [
+      "HIDDEN",
+      "HIDDEN"
+     ],
+     "R2_raw_feedback": [
+      "HIDDEN",
+      "0"
+     ]
+    }
+   },
+   "w3_quotient_gap": {
+    "c_arb_states": 2,
+    "c_quot_states": 3,
+    "full_raw_quotient_classes": 3,
+    "m2_matches_profile": true,
+    "one_state_hits": 0,
+    "one_state_tried": 9,
+    "strict_gap": true
+   }
+  }
  },
  "lane": "round8_global_adv",
  "pass_refute_matrix": [
   {
-   "claim": "At least one Round-8 frontier target can be reported as fully resolved by the currently documented evidence.",
-   "evidence": "matrix rows X1-A8, X1-B2, X1-C9; R7H-09; report_round7 section 1",
+   "claim": "The merged Round-8 evidence resolves at least one frontier target unconditionally.",
+   "evidence": "matrix rows X1-A10/A11/A12, X1-B11/B12/B13, X1-C10..C15; followup_audit results",
    "id": "X1-R0",
    "ledger_status": "refuted",
-   "minimal_witness": "X1-A8 (periodic-vs-arbitrary SLP gap), X1-B2 (H1 unverified), X1-C3/C4/C5 (feedback counterexamples)",
-   "source_ref": "ROUND8_BRIEF.md; report_round7.md",
-   "strongest_objection": "Target A arbitrary-SLP additive prediction is open; Target B Rule-110 EXPTIME hardness is conditional on unverified H1; Target C general partial-observation/feedback realization theorem is not stated or proved, and concrete counterexamples show missing clauses are needed.",
+   "minimal_witness": "A3 conditional reduction (X1-A11), B3 explicit checks with varying q (X1-B12/B13), C1/C4 scope tensions (X1-C15)",
+   "source_ref": "merged main artifacts; ROUND8_BRIEF.md",
+   "strongest_objection": "Target A is resolved only conditionally on P!=oplusP and only for Rules 60/90/102 (Rule 150/105 open); Target B's BlockCA theorem is conditional on H-UTM and lacks a concrete fixed universal rule/nonlinearity check, and Rule 110 remains untouched; Target C is a scoped context-relative precursor theorem, not universal substitutivity.",
    "target": "cross",
    "verdict": "refute"
   },
@@ -141,15 +1876,15 @@
    "verdict": "refute"
   },
   {
-   "claim": "Arbitrary-SLP additive/affine prediction has a proof of either a poly(g,logN,logT) algorithm or a matching lower bound.",
-   "evidence": "No poly arbitrary-SLP algorithm or lower bound; all audits here are bounded exact checks; Round-7 notes leave this open.",
+   "claim": "The full additive/affine arbitrary-SLP prediction class is resolved by A3 for every additive/affine rule.",
+   "evidence": "A3 AB-12/AB-15; followup A3 audit; Rule 150 support/Model-S separation in main A3 notes.",
    "id": "X1-A8",
-   "ledger_status": "conjectural",
-   "minimal_witness": "Periodic SLP X1-A3 shows support blow-up is not a lower bound; non-periodic arbitrary SLP query problem remains open. For fixed rule, the support family has O(T) possible sets and poly-size description, unlike arbitrary subsets.",
-   "source_ref": "ROUND8_BRIEF.md target A; report_round7 section 3.2",
-   "strongest_objection": "Neither direction is established: explicit support is exponential in popcount(T), yet periodic/structured SLPs with the same support have easy queries; reduction from a compressed-word lower bound to Frobenius-structured query subsets is missing.",
+   "ledger_status": "refuted",
+   "minimal_witness": "Rule 150: in oplusP, no poly algorithm and no hardness reduction; AB-15 bounded subcube scan is negative evidence only.",
+   "source_ref": "experiments/round8_additive_bounds/claims.tsv AB-12, AB-15",
+   "strongest_objection": "A3 resolves fixed Rules 60/90/102 (and affine complements 195/165/153) conditionally on P!=oplusP, but Rule 150 and its complement 105 remain open (AB-15); monomial/trivial rules 0/170/204/240 are easy. An all-rules claim is false.",
    "target": "A",
-   "verdict": "unverified"
+   "verdict": "refute"
   },
   {
    "claim": "Whole-field output or non-GF(2) alphabets are covered by a polylog query claim.",
@@ -361,15 +2096,15 @@
    "verdict": "refute"
   },
   {
-   "claim": "A general exact contextual realization theorem for time-invariant partial-observation/feedback regions exists in the current repo.",
-   "evidence": "matrix rows X1-C3..C8; no proof/certificate for a general theorem found in Round 7/8 baseline.",
+   "claim": "An unqualified universal partial-observation/feedback substitutivity theorem exists in the current repo.",
+   "evidence": "followup C1/C4 audit: W2/W3 and C4 witnesses independently reproduced; 6 scope tensions recorded; no fatal contradiction under C1's declared Mealy/profile domain.",
    "id": "X1-C9",
-   "ledger_status": "conjectural",
-   "minimal_witness": "Concrete missing-clause witnesses: hidden-output 1-state pair, input-restriction pair, free-DC refinement pair, 0/2-solution feedback pairs, quiescence entries 0 vs 2.",
-   "source_ref": "ROUND8_BRIEF.md target C; report_round7 section 1",
-   "strongest_objection": "report_round7 explicitly has finite partial/feedback examples only; C4P-013 restricts the closed-cover hierarchy to open-loop one-state contexts; X1-C3/C4/C5 show any theorem must specify port visibility, output alphabet closure, DC/abort semantics, feedback delay/unique-fixed-point/liveness, cost vector, and horizon/initial modes.",
+   "ledger_status": "refuted",
+   "minimal_witness": "C4-02/03 RP1/RP2 global-horizon counterexample; C4-04 observed-language quotient; C4-06 time-indexed DC; C4-09 joint vs marginal; C4-13 phase q 2->1.",
+   "source_ref": "experiments/round8_partial_feedback/claims.tsv; experiments/round8_partial_adv/claims.tsv",
+   "strongest_objection": "C1 exists but is a fixed-context profile/stacked realization theory; C4 refutes the naive universal substitutes: observed-language equality is not a congruence, static observation cannot emulate time-indexed DC, union-language validity and state observed-language quotients fail, and phase q is observation-relative.",
    "target": "C",
-   "verdict": "unverified"
+   "verdict": "refute"
   },
   {
    "claim": "Novelty of the clock-free interface model and compressed-CA claims is proved against prior literature.",
@@ -394,13 +2129,13 @@
    "verdict": "refute"
   },
   {
-   "claim": "The integrated claim ledger, synthesis report and source audit agree on the three frontier targets.",
-   "evidence": "3 documentation conflicts recorded; R7H-07/R7H-09/L9R7-C4 cross-references.",
+   "claim": "The integrated claim ledger, synthesis report and source audit agree on the three frontier targets after merging A3/B3/C1/C4.",
+   "evidence": "followup audit contradictions list; A3/B3/C1/C4 claims.tsv; R7H-07/R7H-09/L9R7-C4.",
    "id": "X1-X3",
    "ledger_status": "refuted",
-   "minimal_witness": "CONTRADICTION: report_round7 / GOAL_SPEC / COUNTEREXAMPLES vs R7H-07 and sources B4; L9R7-C4 clock convention; R7H-09 H1 conjectural.",
-   "source_ref": "documentation conflict audit",
-   "strongest_objection": "Synthesis documents assert PSPACE-completeness for explicit-row binary-T prediction while R7H-07 leaves it open and source audit B4 found no primary theorem; unqualified T+1 clock cost conflicts with the T-state cyclic convention; 'unconditional' Rule-110 hardness is only conditional on H1.",
+   "minimal_witness": "A5-C13 vs A3 AB-12; B3-06/B3-07/H-UTM bundle; report_round7/GOAL_SPEC/COUNTEREXAMPLES vs R7H-07/B4; C1-003/C1-009 vs C4-02/C4-13.",
+   "source_ref": "merged main artifacts documentation conflict audit",
+   "strongest_objection": "Additional merged conflicts: A5-C13 says arbitrary-SLP poly prediction and matching unrestricted lower bound remain unestablished while A3 AB-12 proves conditional oplusP-completeness for Rules 60/90/102; B3-06 claims fixed BlockCA hardness while its explicit checks use varying q/block widths (14,30,30,64,66 / 4,5,5,6,7) and no fixed F_U; synthesis still asserts Rule-110 explicit-row binary-T PSPACE-completeness while R7H-07/B4 leave it open; C1/C4 require scope qualifiers.",
    "target": "cross",
    "verdict": "refute"
   },
@@ -414,6 +2149,193 @@
    "strongest_objection": "Each target is indexed by encoding/model choices that change truth values: boundary (ring/open/infinite), T encoding (unary/binary), SLP size convention, fixed-rule vs rule-input, point vs field output, field, observation/feedback visibility, feedback well-definedness, DC vs abort, cost unit/vector, horizon and initial modes, and uniformity.",
    "target": "cross",
    "verdict": "refute"
+  },
+  {
+   "claim": "A3's CNF->SubsetSum->subset-sum-SLP->Rule 60/90/102 reduction chain, rule identities, SLP size and boundary cone claims survive independent reimplementation.",
+   "evidence": "Rule identities 1290 checks/0 mismatches; CNF gadget 7 cases/0 mismatches; all SLP queries and three-boundary small checks 0 mismatches; guess-verify 3/0; affine complements 1176/0.",
+   "id": "X1-A10",
+   "ledger_status": "independently reproduced",
+   "minimal_witness": "Our independent 4-var/3-clause CNF gives N=2^37, g=177, support 16384, T bits 37, trailing ones 0; parity-1 CNF also outputs 1 for all three rules; weights [1,2,4,8]: g=14, 16 distinct B blocks, 50 aligned blocks total.",
+   "source_ref": "experiments/round8_additive_bounds/notes.md Sections 3-6; followup_audit.audit_a3_reduction",
+   "strongest_objection": "Bounded checks support the written proof; oplus3SAT-parsimonious SubsetSum and P!=oplusP remain external standard facts; node counts are polynomial, not canonical dyadic.",
+   "target": "A",
+   "verdict": "pass"
+  },
+  {
+   "claim": "Leading target-A certificate (A1+A3): for each fixed R in {60,90,102}, arbitrary-SLP binary-T single-cell prediction is oplusP-complete on dyadic rings, the zero-padded line and open absorbing blocks (interior cone), conditional on P!=oplusP.",
+   "evidence": "Followup A1 audit (submask686/0, residue2212/0, mask168/0, gadget0 mismatches, circuit/subset0, e2e0, shift-span14/0) + A3 audit (rule1290/0, gadget7/0, SLP/boundary0, guess3/0, affine1176/0); both proofs agree on shared Rule-102 line claim, conditional conclusions.",
+   "id": "X1-A11",
+   "ledger_status": "proved",
+   "minimal_witness": "A1 independent NOT chain: g=68, N=252294, T bits=19, parity1 matches; AND/XOR g=195/197, N=34213372632/34213372757 match; A3 named CNF N=2^37 g=177 support=16384 trailing-ones0 matches both parity0/1; [1,2,4,8] g=14 vs 16 B-blocks/50 aligned blocks.",
+   "source_ref": "experiments/round8_additive_theory/claims.tsv A1-C3; experiments/round8_additive_bounds/claims.tsv AB-12; followup_audit",
+   "strongest_objection": "Conditional on P!=oplusP (no unconditional lower bound); only Rules 60/90/102 and affine complements 195/165/153; Rule 150/105 open; requires arbitrary non-dyadic SLP (canonical dyadic remains poly); upper bound in oplusP guesses one tap per set bit of T, parity of accepting guesses.",
+   "target": "A",
+   "verdict": "conditional"
+  },
+  {
+   "claim": "A5-C13 ('arbitrary-SLP poly prediction and matching unrestricted lower bound remain unestablished') and A3 AB-12 are mutually consistent as written.",
+   "evidence": "Both merged files read; A5 C13 also says 'no new algorithm or impossibility claim' while A3 proves conditional impossibility for 60/90/102.",
+   "id": "X1-A12",
+   "ledger_status": "refuted",
+   "minimal_witness": "CONTRADICTION: experiments/round8_additive_adv/claims.tsv A5-C13 vs experiments/round8_additive_bounds/claims.tsv AB-12/AB-15.",
+   "source_ref": "main merged A5 and A3 claims.tsv",
+   "strongest_objection": "A5-C13 is stale/ambiguous after A3: A3 gives a matching conditional reduction (oplusP-hardness) for Rules 60/90/102; only an unconditional lower bound or Rule 150/105 remains unestablished. Reword A5-C13 to specify 'unconditional' and 'Rule 150/105'.",
+   "target": "A",
+   "verdict": "refute"
+  },
+  {
+   "claim": "B3 Theorem 1 q-ary->BlockCA(b) encoding, Theorem 2 symbolwise one-step no-go, q-ary/ECA rule-count separation and Rule-30 finite facts are correct.",
+   "evidence": "Block encoding 1002 checks/0 mismatches; no-go 0 mismatches; table sizes 11/0; q3 rules 3^27, BlockCA(2)=2^128, BlockCA(3)=2^1536.",
+   "id": "X1-B11",
+   "ledger_status": "independently reproduced",
+   "minimal_witness": "Exhaustive q=3,4 L=2: 12288 (phi,g) pairs, all fail left/right collision; Rule 30 ring image counts [1, 3, 5, 11, 26, 52] for N=1..6.",
+   "source_ref": "experiments/round8_nonlinear_hardness/notes.md Theorems 1-3,7; followup_audit.audit_b3_blockca",
+   "strongest_objection": "These are exact finite/model statements; no-go applies only to zero-overhead symbolwise one-step binary radius-one simulation, not auxiliary-cell/time-dilation gadgets.",
+   "target": "B",
+   "verdict": "pass"
+  },
+  {
+   "claim": "B3-06 fixed binary BlockCA(b>=2) with fixed block rule F_U is P/PSPACE/EXPTIME-complete under H-UTM (no rule-in-input, no Rule-110 lift).",
+   "evidence": "Block encoding/no-go pass independently; theorem itself rests on H-UTM as cited in B3-06/B3-11 and Round7B Lemmas 3/Theorem4-5; B3-09 Rule30 open.",
+   "id": "X1-B12",
+   "ledger_status": "proved under H-UTM",
+   "minimal_witness": "B3 explicit circuits use q=[14, 30, 30, 64, 66], block widths [4, 5, 5, 6, 7]; fixed_rules_are_fixed=False; concrete_fixed_utm_rule_materialized=False.",
+   "source_ref": "experiments/round8_nonlinear_hardness/claims.tsv B3-06/B3-07/B3-11",
+   "strongest_objection": "Conditional on the H-UTM bundle: fixed universal TM existence + fixed-rule TM->CA compiler correctness for arbitrary UTM + polynomial space-bounded cyclic/boundary-marker encoding + uniform answer/absorbing halt. No concrete UTM table, fixed block rule F_U, or nonlinearity proof for F_U is materialized; explicit checks use varying q/block widths, not fixed F_U. Not Rule-110 and not single-cell binary radius-one.",
+   "target": "B",
+   "verdict": "conditional"
+  },
+  {
+   "claim": "B3 resolves target B by proving a concrete fixed nonlinear CA hardness theorem unconditionally (or resolves Rule 110).",
+   "evidence": "followup B11/B12; B3 notes Section 8-9; X4-C11 H1 unverified; main M3 Rule110 PSPACE claim remains a documentation conflict.",
+   "id": "X1-B13",
+   "ledger_status": "refuted",
+   "minimal_witness": "B3-06 status 'proved under H-UTM' vs B3-11 open item 'concrete UTM/universal rule to remove H-UTM'; explicit q list [14,30,30,64,66].",
+   "source_ref": "main merged B3 claims/notes; X4-C11",
+   "strongest_objection": "No concrete fixed block rule F_U or nonlinearity proof is supplied; explicit reductions use instance-dependent q (not fixed rule); H-UTM is cited as an unremoved hypothesis; Rule 110 / fixed single-cell binary radius-one binary-T hardness remains open (X4-C11, R7H-09).",
+   "target": "B",
+   "verdict": "refute"
+  },
+  {
+   "claim": "C1 W2 raw-reading feedback breaks partial-observation congruence; observation-respecting feedback restores it.",
+   "evidence": "Independent W2 trace table reproduced; C4 observed-language counterexample separately reproduced (RP1/RP2 equal h2, products differ on PV/VP).",
+   "id": "X1-C10",
+   "ledger_status": "independently reproduced",
+   "minimal_witness": "Word (0,0): R1 raw/open/obs-respecting all HIDDEN,HIDDEN; R2 raw-feedback HIDDEN,0 vs obs-respecting HIDDEN,HIDDEN; matches_expected=True.",
+   "source_ref": "experiments/round8_partial_feedback/claims.tsv R8-C1-003; round8_partial_adv C4-02/03",
+   "strongest_objection": "Uses exact input-output behavior-tree equality; observed-language set equality (C4-02/03) is weaker and not a congruence.",
+   "target": "C",
+   "verdict": "pass"
+  },
+  {
+   "claim": "C1 W3 shows a genuine all-states-reachable partial-observation/feedback strict quotient gap C_arb=2 < C_quot=3.",
+   "evidence": "W3 independent enumeration; C1-006/C1-007; C4-04 observed-language quotient failure consistent.",
+   "id": "X1-C11",
+   "ledger_status": "independently reproduced",
+   "minimal_witness": "All 9 one-state candidates fail open-loop profile (0 hits); explicit M2 matches; raw quotient classes=3 -> 2 states/1 bit vs 3 states/2 bits.",
+   "source_ref": "experiments/round8_partial_feedback/claims.tsv R8-C1-006; round8_partial_adv C4-04",
+   "strongest_objection": "Gap is between arbitrary intrinsic realization and raw-interface source quotient; C4-04's refuted quotient is observed-language quotient, not a raw Mealy homomorphism.",
+   "target": "C",
+   "verdict": "pass"
+  },
+  {
+   "claim": "C4 counterexamples (observed-language noncongruence, observation-relative phase q, horizon cycle reuse) are exact.",
+   "evidence": "Independent event-process language enumeration and residual counts; C4-02/03/07/13 reproduced.",
+   "id": "X1-C12",
+   "ledger_status": "independently reproduced",
+   "minimal_witness": "RP1/RP2 Obs_h2 both [[], ['V']]; products differ (PV/VP only in RP2); phase residuals full [1, 2, 1] vs constant [1, 1, 1]; chain h2 loop matches but h3 fails.",
+   "source_ref": "experiments/round8_partial_adv/claims.tsv C4-02/C4-03/C4-07/C4-13",
+   "strongest_objection": "These refute unqualified substitute claims, not C1's declared Mealy/profile theorems.",
+   "target": "C",
+   "verdict": "pass"
+  },
+  {
+   "claim": "C1 and C4 are mutually contradictory on their declared domains.",
+   "evidence": "Independent W2/W3/C4 witnesses reproduce both; all tensions resolvable by explicit clauses; no numeric conflict in overlapping fb_raw_coarse 132 groups/45,570 pairs.",
+   "id": "X1-C13",
+   "ledger_status": "refuted",
+   "minimal_witness": "6 scope tensions documented with explicit C1/C4 quotes and statuses.",
+   "source_ref": "main C1 and C4 claims/notes comparison",
+   "strongest_objection": "No formal contradiction after scope: C1-003 needs behavior-tree/input-output equality (not observed-language set equality); C1-004 is fixed-context profile invariance (not universal substitutivity); C1-009/C1-012 q is full-observation-chain-specific; C1-002 uses deterministic state-solution semantics; C1-006 uses raw quotient; C1-005 'output-word marginal' is full trace law vs C4 per-step marginals.",
+   "target": "C",
+   "verdict": "refute"
+  },
+  {
+   "claim": "The explicit phase-clock lower bound q=max_t q_t is observation-independent.",
+   "evidence": "C1-009 table for T=1..4 reproduced; qualification needed in any general/merged statement of Round-7 Theorem B recovery.",
+   "id": "X1-C14",
+   "ledger_status": "refuted",
+   "minimal_witness": "Independent layered residual counts full=[1, 2, 1] vs constant=[1, 1, 1].",
+   "source_ref": "experiments/round8_partial_adv/claims.tsv C4-13; round8_partial_feedback R8-C1-009/012",
+   "strongest_objection": "C4-13 refutes it: full-observation layered residuals [1,2,1] (q=2) become [1,1,1] (q_obs=1) under constant observation; C1-009's chain witness is full-observation specific.",
+   "target": "C",
+   "verdict": "refute"
+  },
+  {
+   "claim": "C1's scoped exact partial-observation/feedback realization theorem survives C4 (context-relative collapse, observation-respecting congruence boundary, raw quotient gap, cost vector/clock accounting).",
+   "evidence": "Independent W2/W3/clock reproductions; C1 theorem/proof text; C4 independent counterexamples; no universal claim.",
+   "id": "X1-C15",
+   "ledger_status": "proved (scoped)",
+   "minimal_witness": "Six scope tensions X1-C13; C4-02/03/04/06/09/11/13; C1 W2/W3 positive witnesses and C1-009 table.",
+   "source_ref": "experiments/round8_partial_feedback/claims.tsv R8-C1-001..012; round8_partial_adv C4-15",
+   "strongest_objection": "C1-004 is near-tautological feasible-set invariance relative to a declared context profile, not universal substitutivity; requires exact declared profile, per-initial map, static observation (not time-indexed DC), solution-set feedback semantics, cost vector, and observation-relative q. C4 refutes naive substitutes.",
+   "target": "C",
+   "verdict": "model-dependent"
+  },
+  {
+   "claim": "A1's independent circuit->0/1 linear system->subset sum->superincreasing SLP->Rule102 residue-query reduction is valid (line boundary) and agrees with A3's shared conclusion.",
+   "evidence": "Rule102 submask 686/0; residue selection 2212/0; mask DFA/SLP 168/0 (max nodes 9); subset-sum gadget 0 mismatches; circuit system/subset counts NOT/AND/XOR match; e2e 0 mismatches; shift-span rank 14/0.",
+   "id": "X1-A13",
+   "ledger_status": "independently reproduced",
+   "minimal_witness": "NOT chain subset target 3280, L=16384, N=252294, g=68, T bits=19, parity=1; AND g=195 N=34213372632; XOR parity=0 matches.",
+   "source_ref": "experiments/round8_additive_theory/notes.md Sections 2-4; followup_audit.audit_a1_theory",
+   "strongest_objection": "A1's primary boundary is the zero-padded line only; it leaves ring/open and Rule90/150 explicit reductions open in-lane (A3 supplies ring/open/Rule90); no contradiction. Some Lemma 3.2 gadget parameters are canonical dyadic (see X1-A16), but hard circuit instances are non-canonical.",
+   "target": "A",
+   "verdict": "pass"
+  },
+  {
+   "claim": "A1 and A3 contradict each other on the shared fixed Rule-102 arbitrary-SLP binary-T claim.",
+   "evidence": "comparison_with_a3 contradictions=[]; agreement_on_shared_claim=True; both hard SLP families non-canonical.",
+   "id": "X1-A14",
+   "ledger_status": "refuted",
+   "minimal_witness": "A1-C9 lists ring/open/Rule90/150 as open in-lane; A3 supplies ring/open/Rule90 for 60/90/102; Rule150 remains open in both. Shared fixed Rule102 line conclusion identical.",
+   "source_ref": "followup A1/A3 comparison",
+   "strongest_objection": "No contradiction: both prove conditional oplusP-hardness/complete on the zero-padded line with P!=oplusP; they use different valid source gadgets (A1 circuit/selector-linear-system/base-B vs A3 CNF/base-10), both produce non-canonical SLPs, both exclude canonical dyadic. Scope differs: A1 line/Rule102+Rule60 mirror/affine 153; A3 adds Rule90, ring/open interior, affine 165/153, and explicit Rule60/90/102 audits.",
+   "target": "A",
+   "verdict": "refute"
+  },
+  {
+   "claim": "A1+A3 inadvertently yield a polynomial algorithm for arbitrary-SLP additive prediction or arbitrary two-SLP inner product.",
+   "evidence": "no_poly_algorithm_check={'a1_mask_slp_is_log_size': True, 'mask_slp_alone_solves_two_slp_inner_product': False, 'a1_reduction_produces_non_canonical_slp': True, 'a3_hard_instances_trailing_ones_zero': True, 'a3_model_s_interval_algorithms_fail_hard_family': True, 'poly_algorithm_implied_by_a1_or_a3': False, 'note': 'A1 note is explicit: mask SLP alone does not solve arbitrary two-SLP inner product; A3 hard T=(2^m-1)2^L has trailing_ones=0 and support 2^m, defeating interval summaries; both reductions are conditional hardness only.'}; both lanes state conditional only; no algorithm supplied by mask SLP or interval summaries.",
+   "id": "X1-A15",
+   "ledger_status": "refuted",
+   "minimal_witness": "A1 NOT hard SLP canonical_dyadic=False, g=68, N=252294 (log N 19); mask SLP max nodes 9 at H<=3; A3 hard T popcount=m trailing0 and named CNF support16384.",
+   "source_ref": "followup_audit.audit_a1_theory no_poly_algorithm_check; A1 notes Section 7; A3 AB-07/AB-18",
+   "strongest_objection": "A1's O(16H)-node mask SLP represents only the query mask, not the arbitrary input SLP; computing the inner product of arbitrary input SLP with a constant-width mask SLP is exactly the hard query (A1 notes explicitly it does not solve arbitrary two-SLP inner product). A3's Model-S interval/residue shortcuts fail on hard T (trailing-ones 0, support 2^m); hard input SLPs are non-canonical dyadic; both reductions are conditional hardness only.",
+   "target": "A",
+   "verdict": "refute"
+  },
+  {
+   "claim": "A1's Lemma 3.2 superincreasing gadget is non-canonical dyadic for every weight/k choice, as stated in the notes bullet.",
+   "evidence": "a1 subset_sum_gadget rows include one canonical case; hard_instances_noncanonical=True; A1 A1-C4/C9 still exclude canonical dyadic from lower bound.",
+   "id": "X1-A16",
+   "ledger_status": "refuted",
+   "minimal_witness": "Counterexample gadget weights [1,2], k=2: L=4, length=4, nodes=3, canonical_dyadic=true; hard e2e NOT/AND/XOR canonical_dyadic=false.",
+   "source_ref": "followup_audit.audit_a1_theory; A1 notes Lemma 3.2 bullet",
+   "strongest_objection": "Writing correction only: weights [1,2], k=2 yields shifts [1,2], pads [0,0], length 4, g=3, a canonical dyadic SLP. Hard circuit instances (NOT/AND/XOR e2e) and A3/A1 all-residues families are non-canonical; conditional hardness is unaffected because the reduction must avoid canonical inputs, and our e2e checks confirm non-canonical hard SLP outputs.",
+   "target": "A",
+   "verdict": "refute"
+  },
+  {
+   "claim": "Which frontier target is actually resolved by merged evidence?",
+   "evidence": "Independent A1 and A3 reduction audits pass; no poly algorithm implied; B3 only block-encoding/no-go unconditional; C1/C4 compatibility audit.",
+   "id": "X1-X5",
+   "ledger_status": "conditional",
+   "minimal_witness": "A: X1-A10/A11/A13 (A1 NOT N=252294 g=68; A3 named N=2^37 g=177 support16384; both parity checks match); B: X1-B11/B12/B13 (varying q [14,30,30,64,66]); C: X1-C10..C15 (W2/W3/C4 witnesses, 6 tensions).",
+   "source_ref": "followup_audit; merged A3/B3/C1/C4 artifacts",
+   "strongest_objection": "Only target A has a complete self-contained conditional resolution (A1+A3 leading certificate: fixed Rules 60/90/102, arbitrary non-dyadic SLP, binary T, P!=oplusP; affine complements inherit; Rule 150/105 open). Target B is not resolved as a concrete fixed/Rule-110 theorem (B3 conditional H-UTM/abstract block rule, explicit checks variable q); target C is resolved only as C1's scoped profile-relative theorem with C4 boundary corrections, not universal substitutivity.",
+   "target": "cross",
+   "verdict": "conditional"
   }
  ],
  "role": "global adversarial red-team of frontier targets A, B, C",

@@ -9,6 +9,7 @@ from typing import Any
 
 from . import (
     claim_ingest,
+    followup_audit,
     matrix,
     target_a_audit,
     target_b_audit,
@@ -22,6 +23,7 @@ SOURCE_FILES = (
     "__init__.py",
     "claim_ingest.py",
     "core.py",
+    "followup_audit.py",
     "target_a_audit.py",
     "target_b_audit.py",
     "target_c_audit.py",
@@ -66,6 +68,7 @@ def build_results() -> dict[str, Any]:
         "target_a": target_a,
         "target_b": target_b,
         "target_c": target_c,
+        "followup_audit": followup_audit.run_followup_audit(),
         "claim_snapshot": claim_ingest.self_claims_summary(HERE),
     }
     results["pass_refute_matrix"] = matrix.build_matrix(results)
@@ -287,6 +290,123 @@ def validate(results: dict[str, Any]) -> None:
     assert po["causal_feedback_congruence"]["runs"] == 33782
     assert po["causal_feedback_congruence"]["mismatch_count"] == 0
 
+    # ---------------- Follow-up merged sibling artifacts ----------------
+    FU = results["followup_audit"]
+    a1 = FU["a1_theory_audit"]
+    assert a1["rule102_submask_formula"]["checks"] == 686
+    assert a1["rule102_submask_formula"]["mismatch_count"] == 0
+    assert a1["residue_selection_lemma"]["checks"] == 2212
+    assert a1["residue_selection_lemma"]["mismatch_count"] == 0
+    assert a1["mask_representations"]["checks"] == 168
+    assert a1["mask_representations"]["mismatch_count"] == 0
+    assert a1["mask_representations"]["max_mask_slp_nodes_H_le_3"] == 9
+    assert a1["subset_sum_slp_gadget"]["mismatch_count"] == 0
+    assert all(
+        row["positions_ok"] and row["residues_ok"]
+        for row in a1["subset_sum_slp_gadget"]["rows"]
+    )
+    assert a1["circuit_linear_system_subset_sum"]["mismatch_count"] == 0
+    counts = {r["name"]: (r["sat_count"], r["subset_count"]) for r in a1["circuit_linear_system_subset_sum"]["rows"]}
+    assert counts["NOT"] == (1, 1)
+    assert counts["AND"] == (1, 1)
+    assert counts["XOR"] == (2, 2)
+    e2e = {r["name"]: r for r in a1["end_to_end_reduction"]["rows"]}
+    assert a1["end_to_end_reduction"]["mismatch_count"] == 0
+    assert e2e["NOT"]["N"] == 252294 and e2e["NOT"]["g"] == 68 and e2e["NOT"]["matches"] is True
+    assert e2e["NOT"]["subset_target"] == "3280" and e2e["NOT"]["T_binary_bits"] == 19
+    assert e2e["AND"]["matches"] is True and e2e["XOR"]["matches"] is True
+    assert all(not r["canonical_dyadic"] for r in e2e.values())
+    assert a1["shift_span_rank"]["checks"] == 14
+    assert a1["shift_span_rank"]["mismatch_count"] == 0
+    assert a1["no_poly_algorithm_check"]["poly_algorithm_implied_by_a1_or_a3"] is False
+    assert a1["no_poly_algorithm_check"]["mask_slp_alone_solves_two_slp_inner_product"] is False
+    assert a1["no_poly_algorithm_check"]["a1_reduction_produces_non_canonical_slp"] is True
+    assert a1["no_poly_algorithm_check"]["a3_hard_instances_trailing_ones_zero"] is True
+    assert a1["hard_instances_noncanonical"] is True
+    assert a1["noncanonical_gadget_counterexample"] == {
+        "weights": [1, 2],
+        "k": 2,
+        "L": 4,
+        "length": 4,
+        "nodes": 3,
+    }
+    comp = a1["comparison_with_a3"]
+    assert comp["agreement_on_shared_claim"] is True
+    assert comp["contradictions"] == []
+    assert comp["non_dyadic_both"] is True
+    assert comp["a1_rules"] == [102, 60, 195]
+    assert comp["a3_rules"] == [60, 90, 102, 195, 165, 153]
+
+    a3 = FU["a3_bounds_audit"]
+    assert a3["rule_identity"]["checks"] == 1290 and a3["rule_identity"]["mismatch_count"] == 0
+    assert a3["cnf_gadget"]["checks"] == 7 and a3["cnf_gadget"]["mismatch_count"] == 0
+    assert all(row["no_carries"] and row["target_lt_B"] for row in a3["cnf_gadget"]["rows"])
+    assert a3["subset_sum_slp"]["query_mismatch_count"] == 0
+    assert a3["subset_sum_slp"]["boundary_mismatch_count"] == 0
+    assert a3["guess_verify_upper_bound"]["checks"] == 3
+    assert a3["guess_verify_upper_bound"]["mismatch_count"] == 0
+    assert a3["affine_complements"]["checks"] == 1176 and a3["affine_complements"]["mismatch_count"] == 0
+    gap = a3["canonical_dyadic_gap_witness"]
+    assert gap["general_slp_nodes"] == 14
+    assert gap["distinct_B_blocks"] == 16
+    assert gap["aligned_blocks_total_distinct"] == 50
+    assert gap["not_canonical_dyadic"] is True
+    named = a3["named_cnf_end_to_end"]
+    assert named["N_binary_bits"] == 37 and named["N_is_power_of_two"] is True
+    assert named["slp_nodes"] == 177 and named["target_t_lt_B"] is True
+    assert named["cone_inside"] is True and named["T_trailing_ones"] == 0
+    assert named["T_popcount"] == 14
+    assert named["sat_parity"] == 0 and named["subset_sum_parity"] == 0
+    assert all(v["bit"] == 0 for v in named["predictions"].values())
+    assert all(v["support"] == 16384 for v in named["predictions"].values())
+    named1 = a3["named_cnf_parity1"]
+    assert named1["sat_parity"] == 1 and named1["subset_sum_parity"] == 1
+    assert all(v["bit"] == 1 for v in named1["predictions"].values())
+    assert named1["T_binary_bits"] == 37 and named1["cone_inside"] is True
+
+    b3 = FU["b3_blockca_audit"]
+    assert b3["block_encoding"]["checks"] == 1002
+    assert b3["block_encoding"]["mismatch_count"] == 0
+    assert b3["no_go"]["pairs"] == 12288
+    assert b3["no_go"]["mismatch_count"] == 0
+    mc = b3["model_counts"]
+    assert mc["q3_rules"] == 3 ** 27 and mc["blockca2_rules"] == 4 ** 64
+    assert mc["blockca3_rules"] == 8 ** 512
+    assert mc["q3_12_bound"] == 3 ** 12 and mc["q4_16_bound"] == 4 ** 16
+    assert b3["table_sizes"]["checks"] == 11 and b3["table_sizes"]["mismatch_count"] == 0
+    r30 = b3["rule30"]
+    assert r30["identity_ok"] and r30["left_permutive"] and not r30["right_permutive"]
+    assert [row["image_count"] for row in r30["image_counts"]] == [1, 3, 5, 11, 26, 52]
+    gap_b3 = b3["claim_gap_audit"]
+    assert gap_b3["explicit_circuit_q_values"] == [14, 30, 30, 64, 66]
+    assert gap_b3["explicit_block_widths"] == [4, 5, 5, 6, 7]
+    assert gap_b3["explicit_rules_are_fixed"] is False
+    assert gap_b3["concrete_fixed_utm_rule_materialized"] is False
+    assert gap_b3["fixed_block_rule_nonlinearity_proved"] is False
+    assert gap_b3["target_b_rule110_resolved"] is False
+    assert gap_b3["single_cell_binary_radius_one_resolved"] is False
+
+    cc = FU["c1_c4_audit"]
+    assert cc["w2_raw_feedback"]["matches_expected"] is True
+    assert cc["w2_raw_feedback"]["raw_feedback_separates"] is True
+    assert cc["w2_raw_feedback"]["obs_respecting_equal"] is True
+    w3 = cc["w3_quotient_gap"]
+    assert w3["one_state_tried"] == 9 and w3["one_state_hits"] == 0
+    assert w3["m2_matches_profile"] is True
+    assert w3["full_raw_quotient_classes"] == 3 and w3["strict_gap"] is True
+    c4 = cc["c4_observed_language_counterexample"]
+    assert c4["open_observed_languages_equal"] is True
+    assert c4["product_languages_differ"] is True
+    assert c4["rp1_lacks_PV_and_VP"] is True and c4["rp2_has_PV_and_VP"] is True
+    phase = cc["c4_phase_observation_dependence"]
+    assert phase["full_observation_layered_residual_counts"] == [1, 2, 1]
+    assert phase["constant_observation_layered_residual_counts"] == [1, 1, 1]
+    assert phase["observation_dependent"] is True
+    assert len(cc["c1_clock_table"]) == 4
+    hz = cc["c4_horizon_cycle_reuse"]
+    assert hz["h2_match"] is True and hz["h3_match"] is False
+    assert len(cc["c1_c4_contradictions"]) == 6
+
     # ---------------- Claim snapshot and matrix ----------------
     snap = results["claim_snapshot"]
     assert snap["row_count"] >= 25
@@ -296,7 +416,7 @@ def validate(results: dict[str, Any]) -> None:
     mat = results["pass_refute_matrix"]
     ids = [row["id"] for row in mat]
     assert len(ids) == len(set(ids))
-    assert len(mat) >= 25
+    assert len(mat) == 50
     for row in mat:
         assert row["verdict"] in matrix.VERDICTS
         for key in ("claim", "strongest_objection", "minimal_witness", "evidence", "ledger_status", "target"):
@@ -304,16 +424,32 @@ def validate(results: dict[str, Any]) -> None:
     verdicts = {row["id"]: row["verdict"] for row in mat}
     assert verdicts["X1-A3"] == "refute"
     assert verdicts["X1-A4"] == "refute"
-    assert verdicts["X1-A8"] == "unverified"
+    assert verdicts["X1-A8"] == "refute"
+    assert verdicts["X1-A10"] == "pass"
+    assert verdicts["X1-A11"] == "conditional"
+    assert verdicts["X1-A12"] == "refute"
+    assert verdicts["X1-A13"] == "pass"
+    assert verdicts["X1-A14"] == "refute"
+    assert verdicts["X1-A15"] == "refute"
+    assert verdicts["X1-A16"] == "refute"
     assert verdicts["X1-B2"] == "refute"
     assert verdicts["X1-B3"] == "conditional"
     assert verdicts["X1-B8"] == "refute"
+    assert verdicts["X1-B11"] == "pass"
+    assert verdicts["X1-B12"] == "conditional"
+    assert verdicts["X1-B13"] == "refute"
     assert verdicts["X1-C3"] == "refute"
     assert verdicts["X1-C4"] == "refute"
     assert verdicts["X1-C5"] == "refute"
     assert verdicts["X1-C7"] == "pass"
-    assert verdicts["X1-C9"] == "unverified"
+    assert verdicts["X1-C9"] == "refute"
+    assert verdicts["X1-C10"] == "pass"
+    assert verdicts["X1-C11"] == "pass"
+    assert verdicts["X1-C12"] == "pass"
+    assert verdicts["X1-C13"] == "refute"
+    assert verdicts["X1-C15"] == "model-dependent"
     assert verdicts["X1-X3"] == "refute"
+    assert verdicts["X1-X5"] == "conditional"
 
 
 def sha256(path: Path) -> str:

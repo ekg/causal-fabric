@@ -1,0 +1,966 @@
+{
+  "batteries": {
+    "boundary": {
+      "checks": 7779,
+      "dyadic_gap": {
+        "all_blocks_distinct": true,
+        "dyadic_lower_bound": 50,
+        "general_nodes": 14,
+        "weights": [
+          1,
+          2,
+          4,
+          8
+        ]
+      },
+      "failure_examples": [],
+      "failures": 0,
+      "line_ring": [
+        {
+          "T": 1,
+          "i": 0,
+          "line": 0,
+          "ring": 1,
+          "rule": 60,
+          "word": [
+            0,
+            1
+          ]
+        },
+        {
+          "T": 1,
+          "i": 0,
+          "line": 1,
+          "ring": 0,
+          "rule": 90,
+          "word": [
+            0,
+            1
+          ]
+        },
+        {
+          "T": 2,
+          "i": 1,
+          "line": 1,
+          "ring": 0,
+          "rule": 102,
+          "word": [
+            0,
+            1
+          ]
+        },
+        {
+          "T": 1,
+          "i": 0,
+          "line": 1,
+          "ring": 0,
+          "rule": 150,
+          "word": [
+            0,
+            1
+          ]
+        },
+        {
+          "T": 2,
+          "i": 1,
+          "line": 0,
+          "ring": 1,
+          "rule": 170,
+          "word": [
+            0,
+            1
+          ]
+        },
+        {
+          "T": 1,
+          "i": 0,
+          "line": 0,
+          "ring": 1,
+          "rule": 240,
+          "word": [
+            0,
+            1
+          ]
+        }
+      ],
+      "open_line": [
+        {
+          "T": 2,
+          "i": 1,
+          "line": 0,
+          "open": 1,
+          "rule": 90,
+          "word": [
+            0,
+            1
+          ]
+        },
+        {
+          "T": 2,
+          "i": 1,
+          "line": 1,
+          "open": 0,
+          "rule": 150,
+          "word": [
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    "communication": {
+      "checks": 223,
+      "failure_examples": [],
+      "failures": 0,
+      "fixtures": [
+        {
+          "N": 5,
+          "distinct_masks": 15,
+          "lower_bits": 4,
+          "model": "line",
+          "query_count": 20,
+          "rule": 60
+        }
+      ],
+      "slp_count_rows": [
+        {
+          "distinct_words": 2,
+          "g": 2,
+          "max_nodes": 1,
+          "message_lower_bits": 1,
+          "word_length": 1
+        },
+        {
+          "distinct_words": 4,
+          "g": 3,
+          "max_nodes": 3,
+          "message_lower_bits": 2,
+          "word_length": 2
+        },
+        {
+          "distinct_words": 8,
+          "g": 4,
+          "max_nodes": 4,
+          "message_lower_bits": 3,
+          "word_length": 3
+        },
+        {
+          "distinct_words": 16,
+          "g": 5,
+          "max_nodes": 5,
+          "message_lower_bits": 4,
+          "word_length": 4
+        },
+        {
+          "distinct_words": 32,
+          "g": 6,
+          "max_nodes": 6,
+          "message_lower_bits": 5,
+          "word_length": 5
+        }
+      ]
+    },
+    "hardness_reduction": {
+      "checks": 265,
+      "end_to_end": [
+        {
+          "N_log2": 21,
+          "T": 2088960,
+          "T_bits": 21,
+          "all_equal": true,
+          "clauses": [
+            [
+              [
+                0,
+                1
+              ]
+            ],
+            [
+              [
+                1,
+                1
+              ]
+            ]
+          ],
+          "cone_inside_102": true,
+          "cone_inside_60": true,
+          "cone_inside_90": true,
+          "grammar_depth": 32,
+          "grammar_nodes": 70,
+          "m_weights": 8,
+          "nvars": 2,
+          "program_bits": 1123,
+          "rule102_bit": 1,
+          "rule60_bit": 1,
+          "rule90_bit": 1,
+          "sat_parity": 1,
+          "subset_sum_parity": 1,
+          "support_size": 256,
+          "target": 4411,
+          "trailing_ones_T": 0,
+          "weights": [
+            101,
+            1,
+            1010,
+            10,
+            100,
+            200,
+            1000,
+            2000
+          ]
+        },
+        {
+          "N_log2": 16,
+          "T": 64512,
+          "T_bits": 16,
+          "all_equal": true,
+          "clauses": [
+            [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ]
+            ]
+          ],
+          "cone_inside_102": true,
+          "cone_inside_60": true,
+          "cone_inside_90": true,
+          "grammar_depth": 25,
+          "grammar_nodes": 47,
+          "m_weights": 6,
+          "nvars": 2,
+          "program_bits": 659,
+          "rule102_bit": 1,
+          "rule60_bit": 1,
+          "rule90_bit": 1,
+          "sat_parity": 1,
+          "subset_sum_parity": 1,
+          "support_size": 64,
+          "target": 411,
+          "trailing_ones_T": 0,
+          "weights": [
+            101,
+            1,
+            110,
+            10,
+            100,
+            200
+          ]
+        },
+        {
+          "N_log2": 26,
+          "T": 67043328,
+          "T_bits": 26,
+          "all_equal": true,
+          "clauses": [
+            [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                -1
+              ]
+            ],
+            [
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ]
+          ],
+          "cone_inside_102": true,
+          "cone_inside_60": true,
+          "cone_inside_90": true,
+          "grammar_depth": 39,
+          "grammar_nodes": 98,
+          "m_weights": 10,
+          "nvars": 3,
+          "program_bits": 1576,
+          "rule102_bit": 0,
+          "rule60_bit": 0,
+          "rule90_bit": 0,
+          "sat_parity": 0,
+          "subset_sum_parity": 0,
+          "support_size": 1024,
+          "target": 44111,
+          "trailing_ones_T": 0,
+          "weights": [
+            1001,
+            1,
+            10010,
+            1010,
+            10100,
+            100,
+            1000,
+            2000,
+            10000,
+            20000
+          ]
+        },
+        {
+          "N_log2": 32,
+          "T": 4293918720,
+          "T_bits": 32,
+          "all_equal": true,
+          "clauses": [
+            [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            [
+              [
+                0,
+                -1
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            [
+              [
+                0,
+                1
+              ],
+              [
+                2,
+                -1
+              ]
+            ]
+          ],
+          "cone_inside_102": true,
+          "cone_inside_60": true,
+          "cone_inside_90": true,
+          "grammar_depth": 47,
+          "grammar_nodes": 136,
+          "m_weights": 12,
+          "nvars": 3,
+          "program_bits": 2459,
+          "rule102_bit": 1,
+          "rule60_bit": 1,
+          "rule90_bit": 1,
+          "sat_parity": 1,
+          "subset_sum_parity": 1,
+          "support_size": 4096,
+          "target": 444111,
+          "trailing_ones_T": 0,
+          "weights": [
+            101001,
+            10001,
+            11010,
+            10,
+            1100,
+            100100,
+            1000,
+            2000,
+            10000,
+            20000,
+            100000,
+            200000
+          ]
+        },
+        {
+          "N_log2": 37,
+          "T": 137430564864,
+          "T_bits": 37,
+          "all_equal": true,
+          "clauses": [
+            [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                -1
+              ]
+            ],
+            [
+              [
+                1,
+                -1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            [
+              [
+                0,
+                -1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                -1
+              ]
+            ]
+          ],
+          "cone_inside_102": true,
+          "cone_inside_60": true,
+          "cone_inside_90": true,
+          "grammar_depth": 54,
+          "grammar_nodes": 178,
+          "m_weights": 14,
+          "nvars": 4,
+          "program_bits": 3220,
+          "rule102_bit": 0,
+          "rule60_bit": 0,
+          "rule90_bit": 0,
+          "sat_parity": 0,
+          "subset_sum_parity": 0,
+          "support_size": 16384,
+          "target": 4441111,
+          "trailing_ones_T": 0,
+          "weights": [
+            10001,
+            1000001,
+            10010,
+            100010,
+            1100100,
+            10100,
+            101000,
+            1001000,
+            10000,
+            20000,
+            100000,
+            200000,
+            1000000,
+            2000000
+          ]
+        },
+        {
+          "N_log2": 21,
+          "T": 2088960,
+          "T_bits": 21,
+          "all_equal": true,
+          "clauses": [
+            [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                -1
+              ]
+            ]
+          ],
+          "cone_inside_102": true,
+          "cone_inside_60": true,
+          "cone_inside_90": true,
+          "grammar_depth": 32,
+          "grammar_nodes": 75,
+          "m_weights": 8,
+          "nvars": 3,
+          "program_bits": 1203,
+          "rule102_bit": 0,
+          "rule60_bit": 0,
+          "rule90_bit": 0,
+          "sat_parity": 0,
+          "subset_sum_parity": 0,
+          "support_size": 256,
+          "target": 4111,
+          "trailing_ones_T": 0,
+          "weights": [
+            1001,
+            1,
+            10,
+            1010,
+            100,
+            100,
+            1000,
+            2000
+          ]
+        },
+        {
+          "N_log2": 21,
+          "T": 2088960,
+          "T_bits": 21,
+          "all_equal": true,
+          "clauses": [
+            [
+              [
+                0,
+                1
+              ]
+            ]
+          ],
+          "cone_inside_102": true,
+          "cone_inside_60": true,
+          "cone_inside_90": true,
+          "grammar_depth": 32,
+          "grammar_nodes": 73,
+          "m_weights": 8,
+          "nvars": 3,
+          "program_bits": 1171,
+          "rule102_bit": 0,
+          "rule60_bit": 0,
+          "rule90_bit": 0,
+          "sat_parity": 0,
+          "subset_sum_parity": 0,
+          "support_size": 256,
+          "target": 4111,
+          "trailing_ones_T": 0,
+          "weights": [
+            1001,
+            1,
+            10,
+            10,
+            100,
+            100,
+            1000,
+            2000
+          ]
+        },
+        {
+          "N_log2": 21,
+          "T": 2088960,
+          "T_bits": 21,
+          "all_equal": true,
+          "clauses": [
+            [
+              [
+                0,
+                1
+              ]
+            ]
+          ],
+          "cone_inside_102": true,
+          "cone_inside_60": true,
+          "cone_inside_90": true,
+          "grammar_depth": 32,
+          "grammar_nodes": 73,
+          "m_weights": 8,
+          "nvars": 3,
+          "program_bits": 1171,
+          "rule102_bit": 0,
+          "rule60_bit": 0,
+          "rule90_bit": 0,
+          "sat_parity": 0,
+          "subset_sum_parity": 0,
+          "support_size": 256,
+          "target": 4111,
+          "trailing_ones_T": 0,
+          "weights": [
+            1001,
+            1,
+            10,
+            10,
+            100,
+            100,
+            1000,
+            2000
+          ]
+        },
+        {
+          "N_log2": 21,
+          "T": 2088960,
+          "T_bits": 21,
+          "all_equal": true,
+          "clauses": [
+            [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                -1
+              ],
+              [
+                2,
+                1
+              ]
+            ]
+          ],
+          "cone_inside_102": true,
+          "cone_inside_60": true,
+          "cone_inside_90": true,
+          "grammar_depth": 32,
+          "grammar_nodes": 78,
+          "m_weights": 8,
+          "nvars": 3,
+          "program_bits": 1251,
+          "rule102_bit": 1,
+          "rule60_bit": 1,
+          "rule90_bit": 1,
+          "sat_parity": 1,
+          "subset_sum_parity": 1,
+          "support_size": 256,
+          "target": 4111,
+          "trailing_ones_T": 0,
+          "weights": [
+            1001,
+            1,
+            10,
+            1010,
+            1100,
+            100,
+            1000,
+            2000
+          ]
+        },
+        {
+          "N_log2": 21,
+          "T": 2088960,
+          "T_bits": 21,
+          "all_equal": true,
+          "clauses": [
+            [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                -1
+              ]
+            ]
+          ],
+          "cone_inside_102": true,
+          "cone_inside_60": true,
+          "cone_inside_90": true,
+          "grammar_depth": 32,
+          "grammar_nodes": 75,
+          "m_weights": 8,
+          "nvars": 3,
+          "program_bits": 1203,
+          "rule102_bit": 0,
+          "rule60_bit": 0,
+          "rule90_bit": 0,
+          "sat_parity": 0,
+          "subset_sum_parity": 0,
+          "support_size": 256,
+          "target": 4111,
+          "trailing_ones_T": 0,
+          "weights": [
+            1001,
+            1,
+            10,
+            1010,
+            100,
+            100,
+            1000,
+            2000
+          ]
+        },
+        {
+          "N_log2": 21,
+          "T": 2088960,
+          "T_bits": 21,
+          "all_equal": true,
+          "clauses": [
+            [
+              [
+                0,
+                1
+              ]
+            ]
+          ],
+          "cone_inside_102": true,
+          "cone_inside_60": true,
+          "cone_inside_90": true,
+          "grammar_depth": 32,
+          "grammar_nodes": 73,
+          "m_weights": 8,
+          "nvars": 3,
+          "program_bits": 1171,
+          "rule102_bit": 0,
+          "rule60_bit": 0,
+          "rule90_bit": 0,
+          "sat_parity": 0,
+          "subset_sum_parity": 0,
+          "support_size": 256,
+          "target": 4111,
+          "trailing_ones_T": 0,
+          "weights": [
+            1001,
+            1,
+            10,
+            10,
+            100,
+            100,
+            1000,
+            2000
+          ]
+        }
+      ],
+      "failure_examples": [],
+      "failures": 0,
+      "instance_examples": [
+        {
+          "L": 2,
+          "N_log2": 4,
+          "T": 12,
+          "bounds": "T=(2^m-1)2^L, popcount=m, trailing_ones=0",
+          "grammar_depth": 8,
+          "grammar_nodes": 10,
+          "m": 2,
+          "weights": [
+            1,
+            1
+          ]
+        },
+        {
+          "L": 2,
+          "N_log2": 4,
+          "T": 12,
+          "bounds": "T=(2^m-1)2^L, popcount=m, trailing_ones=0",
+          "grammar_depth": 7,
+          "grammar_nodes": 8,
+          "m": 2,
+          "weights": [
+            1,
+            2
+          ]
+        },
+        {
+          "L": 3,
+          "N_log2": 6,
+          "T": 56,
+          "bounds": "T=(2^m-1)2^L, popcount=m, trailing_ones=0",
+          "grammar_depth": 11,
+          "grammar_nodes": 14,
+          "m": 3,
+          "weights": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "L": 4,
+          "N_log2": 8,
+          "T": 240,
+          "bounds": "T=(2^m-1)2^L, popcount=m, trailing_ones=0",
+          "grammar_depth": 13,
+          "grammar_nodes": 14,
+          "m": 4,
+          "weights": [
+            1,
+            2,
+            4,
+            8
+          ]
+        },
+        {
+          "L": 4,
+          "N_log2": 7,
+          "T": 112,
+          "bounds": "T=(2^m-1)2^L, popcount=m, trailing_ones=0",
+          "grammar_depth": 13,
+          "grammar_nodes": 16,
+          "m": 3,
+          "weights": [
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "L": 3,
+          "N_log2": 7,
+          "T": 120,
+          "bounds": "T=(2^m-1)2^L, popcount=m, trailing_ones=0",
+          "grammar_depth": 13,
+          "grammar_nodes": 18,
+          "m": 4,
+          "weights": [
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "tested_cnfs": 73
+    },
+    "model_s_algorithms": {
+      "checks": 5451,
+      "cost_example": {
+        "N": 32,
+        "T": 63,
+        "blocks60": 1,
+        "support150": 85,
+        "support60": 64,
+        "visits150": 23,
+        "visits60": 11
+      },
+      "failure_examples": [],
+      "failures": 0,
+      "huge_rows": [
+        {
+          "N": 32,
+          "T": 255,
+          "blocks_60": 1,
+          "support_150": 341,
+          "support_60": 256
+        },
+        {
+          "N": 32,
+          "T": 255,
+          "blocks_60": 1,
+          "support_150": 341,
+          "support_60": 256
+        }
+      ]
+    },
+    "negative_scope": {
+      "checks": 22,
+      "failure_examples": [],
+      "failures": 0,
+      "no_hardness_from_failed_search": true,
+      "rule150_status": "open (in \u2295P; no hardness reduction established)",
+      "rule150_subcube_scan": {
+        "H_range": [
+          2,
+          5
+        ],
+        "T_range": "0..N-1",
+        "checked": 60,
+        "interpretation": "bounded negative evidence only; no Rule-150 hardness claim",
+        "proper_subcubes": 0
+      },
+      "rule150_support_sequence": [
+        3,
+        5,
+        11,
+        21,
+        43,
+        85,
+        171,
+        341,
+        683,
+        1365
+      ],
+      "size_separation_rows": [
+        {
+          "k": 5,
+          "support150": 43,
+          "support60": 32,
+          "visits150": 51,
+          "visits60": 23
+        },
+        {
+          "k": 6,
+          "support150": 85,
+          "support60": 64,
+          "visits150": 27,
+          "visits60": 13
+        },
+        {
+          "k": 8,
+          "support150": 341,
+          "support60": 256,
+          "visits150": 27,
+          "visits60": 13
+        }
+      ]
+    },
+    "rule_equivalence": {
+      "checks": 22491,
+      "failure_examples": [],
+      "failures": 0
+    },
+    "support_structural": {
+      "checks": 1240,
+      "failure_examples": [],
+      "failures": 0
+    }
+  },
+  "checks": {
+    "per_battery": {
+      "boundary": {
+        "checks": 7779,
+        "failures": 0
+      },
+      "communication": {
+        "checks": 223,
+        "failures": 0
+      },
+      "hardness_reduction": {
+        "checks": 265,
+        "failures": 0
+      },
+      "model_s_algorithms": {
+        "checks": 5451,
+        "failures": 0
+      },
+      "negative_scope": {
+        "checks": 22,
+        "failures": 0
+      },
+      "rule_equivalence": {
+        "checks": 22491,
+        "failures": 0
+      },
+      "support_structural": {
+        "checks": 1240,
+        "failures": 0
+      }
+    },
+    "total_checks": 37471,
+    "total_failures": 0
+  },
+  "declared_models": {
+    "boundaries": [
+      "ring (periodic)",
+      "line (infinite zero-padded)",
+      "open (absorbing zero)"
+    ],
+    "complexity_target": "poly(g, log N, log T) deterministic time",
+    "fixed_rules_studied": [
+      60,
+      90,
+      102,
+      150
+    ],
+    "hardness_hypothesis": "P != oplusP (P != #_2P); conditional lower bound for Rules 60/90/102",
+    "horizon": "T nonnegative integer; binary encoding with O(log T) bits",
+    "monomial_or_trivial_rules": [
+      0,
+      170,
+      204,
+      240,
+      255
+    ],
+    "output": "single cell bit",
+    "rule150_status": "open; in oplusP; no hardness reduction established",
+    "rule_convention": "f_R(l,c,h) = (R >> (4*l + 2*c + h)) & 1",
+    "slp": "hash-consed binary concatenation SLP over bits; g = distinct nodes; lengths implicit"
+  },
+  "lane": "round8-a3-additive-bounds"
+}

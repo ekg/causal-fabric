@@ -221,3 +221,172 @@ def test_all_summary_checks_and_manifest_shape():
     text = json.dumps(cleaned, indent=2, sort_keys=True)
     assert len(text) > 1000
     assert (ROOT / "__init__.py").exists()
+
+
+# ---------------------------------------------------------------------------
+# Round-8 follow-up: independent audit of lane C1
+# ---------------------------------------------------------------------------
+
+from experiments.round8_partial_adv import c1_audit
+
+
+def test_c1_feedback_w2_w3_reconciliation():
+    fb = c1_audit.audit_feedback_and_initial_states()
+    assert fb["zero_delay_histogram"] == {"0": 2, "1": 12, "2": 2}
+    assert fb["zero_cases"] == [["id", "not"], ["not", "id"]]
+    assert fb["nonunique_cases"] == [["id", "id"], ["not", "not"]]
+    assert fb["delayed_unique_count"] == 4
+    assert fb["R_unreachable_bad"]["sol_state0"] == [[0, 0]]
+    assert fb["R_unreachable_bad"]["sol_state1"] == []
+    variants = fb["R_unreachable_bad"]["initial_variants"]
+    assert variants["(0,)"]["well_defined_on_reachable"] is True
+    assert variants["(1,)"]["well_defined_on_reachable"] is False
+    assert variants["(0, 1)"]["well_defined_on_reachable"] is False
+    w2 = c1_audit.audit_w2_raw_feedback()
+    assert w2["open_profiles_equal_stationary"] is True
+    assert w2["open_profiles_equal_h2"] is True
+    assert w2["raw_profiles_equal_h2"] is False
+    assert w2["obs_profiles_equal_h2"] is True
+    assert w2["raw_controller_obs_respecting"] is False
+    assert w2["obs_controller_obs_respecting"] is True
+    assert w2["both_strictly_causal"] is True
+    assert w2["raw_feedback_separates"] is True
+    assert w2["obs_feedback_equal"] is True
+    w3 = c1_audit.audit_w3_quotient_gap()
+    assert w3["one_state_candidates"] == 9
+    assert w3["full_quotient_classes"] == 3
+    assert w3["all_source_states_reachable_feedback"] is True
+    assert w3["feedback_controller_observation_respecting"] is True
+    for label in ("open_partial", "feedback_obs_respecting"):
+        row = w3["contexts"][label]
+        assert row["m2_profile_equal_stationary"] is True
+        assert row["m2_profile_equal_h2"] is True
+        assert row["direct_trace_equal_len4"] is True
+        assert row["one_state_matches"] == 0
+        assert row["C_arb_states"] == 2 and row["C_arb_bits"] == 1
+        assert row["C_quot_states"] == 3 and row["C_quot_bits"] == 2
+        assert row["strict_gap"] is True
+
+
+def test_c1_interface_testing_finite_horizon_refutation():
+    res = c1_audit.audit_interface_testing_horizon_refutation()
+    assert res["observation_injective"] is True
+    assert res["all_inputs_offered"] is True
+    h1 = res["h1_two_state"]
+    assert h1["horizon"] == 1
+    assert h1["profile_equal_constant0"] is True
+    assert h1["direct_trace_equal"] is True
+    assert h1["C_arb_states"] == 1 and h1["C_arb_bits"] == 0
+    assert h1["quotient_classes"] == 2
+    assert h1["C_quot_states"] == 2 and h1["C_quot_bits"] == 1
+    assert h1["strict_gap"] is True
+    h2 = res["h2_three_state"]
+    assert h2["horizon"] == 2
+    assert h2["profile_equal_constant0"] is True
+    assert h2["direct_trace_equal"] is True
+    assert h2["C_arb_states"] == 1 and h2["C_arb_bits"] == 0
+    assert h2["quotient_classes"] == 3
+    assert h2["C_quot_states"] == 3 and h2["C_quot_bits"] == 2
+    assert h2["strict_gap"] is True
+    assert h2["profile_differs_constant0_at_h3"] is True
+    assert res["interface_testing_equality_refuted"] is True
+
+
+def test_c1_scan_2601_reproduced_with_caps():
+    scan = c1_audit.audit_scan_reproduction()
+    assert scan["catalogue_size"] == 2601
+    assert scan["scan_caps"] == {
+        "max_states": 2,
+        "initial_sets": "singleton only",
+        "contexts": [
+            "open_full",
+            "open_coarse",
+            "fb_obs_coarse",
+            "fb_raw_coarse",
+            "fb_raw_full",
+        ],
+        "scopes": ["stationary", "horizon_2"],
+    }
+    assert scan["all_cost_violations_zero"] is True
+    assert scan["all_hierarchy_violations_zero"] is True
+    assert scan["interface_testing_violations_zero"] is True
+    assert scan["all_direct_samples_equal"] is True
+    summaries = {(r["context"], r["mode"]): r for r in scan["summaries"]}
+    assert summaries[("open_full", "stationary")]["profile_groups"] == 873
+    assert summaries[("open_full", "stationary")]["response_equal_pairs"] == 42768
+    assert summaries[("open_full", "horizon_2")]["profile_groups"] == 225
+    assert summaries[("open_full", "horizon_2")]["response_equal_pairs"] == 47952
+    assert summaries[("open_coarse", "stationary")]["strict_arb_lt_quot_cases"] == 384
+    assert summaries[("open_coarse", "horizon_2")]["response_equal_pairs"] == 322712
+    assert summaries[("open_coarse", "horizon_2")]["strict_arb_lt_quot_cases"] == 384
+    assert summaries[("fb_raw_coarse", "stationary")]["profile_groups"] == 542
+    assert summaries[("fb_raw_coarse", "horizon_2")]["profile_groups"] == 46
+    assert summaries[("fb_raw_coarse", "horizon_2")]["strict_arb_lt_quot_cases"] == 448
+    cong = {r["context"]: r for r in scan["congruence_rows"]}
+    assert cong["fb_obs_coarse"]["closed_violation_pairs"] == 0
+    assert cong["fb_raw_full"]["closed_violation_pairs"] == 0
+    assert cong["fb_raw_coarse"]["closed_violation_groups"] == 132
+    assert cong["fb_raw_coarse"]["closed_violation_pairs"] == 45570
+
+
+def test_c1_initial_scope_clock_reconciliation():
+    init = c1_audit.audit_initial_sets_accounting()
+    r2 = init["R_two_consts"]
+    assert r2["S0_single_profile_size"] == 1 and r2["S0_both_profile_size"] == 2
+    assert r2["S0_single_cost"] == 1 and r2["S0_both_cost"] == 2
+    assert r2["one_state_matches_single"] == 1
+    assert r2["one_state_matches_both"] == 0
+    nuance = init["profile_equality_vs_coverage"]
+    assert nuance["candidate_extra_profile_equal_single"] is False
+    assert nuance["candidate_extra_covers_single"] is True
+    scope = c1_audit.audit_scope_separations()
+    hs = scope["horizon_stationary"]
+    assert hs["profiles_equal_h2"] is True
+    assert hs["profiles_equal_h3"] is False
+    assert hs["const0_stationary_cost"] == 0
+    assert hs["delay3_stationary_cost"] == 2
+    assert hs["delay3_states"] == 3
+    dist = scope["distributional"]
+    assert dist["all_output_marginals_equal"] is True
+    assert dist["joints_differ_every_length"] is True
+    assert dist["pointwise_word_00_not_a"] == [1, 1]
+    assert dist["pointwise_word_00_parity"] == [0, 0]
+    assert dist["one_state_candidates"] == 4
+    assert dist["one_state_matches_parity"] == 0
+    assert dist["not_a_stationary_cost_bits"] == 0
+    assert dist["parity_stationary_cost_bits"] == 1
+    clock = c1_audit.audit_clock_table()
+    assert clock["all_relations_hold"] is True
+    rows = {r["T"]: r for r in clock["rows"]}
+    assert rows[1]["modular"] == {"states": 3, "bits": 1, "entries": 2}
+    assert rows[1]["joint"] == {"states": 2, "bits": 1, "entries": 1}
+    assert rows[2]["modular"] == {"states": 4, "bits": 2, "entries": 4}
+    assert rows[2]["joint"] == {"states": 3, "bits": 2, "entries": 2}
+    assert rows[4]["modular"] == {"states": 6, "bits": 3, "entries": 8}
+    assert rows[4]["joint"] == {"states": 5, "bits": 3, "entries": 4}
+    assert rows[1]["acyclic_source"] == {"states": 2, "bits": 1, "entries": 1}
+    assert rows[2]["cyclic_source"] == {"states": 2, "bits": 1}
+
+
+def test_c1_audit_aggregate_verdict_and_reconciliation():
+    res = c1_audit.run_c1_audit()
+    assert res["all_audit_checks_passed"] is True
+    assert all(res["checks"].values())
+    assert res["verdict"]["overall"] == "REFUTE_NARROW_C1_7__PASS_CORE_C1_2_3_4_5_6_8_9_10_11"
+    assert "definitional" in res["verdict"]["c1_4_proof_status"]
+    expected_keys = {
+        "c4_observed_hidden_event_horizon",
+        "c4_time_indexed_dc_vs_static",
+        "c4_hidden_observation_quotient",
+        "c4_horizon_cycle_reuse",
+        "c4_initial_set_union",
+        "c4_exact_vs_distributional",
+        "c4_feedback_ambiguity",
+        "c4_clock_phase",
+    }
+    assert expected_keys <= set(res["reconciliation"])
+    # Existing runner integrates the C1 audit result.
+    full = run_all.build_results()
+    assert full["all_checks_passed"] is True
+    assert full["c1_audit_verdict"] == res["verdict"]["overall"]
+    assert full["summary"]["c1_scan_2601_reproduced"] is True

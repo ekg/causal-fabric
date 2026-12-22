@@ -1,5 +1,668 @@
 {
   "all_checks_passed": true,
+  "c1_audit": {
+    "all_audit_checks_passed": true,
+    "checks": {
+      "c1_10_scan_reproduced": true,
+      "c1_2_feedback_reproduced": true,
+      "c1_3_raw_feedback_reproduced": true,
+      "c1_5_scope_separations_reproduced": true,
+      "c1_6_quotient_gap_reproduced": true,
+      "c1_7_interface_testing_refuted_finite_horizon": true,
+      "c1_8_initial_sets_reproduced": true,
+      "c1_9_clock_table_reproduced": true
+    },
+    "clock_table": {
+      "all_relations_hold": true,
+      "rows": [
+        {
+          "T": 1,
+          "acyclic_source": {
+            "bits": 1,
+            "entries": 1,
+            "states": 2
+          },
+          "cyclic_source": {
+            "bits": 0,
+            "states": 1
+          },
+          "free_clock": {
+            "b_free": 0,
+            "entries": 1,
+            "q": 1
+          },
+          "joint": {
+            "bits": 1,
+            "entries": 1,
+            "states": 2
+          },
+          "modular": {
+            "bits": 1,
+            "entries": 2,
+            "states": 3
+          },
+          "relations": {
+            "b_free_le_b_stat": true,
+            "b_stat_le_b_free_plus_ceil_log2_T": true,
+            "joint_entries_eq_N_T_A": true,
+            "joint_states_ge_N_T": true,
+            "modular_bits_ge_b_stat": true,
+            "modular_entries_ge_N_T_A": true,
+            "modular_states_ge_N_T": true,
+            "q_le_N_T": true
+          },
+          "stationary": {
+            "bits": 0,
+            "entries": 1,
+            "states": 1
+          }
+        },
+        {
+          "T": 2,
+          "acyclic_source": {
+            "bits": 2,
+            "entries": 2,
+            "states": 3
+          },
+          "cyclic_source": {
+            "bits": 1,
+            "states": 2
+          },
+          "free_clock": {
+            "b_free": 0,
+            "entries": 2,
+            "q": 1
+          },
+          "joint": {
+            "bits": 2,
+            "entries": 2,
+            "states": 3
+          },
+          "modular": {
+            "bits": 2,
+            "entries": 4,
+            "states": 4
+          },
+          "relations": {
+            "b_free_le_b_stat": true,
+            "b_stat_le_b_free_plus_ceil_log2_T": true,
+            "joint_entries_eq_N_T_A": true,
+            "joint_states_ge_N_T": true,
+            "modular_bits_ge_b_stat": true,
+            "modular_entries_ge_N_T_A": true,
+            "modular_states_ge_N_T": true,
+            "q_le_N_T": true
+          },
+          "stationary": {
+            "bits": 1,
+            "entries": 2,
+            "states": 2
+          }
+        },
+        {
+          "T": 3,
+          "acyclic_source": {
+            "bits": 2,
+            "entries": 3,
+            "states": 4
+          },
+          "cyclic_source": {
+            "bits": 2,
+            "states": 3
+          },
+          "free_clock": {
+            "b_free": 0,
+            "entries": 3,
+            "q": 1
+          },
+          "joint": {
+            "bits": 2,
+            "entries": 3,
+            "states": 4
+          },
+          "modular": {
+            "bits": 2,
+            "entries": 6,
+            "states": 5
+          },
+          "relations": {
+            "b_free_le_b_stat": true,
+            "b_stat_le_b_free_plus_ceil_log2_T": true,
+            "joint_entries_eq_N_T_A": true,
+            "joint_states_ge_N_T": true,
+            "modular_bits_ge_b_stat": true,
+            "modular_entries_ge_N_T_A": true,
+            "modular_states_ge_N_T": true,
+            "q_le_N_T": true
+          },
+          "stationary": {
+            "bits": 2,
+            "entries": 3,
+            "states": 3
+          }
+        },
+        {
+          "T": 4,
+          "acyclic_source": {
+            "bits": 3,
+            "entries": 4,
+            "states": 5
+          },
+          "cyclic_source": {
+            "bits": 2,
+            "states": 4
+          },
+          "free_clock": {
+            "b_free": 0,
+            "entries": 4,
+            "q": 1
+          },
+          "joint": {
+            "bits": 3,
+            "entries": 4,
+            "states": 5
+          },
+          "modular": {
+            "bits": 3,
+            "entries": 8,
+            "states": 6
+          },
+          "relations": {
+            "b_free_le_b_stat": true,
+            "b_stat_le_b_free_plus_ceil_log2_T": true,
+            "joint_entries_eq_N_T_A": true,
+            "joint_states_ge_N_T": true,
+            "modular_bits_ge_b_stat": true,
+            "modular_entries_ge_N_T_A": true,
+            "modular_states_ge_N_T": true,
+            "q_le_N_T": true
+          },
+          "stationary": {
+            "bits": 2,
+            "entries": 4,
+            "states": 4
+          }
+        }
+      ]
+    },
+    "feedback_initial_states": {
+      "R_unreachable_bad": {
+        "global_well_defined": false,
+        "initial_variants": {
+          "(0, 1)": {
+            "obstructions": 1,
+            "reachable_states": 2,
+            "well_defined_on_reachable": false
+          },
+          "(0,)": {
+            "obstructions": 0,
+            "reachable_states": 1,
+            "well_defined_on_reachable": true
+          },
+          "(1,)": {
+            "obstructions": 1,
+            "reachable_states": 1,
+            "well_defined_on_reachable": false
+          }
+        },
+        "sol_state0": [
+          [
+            0,
+            0
+          ]
+        ],
+        "sol_state1": []
+      },
+      "delayed_unique_count": 4,
+      "nonunique_cases": [
+        [
+          "id",
+          "id"
+        ],
+        [
+          "not",
+          "not"
+        ]
+      ],
+      "strict_causality": true,
+      "zero_cases": [
+        [
+          "id",
+          "not"
+        ],
+        [
+          "not",
+          "id"
+        ]
+      ],
+      "zero_delay_histogram": {
+        "0": 2,
+        "1": 12,
+        "2": 2
+      }
+    },
+    "initial_sets_accounting": {
+      "R_two_consts": {
+        "S0_both_cost": 2,
+        "S0_both_profile_size": 2,
+        "S0_single_cost": 1,
+        "S0_single_profile_size": 1,
+        "one_state_matches_both": 0,
+        "one_state_matches_single": 1
+      },
+      "profile_equality_vs_coverage": {
+        "candidate_extra_cost": 2,
+        "candidate_extra_covers_single": true,
+        "candidate_extra_profile_equal_single": false
+      }
+    },
+    "interface_testing_horizon_refutation": {
+      "all_inputs_offered": true,
+      "h1_two_state": {
+        "C_arb_bits": 0,
+        "C_arb_states": 1,
+        "C_quot_bits": 1,
+        "C_quot_states": 2,
+        "constant0_cost_states": 1,
+        "direct_trace_equal": true,
+        "horizon": 1,
+        "profile_equal_constant0": true,
+        "quotient_classes": 2,
+        "source_reachable_states": 2,
+        "strict_gap": true
+      },
+      "h2_three_state": {
+        "C_arb_bits": 0,
+        "C_arb_states": 1,
+        "C_quot_bits": 2,
+        "C_quot_states": 3,
+        "constant0_cost_states": 1,
+        "direct_trace_equal": true,
+        "horizon": 2,
+        "profile_differs_constant0_at_h3": true,
+        "profile_equal_constant0": true,
+        "quotient_classes": 3,
+        "source_reachable_states": 3,
+        "strict_gap": true
+      },
+      "interface_testing_equality_refuted": true,
+      "observation_injective": true
+    },
+    "reconciliation": {
+      "c4_clock_phase": "C1-9 chain/clock table independently recomputed exactly for T=1..4; acyclic T+1 vs cyclic T convention matches C4; clock alphabet/entries charged. Our partial-observation phase witness (full q=2 vs observed q=1) means any general explicit-clock q lower bound must be observation-relative; C1's chain q=1 claim and observation-respecting profile are consistent with this.",
+      "c4_exact_vs_distributional": "C1-5 distinguishes output-marginal vs joint law with singleton-initial witness (reproduced: uniform output laws TV0, joint TV1, stationary 1 vs2 states). C1-4 distributional extension requires weighted/indexed profile; unindexed profile_key cannot encode initial weights (our zero-weight C4 witness shows support/weight declaration is essential).",
+      "c4_feedback_ambiguity": "C1 declares one-region one-controller solution-set semantics: |Sol|=0 blocked, 1 unique, >1 set-valued traces; Boolean 0/1/2 histogram and delayed uniqueness reproduced. Pairwise/global multi-controller cycles and least/greatest fixpoint readings are outside C1 model; set-valued finite-horizon key exists, but C1 stationary_key encodes only deterministic or a state-name ill-defined marker, so set-valued stationary extension is asserted, not implemented/scanned.",
+      "c4_hidden_observation_quotient": "C1 does not quotient by observed-language equality; its C_quot is the full raw Mealy congruence (well-defined). C1 W3 independently reproduced: 3 all-reachable source states, 2-state replacement, C_arb=2<C_quot=3. Our observed-language right-congruence failure stands but does not hit C1's defined C_quot; it constrains any observed-language quotient extension.",
+      "c4_horizon_cycle_reuse": "Interface blocking witness outside total Mealy; its total-Mealy finite-horizon analogue yields the new counterexample to C1-7: R_h1 (2 states,h=1) and R_h2 (3 states,h=2) over C1 scan alphabet are interface-testing open_full yet C_arb=1<C_quot=2/3. C1-4 collapse and C1-6 inequality remain true; C1-7 equality must be restricted to stationary scope (or account for boundary layer).",
+      "c4_initial_set_union": "Our nondeterministic 1-state union replacement is outside total Mealy; C1 declares initial set and unindexed profile vectors (R_two_consts reproduced: S0={0} cost1 vs S0={0,1} cost2). Minor implementation nuance: C1 candidate_min_cost uses profile equality rather than stated coverage for extra candidate initial states; minimum cost is unchanged because extra initial states can be dropped.",
+      "c4_observed_hidden_event_horizon": "Excluded by C1 primary model: total deterministic Mealy region has exactly one raw output per declared input step and no independent local hidden events consuming global horizon. C1's atomic bus events are (u,a,b); hidden raw outputs still consume a step. If C1-1 is read as covering arbitrary Round-7 interface processes with local hidden events, our RP1/RP2 horizon witness refutes that reading; C1-1's actual normal form is functional over A x B.",
+      "c4_time_indexed_dc_vs_static": "Outside C1 model: C1 observation is a static map mu:B->O union {HIDDEN}, not Round-6 time-dependent DC wildcard; total Mealy has no partial/free transition DC. C1 does not claim C_part/dont-care; S3 remains outside."
+    },
+    "scan_reproduction": {
+      "all_cost_violations_zero": true,
+      "all_direct_samples_equal": true,
+      "all_hierarchy_violations_zero": true,
+      "catalogue_size": 2601,
+      "congruence_rows": [
+        {
+          "closed_violation_groups": 0,
+          "closed_violation_pairs": 0,
+          "context": "fb_obs_coarse",
+          "controller_observation_respecting": true,
+          "open_profile_groups": 148
+        },
+        {
+          "closed_violation_groups": 0,
+          "closed_violation_pairs": 0,
+          "context": "fb_raw_full",
+          "controller_observation_respecting": true,
+          "open_profile_groups": 873
+        },
+        {
+          "closed_violation_groups": 132,
+          "closed_violation_pairs": 45570,
+          "context": "fb_raw_coarse",
+          "controller_observation_respecting": false,
+          "open_profile_groups": 148
+        }
+      ],
+      "interface_testing_violations_zero": true,
+      "obs_respecting_congruence_holds": true,
+      "raw_partial_feedback_noncongruence_observed": true,
+      "scan_caps": {
+        "contexts": [
+          "open_full",
+          "open_coarse",
+          "fb_obs_coarse",
+          "fb_raw_coarse",
+          "fb_raw_full"
+        ],
+        "initial_sets": "singleton only",
+        "max_states": 2,
+        "scopes": [
+          "stationary",
+          "horizon_2"
+        ]
+      },
+      "summaries": [
+        {
+          "context": "open_full",
+          "cost_violations": 0,
+          "direct_sample_mismatches": 0,
+          "direct_sample_pairs": 24,
+          "hierarchy_violations": 0,
+          "interface_testing_violations": 0,
+          "machines": 2601,
+          "min_states_distribution": {
+            "1": 9,
+            "2": 864
+          },
+          "mode": "stationary",
+          "profile_groups": 873,
+          "response_equal_pairs": 42768,
+          "strict_arb_lt_quot_cases": 0
+        },
+        {
+          "context": "open_full",
+          "cost_violations": 0,
+          "direct_sample_mismatches": 0,
+          "direct_sample_pairs": 24,
+          "hierarchy_violations": 0,
+          "interface_testing_violations": 0,
+          "machines": 2601,
+          "min_states_distribution": {
+            "1": 9,
+            "2": 216
+          },
+          "mode": "horizon_2",
+          "profile_groups": 225,
+          "response_equal_pairs": 47952,
+          "strict_arb_lt_quot_cases": 0
+        },
+        {
+          "context": "open_coarse",
+          "cost_violations": 0,
+          "direct_sample_mismatches": 0,
+          "direct_sample_pairs": 24,
+          "hierarchy_violations": 0,
+          "interface_testing_violations": 0,
+          "machines": 2601,
+          "min_states_distribution": {
+            "1": 4,
+            "2": 144
+          },
+          "mode": "stationary",
+          "profile_groups": 148,
+          "response_equal_pairs": 298520,
+          "strict_arb_lt_quot_cases": 384
+        },
+        {
+          "context": "open_coarse",
+          "cost_violations": 0,
+          "direct_sample_mismatches": 0,
+          "direct_sample_pairs": 24,
+          "hierarchy_violations": 0,
+          "interface_testing_violations": 0,
+          "machines": 2601,
+          "min_states_distribution": {
+            "1": 4,
+            "2": 36
+          },
+          "mode": "horizon_2",
+          "profile_groups": 40,
+          "response_equal_pairs": 322712,
+          "strict_arb_lt_quot_cases": 384
+        },
+        {
+          "context": "fb_obs_coarse",
+          "cost_violations": 0,
+          "direct_sample_mismatches": 0,
+          "direct_sample_pairs": 24,
+          "hierarchy_violations": 0,
+          "interface_testing_violations": 0,
+          "machines": 2601,
+          "min_states_distribution": {
+            "1": 4,
+            "2": 144
+          },
+          "mode": "stationary",
+          "profile_groups": 148,
+          "response_equal_pairs": 298520,
+          "strict_arb_lt_quot_cases": 384
+        },
+        {
+          "context": "fb_obs_coarse",
+          "cost_violations": 0,
+          "direct_sample_mismatches": 0,
+          "direct_sample_pairs": 24,
+          "hierarchy_violations": 0,
+          "interface_testing_violations": 0,
+          "machines": 2601,
+          "min_states_distribution": {
+            "1": 4,
+            "2": 36
+          },
+          "mode": "horizon_2",
+          "profile_groups": 40,
+          "response_equal_pairs": 322712,
+          "strict_arb_lt_quot_cases": 384
+        },
+        {
+          "context": "fb_raw_coarse",
+          "cost_violations": 0,
+          "direct_sample_mismatches": 0,
+          "direct_sample_pairs": 24,
+          "hierarchy_violations": 0,
+          "interface_testing_violations": 0,
+          "machines": 2601,
+          "min_states_distribution": {
+            "1": 6,
+            "2": 536
+          },
+          "mode": "stationary",
+          "profile_groups": 542,
+          "response_equal_pairs": 254974,
+          "strict_arb_lt_quot_cases": 304
+        },
+        {
+          "context": "fb_raw_coarse",
+          "cost_violations": 0,
+          "direct_sample_mismatches": 0,
+          "direct_sample_pairs": 24,
+          "hierarchy_violations": 0,
+          "interface_testing_violations": 0,
+          "machines": 2601,
+          "min_states_distribution": {
+            "1": 6,
+            "2": 40
+          },
+          "mode": "horizon_2",
+          "profile_groups": 46,
+          "response_equal_pairs": 296438,
+          "strict_arb_lt_quot_cases": 448
+        },
+        {
+          "context": "fb_raw_full",
+          "cost_violations": 0,
+          "direct_sample_mismatches": 0,
+          "direct_sample_pairs": 24,
+          "hierarchy_violations": 0,
+          "interface_testing_violations": 0,
+          "machines": 2601,
+          "min_states_distribution": {
+            "1": 9,
+            "2": 864
+          },
+          "mode": "stationary",
+          "profile_groups": 873,
+          "response_equal_pairs": 42768,
+          "strict_arb_lt_quot_cases": 0
+        },
+        {
+          "context": "fb_raw_full",
+          "cost_violations": 0,
+          "direct_sample_mismatches": 0,
+          "direct_sample_pairs": 24,
+          "hierarchy_violations": 0,
+          "interface_testing_violations": 0,
+          "machines": 2601,
+          "min_states_distribution": {
+            "1": 9,
+            "2": 216
+          },
+          "mode": "horizon_2",
+          "profile_groups": 225,
+          "response_equal_pairs": 47952,
+          "strict_arb_lt_quot_cases": 0
+        }
+      ]
+    },
+    "scope_separations": {
+      "distributional": {
+        "all_output_marginals_equal": true,
+        "input_weights": {
+          "0": "1/2",
+          "1": "1/2"
+        },
+        "joints_differ_every_length": true,
+        "not_a_stationary_cost_bits": 0,
+        "one_state_candidates": 4,
+        "one_state_matches_parity": 0,
+        "parity_stationary_cost_bits": 1,
+        "parity_stationary_states": 2,
+        "pointwise_word_00_not_a": [
+          1,
+          1
+        ],
+        "pointwise_word_00_parity": [
+          0,
+          0
+        ],
+        "rows": [
+          {
+            "joint_tv": "1",
+            "length": 1,
+            "output_marginal_tv": "0",
+            "support_a": 2,
+            "support_b": 2,
+            "uniform_each": true
+          },
+          {
+            "joint_tv": "1",
+            "length": 2,
+            "output_marginal_tv": "0",
+            "support_a": 4,
+            "support_b": 4,
+            "uniform_each": true
+          },
+          {
+            "joint_tv": "1",
+            "length": 3,
+            "output_marginal_tv": "0",
+            "support_a": 8,
+            "support_b": 8,
+            "uniform_each": true
+          },
+          {
+            "joint_tv": "1",
+            "length": 4,
+            "output_marginal_tv": "0",
+            "support_a": 16,
+            "support_b": 16,
+            "uniform_each": true
+          }
+        ]
+      },
+      "horizon_stationary": {
+        "const0_h2_profile_size": 1,
+        "const0_stationary_cost": 0,
+        "delay3_h2_profile_size": 1,
+        "delay3_states": 3,
+        "delay3_stationary_cost": 2,
+        "profiles_equal_h2": true,
+        "profiles_equal_h3": false
+      }
+    },
+    "verdict": {
+      "c1_4_proof_status": "proved but definitional for deterministic finite-horizon/stationary; not finite-restricted as a theorem; scan is bounded evidence only; set-valued stationary/distributional weighted extensions not formally implemented or exhaustively checked",
+      "overall": "REFUTE_NARROW_C1_7__PASS_CORE_C1_2_3_4_5_6_8_9_10_11",
+      "summary": "C1-4 collapse is a valid general feasible-set invariance proof for its declared deterministic finite-horizon/stationary scopes (not finite-restricted), but it is definitional and its distributional/set-valued stationary extension is partly asserted/unimplemented. C1-7 interface-testing equality C_arb=C_quot is false for finite-horizon contexts: minimal 2-state h=1 and 3-state h=2 total-Mealy witnesses over the C1 scan alphabet give C_arb=1<C_quot=2/3 in open_full (injective observation). The 2601-machine scan is exactly reproduced but bounded to <=2 states, singleton initial, five strictly causal contexts, stationary/h=2."
+    },
+    "w2_raw_feedback": {
+      "both_strictly_causal": true,
+      "obs_controller_obs_respecting": true,
+      "obs_feedback_equal": true,
+      "obs_profiles_equal_h2": true,
+      "open_profiles_equal_h2": true,
+      "open_profiles_equal_stationary": true,
+      "raw_controller_obs_respecting": false,
+      "raw_feedback_separates": true,
+      "raw_profiles_equal_h2": false,
+      "traces_word_00": {
+        "R1_obs": [
+          "HIDDEN",
+          "HIDDEN"
+        ],
+        "R1_open": [
+          "HIDDEN",
+          "HIDDEN"
+        ],
+        "R1_raw": [
+          "HIDDEN",
+          "HIDDEN"
+        ],
+        "R2_obs": [
+          "HIDDEN",
+          "HIDDEN"
+        ],
+        "R2_open": [
+          "HIDDEN",
+          "HIDDEN"
+        ],
+        "R2_raw": [
+          "HIDDEN",
+          0
+        ]
+      }
+    },
+    "w3_quotient_gap": {
+      "all_source_states_reachable_feedback": true,
+      "contexts": {
+        "feedback_obs_respecting": {
+          "C_arb_bits": 1,
+          "C_arb_states": 2,
+          "C_quot_bits": 2,
+          "C_quot_states": 3,
+          "direct_trace_equal_len4": true,
+          "global_well_defined_m2": true,
+          "global_well_defined_source": true,
+          "m2_profile_equal_h2": true,
+          "m2_profile_equal_stationary": true,
+          "one_state_matches": 0,
+          "source_reachable_states": 3,
+          "strict_gap": true
+        },
+        "open_partial": {
+          "C_arb_bits": 1,
+          "C_arb_states": 2,
+          "C_quot_bits": 2,
+          "C_quot_states": 3,
+          "direct_trace_equal_len4": true,
+          "global_well_defined_m2": true,
+          "global_well_defined_source": true,
+          "m2_profile_equal_h2": true,
+          "m2_profile_equal_stationary": true,
+          "one_state_matches": 0,
+          "source_reachable_states": 3,
+          "strict_gap": true
+        }
+      },
+      "feedback_controller_observation_respecting": true,
+      "full_quotient_classes": 3,
+      "one_state_candidates": 9
+    }
+  },
+  "c1_audit_verdict": "REFUTE_NARROW_C1_7__PASS_CORE_C1_2_3_4_5_6_8_9_10_11",
   "checks": {
     "bus_trace_formula": {
       "layouts": 3,
@@ -1150,6 +1813,9 @@
   "summary": {
     "bare_tick_relabeling": true,
     "bus_trace_formula_zero_mismatch": true,
+    "c1_followup_audit_checks_expected": true,
+    "c1_interface_testing_equality_refuted": true,
+    "c1_scan_2601_reproduced": true,
     "clock_convention_split": true,
     "clock_min_source_T1_T2": true,
     "event_bus_vs_fixpoint_distinct": true,

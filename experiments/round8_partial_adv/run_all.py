@@ -18,6 +18,7 @@ _ROOT = Path(__file__).resolve().parents[2]
 if str(_ROOT) not in sys.path:
     sys.path.insert(0, str(_ROOT))
 
+from experiments.round8_partial_adv import c1_audit
 from experiments.round8_partial_adv.checks import run_all_checks
 
 LANE_DIR = Path(__file__).resolve().parent
@@ -28,6 +29,7 @@ SOURCE_FILES = (
     "feedback.py",
     "clock.py",
     "checks.py",
+    "c1_audit.py",
     "run_all.py",
 )
 
@@ -51,6 +53,7 @@ def _jsonable(obj: Any) -> Any:
 
 def build_results() -> dict[str, Any]:
     checks = run_all_checks()
+    c1 = c1_audit.run_c1_audit()
     summary = {
         "bus_trace_formula_zero_mismatch": (
             checks["bus_trace_formula"]["trace_formula_mismatches"] == 0
@@ -203,11 +206,18 @@ def build_results() -> dict[str, Any]:
             checks["clock_phase_checks"]["bare_tick_relabeling"]["trace_bijection"]
             and checks["clock_phase_checks"]["bare_tick_relabeling"]["profiles_equal"]
         ),
+        "c1_followup_audit_checks_expected": c1["all_audit_checks_passed"],
+        "c1_interface_testing_equality_refuted": c1["checks"][
+            "c1_7_interface_testing_refuted_finite_horizon"
+        ],
+        "c1_scan_2601_reproduced": c1["checks"]["c1_10_scan_reproduced"],
     }
     return {
         "lane": "round8-lane-C4-partial-adv",
         "status_labels": ["proved", "independently reproduced", "numerically supported", "conjectural", "refuted"],
         "checks": checks,
+        "c1_audit": c1,
+        "c1_audit_verdict": c1["verdict"]["overall"],
         "summary": summary,
         "all_checks_passed": all(summary.values()),
     }

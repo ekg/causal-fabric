@@ -1,0 +1,109 @@
+{
+  "command": "python3 -m experiments.r5b_library.run_benchmark",
+  "files": {
+    "results.json": {
+      "bytes": 172310,
+      "sha256": "89e3931a83278b2ae7a9c12cdf384ee9f6c151ef9f0312d6a8cfd25a433f3b16"
+    }
+  },
+  "parameters": {
+    "catalog_specs": [
+      {
+        "id": "W2_A",
+        "rules": [
+          30,
+          90
+        ],
+        "w": 2
+      },
+      {
+        "id": "W2_B",
+        "rules": [
+          110,
+          150
+        ],
+        "w": 2
+      },
+      {
+        "id": "W3_A",
+        "rules": [
+          110,
+          30,
+          90
+        ],
+        "w": 3
+      },
+      {
+        "id": "W3_B",
+        "rules": [
+          150,
+          60,
+          204
+        ],
+        "w": 3
+      },
+      {
+        "id": "W4_A",
+        "rules": [
+          90,
+          150,
+          30,
+          60
+        ],
+        "w": 4
+      },
+      {
+        "id": "W4_B",
+        "rules": [
+          30,
+          110,
+          204,
+          90
+        ],
+        "w": 4
+      }
+    ],
+    "horizon_default": 2,
+    "seed": 20250501,
+    "weight_presets": {
+      "balanced": {
+        "compile_gates": 1,
+        "runtime_ops": 1
+      },
+      "compile_heavy": {
+        "compile_gates": 4,
+        "runtime_ops": 1
+      },
+      "runtime_heavy": {
+        "compile_gates": 1,
+        "runtime_ops": 4
+      },
+      "runtime_high": {
+        "compile_gates": 1,
+        "runtime_ops": 80
+      },
+      "runtime_moderate": {
+        "compile_gates": 1,
+        "runtime_ops": 20
+      },
+      "storage_compile": {
+        "compile_gates": 1,
+        "runtime_ops": 0
+      },
+      "storage_only": {
+        "compile_gates": 0,
+        "runtime_ops": 0
+      },
+      "storage_runtime": {
+        "compile_gates": 0,
+        "runtime_ops": 1
+      }
+    }
+  },
+  "python": "3.12.3",
+  "seed": 20250501,
+  "source_files": {
+    "core.py": "66ec7d145790c9ba9518e058a820668cde5856e4e699bffbcfcd67087e941bcd",
+    "run_benchmark.py": "74be3a8efb61d777a75e8b02b8a3330d47f34fc9940f3f577880a3884708f3a1"
+  }
+}

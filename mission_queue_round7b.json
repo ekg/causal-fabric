@@ -1,0 +1,1962 @@
+{
+  "candidate_pool_size": 79,
+  "external_requirements": {
+    "evaluator_is_passive": true,
+    "no_daemon_or_polling_in_package": true,
+    "not_implemented": [
+      "background daemon or automatic wake",
+      "automatic agent execution",
+      "proof/certificate semantic verification",
+      "automatic git/worktree operations",
+      "automatic ledger mutation"
+    ],
+    "scheduler_wake_source_required": [
+      "A cron/CI/systemd timer or parent orchestrator must invoke the evaluator; this package has no background loop, thread or daemon.",
+      "A launcher must create the worktree, choose model/budget and spawn a worker for a proposed goal id; the evaluator only returns an ordered id list.",
+      "The caller must supply now_epoch and persist updated_state to a file to enable time-based staleness; without caller state, staleness only counts unchanged evaluations supplied by that caller.",
+      "Semantic acceptance remains external: the evaluator checks declared files/tests/claims exist, not that proofs are correct, tests pass, or claims are sound.",
+      "A human/integrator must merge a completed lane claim into claims.tsv and update source claim statuses; the evaluator never edits ledgers.",
+      "A scheduler or owner must act on stale/redirect flags (retire, extend cap, or redirect); the evaluator does not make product decisions."
+    ]
+  },
+  "extraction_summary": {
+    "claims_total": 873,
+    "counts": {
+      "by_subtype": {
+        "goal_objective/goals_md": 2,
+        "next_experiment/report_next_experiment": 6,
+        "open_conjecture/conjectural_statement": 58,
+        "open_conjecture/open_question": 9,
+        "open_conjecture/prior_art_gap": 11,
+        "open_conjecture/report_open_question": 2,
+        "open_conjecture/unverified_source": 20,
+        "refuted_hypothesis/hypothesis_form": 6,
+        "refuted_hypothesis/result_form": 24,
+        "unresolved_contradiction/explicit_unresolved": 8,
+        "unresolved_contradiction/ledger_status_ambiguity": 1,
+        "unresolved_contradiction/refuted_open_boundary": 7,
+        "unresolved_contradiction/unaudited_support": 13
+      },
+      "goal_objective": 2,
+      "next_experiment": 6,
+      "open_conjecture": 100,
+      "refuted_hypothesis": 30,
+      "unresolved_contradiction": 29
+    },
+    "findings_total": 167,
+    "goals_total": 2,
+    "source_files": [
+      "claims.tsv",
+      "GOALS.md",
+      "report.md",
+      "report_round3.md",
+      "report_round4.md",
+      "report_round5.md",
+      "report_round6.md"
+    ]
+  },
+  "generated_by": "experiments/round7b_goals/queue.py",
+  "goals": [
+    {
+      "acceptance": {
+        "claims": [
+          {
+            "evidence_contains": "experiments/goal_g1_clock_free_interaction/",
+            "source": "experiments/goal_g1_clock_free_interaction/claims.tsv",
+            "status_in": [
+              "proved",
+              "independently reproduced",
+              "numerically supported"
+            ]
+          }
+        ],
+        "criteria": [
+          "exact definition + composition theorem + at least one minimal finite witness where clock-free/interface cost differs from free-clock cost; proof that explicit-clock interface recovers the previous cost up to stated overhead; adversarial check; Lean formalization of a core lemma where feasible.",
+          "Deliver a machine-readable certificate and test node under experiments/goal_g1_clock_free_interaction/ and tests/test_goal_g1_clock_free_interaction.py; record lane claims with evidence containing that directory."
+        ],
+        "files": [
+          "experiments/goal_g1_clock_free_interaction/notes.md"
+        ],
+        "tests": [
+          "tests/test_goal_g1_clock_free_interaction.py"
+        ],
+        "workspace": "experiments/goal_g1_clock_free_interaction"
+      },
+      "aligned_goal": "GOALS:G1",
+      "category": "goal_objective",
+      "depends_on": [
+        "NEXT:report_round3:1",
+        "NEXT:report_round3:2",
+        "NEXT:report_round6:1",
+        "OPEN:R3THEORY-L1R3-020",
+        "REDIRECT:R4ADV-AD8-007",
+        "TENSION:R3ADV-L7-C5",
+        "TENSION:R4ADV-AD8-014",
+        "TENSION:R6APPROX-L8R6-009"
+      ],
+      "evidence_paths": [
+        "GOALS.md",
+        "report_round6.md",
+        "report_round3.md",
+        "claims.tsv",
+        "tests/test_round6_approx_cascade.py",
+        "tests/test_contextual_adversarial.py",
+        "experiments/context4_adversarial/composition_audit.py",
+        "experiments/context4_adversarial/results.json",
+        "tests/test_context4_adversarial.py",
+        "experiments/context4_adversarial/partial_audit.py"
+      ],
+      "evidence_status": null,
+      "id": "GOALS:G1",
+      "model_assumptions": "Declared in GOALS.md; see objective, certificate and stop/redirect fields.",
+      "objective": "Define contextual realization for a region as a time-invariant interactive transducer over a declared interface protocol/environment; eliminate any hidden global time step. Define composition/feedback, observation, initial/quiescent states, and cost. Relate this model to the previous layered/free-clock model: an explicit clock/interaction port must recover the layered behavior and account for its information/program cost.",
+      "priority": 1,
+      "priority_factors": {
+        "category_base": 100,
+        "cross_source_bonus": 2,
+        "evidence_bonus": 1,
+        "existing_evidence_count": 1,
+        "goal_alignment_bonus": 6,
+        "related_finding_count": 2,
+        "related_finding_ids": [
+          "CLAIM:R3SOURCE-R3-001",
+          "GOALS:G2"
+        ],
+        "round_adjustment": 0,
+        "source_audit_penalty": 0,
+        "subtype_adjustment": 0
+      },
+      "priority_score": 109,
+      "requires_external_scheduler": true,
+      "round": null,
+      "source_refs": [
+        {
+          "claim_id": null,
+          "locator": "line 5",
+          "path": "GOALS.md",
+          "round": null,
+          "status": null
+        }
+      ],
+      "stale_after_evaluations": 2,
+      "stale_after_seconds": 604800,
+      "stop_redirect": "if the model collapses to ordinary time-invariant transducers with a protocol environment, state the exact collapse and what remains; do not search for alternatives after two rounds without a new invariant.",
+      "subtype": "goals_md",
+      "title": "G1 \u2014 Clock-free interaction-based contextual realization"
+    },
+    {
+      "acceptance": {
+        "claims": [
+          {
+            "evidence_contains": "experiments/goal_g2_compressed_nonlinear_prediction/",
+            "source": "experiments/goal_g2_compressed_nonlinear_prediction/claims.tsv",
+            "status_in": [
+              "proved",
+              "independently reproduced",
+              "numerically supported"
+            ]
+          }
+        ],
+        "criteria": [
+          "matched upper/lower bounds for at least one nontrivial nonlinear family, exact algorithms for additive/affine/trivial classes with query complexity, explicit hardness reduction or conditional lower bound for universal/nonlinear rules (with exact model and hypotheses), and finite exact validation on grammar-compressed rows against brute force.",
+          "Deliver a machine-readable certificate and test node under experiments/goal_g2_compressed_nonlinear_prediction/ and tests/test_goal_g2_compressed_nonlinear_prediction.py; record lane claims with evidence containing that directory."
+        ],
+        "files": [
+          "experiments/goal_g2_compressed_nonlinear_prediction/notes.md"
+        ],
+        "tests": [
+          "tests/test_goal_g2_compressed_nonlinear_prediction.py"
+        ],
+        "workspace": "experiments/goal_g2_compressed_nonlinear_prediction"
+      },
+      "aligned_goal": "GOALS:G2",
+      "category": "goal_objective",
+      "depends_on": [
+        "NEXT:report_round4:1",
+        "NEXT:report_round5:1",
+        "OPEN:R5SOURCE-R5-C09",
+        "TENSION:R5BINCOMP-R5B9-011",
+        "TENSION:R6LIBH-L7R6-07",
+        "TENSION:R6PRED-R6L3-003",
+        "TENSION:R6PRED-R6L3-004",
+        "TENSION:R6PRED-R6L3-008"
+      ],
+      "evidence_paths": [
+        "GOALS.md",
+        "claims.tsv",
+        "experiments/round6_predictors/notes.md",
+        "experiments/round6_predictors/bounds.py",
+        "experiments/round6_predictors/results.json",
+        "tests/test_round6_predictors.py",
+        "report_round5.md",
+        "report_round4.md",
+        "experiments/r5b_incompressibility/notes.md",
+        "experiments/r5b_incompressibility/slp.py",
+        "tests/test_r5b_incompressibility.py",
+        "sources/round5b_sources.md",
+        "tests/test_geometry.py",
+        "sources/round5_sources.md",
+        "report_round6.md"
+      ],
+      "evidence_status": null,
+      "id": "GOALS:G2",
+      "model_assumptions": "Declared in GOALS.md; see objective, certificate and stop/redirect fields.",
+      "objective": "Given a fixed radius-one CA rule \\(R\\), an initial row \\(w_0\\in\\{0,1\\}^N\\) represented by a straight-line program/grammar of size \\(g\\), a cell index \\(i\\), and time \\(T\\) (binary), predict cell \\(i\\) at time \\(T\\). Target: time/space polynomial in \\(g,\\log N,\\log T\\) for interesting rule families; classify rules admitting this; prove hardness for others; find structural characterizations.",
+      "priority": 2,
+      "priority_factors": {
+        "category_base": 100,
+        "cross_source_bonus": 2,
+        "evidence_bonus": 1,
+        "existing_evidence_count": 1,
+        "goal_alignment_bonus": 6,
+        "related_finding_count": 2,
+        "related_finding_ids": [
+          "CLAIM:R5SOURCE-R5-C29",
+          "GOALS:G1"
+        ],
+        "round_adjustment": 0,
+        "source_audit_penalty": 0,
+        "subtype_adjustment": 0
+      },
+      "priority_score": 109,
+      "requires_external_scheduler": true,
+      "round": null,
+      "source_refs": [
+        {
+          "claim_id": null,
+          "locator": "line 15",
+          "path": "GOALS.md",
+          "round": null,
+          "status": null
+        }
+      ],
+      "stale_after_evaluations": 2,
+      "stale_after_seconds": 604800,
+      "stop_redirect": "do not claim impossibility from failed heuristic searches; hardness must be a reduction under a stated conjecture/model. Do not conflate randomness/universality scores with complexity.",
+      "subtype": "goals_md",
+      "title": "G2 \u2014 Compressed nonlinear spacetime prediction"
+    },
+    {
+      "acceptance": {
+        "claims": [
+          {
+            "evidence_contains": "experiments/goal_next_report_round6_1/",
+            "source": "experiments/goal_next_report_round6_1/claims.tsv",
+            "status_in": [
+              "proved",
+              "independently reproduced",
+              "numerically supported"
+            ]
+          }
+        ],
+        "criteria": [
+          "Address the objective with a bounded certificate: characterize time-invariant contextual complexity under partial observation/feedback (combining the Round-6 time-invariant gap with DC/feedback semantics), or prove a natural non-unary class where a cheap exact predictor exists\u2014or prove a superpolynomial separation between causal-state count and minimal stochastic generator size under finite-prefix/stationary constraints with all support cases accounted.",
+          "Provide notes, an executable test/checker at tests/test_goal_next_report_round6_1.py, and a lane claim under experiments/goal_next_report_round6_1/claims.tsv referencing experiments/goal_next_report_round6_1/."
+        ],
+        "files": [
+          "experiments/goal_next_report_round6_1/notes.md"
+        ],
+        "tests": [
+          "tests/test_goal_next_report_round6_1.py"
+        ],
+        "workspace": "experiments/goal_next_report_round6_1"
+      },
+      "aligned_goal": "GOALS:G1",
+      "category": "next_experiment",
+      "depends_on": [],
+      "evidence_paths": [
+        "report_round6.md"
+      ],
+      "evidence_status": null,
+      "id": "NEXT:report_round6:1",
+      "model_assumptions": "No extra assumptions beyond the cited source; see evidence_paths and source_locator.",
+      "objective": "characterize time-invariant contextual complexity under partial observation/feedback (combining the Round-6 time-invariant gap with DC/feedback semantics), or prove a natural non-unary class where a cheap exact predictor exists\u2014or prove a superpolynomial separation between causal-state count and minimal stochastic generator size under finite-prefix/stationary constraints with all support cases accounted.",
+      "priority": 3,
+      "priority_factors": {
+        "category_base": 70,
+        "cross_source_bonus": 2,
+        "evidence_bonus": 1,
+        "existing_evidence_count": 1,
+        "goal_alignment_bonus": 6,
+        "related_finding_count": 2,
+        "related_finding_ids": [
+          "NEXT:report_round3:1",
+          "NEXT:report_round5:1"
+        ],
+        "round_adjustment": 18,
+        "source_audit_penalty": 0,
+        "subtype_adjustment": 0
+      },
+      "priority_score": 97,
+      "requires_external_scheduler": true,
+      "round": 6,
+      "source_refs": [
+        {
+          "claim_id": null,
+          "locator": "line 110",
+          "path": "report_round6.md",
+          "round": 6,
+          "status": null
+        }
+      ],
+      "stale_after_evaluations": 2,
+      "stale_after_seconds": 604800,
+      "stop_redirect": "Stop after one bounded evaluation wave with no new proved/refuted claim or executable test; record the obstruction and redirect. Follow GOALS.md: do not repeat alternatives after two rounds without a new invariant.",
+      "subtype": "report_next_experiment",
+      "title": "Next experiment in report_round6.md: characterize time-invariant contextual complexity under partial observation/feedback (combining the Round-6 time-invariant gap with..."
+    },
+    {
+      "acceptance": {
+        "claims": [
+          {
+            "evidence_contains": "experiments/goal_r6pred_r6l3_003/",
+            "source": "experiments/goal_r6pred_r6l3_003/claims.tsv",
+            "status_in": [
+              "proved",
+              "independently reproduced",
+              "numerically supported"
+            ]
+          }
+        ],
+        "criteria": [
+          "Discharge or scope-pin the unresolved clause from R6PRED-R6L3-003 with a new claim plus test/checker; preserve the original caveat.",
+          "Target artifacts: experiments/goal_r6pred_r6l3_003/notes.md, tests/test_goal_r6pred_r6l3_003.py, experiments/goal_r6pred_r6l3_003/claims.tsv.",
+          "Cite R6PRED-R6L3-003 and its strongest objection verbatim in the new evidence note."
+        ],
+        "files": [
+          "experiments/goal_r6pred_r6l3_003/notes.md"
+        ],
+        "tests": [
+          "tests/test_goal_r6pred_r6l3_003.py"
+        ],
+        "workspace": "experiments/goal_r6pred_r6l3_003"
+      },
+      "aligned_goal": "GOALS:G2",
+      "category": "unresolved_tension",
+      "depends_on": [],
+      "evidence_paths": [
+        "claims.tsv",
+        "experiments/round6_predictors/notes.md",
+        "experiments/round6_predictors/bounds.py",
+        "experiments/round6_predictors/results.json",
+        "tests/test_round6_predictors.py"
+      ],
+      "evidence_status": "proved",
+      "id": "TENSION:R6PRED-R6L3-003",
+      "model_assumptions": "deterministic algorithms; single-entry queries; worst-case query count",
+      "objective": "Resolve or scope-pin the open part of claim R6PRED-R6L3-003: Lower bound is n, not claimed tight for n>=3; exact minimax at n=2 is 6 (small constant gap not resolved asymptotically beyond [n,4n]).",
+      "priority": 4,
+      "priority_factors": {
+        "category_base": 48,
+        "cross_source_bonus": 6,
+        "evidence_bonus": 4,
+        "existing_evidence_count": 4,
+        "goal_alignment_bonus": 6,
+        "related_finding_count": 8,
+        "related_finding_ids": [
+          "CLAIM:R3SOURCE-R3-017",
+          "CLAIM:R5SOURCE-R5-C43",
+          "CLAIM:ad-17",
+          "TENSION:R5BSOURCE-R5B-026",
+          "TENSION:R6PRED-R6L3-004",
+          "TENSION:R6PRED-R6L3-008",
+          "TENSION:ad-11",
+          "TENSION:ad-17"
+        ],
+        "round_adjustment": 18,
+        "source_audit_penalty": 0,
+        "subtype_adjustment": 12
+      },
+      "priority_score": 94,
+      "requires_external_scheduler": true,
+      "round": 6,
+      "source_refs": [
+        {
+          "claim_id": "R6PRED-R6L3-003",
+          "locator": "row 800 (id R6PRED-R6L3-003)",
+          "path": "claims.tsv",
+          "round": 6,
+          "status": "proved"
+        }
+      ],
+      "stale_after_evaluations": 2,
+      "stale_after_seconds": 604800,
+      "stop_redirect": "Stop after two evaluation cycles with unchanged progress signature; record the obstruction and redirect to a narrower question. Keep the original claim's scope caveat in the ledger.",
+      "subtype": "explicit_unresolved",
+      "title": "Unresolved tension in R6PRED-R6L3-003: Lower bound is n, not claimed tight for n>=3; exact minimax at n=2 is 6 (small constant gap not resolved asymptotically beyond [n,4n])."
+    },
+    {
+      "acceptance": {
+        "claims": [
+          {
+            "evidence_contains": "experiments/goal_next_report_round5_1/",
+            "source": "experiments/goal_next_report_round5_1/claims.tsv",
+            "status_in": [
+              "proved",
+              "independently reproduced",
+              "numerically supported"
+            ]
+          }
+        ],
+        "criteria": [
+          "Address the objective with a bounded certificate: a theoretical separation where a *cheaply computable summary* provably predicts the exact contextual minimum on a nontrivial class (not just \\(n\\le3\\) finite prefixes), or a grammar/DAG family with a proved superpolynomial compression ratio and poly-time evaluation/query for a natural CA/transducer class\u2014while charging all interface and encoder tables; otherwise, extend the exact two-part MDL/BC-complexity comparison to time-invariant vs layered machines and arbitrary input-process classes.",
+          "Provide notes, an executable test/checker at tests/test_goal_next_report_round5_1.py, and a lane claim under experiments/goal_next_report_round5_1/claims.tsv referencing experiments/goal_next_report_round5_1/."
+        ],
+        "files": [
+          "experiments/goal_next_report_round5_1/notes.md"
+        ],
+        "tests": [
+          "tests/test_goal_next_report_round5_1.py"
+        ],
+        "workspace": "experiments/goal_next_report_round5_1"
+      },
+      "aligned_goal": "GOALS:G2",
+      "category": "next_experiment",
+      "depends_on": [],
+      "evidence_paths": [
+        "report_round5.md"
+      ],
+      "evidence_status": null,
+      "id": "NEXT:report_round5:1",
+      "model_assumptions": "No extra assumptions beyond the cited source; see evidence_paths and source_locator.",
+      "objective": "a theoretical separation where a *cheaply computable summary* provably predicts the exact contextual minimum on a nontrivial class (not just \\(n\\le3\\) finite prefixes), or a grammar/DAG family with a proved superpolynomial compression ratio and poly-time evaluation/query for a natural CA/transducer class\u2014while charging all interface and encoder tables; otherwise, extend the exact two-part MDL/BC-complexity comparison to time-invariant vs layered machines and arbitrary input-process classes.",
+      "priority": 5,
+      "priority_factors": {
+        "category_base": 70,
+        "cross_source_bonus": 1,
+        "evidence_bonus": 1,
+        "existing_evidence_count": 1,
+        "goal_alignment_bonus": 6,
+        "related_finding_count": 1,
+        "related_finding_ids": [
+          "NEXT:report_round6:1"
+        ],
+        "round_adjustment": 15,
+        "source_audit_penalty": 0,
+        "subtype_adjustment": 0
+      },
+      "priority_score": 93,
+      "requires_external_scheduler": true,
+      "round": 5,
+      "source_refs": [
+        {
+          "claim_id": null,
+          "locator": "line 112",
+          "path": "report_round5.md",
+          "round": 5,
+          "status": null
+        }
+      ],
+      "stale_after_evaluations": 2,
+      "stale_after_seconds": 604800,
+      "stop_redirect": "Stop after one bounded evaluation wave with no new proved/refuted claim or executable test; record the obstruction and redirect. Follow GOALS.md: do not repeat alternatives after two rounds without a new invariant.",
+      "subtype": "report_next_experiment",
+      "title": "Next experiment in report_round5.md: a theoretical separation where a *cheaply computable summary* provably predicts the exact contextual minimum on a nontrivial class (not..."
+    },
+    {
+      "acceptance": {
+        "claims": [
+          {
+            "evidence_contains": "experiments/goal_r6pred_r6l3_004/",
+            "source": "experiments/goal_r6pred_r6l3_004/claims.tsv",
+            "status_in": [
+              "proved",
+              "independently reproduced",
+              "numerically supported"
+            ]
+          }
+        ],
+        "criteria": [
+          "Discharge or scope-pin the unresolved clause from R6PRED-R6L3-004 with a new claim plus test/checker; preserve the original caveat.",
+          "Target artifacts: experiments/goal_r6pred_r6l3_004/notes.md, tests/test_goal_r6pred_r6l3_004.py, experiments/goal_r6pred_r6l3_004/claims.tsv.",
+          "Cite R6PRED-R6L3-004 and its strongest objection verbatim in the new evidence note."
+        ],
+        "files": [
+          "experiments/goal_r6pred_r6l3_004/notes.md"
+        ],
+        "tests": [
+          "tests/test_goal_r6pred_r6l3_004.py"
+        ],
+        "workspace": "experiments/goal_r6pred_r6l3_004"
+      },
+      "aligned_goal": "GOALS:G2",
+      "category": "unresolved_tension",
+      "depends_on": [],
+      "evidence_paths": [
+        "claims.tsv",
+        "experiments/round6_predictors/notes.md",
+        "experiments/round6_predictors/bounds.py",
+        "experiments/round6_predictors/results.json",
+        "tests/test_round6_predictors.py"
+      ],
+      "evidence_status": "proved",
+      "id": "TENSION:R6PRED-R6L3-004",
+      "model_assumptions": "exact minimax only for the declared small n values; general n bound proved n<=Q<=2n for unary",
+      "objective": "Resolve or scope-pin the open part of claim R6PRED-R6L3-004: Constant gap between n and 2n for unary n>=4 remains open; minimax DP not run for larger n.",
+      "priority": 6,
+      "priority_factors": {
+        "category_base": 48,
+        "cross_source_bonus": 5,
+        "evidence_bonus": 4,
+        "existing_evidence_count": 4,
+        "goal_alignment_bonus": 6,
+        "related_finding_count": 5,
+        "related_finding_ids": [
+          "CLAIM:ad-17",
+          "TENSION:R6PRED-R6L3-003",
+          "TENSION:R6PRED-R6L3-008",
+          "TENSION:ad-11",
+          "TENSION:ad-17"
+        ],
+        "round_adjustment": 18,
+        "source_audit_penalty": 0,
+        "subtype_adjustment": 12
+      },
+      "priority_score": 93,
+      "requires_external_scheduler": true,
+      "round": 6,
+      "source_refs": [
+        {
+          "claim_id": "R6PRED-R6L3-004",
+          "locator": "row 801 (id R6PRED-R6L3-004)",
+          "path": "claims.tsv",
+          "round": 6,
+          "status": "proved"
+        }
+      ],
+      "stale_after_evaluations": 2,
+      "stale_after_seconds": 604800,
+      "stop_redirect": "Stop after two evaluation cycles with unchanged progress signature; record the obstruction and redirect to a narrower question. Keep the original claim's scope caveat in the ledger.",
+      "subtype": "explicit_unresolved",
+      "title": "Unresolved tension in R6PRED-R6L3-004: Constant gap between n and 2n for unary n>=4 remains open; minimax DP not run for larger n."
+    },
+    {
+      "acceptance": {
+        "claims": [
+          {
+            "evidence_contains": "experiments/goal_next_report_round4_1/",
+            "source": "experiments/goal_next_report_round4_1/claims.tsv",
+            "status_in": [
+              "proved",
+              "independently reproduced",
+              "numerically supported"
+            ]
+          }
+        ],
+        "criteria": [
+          "Address the objective with a bounded certificate: Evaluate the three remaining economic/structural questions: (1) amortized realization \\(M_{\\mathrm{total}}(n)=M_{\\mathrm{program}}+nM_{\\mathrm{state}}\\) for thousands of shared identical/minimized regions, compiled Boolean circuits and compressed transition tables; (2) temporally correlated boundary processes vs per-time alphabet abstractions, measuring how environmental predictability substitutes for internal memory; (3) hierarchical/grammar-compressed spacetime transducers supporting evaluation/composition without full expansion, with proofs of size bounds and exact small witnesses. These change the cost model rather than searching for another cut-matched pair.",
+          "Provide notes, an executable test/checker at tests/test_goal_next_report_round4_1.py, and a lane claim under experiments/goal_next_report_round4_1/claims.tsv referencing experiments/goal_next_report_round4_1/."
+        ],
+        "files": [
+          "experiments/goal_next_report_round4_1/notes.md"
+        ],
+        "tests": [
+          "tests/test_goal_next_report_round4_1.py"
+        ],
+        "workspace": "experiments/goal_next_report_round4_1"
+      },
+      "aligned_goal": "GOALS:G2",
+      "category": "next_experiment",
+      "depends_on": [],
+      "evidence_paths": [
+        "report_round4.md"
+      ],
+      "evidence_status": null,
+      "id": "NEXT:report_round4:1",
+      "model_assumptions": "No extra assumptions beyond the cited source; see evidence_paths and source_locator.",
+      "objective": "Evaluate the three remaining economic/structural questions: (1) amortized realization \\(M_{\\mathrm{total}}(n)=M_{\\mathrm{program}}+nM_{\\mathrm{state}}\\) for thousands of shared identical/minimized regions, compiled Boolean circuits and compressed transition tables; (2) temporally correlated boundary processes vs per-time alphabet abstractions, measuring how environmental predictability substitutes for internal memory; (3) hierarchical/grammar-compressed spacetime transducers supporting evaluation/composition without full expansion, with proofs of size bounds and exact small witnesses. These change the cost model rather than searching for another cut-matched pair.",
+      "priority": 7,
+      "priority_factors": {
+        "category_base": 70,
+        "cross_source_bonus": 3,
+        "evidence_bonus": 1,
+        "existing_evidence_count": 1,
+        "goal_alignment_bonus": 6,
+        "related_finding_count": 3,
+        "related_finding_ids": [
+          "CLAIM:L6-12",
+          "CLAIM:R5SOURCE-R5-C43",
+          "TENSION:L6-12"
+        ],
+        "round_adjustment": 12,
+        "source_audit_penalty": 0,
+        "subtype_adjustment": 0
+      },
+      "priority_score": 92,
+      "requires_external_scheduler": true,
+      "round": 4,
+      "source_refs": [
+        {
+          "claim_id": null,
+          "locator": "line 105",
+          "path": "report_round4.md",
+          "round": 4,
+          "status": null
+        }
+      ],
+      "stale_after_evaluations": 2,
+      "stale_after_seconds": 604800,
+      "stop_redirect": "Stop after one bounded evaluation wave with no new proved/refuted claim or executable test; record the obstruction and redirect. Follow GOALS.md: do not repeat alternatives after two rounds without a new invariant.",
+      "subtype": "report_next_experiment",
+      "title": "Next experiment in report_round4.md: Evaluate the three remaining economic/structural questions: (1) amortized realization..."
+    },
+    {
+      "acceptance": {
+        "claims": [
+          {
+            "evidence_contains": "experiments/goal_next_report_round3_1/",
+            "source": "experiments/goal_next_report_round3_1/claims.tsv",
+            "status_in": [
+              "proved",
+              "independently reproduced",
+              "numerically supported"
+            ]
+          }
+        ],
+        "criteria": [
+          "Address the objective with a bounded certificate: find a cut-matched pair with identical declared party cuts and identical full environment-restricted behavior/strong baseline summaries whose minimal realizations differ (impossible for exact deterministic equivalence, so the target must expose a genuinely coarser replacement/approximation class or a non-quotient/partial-observation cover), or prove a collapse theorem showing all claimed contextual gains are task-relative minimization plus interface cost. In parallel, test larger-party CA rectangles at `(2,2)/(1,3)` for a non-frame SLOCC/GL separation.",
+          "Provide notes, an executable test/checker at tests/test_goal_next_report_round3_1.py, and a lane claim under experiments/goal_next_report_round3_1/claims.tsv referencing experiments/goal_next_report_round3_1/."
+        ],
+        "files": [
+          "experiments/goal_next_report_round3_1/notes.md"
+        ],
+        "tests": [
+          "tests/test_goal_next_report_round3_1.py"
+        ],
+        "workspace": "experiments/goal_next_report_round3_1"
+      },
+      "aligned_goal": "GOALS:G1",
+      "category": "next_experiment",
+      "depends_on": [],
+      "evidence_paths": [
+        "report_round3.md"
+      ],
+      "evidence_status": null,
+      "id": "NEXT:report_round3:1",
+      "model_assumptions": "No extra assumptions beyond the cited source; see evidence_paths and source_locator.",
+      "objective": "find a cut-matched pair with identical declared party cuts and identical full environment-restricted behavior/strong baseline summaries whose minimal realizations differ (impossible for exact deterministic equivalence, so the target must expose a genuinely coarser replacement/approximation class or a non-quotient/partial-observation cover), or prove a collapse theorem showing all claimed contextual gains are task-relative minimization plus interface cost. In parallel, test larger-party CA rectangles at `(2,2)/(1,3)` for a non-frame SLOCC/GL separation.",
+      "priority": 8,
+      "priority_factors": {
+        "category_base": 70,
+        "cross_source_bonus": 3,
+        "evidence_bonus": 1,
+        "existing_evidence_count": 1,
+        "goal_alignment_bonus": 6,
+        "related_finding_count": 3,
+        "related_finding_ids": [
+          "NEXT:report_round3:2",
+          "NEXT:report_round6:1",
+          "OPEN:REPORT:report_round3:1"
+        ],
+        "round_adjustment": 9,
+        "source_audit_penalty": 0,
+        "subtype_adjustment": 0
+      },
+      "priority_score": 89,
+      "requires_external_scheduler": true,
+      "round": 3,
+      "source_refs": [
+        {
+          "claim_id": null,
+          "locator": "line 100",
+          "path": "report_round3.md",
+          "round": 3,
+          "status": null
+        }
+      ],
+      "stale_after_evaluations": 2,
+      "stale_after_seconds": 604800,
+      "stop_redirect": "Stop after one bounded evaluation wave with no new proved/refuted claim or executable test; record the obstruction and redirect. Follow GOALS.md: do not repeat alternatives after two rounds without a new invariant.",
+      "subtype": "report_next_experiment",
+      "title": "Next experiment in report_round3.md: find a cut-matched pair with identical declared party cuts and identical full environment-restricted behavior/strong baseline summaries..."
+    },
+    {
+      "acceptance": {
+        "claims": [
+          {
+            "evidence_contains": "experiments/goal_r6approx_l8r6_009/",
+            "source": "experiments/goal_r6approx_l8r6_009/claims.tsv",
+            "status_in": [
+              "proved",
+              "independently reproduced",
+              "numerically supported"
+            ]
+          }
+        ],
+        "criteria": [
+          "Discharge or scope-pin the unresolved clause from R6APPROX-L8R6-009 with a new claim plus test/checker; preserve the original caveat.",
+          "Target artifacts: experiments/goal_r6approx_l8r6_009/notes.md, tests/test_goal_r6approx_l8r6_009.py, experiments/goal_r6approx_l8r6_009/claims.tsv.",
+          "Cite R6APPROX-L8R6-009 and its strongest objection verbatim in the new evidence note."
+        ],
+        "files": [
+          "experiments/goal_r6approx_l8r6_009/notes.md"
+        ],
+        "tests": [
+          "tests/test_goal_r6approx_l8r6_009.py"
+        ],
+        "workspace": "experiments/goal_r6approx_l8r6_009"
+      },
+      "aligned_goal": "GOALS:G1",
+      "category": "unresolved_tension",
+      "depends_on": [],
+      "evidence_paths": [
+        "claims.tsv",
+        "tests/test_round6_approx_cascade.py"
+      ],
+      "evidence_status": "proved",
+      "id": "TENSION:R6APPROX-L8R6-009",
+      "model_assumptions": "deterministic environment; symmetric env is 2-state; bounded negative restricted to memoryless ternary->binary with q'=y, T=2,3",
+      "objective": "Resolve or scope-pin the open part of claim R6APPROX-L8R6-009: Joint-observation TV failure is exact; raw-y feedback TV control is not settled by the bounded negative and remains open beyond that domain.",
+      "priority": 9,
+      "priority_factors": {
+        "category_base": 48,
+        "cross_source_bonus": 4,
+        "evidence_bonus": 1,
+        "existing_evidence_count": 1,
+        "goal_alignment_bonus": 6,
+        "related_finding_count": 4,
+        "related_finding_ids": [
+          "CLAIM:L8-C12",
+          "CLAIM:R3COMP-L5-C10",
+          "TENSION:R3ADV-L7-C5",
+          "TENSION:ad-11"
+        ],
+        "round_adjustment": 18,
+        "source_audit_penalty": 0,
+        "subtype_adjustment": 12
+      },
+      "priority_score": 89,
+      "requires_external_scheduler": true,
+      "round": 6,
+      "source_refs": [
+        {
+          "claim_id": "R6APPROX-L8R6-009",
+          "locator": "row 852 (id R6APPROX-L8R6-009)",
+          "path": "claims.tsv",
+          "round": 6,
+          "status": "proved"
+        }
+      ],
+      "stale_after_evaluations": 2,
+      "stale_after_seconds": 604800,
+      "stop_redirect": "Stop after two evaluation cycles with unchanged progress signature; record the obstruction and redirect to a narrower question. Keep the original claim's scope caveat in the ledger.",
+      "subtype": "explicit_unresolved",
+      "title": "Unresolved tension in R6APPROX-L8R6-009: Joint-observation TV failure is exact; raw-y feedback TV control is not settled by the bounded negative and remains open beyond that domain."
+    },
+    {
+      "acceptance": {
+        "claims": [
+          {
+            "evidence_contains": "experiments/goal_r6pred_r6l3_008/",
+            "source": "experiments/goal_r6pred_r6l3_008/claims.tsv",
+            "status_in": [
+              "proved",
+              "independently reproduced",
+              "numerically supported"
+            ]
+          }
+        ],
+        "criteria": [
+          "Discharge or scope-pin the unresolved clause from R6PRED-R6L3-008 with a new claim plus test/checker; preserve the original caveat.",
+          "Target artifacts: experiments/goal_r6pred_r6l3_008/notes.md, tests/test_goal_r6pred_r6l3_008.py, experiments/goal_r6pred_r6l3_008/claims.tsv.",
+          "Cite R6PRED-R6L3-008 and its strongest objection verbatim in the new evidence note."
+        ],
+        "files": [
+          "experiments/goal_r6pred_r6l3_008/notes.md"
+        ],
+        "tests": [
+          "tests/test_goal_r6pred_r6l3_008.py"
+        ],
+        "workspace": "experiments/goal_r6pred_r6l3_008"
+      },
+      "aligned_goal": "GOALS:G2",
+      "category": "unresolved_tension",
+      "depends_on": [],
+      "evidence_paths": [
+        "claims.tsv",
+        "tests/test_round6_predictors.py"
+      ],
+      "evidence_status": "proved",
+      "id": "TENSION:R6PRED-R6L3-008",
+      "model_assumptions": "finite evidence domains and declared hypotheses",
+      "objective": "Resolve or scope-pin the open part of claim R6PRED-R6L3-008: Future work could tighten query constants, characterize affine exact prediction, or handle multi-initial unary streams.",
+      "priority": 10,
+      "priority_factors": {
+        "category_base": 48,
+        "cross_source_bonus": 3,
+        "evidence_bonus": 1,
+        "existing_evidence_count": 1,
+        "goal_alignment_bonus": 6,
+        "related_finding_count": 3,
+        "related_finding_ids": [
+          "TENSION:R6PRED-R6L3-003",
+          "TENSION:R6PRED-R6L3-004",
+          "TENSION:ad-11"
+        ],
+        "round_adjustment": 18,
+        "source_audit_penalty": 0,
+        "subtype_adjustment": 12
+      },
+      "priority_score": 88,
+      "requires_external_scheduler": true,
+      "round": 6,
+      "source_refs": [
+        {
+          "claim_id": "R6PRED-R6L3-008",
+          "locator": "row 805 (id R6PRED-R6L3-008)",
+          "path": "claims.tsv",
+          "round": 6,
+          "status": "proved"
+        }
+      ],
+      "stale_after_evaluations": 2,
+      "stale_after_seconds": 604800,
+      "stop_redirect": "Stop after two evaluation cycles with unchanged progress signature; record the obstruction and redirect to a narrower question. Keep the original claim's scope caveat in the ledger.",
+      "subtype": "explicit_unresolved",
+      "title": "Unresolved tension in R6PRED-R6L3-008: Future work could tighten query constants, characterize affine exact prediction, or handle multi-initial unary streams."
+    },
+    {
+      "acceptance": {
+        "claims": [
+          {
+            "evidence_contains": "experiments/goal_next_report_round3_2/",
+            "source": "experiments/goal_next_report_round3_2/claims.tsv",
+            "status_in": [
+              "proved",
+              "independently reproduced",
+              "numerically supported"
+            ]
+          }
+        ],
+        "criteria": [
+          "Address the objective with a bounded certificate: a certified non-frame CA-rectangle or partial-observation witness where two blocks have identical declared cuts and identical complete context-restricted behavior up to the allowed replacement class, yet their minimal realizations under partial observation/don't-care cover differ in a way not captured by output behavior and not erased by interface tables; alternatively, prove the corresponding collapse/no-go theorem.",
+          "Provide notes, an executable test/checker at tests/test_goal_next_report_round3_2.py, and a lane claim under experiments/goal_next_report_round3_2/claims.tsv referencing experiments/goal_next_report_round3_2/."
+        ],
+        "files": [
+          "experiments/goal_next_report_round3_2/notes.md"
+        ],
+        "tests": [
+          "tests/test_goal_next_report_round3_2.py"
+        ],
+        "workspace": "experiments/goal_next_report_round3_2"
+      },
+      "aligned_goal": "GOALS:G1",
+      "category": "next_experiment",
+      "depends_on": [],
+      "evidence_paths": [
+        "report_round3.md"
+      ],
+      "evidence_status": null,
+      "id": "NEXT:report_round3:2",
+      "model_assumptions": "No extra assumptions beyond the cited source; see evidence_paths and source_locator.",
+      "objective": "a certified non-frame CA-rectangle or partial-observation witness where two blocks have identical declared cuts and identical complete context-restricted behavior up to the allowed replacement class, yet their minimal realizations under partial observation/don't-care cover differ in a way not captured by output behavior and not erased by interface tables; alternatively, prove the corresponding collapse/no-go theorem.",
+      "priority": 11,
+      "priority_factors": {
+        "category_base": 70,
+        "cross_source_bonus": 1,
+        "evidence_bonus": 1,
+        "existing_evidence_count": 1,
+        "goal_alignment_bonus": 6,
+        "related_finding_count": 1,
+        "related_finding_ids": [
+          "NEXT:report_round3:1"
+        ],
+        "round_adjustment": 9,
+        "source_audit_penalty": 0,
+        "subtype_adjustment": 0
+      },
+      "priority_score": 87,
+      "requires_external_scheduler": true,
+      "round": 3,
+      "source_refs": [
+        {
+          "claim_id": null,
+          "locator": "line 112",
+          "path": "report_round3.md",
+          "round": 3,
+          "status": null
+        }
+      ],
+      "stale_after_evaluations": 2,
+      "stale_after_seconds": 604800,
+      "stop_redirect": "Stop after one bounded evaluation wave with no new proved/refuted claim or executable test; record the obstruction and redirect. Follow GOALS.md: do not repeat alternatives after two rounds without a new invariant.",
+      "subtype": "report_next_experiment",
+      "title": "Next experiment in report_round3.md: a certified non-frame CA-rectangle or partial-observation witness where two blocks have identical declared cuts and identical complete..."
+    },
+    {
+      "acceptance": {
+        "claims": [
+          {
+            "evidence_contains": "experiments/goal_next_report_1/",
+            "source": "experiments/goal_next_report_1/claims.tsv",
+            "status_in": [
+              "proved",
+              "independently reproduced",
+              "numerically supported"
+            ]
+          }
+        ],
+        "criteria": [
+          "Address the objective with a bounded certificate: Search for a genuinely bounded-factor-irreducible non-stabilizer (or open-boundary nonlinear) graph tensor with matched declared party cuts whose tensor-rank separation survives the full allowed port-relabeling group and is measurable in a concrete charged-wiring or causal-state task; simultaneously audit whether any non-stabilizer invariant separates the pair before tensor rank. A single such witness with an explicit protocol and lower bound would move the result from a static, partition-relative separation to a robust compositional/operational one.",
+          "Provide notes, an executable test/checker at tests/test_goal_next_report_1.py, and a lane claim under experiments/goal_next_report_1/claims.tsv referencing experiments/goal_next_report_1/."
+        ],
+        "files": [
+          "experiments/goal_next_report_1/notes.md"
+        ],
+        "tests": [
+          "tests/test_goal_next_report_1.py"
+        ],
+        "workspace": "experiments/goal_next_report_1"
+      },
+      "aligned_goal": null,
+      "category": "next_experiment",
+      "depends_on": [],
+      "evidence_paths": [
+        "report.md"
+      ],
+      "evidence_status": null,
+      "id": "NEXT:report:1",
+      "model_assumptions": "No extra assumptions beyond the cited source; see evidence_paths and source_locator.",
+      "objective": "Search for a genuinely bounded-factor-irreducible non-stabilizer (or open-boundary nonlinear) graph tensor with matched declared party cuts whose tensor-rank separation survives the full allowed port-relabeling group and is measurable in a concrete charged-wiring or causal-state task; simultaneously audit whether any non-stabilizer invariant separates the pair before tensor rank. A single such witness with an explicit protocol and lower bound would move the result from a static, partition-relative separation to a robust compositional/operational one.",
+      "priority": 12,
+      "priority_factors": {
+        "category_base": 70,
+        "cross_source_bonus": 5,
+        "evidence_bonus": 1,
+        "existing_evidence_count": 1,
+        "goal_alignment_bonus": 0,
+        "related_finding_count": 5,
+        "related_finding_ids": [
+          "CLAIM:L4-006",
+          "CLAIM:L8-C11",
+          "CLAIM:R2-04",
+          "CLAIM:R4SCAN-L4-C9",
+          "TENSION:L5-11"
+        ],
+        "round_adjustment": 6,
+        "source_audit_penalty": 0,
+        "subtype_adjustment": 0
+      },
+      "priority_score": 82,
+      "requires_external_scheduler": true,
+      "round": 2,
+      "source_refs": [
+        {
+          "claim_id": null,
+          "locator": "line 127",
+          "path": "report.md",
+          "round": 2,
+          "status": null
+        }
+      ],
+      "stale_after_evaluations": 2,
+      "stale_after_seconds": 604800,
+      "stop_redirect": "Stop after one bounded evaluation wave with no new proved/refuted claim or executable test; record the obstruction and redirect. Follow GOALS.md: do not repeat alternatives after two rounds without a new invariant.",
+      "subtype": "report_next_experiment",
+      "title": "Next experiment in report.md: Search for a genuinely bounded-factor-irreducible non-stabilizer (or open-boundary nonlinear) graph tensor with matched declared party..."
+    },
+    {
+      "acceptance": {
+        "claims": [
+          {
+            "evidence_contains": "experiments/goal_r3theory_l1r3_020/",
+            "source": "experiments/goal_r3theory_l1r3_020/claims.tsv",
+            "status_in": [
+              "proved",
+              "independently reproduced",
+              "numerically supported"
+            ]
+          },
+          {
+            "claim_id": "R3THEORY-L1R3-020",
+            "source": "claims.tsv",
+            "status_in": [
+              "proved",
+              "refuted",
+              "independently reproduced"
+            ]
+          }
+        ],
+        "criteria": [
+          "Address the objective with a bounded certificate: Kernel/feedback inequalities beyond parallel factored composition and refinement monotonicity (e.g. serial composition, non-factored feedback tradeoff bounds) are not proved in lane 1",
+          "Provide notes, an executable test/checker at tests/test_goal_r3theory_l1r3_020.py, and a lane claim under experiments/goal_r3theory_l1r3_020/claims.tsv referencing experiments/goal_r3theory_l1r3_020/.",
+          "Cite R3THEORY-L1R3-020 and its strongest objection verbatim in the new evidence note."
+        ],
+        "files": [
+          "experiments/goal_r3theory_l1r3_020/notes.md"
+        ],
+        "tests": [
+          "tests/test_goal_r3theory_l1r3_020.py"
+        ],
+        "workspace": "experiments/goal_r3theory_l1r3_020"
+      },
+      "aligned_goal": "GOALS:G1",
+      "category": "open_question",
+      "depends_on": [],
+      "evidence_paths": [
+        "claims.tsv"
+      ],
+      "evidence_status": "conjectural",
+      "id": "OPEN:R3THEORY-L1R3-020",
+      "model_assumptions": "no claim made; scope boundary of lane 1",
+      "objective": "Kernel/feedback inequalities beyond parallel factored composition and refinement monotonicity (e.g. serial composition, non-factored feedback tradeoff bounds) are not proved in lane 1",
+      "priority": 13,
+      "priority_factors": {
+        "category_base": 52,
+        "cross_source_bonus": 1,
+        "evidence_bonus": 0,
+        "existing_evidence_count": 0,
+        "goal_alignment_bonus": 6,
+        "related_finding_count": 1,
+        "related_finding_ids": [
+          "TENSION:R3ADV-L7-C5"
+        ],
+        "round_adjustment": 9,
+        "source_audit_penalty": 0,
+        "subtype_adjustment": 14
+      },
+      "priority_score": 82,
+      "requires_external_scheduler": true,
+      "round": 3,
+      "source_refs": [
+        {
+          "claim_id": "R3THEORY-L1R3-020",
+          "locator": "row 200 (id R3THEORY-L1R3-020)",
+          "path": "claims.tsv",
+          "round": 3,
+          "status": "conjectural"
+        }
+      ],
+      "stale_after_evaluations": 2,
+      "stale_after_seconds": 604800,
+      "stop_redirect": "Stop after one bounded search/proof attempt with no new claim, failed counterexample or scope reduction; record obstruction and redirect. Do not promote an unverified source to a premise.",
+      "subtype": "open_question",
+      "title": "R3THEORY-L1R3-020: Kernel/feedback inequalities beyond parallel factored composition and refinement monotonicity (e.g. serial composition, non-factored..."
+    },
+    {
+      "acceptance": {
+        "claims": [
+          {
+            "evidence_contains": "experiments/goal_r4scan_l4_c9/",
+            "source": "experiments/goal_r4scan_l4_c9/claims.tsv",
+            "status_in": [
+              "proved",
+              "independently reproduced",
+              "numerically supported"
+            ]
+          },
+          {
+            "claim_id": "R4SCAN-L4-C9",
+            "source": "claims.tsv",
+            "status_in": [
+              "proved",
+              "refuted",
+              "independently reproduced"
+            ]
+          }
+        ],
+        "criteria": [
+          "Address the objective with a bounded certificate: No certified non-frame CA-rectangle pair was found in the declared (2,2)/(1,3) bounded search; all audited non-frame survivors were separated by the bounded port-cut battery, and the 3-tangle invariant is not defined for these four-party dimensions",
+          "Provide notes, an executable test/checker at tests/test_goal_r4scan_l4_c9.py, and a lane claim under experiments/goal_r4scan_l4_c9/claims.tsv referencing experiments/goal_r4scan_l4_c9/.",
+          "Cite R4SCAN-L4-C9 and its strongest objection verbatim in the new evidence note."
+        ],
+        "files": [
+          "experiments/goal_r4scan_l4_c9/notes.md"
+        ],
+        "tests": [
+          "tests/test_goal_r4scan_l4_c9.py"
+        ],
+        "workspace": "experiments/goal_r4scan_l4_c9"
+      },
+      "aligned_goal": null,
+      "category": "open_question",
+      "depends_on": [],
+      "evidence_paths": [
+        "claims.tsv"
+      ],
+      "evidence_status": "conjectural",
+      "id": "OPEN:R4SCAN-L4-C9",
+      "model_assumptions": "reflection/input-bit-flip/dual was excluded as simple orbit; no claim that no witness exists beyond caps or for full port cuts/GL",
+      "objective": "No certified non-frame CA-rectangle pair was found in the declared (2,2)/(1,3) bounded search; all audited non-frame survivors were separated by the bounded port-cut battery, and the 3-tangle invariant is not defined for these four-party dimensions",
+      "priority": 14,
+      "priority_factors": {
+        "category_base": 52,
+        "cross_source_bonus": 3,
+        "evidence_bonus": 0,
+        "existing_evidence_count": 0,
+        "goal_alignment_bonus": 0,
+        "related_finding_count": 3,
+        "related_finding_ids": [
+          "CLAIM:R2-13",
+          "CLAIM:R4ADV-AD8-012",
+          "NEXT:report:1"
+        ],
+        "round_adjustment": 12,
+        "source_audit_penalty": 0,
+        "subtype_adjustment": 14
+      },
+      "priority_score": 81,
+      "requires_external_scheduler": true,
+      "round": 4,
+      "source_refs": [
+        {
+          "claim_id": "R4SCAN-L4-C9",
+          "locator": "row 395 (id R4SCAN-L4-C9)",
+          "path": "claims.tsv",
+          "round": 4,
+          "status": "conjectural"
+        }
+      ],
+      "stale_after_evaluations": 2,
+      "stale_after_seconds": 604800,
+      "stop_redirect": "Stop after one bounded search/proof attempt with no new claim, failed counterexample or scope reduction; record obstruction and redirect. Do not promote an unverified source to a premise.",
+      "subtype": "open_question",
+      "title": "R4SCAN-L4-C9: No certified non-frame CA-rectangle pair was found in the declared (2,2)/(1,3) bounded search; all audited non-frame survivors were..."
+    },
+    {
+      "acceptance": {
+        "claims": [
+          {
+            "evidence_contains": "experiments/goal_r3adv_l7_c5/",
+            "source": "experiments/goal_r3adv_l7_c5/claims.tsv",
+            "status_in": [
+              "proved",
+              "independently reproduced",
+              "numerically supported"
+            ]
+          }
+        ],
+        "criteria": [
+          "Discharge or scope-pin the unresolved clause from R3ADV-L7-C5 with a new claim plus test/checker; preserve the original caveat.",
+          "Target artifacts: experiments/goal_r3adv_l7_c5/notes.md, tests/test_goal_r3adv_l7_c5.py, experiments/goal_r3adv_l7_c5/claims.tsv.",
+          "Cite R3ADV-L7-C5 and its strongest objection verbatim in the new evidence note."
+        ],
+        "files": [
+          "experiments/goal_r3adv_l7_c5/notes.md"
+        ],
+        "tests": [
+          "tests/test_goal_r3adv_l7_c5.py"
+        ],
+        "workspace": "experiments/goal_r3adv_l7_c5"
+      },
+      "aligned_goal": "GOALS:G1",
+      "category": "unresolved_tension",
+      "depends_on": [],
+      "evidence_paths": [
+        "claims.tsv",
+        "tests/test_contextual_adversarial.py"
+      ],
+      "evidence_status": "refuted",
+      "id": "TENSION:R3ADV-L7-C5",
+      "model_assumptions": "(a) open-loop non-nested initial set; (b) product-quotient cost for feedback context",
+      "objective": "Resolve or scope-pin the open part of refuted claim R3ADV-L7-C5: (b) uses a product-quotient cost definition; matching lane-1 feedback definition symbolically is an open item",
+      "priority": 15,
+      "priority_factors": {
+        "category_base": 48,
+        "cross_source_bonus": 3,
+        "evidence_bonus": 1,
+        "existing_evidence_count": 1,
+        "goal_alignment_bonus": 6,
+        "related_finding_count": 3,
+        "related_finding_ids": [
+          "CLAIM:R3ADV-L7-C5",
+          "CLAIM:R3THEORY-L1R3-020",
+          "TENSION:R6APPROX-L8R6-009"
+        ],
+        "round_adjustment": 9,
+        "source_audit_penalty": 0,
+        "subtype_adjustment": 12
+      },
+      "priority_score": 79,
+      "requires_external_scheduler": true,
+      "round": 3,
+      "source_refs": [
+        {
+          "claim_id": "R3ADV-L7-C5",
+          "locator": "row 301 (id R3ADV-L7-C5)",
+          "path": "claims.tsv",
+          "round": 3,
+          "status": "refuted"
+        }
+      ],
+      "stale_after_evaluations": 2,
+      "stale_after_seconds": 604800,
+      "stop_redirect": "Stop after two evaluation cycles with unchanged progress signature; record the obstruction and redirect to a narrower question. Keep the refuted status and its residual scope caveat.",
+      "subtype": "explicit_unresolved",
+      "title": "Unresolved tension in R3ADV-L7-C5: (b) uses a product-quotient cost definition; matching lane-1 feedback definition symbolically is an open item"
+    },
+    {
+      "acceptance": {
+        "claims": [
+          {
+            "evidence_contains": "experiments/goal_r4adv_ad8_014/",
+            "source": "experiments/goal_r4adv_ad8_014/claims.tsv",
+            "status_in": [
+              "proved",
+              "independently reproduced",
+              "numerically supported"
+            ]
+          }
+        ],
+        "criteria": [
+          "Discharge or scope-pin the unresolved clause from R4ADV-AD8-014 with a new claim plus test/checker; preserve the original caveat.",
+          "Target artifacts: experiments/goal_r4adv_ad8_014/notes.md, tests/test_goal_r4adv_ad8_014.py, experiments/goal_r4adv_ad8_014/claims.tsv.",
+          "Cite R4ADV-AD8-014 and its strongest objection verbatim in the new evidence note."
+        ],
+        "files": [
+          "experiments/goal_r4adv_ad8_014/notes.md"
+        ],
+        "tests": [
+          "tests/test_goal_r4adv_ad8_014.py"
+        ],
+        "workspace": "experiments/goal_r4adv_ad8_014"
+      },
+      "aligned_goal": "GOALS:G1",
+      "category": "unresolved_tension",
+      "depends_on": [],
+      "evidence_paths": [
+        "claims.tsv",
+        "experiments/context4_adversarial/composition_audit.py",
+        "experiments/context4_adversarial/results.json",
+        "tests/test_context4_adversarial.py"
+      ],
+      "evidence_status": "independently reproduced",
+      "id": "TENSION:R4ADV-AD8-014",
+      "model_assumptions": "finite deterministic Mealy/environment; conservative E-congruence with raw eta in signature; small alphabet A={0},B={0,1}",
+      "objective": "Audit or bound the unaudited support caveat in R4ADV-AD8-014: Full-interface quotient invariance checked only on small exhaustive domain; lane6's larger composition/table-accounting witnesses (C9-C14) not fully rerun here",
+      "priority": 16,
+      "priority_factors": {
+        "category_base": 48,
+        "cross_source_bonus": 6,
+        "evidence_bonus": 3,
+        "existing_evidence_count": 3,
+        "goal_alignment_bonus": 6,
+        "related_finding_count": 12,
+        "related_finding_ids": [
+          "CLAIM:L8-C12",
+          "CLAIM:R3COMP-L5-C10",
+          "CLAIM:R3COMP-L5-C11",
+          "CLAIM:R3COMP-L5-C8",
+          "CLAIM:R3SOURCE-R3-017",
+          "CLAIM:R4ADV-AD8-007",
+          "CLAIM:R4ADV-AD8-009",
+          "CLAIM:R4COMP-L6-C12"
+        ],
+        "round_adjustment": 12,
+        "source_audit_penalty": 0,
+        "subtype_adjustment": 2
+      },
+      "priority_score": 77,
+      "requires_external_scheduler": true,
+      "round": 4,
+      "source_refs": [
+        {
+          "claim_id": "R4ADV-AD8-014",
+          "locator": "row 436 (id R4ADV-AD8-014)",
+          "path": "claims.tsv",
+          "round": 4,
+          "status": "independently reproduced"
+        }
+      ],
+      "stale_after_evaluations": 2,
+      "stale_after_seconds": 604800,
+      "stop_redirect": "Stop after a bounded audit with no new evidence or scope change; do not upgrade to 'proved' without a checker; redirect to a self-contained finite witness.",
+      "subtype": "unaudited_support",
+      "title": "Unaudited support caveat in R4ADV-AD8-014: Full-interface quotient invariance checked only on small exhaustive domain; lane6's larger composition/table-accounting..."
+    },
+    {
+      "acceptance": {
+        "claims": [
+          {
+            "evidence_contains": "experiments/goal_r5bincomp_r5b9_011/",
+            "source": "experiments/goal_r5bincomp_r5b9_011/claims.tsv",
+            "status_in": [
+              "proved",
+              "independently reproduced",
+              "numerically supported"
+            ]
+          }
+        ],
+        "criteria": [
+          "Discharge or scope-pin the unresolved clause from R5BINCOMP-R5B9-011 with a new claim plus test/checker; preserve the original caveat.",
+          "Target artifacts: experiments/goal_r5bincomp_r5b9_011/notes.md, tests/test_goal_r5bincomp_r5b9_011.py, experiments/goal_r5bincomp_r5b9_011/claims.tsv.",
+          "Cite R5BINCOMP-R5B9-011 and its strongest objection verbatim in the new evidence note."
+        ],
+        "files": [
+          "experiments/goal_r5bincomp_r5b9_011/notes.md"
+        ],
+        "tests": [
+          "tests/test_goal_r5bincomp_r5b9_011.py"
+        ],
+        "workspace": "experiments/goal_r5bincomp_r5b9_011"
+      },
+      "aligned_goal": "GOALS:G2",
+      "category": "unresolved_tension",
+      "depends_on": [],
+      "evidence_paths": [
+        "claims.tsv",
+        "experiments/r5b_incompressibility/notes.md",
+        "experiments/r5b_incompressibility/slp.py",
+        "tests/test_r5b_incompressibility.py"
+      ],
+      "evidence_status": "proved",
+      "id": "TENSION:R5BINCOMP-R5B9-011",
+      "model_assumptions": "Conditional on the cited published theorems; exact theorem numbers/factors and novelty scope belong to the source-audit lane; no formalized proof here",
+      "objective": "Audit or bound the unaudited support caveat in R5BINCOMP-R5B9-011: Citations not independently rederived; exact theorem numbering/factor not verified in this lane; MILP solving is exponential worst case not a polynomial algorithm",
+      "priority": 17,
+      "priority_factors": {
+        "category_base": 48,
+        "cross_source_bonus": 3,
+        "evidence_bonus": 3,
+        "existing_evidence_count": 3,
+        "goal_alignment_bonus": 6,
+        "related_finding_count": 3,
+        "related_finding_ids": [
+          "CLAIM:R5BSOURCE-R5B-011",
+          "CLAIM:R5SOURCE-R5-C07",
+          "CLAIM:R6QUERY-R6QB-11"
+        ],
+        "round_adjustment": 15,
+        "source_audit_penalty": 0,
+        "subtype_adjustment": 2
+      },
+      "priority_score": 77,
+      "requires_external_scheduler": true,
+      "round": 5,
+      "source_refs": [
+        {
+          "claim_id": "R5BINCOMP-R5B9-011",
+          "locator": "row 733 (id R5BINCOMP-R5B9-011)",
+          "path": "claims.tsv",
+          "round": 5,
+          "status": "proved"
+        }
+      ],
+      "stale_after_evaluations": 2,
+      "stale_after_seconds": 604800,
+      "stop_redirect": "Stop after a bounded audit with no new evidence or scope change; do not upgrade to 'proved' without a checker; redirect to a self-contained finite witness.",
+      "subtype": "unaudited_support",
+      "title": "Unaudited support caveat in R5BINCOMP-R5B9-011: Citations not independently rederived; exact theorem numbering/factor not verified in this lane; MILP solving is exponential..."
+    },
+    {
+      "acceptance": {
+        "claims": [
+          {
+            "evidence_contains": "experiments/goal_open_report_round3_1/",
+            "source": "experiments/goal_open_report_round3_1/claims.tsv",
+            "status_in": [
+              "proved",
+              "independently reproduced",
+              "numerically supported"
+            ]
+          }
+        ],
+        "criteria": [
+          "Address the objective with a bounded certificate: - `(2,1)` pair (7,11) has equal 7-cut ranks but different exact spectra and is not party-basis-permutation equivalent; local GL/SLOCC separation is unresolved.",
+          "Provide notes, an executable test/checker at tests/test_goal_open_report_round3_1.py, and a lane claim under experiments/goal_open_report_round3_1/claims.tsv referencing experiments/goal_open_report_round3_1/."
+        ],
+        "files": [
+          "experiments/goal_open_report_round3_1/notes.md"
+        ],
+        "tests": [
+          "tests/test_goal_open_report_round3_1.py"
+        ],
+        "workspace": "experiments/goal_open_report_round3_1"
+      },
+      "aligned_goal": null,
+      "category": "open_question",
+      "depends_on": [],
+      "evidence_paths": [
+        "report_round3.md"
+      ],
+      "evidence_status": null,
+      "id": "OPEN:REPORT:report_round3:1",
+      "model_assumptions": "No extra assumptions beyond the cited source; see evidence_paths and source_locator.",
+      "objective": "- `(2,1)` pair (7,11) has equal 7-cut ranks but different exact spectra and is not party-basis-permutation equivalent; local GL/SLOCC separation is unresolved.",
+      "priority": 18,
+      "priority_factors": {
+        "category_base": 52,
+        "cross_source_bonus": 6,
+        "evidence_bonus": 1,
+        "existing_evidence_count": 1,
+        "goal_alignment_bonus": 0,
+        "related_finding_count": 8,
+        "related_finding_ids": [
+          "CLAIM:L5-06",
+          "CLAIM:L5-11",
+          "CLAIM:R3ADV-L7F-011",
+          "CLAIM:R4ADV-AD8-011",
+          "CLAIM:R4ADV-AD8-012",
+          "NEXT:report_round3:1",
+          "TENSION:L5-11",
+          "TENSION:R3TENSOR-L3-C8"
+        ],
+        "round_adjustment": 9,
+        "source_audit_penalty": 0,
+        "subtype_adjustment": 8
+      },
+      "priority_score": 76,
+      "requires_external_scheduler": true,
+      "round": 3,
+      "source_refs": [
+        {
+          "claim_id": null,
+          "locator": "line 70",
+          "path": "report_round3.md",
+          "round": 3,
+          "status": null
+        }
+      ],
+      "stale_after_evaluations": 2,
+      "stale_after_seconds": 604800,
+      "stop_redirect": "Stop after a bounded search or proof attempt with no new claim or declared scope reduction; record the obstruction and redirect. Do not infer impossibility from a failed search.",
+      "subtype": "report_open_question",
+      "title": "Open statement in report_round3.md: - `(2,1)` pair (7,11) has equal 7-cut ranks but different exact spectra and is not party-basis-permutation equivalent; local GL/SLOCC..."
+    },
+    {
+      "acceptance": {
+        "claims": [
+          {
+            "evidence_contains": "experiments/goal_r3tensor_l3_c8/",
+            "source": "experiments/goal_r3tensor_l3_c8/claims.tsv",
+            "status_in": [
+              "proved",
+              "independently reproduced",
+              "numerically supported"
+            ]
+          }
+        ],
+        "criteria": [
+          "Discharge or scope-pin the unresolved clause from R3TENSOR-L3-C8 with a new claim plus test/checker; preserve the original caveat.",
+          "Target artifacts: experiments/goal_r3tensor_l3_c8/notes.md, tests/test_goal_r3tensor_l3_c8.py, experiments/goal_r3tensor_l3_c8/claims.tsv.",
+          "Cite R3TENSOR-L3-C8 and its strongest objection verbatim in the new evidence note."
+        ],
+        "files": [
+          "experiments/goal_r3tensor_l3_c8/notes.md"
+        ],
+        "tests": [
+          "tests/test_goal_r3tensor_l3_c8.py"
+        ],
+        "workspace": "experiments/goal_r3tensor_l3_c8"
+      },
+      "aligned_goal": null,
+      "category": "unresolved_tension",
+      "depends_on": [],
+      "evidence_paths": [
+        "claims.tsv",
+        "tests/test_contextual_tensor.py"
+      ],
+      "evidence_status": "proved",
+      "id": "TENSION:R3TENSOR-L3-C8",
+      "model_assumptions": "closed rules 0..255 at shape (1,2); closures g in {zero,one,id,not}; neighbor rules {0,51,90,170,204}",
+      "objective": "Resolve or scope-pin the open part of claim R3TENSOR-L3-C8: Non-coordinate party-local basis permutation maps the isolated blocks, so fixed-environment behavior difference is frame alignment; local GL/SLOCC separation unresolved",
+      "priority": 19,
+      "priority_factors": {
+        "category_base": 48,
+        "cross_source_bonus": 6,
+        "evidence_bonus": 1,
+        "existing_evidence_count": 1,
+        "goal_alignment_bonus": 0,
+        "related_finding_count": 11,
+        "related_finding_ids": [
+          "CLAIM:L2-013",
+          "CLAIM:L4-024",
+          "CLAIM:L5-06",
+          "CLAIM:L5-11",
+          "CLAIM:L8-C11",
+          "CLAIM:R3CA-L2R3-012",
+          "CLAIM:R4ADV-AD8-012",
+          "OPEN:REPORT:report_round3:1"
+        ],
+        "round_adjustment": 9,
+        "source_audit_penalty": 0,
+        "subtype_adjustment": 12
+      },
+      "priority_score": 76,
+      "requires_external_scheduler": true,
+      "round": 3,
+      "source_refs": [
+        {
+          "claim_id": "R3TENSOR-L3-C8",
+          "locator": "row 222 (id R3TENSOR-L3-C8)",
+          "path": "claims.tsv",
+          "round": 3,
+          "status": "proved"
+        }
+      ],
+      "stale_after_evaluations": 2,
+      "stale_after_seconds": 604800,
+      "stop_redirect": "Stop after two evaluation cycles with unchanged progress signature; record the obstruction and redirect to a narrower question. Keep the original claim's scope caveat in the ledger.",
+      "subtype": "explicit_unresolved",
+      "title": "Unresolved tension in R3TENSOR-L3-C8: Non-coordinate party-local basis permutation maps the isolated blocks, so fixed-environment behavior difference is frame alignment..."
+    },
+    {
+      "acceptance": {
+        "claims": [
+          {
+            "evidence_contains": "experiments/goal_r3theory_l1r3_019/",
+            "source": "experiments/goal_r3theory_l1r3_019/claims.tsv",
+            "status_in": [
+              "proved",
+              "independently reproduced",
+              "numerically supported"
+            ]
+          },
+          {
+            "claim_id": "R3THEORY-L1R3-019",
+            "source": "claims.tsv",
+            "status_in": [
+              "proved",
+              "refuted",
+              "independently reproduced"
+            ]
+          }
+        ],
+        "criteria": [
+          "Address the objective with a bounded certificate: Stochastic extension status: exact deterministic residual-class minimality/monotonicity theorems are not established for stochastic transition/output kernels; trace-distribution equivalence can be law-dependent and merging by residual distributions requires probabilistic bisimulation/lumpability rather than deterministic class transitions",
+          "Provide notes, an executable test/checker at tests/test_goal_r3theory_l1r3_019.py, and a lane claim under experiments/goal_r3theory_l1r3_019/claims.tsv referencing experiments/goal_r3theory_l1r3_019/.",
+          "Cite R3THEORY-L1R3-019 and its strongest objection verbatim in the new evidence note."
+        ],
+        "files": [
+          "experiments/goal_r3theory_l1r3_019/notes.md"
+        ],
+        "tests": [
+          "tests/test_goal_r3theory_l1r3_019.py"
+        ],
+        "workspace": "experiments/goal_r3theory_l1r3_019"
+      },
+      "aligned_goal": null,
+      "category": "open_question",
+      "depends_on": [],
+      "evidence_paths": [
+        "claims.tsv"
+      ],
+      "evidence_status": "conjectural",
+      "id": "OPEN:R3THEORY-L1R3-019",
+      "model_assumptions": "statement about lack of extension and required stronger equivalence; no stochastic checker implemented in lane 1",
+      "objective": "Stochastic extension status: exact deterministic residual-class minimality/monotonicity theorems are not established for stochastic transition/output kernels; trace-distribution equivalence can be law-dependent and merging by residual distributions requires probabilistic bisimulation/lumpability rather than deterministic class transitions",
+      "priority": 20,
+      "priority_factors": {
+        "category_base": 52,
+        "cross_source_bonus": 0,
+        "evidence_bonus": 0,
+        "existing_evidence_count": 0,
+        "goal_alignment_bonus": 0,
+        "related_finding_count": 0,
+        "related_finding_ids": [],
+        "round_adjustment": 9,
+        "source_audit_penalty": 0,
+        "subtype_adjustment": 14
+      },
+      "priority_score": 75,
+      "requires_external_scheduler": true,
+      "round": 3,
+      "source_refs": [
+        {
+          "claim_id": "R3THEORY-L1R3-019",
+          "locator": "row 199 (id R3THEORY-L1R3-019)",
+          "path": "claims.tsv",
+          "round": 3,
+          "status": "conjectural"
+        }
+      ],
+      "stale_after_evaluations": 2,
+      "stale_after_seconds": 604800,
+      "stop_redirect": "Stop after one bounded search/proof attempt with no new claim, failed counterexample or scope reduction; record obstruction and redirect. Do not promote an unverified source to a premise.",
+      "subtype": "open_question",
+      "title": "R3THEORY-L1R3-019: Stochastic extension status: exact deterministic residual-class minimality/monotonicity theorems are not established for stochastic..."
+    },
+    {
+      "acceptance": {
+        "claims": [
+          {
+            "evidence_contains": "experiments/goal_r6libh_l7r6_07/",
+            "source": "experiments/goal_r6libh_l7r6_07/claims.tsv",
+            "status_in": [
+              "proved",
+              "independently reproduced",
+              "numerically supported"
+            ]
+          }
+        ],
+        "criteria": [
+          "Discharge or scope-pin the unresolved clause from R6LIBH-L7R6-07 with a new claim plus test/checker; preserve the original caveat.",
+          "Target artifacts: experiments/goal_r6libh_l7r6_07/notes.md, tests/test_goal_r6libh_l7r6_07.py, experiments/goal_r6libh_l7r6_07/claims.tsv.",
+          "Cite R6LIBH-L7R6-07 and its strongest objection verbatim in the new evidence note."
+        ],
+        "files": [
+          "experiments/goal_r6libh_l7r6_07/notes.md"
+        ],
+        "tests": [
+          "tests/test_goal_r6libh_l7r6_07.py"
+        ],
+        "workspace": "experiments/goal_r6libh_l7r6_07"
+      },
+      "aligned_goal": "GOALS:G2",
+      "category": "unresolved_tension",
+      "depends_on": [],
+      "evidence_paths": [
+        "claims.tsv",
+        "sources/round5b_sources.md"
+      ],
+      "evidence_status": "proved",
+      "id": "TENSION:R6LIBH-L7R6-07",
+      "model_assumptions": "Pages with sizes {1,2,3}; standard general caching fault/bit models; bypass convention not pinned in audit",
+      "objective": "Audit or bound the unaudited support caveat in R6LIBH-L7R6-07: If standard general caching mandates insertion, strong hardness does not automatically transfer to bypass-enabled cache_dp because bypass is more permissive and differs on an explicit small witness; strong hardness for bypass-enabled exact model remains unverified",
+      "priority": 21,
+      "priority_factors": {
+        "category_base": 48,
+        "cross_source_bonus": 0,
+        "evidence_bonus": 1,
+        "existing_evidence_count": 1,
+        "goal_alignment_bonus": 6,
+        "related_finding_count": 0,
+        "related_finding_ids": [],
+        "round_adjustment": 18,
+        "source_audit_penalty": 0,
+        "subtype_adjustment": 2
+      },
+      "priority_score": 75,
+      "requires_external_scheduler": true,
+      "round": 6,
+      "source_refs": [
+        {
+          "claim_id": "R6LIBH-L7R6-07",
+          "locator": "row 840 (id R6LIBH-L7R6-07)",
+          "path": "claims.tsv",
+          "round": 6,
+          "status": "proved"
+        }
+      ],
+      "stale_after_evaluations": 2,
+      "stale_after_seconds": 604800,
+      "stop_redirect": "Stop after a bounded audit with no new evidence or scope change; do not upgrade to 'proved' without a checker; redirect to a self-contained finite witness.",
+      "subtype": "unaudited_support",
+      "title": "Unaudited support caveat in R6LIBH-L7R6-07: If standard general caching mandates insertion, strong hardness does not automatically transfer to bypass-enabled cache_dp..."
+    },
+    {
+      "acceptance": {
+        "claims": [
+          {
+            "evidence_contains": "experiments/goal_l4_024/",
+            "source": "experiments/goal_l4_024/claims.tsv",
+            "status_in": [
+              "proved",
+              "independently reproduced",
+              "numerically supported"
+            ]
+          },
+          {
+            "claim_id": "L4-024",
+            "source": "claims.tsv",
+            "status_in": [
+              "proved",
+              "refuted",
+              "independently reproduced"
+            ]
+          }
+        ],
+        "criteria": [
+          "Address the objective with a bounded certificate: Six ungrouped-leg cut profiles for Rule 90 vs Rule 102 are untested; grouped-party GL(4) maps mix x_i,y_i and are not local on the six legs, so equality of ungrouped cut profiles is not implied.",
+          "Provide notes, an executable test/checker at tests/test_goal_l4_024.py, and a lane claim under experiments/goal_l4_024/claims.tsv referencing experiments/goal_l4_024/.",
+          "Cite L4-024 and its strongest objection verbatim in the new evidence note."
+        ],
+        "files": [
+          "experiments/goal_l4_024/notes.md"
+        ],
+        "tests": [
+          "tests/test_goal_l4_024.py"
+        ],
+        "workspace": "experiments/goal_l4_024"
+      },
+      "aligned_goal": null,
+      "category": "open_question",
+      "depends_on": [],
+      "evidence_paths": [
+        "claims.tsv"
+      ],
+      "evidence_status": "conjectural",
+      "id": "OPEN:L4-024",
+      "model_assumptions": "calibration equivalence is grouped-party local GL(4)",
+      "objective": "Six ungrouped-leg cut profiles for Rule 90 vs Rule 102 are untested; grouped-party GL(4) maps mix x_i,y_i and are not local on the six legs, so equality of ungrouped cut profiles is not implied.",
+      "priority": 22,
+      "priority_factors": {
+        "category_base": 52,
+        "cross_source_bonus": 5,
+        "evidence_bonus": 0,
+        "existing_evidence_count": 0,
+        "goal_alignment_bonus": 0,
+        "related_finding_count": 5,
+        "related_finding_ids": [
+          "CLAIM:L5-06",
+          "CLAIM:L5-11",
+          "TENSION:L4-004",
+          "TENSION:L5-11",
+          "TENSION:R3TENSOR-L3-C8"
+        ],
+        "round_adjustment": 3,
+        "source_audit_penalty": 0,
+        "subtype_adjustment": 14
+      },
+      "priority_score": 74,
+      "requires_external_scheduler": true,
+      "round": 1,
+      "source_refs": [
+        {
+          "claim_id": "L4-024",
+          "locator": "row 81 (id L4-024)",
+          "path": "claims.tsv",
+          "round": 1,
+          "status": "conjectural"
+        }
+      ],
+      "stale_after_evaluations": 2,
+      "stale_after_seconds": 604800,
+      "stop_redirect": "Stop after one bounded search/proof attempt with no new claim, failed counterexample or scope reduction; record obstruction and redirect. Do not promote an unverified source to a premise.",
+      "subtype": "open_question",
+      "title": "L4-024: Six ungrouped-leg cut profiles for Rule 90 vs Rule 102 are untested; grouped-party GL(4) maps mix x_i,y_i and are not local on the six..."
+    },
+    {
+      "acceptance": {
+        "claims": [
+          {
+            "evidence_contains": "experiments/goal_r4adv_ad8_007/",
+            "source": "experiments/goal_r4adv_ad8_007/claims.tsv",
+            "status_in": [
+              "proved",
+              "independently reproduced",
+              "numerically supported"
+            ]
+          }
+        ],
+        "criteria": [
+          "Test the residual boundary of refuted claim R4ADV-AD8-007 under a bounded cap; either refute the boundary with a witness/test or state a precise conditional scope.",
+          "Never re-assert the refuted hypothesis; record the new boundary claim with evidence.",
+          "Cite R4ADV-AD8-007 and its strongest objection verbatim in the new evidence note."
+        ],
+        "files": [
+          "experiments/goal_r4adv_ad8_007/notes.md"
+        ],
+        "tests": [
+          "tests/test_goal_r4adv_ad8_007.py"
+        ],
+        "workspace": "experiments/goal_r4adv_ad8_007"
+      },
+      "aligned_goal": "GOALS:G1",
+      "category": "redirect_from_refutation",
+      "depends_on": [],
+      "evidence_paths": [
+        "claims.tsv",
+        "experiments/context4_adversarial/partial_audit.py",
+        "experiments/context4_adversarial/results.json",
+        "tests/test_context4_adversarial.py"
+      ],
+      "evidence_status": "refuted",
+      "id": "REDIRECT:R4ADV-AD8-007",
+      "model_assumptions": "delay_right_to_left environment where interface endpoint output drives q_next=right endpoint; all 8 (x0,q0) initial states; trace/final observations as stated",
+      "objective": "Test the residual boundary of refuted claim R4ADV-AD8-007 without re-asserting it: This kills the prescribed-trajectory gap as a coupled witness; it does not rule out some other coupled CA witness (lane3 rule6 survives, AD8-008)",
+      "priority": 23,
+      "priority_factors": {
+        "category_base": 44,
+        "cross_source_bonus": 4,
+        "evidence_bonus": 3,
+        "existing_evidence_count": 3,
+        "goal_alignment_bonus": 6,
+        "related_finding_count": 4,
+        "related_finding_ids": [
+          "CLAIM:R4ADV-AD8-007",
+          "CLAIM:R4ADV-AD8-009",
+          "TENSION:L4-004",
+          "TENSION:R4ADV-AD8-014"
+        ],
+        "round_adjustment": 12,
+        "source_audit_penalty": 0,
+        "subtype_adjustment": 4
+      },
+      "priority_score": 73,
+      "requires_external_scheduler": true,
+      "round": 4,
+      "source_refs": [
+        {
+          "claim_id": "R4ADV-AD8-007",
+          "locator": "row 429 (id R4ADV-AD8-007)",
+          "path": "claims.tsv",
+          "round": 4,
+          "status": "refuted"
+        }
+      ],
+      "stale_after_evaluations": 2,
+      "stale_after_seconds": 604800,
+      "stop_redirect": "Stop after a bounded witness/search or proof of the residual boundary; if no certificate is found, keep the refutation scoped and redirect; do not claim impossibility from a failed search.",
+      "subtype": "refuted_open_boundary",
+      "title": "Refuted boundary R4ADV-AD8-007: This kills the prescribed-trajectory gap as a coupled witness; it does not rule out some other coupled CA witness (lane3 rule6 survives..."
+    },
+    {
+      "acceptance": {
+        "claims": [
+          {
+            "evidence_contains": "experiments/goal_r5source_r5_c09/",
+            "source": "experiments/goal_r5source_r5_c09/claims.tsv",
+            "status_in": [
+              "proved",
+              "independently reproduced",
+              "numerically supported"
+            ]
+          },
+          {
+            "claim_id": "R5SOURCE-R5-C09",
+            "source": "claims.tsv",
+            "status_in": [
+              "proved",
+              "refuted",
+              "independently reproduced"
+            ]
+          }
+        ],
+        "criteria": [
+          "Address the objective with a bounded certificate: Minimum equivalent formula variants are Sigma2P-complete while standard MCSP NP-completeness is open; do not conflate circuit minimization with state minimization or with MCSP.",
+          "Provide notes, an executable test/checker at tests/test_goal_r5source_r5_c09.py, and a lane claim under experiments/goal_r5source_r5_c09/claims.tsv referencing experiments/goal_r5source_r5_c09/.",
+          "Cite R5SOURCE-R5-C09 and its strongest objection verbatim in the new evidence note."
+        ],
+        "files": [
+          "experiments/goal_r5source_r5_c09/notes.md"
+        ],
+        "tests": [
+          "tests/test_goal_r5source_r5_c09.py"
+        ],
+        "workspace": "experiments/goal_r5source_r5_c09"
+      },
+      "aligned_goal": "GOALS:G2",
+      "category": "open_question",
+      "depends_on": [],
+      "evidence_paths": [
+        "claims.tsv"
+      ],
+      "evidence_status": "conjectural",
+      "id": "OPEN:R5SOURCE-R5-C09",
+      "model_assumptions": "confidence=medium; lane=9",
+      "objective": "Minimum equivalent formula variants are Sigma2P-complete while standard MCSP NP-completeness is open; do not conflate circuit minimization with state minimization or with MCSP.",
+      "priority": 24,
+      "priority_factors": {
+        "category_base": 52,
+        "cross_source_bonus": 5,
+        "evidence_bonus": 0,
+        "existing_evidence_count": 0,
+        "goal_alignment_bonus": 6,
+        "related_finding_count": 5,
+        "related_finding_ids": [
+          "CLAIM:R5SOURCE-R5-C08",
+          "CLAIM:R5SOURCE-R5-C18",
+          "CLAIM:R5SOURCE-R5-C23",
+          "CLAIM:R5SOURCE-R5-C24",
+          "CLAIM:R5SOURCE-R5-C34"
+        ],
+        "round_adjustment": 15,
+        "source_audit_penalty": -20,
+        "subtype_adjustment": 14
+      },
+      "priority_score": 72,
+      "requires_external_scheduler": true,
+      "round": 5,
+      "source_refs": [
+        {
+          "claim_id": "R5SOURCE-R5-C09",
+          "locator": "row 582 (id R5SOURCE-R5-C09)",
+          "path": "claims.tsv",
+          "round": 5,
+          "status": "conjectural"
+        }
+      ],
+      "stale_after_evaluations": 2,
+      "stale_after_seconds": 604800,
+      "stop_redirect": "Stop after one bounded search/proof attempt with no new claim, failed counterexample or scope reduction; record obstruction and redirect. Do not promote an unverified source to a premise.",
+      "subtype": "open_question",
+      "title": "R5SOURCE-R5-C09: Minimum equivalent formula variants are Sigma2P-complete while standard MCSP NP-completeness is open; do not conflate circuit..."
+    }
+  ],
+  "max_goals": 24,
+  "omitted_candidate_ids": [
+    "OPEN:L4-006",
+    "OPEN:G-14",
+    "OPEN:R5BSOURCE-R5B-025",
+    "OPEN:R5SOURCE-R5-C25",
+    "TENSION:ad-11",
+    "META:LEDGER_REFUTED_FORMS",
+    "OPEN:REPORT:report:1",
+    "TENSION:R5ADV-R5AD8-007",
+    "TENSION:R5BSOURCE-R5B-026",
+    "TENSION:G-07",
+    "TENSION:G-03",
+    "REDIRECT:L6-12",
+    "TENSION:G2-10",
+    "OPEN:R5SOURCE-R5-C43",
+    "TENSION:F10",
+    "REDIRECT:L2-013",
+    "VERIFY:R6QUERY-R6QB-11",
+    "OPEN:R5BSOURCE-R5B-036",
+    "TENSION:R2-05",
+    "REDIRECT:L4-004",
+    "REDIRECT:L5-11",
+    "REDIRECT:ad-17",
+    "REDIRECT:L8-C12",
+    "OPEN:R4SOURCE-R4-033",
+    "OPEN:R4SOURCE-R4-036",
+    "TENSION:L4-014",
+    "TENSION:R5BSOURCE-R5B-018",
+    "TENSION:R5BSOURCE-R5B-029",
+    "VERIFY:R4ADV-AD8-015",
+    "OPEN:R5BSOURCE-R5B-037",
+    "OPEN:R5BSOURCE-R5B-040",
+    "OPEN:R5BSOURCE-R5B-038",
+    "OPEN:R3SOURCE-R3-001",
+    "OPEN:R4SOURCE-R4-017",
+    "OPEN:R4SOURCE-R4-035",
+    "VERIFY:R5ADV-R5AD8-012",
+    "TENSION:R4SOURCE-R4-001",
+    "OPEN:R3SOURCE-R3-035",
+    "VERIFY:L4-012",
+    "VERIFY:L4-013",
+    "VERIFY:L4-008",
+    "VERIFY:R5BSOURCE-R5B-027",
+    "VERIFY:R5BSOURCE-R5B-019",
+    "VERIFY:R5SOURCE-R5-C08",
+    "VERIFY:R5BSOURCE-R5B-007",
+    "VERIFY:R5BSOURCE-R5B-012",
+    "VERIFY:R5BSOURCE-R5B-014",
+    "VERIFY:R5BSOURCE-R5B-021",
+    "VERIFY:R5SOURCE-R5-C10",
+    "VERIFY:R5SOURCE-R5-C31",
+    "VERIFY:R4SOURCE-R4-012",
+    "VERIFY:R4SOURCE-R4-040",
+    "VERIFY:R4SOURCE-R4-004",
+    "VERIFY:R4SOURCE-R4-024",
+    "VERIFY:R3SOURCE-R3-040"
+  ],
+  "policy": {
+    "acceptance_targets": "proposed future workspace experiments/goal_<slug>/ and tests/test_goal_<slug>.py; evaluator checks existence only",
+    "determinism": "no clock, randomness or network input; same corpus produces identical JSON",
+    "extraction": "rule-based parse of claims.tsv, GOALS.md and report*.md; see extract.py",
+    "scoring": "category base + subtype adjustment + 3*round + alignment bonus (6) + existing-evidence bonus (<=4) + cross-source bonus (<=6)",
+    "tie_break": "(-score, category_order, goal_id)"
+  },
+  "schema": "round7b_mission_queue_v1",
+  "selected_goal_count": 24,
+  "source_files": [
+    "claims.tsv",
+    "GOALS.md",
+    "report.md",
+    "report_round3.md",
+    "report_round4.md",
+    "report_round5.md",
+    "report_round6.md"
+  ],
+  "source_sha256": {
+    "GOALS.md": "7eae662c2922dbac90ffe6773211a283686279f4118c43e0094a8fb92c80afcc",
+    "claims.tsv": "00b0da3e2f854be78f9bad919277f956609338ee44df678a28a375f9f66a774f",
+    "report.md": "6ef7dfd180c2827091cf53b4781e2301a35c8d2b5196934cb102cf9f36d701be",
+    "report_round3.md": "829bcacc306f3c6c3a4422b23c80399573fc8483e1a33ad8bff1f1f949d2355c",
+    "report_round4.md": "59d266da382aee88e78053594a4c650cb247e592da198466b78baf709b4c1c7e",
+    "report_round5.md": "8e29fb8a08fd0a68f938d46726652fd9ed2556f5a38f926b81c2063aade0bd71",
+    "report_round6.md": "3db9bc5e2a3e3fc09308ebcc74801a1a285bbfc57694fcaa30138e8fe3d7f81d"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "command": "python3 -m experiments.round11_adv.run_all",
+  "file_field_crosscheck_counts": {
+    "census_field_checks": 20,
+    "census_mismatches": 0,
+    "collision_field_checks": 8479,
+    "collision_mismatches": 0,
+    "collision_summary_mismatches": 0,
+    "conservation_field_checks": 400,
+    "conservation_mismatches": 0,
+    "ether_background_failures": 0,
+    "ether_background_field_checks": 8,
+    "gf2_micro_field_checks": 60,
+    "gf2_micro_mismatches": 0,
+    "interface_field_checks": 445,
+    "interface_mismatches": 0,
+    "long_horizon_field_checks": 1058,
+    "long_horizon_total_mismatches": 0,
+    "seed_scan_mismatches": 0,
+    "seed_scan_scalar_checks": 9,
+    "selection_field_checks": 28,
+    "selection_mismatches": 0,
+    "simulator_crosscheck_field_checks": 13,
+    "simulator_crosscheck_mismatches": 0,
+    "species_catalog_field_checks": 730,
+    "species_catalog_mismatches": 0
+  },
+  "lane": "round11-rule110-adv",
+  "missing_source_files": [],
+  "parameters": {
+    "T_declared": 100000,
+    "T_verify": 500,
+    "collision_entries_replayed": 585,
+    "ether_p_max": 16,
+    "observation_selection_trials": 20,
+    "seed_scan_caps": {
+      "horizon": 50,
+      "min_rigid_checks": 12,
+      "q_max": 24,
+      "ring_periods": 80,
+      "ring_width": 1120,
+      "rule": 110,
+      "seed_center": 560,
+      "seed_len_max": 8,
+      "span_max": 16
+    }
+  },
+  "results_bytes": 381219,
+  "results_file": "data/results.json",
+  "results_sha256": "b03345a1c9fed79173af9757a1d91b4a7e2c4a01bcef0d0909dbfa06d972c6ef",
+  "source_sha256": {
+    "experiments/round11_adv/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/round11_adv/claims.tsv": "85a8edf383fb676ef8595cccd15d95dbcd3c4abb51d69cfb95d82e9bfe3222e5",
+    "experiments/round11_adv/collisions_adv.py": "57bf969ef520b2006e895ac85c2a2894d22e10813c60d33b1078f17d8e6a0925",
+    "experiments/round11_adv/conservation_adv.py": "8c4efe40dadfe98af4f4fa7e5f49c5a7d85593f8527e4f76f20eade1efa1e7a5",
+    "experiments/round11_adv/core.py": "eee0555378d9bdf9fa50d95383b5d19c843e542e4d74170315c06d3eb3b82ccf",
+    "experiments/round11_adv/ether_catalog.py": "e1e195fb67b3c7edb37fabcbda8d176a86bcebe73b79d816fc91c76cf291d2e8",
+    "experiments/round11_adv/interfaces_adv.py": "1535eb4043f7f8bf60e7377b5bb29529afc8a621bc2f3d2ff3e94156db7870f4",
+    "experiments/round11_adv/long_horizon_adv.py": "0c1d60a5f702127b550a839218b719d2d675eb77fddebc32f30d1d2f51932c56",
+    "experiments/round11_adv/notes.md": "e3c3b9fabce2e95c568ca46a4cc51ba1a8900d7459a9711466137b50370c8529",
+    "experiments/round11_adv/run_all.py": "790b6ed4ffcd44b3e31b49f4347225f949bba4d8fa29e6b5ca6b7f678281da9c",
+    "experiments/round11_adv/simulator_adv.py": "78ba60c4c94d0056032b96dd5a2d3745d0eded7370f1c9eec5a2cc81c09f7198",
+    "tests/test_round11_adv.py": "afd2bf876ba9d589965df9372fe46596a69555be77fe3edd0c29a9d75e8d61c8"
+  },
+  "summary": {
+    "all_target_manifests_match": true,
+    "notes": "No central target claim was refuted; all exact finite certificates, hashes, counts and linear algebra matched. Verdicts are qualified only by bounded caps, conditional proof scope and cross-lane naming/convention issues recorded in discrepancies_and_qualifications.",
+    "qualifications_count": 6,
+    "refutations": 0,
+    "target_artifacts_present": 9,
+    "total_field_checks": 11250,
+    "total_mismatches": 0,
+    "verdict_counts": {
+      "qualified": 2,
+      "refuted": 0,
+      "replicated": 10
+    }
+  },
+  "test_command": "python3 -m pytest -q tests/test_round11_adv.py"
+}

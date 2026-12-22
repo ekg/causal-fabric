@@ -939,18 +939,22 @@ def scaling_continuum_series(q: Fraction, D: int = 12):
     """
     q = Fraction(q)
     gamma = _rational_sqrt(1 + q * q)  # raises if not a rational square
-    eps, cos_e, sin_e, cos_qe, sin_qe, den2, W, sqrtW = _scaling_helpers(q, D)
+    # Internal guard order D+2: den2 = 1 - cos^2(e) cos^2(q e) starts at order 2,
+    # and shifting down by 2 loses two top coefficients; without the guard the
+    # top output coefficient(s) would be silently wrong (sr-adv ADV-23).
+    Dp = D + 2
+    eps, cos_e, sin_e, cos_qe, sin_qe, den2, W, sqrtW = _scaling_helpers(q, Dp)
     inv_sqrtW = ps_inv(sqrtW)
     # group velocity x(eps) = cos(eps) sin(q eps) / sqrt(1-cos^2 eps cos^2(q eps))
     num_v = ps_mul(cos_e, sin_qe)
-    x = ps_mul(ps_shift_down(num_v, 1), inv_sqrtW)
+    x = ps_mul(ps_shift_down(num_v, 1), inv_sqrtW)[: D + 1]
     # energy f(eps) via total derivative:
     # f'(eps) = [sin eps cos(q eps) + q cos eps sin(q eps)] / (eps sqrtW)
     numer = ps_add(ps_mul(sin_e, cos_qe), ps_scale(ps_mul(cos_e, sin_qe), q))
     fprime = ps_mul(ps_shift_down(numer, 1), inv_sqrtW)
-    f = ps_integ(fprime)
-    # exact dispersion residual cos(f) - cos(eps) cos(q eps)
-    residual = ps_sub(ps_cos(f), ps_mul(cos_e, cos_qe))
+    f = ps_integ(fprime)[: D + 1]
+    # exact dispersion residual cos(f) - cos(eps) cos(q eps) (truncated to D)
+    residual = ps_sub(ps_cos(f), ps_mul(cos_e[: D + 1], cos_qe[: D + 1]))
     beta = q / gamma
     return {
         "q": frac_str(q),
@@ -977,14 +981,15 @@ def boost_residual_scaling_series(beta: Fraction, q: Fraction, D: int = 12):
     gamma = Fraction(1) / _rational_sqrt(1 - beta * beta)
     if _rational_sqrt(1 + q * q) != gamma:
         raise ValueError("declared q must equal gamma*beta for rest-frame boost witness")
-    eps, cos_e, sin_e, cos_qe, sin_qe, den2, W, sqrtW = _scaling_helpers(q, D)
+    Dp = D + 2
+    eps, cos_e, sin_e, cos_qe, sin_qe, den2, W, sqrtW = _scaling_helpers(q, Dp)
     inv_sqrtW = ps_inv(sqrtW)
     numer = ps_add(ps_mul(sin_e, cos_qe), ps_scale(ps_mul(cos_e, sin_qe), q))
-    f = ps_integ(ps_mul(ps_shift_down(numer, 1), inv_sqrtW))
-    kseries = ps_scale(eps, q)
+    f = ps_integ(ps_mul(ps_shift_down(numer, 1), inv_sqrtW))[: D + 1]
+    kseries = ps_scale(eps[: D + 1], q)
     uprime = ps_scale(ps_sub(f, ps_scale(kseries, beta)), gamma)
     wprime = ps_scale(ps_sub(kseries, ps_scale(f, beta)), gamma)
-    residual = ps_sub(ps_cos(uprime), ps_mul(cos_e, ps_cos(wprime)))
+    residual = ps_sub(ps_cos(uprime), ps_mul(cos_e[: D + 1], ps_cos(wprime)))
     first_nonzero = None
     for i, c in enumerate(residual):
         if c != 0:

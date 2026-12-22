@@ -150,11 +150,18 @@ Assume `theta = m c^2 tau/hbar`, `k = a p`, `a = c tau`, `m>0`, and
 
 Proof steps (all constants explicit): `1 - cos Omega = 1 - cos theta cos k
 <= (theta^2+k^2)/2 <= 1/2`, so `Omega <= pi/3 < 1`; then
-`1 - cos Omega >= (11/24) Omega^2` gives `Omega^2 <= (12/11) R^2`.
+`1 - cos Omega >= (3/8) Omega^2` on `[0,1]` (since `1 - cos x - (3/8)x^2 =
+x^2(1/8 - x^2/24) + (1 - cos x - x^2/2 + x^4/24) >= x^2/12` for `x <= 1`)
+gives `Omega^2 <= (4/3) R^2`.  (Repair: an earlier proof text used the constant
+`11/24`, which fails at `Omega = pi/3` -- `1/2 - 11*pi^2/216 < 0`; the repaired
+constant `3/8` changes no theorem statement.  Independent float grid support is
+in `sr-adv` `ADV-17`/`ADV-18`.)
 Using `0 <= g - 1 = (Omega - sin Omega)/sin Omega <= Omega^2/5`,
-`|sin theta/theta - 1| <= theta^2/6`, `|cos k - 1| <= k^2/2` one obtains
-`|alpha_x - 1| <= R^2`, `|alpha_z - 1| <= R^2`, `|alpha_y| <= 5/4` for
-`R <= 1`.  For `c = (c_x,c_y,c_z)` real, `||c.sigma||_2 = sqrt(sum c_i^2)
+`|sin theta/theta - 1| <= theta^2/6`, `|cos k - 1| <= k^2/2` and
+`sin x/x <= 1 - x^2/7` on `[0,1]`, one obtains `g - 1 <= (4/15) R^2` and
+`|alpha_x - 1| <= (4/15 + 1/6) R^2 + k^2/2 <= (23/30) R^2 <= R^2`,
+`|alpha_z - 1| <= (23/30) R^2 <= R^2`, and
+`|alpha_y| <= (1 + 4R^2/15)(1 - R^2/7 + R^4/196) <= 5/4` for `R <= 1`.  For `c = (c_x,c_y,c_z)` real, `||c.sigma||_2 = sqrt(sum c_i^2)
 <= sum |c_i|`, so
 `||H_eff - H_Dirac|| <= (hbar/tau)(|theta|R^2 + (5/4)|theta k| + |k|R^2)
 <= (hbar/tau)((5/4)|theta k| + 2 R^3)`.  Substituting

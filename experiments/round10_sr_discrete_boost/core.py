@@ -671,7 +671,7 @@ def velocity_addition_checks() -> Dict[str, object]:
             "lambda_total": str(lam_total) if lam_total is not None else None,
             "beta_lorentz": str(beta_rel),
             "beta_galilean": str(beta_gal),
-            "galilean_exceeds_one": bool(abs(beta_gal) >= 1),
+            "galilean_exceeds_one": bool(abs(beta_gal) > 1),  # strict: reaches/exceeds equality handled by beta_gal == +-1
         })
     return {"rows": rows, "checks": checks, "failures": failures}
 

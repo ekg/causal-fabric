@@ -308,10 +308,16 @@ continuous one-parameter group of linear automorphisms: if `M = [[a,b],[c,d]]`
 generated `exp(tM)` preserving `F = cos y - nu^2 cos x + mu^2 = 0`, then on the
 curve `(a x + b y) nu^2 sin x = (c x + d y) sin y`.  Evaluating at `x = 0`
 gives `d = 0` (since `sin y0 = 2 mu nu = 24/25 != 0`); adding the equations at
-`x = +pi/2` and `x = -pi/2` gives `2 b y1 nu^2 = 0` with `y1 = arccos(-mu^2) > 0`,
-so `b = 0`; with `b = d = 0`, dividing by `x` and letting `x -> 0` gives
-`c = 0`; then `x = pi/2` gives `a = 0`.  Hence `M = 0`.  Independent exact slope
-witnesses are `y'(0) = 0` and
+`x = +pi/2` and `x = -pi/2` gives `a*pi*nu^2 = 0`, so `a = 0`; subtracting them
+gives `b*y1*nu^2 = (c*pi/2)*sin y1` with `y1 = arccos(-mu^2) > 0`, while letting
+`x -> 0` gives `c = b*y0*nu^2/sin y0`; a nonzero `b` would therefore force
+`y0*sin y1 = (2/pi)*y1*sin y0`, which is false by exact rational enclosures
+(`y0 = arccos(-7/25) = 1.85459..`, `y1 = arccos(-16/25) = 2.21429..`; the two
+quotients `y0/sin y0` and `2*y1/(pi*sin y1)` lie in disjoint rational intervals).
+Hence `b = 0`, then `c = 0`, and `M = 0`.  (Repair: an earlier proof text added
+the `x = +-pi/2` equations to get `2 b y1 nu^2 = 0`; the correct sum gives
+`a*pi*nu^2 = 0`. The conclusion `M = 0` is unchanged; see `sr-adv` `ADV-16`.)
+Independent exact slope witnesses are `y'(0) = 0` and
 `(y'(pi/2))^2 = nu^4/(1-mu^4) = 9/41 != 0`, showing the curve is not a straight
 line.  For a boost generator `V = -y d_x - x d_y`
 (`c = 1`), the residual on the curve is

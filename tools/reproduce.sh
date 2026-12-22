@@ -185,6 +185,26 @@ python3 -m experiments.round9_renorm_adv.run_all >/tmp/causal_fabric_round9_reno
 python3 -m experiments.round9_object_adv.run_all >/tmp/causal_fabric_round9_object_adv.log
 CMDS
 
+  # ---- Round 10: QCA / quantum / special-relativity programme (producers, then replications/audits)
+  run_batch <<'CMDS'
+python3 -m experiments.round10_qca_model.run_all >/tmp/causal_fabric_round10_qca_model.log
+python3 -m experiments.round10_qca_nosignal.run_all >/tmp/causal_fabric_round10_qca_nosignal.log
+python3 -m experiments.round10_sr_discrete_boost.run_all >/tmp/causal_fabric_round10_sr_discrete_boost.log
+python3 -m experiments.round10_sr_continuum_limit.run_all >/tmp/causal_fabric_round10_sr_continuum_limit.log
+python3 -m experiments.round10_qca_dirac.run_all >/tmp/causal_fabric_round10_qca_dirac.log
+python3 -m experiments.round10_qca_doubling.run_all >/tmp/causal_fabric_round10_qca_doubling.log
+python3 -m experiments.round10_qm_hilbert_born.run_all >/tmp/causal_fabric_round10_qm_hilbert_born.log
+python3 -m experiments.round10_qm_stabilizer_clifford.run_all >/tmp/causal_fabric_round10_qm_stabilizer_clifford.log
+python3 -m experiments.round10_qca_entanglement_geometry.run_all >/tmp/causal_fabric_round10_qca_entanglement_geometry.log
+python3 -m experiments.round10_relativistic_objects.run_all >/tmp/causal_fabric_round10_relativistic_objects.log
+python3 -m experiments.round10_qca_bench.run_all >/tmp/causal_fabric_round10_qca_bench.log
+CMDS
+  run_batch <<'CMDS'
+python3 -m experiments.round10_sr_adv.run_all >/tmp/causal_fabric_round10_sr_adv.log
+python3 -m experiments.round10_qm_adv.run_all >/tmp/causal_fabric_round10_qm_adv.log
+python3 -m experiments.round10_spec_adv.run_all >/tmp/causal_fabric_round10_spec_adv.log
+CMDS
+
   python3 tools/verify_manifests.py
   python3 tools/build_claims.py
 }

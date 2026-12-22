@@ -225,6 +225,24 @@ python3 -m experiments.round11_sim_intrinsic_adv.run_all >/tmp/causal_fabric_rou
 python3 -m experiments.round11_spec_adv.run_all >/tmp/causal_fabric_round11_spec_adv.log
 CMDS
 
+  # ---- Round 12: iterated particle-ontology closure, sustained horizon, conservation, criteria
+  run_batch <<'CMDS'
+python3 -m experiments.round12_closure_model.run_all >/tmp/causal_fabric_round12_closure_model.log
+python3 -m experiments.round12_rule110_closure.run_all >/tmp/causal_fabric_round12_rule110_closure.log
+python3 -m experiments.round12_panel_closure.run_all >/tmp/causal_fabric_round12_panel_closure.log
+python3 -m experiments.round12_bench.run_all >/tmp/causal_fabric_round12_bench.log
+CMDS
+  run_batch <<'CMDS'
+python3 -m experiments.round12_sustained.run_all >/tmp/causal_fabric_round12_sustained.log
+python3 -m experiments.round12_conserved_bridge.run_all >/tmp/causal_fabric_round12_conserved_bridge.log
+python3 -m experiments.round12_cybernetic.run_all >/tmp/causal_fabric_round12_cybernetic.log
+python3 -m experiments.round12_hierarchy.run_all >/tmp/causal_fabric_round12_hierarchy.log
+CMDS
+  run_batch <<'CMDS'
+python3 -m experiments.round12_adv.run_all >/tmp/causal_fabric_round12_adv.log
+python3 -m experiments.round12_spec_adv.run_all >/tmp/causal_fabric_round12_spec_adv.log
+CMDS
+
   # ---- Round 13: reference-free domains, morphisms, closure/chemistry, identifiability
   run_batch <<'CMDS'
 python3 -m experiments.round13_refdom_formalism.run_all >/tmp/causal_fabric_round13_refdom_formalism.log

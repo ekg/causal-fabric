@@ -39,3 +39,12 @@ Stage A dispatched (8 concurrent workers, prompts `/tmp/round12_prompts/`): `rul
 Stage B (to dispatch after Stage-A merge): `closure-adv`, `spec-adv`.
 
 Integration checklist: merge lanes; verify manifests and claims; add `Round12` Lake target (41+ jobs, lean-closure); extend `tools/reproduce.sh --full` with Round-12 waves; write `report_round12.md`; update `GOAL_SPEC.md` G7, `ASSUMPTIONS.md`, `COUNTEREXAMPLES.md`, `REFINEMENT.md`, `STATUS.md`, `README.md`, `notes/coordinator_round12.md`; run `bash tools/reproduce.sh --quick` (0 failures); push `origin/main`; complete the 8 Round-12 tasks with evidence and complete the goal.
+
+## Integration progress (Stage A/B merged; Stage C dispatched)
+
+- Stage A+B lanes merged: closure-model, bench, rule110-closure, panel-closure, lean-closure, source-audit, conservation-bridge, cybernetic-criterion, hierarchy-growth, sustained-long-horizon (completed from recovered partial work; branch patch applied and finalized with `run_all.py`, notes, claims, manifest, tests; commit `3f21341`).
+- `round12_sustained` final certificates: Rule-54 36-entry regenerative collision certificate + N=48000 T=10000 single-prelude-collision trajectory (direct prefix t≤300, 213 rows outside window 0 mismatches; spot 1000/5000/10000); Rule-110 544-entry table audit (resolved outcomes ≤1 outgoing species), 10-species sample, and N=1120 seven-domain collision-free recurrence `X_{t+4}=shift_{-2}X_t` verified t≤2000 and spot T=100000 (0 collisions). Explicit obstruction: no ≥2-collision periodic schedule in either construction.
+- Lake: added `[[lean_lib]] Round12` and restored `Round10`/`Round12` in `defaultTargets`; `lake build` 49 jobs; `tests/test_round12_lean.py` 3 passed.
+- `tools/reproduce.sh --full` extended with Round-12 Stage A (closure_model, rule110_closure, panel_closure, bench), Stage B (sustained, conserved_bridge, cybernetic, hierarchy), Stage C (adv, spec_adv) waves.
+- Stage C adversarial lanes dispatched in isolated worktrees (workflow `b719c242-9637-4195-b9e8-1d9198daf74a`: `round12-closure-adv`, `round12-spec-adv`).
+- Drafted `report_round12.md` and updated `GOAL_SPEC.md` (G7), `ASSUMPTIONS.md`, `COUNTEREXAMPLES.md`, `REFINEMENT.md` (R18–R20); final STATUS/README/report adversarial section/quick-run counts pending Stage C merge.

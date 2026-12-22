@@ -1,0 +1,111 @@
+{
+  "command": "python3 -m experiments.round14_panel_org.run_all",
+  "lane": "round14_panel_org",
+  "owner": "round14-panel-org",
+  "parameters": {
+    "background_policy": {
+      "backgrounds_scan_max": 8,
+      "enumeration": "all words with minimal spatial period p; exact F_R(w) = shift_s(w); canonical spatial rotation; deduplicated",
+      "family": "pure-shift backgrounds over p <= p_max",
+      "scan_order": "ascending (p, canonical_word)",
+      "selection_score_maximized": "(velocity_class_count, species_count, -p, lexicographically smaller canonical word)"
+    },
+    "caps": {
+      "algebraic": {
+        "elementary_len_max": 2,
+        "max_rounds": 4,
+        "word_len_max": 4
+      },
+      "background": {
+        "backgrounds_scan_max": 8,
+        "order": "ascending (p, canonical_word)",
+        "p_max": 14,
+        "pure_shift_only": true
+      },
+      "dynamic_closure": {
+        "max_pairs_per_round": 200,
+        "max_rounds": 2,
+        "min_checks": 5,
+        "pair_horizon": 24,
+        "pair_margin": 20,
+        "pair_separation": 18,
+        "q_max": 8,
+        "ring_width_min": 128,
+        "width_max": 16
+      },
+      "organization": {
+        "horizon": 30,
+        "perturbation_radius": 1,
+        "recovery_horizon": 20,
+        "recruit_horizon": 20,
+        "reproduction_horizon": 30,
+        "resource_distances": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "ring_width_min": 128
+      },
+      "species_scan": {
+        "horizon": 24,
+        "min_checks": 6,
+        "q_max": 8,
+        "ring_width_min": 128,
+        "seed_len_max": 4,
+        "span_max": 14,
+        "t0_max": 12
+      }
+    },
+    "input_provenance": {
+      "round11_collisions": {
+        "path": "experiments/round11_collisions/data/results.json",
+        "sha256": "4cd1bf1530e7d86575ef5f0234bcbd16c8203a7379ada38b2e6d38f5b3b34ccf"
+      },
+      "round11_rule110_catalog": {
+        "path": "experiments/round11_rule110_catalog/data/results.json",
+        "sha256": "703593824e60494a85243857de4c2d44532ffee9ced1e47f48ad33f2ef0d4891"
+      },
+      "round12_closure_model": {
+        "path": "experiments/round12_closure_model/data/results.json",
+        "sha256": "69961d93000549f50bb2910dc4fc14e50f2df69bd497e66e4dec90de9b6888bb"
+      },
+      "round12_panel_closure": {
+        "path": "experiments/round12_panel_closure/data/results.json",
+        "sha256": "bb5753fb985794c154404104efd3227b8aa0977666ec1d0c5cf2e293acd009f6"
+      },
+      "round13_closure_chemistry": {
+        "path": "experiments/round13_closure_chemistry/data/results.json",
+        "sha256": "9a68b88c09d4c6becc900b27fac5b82084e9367d31af1807f2f8d8e35183376c"
+      }
+    },
+    "panel": [
+      110,
+      54,
+      184,
+      30,
+      45,
+      22,
+      90,
+      0,
+      255,
+      170,
+      204,
+      60,
+      102
+    ]
+  },
+  "results_bytes": 251713,
+  "results_file": "data/results.json",
+  "results_sha256": "d35c09c2414cd69cc06b5a1902a1f81caf765277d2df80d0dbb287b71c02eec9",
+  "round": 14,
+  "source_sha256": {
+    "experiments/round14_panel_org/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/round14_panel_org/claims.tsv": "1ca9b575f5357589b65a69cf04ea91785c149380e68791a55e308b8e600fbcc8",
+    "experiments/round14_panel_org/core.py": "1998ed49068071ee51ea3e0ad22a138a4cc563869860b3753e4084502008880b",
+    "experiments/round14_panel_org/notes.md": "f2a32ee4da1e9371c5681007f7dd6ebdaee323d6bd9c2dd32775b8c5f8bfeae7",
+    "experiments/round14_panel_org/run_all.py": "9c5e7355e580374ac037fcd29defb8f14fe9a95a5661a88cbf7b5d0fa2384472",
+    "tests/test_round14_panel_org.py": "654a8689bc2b485dedfad70692a426f1cc04a1629c8179cd5a6a302f1fc7cd1b"
+  },
+  "test_command": "python3 -m pytest -q tests/test_round14_panel_org.py"
+}

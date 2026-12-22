@@ -5,7 +5,8 @@ Autonomous mathematical and computational research on the structure, cost, and o
 ## Read first
 
 - **`GOAL_SPEC.md`**, **`ASSUMPTIONS.md`**, **`COUNTEREXAMPLES.md`** — Cadence-lean-style goal interrogation, assumption census, and counterexample ledgers (protocol adapted from `~/cadence-lean/spec-interrogation/TEMPLATE.md`).
-- **`report_round8.md`** — latest Round-8 selected frontier theorem: conditional parity-hardness/lower bound for arbitrary-SLP additive Rules 60/90/102, with independent adversarial and source-novelty audits and synthesis.
+- **`report_round9.md`** — latest Round-9 synthesis: additive finite-horizon boundary-transducer renormalization-group rank/composition theorem, constructive object discovery (Rules 184, 54, 110), scale/frame/geometry/natural-boundary results, adversarial replication and source novelty audit.
+- **`report_round8.md`** — Round-8 selected frontier theorem: conditional parity-hardness/lower bound for arbitrary-SLP additive Rules 60/90/102, with independent adversarial and source-novelty audits and synthesis.
 - **`report_round7.md`** — Round-7/7B clock-free interface theory, compressed spacetime prediction, nonlinear structural classes, hardness boundaries, and synthesis.
 - **`report_round6.md`** — Round-6 frontier theorems and counterexamples.
 - **`report_round5.md`** — Round-5/5B account: amortized shared-program economics, temporally correlated boundary processes, hierarchical/grammar-compressed spacetime computation, compact predictors, port partitions, approximation, unknown environments, lower bounds, causal/stochastic, library caching, grammar inference and incompressibility.
@@ -14,7 +15,7 @@ Autonomous mathematical and computational research on the structure, cost, and o
 - **`report.md`** — Round 1–2 calibration, tensor geometry, frames, transducers, composition, and causal baselines.
 - **`ROUND3_BRIEF.md`** and **`LANE_BOARD_ROUND3.md`** — Round-3 program and lane ownership.
 - **`sources.md`** — source-audited theorem ledger and preprint/formalization caveats; full entries in `sources/`.
-- **`claims.tsv`** — integrated claim ledger (1462 rows; labels: proved, independently reproduced, numerically supported, conjectural, refuted).
+- **`claims.tsv`** — integrated claim ledger (1750 rows; 288 from Round 9; labels: proved, independently reproduced, numerically supported, conjectural, refuted).
 - **`BRIEF.md`** and **`context.md`** — full research brief and canonical conventions.
 
 ## Quick reproduction
@@ -28,7 +29,7 @@ python3 -m pytest -q tests
 python3 tools/verify_manifests.py
 ```
 
-`--quick` runs the supplied calibration seed, the full integrated test suite (1173 tests at the Round-8 checkpoint), the Lean build including the new `Round8` target (29 jobs), and SHA-256 checks of committed data manifests.
+`--quick` runs the supplied calibration seed, the full integrated test suite (1410 tests at the Round-9 checkpoint), the Lean build including the `Round8` and `Round9` targets (33 jobs), and SHA-256 checks of committed data manifests (142 Round-9 hashes plus all prior manifests).
 
 ## Full reproduction
 
@@ -50,7 +51,8 @@ This regenerates all experiment outputs/manifests, reruns the ring atlas, frame 
 - `experiments/composition/` — gluing witnesses, exact/distributional coarse-graining.
 - `experiments/adversarial/` — independent replication and Round-2 witness/port-bundling checks.
 - `experiments/frames/` — frame/wiring ablation and nonfactorized-gap search.
-- `proofs/lean/` — Lean 4 algebraic certificates (no Mathlib).
+- `experiments/round9_*` — Round-9 boundary-transducer CRG lanes (`renorm_model`, `renorm_compose`, `renorm_additive`, `renorm_nonlinear`, `renorm_frame`, `renorm_horizon`, `renorm_bench`, `renorm_geometry`, `renorm_natural_boundaries`, `renorm_selfsimilar`, `renorm_spec_adv`, `renorm_adv`, `coord_horizon`), object-discovery lanes (`object_theory`, `object_rule110`, `object_rule184`, `object_rule54`, `object_intervention`, `object_adv`) with manifests and exact certificates.
+- `proofs/lean/` — Lean 4 algebraic certificates (no Mathlib), including `Round9.lean` (30 theorems: behavioral quotient/minimality, composition, time-shift/blocking, identifiability negative).
 - `tests/` — integrated exact/numerical tests and Round-2 cross-checks.
 - `tools/` — claim-ledger merger, manifest verifier, reproduction driver; Round-8 certificate: `experiments/round8_additive_bounds/proof_certificate.json`.
 - `sources/` — structured source audit files and lane-4 claim ledger.
@@ -58,6 +60,8 @@ This regenerates all experiment outputs/manifests, reruns the ring atlas, frame 
 
 ## Central findings (short)
 
+- **Round 9 frontier (additive boundary-transducer CRG):** proved all-scale rank theorem `r(w,T)=min(w,(a+c)T+2)` for all 16 affine GF(2) radius-one ECA block transducers (open port, current-edge output, all rows); `2^r` quotient classes; submultiplicativity and strict compose→minimize compression iff `beta=(a+c)T+2<w1+w2`; dyadic regime classification H1–H4 with cost units separated; Frobenius self-similarity H5 weak proved / strong partial/open. Independently replicated (`renorm-adv`, `renorm-spec-adv`); source audit `partially_novel` at most.
+- **Round 9 object discovery:** constructive bounded discovery of persistent moving objects with exact moving-region boundary-transducer certificates and sensors/actuators/memory/environment for Rule 184 (`10` particle, q=3), Rule 54 (ether glider, q=4), Rule 110 (ether p=14,s=10; glider velocity 2/3, minimal window 7, temporal period 3, displacement 2); adversarial alternative boundaries/speeds/frames and negative controls; independent replication `object-adv`/`object-intervention`.
 - **Round 8 selected frontier (target A):** fixed additive binary radius-one Rules 60/90/102 on arbitrary SLP-compressed rows with binary `T` are parity-P-hard under `P != parity-P` (certificate `R8-A-RULE60-90-102-OPHARD`); canonical-dyadic SLPs remain polynomial and Rule 150/105 remain open.
 - Rules 90 and 102 at \(t=1\) have identical grouped party-cut spectra but exact tensor ranks 4 versus 7; Rule 170 is locally equivalent to the \(2\times2\) matrix-multiplication tensor.
 - At \(t=2^k\), party cuts remain flat of log-rank \(2t\) and output entropy is \(2t\), but Rule 90 and Rule 102 differ by an output block shift \(S^t\). Free output translations/reflections collapse the gap; charging nearest-neighbor wiring makes it model-dependent.

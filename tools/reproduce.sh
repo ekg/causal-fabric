@@ -108,6 +108,7 @@ run_full() {
   python3 -m experiments.round9_renorm_nonlinear.run_all >/tmp/causal_fabric_round9_renorm_nonlinear.log
   python3 -m experiments.round9_renorm_frame.run_all >/tmp/causal_fabric_round9_renorm_frame.log
   python3 -m experiments.round9_object_theory.run_all >/tmp/causal_fabric_round9_object_theory.log
+  python3 -m experiments.round9_object_rule110.run_all >/tmp/causal_fabric_round9_object_rule110.log
   python3 -m experiments.round9_object_rule184.run_all >/tmp/causal_fabric_round9_object_rule184.log
   python3 -m experiments.round9_renorm_bench.run_all >/tmp/causal_fabric_round9_renorm_bench.log
   python3 -m experiments.round9_renorm_horizon.run_all >/tmp/causal_fabric_round9_renorm_horizon.log

@@ -53,3 +53,13 @@ Prompt files: `/tmp/round9_prompts2/<lane>.md`.
 Wave 2 (to dispatch after wave 1 returns): `renorm-selfsimilar`, `object-rule54`, `object-intervention`, `renorm-spec-adv`, `renorm-adv`, `object-adv`.
 
 Integration checklist: merge lane branches; re-run every lane `run_all` + pytest in the integrated tree; verify manifests (`verify_round9`); reconcile model conventions; `build_claims.py`; add `Round9` Lake target if Lean lane delivered; update reproduce.sh full; update GOAL_SPEC/ASSUMPTIONS/COUNTEREXAMPLES/REFINEMENT/STATUS/README/report_round9.md; run `bash tools/reproduce.sh --quick`; commit + push `origin/main`; complete goal tasks in order with evidence.
+
+## Final Round-9 integration (this session)
+
+All 20 lanes completed and merged onto `main` (14 wave-1 + 6 wave-2): `renorm-model`, `renorm-compose`, `renorm-additive`, `renorm-nonlinear`, `renorm-frame`, `object-theory`, `object-rule110`, `object-rule184`, `source-audit`, `lean-renorm`, `renorm-bench`, `renorm-horizon`, `renorm-geometry`, `renorm-natural-boundaries`, `renorm-selfsimilar`, `object-rule54`, `object-intervention`, `renorm-spec-adv`, `renorm-adv`, `object-adv`.
+
+Integration actions: merged 20 lane branches as merge commits; added `Round9` Lake target (`proofs/lean/lakefile.toml`); `tools/build_claims.py` retains Round-9 prefixes (20 ledgers; 1750 integrated claims, 288 Round-9); `tools/verify_manifests.py` verifies 19 Round-9 manifests / 142 Round-9 hashes; `tools/reproduce.sh --full` includes all 19 experiment lane reruns; additive proof Case-2 orientation erratum fixed in `round9_renorm_additive/notes.md` with updated manifest hash; wrote `report_round9.md`; updated `GOAL_SPEC.md` (G4), `ASSUMPTIONS.md` (E1–E7), `COUNTEREXAMPLES.md`, `REFINEMENT.md` (R10–R11), `STATUS.md`, `README.md`.
+
+Selected frontier: additive finite-horizon boundary-transducer rank theorem `r(w,T)=min(w,(a+c)T+2)` (proved + independently replicated), compose→minimize strict-compression criterion (`beta<w`), dyadic H1–H4 regime table, Frobenius/H5 weak vs strong split; constructive Rule-184/54/110 moving-region certificates with sensor/actuator/memory/environment extraction and adversarial comparison; source novelty `partially_novel` at most.
+
+Final verification command: `bash tools/reproduce.sh --quick` (seed, full pytest, Lake build, manifests) — run after this commit.

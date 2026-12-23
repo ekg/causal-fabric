@@ -1,0 +1,48 @@
+{
+  "command": "python3 -m experiments.round16_adv.run_all",
+  "lane": "round16_adv",
+  "notes": "Round-16 Stage-C C1 tensor-adv independent adversarial audit; stdlib-only audit core; target JSON/TSV/Lean parsed as data with SHA-256 provenance; exact integer/Fraction/GF(2) arithmetic only.",
+  "owner": "round16-tensor-adv",
+  "parameters": {
+    "audit_checks": 122,
+    "ca_modular_screens": "N=3 T=2, N=4 T=1, causal cone T=2 all 256 rules",
+    "cut_kernel_exact_n_max": 7,
+    "eca_snf_atlas_caps": {
+      "N3_t": [
+        1,
+        2,
+        3
+      ],
+      "N4_t": [
+        1
+      ],
+      "rules": "all 256"
+    },
+    "local_h_orbit_n_max": 6,
+    "quadratic_rank_primes": [
+      2,
+      3,
+      5,
+      7,
+      11
+    ],
+    "subspace_enumeration_n_max": 6,
+    "threshold_scan_d_max": 64,
+    "verdict_claim_count": 173,
+    "w_family_d_max": 8
+  },
+  "results_bytes": 154229,
+  "results_file": "data/results.json",
+  "results_sha256": "6ef906ed806c35f3d5e8a5f56e262b2f0a9d92d1f296a38ce68a20ef3457d02d",
+  "round": 16,
+  "source_sha256": {
+    "experiments/round16_adv/__init__.py": "6596db46a49d3a925ef3d325bca74872d0a93ae954794bd52efdfc67e6b9ce58",
+    "experiments/round16_adv/claims.tsv": "e530350129be7399f0a4dc7402397d4586f732f9fd30d72cfccb773838841804",
+    "experiments/round16_adv/core.py": "943db62025180e0b23ea44825c946879847ca2d2f585990639788df17ea664c6",
+    "experiments/round16_adv/notes.md": "00220c5224258922a4984b8098af6204b1fbe97b5fc0eada7b834a66e95c390d",
+    "experiments/round16_adv/run_all.py": "0f9153b8e7e0c4b38fa30fd4ed331b15ff231f35758293a3dcb7807f8de7e78e",
+    "tests/test_round16_adv.py": "03df2a0f010694ee7dca1efd73cb8cc713cb2f46ad2f70b6a2cd518f5014ace1"
+  },
+  "stage": "C",
+  "test_command": "python3 -m pytest -q tests/test_round16_adv.py"
+}

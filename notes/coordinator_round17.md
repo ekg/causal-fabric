@@ -190,3 +190,16 @@ laboratory; complete/correct Round 16 first.
   5 qualified, current citation/provenance clean, 0 refuted). Final quick:
   2,877 tests/229 files, Lake 65, 70 R16 + 166 R17 hashes/22 manifests, claims
   3671 total/396 R17 (310/44/34/8).
+
+- Wave-3 merged and audited: `round17_balanced_adv` (12 claims; scoped flat
+  quantum evaluation; U2^4 crossing-upper refutation preserved as R17BALADV-12;
+  class K; reductions; T1/T2 ratio), `round17_spectral_adv2` (10 claims;
+  maximal-rank all-theta, non-laminar upper no-go, support/grouping/D4Q8/T_lq),
+  `round17_minfty_adv` (13 claims; M∞ rank mass/U_d/tensor-power non-invariance/
+  entropy transfer/Rθ monotonicity/single-copy/determination), `round17_ca_level5`
+  (11 claims; L5 spread/wire, causal bridge B1-B5, Rule150 table, B-factorizable
+  no-go, bounded censuses), and independent `round17_wave3_audit` (12 claims,
+  32 checks 0 failures; 46 claims post-remediation 29 replicated/16 qualified/
+  1 historical refuted R17BALADV-12/0 underdetermined; 11 primary sources).
+  Final quick: 2956 tests/234 files, Lake 65, 70 R16 + 205 R17 hashes/27
+  manifests, claims 3729 total/454 R17 (356/49/39/10).

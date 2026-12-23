@@ -387,18 +387,18 @@ schedule at `3a8f6e5`), Round-11 (`mxyrp0b8-bk4d2n`), Round-10
 
 ## Verification checkpoint
 
-- Final Round-17 quick verification: **2,877 passed across 229 test
+- Final Round-17 quick verification: **2,956 passed across 234 test
   files, 0 failures** with `REPRO_JOBS=16`; Lake build **65 jobs** (including
-  `Round17`); manifests verified (**70 Round-16 hashes**, **166 Round-17
-  hashes** across 22 Round-17 manifests).
+  `Round17`); manifests verified (**70 Round-16 hashes**, **205 Round-17
+  hashes** across 27 Round-17 manifests).
 - Round-16 correction re-verification: `python3 -m pytest -q
   tests/test_round16_*.py` **166 passed**; `python3 tools/verify_manifests.py`
   **70 Round-16 hashes**; `claims.tsv` Round-16 **210** (161 proved, 26
   conjectural, 14 independently reproduced, 9 refuted).
-- `claims.tsv`: **3671 integrated claims, 396 Round-17** (310 proved, 34
-  conjectural, 44 independently reproduced, 8 refuted), 24 Round-17 claim
-  files (including openai, spectral, regular, fourparty, both new audits,
-  source and Lean).
+- `claims.tsv`: **3729 integrated claims, 454 Round-17** (356 proved, 49
+  independently reproduced, 39 conjectural, 10 refuted), 29 Round-17 claim
+  files (including Wave-3 balanced_adv, spectral_adv2, minfty_adv, ca_level5,
+  wave3_audit, source and Lean).
 - Reports/manuscript: `report_round17.md` §6 (post-repair adversarial 94
   checks 0 failures / 216-claim ledger 100/75/0/41; spec-adv 243 checks 0
   failures / 20 claims / 0 contract violations / 2 hygiene records /
@@ -410,8 +410,8 @@ schedule at `3a8f6e5`), Round-11 (`mxyrp0b8-bk4d2n`), Round-10
   clean after final commit.
 
 - **Round-17 higherdim/audit2 update:** all-dimensional Conjecture F theorem and
-  fresh independent adversarial/spec audit (`round17_audit2`) to be finalized
-  after lane merge; D_2 local-filtering caveat and exact entropy vs price gap
+  independent adversarial/spec audit (`round17_audit2`) finalized with 97 checks
+  0 failures; D_2 local-filtering caveat and exact entropy vs price gap
   identities are recorded.
 
 - **Round-17 realization/conditional balanced update (`round17_realize`):** every
@@ -426,3 +426,5 @@ schedule at `3a8f6e5`), Round-11 (`mxyrp0b8-bk4d2n`), Round-10
 - **Round-17 direct source/spectral/regular/fourparty research:** `round17_openai` direct primary PDFs/LaTeX/Lean provenance + theorem map: source `P_E` existential non-canonical, flat law conditional on unverified Theorem 1.2, d=2/d=3 underdetermined, d>=25 conditional ordinary-sum threshold only; `round17_spectral`: CVZ/support/edge blindness on balanced tripartite pairs, edge gamma rigidity, diagonal-pair separator criterion Q~<d or R~>d, interpolation/boundary/graph-tensor T_lq obstructions; `round17_regular`: compact M^∞ + entropy scaling + complete bipartite classification + strict enlargement, D4/Q8 exact LU equivalence over Q(√2,i), OA/AME rank16/QF20/7, additive-CA QF no-go + Rule150 depth; `round17_fourparty`: connected balanced all-n>=4 matched-B family T1_m/T2_m (flat cuts, concise, exact rank 2^{n−1} vs >=2^{n−1}+1, restriction-incomparable, laminar-blind; controlled Bell lift; no geometric-price separation).
 
 - **Audits finalized:** `round17_fourparty_audit` follow-up 16 exact checks 0 failures (all-n family, laminar blindness, D1–D4 resolved, D5 wording fixed, 0 refutations; novelty low/incremental; Houlberg prior caution); `round17_research_audit` 14 claims/63 checks 0 failures (26/26 primary artifact refetch, 58 quote windows, initial 37+6 ledger, nine qualifications fixed, post-remediation 38+5 and current citation/provenance scans clean, 0 refuted); `round17_adv` 94 checks 0 failures; `round17_spec_adv` 243 checks 0 failures; `round17_audit2` 97 checks 0 failures.
+
+- **Round-17 Wave-3 update:** `round17_balanced_adv` (12 claims; scoped flat quantum evaluation: lower E_theta all theta, upper E^theta laminar/noncrossing and maximal-rank all theta; prior all-theta crossing-upper formula refuted by exact U2^4 witness 5/4>1, preserved as R17BALADV-12; class K blindness; reductions; T1_m/T2_m ratio), `round17_spectral_adv2` (10 claims; maximal-rank all-theta, non-laminar upper non-spectral, support/grouping, D4/Q8 LU, T_lq, ALP 674<1586), `round17_minfty_adv` (13 claims; rank mass bound, U_d monotonicity, tensor-power non-invariance, entropy-point transfer, R_theta asymptotic monotonicity, single-copy monotonicity, asymptotic-restriction monotonicity open/conditional, determination scope), `round17_ca_level5` (11 claims; L5 model, all-N spread/wire, causal bridge B1-B5, Rule150 table, B-factorizable no-go, bounded circulant/nonlinear censuses), and independent `round17_wave3_audit` (12 claims, 32 checks 0 failures; 46 target claims post-remediation: 29 replicated, 16 replicated_with_qualification, 1 refuted historical R17BALADV-12; repaired R17BALADV-01 replicated; 11 primary sources). Final quick 2956 tests/234 files, 70 R16+205 R17 hashes/27 manifests, claims 3729/454 (356/49/39/10).

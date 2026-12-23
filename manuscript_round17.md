@@ -334,6 +334,59 @@ existential/non-canonical, flat law conditional on unverified Theorem 1.2,
 `d=2` interval `[1,2]`, `d=3` straddling bounds and `d≥25` as the conditional
 ordinary-sum threshold only.
 
+## 4quinque. Wave-3: flat quantum evaluation, M∞ monotonicity and CA Level V
+
+**Scoped flat quantum evaluation and refuted crossing-upper formula
+(`round17_balanced_adv`, `round17_spectral_adv2`).** For nonzero complex
+n-party tensors T,S with matched complete profile and every bipartition
+marginal flat rank `r_b`: every CVZ lower functional equals
+`E_theta=Σθ_b log2 r_b` for all θ including crossing; every upper functional
+equals the same for laminar/noncrossing θ (BCFLN Prop 3.2 + CVZ Thm 3.24) and
+for maximal-rank flat tensors for all θ including crossing (spectral_adv2
+Thm 2). The unqualified all-theta upper formula is **refuted** by
+`T=<2>_4=U_2^4`, `θ=(1/2,1/2)` on `AB|CD,BC|AD`: the ordered product
+`P^AB_(2,1,1)P^BC_(2,2)T^{⊗4}` is nonzero (support 16→36→384, norm² 1/4) and
+reverse is zero, so `E^θ≥5/4>1=Σθ_b log2 r_b` (R17BALADV-12; repaired
+R17BALADV-01). Constructive class K (cut ranks/gauge, lower quantum,
+groupings, singleton support, laminar T_lq points) is blind on matched flat
+pairs; OA/AME is maximal-rank flat so blind at all θ; D4/Q8 equal by exact
+LU; Δ4/M2 separator iff ω>2; Y3/U3 iff R~(U3)>3; T1_m/T2_m obeys
+`ξ(T1_m)/ξ(T2_m)=η_ξ(M2)/4^{a_ξ}`, hence ω=2 gives total spectral blindness.
+
+**Regularized regions (`round17_minfty_adv`).** `M∞` satisfies rank mass bound
+`μ_A([0,b])≤r_A b`; `U_d≲U_D ⇔ d≤D ⇔ M∞(U_d)⊆M∞(U_D)`;
+`M∞(U_2^{⊗2})=M∞(U_4)⊋M∞(U_2)` (tensor-power non-invariance, exact ε-filtered
+U4 charpolys vs mass bound); entropy-point transfer under S≲T; every
+`R_θ(T)=sup_{M∞}H_θ=sup_t (1/t)E_θ(T^{⊗t})` is asymptotically monotone;
+single-copy/degeneration monotonicity holds; set inclusion under asymptotic
+restriction remains open with a conditional reduction via
+arXiv:2503.22633v1 Thm 1.4/1.9 and ε_*∈M∞(M2) open; M∞ determines all R_θ
+(non-singleton included), equals CVZ singleton E_θ, all flat pairs have
+`R_θ=E_θ=Σθ_b log2 r_b`; n≥3 full determination remains conditional on
+quantum-simplex equality.
+
+**CA Level V (`round17_ca_level5`).** Declared L5 model on Z_N with axioms
+A1–A7 and exact costs; all-N additive spread/wire theorem
+`ρ(p_C)≤ΣR_s`, `Wire≥2N(ρ+τ)`, `τR≥ρ` uniform; causal bridge functional
+`C(T)=(D_1,V_1,K_1,W)` satisfies B1–B5 with exact Rule-150 separations
+(N=5 T1 vs2: (1,5,1,20) vs (2,10,4,30); N=7 T1 vs6: (1,7,1,28) vs
+(6,42,36,56)) and honest ties (N=7 T2 vs5 W=42 both). B-factorizable and
+cut-determined/CVZ prices are matched on matched-profile CA pairs (scoped
+no-go); circulant census N≤7 (class counts 4,8,16,27,58,107; all size-2
+classes code-duality pairs) and nonlinear scans N≤3/N≤4 are bounded exact
+certificates; no non-cut-det price separator or static-to-causal bridge is
+claimed.
+
+**Independent Wave-3 audit (`round17_wave3_audit`).** 12 claims, 32 checks
+0 failures, 11 primary sources; 46 target claims post-remediation = 29
+replicated, 16 qualified, 1 historical refuted (R17BALADV-12), 0
+underdetermined at claim level; exact recomputation of U2^4 projector
+witness (traces 45/40), catalogue/ranks/support/grouping/D4Q8/M∞/CA tables.
+Open: distinct-pair crossing-theta blindness underdetermined, asymptotic M∞
+set monotonicity, exotic spectral points, source P_E, non-B-factorizable CA
+price, irreducible 4-party separator.
+
+
 ## 5. Cut-incidence determination and `n=3` duality
 
 For shared-label products `T_w=⊗_S Δ_S(2)^{⊗w_S}` and cuts
@@ -479,10 +532,17 @@ all-dimensional Conjecture F), `round17_realize` (5 tests, 7 exact checks,
 all-n/laminar audit, D1-D4 resolved, D5 wording fixed),
 `round17_research_audit` (14 claims/19 tests, 63 checks, 0 failures; 26/26
 artifact refetch, nine qualifications fixed, post-remediation 38 confirmed +
-5 qualified, 0 refuted), and `round17_audit2` (fresh independent
-adversarial/spec audit; see report §6). Full exact characteristic polynomials
+5 qualified, 0 refuted), `round17_balanced_adv` (12 claims/17 checks;
+scoped flat quantum evaluation + U2^4 refutation, class K, reductions,
+T1_m/T2_m ratio), `round17_spectral_adv2` (10 claims/12 checks; maximal-rank
+all-theta, non-laminar upper no-go, support/grouping/D4Q8/T_lq),
+`round17_minfty_adv` (13 claims/21 checks; M∞ monotonicity/non-invariance/
+determination), `round17_ca_level5` (11 claims; L5 spread/wire, causal bridge,
+Rule150 table, bounded censuses), `round17_wave3_audit` (12 claims, 32 checks
+0 failures; 46-claim post-remediation ledger 29/16/1/0), and `round17_audit2`
+(fresh independent adversarial/spec audit; see report §6). Full exact characteristic polynomials
 are committed for all 14 D4/Q8 cuts. Final verification:
-`bash tools/reproduce.sh --quick` 2,877 tests passed / 229 files, 0
-failures, Lake 65 jobs, 70 Round-16 + 166 Round-17 manifest hashes across 22
-manifests; claims 3671 total / 396 Round-17 (310 proved, 44 independently
-reproduced, 34 conjectural, 8 refuted).
+`bash tools/reproduce.sh --quick` 2,956 tests passed / 234 files, 0
+failures, Lake 65 jobs, 70 Round-16 + 205 Round-17 manifest hashes across 27
+manifests; claims 3729 total / 454 Round-17 (356 proved, 49 independently
+reproduced, 39 conjectural, 10 refuted).

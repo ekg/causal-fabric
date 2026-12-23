@@ -293,6 +293,35 @@ geometric-price separator is proved. In detail:**
     cosine-transform machinery prior; all candidate claims scoped `prior` or
     `partially novel at most`; no broad novelty claim.
 
+   **Wave-3 balanced/spectral/M∞/CA progress and independent audit
+   (`round17_balanced_adv`, `round17_spectral_adv2`, `round17_minfty_adv`,
+   `round17_ca_level5`, `round17_wave3_audit`):** for matched all-cuts-flat
+   pairs, every CVZ lower quantum functional satisfies
+   `E_theta=sum_b theta_b log2 r_b` for all theta (crossing included); every
+   upper functional equals the same for laminar/noncrossing theta and for
+   maximal-rank flat tensors all theta including crossing. The unqualified
+   all-theta crossing-upper value formula is **refuted** by the exact U2^4
+   crossing witness `E^theta>=5/4>1` (ordered product nonzero, reverse zero;
+   CVZ fixed-order product; preserved as R17BALADV-12; repaired R17BALADV-01
+   replicated). Constructive class K (lower quantum, cut ranks/gauge,
+   groupings, singleton support, laminar T_lq) is blind on matched flat pairs;
+   Δ4/M2 separator iff ω>2, Y3/U3 iff R~(U3)>3; the connected T1_m/T2_m family
+   obeys `xi(T1_m)/xi(T2_m)=eta_xi(M2)/4^{a_xi}`, so ω=2 implies total
+   spectral blindness for all m; OA/AME maximal-rank flat is blind to all
+   quantum functionals at all theta; GL/balance boundary has D2/U2 gap 32>27.
+   M∞ gains a rank mass bound, exact U_d monotonicity, tensor-power
+   non-invariance `M∞(U2^2)=M∞(U4)⊋M∞(U2)`, entropy-point transfer,
+   asymptotic monotonicity of every R_theta, single-copy/degeneration
+   monotonicity, and an open/conditional asymptotic-restriction reduction.
+   CA Level V gains the L5 model, all-N additive spread/wire theorem, causal
+   bridge functional B1–B5, exact Rule-150 resource table/ties, B-factorizable
+   no-go and bounded circulant N≤7/nonlinear N≤4 censuses. The independent
+   Wave-3 audit has 32 checks 0 failures over 46 target claims post-remediation
+   (29 replicated, 16 qualified, 1 historical refutation R17BALADV-12; 0
+   underdetermined at claim level) and verifies 11 primary sources. No
+   unconditional balanced geometric-price separation or new spectral point
+   separating the flat pairs is claimed.
+
 ## 2. Worked examples
 
 **(a) Conjecture F and the convex-union support identity.** For
@@ -347,7 +376,11 @@ spectra with different tensor rank exist at local dimension 3.
   incomparable, laminar-blind); D4/Q8 exact LU collapse, OA/AME rank16/QF
   20/7, M^∞ properties/bipartite classification; additive-CA complete-spectrum matroid-connectivity theorem,
   infinite code-duality family and Rule-150 depth separation; primary-source
-  priority audit; Round-16 correction matrix applied.
+  priority audit; Round-16 correction matrix applied. Wave-3 adds scoped
+  flat quantum evaluation plus preserved crossing-upper refutation, class-K
+  blindness, exact reductions/T1_m ratio, M∞ monotonicity/non-invariance
+  theorems and L5 CA spread/wire/causal bridge results, all independently
+  audited (32 checks 0 failures; 46 claims 29/16/1/0).
 - **Honest limitations/sustained failure:** the universal geometric-price
   determination statement is **unconditionally refuted within the declared
   finite-metric GP1–GP8 axiom class** by `D_2/U_2` and `P_theta`; the
@@ -383,6 +416,24 @@ spectra with different tensor rank exist at local dimension 3.
 
 ## 4. Deepest counterexamples and obstructions
 
+- **Crossing-upper flat formula refuted (Wave-3, R17BALADV-12):** for
+  `T=<2>_4=U_2^4` (all 7 cuts flat rank2, balanced), crossing
+  `theta=(1/2,1/2)` on `AB|CD,BC|AD` gives
+  `P^AB_(2,1,1)P^BC_(2,2)T^{tensor4}≠0` (support 16→36→384, norm² 1/4),
+  reverse order 0, hence `E^theta≥5/4>1=sum theta_b log2 r_b`. Non-laminar
+  upper quantum functionals are order-dependent and not spectral points;
+  lower all-theta, upper laminar/noncrossing, and maximal-rank all-theta
+  equalities remain valid.
+- **Tensor-power non-invariance of `M∞` (`round17_minfty_adv`):**
+  `M∞(U_2^{⊗2})=M∞(U_4)⊋M∞(U_2)`; all-cuts `δ_{1/3}` is an `ε→0` filtered
+  `U_4` limit with exact charpolys `(x−1/(3+ε²))³(x−ε²/(3+ε²))`, while rank
+  mass bound `μ([0,2/5])≤(4/5)^t<1` excludes it from `M∞(U_2)`. Naive
+  tensor-power transfer is invalid.
+- **CA Level-V resource separation/no-go (`round17_ca_level5`):** Rule-150
+  matched-spectrum pairs at N=5 (T=1 vs2) have exact `C(T)=(1,5,1,20)` vs
+  `(2,10,4,30)`; N=7 T=1 vs6 gives `(1,7,1,28)` vs `(6,42,36,56)`; ties at
+  N=7 T=2 vs5 (`W=42` both) preserved; B-factorizable/cut-determined prices
+  are matched, so any causal bridge must depend on presentation beyond `B`.
 - **Unconditional full-spectrum counterexample `D_2/U_2`:** `B(D_2)=B(U_2)`
   (`diag(1,2)`, spectrum `{1/3,2/3}`, charpoly `x²−x+2/9`), tensor ranks
   `2` vs `3` (slice-space determinant `−β²`), `D_2∼GHZ_3`; uniform CVZ
@@ -631,6 +682,25 @@ checks; offline on committed snapshots plus a live 2026-12-23 refetch):
   determination, universal spectral-point separator, CA static-to-causal bridge.
 
 
+### C6. Independent Wave-3 audit (`round17_wave3_audit`)
+
+Fresh non-importing audit of the four Wave-3 lanes (12 claims, 32 checks 0
+failures), 11 primary sources verified (CVZ, SDW, ALP, BCFLN, VZ, Alman-Li,
+arXiv:2503.22633v1 and CA sources), exact recomputations of catalogue/rank/
+projector/support/grouping/D4Q8/M∞/CA tables. Critical adjudication:
+R17BALADV-01's original all-theta crossing-upper claim and R17SPEC2-03 cannot
+coexist; independent U2^4 projector certificate confirms `E^theta≥5/4>1`.
+Target remediation rewrote R17BALADV-01 to the scoped theorem, preserved the
+false statement as R17BALADV-12, excluded crossing upper points from K,
+scoped SDW to singleton leg weightings, labeled rank-sum scans, added manifest
+claim_count=12, and updated the open ledger. Post-remediation ledger over 46
+claims: 29 replicated, 16 replicated_with_qualification, 1 refuted historical
+(R17BALADV-12), 0 underdetermined at claim level; repaired R17BALADV-01
+replicated. Remaining open risks: distinct-pair crossing-theta blindness
+underdetermined; epsilon_*∈M∞(M2) and M∞ equality open; external 2026
+preprints unrefereed; CA N>7 sampled/tie cost coordinate-specific.
+
+
 ## 7. Open map and next decisive experiments
 
 - **P1 central separation:** the universal statement is already refuted
@@ -644,16 +714,20 @@ checks; offline on committed snapshots plus a live 2026-12-23 refetch):
 - **P2 actual threshold:** determine exact first `d` with `H_E(Y_d)>H_E(U_d)`
   at unit equilateral placement, including `d=2,3`; improve ordinary-sum bound
   or prove tightness; compute/ bound `H_E(U_3)` exactly inside `[1,3.377]`.
-- **P3 filtered regions:** `round17_regular` establishes compactness,
-  entropy scaling, bipartite classification and strict enlargement of `M^∞`;
-  still characterize full `M(T)` beyond one-body moment polytope, resolve
-  `p_4`/preprint dependency, and prove/refute whether equality of regularized
-  `M(T)` determines all Strassen/CVZ spectral points for n≥3.
+- **P3 filtered regions:** `round17_regular` + `round17_minfty_adv` establish
+  compactness, entropy scaling, bipartite classification, strict enlargement,
+  rank mass bound, U_d monotonicity, tensor-power non-invariance, entropy-point
+  transfer and asymptotic monotonicity of every R_theta; still open:
+  asymptotic-restriction monotonicity of M∞ as a set inclusion, full `M(T)`
+  beyond moment polytope, epsilon_* membership, and n≥3 universal spectral
+  determination.
 - **P4 balanced/isospectral 4+:** `round17_fourparty` gives connected balanced
   n≥4 matched-B exact rank/restriction separation (controlled Bell lift);
   `round17_regular` proves exact LU equivalence of D4/Q8; still find a
   balanced pair with geometric-price or non-T_lq spectral-point separation,
-  and resolve twisted cocycles/AME(5,2) SLOCC invariants.
+  and resolve twisted cocycles/AME(5,2) SLOCC invariants. Wave-3 adds class-K
+  blindness and maximal-rank all-theta blindness (OA/AME), plus preserved U2^4
+  crossing-upper refutation.
 - **P5 stabilizer/GIT:** prove general-field cut-rank rigidity beyond n≤6 /
   GF(3) n=4; settle perfect-tensor price equality; extend cut-collapse to CSS/
   graph/CSS-matroid classes outside qubit stabilizer.
@@ -669,10 +743,11 @@ checks; offline on committed snapshots plus a live 2026-12-23 refetch):
 - **P8 inverse geometry:** cyclic/2D-grid cut-LP attainability; general-n
   tree/star/double-star achievability; spatial dimension/interaction-range/
   congestion/spacetime-volume lower bounds; causal bridge for code tensors.
-- **P9 CA:** non-additive/non-stabilizer analytic infinite CA family with
-  matched complete spectra and differing geometric price or proved no-go;
-  extend λ-classification beyond n≤3; exact resource consequence in a declared
-  causal model.
+- **P9 CA:** `round17_ca_level5` gives the L5 model, all-N additive spread/wire
+  theorem, causal bridge B1–B5, Rule-150 exact values/ties, B-factorizable
+  no-go and bounded N≤7/N≤4 scans; still open: non-B-factorizable admissible
+  geometric-price separator, nonlinear N≥5 matched pairs, general-N circulant
+  class rigidity, nonuniform wire-bound attainment.
 - **P10 Conjecture F higher dimensions (resolved, `round17_higherdim`):**
   prove/refute is settled affirmatively for all `n≥2` under A1,A2,A5,TB+HL/A6
   via signed-support representation, cosine/Funk injectivity on even measures
@@ -692,13 +767,12 @@ checks; offline on committed snapshots plus a live 2026-12-23 refetch):
   kernel-checked theorems + private helpers, no sorry/admit, import
   `Contextual` only, 4 tests, Lake `Round17` target added, 65 jobs total).
 - Final integrated verification: `bash tools/reproduce.sh --quick` →
-  **2,877 passed across 229 test files, 0 failures**; Lake build **65
+  **2,956 passed across 234 test files, 0 failures**; Lake build **65
   jobs** (including `Round17`); manifests verified (**70 Round-16 hashes**,
-  **166 Round-17 hashes** across 22 Round-17 manifests).
-- `claims.tsv`: **3671 integrated claims, 396 Round-17** (310 proved, 44
-  independently reproduced, 34 conjectural, 8 refuted), 24 Round-17 claim
-  files (including openai, spectral, regular, fourparty, both new audits,
-  source and Lean).
+  **205 Round-17 hashes** across 27 Round-17 manifests).
+- `claims.tsv`: **3729 integrated claims, 454 Round-17** (356 proved, 49
+  independently reproduced, 39 conjectural, 10 refuted), 29 Round-17 claim
+  files (including Wave-3 four research lanes + wave3_audit, source and Lean).
 - Standalone manuscript: `manuscript_round17.md` (surviving proofs,
   dependencies, counterexamples, reproducible-artifact pointers).
 - All central exact certificates (Fraction/GF(2)/GF(3)/cyclotomic/Lean)

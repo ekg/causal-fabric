@@ -214,6 +214,24 @@ def _cut_rows(T, dims, A):
     return {r: row for r, row in rows.items() if any(v != 0 for v in row.values())}
 
 
+def charpoly_fraction(M):
+    """Exact monic characteristic polynomial coefficients of a square matrix
+    over Fractions by the Faddeev-LeVerrier algorithm (descending powers)."""
+    n = len(M)
+    if n == 0:
+        return [F(1)]
+    # c[0] = 1; B = I; for k=1..n: c_k = -tr(A B_{k-1})/k; B_k = A B_{k-1}+c_k I
+    coeffs = [F(1)]
+    B = [[F(1) if i == j else F(0) for j in range(n)] for i in range(n)]
+    for k in range(1, n + 1):
+        AB = [[sum(M[i][t] * B[t][j] for t in range(n)) for j in range(n)] for i in range(n)]
+        tr = sum(AB[i][i] for i in range(n))
+        ck = -tr / F(k)
+        coeffs.append(ck)
+        B = [[AB[i][j] + (ck if i == j else F(0)) for j in range(n)] for i in range(n)]
+    return coeffs
+
+
 def cut_spectrum(T, dims, A) -> Dict[str, object]:
     """Exact rank, flatness, nonzero eigenvalue and zero count for cut A|A^c.
 
@@ -231,7 +249,9 @@ def cut_spectrum(T, dims, A) -> Dict[str, object]:
     norm = sum(F(val) * F(val) for val in T.values())
     if not keys:
         return {"rank": 0, "flat": True, "zeros": dimA, "dim_A": dimA,
-                "row_count": 0, "nonzero_eigenvalue": None, "norm": str(norm)}
+                "row_count": 0, "nonzero_eigenvalue": None, "norm": str(norm),
+                "charpoly": ["1"] + ["0"] * dimA,
+                "charpoly_degree": dimA, "charpoly_zero_multiplicity": dimA}
     # group identical rows with their multiplicities (preserves rank and nonzero
     # spectrum: full Gram is P G' P^T, nonzero eigenvalues equal those of G' D)
     grouped: Dict[Tuple, List[object]] = {}
@@ -275,15 +295,27 @@ def cut_spectrum(T, dims, A) -> Dict[str, object]:
         if not flat:
             break
     eig = F(tr, rank * den) / norm if flat else None
+    # Full characteristic polynomial of the normalized reduced state:
+    # x^{dimA-rank} * charpoly((G' D)/norm), exact rational coefficients.
+    Kq = [[F(K[i][j], den) for j in range(s)] for i in range(s)]
+    cp_support = charpoly_fraction(Kq)
+    cp_norm = [cp_support[k] / (norm ** k) for k in range(len(cp_support))]
+    zeros = dimA - rank
+    # K has size s and already contains its own s-rank zero roots; the full
+    # dimA x dimA Gram adds dimA-s further zero roots.
+    cp_full = cp_norm + [F(0)] * (dimA - s)
     return {
         "rank": rank,
         "flat": flat,
-        "zeros": dimA - rank,
+        "zeros": zeros,
         "dim_A": dimA,
         "row_count": len(keys),
         "distinct_rows": s,
         "nonzero_eigenvalue": str(eig) if eig is not None else None,
         "norm": str(norm),
+        "charpoly": [str(x) for x in cp_full],
+        "charpoly_degree": dimA,
+        "charpoly_zero_multiplicity": zeros,
     }
 
 

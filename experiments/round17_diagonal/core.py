@@ -1169,7 +1169,7 @@ def local_filtering_audit(ds):
             "spectrum_is_uniform_1_over_d": flat_iff_3,
             "balanced_rho_equals_I_over_d": flat_iff_3,
             "note": "U_d and D_d both balanced iff d=3; then D_3=sqrt(2)Y_3 is GHZ_3 "
-                    "and U_3 is W_3, both with marginals I_3/3.",
+                    "and U_3 is cw_2 (3-qutrit; not the three-qubit W state), both with marginals I_3/3.",
         }
 
     return {
@@ -1576,7 +1576,7 @@ def threshold_investigation(ds, dmax=64):
         "open_questions": [
             "actual Euclidean-price separation threshold for U_d vs Y_d/D_d (at least "
             "d=3, at most d=25; sufficient bound proves all d>=25);",
-            "balanced d=3 pair (Y_3=GHZ_3 vs U_3=W_3): decide H_E(U_3) < or = H_E(Y_3);",
+            "balanced d=3 pair (Y_3=GHZ_3 vs U_3=cw_2): decide H_E(U_3) < or = H_E(Y_3);",
             "attainability of U_d <= Phi_{d-2} (potential threshold 23) and full "
             "characterization of local restrictions reducing the upper bound below d;",
             "whether every full-rank labeled triple of spectra is realized on the "

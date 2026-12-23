@@ -546,5 +546,59 @@ theorem complete_labeled_partitions_four :
     (2 : Nat) ^ 4 - 2 = 14 ∧ ((2 : Nat) ^ 4 - 2) / 2 = 7 := by
   decide
 
+/-! ## 12. Minimum-support-function identity for convex unions -/
+
+/-- Abstract minimum-support-function identity: if for every direction the
+support function of a convex union K = A ∪ B is `h_K = max h_A h_B` and that
+of the intersection D = A ∩ B is `h_D = min h_A h_B`, then
+`h_A + h_B = h_K + h_D` pointwise.  This is the exact algebraic core of the
+convex-union valuation step used in the Conjecture F triangulation argument. -/
+theorem support_union_min_identity (α : Type) (hA hB hK hD : α → Rat)
+    (hK_eq : ∀ w, hK w = max (hA w) (hB w))
+    (hD_eq : ∀ w, hD w = min (hA w) (hB w)) (w : α) :
+    hA w + hB w = hK w + hD w := by
+  rw [hK_eq w, hD_eq w]
+  by_cases h : hA w ≤ hB w <;> simp [Rat.max_def, Rat.min_def, h] <;> grind
+
+/-- Integer planar point for the explicit convex-union support instance. -/
+structure Vec2I where
+  x : Int
+  y : Int
+deriving DecidableEq
+
+namespace Vec2I
+def dot (u v : Vec2I) : Int := u.x * v.x + u.y * v.y
+end Vec2I
+
+def triSuppI (p q r : Vec2I) (w : Vec2I) : Int :=
+  max (max (Vec2I.dot p w) (Vec2I.dot q w)) (Vec2I.dot r w)
+
+def segSuppI (p q : Vec2I) (w : Vec2I) : Int :=
+  max (Vec2I.dot p w) (Vec2I.dot q w)
+
+def sqI0 : Vec2I := ⟨0, 0⟩
+def sqI1 : Vec2I := ⟨1, 0⟩
+def sqI2 : Vec2I := ⟨1, 1⟩
+def sqI3 : Vec2I := ⟨0, 1⟩
+
+/-- Concrete convex-union support identity for the unit square split along
+the diagonal (0,0)-(1,1) into triangles A = conv{(0,0),(1,0),(1,1)},
+B = conv{(0,0),(1,1),(0,1)} with D = conv{(0,0),(1,1)}; checked in four
+integer directions (east, north, northeast, and mixed). -/
+theorem square_split_support_identity :
+    (triSuppI sqI0 sqI1 sqI2 ⟨1, 0⟩ + triSuppI sqI0 sqI2 sqI3 ⟨1, 0⟩ =
+      max (Vec2I.dot sqI1 ⟨1, 0⟩) (max (Vec2I.dot sqI3 ⟨1, 0⟩) (Vec2I.dot sqI2 ⟨1, 0⟩)) +
+        segSuppI sqI0 sqI2 ⟨1, 0⟩) ∧
+    (triSuppI sqI0 sqI1 sqI2 ⟨0, 1⟩ + triSuppI sqI0 sqI2 sqI3 ⟨0, 1⟩ =
+      max (Vec2I.dot sqI1 ⟨0, 1⟩) (max (Vec2I.dot sqI3 ⟨0, 1⟩) (Vec2I.dot sqI2 ⟨0, 1⟩)) +
+        segSuppI sqI0 sqI2 ⟨0, 1⟩) ∧
+    (triSuppI sqI0 sqI1 sqI2 ⟨1, 1⟩ + triSuppI sqI0 sqI2 sqI3 ⟨1, 1⟩ =
+      max (Vec2I.dot sqI1 ⟨1, 1⟩) (max (Vec2I.dot sqI3 ⟨1, 1⟩) (Vec2I.dot sqI2 ⟨1, 1⟩)) +
+        segSuppI sqI0 sqI2 ⟨1, 1⟩) ∧
+    (triSuppI sqI0 sqI1 sqI2 ⟨-1, 2⟩ + triSuppI sqI0 sqI2 sqI3 ⟨-1, 2⟩ =
+      max (Vec2I.dot sqI1 ⟨-1, 2⟩) (max (Vec2I.dot sqI3 ⟨-1, 2⟩) (Vec2I.dot sqI2 ⟨-1, 2⟩)) +
+        segSuppI sqI0 sqI2 ⟨-1, 2⟩) := by
+  decide
+
 end Round17
 end ContextualProofs

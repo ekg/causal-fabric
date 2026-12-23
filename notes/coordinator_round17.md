@@ -90,9 +90,10 @@ laboratory; complete/correct Round 16 first.
   (all cuts single-party vs rest). `Y_3` has tensor rank 3 (diagonal
   lower bound flattening rank 3 + 3-term expression); `U_3=cw_2` has known
   tensor rank `q+2=4` (must be independently proven/verified). Hence a
-  balanced pair with identical complete bipartition spectra and different
-  tensor rank/restriction orbit exists already at `d=3` (Level I intrinsic
-  structural separation), without local-filtering loophole; geometric-price
+  balanced pair with identical complete bipartition spectra and different exact tensor rank
+  `R_C=3` vs `4` and restriction orbit exists already at `d=3` (Level I
+  intrinsic structural separation), without local-filtering loophole; border/
+  asymptotic-rank/subrank differences carry cited dependencies; geometric-price
   separation at d=3 remains open. Reconcile with `cw`, `balanced`, `diagonal`,
   `adv`.
 

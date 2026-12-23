@@ -32,7 +32,7 @@ on the unverified source Euclidean Theorem 1.1, `H_E(Y_d)=H_E(D_d)=(3/2)log2 d`
 and `H_E(U_d) <= (1/2)log2(27(d-1)^2)`; strict separation follows for **all
 d>=25** (the exact threshold of the sufficient inequality `d^3>27(d-1)^2`), while
 the **actual separation threshold is OPEN** (d in `{2,...,24}` undecided; d=3 is
-the balanced GHZ_3-vs-W_3 open case). `U_d` is **not** GL-local equivalent to
+the balanced GHZ_3-vs-U_3=cw_2 open case; note U_2 is the three-qubit W state while U_3 is 3-qutrit cw_2). `U_d` is **not** GL-local equivalent to
 `Y_d`: its A-slice space has at most one rank-1 line (d=2) or none (d>=3), and
 `R(U_d)>=d+1>d=R(Y_d)`. The construction is exactly the local-filtering loophole:
 bipartition (Schmidt) spectra are **not** GL-local invariant, whereas prices are;
@@ -261,7 +261,7 @@ on each GL-local orbit**. Prices are functions of the orbit; `B` is not.
 - **Balanced target:** `rho_i=I/d` at every party iff the spectrum is flat
   `1/d`. For `U_d,D_d` this happens **iff d=3** (exact check: `1/3=1/d` and
   `2/(3(d-1))=1/d` iff `d=3`). At `d=3`, `D_3=sqrt(2)Y_3` is `GHZ_3` and `U_3`
-  is `W_3`; both are balanced and `B`-identical, and the price separation is
+  is `U_3=cw_2` (3-qutrit; not the three-qubit W state `W_3`, which is local-X equivalent to `U_2`); both `Y_3` and `U_3` are balanced and `B`-identical, and the price separation is
   **open** (`H_E(Y_3)=(3/2)log2 3`, `H_E(U_3)` in `[1, (3/2)log2 3 + 1]`). For
   `d>=4` the pair is unbalanced, so the construction does not answer the
   balanced target for `d>=4`.
@@ -354,7 +354,7 @@ separation established.
   strict separation for all `d>=25`; `F_S(U_2)<=2` and all closure bounds;
   tensor-power price gap.
 - **Open:** actual first threshold (at least d=3, at most d=25);
-  balanced d=3 GHZ_3 vs W_3; attainability `U_d<=Phi_{d-2}`; full spectrum-shape
+  balanced d=3 GHZ_3 vs U_3=cw_2 (3-qutrit; not the 3-qubit W state); attainability `U_d<=Phi_{d-2}`; full spectrum-shape
   characterization for unequal labeled triples; 4-party/AME analogues.
 
 ---

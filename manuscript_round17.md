@@ -18,7 +18,9 @@ tripartite family `D_d/U_d` with identical complete labeled profiles and local
 `d≥25` while showing why the literal problem is distorted by the
 local-filtering gauge; (iii) an unconditional balanced `d=3` structural
 separation `Y_3` vs `U_3=cw_2` with identical complete spectra and maximally
-mixed marginals but different exact rank/border rank/single-copy subrank;
+mixed marginals and unconditional exact tensor-rank difference (border rank,
+asymptotic rank and single-copy subrank carry the cited dependencies declared
+in CW04/07/09/10);
 (iv) a cut-incidence determination dichotomy and `n=3` convex duality showing
 exactly which shared-label additive prices are visible to `B`; (v) a qubit
 stabilizer cut-collapse theorem and exhaustive `n≤6` graph-state certificates;
@@ -127,10 +129,11 @@ Euclidean framework but is not an intrinsic separation.
 **Theorem 4.1.** `Y_3` and `U_3=cw_2` are both balanced
 (`ρ_i=I_3/3`), have an identical complete labeled bipartition profile
 `(1/3,1/3,1/3)` on all cuts (and equal entropy `log_2 3`), yet are not locally
-`GL`-equivalent: `R_C(Y_3)=3` while `R_C(U_3)=4`. Moreover `U_3` has border
-rank `4` and single-copy subrank `2`, whereas `Y_3` has border rank `3` and
-subrank `3`; under the cited `CHL` border-rank theorem, asymptotic ranks are
-`3` vs `4`.
+`GL`-equivalent: `R_C(Y_3)=3` while `R_C(U_3)=4` (unconditional). Border
+rank `4` for `U_3` uses an explicit degeneration plus the cited lower-bound
+theorem, and single-copy subrank `2` vs `3` is recorded in CW10; under the
+cited `CHL` border-rank theorem, asymptotic ranks are `3` vs `4`
+(conditional).
 
 *Proof of `R_C(U_3)=4`.* The slices of `U_3` with respect to the first party
 are `M_0=diag(0,1,1)`, `M_1=E_{01}+E_{10}`, `M_2=E_{02}+E_{20}`. A general
@@ -224,9 +227,11 @@ the minimal radius-one CA depth differs (`T` vs `d(N)−T`; unwrapped regime
 `T_{R,N,2^k}=⊗_a T_{R,m,1}`, and the frame-depth identity
 `P_{90}^{(2^k)}=S^{2^k}P_{102}^{(2^{k+1})}` holds for all `N,k`.
 
-**Obstruction.** In the additive ring-CA class `B` is equivalent to `λ`, and
-Round-16 cut-collapse implies that matched complete spectra force matched
-cut-collapse prices. No CA pair with matched complete spectra and different
+**Obstruction (scoped).** In the additive ring-CA class `B` is equivalent to
+`λ`; every price factoring through the labeled cut-rank profile (in particular
+cut-collapse prices on shared-label products, all reversible CA tensors
+included) is matched on matched-spectrum pairs. This does not assert the same
+for every admissible additive geometric price; that remains open. No CA pair with matched complete spectra and different
 geometric price exists in this lane; the Rule-150 family separates realization
 geometry/depth only. The GF(2)/Q field-rank witnesses (Rule 110 causal cone
 `T=2`: `rank_Q=5`, `rank_GF2=4`; Rule 22 ring `N=4,T=2`: `rank_Q=9`,
@@ -277,6 +282,10 @@ obstruction), `round17_diagonal` (D_d/U_d, GL, threshold), `round17_balanced`
 (cut-LP/geometry/resources), `round17_ca` (CA spectra/duality/depth),
 `sources/round17_*` (primary-source/priority audit), `proofs/lean/Round17.lean`
 (41 public kernel-checked theorems, no sorry/admit), `round17_adv` (94 checks,
-0 failures), `round17_spec_adv` (243 checks, 0 failures). Final verification:
+0 failures), `round17_spec_adv` (243 checks, 0 failures). The Lean file includes
+`support_union_min_identity` and `square_split_support_identity` formalizing
+the minimum-support convex-union identity (abstract Rat form and concrete
+integer square-split instance); full exact characteristic polynomials are
+committed for all 14 D4/Q8 cuts. Final verification:
 `bash tools/reproduce.sh --quick` 2,723 tests passed / 218 files, 0 failures,
 Lake 65 jobs, 70 Round-16 + 85 Round-17 manifest hashes.

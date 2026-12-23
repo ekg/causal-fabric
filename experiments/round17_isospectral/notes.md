@@ -399,3 +399,16 @@ re-checks of the group spectra, cyclic Fourier identity, OA spectra, LU
 invariant values, twisted family, and 3-to-4 obstruction. Bounded exact
 computations are certificates only; no asymptotic or all-`n` statement is
 promoted from them.
+
+
+## Exact characteristic-polynomial certificate for D4/Q8 (remediation)
+
+`cut_spectrum` now commits the full monic characteristic polynomial
+`charpoly` (descending coefficients, exact Fractions) of the normalized
+reduced state on every one of the 14 labeled cuts for every group tensor,
+computed by exact Faddeev–LeVerrier on the distinct-row Gram matrix and
+multiplying by the appropriate zero-root factor. For the non-flat crossing cut
+`{0,2}|{1,3}` of `D4` and `Q8`, both full degree-64 polynomials are identical
+(leading `1`, trace coefficient `-1`, zero multiplicity 44); all 14 cut
+polynomials agree pairwise. This replaces the earlier weaker rank/trace/flatness
+comparison with an exact full-spectrum certificate.

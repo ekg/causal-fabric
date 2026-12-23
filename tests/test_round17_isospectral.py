@@ -189,6 +189,28 @@ def test_group_tensors_and_indecomposability(results):
     assert gt["abelian_vs_nonabelian_labelled_equal"] == {"D4": False, "Q8": False}
 
 
+def test_d4_q8_full_characteristic_polynomials(results):
+    groups = results["group_tensors"]["groups"]
+    pd = groups["D4"]["labelled_profile"]
+    pq = groups["Q8"]["labelled_profile"]
+    assert len(pd) == len(pq) == 14
+    for label in pd:
+        cd, cq = pd[label]["charpoly"], pq[label]["charpoly"]
+        assert cd == cq, label
+        assert len(cd) == pd[label]["charpoly_degree"] + 1
+        assert len(cd) == pd[label]["dim_A"] + 1
+        assert cd[0] == "1"
+        assert int(pd[label]["charpoly_zero_multiplicity"]) == pd[label]["zeros"]
+        assert cd[-pd[label]["zeros"]:] == ["0"] * pd[label]["zeros"] if pd[label]["zeros"] else True
+    cross = pd["0,2"]
+    assert cross["rank"] == 20 and cross["flat"] is False
+    assert cross["charpoly_degree"] == 64
+    assert cross["charpoly_zero_multiplicity"] == 44
+    assert cross["charpoly"][-44:] == ["0"] * 44
+    # trace coefficient: -sum eigenvalues = -1
+    assert cross["charpoly"][1] == "-1"
+
+
 def test_abelian_group_tensor_all_cuts_flat_rank8():
     d, m, inv = core.group_z8()
     T = core.group_tensor_4(m, inv, d)

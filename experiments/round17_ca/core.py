@@ -1669,13 +1669,14 @@ def obstruction_register_section() -> dict:
                 "id": "O1",
                 "kind": "proved obstruction",
                 "content": (
-                    "No additive ring-CA isospectral pair can be separated by any "
-                    "function of the complete labeled bipartition spectra: B "
-                    "determines and is determined by the labeled connectivity "
-                    "function lambda (R17CA-01).  Matched complete labeled "
-                    "spectra therefore force matched cut-collapse geometric "
-                    "prices on all shared-label products (Round-16 matched-cut "
-                    "obstruction), including all reversible CA tensors."
+                    "B determines and is determined by the labeled connectivity "
+                    "function lambda (R17CA-01). Any geometric price factoring "
+                    "through the labeled cut-rank profile (in particular cut-collapse "
+                    "prices on all shared-label products, including all reversible CA "
+                    "tensors) is therefore matched on matched-spectrum pairs. This "
+                    "does NOT assert that every admissible geometric price factors "
+                    "through lambda: the general additive-price separation remains "
+                    "open (R17CA-16(iii))."
                 ),
             },
             {

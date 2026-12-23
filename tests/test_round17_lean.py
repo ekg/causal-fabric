@@ -29,7 +29,7 @@ LAKEFILE = LEAN_DIR / "lakefile.toml"
 CLAIMS = LEAN_DIR / "round17" / "claims.tsv"
 NOTES = LEAN_DIR / "round17" / "notes.md"
 
-EXPECTED_THEOREM_COUNT = 41
+EXPECTED_THEOREM_COUNT = 43
 
 MAIN_THEOREMS = [
     "ContextualProofs.Round17.scalar_zonotope_support_identity",
@@ -73,6 +73,8 @@ MAIN_THEOREMS = [
     "ContextualProofs.Round17.code_duality_connectivity_identity",
     "ContextualProofs.Round17.local_filter_vs_orthogonal_certificate",
     "ContextualProofs.Round17.complete_labeled_partitions_four",
+    "ContextualProofs.Round17.support_union_min_identity",
+    "ContextualProofs.Round17.square_split_support_identity",
 ]
 
 CLAIM_COLUMNS = [

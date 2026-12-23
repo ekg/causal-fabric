@@ -204,7 +204,7 @@ unitary phases: `GHZ_3`. ∎
 
 Let `Δ_3 = Σ_{j=0}^2 |jjj>`, `A_3 = Σ_{σ∈S_3} sgn(σ)|σ(0)σ(1)σ(2)>` (the
 3×3×3 alternating / 3×3 determinant tensor), and
-`U_3 = W_3(d=3) = Σ_{j=1}^2 (|0,j,j>+|j,0,j>+|j,j,0>)` (the Round-16 `U_d`
+`U_3 = cw_2 = Σ_{j=1}^2 (|0,j,j>+|j,0,j>+|j,j,0>)` (3-qutrit little Coppersmith–Winograd state; this is NOT the three-qubit W state, which is `U_2`; the Round-16 `U_d`
 family at `d = 3`).
 
 **Theorem 4.** `Δ_3`, `U_3`, `A_3` are all balanced and have **identical

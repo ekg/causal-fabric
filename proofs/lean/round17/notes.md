@@ -7,7 +7,7 @@ coordinator adds the Lake target after review).
 
 Build environment: Lean **4.37.1** (commit `6be762c4573d467cf3159beda61a8e74cc269a36`),
 Lake 5.0.0, `import Contextual` only, no Mathlib, no `sorry`, no `admit`, no
-custom axioms. The file is deliberately compact (about 550 lines) and compiles
+custom axioms. The file is deliberately compact (about 610 lines) and compiles
 with `lake env lean Round17.lean` in seconds after `lake build Contextual`.
 
 ## 0. Build, inventory, tests
@@ -17,7 +17,7 @@ cd proofs/lean && lake build Contextual && lake env lean Round17.lean
 cd ../.. && python3 -m pytest -q tests/test_round17_lean.py
 ```
 
-* Public theorem declarations (exact probe inventory): **41**.
+* Public theorem declarations (exact probe inventory): **43**.
 * Private helper theorems/defs: `rat_sq`, `rat_cube`,
   `cube_lt_cube_of_nonneg`, `cube_le_cube_of_nonneg_le`, `rat_sq_zero`,
   `sumFin_fin_one`, `rankLE_one_minor_zero`; structures/defs `Vec2`, `Vec3`-free
@@ -28,10 +28,10 @@ cd ../.. && python3 -m pytest -q tests/test_round17_lean.py
   are only `propext`, `Classical.choice`, `Quot.sound` (or none), never
   `sorryAx`.
 * `tests/test_round17_lean.py` checks: build, no Mathlib/Std/sorry/admit,
-  exact 41-name inventory, axiom footprint, claims.tsv 9-column schema and
+  exact 43-name inventory, axiom footprint, claims.tsv 9-column schema and
   coverage of all theorem names.
 
-## 1. Public theorem inventory (exact count: 41)
+## 1. Public theorem inventory (exact count: 43)
 
 **Conjecture F planar/algebraic core (15):**
 `scalar_zonotope_support_identity`, `scalar_oriented_support_identity`,
@@ -150,3 +150,18 @@ with 15 rows, all `status=proved`, `owner=round17-lean`, `round=17`, and
 evidence lists every public theorem name.  Claim 15 records the inventory and
 explicit non-formalized scope.  No experimental lane manifest is created by
 this lane (not an owned path).
+
+
+## 3. Minimum-support-function identity formalization (remediation addition)
+
+`support_union_min_identity` formalizes the abstract minimum-support identity
+used in the convex-union valuation step: for any direction space `α` and
+`Rat`-valued functions `hA hB hK hD` satisfying `hK w = max (hA w) (hB w)` and
+`hD w = min (hA w) (hB w)`, one has `hA w + hB w = hK w + hD w`. This is the
+exact algebraic core of `h_A+h_B=h_K+h_D`; the identification of support
+functions of a convex union/intersection with pointwise max/min is stated as
+the hypothesis (general compact-convex analytic geometry is not formalized).
+`square_split_support_identity` verifies the concrete finite unit-square
+convex-union support identity for the diagonal split in four integer
+directions by `decide`. These additions close the previous Lean gap at the
+algebraic-identity level while retaining the analytic scope limitation.

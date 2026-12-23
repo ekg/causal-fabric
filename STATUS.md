@@ -311,8 +311,9 @@ schedule at `3a8f6e5`), Round-11 (`mxyrp0b8-bk4d2n`), Round-10
   tests/38 checks; `round17_isospectral` 16/13/40; `round17_cw` 15/18/300):
   balanced 3-qubit no-go (all LU GHZ_3); balanced d=3 `Y_3`/`U_3=cw_2` and
   `Δ_3,U_3,A_3` have identical complete profiles `(1/3,1/3,1/3)` but
-  unconditional rank/border/asymptotic-rank/single-copy-subrank separations
-  (`R_C(U_3)=4` via Q(i) decomposition + slice-space obstruction vs 3;
+  unconditional exact tensor-rank separation `R_C(Y_3)=3` vs `R_C(U_3)=4`
+  (Q(i) decomposition + slice-space obstruction; border/asymptotic-rank/single-copy
+  subrank differences subject to cited dependencies CW04/07/09/10;
   `4≤R(U_3)≤6`, `R(A_3)=5`; quantum functionals all 3); `M(U_4)≠M(M_2)` via
   conditional 2025 witness `p_4`, conditional `ω>2` spectral-point
   equivalence; connected 4-party `D_4/Q_8` group tensors identical on all 14
@@ -354,8 +355,8 @@ schedule at `3a8f6e5`), Round-11 (`mxyrp0b8-bk4d2n`), Round-10
   valuation/difference-body/cosine-transform prior; verdict table scopes all
   candidate claims `prior` or `partially novel at most`; `d=25` actual-
   threshold and 3-qubit/Landsberg rank claims refuted; no broad novelty claim.
-- **Lean/source/audit (Wave 2):** `proofs/lean/Round17.lean` 41 public
-  kernel-checked theorems + private helpers, no sorry/admit, import
+- **Lean/source/audit (Wave 2):** `proofs/lean/Round17.lean` 43 public
+  kernel-checked theorems (including abstract minimum-support identity and explicit square-split instance) + private helpers, no sorry/admit, import
   `Contextual` only, 4 tests, Lake `Round17` target added (65 jobs total), `round17_adv` independent proof/counterexample audit and
   `round17_spec_adv` specification/schema audit (final counts report §6).
 

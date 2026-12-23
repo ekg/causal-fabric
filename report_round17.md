@@ -58,9 +58,11 @@ representatives survives. In detail:**
    (`ρ_i=I_3/3`) and have identical complete labeled bipartition spectra
    `(1/3,1/3,1/3)`, yet differ unconditionally in exact tensor rank
    (`R_C(Y_3)=3`, `R_C(U_3)=4` via an explicit `Q(i)` 4-term decomposition and
-   a self-contained slice-space rank-one-span lower bound), border rank
-   (`3` vs `4`), asymptotic rank (conditional on cited `CHL` border-rank
-   theorem: `3` vs `4`), and single-copy subrank (`3` vs `2`). Thus a balanced
+   a self-contained slice-space rank-one-span lower bound). Border rank
+   (`3` vs `4`; U3 upper by explicit degeneration, lower bound cited from
+   Bläser–Lysikov/Landsberg–Ottaviani), asymptotic rank (`3` vs `4`,
+   conditional on the cited CHL theorem), and single-copy subrank (`3` vs `2`,
+   per CW10) carry the declared dependencies in the CW ledger. Thus a balanced
    intrinsic **Level I structural separation** exists without local filtering;
    singleton support/quantum functionals, entropies and flattening ranks all
    agree. No balanced geometric-price separation is proved: at `d=3`,
@@ -371,8 +373,8 @@ consistent; 16-entry discrepancy register post-repair: 3 `consistent`, 13
 with `original_verdict` and `post_repair_resolution`); 52-entry verdict ledger:
 25 `consistent`, 27 `consistent_with_declared_scope`, 0 needs, 0 conflict;
 prohibited/unconditional/targeted-overclaim/broad-novelty scans 26/63/15/2
-hits all 0 unresolved; Lean inventory: Round17 present, 41 theorem keyword
-count, 0 sorry/admit, Lake Round17 target; Round16 45 theorems, 0 sorry;
+hits all 0 unresolved; Lean inventory: Round17 present, 43 theorem keyword
+count (incl. minimum-support identity and square-split instance), 0 sorry/admit, Lake Round17 target; Round16 45 theorems, 0 sorry;
 Round16 claim counts 210 (161/26/14/9); all manifests/claims/headers/source
 refs verified. Original findings repaired at integration: stale provenance
 28→0, inverse caps 12/6/36/5→128/8/64/8 with observed maxima 127/7/64/6 and 0
@@ -380,7 +382,12 @@ violations, balanced U_4→Delta_4 symbol collision removed, source Conjecture-F
 stale hits 6→0, CW/stabilizer source coverage missing→[], support-cone witness
 corrected with outside-cone g_n, diagonal/balanced/inverse/CA notation fixes,
 Lean17 merged, determinism tests grouped sequentially. Final spec-adv tests
-15 passed.
+15 passed. Post-rejection remediation: added Lean formalization of the
+minimum-support identity (`support_union_min_identity`) and concrete square
+split instance (`square_split_support_identity`), committed full exact
+characteristic polynomials for all 14 D4/Q8 cuts, corrected U3/W3 and
+conditional-scope wording, and scoped CA O1 to cut-determined/cut-collapse
+prices.
 
 ## 7. Open map and next decisive experiments
 

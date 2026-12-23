@@ -180,6 +180,24 @@ def test_reconciliation_core_values(results):
     assert items["R18"]["recomputed"]["private_theorems"] == 11
     assert items["R19"]["status"] == "consistent"
     assert items["R19"]["recomputed"]["first_true_d"] == 25
+    assert items["R19"]["recomputed"]["reported_upper_bound_certificate_first_d"] == 25
+    assert items["R19"]["recomputed"]["separation_certificate"] == "ordinary_sum_upper_bound"
+    assert items["R19"]["recomputed"]["certified_d_range"] == "d>=25"
+    assert items["R19"]["recomputed"]["actual_price_threshold_status"] == "open"
+    assert "d=3" in items["R19"]["recomputed"]["reported_open_range"]
+
+
+def test_entropy_audit_round17_corrections(results):
+    ent = results["entropy_audit"]
+    assert ent["all_pass"] is True
+    assert ent["no_one_bit_U2_claim_found_in_round16_text"] is True
+    assert "U_2=(1/3,2/3)" in ent["corrected_d2_direction"]
+    assert "0.918295834" in ent["corrected_d2_direction"]
+    assert "27<32" in ent["corrected_d2_direction"]
+    assert ent["H_Y_d_symbolic"] == "log2 d"
+    assert ent["difference_sign_polynomial"] == "4 d^3 - 27 (d-1)^2 = (d-3)^2 (4d-3)"
+    assert ent["preserved_Delta4_M2_entropies_bits"] == [2, 2, 2]
+    assert ent["preserved_Y2_entropy_bits"] == 1
 
 
 def test_schema_and_manifest_integrity(results):

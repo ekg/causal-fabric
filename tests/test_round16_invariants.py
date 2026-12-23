@@ -110,7 +110,7 @@ def test_claims_schema_and_bounds():
 
 def test_results_schema_and_evidence_labels(results):
     for key in ("lane", "owner", "round", "evidence_conventions",
-                "theorem_statements", "fourier_abs_cos",
+                "theorem_statements", "classification_hypotheses_audit", "fourier_abs_cos",
                 "geometry_classification", "restriction_obstructions",
                 "caps", "provenance_sha256"):
         assert key in results
@@ -127,7 +127,18 @@ def test_results_schema_and_evidence_labels(results):
         assert ts[key]["label"] in ALLOWED_STATUS
     assert ts["Theorem_A_classification"]["label"] == "proved"
     assert ts["Theorem_B_refutation_of_A3_conjecture"]["label"] == "refuted"
-    assert ts["Conjecture_F_triple_bound_excludes_odd_modes"]["label"] == "conjectural"
+    assert ts["Conjecture_F_triple_bound_excludes_odd_modes"]["label"] == "proved"
+    assert "A6" in ts["Theorem_A_classification"]["hypotheses"]
+    assert "HL" in ts["Theorem_A_classification"]["hypotheses"]
+    assert "proof gap" in ts["Theorem_A_classification"]["hypotheses"]
+    conv = ts["Theorem_A_classification"]["converse_scope"]
+    assert "if and only if" in conv and "A6" in conv and "need not be monotone" in conv
+    f = ts["Conjecture_F_triple_bound_excludes_odd_modes"]
+    assert f["proof_steps"] == [
+        "F1_difference_body_segment_sum", "F2_perimeter_value", "F3_triangle_bound_equality",
+        "F4_convex_union_valuation", "F5_triangulation_induction", "F6_hausdorff_extension",
+    ]
+    assert "not a zonotope" in f["scope_note"] or "not a zonotope" in f["statement"].lower()
 
 
 def test_run_all_is_deterministic_and_matches_committed_json():
@@ -393,12 +404,39 @@ def test_theorem_statements_and_conjecture_evidence(results):
     assert "159/25" in ts["Theorem_B_refutation_of_A3_conjecture"]["statement"]
     assert "M_2" in ts["Theorem_D_restriction_profile_obstruction"]["statement"]
     assert "W-state" in ts["Theorem_D_restriction_profile_obstruction"]["statement"]
-    assert ts["Conjecture_F_triple_bound_excludes_odd_modes"]["label"] == "conjectural"
+    assert ts["Conjecture_F_triple_bound_excludes_odd_modes"]["label"] == "proved"
+    assert "F1" in ts["Conjecture_F_triple_bound_excludes_odd_modes"]["statement"]
+    assert "supporting evidence only" in ts["Conjecture_F_triple_bound_excludes_odd_modes"]["statement"]
+    assert "abstract convex-geometry" in ts["Conjecture_F_triple_bound_excludes_odd_modes"]["statement"]
     sec = results["geometry_classification"]
     assert sec["triangle_odd_harmonics"][0]["C_m"] == "18/25"
     assert sec["triangle_odd_harmonics"][0]["S_m"] == "-24/25"
     assert sec["all_odd_harmonics_nonzero_up_to_11"] is True
     assert all(r["nonzero_pair"] for r in sec["triangle_odd_harmonics"])
+
+
+def test_classification_hypotheses_and_converse_witness(results):
+    audit = results["classification_hypotheses_audit"]
+    assert audit["all_exact_witnesses_ok"] is True
+    mu9 = audit["mu_9_counterexample"]
+    assert mu9["density_at_cos3theta_minus_1"] == "-17/2"
+    assert mu9["f_9_345"] == "312/25"
+    assert mu9["f_9_reflected"] == "-12/25"
+    assert mu9["segment_value_0_3_4"] == "5"
+    assert mu9["satisfies_A1_A2_A3_A4_A5_HL_but_not_A6"] is True
+    cone = audit["A3_only_proof_gap_support_cone"]
+    assert [w["min_of_h_plus_h_second_derivative"] for w in cone] == [
+        "5/4", "10/9", "26/25", "101/100", "10001/10000"]
+    assert all(w["is_support_function"] for w in cone)
+    # Independent recomputation from core exact geometry.
+    from fractions import Fraction
+    tri = core.PYTHAGOREAN_TRIANGLE
+    neg = [(-x, -y) for x, y in tri]
+    assert core.polygon_half_perimeter(tri) == 6
+    assert core.support_fourier(tri, 3, "cos") == Fraction(18, 25)
+    assert core.support_fourier(neg, 3, "cos") == Fraction(-18, 25)
+    assert 6 + 9 * Fraction(18, 25) == Fraction(312, 25)
+    assert 6 + 9 * Fraction(-18, 25) == Fraction(-12, 25)
 
 
 def test_rational_sqrt_guard_and_convex_hull_degeneracy():

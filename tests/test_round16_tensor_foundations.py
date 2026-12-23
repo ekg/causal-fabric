@@ -279,6 +279,12 @@ def test_arithmetic_tensor_geometry_and_adelic_examples():
     assert r["all_cut_ranks_equal_d"]
     assert r["little_cw_decomposition_terms_match"]
     assert r["first_separating_d_strict_price"] == 25
+    results = _results()
+    note = results["proof_gap_register"]
+    g10 = next(g for g in note if g["id"] == "G10")
+    assert "wire-upper-bound comparison inequality threshold d=25" in g10["label"]
+    assert "actual tensor-price threshold open" in g10["label"]
+    assert "2<=d<=24" in g10["consequence"] and "d=3" in g10["consequence"]
     assert r["price_comparison"]["24"]["P_U_strictly_below_w_Y"] is False
     assert r["price_comparison"]["25"]["P_U_strictly_below_w_Y"] is True
     assert r["price_comparison"]["25"]["27_times_(d-1)^2"] == 15552
@@ -326,3 +332,10 @@ def test_bounded_scope_and_no_overclaim():
     assert "unverified" in notes
     assert "conditional" in notes
     assert "not prove" in notes or "does not" in notes or "unformalized" in notes
+    # Corrected d=25 qualification and higher-dimensional difference-body obstruction.
+    assert "actual tensor-price separation threshold" in notes
+    assert "cuboctahedron" in notes
+    assert "not a zonotope" in notes
+    assert "planar proof is not claimed to extend" in notes
+    claims = (LANE / "claims.tsv").read_text(encoding="utf-8")
+    assert "actual tensor-price separation threshold" in claims

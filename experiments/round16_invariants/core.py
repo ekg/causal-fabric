@@ -3,12 +3,16 @@
 Main mathematical objects
 -------------------------
 1.  Planar convex-body functionals ``f`` on finite Euclidean charts satisfying
-    translation invariance, Minkowski additivity, positive homogeneity,
-    Hausdorff continuity and the segment law ``f([x,y]) = |x-y|``.
+    (A1) translation invariance, (A2) Minkowski additivity, (A5) segment law,
+    and either (A6) inclusion monotonicity or explicit sup-norm Lipschitz (HL)
+    on the support-function span (with bare (A3) Hausdorff continuity a proof
+    gap for the Riesz extension, not silently assumed).
     Theorem A classifies all such functionals as ``f(K) = int h_K dmu`` for a
-    unique signed Radon measure ``mu`` on S^1 with zero barycentre; the even
-    part is forced to be the uniform measure, the odd part is free, and
-    inclusion monotonicity is equivalent to ``mu >= 0``.
+    unique finite signed Radon measure ``mu`` on S^1 with zero barycentre; the
+    even part is forced to be the uniform measure, the odd part is free.
+    The converse yields A1,A2,A3,A4,A5+(HL) for any finite signed mu with even
+    part (1/2)dtheta; inclusion monotonicity A6 holds iff ``mu >= 0`` (the
+    mu_9=(1/2+9cos3theta)dtheta witness is non-monotone with f(-T)=-12/25<0).
 2.  Exact rational Fourier/support-function arithmetic on Pythagorean polygons
     (all edge lengths rational, so all edge-normal directions are rational unit
     vectors and every relevant trigonometric integral is an exact Fraction).

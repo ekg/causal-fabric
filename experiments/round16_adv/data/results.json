@@ -736,7 +736,7 @@
       "B2:07": 4,
       "B2:08": 5,
       "B2:09": 10,
-      "B2:10": 12,
+      "B2:10": 19,
       "B2:11": 10,
       "B2:12": 10,
       "B2:13": 20,
@@ -762,7 +762,7 @@
       "B4:03": 248,
       "B4:04": 2306,
       "B4:05": 248,
-      "B4:06": 42,
+      "B4:06": 49,
       "B4:07": 63,
       "B4:08": 12,
       "B4:09": 42,
@@ -1647,10 +1647,20 @@
           "A1:FOUND-14",
           "A4:07"
         ],
-        "detail": "first_d=25 g(25)=73",
-        "name": "w_family_price_threshold_d25",
+        "detail": "first_d=25 g(25)=73; d^3>27(d-1)^2 is the ordinary-sum wire-upper-bound certificate inequality threshold only; actual tensor-price separation threshold open for 2<=d<=24 including d=3",
+        "name": "w_family_upper_bound_certificate_threshold_d25",
         "ok": true,
         "weight": 63
+      },
+      {
+        "claims": [
+          "B4:06",
+          "B2:10"
+        ],
+        "detail": "Y2=1 bit; U2 spectrum (1/3,2/3) entropy log2 3-2/3~0.918296<1; d2 exact 32>27; Delta_4/M_2 local entropies=[2, 2, 2]; no erroneous 1-bit U_2 claim found in Round-16 text",
+        "name": "entropy_audit_direction_and_no_one_bit_U2_claim",
+        "ok": true,
+        "weight": 7
       },
       {
         "claims": [
@@ -1973,7 +1983,7 @@
     ],
     "failed_names": [],
     "failures": 0,
-    "total_checks": 122
+    "total_checks": 123
   },
   "competitive_discovery_audit": {},
   "conventions": {
@@ -2339,15 +2349,15 @@
     },
     {
       "classification": "needs_qualification",
-      "reason": "original Theorem A converse was false as stated; post-repair claim scopes converse to even part (1/2)dtheta (mu=(1/2)dtheta+nu, nu odd zero-barycentre); forward classification and Theorem B refutation sound",
+      "reason": "original Theorem A converse was false as stated; post-repair claim scopes converse to even part (1/2)dtheta; correction matrix additionally requires exact hypotheses A1,A2,A5 plus A6 monotonicity or support-span Lipschitz (HL), records bare A3 Hausdorff continuity as a proof gap, and states converse gives A1,A2,A3,A4,A5+(HL) with A6 iff mu>=0",
       "target": "B2:01",
-      "witness": "mu=cos(3theta)dtheta: zero barycentre, segment integral 0 != length 5; now excluded by even-part condition"
+      "witness": "mu=cos(3theta)dtheta: zero barycentre, segment integral 0 != length 5; mu_9=(1/2+9cos3theta)dtheta: f_9(-T)=-12/25<0 (A6 fails); bare A3 gap witness h_n=2+(1/n^2)cos(nt)"
     },
     {
       "classification": "pass",
-      "reason": "Conjecture F explicitly labelled conjectural; reduction and finite nonzero harmonics verified, not presented as proved",
+      "reason": "former Conjecture F promoted to proved for the stated abstract Minkowski-additive price class by Round-17 foundations proof F1-F6; finite odd-harmonic checks retained as supporting evidence only; abstract geometric characterization separated from existence of a genuine tensor spectral point/Euclidean flat law and from causal realization; higher-dimensional n>=3 open/conditional",
       "target": "B2:14",
-      "witness": "odd harmonics C3..C11 all nonzero on 3-4-5 triangle"
+      "witness": "A1,A2,A5+universal triangle bound forces f=W_2 on triangles/polygons (F1-F5), A3 or A6 extension to all compact convex bodies (F6); odd harmonics C3..C11 nonzero supporting only; tetrahedron difference body not a zonotope"
     },
     {
       "classification": "pass",
@@ -2363,9 +2373,9 @@
     },
     {
       "classification": "needs_qualification",
-      "reason": "general proofs sound but Euclidean-price consequences conditional on unverified OpenAI Euclidean Theorem 1.1 / ordinary-sum bound; labels in status field should carry condition explicitly",
+      "reason": "general proofs sound but Euclidean-price consequences conditional on unverified OpenAI Euclidean Theorem 1.1 / ordinary-sum bound; d=25 is the sufficient wire-upper-bound certificate inequality threshold only, not the actual tensor-price separation threshold (actual threshold open for 2<=d<=24 including d=3); labels in status field should carry condition explicitly",
       "target": "B4:03,B4:04,B4:05,B4:07,B4:08,B4:15",
-      "witness": "d=25 threshold exact; cut lambda certificates exact"
+      "witness": "d=25 upper-bound-certificate inequality threshold exact; certified range d>=25; actual price threshold open; cut lambda certificates exact"
     },
     {
       "classification": "pass",
@@ -2375,9 +2385,9 @@
     },
     {
       "classification": "pass",
-      "reason": "infinite family rank/spectrum statements proved by disjoint supports; not a finite-sample substitution",
+      "reason": "infinite family rank/spectrum statements proved by disjoint supports; not a finite-sample substitution; entropy normalization corrected (base-2 von Neumann entropy of normalized squared spectrum; H(Y_d)>H(U_d) for d>=2 except d=3; U_2=(1/3,2/3) entropy log2 3-2/3~0.918296<1=H(Y_2)); audit found no erroneous 1-bit U_2 claim in Round-16 text and preserves Delta_4/M_2 local entropy (2,2,2) bits and Y_2=1 bit",
       "target": "B4:06,B4:09",
-      "witness": "d=2..8 exact ranks d and Grams"
+      "witness": "d=2..8 exact ranks d and Grams; d=2 exact 32>27; factorization 4d^3-27(d-1)^2=(d-3)^2(4d-3)"
     },
     {
       "classification": "needs_qualification",
@@ -2503,7 +2513,6 @@
         "row_width_9": true,
         "schema_ok": true,
         "status_labels": [
-          "conjectural",
           "proved",
           "refuted"
         ]
@@ -2831,29 +2840,29 @@
       "ROUND16_BRIEF.md": "275398f48828ac84a62ff0148344c60368195f508213ab8607a32fdef562b5fc",
       "context.md": "0f65cde1bb6e03507365d0d3280b4952fa0fe87fb9ee6d2af651e0cc60f36a43",
       "experiments/round16_adv/__init__.py": "6596db46a49d3a925ef3d325bca74872d0a93ae954794bd52efdfc67e6b9ce58",
-      "experiments/round16_adv/claims.tsv": "f7d511fb1c7b3a689b18db69ab2ca6423e0bac6e580ad48aa3d7e9362a043bbb",
-      "experiments/round16_adv/core.py": "fa38641a22108dfe6ffe5ac67f4931e795ec7a5d38b83d812bb7ece2d17c4922",
-      "experiments/round16_adv/notes.md": "f4b638a5e905c299c5eefc1301e703ff0cbd78b9daf5ba503bd46a20c5274813",
+      "experiments/round16_adv/claims.tsv": "9f6913ae3866d7c2aa5c9b19c31155eb39b36627644db36a4f6e0ac0b1685def",
+      "experiments/round16_adv/core.py": "2fc4b2c280278a793442a0fab5654cc068875d7809a7f5cd16f15f049542a897",
+      "experiments/round16_adv/notes.md": "3c06061de3292960a0cfd34c48c8947988d6936d7c2a947128a44b012472c07a",
       "experiments/round16_adv/run_all.py": "0f9153b8e7e0c4b38fa30fd4ed331b15ff231f35758293a3dcb7807f8de7e78e",
       "experiments/round16_arithmetic_geom/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "experiments/round16_arithmetic_geom/claims.tsv": "c08b8946723f0faf6733cc464586d2053cc97fe70ae3922d56af63a13191aedd",
-      "experiments/round16_arithmetic_geom/core.py": "8638b9017ed15f080487a91cede3d003ad9ad140f6feaa7197504a99164699f0",
-      "experiments/round16_arithmetic_geom/data/results.json": "ac39cc1af919ef9b66ecaecf43229965bc496c9d1cdeeb361a6248ddfde340b5",
-      "experiments/round16_arithmetic_geom/manifest.json": "e546f1573cd7eac98b5035e44229431f198b5b4b36ae8edbd85b8365e3e353b9",
-      "experiments/round16_arithmetic_geom/notes.md": "0eccccfcde8f4053f9f23a2f46c5c74b1bb84d08b03028dcc94953b42dca4187",
+      "experiments/round16_arithmetic_geom/claims.tsv": "b00ff948d1272c27e57eb473ee3b357f2af93fe32433b26eeb73e2a9bd6aed42",
+      "experiments/round16_arithmetic_geom/core.py": "747026f503e5caef8dd6fbf0dd15fa227754477c4e403f5977b1ce3271446c37",
+      "experiments/round16_arithmetic_geom/data/results.json": "34fa6ed22922e64d6808aa3037a68136f8475ec3ab24e5d99c34de972399b7dc",
+      "experiments/round16_arithmetic_geom/manifest.json": "efc89b893bac8235b4d5d8a4f9d6c149a294792cbe06cc4c7a67ad034a2d716b",
+      "experiments/round16_arithmetic_geom/notes.md": "56c611414e9e7279bb08aa2765390ac911c3a6b25c7dd338352fca6a6ef2a4f0",
       "experiments/round16_arithmetic_geom/run_all.py": "2eabbe80138e87aa8012638b07cb2e681d8bc6a39feaa5329ce9ca262d9da502",
       "experiments/round16_ca_lab/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "experiments/round16_ca_lab/claims.tsv": "ec5399ce7f221bed815e6c848362250d196504385c4ccefe3a89e922e38aa36a",
       "experiments/round16_ca_lab/core.py": "4845c52b8b5ec5166c7ad5f94d1715d3739d1f24bdaca063a30be5d466a71998",
-      "experiments/round16_ca_lab/data/results.json": "9247ee0cf61e099cfa45dcf4735154de960d774beac8f75eb57f77789283a58b",
-      "experiments/round16_ca_lab/manifest.json": "efbe996c2d1f110c841be1f7834946b581092df3fee2858447c2b9b68928d7d0",
+      "experiments/round16_ca_lab/data/results.json": "f15658d42444d711d218df6e569b19b87245f9f0631fcc1990137902c75241ee",
+      "experiments/round16_ca_lab/manifest.json": "e111170676a040c7d55012b95ef7660bc1778e37e3edd44b35cf92dc1d44bb82",
       "experiments/round16_ca_lab/notes.md": "1eaac992e922878a694663952073a90a3d94123ad83098a0ad297ace07d297c4",
       "experiments/round16_ca_lab/run_all.py": "62907b58c0c92c044fc47f177c0a2e31d41b63ce129ec15409fcee9260c0c356",
       "experiments/round16_competitive_discovery/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "experiments/round16_competitive_discovery/claims.tsv": "d17bfaf8532ab3e73830a9852b0f3e3996ad782925791120642a38afa3ef6de9",
       "experiments/round16_competitive_discovery/core.py": "674d73d060e9681e03ea8931c72c23ba03d3668af44120a60ab6faeca9fc2e2d",
-      "experiments/round16_competitive_discovery/data/results.json": "da8c3b947f987fcbb1def8f5030db09629b6a57980527de6b58feba04f12f003",
-      "experiments/round16_competitive_discovery/manifest.json": "887071da404a09e4f30d4a6f25aeee4adbeebb9077ee4562f48f9a9d31337b1d",
+      "experiments/round16_competitive_discovery/data/results.json": "9977cf9f1aa4e1645206aab63696714a1ea3cac0a7982ecc3f6d647f2205a639",
+      "experiments/round16_competitive_discovery/manifest.json": "69f0c71e900102ddfc8d751c1cf9470ff51b0abe80ed72e11bbe11a854b3bcd6",
       "experiments/round16_competitive_discovery/notes.md": "9ec97bb67aaf4ab4b4e625721ffd17906f39c32bda81b49c427632b65785d0e3",
       "experiments/round16_competitive_discovery/run_all.py": "26a784a8d577c99fcc0a68b1e071fa225cb5c15a78e06317c98fdd8916e50a15",
       "experiments/round16_euclidean_chart/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -2864,32 +2873,32 @@
       "experiments/round16_euclidean_chart/notes.md": "c8dff4eaebd0d0219ba6931b9b3bef94de2a6bd1a11647b153e28c35aef9401d",
       "experiments/round16_euclidean_chart/run_all.py": "f5b0bbb09d6b87df354ef9420a5fe2cacf9caa390675164a29fe0ba479e2c7a0",
       "experiments/round16_invariants/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "experiments/round16_invariants/claims.tsv": "df80066567b165e8dc988d6f810a7d673d77c8ec03ea898bc5563c15c8a709c1",
-      "experiments/round16_invariants/core.py": "da63feecfcbf3e79c66a671fec6fbe1ce78bb004798fcce8bb2a30ce875d67f0",
-      "experiments/round16_invariants/data/results.json": "cebbf2e5d825816673575681ab468f826fcacb88b9a781979992fa252b019ba4",
-      "experiments/round16_invariants/manifest.json": "5edcef29c4d5774b9c4dbc1bf975fc86ad454f3d6ffc8505999154a058f0de32",
-      "experiments/round16_invariants/notes.md": "f437ced65067569f9dc9a2b296b32a80b52f69673b50b53fbdd079a8e5a2acc4",
-      "experiments/round16_invariants/run_all.py": "b95ba0632816656a5c0606bdb1552c23ae730c3af8db73193d89aafc188a38d7",
+      "experiments/round16_invariants/claims.tsv": "c9888147910763a1befd262e03df3f10b17290ee6682035f30f260b466d20f5a",
+      "experiments/round16_invariants/core.py": "d2982e54103fecc154f1dc5bbe492d169d2575e4f3d19633b33710221cf0981a",
+      "experiments/round16_invariants/data/results.json": "fe86a6b642cd7e1f1257bb89d108bc7eb4f4913eba57f6ed645bb3176c6793f3",
+      "experiments/round16_invariants/manifest.json": "720d5eeb5d464d4bcaa7481ce3935d05fe8b575e71a2171f68f26f33b53b8de8",
+      "experiments/round16_invariants/notes.md": "0cc6a7a5385ea793ed34e5e4a43d39b0b33d9faa7f64df8ef41088598947e2fd",
+      "experiments/round16_invariants/run_all.py": "d8c97740b8ee59014af5d2dfc7bb2cbdc81dec21d83a6e5c034e776d175e7614",
       "experiments/round16_inverse/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "experiments/round16_inverse/claims.tsv": "4fdc690b86140b1b8349f4edc94d0fdc04dff17da9b7b76ec29b65f076c82ada",
       "experiments/round16_inverse/core.py": "485029a7e770ae8aadc16b1f8b5e1a3870d88b2e9b556a70a007be5b1c8fb5e4",
-      "experiments/round16_inverse/data/results.json": "6d364b66dd2162c42831982c719ab73b2120910f876b5763c38cf4ce4f225ac1",
-      "experiments/round16_inverse/manifest.json": "76bab36bf67170c263e4a8ed22e739633da4064b500d63a1d1897bdd94dd2aa6",
+      "experiments/round16_inverse/data/results.json": "a2c8b601e358f5c4e43d753f70fa0824d4cc70e18dcf6fe32cf3a79e21ac2ad5",
+      "experiments/round16_inverse/manifest.json": "26ef28f9adc2a70d850ff0ac46e8f44236719d0d0c9b76c87fb15be433e3ebf4",
       "experiments/round16_inverse/notes.md": "447a8c6649d4b97120373db4ff8b3292d2ed8d3bdd53f86e5b24e7174a7adf81",
       "experiments/round16_inverse/run_all.py": "c0d533c0627bf888cdc1ad8d445950a0497968b7e67992382da6c4c9f36c4767",
       "experiments/round16_separations/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "experiments/round16_separations/claims.tsv": "00933134c73bfea77577010b24a1e1b1d013810a22347a5e186e95ddda32c150",
-      "experiments/round16_separations/core.py": "8b5f7cc0e7cc9370d063a1d123e6fffaf10e38ecf970d7e6dcff5ab5bb0bb5bf",
-      "experiments/round16_separations/data/results.json": "127b89b845f73b2d9c6f8ab8899473525838521b6907e7e619cf17d27cee87ab",
-      "experiments/round16_separations/manifest.json": "90f82142df349e2962dd91dc8f12d278489d209ab5456c07f161071e2a6768a7",
-      "experiments/round16_separations/notes.md": "a0f13abb0108e91e53bc6ee15928addd4ced77705c971c9dc4df539354aaedb5",
-      "experiments/round16_separations/run_all.py": "322fb16363f35e8e3ef20fe6e5e775e2e49a73bd1612d058fe8ec452f678ead1",
+      "experiments/round16_separations/claims.tsv": "b09211c05dca0285cf723aa67e5132fc25a9599f3aa971262814296e9d9b89ff",
+      "experiments/round16_separations/core.py": "fb10b40a6f817cb8742549f034023fe65cf8a02ea78da6c853fa0937f3c74a3f",
+      "experiments/round16_separations/data/results.json": "fbb8de1288ad105562a4a8eb8f289d2b4ddaaf48485cb785e9b794736b868144",
+      "experiments/round16_separations/manifest.json": "7c9afe14cf11978930d37dbf46c2d1d24e45c66395a4cacdd1922be26b619280",
+      "experiments/round16_separations/notes.md": "b285727ca3b4e44db252f5e5d21d7296b140640c5c7eaf3aaefacb1e59c2eda1",
+      "experiments/round16_separations/run_all.py": "199c34766ce09118d6d3779b944d0bf2a163bf08a730dff4d71bf8dc519f6016",
       "experiments/round16_tensor_foundations/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "experiments/round16_tensor_foundations/claims.tsv": "d3fd42161cc15b66c08d56041c4857485756c011b2f371f01b5f848f0cf4d650",
-      "experiments/round16_tensor_foundations/core.py": "304973ff9b7845115b8251ea18ac1d2d5ab965d023907832e3479a7fdfe1df47",
-      "experiments/round16_tensor_foundations/data/results.json": "222739c31b798fbe7cd1c241e1ef5c0f5df58ce0334b6aabd45ba3747596bef1",
-      "experiments/round16_tensor_foundations/manifest.json": "5a258b9835254c168749152c4df69b808b518f18b14c6bb9181f45e7077b06b7",
-      "experiments/round16_tensor_foundations/notes.md": "9c0680f7c8fc3c049ffbcd46b66b3f0d49bb2de435ee7c6b0e01c8485a5cfe0e",
+      "experiments/round16_tensor_foundations/claims.tsv": "8eddfe19a239debb0a4921bacb53a92bcf66b244339fd58a149427c77f1451a3",
+      "experiments/round16_tensor_foundations/core.py": "d61b289205085c8f2766a0a64ec090a7e0d0a69a95246798cfce511fbbca1fea",
+      "experiments/round16_tensor_foundations/data/results.json": "a9d83b412c5f7fc851e131c42ef4fe304777b5e9ced9ed862e9b42aafb4bf482",
+      "experiments/round16_tensor_foundations/manifest.json": "08ff4f36ab2772dcaf1a12c4d9efb042b8163dfbaeeaf7a8e9e3f1946b48d717",
+      "experiments/round16_tensor_foundations/notes.md": "5e178f66f76a32cd0afc5d18087c014ba5a448194ee1d4e24dc2e0d7cee0e314",
       "experiments/round16_tensor_foundations/run_all.py": "902b78de144b0a12d6dc1887a4f217e8d632599852c125ae3cb8b523c0bef139",
       "proofs/lean/Round16.lean": "43d038d5782275835a0f24537b0158a9eff44d5cac1867ea30bf63cfeb01bb75",
       "proofs/lean/round16/claims.tsv": "ce0444efaeb2cb2e3e77f6caacc9adaf315c2bfa51e71dc4be7f808870fe9624",
@@ -2897,7 +2906,7 @@
       "sources/round16_claims.tsv": "2ff2b8992e88c4a4d2f868738f0ac1c67e11cdfd0138a8f40cd5c50133f3f1b6",
       "sources/round16_findings.md": "7bd2e621916492815775c58ff546dc47ee26edae38eedf3722278c96c8c9af96",
       "sources/round16_sources.md": "35297d93007f2fc16d7ee6d48c417394a856c88137b8b61d4ef620dc8bbf5473",
-      "tests/test_round16_adv.py": "09c9595fe62502f22511dedef5edb86af232cfc8e9220112b2736b0d1b7564c7",
+      "tests/test_round16_adv.py": "36a2ead2fc9dd7740c8b0d4c1aebd570f0d357fb704ea2404be0f9a7c1c00c65",
       "tests/test_round16_lean.py": "41d8eeff30d84b58e3a046ae27d4317d274136c3a7bab10715a669d1b8a6671b"
     },
     "target_lane_ast_audit": [
@@ -3089,6 +3098,25 @@
         "triple_span_dim": 20
       }
     ],
+    "d25_threshold_reclassification": {
+      "actual_price_threshold_status": "open",
+      "certified_d_range": "d>=25",
+      "field": "upper_bound_certificate_inequality_first_d",
+      "open_range": "2<=d<=24 (including d=3 unresolved)",
+      "separation_certificate": "ordinary_sum_upper_bound",
+      "value": 25
+    },
+    "entropy_audit": {
+      "corrected_d2_direction": "U_2=(1/3,2/3), H(U_2)=log2 3-2/3~0.918295834 < 1=H(Y_2) (exact 27<32)",
+      "general_d": "H(Y_d)=log2 d, H(U_d)=log2 3-2/3+(2/3)log2(d-1); H(Y_d)>H(U_d) for all d>=2 except equality d=3; uniform maximizes entropy",
+      "no_one_bit_U2_claim_found_in_round16_text": true,
+      "preserved_Delta4_M2_entropies_bits": [
+        2,
+        2,
+        2
+      ],
+      "preserved_Y2_entropy_bits": 1
+    },
     "structural_ranks": [
       {
         "cut_rank": 3,
@@ -3589,13 +3617,13 @@
         "claim_id": "C07",
         "declared_status": "proved",
         "discrepancies": [
-          "planar values and Coppersmith-Winograd threshold d=25 exact"
+          "planar values and the d^3>27(d-1)^2 comparison with the wire upper bound are exact, but d=25 is only the upper-bound-certificate inequality threshold, NOT the actual tensor-price separation threshold; actual threshold open for 2<=d<=24 including d=3; the comparison does not prove P(U) equals the upper bound"
         ],
         "field_checks": 63,
         "lane": "round16_arithmetic_geom",
         "source_file": "experiments/round16_arithmetic_geom/claims.tsv",
-        "verdict": "replicated",
-        "witness": ""
+        "verdict": "replicated_with_qualification",
+        "witness": "first true d=25; certified range d>=25; actual price threshold open"
       },
       {
         "claim_id": "C08",
@@ -3882,13 +3910,13 @@
         "claim_id": "01",
         "declared_status": "proved",
         "discrepancies": [
-          "original Theorem A converse was false as stated (arbitrary signed zero-barycentre measures fail segment law); integration repaired claim/notes/theorem statement so converse requires even part mu_e=(1/2)dtheta, equivalently mu=(1/2)dtheta+nu with nu odd zero-barycentre; forward classification and f_eps refutation sound"
+          "original Theorem A converse was false as stated (arbitrary signed zero-barycentre measures fail segment law); Round-16 integration scoped converse to even part mu_e=(1/2)dtheta; Round-17 correction additionally states exact hypotheses A1,A2,A5 plus A6 monotonicity or support-span Lipschitz (HL), records bare A3 Hausdorff continuity as a proof gap (support-function cone empty sup-norm interior), and specifies converse defines A1,A2,A3,A4,A5+(HL) with A6 iff mu>=0"
         ],
         "field_checks": 3,
         "lane": "round16_invariants",
         "source_file": "experiments/round16_invariants/claims.tsv",
         "verdict": "replicated_with_qualification",
-        "witness": "mu=cos(3theta)dtheta has zero barycentre but f(segment)=0 != length 5; post-repair claim scopes converse correctly"
+        "witness": "mu=cos(3theta)dtheta: zero barycentre, segment integral 0 != length 5; signed mu_9=(1/2+9cos3theta)dtheta has f_9(-T)=-12/25<0 so A6 fails; bare A3 gap witness h_n=2+(1/n^2)cos(nt)"
       },
       {
         "claim_id": "02",
@@ -3976,7 +4004,7 @@
         "claim_id": "10",
         "declared_status": "proved",
         "discrepancies": [],
-        "field_checks": 12,
+        "field_checks": 19,
         "lane": "round16_invariants",
         "source_file": "experiments/round16_invariants/claims.tsv",
         "verdict": "replicated",
@@ -4014,15 +4042,15 @@
       },
       {
         "claim_id": "14",
-        "declared_status": "conjectural",
+        "declared_status": "proved",
         "discrepancies": [
-          "Conjecture F remains open; audit confirms reduction and finite orientation nonzero checks only"
+          "former Conjecture F is now proved for the stated abstract Minkowski-additive price class by the Round-17 foundations proof F1-F6 (difference body, convex-union valuation, triangulation, Hausdorff extension); Round-16 finite odd-harmonic checks retained as supporting evidence only; abstract characterization separated from existence of a genuine tensor spectral point/Euclidean flat law; higher-dimensional n>=3 open/conditional (tetrahedron difference body not a zonotope)"
         ],
         "field_checks": 0,
         "lane": "round16_invariants",
         "source_file": "experiments/round16_invariants/claims.tsv",
-        "verdict": "underdetermined",
-        "witness": ""
+        "verdict": "replicated_with_qualification",
+        "witness": "A1,A2,A5+universal triangle bound forces f=W_2 on triangles/polygons; A3 or A6 extension to all compact convex bodies; finite harmonics m=3,5,7,9,11 supporting only"
       },
       {
         "claim_id": "15",
@@ -4272,7 +4300,7 @@
         "claim_id": "06",
         "declared_status": "proved",
         "discrepancies": [],
-        "field_checks": 42,
+        "field_checks": 49,
         "lane": "round16_separations",
         "source_file": "experiments/round16_separations/claims.tsv",
         "verdict": "replicated",
@@ -4282,19 +4310,19 @@
         "claim_id": "07",
         "declared_status": "proved",
         "discrepancies": [
-          "threshold d=25 exact; separation conditional on source Euclidean theorem and ordinary-sum bound"
+          "d^3>27(d-1)^2 exact as the sufficient ordinary-sum wire-upper-bound certificate inequality (first integer d=25; certified range d>=25; separation conditional on source Euclidean theorem and ordinary-sum bound); reclassified as inequality/certificate threshold, NOT actual tensor-price separation threshold, which is open for 2<=d<=24 including d=3"
         ],
         "field_checks": 63,
         "lane": "round16_separations",
         "source_file": "experiments/round16_separations/claims.tsv",
         "verdict": "replicated_with_qualification",
-        "witness": ""
+        "witness": "certified separation for d>=25; actual price threshold open"
       },
       {
         "claim_id": "08",
         "declared_status": "proved",
         "discrepancies": [
-          "tensor-power gap conditional on source Euclidean/ordinary-sum theorem"
+          "tensor-power gap certified by the ordinary-sum bound conditional on source Euclidean/ordinary-sum theorem for d>=25; actual price threshold below 25 open"
         ],
         "field_checks": 12,
         "lane": "round16_separations",
@@ -4368,7 +4396,7 @@
         "claim_id": "15",
         "declared_status": "refuted",
         "discrepancies": [
-          "refutation of universal cut-rank determination is conditional on source Euclidean theorem"
+          "refutation of universal cut-rank determination is certified for d>=25 and conditional on source Euclidean theorem/ordinary-sum bound; actual separation threshold below 25 (including d=3) open; d=25 is only the certificate-inequality threshold"
         ],
         "field_checks": 63,
         "lane": "round16_separations",
@@ -5087,8 +5115,8 @@
           "discrepancies_count": 15,
           "field_checks_total": 58439,
           "verdict_counts": {
-            "replicated": 8,
-            "replicated_with_qualification": 3,
+            "replicated": 7,
+            "replicated_with_qualification": 4,
             "underdetermined": 4
           }
         },
@@ -5124,11 +5152,10 @@
         "round16_invariants": {
           "claims": 16,
           "discrepancies_count": 3,
-          "field_checks_total": 161,
+          "field_checks_total": 168,
           "verdict_counts": {
             "replicated": 14,
-            "replicated_with_qualification": 1,
-            "underdetermined": 1
+            "replicated_with_qualification": 2
           }
         },
         "round16_inverse": {
@@ -5143,7 +5170,7 @@
         "round16_separations": {
           "claims": 16,
           "discrepancies_count": 9,
-          "field_checks_total": 8122,
+          "field_checks_total": 8129,
           "verdict_counts": {
             "replicated": 7,
             "replicated_with_qualification": 8,
@@ -5173,9 +5200,9 @@
       "total_claims": 173,
       "verdict_counts": {
         "refuted": 1,
-        "replicated": 85,
-        "replicated_with_qualification": 48,
-        "underdetermined": 39
+        "replicated": 84,
+        "replicated_with_qualification": 50,
+        "underdetermined": 38
       }
     },
     "vocabulary": [

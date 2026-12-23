@@ -125,7 +125,7 @@ def test_results_schema_checks_and_ledger(results):
     assert results["owner"] == "round16-tensor-adv"
     assert results["round"] == 16
     cs = results["check_summary"]
-    assert cs["total_checks"] == 122
+    assert cs["total_checks"] == 123
     assert cs["failures"] == 0
     assert all(c["ok"] for c in cs["checks"])
     # provenance hashes current own files
@@ -142,15 +142,27 @@ def test_results_schema_checks_and_ledger(results):
     counts = vl["summary"]["verdict_counts"]
     assert sum(counts.values()) == len(vl["entries"]) == 173
     assert counts["refuted"] == 1
-    assert counts["replicated"] == 85
-    assert counts["replicated_with_qualification"] == 48
-    assert counts["underdetermined"] == 39
+    assert counts["replicated"] == 84
+    assert counts["replicated_with_qualification"] == 50
+    assert counts["underdetermined"] == 38
     # key discrepancy entries present
     by_key = {(e["lane"], e["claim_id"]): e for e in vl["entries"]}
     assert by_key[("round16_invariants", "01")]["verdict"] == "replicated_with_qualification"
     assert by_key[("round16_arithmetic_geom", "C15")]["verdict"] == "replicated_with_qualification"
     assert by_key[("round16_ca_lab", "B1-12")]["verdict"] == "replicated_with_qualification"
     assert by_key[("round16_euclidean_chart", "18")]["verdict"] == "refuted"
+    assert by_key[("round16_invariants", "14")]["verdict"] == "replicated_with_qualification"
+    assert by_key[("round16_arithmetic_geom", "C07")]["verdict"] == "replicated_with_qualification"
+    # Round-17 corrections recorded in audit results.
+    d25 = results["separations_audit"]["d25_threshold_reclassification"]
+    assert d25["value"] == 25
+    assert d25["separation_certificate"] == "ordinary_sum_upper_bound"
+    assert d25["actual_price_threshold_status"] == "open"
+    assert "d=3" in d25["open_range"]
+    ent = results["separations_audit"]["entropy_audit"]
+    assert ent["no_one_bit_U2_claim_found_in_round16_text"] is True
+    assert ent["preserved_Delta4_M2_entropies_bits"] == [2, 2, 2]
+    assert ent["preserved_Y2_entropy_bits"] == 1
     # no-substitution classifications
     ns = results["no_substitution_audit"]
     assert ns and all(i["classification"] in ("pass", "needs_qualification", "refuted", "underdetermined") for i in ns)

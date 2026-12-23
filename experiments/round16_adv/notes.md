@@ -21,9 +21,19 @@ B4 `separations`, B5 `competitive-discovery`, B6 `lean-tensor-geometry`).
 > linear-code all-ones SNF proof; B1-12/A4 C12 cut-count conventions are
 > labelled explicitly; source-ledger statuses were normalized to canonical
 > labels; and the Adelic theorem-label mismatch is documented in both lanes.
-> Refreshed audit: 122 checks, 0 failures; ledger 85 replicated / 48
-> replicated_with_qualification / 1 refuted (A3 conjecture refutation) / 39
-> underdetermined. Original findings are retained below for provenance.
+> Refreshed audit (Round-17 corrections applied): 123 checks, 0 failures;
+> ledger 84 replicated / 50 replicated_with_qualification / 1 refuted
+> (A3 conjecture refutation) / 38 underdetermined. Additional Round-17
+> corrections: `d=25` reclassified as the sufficient ordinary-sum
+> wire-upper-bound certificate inequality threshold only (actual tensor-price
+> separation threshold open for 2<=d<=24 including d=3); entropy direction
+> corrected (`U_2=(1/3,2/3)` entropy `log2 3-2/3~0.918296<1=H(Y_2)`, no 1-bit
+> `U_2` claim found in Round-16 text); functional hypotheses A6/(HL) and the
+> A3 proof gap plus signed `mu_9` converse witness recorded; former
+> Conjecture F promoted to proved for the abstract Minkowski-additive price
+> class via Round-17 foundations F1-F6 (finite harmonics supporting only;
+> spectral-point existence separate; `n>=3` open/conditional). Original
+> findings are retained below for provenance.
 
 ## 1. Independence, provenance and evidence rules
 
@@ -40,7 +50,7 @@ B4 `separations`, B5 `competitive-discovery`, B6 `lean-tensor-geometry`).
   finds **0 foreign sibling-lane imports**.
 * All checks use exact integers, `Fraction`, GF(2) bit vectors, exact rational
   planar geometry, and exact integer SNF; no floating point, randomness or wall
-  clock.  The current run executes **122 audit checks with 0 failures** and
+  clock.  The current run executes **123 audit checks with 0 failures** and
   **301891 per-item weighted field checks** across tagged claims.
 
 ## 2. Independent reconstructions and exact checks
@@ -148,9 +158,19 @@ B4 `separations`, B5 `competitive-discovery`, B6 `lean-tensor-geometry`).
   triangle `[1,3,2]`; all 2048 rectangle binary products satisfy direct price
   = cut-profile price.
 * `Y_d/U_d`: ranks `d` and Grams `I_d` vs `diag(d-1,2,...,2)` for `d=2..8`;
-  spectra coincide exactly at `d=3`; price threshold first `d=25`,
-  `g(d+1)-g(d)=3d^2-51d+28>0` for `d>=17`; tensor-power sample ranks and
+  spectra coincide exactly at `d=3`; the ordinary-sum wire-upper-bound
+  certificate inequality `d^3>27(d-1)^2` first holds at integer `d=25`,
+  `g(d+1)-g(d)=3d^2-51d+28>0` for `d>=17`, and this is reclassified as an
+  inequality/certificate threshold only (actual tensor-price separation
+  threshold open for 2<=d<=24 including d=3); tensor-power sample ranks and
   `(25^3)^t>(27*24^2)^t` for `t=1,2,3`.
+* Entropy audit: normalized squared spectra `Y_d=(1/d)`×d vs
+  `U_d=(1/3,2/(3(d-1)))`×(d-1); corrected direction `U_2=(1/3,2/3)`,
+  `H(U_2)=log2 3-2/3~0.918295834<1=H(Y_2)` (exact 32>27); `H(Y_d)>H(U_d)` for
+  all d>=2 except equality at d=3; factorization
+  `4d^3-27(d-1)^2=(d-3)^2(4d-3)` checked d=2..64; uniform maximizes entropy;
+  no erroneous 1-bit `U_2` claim found in Round-16 text; `Delta_4/M_2` local
+  entropy `(2,2,2)` bits and `Y_2=1` bit preserved.
 * B5 max-Mobius identity 336 grid vectors x subsets; reflection-identity/cut
   decomposition on all 7 configurations; triple defect `-2/3` and stabilizer
   gap `-g/3`.
@@ -173,10 +193,10 @@ claims), with per-claim field-check weights (301891 total weighted items).
 
 | verdict | count |
 |---|---:|
-| replicated | 85 |
-| replicated_with_qualification | 47 |
-| refuted | 2 |
-| underdetermined | 39 |
+| replicated | 84 |
+| replicated_with_qualification | 50 |
+| refuted | 1 |
+| underdetermined | 38 |
 
 All five committed-data crosschecks pass: arithmetic SNF atlas/histograms,
 inverse enumeration counts, CA field witnesses, separations cut kernel,
@@ -184,13 +204,19 @@ competitive structural ranks.
 
 ## 4. Discrepancies, counterexamples and qualifications (preserved)
 
-1. **B2 Theorem A converse is false as stated.**  `mu = cos(3 theta) dtheta` is
-   a signed Radon measure with zero barycentre, but `f(segment)=0 != |v|` (e.g.
-   segment `(0,0)-(3,4)` has length 5).  Only measures with even part
-   `(1/2)dtheta` (and monotone ones with `mu>=0`) satisfy the segment law /
-   monotonicity.  Forward classification and Theorem B `f_eps` refutation of
-   the A3 conjecture are sound.  Verdict: `replicated_with_qualification`
-   for `round16_invariants:01`.
+1. **B2 Theorem A converse is false as stated; hypotheses and A3 gap now explicit.**
+   `mu = cos(3 theta) dtheta` is a signed Radon measure with zero barycentre but
+   `f(segment)=0 != |v|` (e.g. segment `(0,0)-(3,4)` has length 5). Only measures
+   with even part `(1/2)dtheta` (and monotone ones with `mu>=0`) satisfy the
+   segment law / monotonicity. Round-17 correction states exact hypotheses
+   A1,A2,A5 plus A6 monotonicity or support-span Lipschitz (HL); bare A3
+   Hausdorff continuity is a proof gap (support-function cone empty sup-norm
+   interior; `h_n=2+(1/n^2)cos(nt)` with curvature min `1+1/n^2>0`). The
+   converse defines A1,A2,A3,A4,A5+(HL) with A6 iff `mu>=0`; signed
+   `mu_9=(1/2+9cos3theta)dtheta` has density `-17/2<0`, `f_9(T)=312/25`,
+   `f_9(-T)=-12/25<0` while `{0} subseteq -T` has value 0. Forward
+   classification and Theorem B `f_eps` refutation are sound. Verdict:
+   `replicated_with_qualification` for `round16_invariants:01`.
 2. **A4 C15(i) persistence is refuted by B1-11.**  Nonlinear ECA flattenings
    have non-unit Smith factors: ring Rule 22 `N=4,T=2` gives SNF
    `[1,1,1,1,1,1,1,1,2]` (`rank_Q=9`, `rank_GF2=8`); cone Rule 110 `T=2` has
@@ -229,6 +255,28 @@ competitive structural ranks.
    Priority/novelty verdicts are consistent with lane evidence on
    Bryant-Tupper prior diversity, no operational bridge and calibration
    provenance; no unsupported lane uniqueness claim was found.
+8. **`d=25` overclaim corrected everywhere.** `d^3>27(d-1)^2` is only the
+   sufficient ordinary-sum wire-upper-bound certificate inequality (first
+   integer d=25; certified separation range d>=25), NOT the actual
+   tensor-price separation threshold, which is open for 2<=d<=24 including d=3.
+   Both separations and arithmetic target lanes were relabelled; audit
+   `separations_audit.d25_threshold_reclassification` records
+   `actual_price_threshold_status='open'`.
+9. **Former Conjecture F promoted (scope-separated).** Round-17 foundations
+   F1-F6 prove `f=W_2` on triangles and convex polygons under A1,A2,A5 plus the
+   universal triangle bound, and on all compact convex bodies with A3 or A6
+   added. Finite odd-harmonic checks remain supporting evidence only; this is an
+   abstract convex-geometry characterization and does not construct a genuine
+   tensor spectral point or verify the source flat law; higher-dimensional
+   `n>=3` stays open/conditional (tetrahedron difference body not a zonotope).
+   Verdict `round16_invariants:14` moved from underdetermined to
+   `replicated_with_qualification`.
+10. **Entropy direction corrected, no 1-bit `U_2` claim found.** Round-16 text
+   contained no erroneous `U_2 = 1 bit` statement, but the `d=2` comparison
+   direction was wrong; corrected `U_2=(1/3,2/3)` has entropy
+   `log2 3-2/3~0.918295834<1=H(Y_2)` (exact 32>27), and `H(Y_d)>H(U_d)` for all
+   d>=2 except equality at d=3. `Delta_4/M_2` local entropy `(2,2,2)` bits and
+   `Y_2=1` bit are preserved.
 
 ## 5. No-substitution audit
 
@@ -238,9 +286,13 @@ singleton, definitional consequence or verification volume as a substitute for
 a general theorem.  Qualification items: A1 FOUND-02 (one-config evidence,
 general proof supplied), A3 triangle-extraction asymptotic (external Behrend),
 A4 C11 general rank law (Alder-Strassen-type bound not spelled out), A4
-C14/C15 (bounded scan vs persistence, C15(i) refuted), B1 B1-12/B1-13
-(screens/conjecture), B3-15 (bounded orbit), and source-reconstruction /
-arithmetic preprint claims that are external `underdetermined`.  Single
+C14/C15 (bounded scan vs persistence, C15(i) refuted), A4 C07 (`d=25` is only
+wire-upper-bound certificate inequality threshold; actual price threshold open),
+B1 B1-12/B1-13 (screens/conjecture), B3-15 (bounded orbit), B2-14 (former
+Conjecture F proved in abstract Minkowski-additive class via Round-17 F1-F6;
+spectral-point existence separate, `n>=3` open/conditional), and
+source-reconstruction / arithmetic preprint claims that are external
+`underdetermined`.  Single
 explicit counterexamples (A3 direct-sum obstruction, four-party rectangle,
 convexity non-uniqueness, B2 `f_eps` and atomic odd measure) legitimately
 settle the stated universal claims.
@@ -271,7 +323,7 @@ python3 -m experiments.round16_adv.run_all
 python3 -m pytest -q tests/test_round16_adv.py
 ```
 
-Expected: `audit checks=122 failures=0`; verdict ledger total 173 claims,
-counts `replicated=85`, `replicated_with_qualification=47`, `refuted=2`,
-`underdetermined=39`; deterministic re-run byte-identical to
+Expected: `audit checks=123 failures=0`; verdict ledger total 173 claims,
+counts `replicated=84`, `replicated_with_qualification=50`, `refuted=1`,
+`underdetermined=38`; deterministic re-run byte-identical to
 `experiments/round16_adv/data/results.json`.

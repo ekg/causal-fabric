@@ -38,7 +38,7 @@ machine-readable table is `results.json["baseline_definitions"]`.
 | tripod price `H_T` | unit-arm metric tripod, conditional | pair rate `p=2`, triple rate `c=8/3` on EPR/GHZ normal forms | conditional on unverified preprint contact `D(1,1,1)=8/3` |
 
 Exact caps (`results.json["parameters"]["caps"]`): cut-matrix `n <= 6`; rank
-scan `d <= 8`; threshold scan `d <= 64`; Gram scan `d <= 6`; normal-form count
+scan `d <= 8`; upper-bound-certificate inequality threshold scan `d <= 64`; Gram scan `d <= 6`; normal-form count
 grid `e,g <= 3`; power samples `(2,2),(2,3),(3,2),(4,2)`; tripod family
 `t <= 16`. Bounded checks support the proofs and never establish an
 asymptotic/all-n statement.
@@ -105,9 +105,9 @@ lane's contribution. Stage-A lane A3 proved the blind-direction criterion for
 the three-party normal form (`experiments/round16_euclidean_chart/notes.md`
 claims 05/06/13); this theorem extends the collapse to every site count `n`,
 every hypergraph (including the full-set shared label) and every multiplicity.
-The `Y_d/U_d` cut-rank equality and the threshold `d=25` were first recorded
+The `Y_d/U_d` cut-rank equality and the upper-bound-certificate inequality threshold `d=25` were first recorded
 as a finite scan in Stage-A lane A4 claim C07; this lane adds the all-`d`
-flattening-rank proof, the Gram/entropy limitation, the monotonicity proof,
+flattening-rank proof, the Gram/entropy correction, the monotonicity proof,
 the `(d,t)` tensor-power family, the exact-rank scope, and the explicit
 no-go interpretation against rank/cut-rank/matroid baselines.
 
@@ -177,11 +177,24 @@ party level, and local rank/entropy baselines coincide.
 
 **Full spectra/entropy do NOT coincide for `d != 3` (`proved`).** The party-A
 Gram matrices are `I_d` for `Y_d` and `diag(d-1, 2, ..., 2)` for `U_d` (rows
-orthogonal, norms squared `d-1` and `2`). Normalized squared spectra are
-`(1/d, ..., 1/d)` versus `((d-1)/(3(d-1)), 2/(3(d-1)), ..., 2/(3(d-1)))`
-`= (1/3, 2/(3(d-1)), ...)`; they coincide **only at `d=3`** (both uniform
-`1/3`). Entropies therefore differ for every `d != 3` (e.g. `d=2`: `U_2` has
-larger entropy; large `d`: `U_d` has smaller entropy by `~(1/3) log2 d`).
+orthogonal, norms squared `d-1` and `2`). Normalized squared bipartite
+spectra (summing to 1) are `(1/d, ..., 1/d)` for `Y_d` versus
+`(1/3, 2/(3(d-1)), ..., 2/(3(d-1)))` for `U_d`; they coincide **only at
+`d=3`** (both uniform `(1/3,1/3,1/3)`). Entropy here is the base-2 von
+Neumann entropy of the normalized squared spectrum, which equals
+`log2` flattening rank **only** when the spectrum is flat (uniform maximizes
+entropy at fixed dimension). Thus `H(Y_d) = log2 d` and
+`H(U_d) = log2 3 - 2/3 + (2/3) log2(d-1)`, so the exact difference is
+`H(Y_d) - H(U_d) = (1/3) log2(4 d^3 / (27(d-1)^2))`, whose sign is the sign
+of `4 d^3 - 27(d-1)^2 = (d-3)^2 (4d-3)` (exact identity). Therefore
+`H(Y_d) > H(U_d)` for every integer `d >= 2` **except equality at `d=3`**.
+In particular at `d=2`, `U_2` has normalized squared spectrum `(1/3, 2/3)`
+and `H(U_2) = log2 3 - 2/3 ~ 0.918295834` bits, strictly **less** than
+`1 = H(Y_2)` (`27 < 32`, exact); for large `d`, `U_d` still has smaller
+entropy by about `(1/3) log2 d - (log2 3 - 2/3)`. (Correction: the original
+Round-16 text wrongly said `U_2` has larger entropy; the exact formulas and
+the `d=2` direction are now recorded in `results.json` under
+`w_family_separation.entropy_spectra_correction`.)
 This separation is therefore against **flattening-rank / cut-rank /
 matroid-connectivity** methods, **not** against full cut spectra or von
 Neumann entropy. We state that limitation explicitly rather than claiming
@@ -212,10 +225,17 @@ Place the three parties at the vertices of the unit equilateral triangle
 
 `g(d) = d^3 - 27(d-1)^2` satisfies `g(25) = 73 > 0` and
 `g(d+1) - g(d) = 3d^2 - 51d + 28 > 0` for all `d >= 17` (positive root
-`~16.43`), so the strict inequality holds for **every `d >= 25`** and fails
-for every `2 <= d <= 24`; the exact threshold is **`d=25`**. Exact scan over
-`d=2..64` and exact integer ratio `d^3 / (27(d-1)^2)` are recorded. As
-`d -> infinity`, `H_E(Y_d)/H_E(U_d) >= H_E(Y_d)/upper_bound -> 3/2` and the
+`~16.43`), so this comparison between the exact `H_E(Y_d)` and the ordinary-sum
+wire upper bound for `H_E(U_d)` is strict for **every `d >= 25`** and fails
+for every `2 <= d <= 24`; the exact inequality threshold is **`d=25`**.
+Exact scan over `d=2..64` and exact integer ratio `d^3 / (27(d-1)^2)` are
+recorded. **Qualification (d=25 correction):** `d^3 > 27(d-1)^2` is only the
+sufficient wire-upper-bound certificate inequality, **not** the actual
+tensor-price separation threshold. The true `H_E(U_d)` may be strictly below
+the wire upper bound, so separation for `d < 25` is not excluded; the actual
+price threshold remains **open for `2 <= d <= 24`** (including `d=3`, where
+`H_E(Y_3)=(3/2)log2 3` and `1 <= H_E(U_3) <= (1/2)log2 108` are inconclusive).
+As `d -> infinity`, `H_E(Y_d)/H_E(U_d) >= H_E(Y_d)/upper_bound -> 3/2` and the
 relative gap `(H_E(Y_d)-upper_bound)/H_E(Y_d) -> 1/3`; the additive gap is
 `(1/2) log2(d^3/(27(d-1)^2))`, which grows like `(1/2) log2 d`. Thus this is a
 genuine infinite family with both an unbounded additive gap and a bounded-away
@@ -223,9 +243,13 @@ relative gap asymptotically (towards `1/3`).
 
 **Consequence (`refuted` natural conjecture).** The conjecture "the Euclidean
 spectral price of an arbitrary tensor is determined by its flattening ranks
-across all party bipartitions" is false: for every `d >= 25`, `Y_d` and `U_d`
-have identical flattening ranks `d` on every party bipartition yet strictly
-different Euclidean prices. Combined with the collapse theorem, this is sharp:
+across all party bipartitions" is refuted conditionally: for every certified
+`d >= 25`, `Y_d` and `U_d` have identical flattening ranks `d` on every party
+bipartition yet the source-theorem price `H_E(Y_d)` strictly exceeds the
+ordinary-sum upper bound on `H_E(U_d)`, hence strictly different Euclidean
+prices (conditional on the source Euclidean Theorem 1.1 and ordinary-sum
+bound). Whether the actual separation threshold is smaller than 25 remains
+open. Combined with the collapse theorem, this is sharp:
 cut ranks determine Euclidean price on products of shared labels but not on
 general tensors.
 
@@ -233,20 +257,21 @@ general tensors.
 flattening ranks are `d^t` on every cut (Kronecker product rank
 multiplicativity; exact checks `(d,t)=(2,2),(2,3),(3,2),(4,2)`). The price is
 multiplicative under tensor products (spectral point), so
-`H_E(Y_d^{⊗t}) - H_E(U_d^{⊗t}) >= t * (1/2) log2(d^3/(27(d-1)^2)) > 0` whenever
-`d >= 25`, verified by exact integer inequalities
+`H_E(Y_d^{⊗t}) - H_E(U_d^{⊗t}) >= t * (1/2) log2(d^3/(27(d-1)^2)) > 0` is certified
+by the same wire upper bound whenever `d >= 25`, verified by exact integer inequalities
 `(d^3)^t > (27(d-1)^2)^t` at `d=25`, `t=1,2,3`. The gap is linear in `t`; the
 normalized per-copy separation is independent of the party count and of the
 local dimension power.
 
 **Where the proof stops.** The price separation compares the exact
 `H_E(Y_d)` with a wire upper bound for `H_E(U_d)`; it does not determine
-`H_E(U_d)` exactly (the true value could be lower), and it does not separate
-`d=3` (identical full spectra and ranks), nor does it give a separator with
-identical spectra/entropies for `d >= 25`. At `d=3` both ranks and full
-normalized spectra coincide, so spectral/entropy baselines are blind there;
-whether Euclidean price also coincides at `d=3` is open because the
-ordinary-sum bound is vacuous then.
+`H_E(U_d)` exactly (the true value could be lower), so the actual separation
+threshold is open for `2 <= d <= 24` and it does not separate `d=3` (identical
+full spectra and ranks), nor does it give a separator with identical
+spectra/entropies for `d >= 25`. At `d=3` both ranks and full normalized
+spectra coincide, so spectral/entropy baselines are blind there; whether
+Euclidean price also coincides at `d=3` is open because the ordinary-sum bound
+is vacuous there.
 
 ---
 
@@ -394,7 +419,8 @@ non-identifiability/strength-of-baseline result, not a price separation.
 ### 6.2 Refuted / obstructed natural candidates
 
 1. **Refuted:** "Euclidean price is determined by party-cut flattening ranks
-   for every tensor" — `Y_d/U_d`, `d >= 25` (§3).
+   for every tensor" — `Y_d/U_d`, certified for `d >= 25` (§3); actual threshold
+   below 25 open.
 2. **Proved no-go:** "Euclidean price can separate two products of shared
    labels with identical party-cut rank profile" — impossible by collapse
    (§2); no such family exists in the whole shared-label class.
@@ -422,7 +448,8 @@ non-identifiability/strength-of-baseline result, not a price separation.
   `W_d/U_d` separation uses only the ordinary-sum upper bound, not an exact
   value of `H_E(U_d)`.
 - `W_d/U_d` separation is at the rank/log-rank/matroid-connectivity level; full
-  spectra coincide at `d=3` but our price separation starts at `d=25`.
+  spectra coincide at `d=3` but our certified price separation starts at `d=25`
+  (actual tensor-price threshold open for `2 <= d <= 24`).
 - No numeric claim about `omega_F`; no claim about arbitrary nonlinear tensors,
   causal/nearest-neighbor realization, quantum physics, or operational
   advantage over MPO/causal-state/observability baselines. The `Y_d/U_d`

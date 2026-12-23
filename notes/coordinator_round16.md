@@ -51,13 +51,19 @@ failure allowed and recorded with rigorous obstructions/sharpened questions.
     frame-orbit equivalence `P_90=S^tP_102=S^{2t}P_60`, field-rank separations
     Rule 110 T=2 (GF2 4/Q 5), Rule 22 N=4,T=2 (GF2 8/Q 9 det −2), finite
     screens, MPO baseline; 17 claims, 19 tests.
-  - B2 `invariants` (`7e42302`): complete classification of continuous
-    translation-invariant Minkowski-additive planar segment-law prices
-    `f=W_2+L_ν`; refuted A3 conjecture via `μ_ε=(1/2+ε cos3θ)dθ`
-    (`W_2=6`, `f_{1/2}=159/25`); central/rotation symmetry forces `W_2`;
-    exact rational Fourier certificate; party-cut rank-profile/spectrum
-    restriction obstructions `W` vs `GHZ`, `Δ_4` vs `M_2`; Conjecture F;
-    16 claims, 19 tests.
+  - B2 `invariants` (`7e42302`): complete classification of translation-invariant
+    Minkowski-additive planar segment-law prices under (A1),(A2),(A5) plus (A6)
+    monotonicity or support-span Lipschitz (HL) hypotheses (bare A3 is a proof
+    gap; converse defines A1,A2,A3,A4,A5+(HL) and A6 iff `μ≥0`, signed `μ_9`
+    witness `f_9(-T)=-12/25<0`) as `f=W_2+L_ν`; refuted A3 conjecture via
+    `μ_ε=(1/2+ε cos3θ)dθ` (`W_2=6`, `f_{1/2}=159/25`); central/rotation
+    symmetry forces `W_2`; exact rational Fourier certificate; party-cut
+    rank-profile/spectrum restriction obstructions `W` vs `GHZ`, `Δ_4` vs
+    `M_2`; former Conjecture F proved for the abstract Minkowski-additive
+    triple-bound class via Round-17 foundations F1–F6 (finite odd-harmonic
+    checks retained as supporting evidence only; spectral-point existence/
+    Euclidean flat law separate/conditional; n≥3 open/conditional, tetrahedron
+    difference body not a zonotope); 16 claims, 20 tests.
   - B3 `inverse` (`1ed3645`): flat-spectrum/connectivity `2^λ`; gauge lemma;
     matroid rank-oracle reconstruction `1+n+⌊n²/4⌋`; `λ≡0` characterization;
     GHZ_3 vs W_3 all-cut-rank no-go; graph cut-rank reconstruction on
@@ -66,10 +72,14 @@ failure allowed and recorded with rigorous obstructions/sharpened questions.
     `Rule170^3≡Rule204^1`; price identifiability; 16 claims, 21 tests.
   - B4 `separations` (`294667c`): cut-collapse theorem `H_E(Y)=Σ_U
     a_U(S)λ_Y(U)` `a_U≥0` (conditional source Thm 1.1), exact rational
-    certificates 4 configs/2209 products; `diag_d` vs `W_d` separation iff
-    `d³>27(d−1)²` first at d=25/all d≥25; tripod conditional gap `2u/3`;
-    cut-kernel n≤6 (3,7,15,31; kernels 1,4,11,26; extra 0,0,1,6); dichotomy
-    `c=3p/2`; algorithms; 16 claims, 21 tests, 27 checks 0 failures.
+    certificates 4 configs/2209 products; `diag_d` vs `W_d` certified
+    separation via the ordinary-sum wire-upper-bound inequality
+    `d³>27(d−1)²` first at integer d=25/certified d≥25 (actual tensor-price
+    separation threshold open for 2≤d≤24 including d=3); tripod conditional gap
+    `2u/3`; cut-kernel n≤6 (3,7,15,31; kernels 1,4,11,26; extra 0,0,1,6);
+    dichotomy `c=3p/2`; algorithms; entropy correction (`H(Y_d)>H(U_d)` for
+    d≥2 except d=3; `U_2` entropy `log2 3−2/3≈0.918296<1=H(Y_2)`); 16 claims,
+    22 tests, 29 checks 0 failures.
   - B5 `competitive-discovery` (`0407336`): pointwise max-Möbius and Gaussian
     mean-width reflection identity; explicit nonnegative cut decomposition
     `W_x(S)=Σ_cuts λ_x(U)c_U(S)`; matched-cut obstruction on shared-label
@@ -100,14 +110,20 @@ failure allowed and recorded with rigorous obstructions/sharpened questions.
 ## Key Stage-B technical outcomes / reconciliation notes
 
 - B2 invariants refutes the "Minkowski additivity forces mean width" A3
-  conjecture and gives complete classification `f=W_2+L_ν`; this supersedes any
+  conjecture and gives complete classification `f=W_2+L_ν` under explicit
+  monotonicity/(HL) hypotheses (bare A3 is a proof gap); this supersedes any
   tentative A3 wording that treated additivity as forcing normalized mean
-  width.
+  width. Former Conjecture F is proved for the abstract Minkowski-additive
+  triple-bound class via Round-17 foundations F1–F6, with spectral-point
+  existence/Euclidean flat law and n≥3 kept separate/open and finite
+  odd-harmonic checks retained as supporting evidence only.
 - B4 cut-collapse theorem requires stated source Euclidean Thm 1.1 (and exact
   placement/shared-label hypotheses); all coefficient positivity/certificates
   are exact Q; matched-cut separation refuted by B5 Möbius decomposition, while
-  the `diag_d`/`W_d` rank-level separation is genuine only for
-  `d≥25` (threshold) and is not claimed for full spectra (`d≠3` separate).
+  the `diag_d`/`W_d` certified separation is guaranteed only for `d≥25`
+  (upper-bound-certificate inequality threshold `d=25`; actual tensor-price
+  separation threshold open for 2≤d≤24 including d=3) and is not claimed for
+  full spectra/entropy (`d≠3` separate; `U_2` has entropy `log2 3−2/3<1=H(Y_2)`).
 - B1 additive-CA theorem distinguishes linear/affine; strict GF(2)/Q field gap
   is declared on the 0/1 graph tensor, not local-orbit invariant; finite
   screens bounded only; B1-13 open.
@@ -154,9 +170,10 @@ rational-rank continuity/conservation, proof-gap list 1–8. See lane notes.
 ## Stage C completion, reconciliation and final verification
 
 - C1 `round16_adv` merged from branch `pi-subagents/task-1-b3afeaf-d858-s0-t0`
-  (commit `5b42f4a`): 122 checks 0 failures, 301,891 weighted field checks,
-  173-claim ledger **85 replicated / 48 replicated_with_qualification / 1
-  refuted (A3 conjecture refutation) / 39 underdetermined**; independent
+  (commit `5b42f4a`; refreshed for Round-17 corrections): 123 checks 0
+  failures, 301,891 weighted field checks, 173-claim ledger **84 replicated /
+  50 replicated_with_qualification / 1 refuted (A3 conjecture refutation) / 38
+  underdetermined**; independent
   reconstructions incl. 56,320 ECA flattenings (0 nonunit), 2,528 CA linear
   cuts, field witnesses, 67/374/2825 inverse enumeration, n=6 local-H orbit
   (678 groups/0 multi-orbit), cut-kernel/decomposition, Lean inventory.
@@ -187,13 +204,60 @@ rational-rank continuity/conservation, proof-gap list 1–8. See lane notes.
     **36 checks 0 failures**, 14/14 convention rows
     `consistent_with_declared_scope`, reconciliation 19/19 consistent, 0
     contract violations, 4 hygiene deviations, 50-entry ledger consistent 27 /
-    scope 19 / needs 4 / conflict 0; tensor-adv refreshed ledger 85/48/1/39.
+    scope 19 / needs 4 / conflict 0; tensor-adv refreshed ledger 84/50/1/38;
+    spec-adv claims 20.
 - `tools/run_tests_parallel.py` now groups Round-16 non-Lean test files in one
   sequential pytest process to prevent concurrent `run_all` writers racing the
   adversarial provenance hashes.
-- Final `bash tools/reproduce.sh --quick`: **2,524 passed across 206 files in
-  84.1 s** (Round-16 non-Lean 160 + 3 Lean tests = 163), Lake **61 jobs**,
-  manifests verified (**70 Round-16 hashes**, 10 manifests), claims **3,274
-  total / 209 Round-16** (159 proved, 27 conjectural, 14 independently
-  reproduced, 9 refuted), 12 Round-16 claim files. Report/G11/docs/status
-  updated; clean commit/push to `origin/main`; tasks 8/9 and 9/9 complete.
+- Round-16 checkpoint `bash tools/reproduce.sh --quick`: **2,524 passed
+  across 206 files in 84.1 s**, Lake **61 jobs**. Round-17 correction
+  re-verification: `python3 -m pytest -q tests/test_round16_*.py` **166
+  passed** (Stage A/B 147, spec_adv 10, adv 6, Lean 3),
+  `python3 tools/verify_manifests.py` verified **70 Round-16 hashes** across
+  10 manifests plus all prior/round17 manifests, `python3 tools/build_claims.py`
+  rebuilt `claims.tsv` = **3,354 total / 210 Round-16** (161 proved, 26
+  conjectural, 14 independently reproduced, 9 refuted), 12 Round-16 claim
+  files (spec-adv 20). Report/G11/docs/status updated in the isolated
+  `round16-corrections` worktree.
+
+
+## Round-17 correction addendum (lane `round16-corrections`)
+
+Applied the 27-item executive correction matrix from
+`experiments/round17_foundations/data/results.json::correction_matrix` to the
+Round-16 artifacts:
+
+1. `d=25`: every occurrence now states that `d^3>27(d-1)^2` is only the
+   sufficient ordinary-sum wire-upper-bound certificate inequality (first
+   integer `d=25`; certified separation for `d>=25`), NOT the actual
+   tensor-price separation threshold; the actual threshold is open for
+   `2<=d<=24` including `d=3`. Results fields
+   `actual_price_threshold_status='open'`,
+   `separation_certificate='ordinary_sum_upper_bound'`,
+   `certified_d_range='d>=25'` were added to separations/arithmetic and
+   propagated to report/GOAL_SPEC/ASSUMPTIONS/COUNTEREXAMPLES/REFINEMENT/
+   STATUS/README/adv/spec_adv.
+2. Entropy: corrected the `d=2` direction (`U_2=(1/3,2/3)` has
+   `H=log2 3-2/3≈0.918295834<1=H(Y_2)`), added exact formulas
+   `H(Y_d)=log2 d`, `H(U_d)=log2 3-2/3+(2/3)log2(d-1)`, identity
+   `4d^3-27(d-1)^2=(d-3)^2(4d-3)`, `H(Y_d)>H(U_d)` for all d>=2 except
+   equality at d=3, and the uniform-maximizes-entropy normalization note;
+   audit confirms no erroneous 1-bit `U_2` claim existed in Round-16 text and
+   preserves `Δ_4/M_2` local entropy `(2,2,2)` bits and `Y_2=1` bit.
+3. Functional classification/converse: explicit hypotheses (A1,A2,A5 + A6
+   monotonicity or support-span Lipschitz (HL); monotonicity implies HL);
+   bare A3 Hausdorff continuity recorded as a proof gap (empty sup-norm
+   interior of the support-function cone); converse defines
+   A1,A2,A3,A4,A5+(HL) and satisfies A6 iff `mu>=0`, with exact signed
+   non-monotone witness `mu_9=(1/2+9cos3theta)dtheta` (`f_9(-T)=-12/25<0`).
+4. Former Conjecture F: promoted to proved for the stated abstract
+   Minkowski-additive price class via Round-17 foundations F1–F6; finite
+   odd-harmonic checks retained as supporting evidence only; abstract
+   geometric characterization separated from existence of genuine tensor
+   spectral points/Euclidean flat law and from causal realization; higher-dim
+   `n>=3` kept open/conditional with the tetrahedron difference-body
+   (cuboctahedron, non-zonotope) obstruction.
+5. Refreshed results/manifests/provenance in dependency order
+   (arithmetic/foundations/invariants/separations, then
+   ca_lab/inverse/competitive_discovery, then adv/spec_adv) and rebuilt
+   claims.

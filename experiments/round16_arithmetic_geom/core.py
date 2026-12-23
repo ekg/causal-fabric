@@ -724,17 +724,25 @@ def coppersmith_winograd_results(log: CheckLog, d_max: int = 8) -> Dict[str, obj
     log.check(
         "cw_gap_threshold",
         smallest == 25,
-        f"smallest d in 2..64 with d^3>27(d-1)^2 is {smallest}",
+        f"smallest d in 2..64 with d^3>27(d-1)^2 is {smallest} (wire upper-bound certificate inequality)",
     )
     # Verify for all d in 2..64 that gap positivity matches the integer test.
     all_match = True
     for d in range(2, 65):
         if (d ** 3 > 27 * (d - 1) ** 2) != (d >= 25):
             all_match = False
-    log.check("cw_gap_threshold_to_64", all_match, "integer test matches d>=25 through 64")
+    log.check("cw_gap_threshold_to_64", all_match,
+              "integer test matches d>=25 through 64; this is the upper-bound-certificate inequality threshold, "
+              "not the actual tensor-price separation threshold (open below 25, including d=3)")
     return {
         "rows": rows,
         "smallest_gap_positive_d": smallest,
+        "upper_bound_certificate_inequality_first_d": smallest,
+        "comparison_meaning": "exact comparison w(Y)=(3/2)log2 d against the wire-sum upper bound log2(d-1)+(3/2)log2 3",
+        "separation_certificate": "wire_sum_upper_bound (source ordinary-sum bound); inequality d^3>27(d-1)^2",
+        "certified_d_range": "d>=25",
+        "actual_price_threshold_status": "open",
+        "qualification": "does not prove P(U) equals the wire upper bound; actual tensor-price separation for 2<=d<=24 (including d=3) is open",
         "asymptotic_gap": "w(Y) - [log2(d-1)+(3/2)log2 3] = (1/2)log2 d + O(1) -> infinity",
     }
 

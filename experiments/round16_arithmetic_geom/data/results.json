@@ -163,12 +163,12 @@
    "passed": true
   },
   {
-   "detail": "smallest d in 2..64 with d^3>27(d-1)^2 is 25",
+   "detail": "smallest d in 2..64 with d^3>27(d-1)^2 is 25 (wire upper-bound certificate inequality)",
    "name": "cw_gap_threshold",
    "passed": true
   },
   {
-   "detail": "integer test matches d>=25 through 64",
+   "detail": "integer test matches d>=25 through 64; this is the upper-bound-certificate inequality threshold, not the actual tensor-price separation threshold (open below 25, including d=3)",
    "name": "cw_gap_threshold_to_64",
    "passed": true
   },
@@ -1164,7 +1164,11 @@
   "tensors": "leg ordering declared per construction; restriction S <= T iff S=(tensor local linear maps)T"
  },
  "coppersmith_winograd": {
+  "actual_price_threshold_status": "open",
   "asymptotic_gap": "w(Y) - [log2(d-1)+(3/2)log2 3] = (1/2)log2 d + O(1) -> infinity",
+  "certified_d_range": "d>=25",
+  "comparison_meaning": "exact comparison w(Y)=(3/2)log2 d against the wire-sum upper bound log2(d-1)+(3/2)log2 3",
+  "qualification": "does not prove P(U) equals the wire upper bound; actual tensor-price separation for 2<=d<=24 (including d=3) is open",
   "rows": [
    {
     "U_bound_symbolic": "log2(1)+(3/2)*log2(3)",
@@ -1286,7 +1290,9 @@
     "w(Y)_symbolic": "(3/2)*log2(8)"
    }
   ],
-  "smallest_gap_positive_d": 25
+  "separation_certificate": "wire_sum_upper_bound (source ordinary-sum bound); inequality d^3>27(d-1)^2",
+  "smallest_gap_positive_d": 25,
+  "upper_bound_certificate_inequality_first_d": 25
  },
  "divisibility_bound_example": {
   "R": 1,

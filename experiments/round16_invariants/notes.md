@@ -17,13 +17,20 @@ This lane attempted new invariants/theorems of tensor geometry and recorded
 both positive results and rigorous obstructions.
 
 1. **Classification theorem for Minkowski-additive geometric prices (Theorem
-   A, proved).** On planar convex charts, a functional satisfying translation
-   invariance, Minkowski additivity, continuity (implied by monotonicity),
-   positive homogeneity and the segment law `f([x,y])=|x-y|` is exactly
-   `f(K) = ∫ h_K dμ` for a unique signed Radon measure `μ` on `S^1` with zero
-   barycentre. Its even part is forced to be the uniform measure `(1/2)dθ`, so
-   `f = W_2 + L_ν` with `ν` odd and zero-barycentre; inclusion monotonicity is
-   equivalent to `μ ≥ 0`.
+   A, proved).** On planar convex charts, a functional satisfying (A1)
+   translation invariance, (A2) Minkowski additivity, (A5) the segment law
+   `f([x,y])=|x-y|`, and either (A6) inclusion monotonicity (which implies the
+   sup-norm Lipschitz condition (HL) on the support-function span and also A3
+   Hausdorff continuity and A4 positive homogeneity) or explicit (HL)
+   `|f(K)-f(L)| <= C ||h_K-h_L||_∞` is exactly
+   `f(K) = ∫ h_K dμ` for a unique finite signed Radon measure `μ` on `S^1`
+   with zero barycentre. Bare (A3) Hausdorff continuity alone is a proof gap
+   for the Riesz extension, not a silently assumed hypothesis. The even part
+   is forced to be the uniform measure `(1/2)dθ`, so `f = W_2 + L_ν` with `ν`
+   odd and zero-barycentre. Conversely every finite signed Radon `μ` with zero
+   barycentre and even part `μ_e=(1/2)dθ` satisfies A1,A2,A3,A4,A5 and (HL)
+   with `C=|μ|(S^1)`; inclusion monotonicity (A6) holds iff `μ ≥ 0` (signed
+   `μ_9=(1/2+9cos3θ)dθ` has `f_9(-T)=-12/25<0` and is not monotone).
 2. **Refutation of the A3 open-question conjecture (Theorem B, refuted).**
    Adding Minkowski additivity to joint convexity + monotonicity + translation
    invariance + homogeneity + pair values does **not** force the normalized
@@ -56,12 +63,18 @@ both positive results and rigorous obstructions.
    Consequently no restriction-monotone function of the party-cut rank tuple
    or party-cut spectrum can be a complete invariant of the restriction
    preorder.
-5. **Sharp conjecture with exact evidence (Conjecture F).** The universal
-   spectral-space triple bound `f({a,b,c}) ≤ half-perimeter = W_2` for all
-   triples and all placements would exclude every nonzero odd mode and hence
-   force `f = W_2`; exact evidence reduces this to nonvanishing of every odd
-   triangle harmonic (verified for `m = 3,5,7,9,11` on the 3-4-5 triangle), and
-   every nonzero Fourier-3 mode provably violates the bound in some rotation.
+5. **Sharp triple-bound theorem (former Conjecture F, now proved for the
+   abstract Minkowski-additive price class).** Under (A1),(A2),(A5) and the
+   universal triangle bound `f({a,b,c}) ≤ half-perimeter = W_2({a,b,c})` for
+   all triples and placements, the Round-17 foundations proof F1-F6 forces
+   `f = W_2` on all triangles and convex polygons (and on all compact convex
+   bodies when A3 or A6 is added). The Round-16 finite odd-harmonic checks
+   (`(C_m,S_m)≠(0,0)` for `m = 3,5,7,9,11` on the 3-4-5 triangle) are retained
+   as independent supporting evidence only. This is an abstract
+   convex-geometry characterization; it does not construct a genuine tensor
+   spectral point or verify the source preprint flat law (see §6), and the
+   higher-dimensional `n≥3` case remains open/conditional (the tetrahedron
+   difference body is not a zonotope).
 
 No unverified preprint theorem is used as a premise. Connections to the OpenAI
 Euclidean flat law (Theorem 5.3 of the revision, a preprint result) are
@@ -122,25 +135,44 @@ statements are proved in the text.
 ### Theorem A (Classification)
 
 Let `f` be a real-valued functional on nonempty compact convex subsets of `R²`
-satisfying (A1), (A2), (A6) inclusion monotonicity [which implies (A3)
-Hausdorff continuity and (A4) real positive homogeneity, as proved in Step 1]
-and (A5) the segment law. (Equivalently one may assume (A1),(A2),(A4),(A5)
-plus Lipschitz continuity of `f` on the support-function span; the monotone
-form is the one relevant to A3 and to Theorem B.)
-Then there exists a unique signed Radon measure `μ` on `S¹` with zero
+satisfying (A1) translation invariance, (A2) Minkowski additivity, (A5) the
+segment law `f([x,y])=|x-y|`, and **either** (A6) inclusion monotonicity
+[which implies the sup-norm Lipschitz condition (HL)
+`|f(K)−f(L)| ≤ f(B) ||h_K−h_L||_∞` on the support-function span for any
+compact convex `B` such as the unit disk, and also implies (A3) Hausdorff
+continuity and (A4) real positive homogeneity, as proved in Step 1] **or**
+the explicit condition (HL): there exists `C < ∞` with
+`|f(K)−f(L)| ≤ C ||h_K−h_L||_∞` for all compact convex `K,L`.
+Bare Hausdorff continuity (A3) alone is **not** shown by this proof to bound
+the linear functional on the support-function span: the cone of support
+functions has empty sup-norm interior (witness `h_n = 2 + (1/n²)cos(nt)`, whose
+curvature `g''+g+C = 2 + (1/n²)(1−n²)cos(nt)` is at least `1+1/n²>0`, so `h_n`
+is a support function, while `||h_n − 2||_∞ = 1/n² → 0`); hence (A3) alone is a
+proof gap for the Riesz extension, not a silently assumed hypothesis.
+Then there exists a unique finite signed Radon measure `μ` on `S¹` with zero
 barycentre `∫ u dμ(u) = 0` such that
 
 ```
 f(K) = ∫_{S¹} h_K(u) dμ(u)     for every compact convex K.
 ```
 
-Conversely every signed Radon measure with zero barycentre **and** even part
-`mu_e=(1/2)dtheta` (equivalently `mu=(1/2)dtheta+nu` with `nu` odd
-zero-barycentre) defines such an `f`. Zero barycentre alone is insufficient:
-`mu=cos(3theta)dtheta` has zero barycentre but `f(segment)=0 != length`
-(segment `(0,0)-(3,4)` has length 5), since `h_segment` is even up to the
-linear midpoint term; this audit counterexample is preserved as a scope
-qualification, not a refutation of the forward classification.
+Conversely every **finite signed** Radon measure `μ` with zero barycentre and
+even part `μ_e=(1/2)dθ` (equivalently `μ=(1/2)dθ+ν` with `ν` odd
+zero-barycentre) defines `f(K)=∫h_K dμ` satisfying (A1),(A2),(A5) and (HL)
+with `C=|μ|(S¹)`; it satisfies (A3) Hausdorff continuity and (A4) positive
+homogeneity automatically, and it satisfies (A6) inclusion monotonicity **if
+and only if** `μ ≥ 0`. A signed `μ` with `μ_e=(1/2)dθ` but `μ` not `≥0`
+satisfies A1,A2,A3,A4,A5,(HL) but **not** A6: for example
+`μ_9=(1/2+9cos3θ)dθ` has density `−17/2<0` at `cos3θ=−1`, zero barycentre and
+the segment law, yet on the 3-4-5 triangle `W_2=6`, `C_3=18/25`, so
+`f_9(T)=312/25` while `f_9(−T)=−12/25<0` and `{0}⊆−T` has `f_9({0})=0`, a
+monotonicity failure (`results.json`
+`classification_hypotheses_audit.mu_9_counterexample`). Zero barycentre alone
+is insufficient: `mu=cos(3theta)dtheta` has zero barycentre but
+`f(segment)=0 != length` (segment `(0,0)-(3,4)` has length 5), since
+`h_segment` is even up to the linear midpoint term; this audit counterexample
+is preserved as a scope qualification, not a refutation of the forward
+classification.
 Moreover:
 
 1. The even part `μ_e = (μ + μ̃)/2` (where `μ̃` is the pushforward under
@@ -332,6 +364,13 @@ and Minkowski additive, but is not monotone: on `T` it takes value `3`, on
 hypothesis is essential for the convex family, and even then does not remove
 the odd freedom (Theorem B). ∎
 
+**Converse caveat and `μ_9` witness.** A signed `μ` with the correct even part
+`(1/2)dθ` already satisfies A1,A2,A3,A4,A5 and (HL), but not necessarily A6.
+The exact witness `μ_9=(1/2+9cos3θ)dθ` has density `−17/2<0` at `cos3θ=−1`,
+zero barycentre, the segment law, and `f_9(T)=312/25`, `f_9(−T)=−12/25<0` on
+the 3-4-5 triangle; since `{0}⊆−T` has `f_9({0})=0`, monotonicity fails
+(`results.json` `classification_hypotheses_audit`).
+
 ---
 
 ## 4. Theorem C: Fourier certificate for the even part
@@ -500,53 +539,91 @@ lower bounds are then exact algebraic consequences.
 
 ---
 
-## 7. Conjecture F and open problems
+## 7. Former Conjecture F (now proved) and open problems
 
-### Conjecture F (triple bound excludes odd modes)
+### Theorem F (triple bound excludes odd modes; proved in the abstract price class)
 
-Let `f` satisfy (A1),(A2),(A5) and monotonicity. If in addition the universal
-spectral triple bound
-
-```
-f({a,b,c}) ≤ (|a−b|+|b−c|+|c−a|)/2 = W_2({a,b,c})
-```
-
-holds for all triples and all placements, then `f = W_2`.
-
-**Proof progress.** By Theorem A, `f=W_2+L_ν`, `ν` odd zero-barycentre. For a
-triangle `T` and rotation `α`, `f(R_αT)−W_2(R_αT)=∫h_{R_αT}dν`. The rotation
-average is zero:
+Let `f` satisfy (A1) translation invariance, (A2) Minkowski additivity, (A5)
+the segment law, and the universal triangle bound
 
 ```
-(1/2π)∫_0^{2π} ∫ h_{R_αT} dν dα = ∫ (average_α h_{R_αT}) dν = W_2(T)·ν(S¹) = 0,
+f(conv{a,b,c}) ≤ (|a−b|+|b−c|+|c−a|)/2 = W_2(conv{a,b,c})
 ```
 
-because the rotation average of `h_{R_αT}` is the constant function `W_2(T)`
-(mean width) and `ν` is odd (`ν(S¹)=0`). Hence if the triple bound holds for
-every rotation, then `∫h_{R_αT}dν ≤ 0` with zero average, so
-`∫h_{R_αT}dν = 0` for all `α` and all triangles `T`. Expanding `h_{R_αT}` in
-Fourier series in `α`, this forces `ĥ_T(n)·ν̂(−n)=0` for every `n` and every
-triangle `T`. Exact computation on the rational 3-4-5 triangle shows
-`(C_m,S_m)≠(0,0)` for `m=3,5,7,9,11` (all odd harmonics tested); the same
-nonvanishing for every odd `m` is the remaining finite-to-all Fourier lemma.
-For the Fourier-3 family the hypothesis fails directly: every `ε≠0` violates
-the bound in some orientation (exact orientation scans for `ε=±1/2` in
-`results.json`: `C_3=18/25` on the identity orientation and `C_3=-18/25` on the
-central reflection, so one of the two signs matches `ε`).
+for every planar triple and every placement. Then `f(T)=W_2(T)` for every
+planar triangle `T` and `f(P)=W_2(P)` for every convex polygon `P`. For all
+nonempty compact convex planar bodies add either (A3) Hausdorff continuity or
+(A6) inclusion monotonicity (which implies Hausdorff Lipschitz continuity);
+then `f=W_2` on all compact convex bodies. Status: **proved** for this abstract
+Minkowski-additive price class by the Round-17 foundations proof F1-F6
+(`experiments/round17_foundations/data/results.json`, `conjecture_F.steps`).
 
-**Why this matters.** If Conjecture F holds, it gives a characterization of
-`W_2` purely from the spectral-space triple extraction inequality (the
-3-AP-free wire extraction of the Euclidean paper §5.1, itself cited/conditional
-on Behrend-density) without needing the full flat-law machinery, and it would
-prove that the odd Fourier freedom of Theorem B is invisible to spectral
-prices.
+**Proof steps F1-F6 (Round-17 foundations).**
+
+- **F1 (difference-body segment sum).** For `T=conv{p0,p1,p2}` and
+  `u=p1−p0`, `v=p2−p0`, the support-function identity
+  `h_Z(w)=max(0,u·w)+max(0,v·w)+max(0,(v−u)·w)=width_T(w)+v·w` gives
+  `Z=[0,u]+[0,v]+[0,v−u]=(T−T)+v` exactly, so
+  `f(Z)=f(T−T)=f(T)+f(−T)`.
+- **F2 (perimeter value).** A2 and A5 give
+  `f(T)+f(−T)=f(T−T)=|u|+|v|+|v−u|=perimeter(T)` (for degenerate collinear
+  triangles this is twice the diameter, i.e. the Cauchy perimeter of the
+  segment).
+- **F3 (triangle bound equality).** The two universal bounds
+  `f(T)≤perimeter(T)/2` and `f(−T)≤perimeter(T)/2` sum to `perimeter(T)`, which
+  equals `f(T)+f(−T)`; hence both are equalities and
+  `f(T)=f(−T)=perimeter(T)/2=W_2(T)` for every planar triangle.
+- **F4 (convex-union valuation).** If `K,D` are nonempty compact convex with
+  `K∪D` convex, `A=conv(K∪D)=K∪D` and `B=K∩D`, then `A+B=K+D`
+  (and `h_A+h_B=h_K+h_D`, equivalently `h_A=max(h_K,h_D)`,
+  `h_B=min(h_K,h_D)`).
+- **F5 (triangulation induction).** Fan-triangulating a convex polygon and
+  applying F4 cancels internal diagonals once, leaving
+  `f(P)=(1/2)perimeter(P)=W_2(P)` for every convex polygon.
+- **F6 (Hausdorff extension).** Under A6, monotonicity gives
+  `|f(K)−f(L)|≤f(B)d_H(K,L)`; alternatively A3 is assumed. Inscribed polygons
+  approximate any compact convex `K` in Hausdorff distance, and `W_2` is
+  continuous, so `f=W_2` on all nonempty compact convex planar bodies.
+
+**Retained Round-16 evidence (supporting only).** The original finite
+odd-harmonic computation remains valid independent evidence: on the rational
+3-4-5 triangle `(C_m,S_m)≠(0,0)` for `m=3,5,7,9,11`, and every nonzero
+Fourier-3 mode (`μ_ε=(1/2+ε cos3θ)dθ`, `ε≠0`) violates the triangle bound in
+some orientation (`C_3=18/25` identity, `−18/25` reflected). The earlier
+rotation-average/Fourier route to nonvanishing of all odd triangle harmonics
+is no longer required for the theorem but is preserved as supporting analysis.
+
+**Scope separation (important).** F1-F6 prove an abstract convex-geometry
+characterization of Minkowski-additive prices with the universal triangle
+bound. They do **not** construct a genuine tensor spectral point, do not
+verify the source preprint or Euclidean flat law, and make no
+causal/nearest-neighbour realization claim. Whether a genuine spectral-space
+price realizes `W_2` or the source flat law remains conditional/unverified.
+
+**Higher-dimensional obstruction.** The planar proof does not extend
+automatically to `n≥3`: the difference body `T−T` of a tetrahedron is a
+cuboctahedron with a non-centrally-symmetric triangular exposed face, hence is
+not a zonotope, so the planar 3-segment identity F1 has no 3D analogue. What is
+proved is the planar-subspace restriction `f=half_perimeter_P` on every affine
+2-plane `P` inside `R^n`; classification on genuinely 3D bodies remains
+open/conditional on an additional spherical cosine/Radon injectivity and
+density lemma.
+
+**Why this matters.** The theorem characterizes `W_2` purely from the universal
+triangle-extraction bound (the 3-AP-free wire extraction of the Euclidean
+paper §5.1, itself a source/cited input), without the full flat-law machinery,
+and shows the odd Fourier freedom of Theorem B is excluded in the abstract
+price class under that bound. It remains separate from any claim about
+existence of genuine spectral points.
 
 ### Other open questions (prioritized)
 
-1. **Full spectral exclusion of µ_o.** Prove or disprove Conjecture F. First
-   step: prove `(C_m,S_m)≠(0,0)` for all odd `m≥3` for one explicit rational
-   triangle (or find a counterexample family). A proof via a closed-form
-   formula for `C_m,S_m` and sign/root analysis is likely feasible.
+1. **Genuine spectral exclusion of µ_o.** The abstract price-class statement
+   (former Conjecture F) is now proved via F1-F6; what remains open is whether
+   a genuine tensor spectral point or the source Euclidean flat law exists
+   with the required properties, and whether the universal triangle bound
+   follows for actual spectral prices without source assumptions. The finite
+   odd-harmonic checks remain useful independent certificates.
 2. **Which positive measures are spectral?** Characterize positive zero-
    barycentre `μ` on `S¹` that arise as `shared-label` derivatives of an
    actual spectral price in some spectral space. Conjecture: only `μ=(1/2)dθ`
@@ -558,7 +635,12 @@ prices.
    bodies in `R^d` with the spherical cosine transform (Gegenbauer
    coefficients nonzero for even degrees); check the odd-mode classification
    and the number of surviving symmetry constraints. We only proved the
-   planar case in detail and cite spherical harmonics for `d≥3`.
+   planar case in detail. The direct planar proof does not generalize: the
+   tetrahedron difference body is a cuboctahedron whose triangular exposed
+   face is not centrally symmetric, hence not a zonotope; only the affine
+   2-plane restriction `f=half_perimeter_P` is proved. Higher-dimensional
+   classification is open/conditional on spherical cosine/Radon injectivity
+   and density.
 4. **Complete restriction invariants below full tensor rank.** Is there a
    polynomial-time/exact invariant (beyond party-cut spectra) that decides the
    restriction preorder on `M_2`, `W`, `GHZ` and small stabilizer tensors,

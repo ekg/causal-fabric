@@ -1,0 +1,74 @@
+{
+  "audited_head": "00a13bd",
+  "audited_lanes": [
+    "round17_exotic_regularized",
+    "round17_interval_subrank"
+  ],
+  "check_count": 21,
+  "check_failures": 0,
+  "claim_counts_audited": {
+    "round17_exotic_regularized": 12,
+    "round17_interval_subrank": 15
+  },
+  "claims_file": "claims.tsv",
+  "claims_sha256": "fbccee5584306fef19a95f915f5f4a756596b25d532e58d374db60a8bb899093",
+  "command": "python3 -m experiments.round17_wave5_audit.run_all",
+  "lane": "round17_wave5_audit",
+  "notes": "Fresh time-bounded independent audit of Round-17 Wave-5 lanes round17_exotic_regularized (12 claims) and round17_interval_subrank (15 committed claims; tasking headline 16/28 is off by one, D8). Exact certificates independently recomputed; 27-claim verdict ledger; discrepancies D1-D8, qualifications Q1-Q10, open risks R1-R7; critical D->C^1 contraction refinement to Q~=4 found invalid.",
+  "notes_file": "notes.md",
+  "notes_sha256": "c9a3f3b86ff43082cf02d36b7543ccfe4af4ed5a2379e22ba33afbf053f7afdc",
+  "owned_source_sha256": {
+    "experiments/round17_wave5_audit/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/round17_wave5_audit/claims.tsv": "fbccee5584306fef19a95f915f5f4a756596b25d532e58d374db60a8bb899093",
+    "experiments/round17_wave5_audit/core.py": "cb647df637c55823556a6781bd84e9d4372e5dfeabcd33e87fb659f974f29186",
+    "experiments/round17_wave5_audit/notes.md": "c9a3f3b86ff43082cf02d36b7543ccfe4af4ed5a2379e22ba33afbf053f7afdc",
+    "experiments/round17_wave5_audit/run_all.py": "36204dbfbcfedecb137b733c8ad42736a2a868ef20d9eeeb23837d2528348093",
+    "tests/test_round17_wave5_audit.py": "c8c747e99f991e6e07b1a2ab57f79dcb0809ebdf306c3197d6d699228c776dd3"
+  },
+  "owner": "round17-wave5-audit",
+  "parameters": {
+    "caps": {
+      "box_restriction_certificates": 11,
+      "d4_q8_unitary_entries": 512,
+      "declared_pairs_exotic": 6,
+      "declared_pairs_interval": 8,
+      "exotic_catalogue_tensors": 19,
+      "interval_catalog_tensors": 16,
+      "nested_claim_counts_committed": {
+        "round17_exotic_regularized": 12,
+        "round17_interval_subrank": 15
+      },
+      "note": "bounded exact maps/certificates certify finite identities/orderings only; large tensor squares are handled symbolically, not by Gaussian elimination",
+      "small_square_profiles": 1
+    },
+    "exact_arithmetic": "int, fractions.Fraction, Q(i), Q(sqrt(2),i), GF(4); no float/RNG/clock/sibling imports",
+    "field": "Q exact certificates; Q(i) for rectangle profiles; Q(sqrt(2),i) for D4/Q8 Fourier unitaries",
+    "no_floating_point": true,
+    "no_randomness": true,
+    "no_sibling_imports": true
+  },
+  "prefix": "R17W5AUD-",
+  "results_bytes": 122557,
+  "results_file": "results.json",
+  "results_sha256": "a9a50431f9307ffb6ba7ced7ba11de1be1a709afe63f402ddf110e40af7ea9e0",
+  "round": 17,
+  "source_sha256": {
+    "experiments/round17_wave5_audit/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/round17_wave5_audit/claims.tsv": "fbccee5584306fef19a95f915f5f4a756596b25d532e58d374db60a8bb899093",
+    "experiments/round17_wave5_audit/core.py": "cb647df637c55823556a6781bd84e9d4372e5dfeabcd33e87fb659f974f29186",
+    "experiments/round17_wave5_audit/notes.md": "c9a3f3b86ff43082cf02d36b7543ccfe4af4ed5a2379e22ba33afbf053f7afdc",
+    "experiments/round17_wave5_audit/run_all.py": "36204dbfbcfedecb137b733c8ad42736a2a868ef20d9eeeb23837d2528348093",
+    "tests/test_round17_wave5_audit.py": "c8c747e99f991e6e07b1a2ab57f79dcb0809ebdf306c3197d6d699228c776dd3"
+  },
+  "sources_verified": 10,
+  "test_command": "python3 -m pytest -q tests/test_round17_wave5_audit.py",
+  "test_file": "tests/test_round17_wave5_audit.py",
+  "test_sha256": "c8c747e99f991e6e07b1a2ab57f79dcb0809ebdf306c3197d6d699228c776dd3",
+  "verdict_counts": {
+    "partially_refuted": 1,
+    "refuted": 0,
+    "replicated": 11,
+    "replicated_with_qualification": 15,
+    "underdetermined": 0
+  }
+}

@@ -471,6 +471,40 @@ non-spectral wording; corrected), 0 refuted/underdetermined; critical D7
 validates [2,4]; documentation/sign/scope repairs D1-D6 applied.
 
 
+## 4octies. Wave-6 endpoint exactness and regularized spectral status
+
+**Endpoint exactness (`round17_endpoint_exact`).** From wedge decomposition
+`phi(T_G)=4+phi(K4)` for G∈{D4,Q8} (K4_trace4 profile `[4,4,16,4,4,4,4]`,
+support16, R~=16, Q~∈[2,4]), exact `R~(D4)=R~(Q8)=20` and
+`Q~(D4)=Q~(Q8)=4+Q~(K4)∈[6,8]`. OA± have exact `<3>_4` boxes so single-copy
+`Q=3` and `Q~∈[3,4]`; R~=16 both. Rectangle pair: Q=1, R~=4, exact
+degeneration to W4 and CGZ `Q~(W4)=4/3^{3/4}` bracket `7/4<...<9/5`, so
+`Q~∈[4/3^{3/4},2]`. For twisted T_trivial/T_pauli, n=1 monomial max is2, but
+n=2 exact box `<5>_4` (X=[0,1,2,4,8],Y=[0,6,9,14,13],W=[0,7,11,10,5]) refutes
+the earlier packing bound `r≤2^n` and yields `Q(T²)≥5`, `Q~∈[sqrt(5),4]`,
+R~=16; exact Q~ and equality remain open. GIT polystability blocks balanced
+degenerations; K4 `<2>_4` box included; no pair has provably disjoint
+endpoints; omega>2 and R~(U3)>3 reductions preserved.
+
+**Regularized spectral status (`round17_spectral_status`).** `F~_theta`
+(`R_theta=sup_n E_theta(T^n)/n`) is Fekete well-defined, restriction-monotone,
+normalized, power-homogeneous, supermultiplicative/superadditive with
+`F_theta≤F~_theta≤M^theta` (and ≤F^θ laminar), equals CVZ singular spectral
+point; only multiplicativity/additivity remain open for k≥4 laminar
+non-singleton (k=3 all θ positive). Choi-family T_M has flat marginal in
+SL-orbit closure only under full-rank-flat condition `rank(M^{∘2})^n=1`;
+S_{1/5} and Q_{12/13} exact determinant bounds (`1/625`, `64/13^4 <1/256`)
+give finite-power strictness `E(T^n)<nE^θ(T)` every n, limit strictness open.
+Operation/interpolation/regularized-upper/support/slice candidates no-go;
+declared pairs blind; no new spectral point or separator.
+
+**Independent Wave-6 audit (`round17_wave6_audit`).** 9 claims, 14 checks
+0 failures; 26 claims pre-remediation 16 replicated/9 qualified/1 historical
+partially-refuted R17EXACT-06 (packing refuted as above; corrected post-audit)/
+0 refuted/0 underdetermined; small exact certificates and sources independently
+recomputed; D1-D8 fixes applied.
+
+
 ## 5. Cut-incidence determination and `n=3` duality
 
 For shared-label products `T_w=⊗_S Δ_S(2)^{⊗w_S}` and cuts
@@ -631,10 +665,12 @@ checks; rank-only classification/operations/intervals/ALP), and
 20/10/0/0 + corrected isospectral note), `round17_exotic_regularized` (12
 claims/12 checks), `round17_interval_subrank` (15 claims/12 checks),
 `round17_wave5_audit` (12 claims, 21 checks 0 failures; 27-claim ledger
-11/15/1 historical/0/0), plus `round17_audit2` (fresh independent
-adversarial/spec audit; see report §6). Full exact characteristic polynomials
+11/15/1 historical/0/0), `round17_endpoint_exact` (16 claims/14 checks),
+`round17_spectral_status` (10 claims/10 checks), `round17_wave6_audit` (9
+claims, 14 checks 0 failures; 26-claim ledger 16/9/1 historical/0/0), plus
+`round17_audit2` (fresh independent adversarial/spec audit; see report §6). Full exact characteristic polynomials
 are committed for all 14 D4/Q8 cuts. Final verification:
-`bash tools/reproduce.sh --quick` 3,044 tests passed / 240 files, 0
-failures, Lake 65 jobs, 70 Round-16 + 256 Round-17 manifest hashes across 33
-manifests; claims 3810 total / 535 Round-17 (420 proved, 62 independently
-reproduced, 42 conjectural, 11 refuted).
+`bash tools/reproduce.sh --quick` 3,081 tests passed / 243 files, 0
+failures, Lake 65 jobs, 70 Round-16 + 279 Round-17 manifest hashes across 36
+manifests; claims 3845 total / 570 Round-17 (446 proved, 69 independently
+reproduced, 43 conjectural, 12 refuted).

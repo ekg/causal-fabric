@@ -567,7 +567,7 @@ def choi_flat_obstruction() -> dict:
             "whitening attains flatness at n=1)"
         ),
         "consequence": (
-            "for rank(M^{circ 2})>=2 (e.g. the BCFLN S_{1/5} integer tensor "
+            "under full-rank-flat hypothesis for rank(M^{circ 2})>=2 (e.g. the BCFLN S_{1/5} integer tensor "
             "with M=[[1,2],[2,1]]), no finite tensor power admits a flat "
             "AB|CD marginal in the local SL-orbit closure, so "
             "E_{delta_{AB|CD}}(S^{otimes n}) < n*log_2 R_{AB|CD}(S) = 2n for "

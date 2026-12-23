@@ -246,3 +246,17 @@ Core recomputation is deterministic (two independent calls give identical
 canonical JSON); `manifest.json` records results and owned-source hashes, and
 `tests/test_round17_wave6_audit.py` re-checks hashes, determinism,
 recomputations, registers and static properties.
+
+## 10. Post-audit target remediation (after Wave-6 integration)
+
+Target lanes repaired: endpoint `R17EXACT-06` packing clause replaced by the
+n=2 exact `<5>_4` box counterexample (X=[0,1,2,4,8], Y=[0,6,9,14,13],
+W=[0,7,11,10,5], S3=S4=W; r=5>4; Q(T^2)>=5; Q~ in [sqrt(5),4]); `sed`
+T_rect singleton ranks corrected to [2,2,2,2] (mask list 1,7,11,13); K4
+`<2>_4` box certificate added to results; notes/claims/table/open ledger
+updated; spectral_status claim04 full-rank-flat qualifier added, claim08
+support-functional scope corrected (SDW upper zeta=F_theta only for theta in
+P([d]); ALP Prop 8.15 3-mode only), S entropy prose corrected to
+`(5^10,4^3,10)`. Both target lanes rerun with 0 check failures and tests
+passing; audit historical discrepancy register/pre-remediation verdict ledger
+retained for provenance.

@@ -208,7 +208,7 @@ def test_endpoint_table_and_verdicts():
     rows = {r["pair"]: r for r in table["rows"]}
     assert rows["OA_plus_vs_OA_minus"]["Q_tilde"]["OA_plus"] == [3, 4]
     assert rows["OA_plus_vs_OA_minus"]["Q_tilde"]["OA_minus"] == [3, 4]
-    assert rows["T_trivial_vs_T_pauli"]["Q_tilde"]["T_trivial"] == [2, 4]
+    assert rows["T_trivial_vs_T_pauli"]["Q_tilde"]["T_trivial"] == ["sqrt(5)", 4]
     assert rows["Rectangle_conjugate_pair"]["Q_tilde"]["T_rect"] == ["4/3^(3/4)", 2]
     assert rows["D4_vs_Q8"]["R_tilde"]["D4"] == [20, 20]
     assert rows["D4_vs_Q8"]["Q_tilde"]["D4"] == [6, 8]

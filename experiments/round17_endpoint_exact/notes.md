@@ -60,7 +60,7 @@ declared balanced matched-`B` pairs. It proves:
    pair is proved to have different `Q~` or `R~`; no unconditional universal
    spectral point or GP1–GP7 price separator is produced. Monomial box
    restrictions cannot sharpen `T_trivial/T_pauli` beyond `Q~>=2` (exact
-   translate-packing lemma `r<=2^n` for all `n`). Balanced polystability
+   n=2 counterexample `r=5>4` refutes the earlier packing lemma; `Q~>=sqrt(5)`). Balanced polystability
    blocks any strict balanced degeneration of `T_rect` to `<2>_4`, so
    degeneration methods cannot prove `Q~(T_rect)=2`. Failure to construct a
    restriction is explicitly not treated as proof of equality.
@@ -247,29 +247,18 @@ non-balanced limits such as `W_4`.
 
 ---
 
-## 5. Theorem D — Monomial box packing for `T_trivial/T_pauli`
+## 5. Theorem D — Monomial boxes and refutation of the packing bound
 
-**Theorem D.** For every `n >= 1`, every monomial box restriction
-`<r>_4 <= T_trivial^{otimes n}` (equivalently `T_pauli^{otimes n}`) satisfies
-`r <= 2^n`.
-
-*Proof.* The support code of `T_trivial^{otimes n}` is
-`C_n = {(x,y,x+y,x+y) : x,y in F_2^{2n}}` (write GF(4)^n additively as
-`F_2^{2n}`). A monomial box with coordinate sets `S_1,S_2,S_3,S_4` can give
-a diagonal matching of size `r` only if `S_3=S_4=Z`, `S_1=A`, `S_2=B` and
-the selected sums are `Z = {a_i+b_i}` with all other sums `a+b`
-(`a in A`, `b in B`) outside `Z`.  If `a+b = a'+b'` with `a,a' in A`,
-`b,b' in B`, then both pairs lie in the box and match to the same sum in
-`Z`; injectivity of the matching forces `(a,b)=(a',b')`, hence `b=b'`.
-Therefore the translates `A+b` (`b in B`) are pairwise disjoint in
-`F_2^{2n}`.  There are `|B|` such translates of `A`, so
-`|A| |B| <= 2^{2n}`, i.e. `r^2 <= 2^{2n}` and `r <= 2^n`. ∎
-
-Consequently monomial boxes alone cannot raise the asymptotic subrank lower
-bound for `T_trivial/T_pauli` above 2 (product boxes built from `<2>_4`
-achieve `r=2^n`). Their interval remains `Q~ in [2,4]`, `R~=16` exact.
-
----
+**Theorem D (corrected after audit R17W6AUD D1).** For `T_trivial`/`T_pauli`,
+single-copy `n=1` monomial box maxima are `r=2`. The earlier claimed general
+packing bound `r<=2^n` is **false**: for `n=2` in `F_2^4`, subsets
+`X=[0,1,2,4,8]`, `Y=[0,6,9,14,13]`, `W=[0,7,11,10,5]` (`S_3=S_4=W`) give
+exactly five inside terms at matching projections (`<5>_4 <= T^{otimes 2}`),
+so `r=5>4=2^2` and `r^2=25>16`. The translate-disjointness proof failed
+because collision sums may lie outside `W`. Consequently
+`Q(T^{otimes 2})>=5`, and power homogeneity gives `Q~>=sqrt(5)>2`. Together
+with `Q~<=4` (min cut rank) and `R~=16` exact, the proved interval is
+`Q~ in [sqrt(5),4]`; exact value/equality remain open.
 
 ## 6. Theorem E — scoped no-go for balanced degenerations (GIT)
 
@@ -297,7 +286,7 @@ Updated endpoint table (`results.json: endpoint_table`; 7 declared pairs):
 | `Delta_4 / M_2` | 3 | `4 / 4` | `4 / 2^omega` | iff `omega>2` (open) |
 | `Delta_3 / U_3` | 3 | `3 / 3` | `3 / [3,3931/1000]` | iff `R~(U_3)>3` (open) |
 | `OA_plus / OA_minus` | 4 | `[3,4] / [3,4]` | `16 / 16` | only if `Q~` differs inside `[3,4]` (open) |
-| `T_trivial / T_pauli` | 4 | `[2,4] / [2,4]` | `16 / 16` | only if `Q~` differs inside `[2,4]` (open) |
+| `T_trivial / T_pauli` | 4 | `[sqrt(5),4] / [sqrt(5),4]` | `16 / 16` | only if `Q~` differs inside `[sqrt(5),4]` (open) |
 | `T_rect / T_rect_conj` | 4 | `[4/3^(3/4),2]` both (conj.) | `4 / 4` | impossible (equal `Delta`) |
 | `T1_m / T2_m` | `m+3` | `2 / 2` | `[4*2^m,2^{omega+m}] / 4*2^m` | requires `R~(T1_m)>4*2^m`; implies `omega>2` |
 | `D4 / Q8` | 4 | `[6,8] / [6,8]` (LU and `4+phi(K_4)`) | `20 / 20` exact | impossible (all spectral points equal) |
@@ -366,7 +355,7 @@ spectral duality, quantum/support functionals, gauge points and the exact
 identity `phi(T_G)=4+phi(K_4)` and exact `R~(D4)=R~(Q8)=20`; the reduction
 `Q~(D4)=Q~(Q8)=4+Q~(K_4)` and the `K_4` profile; the exact `<3>_4` boxes
 and `Q=3` for the OA pair; the exact `T_rect -> W_4` formal degeneration and
-sharpened lower bound; the exact monomial-box packing lemma; and the scoped
+sharpened lower bound; the n=2 monomial-box counterexample to packing; and the scoped
 no-go/ledger. No broad priority claim is made over CVZ/VZ/STR/CGZ/ALP.
 
 ---
@@ -376,15 +365,15 @@ no-go/ledger. No broad priority claim is made over CVZ/VZ/STR/CGZ/ALP.
 **Open problems.** (1) `omega>2`; (2) `R~(U_3)>3`; (3) exact
 `Q~(K_4) in [2,4]`, equivalently exact `Q~(D4)=Q~(Q8)=4+Q~(K_4)` in
 `[6,8]`; (4) exact `Q~(OA_plus), Q~(OA_minus) in [3,4]` and whether they
-differ; (5) exact `Q~(T_trivial), Q~(T_pauli) in [2,4]` and equality;
+differ; (5) exact `Q~(T_trivial), Q~(T_pauli) in [sqrt(5),4]` and equality;
 (6) exact `Q~(T_rect) in [4/3^(3/4),2]`; (7) exact
 `R~(T1_m) in [4*2^m,2^{omega+m}]`; (8) exotic spectral points (ALP) values
 on declared pairs; (9) exact `R(T1_m)` and `GP1–GP8` for `k>=4`.
 
 **Honest negatives.** No declared pair endpoint separation; no unconditional
 universal-spectral-point or GP1–GP7 price separator; no exact `Q~` inside
-`[3,4]`, `[2,4]`, `[2,4]`, `[4/3^(3/4),2]` or `R~(T1_m)` inside its
-interval; monomial box methods cannot sharpen `T_trivial/T_pauli` beyond 2;
+`[3,4]`, `[sqrt(5),4]`, `[sqrt(5),4]`, `[4/3^(3/4),2]` or `R~(T1_m)` inside its
+interval; n=2 monomial box `<5>_4` sharpens `T_trivial/T_pauli` to `Q~>=sqrt(5)`;
 balanced polystability rules out proving `Q~(T_rect)=2` by degeneration to
 `<2>_4`; failure to construct a restriction is not endpoint equality.
 

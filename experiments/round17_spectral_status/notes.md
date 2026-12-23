@@ -476,7 +476,7 @@ independent exact certificate.  Note `13^13 = 302875106592253` and
 `2^{13 H} = 13^13/2^24` (equivalently `H = log_2 13 - 24/13`).
 
 **Exact value of the integer certificates:** `two_to_entropy_power` for `S` is
-`(5^{10}, 4^8, 10) = (9765625, 65536, 10)`; `2^{10 H_S} = 5^10/4^8` and
+`(5^{10}, 4^3, 10) = (9765625, 64, 10)` (unreduced `(10^{10},4^8,10)`); `2^{10 H_S} = 5^10/4^8` and
 `17/10 < H_S < 9/5` is decided by exact powers.  For `Q` it is
 `(13^13, 2^24, 13)` and `9/5 < H_Q < 19/10` is decided by exact powers.
 

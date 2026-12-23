@@ -211,9 +211,55 @@
           ]
         ],
         "tensor": "T_pauli"
+      },
+      {
+        "certified": true,
+        "conclusion": "<2>_4 <= K_4_trace4 over Q",
+        "inside_count": 2,
+        "matching": [
+          [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            "1"
+          ],
+          [
+            [
+              1,
+              3,
+              3,
+              2
+            ],
+            "1"
+          ]
+        ],
+        "matching_nonzero": true,
+        "r": 2,
+        "subsets": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "tensor": "K_4_trace4"
       }
     ],
-    "count": 4,
+    "count": 5,
     "no_4_for_OA_argument": "<4>_4 <= OA_plus or OA_minus would force every local map to be invertible (local dimension 4 = rank_i(<4>_4) <= rank(A_i) <= 4), making the tensor locally GL-equivalent to <4>_4 and forcing every cut rank to equal 4, contradicting the 2|2 cut rank 16."
   },
   "checks": [
@@ -233,7 +279,7 @@
       "ok": true
     },
     {
-      "detail": "exact n=1 monomial box maxima and disjoint-sumset packing lemma",
+      "detail": "exact n=1 monomial maxima; n=2 counterexample <5>_4 refutes packing and sharpens Q~>=sqrt(5)",
       "name": "monomial_boxes",
       "ok": true
     },
@@ -763,11 +809,11 @@
       {
         "Q_tilde": {
           "T_pauli": [
-            2,
+            "sqrt(5)",
             4
           ],
           "T_trivial": [
-            2,
+            "sqrt(5)",
             4
           ]
         },
@@ -782,9 +828,9 @@
           ]
         },
         "arity": 4,
-        "endpoint_difference_condition": "Q~ difference inside [2,4]; open",
+        "endpoint_difference_condition": "Q~ difference inside [sqrt(5),4]; open",
         "pair": "T_trivial_vs_T_pauli",
-        "verdict": "no endpoint separation; monomial box packing cannot raise lower bound beyond 2"
+        "verdict": "no endpoint separation; n=2 monomial box <5>_4 raises lower bound to sqrt(5)>2"
       },
       {
         "Q_tilde": {
@@ -871,7 +917,7 @@
     "T_rect_singleton_ranks": [
       2,
       2,
-      4,
+      2,
       2
     ],
     "consequence": "Degeneration arguments cannot prove Q~(T_rect)=2; they can only prove lower bounds via non-balanced limits such as W_4.",
@@ -1125,9 +1171,85 @@
         "witness_terms": null
       }
     ],
+    "n2_counterexamples": {
+      "pauli": {
+        "certified": true,
+        "inside_count": 5,
+        "r": 5,
+        "r_squared_gt_4_squared": true,
+        "subsets": [
+          [
+            0,
+            1,
+            2,
+            4,
+            8
+          ],
+          [
+            0,
+            6,
+            9,
+            14,
+            13
+          ],
+          [
+            0,
+            7,
+            11,
+            10,
+            5
+          ],
+          [
+            0,
+            7,
+            11,
+            10,
+            5
+          ]
+        ]
+      },
+      "trivial": {
+        "certified": true,
+        "inside_count": 5,
+        "r": 5,
+        "r_squared_gt_4_squared": true,
+        "subsets": [
+          [
+            0,
+            1,
+            2,
+            4,
+            8
+          ],
+          [
+            0,
+            6,
+            9,
+            14,
+            13
+          ],
+          [
+            0,
+            7,
+            11,
+            10,
+            5
+          ],
+          [
+            0,
+            7,
+            11,
+            10,
+            5
+          ]
+        ]
+      }
+    },
     "packing_lemma": {
-      "consequence": "Monomial box restrictions cannot improve the asymptotic subrank lower bound Q~ >= 2 for T_trivial/T_pauli; product boxes from <2>_4 achieve r = 2^n.",
-      "statement": "For T_trivial^{otimes n} (or T_pauli^{otimes n}), every monomial box restriction <r>_4 <= T^{otimes n} satisfies r <= 2^n.  Proof: the support code is {(x,y,x+y,x+y): x,y in F_2^{2n}}; a box matching with coordinate sets S_1,S_2 reduces to subsets Z,Y of F_2^{2n} with disjoint restricted sumsets (Z+Z) cap (Y+Y) = empty; the translates A+b (b in Y) are pairwise disjoint, so |Z| |Y| <= 2^{2n}, i.e. r <= 2^n."
+      "consequence": "Monomial boxes can raise Q~ above 2 for T_trivial/T_pauli; the proved interval is Q~ in [sqrt(5),4] (R~=16 exact).",
+      "counterexample": "For n=2, X=[0,1,2,4,8], Y=[0,6,9,14,13], W=[0,7,11,10,5] (S3=S4=W) gives a certified <5>_4 box restriction with r=5>4=2^2, r^2=25>16=4^2; Q(T^{x2})>=5 and Q~>=sqrt(5)>2.",
+      "statement": "Earlier claimed bound r<=2^n for monomial boxes on T_trivial^{otimes n} (or T_pauli^{otimes n}) is false.",
+      "status": "REFUTED by n=2 counterexample (audit R17W6AUD D1)"
     }
   },
   "no_declared_separator": {
@@ -1159,7 +1281,7 @@
       },
       {
         "id": 5,
-        "statement": "Q~(T_trivial), Q~(T_pauli) exact in [2,4] and equality",
+        "statement": "Q~(T_trivial), Q~(T_pauli) exact in [sqrt(5),4] and equality",
         "status": "open"
       },
       {
@@ -1437,7 +1559,7 @@
       "No declared balanced matched-B pair is proved to have different Q~ or R~",
       "No unconditional universal-spectral-point separator or GP1-GP7 price separator",
       "Failure to construct a restriction or spectral point below 4 is not proof of endpoint equality",
-      "Box/monomial methods alone cannot sharpen T_trivial/T_pauli beyond Q~>=2",
+      "The earlier packing bound r<=2^n for T_trivial/T_pauli is refuted; Q~ lower bound sqrt(5), upper 4",
       "Balanced polystability blocks degenerate endpoint equalities among balanced tensors"
     ],
     "open_reductions": [
@@ -1445,7 +1567,7 @@
       "R~(U_3) > 3 (Delta_3 / U_3 separator; omega>2 implies it)",
       "Q~(K_4) in [2,4], equivalent to exact Q~(D4)=Q~(Q8)=4+Q~(K_4) in [6,8]",
       "Q~(OA_plus), Q~(OA_minus) in [3,4] and whether they differ",
-      "Q~(T_trivial), Q~(T_pauli) in [2,4] and whether they differ",
+      "Q~(T_trivial), Q~(T_pauli) in [sqrt(5),4] and whether they differ",
       "Q~(T_rect) in [4/3^(3/4),2]",
       "R~(T1_m) in [4*2^m, 2^(omega+m)]",
       "exact tensor rank R(T1_m) in [4*2^m+1, 7*2^m]",
@@ -1457,7 +1579,7 @@
       "single-copy Q(OA_plus)=Q(OA_minus)=3 exact",
       "Q~(OA_plus),Q~(OA_minus) in [3,4] (was [2,4])",
       "Q~(T_rect)=Q~(T_rect_conj) in [4/3^(3/4),2] (was [1,2])",
-      "monomial box lower bound for T_trivial/T_pauli cannot exceed 2"
+      "n=2 monomial box <5>_4 for T_trivial/T_pauli sharpens Q~>=sqrt(5)>2 (packing r<=2^n refuted)"
     ]
   },
   "round": 17,

@@ -156,6 +156,8 @@ def build_box_restrictions(catalog):
          [[0, 1], [0, 2], [0, 3], [0, 3]]),
         ("T_pauli", c.twisted_tensor("pauli"), (4, 4, 4, 4),
          [[0, 1], [0, 2], [0, 3], [0, 3]]),
+        ("K_4_trace4", c.k4_tensor(), (4, 4, 4, 4),
+         [[0, 1], [0, 3], [0, 3], [0, 2]]),
     ]:
         cert = c.box_restriction_certificate(T, dims, sets)
         certs.append({
@@ -200,22 +202,44 @@ def build_monomial_boxes(catalog):
             "witness_subsets": res["witness_subsets"],
             "witness_terms": res["witness_terms"],
         })
+    # Exact n=2 counterexample to the earlier packing lemma r<=2^n
+    # (audit R17W6AUD D1): local bases of T^{x2} are products 4*i+j (0..15).
+    X = [0, 1, 2, 4, 8]
+    Y = [0, 6, 9, 14, 13]
+    W = [0, 7, 11, 10, 5]
+    n2 = {}
+    for kind in ("trivial", "pauli"):
+        T1 = c.twisted_tensor(kind)
+        sq = {}
+        for k1, v1 in T1.items():
+            for k2, v2 in T1.items():
+                nk = tuple(4 * k1[i] + k2[i] for i in range(4))
+                sq[nk] = c.q_add(sq.get(nk, c.Q0), c.q_mul(v1, v2)) if hasattr(c, 'q_add') else sq.get(nk, 0) + v1 * v2
+        cert = c.box_restriction_certificate(sq, (16, 16, 16, 16), [X, Y, W, W])
+        n2[kind] = {
+            "subsets": [X, Y, W, W],
+            "r": cert["r"],
+            "inside_count": cert["inside_count"],
+            "certified": cert["certified"],
+            "r_squared_gt_4_squared": cert["r"] * cert["r"] > 16,
+        }
     return {
         "n1_searches": out,
+        "n2_counterexamples": n2,
         "packing_lemma": {
+            "status": "REFUTED by n=2 counterexample (audit R17W6AUD D1)",
             "statement": (
-                "For T_trivial^{otimes n} (or T_pauli^{otimes n}), every "
-                "monomial box restriction <r>_4 <= T^{otimes n} satisfies "
-                "r <= 2^n.  Proof: the support code is {(x,y,x+y,x+y): "
-                "x,y in F_2^{2n}}; a box matching with coordinate sets S_1,S_2 "
-                "reduces to subsets Z,Y of F_2^{2n} with disjoint restricted "
-                "sumsets (Z+Z) cap (Y+Y) = empty; the translates A+b (b in Y) "
-                "are pairwise disjoint, so |Z| |Y| <= 2^{2n}, i.e. r <= 2^n."
+                "Earlier claimed bound r<=2^n for monomial boxes on "
+                "T_trivial^{otimes n} (or T_pauli^{otimes n}) is false."
+            ),
+            "counterexample": (
+                "For n=2, X=[0,1,2,4,8], Y=[0,6,9,14,13], W=[0,7,11,10,5] "
+                "(S3=S4=W) gives a certified <5>_4 box restriction with r=5>4=2^2, "
+                "r^2=25>16=4^2; Q(T^{x2})>=5 and Q~>=sqrt(5)>2."
             ),
             "consequence": (
-                "Monomial box restrictions cannot improve the asymptotic "
-                "subrank lower bound Q~ >= 2 for T_trivial/T_pauli; product "
-                "boxes from <2>_4 achieve r = 2^n."
+                "Monomial boxes can raise Q~ above 2 for T_trivial/T_pauli; "
+                "the proved interval is Q~ in [sqrt(5),4] (R~=16 exact)."
             ),
         },
     }
@@ -320,10 +344,10 @@ def build_endpoint_table():
         },
         {
             "pair": "T_trivial_vs_T_pauli", "arity": 4,
-            "Q_tilde": {"T_trivial": [2, 4], "T_pauli": [2, 4]},
+            "Q_tilde": {"T_trivial": ["sqrt(5)", 4], "T_pauli": ["sqrt(5)", 4]},
             "R_tilde": {"T_trivial": [16, 16], "T_pauli": [16, 16]},
-            "endpoint_difference_condition": "Q~ difference inside [2,4]; open",
-            "verdict": "no endpoint separation; monomial box packing cannot raise lower bound beyond 2",
+            "endpoint_difference_condition": "Q~ difference inside [sqrt(5),4]; open",
+            "verdict": "no endpoint separation; n=2 monomial box <5>_4 raises lower bound to sqrt(5)>2",
         },
         {
             "pair": "Rectangle_conjugate_pair", "arity": 4,
@@ -381,7 +405,7 @@ def build_git_no_go(catalog):
             "is an equivalence).  In particular <2>_4 cannot be a degeneration "
             "of T_rect."
         ),
-        "T_rect_singleton_ranks": trect["ranks"][:4],
+        "T_rect_singleton_ranks": [trect["ranks"][i] for i, m in enumerate(c.canonical_masks(4)) if m in (1, 7, 11, 13)],
         "T_rect_is_balanced": "all four singleton cuts are flat of rank 2 (verified exactly)",
         "different_cut_profile_from_unit2": (
             "T_rect cut ranks [2,2,4,2,4,2,2] differ from <2>_4 all-2 ranks"
@@ -438,7 +462,7 @@ def build_reductions_open():
             "R~(U_3) > 3 (Delta_3 / U_3 separator; omega>2 implies it)",
             "Q~(K_4) in [2,4], equivalent to exact Q~(D4)=Q~(Q8)=4+Q~(K_4) in [6,8]",
             "Q~(OA_plus), Q~(OA_minus) in [3,4] and whether they differ",
-            "Q~(T_trivial), Q~(T_pauli) in [2,4] and whether they differ",
+            "Q~(T_trivial), Q~(T_pauli) in [sqrt(5),4] and whether they differ",
             "Q~(T_rect) in [4/3^(3/4),2]",
             "R~(T1_m) in [4*2^m, 2^(omega+m)]",
             "exact tensor rank R(T1_m) in [4*2^m+1, 7*2^m]",
@@ -450,13 +474,13 @@ def build_reductions_open():
             "single-copy Q(OA_plus)=Q(OA_minus)=3 exact",
             "Q~(OA_plus),Q~(OA_minus) in [3,4] (was [2,4])",
             "Q~(T_rect)=Q~(T_rect_conj) in [4/3^(3/4),2] (was [1,2])",
-            "monomial box lower bound for T_trivial/T_pauli cannot exceed 2",
+            "n=2 monomial box <5>_4 for T_trivial/T_pauli sharpens Q~>=sqrt(5)>2 (packing r<=2^n refuted)",
         ],
         "honest_negatives": [
             "No declared balanced matched-B pair is proved to have different Q~ or R~",
             "No unconditional universal-spectral-point separator or GP1-GP7 price separator",
             "Failure to construct a restriction or spectral point below 4 is not proof of endpoint equality",
-            "Box/monomial methods alone cannot sharpen T_trivial/T_pauli beyond Q~>=2",
+            "The earlier packing bound r<=2^n for T_trivial/T_pauli is refuted; Q~ lower bound sqrt(5), upper 4",
             "Balanced polystability blocks degenerate endpoint equalities among balanced tensors",
         ],
     }
@@ -469,7 +493,7 @@ def build_open_ledger():
             {"id": 2, "statement": "R~(U_3) > 3", "status": "open"},
             {"id": 3, "statement": "Q~(K_4) exact in [2,4]; hence Q~(D4)=Q~(Q8)=4+Q~(K_4) in [6,8]", "status": "open"},
             {"id": 4, "statement": "Q~(OA_plus), Q~(OA_minus) exact in [3,4] and equality", "status": "open"},
-            {"id": 5, "statement": "Q~(T_trivial), Q~(T_pauli) exact in [2,4] and equality", "status": "open"},
+            {"id": 5, "statement": "Q~(T_trivial), Q~(T_pauli) exact in [sqrt(5),4] and equality", "status": "open"},
             {"id": 6, "statement": "Q~(T_rect) exact in [4/3^(3/4),2]", "status": "open"},
             {"id": 7, "statement": "R~(T1_m) exact in [4*2^m, 2^(omega+m)]", "status": "open"},
             {"id": 8, "statement": "Exotic spectral points (ALP) values on declared pairs", "status": "open"},
@@ -514,8 +538,9 @@ def build_all():
     add("monomial_boxes",
         all(x["max_monomial_box_r"] <= 3 for x in mono["n1_searches"]) and
         any(x["tensor"] == "OA_plus" and x["max_monomial_box_r"] == 3 for x in mono["n1_searches"]) and
-        any(x["tensor"] == "T_trivial" and x["max_monomial_box_r"] == 2 for x in mono["n1_searches"]),
-        "exact n=1 monomial box maxima and disjoint-sumset packing lemma")
+        any(x["tensor"] == "T_trivial" and x["max_monomial_box_r"] == 2 for x in mono["n1_searches"]) and
+        all(v["certified"] and v["r"] == 5 for v in mono["n2_counterexamples"].values()),
+        "exact n=1 monomial maxima; n=2 counterexample <5>_4 refutes packing and sharpens Q~>=sqrt(5)")
     add("wedderburn_direct_sum",
         wedd["character_orthogonality"]["D4"]["ok"] and
         wedd["character_orthogonality"]["Q8"]["ok"] and

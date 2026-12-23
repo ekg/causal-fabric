@@ -224,3 +224,13 @@ laboratory; complete/correct Round 16 first.
   1 historical partially-refuted R17INTV-11 corrected/0/0; D1-D8 repairs;
   D7 validates [2,4]). Final quick: 3044 tests/240 files, Lake 65, 70 R16 +
   256 R17 hashes/33 manifests, claims 3810 total/535 R17 (420/62/42/11).
+
+- Wave-6 merged and audited: `round17_endpoint_exact` (16 claims; R~(D4)=
+  R~(Q8)=20, Q~D4/Q8∈[6,8], OA± Q=3/Q~∈[3,4], rect Q=1/Q~∈[4/3^(3/4),2],
+  twisted Q~∈[sqrt(5),4] after n=2 <5>_4 box refuted packing r≤2^n, K4
+  box/GIT), `round17_spectral_status` (10 claims; F~_theta axioms only
+  mult/add open, Choi/determinant/finite-power/no-gos), `round17_wave6_audit`
+  (9 claims,14 checks 0 failures; 26 claims 16/9/1 historical partially-
+  refuted R17EXACT-06 corrected/0/0; D1-D8 repairs). Final quick: 3081
+  tests/243 files, Lake65, 70 R16+279 R17 hashes/36 manifests, claims 3845
+  total/570 R17 (446/69/43/12).

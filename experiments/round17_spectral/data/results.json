@@ -1,0 +1,6557 @@
+{
+  "checks": [
+    {
+      "name": "tensor_catalog",
+      "ok": true
+    },
+    {
+      "name": "profile_equalities",
+      "ok": true
+    },
+    {
+      "name": "balanced_quantum_constancy",
+      "ok": true
+    },
+    {
+      "name": "mm_balanced_gamma",
+      "ok": true
+    },
+    {
+      "name": "gamma_edge",
+      "ok": true
+    },
+    {
+      "name": "diagonal_pair_separation",
+      "ok": true
+    },
+    {
+      "name": "interpolation_stability",
+      "ok": true
+    },
+    {
+      "name": "boundary_rigidity",
+      "ok": true
+    },
+    {
+      "name": "graph_tensor_reconstruction",
+      "ok": true
+    },
+    {
+      "name": "noncrossing_counts",
+      "ok": true
+    },
+    {
+      "name": "sources_and_status",
+      "ok": true
+    }
+  ],
+  "command": "python3 -m experiments.round17_spectral.run_all",
+  "conventions": {
+    "balanced_definition": "rho_i(T) = I_{d_i}/d_i for all single parties i",
+    "exact_arithmetic": "fractions.Fraction and Python integers; no floating point/RNG/wall clock/sibling imports",
+    "field": "Q for exact certificates; C for CVZ/SDW/ALP/Zuiddam theorem applications",
+    "gamma_definition": "gamma(F) = (gamma1,gamma2,gamma3) with F(<n,m,p>) = n^{gamma1} m^{gamma2} p^{gamma3}",
+    "scope": "tripartite balanced locus primarily; graph-tensor and non-crossing checks are supporting finite certificates"
+  },
+  "definitions": {
+    "balanced_quantum_constancy": {
+      "dims_groups": [
+        {
+          "all_have_same_balanced_value": true,
+          "dims": "[1, 2, 2]",
+          "tensors": [
+            "MM_1_1_2"
+          ]
+        },
+        {
+          "all_have_same_balanced_value": true,
+          "dims": "[2, 1, 2]",
+          "tensors": [
+            "MM_2_1_1"
+          ]
+        },
+        {
+          "all_have_same_balanced_value": true,
+          "dims": "[2, 2, 1]",
+          "tensors": [
+            "MM_1_2_1"
+          ]
+        },
+        {
+          "all_have_same_balanced_value": true,
+          "dims": "[2, 2, 2]",
+          "tensors": [
+            "Delta_2"
+          ]
+        },
+        {
+          "all_have_same_balanced_value": true,
+          "dims": "[2, 2, 4]",
+          "tensors": [
+            "MM_2_1_2"
+          ]
+        },
+        {
+          "all_have_same_balanced_value": true,
+          "dims": "[2, 4, 2]",
+          "tensors": [
+            "MM_1_2_2"
+          ]
+        },
+        {
+          "all_have_same_balanced_value": true,
+          "dims": "[3, 3, 3]",
+          "tensors": [
+            "A_3",
+            "Delta_3",
+            "U_3"
+          ]
+        },
+        {
+          "all_have_same_balanced_value": true,
+          "dims": "[4, 2, 2]",
+          "tensors": [
+            "MM_2_2_1"
+          ]
+        },
+        {
+          "all_have_same_balanced_value": true,
+          "dims": "[4, 4, 4]",
+          "tensors": [
+            "Delta_4",
+            "M_2"
+          ]
+        }
+      ],
+      "ok": true,
+      "tensors": [
+        {
+          "balanced": true,
+          "dims": [
+            2,
+            2,
+            2
+          ],
+          "dominant_chamber_condition": true,
+          "marginal_generic_ranks_equal_dims": true,
+          "ok": true,
+          "tensor": "Delta_2",
+          "values": [
+            {
+              "constant_on_tensor": true,
+              "exponent_sum": "1",
+              "sample": "uniform",
+              "theta": [
+                "1/3",
+                "1/3",
+                "1/3"
+              ],
+              "value_symbolic_log2": [
+                [
+                  "2",
+                  "1/3"
+                ],
+                [
+                  "2",
+                  "1/3"
+                ],
+                [
+                  "2",
+                  "1/3"
+                ]
+              ]
+            },
+            {
+              "constant_on_tensor": true,
+              "exponent_sum": "1",
+              "sample": "edge_0",
+              "theta": [
+                "1/2",
+                "1/2",
+                "0"
+              ],
+              "value_symbolic_log2": [
+                [
+                  "2",
+                  "1/2"
+                ],
+                [
+                  "2",
+                  "1/2"
+                ]
+              ]
+            },
+            {
+              "constant_on_tensor": true,
+              "exponent_sum": "1",
+              "sample": "edge_1",
+              "theta": [
+                "1/5",
+                "0",
+                "4/5"
+              ],
+              "value_symbolic_log2": [
+                [
+                  "2",
+                  "1/5"
+                ],
+                [
+                  "2",
+                  "4/5"
+                ]
+              ]
+            },
+            {
+              "constant_on_tensor": true,
+              "exponent_sum": "1",
+              "sample": "interior_weighted",
+              "theta": [
+                "1/5",
+                "2/5",
+                "2/5"
+              ],
+              "value_symbolic_log2": [
+                [
+                  "2",
+                  "1/5"
+                ],
+                [
+                  "2",
+                  "2/5"
+                ],
+                [
+                  "2",
+                  "2/5"
+                ]
+              ]
+            },
+            {
+              "constant_on_tensor": true,
+              "exponent_sum": "1",
+              "sample": "interior_two",
+              "theta": [
+                "1/2",
+                "1/4",
+                "1/4"
+              ],
+              "value_symbolic_log2": [
+                [
+                  "2",
+                  "1/2"
+                ],
+                [
+                  "2",
+                  "1/4"
+                ],
+                [
+                  "2",
+                  "1/4"
+                ]
+              ]
+            },
+            {
+              "constant_on_tensor": true,
+              "exponent_sum": "1",
+              "sample": "vertex_0",
+              "theta": [
+                "1",
+                "0",
+                "0"
+              ],
+              "value_symbolic_log2": [
+                [
+                  "2",
+                  "1"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "balanced": true,
+          "dims": [
+            3,
+            3,
+            3
+          ],
+          "dominant_chamber_condition": true,
+          "marginal_generic_ranks_equal_dims": true,
+          "ok": true,
+          "tensor": "Delta_3",
+          "values": [
+            {
+              "constant_on_tensor": true,
+              "exponent_sum": "1",
+              "sample": "uniform",
+              "theta": [
+                "1/3",
+                "1/3",
+                "1/3"
+              ],
+              "value_symbolic_log2": [
+                [
+                  "3",
+                  "1/3"
+                ],
+                [
+                  "3",
+                  "1/3"
+                ],
+                [
+                  "3",
+                  "1/3"
+                ]
+              ]
+            },
+            {
+              "constant_on_tensor": true,
+              "exponent_sum": "1",
+              "sample": "edge_0",
+              "theta": [
+                "1/2",
+                "1/2",
+                "0"
+              ],
+              "value_symbolic_log2": [
+                [
+                  "3",
+                  "1/2"
+                ],
+                [
+                  "3",
+                  "1/2"
+                ]
+              ]
+            },
+            {
+              "constant_on_tensor": true,
+              "exponent_sum": "1",
+              "sample": "edge_1",
+              "theta": [
+                "1/5",
+                "0",
+                "4/5"
+              ],
+              "value_symbolic_log2": [
+                [
+                  "3",
+                  "1/5"
+                ],
+                [
+                  "3",
+                  "4/5"
+                ]
+              ]
+            },
+            {
+              "constant_on_tensor": true,
+              "exponent_sum": "1",
+              "sample": "interior_weighted",
+              "theta": [
+                "1/5",
+                "2/5",
+                "2/5"
+              ],
+              "value_symbolic_log2": [
+                [
+                  "3",
+                  "1/5"
+                ],
+                [
+                  "3",
+                  "2/5"
+                ],
+                [
+                  "3",
+                  "2/5"
+                ]
+              ]
+            },
+            {
+              "constant_on_tensor": true,
+              "exponent_sum": "1",
+              "sample": "interior_two",
+              "theta": [
+                "1/2",
+                "1/4",
+                "1/4"
+              ],
+              "value_symbolic_log2": [
+                [
+                  "3",
+                  "1/2"
+                ],
+                [
+                  "3",
+                  "1/4"
+                ],
+                [
+                  "3",
+                  "1/4"
+                ]
+              ]
+            },
+            {
+              "constant_on_tensor": true,
+              "exponent_sum": "1",
+              "sample": "vertex_0",
+              "theta": [
+                "1",
+                "0",
+                "0"
+              ],
+              "value_symbolic_log2": [
+                [
+                  "3",
+                  "1"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "balanced": true,
+          "dims": [
+            4,
+            4,
+            4
+          ],
+          "dominant_chamber_condition": true,
+          "marginal_generic_ranks_equal_dims": true,
+          "ok": true,
+          "tensor": "Delta_4",
+          "values": [
+            {
+              "constant_on_tensor": true,
+              "exponent_sum": "1",
+              "sample": "uniform",
+              "theta": [
+                "1/3",
+                "1/3",
+                "1/3"
+              ],
+              "value_symbolic_log2": [
+                [
+                  "4",
+                  "1/3"
+                ],
+                [
+                  "4",
+                  "1/3"
+                ],
+                [
+                  "4",
+                  "1/3"
+                ]
+              ]
+            },
+            {
+              "constant_on_tensor": true,
+              "exponent_sum": "1",
+              "sample": "edge_0",
+              "theta": [
+                "1/2",
+                "1/2",
+                "0"
+              ],
+              "value_symbolic_log2": [
+                [
+                  "4",
+                  "1/2"
+                ],
+                [
+                  "4",
+                  "1/2"
+                ]
+              ]
+            },
+            {
+              "constant_on_tensor": true,
+              "exponent_sum": "1",
+              "sample": "edge_1",
+              "theta": [
+                "1/5",
+                "0",
+                "4/5"
+              ],
+              "value_symbolic_log2": [
+                [
+                  "4",
+                  "1/5"
+                ],
+                [
+                  "4",
+                  "4/5"
+                ]
+              ]
+            },
+            {
+              "constant_on_tensor": true,
+              "exponent_sum": "1",
+              "sample": "interior_weighted",
+              "theta": [
+                "1/5",
+                "2/5",
+                "2/5"
+              ],
+              "value_symbolic_log2": [
+                [
+                  "4",
+                  "1/5"
+                ],
+                [
+                  "4",
+                  "2/5"
+                ],
+                [
+                  "4",
+                  "2/5"
+                ]
+              ]
+            },
+            {
+              "constant_on_tensor": true,
+              "exponent_sum": "1",
+              "sample": "interior_two",
+              "theta": [
+                "1/2",
+                "1/4",
+                "1/4"
+              ],
+              "value_symbolic_log2": [
+                [
+                  "4",
+                  "1/2"
+                ],
+                [
+                  "4",
+                  "1/4"
+                ],
+                [
+                  "4",
+                  "1/4"
+                ]
+              ]
+            },
+            {
+              "constant_on_tensor": true,
+              "exponent_sum": "1",
+              "sample": "vertex_0",
+              "theta": [
+                "1",
+                "0",
+                "0"
+              ],
+              "value_symbolic_log2": [
+                [
+                  "4",
+                  "1"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "balanced": true,
+          "dims": [
+            3,
+            3,
+            3
+          ],
+          "dominant_chamber_condition": true,
+          "marginal_generic_ranks_equal_dims": true,
+          "ok": true,
+          "tensor": "U_3",
+          "values": [
+            {
+              "constant_on_tensor": true,
+              "exponent_sum": "1",
+              "sample": "uniform",
+              "theta": [
+                "1/3",
+                "1/3",
+                "1/3"
+              ],
+              "value_symbolic_log2": [
+                [
+                  "3",
+                  "1/3"
+                ],
+                [
+                  "3",
+                  "1/3"
+                ],
+                [
+                  "3",
+                  "1/3"
+                ]
+              ]
+            },
+            {
+              "constant_on_tensor": true,
+              "exponent_sum": "1",
+              "sample": "edge_0",
+              "theta": [
+                "1/2",
+                "1/2",
+                "0"
+              ],
+              "value_symbolic_log2": [
+                [
+                  "3",
+                  "1/2"
+                ],
+                [
+                  "3",
+                  "1/2"
+                ]
+              ]
+            },
+            {
+              "constant_on_tensor": true,
+              "exponent_sum": "1",
+              "sample": "edge_1",
+              "theta": [
+                "1/5",
+                "0",
+                "4/5"
+              ],
+              "value_symbolic_log2": [
+                [
+                  "3",
+                  "1/5"
+                ],
+                [
+                  "3",
+                  "4/5"
+                ]
+              ]
+            },
+            {
+              "constant_on_tensor": true,
+              "exponent_sum": "1",
+              "sample": "interior_weighted",
+              "theta": [
+                "1/5",
+                "2/5",
+                "2/5"
+              ],
+              "value_symbolic_log2": [
+                [
+                  "3",
+                  "1/5"
+                ],
+                [
+                  "3",
+                  "2/5"
+                ],
+                [
+                  "3",
+                  "2/5"
+                ]
+              ]
+            },
+            {
+              "constant_on_tensor": true,
+              "exponent_sum": "1",
+              "sample": "interior_two",
+              "theta": [
+                "1/2",
+                "1/4",
+                "1/4"
+              ],
+              "value_symbolic_log2": [
+                [
+                  "3",
+                  "1/2"
+                ],
+                [
+                  "3",
+                  "1/4"
+                ],
+                [
+                  "3",
+                  "1/4"
+                ]
+              ]
+            },
+            {
+              "constant_on_tensor": true,
+              "exponent_sum": "1",
+              "sample": "vertex_0",
+              "theta": [
+                "1",
+                "0",
+                "0"
+              ],
+              "value_symbolic_log2": [
+                [
+                  "3",
+                  "1"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "balanced": true,
+          "dims": [
+            3,
+            3,
+            3
+          ],
+          "dominant_chamber_condition": true,
+          "marginal_generic_ranks_equal_dims": true,
+          "ok": true,
+          "tensor": "A_3",
+          "values": [
+            {
+              "constant_on_tensor": true,
+              "exponent_sum": "1",
+              "sample": "uniform",
+              "theta": [
+                "1/3",
+                "1/3",
+                "1/3"
+              ],
+              "value_symbolic_log2": [
+                [
+                  "3",
+                  "1/3"
+                ],
+                [
+                  "3",
+                  "1/3"
+                ],
+                [
+                  "3",
+                  "1/3"
+                ]
+              ]
+            },
+            {
+              "constant_on_tensor": true,
+              "exponent_sum": "1",
+              "sample": "edge_0",
+              "theta": [
+                "1/2",
+                "1/2",
+                "0"
+              ],
+              "value_symbolic_log2": [
+                [
+                  "3",
+                  "1/2"
+                ],
+                [
+                  "3",
+                  "1/2"
+                ]
+              ]
+            },
+            {
+              "constant_on_tensor": true,
+              "exponent_sum": "1",
+              "sample": "edge_1",
+              "theta": [
+                "1/5",
+                "0",
+                "4/5"
+              ],
+              "value_symbolic_log2": [
+                [
+                  "3",
+                  "1/5"
+                ],
+                [
+                  "3",
+                  "4/5"
+                ]
+              ]
+            },
+            {
+              "constant_on_tensor": true,
+              "exponent_sum": "1",
+              "sample": "interior_weighted",
+              "theta": [
+                "1/5",
+                "2/5",
+                "2/5"
+              ],
+              "value_symbolic_log2": [
+                [
+                  "3",
+                  "1/5"
+                ],
+                [
+                  "3",
+                  "2/5"
+                ],
+                [
+                  "3",
+                  "2/5"
+                ]
+              ]
+            },
+            {
+              "constant_on_tensor": true,
+              "exponent_sum": "1",
+              "sample": "interior_two",
+              "theta": [
+                "1/2",
+                "1/4",
+                "1/4"
+              ],
+              "value_symbolic_log2": [
+                [
+                  "3",
+                  "1/2"
+                ],
+                [
+                  "3",
+                  "1/4"
+                ],
+                [
+                  "3",
+                  "1/4"
+                ]
+              ]
+            },
+            {
+              "constant_on_tensor": true,
+              "exponent_sum": "1",
+              "sample": "vertex_0",
+              "theta": [
+                "1",
+                "0",
+                "0"
+              ],
+              "value_symbolic_log2": [
+                [
+                  "3",
+                  "1"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "balanced": true,
+          "dims": [
+            4,
+            4,
+            4
+          ],
+          "dominant_chamber_condition": true,
+          "marginal_generic_ranks_equal_dims": true,
+          "ok": true,
+          "tensor": "M_2",
+          "values": [
+            {
+              "constant_on_tensor": true,
+              "exponent_sum": "1",
+              "sample": "uniform",
+              "theta": [
+                "1/3",
+                "1/3",
+                "1/3"
+              ],
+              "value_symbolic_log2": [
+                [
+                  "4",
+                  "1/3"
+                ],
+                [
+                  "4",
+                  "1/3"
+                ],
+                [
+                  "4",
+                  "1/3"
+                ]
+              ]
+            },
+            {
+              "constant_on_tensor": true,
+              "exponent_sum": "1",
+              "sample": "edge_0",
+              "theta": [
+                "1/2",
+                "1/2",
+                "0"
+              ],
+              "value_symbolic_log2": [
+                [
+                  "4",
+                  "1/2"
+                ],
+                [
+                  "4",
+                  "1/2"
+                ]
+              ]
+            },
+            {
+              "constant_on_tensor": true,
+              "exponent_sum": "1",
+              "sample": "edge_1",
+              "theta": [
+                "1/5",
+                "0",
+                "4/5"
+              ],
+              "value_symbolic_log2": [
+                [
+                  "4",
+                  "1/5"
+                ],
+                [
+                  "4",
+                  "4/5"
+                ]
+              ]
+            },
+            {
+              "constant_on_tensor": true,
+              "exponent_sum": "1",
+              "sample": "interior_weighted",
+              "theta": [
+                "1/5",
+                "2/5",
+                "2/5"
+              ],
+              "value_symbolic_log2": [
+                [
+                  "4",
+                  "1/5"
+                ],
+                [
+                  "4",
+                  "2/5"
+                ],
+                [
+                  "4",
+                  "2/5"
+                ]
+              ]
+            },
+            {
+              "constant_on_tensor": true,
+              "exponent_sum": "1",
+              "sample": "interior_two",
+              "theta": [
+                "1/2",
+                "1/4",
+                "1/4"
+              ],
+              "value_symbolic_log2": [
+                [
+                  "4",
+                  "1/2"
+                ],
+                [
+                  "4",
+                  "1/4"
+                ],
+                [
+                  "4",
+                  "1/4"
+                ]
+              ]
+            },
+            {
+              "constant_on_tensor": true,
+              "exponent_sum": "1",
+              "sample": "vertex_0",
+              "theta": [
+                "1",
+                "0",
+                "0"
+              ],
+              "value_symbolic_log2": [
+                [
+                  "4",
+                  "1"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "balanced": true,
+          "dims": [
+            2,
+            1,
+            2
+          ],
+          "dominant_chamber_condition": true,
+          "marginal_generic_ranks_equal_dims": true,
+          "ok": true,
+          "tensor": "MM_2_1_1",
+          "values": [
+            {
+              "constant_on_tensor": true,
+              "exponent_sum": "1",
+              "sample": "uniform",
+              "theta": [
+                "1/3",
+                "1/3",
+                "1/3"
+              ],
+              "value_symbolic_log2": [
+                [
+                  "2",
+                  "1/3"
+                ],
+                [
+                  "1",
+                  "1/3"
+                ],
+                [
+                  "2",
+                  "1/3"
+                ]
+              ]
+            },
+            {
+              "constant_on_tensor": true,
+              "exponent_sum": "1",
+              "sample": "edge_0",
+              "theta": [
+                "1/2",
+                "1/2",
+                "0"
+              ],
+              "value_symbolic_log2": [
+                [
+                  "2",
+                  "1/2"
+                ],
+                [
+                  "1",
+                  "1/2"
+                ]
+              ]
+            },
+            {
+              "constant_on_tensor": true,
+              "exponent_sum": "1",
+              "sample": "edge_1",
+              "theta": [
+                "1/5",
+                "0",
+                "4/5"
+              ],
+              "value_symbolic_log2": [
+                [
+                  "2",
+                  "1/5"
+                ],
+                [
+                  "2",
+                  "4/5"
+                ]
+              ]
+            },
+            {
+              "constant_on_tensor": true,
+              "exponent_sum": "1",
+              "sample": "interior_weighted",
+              "theta": [
+                "1/5",
+                "2/5",
+                "2/5"
+              ],
+              "value_symbolic_log2": [
+                [
+                  "2",
+                  "1/5"
+                ],
+                [
+                  "1",
+                  "2/5"
+                ],
+                [
+                  "2",
+                  "2/5"
+                ]
+              ]
+            },
+            {
+              "constant_on_tensor": true,
+              "exponent_sum": "1",
+              "sample": "interior_two",
+              "theta": [
+                "1/2",
+                "1/4",
+                "1/4"
+              ],
+              "value_symbolic_log2": [
+                [
+                  "2",
+                  "1/2"
+                ],
+                [
+                  "1",
+                  "1/4"
+                ],
+                [
+                  "2",
+                  "1/4"
+                ]
+              ]
+            },
+            {
+              "constant_on_tensor": true,
+              "exponent_sum": "1",
+              "sample": "vertex_0",
+              "theta": [
+                "1",
+                "0",
+                "0"
+              ],
+              "value_symbolic_log2": [
+                [
+                  "2",
+                  "1"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "balanced": true,
+          "dims": [
+            2,
+            2,
+            1
+          ],
+          "dominant_chamber_condition": true,
+          "marginal_generic_ranks_equal_dims": true,
+          "ok": true,
+          "tensor": "MM_1_2_1",
+          "values": [
+            {
+              "constant_on_tensor": true,
+              "exponent_sum": "1",
+              "sample": "uniform",
+              "theta": [
+                "1/3",
+                "1/3",
+                "1/3"
+              ],
+              "value_symbolic_log2": [
+                [
+                  "2",
+                  "1/3"
+                ],
+                [
+                  "2",
+                  "1/3"
+                ],
+                [
+                  "1",
+                  "1/3"
+                ]
+              ]
+            },
+            {
+              "constant_on_tensor": true,
+              "exponent_sum": "1",
+              "sample": "edge_0",
+              "theta": [
+                "1/2",
+                "1/2",
+                "0"
+              ],
+              "value_symbolic_log2": [
+                [
+                  "2",
+                  "1/2"
+                ],
+                [
+                  "2",
+                  "1/2"
+                ]
+              ]
+            },
+            {
+              "constant_on_tensor": true,
+              "exponent_sum": "1",
+              "sample": "edge_1",
+              "theta": [
+                "1/5",
+                "0",
+                "4/5"
+              ],
+              "value_symbolic_log2": [
+                [
+                  "2",
+                  "1/5"
+                ],
+                [
+                  "1",
+                  "4/5"
+                ]
+              ]
+            },
+            {
+              "constant_on_tensor": true,
+              "exponent_sum": "1",
+              "sample": "interior_weighted",
+              "theta": [
+                "1/5",
+                "2/5",
+                "2/5"
+              ],
+              "value_symbolic_log2": [
+                [
+                  "2",
+                  "1/5"
+                ],
+                [
+                  "2",
+                  "2/5"
+                ],
+                [
+                  "1",
+                  "2/5"
+                ]
+              ]
+            },
+            {
+              "constant_on_tensor": true,
+              "exponent_sum": "1",
+              "sample": "interior_two",
+              "theta": [
+                "1/2",
+                "1/4",
+                "1/4"
+              ],
+              "value_symbolic_log2": [
+                [
+                  "2",
+                  "1/2"
+                ],
+                [
+                  "2",
+                  "1/4"
+                ],
+                [
+                  "1",
+                  "1/4"
+                ]
+              ]
+            },
+            {
+              "constant_on_tensor": true,
+              "exponent_sum": "1",
+              "sample": "vertex_0",
+              "theta": [
+                "1",
+                "0",
+                "0"
+              ],
+              "value_symbolic_log2": [
+                [
+                  "2",
+                  "1"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "balanced": true,
+          "dims": [
+            1,
+            2,
+            2
+          ],
+          "dominant_chamber_condition": true,
+          "marginal_generic_ranks_equal_dims": true,
+          "ok": true,
+          "tensor": "MM_1_1_2",
+          "values": [
+            {
+              "constant_on_tensor": true,
+              "exponent_sum": "1",
+              "sample": "uniform",
+              "theta": [
+                "1/3",
+                "1/3",
+                "1/3"
+              ],
+              "value_symbolic_log2": [
+                [
+                  "1",
+                  "1/3"
+                ],
+                [
+                  "2",
+                  "1/3"
+                ],
+                [
+                  "2",
+                  "1/3"
+                ]
+              ]
+            },
+            {
+              "constant_on_tensor": true,
+              "exponent_sum": "1",
+              "sample": "edge_0",
+              "theta": [
+                "1/2",
+                "1/2",
+                "0"
+              ],
+              "value_symbolic_log2": [
+                [
+                  "1",
+                  "1/2"
+                ],
+                [
+                  "2",
+                  "1/2"
+                ]
+              ]
+            },
+            {
+              "constant_on_tensor": true,
+              "exponent_sum": "1",
+              "sample": "edge_1",
+              "theta": [
+                "1/5",
+                "0",
+                "4/5"
+              ],
+              "value_symbolic_log2": [
+                [
+                  "1",
+                  "1/5"
+                ],
+                [
+                  "2",
+                  "4/5"
+                ]
+              ]
+            },
+            {
+              "constant_on_tensor": true,
+              "exponent_sum": "1",
+              "sample": "interior_weighted",
+              "theta": [
+                "1/5",
+                "2/5",
+                "2/5"
+              ],
+              "value_symbolic_log2": [
+                [
+                  "1",
+                  "1/5"
+                ],
+                [
+                  "2",
+                  "2/5"
+                ],
+                [
+                  "2",
+                  "2/5"
+                ]
+              ]
+            },
+            {
+              "constant_on_tensor": true,
+              "exponent_sum": "1",
+              "sample": "interior_two",
+              "theta": [
+                "1/2",
+                "1/4",
+                "1/4"
+              ],
+              "value_symbolic_log2": [
+                [
+                  "1",
+                  "1/2"
+                ],
+                [
+                  "2",
+                  "1/4"
+                ],
+                [
+                  "2",
+                  "1/4"
+                ]
+              ]
+            },
+            {
+              "constant_on_tensor": true,
+              "exponent_sum": "1",
+              "sample": "vertex_0",
+              "theta": [
+                "1",
+                "0",
+                "0"
+              ],
+              "value_symbolic_log2": [
+                [
+                  "1",
+                  "1"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "balanced": true,
+          "dims": [
+            4,
+            2,
+            2
+          ],
+          "dominant_chamber_condition": true,
+          "marginal_generic_ranks_equal_dims": true,
+          "ok": true,
+          "tensor": "MM_2_2_1",
+          "values": [
+            {
+              "constant_on_tensor": true,
+              "exponent_sum": "1",
+              "sample": "uniform",
+              "theta": [
+                "1/3",
+                "1/3",
+                "1/3"
+              ],
+              "value_symbolic_log2": [
+                [
+                  "4",
+                  "1/3"
+                ],
+                [
+                  "2",
+                  "1/3"
+                ],
+                [
+                  "2",
+                  "1/3"
+                ]
+              ]
+            },
+            {
+              "constant_on_tensor": true,
+              "exponent_sum": "1",
+              "sample": "edge_0",
+              "theta": [
+                "1/2",
+                "1/2",
+                "0"
+              ],
+              "value_symbolic_log2": [
+                [
+                  "4",
+                  "1/2"
+                ],
+                [
+                  "2",
+                  "1/2"
+                ]
+              ]
+            },
+            {
+              "constant_on_tensor": true,
+              "exponent_sum": "1",
+              "sample": "edge_1",
+              "theta": [
+                "1/5",
+                "0",
+                "4/5"
+              ],
+              "value_symbolic_log2": [
+                [
+                  "4",
+                  "1/5"
+                ],
+                [
+                  "2",
+                  "4/5"
+                ]
+              ]
+            },
+            {
+              "constant_on_tensor": true,
+              "exponent_sum": "1",
+              "sample": "interior_weighted",
+              "theta": [
+                "1/5",
+                "2/5",
+                "2/5"
+              ],
+              "value_symbolic_log2": [
+                [
+                  "4",
+                  "1/5"
+                ],
+                [
+                  "2",
+                  "2/5"
+                ],
+                [
+                  "2",
+                  "2/5"
+                ]
+              ]
+            },
+            {
+              "constant_on_tensor": true,
+              "exponent_sum": "1",
+              "sample": "interior_two",
+              "theta": [
+                "1/2",
+                "1/4",
+                "1/4"
+              ],
+              "value_symbolic_log2": [
+                [
+                  "4",
+                  "1/2"
+                ],
+                [
+                  "2",
+                  "1/4"
+                ],
+                [
+                  "2",
+                  "1/4"
+                ]
+              ]
+            },
+            {
+              "constant_on_tensor": true,
+              "exponent_sum": "1",
+              "sample": "vertex_0",
+              "theta": [
+                "1",
+                "0",
+                "0"
+              ],
+              "value_symbolic_log2": [
+                [
+                  "4",
+                  "1"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "balanced": true,
+          "dims": [
+            2,
+            2,
+            4
+          ],
+          "dominant_chamber_condition": true,
+          "marginal_generic_ranks_equal_dims": true,
+          "ok": true,
+          "tensor": "MM_2_1_2",
+          "values": [
+            {
+              "constant_on_tensor": true,
+              "exponent_sum": "1",
+              "sample": "uniform",
+              "theta": [
+                "1/3",
+                "1/3",
+                "1/3"
+              ],
+              "value_symbolic_log2": [
+                [
+                  "2",
+                  "1/3"
+                ],
+                [
+                  "2",
+                  "1/3"
+                ],
+                [
+                  "4",
+                  "1/3"
+                ]
+              ]
+            },
+            {
+              "constant_on_tensor": true,
+              "exponent_sum": "1",
+              "sample": "edge_0",
+              "theta": [
+                "1/2",
+                "1/2",
+                "0"
+              ],
+              "value_symbolic_log2": [
+                [
+                  "2",
+                  "1/2"
+                ],
+                [
+                  "2",
+                  "1/2"
+                ]
+              ]
+            },
+            {
+              "constant_on_tensor": true,
+              "exponent_sum": "1",
+              "sample": "edge_1",
+              "theta": [
+                "1/5",
+                "0",
+                "4/5"
+              ],
+              "value_symbolic_log2": [
+                [
+                  "2",
+                  "1/5"
+                ],
+                [
+                  "4",
+                  "4/5"
+                ]
+              ]
+            },
+            {
+              "constant_on_tensor": true,
+              "exponent_sum": "1",
+              "sample": "interior_weighted",
+              "theta": [
+                "1/5",
+                "2/5",
+                "2/5"
+              ],
+              "value_symbolic_log2": [
+                [
+                  "2",
+                  "1/5"
+                ],
+                [
+                  "2",
+                  "2/5"
+                ],
+                [
+                  "4",
+                  "2/5"
+                ]
+              ]
+            },
+            {
+              "constant_on_tensor": true,
+              "exponent_sum": "1",
+              "sample": "interior_two",
+              "theta": [
+                "1/2",
+                "1/4",
+                "1/4"
+              ],
+              "value_symbolic_log2": [
+                [
+                  "2",
+                  "1/2"
+                ],
+                [
+                  "2",
+                  "1/4"
+                ],
+                [
+                  "4",
+                  "1/4"
+                ]
+              ]
+            },
+            {
+              "constant_on_tensor": true,
+              "exponent_sum": "1",
+              "sample": "vertex_0",
+              "theta": [
+                "1",
+                "0",
+                "0"
+              ],
+              "value_symbolic_log2": [
+                [
+                  "2",
+                  "1"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "balanced": true,
+          "dims": [
+            2,
+            4,
+            2
+          ],
+          "dominant_chamber_condition": true,
+          "marginal_generic_ranks_equal_dims": true,
+          "ok": true,
+          "tensor": "MM_1_2_2",
+          "values": [
+            {
+              "constant_on_tensor": true,
+              "exponent_sum": "1",
+              "sample": "uniform",
+              "theta": [
+                "1/3",
+                "1/3",
+                "1/3"
+              ],
+              "value_symbolic_log2": [
+                [
+                  "2",
+                  "1/3"
+                ],
+                [
+                  "4",
+                  "1/3"
+                ],
+                [
+                  "2",
+                  "1/3"
+                ]
+              ]
+            },
+            {
+              "constant_on_tensor": true,
+              "exponent_sum": "1",
+              "sample": "edge_0",
+              "theta": [
+                "1/2",
+                "1/2",
+                "0"
+              ],
+              "value_symbolic_log2": [
+                [
+                  "2",
+                  "1/2"
+                ],
+                [
+                  "4",
+                  "1/2"
+                ]
+              ]
+            },
+            {
+              "constant_on_tensor": true,
+              "exponent_sum": "1",
+              "sample": "edge_1",
+              "theta": [
+                "1/5",
+                "0",
+                "4/5"
+              ],
+              "value_symbolic_log2": [
+                [
+                  "2",
+                  "1/5"
+                ],
+                [
+                  "2",
+                  "4/5"
+                ]
+              ]
+            },
+            {
+              "constant_on_tensor": true,
+              "exponent_sum": "1",
+              "sample": "interior_weighted",
+              "theta": [
+                "1/5",
+                "2/5",
+                "2/5"
+              ],
+              "value_symbolic_log2": [
+                [
+                  "2",
+                  "1/5"
+                ],
+                [
+                  "4",
+                  "2/5"
+                ],
+                [
+                  "2",
+                  "2/5"
+                ]
+              ]
+            },
+            {
+              "constant_on_tensor": true,
+              "exponent_sum": "1",
+              "sample": "interior_two",
+              "theta": [
+                "1/2",
+                "1/4",
+                "1/4"
+              ],
+              "value_symbolic_log2": [
+                [
+                  "2",
+                  "1/2"
+                ],
+                [
+                  "4",
+                  "1/4"
+                ],
+                [
+                  "2",
+                  "1/4"
+                ]
+              ]
+            },
+            {
+              "constant_on_tensor": true,
+              "exponent_sum": "1",
+              "sample": "vertex_0",
+              "theta": [
+                "1",
+                "0",
+                "0"
+              ],
+              "value_symbolic_log2": [
+                [
+                  "2",
+                  "1"
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "boundary_rigidity": {
+      "boundary_family": [
+        {
+          "balanced": true,
+          "boundary_equality_d3_eq_d1d2": true,
+          "d1": 2,
+          "d2": 2,
+          "dims": [
+            2,
+            2,
+            4
+          ],
+          "ok": true
+        },
+        {
+          "balanced": true,
+          "boundary_equality_d3_eq_d1d2": true,
+          "d1": 2,
+          "d2": 3,
+          "dims": [
+            2,
+            3,
+            6
+          ],
+          "ok": true
+        },
+        {
+          "balanced": true,
+          "boundary_equality_d3_eq_d1d2": true,
+          "d1": 3,
+          "d2": 2,
+          "dims": [
+            3,
+            2,
+            6
+          ],
+          "ok": true
+        },
+        {
+          "balanced": true,
+          "boundary_equality_d3_eq_d1d2": true,
+          "d1": 3,
+          "d2": 3,
+          "dims": [
+            3,
+            3,
+            9
+          ],
+          "ok": true
+        }
+      ],
+      "hadamard_balance_certificate": {
+        "H": [
+          [
+            "1",
+            "1",
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "1",
+            "-1",
+            "-1"
+          ],
+          [
+            "1",
+            "-1",
+            "1",
+            "-1"
+          ],
+          [
+            "1",
+            "-1",
+            "-1",
+            "1"
+          ]
+        ],
+        "H_Ht_eq_4I": true,
+        "H_squared_eq_4I": true,
+        "Hadamard_filter_balance": {
+          "balanced": true,
+          "dims": [
+            2,
+            2,
+            4
+          ],
+          "norm_sq": "16",
+          "parties": [
+            {
+              "dim": 2,
+              "expected_norm_sq_over_dim": "8",
+              "gram": [
+                [
+                  "8",
+                  "0"
+                ],
+                [
+                  "0",
+                  "8"
+                ]
+              ],
+              "is_scalar_identity": true,
+              "party": 0,
+              "scalar_coefficient": "8"
+            },
+            {
+              "dim": 2,
+              "expected_norm_sq_over_dim": "8",
+              "gram": [
+                [
+                  "8",
+                  "0"
+                ],
+                [
+                  "0",
+                  "8"
+                ]
+              ],
+              "is_scalar_identity": true,
+              "party": 1,
+              "scalar_coefficient": "8"
+            },
+            {
+              "dim": 4,
+              "expected_norm_sq_over_dim": "4",
+              "gram": [
+                [
+                  "4",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "4",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0",
+                  "4",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "4"
+                ]
+              ],
+              "is_scalar_identity": true,
+              "party": 2,
+              "scalar_coefficient": "4"
+            }
+          ]
+        },
+        "det_H": "-16",
+        "inverse_filter_returns_T0": true,
+        "ok": true
+      },
+      "ok": true,
+      "statement": "If T is balanced tripartite with dims d and d_3 = d_1 d_2 (boundary of the dominant chamber), then the flattening T_3: C^{d_3} -> C^{d_1} tensor C^{d_2} is square and has T_3 T_3^dagger = (norm^2/d_3) I, hence T is local-unitary (up to scalar) equivalent to sum_{i,j} e_i tensor e_j tensor e_{ij}. Thus the boundary balanced locus is a single LU orbit and no B-matched pair exists there."
+    },
+    "diagonal_pair_separation": {
+      "Delta_3_U_3": {
+        "Q_tilde_U3": "3",
+        "R_tilde_U3_interval": [
+          "3",
+          "3931/1000"
+        ],
+        "R_tilde_eq_3_implies": "no universal spectral point separates Delta_3 and U_3",
+        "all_spectral_points_ge_3": true,
+        "converse_R_tilde_gt_3_to_omega_gt_2": "not established by cited results; open",
+        "d": 3,
+        "omega_gt_2_implies": "R_tilde(U_3) > 3 by Alman-Li Thm 1.2 (R_tilde(cw_2)=3 => omega=2)",
+        "separator_exists_iff": "R_tilde(U_3) > 3",
+        "sources": [
+          "Q_tilde(U_3)=3 via tight D_(1,1,1) and CVZ Thm 4.4/Cor 4.5 (Round-17 cw claim CW07)",
+          "Alman-Li arXiv:2605.21738v2 CCC 2026 Thm 1.3 (<3.931) and Thm 1.2 (R_tilde(cw_2)=3 => omega=2)",
+          "Round-17 realize Theorem 5 (conditional implication omega>2 => separator)"
+        ],
+        "status": "open whether R_tilde(U_3) > 3; conditional on open statement"
+      },
+      "Delta_4_M_2": {
+        "Q_tilde_M2": "4",
+        "R_tilde_M2": "2^omega",
+        "all_spectral_points_ge_4": true,
+        "d": 4,
+        "separator_exists_iff": "2^omega > 4 iff omega > 2",
+        "sources": [
+          "Strassen 1987 Thm 6.6 (Q_tilde(<n,n,n>) = n^2) as cited in ALP arXiv:2604.01386v2 Fact 2.5",
+          "Strassen 1988 (2^omega = R_tilde(<2,2,2>))",
+          "CVZ arXiv:1709.07851v3 Proposition 1.6 (Q_tilde = min, R_tilde = max)"
+        ],
+        "status": "equivalent to the open statement omega > 2"
+      },
+      "flattening_ranks": {
+        "Delta_3": {
+          "(0, 1)": 3,
+          "(0, 2)": 3,
+          "(0,)": 3,
+          "(1, 2)": 3,
+          "(1,)": 3,
+          "(2,)": 3
+        },
+        "Delta_4": {
+          "(0, 1)": 4,
+          "(0, 2)": 4,
+          "(0,)": 4,
+          "(1, 2)": 4,
+          "(1,)": 4,
+          "(2,)": 4
+        },
+        "M_2": {
+          "(0, 1)": 4,
+          "(0, 2)": 4,
+          "(0,)": 4,
+          "(1, 2)": 4,
+          "(1,)": 4,
+          "(2,)": 4
+        },
+        "U_3": {
+          "(0, 1)": 3,
+          "(0, 2)": 3,
+          "(0,)": 3,
+          "(1, 2)": 3,
+          "(1,)": 3,
+          "(2,)": 3
+        }
+      },
+      "integer_checks": [
+        {
+          "comparison": "3931/1000 > 3",
+          "holds": true
+        },
+        {
+          "comparison": "3931/1000 < 4",
+          "holds": true
+        },
+        {
+          "comparison": "3 < 4",
+          "holds": true
+        },
+        {
+          "comparison": "2^2 = 4",
+          "holds": true
+        }
+      ],
+      "ok": true
+    },
+    "gamma_edge": {
+      "edge_characterization": {
+        "gamma1_1_iff_theta2_0": true,
+        "gamma2_1_iff_theta3_0": true,
+        "gamma3_1_iff_theta1_0": true,
+        "note": "exact on rational simplex grid; general proof from gamma(F_theta)=(theta1+theta3,theta1+theta2,theta2+theta3)"
+      },
+      "grid": {
+        "boundary_point_count": 18,
+        "boundary_samples": [
+          {
+            "gamma": [
+              "1",
+              "0",
+              "1"
+            ],
+            "gamma_sum": "2",
+            "interior_all_gamma_lt_1": null,
+            "on_edge": true,
+            "theta": [
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          {
+            "gamma": [
+              "5/6",
+              "1/6",
+              "1"
+            ],
+            "gamma_sum": "2",
+            "interior_all_gamma_lt_1": null,
+            "on_edge": true,
+            "theta": [
+              "0",
+              "1/6",
+              "5/6"
+            ]
+          },
+          {
+            "gamma": [
+              "2/3",
+              "1/3",
+              "1"
+            ],
+            "gamma_sum": "2",
+            "interior_all_gamma_lt_1": null,
+            "on_edge": true,
+            "theta": [
+              "0",
+              "1/3",
+              "2/3"
+            ]
+          },
+          {
+            "gamma": [
+              "1/2",
+              "1/2",
+              "1"
+            ],
+            "gamma_sum": "2",
+            "interior_all_gamma_lt_1": null,
+            "on_edge": true,
+            "theta": [
+              "0",
+              "1/2",
+              "1/2"
+            ]
+          },
+          {
+            "gamma": [
+              "1/3",
+              "2/3",
+              "1"
+            ],
+            "gamma_sum": "2",
+            "interior_all_gamma_lt_1": null,
+            "on_edge": true,
+            "theta": [
+              "0",
+              "2/3",
+              "1/3"
+            ]
+          },
+          {
+            "gamma": [
+              "1/6",
+              "5/6",
+              "1"
+            ],
+            "gamma_sum": "2",
+            "interior_all_gamma_lt_1": null,
+            "on_edge": true,
+            "theta": [
+              "0",
+              "5/6",
+              "1/6"
+            ]
+          }
+        ],
+        "denominator": 6,
+        "interior_point_count": 10,
+        "interior_samples": [
+          {
+            "gamma": [
+              "5/6",
+              "1/3",
+              "5/6"
+            ],
+            "gamma_sum": "2",
+            "interior_all_gamma_lt_1": true,
+            "on_edge": false,
+            "theta": [
+              "1/6",
+              "1/6",
+              "2/3"
+            ]
+          },
+          {
+            "gamma": [
+              "2/3",
+              "1/2",
+              "5/6"
+            ],
+            "gamma_sum": "2",
+            "interior_all_gamma_lt_1": true,
+            "on_edge": false,
+            "theta": [
+              "1/6",
+              "1/3",
+              "1/2"
+            ]
+          },
+          {
+            "gamma": [
+              "1/2",
+              "2/3",
+              "5/6"
+            ],
+            "gamma_sum": "2",
+            "interior_all_gamma_lt_1": true,
+            "on_edge": false,
+            "theta": [
+              "1/6",
+              "1/2",
+              "1/3"
+            ]
+          },
+          {
+            "gamma": [
+              "1/3",
+              "5/6",
+              "5/6"
+            ],
+            "gamma_sum": "2",
+            "interior_all_gamma_lt_1": true,
+            "on_edge": false,
+            "theta": [
+              "1/6",
+              "2/3",
+              "1/6"
+            ]
+          },
+          {
+            "gamma": [
+              "5/6",
+              "1/2",
+              "2/3"
+            ],
+            "gamma_sum": "2",
+            "interior_all_gamma_lt_1": true,
+            "on_edge": false,
+            "theta": [
+              "1/3",
+              "1/6",
+              "1/2"
+            ]
+          },
+          {
+            "gamma": [
+              "2/3",
+              "2/3",
+              "2/3"
+            ],
+            "gamma_sum": "2",
+            "interior_all_gamma_lt_1": true,
+            "on_edge": false,
+            "theta": [
+              "1/3",
+              "1/3",
+              "1/3"
+            ]
+          }
+        ],
+        "total_points": 28,
+        "violations": []
+      },
+      "ok": true,
+      "quantum_mm_rows": [
+        {
+          "1_1_n_exponent": "2/3",
+          "edge_coordinate_one": [],
+          "gamma": [
+            "2/3",
+            "2/3",
+            "2/3"
+          ],
+          "gamma_sum": "2",
+          "lt_one_n_1_exponent": "2/3",
+          "n_1_1_exponent": "2/3",
+          "sample": "uniform",
+          "square_mm_exponents_equal_2": true,
+          "theta": [
+            "1/3",
+            "1/3",
+            "1/3"
+          ]
+        },
+        {
+          "1_1_n_exponent": "1/2",
+          "edge_coordinate_one": [
+            1
+          ],
+          "gamma": [
+            "1/2",
+            "1",
+            "1/2"
+          ],
+          "gamma_sum": "2",
+          "lt_one_n_1_exponent": "1",
+          "n_1_1_exponent": "1/2",
+          "sample": "edge_0",
+          "square_mm_exponents_equal_2": true,
+          "theta": [
+            "1/2",
+            "1/2",
+            "0"
+          ]
+        },
+        {
+          "1_1_n_exponent": "4/5",
+          "edge_coordinate_one": [
+            0
+          ],
+          "gamma": [
+            "1",
+            "1/5",
+            "4/5"
+          ],
+          "gamma_sum": "2",
+          "lt_one_n_1_exponent": "1/5",
+          "n_1_1_exponent": "1",
+          "sample": "edge_1",
+          "square_mm_exponents_equal_2": true,
+          "theta": [
+            "1/5",
+            "0",
+            "4/5"
+          ]
+        },
+        {
+          "1_1_n_exponent": "4/5",
+          "edge_coordinate_one": [],
+          "gamma": [
+            "3/5",
+            "3/5",
+            "4/5"
+          ],
+          "gamma_sum": "2",
+          "lt_one_n_1_exponent": "3/5",
+          "n_1_1_exponent": "3/5",
+          "sample": "interior_weighted",
+          "square_mm_exponents_equal_2": true,
+          "theta": [
+            "1/5",
+            "2/5",
+            "2/5"
+          ]
+        },
+        {
+          "1_1_n_exponent": "1/2",
+          "edge_coordinate_one": [],
+          "gamma": [
+            "3/4",
+            "3/4",
+            "1/2"
+          ],
+          "gamma_sum": "2",
+          "lt_one_n_1_exponent": "3/4",
+          "n_1_1_exponent": "3/4",
+          "sample": "interior_two",
+          "square_mm_exponents_equal_2": true,
+          "theta": [
+            "1/2",
+            "1/4",
+            "1/4"
+          ]
+        },
+        {
+          "1_1_n_exponent": "0",
+          "edge_coordinate_one": [
+            0,
+            1
+          ],
+          "gamma": [
+            "1",
+            "1",
+            "0"
+          ],
+          "gamma_sum": "2",
+          "lt_one_n_1_exponent": "1",
+          "n_1_1_exponent": "1",
+          "sample": "vertex_0",
+          "square_mm_exponents_equal_2": true,
+          "theta": [
+            "1",
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "strict_interior_and_edge_checks": {
+        "all_hold": true,
+        "rows": [
+          {
+            "gamma": "2/3",
+            "gamma_index": 0,
+            "holds": true,
+            "integer_comparison": "2^2 < 2^3",
+            "n": 2
+          },
+          {
+            "gamma": "2/3",
+            "gamma_index": 1,
+            "holds": true,
+            "integer_comparison": "2^2 < 2^3",
+            "n": 2
+          },
+          {
+            "gamma": "2/3",
+            "gamma_index": 2,
+            "holds": true,
+            "integer_comparison": "2^2 < 2^3",
+            "n": 2
+          },
+          {
+            "gamma": "2/3",
+            "gamma_index": 0,
+            "holds": true,
+            "integer_comparison": "3^2 < 3^3",
+            "n": 3
+          },
+          {
+            "gamma": "2/3",
+            "gamma_index": 1,
+            "holds": true,
+            "integer_comparison": "3^2 < 3^3",
+            "n": 3
+          },
+          {
+            "gamma": "2/3",
+            "gamma_index": 2,
+            "holds": true,
+            "integer_comparison": "3^2 < 3^3",
+            "n": 3
+          },
+          {
+            "gamma": "2/3",
+            "gamma_index": 0,
+            "holds": true,
+            "integer_comparison": "4^2 < 4^3",
+            "n": 4
+          },
+          {
+            "gamma": "2/3",
+            "gamma_index": 1,
+            "holds": true,
+            "integer_comparison": "4^2 < 4^3",
+            "n": 4
+          },
+          {
+            "gamma": "2/3",
+            "gamma_index": 2,
+            "holds": true,
+            "integer_comparison": "4^2 < 4^3",
+            "n": 4
+          },
+          {
+            "gamma": "2/3",
+            "gamma_index": 0,
+            "holds": true,
+            "integer_comparison": "5^2 < 5^3",
+            "n": 5
+          },
+          {
+            "gamma": "2/3",
+            "gamma_index": 1,
+            "holds": true,
+            "integer_comparison": "5^2 < 5^3",
+            "n": 5
+          },
+          {
+            "gamma": "2/3",
+            "gamma_index": 2,
+            "holds": true,
+            "integer_comparison": "5^2 < 5^3",
+            "n": 5
+          }
+        ],
+        "sample_count": 36
+      }
+    },
+    "graph_tensor_reconstruction": {
+      "cycle4_tensor": {
+        "all_cuts_flat": true,
+        "balanced": true,
+        "cut_flatness": [
+          {
+            "eigenvalue": "1/4",
+            "flat": true,
+            "mask": 1,
+            "rank": 4
+          },
+          {
+            "eigenvalue": "1/4",
+            "flat": true,
+            "mask": 2,
+            "rank": 4
+          },
+          {
+            "eigenvalue": "1/4",
+            "flat": true,
+            "mask": 3,
+            "rank": 4
+          },
+          {
+            "eigenvalue": "1/4",
+            "flat": true,
+            "mask": 4,
+            "rank": 4
+          },
+          {
+            "eigenvalue": "1/16",
+            "flat": true,
+            "mask": 5,
+            "rank": 16
+          },
+          {
+            "eigenvalue": "1/4",
+            "flat": true,
+            "mask": 6,
+            "rank": 4
+          },
+          {
+            "eigenvalue": "1/4",
+            "flat": true,
+            "mask": 7,
+            "rank": 4
+          },
+          {
+            "eigenvalue": "1/4",
+            "flat": true,
+            "mask": 8,
+            "rank": 4
+          },
+          {
+            "eigenvalue": "1/4",
+            "flat": true,
+            "mask": 9,
+            "rank": 4
+          },
+          {
+            "eigenvalue": "1/16",
+            "flat": true,
+            "mask": 10,
+            "rank": 16
+          },
+          {
+            "eigenvalue": "1/4",
+            "flat": true,
+            "mask": 11,
+            "rank": 4
+          },
+          {
+            "eigenvalue": "1/4",
+            "flat": true,
+            "mask": 12,
+            "rank": 4
+          },
+          {
+            "eigenvalue": "1/4",
+            "flat": true,
+            "mask": 13,
+            "rank": 4
+          },
+          {
+            "eigenvalue": "1/4",
+            "flat": true,
+            "mask": 14,
+            "rank": 4
+          }
+        ],
+        "cut_ranks": [
+          {
+            "formula": 4,
+            "mask": 1,
+            "ok": true,
+            "rank": 4,
+            "subset": [
+              0
+            ]
+          },
+          {
+            "formula": 4,
+            "mask": 2,
+            "ok": true,
+            "rank": 4,
+            "subset": [
+              1
+            ]
+          },
+          {
+            "formula": 4,
+            "mask": 3,
+            "ok": true,
+            "rank": 4,
+            "subset": [
+              0,
+              1
+            ]
+          },
+          {
+            "formula": 4,
+            "mask": 4,
+            "ok": true,
+            "rank": 4,
+            "subset": [
+              2
+            ]
+          },
+          {
+            "formula": 16,
+            "mask": 5,
+            "ok": true,
+            "rank": 16,
+            "subset": [
+              0,
+              2
+            ]
+          },
+          {
+            "formula": 4,
+            "mask": 6,
+            "ok": true,
+            "rank": 4,
+            "subset": [
+              1,
+              2
+            ]
+          },
+          {
+            "formula": 4,
+            "mask": 7,
+            "ok": true,
+            "rank": 4,
+            "subset": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "formula": 4,
+            "mask": 8,
+            "ok": true,
+            "rank": 4,
+            "subset": [
+              3
+            ]
+          },
+          {
+            "formula": 4,
+            "mask": 9,
+            "ok": true,
+            "rank": 4,
+            "subset": [
+              0,
+              3
+            ]
+          },
+          {
+            "formula": 16,
+            "mask": 10,
+            "ok": true,
+            "rank": 16,
+            "subset": [
+              1,
+              3
+            ]
+          },
+          {
+            "formula": 4,
+            "mask": 11,
+            "ok": true,
+            "rank": 4,
+            "subset": [
+              0,
+              1,
+              3
+            ]
+          },
+          {
+            "formula": 4,
+            "mask": 12,
+            "ok": true,
+            "rank": 4,
+            "subset": [
+              2,
+              3
+            ]
+          },
+          {
+            "formula": 4,
+            "mask": 13,
+            "ok": true,
+            "rank": 4,
+            "subset": [
+              0,
+              2,
+              3
+            ]
+          },
+          {
+            "formula": 4,
+            "mask": 14,
+            "ok": true,
+            "rank": 4,
+            "subset": [
+              1,
+              2,
+              3
+            ]
+          }
+        ],
+        "dims": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "norm_sq": "16",
+        "ok": true
+      },
+      "ok": true,
+      "reconstruction_cases": [
+        {
+          "cut_exponents": {
+            "1": 2,
+            "10": 4,
+            "11": 2,
+            "12": 2,
+            "13": 2,
+            "14": 2,
+            "2": 2,
+            "3": 2,
+            "4": 2,
+            "5": 4,
+            "6": 2,
+            "7": 2,
+            "8": 2,
+            "9": 2
+          },
+          "cut_function_recomputed_matches": true,
+          "edge_exponents": {
+            "0-1": 1,
+            "0-3": 1,
+            "1-2": 1,
+            "2-3": 1
+          },
+          "k": 4,
+          "name": "4-cycle-unit",
+          "ok": true,
+          "recovered": {
+            "0-1": 1,
+            "0-2": 0,
+            "0-3": 1,
+            "1-2": 1,
+            "1-3": 0,
+            "2-3": 1
+          },
+          "violations": []
+        },
+        {
+          "cut_exponents": {
+            "1": 5,
+            "10": 6,
+            "11": 3,
+            "12": 6,
+            "13": 5,
+            "14": 5,
+            "2": 5,
+            "3": 6,
+            "4": 3,
+            "5": 6,
+            "6": 6,
+            "7": 5,
+            "8": 5,
+            "9": 6
+          },
+          "cut_function_recomputed_matches": true,
+          "edge_exponents": {
+            "0-1": 2,
+            "0-2": 1,
+            "0-3": 2,
+            "1-2": 1,
+            "1-3": 2,
+            "2-3": 1
+          },
+          "k": 4,
+          "name": "weighted-K4",
+          "ok": true,
+          "recovered": {
+            "0-1": 2,
+            "0-2": 1,
+            "0-3": 2,
+            "1-2": 1,
+            "1-3": 2,
+            "2-3": 1
+          },
+          "violations": []
+        },
+        {
+          "cut_exponents": {
+            "1": 6,
+            "10": 9,
+            "11": 11,
+            "12": 9,
+            "13": 9,
+            "14": 8,
+            "15": 6,
+            "16": 6,
+            "17": 8,
+            "18": 9,
+            "19": 9,
+            "2": 5,
+            "20": 11,
+            "21": 9,
+            "22": 10,
+            "23": 6,
+            "24": 8,
+            "25": 8,
+            "26": 9,
+            "27": 7,
+            "28": 9,
+            "29": 5,
+            "3": 9,
+            "30": 6,
+            "4": 7,
+            "5": 9,
+            "6": 8,
+            "7": 8,
+            "8": 6,
+            "9": 10
+          },
+          "cut_function_recomputed_matches": true,
+          "edge_exponents": {
+            "0-1": 1,
+            "0-2": 2,
+            "0-3": 1,
+            "0-4": 2,
+            "1-2": 2,
+            "1-3": 1,
+            "1-4": 1,
+            "2-3": 2,
+            "2-4": 1,
+            "3-4": 2
+          },
+          "k": 5,
+          "name": "weighted-K5-pattern",
+          "ok": true,
+          "recovered": {
+            "0-1": 1,
+            "0-2": 2,
+            "0-3": 1,
+            "0-4": 2,
+            "1-2": 2,
+            "1-3": 1,
+            "1-4": 1,
+            "2-3": 2,
+            "2-4": 1,
+            "3-4": 2
+          },
+          "violations": []
+        }
+      ],
+      "statement": "For any k>=3 and positive edge weights n_{ij}, the labelled cut-rank function r(S)=prod_{e in delta(S)} n_e determines n_{ij} = sqrt(r({i})r({j})/r({i,j})), hence determines the weighted graph and the graph tensor. Every graph tensor is balanced. Consequently no B-matched pair of distinct graph tensors exists, so laminar quantum functionals on the T_lq sub-semiring cannot separate a graph-tensor B-matched pair."
+    },
+    "interpolation_stability": {
+      "non_separated_tensors": [
+        "M_2 (Q_tilde=4, endpoints quantum/gauge value 4)",
+        "U_3 (Q_tilde=3, endpoints quantum/gauge value 3)"
+      ],
+      "ok": true,
+      "rows": [
+        {
+          "conclusion": "bound equals d; with Q_tilde(T)=d and F spectral, equality forced",
+          "endpoint_3_geometric_log2_coefficient": "1",
+          "endpoint_4_bound_value": "4",
+          "endpoint_4_geometric_exponent": "2",
+          "ok": true,
+          "one_minus_t": "1",
+          "t": "0"
+        },
+        {
+          "conclusion": "bound equals d; with Q_tilde(T)=d and F spectral, equality forced",
+          "endpoint_3_geometric_log2_coefficient": "1",
+          "endpoint_4_bound_value": "4",
+          "endpoint_4_geometric_exponent": "2",
+          "ok": true,
+          "one_minus_t": "3/4",
+          "t": "1/4"
+        },
+        {
+          "conclusion": "bound equals d; with Q_tilde(T)=d and F spectral, equality forced",
+          "endpoint_3_geometric_log2_coefficient": "1",
+          "endpoint_4_bound_value": "4",
+          "endpoint_4_geometric_exponent": "2",
+          "ok": true,
+          "one_minus_t": "2/3",
+          "t": "1/3"
+        },
+        {
+          "conclusion": "bound equals d; with Q_tilde(T)=d and F spectral, equality forced",
+          "endpoint_3_geometric_log2_coefficient": "1",
+          "endpoint_4_bound_value": "4",
+          "endpoint_4_geometric_exponent": "2",
+          "ok": true,
+          "one_minus_t": "1/2",
+          "t": "1/2"
+        },
+        {
+          "conclusion": "bound equals d; with Q_tilde(T)=d and F spectral, equality forced",
+          "endpoint_3_geometric_log2_coefficient": "1",
+          "endpoint_4_bound_value": "4",
+          "endpoint_4_geometric_exponent": "2",
+          "ok": true,
+          "one_minus_t": "1/3",
+          "t": "2/3"
+        },
+        {
+          "conclusion": "bound equals d; with Q_tilde(T)=d and F spectral, equality forced",
+          "endpoint_3_geometric_log2_coefficient": "1",
+          "endpoint_4_bound_value": "4",
+          "endpoint_4_geometric_exponent": "2",
+          "ok": true,
+          "one_minus_t": "1/4",
+          "t": "3/4"
+        },
+        {
+          "conclusion": "bound equals d; with Q_tilde(T)=d and F spectral, equality forced",
+          "endpoint_3_geometric_log2_coefficient": "1",
+          "endpoint_4_bound_value": "4",
+          "endpoint_4_geometric_exponent": "2",
+          "ok": true,
+          "one_minus_t": "0",
+          "t": "1"
+        }
+      ],
+      "statement": "For an interpolation spectral point F_t(s) = sup_{a in A, a<=s^n} (f0(a)^{1-t} f1(a)^t)^{1/n}, monotonicity gives F_t(s) <= f0(s)^{1-t} f1(s)^t. If f0(T)=f1(T)=d and Q_tilde(T)=d, then d <= Q_tilde(T) <= F_t(T) <= d, so F_t(T)=d."
+    },
+    "mm_balanced_gamma": {
+      "ok": true,
+      "rectangular_mm_tensors": [
+        {
+          "balanced": true,
+          "dims": [
+            4,
+            4,
+            4
+          ],
+          "dims_match": true,
+          "expected_gram_coefficients": [
+            "2",
+            "2",
+            "2"
+          ],
+          "gram_coefficients_match": [
+            true,
+            true,
+            true
+          ],
+          "nmp": [
+            2,
+            2,
+            2
+          ],
+          "ok": true,
+          "value_rows": [
+            {
+              "balanced_symbolic_exponents_nmp": [
+                "2/3",
+                "2/3",
+                "2/3"
+              ],
+              "gamma": [
+                "2/3",
+                "2/3",
+                "2/3"
+              ],
+              "matches_gamma": true,
+              "sample": "uniform",
+              "theta": [
+                "1/3",
+                "1/3",
+                "1/3"
+              ]
+            },
+            {
+              "balanced_symbolic_exponents_nmp": [
+                "1/2",
+                "1",
+                "1/2"
+              ],
+              "gamma": [
+                "1/2",
+                "1",
+                "1/2"
+              ],
+              "matches_gamma": true,
+              "sample": "edge_0",
+              "theta": [
+                "1/2",
+                "1/2",
+                "0"
+              ]
+            },
+            {
+              "balanced_symbolic_exponents_nmp": [
+                "1",
+                "1/5",
+                "4/5"
+              ],
+              "gamma": [
+                "1",
+                "1/5",
+                "4/5"
+              ],
+              "matches_gamma": true,
+              "sample": "edge_1",
+              "theta": [
+                "1/5",
+                "0",
+                "4/5"
+              ]
+            },
+            {
+              "balanced_symbolic_exponents_nmp": [
+                "3/5",
+                "3/5",
+                "4/5"
+              ],
+              "gamma": [
+                "3/5",
+                "3/5",
+                "4/5"
+              ],
+              "matches_gamma": true,
+              "sample": "interior_weighted",
+              "theta": [
+                "1/5",
+                "2/5",
+                "2/5"
+              ]
+            },
+            {
+              "balanced_symbolic_exponents_nmp": [
+                "3/4",
+                "3/4",
+                "1/2"
+              ],
+              "gamma": [
+                "3/4",
+                "3/4",
+                "1/2"
+              ],
+              "matches_gamma": true,
+              "sample": "interior_two",
+              "theta": [
+                "1/2",
+                "1/4",
+                "1/4"
+              ]
+            },
+            {
+              "balanced_symbolic_exponents_nmp": [
+                "1",
+                "1",
+                "0"
+              ],
+              "gamma": [
+                "1",
+                "1",
+                "0"
+              ],
+              "matches_gamma": true,
+              "sample": "vertex_0",
+              "theta": [
+                "1",
+                "0",
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "balanced": true,
+          "dims": [
+            2,
+            1,
+            2
+          ],
+          "dims_match": true,
+          "expected_gram_coefficients": [
+            "1",
+            "2",
+            "1"
+          ],
+          "gram_coefficients_match": [
+            true,
+            true,
+            true
+          ],
+          "nmp": [
+            2,
+            1,
+            1
+          ],
+          "ok": true,
+          "value_rows": [
+            {
+              "balanced_symbolic_exponents_nmp": [
+                "2/3",
+                "2/3",
+                "2/3"
+              ],
+              "gamma": [
+                "2/3",
+                "2/3",
+                "2/3"
+              ],
+              "matches_gamma": true,
+              "sample": "uniform",
+              "theta": [
+                "1/3",
+                "1/3",
+                "1/3"
+              ]
+            },
+            {
+              "balanced_symbolic_exponents_nmp": [
+                "1/2",
+                "1",
+                "1/2"
+              ],
+              "gamma": [
+                "1/2",
+                "1",
+                "1/2"
+              ],
+              "matches_gamma": true,
+              "sample": "edge_0",
+              "theta": [
+                "1/2",
+                "1/2",
+                "0"
+              ]
+            },
+            {
+              "balanced_symbolic_exponents_nmp": [
+                "1",
+                "1/5",
+                "4/5"
+              ],
+              "gamma": [
+                "1",
+                "1/5",
+                "4/5"
+              ],
+              "matches_gamma": true,
+              "sample": "edge_1",
+              "theta": [
+                "1/5",
+                "0",
+                "4/5"
+              ]
+            },
+            {
+              "balanced_symbolic_exponents_nmp": [
+                "3/5",
+                "3/5",
+                "4/5"
+              ],
+              "gamma": [
+                "3/5",
+                "3/5",
+                "4/5"
+              ],
+              "matches_gamma": true,
+              "sample": "interior_weighted",
+              "theta": [
+                "1/5",
+                "2/5",
+                "2/5"
+              ]
+            },
+            {
+              "balanced_symbolic_exponents_nmp": [
+                "3/4",
+                "3/4",
+                "1/2"
+              ],
+              "gamma": [
+                "3/4",
+                "3/4",
+                "1/2"
+              ],
+              "matches_gamma": true,
+              "sample": "interior_two",
+              "theta": [
+                "1/2",
+                "1/4",
+                "1/4"
+              ]
+            },
+            {
+              "balanced_symbolic_exponents_nmp": [
+                "1",
+                "1",
+                "0"
+              ],
+              "gamma": [
+                "1",
+                "1",
+                "0"
+              ],
+              "matches_gamma": true,
+              "sample": "vertex_0",
+              "theta": [
+                "1",
+                "0",
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "balanced": true,
+          "dims": [
+            2,
+            2,
+            1
+          ],
+          "dims_match": true,
+          "expected_gram_coefficients": [
+            "1",
+            "1",
+            "2"
+          ],
+          "gram_coefficients_match": [
+            true,
+            true,
+            true
+          ],
+          "nmp": [
+            1,
+            2,
+            1
+          ],
+          "ok": true,
+          "value_rows": [
+            {
+              "balanced_symbolic_exponents_nmp": [
+                "2/3",
+                "2/3",
+                "2/3"
+              ],
+              "gamma": [
+                "2/3",
+                "2/3",
+                "2/3"
+              ],
+              "matches_gamma": true,
+              "sample": "uniform",
+              "theta": [
+                "1/3",
+                "1/3",
+                "1/3"
+              ]
+            },
+            {
+              "balanced_symbolic_exponents_nmp": [
+                "1/2",
+                "1",
+                "1/2"
+              ],
+              "gamma": [
+                "1/2",
+                "1",
+                "1/2"
+              ],
+              "matches_gamma": true,
+              "sample": "edge_0",
+              "theta": [
+                "1/2",
+                "1/2",
+                "0"
+              ]
+            },
+            {
+              "balanced_symbolic_exponents_nmp": [
+                "1",
+                "1/5",
+                "4/5"
+              ],
+              "gamma": [
+                "1",
+                "1/5",
+                "4/5"
+              ],
+              "matches_gamma": true,
+              "sample": "edge_1",
+              "theta": [
+                "1/5",
+                "0",
+                "4/5"
+              ]
+            },
+            {
+              "balanced_symbolic_exponents_nmp": [
+                "3/5",
+                "3/5",
+                "4/5"
+              ],
+              "gamma": [
+                "3/5",
+                "3/5",
+                "4/5"
+              ],
+              "matches_gamma": true,
+              "sample": "interior_weighted",
+              "theta": [
+                "1/5",
+                "2/5",
+                "2/5"
+              ]
+            },
+            {
+              "balanced_symbolic_exponents_nmp": [
+                "3/4",
+                "3/4",
+                "1/2"
+              ],
+              "gamma": [
+                "3/4",
+                "3/4",
+                "1/2"
+              ],
+              "matches_gamma": true,
+              "sample": "interior_two",
+              "theta": [
+                "1/2",
+                "1/4",
+                "1/4"
+              ]
+            },
+            {
+              "balanced_symbolic_exponents_nmp": [
+                "1",
+                "1",
+                "0"
+              ],
+              "gamma": [
+                "1",
+                "1",
+                "0"
+              ],
+              "matches_gamma": true,
+              "sample": "vertex_0",
+              "theta": [
+                "1",
+                "0",
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "balanced": true,
+          "dims": [
+            1,
+            2,
+            2
+          ],
+          "dims_match": true,
+          "expected_gram_coefficients": [
+            "2",
+            "1",
+            "1"
+          ],
+          "gram_coefficients_match": [
+            true,
+            true,
+            true
+          ],
+          "nmp": [
+            1,
+            1,
+            2
+          ],
+          "ok": true,
+          "value_rows": [
+            {
+              "balanced_symbolic_exponents_nmp": [
+                "2/3",
+                "2/3",
+                "2/3"
+              ],
+              "gamma": [
+                "2/3",
+                "2/3",
+                "2/3"
+              ],
+              "matches_gamma": true,
+              "sample": "uniform",
+              "theta": [
+                "1/3",
+                "1/3",
+                "1/3"
+              ]
+            },
+            {
+              "balanced_symbolic_exponents_nmp": [
+                "1/2",
+                "1",
+                "1/2"
+              ],
+              "gamma": [
+                "1/2",
+                "1",
+                "1/2"
+              ],
+              "matches_gamma": true,
+              "sample": "edge_0",
+              "theta": [
+                "1/2",
+                "1/2",
+                "0"
+              ]
+            },
+            {
+              "balanced_symbolic_exponents_nmp": [
+                "1",
+                "1/5",
+                "4/5"
+              ],
+              "gamma": [
+                "1",
+                "1/5",
+                "4/5"
+              ],
+              "matches_gamma": true,
+              "sample": "edge_1",
+              "theta": [
+                "1/5",
+                "0",
+                "4/5"
+              ]
+            },
+            {
+              "balanced_symbolic_exponents_nmp": [
+                "3/5",
+                "3/5",
+                "4/5"
+              ],
+              "gamma": [
+                "3/5",
+                "3/5",
+                "4/5"
+              ],
+              "matches_gamma": true,
+              "sample": "interior_weighted",
+              "theta": [
+                "1/5",
+                "2/5",
+                "2/5"
+              ]
+            },
+            {
+              "balanced_symbolic_exponents_nmp": [
+                "3/4",
+                "3/4",
+                "1/2"
+              ],
+              "gamma": [
+                "3/4",
+                "3/4",
+                "1/2"
+              ],
+              "matches_gamma": true,
+              "sample": "interior_two",
+              "theta": [
+                "1/2",
+                "1/4",
+                "1/4"
+              ]
+            },
+            {
+              "balanced_symbolic_exponents_nmp": [
+                "1",
+                "1",
+                "0"
+              ],
+              "gamma": [
+                "1",
+                "1",
+                "0"
+              ],
+              "matches_gamma": true,
+              "sample": "vertex_0",
+              "theta": [
+                "1",
+                "0",
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "balanced": true,
+          "dims": [
+            4,
+            2,
+            2
+          ],
+          "dims_match": true,
+          "expected_gram_coefficients": [
+            "1",
+            "2",
+            "2"
+          ],
+          "gram_coefficients_match": [
+            true,
+            true,
+            true
+          ],
+          "nmp": [
+            2,
+            2,
+            1
+          ],
+          "ok": true,
+          "value_rows": [
+            {
+              "balanced_symbolic_exponents_nmp": [
+                "2/3",
+                "2/3",
+                "2/3"
+              ],
+              "gamma": [
+                "2/3",
+                "2/3",
+                "2/3"
+              ],
+              "matches_gamma": true,
+              "sample": "uniform",
+              "theta": [
+                "1/3",
+                "1/3",
+                "1/3"
+              ]
+            },
+            {
+              "balanced_symbolic_exponents_nmp": [
+                "1/2",
+                "1",
+                "1/2"
+              ],
+              "gamma": [
+                "1/2",
+                "1",
+                "1/2"
+              ],
+              "matches_gamma": true,
+              "sample": "edge_0",
+              "theta": [
+                "1/2",
+                "1/2",
+                "0"
+              ]
+            },
+            {
+              "balanced_symbolic_exponents_nmp": [
+                "1",
+                "1/5",
+                "4/5"
+              ],
+              "gamma": [
+                "1",
+                "1/5",
+                "4/5"
+              ],
+              "matches_gamma": true,
+              "sample": "edge_1",
+              "theta": [
+                "1/5",
+                "0",
+                "4/5"
+              ]
+            },
+            {
+              "balanced_symbolic_exponents_nmp": [
+                "3/5",
+                "3/5",
+                "4/5"
+              ],
+              "gamma": [
+                "3/5",
+                "3/5",
+                "4/5"
+              ],
+              "matches_gamma": true,
+              "sample": "interior_weighted",
+              "theta": [
+                "1/5",
+                "2/5",
+                "2/5"
+              ]
+            },
+            {
+              "balanced_symbolic_exponents_nmp": [
+                "3/4",
+                "3/4",
+                "1/2"
+              ],
+              "gamma": [
+                "3/4",
+                "3/4",
+                "1/2"
+              ],
+              "matches_gamma": true,
+              "sample": "interior_two",
+              "theta": [
+                "1/2",
+                "1/4",
+                "1/4"
+              ]
+            },
+            {
+              "balanced_symbolic_exponents_nmp": [
+                "1",
+                "1",
+                "0"
+              ],
+              "gamma": [
+                "1",
+                "1",
+                "0"
+              ],
+              "matches_gamma": true,
+              "sample": "vertex_0",
+              "theta": [
+                "1",
+                "0",
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "balanced": true,
+          "dims": [
+            2,
+            2,
+            4
+          ],
+          "dims_match": true,
+          "expected_gram_coefficients": [
+            "2",
+            "2",
+            "1"
+          ],
+          "gram_coefficients_match": [
+            true,
+            true,
+            true
+          ],
+          "nmp": [
+            2,
+            1,
+            2
+          ],
+          "ok": true,
+          "value_rows": [
+            {
+              "balanced_symbolic_exponents_nmp": [
+                "2/3",
+                "2/3",
+                "2/3"
+              ],
+              "gamma": [
+                "2/3",
+                "2/3",
+                "2/3"
+              ],
+              "matches_gamma": true,
+              "sample": "uniform",
+              "theta": [
+                "1/3",
+                "1/3",
+                "1/3"
+              ]
+            },
+            {
+              "balanced_symbolic_exponents_nmp": [
+                "1/2",
+                "1",
+                "1/2"
+              ],
+              "gamma": [
+                "1/2",
+                "1",
+                "1/2"
+              ],
+              "matches_gamma": true,
+              "sample": "edge_0",
+              "theta": [
+                "1/2",
+                "1/2",
+                "0"
+              ]
+            },
+            {
+              "balanced_symbolic_exponents_nmp": [
+                "1",
+                "1/5",
+                "4/5"
+              ],
+              "gamma": [
+                "1",
+                "1/5",
+                "4/5"
+              ],
+              "matches_gamma": true,
+              "sample": "edge_1",
+              "theta": [
+                "1/5",
+                "0",
+                "4/5"
+              ]
+            },
+            {
+              "balanced_symbolic_exponents_nmp": [
+                "3/5",
+                "3/5",
+                "4/5"
+              ],
+              "gamma": [
+                "3/5",
+                "3/5",
+                "4/5"
+              ],
+              "matches_gamma": true,
+              "sample": "interior_weighted",
+              "theta": [
+                "1/5",
+                "2/5",
+                "2/5"
+              ]
+            },
+            {
+              "balanced_symbolic_exponents_nmp": [
+                "3/4",
+                "3/4",
+                "1/2"
+              ],
+              "gamma": [
+                "3/4",
+                "3/4",
+                "1/2"
+              ],
+              "matches_gamma": true,
+              "sample": "interior_two",
+              "theta": [
+                "1/2",
+                "1/4",
+                "1/4"
+              ]
+            },
+            {
+              "balanced_symbolic_exponents_nmp": [
+                "1",
+                "1",
+                "0"
+              ],
+              "gamma": [
+                "1",
+                "1",
+                "0"
+              ],
+              "matches_gamma": true,
+              "sample": "vertex_0",
+              "theta": [
+                "1",
+                "0",
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "balanced": true,
+          "dims": [
+            2,
+            4,
+            2
+          ],
+          "dims_match": true,
+          "expected_gram_coefficients": [
+            "2",
+            "1",
+            "2"
+          ],
+          "gram_coefficients_match": [
+            true,
+            true,
+            true
+          ],
+          "nmp": [
+            1,
+            2,
+            2
+          ],
+          "ok": true,
+          "value_rows": [
+            {
+              "balanced_symbolic_exponents_nmp": [
+                "2/3",
+                "2/3",
+                "2/3"
+              ],
+              "gamma": [
+                "2/3",
+                "2/3",
+                "2/3"
+              ],
+              "matches_gamma": true,
+              "sample": "uniform",
+              "theta": [
+                "1/3",
+                "1/3",
+                "1/3"
+              ]
+            },
+            {
+              "balanced_symbolic_exponents_nmp": [
+                "1/2",
+                "1",
+                "1/2"
+              ],
+              "gamma": [
+                "1/2",
+                "1",
+                "1/2"
+              ],
+              "matches_gamma": true,
+              "sample": "edge_0",
+              "theta": [
+                "1/2",
+                "1/2",
+                "0"
+              ]
+            },
+            {
+              "balanced_symbolic_exponents_nmp": [
+                "1",
+                "1/5",
+                "4/5"
+              ],
+              "gamma": [
+                "1",
+                "1/5",
+                "4/5"
+              ],
+              "matches_gamma": true,
+              "sample": "edge_1",
+              "theta": [
+                "1/5",
+                "0",
+                "4/5"
+              ]
+            },
+            {
+              "balanced_symbolic_exponents_nmp": [
+                "3/5",
+                "3/5",
+                "4/5"
+              ],
+              "gamma": [
+                "3/5",
+                "3/5",
+                "4/5"
+              ],
+              "matches_gamma": true,
+              "sample": "interior_weighted",
+              "theta": [
+                "1/5",
+                "2/5",
+                "2/5"
+              ]
+            },
+            {
+              "balanced_symbolic_exponents_nmp": [
+                "3/4",
+                "3/4",
+                "1/2"
+              ],
+              "gamma": [
+                "3/4",
+                "3/4",
+                "1/2"
+              ],
+              "matches_gamma": true,
+              "sample": "interior_two",
+              "theta": [
+                "1/2",
+                "1/4",
+                "1/4"
+              ]
+            },
+            {
+              "balanced_symbolic_exponents_nmp": [
+                "1",
+                "1",
+                "0"
+              ],
+              "gamma": [
+                "1",
+                "1",
+                "0"
+              ],
+              "matches_gamma": true,
+              "sample": "vertex_0",
+              "theta": [
+                "1",
+                "0",
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "balanced": true,
+          "dims": [
+            6,
+            6,
+            4
+          ],
+          "dims_match": true,
+          "expected_gram_coefficients": [
+            "2",
+            "2",
+            "3"
+          ],
+          "gram_coefficients_match": [
+            true,
+            true,
+            true
+          ],
+          "nmp": [
+            2,
+            3,
+            2
+          ],
+          "ok": true,
+          "value_rows": [
+            {
+              "balanced_symbolic_exponents_nmp": [
+                "2/3",
+                "2/3",
+                "2/3"
+              ],
+              "gamma": [
+                "2/3",
+                "2/3",
+                "2/3"
+              ],
+              "matches_gamma": true,
+              "sample": "uniform",
+              "theta": [
+                "1/3",
+                "1/3",
+                "1/3"
+              ]
+            },
+            {
+              "balanced_symbolic_exponents_nmp": [
+                "1/2",
+                "1",
+                "1/2"
+              ],
+              "gamma": [
+                "1/2",
+                "1",
+                "1/2"
+              ],
+              "matches_gamma": true,
+              "sample": "edge_0",
+              "theta": [
+                "1/2",
+                "1/2",
+                "0"
+              ]
+            },
+            {
+              "balanced_symbolic_exponents_nmp": [
+                "1",
+                "1/5",
+                "4/5"
+              ],
+              "gamma": [
+                "1",
+                "1/5",
+                "4/5"
+              ],
+              "matches_gamma": true,
+              "sample": "edge_1",
+              "theta": [
+                "1/5",
+                "0",
+                "4/5"
+              ]
+            },
+            {
+              "balanced_symbolic_exponents_nmp": [
+                "3/5",
+                "3/5",
+                "4/5"
+              ],
+              "gamma": [
+                "3/5",
+                "3/5",
+                "4/5"
+              ],
+              "matches_gamma": true,
+              "sample": "interior_weighted",
+              "theta": [
+                "1/5",
+                "2/5",
+                "2/5"
+              ]
+            },
+            {
+              "balanced_symbolic_exponents_nmp": [
+                "3/4",
+                "3/4",
+                "1/2"
+              ],
+              "gamma": [
+                "3/4",
+                "3/4",
+                "1/2"
+              ],
+              "matches_gamma": true,
+              "sample": "interior_two",
+              "theta": [
+                "1/2",
+                "1/4",
+                "1/4"
+              ]
+            },
+            {
+              "balanced_symbolic_exponents_nmp": [
+                "1",
+                "1",
+                "0"
+              ],
+              "gamma": [
+                "1",
+                "1",
+                "0"
+              ],
+              "matches_gamma": true,
+              "sample": "vertex_0",
+              "theta": [
+                "1",
+                "0",
+                "0"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "noncrossing_counts": {
+      "counts": {
+        "k=3": {
+          "bipartition_count": 3,
+          "crossing_pair_count": 0,
+          "laminar_subset_count": 8,
+          "nonlaminar_subset_count": 0,
+          "pair_count": 3
+        },
+        "k=4": {
+          "bipartition_count": 7,
+          "crossing_pair_count": 3,
+          "laminar_subset_count": 64,
+          "nonlaminar_subset_count": 64,
+          "pair_count": 21
+        }
+      },
+      "ok": true,
+      "statement": "For k=3, P_s = P_lam = P (all three bipartitions are singleton cuts), so every non-crossing upper quantum functional (Zuiddam arXiv:2611.34664v1 Theorem 1.9) is a CVZ quantum functional and is blind on balanced tripartite pairs. For k=4, P_s is strictly smaller than P_lam (7 bipartitions, 3 crossing pairs among the three 2|2 cuts)."
+    },
+    "profile_equalities": {
+      "ok": true,
+      "pairs": [
+        {
+          "all_cut_charpolys_equal": true,
+          "common_cut_summaries": [
+            {
+              "cut": [
+                0
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/3",
+              "normalized_trace": "1",
+              "rank": 3,
+              "trace": "3"
+            },
+            {
+              "cut": [
+                1
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/3",
+              "normalized_trace": "1",
+              "rank": 3,
+              "trace": "3"
+            },
+            {
+              "cut": [
+                2
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/3",
+              "normalized_trace": "1",
+              "rank": 3,
+              "trace": "3"
+            },
+            {
+              "cut": [
+                0,
+                1
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/3",
+              "normalized_trace": "1",
+              "rank": 3,
+              "trace": "3"
+            },
+            {
+              "cut": [
+                0,
+                2
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/3",
+              "normalized_trace": "1",
+              "rank": 3,
+              "trace": "3"
+            },
+            {
+              "cut": [
+                1,
+                2
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/3",
+              "normalized_trace": "1",
+              "rank": 3,
+              "trace": "3"
+            }
+          ],
+          "dims": [
+            3,
+            3,
+            3
+          ],
+          "ok": true,
+          "pair": [
+            "Delta_3",
+            "U_3"
+          ],
+          "profile_equal": true,
+          "singleton_normalized_charpolys": {
+            "0": [
+              "1",
+              "-1",
+              "1/3",
+              "-1/27"
+            ],
+            "1": [
+              "1",
+              "-1",
+              "1/3",
+              "-1/27"
+            ],
+            "2": [
+              "1",
+              "-1",
+              "1/3",
+              "-1/27"
+            ]
+          }
+        },
+        {
+          "all_cut_charpolys_equal": true,
+          "common_cut_summaries": [
+            {
+              "cut": [
+                0
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/3",
+              "normalized_trace": "1",
+              "rank": 3,
+              "trace": "3"
+            },
+            {
+              "cut": [
+                1
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/3",
+              "normalized_trace": "1",
+              "rank": 3,
+              "trace": "3"
+            },
+            {
+              "cut": [
+                2
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/3",
+              "normalized_trace": "1",
+              "rank": 3,
+              "trace": "3"
+            },
+            {
+              "cut": [
+                0,
+                1
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/3",
+              "normalized_trace": "1",
+              "rank": 3,
+              "trace": "3"
+            },
+            {
+              "cut": [
+                0,
+                2
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/3",
+              "normalized_trace": "1",
+              "rank": 3,
+              "trace": "3"
+            },
+            {
+              "cut": [
+                1,
+                2
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/3",
+              "normalized_trace": "1",
+              "rank": 3,
+              "trace": "3"
+            }
+          ],
+          "dims": [
+            3,
+            3,
+            3
+          ],
+          "ok": true,
+          "pair": [
+            "Delta_3",
+            "A_3"
+          ],
+          "profile_equal": true,
+          "singleton_normalized_charpolys": {
+            "0": [
+              "1",
+              "-1",
+              "1/3",
+              "-1/27"
+            ],
+            "1": [
+              "1",
+              "-1",
+              "1/3",
+              "-1/27"
+            ],
+            "2": [
+              "1",
+              "-1",
+              "1/3",
+              "-1/27"
+            ]
+          }
+        },
+        {
+          "all_cut_charpolys_equal": true,
+          "common_cut_summaries": [
+            {
+              "cut": [
+                0
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/3",
+              "normalized_trace": "1",
+              "rank": 3,
+              "trace": "6"
+            },
+            {
+              "cut": [
+                1
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/3",
+              "normalized_trace": "1",
+              "rank": 3,
+              "trace": "6"
+            },
+            {
+              "cut": [
+                2
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/3",
+              "normalized_trace": "1",
+              "rank": 3,
+              "trace": "6"
+            },
+            {
+              "cut": [
+                0,
+                1
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/3",
+              "normalized_trace": "1",
+              "rank": 3,
+              "trace": "6"
+            },
+            {
+              "cut": [
+                0,
+                2
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/3",
+              "normalized_trace": "1",
+              "rank": 3,
+              "trace": "6"
+            },
+            {
+              "cut": [
+                1,
+                2
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/3",
+              "normalized_trace": "1",
+              "rank": 3,
+              "trace": "6"
+            }
+          ],
+          "dims": [
+            3,
+            3,
+            3
+          ],
+          "ok": true,
+          "pair": [
+            "U_3",
+            "A_3"
+          ],
+          "profile_equal": true,
+          "singleton_normalized_charpolys": {
+            "0": [
+              "1",
+              "-1",
+              "1/3",
+              "-1/27"
+            ],
+            "1": [
+              "1",
+              "-1",
+              "1/3",
+              "-1/27"
+            ],
+            "2": [
+              "1",
+              "-1",
+              "1/3",
+              "-1/27"
+            ]
+          }
+        },
+        {
+          "all_cut_charpolys_equal": true,
+          "common_cut_summaries": [
+            {
+              "cut": [
+                0
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/4",
+              "normalized_trace": "1",
+              "rank": 4,
+              "trace": "4"
+            },
+            {
+              "cut": [
+                1
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/4",
+              "normalized_trace": "1",
+              "rank": 4,
+              "trace": "4"
+            },
+            {
+              "cut": [
+                2
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/4",
+              "normalized_trace": "1",
+              "rank": 4,
+              "trace": "4"
+            },
+            {
+              "cut": [
+                0,
+                1
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/4",
+              "normalized_trace": "1",
+              "rank": 4,
+              "trace": "4"
+            },
+            {
+              "cut": [
+                0,
+                2
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/4",
+              "normalized_trace": "1",
+              "rank": 4,
+              "trace": "4"
+            },
+            {
+              "cut": [
+                1,
+                2
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/4",
+              "normalized_trace": "1",
+              "rank": 4,
+              "trace": "4"
+            }
+          ],
+          "dims": [
+            4,
+            4,
+            4
+          ],
+          "ok": true,
+          "pair": [
+            "Delta_4",
+            "M_2"
+          ],
+          "profile_equal": true,
+          "singleton_normalized_charpolys": {
+            "0": [
+              "1",
+              "-1",
+              "3/8",
+              "-1/16",
+              "1/256"
+            ],
+            "1": [
+              "1",
+              "-1",
+              "3/8",
+              "-1/16",
+              "1/256"
+            ],
+            "2": [
+              "1",
+              "-1",
+              "3/8",
+              "-1/16",
+              "1/256"
+            ]
+          }
+        }
+      ]
+    },
+    "sources_and_status": {
+      "ok": true,
+      "search_verification": {
+        "additional_search_response_ids": [
+          "my08yhcrr25btr",
+          "my08ybbs98a5w9",
+          "my096elwg4oie1"
+        ],
+        "note": "first web_search executed before any file edits in this worktree",
+        "startup_query": "quantum functionals tensor rank asymptotic spectrum support functionals Christandl Vrana Zuiddam",
+        "web_search_response_id_at_startup": "my08xr0nkbmq4s"
+      },
+      "sources": [
+        {
+          "citation": "M. Christandl, P. Vrana, J. Zuiddam, Universal points in the asymptotic spectrum of tensors, arXiv:1709.07851v3 (2018-05-26); J. Amer. Math. Soc. 36(1) (2023) 31-79, DOI 10.1090/jams/996",
+          "key": "CVZ23",
+          "url": "https://arxiv.org/abs/1709.07851",
+          "used": [
+            "Definition 3.3 (upper quantum functional)",
+            "Definition 3.15, Definition 3.16 (lower quantum functional)",
+            "Theorem 3.19(5) dimension upper bound",
+            "Theorem 3.30 (E^theta = E_theta for singleton theta)",
+            "Corollary 3.31 (quantum functionals are universal spectral points)",
+            "Proposition 1.6 (Q_tilde = min, R_tilde = max)",
+            "Example 3.18 (F_theta(<r>)=r)"
+          ]
+        },
+        {
+          "citation": "K. Sakabe, M. L. Dogan, M. Walter, Strassen's support functionals coincide with the quantum functionals, arXiv:2601.21553v2 (2026-10-02), FOCS 2026",
+          "key": "SDW26",
+          "url": "https://arxiv.org/abs/2601.21553",
+          "used": [
+            "Theorem I.1: F_theta(t) = zeta^theta(t) for every tensor t and theta in Theta"
+          ]
+        },
+        {
+          "citation": "J. Alman, B. Li, K. Pratt, The edge of the asymptotic spectrum of tensors, arXiv:2604.01386v2 (2026-09-27, FOCS 2026)",
+          "key": "ALP26",
+          "url": "https://arxiv.org/abs/2604.01386",
+          "used": [
+            "Theorem 1.1 (Corollary 8.7): edge support functionals are universal spectral points over every field",
+            "Theorem 1.2 (Corollary 8.8): HN-filtration formula sum_u n_u^rho m_u^{1-rho}",
+            "Theorem 1.5 (Corollary 8.9)",
+            "Theorem 1.6 (Corollary 8.10): phi(<1,n,1>)=n for all n => phi = zeta^{(rho,1-rho,0)}",
+            "Proposition 2.3 (gamma(phi) = (gamma1,gamma2,gamma3))",
+            "Fact 2.5 (Delta_MM subset [0,1]^3, min gamma sum 2, max omega)",
+            "Proposition 8.1 (gamma2=1 => gamma1+gamma3=1)",
+            "Theorem 3.22 / Proposition 1.9 (higher-mode spectral points beyond quantum functionals exist for d>=4)"
+          ]
+        },
+        {
+          "citation": "J. Zuiddam, The asymptotic spectrum of tensors is connected, arXiv:2611.34664 (2026-11-02)",
+          "key": "ZUI26",
+          "url": "https://arxiv.org/abs/2611.34664",
+          "used": [
+            "Theorem 1.1 (path-connectedness/contractibility)",
+            "Theorem 1.3 (interpolation spectral points F_t^{f0})",
+            "Theorem 1.8 (quantum functional unique spectral point agreeing with R_i^{theta_i} on jointly irreducible tensors)",
+            "Theorem 1.9 (non-crossing upper quantum functionals are spectral points)",
+            "footnote 5 / Section 6.1: P_s = P_lam for k=3"
+          ]
+        },
+        {
+          "citation": "N. Botero, M. Christandl, T. C. Fraser, I. Leigh, H. Nieuwboer, On quantum functionals for higher-order tensors, arXiv:2604.18283v2 (2026-09-18)",
+          "key": "BCFLN26",
+          "url": "https://arxiv.org/abs/2604.18283",
+          "used": [
+            "Theorem 3.1: upper/lower quantum functionals disagree for theta in P_lam \\ P_s",
+            "Theorem 3.14: lower quantum functional not universal for theta not singleton-supported",
+            "T_lq sub-semiring includes graph tensors and W_4; laminar quantum functionals different from singleton even after groupings",
+            "footnote 5: P_s^3 = P_lam^3 = P^3"
+          ]
+        },
+        {
+          "citation": "J. Alman, B. Li, Asymptotic Rank Speedup Theorems, Revisited, arXiv:2605.21738v2 (2026-09-23), CCC 2026, LIPIcs vol. 383 art. 36, DOI 10.4230/LIPIcs.CCC.2026.36",
+          "key": "AL26",
+          "url": "https://arxiv.org/abs/2605.21738",
+          "used": [
+            "Theorem 1.2: R_tilde(cw_2)=3 implies omega=2",
+            "Theorem 1.3: R_tilde(cw_2) < 3.931"
+          ]
+        },
+        {
+          "citation": "V. Strassen, Relative bilinear complexity and matrix multiplication, J. Reine Angew. Math. 375/376 (1987) 406-443; The asymptotic spectrum of tensors, J. Reine Angew. Math. 384 (1988) 102-152; Degeneration and complexity of bilinear maps, J. Reine Angew. Math. 413 (1991) 127-180",
+          "key": "STR87_88_91",
+          "url": "https://doi.org/10.1515/crll.1988.384.102",
+          "used": [
+            "Q_tilde(<n,n,n>)=n^2 (1987 Thm 6.6, as cited by ALP Fact 2.5)",
+            "2^omega = R_tilde(<2,2,2>) (1988)",
+            "gamma(phi) monomial form on matrix multiplication tensors (Proposition 4.3, as cited by ALP Proposition 2.3)",
+            "support functionals (1991)"
+          ]
+        }
+      ]
+    },
+    "tensor_catalog": {
+      "ok": true,
+      "tensors": {
+        "A_3": {
+          "balanced_certificate": {
+            "balanced": true,
+            "dims": [
+              3,
+              3,
+              3
+            ],
+            "norm_sq": "6",
+            "parties": [
+              {
+                "dim": 3,
+                "expected_norm_sq_over_dim": "2",
+                "gram": [
+                  [
+                    "2",
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "2",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "2"
+                  ]
+                ],
+                "is_scalar_identity": true,
+                "party": 0,
+                "scalar_coefficient": "2"
+              },
+              {
+                "dim": 3,
+                "expected_norm_sq_over_dim": "2",
+                "gram": [
+                  [
+                    "2",
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "2",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "2"
+                  ]
+                ],
+                "is_scalar_identity": true,
+                "party": 1,
+                "scalar_coefficient": "2"
+              },
+              {
+                "dim": 3,
+                "expected_norm_sq_over_dim": "2",
+                "gram": [
+                  [
+                    "2",
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "2",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "2"
+                  ]
+                ],
+                "is_scalar_identity": true,
+                "party": 2,
+                "scalar_coefficient": "2"
+              }
+            ]
+          },
+          "cut_summaries": [
+            {
+              "cut": [
+                0
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/3",
+              "normalized_trace": "1",
+              "rank": 3,
+              "trace": "6"
+            },
+            {
+              "cut": [
+                1
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/3",
+              "normalized_trace": "1",
+              "rank": 3,
+              "trace": "6"
+            },
+            {
+              "cut": [
+                2
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/3",
+              "normalized_trace": "1",
+              "rank": 3,
+              "trace": "6"
+            },
+            {
+              "cut": [
+                0,
+                1
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/3",
+              "normalized_trace": "1",
+              "rank": 3,
+              "trace": "6"
+            },
+            {
+              "cut": [
+                0,
+                2
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/3",
+              "normalized_trace": "1",
+              "rank": 3,
+              "trace": "6"
+            },
+            {
+              "cut": [
+                1,
+                2
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/3",
+              "normalized_trace": "1",
+              "rank": 3,
+              "trace": "6"
+            }
+          ],
+          "dims": [
+            3,
+            3,
+            3
+          ],
+          "flattening_ranks": {
+            "(0, 1)": 3,
+            "(0, 2)": 3,
+            "(0,)": 3,
+            "(1, 2)": 3,
+            "(1,)": 3,
+            "(2,)": 3
+          },
+          "norm_sq": "6"
+        },
+        "Delta_2": {
+          "balanced_certificate": {
+            "balanced": true,
+            "dims": [
+              2,
+              2,
+              2
+            ],
+            "norm_sq": "2",
+            "parties": [
+              {
+                "dim": 2,
+                "expected_norm_sq_over_dim": "1",
+                "gram": [
+                  [
+                    "1",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "1"
+                  ]
+                ],
+                "is_scalar_identity": true,
+                "party": 0,
+                "scalar_coefficient": "1"
+              },
+              {
+                "dim": 2,
+                "expected_norm_sq_over_dim": "1",
+                "gram": [
+                  [
+                    "1",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "1"
+                  ]
+                ],
+                "is_scalar_identity": true,
+                "party": 1,
+                "scalar_coefficient": "1"
+              },
+              {
+                "dim": 2,
+                "expected_norm_sq_over_dim": "1",
+                "gram": [
+                  [
+                    "1",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "1"
+                  ]
+                ],
+                "is_scalar_identity": true,
+                "party": 2,
+                "scalar_coefficient": "1"
+              }
+            ]
+          },
+          "cut_summaries": [
+            {
+              "cut": [
+                0
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/2",
+              "normalized_trace": "1",
+              "rank": 2,
+              "trace": "2"
+            },
+            {
+              "cut": [
+                1
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/2",
+              "normalized_trace": "1",
+              "rank": 2,
+              "trace": "2"
+            },
+            {
+              "cut": [
+                2
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/2",
+              "normalized_trace": "1",
+              "rank": 2,
+              "trace": "2"
+            },
+            {
+              "cut": [
+                0,
+                1
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/2",
+              "normalized_trace": "1",
+              "rank": 2,
+              "trace": "2"
+            },
+            {
+              "cut": [
+                0,
+                2
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/2",
+              "normalized_trace": "1",
+              "rank": 2,
+              "trace": "2"
+            },
+            {
+              "cut": [
+                1,
+                2
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/2",
+              "normalized_trace": "1",
+              "rank": 2,
+              "trace": "2"
+            }
+          ],
+          "dims": [
+            2,
+            2,
+            2
+          ],
+          "flattening_ranks": {
+            "(0, 1)": 2,
+            "(0, 2)": 2,
+            "(0,)": 2,
+            "(1, 2)": 2,
+            "(1,)": 2,
+            "(2,)": 2
+          },
+          "norm_sq": "2"
+        },
+        "Delta_3": {
+          "balanced_certificate": {
+            "balanced": true,
+            "dims": [
+              3,
+              3,
+              3
+            ],
+            "norm_sq": "3",
+            "parties": [
+              {
+                "dim": 3,
+                "expected_norm_sq_over_dim": "1",
+                "gram": [
+                  [
+                    "1",
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "1",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "1"
+                  ]
+                ],
+                "is_scalar_identity": true,
+                "party": 0,
+                "scalar_coefficient": "1"
+              },
+              {
+                "dim": 3,
+                "expected_norm_sq_over_dim": "1",
+                "gram": [
+                  [
+                    "1",
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "1",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "1"
+                  ]
+                ],
+                "is_scalar_identity": true,
+                "party": 1,
+                "scalar_coefficient": "1"
+              },
+              {
+                "dim": 3,
+                "expected_norm_sq_over_dim": "1",
+                "gram": [
+                  [
+                    "1",
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "1",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "1"
+                  ]
+                ],
+                "is_scalar_identity": true,
+                "party": 2,
+                "scalar_coefficient": "1"
+              }
+            ]
+          },
+          "cut_summaries": [
+            {
+              "cut": [
+                0
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/3",
+              "normalized_trace": "1",
+              "rank": 3,
+              "trace": "3"
+            },
+            {
+              "cut": [
+                1
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/3",
+              "normalized_trace": "1",
+              "rank": 3,
+              "trace": "3"
+            },
+            {
+              "cut": [
+                2
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/3",
+              "normalized_trace": "1",
+              "rank": 3,
+              "trace": "3"
+            },
+            {
+              "cut": [
+                0,
+                1
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/3",
+              "normalized_trace": "1",
+              "rank": 3,
+              "trace": "3"
+            },
+            {
+              "cut": [
+                0,
+                2
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/3",
+              "normalized_trace": "1",
+              "rank": 3,
+              "trace": "3"
+            },
+            {
+              "cut": [
+                1,
+                2
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/3",
+              "normalized_trace": "1",
+              "rank": 3,
+              "trace": "3"
+            }
+          ],
+          "dims": [
+            3,
+            3,
+            3
+          ],
+          "flattening_ranks": {
+            "(0, 1)": 3,
+            "(0, 2)": 3,
+            "(0,)": 3,
+            "(1, 2)": 3,
+            "(1,)": 3,
+            "(2,)": 3
+          },
+          "norm_sq": "3"
+        },
+        "Delta_4": {
+          "balanced_certificate": {
+            "balanced": true,
+            "dims": [
+              4,
+              4,
+              4
+            ],
+            "norm_sq": "4",
+            "parties": [
+              {
+                "dim": 4,
+                "expected_norm_sq_over_dim": "1",
+                "gram": [
+                  [
+                    "1",
+                    "0",
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "1",
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "1",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ]
+                ],
+                "is_scalar_identity": true,
+                "party": 0,
+                "scalar_coefficient": "1"
+              },
+              {
+                "dim": 4,
+                "expected_norm_sq_over_dim": "1",
+                "gram": [
+                  [
+                    "1",
+                    "0",
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "1",
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "1",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ]
+                ],
+                "is_scalar_identity": true,
+                "party": 1,
+                "scalar_coefficient": "1"
+              },
+              {
+                "dim": 4,
+                "expected_norm_sq_over_dim": "1",
+                "gram": [
+                  [
+                    "1",
+                    "0",
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "1",
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "1",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ]
+                ],
+                "is_scalar_identity": true,
+                "party": 2,
+                "scalar_coefficient": "1"
+              }
+            ]
+          },
+          "cut_summaries": [
+            {
+              "cut": [
+                0
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/4",
+              "normalized_trace": "1",
+              "rank": 4,
+              "trace": "4"
+            },
+            {
+              "cut": [
+                1
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/4",
+              "normalized_trace": "1",
+              "rank": 4,
+              "trace": "4"
+            },
+            {
+              "cut": [
+                2
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/4",
+              "normalized_trace": "1",
+              "rank": 4,
+              "trace": "4"
+            },
+            {
+              "cut": [
+                0,
+                1
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/4",
+              "normalized_trace": "1",
+              "rank": 4,
+              "trace": "4"
+            },
+            {
+              "cut": [
+                0,
+                2
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/4",
+              "normalized_trace": "1",
+              "rank": 4,
+              "trace": "4"
+            },
+            {
+              "cut": [
+                1,
+                2
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/4",
+              "normalized_trace": "1",
+              "rank": 4,
+              "trace": "4"
+            }
+          ],
+          "dims": [
+            4,
+            4,
+            4
+          ],
+          "flattening_ranks": {
+            "(0, 1)": 4,
+            "(0, 2)": 4,
+            "(0,)": 4,
+            "(1, 2)": 4,
+            "(1,)": 4,
+            "(2,)": 4
+          },
+          "norm_sq": "4"
+        },
+        "MM_1_1_2": {
+          "balanced_certificate": {
+            "balanced": true,
+            "dims": [
+              1,
+              2,
+              2
+            ],
+            "norm_sq": "2",
+            "parties": [
+              {
+                "dim": 1,
+                "expected_norm_sq_over_dim": "2",
+                "gram": [
+                  [
+                    "2"
+                  ]
+                ],
+                "is_scalar_identity": true,
+                "party": 0,
+                "scalar_coefficient": "2"
+              },
+              {
+                "dim": 2,
+                "expected_norm_sq_over_dim": "1",
+                "gram": [
+                  [
+                    "1",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "1"
+                  ]
+                ],
+                "is_scalar_identity": true,
+                "party": 1,
+                "scalar_coefficient": "1"
+              },
+              {
+                "dim": 2,
+                "expected_norm_sq_over_dim": "1",
+                "gram": [
+                  [
+                    "1",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "1"
+                  ]
+                ],
+                "is_scalar_identity": true,
+                "party": 2,
+                "scalar_coefficient": "1"
+              }
+            ]
+          },
+          "cut_summaries": [
+            {
+              "cut": [
+                0
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1",
+              "normalized_trace": "1",
+              "rank": 1,
+              "trace": "2"
+            },
+            {
+              "cut": [
+                1
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/2",
+              "normalized_trace": "1",
+              "rank": 2,
+              "trace": "2"
+            },
+            {
+              "cut": [
+                2
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/2",
+              "normalized_trace": "1",
+              "rank": 2,
+              "trace": "2"
+            },
+            {
+              "cut": [
+                0,
+                1
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/2",
+              "normalized_trace": "1",
+              "rank": 2,
+              "trace": "2"
+            },
+            {
+              "cut": [
+                0,
+                2
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/2",
+              "normalized_trace": "1",
+              "rank": 2,
+              "trace": "2"
+            },
+            {
+              "cut": [
+                1,
+                2
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1",
+              "normalized_trace": "1",
+              "rank": 1,
+              "trace": "2"
+            }
+          ],
+          "dims": [
+            1,
+            2,
+            2
+          ],
+          "flattening_ranks": {
+            "(0, 1)": 2,
+            "(0, 2)": 2,
+            "(0,)": 1,
+            "(1, 2)": 1,
+            "(1,)": 2,
+            "(2,)": 2
+          },
+          "norm_sq": "2"
+        },
+        "MM_1_2_1": {
+          "balanced_certificate": {
+            "balanced": true,
+            "dims": [
+              2,
+              2,
+              1
+            ],
+            "norm_sq": "2",
+            "parties": [
+              {
+                "dim": 2,
+                "expected_norm_sq_over_dim": "1",
+                "gram": [
+                  [
+                    "1",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "1"
+                  ]
+                ],
+                "is_scalar_identity": true,
+                "party": 0,
+                "scalar_coefficient": "1"
+              },
+              {
+                "dim": 2,
+                "expected_norm_sq_over_dim": "1",
+                "gram": [
+                  [
+                    "1",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "1"
+                  ]
+                ],
+                "is_scalar_identity": true,
+                "party": 1,
+                "scalar_coefficient": "1"
+              },
+              {
+                "dim": 1,
+                "expected_norm_sq_over_dim": "2",
+                "gram": [
+                  [
+                    "2"
+                  ]
+                ],
+                "is_scalar_identity": true,
+                "party": 2,
+                "scalar_coefficient": "2"
+              }
+            ]
+          },
+          "cut_summaries": [
+            {
+              "cut": [
+                0
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/2",
+              "normalized_trace": "1",
+              "rank": 2,
+              "trace": "2"
+            },
+            {
+              "cut": [
+                1
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/2",
+              "normalized_trace": "1",
+              "rank": 2,
+              "trace": "2"
+            },
+            {
+              "cut": [
+                2
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1",
+              "normalized_trace": "1",
+              "rank": 1,
+              "trace": "2"
+            },
+            {
+              "cut": [
+                0,
+                1
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1",
+              "normalized_trace": "1",
+              "rank": 1,
+              "trace": "2"
+            },
+            {
+              "cut": [
+                0,
+                2
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/2",
+              "normalized_trace": "1",
+              "rank": 2,
+              "trace": "2"
+            },
+            {
+              "cut": [
+                1,
+                2
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/2",
+              "normalized_trace": "1",
+              "rank": 2,
+              "trace": "2"
+            }
+          ],
+          "dims": [
+            2,
+            2,
+            1
+          ],
+          "flattening_ranks": {
+            "(0, 1)": 1,
+            "(0, 2)": 2,
+            "(0,)": 2,
+            "(1, 2)": 2,
+            "(1,)": 2,
+            "(2,)": 1
+          },
+          "norm_sq": "2"
+        },
+        "MM_1_2_2": {
+          "balanced_certificate": {
+            "balanced": true,
+            "dims": [
+              2,
+              4,
+              2
+            ],
+            "norm_sq": "4",
+            "parties": [
+              {
+                "dim": 2,
+                "expected_norm_sq_over_dim": "2",
+                "gram": [
+                  [
+                    "2",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "2"
+                  ]
+                ],
+                "is_scalar_identity": true,
+                "party": 0,
+                "scalar_coefficient": "2"
+              },
+              {
+                "dim": 4,
+                "expected_norm_sq_over_dim": "1",
+                "gram": [
+                  [
+                    "1",
+                    "0",
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "1",
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "1",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ]
+                ],
+                "is_scalar_identity": true,
+                "party": 1,
+                "scalar_coefficient": "1"
+              },
+              {
+                "dim": 2,
+                "expected_norm_sq_over_dim": "2",
+                "gram": [
+                  [
+                    "2",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "2"
+                  ]
+                ],
+                "is_scalar_identity": true,
+                "party": 2,
+                "scalar_coefficient": "2"
+              }
+            ]
+          },
+          "cut_summaries": [
+            {
+              "cut": [
+                0
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/2",
+              "normalized_trace": "1",
+              "rank": 2,
+              "trace": "4"
+            },
+            {
+              "cut": [
+                1
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/4",
+              "normalized_trace": "1",
+              "rank": 4,
+              "trace": "4"
+            },
+            {
+              "cut": [
+                2
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/2",
+              "normalized_trace": "1",
+              "rank": 2,
+              "trace": "4"
+            },
+            {
+              "cut": [
+                0,
+                1
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/2",
+              "normalized_trace": "1",
+              "rank": 2,
+              "trace": "4"
+            },
+            {
+              "cut": [
+                0,
+                2
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/4",
+              "normalized_trace": "1",
+              "rank": 4,
+              "trace": "4"
+            },
+            {
+              "cut": [
+                1,
+                2
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/2",
+              "normalized_trace": "1",
+              "rank": 2,
+              "trace": "4"
+            }
+          ],
+          "dims": [
+            2,
+            4,
+            2
+          ],
+          "flattening_ranks": {
+            "(0, 1)": 2,
+            "(0, 2)": 4,
+            "(0,)": 2,
+            "(1, 2)": 2,
+            "(1,)": 4,
+            "(2,)": 2
+          },
+          "norm_sq": "4"
+        },
+        "MM_2_1_1": {
+          "balanced_certificate": {
+            "balanced": true,
+            "dims": [
+              2,
+              1,
+              2
+            ],
+            "norm_sq": "2",
+            "parties": [
+              {
+                "dim": 2,
+                "expected_norm_sq_over_dim": "1",
+                "gram": [
+                  [
+                    "1",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "1"
+                  ]
+                ],
+                "is_scalar_identity": true,
+                "party": 0,
+                "scalar_coefficient": "1"
+              },
+              {
+                "dim": 1,
+                "expected_norm_sq_over_dim": "2",
+                "gram": [
+                  [
+                    "2"
+                  ]
+                ],
+                "is_scalar_identity": true,
+                "party": 1,
+                "scalar_coefficient": "2"
+              },
+              {
+                "dim": 2,
+                "expected_norm_sq_over_dim": "1",
+                "gram": [
+                  [
+                    "1",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "1"
+                  ]
+                ],
+                "is_scalar_identity": true,
+                "party": 2,
+                "scalar_coefficient": "1"
+              }
+            ]
+          },
+          "cut_summaries": [
+            {
+              "cut": [
+                0
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/2",
+              "normalized_trace": "1",
+              "rank": 2,
+              "trace": "2"
+            },
+            {
+              "cut": [
+                1
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1",
+              "normalized_trace": "1",
+              "rank": 1,
+              "trace": "2"
+            },
+            {
+              "cut": [
+                2
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/2",
+              "normalized_trace": "1",
+              "rank": 2,
+              "trace": "2"
+            },
+            {
+              "cut": [
+                0,
+                1
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/2",
+              "normalized_trace": "1",
+              "rank": 2,
+              "trace": "2"
+            },
+            {
+              "cut": [
+                0,
+                2
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1",
+              "normalized_trace": "1",
+              "rank": 1,
+              "trace": "2"
+            },
+            {
+              "cut": [
+                1,
+                2
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/2",
+              "normalized_trace": "1",
+              "rank": 2,
+              "trace": "2"
+            }
+          ],
+          "dims": [
+            2,
+            1,
+            2
+          ],
+          "flattening_ranks": {
+            "(0, 1)": 2,
+            "(0, 2)": 1,
+            "(0,)": 2,
+            "(1, 2)": 2,
+            "(1,)": 1,
+            "(2,)": 2
+          },
+          "norm_sq": "2"
+        },
+        "MM_2_1_2": {
+          "balanced_certificate": {
+            "balanced": true,
+            "dims": [
+              2,
+              2,
+              4
+            ],
+            "norm_sq": "4",
+            "parties": [
+              {
+                "dim": 2,
+                "expected_norm_sq_over_dim": "2",
+                "gram": [
+                  [
+                    "2",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "2"
+                  ]
+                ],
+                "is_scalar_identity": true,
+                "party": 0,
+                "scalar_coefficient": "2"
+              },
+              {
+                "dim": 2,
+                "expected_norm_sq_over_dim": "2",
+                "gram": [
+                  [
+                    "2",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "2"
+                  ]
+                ],
+                "is_scalar_identity": true,
+                "party": 1,
+                "scalar_coefficient": "2"
+              },
+              {
+                "dim": 4,
+                "expected_norm_sq_over_dim": "1",
+                "gram": [
+                  [
+                    "1",
+                    "0",
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "1",
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "1",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ]
+                ],
+                "is_scalar_identity": true,
+                "party": 2,
+                "scalar_coefficient": "1"
+              }
+            ]
+          },
+          "cut_summaries": [
+            {
+              "cut": [
+                0
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/2",
+              "normalized_trace": "1",
+              "rank": 2,
+              "trace": "4"
+            },
+            {
+              "cut": [
+                1
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/2",
+              "normalized_trace": "1",
+              "rank": 2,
+              "trace": "4"
+            },
+            {
+              "cut": [
+                2
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/4",
+              "normalized_trace": "1",
+              "rank": 4,
+              "trace": "4"
+            },
+            {
+              "cut": [
+                0,
+                1
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/4",
+              "normalized_trace": "1",
+              "rank": 4,
+              "trace": "4"
+            },
+            {
+              "cut": [
+                0,
+                2
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/2",
+              "normalized_trace": "1",
+              "rank": 2,
+              "trace": "4"
+            },
+            {
+              "cut": [
+                1,
+                2
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/2",
+              "normalized_trace": "1",
+              "rank": 2,
+              "trace": "4"
+            }
+          ],
+          "dims": [
+            2,
+            2,
+            4
+          ],
+          "flattening_ranks": {
+            "(0, 1)": 4,
+            "(0, 2)": 2,
+            "(0,)": 2,
+            "(1, 2)": 2,
+            "(1,)": 2,
+            "(2,)": 4
+          },
+          "norm_sq": "4"
+        },
+        "MM_2_2_1": {
+          "balanced_certificate": {
+            "balanced": true,
+            "dims": [
+              4,
+              2,
+              2
+            ],
+            "norm_sq": "4",
+            "parties": [
+              {
+                "dim": 4,
+                "expected_norm_sq_over_dim": "1",
+                "gram": [
+                  [
+                    "1",
+                    "0",
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "1",
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "1",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ]
+                ],
+                "is_scalar_identity": true,
+                "party": 0,
+                "scalar_coefficient": "1"
+              },
+              {
+                "dim": 2,
+                "expected_norm_sq_over_dim": "2",
+                "gram": [
+                  [
+                    "2",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "2"
+                  ]
+                ],
+                "is_scalar_identity": true,
+                "party": 1,
+                "scalar_coefficient": "2"
+              },
+              {
+                "dim": 2,
+                "expected_norm_sq_over_dim": "2",
+                "gram": [
+                  [
+                    "2",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "2"
+                  ]
+                ],
+                "is_scalar_identity": true,
+                "party": 2,
+                "scalar_coefficient": "2"
+              }
+            ]
+          },
+          "cut_summaries": [
+            {
+              "cut": [
+                0
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/4",
+              "normalized_trace": "1",
+              "rank": 4,
+              "trace": "4"
+            },
+            {
+              "cut": [
+                1
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/2",
+              "normalized_trace": "1",
+              "rank": 2,
+              "trace": "4"
+            },
+            {
+              "cut": [
+                2
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/2",
+              "normalized_trace": "1",
+              "rank": 2,
+              "trace": "4"
+            },
+            {
+              "cut": [
+                0,
+                1
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/2",
+              "normalized_trace": "1",
+              "rank": 2,
+              "trace": "4"
+            },
+            {
+              "cut": [
+                0,
+                2
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/2",
+              "normalized_trace": "1",
+              "rank": 2,
+              "trace": "4"
+            },
+            {
+              "cut": [
+                1,
+                2
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/4",
+              "normalized_trace": "1",
+              "rank": 4,
+              "trace": "4"
+            }
+          ],
+          "dims": [
+            4,
+            2,
+            2
+          ],
+          "flattening_ranks": {
+            "(0, 1)": 2,
+            "(0, 2)": 2,
+            "(0,)": 4,
+            "(1, 2)": 4,
+            "(1,)": 2,
+            "(2,)": 2
+          },
+          "norm_sq": "4"
+        },
+        "M_2": {
+          "balanced_certificate": {
+            "balanced": true,
+            "dims": [
+              4,
+              4,
+              4
+            ],
+            "norm_sq": "8",
+            "parties": [
+              {
+                "dim": 4,
+                "expected_norm_sq_over_dim": "2",
+                "gram": [
+                  [
+                    "2",
+                    "0",
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "2",
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "2",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "2"
+                  ]
+                ],
+                "is_scalar_identity": true,
+                "party": 0,
+                "scalar_coefficient": "2"
+              },
+              {
+                "dim": 4,
+                "expected_norm_sq_over_dim": "2",
+                "gram": [
+                  [
+                    "2",
+                    "0",
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "2",
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "2",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "2"
+                  ]
+                ],
+                "is_scalar_identity": true,
+                "party": 1,
+                "scalar_coefficient": "2"
+              },
+              {
+                "dim": 4,
+                "expected_norm_sq_over_dim": "2",
+                "gram": [
+                  [
+                    "2",
+                    "0",
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "2",
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "2",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "2"
+                  ]
+                ],
+                "is_scalar_identity": true,
+                "party": 2,
+                "scalar_coefficient": "2"
+              }
+            ]
+          },
+          "cut_summaries": [
+            {
+              "cut": [
+                0
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/4",
+              "normalized_trace": "1",
+              "rank": 4,
+              "trace": "8"
+            },
+            {
+              "cut": [
+                1
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/4",
+              "normalized_trace": "1",
+              "rank": 4,
+              "trace": "8"
+            },
+            {
+              "cut": [
+                2
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/4",
+              "normalized_trace": "1",
+              "rank": 4,
+              "trace": "8"
+            },
+            {
+              "cut": [
+                0,
+                1
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/4",
+              "normalized_trace": "1",
+              "rank": 4,
+              "trace": "8"
+            },
+            {
+              "cut": [
+                0,
+                2
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/4",
+              "normalized_trace": "1",
+              "rank": 4,
+              "trace": "8"
+            },
+            {
+              "cut": [
+                1,
+                2
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/4",
+              "normalized_trace": "1",
+              "rank": 4,
+              "trace": "8"
+            }
+          ],
+          "dims": [
+            4,
+            4,
+            4
+          ],
+          "flattening_ranks": {
+            "(0, 1)": 4,
+            "(0, 2)": 4,
+            "(0,)": 4,
+            "(1, 2)": 4,
+            "(1,)": 4,
+            "(2,)": 4
+          },
+          "norm_sq": "8"
+        },
+        "U_3": {
+          "balanced_certificate": {
+            "balanced": true,
+            "dims": [
+              3,
+              3,
+              3
+            ],
+            "norm_sq": "6",
+            "parties": [
+              {
+                "dim": 3,
+                "expected_norm_sq_over_dim": "2",
+                "gram": [
+                  [
+                    "2",
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "2",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "2"
+                  ]
+                ],
+                "is_scalar_identity": true,
+                "party": 0,
+                "scalar_coefficient": "2"
+              },
+              {
+                "dim": 3,
+                "expected_norm_sq_over_dim": "2",
+                "gram": [
+                  [
+                    "2",
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "2",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "2"
+                  ]
+                ],
+                "is_scalar_identity": true,
+                "party": 1,
+                "scalar_coefficient": "2"
+              },
+              {
+                "dim": 3,
+                "expected_norm_sq_over_dim": "2",
+                "gram": [
+                  [
+                    "2",
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "2",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "2"
+                  ]
+                ],
+                "is_scalar_identity": true,
+                "party": 2,
+                "scalar_coefficient": "2"
+              }
+            ]
+          },
+          "cut_summaries": [
+            {
+              "cut": [
+                0
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/3",
+              "normalized_trace": "1",
+              "rank": 3,
+              "trace": "6"
+            },
+            {
+              "cut": [
+                1
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/3",
+              "normalized_trace": "1",
+              "rank": 3,
+              "trace": "6"
+            },
+            {
+              "cut": [
+                2
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/3",
+              "normalized_trace": "1",
+              "rank": 3,
+              "trace": "6"
+            },
+            {
+              "cut": [
+                0,
+                1
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/3",
+              "normalized_trace": "1",
+              "rank": 3,
+              "trace": "6"
+            },
+            {
+              "cut": [
+                0,
+                2
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/3",
+              "normalized_trace": "1",
+              "rank": 3,
+              "trace": "6"
+            },
+            {
+              "cut": [
+                1,
+                2
+              ],
+              "flat": true,
+              "normalized_eigenvalue": "1/3",
+              "normalized_trace": "1",
+              "rank": 3,
+              "trace": "6"
+            }
+          ],
+          "dims": [
+            3,
+            3,
+            3
+          ],
+          "flattening_ranks": {
+            "(0, 1)": 3,
+            "(0, 2)": 3,
+            "(0,)": 3,
+            "(1, 2)": 3,
+            "(1,)": 3,
+            "(2,)": 3
+          },
+          "norm_sq": "6"
+        }
+      }
+    }
+  },
+  "lane": "round17_spectral",
+  "owner": "round17-spectral",
+  "parameters": {
+    "caps": {
+      "graph_tensor_k_max": 5,
+      "graph_tensor_support_size_max": 16,
+      "interpolation_t_samples": 7,
+      "note": "bounded exact checks certify finite identities/samples only; all unbounded statements are symbolic or cite named theorems",
+      "rectangular_mm_triples": 8,
+      "theta_grid_denominator": 6,
+      "tripartite_tensor_local_dim_max": 4
+    },
+    "exact_arithmetic": "fractions.Fraction and Python integers only",
+    "field": "Q for exact certificates; C for CVZ/SDW/ALP/Zuiddam cited theorems",
+    "no_floating_point": true,
+    "no_randomness": true
+  },
+  "prefix": "R17SPECTRAL-",
+  "round": 17,
+  "status_labels": {
+    "conjectural": "omega>2, R_tilde(U_3)>3, quantum-simplex conjecture, and balanced separators outside known families remain open; labelled conditional",
+    "independently reproduced": "external theorem statements parsed as cited data; no sibling-lane code imported",
+    "numerically supported": "not used",
+    "proved": "symbolic proof in notes.md plus exact rational finite certificates",
+    "refuted": "no prior claim refuted here; Round-17 realize Y_3/U_3 wording refined (separator iff R_tilde(U_3)>3)"
+  },
+  "summary": {
+    "check_count": 11,
+    "check_failures": 0,
+    "external_theorem_status": "conditional statements are labelled in claims.tsv and notes.md; omega>2 and R_tilde(U_3)=3 remain open; no unconditional balanced spectral separator is constructed",
+    "failed_checks": [],
+    "ok": true
+  },
+  "test_command": "python3 -m pytest -q tests/test_round17_spectral.py"
+}

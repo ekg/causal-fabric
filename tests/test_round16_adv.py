@@ -141,14 +141,14 @@ def test_results_schema_checks_and_ledger(results):
     vl = results["verdict_ledger"]
     counts = vl["summary"]["verdict_counts"]
     assert sum(counts.values()) == len(vl["entries"]) == 173
-    assert counts["refuted"] == 2
+    assert counts["refuted"] == 1
     assert counts["replicated"] == 85
-    assert counts["replicated_with_qualification"] == 47
+    assert counts["replicated_with_qualification"] == 48
     assert counts["underdetermined"] == 39
     # key discrepancy entries present
     by_key = {(e["lane"], e["claim_id"]): e for e in vl["entries"]}
     assert by_key[("round16_invariants", "01")]["verdict"] == "replicated_with_qualification"
-    assert by_key[("round16_arithmetic_geom", "C15")]["verdict"] == "refuted"
+    assert by_key[("round16_arithmetic_geom", "C15")]["verdict"] == "replicated_with_qualification"
     assert by_key[("round16_ca_lab", "B1-12")]["verdict"] == "replicated_with_qualification"
     assert by_key[("round16_euclidean_chart", "18")]["verdict"] == "refuted"
     # no-substitution classifications

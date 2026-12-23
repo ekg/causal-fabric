@@ -150,3 +150,50 @@ graph-tripod general-n Euclidean factory cost, decisive four-party rectangle
 {E1,E2,E3} selection, tripod non-zero-correlation vertex test, arithmetic
 factorization, universal Martin/Martin–Shamir normalization/explanation,
 rational-rank continuity/conservation, proof-gap list 1–8. See lane notes.
+
+## Stage C completion, reconciliation and final verification
+
+- C1 `round16_adv` merged from branch `pi-subagents/task-1-b3afeaf-d858-s0-t0`
+  (commit `5b42f4a`): 122 checks 0 failures, 301,891 weighted field checks,
+  173-claim ledger **85 replicated / 48 replicated_with_qualification / 1
+  refuted (A3 conjecture refutation) / 39 underdetermined**; independent
+  reconstructions incl. 56,320 ECA flattenings (0 nonunit), 2,528 CA linear
+  cuts, field witnesses, 67/374/2825 inverse enumeration, n=6 local-H orbit
+  (678 groups/0 multi-orbit), cut-kernel/decomposition, Lean inventory.
+- C2 `round16_spec_adv` merged from branch `pi-subagents/task-2-3e83fa8-76ea-s0-t0`
+  (commit `b47e040`): original audit found R09 Fourier `I_1` counterexample
+  and R12 inert-example coverage gap plus source-ledger status vocabulary,
+  inverse claim-13 conditionality and Adelic label mismatch. Integration
+  repairs applied and re-audited:
+  - `round16_invariants`: `I_1=π/2` symbolic/nonzero, `all_odd_zero=false`,
+    `odd_ge_3_zero=true`, claim 02/Theorem C/notes/tests updated; converse of
+    Theorem A scoped to even part `1/2 dθ` (`μ=1/2 dθ+ν`, ν odd
+    zero-barycentre) after tensor-adv counterexample `ν=cos3θdθ` (segment 0 vs
+    5); forward classification/f_ε refutation preserved.
+  - `round16_arithmetic_geom`: added inert Gaussian `3` as seventh `Z[i]`
+    example (`p=3,N=9,f=2,v_v=1`), C06/C14/C15/notes updated; C15(i) nonlinear
+    persistence recorded as refuted by Rule 22 `N=4,T=2` SNF `[1^8,2]`
+    (`rank_Q=9`, `rank_GF2=8`), linear-code all-ones SNF proof; C12/C14
+    conventions clarified.
+  - `round16_ca_lab`: B1-12 cut-count convention labelled (`10496/41472`
+    masks `|U|≤N/2` double-count balanced cuts vs unique unordered
+    `7936/32512`/31/127 per rule).
+  - `round16_inverse`: claim 13 explicit conditional marker for unverified 8/3
+    tripod contact.
+  - `sources/round16_claims.tsv`: 32 statuses normalized to canonical labels
+    (original descriptors in evidence); SA19/notes document Adelic Theorem A.1
+    citation vs LaTeX Theorem 1.1 (`thm:Aprices`).
+  - Manifests/provenance refreshed across affected lanes; spec-adv post-repair
+    **36 checks 0 failures**, 14/14 convention rows
+    `consistent_with_declared_scope`, reconciliation 19/19 consistent, 0
+    contract violations, 4 hygiene deviations, 50-entry ledger consistent 27 /
+    scope 19 / needs 4 / conflict 0; tensor-adv refreshed ledger 85/48/1/39.
+- `tools/run_tests_parallel.py` now groups Round-16 non-Lean test files in one
+  sequential pytest process to prevent concurrent `run_all` writers racing the
+  adversarial provenance hashes.
+- Final `bash tools/reproduce.sh --quick`: **2,524 passed across 206 files in
+  84.1 s** (Round-16 non-Lean 160 + 3 Lean tests = 163), Lake **61 jobs**,
+  manifests verified (**70 Round-16 hashes**, 10 manifests), claims **3,274
+  total / 209 Round-16** (159 proved, 27 conjectural, 14 independently
+  reproduced, 9 refuted), 12 Round-16 claim files. Report/G11/docs/status
+  updated; clean commit/push to `origin/main`; tasks 8/9 and 9/9 complete.

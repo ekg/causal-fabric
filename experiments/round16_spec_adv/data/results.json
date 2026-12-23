@@ -25,8 +25,7 @@
    },
    {
     "detail": [
-     "consistent_with_declared_scope",
-     "needs_qualification"
+     "consistent_with_declared_scope"
     ],
     "name": "convention_table_verdict_vocabulary",
     "passed": true
@@ -89,17 +88,10 @@
    },
    {
     "detail": {
-     "R09_status": "counterexample",
-     "mismatches": [
-      {
-       "n": 1,
-       "reason": "int_{-pi/2}^{pi/2} cos(t)cos(t) dt = int cos^2 = pi/2",
-       "recomputed": "pi/2 (symbolic, not 0)",
-       "reported": "0"
-      }
-     ]
+     "R09_status": "consistent",
+     "mismatches": []
     },
-    "name": "recon_counterexample_recorded_I1",
+    "name": "recon_fourier_n1_repaired",
     "passed": true
    },
    {
@@ -155,12 +147,13 @@
    {
     "detail": {
      "place_kinds": [
+      "inert",
       "ramified",
       "split"
      ],
-     "status": "needs_qualification"
+     "status": "consistent"
     },
-    "name": "recon_product_formula_qualification",
+    "name": "recon_product_formula_inert_covered",
     "passed": true
    },
    {
@@ -219,10 +212,8 @@
     "passed": true
    },
    {
-    "detail": [
-     "claims_noncanonical_status"
-    ],
-    "name": "schema_contract_violations_recorded",
+    "detail": [],
+    "name": "schema_contract_violations_zero",
     "passed": true
    },
    {
@@ -852,10 +843,10 @@
      "witness": "Conjecture F/triple bound source-preprint-derived hypothesis; labelled conjectural"
     },
     {
-     "declaration": "claim text calls tripod price separation without a conditional marker; assumptions note conditionality",
+     "declaration": "conditional tripod component explicitly labelled; no unconditional contact claim",
      "lane": "round16_inverse",
-     "verdict": "needs_qualification",
-     "witness": "C13 status=proved; assumptions state tripod contact 8/3 conditional on unverified 9/4 preprint chain"
+     "verdict": "consistent_with_declared_scope",
+     "witness": "C13 claim text (post-repair) explicitly marks the tripod-separation component conditional on the unverified 8/3 contact; Euclidean identity is exact"
     },
     {
      "declaration": "tripod separation claim 12 conjectural; contact conditional",
@@ -882,7 +873,7 @@
      "witness": "SA08/SA09/SA12/SA18-19 label omega/contact preprint claims unverified"
     }
    ],
-   "verdict": "needs_qualification"
+   "verdict": "consistent_with_declared_scope"
   },
   {
    "canonical": "Number-field place weights n_v, archimedean/finite norms, product formula for Q/Z[i]/F_p(z); mixed approximation Y=Z+G+L with dyadic b, 2^q divisibility and small L; not forced by Boolean/ECA exact 0/1 tensors; blog/adelic main theorems unverified preprints.",
@@ -902,10 +893,10 @@
      "witness": "no arithmetic/adelic computation; only Euclidean source reconstruction"
     },
     {
-     "declaration": "claims are otherwise exact and conditional status preserved",
+     "declaration": "preprint/adelic theorem scopes remain explicitly unverified/declared",
      "lane": "round16_arithmetic_geom",
-     "verdict": "needs_qualification",
-     "witness": "C06 text claims Z[i] examples include inert p=3 mod4; six examples are norms 2,5,13,5,5,16 (ramified 2 / split 1 mod4 only, no inert case); code has inert branch but examples do not exercise it"
+     "verdict": "consistent_with_declared_scope",
+     "witness": "C06 text (post-repair) covers seven Z[i] examples including inert 3 (p=3, N=9, f=2, v_v=1); ramified/split/inert branches all exercised; exact product identities verified"
     },
     {
      "declaration": "not applicable; no adelic model invoked",
@@ -944,13 +935,13 @@
      "witness": "no arithmetic/adelic formalization; docs 382/385 scope unformalized"
     },
     {
-     "declaration": "bibliographic theorem-number label differs by source build/version; content comparison consistent",
+     "declaration": "bibliographic label/version difference explicitly documented in both lanes; mathematical content consistent",
      "lane": "source_audit",
-     "verdict": "needs_qualification",
-     "witness": "SA19/findings call Dec 11 Adelic comparison theorem 'Theorem A.1'; A4 C02 records Dec 11 LaTeX label Theorem 1.1 (thm:Aprices), content matches"
+     "verdict": "consistent_with_declared_scope",
+     "witness": "SA19/findings (post-repair) record both Dec-11 LaTeX label Theorem 1.1 (thm:Aprices) and Dec-14 citation 'Theorem A.1'; A4 C02 preserves the same mismatch; content matches"
     }
    ],
-   "verdict": "needs_qualification"
+   "verdict": "consistent_with_declared_scope"
   },
   {
    "canonical": "Ring/open-region/causal-cone boundary legs and readout declared; party grouping and output frames (offset, sign reflection) declared; output translation is free only in the static frame ablation; no charged nearest-neighbour wiring protocol certified; individual-leg vs party-level cuts distinguished.",
@@ -1226,12 +1217,11 @@
   }
  ],
  "convention_table_verdict_counts": {
-  "consistent_with_declared_scope": 12,
-  "needs_qualification": 2
+  "consistent_with_declared_scope": 14
  },
  "evidence_type": "exact integer/Fraction/GF(2)/F_p/formal-radical arithmetic, independent re-derivation and SHA-256 over deterministic ASCII; read-only parsing of sibling JSON/TSV/Markdown/Lean as data only; no sibling-lane imports; no floating point, RNG or wall clock",
  "independent_reconciliation": {
-  "counterexample_count": 1,
+  "counterexample_count": 0,
   "item_count": 19,
   "items": [
    {
@@ -1556,7 +1546,7 @@
    },
    {
     "category": "Fourier |cos| coefficients",
-    "description": "I_n=int_{-pi/2}^{pi/2} cos(t)cos(nt)dt: even closed form and odd n>=3 zero recomputed; n=1 is pi/2, not 0",
+    "description": "I_n=int_{-pi/2}^{pi/2} cos(t)cos(nt)dt: even closed form, n=1=pi/2, odd n>=3 zero; post-repair table and claim 02 agree",
     "id": "R09",
     "recomputed": {
      "computed_rows": [
@@ -1647,23 +1637,17 @@
       }
      ],
      "consistent_on_even_and_odd_ge_3": true,
-     "counterexample_count": 1,
-     "mismatches": [
-      {
-       "n": 1,
-       "reason": "int_{-pi/2}^{pi/2} cos(t)cos(t) dt = int cos^2 = pi/2",
-       "recomputed": "pi/2 (symbolic, not 0)",
-       "reported": "0"
-      }
-     ],
+     "counterexample_count": 0,
+     "mismatches": [],
      "n_max": 16,
      "recomputed_all_odd_zero": false,
-     "reported_all_odd_zero": true
+     "reported_all_odd_zero": false,
+     "reported_repaired_n1": true
     },
     "reported": {
-     "round16_invariants": "fourier_abs_cos all_odd_zero=true, row n=1 I_n=0; claim 02 states I_n=0 for odd n"
+     "round16_invariants": "post-repair fourier_abs_cos: row n=1 I_n=pi/2 nonzero; all_odd_zero=false; odd_ge_3_zero=true; claim 02 corrected"
     },
-    "status": "counterexample"
+    "status": "consistent"
    },
    {
     "category": "Polygon support-function harmonics",
@@ -1796,7 +1780,7 @@
     "description": "exact Q valuation product; Gaussian norm/place squared product; function-field degree-weighted valuations; inert-example coverage of C06",
     "id": "R12",
     "recomputed": {
-     "C06_inert_claim_covered": false,
+     "C06_inert_claim_covered": true,
      "Fp_z": {
       "all_pass": true,
       "checked": 6,
@@ -1809,19 +1793,20 @@
      },
      "Zi": {
       "all_pass": true,
-      "checked": 6,
-      "inert_example_count": 0,
+      "checked": 7,
+      "inert_example_count": 1,
       "mismatches": [],
       "place_kinds_present": [
+       "inert",
        "ramified",
        "split"
       ]
      }
     },
     "reported": {
-     "arithmetic_geom": "C06 claims inert p=3 mod4 covered by six Z[i] examples; six examples norms 2,5,13,5,5,16 (ramified/split only)"
+     "arithmetic_geom": "post-repair C06: seven Z[i] examples including inert 3 (p=3, N=9, f=2, v_v=1); place kinds ramified/split/inert"
     },
-    "status": "needs_qualification"
+    "status": "consistent"
    },
    {
     "category": "Smith normal forms and adelic matrix inequalities",
@@ -2119,9 +2104,7 @@
    }
   ],
   "status_counts": {
-   "consistent": 17,
-   "counterexample": 1,
-   "needs_qualification": 1
+   "consistent": 19
   }
  },
  "invariants_harmonics_extra": {
@@ -2155,12 +2138,12 @@
   "triangle_support_integral": "12"
  },
  "key_findings": [
-  "Convention/definition/field table covers 14 concept rows x 10 audited lanes/ledger owners: {'consistent_with_declared_scope': 12, 'needs_qualification': 2}; 0 hard conflicts in the convention table.",
-  "One exact mathematical counterexample found in round16_invariants claim 02 / fourier_abs_cos: for n=1, I_1=int_{-pi/2}^{pi/2} cos(t)cos(t)dt = pi/2 != 0, while the table hardcodes I_n=0 for odd n and all_odd_zero=true; the even-part/injectivity theorem remains valid because it only uses I_{2k} nonzero, and I_{2k+1}=0 is correct for k>=1 (n>=3).",
-  "Arithmetic-geometry claim C06 says the six Z[i] product-formula examples cover inert p=3 mod4, but the six examples have norms 2,5,13,5,5,16 and exercise only ramified p=2 and split p=1 mod4 places; the inert code path exists but is not exercised by the committed examples.",
-  "Source ledger uses 32 noncanonical status strings (e.g. proved (source), missing evidence, preprint claim (unverified)); this is recorded as the sole contract violation and differs from the canonical Round-16 status vocabulary. Parent root claims.tsv has already normalized analogous entries at integration.",
-  "Cross-lane bibliographic discrepancy preserved: A2 source-audit calls the Dec-11 Adelic comparison result Theorem A.1 (following Dec-14 citation/PDF), while A4 C02 records the Dec-11 LaTeX label Theorem 1.1 (thm:Aprices); content agrees.",
-  "Conditionality audit: all lanes using tripod contact 8/3 or omega_F 9/4 preserve conditional/unverified preprint markers; inverse claim 13 labels its tripod-separation component proved with conditionality only in assumptions (needs_qualification).",
+  "Convention/definition/field table covers 14 concept rows x 10 audited lanes/ledger owners: {'consistent_with_declared_scope': 14}; 0 hard conflicts in the convention table.",
+  "Post-repair mathematical audit: original Stage-B round16_invariants claim 02 / fourier_abs_cos had I_1=int cos^2=pi/2 != 0 hardcoded as 0; integration repaired it to symbolic pi/2 (nonzero=True), all_odd_zero=false, odd_ge_3_zero=true, and corrected claim 02; recomputation now matches (0 mismatches).",
+  "Post-repair arithmetic audit: C06 now covers seven Z[i] examples including inert 3 (p=3, N=9, f=2, v_v=1), exercising ramified/split/inert branches; product formula recomputes exactly; Adelic label mismatch (A.1 vs LaTeX Theorem 1.1 thm:Aprices) is recorded in both source-audit and A4 notes.",
+  "Post-repair source ledger: sources/round16_claims.tsv statuses normalized to canonical proved/refuted/conjectural labels (original audit descriptors preserved in evidence); 0 schema contract violations.",
+  "Post-repair conditionality: inverse claim 13 explicitly marks its tripod-separation component conditional on unverified 8/3 contact; all lanes touching tripod 8/3 or omega_F 9/4 retain conditional markers.",
+  "Cross-lane bibliographic reconciliation: A2 source-audit records Dec-11 Adelic comparison Theorem A.1 (LaTeX label Theorem 1.1, thm:Aprices; Dec-14 cites A.1); A4 C02 preserves the same mismatch; content agrees.",
   "Independent exact re-derivations reproduce: Euclidean half-perimeters (6,7,5,3/2,3,6), tripod D_*=8/3 and grid properties, calibration pair/null direction, cut ranks 3/7/15/31 (n=3..6) with kernels 1/4/11/26 and triple spans 1/4/10/20, all 7 competitive-discovery lambda decompositions and unique rectangle/triangle coefficients, reflection/max-Mobius identities, four-party prices 7/6/10, cut-integral obstruction 36 vs 32, polygon odd harmonics C3=18/25, S3=-24/25 up to m=11 and f_eps=159/25, code enumerations 67/374/2825 and 18/92/693, flat-spectrum certificates, Q/Z[i]/F_p(z) product formulas, 10 SNF/adelic matrix rows x 4 lambdas, quadratic tensor rank table 2/3 across 15 (d,p) pairs, the full N=3,t=1 ECA SNF batch (7936 matrices, all invariant factors 1, histogram match), all 3248 additive-CA cuts (0 mismatches) plus 328 flat checks, t=1,2 BFG calibrations g=2t/0, locality bound, strict field-separation witnesses, and Lean 45/11/0/0 inventory.",
   "Schema/integrity: all 8 experimental manifests match committed results bytes/SHA-256 and all source hashes; all 10 claims files have exact 9-column headers, correct owners and round 16, unique ids, no empty fields; Lean formalizes 45 public + 11 private theorems with no sorry/admit and only Contextual import; no sibling lane code imports. Hygiene deviations: mnemonic lane-local id prefixes in 4 claim files (81 rows); source status vocabulary contract violation (32 rows)."
  ],
@@ -2169,10 +2152,10 @@
   "Read-only audit of committed Round-16 lane artifacts; independent re-derivation covers declared shared quantities and selected full finite batches, not every sibling code path or every mathematical proof line.",
   "All verdicts are bounded to the committed files, declared caps and snapshot dates; no audit verdict promotes a bounded scan to an unbounded/asymptotic statement.",
   "The prohibited-phrase and modality scans are deterministic regex/context heuristics; disclaimer/conditional contexts are recorded explicitly rather than semantically proved.",
-  "The source-ledger noncanonical status vocabulary is reported against the Round-16 canonical label list; parent integration may intentionally normalize or remap these source-audit qualifiers.",
-  "The I_1 counterexample refutes only the odd-zero subclaim/table row at n=1; it does not refute Theorem A/C's even-part classification or tensor restriction obstructions."
+  "The pre-repair I_1 finding was localized to the odd-zero table row at n=1 and was repaired at integration; it did not affect Theorem A/C's even-part classification or tensor restriction obstructions.",
+  "Source-ledger descriptor strings were normalized to canonical statuses at integration; the original audit-record descriptors are preserved in evidence fields for provenance."
  ],
- "next_step": "Parent integration should decide whether to repair (i) round16_invariants claim 02 / fourier_abs_cos row n=1 (replace odd-zero by I_n=0 for odd n>=3 and record I_1=pi/2 symbolically/outside rational table), (ii) arithmetic_geom C06 wording or add an inert example, (iii) inverse claim 13 status for its conditional tripod component, and (iv) source ledger status vocabulary / Adelic theorem-number label reconciliation.",
+ "next_step": "All four pre-repair integration items were addressed: (i) invariants claim 02/fourier table repaired to I_1=pi/2 nonzero and odd n>=3 zero; (ii) arithmetic_geom C06 now includes inert 3 as a seventh Z[i] example; (iii) inverse claim 13 explicitly marks the tripod component conditional; (iv) source ledger statuses normalized to canonical labels and Adelic theorem-label mismatch reconciled in both lanes. Re-run this audit after any further edits to target lanes.",
  "no_substitution_overclaim_priority_audit": {
   "claimed_vs_bounded_scan_violations": [],
   "lane_assessment": [
@@ -2197,8 +2180,8 @@
     "central_claim_type": "Stage-A reconstruction plus exact elementary place-dependent tensor rank and bounded SNF/Laurent checks; explicit negative applicability verdict for Boolean CA",
     "finite_catalogue_substitute": false,
     "lane": "round16_arithmetic_geom",
-    "priority_alignment": "consistent: preprint main theorems conjectural/unverified; no adelic CA claim",
-    "verdict": "needs_qualification: C06 describes inert p=3 mod4 as covered by six Z[i] examples although the six examples exercise only ramified/split cases"
+    "priority_alignment": "consistent: preprint main theorems conjectural/unverified; no adelic CA claim; post-repair C06 covers seven Z[i] examples including inert 3",
+    "verdict": "consistent_with_declared_scope"
    },
    {
     "bounded_as_asymptotic": false,
@@ -2213,16 +2196,16 @@
     "central_claim_type": "Classification theorem for Minkowski-additive planar prices, refutation of A3 conjecture with explicit measure family, Fourier certificate, restriction-preorder obstructions",
     "finite_catalogue_substitute": false,
     "lane": "round16_invariants",
-    "priority_alignment": "consistent: representation step declared classical; no priority claim for convex geometry; BUT Fourier odd-zero subclaim is refuted at n=1 (see reconciliation counterexample)",
-    "verdict": "needs_qualification"
+    "priority_alignment": "consistent: representation step declared classical; no priority claim for convex geometry; post-repair Fourier table records I_1=pi/2 nonzero and odd n>=3 zero",
+    "verdict": "consistent"
    },
    {
     "bounded_as_asymptotic": false,
     "central_claim_type": "Constructive identifiability/no-go theorems for boundary datasets under declared gauges, exact enumeration certificates; no operational gain",
     "finite_catalogue_substitute": false,
     "lane": "round16_inverse",
-    "priority_alignment": "consistent: prior matroid/rank-width/decomposition work cited; general theorem for promise classes only",
-    "verdict": "needs_qualification: claim 13 status proved includes tripod-contact separation with conditionality only in assumptions; label as conditional/conjectural for the tripod component"
+    "priority_alignment": "consistent: prior matroid/rank-width/decomposition work cited; general theorem for promise classes only; post-repair claim 13 marks tripod component conditional on unverified 8/3 contact",
+    "verdict": "consistent_with_declared_scope"
    },
    {
     "bounded_as_asymptotic": false,
@@ -2253,8 +2236,8 @@
     "central_claim_type": "Primary-source/priority audit ledger with exact versions, theorem numbers, hypotheses and explicit unverified-preprint status",
     "finite_catalogue_substitute": false,
     "lane": "source_audit",
-    "priority_alignment": "authoritative reference for novelty verdicts; one bibliographic label mismatch vs A4 (A.1 vs 1.1)",
-    "verdict": "needs_qualification"
+    "priority_alignment": "authoritative reference for novelty verdicts; post-repair SA19/findings record both Theorem A.1 citation and LaTeX Theorem 1.1 (thm:Aprices), consistent with A4",
+    "verdict": "consistent_with_declared_scope"
    }
   ],
   "priority_checks": {
@@ -2448,20 +2431,11 @@
     "noncanonical_status_ids": []
    },
    {
-    "canonical_status_count": 0,
+    "canonical_status_count": 32,
     "claim_count": 32,
     "lane": "source_audit",
-    "noncanonical_status_count": 32,
-    "noncanonical_status_ids": [
-     "SA01",
-     "SA02",
-     "SA03",
-     "SA04",
-     "SA05",
-     "SA06",
-     "SA07",
-     "SA08"
-    ]
+    "noncanonical_status_count": 0,
+    "noncanonical_status_ids": []
    }
   ],
   "tripod_omega_caveat_rows": [
@@ -2741,7 +2715,7 @@
     "row_count": 12
    },
    {
-    "canonical_status_count": 0,
+    "canonical_status_count": 32,
     "duplicate_ids": [],
     "empty_field_rows": [],
     "header_ok": true,
@@ -2754,49 +2728,8 @@
      "SA04",
      "SA05"
     ],
-    "noncanonical_status_count": 32,
-    "noncanonical_status_examples": [
-     {
-      "id": "SA01",
-      "status": "proved (source)"
-     },
-     {
-      "id": "SA02",
-      "status": "proved (source)"
-     },
-     {
-      "id": "SA03",
-      "status": "missing evidence"
-     },
-     {
-      "id": "SA04",
-      "status": "proved (source scope)"
-     },
-     {
-      "id": "SA05",
-      "status": "proved (source scope)"
-     },
-     {
-      "id": "SA06",
-      "status": "formalization scope (source)"
-     },
-     {
-      "id": "SA07",
-      "status": "proved (source statement)"
-     },
-     {
-      "id": "SA08",
-      "status": "proved (source statement)"
-     },
-     {
-      "id": "SA09",
-      "status": "missing evidence"
-     },
-     {
-      "id": "SA10",
-      "status": "refuted (prior sources)"
-     }
-    ],
+    "noncanonical_status_count": 0,
+    "noncanonical_status_examples": [],
     "owner_ok": true,
     "owners": [
      "round16-source-audit"
@@ -2809,55 +2742,7 @@
     "row_count": 32
    }
   ],
-  "contract_violations": [
-   {
-    "count": 32,
-    "examples": [
-     {
-      "id": "SA01",
-      "status": "proved (source)"
-     },
-     {
-      "id": "SA02",
-      "status": "proved (source)"
-     },
-     {
-      "id": "SA03",
-      "status": "missing evidence"
-     },
-     {
-      "id": "SA04",
-      "status": "proved (source scope)"
-     },
-     {
-      "id": "SA05",
-      "status": "proved (source scope)"
-     },
-     {
-      "id": "SA06",
-      "status": "formalization scope (source)"
-     },
-     {
-      "id": "SA07",
-      "status": "proved (source statement)"
-     },
-     {
-      "id": "SA08",
-      "status": "proved (source statement)"
-     },
-     {
-      "id": "SA09",
-      "status": "missing evidence"
-     },
-     {
-      "id": "SA10",
-      "status": "refuted (prior sources)"
-     }
-    ],
-    "lane": "source_audit",
-    "type": "claims_noncanonical_status"
-   }
-  ],
+  "contract_violations": [],
   "expected_paths": {
    "lean_tensor_geometry": [
     "proofs/lean/Round16.lean",
@@ -3054,13 +2939,13 @@
     "test_command_ok": true
    },
    {
-    "actual_results_sha256": "d892599ad78f1793729d57606146477717c211b80459c309a90e5541ae86d58c",
+    "actual_results_sha256": "ac39cc1af919ef9b66ecaecf43229965bc496c9d1cdeeb361a6248ddfde340b5",
     "all_ok": true,
     "command_ok": true,
     "lane": "round16_arithmetic_geom",
     "lane_ok": true,
     "manifest": "experiments/round16_arithmetic_geom/manifest.json",
-    "manifest_results_sha256": "d892599ad78f1793729d57606146477717c211b80459c309a90e5541ae86d58c",
+    "manifest_results_sha256": "ac39cc1af919ef9b66ecaecf43229965bc496c9d1cdeeb361a6248ddfde340b5",
     "missing_required_source_entries": [],
     "owner_ok": true,
     "results_bytes_match": true,
@@ -3072,13 +2957,13 @@
     "test_command_ok": true
    },
    {
-    "actual_results_sha256": "35b583aae435ef4382fe6bca343620a61368e5f7fd3904c1486ac1daa29a8508",
+    "actual_results_sha256": "9247ee0cf61e099cfa45dcf4735154de960d774beac8f75eb57f77789283a58b",
     "all_ok": true,
     "command_ok": true,
     "lane": "round16_ca_lab",
     "lane_ok": true,
     "manifest": "experiments/round16_ca_lab/manifest.json",
-    "manifest_results_sha256": "35b583aae435ef4382fe6bca343620a61368e5f7fd3904c1486ac1daa29a8508",
+    "manifest_results_sha256": "9247ee0cf61e099cfa45dcf4735154de960d774beac8f75eb57f77789283a58b",
     "missing_required_source_entries": [],
     "owner_ok": true,
     "results_bytes_match": true,
@@ -3090,13 +2975,13 @@
     "test_command_ok": true
    },
    {
-    "actual_results_sha256": "4178679a3268ba254b687444275de5879f62ad8cbcbecd4ef5c804b1381f4918",
+    "actual_results_sha256": "cebbf2e5d825816673575681ab468f826fcacb88b9a781979992fa252b019ba4",
     "all_ok": true,
     "command_ok": true,
     "lane": "round16_invariants",
     "lane_ok": true,
     "manifest": "experiments/round16_invariants/manifest.json",
-    "manifest_results_sha256": "4178679a3268ba254b687444275de5879f62ad8cbcbecd4ef5c804b1381f4918",
+    "manifest_results_sha256": "cebbf2e5d825816673575681ab468f826fcacb88b9a781979992fa252b019ba4",
     "missing_required_source_entries": [],
     "owner_ok": true,
     "results_bytes_match": true,
@@ -3108,13 +2993,13 @@
     "test_command_ok": true
    },
    {
-    "actual_results_sha256": "41c62b4ac0530c922a4e4b3e94b862c2d2b4641aadcfd722a6be38548fd84da8",
+    "actual_results_sha256": "6d364b66dd2162c42831982c719ab73b2120910f876b5763c38cf4ce4f225ac1",
     "all_ok": true,
     "command_ok": true,
     "lane": "round16_inverse",
     "lane_ok": true,
     "manifest": "experiments/round16_inverse/manifest.json",
-    "manifest_results_sha256": "41c62b4ac0530c922a4e4b3e94b862c2d2b4641aadcfd722a6be38548fd84da8",
+    "manifest_results_sha256": "6d364b66dd2162c42831982c719ab73b2120910f876b5763c38cf4ce4f225ac1",
     "missing_required_source_entries": [],
     "owner_ok": true,
     "results_bytes_match": true,
@@ -3126,13 +3011,13 @@
     "test_command_ok": true
    },
    {
-    "actual_results_sha256": "a8d170df67f494982f021c4add6b0f341101fb995ced6e74345949a79266f381",
+    "actual_results_sha256": "127b89b845f73b2d9c6f8ab8899473525838521b6907e7e619cf17d27cee87ab",
     "all_ok": true,
     "command_ok": true,
     "lane": "round16_separations",
     "lane_ok": true,
     "manifest": "experiments/round16_separations/manifest.json",
-    "manifest_results_sha256": "a8d170df67f494982f021c4add6b0f341101fb995ced6e74345949a79266f381",
+    "manifest_results_sha256": "127b89b845f73b2d9c6f8ab8899473525838521b6907e7e619cf17d27cee87ab",
     "missing_required_source_entries": [],
     "owner_ok": true,
     "results_bytes_match": true,
@@ -3144,13 +3029,13 @@
     "test_command_ok": true
    },
    {
-    "actual_results_sha256": "333f6bc17184b02f0bff0b12b5588f24f3cd4c85f31db6584daa13aab0226e0a",
+    "actual_results_sha256": "da8c3b947f987fcbb1def8f5030db09629b6a57980527de6b58feba04f12f003",
     "all_ok": true,
     "command_ok": true,
     "lane": "round16_competitive_discovery",
     "lane_ok": true,
     "manifest": "experiments/round16_competitive_discovery/manifest.json",
-    "manifest_results_sha256": "333f6bc17184b02f0bff0b12b5588f24f3cd4c85f31db6584daa13aab0226e0a",
+    "manifest_results_sha256": "da8c3b947f987fcbb1def8f5030db09629b6a57980527de6b58feba04f12f003",
     "missing_required_source_entries": [],
     "owner_ok": true,
     "results_bytes_match": true,
@@ -3179,33 +3064,25 @@
    "lean_tensor_geometry",
    "source_audit"
   ],
-  "contract_violation_count": 1,
-  "contract_violations": [
-   "claims_noncanonical_status"
-  ],
+  "contract_violation_count": 0,
+  "contract_violations": [],
   "convention_rows": 14,
   "convention_verdict_counts": {
-   "consistent_with_declared_scope": 12,
-   "needs_qualification": 2
+   "consistent_with_declared_scope": 14
   },
-  "counterexample_ids": [
-   "R09"
-  ],
+  "counterexample_ids": [],
   "hygiene_deviation_count": 4,
   "ledger_count": 50,
   "ledger_verdict_counts": {
-   "conflict": 2,
-   "consistent": 23,
-   "consistent_with_declared_scope": 14,
-   "needs_qualification": 11
+   "consistent": 27,
+   "consistent_with_declared_scope": 19,
+   "needs_qualification": 4
   },
   "prohibited_phrase_unresolved_count": 0,
-  "reconciliation_counterexample_count": 1,
+  "reconciliation_counterexample_count": 0,
   "reconciliation_items": 19,
   "reconciliation_status_counts": {
-   "consistent": 17,
-   "counterexample": 1,
-   "needs_qualification": 1
+   "consistent": 19
   },
   "unconditional_unresolved_count": 0
  },
@@ -3269,17 +3146,17 @@
   },
   {
    "domain": "convention_definition_field",
-   "evidence": "convention_table row C09_tripod_contact_and_omega; lane verdicts {\"lean_tensor_geometry\": \"consistent\", \"round16_ca_lab\": \"consistent\", \"round16_competitive_discovery\": \"consistent\", \"round16_euclidean_chart\": \"consistent\", \"round16_invariants\": \"consistent\", \"round16_inverse\": \"needs_qualification\", \"round16_separations\": \"consistent\", \"round16_tensor_foundations\": \"consistent\", \"source_audit\": \"consistent\"}",
+   "evidence": "convention_table row C09_tripod_contact_and_omega; lane verdicts {\"lean_tensor_geometry\": \"consistent\", \"round16_ca_lab\": \"consistent\", \"round16_competitive_discovery\": \"consistent\", \"round16_euclidean_chart\": \"consistent\", \"round16_invariants\": \"consistent\", \"round16_separations\": \"consistent\", \"round16_tensor_foundations\": \"consistent\", \"source_audit\": \"consistent\"}",
    "id": "CONV-C09_tripod_contact_and_omega",
    "subject": "Tripod contact D(1,1,1)=8/3 and omega_F conditionality",
-   "verdict": "needs_qualification"
+   "verdict": "consistent_with_declared_scope"
   },
   {
    "domain": "convention_definition_field",
-   "evidence": "convention_table row C10_arithmetic_places_and_approximation; lane verdicts {\"round16_arithmetic_geom\": \"needs_qualification\", \"round16_tensor_foundations\": \"consistent\", \"source_audit\": \"needs_qualification\"}",
+   "evidence": "convention_table row C10_arithmetic_places_and_approximation; lane verdicts {\"round16_tensor_foundations\": \"consistent\"}",
    "id": "CONV-C10_arithmetic_places_and_approximation",
    "subject": "Arithmetic places, valuations, norms and two-error model",
-   "verdict": "needs_qualification"
+   "verdict": "consistent_with_declared_scope"
   },
   {
    "domain": "convention_definition_field",
@@ -3325,10 +3202,10 @@
   },
   {
    "domain": "no_substitution_overclaim_priority",
-   "evidence": "needs_qualification: C06 describes inert p=3 mod4 as covered by six Z[i] examples although the six examples exercise only ramified/split cases",
+   "evidence": "consistent_with_declared_scope",
    "id": "OVERCLAIM-round16_arithmetic_geom",
    "subject": "round16_arithmetic_geom",
-   "verdict": "needs_qualification"
+   "verdict": "consistent_with_declared_scope"
   },
   {
    "domain": "no_substitution_overclaim_priority",
@@ -3339,17 +3216,17 @@
   },
   {
    "domain": "no_substitution_overclaim_priority",
-   "evidence": "needs_qualification",
+   "evidence": "consistent",
    "id": "OVERCLAIM-round16_invariants",
    "subject": "round16_invariants",
-   "verdict": "needs_qualification"
+   "verdict": "consistent"
   },
   {
    "domain": "no_substitution_overclaim_priority",
-   "evidence": "needs_qualification: claim 13 status proved includes tripod-contact separation with conditionality only in assumptions; label as conditional/conjectural for the tripod component",
+   "evidence": "consistent_with_declared_scope",
    "id": "OVERCLAIM-round16_inverse",
    "subject": "round16_inverse",
-   "verdict": "needs_qualification"
+   "verdict": "consistent_with_declared_scope"
   },
   {
    "domain": "no_substitution_overclaim_priority",
@@ -3374,10 +3251,10 @@
   },
   {
    "domain": "no_substitution_overclaim_priority",
-   "evidence": "needs_qualification",
+   "evidence": "consistent_with_declared_scope",
    "id": "OVERCLAIM-source_audit",
    "subject": "source_audit",
-   "verdict": "needs_qualification"
+   "verdict": "consistent_with_declared_scope"
   },
   {
    "domain": "no_substitution_overclaim_priority",
@@ -3451,10 +3328,10 @@
   },
   {
    "domain": "independent_reconciliation",
-   "evidence": "reconciliation item R09 status=counterexample",
+   "evidence": "reconciliation item R09 status=consistent",
    "id": "RECON-R09",
-   "subject": "I_n=int_{-pi/2}^{pi/2} cos(t)cos(nt)dt: even closed form and odd n>=3 zero recomputed; n=1 is pi/2, not 0",
-   "verdict": "conflict"
+   "subject": "I_n=int_{-pi/2}^{pi/2} cos(t)cos(nt)dt: even closed form, n=1=pi/2, odd n>=3 zero; post-repair table and claim 02 agree",
+   "verdict": "consistent"
   },
   {
    "domain": "independent_reconciliation",
@@ -3472,10 +3349,10 @@
   },
   {
    "domain": "independent_reconciliation",
-   "evidence": "reconciliation item R12 status=needs_qualification",
+   "evidence": "reconciliation item R12 status=consistent",
    "id": "RECON-R12",
    "subject": "exact Q valuation product; Gaussian norm/place squared product; function-field degree-weighted valuations; inert-example coverage of C06",
-   "verdict": "needs_qualification"
+   "verdict": "consistent"
   },
   {
    "domain": "independent_reconciliation",
@@ -3528,10 +3405,10 @@
   },
   {
    "domain": "schema_path_integrity",
-   "evidence": "{\"count\": 32, \"examples\": [{\"id\": \"SA01\", \"status\": \"proved (source)\"}, {\"id\": \"SA02\", \"status\": \"proved (source)\"}, {\"id\": \"SA03\", \"status\": \"missing evidence\"}, {\"id\": \"SA04\", \"status\": \"proved (source scope)\"}, {\"id\": \"SA05\", \"status\": \"proved (source scope)\"}, {\"id\": \"SA06\", \"status\": \"formalization scope (source)\"}, {\"id\": \"SA07\", \"status\": \"proved (source statement)\"}, {\"id\": \"SA08\", \"status",
-   "id": "SCHEMA-claims_noncanonical_status",
-   "subject": "source_audit",
-   "verdict": "conflict"
+   "evidence": "0 contract violations",
+   "id": "SCHEMA-integrity",
+   "subject": "all manifests, source hashes, claims headers/owners/rounds",
+   "verdict": "consistent"
   },
   {
    "domain": "schema_path_integrity",
@@ -3563,9 +3440,8 @@
   }
  ],
  "verdict_ledger_verdict_counts": {
-  "conflict": 2,
-  "consistent": 23,
-  "consistent_with_declared_scope": 14,
-  "needs_qualification": 11
+  "consistent": 27,
+  "consistent_with_declared_scope": 19,
+  "needs_qualification": 4
  }
 }

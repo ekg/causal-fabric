@@ -301,26 +301,37 @@ def abs_cos_fourier_coefficient_table(n_max: int) -> dict:
 
     For n=0: I_0 = 2.
     For n=2k >= 2: I_{2k} = (-1)^(k-1) * 2 / (4k^2 - 1), rational nonzero.
-    For n odd: I_n = 0 (exact identity on the period window).
+    For n=1: I_1 = int_{-pi/2}^{pi/2} cos^2(t) dt = pi/2 (nonzero).
+    For odd n >= 3: I_n = 0 (exact identity on the period window).
     """
     rows = []
     for n in range(0, n_max + 1):
         if n == 0:
             val = F(2)
+            row = {"n": n, "I_n": str(val), "nonzero": True,
+                   "parity": "even"}
+        elif n == 1:
+            row = {"n": n, "I_n": "pi/2", "nonzero": True,
+                   "parity": "odd", "symbolic": "pi/2"}
         elif n % 2 == 0:
             k = n // 2
             val = F(2 if k % 2 == 1 else -2, 4 * k * k - 1)
+            row = {"n": n, "I_n": str(val), "nonzero": val != 0,
+                   "parity": "even"}
         else:
             val = F(0)
-        rows.append({"n": n, "I_n": str(val), "nonzero": val != 0,
-                     "parity": "even" if n % 2 == 0 else "odd"})
+            row = {"n": n, "I_n": str(val), "nonzero": False,
+                   "parity": "odd"}
+        rows.append(row)
     all_even_nonzero = all(r["nonzero"] for r in rows if r["n"] > 0 and r["n"] % 2 == 0)
-    all_odd_zero = all((not r["nonzero"]) for r in rows if r["n"] % 2 == 1)
+    odd_ge_3_zero = all((not r["nonzero"]) for r in rows if r["n"] % 2 == 1 and r["n"] >= 3)
     return {
-        "definition": "I_n = int_{-pi/2}^{pi/2} cos(t) cos(n t) dt (cos>=0 on window), exact Fraction",
+        "definition": "I_n = int_{-pi/2}^{pi/2} cos(t) cos(n t) dt (cos>=0 on window); exact Fraction for even n and odd n>=3, I_1 = pi/2 symbolic",
         "rows": rows,
         "all_positive_even_nonzero": all_even_nonzero,
-        "all_odd_zero": all_odd_zero,
+        "all_odd_zero": False,
+        "odd_ge_3_zero": odd_ge_3_zero,
+        "first_harmonic": "I_1 = pi/2 is nonzero; the zero-barycentre condition int u dmu = 0 (not |cos|) removes the first odd harmonic",
         "closed_form_even": "I_{2k} = (-1)^(k-1) * 2 / (4k^2 - 1)",
         "n_max": n_max,
     }

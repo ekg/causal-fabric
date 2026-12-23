@@ -440,7 +440,8 @@ property of the declared 0/1 graph-tensor presentation, not a local-orbit
 invariant.
 
 **Scoped finite screens (exact modular ranks, B1-12).**  Enumerating all 256
-ECA rules and all cuts `|U| <= N/2`:
+ECA rules and all bipartition masks `|U| <= N/2` (balanced cuts counted twice;
+unique unordered cut counts are 7936 and 32512, equivalently 31 and 127 per rule):
 
 | screen | cuts | strict witnesses detected | rules with separation |
 |---|---:|---:|---|

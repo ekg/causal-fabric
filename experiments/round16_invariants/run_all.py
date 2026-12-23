@@ -31,7 +31,10 @@ def theorem_statements() -> dict:
                 "span; the monotone form is the one used for the conjecture refutation.) "
                 "Then there exists a unique signed Radon measure mu on S^1 with zero "
                 "barycentre int u dmu(u)=0 such that f(K)=int h_K(u) dmu(u) for every "
-                "compact convex K. Conversely every such measure defines such an f. "
+                "compact convex K. Conversely every signed Radon measure mu with zero barycentre "
+                "AND even part mu_e=(1/2)dtheta (equivalently mu=(1/2)dtheta+nu with nu odd "
+                "zero-barycentre) defines such an f; zero barycentre alone is insufficient "
+                "(e.g. mu=cos(3theta)dtheta has f(segment)=0 != length). "
                 "The even part mu_e=(mu+mu_neg)/2 is forced to be (1/2) dtheta (uniform), "
                 "so f = W_2 + L_nu with W_2 the normalized mean width (half perimeter) "
                 "and nu=mu_o an odd signed measure with zero barycentre. "
@@ -74,7 +77,9 @@ def theorem_statements() -> dict:
             "statement": (
                 "The even Fourier coefficients of |cos theta| are nonzero for every positive "
                 "even harmonic: I_{2k} = int_{-pi/2}^{pi/2} cos(t) cos(2k t) dt = "
-                "(-1)^{k-1} 2/(4k^2-1) != 0 for all k>=1, and I_n=0 for odd n. Hence the cosine "
+                "(-1)^{k-1} 2/(4k^2-1) != 0 for all k>=1, I_n=0 for odd n>=3, and "
+                "I_1 = int cos^2(t) dt = pi/2 (nonzero; removed by the zero-barycentre "
+                "condition int u dmu=0, not by |cos|). Hence the cosine "
                 "transform mu_e -> [v -> int |u.v| dmu_e(u)] is injective on finite even signed "
                 "measures, forcing mu_e=(1/2)dtheta from the segment law."
             ),

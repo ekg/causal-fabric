@@ -236,8 +236,25 @@ schedule at `3a8f6e5`), Round-11 (`mxyrp0b8-bk4d2n`), Round-10
   public + 11 private kernel-checked theorems, no `sorry`/`admit`, import
   `Contextual`; Lake `Round16` target added, **61 jobs**; 12 claims, 3 tests;
   `sources/round16_findings.md` 51 entries/32 claims, priority/conditionality
-  audited. Stage-C `round16_adv` / `round16_spec_adv` integrated and
-  reconciled (final verdicts report §6).
+  audited. Stage-C `round16_adv` (fresh non-importing stdlib core; **122
+  checks 0 failures**, 301,891 weighted field checks; 173-claim ledger 85
+  replicated / 48 replicated_with_qualification / 1 refuted (A3 conjecture) /
+  39 underdetermined; independent reconstructions of mean width/harmonics,
+  tripod, cut-integral, 4-party, SNF/ECA atlas 56,320 matrices, CA additive
+  formula 2,528 cuts, field witnesses Rule 110 4 vs 5 / Rule 22 8 vs 9,
+  inverse enumeration 67/374/2825 and n=6 local-H orbit 678 groups/0
+  multi-orbit; original findings repaired: Theorem A converse scoped to even
+  part 1/2dθ with cos3θ witness preserved, A4 C15(i) nonlinear persistence
+  refuted by Rule 22 N=4,T=2 SNF `[1^8,2]` plus linear-code all-ones SNF proof,
+  cut-count convention labels, source ledger canonical statuses, Adelic
+  label) and `round16_spec_adv` (post-repair **36 checks 0 failures**, 14/14
+  convention rows `consistent_with_declared_scope`, 19/19 reconciliation
+  consistent, 0 contract violations, 4 hygiene deviations, 50-entry ledger
+  consistent 27/scope 19/needs 4/conflict 0; original R09 Fourier `I_1`
+  counterexample repaired to `I_1=π/2` nonzero/`odd_ge_3_zero=true`, R12 inert
+  Gaussian 3 added as seventh `Z[i]` example, inverse claim 13 explicit
+  conditional tripod marker, source-ledger statuses normalized, Adelic label
+  reconciled).
 - **Honest conditionals/obstructions:** tripod contact `D_*(1,1,1)=8/3` and
   `ω_F≥9/4` remain conditional/unverified preprint chain; Prop 5.2 proof
   gap; cut-integral `2^{C/W}` direct-sum failure `36≠32`; 4-party rectangle
@@ -249,14 +266,18 @@ schedule at `3a8f6e5`), Round-11 (`mxyrp0b8-bk4d2n`), Round-10
 
 ## Verification checkpoint
 
-- Full integrated quick suite: **2,361 passed** across 195 test files in 59.2 s
-  with `REPRO_JOBS=16`; Lake build **57 jobs** (including `Round15`); manifests
-  verified (**89 Round-15 hashes** across 11 manifests plus all prior
-  manifests).
-- `claims.tsv`: **3,065** integrated claims (213 Round-15: 169 proved, 21
-  independently reproduced, 13 conjectural, 10 refuted), 13 Round-15 ledgers.
-- Report: `report_round15.md`; certificates: `experiments/round15_*`; source
-  ledger `sources/round15_findings.md`; Lean `proofs/lean/Round15.lean`.
+- Full integrated quick suite: **2,524 passed** across 206 test files in 84.1 s
+  with `REPRO_JOBS=16` (Round-16 non-Lean tests 160 passed in the grouped
+  sequential run plus 3 Lean tests = 163); Lake build **61 jobs** (including
+  `Round16`); manifests verified (**70 Round-16 hashes** across 10 Round-16
+  manifests plus all prior manifests).
+- `claims.tsv`: **3,274** integrated claims (209 Round-16: 159 proved, 27
+  conjectural, 14 independently reproduced, 9 refuted), 12 Round-16 claim
+  files (tensor foundations 17, euclidean 18, arithmetic 15, ca_lab 17,
+  invariants 16, inverse 16, separations 16, competitive 14, Lean 12, source
+  audit 32, tensor-adv 17, spec-adv 19).
+- Report: `report_round16.md`; certificates: `experiments/round16_*`; source
+  ledger `sources/round16_findings.md`; Lean `proofs/lean/Round16.lean`.
 - Reproduce contract: `bash tools/reproduce.sh --quick`.
 - Repository checkpoint committed and pushed to `origin/main`; `git status`
   clean after final commit.

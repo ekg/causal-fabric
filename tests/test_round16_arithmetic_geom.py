@@ -226,8 +226,13 @@ def test_product_formulas_exact():
     results = _results()
     assert len(results["product_formula_Q"]) == 5
     assert all(row["identity"] for row in results["product_formula_Q"])
-    assert len(results["product_formula_Zi"]) == 6
+    assert len(results["product_formula_Zi"]) == 7
     assert all(row["squared_identity"] for row in results["product_formula_Zi"])
+    # Inert place example: 3 in Z[i] has norm 9, f=2, v_v=1, p=3.
+    inert = next(row for row in results["product_formula_Zi"] if row["x"] == [3, 0])
+    assert len(inert["places"]) == 1 and inert["places"][0]["kind"] == "inert"
+    assert inert["places"][0]["p"] == 3 and inert["places"][0]["f"] == 2
+    assert inert["places"][0]["v_v"] == 1
     # Check the explicit split decomposition of 2+i in Z[i].
     z = next(row for row in results["product_formula_Zi"] if row["x"] == [2, 1])
     split = next(pl for pl in z["places"] if pl["kind"] == "split")

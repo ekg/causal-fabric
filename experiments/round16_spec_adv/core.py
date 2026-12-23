@@ -689,9 +689,9 @@ def _convention_rows(results_by_lane: Dict[str, Any], notes_by_lane: Dict[str, s
             _assess("round16_competitive_discovery", "consistent",
                     "claims 08/09 explicitly conditional on D(1,1,1)=8/3; claim 14 open",
                     "tripod algebra conditional; no unconditional contact claim"),
-            _assess("round16_inverse", "needs_qualification",
-                    "C13 status=proved; assumptions state tripod contact 8/3 conditional on unverified 9/4 preprint chain",
-                    "claim text calls tripod price separation without a conditional marker; assumptions note conditionality"),
+            _assess("round16_inverse", "consistent_with_declared_scope",
+                    "C13 claim text (post-repair) explicitly marks the tripod-separation component conditional on the unverified 8/3 contact; Euclidean identity is exact",
+                    "conditional tripod component explicitly labelled; no unconditional contact claim"),
             _assess("round16_ca_lab", "consistent",
                     sn("round16_ca_lab", "conditional on the unverified contact"),
                     "notes label tripod contact conditional and unverified"),
@@ -709,9 +709,9 @@ def _convention_rows(results_by_lane: Dict[str, Any], notes_by_lane: Dict[str, s
     add("C10_arithmetic_places_and_approximation", "Arithmetic places, valuations, norms and two-error model",
         "Number-field place weights n_v, archimedean/finite norms, product formula for Q/Z[i]/F_p(z); mixed approximation Y=Z+G+L with dyadic b, 2^q divisibility and small L; not forced by Boolean/ECA exact 0/1 tensors; blog/adelic main theorems unverified preprints.",
         [
-            _assess("round16_arithmetic_geom", "needs_qualification",
-                    "C06 text claims Z[i] examples include inert p=3 mod4; six examples are norms 2,5,13,5,5,16 (ramified 2 / split 1 mod4 only, no inert case); code has inert branch but examples do not exercise it",
-                    "claims are otherwise exact and conditional status preserved"),
+            _assess("round16_arithmetic_geom", "consistent_with_declared_scope",
+                    "C06 text (post-repair) covers seven Z[i] examples including inert 3 (p=3, N=9, f=2, v_v=1); ramified/split/inert branches all exercised; exact product identities verified",
+                    "preprint/adelic theorem scopes remain explicitly unverified/declared"),
             _assess("round16_tensor_foundations", "consistent",
                     rv("round16_tensor_foundations", "definitions.places_and_height") + " | " + rv("round16_tensor_foundations", "definitions.two_error_model"),
                     "declares places/heights and two-error model; FOUND-13/15 preprint scope conjectural"),
@@ -732,9 +732,9 @@ def _convention_rows(results_by_lane: Dict[str, Any], notes_by_lane: Dict[str, s
             _assess(LEAN_SPEC["lane"], "consistent_with_declared_scope",
                     "no arithmetic/adelic formalization; docs 382/385 scope unformalized",
                     "Lean scope explicitly excludes arithmetic/adelic main results"),
-            _assess(SOURCE_SPEC["lane"], "needs_qualification",
-                    "SA19/findings call Dec 11 Adelic comparison theorem 'Theorem A.1'; A4 C02 records Dec 11 LaTeX label Theorem 1.1 (thm:Aprices), content matches",
-                    "bibliographic theorem-number label differs by source build/version; content comparison consistent"),
+            _assess(SOURCE_SPEC["lane"], "consistent_with_declared_scope",
+                    "SA19/findings (post-repair) record both Dec-11 LaTeX label Theorem 1.1 (thm:Aprices) and Dec-14 citation 'Theorem A.1'; A4 C02 preserves the same mismatch; content matches",
+                    "bibliographic label/version difference explicitly documented in both lanes; mathematical content consistent"),
         ])
 
     add("C11_ca_boundary_readout_gauge_frames", "CA boundary/readout/gauge/frame conventions",
@@ -960,8 +960,8 @@ def no_substitution_audit(
             "central_claim_type": "Stage-A reconstruction plus exact elementary place-dependent tensor rank and bounded SNF/Laurent checks; explicit negative applicability verdict for Boolean CA",
             "finite_catalogue_substitute": False,
             "bounded_as_asymptotic": False,
-            "priority_alignment": "consistent: preprint main theorems conjectural/unverified; no adelic CA claim",
-            "verdict": "needs_qualification: C06 describes inert p=3 mod4 as covered by six Z[i] examples although the six examples exercise only ramified/split cases",
+            "priority_alignment": "consistent: preprint main theorems conjectural/unverified; no adelic CA claim; post-repair C06 covers seven Z[i] examples including inert 3",
+            "verdict": "consistent_with_declared_scope",
         },
         "round16_ca_lab": {
             "central_claim_type": "General additive-CA flattening theorem + locality bound + BFG normal-form collapse; finite atlas is supporting evidence; no operational claim",
@@ -974,15 +974,15 @@ def no_substitution_audit(
             "central_claim_type": "Classification theorem for Minkowski-additive planar prices, refutation of A3 conjecture with explicit measure family, Fourier certificate, restriction-preorder obstructions",
             "finite_catalogue_substitute": False,
             "bounded_as_asymptotic": False,
-            "priority_alignment": "consistent: representation step declared classical; no priority claim for convex geometry; BUT Fourier odd-zero subclaim is refuted at n=1 (see reconciliation counterexample)",
-            "verdict": "needs_qualification",
+            "priority_alignment": "consistent: representation step declared classical; no priority claim for convex geometry; post-repair Fourier table records I_1=pi/2 nonzero and odd n>=3 zero",
+            "verdict": "consistent",
         },
         "round16_inverse": {
             "central_claim_type": "Constructive identifiability/no-go theorems for boundary datasets under declared gauges, exact enumeration certificates; no operational gain",
             "finite_catalogue_substitute": False,
             "bounded_as_asymptotic": False,
-            "priority_alignment": "consistent: prior matroid/rank-width/decomposition work cited; general theorem for promise classes only",
-            "verdict": "needs_qualification: claim 13 status proved includes tripod-contact separation with conditionality only in assumptions; label as conditional/conjectural for the tripod component",
+            "priority_alignment": "consistent: prior matroid/rank-width/decomposition work cited; general theorem for promise classes only; post-repair claim 13 marks tripod component conditional on unverified 8/3 contact",
+            "verdict": "consistent_with_declared_scope",
         },
         "round16_separations": {
             "central_claim_type": "Universal cut-collapse theorem on shared-label products (conditional on source Euclidean theorem), explicit Y_d/U_d separation family, conditional tripod separation, algorithms; non-identifiability witness",
@@ -1009,8 +1009,8 @@ def no_substitution_audit(
             "central_claim_type": "Primary-source/priority audit ledger with exact versions, theorem numbers, hypotheses and explicit unverified-preprint status",
             "finite_catalogue_substitute": False,
             "bounded_as_asymptotic": False,
-            "priority_alignment": "authoritative reference for novelty verdicts; one bibliographic label mismatch vs A4 (A.1 vs 1.1)",
-            "verdict": "needs_qualification",
+            "priority_alignment": "authoritative reference for novelty verdicts; post-repair SA19/findings record both Theorem A.1 citation and LaTeX Theorem 1.1 (thm:Aprices), consistent with A4",
+            "verdict": "consistent_with_declared_scope",
         },
     }
 
@@ -1324,26 +1324,32 @@ def _abs_cos_fourier_check(invariants_results: Dict[str, Any]) -> Dict[str, Any]
             val = Fraction(0)
             symbolic = None
         computed.append({"n": n, "value": None if val is None else str(val), "symbolic": symbolic})
-    reported_rows = invariants_results["fourier_abs_cos"]["rows"]
+    tbl = invariants_results["fourier_abs_cos"]
+    reported_rows = tbl["rows"]
     mismatches = []
     for cr, rr in zip(computed, reported_rows):
         n = cr["n"]
         if n == 1:
-            mismatches.append({
-                "n": 1, "reported": rr["I_n"], "recomputed": "pi/2 (symbolic, not 0)",
-                "reason": "int_{-pi/2}^{pi/2} cos(t)cos(t) dt = int cos^2 = pi/2",
-            })
+            # Post-repair table records I_1 as symbolic pi/2 and nonzero=True.
+            if rr.get("I_n") != "pi/2" or rr.get("nonzero") is not True:
+                mismatches.append({
+                    "n": 1, "reported": rr.get("I_n"), "recomputed": "pi/2 (symbolic)",
+                    "reason": "int_{-pi/2}^{pi/2} cos(t)cos(t) dt = int cos^2 = pi/2",
+                })
         else:
-            if cr["value"] != rr["I_n"]:
-                mismatches.append({"n": n, "reported": rr["I_n"], "recomputed": cr["value"]})
+            if cr["value"] != rr.get("I_n"):
+                mismatches.append({"n": n, "reported": rr.get("I_n"), "recomputed": cr["value"]})
+    repaired = (reported_rows[1].get("I_n") == "pi/2" and tbl.get("all_odd_zero") is False
+                and tbl.get("odd_ge_3_zero") is True)
     return {
         "n_max": max_n,
         "computed_rows": computed,
-        "reported_all_odd_zero": invariants_results["fourier_abs_cos"]["all_odd_zero"],
+        "reported_all_odd_zero": tbl.get("all_odd_zero"),
         "recomputed_all_odd_zero": False,
         "mismatches": mismatches,
+        "reported_repaired_n1": repaired,
         "consistent_on_even_and_odd_ge_3": all(m["n"] == 1 for m in mismatches),
-        "counterexample_count": sum(1 for m in mismatches if m["n"] == 1),
+        "counterexample_count": len(mismatches),
     }
 
 
@@ -2460,9 +2466,9 @@ def reconciliation_audit(
     # R09 Fourier |cos| table
     fcos = _abs_cos_fourier_check(results_by_lane["round16_invariants"])
     add("R09", "Fourier |cos| coefficients",
-        "I_n=int_{-pi/2}^{pi/2} cos(t)cos(nt)dt: even closed form and odd n>=3 zero recomputed; n=1 is pi/2, not 0",
+        "I_n=int_{-pi/2}^{pi/2} cos(t)cos(nt)dt: even closed form, n=1=pi/2, odd n>=3 zero; post-repair table and claim 02 agree",
         fcos,
-        {"round16_invariants": "fourier_abs_cos all_odd_zero=true, row n=1 I_n=0; claim 02 states I_n=0 for odd n"},
+        {"round16_invariants": "post-repair fourier_abs_cos: row n=1 I_n=pi/2 nonzero; all_odd_zero=false; odd_ge_3_zero=true; claim 02 corrected"},
         "counterexample" if fcos["counterexample_count"] else "consistent")
 
     # R10 invariants triangle harmonics
@@ -2489,7 +2495,7 @@ def reconciliation_audit(
     add("R12", "Product formulas (Q, Z[i], F_p(z))",
         "exact Q valuation product; Gaussian norm/place squared product; function-field degree-weighted valuations; inert-example coverage of C06",
         {"Q": prod_q, "Zi": prod_zi, "Fp_z": prod_ff, "C06_inert_claim_covered": prod_zi["inert_example_count"] > 0},
-        {"arithmetic_geom": "C06 claims inert p=3 mod4 covered by six Z[i] examples; six examples norms 2,5,13,5,5,16 (ramified/split only)"},
+        {"arithmetic_geom": "post-repair C06: seven Z[i] examples including inert 3 (p=3, N=9, f=2, v_v=1); place kinds ramified/split/inert"},
         zi_status if prod_q["all_pass"] and prod_ff["all_pass"] else "counterexample")
 
     # R13 SNF + adelic matrix inequalities
@@ -2625,6 +2631,9 @@ def schema_and_integrity_audit(claims_by_id: Dict[str, Dict[str, Any]],
         for p in sorted(base.rglob("*")):
             if p.is_file():
                 rel = str(p.relative_to(REPO_ROOT))
+                # Interpreter bytecode caches are runtime artifacts, not owned lane files.
+                if "__pycache__" in p.parts or p.suffix in (".pyc", ".pyo"):
+                    continue
                 if rel not in allowed:
                     extra_files.append(rel)
     if extra_files:
@@ -2884,8 +2893,10 @@ def compute_checks(convention_table: List[Dict[str, Any]],
 
     # reconciliation checks
     by_id = {it["id"]: it for it in reconciliation["items"]}
-    add("recon_counterexample_recorded_I1",
-        by_id["R09"]["status"] == "counterexample" and by_id["R09"]["recomputed"]["counterexample_count"] == 1,
+    add("recon_fourier_n1_repaired",
+        by_id["R09"]["status"] == "consistent"
+        and by_id["R09"]["recomputed"]["reported_repaired_n1"] is True
+        and by_id["R09"]["recomputed"]["counterexample_count"] == 0,
         {"R09_status": by_id["R09"]["status"], "mismatches": by_id["R09"]["recomputed"]["mismatches"]})
     add("recon_mean_width_consistent", by_id["R01"]["status"] == "consistent", by_id["R01"]["status"])
     add("recon_tripod_consistent", by_id["R02"]["status"] == "consistent", by_id["R02"]["status"])
@@ -2897,9 +2908,9 @@ def compute_checks(convention_table: List[Dict[str, Any]],
     add("recon_cut_integral_consistent", by_id["R08"]["status"] == "consistent", by_id["R08"]["status"])
     add("recon_invariants_harmonics_consistent", by_id["R10"]["status"] == "consistent", by_id["R10"]["status"])
     add("recon_code_enumeration_consistent", by_id["R11"]["status"] == "consistent", by_id["R11"]["status"])
-    add("recon_product_formula_qualification",
-        by_id["R12"]["status"] == "needs_qualification"
-        and by_id["R12"]["recomputed"]["C06_inert_claim_covered"] is False,
+    add("recon_product_formula_inert_covered",
+        by_id["R12"]["status"] == "consistent"
+        and by_id["R12"]["recomputed"]["C06_inert_claim_covered"] is True,
         {"status": by_id["R12"]["status"], "place_kinds": by_id["R12"]["recomputed"]["Zi"]["place_kinds_present"]})
     add("recon_snf_adelic_consistent", by_id["R13"]["status"] == "consistent", by_id["R13"]["status"])
     add("recon_quadratic_rank_consistent", by_id["R14"]["status"] == "consistent", by_id["R14"]["status"])
@@ -2918,8 +2929,8 @@ def compute_checks(convention_table: List[Dict[str, Any]],
     add("schema_missing_paths_none", len(schema["missing_paths"]) == 0, schema["missing_paths"])
     add("schema_sibling_imports_none", len(schema["sibling_import_violations"]) == 0,
         schema["sibling_import_violations"])
-    add("schema_contract_violations_recorded",
-        [v["type"] for v in schema["contract_violations"]] == ["claims_noncanonical_status"],
+    add("schema_contract_violations_zero",
+        len(schema["contract_violations"]) == 0,
         [v["type"] for v in schema["contract_violations"]])
     add("schema_hygiene_deviations_recorded",
         len(schema["hygiene_deviations"]) >= 1,
@@ -2972,22 +2983,18 @@ def build_results() -> Dict[str, Any]:
     key_findings = [
         "Convention/definition/field table covers 14 concept rows x 10 audited lanes/ledger owners: "
         f"{conv_counts}; 0 hard conflicts in the convention table.",
-        "One exact mathematical counterexample found in round16_invariants claim 02 / fourier_abs_cos: "
-        "for n=1, I_1=int_{-pi/2}^{pi/2} cos(t)cos(t)dt = pi/2 != 0, while the table hardcodes I_n=0 for odd n and "
-        "all_odd_zero=true; the even-part/injectivity theorem remains valid because it only uses I_{2k} nonzero, "
-        "and I_{2k+1}=0 is correct for k>=1 (n>=3).",
-        "Arithmetic-geometry claim C06 says the six Z[i] product-formula examples cover inert p=3 mod4, but the six "
-        "examples have norms 2,5,13,5,5,16 and exercise only ramified p=2 and split p=1 mod4 places; the inert code "
-        "path exists but is not exercised by the committed examples.",
-        "Source ledger uses 32 noncanonical status strings (e.g. proved (source), missing evidence, preprint claim "
-        "(unverified)); this is recorded as the sole contract violation and differs from the canonical Round-16 "
-        "status vocabulary. Parent root claims.tsv has already normalized analogous entries at integration.",
-        "Cross-lane bibliographic discrepancy preserved: A2 source-audit calls the Dec-11 Adelic comparison result "
-        "Theorem A.1 (following Dec-14 citation/PDF), while A4 C02 records the Dec-11 LaTeX label Theorem 1.1 "
-        "(thm:Aprices); content agrees.",
-        "Conditionality audit: all lanes using tripod contact 8/3 or omega_F 9/4 preserve conditional/unverified "
-        "preprint markers; inverse claim 13 labels its tripod-separation component proved with conditionality only "
-        "in assumptions (needs_qualification).",
+        "Post-repair mathematical audit: original Stage-B round16_invariants claim 02 / fourier_abs_cos had "
+        "I_1=int cos^2=pi/2 != 0 hardcoded as 0; integration repaired it to symbolic pi/2 (nonzero=True), "
+        "all_odd_zero=false, odd_ge_3_zero=true, and corrected claim 02; recomputation now matches (0 mismatches).",
+        "Post-repair arithmetic audit: C06 now covers seven Z[i] examples including inert 3 (p=3, N=9, f=2, "
+        "v_v=1), exercising ramified/split/inert branches; product formula recomputes exactly; Adelic label "
+        "mismatch (A.1 vs LaTeX Theorem 1.1 thm:Aprices) is recorded in both source-audit and A4 notes.",
+        "Post-repair source ledger: sources/round16_claims.tsv statuses normalized to canonical proved/refuted/"
+        "conjectural labels (original audit descriptors preserved in evidence); 0 schema contract violations.",
+        "Post-repair conditionality: inverse claim 13 explicitly marks its tripod-separation component conditional "
+        "on unverified 8/3 contact; all lanes touching tripod 8/3 or omega_F 9/4 retain conditional markers.",
+        "Cross-lane bibliographic reconciliation: A2 source-audit records Dec-11 Adelic comparison Theorem A.1 "
+        "(LaTeX label Theorem 1.1, thm:Aprices; Dec-14 cites A.1); A4 C02 preserves the same mismatch; content agrees.",
         "Independent exact re-derivations reproduce: Euclidean half-perimeters (6,7,5,3/2,3,6), tripod D_*=8/3 and "
         "grid properties, calibration pair/null direction, cut ranks 3/7/15/31 (n=3..6) with kernels 1/4/11/26 and "
         "triple spans 1/4/10/20, all 7 competitive-discovery lambda decompositions and unique rectangle/triangle "
@@ -3042,14 +3049,15 @@ def build_results() -> Dict[str, Any]:
             "Read-only audit of committed Round-16 lane artifacts; independent re-derivation covers declared shared quantities and selected full finite batches, not every sibling code path or every mathematical proof line.",
             "All verdicts are bounded to the committed files, declared caps and snapshot dates; no audit verdict promotes a bounded scan to an unbounded/asymptotic statement.",
             "The prohibited-phrase and modality scans are deterministic regex/context heuristics; disclaimer/conditional contexts are recorded explicitly rather than semantically proved.",
-            "The source-ledger noncanonical status vocabulary is reported against the Round-16 canonical label list; parent integration may intentionally normalize or remap these source-audit qualifiers.",
-            "The I_1 counterexample refutes only the odd-zero subclaim/table row at n=1; it does not refute Theorem A/C's even-part classification or tensor restriction obstructions.",
+            "The pre-repair I_1 finding was localized to the odd-zero table row at n=1 and was repaired at integration; it did not affect Theorem A/C's even-part classification or tensor restriction obstructions.",
+            "Source-ledger descriptor strings were normalized to canonical statuses at integration; the original audit-record descriptors are preserved in evidence fields for provenance.",
         ],
         "next_step": (
-            "Parent integration should decide whether to repair (i) round16_invariants claim 02 / fourier_abs_cos row n=1 "
-            "(replace odd-zero by I_n=0 for odd n>=3 and record I_1=pi/2 symbolically/outside rational table), "
-            "(ii) arithmetic_geom C06 wording or add an inert example, (iii) inverse claim 13 status for its conditional "
-            "tripod component, and (iv) source ledger status vocabulary / Adelic theorem-number label reconciliation."
+            "All four pre-repair integration items were addressed: (i) invariants claim 02/fourier table repaired to "
+            "I_1=pi/2 nonzero and odd n>=3 zero; (ii) arithmetic_geom C06 now includes inert 3 as a seventh Z[i] "
+            "example; (iii) inverse claim 13 explicitly marks the tripod component conditional; (iv) source ledger "
+            "statuses normalized to canonical labels and Adelic theorem-label mismatch reconciled in both lanes. "
+            "Re-run this audit after any further edits to target lanes."
         ),
     }
     return results

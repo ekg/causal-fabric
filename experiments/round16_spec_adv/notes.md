@@ -18,6 +18,25 @@ wall clock or sibling import. Bounded computations in the audited lanes remain
 bounded; no audit verdict promotes a bounded scan to an asymptotic/unbounded
 claim. All results are deterministic and reproduced in `data/results.json`.
 
+> **Post-repair addendum (integration).** The original Stage-B snapshot audit
+> recorded 12 `consistent_with_declared_scope` / 2 `needs_qualification`
+> convention rows, reconciliation 17 consistent / 1 counterexample (R09) /
+> 1 needs_qualification (R12), one contract violation (source ledger status
+> vocabulary), and ledger counts 23/14/11/2 (consistent/scope/needs/conflict)
+> over 50 entries. Integration repaired all reported findings: `invariants`
+> claim 02 and `fourier_abs_cos` now record `I_1=pi/2` nonzero (symbolic),
+> `all_odd_zero=false`, `odd_ge_3_zero=true`; `arithmetic_geom` added inert
+> Gaussian integer `3` as a seventh `Z[i]` example and updated C06/notes;
+> `inverse` claim 13 explicitly marks the tripod-separation component
+> conditional on unverified 8/3 contact; source-ledger statuses were normalized
+> to canonical labels with original audit descriptors preserved in evidence;
+> and the Adelic theorem-number label mismatch (A.1 vs LaTeX Theorem 1.1
+> `thm:Aprices`) is recorded in both source-audit and A4 notes. The refreshed
+> audit therefore reports 14/0 convention rows (scope/needs), reconciliation
+> 19/19 consistent, 0 contract violations, 4 hygiene deviations, and ledger
+> counts consistent 27 / scope 19 / needs 4 / conflict 0 over 50 entries.
+> Sections below retain the original audit findings for provenance.
+
 ---
 
 ## 0. What was audited and how

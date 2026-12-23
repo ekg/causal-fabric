@@ -90,11 +90,10 @@ def test_convention_table_and_verdicts(results):
         for a in row["lane_assessments"]:
             assert a["verdict"] in core.VERDICTS
     assert results["convention_table_verdict_counts"] == {
-        "consistent_with_declared_scope": 12,
-        "needs_qualification": 2,
+        "consistent_with_declared_scope": 14,
     }
     nq = [row["concept_id"] for row in table if row["verdict"] == "needs_qualification"]
-    assert nq == ["C09_tripod_contact_and_omega", "C10_arithmetic_places_and_approximation"]
+    assert nq == []
     assert not [row for row in table if row["verdict"] == "conflict"]
 
 
@@ -109,20 +108,20 @@ def test_no_substitution_and_overclaim_audit(results):
     verdicts = {row["lane"]: row["verdict"] for row in ns["lane_assessment"]}
     assert verdicts[core.LEAN_SPEC["lane"]] == "consistent"
     assert verdicts["round16_separations"] == "consistent"
-    assert str(verdicts["round16_inverse"]).startswith("needs_qualification")
+    assert verdicts["round16_inverse"] == "consistent_with_declared_scope"
 
 
-def test_invariants_counterexample(results):
+def test_invariants_fourier_n1_repaired(results):
     items = {it["id"]: it for it in results["independent_reconciliation"]["items"]}
     r09 = items["R09"]
-    assert r09["status"] == "counterexample"
-    assert r09["recomputed"]["counterexample_count"] == 1
-    assert r09["recomputed"]["mismatches"][0]["n"] == 1
-    assert "pi/2" in r09["recomputed"]["mismatches"][0]["recomputed"]
-    assert r09["recomputed"]["reported_all_odd_zero"] is True
+    assert r09["status"] == "consistent"
+    assert r09["recomputed"]["counterexample_count"] == 0
+    assert r09["recomputed"]["mismatches"] == []
+    assert r09["recomputed"]["reported_repaired_n1"] is True
+    assert r09["recomputed"]["reported_all_odd_zero"] is False
     assert r09["recomputed"]["recomputed_all_odd_zero"] is False
     assert r09["recomputed"]["consistent_on_even_and_odd_ge_3"] is True
-    # even n=2 row remains 2/3; n=3 remains 0
+    # even n=2 row remains 2/3; n=3 remains 0; original I_1=pi/2 is preserved
     rows = {r["n"]: r for r in r09["recomputed"]["computed_rows"]}
     assert rows[2]["value"] == "2/3"
     assert rows[3]["value"] == "0"
@@ -137,7 +136,7 @@ def test_invariants_counterexample(results):
 def test_reconciliation_core_values(results):
     rec = results["independent_reconciliation"]
     assert rec["item_count"] == 19
-    assert rec["status_counts"] == {"consistent": 17, "counterexample": 1, "needs_qualification": 1}
+    assert rec["status_counts"] == {"consistent": 19}
     items = {it["id"]: it for it in rec["items"]}
     assert items["R01"]["status"] == "consistent"
     assert items["R01"]["recomputed"]["triangle_3_4_5"] == "6"
@@ -161,9 +160,9 @@ def test_reconciliation_core_values(results):
     assert items["R08"]["recomputed"]["mismatch"] is True
     assert items["R11"]["status"] == "consistent"
     assert items["R11"]["recomputed"]["flat_spectrum"]["all_ok"] is True
-    assert items["R12"]["status"] == "needs_qualification"
-    assert items["R12"]["recomputed"]["Zi"]["inert_example_count"] == 0
-    assert items["R12"]["recomputed"]["Zi"]["place_kinds_present"] == ["ramified", "split"]
+    assert items["R12"]["status"] == "consistent"
+    assert items["R12"]["recomputed"]["Zi"]["inert_example_count"] == 1
+    assert items["R12"]["recomputed"]["Zi"]["place_kinds_present"] == ["inert", "ramified", "split"]
     assert items["R13"]["status"] == "consistent"
     assert items["R14"]["status"] == "consistent"
     r15 = items["R15"]["recomputed"]
@@ -192,10 +191,8 @@ def test_schema_and_manifest_integrity(results):
     assert len(schema["manifests"]) == 8
     assert all(m["all_ok"] for m in schema["manifests"])
     assert len(schema["claims_files"]) == 10
-    # exact one contract violation: source ledger noncanonical statuses
-    assert [v["type"] for v in schema["contract_violations"]] == ["claims_noncanonical_status"]
-    cv = schema["contract_violations"][0]
-    assert cv["lane"] == "source_audit" and cv["count"] == 32
+    # post-repair contract violations: none (source ledger statuses normalized)
+    assert schema["contract_violations"] == []
     # hygiene deviations: 4 mnemonic prefix files
     assert len(schema["hygiene_deviations"]) == 4
     assert all(h["type"] == "mnemonic_lane_local_id_prefix" for h in schema["hygiene_deviations"])
@@ -219,14 +216,14 @@ def test_ledger_and_summary(results):
     for e in ledger:
         counts[e["verdict"]] = counts.get(e["verdict"], 0) + 1
     assert counts == {
-        "conflict": 2, "consistent": 23,
-        "consistent_with_declared_scope": 14, "needs_qualification": 11,
+        "consistent": 27, "consistent_with_declared_scope": 19,
+        "needs_qualification": 4,
     }
     assert counts == results["verdict_ledger_verdict_counts"]
     summary = results["summary"]
-    assert summary["reconciliation_counterexample_count"] == 1
-    assert summary["counterexample_ids"] == ["R09"]
-    assert summary["contract_violation_count"] == 1
+    assert summary["reconciliation_counterexample_count"] == 0
+    assert summary["counterexample_ids"] == []
+    assert summary["contract_violation_count"] == 0
     assert summary["hygiene_deviation_count"] == 4
     assert summary["prohibited_phrase_unresolved_count"] == 0
     assert summary["unconditional_unresolved_count"] == 0

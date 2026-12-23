@@ -15,11 +15,13 @@
     "polygon_domain": "Pythagorean convex polygons (rational edge lengths, rational unit edge normals)"
   },
   "fourier_abs_cos": {
-    "all_odd_zero": true,
+    "all_odd_zero": false,
     "all_positive_even_nonzero": true,
     "closed_form_even": "I_{2k} = (-1)^(k-1) * 2 / (4k^2 - 1)",
-    "definition": "I_n = int_{-pi/2}^{pi/2} cos(t) cos(n t) dt (cos>=0 on window), exact Fraction",
+    "definition": "I_n = int_{-pi/2}^{pi/2} cos(t) cos(n t) dt (cos>=0 on window); exact Fraction for even n and odd n>=3, I_1 = pi/2 symbolic",
+    "first_harmonic": "I_1 = pi/2 is nonzero; the zero-barycentre condition int u dmu = 0 (not |cos|) removes the first odd harmonic",
     "n_max": 16,
+    "odd_ge_3_zero": true,
     "rows": [
       {
         "I_n": "2",
@@ -28,10 +30,11 @@
         "parity": "even"
       },
       {
-        "I_n": "0",
+        "I_n": "pi/2",
         "n": 1,
-        "nonzero": false,
-        "parity": "odd"
+        "nonzero": true,
+        "parity": "odd",
+        "symbolic": "pi/2"
       },
       {
         "I_n": "2/3",
@@ -338,14 +341,14 @@
     "BRIEF.md": "6ee0077e227e526eba3e3e87f60f451af7ec231f709e88b515d03000f7bc4b5f",
     "LANE_BOARD_ROUND16.md": "b7648ab73af5f08c8537990fd259787560397613329f1e41b2c95bc3e7f40ef3",
     "ROUND16_BRIEF.md": "275398f48828ac84a62ff0148344c60368195f508213ab8607a32fdef562b5fc",
-    "experiments/round16_arithmetic_geom/claims.tsv": "34170dbf103b99344cdc35ef5c567c7986d4357002e007c5cf06c8b2d1883437",
-    "experiments/round16_arithmetic_geom/notes.md": "79e5f91f29ad89a82d6d1124bcc49306871e67333b5808092fee768238529569",
+    "experiments/round16_arithmetic_geom/claims.tsv": "c08b8946723f0faf6733cc464586d2053cc97fe70ae3922d56af63a13191aedd",
+    "experiments/round16_arithmetic_geom/notes.md": "0eccccfcde8f4053f9f23a2f46c5c74b1bb84d08b03028dcc94953b42dca4187",
     "experiments/round16_euclidean_chart/claims.tsv": "90e680be439b470f2c3e78d894dc4c526857674b0695a0c602f6fba37b1bb7a3",
     "experiments/round16_euclidean_chart/notes.md": "c8dff4eaebd0d0219ba6931b9b3bef94de2a6bd1a11647b153e28c35aef9401d",
     "experiments/round16_tensor_foundations/claims.tsv": "d3fd42161cc15b66c08d56041c4857485756c011b2f371f01b5f848f0cf4d650",
     "experiments/round16_tensor_foundations/notes.md": "9c0680f7c8fc3c049ffbcd46b66b3f0d49bb2de435ee7c6b0e01c8485a5cfe0e",
     "sources.md": "38b9763cbda2d4e16c48ffd7c171ebf588769414a878ab5f65f1450b37dc54ec",
-    "sources/round16_findings.md": "baa203ac2e7e6c2c94df4659f616e0316a0999e634e55e63d2e678bfe307425e"
+    "sources/round16_findings.md": "7bd2e621916492815775c58ff546dc47ee26edae38eedf3722278c96c8c9af96"
   },
   "restriction_obstructions": {
     "concise_rank2_rigidity": {
@@ -1029,7 +1032,7 @@
       "field": "real plane R^2 convex bodies (finite Euclidean chart)",
       "label": "proved",
       "quantifiers": "for all nonempty compact convex K in R^2 and all f satisfying the listed axioms",
-      "statement": "Let f be a real-valued functional on nonempty compact convex subsets of R^2 satisfying: (A1) translation invariance; (A2) Minkowski additivity f(K+L)=f(K)+f(L); (A6) inclusion monotonicity (which implies Hausdorff continuity (A3) and positive homogeneity (A4) in degree 1); and (A5) segment law f([x,y])=|x-y|. (Equivalently one may assume (A1),(A2),(A5) plus a Lipschitz/Hausdorff-continuous homogeneous extension to the support-function span; the monotone form is the one used for the conjecture refutation.) Then there exists a unique signed Radon measure mu on S^1 with zero barycentre int u dmu(u)=0 such that f(K)=int h_K(u) dmu(u) for every compact convex K. Conversely every such measure defines such an f. The even part mu_e=(mu+mu_neg)/2 is forced to be (1/2) dtheta (uniform), so f = W_2 + L_nu with W_2 the normalized mean width (half perimeter) and nu=mu_o an odd signed measure with zero barycentre. Inclusion monotonicity of f is equivalent to mu >= 0."
+      "statement": "Let f be a real-valued functional on nonempty compact convex subsets of R^2 satisfying: (A1) translation invariance; (A2) Minkowski additivity f(K+L)=f(K)+f(L); (A6) inclusion monotonicity (which implies Hausdorff continuity (A3) and positive homogeneity (A4) in degree 1); and (A5) segment law f([x,y])=|x-y|. (Equivalently one may assume (A1),(A2),(A5) plus a Lipschitz/Hausdorff-continuous homogeneous extension to the support-function span; the monotone form is the one used for the conjecture refutation.) Then there exists a unique signed Radon measure mu on S^1 with zero barycentre int u dmu(u)=0 such that f(K)=int h_K(u) dmu(u) for every compact convex K. Conversely every signed Radon measure mu with zero barycentre AND even part mu_e=(1/2)dtheta (equivalently mu=(1/2)dtheta+nu with nu odd zero-barycentre) defines such an f; zero barycentre alone is insufficient (e.g. mu=cos(3theta)dtheta has f(segment)=0 != length). The even part mu_e=(mu+mu_neg)/2 is forced to be (1/2) dtheta (uniform), so f = W_2 + L_nu with W_2 the normalized mean width (half perimeter) and nu=mu_o an odd signed measure with zero barycentre. Inclusion monotonicity of f is equivalent to mu >= 0."
     },
     "Theorem_B_refutation_of_A3_conjecture": {
       "label": "refuted",
@@ -1039,7 +1042,7 @@
     "Theorem_C_fourier_classification": {
       "label": "proved",
       "quantifiers": "all k>=1; exact rational closed form; finite table verified for n<=16",
-      "statement": "The even Fourier coefficients of |cos theta| are nonzero for every positive even harmonic: I_{2k} = int_{-pi/2}^{pi/2} cos(t) cos(2k t) dt = (-1)^{k-1} 2/(4k^2-1) != 0 for all k>=1, and I_n=0 for odd n. Hence the cosine transform mu_e -> [v -> int |u.v| dmu_e(u)] is injective on finite even signed measures, forcing mu_e=(1/2)dtheta from the segment law."
+      "statement": "The even Fourier coefficients of |cos theta| are nonzero for every positive even harmonic: I_{2k} = int_{-pi/2}^{pi/2} cos(t) cos(2k t) dt = (-1)^{k-1} 2/(4k^2-1) != 0 for all k>=1, I_n=0 for odd n>=3, and I_1 = int cos^2(t) dt = pi/2 (nonzero; removed by the zero-barycentre condition int u dmu=0, not by |cos|). Hence the cosine transform mu_e -> [v -> int |u.v| dmu_e(u)] is injective on finite even signed measures, forcing mu_e=(1/2)dtheta from the segment law."
     },
     "Theorem_D_restriction_profile_obstruction": {
       "label": "proved",

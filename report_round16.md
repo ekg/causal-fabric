@@ -154,8 +154,17 @@ conditional/unverified and are not used as unqualified premises.**
    slice-rank/graph tensors/network-coding/CA-MPO literature; no positive
    broad novelty claim, and `ω=9/4` remains unverified preprint.
 7. **Adversarial proof audit and specification audit** (`round16_adv`,
-   `round16_spec_adv`): Stage C; see §6 for final verdict ledger, no-substitution
-   findings and any qualifications/repairs.
+   `round16_spec_adv`): 122-check fresh non-importing proof/counterexample
+   audit (0 failures; 301,891 weighted field checks; 173-claim ledger 85
+   replicated/48 qualified/1 refuted/39 underdetermined) and 36-check
+   specification/no-substitution/schema audit post-repair (14/14 concepts
+   `consistent_with_declared_scope`, 19/19 reconciliation consistent, 0
+   contract violations, 4 hygiene deviations). Original audit findings were
+   localized and repaired at integration (Theorem A converse scope, A4 C15
+   persistence refuted by Rule 22 SNF `[1^8,2]` and linear-code all-ones SNF
+   proof, cut-count convention labels, Fourier `I_1=π/2`, inert `Z[i]`
+   example `3`, inverse claim-13 conditional marker, source ledger status
+   normalization, Adelic label reconciliation); see §6 for the exact ledger.
 
 ## 2. Worked example: two exact new mathematical outcomes
 
@@ -293,7 +302,95 @@ schema audit. Final verdicts, field-check counts, discrepancies, repairs and
 qualifications are recorded here after merge; both are integrated in `--full`
 reproduce waves.)
 
-### 6.1 (finalized after Stage-C merge)
+**C1 `tensor-adv` (fresh non-importing proof/counterexample audit).** Own
+`experiments/round16_adv/` + `tests/test_round16_adv.py`; stdlib-only core
+(self AST audit 0 disallowed imports/0 dynamic calls), 72 authenticated
+provenance paths, **122 audit checks 0 failures**, **301,891 weighted field
+checks** across 173 target claims. Independent reconstructions cover planar
+mean width/harmonics, tripod `D_*`/grid, normal-form/null-direction, Strassen
+`M_2` 7-term, cut-integral direct-sum obstruction `36≠32`, four-party prices
+`7/6/10`, arithmetic product formulas/SNF atlas (56,320 ECA flattenings at
+`N=3,t=1,2,3` and `N=4,t=1`; 0 nonunit factors; exact histograms), quadratic
+rank tables `p≤11`, CA additive formula over 2,528 linear cuts, calibration
+`t=1,2,4` and `t=3` profiles, leg-cut witnesses, field witnesses (Rule 110
+causal cone `rank_GF2=4/rank_Q=5`; Rule 22 ring `N=4,T=2` `rank_GF2=8`,
+`rank_Q=9`, SNF `[1^8,2]`), inverse enumeration `67/374/2825`, graph
+reconstruction `64/1024/729`, cut kernels `n=3..6`, cut decompositions 8
+configurations, `Y_d/U_d` threshold d=25 through d=64, max-Möbius/reflection
+identities, and Lean static/external validation (45 public/11 private, 0
+sorry/admit, 3 tests passed).
+
+*Verdict ledger (173 original Stage-A/B claims):* **85 replicated, 48
+replicated_with_qualification, 1 refuted (A3 conjecture refutation A3:18), 39
+underdetermined** (external primary-source/preprint claims absent from the
+worktree); all five committed-data crosschecks pass. Original audit findings
+and integration repairs:
+
+- **Theorem A converse (B2:01) — repaired:** original audit exhibited
+  `μ=cos(3θ)dθ` with zero barycentre but segment integral `0≠5`; the stated
+  converse (zero barycentre alone) was false. Integration corrected
+  `round16_invariants` theorem statement/claim/notes so the converse requires
+  even part `μ_e=(1/2)dθ`, i.e. `μ=(1/2)dθ+ν` with `ν` odd zero-barycentre;
+  forward classification, even-part pinning and `f_ε` A3 refutation remain
+  valid. The counterexample is preserved as a scope witness.
+- **A4 C15(i) persistence — refuted, C14 bounded scope — qualified:** ring Rule
+  22 `N=4,T=2` dense flattening has SNF `[1^8,2]` (`rank_Q=9`, `rank_GF2=8`)
+  and causal-cone Rule 110 `T=2` has an even invariant factor (`rank_Q=5`,
+  `rank_GF2=4`), refuting universal nonlinear persistence; conversely the
+  audit proves all additive/linear CA graph tensors (binary linear codes) have
+  all-ones flattening SNF for all `N,T` via coset-ordered
+  `I_{2^λ}⊗1_{1×q}`. Integration updated A4 C14/C15/notes to record the
+  resolved negative and the linear-code proof; remaining C15 parts (ii)–(iv)
+  are open.
+- **Cut-count conventions — reconciled:** `round16_ca_lab` B1-12's
+  `10496/41472` counts bipartition masks `|U|≤N/2` (double-counting balanced
+  cuts), while A4 C12 counts `31/127` unique unordered cuts per rule
+  (`7936/32512` matrices). Integration labelled both conventions explicitly;
+  both negative screens and the 28-rule cone-`T=2` list reproduce.
+- **A1 FOUND-02 evidence gap — qualification:** submodularity was labelled
+  proved while lane evidence checked one configuration; audit supplies the
+  general pointwise support-function inequality
+  `max_{A∪B} u·x + max_{A∩B} u·x ≤ max_A u·x + max_B u·x`.
+- **B3-15 bounded orbit extension:** independently extended local-H orbit
+  check to `n=6` (0 multi-orbit groups among 678 nontrivial lambda groups;
+  also 0 at n=4,5 with 15/92 groups); general-n remains open.
+- **Conditionality/no-substitution:** 48 claims depending on unverified
+  preprints/source theorems (Euclidean Thm 1.1/5.3, ordinary-sum bound,
+  tripod contact 8/3, `ω_F≥9/4`, external sources) are
+  `replicated_with_qualification` or `underdetermined`; no central positive
+  result relies solely on a finite catalogue, engineered singleton,
+  definitional consequence or verification volume. Explicit counterexamples
+  legitimately refute the universal claims they target (A3 `f_ε`, direct-sum
+  cut-integral, four-party prices, convexity non-uniqueness).
+- **Source audit:** original audit flagged 14 distinct non-mandated status
+  strings; integration normalized all 32 rows to canonical
+  proved/conjectural/refuted labels (original descriptors preserved in
+  evidence) and reconciled the Adelic `A.1` vs LaTeX Theorem 1.1
+  (`thm:Aprices`) label mismatch in both source-audit and A4 notes. External
+  primary documents are absent from the worktree, so external priority claims
+  remain `underdetermined` from repo data alone; no inconsistency with merged
+  lane novelty positions was found.
+
+**C2 `spec-adv` (post-repair specification/no-substitution/schema audit).**
+Own `experiments/round16_spec_adv/` + `tests/test_round16_spec_adv.py`;
+**36 checks 0 failures**, 14 concepts × 10 audited lanes/owners, all 14 rows
+`consistent_with_declared_scope` (0 `needs_qualification`, 0 conflict);
+independent reconciliation **19/19 consistent** (0 counterexamples; original
+R09 Fourier `I_1` counterexample and R12 inert-example qualification
+repaired); all 8 experimental manifests match results/source hashes and all
+10 claims files have exact 9-column headers/owners/rounds/unique ids (0
+contract violations); 4 hygiene deviations (mnemonic lane-local prefixes in
+81 rows); prohibited-phrase scan 0 unresolved hits; unconditional-modality
+scan 0 unresolved; Lean inventory 45 public + 11 private, 0 sorry/admit,
+imports `Contextual` only. Verdict ledger 50 entries: consistent 27,
+`consistent_with_declared_scope` 19, `needs_qualification` 4, conflict 0.
+Repairs applied at integration: `round16_invariants` claim 02/table now
+records `I_1=π/2` symbolic/nonzero, `all_odd_zero=false`,
+`odd_ge_3_zero=true`; `round16_arithmetic_geom` added inert Gaussian integer
+`3` as a seventh `Z[i]` example and updated C06/notes; `round16_inverse` claim
+13 explicitly marks the tripod-separation component conditional on unverified
+8/3 contact; source-ledger statuses normalized and Adelic labels reconciled;
+pycache excluded from owned-dir hygiene; all affected manifests refreshed.
 
 ## 7. Open map and next decisive experiment
 
@@ -329,5 +426,11 @@ reproduce waves.)
 - All Round-16 lane results are deterministic exact outputs of their
   `python3 -m experiments.round16_<lane>.run_all` commands; source/results
   SHA-256 hashes are in each lane `manifest.json`.
-- Final integrated counts at the Round-16 checkpoint: *(filled at final
-  verification)*.
+- Final integrated counts at the Round-16 checkpoint: **`bash tools/reproduce.sh --quick` passed —
+  2,524 tests across 206 files in 84.1 s, 0 failures;** Round-16 lane tests include Stage A/B
+  (148 tests), `round16_spec_adv` (9 tests) and `round16_adv` (6 tests); Lake
+  `Round16` target (61 jobs); manifests verified (**70 Round-16 hashes** across
+  10 Round-16 manifests); `claims.tsv` **3,274 claims, 209 Round-16** (159
+  proved, 27 conjectural, 14 independently reproduced, 9 refuted);
+  `report_round16.md`, `GOAL_SPEC.md` G11, docs/notes updated; clean commit
+  pushed to `origin/main`.

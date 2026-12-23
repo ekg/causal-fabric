@@ -466,7 +466,8 @@ Dec-14 passes these laws to `Qbar` by compactness and Prokhorov limits.
   `|x|_v = sqrt(N(x))`; ramified `p=2` (`e=2,f=1`), split `p == 1 mod 4`
   (two places, each weight `1/2`, valuations computed by Hensel root lift),
   inert `p == 3 mod 4` (`f=2`). Squared contributions multiply to `1` exactly
-  for `1+i`, `2+i`, `1+2i`, `3+2i`, `2-i`, `4`. E.g. `2+i` has `N=5`, split
+  for `1+i`, `2+i`, `1+2i`, `3+2i`, `2-i`, `4`, and `3` (an inert example at
+  `p=3`, `N=9`, `f=2`, `v_v=1`). E.g. `2+i` has `N=5`, split
   root `2 mod 5`; `2+i` is a unit at the `r=2` place and has valuation `1` at
   the other, contributing `5^{-1/2}` with weight `1/2`; the complex place
   contributes `sqrt(5)`; product `1`.
@@ -691,14 +692,19 @@ honestly rather than fabricating an adelic CA claim.
 
 ## 5. Open questions and next steps
 
-1. **Persistent ECA SNF question.** Is every flattening matrix of a
-   deterministic graph tensor on a ring totally unimodular (all invariant
-   factors 1)? The scan covers `N<=4` (and selected `N=6,t=2` party cuts);
-   extend to `N=5` all 256 rules / all 511 cuts and to open boundaries and
-   higher `t`. A single counterexample with a nonunit invariant factor would
-   produce the first explicit place-dependent flattening rank gap in Boolean
-   CA; otherwise seek a structural proof (e.g. a total-unimodularity criterion
-   for graph-tensor flattenings).
+1. **Persistent ECA SNF question (resolved in Round 16 integration).** Is every
+   flattening matrix of a deterministic graph tensor on a ring totally
+   unimodular (all invariant factors 1)? The Stage-A scan covered `N<=4` (and
+   selected `N=6,t=2` party cuts). **Resolved negatively for nonlinear rules:**
+   Stage-B B1-11 and the C1 adversarial audit exhibit ring Rule 22 `N=4,T=2`
+   dense flattening SNF `[1,1,1,1,1,1,1,1,2]` (`rank_Q=9`, `rank_GF2=8`) and
+   causal-cone Rule 110 `T=2` with an even invariant factor (`rank_Q=5`,
+   `rank_GF2=4`). Conversely for every additive/linear CA graph tensor (binary
+   linear code) the flattening SNF is all ones for all `N,T`: after coset
+   ordering and duplicate-row elimination the matrix is
+   `I_{2^lambda} ⊗ 1_{1×q}`. Extending the nonlinear atlas to `N=5`/
+   open boundaries remains an empirical question, and tensor rank vs
+   flattening rank over `Q` vs `F_2` remains open.
 2. **Tensor rank vs flattening rank for CA graph tensors over `Q` vs `F_2`.**
    The scanned atlas only controls flattenings. Compute or bound exact tensor
    rank of small `4x4x4` and `16x16x16` CA graph tensors over `Q` and `F_2`.

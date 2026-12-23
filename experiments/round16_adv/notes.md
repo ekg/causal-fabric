@@ -10,6 +10,21 @@ lanes (A1 `tensor-foundations`, A2 `source-audit`, A3 `euclidean-chart`,
 A4 `arithmetic-geom`, B1 `ca-lab`, B2 `invariants`, B3 `inverse`,
 B4 `separations`, B5 `competitive-discovery`, B6 `lean-tensor-geometry`).
 
+> **Post-repair addendum (integration).** The original Stage-A/B snapshot audit
+> recorded 47 `replicated_with_qualification`, 2 `refuted` and 39
+> `underdetermined` claims, and flagged B2 Theorem A's converse, A4 C15(i)
+> persistence, cut-count conventions, A1 FOUND-02 evidence, and source-ledger
+> status vocabulary. Integration repaired the target claims: B2 Theorem A
+> converse now requires `mu_e=(1/2)dtheta` (`mu=(1/2)dtheta+nu`, `nu` odd
+> zero-barycentre) with the `cos(3theta)dtheta` witness preserved; A4 C15/C14
+> record the Rule 22 `N=4,T=2` SNF `[1^8,2]` counterexample and the
+> linear-code all-ones SNF proof; B1-12/A4 C12 cut-count conventions are
+> labelled explicitly; source-ledger statuses were normalized to canonical
+> labels; and the Adelic theorem-label mismatch is documented in both lanes.
+> Refreshed audit: 122 checks, 0 failures; ledger 85 replicated / 48
+> replicated_with_qualification / 1 refuted (A3 conjecture refutation) / 39
+> underdetermined. Original findings are retained below for provenance.
+
 ## 1. Independence, provenance and evidence rules
 
 * The audit core (`core.py`) imports only the Python standard library and

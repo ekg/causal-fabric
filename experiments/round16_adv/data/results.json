@@ -702,7 +702,7 @@
       "A3:16": 11,
       "A3:17": 2,
       "A4:05": 1912,
-      "A4:06": 28,
+      "A4:06": 29,
       "A4:07": 63,
       "A4:08": 32,
       "A4:09": 4,
@@ -832,7 +832,7 @@
         "claims": [
           "C1:schema"
         ],
-        "detail": "issues=[]; sa_nonstandard_labels=14",
+        "detail": "issues=[]; sa_nonstandard_labels=0",
         "name": "target_claims_schema_9col",
         "ok": true,
         "weight": 10
@@ -841,7 +841,7 @@
         "claims": [
           "C1:schema_labels"
         ],
-        "detail": "source_audit_nonstandard=['formalization scope (source)', 'missing evidence', 'preprint claim (unverified)', 'proved (count and schema)', 'proved (derived from source and prior repo)', 'proved (internal prior lanes)', 'proved (prior sources)', 'proved (source audit)', 'proved (source scope)', 'proved (source statement)', 'proved (source)', 'proved (source; concurrent preprints)', 'refuted (prior sources)', 'reported (metadata audit)']",
+        "detail": "source_audit_nonstandard=[]",
         "name": "target_claims_label_vocabulary",
         "ok": true,
         "weight": 9
@@ -1482,10 +1482,10 @@
         "claims": [
           "A4:06"
         ],
-        "detail": "rows=6",
+        "detail": "rows=7; inert_present=True",
         "name": "product_formula_Zi_target_data",
         "ok": true,
-        "weight": 6
+        "weight": 7
       },
       {
         "claims": [
@@ -2302,8 +2302,8 @@
       "witness": "ring Rule22 N=4 T=2 SNF=[1^8,2], rank_Q=9 vs rank_GF2=8; cone Rule110 T=2 rank_Q=5 vs rank_GF2=4"
     },
     {
-      "classification": "refuted",
-      "reason": "open persistence question (i) is answered negatively by B1-11 witness and merged-lane result",
+      "classification": "needs_qualification",
+      "reason": "original open persistence question (i) answered negatively by B1-11 witness; integration updated C15 to record the resolved negative and linear-code all-ones SNF; parts (ii)-(iv) remain open",
       "target": "A4:C15",
       "witness": "same Rule22 SNF invariant factor 2"
     },
@@ -2339,9 +2339,9 @@
     },
     {
       "classification": "needs_qualification",
-      "reason": "Theorem A converse is false as stated: arbitrary signed zero-barycentre measures do not satisfy segment law or monotonicity; forward classification and Theorem B refutation are sound",
+      "reason": "original Theorem A converse was false as stated; post-repair claim scopes converse to even part (1/2)dtheta (mu=(1/2)dtheta+nu, nu odd zero-barycentre); forward classification and Theorem B refutation sound",
       "target": "B2:01",
-      "witness": "mu=cos(3theta)dtheta: zero barycentre, segment integral 0 != length 5"
+      "witness": "mu=cos(3theta)dtheta: zero barycentre, segment integral 0 != length 5; now excluded by even-part condition"
     },
     {
       "classification": "pass",
@@ -2405,9 +2405,9 @@
     },
     {
       "classification": "needs_qualification",
-      "reason": "nonstandard status vocabulary (missing evidence, reported, formalization scope) outside mandated label set; external-source priority/novelty claims are search-bounded and raw sources absent from worktree; internally consistent with lane prior-art positions",
+      "reason": "external-source priority/novelty claims are search-bounded and raw sources absent from worktree; original audit found nonstandard status vocabulary, but integration normalized all 32 rows to canonical labels (descriptors moved to evidence) and reconciled the Adelic label; internally consistent with lane prior-art positions",
       "target": "source-audit",
-      "witness": "12 distinct non-label status strings; 32 rows"
+      "witness": "post-repair source ledger statuses canonical (21 proved/10 conjectural/1 refuted); external source claims remain worktree-underdetermined"
     }
   ],
   "owner": "round16-tensor-adv",
@@ -2568,22 +2568,7 @@
       {
         "file": "sources/round16_claims.tsv",
         "header_ok": true,
-        "nonstandard_status_labels": [
-          "formalization scope (source)",
-          "missing evidence",
-          "preprint claim (unverified)",
-          "proved (count and schema)",
-          "proved (derived from source and prior repo)",
-          "proved (internal prior lanes)",
-          "proved (prior sources)",
-          "proved (source audit)",
-          "proved (source scope)",
-          "proved (source statement)",
-          "proved (source)",
-          "proved (source; concurrent preprints)",
-          "refuted (prior sources)",
-          "reported (metadata audit)"
-        ],
+        "nonstandard_status_labels": [],
         "owners": [
           "round16-source-audit"
         ],
@@ -2594,20 +2579,9 @@
         "row_width_9": true,
         "schema_ok": true,
         "status_labels": [
-          "formalization scope (source)",
-          "missing evidence",
-          "preprint claim (unverified)",
-          "proved (count and schema)",
-          "proved (derived from source and prior repo)",
-          "proved (internal prior lanes)",
-          "proved (prior sources)",
-          "proved (source audit)",
-          "proved (source scope)",
-          "proved (source statement)",
-          "proved (source)",
-          "proved (source; concurrent preprints)",
-          "refuted (prior sources)",
-          "reported (metadata audit)"
+          "conjectural",
+          "proved",
+          "refuted"
         ]
       },
       {
@@ -2857,29 +2831,29 @@
       "ROUND16_BRIEF.md": "275398f48828ac84a62ff0148344c60368195f508213ab8607a32fdef562b5fc",
       "context.md": "0f65cde1bb6e03507365d0d3280b4952fa0fe87fb9ee6d2af651e0cc60f36a43",
       "experiments/round16_adv/__init__.py": "6596db46a49d3a925ef3d325bca74872d0a93ae954794bd52efdfc67e6b9ce58",
-      "experiments/round16_adv/claims.tsv": "e530350129be7399f0a4dc7402397d4586f732f9fd30d72cfccb773838841804",
-      "experiments/round16_adv/core.py": "943db62025180e0b23ea44825c946879847ca2d2f585990639788df17ea664c6",
-      "experiments/round16_adv/notes.md": "00220c5224258922a4984b8098af6204b1fbe97b5fc0eada7b834a66e95c390d",
+      "experiments/round16_adv/claims.tsv": "f7d511fb1c7b3a689b18db69ab2ca6423e0bac6e580ad48aa3d7e9362a043bbb",
+      "experiments/round16_adv/core.py": "fa38641a22108dfe6ffe5ac67f4931e795ec7a5d38b83d812bb7ece2d17c4922",
+      "experiments/round16_adv/notes.md": "f4b638a5e905c299c5eefc1301e703ff0cbd78b9daf5ba503bd46a20c5274813",
       "experiments/round16_adv/run_all.py": "0f9153b8e7e0c4b38fa30fd4ed331b15ff231f35758293a3dcb7807f8de7e78e",
       "experiments/round16_arithmetic_geom/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "experiments/round16_arithmetic_geom/claims.tsv": "34170dbf103b99344cdc35ef5c567c7986d4357002e007c5cf06c8b2d1883437",
-      "experiments/round16_arithmetic_geom/core.py": "c37a203e387b9f530c1d7bd2c97b7d2b5bb181b0fe5e9aaf4660115637d5c6de",
-      "experiments/round16_arithmetic_geom/data/results.json": "d892599ad78f1793729d57606146477717c211b80459c309a90e5541ae86d58c",
-      "experiments/round16_arithmetic_geom/manifest.json": "0784fb9133cadb018c405ad2fcb02e2ee2238dfb945f9f596af579515830e65a",
-      "experiments/round16_arithmetic_geom/notes.md": "79e5f91f29ad89a82d6d1124bcc49306871e67333b5808092fee768238529569",
-      "experiments/round16_arithmetic_geom/run_all.py": "a75f4a8afe9b0595654bd69370b7e45f54aa5609627998ad28c628b96a0ab8b5",
+      "experiments/round16_arithmetic_geom/claims.tsv": "c08b8946723f0faf6733cc464586d2053cc97fe70ae3922d56af63a13191aedd",
+      "experiments/round16_arithmetic_geom/core.py": "8638b9017ed15f080487a91cede3d003ad9ad140f6feaa7197504a99164699f0",
+      "experiments/round16_arithmetic_geom/data/results.json": "ac39cc1af919ef9b66ecaecf43229965bc496c9d1cdeeb361a6248ddfde340b5",
+      "experiments/round16_arithmetic_geom/manifest.json": "e546f1573cd7eac98b5035e44229431f198b5b4b36ae8edbd85b8365e3e353b9",
+      "experiments/round16_arithmetic_geom/notes.md": "0eccccfcde8f4053f9f23a2f46c5c74b1bb84d08b03028dcc94953b42dca4187",
+      "experiments/round16_arithmetic_geom/run_all.py": "2eabbe80138e87aa8012638b07cb2e681d8bc6a39feaa5329ce9ca262d9da502",
       "experiments/round16_ca_lab/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "experiments/round16_ca_lab/claims.tsv": "46cd0cba2d0dc9d50ee3d61fe993e8ac543c4090c91201ebc46b6a407245104e",
+      "experiments/round16_ca_lab/claims.tsv": "ec5399ce7f221bed815e6c848362250d196504385c4ccefe3a89e922e38aa36a",
       "experiments/round16_ca_lab/core.py": "4845c52b8b5ec5166c7ad5f94d1715d3739d1f24bdaca063a30be5d466a71998",
-      "experiments/round16_ca_lab/data/results.json": "35b583aae435ef4382fe6bca343620a61368e5f7fd3904c1486ac1daa29a8508",
-      "experiments/round16_ca_lab/manifest.json": "6028eccb20e1c27fac4f5cfbe2325ad6a731cc9d6061436fceba0e755a2bf8b5",
-      "experiments/round16_ca_lab/notes.md": "ea51ff79a0a4d428075d32be04b5ff83e4957f1bff160cddc956f62e3de0d158",
+      "experiments/round16_ca_lab/data/results.json": "9247ee0cf61e099cfa45dcf4735154de960d774beac8f75eb57f77789283a58b",
+      "experiments/round16_ca_lab/manifest.json": "efbe996c2d1f110c841be1f7834946b581092df3fee2858447c2b9b68928d7d0",
+      "experiments/round16_ca_lab/notes.md": "1eaac992e922878a694663952073a90a3d94123ad83098a0ad297ace07d297c4",
       "experiments/round16_ca_lab/run_all.py": "62907b58c0c92c044fc47f177c0a2e31d41b63ce129ec15409fcee9260c0c356",
       "experiments/round16_competitive_discovery/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "experiments/round16_competitive_discovery/claims.tsv": "d17bfaf8532ab3e73830a9852b0f3e3996ad782925791120642a38afa3ef6de9",
       "experiments/round16_competitive_discovery/core.py": "674d73d060e9681e03ea8931c72c23ba03d3668af44120a60ab6faeca9fc2e2d",
-      "experiments/round16_competitive_discovery/data/results.json": "333f6bc17184b02f0bff0b12b5588f24f3cd4c85f31db6584daa13aab0226e0a",
-      "experiments/round16_competitive_discovery/manifest.json": "591b1d8c3f812680fb08dc0ad33b6fe6c0be1e2e49115e7dd8be096f6eff6c0a",
+      "experiments/round16_competitive_discovery/data/results.json": "da8c3b947f987fcbb1def8f5030db09629b6a57980527de6b58feba04f12f003",
+      "experiments/round16_competitive_discovery/manifest.json": "887071da404a09e4f30d4a6f25aeee4adbeebb9077ee4562f48f9a9d31337b1d",
       "experiments/round16_competitive_discovery/notes.md": "9ec97bb67aaf4ab4b4e625721ffd17906f39c32bda81b49c427632b65785d0e3",
       "experiments/round16_competitive_discovery/run_all.py": "26a784a8d577c99fcc0a68b1e071fa225cb5c15a78e06317c98fdd8916e50a15",
       "experiments/round16_euclidean_chart/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -2890,24 +2864,24 @@
       "experiments/round16_euclidean_chart/notes.md": "c8dff4eaebd0d0219ba6931b9b3bef94de2a6bd1a11647b153e28c35aef9401d",
       "experiments/round16_euclidean_chart/run_all.py": "f5b0bbb09d6b87df354ef9420a5fe2cacf9caa390675164a29fe0ba479e2c7a0",
       "experiments/round16_invariants/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "experiments/round16_invariants/claims.tsv": "2b4228a622cdfd4a489ce2d0e96cb4abbd320e7e39adc1b734c83eff3dce41d5",
-      "experiments/round16_invariants/core.py": "f4a491b280b1c19950c26275efb28a70237098905b1b2c46c971be0fe3d2784a",
-      "experiments/round16_invariants/data/results.json": "4178679a3268ba254b687444275de5879f62ad8cbcbecd4ef5c804b1381f4918",
-      "experiments/round16_invariants/manifest.json": "516fa069f518d495b43983c15139d6118cda15ee4adea69eb80128f9d6e1d63f",
-      "experiments/round16_invariants/notes.md": "3dccf87081bb363c36d8dc88f2df81820128e5bafdca15e3dfd4bda516a4874b",
-      "experiments/round16_invariants/run_all.py": "74e98839d23c6bee75f4fcc23c06692a5bee47388acd336981f33aec7656c563",
+      "experiments/round16_invariants/claims.tsv": "df80066567b165e8dc988d6f810a7d673d77c8ec03ea898bc5563c15c8a709c1",
+      "experiments/round16_invariants/core.py": "da63feecfcbf3e79c66a671fec6fbe1ce78bb004798fcce8bb2a30ce875d67f0",
+      "experiments/round16_invariants/data/results.json": "cebbf2e5d825816673575681ab468f826fcacb88b9a781979992fa252b019ba4",
+      "experiments/round16_invariants/manifest.json": "5edcef29c4d5774b9c4dbc1bf975fc86ad454f3d6ffc8505999154a058f0de32",
+      "experiments/round16_invariants/notes.md": "f437ced65067569f9dc9a2b296b32a80b52f69673b50b53fbdd079a8e5a2acc4",
+      "experiments/round16_invariants/run_all.py": "b95ba0632816656a5c0606bdb1552c23ae730c3af8db73193d89aafc188a38d7",
       "experiments/round16_inverse/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "experiments/round16_inverse/claims.tsv": "39a65bcce34e2f700eaee2a9355d0eb01855304ceea34f7040761a81757639b9",
+      "experiments/round16_inverse/claims.tsv": "4fdc690b86140b1b8349f4edc94d0fdc04dff17da9b7b76ec29b65f076c82ada",
       "experiments/round16_inverse/core.py": "485029a7e770ae8aadc16b1f8b5e1a3870d88b2e9b556a70a007be5b1c8fb5e4",
-      "experiments/round16_inverse/data/results.json": "41c62b4ac0530c922a4e4b3e94b862c2d2b4641aadcfd722a6be38548fd84da8",
-      "experiments/round16_inverse/manifest.json": "9bfc201ce43ba544429a208c0633b685334c38ab05daa30d3327f7a7863c5212",
+      "experiments/round16_inverse/data/results.json": "6d364b66dd2162c42831982c719ab73b2120910f876b5763c38cf4ce4f225ac1",
+      "experiments/round16_inverse/manifest.json": "76bab36bf67170c263e4a8ed22e739633da4064b500d63a1d1897bdd94dd2aa6",
       "experiments/round16_inverse/notes.md": "447a8c6649d4b97120373db4ff8b3292d2ed8d3bdd53f86e5b24e7174a7adf81",
       "experiments/round16_inverse/run_all.py": "c0d533c0627bf888cdc1ad8d445950a0497968b7e67992382da6c4c9f36c4767",
       "experiments/round16_separations/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "experiments/round16_separations/claims.tsv": "00933134c73bfea77577010b24a1e1b1d013810a22347a5e186e95ddda32c150",
       "experiments/round16_separations/core.py": "8b5f7cc0e7cc9370d063a1d123e6fffaf10e38ecf970d7e6dcff5ab5bb0bb5bf",
-      "experiments/round16_separations/data/results.json": "a8d170df67f494982f021c4add6b0f341101fb995ced6e74345949a79266f381",
-      "experiments/round16_separations/manifest.json": "a618e673c5cba88e4b48aa8da33d9b6b27afa504a8b29c7c67862d7b1623f5ca",
+      "experiments/round16_separations/data/results.json": "127b89b845f73b2d9c6f8ab8899473525838521b6907e7e619cf17d27cee87ab",
+      "experiments/round16_separations/manifest.json": "90f82142df349e2962dd91dc8f12d278489d209ab5456c07f161071e2a6768a7",
       "experiments/round16_separations/notes.md": "a0f13abb0108e91e53bc6ee15928addd4ced77705c971c9dc4df539354aaedb5",
       "experiments/round16_separations/run_all.py": "322fb16363f35e8e3ef20fe6e5e775e2e49a73bd1612d058fe8ec452f678ead1",
       "experiments/round16_tensor_foundations/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -2920,10 +2894,10 @@
       "proofs/lean/Round16.lean": "43d038d5782275835a0f24537b0158a9eff44d5cac1867ea30bf63cfeb01bb75",
       "proofs/lean/round16/claims.tsv": "ce0444efaeb2cb2e3e77f6caacc9adaf315c2bfa51e71dc4be7f808870fe9624",
       "proofs/lean/round16/notes.md": "afe4dfedb2ccaed0894c3e0051d67592ac188f193fb10f85dc73ef3688815104",
-      "sources/round16_claims.tsv": "c097ca9c965e1ce120e8e4304e6617bd53ca898dcfe66456a160fe64dce005e8",
-      "sources/round16_findings.md": "baa203ac2e7e6c2c94df4659f616e0316a0999e634e55e63d2e678bfe307425e",
+      "sources/round16_claims.tsv": "2ff2b8992e88c4a4d2f868738f0ac1c67e11cdfd0138a8f40cd5c50133f3f1b6",
+      "sources/round16_findings.md": "7bd2e621916492815775c58ff546dc47ee26edae38eedf3722278c96c8c9af96",
       "sources/round16_sources.md": "35297d93007f2fc16d7ee6d48c417394a856c88137b8b61d4ef620dc8bbf5473",
-      "tests/test_round16_adv.py": "03df2a0f010694ee7dca1efd73cb8cc713cb2f46ad2f70b6a2cd518f5014ace1",
+      "tests/test_round16_adv.py": "09c9595fe62502f22511dedef5edb86af232cfc8e9220112b2736b0d1b7564c7",
       "tests/test_round16_lean.py": "41d8eeff30d84b58e3a046ae27d4317d274136c3a7bab10715a669d1b8a6671b"
     },
     "target_lane_ast_audit": [
@@ -3605,7 +3579,7 @@
         "discrepancies": [
           "Q and Z[i]/function-field target rows internally exact; independent Q product formula checked"
         ],
-        "field_checks": 28,
+        "field_checks": 29,
         "lane": "round16_arithmetic_geom",
         "source_file": "experiments/round16_arithmetic_geom/claims.tsv",
         "verdict": "replicated",
@@ -3711,14 +3685,13 @@
         "claim_id": "C15",
         "declared_status": "conjectural",
         "discrepancies": [
-          "open question (i) persistence of unit Smith factors across all rings/times is refuted by B1-11 witness for nonlinear ECA",
-          "linear/additive CA case is proved: every binary linear code flattening has SNF all ones"
+          "original C15 open persistence question (i) was refuted by B1-11 witness for nonlinear ECA (Rule22 N=4,T=2 SNF [1^8,2], rank_Q=9 vs GF2=8); integration updated C15 to record this resolved negative and the all-ones linear-code SNF proof; parts (ii)-(iv) remain open"
         ],
         "field_checks": 9,
         "lane": "round16_arithmetic_geom",
         "source_file": "experiments/round16_arithmetic_geom/claims.tsv",
-        "verdict": "refuted",
-        "witness": "ring rule22 N=4 T=2 dense flattening SNF=[1,1,1,1,1,1,1,1,2]"
+        "verdict": "replicated_with_qualification",
+        "witness": "ring rule22 N=4 T=2 dense flattening SNF=[1,1,1,1,1,1,1,1,2]; linear-code all-ones SNF proved"
       },
       {
         "claim_id": "B1-01",
@@ -3909,13 +3882,13 @@
         "claim_id": "01",
         "declared_status": "proved",
         "discrepancies": [
-          "Theorem A forward classification is sound, but the stated converse is false: arbitrary signed zero-barycentre measures do not satisfy segment law/monotonicity"
+          "original Theorem A converse was false as stated (arbitrary signed zero-barycentre measures fail segment law); integration repaired claim/notes/theorem statement so converse requires even part mu_e=(1/2)dtheta, equivalently mu=(1/2)dtheta+nu with nu odd zero-barycentre; forward classification and f_eps refutation sound"
         ],
         "field_checks": 3,
         "lane": "round16_invariants",
         "source_file": "experiments/round16_invariants/claims.tsv",
         "verdict": "replicated_with_qualification",
-        "witness": "mu=cos(3theta)dtheta has zero barycentre but f(segment)=0 != length 5"
+        "witness": "mu=cos(3theta)dtheta has zero barycentre but f(segment)=0 != length 5; post-repair claim scopes converse correctly"
       },
       {
         "claim_id": "02",
@@ -4715,7 +4688,7 @@
       },
       {
         "claim_id": "SA01",
-        "declared_status": "proved (source)",
+        "declared_status": "proved",
         "discrepancies": [
           "primary-source/priority claim relies on external fetched documents not present in worktree; only internal consistency with merged lanes checked"
         ],
@@ -4727,7 +4700,7 @@
       },
       {
         "claim_id": "SA02",
-        "declared_status": "proved (source)",
+        "declared_status": "proved",
         "discrepancies": [
           "primary-source/priority claim relies on external fetched documents not present in worktree; only internal consistency with merged lanes checked"
         ],
@@ -4739,7 +4712,7 @@
       },
       {
         "claim_id": "SA03",
-        "declared_status": "missing evidence",
+        "declared_status": "conjectural",
         "discrepancies": [
           "primary-source/priority claim relies on external fetched documents not present in worktree; only internal consistency with merged lanes checked"
         ],
@@ -4751,7 +4724,7 @@
       },
       {
         "claim_id": "SA04",
-        "declared_status": "proved (source scope)",
+        "declared_status": "proved",
         "discrepancies": [
           "primary-source/priority claim relies on external fetched documents not present in worktree; only internal consistency with merged lanes checked"
         ],
@@ -4763,7 +4736,7 @@
       },
       {
         "claim_id": "SA05",
-        "declared_status": "proved (source scope)",
+        "declared_status": "proved",
         "discrepancies": [
           "primary-source/priority claim relies on external fetched documents not present in worktree; only internal consistency with merged lanes checked"
         ],
@@ -4775,7 +4748,7 @@
       },
       {
         "claim_id": "SA06",
-        "declared_status": "formalization scope (source)",
+        "declared_status": "proved",
         "discrepancies": [
           "primary-source/priority claim relies on external fetched documents not present in worktree; only internal consistency with merged lanes checked"
         ],
@@ -4787,7 +4760,7 @@
       },
       {
         "claim_id": "SA07",
-        "declared_status": "proved (source statement)",
+        "declared_status": "proved",
         "discrepancies": [
           "primary-source/priority claim relies on external fetched documents not present in worktree; only internal consistency with merged lanes checked"
         ],
@@ -4799,7 +4772,7 @@
       },
       {
         "claim_id": "SA08",
-        "declared_status": "proved (source statement)",
+        "declared_status": "proved",
         "discrepancies": [
           "primary-source/priority claim relies on external fetched documents not present in worktree; only internal consistency with merged lanes checked"
         ],
@@ -4811,7 +4784,7 @@
       },
       {
         "claim_id": "SA09",
-        "declared_status": "missing evidence",
+        "declared_status": "conjectural",
         "discrepancies": [
           "primary-source/priority claim relies on external fetched documents not present in worktree; only internal consistency with merged lanes checked"
         ],
@@ -4823,7 +4796,7 @@
       },
       {
         "claim_id": "SA10",
-        "declared_status": "refuted (prior sources)",
+        "declared_status": "refuted",
         "discrepancies": [
           "priority of mean-width diversity cited consistently by B2/B4/B5 and source audit; external BT documents not re-fetched here"
         ],
@@ -4835,7 +4808,7 @@
       },
       {
         "claim_id": "SA11",
-        "declared_status": "proved (derived from source and prior repo)",
+        "declared_status": "proved",
         "discrepancies": [
           "normal-form Euclidean price identity independently verified; source theorem conditional"
         ],
@@ -4847,7 +4820,7 @@
       },
       {
         "claim_id": "SA12",
-        "declared_status": "proved (source statement)",
+        "declared_status": "proved",
         "discrepancies": [
           "primary-source/priority claim relies on external fetched documents not present in worktree; only internal consistency with merged lanes checked"
         ],
@@ -4859,7 +4832,7 @@
       },
       {
         "claim_id": "SA13",
-        "declared_status": "proved (prior sources)",
+        "declared_status": "proved",
         "discrepancies": [
           "primary-source/priority claim relies on external fetched documents not present in worktree; only internal consistency with merged lanes checked"
         ],
@@ -4871,7 +4844,7 @@
       },
       {
         "claim_id": "SA14",
-        "declared_status": "proved (prior sources)",
+        "declared_status": "proved",
         "discrepancies": [
           "primary-source/priority claim relies on external fetched documents not present in worktree; only internal consistency with merged lanes checked"
         ],
@@ -4883,7 +4856,7 @@
       },
       {
         "claim_id": "SA15",
-        "declared_status": "proved (prior sources)",
+        "declared_status": "proved",
         "discrepancies": [
           "primary-source/priority claim relies on external fetched documents not present in worktree; only internal consistency with merged lanes checked"
         ],
@@ -4895,7 +4868,7 @@
       },
       {
         "claim_id": "SA16",
-        "declared_status": "proved (source; concurrent preprints)",
+        "declared_status": "proved",
         "discrepancies": [
           "primary-source/priority claim relies on external fetched documents not present in worktree; only internal consistency with merged lanes checked"
         ],
@@ -4907,7 +4880,7 @@
       },
       {
         "claim_id": "SA17",
-        "declared_status": "proved (source)",
+        "declared_status": "proved",
         "discrepancies": [
           "primary-source/priority claim relies on external fetched documents not present in worktree; only internal consistency with merged lanes checked"
         ],
@@ -4919,7 +4892,7 @@
       },
       {
         "claim_id": "SA18",
-        "declared_status": "preprint claim (unverified)",
+        "declared_status": "conjectural",
         "discrepancies": [
           "primary-source/priority claim relies on external fetched documents not present in worktree; only internal consistency with merged lanes checked"
         ],
@@ -4931,7 +4904,7 @@
       },
       {
         "claim_id": "SA19",
-        "declared_status": "preprint claim (unverified)",
+        "declared_status": "conjectural",
         "discrepancies": [
           "primary-source/priority claim relies on external fetched documents not present in worktree; only internal consistency with merged lanes checked"
         ],
@@ -4943,7 +4916,7 @@
       },
       {
         "claim_id": "SA20",
-        "declared_status": "proved (prior sources)",
+        "declared_status": "proved",
         "discrepancies": [
           "primary-source/priority claim relies on external fetched documents not present in worktree; only internal consistency with merged lanes checked"
         ],
@@ -4955,7 +4928,7 @@
       },
       {
         "claim_id": "SA21",
-        "declared_status": "missing evidence",
+        "declared_status": "conjectural",
         "discrepancies": [
           "absence of archimedean/divisibility model consistent with A4 audit; nonlinear ECA does show place-dependent flattening ranks (B1-11), so wording must stay scoped to mixed two-error model"
         ],
@@ -4967,7 +4940,7 @@
       },
       {
         "claim_id": "SA22",
-        "declared_status": "proved (prior sources)",
+        "declared_status": "proved",
         "discrepancies": [
           "primary-source/priority claim relies on external fetched documents not present in worktree; only internal consistency with merged lanes checked"
         ],
@@ -4979,7 +4952,7 @@
       },
       {
         "claim_id": "SA23",
-        "declared_status": "proved (internal prior lanes)",
+        "declared_status": "proved",
         "discrepancies": [
           "prior repo calibration facts (Rule 90/102 equal party ranks, g differs) independently reproduced"
         ],
@@ -4991,7 +4964,7 @@
       },
       {
         "claim_id": "SA24",
-        "declared_status": "proved (prior sources)",
+        "declared_status": "proved",
         "discrepancies": [
           "primary-source/priority claim relies on external fetched documents not present in worktree; only internal consistency with merged lanes checked"
         ],
@@ -5003,7 +4976,7 @@
       },
       {
         "claim_id": "SA25",
-        "declared_status": "missing evidence",
+        "declared_status": "conjectural",
         "discrepancies": [
           "no operational bridge statement consistent with all merged lane scope statements; not independently decidable"
         ],
@@ -5015,7 +4988,7 @@
       },
       {
         "claim_id": "SA26",
-        "declared_status": "missing evidence",
+        "declared_status": "conjectural",
         "discrepancies": [
           "primary-source/priority claim relies on external fetched documents not present in worktree; only internal consistency with merged lanes checked"
         ],
@@ -5027,7 +5000,7 @@
       },
       {
         "claim_id": "SA27",
-        "declared_status": "missing evidence",
+        "declared_status": "conjectural",
         "discrepancies": [
           "primary-source/priority claim relies on external fetched documents not present in worktree; only internal consistency with merged lanes checked"
         ],
@@ -5039,7 +5012,7 @@
       },
       {
         "claim_id": "SA28",
-        "declared_status": "missing evidence",
+        "declared_status": "conjectural",
         "discrepancies": [
           "primary-source/priority claim relies on external fetched documents not present in worktree; only internal consistency with merged lanes checked"
         ],
@@ -5051,7 +5024,7 @@
       },
       {
         "claim_id": "SA29",
-        "declared_status": "proved (source)",
+        "declared_status": "proved",
         "discrepancies": [
           "priority/attribution caveat consistent with lanes' own prior-art positioning; external documents not present"
         ],
@@ -5063,7 +5036,7 @@
       },
       {
         "claim_id": "SA30",
-        "declared_status": "reported (metadata audit)",
+        "declared_status": "conjectural",
         "discrepancies": [
           "primary-source/priority claim relies on external fetched documents not present in worktree; only internal consistency with merged lanes checked"
         ],
@@ -5075,7 +5048,7 @@
       },
       {
         "claim_id": "SA31",
-        "declared_status": "proved (source audit)",
+        "declared_status": "proved",
         "discrepancies": [
           "primary-source/priority claim relies on external fetched documents not present in worktree; only internal consistency with merged lanes checked"
         ],
@@ -5087,7 +5060,7 @@
       },
       {
         "claim_id": "SA32",
-        "declared_status": "proved (count and schema)",
+        "declared_status": "proved",
         "discrepancies": [
           "primary-source/priority claim relies on external fetched documents not present in worktree; only internal consistency with merged lanes checked"
         ],
@@ -5112,11 +5085,10 @@
         "round16_arithmetic_geom": {
           "claims": 15,
           "discrepancies_count": 15,
-          "field_checks_total": 58438,
+          "field_checks_total": 58439,
           "verdict_counts": {
-            "refuted": 1,
             "replicated": 8,
-            "replicated_with_qualification": 2,
+            "replicated_with_qualification": 3,
             "underdetermined": 4
           }
         },
@@ -5200,9 +5172,9 @@
       },
       "total_claims": 173,
       "verdict_counts": {
-        "refuted": 2,
+        "refuted": 1,
         "replicated": 85,
-        "replicated_with_qualification": 47,
+        "replicated_with_qualification": 48,
         "underdetermined": 39
       }
     },

@@ -5,6 +5,9 @@ Each ``tests/test_*.py`` file runs in its own pytest process, up to
 ``--jobs`` concurrent processes.  The Lean checker files (``*_lean.py``) are
 grouped into a single sequential process because each invokes ``lake`` in
 ``proofs/lean``; running them concurrently could race on build artifacts.
+The Round-16 test files are likewise grouped sequentially because several
+lanes invoke ``run_all`` and rewrite committed ``data/results.json`` files
+while the adversarial audit lanes hash those files for provenance.
 
 Usage:
     python3 tools/run_tests_parallel.py [--jobs N] [test-file ...]
@@ -96,11 +99,15 @@ def main(argv: list[str] | None = None) -> int:
         return 2
 
     lean_files = [f for f in files if Path(f).name.endswith("_lean.py")]
-    other_files = [f for f in files if f not in set(lean_files)]
+    round16_files = [f for f in files if Path(f).name.startswith("test_round16_") and not Path(f).name.endswith("_lean.py")]
+    grouped = set(lean_files) | set(round16_files)
+    other_files = [f for f in files if f not in grouped]
 
     work: list[list[str]] = []
     if lean_files:
         work.append(lean_files)
+    if round16_files:
+        work.append(round16_files)
     work.extend([f] for f in other_files)
 
     t0 = time.time()
@@ -111,7 +118,7 @@ def main(argv: list[str] | None = None) -> int:
             res = fut.result()
             results.append(res)
             passed, failed, errors = res["counts"]
-            label = res["files"][0] if len(res["files"]) == 1 else f"{len(res['files'])} lean test files"
+            label = res["files"][0] if len(res["files"]) == 1 else f"{len(res['files'])} grouped test files"
             if res["rc"] == 0:
                 print(
                     f"ok   {label} ({passed} passed, {res['secs']:.1f}s)",

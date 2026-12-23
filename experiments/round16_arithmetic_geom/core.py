@@ -1571,7 +1571,7 @@ def build_results() -> Dict[str, object]:
             item["identity"],
             f"total={item['total']}",
         )
-    zi_examples = [product_formula_Zi(a, b) for a, b in ((1, 1), (2, 1), (1, 2), (3, 2), (2, -1), (4, 0))]
+    zi_examples = [product_formula_Zi(a, b) for a, b in ((1, 1), (2, 1), (1, 2), (3, 2), (2, -1), (4, 0), (3, 0))]
     for item in zi_examples:
         log.check(
             f"product_formula_Zi_{item['x']}",

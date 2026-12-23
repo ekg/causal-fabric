@@ -150,14 +150,17 @@ def test_fourier_abs_cos_table(results):
     tbl = results["fourier_abs_cos"]
     assert tbl["n_max"] == 16
     assert tbl["all_positive_even_nonzero"] is True
-    assert tbl["all_odd_zero"] is True
+    assert tbl["all_odd_zero"] is False
+    assert tbl["odd_ge_3_zero"] is True
     rows = {r["n"]: r for r in tbl["rows"]}
     assert rows[0]["I_n"] == "2"
     # I_2 = 2/3, I_4 = -2/15, I_6 = 2/35
     assert rows[2]["I_n"] == "2/3"
     assert rows[4]["I_n"] == "-2/15"
     assert rows[6]["I_n"] == "2/35"
-    for n in (1, 3, 5, 7):
+    assert rows[1]["I_n"] == "pi/2"
+    assert rows[1]["nonzero"] is True
+    for n in (3, 5, 7):
         assert rows[n]["I_n"] == "0"
     # closed-form cross-check against direct Fraction formula
     for k in range(1, 8):

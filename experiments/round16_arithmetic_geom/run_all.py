@@ -54,7 +54,7 @@ PARAMETERS_AND_CAPS = {
     "group_average": {"d": 2},
     "product_formula": {
         "Q_examples": 5,
-        "Zi_examples": 6,
+        "Zi_examples": 7,
         "function_field_examples": 6,
     },
     "smith_adelic_matrices": {"matrices": 10, "lambda_values": [1, 2, 3, 4]},

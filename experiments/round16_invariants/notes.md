@@ -38,8 +38,13 @@ both positive results and rigorous obstructions.
 3. **Fourier certificate of the even part (Theorem C, proved).** The even
    Fourier coefficients of `|cos θ|` are all nonzero rationals:
    `I_{2k} = (-1)^{k-1} 2/(4k²-1)` for `k ≥ 1` (`I_0 = 2`), while odd
-   coefficients vanish; hence the cosine transform is injective on finite even
+   coefficients `I_n = 0` for odd `n ≥ 3` and `I_1 = π/2 ≠ 0`; the
+   zero-barycentre condition `∫u dμ = 0` (not `|cos|`) removes the first odd
+   harmonic, and hence the cosine transform is injective on finite even
    signed measures and the segment law pins the even part to `(1/2)dθ`.
+   (Audit correction R09: the original claim wrote `I_n=0` for all odd `n`,
+   which is false at `n=1`; the even-part proof and Theorem A are unaffected
+   because zero barycentre supplies the `n=1` condition independently.)
 4. **Restriction-preorder obstructions from cut spectra (Theorem D and Lemma
    E, proved).** Party-cut flattening ranks are not complete for exact
    restriction (W-state vs GHZ, profiles `(2,2,2)`); even full party-cut
@@ -129,7 +134,13 @@ barycentre `∫ u dμ(u) = 0` such that
 f(K) = ∫_{S¹} h_K(u) dμ(u)     for every compact convex K.
 ```
 
-Conversely every signed Radon measure with zero barycentre defines such an `f`.
+Conversely every signed Radon measure with zero barycentre **and** even part
+`mu_e=(1/2)dtheta` (equivalently `mu=(1/2)dtheta+nu` with `nu` odd
+zero-barycentre) defines such an `f`. Zero barycentre alone is insufficient:
+`mu=cos(3theta)dtheta` has zero barycentre but `f(segment)=0 != length`
+(segment `(0,0)-(3,4)` has length 5), since `h_segment` is even up to the
+linear midpoint term; this audit counterexample is preserved as a scope
+qualification, not a refutation of the forward classification.
 Moreover:
 
 1. The even part `μ_e = (μ + μ̃)/2` (where `μ̃` is the pushforward under
@@ -328,16 +339,18 @@ the odd freedom (Theorem B). ∎
 For `I_n = ∫_{-π/2}^{π/2} cos t cos(nt) dt`:
 
 ```
-I_0 = 2,   I_{2k} = (-1)^{k-1} · 2/(4k²-1),   I_{2k+1} = 0.
+I_0 = 2,   I_{2k} = (-1)^{k-1} · 2/(4k²-1),   I_1 = π/2,   I_{2k+1} = 0 (k ≥ 1).
 ```
 
 Proof: `cos t cos(nt) = (cos((n+1)t)+cos((n−1)t))/2`; the antiderivative is
 `sin((n+1)t)/(2(n+1)) + sin((n−1)t)/(2(n−1))`; evaluating at `±π/2` uses
 `sin(mπ/2) ∈ {0,±1}` depending on `m mod 4`, giving the closed form for even
-`n`, and `0` for odd `n` (`n=0` directly gives 2). In particular every even
-positive harmonic coefficient is nonzero, which is the injectivity statement
-used in Step 4. `results.json: fourier_abs_cos` records exact rows for
-`n ≤ 16` (`all_positive_even_nonzero=true`, `all_odd_zero=true`).
+`n`, `I_1 = ∫ cos² = π/2` at `n=1`, and `0` for odd `n ≥ 3` (`n=0` directly
+gives 2). In particular every even positive harmonic coefficient is nonzero,
+which is the injectivity statement used in Step 4; the `n=1` zero is supplied
+by the zero-barycentre hypothesis, not by `|cos|`. `results.json:
+fourier_abs_cos` records exact rows for `n ≤ 16` (`all_positive_even_nonzero=true`,
+`all_odd_zero=false`, `odd_ge_3_zero=true`, row `n=1` symbolic `pi/2`).
 
 *Proof detail for injectivity*: if an even finite signed measure `η` has
 `∫|cos(θ−φ)|dη(θ)=0` for all `φ`, then its Fourier coefficients satisfy

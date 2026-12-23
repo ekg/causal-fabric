@@ -2708,12 +2708,12 @@ def arithmetic_audit(log: AuditLog, target_results: Dict[str, Dict[str, object]]
     log.check("product_formula_Q_target_data", tq_ok, f"rows={len(tq)}", claims=["A4:06"], weight=len(tq))
     # target Z[i] rows arithmetic
     tzi = target_results["round16_arithmetic_geom"].get("product_formula_Zi", [])
-    zi_ok = len(tzi) == 6 and all(
+    zi_ok = len(tzi) == 7 and all(
         F(r["arch_sq"]) * F(r["finite_sq_product"]) == 1
         and abs(int(r["x"][0]) ** 2 + int(r["x"][1]) ** 2) == int(r["norm"]) == int(F(r["arch_sq"]))
         for r in tzi
-    )
-    log.check("product_formula_Zi_target_data", zi_ok, f"rows={len(tzi)}", claims=["A4:06"], weight=len(tzi))
+    ) and any(any(p.get("kind") == "inert" for p in r.get("places", [])) for r in tzi)
+    log.check("product_formula_Zi_target_data", zi_ok, f"rows={len(tzi)}; inert_present={any(any(p.get('kind') == 'inert' for p in r.get('places', [])) for r in tzi)}", claims=["A4:06"], weight=len(tzi))
     # function field F2(z) product formula from target data
     tff = target_results["round16_arithmetic_geom"].get("function_field_product_formula", {})
     ff_rows = tff.get("examples", [])
@@ -3607,10 +3607,9 @@ def build_verdict_ledger(log: AuditLog) -> Dict[str, object]:
     ov("round16_arithmetic_geom", "C14", "replicated_with_qualification",
        ["bounded atlas statement true, but nonlinear ECA place-dependent ranks do occur beyond caps (B1-11); no-place-gap cannot be general"],
        "ring rule22 N=4 T=2 SNF=[1^8,2], rank_Q=9 rank_GF2=8")
-    ov("round16_arithmetic_geom", "C15", "refuted",
-       ["open question (i) persistence of unit Smith factors across all rings/times is refuted by B1-11 witness for nonlinear ECA",
-        "linear/additive CA case is proved: every binary linear code flattening has SNF all ones"],
-       "ring rule22 N=4 T=2 dense flattening SNF=[1,1,1,1,1,1,1,1,2]")
+    ov("round16_arithmetic_geom", "C15", "replicated_with_qualification",
+       ["original C15 open persistence question (i) was refuted by B1-11 witness for nonlinear ECA (Rule22 N=4,T=2 SNF [1^8,2], rank_Q=9 vs GF2=8); integration updated C15 to record this resolved negative and the all-ones linear-code SNF proof; parts (ii)-(iv) remain open"],
+       "ring rule22 N=4 T=2 dense flattening SNF=[1,1,1,1,1,1,1,1,2]; linear-code all-ones SNF proved")
 
     # B1
     ov("round16_ca_lab", "B1-01", "replicated_with_qualification",
@@ -3631,8 +3630,8 @@ def build_verdict_ledger(log: AuditLog) -> Dict[str, object]:
 
     # B2
     ov("round16_invariants", "01", "replicated_with_qualification",
-       ["Theorem A forward classification is sound, but the stated converse is false: arbitrary signed zero-barycentre measures do not satisfy segment law/monotonicity"],
-       "mu=cos(3theta)dtheta has zero barycentre but f(segment)=0 != length 5")
+       ["original Theorem A converse was false as stated (arbitrary signed zero-barycentre measures fail segment law); integration repaired claim/notes/theorem statement so converse requires even part mu_e=(1/2)dtheta, equivalently mu=(1/2)dtheta+nu with nu odd zero-barycentre; forward classification and f_eps refutation sound"],
+       "mu=cos(3theta)dtheta has zero barycentre but f(segment)=0 != length 5; post-repair claim scopes converse correctly")
     ov("round16_invariants", "07", "replicated", ["rank-profile rigidity proof audited; no independent exact example maps re-run"], "")
     ov("round16_invariants", "14", "underdetermined",
        ["Conjecture F remains open; audit confirms reduction and finite orientation nonzero checks only"], "")
@@ -3773,8 +3772,8 @@ def no_substitution_audit(log: AuditLog) -> List[dict]:
         {"target": "A4:C14", "classification": "needs_qualification",
          "reason": "bounded atlas negative result does not generalize: nonlinear ECA flattenings have place-dependent rank beyond caps",
          "witness": "ring Rule22 N=4 T=2 SNF=[1^8,2], rank_Q=9 vs rank_GF2=8; cone Rule110 T=2 rank_Q=5 vs rank_GF2=4"},
-        {"target": "A4:C15", "classification": "refuted",
-         "reason": "open persistence question (i) is answered negatively by B1-11 witness and merged-lane result",
+        {"target": "A4:C15", "classification": "needs_qualification",
+         "reason": "original open persistence question (i) answered negatively by B1-11 witness; integration updated C15 to record the resolved negative and linear-code all-ones SNF; parts (ii)-(iv) remain open",
          "witness": "same Rule22 SNF invariant factor 2"},
         {"target": "A4:C11", "classification": "needs_qualification",
          "reason": "finite prime membership is exhaustive only for p<=11; general rank law needs Alder-Strassen-type lower bound, not spelled out as independent proof",
@@ -3792,8 +3791,8 @@ def no_substitution_audit(log: AuditLog) -> List[dict]:
          "reason": "B1-12 screen counts double-count balanced bipartitions; B1-13 universal existence is conjectural with finite screens",
          "witness": "10496 = 256*41 vs unique 256*31=7936; 28 cone rules at T=2"},
         {"target": "B2:01", "classification": "needs_qualification",
-         "reason": "Theorem A converse is false as stated: arbitrary signed zero-barycentre measures do not satisfy segment law or monotonicity; forward classification and Theorem B refutation are sound",
-         "witness": "mu=cos(3theta)dtheta: zero barycentre, segment integral 0 != length 5"},
+         "reason": "original Theorem A converse was false as stated; post-repair claim scopes converse to even part (1/2)dtheta (mu=(1/2)dtheta+nu, nu odd zero-barycentre); forward classification and Theorem B refutation sound",
+         "witness": "mu=cos(3theta)dtheta: zero barycentre, segment integral 0 != length 5; now excluded by even-part condition"},
         {"target": "B2:14", "classification": "pass",
          "reason": "Conjecture F explicitly labelled conjectural; reduction and finite nonzero harmonics verified, not presented as proved",
          "witness": "odd harmonics C3..C11 all nonzero on 3-4-5 triangle"},
@@ -3825,8 +3824,8 @@ def no_substitution_audit(log: AuditLog) -> List[dict]:
          "reason": "Lean scope explicitly limited to declared finite/rational models; no sorry/admit; 45 public theorems; does not substitute for unformalized main preprint results",
          "witness": "test_round16_lean.py 3 passed; static 45 public/11 private"},
         {"target": "source-audit", "classification": "needs_qualification",
-         "reason": "nonstandard status vocabulary (missing evidence, reported, formalization scope) outside mandated label set; external-source priority/novelty claims are search-bounded and raw sources absent from worktree; internally consistent with lane prior-art positions",
-         "witness": "12 distinct non-label status strings; 32 rows"},
+         "reason": "external-source priority/novelty claims are search-bounded and raw sources absent from worktree; original audit found nonstandard status vocabulary, but integration normalized all 32 rows to canonical labels (descriptors moved to evidence) and reconciled the Adelic label; internally consistent with lane prior-art positions",
+         "witness": "post-repair source ledger statuses canonical (21 proved/10 conjectural/1 refuted); external source claims remain worktree-underdetermined"},
     ]
     for idx, item in enumerate(items):
         log.check(f"no_substitution_{idx}", item["classification"] in ("pass", "needs_qualification", "refuted", "underdetermined"),

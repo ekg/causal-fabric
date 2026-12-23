@@ -244,3 +244,13 @@ laboratory; complete/correct Round 16 first.
   3 historical not_established/1 historical partially_refuted/0; all fixed
   post-audit). Final quick: 3114 tests/246 files, Lake65, 70 R16+302 R17
   hashes/39 manifests, claims 3887 total/612 R17 (480/74/44/14).
+
+- Wave-8 merged and audited: `round17_ftilde_status` (12 claims; minimal
+  spectral envelope, localization, dichotomy, deficit/2^R criteria, S filter
+  bracket, toy no-go, exponential rate), `round17_oa_subrank` (14 claims;
+  twisted <6>_4 boxes Q~∈[sqrt6,4], n=2 monomial maxima 6/9, P4 cluster,
+  Fourier/hypergraph46/F2 quotient/tightness obstructions, T1_m graph Q~=2,
+  OA [3,4], no endpoint separator), `round17_wave8_audit` (6 claims,20 checks
+  0 failures; 26 claims 18/7/1 historical partially_refuted R17FSTAT-10
+  corrected/0/0; D1-D7 fixes). Final quick: 3138 tests/249 files, Lake65,
+  70 R16+325 R17 hashes/42 manifests, claims 3925 total/650 R17 (510/77/47/16).

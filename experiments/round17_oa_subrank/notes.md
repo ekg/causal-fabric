@@ -264,7 +264,7 @@ each pendant contributes at most one (upper bound `2+m`). Therefore:
 - `T1_m = (iota_{ABC} M_2) ⊗ Bell_1 ⊗ ... ⊗ Bell_m` in the `n=m+3` party
   semiring, so `R~(T1_m) <= 2^{ω+m}` (submultiplicativity; `R~(Bell)=2`,
   `R~(iota M_2)=2^ω`); also `R(T1_m)<=7·2^m` via the Strassen 7-term
-  decomposition, so `R~(T1_m)<=min(2^{ω+m},7·2^m)` and `2^ω<=7<3` (Strassen
+  decomposition, so `R~(T1_m)<=min(2^{ω+m},7·2^m)` and `2^ω<=7<8=2^3` (i.e. `ω<=log_2 7<3`; Strassen
   1969).
 - Therefore `R~(T1_m) ∈ [4·2^m, 2^{ω+m}]`. If `ω=2`, CVZ Question 1.3.2
   (odd cycles, bipartite graphs, K4 and graphs obtained by identifying
@@ -489,7 +489,7 @@ the critical certificates and check manifest hashes/deterministic rebuild.
    <https://arxiv.org/abs/2604.01386>. Used: Theorem 1.1/Corollary 8.7,
    Proposition 1.9/Theorem 3.22 (exotic spectral points beyond known classes;
    no explicit values on our pairs).
-7. **A. Botero, M. Christandl, T. C. Fraser, S. Leigh, H. Nieuwboer**, *On
+7. **A. Botero, M. Christandl, T. C. Fraser, I. Leigh, H. Nieuwboer**, *On
    quantum functionals for higher-order tensors*, arXiv:2604.18283v2
    (18 Sep 2026), <https://arxiv.org/abs/2604.18283>. Used: Theorem 3.1,
    Theorem 3.14 (lower quantum functionals not spectral outside singleton

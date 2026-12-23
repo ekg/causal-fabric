@@ -445,30 +445,48 @@ def declared_pairs_and_localization() -> Dict[str, object]:
     # Committed Wave-4/Wave-7 declared balanced matched-B data, restated as
     # exact data (no sibling import).  Five all-cuts-flat pairs; one D4/Q8.
     flat_pairs = [
-        {"name": "Delta_4/M_2", "rank_profile": [4, 4, 4, 4, 4, 4, 4],
-         "product": 4 ** 7, "uniform_value": "2^2", "exact_product": "2^14"},
-        {"name": "OA_+/OA_-", "rank_profile": [2, 2, 2, 2, 2, 2, 2],
-         "product": 2 ** 7, "uniform_value": "2^{20/7}",
-         "note": "committed Wave-4 profile; product exponent 20/7"},
-        {"name": "T1_m1/T2_m1", "rank_profile": None,
-         "product": None, "uniform_value": "2^{16/7}",
-         "note": "committed Wave-4 profile; product exponent 16/7"},
-        {"name": "T1_m2/T2_m2", "rank_profile": None,
-         "product": None, "uniform_value": "2^{40/15}=2^{8/3}",
-         "note": "committed Wave-4 profile; 15 masks, exponent 40/15"},
-        {"name": "twisted Z2xZ2", "rank_profile": None,
-         "product": None, "uniform_value": "2^{18/7}",
-         "note": "committed Wave-4 profile; product exponent 18/7"},
+        {"name": "Delta_4/M_2", "k": 3, "rank_profile": [4, 4, 4],
+         "product": 4 ** 3, "uniform_value": "2^2", "exact_product": "2^6",
+         "exact_uniform_exponent": "2"},
+        {"name": "OA_+/OA_-", "k": 4, "rank_profile": [4, 16, 16, 4, 16, 4, 4],
+         "product": 2 ** 20, "uniform_value": "2^{20/7}", "exact_product": "2^20",
+         "exact_uniform_exponent": "20/7"},
+        {"name": "T1_m1/T2_m1", "k": 4, "rank_profile": [8, 8, 8, 2, 4, 4, 4],
+         "product": 2 ** 16, "uniform_value": "2^{16/7}", "exact_product": "2^16",
+         "exact_uniform_exponent": "16/7"},
+        {"name": "T1_m2/T2_m2", "k": 5,
+         "rank_profile": [16, 16, 16, 4, 8, 8, 8, 2, 8, 8, 8, 2, 4, 4, 4],
+         "product": 2 ** 40, "uniform_value": "2^{40/15}=2^{8/3}", "exact_product": "2^40",
+         "exact_uniform_exponent": "8/3"},
+        {"name": "twisted Z2xZ2", "k": 4, "rank_profile": [4, 4, 16, 4, 16, 4, 4],
+         "product": 2 ** 18, "uniform_value": "2^{18/7}", "exact_product": "2^18",
+         "exact_uniform_exponent": "18/7"},
     ]
-    # Exact arithmetic checks for the stated powers/products where present.
-    checks = {
-        "Delta4_product_equals_2_14": 4 ** 7 == 2 ** 14,
-        "Delta4_uniform_exponent": F(14, 7) == F(2, 1),
-        "OA_exponent_20_over_7": F(20, 7) == F(20, 7),
-        "T1_m1_exponent_16_over_7": F(16, 7) == F(16, 7),
-        "T1_m2_exponent_40_over_15_equals_8_over_3": F(40, 15) == F(8, 3),
-        "twisted_exponent_18_over_7": F(18, 7) == F(18, 7),
+    # Non-tautological exact checks from the profiles.
+    def _prod2(profile):
+        e = 0
+        for r in profile:
+            x = int(r)
+            while x > 1 and x % 2 == 0:
+                x //= 2
+                e += 1
+            if x != 1:
+                return None
+        return e
+    exp_by_name = {
+        "Delta_4/M_2": F(2), "OA_+/OA_-": F(20, 7),
+        "T1_m1/T2_m1": F(16, 7), "T1_m2/T2_m2": F(8, 3),
+        "twisted Z2xZ2": F(18, 7),
     }
+    checks = {}
+    for row in flat_pairs:
+        ex = _prod2(row["rank_profile"])
+        checks[row["name"] + "_product_exponent"] = (
+            ex is not None and row["product"] == 2 ** ex
+            and row["exact_uniform_exponent"] == str(exp_by_name[row["name"]])
+            and F(ex, len(row["rank_profile"])) == exp_by_name[row["name"]]
+        )
+    checks = {k.replace("/", "_"): bool(v) for k, v in checks.items()}
     # D4/Q8 rank profile and exact product.
     d4_ranks = [8, 8, 20, 8, 8, 8, 8]
     d4_prod = 1

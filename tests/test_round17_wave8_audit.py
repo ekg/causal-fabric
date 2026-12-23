@@ -125,11 +125,13 @@ def test_ftilde_recomputations():
     assert d4["product"] == 5242880 and d4["product_equals_20_times_2_18"]
     assert d4["uniform_bound_strict"]
 
-    # D1 evidence: target records wrong OA profile and wrong Delta4 arity
+    # D1 post-remediation target records now match independent profiles
     rec = {row["name"]: row for row in f["target_flat_pairs_recorded"]}
-    assert rec["OA_+/OA_-"]["recorded_rank_profile"] == [2] * 7
-    assert rec["OA_+/OA_-"]["recorded_product"] == 128
-    assert rec["Delta_4/M_2"]["recorded_rank_profile"] == [4] * 7
+    assert rec["OA_+/OA_-"]["recorded_rank_profile"] == [4, 16, 16, 4, 16, 4, 4]
+    assert rec["OA_+/OA_-"]["recorded_product"] == 2 ** 20
+    assert rec["Delta_4/M_2"]["recorded_rank_profile"] == [4, 4, 4]
+    assert rec["T1_m1/T2_m1"]["recorded_rank_profile"] == [8, 8, 8, 2, 4, 4, 4]
+    assert rec["twisted Z2xZ2"]["recorded_rank_profile"] == [4, 4, 16, 4, 16, 4, 4]
 
 
 def test_oa_recomputations():

@@ -538,6 +538,40 @@ post-audit, 0 underdetermined). Open: F~ mult/add, exact Q~ OA/twisted,
 R~(T1_m), exotic ALP points, omega>2, R~(U3)>3, P_E.
 
 
+## 4decies. Wave-8 F~-status and OA/twisted subrank sharpenings
+
+**F~_theta status (`round17_ftilde_status`).** Minimal spectral envelope:
+`F~_theta <= inf_{F in X(F_theta)} F <= F^theta`; if spectral it is least in
+`X(F_theta)`, strict witnesses `F(T)<F^theta(T)` force `epsilon_theta(T)>0`
+and `F~(T)<F^theta(T)`. `F~` equals `F_theta=F^theta` on `T_lq`, so any
+counterexample to multiplicity/additivity needs an input outside `T_lq`;
+spectrality dichotomy `F~=F^theta` or genuinely new point. Deficit criteria
+sharpened (power-additivity; `2^{R(A+B)}` additive); exact S/Q catalogues/
+spectra/entropies; diagonal filter `diag(1,2)` on A,B raises S entropy to
+`log2 21−8/3`, giving `E_theta(S) in [log2 21−8/3,2)`; toy axiom
+insufficiency; `g_n/n` decays exponentially while only `eps_n`
+double-exponentially; all six declared pairs blind conditionally. Multiplicity/
+additivity of `F~_theta` remain open.
+
+**OA/twisted subrank (`round17_oa_subrank`).** `T_trivial^{⊗2}=T(G_1)^{⊗2}`
+with `T(G_1)` locally equivalent to 4-qubit path P4 via `H_1H_3`; exact n=2
+`<6>_4` boxes on `T_trivial^{⊗2}` and `T_pauli^{⊗2}` sharpen
+`Q~(T_trivial),Q~(T_pauli)∈[sqrt6,4]`; exact n=2 monomial maxima twisted6/OA9.
+Exact H4 Fourier/permutation structures; all 46 hypergraph profiles on
+4 vertices/alphabet{2,4}/support16 exclude OA/twisted (C4 unique balanced
+all-positive); F2-linear quotient no-go (OA no shared scalar; twisted couples
+only C,D leaving A,B isolated mincut0); singleton/laminar quantum/slice/gauge
+only yield upper4; tightness systems rank13/10 and polystability block
+standard-basis degeneration; `T1_m=T2(G_m)` graph tensor has min-cut1 so
+`Q~(T1_m)=2` exact with `R~(T1_m)∈[4·2^m,2^{ω+m}]` (exact if ω=2).
+Endpoint ledger: OA `[3,4]`, twisted `[sqrt6,4]`, K4/D4/Q8 exact, no disjoint
+pair; secondary `Q~OA=4` refuted.
+
+**Independent Wave-8 audit (`round17_wave8_audit`).** 6 claims, 20 checks
+0 failures; 26 claims 18 replicated/7 qualified/1 historical partially_refuted
+R17FSTAT-10 (rate corrected)/0 not_established/refuted; D1-D7 repaired.
+
+
 ## 5. Cut-incidence determination and `n=3` duality
 
 For shared-label products `T_w=⊗_S Δ_S(2)^{⊗w_S}` and cuts
@@ -704,10 +738,13 @@ claims, 14 checks 0 failures; 26-claim ledger 16/9/1 historical/0/0),
 `round17_ftilde_axioms` (12 claims/9 checks), `round17_k4_subrank` (18
 claims/33 checks), `round17_wave7_audit` (8 claims, 14 checks 0 failures;
 30-claim ledger 16/10/3 historical not_established/1 historical
-partially_refuted/0 underdetermined), plus `round17_audit2` (fresh
-independent adversarial/spec audit; see report §6). Full exact characteristic polynomials
+partially_refuted/0 underdetermined), `round17_ftilde_status` (12 claims/
+8 checks), `round17_oa_subrank` (14 claims/13 checks), `round17_wave8_audit`
+(6 claims, 20 checks 0 failures; 26-claim ledger 18/7/1 historical
+partially_refuted/0/0), plus `round17_audit2` (fresh independent
+adversarial/spec audit; see report §6). Full exact characteristic polynomials
 are committed for all 14 D4/Q8 cuts. Final verification:
-`bash tools/reproduce.sh --quick` 3,114 tests passed / 246 files, 0
-failures, Lake 65 jobs, 70 Round-16 + 302 Round-17 manifest hashes across 39
-manifests; claims 3887 total / 612 Round-17 (480 proved, 74 independently
-reproduced, 44 conjectural, 14 refuted).
+`bash tools/reproduce.sh --quick` 3,138 tests passed / 249 files, 0
+failures, Lake 65 jobs, 70 Round-16 + 325 Round-17 manifest hashes across 42
+manifests; claims 3925 total / 650 Round-17 (510 proved, 77 independently
+reproduced, 47 conjectural, 16 refuted).

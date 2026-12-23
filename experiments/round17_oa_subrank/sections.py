@@ -68,7 +68,7 @@ def build_sources() -> dict:
             },
             {
                 "key": "BCFLN26",
-                "authors": "A. Botero, M. Christandl, T. C. Fraser, S. Leigh, H. Nieuwboer",
+                "authors": "A. Botero, M. Christandl, T. C. Fraser, I. Leigh, H. Nieuwboer",
                 "title": "On quantum functionals for higher-order tensors",
                 "version": "arXiv:2604.18283v2 (18 Sep 2026)",
                 "url": "https://arxiv.org/abs/2604.18283",

@@ -77,8 +77,8 @@ localise what a future proof or counterexample must do:
    filter `diag(1, sqrt(2))` on parties `A,B` (identity on `C,D`) changes the
    mask-3 squared weights from `[1,4,4,1]` to `[1,8,8,4]`, raising entropy
    from `H_S` to `log_2 21 - 8/3 > H_S`.  Combined with the determinant upper
-   bound `S_4(1/625) < 2`, this brackets `E_theta(S_{1/5})` strictly inside
-   `(log_2 21 - 8/3, 2)`.
+   bound `S_4(1/625) < 2`, this brackets `E_theta(S_{1/5})` in
+   `[log_2 21 - 8/3, 2)` (lower endpoint non-strict).
 6. **Determinant/Pinsker ladder (`n <= 2`).**  Exact rational ladders certify
    `eps_n = (256 c_1)^{n4^{n-1}} < 1` and positive lower bounds
    `Delta_n >= (1-eps_n)^2/(8*16^n) > 0` for `n=1,2`, with the per-`n` bound
@@ -232,7 +232,7 @@ Exact checks:
   `2^{17} < 5^{10}/64 < 2^{18}`;
 * Choi matrix `M = [[1,2],[2,1]]`, entrywise square `[[1,4],[4,1]]` has
   determinant `1*1 - 4*4 = -15` and rank `2`; `c_1(S) = 1/625 < 1/256`, so
-  `S not in T_{delta_3}` and `Delta_1(S) in (0, 3/10)`.
+  `S not in T_theta` (theta=delta_AB|CD; robust class {F_theta=F^theta}, BCFLN uses T_lq) and `Delta_1(S) in (0, 3/10)`.
 
 ### 5.2 `Q_{12/13}`
 
@@ -284,7 +284,7 @@ Exact certificates (`checks.filtered_entropy_certificate`):
   `21^{15} < 2^{67}`;
 * combined with BCFLN Proposition A.1 (`c_1(S)=1/625 < 1/256`), this gives
   the exact finite bracket
-  `log_2 21 - 8/3 <= E_theta(S_{1/5}) <= S_4(1/625) < 2`.
+  `log_2 21 - 8/3 <= E_theta(S_{1/5}) <= S_4(1/625) < 2` (lower non-strict).
 
 This does not prove optimality over all complex local GL filters and says
 nothing about `R_theta(S_{1/5})`.
@@ -322,7 +322,7 @@ Delta_n(T) >= g_n,  Delta_n(T)/n >= g_n/n.
 For `S_{1/5}` (`c_1=1/625`), `eps_1=256/625` and
 `eps_2=(256/625)^8`; for `Q_{12/13}` (`c_1=64/13^4`),
 `eps_1=16384/28561` and `eps_2=(16384/28561)^8`.  Both are `< 1` and both
-`g_n > 0`.  Since `g_n/n -> 0` double-exponentially (Wave-7 Theorem 7), these
+`g_n > 0`.  Since `g_n/n -> 0` exponentially (`g_n ~ 1/(8·16^n)`; only `eps_n` is double-exponentially small; audit D2), these
 finite bounds cannot decide `epsilon_theta>0` or `Delta_n=o(n)`.
 
 ---

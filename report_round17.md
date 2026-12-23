@@ -399,6 +399,25 @@ geometric-price separator is proved. In detail:**
    post-audit, 0 underdetermined); D1-D8 repairs applied. No unconditional
    separator/new spectral point.
 
+   **Wave-8 `F~`-status and OA-subrank research (`round17_ftilde_status`, `round17_oa_subrank`, `round17_wave8_audit`):**
+   minimal spectral envelope `F~<=inf_{F>=F_theta}F<=F^theta`, strict
+   `epsilon/F<F^theta` witnesses, localization outside `T_lq` and spectrality
+   dichotomy; deficit criteria and corrected `2^R` additive criterion; exact
+   S/Q catalogues/spectra/entropies and diagonal filter improvement
+   `E_theta(S_{1/5}) in [log2 21−8/3,2)`; toy axiom insufficiency; `g_n/n`
+   exponential while only `eps_n` double-exponential; declared pairs blind.
+   Twisted-square exact `<6>_4` boxes sharpen
+   `Q~(T_trivial/T_pauli)∈[sqrt6,4]`; n=2 monomial maxima twisted6/OA9;
+   `T_trivial^2=T(G1)^2` and P4 cluster identity; exact Fourier/permutation
+   structures; 46-profile hypergraph obstruction; F2-linear quotient no-go;
+   tightness/polystability; `T1_m=T2(G_m)` graph tensor min-cut `Q~=2` exact
+   with R~ bounds `[4·2^m,2^{ω+m}]`; OA `Q~∈[3,4]`, endpoint ledger no
+   separator; secondary `Q~OA=4` refuted. Wave-8 audit: 20 checks 0 failures,
+   26 claims 18 replicated/7 qualified/1 historical partially-refuted
+   R17FSTAT-10 (rate wording) corrected, 0 not_established/refuted; D1-D7
+   data/profile/rate/bracket/typo/citation/wording fixes applied. No new
+   universal spectral point or unconditional balanced separator.
+
 ## 2. Worked examples
 
 **(a) Conjecture F and the convex-union support identity.** For
@@ -523,6 +542,14 @@ spectra with different tensor rank exist at local dimension 3.
   multiplicativity, sum/product normalization, inverse monotonicity on
   `<2>_3≤M_2`, and algebra block-degree/Alder-Strassen candidates fail;
   `W∈[3·2^{-2/3},2]` with `R~(W)=2`; ALP `T_{36,25}` gives `25>22`, `674<1586`.
+- **F~ spectral status and OA/twisted subrank (`round17_ftilde_status`,
+  `round17_oa_subrank`):** minimal envelope `F~<=inf_{F>=F_theta}F<=F^theta`,
+  localization outside `T_lq`, strict epsilon witness, corrected 2^R additive
+  criterion; S diagonal filter exceeds H_S with bracket `[log2 21−8/3,2)`;
+  twisted-square boxes `<6>_4` yield `Q~∈[sqrt6,4]`, n=2 monomial maxima
+  twisted6/OA9, P4 cluster identity, Fourier/hypergraph/F2-quotient
+  obstructions, `T1_m` graph-tensor min-cut `Q~=2` exact; OA `[3,4]`,
+  secondary `Q~OA=4` refuted; no endpoint separation.
 - **K4/D4/Q8 endpoint exactness and product-pairing gap (`round17_k4_subrank`):**
   `K4=T2(C4)` up to local bit swap, `Q~(K4)=4` exact via VC17 graph min-cut,
   `R~=16`; `phi(T_G)=4+phi(K4)` gives exact `Q~(D4)=Q~(Q8)=8`, `R~=20`,
@@ -928,6 +955,24 @@ and support wording fixed; actual SWAP unitary. Both target lanes rerun with
 exotic spectral points, omega>2, R~(U3)>3, source P_E.
 
 
+### C11. Independent Wave-8 audit (`round17_wave8_audit`)
+
+Fresh exact audit of `round17_ftilde_status` (12 claims, 8 checks) and
+`round17_oa_subrank` (14 claims, 13 checks): 6 audit claims, 20 checks
+0 failures; small exact reconstructions of S/Q profiles/chosen spectra/
+entropy powers/diagonal filter/toy/pinsker ladders, OA/twisted boxes, P4
+cluster identity, Fourier and hypergraph checks, F2 party ranks, tightness,
+T1_m graph-tensor min-cut, endpoint arithmetic. Verdict ledger over 26 claims:
+18 replicated, 7 qualified, 1 historical partially_refuted R17FSTAT-10
+(`g_n/n` decays exponentially, only `eps_n` double-exponentially; corrected
+post-audit), 0 not_established/refuted. D1-D7: declared-pair table true
+profiles/products fixed and tautological checks removed, S bracket lower
+endpoint non-strict, T_theta notation corrected, OA `2^ω<=7<8` typo,
+`I. Leigh` author, F2 quotient mincut-0 wording. Targets rerun with 0
+failures. Open: Q~ OA/twisted exact, F~ mult/add, exotic ALP points, ω>2,
+R~(U3)>3, source P_E.
+
+
 ## 7. Open map and next decisive experiments
 
 - **P1 central separation:** the universal statement is already refuted
@@ -1000,12 +1045,12 @@ exotic spectral points, omega>2, R~(U3)>3, source P_E.
   kernel-checked theorems + private helpers, no sorry/admit, import
   `Contextual` only, 4 tests, Lake `Round17` target added, 65 jobs total).
 - Final integrated verification: `bash tools/reproduce.sh --quick` →
-  **3,114 passed across 246 test files, 0 failures**; Lake build **65
+  **3,138 passed across 249 test files, 0 failures**; Lake build **65
   jobs** (including `Round17`); manifests verified (**70 Round-16 hashes**,
-  **302 Round-17 hashes** across 39 Round-17 manifests).
-- `claims.tsv`: **3887 integrated claims, 612 Round-17** (480 proved, 74
-  independently reproduced, 44 conjectural, 14 refuted), 41 Round-17 claim
-  files (including Wave-3/4/5/6/7 research and audit lanes, source and Lean).
+  **325 Round-17 hashes** across 42 Round-17 manifests).
+- `claims.tsv`: **3925 integrated claims, 650 Round-17** (510 proved, 77
+  independently reproduced, 47 conjectural, 16 refuted), 44 Round-17 claim
+  files (including Wave-3/4/5/6/7/8 research and audit lanes, source and Lean).
 - Standalone manuscript: `manuscript_round17.md` (surviving proofs,
   dependencies, counterexamples, reproducible-artifact pointers).
 - All central exact certificates (Fraction/GF(2)/GF(3)/cyclotomic/Lean)

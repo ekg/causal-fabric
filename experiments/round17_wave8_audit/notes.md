@@ -277,3 +277,15 @@ No priority over CVZ/BCFLN/VZ26/VC17/Strassen/SDW/ALP/BV25 is claimed.
    checks) before reuse; D2/D3/D4-D7 are wording/rate/notation corrections.
 6. Several 2026 primary sources (BCFLN, VZ26) are unrefereed preprints;
    SDW26/ALP26/BV25/STR91 are cited secondarily and were not refetched here.
+
+## 10. Post-audit target remediation (after Wave-8 integration)
+
+Target lanes repaired: ftilde_status declared-pair table now stores the true
+profiles/products (Delta4/M2 3-party [4,4,4] product2^6; OA [4,16,16,4,16,4,4]
+product2^20; T1_m1 [8,8,8,2,4,4,4]/2^16; T1_m2 15-cut/2^40; twisted
+[4,4,16,4,16,4,4]/2^18) with non-tautological checks; rate wording corrected
+to exponential g_n/n and double-exponential eps_n; S bracket lower endpoint
+non-strict; T_theta notation fixed. oa_subrank fixed the typo
+`2^omega<=7<8=2^3`, author `I. Leigh`, and F2 quotient wording (A,B isolated,
+overall mincut0, no connected high-mincut conclusion). Target lanes rerun with
+0 failures; audit results/manifest refreshed; historical register retained.

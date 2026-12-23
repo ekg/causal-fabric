@@ -175,6 +175,78 @@ schedule at `3a8f6e5`), Round-11 (`mxyrp0b8-bk4d2n`), Round-10
    policy differences, all positive endogenous witnesses non-ECA, no Rule-54
    thermostat/overgrowth/full-restoration positive claim.
 
+## Round-16 frontier (tensor geometry of intrinsic computational complexity)
+
+- **Dedicated understanding phase (Stage A):** reconstructed Euclidean and
+  arithmetic/adelic tensor-geometry proofs/constructions in
+  `experiments/round16_tensor_foundations` (17 claims, 13 tests; 31 checks 0
+  failures; 12-invariant inventory, 12 proof gaps, P1–P18),
+  `round16_euclidean_chart` (18 claims, 25 tests; EPR/GHZ calibration,
+  tripod conditional 8/3 vs 3, cut-integral `36≠32`, 4-party prices 7/6/10,
+  convexity non-uniqueness), `round16_arithmetic_geom` (15 claims, 19 tests;
+  SNF atlas 41 rules/1477 entries, place-dependent quadratic gap, adelic
+  non-applicability), and `round16_source_audit` (32 claims; 51 entries 21
+  Direct/17 Abstract/7 Metadata/6 Reported; Dec-10 attribution revision,
+  Lean-379 finite CAT(0) scope/no pointwise gate, ω=9/4 and tripod 8/3
+  unverified preprint/conditional).
+- **New invariants/classification/refutation (Stage B):**
+  `round16_invariants` (16 claims, 19 tests) classifies continuous
+  translation-invariant Minkowski-additive planar segment-law prices as
+  `f(K)=∫h_K dμ` (`μ` signed Radon zero barycentre; even part `(1/2)dθ`;
+  monotonic ⇔ `μ≥0`), i.e. `f=W_2+L_ν`, and refutes the A3 conjecture that
+  Minkowski additivity forces mean width using `μ_ε=(1/2+ε cos3θ)dθ` with
+  `W_2(3-4-5)=6`, `f_{1/2}=159/25`; central reflection/rotation invariance
+  uniquely forces `W_2`; exact rational Fourier injection certificate;
+  party-cut restriction obstructions (`W` vs `GHZ`, `Δ_4` vs `M_2`);
+  Conjecture F (`m=3,5,7,9,11` certified only).
+- **Cut-collapse/matched-cut/separation/algorithms (Stage B):**
+  `round16_separations` (16 claims, 21 tests; 27 checks 0 failures) proves
+  `H_E(Y)=Σ_U a_U(S)λ_Y(U)` with `a_U≥0` (conditional source Thm 1.1) with
+  exact rational certificates on 4 configs/2,209 products; `diag_d` vs `W_d`
+  rank-level separation iff `d³>27(d−1)²` (first d=25, all d≥25; tensor
+  powers linear gap; full spectra separate d≠3 only); cut-kernel n≤6
+  (ranks 3,7,15,31; kernels 1,4,11,26; extra 0,0,1,6); tripod null gap
+  `2u/3` conditional; cut-determination dichotomy `c=3p/2`; exact algorithms.
+  `round16_competitive_discovery` (14 claims, 8 tests; 343 pointwise
+  vectors) proves max-Möbius/Gaussian mean-width reflection identity and
+  nonnegative cut decomposition `W_x(S)=Σ_cuts λ_x(U)c_U(S)`, giving the
+  matched-cut obstruction on all shared-label products (n=5 kernel vector
+  universally annihilated), refuting natural matched-cut separation.
+- **CA spacetime laboratory (Stage B):** `round16_ca_lab` (17 claims, 19
+  tests) proves for every linear/affine radius-one ECA ring/transfer
+  `rank_Q=rank_GF2=2^λ` (`λ=rank_GF2 P[J,I^c]+rank_GF2 P[J^c,I]`; 3248 cuts 0
+  mismatches; affine 328), flat spectra `1/2^λ` (328 checks), locality bound
+  (211,440 cuts 0 violations), open-boundary formula (1624 cuts), Frobenius
+  calibration family (`t=2^k`), Euclidean/party-subset entropy blindness,
+  BFG spectral-collapse no-go (conditional), frame-orbit equivalence
+  `P_90=S^tP_102=S^{2t}P_60`, field-rank witnesses Rule 110 T=2 (GF2 4/Q 5)
+  and Rule 22 N=4,T=2 (GF2 8/Q 9 det −2), finite screens, MPO bond dims.
+- **Inverse boundary→geometry (Stage B):** `round16_inverse` (16 claims, 21
+  tests): flat-spectrum/connectivity identity `rank_Q=2^{λ_M(U)}` (146
+  certificates); gauge lemma `G_GL` vs `G_U` (GHZ filter `(1/2,1/2)→
+  (1/5,4/5)`); matroid rank-oracle reconstruction `1+n+⌊n²/4⌋` queries
+  (67/374/2825 subspaces n=4/5/6); `λ≡0` iff product iff coordinate subspace
+  (`2^n` codes) + port monotonicity; GHZ_3 vs W_3 all-cut-rank no-go (rank 2
+  vs 3, hyperdeterminant 1 vs 0); graph cut-rank reconstruction `deg=λ({u})`,
+  `c_uv=(deg u+deg v−λ({u,v}))/2` (64/1024 graphs m=4/5, 729 weighted m=4);
+  CA calibration pair 90/102/170 party λ=(2,2,2) but g=2 vs e=(1,1,1), leg
+  cut `{x0,y0,x1}` rank 8 vs 4; open spacetime h=1 decoder 256 rules; depth
+  no-go `Rule170^3≡Rule204^1` N=3; price identifiability.
+- **Lean/source/audit (Stage B + Stage C):** `proofs/lean/Round16.lean` 45
+  public + 11 private kernel-checked theorems, no `sorry`/`admit`, import
+  `Contextual`; Lake `Round16` target added, **61 jobs**; 12 claims, 3 tests;
+  `sources/round16_findings.md` 51 entries/32 claims, priority/conditionality
+  audited. Stage-C `round16_adv` / `round16_spec_adv` integrated and
+  reconciled (final verdicts report §6).
+- **Honest conditionals/obstructions:** tripod contact `D_*(1,1,1)=8/3` and
+  `ω_F≥9/4` remain conditional/unverified preprint chain; Prop 5.2 proof
+  gap; cut-integral `2^{C/W}` direct-sum failure `36≠32`; 4-party rectangle
+  prices 7/6/10; general-tensor spectral point, B1-13 nonlinear field
+  separation, Conjecture F all-m, d=3 `W_3`/`U_3`, inverse beyond
+  matroid/graph promise open; arithmetic/adelic main theorems unrefereed/no CA
+  instance; BFG/Winograd/Strassen/Euclidean source theorems cited; Lean
+  conditional rational/Boolean scope only.
+
 ## Verification checkpoint
 
 - Full integrated quick suite: **2,361 passed** across 195 test files in 59.2 s

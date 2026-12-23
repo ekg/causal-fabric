@@ -1,0 +1,43 @@
+{
+  "check_count": 10,
+  "claim_count": 19,
+  "command": "python3 -m experiments.round17_pauli.run_all",
+  "evidence_type": "exact int/Fraction/GF(2) tensor powers and sign tables, exact sign-gauge ranks and rectangle holonomy tables, exhaustive n=1 coordinate boxes and symmetry-exhaustive capped n=2 tri-colored DFS, exact cube/rational asymptotic-constant certificate, exact partial-transpose/Gram/charpoly and twisted-group-algebra certificates, integer Hadamard/Fourier identities, local-monomial enumeration, and cited primary theorems with exact versions/URLs/theorem numbers",
+  "lane": "round17_pauli",
+  "notes": "The Pauli twist (-1)^{a1 b2} is invisible to monomial/diagonal/tri-colored box restrictions: on any matching local diagonal signs on party 0 remove it, so both tensors have identical maximum box diagonal size tau(2n) and exact asymptotic monomial subrank 2^{2H_2(1/3)} = 9/2^{4/3} = 3.571652... (Kleinberg upper 6*C(m,floor(m/3)) and lower C(m,floor(m/3))*2^{-sqrt(16m/3)} at m=2n), giving Q~(T_trivial), Q~(T_pauli) in [2^{2H_2(1/3)},4]. The twist is visible to coherent invariants: PT rank of rho_{01} is 4 vs 16 (charpoly lambda^12(lambda-4)^4 vs distinct), twisted algebras C^4 vs M_2(C), Fourier support 16 vs 64; both tensors are balanced, identical on all 14 cuts, rank/border 16, LU/GL-distinct and restriction-incomparable. All known class-K spectral values coincide at 4 and intervals coincide, so no spectral/price separator; exact Q~ open. Naming caveat preserved: the round17_isospectral 'alternating M_2(C)' label is refuted; T_alternating is LU-equivalent to T_trivial.",
+  "notes_file": "notes.md",
+  "owner": "round17-pauli",
+  "parameters": {
+    "caps": {
+      "cocycle_bit_assignments_enumerated": 512,
+      "n1_coordinate_boxes_enumerated": 65536,
+      "n2_box_search_node_cap": 2000000,
+      "n2_box_search_nodes_used_r6": 15470,
+      "n2_box_search_nodes_used_r7": 15470,
+      "n2_cocycle_triples_checked": 4096,
+      "note": "bounded exact searches/certificates certify finite facts only; no finite cap promoted to an asymptotic theorem",
+      "rectangles_checked": 9,
+      "support_preserving_local_permutations": 96
+    },
+    "exact_arithmetic": "Python int, fractions.Fraction, GF(2) bit-mask ranks, unnormalised integer Hadamard matrices; no floats, no RNG, no clock, no sibling imports",
+    "field": "Q and GF(2) exact certificates; asymptotic subrank/slice/spectral statements over C via cited CVZ/VZ26/Kleinberg theorems",
+    "no_floating_point": true,
+    "no_randomness": true,
+    "no_sibling_imports": true
+  },
+  "prefix": "R17PAULI-",
+  "results_bytes": 70538,
+  "results_file": "data/results.json",
+  "results_sha256": "34bd2f9f44f7b0ce3893cd525c63b9cea94bbef054884ea973bc4a8b1a088360",
+  "round": 17,
+  "source_sha256": {
+    "experiments/round17_pauli/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/round17_pauli/claims.tsv": "096f303a4af10fa9d6ade38bd992a5f83f21678c59b5da1d7864e6d2dd951506",
+    "experiments/round17_pauli/core.py": "137c9d84ae0028c0f867d6410fe8f02e9b769135f2a31e8515d9fb603f9da0ef",
+    "experiments/round17_pauli/notes.md": "bbcf7f187b9d007b2bfec74c59b0dc9ed9a2e836fff5b494ccac4a58ce9840b3",
+    "experiments/round17_pauli/run_all.py": "5f37f20b1b9052c0fb7f571d4361f884dd87826ba0d821853a2ed05b468f2cbc",
+    "experiments/round17_pauli/sections.py": "05540bc668bfb4db7a7f2a04bc43366637f2a485d63c4e5caa1142069c3afbfa",
+    "tests/test_round17_pauli.py": "f603ab8589e715f520e5e87da54bed9b0558e744d6483cee9b702eaba5d16acb"
+  },
+  "test_command": "python3 -m pytest -q tests/test_round17_pauli.py"
+}

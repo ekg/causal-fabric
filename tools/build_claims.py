@@ -264,6 +264,9 @@ ID_PREFIX = {
     "experiments/round17_ftilde_axioms/claims.tsv": "R17FTILDE-",
     "experiments/round17_k4_subrank/claims.tsv": "R17K4-",
     "experiments/round17_wave7_audit/claims.tsv": "R17W7AUD-",
+    "experiments/round17_oa_subrank/claims.tsv": "R17OASUB-",
+    "experiments/round17_ftilde_status/claims.tsv": "R17FSTAT-",
+    "experiments/round17_wave8_audit/claims.tsv": "R17W8AUD-",
 }
 
 LEDGERS = [
@@ -524,6 +527,9 @@ LEDGERS = [
     "experiments/round17_ftilde_axioms/claims.tsv",
     "experiments/round17_k4_subrank/claims.tsv",
     "experiments/round17_wave7_audit/claims.tsv",
+    "experiments/round17_oa_subrank/claims.tsv",
+    "experiments/round17_ftilde_status/claims.tsv",
+    "experiments/round17_wave8_audit/claims.tsv",
 ]
 
 

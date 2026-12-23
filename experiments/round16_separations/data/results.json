@@ -1,0 +1,2560 @@
+{
+  "algorithm": {
+    "binary_grid_all_match": true,
+    "binary_grid_products_checked": 2048,
+    "complexity": {
+      "direct_hypergraph_price": "O(E * n log n) exact arithmetic operations for E distinct hyperedges and n sites (convex hull per hyperedge plus rational half-perimeter)",
+      "geometry_coefficient_solve": "O(C^3) fraction operations for C = 2^{n-1}-1 unordered nontrivial cuts; used only for small certified configurations",
+      "profile_price_evaluation": "O(C) additions after geometry coefficients are fixed; in the plane coefficients can be supported on O(n^2) linearly separable cuts",
+      "tripod_normal_form_price": "O(1) rational arithmetic"
+    },
+    "identical_product_difference": {
+      "agree": true,
+      "direct_difference": "0",
+      "equal": true,
+      "profile_difference": "0",
+      "sign": 0
+    },
+    "pair_vs_triple_decision": {
+      "agree": true,
+      "direct_difference": "-3",
+      "equal": false,
+      "profile_difference": "-3",
+      "sign": -1
+    },
+    "rectangle_coefficients": {
+      "all_nonnegative": true,
+      "coefficients": [
+        "1",
+        "2",
+        "0",
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "cuts": [
+        [
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          1,
+          3
+        ],
+        [
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    "separator_theorem": "For fixed rational-distance point set S and products of shared labels with multiplicity vectors m1,m2, sign(P(H1)-P(H2)) = sign(sum_e (m1_e-m2_e) W(I_e)) = sign(sum_U a_U (lambda_1(U)-lambda_2(U)))."
+  },
+  "baseline_definitions": {
+    "caps": {
+      "exact_cut_matrix_n_max": 6,
+      "family_gram_d_max": 6,
+      "family_rank_d_max": 8,
+      "family_threshold_d_max": 64,
+      "normal_form_count_grid_max": 3,
+      "note": "bounded exact checks only support the proofs; no bounded computation proves an asymptotic or all-n statement",
+      "power_samples": [
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ]
+      ]
+    },
+    "fields": {
+      "Euclidean_price": "tensor amplitudes over any field in source Theorem 1.1; placement in finite-dimensional Euclidean R^D; exact checks use rational Q amplitudes",
+      "entropy": "von Neumann entropy of normalized squared singular spectrum; local entropy equals log2 flattening rank only when the party-cut spectrum is flat",
+      "exact_border_asymptotic_rank": "over algebraic closure / declared field; exact rank minimum rank-1 terms, border rank Zariski closure rank, asymptotic rank lim R(T^{tensor t})^{1/t}; kept distinct",
+      "flattening_ranks": "Q/C linear algebra on amplitude tensor; exact Fraction arithmetic here",
+      "quantum_support_functionals": "Strassen/CVZ spectral points over C; no explicit general computation used here",
+      "support_matroid": "GF(2) linear code support; never conflated with Q/C amplitudes",
+      "treewidth_branchwidth_cutwidth": "integer graph parameters of the dependency network; contraction/runtime baselines not automatically comparable to static tensor prices",
+      "tripod_price": "conditional spectral-point algebra with pair rate p=2 and triple rate c=8/3 on a unit-arm metric tripod; contact D(1,1,1)=8/3 is a conditional preprint claim"
+    },
+    "hypotheses": [
+      "finite site set S and finite-dimensional local spaces",
+      "restriction preorder S <= T iff S=(tensor product local linear maps) T",
+      "price H additive under grouped tensor products and monotone under restriction; prices are not direct-sum additive",
+      "shared label Delta_I(d) has Euclidean price W(I) log2 d (source Theorem 1.1)",
+      "products of shared labels use binary multiplicities in exact code; general integer dimensions scale linearly in log2 d",
+      "matroid connectivity l_M(U)=dim proj_U C + dim proj_V C - k equals log2 Q flattening rank of the equal-superposition support tensor when amplitudes are flat"
+    ],
+    "source_conditionality": [
+      "Euclidean Theorem 1.1/5.3, ordinary-sum bound and tripod contact are cited preprint/source results from Stage-A reconstruction; exact algebra here is conditional on those hypotheses",
+      "omega_F is kept symbolic; no numeric claim about omega_F=9/4 is used"
+    ]
+  },
+  "check_count": 27,
+  "check_failures": 0,
+  "checks": [
+    {
+      "detail": "n=3 rank 3, kernel 1 triple-generated",
+      "name": "cut_kernel_n3",
+      "passed": true
+    },
+    {
+      "detail": "n=4 rank 7, kernel 4 all triple-generated",
+      "name": "cut_kernel_n4",
+      "passed": true
+    },
+    {
+      "detail": "n=5 rank 15, kernel 11, 1 extra relation",
+      "name": "cut_kernel_n5",
+      "passed": true
+    },
+    {
+      "detail": "n=6 rank 31, kernel 26, 6 extra relations",
+      "name": "cut_kernel_n6",
+      "passed": true
+    },
+    {
+      "detail": "n=5 positive/negative supports have identical all-15 cut counts",
+      "name": "n5_extra_witness_cuts",
+      "passed": true
+    },
+    {
+      "detail": "exact W dot v = 0 on rectangle+center 5-point set",
+      "name": "n5_extra_witness_W",
+      "passed": true
+    },
+    {
+      "detail": "n=6 positive/negative supports have identical all-31 cut counts",
+      "name": "n6_extra_witness_cuts",
+      "passed": true
+    },
+    {
+      "detail": "exact W dot v = 0 on 6 collinear sites",
+      "name": "n6_extra_witness_W",
+      "passed": true
+    },
+    {
+      "detail": "M^T a = W solvable on all certified configs",
+      "name": "cut_span_consistent",
+      "passed": true
+    },
+    {
+      "detail": "exact residual zero on all certified configs",
+      "name": "cut_span_residual_zero",
+      "passed": true
+    },
+    {
+      "detail": "2209 products, 0 mismatches",
+      "name": "cut_span_profile_prices",
+      "passed": true
+    },
+    {
+      "detail": "nonnegative separable-support solution zero on alternating pair cut",
+      "name": "rectangle_separable_support",
+      "passed": true
+    },
+    {
+      "detail": "exact unit-gap prefix decomposition for collinear 6",
+      "name": "collinear_unit_gap_prefix",
+      "passed": true
+    },
+    {
+      "detail": "all 3 party-cut flattening ranks equal d for d=2..8",
+      "name": "w_family_ranks",
+      "passed": true
+    },
+    {
+      "detail": "d^3 > 27(d-1)^2 iff d >= 25 (exact scan 2..64)",
+      "name": "w_family_threshold",
+      "passed": true
+    },
+    {
+      "detail": "g(25)=73 and g(d+1)-g(d)>0 for d >= 17",
+      "name": "w_family_monotonicity",
+      "passed": true
+    },
+    {
+      "detail": "ranks d^t equal for sampled powers",
+      "name": "w_family_powers",
+      "passed": true
+    },
+    {
+      "detail": "exact integer ratio > 1 for d=25, t=1..3",
+      "name": "w_family_d25_powers",
+      "passed": true
+    },
+    {
+      "detail": "U_d party Gram diag(d-1,2,...,2); diag_d identity",
+      "name": "w_family_gram_formula",
+      "passed": true
+    },
+    {
+      "detail": "Gram = 2^{nonincident} I and flat normalized spectra on sampled counts",
+      "name": "normal_form_gram_formula",
+      "passed": true
+    },
+    {
+      "detail": "384 cases, zero mismatches",
+      "name": "null_direction_algebra",
+      "passed": true
+    },
+    {
+      "detail": "Rule90 vs Rule102 at t=1,2 have equal flat spectra/ranks",
+      "name": "null_pair_tensor_spectra",
+      "passed": true
+    },
+    {
+      "detail": "t=1..16 ranks/Euclidean equal, tripod gap 2t/3",
+      "name": "tripod_family_table",
+      "passed": true
+    },
+    {
+      "detail": "linear normal-form price cut-determined iff c=3p/2",
+      "name": "cut_determined_characterization",
+      "passed": true
+    },
+    {
+      "detail": "2048 binary products match direct price",
+      "name": "algorithm_grid",
+      "passed": true
+    },
+    {
+      "detail": "exact pair-vs-triple separator decision agrees and has sign -1",
+      "name": "algorithm_decision_pair_triple",
+      "passed": true
+    },
+    {
+      "detail": "identical products have zero difference",
+      "name": "algorithm_identical",
+      "passed": true
+    }
+  ],
+  "cut_determined_price": {
+    "mismatches": 0,
+    "rows": [
+      {
+        "c": "0",
+        "cut_determined_iff_c_eq_3p_over_2": true,
+        "expected_blind": true,
+        "null_deltas": [
+          "0"
+        ],
+        "p": "0"
+      },
+      {
+        "c": "2",
+        "cut_determined_iff_c_eq_3p_over_2": false,
+        "expected_blind": false,
+        "null_deltas": [
+          "-4",
+          "-8",
+          "0",
+          "4",
+          "8"
+        ],
+        "p": "0"
+      },
+      {
+        "c": "3",
+        "cut_determined_iff_c_eq_3p_over_2": false,
+        "expected_blind": false,
+        "null_deltas": [
+          "-12",
+          "-6",
+          "0",
+          "12",
+          "6"
+        ],
+        "p": "0"
+      },
+      {
+        "c": "8/3",
+        "cut_determined_iff_c_eq_3p_over_2": false,
+        "expected_blind": false,
+        "null_deltas": [
+          "-16/3",
+          "-32/3",
+          "0",
+          "16/3",
+          "32/3"
+        ],
+        "p": "0"
+      },
+      {
+        "c": "4",
+        "cut_determined_iff_c_eq_3p_over_2": false,
+        "expected_blind": false,
+        "null_deltas": [
+          "-16",
+          "-8",
+          "0",
+          "16",
+          "8"
+        ],
+        "p": "0"
+      },
+      {
+        "c": "0",
+        "cut_determined_iff_c_eq_3p_over_2": false,
+        "expected_blind": false,
+        "null_deltas": [
+          "-3",
+          "-6",
+          "0",
+          "3",
+          "6"
+        ],
+        "p": "1"
+      },
+      {
+        "c": "2",
+        "cut_determined_iff_c_eq_3p_over_2": false,
+        "expected_blind": false,
+        "null_deltas": [
+          "-1",
+          "-2",
+          "0",
+          "1",
+          "2"
+        ],
+        "p": "1"
+      },
+      {
+        "c": "3",
+        "cut_determined_iff_c_eq_3p_over_2": false,
+        "expected_blind": false,
+        "null_deltas": [
+          "-3",
+          "-6",
+          "0",
+          "3",
+          "6"
+        ],
+        "p": "1"
+      },
+      {
+        "c": "8/3",
+        "cut_determined_iff_c_eq_3p_over_2": false,
+        "expected_blind": false,
+        "null_deltas": [
+          "-14/3",
+          "-7/3",
+          "0",
+          "14/3",
+          "7/3"
+        ],
+        "p": "1"
+      },
+      {
+        "c": "4",
+        "cut_determined_iff_c_eq_3p_over_2": false,
+        "expected_blind": false,
+        "null_deltas": [
+          "-10",
+          "-5",
+          "0",
+          "10",
+          "5"
+        ],
+        "p": "1"
+      },
+      {
+        "c": "0",
+        "cut_determined_iff_c_eq_3p_over_2": false,
+        "expected_blind": false,
+        "null_deltas": [
+          "-12",
+          "-6",
+          "0",
+          "12",
+          "6"
+        ],
+        "p": "2"
+      },
+      {
+        "c": "2",
+        "cut_determined_iff_c_eq_3p_over_2": false,
+        "expected_blind": false,
+        "null_deltas": [
+          "-2",
+          "-4",
+          "0",
+          "2",
+          "4"
+        ],
+        "p": "2"
+      },
+      {
+        "c": "3",
+        "cut_determined_iff_c_eq_3p_over_2": true,
+        "expected_blind": true,
+        "null_deltas": [
+          "0"
+        ],
+        "p": "2"
+      },
+      {
+        "c": "8/3",
+        "cut_determined_iff_c_eq_3p_over_2": false,
+        "expected_blind": false,
+        "null_deltas": [
+          "-2/3",
+          "-4/3",
+          "0",
+          "2/3",
+          "4/3"
+        ],
+        "p": "2"
+      },
+      {
+        "c": "4",
+        "cut_determined_iff_c_eq_3p_over_2": false,
+        "expected_blind": false,
+        "null_deltas": [
+          "-2",
+          "-4",
+          "0",
+          "2",
+          "4"
+        ],
+        "p": "2"
+      },
+      {
+        "c": "0",
+        "cut_determined_iff_c_eq_3p_over_2": false,
+        "expected_blind": false,
+        "null_deltas": [
+          "-18",
+          "-9",
+          "0",
+          "18",
+          "9"
+        ],
+        "p": "3"
+      },
+      {
+        "c": "2",
+        "cut_determined_iff_c_eq_3p_over_2": false,
+        "expected_blind": false,
+        "null_deltas": [
+          "-10",
+          "-5",
+          "0",
+          "10",
+          "5"
+        ],
+        "p": "3"
+      },
+      {
+        "c": "3",
+        "cut_determined_iff_c_eq_3p_over_2": false,
+        "expected_blind": false,
+        "null_deltas": [
+          "-3",
+          "-6",
+          "0",
+          "3",
+          "6"
+        ],
+        "p": "3"
+      },
+      {
+        "c": "8/3",
+        "cut_determined_iff_c_eq_3p_over_2": false,
+        "expected_blind": false,
+        "null_deltas": [
+          "-11/3",
+          "-22/3",
+          "0",
+          "11/3",
+          "22/3"
+        ],
+        "p": "3"
+      },
+      {
+        "c": "4",
+        "cut_determined_iff_c_eq_3p_over_2": false,
+        "expected_blind": false,
+        "null_deltas": [
+          "-1",
+          "-2",
+          "0",
+          "1",
+          "2"
+        ],
+        "p": "3"
+      }
+    ],
+    "theorem": "P = (p/2)(s_A+s_B+s_C) + (c-3p/2)g; null direction changes P by u(3p-2c); cut-determined iff c=3p/2"
+  },
+  "cut_kernel": {
+    "extra_witnesses": {
+      "n5": {
+        "W_dot_v": "0",
+        "W_orthogonal": true,
+        "all_cut_counts_equal": true,
+        "cut_profile_mismatches": 0,
+        "extra_kernel_dim": 1,
+        "geometry_label": "rectangle_3x4_center",
+        "n": 5,
+        "negative_support": [
+          {
+            "edge": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "multiplicity": 3
+          },
+          {
+            "edge": [
+              0,
+              1,
+              2,
+              4
+            ],
+            "multiplicity": 3
+          },
+          {
+            "edge": [
+              0,
+              1,
+              3,
+              4
+            ],
+            "multiplicity": 3
+          },
+          {
+            "edge": [
+              0,
+              2,
+              3,
+              4
+            ],
+            "multiplicity": 3
+          },
+          {
+            "edge": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "multiplicity": 3
+          }
+        ],
+        "nonzero_entries": 16,
+        "not_in_triple_span": true,
+        "positive_support": [
+          {
+            "edge": [
+              0,
+              1,
+              2
+            ],
+            "multiplicity": 1
+          },
+          {
+            "edge": [
+              0,
+              1,
+              3
+            ],
+            "multiplicity": 1
+          },
+          {
+            "edge": [
+              0,
+              1,
+              4
+            ],
+            "multiplicity": 1
+          },
+          {
+            "edge": [
+              0,
+              2,
+              3
+            ],
+            "multiplicity": 1
+          },
+          {
+            "edge": [
+              0,
+              2,
+              4
+            ],
+            "multiplicity": 1
+          },
+          {
+            "edge": [
+              0,
+              3,
+              4
+            ],
+            "multiplicity": 1
+          },
+          {
+            "edge": [
+              1,
+              2,
+              3
+            ],
+            "multiplicity": 1
+          },
+          {
+            "edge": [
+              1,
+              2,
+              4
+            ],
+            "multiplicity": 1
+          },
+          {
+            "edge": [
+              1,
+              3,
+              4
+            ],
+            "multiplicity": 1
+          },
+          {
+            "edge": [
+              2,
+              3,
+              4
+            ],
+            "multiplicity": 1
+          },
+          {
+            "edge": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "multiplicity": 6
+          }
+        ],
+        "primitive_vector": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          -3,
+          -3,
+          -3,
+          -3,
+          -3,
+          6
+        ],
+        "vector_sum": 1
+      },
+      "n6": {
+        "W_dot_v": "0",
+        "W_orthogonal": true,
+        "all_cut_counts_equal": true,
+        "cut_profile_mismatches": 0,
+        "extra_kernel_dim": 6,
+        "geometry_label": "collinear_6",
+        "n": 6,
+        "negative_support": [
+          {
+            "edge": [
+              0,
+              3,
+              5
+            ],
+            "multiplicity": 3
+          },
+          {
+            "edge": [
+              0,
+              4,
+              5
+            ],
+            "multiplicity": 3
+          },
+          {
+            "edge": [
+              1,
+              2,
+              5
+            ],
+            "multiplicity": 5
+          },
+          {
+            "edge": [
+              1,
+              3,
+              4
+            ],
+            "multiplicity": 2
+          },
+          {
+            "edge": [
+              2,
+              3,
+              4
+            ],
+            "multiplicity": 2
+          },
+          {
+            "edge": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "multiplicity": 3
+          },
+          {
+            "edge": [
+              0,
+              1,
+              2,
+              4
+            ],
+            "multiplicity": 3
+          },
+          {
+            "edge": [
+              0,
+              1,
+              3,
+              4
+            ],
+            "multiplicity": 3
+          },
+          {
+            "edge": [
+              0,
+              2,
+              3,
+              4
+            ],
+            "multiplicity": 3
+          },
+          {
+            "edge": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "multiplicity": 3
+          }
+        ],
+        "nonzero_entries": 21,
+        "not_in_triple_span": true,
+        "positive_support": [
+          {
+            "edge": [
+              0,
+              1,
+              5
+            ],
+            "multiplicity": 3
+          },
+          {
+            "edge": [
+              0,
+              2,
+              5
+            ],
+            "multiplicity": 3
+          },
+          {
+            "edge": [
+              0,
+              3,
+              4
+            ],
+            "multiplicity": 6
+          },
+          {
+            "edge": [
+              1,
+              2,
+              3
+            ],
+            "multiplicity": 4
+          },
+          {
+            "edge": [
+              1,
+              2,
+              4
+            ],
+            "multiplicity": 4
+          },
+          {
+            "edge": [
+              1,
+              3,
+              5
+            ],
+            "multiplicity": 1
+          },
+          {
+            "edge": [
+              1,
+              4,
+              5
+            ],
+            "multiplicity": 1
+          },
+          {
+            "edge": [
+              2,
+              3,
+              5
+            ],
+            "multiplicity": 1
+          },
+          {
+            "edge": [
+              2,
+              4,
+              5
+            ],
+            "multiplicity": 1
+          },
+          {
+            "edge": [
+              3,
+              4,
+              5
+            ],
+            "multiplicity": 1
+          },
+          {
+            "edge": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "multiplicity": 6
+          }
+        ],
+        "primitive_vector": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          0,
+          0,
+          3,
+          6,
+          -3,
+          -3,
+          4,
+          4,
+          -5,
+          -2,
+          1,
+          1,
+          -2,
+          1,
+          1,
+          1,
+          -3,
+          -3,
+          0,
+          -3,
+          0,
+          0,
+          -3,
+          0,
+          0,
+          0,
+          -3,
+          0,
+          0,
+          0,
+          0,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "vector_sum": 1
+      }
+    },
+    "rows": [
+      {
+        "cut_matrix_rank": 3,
+        "cuts": 3,
+        "edges": 4,
+        "extra_kernel_dim": 0,
+        "kernel_dim": 1,
+        "n": 3,
+        "triple_relation_span_dim": 1
+      },
+      {
+        "cut_matrix_rank": 7,
+        "cuts": 7,
+        "edges": 11,
+        "extra_kernel_dim": 0,
+        "kernel_dim": 4,
+        "n": 4,
+        "triple_relation_span_dim": 4
+      },
+      {
+        "cut_matrix_rank": 15,
+        "cuts": 15,
+        "edges": 26,
+        "extra_kernel_dim": 1,
+        "kernel_dim": 11,
+        "n": 5,
+        "triple_relation_span_dim": 10
+      },
+      {
+        "cut_matrix_rank": 31,
+        "cuts": 31,
+        "edges": 57,
+        "extra_kernel_dim": 6,
+        "kernel_dim": 26,
+        "n": 6,
+        "triple_relation_span_dim": 20
+      }
+    ]
+  },
+  "cut_span_collapse": {
+    "all_consistent": true,
+    "all_profile_prices_match": true,
+    "all_residual_zero": true,
+    "configs": [
+      {
+        "consistent": true,
+        "cut_matrix_rank": 3,
+        "cuts": 3,
+        "edges": 4,
+        "n": 3,
+        "name": "triangle_3_4_5",
+        "num_nonzero_coefficients": 3,
+        "particular_solution": [
+          "1",
+          "3",
+          "2"
+        ],
+        "particular_solution_nonnegative": true,
+        "profile_price_mismatches": 0,
+        "profile_price_samples": 16,
+        "residual_zero": true
+      },
+      {
+        "consistent": true,
+        "cut_matrix_rank": 7,
+        "cuts": 7,
+        "edges": 11,
+        "n": 4,
+        "name": "rectangle_3x4",
+        "num_nonzero_coefficients": 6,
+        "particular_solution": [
+          "1",
+          "2",
+          "0",
+          "1",
+          "1",
+          "1",
+          "1"
+        ],
+        "particular_solution_nonnegative": true,
+        "profile_price_mismatches": 0,
+        "profile_price_samples": 2048,
+        "residual_zero": true,
+        "separable_support_solution": {
+          "coefficients": [
+            "1",
+            "2",
+            "0",
+            "1",
+            "1",
+            "1",
+            "1"
+          ],
+          "cuts": [
+            [
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              1,
+              3
+            ],
+            [
+              0,
+              2,
+              3
+            ]
+          ],
+          "matches_mean_width": true,
+          "nonnegative": true,
+          "support_cuts": [
+            [
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              1,
+              3
+            ],
+            [
+              0,
+              2,
+              3
+            ]
+          ],
+          "zero_cuts": [
+            [
+              0,
+              2
+            ]
+          ]
+        }
+      },
+      {
+        "consistent": true,
+        "cut_matrix_rank": 15,
+        "cuts": 15,
+        "edges": 26,
+        "n": 5,
+        "name": "rectangle_3x4_center",
+        "num_nonzero_coefficients": 8,
+        "particular_solution": [
+          "1",
+          "1",
+          "0",
+          "0",
+          "1/2",
+          "0",
+          "0",
+          "0",
+          "0",
+          "1",
+          "0",
+          "1",
+          "1/2",
+          "1",
+          "1"
+        ],
+        "particular_solution_nonnegative": true,
+        "profile_price_mismatches": 0,
+        "profile_price_samples": 57,
+        "residual_zero": true
+      },
+      {
+        "consistent": true,
+        "cut_matrix_rank": 31,
+        "cuts": 31,
+        "edges": 57,
+        "n": 6,
+        "name": "collinear_6",
+        "num_nonzero_coefficients": 5,
+        "particular_solution": [
+          "1",
+          "1",
+          "0",
+          "1",
+          "0",
+          "0",
+          "0",
+          "1",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "1",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "particular_solution_nonnegative": true,
+        "profile_price_mismatches": 0,
+        "profile_price_samples": 88,
+        "residual_zero": true,
+        "unit_gap_prefix_solution": {
+          "coefficients": [
+            "1",
+            "1",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "matches_mean_width": true,
+          "nonnegative": true
+        }
+      }
+    ],
+    "total_profile_price_checks": 2209,
+    "total_profile_price_mismatches": 0
+  },
+  "evidence_conventions": {
+    "bounded_computation": "finite exact checks support, never replace, proofs; caps are declared in parameters",
+    "exact_arithmetic": "integers, fractions.Fraction, exact rational-distance planar geometry",
+    "no_floating_point": true,
+    "source_conditionality": "Euclidean Theorem 1.1/5.3 and ordinary-sum bound are cited Stage-A source results; W_d separation is conditional on them. Tripod contact D(1,1,1)=8/3 is an unverified preprint claim and all tripod separation statements are conditional on it; omega_F is symbolic."
+  },
+  "lane": "round16_separations",
+  "normal_form_tripod": {
+    "all_gram_formulas_ok": true,
+    "gram_rows": [
+      {
+        "all_ok": true,
+        "counts": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "local_log2_ranks": [
+          1,
+          1,
+          1
+        ],
+        "party_checks": [
+          {
+            "gram_scalar": 1,
+            "gram_scalar_identity": true,
+            "normalized_flat": true,
+            "party": 0,
+            "rank": 2
+          },
+          {
+            "gram_scalar": 1,
+            "gram_scalar_identity": true,
+            "normalized_flat": true,
+            "party": 1,
+            "rank": 2
+          },
+          {
+            "gram_scalar": 1,
+            "gram_scalar_identity": true,
+            "normalized_flat": true,
+            "party": 2,
+            "rank": 2
+          }
+        ]
+      },
+      {
+        "all_ok": true,
+        "counts": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "local_log2_ranks": [
+          2,
+          2,
+          2
+        ],
+        "party_checks": [
+          {
+            "gram_scalar": 2,
+            "gram_scalar_identity": true,
+            "normalized_flat": true,
+            "party": 0,
+            "rank": 4
+          },
+          {
+            "gram_scalar": 2,
+            "gram_scalar_identity": true,
+            "normalized_flat": true,
+            "party": 1,
+            "rank": 4
+          },
+          {
+            "gram_scalar": 2,
+            "gram_scalar_identity": true,
+            "normalized_flat": true,
+            "party": 2,
+            "rank": 4
+          }
+        ]
+      },
+      {
+        "all_ok": true,
+        "counts": [
+          0,
+          0,
+          0,
+          2
+        ],
+        "local_log2_ranks": [
+          2,
+          2,
+          2
+        ],
+        "party_checks": [
+          {
+            "gram_scalar": 1,
+            "gram_scalar_identity": true,
+            "normalized_flat": true,
+            "party": 0,
+            "rank": 4
+          },
+          {
+            "gram_scalar": 1,
+            "gram_scalar_identity": true,
+            "normalized_flat": true,
+            "party": 1,
+            "rank": 4
+          },
+          {
+            "gram_scalar": 1,
+            "gram_scalar_identity": true,
+            "normalized_flat": true,
+            "party": 2,
+            "rank": 4
+          }
+        ]
+      },
+      {
+        "all_ok": true,
+        "counts": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "local_log2_ranks": [
+          3,
+          3,
+          3
+        ],
+        "party_checks": [
+          {
+            "gram_scalar": 2,
+            "gram_scalar_identity": true,
+            "normalized_flat": true,
+            "party": 0,
+            "rank": 8
+          },
+          {
+            "gram_scalar": 2,
+            "gram_scalar_identity": true,
+            "normalized_flat": true,
+            "party": 1,
+            "rank": 8
+          },
+          {
+            "gram_scalar": 2,
+            "gram_scalar_identity": true,
+            "normalized_flat": true,
+            "party": 2,
+            "rank": 8
+          }
+        ]
+      },
+      {
+        "all_ok": true,
+        "counts": [
+          2,
+          1,
+          1,
+          1
+        ],
+        "local_log2_ranks": [
+          4,
+          4,
+          3
+        ],
+        "party_checks": [
+          {
+            "gram_scalar": 2,
+            "gram_scalar_identity": true,
+            "normalized_flat": true,
+            "party": 0,
+            "rank": 16
+          },
+          {
+            "gram_scalar": 2,
+            "gram_scalar_identity": true,
+            "normalized_flat": true,
+            "party": 1,
+            "rank": 16
+          },
+          {
+            "gram_scalar": 4,
+            "gram_scalar_identity": true,
+            "normalized_flat": true,
+            "party": 2,
+            "rank": 8
+          }
+        ]
+      },
+      {
+        "all_ok": true,
+        "counts": [
+          1,
+          2,
+          2,
+          1
+        ],
+        "local_log2_ranks": [
+          4,
+          4,
+          5
+        ],
+        "party_checks": [
+          {
+            "gram_scalar": 4,
+            "gram_scalar_identity": true,
+            "normalized_flat": true,
+            "party": 0,
+            "rank": 16
+          },
+          {
+            "gram_scalar": 4,
+            "gram_scalar_identity": true,
+            "normalized_flat": true,
+            "party": 1,
+            "rank": 16
+          },
+          {
+            "gram_scalar": 2,
+            "gram_scalar_identity": true,
+            "normalized_flat": true,
+            "party": 2,
+            "rank": 32
+          }
+        ]
+      },
+      {
+        "all_ok": true,
+        "counts": [
+          2,
+          0,
+          2,
+          1
+        ],
+        "local_log2_ranks": [
+          5,
+          3,
+          3
+        ],
+        "party_checks": [
+          {
+            "gram_scalar": 1,
+            "gram_scalar_identity": true,
+            "normalized_flat": true,
+            "party": 0,
+            "rank": 32
+          },
+          {
+            "gram_scalar": 4,
+            "gram_scalar_identity": true,
+            "normalized_flat": true,
+            "party": 1,
+            "rank": 8
+          },
+          {
+            "gram_scalar": 4,
+            "gram_scalar_identity": true,
+            "normalized_flat": true,
+            "party": 2,
+            "rank": 8
+          }
+        ]
+      },
+      {
+        "all_ok": true,
+        "counts": [
+          0,
+          2,
+          0,
+          2
+        ],
+        "local_log2_ranks": [
+          2,
+          4,
+          4
+        ],
+        "party_checks": [
+          {
+            "gram_scalar": 4,
+            "gram_scalar_identity": true,
+            "normalized_flat": true,
+            "party": 0,
+            "rank": 4
+          },
+          {
+            "gram_scalar": 1,
+            "gram_scalar_identity": true,
+            "normalized_flat": true,
+            "party": 1,
+            "rank": 16
+          },
+          {
+            "gram_scalar": 1,
+            "gram_scalar_identity": true,
+            "normalized_flat": true,
+            "party": 2,
+            "rank": 16
+          }
+        ]
+      }
+    ],
+    "null_direction_cases": 384,
+    "null_euclidean_mismatches": 0,
+    "null_s_mismatches": 0,
+    "null_tripod_delta_mismatches": 0,
+    "tripod_delta_formula": "tripod_price(after) - tripod_price(before) = 2*u/3 (unit arms, p=2, D=8/3)",
+    "tripod_delta_values": [
+      "0",
+      "2/3"
+    ]
+  },
+  "null_pair_tensors": {
+    "all_spectra_equal_flat": true,
+    "samples": [
+      {
+        "all_flat_and_equal": true,
+        "counts_a": [
+          0,
+          0,
+          0,
+          2
+        ],
+        "counts_b": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "ranks_a": [
+          4,
+          4,
+          4
+        ],
+        "ranks_b": [
+          4,
+          4,
+          4
+        ],
+        "ranks_equal": true,
+        "spectra": [
+          {
+            "label": "a",
+            "party_specs": [
+              {
+                "normalized_flat": true,
+                "party": 0,
+                "rank": 4
+              },
+              {
+                "normalized_flat": true,
+                "party": 1,
+                "rank": 4
+              },
+              {
+                "normalized_flat": true,
+                "party": 2,
+                "rank": 4
+              }
+            ]
+          },
+          {
+            "label": "b",
+            "party_specs": [
+              {
+                "normalized_flat": true,
+                "party": 0,
+                "rank": 4
+              },
+              {
+                "normalized_flat": true,
+                "party": 1,
+                "rank": 4
+              },
+              {
+                "normalized_flat": true,
+                "party": 2,
+                "rank": 4
+              }
+            ]
+          }
+        ],
+        "t": 1
+      },
+      {
+        "all_flat_and_equal": true,
+        "counts_a": [
+          0,
+          0,
+          0,
+          4
+        ],
+        "counts_b": [
+          2,
+          2,
+          2,
+          0
+        ],
+        "ranks_a": [
+          16,
+          16,
+          16
+        ],
+        "ranks_b": [
+          16,
+          16,
+          16
+        ],
+        "ranks_equal": true,
+        "spectra": [
+          {
+            "label": "a",
+            "party_specs": [
+              {
+                "normalized_flat": true,
+                "party": 0,
+                "rank": 16
+              },
+              {
+                "normalized_flat": true,
+                "party": 1,
+                "rank": 16
+              },
+              {
+                "normalized_flat": true,
+                "party": 2,
+                "rank": 16
+              }
+            ]
+          },
+          {
+            "label": "b",
+            "party_specs": [
+              {
+                "normalized_flat": true,
+                "party": 0,
+                "rank": 16
+              },
+              {
+                "normalized_flat": true,
+                "party": 1,
+                "rank": 16
+              },
+              {
+                "normalized_flat": true,
+                "party": 2,
+                "rank": 16
+              }
+            ]
+          }
+        ],
+        "t": 2
+      }
+    ]
+  },
+  "owner": "round16-separations",
+  "parameters": {
+    "caps": {
+      "exact_cut_matrix_n_max": 6,
+      "normal_form_count_grid_e_g_max": 3,
+      "tripod_family_t_max": 16,
+      "w_family_gram_d_max": 6,
+      "w_family_power_samples": [
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "w_family_rank_d_max": 8,
+      "w_family_threshold_d_max": 64
+    },
+    "exact_arithmetic": "int, fractions.Fraction, rational-distance planar exact geometry; no floating point, no randomness, no wall clock",
+    "lane": "round16_separations",
+    "note": "bounded exact computation supports proofs only; it never proves an asymptotic or all-n statement",
+    "owner": "round16-separations",
+    "round": 16,
+    "stage": "B"
+  },
+  "provenance_sha256": {
+    "BRIEF.md": "6ee0077e227e526eba3e3e87f60f451af7ec231f709e88b515d03000f7bc4b5f",
+    "LANE_BOARD_ROUND16.md": "b7648ab73af5f08c8537990fd259787560397613329f1e41b2c95bc3e7f40ef3",
+    "ROUND16_BRIEF.md": "275398f48828ac84a62ff0148344c60368195f508213ab8607a32fdef562b5fc",
+    "experiments/geometry/notes.md": "ac983210c68f2a98d13128ae23f9f193d4fc1983f392c1275b667263ba409472",
+    "experiments/round16_arithmetic_geom/notes.md": "79e5f91f29ad89a82d6d1124bcc49306871e67333b5808092fee768238529569",
+    "experiments/round16_euclidean_chart/notes.md": "c8dff4eaebd0d0219ba6931b9b3bef94de2a6bd1a11647b153e28c35aef9401d",
+    "experiments/round16_tensor_foundations/notes.md": "9c0680f7c8fc3c049ffbcd46b66b3f0d49bb2de435ee7c6b0e01c8485a5cfe0e",
+    "sources/round16_findings.md": "baa203ac2e7e6c2c94df4659f616e0316a0999e634e55e63d2e678bfe307425e"
+  },
+  "round": 16,
+  "stage": "B",
+  "tripod_family_table": {
+    "all_euclidean_prices_equal": true,
+    "all_rank_profiles_equal": true,
+    "all_tripod_gaps_2t_over_3": true,
+    "conditional": "tripod separation is conditional on the unverified preprint contact value D(1,1,1)=8/3; Euclidean blindness is unconditional algebra",
+    "rows": [
+      {
+        "euclidean_price_rule102": "6",
+        "euclidean_price_rule90": "6",
+        "local_log2_ranks": [
+          2,
+          2,
+          2
+        ],
+        "rule102_counts": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "rule90_counts": [
+          0,
+          0,
+          0,
+          2
+        ],
+        "t": 1,
+        "tripod_normalized_gap": "1/4",
+        "tripod_normalized_rule102": "9/4",
+        "tripod_normalized_rule90": "2",
+        "tripod_price_rule102": "6",
+        "tripod_price_rule90": "16/3",
+        "tripod_raw_gap": "2/3"
+      },
+      {
+        "euclidean_price_rule102": "12",
+        "euclidean_price_rule90": "12",
+        "local_log2_ranks": [
+          4,
+          4,
+          4
+        ],
+        "rule102_counts": [
+          2,
+          2,
+          2,
+          0
+        ],
+        "rule90_counts": [
+          0,
+          0,
+          0,
+          4
+        ],
+        "t": 2,
+        "tripod_normalized_gap": "1/2",
+        "tripod_normalized_rule102": "9/2",
+        "tripod_normalized_rule90": "4",
+        "tripod_price_rule102": "12",
+        "tripod_price_rule90": "32/3",
+        "tripod_raw_gap": "4/3"
+      },
+      {
+        "euclidean_price_rule102": "18",
+        "euclidean_price_rule90": "18",
+        "local_log2_ranks": [
+          6,
+          6,
+          6
+        ],
+        "rule102_counts": [
+          3,
+          3,
+          3,
+          0
+        ],
+        "rule90_counts": [
+          0,
+          0,
+          0,
+          6
+        ],
+        "t": 3,
+        "tripod_normalized_gap": "3/4",
+        "tripod_normalized_rule102": "27/4",
+        "tripod_normalized_rule90": "6",
+        "tripod_price_rule102": "18",
+        "tripod_price_rule90": "16",
+        "tripod_raw_gap": "2"
+      },
+      {
+        "euclidean_price_rule102": "24",
+        "euclidean_price_rule90": "24",
+        "local_log2_ranks": [
+          8,
+          8,
+          8
+        ],
+        "rule102_counts": [
+          4,
+          4,
+          4,
+          0
+        ],
+        "rule90_counts": [
+          0,
+          0,
+          0,
+          8
+        ],
+        "t": 4,
+        "tripod_normalized_gap": "1",
+        "tripod_normalized_rule102": "9",
+        "tripod_normalized_rule90": "8",
+        "tripod_price_rule102": "24",
+        "tripod_price_rule90": "64/3",
+        "tripod_raw_gap": "8/3"
+      },
+      {
+        "euclidean_price_rule102": "30",
+        "euclidean_price_rule90": "30",
+        "local_log2_ranks": [
+          10,
+          10,
+          10
+        ],
+        "rule102_counts": [
+          5,
+          5,
+          5,
+          0
+        ],
+        "rule90_counts": [
+          0,
+          0,
+          0,
+          10
+        ],
+        "t": 5,
+        "tripod_normalized_gap": "5/4",
+        "tripod_normalized_rule102": "45/4",
+        "tripod_normalized_rule90": "10",
+        "tripod_price_rule102": "30",
+        "tripod_price_rule90": "80/3",
+        "tripod_raw_gap": "10/3"
+      },
+      {
+        "euclidean_price_rule102": "36",
+        "euclidean_price_rule90": "36",
+        "local_log2_ranks": [
+          12,
+          12,
+          12
+        ],
+        "rule102_counts": [
+          6,
+          6,
+          6,
+          0
+        ],
+        "rule90_counts": [
+          0,
+          0,
+          0,
+          12
+        ],
+        "t": 6,
+        "tripod_normalized_gap": "3/2",
+        "tripod_normalized_rule102": "27/2",
+        "tripod_normalized_rule90": "12",
+        "tripod_price_rule102": "36",
+        "tripod_price_rule90": "32",
+        "tripod_raw_gap": "4"
+      },
+      {
+        "euclidean_price_rule102": "42",
+        "euclidean_price_rule90": "42",
+        "local_log2_ranks": [
+          14,
+          14,
+          14
+        ],
+        "rule102_counts": [
+          7,
+          7,
+          7,
+          0
+        ],
+        "rule90_counts": [
+          0,
+          0,
+          0,
+          14
+        ],
+        "t": 7,
+        "tripod_normalized_gap": "7/4",
+        "tripod_normalized_rule102": "63/4",
+        "tripod_normalized_rule90": "14",
+        "tripod_price_rule102": "42",
+        "tripod_price_rule90": "112/3",
+        "tripod_raw_gap": "14/3"
+      },
+      {
+        "euclidean_price_rule102": "48",
+        "euclidean_price_rule90": "48",
+        "local_log2_ranks": [
+          16,
+          16,
+          16
+        ],
+        "rule102_counts": [
+          8,
+          8,
+          8,
+          0
+        ],
+        "rule90_counts": [
+          0,
+          0,
+          0,
+          16
+        ],
+        "t": 8,
+        "tripod_normalized_gap": "2",
+        "tripod_normalized_rule102": "18",
+        "tripod_normalized_rule90": "16",
+        "tripod_price_rule102": "48",
+        "tripod_price_rule90": "128/3",
+        "tripod_raw_gap": "16/3"
+      },
+      {
+        "euclidean_price_rule102": "54",
+        "euclidean_price_rule90": "54",
+        "local_log2_ranks": [
+          18,
+          18,
+          18
+        ],
+        "rule102_counts": [
+          9,
+          9,
+          9,
+          0
+        ],
+        "rule90_counts": [
+          0,
+          0,
+          0,
+          18
+        ],
+        "t": 9,
+        "tripod_normalized_gap": "9/4",
+        "tripod_normalized_rule102": "81/4",
+        "tripod_normalized_rule90": "18",
+        "tripod_price_rule102": "54",
+        "tripod_price_rule90": "48",
+        "tripod_raw_gap": "6"
+      },
+      {
+        "euclidean_price_rule102": "60",
+        "euclidean_price_rule90": "60",
+        "local_log2_ranks": [
+          20,
+          20,
+          20
+        ],
+        "rule102_counts": [
+          10,
+          10,
+          10,
+          0
+        ],
+        "rule90_counts": [
+          0,
+          0,
+          0,
+          20
+        ],
+        "t": 10,
+        "tripod_normalized_gap": "5/2",
+        "tripod_normalized_rule102": "45/2",
+        "tripod_normalized_rule90": "20",
+        "tripod_price_rule102": "60",
+        "tripod_price_rule90": "160/3",
+        "tripod_raw_gap": "20/3"
+      },
+      {
+        "euclidean_price_rule102": "66",
+        "euclidean_price_rule90": "66",
+        "local_log2_ranks": [
+          22,
+          22,
+          22
+        ],
+        "rule102_counts": [
+          11,
+          11,
+          11,
+          0
+        ],
+        "rule90_counts": [
+          0,
+          0,
+          0,
+          22
+        ],
+        "t": 11,
+        "tripod_normalized_gap": "11/4",
+        "tripod_normalized_rule102": "99/4",
+        "tripod_normalized_rule90": "22",
+        "tripod_price_rule102": "66",
+        "tripod_price_rule90": "176/3",
+        "tripod_raw_gap": "22/3"
+      },
+      {
+        "euclidean_price_rule102": "72",
+        "euclidean_price_rule90": "72",
+        "local_log2_ranks": [
+          24,
+          24,
+          24
+        ],
+        "rule102_counts": [
+          12,
+          12,
+          12,
+          0
+        ],
+        "rule90_counts": [
+          0,
+          0,
+          0,
+          24
+        ],
+        "t": 12,
+        "tripod_normalized_gap": "3",
+        "tripod_normalized_rule102": "27",
+        "tripod_normalized_rule90": "24",
+        "tripod_price_rule102": "72",
+        "tripod_price_rule90": "64",
+        "tripod_raw_gap": "8"
+      },
+      {
+        "euclidean_price_rule102": "78",
+        "euclidean_price_rule90": "78",
+        "local_log2_ranks": [
+          26,
+          26,
+          26
+        ],
+        "rule102_counts": [
+          13,
+          13,
+          13,
+          0
+        ],
+        "rule90_counts": [
+          0,
+          0,
+          0,
+          26
+        ],
+        "t": 13,
+        "tripod_normalized_gap": "13/4",
+        "tripod_normalized_rule102": "117/4",
+        "tripod_normalized_rule90": "26",
+        "tripod_price_rule102": "78",
+        "tripod_price_rule90": "208/3",
+        "tripod_raw_gap": "26/3"
+      },
+      {
+        "euclidean_price_rule102": "84",
+        "euclidean_price_rule90": "84",
+        "local_log2_ranks": [
+          28,
+          28,
+          28
+        ],
+        "rule102_counts": [
+          14,
+          14,
+          14,
+          0
+        ],
+        "rule90_counts": [
+          0,
+          0,
+          0,
+          28
+        ],
+        "t": 14,
+        "tripod_normalized_gap": "7/2",
+        "tripod_normalized_rule102": "63/2",
+        "tripod_normalized_rule90": "28",
+        "tripod_price_rule102": "84",
+        "tripod_price_rule90": "224/3",
+        "tripod_raw_gap": "28/3"
+      },
+      {
+        "euclidean_price_rule102": "90",
+        "euclidean_price_rule90": "90",
+        "local_log2_ranks": [
+          30,
+          30,
+          30
+        ],
+        "rule102_counts": [
+          15,
+          15,
+          15,
+          0
+        ],
+        "rule90_counts": [
+          0,
+          0,
+          0,
+          30
+        ],
+        "t": 15,
+        "tripod_normalized_gap": "15/4",
+        "tripod_normalized_rule102": "135/4",
+        "tripod_normalized_rule90": "30",
+        "tripod_price_rule102": "90",
+        "tripod_price_rule90": "80",
+        "tripod_raw_gap": "10"
+      },
+      {
+        "euclidean_price_rule102": "96",
+        "euclidean_price_rule90": "96",
+        "local_log2_ranks": [
+          32,
+          32,
+          32
+        ],
+        "rule102_counts": [
+          16,
+          16,
+          16,
+          0
+        ],
+        "rule90_counts": [
+          0,
+          0,
+          0,
+          32
+        ],
+        "t": 16,
+        "tripod_normalized_gap": "4",
+        "tripod_normalized_rule102": "36",
+        "tripod_normalized_rule90": "32",
+        "tripod_price_rule102": "96",
+        "tripod_price_rule90": "256/3",
+        "tripod_raw_gap": "32/3"
+      }
+    ],
+    "t_max": 16
+  },
+  "w_family_separation": {
+    "all_rank_profiles_equal_d": true,
+    "d25_power_inequalities": [
+      {
+        "integer_ratio_gt_1": true,
+        "lhs": "15625",
+        "rhs": "15552",
+        "t": 1
+      },
+      {
+        "integer_ratio_gt_1": true,
+        "lhs": "244140625",
+        "rhs": "241864704",
+        "t": 2
+      },
+      {
+        "integer_ratio_gt_1": true,
+        "lhs": "3814697265625",
+        "rhs": "3761479876608",
+        "t": 3
+      }
+    ],
+    "exact_rank_bounds_note": {
+      "diag_d_exact_rank": "R(diag_d)=d: flattening lower bound d and d rank-1 terms",
+      "exact_rank_not_claimed_equal": true,
+      "w_d_rank_bounds": "d <= R(U_d) <= 3(d-1): flattening lower bound d; three fixed-vector wires upper bound"
+    },
+    "gram_rows": [
+      {
+        "d": 2,
+        "diag_gram_is_identity": true,
+        "diag_normalized_spectrum": [
+          "1/2",
+          "1/2"
+        ],
+        "diag_rank_0": 2,
+        "spectra_equal": false,
+        "w_gram_diagonal": [
+          "1",
+          "2"
+        ],
+        "w_gram_matches_d_minus_1_then_twos": true,
+        "w_normalized_spectrum": [
+          "1/3",
+          "2/3"
+        ],
+        "w_rank_0": 2
+      },
+      {
+        "d": 3,
+        "diag_gram_is_identity": true,
+        "diag_normalized_spectrum": [
+          "1/3",
+          "1/3",
+          "1/3"
+        ],
+        "diag_rank_0": 3,
+        "spectra_equal": true,
+        "w_gram_diagonal": [
+          "2",
+          "2",
+          "2"
+        ],
+        "w_gram_matches_d_minus_1_then_twos": true,
+        "w_normalized_spectrum": [
+          "1/3",
+          "1/3",
+          "1/3"
+        ],
+        "w_rank_0": 3
+      },
+      {
+        "d": 4,
+        "diag_gram_is_identity": true,
+        "diag_normalized_spectrum": [
+          "1/4",
+          "1/4",
+          "1/4",
+          "1/4"
+        ],
+        "diag_rank_0": 4,
+        "spectra_equal": false,
+        "w_gram_diagonal": [
+          "3",
+          "2",
+          "2",
+          "2"
+        ],
+        "w_gram_matches_d_minus_1_then_twos": true,
+        "w_normalized_spectrum": [
+          "1/3",
+          "2/9",
+          "2/9",
+          "2/9"
+        ],
+        "w_rank_0": 4
+      },
+      {
+        "d": 5,
+        "diag_gram_is_identity": true,
+        "diag_normalized_spectrum": [
+          "1/5",
+          "1/5",
+          "1/5",
+          "1/5",
+          "1/5"
+        ],
+        "diag_rank_0": 5,
+        "spectra_equal": false,
+        "w_gram_diagonal": [
+          "4",
+          "2",
+          "2",
+          "2",
+          "2"
+        ],
+        "w_gram_matches_d_minus_1_then_twos": true,
+        "w_normalized_spectrum": [
+          "1/3",
+          "1/6",
+          "1/6",
+          "1/6",
+          "1/6"
+        ],
+        "w_rank_0": 5
+      },
+      {
+        "d": 6,
+        "diag_gram_is_identity": true,
+        "diag_normalized_spectrum": [
+          "1/6",
+          "1/6",
+          "1/6",
+          "1/6",
+          "1/6",
+          "1/6"
+        ],
+        "diag_rank_0": 6,
+        "spectra_equal": false,
+        "w_gram_diagonal": [
+          "5",
+          "2",
+          "2",
+          "2",
+          "2",
+          "2"
+        ],
+        "w_gram_matches_d_minus_1_then_twos": true,
+        "w_normalized_spectrum": [
+          "1/3",
+          "2/15",
+          "2/15",
+          "2/15",
+          "2/15",
+          "2/15"
+        ],
+        "w_rank_0": 6
+      }
+    ],
+    "power_rows": [
+      {
+        "d": 2,
+        "diag_ranks": [
+          4,
+          4,
+          4
+        ],
+        "equal_d_power_t": true,
+        "expected_rank": 4,
+        "t": 2,
+        "w_ranks": [
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "d": 2,
+        "diag_ranks": [
+          8,
+          8,
+          8
+        ],
+        "equal_d_power_t": true,
+        "expected_rank": 8,
+        "t": 3,
+        "w_ranks": [
+          8,
+          8,
+          8
+        ]
+      },
+      {
+        "d": 3,
+        "diag_ranks": [
+          9,
+          9,
+          9
+        ],
+        "equal_d_power_t": true,
+        "expected_rank": 9,
+        "t": 2,
+        "w_ranks": [
+          9,
+          9,
+          9
+        ]
+      },
+      {
+        "d": 4,
+        "diag_ranks": [
+          16,
+          16,
+          16
+        ],
+        "equal_d_power_t": true,
+        "expected_rank": 16,
+        "t": 2,
+        "w_ranks": [
+          16,
+          16,
+          16
+        ]
+      }
+    ],
+    "proof_monotonicity": {
+      "g25": 73,
+      "g_diff_at_25": 628,
+      "g_diff_quadratic_positive_from_d": 17
+    },
+    "rank_rows": [
+      {
+        "all_equal_d": true,
+        "d": 2,
+        "diag_ranks": [
+          2,
+          2,
+          2
+        ],
+        "w_ranks": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "all_equal_d": true,
+        "d": 3,
+        "diag_ranks": [
+          3,
+          3,
+          3
+        ],
+        "w_ranks": [
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "all_equal_d": true,
+        "d": 4,
+        "diag_ranks": [
+          4,
+          4,
+          4
+        ],
+        "w_ranks": [
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "all_equal_d": true,
+        "d": 5,
+        "diag_ranks": [
+          5,
+          5,
+          5
+        ],
+        "w_ranks": [
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "all_equal_d": true,
+        "d": 6,
+        "diag_ranks": [
+          6,
+          6,
+          6
+        ],
+        "w_ranks": [
+          6,
+          6,
+          6
+        ]
+      },
+      {
+        "all_equal_d": true,
+        "d": 7,
+        "diag_ranks": [
+          7,
+          7,
+          7
+        ],
+        "w_ranks": [
+          7,
+          7,
+          7
+        ]
+      },
+      {
+        "all_equal_d": true,
+        "d": 8,
+        "diag_ranks": [
+          8,
+          8,
+          8
+        ],
+        "w_ranks": [
+          8,
+          8,
+          8
+        ]
+      }
+    ],
+    "rank_scan_d_max": 8,
+    "sample_exact_ratios": [
+      {
+        "d": 25,
+        "ratio_d3_over_27_dminus1_sq": "15625/15552",
+        "ratio_gt_1": true,
+        "relative_gap_fraction_limit_note": "price gap = (1/2) log2 ratio; ratio ~ d/27, so relative gap tends to 1/3",
+        "two_times_price_gap_bits_is_log2_ratio": "15625/15552"
+      },
+      {
+        "d": 30,
+        "ratio_d3_over_27_dminus1_sq": "1000/841",
+        "ratio_gt_1": true,
+        "relative_gap_fraction_limit_note": "price gap = (1/2) log2 ratio; ratio ~ d/27, so relative gap tends to 1/3",
+        "two_times_price_gap_bits_is_log2_ratio": "1000/841"
+      },
+      {
+        "d": 50,
+        "ratio_d3_over_27_dminus1_sq": "125000/64827",
+        "ratio_gt_1": true,
+        "relative_gap_fraction_limit_note": "price gap = (1/2) log2 ratio; ratio ~ d/27, so relative gap tends to 1/3",
+        "two_times_price_gap_bits_is_log2_ratio": "125000/64827"
+      },
+      {
+        "d": 64,
+        "ratio_d3_over_27_dminus1_sq": "262144/107163",
+        "ratio_gt_1": true,
+        "relative_gap_fraction_limit_note": "price gap = (1/2) log2 ratio; ratio ~ d/27, so relative gap tends to 1/3",
+        "two_times_price_gap_bits_is_log2_ratio": "262144/107163"
+      }
+    ],
+    "strict_inequality_all_25_to_max": true,
+    "strict_inequality_first_d": 25,
+    "strict_inequality_none_below_25": true,
+    "threshold_scan_d_max": 64
+  }
+}

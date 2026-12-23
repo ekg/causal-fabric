@@ -252,6 +252,9 @@ ID_PREFIX = {
     "experiments/round17_minfty_adv/claims.tsv": "R17MINF-",
     "experiments/round17_ca_level5/claims.tsv": "R17CA5-",
     "experiments/round17_wave3_audit/claims.tsv": "R17W3AUD-",
+    "experiments/round17_fourparty_nonflat/claims.tsv": "R17FOUR2-",
+    "experiments/round17_spectral_exotic/claims.tsv": "R17SPEC3-",
+    "experiments/round17_wave4_audit/claims.tsv": "R17W4AUD-",
 }
 
 LEDGERS = [
@@ -500,6 +503,9 @@ LEDGERS = [
     "experiments/round17_minfty_adv/claims.tsv",
     "experiments/round17_ca_level5/claims.tsv",
     "experiments/round17_wave3_audit/claims.tsv",
+    "experiments/round17_fourparty_nonflat/claims.tsv",
+    "experiments/round17_spectral_exotic/claims.tsv",
+    "experiments/round17_wave4_audit/claims.tsv",
 ]
 
 

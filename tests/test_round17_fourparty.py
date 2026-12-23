@@ -78,6 +78,14 @@ def test_exact_tensor_rank_separation():
     assert sep["detail"] == {"R_T2": 8, "R_T1": ">=9 (<=16)"}
 
 
+def test_concise_and_restriction_incomparable():
+    row = [c for c in RESULTS["finite_checks"]
+           if c["name"] == "both_tensors_concise_and_restriction_incomparable"][0]
+    assert row["ok"] is True
+    assert row["detail"]["singleton_flattening_ranks_T1"] == [8, 4, 4, 2]
+    assert row["detail"]["singleton_flattening_ranks_T2"] == [8, 4, 4, 2]
+
+
 def test_exact_gram_flatness_certificate():
     t = core.tensor_T1()
     sp = core.cut_gram_and_spectrum(t, 3)  # AB|CD

@@ -279,6 +279,16 @@ def build_all() -> Dict[str, Any]:
     check("GL_inequivalence_and_restriction_nonfactors",
           T1_rank_ge_9 and T2_rank_exact_8,
           {"reason": "GL-local equivalence preserves tensor rank; 8 != >=9. All party cuts have rank>1, so the 4-party tensor is connected/nonfactorizable (not a product across any party partition)."})
+    # Concise + same local dims + GL-inequivalent => restriction-incomparable.
+    dims_T1 = [cut_gram_and_spectrum(T1, m)["rank"] for m in (1, 2, 4, 8)]
+    dims_T2 = [cut_gram_and_spectrum(T2, m)["rank"] for m in (1, 2, 4, 8)]
+    concise_ok = dims_T1 == dims_T2 == list(DIMS)
+    check("both_tensors_concise_and_restriction_incomparable",
+          concise_ok and T1_rank_ge_9 and T2_rank_exact_8,
+          {"singleton_flattening_ranks_T1": dims_T1,
+           "singleton_flattening_ranks_T2": dims_T2,
+           "local_dims": list(DIMS),
+           "reason": "Both tensors are concise (all singleton flattening ranks equal local dims). Any local-map restriction between concise tensors of identical local dimensions must have every local map invertible (rank/flattening rank is full), hence is GL equivalence. Since rank(T2)=8 != rank(T1)>=9, neither T1<=T2 nor T2<=T1."})
     # Construction note: not an independent party factor; shares party A.
     check("construction_connected_not_independent_party_product",
           len(T1) == 16 and len(T2) == 8 and matched,

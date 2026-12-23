@@ -28,7 +28,11 @@ basis relabeling), `Delta_4 = Σ_{i=0}^3 |i>_{A1}|i>_B|i>_C`, and
 3. **Exact tensor rank separation:** `R(T2)=8` (eight-term support and
    `A|BCD` flattening rank 8), while `R(T1)>=9` (and `<=16` from support).
    Therefore `T1,T2` are not locally `GL`-equivalent and not locally
-   unitary-equivalent.
+   unitary-equivalent. Both tensors are concise (`rank_i = dim_i` for every
+   singleton cut); any local-map restriction between concise tensors of the
+   same local dimensions must have every local map full-rank hence invertible,
+   i.e. is a `GL` equivalence. Hence `T1` and `T2` are **restriction-incomparable**:
+   `T1≰T2` and `T2≰T1`.
 4. The construction is an honest controlled lift: splitting `A=A1⊗A2`
    exposes `M_2/Delta_4` and the Bell edge, and the pair shares party `A`, so
    it is not an independent party-partition product; nevertheless it is a

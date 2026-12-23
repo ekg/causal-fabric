@@ -389,6 +389,31 @@
     },
     {
       "detail": {
+        "local_dims": [
+          8,
+          4,
+          4,
+          2
+        ],
+        "reason": "Both tensors are concise (all singleton flattening ranks equal local dims). Any local-map restriction between concise tensors of identical local dimensions must have every local map invertible (rank/flattening rank is full), hence is GL equivalence. Since rank(T2)=8 != rank(T1)>=9, neither T1<=T2 nor T2<=T1.",
+        "singleton_flattening_ranks_T1": [
+          8,
+          4,
+          4,
+          2
+        ],
+        "singleton_flattening_ranks_T2": [
+          8,
+          4,
+          4,
+          2
+        ]
+      },
+      "name": "both_tensors_concise_and_restriction_incomparable",
+      "ok": true
+    },
+    {
+      "detail": {
         "T1": "M2_{A1,B,C} \u2297 Bell_{A2,D}, with A=A1\u2297A2 grouped; support 16",
         "T2": "Delta_4_{A1,B,C} \u2297 Bell_{A2,D}, with A=A1\u2297A2 grouped; support 8",
         "caveat": "parties are connected (no party-partition product), but splitting A into A1,A2 exposes the seed M2/Delta_4 plus Bell; state this honestly"
@@ -677,7 +702,7 @@
   },
   "summary": {
     "all_ok": true,
-    "check_count": 8,
+    "check_count": 9,
     "check_failures": 0
   },
   "test_command": "python3 -m pytest -q tests/test_round17_fourparty.py",

@@ -358,6 +358,8 @@ python3 -m experiments.round17_endpoint_exact.run_all >/tmp/causal_fabric_round1
 python3 -m experiments.round17_spectral_status.run_all >/tmp/causal_fabric_round17_spectral_status.log
 python3 -m experiments.round17_ftilde_axioms.run_all >/tmp/causal_fabric_round17_ftilde_axioms.log
 python3 -m experiments.round17_k4_subrank.run_all >/tmp/causal_fabric_round17_k4_subrank.log
+python3 -m experiments.round17_ftilde_status.run_all >/tmp/causal_fabric_round17_ftilde_status.log
+python3 -m experiments.round17_oa_subrank.run_all >/tmp/causal_fabric_round17_oa_subrank.log
 CMDS
   run_batch <<'CMDS'
 python3 -m experiments.round17_adv.run_all >/tmp/causal_fabric_round17_adv.log

@@ -343,6 +343,24 @@ geometric-price separator is proved. In detail:**
    balanced geometric-price separation or new spectral point separating
    declared pairs is proved.
 
+   **Wave-5 regularized/interval spectral research (`round17_exotic_regularized`, `round17_interval_subrank`, `round17_wave5_audit`):**
+   exact flat evaluation `E_theta=R_theta=M^theta=Σθ_b log2 R_b` for all θ
+   (upper laminar) on all-cuts-flat tensors; regularized lower quantum
+   `F~_theta` properties, sandwich/no-go for max-rank/slice/asymptotic-slice/
+   partition regularizations, rank-pair rigidity, convex/geometric
+   interpolation/pointwise/RMS/support-size no-gos, exact S15 entropy bracket
+   `17/10<H_AB<9/5<2` with `F_theta(S)<=F~_theta(S)<=4` and `F_theta(S)<4`;
+   VZ interval duality `[Q~,R~]`, exact endpoint bounds, box restrictions,
+   exact `R~` for Delta3/4, OA±16, twisted16, rect4, T2_m=4·2^m, bounds
+   D4/Q8∈[20,512], T1_m∈[4·2^m,2^{ω+m}], exact `Q~` Delta3/4/T1_m/T2_m=2,
+   A_trivial=4, OA±/twisted∈[2,4] (invalid 4-refinement rejected), rect=1,
+   algebra C4 vs M2 comparison, tensor-power rank multiplicativity,
+   endpoint-separator/GP scope and pair-by-pair no-go. Wave-5 audit has 21
+   checks 0 failures over 27 claims (11 replicated, 15 qualified, 1 historical
+   partially-refuted R17INTV-11 corrected post-audit, 0 refuted/underdetermined);
+   documentation/sign/scope fixes D1-D6 applied; no new spectral point or
+   unconditional balanced geometric-price separator.
+
 ## 2. Worked examples
 
 **(a) Conjecture F and the convex-union support identity.** For
@@ -404,7 +422,10 @@ spectra with different tensor rank exist at local dimension 3.
   audited (32 checks 0 failures; 46 claims 29/16/1/0). Wave-4 adds the
   twisted Pauli M2(C) non-GL connected balanced pair, non-flat conjugate pair,
   rank-only classification/operation refutations and ALP interval witness,
-  independently audited (33 checks 0 failures; 30 claims 20/10/0/0).
+  independently audited (33 checks 0 failures; 30 claims 20/10/0/0). Wave-5
+  adds exact regularized/flat evaluation, no-go for natural point
+  regularizations/operations and interval Q~/R~ calculations, independently
+  audited (21 checks 0 failures; 27 claims 11/15/1 historical/0/0).
 - **Honest limitations/sustained failure:** the universal geometric-price
   determination statement is **unconditionally refuted within the declared
   finite-metric GP1–GP8 axiom class** by `D_2/U_2` and `P_theta`; the
@@ -459,6 +480,17 @@ spectra with different tensor rank exist at local dimension 3.
   multiplicativity, sum/product normalization, inverse monotonicity on
   `<2>_3≤M_2`, and algebra block-degree/Alder-Strassen candidates fail;
   `W∈[3·2^{-2/3},2]` with `R~(W)=2`; ALP `T_{36,25}` gives `25>22`, `674<1586`.
+- **Regularized/interval obstructions (`round17_exotic_regularized`,
+  `round17_interval_subrank`):** on all-cuts-flat tensors every lower and
+  regularized quantum functional equals `Σθ_b log2 R_b`; `R_theta` sandwich
+  bounds and S15 strict gap `F_theta(S)<4` exact entropy `17/10<H_AB<9/5<2`;
+  natural pointwise/regeometric/slice/partition/max-rank/algebra/interpolation/
+  support-size candidates fail an axiom; VZ interval `[Q~,R~]` has exact
+  endpoints for Delta3/4, OA±16, twisted16, rect4, T2_m=4·2^m, D4/Q8 bounds
+  [20,512], `Q~` Delta3/4/T1_m/T2_m=2, A_trivial=4, OA±/twisted [2,4] (with
+  the embedded-A contraction only giving Q~≥1 because of the trivial-leg cut),
+  rect=1; no pair has provably disjoint intervals; endpoint difference iff
+  omega>2 for Delta4/M2 and R~(U3)>3 for Y3/U3.
 - **Crossing-upper flat formula refuted (Wave-3, R17BALADV-12):** for
   `T=<2>_4=U_2^4` (all 7 cuts flat rank2, balanced), crossing
   `theta=(1/2,1/2)` on `AB|CD,BC|AD` gives
@@ -765,6 +797,25 @@ BCFLN, VZ, SDW, 2503.22633v1, Rather, Goyeneche-Zyczkowski, Verstraete,
 Alder-Strassen/Winograd; some cited theorem numbers remain source-bounded).
 
 
+### C8. Independent Wave-5 audit (`round17_wave5_audit`)
+
+Fresh non-importing exact audit of `round17_exotic_regularized` (12 claims) and
+`round17_interval_subrank` (15 claims): 12 audit claims, 21 checks 0 failures;
+294/294 committed cross-checks match; small tensor profiles/box restrictions/
+Fourier-Pauli-Strassen7/contraction/S15 bracket/pointwise witnesses/interval
+bounds/D4Q8 512-entry LU recomputed; no floats/numpy/slice. Verdict ledger
+over 27 claims pre-remediation: 11 replicated, 15 qualified, 1 partially_refuted
+(R17INTV-11 false statement that laminar upper quantum functionals are not
+spectral; corrected post-audit), 0 refuted/underdetermined. Critical D7 check
+showed D→C^1 contracts T_alpha to embedded 3-party A_alpha, but the embedded
+4-party tensor has Q~=1 (trivial-leg cut rank), so Q~ restriction only gives
+≥1 and the interval [2,4] stands (OA± same). Documentation/sign/scope fixes
+D1-D6 applied (convex sign, non-strict sandwich, proof detail, D4/Q8
+rank-product bound label, laminar-upper spectral correction, Q(T^n)<4^n);
+target lanes rerun with 0 failures. Open: exact Q~ OA±/twisted, F~_theta
+spectral status, exotic points, omega>2, R~(U3)>3, source P_E.
+
+
 ## 7. Open map and next decisive experiments
 
 - **P1 central separation:** the universal statement is already refuted
@@ -804,9 +855,11 @@ Alder-Strassen/Winograd; some cited theorem numbers remain source-bounded).
 - **P7 functionals:** 3-party GP1–GP7 realizability/determination is resolved
   by `round17_realize`; Wave-3/4 classify flat quantum evaluations, rank-only
   spectral points (k=3,4), refute natural operations/algebra functionals and
-  prove QG4/collapse no-go; remaining open: explicit exotic separator outside
-  QG4, full k≥4 rank-only classification, GP8 perimeter/every placement,
-  settle `ω>2` and unconditional balanced pairs.
+  prove QG4/collapse no-go; Wave-5 classifies regularized/interval candidates
+  and exact Q~/R~ endpoints; remaining open: explicit exotic separator outside
+  QG4, full k≥4 rank-only classification, F~_theta spectral status, exact Q~
+  OA/twisted in [2,4], GP8 perimeter/every placement, settle `ω>2` and
+  unconditional balanced pairs.
 - **P8 inverse geometry:** cyclic/2D-grid cut-LP attainability; general-n
   tree/star/double-star achievability; spatial dimension/interaction-range/
   congestion/spacetime-volume lower bounds; causal bridge for code tensors.
@@ -834,12 +887,12 @@ Alder-Strassen/Winograd; some cited theorem numbers remain source-bounded).
   kernel-checked theorems + private helpers, no sorry/admit, import
   `Contextual` only, 4 tests, Lake `Round17` target added, 65 jobs total).
 - Final integrated verification: `bash tools/reproduce.sh --quick` →
-  **3,005 passed across 237 test files, 0 failures**; Lake build **65
+  **3,044 passed across 240 test files, 0 failures**; Lake build **65
   jobs** (including `Round17`); manifests verified (**70 Round-16 hashes**,
-  **230 Round-17 hashes** across 30 Round-17 manifests).
-- `claims.tsv`: **3771 integrated claims, 496 Round-17** (391 proved, 53
-  independently reproduced, 41 conjectural, 11 refuted), 32 Round-17 claim
-  files (including Wave-3/4 research and audit lanes, source and Lean).
+  **256 Round-17 hashes** across 33 Round-17 manifests).
+- `claims.tsv`: **3810 integrated claims, 535 Round-17** (420 proved, 62
+  independently reproduced, 42 conjectural, 11 refuted), 35 Round-17 claim
+  files (including Wave-3/4/5 research and audit lanes, source and Lean).
 - Standalone manuscript: `manuscript_round17.md` (surviving proofs,
   dependencies, counterexamples, reproducible-artifact pointers).
 - All central exact certificates (Fraction/GF(2)/GF(3)/cyclotomic/Lean)

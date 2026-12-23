@@ -516,6 +516,7 @@ def flat_evaluation() -> dict:
         "profile_equal_within_pair": core.cut_profile(D4) == core.cut_profile(Q8),
         "all_cuts_flat": False,
         "mask5_nonflat": True,
+        "uniform_value_is_rank_product_bound_only": "D4/Q8 is not all-cuts-flat; product^{1/m} is M^theta rank-product bound, not E_theta/F_theta; blindness is by LU equivalence",
         "monotone_invariance_witness": "committed R17SPEC3-08 exact Q(sqrt(2),i) unitary U with (U^4) T_D4 = T_Q8",
         "source": "recomputed independently in this lane from the order-8 group definitions",
     }
@@ -1044,7 +1045,7 @@ def pointwise_combinations() -> dict:
                 "values": conv_vals,
                 "mult_identity": (
                     "f(S) = lambda phi_1(S)+(1-lambda) phi_2(S) fails multiplicativity by "
-                    "-lambda(1-lambda)(phi_1(S)-phi_2(S))(phi_1(T)-phi_2(T))"
+                    "+lambda(1-lambda)(phi_1(S)-phi_2(S))(phi_1(T)-phi_2(T)) (on T_x,T_z lambda=1/2 gives -1/4)"
                 ),
                 "fails_multiplicativity": conv_fail,
                 "exact_2_lt_9_over_4": conv_exact,

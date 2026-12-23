@@ -214,3 +214,13 @@ laboratory; complete/correct Round 16 first.
   isospectral note; documentation fixes applied). Final quick: 3005 tests/237
   files, Lake 65, 70 R16 + 230 R17 hashes/30 manifests, claims 3771 total/496
   R17 (391/53/41/11).
+
+- Wave-5 merged and audited: `round17_exotic_regularized` (12 claims;
+  regularized lower/upper candidates, flat evaluation, operation/algebra/
+  slice/support entropy no-gos, exact S15 gap), `round17_interval_subrank`
+  (15 claims; VZ interval Q~/R~ exact/bounds, box restrictions, algebra C4 vs
+  M2, tensor-power rank multiplicativity, endpoint/GP scope, pair no-go),
+  `round17_wave5_audit` (12 claims, 21 checks 0 failures; 27 claims 11/15/
+  1 historical partially-refuted R17INTV-11 corrected/0/0; D1-D8 repairs;
+  D7 validates [2,4]). Final quick: 3044 tests/240 files, Lake 65, 70 R16 +
+  256 R17 hashes/33 manifests, claims 3810 total/535 R17 (420/62/42/11).

@@ -398,9 +398,13 @@ Exact square certificates (`results.json: tensor_powers`):
   cut rank 64 = support 64, so `Q=4` and `R=64` exactly.
 
 For the all-cuts-flat dims-4 tensors `OA_plus, OA_minus, T_trivial,
-T_pauli`, `Q(T^{otimes n}) = 4^n` and `R(T^{otimes n}) = 16^n` for every
-`n` (Theorem 5 with min cut rank 4, max cut rank 16 = support 16); these
-recover `Q~ <= 4` and `R~ = 16` but do not shrink the `[2,4]` lower side.
+T_pauli`, cut ranks and support multiply, so `R(T^{otimes n})=16^n` for
+every `n`, while `Q(T^{otimes n}) < 4^n` for every finite `n`: a
+`<4^n>_4 <= T^{otimes n}` restriction would force invertible local maps
+and every cut rank `4^n`, contradicting the `2|2` cut rank `16^n`.
+Consequently `Q~ = sup_n Q(T^{otimes n})^{1/n}` remains in `[2,4]`; no
+endpoint enhancement follows (audit D6 corrected the earlier false `4^n`
+equality).
 For `T_rect`, `supp = 4^n`, min cut rank `2^n`, max cut rank `4^n`, so
 `R(T_rect^{otimes n})=4^n` and `Q(T_rect^{otimes n}) in [1,2^n]`.
 
@@ -460,6 +464,11 @@ intervals block only the endpoint-difference certificate and do **not**
 prove spectral blindness. Conversely, VZ26 Theorem 1.1 (and Figure 1)
 identifies `Delta(T)` with the whole closed interval `[Q~(T),R~(T)]` for
 every complex tensor `T`.
+
+*Audit D7 note.* Contracting `T_alpha` with the all-ones functional on the
+fourth leg produces the embedded 3-party `iota(A_alpha)`. Its 4-party
+asymptotic subrank is 1 (trivial leg cut rank1), so restriction monotonicity
+only gives `Q~(T_alpha)>=1`; it does not refine the `[2,4]` interval.
 
 **Theorem 7(c) (GP realization scope).** For 3-party complex tensors,
 round17_realize Theorem 2 turns every universal spectral point into an

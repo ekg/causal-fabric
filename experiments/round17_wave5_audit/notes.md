@@ -466,3 +466,21 @@ rank-pair, interval box certificates / Fourier / Pauli / Strassen7 /
 contraction / T_rect box search / D4-Q8 unitaries and 512-entry map),
 critical adversarial check, cross-check agreement, 27-claim verdict ledger,
 registers, own static scan and deterministic rebuild equality.
+
+## 10. Post-audit target remediation (after Wave-5 integration)
+
+Target lanes were repaired after this audit. `round17_exotic_regularized`:
+D1 convex-combination defect sign corrected to `+lambda(1-lambda)(...)`
+(`-1/4` on T_x,T_z at lambda=1/2); D2 strict gap changed to
+`F_theta(S)<=F~_theta(S)<=4` with `F_theta(S)<4`; D3 superadditivity proof
+detail replaced by convergence/epsilon-binomial argument; D4 D4/Q8 value
+labelled only as rank-product `M^theta` bound, not flat evaluation.
+`round17_interval_subrank`: D5 corrected to state laminar upper quantum
+functionals ARE spectral (VZ26 Thm 6.8/1.9), lower functionals not spectral
+(BCFLN Thm 3.14); D6 replaced false `Q(T^⊗n)=4^n` by
+`Q(T^⊗n)<4^n` (invertibility/cut-rank obstruction) with `R(T^⊗n)=16^n`
+and Q~∈[2,4] unchanged; D7 critical check confirms contraction to embedded
+A gives only Q~≥1, so [2,4] stands. D8 counts are 12 exotic + 15 interval =27.
+Both target lanes rerun deterministically with 0 check failures and tests
+passing; audit results/manifest refreshed; historical discrepancy register and
+pre-remediation verdict ledger retained for provenance.

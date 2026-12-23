@@ -434,6 +434,43 @@ and primary sources recorded; no unconditional balanced geometric-price
 separator or new spectral point separating declared pairs.
 
 
+## 4septies. Wave-5 regularized quantum values and interval subrank/rank
+
+**Flat evaluation and regularizations (`round17_exotic_regularized`).** For
+every all-cuts-flat tensor T and every θ, `E_theta=R_theta=M^theta=Σθ_b log2
+R_b` (upper E^θ too for laminar θ); regularized lower `F~_theta` is a Fekete
+limit, monotone/normalized/supermultiplicative/superadditive with
+`F_theta<=F~_theta<=M^theta` and equals CVZ spectral points on singleton/T_lq,
+its additivity outside T_lq open; laminar upper regularization is the
+existing VZ spectral point; max-rank/slice/asymptotic-slice/partition
+regularizations fail multiplicativity/submultiplicativity; rank-pair rigidity
+phi=r_a or r_c; convex/geometric interpolation, max/min/sum/product/inverse/
+powers/RMS, support-size and entropy-filtration candidates fail an axiom;
+exact S15 entropy `17/10<H_AB<9/5<2` gives `F_theta(S)<=F~_theta(S)<=4` and
+`F_theta(S)<4` (strict middle open). Six declared balanced pairs are blind.
+
+**Interval subrank/rank (`round17_interval_subrank`).** VZ interval duality
+`{phi(T)}=[Q~(T),R~(T)]` reduces endpoint separation to Q~ or R~. Exact:
+`R~(Delta3)=3`, `R~(Delta4)=4`, `R~(OA±)=16`, `R~(twisted)=16`,
+`R~(rect)=4`, `R~(T2_m)=4·2^m`; bounds `R~(D4/Q8)∈[20,512]`,
+`R~(T1_m)∈[4·2^m,2^{ω+m}]`; `Q~(Delta3)=3`, `Q~(Delta4)=4`,
+`Q~(T1_m)=Q~(T2_m)=2`, `Q~(A_trivial)=4`, `Q~(rect)=1`;
+`Q~(OA±),Q~(twisted)∈[2,4]` (the D→C contraction to embedded A_alpha only
+gives Q~≥1 because the trivial-leg cut has rank1, so [2,4] stands);
+`Q~(D4/Q8)∈[2,8]`; box restrictions `<2>_3<=M2`, `<2>_4<=OA±/twisted/D4Q8`,
+`<2>_{m+3}<=T1_m/T2_m`; algebra `A_trivial~<4>_3` vs `A_pauli~M2` distinguish
+3-party rank 4/7 but copied 4-party tensors both rank16 R~16 Q~∈[2,4];
+tensor-power rank multiplicativity exact; no pair has disjoint intervals;
+3-party endpoint difference yields GP1–GP7 price (GP8 iff perimeter), k≥4 no
+realization theorem; Δ4/M2 iff ω>2, Y3/U3 iff R~(U3)>3.
+
+**Independent Wave-5 audit (`round17_wave5_audit`).** 12 claims, 21 checks
+0 failures, 294/294 cross-checks; 27 claims pre-remediation = 11 replicated,
+15 qualified, 1 historical partially-refuted R17INTV-11 (laminar-upper
+non-spectral wording; corrected), 0 refuted/underdetermined; critical D7
+validates [2,4]; documentation/sign/scope repairs D1-D6 applied.
+
+
 ## 5. Cut-incidence determination and `n=3` duality
 
 For shared-label products `T_w=⊗_S Δ_S(2)^{⊗w_S}` and cuts
@@ -591,10 +628,13 @@ Rule150 table, bounded censuses), `round17_wave3_audit` (12 claims, 32 checks
 conjugate non-GL pairs, scans), `round17_spectral_exotic` (12 claims/12
 checks; rank-only classification/operations/intervals/ALP), and
 `round17_wave4_audit` (12 claims, 33 checks 0 failures; 30-claim ledger
-20/10/0/0 + corrected isospectral note), plus `round17_audit2` (fresh
-independent adversarial/spec audit; see report §6). Full exact characteristic polynomials
+20/10/0/0 + corrected isospectral note), `round17_exotic_regularized` (12
+claims/12 checks), `round17_interval_subrank` (15 claims/12 checks),
+`round17_wave5_audit` (12 claims, 21 checks 0 failures; 27-claim ledger
+11/15/1 historical/0/0), plus `round17_audit2` (fresh independent
+adversarial/spec audit; see report §6). Full exact characteristic polynomials
 are committed for all 14 D4/Q8 cuts. Final verification:
-`bash tools/reproduce.sh --quick` 3,005 tests passed / 237 files, 0
-failures, Lake 65 jobs, 70 Round-16 + 230 Round-17 manifest hashes across 30
-manifests; claims 3771 total / 496 Round-17 (391 proved, 53 independently
-reproduced, 41 conjectural, 11 refuted).
+`bash tools/reproduce.sh --quick` 3,044 tests passed / 240 files, 0
+failures, Lake 65 jobs, 70 Round-16 + 256 Round-17 manifest hashes across 33
+manifests; claims 3810 total / 535 Round-17 (420 proved, 62 independently
+reproduced, 42 conjectural, 11 refuted).

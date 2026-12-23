@@ -60,7 +60,9 @@ a sharp no-go/reduction package:
    all-cuts-flat matched-B pair, and its value depends only on the rank
    profile.  Applied to the declared pairs this reproduces the exact flat
    exponents `4`, `2^{20/7}`, `2^{16/7}`, `2^{8/3}`, `2^{18/7}` and gives
-   `(2^{18} * 20)^{1/7}` for `D4/Q8`.
+   `2^{18/7}` for the five all-cuts-flat pairs; for `D4/Q8` (mask 5
+   non-flat) `(2^{18}*20)^{1/7}` is only the rank-product `M^theta` bound,
+   while blindness follows from local-unitary equivalence.
 2. **Regularised lower quantum functional (Theorem 2).**  `R_theta` exists as
    the Fekete limit of a superadditive sequence, is monotone, normalised,
    supermultiplicative and superadditive in the `F`-scale, and is sandwiched
@@ -99,7 +101,8 @@ a sharp no-go/reduction package:
    any spectral point of the form `f(R_a, R_c)` is `R_a` or `R_c` (exact
    lattice certificate on the pairs `(1,2),(2,1)`).  For any two *distinct*
    spectral points, every nontrivial convex combination fails multiplicativity
-   (defect `-lambda(1-lambda)(phi_1(S)-phi_2(S))(phi_1(T)-phi_2(T))`) and
+   (defect `+lambda(1-lambda)(phi_1(S)-phi_2(S))(phi_1(T)-phi_2(T))`; on
+   `(T_x,T_z)` at `lambda=1/2` the defect is `-1/4`) and
    every nontrivial geometric combination fails additivity (Holder; exact
    certificate `36 > 32`).  Max, min, sum, product, inverse, powers and the
    RMS candidate each fail an axiom with exact finite certificates.  Support
@@ -290,7 +293,10 @@ F_theta((S(+)T)^{x n}) >= sum_k C(n,k) F_theta(S^{x k}) F_theta(T^{x(n-k)})
                        >= sum_k C(n,k) F~_theta(S)^k F~_theta(T)^{n-k}
                         = (F~_theta(S) + F~_theta(T))^n,
 ```
-because `F_theta(S^{x k}) >= F~_theta(S)^k`; take `n`-th roots.
+using convergence `F_theta(S^{x k})^{1/k} -> F~_theta(S)` and
+`F_theta(S^{x k}) <= (F~_theta(S)+eps)^k` for large `k` (with boundary
+terms absorbed by the binomial/epsilon argument), then take `n`-th roots;
+the reverse inequality `F_theta(S^{x k}) >= F~_theta(S)^k` is not used.
 (4) `F~_theta >= F_theta` (term `n = 1`); `E_theta(X) <= M^theta(X)` for all
 `X` gives `F~_theta(T) <= sup_n M^theta(T^{x n})^{1/n} = M^theta(T)`; for
 laminar `theta`, `F_theta <= F^theta` (CVZ Theorem 3.24) and `F^theta` is
@@ -417,7 +423,8 @@ bipartition `AB|CD`.
 
 **Consequence.**  For `theta = delta_{AB|CD}` (k=4, a non-singleton
 bipartition) the regularised lower value is trapped:
-`F_theta(S) < F~_theta(S) <= F^theta(S) = 4`.  The lane does not determine
+`F_theta(S) <= F~_theta(S) <= F^theta(S) = 4` with `F_theta(S) < 4`.
+The lane does not determine
 `F~_theta(S)`; see the open ledger.
 
 ---
@@ -661,7 +668,8 @@ statement to the regularisation/limit/optimisation candidates.
    between `F_theta` (not spectral, BCFLN Theorem 3.14) and `F^theta`
    (spectral, VZ26 Theorem 6.8); multiplicativity/additivity open.
 4. Value of `F~_theta(S)` at the strict-gap tensor `S`: only
-   `F_theta(S) < F~_theta(S) <= F^theta(S) = 4` is proved.
+   `F_theta(S) <= F~_theta(S) <= F^theta(S) = 4` and `F_theta(S) < 4` are
+   proved (strictness of the middle inequality is open).
 5. Crossing (non-laminar) `theta`: no upper sandwich exists; whether `R_theta`
    is multiplicative/additive is open.
 6. Explicit universal spectral point outside the QG4/VZ26 families (exotic

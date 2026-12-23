@@ -1,0 +1,69 @@
+{
+  "audited_head": "5a915fd",
+  "audited_lanes": [
+    "round17_ftilde_status",
+    "round17_oa_subrank"
+  ],
+  "audited_target_sha256": {
+    "experiments/round17_ftilde_status/claims.tsv": "bb4cd3c818de3ace4561c3536f20cc56c38fe9866f729a72ca59c9ce29ef5bc5",
+    "experiments/round17_ftilde_status/data/results.json": "f7f399f95848a20f6cb64b5e7c13c902f1dfb90f6cda4b5352f3273bfa6e0eab",
+    "experiments/round17_ftilde_status/manifest.json": "a547af470a6c4a4fb4b2438abb94a3eb5597f0c9b5ddeccaeb12af690cca1a00",
+    "experiments/round17_oa_subrank/claims.tsv": "08475928b5e5e814010561cd59a60ef52d1d9e97bb73dece6f4fa60c7ca03842",
+    "experiments/round17_oa_subrank/data/results.json": "f5ffb0a93b7d3ae51eebe0728612bd9ec9d6258bda3fcb7be3cdf5dd8d222cdc",
+    "experiments/round17_oa_subrank/manifest.json": "8fc4d3374c61a0c4e5da835e43cc2d1df8672a5903cde9b523b82d2b4b8d4f4e"
+  },
+  "check_count": 12,
+  "claim_count": 12,
+  "command": "python3 -m experiments.round17_wave8_audit.run_all",
+  "lane": "round17_wave8_audit",
+  "notes": "Independent audit of Round-17 Wave-8 lanes at HEAD 5a915fd round17_ftilde_status (12 claims, 8 checks) and round17_oa_subrank (14 claims, 13 checks): exact recomputation of small certificates/boxes/profiles/search-maxima/graph-tensor identities/entropy/toy/L1-L2 ladders, analytic quantifier and primary-source audit, 26-claim verdict ledger, D1-D7 discrepancies, Q1-Q12 qualifications, R1-R8 open risks, and no-substitution/static/determinism audit.",
+  "owned_source_sha256": {
+    "experiments/round17_wave8_audit/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/round17_wave8_audit/claims.tsv": "fbd6fe5f84fccf5df411ed1e2391e4a6d4e94217b53e2383c4e5ef44be2fb79c",
+    "experiments/round17_wave8_audit/core.py": "76d2a96f070b94ed87a211913ecfd1749832002611147df024b38fa3fbdec3a1",
+    "experiments/round17_wave8_audit/notes.md": "f9c8f03109e618c96fbe0af8b7fe8bc6395112a577c8821d8e07f08dbeab8c69",
+    "experiments/round17_wave8_audit/run_all.py": "d18c1c010871fe4db0f5a5f1fd9f896f48f3243b64474cfd0655aeda569b07a4",
+    "tests/test_round17_wave8_audit.py": "56b31655c3ab1ed182a654f3d21f7ed5063c6dd3abb0ef5619c2d4c651ce08e8"
+  },
+  "owner": "round17-wave8-audit",
+  "parameters": {
+    "caps": {
+      "audited_checks": 21,
+      "audited_claims": 26,
+      "determinant_ladder_n_max": 2,
+      "hypergraph_profiles_expected": 46,
+      "note": "bounded exact computations certify finite identities/ranks/orderings only",
+      "session_box_search_node_cap": 1000000,
+      "small_box_search_N_max": 8,
+      "toy_grid_a_b_le": 3
+    },
+    "exact_arithmetic": "int, Fraction, Q(i), Q(sqrt(2),i), symbolic",
+    "no_floating_point": true,
+    "no_randomness": true,
+    "no_sibling_imports": true
+  },
+  "prefix": "R17W8AUD-",
+  "results_bytes": 75666,
+  "results_file": "results.json",
+  "results_json_complex_paths": [],
+  "results_json_float_paths": [],
+  "results_json_fraction_text_paths": [
+    "/verdict_ledger/12/reason"
+  ],
+  "results_sha256": "604e053d181ab5307889a40ca448919e0ece57316ee87d5a0f84853712c0127a",
+  "round": 17,
+  "source_sha256": {
+    "experiments/round17_wave8_audit/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/round17_wave8_audit/claims.tsv": "fbd6fe5f84fccf5df411ed1e2391e4a6d4e94217b53e2383c4e5ef44be2fb79c",
+    "experiments/round17_wave8_audit/core.py": "76d2a96f070b94ed87a211913ecfd1749832002611147df024b38fa3fbdec3a1",
+    "experiments/round17_wave8_audit/notes.md": "f9c8f03109e618c96fbe0af8b7fe8bc6395112a577c8821d8e07f08dbeab8c69",
+    "experiments/round17_wave8_audit/run_all.py": "d18c1c010871fe4db0f5a5f1fd9f896f48f3243b64474cfd0655aeda569b07a4",
+    "tests/test_round17_wave8_audit.py": "56b31655c3ab1ed182a654f3d21f7ed5063c6dd3abb0ef5619c2d4c651ce08e8"
+  },
+  "test_command": "python3 -m pytest -q tests/test_round17_wave8_audit.py",
+  "verdict_counts": {
+    "partially_refuted": 1,
+    "replicated": 18,
+    "replicated_with_qualification": 7
+  }
+}

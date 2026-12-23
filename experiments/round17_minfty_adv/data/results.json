@@ -1,0 +1,1044 @@
+{
+  "asymptotic_monotonicity": {
+    "open_reduction": {
+      "all_t_question": "open",
+      "candidate_separator_profile": "epsilon_* with single-party spectra (u_2,u_3,u_4)",
+      "external_asymptotic_restriction": "U_4 << M_2 (Strassen 1988 Eq. (4.6); Example 4.4)",
+      "external_theorem": "arXiv:2503.22633v1 Theorem 1.4, Theorem 1.9, Example 4.4",
+      "in_Minfty_M2_status": "open",
+      "in_Minfty_U4": true,
+      "sufficient_condition_for_membership": "x_t=(u_{2^t}|u_{3^t}|u_{4^t}) in Delta(M_2^{tensor t}) for some t>=1; then epsilon_* lies in r_t(M^{(t)}(M_2)) exactly",
+      "t_equals_1_excluded_by": "Theorem 1.4 (p_4 not in Delta(M_2))"
+    },
+    "p4_witness": {
+      "P4_dims": [
+        2,
+        3,
+        4
+      ],
+      "P4_rational_marginals": {
+        "0": {
+          "normalized_charpoly": [
+            "1",
+            "-1",
+            "1/4"
+          ],
+          "trace": "6"
+        },
+        "1": {
+          "normalized_charpoly": [
+            "1",
+            "-1",
+            "1/3",
+            "-1/27"
+          ],
+          "trace": "6"
+        },
+        "2": {
+          "normalized_charpoly": [
+            "1",
+            "-1",
+            "13/36",
+            "-1/18",
+            "1/324"
+          ],
+          "trace": "6"
+        }
+      },
+      "P4_support_size": 6,
+      "balanced_Q23_marginals": {
+        "0": {
+          "all_entries_match": true,
+          "dim": 2,
+          "expected_scalar_identity": "6"
+        },
+        "1": {
+          "all_entries_match": true,
+          "dim": 3,
+          "expected_scalar_identity": "4"
+        },
+        "2": {
+          "all_entries_match": true,
+          "dim": 4,
+          "expected_scalar_identity": "3"
+        }
+      },
+      "balanced_witness_verified": true,
+      "minrank_P4_is_3_sampled_checks": true,
+      "pointer_spectra": "(u_2|u_3|u_4) over C^4 x C^4 x C^4",
+      "slices": [
+        [
+          [
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1",
+            "0"
+          ]
+        ],
+        [
+          [
+            "0",
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "1"
+          ]
+        ]
+      ]
+    },
+    "theorems": [
+      {
+        "id": "R17MINF-05",
+        "statement": "Single-copy restriction and degeneration monotonicity (independently reproduced): S<=T or S in closure(GL.T) implies M^infty(S) subseteq M^infty(T), and M^infty(T) is nonempty, compact, GL-invariant and contains M(T).",
+        "status": "independently reproduced"
+      },
+      {
+        "id": "R17MINF-06",
+        "statement": "Open/conditional asymptotic-restriction monotonicity: the implication S<<T => M^infty(S) subseteq M^infty(T) is proved for n=2 (rank classification) and for unit tensors, but remains open for general n>=3.  Conditional refutation route: by arXiv:2503.22633v1 Theorem 1.9 / Example 4.4, U_4 << M_2 (Strassen 1988 Eq. (4.6)), while p_4=(u_2|u_3|u_4) in Delta(U_4) and p_4 not in Delta(M_2) (Theorem 1.4).  The explicit profile epsilon_* with single-party spectra (u_2,u_3,u_4) lies in M(U_4) subseteq M^infty(U_4); if epsilon_* not in M^infty(M_2) then asymptotic monotonicity of M^infty is false.  Whether epsilon_* in M^infty(M_2) is open; it holds if x_t=(u_{2^t}|u_{3^t}|u_{4^t}) lies in Delta(M_2^{tensor t}) for some t>=1 (t=1 is false by Theorem 1.4).",
+        "status": "conjectural"
+      }
+    ],
+    "verdict": "open unconditionally; conditional refutation route scoped exactly"
+  },
+  "check_count": 21,
+  "check_failures": 0,
+  "checks": [
+    {
+      "name": "web_search_response_recorded",
+      "passed": true
+    },
+    {
+      "name": "no_float_flag",
+      "passed": true
+    },
+    {
+      "name": "rank_mass_bound_cert_U2_b_1_3",
+      "passed": true
+    },
+    {
+      "name": "unit_separations_strict",
+      "passed": true
+    },
+    {
+      "name": "U2_flat_rank2",
+      "passed": true
+    },
+    {
+      "name": "U4_flat_rank4",
+      "passed": true
+    },
+    {
+      "name": "filtered_U4_expected_charpoly",
+      "passed": true
+    },
+    {
+      "name": "delta_1_3_not_in_Minfty_U2",
+      "passed": true
+    },
+    {
+      "name": "entropy_scaling_holds",
+      "passed": true
+    },
+    {
+      "name": "Q23_balanced_witness",
+      "passed": true
+    },
+    {
+      "name": "minrank_P4_3",
+      "passed": true
+    },
+    {
+      "name": "tensor_product_formula",
+      "passed": true
+    },
+    {
+      "name": "direct_sum_formula_unequal",
+      "passed": true
+    },
+    {
+      "name": "direct_sum_U2_U2_eq_U4",
+      "passed": true
+    },
+    {
+      "name": "Delta4_M2_flat_profiles_equal",
+      "passed": true
+    },
+    {
+      "name": "T1_T2_flat_profiles_equal",
+      "passed": true
+    },
+    {
+      "name": "T1_T2_ranks_expected",
+      "passed": true
+    },
+    {
+      "name": "OA_profiles_equal_flat",
+      "passed": true
+    },
+    {
+      "name": "OA_uniform_theta_20_7",
+      "passed": true
+    },
+    {
+      "name": "D4_Q8_equal_Minfty",
+      "passed": true
+    },
+    {
+      "name": "bipartite_charpoly_differ",
+      "passed": true
+    }
+  ],
+  "citations": {
+    "CVZ": {
+      "citation": "M. Christandl, P. Vrana, J. Zuiddam, Universal points in the asymptotic spectrum of tensors, arXiv:1709.07851v3 (J. Amer. Math. Soc. 36(1) 2023, 31-79)",
+      "fetched": "https://ar5iv.labs.arxiv.org/html/1709.07851 (response my0agmtrqqwuiq)",
+      "url": "https://arxiv.org/abs/1709.07851",
+      "used": [
+        "Def. 3.15",
+        "Def. 3.16",
+        "Thm. 3.19",
+        "Thm. 3.24",
+        "Thm. 3.30",
+        "Cor. 3.31",
+        "Def. 3.32"
+      ]
+    },
+    "moment_polytope": {
+      "citation": "M. van den Berg, V. Lysikov, H. Nieuwboer, M. Walter, J. Zuiddam, The moment polytope of matrix multiplication is not maximal, arXiv:2503.22633v1 (2025-03-28)",
+      "fetched": "https://arxiv.org/html/2503.22633v1 (response my0ahcs9oaylym; abstract response my0agl0a5vxi7k)",
+      "url": "https://arxiv.org/abs/2503.22633",
+      "used": [
+        "Def. 1.1",
+        "Thm. 1.2",
+        "Thm. 1.4",
+        "Thm. 1.9",
+        "Example 4.4",
+        "Lemma 3.1"
+      ]
+    },
+    "siblings": {
+      "round17_balanced": "P_4 restriction of Delta_4, moment polytope separation p_4, omega>2 conditional (cited, not imported)",
+      "round17_fourparty": "T1_m/T2_m connected balanced matched-B family (cited, not imported)",
+      "round17_isospectral": "OA/AME(4,4) phase pair LU invariant 256 vs 208 (cited, not imported)",
+      "round17_regular": "exact M^infty definitions, entropy scaling, D4/Q8 LU collapse, OA/AME obstruction (cited, not imported)"
+    },
+    "strassen": {
+      "citation": "V. Strassen, The asymptotic spectrum of tensors, J. reine angew. Math. 384 (1988) 102-152, Eq. (4.6) (U_{m^2} << M_m), cited via arXiv:2503.22633v1 Example 4.4",
+      "url": "https://arxiv.org/abs/2503.22633"
+    }
+  },
+  "conventions": {
+    "caps": {
+      "bipartite_matrix_size_max": 4,
+      "filtered_diag_eps_count": 3,
+      "four_party_local_dim_max": 8,
+      "matrix_size_max": 16,
+      "oa_order": 4,
+      "root_scale_t_max": 4,
+      "unit_tensor_d_max": 4
+    },
+    "claim_prefix": "R17MINF-",
+    "definitions": "For a nonzero n-party complex tensor T, rho_A(T)=Tr_{A^c}|T><T|/<T,T>; the profile measure on a labelled cut A is mu_A(T)=sum_{lambda_i>0} lambda_i delta_{lambda_i} (weights equal eigenvalues; zero eigenvalues are recorded by the format dimension).  M(T)=closure{B((A_1 tensor ... tensor A_n)T): A_i in GL(V_i)} in the product of probability-measure spaces; M^{(t)}(T)=M(T^{tensor t}); r_t pushes atom lambda to lambda^{1/t} keeping weights; M^infty(T)=closure_{weak} union_{t>=1} r_t(M^{(t)}(T)).  Restriction S<=T iff S=(tensor local linear maps)T; asymptotic restriction S<<T iff for every eps>0 there are arbitrarily large n with S^{tensor n} <= T^{tensor m_n}, m_n/n -> 1.",
+    "fields": {
+      "central": "integers, fractions.Fraction, exact rational polynomials, symbolic entropies in Q[log2 p], and Q(sqrt2,sqrt3)",
+      "general_theorems": "complex tensors; exact certificates rational",
+      "no_floating_point": true,
+      "no_randomness": true,
+      "no_sibling_import": true,
+      "no_wall_clock": true
+    },
+    "lane": "round17_minfty_adv",
+    "status_labels": [
+      "proved",
+      "independently reproduced",
+      "numerically supported",
+      "conjectural",
+      "refuted"
+    ],
+    "web_search_startup": {
+      "cvz_fetch_response_id": "my0agmtrqqwuiq",
+      "cvz_fetch_url": "https://ar5iv.labs.arxiv.org/html/1709.07851",
+      "moment_abs_response_id": "my0agl0a5vxi7k",
+      "moment_fetch_response_id": "my0ahcs9oaylym",
+      "moment_fetch_url": "https://arxiv.org/html/2503.22633v1",
+      "provider": "openai",
+      "query": "asymptotic restriction monotonicity tensor spectral points asymptotic spectrum quantum functionals Christandl Vrana Zuiddam",
+      "response_id": "my0aesp57xlyob",
+      "tool": "web_search"
+    }
+  },
+  "determination_scope": {
+    "exact_profile_certificates": {
+      "Delta_4_all_cuts": {
+        "1": {
+          "flat": true,
+          "rank": 4
+        },
+        "2": {
+          "flat": true,
+          "rank": 4
+        },
+        "3": {
+          "flat": true,
+          "rank": 4
+        },
+        "4": {
+          "flat": true,
+          "rank": 4
+        },
+        "5": {
+          "flat": true,
+          "rank": 4
+        },
+        "6": {
+          "flat": true,
+          "rank": 4
+        }
+      },
+      "M_2_all_cuts": {
+        "1": {
+          "flat": true,
+          "rank": 4
+        },
+        "2": {
+          "flat": true,
+          "rank": 4
+        },
+        "3": {
+          "flat": true,
+          "rank": 4
+        },
+        "4": {
+          "flat": true,
+          "rank": 4
+        },
+        "5": {
+          "flat": true,
+          "rank": 4
+        },
+        "6": {
+          "flat": true,
+          "rank": 4
+        }
+      },
+      "OA_minus_unordered": {
+        "1": {
+          "flat": true,
+          "rank": 4
+        },
+        "2": {
+          "flat": true,
+          "rank": 4
+        },
+        "3": {
+          "flat": true,
+          "rank": 16
+        },
+        "4": {
+          "flat": true,
+          "rank": 4
+        },
+        "5": {
+          "flat": true,
+          "rank": 16
+        },
+        "6": {
+          "flat": true,
+          "rank": 16
+        },
+        "8": {
+          "flat": true,
+          "rank": 4
+        }
+      },
+      "OA_plus_unordered": {
+        "1": {
+          "flat": true,
+          "rank": 4
+        },
+        "2": {
+          "flat": true,
+          "rank": 4
+        },
+        "3": {
+          "flat": true,
+          "rank": 16
+        },
+        "4": {
+          "flat": true,
+          "rank": 4
+        },
+        "5": {
+          "flat": true,
+          "rank": 16
+        },
+        "6": {
+          "flat": true,
+          "rank": 16
+        },
+        "8": {
+          "flat": true,
+          "rank": 4
+        }
+      },
+      "T1_unordered": {
+        "1": {
+          "flat": true,
+          "rank": 8
+        },
+        "10": {
+          "flat": true,
+          "rank": 8
+        },
+        "12": {
+          "flat": true,
+          "rank": 8
+        },
+        "2": {
+          "flat": true,
+          "rank": 4
+        },
+        "4": {
+          "flat": true,
+          "rank": 4
+        },
+        "6": {
+          "flat": true,
+          "rank": 4
+        },
+        "8": {
+          "flat": true,
+          "rank": 2
+        }
+      },
+      "T2_unordered": {
+        "1": {
+          "flat": true,
+          "rank": 8
+        },
+        "10": {
+          "flat": true,
+          "rank": 8
+        },
+        "12": {
+          "flat": true,
+          "rank": 8
+        },
+        "2": {
+          "flat": true,
+          "rank": 4
+        },
+        "4": {
+          "flat": true,
+          "rank": 4
+        },
+        "6": {
+          "flat": true,
+          "rank": 4
+        },
+        "8": {
+          "flat": true,
+          "rank": 2
+        }
+      }
+    },
+    "flat_pair_comparisons": {
+      "D4_Q8_group_tensors": {
+        "M_infty_equality": true,
+        "all_spectral_points_equal": true,
+        "reason": "explicit local-unitary equivalence over Q(sqrt2,i) in round17_regular R17REG-07; LU subset GL hence M and M^infty coincide"
+      },
+      "Delta_4_vs_M_2": {
+        "M_infty_equality": "open",
+        "all_R_theta_equal": true,
+        "profiles_all_cuts_flat_rank_4_equal": true,
+        "value_every_theta": "(2)*log2(2)"
+      },
+      "OA_AME_4_4_phase_pair": {
+        "M_infty_equality": "open",
+        "all_R_theta_equal": true,
+        "non_LU_certified_by": "isospectral lane R17ISO-*, degree-4 invariant 256 vs 208",
+        "profiles_equal_and_all_cuts_flat_maximal": true,
+        "ranks_by_minimal_mask": {
+          "1": 4,
+          "2": 4,
+          "3": 16,
+          "4": 4,
+          "5": 16,
+          "6": 16,
+          "8": 4
+        },
+        "uniform_theta_entropy": "(20/7)*log2(2)"
+      },
+      "T1_m_T2_m_fourparty_connected": {
+        "M_infty_equality": "open",
+        "all_R_theta_equal": true,
+        "profiles_all_cuts_flat_equal": true,
+        "ranks_by_minimal_mask": {
+          "1": 8,
+          "10": 8,
+          "12": 8,
+          "2": 4,
+          "4": 4,
+          "6": 4,
+          "8": 2
+        },
+        "uniform_theta_entropy": "(16/7)*log2(2)"
+      }
+    },
+    "theorems": [
+      {
+        "id": "R17MINF-07",
+        "statement": "M^infty determines exactly the regularised lower quantum values R_theta(T)=sup_{mu in M^infty(T)} H_theta(mu)=sup_t (1/t) E_theta(T^{tensor t}) for every theta in P(B), including non-singleton theta for n>=4; for singleton theta (all theta for n=3) R_theta=E_theta so the determined CVZ quantum functionals are precisely F_theta=2^{E_theta}. For non-singleton theta the regularised value can differ from the single-copy E_theta; this is the extension beyond the CVZ singleton quantum functionals, and M^infty equality implies equality of all R_theta and hence of all singleton F_theta.",
+        "status": "proved"
+      },
+      {
+        "id": "R17MINF-08",
+        "statement": "All-cuts-flat tensors: if every labelled cut of T is flat with flattening rank r_b, then for every theta, E_theta(T^{tensor t}) = t * sum_b theta(b) log_2 r_b, so R_theta(T)=E_theta(T)=sum_b theta(b) log_2 r_b (the rank-bound is attained at the identity profile).  Hence any two all-cuts-flat tensors with the same cut-rank profile (Delta_4/M_2, T1_m/T2_m, the OA/AME phase pair) have identical regularised quantum functionals for every theta.",
+        "status": "proved"
+      },
+      {
+        "id": "R17MINF-09",
+        "statement": "n>=3 full universal-spectral-point determination remains conditional: M^infty equality forces agreement at every universal spectral point if the CVZ quantum simplex exhausts the asymptotic spectrum.  For the balanced pair Delta_4/M_2 all R_theta agree while M(Delta_4)!=M(M_2) (conditional on arXiv:2503.22633v1 Theorem 1.4); whether M^infty(Delta_4)=M^infty(M_2) is open, and if it holds together with omega>2 then M^infty equality fails to determine all universal spectral points.",
+        "status": "conjectural"
+      }
+    ]
+  },
+  "entropy_point_transfer": {
+    "definitions": {
+      "H_A(mu)": "-sum_atoms w log2(atom)",
+      "R_theta(T)": "sup_{mu in M^infty(T)} H_theta(mu) = sup_t (1/t) E_theta(T^{tensor t})",
+      "entropy_point_Phi": "Phi(mu) = (delta_{2^{-H_A(mu)}} over cuts A)"
+    },
+    "entropy_scaling_certificate": {
+      "H_original": "(-16/5)*log2(2) + (2)*log2(5)",
+      "H_rooted": "(-8/5)*log2(2) + (1)*log2(5)",
+      "measure": [
+        [
+          "1/25",
+          "1/25"
+        ],
+        [
+          "4/25",
+          "8/25"
+        ],
+        [
+          "16/25",
+          "16/25"
+        ]
+      ],
+      "rooted_t2": [
+        [
+          "1/5",
+          "1/25"
+        ],
+        [
+          "2/5",
+          "8/25"
+        ],
+        [
+          "4/5",
+          "16/25"
+        ]
+      ],
+      "scaling_holds": true
+    },
+    "lemmas": [
+      {
+        "id": "R17MINF-03",
+        "proof_sketch": "Let X=(tensor A_i)S^{tensor t} with B(X)=nu.  For each n, X^{tensor n}=(tensor A_i^{tensor n})S^{tensor tn} and, using S^{tensor n} <= T^{tensor m_n} with m_n/n -> 1 and raising to the t-th tensor power, nu^{*n} in M(T^{tensor t m_n}); hence r_{t m_n}(nu^{*n}) in M^infty(T).  Its cut-A atom is the geometry mean of products of n eigenvalues of nu raised to 1/(t m_n), which converges to exp((1/t) sum_i nu_i log lambda_i) = 2^{-H_A(nu)/t}.  M^infty(T) is weak-closed.",
+        "statement": "Entropy-point transfer: if S << T (asymptotic restriction), then for every t>=1 and every nu in M^{(t)}(S), the full profile with single atom 2^{-H_A(nu)/t} on each labelled cut A lies in M^infty(T).  Equivalently, M^infty(T) contains the entropy points of every finite rooted level of M^infty(S).",
+        "status": "proved"
+      },
+      {
+        "id": "R17MINF-04",
+        "proof_sketch": "For S^{tensor n} <= T^{tensor m_n}, monotonicity of E_theta under restriction gives E_theta(S^{tensor n}) <= E_theta(T^{tensor m_n}); divide by n, use m_n/n -> 1 and Fekete's lemma lim_n (1/n)E_theta(S^{tensor n})=R_theta(S).",
+        "statement": "Regularised quantum functionals are asymptotically monotone: S << T implies R_theta(S) <= R_theta(T) for every probability distribution theta on bipartitions.  Hence the supremum entropy values extracted from M^infty are monotone under asymptotic restriction even though set inclusion M^infty(S) subseteq M^infty(T) is not established.",
+        "status": "proved"
+      }
+    ]
+  },
+  "lane": "round17_minfty_adv",
+  "naive_transfer_counterexamples": {
+    "bipartite_charpolys": {
+      "diag_1_1": [
+        "1",
+        "-1",
+        "1/4"
+      ],
+      "diag_1_2": [
+        "1",
+        "-1",
+        "4/25"
+      ]
+    },
+    "counterexamples": [
+      {
+        "certificate": "all-cuts delta_{1/3} in M(U_4) but not M^infty(U_2)",
+        "naive_claim": "M^infty(T^{tensor k}) = M^infty(T) for every k>=1",
+        "status": "refuted",
+        "witness": "T=U_2, k=2: M^infty(U_4) strictly contains M^infty(U_2)"
+      },
+      {
+        "naive_claim": "equal single-copy complete profile B(T)=B(S) determines M^infty",
+        "status": "open (not refuted; conditional on Delta_4/M_2)",
+        "witness": "balanced flat pair Delta_4,M_2; M differs, M^infty equality open"
+      },
+      {
+        "both_rank": [
+          2,
+          2
+        ],
+        "charpoly_T1": [
+          "1",
+          "-1",
+          "1/4"
+        ],
+        "charpoly_T2": [
+          "1",
+          "-1",
+          "4/25"
+        ],
+        "naive_claim": "M^infty equality is equivalent to equality of complete profiles",
+        "status": "refuted",
+        "witness": "bipartite T1=diag(1,1) and T2=diag(1,2) have different charpolys but both rank 2, hence same M and M^infty"
+      },
+      {
+        "naive_claim": "regularisation M->M^infty does not enlarge the region",
+        "status": "refuted (reproduced from R17REG-06)",
+        "witness": "rooted t=2 profile (1/9)delta_{1/3}+(8/9)delta_{2/3} in M^infty(U_2) not M(U_2)"
+      }
+    ],
+    "honest_note": "The Delta_4/M_2 M^infty equality question is left open.  All unconditional counterexamples here are exact finite/analytic statements about M^infty and profiles; no asymptotic spectral-point separation is claimed."
+  },
+  "obstruction_register": {
+    "O1": "proved: rank mass bound mu_A([0,b])<=r_A*b for every element of M^infty(T) and b<=1/r_A.",
+    "O2": "proved negative: M^infty is not invariant under tensor powers (U_2 vs U_4).",
+    "O3": "proved positive: asymptotic restriction implies monotonicity of regularised quantum values R_theta.",
+    "O4": "open: set inclusion M^infty(S) subseteq M^infty(T) under asymptotic restriction for general n>=3.",
+    "O5": "conditional/open: external pair U_4 << M_2 reduces an M^infty separation to moment-polytope uniform-point membership x_t in Delta(M_2^{tensor t}) for all t.",
+    "O6": "open/conditional: full universal spectral-point determination for n>=3 depends on the quantum-simplex equality; balanced Delta_4/M_2 reduces to omega>2.",
+    "O7": "no-go scoped: all-cuts-flat pairs (Delta_4/M_2, T1/T2, OA/AME) are invisible to every regularised quantum functional R_theta.",
+    "O8": "bounded caps are certificates only; no bounded scan proves asymptotic/all-n statements."
+  },
+  "open_questions": {
+    "honest_limits": "No unconditional counterexample to asymptotic-restriction monotonicity of M^infty is constructed; the external Delta_4/M_2 route is clearly conditional on arXiv:2503.22633v1 and Strassen 1988 Eq. (4.6).  The positive results are exact but scoped: rank mass bound, tensor-power non-invariance, entropy-point transfer, unit tensors, flat-tensor quantum values, and operation formulas.",
+    "questions": [
+      "Asymptotic-restriction monotonicity M^infty(S) subseteq M^infty(T) for S<<T when n>=3 remains open; settled positively for n=2 and unit tensors.",
+      "Is epsilon_* (single-party spectra u_2,u_3,u_4) in M^infty(M_2)? Equivalent to the all-t uniform moment-polytope question x_t in Delta(M_2^{tensor t}).",
+      "Does M^infty(Delta_4)=M^infty(M_2)? If yes and omega>2, M^infty equality fails to determine universal spectral points.",
+      "Are the M^infty regions of T1_m/T2_m or of the OA/AME phase pair equal? Only their regularised quantum values are proved equal.",
+      "For n>=4 and non-singleton theta, can R_theta(T) strictly exceed E_theta(T)? Not established here."
+    ]
+  },
+  "operation_behaviour": {
+    "degeneration": "If S_k in GL.T and S_k -> S then S^{tensor t} in closure(GL.T^{tensor t}); hence M^infty(S) subseteq M^infty(T).",
+    "direct_sum": {
+      "exact_check_U2_plus_U2_equals_U4": true,
+      "exact_check_unequal_norms": {
+        "alpha": "1/5",
+        "charpoly_matches": true,
+        "measure": [
+          [
+            "1/10",
+            "1/5"
+          ],
+          [
+            "2/5",
+            "4/5"
+          ]
+        ]
+      },
+      "formula": "B_A(T direct_sum S) = alpha*s_alpha^*(mu_A(T)) + (1-alpha)*s_{1-alpha}^*(mu_A(S)), alpha=||T||^2/(||T||^2+||S||^2), s_alpha(atom)=alpha*atom keeping weights",
+      "proof": "P_A(T direct_sum S)=P_A(T) blockdirect P_A(S); normalization divides eigenvalues by ||T||^2+||S||^2."
+    },
+    "tensor_product": {
+      "exact_check": {
+        "S_U2_measure": [
+          [
+            "1/2",
+            "1"
+          ]
+        ],
+        "T_filtered_U2_measure": [
+          [
+            "1/5",
+            "1/5"
+          ],
+          [
+            "4/5",
+            "4/5"
+          ]
+        ],
+        "convolution": [
+          [
+            "1/10",
+            "1/5"
+          ],
+          [
+            "2/5",
+            "4/5"
+          ]
+        ],
+        "product_tensor_cut0_charpoly_matches": true
+      },
+      "formula": "B_A(T tensor S) = mu_A(T) * mu_A(S) (multiplicative convolution: atoms multiply, weights multiply)",
+      "proof": "rho_A(T tensor S)=rho_A(T) tensor rho_A(S); eigenvalues and multiplicities multiply."
+    }
+  },
+  "owner": "round17-minfty-adv",
+  "provenance_sha256": {
+    "LANE_BOARD_ROUND17.md": "1c61a54cc13a87ebb1e8c32376e66f98c324c146de7c36d89f211775fbf34726",
+    "ROUND17_BRIEF.md": "df99d23ff8e67a357ed7d24ca7b0b72fe82bd27413acdab2a8ac2fc8f508382f",
+    "experiments/round17_balanced/notes.md": "09c1c99c3d09320cd9f2e4b74ca704b4f4f1857c6ef6c07ac65e0c24cc04a7ae",
+    "experiments/round17_fourparty/notes.md": "8b9783aedb5215aaa6d379b0cb82a925b918d85aa36b1518d6170068c280653a",
+    "experiments/round17_isospectral/notes.md": "9c02f76be841a725aaab2f040dbdd470536e6956ac9a1c083932dc06e16afd8b",
+    "experiments/round17_regular/notes.md": "3cba6ccf796a94744db4cc859a2fcb783618616ce5576a4ab2df035137e9f54c",
+    "tools/build_claims.py": "d3aed5c242a34aa954deaa94987204e68670084a27d2072e41e6b649089187d4"
+  },
+  "rank_mass_bound": {
+    "certificates": [
+      {
+        "b": "1/3",
+        "cut_flattening_rank": 2,
+        "delta_atom": "1/3",
+        "delta_mass_below_b": "1",
+        "powers_leq_factor": true,
+        "rank_times_b": "2/3",
+        "strictly_less_than_1": true,
+        "tensor": "U_2"
+      },
+      {
+        "b": "2/5",
+        "cut_flattening_rank": 2,
+        "delta_atom": "1/3",
+        "delta_mass_below_b": "1",
+        "powers_leq_factor": true,
+        "rank_times_b": "4/5",
+        "strictly_less_than_1": true,
+        "tensor": "U_2"
+      }
+    ],
+    "lemma": "R17MINF-L1",
+    "statement": "Rank mass bound: if T has cut-A flattening rank r_A, then every mu in M^infty(T) satisfies mu_A([0,b]) <= r_A*b for all 0 <= b <= 1/r_A.  Proof: for a level-t element mu_t=r_t(nu), nu=sum_{i<=m} lambda_i delta_{lambda_i} with m <= r_A^t (flattening rank is multiplicative under tensor powers and invariant under invertible local filters), so mu_t([0,b]) = sum_{lambda_i^{1/t} <= b} lambda_i <= m*b^t <= (r_A*b)^t <= r_A*b.  For a weak limit use a continuous test function f with f=1 on [0,b] and f=0 outside [0,b+eps] for eps>0 small enough that r_A*(b+eps)<=1; then integral f dmu <= r_A*(b+eps), and eps->0 gives mu([0,b]) <= r_A*b.  At b=1/r_A the bound is trivial, so only b<1/r_A is informative.",
+    "status": "proved",
+    "unit_tensor_separations": [
+      {
+        "T": "U_2",
+        "b": "5/12",
+        "rank_times_b": "5/6",
+        "strict": true,
+        "target_flat_rank": 3,
+        "target_mass_on_closed_interval": "1"
+      },
+      {
+        "T": "U_2",
+        "b": "3/8",
+        "rank_times_b": "3/4",
+        "strict": true,
+        "target_flat_rank": 4,
+        "target_mass_on_closed_interval": "1"
+      },
+      {
+        "T": "U_3",
+        "b": "7/24",
+        "rank_times_b": "7/8",
+        "strict": true,
+        "target_flat_rank": 4,
+        "target_mass_on_closed_interval": "1"
+      },
+      {
+        "T": "U_2",
+        "b": "7/20",
+        "rank_times_b": "7/10",
+        "strict": true,
+        "target_flat_rank": 5,
+        "target_mass_on_closed_interval": "1"
+      }
+    ]
+  },
+  "round": 17,
+  "tensor_power_noninvariance": {
+    "delta_1_3_nonmembership_in_Minfty_U2": {
+      "b": "2/5",
+      "delta_mass_below_b": "1",
+      "factor_strictly_less_than_1": true,
+      "finite_level_multiplicity_obstruction": "a rooted flat delta_{1/3} at level t needs preimage atom 3^{-t} with multiplicity 3^t, exceeding the flattening rank 2^t",
+      "in_M_of_U4_via_limit_of": "diag(1,1,1,eps) on party 0, identity others, eps -> 0",
+      "in_Minfty_of_U2": false,
+      "mass_bound_factor": "4/5",
+      "multiplicity_inequality_3t_gt_2t": true,
+      "powers": {
+        "1": "4/5",
+        "2": "16/25",
+        "3": "64/125",
+        "4": "256/625"
+      },
+      "target": "all-cuts flat rank 3 profile (delta_{1/3} on every cut)"
+    },
+    "filtered_U4_family": [
+      {
+        "all_labeled_cuts_match_expected_charpoly": true,
+        "eigenvalues": {
+          "multiplicity_1": "1/13",
+          "multiplicity_3": "4/13"
+        },
+        "epsilon": "1/2",
+        "limit_nonzero_eigenvalues": [
+          "1/3",
+          "1/3",
+          "1/3",
+          "0"
+        ]
+      },
+      {
+        "all_labeled_cuts_match_expected_charpoly": true,
+        "eigenvalues": {
+          "multiplicity_1": "1/28",
+          "multiplicity_3": "9/28"
+        },
+        "epsilon": "1/3",
+        "limit_nonzero_eigenvalues": [
+          "1/3",
+          "1/3",
+          "1/3",
+          "0"
+        ]
+      },
+      {
+        "all_labeled_cuts_match_expected_charpoly": true,
+        "eigenvalues": {
+          "multiplicity_1": "1/76",
+          "multiplicity_3": "25/76"
+        },
+        "epsilon": "1/5",
+        "limit_nonzero_eigenvalues": [
+          "1/3",
+          "1/3",
+          "1/3",
+          "0"
+        ]
+      }
+    ],
+    "inclusion_reason": "U_2 <= U_4 gives M^infty(U_2) subseteq M^infty(U_4); separator is the all-cuts delta_{1/3} profile.",
+    "strict_inclusion": "M^infty(U_2) subsetneq M^infty(U_4)",
+    "theorems": [
+      {
+        "id": "R17MINF-01",
+        "statement": "Tensor-power non-invariance / regularization non-transfer: M^infty(U_2^{tensor 2}) = M^infty(U_4) strictly contains M^infty(U_2).  Hence M^infty is not invariant under tensor powers and is not a function of the tensor-power equivalence class; replacing S by S^{tensor n} inside an M^infty monotonicity argument is invalid without further hypotheses.",
+        "status": "proved"
+      }
+    ]
+  },
+  "unit_tensors": {
+    "delta_realizability_checks": [
+      {
+        "count": 4,
+        "d": 2,
+        "first_last": [
+          {
+            "m": 1,
+            "rooted_atom": "(1/1)^(1/2)"
+          },
+          {
+            "m": 4,
+            "rooted_atom": "(1/4)^(1/2)"
+          }
+        ],
+        "t": 2
+      },
+      {
+        "count": 16,
+        "d": 4,
+        "first_last": [
+          {
+            "m": 1,
+            "rooted_atom": "(1/1)^(1/2)"
+          },
+          {
+            "m": 16,
+            "rooted_atom": "(1/16)^(1/2)"
+          }
+        ],
+        "t": 2
+      }
+    ],
+    "profiles": {
+      "U_2": {
+        "1": {
+          "charpoly": [
+            "1",
+            "-1",
+            "1/4"
+          ],
+          "cut": [
+            0
+          ],
+          "dim_A": 2,
+          "eigenvalue": "1/2",
+          "flat": true,
+          "measure": [
+            [
+              "1/2",
+              "1"
+            ]
+          ],
+          "rank": 2,
+          "trace": "2",
+          "zero_multiplicity": 0
+        },
+        "2": {
+          "charpoly": [
+            "1",
+            "-1",
+            "1/4"
+          ],
+          "cut": [
+            1
+          ],
+          "dim_A": 2,
+          "eigenvalue": "1/2",
+          "flat": true,
+          "measure": [
+            [
+              "1/2",
+              "1"
+            ]
+          ],
+          "rank": 2,
+          "trace": "2",
+          "zero_multiplicity": 0
+        },
+        "4": {
+          "charpoly": [
+            "1",
+            "-1",
+            "1/4"
+          ],
+          "cut": [
+            2
+          ],
+          "dim_A": 2,
+          "eigenvalue": "1/2",
+          "flat": true,
+          "measure": [
+            [
+              "1/2",
+              "1"
+            ]
+          ],
+          "rank": 2,
+          "trace": "2",
+          "zero_multiplicity": 0
+        }
+      },
+      "U_2_all_cuts_flat_rank_2": true,
+      "U_4": {
+        "1": {
+          "charpoly": [
+            "1",
+            "-1",
+            "3/8",
+            "-1/16",
+            "1/256"
+          ],
+          "cut": [
+            0
+          ],
+          "dim_A": 4,
+          "eigenvalue": "1/4",
+          "flat": true,
+          "measure": [
+            [
+              "1/4",
+              "1"
+            ]
+          ],
+          "rank": 4,
+          "trace": "4",
+          "zero_multiplicity": 0
+        },
+        "2": {
+          "charpoly": [
+            "1",
+            "-1",
+            "3/8",
+            "-1/16",
+            "1/256"
+          ],
+          "cut": [
+            1
+          ],
+          "dim_A": 4,
+          "eigenvalue": "1/4",
+          "flat": true,
+          "measure": [
+            [
+              "1/4",
+              "1"
+            ]
+          ],
+          "rank": 4,
+          "trace": "4",
+          "zero_multiplicity": 0
+        },
+        "4": {
+          "charpoly": [
+            "1",
+            "-1",
+            "3/8",
+            "-1/16",
+            "1/256"
+          ],
+          "cut": [
+            2
+          ],
+          "dim_A": 4,
+          "eigenvalue": "1/4",
+          "flat": true,
+          "measure": [
+            [
+              "1/4",
+              "1"
+            ]
+          ],
+          "rank": 4,
+          "trace": "4",
+          "zero_multiplicity": 0
+        }
+      },
+      "U_4_all_cuts_flat_rank_4": true
+    },
+    "theorems": [
+      {
+        "evidence": "rank mass bound R17MINF-L1; exact certificates below",
+        "id": "R17MINF-02",
+        "statement": "Unit-tensor monotonicity: for U_d, U_D (d,D>=1) U_d << U_D iff d<=D, and M^infty(U_d) subseteq M^infty(U_D) iff d<=D.  For x in [1/d,1], the single-atom profile delta_x lies in M^infty(U_d) (closure of flat rank m<=d^t rooted profiles, m_t=floor(x^{-t})).  For D<r, the all-cuts flat profile delta_{1/r} lies in M(U_r) but not in M^infty(U_D), by the rank mass bound at any cut.",
+        "status": "proved"
+      }
+    ]
+  }
+}

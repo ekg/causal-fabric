@@ -1043,34 +1043,952 @@ def graph_and_Tlq_audit(
 
 
 # ---------------------------------------------------------------------------
-# Novelty audit and target crosscheck
+# General all-n>=4 family T1_m / T2_m (m = n-3) independent audit
+# ---------------------------------------------------------------------------
+
+def family_dims(m: int) -> Tuple[int, ...]:
+    return (4 * (2 ** m), 4, 4) + (2,) * m
+
+
+def _bits_tuple_from_int(val: int, m: int) -> Tuple[int, ...]:
+    return tuple((val >> (m - 1 - r)) & 1 for r in range(m))
+
+
+def _qpack_from_bits(qbits: Tuple[int, ...]) -> int:
+    val = 0
+    for bit in qbits:
+        val = 2 * val + bit
+    return val
+
+
+def tensor_family_T1(m: int) -> Dict[Tuple[int, ...], int]:
+    """T1_m = M2(A1,B,C) (x) Bell(A2,D1) (x) ... (x) Bell(A_{m+1},D_m), grouped A.
+
+    Party order is (A,B,C,D_1,...,D_m).  A=(i,j,q_1,...,q_m) is packed as
+    a = (2*i+j)*2^m + qpack, matching the m=1 definition a = 4*i+2*j+q at m=1.
+    """
+    t: Dict[Tuple[int, ...], int] = {}
+    two_m = 2 ** m
+    for i, j, k in product((0, 1), repeat=3):
+        a1 = 2 * i + j
+        b = 2 * j + k
+        c = 2 * k + i
+        for qbits in product((0, 1), repeat=m):
+            a = a1 * two_m + _qpack_from_bits(qbits)
+            coords = (a, b, c) + qbits
+            t[coords] = t.get(coords, 0) + 1
+    return t
+
+
+def tensor_family_T2(m: int) -> Dict[Tuple[int, ...], int]:
+    """T2_m = Delta_4(A1,B,C) (x) Bell(A2,D1) (x) ... (x) Bell(A_{m+1},D_m)."""
+    t: Dict[Tuple[int, ...], int] = {}
+    two_m = 2 ** m
+    for i in range(4):
+        for qbits in product((0, 1), repeat=m):
+            a = i * two_m + _qpack_from_bits(qbits)
+            coords = (a, i, i) + qbits
+            t[coords] = t.get(coords, 0) + 1
+    return t
+
+
+def family_cut_rank_formula(mask: int, m: int) -> Dict[str, int]:
+    """r_m(S) = r0(S) * 2^{b(S)} for both T1_m and T2_m."""
+    sA = (mask >> 0) & 1
+    sB = (mask >> 1) & 1
+    sC = (mask >> 2) & 1
+    r0 = 1 if (sA == sB == sC) else 4
+    bells = sum(1 for r in range(m) if ((mask >> (3 + r)) & 1) != sA)
+    return {"rank": r0 * (2 ** bells), "seed_rank": r0, "separated_bells": bells}
+
+
+def _nparty_flattening(tensor, dims, mask):
+    n = len(dims)
+    side = [p for p in range(n) if (mask >> p) & 1]
+    comp = [p for p in range(n) if not ((mask >> p) & 1)]
+    dim_s = 1
+    for p in side:
+        dim_s *= dims[p]
+    dim_c = 1
+    for p in comp:
+        dim_c *= dims[p]
+    rows: Dict[int, Dict[int, int]] = {}
+    for coords, amp in tensor.items():
+        i = 0
+        for p in side:
+            i = i * dims[p] + coords[p]
+        j = 0
+        for p in comp:
+            j = j * dims[p] + coords[p]
+        row = rows.setdefault(i, {})
+        row[j] = row.get(j, 0) + amp
+    return side, comp, rows, dim_s, dim_c
+
+
+def _nparty_flattening_rank(tensor, dims, mask) -> int:
+    _, _, rows, _, _ = _nparty_flattening(tensor, dims, mask)
+    row_keys = sorted(rows)
+    col_keys = sorted({j for r in rows.values() for j in r})
+    if not row_keys or not col_keys:
+        return 0
+    M = [[rows[i].get(j, 0) for j in col_keys] for i in row_keys]
+    return _rank_int(M)
+
+
+def nparty_cut_profile(tensor, dims, mask) -> Dict[str, Any]:
+    """Exact generic n-party flattening rank/Gram/flatness profile."""
+    side, comp, rows, dim_s, dim_c = _nparty_flattening(tensor, dims, mask)
+    row_keys = sorted(rows)
+    col_keys = sorted({j for r in rows.values() for j in r})
+    if not row_keys or not col_keys:
+        raise ValueError(f"zero cut for mask {mask}")
+    M_active = [[rows[i].get(j, 0) for j in col_keys] for i in row_keys]
+    rank_M = _rank_int(M_active)
+    G = [[0] * len(row_keys) for _ in row_keys]
+    for j in col_keys:
+        active = [(ridx, rows[i][j]) for ridx, i in enumerate(row_keys) if j in rows[i]]
+        for r1, v1 in active:
+            for r2, v2 in active:
+                G[r1][r2] += v1 * v2
+    trace = sum(G[i][i] for i in range(len(row_keys)))
+    norm_sq = sum(v * v for v in tensor.values())
+    if trace != norm_sq:
+        raise ValueError("trace of Gram matrix must equal tensor norm squared")
+    if trace == 0:
+        raise ValueError("zero Gram trace")
+    rank_G = _rank_int(G)
+    if rank_G != rank_M:
+        raise ValueError("rank(M) and rank(G) disagree")
+    r = rank_M
+    tr_G2 = sum(
+        G[i][j] * G[i][j]
+        for i in range(len(row_keys))
+        for j in range(len(row_keys))
+    )
+    # Exact PSD flatness certificate: for G=MM^T, r*tr(G^2) == tr(G)^2 iff
+    # all nonzero eigenvalues equal tr(G)/r (Cauchy-Schwarz equality).
+    flat_trace = bool(r * tr_G2 == trace * trace)
+    flat_identity = True
+    for i in range(len(row_keys)):
+        for j in range(len(row_keys)):
+            g2 = 0
+            for k in range(len(row_keys)):
+                g2 += G[i][k] * G[k][j]
+            if r * g2 != trace * G[i][j]:
+                flat_identity = False
+                break
+        if not flat_identity:
+            break
+    flat = bool(flat_trace and flat_identity)
+    gram_scalar_identity = False
+    if r == len(row_keys) == dim_s:
+        gram_scalar_identity = all(
+            (r * G[i][j] == trace) if i == j else (G[i][j] == 0)
+            for i in range(r)
+            for j in range(r)
+        )
+    return {
+        "mask": mask,
+        "side_parties": side,
+        "comp_parties": comp,
+        "dim_S": dim_s,
+        "dim_comp": dim_c,
+        "active_rows": len(row_keys),
+        "active_cols": len(col_keys),
+        "rank": r,
+        "rank_M": rank_M,
+        "rank_G": rank_G,
+        "trace": trace,
+        "norm_sq": norm_sq,
+        "flat": flat,
+        "flatness_trace_certificate": flat_trace,
+        "gram_flatness_identity": bool(flat_identity),
+        "normalized_nonzero_eigenvalue": str(F(1, r)),
+        "zero_multiplicity_S": dim_s - r,
+        "zero_multiplicity_comp": dim_c - r,
+        "full_rank_side_gram_scalar_identity": bool(gram_scalar_identity),
+    }
+
+
+_FOUR_VAR_ORDER = [(0, 0), (1, 0), (0, 1), (1, 1)]
+_FOUR_VAR_NAME = {(0, 0): "x_00", (1, 0): "x_10", (0, 1): "x_01", (1, 1): "x_11"}
+_FOUR_VAR_INDEX = {(0, 0): 0, (1, 0): 1, (0, 1): 2, (1, 1): 3}
+
+
+def _p_add(p, q):
+    out = dict(p)
+    for mon, coef in q.items():
+        out[mon] = out.get(mon, 0) + coef
+        if out[mon] == 0:
+            del out[mon]
+    return out
+
+
+def _p_neg(p):
+    return {m: -c for m, c in p.items()}
+
+
+def _p_mul(p, q):
+    out = {}
+    for m1, c1 in p.items():
+        for m2, c2 in q.items():
+            mon = tuple(a + b for a, b in zip(m1, m2))
+            out[mon] = out.get(mon, 0) + c1 * c2
+            if out[mon] == 0:
+                del out[mon]
+    return out
+
+
+def _p_var4(i: int, j: int):
+    e = [0, 0, 0, 0]
+    e[_FOUR_VAR_INDEX[(i, j)]] = 1
+    return {tuple(e): 1}
+
+
+def _p_det2(a, b, c, d):
+    return _p_add(_p_mul(a, d), _p_neg(_p_mul(b, c)))
+
+
+def _p_square(p):
+    return _p_mul(p, p)
+
+
+def _p_eval4(poly, coeffs) -> int:
+    total = 0
+    for mon, coef in poly.items():
+        term = coef
+        for idx, exp in enumerate(mon):
+            if exp:
+                term *= coeffs[idx] ** exp
+        total += term
+    return total
+
+
+def general_row_space_certificate(m: int, a_rank: int) -> Dict[str, Any]:
+    """Generalized A|rest row-space rank-one obstruction for T1_m.
+
+    Rows are indexed by A=(i,j,q), q in {0,1}^m.  For each fixed q the B-C
+    block of an arbitrary row-space element is diag(C_q,C_q) (up to row order)
+    with C_q = [[c_{00,q}, c_{10,q}], [c_{01,q}, c_{11,q}]]; all four square
+    2x2 minors x_{ij,q}^2 and det(C_q) are verified as exact polynomial
+    identities over Z[x_00,x_10,x_01,x_11] for every q.  A nonzero rank-one
+    b(x)c(x)d has some nonzero D-slice of rank <=1, impossible.
+    """
+    dims = family_dims(m)
+    T1m = tensor_family_T1(m)
+    _, _, rows, _, _ = _nparty_flattening(T1m, dims, 1)
+    a_keys = sorted(rows)
+    two_m = 2 ** m
+    basis_rows_match = a_keys == list(range(4 * two_m))
+    block_structure_ok = True
+    direct_sum_ok = True
+    block_ranks_ok = True
+    actual_slices: Dict[Tuple[int, int], List[List[int]]] = {}
+    for a in a_keys:
+        a1 = a // two_m
+        qpack = a % two_m
+        i = a1 // 2
+        j = a1 % 2
+        slices = {qq: [[0] * 4 for _ in range(4)] for qq in range(two_m)}
+        for col, val in rows[a].items():
+            qcol = col % two_m
+            rem = col // two_m
+            c = rem % 4
+            b = rem // 4
+            slices[qcol][b][c] += val
+        for qq in range(two_m):
+            mat = slices[qq]
+            actual_slices[(a, qq)] = mat
+            nz = [(b, c, mat[b][c]) for b in range(4) for c in range(4) if mat[b][c] != 0]
+            if qq != qpack:
+                if nz:
+                    block_structure_ok = False
+                    direct_sum_ok = False
+            else:
+                for b in range(4):
+                    for c in range(4):
+                        jB, kB = b // 2, b % 2
+                        kC, iC = c // 2, c % 2
+                        expected = 1 if (kB == kC and jB == j and iC == i) else 0
+                        if mat[b][c] != expected:
+                            block_structure_ok = False
+                rk = _rank_int(mat)
+                if rk not in (0, 2, 4):
+                    block_ranks_ok = False
+    all_square = True
+    all_det = True
+    all_eval = True
+    per_q: Dict[str, Any] = {}
+    for qq in range(two_m):
+        S_gen: List[List[Dict]] = []
+        for b in range(4):
+            row = []
+            jB, kB = b // 2, b % 2
+            for c in range(4):
+                kC, iC = c // 2, c % 2
+                row.append(_p_var4(iC, jB) if kB == kC else {})
+            S_gen.append(row)
+        minors = {
+            "minor_rows01_cols02": _p_det2(S_gen[0][0], S_gen[0][2], S_gen[1][0], S_gen[1][2]),
+            "minor_rows01_cols13": _p_det2(S_gen[0][1], S_gen[0][3], S_gen[1][1], S_gen[1][3]),
+            "minor_rows23_cols02": _p_det2(S_gen[2][0], S_gen[2][2], S_gen[3][0], S_gen[3][2]),
+            "minor_rows23_cols13": _p_det2(S_gen[2][1], S_gen[2][3], S_gen[3][1], S_gen[3][3]),
+        }
+        expect = {
+            "minor_rows01_cols02": _p_square(_p_var4(0, 0)),
+            "minor_rows01_cols13": _p_square(_p_var4(1, 0)),
+            "minor_rows23_cols02": _p_square(_p_var4(0, 1)),
+            "minor_rows23_cols13": _p_square(_p_var4(1, 1)),
+        }
+        sq_ok = all(minors[k] == expect[k] for k in minors)
+        det_C = _p_det2(S_gen[0][0], S_gen[0][1], S_gen[2][0], S_gen[2][1])
+        det_ok = det_C == _p_add(
+            _p_mul(_p_var4(0, 0), _p_var4(1, 1)),
+            _p_neg(_p_mul(_p_var4(1, 0), _p_var4(0, 1))),
+        )
+        eval_ok = True
+        for a in a_keys:
+            a1 = a // two_m
+            qpack = a % two_m
+            i = a1 // 2
+            j = a1 % 2
+            coeffs = [0, 0, 0, 0]
+            if qpack == qq:
+                coeffs[_FOUR_VAR_INDEX[(i, j)]] = 1
+            mat = actual_slices[(a, qq)]
+            for b in range(4):
+                for c in range(4):
+                    if _p_eval4(S_gen[b][c], coeffs) != mat[b][c]:
+                        eval_ok = False
+        all_square = all_square and sq_ok
+        all_det = all_det and det_ok
+        all_eval = all_eval and eval_ok
+        per_q[f"q={qq}"] = {
+            "square_minors_equal_variable_squares": bool(sq_ok),
+            "det_C_ok": bool(det_ok),
+            "basis_evaluation_matches_actual_slice": bool(eval_ok),
+            "minor_expressions": {k: _poly_to_str(v, _FOUR_VAR_NAME) for k, v in minors.items()},
+            "det_C_expression": _poly_to_str(det_C, _FOUR_VAR_NAME),
+        }
+    # Deterministic sample of arbitrary combinations {-1,0,1}^4 per q:
+    # diag(C_q,C_q) has rank 2*rank(C_q), always even, never 1.
+    sample_combos_never_one = True
+    for qq in range(two_m):
+        for coeffs in product((-1, 0, 1), repeat=4):
+            C = [[coeffs[0], coeffs[1]], [coeffs[2], coeffs[3]]]
+            blk = [
+                [C[i // 2][j % 2] if (i % 2) == (j // 2) else 0 for j in range(4)]
+                for i in range(4)
+            ]
+            if _rank_int(blk) == 1:
+                sample_combos_never_one = False
+    no_rank_one = bool(
+        basis_rows_match
+        and a_rank == 4 * two_m
+        and block_structure_ok
+        and block_ranks_ok
+        and direct_sum_ok
+        and all_square
+        and all_det
+        and all_eval
+        and sample_combos_never_one
+    )
+    return {
+        "m": m,
+        "expected_A_rank": 4 * two_m,
+        "A_row_rank": a_rank,
+        "flattening_rank_equals_A_dim": bool(a_rank == 4 * two_m),
+        "basis_rows": len(a_keys),
+        "basis_rows_match": bool(basis_rows_match),
+        "all_q_block_structure_ok": bool(block_structure_ok),
+        "all_q_block_ranks_even_0_2_4": bool(block_ranks_ok),
+        "direct_sum_over_D_slices": bool(direct_sum_ok),
+        "square_minor_certificate_all_q": bool(all_square),
+        "det_C_all_q": bool(all_det),
+        "basis_evaluation_matches_generic_blocks": bool(all_eval),
+        "sample_combinations_checked_per_q": 81,
+        "sample_combinations_never_rank_one": bool(sample_combos_never_one),
+        "per_q_minor_expressions": per_q,
+        "no_nonzero_rank_one_in_row_space": no_rank_one,
+        "rank_soundness": {
+            "flattening_rank_equals_4_times_2_pow_m": bool(a_rank == 4 * two_m),
+            "rank_L_forces_independent_rank_one_terms": (
+                "If T1_m=sum_{l=1}^{L} a_l (x) m_l with m_l rank-one and "
+                "L<=4*2^m, the A|rest flattening M=U V^T has rank 4*2^m, so "
+                "L=4*2^m and rank(U)=rank(V)=L; hence rowspace(M)=span{m_l}."
+            ),
+            "zero_or_empty_term_loophole": (
+                "A zero a_l or m_l contributes nothing; dropping it leaves "
+                "<=4*2^m-1 rank-one terms and flattening rank <=4*2^m-1, "
+                "impossible. T1_m is nonzero, all cut dimensions are positive, "
+                "and any nonzero m=b(x)c(x)d has at least one nonzero D-slice."
+            ),
+            "field_loophole": (
+                "The polynomial identities have integer coefficients over "
+                "Z[x_00,x_10,x_01,x_11]; in any field the square minors x_ij^2 "
+                "force x_ij=0 (fields have no nonzero nilpotents, including "
+                "characteristic 2). Rank inequalities are field-independent."
+            ),
+            "conclusion": "No rank-(4*2^m) decomposition; R(T1_m)>=4*2^m+1.",
+        },
+        "rank_interval": [4 * two_m + 1, 7 * two_m],
+    }
+
+
+def _lift_m2_terms_with_bell_m(terms, m: int):
+    """Strassen 7-term M2 decomposition tensored with 2^m Bell assignments."""
+    out: List[Dict[Tuple[int, ...], F]] = []
+    two_m = 2 ** m
+    for u, v, w in terms:
+        for qbits in product((0, 1), repeat=m):
+            qp = _qpack_from_bits(qbits)
+            term: Dict[Tuple[int, ...], F] = {}
+            for a1, ca in u.items():
+                for b, cb in v.items():
+                    for c, cc in w.items():
+                        a = a1 * two_m + qp
+                        key = (a, b, c) + qbits
+                        term[key] = term.get(key, F(0)) + ca * cb * cc
+            out.append({k: vv for k, vv in term.items() if vv != 0})
+    return out
+
+
+def graph_tensor_family_T1(m: int) -> Dict[Tuple[int, ...], int]:
+    """Weighted graph tensor: triangle AB=AC=BC=2 plus m pendant AD_r=2 edges."""
+    n = m + 3
+    edges = [(0, 2), (0, 1), (1, 2)] + [(0, 3 + r) for r in range(m)]
+    vertex_orders = {
+        0: [(0, 2), (0, 1)] + [(0, 3 + r) for r in range(m)],
+        1: [(0, 1), (1, 2)],
+        2: [(1, 2), (0, 2)],
+    }
+    for r in range(m):
+        vertex_orders[3 + r] = [(0, 3 + r)]
+    out: Dict[Tuple[int, ...], int] = {}
+    for vals in product((0, 1), repeat=len(edges)):
+        assign = dict(zip(edges, vals))
+        coords = []
+        for v in range(n):
+            val = 0
+            for e in vertex_orders[v]:
+                val = 2 * val + assign[e]
+            coords.append(val)
+        key = tuple(coords)
+        out[key] = out.get(key, 0) + 1
+    return out
+
+
+def embedded_T2_product(m: int) -> Dict[Tuple[int, ...], int]:
+    """n-party Kronecker product of embedded U_4^3 (Delta4) and m U_2^2 (Bell)."""
+    n = m + 3
+    factor0_dims = [4, 4, 4] + [1] * m
+    factor0 = {}
+    for i in range(4):
+        key = tuple([i, i, i] + [0] * m)
+        factor0[key] = 1
+    factors = [(factor0_dims, factor0)]
+    for r in range(m):
+        fd = [1] * n
+        fd[0] = 2
+        fd[3 + r] = 2
+        ft = {}
+        for q in (0, 1):
+            key = [0] * n
+            key[0] = q
+            key[3 + r] = q
+            ft[tuple(key)] = 1
+        factors.append((fd, ft))
+    result: Dict[Tuple[int, ...], int] = {tuple([0] * n): 1}
+    res_dims = [1] * n
+    for fdims, ftensor in factors:
+        new: Dict[Tuple[int, ...], int] = {}
+        for key0, v0 in result.items():
+            for key1, v1 in ftensor.items():
+                newkey = tuple(key0[p] * fdims[p] + key1[p] for p in range(n))
+                new[newkey] = new.get(newkey, 0) + v0 * v1
+        result = {k: v for k, v in new.items() if v != 0}
+        res_dims = [res_dims[p] * fdims[p] for p in range(n)]
+    return result
+
+
+def subsystem_tensor_family(m: int, kind: str):
+    """(3+2m)-subsystem tensor before grouping A1,A2,...,A_{m+1}."""
+    dims = (4, 4, 4) + (2,) * (2 * m)
+    t: Dict[Tuple[int, ...], int] = {}
+    if kind == "T1":
+        for i, j, k in product((0, 1), repeat=3):
+            for qbits in product((0, 1), repeat=m):
+                coords = (2 * i + j, 2 * j + k, 2 * k + i) + qbits + qbits
+                t[coords] = t.get(coords, 0) + 1
+    else:
+        for i in range(4):
+            for qbits in product((0, 1), repeat=m):
+                coords = (i, i, i) + qbits + qbits
+                t[coords] = t.get(coords, 0) + 1
+    return t, dims
+
+
+def general_family_audit() -> Dict[str, Any]:
+    rows: List[Dict[str, Any]] = []
+    strassen_terms = _strassen_m2_terms()
+    m2_seed_ok = _sum_rank_one_terms_3(strassen_terms) == tensor_M2()
+    for m in (1, 2, 3):
+        dims = family_dims(m)
+        n = m + 3
+        two_m = 2 ** m
+        T1m = tensor_family_T1(m)
+        T2m = tensor_family_T2(m)
+        support1 = len(T1m)
+        support2 = len(T2m)
+        m1_matches_existing = (m != 1) or (T1m == tensor_T1() and T2m == tensor_T2())
+        prof1: Dict[int, Dict[str, Any]] = {}
+        prof2: Dict[int, Dict[str, Any]] = {}
+        formula_mismatches: List[Dict[str, Any]] = []
+        profiles_mismatch: List[Dict[str, Any]] = []
+        for mask in range(1, (1 << n) - 1):
+            p1 = nparty_cut_profile(T1m, dims, mask)
+            p2 = nparty_cut_profile(T2m, dims, mask)
+            prof1[mask] = p1
+            prof2[mask] = p2
+            formula = family_cut_rank_formula(mask, m)["rank"]
+            if p1["rank"] != formula or p2["rank"] != formula:
+                formula_mismatches.append(
+                    {"mask": mask, "formula": formula, "rank_T1": p1["rank"], "rank_T2": p2["rank"]}
+                )
+            for key in (
+                "dim_S", "dim_comp", "rank", "flat", "flatness_trace_certificate",
+                "gram_flatness_identity", "normalized_nonzero_eigenvalue",
+                "zero_multiplicity_S", "zero_multiplicity_comp",
+            ):
+                if p1[key] != p2[key]:
+                    profiles_mismatch.append({"mask": mask, "field": key, "T1": p1[key], "T2": p2[key]})
+        singleton_rows = []
+        balanced = True
+        concise = True
+        for p in range(n):
+            mask = 1 << p
+            s1, s2 = prof1[mask], prof2[mask]
+            ok = (
+                s1["rank"] == s2["rank"] == dims[p]
+                and s1["flat"] and s2["flat"]
+                and s1["full_rank_side_gram_scalar_identity"]
+                and s2["full_rank_side_gram_scalar_identity"]
+            )
+            balanced = balanced and ok
+            concise = concise and (s1["rank"] == dims[p]) and (s2["rank"] == dims[p])
+            singleton_rows.append(
+                {
+                    "party_index": p,
+                    "mask": mask,
+                    "dim": dims[p],
+                    "rank_T1": s1["rank"],
+                    "rank_T2": s2["rank"],
+                    "flat_T1": s1["flat"],
+                    "flat_T2": s2["flat"],
+                    "rho_equals_identity_over_dim_T1": s1["full_rank_side_gram_scalar_identity"],
+                    "rho_equals_identity_over_dim_T2": s2["full_rank_side_gram_scalar_identity"],
+                }
+            )
+        all_flat1 = all(p["flat"] for p in prof1.values())
+        all_flat2 = all(p["flat"] for p in prof2.values())
+        ranks_all = [p["rank"] for p in prof1.values()] + [p["rank"] for p in prof2.values()]
+        connected = all(r > 1 for r in ranks_all)
+        A_rank1 = prof1[1]["rank"]
+        A_rank2 = prof2[1]["rank"]
+        T2_exact = support2 == A_rank2 == 4 * two_m and all(v == 1 for v in T2m.values())
+        cert = general_row_space_certificate(m, A_rank1)
+        lifted = _lift_m2_terms_with_bell_m(strassen_terms, m)
+        T1F = {k: F(v) for k, v in T1m.items()}
+        lifted_sum_ok = _sum_rank_one_terms(lifted) == T1F
+        lifted_terms_ok = len(lifted) == 7 * two_m and lifted_sum_ok
+        support_terms = [{k: F(v)} for k, v in T1m.items()]
+        support_ok = len(support_terms) == support1 and _sum_rank_one_terms(support_terms) == T1F
+        all_terms_nonzero = all(len(t) > 0 for t in lifted)
+        m1_term_by_term = None
+        if m == 1:
+            term_entries = []
+            for idx, term in enumerate(lifted):
+                cut_ranks = [
+                    _nparty_flattening_rank(term, dims, mask)
+                    for mask in range(1, (1 << n) - 1)
+                ]
+                term_entries.append(
+                    {
+                        "term_index": idx + 1,
+                        "support": len(term),
+                        "all_cut_flattening_ranks_one": bool(len(term) > 0 and all(r == 1 for r in cut_ranks)),
+                    }
+                )
+            m1_term_by_term = {
+                "term_count": len(lifted),
+                "all_terms_nonzero_rank_one": all(e["all_cut_flattening_ranks_one"] for e in term_entries),
+                "terms": term_entries,
+            }
+        graph_eq = graph_tensor_family_T1(m) == T1m
+        emb_eq = embedded_T2_product(m) == T2m
+        sub1, subdims = subsystem_tensor_family(m, "T1")
+        sub2, _ = subsystem_tensor_family(m, "T2")
+        subrank1 = _nparty_flattening_rank(sub1, subdims, 7)
+        subrank2 = _nparty_flattening_rank(sub2, subdims, 7)
+        rows.append(
+            {
+                "m": m,
+                "n": n,
+                "dims": list(dims),
+                "support_T1": support1,
+                "support_T2": support2,
+                "norm_sq_T1": sum(v * v for v in T1m.values()),
+                "norm_sq_T2": sum(v * v for v in T2m.values()),
+                "m1_matches_existing_definitions": bool(m1_matches_existing),
+                "masks_checked": (1 << n) - 2,
+                "cut_rank_formula_matches_all_cuts": len(formula_mismatches) == 0,
+                "cut_rank_mismatches": formula_mismatches,
+                "all_cuts_flat_T1": bool(all_flat1),
+                "all_cuts_flat_T2": bool(all_flat2),
+                "all_cuts_profiles_matched": len(profiles_mismatch) == 0,
+                "profile_mismatches": profiles_mismatch,
+                "all_cuts_flat_ranks_match": bool(all_flat1 and all_flat2 and len(profiles_mismatch) == 0),
+                "balanced_singletons": bool(balanced),
+                "singleton_rows": singleton_rows,
+                "concise": bool(concise),
+                "connected_all_cut_ranks_gt1": bool(connected),
+                "min_cut_rank": min(ranks_all),
+                "A_flattening_rank_T1": A_rank1,
+                "A_flattening_rank_T2": A_rank2,
+                "A_flattening_rank_equals_dim_A": bool(A_rank1 == A_rank2 == 4 * two_m),
+                "T2_exact_rank_verified": bool(T2_exact),
+                "T2_exact_rank": (4 * two_m) if T2_exact else None,
+                "T1_rank_lower_verified": bool(cert["no_nonzero_rank_one_in_row_space"]),
+                "T1_rank_lower": (4 * two_m + 1) if cert["no_nonzero_rank_one_in_row_space"] else None,
+                "T1_support_upper": support1,
+                "T1_strassen_upper_verified": bool(lifted_terms_ok),
+                "T1_strassen_upper": (7 * two_m) if lifted_terms_ok else None,
+                "T1_rank_interval_certified": (
+                    [4 * two_m + 1, 7 * two_m]
+                    if cert["no_nonzero_rank_one_in_row_space"] and lifted_terms_ok
+                    else None
+                ),
+                "exact_rank_T1_open_above_lower": True,
+                "row_space_certificate": cert,
+                "strassen_lift": {
+                    "m2_seed_decomposition_verified": bool(m2_seed_ok),
+                    "terms": len(lifted),
+                    "sum_matches_T1": bool(lifted_sum_ok),
+                    "all_terms_nonzero": bool(all_terms_nonzero),
+                    "m1_term_by_term": m1_term_by_term,
+                },
+                "support_decomposition_verified": bool(support_ok),
+                "graph_tensor_equals_T1": bool(graph_eq),
+                "embedded_unit_product_equals_T2": bool(emb_eq),
+                "subsystem_split": "{A1,B,C}|{A2..A_{m+1},D_1..D_m}",
+                "subsystem_split_flattening_rank_T1": subrank1,
+                "subsystem_split_flattening_rank_T2": subrank2,
+                "controlled_lift_caveat": (
+                    "Party-level connected (all party cut ranks>1), but splitting "
+                    "A=A1(x)A2(x)...(x)A_{m+1} exposes seed M2/Delta4 and m Bell "
+                    "factors; system split flattening rank is 1."
+                ),
+                "cut_ranks_T1": [[mask, prof1[mask]["rank"]] for mask in sorted(prof1)],
+                "cut_ranks_T2": [[mask, prof2[mask]["rank"]] for mask in sorted(prof2)],
+                "max_side_dim_checked": max(
+                    max(p["dim_S"], p["dim_comp"])
+                    for p in list(prof1.values()) + list(prof2.values())
+                ),
+                "max_active_rows_checked": max(
+                    p["active_rows"] for p in list(prof1.values()) + list(prof2.values())
+                ),
+                "max_active_cols_checked": max(
+                    p["active_cols"] for p in list(prof1.values()) + list(prof2.values())
+                ),
+                "cut_flats_T1_all_true": bool(all_flat1),
+                "cut_flats_T2_all_true": bool(all_flat2),
+            }
+        )
+    symbolic = {
+        "definition": (
+            "For m=n-3>=1: T1_m = M2(A1,B,C) (x) Bell(A2,D1) (x) ... (x) "
+            "Bell(A_{m+1},D_m); T2_m = Delta4(A1,B,C) (x) same Bells; grouping "
+            "A = A1(x)A2(x)...(x)A_{m+1} of dimension 4*2^m; parties "
+            "(A,B,C,D_1,...,D_m), n=m+3."
+        ),
+        "local_dims": "(4*2^m, 4, 4, 2, ..., 2) [m copies of 2]",
+        "supports": {"T1_m": "8*2^m", "T2_m": "4*2^m"},
+        "cut_rank_formula": (
+            "r_m(S)=r0(S)*2^{b(S)} where r0(S)=1 if A,B,C all on the same "
+            "side of S and r0(S)=4 otherwise; b(S)=#{r in [m]: A and D_r "
+            "are separated by S}. Verified on all nontrivial ordered cuts for "
+            "m=1,2,3 (14,30,62 cuts)."
+        ),
+        "all_cuts_flat": (
+            "M2, Delta4 and Bell have flat nontrivial cut spectra; tensor "
+            "products of flat flattenings are flat with normalized nonzero "
+            "eigenvalue 1/(product of ranks). Hence every cut of T1_m,T2_m is "
+            "flat with identical rank profile; verified for m=1,2,3."
+        ),
+        "balanced_singletons": (
+            "Singleton cut ranks equal local dims: A:4*2^m, B:4, C:4, D_r:2; "
+            "flat full-rank Gram gives rho_i=I/d_i exactly (verified m=1,2,3)."
+        ),
+        "connected_party_level": (
+            "Any nontrivial cut either separates A from B or C (r0=4) or "
+            "separates A from some D_r (factor 2); if all A,B,C same side and "
+            "no Bell separated the cut is trivial. Hence all cut ranks >=2>1."
+        ),
+        "concise": "Singleton flattening ranks equal local dims for both tensors.",
+        "T2_exact_rank": "R(T2_m)=4*2^m (support upper 4*2^m; A|rest flattening rank 4*2^m).",
+        "T1_lower_bound": (
+            "R(T1_m)>=4*2^m+1 by generalized A|rest row-space obstruction: "
+            "rank 4*2^m rows indexed (i,j,q); for each q in {0,1}^m the B-C "
+            "block of every row-space element is diag(C_q,C_q), rank 0/2/4; "
+            "square minors x_{ij,q}^2 force C_q=0 over any field; no nonzero "
+            "rank-one b(x)c(x)d lies in the row space; a rank-(4*2^m) "
+            "decomposition would force 4*2^m independent rank-one terms "
+            "spanning the row space, contradiction."
+        ),
+        "T1_upper_bound": (
+            "R(T1_m)<=7*2^m via explicit exact integer Strassen 7-term M2 "
+            "decomposition tensored with 2^m Bell basis terms; support gives "
+            "8*2^m. Verified term-by-term for m=1 and by exact sum for "
+            "m=2,3."
+        ),
+        "rank_interval": "[4*2^m+1, 7*2^m] certified; exact R(T1_m) open beyond lower bound.",
+        "restriction_incomparability": (
+            "Both tensors are concise with identical local dims; R(T2_m)=4*2^m "
+            "while R(T1_m)>=4*2^m+1, so not GL/LU-equivalent and restriction "
+            "incomparable."
+        ),
+        "controlled_lift_caveat": (
+            "Party-level connected only: splitting A reveals the 3-party seed "
+            "M2/Delta4 and m Bell factors; subsystem split flattening rank 1 "
+            "for m=1,2,3. No geometric-price or universal spectral-point "
+            "separation implied."
+        ),
+    }
+    return {
+        "finite_rows_m1_m2_m3": rows,
+        "symbolic_all_m": symbolic,
+        "max_side_dim_by_m": {str(r["m"]): r["max_side_dim_checked"] for r in rows},
+        "max_active_rows_by_m": {str(r["m"]): r["max_active_rows_checked"] for r in rows},
+        "max_active_cols_by_m": {str(r["m"]): r["max_active_cols_checked"] for r in rows},
+        "all_m_formula_finite_consistency": all(
+            r["cut_rank_formula_matches_all_cuts"]
+            and r["all_cuts_flat_ranks_match"]
+            and r["balanced_singletons"]
+            and r["connected_all_cut_ranks_gt1"]
+            and r["concise"]
+            and r["T2_exact_rank_verified"]
+            and r["T1_rank_lower_verified"]
+            and r["T1_strassen_upper_verified"]
+            and r["row_space_certificate"]["no_nonzero_rank_one_in_row_space"]
+            for r in rows
+        ),
+    }
+
+
+def _laminar_pair_n4(m1: int, m2: int) -> bool:
+    for a in (m1, FULL_MASK ^ m1):
+        for b in (m2, FULL_MASK ^ m2):
+            if a and b and (a & ~b) == 0:
+                return True
+    return False
+
+
+def _log2_rank_exact(r: int) -> int:
+    k = 0
+    x = 1
+    while x < r:
+        x *= 2
+        k += 1
+    if x != r:
+        raise ValueError(f"rank {r} is not a power of two")
+    return k
+
+
+def laminar_blindness_all_m(general: Dict[str, Any]) -> Dict[str, Any]:
+    rows = general["finite_rows_m1_m2_m3"]
+    row1 = rows[0]
+    rank1 = {mask: rank for mask, rank in row1["cut_ranks_T1"]}
+    rank2 = {mask: rank for mask, rank in row1["cut_ranks_T2"]}
+    crossing_pairs = [
+        (m1, m2)
+        for m1 in range(1, 8)
+        for m2 in range(m1 + 1, 8)
+        if not _laminar_pair_n4(m1, m2)
+    ]
+    laminar_subsets = 0
+    nonlaminar_subsets = 0
+    all_laminar_equal = True
+    sample_values = []
+    for s in range(1 << 7):
+        chosen = [i + 1 for i in range(7) if (s >> i) & 1]
+        ok = True
+        for i in range(len(chosen)):
+            for j in range(i + 1, len(chosen)):
+                if not _laminar_pair_n4(chosen[i], chosen[j]):
+                    ok = False
+                    break
+            if not ok:
+                break
+        if ok:
+            laminar_subsets += 1
+        else:
+            nonlaminar_subsets += 1
+            continue
+        if not chosen:
+            continue
+        # Deterministic rational weights (position-dependent): depend only on
+        # the labeled bipartition list, not on the tensor.
+        weights = [F(idx + 1, sum(range(1, len(chosen) + 1))) for idx in range(len(chosen))]
+        exp1 = sum(w * _log2_rank_exact(rank1[m]) for w, m in zip(weights, chosen))
+        exp2 = sum(w * _log2_rank_exact(rank2[m]) for w, m in zip(weights, chosen))
+        if exp1 != exp2:
+            all_laminar_equal = False
+        if len(sample_values) < 6:
+            sample_values.append(
+                {
+                    "subset_masks": chosen,
+                    "weights": [str(w) for w in weights],
+                    "E_theta_exponent_T1": str(exp1),
+                    "E_theta_exponent_T2": str(exp2),
+                    "equal": bool(exp1 == exp2),
+                }
+            )
+    all_degrees_flat_matched = all(
+        r["all_cuts_flat_ranks_match"] and r["cut_rank_formula_matches_all_cuts"] for r in rows
+    )
+    graph_all = all(r["graph_tensor_equals_T1"] for r in rows)
+    embedded_all = all(r["embedded_unit_product_equals_T2"] for r in rows)
+    lemma = {
+        "statement": (
+            "If every nontrivial bipartition marginal of a nonzero complex "
+            "tensor psi is flat, rho_S=P_S/r_S with r_S=rank, then for every "
+            "laminar theta: E_theta(psi)=E^theta(psi)=sum_b theta_b log_2 r_b "
+            "and F_theta(psi)=F^theta(psi)=prod_b r_b^{theta_b}. In particular "
+            "psi is laminar-quantum-robust (psi in T_lq, Botero Def. 4.1)."
+        ),
+        "proof_lower": (
+            "By Botero Def. 2.15 / CVZ, E_theta(psi)=sup_{A_i in GL} "
+            "sum_b theta_b H_b((x) A_i psi) with H von Neumann entropy base 2. "
+            "For any local invertible A, rank(rho_b(A psi)) <= "
+            "rank(flattening_b(psi))=r_b, so H_b(A psi)<=log_2 r_b; at A=I "
+            "flatness gives H_b(psi)=log_2 r_b. Hence E_theta=sum theta_b log_2 r_b."
+        ),
+        "proof_upper": (
+            "By Botero Def. 2.12 / CVZ, E^theta(psi)=sup over n and partitions "
+            "lambda^(b) with (prod_b P^{V_b}_{lambda^(b)}) psi^{tensor n} != 0 "
+            "of sum_b theta_b H(lambda^(b)/n). Mutual laminarity makes the "
+            "projectors commute; product nonzero implies each "
+            "P^{V_b}_{lambda^(b)} psi^{tensor n} != 0. Since "
+            "psi in W_b (x) V_{Sbar} with W_b=supp(rho_b), dim W_b=r_b, the "
+            "S_n central idempotent e_{lambda^(b)} acts as zero on W_b^{tensor n} "
+            "unless lambda^(b) has <= r_b rows. A partition of n with <=r_b "
+            "rows satisfies H(lambda/n)<=log_2 r_b. Thus E^theta<=sum theta_b "
+            "log_2 r_b. Together with F_theta<=F^theta (CVZ23; Botero Sec. 2.3/3.1) "
+            "equality holds and psi in T_lq."
+        ),
+        "references": [
+            "Botero et al. arXiv:2604.18283v2 Def. 2.8/2.9 (laminar bipartitions/weightings), Def. 2.12/2.15 (upper/lower quantum functionals), Def. 4.1 (T_lq), Prop. 4.2 (sub-semiring and spectral points)",
+            "CVZ arXiv:1709.07851v3 / JAMS 36(1):31-79 (2023), DOI 10.1090/jams/996 (quantum functionals and F_theta<=F^theta)",
+        ],
+    }
+    return {
+        "flat_cut_lemma": lemma,
+        "all_m_degrees_flat_and_matched": bool(all_degrees_flat_matched),
+        "n4_bipartition_count": 7,
+        "n4_crossing_pairs": [list(p) for p in crossing_pairs],
+        "n4_crossing_pair_count": len(crossing_pairs),
+        "n4_laminar_subsets": laminar_subsets,
+        "n4_nonlaminar_subsets": nonlaminar_subsets,
+        "n4_total_subsets": 1 << 7,
+        "n4_all_laminar_subsets_equal_under_deterministic_weights": bool(all_laminar_equal),
+        "n4_sample_laminar_values": sample_values,
+        "T_lq_membership_all_m": {
+            "T1_m_route": (
+                "T1_m is the weighted graph tensor of the triangle on A,B,C "
+                "(edge weights 2) with m pendant Bell edges A-D_r (weight 2); "
+                "graph tensors lie in T_lq by Botero et al. Sec. 1.2 and "
+                "Prop. 4.12 combined with Prop. 4.2 (also Thm. 4.6 embeddings)."
+            ),
+            "graph_tensor_equals_T1_verified_m1_m2_m3": bool(graph_all),
+            "T2_m_route": (
+                "T2_m is the n-party Kronecker product (semiring product) of "
+                "embedded unit tensors U_4^3 (Delta4 on A,B,C) and m copies of "
+                "embedded U_2^2 (Bell on A,D_r); embedded unit tensors are in "
+                "T_lq by Botero Thm. 4.6 and T_lq is a sub-semiring by Prop. 4.2."
+            ),
+            "embedded_unit_product_equals_T2_verified_m1_m2_m3": bool(embedded_all),
+            "flat_cut_lemma_route": (
+                "Independently, all cuts flat and matched for m=1,2,3 and "
+                "symbolically for all m, so the flat-cut lemma puts both "
+                "T1_m and T2_m in T_lq for every m>=1."
+            ),
+            "T1_m_in_T_lq_all_m": True,
+            "T2_m_in_T_lq_all_m": True,
+        },
+        "laminar_quantum_functionals_blind_all_m": bool(
+            all_degrees_flat_matched and all_laminar_equal and graph_all and embedded_all
+        ),
+        "scope": {
+            "verified": (
+                "Every laminar quantum functional E_theta=E^theta="
+                "sum_b theta_b log_2 R_b (and F_theta=F^theta=2^{E}) depends "
+                "only on the labeled cut ranks, which match for T1_m and "
+                "T2_m; hence all laminar quantum functionals and all "
+                "universal extensions of them are identical on T1_m,T2_m "
+                "for every m>=1."
+            ),
+            "no_exotic_spectral_points": (
+                "We do not claim anything about exotic spectral points "
+                "outside T_lq, or about arbitrary other points of X(T_lq) "
+                "beyond laminar quantum functionals and their extensions."
+            ),
+            "no_geometric_price_separation": (
+                "No geometric-price separation, no new spectral point, and "
+                "no local-filter separation is claimed or constructed."
+            ),
+            "target_claim_07_scope_note": (
+                "D5 scope note: Target claim 07's phrase 'every spectral point on T_lq and "
+                "its universal extension' is read as every laminar quantum "
+                "functional (a spectral point on T_lq by Botero Prop. 4.2) "
+                "and every universal extension of such a functional; Botero "
+                "et al. do not assert that X(T_lq) is exhausted by them."
+            ),
+        },
+    }
+
+
 # ---------------------------------------------------------------------------
 
 def novelty_audit_record() -> Dict[str, Any]:
     return {
         "verdict": (
-            "LOW / INCREMENTAL EXPLICIT INSTANCE, NOT BROADLY NOVEL. The construction is a "
+            "LOW / INCREMENTAL CONTROLLED LIFT, NOT BROADLY NOVEL. The construction is a "
             "standard shared-party Bell lift of the classical/prior 3-party matched-spectrum "
-            "pair (Delta_4, M_2) (flat rank 4 vs rank 7). Prior literature already contains "
+            "pair (Delta_4, M_2) (flat rank 4 vs rank 7), extended to an infinite all-n>=4 "
+            "family by attaching m=n-3 Bell edges. Prior literature already contains "
             "connected balanced four-party tensors with identical complete labeled Schmidt "
             "spectra (Houlberg v1.1.0 U_q,V_q with asymptotic conversion-rate separation "
-            "13/14 vs 1; different family, non-flat 2|2 cuts, equal rank 3q^6). T1 is "
-            "exactly a weighted graph tensor in T_lq and T2 is also in T_lq; all laminar "
-            "quantum functionals are blind. The only potentially new content is the explicit "
-            "small-format (8,4,4,2) all-flat pair, the exact row-space no-rank-one certificate "
-            "and the tighter 14-term upper bound, packaged as a controlled Level-I example; "
-            "no new phenomenon, spectral point, or geometric-price separation."
+            "13/14 vs 1; different family, non-flat 2|2 cuts, equal tensor rank but not "
+            "asserted 3q^6 exact). T1_m is exactly a weighted graph tensor in T_lq and T2_m "
+            "is a Kronecker product of embedded unit tensors in T_lq; all laminar quantum "
+            "functionals are blind. Potentially incremental content is the explicit "
+            "small-format (8,4,4,2) all-flat pair, its all-n family (m=1,2,3 exact plus "
+            "symbolic all-m proof), the exact generalized row-space no-rank-one certificate "
+            "and tighter 7*2^m Strassen*Bell upper bound, and the laminar-blindness "
+            "positioning, packaged as a controlled Level-I example; no new phenomenon, "
+            "spectral point or geometric-price separation."
         ),
-        "rating": "incremental_explicit_instance",
+        "rating": "incremental_controlled_lift",
         "not_novel_or_prior": [
             "B does not determine tensor rank / SLOCC / LU class: prior exact pairs (D_2 vs W, D_3 vs cw_2, 3EPR vs 2GHZ) and the 3-party (Delta_4,M_2) flat-spectrum rank gap 4 vs 7 (Strassen/Winograd; repo source audit C1).",
-            "Graph-tensor cut-rank reconstruction and balancedness; triangle graph tensor = M_2; graph tensors in T_lq (CVZ 1609.07476v2; Botero et al. 2604.18283v2 Prop 4.12).",
+            "Graph-tensor cut-rank reconstruction and balancedness; triangle graph tensor = M_2; graph tensors in T_lq (CVZ 1609.07476v2 Sec. 2.1; Botero et al. 2604.18283v2 Sec. 1.2, Prop. 4.12 + Prop. 4.2).",
             "General target of connected balanced four-party matched-Schmidt-spectra separation appears prior in Houlberg v1.1.0 (aixiv 2612.06590 packet; Theorem 2.1; rate 13/14 vs 1).",
+            "Laminar quantum functionals and T_lq framework are prior (Botero et al. 2604.18283v2 Def. 4.1, Prop. 4.2, Thm. 4.6, Prop. 4.12; CVZ 1709.07851v3).",
         ],
         "possibly_incremental_or_new": [
-            "Explicit (8,4,4,2) all-flat matched-B pair T1,T2 with exact single-copy rank separation 8 vs >=9 (search-bounded; no identical pair found).",
-            "Tighter explicit 14-term Strassen*Bell upper bound on R(T1) narrowing [9,16] to [9,14].",
-            "Audit recognition that T1 is exactly a graph tensor and T2 is a non-graph tensor in T_lq with all laminar quantum functionals blind.",
+            "Explicit (8,4,4,2) all-flat matched-B pair T1,T2 with exact single-copy rank separation 8 vs >=9, extended to an all-n>=4 family with R(T2_m)=4*2^m and R(T1_m)>=4*2^m+1 (search-bounded; no identical pair found).",
+            "Tighter explicit 7*2^m Strassen*Bell upper bound (14 for m=1) narrowing the interval to [4*2^m+1, 7*2^m].",
+            "Audit recognition that T1_m is exactly a graph tensor and T2_m an embedded unit-tensor product, both in T_lq, with all laminar quantum functionals blind; controlled Bell-lift caveat preserved.",
         ],
         "closest_prior": [
             {
@@ -1078,7 +1996,14 @@ def novelty_audit_record() -> Dict[str, Any]:
                 "citation": "A. Botero, M. Christandl, T. C. Fraser, I. Leigh, H. Nieuwboer, On quantum functionals for higher-order tensors, arXiv:2604.18283v2 (18 Sep 2026).",
                 "urls": ["https://arxiv.org/abs/2604.18283", "https://arxiv.org/html/2604.18283v2"],
                 "version": "v2, 18 Sep 2026, 28 pages, unrefereed preprint",
-                "used": "Def. 2.8/2.9 (laminar weightings), Def. 2.12/2.15 (upper/lower quantum functionals), Def. 4.1 (T_lq), Prop. 4.2 (sub-semiring), Prop. 4.12 + Sec. 1.2 (graph tensors in T_lq).",
+                "used": "Def. 2.8/2.9 (laminar bipartitions/weightings), Def. 2.12/2.15 (upper/lower quantum functionals), Def. 4.1 (T_lq), Prop. 4.2 (T_lq unital sub-semiring; restriction of F^theta is spectral point), Thm. 4.6 (embeddings of unit tensors and 3-tensors in T_lq), Prop. 4.12 (laminar functionals agree on tensor embeddings) + Sec. 1.2 (graph tensors/iterated MM in T_lq), Thm. 3.1/3.14 (separation outside T_lq).",
+            },
+            {
+                "id": "cvz_universal_points",
+                "citation": "M. Christandl, P. Vrana, J. Zuiddam, Universal points in the asymptotic spectrum of tensors, J. Amer. Math. Soc. 36(1) (2023) 31-79, arXiv:1709.07851v3.",
+                "urls": ["https://arxiv.org/abs/1709.07851"],
+                "doi": "10.1090/jams/996",
+                "used": "Quantum functionals F_theta=2^{E_theta}, E_theta=sup_{A_i in GL} sum_i theta_i H(Tr_i((x)A_i psi)); F_theta<=F^theta generally; Thm 3.30/3.35.",
             },
             {
                 "id": "cvz_graph_tensors",
@@ -1092,7 +2017,7 @@ def novelty_audit_record() -> Dict[str, Any]:
                 "citation": "A. Houlberg, Four-party tensors indistinguishable under every proper grouping have limiting asymptotic conversion rate 13/14, Version 1.1.0 (14 Dec 2026), Zenodo DOI 10.5281/zenodo.25205987.",
                 "urls": ["https://aixiv.online/abs/2612.06590", "https://aixiv.online/pdf/2612.06590"],
                 "version": "v1.1.0, 14 Dec 2026, 43 pages; AI-authored packet/unrefereed; note https://arxiv.org/abs/2612.06590 resolves to an unrelated PINN paper (metadata ID-collision).",
-                "used": "Theorem 2.1, Proposition 3.3 (spectra U_q,V_q), Proposition 3.5/Cor 3.6 (equivalence after mergers), Proposition 3.7 (minimal degree in homogeneous matching class): closest connected balanced four-party matched-spectrum separation, but asymptotic conversion rate rather than tensor rank and non-flat 2|2 cuts.",
+                "used": "Theorem 2.1 (local dims (3q^3)^4; all 7 Schmidt spectra identical; rate 13/14<R<1, asymptotic 13/14), Proposition 3.3 (2|2 common spectrum three non-flat values {1/(3q^2)[q^2], 1/(3q^4)[q^4], 1/(3q^6)[q^6]}), Proposition 3.5/Cor 3.6 (equivalence after any merger), Proposition 3.7 (minimal degree in homogeneous matching class), Section 11.3 (equal tensor rank by party permutation); prior caution: paper states each block has rank at most q^6 so F(U_q),F(V_q)<=3q^6, and does not assert exact rank 3q^6; used only for positioning.",
             },
             {
                 "id": "winograd_1971_context",
@@ -1102,7 +2027,13 @@ def novelty_audit_record() -> Dict[str, Any]:
             },
         ],
         "search_log": [
-            {"query": "matched-B rank separation four-party connected tensor concise restriction incomparability", "provider": "openai", "response_id": "my09eg04utlw42", "note": "startup test-query response id"},
+            {"query": "startup verifier: Botero Christandl Fraser Leigh Nieuwboer On quantum functionals for higher-order tensors arXiv 2604.18283 T_lq graph tensors proposition; Houlberg 13/14; connected balanced four-party identical bipartition spectra rank separation", "provider": "openai", "response_id": "my09rwdijf0reh", "note": "Round-17 follow-up audit startup test-query response id"},
+            {"query": "Botero Christandl Fraser Leigh Nieuwboer On quantum functionals for higher-order tensors arXiv 2604.18283 T_lq graph tensors proposition", "provider": "openai", "response_id": "my09rwdijf0reh", "note": "fetched arXiv HTML response id my09s5jb442g9h for exact Def 4.1/Prop 4.2/Thm 4.6/Prop 4.12"},
+            {"query": "https://aixiv.online/abs/2612.06590 Houlberg packet", "provider": "fetch_content", "response_id": "my09s5lu7joknt", "note": "packet process summary; full PDF response id my09squ1dcy65g confirms v1.1.0 14 Dec 2026, Theorem 2.1, Props 3.3/3.5/3.7, Cor 3.6"},
+            {"query": "matched-B rank separation four-party connected tensor concise restriction incomparability", "provider": "openai", "response_id": "my09eg04utlw42", "note": "prior audit startup test-query response id"},
+            {"query": "fetch_content https://arxiv.org/html/2604.18283v2 Botero quantum functionals", "provider": "fetch_content", "response_id": "my09s5jb442g9h", "note": "exact Def. 2.8/2.9/2.12/2.15, Def. 4.1, Prop. 4.2, Thm. 4.6, Prop. 4.12, Sec. 1.2, Thm. 3.1/3.14"},
+            {"query": "fetch_content https://aixiv.online/abs/2612.06590 Houlberg packet process summary", "provider": "fetch_content", "response_id": "my09s5lu7joknt", "note": "AI-authored v1.1.0 packet summary"},
+            {"query": "fetch_content https://aixiv.online/pdf/2612.06590 Houlberg PDF", "provider": "fetch_content", "response_id": "my09squ1dcy65g", "note": "v1.1.0 14 Dec 2026, 43 pp.; Theorem 2.1, Prop. 3.3/3.5/3.7, Cor. 3.6; Zenodo DOI 10.5281/zenodo.25205987"},
             {"query": "Botero Christandl Fraser Leigh Nieuwboer quantum functionals higher-order tensors laminar T_lq graph tensors", "provider": "openai", "response_id": "my09fgyhhl4w7u"},
             {"query": "four-party tensors indistinguishable under every proper grouping asymptotic conversion rate 13/14 arXiv 2612.06590", "provider": "openai", "response_id": "my09gl6vl0129r"},
             {"query": "\"identical\" \"bipartition\" spectra \"four-party\" tensor rank different connected balanced example", "provider": "openai", "response_id": "my09ilcgnv8w5p"},
@@ -1119,6 +2050,10 @@ def target_crosscheck_record(target_snapshot: Dict[str, Any], independent: Dict[
     target_results = target_snapshot["results"]
     target_claims = target_snapshot["claims"]
     our_profiles = independent["ordered_cut_profiles"]
+    general_family = independent.get("general_family", {})
+    laminar_all = independent.get("laminar_blindness", {})
+    target_check_entries = {c.get("name"): c for c in target_results.get("finite_checks", [])}
+    claim_by_id = {str(c.get("id")): c for c in target_claims}
     discrepancies: List[Dict[str, Any]] = []
     # D1 matrix_max_dim cap
     cap = target_results.get("parameters", {}).get("caps", {}).get("matrix_max_dim")
@@ -1161,9 +2096,11 @@ def target_crosscheck_record(target_snapshot: Dict[str, Any], independent: Dict[
     target_cut_rows = []
     for name in ("T1", "T2"):
         target_cut_rows.extend(target_results.get("profiles", {}).get(name, {}).get("cuts", []))
-    d3_ok = bool(target_cut_rows) and all(
+    balanced_detail = target_check_entries.get("both_tensors_balanced_all_singleton_cuts_flat", {}).get("detail", {})
+    target_balanced_rows = list(balanced_detail.get("T1_singletons", [])) + list(balanced_detail.get("T2_singletons", []))
+    d3_ok = bool(target_cut_rows and target_balanced_rows) and all(
         "zero_multiplicity_S" in row and "zero_multiplicity_comp" in row
-        for row in target_cut_rows
+        for row in target_cut_rows + target_balanced_rows
     )
     if not d3_ok:
         discrepancies.append(
@@ -1183,10 +2120,10 @@ def target_crosscheck_record(target_snapshot: Dict[str, Any], independent: Dict[
             }
         )
     # D4 tighter upper bound (target reconciled to [9,14] after audit)
-    target_checks = {c.get("name"): c.get("ok") for c in target_results.get("finite_checks", [])}
+    target_checks = {name: c.get("ok") for name, c in target_check_entries.items()}
     d4_ok = bool(target_checks.get("T1_explicit_strassen_bell_14_term_upper")) and any(
         "[9,14]" in str(row.get("claim", "")) for row in target_claims
-    )
+    ) and any("7*2^m" in str(row.get("claim", "")) for row in target_claims)
     if not d4_ok:
         discrepancies.append(
             {
@@ -1216,6 +2153,8 @@ def target_crosscheck_record(target_snapshot: Dict[str, Any], independent: Dict[
                 ("flat", "flat", False),
                 ("normalized_nonzero_eigenvalue", "normalized_nonzero_eigenvalue", False),
                 ("zero_multiplicity", "zero_multiplicity_S", False),
+                ("zero_multiplicity_S", "zero_multiplicity_S", False),
+                ("zero_multiplicity_comp", "zero_multiplicity_comp", False),
             ]
             for tkey, akey, as_str in pairs:
                 tval = row[tkey]
@@ -1230,6 +2169,35 @@ def target_crosscheck_record(target_snapshot: Dict[str, Any], independent: Dict[
                             "audit": aval,
                         }
                     )
+    # compare target balanced singleton rows (including mask 8 D|ABC)
+    target_balanced_match = bool(target_balanced_rows)
+    for row in target_balanced_rows:
+        m = row["mask"]
+        name = "T1" if row in balanced_detail.get("T1_singletons", []) else "T2"
+        ours = our_profiles[name][str(m)]
+        for tkey, akey, as_str in (
+            ("dim_S", "dim_S", False),
+            ("dim_comp", "dim_comp", False),
+            ("rank", "rank", False),
+            ("trace", "trace", True),
+            ("flat", "flat", False),
+            ("normalized_nonzero_eigenvalue", "normalized_nonzero_eigenvalue", False),
+            ("zero_multiplicity_S", "zero_multiplicity_S", False),
+            ("zero_multiplicity_comp", "zero_multiplicity_comp", False),
+        ):
+            tval = row[tkey]
+            aval = str(ours[akey]) if as_str else ours[akey]
+            if tval != aval:
+                target_balanced_match = False
+                discrepancies.append(
+                    {
+                        "id": f"SINGLETON-{name}-{m}-{tkey}",
+                        "kind": "numeric_mismatch",
+                        "target": tval,
+                        "audit": aval,
+                    }
+                )
+    target_profile_matches = bool(target_profile_matches and target_balanced_match)
     # Compare target row-space flags
     obs = independent["row_space_obstruction"]
     tgt_obs = target_results.get("row_space_obstruction", {})
@@ -1239,6 +2207,73 @@ def target_crosscheck_record(target_snapshot: Dict[str, Any], independent: Dict[
         and tgt_obs.get("no_rank_one_row_space")
         == obs["no_nonzero_rank_one_in_row_space"]
     )
+    # Compare target general all-m family rows (claims 06) against independent rows
+    our_gen_rows = {r["m"]: r for r in general_family.get("finite_rows_m1_m2_m3", [])}
+    gen_entry = target_check_entries.get("general_connected_balanced_n_party_family_all_n_ge4", {})
+    target_gen_rows = gen_entry.get("detail", {}).get("rows_m1_m2_m3", []) if gen_entry.get("ok") else []
+    target_general_matches = bool(target_gen_rows)
+    general_mismatches: List[Dict[str, Any]] = []
+    for trow in target_gen_rows:
+        m = trow["m"]
+        ours = our_gen_rows.get(m, {})
+        pairs = [
+            ("dims", "dims"),
+            ("support_T1", "support_T1"),
+            ("support_T2", "support_T2"),
+            ("A_flattening_rank", "A_flattening_rank_T1"),
+            ("T2_exact_rank", "T2_exact_rank"),
+            ("T1_rank_lower", "T1_rank_lower"),
+            ("T1_strassen_upper", "T1_strassen_upper"),
+            ("T1_rank_upper_best", "T1_strassen_upper"),
+            ("all_cuts_flat_ranks_match", "all_cuts_flat_ranks_match"),
+            ("all_cut_ranks_gt1", "connected_all_cut_ranks_gt1"),
+        ]
+        for tkey, akey in pairs:
+            if trow.get(tkey) != ours.get(akey):
+                target_general_matches = False
+                general_mismatches.append({"m": m, "field": tkey, "target": trow.get(tkey), "audit": ours.get(akey)})
+    if not target_general_matches:
+        discrepancies.append(
+            {
+                "id": "TARGET-GEN",
+                "kind": "general_family_row_mismatch",
+                "target_rows": target_gen_rows,
+                "audit_rows": list(our_gen_rows.values()),
+                "mismatches": general_mismatches,
+            }
+        )
+    claim06_text = str(claim_by_id.get("06", {}).get("claim", ""))
+    claim07_text = str(claim_by_id.get("07", {}).get("claim", ""))
+    target_claim_06_formula_ok = all(
+        token in claim06_text for token in ("4*2^m", "4*2^m+1", "7*2^m", "T1_m", "T2_m")
+    )
+    target_claim_07_core_ok = all(
+        token in claim07_text for token in ("T_lq", "laminar", "F_theta", "T1_m", "T2_m")
+    )
+    laminar_check_ok = bool(target_checks.get("laminar_quantum_functionals_blind_flat_T1_T2"))
+    independent_laminar_blind = bool(laminar_all.get("laminar_quantum_functionals_blind_all_m"))
+    target_laminar_core_matches = bool(
+        laminar_check_ok and target_claim_07_core_ok and independent_laminar_blind
+    )
+    if not (target_claim_06_formula_ok and target_general_matches):
+        discrepancies.append(
+            {
+                "id": "TARGET-CLAIM-06",
+                "kind": "all_n_family_crosscheck_failure",
+                "target_claim_06_formula_ok": target_claim_06_formula_ok,
+                "target_general_rows_match": target_general_matches,
+            }
+        )
+    if not target_laminar_core_matches:
+        discrepancies.append(
+            {
+                "id": "TARGET-CLAIM-07",
+                "kind": "laminar_blindness_crosscheck_failure",
+                "laminar_check_ok": laminar_check_ok,
+                "target_claim_07_core_ok": target_claim_07_core_ok,
+                "independent_laminar_blind": independent_laminar_blind,
+            }
+        )
 
     verdict_ledger = [
         {
@@ -1284,10 +2319,95 @@ def target_crosscheck_record(target_snapshot: Dict[str, Any], independent: Dict[
                 "quantum functionals are blind; ordinary rank upper bound tightened to 14. "
                 "The cited round17_realize conditional equivalences were parsed as target "
                 "data only and not independently re-audited in this lane; target claims 06-07 "
-                "were added after the original 5-claim snapshot and are outside this snapshot ledger."
+                "are audited in the follow-up entries below."
+            ),
+        },
+        {
+            "target_claim_id": "06",
+            "status": "replicated",
+            "audit_verdict": (
+                "All-n>=4 family independently reconstructed for m=1,2,3 (all 14/30/62 "
+                "ordered cuts) with local dims (4*2^m,4,4,2,...), supports (8*2^m,4*2^m), "
+                "cut-rank formula r0*2^{# separated Bells} verified on all cuts, all cuts "
+                "flat, balanced, connected, concise; exact R(T2_m)=4*2^m; generalized "
+                "row-space no-rank-one obstruction (polynomial square minors per q, zero/empty/field "
+                "cases) gives R(T1_m)>=4*2^m+1; explicit Strassen7 x Bell^(2^m) gives "
+                "R(T1_m)<=7*2^m with m=1 14-term term-by-term rank-one verification; "
+                "interval [4*2^m+1,7*2^m] open beyond lower bound; controlled lift caveat preserved."
+            ),
+        },
+        {
+            "target_claim_id": "07",
+            "status": "replicated_with_scope_qualification",
+            "audit_verdict": (
+                "Both T1_m and T2_m lie in T_lq for all m (T1_m graph tensor route "
+                "Botero Sec. 1.2/Prop. 4.12+Prop. 4.2; T2_m embedded unit-tensor "
+                "product route Thm. 4.6+Prop. 4.2; flat-cut lemma route). All cuts flat "
+                "with matched ranks, so every laminar quantum functional "
+                "E_theta=E^theta=sum theta_b log2 R_b is identical on T1_m,T2_m for all m; "
+                "n=4 enumeration 7 bipartitions, 3 crossing pairs, 64 laminar/64 non-laminar. "
+                "Scope qualification D5: 'every spectral point on T_lq' is read as laminar "
+                "quantum functionals and their universal extensions; no exotic points "
+                "outside T_lq and no geometric-price separation claimed."
             ),
         },
     ]
+    d1_resolved = bool(cap == actual_max_gram_dim == 128)
+    d2_resolved = bool(cm_ok)
+    d3_resolved = bool(d3_ok)
+    d4_resolved = bool(d4_ok)
+    post_audit_reconciliation = {
+        "D1_matrix_max_dim_128": d1_resolved,
+        "D2_ordered_cuts_no_double_count": d2_resolved,
+        "D3_both_side_zero_multiplicities": d3_resolved,
+        "D4_interval_9_14_and_strassen_check": d4_resolved,
+        "D1_D4_all_resolved": bool(d1_resolved and d2_resolved and d3_resolved and d4_resolved),
+        "target_matrix_max_dim_recorded": cap,
+        "actual_max_gram_dim": actual_max_gram_dim,
+        "target_cut_masks_wording": cm,
+        "target_has_both_side_zero_keys_in_profiles_and_singletons": bool(d3_ok),
+        "target_has_strassen_14_term_check": bool(target_checks.get("T1_explicit_strassen_bell_14_term_upper")),
+        "target_claim_03_has_9_14": bool(any("[9,14]" in str(row.get("claim", "")) for row in target_claims)),
+        "target_claim_06_has_7_times_2_pow_m": bool(any("7*2^m" in str(row.get("claim", "")) for row in target_claims)),
+    }
+    scope_qualifications = [
+        {
+            "id": "D5",
+            "kind": "scope_wording_qualification",
+            "target_claim": (
+                "claim 07: 'every spectral point on T_lq and its universal extension is "
+                "blind on this family'"
+            ),
+            "audit_finding": (
+                "Independently verified: every laminar quantum functional F^theta "
+                "(theta in P_lam) is a spectral point on T_lq (Botero Prop. 4.2), and "
+                "every universal extension of such a functional agrees with it on T_lq; "
+                "both T1_m,T2_m lie in T_lq and all laminar functionals take identical "
+                "values determined by the matched flat cut ranks. The cited results do "
+                "not assert that X(T_lq) consists only of laminar quantum functionals; "
+                "arbitrary other points of X(T_lq) and exotic points outside T_lq are "
+                "not covered. No mathematical refutation; read the phrase as laminar "
+                "quantum functionals and their universal extensions."
+            ),
+            "severity": "scope wording; mathematical core replicated; not a refutation",
+        }
+    ]
+    target_claim_06_crosscheck = {
+        "target_rows_present": bool(target_gen_rows),
+        "target_general_rows_match_audit": bool(target_general_matches),
+        "mismatches": general_mismatches,
+        "target_claim_06_symbolic_formula_tokens_present": bool(target_claim_06_formula_ok),
+        "independent_all_m_finite_consistency": bool(
+            general_family.get("all_m_formula_finite_consistency")
+        ),
+    }
+    target_claim_07_crosscheck = {
+        "target_laminar_check_ok": bool(laminar_check_ok),
+        "target_claim_07_core_tokens_present": bool(target_claim_07_core_ok),
+        "independent_laminar_blind_all_m": bool(independent_laminar_blind),
+        "target_claim_07_core_matches_audit": bool(target_laminar_core_matches),
+        "scope_qualification_id": "D5",
+    }
     return {
         "target_snapshot": target_snapshot["snapshot"],
         "target_parsed_only": True,
@@ -1295,6 +2415,10 @@ def target_crosscheck_record(target_snapshot: Dict[str, Any], independent: Dict[
         "target_claim_ids": [c["id"] for c in target_claims],
         "target_claim_statuses": {c["id"]: c["status"] for c in target_claims},
         "verdict_ledger": verdict_ledger,
+        "post_audit_reconciliation": post_audit_reconciliation,
+        "target_claim_06_general_family_crosscheck": target_claim_06_crosscheck,
+        "target_claim_07_laminar_crosscheck": target_claim_07_crosscheck,
+        "scope_qualifications": scope_qualifications,
         "target_profile_values_match_audit": bool(target_profile_matches),
         "target_obstruction_flags_match_audit": bool(target_obstruction_flags_match),
         "discrepancies": discrepancies,
@@ -1302,9 +2426,10 @@ def target_crosscheck_record(target_snapshot: Dict[str, Any], independent: Dict[
         "gaps": [
             *([d["id"] + " remains in target snapshot: " + d["kind"] for d in discrepancies]),
             "Exact rank of T1 remains open in [9,14] (audit interval), not pinned by row-space obstruction alone.",
-            "General universal spectral point / geometric-price separation for T1,T2 remains open; only laminar/singleton quantum functionals and rank-based arguments are audited.",
-            "Target claims 06-07 (all-n family and all-n laminar blindness) postdate the original 5-claim audit snapshot and require a follow-up audit refresh for independent coverage.",
-            "Novelty search is bounded; Houlberg packet is unrefereed/AI-authored and its arXiv ID collides with an unrelated arXiv paper.",
+            "Exact rank of T1_m in the all-n family remains open in [4*2^m+1,7*2^m].",
+            "General universal spectral point / geometric-price separation for T1_m,T2_m remains open; only laminar/singleton quantum functionals and rank-based arguments are audited.",
+            "D5 scope wording: target claim 07's 'every spectral point on T_lq' is read as laminar quantum functionals and their universal extensions; other points of X(T_lq) and exotic spectral points outside T_lq are not covered.",
+            "Novelty search is bounded; Houlberg packet is unrefereed/AI-authored and its arXiv ID collides with an unrelated arXiv paper; paper asserts rank<=3q^6 per pair, not exact rank 3q^6.",
         ],
         "no_refutation_of_target_claims": True,
     }
@@ -1436,23 +2561,189 @@ def build_all(target_snapshot: Dict[str, Any] | None = None) -> Dict[str, Any]:
            "T2_in_Tlq": gt["T_lq_and_flat_lemma"]["T2_in_T_lq"],
            "laminar_blind": gt["T_lq_and_flat_lemma"]["laminar_functionals_blind"]})
 
+    # 9b. General all-n>=4 family T1_m/T2_m and all-m laminar blindness
+    general_family = general_family_audit()
+    laminar_all = laminar_blindness_all_m(general_family)
+    gen_rows = general_family["finite_rows_m1_m2_m3"]
+    gen_analysis_ok = bool(
+        general_family["all_m_formula_finite_consistency"]
+        and all(
+            r["m1_matches_existing_definitions"]
+            and r["cut_rank_formula_matches_all_cuts"]
+            and r["all_cuts_flat_ranks_match"]
+            and r["balanced_singletons"]
+            and r["connected_all_cut_ranks_gt1"]
+            and r["concise"]
+            and r["A_flattening_rank_equals_dim_A"]
+            and r["support_T1"] == 8 * (2 ** r["m"])
+            and r["support_T2"] == 4 * (2 ** r["m"])
+            for r in gen_rows
+        )
+    )
+    check(
+        "general_m1_m2_m3_dims_supports_cut_rank_formula_flat_balanced_connected_concise",
+        gen_analysis_ok,
+        {
+            "rows": [
+                {
+                    "m": r["m"], "n": r["n"], "dims": r["dims"],
+                    "supports": [r["support_T1"], r["support_T2"]],
+                    "masks_checked": r["masks_checked"],
+                    "cut_rank_formula_matches_all_cuts": r["cut_rank_formula_matches_all_cuts"],
+                    "all_cuts_flat_ranks_match": r["all_cuts_flat_ranks_match"],
+                    "balanced": r["balanced_singletons"],
+                    "connected": r["connected_all_cut_ranks_gt1"],
+                    "concise": r["concise"],
+                }
+                for r in gen_rows
+            ],
+            "symbolic_all_m": general_family["symbolic_all_m"],
+        },
+    )
+    gen_rank_ok = bool(
+        all(
+            r["T2_exact_rank_verified"]
+            and r["T2_exact_rank"] == 4 * (2 ** r["m"])
+            and r["T1_rank_lower_verified"]
+            and r["T1_rank_lower"] == 4 * (2 ** r["m"]) + 1
+            and r["T1_strassen_upper_verified"]
+            and r["T1_strassen_upper"] == 7 * (2 ** r["m"])
+            and r["T1_rank_interval_certified"] == [4 * (2 ** r["m"]) + 1, 7 * (2 ** r["m"])]
+            and r["support_decomposition_verified"]
+            and r["strassen_lift"]["m2_seed_decomposition_verified"]
+            and r["strassen_lift"]["sum_matches_T1"]
+            and r["strassen_lift"]["terms"] == 7 * (2 ** r["m"])
+            and r["row_space_certificate"]["no_nonzero_rank_one_in_row_space"]
+            and r["row_space_certificate"]["square_minor_certificate_all_q"]
+            and r["row_space_certificate"]["det_C_all_q"]
+            and r["row_space_certificate"]["basis_evaluation_matches_generic_blocks"]
+            and r["row_space_certificate"]["direct_sum_over_D_slices"]
+            and r["row_space_certificate"]["sample_combinations_never_rank_one"]
+            and (
+                r["m"] != 1
+                or r["strassen_lift"]["m1_term_by_term"]["all_terms_nonzero_rank_one"]
+            )
+            for r in gen_rows
+        )
+    )
+    check(
+        "general_T2_exact_rank_T1_row_space_lower_Strassen_upper_all_m1_m2_m3",
+        gen_rank_ok,
+        {
+            "rows": [
+                {
+                    "m": r["m"],
+                    "T2_exact_rank": r["T2_exact_rank"],
+                    "T1_rank_lower": r["T1_rank_lower"],
+                    "T1_strassen_upper": r["T1_strassen_upper"],
+                    "T1_support_upper": r["T1_support_upper"],
+                    "rank_interval": r["T1_rank_interval_certified"],
+                    "no_rank_one_row_space": r["row_space_certificate"]["no_nonzero_rank_one_in_row_space"],
+                    "m1_term_by_term": r["strassen_lift"]["m1_term_by_term"],
+                }
+                for r in gen_rows
+            ],
+            "rank_soundness_symbolic": general_family["symbolic_all_m"],
+        },
+    )
+    gen_lift_ok = bool(
+        all(
+            r["graph_tensor_equals_T1"]
+            and r["embedded_unit_product_equals_T2"]
+            and r["subsystem_split_flattening_rank_T1"] == 1
+            and r["subsystem_split_flattening_rank_T2"] == 1
+            for r in gen_rows
+        )
+    )
+    check(
+        "general_controlled_lift_graph_tensor_embedded_product_subsystem_split_rank1",
+        gen_lift_ok,
+        {
+            "rows": [
+                {
+                    "m": r["m"],
+                    "graph_tensor_equals_T1": r["graph_tensor_equals_T1"],
+                    "embedded_unit_product_equals_T2": r["embedded_unit_product_equals_T2"],
+                    "subsystem_split_rank": [
+                        r["subsystem_split_flattening_rank_T1"],
+                        r["subsystem_split_flattening_rank_T2"],
+                    ],
+                    "controlled_lift_caveat": r["controlled_lift_caveat"],
+                }
+                for r in gen_rows
+            ],
+            "m1_existing_construction_caveat": caveat,
+        },
+    )
+    laminar_ok = bool(
+        laminar_all["all_m_degrees_flat_and_matched"]
+        and laminar_all["n4_bipartition_count"] == 7
+        and laminar_all["n4_crossing_pair_count"] == 3
+        and laminar_all["n4_crossing_pairs"] == [[3, 5], [3, 6], [5, 6]]
+        and laminar_all["n4_laminar_subsets"] == 64
+        and laminar_all["n4_nonlaminar_subsets"] == 64
+        and laminar_all["n4_all_laminar_subsets_equal_under_deterministic_weights"]
+        and laminar_all["T_lq_membership_all_m"]["graph_tensor_equals_T1_verified_m1_m2_m3"]
+        and laminar_all["T_lq_membership_all_m"]["embedded_unit_product_equals_T2_verified_m1_m2_m3"]
+        and laminar_all["T_lq_membership_all_m"]["T1_m_in_T_lq_all_m"]
+        and laminar_all["T_lq_membership_all_m"]["T2_m_in_T_lq_all_m"]
+        and laminar_all["laminar_quantum_functionals_blind_all_m"]
+        and laminar_all["n4_laminar_subsets"] == gt["T_lq_and_flat_lemma"]["laminar_subsets"]
+        and laminar_all["n4_crossing_pairs"] == gt["T_lq_and_flat_lemma"]["crossing_pairs"]
+    )
+    check(
+        "general_laminar_blindness_all_m_Tlq_flat_cut_lemma_n4_enumeration_scope",
+        laminar_ok,
+        {
+            "flat_cut_lemma": laminar_all["flat_cut_lemma"],
+            "n4_enumeration": {
+                "bipartitions": laminar_all["n4_bipartition_count"],
+                "crossing_pairs": laminar_all["n4_crossing_pairs"],
+                "laminar_subsets": laminar_all["n4_laminar_subsets"],
+                "nonlaminar_subsets": laminar_all["n4_nonlaminar_subsets"],
+                "all_laminar_equal_under_deterministic_weights": laminar_all[
+                    "n4_all_laminar_subsets_equal_under_deterministic_weights"
+                ],
+            },
+            "T_lq_membership_all_m": laminar_all["T_lq_membership_all_m"],
+            "blind_all_m": laminar_all["laminar_quantum_functionals_blind_all_m"],
+            "scope": laminar_all["scope"],
+        },
+    )
+
     # 10. Target crosscheck if snapshot supplied
     crosscheck = None
     if target_snapshot is not None:
         independent_view = {
             "ordered_cut_profiles": {"T1": profiles_T1, "T2": profiles_T2},
             "row_space_obstruction": obs,
+            "general_family": general_family,
+            "laminar_blindness": laminar_all,
         }
         crosscheck = target_crosscheck_record(target_snapshot, independent_view)
-        cc_ok = (
+        cc_ok = bool(
             crosscheck["target_profile_values_match_audit"]
             and crosscheck["target_obstruction_flags_match_audit"]
             and crosscheck["refutations"] == []
+            and crosscheck["discrepancies"] == []
+            and crosscheck["post_audit_reconciliation"]["D1_D4_all_resolved"]
+            and crosscheck["target_claim_06_general_family_crosscheck"]["target_general_rows_match_audit"]
+            and crosscheck["target_claim_07_laminar_crosscheck"]["target_claim_07_core_matches_audit"]
         )
-        check("target_data_parsed_as_data_replicated_no_refutations", cc_ok,
-              {"profile_match": crosscheck["target_profile_values_match_audit"],
-               "obstruction_match": crosscheck["target_obstruction_flags_match_audit"],
-               "discrepancy_ids": [d["id"] for d in crosscheck["discrepancies"]]})
+        check(
+            "target_data_parsed_as_data_replicated_D1_D4_resolved_claims_01_07_no_refutations",
+            cc_ok,
+            {
+                "profile_match": crosscheck["target_profile_values_match_audit"],
+                "obstruction_match": crosscheck["target_obstruction_flags_match_audit"],
+                "D1_D4_all_resolved": crosscheck["post_audit_reconciliation"]["D1_D4_all_resolved"],
+                "target_general_rows_match": crosscheck["target_claim_06_general_family_crosscheck"]["target_general_rows_match_audit"],
+                "target_laminar_core_matches": crosscheck["target_claim_07_laminar_crosscheck"]["target_claim_07_core_matches_audit"],
+                "discrepancy_ids": [d["id"] for d in crosscheck["discrepancies"]],
+                "scope_qualification_ids": [q["id"] for q in crosscheck["scope_qualifications"]],
+                "refutations": crosscheck["refutations"],
+            },
+        )
 
     # 11. Novelty record
     novelty = novelty_audit_record()
@@ -1498,10 +2789,19 @@ def build_all(target_snapshot: Dict[str, Any] | None = None) -> Dict[str, Any]:
         "startup_web_search": {
             "tool": "web_search",
             "provider": "openai",
-            "test_query": "matched-B rank separation four-party connected tensor concise restriction incomparability",
-            "response_id": "my09eg04utlw42",
+            "test_query": (
+                "Round-17 follow-up audit startup query: Botero quantum functionals "
+                "2604.18283 T_lq graph tensors; Houlberg 13/14; connected balanced "
+                "four-party identical bipartition spectra rank separation"
+            ),
+            "response_id": "my09rwdijf0reh",
             "verified": True,
-            "note": "web_search verified at startup; responseId recorded per task requirement",
+            "prior_audit_response_id": "my09eg04utlw42",
+            "note": (
+                "web_search verified at startup; response id my09rwdijf0reh recorded; "
+                "Botero HTML fetched under my09s5jb442g9h; Houlberg packet/PDF under "
+                "my09s5lu7joknt / my09squ1dcy65g"
+            ),
         },
         "independent_reconstruction": {
             "dims": list(DIMS),
@@ -1523,6 +2823,8 @@ def build_all(target_snapshot: Dict[str, Any] | None = None) -> Dict[str, Any]:
         "restriction_and_equivalence": restr,
         "construction_caveat": caveat,
         "graph_tensor_and_Tlq": gt,
+        "general_n_party_family": general_family,
+        "laminar_blindness_all_m": laminar_all,
         "novelty_audit": novelty,
         "target_lane_crosscheck": crosscheck,
         "exact_checks": checks,
@@ -1540,6 +2842,12 @@ def build_all(target_snapshot: Dict[str, Any] | None = None) -> Dict[str, Any]:
                 "laminar_subsets_enumerated": "2^7 = 128",
                 "tensor_support_max": 16,
                 "polynomial_minors": "4 square 2x2 minors + det C over Q[x00,x10,x01,x11]",
+                "general_family_m_values_checked": [1, 2, 3],
+                "general_ordered_cuts_checked": {"m1": 14, "m2": 30, "m3": 62},
+                "general_max_side_dim_by_m": general_family["max_side_dim_by_m"],
+                "general_max_active_rows_by_m": general_family["max_active_rows_by_m"],
+                "general_max_active_cols_by_m": general_family["max_active_cols_by_m"],
+                "target_claim_count_audited": 7,
             },
             "exact_arithmetic": "int/Fraction",
             "no_floating_point": True,
@@ -1548,11 +2856,13 @@ def build_all(target_snapshot: Dict[str, Any] | None = None) -> Dict[str, Any]:
             "no_sibling_imports": True,
         },
         "open_risks": [
-            "Exact tensor rank of T1 is certified only in [9,14]; the row-space obstruction rules out rank 8 but does not rule out 9..13.",
-            "No conclusion is drawn about general universal spectral points or geometric prices separating T1,T2 beyond all singleton/laminar quantum functionals being blind.",
+            "Exact tensor rank of T1 is certified only in [9,14]; row-space obstruction rules out rank 8 but does not exclude 9..13.",
+            "Exact rank of general T1_m remains open in [4*2^m+1, 7*2^m] (certified lower/upper; support gives 8*2^m).",
+            "No conclusion is drawn about general universal spectral points or geometric prices separating T1_m,T2_m beyond all laminar/singleton quantum functionals being blind; exotic points outside T_lq remain open.",
+            "D5 scope wording: target claim 07's 'every spectral point on T_lq' is read as laminar quantum functionals and their universal extensions; arbitrary other points of X(T_lq) are not covered.",
             "Novelty search is bounded; absence of an identical pair in audited sources is not proof of novelty.",
-            "Closest prior Houlberg packet is unrefereed/AI-authored and its aixiv URL id collides with an unrelated arxiv.org paper; used only for literature positioning.",
-            "Target lane parameter cap discrepancy D1 and one-sided zero multiplicity evidence gap D3 remain in target files (audit does not modify target files).",
+            "Closest prior Houlberg packet is unrefereed/AI-authored and its aixiv URL id collides with an unrelated arxiv.org paper; its paper asserts rank<=3q^6 per pair (not exact rank 3q^6) and is used only for positioning.",
+            "Target lane D1-D4 reconciliation verified resolved in the current snapshot; audit does not modify target files.",
         ],
         "sources": novelty["closest_prior"],
     }

@@ -1,7 +1,7 @@
 {
   "command": "python3 -m experiments.round17_fourparty_audit.run_all",
   "lane": "round17_fourparty_audit",
-  "notes": "Fresh independent non-importing adversarial audit of round17_fourparty: all 14 ordered cut spectra replicated; balanced/connected/concise; R(T2)=8; R(T1) in [9,14] via row-space polynomial certificate and explicit Strassen*Bell 14-term upper; concise restriction incomparability; GL/LU inequivalence; subsystem-split caveat; T1 exact graph tensor, T2 non-graph but both in T_lq; laminar quantum functionals blind; novelty low/incremental; target claims replicated with cap/zero-multiplicity discrepancies and no refutations.",
+  "notes": "Fresh independent non-importing adversarial audit of round17_fourparty (follow-up refresh): all 14 ordered cut spectra replicated; balanced/connected/concise; R(T2)=8; R(T1) in [9,14] via row-space polynomial certificate and explicit Strassen*Bell 14-term upper; concise restriction incomparability; GL/LU inequivalence; subsystem-split caveat; T1 exact graph tensor, T2 non-graph but both in T_lq; laminar quantum functionals blind. General all-n>=4 family T1_m/T2_m independently reconstructed for m=1,2,3 over all cuts with symbolic all-m proof: R(T2_m)=4*2^m, R(T1_m)>=4*2^m+1 via generalized row-space no-rank-one obstruction, upper 7*2^m via Strassen7*Bell^(2^m), interval [4*2^m+1,7*2^m] open beyond; all-m T_lq membership and flat-cut laminar blindness. Current repaired target snapshot crosschecked: D1-D4 resolved, target claims 01-07 replicated, zero refutations, D5 scope wording qualification only; novelty low/incremental controlled lift; claims 01-10 recorded.",
   "owner": "round17-fourparty-audit",
   "parameters": {
     "caps": {
@@ -11,6 +11,31 @@
         4,
         2
       ],
+      "general_family_m_values_checked": [
+        1,
+        2,
+        3
+      ],
+      "general_max_active_cols_by_m": {
+        "1": 16,
+        "2": 32,
+        "3": 64
+      },
+      "general_max_active_rows_by_m": {
+        "1": 16,
+        "2": 32,
+        "3": 64
+      },
+      "general_max_side_dim_by_m": {
+        "1": 128,
+        "2": 512,
+        "3": 2048
+      },
+      "general_ordered_cuts_checked": {
+        "m1": 14,
+        "m2": 30,
+        "m3": 62
+      },
       "laminar_subsets_enumerated": "2^7 = 128",
       "max_active_rank_matrix": {
         "cols": 16,
@@ -19,6 +44,7 @@
       "max_dimension_side": 128,
       "ordered_cuts_computed": "masks 1..14 (7 unordered pairs; both sides)",
       "polynomial_minors": "4 square 2x2 minors + det C over Q[x00,x10,x01,x11]",
+      "target_claim_count_audited": 7,
       "tensor_support_max": 16
     },
     "exact_arithmetic": "int/Fraction",
@@ -28,17 +54,17 @@
     "no_wall_clock": true
   },
   "prefix": "R17FOURAUD-",
-  "results_bytes": 60369,
+  "results_bytes": 133759,
   "results_file": "data/results.json",
-  "results_sha256": "b0215d282b57b8edfb2aa2f794aabde0369c6c78b2dc094a7e75b6c2984770e7",
+  "results_sha256": "b69f49161b56782a0df55ab5c8fb536f1c6366b69544f06b27cfc97c3ffe5de6",
   "round": 17,
   "source_sha256": {
     "experiments/round17_fourparty_audit/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "experiments/round17_fourparty_audit/claims.tsv": "c80a288d8ea93db3ab593368d12cf6d67cba0d4a2e16a4486fb3f9707bdfb166",
-    "experiments/round17_fourparty_audit/core.py": "b3da22792a0ec4a8f4b7477cd81de6baca0ff9cf8891424b5120631d2b5c0e0b",
-    "experiments/round17_fourparty_audit/notes.md": "f9e87c20e6fe35772da367c80e37d83b4afd3b640b9c9b704c33f24aa3a970a1",
-    "experiments/round17_fourparty_audit/run_all.py": "7e6f521c783550749bbe721b1bd9be947911b862c23c824f4bc845a41808ae00",
-    "tests/test_round17_fourparty_audit.py": "0accf5cec2eab1e5c2a497bcc9dc4f7ea5ae4897dd6985afcc648d1ee6f7f5a4"
+    "experiments/round17_fourparty_audit/claims.tsv": "e23533cbc17a6fa11b164f3d8c46e17e8e411805ee0d56ba87c2000dd8d847c0",
+    "experiments/round17_fourparty_audit/core.py": "87449832a762b6e625e43a82f98d30d7a66e8fdc279b70602d00ac0cdb94192b",
+    "experiments/round17_fourparty_audit/notes.md": "f1e024de54f1517ed62e4e3ad8f3ff0d0d709fc43b6f6632f5d30422d129c8d2",
+    "experiments/round17_fourparty_audit/run_all.py": "b1a230a40462792402c6ca96bafbc6d473f35b39cf2f7046883184295fdda23c",
+    "tests/test_round17_fourparty_audit.py": "6468f0b4a1826e026b56605be49ac0ec7370079819cba4cf47820b6f3fbb96d9"
   },
   "test_command": "python3 -m pytest -q tests/test_round17_fourparty_audit.py"
 }

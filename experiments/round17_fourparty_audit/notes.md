@@ -6,9 +6,12 @@ Target files were parsed as data only (JSON/TSV/manifest); no sibling module was
 
 **Startup web-search check.** `web_search` was verified at startup with the test query
 `matched-B rank separation four-party connected tensor concise restriction incomparability`
-(provider `openai`, response id **`my09eg04utlw42`**). Additional query/fetch response ids and
-exact source versions/URLs/theorems are recorded in `data/results.json` (`novelty_audit.search_log`,
-`novelty_audit.closest_prior`) and in §9 below.
+(provider `openai`, response id **`my09eg04utlw42`**). In the follow-up audit refresh the
+startup search was re-run (provider `openai`, response id **`my09rwdijf0reh`**); the Botero
+HTML was fetched under response id `my09s5jb442g9h`, and the Houlberg packet/PDF under
+`my09s5lu7joknt` / `my09squ1dcy65g`. Additional query/fetch response ids and exact source
+versions/URLs/theorems are recorded in `data/results.json` (`novelty_audit.search_log`,
+`novelty_audit.closest_prior`) and in §9 and §13 below.
 
 ---
 
@@ -376,7 +379,7 @@ caveat keeps it Level-I structural only.
 
 ---
 
-## 10. Post-audit target reconciliation (coordinator, after merge)
+## 10. Post-audit target reconciliation and follow-up audit refresh
 
 The target lane applied all audit findings before integration: D1 matrix cap
 `32→128`; D2 cut-mask wording now explicitly orders masks 1..15 (7 unordered
@@ -384,9 +387,159 @@ canonical masks + complements 8..14, mask15 excluded; D singleton mask8 is the
 complement of ABC|D mask7, no double counting); D3 stored cut rows now carry
 both `zero_multiplicity_S` and `zero_multiplicity_comp`; D4 target rank interval
 tightened to `[9,14]` with an explicit 14-term Strassen⊗Bell certificate (and
-general-m upper `7·2^m`). `build_results()` now conditionally records D1–D4 only
+general-m upper `7·2^m`). `build_results()` conditionally records D1–D4 only
 when present, so the deterministic crosscheck on the repaired target is clean.
-Target claims 06–07 (all-m family and all-m laminar blindness) were added after
-this audit's original five-claim snapshot; they remain flagged in `gaps` for a
-follow-up audit refresh, while the underlying m=1 graph/T_lq/laminar lemma was
-independently verified above.
+
+In the follow-up audit refresh (claims 09–10) the current repaired target snapshot was
+re-crosschecked as JSON/TSV data only: D1–D4 are **verified resolved** (cap 128,
+ordered-cut/no-double-count wording, both-side zero keys in profiles and balanced
+singleton rows, `[9,14]` upper plus explicit Strassen-14 check, general-m upper
+`7·2^m`), target claims 01–07 are covered (06 general-family rows match the
+independent m=1,2,3 audit; 07 laminar core matches), and **zero target claims are
+refuted**. One scope-wording qualification D5 is recorded: target claim 07's phrase
+“every spectral point on `T_lq`” is read as every laminar quantum functional (a
+spectral point on `T_lq` by Botero Prop. 4.2) and every universal extension of such a
+functional; Botero et al. do not assert `X(T_lq)` is exhausted by them, so arbitrary
+other points of `X(T_lq)` and exotic points outside `T_lq` remain unaudited.
+
+---
+
+## 11. General all-n>=4 family T1_m / T2_m (follow-up independent audit)
+
+For `m = n-3 >= 1`, with parties `(A,B,C,D_1,...,D_m)`:
+
+```
+T1_m = M2(A1,B,C) (x) Bell(A2,D1) (x) ... (x) Bell(A_{m+1},D_m)
+T2_m = Delta4(A1,B,C) (x) Bell(A2,D1) (x) ... (x) Bell(A_{m+1},D_m)
+A = A1 (x) A2 (x) ... (x) A_{m+1},  local dims (4*2^m, 4, 4, 2, ..., 2)
+```
+
+All arithmetic is exact int/Fraction. For `m = 1,2,3` the code constructs the tensors
+from scratch (`tensor_family_T1/T2`, matching the m=1 audit definitions exactly) and
+computes exact flattening/Gram/rank/flatness profiles on **all** nontrivial ordered cuts
+(14, 30, 62 cuts). Results:
+
+* supports `8*2^m` (`T1_m`) and `4*2^m` (`T2_m`); `||T1_m||^2=8*2^m`, `||T2_m||^2=4*2^m`.
+* cut-rank formula `r_m(S) = r0(S) * 2^{b(S)}`, with `r0=1` if `A,B,C` are on the same
+  side and `r0=4` otherwise, and `b(S)=#{r: A and D_r separated}`; verified on every cut
+  for m=1,2,3, and proved symbolically for all m by tensor-product cut ranks of the seed
+  `M2`/`Delta4` (rank 4 on every nontrivial bipartition) and Bell edges.
+* every cut is flat with normalized nonzero eigenvalue `1/r` and both-side zero
+  multiplicities; all cuts of `T1_m` and `T2_m` have identical profiles.
+* balanced: singleton ranks equal local dims (`A:4*2^m, B:4, C:4, D_r:2`), flat full-rank
+  Gram equals `(tr/r) I`, so `rho_i=I/d_i` exactly (verified m=1,2,3).
+* connected: every nontrivial cut rank is `>1` (minimum 2; if `A,B,C` are together and no
+  Bell is separated the cut is trivial); concise: singleton ranks equal local dims.
+
+**Exact ranks.** `R(T2_m)=4*2^m`: support gives the upper bound and the `A|rest`
+flattening has rank `4*2^m = dim A` (verified m=1,2,3; symbolic for all m).
+`R(T1_m)>=4*2^m+1` by the generalized row-space no-rank-one obstruction: the `A|rest`
+flattening has rank `4*2^m`; its rows are indexed `(i,j,q), q in {0,1}^m`, and for every
+fixed `q` the `B-C` block of an arbitrary row-space element is `diag(C_q,C_q)` (rank
+0/2/4). Exact polynomial square minors `x_{ij,q}^2` (and `det C_q`) over
+`Z[x_00,x_10,x_01,x_11]` force `C_q=0` over any field; hence no nonzero `b(x)c(x)d` lies
+in the row space. A rank-`4*2^m` decomposition would force `4*2^m` independent rank-one
+terms spanning the row space, contradiction. Zero/empty-term cases and arbitrary fields
+(including characteristic 2) introduce no loophole. The exact `A|rest` block structure,
+per-q polynomial certificates, evaluation on all basis rows, direct sum over D-slices,
+and 81 deterministic coefficient combinations per q are verified for m=1,2,3.
+
+**Upper bound.** `R(T1_m) <= 7*2^m`: explicit exact integer Strassen 7-term decomposition
+of `M2` tensored with the `2^m` Bell basis choices. For m=1 the 14 lifted terms are
+verified term-by-term to be nonzero rank-one (all 14 cut flattening ranks equal 1) and to
+sum to `T1`; for m=2,3 the 28/56 terms sum exactly to `T1_m`. Support gives the weaker
+`<=8*2^m`. Certified interval: `[4*2^m+1, 7*2^m]`; exact `R(T1_m)` remains open beyond
+the lower bound. Restriction incomparability and GL/LU inequivalence follow from
+conciseness plus identical local dims plus the rank gap (`||T1_m||^2 != ||T2_m||^2`).
+
+**Controlled-lift caveat preserved.** Splitting `A` into `A1,...,A_{m+1}` gives a
+`(3+2m)`-subsystem tensor equal to seed `M2`/`Delta4` tensor `m` Bells; the subsystem
+split `{A1,B,C}|{A2..A_{m+1},D_1..D_m}` has flattening rank 1 for both m=1,2,3, while
+all party cut ranks are `>1`. Party-level connected only; no independent party-partition
+factorization and no geometric-price/spectral-point separation is claimed.
+
+---
+
+## 12. All-m laminar quantum-functional blindness
+
+**Flat-cut lemma (proved in this lane).** If every nontrivial bipartition marginal of a
+nonzero complex tensor `psi` is flat, `rho_S=P_S/r_S`, then for every laminar weighting
+`theta`:
+
+```
+E_theta(psi) = E^theta(psi) = sum_b theta_b log2 r_b,
+F_theta(psi) = F^theta(psi) = prod_b r_b^{theta_b} = 2^{sum_b theta_b log2 r_b}.
+```
+
+Lower proof: for any local invertible filter `A`, `rank(rho_b(A psi)) <=
+rank(flattening_b(psi)) = r_b`, so `H_b(A psi) <= log2 r_b`; at `A=I` flatness attains
+`log2 r_b` (Botero Def. 2.15 / CVZ `E_theta`). Upper proof: by Botero Def. 2.12, if
+`(prod_b P^{V_b}_{lambda^(b)}) psi^{tensor n} != 0`, mutual laminarity makes projectors
+commute and forces each `P^{V_b}_{lambda^(b)} psi^{tensor n} != 0`; since
+`psi in W_b (x) V_{Sbar}` with `dim W_b=r_b`, the `S_n` central idempotent for
+`lambda^(b)` acts as zero on `W_b^{tensor n}` unless `lambda^(b)` has at most `r_b` rows,
+so `H(lambda^(b)/n) <= log2 r_b`. Using `F_theta <= F^theta` (CVZ23; Botero Sec. 2.3/3.1)
+gives equality and hence `psi in T_lq` (Botero Def. 4.1).
+
+**Membership for all m.** Both `T1_m` and `T2_m` lie in `T_lq`:
+
+* `T1_m` is exactly the weighted graph tensor of the triangle on `A,B,C` (edges weight 2)
+  with `m` pendant Bell edges `A-D_r` (weight 2); graph tensors lie in `T_lq` by Botero
+  et al. arXiv:2604.18283v2 **Sec. 1.2** and **Prop. 4.12** combined with **Prop. 4.2**
+  (also **Thm. 4.6** embeddings). Verified graph-tensor equality for m=1,2,3.
+* `T2_m` is the n-party Kronecker product of embedded unit tensors `U_4^3` (`Delta4`) and
+  `m` copies of `U_2^2` (`Bell`); `T_lq` is a sub-semiring (Botero **Prop. 4.2**) and
+  embedded unit tensors are in `T_lq` (**Thm. 4.6**). Verified product equality m=1,2,3.
+* Independently, the flat-cut lemma applies because all cuts are flat with matching ranks
+  for m=1,2,3 and symbolically for all m.
+
+Hence for every `m>=1` and every laminar `theta`, all laminar quantum functionals take
+identical values on `T1_m` and `T2_m`, depending only on the labeled cut-rank profile.
+For `n=4` exact enumeration: 7 bipartitions, 3 crossing pairs `[(3,5),(3,6),(5,6)]`
+(canonical masks 3=AB|CD, 5=AC|BD, 6=BC|AD), 64 laminar and 64 non-laminar subsets of
+`2^7=128`; all 64 laminar subsets give equal exponents under deterministic rational
+weightings. **Scope:** only laminar quantum functionals and their universal extensions;
+no exotic spectral points outside `T_lq`, no arbitrary other points of `X(T_lq)`, and no
+geometric-price or local-filter separation is claimed.
+
+---
+
+## 13. Follow-up sources, reconciliation status and residual risks
+
+* **Botero et al.**, arXiv:**2604.18283v2** (18 Sep 2026, unrefereed), fetched HTML response
+  id `my09s5jb442g9h`: **Def. 2.8/2.9** (bipartitions/laminar weightings), **Def. 2.12/2.15**
+  (upper/lower quantum functionals), **Def. 4.1** (`T_lq`), **Prop. 4.2** (`T_lq` unital
+  sub-semiring; restriction of `F^theta` is spectral on `T_lq`), **Thm. 4.6** (embedded unit
+  tensors and 3-tensors in `T_lq`), **Prop. 4.12** (laminar functionals agree on tensor
+  embeddings), **Sec. 1.2** (graph tensors/iterated matrix multiplication in `T_lq`),
+  **Thm. 3.1/3.14** (separation outside `T_lq`).
+* **CVZ**, *Universal points in the asymptotic spectrum of tensors*, arXiv:1709.07851v3,
+  J. Amer. Math. Soc. **36**(1) (2023) 31–79, DOI `10.1090/jams/996`: quantum functionals
+  `F_theta=2^{E_theta}`, `E_theta=sup_{A_i in GL} sum theta_i H(Tr_i((x)A_i psi))`, and
+  `F_theta<=F^theta`. **CVZ graph tensors**, arXiv:1609.07476v2 (10 Sep 2019), J. Comput.
+  Complex. **28**(1):57–111 (2019), DOI `10.1007/s00037-018-0172-8`, Sec. 2.1.
+* **Houlberg**, *Four-party tensors indistinguishable under every proper grouping have
+  limiting asymptotic conversion rate 13/14*, Version **1.1.0 (14 Dec 2026)**, Zenodo DOI
+  `10.5281/zenodo.25205987`, 43 pp., fetched under response ids `my09s5lu7joknt` /
+  `my09squ1dcy65g`. **Prior caution:** AI-authored/unrefereed packet; `arxiv.org/abs/2612.06590`
+  resolves to an unrelated PINN paper; local dimensions `(3q^3)^4`; Theorem 2.1 gives
+  `13/14 < R < 1` and asymptotic `13/14 + Theta(1/log q)`; Prop. 3.3 gives non-flat 2|2
+  spectra `{1/(3q^2)[q^2], 1/(3q^4)[q^4], 1/(3q^6)[q^6]}`; Prop. 3.5/Cor. 3.6 merger
+  equivalence; Prop. 3.7 minimal degree. The paper states each block has rank at most
+  `q^6` (so `F(U_q),F(V_q)<=3q^6`) and Section 11.3 says the party-permutation-related pair
+  has equal tensor rank; it does **not** assert exact rank `3q^6`, so the prior phrasing
+  `equal exact rank 3q^6` is not used as an independently verified fact here.
+* **Winograd 1971**, DOI `10.1016/0024-3795(71)90009-7`; Strassen 1969 context; Strassen
+  7-term decomposition reconstructed exactly over integers in this lane.
+
+**Reconciliation status.** `target_lane_crosscheck.post_audit_reconciliation` records D1–D4
+all resolved (`D1_matrix_max_dim_128`, `D2_ordered_cuts_no_double_count`,
+`D3_both_side_zero_multiplicities`, `D4_interval_9_14_and_strassen_check`); target claims
+01–07 are in the verdict ledger; refutations empty; D5 scope qualification recorded.
+
+**Residual risks / open questions.** (1) Exact `R(T1)` open in `[9,14]`; general exact
+`R(T1_m)` open in `[4*2^m+1, 7*2^m]`. (2) No exotic spectral-point or geometric-price
+separator; D5 wording caveat for arbitrary `X(T_lq)` points. (3) Novelty search bounded;
+Houlberg packet unrefereed/colliding arXiv ID; controlled Bell lift, no broad priority.
+(4) Botero et al. are unrefereed 2026 preprints; source statements recorded with exact
+theorem/prop numbers, not reproved externally.

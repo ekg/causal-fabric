@@ -303,6 +303,24 @@ python3 -m experiments.round15_adv.run_all >/tmp/causal_fabric_round15_adv.log
 python3 -m experiments.round15_spec_adv.run_all >/tmp/causal_fabric_round15_spec_adv.log
 CMDS
 
+  # ---- Round 16: tensor geometry of intrinsic computational complexity (staged waves)
+  run_batch <<'CMDS'
+python3 -m experiments.round16_tensor_foundations.run_all >/tmp/causal_fabric_round16_tensor_foundations.log
+python3 -m experiments.round16_euclidean_chart.run_all >/tmp/causal_fabric_round16_euclidean_chart.log
+python3 -m experiments.round16_arithmetic_geom.run_all >/tmp/causal_fabric_round16_arithmetic_geom.log
+CMDS
+  run_batch <<'CMDS'
+python3 -m experiments.round16_ca_lab.run_all >/tmp/causal_fabric_round16_ca_lab.log
+python3 -m experiments.round16_invariants.run_all >/tmp/causal_fabric_round16_invariants.log
+python3 -m experiments.round16_inverse.run_all >/tmp/causal_fabric_round16_inverse.log
+python3 -m experiments.round16_separations.run_all >/tmp/causal_fabric_round16_separations.log
+python3 -m experiments.round16_competitive_discovery.run_all >/tmp/causal_fabric_round16_competitive_discovery.log
+CMDS
+  run_batch <<'CMDS'
+python3 -m experiments.round16_adv.run_all >/tmp/causal_fabric_round16_adv.log
+python3 -m experiments.round16_spec_adv.run_all >/tmp/causal_fabric_round16_spec_adv.log
+CMDS
+
   python3 tools/verify_manifests.py
   python3 tools/build_claims.py
 }

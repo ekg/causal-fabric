@@ -211,6 +211,18 @@ ID_PREFIX = {
     "proofs/lean/round15/claims.tsv": "R15LEAN-",
     "experiments/round15_adv/claims.tsv": "R15ADV-",
     "experiments/round15_spec_adv/claims.tsv": "R15SPECADV-",
+    "experiments/round16_tensor_foundations/claims.tsv": "R16FOUND-",
+    "experiments/round16_euclidean_chart/claims.tsv": "R16EUCL-",
+    "experiments/round16_arithmetic_geom/claims.tsv": "R16ARITH-",
+    "experiments/round16_ca_lab/claims.tsv": "R16CALAB-",
+    "experiments/round16_invariants/claims.tsv": "R16INV-",
+    "experiments/round16_inverse/claims.tsv": "R16INVERSE-",
+    "experiments/round16_separations/claims.tsv": "R16SEP-",
+    "experiments/round16_competitive_discovery/claims.tsv": "R16COMPDISC-",
+    "sources/round16_claims.tsv": "R16SOURCE-",
+    "proofs/lean/round16/claims.tsv": "R16LEAN-",
+    "experiments/round16_adv/claims.tsv": "R16ADV-",
+    "experiments/round16_spec_adv/claims.tsv": "R16SPECADV-",
 }
 
 LEDGERS = [
@@ -418,6 +430,18 @@ LEDGERS = [
     "proofs/lean/round15/claims.tsv",
     "experiments/round15_adv/claims.tsv",
     "experiments/round15_spec_adv/claims.tsv",
+    "experiments/round16_tensor_foundations/claims.tsv",
+    "experiments/round16_euclidean_chart/claims.tsv",
+    "experiments/round16_arithmetic_geom/claims.tsv",
+    "experiments/round16_ca_lab/claims.tsv",
+    "experiments/round16_invariants/claims.tsv",
+    "experiments/round16_inverse/claims.tsv",
+    "experiments/round16_separations/claims.tsv",
+    "experiments/round16_competitive_discovery/claims.tsv",
+    "sources/round16_claims.tsv",
+    "proofs/lean/round16/claims.tsv",
+    "experiments/round16_adv/claims.tsv",
+    "experiments/round16_spec_adv/claims.tsv",
 ]
 
 

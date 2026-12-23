@@ -297,6 +297,22 @@ schedule at `3a8f6e5`), Round-11 (`mxyrp0b8-bk4d2n`), Round-10
   (F1–F6; higher-dim tetrahedron cuboctahedron non-zonotope obstruction);
   Round-16 tests refreshed 166 passed, 70 manifest hashes, R16 audit ledgers
   123/36 checks 0 failures.
+- **Unconditional central separation (remediation, `round17_uncond`, `round17_geoexist`):**
+  `D_2=|000>+√2|111>` and `U_2=W=|011>+|101>+|110>` have identical complete
+  profile (`diag(1,2)`, spectrum `{1/3,2/3}`, charpoly `x²−x+2/9`) but exact
+  tensor ranks 2 vs 3 and GL-inequivalence; uniform CVZ quantum functional
+  gives `F_theta(D_2)=2 > F_theta(U_2)=(27/4)^{1/3}`; the explicit CVZ-induced
+  admissible geometric price `P_theta` on the finite unit-equilateral 3-point
+  metric (GP1–GP8) gives `P_theta(D_2)=3/2 > P_theta(U_2)=(3/2)log_2 3−1`,
+  exact gap `(1/2)log_2(32/27)>0`. Thus the universal geometric-price
+  determination statement is refuted unconditionally within GP1–GP8; source
+  Euclidean `P_E` at d=2,3 and balanced/4-party separators remain open.
+  Also proved: `F^{1/e}` normalization power-identity obstruction/free models,
+  CVZ resolution, 2-party rank uniqueness, Euclidean perimeter identity
+  `Σ delta_F(pairs)=2`, every 3-point metric star realization, 4-point star
+  non-planarity, 3-qubit B-fiber dichotomy, and uniform `F_theta` separation
+  `D_d/U_d` for all d≠3 (`4d^3−27(d−1)^2=(d−3)^2(4d−3)`), with 22+22 claims
+  and 15+22 tests.
 - **Literal full-spectrum separation family** (`round17_diagonal`, 18 claims,
   16 tests, 90 checks): `D_d=√(d−1)|000>+√2Σ|jjj>` and `U_d` have identical
   one-party Grams `diag(d−1,2,…,2)`/complete labeled profiles for all d≥2;

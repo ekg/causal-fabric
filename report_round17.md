@@ -12,12 +12,49 @@ used for all central claims; floating point appears only as labelled support.
 
 ## 1. Short answer
 
-**The literal full-spectrum question has an affirmative conditional answer
-within the cited Euclidean tensor-price framework, and the strengthened
-intrinsic question now has an unconditional structural separation at local
-dimension 3, but no unconditional geometric-price separation for balanced
-representatives survives. In detail:**
+**The universal determination question is answered negatively
+unconditionally within the declared finite-metric geometric-price axiom class
+GP1–GP8: the explicit `B`-matched pair `D_2=|000>+√2|111>` and
+`U_2=|011>+|101>+|110>` is separated both by the uniform CVZ quantum
+functional (`F_theta(D_2)=2 > F_theta(U_2)=(27/4)^{1/3}`) and by an explicitly
+constructed CVZ-induced admissible geometric price `P_theta` on the finite
+unit-equilateral 3-point metric (`P_theta(D_2)=3/2`,
+`P_theta(U_2)=(3/2)log_2 3−1`, exact gap
+`(1/2)log_2(32/27)>0`). The specific source Euclidean spectral-flat price
+`P_E` of the unverified preprint is not computed at `d=2,3` (its `d≥25`
+separation remains conditional), and no balanced or connected four-party
+geometric-price separator is proved. In detail:**
 
+0. **Unconditional central counterexample and determination results**
+   (`round17_uncond`, `round17_geoexist`): `D_2=|000>+√2|111>` and
+   `U_2=W=|011>+|101>+|110>` have identical one-party Grams `diag(1,2)`,
+   normalized spectra `{1/3,2/3}`, characteristic polynomial `x²−x+2/9` on
+   all three labeled cuts, hence `B(D_2)=B(U_2)`; `D_2` is locally
+   `GL`-equivalent to `GHZ_3` and has tensor rank 2, while W has rank 3, so
+   they lie in distinct `GL` orbits. For uniform `θ`, the CVZ quantum
+   functional gives `F_theta(D_2)=2` (balanced GHZ entropy bound) and
+   `F_theta(U_2)=h(1/3)=log_2 3−2/3=(27/4)^{1/3}<2` (support-functional
+   sandwich and W-class moment polytope `x_i≤x_j+x_k`, `Σx_i≤1`), exact log
+   gap `5/3−log_2 3=1/2 log_2(32/27)>0`. Normalizing the CVZ integration over
+   a 3-point star metric gives an admissible geometric price `P_theta`
+   satisfying all declared GP1–GP8 axioms (wire distances, trivial slots,
+   placement factorization, tensor powers, ordinary-sum, transport and
+   Euclidean mean-width refinement) on every 3-point metric; on the unit
+   equilateral triangle `L=3/2`, `P_theta(D_2)=3/2`,
+   `P_theta(U_2)=(3/2)log_2 3−1`, same positive gap. Thus the universal
+   statement "`B(T)=B(S)` implies equal price for every admissible geometric
+   price/placement/geometry" is **refuted unconditionally within GP1–GP8**.
+   We also prove: `F^{1/e}` normalization fails direct-sum additivity except
+   under an extra power identity (exact free-semiring countermodels); CVZ
+   satisfies it; every 2-party spectral point is matrix rank; Euclidean
+   3-point realization requires perimeter identity `Σ delta_F(pairs)=2`;
+   every 3-point metric is a star metric; the 4-point 3-leg star is not
+   Euclidean-planar; normalized 3-qubit B-fibers are LU/GL-equivalent or in
+   the mixed GHZ/W dichotomy; and `F_theta` separates `D_d/U_d` for every
+   `d≥2, d≠3` (`4d^3−27(d−1)^2=(d−3)^2(4d−3)`). CVZ quantum functionals are
+   constant on balanced tripartite tensors, so balanced `Y_3/U_3`,
+   `Δ_4/M_2`, and `D_4/Q_8` remain blind to these prices; the source
+   Euclidean `P_E` at `d=2,3` and actual threshold below 25 remain open.
 1. **Round 16 completed and corrected** (`round17_foundations`,
    `round16-corrections`): every step of the proposed Conjecture F proof is
    verified and the theorem is proved for the stated abstract
@@ -50,9 +87,11 @@ representatives survives. In detail:**
    `d≥25` (sufficient inequality threshold). `U_d` is **not** locally
    GL-equivalent to `Y_d` for any `d≥2` (slice-space rank-one-line
    obstruction), so the separation is not a trivial identity. This resolves the
-   *literal* question relative to the cited Euclidean framework but uses the
-   local-filtering loophole: ordinary Schmidt spectra are `LU`-invariant only,
-   while prices are `GL`-invariant.
+   *literal* question relative to the cited Euclidean framework (and the
+   uniform CVZ quantum functional already separates `D_d` from `U_d` for every
+   `d≠3`, with exact threshold `d=2` via `4d^3−27(d−1)^2=(d−3)^2(4d−3)`),
+   though the `P_E` price below 25 uses the local-filtering loophole: ordinary
+   Schmidt spectra are `LU`-invariant only, while prices are `GL`-invariant.
 3. **Eliminate the local-filtering loophole — balanced representatives:**
    at `d=3`, `Y_3` (equivalently `D_3=√2Y_3`) and `U_3=cw_2` are both balanced
    (`ρ_i=I_3/3`) and have identical complete labeled bipartition spectra
@@ -228,15 +267,14 @@ spectra with different tensor rank exist at local dimension 3.
   `Δ_4/M_2`; additive-CA complete-spectrum matroid-connectivity theorem,
   infinite code-duality family and Rule-150 depth separation; primary-source
   priority audit; Round-16 correction matrix applied.
-- **Honest limitations/sustained failure:** the central question "does `B`
-  determine every geometric price?" is **not** settled unconditionally; what
-  is proved is (i) conditional Euclidean separation `D_d/U_d` for `d≥25`,
-  (ii) unconditional balanced Level I structural separation at d=3, (iii)
-  unconditional cut-determination dichotomy/undetermined price quotient and
-  stabilizer cut-collapse in their classes, and (iv) conditional/structural
-  isospectral families. **No balanced or connected four-party pair with
-  unconditionally different geometric price is established.** Actual Euclidean
-  threshold for `Y_d/U_d` below 25 (incl. d=3) is open; `H_E(U_3)` is bounded
+- **Honest limitations/sustained failure:** the universal geometric-price
+  determination statement is **unconditionally refuted within the declared
+  finite-metric GP1–GP8 axiom class** by `D_2/U_2` and `P_theta`; the
+  conditional Euclidean `P_E` for `D_d/U_d` at `d≥25` and the unconditional
+  CVZ `F_theta` separation for all `d≠3` are independent results. What
+  remains open/limited: **no balanced or connected four-party pair with
+  unconditionally different geometric price is established**; actual source
+  Euclidean `P_E` threshold for `Y_d/U_d` below 25 (incl. d=3) is open; `H_E(U_3)` is bounded
   only in `[1, (3/2)log_2 3+1]`; `M(U_4)≠M(M_2)` depends on a 2025 preprint;
   `ω>2` equivalence conditional; asymptotic rank `U_3=4` conditional on CHL;
   perfect-tensor LU nonuniqueness conditional on a 2025 classification;
@@ -258,6 +296,19 @@ spectra with different tensor rank exist at local dimension 3.
 
 ## 4. Deepest counterexamples and obstructions
 
+- **Unconditional full-spectrum counterexample `D_2/U_2`:** `B(D_2)=B(U_2)`
+  (`diag(1,2)`, spectrum `{1/3,2/3}`, charpoly `x²−x+2/9`), tensor ranks
+  `2` vs `3` (slice-space determinant `−β²`), `D_2∼GHZ_3`; uniform CVZ
+  quantum functional `F_theta(D_2)=2` vs `F_theta(U_2)=(27/4)^{1/3}`, and
+  CVZ-induced GP1–GP8 geometric price on the unit equilateral triangle
+  `P_theta(D_2)=3/2` vs `P_theta(U_2)=(3/2)log_2 3−1`, exact gap
+  `(1/2)log_2(32/27)>0`; no local-filtering loophole because the price is
+  GL-invariant and the pair is proved GL-inequivalent.
+- **Normalization obstruction:** `G_S^{1/e}` fails direct-sum additivity
+  unless power identity `(*)` holds; free-semiring countermodel with
+  `e=1/2`, `F(u)=F(v)=2`, `F(z)=3` gives `(2²+2²)^{1/2}=2√2<3` contradiction;
+  CVZ quantum functionals satisfy `(*)` exactly, and Euclidean 3-point
+  realizability adds perimeter identity `Σ delta_F(pairs)=2`.
 - **Conjecture F higher-dimensional obstruction:** tetrahedron difference
   body is a cuboctahedron with a non-centrally-symmetric triangular facet
   `{(0,2,2),(2,0,2),(2,2,0)}`, hence not a zonotope; planar proof does not
@@ -387,7 +438,12 @@ minimum-support identity (`support_union_min_identity`) and concrete square
 split instance (`square_split_support_identity`), committed full exact
 characteristic polynomials for all 14 D4/Q8 cuts, corrected U3/W3 and
 conditional-scope wording, and scoped CA O1 to cut-determined/cut-collapse
-prices.
+prices. Added remediation lanes `round17_geoexist` (22 claims, 15 tests) and
+`round17_uncond` (22 claims, 22 tests, 41 checks) establishing the
+unconditional finite-metric `P_theta` separation and normalization/
+realizability theorems; their exact tests pass and the main `D_2/U_2`
+spectrum/rank/price computations were independently re-derived in the
+coordinator audit.
 
 ## 7. Open map and next decisive experiments
 

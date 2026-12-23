@@ -28,8 +28,16 @@ stabilizer cut-collapse theorem and exhaustive `n≤6` graph-state certificates;
 (vii) an analytic additive cellular-automaton duality family whose members
 have identical complete cut spectra but different minimal CA depth, while
 showing that in the additive ring-CA class matched spectra force collapsed
-prices. We preserve the honest negative that no unconditional balanced or
-connected four-party pair with different geometric price is established.
+prices. Within the declared finite-metric geometric-price axiom class GP1–GP8 we
+prove an unconditional counterexample: `D_2=|000>+√2|111>` and
+`U_2=W=|011>+|101>+|110>` have identical complete `B` (`diag(1,2)`,
+spectrum `{1/3,2/3}`, charpoly `x²−x+2/9`), different ranks 2 vs 3, and are
+separated by the uniform CVZ quantum functional (`2` vs `(27/4)^{1/3}`) and
+by the explicit CVZ-induced admissible geometric price `P_theta` on the unit
+equilateral triangle (`3/2` vs `(3/2)log_2 3−1`, gap
+`(1/2)log_2(32/27)>0`). The source Euclidean `P_E` at `d=2,3` and the
+balanced locus remain open; no unconditional balanced or connected
+four-party separator is claimed.
 
 ## 1. Conventions
 
@@ -153,6 +161,58 @@ functionals equal `3` on these balanced tripartite tensors. Balanced three-qubit
 tensors are all LU-equivalent to `GHZ_3`, so no `(3,2)` separation exists. No
 balanced geometric-price separator is proved: at `d=3`,
 `H_E(Y_3)=(3/2)log_2 3`, `H_E(U_3)∈[1,(3/2)log_2 3+1]` open.
+
+## 4bis. Unconditional finite-metric separation (`D_2/W`) and realizability
+
+**Theorem 4.2 (Unconditional B-matched separation).** Let
+`D_2=|000>+√2|111>` and `U_2=W=|011>+|101>+|110>` in `C^2⊗C^2⊗C^2`.
+Then:
+1. `B(D_2)=B(U_2)`: every labeled one-party Gram matrix is `diag(1,2)`,
+   normalized spectrum `{1/3,2/3}`, normalized characteristic polynomial
+   `x²−x+2/9`.
+2. `D_2=(diag(1,√2)⊗I⊗I)GHZ_3` is locally `GL`-equivalent to the GHZ state;
+   `rank_C(D_2)=2` and `rank_C(U_2)=3` (the slice space of W has unique
+   rank-one line `span(M_0)` via `det(αM_0+βM_1)=−β²`), so they are not
+   locally `GL`-equivalent.
+3. For uniform `θ=(1/3,1/3,1/3)` on the three bipartitions, the CVZ quantum
+   functional satisfies `F_theta(D_2)=2` and
+   `F_theta(U_2)=h(1/3)=log_2 3−2/3=(27/4)^{1/3}<2`; exact log gap
+   `5/3−log_2 3=(1/2)log_2(32/27)>0`. The value on W follows from the CVZ
+   support-functional sandwich and the W-class entanglement polytope
+   (`x_i≤x_j+x_k`, `x_1+x_2+x_3≤1` for smaller eigenvalues) together with
+   binary-entropy concavity and Jensen: average entropy `≤h(1/3)`.
+4. On any 3-point metric `D_ab=p_a+p_b` (`p_a≥0`, half-perimeter
+   `L=Σp_i`), the CVZ integration defines an admissible geometric price
+   `P_theta(T;x)=delta_X(S) log_2 F_{theta|_S/e_S}(T_S)` with
+   `delta_X(S)=L Σ_{i∈S}p_i/L`, satisfying declared GP1–GP8 axioms. On the
+   unit equilateral triangle (`L=3/2`) it gives `P_theta(D_2)=3/2` and
+   `P_theta(U_2)=(3/2)log_2 3−1`, gap same `(1/2)log_2(32/27)>0`.
+   Consequently the universal statement "`B(T)=B(S)` implies equal price for
+   every admissible geometric price, placement and geometry" is refuted
+   unconditionally within the finite-metric GP1–GP8 axiom class. This price
+   `P_theta` is distinct from the unverified source Euclidean spectral-flat
+   price `P_E`; values of `P_E` at `d=2,3` remain open.
+
+**Normalization and realizability obstructions.** For a spectral point `F`
+on `J` and `S⊂J`, `G_S=F∘iota_S` is monotone/multiplicative/subadditive and
+`G_S(Δ_S(q))=q^e`, `e=δ_F(S)∈[0,1]`. The normalized `F_S=G_S^{1/e}` is a
+spectral point iff the power identity `G_S(X⊕Y)=(G_S(X)^{1/e}+G_S(Y)^{1/e})^e`
+holds; it is not a consequence of the scalar axioms (exact free-semiring
+countermodel with `e=1/2`, `F(u)=F(v)=2`, `F(z)=3`, giving `2√2<3`). CVZ
+quantum functionals satisfy it exactly for every subset. Every normalized
+2-party spectral point equals matrix rank; a 3-party spectral point `F` is
+realizable on the pseudometric `d_F(a,b)=δ_F({a,b})` iff normalized pair
+restrictions are matrix rank, and Euclidean mean-width compatibility adds the
+perimeter identity `δ_F(01)+δ_F(02)+δ_F(12)=2`. All CVZ, flattening-rank and
+gauge points satisfy these; free scalar models show independence. Every
+3-point metric is a star metric, while the 4-point 3-leg star is not
+Euclidean-planar (Cayley–Menger determinant `−32≠0`). A 3-qubit `B`-fiber
+dichotomy (conditional on called published three-qubit classification) shows
+same-class fibers are equivalent and mixed fibers separate; balanced
+tripartite tensors remain invisible to all CVZ quantum functionals. For
+`D_d/U_d`, the uniform quantum functional gives `F_theta(D_d)=d` and
+`F_theta(U_d)=3((d−1)/2)^{2/3}`, which separate unconditionally for every
+`d≥2, d≠3` because `4d^3−27(d−1)^2=(d−3)^2(4d−3)` and equal only at `d=3`.
 
 ## 5. Cut-incidence determination and `n=3` duality
 
@@ -281,11 +341,12 @@ obstruction), `round17_diagonal` (D_d/U_d, GL, threshold), `round17_balanced`
 `round17_functionals` (cut kernel/duality/hierarchy), `round17_inverse`
 (cut-LP/geometry/resources), `round17_ca` (CA spectra/duality/depth),
 `sources/round17_*` (primary-source/priority audit), `proofs/lean/Round17.lean`
-(41 public kernel-checked theorems, no sorry/admit), `round17_adv` (94 checks,
-0 failures), `round17_spec_adv` (243 checks, 0 failures). The Lean file includes
-`support_union_min_identity` and `square_split_support_identity` formalizing
-the minimum-support convex-union identity (abstract Rat form and concrete
-integer square-split instance); full exact characteristic polynomials are
+(43 public kernel-checked theorems incl. `support_union_min_identity` and
+`square_split_support_identity`, no sorry/admit), `round17_adv` (94 checks,
+0 failures), `round17_spec_adv` (243 checks, 0 failures), `round17_geoexist`
+(15 tests, CVZ finite-metric geometric price/unconditional D2/W separation)
+and `round17_uncond` (22 tests, 41 checks, CVZ functional separation and
+determination dichotomy). Full exact characteristic polynomials are
 committed for all 14 D4/Q8 cuts. Final verification:
 `bash tools/reproduce.sh --quick` 2,723 tests passed / 218 files, 0 failures,
 Lake 65 jobs, 70 Round-16 + 85 Round-17 manifest hashes.

@@ -127,3 +127,26 @@ laboratory; complete/correct Round 16 first.
   round17_hashes=85. Report §6/§8, manuscript_round17.md, GOAL_SPEC G12,
   ASSUMPTIONS/COUNTEREXAMPLES/REFINEMENT/STATUS/README updated; clean
   commit/push to origin/main; task ledger and goal completed.
+
+## Post-rejection remediation (auditor response)
+
+- Lean: `proofs/lean/Round17.lean` extended to **43 public theorems** with
+  `support_union_min_identity` (abstract convex-union minimum-support identity)
+  and `square_split_support_identity` (explicit unit-square diagonal split in
+  four integer directions); tests updated, Lake build 65 jobs, no sorry/admit.
+- Corrected conditional summaries (balanced d=3 exact rank unconditional;
+  border/asymptotic/subrank dependencies explicit) in README/STATUS/GOAL_SPEC/
+  report/manuscript; scoped CA O1 to cut-determined/cut-collapse prices while
+  general additive-price separation stays open; fixed U3/W3 notation; added full
+  exact D4/Q8 characteristic polynomials on all 14 cuts and a dedicated test.
+- New remediation lanes merged: `round17_geoexist` (22 claims, 15 tests;
+  CVZ-induced admissible geometric price on every 3-point metric, normalization
+  obstruction, two-party rank uniqueness, perimeter identity, 4-point non-planar
+  star, unconditional D2/U2 separation, 3-qubit dichotomy) and
+  `round17_uncond` (22 claims, 22 tests, 41 checks; D2/U2 ranks, CVZ quantum
+  functional separation F_theta(D2)=2 vs (27/4)^{1/3}, finite spectral-space
+  realization, all-d≠3 F_theta separation, balanced/4-party blind negatives).
+- Unconditional resolution within GP1–GP8: `B(D_2)=B(U_2)` and
+  `P_theta(D_2)-P_theta(U_2)=1/2 log_2(32/27)>0`; source Euclidean `P_E` at
+  d=2,3 and balanced/4-party cases remain open. These new lanes close the
+  auditor's central-objective gap without assuming unverified preprints.

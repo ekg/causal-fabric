@@ -236,6 +236,8 @@ ID_PREFIX = {
     "proofs/lean/round17/claims.tsv": "R17LEAN-",
     "experiments/round17_adv/claims.tsv": "R17ADV-",
     "experiments/round17_spec_adv/claims.tsv": "R17SPEC-",
+    "experiments/round17_uncond/claims.tsv": "R17UNCOND-",
+    "experiments/round17_geoexist/claims.tsv": "R17GEO-",
 }
 
 LEDGERS = [
@@ -468,6 +470,8 @@ LEDGERS = [
     "proofs/lean/round17/claims.tsv",
     "experiments/round17_adv/claims.tsv",
     "experiments/round17_spec_adv/claims.tsv",
+    "experiments/round17_uncond/claims.tsv",
+    "experiments/round17_geoexist/claims.tsv",
 ]
 
 

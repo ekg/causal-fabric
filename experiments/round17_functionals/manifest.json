@@ -1,0 +1,38 @@
+{
+  "command": "python3 -m experiments.round17_functionals.run_all",
+  "lane": "round17_functionals",
+  "notes": "Round-17 Wave-1 lane functionals: cut-span determination dichotomy for additive geometric/spectral prices on shared-label products, exact dimension 2^{n-1}-n of undetermined directions, n=3 convex-duality separation, log-price vs exponentiated spectral-point equivalence and direct-sum counterexamples, strict information hierarchy beyond bipartite spectra, and conditional non-cut spectral point <-> omega>2 equivalence.",
+  "owner": "round17-functionals",
+  "parameters": {
+    "caps": {
+      "diagonal_log_sum_exp_q_max": 8,
+      "explicit_small_tensor_build_max_total_labels": 3,
+      "explicit_tensor_n_max": 4,
+      "n3_convex_duality_cases": 4,
+      "note": "Bounded exact computations support the stated proofs; the rank formula, determination theorem, dimension count and duality characterization are proved for all n>=3 in notes.md and are not inferred from bounded scans.",
+      "reflection_space_checks_n_max": 6,
+      "structural_rank_exact_rref_n_max": 6
+    },
+    "claim_prefix": "R17FUNC-",
+    "evidence_conventions": {
+      "bounded_scans": "exact RREF/certs for n<=6 and explicit tensors for n<=4 are supporting certificates; the rank formula, determination theorem, dimension count, duality characterization and conditional omega equivalence are proved in notes.md for the stated infinite ranges",
+      "exact_arithmetic": "fractions.Fraction for all linear algebra, geometry, ranks and finite spectra; integer weights/local dimensions; no floating point",
+      "field": "spectral point axioms and prices over any field for rank statements; binary shared-label tensor amplitudes in {0,1} subset Q subset R subset C for normalized bipartition spectra; quantum functional source statements over C; planar geometry over R with exact rational triangle certificates",
+      "log_vs_price": "logarithmic prices use base-2 logarithms; direct-sum law on H is log-sum-exp; all exact diagonal identities checked on integers q=1..8",
+      "source_conditionality": "OpenAI Theorem 1.1 and tripod contact 8/3 are cited source/preprint statements; the omega>2 equivalence is conditional on classical Strassen duality/subrank facts; existence of non-cut universal spectral points is listed as open"
+    }
+  },
+  "results_bytes": 102402,
+  "results_file": "data/results.json",
+  "results_sha256": "1020bd3d705de12cc5be5108765cc8eb69e9be97b5f27da081fa3936e98e95bb",
+  "round": 17,
+  "source_sha256": {
+    "experiments/round17_functionals/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/round17_functionals/claims.tsv": "1dc87003eacd8b056eb5ec15f4b2e82620dd26c6bb733edd3f7ba33a9d9d0b78",
+    "experiments/round17_functionals/core.py": "8d5f44c94b2a3c2dfde180081ac610e05211a80f431ad49a94f9fe73bb073f66",
+    "experiments/round17_functionals/notes.md": "b36d7472811f14a8dc1edfdf87ae2eb77ccf40c654b9b34fb28a8dfded209a78",
+    "experiments/round17_functionals/run_all.py": "3766fabd017cb39e07ff7cd9a7e92be994171dcd98dd109260e75cc67194ec1c",
+    "tests/test_round17_functionals.py": "45a296fd5da61a28d0578d191ac3bd5a063773c8c6287597d09ecab71820b6e9"
+  },
+  "test_command": "python3 -m pytest -q tests/test_round17_functionals.py"
+}

@@ -1,0 +1,40 @@
+{
+ "check_count": 38,
+ "check_failures": 0,
+ "claim_count": 15,
+ "claim_file": "claims.tsv",
+ "command": "python3 -m experiments.round17_balanced.run_all",
+ "evidence_type": "exact integer/Fraction/Q(sqrt2,sqrt3)/polynomial arithmetic; no floating point, no randomness, no wall clock",
+ "lane": "round17_balanced",
+ "owner": "round17-balanced",
+ "parameters": {
+  "caps": {
+   "charpoly_matrix_size_max": 16,
+   "graph_state_n_max": 4,
+   "pencil_root_test_nvars": 1,
+   "signed_support_permutation_count": 6,
+   "tensor_local_dim_max": 4,
+   "tensor_party_count_max": 4
+  },
+  "exact_arithmetic": "integers, fractions.Fraction, Q(sqrt(2),sqrt(3)), sparse polynomials over Q with phase relation c^2+s^2=1; no floating point, no randomness, no wall clock",
+  "lane": "round17_balanced",
+  "note": "bounded exact computation supports proofs only; it never proves an asymptotic or all-n statement; omega is kept symbolic and no unverified claimed lower bound is assumed",
+  "owner": "round17-balanced",
+  "round": 17,
+  "wave": 1
+ },
+ "results_bytes": 110048,
+ "results_file": "data/results.json",
+ "results_sha256": "36835f6b5f7da0267f726c3bf5ec642d04c33aba129240693c86de69c602108f",
+ "round": 17,
+ "source_sha256": {
+  "experiments/round17_balanced/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "experiments/round17_balanced/claims.tsv": "1ff39d482ef971e4ac066d7ccb571088b54a3f6b06b08f90dffc529972520f4b",
+  "experiments/round17_balanced/core.py": "2f4fa2f303b20cc14bb8eb3c5f203379ccf94d29a9e1f72427f17b769f08baa7",
+  "experiments/round17_balanced/notes.md": "e4c632c5bbda1ea0fdba200a5a259fd8301eba89d6b279382207b57733c96e66",
+  "experiments/round17_balanced/run_all.py": "65b1ecb17572fa33b79edcc341ee8c1ce7c7b96a368a86818bfa5f5f83e8b759",
+  "tests/test_round17_balanced.py": "2c0d935082d7d11fc4c90e251bc99bc7afe23c0f4ab5293f1bd10f2fe322218c"
+ },
+ "test_command": "python3 -m pytest -q tests/test_round17_balanced.py",
+ "wave": 1
+}

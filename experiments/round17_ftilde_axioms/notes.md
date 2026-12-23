@@ -137,10 +137,11 @@ singleton-supported ones; `P_lam^k` the laminar (non-crossing) ones.
   R_b^{theta(b)}`; `E_theta <= E^theta` for every `theta` (CVZ Theorem 3.24);
   for `k = 3` or singleton-supported `theta` the two coincide (CVZ Theorem
   3.30, Corollary 3.31).
-* `M^theta(T) = prod_b R_b(T)^{theta_b}` (flattening-rank geometric mean),
-  multiplicative under `(x)`; `E_theta <= M^theta` for every `theta` (BCFLN
-  footnote 10) and `E^theta <= M^theta` for laminar `theta` (BCFLN
-  Proposition 3.2).
+* `M^theta(T) = prod_b R_b(T)^{theta_b}` (F-scale rank product);
+  `M_log^theta(T) = log_2 M^theta(T) = sum_b theta_b log_2 R_b(T)` is the
+  BCFLN log-scale quantity. Then `E_theta <= M_log^theta` (BCFLN footnote 10)
+  and `E^theta <= M_log^theta` laminar (BCFLN Prop 3.2), while the F-scale
+  sandwich is `F_theta <= F~_theta <= M^theta`.
 * `R_theta(T) := sup_n (1/n) E_theta(T^{x n})`, `F~_theta := 2^{R_theta}`.
 * `zeta^theta` / `zeta_theta`: Strassen's upper / lower support functionals
   (STR91; ALP26 Section 8.5); `zeta^theta = F^theta` for complex tensors
@@ -176,9 +177,15 @@ amplitudes.
    sequence `q -> E_theta(T^{x m q})`).
 5. **Supermultiplicative.**  `F~_theta(S (x) T) >= F~_theta(S)
    F~_theta(T)`.
-6. **Superadditive.**  `F~_theta(A (+) B) >= F~_theta(A) + F~_theta(B)`.
-7. **Sandwich.**  `F_theta(T) <= F~_theta(T) <= M^theta(T)`, and for laminar
-   `theta` also `F~_theta(T) <= F^theta(T) = zeta^theta(T)`.
+6. **Superadditivity of `F~_theta` — NOT established.** Only the single-copy
+   inequality `E_theta(A (+) B) >= log_2(2^{E_theta(A)} + 2^{E_theta(B)})`
+   is proved; the attempted n-th-root/sup limit yields only
+   `max(F~_theta(A), F~_theta(B))`, not the sum.
+7. **Sandwich.**  `F_theta(T) <= F~_theta(T) <= M^theta(T)`, and for
+   singleton `theta` `F^theta = zeta^theta` (SDW26 Thm 1.1); for general
+   laminar `theta`, `F~_theta(T) <= F^theta(T)` where `F^theta` is spectral
+   by VZ26 Thm 6.8/1.9 and equals `zeta^theta` only in the singleton case
+   cited by SDW.
 8. **Agreement.**  `F~_theta = F_theta = F^theta` on `T_theta`; for `k = 3`
    or singleton-supported `theta` this is all tensors.
 9. **Spectral point criterion.**  `F~_theta` is a universal spectral point
@@ -217,10 +224,12 @@ Independent block scalings make `p` range over `(0,1)`, and
 B^{x (n-k)}`; its `k = n` and `k = 0` summands are `A^{x n}` and `B^{x n}`
 and are restrictions of it, so by monotonicity
 `F_theta((A (+) B)^{x n}) >= 2^{E_theta(A^{x n})} +
-2^{E_theta(B^{x n})}`.  Taking `n`-th roots and suprema gives (6). ∎
+2^{E_theta(B^{x n})}`.  Taking `n`-th roots and suprema gives only
+`max(F~_theta(A),F~_theta(B))` in the limit, not the sum; the earlier claim
+(6) is NOT proved (audit R17W7AUD D1). ∎
 
-*Proof of (7).*  `n = 1` gives `F_theta <= F~_theta`; `E_theta <= M^theta`
-with `M^theta` multiplicative gives `F~_theta <= M^theta`; for laminar
+*Proof of (7).*  `n = 1` gives `F_theta <= F~_theta`; `E_theta <= M_log^theta`
+with `M^theta=2^{M_log^theta}` multiplicative gives `F~_theta <= M^theta`; for laminar
 `theta`, `E_theta(X) <= E^theta(X)` (CVZ Theorem 3.24) and `E^theta` is
 additive under `(x)` (VZ26 Theorem 1.9 / Theorem 6.8), so
 `R_theta(T) <= sup_n (1/n) n E^theta(T) = E^theta(T)`. ∎
@@ -268,10 +277,12 @@ epsilon_theta(T) := E^theta(T) - R_theta(T).
    additive on products: `epsilon_theta(S (x) T) = epsilon_theta(S) +
    epsilon_theta(T)` for all `S, T`.  (The inequality `<=` holds
    automatically.)
-5. `F~_theta` is additive under `(+)` if and only if `R_theta(A (+) B) =
-   R_theta(A) + R_theta(B)` for all `A, B`.  (The inequality `>=` holds
-   automatically: `R_theta(A (+) B) >= log_2(2^{R_theta(A)} +
-   2^{R_theta(B)})`.)
+5. `F~_theta` is additive under `(+)` if and only if
+   `2^{R_theta(A (+) B)} = 2^{R_theta(A)} + 2^{R_theta(B)}` for all `A,B`.
+   The earlier R-additivity/automatic lower-bound formulation is REFUTED by
+   `A=<2>_4`, `B=<3>_4`: `F~_theta(A)=2`, `F~_theta(B)=3`,
+   `F~_theta(A+B)=5=2+3` (flat unit tensors), but
+   `R_theta(A+B)=log_2 5 != log_2 6 = R_theta(A)+R_theta(B)`.
 6. `F~_theta` is a universal spectral point if and only if (4) and (5) hold.
 
 *Proof.*  (1) `E_theta <= E^theta` (CVZ Theorem 3.24).  Multiplicativity of
@@ -303,7 +314,7 @@ entropy power `2^{13 H} = 13^13/2^24` (exact integers `302875106592253` and
 `Delta_1(Q) = 50/13 - log_2 13` with the exact comparisons
 `0 < Delta_1(Q)` (`13^13 < 2^50`) and `Delta_1(Q) < 1/5` (`13^65 > 2^237`).
 `S_{1/5}`: `rho_3(S) = (2/5,2/5,1/10,1/10)`, exact entropy power
-`2^{10H} = 5^10/4^8` (`9765625`, `64`, `L = 10`), exact bracket
+`2^{10H} = 5^10/4^3` (`9765625`, `64`, `L = 10`; unreduced `10^10/4^8`), exact bracket
 `17/10 < H < 9/5`, and `E_theta(S) < 2` (the determinant bound
 `c_S = 1/625 < 1/256` and the Choi rank obstruction: `S` is the Choi tensor of
 `M = [[1,2],[2,1]]`, whose entrywise square `[[1,4],[4,1]]` has `det = -15` and
@@ -331,18 +342,18 @@ F^theta(T)}`.
 3. Every all-cuts-flat tensor lies in `T_theta`, and `T_lq^k subset T_theta`.
 4. Define the *test-class quantity*
    `Psi_theta(T) := sup { F^theta(a)^{1/n} : n >= 1, a in T_theta, a <= T^{x n} }`.
-   Then `F_theta(T) <= Psi_theta(T) <= F~_theta(T) <= F^theta(T)` for every
-   `T`, with equality `Psi_theta = F^theta` on `T_theta`.
-5. The following are equivalent:
-   (a) `F~_theta = F^theta` (as functions, i.e. no regularisation gain);
-   (b) `Psi_theta = F^theta`;
-   (c) the **test-class density** `(star)`: for every tensor `T` and every
-       `eps > 0` there are `n >= 1` and `a <= T^{x n}` with `a in T_theta`
-       and `F^theta(a)^{1/n} >= F^theta(T) - eps`.
+   Then `Psi_theta(T) <= F~_theta(T) <= F^theta(T)` for every `T`, with
+   equality `Psi_theta = F^theta` on `T_theta`.  (The further inequalities
+   `F_theta <= Psi_theta` off `T_theta` and `F~_theta <= Psi_theta` are NOT
+   proved; audit R17W7AUD D3.)
+5. It is proved that `(star)` (test-class density) implies
+   `F~_theta = F^theta`; the claimed equivalence
+   `F~_theta=F^theta <=> Psi_theta=F^theta <=> (star)` is NOT established.
 6. If the semiring of complex `k`-tensors is `T_theta`-decomposable in the
    sense of VZ26 Definition 2.1, then `Psi_theta = F^theta`; consequently
-   `F~_theta = F^theta = zeta^theta` **is** a universal spectral point and
-   **no new universal spectral point arises**.
+   `F~_theta = F^theta` is an existing VZ spectral point (for singleton
+   theta `zeta^theta=F_theta` by SDW26; for laminar general `F^theta` by
+   VZ26 Thm6.8) and **no new universal spectral point arises**.
 
 *Proof.*  (1) `F^theta` is multiplicative and additive (VZ26 Theorem 1.9),
 `F_theta` is supermultiplicative and superadditive with `F_theta <= F^theta`
@@ -358,9 +369,10 @@ and for laminar `theta` `M^theta(T) >= E^theta(T) >= E_theta(T) = M^theta(T)`
 T_theta` by definition.  (4) `a <= T^{x n}` and monotonicity of `F^theta`
 give `F^theta(a) <= F^theta(T)^n`, so `Psi_theta <= F^theta`; and for `a in
 T_theta`, `F^theta(a) = F_theta(a) <= F_theta(T^{x n})` gives `Psi_theta(T)
-<= sup_n F_theta(T^{x n})^{1/n} = F~_theta(T)`; finally `F_theta(T) <=
-F~_theta(T)` and `Psi_theta(T) >= F^theta(a)^{1/1}` at `a = T` when `T in
-T_theta`.  (5) `F~_theta <= Psi_theta <= F^theta` surrounds both.  (6) Let
+<= sup_n F_theta(T^{x n})^{1/n} = F~_theta(T)`.  Only these implications are
+proved (audit D3); `F_theta<=Psi` and `F~<=Psi` are not.  (5) `(star)`
+implies `Psi_theta=F^theta` via n-th roots; the converse equivalence is not
+established.  (6) Let
 `w := F^theta|_{T_theta}`; `w` is `T_theta`-good in the sense of VZ26
 Definition 2.2 (multiplicative by (1); `w(m) = m` for integers; and if
 `a <= sum_j a_j` with `a, a_j in T_theta` then `w(a) = F^theta(a) <=
@@ -457,9 +469,10 @@ regularisation in VZ26 Definition 2.2 needs *multiplicativity* of the weight.
 
 **Theorem 5.**
 
-1. For every `theta`, `zeta_theta <= zeta^theta` (STR91, quoted through ALP26
-   Section 8.5) and `zeta^theta = F^theta` for complex tensors (SDW26
-   Theorem 1.1).  Combining with Theorem 1(7),
+1. For singleton `theta`, `zeta^theta = F_theta` (SDW26 Theorem 1.1) and
+   `zeta^theta = F_theta = F^theta` (CVZ Thm 3.30); for general laminar
+   `theta`, `F^theta` is spectral by VZ26 Thm 6.8/1.9, while SDW's theorem
+   is not asserted for general bipartition weights.  Combining with Thm 1(7),
    ```
    zeta_theta <= zeta^theta = F^theta,        F_theta <= F~_theta <= F^theta,
    ```

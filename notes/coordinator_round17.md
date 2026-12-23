@@ -234,3 +234,13 @@ laboratory; complete/correct Round 16 first.
   refuted R17EXACT-06 corrected/0/0; D1-D8 repairs). Final quick: 3081
   tests/243 files, Lake65, 70 R16+279 R17 hashes/36 manifests, claims 3845
   total/570 R17 (446/69/43/12).
+
+- Wave-7 merged and audited: `round17_ftilde_axioms` (12 claims; F~ axioms,
+  retracted superadditivity, deficit, corrected 2^R additive criterion,
+  Psi reduction/sufficiency), `round17_k4_subrank` (18 claims; K4=T2(C4)
+  up to bit swap, Q~(K4)=4, Q~(D4/Q8)=8, R~=20, intervals [8,20],
+  Q(K4)=2 via slice+box, Q(Tpauli)∈[2,3], boxes/tightness/stabilizer),
+  `round17_wave7_audit` (8 claims,14 checks 0 failures; 30 claims 16/10/
+  3 historical not_established/1 historical partially_refuted/0; all fixed
+  post-audit). Final quick: 3114 tests/246 files, Lake65, 70 R16+302 R17
+  hashes/39 manifests, claims 3887 total/612 R17 (480/74/44/14).

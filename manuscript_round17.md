@@ -505,6 +505,39 @@ partially-refuted R17EXACT-06 (packing refuted as above; corrected post-audit)/
 recomputed; D1-D8 fixes applied.
 
 
+## 4nonies. Wave-7 F~-axioms and K4/D4/Q8 endpoint exactness
+
+**F~_theta (`round17_ftilde_axioms`).** Fekete well-definedness, restriction
+monotonicity, normalization, power homogeneity, supermultiplicativity and
+sandwich `F_theta<=F~<=M^theta` (and <=F^theta laminar) hold; single-copy
+`E_theta(S⊗T)>=E_theta(S)+E_theta(T)` and
+`E_theta(A⊕B)>=log2(2^{E_theta(A)}+2^{E_theta(B)})` hold. F~ superadditivity
+is retracted (nth-root/sup gives max not sum). Deficit `Delta_n` subadditive,
+`epsilon=inf Delta_n/n`, `F~=F^theta iff Delta_n=o(n)`; multiplicative iff
+epsilon additive on products; additive criterion corrected to
+`2^{R(A⊕B)}=2^{R(A)}+2^{R(B)}`, refuted R-additive version by `<2>_4,<3>_4`
+(F~ additive 5=2+3, R sum log2 5 vs log2 6). `Psi<=F~<=F^theta`,
+`Psi=F^theta` on `T_theta`; `(star)`/`T_theta`-decomposability implies
+equality (existing VZ point; SDW zeta^theta=F_theta singleton only);
+converse/equivalences open. Multiplicativity/additivity of F~ remain open.
+
+**K4/D4/Q8 endpoints (`round17_k4_subrank`).** `K4=T2(C4)` up to local bit
+swap at party0 (CVZ parties vertices), `K4^n=K^(2^n)` tensor of tr(X1X2X3X4)
+on M_N; `Q~(K4)=4` exact via VC17 graph min-cut lambda(C4)=2, `R~=16`;
+`phi(T_G)=4+phi(K4)` gives exact `Q~(D4)=Q~(Q8)=8`, `R~=20`, intervals
+`[8,20]`. `Q(K4)=2` via slice bound `Q(K^(2))<=2` + `<2>_4` box (product-
+pairing d_B=3 gap recorded); `Q(Ttrivial)=2`, `Q(Tpauli)∈[2,3]`;
+`Q(K^(N))<=N²−N`; D4/Q8 single-copy in `{6,7}`; boxes/circle identities,
+tightness/stabilizer, non-tightness accessible bases, Kempf-Ness
+polystability, OA `Q~∈[3,4]`, twisted `Q~∈[sqrt5,4]`, no disjoint endpoints.
+
+**Independent Wave-7 audit (`round17_wave7_audit`).** 8 claims, 14 checks
+0 failures; 30 claims pre-remediation 16 replicated/10 qualified/3
+not_established/1 partially_refuted (all target statements corrected
+post-audit, 0 underdetermined). Open: F~ mult/add, exact Q~ OA/twisted,
+R~(T1_m), exotic ALP points, omega>2, R~(U3)>3, P_E.
+
+
 ## 5. Cut-incidence determination and `n=3` duality
 
 For shared-label products `T_w=⊗_S Δ_S(2)^{⊗w_S}` and cuts
@@ -667,10 +700,14 @@ claims/12 checks), `round17_interval_subrank` (15 claims/12 checks),
 `round17_wave5_audit` (12 claims, 21 checks 0 failures; 27-claim ledger
 11/15/1 historical/0/0), `round17_endpoint_exact` (16 claims/14 checks),
 `round17_spectral_status` (10 claims/10 checks), `round17_wave6_audit` (9
-claims, 14 checks 0 failures; 26-claim ledger 16/9/1 historical/0/0), plus
-`round17_audit2` (fresh independent adversarial/spec audit; see report §6). Full exact characteristic polynomials
+claims, 14 checks 0 failures; 26-claim ledger 16/9/1 historical/0/0),
+`round17_ftilde_axioms` (12 claims/9 checks), `round17_k4_subrank` (18
+claims/33 checks), `round17_wave7_audit` (8 claims, 14 checks 0 failures;
+30-claim ledger 16/10/3 historical not_established/1 historical
+partially_refuted/0 underdetermined), plus `round17_audit2` (fresh
+independent adversarial/spec audit; see report §6). Full exact characteristic polynomials
 are committed for all 14 D4/Q8 cuts. Final verification:
-`bash tools/reproduce.sh --quick` 3,081 tests passed / 243 files, 0
-failures, Lake 65 jobs, 70 Round-16 + 279 Round-17 manifest hashes across 36
-manifests; claims 3845 total / 570 Round-17 (446 proved, 69 independently
-reproduced, 43 conjectural, 12 refuted).
+`bash tools/reproduce.sh --quick` 3,114 tests passed / 246 files, 0
+failures, Lake 65 jobs, 70 Round-16 + 302 Round-17 manifest hashes across 39
+manifests; claims 3887 total / 612 Round-17 (480 proved, 74 independently
+reproduced, 44 conjectural, 14 refuted).

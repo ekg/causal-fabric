@@ -43,13 +43,13 @@ claimed.
 ## 0. Short verdict
 
 1. **Structural identification.** `K_4 = sum_{i,j,k,l in {0,1}} |(i,j),(j,k),(k,l),(l,i)>`
-   is *exactly* the CVZ graph tensor `T_2(C_4)` (parties = edges of the simple
+   is the CVZ graph tensor `T_2(C_4)` (parties = vertices of the simple
    4-cycle, vertex colours in `[2]`), and `K_4^{otimes n} = K^{(2^n)}` is the
    4-party tensor of `tr(X_1X_2X_3X_4)` on `M_{2^n}` with local dimension
    `N^2`, support `N^4` and flattening ranks `[N^2,N^2,N^4,N^2,N^2,N^2,N^2]`
    (Theorem 1, exact checks).
 2. **Exact asymptotic subrank `Q~(K_4) = 4`** and `R~(K_4) = 16`: with
-   `K_4 = T_2(C_4)`, the min-cut theorem for graph/hypergraph tensors
+   `K_4 ~ T_2(C_4)` up to a local bit swap at party 0, the min-cut theorem for graph/hypergraph tensors
    (VC17 Theorem 1, restated as CVZ Theorem 1.1.37) gives
    `q(K_4) = lambda(C_4) = 2`, i.e. `Q~(K_4) = 2^2 = 4`; the rank/support
    squeeze (and the bipartite exactness remark of CVZ) gives `R~(K_4) = 16`.
@@ -169,7 +169,7 @@ flat with ranks `[4,4,16,4,4,4,4]`.
 full local rank `N^2`; the cut `{0,2}|{1,3}` is the identity pairing
 `K^{(N)} = sum_{i,j,k,l} (E_{ij}(x)E_{kl}) (x) (E_{jk}(x)E_{li})` whose
 flattening is a permutation matrix on `N^4` basis pairs, hence rank `N^4`; the
-remaining three 2|2 cuts have the rank-`N^2` decomposition
+remaining two 2|2 cuts have the rank-`N^2` decomposition
 `K^{(N)} = sum_{i,k} r_{ik} (x) c_{ik}` with
 `r_{ik} = sum_j |(i,j),(j,k)>`, `c_{ik} = sum_l |(k,l),(l,i)>` (both families
 linearly independent). ∎
@@ -629,10 +629,14 @@ absence of floats / RNG / clock / sibling imports in the lane modules and of
 float or `Fraction(` text in the results JSON; manifest hashes against the
 committed files; deterministic rebuild equality with the committed JSON; and
 independent recomputation of the cardinal exact certificates (the
-`K_4 = T_2(C_4)` identity, the Kronecker label isomorphism, profiles, the box
+`K_4 ~ T_2(C_4)` (local bit-swap) identity, the Kronecker label isomorphism, profiles, the box
 certificates, the slice delta certificates, the tightness and stabiliser
 systems, the `D4`/`Q8` group/character/irrep/Wedderburn certificates and the
 `<6>_4` certificate). Bounded exact computations are finite certificates only
 and never promote a finite check to an asymptotic theorem; every asymptotic
 claim in these notes is either a symbolic proof of this lane or an explicitly
 cited external theorem with version and theorem number.
+
+## Post-audit remediation (R17W7AUD)
+
+D4 corrected: CVZ graph tensor parties are vertices; K4 equals true T2(C4) after a local bit swap at party0. D5: product-pairing proof of Q(K4)=2 has a d_B=3 gap; Q(K4)=2 is retained via the valid slice bound claim09 (Q(K^(2))<=2) plus the <2>_4 box, while product-pairing is recorded as incomplete; T_pauli single-copy bound is [2,3] and T_trivial Q=2 (sound pointwise case). D6 balanced_table singleton masks corrected to [1,7,11,13] with exact flatness checks. D7 T_trivial/T_pauli non-GL uses the committed Wave-4 partial-transpose invariant. D8 wording/support-value/notation fixes applied; SWAP matrix in ftilde replaced by actual 4x4 unitary.

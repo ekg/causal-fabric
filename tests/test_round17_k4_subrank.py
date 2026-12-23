@@ -98,7 +98,10 @@ def test_all_declared_checks_pass():
 def test_structural_identification_recomputed():
     K4 = core.k4_tensor()
     G4 = core.cvz_graph_tensor_cycle4()
-    assert K4 == G4
+    def _swap0(T):
+        return {(2 * (k[0] % 2) + (k[0] // 2),) + k[1:]: v for k, v in T.items()}
+    assert _swap0(G4) == K4
+    assert RESULTS["structural"]["k4_equals_T2_up_to_local_bit_swap_party0"] is True
     assert len(K4) == 16
     assert core.flattening_ranks(K4) == [4, 4, 16, 4, 4, 4, 4]
     # exact Kronecker label isomorphism K_4^{x2} -> K^{(4)}
@@ -232,7 +235,7 @@ def test_endpoints_and_pair_ledger_entries():
     assert ep["twisted_pair"]["single_copy_Q"] == 2
     assert RESULTS["subrank_theorem"]["conclusion"]["Q_K4"] == 2
     assert RESULTS["subrank_theorem"]["conclusion"]["Q_T_trivial"] == 2
-    assert RESULTS["subrank_theorem"]["conclusion"]["Q_T_pauli"] == 2
+    assert RESULTS["subrank_theorem"]["conclusion"]["Q_T_pauli_interval"] == [2, 3]
     assert RESULTS["power_bounds"]["k4_power2_subrank_lower_bound"] == 5
     assert RESULTS["degeneration"]["consequences"]["border_subrank_K4"] == 2
     rows = RESULTS["pair_ledger"]["rows"]

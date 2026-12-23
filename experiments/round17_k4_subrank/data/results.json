@@ -1,7 +1,7 @@
 {
   "checks": [
     {
-      "detail": "support and coefficients of K_4 equal T_2(C_4)",
+      "detail": "K_4 equals true vertex-party T_2(C_4) after local bit swap at party 0",
       "name": "k4_is_cvz_graph_tensor_of_c4",
       "ok": true
     },
@@ -175,7 +175,21 @@
         "min_cut_rank": 4,
         "singleton_cut_ranks": [
           4,
+          4,
+          4,
           4
+        ],
+        "singleton_flat": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "singleton_masks": [
+          1,
+          7,
+          11,
+          13
         ],
         "tensor": "K_4"
       },
@@ -185,7 +199,21 @@
         "min_cut_rank": 4,
         "singleton_cut_ranks": [
           4,
+          4,
+          4,
           4
+        ],
+        "singleton_flat": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "singleton_masks": [
+          1,
+          7,
+          11,
+          13
         ],
         "tensor": "T_trivial"
       },
@@ -195,7 +223,21 @@
         "min_cut_rank": 4,
         "singleton_cut_ranks": [
           4,
+          4,
+          4,
           4
+        ],
+        "singleton_flat": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "singleton_masks": [
+          1,
+          7,
+          11,
+          13
         ],
         "tensor": "T_pauli"
       },
@@ -205,7 +247,21 @@
         "min_cut_rank": 4,
         "singleton_cut_ranks": [
           4,
-          16
+          4,
+          4,
+          4
+        ],
+        "singleton_flat": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "singleton_masks": [
+          1,
+          7,
+          11,
+          13
         ],
         "tensor": "OA_plus"
       },
@@ -215,7 +271,21 @@
         "min_cut_rank": 4,
         "singleton_cut_ranks": [
           4,
-          16
+          4,
+          4,
+          4
+        ],
+        "singleton_flat": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "singleton_masks": [
+          1,
+          7,
+          11,
+          13
         ],
         "tensor": "OA_minus"
       }
@@ -871,7 +941,7 @@
       "Balanced polystability kills every strict local-GL degeneration, so degeneration-based lower bounds for Q~ are vacuous on all five catalog tensors (border subrank = subrank).",
       "T_trivial, T_pauli (standard and Fourier basis) and OA_plus, OA_minus (standard basis) are not tight, so Strassen's tight-tensor formula (CVZ Cor. 4.5) and VC17's hypergraph min-cut theorem do not apply to them; CVZ Example 1.1.38 shows the entropy formula for tight 4-tensors fails in general, so tightness would not suffice either.",
       "The only graph tensor with local dims (4,4,4,4) is T_2(C_4) = K_4; the cut profiles and stabiliser dimensions separate OA\u00b1 and the twisted pair from it, so no graph-tensor theorem can be transported.",
-      "Cut-rank gauge points and all support/quantum functionals take the value 4 on all five tensors, so the upper bound Q~ <= 4 cannot be improved by any of the constructive spectral points available."
+      "The minimum cut-rank gauge value is 4 on all five tensors (Q~<=4); non-singleton support/quantum weights can exceed 4 (e.g. OA theta=delta_{AB|CD} has value 16), so only the min-gauge upper bound 4 is available."
     ],
     "open": [
       "Exact Q~(OA_plus), Q~(OA_minus) in [3,4] and whether they differ.",
@@ -1415,7 +1485,8 @@
       ],
       "support": 16
     },
-    "k4_equals_cvz_graph_tensor_T2_C4": true,
+    "k4_equals_T2_up_to_local_bit_swap_party0": true,
+    "k4_equals_cvz_graph_tensor_T2_C4": false,
     "k4_power2_dims": [
       16,
       16,
@@ -1493,7 +1564,7 @@
         "support": 4096
       }
     ],
-    "note": "K_4 = sum_{i,j,k,l in {0,1}} |(i,j),(j,k),(k,l),(l,i)> has exactly the CVZ graph-tensor support T_2(C_4) of arXiv:1609.07476v2 Def. 1.1.1 (parties = edges, vertex colours in [2]); K_4^{otimes n} = K^{(2^n)} = tensor of tr(X_1X_2X_3X_4) on M_{2^n} with local dim (2^n)^2."
+    "note": "K_4 = sum_{i,j,k,l in {0,1}} |(i,j),(j,k),(k,l),(l,i)> equals the CVZ graph-tensor T_2(C_4) of arXiv:1609.07476v2 Def. 1.1.1 (parties = vertices; local basis ordered by incident edge colours) up to a local bit swap at party 0; K_4^{otimes n} = K^{(2^n)} = tensor of tr(X_1X_2X_3X_4) on M_{2^n} with local dim (2^n)^2."
   },
   "subrank_theorem": {
     "box_lower_bounds_2": {
@@ -1650,10 +1721,14 @@
       "Q_M_T_trivial": 2,
       "Q_OA_minus": 3,
       "Q_OA_plus": 3,
-      "Q_T_pauli": 2,
+      "Q_T_pauli_interval": [
+        2,
+        3
+      ],
+      "Q_T_pauli_note": "product-pairing d_B=3 gap; exact value open in {2,3}>; Q~>=sqrt(5)",
       "Q_T_trivial": 2,
-      "strict_gap_K4": "Q(K_4) = 2 < 4 = Q~(K_4)",
-      "strict_gap_twisted": "Q(T) = 2 < sqrt(5) <= Q~(T) (Wave-6 n=2 box)"
+      "strict_gap_K4": "Q(K_4) = 2 (slice bound+box) < 4 = Q~(K_4)",
+      "strict_gap_twisted": "Q(T_trivial)=2<sqrt(5)<=Q~(T); Q(T_pauli) in [2,3] and Q~(T_pauli)>=sqrt(5)"
     },
     "fourier_identity_checks": {
       "correlation_of_characters": true,

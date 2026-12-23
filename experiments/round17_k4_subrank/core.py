@@ -236,7 +236,9 @@ def cvz_graph_tensor_cycle4() -> Tensor:
     """T_2(C_4) of CVZ arXiv:1609.07476v2 Def. 1.1.1 (parties = vertices)."""
     T: Dict[Tuple[int, int, int, int], int] = {}
     for i1, i2, i3, i4 in product((0, 1), repeat=4):
-        key = (2 * i1 + i2, 2 * i2 + i3, 2 * i3 + i4, 2 * i4 + i1)
+        # CVZ parties are vertices; local basis at party 0 orders the two
+        # incident cycle edges opposite to the K_4 label convention.
+        key = (2 * i2 + i1, 2 * i2 + i3, 2 * i3 + i4, 2 * i4 + i1)
         T[key] = T.get(key, 0) + 1
     return t_from_int(T)
 

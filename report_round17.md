@@ -378,6 +378,27 @@ geometric-price separator is proved. In detail:**
    refuted/underdetermined); n=2 counterexample and documentation/source fixes
    applied. Still no unconditional balanced separator or new spectral point.
 
+   **Wave-7 `F~`-axioms and K4 endpoint research (`round17_ftilde_axioms`, `round17_k4_subrank`, `round17_wave7_audit`):**
+   `F~_theta` is Fekete well-defined, monotone, normalized, power-homogeneous,
+   supermultiplicative and sandwiched `F_theta<=F~<=M^theta` (and <=F^theta
+   laminar), with single-copy `E_theta` product/direct-sum inequalities;
+   `F~` superadditivity is retracted (nth-root/sup gives max not sum). Deficit
+   formalism `Delta_n` subadditive, `epsilon=inf Delta_n/n`,
+   `F~=F^theta iff Delta_n=o(n)`; additive criterion corrected to
+   `2^{R(A+B)}` additive, with exact counterexample `<2>_4,<3>_4`; test-class
+   `Psi<=F~<=F^theta`, `Psi=F^theta` on `T_theta`, sufficiency of
+   `T_theta`-decomposability. `K4=T2(C4)` up to local bit swap (CVZ parties
+   vertices), `K4^n=K^(2^n)`, exact `Q~(K4)=4` via VC17 min-cut, `R~=16`;
+   exact `Q~(D4)=Q~(Q8)=8`, `R~=20`, intervals `[8,20]`;
+   `Q(K4)=2` via slice bound N=2 + box (product-pairing d_B=3 gap recorded),
+   `Q(Ttrivial)=2`, `Q(Tpauli)∈[2,3]`, `Q(K^(N))<=N²−N`; boxes/tightness/
+   stabilizer/Wedderburn/D4Q8 single-copy in `{6,7}`; OA `Q~∈[3,4]`,
+   twisted `Q~∈[sqrt5,4]`, no disjoint endpoints. Wave-7 audit has 14 checks
+   0 failures over 30 claims (16 replicated, 10 qualified, 3 historical
+   not_established, 1 historical partially_refuted R17FTILDE-03; all corrected
+   post-audit, 0 underdetermined); D1-D8 repairs applied. No unconditional
+   separator/new spectral point.
+
 ## 2. Worked examples
 
 **(a) Conjecture F and the convex-union support identity.** For
@@ -445,7 +466,9 @@ spectra with different tensor rank exist at local dimension 3.
   audited (21 checks 0 failures; 27 claims 11/15/1 historical/0/0). Wave-6
   adds exact D4/Q8 R~=20, OA/twisted/rect endpoint sharpenings, packing
   refutation, and F~_theta/Choi/determinant spectral-status results
-  (14 checks 0 failures; 26 claims 16/9/1 historical/0/0).
+  (14 checks 0 failures; 26 claims 16/9/1 historical/0/0). Wave-7 adds F~_theta
+  axiom/deficit corrections and exact K4/D4/Q8 subrank endpoints (14 checks
+  0 failures; 30 claims 16/10/3+1 historical, 0 underdetermined).
 - **Honest limitations/sustained failure:** the universal geometric-price
   determination statement is **unconditionally refuted within the declared
   finite-metric GP1–GP8 axiom class** by `D_2/U_2` and `P_theta`; the
@@ -500,6 +523,19 @@ spectra with different tensor rank exist at local dimension 3.
   multiplicativity, sum/product normalization, inverse monotonicity on
   `<2>_3≤M_2`, and algebra block-degree/Alder-Strassen candidates fail;
   `W∈[3·2^{-2/3},2]` with `R~(W)=2`; ALP `T_{36,25}` gives `25>22`, `674<1586`.
+- **K4/D4/Q8 endpoint exactness and product-pairing gap (`round17_k4_subrank`):**
+  `K4=T2(C4)` up to local bit swap, `Q~(K4)=4` exact via VC17 graph min-cut,
+  `R~=16`; `phi(T_G)=4+phi(K4)` gives exact `Q~(D4)=Q~(Q8)=8`, `R~=20`,
+  `Delta=[8,20]`; `Q(K4)=2` via slice bound N=2 + `<2>_4` box (product-
+  pairing d_B=3 proof gap recorded); `Q(Ttrivial)=2`, `Q(Tpauli)∈[2,3]`;
+  `Q(K^(N))<=N²−N`; D4/Q8 single-copy in `{6,7}`; OA/twisted intervals
+  `[3,4]`/`[sqrt5,4]`; no disjoint endpoints.
+- **F~_theta axiom/deficit status (`round17_ftilde_axioms`):** F~ superadditivity
+  retracted; single-copy `E_theta` inequalities sound; deficit subadditivity
+  and `F~=F^theta iff Delta_n=o(n)`; additive criterion is `2^{R(A+B)}`
+  additive (not R-additive), refuted R-additive version via `<2>_4,<3>_4`;
+  `Psi<=F~<=F^theta`, `Psi=F^theta` on `T_theta`, sufficiency of
+  `T_theta`-decomposability; multiplicitiy/additivity still open.
 - **Endpoint sharpenings and packing refutation (`round17_endpoint_exact`):**
   `phi(T_G)=4+phi(K4)` gives `R~(D4)=R~(Q8)=20` and
   `Q~(D4/Q8)=4+Q~(K4)∈[6,8]`; OA± `Q=3`, `Q~∈[3,4]`; rect `Q=1`,
@@ -870,6 +906,28 @@ omega>2, R~(U3)>3, exact Q~ K4/OA/twisted, R~(T1_m), F~_theta mult/add,
 exotic ALP points, P_E remain open.
 
 
+### C10. Independent Wave-7 audit (`round17_wave7_audit`)
+
+Fresh exact audit of `round17_ftilde_axioms` (12 claims, 9 checks) and
+`round17_k4_subrank` (18 claims, 33 checks): 8 audit claims, 14 checks 0
+failures; exact recomputations of K4/K4²/K^(4)/boxes/slices/tightness/
+stabilizer/Wedderburn/D4Q8 and F~ S/Q/W4/a1/a2/determinant/declared-pair
+certificates. Initial verdict ledger over 30 claims: 16 replicated, 10
+qualified, 3 not_established (`R17FTILDE-02` F~ superadditivity invalid
+root/sup; `R17FTILDE-06` Psi equivalence chain unproved; `R17K4-07`
+product-pairing d_B=3 gap), 1 partially_refuted (`R17FTILDE-03` R-additive
+criterion false; `A=<2>_4,B=<3>_4` gives F~ additive but R(A+B)=log2 5 !=
+log2 6), 0 underdetermined/refuted. D1-D8 also covered graph-tensor party
+convention/bit swap, balanced table masks/flatness, Ttrivial/Tpauli PT
+justification, M-theta/SDW/SWAP/support-value qualifications. Targets
+remediated post-audit: superadditivity retracted; additive criterion
+`2^R`-additive; Psi chain restricted; K4 graph tensor vertex convention +
+local swap; Q(K4)=2 via slice bound N=2+box; Q(Tpauli)∈[2,3]; balanced table
+and support wording fixed; actual SWAP unitary. Both target lanes rerun with
+0 failures. Open: F~ multiplicities/additivity, exact Q~ OA/twisted,
+exotic spectral points, omega>2, R~(U3)>3, source P_E.
+
+
 ## 7. Open map and next decisive experiments
 
 - **P1 central separation:** the universal statement is already refuted
@@ -914,7 +972,7 @@ exotic ALP points, P_E remain open.
   QG4, full k≥4 rank-only classification, F~_theta spectral status
   (mult/add open), exact Q~ K4/OA/twisted (twisted in [sqrt(5),4]),
   R~(T1_m), GP8 perimeter/every placement, settle `ω>2` and unconditional
-  balanced pairs.
+  balanced pairs (K4/D4/Q8 endpoints now exact: [4,16]/[8,20]).
 - **P8 inverse geometry:** cyclic/2D-grid cut-LP attainability; general-n
   tree/star/double-star achievability; spatial dimension/interaction-range/
   congestion/spacetime-volume lower bounds; causal bridge for code tensors.
@@ -942,12 +1000,12 @@ exotic ALP points, P_E remain open.
   kernel-checked theorems + private helpers, no sorry/admit, import
   `Contextual` only, 4 tests, Lake `Round17` target added, 65 jobs total).
 - Final integrated verification: `bash tools/reproduce.sh --quick` →
-  **3,081 passed across 243 test files, 0 failures**; Lake build **65
+  **3,114 passed across 246 test files, 0 failures**; Lake build **65
   jobs** (including `Round17`); manifests verified (**70 Round-16 hashes**,
-  **279 Round-17 hashes** across 36 Round-17 manifests).
-- `claims.tsv`: **3845 integrated claims, 570 Round-17** (446 proved, 69
-  independently reproduced, 43 conjectural, 12 refuted), 38 Round-17 claim
-  files (including Wave-3/4/5/6 research and audit lanes, source and Lean).
+  **302 Round-17 hashes** across 39 Round-17 manifests).
+- `claims.tsv`: **3887 integrated claims, 612 Round-17** (480 proved, 74
+  independently reproduced, 44 conjectural, 14 refuted), 41 Round-17 claim
+  files (including Wave-3/4/5/6/7 research and audit lanes, source and Lean).
 - Standalone manuscript: `manuscript_round17.md` (surviving proofs,
   dependencies, counterexamples, reproducible-artifact pointers).
 - All central exact certificates (Fraction/GF(2)/GF(3)/cyclotomic/Lean)

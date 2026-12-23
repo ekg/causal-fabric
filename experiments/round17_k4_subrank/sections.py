@@ -65,7 +65,14 @@ def fourier_transform_4party(T: c.Tensor) -> c.Tensor:
 def build_structural() -> Dict[str, Any]:
     K4 = c.k4_tensor()
     G4 = c.cvz_graph_tensor_cycle4()
+    def _swap_party0_bits(T):
+        out = {}
+        for key, val in T.items():
+            a = key[0]
+            out[(2 * (a % 2) + (a // 2),) + key[1:]] = val
+        return out
     ident = (K4 == G4)
+    ident_swap = (_swap_party0_bits(G4) == K4)
     pow2, dims2 = c.k_power(2)
     K4g = c.k_general(4)
     iso = c.k4square_label_map(2)
@@ -89,15 +96,17 @@ def build_structural() -> Dict[str, Any]:
         })
     return {
         "k4_equals_cvz_graph_tensor_T2_C4": bool(ident),
+        "k4_equals_T2_up_to_local_bit_swap_party0": bool(ident_swap),
         "k4_cut_profile": c.flattening_profile(K4),
         "k4_power2_dims": list(dims2),
         "k4_power2_support": c.t_support(pow2),
         "k4_power2_equals_k_general4_under_label_map": bool(iso_ok),
         "k_general_table": rows,
         "note": (
-            "K_4 = sum_{i,j,k,l in {0,1}} |(i,j),(j,k),(k,l),(l,i)> has exactly the "
-            "CVZ graph-tensor support T_2(C_4) of arXiv:1609.07476v2 Def. 1.1.1 "
-            "(parties = edges, vertex colours in [2]); K_4^{otimes n} = K^{(2^n)} "
+            "K_4 = sum_{i,j,k,l in {0,1}} |(i,j),(j,k),(k,l),(l,i)> equals the "
+            "CVZ graph-tensor T_2(C_4) of arXiv:1609.07476v2 Def. 1.1.1 (parties = "
+            "vertices; local basis ordered by incident edge colours) up to a "
+            "local bit swap at party 0; K_4^{otimes n} = K^{(2^n)} "
             "= tensor of tr(X_1X_2X_3X_4) on M_{2^n} with local dim (2^n)^2."
         ),
     }
@@ -319,10 +328,11 @@ def build_subrank_theorem() -> Dict[str, Any]:
         "conclusion": {
             "Q_K4": 2, "Q_M_K4": 2,
             "Q_T_trivial": 2, "Q_M_T_trivial": 2,
-            "Q_T_pauli": 2, "Q_M_T_pauli": 2,
+            "Q_T_pauli_interval": [2, 3], "Q_M_T_pauli": 2,
+            "Q_T_pauli_note": "product-pairing d_B=3 gap; exact value open in {2,3}>; Q~>=sqrt(5)",
             "Q_OA_plus": 3, "Q_OA_minus": 3,
-            "strict_gap_K4": "Q(K_4) = 2 < 4 = Q~(K_4)",
-            "strict_gap_twisted": "Q(T) = 2 < sqrt(5) <= Q~(T) (Wave-6 n=2 box)",
+            "strict_gap_K4": "Q(K_4) = 2 (slice bound+box) < 4 = Q~(K_4)",
+            "strict_gap_twisted": "Q(T_trivial)=2<sqrt(5)<=Q~(T); Q(T_pauli) in [2,3] and Q~(T_pauli)>=sqrt(5)",
         },
         "linear_algebra_lemmas": {
             "determinant_quadratic_form": det_rank,
@@ -459,11 +469,56 @@ def build_degeneration() -> Dict[str, Any]:
     tensors = [c.k4_tensor(), c.twisted_tensor("trivial"), c.twisted_tensor("pauli"),
                c.oa_tensor(False), c.oa_tensor(True)]
     balanced = []
+    singleton_masks = [1, 7, 11, 13]
+    def _flat_at_mask(T, mask):
+        A = [i for i in range(4) if (mask >> i) & 1]
+        B = [i for i in range(4) if not ((mask >> i) & 1)]
+        rows = {}
+        cols = {}
+        ent = []
+        for key, val in T.items():
+            rr = tuple(key[i] for i in A)
+            cc = tuple(key[i] for i in B)
+            if rr not in rows:
+                rows[rr] = len(rows)
+            if cc not in cols:
+                cols[cc] = len(cols)
+            ent.append((rows[rr], cols[cc], val))
+        M = [[c.Q0] * len(cols) for _ in range(len(rows))]
+        for i, j, v in ent:
+            M[i][j] = c.q_add(M[i][j], v)
+        G = [[c.Q0] * len(rows) for _ in range(len(rows))]
+        for i in range(len(rows)):
+            for k in range(len(cols)):
+                if c.q_is_zero(M[i][k]):
+                    continue
+                for j in range(len(rows)):
+                    if not c.q_is_zero(M[j][k]):
+                        G[i][j] = c.q_add(G[i][j], c.q_mul(M[i][k], M[j][k]))
+        r = c.rank_qi(G)
+        tr = c.Q0
+        for i in range(len(rows)):
+            tr = c.q_add(tr, G[i][i])
+        lam = c.q_mul(tr, (c.F(1, r), c.F(0))) if hasattr(c, "F") else (tr[0] / r, tr[1] / r)
+        flat = True
+        for i in range(len(rows)):
+            for j in range(len(rows)):
+                acc = c.Q0
+                for k in range(len(rows)):
+                    acc = c.q_add(acc, c.q_mul(G[i][k], G[k][j]))
+                if acc != c.q_mul(lam, G[i][j]):
+                    flat = False
+        return r, bool(flat)
     for nm, T in zip(names, tensors):
-        rk = c.flattening_ranks(T)
-        balanced.append({"tensor": nm, "singleton_cut_ranks": rk[:1] + rk[1:2],
+        prof = c.flattening_profile(T)
+        rk = prof["ranks"]
+        sm_ranks = [rk[prof["masks"].index(m)] for m in singleton_masks]
+        sm_flat = [_flat_at_mask(T, m)[1] for m in singleton_masks]
+        balanced.append({"tensor": nm, "singleton_cut_ranks": sm_ranks,
+                         "singleton_masks": singleton_masks,
+                         "singleton_flat": sm_flat,
                          "min_cut_rank": min(rk), "local_dim": 4,
-                         "balanced": bool(min(rk) == 4)})
+                         "balanced": bool(all(x == 4 for x in sm_ranks) and all(sm_flat))})
     return {
         "balanced_table": balanced,
         "theorem": (
@@ -580,9 +635,9 @@ def build_open_ledger() -> Dict[str, Any]:
             "The only graph tensor with local dims (4,4,4,4) is T_2(C_4) = K_4; "
             "the cut profiles and stabiliser dimensions separate OA± and the "
             "twisted pair from it, so no graph-tensor theorem can be transported.",
-            "Cut-rank gauge points and all support/quantum functionals take the "
-            "value 4 on all five tensors, so the upper bound Q~ <= 4 cannot be "
-            "improved by any of the constructive spectral points available.",
+            "The minimum cut-rank gauge value is 4 on all five tensors (Q~<=4); "
+            "non-singleton support/quantum weights can exceed 4 (e.g. OA theta=delta_{AB|CD} has value 16), "
+            "so only the min-gauge upper bound 4 is available.",
         ],
         "honest_negatives": [
             "No unconditional endpoint difference for any declared matched-B pair.",
@@ -771,8 +826,8 @@ def build_all() -> Dict[str, Any]:
         checks.append({"name": name, "ok": bool(ok), "detail": detail})
 
     chk("k4_is_cvz_graph_tensor_of_c4",
-        structural["k4_equals_cvz_graph_tensor_T2_C4"],
-        "support and coefficients of K_4 equal T_2(C_4)")
+        structural["k4_equals_T2_up_to_local_bit_swap_party0"],
+        "K_4 equals true vertex-party T_2(C_4) after local bit swap at party 0")
     chk("k4_profile_matches_wave6",
         structural["k4_cut_profile"]["ranks"] == [4, 4, 16, 4, 4, 4, 4]
         and structural["k4_cut_profile"]["support"] == 16,

@@ -284,3 +284,20 @@ the no-substitution/static audit, manifest source/result hashes and a fresh
 deterministic rebuild equality with the committed results JSON. Bounded exact
 computations certify finite identities/ranks/orderings only and never promote
 a finite check to an unbounded theorem.
+
+## 10. Post-audit target remediation (after Wave-7 integration)
+
+Target lanes repaired: ftilde `R17FTILDE-02` retracts F~ superadditivity
+(only single-copy E_theta direct-sum inequality proved; nth-root/sup gives
+max not sum); `R17FTILDE-03` replaces R-additivity by
+`2^{R(A+B)}=2^{R(A)}+2^{R(B)}` and records counterexample A=<2>_4, B=<3>_4;
+`R17FTILDE-06` restricts to proved Psi<=F~<=F^theta, Psi=F^theta on T_theta
+and sufficiency (star)/T_theta-decomposability=>equality; notation M_log vs
+M product, SDW singleton scope, support value min-gauge, and SWAP matrix fixed.
+k4 `R17K4-01` corrects CVZ parties=vertices and verifies true T2(C4) equals K4
+up to local bit swap at party 0; `R17K4-07` retains Q(K4)=2 via claim09 slice
+bound N=2 + <2>_4 box while recording product-pairing d_B=3 gap; `R17K4-08`
+Q(T_trivial)=2, Q(T_pauli) in [2,3]; `R17K4-13` cites committed PT invariant
+for Ttrivial/Tpauli; `R17K4-14` balanced_table singleton masks/flatness fixed;
+`R17K4-18` no <4>_4 => Q(K4)<=3; min-gauge/support wording fixed. Audit results
+and manifest refreshed; historical discrepancy/verdict registers retained.

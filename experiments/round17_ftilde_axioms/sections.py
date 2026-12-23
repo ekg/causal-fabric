@@ -92,8 +92,8 @@ PRIMARY_SOURCES = [
         "used": [
             "Lemma 2.17 (E_theta(psi) = max over the projective SL-orbit "
             "closure = max over the GL-orbit closure of H_theta)",
-            "Proposition 3.2 (E^theta <= M^theta for laminar theta)",
-            "footnote 10 (E_theta <= M^theta for every theta)",
+            "Proposition 3.2 (E^theta <= log2 M^theta for laminar theta)",
+            "footnote 10 (E_theta <= log2 M^theta for every theta)",
             "Theorem 3.1 (theta in P_lam^k \\ P_s^k: F_theta(psi) < F^theta(psi) "
             "for some psi)",
             "Corollary 3.5 (uniform one-body marginals imply cap(psi) = ||psi||)",
@@ -356,14 +356,9 @@ def axiom_package_reduction() -> Dict:
                   "E_theta(T^{x n}) (product of orbit-closure maximisers lies "
                   "in the orbit closure of the tensor product; reduced states "
                   "of a tensor product are tensor products)"},
-        {"name": "superadditive",
-         "statement": "F~_theta(A (+) B) >= F~_theta(A) + F~_theta(B)",
-         "proof": "E_theta(A (+) B) >= log_2(2^{E_theta(A)} + 2^{E_theta(B)}): "
-                  "block-diagonal local maps with independent block scalings "
-                  "give phi_A (+) phi_B in the orbit closure of A (+) B, "
-                  "rho_b is the block-diagonal mixture with free weight p, and "
-                  "max_p [p E_A + (1-p) E_B + h_2(p)] = log_2(2^{E_A}+2^{E_B}); "
-                  "then (A(+)B)^{x n} >= A^{x n} (+) B^{x n}"},
+        {"name": "direct_sum_E_theta_inequality_only",
+         "statement": "E_theta(A (+) B) >= log_2(2^{E_theta(A)} + 2^{E_theta(B)}); F~ superadditivity is NOT established",
+         "proof": "block-diagonal local maps with independent block scalings give the single-copy inequality via the entropy mixture identity; nth roots/suprema yield only max(F~A,F~B), not sum (audit D1)"},
         {"name": "power_homogeneous",
          "statement": "R_theta(T^{x m}) = m R_theta(T), "
                       "F~_theta(T^{x m}) = F~_theta(T)^m",
@@ -371,8 +366,8 @@ def axiom_package_reduction() -> Dict:
                   "q -> E_theta(T^{x m q})"},
         {"name": "sandwich",
          "statement": "F_theta <= F~_theta <= M^theta and, for laminar theta, "
-                      "F~_theta <= F^theta",
-         "proof": "term n=1; E_theta <= M^theta (BCFLN footnote 10) with M^theta "
+                      "F~_theta <= F^theta (M^theta=prod R_b^theta; M_log=log2 M^theta)",
+         "proof": "term n=1; E_theta <= M_log^theta (BCFLN footnote 10) with M^theta "
                   "multiplicative; for laminar theta E_theta <= E^theta "
                   "(CVZ Thm 3.24) with E^theta additive under (x) "
                   "(VZ26 Thm 6.8 / Thm 1.9)"},
@@ -409,9 +404,9 @@ def axiom_package_reduction() -> Dict:
                 "(Delta_n(T) := n E^theta(T) - E_theta(T^{x n}))",
                 "F~_theta = F^theta on T_theta = {T : F_theta(T) = F^theta(T)} "
                 "for every laminar theta",
-                "F~_theta = F^theta  <=>  Psi_theta = F^theta, where "
-                "Psi_theta(T) := sup{F^theta(a)^{1/n} : a in T_theta, "
-                "a <= T^{x n}} is the T_theta test-class quantity",
+                "Proved: Psi_theta := sup{F^theta(a)^{1/n}: a in T_theta, a<=T^{xn}} "
+                "satisfies Psi_theta <= F~_theta <= F^theta; (star) implies Psi=F^theta hence F~=F^theta; "
+                "the equivalence F~=F^theta <=> Psi=F^theta <=> (star) is NOT proved (audit D3)",
             ],
         },
     }
@@ -468,7 +463,7 @@ def theta_robust_subsemiring() -> Dict:
             ),
             "closure_proof": (
                 "F^theta multiplicative and additive (VZ26 Thm 6.8 / Thm 1.9), "
-                "F_theta supermultiplicative and superadditive with "
+                "F_theta supermultiplicative and E_theta direct-sum-superadditive with "
                 "F_theta <= F^theta; so A,B in T_theta forces equality for "
                 "A (x) B and A (+) B; <r>_k in T_theta since F_theta(<r>_k) = "
                 "r = F^theta(<r>_k)"
@@ -830,7 +825,7 @@ def support_functionals_relation() -> Dict:
                 "source": "ALP26 Section 8.5 (quoting STR91)",
             },
             "upper_support_functional": {
-                "theorem": "zeta^theta = F^theta for complex tensors (SDW26 "
+                "theorem": "singleton theta: zeta^theta=F_theta (SDW26 Thm1.1); general laminar theta: F^theta spectral (VZ26 Thm6.8) and zeta^theta = F^theta only in the singleton cited range ("
                            "Thm 1.1)",
                 "consequence": (
                     "for non-crossing (laminar) theta, zeta^theta = F^theta is "

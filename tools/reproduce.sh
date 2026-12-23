@@ -360,6 +360,11 @@ python3 -m experiments.round17_ftilde_axioms.run_all >/tmp/causal_fabric_round17
 python3 -m experiments.round17_k4_subrank.run_all >/tmp/causal_fabric_round17_k4_subrank.log
 python3 -m experiments.round17_ftilde_status.run_all >/tmp/causal_fabric_round17_ftilde_status.log
 python3 -m experiments.round17_oa_subrank.run_all >/tmp/causal_fabric_round17_oa_subrank.log
+python3 -m experiments.round17_tcsf.run_all >/tmp/causal_fabric_round17_tcsf.log
+python3 -m experiments.round17_coherent.run_all >/tmp/causal_fabric_round17_coherent.log
+python3 -m experiments.round17_pauli.run_all >/tmp/causal_fabric_round17_pauli.log
+python3 -m experiments.round17_balcon.run_all >/tmp/causal_fabric_round17_balcon.log
+python3 -m experiments.round17_tcsf_audit.run_all >/tmp/causal_fabric_round17_tcsf_audit.log
 CMDS
   run_batch <<'CMDS'
 python3 -m experiments.round17_adv.run_all >/tmp/causal_fabric_round17_adv.log

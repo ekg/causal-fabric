@@ -37,7 +37,7 @@ Kleinberg/KSS/CVZ/CVZ_GRAPH/VC17/VZ26/Strassen/CGZ/ALP/BCFLN/SDW/Alman-Li/
 Shitov or committed Round-17 lanes is claimed.
 
 **Conditionality banner.** The tri-colored/Kleinberg bound is an external
-premiss under independent verification in the sibling lane `round17_tcsf`.
+premiss independently reproduced in the merged sibling lane `round17_tcsf` and verified in `round17_tcsf_audit`; the cited external theorem remains an explicit hypothesis.
 This lane does **not** claim it as proved from a hint. It (i) proves from
 primary definitions the exact combinatorial equivalence
 `Q_M(T^{⊗n}) = tcsf(F_2^{2n})`, (ii) cites Kleinberg
@@ -261,8 +261,9 @@ and all coefficients are `±1`, Theorem 1 applies to all three.
   `> C(m, floor(m/3)) · 2^{-sqrt(16m/3)}`.
 
 The abstract and full PDF were fetched and read (ids above). This lane
-does **not** reprove the theorem; a sibling lane `round17_tcsf`
-independently verifies the premiss. Status: **conditional** on
+does **not** reprove the theorem; the merged sibling lane `round17_tcsf`
+independently reproduces the premiss and `round17_tcsf_audit` verifies it;
+the derivation remains conditional on the cited external theorem. Status: **conditional** on
 Kleinberg's theorem.
 
 ### 4.2 Conditional Theorem 2 — asymptotic monomial subrank
@@ -480,8 +481,9 @@ separation advances; all such questions remain open.
 
 1. **Conditional premiss.** All lower endpoints `(729/16)^{1/3}`,
    `Q~_M(T)`, `Q~(P4) ≥ 3/2^{2/3}` and `Q~_M(A_trivial)` depend on
-   Kleinberg arXiv:1605.08416v1 and are pending independent verification
-   by sibling lane `round17_tcsf`. Without the premiss only the committed
+   Kleinberg arXiv:1605.08416v1, independently reproduced in `round17_tcsf`
+   and audited in `round17_tcsf_audit`; the bounds remain conditional on the
+   cited external theorem. Without the premiss only the committed
    `[sqrt(6),4]` bounds and finite box certificates remain.
 2. **Monomial vs coherent gap.** The improvement equals the asymptotic
    monomial subrank exactly; whether general (non-monomial) local maps
@@ -621,5 +623,6 @@ separation advances; all such questions remain open.
 Bounded exact computations are finite certificates only and never promote
 a finite check to an asymptotic theorem; every asymptotic claim is either
 proved symbolically in these notes or cited with exact version/theorem
-number, and Kleinberg-dependent bounds are explicitly conditional pending
-the sibling `round17_tcsf` audit.
+number, and Kleinberg-dependent bounds remain explicitly conditional on the cited
+external theorem, independently reproduced in `round17_tcsf` and audited in
+`round17_tcsf_audit`.

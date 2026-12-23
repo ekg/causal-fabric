@@ -267,6 +267,10 @@ ID_PREFIX = {
     "experiments/round17_oa_subrank/claims.tsv": "R17OASUB-",
     "experiments/round17_ftilde_status/claims.tsv": "R17FSTAT-",
     "experiments/round17_wave8_audit/claims.tsv": "R17W8AUD-",
+    "experiments/round17_tcsf/claims.tsv": "R17TCSF-",
+    "experiments/round17_coherent/claims.tsv": "R17COHER-",
+    "experiments/round17_pauli/claims.tsv": "R17PAULI-",
+    "experiments/round17_tcsf_audit/claims.tsv": "R17TCSFA-",
 }
 
 LEDGERS = [
@@ -530,6 +534,10 @@ LEDGERS = [
     "experiments/round17_oa_subrank/claims.tsv",
     "experiments/round17_ftilde_status/claims.tsv",
     "experiments/round17_wave8_audit/claims.tsv",
+    "experiments/round17_tcsf/claims.tsv",
+    "experiments/round17_coherent/claims.tsv",
+    "experiments/round17_pauli/claims.tsv",
+    "experiments/round17_tcsf_audit/claims.tsv",
 ]
 
 

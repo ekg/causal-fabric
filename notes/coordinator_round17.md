@@ -1,0 +1,108 @@
+# Round-17 coordinator notes (`my00tti9-z7em1j`)
+
+Goal: establish whether the complete labeled bipartition singular-value
+spectral profile `B(T)` determines geometric tensor prices; construct rigorous
+counterexamples or determination theorems; eliminate local-filtering artifacts
+via balanced/intrinsic/filtered-region formulations; use CA spacetime as exact
+laboratory; complete/correct Round 16 first.
+
+## Status
+
+- Round-16 checkpoint `a8c74b1` (2,524 tests, Lake 61 jobs, 70 Round-16
+  manifest hashes, 3,274 claims / 209 Round-16).
+- Round-17 scaffolding committed at `88b3067`: `ROUND17_BRIEF.md`,
+  `LANE_BOARD_ROUND17.md`, claim prefixes (`R17*`), `verify_round17`,
+  `reproduce.sh --full` Round-17 waves, project agent `round17-worker`.
+- `web_search` availability verified at startup for background
+  `round17-worker`: `web_search`, `fetch_content`, `get_search_content`,
+  `source_check` all available; test query on tensor-geometry asymptotic
+  spectrum returned 5 sources with stored content (`my00vkk4vwtump`).
+- Wave 1 dispatched in isolated worktrees (workflow
+  `f0c5fd58-d1bf-441b-ab59-d34234dfcf7e`): `foundations`, `diagonal`,
+  `balanced`, `cw`, `stabilizer`, `isospectral`, `functionals`, `inverse`,
+  `ca`, `source`. Wave 2 prompts prepared (`lean17`, `adv`, `spec_adv`) to run
+  after Wave-1 merge/reconciliation.
+
+## Coordinator mathematical checks (to be reconciled with lanes)
+
+### Conjecture F proposed proof — provisional verification
+
+- For `T=conv{0,u,v}`, `T+(-T)` equals (up to translation by `-u`)
+  `[0,u]+[0,v]+[0,u-v]`: for linear coordinates `a=u·x,b=v·x,c=(u-v)·x=a-b`,
+  `max(0,±a,±b,±c) = max(|a|,|b|,|a-b|) = (|a|+|b|+|a-b|)/2`, while
+  `max(0,a)+max(0,b)+max(0,a-b)-a = (|a|+|b|+|a-b|)/2`; hence translation
+  invariance + Minkowski additivity + segment law give
+  `f(T)+f(-T)=f(T+(-T))=|u|+|v|+|v-u|=perimeter(T)`.
+- Triangle upper bound on `T` and `-T` gives both ≤ half perimeter and sum
+  equals perimeter, forcing equality for every triangle.
+- Convex-union support identity: for convex `K=A∪B` with nonempty convex
+  `D=A∩B`, `h_A+h_B=h_K+h_D` (proof: `h_{A+B}=h_A+h_B`; let
+  `x_A,x_B` maximize `u` on `A,B`; if `h_A≤h_B`, segment `[x_A,x_B]⊂K`
+  meets `D` at a point with support equal to `h_A`, and `h_D≤h_A`, giving
+  `h_D=h_A=min(h_A,h_B)`); hence `A+B=K+D` and
+  `f(K)=f(A)+f(B)-f(D)`.
+- Triangulation induction yields `f(K)=perimeter(K)/2` for every convex
+  polygon; monotonicity (plus Minkowski additivity/segment law) implies
+  Lipschitz/Hausdorff continuity and squeezes `f` on arbitrary convex bodies
+  between inscribed/circumscribed polygons, yielding `f=W_2` in the plane.
+- **Higher-dimensional provisional route:** planar-subspace restriction gives
+  `f=W` on every planar convex body in every 2-plane. For general `n`,
+  continuity+Minkowski additivity gives a signed Radon measure `μ` on
+  `S^{n-1}` with `f(K)=∫h_K dμ`; vanishing of `g=f-W` on all planar bodies
+  implies every 2-plane pushforward of `μ` annihilates all support functions
+  (which span a dense subspace of continuous functions), hence is zero; the
+  Fourier slice theorem over all planes forces `μ=0`, so `f=W` in every
+  dimension under continuity (and monotonicity supplies continuity). Need
+  lanes to check the support-function-span density and exact weakest
+  hypotheses; analytic/existence steps separate from Lean finite core.
+
+### Corrected readings
+
+- `d=25` is the first integer satisfying the *sufficient inequality*
+  `d^3>27(d-1)^2`; it is not proved to be the actual tensor-price separation
+  threshold. Actual threshold in `[?,25]`, with `d=3` open (all normalized
+  bipartite spectra coincide there). Must correct all Round-16
+  claims/report/spec/ledgers.
+- `U_2` normalized squared Schmidt spectrum `(1/3,2/3)`, entropy
+  `-1/3 log2(1/3) - 2/3 log2(2/3) ≈ 0.918295834` bits < 1 bit for `Y_2`;
+  uniform maximizes entropy at fixed dimension.
+- Functional classification: need exact hypotheses for signed Radon
+  representation (continuity/Lipschitz/homogeneity/additivity/segment law/
+  translation invariance); avoid silently equating arbitrary continuous
+  Minkowski-additive with monotone/support-function-span Lipschitz classes.
+
+### Weighted diagonal construction and balanced observation
+
+- `D_d=√(d-1)|000>+√2 Σ_{j=1}^{d-1}|jjj>` has all three one-party Gram
+  matrices `diag(d-1,2,…,2)` normalized by `3(d-1)`, identical to `U_d`; for
+  3 parties complete labeled bipartition spectra are exactly single-party
+  Gram spectra, so `B(D_d)=B(U_d)` for all `d≥2`.
+- `D_d=(A⊗A⊗A)Y_d` with diagonal `A=diag((d-1)^{1/6}, 2^{1/6},…)` over C
+  (literal cube-root check), so `D_d` and `Y_d` are locally `GL`-equivalent;
+  restriction-monotone prices satisfy `P(D_d)=P(Y_d)`. Combined with Round-16
+  Euclidean upper-bound certificate gives conditional `P_E(D_d)>P_E(U_d)` for
+  `d≥25`; actual threshold open. This resolves the *literal* full-spectrum
+  question relative to the conditional Euclidean framework, but uses the
+  local-filtering loophole (ordinary Schmidt spectra are `LU`-invariant, not
+  `GL`-invariant, while prices are `GL`-invariant).
+- **Balanced `d=3` observation (coordinator candidate):** `Y_3` and `U_3` are
+  both balanced (`ρ_i=I_3/3`) and have identical complete bipartition spectra
+  (all cuts single-party vs rest). `Y_3` has tensor rank 3 (diagonal
+  lower bound flattening rank 3 + 3-term expression); `U_3=cw_2` has known
+  tensor rank `q+2=4` (must be independently proven/verified). Hence a
+  balanced pair with identical complete bipartition spectra and different
+  tensor rank/restriction orbit exists already at `d=3` (Level I intrinsic
+  structural separation), without local-filtering loophole; geometric-price
+  separation at d=3 remains open. Reconcile with `cw`, `balanced`, `diagonal`,
+  `adv`.
+
+## Integration plan
+
+- Merge Wave-1 branches (owned paths disjoint), reconcile any conflicting
+  claims; refresh claims/manifests; apply Round-16 corrections in main and
+  refresh provenance for lanes that hashed Round-16 files.
+- Launch Wave-2 Lean, adversarial and spec audits; repair findings; add
+  `Round17` Lake target if feasible and build.
+- Write `report_round17.md`, GOAL_SPEC G12, docs/status/README, standalone
+  manuscript if a result survives; run `bash tools/reproduce.sh --quick`,
+  commit/push clean, update tasks and goal.

@@ -1,0 +1,6420 @@
+{
+  "check_count": 90,
+  "check_failures": 0,
+  "checks": [
+    {
+      "detail": "trace of one-party Gram = (d-1)+2(d-1) = 3(d-1)",
+      "name": "symbolic:trace_identity",
+      "ok": true
+    },
+    {
+      "detail": "(d-1)/(3(d-1)) = 1/3",
+      "name": "symbolic:eigen_1_over_3",
+      "ok": true
+    },
+    {
+      "detail": "1/3 + (d-1)*2/(3(d-1)) = 1",
+      "name": "symbolic:normalization_sum_one",
+      "ok": true
+    },
+    {
+      "detail": "multiplicity = d-1",
+      "name": "symbolic:multiplicity_d_minus_1",
+      "ok": true
+    },
+    {
+      "detail": "both multisets {1/3 (x1), 2/(3(d-1)) (x(d-1))}",
+      "name": "symbolic:B_U_equals_B_D_symbolic",
+      "ok": true
+    },
+    {
+      "detail": "flat spectrum 1/d multiplicity d",
+      "name": "symbolic:B_Y_flat",
+      "ok": true
+    },
+    {
+      "detail": "1/3 - 1/d = (d-3)/(3d); 2/(3(d-1)) - 1/d = (3-d)/(3d(d-1))",
+      "name": "symbolic:B_Y_differs_for_d_ne_3",
+      "ok": true
+    },
+    {
+      "detail": "at d=3: 1/3 and 2/(3*2)=1/3, multiplicity 1+2=3",
+      "name": "symbolic:B_Y_equals_B_U_at_d_3",
+      "ok": true
+    },
+    {
+      "detail": "g(d)=d^3-27d^2+54d-27",
+      "name": "symbolic:g_polynomial",
+      "ok": true
+    },
+    {
+      "detail": "g(d+1)-g(d)=3d^2-51d+28",
+      "name": "symbolic:delta_polynomial",
+      "ok": true
+    },
+    {
+      "detail": "Delta(d+1)-Delta(d)=6d-48>0 for d>=9",
+      "name": "symbolic:delta_second_difference",
+      "ok": true
+    },
+    {
+      "detail": "g'(x)=3x^2-54x+54=3((x-9)^2-63)",
+      "name": "symbolic:derivative_polynomial",
+      "ok": true
+    },
+    {
+      "detail": "row norms squared: d-1 (row 0), 2 (rows j>=1)",
+      "name": "symbolic:row_norm_symbolic",
+      "ok": true
+    },
+    {
+      "detail": "all party Grams diag(d-1,2,..,2) (U,D) / I_d (Y); party spectra equal",
+      "name": "tiny:2:grams_diag",
+      "ok": true
+    },
+    {
+      "detail": "B(U_d)=B(D_d) on all three labeled cuts",
+      "name": "tiny:2:profile_equality",
+      "ok": true
+    },
+    {
+      "detail": "B(U_d)=B(Y_d) iff d=3",
+      "name": "tiny:2:U_equals_Y_iff_d3",
+      "ok": true
+    },
+    {
+      "detail": "all flattening ranks equal d across all labeled cuts",
+      "name": "tiny:2:flattening_ranks",
+      "ok": true
+    },
+    {
+      "detail": "flattening M M^dagger equals one-party Gram exactly",
+      "name": "tiny:2:row_gram_equals_gram",
+      "ok": true
+    },
+    {
+      "detail": "flat uniform spectrum (balanced) iff d=3",
+      "name": "tiny:2:balanced_iff_d3",
+      "ok": true
+    },
+    {
+      "detail": "U_d,D_d squared norm 3(d-1); Y_d squared norm d",
+      "name": "tiny:2:norms",
+      "ok": true
+    },
+    {
+      "detail": "all party Grams diag(d-1,2,..,2) (U,D) / I_d (Y); party spectra equal",
+      "name": "tiny:3:grams_diag",
+      "ok": true
+    },
+    {
+      "detail": "B(U_d)=B(D_d) on all three labeled cuts",
+      "name": "tiny:3:profile_equality",
+      "ok": true
+    },
+    {
+      "detail": "B(U_d)=B(Y_d) iff d=3",
+      "name": "tiny:3:U_equals_Y_iff_d3",
+      "ok": true
+    },
+    {
+      "detail": "all flattening ranks equal d across all labeled cuts",
+      "name": "tiny:3:flattening_ranks",
+      "ok": true
+    },
+    {
+      "detail": "flattening M M^dagger equals one-party Gram exactly",
+      "name": "tiny:3:row_gram_equals_gram",
+      "ok": true
+    },
+    {
+      "detail": "flat uniform spectrum (balanced) iff d=3",
+      "name": "tiny:3:balanced_iff_d3",
+      "ok": true
+    },
+    {
+      "detail": "U_d,D_d squared norm 3(d-1); Y_d squared norm d",
+      "name": "tiny:3:norms",
+      "ok": true
+    },
+    {
+      "detail": "all party Grams diag(d-1,2,..,2) (U,D) / I_d (Y); party spectra equal",
+      "name": "tiny:4:grams_diag",
+      "ok": true
+    },
+    {
+      "detail": "B(U_d)=B(D_d) on all three labeled cuts",
+      "name": "tiny:4:profile_equality",
+      "ok": true
+    },
+    {
+      "detail": "B(U_d)=B(Y_d) iff d=3",
+      "name": "tiny:4:U_equals_Y_iff_d3",
+      "ok": true
+    },
+    {
+      "detail": "all flattening ranks equal d across all labeled cuts",
+      "name": "tiny:4:flattening_ranks",
+      "ok": true
+    },
+    {
+      "detail": "flattening M M^dagger equals one-party Gram exactly",
+      "name": "tiny:4:row_gram_equals_gram",
+      "ok": true
+    },
+    {
+      "detail": "flat uniform spectrum (balanced) iff d=3",
+      "name": "tiny:4:balanced_iff_d3",
+      "ok": true
+    },
+    {
+      "detail": "U_d,D_d squared norm 3(d-1); Y_d squared norm d",
+      "name": "tiny:4:norms",
+      "ok": true
+    },
+    {
+      "detail": "all party Grams diag(d-1,2,..,2) (U,D) / I_d (Y); party spectra equal",
+      "name": "tiny:5:grams_diag",
+      "ok": true
+    },
+    {
+      "detail": "B(U_d)=B(D_d) on all three labeled cuts",
+      "name": "tiny:5:profile_equality",
+      "ok": true
+    },
+    {
+      "detail": "B(U_d)=B(Y_d) iff d=3",
+      "name": "tiny:5:U_equals_Y_iff_d3",
+      "ok": true
+    },
+    {
+      "detail": "all flattening ranks equal d across all labeled cuts",
+      "name": "tiny:5:flattening_ranks",
+      "ok": true
+    },
+    {
+      "detail": "flattening M M^dagger equals one-party Gram exactly",
+      "name": "tiny:5:row_gram_equals_gram",
+      "ok": true
+    },
+    {
+      "detail": "flat uniform spectrum (balanced) iff d=3",
+      "name": "tiny:5:balanced_iff_d3",
+      "ok": true
+    },
+    {
+      "detail": "U_d,D_d squared norm 3(d-1); Y_d squared norm d",
+      "name": "tiny:5:norms",
+      "ok": true
+    },
+    {
+      "detail": "all party Grams diag(d-1,2,..,2) (U,D) / I_d (Y); party spectra equal",
+      "name": "tiny:25:grams_diag",
+      "ok": true
+    },
+    {
+      "detail": "B(U_d)=B(D_d) on all three labeled cuts",
+      "name": "tiny:25:profile_equality",
+      "ok": true
+    },
+    {
+      "detail": "B(U_d)=B(Y_d) iff d=3",
+      "name": "tiny:25:U_equals_Y_iff_d3",
+      "ok": true
+    },
+    {
+      "detail": "all flattening ranks equal d across all labeled cuts",
+      "name": "tiny:25:flattening_ranks",
+      "ok": true
+    },
+    {
+      "detail": "flattening M M^dagger equals one-party Gram exactly",
+      "name": "tiny:25:row_gram_equals_gram",
+      "ok": true
+    },
+    {
+      "detail": "flat uniform spectrum (balanced) iff d=3",
+      "name": "tiny:25:balanced_iff_d3",
+      "ok": true
+    },
+    {
+      "detail": "U_d,D_d squared norm 3(d-1); Y_d squared norm d",
+      "name": "tiny:25:norms",
+      "ok": true
+    },
+    {
+      "detail": "D=(L(x)I(x)I)Y and Y=(L^{-1}(x)I(x)I)D, det L^2=(d-1)2^{d-1}",
+      "name": "gl:2:equivalence",
+      "ok": true
+    },
+    {
+      "detail": "D=(L(x)I(x)I)Y and Y=(L^{-1}(x)I(x)I)D, det L^2=(d-1)2^{d-1}",
+      "name": "gl:3:equivalence",
+      "ok": true
+    },
+    {
+      "detail": "D=(L(x)I(x)I)Y and Y=(L^{-1}(x)I(x)I)D, det L^2=(d-1)2^{d-1}",
+      "name": "gl:4:equivalence",
+      "ok": true
+    },
+    {
+      "detail": "D=(L(x)I(x)I)Y and Y=(L^{-1}(x)I(x)I)D, det L^2=(d-1)2^{d-1}",
+      "name": "gl:5:equivalence",
+      "ok": true
+    },
+    {
+      "detail": "D=(L(x)I(x)I)Y and Y=(L^{-1}(x)I(x)I)D, det L^2=(d-1)2^{d-1}",
+      "name": "gl:25:equivalence",
+      "ok": true
+    },
+    {
+      "detail": "slice space structure and generic rank d verified",
+      "name": "nonequiv:2:slice_structure",
+      "ok": true
+    },
+    {
+      "detail": "slice space structure and generic rank d verified",
+      "name": "nonequiv:3:slice_structure",
+      "ok": true
+    },
+    {
+      "detail": "no rank-1 element in A-slice space for d>=3",
+      "name": "nonequiv:3:no_rank1",
+      "ok": true
+    },
+    {
+      "detail": "slice space structure and generic rank d verified",
+      "name": "nonequiv:4:slice_structure",
+      "ok": true
+    },
+    {
+      "detail": "no rank-1 element in A-slice space for d>=3",
+      "name": "nonequiv:4:no_rank1",
+      "ok": true
+    },
+    {
+      "detail": "slice space structure and generic rank d verified",
+      "name": "nonequiv:5:slice_structure",
+      "ok": true
+    },
+    {
+      "detail": "no rank-1 element in A-slice space for d>=3",
+      "name": "nonequiv:5:no_rank1",
+      "ok": true
+    },
+    {
+      "detail": "slice space structure and generic rank d verified",
+      "name": "nonequiv:25:slice_structure",
+      "ok": true
+    },
+    {
+      "detail": "no rank-1 element in A-slice space for d>=3",
+      "name": "nonequiv:25:no_rank1",
+      "ok": true
+    },
+    {
+      "detail": "{'AB': '1', 'BC': '1', 'CA': '1'}",
+      "name": "price:equilateral_unit_squared_distances",
+      "ok": true
+    },
+    {
+      "detail": "(1/2)log2(108) = (3/2)log2(3) + 1 exactly",
+      "name": "price:d3_upper_identity",
+      "ok": true
+    },
+    {
+      "detail": "lower < target for all tiny d",
+      "name": "price:bound_table_consistent",
+      "ok": true
+    },
+    {
+      "detail": "1 < (3/2)log2 3 < (1/2)log2 108 = (3/2)log2 3 + 1",
+      "name": "price:d3_interval_open",
+      "ok": true
+    },
+    {
+      "detail": "q=4 collinear-like and q=8 rational placements satisfy sum>=3q^(2/3)",
+      "name": "price:jensen_sample_inequalities",
+      "ok": true
+    },
+    {
+      "detail": "exponents sum to 2; equal 2/3 iff x=y=z equilateral",
+      "name": "price:jensen_equality_case",
+      "ok": true
+    },
+    {
+      "detail": "any equilateral side a>0: H_Y=(3a/2)log2 d; H_U upper=(a/2)log2(27(d-1)^2); threshold d^3>27(d-1)^2 independent of a>0",
+      "name": "price:scale_invariance",
+      "ok": true
+    },
+    {
+      "detail": "coefficient of eps^1 in (e0+eps e1)^3 is |100>+|010>+|001>; rank<=2 for eps!=0, so border rank(W_3)<=2 and F_S(U_2)<=2",
+      "name": "price:W3_border_rank_2_degeneration",
+      "ok": true
+    },
+    {
+      "detail": "local X^{otimes 3} maps U_2 to |100>+|010>+|001> (W-state class)",
+      "name": "price:U2_local_X_equals_W3_complement",
+      "ok": true
+    },
+    {
+      "detail": "diag(2,1) on A maps (1/2,1/2) to (4/5,1/5)",
+      "name": "filter:nonunitary_changes_spectrum",
+      "ok": true
+    },
+    {
+      "detail": "Q in SO(2,Q) preserves Gram spectrum",
+      "name": "filter:orthogonal_preserves_spectrum",
+      "ok": true
+    },
+    {
+      "detail": "U_d, D_d balanced iff d=3",
+      "name": "filter:balanced_iff_d3",
+      "ok": true
+    },
+    {
+      "detail": "for positive rational p, T_p=(diag(sqrt(p))(x)I(x)I)Y_d has B(T_p)=(p,p,p)",
+      "name": "shape:diagonal_filter_realizes_equal_triples",
+      "ok": true
+    },
+    {
+      "detail": "D_d corresponds to p=(1/3, 2/(3(d-1)) repeated d-1), strictly positive",
+      "name": "shape:D_d_p_vector",
+      "ok": true
+    },
+    {
+      "detail": "exact rational d=2 GL-orbit tensor with spectra (37/50,13/50), (9/10,1/10), (4/5,1/5)",
+      "name": "shape:unequal_labeled_spectra_witness",
+      "ok": true
+    },
+    {
+      "detail": "p_j=1/d for all j forces all sqrt(p_j) equal, so T_p is a nonzero scalar multiple of Y_d (no nontrivial balanced diagonal-orbit filter)",
+      "name": "shape:diagonal_flat_forces_scalar",
+      "ok": true
+    },
+    {
+      "detail": "F_S(T)<=R(T), F_S(T)<=border_rank(T), border_rank(U_d)>=flattening rank d=F_S(Y_d); therefore no rank/border-rank/closure upper bound can ever certify strict separation F_S(U_d)<d for any d",
+      "name": "thresh:integer_bound_obstruction",
+      "ok": true
+    },
+    {
+      "detail": "M(1,ones)=[[0,1^T],[1,I]] has det -(d-1), rank d for all tested d",
+      "name": "thresh:generic_slice_rank_d",
+      "ok": true
+    },
+    {
+      "detail": "symmetric necessary-constraint tuples can beat d only for d>=23 (q0=0, q=d-2); first at d=23",
+      "name": "thresh:symmetric_constraint_threshold",
+      "ok": true
+    },
+    {
+      "detail": "3(d-1)^{2/3} < d iff 27(d-1)^2 < d^3, first d=25",
+      "name": "thresh:threshold_q_d_minus_1",
+      "ok": true
+    },
+    {
+      "detail": "3(d-2)^{2/3} < d iff 27(d-2)^2 < d^3, first d=23",
+      "name": "thresh:threshold_q_d_minus_2",
+      "ok": true
+    },
+    {
+      "detail": "h(22)=-152<0<h(23)=260",
+      "name": "thresh:slice_polynomial_values",
+      "ok": true
+    },
+    {
+      "detail": "B(U^{t})=B(D^{t}) and flattening rank d^t",
+      "name": "powers:2_2",
+      "ok": true
+    },
+    {
+      "detail": "B(U^{t})=B(D^{t}) and flattening rank d^t",
+      "name": "powers:2_3",
+      "ok": true
+    },
+    {
+      "detail": "B(U^{t})=B(D^{t}) and flattening rank d^t",
+      "name": "powers:3_2",
+      "ok": true
+    },
+    {
+      "detail": "B(U^{t})=B(D^{t}) and flattening rank d^t",
+      "name": "powers:4_2",
+      "ok": true
+    },
+    {
+      "detail": "(25^3)^t > (27*24^2)^t for t=1..3",
+      "name": "powers:d25_inequalities",
+      "ok": true
+    },
+    {
+      "detail": "Euclidean Thm 1.1 marked unverified/conditional",
+      "name": "hypotheses:source_conditional_marked",
+      "ok": true
+    }
+  ],
+  "evidence_conventions": {
+    "exact_arithmetic": "int, Fraction, multiquadratic radical field; log inequalities decided by exact integer powers",
+    "no_floating_point": true,
+    "source_conditionality": "Euclidean Thm 1.1 (thm:main) and its spectral-flat/CAT(0)/flat-law/Hilbert extension architecture are unverified source preprints; all price-separation claims are conditional on them. Algebraic/spectral/order-theoretic statements are unconditional.",
+    "status_labels": [
+      "proved",
+      "independently reproduced",
+      "numerically supported",
+      "conjectural",
+      "refuted"
+    ]
+  },
+  "gl_equivalence": {
+    "2": {
+      "L_Y_equals_D": true,
+      "L_diagonal_entries": [
+        "sqrt(1)",
+        "sqrt(2)"
+      ],
+      "L_inv_D_equals_Y": true,
+      "L_inverse_diagonal_entries": [
+        "sqrt(1)/1",
+        "sqrt(2)/2"
+      ],
+      "L_invertible": true,
+      "L_invertible_det_squared": "2",
+      "field": "C (also R; positive diagonal entries)",
+      "inverse_products_all_one": true,
+      "mutual_restriction": true,
+      "price_invariance_statement": "every restriction-monotone price P satisfies P(D_d)=P(Y_d) (unconditional order-theoretic consequence of mutual restriction)"
+    },
+    "25": {
+      "L_Y_equals_D": true,
+      "L_diagonal_entries": [
+        "sqrt(24)",
+        "sqrt(2)",
+        "sqrt(2)",
+        "sqrt(2)",
+        "sqrt(2)",
+        "sqrt(2)",
+        "sqrt(2)",
+        "sqrt(2)",
+        "sqrt(2)",
+        "sqrt(2)",
+        "sqrt(2)",
+        "sqrt(2)",
+        "sqrt(2)",
+        "sqrt(2)",
+        "sqrt(2)",
+        "sqrt(2)",
+        "sqrt(2)",
+        "sqrt(2)",
+        "sqrt(2)",
+        "sqrt(2)",
+        "sqrt(2)",
+        "sqrt(2)",
+        "sqrt(2)",
+        "sqrt(2)",
+        "sqrt(2)"
+      ],
+      "L_inv_D_equals_Y": true,
+      "L_inverse_diagonal_entries": [
+        "sqrt(24)/24",
+        "sqrt(2)/2",
+        "sqrt(2)/2",
+        "sqrt(2)/2",
+        "sqrt(2)/2",
+        "sqrt(2)/2",
+        "sqrt(2)/2",
+        "sqrt(2)/2",
+        "sqrt(2)/2",
+        "sqrt(2)/2",
+        "sqrt(2)/2",
+        "sqrt(2)/2",
+        "sqrt(2)/2",
+        "sqrt(2)/2",
+        "sqrt(2)/2",
+        "sqrt(2)/2",
+        "sqrt(2)/2",
+        "sqrt(2)/2",
+        "sqrt(2)/2",
+        "sqrt(2)/2",
+        "sqrt(2)/2",
+        "sqrt(2)/2",
+        "sqrt(2)/2",
+        "sqrt(2)/2",
+        "sqrt(2)/2"
+      ],
+      "L_invertible": true,
+      "L_invertible_det_squared": "402653184",
+      "field": "C (also R; positive diagonal entries)",
+      "inverse_products_all_one": true,
+      "mutual_restriction": true,
+      "price_invariance_statement": "every restriction-monotone price P satisfies P(D_d)=P(Y_d) (unconditional order-theoretic consequence of mutual restriction)"
+    },
+    "3": {
+      "L_Y_equals_D": true,
+      "L_diagonal_entries": [
+        "sqrt(2)",
+        "sqrt(2)",
+        "sqrt(2)"
+      ],
+      "L_inv_D_equals_Y": true,
+      "L_inverse_diagonal_entries": [
+        "sqrt(2)/2",
+        "sqrt(2)/2",
+        "sqrt(2)/2"
+      ],
+      "L_invertible": true,
+      "L_invertible_det_squared": "8",
+      "field": "C (also R; positive diagonal entries)",
+      "inverse_products_all_one": true,
+      "mutual_restriction": true,
+      "price_invariance_statement": "every restriction-monotone price P satisfies P(D_d)=P(Y_d) (unconditional order-theoretic consequence of mutual restriction)"
+    },
+    "4": {
+      "L_Y_equals_D": true,
+      "L_diagonal_entries": [
+        "sqrt(3)",
+        "sqrt(2)",
+        "sqrt(2)",
+        "sqrt(2)"
+      ],
+      "L_inv_D_equals_Y": true,
+      "L_inverse_diagonal_entries": [
+        "sqrt(3)/3",
+        "sqrt(2)/2",
+        "sqrt(2)/2",
+        "sqrt(2)/2"
+      ],
+      "L_invertible": true,
+      "L_invertible_det_squared": "24",
+      "field": "C (also R; positive diagonal entries)",
+      "inverse_products_all_one": true,
+      "mutual_restriction": true,
+      "price_invariance_statement": "every restriction-monotone price P satisfies P(D_d)=P(Y_d) (unconditional order-theoretic consequence of mutual restriction)"
+    },
+    "5": {
+      "L_Y_equals_D": true,
+      "L_diagonal_entries": [
+        "sqrt(4)",
+        "sqrt(2)",
+        "sqrt(2)",
+        "sqrt(2)",
+        "sqrt(2)"
+      ],
+      "L_inv_D_equals_Y": true,
+      "L_inverse_diagonal_entries": [
+        "sqrt(4)/4",
+        "sqrt(2)/2",
+        "sqrt(2)/2",
+        "sqrt(2)/2",
+        "sqrt(2)/2"
+      ],
+      "L_invertible": true,
+      "L_invertible_det_squared": "64",
+      "field": "C (also R; positive diagonal entries)",
+      "inverse_products_all_one": true,
+      "mutual_restriction": true,
+      "price_invariance_statement": "every restriction-monotone price P satisfies P(D_d)=P(Y_d) (unconditional order-theoretic consequence of mutual restriction)"
+    }
+  },
+  "hypotheses_audit": {
+    "existence_and_conditionality": {
+      "conditional_results": [
+        "existence of H_E and of the Euclidean spectral point F_S",
+        "H_E(D_d)=H_E(Y_d)=(3/2)log2 d",
+        "H_E(U_d) <= (1/2)log2(27(d-1)^2) and strict separation for all d>=25",
+        "F_S(U_2)<=2 border bound; F_S(U_d) <= R(U_d) closure bounds"
+      ],
+      "ordinary_sum_status": "derived from spectral-point monotonicity + direct-sum additivity: sum_i T_i <= direct_sum_i T_i",
+      "source_theorem": "Euclidean Theorem 1.1 (thm:main), https://mathcommunity.github.io/oai-math-revised/papers/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf (revised Dec 10 2026, 87 pp.); depends on Thm 1.2 spectral flats, Thm 4.3 CAT(0), Thm 5.3 flat law, Thm 6.1 Hilbert extension",
+      "unconditional_results": [
+        "Gram matrices diag(d-1,2,...,2), B(U_d)=B(D_d) all d>=2",
+        "B(Y_d)=B(U_d) iff d=3",
+        "GL equivalence D_d <-> Y_d; GL non-equivalence U_d vs Y_d; R(U_d)>=d+1",
+        "price invariance P(D_d)=P(Y_d) for every restriction-monotone P",
+        "d^3>27(d-1)^2 iff d>=25; equilateral Jensen optimality",
+        "slice-space lemma; spectrum-shape equal-triple universality; d=2 border-rank degeneration identity"
+      ],
+      "verification_status": "UNVERIFIED preprint; source audit 2026-12-23 found no independent verification; Lean docs 379 only formalize finite-dimensional convex CAT(0) chart mean-width law and explicitly state the infinite-dimensional Hilbert extension is unformalized; mathcommunity warns Lean statements unchecked against paper claims"
+    },
+    "field": {
+      "Q_nuance": "over Q, D_d is not rational unless d-1 and 2 are squares; the rational matched-spectrum pair is B(Y_3)=B(U_3) at d=3 (both flat 1/3, all entries rational).",
+      "declared": "C (also R) for D_d and the diagonal GL filters; U_d, Y_d in Q^{d^3} subset C^{d^3}.",
+      "sign_convention": "all amplitudes real; Gram matrices real symmetric; complex conjugation trivial in exact checks."
+    },
+    "placement": {
+      "declared": "three distinct sites in Euclidean plane R^2; equilateral unit triangle A=(0,0), B=(1,0), C=(1/2,sqrt(3)/2); pairwise squared distances 1; W({A,B,C})=3/2, W({B,C})=1.",
+      "general_3point": "any Euclidean 3-point placement has W=(x+y+z)/2; equilateral minimizes the ordinary-sum bound by Jensen; any equilateral side a>0 gives identical threshold.",
+      "note": "source Theorem 1.1 stated for any real Hilbert space; infinite-dimensional extension unformalized per source audit."
+    },
+    "preorder_and_grouping": {
+      "grouping": "3 parties A,B,C, one local dimension-d leg at each party (no leg groupings or permutations needed beyond S_3 symmetry)",
+      "preorder": "S <= T iff S = (tensor_i L_i) T for local linear maps L_i",
+      "scalars": "nonzero scalars are invertible local maps, so every restriction-monotone price is invariant under nonzero scaling"
+    },
+    "price_properties_used": [
+      "existence of spectral point F_S on each finite placement S with H(T;x)=W(S) log2 F_S(T) (source Thm 1.1(2))",
+      "normalization F_S(Delta_all(q))=q, giving H(Delta_S(q))=W(S) log2 q (source Thm 1.1(1)/Thm 5.3)",
+      "monotonicity: S<=T => F(S)<=F(T)",
+      "direct-sum additivity: F(X (+) Y)=F(X)+F(Y) (ordinary-sum bound follows)",
+      "multiplicativity: F(X (x) Y)=F(X)F(Y) (tensor powers only)",
+      "closure lemma (border rank bounds; only used as obstruction remark)"
+    ]
+  },
+  "lane": "round17_diagonal",
+  "local_filtering_audit": {
+    "balanced_table": {
+      "2": {
+        "balanced_rho_equals_I_over_d": false,
+        "note": "U_d and D_d both balanced iff d=3; then D_3=sqrt(2)Y_3 is GHZ_3 and U_3 is W_3, both with marginals I_3/3.",
+        "spectrum_is_uniform_1_over_d": false
+      },
+      "25": {
+        "balanced_rho_equals_I_over_d": false,
+        "note": "U_d and D_d both balanced iff d=3; then D_3=sqrt(2)Y_3 is GHZ_3 and U_3 is W_3, both with marginals I_3/3.",
+        "spectrum_is_uniform_1_over_d": false
+      },
+      "3": {
+        "balanced_rho_equals_I_over_d": true,
+        "note": "U_d and D_d both balanced iff d=3; then D_3=sqrt(2)Y_3 is GHZ_3 and U_3 is W_3, both with marginals I_3/3.",
+        "spectrum_is_uniform_1_over_d": true
+      },
+      "4": {
+        "balanced_rho_equals_I_over_d": false,
+        "note": "U_d and D_d both balanced iff d=3; then D_3=sqrt(2)Y_3 is GHZ_3 and U_3 is W_3, both with marginals I_3/3.",
+        "spectrum_is_uniform_1_over_d": false
+      },
+      "5": {
+        "balanced_rho_equals_I_over_d": false,
+        "note": "U_d and D_d both balanced iff d=3; then D_3=sqrt(2)Y_3 is GHZ_3 and U_3 is W_3, both with marginals I_3/3.",
+        "spectrum_is_uniform_1_over_d": false
+      }
+    },
+    "checks": [
+      {
+        "detail": "diag(2,1) on A maps (1/2,1/2) to (4/5,1/5)",
+        "name": "nonunitary_changes_spectrum",
+        "ok": true
+      },
+      {
+        "detail": "Q in SO(2,Q) preserves Gram spectrum",
+        "name": "orthogonal_preserves_spectrum",
+        "ok": true
+      },
+      {
+        "detail": "U_d, D_d balanced iff d=3",
+        "name": "balanced_iff_d3",
+        "ok": true
+      }
+    ],
+    "congruence_law": "rho_A((A(x)B(x)C)T) = A [Tr_BC((I(x)B(x)C)|T><T|(I(x)B^dagger(x)C^dagger))] A^dagger / norm; Schmidt spectra (eigenvalues of normalized rho_i) transform by congruence/partial-trace filter, hence are NOT invariant under non-unitary GL local maps, whereas every restriction-monotone price is constant on GL-local orbits (mutual restriction).",
+    "d2_nonunitary_example": {
+      "Gram_A_diagonal": [
+        "4",
+        "1"
+      ],
+      "T_prime_sparse": [
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          "2"
+        ],
+        [
+          [
+            1,
+            1,
+            1
+          ],
+          "1"
+        ]
+      ],
+      "spectrum_T_prime": [
+        [
+          "4/5",
+          1
+        ],
+        [
+          "1/5",
+          1
+        ]
+      ],
+      "spectrum_Y2": [
+        [
+          "1/2",
+          2
+        ]
+      ],
+      "spectrum_changed": true
+    },
+    "d2_orthogonal_example": {
+      "Q": [
+        [
+          "3/5",
+          "-4/5"
+        ],
+        [
+          "4/5",
+          "3/5"
+        ]
+      ],
+      "Q_transpose_Q_equals_I": true,
+      "spectrum_Torth": [
+        [
+          "1/2",
+          2
+        ]
+      ],
+      "spectrum_preserved": true
+    },
+    "region_containment": {
+      "consequence_conditional": "for d>=25, M(Y_d) contains a spectrum realized by a tensor U_d outside the GL orbit with strictly smaller Euclidean price, so the locally filtered spectral region does not determine the price (conditional on Euclidean Thm 1.1)",
+      "definition": "M(T)=closure{B((A_1(x)...(x)A_n)T): A_i in GL(V_i)}",
+      "proved_containment": "B(U_d) in M(Y_d) (indeed B(D_d)=B(U_d) and D_d in GL orbit of Y_d) for every d>=2",
+      "tensor_power_containment": "B(U_d^{tensor t}) in M(Y_d^{tensor t}) for all t>=1 by multiplicativity of local filters"
+    },
+    "what_this_proves_and_does_not": {
+      "does_not_prove": [
+        "NOT balanced for d>=4 (marginals non-maximally mixed); at d=3 the balanced pair GHZ_3 vs W_3 has price separation OPEN.",
+        "NOT a separation by entropies/von Neumann spectra (B is equal by construction) and NOT GL-invariant-spectrum explanation.",
+        "NOT unconditional: existence of H_E rests on unverified source Euclidean Thm 1.1.",
+        "NOT a claim that every B-fiber separates: only the explicit d>=25 pair; d in {2,...,24} open.",
+        "NOT an AME/4-party/intrinsic multipartite construction beyond the 3-party balanced d=3 reduction."
+      ],
+      "proves_conditionally": [
+        "B(D_d)=B(U_d) with distinct GL orbits and, for d>=25, H_E(D_d)>H_E(U_d) (full labeled bipartition-spectral-profile separation).",
+        "The pair is not explained by a local-invertible equivalence (U_d is not GL-local equivalent to Y_d, R(U_d)>=d+1>d=R(Y_d)).",
+        "S_3 party symmetry and scale-invariant equilateral placement give robustness under port relabeling and geometric scale symmetry.",
+        "Genuine 3-party connectivity: all flattening ranks d>1, concise (local dimensions equal flattening ranks d: no product padding)."
+      ]
+    }
+  },
+  "non_equivalence": {
+    "2": {
+      "generic_slice_det": "-1",
+      "generic_slice_det_nonzero": true,
+      "generic_slice_rank": 2,
+      "gl_non_equivalence_argument": "GL equivalence U_d=(A(x)B(x)C)Y_d forces the A-slice space of U_d to be spanned by d independent rank-1 matrices (B e_j)(x)(C e_j), which is impossible for every d>=2 by the rank-1 characterization.",
+      "gl_not_equivalent_to_Y_d": true,
+      "rank1_sample_found": true,
+      "rank1_symbolic_characterization": "M(mu,lam)=[[0,lam^T],[lam,mu I]]; rank 0 iff mu=lam=0; if mu=0,lam!=0 rank=2; if mu!=0 rank=d-1 if lam=0 or lam^T*lam=0 else d. Thus for d>=3 no rank-1 element; for d=2 rank-1 elements are exactly nonzero multiples of E_{11} (one rank-1 line).",
+      "rank_gl_invariant": "R is restriction-monotone, hence GL-orbit invariant; R(Y_d)=d and R(U_d)>=d+1.",
+      "rank_samples": [
+        {
+          "lambda": [
+            0
+          ],
+          "mu": 0,
+          "rank": 0
+        },
+        {
+          "lambda": [
+            0
+          ],
+          "mu": 1,
+          "rank": 1
+        },
+        {
+          "lambda": [
+            1
+          ],
+          "mu": 0,
+          "rank": 2
+        },
+        {
+          "lambda": [
+            1
+          ],
+          "mu": 1,
+          "rank": 2
+        },
+        {
+          "lambda": [
+            1
+          ],
+          "mu": 1,
+          "rank": 2
+        },
+        {
+          "lambda": [
+            1
+          ],
+          "mu": 0,
+          "rank": 2
+        }
+      ],
+      "ranks_seen_in_samples": [
+        0,
+        1,
+        2
+      ],
+      "slice_space_dimension": 2,
+      "slice_structure_verified": true,
+      "tensor_rank_bounds": {
+        "R_U_2_exact": 3,
+        "R_U_d_lower": 3,
+        "R_U_d_upper": 3,
+        "R_Y_d": 2,
+        "proof": "if R(U_d)=d then all three rank-1 factor families are bases; the A-slice space is spanned by d independent rank-1 matrices b_i (x) c_i, contradicting <=1 rank-1 line (d=2) or no rank-1 element (d>=3)."
+      }
+    },
+    "25": {
+      "generic_slice_det": "-24",
+      "generic_slice_det_nonzero": true,
+      "generic_slice_rank": 25,
+      "gl_non_equivalence_argument": "GL equivalence U_d=(A(x)B(x)C)Y_d forces the A-slice space of U_d to be spanned by d independent rank-1 matrices (B e_j)(x)(C e_j), which is impossible for every d>=2 by the rank-1 characterization.",
+      "gl_not_equivalent_to_Y_d": true,
+      "rank1_sample_found": false,
+      "rank1_symbolic_characterization": "M(mu,lam)=[[0,lam^T],[lam,mu I]]; rank 0 iff mu=lam=0; if mu=0,lam!=0 rank=2; if mu!=0 rank=d-1 if lam=0 or lam^T*lam=0 else d. Thus for d>=3 no rank-1 element; for d=2 rank-1 elements are exactly nonzero multiples of E_{11} (one rank-1 line).",
+      "rank_gl_invariant": "R is restriction-monotone, hence GL-orbit invariant; R(Y_d)=d and R(U_d)>=d+1.",
+      "rank_samples": [
+        {
+          "lambda": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mu": 0,
+          "rank": 0
+        },
+        {
+          "lambda": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mu": 1,
+          "rank": 24
+        },
+        {
+          "lambda": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mu": 0,
+          "rank": 2
+        },
+        {
+          "lambda": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mu": 1,
+          "rank": 25
+        },
+        {
+          "lambda": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "mu": 1,
+          "rank": 25
+        },
+        {
+          "lambda": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "mu": 0,
+          "rank": 2
+        }
+      ],
+      "ranks_seen_in_samples": [
+        0,
+        2,
+        24,
+        25
+      ],
+      "slice_space_dimension": 25,
+      "slice_structure_verified": true,
+      "tensor_rank_bounds": {
+        "R_U_2_exact": null,
+        "R_U_d_lower": 26,
+        "R_U_d_upper": 72,
+        "R_Y_d": 25,
+        "proof": "if R(U_d)=d then all three rank-1 factor families are bases; the A-slice space is spanned by d independent rank-1 matrices b_i (x) c_i, contradicting <=1 rank-1 line (d=2) or no rank-1 element (d>=3)."
+      }
+    },
+    "3": {
+      "generic_slice_det": "-2",
+      "generic_slice_det_nonzero": true,
+      "generic_slice_rank": 3,
+      "gl_non_equivalence_argument": "GL equivalence U_d=(A(x)B(x)C)Y_d forces the A-slice space of U_d to be spanned by d independent rank-1 matrices (B e_j)(x)(C e_j), which is impossible for every d>=2 by the rank-1 characterization.",
+      "gl_not_equivalent_to_Y_d": true,
+      "rank1_sample_found": false,
+      "rank1_symbolic_characterization": "M(mu,lam)=[[0,lam^T],[lam,mu I]]; rank 0 iff mu=lam=0; if mu=0,lam!=0 rank=2; if mu!=0 rank=d-1 if lam=0 or lam^T*lam=0 else d. Thus for d>=3 no rank-1 element; for d=2 rank-1 elements are exactly nonzero multiples of E_{11} (one rank-1 line).",
+      "rank_gl_invariant": "R is restriction-monotone, hence GL-orbit invariant; R(Y_d)=d and R(U_d)>=d+1.",
+      "rank_samples": [
+        {
+          "lambda": [
+            0,
+            0
+          ],
+          "mu": 0,
+          "rank": 0
+        },
+        {
+          "lambda": [
+            0,
+            0
+          ],
+          "mu": 1,
+          "rank": 2
+        },
+        {
+          "lambda": [
+            1,
+            0
+          ],
+          "mu": 0,
+          "rank": 2
+        },
+        {
+          "lambda": [
+            1,
+            0
+          ],
+          "mu": 1,
+          "rank": 3
+        },
+        {
+          "lambda": [
+            1,
+            1
+          ],
+          "mu": 1,
+          "rank": 3
+        },
+        {
+          "lambda": [
+            1,
+            1
+          ],
+          "mu": 0,
+          "rank": 2
+        }
+      ],
+      "ranks_seen_in_samples": [
+        0,
+        2,
+        3
+      ],
+      "slice_space_dimension": 3,
+      "slice_structure_verified": true,
+      "tensor_rank_bounds": {
+        "R_U_2_exact": null,
+        "R_U_d_lower": 4,
+        "R_U_d_upper": 6,
+        "R_Y_d": 3,
+        "proof": "if R(U_d)=d then all three rank-1 factor families are bases; the A-slice space is spanned by d independent rank-1 matrices b_i (x) c_i, contradicting <=1 rank-1 line (d=2) or no rank-1 element (d>=3)."
+      }
+    },
+    "4": {
+      "generic_slice_det": "-3",
+      "generic_slice_det_nonzero": true,
+      "generic_slice_rank": 4,
+      "gl_non_equivalence_argument": "GL equivalence U_d=(A(x)B(x)C)Y_d forces the A-slice space of U_d to be spanned by d independent rank-1 matrices (B e_j)(x)(C e_j), which is impossible for every d>=2 by the rank-1 characterization.",
+      "gl_not_equivalent_to_Y_d": true,
+      "rank1_sample_found": false,
+      "rank1_symbolic_characterization": "M(mu,lam)=[[0,lam^T],[lam,mu I]]; rank 0 iff mu=lam=0; if mu=0,lam!=0 rank=2; if mu!=0 rank=d-1 if lam=0 or lam^T*lam=0 else d. Thus for d>=3 no rank-1 element; for d=2 rank-1 elements are exactly nonzero multiples of E_{11} (one rank-1 line).",
+      "rank_gl_invariant": "R is restriction-monotone, hence GL-orbit invariant; R(Y_d)=d and R(U_d)>=d+1.",
+      "rank_samples": [
+        {
+          "lambda": [
+            0,
+            0,
+            0
+          ],
+          "mu": 0,
+          "rank": 0
+        },
+        {
+          "lambda": [
+            0,
+            0,
+            0
+          ],
+          "mu": 1,
+          "rank": 3
+        },
+        {
+          "lambda": [
+            1,
+            0,
+            0
+          ],
+          "mu": 0,
+          "rank": 2
+        },
+        {
+          "lambda": [
+            1,
+            0,
+            0
+          ],
+          "mu": 1,
+          "rank": 4
+        },
+        {
+          "lambda": [
+            1,
+            1,
+            1
+          ],
+          "mu": 1,
+          "rank": 4
+        },
+        {
+          "lambda": [
+            1,
+            1,
+            1
+          ],
+          "mu": 0,
+          "rank": 2
+        }
+      ],
+      "ranks_seen_in_samples": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "slice_space_dimension": 4,
+      "slice_structure_verified": true,
+      "tensor_rank_bounds": {
+        "R_U_2_exact": null,
+        "R_U_d_lower": 5,
+        "R_U_d_upper": 9,
+        "R_Y_d": 4,
+        "proof": "if R(U_d)=d then all three rank-1 factor families are bases; the A-slice space is spanned by d independent rank-1 matrices b_i (x) c_i, contradicting <=1 rank-1 line (d=2) or no rank-1 element (d>=3)."
+      }
+    },
+    "5": {
+      "generic_slice_det": "-4",
+      "generic_slice_det_nonzero": true,
+      "generic_slice_rank": 5,
+      "gl_non_equivalence_argument": "GL equivalence U_d=(A(x)B(x)C)Y_d forces the A-slice space of U_d to be spanned by d independent rank-1 matrices (B e_j)(x)(C e_j), which is impossible for every d>=2 by the rank-1 characterization.",
+      "gl_not_equivalent_to_Y_d": true,
+      "rank1_sample_found": false,
+      "rank1_symbolic_characterization": "M(mu,lam)=[[0,lam^T],[lam,mu I]]; rank 0 iff mu=lam=0; if mu=0,lam!=0 rank=2; if mu!=0 rank=d-1 if lam=0 or lam^T*lam=0 else d. Thus for d>=3 no rank-1 element; for d=2 rank-1 elements are exactly nonzero multiples of E_{11} (one rank-1 line).",
+      "rank_gl_invariant": "R is restriction-monotone, hence GL-orbit invariant; R(Y_d)=d and R(U_d)>=d+1.",
+      "rank_samples": [
+        {
+          "lambda": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "mu": 0,
+          "rank": 0
+        },
+        {
+          "lambda": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "mu": 1,
+          "rank": 4
+        },
+        {
+          "lambda": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "mu": 0,
+          "rank": 2
+        },
+        {
+          "lambda": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "mu": 1,
+          "rank": 5
+        },
+        {
+          "lambda": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "mu": 1,
+          "rank": 5
+        },
+        {
+          "lambda": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "mu": 0,
+          "rank": 2
+        }
+      ],
+      "ranks_seen_in_samples": [
+        0,
+        2,
+        4,
+        5
+      ],
+      "slice_space_dimension": 5,
+      "slice_structure_verified": true,
+      "tensor_rank_bounds": {
+        "R_U_2_exact": null,
+        "R_U_d_lower": 6,
+        "R_U_d_upper": 12,
+        "R_Y_d": 5,
+        "proof": "if R(U_d)=d then all three rank-1 factor families are bases; the A-slice space is spanned by d independent rank-1 matrices b_i (x) c_i, contradicting <=1 rank-1 line (d=2) or no rank-1 element (d>=3)."
+      }
+    },
+    "U2_exact_rank_certificate": {
+      "conclusion": "R_C(U_2)=3 > 2=R_C(Y_2)",
+      "lower_bound_from_slice_argument": 3,
+      "upper_decomposition": [
+        "|0,1,1>",
+        "|1,0,1>",
+        "|1,1,0>"
+      ]
+    }
+  },
+  "owner": "round17-diagonal",
+  "parameters": {
+    "caps": {
+      "d25_power_t_max": 3,
+      "rank_and_gram_d_max": 25,
+      "symmetric_constraint_scan_d_range": [
+        2,
+        40
+      ],
+      "tensor_power_samples": [
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "threshold_scan_d_range": [
+        2,
+        64
+      ],
+      "tiny_d_samples": [
+        2,
+        3,
+        4,
+        5,
+        25
+      ]
+    },
+    "exact_arithmetic": "int, fractions.Fraction, exact multiquadratic radical field Q(sqrt(squarefree integers)); no floating point, no randomness, no wall clock",
+    "lane": "round17_diagonal",
+    "note": "bounded exact computation supports proofs only; it never proves an asymptotic or all-n statement",
+    "owner": "round17-diagonal",
+    "round": 17,
+    "stage": "wave-1"
+  },
+  "price_bounds": {
+    "bounds_by_d": [
+      {
+        "d": 2,
+        "lower_below_target": true,
+        "lower_price": "log2(1)",
+        "ordinary_upper_le_rank_upper": true,
+        "strict_separation_from_ordinary_bound": false,
+        "upper_price": "(1/2) log2(27)"
+      },
+      {
+        "d": 3,
+        "lower_below_target": true,
+        "lower_price": "log2(2)",
+        "ordinary_upper_le_rank_upper": true,
+        "strict_separation_from_ordinary_bound": false,
+        "upper_price": "(1/2) log2(108)"
+      },
+      {
+        "d": 4,
+        "lower_below_target": true,
+        "lower_price": "log2(3)",
+        "ordinary_upper_le_rank_upper": true,
+        "strict_separation_from_ordinary_bound": false,
+        "upper_price": "(1/2) log2(243)"
+      },
+      {
+        "d": 5,
+        "lower_below_target": true,
+        "lower_price": "log2(4)",
+        "ordinary_upper_le_rank_upper": true,
+        "strict_separation_from_ordinary_bound": false,
+        "upper_price": "(1/2) log2(432)"
+      },
+      {
+        "d": 25,
+        "lower_below_target": true,
+        "lower_price": "log2(24)",
+        "ordinary_upper_le_rank_upper": true,
+        "strict_separation_from_ordinary_bound": true,
+        "upper_price": "(1/2) log2(15552)"
+      }
+    ],
+    "check_count": 9,
+    "check_failures": 0,
+    "checks": [
+      {
+        "detail": "{'AB': '1', 'BC': '1', 'CA': '1'}",
+        "name": "equilateral_unit_squared_distances",
+        "ok": true
+      },
+      {
+        "detail": "(1/2)log2(108) = (3/2)log2(3) + 1 exactly",
+        "name": "d3_upper_identity",
+        "ok": true
+      },
+      {
+        "detail": "lower < target for all tiny d",
+        "name": "bound_table_consistent",
+        "ok": true
+      },
+      {
+        "detail": "1 < (3/2)log2 3 < (1/2)log2 108 = (3/2)log2 3 + 1",
+        "name": "d3_interval_open",
+        "ok": true
+      },
+      {
+        "detail": "q=4 collinear-like and q=8 rational placements satisfy sum>=3q^(2/3)",
+        "name": "jensen_sample_inequalities",
+        "ok": true
+      },
+      {
+        "detail": "exponents sum to 2; equal 2/3 iff x=y=z equilateral",
+        "name": "jensen_equality_case",
+        "ok": true
+      },
+      {
+        "detail": "any equilateral side a>0: H_Y=(3a/2)log2 d; H_U upper=(a/2)log2(27(d-1)^2); threshold d^3>27(d-1)^2 independent of a>0",
+        "name": "scale_invariance",
+        "ok": true
+      },
+      {
+        "detail": "coefficient of eps^1 in (e0+eps e1)^3 is |100>+|010>+|001>; rank<=2 for eps!=0, so border rank(W_3)<=2 and F_S(U_2)<=2",
+        "name": "W3_border_rank_2_degeneration",
+        "ok": true
+      },
+      {
+        "detail": "local X^{otimes 3} maps U_2 to |100>+|010>+|001> (W-state class)",
+        "name": "U2_local_X_equals_W3_complement",
+        "ok": true
+      }
+    ],
+    "d2_border_rank_bound": {
+      "F_S_U2_lower": "1",
+      "F_S_U2_upper": "2 (border rank 2, conditional on spectral-point axioms and closure lemma)",
+      "F_S_Y2": "2",
+      "W3_degeneration_limit_ok": true,
+      "conclusion": "no strict separation at d=2 from these bounds; open"
+    },
+    "d3_interval": {
+      "F_S_U3_lower": "2^(2/3)",
+      "F_S_U3_upper": "3*2^(2/3)",
+      "F_S_Y3": "3",
+      "H_E_U3_lower": "1",
+      "H_E_U3_upper": "(3/2) log2 3 + 1",
+      "H_E_Y3": "(3/2) log2 3",
+      "conclusion": "open; balanced pair (W_3 vs GHZ_3), both maximally mixed marginals",
+      "exact_checks": {
+        "lower_lt_target": true,
+        "upper_gt_target": true
+      }
+    },
+    "geometry": {
+      "W_segment": "1",
+      "W_triangle": "3/2",
+      "points": {
+        "A": [
+          "0",
+          "0"
+        ],
+        "B": [
+          "1",
+          "0"
+        ],
+        "C": [
+          "1/2",
+          "1/2*sqrt(3)"
+        ]
+      },
+      "squared_distances": {
+        "AB": "1",
+        "BC": "1",
+        "CA": "1"
+      }
+    },
+    "normalizations": [
+      {
+        "H_U_upper": "(1/2) log2(27)",
+        "H_Y": "(3/2) log2 2",
+        "d": 2
+      },
+      {
+        "H_U_upper": "(1/2) log2(108)",
+        "H_Y": "(3/2) log2 3",
+        "at_d3_upper_equals_H_Y_plus_1": true,
+        "d": 3
+      },
+      {
+        "H_U_upper": "(1/2) log2(243)",
+        "H_Y": "(3/2) log2 4",
+        "d": 4
+      },
+      {
+        "H_U_upper": "(1/2) log2(432)",
+        "H_Y": "(3/2) log2 5",
+        "d": 5
+      },
+      {
+        "H_U_upper": "(1/2) log2(15552)",
+        "H_Y": "(3/2) log2 25",
+        "d": 25
+      }
+    ],
+    "round16_audit": {
+      "H_Y_formula": "W({A,B,C}) log2 d = (3/2) log2 d (source Thm 1.1(1) / 5.3)",
+      "W_unit_equilateral": "3/2",
+      "W_unit_segment": "1",
+      "ordinary_sum_bound_steps": [
+        "U_d = T_AB + T_AC + T_BC (three wire tensors of dimension d-1)",
+        "spectral point F_S: F(ordinary sum) <= sum F(T_i) (derived from monotonicity + direct-sum additivity)",
+        "F_S(wire) = 2^{H(T)/W(S)} = (d-1)^{2/3}",
+        "F_S(Y_d)=d; so H(U_d) <= (3/2) log2(3(d-1)^{2/3}) = (1/2) log2(27(d-1)^2)"
+      ],
+      "round16_claim_scope": "Round-16 stated d>=25 as the first strict d for this sufficient inequality; that is an upper-bound method threshold, not the actual tensor-price threshold.",
+      "strict_separation_iff": "d^3 > 27(d-1)^2",
+      "wire_formula": "H(Delta_{BC}(d-1)) = ||B-C|| log2(d-1) = log2(d-1)"
+    },
+    "threshold_polynomial": {
+      "d_scan_range": [
+        2,
+        64
+      ],
+      "first_positive_d": 25,
+      "log_inequality_matches_integer_polynomial_sign": true,
+      "monotonicity": {
+        "delta_formula": "g(d+1)-g(d)=3d^2-51d+28",
+        "delta_positive_for_17_le_d": true,
+        "g_values": {
+          "16": -1979,
+          "17": -1999,
+          "2": -19,
+          "24": -459,
+          "25": 73,
+          "26": 701,
+          "3": -81,
+          "4": -179,
+          "5": -307
+        },
+        "proof": "g'(x)=3x^2-54x+54=3((x-9)^2-63) is <0 on [2,16] and >0 on [17,24]; g(2)=-19, g(24)=-459 both negative; g increasing for d>=17 by Delta(d)>=Delta(17)=28>0 and g(25)=73>0.",
+        "second_difference_formula": "Delta(d+1)-Delta(d)=6d-48>0 for d>=9",
+        "second_difference_positive": true
+      },
+      "negative_for_all_2_le_d_le_24": true,
+      "rows": [
+        {
+          "d": 2,
+          "g": -19,
+          "matches_g_sign": true,
+          "strict_log_inequality": false
+        },
+        {
+          "d": 3,
+          "g": -81,
+          "matches_g_sign": true,
+          "strict_log_inequality": false
+        },
+        {
+          "d": 4,
+          "g": -179,
+          "matches_g_sign": true,
+          "strict_log_inequality": false
+        },
+        {
+          "d": 5,
+          "g": -307,
+          "matches_g_sign": true,
+          "strict_log_inequality": false
+        },
+        {
+          "d": 6,
+          "g": -459,
+          "matches_g_sign": true,
+          "strict_log_inequality": false
+        },
+        {
+          "d": 7,
+          "g": -629,
+          "matches_g_sign": true,
+          "strict_log_inequality": false
+        },
+        {
+          "d": 8,
+          "g": -811,
+          "matches_g_sign": true,
+          "strict_log_inequality": false
+        },
+        {
+          "d": 9,
+          "g": -999,
+          "matches_g_sign": true,
+          "strict_log_inequality": false
+        },
+        {
+          "d": 10,
+          "g": -1187,
+          "matches_g_sign": true,
+          "strict_log_inequality": false
+        },
+        {
+          "d": 11,
+          "g": -1369,
+          "matches_g_sign": true,
+          "strict_log_inequality": false
+        },
+        {
+          "d": 12,
+          "g": -1539,
+          "matches_g_sign": true,
+          "strict_log_inequality": false
+        },
+        {
+          "d": 13,
+          "g": -1691,
+          "matches_g_sign": true,
+          "strict_log_inequality": false
+        },
+        {
+          "d": 14,
+          "g": -1819,
+          "matches_g_sign": true,
+          "strict_log_inequality": false
+        },
+        {
+          "d": 15,
+          "g": -1917,
+          "matches_g_sign": true,
+          "strict_log_inequality": false
+        },
+        {
+          "d": 16,
+          "g": -1979,
+          "matches_g_sign": true,
+          "strict_log_inequality": false
+        },
+        {
+          "d": 17,
+          "g": -1999,
+          "matches_g_sign": true,
+          "strict_log_inequality": false
+        },
+        {
+          "d": 18,
+          "g": -1971,
+          "matches_g_sign": true,
+          "strict_log_inequality": false
+        },
+        {
+          "d": 19,
+          "g": -1889,
+          "matches_g_sign": true,
+          "strict_log_inequality": false
+        },
+        {
+          "d": 20,
+          "g": -1747,
+          "matches_g_sign": true,
+          "strict_log_inequality": false
+        },
+        {
+          "d": 21,
+          "g": -1539,
+          "matches_g_sign": true,
+          "strict_log_inequality": false
+        },
+        {
+          "d": 22,
+          "g": -1259,
+          "matches_g_sign": true,
+          "strict_log_inequality": false
+        },
+        {
+          "d": 23,
+          "g": -901,
+          "matches_g_sign": true,
+          "strict_log_inequality": false
+        },
+        {
+          "d": 24,
+          "g": -459,
+          "matches_g_sign": true,
+          "strict_log_inequality": false
+        },
+        {
+          "d": 25,
+          "g": 73,
+          "matches_g_sign": true,
+          "strict_log_inequality": true
+        },
+        {
+          "d": 26,
+          "g": 701,
+          "matches_g_sign": true,
+          "strict_log_inequality": true
+        },
+        {
+          "d": 27,
+          "g": 1431,
+          "matches_g_sign": true,
+          "strict_log_inequality": true
+        },
+        {
+          "d": 28,
+          "g": 2269,
+          "matches_g_sign": true,
+          "strict_log_inequality": true
+        },
+        {
+          "d": 29,
+          "g": 3221,
+          "matches_g_sign": true,
+          "strict_log_inequality": true
+        },
+        {
+          "d": 30,
+          "g": 4293,
+          "matches_g_sign": true,
+          "strict_log_inequality": true
+        },
+        {
+          "d": 31,
+          "g": 5491,
+          "matches_g_sign": true,
+          "strict_log_inequality": true
+        },
+        {
+          "d": 32,
+          "g": 6821,
+          "matches_g_sign": true,
+          "strict_log_inequality": true
+        },
+        {
+          "d": 33,
+          "g": 8289,
+          "matches_g_sign": true,
+          "strict_log_inequality": true
+        },
+        {
+          "d": 34,
+          "g": 9901,
+          "matches_g_sign": true,
+          "strict_log_inequality": true
+        },
+        {
+          "d": 35,
+          "g": 11663,
+          "matches_g_sign": true,
+          "strict_log_inequality": true
+        },
+        {
+          "d": 36,
+          "g": 13581,
+          "matches_g_sign": true,
+          "strict_log_inequality": true
+        },
+        {
+          "d": 37,
+          "g": 15661,
+          "matches_g_sign": true,
+          "strict_log_inequality": true
+        },
+        {
+          "d": 38,
+          "g": 17909,
+          "matches_g_sign": true,
+          "strict_log_inequality": true
+        },
+        {
+          "d": 39,
+          "g": 20331,
+          "matches_g_sign": true,
+          "strict_log_inequality": true
+        },
+        {
+          "d": 40,
+          "g": 22933,
+          "matches_g_sign": true,
+          "strict_log_inequality": true
+        },
+        {
+          "d": 41,
+          "g": 25721,
+          "matches_g_sign": true,
+          "strict_log_inequality": true
+        },
+        {
+          "d": 42,
+          "g": 28701,
+          "matches_g_sign": true,
+          "strict_log_inequality": true
+        },
+        {
+          "d": 43,
+          "g": 31879,
+          "matches_g_sign": true,
+          "strict_log_inequality": true
+        },
+        {
+          "d": 44,
+          "g": 35261,
+          "matches_g_sign": true,
+          "strict_log_inequality": true
+        },
+        {
+          "d": 45,
+          "g": 38853,
+          "matches_g_sign": true,
+          "strict_log_inequality": true
+        },
+        {
+          "d": 46,
+          "g": 42661,
+          "matches_g_sign": true,
+          "strict_log_inequality": true
+        },
+        {
+          "d": 47,
+          "g": 46691,
+          "matches_g_sign": true,
+          "strict_log_inequality": true
+        },
+        {
+          "d": 48,
+          "g": 50949,
+          "matches_g_sign": true,
+          "strict_log_inequality": true
+        },
+        {
+          "d": 49,
+          "g": 55441,
+          "matches_g_sign": true,
+          "strict_log_inequality": true
+        },
+        {
+          "d": 50,
+          "g": 60173,
+          "matches_g_sign": true,
+          "strict_log_inequality": true
+        },
+        {
+          "d": 51,
+          "g": 65151,
+          "matches_g_sign": true,
+          "strict_log_inequality": true
+        },
+        {
+          "d": 52,
+          "g": 70381,
+          "matches_g_sign": true,
+          "strict_log_inequality": true
+        },
+        {
+          "d": 53,
+          "g": 75869,
+          "matches_g_sign": true,
+          "strict_log_inequality": true
+        },
+        {
+          "d": 54,
+          "g": 81621,
+          "matches_g_sign": true,
+          "strict_log_inequality": true
+        },
+        {
+          "d": 55,
+          "g": 87643,
+          "matches_g_sign": true,
+          "strict_log_inequality": true
+        },
+        {
+          "d": 56,
+          "g": 93941,
+          "matches_g_sign": true,
+          "strict_log_inequality": true
+        },
+        {
+          "d": 57,
+          "g": 100521,
+          "matches_g_sign": true,
+          "strict_log_inequality": true
+        },
+        {
+          "d": 58,
+          "g": 107389,
+          "matches_g_sign": true,
+          "strict_log_inequality": true
+        },
+        {
+          "d": 59,
+          "g": 114551,
+          "matches_g_sign": true,
+          "strict_log_inequality": true
+        },
+        {
+          "d": 60,
+          "g": 122013,
+          "matches_g_sign": true,
+          "strict_log_inequality": true
+        },
+        {
+          "d": 61,
+          "g": 129781,
+          "matches_g_sign": true,
+          "strict_log_inequality": true
+        },
+        {
+          "d": 62,
+          "g": 137861,
+          "matches_g_sign": true,
+          "strict_log_inequality": true
+        },
+        {
+          "d": 63,
+          "g": 146259,
+          "matches_g_sign": true,
+          "strict_log_inequality": true
+        },
+        {
+          "d": 64,
+          "g": 154981,
+          "matches_g_sign": true,
+          "strict_log_inequality": true
+        }
+      ],
+      "strict_for_all_d_ge_25": true
+    }
+  },
+  "provenance_sha256": {
+    "GOAL_SPEC.md": "37d9a209d346b6d64ed832bbb3c3bb1c8827317f0def51ba241a977526060e6e",
+    "LANE_BOARD_ROUND17.md": "1c61a54cc13a87ebb1e8c32376e66f98c324c146de7c36d89f211775fbf34726",
+    "ROUND17_BRIEF.md": "df99d23ff8e67a357ed7d24ca7b0b72fe82bd27413acdab2a8ac2fc8f508382f",
+    "experiments/round16_arithmetic_geom/notes.md": "0eccccfcde8f4053f9f23a2f46c5c74b1bb84d08b03028dcc94953b42dca4187",
+    "experiments/round16_euclidean_chart/notes.md": "c8dff4eaebd0d0219ba6931b9b3bef94de2a6bd1a11647b153e28c35aef9401d",
+    "experiments/round16_separations/claims.tsv": "00933134c73bfea77577010b24a1e1b1d013810a22347a5e186e95ddda32c150",
+    "experiments/round16_separations/notes.md": "a0f13abb0108e91e53bc6ee15928addd4ced77705c971c9dc4df539354aaedb5",
+    "experiments/round16_tensor_foundations/notes.md": "9c0680f7c8fc3c049ffbcd46b66b3f0d49bb2de435ee7c6b0e01c8485a5cfe0e",
+    "report_round16.md": "0807e9ef6a4a55f2d514627dc3d9ccc8a7257b2bee51797268a31bc0423e841b",
+    "sources/round16_findings.md": "7bd2e621916492815775c58ff546dc47ee26edae38eedf3722278c96c8c9af96",
+    "sources/round16_sources.md": "35297d93007f2fc16d7ee6d48c417394a856c88137b8b61d4ef620dc8bbf5473"
+  },
+  "round": 17,
+  "spectrum_shape": {
+    "D_d_p_vectors_positive_sum_one": {
+      "2": [
+        "1/3",
+        "2/3"
+      ],
+      "25": [
+        "1/3",
+        "1/36",
+        "1/36",
+        "1/36",
+        "1/36",
+        "1/36",
+        "1/36",
+        "1/36",
+        "1/36",
+        "1/36",
+        "1/36",
+        "1/36",
+        "1/36",
+        "1/36",
+        "1/36",
+        "1/36",
+        "1/36",
+        "1/36",
+        "1/36",
+        "1/36",
+        "1/36",
+        "1/36",
+        "1/36",
+        "1/36",
+        "1/36"
+      ],
+      "3": [
+        "1/3",
+        "1/3",
+        "1/3"
+      ],
+      "4": [
+        "1/3",
+        "2/9",
+        "2/9",
+        "2/9"
+      ],
+      "5": [
+        "1/3",
+        "1/6",
+        "1/6",
+        "1/6",
+        "1/6"
+      ]
+    },
+    "characterization": {
+      "equal_triple_theorem": "every strictly positive probability vector p in Delta_{d-1} is realized as B(T_p)=(p,p,p) on the diagonal GL orbit of Y_d, all d>=2",
+      "gram_formula": "for T=sum_j a_j(x)b_j(x)c_j, reduced spectra are eigs((G_B o G_C) G_A), eigs((G_A o G_C) G_B), eigs((G_A o G_B) G_C), with G_P the Gram matrix (A^dagger A etc.); o = entrywise (Hadamard) product",
+      "unequal_triples": "realized for d=2 by exact rational witness above; general labeled-triple characterization is OPEN",
+      "zero_eigenvalue_scope": "GL orbit of Y_d has all one-party spectra full rank d (flattening rank invariant d), so zero eigenvalues cannot be produced by invertible filters."
+    },
+    "check_count": 4,
+    "check_failures": 0,
+    "checks": [
+      {
+        "detail": "for positive rational p, T_p=(diag(sqrt(p))(x)I(x)I)Y_d has B(T_p)=(p,p,p)",
+        "name": "diagonal_filter_realizes_equal_triples",
+        "ok": true
+      },
+      {
+        "detail": "D_d corresponds to p=(1/3, 2/(3(d-1)) repeated d-1), strictly positive",
+        "name": "D_d_p_vector",
+        "ok": true
+      },
+      {
+        "detail": "exact rational d=2 GL-orbit tensor with spectra (37/50,13/50), (9/10,1/10), (4/5,1/5)",
+        "name": "unequal_labeled_spectra_witness",
+        "ok": true
+      },
+      {
+        "detail": "p_j=1/d for all j forces all sqrt(p_j) equal, so T_p is a nonzero scalar multiple of Y_d (no nontrivial balanced diagonal-orbit filter)",
+        "name": "diagonal_flat_forces_scalar",
+        "ok": true
+      }
+    ],
+    "diagonal_filter_examples": {
+      "2": {
+        "T_p_sparse": [
+          [
+            [
+              0,
+              0,
+              0
+            ],
+            "1/3*sqrt(3)"
+          ],
+          [
+            [
+              1,
+              1,
+              1
+            ],
+            "1/3*sqrt(6)"
+          ]
+        ],
+        "filter_det_squared": "2/9",
+        "filter_invertible": true,
+        "p": [
+          "1/3",
+          "2/3"
+        ],
+        "spectra_match_p_at_all_three_cuts": true
+      },
+      "3": {
+        "T_p_sparse": [
+          [
+            [
+              0,
+              0,
+              0
+            ],
+            "1/2*sqrt(2)"
+          ],
+          [
+            [
+              1,
+              1,
+              1
+            ],
+            "1/2"
+          ],
+          [
+            [
+              2,
+              2,
+              2
+            ],
+            "1/2"
+          ]
+        ],
+        "filter_det_squared": "1/32",
+        "filter_invertible": true,
+        "p": [
+          "1/2",
+          "1/4",
+          "1/4"
+        ],
+        "spectra_match_p_at_all_three_cuts": true
+      },
+      "4": {
+        "T_p_sparse": [
+          [
+            [
+              0,
+              0,
+              0
+            ],
+            "1/2*sqrt(2)"
+          ],
+          [
+            [
+              1,
+              1,
+              1
+            ],
+            "1/6*sqrt(6)"
+          ],
+          [
+            [
+              2,
+              2,
+              2
+            ],
+            "1/6*sqrt(6)"
+          ],
+          [
+            [
+              3,
+              3,
+              3
+            ],
+            "1/6*sqrt(6)"
+          ]
+        ],
+        "filter_det_squared": "1/432",
+        "filter_invertible": true,
+        "p": [
+          "1/2",
+          "1/6",
+          "1/6",
+          "1/6"
+        ],
+        "spectra_match_p_at_all_three_cuts": true
+      }
+    },
+    "unequal_spectra_witness": {
+      "A": [
+        [
+          "1/2",
+          "-1/2"
+        ],
+        [
+          "1/2",
+          "1/2"
+        ]
+      ],
+      "B": [
+        [
+          "3/2",
+          "-3/2"
+        ],
+        [
+          "1/2",
+          "1/2"
+        ]
+      ],
+      "C": [
+        [
+          "3/2",
+          "-1/2"
+        ],
+        [
+          "1/2",
+          "-3/2"
+        ]
+      ],
+      "T_sparse": [
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          "3/4"
+        ],
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          "-3/4"
+        ],
+        [
+          [
+            0,
+            1,
+            0
+          ],
+          "1/2"
+        ],
+        [
+          [
+            0,
+            1,
+            1
+          ],
+          "1/2"
+        ],
+        [
+          [
+            1,
+            0,
+            0
+          ],
+          "3/2"
+        ],
+        [
+          [
+            1,
+            0,
+            1
+          ],
+          "3/2"
+        ],
+        [
+          [
+            1,
+            1,
+            0
+          ],
+          "1/4"
+        ],
+        [
+          [
+            1,
+            1,
+            1
+          ],
+          "-1/4"
+        ]
+      ],
+      "d": 2,
+      "gram_formula_verified": true,
+      "gram_matrices_match": true,
+      "invertible": {
+        "det_A": "1/2",
+        "det_B": "3/2",
+        "det_C": "-2"
+      },
+      "price_statement": "T=(A(x)B(x)C)Y_2 lies in GL orbit of Y_2, hence P(T)=P(Y_2) for every restriction-monotone price; its complete labeled profile has unequal labeled cuts.",
+      "spectra_distinct": true,
+      "spectra_normalized": {
+        "A": [
+          "37/50",
+          "13/50"
+        ],
+        "B": [
+          "9/10",
+          "1/10"
+        ],
+        "C": [
+          "4/5",
+          "1/5"
+        ]
+      }
+    }
+  },
+  "symbolic_all_d": {
+    "symbolic_check_count": 13,
+    "symbolic_checks": [
+      {
+        "detail": "trace of one-party Gram = (d-1)+2(d-1) = 3(d-1)",
+        "name": "trace_identity",
+        "ok": true
+      },
+      {
+        "detail": "(d-1)/(3(d-1)) = 1/3",
+        "name": "eigen_1_over_3",
+        "ok": true
+      },
+      {
+        "detail": "1/3 + (d-1)*2/(3(d-1)) = 1",
+        "name": "normalization_sum_one",
+        "ok": true
+      },
+      {
+        "detail": "multiplicity = d-1",
+        "name": "multiplicity_d_minus_1",
+        "ok": true
+      },
+      {
+        "detail": "both multisets {1/3 (x1), 2/(3(d-1)) (x(d-1))}",
+        "name": "B_U_equals_B_D_symbolic",
+        "ok": true
+      },
+      {
+        "detail": "flat spectrum 1/d multiplicity d",
+        "name": "B_Y_flat",
+        "ok": true
+      },
+      {
+        "detail": "1/3 - 1/d = (d-3)/(3d); 2/(3(d-1)) - 1/d = (3-d)/(3d(d-1))",
+        "name": "B_Y_differs_for_d_ne_3",
+        "ok": true
+      },
+      {
+        "detail": "at d=3: 1/3 and 2/(3*2)=1/3, multiplicity 1+2=3",
+        "name": "B_Y_equals_B_U_at_d_3",
+        "ok": true
+      },
+      {
+        "detail": "g(d)=d^3-27d^2+54d-27",
+        "name": "g_polynomial",
+        "ok": true
+      },
+      {
+        "detail": "g(d+1)-g(d)=3d^2-51d+28",
+        "name": "delta_polynomial",
+        "ok": true
+      },
+      {
+        "detail": "Delta(d+1)-Delta(d)=6d-48>0 for d>=9",
+        "name": "delta_second_difference",
+        "ok": true
+      },
+      {
+        "detail": "g'(x)=3x^2-54x+54=3((x-9)^2-63)",
+        "name": "derivative_polynomial",
+        "ok": true
+      },
+      {
+        "detail": "row norms squared: d-1 (row 0), 2 (rows j>=1)",
+        "name": "row_norm_symbolic",
+        "ok": true
+      }
+    ],
+    "symbolic_failures": 0
+  },
+  "tensor_powers": {
+    "d25_power_inequalities": [
+      {
+        "lhs": "15625",
+        "rhs": "15552",
+        "strict": true,
+        "t": 1
+      },
+      {
+        "lhs": "244140625",
+        "rhs": "241864704",
+        "strict": true,
+        "t": 2
+      },
+      {
+        "lhs": "3814697265625",
+        "rhs": "3761479876608",
+        "strict": true,
+        "t": 3
+      }
+    ],
+    "power_samples": [
+      {
+        "d": 2,
+        "expected_d_to_t": 4,
+        "flattening_rank_power": 4,
+        "number_of_tensor_power_singular_value_squares": 4,
+        "rank_equals_d_to_t": true,
+        "spectral_profile_powers_equal": true,
+        "t": 2
+      },
+      {
+        "d": 2,
+        "expected_d_to_t": 8,
+        "flattening_rank_power": 8,
+        "number_of_tensor_power_singular_value_squares": 8,
+        "rank_equals_d_to_t": true,
+        "spectral_profile_powers_equal": true,
+        "t": 3
+      },
+      {
+        "d": 3,
+        "expected_d_to_t": 9,
+        "flattening_rank_power": 9,
+        "number_of_tensor_power_singular_value_squares": 9,
+        "rank_equals_d_to_t": true,
+        "spectral_profile_powers_equal": true,
+        "t": 2
+      },
+      {
+        "d": 4,
+        "expected_d_to_t": 16,
+        "flattening_rank_power": 16,
+        "number_of_tensor_power_singular_value_squares": 16,
+        "rank_equals_d_to_t": true,
+        "spectral_profile_powers_equal": true,
+        "t": 2
+      }
+    ],
+    "statement": "B(U_d^{tensor t}) = B(D_d^{tensor t}) for all t>=1 (Kronecker product multiplicativity of singular-value-squared multisets); flattening ranks d^t; conditional price gap >= t*(1/2)log2(d^3/(27(d-1)^2))."
+  },
+  "threshold_investigation": {
+    "check_count": 6,
+    "check_failures": 0,
+    "checks": [
+      {
+        "detail": "F_S(T)<=R(T), F_S(T)<=border_rank(T), border_rank(U_d)>=flattening rank d=F_S(Y_d); therefore no rank/border-rank/closure upper bound can ever certify strict separation F_S(U_d)<d for any d",
+        "name": "integer_bound_obstruction",
+        "ok": true
+      },
+      {
+        "detail": "M(1,ones)=[[0,1^T],[1,I]] has det -(d-1), rank d for all tested d",
+        "name": "generic_slice_rank_d",
+        "ok": true
+      },
+      {
+        "detail": "symmetric necessary-constraint tuples can beat d only for d>=23 (q0=0, q=d-2); first at d=23",
+        "name": "symmetric_constraint_threshold",
+        "ok": true
+      },
+      {
+        "detail": "3(d-1)^{2/3} < d iff 27(d-1)^2 < d^3, first d=25",
+        "name": "threshold_q_d_minus_1",
+        "ok": true
+      },
+      {
+        "detail": "3(d-2)^{2/3} < d iff 27(d-2)^2 < d^3, first d=23",
+        "name": "threshold_q_d_minus_2",
+        "ok": true
+      },
+      {
+        "detail": "h(22)=-152<0<h(23)=260",
+        "name": "slice_polynomial_values",
+        "ok": true
+      }
+    ],
+    "cost_comparisons": {
+      "h_values": {
+        "16": -1196,
+        "17": -1162,
+        "2": 8,
+        "22": -152,
+        "23": 260,
+        "24": 756,
+        "25": 1342,
+        "64": 158356
+      },
+      "known_construction_q_eq_d_minus_1": {
+        "cost": "3(d-1)^{2/3}",
+        "dominating_tensor": "Phi_{d-1} = Delta_AB(d-1) (+) Delta_AC(d-1) (+) Delta_BC(d-1)",
+        "first_separating_d": 25
+      },
+      "no_asymmetric_claim": "asymmetric (q1,q2,q3) tuples were not exhaustively ruled out; exact integer scan covers the symmetric subfamily only.",
+      "potential_slice_improved_q_eq_d_minus_2": {
+        "attainability": "OPEN: whether U_d <= Phi_{d-2} (explicit local maps exist) for d>=23 is not decided; if true, the conditional threshold would drop from 25 to 23.",
+        "cost": "3(d-2)^{2/3}",
+        "dominating_tensor": "Phi_{d-2}",
+        "first_possible_d": 23
+      }
+    },
+    "integer_bound_obstruction": {
+      "proved": true,
+      "scope": "conditional on spectral point axioms (F<=rank via restriction from Delta_all(R); closure lemma for border rank); the flattening-rank inequality is unconditional.",
+      "statement": "Any upper bound on F_S(U_d) obtained from tensor rank, border rank, or the spectral closure lemma is >= d = F_S(Y_d), because border_rank(U_d) >= flattening_rank=d. Such bounds can never certify strict separation."
+    },
+    "open_questions": [
+      "actual Euclidean-price separation threshold for U_d vs Y_d/D_d (at least d=3, at most d=25; sufficient bound proves all d>=25);",
+      "balanced d=3 pair (Y_3=GHZ_3 vs U_3=W_3): decide H_E(U_3) < or = H_E(Y_3);",
+      "attainability of U_d <= Phi_{d-2} (potential threshold 23) and full characterization of local restrictions reducing the upper bound below d;",
+      "whether every full-rank labeled triple of spectra is realized on the GL-local orbit of Y_d (equal triple theorem proved; unequal d=2 witness exact; general case open)."
+    ],
+    "slice_space_lemma": {
+      "generic_slice_det_checks": {
+        "2": {
+          "det": "-1",
+          "equals_minus_d_minus_1": true,
+          "rank": 2,
+          "rank_equals_d": true
+        },
+        "25": {
+          "det": "-24",
+          "equals_minus_d_minus_1": true,
+          "rank": 25,
+          "rank_equals_d": true
+        },
+        "3": {
+          "det": "-2",
+          "equals_minus_d_minus_1": true,
+          "rank": 3,
+          "rank_equals_d": true
+        },
+        "4": {
+          "det": "-3",
+          "equals_minus_d_minus_1": true,
+          "rank": 4,
+          "rank_equals_d": true
+        },
+        "5": {
+          "det": "-4",
+          "equals_minus_d_minus_1": true,
+          "rank": 5,
+          "rank_equals_d": true
+        }
+      },
+      "proof_ingredients": [
+        "generic slice M(1,ones)=[[0,1^T],[1,I]] has rank d (det=-(d-1));",
+        "slice rank of a diagonal direct summand bounded by its diagonal size (Delta_ABC contributes rank<=q0; the pair opposite the contraction contributes <=q_i; other two pairs <=1 each);",
+        "flattening ranks of subsets of parties bounded by direct-sum ranks;",
+        "R(U_d)>=d+1 and rank subadditivity on direct sums."
+      ],
+      "statement": "If U_d <= T with T a restriction of Delta_ABC(q0) (+) Delta_AB(q1) (+) Delta_AC(q2) (+) Delta_BC(q3), then for each pair index i: q0+q_i+2 >= d (slice rank), q0+q_i+q_j+1 >= d (flattening ranks), and q0+q1+q2+q3 >= d+1 (tensor rank R(U_d)>=d+1).",
+      "symmetric_scan": [
+        {
+          "d": 2,
+          "feasible_better_than_d": null
+        },
+        {
+          "d": 3,
+          "feasible_better_than_d": null
+        },
+        {
+          "d": 4,
+          "feasible_better_than_d": null
+        },
+        {
+          "d": 5,
+          "feasible_better_than_d": null
+        },
+        {
+          "d": 6,
+          "feasible_better_than_d": null
+        },
+        {
+          "d": 7,
+          "feasible_better_than_d": null
+        },
+        {
+          "d": 8,
+          "feasible_better_than_d": null
+        },
+        {
+          "d": 9,
+          "feasible_better_than_d": null
+        },
+        {
+          "d": 10,
+          "feasible_better_than_d": null
+        },
+        {
+          "d": 11,
+          "feasible_better_than_d": null
+        },
+        {
+          "d": 12,
+          "feasible_better_than_d": null
+        },
+        {
+          "d": 13,
+          "feasible_better_than_d": null
+        },
+        {
+          "d": 14,
+          "feasible_better_than_d": null
+        },
+        {
+          "d": 15,
+          "feasible_better_than_d": null
+        },
+        {
+          "d": 16,
+          "feasible_better_than_d": null
+        },
+        {
+          "d": 17,
+          "feasible_better_than_d": null
+        },
+        {
+          "d": 18,
+          "feasible_better_than_d": null
+        },
+        {
+          "d": 19,
+          "feasible_better_than_d": null
+        },
+        {
+          "d": 20,
+          "feasible_better_than_d": null
+        },
+        {
+          "d": 21,
+          "feasible_better_than_d": null
+        },
+        {
+          "d": 22,
+          "feasible_better_than_d": null
+        },
+        {
+          "d": 23,
+          "feasible_better_than_d": {
+            "q": 21,
+            "q0": 0
+          }
+        },
+        {
+          "d": 24,
+          "feasible_better_than_d": {
+            "q": 22,
+            "q0": 0
+          }
+        },
+        {
+          "d": 25,
+          "feasible_better_than_d": {
+            "q": 23,
+            "q0": 0
+          }
+        },
+        {
+          "d": 26,
+          "feasible_better_than_d": {
+            "q": 24,
+            "q0": 0
+          }
+        },
+        {
+          "d": 27,
+          "feasible_better_than_d": {
+            "q": 25,
+            "q0": 0
+          }
+        },
+        {
+          "d": 28,
+          "feasible_better_than_d": {
+            "q": 26,
+            "q0": 0
+          }
+        },
+        {
+          "d": 29,
+          "feasible_better_than_d": {
+            "q": 27,
+            "q0": 0
+          }
+        },
+        {
+          "d": 30,
+          "feasible_better_than_d": {
+            "q": 28,
+            "q0": 0
+          }
+        },
+        {
+          "d": 31,
+          "feasible_better_than_d": {
+            "q": 29,
+            "q0": 0
+          }
+        },
+        {
+          "d": 32,
+          "feasible_better_than_d": {
+            "q": 30,
+            "q0": 0
+          }
+        },
+        {
+          "d": 33,
+          "feasible_better_than_d": {
+            "q": 31,
+            "q0": 0
+          }
+        },
+        {
+          "d": 34,
+          "feasible_better_than_d": {
+            "q": 32,
+            "q0": 0
+          }
+        },
+        {
+          "d": 35,
+          "feasible_better_than_d": {
+            "q": 33,
+            "q0": 0
+          }
+        },
+        {
+          "d": 36,
+          "feasible_better_than_d": {
+            "q": 34,
+            "q0": 0
+          }
+        },
+        {
+          "d": 37,
+          "feasible_better_than_d": {
+            "q": 35,
+            "q0": 0
+          }
+        },
+        {
+          "d": 38,
+          "feasible_better_than_d": {
+            "q": 36,
+            "q0": 0
+          }
+        },
+        {
+          "d": 39,
+          "feasible_better_than_d": {
+            "q": 37,
+            "q0": 0
+          }
+        },
+        {
+          "d": 40,
+          "feasible_better_than_d": {
+            "q": 38,
+            "q0": 0
+          }
+        }
+      ]
+    }
+  },
+  "tiny_d_certificates": {
+    "2": {
+      "d": 2,
+      "dense_flattening": {
+        "D_A_vs_BC": [
+          [
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "sqrt(2)"
+          ]
+        ],
+        "U_A_vs_BC": [
+          [
+            "0",
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "1",
+            "1",
+            "0"
+          ]
+        ]
+      },
+      "field": "Q(sqrt(2), sqrt(1))",
+      "flat_uniform_1_over_d": {
+        "D": false,
+        "U": false,
+        "Y": true,
+        "balanced_rho_equals_I_over_d": false
+      },
+      "flattening_ranks": {
+        "D": {
+          "A": 2,
+          "B": 2,
+          "C": 2
+        },
+        "U": {
+          "A": 2,
+          "B": 2,
+          "C": 2
+        },
+        "Y": {
+          "A": 2,
+          "B": 2,
+          "C": 2
+        }
+      },
+      "flattenings": {
+        "D": {
+          "A": {
+            "flattening_rank": 2,
+            "row_gram_equals_gram": true,
+            "row_supports": [
+              [
+                0
+              ],
+              [
+                3
+              ]
+            ]
+          },
+          "B": {
+            "flattening_rank": 2,
+            "row_gram_equals_gram": true,
+            "row_supports": [
+              [
+                0
+              ],
+              [
+                3
+              ]
+            ]
+          },
+          "C": {
+            "flattening_rank": 2,
+            "row_gram_equals_gram": true,
+            "row_supports": [
+              [
+                0
+              ],
+              [
+                3
+              ]
+            ]
+          }
+        },
+        "U": {
+          "A": {
+            "flattening_rank": 2,
+            "row_gram_equals_gram": true,
+            "row_supports": [
+              [
+                3
+              ],
+              [
+                1,
+                2
+              ]
+            ]
+          },
+          "B": {
+            "flattening_rank": 2,
+            "row_gram_equals_gram": true,
+            "row_supports": [
+              [
+                3
+              ],
+              [
+                1,
+                2
+              ]
+            ]
+          },
+          "C": {
+            "flattening_rank": 2,
+            "row_gram_equals_gram": true,
+            "row_supports": [
+              [
+                3
+              ],
+              [
+                1,
+                2
+              ]
+            ]
+          }
+        },
+        "Y": {
+          "A": {
+            "flattening_rank": 2,
+            "row_gram_equals_gram": true,
+            "row_supports": [
+              [
+                0
+              ],
+              [
+                3
+              ]
+            ]
+          },
+          "B": {
+            "flattening_rank": 2,
+            "row_gram_equals_gram": true,
+            "row_supports": [
+              [
+                0
+              ],
+              [
+                3
+              ]
+            ]
+          },
+          "C": {
+            "flattening_rank": 2,
+            "row_gram_equals_gram": true,
+            "row_supports": [
+              [
+                0
+              ],
+              [
+                3
+              ]
+            ]
+          }
+        }
+      },
+      "grams": {
+        "D": {
+          "diag_matches_expected": {
+            "A": true,
+            "B": true,
+            "C": true
+          },
+          "diagonal": [
+            "1",
+            "2"
+          ],
+          "party_spectra_equal": true,
+          "spectra": {
+            "A": {
+              "normalized_multiset": [
+                [
+                  "2/3",
+                  1
+                ],
+                [
+                  "1/3",
+                  1
+                ]
+              ],
+              "trace": "3",
+              "zero_multiplicity": 0
+            },
+            "B": {
+              "normalized_multiset": [
+                [
+                  "2/3",
+                  1
+                ],
+                [
+                  "1/3",
+                  1
+                ]
+              ],
+              "trace": "3",
+              "zero_multiplicity": 0
+            },
+            "C": {
+              "normalized_multiset": [
+                [
+                  "2/3",
+                  1
+                ],
+                [
+                  "1/3",
+                  1
+                ]
+              ],
+              "trace": "3",
+              "zero_multiplicity": 0
+            }
+          }
+        },
+        "U": {
+          "diag_matches_expected": {
+            "A": true,
+            "B": true,
+            "C": true
+          },
+          "diagonal": [
+            "1",
+            "2"
+          ],
+          "party_spectra_equal": true,
+          "spectra": {
+            "A": {
+              "normalized_multiset": [
+                [
+                  "2/3",
+                  1
+                ],
+                [
+                  "1/3",
+                  1
+                ]
+              ],
+              "trace": "3",
+              "zero_multiplicity": 0
+            },
+            "B": {
+              "normalized_multiset": [
+                [
+                  "2/3",
+                  1
+                ],
+                [
+                  "1/3",
+                  1
+                ]
+              ],
+              "trace": "3",
+              "zero_multiplicity": 0
+            },
+            "C": {
+              "normalized_multiset": [
+                [
+                  "2/3",
+                  1
+                ],
+                [
+                  "1/3",
+                  1
+                ]
+              ],
+              "trace": "3",
+              "zero_multiplicity": 0
+            }
+          }
+        },
+        "Y": {
+          "diag_matches_expected": {
+            "A": true,
+            "B": true,
+            "C": true
+          },
+          "diagonal": [
+            "1",
+            "1"
+          ],
+          "party_spectra_equal": true,
+          "spectra": {
+            "A": {
+              "normalized_multiset": [
+                [
+                  "1/2",
+                  2
+                ]
+              ],
+              "trace": "2",
+              "zero_multiplicity": 0
+            },
+            "B": {
+              "normalized_multiset": [
+                [
+                  "1/2",
+                  2
+                ]
+              ],
+              "trace": "2",
+              "zero_multiplicity": 0
+            },
+            "C": {
+              "normalized_multiset": [
+                [
+                  "1/2",
+                  2
+                ]
+              ],
+              "trace": "2",
+              "zero_multiplicity": 0
+            }
+          }
+        }
+      },
+      "labeled_profile_equality": {
+        "U_equals_D_each_cut": true,
+        "U_equals_Y_each_cut": false
+      },
+      "norm_squared": {
+        "D": "3",
+        "U": "3",
+        "U_D_equal_3(d-1)": true,
+        "Y": "2",
+        "Y_equals_d": true
+      },
+      "normalized_squared_singular_values": [
+        [
+          "2/3",
+          1
+        ],
+        [
+          "1/3",
+          1
+        ]
+      ],
+      "squared_singular_values_unnormalized": [
+        "1",
+        "2"
+      ],
+      "tensor_sparse": {
+        "D": [
+          [
+            [
+              0,
+              0,
+              0
+            ],
+            "1"
+          ],
+          [
+            [
+              1,
+              1,
+              1
+            ],
+            "sqrt(2)"
+          ]
+        ],
+        "U": [
+          [
+            [
+              0,
+              1,
+              1
+            ],
+            "1"
+          ],
+          [
+            [
+              1,
+              0,
+              1
+            ],
+            "1"
+          ],
+          [
+            [
+              1,
+              1,
+              0
+            ],
+            "1"
+          ]
+        ],
+        "Y": [
+          [
+            [
+              0,
+              0,
+              0
+            ],
+            "1"
+          ],
+          [
+            [
+              1,
+              1,
+              1
+            ],
+            "1"
+          ]
+        ]
+      }
+    },
+    "25": {
+      "d": 25,
+      "field": "Q(sqrt(2), sqrt(24))",
+      "flat_uniform_1_over_d": {
+        "D": false,
+        "U": false,
+        "Y": true,
+        "balanced_rho_equals_I_over_d": false
+      },
+      "flattening_ranks": {
+        "D": {
+          "A": 25,
+          "B": 25,
+          "C": 25
+        },
+        "U": {
+          "A": 25,
+          "B": 25,
+          "C": 25
+        },
+        "Y": {
+          "A": 25,
+          "B": 25,
+          "C": 25
+        }
+      },
+      "flattenings": {
+        "D": {
+          "A": {
+            "flattening_rank": 25,
+            "row_gram_equals_gram": true,
+            "row_supports": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          "B": {
+            "flattening_rank": 25,
+            "row_gram_equals_gram": true,
+            "row_supports": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          "C": {
+            "flattening_rank": 25,
+            "row_gram_equals_gram": true,
+            "row_supports": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        "U": {
+          "A": {
+            "flattening_rank": 25,
+            "row_gram_equals_gram": true,
+            "row_supports": [
+              24,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2
+            ]
+          },
+          "B": {
+            "flattening_rank": 25,
+            "row_gram_equals_gram": true,
+            "row_supports": [
+              24,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2
+            ]
+          },
+          "C": {
+            "flattening_rank": 25,
+            "row_gram_equals_gram": true,
+            "row_supports": [
+              24,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2
+            ]
+          }
+        },
+        "Y": {
+          "A": {
+            "flattening_rank": 25,
+            "row_gram_equals_gram": true,
+            "row_supports": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          "B": {
+            "flattening_rank": 25,
+            "row_gram_equals_gram": true,
+            "row_supports": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          "C": {
+            "flattening_rank": 25,
+            "row_gram_equals_gram": true,
+            "row_supports": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      },
+      "grams": {
+        "D": {
+          "diag_matches_expected": {
+            "A": true,
+            "B": true,
+            "C": true
+          },
+          "diagonal": [
+            "24",
+            "2",
+            "2",
+            "2",
+            "2",
+            "2",
+            "2",
+            "2",
+            "2",
+            "2",
+            "2",
+            "2",
+            "2",
+            "2",
+            "2",
+            "2",
+            "2",
+            "2",
+            "2",
+            "2",
+            "2",
+            "2",
+            "2",
+            "2",
+            "2"
+          ],
+          "party_spectra_equal": true,
+          "spectra": {
+            "A": {
+              "normalized_multiset": [
+                [
+                  "1/3",
+                  1
+                ],
+                [
+                  "1/36",
+                  24
+                ]
+              ],
+              "trace": "72",
+              "zero_multiplicity": 0
+            },
+            "B": {
+              "normalized_multiset": [
+                [
+                  "1/3",
+                  1
+                ],
+                [
+                  "1/36",
+                  24
+                ]
+              ],
+              "trace": "72",
+              "zero_multiplicity": 0
+            },
+            "C": {
+              "normalized_multiset": [
+                [
+                  "1/3",
+                  1
+                ],
+                [
+                  "1/36",
+                  24
+                ]
+              ],
+              "trace": "72",
+              "zero_multiplicity": 0
+            }
+          }
+        },
+        "U": {
+          "diag_matches_expected": {
+            "A": true,
+            "B": true,
+            "C": true
+          },
+          "diagonal": [
+            "24",
+            "2",
+            "2",
+            "2",
+            "2",
+            "2",
+            "2",
+            "2",
+            "2",
+            "2",
+            "2",
+            "2",
+            "2",
+            "2",
+            "2",
+            "2",
+            "2",
+            "2",
+            "2",
+            "2",
+            "2",
+            "2",
+            "2",
+            "2",
+            "2"
+          ],
+          "party_spectra_equal": true,
+          "spectra": {
+            "A": {
+              "normalized_multiset": [
+                [
+                  "1/3",
+                  1
+                ],
+                [
+                  "1/36",
+                  24
+                ]
+              ],
+              "trace": "72",
+              "zero_multiplicity": 0
+            },
+            "B": {
+              "normalized_multiset": [
+                [
+                  "1/3",
+                  1
+                ],
+                [
+                  "1/36",
+                  24
+                ]
+              ],
+              "trace": "72",
+              "zero_multiplicity": 0
+            },
+            "C": {
+              "normalized_multiset": [
+                [
+                  "1/3",
+                  1
+                ],
+                [
+                  "1/36",
+                  24
+                ]
+              ],
+              "trace": "72",
+              "zero_multiplicity": 0
+            }
+          }
+        },
+        "Y": {
+          "diag_matches_expected": {
+            "A": true,
+            "B": true,
+            "C": true
+          },
+          "diagonal": [
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1"
+          ],
+          "party_spectra_equal": true,
+          "spectra": {
+            "A": {
+              "normalized_multiset": [
+                [
+                  "1/25",
+                  25
+                ]
+              ],
+              "trace": "25",
+              "zero_multiplicity": 0
+            },
+            "B": {
+              "normalized_multiset": [
+                [
+                  "1/25",
+                  25
+                ]
+              ],
+              "trace": "25",
+              "zero_multiplicity": 0
+            },
+            "C": {
+              "normalized_multiset": [
+                [
+                  "1/25",
+                  25
+                ]
+              ],
+              "trace": "25",
+              "zero_multiplicity": 0
+            }
+          }
+        }
+      },
+      "labeled_profile_equality": {
+        "U_equals_D_each_cut": true,
+        "U_equals_Y_each_cut": false
+      },
+      "norm_squared": {
+        "D": "72",
+        "U": "72",
+        "U_D_equal_3(d-1)": true,
+        "Y": "25",
+        "Y_equals_d": true
+      },
+      "normalized_squared_singular_values": [
+        [
+          "1/3",
+          1
+        ],
+        [
+          "1/36",
+          24
+        ]
+      ],
+      "squared_singular_values_unnormalized": [
+        "24",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2"
+      ],
+      "tensor_sparse": {
+        "D": [
+          [
+            [
+              0,
+              0,
+              0
+            ],
+            "2*sqrt(6)"
+          ],
+          [
+            [
+              1,
+              1,
+              1
+            ],
+            "sqrt(2)"
+          ],
+          [
+            [
+              2,
+              2,
+              2
+            ],
+            "sqrt(2)"
+          ],
+          [
+            [
+              3,
+              3,
+              3
+            ],
+            "sqrt(2)"
+          ],
+          [
+            [
+              4,
+              4,
+              4
+            ],
+            "sqrt(2)"
+          ],
+          [
+            [
+              5,
+              5,
+              5
+            ],
+            "sqrt(2)"
+          ],
+          [
+            [
+              6,
+              6,
+              6
+            ],
+            "sqrt(2)"
+          ],
+          [
+            [
+              7,
+              7,
+              7
+            ],
+            "sqrt(2)"
+          ],
+          [
+            [
+              8,
+              8,
+              8
+            ],
+            "sqrt(2)"
+          ],
+          [
+            [
+              9,
+              9,
+              9
+            ],
+            "sqrt(2)"
+          ],
+          [
+            [
+              10,
+              10,
+              10
+            ],
+            "sqrt(2)"
+          ],
+          [
+            [
+              11,
+              11,
+              11
+            ],
+            "sqrt(2)"
+          ],
+          [
+            [
+              12,
+              12,
+              12
+            ],
+            "sqrt(2)"
+          ],
+          [
+            [
+              13,
+              13,
+              13
+            ],
+            "sqrt(2)"
+          ],
+          [
+            [
+              14,
+              14,
+              14
+            ],
+            "sqrt(2)"
+          ],
+          [
+            [
+              15,
+              15,
+              15
+            ],
+            "sqrt(2)"
+          ],
+          [
+            [
+              16,
+              16,
+              16
+            ],
+            "sqrt(2)"
+          ],
+          [
+            [
+              17,
+              17,
+              17
+            ],
+            "sqrt(2)"
+          ],
+          [
+            [
+              18,
+              18,
+              18
+            ],
+            "sqrt(2)"
+          ],
+          [
+            [
+              19,
+              19,
+              19
+            ],
+            "sqrt(2)"
+          ],
+          [
+            [
+              20,
+              20,
+              20
+            ],
+            "sqrt(2)"
+          ],
+          [
+            [
+              21,
+              21,
+              21
+            ],
+            "sqrt(2)"
+          ],
+          [
+            [
+              22,
+              22,
+              22
+            ],
+            "sqrt(2)"
+          ],
+          [
+            [
+              23,
+              23,
+              23
+            ],
+            "sqrt(2)"
+          ],
+          [
+            [
+              24,
+              24,
+              24
+            ],
+            "sqrt(2)"
+          ]
+        ],
+        "U": [
+          [
+            [
+              0,
+              1,
+              1
+            ],
+            "1"
+          ],
+          [
+            [
+              0,
+              2,
+              2
+            ],
+            "1"
+          ],
+          [
+            [
+              0,
+              3,
+              3
+            ],
+            "1"
+          ],
+          [
+            [
+              0,
+              4,
+              4
+            ],
+            "1"
+          ],
+          [
+            [
+              0,
+              5,
+              5
+            ],
+            "1"
+          ],
+          [
+            [
+              0,
+              6,
+              6
+            ],
+            "1"
+          ],
+          [
+            [
+              0,
+              7,
+              7
+            ],
+            "1"
+          ],
+          [
+            [
+              0,
+              8,
+              8
+            ],
+            "1"
+          ],
+          [
+            [
+              0,
+              9,
+              9
+            ],
+            "1"
+          ],
+          [
+            [
+              0,
+              10,
+              10
+            ],
+            "1"
+          ],
+          [
+            [
+              0,
+              11,
+              11
+            ],
+            "1"
+          ],
+          [
+            [
+              0,
+              12,
+              12
+            ],
+            "1"
+          ],
+          [
+            [
+              0,
+              13,
+              13
+            ],
+            "1"
+          ],
+          [
+            [
+              0,
+              14,
+              14
+            ],
+            "1"
+          ],
+          [
+            [
+              0,
+              15,
+              15
+            ],
+            "1"
+          ],
+          [
+            [
+              0,
+              16,
+              16
+            ],
+            "1"
+          ],
+          [
+            [
+              0,
+              17,
+              17
+            ],
+            "1"
+          ],
+          [
+            [
+              0,
+              18,
+              18
+            ],
+            "1"
+          ],
+          [
+            [
+              0,
+              19,
+              19
+            ],
+            "1"
+          ],
+          [
+            [
+              0,
+              20,
+              20
+            ],
+            "1"
+          ],
+          [
+            [
+              0,
+              21,
+              21
+            ],
+            "1"
+          ],
+          [
+            [
+              0,
+              22,
+              22
+            ],
+            "1"
+          ],
+          [
+            [
+              0,
+              23,
+              23
+            ],
+            "1"
+          ],
+          [
+            [
+              0,
+              24,
+              24
+            ],
+            "1"
+          ],
+          [
+            [
+              1,
+              0,
+              1
+            ],
+            "1"
+          ],
+          [
+            [
+              1,
+              1,
+              0
+            ],
+            "1"
+          ],
+          [
+            [
+              2,
+              0,
+              2
+            ],
+            "1"
+          ],
+          [
+            [
+              2,
+              2,
+              0
+            ],
+            "1"
+          ],
+          [
+            [
+              3,
+              0,
+              3
+            ],
+            "1"
+          ],
+          [
+            [
+              3,
+              3,
+              0
+            ],
+            "1"
+          ],
+          [
+            [
+              4,
+              0,
+              4
+            ],
+            "1"
+          ],
+          [
+            [
+              4,
+              4,
+              0
+            ],
+            "1"
+          ],
+          [
+            [
+              5,
+              0,
+              5
+            ],
+            "1"
+          ],
+          [
+            [
+              5,
+              5,
+              0
+            ],
+            "1"
+          ],
+          [
+            [
+              6,
+              0,
+              6
+            ],
+            "1"
+          ],
+          [
+            [
+              6,
+              6,
+              0
+            ],
+            "1"
+          ],
+          [
+            [
+              7,
+              0,
+              7
+            ],
+            "1"
+          ],
+          [
+            [
+              7,
+              7,
+              0
+            ],
+            "1"
+          ],
+          [
+            [
+              8,
+              0,
+              8
+            ],
+            "1"
+          ],
+          [
+            [
+              8,
+              8,
+              0
+            ],
+            "1"
+          ],
+          [
+            [
+              9,
+              0,
+              9
+            ],
+            "1"
+          ],
+          [
+            [
+              9,
+              9,
+              0
+            ],
+            "1"
+          ],
+          [
+            [
+              10,
+              0,
+              10
+            ],
+            "1"
+          ],
+          [
+            [
+              10,
+              10,
+              0
+            ],
+            "1"
+          ],
+          [
+            [
+              11,
+              0,
+              11
+            ],
+            "1"
+          ],
+          [
+            [
+              11,
+              11,
+              0
+            ],
+            "1"
+          ],
+          [
+            [
+              12,
+              0,
+              12
+            ],
+            "1"
+          ],
+          [
+            [
+              12,
+              12,
+              0
+            ],
+            "1"
+          ],
+          [
+            [
+              13,
+              0,
+              13
+            ],
+            "1"
+          ],
+          [
+            [
+              13,
+              13,
+              0
+            ],
+            "1"
+          ],
+          [
+            [
+              14,
+              0,
+              14
+            ],
+            "1"
+          ],
+          [
+            [
+              14,
+              14,
+              0
+            ],
+            "1"
+          ],
+          [
+            [
+              15,
+              0,
+              15
+            ],
+            "1"
+          ],
+          [
+            [
+              15,
+              15,
+              0
+            ],
+            "1"
+          ],
+          [
+            [
+              16,
+              0,
+              16
+            ],
+            "1"
+          ],
+          [
+            [
+              16,
+              16,
+              0
+            ],
+            "1"
+          ],
+          [
+            [
+              17,
+              0,
+              17
+            ],
+            "1"
+          ],
+          [
+            [
+              17,
+              17,
+              0
+            ],
+            "1"
+          ],
+          [
+            [
+              18,
+              0,
+              18
+            ],
+            "1"
+          ],
+          [
+            [
+              18,
+              18,
+              0
+            ],
+            "1"
+          ],
+          [
+            [
+              19,
+              0,
+              19
+            ],
+            "1"
+          ],
+          [
+            [
+              19,
+              19,
+              0
+            ],
+            "1"
+          ],
+          [
+            [
+              20,
+              0,
+              20
+            ],
+            "1"
+          ],
+          [
+            [
+              20,
+              20,
+              0
+            ],
+            "1"
+          ],
+          [
+            [
+              21,
+              0,
+              21
+            ],
+            "1"
+          ],
+          [
+            [
+              21,
+              21,
+              0
+            ],
+            "1"
+          ],
+          [
+            [
+              22,
+              0,
+              22
+            ],
+            "1"
+          ],
+          [
+            [
+              22,
+              22,
+              0
+            ],
+            "1"
+          ],
+          [
+            [
+              23,
+              0,
+              23
+            ],
+            "1"
+          ],
+          [
+            [
+              23,
+              23,
+              0
+            ],
+            "1"
+          ],
+          [
+            [
+              24,
+              0,
+              24
+            ],
+            "1"
+          ],
+          [
+            [
+              24,
+              24,
+              0
+            ],
+            "1"
+          ]
+        ],
+        "Y": [
+          [
+            [
+              0,
+              0,
+              0
+            ],
+            "1"
+          ],
+          [
+            [
+              1,
+              1,
+              1
+            ],
+            "1"
+          ],
+          [
+            [
+              2,
+              2,
+              2
+            ],
+            "1"
+          ],
+          [
+            [
+              3,
+              3,
+              3
+            ],
+            "1"
+          ],
+          [
+            [
+              4,
+              4,
+              4
+            ],
+            "1"
+          ],
+          [
+            [
+              5,
+              5,
+              5
+            ],
+            "1"
+          ],
+          [
+            [
+              6,
+              6,
+              6
+            ],
+            "1"
+          ],
+          [
+            [
+              7,
+              7,
+              7
+            ],
+            "1"
+          ],
+          [
+            [
+              8,
+              8,
+              8
+            ],
+            "1"
+          ],
+          [
+            [
+              9,
+              9,
+              9
+            ],
+            "1"
+          ],
+          [
+            [
+              10,
+              10,
+              10
+            ],
+            "1"
+          ],
+          [
+            [
+              11,
+              11,
+              11
+            ],
+            "1"
+          ],
+          [
+            [
+              12,
+              12,
+              12
+            ],
+            "1"
+          ],
+          [
+            [
+              13,
+              13,
+              13
+            ],
+            "1"
+          ],
+          [
+            [
+              14,
+              14,
+              14
+            ],
+            "1"
+          ],
+          [
+            [
+              15,
+              15,
+              15
+            ],
+            "1"
+          ],
+          [
+            [
+              16,
+              16,
+              16
+            ],
+            "1"
+          ],
+          [
+            [
+              17,
+              17,
+              17
+            ],
+            "1"
+          ],
+          [
+            [
+              18,
+              18,
+              18
+            ],
+            "1"
+          ],
+          [
+            [
+              19,
+              19,
+              19
+            ],
+            "1"
+          ],
+          [
+            [
+              20,
+              20,
+              20
+            ],
+            "1"
+          ],
+          [
+            [
+              21,
+              21,
+              21
+            ],
+            "1"
+          ],
+          [
+            [
+              22,
+              22,
+              22
+            ],
+            "1"
+          ],
+          [
+            [
+              23,
+              23,
+              23
+            ],
+            "1"
+          ],
+          [
+            [
+              24,
+              24,
+              24
+            ],
+            "1"
+          ]
+        ]
+      }
+    },
+    "3": {
+      "d": 3,
+      "dense_flattening": {
+        "D_A_vs_BC": [
+          [
+            "sqrt(2)",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "sqrt(2)",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "sqrt(2)"
+          ]
+        ],
+        "U_A_vs_BC": [
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "1",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0"
+          ]
+        ]
+      },
+      "field": "Q(sqrt(2), sqrt(2))",
+      "flat_uniform_1_over_d": {
+        "D": true,
+        "U": true,
+        "Y": true,
+        "balanced_rho_equals_I_over_d": true
+      },
+      "flattening_ranks": {
+        "D": {
+          "A": 3,
+          "B": 3,
+          "C": 3
+        },
+        "U": {
+          "A": 3,
+          "B": 3,
+          "C": 3
+        },
+        "Y": {
+          "A": 3,
+          "B": 3,
+          "C": 3
+        }
+      },
+      "flattenings": {
+        "D": {
+          "A": {
+            "flattening_rank": 3,
+            "row_gram_equals_gram": true,
+            "row_supports": [
+              [
+                0
+              ],
+              [
+                4
+              ],
+              [
+                8
+              ]
+            ]
+          },
+          "B": {
+            "flattening_rank": 3,
+            "row_gram_equals_gram": true,
+            "row_supports": [
+              [
+                0
+              ],
+              [
+                4
+              ],
+              [
+                8
+              ]
+            ]
+          },
+          "C": {
+            "flattening_rank": 3,
+            "row_gram_equals_gram": true,
+            "row_supports": [
+              [
+                0
+              ],
+              [
+                4
+              ],
+              [
+                8
+              ]
+            ]
+          }
+        },
+        "U": {
+          "A": {
+            "flattening_rank": 3,
+            "row_gram_equals_gram": true,
+            "row_supports": [
+              [
+                4,
+                8
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                2,
+                6
+              ]
+            ]
+          },
+          "B": {
+            "flattening_rank": 3,
+            "row_gram_equals_gram": true,
+            "row_supports": [
+              [
+                4,
+                8
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                2,
+                6
+              ]
+            ]
+          },
+          "C": {
+            "flattening_rank": 3,
+            "row_gram_equals_gram": true,
+            "row_supports": [
+              [
+                4,
+                8
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                2,
+                6
+              ]
+            ]
+          }
+        },
+        "Y": {
+          "A": {
+            "flattening_rank": 3,
+            "row_gram_equals_gram": true,
+            "row_supports": [
+              [
+                0
+              ],
+              [
+                4
+              ],
+              [
+                8
+              ]
+            ]
+          },
+          "B": {
+            "flattening_rank": 3,
+            "row_gram_equals_gram": true,
+            "row_supports": [
+              [
+                0
+              ],
+              [
+                4
+              ],
+              [
+                8
+              ]
+            ]
+          },
+          "C": {
+            "flattening_rank": 3,
+            "row_gram_equals_gram": true,
+            "row_supports": [
+              [
+                0
+              ],
+              [
+                4
+              ],
+              [
+                8
+              ]
+            ]
+          }
+        }
+      },
+      "grams": {
+        "D": {
+          "diag_matches_expected": {
+            "A": true,
+            "B": true,
+            "C": true
+          },
+          "diagonal": [
+            "2",
+            "2",
+            "2"
+          ],
+          "party_spectra_equal": true,
+          "spectra": {
+            "A": {
+              "normalized_multiset": [
+                [
+                  "1/3",
+                  3
+                ]
+              ],
+              "trace": "6",
+              "zero_multiplicity": 0
+            },
+            "B": {
+              "normalized_multiset": [
+                [
+                  "1/3",
+                  3
+                ]
+              ],
+              "trace": "6",
+              "zero_multiplicity": 0
+            },
+            "C": {
+              "normalized_multiset": [
+                [
+                  "1/3",
+                  3
+                ]
+              ],
+              "trace": "6",
+              "zero_multiplicity": 0
+            }
+          }
+        },
+        "U": {
+          "diag_matches_expected": {
+            "A": true,
+            "B": true,
+            "C": true
+          },
+          "diagonal": [
+            "2",
+            "2",
+            "2"
+          ],
+          "party_spectra_equal": true,
+          "spectra": {
+            "A": {
+              "normalized_multiset": [
+                [
+                  "1/3",
+                  3
+                ]
+              ],
+              "trace": "6",
+              "zero_multiplicity": 0
+            },
+            "B": {
+              "normalized_multiset": [
+                [
+                  "1/3",
+                  3
+                ]
+              ],
+              "trace": "6",
+              "zero_multiplicity": 0
+            },
+            "C": {
+              "normalized_multiset": [
+                [
+                  "1/3",
+                  3
+                ]
+              ],
+              "trace": "6",
+              "zero_multiplicity": 0
+            }
+          }
+        },
+        "Y": {
+          "diag_matches_expected": {
+            "A": true,
+            "B": true,
+            "C": true
+          },
+          "diagonal": [
+            "1",
+            "1",
+            "1"
+          ],
+          "party_spectra_equal": true,
+          "spectra": {
+            "A": {
+              "normalized_multiset": [
+                [
+                  "1/3",
+                  3
+                ]
+              ],
+              "trace": "3",
+              "zero_multiplicity": 0
+            },
+            "B": {
+              "normalized_multiset": [
+                [
+                  "1/3",
+                  3
+                ]
+              ],
+              "trace": "3",
+              "zero_multiplicity": 0
+            },
+            "C": {
+              "normalized_multiset": [
+                [
+                  "1/3",
+                  3
+                ]
+              ],
+              "trace": "3",
+              "zero_multiplicity": 0
+            }
+          }
+        }
+      },
+      "labeled_profile_equality": {
+        "U_equals_D_each_cut": true,
+        "U_equals_Y_each_cut": true
+      },
+      "norm_squared": {
+        "D": "6",
+        "U": "6",
+        "U_D_equal_3(d-1)": true,
+        "Y": "3",
+        "Y_equals_d": true
+      },
+      "normalized_squared_singular_values": [
+        [
+          "1/3",
+          3
+        ]
+      ],
+      "squared_singular_values_unnormalized": [
+        "2",
+        "2",
+        "2"
+      ],
+      "tensor_sparse": {
+        "D": [
+          [
+            [
+              0,
+              0,
+              0
+            ],
+            "sqrt(2)"
+          ],
+          [
+            [
+              1,
+              1,
+              1
+            ],
+            "sqrt(2)"
+          ],
+          [
+            [
+              2,
+              2,
+              2
+            ],
+            "sqrt(2)"
+          ]
+        ],
+        "U": [
+          [
+            [
+              0,
+              1,
+              1
+            ],
+            "1"
+          ],
+          [
+            [
+              0,
+              2,
+              2
+            ],
+            "1"
+          ],
+          [
+            [
+              1,
+              0,
+              1
+            ],
+            "1"
+          ],
+          [
+            [
+              1,
+              1,
+              0
+            ],
+            "1"
+          ],
+          [
+            [
+              2,
+              0,
+              2
+            ],
+            "1"
+          ],
+          [
+            [
+              2,
+              2,
+              0
+            ],
+            "1"
+          ]
+        ],
+        "Y": [
+          [
+            [
+              0,
+              0,
+              0
+            ],
+            "1"
+          ],
+          [
+            [
+              1,
+              1,
+              1
+            ],
+            "1"
+          ],
+          [
+            [
+              2,
+              2,
+              2
+            ],
+            "1"
+          ]
+        ]
+      }
+    },
+    "4": {
+      "d": 4,
+      "field": "Q(sqrt(2), sqrt(3))",
+      "flat_uniform_1_over_d": {
+        "D": false,
+        "U": false,
+        "Y": true,
+        "balanced_rho_equals_I_over_d": false
+      },
+      "flattening_ranks": {
+        "D": {
+          "A": 4,
+          "B": 4,
+          "C": 4
+        },
+        "U": {
+          "A": 4,
+          "B": 4,
+          "C": 4
+        },
+        "Y": {
+          "A": 4,
+          "B": 4,
+          "C": 4
+        }
+      },
+      "flattenings": {
+        "D": {
+          "A": {
+            "flattening_rank": 4,
+            "row_gram_equals_gram": true,
+            "row_supports": [
+              [
+                0
+              ],
+              [
+                5
+              ],
+              [
+                10
+              ],
+              [
+                15
+              ]
+            ]
+          },
+          "B": {
+            "flattening_rank": 4,
+            "row_gram_equals_gram": true,
+            "row_supports": [
+              [
+                0
+              ],
+              [
+                5
+              ],
+              [
+                10
+              ],
+              [
+                15
+              ]
+            ]
+          },
+          "C": {
+            "flattening_rank": 4,
+            "row_gram_equals_gram": true,
+            "row_supports": [
+              [
+                0
+              ],
+              [
+                5
+              ],
+              [
+                10
+              ],
+              [
+                15
+              ]
+            ]
+          }
+        },
+        "U": {
+          "A": {
+            "flattening_rank": 4,
+            "row_gram_equals_gram": true,
+            "row_supports": [
+              [
+                5,
+                10,
+                15
+              ],
+              [
+                1,
+                4
+              ],
+              [
+                2,
+                8
+              ],
+              [
+                3,
+                12
+              ]
+            ]
+          },
+          "B": {
+            "flattening_rank": 4,
+            "row_gram_equals_gram": true,
+            "row_supports": [
+              [
+                5,
+                10,
+                15
+              ],
+              [
+                1,
+                4
+              ],
+              [
+                2,
+                8
+              ],
+              [
+                3,
+                12
+              ]
+            ]
+          },
+          "C": {
+            "flattening_rank": 4,
+            "row_gram_equals_gram": true,
+            "row_supports": [
+              [
+                5,
+                10,
+                15
+              ],
+              [
+                1,
+                4
+              ],
+              [
+                2,
+                8
+              ],
+              [
+                3,
+                12
+              ]
+            ]
+          }
+        },
+        "Y": {
+          "A": {
+            "flattening_rank": 4,
+            "row_gram_equals_gram": true,
+            "row_supports": [
+              [
+                0
+              ],
+              [
+                5
+              ],
+              [
+                10
+              ],
+              [
+                15
+              ]
+            ]
+          },
+          "B": {
+            "flattening_rank": 4,
+            "row_gram_equals_gram": true,
+            "row_supports": [
+              [
+                0
+              ],
+              [
+                5
+              ],
+              [
+                10
+              ],
+              [
+                15
+              ]
+            ]
+          },
+          "C": {
+            "flattening_rank": 4,
+            "row_gram_equals_gram": true,
+            "row_supports": [
+              [
+                0
+              ],
+              [
+                5
+              ],
+              [
+                10
+              ],
+              [
+                15
+              ]
+            ]
+          }
+        }
+      },
+      "grams": {
+        "D": {
+          "diag_matches_expected": {
+            "A": true,
+            "B": true,
+            "C": true
+          },
+          "diagonal": [
+            "3",
+            "2",
+            "2",
+            "2"
+          ],
+          "party_spectra_equal": true,
+          "spectra": {
+            "A": {
+              "normalized_multiset": [
+                [
+                  "1/3",
+                  1
+                ],
+                [
+                  "2/9",
+                  3
+                ]
+              ],
+              "trace": "9",
+              "zero_multiplicity": 0
+            },
+            "B": {
+              "normalized_multiset": [
+                [
+                  "1/3",
+                  1
+                ],
+                [
+                  "2/9",
+                  3
+                ]
+              ],
+              "trace": "9",
+              "zero_multiplicity": 0
+            },
+            "C": {
+              "normalized_multiset": [
+                [
+                  "1/3",
+                  1
+                ],
+                [
+                  "2/9",
+                  3
+                ]
+              ],
+              "trace": "9",
+              "zero_multiplicity": 0
+            }
+          }
+        },
+        "U": {
+          "diag_matches_expected": {
+            "A": true,
+            "B": true,
+            "C": true
+          },
+          "diagonal": [
+            "3",
+            "2",
+            "2",
+            "2"
+          ],
+          "party_spectra_equal": true,
+          "spectra": {
+            "A": {
+              "normalized_multiset": [
+                [
+                  "1/3",
+                  1
+                ],
+                [
+                  "2/9",
+                  3
+                ]
+              ],
+              "trace": "9",
+              "zero_multiplicity": 0
+            },
+            "B": {
+              "normalized_multiset": [
+                [
+                  "1/3",
+                  1
+                ],
+                [
+                  "2/9",
+                  3
+                ]
+              ],
+              "trace": "9",
+              "zero_multiplicity": 0
+            },
+            "C": {
+              "normalized_multiset": [
+                [
+                  "1/3",
+                  1
+                ],
+                [
+                  "2/9",
+                  3
+                ]
+              ],
+              "trace": "9",
+              "zero_multiplicity": 0
+            }
+          }
+        },
+        "Y": {
+          "diag_matches_expected": {
+            "A": true,
+            "B": true,
+            "C": true
+          },
+          "diagonal": [
+            "1",
+            "1",
+            "1",
+            "1"
+          ],
+          "party_spectra_equal": true,
+          "spectra": {
+            "A": {
+              "normalized_multiset": [
+                [
+                  "1/4",
+                  4
+                ]
+              ],
+              "trace": "4",
+              "zero_multiplicity": 0
+            },
+            "B": {
+              "normalized_multiset": [
+                [
+                  "1/4",
+                  4
+                ]
+              ],
+              "trace": "4",
+              "zero_multiplicity": 0
+            },
+            "C": {
+              "normalized_multiset": [
+                [
+                  "1/4",
+                  4
+                ]
+              ],
+              "trace": "4",
+              "zero_multiplicity": 0
+            }
+          }
+        }
+      },
+      "labeled_profile_equality": {
+        "U_equals_D_each_cut": true,
+        "U_equals_Y_each_cut": false
+      },
+      "norm_squared": {
+        "D": "9",
+        "U": "9",
+        "U_D_equal_3(d-1)": true,
+        "Y": "4",
+        "Y_equals_d": true
+      },
+      "normalized_squared_singular_values": [
+        [
+          "1/3",
+          1
+        ],
+        [
+          "2/9",
+          3
+        ]
+      ],
+      "squared_singular_values_unnormalized": [
+        "3",
+        "2",
+        "2",
+        "2"
+      ],
+      "tensor_sparse": {
+        "D": [
+          [
+            [
+              0,
+              0,
+              0
+            ],
+            "sqrt(3)"
+          ],
+          [
+            [
+              1,
+              1,
+              1
+            ],
+            "sqrt(2)"
+          ],
+          [
+            [
+              2,
+              2,
+              2
+            ],
+            "sqrt(2)"
+          ],
+          [
+            [
+              3,
+              3,
+              3
+            ],
+            "sqrt(2)"
+          ]
+        ],
+        "U": [
+          [
+            [
+              0,
+              1,
+              1
+            ],
+            "1"
+          ],
+          [
+            [
+              0,
+              2,
+              2
+            ],
+            "1"
+          ],
+          [
+            [
+              0,
+              3,
+              3
+            ],
+            "1"
+          ],
+          [
+            [
+              1,
+              0,
+              1
+            ],
+            "1"
+          ],
+          [
+            [
+              1,
+              1,
+              0
+            ],
+            "1"
+          ],
+          [
+            [
+              2,
+              0,
+              2
+            ],
+            "1"
+          ],
+          [
+            [
+              2,
+              2,
+              0
+            ],
+            "1"
+          ],
+          [
+            [
+              3,
+              0,
+              3
+            ],
+            "1"
+          ],
+          [
+            [
+              3,
+              3,
+              0
+            ],
+            "1"
+          ]
+        ],
+        "Y": [
+          [
+            [
+              0,
+              0,
+              0
+            ],
+            "1"
+          ],
+          [
+            [
+              1,
+              1,
+              1
+            ],
+            "1"
+          ],
+          [
+            [
+              2,
+              2,
+              2
+            ],
+            "1"
+          ],
+          [
+            [
+              3,
+              3,
+              3
+            ],
+            "1"
+          ]
+        ]
+      }
+    },
+    "5": {
+      "d": 5,
+      "field": "Q(sqrt(2), sqrt(4))",
+      "flat_uniform_1_over_d": {
+        "D": false,
+        "U": false,
+        "Y": true,
+        "balanced_rho_equals_I_over_d": false
+      },
+      "flattening_ranks": {
+        "D": {
+          "A": 5,
+          "B": 5,
+          "C": 5
+        },
+        "U": {
+          "A": 5,
+          "B": 5,
+          "C": 5
+        },
+        "Y": {
+          "A": 5,
+          "B": 5,
+          "C": 5
+        }
+      },
+      "flattenings": {
+        "D": {
+          "A": {
+            "flattening_rank": 5,
+            "row_gram_equals_gram": true,
+            "row_supports": [
+              [
+                0
+              ],
+              [
+                6
+              ],
+              [
+                12
+              ],
+              [
+                18
+              ],
+              [
+                24
+              ]
+            ]
+          },
+          "B": {
+            "flattening_rank": 5,
+            "row_gram_equals_gram": true,
+            "row_supports": [
+              [
+                0
+              ],
+              [
+                6
+              ],
+              [
+                12
+              ],
+              [
+                18
+              ],
+              [
+                24
+              ]
+            ]
+          },
+          "C": {
+            "flattening_rank": 5,
+            "row_gram_equals_gram": true,
+            "row_supports": [
+              [
+                0
+              ],
+              [
+                6
+              ],
+              [
+                12
+              ],
+              [
+                18
+              ],
+              [
+                24
+              ]
+            ]
+          }
+        },
+        "U": {
+          "A": {
+            "flattening_rank": 5,
+            "row_gram_equals_gram": true,
+            "row_supports": [
+              [
+                6,
+                12,
+                18,
+                24
+              ],
+              [
+                1,
+                5
+              ],
+              [
+                2,
+                10
+              ],
+              [
+                3,
+                15
+              ],
+              [
+                4,
+                20
+              ]
+            ]
+          },
+          "B": {
+            "flattening_rank": 5,
+            "row_gram_equals_gram": true,
+            "row_supports": [
+              [
+                6,
+                12,
+                18,
+                24
+              ],
+              [
+                1,
+                5
+              ],
+              [
+                2,
+                10
+              ],
+              [
+                3,
+                15
+              ],
+              [
+                4,
+                20
+              ]
+            ]
+          },
+          "C": {
+            "flattening_rank": 5,
+            "row_gram_equals_gram": true,
+            "row_supports": [
+              [
+                6,
+                12,
+                18,
+                24
+              ],
+              [
+                1,
+                5
+              ],
+              [
+                2,
+                10
+              ],
+              [
+                3,
+                15
+              ],
+              [
+                4,
+                20
+              ]
+            ]
+          }
+        },
+        "Y": {
+          "A": {
+            "flattening_rank": 5,
+            "row_gram_equals_gram": true,
+            "row_supports": [
+              [
+                0
+              ],
+              [
+                6
+              ],
+              [
+                12
+              ],
+              [
+                18
+              ],
+              [
+                24
+              ]
+            ]
+          },
+          "B": {
+            "flattening_rank": 5,
+            "row_gram_equals_gram": true,
+            "row_supports": [
+              [
+                0
+              ],
+              [
+                6
+              ],
+              [
+                12
+              ],
+              [
+                18
+              ],
+              [
+                24
+              ]
+            ]
+          },
+          "C": {
+            "flattening_rank": 5,
+            "row_gram_equals_gram": true,
+            "row_supports": [
+              [
+                0
+              ],
+              [
+                6
+              ],
+              [
+                12
+              ],
+              [
+                18
+              ],
+              [
+                24
+              ]
+            ]
+          }
+        }
+      },
+      "grams": {
+        "D": {
+          "diag_matches_expected": {
+            "A": true,
+            "B": true,
+            "C": true
+          },
+          "diagonal": [
+            "4",
+            "2",
+            "2",
+            "2",
+            "2"
+          ],
+          "party_spectra_equal": true,
+          "spectra": {
+            "A": {
+              "normalized_multiset": [
+                [
+                  "1/3",
+                  1
+                ],
+                [
+                  "1/6",
+                  4
+                ]
+              ],
+              "trace": "12",
+              "zero_multiplicity": 0
+            },
+            "B": {
+              "normalized_multiset": [
+                [
+                  "1/3",
+                  1
+                ],
+                [
+                  "1/6",
+                  4
+                ]
+              ],
+              "trace": "12",
+              "zero_multiplicity": 0
+            },
+            "C": {
+              "normalized_multiset": [
+                [
+                  "1/3",
+                  1
+                ],
+                [
+                  "1/6",
+                  4
+                ]
+              ],
+              "trace": "12",
+              "zero_multiplicity": 0
+            }
+          }
+        },
+        "U": {
+          "diag_matches_expected": {
+            "A": true,
+            "B": true,
+            "C": true
+          },
+          "diagonal": [
+            "4",
+            "2",
+            "2",
+            "2",
+            "2"
+          ],
+          "party_spectra_equal": true,
+          "spectra": {
+            "A": {
+              "normalized_multiset": [
+                [
+                  "1/3",
+                  1
+                ],
+                [
+                  "1/6",
+                  4
+                ]
+              ],
+              "trace": "12",
+              "zero_multiplicity": 0
+            },
+            "B": {
+              "normalized_multiset": [
+                [
+                  "1/3",
+                  1
+                ],
+                [
+                  "1/6",
+                  4
+                ]
+              ],
+              "trace": "12",
+              "zero_multiplicity": 0
+            },
+            "C": {
+              "normalized_multiset": [
+                [
+                  "1/3",
+                  1
+                ],
+                [
+                  "1/6",
+                  4
+                ]
+              ],
+              "trace": "12",
+              "zero_multiplicity": 0
+            }
+          }
+        },
+        "Y": {
+          "diag_matches_expected": {
+            "A": true,
+            "B": true,
+            "C": true
+          },
+          "diagonal": [
+            "1",
+            "1",
+            "1",
+            "1",
+            "1"
+          ],
+          "party_spectra_equal": true,
+          "spectra": {
+            "A": {
+              "normalized_multiset": [
+                [
+                  "1/5",
+                  5
+                ]
+              ],
+              "trace": "5",
+              "zero_multiplicity": 0
+            },
+            "B": {
+              "normalized_multiset": [
+                [
+                  "1/5",
+                  5
+                ]
+              ],
+              "trace": "5",
+              "zero_multiplicity": 0
+            },
+            "C": {
+              "normalized_multiset": [
+                [
+                  "1/5",
+                  5
+                ]
+              ],
+              "trace": "5",
+              "zero_multiplicity": 0
+            }
+          }
+        }
+      },
+      "labeled_profile_equality": {
+        "U_equals_D_each_cut": true,
+        "U_equals_Y_each_cut": false
+      },
+      "norm_squared": {
+        "D": "12",
+        "U": "12",
+        "U_D_equal_3(d-1)": true,
+        "Y": "5",
+        "Y_equals_d": true
+      },
+      "normalized_squared_singular_values": [
+        [
+          "1/3",
+          1
+        ],
+        [
+          "1/6",
+          4
+        ]
+      ],
+      "squared_singular_values_unnormalized": [
+        "4",
+        "2",
+        "2",
+        "2",
+        "2"
+      ],
+      "tensor_sparse": {
+        "D": [
+          [
+            [
+              0,
+              0,
+              0
+            ],
+            "2"
+          ],
+          [
+            [
+              1,
+              1,
+              1
+            ],
+            "sqrt(2)"
+          ],
+          [
+            [
+              2,
+              2,
+              2
+            ],
+            "sqrt(2)"
+          ],
+          [
+            [
+              3,
+              3,
+              3
+            ],
+            "sqrt(2)"
+          ],
+          [
+            [
+              4,
+              4,
+              4
+            ],
+            "sqrt(2)"
+          ]
+        ],
+        "U": [
+          [
+            [
+              0,
+              1,
+              1
+            ],
+            "1"
+          ],
+          [
+            [
+              0,
+              2,
+              2
+            ],
+            "1"
+          ],
+          [
+            [
+              0,
+              3,
+              3
+            ],
+            "1"
+          ],
+          [
+            [
+              0,
+              4,
+              4
+            ],
+            "1"
+          ],
+          [
+            [
+              1,
+              0,
+              1
+            ],
+            "1"
+          ],
+          [
+            [
+              1,
+              1,
+              0
+            ],
+            "1"
+          ],
+          [
+            [
+              2,
+              0,
+              2
+            ],
+            "1"
+          ],
+          [
+            [
+              2,
+              2,
+              0
+            ],
+            "1"
+          ],
+          [
+            [
+              3,
+              0,
+              3
+            ],
+            "1"
+          ],
+          [
+            [
+              3,
+              3,
+              0
+            ],
+            "1"
+          ],
+          [
+            [
+              4,
+              0,
+              4
+            ],
+            "1"
+          ],
+          [
+            [
+              4,
+              4,
+              0
+            ],
+            "1"
+          ]
+        ],
+        "Y": [
+          [
+            [
+              0,
+              0,
+              0
+            ],
+            "1"
+          ],
+          [
+            [
+              1,
+              1,
+              1
+            ],
+            "1"
+          ],
+          [
+            [
+              2,
+              2,
+              2
+            ],
+            "1"
+          ],
+          [
+            [
+              3,
+              3,
+              3
+            ],
+            "1"
+          ],
+          [
+            [
+              4,
+              4,
+              4
+            ],
+            "1"
+          ]
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,2097 @@
+{
+  "asymptotic_subrank": {
+    "definitions": {
+      "M_restriction": "local matrices with at most one nonzero entry in each row and each column (CVZ17 Section 4.1; CVZ_GRAPH introduction and definition; Strassen 1987 Section 6)",
+      "Q_of_support": "Q(Phi) = largest free diagonal of the support set Phi in the displayed standard basis (CVZ Section 4.1; equals largest monomial M-restriction subrank)",
+      "Q_of_tensor": "Q(T) = max{s in N : <s>_4 <= T} by arbitrary local linear maps",
+      "Q_tilde_of_support": "Q~(Phi) = lim_{n->inf} Q(Phi^{x n})^{1/n} (asymptotic monomial subrank in the displayed basis); Q~(Phi) <= Q~(t) for any t with support Phi (CVZ Section 4.1, unnumbered prose)",
+      "Q_tilde_of_tensor": "Q~(T) = lim_{n->inf} Q(T^{x n})^{1/n} (asymptotic subrank, CVZ Section 1.1)"
+    },
+    "exact_Q_tilde_known": false,
+    "improvement": "9/2^{4/3} > sqrt(6) strictly (exact 6th-power comparison 531441/256 > 216); also 9/2^{4/3} > 5/2 and < 4",
+    "lower_bound_proof": "Q(T^{x n}) >= Q_M(T^{x n}) = Q(Phi^{x n}) = tau(2n); tau(2n)^{1/n} -> 9/2^{4/3}",
+    "monomial_asymptotic_subrank_exact": {
+      "T_pauli": "9/2^{4/3}",
+      "T_trivial": "9/2^{4/3}",
+      "basis": "displayed computational basis (F_2^{2n} labels A,B,A^B,A^B)",
+      "proof_inputs": [
+        "Kleinberg 2016 Theorem 1 + p=2 binomial step: tau(m) < 6 C(m, floor(m/3)) <= 6 * 2^{m H_2(1/3)}.",
+        "Kleinberg 2016 Section 3 lower bound (via Elkin Theorem 2 and Fu-Kleinberg construction): tau(m) > C(m', floor(m'/3)) * 2^{-sqrt(16 m'/3)} for all sufficiently large m, m'=3 floor(m/3).",
+        "Standard binomial/Stirling limit C(m, floor(m/3))^{1/m} -> 2^{H_2(1/3)}.",
+        "Support/box equivalence Q(Phi^{x n}) = tau(2n) and Q_M(T^{x n}) = Q(Phi^{x n}).",
+        "KSS16 q=2 corroboration: tau(m) lies between 3 theta^m and theta^{m-o(m)} with theta=3/2^{2/3}."
+      ]
+    },
+    "not_claimed": "This lane does NOT claim Q~(T_trivial)=9/2^{4/3}, Q~(T_pauli)=9/2^{4/3}, or Q~(T)=4.  The lower endpoint is exact only for the asymptotic monomial subrank in the displayed basis.  The upper endpoint 4 is the flattening-rank bound and is not proved tight here.",
+    "prior_interval": {
+      "T_pauli": {
+        "lower": "sqrt(6)",
+        "upper": "4"
+      },
+      "T_trivial": {
+        "lower": "sqrt(6)",
+        "upper": "4"
+      },
+      "source": "committed experiments/round17_oa_subrank claims.tsv claim 03/12 (read as data only)"
+    },
+    "subrank_interval": {
+      "T_pauli": {
+        "lower": "9/2^{4/3}",
+        "lower_exact_for_Q_tilde": false,
+        "upper": "4"
+      },
+      "T_trivial": {
+        "lower": "9/2^{4/3}",
+        "lower_exact_for_Q_tilde": false,
+        "upper": "4"
+      }
+    },
+    "theta_definition": "3/2^{2/3} = 2^{H_2(1/3)} = lim_{m->inf} tau(m)^{1/m}",
+    "theta_squared": "9/2^{4/3} = (729/16)^{1/3} = 2^{2 H_2(1/3)}",
+    "upper_bound_proof": "party-0 flattening rank of T^{x n} is 4^n for both tensors, so Q(T^{x n}) <= 4^n and Q~(T) <= 4"
+  },
+  "box_certificates": {
+    "single_copy": {
+      "signed_pauli": {
+        "all_coefficients_nonzero": true,
+        "all_coefficients_pm1": true,
+        "certified_monomial_restriction": true,
+        "coefficients": [
+          1,
+          -1
+        ],
+        "inside_count": 2,
+        "kind": "pauli",
+        "last_leg_weights": [
+          "1",
+          "-1"
+        ],
+        "m_restriction_note": "the four local maps are r x 4^n matrices with exactly one nonzero entry per row and per column (weights 1,1,1,1/c_j)",
+        "matching": true,
+        "minus_one_count": 1,
+        "n": 1,
+        "plus_one_count": 1,
+        "r": 2,
+        "restricted_equals_unit_tensor": true,
+        "selected_lists": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "shape_ok": true,
+        "subsets_sets": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "terms": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            1,
+            3,
+            3
+          ]
+        ]
+      },
+      "signed_trivial": {
+        "all_coefficients_nonzero": true,
+        "all_coefficients_pm1": true,
+        "certified_monomial_restriction": true,
+        "coefficients": [
+          1,
+          1
+        ],
+        "inside_count": 2,
+        "kind": "trivial",
+        "last_leg_weights": [
+          "1",
+          "1"
+        ],
+        "m_restriction_note": "the four local maps are r x 4^n matrices with exactly one nonzero entry per row and per column (weights 1,1,1,1/c_j)",
+        "matching": true,
+        "minus_one_count": 0,
+        "n": 1,
+        "plus_one_count": 2,
+        "r": 2,
+        "restricted_equals_unit_tensor": true,
+        "selected_lists": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "shape_ok": true,
+        "subsets_sets": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "terms": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            1,
+            3,
+            3
+          ]
+        ]
+      },
+      "unsigned_pauli": {
+        "all_coefficients_nonzero": true,
+        "all_coefficients_pm1": true,
+        "certified_monomial_restriction": true,
+        "coefficients": [
+          1,
+          1
+        ],
+        "inside_count": 2,
+        "kind": "pauli",
+        "last_leg_weights": [
+          "1",
+          "1"
+        ],
+        "m_restriction_note": "the four local maps are r x 4^n matrices with exactly one nonzero entry per row and per column (weights 1,1,1,1/c_j)",
+        "matching": true,
+        "minus_one_count": 0,
+        "n": 1,
+        "plus_one_count": 2,
+        "r": 2,
+        "restricted_equals_unit_tensor": true,
+        "selected_lists": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "shape_ok": true,
+        "subsets_sets": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "terms": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            2,
+            3,
+            3
+          ]
+        ]
+      },
+      "unsigned_trivial": {
+        "all_coefficients_nonzero": true,
+        "all_coefficients_pm1": true,
+        "certified_monomial_restriction": true,
+        "coefficients": [
+          1,
+          1
+        ],
+        "inside_count": 2,
+        "kind": "trivial",
+        "last_leg_weights": [
+          "1",
+          "1"
+        ],
+        "m_restriction_note": "the four local maps are r x 4^n matrices with exactly one nonzero entry per row and per column (weights 1,1,1,1/c_j)",
+        "matching": true,
+        "minus_one_count": 0,
+        "n": 1,
+        "plus_one_count": 2,
+        "r": 2,
+        "restricted_equals_unit_tensor": true,
+        "selected_lists": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "shape_ok": true,
+        "subsets_sets": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "terms": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            2,
+            3,
+            3
+          ]
+        ]
+      }
+    },
+    "square_r6": {
+      "prior_pauli": {
+        "all_coefficients_nonzero": true,
+        "all_coefficients_pm1": true,
+        "certified_monomial_restriction": true,
+        "coefficients": [
+          1,
+          1,
+          -1,
+          1,
+          -1,
+          -1
+        ],
+        "inside_count": 6,
+        "kind": "pauli",
+        "last_leg_weights": [
+          "1",
+          "1",
+          "-1",
+          "1",
+          "-1",
+          "-1"
+        ],
+        "m_restriction_note": "the four local maps are r x 4^n matrices with exactly one nonzero entry per row and per column (weights 1,1,1,1/c_j)",
+        "matching": true,
+        "minus_one_count": 3,
+        "n": 2,
+        "plus_one_count": 3,
+        "r": 6,
+        "restricted_equals_unit_tensor": true,
+        "selected_lists": [
+          [
+            0,
+            1,
+            2,
+            4,
+            8,
+            15
+          ],
+          [
+            0,
+            6,
+            9,
+            14,
+            13,
+            12
+          ],
+          [
+            0,
+            7,
+            11,
+            10,
+            5,
+            3
+          ],
+          [
+            0,
+            7,
+            11,
+            10,
+            5,
+            3
+          ]
+        ],
+        "shape_ok": true,
+        "subsets_sets": [
+          [
+            0,
+            1,
+            2,
+            4,
+            8,
+            15
+          ],
+          [
+            0,
+            6,
+            9,
+            12,
+            13,
+            14
+          ],
+          [
+            0,
+            3,
+            5,
+            7,
+            10,
+            11
+          ]
+        ],
+        "terms": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            6,
+            7,
+            7
+          ],
+          [
+            2,
+            9,
+            11,
+            11
+          ],
+          [
+            4,
+            14,
+            10,
+            10
+          ],
+          [
+            8,
+            13,
+            5,
+            5
+          ],
+          [
+            15,
+            12,
+            3,
+            3
+          ]
+        ]
+      },
+      "prior_trivial": {
+        "all_coefficients_nonzero": true,
+        "all_coefficients_pm1": true,
+        "certified_monomial_restriction": true,
+        "coefficients": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "inside_count": 6,
+        "kind": "trivial",
+        "last_leg_weights": [
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1"
+        ],
+        "m_restriction_note": "the four local maps are r x 4^n matrices with exactly one nonzero entry per row and per column (weights 1,1,1,1/c_j)",
+        "matching": true,
+        "minus_one_count": 0,
+        "n": 2,
+        "plus_one_count": 6,
+        "r": 6,
+        "restricted_equals_unit_tensor": true,
+        "selected_lists": [
+          [
+            0,
+            1,
+            2,
+            4,
+            8,
+            15
+          ],
+          [
+            0,
+            6,
+            9,
+            14,
+            13,
+            12
+          ],
+          [
+            0,
+            7,
+            11,
+            10,
+            5,
+            3
+          ],
+          [
+            0,
+            7,
+            11,
+            10,
+            5,
+            3
+          ]
+        ],
+        "shape_ok": true,
+        "subsets_sets": [
+          [
+            0,
+            1,
+            2,
+            4,
+            8,
+            15
+          ],
+          [
+            0,
+            6,
+            9,
+            12,
+            13,
+            14
+          ],
+          [
+            0,
+            3,
+            5,
+            7,
+            10,
+            11
+          ]
+        ],
+        "terms": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            6,
+            7,
+            7
+          ],
+          [
+            2,
+            9,
+            11,
+            11
+          ],
+          [
+            4,
+            14,
+            10,
+            10
+          ],
+          [
+            8,
+            13,
+            5,
+            5
+          ],
+          [
+            15,
+            12,
+            3,
+            3
+          ]
+        ]
+      },
+      "witness_pauli": {
+        "all_coefficients_nonzero": true,
+        "all_coefficients_pm1": true,
+        "certified_monomial_restriction": true,
+        "coefficients": [
+          1,
+          1,
+          1,
+          -1,
+          -1,
+          1
+        ],
+        "inside_count": 6,
+        "kind": "pauli",
+        "last_leg_weights": [
+          "1",
+          "1",
+          "1",
+          "-1",
+          "-1",
+          "1"
+        ],
+        "m_restriction_note": "the four local maps are r x 4^n matrices with exactly one nonzero entry per row and per column (weights 1,1,1,1/c_j)",
+        "matching": true,
+        "minus_one_count": 2,
+        "n": 2,
+        "plus_one_count": 4,
+        "r": 6,
+        "restricted_equals_unit_tensor": true,
+        "selected_lists": [
+          [
+            0,
+            1,
+            4,
+            6,
+            9,
+            10
+          ],
+          [
+            0,
+            2,
+            8,
+            11,
+            14,
+            15
+          ],
+          [
+            0,
+            3,
+            12,
+            13,
+            7,
+            5
+          ],
+          [
+            0,
+            3,
+            12,
+            13,
+            7,
+            5
+          ]
+        ],
+        "shape_ok": true,
+        "subsets_sets": [
+          [
+            0,
+            1,
+            4,
+            6,
+            9,
+            10
+          ],
+          [
+            0,
+            2,
+            8,
+            11,
+            14,
+            15
+          ],
+          [
+            0,
+            3,
+            5,
+            7,
+            12,
+            13
+          ]
+        ],
+        "terms": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            2,
+            3,
+            3
+          ],
+          [
+            4,
+            8,
+            12,
+            12
+          ],
+          [
+            6,
+            11,
+            13,
+            13
+          ],
+          [
+            9,
+            14,
+            7,
+            7
+          ],
+          [
+            10,
+            15,
+            5,
+            5
+          ]
+        ]
+      },
+      "witness_trivial": {
+        "all_coefficients_nonzero": true,
+        "all_coefficients_pm1": true,
+        "certified_monomial_restriction": true,
+        "coefficients": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "inside_count": 6,
+        "kind": "trivial",
+        "last_leg_weights": [
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1"
+        ],
+        "m_restriction_note": "the four local maps are r x 4^n matrices with exactly one nonzero entry per row and per column (weights 1,1,1,1/c_j)",
+        "matching": true,
+        "minus_one_count": 0,
+        "n": 2,
+        "plus_one_count": 6,
+        "r": 6,
+        "restricted_equals_unit_tensor": true,
+        "selected_lists": [
+          [
+            0,
+            1,
+            4,
+            6,
+            9,
+            10
+          ],
+          [
+            0,
+            2,
+            8,
+            11,
+            14,
+            15
+          ],
+          [
+            0,
+            3,
+            12,
+            13,
+            7,
+            5
+          ],
+          [
+            0,
+            3,
+            12,
+            13,
+            7,
+            5
+          ]
+        ],
+        "shape_ok": true,
+        "subsets_sets": [
+          [
+            0,
+            1,
+            4,
+            6,
+            9,
+            10
+          ],
+          [
+            0,
+            2,
+            8,
+            11,
+            14,
+            15
+          ],
+          [
+            0,
+            3,
+            5,
+            7,
+            12,
+            13
+          ]
+        ],
+        "terms": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            2,
+            3,
+            3
+          ],
+          [
+            4,
+            8,
+            12,
+            12
+          ],
+          [
+            6,
+            11,
+            13,
+            13
+          ],
+          [
+            9,
+            14,
+            7,
+            7
+          ],
+          [
+            10,
+            15,
+            5,
+            5
+          ]
+        ]
+      }
+    }
+  },
+  "box_tcs_equivalence": {
+    "m1": {
+      "by_size": {
+        "0": 1,
+        "1": 8,
+        "2": 1
+      },
+      "equal_size_triples_checked": 10,
+      "equivalence_ok": true,
+      "free_diagonal_boxes": 5,
+      "m": 1,
+      "mismatches": 0,
+      "subsets_per_side": 4
+    },
+    "m2": {
+      "by_size": {
+        "0": 1,
+        "1": 64,
+        "2": 216,
+        "3": 64,
+        "4": 1
+      },
+      "equal_size_triples_checked": 346,
+      "equivalence_ok": true,
+      "free_diagonal_boxes": 65,
+      "m": 2,
+      "mismatches": 0,
+      "subsets_per_side": 16
+    }
+  },
+  "checks": [
+    {
+      "detail": "exact dict equality for T_trivial/T_pauli powers n=1,2,3: support {(A,B,A^B,A^B)}, sizes 16,256,4096, fourth coordinate duplicates third, marginal counts 4^n, xor-closed at n=1,2 (symbolic induction for all n in notes)",
+      "name": "support_indexing_n1_n2_n3",
+      "ok": true
+    },
+    {
+      "detail": "T_trivial^{x n} has all coefficients +1, T_pauli^{x n} has coefficients +-1 both signs for n=1,2; identical supports; exact phase formula (-1)^{sum_j a^{(j)}_1 b^{(j)}_2}",
+      "name": "pauli_phase_factorization_and_signs",
+      "ok": true
+    },
+    {
+      "detail": "exact Fraction cut profiles [4,4,16,4,16,4,4] for both tensors; party-0 flattening of T^{x n} has every column at most one nonzero and every row nonzero, hence rank 4^n for n=1,2 (and by the same argument for all n); therefore Q(T^{x n}) <= 4^n and Q~(T) <= 4",
+      "name": "cut_profiles_and_flattening_upper_bound",
+      "ok": true
+    },
+    {
+      "detail": "exhaustive m=1 (10 triples) and m=2 (346 equal-size subset triples) check: free-diagonal boxes A x B x C x C of Phi_m coincide exactly with tri-colored sum-free set triples; 0 mismatches",
+      "name": "box_tcs_bruteforce_equivalence",
+      "ok": true
+    },
+    {
+      "detail": "bounded exact DFS (node cap 10^6, no cap hit): tau(1)=1, tau(2)=2, tau(4)=6; m=4 r=6 has 10752 normalized solutions (247537 nodes); m=4 r=7 has 0 (247537 nodes); m=2 r=2 has 8, r=3 has 0",
+      "name": "bounded_tcs_search_maxima",
+      "ok": true
+    },
+    {
+      "detail": "<2>_4 <= T_trivial, T_pauli by explicit M-restriction; signed pauli box terms (0,0,0,0)[+1],(2,1,3,3)[-1] rescaled on leg 4 by +1,-1",
+      "name": "single_copy_monomial_boxes_r2",
+      "ok": true
+    },
+    {
+      "detail": "<6>_4 <= T_trivial^{x2}, T_pauli^{x2} certified by explicit M-restrictions for our search witness A=[0,1,4,6,9,10], B=[0,2,8,11,14,15], C=[0,3,5,7,12,13] and for the committed prior explicit box; Pauli coefficients rescaled on leg 4",
+      "name": "square_r6_monomial_boxes",
+      "ok": true
+    },
+    {
+      "detail": "on all 10752 normalized r=6 TCS solutions in F_2^4 (and all 8 r=2 solutions in F_2^2) the T_pauli^{x2} coefficients are nonzero +-1 with distinct last-leg coordinates (18432 minus, 46080 plus); last-leg rescaling by c_j^{-1} is therefore well defined",
+      "name": "pauli_rescaling_all_normalized_r6_solutions",
+      "ok": true
+    },
+    {
+      "detail": "exact p=2 checks: tau(1)=1<=3<=6, tau(2)=2<=3<=6, tau(4)=6<=15<=24; dim L_{m,floor(m/3)} < 2 C(m,floor(m/3)) in these cases",
+      "name": "kleinberg_finite_bound_checks",
+      "ok": true
+    },
+    {
+      "detail": "exact integer/rational checks: x=9/2^{4/3}, x^3=729/16, x^6=531441/256; 3571652/10^6 < x < 3571653/10^6; x>sqrt6, x>5/2, x<4, x<6; KSS q=2 theta=min(1+b)b^{-1/3}=3/2^{2/3} at b=1/2, theta^2=9/2^{4/3}",
+      "name": "exact_endpoint_and_kss_q2_arithmetic",
+      "ok": true
+    },
+    {
+      "detail": "tau(m) rate 2^{H_2(1/3)} -> Q~(Phi)=9/2^{4/3} exact in displayed basis for both tensors; hence 9/2^{4/3} <= Q~(T) <= 4; strict improvement over sqrt(6); finite boxes tau(2)=2 and tau(4)=6 lie below the asymptotic value (2 < x and 6 < x^2)",
+      "name": "asymptotic_monomial_subrank_and_interval",
+      "ok": true
+    },
+    {
+      "detail": "Pauli rescaling is diagonal-last-leg monomial only; global rescaling refuted by committed PT ranks 4 vs 16; C4 graph tensor profile [4,4,16,4,4,4,4] differs from [4,4,16,4,16,4,4], so VC17/CVZ graph-tensor theorems do not determine Q~ here",
+      "name": "scope_pauli_global_and_graph_tensor",
+      "ok": true
+    },
+    {
+      "detail": "Kleinberg 2016 arXiv:1605.08416v1 (Def 1, Def 2, Thm 1, Thm 2 Elkin, Section 3), KSS arXiv:1607.00047v3 DA 2018:12 doi 10.19086/da.3734 (Thm 1, Thm 2, theta), CVZ arXiv:1709.07851v3 JAMS doi 10.1090/jams/996 (Section 4.1 unnumbered Q(Phi)<=Q(t), Section 4.2.2, Lemma 4.12), CVZ_GRAPH arXiv:1609.07476v2, VC17 arXiv:1603.03964v2; source archive SHA-256 hashes recorded",
+      "name": "sources_versions_theorem_numbers_and_hashes",
+      "ok": true
+    },
+    {
+      "detail": "6 open items and 7 honest negatives recorded; exact Q~ explicitly not claimed; lower endpoint exact only for displayed-basis asymptotic monomial subrank",
+      "name": "open_ledger_and_honest_negatives",
+      "ok": true
+    }
+  ],
+  "command": "python3 -m experiments.round17_tcsf.run_all",
+  "cut_profiles": {
+    "T_pauli": [
+      4,
+      4,
+      16,
+      4,
+      16,
+      4,
+      4
+    ],
+    "T_trivial": [
+      4,
+      4,
+      16,
+      4,
+      16,
+      4,
+      4
+    ]
+  },
+  "definitions": {
+    "T_pauli": "sum_{a,b in F_2^2} (-1)^{a_1 b_2}|a,b,a+b,a+b>",
+    "T_trivial": "sum_{a,b in F_2^2} |a,b,a+b,a+b>",
+    "field": "Q/GF(2) exact arithmetic for supports, boxes and ranks; real-algebraic limits only via cited Kleinberg/KSS theorems and standard Stirling/binomial limits",
+    "labels": "F_2^2 element (x_1,x_2) encoded 2*x_1+x_2; n-th tensor power party label is base-4 concatenation, local dimension 4^n = 2^{2n}; addition is bitwise xor",
+    "restriction": "S <= T iff S = (A_1 otimes A_2 otimes A_3 otimes A_4) T for linear maps A_i",
+    "tcs": "tri-colored sum-free set in abelian H (Kleinberg 2016 Def 1): {(a_i,b_i,c_i)}_{i=1}^m subset H^3 with a_i+b_j+c_k=0 iff i=j=k; in char 2, c_i=a_i+b_i and a_i^b_j=c_k iff i=j=k",
+    "unit_tensor": "<r>_4 = sum_{j=1}^r e_j otimes e_j otimes e_j otimes e_j"
+  },
+  "endpoint_arithmetic": {
+    "comparisons": {
+      "sqrt6_lt_5_over_2": true,
+      "x_gt_2": true,
+      "x_gt_3": true,
+      "x_gt_5_over_2": true,
+      "x_gt_7_over_2": true,
+      "x_gt_sqrt5": true,
+      "x_gt_sqrt6": true,
+      "x_lt_4": true,
+      "x_lt_6": true,
+      "x_lt_sqrt6": false,
+      "x_squared_gt_6": true,
+      "x_squared_lt_16": true
+    },
+    "rational_bracket": {
+      "exact_cube_check": true,
+      "lower": "3571652/1000000",
+      "upper": "3571653/1000000"
+    },
+    "theta_identities": {
+      "H2_1_over_3": "log2(3) - 2/3",
+      "theta_cubed": "27/4",
+      "theta_squared": "9 / 2^{4/3}",
+      "two_to_H2_1_over_3": "3 / 2^{2/3}",
+      "x_cubed_num_den": "729/16"
+    },
+    "x6_den": 256,
+    "x6_num": 531441,
+    "x_cubed": "729/16",
+    "x_cubed_den": 16,
+    "x_cubed_num": 729,
+    "x_name": "9/2^{4/3} = (729/16)^{1/3} = 2^{2 H_2(1/3)}",
+    "x_to_the_6_symbolic": "531441/256"
+  },
+  "flattening_structures": {
+    "n1_pauli": {
+      "cols": 64,
+      "every_row_nonzero": true,
+      "exact_rank_fraction_at_n1": 4,
+      "kind": "pauli",
+      "max_column_nonzero_count": 1,
+      "n": 1,
+      "party": 0,
+      "rank": 4,
+      "rows": 4,
+      "structural_rank_equals_rows": true
+    },
+    "n1_trivial": {
+      "cols": 64,
+      "every_row_nonzero": true,
+      "exact_rank_fraction_at_n1": 4,
+      "kind": "trivial",
+      "max_column_nonzero_count": 1,
+      "n": 1,
+      "party": 0,
+      "rank": 4,
+      "rows": 4,
+      "structural_rank_equals_rows": true
+    },
+    "n2_pauli": {
+      "cols": 4096,
+      "every_row_nonzero": true,
+      "exact_rank_fraction_at_n1": null,
+      "kind": "pauli",
+      "max_column_nonzero_count": 1,
+      "n": 2,
+      "party": 0,
+      "rank": 16,
+      "rows": 16,
+      "structural_rank_equals_rows": true
+    },
+    "n2_trivial": {
+      "cols": 4096,
+      "every_row_nonzero": true,
+      "exact_rank_fraction_at_n1": null,
+      "kind": "trivial",
+      "max_column_nonzero_count": 1,
+      "n": 2,
+      "party": 0,
+      "rank": 16,
+      "rows": 16,
+      "structural_rank_equals_rows": true
+    }
+  },
+  "graph_tensor_scope_check": {
+    "cut_profile": [
+      4,
+      4,
+      16,
+      4,
+      4,
+      4,
+      4
+    ],
+    "dims": [
+      4,
+      4,
+      4,
+      4
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        0
+      ]
+    ],
+    "graph": "C4",
+    "support": 16
+  },
+  "honest_negatives": [
+    "no proof that Q~(T_trivial) or Q~(T_pauli) equals 9/2^{4/3}; the exactness is only for asymptotic monomial subrank in the displayed basis",
+    "no proof that Q~(T_trivial) or Q~(T_pauli) equals 4; the upper endpoint 4 is the singleton flattening-rank bound",
+    "no proof that T_trivial and T_pauli have equal coherent Q~; the common lower bound comes from monomial restrictions on their common support with Pauli signs",
+    "Kleinberg's lower bound is 'for all sufficiently large m' (constructed for m divisible by 3, padded otherwise) and uses Elkin's theorem; KSS Theorem 2 lower bound uses Pebody; neither gives explicit small-m constructions beyond the probabilistic method",
+    "CVZ's support-set inequality Q~(Phi) <= Q~(t) is unnumbered prose in Section 4.1; recorded honestly rather than cited as a numbered theorem",
+    "finite searches (m=1,2,4) and explicit boxes certify finite statements only and are not used as asymptotic proofs",
+    "the global reading that Pauli signs can be rescaled away everywhere is refuted by committed partial-transpose ranks 4 vs 16; only diagonal-last-leg rescaling on free diagonals is proved"
+  ],
+  "imported_prior_results": {
+    "prior_interval": {
+      "lower": "sqrt(6)",
+      "upper": "4"
+    },
+    "prior_lane": "experiments/round17_oa_subrank (claims.tsv, data/results.json, notes.md) and experiments/round17_fourparty_nonflat/claims.tsv; read as text data only, no imports",
+    "prior_monomial_box_max_n2": {
+      "OA_minus_square": 9,
+      "OA_plus_square": 9,
+      "T_pauli_square": 6,
+      "T_trivial_square": 6,
+      "note": "OA values concern the orthogonal-array tensor, not T_trivial/T_pauli; quoted for comparison only"
+    },
+    "prior_search_witness_agreement": {
+      "A": [
+        0,
+        1,
+        4,
+        6,
+        9,
+        10
+      ],
+      "B": [
+        0,
+        2,
+        8,
+        11,
+        14,
+        15
+      ],
+      "C": [
+        0,
+        3,
+        5,
+        7,
+        12,
+        13
+      ],
+      "matches_our_search_witness": true
+    },
+    "prior_twisted_square_box_r6": {
+      "T_pauli_certified": true,
+      "T_trivial_certified": true,
+      "terms": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          6,
+          7,
+          7
+        ],
+        [
+          2,
+          9,
+          11,
+          11
+        ],
+        [
+          4,
+          14,
+          10,
+          10
+        ],
+        [
+          8,
+          13,
+          5,
+          5
+        ],
+        [
+          15,
+          12,
+          3,
+          3
+        ]
+      ]
+    },
+    "wave4_pauli_scope": {
+      "conclusion": "T_trivial and T_pauli are not LU-equivalent and not GL-equivalent; global sign removal is impossible",
+      "partial_transpose_rho01_rank": {
+        "T_pauli": 16,
+        "T_trivial": 4
+      },
+      "source": "committed experiments/round17_fourparty_nonflat/claims.tsv claim R17FOUR2-06"
+    }
+  },
+  "kleinberg_finite_bounds": {
+    "d_formula": "floor((1/3)*(p-1)*m); at p=2, d=floor(m/3)",
+    "rows": [
+      {
+        "dim_L_exact": 1,
+        "floor_m_over_3": 0,
+        "kleinberg_upper_abstract": 6,
+        "kleinberg_upper_exact": 3,
+        "m": 1,
+        "sum_lt_2_single_binomial": true,
+        "tau_le_abstract_upper": true,
+        "tau_le_exact_upper": true,
+        "tau_m": 1
+      },
+      {
+        "dim_L_exact": 1,
+        "floor_m_over_3": 0,
+        "kleinberg_upper_abstract": 6,
+        "kleinberg_upper_exact": 3,
+        "m": 2,
+        "sum_lt_2_single_binomial": true,
+        "tau_le_abstract_upper": true,
+        "tau_le_exact_upper": true,
+        "tau_m": 2
+      },
+      {
+        "dim_L_exact": 5,
+        "floor_m_over_3": 1,
+        "kleinberg_upper_abstract": 24,
+        "kleinberg_upper_exact": 15,
+        "m": 4,
+        "sum_lt_2_single_binomial": true,
+        "tau_le_abstract_upper": true,
+        "tau_le_exact_upper": true,
+        "tau_m": 6
+      }
+    ],
+    "theorem_reference": "Kleinberg 2016 Theorem 1 (arXiv:1605.08416v1)"
+  },
+  "kss_q2_theta": {
+    "critical_beta": "1/2",
+    "derivative_negative_below_half": true,
+    "derivative_numerator": "2*beta - 1",
+    "derivative_positive_above_half": true,
+    "q": 2,
+    "theta": "3/2^{2/3}",
+    "theta_cubed": "27/4",
+    "theta_cubed_den": 4,
+    "theta_cubed_num": 27,
+    "theta_cubed_num_den_consistent": true,
+    "theta_definition": "min_{beta>0} (1+beta) beta^{-1/3}",
+    "theta_equals_two_to_H2_1_over_3": true,
+    "theta_squared": "9/2^{4/3}"
+  },
+  "lane": "round17_tcsf",
+  "open_ledger": [
+    "exact Q~(T_trivial) in [9/2^{4/3}, 4]; whether Q~ equals 9/2^{4/3}, 4, or an intermediate value is open",
+    "exact Q~(T_pauli) in [9/2^{4/3}, 4]; whether Q~ equals 9/2^{4/3}, 4, or an intermediate value is open",
+    "whether T_trivial and T_pauli differ in Q~ (their displayed-basis asymptotic monomial subrank and cut profiles coincide; they are known non-LU/non-GL by committed Wave-4 evidence)",
+    "whether non-monomial local basis changes improve the asymptotic monomial subrank above 9/2^{4/3} in another basis (displayed-basis value is exact)",
+    "whether the flattening upper bound Q~(T) <= 4 is tight (no construction achieving 4 is proved here)",
+    "exotic spectral points or non-monomial asymptotic restrictions that could decide Q~ inside [9/2^{4/3}, 4]"
+  ],
+  "owner": "round17-tcsf",
+  "parameters": {
+    "caps": {
+      "bruteforce_box_tcs_m": [
+        1,
+        2
+      ],
+      "explicit_boxes": 8,
+      "flattening_ranks_n": [
+        1,
+        2
+      ],
+      "normalized_r6_solutions_checked": 10752,
+      "note": "bounded exact searches/certificates certify finite identities and bounds only",
+      "support_certificate_n": [
+        1,
+        2,
+        3
+      ],
+      "tcs_search_m_r": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          7
+        ]
+      ],
+      "tcs_search_node_cap": 1000000,
+      "tcs_search_nodes_m4_r6": 247537,
+      "tcs_search_nodes_m4_r7": 247537
+    },
+    "exact_arithmetic": "Python integers, fractions.Fraction internally for exact ranks and rescaling, GF(2) bitwise xor labels; no floats, no RNG, no clock, no sibling imports",
+    "field": "exact support/box/rank certificates over Q/GF(2); asymptotic limits via Kleinberg 2016, KSS 2016/2018 and standard Stirling/binomial asymptotics",
+    "no_floating_point": true,
+    "no_randomness": true,
+    "no_sibling_imports": true
+  },
+  "prefix": "R17TCSF-",
+  "round": 17,
+  "scope_notes": {
+    "graph_tensor_scope": "VC17 Theorem 1 and CVZ_GRAPH graph-tensor results concern tensors T(G) / GHZ^H whose local dimension is 2^{degree}; they are not inputs to the bounds here.  Exact profile of T_2(C4) is [4,4,16,4,4,4,4], different from the T_trivial/T_pauli profile [4,4,16,4,16,4,4] (mask 9 rank 16 vs 4), and the committed 46-profile hypergraph enumeration excludes both twisted profiles.",
+    "pauli_rescaling_scope": "Pauli signs are removed on selected diagonals by local last-leg diagonal rescaling (M-restriction).  They CANNOT be removed globally: T_trivial and T_pauli have exact partial-transpose ranks 4 and 16 (committed Wave-4 evidence), so they are not LU/GL-equivalent.  The global-rescaling reading is refuted."
+  },
+  "small_case_tcs_searches": {
+    "maxima_note": "tau(m) = largest tri-colored sum-free set in F_2^m. Bounded exact searches: r=2 impossible in m=1 (tau(1)=1); r=2 exists and r=3 impossible in m=2 (tau(2)=2); r=6 exists and r=7 impossible in m=4 (tau(4)=6); caps not hit.",
+    "searches": {
+      "m1_r2": {
+        "coefficient_stats": null,
+        "exhaustive": true,
+        "m": 1,
+        "node_cap": 1000000,
+        "node_cap_hit": false,
+        "nodes": 3,
+        "r": 2,
+        "solutions": 0,
+        "symmetry_note": "normalized solution count under a_1=0 translation and (r>=2) a_2=1 GL(m,2) normalization; nonempty iff a TCS of size r exists",
+        "witness": null
+      },
+      "m2_r2": {
+        "coefficient_stats": {
+          "all_coefficients_nonzero": true,
+          "all_coefficients_pm1": true,
+          "all_last_leg_distinct": true,
+          "checked_solutions": 8,
+          "minus_one_coefficient_count": 0,
+          "plus_one_coefficient_count": 16
+        },
+        "exhaustive": true,
+        "m": 2,
+        "node_cap": 1000000,
+        "node_cap_hit": false,
+        "nodes": 13,
+        "r": 2,
+        "solutions": 8,
+        "symmetry_note": "normalized solution count under a_1=0 translation and (r>=2) a_2=1 GL(m,2) normalization; nonempty iff a TCS of size r exists",
+        "witness": {
+          "A": [
+            0,
+            1
+          ],
+          "B": [
+            0,
+            2
+          ],
+          "C": [
+            0,
+            3
+          ],
+          "coefficients": [
+            1,
+            1
+          ],
+          "pairs": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "terms": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              2,
+              3,
+              3
+            ]
+          ]
+        }
+      },
+      "m2_r3": {
+        "coefficient_stats": {
+          "all_coefficients_nonzero": true,
+          "all_coefficients_pm1": true,
+          "all_last_leg_distinct": true,
+          "checked_solutions": 0,
+          "minus_one_coefficient_count": 0,
+          "plus_one_coefficient_count": 0
+        },
+        "exhaustive": true,
+        "m": 2,
+        "node_cap": 1000000,
+        "node_cap_hit": false,
+        "nodes": 13,
+        "r": 3,
+        "solutions": 0,
+        "symmetry_note": "normalized solution count under a_1=0 translation and (r>=2) a_2=1 GL(m,2) normalization; nonempty iff a TCS of size r exists",
+        "witness": null
+      },
+      "m4_r2": {
+        "coefficient_stats": {
+          "all_coefficients_nonzero": true,
+          "all_coefficients_pm1": true,
+          "all_last_leg_distinct": true,
+          "checked_solutions": 224,
+          "minus_one_coefficient_count": 0,
+          "plus_one_coefficient_count": 448
+        },
+        "exhaustive": true,
+        "m": 4,
+        "node_cap": 1000000,
+        "node_cap_hit": false,
+        "nodes": 241,
+        "r": 2,
+        "solutions": 224,
+        "symmetry_note": "normalized solution count under a_1=0 translation and (r>=2) a_2=1 GL(m,2) normalization; nonempty iff a TCS of size r exists",
+        "witness": {
+          "A": [
+            0,
+            1
+          ],
+          "B": [
+            0,
+            2
+          ],
+          "C": [
+            0,
+            3
+          ],
+          "coefficients": [
+            1,
+            1
+          ],
+          "pairs": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "terms": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              2,
+              3,
+              3
+            ]
+          ]
+        }
+      },
+      "m4_r6": {
+        "coefficient_stats": {
+          "all_coefficients_nonzero": true,
+          "all_coefficients_pm1": true,
+          "all_last_leg_distinct": true,
+          "checked_solutions": 10752,
+          "minus_one_coefficient_count": 18432,
+          "plus_one_coefficient_count": 46080
+        },
+        "exhaustive": true,
+        "m": 4,
+        "node_cap": 1000000,
+        "node_cap_hit": false,
+        "nodes": 247537,
+        "r": 6,
+        "solutions": 10752,
+        "symmetry_note": "normalized solution count under a_1=0 translation and (r>=2) a_2=1 GL(m,2) normalization; nonempty iff a TCS of size r exists",
+        "witness": {
+          "A": [
+            0,
+            1,
+            4,
+            6,
+            9,
+            10
+          ],
+          "B": [
+            0,
+            2,
+            8,
+            11,
+            14,
+            15
+          ],
+          "C": [
+            0,
+            3,
+            5,
+            7,
+            12,
+            13
+          ],
+          "coefficients": [
+            1,
+            1,
+            1,
+            -1,
+            -1,
+            1
+          ],
+          "pairs": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              4,
+              8
+            ],
+            [
+              6,
+              11
+            ],
+            [
+              9,
+              14
+            ],
+            [
+              10,
+              15
+            ]
+          ],
+          "terms": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              2,
+              3,
+              3
+            ],
+            [
+              4,
+              8,
+              12,
+              12
+            ],
+            [
+              6,
+              11,
+              13,
+              13
+            ],
+            [
+              9,
+              14,
+              7,
+              7
+            ],
+            [
+              10,
+              15,
+              5,
+              5
+            ]
+          ]
+        }
+      },
+      "m4_r7": {
+        "coefficient_stats": {
+          "all_coefficients_nonzero": true,
+          "all_coefficients_pm1": true,
+          "all_last_leg_distinct": true,
+          "checked_solutions": 0,
+          "minus_one_coefficient_count": 0,
+          "plus_one_coefficient_count": 0
+        },
+        "exhaustive": true,
+        "m": 4,
+        "node_cap": 1000000,
+        "node_cap_hit": false,
+        "nodes": 247537,
+        "r": 7,
+        "solutions": 0,
+        "symmetry_note": "normalized solution count under a_1=0 translation and (r>=2) a_2=1 GL(m,2) normalization; nonempty iff a TCS of size r exists",
+        "witness": null
+      }
+    },
+    "size_one_witness_ok": true,
+    "tau": {
+      "1": 1,
+      "2": 2,
+      "4": 6
+    }
+  },
+  "sources": {
+    "novelty_scope": "No priority is claimed over Kleinberg, Sawin-Speyer, Strassen, Christandl-Vrana-Zuiddam, Elkin, Fu-Kleinberg, Blasiak et al., or Pebody.  This lane contributes: an independent exact verification of the support/duplication and Pauli-phase structure of T_trivial^{x n}/T_pauli^{x n}; the exact free-diagonal <-> tri-colored-sum-free correspondence and Pauli last-leg rescaling; the exact identification of the displayed-basis asymptotic monomial subrank of both tensors as 2^{2H_2(1/3)}=9/2^{4/3} using Kleinberg's matching upper and lower exponential bounds; the resulting interval 9/2^{4/3} <= Q~ <= 4 (strictly improving the committed sqrt(6) lower bound); and bounded exact small-case certificates (n=1,2).",
+    "primary": [
+      {
+        "abs_html_sha256": "1e595265c1f9deaef7e295ab73fee8e4ec63895e00204157eeaf510f6e289785",
+        "arxiv": "arXiv:1605.08416v1 [math.CO]",
+        "authors": "Robert Kleinberg",
+        "doi": "10.48550/arXiv.1605.08416 (arXiv DataCite DOI)",
+        "journal": "no journal reference shown on the arXiv abstract page",
+        "key": "KLEINBERG16",
+        "notes": "Theorem numbering verified from the arXiv v1 LaTeX source: Definition 1 = def:tcsfs, Definition 2 = def:pms, Theorem 1 = thm:pms, Theorem 2 = thm:elkin (Elkin 2011).  In Definition 2 the indices as printed are a_i+b_i=a_j+b_k with j != k; equivalently a_i+b_j is not in the target set for i != j, which is how the proof's diagonal matrix M_{i,j}=f(a_i+b_j) uses it.",
+        "quoted": {
+          "abstract": "A tri-colored sum-free set in an abelian group H is a collection of ordered triples in H^3, {(a_i,b_i,c_i)}_{i=1}^m, such that the equation a_i+b_j+c_k=0 holds if and only if i=j=k. ... we prove that the size of any tri-colored sum-free set in F_2^n is bounded above by 6 C(n, floor(n/3)). This upper bound is tight, up to a factor subexponential in n: there exist tri-colored sum-free sets in F_2^n of size greater than C(n, floor(n/3)) * 2^{-sqrt(16 n / 3)} for all sufficiently large n.",
+          "definition_1": "A tri-colored sum-free set in an abelian group H is a collection {(a_i,b_i,c_i)}_{i=1}^m of ordered triples in H^3 such that the equation a_i+b_j+c_k=0 holds if and only if i=j=k.",
+          "definition_2": "A perfectly matched sequence in an abelian group H is a sequence of ordered pairs {(a_i,b_i)}_{i=1}^m in H^2 such that the equation a_i+b_i=a_j+b_k has no solutions with j != k. The set T = {a_i+b_i | i=1,...,m} is called the target set of the perfectly matched sequence.",
+          "p_equals_2_step": "When p=2, we have dim L_{n,d} = sum_{k=0}^{floor(n/3)} C(n,k) < 2 C(n, floor(n/3)).",
+          "theorem_1": "Let L_n denote the linear subspace of F_p[x_1,...,x_n] spanned by monomials of the form prod_{i=1}^n x_i^{alpha_i}, where 0 <= alpha_i < p for all i, and let L_{n,d} denote the subspace of L_n spanned by monomials of degree at most d. The target set of any perfectly matched sequence in F_p^n has at most 3 dim L_{n,d} elements, where d = floor((1/3)(p-1)n).",
+          "theorem_2_elkin": "For all sufficiently large M, the group Z/MZ has a subset of size greater than log^{1/4}(M) * 2^{-sqrt(8 log M)} * M which contains no three distinct elements in arithmetic progression."
+        },
+        "source_archive_sha256": "4a098cb69e9a9bf22d8a62e34c879376e2ce108619f3ac055b5ebc4ebfe349d3",
+        "source_url": "https://arxiv.org/e-print/1605.08416",
+        "title": "A nearly tight upper bound on tri-colored sum-free sets in characteristic 2",
+        "url": "https://arxiv.org/abs/1605.08416",
+        "used": [
+          "Definition 1 (tri-colored sum-free set in an abelian group H).",
+          "Definition 2 (perfectly matched sequence and target set).",
+          "Theorem 1 (label thm:pms): the target set of any perfectly matched sequence in F_p^n has at most 3 dim L_{n,d} elements, d = floor((1/3)(p-1)n).",
+          "p=2 specialization: dim L_{n,d} = sum_{k=0}^{floor(n/3)} C(n,k) < 2 C(n, floor(n/3)), giving < 6 C(n, floor(n/3)).",
+          "Section 3 (Lower Bound), using Theorem 2 (Elkin 2011) and the Fu-Kleinberg 2014 construction: for all sufficiently large n, a tri-colored sum-free set in F_2^n of size greater than C(n, floor(n/3)) * 2^{-sqrt(16 n / 3)} (proof for n divisible by 3, padding handles other n)."
+        ],
+        "version_date": "submitted 26 May 2016 (v1; no later version shown on arXiv)"
+      },
+      {
+        "abs_html_sha256": "382c22ca61601084b8db177c46a3c2c6ecb2074c3b67f0a5f16fe2bef9b9e10c",
+        "arxiv": "arXiv:1607.00047v3 [math.CO]",
+        "authors": "Robert Kleinberg, Will Sawin, David E. Speyer",
+        "doi": "10.19086/da.3734",
+        "journal": "Discrete Analysis 2018:12",
+        "key": "KSS16",
+        "notes": "Quoted theorem numbers are as printed in arXiv:1607.00047v3. The lower-bound proof of Theorem 2 uses Theorem 4, which v3 attributes to Pebody (arXiv:1608.05740).  Kleinberg 2016 gives an independent unconditional (modulo Elkin 2011) lower bound for F_2^n, so no result here depends on Pebody.",
+        "quoted": {
+          "abstract": "Fix a prime q and let C_q be the cyclic group of order q. Let theta = min_{rho>0} (1+rho+...+rho^{q-1}) rho^{-(q-1)/3}. ... a tri-colored sum-free set in C_q^n has size at most 3 theta^n. Between this paper and a paper of Pebody, we will show that, for any delta > 0, and n sufficiently large, there are tri-colored sum-free sets in C_q^n of size (theta-delta)^n.",
+          "pebody_note": "In [20] Pebody will verify Theorem 4, completing the proof of Theorem 2.",
+          "theorem_1": "If q is a prime power, then sum-free sets in C_q^n have size at most 3 theta^n.",
+          "theorem_2": "Fix an integer q >= 2. Define theta as above. For n sufficiently large, there are sum-free sets in C_q^n with size >= theta^n exp(-2 sqrt((2 log 2 log theta) n) - O_q(log n))."
+        },
+        "source_archive_sha256": "bdacf162607306e4a8c16936f0d6cf816c35532df49a514eb95abd082bc00ce6",
+        "source_url": "https://arxiv.org/e-print/1607.00047",
+        "title": "The Growth Rate of Tri-Colored Sum-Free Sets",
+        "url": "https://arxiv.org/abs/1607.00047",
+        "used": [
+          "Definition of theta = min_{rho>0} (1+rho+...+rho^{q-1}) rho^{-(q-1)/3}.",
+          "Theorem 1 ([BCCGNSU, Theorem 4.14]): sum-free sets in C_q^n have size at most 3 theta^n for prime power q.",
+          "Theorem 2: for every integer q>=2 and sufficiently large n, sum-free sets in C_q^n of size >= theta^n exp(-2 sqrt((2 log 2 log theta) n) - O_q(log n)).",
+          "q=2 specialization C_2^n = F_2^n: theta = 3/2^{2/3} = 2^{H_2(1/3)} by exact calculus (see kss_q2_theta_certificate)."
+        ],
+        "version_date": "submitted 30 Jun 2016 (v1), last revised 6 Jul 2018 (v3)"
+      },
+      {
+        "abs_html_sha256": "561aa68bac084e1005951dce12b3d63e89d1c3fce844a3dafb40774917e7ea03",
+        "arxiv": "arXiv:1709.07851v3 [math.CO]",
+        "authors": "Matthias Christandl, Peter Vrana, Jeroen Zuiddam",
+        "doi": "10.1090/jams/996",
+        "journal": "J. Amer. Math. Soc. 36(1) (2023) 31-79",
+        "key": "CVZ17",
+        "notes": "The support-set/monomial-subrank inequality Q~(Phi)<=Q~(t) appears as unnumbered prose in Section 4.1 of v3 (LaTeX source lines 2095-2101), not as a numbered theorem.  Its M-restriction terminology is attributed there to Strassen 1987 Section 6.  This lane records that provenance explicitly rather than inventing a theorem number.",
+        "quoted": {
+          "free_diagonal": "We say a diagonal D subset I_1 x ... x I_k is free for Phi or simply D subset Phi is a free diagonal if D = Phi cap (D_1 x ... x D_k), where D_i = {x_i | (x_1,...,x_k) in D}. Define the subrank Q(Phi) as the size of the largest free diagonal D subset Phi. Define the asymptotic subrank Q~(Phi) = lim_{n->inf} Q(Phi^{x n})^{1/n}. Let t in F^{n_1} otimes ... otimes F^{n_k} and let Phi be the support of t in the standard basis. Then Q(Phi) <= Q(t) and Q~(Phi) <= Q~(t). The number Q(Phi) may be interpreted as the largest number n such that <n> can be obtained from t using a restriction that consists of matrices that have at most one nonzero entry in each row and in each column. (This is called M-restriction in [Strassen 1987, Section 6] which stands for monomial restriction.)",
+          "lemma_4_12": "If S is a free diagonal in T, then S^{x n} is a free diagonal in T^{x n}.",
+          "subrank_definitions": "Q(f) = max{s in N | <s> <= f}; Q~(f) = lim_{n->inf} Q(f^{x n})^{1/n}.",
+          "tricolored_sum_free": "Let G be an abelian group. Let Gamma subset G x G x G. ... We say Gamma is tricolored sum-free if ... Gamma is a diagonal, and for any alpha in Gamma_1 x Gamma_2 x Gamma_3: alpha_1+alpha_2+alpha_3=0 if and only if alpha in Gamma. Equivalently, Gamma is a tricolored sum-free set if and only if Gamma is a free diagonal in {alpha in G x G x G | alpha_1+alpha_2+alpha_3=0}."
+        },
+        "source_archive_sha256": "97dc30e0baf6f90d051a2d6a31f5dba564013a765cd3d910fd2a104a197a57e1",
+        "source_url": "https://arxiv.org/e-print/1709.07851",
+        "title": "Universal points in the asymptotic spectrum of tensors",
+        "url": "https://arxiv.org/abs/1709.07851",
+        "used": [
+          "Section 1.1: definitions Q(f)=max{s in N | <s> <= f} and Q~(f)=lim_{n->inf} Q(f^{x n})^{1/n}.",
+          "Section 4.1 (Tight tensors), unnumbered prose after Definition 4.1: definitions of diagonal, free diagonal D=Phi cap (D_1 x ... x D_k), subrank Q(Phi) = largest free diagonal, asymptotic subrank Q~(Phi)=lim_{n->inf} Q(Phi^{x n})^{1/n}, the inequalities Q(Phi)<=Q(t) and Q~(Phi)<=Q~(t) for any t with support Phi in the standard basis, and the M-restriction (monomial restriction) interpretation, citing Strassen 1987 Section 6.",
+          "Section 4.2.2 (The cap set problem), unnumbered definitions: tricolored sum-free set and the equivalence with a free diagonal in {alpha | alpha_1+alpha_2+alpha_3=0}.",
+          "Lemma 4.12 (free diagonals): if S is a free diagonal in T, then S^{x n} is a free diagonal in T^{x n}."
+        ],
+        "version_date": "submitted 22 Sep 2017 (v1), last revised 26 May 2018 (v3)"
+      },
+      {
+        "abs_html_sha256": "e977afd49dd0f7d458252266cf15eaa9f7ace698e8946d24fd08814d8dda6aaa",
+        "arxiv": "arXiv:1609.07476v2 [math.CO]",
+        "authors": "Matthias Christandl, Peter Vrana, Jeroen Zuiddam",
+        "journal": "J. comput. complex. (2019) 28: 57 (arXiv journal reference)",
+        "key": "CVZ_GRAPH",
+        "notes": "Fetched for the precise monomial-subrank definition and for the scope caveat: CVZ/VC17 graph-tensor theorems concern tensors T(G) whose local dimensions are 2^{deg(v)}.  Our T_trivial/T_pauli have local dimensions 4 each and cut profile [4,4,16,4,16,4,4], which differs from the 4-cycle graph tensor profile [4,4,16,4,4,4,4]; hence those theorems do not determine Q~ here.",
+        "quoted": {
+          "graph_tensor_definition": "T_n(G) := sum_{i in [n]^E} bigotimes_{v in V} (bigotimes_{e in E: v in e} b_{i_e}); T(G)=T_2(G); T_n(G) tensor T_m(G) = T_{nm}(G).",
+          "graph_tensor_theorem": "Let G be a graph. Then q_M~(T(G)) = q~(T(G)) = g(G) (asymptotic subexponent form, equivalently Q~(T(G)) = 2^{g(G)}).",
+          "monomial_subrank": "A monomial matrix is a matrix such that any row or column has at most one nonzero entry. Let phi be a tensor in a fixed basis. The monomial subrank q_M(phi) is the largest number s for which there exist monomial matrices A_1,...,A_k such that <s>_k = (A_1 otimes ... otimes A_k) phi."
+        },
+        "source_archive_sha256": "a919fda2733bfeb98b0b6b1b8ef8c4858d18a48e86e088c7f78c5ac77070dbfb",
+        "source_url": "https://arxiv.org/e-print/1609.07476",
+        "title": "Asymptotic tensor rank of graph tensors: beyond matrix multiplication",
+        "url": "https://arxiv.org/abs/1609.07476",
+        "used": [
+          "Definition (tensdef) of graph tensor T_n(G) and T(G)=T_2(G), with T_n(G) tensor T_m(G) = T_{nm}(G); local dimension at vertex v is n^{deg(v)}.",
+          "Introductory definition of monomial matrix (at most one nonzero entry in each row and column) and monomial subrank q_M(phi) = largest s with <s>_k = (A_1 otimes ... otimes A_k) phi for monomial A_i.",
+          "Theorem [Vrana-Christandl] (label hyper): asymptotic monomial subexponent equals asymptotic subexponent equals g(G), i.e. Q~(T(G))=2^{g(G)} with g(G) the min-cut size; used only for scope clarification, not as an input to our bounds."
+        ],
+        "version_date": "submitted 23 Sep 2016 (v1), last revised 10 Sep 2019 (v2)"
+      },
+      {
+        "abs_html_sha256": "963d95950525f9ea087a91c32a3f42d122705453716c79d6f6fa26cde7a921d4",
+        "arxiv": "arXiv:1603.03964v2 [quant-ph]",
+        "authors": "Peter Vrana, Matthias Christandl",
+        "journal": "Commun. Math. Phys. 352(2) (2017) 621-627",
+        "key": "VC17",
+        "notes": "Not an input to any bound in this lane; cited only to explain why graph/hypergraph-tensor theorems do not apply to the group-addition tensors T_trivial and T_pauli.",
+        "quoted": {
+          "theorem_1": "Let the state corresponding to the hypergraph H be GHZ^H. Then omega(GHZ^H, GHZ) = 1/lambda(H)."
+        },
+        "source_archive_sha256": "6764349fedaabc7b298e12e1e704613b802247eee940448867da64d1b3736932",
+        "source_url": "https://arxiv.org/e-print/1603.03964",
+        "title": "Entanglement distillation from Greenberger-Horne-Zeilinger shares",
+        "url": "https://arxiv.org/abs/1603.03964",
+        "used": [
+          "Theorem 1 (label thm:mainres): for the hypergraph state GHZ^H, omega(GHZ^H, GHZ) = 1/lambda(H), lambda(H) the edge-connectivity; used only for the scope caveat about graph/hypergraph tensors."
+        ],
+        "version_date": "submitted 12 Mar 2016 (v1), last revised 30 Mar 2016 (v2)"
+      },
+      {
+        "authors": "Volker Strassen",
+        "doi": "10.1515/crll.1987.375-376.406",
+        "journal": "J. Reine Angew. Math. 375/376 (1987) 406-443",
+        "key": "STR87",
+        "notes": "Citation taken from CVZ17 .bbl; not independently fetched.",
+        "title": "Relative bilinear complexity and matrix multiplication",
+        "used": [
+          "M-restriction (monomial restriction) definition in Section 6, as cited by CVZ17 Section 4.1."
+        ]
+      },
+      {
+        "authors": "Volker Strassen",
+        "doi": "10.1515/crll.1988.384.102",
+        "journal": "J. Reine Angew. Math. 384 (1988) 102-152",
+        "key": "STR88",
+        "notes": "Citation taken from CVZ17 .bbl; not independently fetched.",
+        "title": "The asymptotic spectrum of tensors",
+        "used": [
+          "Asymptotic spectrum / asymptotic subrank context (Strassen Theorem 3.8 cited by CVZ17 Proposition 1.6)."
+        ]
+      },
+      {
+        "authors": "Volker Strassen",
+        "doi": "10.1515/crll.1991.413.127",
+        "journal": "J. Reine Angew. Math. 413 (1991) 127-180",
+        "key": "STR91",
+        "notes": "Citation taken from CVZ17 .bbl; not independently fetched.",
+        "title": "Degeneration and complexity of bilinear maps: some asymptotic spectra",
+        "used": [
+          "Section 5 subrank of sets, as cited by CVZ17 Section 4.1 for Q(Phi)."
+        ]
+      },
+      {
+        "authors": "Michael Elkin",
+        "journal": "Israel J. Math. 184(1) (2011) 93-128",
+        "key": "ELKIN11",
+        "notes": "Citation taken from Kleinberg 2016 .bbl; not independently fetched.",
+        "title": "An improved construction of progression-free sets",
+        "used": [
+          "Theorem 2 in Kleinberg 2016, used inside Kleinberg's Section 3 lower-bound construction."
+        ]
+      },
+      {
+        "arxiv": "arXiv:1308.1643 [cs.CC]",
+        "authors": "H. Fu, R. Kleinberg",
+        "key": "FUKLEINBERG14",
+        "notes": "Citation taken from Kleinberg 2016 .bbl; not independently fetched.",
+        "title": "Improved lower bounds for testing triangle-freeness in boolean functions via fast matrix multiplication",
+        "used": [
+          "Construction source recapitulated in Kleinberg 2016 Section 3."
+        ],
+        "venue": "APPROX/RANDOM 2014"
+      },
+      {
+        "arxiv": "arXiv:1605.06702 [math.CO]",
+        "authors": "Jonah Blasiak, Thomas Church, Henry Cohn, Joshua A. Grochow, Eric Naslund, William F. Sawin, Chris Umans",
+        "key": "BCCGNSU17",
+        "notes": "Citation taken from Kleinberg 2016 and KSS16 .bbl; not independently fetched.",
+        "title": "On cap sets and the group-theoretic approach to matrix multiplication",
+        "used": [
+          "Theorem 4.14 as cited in KSS16 Theorem 1 (upper bound 3 theta^n for C_q^n)."
+        ],
+        "venue": "Discrete Analysis 2017"
+      },
+      {
+        "arxiv": "arXiv:1608.05740 [math.CO]",
+        "authors": "Luke Pebody",
+        "key": "PEABODY16",
+        "notes": "Citation taken from KSS16 v3 .bbl; not independently fetched.",
+        "title": "Proof of a conjecture of Kleinberg-Sawin-Speyer",
+        "used": [
+          "Theorem 4 which KSS16 v3 states completes the proof of KSS16 Theorem 2."
+        ]
+      }
+    ]
+  },
+  "startup_web_search": {
+    "direct_eprint_downloads": [
+      {
+        "id": "1605.08416",
+        "sha256": "4a098cb69e9a9bf22d8a62e34c879376e2ce108619f3ac055b5ebc4ebfe349d3",
+        "url": "https://arxiv.org/e-print/1605.08416"
+      },
+      {
+        "id": "1607.00047",
+        "sha256": "bdacf162607306e4a8c16936f0d6cf816c35532df49a514eb95abd082bc00ce6",
+        "url": "https://arxiv.org/e-print/1607.00047"
+      },
+      {
+        "id": "1709.07851",
+        "sha256": "97dc30e0baf6f90d051a2d6a31f5dba564013a765cd3d910fd2a104a197a57e1",
+        "url": "https://arxiv.org/e-print/1709.07851"
+      },
+      {
+        "id": "1603.03964",
+        "sha256": "6764349fedaabc7b298e12e1e704613b802247eee940448867da64d1b3736932",
+        "url": "https://arxiv.org/e-print/1603.03964"
+      },
+      {
+        "id": "1609.07476",
+        "sha256": "a919fda2733bfeb98b0b6b1b8ef8c4858d18a48e86e088c7f78c5ac77070dbfb",
+        "url": "https://arxiv.org/e-print/1609.07476"
+      }
+    ],
+    "executed_before_edits": true,
+    "failed_fetches": [
+      "answer-mode fetch_content on https://arxiv.org/abs/1607.00047 returned an empty response twice; its content was obtained via the ar5iv readable fetch my0oikaum07h62 and the arXiv e-print source download"
+    ],
+    "fetch_response_ids": [
+      "my0oi1edme6k8u",
+      "my0oi3xgofxygn",
+      "my0oj07stno4pa",
+      "my0oikaum07h62"
+    ],
+    "fetch_urls": [
+      "https://arxiv.org/abs/1605.08416",
+      "https://ar5iv.labs.arxiv.org/html/1605.08416",
+      "https://ar5iv.labs.arxiv.org/html/1709.07851",
+      "https://ar5iv.labs.arxiv.org/html/1607.00047"
+    ],
+    "provider": "openai",
+    "queries": [
+      "Kleinberg tri-colored sum-free sets characteristic two",
+      "Kleinberg Sawin growth rate tri-colored sum-free sets arXiv",
+      "\"tri-colored sum-free\" \"characteristic two\" 9/2^{4/3} OR 2^{2 H_2(1/3)}",
+      "Kleinberg 2016 tri-colored sum-free sets F_2^n",
+      "monomial subrank tri-colored sum-free tensor",
+      "asymptotic subrank 9/2^{4/3} tensor"
+    ],
+    "search_response_ids": [
+      "my0ohkuvxsnlfb",
+      "my0ohj9jpt6zss"
+    ]
+  },
+  "summary": {
+    "all_checks_passed": true,
+    "check_count": 14,
+    "check_failures": 0,
+    "checks_passed": 14
+  },
+  "support_structure": {
+    "1": {
+      "ambient_group": "F_2^{2n} = (F_2^2)^n",
+      "cardinality_formula": "16^n = 4^{2n}",
+      "expected_support_size": 16,
+      "general_statement": "For all n >= 1, T_trivial^{x n} = sum_{A,B in F_2^{2n}} |A,B,A^B,A^B> and T_pauli^{x n} = sum_{A,B} (-1)^{sum_j a^{(j)}_1 b^{(j)}_2}|A,B,A^B,A^B>; the map (A,B) -> (A,B,A^B,A^B) is injective and there are no cancellations, so the support has exactly 16^n = 4^{2n} terms and the fourth coordinate duplicates the third.",
+      "kinds": {
+        "pauli": {
+          "all_coefficients_in_pm1": true,
+          "all_coefficients_nonzero": true,
+          "coefficient_values": [
+            -1,
+            1
+          ],
+          "coordinate3_equals_coordinate4": true,
+          "dims": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "expected_support_size": 16,
+          "first_two_coordinates_determine_term": true,
+          "local_dim": 4,
+          "marginal_counts_ok": true,
+          "marginal_distinct_values_per_coordinate": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "phase_formula_matches": true,
+          "support_equals_Ab_AxorB_duplicated": true,
+          "support_size": 16,
+          "xor_closed": true
+        },
+        "trivial": {
+          "all_coefficients_in_pm1": true,
+          "all_coefficients_nonzero": true,
+          "coefficient_values": [
+            1
+          ],
+          "coordinate3_equals_coordinate4": true,
+          "dims": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "expected_support_size": 16,
+          "first_two_coordinates_determine_term": true,
+          "local_dim": 4,
+          "marginal_counts_ok": true,
+          "marginal_distinct_values_per_coordinate": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "phase_formula_matches": true,
+          "support_equals_Ab_AxorB_duplicated": true,
+          "support_size": 16,
+          "xor_closed": true
+        }
+      },
+      "local_dim": 4,
+      "n": 1
+    },
+    "2": {
+      "ambient_group": "F_2^{2n} = (F_2^2)^n",
+      "cardinality_formula": "16^n = 4^{2n}",
+      "expected_support_size": 256,
+      "general_statement": "For all n >= 1, T_trivial^{x n} = sum_{A,B in F_2^{2n}} |A,B,A^B,A^B> and T_pauli^{x n} = sum_{A,B} (-1)^{sum_j a^{(j)}_1 b^{(j)}_2}|A,B,A^B,A^B>; the map (A,B) -> (A,B,A^B,A^B) is injective and there are no cancellations, so the support has exactly 16^n = 4^{2n} terms and the fourth coordinate duplicates the third.",
+      "kinds": {
+        "pauli": {
+          "all_coefficients_in_pm1": true,
+          "all_coefficients_nonzero": true,
+          "coefficient_values": [
+            -1,
+            1
+          ],
+          "coordinate3_equals_coordinate4": true,
+          "dims": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "expected_support_size": 256,
+          "first_two_coordinates_determine_term": true,
+          "local_dim": 16,
+          "marginal_counts_ok": true,
+          "marginal_distinct_values_per_coordinate": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "phase_formula_matches": true,
+          "support_equals_Ab_AxorB_duplicated": true,
+          "support_size": 256,
+          "xor_closed": true
+        },
+        "trivial": {
+          "all_coefficients_in_pm1": true,
+          "all_coefficients_nonzero": true,
+          "coefficient_values": [
+            1
+          ],
+          "coordinate3_equals_coordinate4": true,
+          "dims": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "expected_support_size": 256,
+          "first_two_coordinates_determine_term": true,
+          "local_dim": 16,
+          "marginal_counts_ok": true,
+          "marginal_distinct_values_per_coordinate": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "phase_formula_matches": true,
+          "support_equals_Ab_AxorB_duplicated": true,
+          "support_size": 256,
+          "xor_closed": true
+        }
+      },
+      "local_dim": 16,
+      "n": 2
+    },
+    "3": {
+      "ambient_group": "F_2^{2n} = (F_2^2)^n",
+      "cardinality_formula": "16^n = 4^{2n}",
+      "expected_support_size": 4096,
+      "general_statement": "For all n >= 1, T_trivial^{x n} = sum_{A,B in F_2^{2n}} |A,B,A^B,A^B> and T_pauli^{x n} = sum_{A,B} (-1)^{sum_j a^{(j)}_1 b^{(j)}_2}|A,B,A^B,A^B>; the map (A,B) -> (A,B,A^B,A^B) is injective and there are no cancellations, so the support has exactly 16^n = 4^{2n} terms and the fourth coordinate duplicates the third.",
+      "kinds": {
+        "pauli": {
+          "all_coefficients_in_pm1": true,
+          "all_coefficients_nonzero": true,
+          "coefficient_values": [
+            -1,
+            1
+          ],
+          "coordinate3_equals_coordinate4": true,
+          "dims": [
+            64,
+            64,
+            64,
+            64
+          ],
+          "expected_support_size": 4096,
+          "first_two_coordinates_determine_term": true,
+          "local_dim": 64,
+          "marginal_counts_ok": true,
+          "marginal_distinct_values_per_coordinate": [
+            64,
+            64,
+            64,
+            64
+          ],
+          "phase_formula_matches": true,
+          "support_equals_Ab_AxorB_duplicated": true,
+          "support_size": 4096,
+          "xor_closed": null
+        },
+        "trivial": {
+          "all_coefficients_in_pm1": true,
+          "all_coefficients_nonzero": true,
+          "coefficient_values": [
+            1
+          ],
+          "coordinate3_equals_coordinate4": true,
+          "dims": [
+            64,
+            64,
+            64,
+            64
+          ],
+          "expected_support_size": 4096,
+          "first_two_coordinates_determine_term": true,
+          "local_dim": 64,
+          "marginal_counts_ok": true,
+          "marginal_distinct_values_per_coordinate": [
+            64,
+            64,
+            64,
+            64
+          ],
+          "phase_formula_matches": true,
+          "support_equals_Ab_AxorB_duplicated": true,
+          "support_size": 4096,
+          "xor_closed": null
+        }
+      },
+      "local_dim": 64,
+      "n": 3
+    }
+  },
+  "test_command": "python3 -m pytest -q tests/test_round17_tcsf.py"
+}

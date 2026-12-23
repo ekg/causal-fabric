@@ -1,0 +1,70 @@
+{
+  "audited_head": "4a9585b",
+  "audited_lanes": [
+    "round17_endpoint_exact",
+    "round17_spectral_status"
+  ],
+  "audited_target_sha256": {
+    "experiments/round17_endpoint_exact/claims.tsv": "a72ede093d9441f50ea9e27e9060385db0b27c710eb50da05c57082b5a477041",
+    "experiments/round17_endpoint_exact/data/results.json": "7604db7e4753cd0ba8cd2c1c0fc0e35acbaa01cf67a654884b39b9042283677c",
+    "experiments/round17_endpoint_exact/manifest.json": "0f87d2853a2f1289c1d3cae40dc4f446df8c8be0636d1cbeb9724b8f739fe38c",
+    "experiments/round17_spectral_status/claims.tsv": "f75111e01f55f80db3e37d97eec9c034abbdba0d2af6dee2a82ae19ceedf7525",
+    "experiments/round17_spectral_status/data/results.json": "9a540766298c0cf5fa183751433e21d31cd4e740fa036385d67a564d6d039b4d",
+    "experiments/round17_spectral_status/manifest.json": "8d744f7ab1d875867aba5eb65a701ff52e932ff07dbc55367b4125842ed098b6"
+  },
+  "check_count": 14,
+  "check_failures": 0,
+  "claim_counts_audited": {
+    "round17_endpoint_exact": 16,
+    "round17_spectral_status": 10
+  },
+  "command": "python3 -m experiments.round17_wave6_audit.run_all",
+  "lane": "round17_wave6_audit",
+  "notes": "Fresh independent audit of Round-17 Wave-6 lanes: exact recomputation of small certificates, analytic proof/quantifier/source audit, 26-claim verdict ledger, discrepancy register D1-D8 (incl. refutation of endpoint monomial packing bound r<=2^n at n=2 with r=5 and Q~>=sqrt(5)), qualification Q1-Q14, open risks R1-R8.",
+  "owned_source_sha256": {
+    "experiments/round17_wave6_audit/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/round17_wave6_audit/claims.tsv": "65a149a68a5d0bdaeb11cdc2ce7689acc94693915767389b9664b8869a4e8a35",
+    "experiments/round17_wave6_audit/core.py": "f5ef0e172eb0b48af12bad11ee3f3faeb0181921e3640fba0c6a960d7b5d7cd9",
+    "experiments/round17_wave6_audit/notes.md": "aae1aef9cc1a2c48e91c405c13aa741adba208a1ab03b7ee18e43aa5343df11d",
+    "experiments/round17_wave6_audit/run_all.py": "857ed0668c4957250c6f83a690da608ef374309ada715fd55c1c58d642b2ed6f",
+    "tests/test_round17_wave6_audit.py": "069f79e7c5a89315505960dbdc4b0ef5436a6a1cc5a9055efde5f51b4abd908f"
+  },
+  "owner": "round17-wave6-audit",
+  "parameters": {
+    "caps": {
+      "audited_checks": 24,
+      "audited_claims": 26,
+      "group_trace_identity_tuples": 4096,
+      "monomial_n1_tensors": 6,
+      "note": "bounded exact certificates certify finite identities/orderings only",
+      "packing_counterexample": {
+        "group_order": 16,
+        "n": 2,
+        "r": 5
+      }
+    },
+    "exact_arithmetic": "int, fractions.Fraction, QI (Q(i)), QS (Q(sqrt(2),i)), exact QI polynomials in eps",
+    "no_floating_point": true,
+    "no_randomness": true,
+    "no_sibling_imports": true
+  },
+  "prefix": "R17W6AUD-",
+  "results_bytes": 72821,
+  "results_file": "results.json",
+  "results_sha256": "43bdcf33ee233335b3a582cb1e3996388cbc176378c7a4d623fb15874d0045cc",
+  "round": 17,
+  "source_sha256": {
+    "experiments/round17_wave6_audit/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/round17_wave6_audit/claims.tsv": "65a149a68a5d0bdaeb11cdc2ce7689acc94693915767389b9664b8869a4e8a35",
+    "experiments/round17_wave6_audit/core.py": "f5ef0e172eb0b48af12bad11ee3f3faeb0181921e3640fba0c6a960d7b5d7cd9",
+    "experiments/round17_wave6_audit/notes.md": "aae1aef9cc1a2c48e91c405c13aa741adba208a1ab03b7ee18e43aa5343df11d",
+    "experiments/round17_wave6_audit/run_all.py": "857ed0668c4957250c6f83a690da608ef374309ada715fd55c1c58d642b2ed6f",
+    "tests/test_round17_wave6_audit.py": "069f79e7c5a89315505960dbdc4b0ef5436a6a1cc5a9055efde5f51b4abd908f"
+  },
+  "test_command": "python3 -m pytest -q tests/test_round17_wave6_audit.py",
+  "verdict_counts": {
+    "partially_refuted": 1,
+    "replicated": 16,
+    "replicated_with_qualification": 9
+  }
+}

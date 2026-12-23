@@ -492,16 +492,16 @@ coordinator audit.
   kernel-checked theorems + private helpers, no sorry/admit, import
   `Contextual` only, 4 tests, Lake `Round17` target added, 65 jobs total).
 - Final integrated verification: `bash tools/reproduce.sh --quick` →
-  **2,723 passed across 218 test files in 87.9 s, 0 failures** (Round-17
-  non-Lean 192 passed in the sequentially grouped 11 files plus 4 Lean tests =
-  196 Round-17 tests); Lake build **65 jobs** (including `Round17`); manifests
-  verified (**70 Round-16 hashes**, **85 Round-17 hashes** across 10 Round-17
+  **2,761 passed across 220 test files in 85.9 s, 0 failures** (Round-17
+  non-Lean 230 passed in the sequentially grouped 13 files plus 4 Lean tests =
+  234 Round-17 tests); Lake build **65 jobs** (including `Round17`); manifests
+  verified (**70 Round-16 hashes**, **99 Round-17 hashes** across 13 Round-17
   manifests).
-- `claims.tsv`: **3,516 integrated claims, 241 Round-17** (192 proved, 22
-  conjectural, 21 independently reproduced, 6 refuted), 13 Round-17 claim
+- `claims.tsv`: **3,562 integrated claims, 287 Round-17** (231 proved, 24
+  conjectural, 26 independently reproduced, 6 refuted), 15 Round-17 claim
   files (foundations 16, diagonal 18, balanced 15, cw 15, stabilizer 14,
-  isospectral 16, functionals 14, inverse 16, ca 16, source 49, Lean 15,
-  adversarial 17, spec-adv 20).
+  isospectral 16, functionals 14, inverse 16, ca 16, source 49, Lean 17,
+  adversarial 17, spec-adv 20, geoexist 22, uncond 22).
 - Standalone manuscript: `manuscript_round17.md` (surviving proofs,
   dependencies, counterexamples, reproducible-artifact pointers).
 - All central exact certificates (Fraction/GF(2)/GF(3)/cyclotomic/Lean)

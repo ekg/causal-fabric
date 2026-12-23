@@ -348,5 +348,6 @@ obstruction), `round17_diagonal` (D_d/U_d, GL, threshold), `round17_balanced`
 and `round17_uncond` (22 tests, 41 checks, CVZ functional separation and
 determination dichotomy). Full exact characteristic polynomials are
 committed for all 14 D4/Q8 cuts. Final verification:
-`bash tools/reproduce.sh --quick` 2,723 tests passed / 218 files, 0 failures,
-Lake 65 jobs, 70 Round-16 + 85 Round-17 manifest hashes.
+`bash tools/reproduce.sh --quick` 2,761 tests passed / 220 files, 0 failures,
+Lake 65 jobs, 70 Round-16 + 99 Round-17 manifest hashes; claims 3,562 total /
+287 Round-17.

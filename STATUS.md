@@ -378,21 +378,21 @@ schedule at `3a8f6e5`), Round-11 (`mxyrp0b8-bk4d2n`), Round-10
 
 ## Verification checkpoint
 
-- Final Round-17 quick verification: **2,723 passed across 218 test files in
-  87.9 s, 0 failures** with `REPRO_JOBS=16`; Round-17 non-Lean 192 passed in
-  the sequentially grouped 11 files plus 4 Lean tests = **196 Round-17 tests**;
+- Final Round-17 quick verification: **2,761 passed across 220 test files in
+  85.9 s, 0 failures** with `REPRO_JOBS=16`; Round-17 non-Lean 230 passed in
+  the sequentially grouped 13 files plus 4 Lean tests = **234 Round-17 tests**;
   Lake build **65 jobs** (including `Round17`); manifests verified (**70
-  Round-16 hashes**, **85 Round-17 hashes** across 10 Round-17 experimental
+  Round-16 hashes**, **99 Round-17 hashes** across 13 Round-17 experimental
   manifests).
 - Round-16 correction re-verification: `python3 -m pytest -q
   tests/test_round16_*.py` **166 passed**; `python3 tools/verify_manifests.py`
   **70 Round-16 hashes**; `claims.tsv` Round-16 **210** (161 proved, 26
   conjectural, 14 independently reproduced, 9 refuted).
-- `claims.tsv`: **3,516 integrated claims, 241 Round-17** (192 proved, 22
-  conjectural, 21 independently reproduced, 6 refuted), 13 Round-17 claim
+- `claims.tsv`: **3,562 integrated claims, 287 Round-17** (231 proved, 24
+  conjectural, 26 independently reproduced, 6 refuted), 15 Round-17 claim
   files (foundations 16, diagonal 18, balanced 15, cw 15, stabilizer 14,
-  isospectral 16, functionals 14, inverse 16, ca 16, source 49, Lean 15,
-  adversarial 17, spec-adv 20).
+  isospectral 16, functionals 14, inverse 16, ca 16, source 49, Lean 17,
+  adversarial 17, spec-adv 20, geoexist 22, uncond 22).
 - Reports/manuscript: `report_round17.md` §6 (post-repair adversarial 94
   checks 0 failures / 216-claim ledger 100/75/0/41; spec-adv 243 checks 0
   failures / 20 claims / 0 contract violations / 2 hygiene records /

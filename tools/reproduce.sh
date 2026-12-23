@@ -352,6 +352,8 @@ python3 -m experiments.round17_spectral_adv2.run_all >/tmp/causal_fabric_round17
 python3 -m experiments.round17_ca_level5.run_all >/tmp/causal_fabric_round17_ca_level5.log
 python3 -m experiments.round17_fourparty_nonflat.run_all >/tmp/causal_fabric_round17_fourparty_nonflat.log
 python3 -m experiments.round17_spectral_exotic.run_all >/tmp/causal_fabric_round17_spectral_exotic.log
+python3 -m experiments.round17_exotic_regularized.run_all >/tmp/causal_fabric_round17_exotic_regularized.log
+python3 -m experiments.round17_interval_subrank.run_all >/tmp/causal_fabric_round17_interval_subrank.log
 CMDS
   run_batch <<'CMDS'
 python3 -m experiments.round17_adv.run_all >/tmp/causal_fabric_round17_adv.log

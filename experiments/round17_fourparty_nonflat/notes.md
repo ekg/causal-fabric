@@ -551,7 +551,7 @@ and non-GL/restriction-incomparability;
    functionals for `d>=4` modes).
 7. **K. Sakabe, M. L. Doğan, M. Walter**, *Strassen's support functionals
    coincide with the quantum functionals*, arXiv:2601.21553v2 (2 Oct 2026),
-   FOCS 2026, <https://arxiv.org/abs/2601.21553>. Used: Theorem I.1
+   FOCS 2026, <https://arxiv.org/abs/2601.21553>. Used: Theorem 1.1 (cited as I.1 in earlier notes)
    (`zeta^theta = F_theta` over `C`), for the class `K` description.
 8. **Houlberg caution.** Houlberg, Zenodo DOI 10.5281/zenodo.25205987,
    v1.1.0 (14 Dec 2026) is an unrefereed, AI-authored packet with a colliding

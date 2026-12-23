@@ -322,6 +322,27 @@ geometric-price separator is proved. In detail:**
    unconditional balanced geometric-price separation or new spectral point
    separating the flat pairs is claimed.
 
+   **Wave-4 connected four-party and spectral-exotic research (`round17_fourparty_nonflat`, `round17_spectral_exotic`, `round17_wave4_audit`):**
+   the prior twisted order-4 alternating pair is resolved as LU-equivalent
+   (`alpha(a,b)=f(a)f(b)f(a+b)` with `f(a)=(-1)^{a1 a2}`; algebra `C^4`,
+   correcting the prior `M_2(C)` label); the genuine Pauli cocycle
+   `omega=(-1)^{a1 b2}` gives `M_2(C)` and a connected balanced all-cuts-flat
+   matched-`B` pair `T_trivial/T_pauli` non-LU/non-GL/restriction-incomparable
+   (partial-transpose rank 4 vs16 + 1-uniform rigidity; exact rank=border=16;
+   all cuts flat, non-maximal aligned 2|2); the non-flat balanced conjugate
+   pair `(1+i,1,1,1+i)` vs `conj(T)` is non-LU/non-GL via `I_33=42±4i`, rank4
+   both; exact 16-cocycle enumeration (8 classes, PT split 8/8), rectangle
+   balance lemma and bounded Gaussian rectangle/symmetric scans. Rank-only
+   universal spectral points are classified for k=3,4 (constraint ranks 3/3,
+   21/21); operation candidates (geometric mean/max/min/sum/product/convex/
+   inverse) and algebra functionals are refuted; exact intervals `U_2^4=2`,
+   `W∈[3·2^{-2/3},2]`; smaller ALP `T_{36,25}` witness `25>22`/`674<1586`;
+   declared-pair/QG4 no-go/collapse criteria preserved. Wave-4 audit has 33
+   checks 0 failures over 30 claims (20 replicated, 10 qualified, 0 refuted,
+   0 underdetermined) plus corrected isospectral note; no unconditional
+   balanced geometric-price separation or new spectral point separating
+   declared pairs is proved.
+
 ## 2. Worked examples
 
 **(a) Conjecture F and the convex-union support identity.** For
@@ -380,7 +401,10 @@ spectra with different tensor rank exist at local dimension 3.
   flat quantum evaluation plus preserved crossing-upper refutation, class-K
   blindness, exact reductions/T1_m ratio, M∞ monotonicity/non-invariance
   theorems and L5 CA spread/wire/causal bridge results, all independently
-  audited (32 checks 0 failures; 46 claims 29/16/1/0).
+  audited (32 checks 0 failures; 46 claims 29/16/1/0). Wave-4 adds the
+  twisted Pauli M2(C) non-GL connected balanced pair, non-flat conjugate pair,
+  rank-only classification/operation refutations and ALP interval witness,
+  independently audited (33 checks 0 failures; 30 claims 20/10/0/0).
 - **Honest limitations/sustained failure:** the universal geometric-price
   determination statement is **unconditionally refuted within the declared
   finite-metric GP1–GP8 axiom class** by `D_2/U_2` and `P_theta`; the
@@ -416,6 +440,25 @@ spectra with different tensor rank exist at local dimension 3.
 
 ## 4. Deepest counterexamples and obstructions
 
+- **Twisted Pauli cocycle non-LU pair (`round17_fourparty_nonflat`):**
+  on `G=Z2×Z2`, the alternating cocycle `(-1)^(a1 b2+a2 b1)` is a coboundary
+  `f(a)f(b)f(a+b)` with `f(a)=(-1)^(a1 a2)` and its tensor is LU-equivalent to
+  trivial (both `C^4`); the genuine Pauli cocycle `omega=(-1)^(a1 b2)` gives
+  `M_2(C)` and `T_trivial/T_pauli` have identical complete 14-cut all-flat
+  profiles (balanced/concise/connected, rank=border=16) but partial-transpose
+  rank of `rho_01` 4 vs16, hence non-LU/non-GL/restriction-incomparable.
+- **Non-flat balanced conjugate pair (`round17_fourparty_nonflat`):**
+  `T=(1+i)|0000>+|0011>+|1100>+(1+i)|1111>` and `conj(T)` are balanced
+  matched-B concisely nonflat on all three 2|2 cuts (ranks 2,4,4; charpolys
+  `x²−6x+5`, `x⁴−6x³+13x²−12x+4`); `I_33=42+4i` vs `42−4i` proves non-LU,
+  hence non-GL/restriction-incomparable; both rank4 and class-K blind.
+- **Rank-only spectral points classified; natural operations fail
+  (`round17_spectral_exotic`):** k=3/4 profile constraint matrices have full
+  ranks 3/3 and 21/21, forcing rank-only spectral points to be cut-rank gauge
+  points; geometric mean fails additivity (`48 > (4^{1/3}+2)^3`), max/min fail
+  multiplicativity, sum/product normalization, inverse monotonicity on
+  `<2>_3≤M_2`, and algebra block-degree/Alder-Strassen candidates fail;
+  `W∈[3·2^{-2/3},2]` with `R~(W)=2`; ALP `T_{36,25}` gives `25>22`, `674<1586`.
 - **Crossing-upper flat formula refuted (Wave-3, R17BALADV-12):** for
   `T=<2>_4=U_2^4` (all 7 cuts flat rank2, balanced), crossing
   `theta=(1/2,1/2)` on `AB|CD,BC|AD` gives
@@ -701,6 +744,27 @@ underdetermined; epsilon_*∈M∞(M2) and M∞ equality open; external 2026
 preprints unrefereed; CA N>7 sampled/tie cost coordinate-specific.
 
 
+### C7. Independent Wave-4 audit (`round17_wave4_audit`)
+
+Fresh non-importing audit of `round17_fourparty_nonflat` (18 claims) and
+`round17_spectral_exotic` (12 claims): 12 audit claims, 33 checks 0 failures;
+independent recomputation of coboundary/LU map, alternating C4 vs Pauli M2(C)
+algebras, 14-cut profiles/charpolys, PT ranks 4/4/16, cocycle enumeration,
+rectangle balance lemma, non-flat conjugate pair profiles/I_33=42±4i/rank4,
+bounded scans (4096/1024/6/4/4 and 242/38/6/5/0), rank-only constraint ranks
+(3 and 21/21, 66 nonzero rows of 91 pairs), operation/algebra refutations,
+U2^4/W intervals, ALP T36,25 big-int bounds (25>22; 674<1586), six-pair
+values, D4/Q8 512-entry LU, collapse criteria, plus post-remediation
+isospectral twisted correction. Verdict ledger over 30 target claims: 20
+replicated, 10 replicated_with_qualification, 0 refuted, 0 underdetermined;
+1 corrected isospectral note. Discrepancies D1-D6 were documentation/metadata
+(prose profiles, twisted LU note, claim ID prefixes/doubled root prefix, k=4
+shape/general-k scope, source theorem-number verification); target wording
+and root prefix builder were repaired. Primary sources verified (CVZ, ALP,
+BCFLN, VZ, SDW, 2503.22633v1, Rather, Goyeneche-Zyczkowski, Verstraete,
+Alder-Strassen/Winograd; some cited theorem numbers remain source-bounded).
+
+
 ## 7. Open map and next decisive experiments
 
 - **P1 central separation:** the universal statement is already refuted
@@ -723,9 +787,11 @@ preprints unrefereed; CA N>7 sampled/tie cost coordinate-specific.
   determination.
 - **P4 balanced/isospectral 4+:** `round17_fourparty` gives connected balanced
   n≥4 matched-B exact rank/restriction separation (controlled Bell lift);
-  `round17_regular` proves exact LU equivalence of D4/Q8; still find a
-  balanced pair with geometric-price or non-T_lq spectral-point separation,
-  and resolve twisted cocycles/AME(5,2) SLOCC invariants. Wave-3 adds class-K
+  `round17_regular`/`round17_spectral_adv2` prove D4/Q8 LU; Wave-4 resolves
+  the twisted alternating pair as LU (C4) and gives the Pauli M2(C) non-GL
+  connected balanced all-flat pair plus non-flat conjugate non-GL pair; still
+  find a balanced pair with geometric-price or exotic non-T_lq spectral-point
+  separation, and resolve AME(5,2) SLOCC invariants. Wave-3 adds class-K
   blindness and maximal-rank all-theta blindness (OA/AME), plus preserved U2^4
   crossing-upper refutation.
 - **P5 stabilizer/GIT:** prove general-field cut-rank rigidity beyond n≤6 /
@@ -736,10 +802,11 @@ preprints unrefereed; CA N>7 sampled/tie cost coordinate-specific.
   whether any spectral point separates `cw_2` from `⟨3⟩` (would need
   `R_asy(cw_2)>3`).
 - **P7 functionals:** 3-party GP1–GP7 realizability/determination is resolved
-  by `round17_realize` (every full-set spectral point gives a GP1–GP7 price
-  and conversely); remaining open: explicit separator or impossibility beyond
-  CVZ, GP8 perimeter/every placement, settle `ω>2` and unconditional balanced
-  pairs.
+  by `round17_realize`; Wave-3/4 classify flat quantum evaluations, rank-only
+  spectral points (k=3,4), refute natural operations/algebra functionals and
+  prove QG4/collapse no-go; remaining open: explicit exotic separator outside
+  QG4, full k≥4 rank-only classification, GP8 perimeter/every placement,
+  settle `ω>2` and unconditional balanced pairs.
 - **P8 inverse geometry:** cyclic/2D-grid cut-LP attainability; general-n
   tree/star/double-star achievability; spatial dimension/interaction-range/
   congestion/spacetime-volume lower bounds; causal bridge for code tensors.
@@ -767,12 +834,12 @@ preprints unrefereed; CA N>7 sampled/tie cost coordinate-specific.
   kernel-checked theorems + private helpers, no sorry/admit, import
   `Contextual` only, 4 tests, Lake `Round17` target added, 65 jobs total).
 - Final integrated verification: `bash tools/reproduce.sh --quick` →
-  **2,956 passed across 234 test files, 0 failures**; Lake build **65
+  **3,005 passed across 237 test files, 0 failures**; Lake build **65
   jobs** (including `Round17`); manifests verified (**70 Round-16 hashes**,
-  **205 Round-17 hashes** across 27 Round-17 manifests).
-- `claims.tsv`: **3729 integrated claims, 454 Round-17** (356 proved, 49
-  independently reproduced, 39 conjectural, 10 refuted), 29 Round-17 claim
-  files (including Wave-3 four research lanes + wave3_audit, source and Lean).
+  **230 Round-17 hashes** across 30 Round-17 manifests).
+- `claims.tsv`: **3771 integrated claims, 496 Round-17** (391 proved, 53
+  independently reproduced, 41 conjectural, 11 refuted), 32 Round-17 claim
+  files (including Wave-3/4 research and audit lanes, source and Lean).
 - Standalone manuscript: `manuscript_round17.md` (surviving proofs,
   dependencies, counterexamples, reproducible-artifact pointers).
 - All central exact certificates (Fraction/GF(2)/GF(3)/cyclotomic/Lean)

@@ -1517,7 +1517,7 @@ def citations() -> List[Dict[str, object]]:
             "title": "Strassen's support functionals coincide with the quantum functionals",
             "authors": "K. Sakabe, M. Dogan, M. Walter",
             "version": "arXiv:2601.21553v2 (2 Oct 2026), FOCS 2026",
-            "theorem": "Theorem I.1: zeta^theta(t) = F_theta(t) over C",
+            "theorem": "Theorem 1.1 (cited as I.1 in earlier notes): zeta^theta(t) = F_theta(t) over C",
             "used_for": "class K identification of singleton Strassen support functionals with the lower quantum functional",
         },
         {

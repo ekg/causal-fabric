@@ -553,7 +553,9 @@ def main() -> None:
                 cid = row["id"].strip()
                 if not cid:
                     continue
-                cid = ID_PREFIX.get(rel, "") + cid
+                _prefix = ID_PREFIX.get(rel, "")
+                if not cid.startswith(_prefix):
+                    cid = _prefix + cid
                 if cid in seen:
                     raise SystemExit(f"duplicate claim id {cid!r} in {rel} and {seen[cid]}")
                 seen[cid] = rel

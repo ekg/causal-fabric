@@ -113,7 +113,7 @@ def sources_and_status() -> dict:
                 "title": "Strassen's support functionals coincide with the quantum functionals",
                 "version": "arXiv:2601.21553v2 (2 Oct 2026), FOCS 2026",
                 "url": "https://arxiv.org/abs/2601.21553",
-                "used": "Theorem I.1: F_theta(t)=zeta^theta(t) for every complex tensor and every theta; Corollary I.2; Theorem I.3 minimax formula",
+                "used": "Theorem 1.1 (cited as I.1 in earlier notes): F_theta(t)=zeta^theta(t) for every complex tensor and every theta; Corollary 1.2; Theorem 1.3 minimax formula",
             },
             {
                 "key": "AL26",
@@ -1321,7 +1321,7 @@ def _pair_notes(pair_name: str) -> dict:
             "R_tilde": "16 exactly for both (crossing mask 5 flattening rank 16; support 16)",
             "Q_tilde": "in [1,4] (trivial nonzero bound and gauge point 4)",
             "rank": "16 exactly for both (support and crossing flattening rank)",
-            "notes": "all cuts flat with ranks [4,4,16,4,16,4,4]; not maximal-rank on aligned 2|2 cuts; LU status open; no spectral separator known",
+            "notes": "all cuts flat with ranks [4,4,16,4,16,4,4]; not maximal-rank on aligned 2|2 cuts; alternating twisted pair is LU-equivalent to trivial (R17FOUR2-02/03), Pauli cocycle is non-LU (R17FOUR2-04..06); no spectral separator known",
         },
     }
     return notes.get(pair_name, {})
@@ -1407,7 +1407,7 @@ def subsemiring_and_collapse() -> dict:
             "statement": (
                 "rank(T_0^{x2}) = rank(T_1^{x2}) = 256 (support 256; crossing cut rank "
                 "16^2 = 256 by cut-rank multiplicativity).  Equal ranks give no obstruction "
-                "to LU equivalence at m=2; LU status of the squares is open."
+                "to LU equivalence at m=2; the alternating twisted pair is LU-equivalent to trivial (R17FOUR2-02), while the Pauli cocycle is non-LU; no spectral separator known."
             ),
             "support_T0_squared": core.support_size(core.twisted_z2z2_tensor(False)[0]) ** 2,
             "support_T1_squared": core.support_size(core.twisted_z2z2_tensor(True)[0]) ** 2,

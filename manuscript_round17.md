@@ -387,6 +387,53 @@ set monotonicity, exotic spectral points, source P_E, non-B-factorizable CA
 price, irreducible 4-party separator.
 
 
+## 4sexies. Wave-4 connected four-party pairs and spectral-exotic obstructions
+
+**Twisted cocycles (`round17_fourparty_nonflat`).** On `G=Z2×Z2`, the
+alternating cocycle `(-1)^(a1 b2+a2 b1)` is a coboundary
+`f(a)f(b)f(a+b)` with `f(a)=(-1)^(a1 a2)`, so its tensor is LU-equivalent to
+the trivial-cocycle tensor (both algebra `C^4`, correcting the prior
+`M_2(C)` label). The genuine Pauli cocycle `omega=(-1)^(a1 b2)` gives
+`M_2(C)`; `T_trivial/T_pauli` share all 14 labeled cut spectra (all flat;
+1|3 rank4, aligned 2|2 rank4, crossing 2|2 rank16), are balanced, concise,
+connected, exact rank=border=16, and are non-LU via partial-transpose rank
+4 vs16 of `rho_01`; the 1-uniform rigidity lemma upgrades this to non-GL and
+restriction-incomparability. Exact 16-cocycle enumeration gives 8 gauge
+classes of size2, PT split 8/8. The non-flat balanced conjugate pair
+`T=(1+i,1,1,1+i)` vs `conj(T)` on the rectangle support is matched-B with
+nonflat 2|2 ranks2,4,4 (charpolys `x²−6x+5`, `x⁴−6x³+13x²−12x+4`), rank4
+both, and non-LU/non-GL via `I_33=42±4i`; class K is conjugation-invariant
+and blind. Bounded Gaussian rectangle (4096/1024/6/4/4) and symmetric
+(242/38/6/5/0) scans are finite certificates only. Twisted Pauli and
+non-flat conjugate pairs are all-flat/nonflat connected balanced matched-B
+with exact restriction separation but no spectral-point/price separator.
+
+**Rank-only spectral points and operations (`round17_spectral_exotic`).**
+Every universal spectral point depending only on flattening ranks is a
+cut-rank/gauge point for k=3,4 (constraint ranks 3/3 and 21/21 over 14
+profiles, 66 nonzero rows of C(14,2)=91); k≥4 general classification remains
+open. Cut-rank/gauge points satisfy all axioms and equal singleton CVZ
+quantum functionals. Pointwise geometric mean fails additivity
+(`48>(4^{1/3}+2)^3`), max/min fail multiplicativity (max also additivity),
+sum/product fail normalization, convex fails multiplicativity, inverse fails
+monotonicity on `<2>_3≤M_2`; algebra block-degree t fails monotonicity and
+Alder-Strassen sum fails multiplicativity on `M_2⊗M_2=M_4`. Exact values:
+`U_2^4` all spectral values 2; `W` interval `[3·2^{-2/3},2]` with `R~(W)=2`;
+smaller ALP witness `T_{36,25}` has `25>22` and `674<1586`. Six declared
+balanced matched-B pairs (Delta4/M2, OA/AME, D4/Q8, T1/T2 m=1,2, alternating
+twisted) are QG4/collapse-class blind; D4/Q8 LU re-certified on 512 entries;
+real-vs-complex and interval criteria recorded. No explicit exotic separator
+is constructed; conditional `Δ4/M2 iff ω>2`, `T1/T2` one-way, `Y3/U3 iff
+R~(U3)>3` preserved.
+
+**Independent Wave-4 audit (`round17_wave4_audit`).** 12 claims, 33 checks
+0 failures; 30 claims 20 replicated/10 qualified/0 refuted/0 underdetermined
++ corrected isospectral note; all exact certificates independently
+recomputed; documentation/metadata findings repaired; bounded novelty verdict
+and primary sources recorded; no unconditional balanced geometric-price
+separator or new spectral point separating declared pairs.
+
+
 ## 5. Cut-incidence determination and `n=3` duality
 
 For shared-label products `T_w=⊗_S Δ_S(2)^{⊗w_S}` and cuts
@@ -539,10 +586,15 @@ all-theta, non-laminar upper no-go, support/grouping/D4Q8/T_lq),
 `round17_minfty_adv` (13 claims/21 checks; M∞ monotonicity/non-invariance/
 determination), `round17_ca_level5` (11 claims; L5 spread/wire, causal bridge,
 Rule150 table, bounded censuses), `round17_wave3_audit` (12 claims, 32 checks
-0 failures; 46-claim post-remediation ledger 29/16/1/0), and `round17_audit2`
-(fresh independent adversarial/spec audit; see report §6). Full exact characteristic polynomials
+0 failures; 46-claim post-remediation ledger 29/16/1/0),
+`round17_fourparty_nonflat` (18 claims/34 checks; twisted Pauli/nonflat
+conjugate non-GL pairs, scans), `round17_spectral_exotic` (12 claims/12
+checks; rank-only classification/operations/intervals/ALP), and
+`round17_wave4_audit` (12 claims, 33 checks 0 failures; 30-claim ledger
+20/10/0/0 + corrected isospectral note), plus `round17_audit2` (fresh
+independent adversarial/spec audit; see report §6). Full exact characteristic polynomials
 are committed for all 14 D4/Q8 cuts. Final verification:
-`bash tools/reproduce.sh --quick` 2,956 tests passed / 234 files, 0
-failures, Lake 65 jobs, 70 Round-16 + 205 Round-17 manifest hashes across 27
-manifests; claims 3729 total / 454 Round-17 (356 proved, 49 independently
-reproduced, 39 conjectural, 10 refuted).
+`bash tools/reproduce.sh --quick` 3,005 tests passed / 237 files, 0
+failures, Lake 65 jobs, 70 Round-16 + 230 Round-17 manifest hashes across 30
+manifests; claims 3771 total / 496 Round-17 (391 proved, 53 independently
+reproduced, 41 conjectural, 11 refuted).

@@ -494,3 +494,19 @@ pairs, D4/Q8 exact LU, collapse, isospectral correction); the recorded values
 in `results.json`; the no-substitution audit (0 own float literals, no
 forbidden or sibling imports); and a deterministic rebuild of `results.json`
 equal to the committed bytes.
+
+## 9. Post-audit target remediation (after Wave-4 integration)
+
+Target lanes were repaired after this audit: `round17_spectral_exotic` corrected
+the pointwise max/min witness profiles to match committed data
+((3,2,2)/(2,2,3), product (6,4,6), direct sum (5,4,5); min (2,3,3)/(3,3,2),
+product (6,9,6)), updated the alternating twisted Z2xZ2 pair LU note to cite
+R17FOUR2-02 (LU-equivalent via coboundary; Pauli cocycle non-LU via
+R17FOUR2-04..06), documented the k=4 constraint shape [91,21] with 66 nonzero
+rows, and corrected the SDW citation to Theorem 1.1 (cited as I.1 in earlier
+notes); `round17_fourparty_nonflat` likewise corrected the SDW theorem wording;
+`tools/build_claims.py` no longer double-prefixes already-prefixed claim IDs,
+so root claims are R17BALADV-01..12, R17FOUR2-01..18, R17W3AUD-01..12,
+R17W4AUD-01..12. Audit lane results/claims/notes refreshed; no arithmetic,
+profile, rank, cocycle, scan, invariant, interval or unitary discrepancy was
+found in either audited lane.

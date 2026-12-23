@@ -246,7 +246,8 @@ Thus every achievable pair `(p,q)` gives the linear equation
   `Z2 x Z2` tensor, three Bell-pair products, `T1_m1`, `OA_plus`, and party
   permutations of the twisted tensor and `T1_m1`) yield 14 distinct profile
   vectors. The pairwise constraint matrix over the 21 pairs `(c_i c_j)`
-  has exact rank `21/21` over `Q` (`constraint_matrix_shape [91, 21]`,
+  has exact rank `21/21` over `Q` (`constraint_matrix_shape [91, 21]` with
+  `66` nonzero constraint rows out of `91` profile pairs,
   `constraint_matrix_rank 21`). Therefore all 21 products vanish and only
   one `c_i=1`: the 7 cut-rank points are the only rank-only spectral points
   on 4-tensors.
@@ -274,11 +275,11 @@ All checks are exact (`results.json: operation_candidates`).
    Thus `phi_geo(T_x (+) <2>_3) > phi_geo(T_x)+phi_geo(<2>_3)`.
 2. **Pointwise max.** `phi_max(T)=max_b r_b(T)` is normalised and monotone
    but fails multiplicativity and additivity. Explicit tensors with profiles
-   `(3,2,2)` and `(2,3,2)` (party swap): `phi_max(T)=phi_max(S)=3`,
-   `T (x) S` has profile `(6,6,4)` so `phi_max(T (x) S)=6 != 9`; direct sum
-   has profile `(5,5,4)` so `phi_max(T (+) S)=5 != 6`.
-3. **Pointwise min.** Profiles `(2,3,3)` and `(3,2,3)`:
-   `phi_min(T)=phi_min(S)=2`, product profile `(6,6,9)` has minimum `6 != 4`.
+   `(3,2,2)` and `(2,2,3)`: `phi_max(T)=phi_max(S)=3`, `T (x) S` has
+   profile `(6,4,6)` so `phi_max(T (x) S)=6 != 9`; direct sum has profile
+   `(5,4,5)` so `phi_max(T (+) S)=5 != 6`.
+3. **Pointwise min.** Profiles `(2,3,3)` and `(3,3,2)`:
+   `phi_min(T)=phi_min(S)=2`, product profile `(6,9,6)` has minimum `6 != 4`.
 4. **Pointwise sum, product, convex combination and inverse.**
    Let `f=r_{mask1}`, `g=r_{mask5}`.
    - sum `f+g`: fails normalisation (`2r != r`) and multiplicativity
@@ -457,8 +458,10 @@ separation.
    restriction monotonicity). Applies to D4/Q8 at `m=1`. For the twisted
    pair at `m=2`, `rank(T_0^{x2})=rank(T_1^{x2})=256` (support `16^2=256`,
    crossing cut rank `16^2=256` by verified cut-rank multiplicativity), so
-   equal rank gives no obstruction to square LU-equivalence; LU status of
-   the squares is open.
+   equal rank gives no obstruction to square LU-equivalence.  The alternating
+   twisted Z2xZ2 pair is LU-equivalent to trivial by Wave-4 R17FOUR2-02;
+   Pauli cocycle is a distinct non-LU class (R17FOUR2-04..06); exotic
+   separability of non-LU pairs remains open.
 3. **Real-vs-complex collapse.** `R`-tensors form a unital sub-semiring of
    `C`-tensors, so by the extension theorem every real spectral point
    extends to a complex spectral point; restricting a complex point to real
@@ -508,7 +511,8 @@ separation.
 2. `R~(U_3)>3` (equivalently a separator of `Y_3` and `U_3`).
 3. Existence of any explicit universal spectral point outside the classes
    studied here.
-4. Whether the twisted `Z2 x Z2` pair or the OA/AME phase pair admits any
+4. Whether the twisted `Z2 x Z2` pair (alternating pair is LU-uniform; Pauli
+   cocycle non-LU) or the OA/AME phase pair admits any
    spectral separator; whether `T1_m,T2_m` admit one when `omega>2`.
 5. Explicit construction of the nonconstructive ALP `phi in Z\Q` and its
    value on any matched-B pair; ALP edge functionals over positive
@@ -574,7 +578,7 @@ algebra/orderings only.
    asymptotic subrank `3*2^{-2/3}` (attributed to Strassen 1991 Theorem 6.7).
 5. **K. Sakabe, M. L. Dogan, M. Walter**, *Strassen's support functionals
    coincide with the quantum functionals*, arXiv:2601.21553v2 (2 Oct 2026),
-   FOCS 2026. <https://arxiv.org/abs/2601.21553>. Used: Theorem I.1
+   FOCS 2026. <https://arxiv.org/abs/2601.21553>. Used: Theorem 1.1 (also cited as I.1 in earlier notes)
    (`F_theta(t)=zeta^theta(t)` for every complex tensor and every `theta`);
    Corollary I.2; Theorem I.3 minimax formula.
 6. **J. Alman, B. Li**, *Asymptotic Rank Speedup Theorems, Revisited*,

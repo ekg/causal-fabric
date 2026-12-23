@@ -203,3 +203,14 @@ laboratory; complete/correct Round 16 first.
   1 historical refuted R17BALADV-12/0 underdetermined; 11 primary sources).
   Final quick: 2956 tests/234 files, Lake 65, 70 R16 + 205 R17 hashes/27
   manifests, claims 3729 total/454 R17 (356/49/39/10).
+
+- Wave-4 merged and audited: `round17_fourparty_nonflat` (18 claims; alternating
+  twisted pair LU/C4 correction, Pauli M2(C) connected balanced all-flat
+  non-LU/non-GL/restriction-incomparable pair, nonflat conjugate non-LU pair,
+  cocycle enumeration, bounded scans), `round17_spectral_exotic` (12 claims;
+  rank-only classification k=3,4, operation/algebra refutations, U2^4/W
+  intervals, ALP T36,25 witness, QG4/collapse no-go), `round17_wave4_audit`
+  (12 claims, 33 checks 0 failures; 30 claims 20/10/0/0 + corrected
+  isospectral note; documentation fixes applied). Final quick: 3005 tests/237
+  files, Lake 65, 70 R16 + 230 R17 hashes/30 manifests, claims 3771 total/496
+  R17 (391/53/41/11).

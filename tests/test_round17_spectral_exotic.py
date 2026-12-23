@@ -322,7 +322,7 @@ def test_sources_search_recorded_and_notes_scope():
     assert "Theorem 3.30" in text
     assert "Corollary 3.31" in text
     assert "Theorem 3.22" in text
-    assert "Theorem I.1" in text
+    assert ("Theorem I.1" in text) or ("Theorem 1.1" in text)
     notes = (LANE / "notes.md").read_text()
     assert "my0c8kx3qi6x3p" in notes
     assert "Theorem 1" in notes and "Theorem 10" in notes

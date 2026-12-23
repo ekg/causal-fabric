@@ -387,18 +387,17 @@ schedule at `3a8f6e5`), Round-11 (`mxyrp0b8-bk4d2n`), Round-10
 
 ## Verification checkpoint
 
-- Final Round-17 quick verification: **2,956 passed across 234 test
+- Final Round-17 quick verification: **3,005 passed across 237 test
   files, 0 failures** with `REPRO_JOBS=16`; Lake build **65 jobs** (including
-  `Round17`); manifests verified (**70 Round-16 hashes**, **205 Round-17
-  hashes** across 27 Round-17 manifests).
+  `Round17`); manifests verified (**70 Round-16 hashes**, **230 Round-17
+  hashes** across 30 Round-17 manifests).
 - Round-16 correction re-verification: `python3 -m pytest -q
   tests/test_round16_*.py` **166 passed**; `python3 tools/verify_manifests.py`
   **70 Round-16 hashes**; `claims.tsv` Round-16 **210** (161 proved, 26
   conjectural, 14 independently reproduced, 9 refuted).
-- `claims.tsv`: **3729 integrated claims, 454 Round-17** (356 proved, 49
-  independently reproduced, 39 conjectural, 10 refuted), 29 Round-17 claim
-  files (including Wave-3 balanced_adv, spectral_adv2, minfty_adv, ca_level5,
-  wave3_audit, source and Lean).
+- `claims.tsv`: **3771 integrated claims, 496 Round-17** (391 proved, 53
+  independently reproduced, 41 conjectural, 11 refuted), 32 Round-17 claim
+  files (including Wave-3/4 research and audits, source and Lean).
 - Reports/manuscript: `report_round17.md` §6 (post-repair adversarial 94
   checks 0 failures / 216-claim ledger 100/75/0/41; spec-adv 243 checks 0
   failures / 20 claims / 0 contract violations / 2 hygiene records /
@@ -428,3 +427,5 @@ schedule at `3a8f6e5`), Round-11 (`mxyrp0b8-bk4d2n`), Round-10
 - **Audits finalized:** `round17_fourparty_audit` follow-up 16 exact checks 0 failures (all-n family, laminar blindness, D1–D4 resolved, D5 wording fixed, 0 refutations; novelty low/incremental; Houlberg prior caution); `round17_research_audit` 14 claims/63 checks 0 failures (26/26 primary artifact refetch, 58 quote windows, initial 37+6 ledger, nine qualifications fixed, post-remediation 38+5 and current citation/provenance scans clean, 0 refuted); `round17_adv` 94 checks 0 failures; `round17_spec_adv` 243 checks 0 failures; `round17_audit2` 97 checks 0 failures.
 
 - **Round-17 Wave-3 update:** `round17_balanced_adv` (12 claims; scoped flat quantum evaluation: lower E_theta all theta, upper E^theta laminar/noncrossing and maximal-rank all theta; prior all-theta crossing-upper formula refuted by exact U2^4 witness 5/4>1, preserved as R17BALADV-12; class K blindness; reductions; T1_m/T2_m ratio), `round17_spectral_adv2` (10 claims; maximal-rank all-theta, non-laminar upper non-spectral, support/grouping, D4/Q8 LU, T_lq, ALP 674<1586), `round17_minfty_adv` (13 claims; rank mass bound, U_d monotonicity, tensor-power non-invariance, entropy-point transfer, R_theta asymptotic monotonicity, single-copy monotonicity, asymptotic-restriction monotonicity open/conditional, determination scope), `round17_ca_level5` (11 claims; L5 model, all-N spread/wire, causal bridge B1-B5, Rule150 table, B-factorizable no-go, bounded circulant/nonlinear censuses), and independent `round17_wave3_audit` (12 claims, 32 checks 0 failures; 46 target claims post-remediation: 29 replicated, 16 replicated_with_qualification, 1 refuted historical R17BALADV-12; repaired R17BALADV-01 replicated; 11 primary sources). Final quick 2956 tests/234 files, 70 R16+205 R17 hashes/27 manifests, claims 3729/454 (356/49/39/10).
+
+- **Round-17 Wave-4 update:** `round17_fourparty_nonflat` (18 claims; prior alternating twisted pair resolved LU-equivalent/C^4; genuine Pauli cocycle M2(C) gives connected balanced all-cuts-flat matched-B T_trivial/T_pauli non-LU/non-GL/restriction-incomparable via PT rank 4 vs16; non-flat balanced conjugate pair non-LU via I_33=42±4i; cocycle enumeration; bounded scans), `round17_spectral_exotic` (12 claims; rank-only spectral-point classification k=3,4; operation/algebra candidate refutations; exact U2^4/W intervals; ALP T36,25 witness 25>22/674<1586; declared-pair/QG4 no-go; real-vs-complex/interval criteria), `round17_wave4_audit` (12 claims, 33 checks 0 failures; 30 target claims 20 replicated/10 qualified/0 refuted/0 underdetermined + corrected isospectral note; 15+ primary sources; bounded novelty). Final quick 3005 tests/237 files, 70 R16+230 R17 hashes/30 manifests, claims 3771/496 (391/53/41/11).

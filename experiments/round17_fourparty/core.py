@@ -1,0 +1,318 @@
+"""Round-17 lane ``fourparty``: connected balanced four-party matched-B
+rank separation.
+
+T_1 is derived from the 3-party 2x2 matrix-multiplication tensor M_2 by
+attaching an EPR/Bell pair on an ancilla qubit of party A and a fresh party D,
+grouping A_1 and A_2 into the 8-dimensional party A.  T_2 is the same
+construction starting from Delta_4.  All 7 labeled bipartitions are flat and
+matched, both tensors are balanced and connected, and exact tensor rank
+separates them: rank(T_2)=8 while rank(T_1)>=9 by a row-space rank-one
+obstruction.  All arithmetic is exact Fraction/integer, no floats.
+"""
+
+from __future__ import annotations
+
+from fractions import Fraction as F
+from itertools import product
+from typing import Any, Dict, List, Tuple
+
+DIMS = (8, 4, 4, 2)
+
+
+def tensor_T1() -> Dict[Tuple[int, int, int, int], int]:
+    """M2_{A1,B,C} tensor Bell_{A2,D}, grouped A=(A1,A2)."""
+    t: Dict[Tuple[int, int, int, int], int] = {}
+    for i, j, k, q in product((0, 1), repeat=4):
+        a = 4 * i + 2 * j + q
+        b = 2 * j + k
+        c = 2 * k + i
+        d = q
+        t[(a, b, c, d)] = 1
+    return t
+
+
+def tensor_T2() -> Dict[Tuple[int, int, int, int], int]:
+    """Delta_4_{A1,B,C} tensor Bell_{A2,D}, grouped A=(A1,A2)."""
+    t: Dict[Tuple[int, int, int, int], int] = {}
+    for i in range(4):
+        for q in (0, 1):
+            a = 2 * i + q
+            t[(a, i, i, q)] = 1
+    return t
+
+
+def _cut_dim(mask: int) -> Tuple[int, int]:
+    s = 1
+    c = 1
+    for p in range(4):
+        if (mask >> p) & 1:
+            s *= DIMS[p]
+        else:
+            c *= DIMS[p]
+    return s, c
+
+
+def _idx(coords: Tuple[int, int, int, int], parties: List[int]) -> int:
+    val = 0
+    for p in parties:
+        val = val * DIMS[p] + coords[p]
+    return val
+
+
+def _rank_fraction(rows: List[List[F]]) -> int:
+    if not rows or not rows[0]:
+        return 0
+    a = [r[:] for r in rows]
+    m, n = len(a), len(a[0])
+    r = 0
+    for col in range(n):
+        piv = None
+        for i in range(r, m):
+            if a[i][col] != 0:
+                piv = i
+                break
+        if piv is None:
+            continue
+        a[r], a[piv] = a[piv], a[r]
+        pv = a[r][col]
+        a[r] = [x / pv for x in a[r]]
+        for i in range(m):
+            if i != r and a[i][col] != 0:
+                fac = a[i][col]
+                a[i] = [a[i][j] - fac * a[r][j] for j in range(n)]
+        r += 1
+        if r == m:
+            break
+    return r
+
+
+def cut_gram_and_spectrum(tensor: Dict[Tuple[int, int, int, int], int], mask: int) -> Dict[str, Any]:
+    """Exact cut Gram matrix M M^T, rank, flatness, normalized spectrum."""
+    s_parties = [p for p in range(4) if (mask >> p) & 1]
+    c_parties = [p for p in range(4) if not ((mask >> p) & 1)]
+    rs, cs = _cut_dim(mask)
+    M = [[F(0) for _ in range(cs)] for _ in range(rs)]
+    for coords, amp in tensor.items():
+        i = _idx(coords, s_parties)
+        j = _idx(coords, c_parties)
+        M[i][j] += F(amp)
+    G = [[F(0) for _ in range(rs)] for _ in range(rs)]
+    for i in range(rs):
+        for k in range(cs):
+            if M[i][k] == 0:
+                continue
+            for j in range(rs):
+                if M[j][k] != 0:
+                    G[i][j] += M[i][k] * M[j][k]
+    trace = sum(G[i][i] for i in range(rs))
+    r = _rank_fraction(G)
+    if r == 0:
+        raise ValueError("zero cut")
+    lam = trace / F(r)
+    # Exact flatness certificate G^2 = lam * G (then eigenvalues are 0, lam).
+    flat = True
+    for i in range(rs):
+        for j in range(rs):
+            g2 = sum(G[i][k] * G[k][j] for k in range(rs))
+            if g2 != lam * G[i][j]:
+                flat = False
+                break
+        if not flat:
+            break
+    norm2 = F(sum(amp * amp for amp in tensor.values()))
+    if trace != norm2:
+        raise ValueError("trace equals tensor norm squared")
+    return {
+        "mask": mask,
+        "dim_S": rs,
+        "dim_comp": cs,
+        "rank": r,
+        "trace": str(trace),
+        "flat": bool(flat),
+        "normalized_nonzero_eigenvalue": str(lam / trace),
+        "zero_multiplicity": rs - r,
+        "gram_square_equals_lambda_gram": bool(flat),
+        "M": M,
+        "G": G,
+    }
+
+
+def _row_space_rank_one_obstruction() -> Dict[str, Any]:
+    """Exact structural certificate for the absence of rank-one elements in
+    the A-row space of T1's A|BCD flattening.
+
+    Row basis is indexed by (i,j,q).  The columns are grouped as (B=(j',k),
+    C=(k',i'), D=q').  Each row has entries at B=(j,k), C=(k,i), D=q for
+    k=0,1.  For fixed q, the 4x4 B-C block of an arbitrary combination
+    coefficients c_{i,j,q} is diag(C_q,C_q) where (C_q)_{j,i}=c_{i,j,q}.
+    A nonzero diag(C,C) has rank 2 or 4, never 1; hence no nonzero row-space
+    element b tensor c tensor d (which would have B-C block rank <=1 for each
+    nonzero D component) exists.
+    """
+    t = tensor_T1()
+    # Build A-row vectors over B,C,D: row (a=(i,j,q), col=(b,c,d)).
+    rows = [[F(0)] * (4 * 4 * 2) for _ in range(8)]
+    for coords, amp in t.items():
+        a, b, c, d = coords
+        col = (b * 4 + c) * 2 + d
+        rows[a][col] += F(amp)
+    # Verify each basis row's fixed-q B-C block is block diagonal with two equal 2x2 blocks.
+    block_structure_ok = True
+    nonzero_blocks = []
+    for a in range(8):
+        i = a // 4
+        j = (a // 2) % 2
+        q = a % 2
+        # B=(j',k), C=(k',i') indices 0..3; extract q slice.
+        mat = [[F(0) for _ in range(4)] for _ in range(4)]
+        for k in range(2):
+            for i2 in range(2):
+                for j2 in range(2):
+                    # all entries in q slice; read from row vector
+                    b = 2 * j2 + k
+                    c = 2 * k + i2
+                    mat[b][c] = rows[a][(b * 4 + c) * 2 + q]
+        # verify block form diag(C,C): mat[(j,0),(0,i)] = mat[(j,1),(1,i)] = c_{i,j,q}
+        for j2 in range(2):
+            for i2 in range(2):
+                c00 = mat[2 * j2 + 0][2 * 0 + i2]
+                c11 = mat[2 * j2 + 1][2 * 1 + i2]
+                expected = F(1) if (i2 == i and j2 == j and q == a % 2) else F(0)
+                if c00 != c11 or c00 != expected:
+                    block_structure_ok = False
+        # Cross-block positions k != k' must vanish.
+        for b in range(4):
+            for c in range(4):
+                if (b % 2) != (c // 2):
+                    if mat[b][c] != 0:
+                        block_structure_ok = False
+        nz = any(mat[b][c] != 0 for b in range(4) for c in range(4))
+        if nz:
+            nonzero_blocks.append({"a": a, "i": i, "j": j, "q": q,
+                                   "rank": _rank_fraction(mat)})
+    # No coefficient matrix can give rank 1: diag(C,C) rank is 0,2,4.
+    sample_block = [[F(1), F(0), F(0), F(0)],
+                    [F(0), F(0), F(0), F(0)],
+                    [F(0), F(0), F(1), F(0)],
+                    [F(0), F(0), F(0), F(0)]]
+    even_rank_ok = _rank_fraction(sample_block) == 2
+    # Flattening rank on A|BCD
+    sp = cut_gram_and_spectrum(t, 1)
+    return {
+        "A_row_rank": sp["rank"],
+        "basis_rows": 8,
+        "block_structure_ok": bool(block_structure_ok),
+        "nonzero_basis_blocks": nonzero_blocks,
+        "diag_rank_is_even_nonzero": bool(even_rank_ok),
+        "no_rank_one_row_space": bool(block_structure_ok and sp["rank"] == 8),
+        "argument": "Row space elements have each D-q B-C block diag(C_q,C_q), rank 0/2/4; a nonzero rank-one b⊗c⊗d would have every nonzero D-q B-C block rank ≤1. Contradiction. Thus row space contains no rank-one element, so a rank-8 decomposition (which requires 8 rank-one basis elements spanning the row space) is impossible; R(T1)≥9.",
+    }
+
+
+def build_all() -> Dict[str, Any]:
+    checks: List[Dict[str, Any]] = []
+
+    def check(name: str, ok: bool, detail: Any) -> None:
+        checks.append({"name": name, "ok": bool(ok), "detail": detail})
+
+    T1 = tensor_T1()
+    T2 = tensor_T2()
+    profiles = {}
+    for name, t in (("T1", T1), ("T2", T2)):
+        rows = []
+        for mask in range(1, 8):
+            sp = cut_gram_and_spectrum(t, mask)
+            rows.append({k: v for k, v in sp.items() if k not in ("M", "G")})
+        profiles[name] = {
+            "dims": list(DIMS),
+            "support_size": len(t),
+            "norm_squared": sum(v * v for v in t.values()),
+            "cuts": rows,
+        }
+    # Compare complete labeled cut profiles.
+    cuts1 = profiles["T1"]["cuts"]
+    cuts2 = profiles["T2"]["cuts"]
+    matched = all(
+        c1["dim_S"] == c2["dim_S"]
+        and c1["rank"] == c2["rank"]
+        and c1["flat"] == c2["flat"]
+        and c1["flat"]
+        and c1["normalized_nonzero_eigenvalue"] == c2["normalized_nonzero_eigenvalue"]
+        and c1["zero_multiplicity"] == c2["zero_multiplicity"]
+        for c1, c2 in zip(cuts1, cuts2)
+    )
+    check("B_profiles_all_7_unordered_cuts_equal_flat",
+          matched and all(c["flat"] for c in cuts1) and all(c["flat"] for c in cuts2),
+          {"T1": cuts1, "T2": cuts2})
+    # Balanced: singleton cuts masks 1,2,4,8; masks 1..7 include A,B,C; add D separately.
+    spD1 = cut_gram_and_spectrum(T1, 8)
+    spD2 = cut_gram_and_spectrum(T2, 8)
+    singleton_rows = [cuts1[0], cuts1[1], cuts1[3], {k: v for k, v in spD1.items() if k not in ("M", "G")}]
+    singleton_cuts2 = [cuts2[0], cuts2[1], cuts2[3], {k: v for k, v in spD2.items() if k not in ("M", "G")}]
+    balanced_ok = all(c["flat"] for c in singleton_rows) and all(c["flat"] for c in singleton_cuts2)
+    check("both_tensors_balanced_all_singleton_cuts_flat",
+          balanced_ok,
+          {"T1_singletons": singleton_rows, "T2_singletons": singleton_cuts2})
+    # Connectivity: every nontrivial cut rank >1.
+    all_cuts1 = cuts1 + [{k: v for k, v in spD1.items() if k not in ("M", "G")}]
+    all_cuts2 = cuts2 + [{k: v for k, v in spD2.items() if k not in ("M", "G")}]
+    connected1 = all(c["rank"] > 1 for c in all_cuts1)
+    connected2 = all(c["rank"] > 1 for c in all_cuts2)
+    check("connected_all_nonzero_cut_flattening_ranks_gt1",
+          connected1 and connected2,
+          {"ranks_T1": [c["rank"] for c in all_cuts1],
+           "ranks_T2": [c["rank"] for c in all_cuts2]})
+    # Exact tensor ranks: T2≤support8 and flattening A rank8 => rank8.
+    A_rank2 = cuts2[0]["rank"]
+    T2_rank_exact_8 = (len(T2) == 8 and A_rank2 == 8)
+    check("T2_exact_tensor_rank_8", T2_rank_exact_8,
+          {"support_terms_upper": len(T2), "A_flattening_rank_lower": A_rank2})
+    # T1 row-space obstruction gives rank >=9; support gives <=16.
+    obs = _row_space_rank_one_obstruction()
+    T1_rank_ge_9 = bool(obs["no_rank_one_row_space"])
+    check("T1_rank_at_least_9_by_row_space_no_rank_one",
+          T1_rank_ge_9 and obs["A_row_rank"] == 8,
+          obs)
+    check("exact_tensor_rank_separation_T1_gt_T2",
+          T1_rank_ge_9 and T2_rank_exact_8 and len(T1) <= 16,
+          {"R_T2": 8, "R_T1": ">=9 (<=16)"})
+    check("GL_inequivalence_and_restriction_nonfactors",
+          T1_rank_ge_9 and T2_rank_exact_8,
+          {"reason": "GL-local equivalence preserves tensor rank; 8 != >=9. All party cuts have rank>1, so the 4-party tensor is connected/nonfactorizable (not a product across any party partition)."})
+    # Construction note: not an independent party factor; shares party A.
+    check("construction_connected_not_independent_party_product",
+          len(T1) == 16 and len(T2) == 8 and matched,
+          {"T1": "M2_{A1,B,C} ⊗ Bell_{A2,D}, with A=A1⊗A2 grouped; support 16",
+           "T2": "Delta_4_{A1,B,C} ⊗ Bell_{A2,D}, with A=A1⊗A2 grouped; support 8",
+           "caveat": "parties are connected (no party-partition product), but splitting A into A1,A2 exposes the seed M2/Delta_4 plus Bell; state this honestly"})
+
+    failures = [c for c in checks if not c["ok"]]
+    return {
+        "lane": "round17_fourparty",
+        "owner": "round17-fourparty",
+        "round": 17,
+        "prefix": "R17FOUR-",
+        "theorems": {
+            "T1": "Connected balanced four-party matched-B exact rank separation: T1=M2_{A1,B,C}⊗Bell_{A2,D} and T2=Delta_4_{A1,B,C}⊗Bell_{A2,D}, with local dimension 8 at A=A1⊗A2, 4 at B,C, 2 at D. All 7 unordered labeled cut spectra are flat and match: ranks [8,4,8,4,8,4,2] for masks [A,B,AB,C,AC,BC,ABC] and D rank2; singleton normalized spectra 1/8,1/4,1/4,1/2. T2 has exact rank 8; T1 has rank >=9 by row-space obstruction. Therefore GL-inequivalent and non-LU, connected (every cut rank>1).",
+            "T2": "Row-space obstruction: flattening A|BCD of T1 has rank8 and its row space consists of elements whose B-C block for each D-coordinate q is diag(C_q,C_q), rank 0/2/4; no nonzero b⊗c⊗d lies in this row space (each nonzero q-block would have rank≤1). A rank-8 decomposition of T1 would supply 8 rank-one elements spanning this row space, impossible. Thus R(T1)≥9 (and ≤16 from support).",
+            "scope": "Unconditional Level-I connected four-party structural separation (same complete labeled B, balanced maximally mixed single-party marginals, connected nonfactorizable, exact rank 8 vs >=9). It is a controlled lift of the 3-party M2/Delta4 rank gap using a Bell pair on an ancilla subsystem of party A and party D: at party level connected, but splitting A=A1⊗A2 reveals the seed and Bell. It does not provide a geometric-price separation or eliminate the geometric-price local-filtering issue; those remain open.",
+        },
+        "profiles": profiles,
+        "row_space_obstruction": obs,
+        "finite_checks": checks,
+        "summary": {"check_count": len(checks), "check_failures": len(failures),
+                    "all_ok": len(failures) == 0},
+        "parameters": {
+            "caps": {"dims": list(DIMS), "cut_masks": "1..8 (7 unordered + D singleton)",
+                     "matrix_max_dim": 32,
+                     "note": "exact finite certificates; all-claim proof is symbolic row-space argument"},
+            "exact_arithmetic": "int/Fraction",
+            "no_randomness": True,
+            "no_floating_point": True,
+        },
+        "sources": {
+            "M2_rank_7": "Strassen 1969 / Winograd 1971 classical exact rank of 2x2 matrix multiplication tensor (used only as seed context; not reproved here)",
+            "Bell": "Bell/EPR pair rank2, local dimension2",
+            "prior": "Round-17 balanced lane M2 vs Delta_4 rank separation 3-party; regular lane D4/Q8 LU collapse; this lane lifts by a shared-party Bell edge to a connected four-party matched-B pair with exact rank gap",
+        },
+    }

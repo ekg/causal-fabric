@@ -1,0 +1,36 @@
+{
+  "command": "python3 -m experiments.round17_fourparty.run_all",
+  "lane": "round17_fourparty",
+  "notes": "Connected balanced 4-party matched-B pair T1/T2; exact rank T2=8, T1>=9; all cuts flat/equal; row-space rank-one obstruction; controlled lift of 3-party M2/Delta4 with shared-party Bell; geometric price open.",
+  "owner": "round17-fourparty",
+  "parameters": {
+    "caps": {
+      "cut_masks": "1..8 (7 unordered + D singleton)",
+      "dims": [
+        8,
+        4,
+        4,
+        2
+      ],
+      "matrix_max_dim": 32,
+      "note": "exact finite certificates; all-claim proof is symbolic row-space argument"
+    },
+    "exact_arithmetic": "int/Fraction",
+    "no_floating_point": true,
+    "no_randomness": true
+  },
+  "prefix": "R17FOUR-",
+  "results_bytes": 19560,
+  "results_file": "data/results.json",
+  "results_sha256": "e06168cfe3049b2c637b02939f35bf10b50a27724b53a5db7e9223382bf1aba8",
+  "round": 17,
+  "source_sha256": {
+    "experiments/round17_fourparty/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/round17_fourparty/claims.tsv": "4399ca6872c778d605a8a26aeff5c5148e762163ee79b5fe676a31f692688f19",
+    "experiments/round17_fourparty/core.py": "45192f8b0769e4db93ec4dc705d5febad343fc82afc0a226f825daffc01f15e2",
+    "experiments/round17_fourparty/notes.md": "b179efd896e25855d54e554fafa333b4f531f6f13fcd8958e68f3ca865139df9",
+    "experiments/round17_fourparty/run_all.py": "127dd8206b09f633ca529042ba6404b827f82f9f0de8970fc4a4946cc48ab4de",
+    "tests/test_round17_fourparty.py": "627fc948e495f6e206fa359848c01f11f40e6bd024388242d4b68dc48ed26652"
+  },
+  "test_command": "python3 -m pytest -q tests/test_round17_fourparty.py"
+}

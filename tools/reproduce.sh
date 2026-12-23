@@ -342,6 +342,7 @@ python3 -m experiments.round17_uncond.run_all >/tmp/causal_fabric_round17_uncond
 python3 -m experiments.round17_geoexist.run_all >/tmp/causal_fabric_round17_geoexist.log
 python3 -m experiments.round17_higherdim.run_all >/tmp/causal_fabric_round17_higherdim.log
 python3 -m experiments.round17_realize.run_all >/tmp/causal_fabric_round17_realize.log
+python3 -m experiments.round17_fourparty.run_all >/tmp/causal_fabric_round17_fourparty.log
 CMDS
   run_batch <<'CMDS'
 python3 -m experiments.round17_adv.run_all >/tmp/causal_fabric_round17_adv.log

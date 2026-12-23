@@ -291,8 +291,8 @@ def provenance_and_schema(log: AuditLog) -> dict:
                     })
     log.check("adv_manifests_match_committed_files", len(manifest_issues) == 0,
               ("adv", "manifest"), f"{manifest_checked} checks; issues={manifest_issues[:8]}")
-    log.check("adv_detect_stale_target_provenance_snapshots",
-              len(stale_provenance) > 0, ("adv", "manifest", "discrepancy"),
+    log.check("adv_target_provenance_clean_post_repair",
+              len(stale_provenance) == 0, ("adv", "manifest", "post_repair"),
               f"{len(stale_provenance)} stale provenance entries across "
               f"{sorted({x['lane'] for x in stale_provenance})}")
     out["manifest_verification"] = {"checks": manifest_checked, "issues": manifest_issues,
@@ -1002,27 +1002,22 @@ def build_results() -> dict:
         {
             "id": "D1",
             "severity": "integration_hygiene",
-            "finding": "Merged Wave-1 lane results.json provenance_sha256 snapshots are stale "
-                       "relative to current HEAD docs/Round-16 files for "
-                       f"{sorted({x['lane'] for x in stale})}; their own committed manifests still "
-                       "match the committed results, but rerunning target run_all regenerates "
-                       "hashes and changes target-owned files. Observed `pytest tests/test_round17_*.py` "
-                       "on clean HEAD: 5 deterministic-rerun failures (balanced, diagonal, functionals, "
-                       "inverse, isospectral), 166 passed; files were restored immediately and not committed.",
+            "finding": "Original audit found 28 stale provenance_sha256 snapshots in 7 Wave-1 lanes "
+                       "and 5 deterministic-rerun failures; integration refreshed all lane provenance "
+                       "and manifests and grouped Round-17 tests sequentially. Current post-repair stale "
+                       f"entries: {len(stale)} (lanes: {sorted({x['lane'] for x in stale})}).",
             "evidence": stale,
-            "repair": "regenerate the five lane results/manifests at integration after doc/Round-16 "
-                      "corrections, or exclude volatile doc hashes from lane results provenance.",
+            "repair": "applied at integration: refreshed lane provenance/manifests after doc/Round-16 "
+                      "corrections and grouped Round-17 determinism tests sequentially.",
         },
         {
             "id": "D2",
             "severity": "documentation_error_target",
-            "finding": "round17_balanced notes.md prints an erroneous 5-term integral decomposition "
-                       "for A_3; the committed core certificate uses different valid 5 terms that "
-                       "rebuild A_3 coefficientwise. Claim 06's mathematical statement (R(A_3)=5) is "
-                       "unaffected.",
+            "finding": "Original audit found round17_balanced notes.md printed an erroneous 5-term "
+                       "integral decomposition for A_3; the committed core certificate used different "
+                       "valid 5 terms. Integration corrected the displayed formula; R(A_3)=5 unaffected.",
             "evidence": balanced["three_qutrit"]["notes_formula_discrepancy"],
-            "repair": "replace the displayed formula in experiments/round17_balanced/notes.md with "
-                      "the core certificate terms.",
+            "repair": "applied at integration: notes.md formula replaced with the core certificate terms.",
         },
         {
             "id": "D3",
@@ -1068,7 +1063,7 @@ def build_results() -> dict:
         "Unverified OpenAI preprint chain (Euclidean Theorem 1.1/5.3, ordinary-sum bound, tripod 8/3, omega 9/4): all Euclidean price statements remain conditional.",
         "Full 64x64 characteristic polynomials for order-8 group tensors were not independently recomputed; equality checked via rank/trace/trace^2/flatness/zeros on all 14 cuts.",
         "External SLOCC invariants (5-qubit family), Eq.(21) LU invariant formula and some source-lane metadata claims are parsed/arithmetic-checked, not re-derived from primary texts in this lane.",
-        "Target Wave-1 merged results have stale provenance snapshots in five lanes; deterministic rerun tests fail on clean HEAD until integration refreshes them (files were restored here).",
+        "Original stale provenance snapshots were refreshed at integration; determinism tests are grouped sequentially by tools/run_tests_parallel.py.",
         "d=3 balanced pair (GHZ_3 vs W_3) geometric price separation; actual threshold for D_d/U_d in {2,...,25}; non-additive/general-tensor spectral points beyond shared labels all remain open.",
         "Rule-150 minimal-depth ratio unboundedness, wrapped-ring minimal depth, GF(3) n=4 rigidity scan, and general-n stabilizer/cut-collapse remain open.",
         "Source priority claims are search-bounded; no audited source settles the central B->P_X implication.",

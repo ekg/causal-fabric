@@ -156,10 +156,9 @@ def test_results_schema_checks_and_ledger(results):
     disc_ids = {d["id"] for d in results["discrepancies_and_repairs"]}
     assert {"D1", "D2", "D3", "D4", "D5", "D6"} <= disc_ids
     assert len(results["no_substitution_audit"]) >= 20
-    # stale provenance detected in target Wave-1 snapshots
+    # post-repair provenance clean in target Wave-1 snapshots
     stale = results["provenance"]["stale_provenance"]
-    assert len(stale) >= 20
-    assert "balanced" in {x["lane"] for x in stale}
+    assert len(stale) == 0
 
 
 def test_run_all_is_deterministic_and_matches_committed_json():

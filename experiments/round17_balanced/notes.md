@@ -225,7 +225,7 @@ complete bipartition spectra and an exact rank separation.
 
 *Upper bound.*  The integral 5-term decomposition
 ```
-A_3 = (e1+e2)⊗e0⊗e1 - e1⊗e0⊗(e0+e1+e2) - e2⊗(e0+e1+e2)⊗e0
+A_3 = (e1+e2)⊗(e0+e2)⊗(e0+e1) - e1⊗e0⊗(e0+e1+e2) - e2⊗(e0+e1+e2)⊗e0
       - (e0+e1+e2)⊗e2⊗e1 + e0⊗e1⊗e2
 ```
 (0-based indices; this is the 3×3 determinant formula of the determinant

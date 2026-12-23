@@ -1,0 +1,43 @@
+{
+  "check_count": 12,
+  "claim_count": 10,
+  "command": "python3 -m experiments.round17_spectral_adv2.run_all",
+  "evidence_type": "exact integer/rational certificates + exact Q(sqrt(2),i) unitary + symbolic proofs + cited theorem statements",
+  "lane": "round17_spectral_adv2",
+  "notes": "Exact flat-pair evaluation and QG4 no-go: CVZ/VZ/ALP/support/grouped functionals blind on Delta_4/M_2, OA/AME(4,4), D4/Q8, T1_m/T2_m; maximal-rank flat extends crossing theta; non-laminar upper quantum functional refuted by exact U_2^4 certificate (BCFLN Claim D.3); adapted-basis support evaluation over Q; grouping axioms; exact D4/Q8 unitary; ALP higher-mode integer certificate.",
+  "notes_file": "notes.md",
+  "owner": "round17-spectral-adv2",
+  "parameters": {
+    "caps": {
+      "catalog_tensors": 11,
+      "note": "bounded exact maps certify finite identities/orderings only; unbounded/all-m claims are symbolic or cited",
+      "projector_D": 4,
+      "projector_n": 4,
+      "theta_grid_denominators": [
+        3,
+        4,
+        7
+      ]
+    },
+    "exact_arithmetic": "int and fractions.Fraction (+ Q(sqrt(2),i) for D4/Q8); no floats/RNG/clock/sibling imports",
+    "field": "Q exact certificates; C for CVZ/VZ/BCFLN/ALP/SDW statements",
+    "no_floating_point": true,
+    "no_randomness": true,
+    "no_sibling_imports": true
+  },
+  "prefix": "R17SPEC2-",
+  "results_bytes": 261585,
+  "results_file": "data/results.json",
+  "results_sha256": "bda864a8d52cc955797a9825ef9f70b81c105e4e75cba27c0273adb8b4f5f487",
+  "round": 17,
+  "source_sha256": {
+    "experiments/round17_spectral_adv2/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/round17_spectral_adv2/claims.tsv": "910d7ee19d9386b6559b54ac2cf40726e27a74e107222b3d8cf489709cea39ef",
+    "experiments/round17_spectral_adv2/core.py": "a9ad952c38d05cdd826cb2fff19e1bd5846d4d56dabf6c66e1ce1f3446fdd8b3",
+    "experiments/round17_spectral_adv2/notes.md": "475fafaff058e17c900e3133d050bbdf82501ff7011744d3ef09c3d3cd71b8f0",
+    "experiments/round17_spectral_adv2/run_all.py": "75dd6eccc4162763fa297130b8c35333e112b8d83010a18cdc862609a84118f3",
+    "experiments/round17_spectral_adv2/sections.py": "77781aacf75ad00117c7a5cf5e831d162b5b0bf25b31c44ae643af56678ed2f4",
+    "tests/test_round17_spectral_adv2.py": "217ab9640d0d42b94f3b3b4884d26f4d0e7842129ed633d8a7aad78b6e4393b1"
+  },
+  "test_command": "python3 -m pytest -q tests/test_round17_spectral_adv2.py"
+}

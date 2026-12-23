@@ -1,0 +1,3757 @@
+{
+  "checks": [
+    {
+      "detail": "profiles match committed values; balanced/concise/connected/flatness flags exact",
+      "name": "master_table_profiles_and_flags",
+      "ok": true
+    },
+    {
+      "detail": "D4/Q8 profile [8,8,20,8,8,8,8], mask 5 non-flat, exact endpoints recorded",
+      "name": "master_table_D4_Q8",
+      "ok": true
+    },
+    {
+      "detail": "T1_m/T2_m m=1,2 matched all-cuts-flat profiles, balanced/concise/connected; support differs (16 vs 8 for m=1)",
+      "name": "master_table_T1_T2_family",
+      "ok": true
+    },
+    {
+      "detail": "tcsf(F_2^1)=1, tcsf(F_2^2)=2; n=1 monomial box maxima match committed catalogue (T(G_1)=1, twisted/OA/K_4/T_rect)",
+      "name": "tcsf_equivalence_n1_finite",
+      "ok": true
+    },
+    {
+      "detail": "r=6 boxes certified for both twisted squares; r=7 exhaustive zero (247537 nodes < cap 1e6); tcsf property verified",
+      "name": "tcsf_equivalence_n2_exhaustive",
+      "ok": true
+    },
+    {
+      "detail": "T(G_1)^{x2}=T_trivial; H_1H_3 P4=4T(G_1); T_alternating diagonal-unitary image of T_trivial",
+      "name": "cluster_square_alternating_certificates",
+      "ok": true
+    },
+    {
+      "detail": "exact rational brackets for (729/16)^(1/3) and 2^{H_2(1/3)}; exact comparisons vs sqrt6, 3, 4, 6^(1/4), sqrt2, 2; binomial upper checks n<=30",
+      "name": "exact_radical_brackets",
+      "ok": true
+    },
+    {
+      "detail": "premiss cited from primary arXiv:1605.08416v1 with Definition 1/Theorem 1/Section 3; marked conditional on sibling round17_tcsf",
+      "name": "kleinberg_premiss_conditional_record",
+      "ok": true
+    },
+    {
+      "detail": "rectangular factorisation exact; factors Q~=1, R~=2; Q~(M_2)=4 cited; Strassen 7-term exact; Q~ fails multiplicativity",
+      "name": "Q_tilde_not_spectral_point_refutation",
+      "ok": true
+    },
+    {
+      "detail": "Q_M(<4>_3)=4>2=Q_M(A_trivial) despite GL equivalence; K_4 square box r=5>4",
+      "name": "Q_M_and_Q_tilde_M_not_spectral_points",
+      "ok": true
+    },
+    {
+      "detail": "pair ledger updated: twisted pair interval identical for both members; no disjoint interval; cross-pair threshold scoped",
+      "name": "endpoint_ledger_updated",
+      "ok": true
+    },
+    {
+      "detail": "class K scope and exact log2 rank-sum values recorded (18/7 twisted, 20/7 OA, 10/3 and 4 on 2|2); no universal spectral point added",
+      "name": "class_K_blindness_scope",
+      "ok": true
+    },
+    {
+      "detail": "T_trivial/T_pauli (4-party dims4) distinguished from A_trivial/A_pauli (3-party dims4), OA+- (4-party), T1/T2 (m+3 parties), K_4, D4/Q8",
+      "name": "notation_no_conflation",
+      "ok": true
+    },
+    {
+      "detail": "startup search/fetch ids and primary sources recorded with exact versions/URLs/theorem numbers",
+      "name": "sources_and_startup_provenance",
+      "ok": true
+    },
+    {
+      "detail": "open problems preserved: omega>2, R~(U_3)>3, exact twisted Q~, monomial gap, OA, T_rect, T1_m, exotic points, premiss audit",
+      "name": "open_ledger_preserved",
+      "ok": true
+    }
+  ],
+  "command": "python3 -m experiments.round17_balcon.run_all",
+  "conditional_results": {
+    "conditional_theorems": {
+      "T1_asymptotic_monomial_subrank": "Conditional on Kleinberg 1605.08416v1: Q~_M(T_trivial) = Q~_M(T_pauli) = Q~_M(T_alternating) = 2^{2H_2(1/3)} = 9/2^(4/3) = (729/16)^(1/3). Proof: Q_M(T^{x n}) = tcsf(F_2^{2n}); upper <= 6 C(2n, floor(2n/3)) <= 6*(729/16)^(n/3); lower > C(2n,floor(2n/3))*2^{-sqrt(32n/3)}; take n-th roots and use lim_n C(2n,floor(2n/3))^{1/n} = 2^{2H_2(1/3)}.",
+      "T2_subrank_lower_bound": "Conditional on Kleinberg: (729/16)^(1/3) <= Q~(T_trivial), Q~(T_pauli), Q~(T_alternating) <= 4. Prior committed lower endpoint sqrt(6) is sharpened strictly: (729/16)^(1/3) > sqrt(6) (exact: (729/16)^2 > 6^3; 531441 > 55296).",
+      "T3_power_identity": "For every tensor S and integer k>=1: Q~(S^{x k}) = Q~(S)^k. Proof from the definition Q~(S)=lim_n Q(S^{x n})^{1/n} and supermultiplicativity of Q (Fekete): Q~(S^{x2}) = lim_n Q(S^{x 2n})^{1/n} = (lim_m Q(S^{x m})^{1/m})^2 = Q~(S)^2. Same for Q~_M.",
+      "T4_cluster_square_root": "T_trivial = T(G_1)^{x 2} exactly (integer relabeling); H_1 H_3 P4 = 4 T(G_1) (unormalised integer Hadamard); hence Q~(T(G_1)) = Q~(P4) = Q~(T_trivial)^{1/2} and, conditional on Kleinberg, Q~(P4) = Q~(T(G_1)) in [2^{H_2(1/3)}, 2] = [3/2^(2/3), 2]; this strictly improves the committed 6^{1/4} lower endpoint."
+    },
+    "exact_inequalities": {
+      "H2_bracket": [
+        "1889881/1000000",
+        "944941/500000"
+      ],
+      "H2_bracket_ok": true,
+      "H2_one_third_exact": "H_2(1/3) = log_2 3 - 2/3",
+      "H2_value_greater_than_six_quarter": true,
+      "H2_value_greater_than_sqrt2": true,
+      "H2_value_less_than_2": true,
+      "binomial_upper_checks": [
+        {
+          "C_2n_floor2n3": 1,
+          "k": 0,
+          "m": 2,
+          "n": 1,
+          "six_C": 6,
+          "upper_cube_check_16n_C3_le_729n": true
+        },
+        {
+          "C_2n_floor2n3": 4,
+          "k": 1,
+          "m": 4,
+          "n": 2,
+          "six_C": 24,
+          "upper_cube_check_16n_C3_le_729n": true
+        },
+        {
+          "C_2n_floor2n3": 15,
+          "k": 2,
+          "m": 6,
+          "n": 3,
+          "six_C": 90,
+          "upper_cube_check_16n_C3_le_729n": true
+        },
+        {
+          "C_2n_floor2n3": 28,
+          "k": 2,
+          "m": 8,
+          "n": 4,
+          "six_C": 168,
+          "upper_cube_check_16n_C3_le_729n": true
+        },
+        {
+          "C_2n_floor2n3": 120,
+          "k": 3,
+          "m": 10,
+          "n": 5,
+          "six_C": 720,
+          "upper_cube_check_16n_C3_le_729n": true
+        },
+        {
+          "C_2n_floor2n3": 495,
+          "k": 4,
+          "m": 12,
+          "n": 6,
+          "six_C": 2970,
+          "upper_cube_check_16n_C3_le_729n": true
+        },
+        {
+          "C_2n_floor2n3": 1001,
+          "k": 4,
+          "m": 14,
+          "n": 7,
+          "six_C": 6006,
+          "upper_cube_check_16n_C3_le_729n": true
+        },
+        {
+          "C_2n_floor2n3": 4368,
+          "k": 5,
+          "m": 16,
+          "n": 8,
+          "six_C": 26208,
+          "upper_cube_check_16n_C3_le_729n": true
+        },
+        {
+          "C_2n_floor2n3": 18564,
+          "k": 6,
+          "m": 18,
+          "n": 9,
+          "six_C": 111384,
+          "upper_cube_check_16n_C3_le_729n": true
+        },
+        {
+          "C_2n_floor2n3": 38760,
+          "k": 6,
+          "m": 20,
+          "n": 10,
+          "six_C": 232560,
+          "upper_cube_check_16n_C3_le_729n": true
+        },
+        {
+          "C_2n_floor2n3": 170544,
+          "k": 7,
+          "m": 22,
+          "n": 11,
+          "six_C": 1023264,
+          "upper_cube_check_16n_C3_le_729n": true
+        },
+        {
+          "C_2n_floor2n3": 735471,
+          "k": 8,
+          "m": 24,
+          "n": 12,
+          "six_C": 4412826,
+          "upper_cube_check_16n_C3_le_729n": true
+        },
+        {
+          "C_2n_floor2n3": 1562275,
+          "k": 8,
+          "m": 26,
+          "n": 13,
+          "six_C": 9373650,
+          "upper_cube_check_16n_C3_le_729n": true
+        },
+        {
+          "C_2n_floor2n3": 6906900,
+          "k": 9,
+          "m": 28,
+          "n": 14,
+          "six_C": 41441400,
+          "upper_cube_check_16n_C3_le_729n": true
+        },
+        {
+          "C_2n_floor2n3": 30045015,
+          "k": 10,
+          "m": 30,
+          "n": 15,
+          "six_C": 180270090,
+          "upper_cube_check_16n_C3_le_729n": true
+        },
+        {
+          "C_2n_floor2n3": 64512240,
+          "k": 10,
+          "m": 32,
+          "n": 16,
+          "six_C": 387073440,
+          "upper_cube_check_16n_C3_le_729n": true
+        },
+        {
+          "C_2n_floor2n3": 286097760,
+          "k": 11,
+          "m": 34,
+          "n": 17,
+          "six_C": 1716586560,
+          "upper_cube_check_16n_C3_le_729n": true
+        },
+        {
+          "C_2n_floor2n3": 1251677700,
+          "k": 12,
+          "m": 36,
+          "n": 18,
+          "six_C": 7510066200,
+          "upper_cube_check_16n_C3_le_729n": true
+        },
+        {
+          "C_2n_floor2n3": 2707475148,
+          "k": 12,
+          "m": 38,
+          "n": 19,
+          "six_C": 16244850888,
+          "upper_cube_check_16n_C3_le_729n": true
+        },
+        {
+          "C_2n_floor2n3": 12033222880,
+          "k": 13,
+          "m": 40,
+          "n": 20,
+          "six_C": 72199337280,
+          "upper_cube_check_16n_C3_le_729n": true
+        },
+        {
+          "C_2n_floor2n3": 52860229080,
+          "k": 14,
+          "m": 42,
+          "n": 21,
+          "six_C": 317161374480,
+          "upper_cube_check_16n_C3_le_729n": true
+        },
+        {
+          "C_2n_floor2n3": 114955808528,
+          "k": 14,
+          "m": 44,
+          "n": 22,
+          "six_C": 689734851168,
+          "upper_cube_check_16n_C3_le_729n": true
+        },
+        {
+          "C_2n_floor2n3": 511738760544,
+          "k": 15,
+          "m": 46,
+          "n": 23,
+          "six_C": 3070432563264,
+          "upper_cube_check_16n_C3_le_729n": true
+        },
+        {
+          "C_2n_floor2n3": 2254848913647,
+          "k": 16,
+          "m": 48,
+          "n": 24,
+          "six_C": 13529093481882,
+          "upper_cube_check_16n_C3_le_729n": true
+        },
+        {
+          "C_2n_floor2n3": 4923689695575,
+          "k": 16,
+          "m": 50,
+          "n": 25,
+          "six_C": 29542138173450,
+          "upper_cube_check_16n_C3_le_729n": true
+        },
+        {
+          "C_2n_floor2n3": 21945588357420,
+          "k": 17,
+          "m": 52,
+          "n": 26,
+          "six_C": 131673530144520,
+          "upper_cube_check_16n_C3_le_729n": true
+        },
+        {
+          "C_2n_floor2n3": 96926348578605,
+          "k": 18,
+          "m": 54,
+          "n": 27,
+          "six_C": 581558091471630,
+          "upper_cube_check_16n_C3_le_729n": true
+        },
+        {
+          "C_2n_floor2n3": 212327989773900,
+          "k": 18,
+          "m": 56,
+          "n": 28,
+          "six_C": 1273967938643400,
+          "upper_cube_check_16n_C3_le_729n": true
+        },
+        {
+          "C_2n_floor2n3": 947309492837400,
+          "k": 19,
+          "m": 58,
+          "n": 29,
+          "six_C": 5683856957024400,
+          "upper_cube_check_16n_C3_le_729n": true
+        },
+        {
+          "C_2n_floor2n3": 4191844505805495,
+          "k": 20,
+          "m": 60,
+          "n": 30,
+          "six_C": 25151067034832970,
+          "upper_cube_check_16n_C3_le_729n": true
+        }
+      ],
+      "greater_than_3": true,
+      "greater_than_sqrt6": true,
+      "less_than_4": true,
+      "two_H2_bracket": [
+        "892913/250000",
+        "3571653/1000000"
+      ],
+      "two_H2_bracket_ok": true,
+      "two_H2_one_third_exact": "2^{2H_2(1/3)} = 9/2^(4/3) = (729/16)^(1/3)"
+    },
+    "not_claimed": [
+      "No claim that Q~(T_trivial) or Q~(T_pauli) equals (729/16)^(1/3), 3.571... or 4",
+      "No claim that Q~(T_trivial) = Q~(T_pauli) or that they differ",
+      "No non-monomial construction beyond the monomial boxes",
+      "No proof of the Kleinberg theorem inside this lane"
+    ],
+    "premiss": {
+      "exact_source": "R. Kleinberg, 'A nearly tight upper bound on tri-colored sum-free sets in characteristic 2', arXiv:1605.08416v1 (26 May 2016), Definition 1, Theorem 1, and Section 3 lower bound (abstract): every tcsf in F_2^m has size <= 6*C(m,floor(m/3)); for all sufficiently large m there exist tcsf sets of size > C(m,floor(m/3))*2^{-sqrt(16m/3)}.",
+      "fallback_if_premiss_fails": "Without the Kleinberg bounds the lane retains only the committed exact certificates: Q~(T_trivial), Q~(T_pauli) in [sqrt(6),4] and Q_M(T^{x2})=6 (exhaustive).",
+      "name": "tri-colored/Kleinberg premiss",
+      "sibling_lane": "round17_tcsf",
+      "status": "CONDITIONAL: the external theorem is cited from the primary arXiv text fetched and read in this lane (fetch response ids my0on8qt4p7e9k abstract, my0oosk2j8ut7u PDF), but not re-proved here. A sibling lane round17_tcsf independently verifies the premiss; this lane's conditional claims resolve when that audit reports."
+    },
+    "structural_certificates": {
+      "cluster_equivalence": {
+        "H": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            -1
+          ]
+        ],
+        "H_H_is_2I": true,
+        "H_is_unnormalised": true,
+        "H_on_qubits_1_3_maps_P4_to_4TGG1": true,
+        "P4_support": 16,
+        "TG1_entries_after_map": [
+          {
+            "coeff": "4",
+            "coords": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "coeff": "4",
+            "coords": [
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "coeff": "4",
+            "coords": [
+              1,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "coeff": "4",
+            "coords": [
+              1,
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "TG1_support": 4
+      },
+      "tensor_square_identity": {
+        "T(G_1)_square_dims": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "T(G_1)_square_equals_T_trivial": true,
+        "T_trivial_dims": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "support_size": 16
+      },
+      "value_context": {
+        "Q_tilde_W3_stated": "3/2^(2/3) (Strassen 1991 Thm 6.7 via VZ26 Sec.1)",
+        "identity_note": "3/2^(2/3) = 2^{H_2(1/3)}; squared = 9/2^(4/3) = (729/16)^(1/3)"
+      }
+    }
+  },
+  "cross_pair_threshold": {
+    "declared_endpoint_ledger_members_below_threshold": [
+      {
+        "R_tilde": "3",
+        "arity": 3,
+        "note": "not matched to T_trivial; 3-party dims 3 vs 4-party dims 4",
+        "tensor": "Y_3=Delta_3"
+      }
+    ],
+    "statement": "If a nonzero tensor S satisfies R~(S) < (729/16)^(1/3), then every universal spectral point separates T_trivial and T_pauli from S: phi(T) >= Q~(T) >= (729/16)^(1/3) > R~(S) >= phi(S). The intervals are disjoint.",
+    "threshold": "((729/16)^(1/3)) = 3.571652...",
+    "verdict": "No declared matched-B pair contains a member with R~ < (729/16)^(1/3); hence no new declared pair separation follows. The observation is a general interval-disjointness criterion, not a GP1-GP7 realization (which is only available for 3-party tensors)."
+  },
+  "definitions": {
+    "Q_tilde": "lim_n Q(T^{x n})^{1/n}",
+    "R_tilde": "lim_n R(T^{x n})^{1/n}",
+    "balanced": "rho_i = I/d_i for every party",
+    "caps": {
+      "d4_q8_entries": 512,
+      "group_box_search_node_cap": 1000000,
+      "n1_monomial_box_catalogue": 10,
+      "note": "all finite searches/certificates certify finite facts only",
+      "team": "single lane, own paths only, no sibling imports"
+    },
+    "concavity_note": "the brief's 'concavity' is interpreted as conciseness; no concavity invariant exists in committed notation",
+    "concise": "every singleton flattening rank equals the local dimension",
+    "connected": "every nontrivial bipartition flattening rank > 1",
+    "field": "exact int/Fraction/Q(i)/GF(4) certificates; asymptotic spectral statements over C via cited theorems",
+    "flat_cut": "every nonzero eigenvalue of the cut marginal equals 1/rank",
+    "restriction": "S <= T iff S = (A_1 (x) ... (x) A_k) T",
+    "unit_tensor": "<r>_k = sum_{j=1}^r e_j^{otimes k}",
+    "universal_spectral_point": "restriction-monotone, additive under direct sum, multiplicative under (x), normalised phi(<r>_k)=r"
+  },
+  "endpoint_and_separator": {
+    "class_K_scope": {
+      "blindness": "On any matched all-cuts-flat pair every point of class K gives the same value sum_b theta_b log_2 r_b; in particular on T_trivial/T_pauli and OA+/OA the matched profiles make class K blind. The tri-colored lower bound does not add any point to class K and does not break this blindness: it is a statement about Q~ (the minimum over all points), not about any constructive point.",
+      "excluded": [
+        "crossing/non-laminar upper quantum functionals (order-dependent, not spectral; committed refutation R17BALADV-12 / R17SPEC2-03)",
+        "exotic spectral points outside these constructive classes (ALP26 Prop 1.9/Thm 3.22; no explicit values on declared pairs)"
+      ],
+      "members": [
+        "cut ranks / gauge points",
+        "CVZ lower quantum functionals E_theta for all theta in P(B) (crossing included)",
+        "groupings of parties",
+        "Strassen support functionals over C for singleton leg weightings (SDW26 Thm I.1)",
+        "laminar/non-crossing upper quantum functionals where maximal-rank flat (VZ26 Thm 1.9/6.8)"
+      ]
+    },
+    "flat_rank_log2_values": {
+      "OA_plus_OA_minus_uniform_7": "20/7",
+      "OA_uniform_2by2": "4",
+      "T_trivial_T_pauli_uniform_2by2": "10/3",
+      "T_trivial_T_pauli_uniform_7": "18/7",
+      "T_trivial_T_pauli_uniform_singletons": "2",
+      "oa_log2_ranks": [
+        2,
+        4,
+        4,
+        2,
+        4,
+        2,
+        2
+      ],
+      "oa_ranks": [
+        4,
+        16,
+        16,
+        4,
+        16,
+        4,
+        4
+      ],
+      "twisted_log2_ranks": [
+        2,
+        2,
+        4,
+        2,
+        4,
+        2,
+        2
+      ],
+      "twisted_ranks": [
+        4,
+        4,
+        16,
+        4,
+        16,
+        4,
+        4
+      ]
+    },
+    "four_party_canonical_masks": [
+      1,
+      3,
+      5,
+      7,
+      9,
+      11,
+      13
+    ],
+    "gp1_gp7_scope": {
+      "balanced_intrinsic_price_separation": "no advance; preserved as open",
+      "realization_domain": "3-party tensors only (round17_realize Theorems 2-3)",
+      "twisted_pair_arity": 4,
+      "unchanged_criteria": [
+        "omega>2 for Delta_4/M_2",
+        "R~(U_3)>3 (omega>2 sufficient) for Y_3/U_3"
+      ]
+    },
+    "no_new_separator_verdict": "No declared balanced matched-B pair has provably disjoint Q~ or R~ intervals after the balcon update. In particular T_trivial and T_pauli have the same conditional interval [((729/16)^(1/3)), 4] x [16,16]; no unconditional universal spectral-point separator and no GP1-GP7 price separator is produced. The only interval-disjointness consequence is the cross-pair threshold criterion (any S with R~(S) < (729/16)^(1/3)), which matches no declared matched-B pair. Open problems omega>2 and R~(U_3)>3 are unchanged.",
+    "updated_open_ledger": [
+      "omega>2 (Delta_4/M_2; GP1-GP7 iff omega>2)",
+      "R~(U_3)>3 and converse implication from omega>2",
+      "exact Q~(T_trivial), Q~(T_pauli) in [((729/16)^(1/3)),4] and equality inside the pair (both as numbers and the equality question)",
+      "gap between asymptotic monomial subrank (729/16)^(1/3) and upper endpoint 4 (coherent/non-monomial methods)",
+      "exact Q~(OA_plus), Q~(OA_minus) in [3,4] and equality inside the pair",
+      "exact Q~(T_rect) in [4/3^(3/4),2] (though Delta equal by conjugation)",
+      "R~(T1_m) in [4*2^m, min(2^(omega+m),7*2^m)] and converse omega>2 => R~(T1_m)>4*2^m",
+      "exotic spectral points (ALP26) with explicit values on declared pairs",
+      "independence/audit resolution of the tri-colored/Kleinberg premiss by sibling lane round17_tcsf"
+    ]
+  },
+  "lane": "round17_balcon",
+  "master_table": [
+    {
+      "GL_LU_status": "dense unit tensor; not GL-equivalent to M_2 (R=4 vs R(M_2) in [5,7])",
+      "Q_single": "4",
+      "Q_tilde": "[4,4]",
+      "R_single": "4",
+      "R_tilde": "[4,4]",
+      "arity": 3,
+      "balanced": true,
+      "balanced_gram_scalars": [
+        "1",
+        "1",
+        "1"
+      ],
+      "border_rank": "4",
+      "canonical_masks": [
+        1,
+        3,
+        5
+      ],
+      "concavity_note": "n/a: no concavity invariant in committed Round-17 notation; interpreted as conciseness",
+      "concise": true,
+      "connected": true,
+      "cut_flat": [
+        true,
+        true,
+        true
+      ],
+      "cut_ranks": [
+        4,
+        4,
+        4
+      ],
+      "endpoint_role": "pair Delta_4/M_2; base point F(Delta_4)=4 for every spectral point",
+      "family_field": "unit tensor (3-party)",
+      "flat_all_cuts": true,
+      "flat_masks": [
+        1,
+        3,
+        5
+      ],
+      "key": "Delta_4",
+      "local_dims": [
+        4,
+        4,
+        4
+      ],
+      "meaning_in_committed_notation": "Delta_4 = <4>_3 = sum_{i=1}^4 |i,i,i> (3-party unit tensor)",
+      "min_cut_rank": 4,
+      "nonflat_masks": [],
+      "norm_sq": "4",
+      "reference": "own exact profile recomputation; matches committed data as stated in source_refs",
+      "restriction_comparability": "same dims (4,4,4), concise: restriction <=> GL; incomparable with M_2",
+      "singleton_ranks": [
+        4,
+        4,
+        4
+      ],
+      "source_refs": [
+        "round17_balanced_adv R17BALADV-03/06",
+        "round17_endpoint_exact",
+        "round17_interval_subrank R17INTV-01/06"
+      ],
+      "support_size": 4,
+      "tensor_rank": "4"
+    },
+    {
+      "GL_LU_status": "not GL-equivalent to Delta_4 (rank separation; profiles match)",
+      "Q_single": "[2,3] (Q(M_2)=3 not reproved here; committed interval/cw)",
+      "Q_tilde": "[4,4] exact (Strassen 1987/1988; CVZ; VZ26 Sec.1)",
+      "R_single": "[5,7] (exact Strassen 7-term upper 7; slice-space lower 5 committed)",
+      "R_tilde": "[2^omega,2^omega] exact (Strassen 1988 (1.3), Cor 6.7-6.8)",
+      "arity": 3,
+      "balanced": true,
+      "balanced_gram_scalars": [
+        "2",
+        "2",
+        "2"
+      ],
+      "border_rank": "<=7 (Strassen 1969); exact border rank not used here",
+      "canonical_masks": [
+        1,
+        3,
+        5
+      ],
+      "concavity_note": "n/a: no concavity invariant in committed Round-17 notation; interpreted as conciseness",
+      "concise": true,
+      "connected": true,
+      "cut_flat": [
+        true,
+        true,
+        true
+      ],
+      "cut_ranks": [
+        4,
+        4,
+        4
+      ],
+      "endpoint_role": "pair Delta_4/M_2; endpoint difference iff omega>2 (open); GP1-GP7 separator iff omega>2",
+      "family_field": "matrix multiplication tensor (3-party)",
+      "flat_all_cuts": true,
+      "flat_masks": [
+        1,
+        3,
+        5
+      ],
+      "key": "M_2",
+      "local_dims": [
+        4,
+        4,
+        4
+      ],
+      "meaning_in_committed_notation": "M_2 = <2,2,2> = sum_{i,j,k in {0,1}} |(i,j),(j,k),(i,k)> (2x2 matrix multiplication, 3-party)",
+      "min_cut_rank": 4,
+      "nonflat_masks": [],
+      "norm_sq": "8",
+      "reference": "own exact profile recomputation; matches committed data as stated in source_refs",
+      "restriction_comparability": "same dims (4,4,4), concise: restriction <=> GL; incomparable with Delta_4",
+      "singleton_ranks": [
+        4,
+        4,
+        4
+      ],
+      "source_refs": [
+        "round17_balanced_adv R17BALADV-03/04/06",
+        "round17_realize",
+        "round17_interval_subrank R17INTV-05/07",
+        "round17_exotic_regularized R17EXOT-06",
+        "VZ26 Sec.1"
+      ],
+      "support_size": 8,
+      "tensor_rank": "[5,7] (R(M_2)=7 cited via Strassen/Winograd/Shitov; lower 5 self-contained committed)"
+    },
+    {
+      "GL_LU_status": "not GL-equivalent to U_3 (rank 3 vs R(U_3) in [4,6])",
+      "Q_single": "3",
+      "Q_tilde": "[3,3]",
+      "R_single": "3",
+      "R_tilde": "[3,3]",
+      "arity": 3,
+      "balanced": true,
+      "balanced_gram_scalars": [
+        "1",
+        "1",
+        "1"
+      ],
+      "border_rank": "3",
+      "canonical_masks": [
+        1,
+        3,
+        5
+      ],
+      "concavity_note": "n/a: no concavity invariant in committed Round-17 notation; interpreted as conciseness",
+      "concise": true,
+      "connected": true,
+      "cut_flat": [
+        true,
+        true,
+        true
+      ],
+      "cut_ranks": [
+        3,
+        3,
+        3
+      ],
+      "endpoint_role": "pair Y_3/U_3; F(Y_3)=3 for every spectral point",
+      "family_field": "unit tensor (3-party)",
+      "flat_all_cuts": true,
+      "flat_masks": [
+        1,
+        3,
+        5
+      ],
+      "key": "Y_3",
+      "local_dims": [
+        3,
+        3,
+        3
+      ],
+      "meaning_in_committed_notation": "Y_3 = Delta_3 = <3>_3 = sum_{i=1}^3 |i,i,i> (3-party unit tensor)",
+      "min_cut_rank": 3,
+      "nonflat_masks": [],
+      "norm_sq": "3",
+      "reference": "own exact profile recomputation; matches committed data as stated in source_refs",
+      "restriction_comparability": "same dims (3,3,3), concise: restriction <=> GL; incomparable with U_3",
+      "singleton_ranks": [
+        3,
+        3,
+        3
+      ],
+      "source_refs": [
+        "round17_balanced_adv R17BALADV-04/05",
+        "round17_interval_subrank R17INTV-01/06"
+      ],
+      "support_size": 3,
+      "tensor_rank": "3"
+    },
+    {
+      "GL_LU_status": "not GL-equivalent to Y_3 (rank separation)",
+      "Q_single": "2",
+      "Q_tilde": "[3,3] exact (U_3 ~ D_(1,1,1) over Q(i); CVZ Thm 4.4/Cor 4.5)",
+      "R_single": "[4,6] (R_C(U_3)=4 committed CW03; R_Q/R in [4,6])",
+      "R_tilde": "[3,3931/1000) (gauge lower 3; Alman-Li Thm 1.3 upper)",
+      "arity": 3,
+      "balanced": true,
+      "balanced_gram_scalars": [
+        "2",
+        "2",
+        "2"
+      ],
+      "border_rank": "4 (committed round17_cw)",
+      "canonical_masks": [
+        1,
+        3,
+        5
+      ],
+      "concavity_note": "n/a: no concavity invariant in committed Round-17 notation; interpreted as conciseness",
+      "concise": true,
+      "connected": true,
+      "cut_flat": [
+        true,
+        true,
+        true
+      ],
+      "cut_ranks": [
+        3,
+        3,
+        3
+      ],
+      "endpoint_role": "pair Y_3/U_3; endpoint difference iff R~(U_3)>3 (open); omega>2 sufficient",
+      "family_field": "Coppersmith-Winograd tensor (3-party)",
+      "flat_all_cuts": true,
+      "flat_masks": [
+        1,
+        3,
+        5
+      ],
+      "key": "U_3",
+      "local_dims": [
+        3,
+        3,
+        3
+      ],
+      "meaning_in_committed_notation": "U_3 = cw_2 = sum_{j=1}^2 (|0,j,j>+|j,0,j>+|j,j,0>) (little Coppersmith-Winograd, 3-party)",
+      "min_cut_rank": 3,
+      "nonflat_masks": [],
+      "norm_sq": "6",
+      "reference": "own exact profile recomputation; matches committed data as stated in source_refs",
+      "restriction_comparability": "same dims (3,3,3), concise: restriction <=> GL; incomparable with Y_3",
+      "singleton_ranks": [
+        3,
+        3,
+        3
+      ],
+      "source_refs": [
+        "round17_balanced_adv R17BALADV-04",
+        "round17_interval_subrank R17INTV-05/07",
+        "round17_realize R17REAL-05",
+        "round17_spec_adv D08",
+        "round17_cw"
+      ],
+      "support_size": 6,
+      "tensor_rank": "[4,6] over Q/R; 4 over C (committed)"
+    },
+    {
+      "GL_LU_status": "unique catalog profile [4,4,16,4,4,4,4]; tight standard basis; not GL-equivalent to OA+- or twisted pair",
+      "Q_single": "2",
+      "Q_tilde": "[4,4] exact (VC17 Thm 1 / CVZ_GRAPH Thm 1.1.37, min-cut(C_4)=2)",
+      "R_single": "16",
+      "R_tilde": "[16,16] exact",
+      "arity": 4,
+      "balanced": true,
+      "balanced_gram_scalars": [
+        "4",
+        "4",
+        "4",
+        "4"
+      ],
+      "border_rank": "16 (balanced polystable: Q_bar=Q; rank=border=16)",
+      "canonical_masks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13
+      ],
+      "concavity_note": "n/a: no concavity invariant in committed Round-17 notation; interpreted as conciseness",
+      "concise": true,
+      "connected": true,
+      "cut_flat": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cut_ranks": [
+        4,
+        4,
+        16,
+        4,
+        4,
+        4,
+        4
+      ],
+      "endpoint_role": "single tensor Delta(K_4)=[4,16]; D4/Q8 reduce to 4+phi(K_4)",
+      "family_field": "graph tensor / trace tensor (4-party)",
+      "flat_all_cuts": true,
+      "flat_masks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13
+      ],
+      "key": "K_4",
+      "local_dims": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "meaning_in_committed_notation": "K_4 = sum_{i,j,k,l in {0,1}} |(i,j),(j,k),(k,l),(l,i)> = tensor of tr(XYZW) on M_2 (4-party; = T_2(C_4) up to local bit swap)",
+      "min_cut_rank": 4,
+      "nonflat_masks": [],
+      "norm_sq": "16",
+      "reference": "own exact profile recomputation; matches committed data as stated in source_refs",
+      "restriction_comparability": "concise dims (4,4,4,4); restriction <=> GL with OA+-/twisted; profiles differ => pairwise incomparable",
+      "singleton_ranks": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "source_refs": [
+        "round17_k4_subrank",
+        "round17_endpoint_exact",
+        "round17_oa_subrank",
+        "CVZ_GRAPH Thm 1.1.37",
+        "VC17 Thm 1"
+      ],
+      "support_size": 16,
+      "tensor_rank": "16"
+    },
+    {
+      "GL_LU_status": "D_4 and Q_8 are LU-equivalent over Q(sqrt2,i) (committed interval/k4 lanes); all spectral points agree",
+      "Q_single": "6 or 7 (exact <6>_4 box; no <7>_4; committed k4_subrank Thm 8)",
+      "Q_tilde": "[8,8] exact (4+Q~(K_4), Q~(K_4)=4; k4_subrank Thm 3)",
+      "R_single": "[20,512] (exact rank open)",
+      "R_tilde": "[20,20] exact (4+R~(K_4), R~(K_4)=16)",
+      "arity": 4,
+      "balanced": true,
+      "balanced_gram_scalars": [
+        "64",
+        "64",
+        "64",
+        "64"
+      ],
+      "border_rank": "[20,512] (balanced polystable: border=rank; exact rank open)",
+      "canonical_masks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13
+      ],
+      "concavity_note": "n/a: no concavity invariant in committed Round-17 notation; interpreted as conciseness",
+      "concise": true,
+      "connected": true,
+      "cut_flat": [
+        true,
+        true,
+        false,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cut_ranks": [
+        8,
+        8,
+        20,
+        8,
+        8,
+        8,
+        8
+      ],
+      "endpoint_role": "pair D_4/Q_8: Delta=[8,20] exact both; no endpoint separator possible; phi=4+phi(K_4)",
+      "family_field": "group tensor (4-party, dims 8)",
+      "flat_all_cuts": false,
+      "flat_masks": [
+        1,
+        3,
+        7,
+        9,
+        11,
+        13
+      ],
+      "key": "D_4",
+      "local_dims": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "meaning_in_committed_notation": "T_G = sum_{a,b,c,d in G : abcd=e} |a,b,c,d> for G=D_4 (order 8, 4-party group tensor)",
+      "min_cut_rank": 8,
+      "nonflat_masks": [
+        5
+      ],
+      "norm_sq": "512",
+      "reference": "own exact profile recomputation; matches committed data as stated in source_refs",
+      "restriction_comparability": "D_4 and Q_8 restriction-equivalent (LU); vs dims-4 tensors dims differ",
+      "singleton_ranks": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "source_refs": [
+        "round17_k4_subrank Thm 3",
+        "round17_endpoint_exact Thm A",
+        "round17_interval_subrank R17INTV-14"
+      ],
+      "support_size": 512,
+      "tensor_rank": "[20,512]"
+    },
+    {
+      "GL_LU_status": "D_4 and Q_8 are LU-equivalent over Q(sqrt2,i) (committed interval/k4 lanes); all spectral points agree",
+      "Q_single": "6 or 7 (exact <6>_4 box; no <7>_4; committed k4_subrank Thm 8)",
+      "Q_tilde": "[8,8] exact (4+Q~(K_4), Q~(K_4)=4; k4_subrank Thm 3)",
+      "R_single": "[20,512] (exact rank open)",
+      "R_tilde": "[20,20] exact (4+R~(K_4), R~(K_4)=16)",
+      "arity": 4,
+      "balanced": true,
+      "balanced_gram_scalars": [
+        "64",
+        "64",
+        "64",
+        "64"
+      ],
+      "border_rank": "[20,512] (balanced polystable: border=rank; exact rank open)",
+      "canonical_masks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13
+      ],
+      "concavity_note": "n/a: no concavity invariant in committed Round-17 notation; interpreted as conciseness",
+      "concise": true,
+      "connected": true,
+      "cut_flat": [
+        true,
+        true,
+        false,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cut_ranks": [
+        8,
+        8,
+        20,
+        8,
+        8,
+        8,
+        8
+      ],
+      "endpoint_role": "pair D_4/Q_8: Delta=[8,20] exact both; no endpoint separator possible; phi=4+phi(K_4)",
+      "family_field": "group tensor (4-party, dims 8)",
+      "flat_all_cuts": false,
+      "flat_masks": [
+        1,
+        3,
+        7,
+        9,
+        11,
+        13
+      ],
+      "key": "Q_8",
+      "local_dims": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "meaning_in_committed_notation": "T_G = sum_{a,b,c,d in G : abcd=e} |a,b,c,d> for G=Q_8 (order 8, 4-party group tensor)",
+      "min_cut_rank": 8,
+      "nonflat_masks": [
+        5
+      ],
+      "norm_sq": "512",
+      "reference": "own exact profile recomputation; matches committed data as stated in source_refs",
+      "restriction_comparability": "D_4 and Q_8 restriction-equivalent (LU); vs dims-4 tensors dims differ",
+      "singleton_ranks": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "source_refs": [
+        "round17_k4_subrank Thm 3",
+        "round17_endpoint_exact Thm A",
+        "round17_interval_subrank R17INTV-14"
+      ],
+      "support_size": 512,
+      "tensor_rank": "[20,512]"
+    },
+    {
+      "GL_LU_status": "OA_plus and OA_minus are LU-inequivalent (degree-4 invariant 256 vs 208; Fourier supports 16 vs 256); non-GL",
+      "Q_single": "3",
+      "Q_tilde": "[3,4]",
+      "R_single": "16",
+      "R_tilde": "[16,16] exact",
+      "arity": 4,
+      "balanced": true,
+      "balanced_gram_scalars": [
+        "4",
+        "4",
+        "4",
+        "4"
+      ],
+      "border_rank": "16 (balanced polystable; support bound exact)",
+      "canonical_masks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13
+      ],
+      "concavity_note": "n/a: no concavity invariant in committed Round-17 notation; interpreted as conciseness",
+      "concise": true,
+      "connected": true,
+      "cut_flat": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cut_ranks": [
+        4,
+        16,
+        16,
+        4,
+        16,
+        4,
+        4
+      ],
+      "endpoint_role": "pair OA_plus/OA_minus: only possible difference via Q~ inside [3,4] (open); no balcon change",
+      "family_field": "orthogonal-array/AME(4,4) phase tensor (4-party)",
+      "flat_all_cuts": true,
+      "flat_masks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13
+      ],
+      "key": "OA_plus",
+      "local_dims": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "meaning_in_committed_notation": "OA_plus = sum_{i,j in GF(4)} s(i,j)|i,j,i+j,i+omega j> with GF(4) omega^2=omega+1; all s=+1",
+      "min_cut_rank": 4,
+      "nonflat_masks": [],
+      "norm_sq": "16",
+      "reference": "own exact profile recomputation; matches committed data as stated in source_refs",
+      "restriction_comparability": "concise dims (4,4,4,4); restriction <=> GL; OA_plus vs OA_minus incomparable; incomparable with K_4 and twisted pair",
+      "singleton_ranks": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "source_refs": [
+        "round17_endpoint_exact Thm B",
+        "round17_oa_subrank",
+        "round17_k4_subrank Thm 8",
+        "round17_isospectral",
+        "round17_fourparty_nonflat"
+      ],
+      "support_size": 16,
+      "tensor_rank": "16"
+    },
+    {
+      "GL_LU_status": "OA_plus and OA_minus are LU-inequivalent (degree-4 invariant 256 vs 208; Fourier supports 16 vs 256); non-GL",
+      "Q_single": "3",
+      "Q_tilde": "[3,4]",
+      "R_single": "16",
+      "R_tilde": "[16,16] exact",
+      "arity": 4,
+      "balanced": true,
+      "balanced_gram_scalars": [
+        "4",
+        "4",
+        "4",
+        "4"
+      ],
+      "border_rank": "16 (balanced polystable; support bound exact)",
+      "canonical_masks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13
+      ],
+      "concavity_note": "n/a: no concavity invariant in committed Round-17 notation; interpreted as conciseness",
+      "concise": true,
+      "connected": true,
+      "cut_flat": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cut_ranks": [
+        4,
+        16,
+        16,
+        4,
+        16,
+        4,
+        4
+      ],
+      "endpoint_role": "pair OA_plus/OA_minus: only possible difference via Q~ inside [3,4] (open); no balcon change",
+      "family_field": "orthogonal-array/AME(4,4) phase tensor (4-party)",
+      "flat_all_cuts": true,
+      "flat_masks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13
+      ],
+      "key": "OA_minus",
+      "local_dims": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "meaning_in_committed_notation": "OA_minus = sum_{i,j in GF(4)} s(i,j)|i,j,i+j,i+omega j> with GF(4) omega^2=omega+1; s=-1 only at (0,0,0,0)",
+      "min_cut_rank": 4,
+      "nonflat_masks": [],
+      "norm_sq": "16",
+      "reference": "own exact profile recomputation; matches committed data as stated in source_refs",
+      "restriction_comparability": "concise dims (4,4,4,4); restriction <=> GL; OA_plus vs OA_minus incomparable; incomparable with K_4 and twisted pair",
+      "singleton_ranks": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "source_refs": [
+        "round17_endpoint_exact Thm B",
+        "round17_oa_subrank",
+        "round17_k4_subrank Thm 8",
+        "round17_isospectral",
+        "round17_fourparty_nonflat"
+      ],
+      "support_size": 16,
+      "tensor_rank": "16"
+    },
+    {
+      "GL_LU_status": "T_trivial and T_alternating are LU-equivalent (diagonal f(a)=(-1)^{a1 a2}); T_pauli is not LU/GL-equivalent to T_trivial (partial-transpose rank 4 vs 16; Fourier support 16 vs 64)",
+      "Q_M_asymptotic": "(729/16)^(1/3) conditional on Kleinberg premiss",
+      "Q_M_single": "2 (exhaustive n=1 monomial box max)",
+      "Q_single": "2",
+      "Q_tilde": "[((729/16)^(1/3)),4] conditional on Kleinberg premiss (committed prior [sqrt(6),4])",
+      "R_single": "16",
+      "R_tilde": "[16,16] exact",
+      "arity": 4,
+      "balanced": true,
+      "balanced_gram_scalars": [
+        "4",
+        "4",
+        "4",
+        "4"
+      ],
+      "border_rank": "16",
+      "canonical_masks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13
+      ],
+      "concavity_note": "n/a: no concavity invariant in committed Round-17 notation; interpreted as conciseness",
+      "concise": true,
+      "connected": true,
+      "cut_flat": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cut_ranks": [
+        4,
+        4,
+        16,
+        4,
+        16,
+        4,
+        4
+      ],
+      "endpoint_role": "pair T_trivial/T_pauli: identical Q~ bracket [((729/16)^(1/3)),4] conditional and R~=16; no interval separation",
+      "family_field": "twisted coproduct 4-party (support code a+b=c copied to party 4)",
+      "flat_all_cuts": true,
+      "flat_masks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13
+      ],
+      "key": "T_trivial",
+      "local_dims": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "meaning_in_committed_notation": "T_trivial = sum_{a,b in F_2^2} omega(a,b)|a,b,a+b,a+b> (4-party copied-output twisted coproduct)",
+      "min_cut_rank": 4,
+      "nonflat_masks": [],
+      "norm_sq": "16",
+      "reference": "own exact profile recomputation; matches committed data as stated in source_refs",
+      "restriction_comparability": "concise dims (4,4,4,4); restriction <=> GL; T_trivial vs T_pauli incomparable; incomparable with OA+- and K_4",
+      "singleton_ranks": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "source_refs": [
+        "round17_fourparty_nonflat",
+        "round17_oa_subrank",
+        "round17_k4_subrank",
+        "round17_interval_subrank",
+        "round17_wave8_audit"
+      ],
+      "support_size": 16,
+      "tensor_rank": "16"
+    },
+    {
+      "GL_LU_status": "T_trivial and T_alternating are LU-equivalent (diagonal f(a)=(-1)^{a1 a2}); T_pauli is not LU/GL-equivalent to T_trivial (partial-transpose rank 4 vs 16; Fourier support 16 vs 64)",
+      "Q_M_asymptotic": "(729/16)^(1/3) conditional on Kleinberg premiss",
+      "Q_M_single": "2 (exhaustive n=1 monomial box max)",
+      "Q_single": "[2,3] (single-copy product-pairing proof only partial after audit D5; <2>_4 box exact)",
+      "Q_tilde": "[((729/16)^(1/3)),4] conditional on Kleinberg premiss (committed prior [sqrt(6),4])",
+      "R_single": "16",
+      "R_tilde": "[16,16] exact",
+      "arity": 4,
+      "balanced": true,
+      "balanced_gram_scalars": [
+        "4",
+        "4",
+        "4",
+        "4"
+      ],
+      "border_rank": "16",
+      "canonical_masks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13
+      ],
+      "concavity_note": "n/a: no concavity invariant in committed Round-17 notation; interpreted as conciseness",
+      "concise": true,
+      "connected": true,
+      "cut_flat": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cut_ranks": [
+        4,
+        4,
+        16,
+        4,
+        16,
+        4,
+        4
+      ],
+      "endpoint_role": "pair T_trivial/T_pauli: identical Q~ bracket [((729/16)^(1/3)),4] conditional and R~=16; no interval separation",
+      "family_field": "twisted coproduct 4-party (support code a+b=c copied to party 4)",
+      "flat_all_cuts": true,
+      "flat_masks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13
+      ],
+      "key": "T_pauli",
+      "local_dims": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "meaning_in_committed_notation": "T_pauli = sum_{a,b in F_2^2} omega(a,b)|a,b,a+b,a+b> (4-party copied-output twisted coproduct)",
+      "min_cut_rank": 4,
+      "nonflat_masks": [],
+      "norm_sq": "16",
+      "reference": "own exact profile recomputation; matches committed data as stated in source_refs",
+      "restriction_comparability": "concise dims (4,4,4,4); restriction <=> GL; T_trivial vs T_pauli incomparable; incomparable with OA+- and K_4",
+      "singleton_ranks": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "source_refs": [
+        "round17_fourparty_nonflat",
+        "round17_oa_subrank",
+        "round17_k4_subrank",
+        "round17_interval_subrank",
+        "round17_wave8_audit"
+      ],
+      "support_size": 16,
+      "tensor_rank": "16"
+    },
+    {
+      "GL_LU_status": "T_trivial and T_alternating are LU-equivalent (diagonal f(a)=(-1)^{a1 a2}); T_pauli is not LU/GL-equivalent to T_trivial (partial-transpose rank 4 vs 16; Fourier support 16 vs 64)",
+      "Q_M_asymptotic": "(729/16)^(1/3) conditional on Kleinberg premiss",
+      "Q_M_single": "2 (exhaustive n=1 monomial box max)",
+      "Q_single": "2 (LU-equivalent to T_trivial)",
+      "Q_tilde": "[((729/16)^(1/3)),4] conditional on Kleinberg premiss (committed prior [sqrt(6),4])",
+      "R_single": "16",
+      "R_tilde": "[16,16] exact",
+      "arity": 4,
+      "balanced": true,
+      "balanced_gram_scalars": [
+        "4",
+        "4",
+        "4",
+        "4"
+      ],
+      "border_rank": "16",
+      "canonical_masks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13
+      ],
+      "concavity_note": "n/a: no concavity invariant in committed Round-17 notation; interpreted as conciseness",
+      "concise": true,
+      "connected": true,
+      "cut_flat": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cut_ranks": [
+        4,
+        4,
+        16,
+        4,
+        16,
+        4,
+        4
+      ],
+      "endpoint_role": "pair T_trivial/T_pauli: identical Q~ bracket [((729/16)^(1/3)),4] conditional and R~=16; no interval separation",
+      "family_field": "twisted coproduct 4-party (support code a+b=c copied to party 4)",
+      "flat_all_cuts": true,
+      "flat_masks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13
+      ],
+      "key": "T_alternating",
+      "local_dims": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "meaning_in_committed_notation": "T_alternating = sum_{a,b in F_2^2} omega(a,b)|a,b,a+b,a+b> (4-party copied-output twisted coproduct)",
+      "min_cut_rank": 4,
+      "nonflat_masks": [],
+      "norm_sq": "16",
+      "reference": "own exact profile recomputation; matches committed data as stated in source_refs",
+      "restriction_comparability": "concise dims (4,4,4,4); restriction <=> GL; T_trivial vs T_pauli incomparable; incomparable with OA+- and K_4",
+      "singleton_ranks": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "source_refs": [
+        "round17_fourparty_nonflat",
+        "round17_oa_subrank",
+        "round17_k4_subrank",
+        "round17_interval_subrank",
+        "round17_wave8_audit"
+      ],
+      "support_size": 16,
+      "tensor_rank": "16"
+    },
+    {
+      "GL_LU_status": "non-LU and non-GL pair: degree-(3,3) contraction I_pi = 42 +/- 4i; 1-uniform rigidity upgrades non-LU to non-GL",
+      "Q_single": "1",
+      "Q_tilde": "[4/3^(3/4),2] (degeneration to W_4; CGZ Q~(W_4)=4/3^(3/4))",
+      "R_single": "4",
+      "R_tilde": "[4,4] exact",
+      "arity": 4,
+      "balanced": true,
+      "balanced_gram_scalars": [
+        "3",
+        "3",
+        "3",
+        "3"
+      ],
+      "border_rank": "4 (exact rank 4; balanced polystable)",
+      "canonical_masks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13
+      ],
+      "concavity_note": "n/a: no concavity invariant in committed Round-17 notation; interpreted as conciseness",
+      "concise": true,
+      "connected": true,
+      "cut_flat": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true
+      ],
+      "cut_ranks": [
+        2,
+        2,
+        4,
+        2,
+        4,
+        2,
+        2
+      ],
+      "endpoint_role": "pair T_rect/T_rect_conj: identical Delta by complex-conjugation invariance; no separation possible",
+      "family_field": "complex-conjugate rectangle pair (4-party, dims 2)",
+      "flat_all_cuts": false,
+      "flat_masks": [
+        1,
+        7,
+        11,
+        13
+      ],
+      "key": "T_rect",
+      "local_dims": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "meaning_in_committed_notation": "T_rect = (1+ i)|0000>+|0011>+|1100>+(1+ i)|1111>",
+      "min_cut_rank": 2,
+      "nonflat_masks": [
+        3,
+        5,
+        9
+      ],
+      "norm_sq": "6",
+      "reference": "own exact profile recomputation; matches committed data as stated in source_refs",
+      "restriction_comparability": "concise dims (2,2,2,2); restriction <=> GL; T_rect vs T_rect_conj incomparable; degeneration (not restriction) T_rect -> W_4",
+      "singleton_ranks": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "source_refs": [
+        "round17_endpoint_exact Thm C",
+        "round17_fourparty_nonflat",
+        "round17_interval_subrank R17INTV-12"
+      ],
+      "support_size": 4,
+      "tensor_rank": "4"
+    },
+    {
+      "GL_LU_status": "non-LU and non-GL pair: degree-(3,3) contraction I_pi = 42 +/- 4i; 1-uniform rigidity upgrades non-LU to non-GL",
+      "Q_single": "1",
+      "Q_tilde": "[4/3^(3/4),2] (degeneration to W_4; CGZ Q~(W_4)=4/3^(3/4))",
+      "R_single": "4",
+      "R_tilde": "[4,4] exact",
+      "arity": 4,
+      "balanced": true,
+      "balanced_gram_scalars": [
+        "3",
+        "3",
+        "3",
+        "3"
+      ],
+      "border_rank": "4 (exact rank 4; balanced polystable)",
+      "canonical_masks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13
+      ],
+      "concavity_note": "n/a: no concavity invariant in committed Round-17 notation; interpreted as conciseness",
+      "concise": true,
+      "connected": true,
+      "cut_flat": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true
+      ],
+      "cut_ranks": [
+        2,
+        2,
+        4,
+        2,
+        4,
+        2,
+        2
+      ],
+      "endpoint_role": "pair T_rect/T_rect_conj: identical Delta by complex-conjugation invariance; no separation possible",
+      "family_field": "complex-conjugate rectangle pair (4-party, dims 2)",
+      "flat_all_cuts": false,
+      "flat_masks": [
+        1,
+        7,
+        11,
+        13
+      ],
+      "key": "T_rect_conj",
+      "local_dims": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "meaning_in_committed_notation": "T_rect_conj = (1- i)|0000>+|0011>+|1100>+(1- i)|1111>",
+      "min_cut_rank": 2,
+      "nonflat_masks": [
+        3,
+        5,
+        9
+      ],
+      "norm_sq": "6",
+      "reference": "own exact profile recomputation; matches committed data as stated in source_refs",
+      "restriction_comparability": "concise dims (2,2,2,2); restriction <=> GL; T_rect vs T_rect_conj incomparable; degeneration (not restriction) T_rect -> W_4",
+      "singleton_ranks": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "source_refs": [
+        "round17_endpoint_exact Thm C",
+        "round17_fourparty_nonflat",
+        "round17_interval_subrank R17INTV-12"
+      ],
+      "support_size": 4,
+      "tensor_rank": "4"
+    },
+    {
+      "GL_LU_status": "T1_m vs T2_m non-GL pair (exact rank gap 4*2^m vs >=4*2^m+1); controlled Bell lift",
+      "Q_M_single": "2 (<2>_{m+3} box; not exhaustive for m>=1 here)",
+      "Q_single": "2",
+      "Q_tilde": "[2,2] exact",
+      "R_single": "[4*2^m+1,7*2^m]",
+      "R_tilde": "[4*2^m, min(2^(omega+m),7*2^m)]",
+      "arity": 4,
+      "balanced": true,
+      "balanced_gram_scalars": [
+        "2",
+        "4",
+        "4",
+        "8"
+      ],
+      "border_rank": "[4*2^m+1,7*2^m]",
+      "canonical_masks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13
+      ],
+      "concavity_note": "n/a: no concavity invariant in committed Round-17 notation; interpreted as conciseness",
+      "concise": true,
+      "connected": true,
+      "cut_flat": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cut_ranks": [
+        8,
+        8,
+        8,
+        2,
+        4,
+        4,
+        4
+      ],
+      "endpoint_role": "pair T1_m/T2_m: difference requires R~(T1_m)>4*2^m (implies omega>2); exact if omega=2; converse open",
+      "family_field": "connected Bell-lift family (n=m+3 parties)",
+      "flat_all_cuts": true,
+      "flat_masks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13
+      ],
+      "key": "T1_m1",
+      "local_dims": [
+        8,
+        4,
+        4,
+        2
+      ],
+      "meaning_in_committed_notation": "T1_m = T_2(G_m) graph tensor of triangle + m pendant edges at A; T2_m = (iota Delta_4) (x) Bell^(x m)",
+      "min_cut_rank": 2,
+      "nonflat_masks": [],
+      "norm_sq": "16",
+      "reference": "own exact profile recomputation; matches committed data as stated in source_refs",
+      "restriction_comparability": "concise same dims: restriction <=> GL; T1_m vs T2_m incomparable",
+      "singleton_ranks": [
+        8,
+        4,
+        4,
+        2
+      ],
+      "source_refs": [
+        "round17_fourparty",
+        "round17_balanced_adv R17BALADV-05",
+        "round17_oa_subrank",
+        "round17_interval_subrank"
+      ],
+      "support_size": 16,
+      "tensor_rank": "[4*2^m+1,7*2^m]"
+    },
+    {
+      "GL_LU_status": "T1_m vs T2_m non-GL pair (exact rank gap 4*2^m vs >=4*2^m+1); controlled Bell lift",
+      "Q_M_single": "2 (<2>_{m+3} box; not exhaustive for m>=1 here)",
+      "Q_single": "2",
+      "Q_tilde": "[2,2] exact",
+      "R_single": "[4*2^m+1,7*2^m]",
+      "R_tilde": "[4*2^m, min(2^(omega+m),7*2^m)]",
+      "arity": 5,
+      "balanced": true,
+      "balanced_gram_scalars": [
+        "2",
+        "8",
+        "8",
+        "16",
+        "16"
+      ],
+      "border_rank": "[4*2^m+1,7*2^m]",
+      "canonical_masks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15,
+        17,
+        19,
+        21,
+        23,
+        25,
+        27,
+        29
+      ],
+      "concavity_note": "n/a: no concavity invariant in committed Round-17 notation; interpreted as conciseness",
+      "concise": true,
+      "connected": true,
+      "cut_flat": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cut_ranks": [
+        16,
+        16,
+        16,
+        4,
+        8,
+        8,
+        8,
+        2,
+        8,
+        8,
+        8,
+        2,
+        4,
+        4,
+        4
+      ],
+      "endpoint_role": "pair T1_m/T2_m: difference requires R~(T1_m)>4*2^m (implies omega>2); exact if omega=2; converse open",
+      "family_field": "connected Bell-lift family (n=m+3 parties)",
+      "flat_all_cuts": true,
+      "flat_masks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15,
+        17,
+        19,
+        21,
+        23,
+        25,
+        27,
+        29
+      ],
+      "key": "T1_m2",
+      "local_dims": [
+        16,
+        4,
+        4,
+        2,
+        2
+      ],
+      "meaning_in_committed_notation": "T1_m = T_2(G_m) graph tensor of triangle + m pendant edges at A; T2_m = (iota Delta_4) (x) Bell^(x m)",
+      "min_cut_rank": 2,
+      "nonflat_masks": [],
+      "norm_sq": "32",
+      "reference": "own exact profile recomputation; matches committed data as stated in source_refs",
+      "restriction_comparability": "concise same dims: restriction <=> GL; T1_m vs T2_m incomparable",
+      "singleton_ranks": [
+        16,
+        4,
+        4,
+        2,
+        2
+      ],
+      "source_refs": [
+        "round17_fourparty",
+        "round17_balanced_adv R17BALADV-05",
+        "round17_oa_subrank",
+        "round17_interval_subrank"
+      ],
+      "support_size": 32,
+      "tensor_rank": "[4*2^m+1,7*2^m]"
+    },
+    {
+      "GL_LU_status": "T1_m vs T2_m non-GL pair (exact rank gap 4*2^m vs >=4*2^m+1); controlled Bell lift",
+      "Q_M_single": "2 (<2>_{m+3} box; not exhaustive for m>=1 here)",
+      "Q_single": "2",
+      "Q_tilde": "[2,2] exact",
+      "R_single": "4*2^m",
+      "R_tilde": "4*2^m",
+      "arity": 4,
+      "balanced": true,
+      "balanced_gram_scalars": [
+        "1",
+        "2",
+        "2",
+        "4"
+      ],
+      "border_rank": "4*2^m",
+      "canonical_masks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13
+      ],
+      "concavity_note": "n/a: no concavity invariant in committed Round-17 notation; interpreted as conciseness",
+      "concise": true,
+      "connected": true,
+      "cut_flat": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cut_ranks": [
+        8,
+        8,
+        8,
+        2,
+        4,
+        4,
+        4
+      ],
+      "endpoint_role": "pair T1_m/T2_m: difference requires R~(T1_m)>4*2^m (implies omega>2); exact if omega=2; converse open",
+      "family_field": "connected Bell-lift family (n=m+3 parties)",
+      "flat_all_cuts": true,
+      "flat_masks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13
+      ],
+      "key": "T2_m1",
+      "local_dims": [
+        8,
+        4,
+        4,
+        2
+      ],
+      "meaning_in_committed_notation": "T2_m = (iota Delta_4) (x) Bell^(x m); arity n=m+3, dims (4*2^m,4,4,2,...,2)",
+      "min_cut_rank": 2,
+      "nonflat_masks": [],
+      "norm_sq": "8",
+      "reference": "own exact profile recomputation; matches committed data as stated in source_refs",
+      "restriction_comparability": "concise same dims: restriction <=> GL; T1_m vs T2_m incomparable",
+      "singleton_ranks": [
+        8,
+        4,
+        4,
+        2
+      ],
+      "source_refs": [
+        "round17_fourparty",
+        "round17_balanced_adv R17BALADV-05",
+        "round17_oa_subrank",
+        "round17_interval_subrank"
+      ],
+      "support_size": 8,
+      "tensor_rank": "4*2^m"
+    },
+    {
+      "GL_LU_status": "T1_m vs T2_m non-GL pair (exact rank gap 4*2^m vs >=4*2^m+1); controlled Bell lift",
+      "Q_M_single": "2 (<2>_{m+3} box; not exhaustive for m>=1 here)",
+      "Q_single": "2",
+      "Q_tilde": "[2,2] exact",
+      "R_single": "4*2^m",
+      "R_tilde": "4*2^m",
+      "arity": 5,
+      "balanced": true,
+      "balanced_gram_scalars": [
+        "1",
+        "4",
+        "4",
+        "8",
+        "8"
+      ],
+      "border_rank": "4*2^m",
+      "canonical_masks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15,
+        17,
+        19,
+        21,
+        23,
+        25,
+        27,
+        29
+      ],
+      "concavity_note": "n/a: no concavity invariant in committed Round-17 notation; interpreted as conciseness",
+      "concise": true,
+      "connected": true,
+      "cut_flat": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cut_ranks": [
+        16,
+        16,
+        16,
+        4,
+        8,
+        8,
+        8,
+        2,
+        8,
+        8,
+        8,
+        2,
+        4,
+        4,
+        4
+      ],
+      "endpoint_role": "pair T1_m/T2_m: difference requires R~(T1_m)>4*2^m (implies omega>2); exact if omega=2; converse open",
+      "family_field": "connected Bell-lift family (n=m+3 parties)",
+      "flat_all_cuts": true,
+      "flat_masks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15,
+        17,
+        19,
+        21,
+        23,
+        25,
+        27,
+        29
+      ],
+      "key": "T2_m2",
+      "local_dims": [
+        16,
+        4,
+        4,
+        2,
+        2
+      ],
+      "meaning_in_committed_notation": "T2_m = (iota Delta_4) (x) Bell^(x m); arity n=m+3, dims (4*2^m,4,4,2,...,2)",
+      "min_cut_rank": 2,
+      "nonflat_masks": [],
+      "norm_sq": "16",
+      "reference": "own exact profile recomputation; matches committed data as stated in source_refs",
+      "restriction_comparability": "concise same dims: restriction <=> GL; T1_m vs T2_m incomparable",
+      "singleton_ranks": [
+        16,
+        4,
+        4,
+        2,
+        2
+      ],
+      "source_refs": [
+        "round17_fourparty",
+        "round17_balanced_adv R17BALADV-05",
+        "round17_oa_subrank",
+        "round17_interval_subrank"
+      ],
+      "support_size": 16,
+      "tensor_rank": "4*2^m"
+    },
+    {
+      "GL_LU_status": "not balanced; degeneration target of T_rect and T_rect_conj over Q(i)",
+      "Q_single": "2 (committed endpoint_exact box / support)",
+      "Q_tilde": "[4/3^(3/4),4/3^(3/4)] exact (CGZ arXiv:2212.01668v2)",
+      "R_single": "4",
+      "R_tilde": "not needed (max cut rank 2; R=4)",
+      "arity": 4,
+      "balanced": false,
+      "balanced_gram_scalars": [
+        "2",
+        "2",
+        "2",
+        "2"
+      ],
+      "border_rank": "4",
+      "canonical_masks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13
+      ],
+      "concavity_note": "n/a: no concavity invariant in committed Round-17 notation; interpreted as conciseness",
+      "concise": true,
+      "connected": true,
+      "cut_flat": [
+        false,
+        true,
+        true,
+        false,
+        true,
+        false,
+        false
+      ],
+      "cut_ranks": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "endpoint_role": "degeneration limit used in [4/3^(3/4),2] bracket for T_rect pair",
+      "family_field": "one-excitation tensor (4-party, non-balanced)",
+      "flat_all_cuts": false,
+      "flat_masks": [
+        3,
+        5,
+        9
+      ],
+      "key": "W_4",
+      "local_dims": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "meaning_in_committed_notation": "W_4 = |1000>+|0100>+|0010>+|0001> (4-party one-excitation tensor)",
+      "min_cut_rank": 2,
+      "nonflat_masks": [
+        1,
+        7,
+        11,
+        13
+      ],
+      "norm_sq": "4",
+      "reference": "own exact profile recomputation; matches committed data as stated in source_refs",
+      "restriction_comparability": "degeneration T_rect -> W_4 (not a restriction); Q~ monotone under degeneration gives lower bound",
+      "singleton_ranks": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "source_refs": [
+        "round17_endpoint_exact Thm C",
+        "CGZ arXiv:2212.01668v2 Sec.1"
+      ],
+      "support_size": 4,
+      "tensor_rank": "4"
+    },
+    {
+      "GL_LU_status": "non-balanced; not in any declared balanced matched-B pair",
+      "Q_single": "2",
+      "Q_tilde": "[3/2^(2/3),3/2^(2/3)] exact (Strassen 1991 Thm 6.7; cited via VZ26 Sec.1)",
+      "R_single": "3",
+      "R_tilde": "not needed",
+      "arity": 3,
+      "balanced": false,
+      "balanced_gram_scalars": [
+        "3/2",
+        "3/2",
+        "3/2"
+      ],
+      "border_rank": "2 or 3 (committed round17_uncond related context; not used here)",
+      "canonical_masks": [
+        1,
+        3,
+        5
+      ],
+      "concavity_note": "n/a: no concavity invariant in committed Round-17 notation; interpreted as conciseness",
+      "concise": true,
+      "connected": true,
+      "cut_flat": [
+        false,
+        false,
+        false
+      ],
+      "cut_ranks": [
+        2,
+        2,
+        2
+      ],
+      "endpoint_role": "numeric context: Q~(W_3)=3/2^(2/3)=2^{H_2(1/3)} equals the derived lower endpoint for Q~(T(G_1)); no structural relation claimed",
+      "family_field": "one-excitation tensor (3-party, non-balanced)",
+      "flat_all_cuts": false,
+      "flat_masks": [],
+      "key": "W_3",
+      "local_dims": [
+        2,
+        2,
+        2
+      ],
+      "meaning_in_committed_notation": "W_3 = |100>+|010>+|001> (3-party one-excitation tensor)",
+      "min_cut_rank": 2,
+      "nonflat_masks": [
+        1,
+        3,
+        5
+      ],
+      "norm_sq": "3",
+      "reference": "own exact profile recomputation; matches committed data as stated in source_refs",
+      "restriction_comparability": "not compared; value context only",
+      "singleton_ranks": [
+        2,
+        2,
+        2
+      ],
+      "source_refs": [
+        "VZ26 arXiv:2611.34664v1 Sec.1",
+        "STR91 Thm 6.7"
+      ],
+      "support_size": 3,
+      "tensor_rank": "3"
+    },
+    {
+      "GL_LU_status": "GL-equivalent over Q to Delta_4=<4>_3 (exact F^{x3} A_trivial = 16 Delta_4)",
+      "Q_M_single": "2 (exhaustive n=1 monomial box max)",
+      "Q_single": "4",
+      "Q_tilde": "[4,4] exact (GL-equivalent over Q to <4>_3 via Walsh-Hadamard)",
+      "R_single": "4",
+      "R_tilde": "[4,4] exact",
+      "arity": 3,
+      "balanced": true,
+      "balanced_gram_scalars": [
+        "4",
+        "4",
+        "4"
+      ],
+      "border_rank": "4",
+      "canonical_masks": [
+        1,
+        3,
+        5
+      ],
+      "concavity_note": "n/a: no concavity invariant in committed Round-17 notation; interpreted as conciseness",
+      "concise": true,
+      "connected": true,
+      "cut_flat": [
+        true,
+        true,
+        true
+      ],
+      "cut_ranks": [
+        4,
+        4,
+        4
+      ],
+      "endpoint_role": "distinction row: must not be conflated with T_trivial; Q~_M(A_trivial)=2^{2H_2(1/3)} conditional (monomial non-monotonicity witness)",
+      "family_field": "algebra-type tensor (3-party; NOT the 4-party copied-output T_trivial)",
+      "flat_all_cuts": true,
+      "flat_masks": [
+        1,
+        3,
+        5
+      ],
+      "key": "A_trivial",
+      "local_dims": [
+        4,
+        4,
+        4
+      ],
+      "meaning_in_committed_notation": "A_trivial = sum_{a,b in F_2^2} |a,b,a+b> (3-party group-algebra multiplication tensor)",
+      "min_cut_rank": 4,
+      "nonflat_masks": [],
+      "norm_sq": "16",
+      "reference": "own exact profile recomputation; matches committed data as stated in source_refs",
+      "restriction_comparability": "GL-equivalent to Delta_4; distinct from 4-party T_trivial (arity, dims, support)",
+      "singleton_ranks": [
+        4,
+        4,
+        4
+      ],
+      "source_refs": [
+        "round17_interval_subrank R17INTV-09",
+        "own Fourier certificate"
+      ],
+      "support_size": 16,
+      "tensor_rank": "4"
+    },
+    {
+      "GL_LU_status": "GL-equivalent over Q to M_2 (not to A_trivial; rank 7 vs 4)",
+      "Q_M_single": "2 (exhaustive n=1 monomial box max)",
+      "Q_single": "in [2,4] (committed interval lane)",
+      "Q_tilde": "[4,4] exact (GL-equivalent over Q to M_2 by Pauli-basis change; committed interval lane)",
+      "R_single": "7 (GL-equivalent to M_2)",
+      "R_tilde": "[2^omega,2^omega] (GL-equivalent to M_2)",
+      "arity": 3,
+      "balanced": true,
+      "balanced_gram_scalars": [
+        "4",
+        "4",
+        "4"
+      ],
+      "border_rank": "7 (M_2)",
+      "canonical_masks": [
+        1,
+        3,
+        5
+      ],
+      "concavity_note": "n/a: no concavity invariant in committed Round-17 notation; interpreted as conciseness",
+      "concise": true,
+      "connected": true,
+      "cut_flat": [
+        true,
+        true,
+        true
+      ],
+      "cut_ranks": [
+        4,
+        4,
+        4
+      ],
+      "endpoint_role": "distinction row: A_pauli vs A_trivial is the 3-party algebra-type pair with R~ 2^omega vs 4, not the 4-party twisted pair",
+      "family_field": "algebra-type tensor (3-party; NOT the 4-party copied-output T_pauli)",
+      "flat_all_cuts": true,
+      "flat_masks": [
+        1,
+        3,
+        5
+      ],
+      "key": "A_pauli",
+      "local_dims": [
+        4,
+        4,
+        4
+      ],
+      "meaning_in_committed_notation": "A_pauli = sum_{a,b in F_2^2} (-1)^{a_1 b_2}|a,b,a+b> (3-party twisted algebra tensor)",
+      "min_cut_rank": 4,
+      "nonflat_masks": [],
+      "norm_sq": "16",
+      "reference": "own exact profile recomputation; matches committed data as stated in source_refs",
+      "restriction_comparability": "GL-equivalent to M_2; distinct from 4-party T_pauli",
+      "singleton_ranks": [
+        4,
+        4,
+        4
+      ],
+      "source_refs": [
+        "round17_interval_subrank R17INTV-09",
+        "round17_balanced_adv"
+      ],
+      "support_size": 16,
+      "tensor_rank": "7"
+    }
+  ],
+  "master_table_column_note": "Columns: meaning_in_committed_notation, family_field, arity, local_dims, support_size, norm_sq, canonical_masks, cut_ranks, cut_flat, flat_all_cuts, balanced, concise, connected, concavity_note, Q_single, Q_M_single, Q_tilde, R_single, border_rank, R_tilde, tensor_rank, GL_LU_status, restriction_comparability, endpoint_role, source_refs.",
+  "owner": "round17-balcon",
+  "pair_ledger": [
+    {
+      "Q_tilde": [
+        "4",
+        "4"
+      ],
+      "R_tilde": [
+        "4",
+        "2^omega"
+      ],
+      "arity": 3,
+      "balcon_effect": "none (3-party pair; tri-colored premiss concerns 4-party twisted tensors)",
+      "matched_profile": true,
+      "pair": "Delta_4 / M_2",
+      "separation_condition": "omega>2 (open)",
+      "status": "open"
+    },
+    {
+      "Q_tilde": [
+        "3",
+        "3"
+      ],
+      "R_tilde": [
+        "3",
+        "[3,3931/1000)"
+      ],
+      "arity": 3,
+      "balcon_effect": "none (3-party pair)",
+      "matched_profile": true,
+      "pair": "Y_3 / U_3",
+      "separation_condition": "R~(U_3)>3 (open); omega>2 sufficient, converse open",
+      "status": "open"
+    },
+    {
+      "Q_tilde": [
+        "[3,4]",
+        "[3,4]"
+      ],
+      "R_tilde": [
+        "16",
+        "16"
+      ],
+      "arity": 4,
+      "balcon_effect": "none (no lower-bound improvement >3 available on OA+-)",
+      "matched_profile": true,
+      "pair": "OA_plus / OA_minus",
+      "separation_condition": "only via Q~ inside [3,4] (open)",
+      "status": "open"
+    },
+    {
+      "Q_tilde": [
+        "[((729/16)^(1/3)),4] conditional",
+        "[((729/16)^(1/3)),4] conditional"
+      ],
+      "R_tilde": [
+        "16",
+        "16"
+      ],
+      "arity": 4,
+      "balcon_effect": "lower endpoint sharpened from sqrt(6) to (729/16)^(1/3); identical for both members; no interval separation",
+      "matched_profile": true,
+      "pair": "T_trivial / T_pauli",
+      "separation_condition": "only via Q~ inside [((729/16)^(1/3)),4] (open)",
+      "status": "open (conditional lower endpoint)"
+    },
+    {
+      "Q_tilde": [
+        "[4/3^(3/4),2]",
+        "[4/3^(3/4),2]"
+      ],
+      "R_tilde": [
+        "4",
+        "4"
+      ],
+      "arity": 4,
+      "balcon_effect": "none",
+      "matched_profile": true,
+      "pair": "T_rect / T_rect_conj",
+      "separation_condition": "impossible: complex conjugation preserves every class-K value and Delta identical",
+      "status": "no separator (conjugation)"
+    },
+    {
+      "Q_tilde": [
+        "2",
+        "2"
+      ],
+      "R_tilde": [
+        "[4*2^m, min(2^(omega+m),7*2^m)]",
+        "4*2^m"
+      ],
+      "arity": "m+3",
+      "balcon_effect": "none",
+      "matched_profile": true,
+      "pair": "T1_m / T2_m",
+      "separation_condition": "requires R~(T1_m)>4*2^m; implies omega>2; if omega=2 both equal; converse open",
+      "status": "open (conditional on omega)"
+    },
+    {
+      "Q_tilde": [
+        "8",
+        "8"
+      ],
+      "R_tilde": [
+        "20",
+        "20"
+      ],
+      "arity": 4,
+      "balcon_effect": "none",
+      "matched_profile": true,
+      "pair": "D_4 / Q_8",
+      "separation_condition": "impossible: exact LU-equivalence; Delta=[8,20] both",
+      "status": "no separator (exact LU equality)"
+    },
+    {
+      "Q_tilde": [
+        "4"
+      ],
+      "R_tilde": [
+        "16"
+      ],
+      "arity": 4,
+      "balcon_effect": "none",
+      "matched_profile": true,
+      "pair": "K_4 (single tensor reference row)",
+      "separation_condition": "Delta(K_4)=[4,16] exact; feeds D_4/Q_8",
+      "status": "resolved single tensor"
+    }
+  ],
+  "parameters": {
+    "caps": {
+      "binomial_upper_check_n_max": 30,
+      "d4_q8_support_entries": 512,
+      "group_box_search_node_cap": 1000000,
+      "master_table_tensors": 22,
+      "n1_monomial_box_catalogue": 10,
+      "note": "bounded exact searches/certificates certify finite identities and bounds only",
+      "pair_ledger_rows": 8,
+      "t1_t2_profiles_m": [
+        1,
+        2
+      ]
+    },
+    "exact_arithmetic": "int, fractions.Fraction, Q(i) pairs of Fraction, GF(4) F_2^2 arithmetic; no floats, no RNG, no clock, no sibling imports",
+    "field": "Q/Q(i)/GF(4) exact support, linear-algebra, box and structural certificates; spectral statements over C via cited theorems",
+    "no_floating_point": true,
+    "no_randomness": true,
+    "no_sibling_imports": true
+  },
+  "prefix": "R17BALCON-",
+  "round": 17,
+  "sources": {
+    "committed_data_only": [
+      "experiments/round17_oa_subrank (R17OASUB-)",
+      "experiments/round17_endpoint_exact (R17EXACT-)",
+      "experiments/round17_k4_subrank (R17K4-)",
+      "experiments/round17_fourparty_nonflat (R17FOUR2-)",
+      "experiments/round17_interval_subrank (R17INTV-)",
+      "experiments/round17_realize (R17REAL-)",
+      "experiments/round17_balanced_adv (R17BALADV-)",
+      "experiments/round17_spec_adv (R17SPEC-)",
+      "experiments/round17_cw (R17CW-)",
+      "experiments/round17_fourparty (R17FOUR-)",
+      "experiments/round17_isospectral (R17ISO-)",
+      "experiments/round17_exotic_regularized (R17EXOT-)",
+      "experiments/round17_wave8_audit (R17W8AUD-)"
+    ],
+    "primary": [
+      {
+        "citation": "R. Kleinberg, A nearly tight upper bound on tri-colored sum-free sets in characteristic 2",
+        "key": "KLEINBERG16",
+        "refereed": "unrefereed arXiv note (2016); included in subsequent literature",
+        "theorems": "Definition 1 (tri-colored sum-free set), Definition 2 (perfectly matched sequence), Theorem 1 (upper bound 3 dim L_{n,d}; p=2 gives < 6 C(n,floor(n/3))), Section 3 lower bound (size > C(n,floor(n/3)) * 2^{-sqrt(16n/3)} for large n); Theorem 2 quotes Elkin 2011",
+        "url": "https://arxiv.org/abs/1605.08416",
+        "used_for": "the tri-colored/Kleinberg premiss (conditional in this lane; sibling round17_tcsf audits)",
+        "version": "arXiv:1605.08416v1 (26 May 2016)"
+      },
+      {
+        "citation": "R. Kleinberg, W. Sawin, D. Speyer, The Growth Rate of Tri-Colored Sum-Free Sets",
+        "key": "KSS18",
+        "refereed": "published (Discrete Analysis)",
+        "theorems": "abstract: growth rate theta = min_{rho>0} (1+rho+...+rho^{q-1}) rho^{-(q-1)/3} in C_q^n (q odd/prime); not used for the characteristic-2 bound",
+        "url": "https://arxiv.org/abs/1607.00047",
+        "used_for": "context only (odd-characteristic analogue)",
+        "version": "arXiv:1607.00047v3 (6 Jul 2018), Discrete Analysis 2018:12, DOI 10.19086/da.3734"
+      },
+      {
+        "citation": "J. Zuiddam, The asymptotic spectrum of tensors is connected",
+        "key": "VZ26",
+        "refereed": "unrefereed 2026 preprint (cited as in committed lanes)",
+        "theorems": "Section 1: definitions R~(t)=lim R(t^{x n})^{1/n}, Q~(t)=lim Q(t^{x n})^{1/n}; interval [Q~,R~] (Theorem 1.1/3.1); non-multiplicativity of R~,Q~ via <2,2,2>=<2,1,1>(x)<1,2,1>(x)<1,1,2>; Q~(<2,2,2>)=4, R~(<2,1,1>)=2, Q~(<2,1,1>)=1; Q~(W_3)=3*2^{-2/3}; Theorem 1.9/6.8 laminar upper quantum functionals spectral",
+        "url": "https://arxiv.org/abs/2611.34664",
+        "used_for": "definitions, non-multiplicativity counterexample, W_3 value context",
+        "version": "arXiv:2611.34664v1 (25 Nov 2026)"
+      },
+      {
+        "citation": "M. Christandl, P. Vrana, J. Zuiddam, Universal points in the asymptotic spectrum of tensors",
+        "key": "CVZ",
+        "refereed": "published",
+        "theorems": "Theorem 1.1; Proposition 1.6; Example 1.4; Remark 1.7; Theorem 3.30/Corollary 3.31; Corollary 5.7; Definition 4.1; Theorem 4.4/Corollary 4.5",
+        "url": "https://arxiv.org/abs/1709.07851",
+        "used_for": "spectral point axioms; Q~=min/R~=max; singleton quantum functionals; tight tensor formula",
+        "version": "arXiv:1709.07851v3 (26 May 2018); J. Amer. Math. Soc. 36(1) (2023) 31-79, DOI 10.1090/jams/996"
+      },
+      {
+        "citation": "M. Christandl, P. Vrana, J. Zuiddam, Asymptotic tensor rank of graph tensors: beyond matrix multiplication",
+        "key": "CVZ_GRAPH",
+        "refereed": "published",
+        "theorems": "Definition 1.1.1; Example 1.1.21/Eq.(4); Theorem 1.1.37; Question 1.3.2",
+        "url": "https://arxiv.org/abs/1609.07476",
+        "used_for": "graph-tensor min-cut Q~=2^{g(G)}; K_4=T_2(C_4); T1_m graph tensor",
+        "version": "arXiv:1609.07476v2 (10 Sep 2019); J. comput. complex. 28 (2019) 57-111"
+      },
+      {
+        "citation": "P. Vrana, M. Christandl, Entanglement distillation from Greenberger-Horne-Zeilinger shares",
+        "key": "VC17",
+        "refereed": "published",
+        "theorems": "Theorem 1 (asymptotic GHZ distillation rate = minimum bipartite log-rank); restated CVZ_GRAPH Theorem 1.1.37",
+        "url": "https://arxiv.org/abs/1603.03964",
+        "used_for": "exact Q~(K_4)=4 via min-cut",
+        "version": "arXiv:1603.03964v2 (30 Mar 2016); Commun. Math. Phys. 352(2) (2017) 621-627"
+      },
+      {
+        "citation": "V. Strassen, The asymptotic spectrum of tensors",
+        "key": "STR88",
+        "refereed": "published (cited via committed sources/VZ26)",
+        "theorems": "Theorem 3.8; Eq.(3.10); (1.3) 2^omega = R~(<2,2,2>); Corollaries 6.7-6.8 (value interval [4,2^omega] at M_2)",
+        "url": "https://doi.org/10.1515/crll.1988.384.102",
+        "used_for": "Q~=min, R~=max; R~(M_2)=2^omega; Q~(M_2)=4",
+        "version": "J. Reine Angew. Math. 384 (1988) 102-152; DOI 10.1515/crll.1988.384.102"
+      },
+      {
+        "citation": "V. Strassen, Gaussian elimination is not optimal",
+        "key": "STR69",
+        "refereed": "published",
+        "theorems": "7-term rank decomposition R(M_2)<=7; omega<=log_2 7",
+        "url": "https://doi.org/10.1007/BF02165411",
+        "used_for": "R~(M_2)<=7 in non-multiplicativity counterexample; verified exactly in core",
+        "version": "Numer. Math. 13 (1969) 354-356; DOI 10.1007/BF02165411"
+      },
+      {
+        "citation": "V. Strassen, Degeneration and complexity of bilinear maps: some asymptotic spectra",
+        "key": "STR91",
+        "refereed": "published (quoted via VZ26)",
+        "theorems": "Theorem 6.7 (Q~(W_3)=3*2^{-2/3}); quoted via VZ26 Sec.1",
+        "used_for": "W_3 value context",
+        "version": "J. Reine Angew. Math. 413 (1991) 127-180"
+      },
+      {
+        "citation": "M. Christandl, F. Gesmundo, J. Zuiddam, A gap in the subrank of tensors",
+        "key": "CGZ23",
+        "refereed": "published",
+        "theorems": "Theorem 1.1/1.7: Q~(W_n)=2^{h(1/n)}; in particular Q~(W_4)=4/3^(3/4)",
+        "url": "https://arxiv.org/abs/2212.01668",
+        "used_for": "T_rect degeneration lower bound context",
+        "version": "arXiv:2212.01668v2 (24 Nov 2023); SIAM J. Applied Alg. Geom. 7(4) (2023) 742-767"
+      },
+      {
+        "citation": "J. Alman, B. Li, K. Pratt, The edge of the asymptotic spectrum of tensors",
+        "key": "ALP26",
+        "refereed": "unrefereed preprint",
+        "theorems": "Proposition 1.9/Theorem 3.22 (exotic spectral points exist abstractly)",
+        "url": "https://arxiv.org/abs/2604.01386",
+        "used_for": "scope: exotic points outside class K, no explicit values",
+        "version": "arXiv:2604.01386v2 (27 Sep 2026), FOCS 2026"
+      },
+      {
+        "citation": "A. Botero, M. Christandl, T. C. Fraser, I. Leigh, H. Nieuwboer, On quantum functionals for higher-order tensors",
+        "key": "BCFLN26",
+        "refereed": "unrefereed preprint",
+        "theorems": "Theorem 3.1, Theorem 3.14; Claim D.3/Remark D.4; Definition 4.1 T_lq",
+        "url": "https://arxiv.org/abs/2604.18283",
+        "used_for": "scope of lower/upper quantum functionals and crossing non-spectrality",
+        "version": "arXiv:2604.18283v2 (18 Sep 2026)"
+      },
+      {
+        "citation": "K. Sakabe, M. L. Dogan, M. Walter, Strassen's support functionals coincide with the quantum functionals",
+        "key": "SDW26",
+        "refereed": "unrefereed preprint",
+        "theorems": "Theorem I.1 (singleton support = quantum functional over C)",
+        "url": "https://arxiv.org/abs/2601.21553",
+        "used_for": "class K description",
+        "version": "arXiv:2601.21553v2 (2 Oct 2026), FOCS 2026"
+      },
+      {
+        "citation": "J. Alman, B. Li, A note on the asymptotic rank of the Coppersmith-Winograd tensor",
+        "key": "AL26",
+        "refereed": "unrefereed preprint / conference",
+        "theorems": "Theorems 1.2-1.3 (R~(U_3) in [3, 3.931); R~(cw_2)=3 implies omega=2)",
+        "url": "https://arxiv.org/abs/2605.21738",
+        "used_for": "unchanged R~(U_3)>3 endpoint criterion",
+        "version": "arXiv:2605.21738v2, CCC 2026 LIPIcs vol 383"
+      },
+      {
+        "citation": "Y. Shitov, A counterexample to Strassen's direct sum conjecture",
+        "key": "SHITOV19",
+        "refereed": "published",
+        "theorems": "R(M_2)=7 context",
+        "used_for": "R(M_2) exact value context",
+        "version": "Acta Math. 223 (2019) 1-12, DOI 10.4310/ACTA.2019.v223.n1.a1"
+      }
+    ]
+  },
+  "spectral_point_axioms": {
+    "asymptotic_monomial_subrank_Q_tilde_M": {
+      "conclusion": "Q~_M is not a universal spectral point (not monotone, not GL-invariant)",
+      "counterexample": "Q~_M(A_trivial) = 2^{2H_2(1/3)} = (729/16)^(1/3) < 4 = Q~_M(<4>_3) while <4>_3 <= A_trivial (GL-equivalent); conditional on Kleinberg for the asymptotic value, and already refuted at n=1 unconditionally by Q_M.",
+      "definition": "Q~_M(T) = lim_n Q_M(T^{x n})^{1/n} = sup_n Q_M(T^{x n})^{1/n} (supermultiplicative, Fekete)",
+      "monotonicity_and_GL_invariance": "FAILS",
+      "normalization": "holds: Q~_M(<r>_k) = r",
+      "power_multiplicativity": "holds: Q~_M(S^{x k}) = Q~_M(S)^k",
+      "supermultiplicativity": "holds: Q~_M(S (x) T) >= Q~_M(S) Q~_M(T)"
+    },
+    "asymptotic_subrank_Q_tilde": {
+      "GL_invariance": "holds (monotone in both directions along invertible local maps)",
+      "additivity": {
+        "known_one_sided": "superadditive on direct sums: Q~(T (+) S) >= Q~(T) + Q~(S) because universal spectral points are additive and Q~ is their minimum",
+        "note": "no exact strict-superadditivity example certified in this lane",
+        "status": "open / not settled here"
+      },
+      "conclusion": "Q~ is NOT a universal spectral point (fails multiplicativity); VZ26 Sec.1 records the same counterexample",
+      "definition": "Q~(T) = lim_n Q(T^{x n})^{1/n} (VZ26 arXiv:2611.34664v1 Sec.1; CVZ 1709.07851v3)",
+      "multiplicativity": "FAILS",
+      "multiplicativity_counterexample": {
+        "Q_tilde_M2": "4 (Strassen 1987/1988; CVZ; VZ26 Sec.1)",
+        "R_tilde_failure": "R~(<2,2,2>) <= R(<2,2,2>) <= 7 < 8 = 2*2*2 = product R~ of factors",
+        "factor_Q_tilde": [
+          "1",
+          "1",
+          "1"
+        ],
+        "factor_R_tilde": [
+          "2",
+          "2",
+          "2"
+        ],
+        "factor_dims": [
+          [
+            2,
+            1,
+            2
+          ],
+          [
+            2,
+            2,
+            1
+          ],
+          [
+            1,
+            2,
+            2
+          ]
+        ],
+        "identity": "<2,2,2> = <2,1,1> (x) <1,2,1> (x) <1,1,2> (exact)",
+        "product_failure": "Q~(<2,2,2>) = 4 > 1 = 1*1*1 = product Q~ of factors",
+        "rectangular_factorisation_certificate": {
+          "M2_dims": [
+            4,
+            4,
+            4
+          ],
+          "M2_support": 8,
+          "factors": [
+            {
+              "Q_tilde": "1",
+              "R_tilde": "2",
+              "dims": [
+                2,
+                1,
+                2
+              ],
+              "has_1d_leg": true,
+              "name": "(2,1,1)",
+              "rank_equals_support": true,
+              "support_size": 2
+            },
+            {
+              "Q_tilde": "1",
+              "R_tilde": "2",
+              "dims": [
+                2,
+                2,
+                1
+              ],
+              "has_1d_leg": true,
+              "name": "(1,2,1)",
+              "rank_equals_support": true,
+              "support_size": 2
+            },
+            {
+              "Q_tilde": "1",
+              "R_tilde": "2",
+              "dims": [
+                1,
+                2,
+                2
+              ],
+              "has_1d_leg": true,
+              "name": "(1,1,2)",
+              "rank_equals_support": true,
+              "support_size": 2
+            }
+          ],
+          "product_dims": [
+            4,
+            4,
+            4
+          ],
+          "product_equals_M2": true,
+          "product_support": 8
+        },
+        "strassen7_certificate": {
+          "R_M2_at_least_5_committed": true,
+          "R_M2_at_most_7": true,
+          "expands_to_M2": true,
+          "num_terms": 7,
+          "rank_upper_bound": 7,
+          "terms": [
+            {
+              "u": {
+                "0": 1,
+                "3": 1
+              },
+              "v": {
+                "0": 1,
+                "3": 1
+              },
+              "w": {
+                "0": 1,
+                "3": 1
+              }
+            },
+            {
+              "u": {
+                "2": 1,
+                "3": 1
+              },
+              "v": {
+                "0": 1
+              },
+              "w": {
+                "2": 1,
+                "3": -1
+              }
+            },
+            {
+              "u": {
+                "0": 1
+              },
+              "v": {
+                "1": 1,
+                "3": -1
+              },
+              "w": {
+                "1": 1,
+                "3": 1
+              }
+            },
+            {
+              "u": {
+                "3": 1
+              },
+              "v": {
+                "0": -1,
+                "2": 1
+              },
+              "w": {
+                "0": 1,
+                "2": 1
+              }
+            },
+            {
+              "u": {
+                "0": 1,
+                "1": 1
+              },
+              "v": {
+                "3": 1
+              },
+              "w": {
+                "0": -1,
+                "1": 1
+              }
+            },
+            {
+              "u": {
+                "0": -1,
+                "2": 1
+              },
+              "v": {
+                "0": 1,
+                "1": 1
+              },
+              "w": {
+                "3": 1
+              }
+            },
+            {
+              "u": {
+                "1": 1,
+                "3": -1
+              },
+              "v": {
+                "2": 1,
+                "3": 1
+              },
+              "w": {
+                "0": 1
+              }
+            }
+          ]
+        }
+      },
+      "normalization": "holds: Q~(<r>_k) = r; exact finite check <2>_3^{x2} = <4>_3",
+      "normalization_certificate": {
+        "Q_tilde_unit_r_equals_r_rationale": "Q(<r>^{x n}) = Q(<r^n>) = r^n, n-th root r",
+        "Q_unit_r_equals_r": true,
+        "dims_square": [
+          4,
+          4,
+          4
+        ],
+        "unit_tensor_2_square_equals_unit_tensor_4": true
+      },
+      "power_multiplicativity": "holds: Q~(S^{x k}) = Q~(S)^k (Fekete; proved in notes)",
+      "restriction_monotonicity": "holds: S<=T => S^{x n}<=T^{x n} => Q(S^{x n})<=Q(T^{x n}) => Q~(S)<=Q~(T)"
+    },
+    "monomial_subrank_Q_M": {
+      "GL_invariance": "FAILS (same witness <4>_3 ~_GL A_trivial)",
+      "additivity": "holds on block direct sums (coordinate boxes in disjoint blocks add); not a spectral point anyway",
+      "conclusion": "Q_M is not restriction-monotone and not GL-invariant, hence not a universal spectral point",
+      "monotonicity_counterexample": {
+        "Q_M_S": "4",
+        "Q_M_T": "2 (exhaustive n=1 fixed by own code; tcsf(F_2^2)=2)",
+        "S": "<4>_3",
+        "T": "A_trivial = sum_{a,b in F_2^2}|a,b,a+b>",
+        "conclusion": "Q_M(<4>_3)=4 > 2=Q_M(A_trivial) despite <4>_3 <= A_trivial",
+        "fourier_certificate": {
+          "A_trivial_support": 16,
+          "F": [
+            [
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              -1,
+              1,
+              -1
+            ],
+            [
+              1,
+              1,
+              -1,
+              -1
+            ],
+            [
+              1,
+              -1,
+              -1,
+              1
+            ]
+          ],
+          "F_invertible": true,
+          "F_squared_is_4I": true,
+          "Fourier_maps_A_trivial_to_16_Delta4": true
+        },
+        "restriction": "<4>_3 <= A_trivial (indeed GL-equivalent over Q: A_trivial ~ <4>_3)"
+      },
+      "multiplicativity": "FAILS",
+      "multiplicativity_counterexample": {
+        "K4_Q_M": "2 (exhaustive n=1; <2>_4 box certified)",
+        "K4_square_Q_M_ge_5": true,
+        "K4_square_box": {
+          "certified": true,
+          "exact_unit_after_scaling": true,
+          "r": 5,
+          "subsets": [
+            [
+              0,
+              1,
+              3,
+              12,
+              15
+            ],
+            [
+              0,
+              3,
+              6,
+              12,
+              15
+            ],
+            [
+              0,
+              3,
+              12,
+              13,
+              15
+            ],
+            [
+              0,
+              3,
+              10,
+              12,
+              15
+            ]
+          ],
+          "terms": [
+            {
+              "coeff": "1",
+              "coords": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "party0_scale": "1"
+            },
+            {
+              "coeff": "1",
+              "coords": [
+                3,
+                3,
+                3,
+                3
+              ],
+              "party0_scale": "1"
+            },
+            {
+              "coeff": "1",
+              "coords": [
+                1,
+                6,
+                13,
+                10
+              ],
+              "party0_scale": "1"
+            },
+            {
+              "coeff": "1",
+              "coords": [
+                12,
+                12,
+                12,
+                12
+              ],
+              "party0_scale": "1"
+            },
+            {
+              "coeff": "1",
+              "coords": [
+                15,
+                15,
+                15,
+                15
+              ],
+              "party0_scale": "1"
+            }
+          ]
+        },
+        "conclusion": "Q_M(K_4^{x2}) >= 5 > 4 = Q_M(K_4)^2 (strict supermultiplicativity)"
+      },
+      "normalization": "holds: Q_M(<r>_k) = r",
+      "restriction_monotonicity": "FAILS"
+    },
+    "significance_for_tri_colored_bound": "Q~ is a minimum over ALL universal spectral points, not a spectral point itself. The tri-colored/Kleinberg construction is a monomial-box/asymptotic-subrank lower bound: it proves Q~(T) >= Q~_M(T) = (729/16)^(1/3) for both tensors (conditional) but constructs NO spectral point, no separating functional and no geometric price. Because Q~_M(T_trivial)=Q~_M(T_pauli) and the bound is the same for both, it is blind on the twisted pair."
+  },
+  "startup_web_search": {
+    "executed_before_edits": true,
+    "fetch_content_response_ids": [
+      "my0on8qt4p7e9k",
+      "my0on8jlxqdodn",
+      "my0oos108jmdxt",
+      "my0oosk2j8ut7u"
+    ],
+    "notes": "Search/fetch were executed before any lane file was written. The Kleinberg abstract and PDF text were read directly; exact theorem numbering (Definition 1, Theorem 1, Section 3 lower bound) was taken from the PDF.",
+    "queries": [
+      "tri-colored sum-free sets Kleinberg lower bound 2^{2H_2(1/3)}",
+      "Kleinberg tri-colored sum-free F_2^n asymptotic subrank",
+      "tri-colored sum-free sets asymptotic subrank tensor F_2^n 729/16",
+      "\"tri-colored sum-free\" \"Kleinberg\"",
+      "\"Kleinberg\" \"sum-free\" tensor subrank",
+      "\"2^{2H_2(1/3)}\" OR \"2 H_2(1/3)\" sum-free"
+    ],
+    "web_search_response_ids": [
+      "my0okn0up7bvjy",
+      "my0okfbkc4wree"
+    ]
+  },
+  "summary": {
+    "all_checks_passed": true,
+    "check_count": 15,
+    "checks_passed": 15,
+    "conditionality": "all asymptotic bounds depending on Kleinberg arXiv:1605.08416v1 are conditional and marked as such; the combinatorial reduction and finite certificates are unconditional"
+  },
+  "test_command": "python3 -m pytest -q tests/test_round17_balcon.py",
+  "tri_colored_reduction": {
+    "definitions": {
+      "Q_M": "largest r with a monomial/coordinate box <r>_k <= T",
+      "Q_tilde_M": "lim_n Q_M(T^{x n})^{1/n} = sup_n Q_M(T^{x n})^{1/n} by supermultiplicativity (Fekete)",
+      "tcsf": "A tri-colored sum-free set in F_2^m is a collection {(a_i,b_i,c_i)}_{i=1}^r of ordered triples in (F_2^m)^3 such that a_i+b_j+c_k=0 iff i=j=k (Kleinberg arXiv:1605.08416v1 Definition 1)."
+    },
+    "equivalence_theorem": {
+      "statement": "For T in {T_trivial, T_pauli, T_alternating} (indeed any normalized +-1 cocycle twist on F_2^2) and every n>=1: Q_M(T^{x n}) = tcsf(F_2^{2n}). Proof: both tensors have support {(A,B,A^B,A^B): A,B in F_2^{2n}} and nonzero +-1 coefficients; a coordinate box <r>_4 selects subsets S1,S2,S3,S4 with exactly r inside support terms forming a perfect matching; a matched term forces s3=s4=A^B, hence S3=S4 and the inside-side4 condition coincides with the tri-colored sum-free condition off-diagonal A_i+B_j in S3; conversely a tri-colored sum-free set gives such a box, and +-1 coefficients are normalised to 1 by row rescalings on party 0/3.",
+      "status": "proved in-lane (combinatorial equivalence); bounds on tcsf are conditional on Kleinberg 1605.08416v1"
+    },
+    "finite_certificates": {
+      "group_box_searches": {
+        "N16_r6_T_G4": {
+          "N": 16,
+          "exhaustive": true,
+          "m": 4,
+          "node_cap": 1000000,
+          "node_cap_hit": false,
+          "nodes": 247537,
+          "r": 6,
+          "solutions": 10752,
+          "witness": {
+            "A": [
+              0,
+              1,
+              4,
+              6,
+              9,
+              10
+            ],
+            "B": [
+              0,
+              2,
+              8,
+              11,
+              14,
+              15
+            ],
+            "C": [
+              0,
+              3,
+              5,
+              7,
+              12,
+              13
+            ],
+            "pairs": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                4,
+                8
+              ],
+              [
+                6,
+                11
+              ],
+              [
+                9,
+                14
+              ],
+              [
+                10,
+                15
+              ]
+            ]
+          }
+        },
+        "N16_r7_T_G4": {
+          "N": 16,
+          "exhaustive": true,
+          "m": 4,
+          "node_cap": 1000000,
+          "node_cap_hit": false,
+          "nodes": 247537,
+          "r": 7,
+          "solutions": 0,
+          "witness": null
+        },
+        "N2_r2_T_G1": {
+          "N": 2,
+          "exhaustive": true,
+          "m": 1,
+          "node_cap": 1000000,
+          "node_cap_hit": false,
+          "nodes": 3,
+          "r": 2,
+          "solutions": 0,
+          "witness": null
+        },
+        "N4_r2_T_G2": {
+          "N": 4,
+          "exhaustive": true,
+          "m": 2,
+          "node_cap": 1000000,
+          "node_cap_hit": false,
+          "nodes": 13,
+          "r": 2,
+          "solutions": 8,
+          "witness": {
+            "A": [
+              0,
+              1
+            ],
+            "B": [
+              0,
+              2
+            ],
+            "C": [
+              0,
+              3
+            ],
+            "pairs": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                2
+              ]
+            ]
+          }
+        },
+        "N4_r3_T_G2": {
+          "N": 4,
+          "exhaustive": true,
+          "m": 2,
+          "node_cap": 1000000,
+          "node_cap_hit": false,
+          "nodes": 13,
+          "r": 3,
+          "solutions": 0,
+          "witness": null
+        }
+      },
+      "matches_committed_maxima": {
+        "A_pauli": 2,
+        "A_trivial": 2,
+        "K_4": 2,
+        "OA_minus": 3,
+        "OA_plus": 3,
+        "T(G_1)": 1,
+        "T_alternating": 2,
+        "T_pauli": 2,
+        "T_rect": 1,
+        "T_trivial": 2
+      },
+      "n1_monomial_box_maxima": {
+        "A_pauli": {
+          "max_r": 2,
+          "witness": {
+            "r": 2,
+            "subsets": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                3
+              ]
+            ]
+          }
+        },
+        "A_trivial": {
+          "max_r": 2,
+          "witness": {
+            "r": 2,
+            "subsets": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                3
+              ]
+            ]
+          }
+        },
+        "K_4": {
+          "max_r": 2,
+          "witness": {
+            "r": 2,
+            "subsets": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                3
+              ],
+              [
+                0,
+                3
+              ],
+              [
+                0,
+                2
+              ]
+            ]
+          }
+        },
+        "OA_minus": {
+          "max_r": 3,
+          "witness": {
+            "r": 3,
+            "subsets": [
+              [
+                0,
+                1,
+                2
+              ],
+              [
+                0,
+                1,
+                2
+              ],
+              [
+                1,
+                2,
+                3
+              ],
+              [
+                0,
+                1,
+                3
+              ]
+            ]
+          }
+        },
+        "OA_plus": {
+          "max_r": 3,
+          "witness": {
+            "r": 3,
+            "subsets": [
+              [
+                0,
+                1,
+                2
+              ],
+              [
+                0,
+                1,
+                2
+              ],
+              [
+                1,
+                2,
+                3
+              ],
+              [
+                0,
+                1,
+                3
+              ]
+            ]
+          }
+        },
+        "T(G_1)": {
+          "max_r": 1,
+          "witness": {
+            "r": 1,
+            "subsets": [
+              [
+                0
+              ],
+              [
+                0
+              ],
+              [
+                0
+              ],
+              [
+                0
+              ]
+            ]
+          }
+        },
+        "T_alternating": {
+          "max_r": 2,
+          "witness": {
+            "r": 2,
+            "subsets": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                3
+              ],
+              [
+                0,
+                3
+              ]
+            ]
+          }
+        },
+        "T_pauli": {
+          "max_r": 2,
+          "witness": {
+            "r": 2,
+            "subsets": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                3
+              ],
+              [
+                0,
+                3
+              ]
+            ]
+          }
+        },
+        "T_rect": {
+          "max_r": 1,
+          "witness": {
+            "r": 1,
+            "subsets": [
+              [
+                0
+              ],
+              [
+                0
+              ],
+              [
+                0
+              ],
+              [
+                0
+              ]
+            ]
+          }
+        },
+        "T_trivial": {
+          "max_r": 2,
+          "witness": {
+            "r": 2,
+            "subsets": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                3
+              ],
+              [
+                0,
+                3
+              ]
+            ]
+          }
+        }
+      },
+      "n2_box_r6_T_pauli": {
+        "certified": true,
+        "exact_unit_after_scaling": true,
+        "r": 6,
+        "subsets": [
+          [
+            0,
+            1,
+            2,
+            4,
+            8,
+            15
+          ],
+          [
+            0,
+            6,
+            9,
+            12,
+            13,
+            14
+          ],
+          [
+            0,
+            3,
+            5,
+            7,
+            10,
+            11
+          ],
+          [
+            0,
+            3,
+            5,
+            7,
+            10,
+            11
+          ]
+        ],
+        "terms": [
+          {
+            "coeff": "1",
+            "coords": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "party0_scale": "1"
+          },
+          {
+            "coeff": "1",
+            "coords": [
+              1,
+              6,
+              7,
+              7
+            ],
+            "party0_scale": "1"
+          },
+          {
+            "coeff": "-1",
+            "coords": [
+              2,
+              9,
+              11,
+              11
+            ],
+            "party0_scale": "-1"
+          },
+          {
+            "coeff": "1",
+            "coords": [
+              4,
+              14,
+              10,
+              10
+            ],
+            "party0_scale": "1"
+          },
+          {
+            "coeff": "-1",
+            "coords": [
+              8,
+              13,
+              5,
+              5
+            ],
+            "party0_scale": "-1"
+          },
+          {
+            "coeff": "-1",
+            "coords": [
+              15,
+              12,
+              3,
+              3
+            ],
+            "party0_scale": "-1"
+          }
+        ]
+      },
+      "n2_box_r6_T_trivial": {
+        "certified": true,
+        "exact_unit_after_scaling": true,
+        "r": 6,
+        "subsets": [
+          [
+            0,
+            1,
+            2,
+            4,
+            8,
+            15
+          ],
+          [
+            0,
+            6,
+            9,
+            12,
+            13,
+            14
+          ],
+          [
+            0,
+            3,
+            5,
+            7,
+            10,
+            11
+          ],
+          [
+            0,
+            3,
+            5,
+            7,
+            10,
+            11
+          ]
+        ],
+        "terms": [
+          {
+            "coeff": "1",
+            "coords": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "party0_scale": "1"
+          },
+          {
+            "coeff": "1",
+            "coords": [
+              1,
+              6,
+              7,
+              7
+            ],
+            "party0_scale": "1"
+          },
+          {
+            "coeff": "1",
+            "coords": [
+              2,
+              9,
+              11,
+              11
+            ],
+            "party0_scale": "1"
+          },
+          {
+            "coeff": "1",
+            "coords": [
+              4,
+              14,
+              10,
+              10
+            ],
+            "party0_scale": "1"
+          },
+          {
+            "coeff": "1",
+            "coords": [
+              8,
+              13,
+              5,
+              5
+            ],
+            "party0_scale": "1"
+          },
+          {
+            "coeff": "1",
+            "coords": [
+              15,
+              12,
+              3,
+              3
+            ],
+            "party0_scale": "1"
+          }
+        ]
+      },
+      "search_witness_r6_is_box": true,
+      "tcsf_F2_1_bruteforce": {
+        "m": 1,
+        "max_r": 1,
+        "witness": {
+          "r": 1,
+          "triples": [
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "tcsf_F2_2_bruteforce": {
+        "m": 2,
+        "max_r": 2,
+        "witness": {
+          "r": 2,
+          "triples": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              2,
+              3
+            ]
+          ]
+        }
+      },
+      "tcsf_property_verified": true,
+      "tcsf_triples_from_r6_box": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          6,
+          7
+        ],
+        [
+          2,
+          9,
+          11
+        ],
+        [
+          4,
+          14,
+          10
+        ],
+        [
+          8,
+          13,
+          5
+        ],
+        [
+          15,
+          12,
+          3
+        ]
+      ]
+    },
+    "small_tcsf_values": [
+      {
+        "m": 1,
+        "source": "own brute force / group box search N=2 r=2 (0 solutions)",
+        "tcsf": 1
+      },
+      {
+        "m": 2,
+        "source": "own brute force; group box search N=4 r=2 (8 solutions), r=3 (0)",
+        "tcsf": 2
+      },
+      {
+        "m": 4,
+        "source": "own r=6 box certificate; exhaustive N=16 r=7 search (0 solutions, 247537 nodes, cap 1e6 not hit)",
+        "tcsf": 6
+      }
+    ]
+  }
+}

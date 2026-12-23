@@ -1,0 +1,58 @@
+{
+ "check_count": 27,
+ "check_failures": 0,
+ "claim_count": 16,
+ "claim_file": "claims.tsv",
+ "command": "python3 -m experiments.round16_separations.run_all",
+ "evidence_type": "exact integer/Fraction/rational planar geometry; no floating point, no randomness, no wall clock",
+ "lane": "round16_separations",
+ "owner": "round16-separations",
+ "parameters": {
+  "caps": {
+   "exact_cut_matrix_n_max": 6,
+   "normal_form_count_grid_e_g_max": 3,
+   "tripod_family_t_max": 16,
+   "w_family_gram_d_max": 6,
+   "w_family_power_samples": [
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     4,
+     2
+    ]
+   ],
+   "w_family_rank_d_max": 8,
+   "w_family_threshold_d_max": 64
+  },
+  "exact_arithmetic": "int, fractions.Fraction, rational-distance planar exact geometry; no floating point, no randomness, no wall clock",
+  "lane": "round16_separations",
+  "note": "bounded exact computation supports proofs only; it never proves an asymptotic or all-n statement",
+  "owner": "round16-separations",
+  "round": 16,
+  "stage": "B"
+ },
+ "results_bytes": 56030,
+ "results_file": "data/results.json",
+ "results_sha256": "a8d170df67f494982f021c4add6b0f341101fb995ced6e74345949a79266f381",
+ "round": 16,
+ "source_sha256": {
+  "experiments/round16_separations/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "experiments/round16_separations/claims.tsv": "00933134c73bfea77577010b24a1e1b1d013810a22347a5e186e95ddda32c150",
+  "experiments/round16_separations/core.py": "8b5f7cc0e7cc9370d063a1d123e6fffaf10e38ecf970d7e6dcff5ab5bb0bb5bf",
+  "experiments/round16_separations/notes.md": "a0f13abb0108e91e53bc6ee15928addd4ced77705c971c9dc4df539354aaedb5",
+  "experiments/round16_separations/run_all.py": "322fb16363f35e8e3ef20fe6e5e775e2e49a73bd1612d058fe8ec452f678ead1",
+  "tests/test_round16_separations.py": "cb8cc869e4e64baaa39f5b8966cf9f09b71de29bcd8fda1b107cb610ea1f61b6"
+ },
+ "stage": "B",
+ "test_command": "python3 -m pytest -q tests/test_round16_separations.py"
+}

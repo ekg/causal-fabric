@@ -387,17 +387,18 @@ schedule at `3a8f6e5`), Round-11 (`mxyrp0b8-bk4d2n`), Round-10
 
 ## Verification checkpoint
 
-- Final Round-17 quick verification: **2,784 passed across 223 test
+- Final Round-17 quick verification: **2,877 passed across 229 test
   files, 0 failures** with `REPRO_JOBS=16`; Lake build **65 jobs** (including
-  `Round17`); manifests verified (**70 Round-16 hashes**, **121 Round-17
-  hashes** across 16 Round-17 manifests).
+  `Round17`); manifests verified (**70 Round-16 hashes**, **166 Round-17
+  hashes** across 22 Round-17 manifests).
 - Round-16 correction re-verification: `python3 -m pytest -q
   tests/test_round16_*.py` **166 passed**; `python3 tools/verify_manifests.py`
   **70 Round-16 hashes**; `claims.tsv` Round-16 **210** (161 proved, 26
   conjectural, 14 independently reproduced, 9 refuted).
-- `claims.tsv`: **3605 integrated claims, 330 Round-17** (263 proved, 25
-  conjectural, 36 independently reproduced, 6 refuted), 18 Round-17 claim
-  files (including higherdim, realize, audit2, source and Lean).
+- `claims.tsv`: **3671 integrated claims, 396 Round-17** (310 proved, 34
+  conjectural, 44 independently reproduced, 8 refuted), 24 Round-17 claim
+  files (including openai, spectral, regular, fourparty, both new audits,
+  source and Lean).
 - Reports/manuscript: `report_round17.md` §6 (post-repair adversarial 94
   checks 0 failures / 216-claim ledger 100/75/0/41; spec-adv 243 checks 0
   failures / 20 claims / 0 contract violations / 2 hygiene records /
@@ -423,3 +424,5 @@ schedule at `3a8f6e5`), Round-11 (`mxyrp0b8-bk4d2n`), Round-10
   `R~(cw_2)=3 ⇒ ω=2` and `R~(U_3)∈[3,3.931)` (not 4).
 
 - **Round-17 direct source/spectral/regular/fourparty research:** `round17_openai` direct primary PDFs/LaTeX/Lean provenance + theorem map: source `P_E` existential non-canonical, flat law conditional on unverified Theorem 1.2, d=2/d=3 underdetermined, d>=25 conditional ordinary-sum threshold only; `round17_spectral`: CVZ/support/edge blindness on balanced tripartite pairs, edge gamma rigidity, diagonal-pair separator criterion Q~<d or R~>d, interpolation/boundary/graph-tensor T_lq obstructions; `round17_regular`: compact M^∞ + entropy scaling + complete bipartite classification + strict enlargement, D4/Q8 exact LU equivalence over Q(√2,i), OA/AME rank16/QF20/7, additive-CA QF no-go + Rule150 depth; `round17_fourparty`: connected balanced all-n>=4 matched-B family T1_m/T2_m (flat cuts, concise, exact rank 2^{n−1} vs >=2^{n−1}+1, restriction-incomparable, laminar-blind; controlled Bell lift; no geometric-price separation).
+
+- **Audits finalized:** `round17_fourparty_audit` follow-up 16 exact checks 0 failures (all-n family, laminar blindness, D1–D4 resolved, D5 wording fixed, 0 refutations; novelty low/incremental; Houlberg prior caution); `round17_research_audit` 14 claims/63 checks 0 failures (26/26 primary artifact refetch, 58 quote windows, initial 37+6 ledger, nine qualifications fixed, post-remediation 38+5 and current citation/provenance scans clean, 0 refuted); `round17_adv` 94 checks 0 failures; `round17_spec_adv` 243 checks 0 failures; `round17_audit2` 97 checks 0 failures.

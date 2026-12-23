@@ -567,6 +567,70 @@ scope (`R~(U_3)` open in `[3,3.931)`, not 4) and scope limits (source `P_E`,
 balanced/4-party separators, continuum/geodesic extension, local filtering for
 `D_2`).
 
+### C4. Independent four-party audit (`round17_fourparty_audit`)
+
+Fresh non-importing exact int/Fraction audit of the original five target claims
+plus follow-up audit of claims 06–07 and post-audit reconciliation:
+
+- 14 ordered / 7 unordered cut spectra independently reconstructed (dims
+  `(8,4,4,2)`, ranks `[8,4,8,4,8,4,2]`, D rank 2, flat, both-side zeros),
+  balanced (`rho_A=I8/8`, etc.), connected, concise; zero refutations.
+- `R(T2)=8` exact; row-space polynomial square-minor certificate `x_ij^2` /
+  `det C` proves no rank-one row-space element and `R(T1)≥9`; explicit exact
+  Strassen 7-term `M2` decomposition × Bell gives a 14-term decomposition
+  (tightening `[9,16]` to `[9,14]`); general `R(T1_m)∈[4·2^m+1,7·2^m]`.
+- T1 is the exact weighted graph tensor (triangle+Bell edges), T2 non-graph;
+  both in `T_lq`; flat-cut lemma + n=4 enumeration (7 bipartitions, 3 crossing
+  pairs, 64 laminar subsets) proves all-m laminar-quantum-functional blindness
+  (and universal extensions of laminar points); no exotic `X(T_lq)`/outside
+  point claimed.
+- Findings D1 (cap 32→128), D2 (cut count wording), D3 (both-side zeros),
+  D4 (upper 14), D5 (claim 07 scope wording) were all fixed in the target;
+  current independent crosscheck has 0 discrepancies/refutations, 16 exact
+  checks 0 failures. Novelty verdict: low/incremental controlled Bell lift;
+  closest prior Houlberg v1.1.0 (unrefereed/AI packet, Zenodo DOI
+  10.5281/zenodo.25205987; arXiv ID collides with unrelated PINN paper) has a
+  different non-flat connected balanced 4-party matched-spectra family.
+- Honest limits: exact `R(T1)` in `[9,14]` (general `[4·2^m+1,7·2^m]`) open;
+  no geometric-price or spectral-point separator; `A` splits into seed+Bell.
+
+### C5. Independent research-lane audit (`round17_research_audit`)
+
+Fresh independent source/proof/novelty audit of `round17_openai`,
+`round17_spectral`, `round17_regular`, `round17_realize` (14 claims; 63 exact
+checks; offline on committed snapshots plus a live 2026-12-23 refetch):
+
+- 26/26 OpenAI artifacts re-fetched with exact byte/SHA-256 match; 27 printed
+  Euclidean results on recorded pages; 58 theorem/statement quote windows across
+  8 arXiv papers verified; 25-file Euclidean build diff shows **5** changed
+  files (intro/prices/ew + `references.bib` and `style.tex`; 20 byte-identical),
+  correcting the initial "3 files" wording Q-01.
+- Confirms `P_E` existential/noncanonical, flat law conditional on unverified
+  Theorem 1.2/4.1/6.1, `d=2` [1,2], `d=3` straddling, `d≥25` only the
+  conditional ordinary-sum inequality threshold; INC-3 `379.md` wording
+  corrected (never says "flat"; finite-dimensional chart law with
+  `JointlyConvexDiagonal` hypothesis, infinite-dimensional Hilbert extension
+  unformalized).
+- Independently recomputes spectral catalog/charpolys, balanced values,
+  diagonal-pair criterion and `Q~(U3)=3` via `U3≅D_(1,1,1)` tightness
+  (qualification Q-05: imported isomorphism; standard `U3` support not tight);
+  validates interpolation, boundary balance rigidity (dagger-order Q-04 fixed),
+  graph reconstruction and non-crossing counts; confirms `M^∞` theory,
+  rooted-t2 strict enlargement, D4/Q8 unitary map (512 entries), OA/AME rank16
+  and uniform QF 20/7, Rule-150 depth separation, and realize-lane GP1–GP7
+  realization/converse and conditional ω>2 logic; Q-06 interval sharpening
+  `[3,3.930872]` recorded.
+- Initial verdict ledger 43 rows = 37 confirmed + 6 confirmed-with-qualification,
+  0 not-confirmed/refuted; nine qualifications Q-01..Q-09 registered and all
+  mathematical target fixes applied (Q-01..Q-08; Q-09 self-reported sibling
+  web_search IDs). Current post-remediation rerun: 63 checks pass, 38 confirmed
+  + 5 confirmed-with-qualification, current citation scan 0 issues, V-62
+  regular provenance staleness resolved (6/6 entries match), no refutations.
+- Current open problems unchanged: Theorem 1.2, actual source `P_E` d=2..24,
+  ω>2, `R~(U3)=3`, quantum-simplex equality, general `n≥3` `M^∞`
+  determination, universal spectral-point separator, CA static-to-causal bridge.
+
+
 ## 7. Open map and next decisive experiments
 
 - **P1 central separation:** the universal statement is already refuted
@@ -574,7 +638,9 @@ balanced/4-party separators, continuum/geodesic extension, local filtering for
   and `P_theta`; still open are the source-Euclidean `P_E` value at `d=2,3`,
   balanced/intrinsic `d=3` `Y_3/U_3`, and a balanced or connected 4+-party
   pair with proved geometric-price difference (the `D_2/U_2` pair uses a
-  locally `GL`-filtered GHZ representative).
+  locally `GL`-filtered GHZ representative; Houlberg v1.1.0 prior records a
+  different non-flat connected balanced four-party isospectral family, so the
+  Bell-lift family here is incremental/rank-only).
 - **P2 actual threshold:** determine exact first `d` with `H_E(Y_d)>H_E(U_d)`
   at unit equilateral placement, including `d=2,3`; improve ordinary-sum bound
   or prove tightness; compute/ bound `H_E(U_3)` exactly inside `[1,3.377]`.
@@ -626,12 +692,13 @@ balanced/4-party separators, continuum/geodesic extension, local filtering for
   kernel-checked theorems + private helpers, no sorry/admit, import
   `Contextual` only, 4 tests, Lake `Round17` target added, 65 jobs total).
 - Final integrated verification: `bash tools/reproduce.sh --quick` →
-  **2,784 passed across 223 test files, 0 failures**; Lake build **65
+  **2,877 passed across 229 test files, 0 failures**; Lake build **65
   jobs** (including `Round17`); manifests verified (**70 Round-16 hashes**,
-  **121 Round-17 hashes** across 16 Round-17 manifests).
-- `claims.tsv`: **3605 integrated claims, 330 Round-17** (263 proved, 25
-  conjectural, 36 independently reproduced, 6 refuted), 18 Round-17 claim
-  files (including higherdim, realize, audit2, source and Lean).
+  **166 Round-17 hashes** across 22 Round-17 manifests).
+- `claims.tsv`: **3671 integrated claims, 396 Round-17** (310 proved, 44
+  independently reproduced, 34 conjectural, 8 refuted), 24 Round-17 claim
+  files (including openai, spectral, regular, fourparty, both new audits,
+  source and Lean).
 - Standalone manuscript: `manuscript_round17.md` (surviving proofs,
   dependencies, counterexamples, reproducible-artifact pointers).
 - All central exact certificates (Fraction/GF(2)/GF(3)/cyclotomic/Lean)

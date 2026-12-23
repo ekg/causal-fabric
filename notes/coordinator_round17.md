@@ -180,3 +180,13 @@ laboratory; complete/correct Round 16 first.
   controlled Bell-lift). Fourparty and research audits launched/merged as
   independent checks; geometric-price separation and source P_E limits remain
   open.
+
+- Independent audits merged and remediated: `round17_fourparty_audit`
+  (follow-up commit 2b9c89b; 10 claims, 16 exact checks 0 failures; all-n
+  family, laminar blindness, D1-D4 resolved, D5 wording fixed, 0 refutations;
+  Houlberg prior caution); `round17_research_audit` (commit 1fc4ec6;
+  14 claims, 63 checks 0 failures; 26/26 artifact refetch, 58 quote windows;
+  nine qualifications applied to target lanes; post-remediation 38 confirmed +
+  5 qualified, current citation/provenance clean, 0 refuted). Final quick:
+  2,877 tests/229 files, Lake 65, 70 R16 + 166 R17 hashes/22 manifests, claims
+  3671 total/396 R17 (310/44/34/8).

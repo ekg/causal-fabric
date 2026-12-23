@@ -471,8 +471,18 @@ and `round17_uncond` (22 tests, 41 checks, CVZ functional separation and
 determination dichotomy), `round17_higherdim` (6 tests, 7 exact checks,
 all-dimensional Conjecture F), `round17_realize` (5 tests, 7 exact checks,
 3-party spectral-point realization/conditional balanced reductions), and
-`round17_audit2` (fresh independent adversarial/spec audit; see report §6). Full exact characteristic polynomials are
-committed for all 14 D4/Q8 cuts. Final verification:
-`bash tools/reproduce.sh --quick` 2,784 tests passed / 223 files, 0
-failures, Lake 65 jobs, 70 Round-16 + 121 Round-17 manifest hashes; claims
-3605 total / 330 Round-17.
+`round17_openai` (15 claims, direct primary-source proof audit),
+`round17_spectral` (11 claims/14 tests, spectral/edge obstructions),
+`round17_regular` (13 claims/19 tests, M^∞/D4Q8 LU/OA/CA),
+`round17_fourparty` (7 claims/8 tests, all-n connected balanced rank family),
+`round17_fourparty_audit` (10 claims/20 tests, 16 exact checks, 0 failures;
+all-n/laminar audit, D1-D4 resolved, D5 wording fixed),
+`round17_research_audit` (14 claims/19 tests, 63 checks, 0 failures; 26/26
+artifact refetch, nine qualifications fixed, post-remediation 38 confirmed +
+5 qualified, 0 refuted), and `round17_audit2` (fresh independent
+adversarial/spec audit; see report §6). Full exact characteristic polynomials
+are committed for all 14 D4/Q8 cuts. Final verification:
+`bash tools/reproduce.sh --quick` 2,877 tests passed / 229 files, 0
+failures, Lake 65 jobs, 70 Round-16 + 166 Round-17 manifest hashes across 22
+manifests; claims 3671 total / 396 Round-17 (310 proved, 44 independently
+reproduced, 34 conjectural, 8 refuted).

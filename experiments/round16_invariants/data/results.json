@@ -1,0 +1,1050 @@
+{
+  "caps": {
+    "fourier_coefficient_table_max_n": 16,
+    "fourier_harmonic_check_max": 11,
+    "note": "bounded exact checks only; no bounded computation proves asymptotic/unbounded statements",
+    "polygon_haversine_exact_arithmetic": "Fraction; Pythagorean polygons (rational edge lengths)",
+    "tensor_local_dim_max": 4,
+    "tensor_party_count": 3
+  },
+  "evidence_conventions": {
+    "exact_arithmetic": "fractions.Fraction for all geometry, Fourier, rank and tensor checks",
+    "external_cited_inputs": "Strassen 1969 / Winograd 1971 rank(M_2)=7 (only used as cited exact rank; the lower bound rank(M_2)>=5 is proved here self-containedly); Behrend/Roth 3-AP-free density only referenced in the source spectral triple bound used as motivation for the conjecture, not as a proved local step",
+    "field": "real R^2 convex geometry; tensor amplitudes and ranks over Q; restriction maps over Q",
+    "floating_point": "none used",
+    "polygon_domain": "Pythagorean convex polygons (rational edge lengths, rational unit edge normals)"
+  },
+  "fourier_abs_cos": {
+    "all_odd_zero": true,
+    "all_positive_even_nonzero": true,
+    "closed_form_even": "I_{2k} = (-1)^(k-1) * 2 / (4k^2 - 1)",
+    "definition": "I_n = int_{-pi/2}^{pi/2} cos(t) cos(n t) dt (cos>=0 on window), exact Fraction",
+    "n_max": 16,
+    "rows": [
+      {
+        "I_n": "2",
+        "n": 0,
+        "nonzero": true,
+        "parity": "even"
+      },
+      {
+        "I_n": "0",
+        "n": 1,
+        "nonzero": false,
+        "parity": "odd"
+      },
+      {
+        "I_n": "2/3",
+        "n": 2,
+        "nonzero": true,
+        "parity": "even"
+      },
+      {
+        "I_n": "0",
+        "n": 3,
+        "nonzero": false,
+        "parity": "odd"
+      },
+      {
+        "I_n": "-2/15",
+        "n": 4,
+        "nonzero": true,
+        "parity": "even"
+      },
+      {
+        "I_n": "0",
+        "n": 5,
+        "nonzero": false,
+        "parity": "odd"
+      },
+      {
+        "I_n": "2/35",
+        "n": 6,
+        "nonzero": true,
+        "parity": "even"
+      },
+      {
+        "I_n": "0",
+        "n": 7,
+        "nonzero": false,
+        "parity": "odd"
+      },
+      {
+        "I_n": "-2/63",
+        "n": 8,
+        "nonzero": true,
+        "parity": "even"
+      },
+      {
+        "I_n": "0",
+        "n": 9,
+        "nonzero": false,
+        "parity": "odd"
+      },
+      {
+        "I_n": "2/99",
+        "n": 10,
+        "nonzero": true,
+        "parity": "even"
+      },
+      {
+        "I_n": "0",
+        "n": 11,
+        "nonzero": false,
+        "parity": "odd"
+      },
+      {
+        "I_n": "-2/143",
+        "n": 12,
+        "nonzero": true,
+        "parity": "even"
+      },
+      {
+        "I_n": "0",
+        "n": 13,
+        "nonzero": false,
+        "parity": "odd"
+      },
+      {
+        "I_n": "2/195",
+        "n": 14,
+        "nonzero": true,
+        "parity": "even"
+      },
+      {
+        "I_n": "0",
+        "n": 15,
+        "nonzero": false,
+        "parity": "odd"
+      },
+      {
+        "I_n": "-2/255",
+        "n": 16,
+        "nonzero": true,
+        "parity": "even"
+      }
+    ]
+  },
+  "geometry_classification": {
+    "all_odd_harmonics_nonzero_up_to_11": true,
+    "atomic_odd_measure_example": {
+      "minkowski_additive": true,
+      "monotonicity_failure_witness": {
+        "body_value": "-3",
+        "inclusion_verified": true,
+        "segment_value": "0",
+        "segment_vertices": [
+          [
+            "-3",
+            "0"
+          ],
+          [
+            "0",
+            "-4"
+          ]
+        ],
+        "statement": "segment inside reflected triangle has F=segment_value > F(body)"
+      },
+      "rectangle_value": "0",
+      "reflected_triangle_value": "-3",
+      "reflection_antisymmetric": true,
+      "segment_value": "0",
+      "translation_invariant": true,
+      "triangle_value": "3",
+      "vectors": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          -1,
+          -1
+        ]
+      ],
+      "zero_vector_sum": true
+    },
+    "f_epsilon_family": {
+      "W_joint_convex_sample": true,
+      "W_triangle": "6",
+      "density": "1/2 + eps*cos(3 theta)",
+      "density_nonnegative_for_abs_eps_le_half": true,
+      "differs_from_W": true,
+      "eps": "1/2",
+      "every_nonzero_eps_in_range_exceeds_W_somewhere": true,
+      "f_eps_triangle": "159/25",
+      "joint_convex_sample": true,
+      "monotone_on_nested_rectangle": true,
+      "monotone_on_nested_triangle": true,
+      "negative_eps_orientation_scan": [
+        {
+          "C3": "18/25",
+          "exceeds_W": false,
+          "f_eps_at_minus_half": "141/25",
+          "orientation": "identity"
+        },
+        {
+          "C3": "-42/125",
+          "exceeds_W": true,
+          "f_eps_at_minus_half": "771/125",
+          "orientation": "rotation_3_4_5"
+        },
+        {
+          "C3": "-18/25",
+          "exceeds_W": true,
+          "f_eps_at_minus_half": "159/25",
+          "orientation": "central_reflection"
+        }
+      ],
+      "orientation_scan": [
+        {
+          "C3": "18/25",
+          "W": "6",
+          "exceeds_W": true,
+          "f_eps_at_half": "159/25",
+          "orientation": "identity"
+        },
+        {
+          "C3": "-42/125",
+          "W": "6",
+          "exceeds_W": false,
+          "f_eps_at_half": "729/125",
+          "orientation": "rotation_3_4_5"
+        },
+        {
+          "C3": "-18/25",
+          "W": "6",
+          "exceeds_W": false,
+          "f_eps_at_half": "141/25",
+          "orientation": "central_reflection"
+        }
+      ],
+      "some_orientation_exceeds_W": true,
+      "some_orientation_exceeds_W_at_minus_half": true
+    },
+    "homogeneity": {
+      "homogeneous": true,
+      "lambda": "3/2",
+      "triangle_C3_scaled_ratio": "3/2"
+    },
+    "mean_width_symmetries": {
+      "positive_homogeneous": true,
+      "reflection_invariant": true,
+      "rotation_invariant": true,
+      "translation_invariant": true
+    },
+    "mean_width_values": {
+      "rectangle_3_4_W": "7",
+      "rectangle_support_integral": "14",
+      "support_integral_equals_2W": true,
+      "triangle_3_4_5_W": "6",
+      "triangle_support_integral": "12"
+    },
+    "minkowski_additivity": {
+      "C3_additive": true,
+      "C5_additive": true,
+      "S3_additive": true,
+      "W_additive": true,
+      "triangle_plus_rotated_triangle": {
+        "C3_sum": "48/125",
+        "S3_sum": "24/125",
+        "additive": true,
+        "both_components_nonzero": true
+      }
+    },
+    "odd_fourier": {
+      "rectangle_C3": "0",
+      "rectangle_C3_nonzero": false,
+      "rectangle_S3": "0",
+      "triangle_C3": "18/25",
+      "triangle_C3_nonzero": true,
+      "triangle_C5": "234/625",
+      "triangle_S3": "-24/25",
+      "triangle_S5": "88/625"
+    },
+    "py_thagorean_check": {
+      "rectangle": true,
+      "triangle": true
+    },
+    "reflection": {
+      "C3_reflected": "-18/25",
+      "W_reflection_invariant": true,
+      "flips_odd_mode": true
+    },
+    "rotation_action": {
+      "C3_rotated": "-42/125",
+      "S3_rotated": "144/125",
+      "action_verified": true,
+      "cos_3alpha": "-117/125",
+      "cos_alpha": "3/5",
+      "sin_3alpha": "44/125",
+      "sin_alpha": "4/5"
+    },
+    "segment_law": {
+      "W_equals_length": true,
+      "all_odd_fourier_zero": true,
+      "segment_C3": "0",
+      "segment_C5": "0",
+      "segment_S3": "0",
+      "segment_length_W": "5"
+    },
+    "translation_invariance": {
+      "rectangle_C3_preserved": true,
+      "translation": [
+        "2",
+        "-3"
+      ],
+      "triangle_C3_preserved": true
+    },
+    "triangle_odd_harmonics": [
+      {
+        "C_m": "18/25",
+        "S_m": "-24/25",
+        "m": 3,
+        "nonzero_pair": true
+      },
+      {
+        "C_m": "234/625",
+        "S_m": "88/625",
+        "m": 5,
+        "nonzero_pair": true
+      },
+      {
+        "C_m": "1638/15625",
+        "S_m": "616/15625",
+        "m": 7,
+        "nonzero_pair": true
+      },
+      {
+        "C_m": "-9954/1953125",
+        "S_m": "130872/1953125",
+        "m": 9,
+        "nonzero_pair": true
+      },
+      {
+        "C_m": "203346/48828125",
+        "S_m": "-2673528/48828125",
+        "m": 11,
+        "nonzero_pair": true
+      }
+    ]
+  },
+  "lane": "round16_invariants",
+  "owner": "round16-invariants",
+  "provenance_sha256": {
+    "BRIEF.md": "6ee0077e227e526eba3e3e87f60f451af7ec231f709e88b515d03000f7bc4b5f",
+    "LANE_BOARD_ROUND16.md": "b7648ab73af5f08c8537990fd259787560397613329f1e41b2c95bc3e7f40ef3",
+    "ROUND16_BRIEF.md": "275398f48828ac84a62ff0148344c60368195f508213ab8607a32fdef562b5fc",
+    "experiments/round16_arithmetic_geom/claims.tsv": "34170dbf103b99344cdc35ef5c567c7986d4357002e007c5cf06c8b2d1883437",
+    "experiments/round16_arithmetic_geom/notes.md": "79e5f91f29ad89a82d6d1124bcc49306871e67333b5808092fee768238529569",
+    "experiments/round16_euclidean_chart/claims.tsv": "90e680be439b470f2c3e78d894dc4c526857674b0695a0c602f6fba37b1bb7a3",
+    "experiments/round16_euclidean_chart/notes.md": "c8dff4eaebd0d0219ba6931b9b3bef94de2a6bd1a11647b153e28c35aef9401d",
+    "experiments/round16_tensor_foundations/claims.tsv": "d3fd42161cc15b66c08d56041c4857485756c011b2f371f01b5f848f0cf4d650",
+    "experiments/round16_tensor_foundations/notes.md": "9c0680f7c8fc3c049ffbcd46b66b3f0d49bb2de435ee7c6b0e01c8485a5cfe0e",
+    "sources.md": "38b9763cbda2d4e16c48ffd7c171ebf588769414a878ab5f65f1450b37dc54ec",
+    "sources/round16_findings.md": "baa203ac2e7e6c2c94df4659f616e0316a0999e634e55e63d2e678bfe307425e"
+  },
+  "restriction_obstructions": {
+    "concise_rank2_rigidity": {
+      "flattening_ranks": [
+        2,
+        2,
+        2
+      ],
+      "image_equals_delta2": true,
+      "maps_A": [
+        [
+          "1",
+          "-1"
+        ],
+        [
+          "0",
+          "1"
+        ]
+      ],
+      "maps_B": [
+        [
+          "-1",
+          "1"
+        ],
+        [
+          "1",
+          "0"
+        ]
+      ],
+      "maps_C": [
+        [
+          "-1/5",
+          "3/5"
+        ],
+        [
+          "2/5",
+          "-1/5"
+        ]
+      ],
+      "tensor_entries": {
+        "000": "3",
+        "001": "1",
+        "010": "4",
+        "011": "3",
+        "100": "3",
+        "101": "1",
+        "110": "3",
+        "111": "1"
+      }
+    },
+    "m2_block_structure": {
+      "all_sample_ranks_even": true,
+      "all_slices_block_diagonal_two_equal_blocks": true,
+      "checks": [
+        {
+          "block": [
+            [
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ],
+          "blocks_equal": true,
+          "outside_block_zero": true,
+          "slice": 0
+        },
+        {
+          "block": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "0"
+            ]
+          ],
+          "blocks_equal": true,
+          "outside_block_zero": true,
+          "slice": 1
+        },
+        {
+          "block": [
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ],
+          "blocks_equal": true,
+          "outside_block_zero": true,
+          "slice": 2
+        },
+        {
+          "block": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ],
+          "blocks_equal": true,
+          "outside_block_zero": true,
+          "slice": 3
+        }
+      ],
+      "conclusion": "S_A(M_2) contains no rank-one matrix; rank(M_2) > 4",
+      "no_rank_one_slice": true,
+      "sample_slice_ranks": [
+        {
+          "even": true,
+          "lambda": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "rank": 0
+        },
+        {
+          "even": true,
+          "lambda": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "rank": 2
+        },
+        {
+          "even": true,
+          "lambda": [
+            1,
+            2,
+            0,
+            0
+          ],
+          "rank": 2
+        },
+        {
+          "even": true,
+          "lambda": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "rank": 4
+        }
+      ]
+    },
+    "m2_slice_space": {
+      "basis_slices": [
+        [
+          [
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        ],
+        [
+          [
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1",
+            "0"
+          ]
+        ],
+        [
+          [
+            "0",
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        ],
+        [
+          [
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "1"
+          ]
+        ]
+      ],
+      "party": "A|BC",
+      "party_A_flattening_rank": 4,
+      "slice_count": 4,
+      "slice_space_dimension": 4
+    },
+    "obstructions": {
+      "M2_not_restriction_of_Delta_4": {
+        "local_entropies_bits": [
+          2,
+          2,
+          2
+        ],
+        "normalized_flat_spectrum": "1/4 on every party cut for both",
+        "party_cut_grams_flat": true,
+        "party_cut_profiles_equal": true,
+        "party_cut_ranks": [
+          4,
+          4,
+          4
+        ],
+        "reason": "rank(M_2)>=5 > 4=rank(Delta_4); rank monotone under restriction"
+      },
+      "W_not_restriction_of_GHZ": {
+        "party_cut_profiles_equal": true,
+        "party_cut_ranks": [
+          2,
+          2,
+          2
+        ],
+        "reason": "rank(W)=3 > 2=rank(GHZ); rank is monotone under local restriction maps",
+        "spectra_differ": true
+      },
+      "profile_invariant_incompleteness": {
+        "statement": "If I(T)=g(party-cut flattening rank tuple) and I is restriction-monotone, then I(M_2)<=I(Delta_4) holds while M_2 is not a restriction of Delta_4; hence no such I is a complete invariant of the restriction preorder. Even full party-cut spectra cannot fix this: Delta_4 and M_2 have identical flat normalized party-cut spectra 1/4 and local entropies (2,2,2).",
+        "witness_restriction_fails": "M_2 \not<= Delta_4 by rank lower bound 5 > 4",
+        "witness_spectra_equal": true
+      }
+    },
+    "rank_facts": {
+      "Delta_4_rank": {
+        "certificate": "flattening rank 4 + explicit 4 rank-1 terms",
+        "value": 4
+      },
+      "GHZ_rank": {
+        "certificate": "flattening rank 2 + explicit 2 rank-1 terms",
+        "value": 2
+      },
+      "M_2_rank_lower_bound": {
+        "at_least": 5,
+        "certificate": "flattening rank 4; slice space {diag(Lambda,Lambda)} has no rank-1 matrix",
+        "exact_rank_cited": 7,
+        "exact_rank_source": "Strassen 1969 upper, Winograd 1971 lower (classical; see sources.md)"
+      },
+      "W_rank": {
+        "certificate": "explicit 3 terms + slice-space rank>2 obstruction",
+        "value": 3
+      }
+    },
+    "tensors": {
+      "Delta_4": {
+        "dims": [
+          4,
+          4,
+          4
+        ],
+        "party_cut_gram_diagonals": [
+          [
+            "1",
+            "1",
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "1",
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "1",
+            "1",
+            "1"
+          ]
+        ],
+        "party_cut_gram_scalar_identities": [
+          true,
+          true,
+          true
+        ],
+        "party_cut_ranks": [
+          4,
+          4,
+          4
+        ],
+        "profile": {
+          "cuts": [
+            {
+              "cut": "A|BC",
+              "flattening_rank": 4,
+              "gram_diagonal": [
+                "1",
+                "1",
+                "1",
+                "1"
+              ],
+              "gram_is_scalar_identity": true,
+              "gram_scalar_identity_value": "1",
+              "party": 0
+            },
+            {
+              "cut": "B|AC",
+              "flattening_rank": 4,
+              "gram_diagonal": [
+                "1",
+                "1",
+                "1",
+                "1"
+              ],
+              "gram_is_scalar_identity": true,
+              "gram_scalar_identity_value": "1",
+              "party": 1
+            },
+            {
+              "cut": "C|AB",
+              "flattening_rank": 4,
+              "gram_diagonal": [
+                "1",
+                "1",
+                "1",
+                "1"
+              ],
+              "gram_is_scalar_identity": true,
+              "gram_scalar_identity_value": "1",
+              "party": 2
+            }
+          ]
+        }
+      },
+      "GHZ_Delta_2": {
+        "dims": [
+          2,
+          2,
+          2
+        ],
+        "party_cut_gram_diagonals": [
+          [
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "1"
+          ]
+        ],
+        "party_cut_gram_scalar_identities": [
+          true,
+          true,
+          true
+        ],
+        "party_cut_ranks": [
+          2,
+          2,
+          2
+        ],
+        "profile": {
+          "cuts": [
+            {
+              "cut": "A|BC",
+              "flattening_rank": 2,
+              "gram_diagonal": [
+                "1",
+                "1"
+              ],
+              "gram_is_scalar_identity": true,
+              "gram_scalar_identity_value": "1",
+              "party": 0
+            },
+            {
+              "cut": "B|AC",
+              "flattening_rank": 2,
+              "gram_diagonal": [
+                "1",
+                "1"
+              ],
+              "gram_is_scalar_identity": true,
+              "gram_scalar_identity_value": "1",
+              "party": 1
+            },
+            {
+              "cut": "C|AB",
+              "flattening_rank": 2,
+              "gram_diagonal": [
+                "1",
+                "1"
+              ],
+              "gram_is_scalar_identity": true,
+              "gram_scalar_identity_value": "1",
+              "party": 2
+            }
+          ]
+        }
+      },
+      "M_2_triangle": {
+        "dims": [
+          4,
+          4,
+          4
+        ],
+        "party_cut_gram_diagonals": [
+          [
+            "2",
+            "2",
+            "2",
+            "2"
+          ],
+          [
+            "2",
+            "2",
+            "2",
+            "2"
+          ],
+          [
+            "2",
+            "2",
+            "2",
+            "2"
+          ]
+        ],
+        "party_cut_gram_scalar_identities": [
+          true,
+          true,
+          true
+        ],
+        "party_cut_ranks": [
+          4,
+          4,
+          4
+        ],
+        "profile": {
+          "cuts": [
+            {
+              "cut": "A|BC",
+              "flattening_rank": 4,
+              "gram_diagonal": [
+                "2",
+                "2",
+                "2",
+                "2"
+              ],
+              "gram_is_scalar_identity": true,
+              "gram_scalar_identity_value": "2",
+              "party": 0
+            },
+            {
+              "cut": "B|AC",
+              "flattening_rank": 4,
+              "gram_diagonal": [
+                "2",
+                "2",
+                "2",
+                "2"
+              ],
+              "gram_is_scalar_identity": true,
+              "gram_scalar_identity_value": "2",
+              "party": 1
+            },
+            {
+              "cut": "C|AB",
+              "flattening_rank": 4,
+              "gram_diagonal": [
+                "2",
+                "2",
+                "2",
+                "2"
+              ],
+              "gram_is_scalar_identity": true,
+              "gram_scalar_identity_value": "2",
+              "party": 2
+            }
+          ]
+        }
+      },
+      "W_state": {
+        "dims": [
+          2,
+          2,
+          2
+        ],
+        "party_cut_gram_diagonals": [
+          [
+            "2",
+            "1"
+          ],
+          [
+            "2",
+            "1"
+          ],
+          [
+            "2",
+            "1"
+          ]
+        ],
+        "party_cut_gram_scalar_identities": [
+          false,
+          false,
+          false
+        ],
+        "party_cut_ranks": [
+          2,
+          2,
+          2
+        ],
+        "profile": {
+          "cuts": [
+            {
+              "cut": "A|BC",
+              "flattening_rank": 2,
+              "gram_diagonal": [
+                "2",
+                "1"
+              ],
+              "gram_is_scalar_identity": false,
+              "gram_scalar_identity_value": null,
+              "party": 0
+            },
+            {
+              "cut": "B|AC",
+              "flattening_rank": 2,
+              "gram_diagonal": [
+                "2",
+                "1"
+              ],
+              "gram_is_scalar_identity": false,
+              "gram_scalar_identity_value": null,
+              "party": 1
+            },
+            {
+              "cut": "C|AB",
+              "flattening_rank": 2,
+              "gram_diagonal": [
+                "2",
+                "1"
+              ],
+              "gram_is_scalar_identity": false,
+              "gram_scalar_identity_value": null,
+              "party": 2
+            }
+          ]
+        }
+      }
+    },
+    "w_slice_space": {
+      "basis_slices": [
+        [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "0"
+          ]
+        ],
+        [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ]
+      ],
+      "determinant_quadratic_form": {
+        "c_l0_l1": "0",
+        "c_l0_sq": "-1",
+        "c_l1_sq": "0",
+        "discriminant": "0",
+        "is_square_of_linear_form": true
+      },
+      "party": "A|BC",
+      "party_A_flattening_rank": 2,
+      "rank_one_locus_dimension": 1,
+      "rank_one_locus_spans_space_dim2": false,
+      "slice_count": 2,
+      "slice_space_dimension": 2
+    }
+  },
+  "round": 16,
+  "theorem_statements": {
+    "Conjecture_F_triple_bound_excludes_odd_modes": {
+      "label": "conjectural",
+      "statement": "Among monotone Minkowski-additive translation-invariant segment-matching functionals f on planar convex bodies, the universal spectral-space triple upper bound f({a,b,c}) <= (|a-b|+|b-c|+|c-a|)/2 = W_2({a,b,c}) for every triple and every placement forces f=W_2. Equivalently, the only Minkowski-additive marginal of the Euclidean tensor price family that can be realized by a spectral price on a Euclidean chart is the normalized mean width. Proof progress: f=W_2+L_nu with nu odd zero-barycentre; if the bound holds for all rotations of all triangles then the rotation average forces int h_T dnu=0 for all triangles T; reducing to nu=0 requires nonvanishing of every odd triangle harmonic, verified exactly on the 3-4-5 triangle for m=3,5,7,9,11.",
+      "status_detail": "evidence: exact violation of the triple bound by every nonzero Fourier-3 mode on some orientation; reduction to a single Fourier nonvanishing/density lemma"
+    },
+    "Corollary_reflection_uniqueness": {
+      "label": "proved",
+      "label_note": "proved; no monotonicity needed for the symmetry argument",
+      "statement": "Within the class of Theorem A (even allowing signed mu), f is invariant under central reflection K -> -K (equivalently invariant under rotation by pi) if and only if mu is even. Combined with mu_e=(1/2)dtheta this gives mu=(1/2)dtheta, hence f=W_2. The same conclusion follows from rotation invariance. Therefore the unique reflection/rotation invariant Minkowski-additive continuous homogeneous functional with the segment law is the normalized mean width W_2."
+    },
+    "Lemma_E_slice_rank_lower_bounds": {
+      "label": "proved",
+      "quantifiers": "exact over Q; rank over any field for the block/slice argument",
+      "statement": "Let S_A(T) = {(alpha tensor Id) T : alpha in A*} be the party-A slice space of a 3-party tensor T, with dim S_A(T)=r_A(T). If rank(T) <= r_A(T), then S_A(T) is spanned by r_A(T) rank-one matrices lying in S_A(T). Consequently if S_A(T) has no spanning set of rank-one elements inside S_A(T), then rank(T) > r_A(T). Applying this: (a) W-state slice space has dim 2 and its determinant quadratic form is -lambda_0^2 (a square), so its rank-one locus is one line; hence rank(W) >= 3 (and >=3 from the explicit 3 terms gives rank 3); (b) every party-A slice of M_2 is blockdiag(Lambda,Lambda), so all slice ranks are even (0,2,4) and S_A(M_2) has no rank-one matrix; hence rank(M_2) >= 5 (exact classical rank 7 is cited from Strassen 1969 / Winograd 1971)."
+    },
+    "Theorem_A_classification": {
+      "caps": "exact finite verification on rational Pythagorean polygons for identities; representation proof uses Riesz representation and Fourier density (unbounded statement, not certified by finite computation)",
+      "field": "real plane R^2 convex bodies (finite Euclidean chart)",
+      "label": "proved",
+      "quantifiers": "for all nonempty compact convex K in R^2 and all f satisfying the listed axioms",
+      "statement": "Let f be a real-valued functional on nonempty compact convex subsets of R^2 satisfying: (A1) translation invariance; (A2) Minkowski additivity f(K+L)=f(K)+f(L); (A6) inclusion monotonicity (which implies Hausdorff continuity (A3) and positive homogeneity (A4) in degree 1); and (A5) segment law f([x,y])=|x-y|. (Equivalently one may assume (A1),(A2),(A5) plus a Lipschitz/Hausdorff-continuous homogeneous extension to the support-function span; the monotone form is the one used for the conjecture refutation.) Then there exists a unique signed Radon measure mu on S^1 with zero barycentre int u dmu(u)=0 such that f(K)=int h_K(u) dmu(u) for every compact convex K. Conversely every such measure defines such an f. The even part mu_e=(mu+mu_neg)/2 is forced to be (1/2) dtheta (uniform), so f = W_2 + L_nu with W_2 the normalized mean width (half perimeter) and nu=mu_o an odd signed measure with zero barycentre. Inclusion monotonicity of f is equivalent to mu >= 0."
+    },
+    "Theorem_B_refutation_of_A3_conjecture": {
+      "label": "refuted",
+      "quantifiers": "for all real eps in [-1/2,1/2]; explicit rational exact witness at eps=1/2",
+      "statement": "The A3 open-question conjecture that joint convexity + monotonicity + translation invariance + homogeneity + pair values + Minkowski additivity force W_2 is false. For every real eps with 0 < |eps| <= 1/2, mu_eps = (1/2 + eps cos(3 theta)) dtheta is a positive measure with zero barycentre, so f_eps(K)=int h_K dmu_eps = W_2(K) + eps int h_K cos(3 theta) dtheta satisfies all those axioms (translation invariance, Minkowski additivity, positive homogeneity, inclusion monotonicity, joint convexity in the site coordinates, segment law) and differs from W_2. On the 3-4-5 rational triangle T = conv{(0,0),(3,0),(0,4)} one has W_2(T)=6 and int h_T cos(3 theta)dtheta=18/25, so f_{1/2}(T)=159/25 != 6."
+    },
+    "Theorem_C_fourier_classification": {
+      "label": "proved",
+      "quantifiers": "all k>=1; exact rational closed form; finite table verified for n<=16",
+      "statement": "The even Fourier coefficients of |cos theta| are nonzero for every positive even harmonic: I_{2k} = int_{-pi/2}^{pi/2} cos(t) cos(2k t) dt = (-1)^{k-1} 2/(4k^2-1) != 0 for all k>=1, and I_n=0 for odd n. Hence the cosine transform mu_e -> [v -> int |u.v| dmu_e(u)] is injective on finite even signed measures, forcing mu_e=(1/2)dtheta from the segment law."
+    },
+    "Theorem_D_restriction_profile_obstruction": {
+      "label": "proved",
+      "quantifiers": "over Q (amplitude field) for explicit witnesses; rank inequality general over any field",
+      "statement": "(i) Decomposable/concise rank-profile rigidity: for a k-party tensor T over a field, T is restriction-equivalent to the diagonal Delta_r iff R(T)=Q(T)=r iff R(T)=r and every party-cut flattening rank equals r. (ii) Party-cut flattening ranks do not determine the restriction preorder: W-state and GHZ both have party-cut ranks (2,2,2), but rank(W)=3 > 2=rank(GHZ), so W is not a restriction of GHZ. (iii) Even full party-cut spectra/entropies do not determine the restriction preorder: Delta_4 and the M_2 matrix-multiplication triangle have identical party-cut flattening ranks (4,4,4), identical flat normalized party-cut spectra (1/4) and identical local entropies (2,2,2) bits, yet rank(M_2) >= 5 > 4 = rank(Delta_4), so M_2 is not a restriction of Delta_4. Consequently no restriction-monotone function of the party-cut rank tuple or party-cut spectrum can be a complete invariant of the restriction preorder."
+    }
+  }
+}

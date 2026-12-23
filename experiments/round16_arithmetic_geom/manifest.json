@@ -1,0 +1,126 @@
+{
+ "check_count": 230,
+ "check_failures": 0,
+ "claim_count": 15,
+ "claim_file": "claims.tsv",
+ "command": "python3 -m experiments.round16_arithmetic_geom.run_all",
+ "evidence_type": "exact integer/Fraction/F_p/complex-rational arithmetic, exact Smith normal form, exact planar rational geometry, finite exhaustive scans; no floating point, no randomness, no wall clock",
+ "lane": "round16_arithmetic_geom",
+ "missing_source_files": [],
+ "owner": "round16-arithmetic-geom",
+ "parameters": {
+  "coppersmith_winograd": {
+   "gap_threshold_scan_d_max": 64,
+   "rank_rows_d_max": 8
+  },
+  "eca_snf_atlas": {
+   "cuts": "all nontrivial leg bipartitions (31 for N=3, 127 for N=4)",
+   "matrices_scanned": 56320,
+   "party_cut_checks_N6_t2_rules": [
+    90,
+    102,
+    170,
+    30,
+    110
+   ],
+   "ring_N_steps": [
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     1
+    ]
+   ],
+   "rules": "all 256 ECA rules"
+  },
+  "group_average": {
+   "d": 2
+  },
+  "place_dependent_rank": {
+   "max_prime_rank1_enumeration": 11,
+   "primes_exhaustive_rank_le_2": [
+    2,
+    3,
+    5,
+    7,
+    11
+   ],
+   "quadratic_d_values": [
+    -1,
+    2,
+    3
+   ],
+   "rank1_enumeration_complete": true
+  },
+  "product_formula": {
+   "Q_examples": 5,
+   "Zi_examples": 6,
+   "function_field_examples": 6
+  },
+  "smith_adelic_matrices": {
+   "lambda_values": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "matrices": 10
+  },
+  "theorem61_example": {
+   "m_max": 4
+  }
+ },
+ "primary_sources": {
+  "adelic_comparison_hodge_antecedent": {
+   "bytes": 864284,
+   "lines": 16844,
+   "sha256": "d64a5cd89ef50873c2619a3e85d5bc05fe3cc1f5b1ad7ab1a95e39b751949f9c",
+   "url": "https://raw.githubusercontent.com/openai/math/main/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/build/main.tex"
+  },
+  "arithmetic_tensor_geometry": {
+   "bytes": 428909,
+   "lines": 8156,
+   "sha256": "e2535996d9b9d318fd527f56fff8e0480a20027220c37a196bc02f98a44dee23",
+   "url": "https://raw.githubusercontent.com/openai/math/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex"
+  },
+  "lean_scope_382": {
+   "note": "Comparator statements do not cover the papers' general tensor bounds or adelic comparison of Hodge filtrations.",
+   "url": "https://raw.githubusercontent.com/openai/math/main/lean/docs/382.md"
+  },
+  "lean_scope_385": {
+   "note": "Formalization does not cover the main results of the simultaneous adelic comparison paper.",
+   "url": "https://raw.githubusercontent.com/openai/math/main/lean/docs/385.md"
+  },
+  "simultaneous_adelic_comparison": {
+   "bytes": 571409,
+   "lines": 12281,
+   "sha256": "78ff160248ae96732f1a6a4c3867ff9fd77dc1ef1d1c607d367c2d4595332d98",
+   "url": "https://raw.githubusercontent.com/openai/math/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex"
+  }
+ },
+ "results_bytes": 62092,
+ "results_file": "data/results.json",
+ "results_sha256": "d892599ad78f1793729d57606146477717c211b80459c309a90e5541ae86d58c",
+ "round": 16,
+ "source_sha256": {
+  "experiments/round16_arithmetic_geom/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "experiments/round16_arithmetic_geom/claims.tsv": "34170dbf103b99344cdc35ef5c567c7986d4357002e007c5cf06c8b2d1883437",
+  "experiments/round16_arithmetic_geom/core.py": "c37a203e387b9f530c1d7bd2c97b7d2b5bb181b0fe5e9aaf4660115637d5c6de",
+  "experiments/round16_arithmetic_geom/notes.md": "79e5f91f29ad89a82d6d1124bcc49306871e67333b5808092fee768238529569",
+  "experiments/round16_arithmetic_geom/run_all.py": "a75f4a8afe9b0595654bd69370b7e45f54aa5609627998ad28c628b96a0ab8b5",
+  "tests/test_round16_arithmetic_geom.py": "626e21b28840b42ec165d0066cdae6c347842cf6cf0b82dca69ade7d5cf65179"
+ },
+ "stage": "A",
+ "test_command": "python3 -m pytest -q tests/test_round16_arithmetic_geom.py",
+ "theorem_count": 30
+}

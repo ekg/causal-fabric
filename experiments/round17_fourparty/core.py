@@ -351,6 +351,18 @@ def build_all() -> Dict[str, Any]:
           {"rows_m1_m2_m3": family_rows,
            "symbolic_all_m": "T1_m=M2(A1,B,C)⊗Bell(A2,D1)⊗...⊗Bell(A_{m+1},D_m) grouped A; T2_m=Delta4⊗same Bells; all cuts flat with rank formula rank_seed(S)*2^{# Bell cuts}; for all m>=1, R(T2_m)=4*2^m, R(T1_m)>=4*2^m+1; local dims [4*2^m,4,4,2,...]."})
 
+    # Laminar quantum-functional blindness on the flat family.
+    # Both T1_m and T2_m lie in T_lq: T1_m is a graph tensor (Bolero et al.
+    # Prop. 4.12/4.6 graph-tensor inclusion), T2_m is a Kronecker product of
+    # embeddings of unit tensors U_4^3 and U_2^2 (Botero et al. Thm 4.6,
+    # Prop 4.2 semiring closure). For any laminar theta, the upper/lower
+    # quantum functionals on a flat tensor equal M^theta=sum theta_b log R_b;
+    # since all cut ranks match between T1_m,T2_m, every such laminar point
+    # (and every universal extension from T_lq) has equal values on both.
+    check("laminar_quantum_functionals_blind_flat_T1_T2",
+          matched and all(c["flat"] for c in all_cuts1 + all_cuts2),
+          {"reason": "Every cut is flat with equal rank, so E^theta=M^theta=sum theta_b log rank_b on both tensors; Botero et al. T_lq points F^theta=F_theta therefore agree; universal extensions from T_lq agree. T1 is a graph tensor and T2 is a product of embedded unit tensors (Delta4, Bell) in T_lq.",
+           "scope": "This does not rule out exotic universal spectral points outside T_lq; geometric-price separation remains open."})
     failures = [c for c in checks if not c["ok"]]
     return {
         "lane": "round17_fourparty",

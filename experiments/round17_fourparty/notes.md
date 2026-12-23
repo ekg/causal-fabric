@@ -85,6 +85,24 @@ nonzero spectra are exactly flat `1/rank` with multiplicity `rank`, and zeros
 
 Connectivity follows immediately from all cut ranks >1.
 
+## Laminar quantum-functional blindness
+
+Both `T1_m` and `T2_m` lie in the laminar-quantum-robust sub-semiring
+`T_lq` of Botero et al.: `T1_m` is a graph tensor (triangle with `m` pendant
+Bell edges; Botero et al. inclusion of graph tensors in `T_lq`), while
+`T2_m` is the Kronecker product in the `n`-party semiring of embeddings of
+the unit tensors `U_4^3` (`Delta_4`) and `U_2^2` (`Bell`), and `T_lq` is a
+sub-semiring containing all embedded unit tensors (Botero et al. Def. 4.1,
+Prop. 4.2, Thm. 4.6 and graph-tensor inclusion). For every laminar weighting
+`theta`, the upper quantum functional satisfies
+`E^theta(T) <= M^theta(T) = sum_b theta_b log_2 R_b(T)` and the lower
+functional `E_theta(T) >= H_theta(T)`; when every cut of `T` is flat (maximal
+entropy for every cut rank), `H_theta(T)=M^theta(T)`, so equality holds and
+`F_theta(T)=F^theta(T)=prod_b R_b(T)^{theta_b}`. Since all cut ranks of
+`T1_m` and `T2_m` match, every laminar quantum functional on `T_lq`, and
+every universal extension obtained from it, is blind on the family. This does
+not exclude exotic points outside `T_lq`; no such separator is constructed.
+
 ## Exact ranks
 
 **T2:** eight support terms give `R(T2)<=8`. The `A|BCD` flattening is a

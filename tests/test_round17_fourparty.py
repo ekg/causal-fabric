@@ -36,7 +36,7 @@ def test_claims_schema_and_count():
     rows = [line.split("\t") for line in lines]
     assert rows[0] == ["id", "claim", "status", "evidence", "source",
                        "assumptions", "strongest_objection", "owner", "round"]
-    assert len(rows) - 1 == 6
+    assert len(rows) - 1 == 7
     for r in rows[1:]:
         assert len(r) == 9, r[0]
         assert r[7] == "round17-fourparty"

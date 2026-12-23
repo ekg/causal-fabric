@@ -1,0 +1,2103 @@
+{
+  "catalog_and_k4_route": {
+    "D4_Q8_group_data": {
+      "D4_axioms": {
+        "associative": true,
+        "identity": true,
+        "inverses": true,
+        "ok": true
+      },
+      "D4_mask5_flatness": {
+        "flat": false,
+        "lambda": "128/5",
+        "mask": 5,
+        "method": "exact_G2_eq_lambdaG",
+        "rank": 20
+      },
+      "D4_profile": [
+        8,
+        8,
+        20,
+        8,
+        8,
+        8,
+        8
+      ],
+      "Q8_axioms": {
+        "associative": true,
+        "identity": true,
+        "inverses": true,
+        "ok": true
+      },
+      "Q8_mask5_flatness": {
+        "flat": false,
+        "lambda": "128/5",
+        "mask": 5,
+        "method": "exact_G2_eq_lambdaG",
+        "rank": 20
+      },
+      "Q8_profile": [
+        8,
+        8,
+        20,
+        8,
+        8,
+        8,
+        8
+      ]
+    },
+    "catalog": {
+      "D4": {
+        "balanced": true,
+        "dims": [
+          8,
+          8,
+          8,
+          8
+        ],
+        "endpoints": {
+          "Delta": "[8, 20]",
+          "Q": "6 or 7 (committed k4)",
+          "Q_tilde": "8",
+          "R_tilde": "20"
+        },
+        "flatness": [
+          true,
+          true,
+          false,
+          true,
+          true,
+          true,
+          true
+        ],
+        "flattening_ranks": [
+          8,
+          8,
+          20,
+          8,
+          8,
+          8,
+          8
+        ],
+        "note": "order-8 group tensor; mask 5 non-flat exact",
+        "status": "independently reproduced/cited",
+        "support": 512
+      },
+      "Delta4": {
+        "balanced": true,
+        "dims": [
+          4,
+          4,
+          4
+        ],
+        "endpoints": {
+          "Delta": "[4, 4]",
+          "Q": "4",
+          "Q_tilde": "4",
+          "R": "4",
+          "R_tilde": "4"
+        },
+        "flatness": [
+          true,
+          true,
+          true
+        ],
+        "flattening_ranks": [
+          4,
+          4,
+          4
+        ],
+        "note": "3-party unit tensor <4>_3",
+        "status": "proved",
+        "support": 4
+      },
+      "Delta4_padded_k4": {
+        "balanced": true,
+        "dims": [
+          4,
+          4,
+          4,
+          1
+        ],
+        "endpoints": {
+          "Delta": "[4, 4]",
+          "Q_tilde": "4",
+          "R_tilde": "4"
+        },
+        "flatness": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "flattening_ranks": [
+          4,
+          4,
+          4,
+          1,
+          4,
+          4,
+          4
+        ],
+        "note": "4-party padding Delta_4 tensor <1>",
+        "status": "proved",
+        "support": 4
+      },
+      "K4": {
+        "balanced": true,
+        "dims": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "endpoints": {
+          "Delta": "[4, 16]",
+          "Q": "2 (committed k4)",
+          "Q_tilde": "4",
+          "R": "16",
+          "R_tilde": "16"
+        },
+        "flatness": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "flattening_ranks": [
+          4,
+          4,
+          16,
+          4,
+          4,
+          4,
+          4
+        ],
+        "note": "T_2(C_4); graph-tensor exact endpoints",
+        "status": "proved/cited",
+        "support": 16
+      },
+      "M2": {
+        "balanced": true,
+        "dims": [
+          4,
+          4,
+          4
+        ],
+        "endpoints": {
+          "Delta": "[4, 2^omega]",
+          "Q": "2 exact (own)",
+          "Q_tilde": "4 exact",
+          "R": "7 exact",
+          "R_tilde": "2^omega",
+          "border_R": "7 exact",
+          "border_subrank": "3 cited KMZ20"
+        },
+        "flatness": [
+          true,
+          true,
+          true
+        ],
+        "flattening_ranks": [
+          4,
+          4,
+          4
+        ],
+        "note": "T_2(C_3); Q=2 < Qbar=3 < Q~=4",
+        "status": "proved/cited",
+        "support": 8
+      },
+      "M2_padded_k4": {
+        "balanced": true,
+        "dims": [
+          4,
+          4,
+          4,
+          1
+        ],
+        "endpoints": {
+          "Delta": "[4, 2^omega]",
+          "Q_tilde": "4",
+          "R_tilde": "2^omega"
+        },
+        "flatness": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "flattening_ranks": [
+          4,
+          4,
+          4,
+          1,
+          4,
+          4,
+          4
+        ],
+        "note": "4-party padding M_2 tensor <1>; matched with Delta4_padded_k4",
+        "status": "proved",
+        "support": 8
+      },
+      "OA_minus": {
+        "balanced": true,
+        "dims": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "endpoints": {
+          "Delta": "[3, 4] x [16, 16]",
+          "Q": "3",
+          "Q_tilde": "[3, 4]",
+          "R_tilde": "16"
+        },
+        "flatness": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "flattening_ranks": [
+          4,
+          16,
+          16,
+          4,
+          16,
+          4,
+          4
+        ],
+        "note": "GF(4) OA support with -1 at 0000; matched with OA_plus",
+        "status": "independently reproduced/cited",
+        "support": 16
+      },
+      "OA_plus": {
+        "balanced": true,
+        "dims": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "endpoints": {
+          "Delta": "[3, 4] x [16, 16]",
+          "Q": "3",
+          "Q_tilde": "[3, 4]",
+          "R_tilde": "16"
+        },
+        "flatness": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "flattening_ranks": [
+          4,
+          16,
+          16,
+          4,
+          16,
+          4,
+          4
+        ],
+        "note": "GF(4) OA support; all cuts flat",
+        "status": "independently reproduced/cited",
+        "support": 16
+      },
+      "Q8": {
+        "balanced": true,
+        "dims": [
+          8,
+          8,
+          8,
+          8
+        ],
+        "endpoints": {
+          "Delta": "[8, 20]",
+          "Q": "6 or 7 (committed k4)",
+          "Q_tilde": "8",
+          "R_tilde": "20"
+        },
+        "flatness": [
+          true,
+          true,
+          false,
+          true,
+          true,
+          true,
+          true
+        ],
+        "flattening_ranks": [
+          8,
+          8,
+          20,
+          8,
+          8,
+          8,
+          8
+        ],
+        "note": "order-8 group tensor; mask 5 non-flat exact",
+        "status": "independently reproduced/cited",
+        "support": 512
+      },
+      "T_pauli": {
+        "balanced": true,
+        "dims": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "endpoints": {
+          "Delta": "[sqrt(5), 4] x [16, 16]",
+          "Q": "[2, 3]",
+          "Q_tilde": "[sqrt(5), 4]",
+          "R_tilde": "16"
+        },
+        "flatness": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "flattening_ranks": [
+          4,
+          4,
+          16,
+          4,
+          16,
+          4,
+          4
+        ],
+        "note": "twisted cocycle signs; same profile as T_trivial",
+        "status": "independently reproduced/cited",
+        "support": 16
+      },
+      "T_trivial": {
+        "balanced": true,
+        "dims": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "endpoints": {
+          "Delta": "[sqrt(5), 4] x [16, 16]",
+          "Q": "2",
+          "Q_tilde": "[sqrt(5), 4]",
+          "R_tilde": "16"
+        },
+        "flatness": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "flattening_ranks": [
+          4,
+          4,
+          16,
+          4,
+          16,
+          4,
+          4
+        ],
+        "note": "4-party copied-output tensor; all cuts flat",
+        "status": "independently reproduced/cited",
+        "support": 16
+      },
+      "U3": {
+        "balanced": true,
+        "dims": [
+          3,
+          3,
+          3
+        ],
+        "endpoints": {
+          "Delta": "[3, R~]",
+          "Q": "2 (committed cw)",
+          "Q_tilde": "3",
+          "R": "4 (committed cw)",
+          "R_tilde": "[3, 3931/1000)"
+        },
+        "flatness": [
+          true,
+          true,
+          true
+        ],
+        "flattening_ranks": [
+          3,
+          3,
+          3
+        ],
+        "note": "small Coppersmith-Winograd tensor; matched spectrum with Y_3",
+        "status": "independently reproduced/cited",
+        "support": 6
+      },
+      "Y3": {
+        "balanced": true,
+        "dims": [
+          3,
+          3,
+          3
+        ],
+        "endpoints": {
+          "Delta": "[3, 3]",
+          "Q": "3",
+          "Q_tilde": "3",
+          "R": "3",
+          "R_tilde": "3"
+        },
+        "flatness": [
+          true,
+          true,
+          true
+        ],
+        "flattening_ranks": [
+          3,
+          3,
+          3
+        ],
+        "note": "3-party unit tensor <3>_3",
+        "status": "proved",
+        "support": 3
+      }
+    },
+    "k4_open_route": {
+      "OA_plus_vs_OA_minus": {
+        "Q_tilde_intervals": [
+          "[3, 4]",
+          "[3, 4]"
+        ],
+        "R_tilde_both": 16,
+        "all_cuts_flat": true,
+        "known_separator": false,
+        "profile": [
+          4,
+          16,
+          16,
+          4,
+          16,
+          4,
+          4
+        ],
+        "single_copy_Q": [
+          "3",
+          "3"
+        ]
+      },
+      "R_tilde_exact_16_by_max_cut_rank_support_squeeze": true,
+      "T_trivial_vs_T_pauli": {
+        "Q_tilde_intervals": [
+          "[sqrt(5), 4]",
+          "[sqrt(5), 4]"
+        ],
+        "R_tilde_both": 16,
+        "all_cuts_flat": true,
+        "conditional_sharpening_note": "committed sibling text round17_balcon gives conditional lower endpoint (729/16)^(1/3) under the Kleinberg tri-colored premiss; identical for both members",
+        "known_separator": false,
+        "profile": [
+          4,
+          4,
+          16,
+          4,
+          16,
+          4,
+          4
+        ],
+        "single_copy_Q": [
+          "2",
+          "[2, 3]"
+        ]
+      },
+      "known_implication_to_or_from_omega": "none established",
+      "side": "fixed order k=4 matched flat pairs",
+      "status": "open decoupling route: proving Q~ differs on either k=4 matched pair would separate them without a known implication to omega>2; conversely omega>2 is not known to force their separation"
+    }
+  },
+  "checks": [
+    {
+      "detail": "T_2(C_3)=M_2 (party-0 bit swap), T_2(C_4)=K_4 (party-0 bit swap), M_2 tensor M_2 = M_4 (Kronecker relabel)",
+      "name": "identities_M2_C3_K4_C4_M4_powers",
+      "ok": true
+    },
+    {
+      "detail": "M_2 and Delta_4 both concise [4,4,4], all cuts flat, both balanced",
+      "name": "M2_profile_and_flatness",
+      "ok": true
+    },
+    {
+      "detail": "certified <2>_3 <= M_2 and exhaustive n=1 monomial box max is 2",
+      "name": "M2_box_lt2_and_exhaustive_monomial_max2",
+      "ok": true
+    },
+    {
+      "detail": "permuted A-slice is blockdiag(N,N); every nonzero slice has rank 2 or 4",
+      "name": "M2_slice_block_identity_and_rank_formula",
+      "ok": true
+    },
+    {
+      "detail": "explicit 7-term rank-one decomposition equals M_2 over Q",
+      "name": "M2_strassen7_exact",
+      "ok": true
+    },
+    {
+      "detail": "M_2 = <2,1,1> tensor <1,2,1> tensor <1,1,2> after party-2 bit swap",
+      "name": "M2_rectangular_factorization_exact",
+      "ok": true
+    },
+    {
+      "detail": "Q(M_2)=2 proved; border subrank 3 cited KMZ20; 2 < 3",
+      "name": "M2_subrank_exact_2_and_border_3",
+      "ok": true
+    },
+    {
+      "detail": "Strassen upper 7, own slice lower 5, Landsberg Theorem 4.1 lower 7",
+      "name": "M2_rank_exact_7",
+      "ok": true
+    },
+    {
+      "detail": "Q~(M_2)=4; R~(M_2)=2^omega; 4 <= 2^omega < 8 < 16",
+      "name": "M2_endpoints_and_omega_certificates",
+      "ok": true
+    },
+    {
+      "detail": "Q=2>1, Q~=4>1, R=7<8, R~=2^omega<8 on the rectangular factorization",
+      "name": "M2_non_multiplicativity_all_four_measures",
+      "ok": true
+    },
+    {
+      "detail": "Q: 2 vs 4; R: 7 vs 4; border rank: 7 vs 4; no omega needed",
+      "name": "single_copy_separators_unconditional",
+      "ok": true
+    },
+    {
+      "detail": "spectral/GP1-GP7 separator for Delta_4/M_2 iff omega>2 (conditional)",
+      "name": "spectral_equivalence_omega_threshold",
+      "ok": true
+    },
+    {
+      "detail": "uniform singleton quantum: e=2/3, perimeter=2, value 4 on both; class K blind",
+      "name": "gp8_perimeter_and_class_k_blindness",
+      "ok": true
+    },
+    {
+      "detail": "4-party padded pair has identical flat profiles [4,4,4,1,4,4,4]",
+      "name": "party_count_padding_preserves_matched_spectrum",
+      "ok": true
+    },
+    {
+      "detail": "Y_3 vs M_2 and W_3 vs M_2 have disjoint Delta intervals",
+      "name": "unconditional_spectral_separators_without_omega",
+      "ok": true
+    },
+    {
+      "detail": "matched profiles [3,3,3] flat; Q 3 vs 2; spectral iff R~(U_3)>3",
+      "name": "Y3_U3_single_copy_separates_spectral_open",
+      "ok": true
+    },
+    {
+      "detail": "K4/D4/Q8 profiles and mask-5 non-flat exact; OA/twisted matched flat profiles",
+      "name": "catalog_profiles_and_flatness_all_exact",
+      "ok": true
+    },
+    {
+      "detail": "all k=4 matched pairs have R~=16; separators open; no omega implication",
+      "name": "k4_open_route_no_known_separator",
+      "ok": true
+    },
+    {
+      "detail": "rank_S(T_2(G)) = 2^{#cut edges} verified for 6 graphs",
+      "name": "graph_cut_rank_formula_all_graphs",
+      "ok": true
+    },
+    {
+      "detail": "bipartite graphs: R~=2^maxcut exact; Q~=2^mincut exact",
+      "name": "graph_bipartite_endpoints_exact",
+      "ok": true
+    },
+    {
+      "detail": "C3 strictness iff omega>2; C5 and complete K4 graph strictness open",
+      "name": "graph_triangle_omega_equivalence_and_open_C5_K4",
+      "ok": true
+    },
+    {
+      "detail": "primary versions, URLs, theorem numbers, search response ids and caveats recorded",
+      "name": "sources_versions_and_caveats_recorded",
+      "ok": true
+    }
+  ],
+  "command": "python3 -m experiments.round18_mm_connection.run_all",
+  "decoupling": {
+    "Y3_vs_U3": {
+      "Q_U3": 2,
+      "Q_Y3": 3,
+      "Q_separates": true,
+      "R_U3": 4,
+      "R_Y3": 3,
+      "R_separates": true,
+      "R_tilde_U3_interval": "[3, 3931/1000)",
+      "box_lt2_U3": true,
+      "citations": "committed sibling text round17_cw (Q(U_3)=2, R(U_3)=4, R~(U_3) in [3,3.931) from Alman-Li arXiv:2605.21738v2); own box <2>_3 <= U_3",
+      "flat_both": [
+        true,
+        true
+      ],
+      "matched_bipartite_spectra": true,
+      "pair": "Y_3 = <3>_3 vs U_3 = T_cw,2",
+      "profiles": [
+        [
+          3,
+          3,
+          3
+        ],
+        [
+          3,
+          3,
+          3
+        ]
+      ],
+      "spectral_separator_iff": "R~(U_3) > 3 (open)",
+      "status": "single-copy separators unconditional; spectral separator open"
+    },
+    "class_k_blindness": {
+      "Delta4_gauge_values": [
+        4,
+        4,
+        4
+      ],
+      "Delta4_singleton_quantum_uniform": 4,
+      "M2_gauge_values": [
+        4,
+        4,
+        4
+      ],
+      "M2_log2_exponents": [
+        2,
+        2,
+        2
+      ],
+      "M2_singleton_quantum_uniform": 4,
+      "class_k_blind": true,
+      "scope_note": "class K = gauge points plus singleton quantum functionals; not all exotic spectral points",
+      "uniform_average_log2": "2"
+    },
+    "gp8_perimeter": {
+      "e_ab_each_pair": "2/3",
+      "gp8_separator_status": "open; any GP8 separator would still imply omega>2, but no separating spectral point with the perimeter identity is constructed",
+      "perimeter_identity_holds": true,
+      "perimeter_sum": "2",
+      "theta": [
+        "1/3",
+        "1/3",
+        "1/3"
+      ],
+      "uniform_quantum_separates": false,
+      "uniform_quantum_value_on_Delta4": 4,
+      "uniform_quantum_value_on_M2": 4
+    },
+    "party_padding": {
+      "Delta_scaling": "padding with the 1-dimensional unit tensor preserves every spectral point value: phi(T tensor <1>) = phi(T)",
+      "decouples_from_omega": false,
+      "dims_both": [
+        4,
+        4,
+        4,
+        1
+      ],
+      "flat_Delta4_padded": true,
+      "flat_M2_padded": true,
+      "k": 4,
+      "normalized_bipartite_spectra_match": true,
+      "note": "raw Gram eigenvalues differ by the support-size normalisation; all cuts are flat so normalized bipartite spectra match",
+      "profile_Delta4_padded": [
+        4,
+        4,
+        4,
+        1,
+        4,
+        4,
+        4
+      ],
+      "profile_M2_padded": [
+        4,
+        4,
+        4,
+        1,
+        4,
+        4,
+        4
+      ],
+      "profiles_equal": true,
+      "separation_iff": "omega > 2 (unchanged)",
+      "support_Delta4_padded": 4,
+      "support_M2_padded": 8
+    },
+    "single_copy_separators": {
+      "Delta4_Q": 4,
+      "Delta4_R": 4,
+      "Delta4_border_R": 4,
+      "M2_Q": 2,
+      "M2_R": 7,
+      "M2_border_R": 7,
+      "Q_separates": true,
+      "R_separates": true,
+      "border_R_separates": true,
+      "reason": "single-copy subrank, rank and border rank are restriction monotone and normalized but not multiplicative (see M2_non_multiplicativity)",
+      "status": "unconditional; uses no omega hypothesis"
+    },
+    "spectral_equivalence": {
+      "Delta_Delta4": "[4, 4]",
+      "Delta_M2": "[4, 2^omega]",
+      "conditional_dependencies": [
+        "Q~(M_2) = 4: VC17 Theorem 1 / CVZ_GRAPH Theorem 1.1.37 (min-cut C_3)",
+        "R~(M_2) = 2^omega: CVZ_GRAPH Definition 1.1.22/Proposition 1.1.16",
+        "Q~(M_2)=min phi and R~(M_2)=max phi: CVZ Proposition 1.6",
+        "Delta(T) interval: VZ26 Theorem 1.1"
+      ],
+      "exact_threshold_equivalence": true,
+      "gp1_gp7_citation": "committed sibling text round17_realize Theorems 2-3 (3-party tensors only); no import used",
+      "gp1_gp7_price_equivalent": true,
+      "proof": "every spectral point phi has phi(Delta_4)=4 and phi(M_2) >= Q~(M_2)=4; a strict gap exists iff R~(M_2)=2^omega > 4 iff omega > 2",
+      "scope": "fixed order k=3; matches complete bipartite spectra",
+      "spectral_separator_exists_iff": "omega > 2"
+    },
+    "unconditional_separators": {
+      "W3_vs_M2": {
+        "Q_tilde_M2": 4,
+        "Q_tilde_W3": "3/2^(2/3)",
+        "Q_tilde_W3_cube": "27/4",
+        "Q_tilde_W3_lt_2": true,
+        "R_tilde_W3": 2,
+        "disjoint": true,
+        "every_spectral_point_separates": true,
+        "intervals": "Delta(W_3) = [3/2^(2/3), 2], Delta(M_2) = [4, 2^omega]",
+        "matched_bipartite_spectra": false,
+        "pair": "W_3 = D_(2,1) vs M_2",
+        "source": "CVZ_GRAPH Theorem 1.1.34 (q(D_(1,2)) = h(1/3)); border rank 2 gives R~(W_3)=2 (committed sibling round17_cw text)"
+      },
+      "Y3_vs_M2": {
+        "Q_tilde_M2": 4,
+        "R_tilde_Y3": 3,
+        "arity": 3,
+        "disjoint": true,
+        "every_spectral_point_separates": true,
+        "intervals": "Delta(Y_3) = [3,3], Delta(M_2) = [4, 2^omega]",
+        "matched_bipartite_spectra": false,
+        "note": "non-matched (dims 3 vs 4, profiles [3,3,3] vs [4,4,4]); trivial unconditional separator independent of omega",
+        "pair": "Y_3 = <3>_3 vs M_2 = T_2(C_3)"
+      }
+    }
+  },
+  "graphs": {
+    "bipartite_graphs": [
+      "C4",
+      "P4_path",
+      "K13_star"
+    ],
+    "graph_catalog": {
+      "C3": {
+        "Q_tilde": 4,
+        "Q_tilde_formula": "2^mincut",
+        "R_tilde": "2^omega",
+        "R_tilde_exact": false,
+        "R_tilde_formula": "2^omega(T(C3)) = 2^omega",
+        "bipartite": false,
+        "canonical_masks": [
+          1,
+          3,
+          5
+        ],
+        "cut_rank_formula_ok": true,
+        "cut_sizes": {
+          "1": 2,
+          "2": 2,
+          "3": 2,
+          "4": 2,
+          "5": 2,
+          "6": 2
+        },
+        "dims": [
+          4,
+          4,
+          4
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "flattening_ranks": [
+          4,
+          4,
+          4
+        ],
+        "maxcut": 2,
+        "mincut": 2,
+        "support": 8,
+        "vertices": [
+          0,
+          1,
+          2
+        ]
+      },
+      "C4": {
+        "Q_tilde": 4,
+        "Q_tilde_formula": "2^mincut",
+        "R_tilde": 16,
+        "R_tilde_exact": true,
+        "R_tilde_formula": "2^maxcut",
+        "bipartite": true,
+        "canonical_masks": [
+          1,
+          3,
+          5,
+          7,
+          9,
+          11,
+          13
+        ],
+        "cut_rank_formula_ok": true,
+        "cut_sizes": {
+          "1": 2,
+          "10": 4,
+          "11": 2,
+          "12": 2,
+          "13": 2,
+          "14": 2,
+          "2": 2,
+          "3": 2,
+          "4": 2,
+          "5": 4,
+          "6": 2,
+          "7": 2,
+          "8": 2,
+          "9": 2
+        },
+        "dims": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "flattening_ranks": [
+          4,
+          4,
+          16,
+          4,
+          4,
+          4,
+          4
+        ],
+        "maxcut": 4,
+        "mincut": 2,
+        "support": 16,
+        "vertices": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "C5": {
+        "Q_tilde": 4,
+        "Q_tilde_formula": "2^mincut",
+        "R_tilde_exact": false,
+        "R_tilde_formula": "2^maxcut <= R~ <= support",
+        "R_tilde_lower": 16,
+        "R_tilde_upper": 32,
+        "bipartite": false,
+        "canonical_masks": [
+          1,
+          3,
+          5,
+          7,
+          9,
+          11,
+          13,
+          15,
+          17,
+          19,
+          21,
+          23,
+          25,
+          27,
+          29
+        ],
+        "cut_rank_formula_ok": true,
+        "cut_sizes": {
+          "1": 2,
+          "10": 4,
+          "11": 4,
+          "12": 2,
+          "13": 4,
+          "14": 2,
+          "15": 2,
+          "16": 2,
+          "17": 2,
+          "18": 4,
+          "19": 2,
+          "2": 2,
+          "20": 4,
+          "21": 4,
+          "22": 4,
+          "23": 2,
+          "24": 2,
+          "25": 2,
+          "26": 4,
+          "27": 2,
+          "28": 2,
+          "29": 2,
+          "3": 2,
+          "30": 2,
+          "4": 2,
+          "5": 4,
+          "6": 2,
+          "7": 2,
+          "8": 2,
+          "9": 4
+        },
+        "dims": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            0
+          ]
+        ],
+        "flattening_ranks": [
+          4,
+          4,
+          16,
+          4,
+          16,
+          16,
+          16,
+          4,
+          4,
+          4,
+          16,
+          4,
+          4,
+          4,
+          4
+        ],
+        "maxcut": 4,
+        "mincut": 2,
+        "support": 32,
+        "vertices": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "K13_star": {
+        "Q_tilde": 2,
+        "Q_tilde_formula": "2^mincut",
+        "R_tilde": 8,
+        "R_tilde_exact": true,
+        "R_tilde_formula": "2^maxcut",
+        "bipartite": true,
+        "canonical_masks": [
+          1,
+          3,
+          5,
+          7,
+          9,
+          11,
+          13
+        ],
+        "cut_rank_formula_ok": true,
+        "cut_sizes": {
+          "1": 3,
+          "10": 2,
+          "11": 1,
+          "12": 2,
+          "13": 1,
+          "14": 3,
+          "2": 1,
+          "3": 2,
+          "4": 1,
+          "5": 2,
+          "6": 2,
+          "7": 1,
+          "8": 1,
+          "9": 2
+        },
+        "dims": [
+          8,
+          2,
+          2,
+          2
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "flattening_ranks": [
+          8,
+          4,
+          4,
+          2,
+          4,
+          2,
+          2
+        ],
+        "maxcut": 3,
+        "mincut": 1,
+        "support": 8,
+        "vertices": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "K4_complete": {
+        "Q_tilde": 8,
+        "Q_tilde_formula": "2^mincut",
+        "R_tilde_exact": false,
+        "R_tilde_formula": "2^maxcut <= R~ <= support",
+        "R_tilde_lower": 16,
+        "R_tilde_upper": 64,
+        "bipartite": false,
+        "canonical_masks": [
+          1,
+          3,
+          5,
+          7,
+          9,
+          11,
+          13
+        ],
+        "cut_rank_formula_ok": true,
+        "cut_sizes": {
+          "1": 3,
+          "10": 4,
+          "11": 3,
+          "12": 4,
+          "13": 3,
+          "14": 3,
+          "2": 3,
+          "3": 4,
+          "4": 3,
+          "5": 4,
+          "6": 4,
+          "7": 3,
+          "8": 3,
+          "9": 4
+        },
+        "dims": [
+          8,
+          8,
+          8,
+          8
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "flattening_ranks": [
+          8,
+          16,
+          16,
+          8,
+          16,
+          8,
+          8
+        ],
+        "maxcut": 4,
+        "mincut": 3,
+        "support": 64,
+        "vertices": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "P4_path": {
+        "Q_tilde": 2,
+        "Q_tilde_formula": "2^mincut",
+        "R_tilde": 8,
+        "R_tilde_exact": true,
+        "R_tilde_formula": "2^maxcut",
+        "bipartite": true,
+        "canonical_masks": [
+          1,
+          3,
+          5,
+          7,
+          9,
+          11,
+          13
+        ],
+        "cut_rank_formula_ok": true,
+        "cut_sizes": {
+          "1": 1,
+          "10": 3,
+          "11": 2,
+          "12": 1,
+          "13": 2,
+          "14": 1,
+          "2": 2,
+          "3": 1,
+          "4": 2,
+          "5": 3,
+          "6": 2,
+          "7": 1,
+          "8": 1,
+          "9": 2
+        },
+        "dims": [
+          2,
+          4,
+          4,
+          2
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "flattening_ranks": [
+          2,
+          2,
+          8,
+          2,
+          4,
+          4,
+          4
+        ],
+        "maxcut": 3,
+        "mincut": 1,
+        "support": 8,
+        "vertices": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    "nonbipartite_graphs": [
+      "C3",
+      "C5",
+      "K4_complete"
+    ],
+    "strictness_and_open": {
+      "C3_Q_tilde": 4,
+      "C3_R_tilde": "2^omega",
+      "C3_maxcut_gauge": 4,
+      "C3_min_cut_max_cut": [
+        2,
+        2
+      ],
+      "C3_strict_beyond_maxcut_gauge_iff": "omega > 2",
+      "C4_bipartite_exact": {
+        "Delta": "[4, 16]",
+        "Q_tilde": 4,
+        "R_tilde": 16
+      },
+      "C5": {
+        "Q_tilde": 4,
+        "R_tilde_lower": 16,
+        "R_tilde_upper": 32,
+        "bipartite": false,
+        "maxcut": 4,
+        "mincut": 2,
+        "strict_maxcut_exact_known": false
+      },
+      "K4_complete_graph": {
+        "Q_tilde": 8,
+        "R_tilde_lower": 16,
+        "R_tilde_upper": 64,
+        "cycle_vs_complete_note": "K_4_complete graph tensor has dims (8,8,8,8), support 64; not the C_4 graph tensor K_4",
+        "maxcut": 4,
+        "mincut": 3
+      },
+      "bipartite_exactness": "CVZ_GRAPH Eq. (4) and Question 1.3.2: omega(T(G))=maxcut(G) known only for bipartite G",
+      "open_question": "for non-bipartite G, strictness omega(T(G))>maxcut(G) is open in general; G=C_3 is equivalent to omega>2; for C_5 and K_4_complete no equivalence to omega>2 is known"
+    }
+  },
+  "identities": {
+    "K4_equals_T2_C4": {
+      "dims": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "exact_equality_to_prior_K4_labeling": true,
+      "local_permutation_party0": [
+        0,
+        2,
+        1,
+        3
+      ],
+      "profile": [
+        4,
+        4,
+        16,
+        4,
+        4,
+        4,
+        4
+      ],
+      "support": 16
+    },
+    "M2_equals_T2_C3": {
+      "dims": [
+        4,
+        4,
+        4
+      ],
+      "exact_equality": true,
+      "local_permutation_party0": [
+        0,
+        2,
+        1,
+        3
+      ],
+      "local_permutation_party1": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "local_permutation_party2": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "profile": [
+        4,
+        4,
+        4
+      ],
+      "support": 8
+    },
+    "M2_tensor_M2_equals_M4": {
+      "M4_dims": [
+        16,
+        16,
+        16
+      ],
+      "M4_support": 64,
+      "exact_equality": true,
+      "kronecker_local_label_map": "((i1,j1),(i2,j2)) -> (2i1+i2, 2j1+j2)",
+      "product_dims": [
+        16,
+        16,
+        16
+      ],
+      "product_support": 64
+    }
+  },
+  "lane": "round18_mm_connection",
+  "m2_bounds": {
+    "Delta4_profile": {
+      "balance_marginals": [
+        {
+          "diagonal": [
+            "1",
+            "1",
+            "1",
+            "1"
+          ],
+          "dim": 4,
+          "off_diagonal_zero": true,
+          "party": 0,
+          "scalar": "1",
+          "scalar_identity": true
+        },
+        {
+          "diagonal": [
+            "1",
+            "1",
+            "1",
+            "1"
+          ],
+          "dim": 4,
+          "off_diagonal_zero": true,
+          "party": 1,
+          "scalar": "1",
+          "scalar_identity": true
+        },
+        {
+          "diagonal": [
+            "1",
+            "1",
+            "1",
+            "1"
+          ],
+          "dim": 4,
+          "off_diagonal_zero": true,
+          "party": 2,
+          "scalar": "1",
+          "scalar_identity": true
+        }
+      ],
+      "balanced": true,
+      "canonical_masks": [
+        1,
+        3,
+        5
+      ],
+      "dims": [
+        4,
+        4,
+        4
+      ],
+      "flatness": [
+        {
+          "flat": true,
+          "lambda": "1",
+          "mask": 1,
+          "method": "exact_G2_eq_lambdaG",
+          "rank": 4
+        },
+        {
+          "flat": true,
+          "lambda": "1",
+          "mask": 3,
+          "method": "exact_G2_eq_lambdaG",
+          "rank": 4
+        },
+        {
+          "flat": true,
+          "lambda": "1",
+          "mask": 5,
+          "method": "exact_G2_eq_lambdaG",
+          "rank": 4
+        }
+      ],
+      "flattening_ranks": [
+        4,
+        4,
+        4
+      ],
+      "support": 4
+    },
+    "M2_box2": {
+      "certified": true,
+      "coefficients": [
+        "1",
+        "1"
+      ],
+      "r": 2,
+      "subsets": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "terms": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          3,
+          2
+        ]
+      ]
+    },
+    "M2_endpoints": {
+      "Delta_Delta4": "[4, 4]",
+      "Delta_M2": "[4, 2^omega]",
+      "Q_tilde_M2": 4,
+      "Q_tilde_formula": "2^{q(T_2(C_3))} = 2^{mincut(C_3)} = 2^2 = 4",
+      "R_tilde_M2": "2^omega",
+      "R_tilde_formula": "2^{omega(T_2(C_3))} = 2^omega",
+      "omega": {
+        "exponent_certificate": "2371552/1000000 < 3 because 2371552 < 3000000; hence 2^(2371552/1000000) < 2^3 = 8 and 2^omega < 8 < 16",
+        "lower_le_upper": true,
+        "omega_lower": "2",
+        "omega_upper": "74111/31250",
+        "omega_upper_input": "2371552/1000000",
+        "omega_upper_input_equals_simplified": true,
+        "source_lower": "standard flattening bound omega >= 2 (CVZ_GRAPH Theorem 1.1.23)",
+        "source_upper": "VVWXZ SODA 2024 arXiv:2307.07970v2 abstract: omega <= 2.371552",
+        "two_pow_omega_ge_4": true,
+        "two_pow_omega_lt_16": true,
+        "two_pow_omega_lt_8": true,
+        "upper_gt_2": true,
+        "upper_lt_3": true
+      }
+    },
+    "M2_exact_subrank": {
+      "Q_M2": 2,
+      "Q_M2_lower_box": 2,
+      "Q_M2_upper_proof_status": "proved in notes.md (Theorem R18MM-3)",
+      "Q_M2_upper_proof_steps": [
+        "if <3>_3 <= M_2 then the diagonal 3-space lies in B S C^T with B,C of rank 3",
+        "slice block identity S = P^{-1}(I_2 tensor N) gives N_p in M_2 with B'(I_2 tensor N_p)V = E_pp",
+        "rank(N_p)=1 for p=1,2,3 (rank 2 would force rank >= 2)",
+        "rank-one factorization gives E_pp = A_p C_p with rank A_p, rank C_p in {1,2}",
+        "at most one p has rank A_p=1 and at most one p has rank C_p=1; three p's cannot be covered -> contradiction"
+      ],
+      "border_subrank_M2": 3,
+      "border_subrank_citation": "KMZ20 Theorem 2 and Theorem 3 (ceil(3m^2/4) at m=2)",
+      "monomial_n1_best_count": 16,
+      "monomial_n1_checked": 3375,
+      "monomial_n1_exhaustive": true,
+      "monomial_n1_max": 2,
+      "subrank_strictly_below_border": true
+    },
+    "M2_monomial_n1_exhaustive": {
+      "best_count": 16,
+      "best_r": 2,
+      "cap_hit": false,
+      "checked": 3375,
+      "exhaustive": true
+    },
+    "M2_non_multiplicativity": {
+      "Q_M2": 2,
+      "Q_M2_vs_factor_product_1": true,
+      "Q_tilde_M2": 4,
+      "Q_tilde_M2_vs_factor_product_1": true,
+      "R_M2": 7,
+      "R_M2_vs_factor_product_8": true,
+      "R_tilde_M2": "2^omega",
+      "R_tilde_M2_vs_factor_product_8": true,
+      "conclusion": "Q, Q~, R and R~ all fail multiplicativity on M_2 = <2,1,1> tensor <1,2,1> tensor <1,1,2>"
+    },
+    "M2_profile": {
+      "balance_marginals": [
+        {
+          "diagonal": [
+            "2",
+            "2",
+            "2",
+            "2"
+          ],
+          "dim": 4,
+          "off_diagonal_zero": true,
+          "party": 0,
+          "scalar": "2",
+          "scalar_identity": true
+        },
+        {
+          "diagonal": [
+            "2",
+            "2",
+            "2",
+            "2"
+          ],
+          "dim": 4,
+          "off_diagonal_zero": true,
+          "party": 1,
+          "scalar": "2",
+          "scalar_identity": true
+        },
+        {
+          "diagonal": [
+            "2",
+            "2",
+            "2",
+            "2"
+          ],
+          "dim": 4,
+          "off_diagonal_zero": true,
+          "party": 2,
+          "scalar": "2",
+          "scalar_identity": true
+        }
+      ],
+      "balanced": true,
+      "canonical_masks": [
+        1,
+        3,
+        5
+      ],
+      "dims": [
+        4,
+        4,
+        4
+      ],
+      "flatness": [
+        {
+          "flat": true,
+          "lambda": "2",
+          "mask": 1,
+          "method": "exact_G2_eq_lambdaG",
+          "rank": 4
+        },
+        {
+          "flat": true,
+          "lambda": "2",
+          "mask": 3,
+          "method": "exact_G2_eq_lambdaG",
+          "rank": 4
+        },
+        {
+          "flat": true,
+          "lambda": "2",
+          "mask": 5,
+          "method": "exact_G2_eq_lambdaG",
+          "rank": 4
+        }
+      ],
+      "flattening_ranks": [
+        4,
+        4,
+        4
+      ],
+      "support": 8
+    },
+    "M2_rank_data": {
+      "R_M2_exact": 7,
+      "R_M2_ge_5_own": true,
+      "R_M2_ge_7_lower_citation": "Landsberg arXiv:math/0407224v3 Theorem 4.1: rank(M_A) >= 2 dim A - 1 for simple algebra A; 2*4-1 = 7 for A = M_2(C)",
+      "R_M2_upper_strassen7": 7,
+      "border_R_M2_exact": 7,
+      "border_rank_citation": "Landsberg arXiv:math/0407224v3 title theorem: border rank of 2x2 matrix multiplication is 7",
+      "lower_argument_own": "slice space has no non-zero rank-1 element (slices rank 2 or 4); a rank-4 decomposition would span the 4-dim slice space by 4 rank-one slices, impossible; hence R(M_2) >= 5",
+      "slice_space_rank_report": {
+        "no_rank_one_slice": true,
+        "slice_ranks_possible": [
+          0,
+          2,
+          4
+        ]
+      }
+    },
+    "M2_rectangular_factorization": {
+      "equal_to_M2_after_party2_bit_swap": true,
+      "factor_Q_product": 1,
+      "factor_Q_tilde_product": 1,
+      "factor_R_product": 8,
+      "factor_R_tilde_product": 8,
+      "factors": {
+        "A_211": {
+          "Q": 1,
+          "Q_tilde": 1,
+          "R": 2,
+          "R_tilde": 2,
+          "dims": [
+            2,
+            1,
+            2
+          ],
+          "min_singleton_rank": 1,
+          "profile": [
+            2,
+            2,
+            1
+          ],
+          "rank_lower_flattening": 2,
+          "rank_upper_support": 2,
+          "support": 2
+        },
+        "B_121": {
+          "Q": 1,
+          "Q_tilde": 1,
+          "R": 2,
+          "R_tilde": 2,
+          "dims": [
+            2,
+            2,
+            1
+          ],
+          "min_singleton_rank": 1,
+          "profile": [
+            2,
+            1,
+            2
+          ],
+          "rank_lower_flattening": 2,
+          "rank_upper_support": 2,
+          "support": 2
+        },
+        "C_112": {
+          "Q": 1,
+          "Q_tilde": 1,
+          "R": 2,
+          "R_tilde": 2,
+          "dims": [
+            1,
+            2,
+            2
+          ],
+          "min_singleton_rank": 1,
+          "profile": [
+            1,
+            2,
+            2
+          ],
+          "rank_lower_flattening": 2,
+          "rank_upper_support": 2,
+          "support": 2
+        }
+      },
+      "product_dims": [
+        4,
+        4,
+        4
+      ],
+      "product_support": 8
+    },
+    "M2_slice_block": {
+      "block_identity_on_basis": true,
+      "min_nonzero_slice_rank": 2,
+      "rank_formula_samples": [
+        {
+          "coeffs": [
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          "rank_N": 1,
+          "rank_slice": 2
+        },
+        {
+          "coeffs": [
+            "1",
+            "1",
+            "1",
+            "1"
+          ],
+          "rank_N": 1,
+          "rank_slice": 2
+        },
+        {
+          "coeffs": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "rank_N": 2,
+          "rank_slice": 4
+        },
+        {
+          "coeffs": [
+            "2",
+            "-1",
+            "3",
+            "1"
+          ],
+          "rank_N": 2,
+          "rank_slice": 4
+        },
+        {
+          "coeffs": [
+            "1",
+            "2",
+            "2",
+            "4"
+          ],
+          "rank_N": 1,
+          "rank_slice": 2
+        }
+      ],
+      "rank_formula_samples_ok": true,
+      "rank_formula_symbolic": "rank(S(c0,c1,c2,c3)) = 2*rank([[c0,c2],[c1,c3]])",
+      "row_permutation": [
+        0,
+        2,
+        1,
+        3
+      ]
+    },
+    "M2_slice_no_rank_one": {
+      "no_rank_one_slice": true,
+      "slice_ranks_possible": [
+        0,
+        2,
+        4
+      ]
+    },
+    "M2_strassen7": {
+      "equal_to_M2": true,
+      "rank_upper": 7,
+      "support": 8,
+      "terms": 7
+    }
+  },
+  "open_ledger": {
+    "honest_negatives": [
+      "No proof of omega>2 is given; no claim of omega>2; omega upper bound used only to certify 2^omega < 8 < 16",
+      "No unconditional universal spectral-point or GP1-GP7 separator for any matched complete-bipartite-spectrum pair is constructed",
+      "Class K (gauge + singleton quantum functionals) is blind on Delta_4/M_2",
+      "Changing party count by trivial padding preserves the omega>2 equivalence",
+      "Changing geometry inside GP1-GP7 does not decouple; GP8 is open",
+      "Single-copy Q/R separators decouple only by abandoning multiplicativity",
+      "Unmatched 3-party pairs (Y_3 vs M_2, W_3 vs M_2) separate without omega but are not information-invisible",
+      "No priority is claimed for Q(M_2)=2; the preprint claim could not be fetched and the search-index summaries were inconsistent"
+    ],
+    "open": [
+      "omega > 2 (equivalently R~(M_2) > 4, equivalently a GP1-GP7 finite-metric price separator for Delta_4/M_2)",
+      "R~(U_3) > 3 (equivalently spectral separator Y_3/U_3); known 3 <= R~(U_3) < 3.931",
+      "exact Q~(T_trivial), Q~(T_pauli) inside the k=4 matched intervals [sqrt(5),4] and [3,4]",
+      "whether any k=4 matched flat pair separates at all, and whether such a separation is decoupled from omega>2",
+      "strictness omega(T(G)) > maxcut(G) for non-bipartite graphs; C_3 is omega>2, C_5 and complete K_4 are open",
+      "exact R~ of T_2(C_5) in [16,32] and of T_2(K_4_complete) in [16,64]",
+      "existence of a separating spectral point for Delta_4/M_2 satisfying the GP8 perimeter identity e01+e02+e12=2 (would still imply omega>2)",
+      "exact subrank Q(M_n) for n >= 3 and the general exact-vs-border subrank gap"
+    ]
+  },
+  "owner": "round18-mm-connection",
+  "parameters": {
+    "caps": {
+      "catalog_tensors": 14,
+      "flatness_exact_limit": 64,
+      "graph_tensors": 6,
+      "group_tensors": 2,
+      "max_flattening_dimension": 64,
+      "monomial_box_exhaustive_checked": 3375,
+      "monomial_box_search_cap": 20000,
+      "note": "bounded exact computations certify finite identities, ranks, profiles and boxes only; asymptotic statements are symbolic proofs or explicitly cited theorems"
+    },
+    "exact_arithmetic": "Python integers and fractions.Fraction; rational certificates; no floats, no RNG, no clock, no sibling imports",
+    "field": "Q for all finite tensor profiles, flatness and box certificates; asymptotic statements over C via cited spectral-point theorems",
+    "no_floating_point": true,
+    "no_randomness": true,
+    "no_sibling_imports": true
+  },
+  "prefix": "R18MM-",
+  "round": 18,
+  "sources": {
+    "caveats": [
+      "search-engine AI summaries conflicted on the exact subrank of M_2 (some said 3, some 2); KMZ20 only proves Q(M_2) <= 3 and Q_bar(M_2)=3; this lane proves Q(M_2)=2 exactly and records the conflict",
+      "a 2026 preprint indexed as arXiv:2612.04515 / aiXiv:2612.07631 (A quadratic bound for the exact subrank of matrix multiplication) could not be fetched (DNS failure for hexagonmath.org); no reliance is placed on it",
+      "VZ26, ALMAN_LI26 and the indexed 2026 omega-improvement preprint are unrefereed",
+      "the Alder-Strassen 1981 original text was not fetched; the used rank lower bound is Landsberg Theorem 4.1 which was fetched",
+      "the 2016 Kleinberg tri-colored premiss is not re-audited here; only the committed [sqrt(5),4] unconditional interval for twisted tensors is used as a data point, and the conditional sharpening is labelled as committed sibling text"
+    ],
+    "committed_siblings": [
+      {
+        "lane": "round17_k4_subrank",
+        "path": "experiments/round17_k4_subrank/notes.md",
+        "used_as": "committed text only; K_4 profile [4,4,16,4,4,4,4], Q~(K_4)=4, R~(K_4)=16, D4/Q8 endpoints [8,20], Q(D4)=Q(Q8) in {6,7}, Q(K_4)=2, Q(T_trivial)=2, Q(T_pauli) in [2,3]"
+      },
+      {
+        "lane": "round17_balcon",
+        "path": "experiments/round17_balcon/notes.md",
+        "used_as": "committed text only; master table, Q~(OA\u00b1) in [3,4], Q~(T_trivial/T_pauli) intervals, class K discussion"
+      },
+      {
+        "lane": "round17_realize",
+        "path": "experiments/round17_realize/notes.md",
+        "used_as": "committed text only; Theorems 2-3 GP1-GP7 price/spectral-point equivalence (3-party), conditional Delta_4/M_2 iff omega>2"
+      },
+      {
+        "lane": "round17_endpoint_exact",
+        "path": "experiments/round17_endpoint_exact/notes.md",
+        "used_as": "committed text only; Wedderburn D4/Q8 identity, OA boxes, rectangle degeneration"
+      },
+      {
+        "lane": "round17_cw",
+        "path": "experiments/round17_cw/notes.md",
+        "used_as": "committed text only; U_3 exact rank 4, Q(U_3)=2, Q~(U_3)=3, R~(U_3) interval, W_3 (=U_2) data"
+      }
+    ],
+    "novelty_comparison": "No priority over Strassen, Landsberg, Alder-Strassen, VC17, CVZ, CVZ_GRAPH, KMZ20, VVWXZ24 or committed Round-17 lanes is claimed. This lane contributes: (i) an exact self-contained proof that Q(M_2)=2 (while Q_bar(M_2)=3), with the slice block/rank structure and three-tensor non-multiplicativity certificate; (ii) an exact resource-model decoupling theorem showing single-copy Q/R separate Delta_4 and M_2 unconditionally while the multiplicative/spectral resource model is equivalent to omega>2; (iii) systematic no-decouple checks for party-count padding and admissible finite-metric geometry, and the open k=4 / non-bipartite graph-tensor decoupling ledgers; (iv) exact graph-tensor and D4/Q8/OA/twisted catalogue certificates.",
+    "primary": [
+      {
+        "author": "V. Strassen",
+        "doi": "10.1007/BF02165411",
+        "key": "STRASSEN69",
+        "title": "Gaussian elimination is not optimal",
+        "url": "https://doi.org/10.1007/BF02165411",
+        "used": "7-term decomposition of M_2; rebuilt and verified exactly in core.strassen_identity",
+        "venue": "Numer. Math. 13 (1969) 354-356"
+      },
+      {
+        "author": "J. M. Landsberg",
+        "fetched_response_id": "my0s4cka0nrfm8",
+        "key": "LANDSBERG06",
+        "theorems": "Theorem 4.1: rank(M_A) >= 2 dim A - 1 for a simple algebra A; main theorem (title): M_Mult not in sigma_6(Seg(P^3 x P^3 x P^3)), i.e. border rank 7",
+        "title": "The border rank of the multiplication of two by two matrices is seven",
+        "url": "https://arxiv.org/abs/math/0407224v3",
+        "used": "exact R(M_2) = 7 lower bound and border rank 7",
+        "venue": "J. Amer. Math. Soc. 19 (2006) no. 2, 447-459",
+        "version": "arXiv:math/0407224v3 (5 Apr 2006)"
+      },
+      {
+        "author": "A. Alder and V. Strassen",
+        "caveat": "full text not retrieved; the lower bound used in this lane is the fetched Landsberg Theorem 4.1 specialization",
+        "key": "ALDER_STRASSEN81",
+        "title": "On the algorithmic complexity of associative algebras",
+        "url": "https://www.sciencedirect.com/science/article/pii/0304397581900700",
+        "used": "original algebraic lower bound L(A) >= 2 dim A - t(A); quoted via search index and Landsberg Theorem 4.1 (full text not fetched)",
+        "venue": "Theoret. Comput. Sci. 15 (1981) 201-211"
+      },
+      {
+        "arxiv": "arXiv:2002.09472",
+        "authors": "S. Kopparty, G. Moshkovitz, J. Zuiddam",
+        "doi": "10.4230/LIPIcs.CCC.2020.35",
+        "fetched_response_id": "my0rvxnqdouyoy",
+        "key": "KMZ20",
+        "theorems": "Theorem 1: Q(T) <= GR(T) <= SR(T); Theorem 2: Q_bar(T) <= GR(T); Theorem 3: Q_bar(<e,h,l>) = GR(<e,h,l>) = ceil(3m^2/4) for m=e=h=l, so Q_bar(M_2)=GR(M_2)=3",
+        "title": "Geometric Rank of Tensors and Subrank of Matrix Multiplication",
+        "url": "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.CCC.2020.35",
+        "used": "border subrank Q_bar(M_2)=3; comparison Q(M_2)=2 < Q_bar(M_2)=3",
+        "version": "LIPIcs vol 169, CCC 2020, 35:1-35:21"
+      },
+      {
+        "authors": "M. Christandl, P. Vrana, J. Zuiddam",
+        "fetched_response_id": "my0s4nnv40zfvi",
+        "key": "CVZ_GRAPH",
+        "theorems": "Definition 1.1.1 (T_n(G)); Example 1.1.2 (T_n(C_3)=<n,n,n>, T_n(C_5)); Eq. (4) q(T(G)) <= g(G) <= f(G) <= omega(T(G)); Definition 1.1.22 omega := omega(T(C_3)); Theorem 1.1.34 (W-state q(D_(1,k-1))=h(1/k)); Theorem 1.1.37 q_M(T(G))=q(T(G))=g(G); Question 1.3.2 (omega(T(G))=f(G) known only bipartite; C_3 is omega=2)",
+        "title": "Asymptotic tensor rank of graph tensors: beyond matrix multiplication",
+        "url": "https://arxiv.org/abs/1609.07476",
+        "used": "M_2=T_2(C_3), K_4=T_2(C_4), min-cut Q~, max-cut bounds, graph catalog",
+        "venue": "J. comput. complex. 28 (2019) 57-111, DOI 10.1007/s00037-018-0172-8",
+        "version": "arXiv:1609.07476v2 (10 Sep 2019)"
+      },
+      {
+        "authors": "P. Vrana, M. Christandl",
+        "fetched_response_id": "my0s4ma6b4kw1t",
+        "key": "VC17",
+        "theorems": "Theorem 1: optimal SLOCC conversion rate equals minimum hypergraph cut; restated as CVZ_GRAPH Theorem 1.1.37",
+        "title": "Entanglement distillation from Greenberger-Horne-Zeilinger shares",
+        "url": "https://arxiv.org/abs/1603.03964",
+        "used": "Q~(T_n(G))=n^{mincut(G)}",
+        "venue": "Commun. Math. Phys. 352(2) (2017) 621-627, DOI 10.1007/s00220-017-2861-6",
+        "version": "arXiv:1603.03964v2 (30 Mar 2016)"
+      },
+      {
+        "authors": "M. Christandl, P. Vrana, J. Zuiddam",
+        "fetched_response_id": "my0s535ms2e69h",
+        "key": "CVZ",
+        "theorems": "Theorem 1.1 (spectral theorem); Remark 1.2 (degeneration); Example 1.4 (gauge points); Proposition 1.6 (Q~=min, R~=max); Remark 1.7 (Q~,R~ not multiplicative); Theorem 3.30 and Corollary 3.31 (singleton quantum functionals are universal spectral points)",
+        "title": "Universal points in the asymptotic spectrum of tensors",
+        "url": "https://arxiv.org/abs/1709.07851",
+        "used": "spectral-point definitions/duality, gauge points, singleton quantum functionals",
+        "venue": "J. Amer. Math. Soc. 36(1) (2023) 31-79, DOI 10.1090/jams/996",
+        "version": "arXiv:1709.07851v3 (26 May 2018)"
+      },
+      {
+        "author": "J. Zuiddam",
+        "caveat": "unrefereed 2026 preprint",
+        "fetched_response_id": "my0s4m3uvna8l1",
+        "key": "VZ26",
+        "theorems": "Theorem 1.1 / abstract: asymptotic spectrum evaluated at a fixed tensor is a closed interval",
+        "title": "The asymptotic spectrum of tensors is connected",
+        "url": "https://arxiv.org/abs/2611.34664",
+        "used": "Delta(T) = [Q~(T), R~(T)]",
+        "version": "arXiv:2611.34664v1 (25 Nov 2026)"
+      },
+      {
+        "author": "V. Strassen",
+        "doi": "10.1515/crll.1988.384.102",
+        "key": "STR88",
+        "title": "The asymptotic spectrum of tensors",
+        "used": "Theorem 3.8 and Eq. (3.10), cited through CVZ",
+        "venue": "J. Reine Angew. Math. 384 (1988) 102-152"
+      },
+      {
+        "author": "V. Strassen",
+        "doi": "10.1515/crll.1991.413.127",
+        "key": "STR91",
+        "title": "Degeneration and complexity of bilinear maps: some asymptotic spectra",
+        "used": "tight-tensor support-functional formula, cited through CVZ_GRAPH",
+        "venue": "J. Reine Angew. Math. 413 (1991) 127-180"
+      },
+      {
+        "authors": "V. Vassilevska Williams, Y. Xu, Z. Xu, R. Zhou",
+        "fetched_response_id": "my0s4bl3dmiehg",
+        "key": "VVWXZ24",
+        "theorems": "abstract: omega <= 2.371552 and alpha >= 0.321334",
+        "title": "New Bounds for Matrix Multiplication: from Alpha to Omega",
+        "url": "https://arxiv.org/abs/2307.07970",
+        "used": "exact rational upper bound omega <= 2371552/1000000 < 3",
+        "venue": "SODA 2024, DOI 10.1137/1.9781611977912.134",
+        "version": "arXiv:2307.07970v2 (4 Nov 2023)"
+      },
+      {
+        "author": "B. Li (arXiv listing; sibling text cites J. Alman and B. Li)",
+        "caveat": "unrefereed 2026 preprint",
+        "fetched_response_id": "my0s51mfl1kwnd",
+        "key": "ALMAN_LI26",
+        "theorems": "abstract (1): asymptotic rank of cw_2 is < 3.931, improving on border rank 4",
+        "title": "Asymptotic Rank Speedup Theorems, Revisited",
+        "url": "https://arxiv.org/abs/2605.21738",
+        "used": "R~(U_3) < 3931/1000",
+        "version": "arXiv:2605.21738v2 (23 Sep 2026)"
+      }
+    ],
+    "search_response_ids": {
+      "fetch_content": [
+        "my0rscih0asvmv",
+        "my0rvxnqdouyoy",
+        "my0s4cka0nrfm8",
+        "my0s4bl3dmiehg",
+        "my0s4nnv40zfvi",
+        "my0s4ma6b4kw1t",
+        "my0s4m3uvna8l1",
+        "my0s535ms2e69h",
+        "my0s51mfl1kwnd",
+        "my0rw6mqv78vz9"
+      ],
+      "followup_web_search": [
+        "my0rslbhjdatd3",
+        "my0rtddfomrmgf",
+        "my0rwfvlvndqrd",
+        "my0rxr4mskyo7p",
+        "my0s4hdmz4ijof"
+      ],
+      "startup_web_search": [
+        "my0rs57crajt2z",
+        "my0rs3q1c0dx3h"
+      ]
+    }
+  },
+  "summary": {
+    "all_checks_passed": true,
+    "check_count": 22,
+    "check_names": [
+      "identities_M2_C3_K4_C4_M4_powers",
+      "M2_profile_and_flatness",
+      "M2_box_lt2_and_exhaustive_monomial_max2",
+      "M2_slice_block_identity_and_rank_formula",
+      "M2_strassen7_exact",
+      "M2_rectangular_factorization_exact",
+      "M2_subrank_exact_2_and_border_3",
+      "M2_rank_exact_7",
+      "M2_endpoints_and_omega_certificates",
+      "M2_non_multiplicativity_all_four_measures",
+      "single_copy_separators_unconditional",
+      "spectral_equivalence_omega_threshold",
+      "gp8_perimeter_and_class_k_blindness",
+      "party_count_padding_preserves_matched_spectrum",
+      "unconditional_spectral_separators_without_omega",
+      "Y3_U3_single_copy_separates_spectral_open",
+      "catalog_profiles_and_flatness_all_exact",
+      "k4_open_route_no_known_separator",
+      "graph_cut_rank_formula_all_graphs",
+      "graph_bipartite_endpoints_exact",
+      "graph_triangle_omega_equivalence_and_open_C5_K4",
+      "sources_versions_and_caveats_recorded"
+    ],
+    "checks_passed": 22
+  },
+  "test_command": "python3 -m pytest -q tests/test_round18_mm_connection.py"
+}

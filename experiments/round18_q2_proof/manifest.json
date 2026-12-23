@@ -1,0 +1,40 @@
+{
+  "check_count": 10,
+  "claim_count": 11,
+  "command": "python3 -m experiments.round18_q2_proof.run_all",
+  "evidence_type": "exact integer/Fraction linear algebra, explicit invertible integer slice-space normal form matrices, Wedderburn Q-algebra product table, rank/dimension certificates, certified coordinate box, cited CVZ v3 definitions with response ids/URLs/hashes",
+  "lane": "round18_q2_proof",
+  "notes": "Slice-space compression proof of Q(T_pauli)=2. The 4-dimensional Pauli slice space is left-right equivalent to M_2 tensor I_2 (explicit Q0,Q1s). Assuming <3>_4 <= T_pauli, the tensor equation forces the four remaining-leg product vectors to span dimension 3 or 4. Dimension 3 is eliminated by a singleton diagonal label and the rank>=2 bound for compression of an invertible slice. Dimension 4 forces all compressed slices into the diagonal space and yields rank-3 U,V with U(X tensor I_2)V diagonal for all X, which is impossible by a 2x2 rank/orthogonality lemma. Together with the certified box <2>_4 <= T_pauli this proves Q(T_pauli)=2, improving the committed interval [2,3]. The proposed Case-B normalization/rank-one spanning sketch is audited and repaired; exact Q~ remains open.",
+  "notes_file": "notes.md",
+  "owner": "round18-q2-proof",
+  "parameters": {
+    "caps": {
+      "cocycle_triples_checked": 64,
+      "exact_finite_check_note": "Bounded finite checks certify finite identities/dimensions only; the nonexistence of a rank-3 restriction is a symbolic proof over C in notes.md, not a finite search promoted to a theorem.",
+      "label_patterns_enumerated_case_A": 256,
+      "orthogonality_F2_assignments_enumerated_case_B": 729,
+      "slice_space_matrices": 4,
+      "wedderburn_product_pairs_checked": 16
+    },
+    "exact_arithmetic": "Python integers and fractions.Fraction internally; all stored certificates are integers, strings, booleans, lists or dicts; no floats, no RNG, no clock, no sibling imports.",
+    "field": "Theorem over C (rank/dimension argument valid over C); exact certificates over Q; finite F_2 check is a sanity check of a field-independent 2x2 orthogonality core only.",
+    "no_floating_point": true,
+    "no_randomness": true,
+    "no_sibling_imports": true
+  },
+  "prefix": "R18Q2P-",
+  "results_bytes": 32910,
+  "results_file": "data/results.json",
+  "results_sha256": "c6df1d484a0be58684ba23e8d17ace881abce979b3becd194f7c0fd16d36ce48",
+  "round": 18,
+  "source_sha256": {
+    "experiments/round18_q2_proof/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/round18_q2_proof/claims.tsv": "0f20d567540a77f5c0fbaaa2fb88b61064ff7fb0728c4f876882bc5435eb86ac",
+    "experiments/round18_q2_proof/core.py": "937161d6a2408f19ca09bb9daee94f6b4d162b6c8f25e94100675d1fea138676",
+    "experiments/round18_q2_proof/notes.md": "4451b52f23b4d76052d5bd3740abc7070acb5ec74d253a975649ac0f3ec29fb0",
+    "experiments/round18_q2_proof/run_all.py": "5136d5a1cccf1cbd37021c2d2abb6c458f80d19b2375a515f2f9d534a5e581ab",
+    "experiments/round18_q2_proof/sections.py": "dcdf57d68bffa229dd576f47c63604eecd550630d15781c3ac4310ed654b9ae5",
+    "tests/test_round18_q2_proof.py": "f897fa64b8975c6fb0a5547ef44fd43a9fa007d05b711d06aaa3df5e1799dbe7"
+  },
+  "test_command": "python3 -m pytest -q tests/test_round18_q2_proof.py"
+}

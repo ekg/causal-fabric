@@ -1,0 +1,1200 @@
+{
+  "box_lower_bound": {
+    "box": {
+      "A": [
+        0,
+        1
+      ],
+      "B": [
+        0,
+        2
+      ],
+      "C": [
+        0,
+        3
+      ],
+      "D": [
+        0,
+        3
+      ]
+    },
+    "can_be_rescaled_to_unit_2": true,
+    "certificate_statement": "The coordinate box A={0,1}, B={0,2}, C=D={0,3} contains exactly the two matching support terms (0,0,0,0) and (1,2,3,3), both with Pauli coefficient +1; hence it restricts T_pauli to <2>_4.",
+    "inside_support_terms_a_b_c_d_coeff": [
+      [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        2,
+        3,
+        3,
+        1
+      ]
+    ],
+    "matching": true,
+    "party_projections": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        0,
+        3
+      ]
+    ],
+    "restricted_dense_in_2x2x2x2_labelling": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "restricted_equals_unit_tensor_2": true
+  },
+  "case_A": {
+    "case_A_statement": "If dim span{w_c : c in G} = 3, then span{w_c}=D_3. Each nonzero product vector w_c is a nonzero scalar multiple of some delta_p; surjectivity onto {delta_1,delta_2,delta_3} with four indices gives a label p* attained exactly once, say at c*. Coefficient matching in sum_c x_c tensor w_c = sum_p delta_p tensor delta_p gives x_{c*} proportional to delta_{p*}, of matrix rank 1, contradicting rank(x_{c*}) = rank(A_0 S_{c*} A_1^T) >= 2.",
+    "every_valid_pattern_has_a_singleton_label": true,
+    "example_min_compression_rank": 2,
+    "example_rank3_compression_ranks_c_0_to_3": [
+      3,
+      2,
+      2,
+      2
+    ],
+    "label_pattern_cap": 256,
+    "patterns_with_all_four_nonzero_w": 36,
+    "patterns_with_at_least_one_zero_w": 24,
+    "sylvester_rank_bound": {
+      "example_ranks_all_at_least_2": true,
+      "proof": "rank(A_0 S)=rank(A_0)=3; then Sylvester gives rank((A_0 S) A_1^T) >= 3 + 3 - 4 = 2.",
+      "statement": "For rank-3 A_0,A_1 in C^{3x4} and invertible S in M_4(C), rank(A_0 S A_1^T) >= rank(A_0) + rank(A_1^T) - 4 = 2."
+    },
+    "valid_label_patterns_with_all_three_labels": 60
+  },
+  "case_B": {
+    "case_B_statement": "If dim span{w_c : c in G} = 4, then the w_c are linearly independent; expanding delta_p in this basis and matching the coefficients of w_c in sum_c x_c tensor w_c = sum_p delta_p tensor delta_p shows x_c in D_3 for every c. By the slice-space normal form, {x_c} = {U (X tensor I_2) V : X in M_2} with U,V rank 3, and the core obstruction lemma contradicts diagonality for all X.",
+    "core_obstruction_lemma": {
+      "proof_outline": "Write rows u_p of U and columns v_q of V, reshape to 2x2 matrices U_p, W_q. Off-diagonal vanishing for all X gives U_p W_q^T = 0 for p != q. Rank 3 of U,V forces all U_p,W_q to be nonzero rank-one matrices, hence U_p = a_p b_p^T and W_q = c_q d_q^T with b_p . d_q = 0 for p != q. The 2x2 orthogonality lemma puts all b_p in a line L, so the three matrices U_p lie in the 2-dimensional space {a b^T : a in C^2}, contradicting linear independence of U_1,U_2,U_3 (row rank 3).",
+      "statement": "There are no U in C^{3x4} and V in C^{4x3} of rank 3 such that U (X tensor I_2) V is diagonal for every X in M_2(C)."
+    },
+    "literal_rank_one_spanning_counterexample": {
+      "all_annihilate_top_left_coefficient": true,
+      "all_rank_one": true,
+      "matrices": [
+        [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      ],
+      "matrix_ranks": [
+        1,
+        1,
+        1
+      ],
+      "space_dim": 3,
+      "span_dimension": 3,
+      "span_equals_top_left_zero_subspace": true,
+      "top_left_entry_values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "nilpotent_rank_one_normalization_caveat": {
+      "E00_trace": 1,
+      "E01_trace": 0,
+      "both_rank_one": true,
+      "conjugation_preserves_trace": true,
+      "note": "E_01 (entry (0,1), i.e. E_12 in 1-indexing) is nilpotent rank one (trace 0) and cannot be conjugated to E_00 (E_11 in 1-indexing, trace 1); normalization of a rank-one kernel element to E_11 tensor I_2 therefore requires left-right equivalence (which preserves the slice subspace), not conjugation."
+    },
+    "orthogonality_lemma": {
+      "F2_sanity_check": {
+        "assignments_enumerated": 729,
+        "assignments_with_all_cross_orthogonality": 3,
+        "assignments_with_offdiag_orthogonality": 3,
+        "cap": 729,
+        "exceptions": 0,
+        "scope_note": "Finite F_2 specialization of the field-independent 2x2 line-orthogonality core; not a proof by enumeration over C (the symbolic proof is in notes.md)."
+      },
+      "statement": "Let b_1,b_2,b_3,d_1,d_2,d_3 in C^2 be nonzero with b_p . d_q = 0 for all p != q. Then all b_p lie on one line L and all d_q lie on the orthogonal line L^perp; in particular b_p . d_q = 0 for all p,q."
+    }
+  },
+  "checks": [
+    {
+      "name": "startup_and_exact_contract",
+      "ok": true,
+      "summary": "web_search/fetch ids recorded; exact-arithmetic/no-float/no-RNG/no-sibling flags set."
+    },
+    {
+      "name": "structural_support_coefficients_and_ranks",
+      "ok": true,
+      "summary": "T_pauli support 16 with 12/4 signs; singleton flattening ranks 4 vs <3>_4 rank 3."
+    },
+    {
+      "name": "wedderburn_and_pauli_slices",
+      "ok": true,
+      "summary": "phi: C^omega[G] -> M_2(Q) verified on all 16 products; S_c invertible and span dim 4."
+    },
+    {
+      "name": "slice_space_normal_form_M2_tensor_I2",
+      "ok": true,
+      "summary": "Explicit integer Q0,Q1s with Q0^T S_c Q1s = 2(X_c tensor I_2); span equals M_2 tensor I_2."
+    },
+    {
+      "name": "case_A_elimination",
+      "ok": true,
+      "summary": "All 60 surjective label patterns have a singleton label; invertible slice compression rank >= 2."
+    },
+    {
+      "name": "case_B_elimination_and_counterexample",
+      "ok": true,
+      "summary": "2x2 orthogonality lemma verified (F_2 sanity 3/3, 0 exceptions); rank-one spanning counterexample and nilpotent caveat certified."
+    },
+    {
+      "name": "box_lower_bound_unit_2",
+      "ok": true,
+      "summary": "Coordinate box A={0,1},B={0,2},C=D={0,3} restricts T_pauli to <2>_4 exactly."
+    },
+    {
+      "name": "theorem_Q_T_pauli_equals_2",
+      "ok": true,
+      "summary": "Upper bound 2 + certified lower bound 2 give Q(T_pauli)=2; strict improvement over committed [2,3]."
+    },
+    {
+      "name": "proposed_case_B_audit",
+      "ok": true,
+      "summary": "Proposed Case-B sketch audited: valid reduction parts recorded, normalization and rank-one spanning gaps recorded, repair stated."
+    },
+    {
+      "name": "sources_and_open_ledger",
+      "ok": true,
+      "summary": "CVZ v3 definitions with URL/version/theorem section/response ids/hash recorded; open ledger and risks nonempty."
+    }
+  ],
+  "command": "python3 -m experiments.round18_q2_proof.run_all",
+  "comparison": {
+    "committed_Q_T_pauli_before_this_lane": "[2,3]",
+    "committed_Q_T_pauli_source": "R17K4-08 / R17PAULI-16: Q(T_pauli) in [2,3], product-pairing d_B=3 gap recorded",
+    "committed_Q_T_trivial": "2 exact (committed R17K4-08 / R17PAULI-16, cited as data only)",
+    "committed_Qtilde_T_pauli_lower": ">= 2^{2 H_2(1/3)} = 9/2^{4/3} > 3 (committed R17PAULI-05/06, cited as data only)",
+    "compatible_with_committed_interval": true,
+    "exact_cube_certificate_qtilde_above_3": {
+      "meaning": "(9/2^(4/3))^3 = 729/16 > 27 = 3^3",
+      "nine_cubed": 729,
+      "strict_inequality": true,
+      "three_cubed_times_16": 432
+    },
+    "gap_comment": "Since Q(T_pauli)=2 and committed Q~(T_pauli) >= 9/2^(4/3) > 3, the single-copy/asymptotic gap 2 = Q(T_pauli) < Q~(T_pauli) is strict; exact Q~ remains open.",
+    "new_Q_T_pauli": 2,
+    "relation_to_committed_R17K4_theorems": "Committed round17_k4_subrank Theorem 4 gives the trace-slice characterization for K^{(N)} and Theorem 5 is the product-pairing single-copy theorem whose d_B=3 gap left T_pauli in [2,3]. This lane does not use Theorem 5: it proves the twisted slice-space normal form directly (Q0^T S_c Q1s = 2(X_c tensor I_2)) and closes the single-copy value at 2 by the core obstruction lemma.",
+    "strict_improvement_over_committed_interval": true,
+    "strict_single_copy_asymptotic_gap": true
+  },
+  "definitions": {
+    "compressed_slices": "x_c = (A_0 tensor A_1)(S_c) = A_0 S_c A_1^T in C^3 tensor C^3.",
+    "diagonal_space": "D_3 = span{delta_1,delta_2,delta_3} with delta_p = e_p tensor e_p in C^3 tensor C^3.",
+    "field": "The theorem is over C (the argument uses only rank/dimension identities valid over C). All exact certificates are over Q with integer entries; the lower-bound box is over Q. No float, RNG, clock or sibling import is used.",
+    "group": "G = F_2^2 = {0,1,2,3} with bit encoding (a_1,a_2) = ((a>>1)&1, a&1) and addition a+b = a XOR b.",
+    "remaining_leg_product_vectors": "w_c = A_2 e_c tensor A_3 e_c in C^3 tensor C^3 (four product vectors on the remaining two legs).",
+    "restriction": "For 4-party tensors S,T, S <= T iff S = (A_0 tensor A_1 tensor A_2 tensor A_3) T for linear maps A_i.",
+    "slice_space_L": "L = span{S_c : c in G} subset M_4(C), of dimension 4.",
+    "slice_space_normal_form": "{U (X tensor I_2) V : X in M_2(C)} for rank-3 matrices U in C^{3x4}, V in C^{4x3}; certified by Q0^T S_c Q1s = 2 (X_c tensor I_2).",
+    "slices_S_c": "S_c = sum_{a+b=c} omega(a,b) e_a tensor e_b, viewed as a 4x4 matrix in the basis e_a; T_pauli = sum_c S_c tensor (e_c tensor e_c).",
+    "subrank": "Q(T) = max{r in N : <r>_4 <= T}; Q~(T) = lim_n Q(T^{tensor n})^{1/n} (CVZ arXiv:1709.07851v3 Sec. 1.1).",
+    "tensor_pauli": "T_pauli = sum_{a,b in G} omega(a,b) |a,b,a+b,a+b>, omega(a,b)=(-1)^{a_1 b_2}.",
+    "tensor_trivial": "T_trivial = sum_{a,b in G} |a,b,a+b,a+b> (same support, all coefficients +1).",
+    "unit_tensor": "<r>_4 = sum_{j=1}^r e_j tensor e_j tensor e_j tensor e_j.",
+    "wedderburn_map": "phi(e_0)=I_2, phi(e_1)=diag(1,-1), phi(e_2)=[[0,1],[1,0]], phi(e_3)=[[0,1],[-1,0]], a unital Q-algebra isomorphism C^omega[G] -> M_2(Q)."
+  },
+  "lane": "round18_q2_proof",
+  "open_ledger": {
+    "open_problems": [
+      "Exact Q~(T_pauli) and Q~(T_trivial) inside the committed interval [9/2^{4/3},4] (equivalently [2^{2H_2(1/3)},4]) remain open, and equality of the two values is open.",
+      "Exact Q(T_trivial)=2 and the prior interval Q(T_pauli) in [2,3] are committed sibling results cited as data; this lane only improves Q(T_pauli) to exact 2 and does not re-prove Q(T_trivial).",
+      "Extension of this slice-space compression proof to other tensors (for example OA_+, OA_- or other twisted cocycles) is not claimed; only T_pauli in the committed convention is proved.",
+      "The exact proposed Case-B kernel/normalization block argument is not accepted as written; a replacement orthogonality lemma is used. Any future audit should re-check the repair independently.",
+      "No asymptotic improvement, no spectral separator and no general non-monomial classification is obtained in this lane."
+    ],
+    "residual_risks": [
+      "The proof depends on the party/basis/bit conventions (a_1,a_2)=((a>>1)&1,a&1) and omega(a,b)=(-1)^{a_1 b_2}; a different cocycle representative or party order requires a re-check (the committed conventions are fixed and tested here).",
+      "The slice-space normal-form step uses a left-right equivalence with integer matrices Q0,Q1s of determinants 4 and -4; this is char-0 algebra and is not claimed in characteristic 2 (where the finite F_2 sanity check is not the proof).",
+      "The significant upgrade from committed [2,3] to exact 2 should be independently audited before a manuscript claim; coordinator claims/manifest rebuild is outside this lane.",
+      "No finite computation proves a C-statement; finite certificates only verify the algebraic identities/dimensions used by the written proof. No tensor-power or asymptotic search is run here.",
+      "One external fetch (toc.cs.uchicago.edu PDF) failed DNS; a web search summary about Q(M_2) was internally inconsistent and was not used. Only CVZ definitions are relied upon, and they were fetched from arXiv v3 with recorded ids/hashes."
+    ]
+  },
+  "owner": "round18-q2-proof",
+  "parameters": {
+    "caps": {
+      "cocycle_triples_checked": 64,
+      "exact_finite_check_note": "Bounded finite checks certify finite identities/dimensions only; the nonexistence of a rank-3 restriction is a symbolic proof over C in notes.md, not a finite search promoted to a theorem.",
+      "label_patterns_enumerated_case_A": 256,
+      "orthogonality_F2_assignments_enumerated_case_B": 729,
+      "slice_space_matrices": 4,
+      "wedderburn_product_pairs_checked": 16
+    },
+    "exact_arithmetic": "Python integers and fractions.Fraction internally; all stored certificates are integers, strings, booleans, lists or dicts; no floats, no RNG, no clock, no sibling imports.",
+    "field": "Theorem over C (rank/dimension argument valid over C); exact certificates over Q; finite F_2 check is a sanity check of a field-independent 2x2 orthogonality core only.",
+    "no_floating_point": true,
+    "no_randomness": true,
+    "no_sibling_imports": true
+  },
+  "prefix": "R18Q2P-",
+  "proposed_case_B_audit": {
+    "gaps_and_caveats": [
+      "The phrase 'normalize to E_11 tensor I_2' is only valid via a left-right equivalence preserving the subspace M_2 tensor I_2 (using transformations (A tensor B)^T (X tensor I_2) (C tensor (B^T)^{-1}) = (A^T X C) tensor I_2); conjugation alone cannot map the nilpotent rank-one matrix E_12 to E_11 because trace is a conjugation invariant.",
+      "The final inference 'resulting compressed space has a 2-dimensional block ... every rank-one element must annihilate that coefficient, so rank-one elements cannot span the space' is not rigorously specified (which 2-dimensional block and which coefficient). As a standalone statement about the 3-dimensional subspace {M in M_2 : M_00 = 0}, it is false: E_12, E_21, E_22 are rank-one matrices annihilating the top-left coefficient and they span the whole 3-dimensional subspace."
+    ],
+    "proposed_sketch_restated": "If the four product vectors on the remaining two legs span dimension 4, the compressed Pauli slice space must itself be the 3-dimensional diagonal space, its compression kernel contains a nonzero singular matrix, normalize to E_11 tensor I_2, resulting compressed space has a 2-dimensional block proportional to the remaining bottom-right coefficient, every rank-one element must annihilate that coefficient, so rank-one elements cannot span the space.",
+    "repair_used_in_this_lane": "The core obstruction lemma (no rank-3 U,V with U(X tensor I_2)V diagonal for all X) closes Case B directly from the slice-space normal form; the normalization/kernel-block sketch is therefore unnecessary and is not relied upon as written.",
+    "valid_parts": [
+      "In the dim-4 case, independence of w_c and matching coefficients forces x_c in D_3 for all c and span{x_c}=D_3.",
+      "The compression map on the 4-dimensional slice space L has 1-dimensional kernel, and any nonzero element of that kernel is singular: if an element were invertible, its compression would have rank >= 2, not 0.",
+      "A nonzero singular element of L corresponds, under the slice-space normal form, to X tensor I_2 with rank-one X in M_2."
+    ],
+    "verdict_on_sketch": "The proposed sketch is directionally sound but incomplete as written; its final rank-one spanning step is refuted by an explicit counterexample and its normalization step requires left-right equivalence. The theorem Q(T_pauli)=2 is nevertheless proved by the repaired/independent argument of this lane."
+  },
+  "round": 18,
+  "slice_space": {
+    "M2_tensor_I2_basis_Epq_tensor_I2": [
+      [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ]
+    ],
+    "M2_tensor_I2_span_dimension": 4,
+    "Q0_det": 4,
+    "Q1_scaled_det": -4,
+    "Xc_tensor_I2_mats_c_0_to_3": [
+      [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          -1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          -1
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          -1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          -1,
+          0,
+          0
+        ]
+      ]
+    ],
+    "all_slices_invertible": true,
+    "combined_span_rank_Xc_tensor_I2_and_M2I2": 4,
+    "equivalence_Q0": [
+      [
+        1,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0,
+        -1
+      ],
+      [
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        -1,
+        0
+      ]
+    ],
+    "equivalence_Q1_scaled": [
+      [
+        1,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0,
+        -1
+      ],
+      [
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        -1,
+        1,
+        0
+      ]
+    ],
+    "identity_Q0T_S_c_Q1scaled_equals_2_Xc_tensor_I2": true,
+    "normal_form_lemma": {
+      "derivation": "From Q0^T S_c Q1s = 2 (X_c tensor I_2) and invertibility of Q0,Q1s, S_c = 2 Q0^{-T}(X_c tensor I_2)Q1s^{-1}. Put U=A_0 Q0^{-T} and V=Q1s^{-1} A_1^T. Then A_0 S_c A_1^T = U (2 X_c tensor I_2) V; since 2X_c ranges over M_2(C), the claim follows. Conversely every rank-3 U,V arises from A_0=U Q0^T and A_1=(Q1s V)^T, so the normal form captures all rank-3 compressions.",
+      "finite_identity_certificate": true,
+      "statement": "For any rank-3 linear maps A_0,A_1: C^4 -> C^3, the compressed slice space span{A_0 S_c A_1^T : c in G} equals {U (X tensor I_2) V : X in M_2(C)} for some rank-3 matrices U in C^{3x4} and V in C^{4x3}."
+    },
+    "scaling_factor_in_identity": 2,
+    "slice_determinants_c_0_to_3": [
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    "slice_span_dimension": 4,
+    "slices_S_c_c_0_to_3": [
+      [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          -1
+        ]
+      ],
+      [
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          -1
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          -1,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          -1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ]
+    ],
+    "span_equals_M2_tensor_I2": true
+  },
+  "sources": {
+    "committed_sibling_claims_cited_as_data": [
+      "R17K4-08: Q(T_trivial)=2; Q(T_pauli) in [2,3] with product-pairing d_B=3 gap",
+      "R17PAULI-16: committed single-copy interval citation",
+      "R17PAULI-05/R17PAULI-06: Q~(T_pauli) >= 2^{2H_2(1/3)} = 9/2^{4/3}"
+    ],
+    "committed_siblings_read_as_data_only": [
+      "experiments/round17_k4_subrank/notes.md",
+      "experiments/round17_k4_subrank/claims.tsv",
+      "experiments/round17_pauli/notes.md",
+      "experiments/round17_pauli/claims.tsv"
+    ],
+    "failed_fetches": [
+      {
+        "status": "failed_dns",
+        "url": "https://toc.cs.uchicago.edu/articles/v017a002/v017a002.pdf",
+        "used": false
+      }
+    ],
+    "novelty_note": "The definitions of restriction/subrank are from CVZ; the slice-space compression argument, its finite certificates and the corrected Case-B obstruction are proved independently in this lane. No priority claim is made.",
+    "primary": [
+      {
+        "arxiv": "arXiv:1709.07851v3",
+        "authors": "Matthias Christandl, Peter Vrana, Jeroen Zuiddam",
+        "doi": "10.1090/jams/996",
+        "journal": "Journal of the American Mathematical Society 36(1) (2023) 31-79",
+        "key": "CVZ1709",
+        "normalized_quote": "subrank Q(f) = max{s in N | <s> <= f}, asymptotic subrank Q~(f) = lim_{n->infty} Q(f^{tensor n})^{1/n}",
+        "normalized_quote_sha256": "b1f91c02d1a1ec25171d131ee0e40f14a6079b0393ce8854c971e6191d61eb8d",
+        "pdf_text_sha256": "88bba3bce34f8d4ed85264fa6cc0693cdc2f1f57195762c237331ee2a1642ac6",
+        "pdf_url": "https://arxiv.org/pdf/1709.07851",
+        "response_ids": [
+          "my0rzcf39j4r3w",
+          "my0rzo1cgu5ld1"
+        ],
+        "title": "Universal points in the asymptotic spectrum of tensors",
+        "url": "https://arxiv.org/abs/1709.07851",
+        "used": "Section 1.1 definitions of restriction f >= g, tensor product, unit tensor <n>, subrank Q(f)=max{s: <s> <= f}, and asymptotic subrank Q~(f)=lim_n Q(f^{tensor n})^{1/n}.",
+        "version_date": "26 May 2018"
+      },
+      {
+        "arxiv": "arXiv:2212.01668v2",
+        "authors": "Matthias Christandl, Fulvio Gesmundo, Jeroen Zuiddam",
+        "doi": "10.1137/22M1543276",
+        "journal": "SIAM J. Applied Alg. Geom. 7(4) (2023) 742-767",
+        "key": "CGS2212",
+        "response_ids": [
+          "my0rzmgcotm7fc"
+        ],
+        "title": "A Gap in the Subrank of Tensors",
+        "url": "https://arxiv.org/abs/2212.01668",
+        "used": "abstract context only; not used for the proof",
+        "version_date": "24 Nov 2023"
+      }
+    ]
+  },
+  "startup_web_search": {
+    "fetches": [
+      {
+        "mode": "readable",
+        "response_id": "my0rzcf39j4r3w",
+        "status": "ok",
+        "url": "https://arxiv.org/abs/1709.07851"
+      },
+      {
+        "mode": "readable",
+        "pdf_text_sha256": "88bba3bce34f8d4ed85264fa6cc0693cdc2f1f57195762c237331ee2a1642ac6",
+        "response_id": "my0rzo1cgu5ld1",
+        "status": "ok",
+        "url": "https://arxiv.org/pdf/1709.07851"
+      },
+      {
+        "mode": "readable",
+        "note": "not used; recorded as an honest fetch failure",
+        "response_id": null,
+        "status": "failed_dns",
+        "url": "https://toc.cs.uchicago.edu/articles/v017a002/v017a002.pdf"
+      },
+      {
+        "mode": "readable",
+        "response_id": "my0rzmgcotm7fc",
+        "status": "ok",
+        "url": "https://arxiv.org/abs/2212.01668"
+      }
+    ],
+    "note": "web_search and fetch_content were executed before any lane file was created or edited.",
+    "searches": [
+      {
+        "query": "Christandl Vrana Zuiddam Universal points in the asymptotic spectrum of tensors arXiv 1709.07851 subrank definition restriction",
+        "response_id": "my0rz6ah88av3y"
+      },
+      {
+        "query": "tensor subrank slice space compression diagonal restriction <r>_4 unit tensor M_2(C) Pauli twisted group algebra",
+        "response_id": "my0rz9f7y7lrfj"
+      },
+      {
+        "query": "subrank of multiplication tensor M_2(C) Q(M_2)=3 single copy exact",
+        "response_id": "my0rz8nknx7su6"
+      },
+      {
+        "query": "Christandl Gesmundo Zuiddam \"subrank of matrix multiplication\" exact Q(M_2)=3 Theorem",
+        "response_id": "my0rzk4k93ggg6"
+      },
+      {
+        "query": "\"subrank\" \"matrix multiplication\" \"Theorem\" Q(<2,2,2>)=3 Christandl Gesmundo Zuiddam 2020",
+        "response_id": "my0rztjgh5k1ur"
+      }
+    ],
+    "web_search_enabled_observed": true
+  },
+  "structural": {
+    "field_of_tensor_entries": "Q (entries in {+1,-1,0})",
+    "pauli_canonical_flattening_ranks_masks_1_3_5_7_9_11_13": {
+      "1": 4,
+      "11": 4,
+      "13": 4,
+      "3": 4,
+      "5": 16,
+      "7": 4,
+      "9": 16
+    },
+    "pauli_coefficient_counts": {
+      "-1": 4,
+      "1": 12
+    },
+    "pauli_negative_support_positions": [
+      [
+        2,
+        1,
+        3,
+        3
+      ],
+      [
+        2,
+        3,
+        1,
+        1
+      ],
+      [
+        3,
+        1,
+        2,
+        2
+      ],
+      [
+        3,
+        3,
+        0,
+        0
+      ]
+    ],
+    "pauli_singleton_flattening_ranks_masks_1_2_4_8": [
+      4,
+      4,
+      4,
+      4
+    ],
+    "pauli_support_terms": [
+      [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        1
+      ],
+      [
+        [
+          0,
+          1,
+          1,
+          1
+        ],
+        1
+      ],
+      [
+        [
+          0,
+          2,
+          2,
+          2
+        ],
+        1
+      ],
+      [
+        [
+          0,
+          3,
+          3,
+          3
+        ],
+        1
+      ],
+      [
+        [
+          1,
+          0,
+          1,
+          1
+        ],
+        1
+      ],
+      [
+        [
+          1,
+          1,
+          0,
+          0
+        ],
+        1
+      ],
+      [
+        [
+          1,
+          2,
+          3,
+          3
+        ],
+        1
+      ],
+      [
+        [
+          1,
+          3,
+          2,
+          2
+        ],
+        1
+      ],
+      [
+        [
+          2,
+          0,
+          2,
+          2
+        ],
+        1
+      ],
+      [
+        [
+          2,
+          1,
+          3,
+          3
+        ],
+        -1
+      ],
+      [
+        [
+          2,
+          2,
+          0,
+          0
+        ],
+        1
+      ],
+      [
+        [
+          2,
+          3,
+          1,
+          1
+        ],
+        -1
+      ],
+      [
+        [
+          3,
+          0,
+          3,
+          3
+        ],
+        1
+      ],
+      [
+        [
+          3,
+          1,
+          2,
+          2
+        ],
+        -1
+      ],
+      [
+        [
+          3,
+          2,
+          1,
+          1
+        ],
+        1
+      ],
+      [
+        [
+          3,
+          3,
+          0,
+          0
+        ],
+        -1
+      ]
+    ],
+    "rank3_map_lemma": {
+      "hypothesis_verified": true,
+      "proof": "The singleton flattening rank of <3>_4 is 3, while that of the left side is at most rank(A_i) <= 3. Hence rank(A_i) >= 3, so rank(A_i) = 3.",
+      "statement": "If (A_0 tensor A_1 tensor A_2 tensor A_3) T_pauli = <3>_4 with A_i: C^4 -> C^3, then rank(A_i) = 3 for every i."
+    },
+    "same_support_pauli_trivial": true,
+    "support_size_pauli": 16,
+    "support_size_trivial": 16,
+    "trivial_canonical_flattening_ranks_masks_1_3_5_7_9_11_13": {
+      "1": 4,
+      "11": 4,
+      "13": 4,
+      "3": 4,
+      "5": 16,
+      "7": 4,
+      "9": 16
+    },
+    "unit3_canonical_flattening_ranks_masks_1_3_5_7_9_11_13": {
+      "1": 3,
+      "11": 3,
+      "13": 3,
+      "3": 3,
+      "5": 3,
+      "7": 3,
+      "9": 3
+    },
+    "unit3_singleton_flattening_ranks_masks_1_2_4_8": [
+      3,
+      3,
+      3,
+      3
+    ]
+  },
+  "summary": {
+    "all_checks_passed": true,
+    "check_count": 10,
+    "claim_count": 11,
+    "failed_checks": [],
+    "result": "Q(T_pauli) = 2",
+    "verdict": "proved"
+  },
+  "test_command": "python3 -m pytest -q tests/test_round18_q2_proof.py",
+  "theorem": {
+    "certified_lower_bound_box": {
+      "A": [
+        0,
+        1
+      ],
+      "B": [
+        0,
+        2
+      ],
+      "C": [
+        0,
+        3
+      ],
+      "D": [
+        0,
+        3
+      ]
+    },
+    "exact_value": 2,
+    "id": "Q(T_pauli)=2",
+    "lower_bound": {
+      "method": "Coordinate box A={0,1}, B={0,2}, C=D={0,3} restricts T_pauli to <2>_4 exactly with coefficients +1.",
+      "proved": true,
+      "result": "Q(T_pauli) >= 2 via the certified box <2>_4 <= T_pauli"
+    },
+    "proof_repaired_from_proposed_sketch": true,
+    "statement": "For T_pauli = sum_{a,b in F_2^2} (-1)^{a_1 b_2} |a,b,a+b,a+b> over C, Q(T_pauli) = 2.",
+    "upper_bound": {
+      "finite_certificates": {
+        "case_A_example_min_compression_rank": 2,
+        "core_obstruction_F2_sanity_exceptions": 0,
+        "slice_space_normal_form_identity": true
+      },
+      "method": "Suppose <3>_4 <= T_pauli with rank-3 local maps A_0,...,A_3. Decompose T_pauli = sum_c S_c tensor delta_c, set x_c=A_0 S_c A_1^T and w_c=A_2 e_c tensor A_3 e_c. The tensor equation sum_c x_c tensor w_c = sum_p delta_p tensor delta_p gives D_3 subseteq span{w_c}, so dim span{w_c} is 3 or 4. Case 3 is eliminated by matching a singleton diagonal label and the rank bound rank(A_0 S_c A_1^T) >= 2. Case 4 forces x_c in D_3 for all c and, via the slice-space normal form Q0^T S_c Q1s = 2(X_c tensor I_2), yields rank-3 U,V with U(X tensor I_2)V diagonal for all X; the core obstruction lemma forbids this.",
+      "proved": true,
+      "result": "Q(T_pauli) <= 2 (<3>_4 <= T_pauli is impossible)"
+    },
+    "verdict": "proved"
+  },
+  "wedderburn": {
+    "P_diagonal_entries_b_0_to_3": [
+      1,
+      1,
+      1,
+      -1
+    ],
+    "X_linear_independence_rank": 4,
+    "X_mats_description": [
+      "I_2",
+      "diag(1,-1)",
+      "[[0,1],[1,0]]",
+      "[[0,1],[-1,0]]"
+    ],
+    "X_mats_in_order_a_0_1_2_3": [
+      [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          -1
+        ]
+      ],
+      [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          1
+        ],
+        [
+          -1,
+          0
+        ]
+      ]
+    ],
+    "algebra_statement": "phi(e_a)=X_a is a unital Q-algebra isomorphism C^omega[G] -> M_2(Q) with omega(a,b)=(-1)^(a_1 b_2).",
+    "all_16_basis_products_verified": true,
+    "cocycle_triples_checked": 64,
+    "cocycle_violations": 0,
+    "coordinate_matrix_B_columns_vec_Xa": [
+      [
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        1,
+        -1
+      ],
+      [
+        1,
+        -1,
+        0,
+        0
+      ]
+    ],
+    "coordinate_matrix_det": 4,
+    "identity_S_c_equals_L_c_P": true,
+    "omega_table_rows_a_0_to_3_cols_b_0_to_3": [
+      [
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        -1,
+        1,
+        -1
+      ],
+      [
+        1,
+        -1,
+        1,
+        -1
+      ]
+    ]
+  }
+}

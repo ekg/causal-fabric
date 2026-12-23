@@ -325,11 +325,15 @@ cannot be filled by a triangulation using 2D triangles, so F5 does not apply.
 - **Not proved by the proposed proof:** determination of `f` on genuinely
   3D bodies such as tetrahedra from triangle bounds alone. The difference-body
   route is genuinely 2D (the three edge vectors of a triangle sum to zero).
-- **Open/conditional:** a stronger 3D argument would need a spherical
-  cosine/Radon injectivity and density lemma for planar support functions; no
-  unconditional 3D classification is claimed. No explicit counterexample to
-  such a stronger lemma is proved here; the proved obstruction is to the
-  proposed direct proof, not to the possibility of an alternative 3D theorem.
+- **Superseded by `round17_higherdim` (post-Wave-1 result):** under the same
+  A1,A2,A5,TB plus HL (or A6) hypotheses, `f=W_2` holds on all compact convex
+  bodies in every dimension `n>=2`. The proof uses the signed-measure
+  representation, planar F1-F6 on every 2-plane, the fact that odd planar
+  support functions span all odd 1-homogeneous functions, hyperplane moment
+  annihilation, and injectivity of the Funk transform on even measures (the
+  required spherical cosine/Radon injectivity motivating the former open
+  item). This lane's tetrahedral non-zonotope obstruction remains valid only
+  as an obstruction to the direct segment-decomposition proof route.
 
 Source priority: `Delta`-zonotopes for higher-dimensional simplices are
 discussed in Živaljević arXiv:1307.5138; the cuboctahedron triangular-facet

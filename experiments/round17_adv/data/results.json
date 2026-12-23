@@ -1398,9 +1398,9 @@
         "replicated_with_qualification": 75,
         "underdetermined": 41
       },
-      "finding": "No target Wave-1 claim was refuted by the fresh audit; the lane preserves the central honest negative: no unconditional geometric-price separation B(T)=B(S), P_X(T)!=P_X(S) is established by any Wave-1 lane; d=3 and the actual threshold below 25 remain open; no CA or stabilizer price separation exists.",
+      "finding": "No target Wave-1 claim was refuted by the fresh Wave-1 audit; the original D6 honest negative records that no Wave-1 lane alone established an unconditional geometric-price separation B(T)=B(S), P_X(T)!=P_X(S). The later remediation lanes round17_geoexist and round17_uncond establish such a separation for the declared finite-metric GP1-GP8 price P_theta (D_2/U_2, exact gap (1/2)log2(32/27)); that new central result is independently audited in round17_audit2, while balanced, four-party, source-P_E and CA price separations remain open.",
       "id": "D6",
-      "repair": "none; preserve open/conditional statuses.",
+      "repair": "D6 wording updated at post-remediation audit integration; do not repeat the stale statement that no unconditional geometric-price separation exists.",
       "severity": "honest_negative_preserved"
     }
   ],
@@ -3008,7 +3008,7 @@
       "item": "B(D_d)=B(U_d), D_d~Y_d, P(D_d)=P(Y_d)",
       "lane": "diagonal",
       "simplest_explanation": "D_d is obtained from Y_d by one diagonal local scaling; U_d Gram is diag(d-1,2,...,2); equality of B is a 2-line Gram calculation; P(D_d)=P(Y_d) is definitional GL/restriction invariance; U_d is the known little CW tensor cw_{d-1}.",
-      "substitute_risk": "engineered singleton/diagonal scaling; no unconditional geometric price separation; d=25 is only sufficient inequality threshold; d=3 open"
+      "substitute_risk": "engineered singleton/diagonal scaling; no Wave-1 unconditional geometric price separation (remediation finite-metric result audited separately); d=25 is only sufficient inequality threshold; d=3 source P_E open"
     },
     {
       "classification": "pass",
@@ -3099,7 +3099,7 @@
       "item": "omega equivalence",
       "lane": "functionals",
       "simplest_explanation": "Strassen Q_asy(M2)=4 / R_asy(M2)=2^omega duality; open whether omega>2.",
-      "substitute_risk": "no unconditional non-cut spectral point"
+      "substitute_risk": "no unconditional non-cut spectral point in Wave-1; remediation finite-metric result separate"
     },
     {
       "classification": "prior_result_reproduction",
@@ -3156,9 +3156,9 @@
     "Full 64x64 characteristic polynomials for order-8 group tensors were not independently recomputed; equality checked via rank/trace/trace^2/flatness/zeros on all 14 cuts.",
     "External SLOCC invariants (5-qubit family), Eq.(21) LU invariant formula and some source-lane metadata claims are parsed/arithmetic-checked, not re-derived from primary texts in this lane.",
     "Original stale provenance snapshots were refreshed at integration; determinism tests are grouped sequentially by tools/run_tests_parallel.py.",
-    "d=3 balanced pair (GHZ_3 vs W_3) geometric price separation; actual threshold for D_d/U_d in {2,...,25}; non-additive/general-tensor spectral points beyond shared labels all remain open.",
+    "d=3 balanced pair (GHZ_3 vs W_3) geometric price separation; actual source-P_E threshold for D_d/U_d in {2,...,25}; non-additive/general-tensor spectral points beyond shared labels all remain open.",
     "Rule-150 minimal-depth ratio unboundedness, wrapped-ring minimal depth, GF(3) n=4 rigidity scan, and general-n stabilizer/cut-collapse remain open.",
-    "Source priority claims are search-bounded; no audited source settles the central B->P_X implication."
+    "Source priority claims are search-bounded; the central B->P_X implication is refuted within the declared finite-metric GP1-GP8 class by remediation lanes (audited in round17_audit2), but no source Euclidean P_E settlement is claimed."
   ],
   "owner": "round17-tensor-adv",
   "provenance": {
@@ -3256,9 +3256,9 @@
       "experiments/round17_adv/audit_foundations_diagonal.py": "a79f4faee1e30f9b391036dfd9d0fa5e134f7e01c954f6f0be2a4f911ce64607",
       "experiments/round17_adv/audit_func_inv_ca.py": "d1c4c047a67f3d041073736cf59cef3823f5ac6736fd4c30a86c2ac920683112",
       "experiments/round17_adv/audit_stab_iso.py": "888e53ced75a34182e421d7e092e9c7eafb92fcdd3f8a0f19c8cb7db1aecde03",
-      "experiments/round17_adv/claims.tsv": "81d9bc59cf13c923a7658d3bf2c69319859c2ef412bc34f18d8658f500f99745",
-      "experiments/round17_adv/core.py": "9dc88dce0d472bb32473444169458ae0e9aa8dbe5a1b40e6f1db99ed4e64d2a0",
-      "experiments/round17_adv/notes.md": "ed3544851ae06123e5d8686d265a454fa6758f1150833f3e23cf5d366b66f094",
+      "experiments/round17_adv/claims.tsv": "9dd66bed0f34752e1a24a1c3b47e02a49c328e7cb8ac7c72b145931a8a1fec7f",
+      "experiments/round17_adv/core.py": "8a4bde80358de8f52c0d14f1f4d401e871c66d6b6d09e4eaec655bde9d5e8a1d",
+      "experiments/round17_adv/notes.md": "9d0f4c7fcc2fde631768472af8a42a0cb4e24d9f34b5be7aa83012a0ab87ca3f",
       "experiments/round17_adv/run_all.py": "072713b9b80c131a387424226f7b5d95c098d8c1606c00ba23e0b0ad66dbffdf",
       "tests/test_round17_adv.py": "d4d8ce3a4a1bb25c11981c400d017f7cac43312e4dd88c1be0b4885e7f477983"
     },
@@ -3285,9 +3285,9 @@
       "experiments/round17_adv/audit_foundations_diagonal.py": "a79f4faee1e30f9b391036dfd9d0fa5e134f7e01c954f6f0be2a4f911ce64607",
       "experiments/round17_adv/audit_func_inv_ca.py": "d1c4c047a67f3d041073736cf59cef3823f5ac6736fd4c30a86c2ac920683112",
       "experiments/round17_adv/audit_stab_iso.py": "888e53ced75a34182e421d7e092e9c7eafb92fcdd3f8a0f19c8cb7db1aecde03",
-      "experiments/round17_adv/claims.tsv": "81d9bc59cf13c923a7658d3bf2c69319859c2ef412bc34f18d8658f500f99745",
-      "experiments/round17_adv/core.py": "9dc88dce0d472bb32473444169458ae0e9aa8dbe5a1b40e6f1db99ed4e64d2a0",
-      "experiments/round17_adv/notes.md": "ed3544851ae06123e5d8686d265a454fa6758f1150833f3e23cf5d366b66f094",
+      "experiments/round17_adv/claims.tsv": "9dd66bed0f34752e1a24a1c3b47e02a49c328e7cb8ac7c72b145931a8a1fec7f",
+      "experiments/round17_adv/core.py": "8a4bde80358de8f52c0d14f1f4d401e871c66d6b6d09e4eaec655bde9d5e8a1d",
+      "experiments/round17_adv/notes.md": "9d0f4c7fcc2fde631768472af8a42a0cb4e24d9f34b5be7aa83012a0ab87ca3f",
       "experiments/round17_adv/run_all.py": "072713b9b80c131a387424226f7b5d95c098d8c1606c00ba23e0b0ad66dbffdf",
       "experiments/round17_balanced/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "experiments/round17_balanced/claims.tsv": "f88bbb4909f8dd17c706abec3833c330eece16ab7573727aa02e0d22851adf91",
@@ -3311,18 +3311,18 @@
       "experiments/round17_cw/notes.md": "866ff9318e5999aebc12e53450fd3c6b8dc274e2b2f8f9ec397fefc99a7b239f",
       "experiments/round17_cw/run_all.py": "7a610300e2165040eda4ed42de8bb55262fb8288a5d73d156160d1ce8e9b3193",
       "experiments/round17_diagonal/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "experiments/round17_diagonal/claims.tsv": "7449a6859bf0c5452cebce6bb3cb9d7f39b9a2113ba34e22d977d6e5e36d4362",
-      "experiments/round17_diagonal/core.py": "b8c463526cdc67d6947525b90df8b8c9f68e6c9ef50d2532924acab0327b2d85",
-      "experiments/round17_diagonal/data/results.json": "fb9ebc6bfe6eafd09b58690286e36c70bed2a65e1b7d52d7085aa9cf7221e95a",
-      "experiments/round17_diagonal/manifest.json": "a7cce150efec40c3b684793798b1d547b25bf8a550cdc8042f0ea9da187c5545",
-      "experiments/round17_diagonal/notes.md": "e544003e3c3995054f0379b346aaed750c1f1ffd7906c887b580faa7e6c72fd6",
+      "experiments/round17_diagonal/claims.tsv": "45e229ee50db1e3ff0b33e52296e3d1c90ec4d2e6b7ade4b586362b5a7f32db0",
+      "experiments/round17_diagonal/core.py": "4d430e35f9cb4845cb008efa24d21be8d3cf8f6c8263f8ccb5e5e6ade0a153d0",
+      "experiments/round17_diagonal/data/results.json": "b4a6ddc0868aff83860af1e7d80dd2935fa55bb614eb277f008d0cd0c1c045ed",
+      "experiments/round17_diagonal/manifest.json": "e47ebd566ac8a9f81919bacb56f4cf29ec9a2b79dee2d834cb8e22b18c3157ba",
+      "experiments/round17_diagonal/notes.md": "cc9de50a461db84c1281a4db87a010632b0e881b73dc739a91234e1fe0f2d5b3",
       "experiments/round17_diagonal/run_all.py": "8defe0627a404243422a24d7e95dcf1eebd7d2aa45fdef0ae433e8572e333b2f",
       "experiments/round17_foundations/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "experiments/round17_foundations/claims.tsv": "3ba0df54a5cb42003acc317347d285e4e448251a730cb27ca48462f44d66f3ec",
-      "experiments/round17_foundations/core.py": "c8d8bf479caec8c4db1ba4461817a4aeaac47e41437ab9bf4eb70bbc3ac02528",
-      "experiments/round17_foundations/data/results.json": "557f579cb25f498b2350f2845489c87dc47b0998723f980378e2d8b075b6861d",
-      "experiments/round17_foundations/manifest.json": "8ab8c53d973ac589eab5368f26c5e33eea6b5fedf37e7e1872f3cefcd8c0a74b",
-      "experiments/round17_foundations/notes.md": "d33f4588ac674571f9443bb74d138b22d7a7c6b4951d28f77973a3eb2e26d77d",
+      "experiments/round17_foundations/claims.tsv": "ae0c179018a4bc75ba0e3bdfd5deed984b3698b74f19c81716bfdbd064f28410",
+      "experiments/round17_foundations/core.py": "ad4e6c5e3b1c75e92b5b8a61ace53e74b5ef16cbf0c9d445c701fc1ef6a699f3",
+      "experiments/round17_foundations/data/results.json": "6314f5986705e135664dd7bc81044c64b9a00535f6220d6c77dc672637092dc3",
+      "experiments/round17_foundations/manifest.json": "0a58a0b4153ae0bb6661f105336f3ce5e3d5110495db9e51d326acb85802709c",
+      "experiments/round17_foundations/notes.md": "718e6c5f933fd48d1f2c4aa9c6417444b1b5390a797873ef6fa877c57e2d4a31",
       "experiments/round17_foundations/run_all.py": "494b5a1fa17ba3607ace5c0fc9602d579a887c83bbde1efa6a3d6648ed68a94d",
       "experiments/round17_functionals/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "experiments/round17_functionals/claims.tsv": "bae4de10b04464a618cdd42439b78aacd8c14de56a6c324bfa5966179f0c60b6",
@@ -4985,7 +4985,7 @@
         "claim_id": "15",
         "field_checks": 6,
         "lane": "isospectral",
-        "reason": "open target; no unconditional price separation",
+        "reason": "Wave-1 open target; remediation lanes round17_geoexist/round17_uncond later establish the conditional-scope finite-metric P_theta separation for D_2/U_2; balanced/4-party/CA price separations remain open",
         "target_status": "conjectural",
         "verdict": "replicated_with_qualification"
       },

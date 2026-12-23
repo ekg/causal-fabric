@@ -341,6 +341,11 @@ CMDS
 python3 -m experiments.round17_adv.run_all >/tmp/causal_fabric_round17_adv.log
 python3 -m experiments.round17_spec_adv.run_all >/tmp/causal_fabric_round17_spec_adv.log
 CMDS
+  run_batch <<'CMDS'
+python3 -m experiments.round17_uncond.run_all >/tmp/causal_fabric_round17_uncond.log
+python3 -m experiments.round17_geoexist.run_all >/tmp/causal_fabric_round17_geoexist.log
+python3 -m experiments.round17_higherdim.run_all >/tmp/causal_fabric_round17_higherdim.log
+CMDS
 
   python3 tools/verify_manifests.py
   python3 tools/build_claims.py

@@ -716,6 +716,7 @@ def higher_dim_checks():
     centrally_symmetric_triangle = reflected in face
     return {
         "status": "proved_obstruction_to_direct_generalization",
+        "superseded_by": "round17_higherdim: all-dimensional theorem f=W_2 for n>=2 under A1,A2,A5,TB+HL/A6 (tetrahedral non-zonotope fact remains only an obstruction to the direct segment-decomposition proof route)",
         "planar_subspace_theorem": {
             "status": "proved",
             "statement": "For every affine 2-plane P in R^n, the restriction of f to compact convex subsets of P satisfies A1,A2,A5, monotonicity/continuity and the planar triple bound; by the planar theorem f(K)=half_perimeter_P(K) for every compact convex K contained in P.",

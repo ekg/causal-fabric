@@ -155,10 +155,13 @@ supported** (unused), **conjectural**, **refuted**.
    iff `27<32`.  **Therefore, within the declared finite-metric axiom class
    GP1–GP8, the universal determination statement
    "`B(T)=B(S)` implies `P_X(T)=P_X(S)` for every admissible geometric price,
-   placement and geometry" is refuted.**  There is no local-filtering
-   loophole: both tensors are declared with identical labeled local
-   dimensions and complete `B`, and the separating price is a `GL`-invariant
-   spectral point; the tensors are proved `GL`-inequivalent.
+   placement and geometry" is refuted.**  This does **not** eliminate the
+   local-filtering loophole: `D_2` is locally `GL`-equivalent to `GHZ_3`
+   (`diag(1,sqrt2) x I x I`), so the matched-`B` pair still uses a locally
+   filtered GHZ representative on one side (even though `D_2` and `U_2` are
+   proved `GL`-inequivalent and the separating price is `GL`-invariant).
+   Balanced/intrinsic geometric-price separation remains a separate open
+   target.
 
 7. **Honest limits preserved.** (i) `P_theta` is an explicitly constructed
    admissible geometric price on the declared finite triangle, not the
@@ -575,8 +578,10 @@ For `D_2` and `U_2=W`:
   elements are exactly the scalar multiples of `M_1`, a 1-dimensional
   locus; a rank-2 decomposition with independent party-0 vectors would span
   the 2-dimensional slice space by two rank-one matrices, contradiction).
-  Tensor rank is invariant under invertible local maps.  There is no
-  local-filtering loophole.
+  Tensor rank is invariant under invertible local maps.  Local filtering is
+  nevertheless still present at the orbit level: `D_2` lies in the `GL`
+  orbit of `GHZ_3`; the construction refutes the universal `B -> P_X`
+  statement but does not eliminate the local-filtering loophole.
 
 On the unit equilateral Euclidean triangle, `P_theta` from Theorem 7:
 ```

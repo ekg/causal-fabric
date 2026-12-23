@@ -233,9 +233,13 @@ lane uses exact integers, `Fraction`, GF(2)/GF(3), `Q(i)` and
   LM15 Prop 7.1 was verified via primary web retrieval and refuted by our exact
   `Q(i)` certificate; source-lane ledger omits arXiv:1504.03732, arXiv:1506.03176,
   arXiv:2503.22633, arXiv:1404.3586 (coverage gaps recorded).
-* **D6 honest negative:** no unconditional `B(T)=B(S) => P_X(T)=P_X(S)` geometric
-  price separation is established by any Wave-1 lane; d=3/threshold/CA/stabilizer/
-  isospectral price separations remain open.
+* **D6 honest negative (Wave-1 scope; superseded at post-remediation integration):**
+  no Wave-1 lane alone established an unconditional `B(T)=B(S) => P_X(T)=P_X(S)`
+  geometric-price separation. The later remediation lanes `round17_geoexist` and
+  `round17_uncond` establish the finite-metric GP1-GP8 separation for `D_2/U_2`
+  (`P_theta` values `3/2` vs `(3/2)log2 3-1`, exact gap `(1/2)log2(32/27)>0`);
+  that new central result is audited independently in `round17_audit2`. Balanced,
+  four-party, source-`P_E`, CA and stabilizer price separations remain open.
 
 No target Wave-1 claim was refuted by the fresh audit; `refuted` ledger count is
 0. The only mathematical refutation is the external source claim
@@ -260,9 +264,10 @@ No target Wave-1 claim was refuted by the fresh audit; `refuted` ledger count is
   self-contained A_3 rank-5 proof (with notes formula error); 3-to-4 isospectral
   obstruction; Rule-150 infinite analytic isospectral family; honest negative
   records for d=3, actual threshold, CA/stabilizer/isospectral price separation.
-* Open conditional/negative record preserved: no unconditional separating
-  geometric price, no constructed spectral point, no `omega>2` or `8/3` contact
-  claim.
+* Open conditional/negative record preserved: Wave-1 alone had no unconditional
+  separating geometric price and no constructed spectral point (remediation
+  lanes add the declared finite-metric `P_theta` pair; audited in
+  `round17_audit2`), and no `omega>2` or `8/3` contact claim is made.
 
 ## 5. Primary sources and versions used in this audit
 

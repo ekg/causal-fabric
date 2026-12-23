@@ -477,3 +477,11 @@ Owned outputs: `core.py`, `run_all.py`, `data/results.json`, `manifest.json`,
 > counts consistent 3 / scope 13 / needs 0 / conflict 0, verdict ledger 52 entries with
 > consistent 25 / scope 27 / needs 0 / conflict 0. Original findings are retained in the
 > discrepancy register with `original_verdict` and `post_repair_resolution` fields.
+
+> **Post-remediation note.** The Wave-1 specification audit above predates the
+> remediation lanes `round17_geoexist` and `round17_uncond` (and the post-merge
+> `round17_higherdim` lane). Those lanes are audited independently in
+> `round17_audit2`; the Wave-1 result that its own 9 lanes established no
+> unconditional geometric-price separation remains true, and is superseded for
+> the declared finite-metric GP1–GP8 class by the remediation `D_2/U_2`
+> `P_theta` separation.

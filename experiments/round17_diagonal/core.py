@@ -1102,7 +1102,7 @@ def price_bounds_audit(ds, dmax=64):
                             "and closure lemma)",
             "F_S_U2_lower": "1",
             "F_S_Y2": "2",
-            "conclusion": "no strict separation at d=2 from these bounds; open",
+            "conclusion": "no strict separation of the pinned Euclidean source spectrum F_S at d=2 from these bounds; that pinned-Euclidean question is open. The CVZ quantum functional F_theta and CVZ-induced P_theta separate B-matched D_2/U_2 unconditionally in round17_uncond/round17_geoexist (F_theta(D_2)=2>F_theta(U_2)=(27/4)^(1/3)), so the universal B->price question is refuted within GP1-GP8; only the source Euclidean P_E value at d=2 remains open.",
         },
         "d3_interval": {
             "F_S_Y3": "3",

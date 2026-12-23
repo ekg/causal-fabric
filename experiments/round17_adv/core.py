@@ -637,7 +637,7 @@ def _verdict_sets():
             "09": "AME(4,3) LU-uniqueness cited; gauge ranks exact",
             "10": "Eq.(21) invariant source formula not re-derived; exact values arithmetic-consistent",
             "13": "rank(M_M2)=7 cited classical; 3-party pair supporting context",
-            "15": "open target; no unconditional price separation",
+            "15": "Wave-1 open target; remediation lanes round17_geoexist/round17_uncond later establish the conditional-scope finite-metric P_theta separation for D_2/U_2; balanced/4-party/CA price separations remain open",
             "16": "literature/novelty audit external",
         },
         "functionals": {
@@ -767,8 +767,8 @@ def no_substitution_audit(log: AuditLog, sections: dict) -> list[dict]:
                                   "diag(d-1,2,...,2); equality of B is a 2-line Gram calculation; "
                                   "P(D_d)=P(Y_d) is definitional GL/restriction invariance; U_d is the "
                                   "known little CW tensor cw_{d-1}.",
-         "substitute_risk": "engineered singleton/diagonal scaling; no unconditional geometric price "
-                            "separation; d=25 is only sufficient inequality threshold; d=3 open"},
+         "substitute_risk": "engineered singleton/diagonal scaling; no Wave-1 unconditional geometric price "
+                            "separation (remediation finite-metric result audited separately); d=25 is only sufficient inequality threshold; d=3 source P_E open"},
         {"lane": "diagonal", "item": "entropy and threshold arithmetic",
          "classification": "pass",
          "simplest_explanation": "elementary entropy arithmetic on (1/3,2/(3(d-1))) vs uniform; "
@@ -839,7 +839,7 @@ def no_substitution_audit(log: AuditLog, sections: dict) -> list[dict]:
         {"lane": "functionals", "item": "omega equivalence",
          "classification": "conditional_external_premise",
          "simplest_explanation": "Strassen Q_asy(M2)=4 / R_asy(M2)=2^omega duality; open whether omega>2.",
-         "substitute_risk": "no unconditional non-cut spectral point"},
+         "substitute_risk": "no unconditional non-cut spectral point in Wave-1; remediation finite-metric result separate"},
         {"lane": "inverse", "item": "network cut bound, path/star/double-star exactness, bus costs",
          "classification": "prior_result_reproduction",
          "simplest_explanation": "contraction cut splitting; MPS/trellis prefix-rank exactness; "
@@ -1051,12 +1051,15 @@ def build_results() -> dict:
         {
             "id": "D6",
             "severity": "honest_negative_preserved",
-            "finding": "No target Wave-1 claim was refuted by the fresh audit; the lane preserves "
-                       "the central honest negative: no unconditional geometric-price separation "
-                       "B(T)=B(S), P_X(T)!=P_X(S) is established by any Wave-1 lane; d=3 and the "
-                       "actual threshold below 25 remain open; no CA or stabilizer price separation exists.",
+            "finding": "No target Wave-1 claim was refuted by the fresh Wave-1 audit; the original D6 honest "
+                       "negative records that no Wave-1 lane alone established an unconditional "
+                       "geometric-price separation B(T)=B(S), P_X(T)!=P_X(S). The later remediation lanes "
+                       "round17_geoexist and round17_uncond establish such a separation for the declared "
+                       "finite-metric GP1-GP8 price P_theta (D_2/U_2, exact gap (1/2)log2(32/27)); that new "
+                       "central result is independently audited in round17_audit2, while balanced, four-party, "
+                       "source-P_E and CA price separations remain open.",
             "evidence": ledger["summary"]["verdict_counts"],
-            "repair": "none; preserve open/conditional statuses.",
+            "repair": "D6 wording updated at post-remediation audit integration; do not repeat the stale statement that no unconditional geometric-price separation exists.",
         },
     ]
     open_risks = [
@@ -1064,9 +1067,9 @@ def build_results() -> dict:
         "Full 64x64 characteristic polynomials for order-8 group tensors were not independently recomputed; equality checked via rank/trace/trace^2/flatness/zeros on all 14 cuts.",
         "External SLOCC invariants (5-qubit family), Eq.(21) LU invariant formula and some source-lane metadata claims are parsed/arithmetic-checked, not re-derived from primary texts in this lane.",
         "Original stale provenance snapshots were refreshed at integration; determinism tests are grouped sequentially by tools/run_tests_parallel.py.",
-        "d=3 balanced pair (GHZ_3 vs W_3) geometric price separation; actual threshold for D_d/U_d in {2,...,25}; non-additive/general-tensor spectral points beyond shared labels all remain open.",
+        "d=3 balanced pair (GHZ_3 vs W_3) geometric price separation; actual source-P_E threshold for D_d/U_d in {2,...,25}; non-additive/general-tensor spectral points beyond shared labels all remain open.",
         "Rule-150 minimal-depth ratio unboundedness, wrapped-ring minimal depth, GF(3) n=4 rigidity scan, and general-n stabilizer/cut-collapse remain open.",
-        "Source priority claims are search-bounded; no audited source settles the central B->P_X implication.",
+        "Source priority claims are search-bounded; the central B->P_X implication is refuted within the declared finite-metric GP1-GP8 class by remediation lanes (audited in round17_audit2), but no source Euclidean P_E settlement is claimed.",
     ]
     failures = log.failures()
     results = {

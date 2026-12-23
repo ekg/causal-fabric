@@ -3648,7 +3648,7 @@ def build_results() -> Dict[str, Any]:
         "External preprint dependencies remain conditional and were not re-fetched in this lane: OpenAI Euclidean Theorem 1.1/1.2/4.3/5.3/6.1, ordinary-sum bound, omega>=9/4, tripod contact 8/3, arXiv:2503.22633v1 Theorem 1.4, arXiv:2507.02185; audit accepts source-record discipline, not truth of preprints.",
         "Prohibited-phrase/unconditional/targeted-overclaim/broad-novelty scans are deterministic regex/context heuristics with explicit disclaimer windows; they are not semantic proofs and could miss a rephrased overclaim.",
         "Caps audit is exact only where lane results expose maxima or sets; not every internal iteration counter is independently recomputed.",
-        "No unconditional geometric-price separation B(T)=B(S) with P_X(T)!=P_X(S) is established; actual d=25 threshold below 25, balanced d=3 price, general-tensor spectral points, CA price separation and source-priority novelty remain open/conditional.",
+        "Wave-1 lanes alone established no unconditional geometric-price separation B(T)=B(S) with P_X(T)!=P_X(S); the post-Wave-1 remediation lanes round17_geoexist/round17_uncond establish the finite-metric GP1-GP8 P_theta separation for D_2/U_2 and are independently audited in round17_audit2. Actual source-P_E d=25 threshold below 25, balanced d=3 price, general-tensor spectral points, CA price separation and source-priority novelty remain open/conditional.",
     ]
     summary = {
         "audited_experimental_lanes": len(EXP_LANES),

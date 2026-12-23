@@ -330,11 +330,17 @@ Bounds `F_S(U_3) in [2^{2/3}, 3*2^{2/3}]`, i.e.
 `(1/2)log2 108 = (3/2)log2 3 + 1`, `1 < (3/2)log2 3 < 108^{1/2}` in log2
 units). No strict conclusion; the ordinary-sum bound is `H_E(Y_3)+1` exactly.
 
-**d=2 case (open).** `U_2` is the local-X flip of `W_3`; exact polynomial
-identity `[(e_0+eps e_1)^{(x)3}-e_0^{(x)3}]/eps -> |100>+|010>+|001|` gives
+**d=2 case (open for the pinned Euclidean spectrum `F_S`; unconditional
+separation for CVZ `F_theta`/`P_theta` in remediation lanes).** `U_2` is the
+local-X flip of `W_3`; exact polynomial identity
+`[(e_0+eps e_1)^{(x)3}-e_0^{(x)3}]/eps -> |100>+|010>+|001|` gives
 `border_rank(W_3)<=2`, hence `F_S(U_2)<=2=F_S(Y_2)` (conditional on
 spectral-point axioms + closure lemma). Bounds `F_S(U_2) in [1,2]`; no strict
-separation established.
+`F_S` separation established here. However, the uniform CVZ quantum
+functional `F_theta` gives `F_theta(D_2)=2 > F_theta(U_2)=(27/4)^{1/3}` and
+the CVZ-induced finite-metric price `P_theta` separates the pair
+unconditionally (`round17_uncond`, `round17_geoexist`); that is a different
+spectral point from the pinned Euclidean source `P_E`.
 
 ---
 

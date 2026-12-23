@@ -193,7 +193,8 @@ def test_unconditional_separation_and_price_scope():
     assert up["P_U2_small_side_2_3_scale1"] == [[2, "-2/3"], [3, "1/1"]]
     concl = sep["conclusion"]
     assert concl["status"].startswith("unconditional counterexample within the declared finite-metric axiom class GP1-GP8")
-    assert "none" in concl["local_filtering_loophole"]
+    assert "persists" in concl["local_filtering_loophole"]
+    assert "does not eliminate" in concl["local_filtering_loophole"]
     assert "not the particular Euclidean spectral-flat assignment P_E" in concl["scope_limitation"]
     assert "no balanced separation" in concl["balanced_status"]
 

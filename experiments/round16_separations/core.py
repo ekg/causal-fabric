@@ -647,7 +647,10 @@ def w_family_checks(rank_d_scan: int = 8, threshold_d_max: int = 64) -> Dict[str
             "spectra_equal": spec_y == spec_u,
         })
 
-    # Exact strict-gap threshold: d^3 > 27 (d-1)^2.
+    # Exact strict-gap threshold of the ordinary-sum upper-bound certificate
+    # comparison: exact H_E(Y_d) > wire upper bound for H_E(U_d) iff d^3 > 27(d-1)^2.
+    # This is NOT the actual tensor-price separation threshold: the actual
+    # threshold is open for 2 <= d <= 24 (including d=3).
     strict_ds = [d for d in range(2, threshold_d_max + 1)
                  if d ** 3 > 27 * (d - 1) ** 2]
     first_strict = strict_ds[0] if strict_ds else None
@@ -663,6 +666,42 @@ def w_family_checks(rank_d_scan: int = 8, threshold_d_max: int = 64) -> Dict[str
             break
     all_from_25 = all(d ** 3 > 27 * (d - 1) ** 2 for d in range(25, threshold_d_max + 1))
     none_below_25 = all(not (d ** 3 > 27 * (d - 1) ** 2) for d in range(2, 25))
+
+    # Exact entropy/spectrum correction: base-2 von Neumann entropy of the
+    # normalized squared spectrum.  H(Y_d)=log2 d; H(U_d)=log2 3-2/3+(2/3)log2(d-1);
+    # H(Y_d)-H(U_d)=(1/3)log2(4 d^3/(27(d-1)^2)); sign = sign(4d^3-27(d-1)^2)
+    # = sign((d-3)^2(4d-3)), positive for d>=2 except equality at d=3.
+    entropy_factor_all_ok = True
+    entropy_positive_except_d3 = True
+    for d in range(2, threshold_d_max + 1):
+        poly = 4 * d ** 3 - 27 * (d - 1) ** 2
+        factored = (d - 3) ** 2 * (4 * d - 3)
+        if poly != factored:
+            entropy_factor_all_ok = False
+        if (poly > 0) != (d != 3):
+            entropy_positive_except_d3 = False
+    entropy_spectra_correction = {
+        "normalization": "base-2 von Neumann entropy of the normalized squared bipartite spectrum (sums to 1); equals log2 flattening rank only for flat spectra",
+        "Y_d_spectrum": "(1/d repeated d times)",
+        "U_d_spectrum": "(1/3, 2/(3(d-1)) repeated d-1 times)",
+        "H_Y_d": "log2 d",
+        "H_U_d": "log2 3 - 2/3 + (2/3) log2(d-1)",
+        "H_Y_minus_H_U": "(1/3) log2(4 d^3 / (27 (d-1)^2))",
+        "difference_sign_polynomial": "4 d^3 - 27 (d-1)^2 = (d-3)^2 (4d-3)",
+        "factorization_checked_d_2_to_max": entropy_factor_all_ok,
+        "H_Y_strictly_gt_H_U_for_d_ge_2_except_d3": entropy_positive_except_d3,
+        "d2_witness": {
+            "U_2_spectrum": ["1/3", "2/3"],
+            "Y_2_spectrum": ["1/2", "1/2"],
+            "H_U_2_symbolic": "log2 3 - 2/3",
+            "H_Y_2_symbolic": "1",
+            "exact_inequality": "4*2^3 = 32 > 27 = 27*1^2 (27 < 32)",
+            "direction": "U_2 has strictly SMALLER entropy than Y_2 (corrected Round-16 statement)",
+        },
+        "d3_equality": "at d=3 both spectra are uniform (1/3,1/3,1/3) and H=log2 3",
+        "large_d_asymptotic": "H(Y_d)-H(U_d) = (1/3) log2 d - (log2 3 - 2/3) + o(1); U_d has smaller entropy by ~(1/3) log2 d",
+        "uniform_maximizes_entropy": "at fixed dimension the uniform spectrum maximizes von Neumann entropy",
+    }
 
     # Tensor powers: exact ranks d^t and strict price ratio powers.
     power_rows: List[Dict[str, object]] = []
@@ -709,8 +748,15 @@ def w_family_checks(rank_d_scan: int = 8, threshold_d_max: int = 64) -> Dict[str
         "gram_rows": gram_rows,
         "threshold_scan_d_max": threshold_d_max,
         "strict_inequality_first_d": first_strict,
+        "upper_bound_certificate_inequality_first_d": first_strict,
+        "strict_inequality_meaning": "threshold of the comparison between exact H_E(Y_d)=(3/2)log2 d and the ordinary-sum wire upper bound H_E(U_d) <= (1/2)log2(27(d-1)^2); NOT the actual tensor-price separation threshold",
+        "separation_certificate": "ordinary_sum_upper_bound",
+        "certified_d_range": "d>=25" if first_strict == 25 else f"d>={first_strict}",
+        "actual_price_threshold_status": "open",
+        "actual_price_threshold_open_range": "2<=d<=24 (including d=3 unresolved)",
         "strict_inequality_none_below_25": none_below_25,
         "strict_inequality_all_25_to_max": all_from_25,
+        "entropy_spectra_correction": entropy_spectra_correction,
         "proof_monotonicity": {
             "g25": g25,
             "g_diff_at_25": diff_at_25,

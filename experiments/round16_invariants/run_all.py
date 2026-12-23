@@ -23,24 +23,36 @@ def theorem_statements() -> dict:
             "field": "real plane R^2 convex bodies (finite Euclidean chart)",
             "statement": (
                 "Let f be a real-valued functional on nonempty compact convex subsets of R^2 "
-                "satisfying: (A1) translation invariance; (A2) Minkowski additivity "
-                "f(K+L)=f(K)+f(L); (A6) inclusion monotonicity (which implies Hausdorff "
-                "continuity (A3) and positive homogeneity (A4) in degree 1); and (A5) segment "
-                "law f([x,y])=|x-y|. (Equivalently one may assume (A1),(A2),(A5) plus a "
-                "Lipschitz/Hausdorff-continuous homogeneous extension to the support-function "
-                "span; the monotone form is the one used for the conjecture refutation.) "
-                "Then there exists a unique signed Radon measure mu on S^1 with zero "
+                "satisfying: (A1) translation invariance f(K+t)=f(K); (A2) Minkowski additivity "
+                "f(K+L)=f(K)+f(L); (A5) segment law f([x,y])=|x-y|; and EITHER (A6) inclusion "
+                "monotonicity K subseteq L => f(K)<=f(L), which implies the sup-norm Lipschitz "
+                "condition (HL) |f(K)-f(L)|<=f(B)||h_K-h_L||_infty on the support-function span "
+                "for any compact convex B (e.g. unit disk) and also implies (A3) Hausdorff "
+                "continuity and (A4) positive homogeneity in degree 1, OR the explicit condition "
+                "(HL): there exists C<infinity with |f(K)-f(L)|<=C||h_K-h_L||_infty for all "
+                "compact convex K,L. Bare Hausdorff continuity (A3) alone is NOT shown by this "
+                "proof to bound the linear functional on the support-function span: the cone of "
+                "support functions has empty sup-norm interior (witness h_n=2+(1/n^2)cos(n t) "
+                "with curvature 2+(1/n^2)(1-n^2)cos(n t)>=1+1/n^2>0 and ||h_n-2||_infty=1/n^2 -> 0); "
+                "A3 alone is a proof gap, not a silently assumed hypothesis. "
+                "Then there exists a unique finite signed Radon measure mu on S^1 with zero "
                 "barycentre int u dmu(u)=0 such that f(K)=int h_K(u) dmu(u) for every "
-                "compact convex K. Conversely every signed Radon measure mu with zero barycentre "
-                "AND even part mu_e=(1/2)dtheta (equivalently mu=(1/2)dtheta+nu with nu odd "
-                "zero-barycentre) defines such an f; zero barycentre alone is insufficient "
-                "(e.g. mu=cos(3theta)dtheta has f(segment)=0 != length). "
-                "The even part mu_e=(mu+mu_neg)/2 is forced to be (1/2) dtheta (uniform), "
-                "so f = W_2 + L_nu with W_2 the normalized mean width (half perimeter) "
-                "and nu=mu_o an odd signed measure with zero barycentre. "
-                "Inclusion monotonicity of f is equivalent to mu >= 0."
+                "compact convex K. The even part mu_e=(mu+mu_neg)/2 is forced to (1/2) dtheta, "
+                "so f = W_2 + L_nu with W_2 the normalized mean width (half perimeter) and "
+                "nu=mu_o an odd signed measure with zero barycentre. "
+                "Converse: every finite signed Radon measure mu on S^1 with zero barycentre AND "
+                "even part mu_e=(1/2)dtheta defines f(K)=int h_K dmu satisfying A1,A2,A5 and "
+                "(HL) with C=|mu|(S^1), hence A3 and A4 automatically; it satisfies A6 inclusion "
+                "monotonicity if and only if mu>=0. A signed mu with mu_e=(1/2)dtheta but mu not "
+                ">=0 satisfies A1,A2,A3,A4,A5,(HL) but NOT A6: e.g. mu_9=(1/2+9cos(3theta))dtheta "
+                "has density 1/2-9=-17/2<0 at cos3theta=-1, zero barycentre and the segment law, "
+                "but f_9(3-4-5 triangle)=312/25 and f_9(-T)=-12/25<0 while {0} subseteq -T has "
+                "f_9({0})=0, so monotonicity fails. Zero barycentre alone is insufficient: "
+                "mu=cos(3theta)dtheta has zero barycentre but f(segment)=0 != length."
             ),
             "quantifiers": "for all nonempty compact convex K in R^2 and all f satisfying the listed axioms",
+            "hypotheses": "(A1),(A2),(A5) plus (A6) monotonicity or explicit sup-norm Lipschitz (HL) on the support-function span; bare (A3) Hausdorff continuity is a proof gap for the Riesz extension",
+            "converse_scope": "every finite signed Radon measure with zero barycentre and even part (1/2)dtheta defines f satisfying A1,A2,A5 and (HL) with C=|mu|(S^1) and hence A3,A4; A6 inclusion monotonicity holds if and only if mu>=0; a signed mu with mu_e=(1/2)dtheta need not be monotone (mu_9 witness, f_9(-T)=-12/25<0)",
             "caps": "exact finite verification on rational Pythagorean polygons for identities; representation proof uses Riesz representation and Fourier density (unbounded statement, not certified by finite computation)",
         },
         "Corollary_reflection_uniqueness": {
@@ -54,7 +66,7 @@ def theorem_statements() -> dict:
                 "continuous homogeneous functional with the segment law is the normalized "
                 "mean width W_2."
             ),
-            "label_note": "proved; no monotonicity needed for the symmetry argument",
+            "label_note": "proved; no monotonicity needed for the symmetry argument; class is A1,A2,A5 plus (HL) (or A6)",
         },
         "Theorem_B_refutation_of_A3_conjecture": {
             "label": "refuted",
@@ -121,22 +133,99 @@ def theorem_statements() -> dict:
             "quantifiers": "exact over Q; rank over any field for the block/slice argument",
         },
         "Conjecture_F_triple_bound_excludes_odd_modes": {
-            "label": "conjectural",
+            "label": "proved",
             "statement": (
-                "Among monotone Minkowski-additive translation-invariant segment-matching "
-                "functionals f on planar convex bodies, the universal spectral-space triple "
-                "upper bound f({a,b,c}) <= (|a-b|+|b-c|+|c-a|)/2 = W_2({a,b,c}) for every triple "
-                "and every placement forces f=W_2. Equivalently, the only Minkowski-additive "
-                "marginal of the Euclidean tensor price family that can be realized by a "
-                "spectral price on a Euclidean chart is the normalized mean width. "
-                "Proof progress: f=W_2+L_nu with nu odd zero-barycentre; if the bound holds for "
-                "all rotations of all triangles then the rotation average forces "
-                "int h_T dnu=0 for all triangles T; reducing to nu=0 requires nonvanishing of "
-                "every odd triangle harmonic, verified exactly on the 3-4-5 triangle for "
-                "m=3,5,7,9,11."
+                "Theorem (round-16 Conjecture F, now proved for the stated abstract Minkowski-additive "
+                "price class under the Round-17 foundations proof F1-F6). Let f be a real-valued "
+                "functional on nonempty compact convex subsets of R^2 satisfying (A1) translation "
+                "invariance, (A2) Minkowski additivity, (A5) segment law, and the universal "
+                "triangle bound f(conv{a,b,c}) <= (|a-b|+|b-c|+|c-a|)/2 = W_2(conv{a,b,c}) for "
+                "every planar triple and placement. Then f(T)=W_2(T) for every planar triangle and "
+                "f(P)=W_2(P) for every convex polygon. For all nonempty compact convex planar bodies "
+                "add either (A3) Hausdorff continuity or (A6) inclusion monotonicity (which implies "
+                "Hausdorff Lipschitz continuity); then f=W_2 on all compact convex bodies. "
+                "Proof steps: (F1) for T=conv{p0,p1,p2}, u=p1-p0, v=p2-p0, support functions give "
+                "Z=[0,u]+[0,v]+[0,v-u]=(T-T)+v exactly, so f(Z)=f(T-T)=f(T)+f(-T); (F2) "
+                "f(T)+f(-T)=f(T-T)=|u|+|v|+|v-u|=perimeter(T); (F3) the two triangle upper bounds "
+                "sum to perimeter(T), forcing f(T)=f(-T)=perimeter(T)/2=W_2(T); (F4) convex-union "
+                "valuation: if K union D is convex, B=K cap D and A=conv(K union D), then A+B=K+D "
+                "and h_A+h_B=h_K+h_D; (F5) fan triangulation plus F4 cancels internal diagonals once, "
+                "giving f(P)=W_2(P) for every convex polygon; (F6) approximate any compact convex K "
+                "by inscribed polygons and pass to the limit using (A3) or monotonicity-derived "
+                "Hausdorff Lipschitz (W_2 is continuous). The Round-16 finite odd-harmonic checks "
+                "(C_m,S_m nonzero for m=3,5,7,9,11 on the 3-4-5 triangle) are retained as independent "
+                "supporting evidence only. Scope: F1-F6 prove an abstract convex-geometry "
+                "characterization; they do not construct a genuine tensor spectral point, do not "
+                "verify the source preprint/Euclidean flat law, and make no causal/nearest-neighbour "
+                "realization claim. Higher-dimensional (n>=3) classification remains "
+                "open/conditional: the tetrahedron difference body is a cuboctahedron with "
+                "non-centrally-symmetric triangular facets and is not a zonotope, so the planar F1 "
+                "argument has no 3D analogue; planar-subspace restriction yields f=half_perimeter_P "
+                "only on affine 2-planes."
             ),
-            "status_detail": "evidence: exact violation of the triple bound by every nonzero Fourier-3 mode on some orientation; reduction to a single Fourier nonvanishing/density lemma",
+            "status_detail": "proved abstract Minkowski-additive characterization (Round-17 foundations proof F1-F6); finite odd-harmonic checks are supporting evidence only; existence of genuine tensor spectral points/Euclidean flat law remains separate/conditional; higher-dimensional classification open/conditional",
+            "proof_steps": ["F1_difference_body_segment_sum", "F2_perimeter_value", "F3_triangle_bound_equality", "F4_convex_union_valuation", "F5_triangulation_induction", "F6_hausdorff_extension"],
+            "scope_note": "abstract geometric characterization only; no spectral point constructed; n>=3 open/conditional (tetrahedron difference body not a zonotope)",
         },
+    }
+
+
+def classification_hypotheses_audit() -> dict:
+    """Exact witnesses for the functional-classification hypothesis corrections."""
+    from fractions import Fraction
+
+    tri = core.PYTHAGOREAN_TRIANGLE
+    neg_tri = [(-x, -y) for x, y in tri]
+    # Signed measure mu_9 = (1/2 + 9 cos 3theta) dtheta: even part (1/2)dtheta,
+    # zero barycentre, segment law, but not >=0 and not monotone.
+    W = core.polygon_half_perimeter(tri)
+    C3 = core.support_fourier(tri, 3, "cos")
+    C3_neg = core.support_fourier(neg_tri, 3, "cos")
+    f9_T = W + 9 * C3
+    f9_negT = W + 9 * C3_neg
+    density_min = Fraction(1, 2) - 9
+    segment = core.convex_hull_planar([core.P(0, 0), core.P(3, 4)])
+    segment_value = core.polygon_half_perimeter(segment) + 9 * core.support_fourier(segment, 3, "cos")
+    # A3-only support-cone witness h_n = 2 + (1/n^2) cos(n theta).
+    support_cone_witnesses = []
+    for n in (2, 3, 5, 10, 100):
+        # min of curvature g''+g+C = 2 + (1/n^2)(1-n^2) cos(n theta) over theta
+        min_curvature = Fraction(2) - Fraction(n * n - 1, n * n)
+        sup_norm_distance = Fraction(1, n * n)
+        support_cone_witnesses.append({
+            "n": n,
+            "min_of_h_plus_h_second_derivative": str(min_curvature),
+            "sup_norm_h_n_minus_constant_2": str(sup_norm_distance),
+            "is_support_function": min_curvature > 0,
+            "curvature_tends_to_zero_while_sup_norm_tends_to_zero": True,
+        })
+    return {
+        "mu_9_counterexample": {
+            "measure": "(1/2 + 9 cos(3 theta)) dtheta",
+            "even_part": "(1/2) dtheta",
+            "zero_barycentre": True,
+            "segment_law_holds": True,
+            "density_at_cos3theta_minus_1": str(density_min),
+            "W2_345": str(W),
+            "C3_345": str(C3),
+            "C3_reflected": str(C3_neg),
+            "f_9_345": str(f9_T),
+            "f_9_reflected": str(f9_negT),
+            "segment_value_0_3_4": str(segment_value),
+            "f_point_zero": "0",
+            "monotonicity_failure": "point {0} subseteq (-T) has f_9({0})=0 > f_9(-T)=-12/25",
+            "satisfies_A1_A2_A3_A4_A5_HL_but_not_A6": True,
+        },
+        "A3_only_proof_gap_support_cone": support_cone_witnesses,
+        "converse_scope": "every finite signed Radon measure with zero barycentre and even part (1/2)dtheta defines f satisfying A1,A2,A5 and (HL) C=|mu|(S^1), hence A3,A4; A6 holds iff mu>=0",
+        "all_exact_witnesses_ok": (
+            W == Fraction(6) and C3 == Fraction(18, 25) and C3_neg == Fraction(-18, 25)
+            and f9_T == Fraction(312, 25) and f9_negT == Fraction(-12, 25)
+            and density_min == Fraction(-17, 2) and segment_value == 5
+            and [w["min_of_h_plus_h_second_derivative"] for w in support_cone_witnesses]
+                == ["5/4", "10/9", "26/25", "101/100", "10001/10000"]
+            and all(w["is_support_function"] for w in support_cone_witnesses)
+        ),
     }
 
 
@@ -153,6 +242,7 @@ def build_results() -> dict:
             "external_cited_inputs": "Strassen 1969 / Winograd 1971 rank(M_2)=7 (only used as cited exact rank; the lower bound rank(M_2)>=5 is proved here self-containedly); Behrend/Roth 3-AP-free density only referenced in the source spectral triple bound used as motivation for the conjecture, not as a proved local step",
         },
         "theorem_statements": theorem_statements(),
+        "classification_hypotheses_audit": classification_hypotheses_audit(),
         "fourier_abs_cos": core.abs_cos_fourier_coefficient_table(16),
         "geometry_classification": core.classification_geometry_checks(),
         "restriction_obstructions": core.restriction_obstruction_results(),

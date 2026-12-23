@@ -139,9 +139,22 @@ def build_checks(results: Dict[str, Any]) -> List[Dict[str, Any]]:
     wf = results["w_family_separation"]
     add("w_family_ranks", wf["all_rank_profiles_equal_d"],
         "all 3 party-cut flattening ranks equal d for d=2..8")
-    add("w_family_threshold", wf["strict_inequality_first_d"] == 25
-        and wf["strict_inequality_none_below_25"] and wf["strict_inequality_all_25_to_max"],
-        "d^3 > 27(d-1)^2 iff d >= 25 (exact scan 2..64)")
+    add("w_family_upper_bound_certificate_threshold",
+        wf["upper_bound_certificate_inequality_first_d"] == 25
+        and wf["strict_inequality_first_d"] == 25
+        and wf["strict_inequality_none_below_25"] and wf["strict_inequality_all_25_to_max"]
+        and wf["separation_certificate"] == "ordinary_sum_upper_bound"
+        and wf["certified_d_range"] == "d>=25",
+        "upper-bound-certificate inequality d^3 > 27(d-1)^2 first true at d=25 (exact scan 2..64); certified separation range d>=25")
+    add("w_family_actual_price_threshold_open",
+        wf["actual_price_threshold_status"] == "open"
+        and "d=3" in wf["actual_price_threshold_open_range"],
+        "actual tensor-price separation threshold remains open for 2<=d<=24 including d=3")
+    add("w_family_entropy_spectra_correction",
+        wf["entropy_spectra_correction"]["factorization_checked_d_2_to_max"]
+        and wf["entropy_spectra_correction"]["H_Y_strictly_gt_H_U_for_d_ge_2_except_d3"]
+        and wf["entropy_spectra_correction"]["d2_witness"]["exact_inequality"] == "4*2^3 = 32 > 27 = 27*1^2 (27 < 32)",
+        "H(Y_d)>H(U_d) for all d>=2 except equality at d=3; U_2=(1/3,2/3) entropy log2 3-2/3 < 1 = H(Y_2)")
     add("w_family_monotonicity", wf["proof_monotonicity"]["g25"] == 73
         and wf["proof_monotonicity"]["g_diff_at_25"] == 628,
         "g(25)=73 and g(d+1)-g(d)>0 for d >= 17")
@@ -191,6 +204,7 @@ def build_results() -> Dict[str, Any]:
             "exact_arithmetic": "integers, fractions.Fraction, exact rational-distance planar geometry",
             "no_floating_point": True,
             "source_conditionality": "Euclidean Theorem 1.1/5.3 and ordinary-sum bound are cited Stage-A source results; W_d separation is conditional on them. Tripod contact D(1,1,1)=8/3 is an unverified preprint claim and all tripod separation statements are conditional on it; omega_F is symbolic.",
+            "d25_correction": "d^3>27(d-1)^2 is only the sufficient ordinary-sum wire-upper-bound certificate inequality (first integer d=25, certified separation for all d>=25); the actual tensor-price separation threshold is open for 2<=d<=24, including d=3. The exact entropy/spectra direction is corrected: H(Y_d)>H(U_d) for every d>=2 except equality at d=3, with d=2 U_2=(1/3,2/3) entropy log2 3-2/3 < 1 = H(Y_2).",
             "bounded_computation": "finite exact checks support, never replace, proofs; caps are declared in parameters",
         },
         "baseline_definitions": core.baseline_definitions(),

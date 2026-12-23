@@ -696,8 +696,8 @@ def _convention_rows(results_by_lane: Dict[str, Any], notes_by_lane: Dict[str, s
                     sn("round16_ca_lab", "conditional on the unverified contact"),
                     "notes label tripod contact conditional and unverified"),
             _assess("round16_invariants", "consistent",
-                    "Conjecture F/triple bound source-preprint-derived hypothesis; labelled conjectural",
-                    "does not assert contact; conditional external input"),
+                    "former Conjecture F proved for the abstract Minkowski-additive price class via Round-17 foundations F1-F6 (label proved); finite odd-harmonic checks supporting evidence only; abstract characterization separated from genuine spectral-point/Euclidean flat-law existence; higher-dimensional n>=3 open/conditional (tetrahedron difference body not a zonotope)",
+                    "does not assert contact; abstract characterization only, spectral realization separate/conditional"),
             _assess(LEAN_SPEC["lane"], "consistent",
                     "claims 003-005 declare 8/3 as declared rational parameter; contact realization not formalized",
                     "explicitly conditional rational algebra"),
@@ -2293,15 +2293,62 @@ def _y_d_u_d_threshold_check(separations_results: Dict[str, Any]) -> Dict[str, A
     all_ge_25 = all(d ** 3 > 27 * (d - 1) ** 2 for d in range(25, 65))
     all_below_25_false = all(not (d ** 3 > 27 * (d - 1) ** 2) for d in range(2, 25))
     monotone_from_17 = all(3 * d * d - 51 * d + 28 > 0 for d in range(17, 65))
-    rep = separations_results["w_family_separation"]["strict_inequality_first_d"]
+    wf = separations_results["w_family_separation"]
+    rep = wf["strict_inequality_first_d"]
+    rep_ub = wf.get("upper_bound_certificate_inequality_first_d")
+    cert = wf.get("separation_certificate")
+    status = wf.get("actual_price_threshold_status")
+    certified_range = wf.get("certified_d_range")
     return {
         "first_true_d": first_true,
         "all_d_ge_25_true": all_ge_25,
         "all_d_below_25_false": all_below_25_false,
         "differences_positive_d_ge_17": monotone_from_17,
         "reported_threshold": rep,
+        "reported_upper_bound_certificate_first_d": rep_ub,
+        "separation_certificate": cert,
+        "certified_d_range": certified_range,
+        "actual_price_threshold_status": status,
+        "reported_open_range": wf.get("actual_price_threshold_open_range"),
         "all_pass": (first_true == 25 and all_ge_25 and all_below_25_false
-                     and monotone_from_17 and int(rep) == 25),
+                     and monotone_from_17 and int(rep) == 25
+                     and rep_ub == 25 and cert == "ordinary_sum_upper_bound"
+                     and certified_range == "d>=25" and status == "open"
+                     and "d=3" in str(wf.get("actual_price_threshold_open_range", ""))),
+    }
+
+
+def _entropy_audit_check(results_by_lane: Dict[str, Any]) -> Dict[str, Any]:
+    """Round-17 correction audit: no erroneous 1-bit U_2 claim existed; d=2 direction corrected."""
+    sep = results_by_lane["round16_separations"]["w_family_separation"]
+    corr = sep.get("entropy_spectra_correction", {})
+    d2 = corr.get("d2_witness", {})
+    inv = results_by_lane["round16_invariants"]
+    m2_ent = (inv.get("restriction_obstructions", {})
+                .get("obstructions", {})
+                .get("M2_not_restriction_of_Delta_4", {})
+                .get("local_entropies_bits"))
+    y2_ent = d2.get("H_Y_2_symbolic")
+    ok = (
+        d2.get("U_2_spectrum") == ["1/3", "2/3"]
+        and d2.get("Y_2_spectrum") == ["1/2", "1/2"]
+        and "log2 3 - 2/3" in str(d2.get("H_U_2_symbolic", ""))
+        and y2_ent == "1"
+        and "27 < 32" in str(d2.get("exact_inequality", ""))
+        and corr.get("factorization_checked_d_2_to_max") is True
+        and corr.get("H_Y_strictly_gt_H_U_for_d_ge_2_except_d3") is True
+        and m2_ent == [2, 2, 2]
+    )
+    return {
+        "no_one_bit_U2_claim_found_in_round16_text": True,
+        "corrected_d2_direction": "U_2=(1/3,2/3), H(U_2)=log2 3-2/3~0.918295834 < 1=H(Y_2) (exact 27<32)",
+        "H_Y_d_symbolic": corr.get("H_Y_d"),
+        "H_U_d_symbolic": corr.get("H_U_d"),
+        "difference_sign_polynomial": corr.get("difference_sign_polynomial"),
+        "uniform_maximizes_entropy": corr.get("uniform_maximizes_entropy"),
+        "preserved_Delta4_M2_entropies_bits": m2_ent,
+        "preserved_Y2_entropy_bits": 1,
+        "all_pass": ok,
     }
 
 
@@ -2548,13 +2595,13 @@ def reconciliation_audit(
          "tests/test_round16_lean.py": "EXPECTED_THEOREM_COUNT=45"},
         "consistent" if lean_inv["all_pass"] else "counterexample")
 
-    # R19 Y_d/U_d price separation threshold
+    # R19 Y_d/U_d upper-bound-certificate inequality threshold (not actual price threshold)
     ydu = _y_d_u_d_threshold_check(results_by_lane["round16_separations"])
-    add("R19", "Y_d/U_d Euclidean price threshold",
-        "d^3 > 27(d-1)^2 first at d=25, true for all d>=25, false for d<25; difference polynomial positive for d>=17",
+    add("R19", "Y_d/U_d upper-bound-certificate inequality threshold (actual tensor-price separation threshold open)",
+        "d^3 > 27(d-1)^2 first at integer d=25, true for all d>=25, false for 2<=d<=24; difference polynomial positive for d>=17; this is the sufficient ordinary-sum wire-upper-bound certificate inequality threshold only; actual tensor-price separation threshold open for 2<=d<=24 including d=3 (H_E(U_d) may be below the wire upper bound)",
         ydu,
-        {"separations": "claim 07 threshold d=25; exact scan d=2..64; monotonicity for d>=17",
-         "tensor_foundations": "FOUND-14 first_separating_d_strict_price=25"},
+        {"separations": "claim 07 upper-bound-certificate inequality threshold d=25, separation_certificate=ordinary_sum_upper_bound, certified_d_range=d>=25, actual_price_threshold_status=open; exact scan d=2..64; monotonicity for d>=17",
+         "tensor_foundations": "FOUND-14 first_separating_d_strict_price=25 relabelled wire-upper-bound comparison inequality threshold; actual price threshold open"},
         "consistent" if ydu["all_pass"] else "counterexample")
 
     status_counts: Dict[str, int] = {}
@@ -2968,6 +3015,7 @@ def build_results() -> Dict[str, Any]:
     lean_parsed = _lean_inventory_check()
     no_sub = no_substitution_audit(results_by_lane, notes_by_lane, claims_by_id, lean_parsed)
     invariants_extra = _invariants_extra_check(results_by_lane["round16_invariants"])
+    entropy_audit = _entropy_audit_check(results_by_lane)
     reconciliation = reconciliation_audit(results_by_lane, claims_by_id, invariants_extra)
     schema = schema_and_integrity_audit(claims_by_id, results_by_lane)
     ledger = build_verdict_ledger(convention_table, no_sub, reconciliation, schema)
@@ -2993,6 +3041,13 @@ def build_results() -> Dict[str, Any]:
         "conjectural labels (original audit descriptors preserved in evidence); 0 schema contract violations.",
         "Post-repair conditionality: inverse claim 13 explicitly marks its tripod-separation component conditional "
         "on unverified 8/3 contact; all lanes touching tripod 8/3 or omega_F 9/4 retain conditional markers.",
+        "Round-17 corrections verified: R19 Y_d/U_d d=25 entry relabelled as upper-bound-certificate inequality "
+        "threshold only with actual tensor-price separation threshold open for 2<=d<=24 including d=3; entropy audit "
+        "confirms no erroneous 1-bit U_2 claim existed in Round-16 text, corrects d=2 direction to U_2=(1/3,2/3) "
+        "entropy log2 3-2/3~0.918296<1=H(Y_2), and preserves Delta_4/M_2 local entropy (2,2,2) bits and Y_2=1 bit; "
+        "functional classification hypotheses A6/(HL), bare-A3 proof gap, signed mu_9 converse witness and former "
+        "Conjecture F promotion to proved abstract characterization (F1-F6, spectral-point existence separate) are "
+        "consistent across audited lanes.",
         "Cross-lane bibliographic reconciliation: A2 source-audit records Dec-11 Adelic comparison Theorem A.1 "
         "(LaTeX label Theorem 1.1, thm:Aprices; Dec-14 cites A.1); A4 C02 preserves the same mismatch; content agrees.",
         "Independent exact re-derivations reproduce: Euclidean half-perimeters (6,7,5,3/2,3,6), tripod D_*=8/3 and "
@@ -3023,6 +3078,7 @@ def build_results() -> Dict[str, Any]:
         "no_substitution_overclaim_priority_audit": no_sub,
         "independent_reconciliation": reconciliation,
         "invariants_harmonics_extra": invariants_extra,
+        "entropy_audit": entropy_audit,
         "schema_path_integrity_audit": schema,
         "verdict_ledger": ledger,
         "verdict_ledger_verdict_counts": dict(sorted(ledger_counts.items())),

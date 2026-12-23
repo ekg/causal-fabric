@@ -190,21 +190,33 @@ schedule at `3a8f6e5`), Round-11 (`mxyrp0b8-bk4d2n`), Round-10
   Lean-379 finite CAT(0) scope/no pointwise gate, ω=9/4 and tripod 8/3
   unverified preprint/conditional).
 - **New invariants/classification/refutation (Stage B):**
-  `round16_invariants` (16 claims, 19 tests) classifies continuous
-  translation-invariant Minkowski-additive planar segment-law prices as
-  `f(K)=∫h_K dμ` (`μ` signed Radon zero barycentre; even part `(1/2)dθ`;
-  monotonic ⇔ `μ≥0`), i.e. `f=W_2+L_ν`, and refutes the A3 conjecture that
-  Minkowski additivity forces mean width using `μ_ε=(1/2+ε cos3θ)dθ` with
-  `W_2(3-4-5)=6`, `f_{1/2}=159/25`; central reflection/rotation invariance
-  uniquely forces `W_2`; exact rational Fourier injection certificate;
-  party-cut restriction obstructions (`W` vs `GHZ`, `Δ_4` vs `M_2`);
-  Conjecture F (`m=3,5,7,9,11` certified only).
+  `round16_invariants` (16 claims, 20 tests) classifies translation-invariant
+  Minkowski-additive planar segment-law prices satisfying (A1),(A2),(A5) plus
+  (A6) inclusion monotonicity or sup-norm Lipschitz (HL) on the
+  support-function span (monotonicity implies HL; bare A3 Hausdorff continuity
+  is a proof gap) as `f(K)=∫h_K dμ` (`μ` finite signed Radon zero barycentre;
+  even part `(1/2)dθ`), i.e. `f=W_2+L_ν`; the converse defines
+  A1,A2,A3,A4,A5+(HL) and A6 iff `μ≥0` (signed `μ_9=(1/2+9cos3θ)dθ` has
+  `f_9(-T)=-12/25<0`). Refutes the A3 conjecture that Minkowski additivity
+  forces mean width using `μ_ε=(1/2+ε cos3θ)dθ` with `W_2(3-4-5)=6`,
+  `f_{1/2}=159/25`; central reflection/rotation invariance uniquely forces
+  `W_2`; exact rational Fourier injection certificate; party-cut restriction
+  obstructions (`W` vs `GHZ`, `Δ_4` vs `M_2`); former Conjecture F proved for
+  the abstract Minkowski-additive triple-bound class via Round-17 foundations
+  F1–F6 (finite `m=3,5,7,9,11` harmonics retained as supporting evidence
+  only; genuine spectral-point/Euclidean flat-law existence stays
+  separate/conditional; `n≥3` open/conditional, tetrahedron difference body
+  not a zonotope).
 - **Cut-collapse/matched-cut/separation/algorithms (Stage B):**
-  `round16_separations` (16 claims, 21 tests; 27 checks 0 failures) proves
+  `round16_separations` (16 claims, 22 tests; 29 checks 0 failures) proves
   `H_E(Y)=Σ_U a_U(S)λ_Y(U)` with `a_U≥0` (conditional source Thm 1.1) with
   exact rational certificates on 4 configs/2,209 products; `diag_d` vs `W_d`
-  rank-level separation iff `d³>27(d−1)²` (first d=25, all d≥25; tensor
-  powers linear gap; full spectra separate d≠3 only); cut-kernel n≤6
+  certified separation via the ordinary-sum wire-upper-bound inequality
+  `d³>27(d−1)²` (first integer d=25; certified range d≥25; actual tensor-price
+  separation threshold open for 2≤d≤24, including d=3; tensor powers linear
+  certified gap; entropy corrected: `H(Y_d)>H(U_d)` for d≥2 except equality
+  d=3, `U_2=(1/3,2/3)` entropy `log2 3−2/3≈0.918296<1=H(Y_2)`, uniform
+  maximizes entropy); cut-kernel n≤6
   (ranks 3,7,15,31; kernels 1,4,11,26; extra 0,0,1,6); tripod null gap
   `2u/3` conditional; cut-determination dichotomy `c=3p/2`; exact algorithms.
   `round16_competitive_discovery` (14 claims, 8 tests; 343 pointwise
@@ -236,10 +248,12 @@ schedule at `3a8f6e5`), Round-11 (`mxyrp0b8-bk4d2n`), Round-10
   public + 11 private kernel-checked theorems, no `sorry`/`admit`, import
   `Contextual`; Lake `Round16` target added, **61 jobs**; 12 claims, 3 tests;
   `sources/round16_findings.md` 51 entries/32 claims, priority/conditionality
-  audited. Stage-C `round16_adv` (fresh non-importing stdlib core; **122
-  checks 0 failures**, 301,891 weighted field checks; 173-claim ledger 85
-  replicated / 48 replicated_with_qualification / 1 refuted (A3 conjecture) /
-  39 underdetermined; independent reconstructions of mean width/harmonics,
+  audited. Stage-C `round16_adv` (fresh non-importing stdlib core; **123
+  checks 0 failures**, 301,891 weighted field checks; 173-claim ledger 84
+  replicated / 50 replicated_with_qualification / 1 refuted (A3 conjecture) /
+  38 underdetermined; Round-17 corrections: `d=25` relabelled as
+  upper-bound-certificate threshold, entropy audit no 1-bit `U_2` claim,
+  former Conjecture F promoted abstractly, `mu_9`/A3-gap audit; independent reconstructions of mean width/harmonics,
   tripod, cut-integral, 4-party, SNF/ECA atlas 56,320 matrices, CA additive
   formula 2,528 cuts, field witnesses Rule 110 4 vs 5 / Rule 22 8 vs 9,
   inverse enumeration 67/374/2825 and n=6 local-H orbit 678 groups/0
@@ -247,10 +261,11 @@ schedule at `3a8f6e5`), Round-11 (`mxyrp0b8-bk4d2n`), Round-10
   part 1/2dθ with cos3θ witness preserved, A4 C15(i) nonlinear persistence
   refuted by Rule 22 N=4,T=2 SNF `[1^8,2]` plus linear-code all-ones SNF proof,
   cut-count convention labels, source ledger canonical statuses, Adelic
-  label) and `round16_spec_adv` (post-repair **36 checks 0 failures**, 14/14
-  convention rows `consistent_with_declared_scope`, 19/19 reconciliation
+  label) and `round16_spec_adv` (post-repair **36 checks 0 failures**, 20 claims,
+  14/14 convention rows `consistent_with_declared_scope`, 19/19 reconciliation
   consistent, 0 contract violations, 4 hygiene deviations, 50-entry ledger
-  consistent 27/scope 19/needs 4/conflict 0; original R09 Fourier `I_1`
+  consistent 27/scope 19/needs 4/conflict 0; R19 relabelled
+  upper-bound-certificate threshold and entropy audit recorded; original R09 Fourier `I_1`
   counterexample repaired to `I_1=π/2` nonzero/`odd_ge_3_zero=true`, R12 inert
   Gaussian 3 added as seventh `Z[i]` example, inverse claim 13 explicit
   conditional tripod marker, source-ledger statuses normalized, Adelic label
@@ -258,24 +273,29 @@ schedule at `3a8f6e5`), Round-11 (`mxyrp0b8-bk4d2n`), Round-10
 - **Honest conditionals/obstructions:** tripod contact `D_*(1,1,1)=8/3` and
   `ω_F≥9/4` remain conditional/unverified preprint chain; Prop 5.2 proof
   gap; cut-integral `2^{C/W}` direct-sum failure `36≠32`; 4-party rectangle
-  prices 7/6/10; general-tensor spectral point, B1-13 nonlinear field
-  separation, Conjecture F all-m, d=3 `W_3`/`U_3`, inverse beyond
-  matroid/graph promise open; arithmetic/adelic main theorems unrefereed/no CA
+  prices 7/6/10; general-tensor spectral point (abstract F1–F6 characterization does not
+  construct one), B1-13 nonlinear field separation, genuine spectral-point
+  realization/Euclidean flat law, higher-dimensional n≥3 classification
+  (tetrahedron difference-body obstruction), actual d=3 `W_3`/`U_3`
+  price/actual separation threshold below 25, inverse beyond matroid/graph
+  promise open; arithmetic/adelic main theorems unrefereed/no CA
   instance; BFG/Winograd/Strassen/Euclidean source theorems cited; Lean
   conditional rational/Boolean scope only.
 
 ## Verification checkpoint
 
-- Full integrated quick suite: **2,524 passed** across 206 test files in 84.1 s
-  with `REPRO_JOBS=16` (Round-16 non-Lean tests 160 passed in the grouped
-  sequential run plus 3 Lean tests = 163); Lake build **61 jobs** (including
-  `Round16`); manifests verified (**70 Round-16 hashes** across 10 Round-16
-  manifests plus all prior manifests).
-- `claims.tsv`: **3,274** integrated claims (209 Round-16: 159 proved, 27
+- Round-16 checkpoint quick suite: **2,524 passed** across 206 test files in
+  84.1 s with `REPRO_JOBS=16`; Lake build **61 jobs** (including `Round16`).
+- Round-17 correction re-verification: `python3 -m pytest -q
+  tests/test_round16_*.py` **166 passed** (Stage A/B 147, `round16_spec_adv`
+  10, `round16_adv` 6, Lean 3); `python3 tools/verify_manifests.py` verified
+  **70 Round-16 hashes** across 10 manifests plus all prior/round17 manifests;
+  `python3 tools/build_claims.py` rebuilt `claims.tsv`.
+- `claims.tsv`: **3,354** integrated claims (210 Round-16: 161 proved, 26
   conjectural, 14 independently reproduced, 9 refuted), 12 Round-16 claim
   files (tensor foundations 17, euclidean 18, arithmetic 15, ca_lab 17,
   invariants 16, inverse 16, separations 16, competitive 14, Lean 12, source
-  audit 32, tensor-adv 17, spec-adv 19).
+  audit 32, tensor-adv 17, spec-adv 20).
 - Report: `report_round16.md`; certificates: `experiments/round16_*`; source
   ledger `sources/round16_findings.md`; Lean `proofs/lean/Round16.lean`.
 - Reproduce contract: `bash tools/reproduce.sh --quick`.

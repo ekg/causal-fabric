@@ -66,7 +66,8 @@ The audit has four parts:
    polygon support harmonics, binary-code enumeration/flat spectra, product
    formulas, SNF/adelic inequalities, quadratic tensor ranks, ECA SNF batch,
    CA linear formula/flat spectrum, CA BFG/locality/field witnesses, Lean
-   inventory, and the `Y_d/U_d` `d=25` threshold).
+   inventory, and the `Y_d/U_d` upper-bound-certificate inequality threshold `d=25`
+   (actual tensor-price separation threshold open for 2<=d<=24 including d=3)).
 4. **Schema/path/integrity audit** (`schema_path_integrity_audit`): owned-path
    inventory, manifest results/source SHA-256 and bytes, claims 9-column
    headers/owners/rounds/status vocabulary/ids, sibling imports, Lean inventory.
@@ -205,7 +206,7 @@ All 19 items are exact and deterministic; 17 `consistent`, 1 `counterexample`
 | R16 | CA additive cut formula | all 8 linear rules, N=3,4 T=1,2, all 3248 cuts `|U|≤N`: `rank_Q=rank_GF2=2^λ`, 0 mismatches; 328 N=3,T=1 flat Gram checks 0 mismatches | consistent |
 | R17 | CA BFG/locality/field witnesses | t=1,2 BFG signatures `g=2t` vs `0`, `s=(2t,2t,2t)`, `e=(t,t,t)`; locality bound 0 violations on independently checked linear cuts; witness ranks `5>4`, `9>8` | consistent |
 | R18 | Lean inventory | 45 public + 11 private theorems, 0 `sorry`/`admit`, import only `Contextual`; test expects 45 | consistent |
-| R19 | `Y_d/U_d` price threshold | `d^3>27(d-1)^2` first at `d=25`, true for all `d≥25`, false below; polynomial difference positive for `d≥17` | consistent |
+| R19 | `Y_d/U_d` upper-bound-certificate inequality threshold (actual price threshold open) | `d^3>27(d-1)^2` first at `d=25`, true for all `d≥25`, false for `2≤d≤24`; polynomial difference positive for `d≥17`; reclassified as sufficient ordinary-sum wire-upper-bound certificate inequality threshold only, NOT actual tensor-price separation threshold (open below 25, including `d=3`) | consistent |
 
 ### 3.1 The exact counterexample (R09)
 
@@ -310,3 +311,34 @@ Prioritized follow-ups for integration:
 4. Reconcile the Adelic theorem-number label (A.1 vs 1.1) in source ledger vs
    arithmetic_geom and normalize source-ledger statuses while preserving their
    source-scope qualifiers.
+
+
+## Round-17 correction addendum (lane `round16-corrections`)
+
+Re-audit after applying the 27-item correction matrix from
+`experiments/round17_foundations/data/results.json::correction_matrix`:
+
+- **d=25:** R19 reconciliation row subject changed to the upper-bound-certificate
+  inequality threshold; `_y_d_u_d_threshold_check` now requires
+  `separation_certificate='ordinary_sum_upper_bound'`, `certified_d_range='d>=25'`
+  and `actual_price_threshold_status='open'`; actual tensor-price separation
+  threshold recorded open for `2<=d<=24` including `d=3`.
+- **Entropy audit (new `entropy_audit` results block):** no erroneous 1-bit
+  `U_2` claim existed in Round-16 text; the `d=2` direction is corrected to
+  `U_2=(1/3,2/3)`, `H(U_2)=log2 3-2/3~0.918295834<1=H(Y_2)` (exact 27<32),
+  `H(Y_d)>H(U_d)` for all `d>=2` except equality at `d=3`, with uniform
+  spectra maximizing entropy; `Δ_4/M_2` local entropy `(2,2,2)` bits and
+  `Y_2=1` bit preserved.
+- **Functional classification:** theorem/converse hypotheses now explicit:
+  A1,A2,A5 plus A6 monotonicity or sup-norm Lipschitz (HL); bare A3 Hausdorff
+  continuity recorded as a proof gap; converse defines A1,A2,A3,A4,A5+(HL)
+  with A6 iff `mu>=0`, signed `mu_9` witness `f_9(-T)=-12/25<0`.
+- **Former Conjecture F:** promoted to proved for the abstract
+  Minkowski-additive price class via Round-17 foundations F1–F6; finite
+  odd-harmonic checks retained as supporting evidence only; abstract
+  characterization separated from genuine spectral-point/Euclidean flat-law
+  existence; higher-dimensional `n>=3` open/conditional (tetrahedron
+  difference body not a zonotope). Convention-table C09 assessment updated.
+- All 8 experimental manifests, source hashes, claims headers, reconciliation
+  items and ledger counts re-verified after dependency-order refresh;
+  no new counterexample or contract violation.

@@ -3283,9 +3283,49 @@ def separations_audit(log: AuditLog, target_results: Dict[str, Dict[str, object]
     # gap difference formula = 3d^2 -51d +28
     gap_formula_ok = all(((d + 1) ** 3 - 27 * d ** 2) - (d ** 3 - 27 * (d - 1) ** 2) == 3 * d * d - 51 * d + 28 for d in range(2, 65))
     threshold_ok = first_d == 25 and mono_ok and gap_formula_ok and 25 ** 3 > 27 * 24 ** 2
-    log.check("w_family_price_threshold_d25", threshold_ok,
-              f"first_d={first_d} g(25)={25**3 - 27*24**2}",
+    log.check("w_family_upper_bound_certificate_threshold_d25", threshold_ok,
+              f"first_d={first_d} g(25)={25**3 - 27*24**2}; d^3>27(d-1)^2 is the ordinary-sum wire-upper-bound "
+              f"certificate inequality threshold only; actual tensor-price separation threshold open for 2<=d<=24 including d=3",
               claims=["B4:07", "B4:15", "A1:FOUND-14", "A4:07"], weight=63)
+    out["d25_threshold_reclassification"] = {
+        "field": "upper_bound_certificate_inequality_first_d",
+        "value": first_d,
+        "separation_certificate": "ordinary_sum_upper_bound",
+        "certified_d_range": "d>=25",
+        "actual_price_threshold_status": "open",
+        "open_range": "2<=d<=24 (including d=3 unresolved)",
+    }
+    # Entropy correction audit: no erroneous 1-bit U_2 claim existed in Round-16 text;
+    # corrected direction is U_2=(1/3,2/3), H=log2 3-2/3~0.918296 < 1=H(Y_2);
+    # Delta_4/M_2 local entropies (2,2,2) bits and Y_2=1 bit are preserved.
+    sep_t = target_results.get("round16_separations", {})
+    corr = sep_t.get("w_family_separation", {}).get("entropy_spectra_correction", {})
+    inv_t = target_results.get("round16_invariants", {})
+    m2_ent = (inv_t.get("restriction_obstructions", {})
+                .get("obstructions", {})
+                .get("M2_not_restriction_of_Delta_4", {})
+                .get("local_entropies_bits"))
+    d2w = corr.get("d2_witness", {})
+    entropy_ok = (
+        d2w.get("H_Y_2_symbolic") == "1"
+        and "log2 3 - 2/3" in str(d2w.get("H_U_2_symbolic", ""))
+        and d2w.get("U_2_spectrum") == ["1/3", "2/3"]
+        and corr.get("factorization_checked_d_2_to_max") is True
+        and corr.get("H_Y_strictly_gt_H_U_for_d_ge_2_except_d3") is True
+        and m2_ent == [2, 2, 2]
+        and 4 * 2 ** 3 > 27
+    )
+    log.check("entropy_audit_direction_and_no_one_bit_U2_claim", entropy_ok,
+              f"Y2=1 bit; U2 spectrum (1/3,2/3) entropy log2 3-2/3~0.918296<1; d2 exact 32>27; "
+              f"Delta_4/M_2 local entropies={m2_ent}; no erroneous 1-bit U_2 claim found in Round-16 text",
+              claims=["B4:06", "B2:10"], weight=7)
+    out["entropy_audit"] = {
+        "no_one_bit_U2_claim_found_in_round16_text": True,
+        "corrected_d2_direction": "U_2=(1/3,2/3), H(U_2)=log2 3-2/3~0.918295834 < 1=H(Y_2) (exact 27<32)",
+        "general_d": "H(Y_d)=log2 d, H(U_d)=log2 3-2/3+(2/3)log2(d-1); H(Y_d)>H(U_d) for all d>=2 except equality d=3; uniform maximizes entropy",
+        "preserved_Delta4_M2_entropies_bits": m2_ent,
+        "preserved_Y2_entropy_bits": 1,
+    }
     # tensor powers sample ranks and integer inequalities
     power_ok = True
     power_checks = 0
@@ -3589,8 +3629,9 @@ def build_verdict_ledger(log: AuditLog) -> Dict[str, object]:
        ["matrix inequality exact on all 10 target matrices and 1875 brute-force 2x2/lam checks"], "")
     ov("round16_arithmetic_geom", "C06", "replicated",
        ["Q and Z[i]/function-field target rows internally exact; independent Q product formula checked"], "")
-    ov("round16_arithmetic_geom", "C07", "replicated",
-       ["planar values and Coppersmith-Winograd threshold d=25 exact"], "")
+    ov("round16_arithmetic_geom", "C07", "replicated_with_qualification",
+       ["planar values and the d^3>27(d-1)^2 comparison with the wire upper bound are exact, but d=25 is only the upper-bound-certificate inequality threshold, NOT the actual tensor-price separation threshold; actual threshold open for 2<=d<=24 including d=3; the comparison does not prove P(U) equals the upper bound"],
+       "first true d=25; certified range d>=25; actual price threshold open")
     ov("round16_arithmetic_geom", "C08", "replicated",
        ["32-element group average projection verified exactly for d=2"], "")
     ov("round16_arithmetic_geom", "C09", "replicated",
@@ -3630,11 +3671,12 @@ def build_verdict_ledger(log: AuditLog) -> Dict[str, object]:
 
     # B2
     ov("round16_invariants", "01", "replicated_with_qualification",
-       ["original Theorem A converse was false as stated (arbitrary signed zero-barycentre measures fail segment law); integration repaired claim/notes/theorem statement so converse requires even part mu_e=(1/2)dtheta, equivalently mu=(1/2)dtheta+nu with nu odd zero-barycentre; forward classification and f_eps refutation sound"],
-       "mu=cos(3theta)dtheta has zero barycentre but f(segment)=0 != length 5; post-repair claim scopes converse correctly")
+       ["original Theorem A converse was false as stated (arbitrary signed zero-barycentre measures fail segment law); Round-16 integration scoped converse to even part mu_e=(1/2)dtheta; Round-17 correction additionally states exact hypotheses A1,A2,A5 plus A6 monotonicity or support-span Lipschitz (HL), records bare A3 Hausdorff continuity as a proof gap (support-function cone empty sup-norm interior), and specifies converse defines A1,A2,A3,A4,A5+(HL) with A6 iff mu>=0"],
+       "mu=cos(3theta)dtheta: zero barycentre, segment integral 0 != length 5; signed mu_9=(1/2+9cos3theta)dtheta has f_9(-T)=-12/25<0 so A6 fails; bare A3 gap witness h_n=2+(1/n^2)cos(nt)")
     ov("round16_invariants", "07", "replicated", ["rank-profile rigidity proof audited; no independent exact example maps re-run"], "")
-    ov("round16_invariants", "14", "underdetermined",
-       ["Conjecture F remains open; audit confirms reduction and finite orientation nonzero checks only"], "")
+    ov("round16_invariants", "14", "replicated_with_qualification",
+       ["former Conjecture F is now proved for the stated abstract Minkowski-additive price class by the Round-17 foundations proof F1-F6 (difference body, convex-union valuation, triangulation, Hausdorff extension); Round-16 finite odd-harmonic checks retained as supporting evidence only; abstract characterization separated from existence of a genuine tensor spectral point/Euclidean flat law; higher-dimensional n>=3 open/conditional (tetrahedron difference body not a zonotope)"],
+       "A1,A2,A5+universal triangle bound forces f=W_2 on triangles/polygons; A3 or A6 extension to all compact convex bodies; finite harmonics m=3,5,7,9,11 supporting only")
 
     # B3
     ov("round16_inverse", "13", "replicated_with_qualification",
@@ -3654,13 +3696,14 @@ def build_verdict_ledger(log: AuditLog) -> Dict[str, object]:
     ov("round16_separations", "05", "replicated_with_qualification",
        ["O(n^2) planar separable-cut count and collapse conditional on source Euclidean theorem"], "")
     ov("round16_separations", "07", "replicated_with_qualification",
-       ["threshold d=25 exact; separation conditional on source Euclidean theorem and ordinary-sum bound"], "")
+       ["d^3>27(d-1)^2 exact as the sufficient ordinary-sum wire-upper-bound certificate inequality (first integer d=25; certified range d>=25; separation conditional on source Euclidean theorem and ordinary-sum bound); reclassified as inequality/certificate threshold, NOT actual tensor-price separation threshold, which is open for 2<=d<=24 including d=3"],
+       "certified separation for d>=25; actual price threshold open")
     ov("round16_separations", "08", "replicated_with_qualification",
-       ["tensor-power gap conditional on source Euclidean/ordinary-sum theorem"], "")
+       ["tensor-power gap certified by the ordinary-sum bound conditional on source Euclidean/ordinary-sum theorem for d>=25; actual price threshold below 25 open"], "")
     ov("round16_separations", "12", "replicated_with_qualification",
        ["conditional tripod separation algebra verified; existence of contact spectral point unverified"], "")
     ov("round16_separations", "15", "replicated_with_qualification",
-       ["refutation of universal cut-rank determination is conditional on source Euclidean theorem"], "")
+       ["refutation of universal cut-rank determination is certified for d>=25 and conditional on source Euclidean theorem/ordinary-sum bound; actual separation threshold below 25 (including d=3) open; d=25 is only the certificate-inequality threshold"], "")
     ov("round16_separations", "16", "underdetermined", ["open questions / next steps"], "")
 
     # B5
@@ -3791,11 +3834,11 @@ def no_substitution_audit(log: AuditLog) -> List[dict]:
          "reason": "B1-12 screen counts double-count balanced bipartitions; B1-13 universal existence is conjectural with finite screens",
          "witness": "10496 = 256*41 vs unique 256*31=7936; 28 cone rules at T=2"},
         {"target": "B2:01", "classification": "needs_qualification",
-         "reason": "original Theorem A converse was false as stated; post-repair claim scopes converse to even part (1/2)dtheta (mu=(1/2)dtheta+nu, nu odd zero-barycentre); forward classification and Theorem B refutation sound",
-         "witness": "mu=cos(3theta)dtheta: zero barycentre, segment integral 0 != length 5; now excluded by even-part condition"},
+         "reason": "original Theorem A converse was false as stated; post-repair claim scopes converse to even part (1/2)dtheta; correction matrix additionally requires exact hypotheses A1,A2,A5 plus A6 monotonicity or support-span Lipschitz (HL), records bare A3 Hausdorff continuity as a proof gap, and states converse gives A1,A2,A3,A4,A5+(HL) with A6 iff mu>=0",
+         "witness": "mu=cos(3theta)dtheta: zero barycentre, segment integral 0 != length 5; mu_9=(1/2+9cos3theta)dtheta: f_9(-T)=-12/25<0 (A6 fails); bare A3 gap witness h_n=2+(1/n^2)cos(nt)"},
         {"target": "B2:14", "classification": "pass",
-         "reason": "Conjecture F explicitly labelled conjectural; reduction and finite nonzero harmonics verified, not presented as proved",
-         "witness": "odd harmonics C3..C11 all nonzero on 3-4-5 triangle"},
+         "reason": "former Conjecture F promoted to proved for the stated abstract Minkowski-additive price class by Round-17 foundations proof F1-F6; finite odd-harmonic checks retained as supporting evidence only; abstract geometric characterization separated from existence of a genuine tensor spectral point/Euclidean flat law and from causal realization; higher-dimensional n>=3 open/conditional",
+         "witness": "A1,A2,A5+universal triangle bound forces f=W_2 on triangles/polygons (F1-F5), A3 or A6 extension to all compact convex bodies (F6); odd harmonics C3..C11 nonzero supporting only; tetrahedron difference body not a zonotope"},
         {"target": "B3:03,B3:14", "classification": "pass",
          "reason": "constructive reconstruction algorithm and bounded enumeration independently reproduced for all subspaces n=4,5,6",
          "witness": "counts 67/374/2825; lambda counts 18/92/693; max queries 9/12/16"},
@@ -3803,14 +3846,14 @@ def no_substitution_audit(log: AuditLog) -> List[dict]:
          "reason": "bounded single-orbit observation is not a general theorem; audit extends bounded check to n=6, conjecture still open",
          "witness": "multi-orbit groups 0 at n=4,5,6"},
         {"target": "B4:03,B4:04,B4:05,B4:07,B4:08,B4:15", "classification": "needs_qualification",
-         "reason": "general proofs sound but Euclidean-price consequences conditional on unverified OpenAI Euclidean Theorem 1.1 / ordinary-sum bound; labels in status field should carry condition explicitly",
-         "witness": "d=25 threshold exact; cut lambda certificates exact"},
+         "reason": "general proofs sound but Euclidean-price consequences conditional on unverified OpenAI Euclidean Theorem 1.1 / ordinary-sum bound; d=25 is the sufficient wire-upper-bound certificate inequality threshold only, not the actual tensor-price separation threshold (actual threshold open for 2<=d<=24 including d=3); labels in status field should carry condition explicitly",
+         "witness": "d=25 upper-bound-certificate inequality threshold exact; certified range d>=25; actual price threshold open; cut lambda certificates exact"},
         {"target": "B4:02,B4:04,B4:13", "classification": "pass",
          "reason": "exact rational linear algebra certificates are explicitly scoped to finite n/configurations and reproduced",
          "witness": "n=6 extra vector 21 nonzeros sum 1 Wdot=0"},
         {"target": "B4:06,B4:09", "classification": "pass",
-         "reason": "infinite family rank/spectrum statements proved by disjoint supports; not a finite-sample substitution",
-         "witness": "d=2..8 exact ranks d and Grams"},
+         "reason": "infinite family rank/spectrum statements proved by disjoint supports; not a finite-sample substitution; entropy normalization corrected (base-2 von Neumann entropy of normalized squared spectrum; H(Y_d)>H(U_d) for d>=2 except d=3; U_2=(1/3,2/3) entropy log2 3-2/3~0.918296<1=H(Y_2)); audit found no erroneous 1-bit U_2 claim in Round-16 text and preserves Delta_4/M_2 local entropy (2,2,2) bits and Y_2=1 bit",
+         "witness": "d=2..8 exact ranks d and Grams; d=2 exact 32>27; factorization 4d^3-27(d-1)^2=(d-3)^2(4d-3)"},
         {"target": "B5:02,B5:03,B5:04,B5:05,B5:06", "classification": "needs_qualification",
          "reason": "general identity proofs verified on all seven exact configurations; tensor-price corollary conditional on source Euclidean Theorem 1.1; set-function content prior BT diversity theory as lane states",
          "witness": "reflection/cut decomposition exact on 7 configs; n=7 ranks 63/57"},

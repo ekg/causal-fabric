@@ -298,9 +298,13 @@ All exact checks are listed in `data/results.json` (`checks`); key items:
   identity itself is cited from the source).
 - Coppersmith-Winograd example (`Section 1`): for `d=2..8`, `Y=D_S(d)` and `U`
   both have exact flattening rank `d` across all three cuts; `U` is exactly the
-  sum of three fixed-vector wires of dimension `d-1`; the exact inequality
-  `w(Y) > log_2(d-1) + (3/2) log_2 3` is equivalent to
-  `d^3 > 27(d-1)^2`, first true at `d=25` and matched through `d=64`.
+  sum of three fixed-vector wires of dimension `d-1`; the exact comparison
+  `w(Y) > log_2(d-1) + (3/2) log_2 3` against the wire upper bound is equivalent to
+  `d^3 > 27(d-1)^2`, first true at `d=25` and matched through `d=64`. This is
+  the upper-bound-certificate inequality threshold only; it does not prove
+  `P(U)` equals the wire upper bound, and the actual tensor-price separation
+  threshold for `2 <= d <= 24` (including `d=3`) is open (`results.json`
+  `coppersmith_winograd.actual_price_threshold_status = "open"`).
 - Group-averaging projection identity of Theorem 8.3 checked exactly for
   `d=2` over `Q`: 32 group elements on a single support, exact average equals
   `<X,Y>/<Y,Y> * Y` for a deterministic test tensor.

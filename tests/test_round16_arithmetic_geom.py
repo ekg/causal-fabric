@@ -153,6 +153,9 @@ def test_claims_schema():
         assert row["evidence"].strip()
         assert row["assumptions"].strip()
         assert row["strongest_objection"].strip()
+    c07 = next(row for row in rows if row["id"] == "C07")
+    assert "actual tensor-price separation threshold" in c07["claim"]
+    assert "open" in c07["strongest_objection"]
 
 
 def test_deterministic_recomputation_matches_committed_results():
@@ -289,6 +292,11 @@ def test_mean_width_and_cut_rank_example():
     assert geometry["equilateral_unit_distances"]["delta"] == "3/2"
     cw = results["coppersmith_winograd"]
     assert cw["smallest_gap_positive_d"] == 25
+    assert cw["upper_bound_certificate_inequality_first_d"] == 25
+    assert cw["actual_price_threshold_status"] == "open"
+    assert cw["certified_d_range"] == "d>=25"
+    assert cw["separation_certificate"].startswith("wire_sum_upper_bound")
+    assert "2<=d<=24" in cw["qualification"] and "d=3" in cw["qualification"]
     for row in cw["rows"]:
         d = row["d"]
         assert row["Y_cut_ranks"] == {c: d for c in "ABC"}

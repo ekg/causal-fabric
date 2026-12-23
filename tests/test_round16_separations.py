@@ -250,6 +250,12 @@ def test_w_family_flattening_ranks_and_spectra(results):
 def test_w_family_price_threshold_all_d_ge_25(results):
     wf = results["w_family_separation"]
     assert wf["strict_inequality_first_d"] == 25
+    assert wf["upper_bound_certificate_inequality_first_d"] == 25
+    assert wf["separation_certificate"] == "ordinary_sum_upper_bound"
+    assert wf["certified_d_range"] == "d>=25"
+    assert wf["actual_price_threshold_status"] == "open"
+    assert "d=3" in wf["actual_price_threshold_open_range"]
+    assert "NOT the actual tensor-price separation threshold" in wf["strict_inequality_meaning"]
     assert wf["strict_inequality_none_below_25"] is True
     assert wf["strict_inequality_all_25_to_max"] is True
     pm = wf["proof_monotonicity"]
@@ -262,6 +268,32 @@ def test_w_family_price_threshold_all_d_ge_25(results):
         assert 3 * d * d - 51 * d + 28 > 0
     for d in range(2, 25):
         assert not (d ** 3 > 27 * (d - 1) ** 2)
+
+
+def test_entropy_spectra_correction_exact(results):
+    corr = results["w_family_separation"]["entropy_spectra_correction"]
+    assert corr["factorization_checked_d_2_to_max"] is True
+    assert corr["H_Y_strictly_gt_H_U_for_d_ge_2_except_d3"] is True
+    assert corr["Y_d_spectrum"] == "(1/d repeated d times)"
+    assert "1/3" in corr["U_d_spectrum"] and "2/(3(d-1))" in corr["U_d_spectrum"]
+    assert corr["H_Y_d"] == "log2 d"
+    assert corr["difference_sign_polynomial"] == "4 d^3 - 27 (d-1)^2 = (d-3)^2 (4d-3)"
+    w2 = corr["d2_witness"]
+    assert w2["U_2_spectrum"] == ["1/3", "2/3"]
+    assert w2["Y_2_spectrum"] == ["1/2", "1/2"]
+    assert w2["H_U_2_symbolic"] == "log2 3 - 2/3"
+    assert w2["H_Y_2_symbolic"] == "1"
+    assert "27 < 32" in w2["exact_inequality"]
+    assert "SMALLER" in w2["direction"]
+    # Independent exact check of the sign identity on 2..64.
+    for d in range(2, 65):
+        assert 4 * d ** 3 - 27 * (d - 1) ** 2 == (d - 3) ** 2 * (4 * d - 3)
+        assert (4 * d ** 3 > 27 * (d - 1) ** 2) == (d != 3)
+    # Check d=2 spectra recorded from Gram computations, and H(Y_2)>H(U_2) by 32>27.
+    by_d = {r["d"]: r for r in results["w_family_separation"]["gram_rows"]}
+    assert by_d[2]["diag_normalized_spectrum"] == ["1/2", "1/2"]
+    assert by_d[2]["w_normalized_spectrum"] == ["1/3", "2/3"]
+    assert 4 * 2 ** 3 > 27 * 1 ** 2
 
 
 def test_w_family_tensor_powers_and_exact_inequalities(results):

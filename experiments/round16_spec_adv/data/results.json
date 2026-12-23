@@ -837,10 +837,10 @@
      "witness": "<missing:conditional on the unverified contact>"
     },
     {
-     "declaration": "does not assert contact; conditional external input",
+     "declaration": "does not assert contact; abstract characterization only, spectral realization separate/conditional",
      "lane": "round16_invariants",
      "verdict": "consistent",
-     "witness": "Conjecture F/triple bound source-preprint-derived hypothesis; labelled conjectural"
+     "witness": "former Conjecture F proved for the abstract Minkowski-additive price class via Round-17 foundations F1-F6 (label proved); finite odd-harmonic checks supporting evidence only; abstract characterization separated from genuine spectral-point/Euclidean flat-law existence; higher-dimensional n>=3 open/conditional (tetrahedron difference body not a zonotope)"
     },
     {
      "declaration": "conditional tripod component explicitly labelled; no unconditional contact claim",
@@ -1218,6 +1218,21 @@
  ],
  "convention_table_verdict_counts": {
   "consistent_with_declared_scope": 14
+ },
+ "entropy_audit": {
+  "H_U_d_symbolic": "log2 3 - 2/3 + (2/3) log2(d-1)",
+  "H_Y_d_symbolic": "log2 d",
+  "all_pass": true,
+  "corrected_d2_direction": "U_2=(1/3,2/3), H(U_2)=log2 3-2/3~0.918295834 < 1=H(Y_2) (exact 27<32)",
+  "difference_sign_polynomial": "4 d^3 - 27 (d-1)^2 = (d-3)^2 (4d-3)",
+  "no_one_bit_U2_claim_found_in_round16_text": true,
+  "preserved_Delta4_M2_entropies_bits": [
+   2,
+   2,
+   2
+  ],
+  "preserved_Y2_entropy_bits": 1,
+  "uniform_maximizes_entropy": "at fixed dimension the uniform spectrum maximizes von Neumann entropy"
  },
  "evidence_type": "exact integer/Fraction/GF(2)/F_p/formal-radical arithmetic, independent re-derivation and SHA-256 over deterministic ASCII; read-only parsing of sibling JSON/TSV/Markdown/Lean as data only; no sibling-lane imports; no floating point, RNG or wall clock",
  "independent_reconciliation": {
@@ -2085,20 +2100,25 @@
     "status": "consistent"
    },
    {
-    "category": "Y_d/U_d Euclidean price threshold",
-    "description": "d^3 > 27(d-1)^2 first at d=25, true for all d>=25, false for d<25; difference polynomial positive for d>=17",
+    "category": "Y_d/U_d upper-bound-certificate inequality threshold (actual tensor-price separation threshold open)",
+    "description": "d^3 > 27(d-1)^2 first at integer d=25, true for all d>=25, false for 2<=d<=24; difference polynomial positive for d>=17; this is the sufficient ordinary-sum wire-upper-bound certificate inequality threshold only; actual tensor-price separation threshold open for 2<=d<=24 including d=3 (H_E(U_d) may be below the wire upper bound)",
     "id": "R19",
     "recomputed": {
+     "actual_price_threshold_status": "open",
      "all_d_below_25_false": true,
      "all_d_ge_25_true": true,
      "all_pass": true,
+     "certified_d_range": "d>=25",
      "differences_positive_d_ge_17": true,
      "first_true_d": 25,
-     "reported_threshold": 25
+     "reported_open_range": "2<=d<=24 (including d=3 unresolved)",
+     "reported_threshold": 25,
+     "reported_upper_bound_certificate_first_d": 25,
+     "separation_certificate": "ordinary_sum_upper_bound"
     },
     "reported": {
-     "separations": "claim 07 threshold d=25; exact scan d=2..64; monotonicity for d>=17",
-     "tensor_foundations": "FOUND-14 first_separating_d_strict_price=25"
+     "separations": "claim 07 upper-bound-certificate inequality threshold d=25, separation_certificate=ordinary_sum_upper_bound, certified_d_range=d>=25, actual_price_threshold_status=open; exact scan d=2..64; monotonicity for d>=17",
+     "tensor_foundations": "FOUND-14 first_separating_d_strict_price=25 relabelled wire-upper-bound comparison inequality threshold; actual price threshold open"
     },
     "status": "consistent"
    }
@@ -2143,6 +2163,7 @@
   "Post-repair arithmetic audit: C06 now covers seven Z[i] examples including inert 3 (p=3, N=9, f=2, v_v=1), exercising ramified/split/inert branches; product formula recomputes exactly; Adelic label mismatch (A.1 vs LaTeX Theorem 1.1 thm:Aprices) is recorded in both source-audit and A4 notes.",
   "Post-repair source ledger: sources/round16_claims.tsv statuses normalized to canonical proved/refuted/conjectural labels (original audit descriptors preserved in evidence); 0 schema contract violations.",
   "Post-repair conditionality: inverse claim 13 explicitly marks its tripod-separation component conditional on unverified 8/3 contact; all lanes touching tripod 8/3 or omega_F 9/4 retain conditional markers.",
+  "Round-17 corrections verified: R19 Y_d/U_d d=25 entry relabelled as upper-bound-certificate inequality threshold only with actual tensor-price separation threshold open for 2<=d<=24 including d=3; entropy audit confirms no erroneous 1-bit U_2 claim existed in Round-16 text, corrects d=2 direction to U_2=(1/3,2/3) entropy log2 3-2/3~0.918296<1=H(Y_2), and preserves Delta_4/M_2 local entropy (2,2,2) bits and Y_2=1 bit; functional classification hypotheses A6/(HL), bare-A3 proof gap, signed mu_9 converse witness and former Conjecture F promotion to proved abstract characterization (F1-F6, spectral-point existence separate) are consistent across audited lanes.",
   "Cross-lane bibliographic reconciliation: A2 source-audit records Dec-11 Adelic comparison Theorem A.1 (LaTeX label Theorem 1.1, thm:Aprices; Dec-14 cites A.1); A4 C02 preserves the same mismatch; content agrees.",
   "Independent exact re-derivations reproduce: Euclidean half-perimeters (6,7,5,3/2,3,6), tripod D_*=8/3 and grid properties, calibration pair/null direction, cut ranks 3/7/15/31 (n=3..6) with kernels 1/4/11/26 and triple spans 1/4/10/20, all 7 competitive-discovery lambda decompositions and unique rectangle/triangle coefficients, reflection/max-Mobius identities, four-party prices 7/6/10, cut-integral obstruction 36 vs 32, polygon odd harmonics C3=18/25, S3=-24/25 up to m=11 and f_eps=159/25, code enumerations 67/374/2825 and 18/92/693, flat-spectrum certificates, Q/Z[i]/F_p(z) product formulas, 10 SNF/adelic matrix rows x 4 lambdas, quadratic tensor rank table 2/3 across 15 (d,p) pairs, the full N=3,t=1 ECA SNF batch (7936 matrices, all invariant factors 1, histogram match), all 3248 additive-CA cuts (0 mismatches) plus 328 flat checks, t=1,2 BFG calibrations g=2t/0, locality bound, strict field-separation witnesses, and Lean 45/11/0/0 inventory.",
   "Schema/integrity: all 8 experimental manifests match committed results bytes/SHA-256 and all source hashes; all 10 claims files have exact 9-column headers, correct owners and round 16, unique ids, no empty fields; Lean formalizes 45 public + 11 private theorems with no sorry/admit and only Contextual import; no sibling lane code imports. Hygiene deviations: mnemonic lane-local id prefixes in 4 claim files (81 rows); source status vocabulary contract violation (32 rows)."
@@ -2903,13 +2924,13 @@
   },
   "manifests": [
    {
-    "actual_results_sha256": "222739c31b798fbe7cd1c241e1ef5c0f5df58ce0334b6aabd45ba3747596bef1",
+    "actual_results_sha256": "a9d83b412c5f7fc851e131c42ef4fe304777b5e9ced9ed862e9b42aafb4bf482",
     "all_ok": true,
     "command_ok": true,
     "lane": "round16_tensor_foundations",
     "lane_ok": true,
     "manifest": "experiments/round16_tensor_foundations/manifest.json",
-    "manifest_results_sha256": "222739c31b798fbe7cd1c241e1ef5c0f5df58ce0334b6aabd45ba3747596bef1",
+    "manifest_results_sha256": "a9d83b412c5f7fc851e131c42ef4fe304777b5e9ced9ed862e9b42aafb4bf482",
     "missing_required_source_entries": [],
     "owner_ok": true,
     "results_bytes_match": true,
@@ -2939,13 +2960,13 @@
     "test_command_ok": true
    },
    {
-    "actual_results_sha256": "ac39cc1af919ef9b66ecaecf43229965bc496c9d1cdeeb361a6248ddfde340b5",
+    "actual_results_sha256": "34fa6ed22922e64d6808aa3037a68136f8475ec3ab24e5d99c34de972399b7dc",
     "all_ok": true,
     "command_ok": true,
     "lane": "round16_arithmetic_geom",
     "lane_ok": true,
     "manifest": "experiments/round16_arithmetic_geom/manifest.json",
-    "manifest_results_sha256": "ac39cc1af919ef9b66ecaecf43229965bc496c9d1cdeeb361a6248ddfde340b5",
+    "manifest_results_sha256": "34fa6ed22922e64d6808aa3037a68136f8475ec3ab24e5d99c34de972399b7dc",
     "missing_required_source_entries": [],
     "owner_ok": true,
     "results_bytes_match": true,
@@ -2957,13 +2978,13 @@
     "test_command_ok": true
    },
    {
-    "actual_results_sha256": "9247ee0cf61e099cfa45dcf4735154de960d774beac8f75eb57f77789283a58b",
+    "actual_results_sha256": "f15658d42444d711d218df6e569b19b87245f9f0631fcc1990137902c75241ee",
     "all_ok": true,
     "command_ok": true,
     "lane": "round16_ca_lab",
     "lane_ok": true,
     "manifest": "experiments/round16_ca_lab/manifest.json",
-    "manifest_results_sha256": "9247ee0cf61e099cfa45dcf4735154de960d774beac8f75eb57f77789283a58b",
+    "manifest_results_sha256": "f15658d42444d711d218df6e569b19b87245f9f0631fcc1990137902c75241ee",
     "missing_required_source_entries": [],
     "owner_ok": true,
     "results_bytes_match": true,
@@ -2975,13 +2996,13 @@
     "test_command_ok": true
    },
    {
-    "actual_results_sha256": "cebbf2e5d825816673575681ab468f826fcacb88b9a781979992fa252b019ba4",
+    "actual_results_sha256": "fe86a6b642cd7e1f1257bb89d108bc7eb4f4913eba57f6ed645bb3176c6793f3",
     "all_ok": true,
     "command_ok": true,
     "lane": "round16_invariants",
     "lane_ok": true,
     "manifest": "experiments/round16_invariants/manifest.json",
-    "manifest_results_sha256": "cebbf2e5d825816673575681ab468f826fcacb88b9a781979992fa252b019ba4",
+    "manifest_results_sha256": "fe86a6b642cd7e1f1257bb89d108bc7eb4f4913eba57f6ed645bb3176c6793f3",
     "missing_required_source_entries": [],
     "owner_ok": true,
     "results_bytes_match": true,
@@ -2993,13 +3014,13 @@
     "test_command_ok": true
    },
    {
-    "actual_results_sha256": "6d364b66dd2162c42831982c719ab73b2120910f876b5763c38cf4ce4f225ac1",
+    "actual_results_sha256": "a2c8b601e358f5c4e43d753f70fa0824d4cc70e18dcf6fe32cf3a79e21ac2ad5",
     "all_ok": true,
     "command_ok": true,
     "lane": "round16_inverse",
     "lane_ok": true,
     "manifest": "experiments/round16_inverse/manifest.json",
-    "manifest_results_sha256": "6d364b66dd2162c42831982c719ab73b2120910f876b5763c38cf4ce4f225ac1",
+    "manifest_results_sha256": "a2c8b601e358f5c4e43d753f70fa0824d4cc70e18dcf6fe32cf3a79e21ac2ad5",
     "missing_required_source_entries": [],
     "owner_ok": true,
     "results_bytes_match": true,
@@ -3011,13 +3032,13 @@
     "test_command_ok": true
    },
    {
-    "actual_results_sha256": "127b89b845f73b2d9c6f8ab8899473525838521b6907e7e619cf17d27cee87ab",
+    "actual_results_sha256": "fbb8de1288ad105562a4a8eb8f289d2b4ddaaf48485cb785e9b794736b868144",
     "all_ok": true,
     "command_ok": true,
     "lane": "round16_separations",
     "lane_ok": true,
     "manifest": "experiments/round16_separations/manifest.json",
-    "manifest_results_sha256": "127b89b845f73b2d9c6f8ab8899473525838521b6907e7e619cf17d27cee87ab",
+    "manifest_results_sha256": "fbb8de1288ad105562a4a8eb8f289d2b4ddaaf48485cb785e9b794736b868144",
     "missing_required_source_entries": [],
     "owner_ok": true,
     "results_bytes_match": true,
@@ -3029,13 +3050,13 @@
     "test_command_ok": true
    },
    {
-    "actual_results_sha256": "da8c3b947f987fcbb1def8f5030db09629b6a57980527de6b58feba04f12f003",
+    "actual_results_sha256": "9977cf9f1aa4e1645206aab63696714a1ea3cac0a7982ecc3f6d647f2205a639",
     "all_ok": true,
     "command_ok": true,
     "lane": "round16_competitive_discovery",
     "lane_ok": true,
     "manifest": "experiments/round16_competitive_discovery/manifest.json",
-    "manifest_results_sha256": "da8c3b947f987fcbb1def8f5030db09629b6a57980527de6b58feba04f12f003",
+    "manifest_results_sha256": "9977cf9f1aa4e1645206aab63696714a1ea3cac0a7982ecc3f6d647f2205a639",
     "missing_required_source_entries": [],
     "owner_ok": true,
     "results_bytes_match": true,
@@ -3400,7 +3421,7 @@
    "domain": "independent_reconciliation",
    "evidence": "reconciliation item R19 status=consistent",
    "id": "RECON-R19",
-   "subject": "d^3 > 27(d-1)^2 first at d=25, true for all d>=25, false for d<25; difference polynomial positive for d>=17",
+   "subject": "d^3 > 27(d-1)^2 first at integer d=25, true for all d>=25, false for 2<=d<=24; difference polynomial positive for d>=17; this is the sufficient ordinary-sum wire-upper-bound certificate inequality threshold only; actual tensor-price separation threshold open for 2<=d<=24 including d=3 (H_E(U_d) may be below the wire upper bound)",
    "verdict": "consistent"
   },
   {

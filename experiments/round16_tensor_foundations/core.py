@@ -1441,9 +1441,9 @@ PROOF_GAP_REGISTER = [
     },
     {
         "id": "G10",
-        "gap": "The little Coppersmith-Winograd tensor U and the diagonal Y on three points have equal cut ranks d, but the planar mean-width upper bound on U becomes strictly smaller than w(Y) only for d>=25 (27(d-1)^2 < d^3).",
-        "consequence": "Cut ranks alone miss the mean-width obstruction; at small d the price upper bound does not separate, so any separation claim needs the stated d threshold/asymptotic limit.",
-        "label": "proved (exact threshold d=25 in this model)",
+        "gap": "The little Coppersmith-Winograd tensor U and the diagonal Y on three points have equal cut ranks d, but the planar mean-width wire upper bound on U becomes strictly smaller than w(Y) exactly when 27(d-1)^2 < d^3, first at d=25.",
+        "consequence": "Cut ranks alone miss the mean-width obstruction; d=25 is only the wire-upper-bound comparison inequality threshold, and the actual tensor-price separation threshold for 2<=d<=24 (including d=3) remains open; any separation claim needs the stated certified range/asymptotic limit.",
+        "label": "proved (wire-upper-bound comparison inequality threshold d=25; actual tensor-price threshold open)",
     },
     {
         "id": "G11",
@@ -1540,7 +1540,7 @@ OPEN_PROBLEMS = [
         "question": "For the little Coppersmith-Winograd tensor U(d) vs diagonal Y(d), characterize exactly when the Euclidean/arithmetic price separates them, and find the smallest d and the strongest separating functional. More generally, find explicit tensor families with equal cut ranks but provably different mean-width prices.",
         "why_difficult": "The planar mean-width upper bound on U uses the ordinary-sum bound with factor W(S)log2 3; sharpening requires a lower bound on P(U) and an exact computation of its Euclidean price, which is unavailable for general tensors.",
         "progress": "Exact Euclidean price of U on the unit triangle (not just upper bound), or a proof that no cut/entropy invariant separates a family at a smaller d; identification of the minimal d for a given functional.",
-        "first_experiment": "Compute the exact rank decompositions and flattening spectra of U(d) for d up to ~30; attempt to lower-bound P(U) using rank/flattening/matroid inequalities; verify whether d=25 threshold in our supporting check is sharp for the epsilon-free price inequality.",
+        "first_experiment": "Compute the exact rank decompositions and flattening spectra of U(d) for d up to ~30; attempt to lower-bound P(U) using rank/flattening/matroid inequalities; verify whether the d=25 wire-upper-bound comparison inequality threshold is sharp for the epsilon-free price inequality and determine the actual tensor-price separation threshold (open in 2<=d<=24, including d=3).",
     },
     {
         "id": "P10",

@@ -521,8 +521,23 @@ wire capacity in some summand.
   supporting check verifies the cut ranks `=d` for `d∈{3,4,5,25}`, the explicit
   `3(d-1)`-term decomposition, and that the strict inequality
   `27(d-1)^2 < d^3` first holds at **d=25**. Thus cut ranks miss the mean-width
-  obstruction; the separation is asymptotic (`d` large), with exact threshold
-  `d=25` for this epsilon-free price comparison.
+  obstruction; the separation is asymptotic (`d` large), with upper-bound-certificate
+  comparison inequality threshold `d=25` for this epsilon-free price comparison.
+  This is NOT the actual tensor-price separation threshold: the comparison does
+  not prove `P(U)` equals the wire upper bound, and the actual separation
+  threshold for `2 <= d <= 24` (including `d=3`) is open.
+
+**Higher-dimensional extension obstruction (recorded correction).** The planar
+classification/proof route does not extend automatically to `d>=3`: the
+difference body `T-T` of a tetrahedron is a cuboctahedron whose exposed face
+in direction `(1,1,1)` is a non-centrally-symmetric triangle; every face of a
+zonotope is centrally symmetric, so `T-T` is not a zonotope and cannot be a
+Minkowski sum of segments. Hence the planar 3-segment identity has no 3D
+analogue and a tetrahedron cannot be triangulated internally by 2D triangles.
+What is proved is the planar-subspace restriction (`f=half_perimeter_P` on every
+affine 2-plane `P` inside `R^n`); classification on genuinely 3D convex bodies
+remains open/conditional on an additional spherical cosine/Radon injectivity
+and density lemma. The planar proof is not claimed to extend to `n>=3`.
 
 **Hypotheses/gaps.** The arithmetic theorem is an asymptotic lower bound for
 approximating a *product of shared labels* by a *sum of subexponentially many
@@ -642,7 +657,7 @@ separation; G6 arithmetic two-error model absent for Boolean CA; G7 adelic
 formalization gaps (Lean 382/385 do not cover general tensor/Hodge bounds);
 G8 Lean 379 finite chart vs infinite-dimensional unformalized and human-check
 caveat; G9 Euclidean price equals cut-rank/distance function on EPR/GHZ normal
-forms (negative control); G10 little CW separation threshold `d=25`; G11
+forms (negative control); G10 little CW wire-upper-bound comparison inequality threshold `d=25` (actual tensor-price threshold open); G11
 stabilizer/tripod price algebraically determined by `(s_i,g)`; G12 no bridge
 from static prices to causal/operational decisions beyond MPO/causal-state
 baselines.
@@ -683,7 +698,10 @@ extending tensor geometry itself over finite catalogues/definitions:
 - **P8: Which computational models realize arithmetic two-error model?**
   Encode integer-arithmetic/circuit tensors into `Y=Z+G+L`; else no-go.
 - **P9: Exact threshold/asymptotics of cut-rank vs mean-width separation.**
-  Exact `P(U)` lower bound beyond ordinary-sum upper; sharp minimal `d`.
+  Exact `P(U)` lower bound beyond the ordinary-sum upper bound; determine the
+  actual tensor-price separation threshold (open for `2<=d<=24`, including
+  `d=3`; `d=25` is only the wire-upper-bound comparison inequality threshold)
+  and the sharp minimal `d` for the strongest separating functional.
 - **P10: Classify homogeneous CAT(0) spectral spaces.** Euclidean cones,
   trees, products; can branching/spheres occur? Finite metric-space embedding
   obstructions.
@@ -748,7 +766,7 @@ named items (0 failures at commit). Highlights:
   equals `2^{dim proj_U + dim proj_V - k}`.
 - **Arithmetic/adelic (`arithmetic_checks`)**: unit triangle `W=3/2`; little
   CW `U(d)` and `diag_d` cut ranks `=d` for `d=3,4,5,25`; explicit
-  `3(d-1)`-term decomposition for `d=2..5`; exact `d=25` threshold for
+  `3(d-1)`-term decomposition for `d=2..5`; exact `d=25` wire-upper-bound comparison inequality threshold for
   `27(d-1)^2<d^3`; formal product formula coefficients sum to zero on 5
   rationals; local `diag(1,p^m)` loss identity for 3 examples.
 

@@ -1,0 +1,449 @@
+{
+  "bipartite_regularization": {
+    "entropy_scaling_t2": {
+      "entropy_original": "(-16/5)*log2(2) + (2)*log2(5)",
+      "entropy_rooted": "(-8/5)*log2(2) + (1)*log2(5)",
+      "original_measure": [
+        [
+          "1/25",
+          "1/25"
+        ],
+        [
+          "4/25",
+          "4/25"
+        ],
+        [
+          "4/25",
+          "4/25"
+        ],
+        [
+          "16/25",
+          "16/25"
+        ]
+      ],
+      "rooted_measure": [
+        [
+          "1/25",
+          "1/5"
+        ],
+        [
+          "4/25",
+          "2/5"
+        ],
+        [
+          "4/25",
+          "2/5"
+        ],
+        [
+          "16/25",
+          "4/5"
+        ]
+      ],
+      "scaling_identity_holds": true
+    },
+    "profiles": {
+      "Delta_2": {
+        "eigenvalue": "1/2",
+        "flat": true,
+        "rank_flattening": 2,
+        "single_cut_charpoly": [
+          "1",
+          "-1",
+          "1/4"
+        ]
+      },
+      "Delta_3": {
+        "eigenvalue": "1/3",
+        "flat": true,
+        "rank_flattening": 3,
+        "single_cut_charpoly": [
+          "1",
+          "-1",
+          "1/3",
+          "-1/27"
+        ]
+      },
+      "diag_1_2_rank2": {
+        "eigenvalue": null,
+        "flat": false,
+        "rank_flattening": 2,
+        "single_cut_charpoly": [
+          "1",
+          "-1",
+          "4/25"
+        ]
+      },
+      "nondiag_rank2": {
+        "eigenvalue": "1/2",
+        "flat": true,
+        "rank_flattening": 2,
+        "single_cut_charpoly": [
+          "1",
+          "-1",
+          "1/4"
+        ]
+      },
+      "rank1_outer": {
+        "eigenvalue": "1",
+        "flat": true,
+        "rank_flattening": 1,
+        "single_cut_charpoly": [
+          "1",
+          "-1",
+          "0"
+        ]
+      }
+    },
+    "rooted_t2_witness": {
+      "original_spectrum": [
+        "1/9",
+        "4/9",
+        "4/9"
+      ],
+      "reason": "a profile measure in M(Delta_2) is sum_{i<=2} p_i delta_{p_i}; the rooted measure has weights (1/9,8/9) at atoms (1/3,2/3), so weights are not equal to atoms and no p_i can reproduce it",
+      "rooted_measure": [
+        [
+          "1/3",
+          "1/9"
+        ],
+        [
+          "2/3",
+          "8/9"
+        ]
+      ],
+      "rooted_measure_in_M_Delta2": false,
+      "t": 2
+    },
+    "same_M_profiles_equal_negative_finding": {
+      "Delta2_vs_diag_rank2_B_equal": false,
+      "Delta2_vs_nondiag_rank2_B_equal": true
+    },
+    "unit_tensor_separation": {
+      "bound_derivation": "any rooted profile from M(Delta_2^{tensor t}) has at most 2^t nonzero eigenvalues; mass in [1/4,5/12] <= 2^t*(5/12)^t = (5/6)^t <= 5/6 < 1. For a continuous test function f with 0<=f<=1, f=1 on [1/4+eps/2,5/12-eps/2] and f=0 outside [1/4,5/12], every rooted measure mu_t satisfies integral f dmu_t <= (5/6)^t <= 5/6, so every weak limit mu satisfies mu([7/24,3/8]) <= integral f dmu <= 5/6 < 1; delta_{1/3} gives mass 1 on the inner interval and is not in M^infty(Delta_2)",
+      "delta_1_3_in_M_Delta3": true,
+      "epsilon": "1/12",
+      "finite_t_impossibility": "exact delta_{1/3} at level t would require 3^t nonzero eigenvalues of weight (1/3)^t, impossible with rank 2^t",
+      "interval": [
+        "1/4",
+        "5/12"
+      ],
+      "mass_bound_factor": "5/6",
+      "mass_bound_strictly_less_than_1": true,
+      "s": 2,
+      "target_atom": "1/3"
+    }
+  },
+  "ca_regular": {
+    "N": 5,
+    "P2_not_equal_P": true,
+    "P_not_identity": true,
+    "P_power_3_is_identity": true,
+    "causal_bridge_limit": "The separation is in minimal synchronous radius-one depth (a causal realization resource), not in static restriction, tensor rank, or any spectral-point price; static restriction is never identified with causal complexity.",
+    "d_N_order_of_P": 3,
+    "depth1_rules_realizing_P2": [],
+    "isospectral_pair": "T_{150,5,1} and T_{150,5,2} (d(5)=3, depths T=1 and d-T=2)",
+    "lambda_profile_cuts": 1022,
+    "lambda_profile_mismatches_P_vs_P2": 0,
+    "lambda_value_distribution": {
+      "1": 20,
+      "2": 90,
+      "3": 300,
+      "4": 540,
+      "5": 72
+    },
+    "partner_depth_d_minus_T": 2,
+    "quantum_functional_no_go": "For every GF(2)-linear (or affine) ring-CA tensor T_C the complete profile is flat with rank 2^{lambda(A)} at every cut A and flattening rank is invariant under local GL filters; hence H(rho_A(gT)) <= lambda(A) bits with equality at the identity filter, so E_theta(T) = sum_b theta(b) lambda(b) is determined by B(T). Therefore all CVZ quantum functionals agree on the isospectral pair, while minimal depth differs (1 versus 2).",
+    "rule150_depth2_realizes_P2": true,
+    "target_depth_T": 1,
+    "unwrapped_spread_regime": "N=5 > 2(d-T)=4, so the spread proof of R17CA-06 applies: minimal radius-one depths are exactly 1 and 2"
+  },
+  "conventions": {
+    "caps": {
+      "all_rule_count": 256,
+      "anticahain_scan_n_max": 4,
+      "bipartite_tensors_matrix_size_max": 3,
+      "four_party_group_order_max": 8,
+      "minimal_depth_exhaustive_T_max": 2,
+      "minimal_depth_rule150_N": 5,
+      "oa_order_max": 4,
+      "root_scale_t_max": 2,
+      "rule150_ring_N": 5,
+      "tripartite_local_dim_max": 3
+    },
+    "claim_prefix": "R17REG-",
+    "definitions": {
+      "M(T)": "M(T) = closure{ B((A_1 (x) ... (x) A_n) T) : A_i in GL(V_i) } in the compact space of tuples of probability measures on [0,1]",
+      "M^(t)(T)": "M^{(t)}(T) = M(T^{tensor t})",
+      "M^infty(T)": "M^infty(T) = closure_{weak} union_{t>=1} r_t(M^{(t)}(T))",
+      "profile": "B(T) = (Spec rho_A(T)) over all nonempty proper labeled cuts A, encoded as the family of eigenvalue measures mu_A(T) = sum_i lambda_i delta_{lambda_i} including multiplicities and labelled cut identity",
+      "quantum_functional": "E_theta(T) = sup_{A_i in GL} H_theta((A_1 (x)...(x)A_n)T), F_theta = 2^{E_theta}, theta in P(B) distributions on bipartitions (CVZ Def 3.15-3.16); H_theta(psi) = sum_b theta(b) H(rho_b(psi)) in bits",
+      "restriction": "S <= T iff S = (A_1 (x) ... (x) A_n) T with A_i linear maps; asymptotic restriction S <=_as T iff S^{tensor n} <= T^{tensor(n+o(n))}",
+      "root_map": "r_t pushes every atom lambda of an eigenvalue measure to lambda^{1/t} while keeping its probability weight lambda; total mass is preserved; r_t is continuous for the weak topology",
+      "spectral_point": "F: tensors -> R_{>=0}, normalized F(<d>)=d, monotone under restriction, multiplicative under tensor product, additive under direct sum (CVZ arXiv:1709.07851 sec.1.2)"
+    },
+    "fields": {
+      "central_certificates": "integers, fractions.Fraction, GF(2) bit-masks, exact symbolic logarithms over Q[log2(p)] by prime factorisation, Gaussian rationals Q(i), and Q(sqrt(2),i) for the D4/Q8 Fourier transform",
+      "no_floating_point": true,
+      "no_randomness": true,
+      "no_sibling_lane_import": true,
+      "no_wall_clock": true
+    },
+    "lane": "round17_regular",
+    "observation_limit": "Bounded exact computations support proofs and certify finite instances only. They never prove asymptotic or unbounded statements. All theorems are stated with explicit fields, hypotheses and quantifiers in notes.md. Sibling-lane results (balanced, ca, isospectral) are cited, not imported; no unverified external lower bound (such as omega >= 9/4) is used anywhere.",
+    "owner": "round17-regular",
+    "round": 17,
+    "web_search_startup": {
+      "fetch_response_id": "my08ykxpaedz24",
+      "fetch_url": "https://ar5iv.labs.arxiv.org/html/1709.07851",
+      "primary_source_used": "arXiv:1709.07851v3 (Christandl-Vrana-Zuiddam)",
+      "provider": "openai",
+      "query": "quantum resource theories asymptotic restriction multinomial tensor power closure monotone",
+      "response_id": "my08xuk2ualsf6",
+      "tool": "web_search"
+    }
+  },
+  "group_lu_obstruction": {
+    "D4_Q8": {
+      "UD_unitary": true,
+      "UQ_unitary": true,
+      "U_UNITARY": true,
+      "local_unitary_U_maps_T_D4_to_T_Q8": true,
+      "tensor_support_sizes": [
+        512,
+        512
+      ]
+    },
+    "Z4_Z2xZ2": {
+      "Uz_unitary": true,
+      "local_unitary_maps_T_Z4_to_T_Z2xZ2": true,
+      "tensor_support_sizes": [
+        64,
+        64
+      ]
+    },
+    "consequence": "D4 and Q8 both have irrep degree multiset {1,1,1,1,2}; their four-party group tensors are locally unitary equivalent and in particular have identical restriction relations, ranks, complete bipartition spectra, spectral point values and geometric prices. The D4/Q8 isospectral pair is therefore not a non-LU separation; the open LU status recorded in the isospectral lane is resolved affirmatively.",
+    "group_axioms": {
+      "D4": {
+        "all_ok": true,
+        "associative": true,
+        "conjugacy_classes": 5,
+        "identity": 0,
+        "identity_ok": true,
+        "inverse_ok": true,
+        "order": 8
+      },
+      "Q8": {
+        "all_ok": true,
+        "associative": true,
+        "conjugacy_classes": 5,
+        "identity": 0,
+        "identity_ok": true,
+        "inverse_ok": true,
+        "order": 8
+      },
+      "Z2xZ2": {
+        "all_ok": true,
+        "associative": true,
+        "conjugacy_classes": 4,
+        "identity": 0,
+        "identity_ok": true,
+        "inverse_ok": true,
+        "order": 4
+      },
+      "Z4": {
+        "all_ok": true,
+        "associative": true,
+        "conjugacy_classes": 4,
+        "identity": 0,
+        "identity_ok": true,
+        "inverse_ok": true,
+        "order": 4
+      },
+      "Z8": {
+        "all_ok": true,
+        "associative": true,
+        "conjugacy_classes": 8,
+        "identity": 0,
+        "identity_ok": true,
+        "inverse_ok": true,
+        "order": 8
+      }
+    },
+    "irrep_degree_multisets": {
+      "D4": {
+        "degree_multiset": [
+          1,
+          1,
+          1,
+          1,
+          2
+        ],
+        "reason": "5 conjugacy classes, four explicit 1-d characters, sum of squares 8 forces one 2-d irrep"
+      },
+      "Q8": {
+        "degree_multiset": [
+          1,
+          1,
+          1,
+          1,
+          2
+        ],
+        "reason": "5 conjugacy classes, abelianisation Z2xZ2 gives four 1-d characters, sum of squares 8 forces one 2-d irrep"
+      },
+      "Z2xZ2": {
+        "degree_multiset": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "reason": "abelian order 4: four 1-dimensional characters"
+      },
+      "Z4": {
+        "degree_multiset": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "reason": "abelian order 4: four 1-dimensional characters"
+      },
+      "Z8": {
+        "degree_multiset": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "reason": "abelian order 8: eight 1-dimensional characters"
+      }
+    },
+    "negative_finding_on_group_families": "For any finite group pair with matching irrep degree multiset the group-tensor construction cannot produce matched-spectrum non-LU rank or price separations; Z8 has irrep multiset [1]^8 and is not covered (and is not isospectral with D4/Q8).",
+    "theorem": "Let G,H be finite groups of equal order. If C[G] and C[H] have the same multiset of irreducible representation dimensions, then the unitary Fourier transforms U_G, U_H land in the same block matrix algebra with the same weighted Hilbert-Schmidt inner product; composing with a blockwise unitary matrix-algebra isomorphism yields a unitary algebra isomorphism U: C[G] -> C[H]. A unital algebra isomorphism preserves the regular trace and hence the coefficient of the identity functional; therefore B_H(Ux1,...,Ux4) = B_G(x1,...,x4) for the four-linear forms B_G(x1,...,x4) = coeff_e(x1 x2 x3 x4), i.e. T_H = (U (x) U (x) U (x) U) T_G. Hence T_G and T_H are locally unitary equivalent."
+  },
+  "lane": "round17_regular",
+  "m_infty_properties": {
+    "open_questions": [
+      "Q1: Does equality M^infty(T)=M^infty(S) imply equality F(T)=F(S) for all universal spectral points for n>=3? Proved for n=2 (R17REG-03); conditional on the CVZ quantum-simplex conjecture in general (R17REG-05).",
+      "Q2: Is M^infty monotone under asymptotic restriction? M itself is not (conditional on arXiv:2503.22633v1 Thm 1.4/1.9); the root operation mixes levels and we do not prove or refute asymptotic monotonicity of M^infty.",
+      "Q3: Does M^infty(Delta_4)=M^infty(M_2) for the balanced matched-profile pair (Delta_4,M_2)? If so, a spectral-point separator (equivalent to omega>2) would refute the quantum simplex and give an explicit counterexample to M^infty equality implying spectral-point equality."
+    ],
+    "theorems": [
+      {
+        "hypotheses": "finite-dimensional complex vector spaces; complete labeled bipartition profiles",
+        "id": "R17REG-01",
+        "statement": "For every nonzero complex tensor T the set M^infty(T) is nonempty, compact, GL-invariant, contains M(T), and is monotone under single-copy restriction and degeneration: S <= T or S in closure(GL.T) implies M^infty(S) subseteq M^infty(T).",
+        "status": "proved",
+        "title": "Basic properties of M^infty"
+      },
+      {
+        "hypotheses": "CVZ Def 3.15-3.16, Thm 3.30, Cor 3.31 for singleton universal spectral points; entropy in bits",
+        "id": "R17REG-02",
+        "statement": "For every profile B, every distribution theta on bipartitions, and every t>=1, H_theta(r_t B) = (1/t) H_theta(B). Consequently sup_{B in M^infty(T)} H_theta(B) = sup_{t>=1} (1/t) E_theta(T^{tensor t}) = limsup_t (1/t) E_theta(T^{tensor t}). Hence equality M^infty(T)=M^infty(S) implies equality of this regularised quantum functional for every theta; whenever E_theta is multiplicative on T (in particular all singleton-supported theta in P_s(B), and all theta when n=3) the value equals E_theta(T) itself and all CVZ quantum functionals F_theta agree on T and S.",
+        "status": "proved",
+        "title": "Entropy scaling and quantum-functional determination"
+      },
+      {
+        "hypotheses": "finite-dimensional complex bipartite tensors; proof via GL x GL equivalence to <r>",
+        "id": "R17REG-03",
+        "statement": "Let T be a nonzero bipartite tensor of rank r>=1. Then (i) all rank-r bipartite tensors have the same M(T), M^infty(T) and the same value r at every spectral point; (ii) M(T) is exactly the set of probability measures sum_{i=1}^s lambda_i delta_{lambda_i} with s<=r and sum lambda_i=1; (iii) M^infty(T)=M^infty(S) iff rank(T)=rank(S), and then F(T)=F(S) for every universal spectral point F. Thus for n=2 equality of M^infty is equivalent to equality of all spectral points.",
+        "status": "proved",
+        "title": "Bipartite M^infty classification and spectral-point determination"
+      },
+      {
+        "hypotheses": "proof uses the uniform mass bound mu(I_eps) <= s(1/r+eps) < 1 for s<r",
+        "id": "R17REG-04",
+        "statement": "For diagonal unit tensors Delta_d = sum_{i=1}^d |i>^{tensor n} (any n>=2, d>=1), delta_{1/d} lies in M(Delta_d) subseteq M^infty(Delta_d), while for every d'<d, delta_{1/d} is not in M^infty(Delta_{d'}). Hence M^infty(Delta_d) determines d, and equality M^infty(T)=M^infty(S) forces F(T)=F(S) whenever T,S are diagonal unit tensors. In particular M^infty(Delta_2) != M^infty(Delta_3).",
+        "status": "proved",
+        "title": "M^infty determines diagonal unit-tensor normalization"
+      },
+      {
+        "hypotheses": "CVZ Definition 3.32 (quantum simplex) and Corollary 3.31; the quantum-simplex equality is an open conjecture, not assumed as fact",
+        "id": "R17REG-05",
+        "statement": "If every universal spectral point of complex tensors lies in the CVZ quantum simplex (generated by the singleton quantum functionals F_theta, theta in P_s(B)), then M^infty(T)=M^infty(S) implies F(T)=F(S) for every universal spectral point F. Conversely, any pair with M^infty(T)=M^infty(S) and a separating universal spectral point would exhibit a spectral point outside the quantum simplex.",
+        "status": "proved",
+        "title": "Conditional determination of all spectral points"
+      },
+      {
+        "hypotheses": "exact rational certificate at t=2; asymptotic monotonicity of M is conditional on the cited external theorems and is recorded as open for M^infty",
+        "id": "R17REG-06",
+        "statement": "For T=Delta_2 the rooted t=2 profile from the spectrum (1/9,4/9,4/9) of Delta_2^{tensor 2}=Delta_4 is the measure (1/9)delta_{1/3}+(8/9)delta_{2/3}, which lies in M^infty(Delta_2) but not in M(Delta_2). Hence M(Delta_2) is a strict subset of M^infty(Delta_2). (Conditional on cited arXiv:2503.22633v1 Thm 1.4 and Q_tilde(MM_2)=4, M is not monotone under asymptotic restriction via Delta_4 and M_2; whether M^infty is asymptotically monotone is left open.)",
+        "status": "proved",
+        "title": "Strict enlargement by regularisation and non-monotonicity of M"
+      }
+    ]
+  },
+  "oa_ame_obstruction": {
+    "T_minus_all_cuts_flat": true,
+    "T_plus_all_cuts_flat": true,
+    "all_cuts_maximally_mixed_rank": true,
+    "exact_rank_and_border_rank": 16,
+    "profiles_equal": true,
+    "quantum_functional_no_go": "Every cut has maximal flattening rank d^{min(|A|,4-|A|)} = 4^min(...) and the identity profile is flat at maximal rank; local GL filters preserve flattening ranks, so every cut entropy is bounded by log2(rank) and attained at identity; hence every CVZ lower quantum functional E_theta is determined by B(T) (in fact by d alone) and agrees on all phase assignments. Non-LU status (exact degree-4 LU invariant 256 versus 208, R17ISO) does not produce a known spectral-point or price separation.",
+    "quantum_functional_value_uniform_theta_bits": "20/7",
+    "rank_argument": "support size 16 gives tensor rank <= 16; every 2|2 flattening has rank 16, so tensor rank >= border rank >= 16; hence rank = border rank = 16 for every phase assignment",
+    "rank_by_cut_size": {
+      "1": [
+        4
+      ],
+      "2": [
+        16
+      ],
+      "3": [
+        4
+      ]
+    },
+    "source_non_lu": "exact non-LU invariant 256 vs 208 and rank 16 reproduced in the isospectral lane (R17ISO-*); cited here, not re-imported",
+    "support_size": 16,
+    "tensors": {
+      "T_minus_support": 16,
+      "T_plus_support": 16
+    }
+  },
+  "obstruction_register": {
+    "O1": "M^infty equality implies equality of all CVZ singleton quantum functionals and all regularised entropy values R_theta; proving that it implies equality of every universal spectral point for n>=3 is conditional on the CVZ quantum-simplex conjecture (R17REG-05).",
+    "O2": "Bipartite case is completely settled: M^infty(T)=M^infty(S) iff rank(T)=rank(S), and every universal spectral point equals the rank value; no counterexample to spectral-point determination exists at n=2.",
+    "O3": "M(Delta_2) is strictly contained in M^infty(Delta_2); regularisation materially enlarges the region, so single-copy M theorems cannot be transferred to M^infty without proof.",
+    "O4": "D4/Q8 four-party group tensors are locally unitary equivalent; the group-tensor family yields no non-LU matched-spectrum rank/price separation (applies to every finite group pair with equal irrep-degree multiset).",
+    "O5": "OA-based AME(4,4) phase tensors have flat maximal cuts and constant rank/border rank 16; all CVZ quantum functionals and all profile-determined prices agree; the 256/208 non-LU invariant gives no price separation.",
+    "O6": "For additive GF(2)-linear/affine ring-CA tensors every CVZ quantum functional is determined by the complete labeled profile (E_theta = sum theta lambda); the Rule-150 isospectral pair separates only causal minimal depth (1 vs 2 at N=5), not any static spectral-point price.",
+    "O7": "Conditional negative result inherited: M is not monotone under asymptotic restriction (Delta_4, M_2; arXiv:2503.22633v1 Thm 1.4/1.9, Q_tilde(MM_2)=4). Whether M^infty is asymptotically monotone is open.",
+    "O8": "Exact caps (t<=2, N=5, d<=4, group order <=8, depth-1 exhaustive over 256 rules) are certificates only; they never prove asymptotic or all-n claims."
+  },
+  "open_questions": {
+    "questions": [
+      "Does M^infty(T)=M^infty(S) imply F(T)=F(S) for every universal spectral point when n>=3? (n=2 proved; conditional on quantum simplex in general.)",
+      "Is the map T -> M^infty(T) monotone under asymptotic restriction? M itself is not (conditional).",
+      "Compute or compare M^infty(Delta_4) and M^infty(M_2), and determine whether a spectral-point separator exists (equivalent to omega>2).",
+      "Construct a genuinely connected four-party balanced matched-profile pair with a certified distinct geometric price or prove an unconditional obstruction beyond the group/AME/linear-code families.",
+      "Extend the CA minimal-depth separation (Rule-150) to a non-additive or non-cut-determined spectral price; all known spectral points appear cut-determined on additive ring-CA tensors."
+    ]
+  },
+  "owner": "round17-regular",
+  "provenance_sha256": {
+    "LANE_BOARD_ROUND17.md": "1c61a54cc13a87ebb1e8c32376e66f98c324c146de7c36d89f211775fbf34726",
+    "ROUND17_BRIEF.md": "df99d23ff8e67a357ed7d24ca7b0b72fe82bd27413acdab2a8ac2fc8f508382f",
+    "experiments/round17_balanced/notes.md": "09c1c99c3d09320cd9f2e4b74ca704b4f4f1857c6ef6c07ac65e0c24cc04a7ae",
+    "experiments/round17_ca/notes.md": "03464533a1f6e251843c44f41256eebff027f643efb1a5b9ed27f47da0f34854",
+    "experiments/round17_isospectral/notes.md": "9c02f76be841a725aaab2f040dbdd470536e6956ac9a1c083932dc06e16afd8b",
+    "tools/build_claims.py": "ed0810eb20c7c17e498a9ccbf11cad6456c02717cc4da018a038e2a4c82a974b"
+  },
+  "quantum_functionals": {
+    "A3_all_cuts_flat_rank3": true,
+    "A3_equals_Delta3_complete_profile": true,
+    "H_theta_uniform_symbolic": "(1)*log2(3)",
+    "entropy_single_cut_symbolic": "(1)*log2(3)",
+    "quantum_functional_value": "F_theta = 2^{E_theta} = 2^{log2 3} = 3 for every theta in P(B), since n=3 implies P_s(B)=P(B) and the rank bound is attained at the identity filter",
+    "rank_bound_argument": "flattening rank 3 and dim 3 at single cuts, dim 9 at pair cuts; local GL filters preserve flattening ranks, so H(rho_b(gT)) <= log2 3 for every filter g and every cut b; the identity filter attains log2 3 because the profile is flat of rank 3; hence E_theta = sum_b theta(b) log2 3 = log2 3",
+    "single_cut_ranks": {
+      "(0,)": 3,
+      "(1,)": 3,
+      "(2,)": 3
+    }
+  },
+  "round": 17
+}

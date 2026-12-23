@@ -1,0 +1,5541 @@
+{
+  "adelic_checks": {
+    "adelic_theorem_A_1": {
+      "hypotheses": [
+        "K totally imaginary number field",
+        "lambda>0",
+        "distribution P_v at each place v of K_v",
+        "F_v Euclidean norm at infinity, max norm at finite places",
+        "natural logarithms"
+      ],
+      "inequalities": [
+        "P_v(T) <= H(T) + lambda log F_v(T) throughout support",
+        "sum_v n_v (E P_v(T) - H(T)) >= 0"
+      ],
+      "latex_label": "thm:Aprices",
+      "normalization": "soft_w(a_j)=w log sum_j e^{a_j/w}; direct sum rule soft_{W(S)+lambda/2} at infinity and soft_{W(S)} at finite places",
+      "page": 6,
+      "printed_number": "Theorem A.1",
+      "proof_status": "unverified preprint theorem; Lean docs 382 excludes adelic comparison of Hodge filtrations",
+      "title": "Adelic comparison theorem for tensors"
+    },
+    "diag_example": {
+      "derivation": "soft_1(0, -m*lambda*log p) = log(e^0+e^{-m*lambda*log p}) = log(1+p^{-m*lambda})",
+      "exact_p_2_lambda_1_rows": [
+        {
+          "exp_gap_ratio": "4/3",
+          "gap_positive": true,
+          "lambda": 1,
+          "m": 1,
+          "one_plus_p_minus_m_lambda": "3/2",
+          "p": 2
+        },
+        {
+          "exp_gap_ratio": "8/5",
+          "gap_positive": true,
+          "lambda": 1,
+          "m": 2,
+          "one_plus_p_minus_m_lambda": "5/4",
+          "p": 2
+        },
+        {
+          "exp_gap_ratio": "16/9",
+          "gap_positive": true,
+          "lambda": 1,
+          "m": 3,
+          "one_plus_p_minus_m_lambda": "9/8",
+          "p": 2
+        },
+        {
+          "exp_gap_ratio": "32/17",
+          "gap_positive": true,
+          "lambda": 1,
+          "m": 4,
+          "one_plus_p_minus_m_lambda": "17/16",
+          "p": 2
+        },
+        {
+          "exp_gap_ratio": "64/33",
+          "gap_positive": true,
+          "lambda": 1,
+          "m": 5,
+          "one_plus_p_minus_m_lambda": "33/32",
+          "p": 2
+        }
+      ],
+      "exp_gap_ratio": "2/(1+p^{-m*lambda}); since 1<1+p^{-m*lambda}<2, ratio>1",
+      "gaps_strictly_increasing_in_m": true,
+      "note": "H(T)=log 2 in the natural-log convention; gap = H+lambda log F_v - P_v = log 2 - log(1+p^{-m*lambda}) = log(2/(1+p^{-m*lambda}))",
+      "statement": "For T=diag(1,p^m), v|p finite, W({x,y})=1, F_v(T)=1, H(T)=log 2, P_v(T)=log(1+p^{-m*lambda})"
+    },
+    "scalar_product_formula_checks": {
+      "Q_i_example": {
+        "field": "Q(i)",
+        "log_abs_exponents": {
+          "above_2": {
+            "2": -1
+          },
+          "infinite": {
+            "2": 1
+          }
+        },
+        "product_formula_zero": true,
+        "scalar": 2,
+        "weighted_sum": {},
+        "weights": {
+          "above_2": 1,
+          "infinite": 1
+        }
+      },
+      "identity": "for integral scalar c!=0: P_v(c)=lambda log|c|_v; H(c)=0; gap_v=-lambda log|c|_v; sum_v n_v log|c|_v=0 by product formula",
+      "rows": [
+        {
+          "c": 2,
+          "equal": true,
+          "finite_loss_log_vector": {
+            "2": "1/1"
+          },
+          "h_infinity_log_vector": {
+            "2": "1/1"
+          },
+          "prime_exponents": {
+            "2": 1
+          }
+        },
+        {
+          "c": 6,
+          "equal": true,
+          "finite_loss_log_vector": {
+            "2": "1/1",
+            "3": "1/1"
+          },
+          "h_infinity_log_vector": {
+            "2": "1/1",
+            "3": "1/1"
+          },
+          "prime_exponents": {
+            "2": 1,
+            "3": 1
+          }
+        },
+        {
+          "c": 12,
+          "equal": true,
+          "finite_loss_log_vector": {
+            "2": "2/1",
+            "3": "1/1"
+          },
+          "h_infinity_log_vector": {
+            "2": "2/1",
+            "3": "1/1"
+          },
+          "prime_exponents": {
+            "2": 2,
+            "3": 1
+          }
+        },
+        {
+          "c": 360,
+          "equal": true,
+          "finite_loss_log_vector": {
+            "2": "3/1",
+            "3": "2/1",
+            "5": "1/1"
+          },
+          "h_infinity_log_vector": {
+            "2": "3/1",
+            "3": "2/1",
+            "5": "1/1"
+          },
+          "prime_exponents": {
+            "2": 3,
+            "3": 2,
+            "5": 1
+          }
+        }
+      ]
+    },
+    "unverified_premises": [
+      "existence and properties of H and distributions P_v in Theorem A.1",
+      "sections A1-A10 of 218-page adelic preprint",
+      "Euclidean/ATG inputs cited within the proof",
+      "no independent human verification found; Lean docs 382 excludes adelic Hodge comparison"
+    ]
+  },
+  "atg_checks": {
+    "cut_rank_rows": [
+      {
+        "B_Y_equals_B_U": false,
+        "cut_ranks": {
+          "A": {
+            "U_rank": 2,
+            "Y_rank": 2,
+            "equal_to_d": true
+          },
+          "B": {
+            "U_rank": 2,
+            "Y_rank": 2,
+            "equal_to_d": true
+          },
+          "C": {
+            "U_rank": 2,
+            "Y_rank": 2,
+            "equal_to_d": true
+          }
+        },
+        "d": 2,
+        "spectra_U": [
+          {
+            "eigenvalue": "1/3",
+            "multiplicity": 1
+          },
+          {
+            "eigenvalue": "2/3",
+            "multiplicity": 1
+          }
+        ],
+        "spectra_Y": [
+          {
+            "eigenvalue": "1/2",
+            "multiplicity": 2
+          }
+        ]
+      },
+      {
+        "B_Y_equals_B_U": true,
+        "cut_ranks": {
+          "A": {
+            "U_rank": 3,
+            "Y_rank": 3,
+            "equal_to_d": true
+          },
+          "B": {
+            "U_rank": 3,
+            "Y_rank": 3,
+            "equal_to_d": true
+          },
+          "C": {
+            "U_rank": 3,
+            "Y_rank": 3,
+            "equal_to_d": true
+          }
+        },
+        "d": 3,
+        "spectra_U": [
+          {
+            "eigenvalue": "1/3",
+            "multiplicity": 3
+          }
+        ],
+        "spectra_Y": [
+          {
+            "eigenvalue": "1/3",
+            "multiplicity": 3
+          }
+        ]
+      },
+      {
+        "B_Y_equals_B_U": false,
+        "cut_ranks": {
+          "A": {
+            "U_rank": 4,
+            "Y_rank": 4,
+            "equal_to_d": true
+          },
+          "B": {
+            "U_rank": 4,
+            "Y_rank": 4,
+            "equal_to_d": true
+          },
+          "C": {
+            "U_rank": 4,
+            "Y_rank": 4,
+            "equal_to_d": true
+          }
+        },
+        "d": 4,
+        "spectra_U": [
+          {
+            "eigenvalue": "1/3",
+            "multiplicity": 1
+          },
+          {
+            "eigenvalue": "2/9",
+            "multiplicity": 3
+          }
+        ],
+        "spectra_Y": [
+          {
+            "eigenvalue": "1/4",
+            "multiplicity": 4
+          }
+        ]
+      },
+      {
+        "B_Y_equals_B_U": false,
+        "cut_ranks": {
+          "A": {
+            "U_rank": 5,
+            "Y_rank": 5,
+            "equal_to_d": true
+          },
+          "B": {
+            "U_rank": 5,
+            "Y_rank": 5,
+            "equal_to_d": true
+          },
+          "C": {
+            "U_rank": 5,
+            "Y_rank": 5,
+            "equal_to_d": true
+          }
+        },
+        "d": 5,
+        "spectra_U": [
+          {
+            "eigenvalue": "1/3",
+            "multiplicity": 1
+          },
+          {
+            "eigenvalue": "1/6",
+            "multiplicity": 4
+          }
+        ],
+        "spectra_Y": [
+          {
+            "eigenvalue": "1/5",
+            "multiplicity": 5
+          }
+        ]
+      },
+      {
+        "B_Y_equals_B_U": false,
+        "cut_ranks": {
+          "A": {
+            "U_rank": 25,
+            "Y_rank": 25,
+            "equal_to_d": true
+          },
+          "B": {
+            "U_rank": 25,
+            "Y_rank": 25,
+            "equal_to_d": true
+          },
+          "C": {
+            "U_rank": 25,
+            "Y_rank": 25,
+            "equal_to_d": true
+          }
+        },
+        "d": 25,
+        "spectra_U": [
+          {
+            "eigenvalue": "1/3",
+            "multiplicity": 1
+          },
+          {
+            "eigenvalue": "1/36",
+            "multiplicity": 24
+          }
+        ],
+        "spectra_Y": [
+          {
+            "eigenvalue": "1/25",
+            "multiplicity": 25
+          }
+        ]
+      }
+    ],
+    "displayed_bound_checks": [
+      {
+        "P_U_upper": "log2(1)+(3/2)*log2(3)",
+        "d": 2,
+        "gap_positive": false,
+        "ratio_wY_minus_upper": "8/27",
+        "sign": -1,
+        "w_Y": "(3/2)*log2(2)"
+      },
+      {
+        "P_U_upper": "log2(2)+(3/2)*log2(3)",
+        "d": 3,
+        "gap_positive": false,
+        "ratio_wY_minus_upper": "1/4",
+        "sign": -1,
+        "w_Y": "(3/2)*log2(3)"
+      },
+      {
+        "P_U_upper": "log2(3)+(3/2)*log2(3)",
+        "d": 4,
+        "gap_positive": false,
+        "ratio_wY_minus_upper": "64/243",
+        "sign": -1,
+        "w_Y": "(3/2)*log2(4)"
+      },
+      {
+        "P_U_upper": "log2(4)+(3/2)*log2(3)",
+        "d": 5,
+        "gap_positive": false,
+        "ratio_wY_minus_upper": "125/432",
+        "sign": -1,
+        "w_Y": "(3/2)*log2(5)"
+      },
+      {
+        "P_U_upper": "log2(23)+(3/2)*log2(3)",
+        "d": 24,
+        "gap_positive": false,
+        "ratio_wY_minus_upper": "512/529",
+        "sign": -1,
+        "w_Y": "(3/2)*log2(24)"
+      },
+      {
+        "P_U_upper": "log2(24)+(3/2)*log2(3)",
+        "d": 25,
+        "gap_positive": true,
+        "ratio_wY_minus_upper": "15625/15552",
+        "sign": 1,
+        "w_Y": "(3/2)*log2(25)"
+      },
+      {
+        "P_U_upper": "log2(25)+(3/2)*log2(3)",
+        "d": 26,
+        "gap_positive": true,
+        "ratio_wY_minus_upper": "17576/16875",
+        "sign": 1,
+        "w_Y": "(3/2)*log2(26)"
+      },
+      {
+        "P_U_upper": "log2(29)+(3/2)*log2(3)",
+        "d": 30,
+        "gap_positive": true,
+        "ratio_wY_minus_upper": "1000/841",
+        "sign": 1,
+        "w_Y": "(3/2)*log2(30)"
+      }
+    ],
+    "source_text_quotes_reconstructed": {
+      "U_definition": "U=sum_{j=2}^d (e_1 tensor e_j tensor e_j + e_j tensor e_1 tensor e_j + e_j tensor e_j tensor e_1), d>=2",
+      "Y_definition": "Y=D_{{x,w,y}}(d) (diagonal of size d)",
+      "cut_rank_claim": "Both tensors have rank d across every nontrivial cut. For U, the rows at any one point are nonzero and have disjoint supports.",
+      "displayed_bound": "P(U) <= log2(d-1) + (3/2) log2 3,  w(Y) = (3/2) log2 d",
+      "gap_claim": "The gap therefore tends to infinity with d, although all three cut ranks agree."
+    },
+    "spectral_clarification": "ATG compares cut ranks (both d) and prices; it does not claim full labeled bipartition spectra agree. Exact spectra differ for every d!=3: Y is flat 1/d while U has normalized spectrum {1/3, 2/(3(d-1))}. At d=3 both are flat 1/3. The Round-17 full-spectrum matched pair D_d vs U_d weights the diagonal so B(D_d)=B(U_d) for all d, then uses D_d locally GL-equivalent to Y_d.",
+    "theorem_2_1_epsilon0_check": {
+      "at_eps_0_b_0": "R >= 1*r*q/q = r",
+      "exact": true,
+      "formula": "R >= (1-eps^2)*r*(q - log2(1+eps/sqrt(1-eps^2)))/(q+b)",
+      "scope": "instantiation only; proof of Theorem 2.1 not re-verified line by line"
+    },
+    "unit_equilateral_triangle_claim": {
+      "Delta_S": "3/2",
+      "derivation": "Corollary 1.2 applied to Y=Delta_S(2^n) with w(Y)=(3/2)n",
+      "per_n_bits": "3n/2 - o(n) bits of wire capacity in some summand"
+    },
+    "unverified_premises": [
+      "Euclidean Theorem 1.1/5.3 (existence and flat law) cited by ATG; itself conditional on Euclidean Theorem 1.2",
+      "ATG modular flat existence Theorem 5.8 and two-error machinery sections 6-15",
+      "ATG Theorem 2.1 rank stability proof not independently checked",
+      "no independent human verification found; Lean docs 382 excludes general tensor bounds"
+    ],
+    "upper_bound_form_equivalence_checks": [
+      {
+        "d": 2,
+        "equal": true,
+        "lhs_double_log_vector": {
+          "3": "3/1"
+        },
+        "rhs_log_vector": {
+          "3": "3/1"
+        }
+      },
+      {
+        "d": 3,
+        "equal": true,
+        "lhs_double_log_vector": {
+          "2": "2/1",
+          "3": "3/1"
+        },
+        "rhs_log_vector": {
+          "2": "2/1",
+          "3": "3/1"
+        }
+      },
+      {
+        "d": 4,
+        "equal": true,
+        "lhs_double_log_vector": {
+          "3": "5/1"
+        },
+        "rhs_log_vector": {
+          "3": "5/1"
+        }
+      },
+      {
+        "d": 5,
+        "equal": true,
+        "lhs_double_log_vector": {
+          "2": "4/1",
+          "3": "3/1"
+        },
+        "rhs_log_vector": {
+          "2": "4/1",
+          "3": "3/1"
+        }
+      },
+      {
+        "d": 6,
+        "equal": true,
+        "lhs_double_log_vector": {
+          "3": "3/1",
+          "5": "2/1"
+        },
+        "rhs_log_vector": {
+          "3": "3/1",
+          "5": "2/1"
+        }
+      },
+      {
+        "d": 7,
+        "equal": true,
+        "lhs_double_log_vector": {
+          "2": "2/1",
+          "3": "5/1"
+        },
+        "rhs_log_vector": {
+          "2": "2/1",
+          "3": "5/1"
+        }
+      },
+      {
+        "d": 8,
+        "equal": true,
+        "lhs_double_log_vector": {
+          "3": "3/1",
+          "7": "2/1"
+        },
+        "rhs_log_vector": {
+          "3": "3/1",
+          "7": "2/1"
+        }
+      },
+      {
+        "d": 9,
+        "equal": true,
+        "lhs_double_log_vector": {
+          "2": "6/1",
+          "3": "3/1"
+        },
+        "rhs_log_vector": {
+          "2": "6/1",
+          "3": "3/1"
+        }
+      },
+      {
+        "d": 10,
+        "equal": true,
+        "lhs_double_log_vector": {
+          "3": "7/1"
+        },
+        "rhs_log_vector": {
+          "3": "7/1"
+        }
+      },
+      {
+        "d": 11,
+        "equal": true,
+        "lhs_double_log_vector": {
+          "2": "2/1",
+          "3": "3/1",
+          "5": "2/1"
+        },
+        "rhs_log_vector": {
+          "2": "2/1",
+          "3": "3/1",
+          "5": "2/1"
+        }
+      },
+      {
+        "d": 12,
+        "equal": true,
+        "lhs_double_log_vector": {
+          "11": "2/1",
+          "3": "3/1"
+        },
+        "rhs_log_vector": {
+          "11": "2/1",
+          "3": "3/1"
+        }
+      },
+      {
+        "d": 13,
+        "equal": true,
+        "lhs_double_log_vector": {
+          "2": "4/1",
+          "3": "5/1"
+        },
+        "rhs_log_vector": {
+          "2": "4/1",
+          "3": "5/1"
+        }
+      },
+      {
+        "d": 14,
+        "equal": true,
+        "lhs_double_log_vector": {
+          "13": "2/1",
+          "3": "3/1"
+        },
+        "rhs_log_vector": {
+          "13": "2/1",
+          "3": "3/1"
+        }
+      },
+      {
+        "d": 15,
+        "equal": true,
+        "lhs_double_log_vector": {
+          "2": "2/1",
+          "3": "3/1",
+          "7": "2/1"
+        },
+        "rhs_log_vector": {
+          "2": "2/1",
+          "3": "3/1",
+          "7": "2/1"
+        }
+      },
+      {
+        "d": 16,
+        "equal": true,
+        "lhs_double_log_vector": {
+          "3": "5/1",
+          "5": "2/1"
+        },
+        "rhs_log_vector": {
+          "3": "5/1",
+          "5": "2/1"
+        }
+      },
+      {
+        "d": 17,
+        "equal": true,
+        "lhs_double_log_vector": {
+          "2": "8/1",
+          "3": "3/1"
+        },
+        "rhs_log_vector": {
+          "2": "8/1",
+          "3": "3/1"
+        }
+      },
+      {
+        "d": 18,
+        "equal": true,
+        "lhs_double_log_vector": {
+          "17": "2/1",
+          "3": "3/1"
+        },
+        "rhs_log_vector": {
+          "17": "2/1",
+          "3": "3/1"
+        }
+      },
+      {
+        "d": 19,
+        "equal": true,
+        "lhs_double_log_vector": {
+          "2": "2/1",
+          "3": "7/1"
+        },
+        "rhs_log_vector": {
+          "2": "2/1",
+          "3": "7/1"
+        }
+      },
+      {
+        "d": 20,
+        "equal": true,
+        "lhs_double_log_vector": {
+          "19": "2/1",
+          "3": "3/1"
+        },
+        "rhs_log_vector": {
+          "19": "2/1",
+          "3": "3/1"
+        }
+      },
+      {
+        "d": 21,
+        "equal": true,
+        "lhs_double_log_vector": {
+          "2": "4/1",
+          "3": "3/1",
+          "5": "2/1"
+        },
+        "rhs_log_vector": {
+          "2": "4/1",
+          "3": "3/1",
+          "5": "2/1"
+        }
+      },
+      {
+        "d": 22,
+        "equal": true,
+        "lhs_double_log_vector": {
+          "3": "5/1",
+          "7": "2/1"
+        },
+        "rhs_log_vector": {
+          "3": "5/1",
+          "7": "2/1"
+        }
+      },
+      {
+        "d": 23,
+        "equal": true,
+        "lhs_double_log_vector": {
+          "11": "2/1",
+          "2": "2/1",
+          "3": "3/1"
+        },
+        "rhs_log_vector": {
+          "11": "2/1",
+          "2": "2/1",
+          "3": "3/1"
+        }
+      },
+      {
+        "d": 24,
+        "equal": true,
+        "lhs_double_log_vector": {
+          "23": "2/1",
+          "3": "3/1"
+        },
+        "rhs_log_vector": {
+          "23": "2/1",
+          "3": "3/1"
+        }
+      },
+      {
+        "d": 25,
+        "equal": true,
+        "lhs_double_log_vector": {
+          "2": "6/1",
+          "3": "5/1"
+        },
+        "rhs_log_vector": {
+          "2": "6/1",
+          "3": "5/1"
+        }
+      },
+      {
+        "d": 26,
+        "equal": true,
+        "lhs_double_log_vector": {
+          "3": "3/1",
+          "5": "4/1"
+        },
+        "rhs_log_vector": {
+          "3": "3/1",
+          "5": "4/1"
+        }
+      },
+      {
+        "d": 27,
+        "equal": true,
+        "lhs_double_log_vector": {
+          "13": "2/1",
+          "2": "2/1",
+          "3": "3/1"
+        },
+        "rhs_log_vector": {
+          "13": "2/1",
+          "2": "2/1",
+          "3": "3/1"
+        }
+      },
+      {
+        "d": 28,
+        "equal": true,
+        "lhs_double_log_vector": {
+          "3": "9/1"
+        },
+        "rhs_log_vector": {
+          "3": "9/1"
+        }
+      },
+      {
+        "d": 29,
+        "equal": true,
+        "lhs_double_log_vector": {
+          "2": "4/1",
+          "3": "3/1",
+          "7": "2/1"
+        },
+        "rhs_log_vector": {
+          "2": "4/1",
+          "3": "3/1",
+          "7": "2/1"
+        }
+      },
+      {
+        "d": 30,
+        "equal": true,
+        "lhs_double_log_vector": {
+          "29": "2/1",
+          "3": "3/1"
+        },
+        "rhs_log_vector": {
+          "29": "2/1",
+          "3": "3/1"
+        }
+      }
+    ]
+  },
+  "border_degeneration_U2": {
+    "U2_terms": [
+      {
+        "coefficient": 1,
+        "position": [
+          0,
+          1,
+          1
+        ]
+      },
+      {
+        "coefficient": 1,
+        "position": [
+          1,
+          0,
+          1
+        ]
+      },
+      {
+        "coefficient": 1,
+        "position": [
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    "border_rank_upper_bound": 2,
+    "consequence_via_Lemma_2_1": "every compatible spectral point F on S has F_S(U_2)<=2 because each divided term is a scalar multiple of a sum/difference of two simple tensors (price <=2) and Zariski closure Lemma 2.1 applies",
+    "constant_coefficient_is_U2": true,
+    "divided_by_eps": {
+      "eps^0": [
+        {
+          "coefficient": 1,
+          "position": [
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "coefficient": 1,
+          "position": [
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "coefficient": 1,
+          "position": [
+            1,
+            1,
+            0
+          ]
+        }
+      ],
+      "eps^1": [
+        {
+          "coefficient": 1,
+          "position": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "coefficient": 1,
+          "position": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "coefficient": 1,
+          "position": [
+            1,
+            0,
+            0
+          ]
+        }
+      ],
+      "eps^2": [
+        {
+          "coefficient": 1,
+          "position": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "identity": "(e_1 + eps e_0)^{tensor 3} - e_1^{tensor 3} = eps*U_2 + eps^2*V_2 + eps^3*V_3"
+  },
+  "command": "python3 -m experiments.round17_openai.run_all",
+  "euclid_price_certificates": {
+    "conditional_status": "The formulas and threshold are exact algebra conditional on the existence of a compatible Euclidean system (preprint Theorem 1.1) and its ordinary-sum bound eq. (2.5). Source Theorem 1.2 remains unverified; the exact threshold 25 is not printed in the source and is the threshold of this sufficient inequality only.",
+    "d2": {
+      "F_S_D_2": 2,
+      "F_S_U_2_combined_interval": [
+        1,
+        2
+      ],
+      "F_S_U_2_lower": 1,
+      "F_S_U_2_upper_border_closure": 2,
+      "F_S_U_2_upper_ordinary_sum": 3,
+      "F_S_Y_2": 2,
+      "H_D_2": "3/2",
+      "H_Y_2": "3/2",
+      "W_S": "3/2",
+      "W_edge": "1/1",
+      "ordinary_sum_ratio_check": {
+        "27_dm1_sq": 27,
+        "d_cubed": 8,
+        "sign": -1
+      },
+      "reason": "F_S(Y_2)=2 and the border-closure bound gives F_S(U_2)<=2; the ordinary-sum bound gives <=3; lower bound is 1 via product restriction. The source proof is compatible with equality F_S(U_2)=2 and does not derive strict separation.",
+      "strict_separation_supported_by_source": false
+    },
+    "d25": {
+      "H_gap": "(1/2)*log2(15625/15552) > 0",
+      "W_S": "3/2",
+      "cubed_target": 15625,
+      "cubed_upper": 15552,
+      "d": 25,
+      "difference": 73,
+      "ratio": "15625/15552",
+      "strict_separation_implied_conditionally": true,
+      "target_F": 25,
+      "upper_F": "3*24^(2/3)"
+    },
+    "d3": {
+      "F_S_D_3": 3,
+      "F_S_U_3_lower": "2^(2/3)",
+      "F_S_U_3_upper_known_border_rank_4_source_reported": 4,
+      "F_S_U_3_upper_ordinary_sum": "3*2^(2/3)",
+      "F_S_Y_3": 3,
+      "H_D_3": "(3/2)*log2(3)",
+      "H_Y_3": "(3/2)*log2(3)",
+      "H_Y_3_minus_H_U_upper": -1,
+      "H_Y_3_minus_H_U_upper_exact_derivation": "ratio d^3/(27(d-1)^2) at d=3 is 27/108=1/4; (1/2)log2(1/4)=-1",
+      "W_S": "3/2",
+      "exact_cube_comparisons": {
+        "lower_cubed": 4,
+        "lower_lt_target": true,
+        "target_cubed": 27,
+        "upper_ordinary_cubed": 108,
+        "upper_ordinary_gt_target": true
+      },
+      "reason": "bounds 2^(2/3) < 3 < 3*2^(2/3) straddle the target 3; known border rank 4 (source-reported CGLV) also exceeds 3; no strict separation is derived for the pinned Euclidean spectral point.",
+      "strict_separation_supported_by_source": false
+    },
+    "price_formulas_on_unit_equilateral_triangle": {
+      "F_S_U_d_lower": "(d-1)^(2/3)",
+      "F_S_U_d_upper_ordinary_sum": "3*(d-1)^(2/3)",
+      "F_S_Y_d": "d",
+      "H_U_d_lower": "log2(d-1)",
+      "H_U_d_upper": "log2(d-1)+(3/2)*log2(3) = (1/2)*log2(27*(d-1)^2)",
+      "H_Y_d": "(3/2)*log2(d)",
+      "ordinary_sum_gap_sign": "sign of d^3 - 27*(d-1)^2"
+    },
+    "threshold_proof": {
+      "anchors": {
+        "g(16)": -1979,
+        "g(2)": -19,
+        "g(24)": -459,
+        "g(25)": 73,
+        "g(26)": 701
+      },
+      "discrete_difference": "g(d+1)-g(d)=3d^2-51d+28=3d(d-17)+28",
+      "finite_range": "exact check g(d)<0 for every 2<=d<=24 (table)",
+      "g": "g(d)=d^3-27(d-1)^2 = d^3-27d^2+54d-27",
+      "tail": "for every integer d>=17, g(d+1)-g(d)>=28>0, so g is strictly increasing from d=17 onward",
+      "tail_conclusion": "g(24)=-459<0 and g(25)=73>0, hence g(d)>0 for all d>=25 and g(d)<0 for all 2<=d<=24",
+      "threshold": 25
+    },
+    "threshold_table_d_2_to_30": [
+      {
+        "H_U_upper_d": "(1/2)*log2(27)",
+        "H_Y_d": "(3/2)*log2(2)",
+        "d": 2,
+        "g": -19,
+        "log2_ratio_sign": -1,
+        "ratio_d3_over_27_dm1_sq": "8/27",
+        "strict_separation_implied": false
+      },
+      {
+        "H_U_upper_d": "(1/2)*log2(108)",
+        "H_Y_d": "(3/2)*log2(3)",
+        "d": 3,
+        "g": -81,
+        "log2_ratio_sign": -1,
+        "ratio_d3_over_27_dm1_sq": "1/4",
+        "strict_separation_implied": false
+      },
+      {
+        "H_U_upper_d": "(1/2)*log2(243)",
+        "H_Y_d": "(3/2)*log2(4)",
+        "d": 4,
+        "g": -179,
+        "log2_ratio_sign": -1,
+        "ratio_d3_over_27_dm1_sq": "64/243",
+        "strict_separation_implied": false
+      },
+      {
+        "H_U_upper_d": "(1/2)*log2(432)",
+        "H_Y_d": "(3/2)*log2(5)",
+        "d": 5,
+        "g": -307,
+        "log2_ratio_sign": -1,
+        "ratio_d3_over_27_dm1_sq": "125/432",
+        "strict_separation_implied": false
+      },
+      {
+        "H_U_upper_d": "(1/2)*log2(675)",
+        "H_Y_d": "(3/2)*log2(6)",
+        "d": 6,
+        "g": -459,
+        "log2_ratio_sign": -1,
+        "ratio_d3_over_27_dm1_sq": "8/25",
+        "strict_separation_implied": false
+      },
+      {
+        "H_U_upper_d": "(1/2)*log2(972)",
+        "H_Y_d": "(3/2)*log2(7)",
+        "d": 7,
+        "g": -629,
+        "log2_ratio_sign": -1,
+        "ratio_d3_over_27_dm1_sq": "343/972",
+        "strict_separation_implied": false
+      },
+      {
+        "H_U_upper_d": "(1/2)*log2(1323)",
+        "H_Y_d": "(3/2)*log2(8)",
+        "d": 8,
+        "g": -811,
+        "log2_ratio_sign": -1,
+        "ratio_d3_over_27_dm1_sq": "512/1323",
+        "strict_separation_implied": false
+      },
+      {
+        "H_U_upper_d": "(1/2)*log2(1728)",
+        "H_Y_d": "(3/2)*log2(9)",
+        "d": 9,
+        "g": -999,
+        "log2_ratio_sign": -1,
+        "ratio_d3_over_27_dm1_sq": "27/64",
+        "strict_separation_implied": false
+      },
+      {
+        "H_U_upper_d": "(1/2)*log2(2187)",
+        "H_Y_d": "(3/2)*log2(10)",
+        "d": 10,
+        "g": -1187,
+        "log2_ratio_sign": -1,
+        "ratio_d3_over_27_dm1_sq": "1000/2187",
+        "strict_separation_implied": false
+      },
+      {
+        "H_U_upper_d": "(1/2)*log2(2700)",
+        "H_Y_d": "(3/2)*log2(11)",
+        "d": 11,
+        "g": -1369,
+        "log2_ratio_sign": -1,
+        "ratio_d3_over_27_dm1_sq": "1331/2700",
+        "strict_separation_implied": false
+      },
+      {
+        "H_U_upper_d": "(1/2)*log2(3267)",
+        "H_Y_d": "(3/2)*log2(12)",
+        "d": 12,
+        "g": -1539,
+        "log2_ratio_sign": -1,
+        "ratio_d3_over_27_dm1_sq": "64/121",
+        "strict_separation_implied": false
+      },
+      {
+        "H_U_upper_d": "(1/2)*log2(3888)",
+        "H_Y_d": "(3/2)*log2(13)",
+        "d": 13,
+        "g": -1691,
+        "log2_ratio_sign": -1,
+        "ratio_d3_over_27_dm1_sq": "2197/3888",
+        "strict_separation_implied": false
+      },
+      {
+        "H_U_upper_d": "(1/2)*log2(4563)",
+        "H_Y_d": "(3/2)*log2(14)",
+        "d": 14,
+        "g": -1819,
+        "log2_ratio_sign": -1,
+        "ratio_d3_over_27_dm1_sq": "2744/4563",
+        "strict_separation_implied": false
+      },
+      {
+        "H_U_upper_d": "(1/2)*log2(5292)",
+        "H_Y_d": "(3/2)*log2(15)",
+        "d": 15,
+        "g": -1917,
+        "log2_ratio_sign": -1,
+        "ratio_d3_over_27_dm1_sq": "125/196",
+        "strict_separation_implied": false
+      },
+      {
+        "H_U_upper_d": "(1/2)*log2(6075)",
+        "H_Y_d": "(3/2)*log2(16)",
+        "d": 16,
+        "g": -1979,
+        "log2_ratio_sign": -1,
+        "ratio_d3_over_27_dm1_sq": "4096/6075",
+        "strict_separation_implied": false
+      },
+      {
+        "H_U_upper_d": "(1/2)*log2(6912)",
+        "H_Y_d": "(3/2)*log2(17)",
+        "d": 17,
+        "g": -1999,
+        "log2_ratio_sign": -1,
+        "ratio_d3_over_27_dm1_sq": "4913/6912",
+        "strict_separation_implied": false
+      },
+      {
+        "H_U_upper_d": "(1/2)*log2(7803)",
+        "H_Y_d": "(3/2)*log2(18)",
+        "d": 18,
+        "g": -1971,
+        "log2_ratio_sign": -1,
+        "ratio_d3_over_27_dm1_sq": "216/289",
+        "strict_separation_implied": false
+      },
+      {
+        "H_U_upper_d": "(1/2)*log2(8748)",
+        "H_Y_d": "(3/2)*log2(19)",
+        "d": 19,
+        "g": -1889,
+        "log2_ratio_sign": -1,
+        "ratio_d3_over_27_dm1_sq": "6859/8748",
+        "strict_separation_implied": false
+      },
+      {
+        "H_U_upper_d": "(1/2)*log2(9747)",
+        "H_Y_d": "(3/2)*log2(20)",
+        "d": 20,
+        "g": -1747,
+        "log2_ratio_sign": -1,
+        "ratio_d3_over_27_dm1_sq": "8000/9747",
+        "strict_separation_implied": false
+      },
+      {
+        "H_U_upper_d": "(1/2)*log2(10800)",
+        "H_Y_d": "(3/2)*log2(21)",
+        "d": 21,
+        "g": -1539,
+        "log2_ratio_sign": -1,
+        "ratio_d3_over_27_dm1_sq": "343/400",
+        "strict_separation_implied": false
+      },
+      {
+        "H_U_upper_d": "(1/2)*log2(11907)",
+        "H_Y_d": "(3/2)*log2(22)",
+        "d": 22,
+        "g": -1259,
+        "log2_ratio_sign": -1,
+        "ratio_d3_over_27_dm1_sq": "10648/11907",
+        "strict_separation_implied": false
+      },
+      {
+        "H_U_upper_d": "(1/2)*log2(13068)",
+        "H_Y_d": "(3/2)*log2(23)",
+        "d": 23,
+        "g": -901,
+        "log2_ratio_sign": -1,
+        "ratio_d3_over_27_dm1_sq": "12167/13068",
+        "strict_separation_implied": false
+      },
+      {
+        "H_U_upper_d": "(1/2)*log2(14283)",
+        "H_Y_d": "(3/2)*log2(24)",
+        "d": 24,
+        "g": -459,
+        "log2_ratio_sign": -1,
+        "ratio_d3_over_27_dm1_sq": "512/529",
+        "strict_separation_implied": false
+      },
+      {
+        "H_U_upper_d": "(1/2)*log2(15552)",
+        "H_Y_d": "(3/2)*log2(25)",
+        "d": 25,
+        "g": 73,
+        "log2_ratio_sign": 1,
+        "ratio_d3_over_27_dm1_sq": "15625/15552",
+        "strict_separation_implied": true
+      },
+      {
+        "H_U_upper_d": "(1/2)*log2(16875)",
+        "H_Y_d": "(3/2)*log2(26)",
+        "d": 26,
+        "g": 701,
+        "log2_ratio_sign": 1,
+        "ratio_d3_over_27_dm1_sq": "17576/16875",
+        "strict_separation_implied": true
+      },
+      {
+        "H_U_upper_d": "(1/2)*log2(18252)",
+        "H_Y_d": "(3/2)*log2(27)",
+        "d": 27,
+        "g": 1431,
+        "log2_ratio_sign": 1,
+        "ratio_d3_over_27_dm1_sq": "729/676",
+        "strict_separation_implied": true
+      },
+      {
+        "H_U_upper_d": "(1/2)*log2(19683)",
+        "H_Y_d": "(3/2)*log2(28)",
+        "d": 28,
+        "g": 2269,
+        "log2_ratio_sign": 1,
+        "ratio_d3_over_27_dm1_sq": "21952/19683",
+        "strict_separation_implied": true
+      },
+      {
+        "H_U_upper_d": "(1/2)*log2(21168)",
+        "H_Y_d": "(3/2)*log2(29)",
+        "d": 29,
+        "g": 3221,
+        "log2_ratio_sign": 1,
+        "ratio_d3_over_27_dm1_sq": "24389/21168",
+        "strict_separation_implied": true
+      },
+      {
+        "H_U_upper_d": "(1/2)*log2(22707)",
+        "H_Y_d": "(3/2)*log2(30)",
+        "d": 30,
+        "g": 4293,
+        "log2_ratio_sign": 1,
+        "ratio_d3_over_27_dm1_sq": "1000/841",
+        "strict_separation_implied": true
+      }
+    ],
+    "unit_equilateral_triangle": {
+      "W_S": "3/2",
+      "W_pair": "1/1",
+      "sites": "A,B,C with pairwise distances all 1"
+    }
+  },
+  "euclid_revision_diff": {
+    "byte_identical_files": [
+      "catalysts.tex",
+      "compaction.tex",
+      "compressor-appendix.tex",
+      "compressor.tex",
+      "crossing-appendix.tex",
+      "curvature.tex",
+      "descent.tex",
+      "diagonal.tex",
+      "exact.tex",
+      "hilbert.tex",
+      "locators.tex",
+      "main.tex",
+      "port-graphs.tex",
+      "ports-appendix.tex",
+      "ports.tex",
+      "probing-appendix.tex",
+      "protocol.tex",
+      "trace-appendix.tex",
+      "two.tex",
+      "width.tex"
+    ],
+    "changed_files": [
+      "intro.tex",
+      "prices.tex",
+      "ew.tex"
+    ],
+    "diff_line_counts": {
+      "ew.tex": 20,
+      "intro.tex": 26,
+      "prices.tex": 29
+    },
+    "nature": "intro.tex adds one paragraph in section 1.2 on diversities citing Bryant-Tupper 2012/2014/2026 and related cut work; prices.tex adds an unnumbered remark after eq. (2.1) identifying delta as a diversity; ew.tex adds an unnumbered remark before Theorem 5.3 identifying W as the mean-width diversity. No theorem/lemma/proposition statement, hypothesis, equation label or numbering is changed.",
+    "page_count": {
+      "orig": 86,
+      "rev": 87
+    },
+    "page_shift_examples": {
+      "Theorem 1.1": {
+        "orig_pdf_page": 2,
+        "rev_pdf_page": 2
+      },
+      "Theorem 1.2": {
+        "orig_pdf_page": 3,
+        "rev_pdf_page": 4
+      },
+      "Theorem 3.1": {
+        "orig_pdf_page": 11,
+        "rev_pdf_page": 12
+      },
+      "Theorem 4.3": {
+        "orig_pdf_page": 21,
+        "rev_pdf_page": 22
+      },
+      "Theorem 5.3": {
+        "orig_pdf_page": 25,
+        "rev_pdf_page": 26
+      },
+      "Theorem 6.1": {
+        "orig_pdf_page": 27,
+        "rev_pdf_page": 28
+      }
+    },
+    "printed_label_count_check": {
+      "difference": "revised text contains two extra cross-references to 'Theorem 5.3' and 'Proposition 5.2' inside the new remarks; no new theorem-like statement labels appear.",
+      "orig_occurrences": 209,
+      "rev_occurrences": 211
+    }
+  },
+  "euclid_tensor_certificates": {
+    "certificates": [
+      {
+        "d": 2,
+        "flattenings": {
+          "A": {
+            "D": {
+              "nonzero_row_count": 2,
+              "pairwise_disjoint_row_supports": true,
+              "party": 0,
+              "rank_certified": 2,
+              "row_count": 2,
+              "row_support_sizes": [
+                1,
+                1
+              ]
+            },
+            "U": {
+              "nonzero_row_count": 2,
+              "pairwise_disjoint_row_supports": true,
+              "party": 0,
+              "rank_certified": 2,
+              "row_count": 2,
+              "row_support_sizes": [
+                1,
+                2
+              ]
+            },
+            "Y": {
+              "nonzero_row_count": 2,
+              "pairwise_disjoint_row_supports": true,
+              "party": 0,
+              "rank_certified": 2,
+              "row_count": 2,
+              "row_support_sizes": [
+                1,
+                1
+              ]
+            },
+            "all_rank_d": true
+          },
+          "B": {
+            "D": {
+              "nonzero_row_count": 2,
+              "pairwise_disjoint_row_supports": true,
+              "party": 1,
+              "rank_certified": 2,
+              "row_count": 2,
+              "row_support_sizes": [
+                1,
+                1
+              ]
+            },
+            "U": {
+              "nonzero_row_count": 2,
+              "pairwise_disjoint_row_supports": true,
+              "party": 1,
+              "rank_certified": 2,
+              "row_count": 2,
+              "row_support_sizes": [
+                1,
+                2
+              ]
+            },
+            "Y": {
+              "nonzero_row_count": 2,
+              "pairwise_disjoint_row_supports": true,
+              "party": 1,
+              "rank_certified": 2,
+              "row_count": 2,
+              "row_support_sizes": [
+                1,
+                1
+              ]
+            },
+            "all_rank_d": true
+          },
+          "C": {
+            "D": {
+              "nonzero_row_count": 2,
+              "pairwise_disjoint_row_supports": true,
+              "party": 2,
+              "rank_certified": 2,
+              "row_count": 2,
+              "row_support_sizes": [
+                1,
+                1
+              ]
+            },
+            "U": {
+              "nonzero_row_count": 2,
+              "pairwise_disjoint_row_supports": true,
+              "party": 2,
+              "rank_certified": 2,
+              "row_count": 2,
+              "row_support_sizes": [
+                1,
+                2
+              ]
+            },
+            "Y": {
+              "nonzero_row_count": 2,
+              "pairwise_disjoint_row_supports": true,
+              "party": 2,
+              "rank_certified": 2,
+              "row_count": 2,
+              "row_support_sizes": [
+                1,
+                1
+              ]
+            },
+            "all_rank_d": true
+          }
+        },
+        "gl_equivalence": {
+          "L_applied_to_Y_equals_D": true,
+          "L_inverse_applied_to_D_equals_Y": true,
+          "L_times_inverse_is_identity": true,
+          "det_L_squared": 2,
+          "det_L_squared_nonzero": true,
+          "diag_L_entries": [
+            [
+              "0/1",
+              "0/1",
+              "1/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "1/1",
+              "0/1",
+              "0/1"
+            ]
+          ],
+          "diag_L_inverse_entries": [
+            [
+              "0/1",
+              "0/1",
+              "1/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "1/2",
+              "0/1",
+              "0/1"
+            ]
+          ],
+          "diag_squared": {
+            "first": 1,
+            "others": 2
+          }
+        },
+        "grams": {
+          "A": {
+            "D_equals_diag_d_minus_1_2": true,
+            "U_equals_D": true,
+            "U_equals_diag_d_minus_1_2": true,
+            "diagonal_entries": [
+              "1/1",
+              "2/1"
+            ]
+          },
+          "B": {
+            "D_equals_diag_d_minus_1_2": true,
+            "U_equals_D": true,
+            "U_equals_diag_d_minus_1_2": true,
+            "diagonal_entries": [
+              "1/1",
+              "2/1"
+            ]
+          },
+          "C": {
+            "D_equals_diag_d_minus_1_2": true,
+            "U_equals_D": true,
+            "U_equals_diag_d_minus_1_2": true,
+            "diagonal_entries": [
+              "1/1",
+              "2/1"
+            ]
+          }
+        },
+        "spectra": {
+          "B_U_equals_B_D": true,
+          "B_Y_equals_B_U": false,
+          "U_D": [
+            {
+              "eigenvalue": "1/3",
+              "multiplicity": 1
+            },
+            {
+              "eigenvalue": "2/3",
+              "multiplicity": 1
+            }
+          ],
+          "Y": [
+            {
+              "eigenvalue": "1/2",
+              "multiplicity": 2
+            }
+          ]
+        }
+      },
+      {
+        "d": 3,
+        "flattenings": {
+          "A": {
+            "D": {
+              "nonzero_row_count": 3,
+              "pairwise_disjoint_row_supports": true,
+              "party": 0,
+              "rank_certified": 3,
+              "row_count": 3,
+              "row_support_sizes": [
+                1,
+                1,
+                1
+              ]
+            },
+            "U": {
+              "nonzero_row_count": 3,
+              "pairwise_disjoint_row_supports": true,
+              "party": 0,
+              "rank_certified": 3,
+              "row_count": 3,
+              "row_support_sizes": [
+                2,
+                2,
+                2
+              ]
+            },
+            "Y": {
+              "nonzero_row_count": 3,
+              "pairwise_disjoint_row_supports": true,
+              "party": 0,
+              "rank_certified": 3,
+              "row_count": 3,
+              "row_support_sizes": [
+                1,
+                1,
+                1
+              ]
+            },
+            "all_rank_d": true
+          },
+          "B": {
+            "D": {
+              "nonzero_row_count": 3,
+              "pairwise_disjoint_row_supports": true,
+              "party": 1,
+              "rank_certified": 3,
+              "row_count": 3,
+              "row_support_sizes": [
+                1,
+                1,
+                1
+              ]
+            },
+            "U": {
+              "nonzero_row_count": 3,
+              "pairwise_disjoint_row_supports": true,
+              "party": 1,
+              "rank_certified": 3,
+              "row_count": 3,
+              "row_support_sizes": [
+                2,
+                2,
+                2
+              ]
+            },
+            "Y": {
+              "nonzero_row_count": 3,
+              "pairwise_disjoint_row_supports": true,
+              "party": 1,
+              "rank_certified": 3,
+              "row_count": 3,
+              "row_support_sizes": [
+                1,
+                1,
+                1
+              ]
+            },
+            "all_rank_d": true
+          },
+          "C": {
+            "D": {
+              "nonzero_row_count": 3,
+              "pairwise_disjoint_row_supports": true,
+              "party": 2,
+              "rank_certified": 3,
+              "row_count": 3,
+              "row_support_sizes": [
+                1,
+                1,
+                1
+              ]
+            },
+            "U": {
+              "nonzero_row_count": 3,
+              "pairwise_disjoint_row_supports": true,
+              "party": 2,
+              "rank_certified": 3,
+              "row_count": 3,
+              "row_support_sizes": [
+                2,
+                2,
+                2
+              ]
+            },
+            "Y": {
+              "nonzero_row_count": 3,
+              "pairwise_disjoint_row_supports": true,
+              "party": 2,
+              "rank_certified": 3,
+              "row_count": 3,
+              "row_support_sizes": [
+                1,
+                1,
+                1
+              ]
+            },
+            "all_rank_d": true
+          }
+        },
+        "gl_equivalence": {
+          "L_applied_to_Y_equals_D": true,
+          "L_inverse_applied_to_D_equals_Y": true,
+          "L_times_inverse_is_identity": true,
+          "det_L_squared": 8,
+          "det_L_squared_nonzero": true,
+          "diag_L_entries": [
+            [
+              "0/1",
+              "0/1",
+              "1/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "1/1",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "1/1",
+              "0/1",
+              "0/1"
+            ]
+          ],
+          "diag_L_inverse_entries": [
+            [
+              "0/1",
+              "0/1",
+              "1/2",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "1/2",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "1/2",
+              "0/1",
+              "0/1"
+            ]
+          ],
+          "diag_squared": {
+            "first": 2,
+            "others": 2
+          }
+        },
+        "grams": {
+          "A": {
+            "D_equals_diag_d_minus_1_2": true,
+            "U_equals_D": true,
+            "U_equals_diag_d_minus_1_2": true,
+            "diagonal_entries": [
+              "2/1",
+              "2/1",
+              "2/1"
+            ]
+          },
+          "B": {
+            "D_equals_diag_d_minus_1_2": true,
+            "U_equals_D": true,
+            "U_equals_diag_d_minus_1_2": true,
+            "diagonal_entries": [
+              "2/1",
+              "2/1",
+              "2/1"
+            ]
+          },
+          "C": {
+            "D_equals_diag_d_minus_1_2": true,
+            "U_equals_D": true,
+            "U_equals_diag_d_minus_1_2": true,
+            "diagonal_entries": [
+              "2/1",
+              "2/1",
+              "2/1"
+            ]
+          }
+        },
+        "spectra": {
+          "B_U_equals_B_D": true,
+          "B_Y_equals_B_U": true,
+          "U_D": [
+            {
+              "eigenvalue": "1/3",
+              "multiplicity": 3
+            }
+          ],
+          "Y": [
+            {
+              "eigenvalue": "1/3",
+              "multiplicity": 3
+            }
+          ]
+        }
+      },
+      {
+        "d": 4,
+        "flattenings": {
+          "A": {
+            "D": {
+              "nonzero_row_count": 4,
+              "pairwise_disjoint_row_supports": true,
+              "party": 0,
+              "rank_certified": 4,
+              "row_count": 4,
+              "row_support_sizes": [
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            "U": {
+              "nonzero_row_count": 4,
+              "pairwise_disjoint_row_supports": true,
+              "party": 0,
+              "rank_certified": 4,
+              "row_count": 4,
+              "row_support_sizes": [
+                3,
+                2,
+                2,
+                2
+              ]
+            },
+            "Y": {
+              "nonzero_row_count": 4,
+              "pairwise_disjoint_row_supports": true,
+              "party": 0,
+              "rank_certified": 4,
+              "row_count": 4,
+              "row_support_sizes": [
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            "all_rank_d": true
+          },
+          "B": {
+            "D": {
+              "nonzero_row_count": 4,
+              "pairwise_disjoint_row_supports": true,
+              "party": 1,
+              "rank_certified": 4,
+              "row_count": 4,
+              "row_support_sizes": [
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            "U": {
+              "nonzero_row_count": 4,
+              "pairwise_disjoint_row_supports": true,
+              "party": 1,
+              "rank_certified": 4,
+              "row_count": 4,
+              "row_support_sizes": [
+                3,
+                2,
+                2,
+                2
+              ]
+            },
+            "Y": {
+              "nonzero_row_count": 4,
+              "pairwise_disjoint_row_supports": true,
+              "party": 1,
+              "rank_certified": 4,
+              "row_count": 4,
+              "row_support_sizes": [
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            "all_rank_d": true
+          },
+          "C": {
+            "D": {
+              "nonzero_row_count": 4,
+              "pairwise_disjoint_row_supports": true,
+              "party": 2,
+              "rank_certified": 4,
+              "row_count": 4,
+              "row_support_sizes": [
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            "U": {
+              "nonzero_row_count": 4,
+              "pairwise_disjoint_row_supports": true,
+              "party": 2,
+              "rank_certified": 4,
+              "row_count": 4,
+              "row_support_sizes": [
+                3,
+                2,
+                2,
+                2
+              ]
+            },
+            "Y": {
+              "nonzero_row_count": 4,
+              "pairwise_disjoint_row_supports": true,
+              "party": 2,
+              "rank_certified": 4,
+              "row_count": 4,
+              "row_support_sizes": [
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            "all_rank_d": true
+          }
+        },
+        "gl_equivalence": {
+          "L_applied_to_Y_equals_D": true,
+          "L_inverse_applied_to_D_equals_Y": true,
+          "L_times_inverse_is_identity": true,
+          "det_L_squared": 24,
+          "det_L_squared_nonzero": true,
+          "diag_L_entries": [
+            [
+              "0/1",
+              "0/1",
+              "1/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "1/1",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "1/1",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "1/1",
+              "0/1",
+              "0/1"
+            ]
+          ],
+          "diag_L_inverse_entries": [
+            [
+              "0/1",
+              "0/1",
+              "1/3",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "1/2",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "1/2",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "1/2",
+              "0/1",
+              "0/1"
+            ]
+          ],
+          "diag_squared": {
+            "first": 3,
+            "others": 2
+          }
+        },
+        "grams": {
+          "A": {
+            "D_equals_diag_d_minus_1_2": true,
+            "U_equals_D": true,
+            "U_equals_diag_d_minus_1_2": true,
+            "diagonal_entries": [
+              "3/1",
+              "2/1",
+              "2/1",
+              "2/1"
+            ]
+          },
+          "B": {
+            "D_equals_diag_d_minus_1_2": true,
+            "U_equals_D": true,
+            "U_equals_diag_d_minus_1_2": true,
+            "diagonal_entries": [
+              "3/1",
+              "2/1",
+              "2/1",
+              "2/1"
+            ]
+          },
+          "C": {
+            "D_equals_diag_d_minus_1_2": true,
+            "U_equals_D": true,
+            "U_equals_diag_d_minus_1_2": true,
+            "diagonal_entries": [
+              "3/1",
+              "2/1",
+              "2/1",
+              "2/1"
+            ]
+          }
+        },
+        "spectra": {
+          "B_U_equals_B_D": true,
+          "B_Y_equals_B_U": false,
+          "U_D": [
+            {
+              "eigenvalue": "1/3",
+              "multiplicity": 1
+            },
+            {
+              "eigenvalue": "2/9",
+              "multiplicity": 3
+            }
+          ],
+          "Y": [
+            {
+              "eigenvalue": "1/4",
+              "multiplicity": 4
+            }
+          ]
+        }
+      },
+      {
+        "d": 5,
+        "flattenings": {
+          "A": {
+            "D": {
+              "nonzero_row_count": 5,
+              "pairwise_disjoint_row_supports": true,
+              "party": 0,
+              "rank_certified": 5,
+              "row_count": 5,
+              "row_support_sizes": [
+                1,
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            "U": {
+              "nonzero_row_count": 5,
+              "pairwise_disjoint_row_supports": true,
+              "party": 0,
+              "rank_certified": 5,
+              "row_count": 5,
+              "row_support_sizes": [
+                4,
+                2,
+                2,
+                2,
+                2
+              ]
+            },
+            "Y": {
+              "nonzero_row_count": 5,
+              "pairwise_disjoint_row_supports": true,
+              "party": 0,
+              "rank_certified": 5,
+              "row_count": 5,
+              "row_support_sizes": [
+                1,
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            "all_rank_d": true
+          },
+          "B": {
+            "D": {
+              "nonzero_row_count": 5,
+              "pairwise_disjoint_row_supports": true,
+              "party": 1,
+              "rank_certified": 5,
+              "row_count": 5,
+              "row_support_sizes": [
+                1,
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            "U": {
+              "nonzero_row_count": 5,
+              "pairwise_disjoint_row_supports": true,
+              "party": 1,
+              "rank_certified": 5,
+              "row_count": 5,
+              "row_support_sizes": [
+                4,
+                2,
+                2,
+                2,
+                2
+              ]
+            },
+            "Y": {
+              "nonzero_row_count": 5,
+              "pairwise_disjoint_row_supports": true,
+              "party": 1,
+              "rank_certified": 5,
+              "row_count": 5,
+              "row_support_sizes": [
+                1,
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            "all_rank_d": true
+          },
+          "C": {
+            "D": {
+              "nonzero_row_count": 5,
+              "pairwise_disjoint_row_supports": true,
+              "party": 2,
+              "rank_certified": 5,
+              "row_count": 5,
+              "row_support_sizes": [
+                1,
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            "U": {
+              "nonzero_row_count": 5,
+              "pairwise_disjoint_row_supports": true,
+              "party": 2,
+              "rank_certified": 5,
+              "row_count": 5,
+              "row_support_sizes": [
+                4,
+                2,
+                2,
+                2,
+                2
+              ]
+            },
+            "Y": {
+              "nonzero_row_count": 5,
+              "pairwise_disjoint_row_supports": true,
+              "party": 2,
+              "rank_certified": 5,
+              "row_count": 5,
+              "row_support_sizes": [
+                1,
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            "all_rank_d": true
+          }
+        },
+        "gl_equivalence": {
+          "L_applied_to_Y_equals_D": true,
+          "L_inverse_applied_to_D_equals_Y": true,
+          "L_times_inverse_is_identity": true,
+          "det_L_squared": 64,
+          "det_L_squared_nonzero": true,
+          "diag_L_entries": [
+            [
+              "0/1",
+              "0/1",
+              "1/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "1/1",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "1/1",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "1/1",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "1/1",
+              "0/1",
+              "0/1"
+            ]
+          ],
+          "diag_L_inverse_entries": [
+            [
+              "0/1",
+              "0/1",
+              "1/4",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "1/2",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "1/2",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "1/2",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "1/2",
+              "0/1",
+              "0/1"
+            ]
+          ],
+          "diag_squared": {
+            "first": 4,
+            "others": 2
+          }
+        },
+        "grams": {
+          "A": {
+            "D_equals_diag_d_minus_1_2": true,
+            "U_equals_D": true,
+            "U_equals_diag_d_minus_1_2": true,
+            "diagonal_entries": [
+              "4/1",
+              "2/1",
+              "2/1",
+              "2/1",
+              "2/1"
+            ]
+          },
+          "B": {
+            "D_equals_diag_d_minus_1_2": true,
+            "U_equals_D": true,
+            "U_equals_diag_d_minus_1_2": true,
+            "diagonal_entries": [
+              "4/1",
+              "2/1",
+              "2/1",
+              "2/1",
+              "2/1"
+            ]
+          },
+          "C": {
+            "D_equals_diag_d_minus_1_2": true,
+            "U_equals_D": true,
+            "U_equals_diag_d_minus_1_2": true,
+            "diagonal_entries": [
+              "4/1",
+              "2/1",
+              "2/1",
+              "2/1",
+              "2/1"
+            ]
+          }
+        },
+        "spectra": {
+          "B_U_equals_B_D": true,
+          "B_Y_equals_B_U": false,
+          "U_D": [
+            {
+              "eigenvalue": "1/3",
+              "multiplicity": 1
+            },
+            {
+              "eigenvalue": "1/6",
+              "multiplicity": 4
+            }
+          ],
+          "Y": [
+            {
+              "eigenvalue": "1/5",
+              "multiplicity": 5
+            }
+          ]
+        }
+      },
+      {
+        "d": 25,
+        "flattenings": {
+          "A": {
+            "D": {
+              "nonzero_row_count": 25,
+              "pairwise_disjoint_row_supports": true,
+              "party": 0,
+              "rank_certified": 25,
+              "row_count": 25,
+              "row_support_sizes": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            "U": {
+              "nonzero_row_count": 25,
+              "pairwise_disjoint_row_supports": true,
+              "party": 0,
+              "rank_certified": 25,
+              "row_count": 25,
+              "row_support_sizes": [
+                24,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2
+              ]
+            },
+            "Y": {
+              "nonzero_row_count": 25,
+              "pairwise_disjoint_row_supports": true,
+              "party": 0,
+              "rank_certified": 25,
+              "row_count": 25,
+              "row_support_sizes": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            "all_rank_d": true
+          },
+          "B": {
+            "D": {
+              "nonzero_row_count": 25,
+              "pairwise_disjoint_row_supports": true,
+              "party": 1,
+              "rank_certified": 25,
+              "row_count": 25,
+              "row_support_sizes": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            "U": {
+              "nonzero_row_count": 25,
+              "pairwise_disjoint_row_supports": true,
+              "party": 1,
+              "rank_certified": 25,
+              "row_count": 25,
+              "row_support_sizes": [
+                24,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2
+              ]
+            },
+            "Y": {
+              "nonzero_row_count": 25,
+              "pairwise_disjoint_row_supports": true,
+              "party": 1,
+              "rank_certified": 25,
+              "row_count": 25,
+              "row_support_sizes": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            "all_rank_d": true
+          },
+          "C": {
+            "D": {
+              "nonzero_row_count": 25,
+              "pairwise_disjoint_row_supports": true,
+              "party": 2,
+              "rank_certified": 25,
+              "row_count": 25,
+              "row_support_sizes": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            "U": {
+              "nonzero_row_count": 25,
+              "pairwise_disjoint_row_supports": true,
+              "party": 2,
+              "rank_certified": 25,
+              "row_count": 25,
+              "row_support_sizes": [
+                24,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2
+              ]
+            },
+            "Y": {
+              "nonzero_row_count": 25,
+              "pairwise_disjoint_row_supports": true,
+              "party": 2,
+              "rank_certified": 25,
+              "row_count": 25,
+              "row_support_sizes": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            "all_rank_d": true
+          }
+        },
+        "gl_equivalence": {
+          "L_applied_to_Y_equals_D": true,
+          "L_inverse_applied_to_D_equals_Y": true,
+          "L_times_inverse_is_identity": true,
+          "det_L_squared": 402653184,
+          "det_L_squared_nonzero": true,
+          "diag_L_entries": [
+            [
+              "0/1",
+              "0/1",
+              "1/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "1/1",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "1/1",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "1/1",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "1/1",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "1/1",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "1/1",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "1/1",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "1/1",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "1/1",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "1/1",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "1/1",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "1/1",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "1/1",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "1/1",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "1/1",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "1/1",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "1/1",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "1/1",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "1/1",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "1/1",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "1/1",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "1/1",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "1/1",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "1/1",
+              "0/1",
+              "0/1"
+            ]
+          ],
+          "diag_L_inverse_entries": [
+            [
+              "0/1",
+              "0/1",
+              "1/24",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "1/2",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "1/2",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "1/2",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "1/2",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "1/2",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "1/2",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "1/2",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "1/2",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "1/2",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "1/2",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "1/2",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "1/2",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "1/2",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "1/2",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "1/2",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "1/2",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "1/2",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "1/2",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "1/2",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "1/2",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "1/2",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "1/2",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "1/2",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "1/2",
+              "0/1",
+              "0/1"
+            ]
+          ],
+          "diag_squared": {
+            "first": 24,
+            "others": 2
+          }
+        },
+        "grams": {
+          "A": {
+            "D_equals_diag_d_minus_1_2": true,
+            "U_equals_D": true,
+            "U_equals_diag_d_minus_1_2": true,
+            "diagonal_entries": [
+              "24/1",
+              "2/1",
+              "2/1",
+              "2/1",
+              "2/1",
+              "2/1",
+              "2/1",
+              "2/1",
+              "2/1",
+              "2/1",
+              "2/1",
+              "2/1",
+              "2/1",
+              "2/1",
+              "2/1",
+              "2/1",
+              "2/1",
+              "2/1",
+              "2/1",
+              "2/1",
+              "2/1",
+              "2/1",
+              "2/1",
+              "2/1",
+              "2/1"
+            ]
+          },
+          "B": {
+            "D_equals_diag_d_minus_1_2": true,
+            "U_equals_D": true,
+            "U_equals_diag_d_minus_1_2": true,
+            "diagonal_entries": [
+              "24/1",
+              "2/1",
+              "2/1",
+              "2/1",
+              "2/1",
+              "2/1",
+              "2/1",
+              "2/1",
+              "2/1",
+              "2/1",
+              "2/1",
+              "2/1",
+              "2/1",
+              "2/1",
+              "2/1",
+              "2/1",
+              "2/1",
+              "2/1",
+              "2/1",
+              "2/1",
+              "2/1",
+              "2/1",
+              "2/1",
+              "2/1",
+              "2/1"
+            ]
+          },
+          "C": {
+            "D_equals_diag_d_minus_1_2": true,
+            "U_equals_D": true,
+            "U_equals_diag_d_minus_1_2": true,
+            "diagonal_entries": [
+              "24/1",
+              "2/1",
+              "2/1",
+              "2/1",
+              "2/1",
+              "2/1",
+              "2/1",
+              "2/1",
+              "2/1",
+              "2/1",
+              "2/1",
+              "2/1",
+              "2/1",
+              "2/1",
+              "2/1",
+              "2/1",
+              "2/1",
+              "2/1",
+              "2/1",
+              "2/1",
+              "2/1",
+              "2/1",
+              "2/1",
+              "2/1",
+              "2/1"
+            ]
+          }
+        },
+        "spectra": {
+          "B_U_equals_B_D": true,
+          "B_Y_equals_B_U": false,
+          "U_D": [
+            {
+              "eigenvalue": "1/3",
+              "multiplicity": 1
+            },
+            {
+              "eigenvalue": "1/36",
+              "multiplicity": 24
+            }
+          ],
+          "Y": [
+            {
+              "eigenvalue": "1/25",
+              "multiplicity": 25
+            }
+          ]
+        }
+      }
+    ],
+    "field_conditions": {
+      "D_d_defined_and_GL_equivalent_over": "field k containing sqrt(2) and sqrt(d-1) with char(k)!=2 and d-1!=0 in k (e.g. R or C for all d>=2; Q(sqrt(2)) works for d=2,3)",
+      "char_2": "D_d degenerates because the coefficient sqrt(2) of the weighted diagonal corresponds to 0 in characteristic 2; the construction is used in characteristic 0 (or char>d).",
+      "over_Q": "D_d is not rational unless d-1 and 2 are rational squares; at d=3 the rational matched-spectrum pair is Y_3 vs U_3 (both flat spectrum 1/3); at d=2 D_2 needs sqrt(2), so an extension field such as Q(sqrt(2)) is required for D_2 vs U_2."
+    },
+    "ring": "Q[r,u]/(r^2-2, u^2-(d-1)), real embedding r=sqrt(2), u=sqrt(d-1)",
+    "scan_d_2_to_64_B_Y_equals_B_U": {
+      "conclusion": "equality iff d=3 in scanned range; symbolic proof for all d>=2 in notes",
+      "equal_ds": [
+        3
+      ],
+      "proof_all_d": "d=2: U spectrum {1/3,2/3} vs Y {1/2,1/2}; d=3: both {1/3 x3}; d>=4: U has largest 1/3 with multiplicity 1 while Y has all entries 1/d<1/3 with multiplicity d."
+    },
+    "tensor_definitions": {
+      "D_d": "sqrt(d-1)|0,0,0> + sqrt(2) sum_{j=1}^{d-1}|j,j,j>",
+      "U_d": "sum_{j=1}^{d-1} (|0,j,j> + |j,0,j> + |j,j,0>)",
+      "Y_d": "sum_{j=0}^{d-1}|j,j,j> = Delta_{ABC}(d)",
+      "internal_basis": "internal indices 0..d-1 correspond to primary-text e_1..e_d"
+    }
+  },
+  "fetched_on": "2026-12-23",
+  "flat_law_checks": {
+    "definitions": {
+      "W_general": "sqrt(2*pi)*E max_{s in S}<g,s> for standard Gaussian g in span(S)",
+      "W_planar_polygon": "half perimeter (segment counted twice in perimeter)",
+      "W_planar_triangle": "(d_AB+d_BC+d_CA)/2",
+      "W_segment": "length",
+      "W_singleton": "0"
+    },
+    "gap_audit": {
+      "found_gap_in_flat_law_argument": false,
+      "lean_formalization_scope": "docs/379 reports only the finite-dimensional convex Euclidean chart mean-width law in a CAT(0) space with jointly convex diagonal prices; infinite-dimensional Hilbert extension is explicitly unformalized. SpectralFlatLaw.lean assumes JointlyConvexDiagonal as a hypothesis.",
+      "unverified_upstream": "Theorem 1.2 (spectral flats in every dimension) and Theorem 4.1 (shifted crossing)"
+    },
+    "proof_steps_in_source": [
+      "convexity in one additional leg plus local copying gives hull dependence",
+      "homogeneous Minkowski subadditivity",
+      "segment additivity by submodular telescoping",
+      "triangle upper from three-AP wire extraction",
+      "triangle lower from T+(-T)=sum of three edge segments and segment additivity",
+      "triangle support density (Lemma 5.4) and Hausdorff Lipschitz continuity",
+      "transfer from homogeneous to original price via monotone quotient delta(tK)/t and both endpoint limits"
+    ],
+    "rectangle_minkowski_and_homogeneity_checks": [
+      {
+        "W1": "3/1",
+        "W2": "3/1",
+        "W_Minkowski_sum": "6/1",
+        "additive": true,
+        "rect1": [
+          "1/1",
+          "2/1"
+        ],
+        "rect2": [
+          "1/1",
+          "2/1"
+        ]
+      },
+      {
+        "W1": "3/1",
+        "W2": "4/1",
+        "W_Minkowski_sum": "7/1",
+        "additive": true,
+        "rect1": [
+          "1/1",
+          "2/1"
+        ],
+        "rect2": [
+          "3/1",
+          "1/1"
+        ]
+      },
+      {
+        "W1": "3/1",
+        "W2": "19/6",
+        "W_Minkowski_sum": "37/6",
+        "additive": true,
+        "rect1": [
+          "1/1",
+          "2/1"
+        ],
+        "rect2": [
+          "2/3",
+          "5/2"
+        ]
+      },
+      {
+        "W_tK": "9/2",
+        "equals_t_W_K": true,
+        "homothety_t": "3/2",
+        "rect1": [
+          "1/1",
+          "2/1"
+        ],
+        "t_times_W_K": "9/2"
+      },
+      {
+        "W1": "4/1",
+        "W2": "3/1",
+        "W_Minkowski_sum": "7/1",
+        "additive": true,
+        "rect1": [
+          "3/1",
+          "1/1"
+        ],
+        "rect2": [
+          "1/1",
+          "2/1"
+        ]
+      },
+      {
+        "W1": "4/1",
+        "W2": "4/1",
+        "W_Minkowski_sum": "8/1",
+        "additive": true,
+        "rect1": [
+          "3/1",
+          "1/1"
+        ],
+        "rect2": [
+          "3/1",
+          "1/1"
+        ]
+      },
+      {
+        "W1": "4/1",
+        "W2": "19/6",
+        "W_Minkowski_sum": "43/6",
+        "additive": true,
+        "rect1": [
+          "3/1",
+          "1/1"
+        ],
+        "rect2": [
+          "2/3",
+          "5/2"
+        ]
+      },
+      {
+        "W_tK": "6/1",
+        "equals_t_W_K": true,
+        "homothety_t": "3/2",
+        "rect1": [
+          "3/1",
+          "1/1"
+        ],
+        "t_times_W_K": "6/1"
+      },
+      {
+        "W1": "19/6",
+        "W2": "3/1",
+        "W_Minkowski_sum": "37/6",
+        "additive": true,
+        "rect1": [
+          "2/3",
+          "5/2"
+        ],
+        "rect2": [
+          "1/1",
+          "2/1"
+        ]
+      },
+      {
+        "W1": "19/6",
+        "W2": "4/1",
+        "W_Minkowski_sum": "43/6",
+        "additive": true,
+        "rect1": [
+          "2/3",
+          "5/2"
+        ],
+        "rect2": [
+          "3/1",
+          "1/1"
+        ]
+      },
+      {
+        "W1": "19/6",
+        "W2": "19/6",
+        "W_Minkowski_sum": "19/3",
+        "additive": true,
+        "rect1": [
+          "2/3",
+          "5/2"
+        ],
+        "rect2": [
+          "2/3",
+          "5/2"
+        ]
+      },
+      {
+        "W_tK": "19/4",
+        "equals_t_W_K": true,
+        "homothety_t": "3/2",
+        "rect1": [
+          "2/3",
+          "5/2"
+        ],
+        "t_times_W_K": "19/4"
+      }
+    ],
+    "right_triangle_3_4_5": {
+      "W_half_perimeter": "6/1",
+      "edge_lengths": [
+        "3/1",
+        "4/1",
+        "5/1"
+      ],
+      "exact": true,
+      "perimeter": "12/1",
+      "vertices": [
+        [
+          "0/1",
+          "0/1"
+        ],
+        [
+          "3/1",
+          "0/1"
+        ],
+        [
+          "0/1",
+          "4/1"
+        ]
+      ]
+    },
+    "triangle_support_identity_checks": {
+      "all_hold": true,
+      "identity": "h_T(u)+h_T(-u)=width_T(u)=sum_i max(0,<u,e_i>)=(1/2) sum_i |<u,e_i>| for the three oriented edge vectors summing to 0",
+      "rows": [
+        {
+          "half_sum_abs_edge_projections": "3/1",
+          "identity_holds": true,
+          "sum_positive_edge_projections": "3/1",
+          "u": [
+            "1/1",
+            "0/1"
+          ],
+          "width": "3/1"
+        },
+        {
+          "half_sum_abs_edge_projections": "4/1",
+          "identity_holds": true,
+          "sum_positive_edge_projections": "4/1",
+          "u": [
+            "0/1",
+            "1/1"
+          ],
+          "width": "4/1"
+        },
+        {
+          "half_sum_abs_edge_projections": "4/1",
+          "identity_holds": true,
+          "sum_positive_edge_projections": "4/1",
+          "u": [
+            "1/1",
+            "1/1"
+          ],
+          "width": "4/1"
+        },
+        {
+          "half_sum_abs_edge_projections": "18/1",
+          "identity_holds": true,
+          "sum_positive_edge_projections": "18/1",
+          "u": [
+            "2/1",
+            "-3/1"
+          ],
+          "width": "18/1"
+        },
+        {
+          "half_sum_abs_edge_projections": "16/1",
+          "identity_holds": true,
+          "sum_positive_edge_projections": "16/1",
+          "u": [
+            "3/1",
+            "4/1"
+          ],
+          "width": "16/1"
+        }
+      ],
+      "scope": "bounded exact checks at 5 rational directions; source proof gives general identity via convex polygon projection variation"
+    },
+    "unit_equilateral_triangle": {
+      "W": "3/2",
+      "pairwise_distances": [
+        1,
+        1,
+        1
+      ],
+      "wire_half_perimeter_inequality": "2*delta({a,b,c})=3=d(a,b)+d(b,c)+d(c,a)"
+    }
+  },
+  "lane": "round17_openai",
+  "lean_scope": {
+    "107": {
+      "exact_quotes": [
+        "Over every field $F$, the square matrix multiplication exponent is $\\omega(F;1,1,1)=9/4$. The dual exponent, the supremum of $t\\in[0,1]$ with $\\omega(F;1,1,t)=2$, is $\\alpha(F)=1/2$. The model counts additions, subtractions, and multiplications in division-free programs and requires formal polynomial identities even over finite fields.",
+        "Write the positive weights $a,b,c$ in decreasing order as $x\\ge y\\ge z>0$. Then $\\omega(F;a,b,c)=x+y+\\frac{[\\max(0,(x+y)z-xy)]^2}{4xyz}$."
+      ],
+      "formal_file_check": {
+        "file": "MatrixExponent.lean",
+        "finding": "square_exponent (line 107-108), dual_exponent (118-119), rectangular_exponent (123-132) use sorry.",
+        "sha256": "a56cd2267e261903bb62e18eaa4f4663c81dfea83510f20eb19617a42e640534"
+      },
+      "sha256": "31d88810902fccb13f04d0e60e992cc5e2726d36379d4c4806391b96156ec01d"
+    },
+    "379": {
+      "exact_quotes": [
+        "Over every field, Lean constructs prices for tensors whose indices lie at sites in Euclidean space of any finite dimension. A bit shared by two sites costs their distance.",
+        "On a finite-dimensional convex Euclidean chart in a CAT(0) space with jointly convex diagonal prices, Lean proves that a bit shared among a nonempty finite set of sites costs the normalized mean width of their convex hull. For three sites this is half the perimeter of their triangle.",
+        "The paper\u2019s extension to infinite-dimensional real Hilbert spaces remains unformalized.",
+        "The paper\u2019s lower bound of \u2308n^{9/4}/2\u2309 on the number of nonscalar multiplication or division gates at each side length n\u22652 remains unformalized."
+      ],
+      "formal_file_check": {
+        "file": "SpectralFlatLaw.lean",
+        "finding": "flatDiagonalLaw_chart takes hjoint : JointlyConvexDiagonal hX as an explicit hypothesis; chart isometry and triangle semiperimeter inputs are hypotheses.",
+        "sha256": "b6e4a67710c1dae1852e9906a171150cc40dbca87ceb1ee33e8d918d57ee44d3"
+      },
+      "sha256": "46db2c1905f4687a732cba2eb11f50777fb5b64aefc99b9f5a3b4824cb7e1a8c"
+    },
+    "382": {
+      "exact_quotes": [
+        "The Comparator statements do not cover the papers\u2019 general tensor bounds, adelic comparison of Hodge filtrations, monodromy theorem for period relations, or the Mumford\u2013Tate conjecture for abelian varieties."
+      ],
+      "formal_file_check": null,
+      "sha256": "261dd4017a88163863643474f11802241f4a58c1850d114142d40609b10ce56a"
+    },
+    "385": {
+      "context_note": "The `sorry` sentence follows the Beal/Fermat comparator table; MatrixExponent.lean's sorries were verified separately by direct fetch.",
+      "exact_quotes": [
+        "The Lean proof of Beal\u2019s conjecture differs from the proof in the first paper, and the formalization does not cover the main results of the other three papers.",
+        "The files above state the Comparator targets and use `sorry` as a placeholder for each proof."
+      ],
+      "formal_file_check": null,
+      "sha256": "20a1564b9ba42881dbe85cf2f0122c903132e59c763ddcaea426afc5c3eed29a"
+    }
+  },
+  "mm94_checks": {
+    "rectangular_decoder_identity": {
+      "all_exact": true,
+      "difference_formula": "(a-b)^2 / (4(a+b))",
+      "rows": [
+        {
+          "a": "1/1",
+          "b": "1/1",
+          "identity_rhs_minus_lhs_equals_sq_over_4sum": true,
+          "nonnegative": true,
+          "rhs_minus_lhs": "0/1"
+        },
+        {
+          "a": "2/1",
+          "b": "1/1",
+          "identity_rhs_minus_lhs_equals_sq_over_4sum": true,
+          "nonnegative": true,
+          "rhs_minus_lhs": "1/12"
+        },
+        {
+          "a": "3/1",
+          "b": "5/1",
+          "identity_rhs_minus_lhs_equals_sq_over_4sum": true,
+          "nonnegative": true,
+          "rhs_minus_lhs": "1/8"
+        },
+        {
+          "a": "7/1",
+          "b": "2/1",
+          "identity_rhs_minus_lhs_equals_sq_over_4sum": true,
+          "nonnegative": true,
+          "rhs_minus_lhs": "25/36"
+        },
+        {
+          "a": "4/3",
+          "b": "5/6",
+          "identity_rhs_minus_lhs_equals_sq_over_4sum": true,
+          "nonnegative": true,
+          "rhs_minus_lhs": "3/104"
+        }
+      ],
+      "statement": "c + (3/4)(a+b) <= c + a + b - ab/(a+b) for a,b>0"
+    },
+    "source_status": {
+      "Lean": "docs/107 square/dual/rectangular statements in Lean but Comparator MatrixExponent.lean targets use sorry; docs/379 pointwise ceil(n^{9/4}/2) unformalized; Toledo audit certifies formal division-free claim only, not human mathematics",
+      "Proposition_8_1": "D(a)>=D_*(a) is proved; equality D(1,1,1)=8/3 is derived inside the proof of Theorem 7.1 under contradiction omega_F<9/4",
+      "Theorem_1_1": "unverified preprint lower bound; no independent human check found"
+    },
+    "tripod": {
+      "Dstar_at_1_1_1_explanation": "3 - 1/3 = 8/3",
+      "Dstar_formula": "a1+a2+a3 - (1/a1+1/a2+1/a3)^{-1}",
+      "at_1_1_1": "8/3",
+      "exact_8_over_3": true,
+      "exponent_ratio": "9/4",
+      "rank_lower_bound_exponent": "6 / (8/3) = 9/4",
+      "three_wire_price_T_n": "6*log(n)"
+    }
+  },
+  "owner": "round17-openai",
+  "parameters": {
+    "caps": {
+      "adelic_example_m_max": 5,
+      "flat_support_directions_checked": 5,
+      "mm_decoder_rational_pairs": 5,
+      "note": "bounded exact checks support the symbolic arguments; unbounded/all-d statements are proved algebraically in notes.md",
+      "provenance_artifacts": 26,
+      "rect_minkowski_rows": 12,
+      "tensor_d_certificate_values": [
+        2,
+        3,
+        4,
+        5,
+        25
+      ],
+      "theorem_map_entries": 45,
+      "threshold_scan_d_max": 64,
+      "threshold_table_d_max": 30
+    },
+    "exact_arithmetic": "Fraction, integer, and Q[r,u]/(r^2-2,u^2-(d-1)); log comparisons reduced to exact rational/integer ratios; prime-exponent vectors for product formulas",
+    "no_floating_point": true,
+    "no_randomness": true,
+    "no_sibling_imports": true,
+    "no_wall_clock": true
+  },
+  "prefix": "R17OPENAI-",
+  "provenance": {
+    "adelic_main_tex": {
+      "bytes": 864284,
+      "fetched_on": "2026-12-23",
+      "kind": "tex",
+      "notes": "Uses \\technicalsections (sections A,B,C) so \\label{thm:Aprices} prints as Theorem A.1.",
+      "sha256": "d64a5cd89ef50873c2619a3e85d5bc05fe3cc1f5b1ad7ab1a95e39b751949f9c",
+      "url": "https://raw.githubusercontent.com/openai/math/main/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/build/main.tex",
+      "version": "Dec 11 2026 edition build/main.tex (single source file)"
+    },
+    "adelic_pdf": {
+      "bytes": 2118817,
+      "fetched_on": "2026-12-23",
+      "kind": "pdf",
+      "notes": "Printed theorem is Theorem A.1 (PDF p.6), LaTeX label thm:Aprices; technical sections numbered A,B,C by \\technicalsections.",
+      "sha256": "aba24566c27884a0f6a8759927da9ba260f192465ff43f74e4b3d2bd9ab4b7d9",
+      "url": "https://raw.githubusercontent.com/openai/math/main/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf",
+      "version": "Adelic comparison for tensors and Hodge filtrations; Dec 11 2026 edition (title page dated Dec 9 2026); 218 pages"
+    },
+    "atg_main_tex": {
+      "bytes": 428909,
+      "fetched_on": "2026-12-23",
+      "kind": "tex",
+      "notes": "Theorem 1.1 (thm:geometric-cost), Cor 1.2, section 1.1 Y-vs-U comparison, Theorem 2.1.",
+      "sha256": "e2535996d9b9d318fd527f56fff8e0480a20027220c37a196bc02f98a44dee23",
+      "url": "https://raw.githubusercontent.com/openai/math/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex",
+      "version": "Dec 11 2026 edition build/main.tex (single source file)"
+    },
+    "atg_pdf": {
+      "bytes": 1113805,
+      "fetched_on": "2026-12-23",
+      "kind": "pdf",
+      "notes": "Theorem 1.1 (Planar spectral functionals and the two-error bound), Cor 1.2, Theorem 2.1; section 1.1 diagonal-vs-little-CW comparison.",
+      "sha256": "532b755b3da3966c6bcca40d8fc0ecbace19c87170c0ee0eb41456185f763a68",
+      "url": "https://raw.githubusercontent.com/openai/math/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf",
+      "version": "Arithmetic tensor geometry; Dec 11 2026 edition (title page dated Dec 9 2026); 104 pages"
+    },
+    "euclid_crossing_appendix_tex": {
+      "bytes": 9103,
+      "fetched_on": "2026-12-23",
+      "kind": "tex",
+      "notes": "Full proof of Theorem 4.1 via exterior/vertex algebra and state counting.",
+      "sha256": "a7a7466f6a7e3b4eed5d8ed02b45a8228de225a79752f74f1abb8092c2577d02",
+      "url": "https://raw.githubusercontent.com/openai/math/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/crossing-appendix.tex",
+      "version": "original Nov 24 build/crossing-appendix.tex"
+    },
+    "euclid_curvature_tex_orig": {
+      "bytes": 15749,
+      "fetched_on": "2026-12-23",
+      "kind": "tex",
+      "notes": "Shifted crossing (4.1), norm rigidity (4.2), CAT(0) theorem (4.3), squared midpoint (4.4).",
+      "sha256": "917a2c4cfd3a17f2a3feadceb4a30067061e7963d140f3a0cf90aee1cab19bd1",
+      "url": "https://raw.githubusercontent.com/openai/math/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/curvature.tex",
+      "version": "original Nov 24 build/curvature.tex"
+    },
+    "euclid_diagonal_tex": {
+      "bytes": 17534,
+      "fetched_on": "2026-12-23",
+      "kind": "tex",
+      "notes": "Section 16 diagonal argument concluding Theorem 1.2.",
+      "sha256": "8b3c04de3d98467850fb17e449cd1888bd679f7986c16bc35125e9b12f12cd0e",
+      "url": "https://raw.githubusercontent.com/openai/math/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/diagonal.tex",
+      "version": "original Nov 24 build/diagonal.tex"
+    },
+    "euclid_ew_tex_orig": {
+      "bytes": 14595,
+      "fetched_on": "2026-12-23",
+      "kind": "tex",
+      "notes": "Homogeneous flat prices (5.1), copying/submodularity (5.2), mean-width flat law (5.3), triangle density (5.4).",
+      "sha256": "c32803ed338b4a1a98aba982eda5dae4b71bdda5f6789868d7734c342da64c3c",
+      "url": "https://raw.githubusercontent.com/openai/math/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/ew.tex",
+      "version": "original Nov 24 build/ew.tex"
+    },
+    "euclid_hilbert_tex_orig": {
+      "bytes": 9191,
+      "fetched_on": "2026-12-23",
+      "kind": "tex",
+      "notes": "Theorem 6.1 (thm:hilbert) and Corollary 6.2.",
+      "sha256": "1747ba055ba8375259d39b2f5194108efdb6ef0190f0f42094e2655047d0dde3",
+      "url": "https://raw.githubusercontent.com/openai/math/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/hilbert.tex",
+      "version": "original Nov 24 build/hilbert.tex"
+    },
+    "euclid_intro_tex_orig": {
+      "bytes": 17497,
+      "fetched_on": "2026-12-23",
+      "kind": "tex",
+      "notes": "Theorem 1.1 (thm:main, lines 39-...) and Theorem 1.2 (thm:flats).",
+      "sha256": "d954afc0f54489e16d5e16b2b3df701f89653bed99e6c6dab822b0637b6b5ccf",
+      "url": "https://raw.githubusercontent.com/openai/math/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/intro.tex",
+      "version": "original Nov 24 build/intro.tex"
+    },
+    "euclid_main_tex": {
+      "bytes": 1509,
+      "fetched_on": "2026-12-23",
+      "kind": "tex",
+      "notes": "Document order and input list.",
+      "sha256": "97ca6821da2c20587dda3b9a3d56f1813292b118fd198287952521a8fcb86d0a",
+      "url": "https://raw.githubusercontent.com/openai/math/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/main.tex",
+      "version": "original Nov 24 build/main.tex"
+    },
+    "euclid_original_pdf": {
+      "bytes": 861799,
+      "fetched_on": "2026-12-23",
+      "kind": "pdf",
+      "notes": "Original directory copy; byte-identical to Round-16 snapshot.",
+      "sha256": "7800f8d812fefb03a080baf10662fa905cb932aaa3da94c8897eb8477fc385e5",
+      "url": "https://raw.githubusercontent.com/openai/math/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf",
+      "version": "Euclidean geometry in the asymptotic spectrum of tensors; original Nov 24 2026; 86 pages"
+    },
+    "euclid_prices_tex_orig": {
+      "bytes": 31658,
+      "fetched_on": "2026-12-23",
+      "kind": "tex",
+      "notes": "Spectral points, normalization on subsets, ordinary-sum bound, closure/comparison lemmas, exact extension.",
+      "sha256": "46297bc9dde7ccd5e3ceccdad65b08eafde0fc269593d42835d28b8b52180243",
+      "url": "https://raw.githubusercontent.com/openai/math/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/prices.tex",
+      "version": "original Nov 24 build/prices.tex"
+    },
+    "euclid_rev_ew_tex": {
+      "bytes": 15080,
+      "fetched_on": "2026-12-23",
+      "kind": "tex",
+      "notes": "Adds one unnumbered remark before Theorem 5.3; no numbering change.",
+      "sha256": "bceea68c02791df022239dbc06fdd060d0b63149c36e3ebc1eb3fe341ea09cfc",
+      "url": "https://raw.githubusercontent.com/mathcommunity/oai-math-revised/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/ew.tex",
+      "version": "mathcommunity Dec 10 revised build/ew.tex"
+    },
+    "euclid_rev_intro_tex": {
+      "bytes": 18597,
+      "fetched_on": "2026-12-23",
+      "kind": "tex",
+      "notes": "Adds one diversity paragraph in 1.2; labels/theorem numbering unchanged.",
+      "sha256": "ae487d0c8167a2465b26e0f7b994f3cbd9e575a8b6db13a36c94d1b996a24019",
+      "url": "https://raw.githubusercontent.com/mathcommunity/oai-math-revised/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/intro.tex",
+      "version": "mathcommunity Dec 10 revised build/intro.tex"
+    },
+    "euclid_rev_prices_tex": {
+      "bytes": 32645,
+      "fetched_on": "2026-12-23",
+      "kind": "tex",
+      "notes": "Adds one unnumbered remark after eq. (2.1); no numbering change.",
+      "sha256": "d3c4a85ee75bf31a32253317051b30c567a7cebcaeb4ce7a294c0f36d1b6c674",
+      "url": "https://raw.githubusercontent.com/mathcommunity/oai-math-revised/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/prices.tex",
+      "version": "mathcommunity Dec 10 revised build/prices.tex"
+    },
+    "euclid_revised_pdf": {
+      "bytes": 872377,
+      "fetched_on": "2026-12-23",
+      "kind": "pdf",
+      "notes": "Hashes to Round-17 ledger R17-S01; revision changes only intro.tex/prices.tex/ew.tex; adds one paragraph and two unnumbered remarks, no theorem renumbering.",
+      "sha256": "c47ed2b56e4605fb957562dcfc4c1b89aa675f66085d877992b838f65abce239",
+      "url": "https://mathcommunity.github.io/oai-math-revised/papers/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf",
+      "version": "Euclidean geometry in the asymptotic spectrum of tensors; original Nov 24 2026, community revision Dec 10 2026; 87 pages"
+    },
+    "lean_docs_107": {
+      "bytes": 1972,
+      "fetched_on": "2026-12-23",
+      "kind": "markdown",
+      "notes": "Exact square/dual/rectangular exponent statements; division-free model.",
+      "sha256": "31d88810902fccb13f04d0e60e992cc5e2726d36379d4c4806391b96156ec01d",
+      "url": "https://raw.githubusercontent.com/openai/math/main/lean/docs/107.md",
+      "version": "lean/docs/107.md at OpenAI math main, fetched 2026-12-23"
+    },
+    "lean_docs_379": {
+      "bytes": 9679,
+      "fetched_on": "2026-12-23",
+      "kind": "markdown",
+      "notes": "Scope of family 379 (Euclidean geometry + six companion papers); exact scope wordings recorded.",
+      "sha256": "46db2c1905f4687a732cba2eb11f50777fb5b64aefc99b9f5a3b4824cb7e1a8c",
+      "url": "https://raw.githubusercontent.com/openai/math/main/lean/docs/379.md",
+      "version": "lean/docs/379.md at OpenAI math main, fetched 2026-12-23"
+    },
+    "lean_docs_382": {
+      "bytes": 7353,
+      "fetched_on": "2026-12-23",
+      "kind": "markdown",
+      "notes": "Explicitly excludes general tensor bounds and adelic comparison of Hodge filtrations.",
+      "sha256": "261dd4017a88163863643474f11802241f4a58c1850d114142d40609b10ce56a",
+      "url": "https://raw.githubusercontent.com/openai/math/main/lean/docs/382.md",
+      "version": "lean/docs/382.md at OpenAI math main, fetched 2026-12-23"
+    },
+    "lean_docs_385": {
+      "bytes": 1968,
+      "fetched_on": "2026-12-23",
+      "kind": "markdown",
+      "notes": "Explicitly excludes main results of the other three papers (EMW, simultaneous adelic, absolute height).",
+      "sha256": "20a1564b9ba42881dbe85cf2f0122c903132e59c763ddcaea426afc5c3eed29a",
+      "url": "https://raw.githubusercontent.com/openai/math/main/lean/docs/385.md",
+      "version": "lean/docs/385.md at OpenAI math main, fetched 2026-12-23"
+    },
+    "matrix_exponent_lean": {
+      "bytes": 4504,
+      "fetched_on": "2026-12-23",
+      "kind": "lean",
+      "notes": "Comparator targets square_exponent/dual_exponent/rectangular_exponent end in sorry (lines 107-132).",
+      "sha256": "a56cd2267e261903bb62e18eaa4f4663c81dfea83510f20eb19617a42e640534",
+      "url": "https://raw.githubusercontent.com/mathcommunity/oai-math-revised/main/lean/ComparatorChallenges/MatrixExponent.lean",
+      "version": "mathcommunity/oai-math-revised main, fetched 2026-12-23"
+    },
+    "mm94_pdf": {
+      "bytes": 1075142,
+      "fetched_on": "2026-12-23",
+      "kind": "pdf",
+      "notes": "Theorem 1.1/Cor 1.2/Cor 1.3; Proposition 8.1; Theorem 7.1; Theorem 12.1.",
+      "sha256": "ddde9ab7755596c6f0210c148985f9761f2c291582e4d0a045987ad1766e5a01",
+      "url": "https://raw.githubusercontent.com/openai/math/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf",
+      "version": "The matrix multiplication exponent is nine fourths; Nov 24 2026; 111 pages"
+    },
+    "simadelic_main_tex": {
+      "bytes": 571409,
+      "fetched_on": "2026-12-23",
+      "kind": "tex",
+      "notes": "Theorem 1.3 (thm:A3); cites Adelic Theorem A.1 and ERH preprint Section 4.3.",
+      "sha256": "78ff160248ae96732f1a6a4c3867ff9fd77dc1ef1d1c607d367c2d4595332d98",
+      "url": "https://raw.githubusercontent.com/openai/math/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex",
+      "version": "Dec 14 2026 edition build/main.tex (single source file)"
+    },
+    "simadelic_pdf": {
+      "bytes": 1300293,
+      "fetched_on": "2026-12-23",
+      "kind": "pdf",
+      "notes": "Theorem 1.3 (Simultaneous adelic comparison), PDF p.3.",
+      "sha256": "d400b721522aebdc2983d95606d46dbabc8948c830ad9e5718b8d01ff70caa02",
+      "url": "https://raw.githubusercontent.com/openai/math/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf",
+      "version": "Simultaneous adelic comparison and arithmetic tensor geometry; Dec 14 2026; 162 pages"
+    },
+    "spectral_flat_law_lean": {
+      "bytes": 5898,
+      "fetched_on": "2026-12-23",
+      "kind": "lean",
+      "notes": "flatDiagonalLaw_chart takes hjoint : JointlyConvexDiagonal hX as an input hypothesis.",
+      "sha256": "b6e4a67710c1dae1852e9906a171150cc40dbca87ceb1ee33e8d918d57ee44d3",
+      "url": "https://raw.githubusercontent.com/mathcommunity/oai-math-revised/main/lean/OAI/LinearAlgebra/SpectralBooks/SpectralFlatLaw.lean",
+      "version": "mathcommunity/oai-math-revised main, fetched 2026-12-23"
+    }
+  },
+  "provenance_checks": {
+    "all_required_present": true,
+    "artifact_count": 26,
+    "bad_entries": [],
+    "missing_required": [],
+    "note": "Bytes and SHA-256 were computed directly on fetched bytes on 2026-12-23; all PDF/doc hashes matched the Round-16/Round-17 ledger values.",
+    "source_hash_matches_ledger": {
+      "adelic_pdf": "aba24566... = R17-S09/R16",
+      "atg_pdf": "532b755b... = R17-S08/R16",
+      "euclid_original_pdf": "7800f8d8... = R17-S01/R16",
+      "euclid_revised_pdf": "c47ed2b5... = R17-S01",
+      "lean_docs_107": "31d88810... = R17-S05/R16",
+      "lean_docs_379": "46db2c19... = R17-S05/R16",
+      "lean_docs_382": "261dd401... = R17-S05/R16",
+      "lean_docs_385": "20a1564b... = R17-S05/R16",
+      "mm94_pdf": "ddde9ab7... = R17-S04/R16",
+      "simadelic_pdf": "d400b721... = R17-S09/R16"
+    }
+  },
+  "restriction_lower_bounds": {
+    "d2": {
+      "contraction": "<0|_A U_d = sum_{j=1}^{d-1}|j,j> = Delta_{BC}(d-1) padded at A",
+      "d": 2,
+      "matches_wire_d_minus_1": true,
+      "terms": [
+        {
+          "coefficient": [
+            "1/1",
+            "0/1",
+            "0/1",
+            "0/1"
+          ],
+          "position_bc": [
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    "d25": {
+      "contraction": "<0|_A U_d = sum_{j=1}^{d-1}|j,j> = Delta_{BC}(d-1) padded at A",
+      "d": 25,
+      "matches_wire_d_minus_1": true,
+      "terms": [
+        {
+          "coefficient": [
+            "1/1",
+            "0/1",
+            "0/1",
+            "0/1"
+          ],
+          "position_bc": [
+            1,
+            1
+          ]
+        },
+        {
+          "coefficient": [
+            "1/1",
+            "0/1",
+            "0/1",
+            "0/1"
+          ],
+          "position_bc": [
+            2,
+            2
+          ]
+        },
+        {
+          "coefficient": [
+            "1/1",
+            "0/1",
+            "0/1",
+            "0/1"
+          ],
+          "position_bc": [
+            3,
+            3
+          ]
+        },
+        {
+          "coefficient": [
+            "1/1",
+            "0/1",
+            "0/1",
+            "0/1"
+          ],
+          "position_bc": [
+            4,
+            4
+          ]
+        },
+        {
+          "coefficient": [
+            "1/1",
+            "0/1",
+            "0/1",
+            "0/1"
+          ],
+          "position_bc": [
+            5,
+            5
+          ]
+        },
+        {
+          "coefficient": [
+            "1/1",
+            "0/1",
+            "0/1",
+            "0/1"
+          ],
+          "position_bc": [
+            6,
+            6
+          ]
+        },
+        {
+          "coefficient": [
+            "1/1",
+            "0/1",
+            "0/1",
+            "0/1"
+          ],
+          "position_bc": [
+            7,
+            7
+          ]
+        },
+        {
+          "coefficient": [
+            "1/1",
+            "0/1",
+            "0/1",
+            "0/1"
+          ],
+          "position_bc": [
+            8,
+            8
+          ]
+        },
+        {
+          "coefficient": [
+            "1/1",
+            "0/1",
+            "0/1",
+            "0/1"
+          ],
+          "position_bc": [
+            9,
+            9
+          ]
+        },
+        {
+          "coefficient": [
+            "1/1",
+            "0/1",
+            "0/1",
+            "0/1"
+          ],
+          "position_bc": [
+            10,
+            10
+          ]
+        },
+        {
+          "coefficient": [
+            "1/1",
+            "0/1",
+            "0/1",
+            "0/1"
+          ],
+          "position_bc": [
+            11,
+            11
+          ]
+        },
+        {
+          "coefficient": [
+            "1/1",
+            "0/1",
+            "0/1",
+            "0/1"
+          ],
+          "position_bc": [
+            12,
+            12
+          ]
+        },
+        {
+          "coefficient": [
+            "1/1",
+            "0/1",
+            "0/1",
+            "0/1"
+          ],
+          "position_bc": [
+            13,
+            13
+          ]
+        },
+        {
+          "coefficient": [
+            "1/1",
+            "0/1",
+            "0/1",
+            "0/1"
+          ],
+          "position_bc": [
+            14,
+            14
+          ]
+        },
+        {
+          "coefficient": [
+            "1/1",
+            "0/1",
+            "0/1",
+            "0/1"
+          ],
+          "position_bc": [
+            15,
+            15
+          ]
+        },
+        {
+          "coefficient": [
+            "1/1",
+            "0/1",
+            "0/1",
+            "0/1"
+          ],
+          "position_bc": [
+            16,
+            16
+          ]
+        },
+        {
+          "coefficient": [
+            "1/1",
+            "0/1",
+            "0/1",
+            "0/1"
+          ],
+          "position_bc": [
+            17,
+            17
+          ]
+        },
+        {
+          "coefficient": [
+            "1/1",
+            "0/1",
+            "0/1",
+            "0/1"
+          ],
+          "position_bc": [
+            18,
+            18
+          ]
+        },
+        {
+          "coefficient": [
+            "1/1",
+            "0/1",
+            "0/1",
+            "0/1"
+          ],
+          "position_bc": [
+            19,
+            19
+          ]
+        },
+        {
+          "coefficient": [
+            "1/1",
+            "0/1",
+            "0/1",
+            "0/1"
+          ],
+          "position_bc": [
+            20,
+            20
+          ]
+        },
+        {
+          "coefficient": [
+            "1/1",
+            "0/1",
+            "0/1",
+            "0/1"
+          ],
+          "position_bc": [
+            21,
+            21
+          ]
+        },
+        {
+          "coefficient": [
+            "1/1",
+            "0/1",
+            "0/1",
+            "0/1"
+          ],
+          "position_bc": [
+            22,
+            22
+          ]
+        },
+        {
+          "coefficient": [
+            "1/1",
+            "0/1",
+            "0/1",
+            "0/1"
+          ],
+          "position_bc": [
+            23,
+            23
+          ]
+        },
+        {
+          "coefficient": [
+            "1/1",
+            "0/1",
+            "0/1",
+            "0/1"
+          ],
+          "position_bc": [
+            24,
+            24
+          ]
+        }
+      ]
+    },
+    "d3": {
+      "contraction": "<0|_A U_d = sum_{j=1}^{d-1}|j,j> = Delta_{BC}(d-1) padded at A",
+      "d": 3,
+      "matches_wire_d_minus_1": true,
+      "terms": [
+        {
+          "coefficient": [
+            "1/1",
+            "0/1",
+            "0/1",
+            "0/1"
+          ],
+          "position_bc": [
+            1,
+            1
+          ]
+        },
+        {
+          "coefficient": [
+            "1/1",
+            "0/1",
+            "0/1",
+            "0/1"
+          ],
+          "position_bc": [
+            2,
+            2
+          ]
+        }
+      ]
+    },
+    "d4": {
+      "contraction": "<0|_A U_d = sum_{j=1}^{d-1}|j,j> = Delta_{BC}(d-1) padded at A",
+      "d": 4,
+      "matches_wire_d_minus_1": true,
+      "terms": [
+        {
+          "coefficient": [
+            "1/1",
+            "0/1",
+            "0/1",
+            "0/1"
+          ],
+          "position_bc": [
+            1,
+            1
+          ]
+        },
+        {
+          "coefficient": [
+            "1/1",
+            "0/1",
+            "0/1",
+            "0/1"
+          ],
+          "position_bc": [
+            2,
+            2
+          ]
+        },
+        {
+          "coefficient": [
+            "1/1",
+            "0/1",
+            "0/1",
+            "0/1"
+          ],
+          "position_bc": [
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    "d5": {
+      "contraction": "<0|_A U_d = sum_{j=1}^{d-1}|j,j> = Delta_{BC}(d-1) padded at A",
+      "d": 5,
+      "matches_wire_d_minus_1": true,
+      "terms": [
+        {
+          "coefficient": [
+            "1/1",
+            "0/1",
+            "0/1",
+            "0/1"
+          ],
+          "position_bc": [
+            1,
+            1
+          ]
+        },
+        {
+          "coefficient": [
+            "1/1",
+            "0/1",
+            "0/1",
+            "0/1"
+          ],
+          "position_bc": [
+            2,
+            2
+          ]
+        },
+        {
+          "coefficient": [
+            "1/1",
+            "0/1",
+            "0/1",
+            "0/1"
+          ],
+          "position_bc": [
+            3,
+            3
+          ]
+        },
+        {
+          "coefficient": [
+            "1/1",
+            "0/1",
+            "0/1",
+            "0/1"
+          ],
+          "position_bc": [
+            4,
+            4
+          ]
+        }
+      ]
+    }
+  },
+  "round": 17,
+  "simadelic_checks": {
+    "source_citation_check": "Simultaneous adelic preprint cites 'OpenAI [19, Theorem A.1]' for the adelic comparison laws over totally imaginary number fields, consistent with the printed Theorem A.1 in the Dec-11 adelic PDF.",
+    "theorem_1_3": {
+      "conclusions": [
+        "P_lambda(T)<=H(T) on the entire support simultaneously for all T and lambda>0",
+        "sum_p E_{lambda,p}[H(T)-P_lambda(T)] <= lambda h_infinity(T)"
+      ],
+      "hypotheses": [
+        "geometric tensor functional H over Qbar (trivial valuation, homogeneous degree one)",
+        "for each prime p, Borel probability law on pairs (v,P_1), v|p, P_1 local scale-one functional",
+        "induced place distribution (n_w) on every number field K",
+        "P_lambda(T;x)=lambda P_1(T;x/lambda)",
+        "T nonzero integral placed tensor over K"
+      ],
+      "latex_label": "thm:A3",
+      "normalization": {
+        "h_infinity": "(1/[K:Q]) sum_{sigma:K->C} log ||sigma T||_F",
+        "local_valuation": "-lambda log|.|_v with |p|_v=p^{-1}",
+        "scalar_value": "P_lambda(c)=lambda log|c|_v",
+        "sum_index": "finite rational primes p only; archimedean place enters only via h_infinity"
+      },
+      "page": 3,
+      "printed_number": "Theorem 1.3",
+      "proof_dependencies": [
+        "Adelic comparison Theorem A.1 (Dec 11 preprint)",
+        "OpenAI ERH preprint Section 4.3 (cited as [23]); not audited here",
+        "sections 2-15 of the 162-page preprint"
+      ],
+      "scalar_equality_checks": {
+        "formula": "for integral c!=0, loss_v = -lambda log|c|_v; sum_{p} loss = lambda h_infinity(c) by the product formula",
+        "rows": [
+          {
+            "c": 2,
+            "h_infinity_log_vector": {
+              "2": "1/1"
+            },
+            "loss_log_vector": {
+              "2": "1/1"
+            },
+            "prime_exponents": {
+              "2": 1
+            },
+            "sum_over_finite_primes_equals_h_inf": true
+          },
+          {
+            "c": 6,
+            "h_infinity_log_vector": {
+              "2": "1/1",
+              "3": "1/1"
+            },
+            "loss_log_vector": {
+              "2": "1/1",
+              "3": "1/1"
+            },
+            "prime_exponents": {
+              "2": 1,
+              "3": 1
+            },
+            "sum_over_finite_primes_equals_h_inf": true
+          },
+          {
+            "c": 12,
+            "h_infinity_log_vector": {
+              "2": "2/1",
+              "3": "1/1"
+            },
+            "loss_log_vector": {
+              "2": "2/1",
+              "3": "1/1"
+            },
+            "prime_exponents": {
+              "2": 2,
+              "3": 1
+            },
+            "sum_over_finite_primes_equals_h_inf": true
+          },
+          {
+            "c": 360,
+            "h_infinity_log_vector": {
+              "2": "3/1",
+              "3": "2/1",
+              "5": "1/1"
+            },
+            "loss_log_vector": {
+              "2": "3/1",
+              "3": "2/1",
+              "5": "1/1"
+            },
+            "prime_exponents": {
+              "2": 3,
+              "3": 2,
+              "5": 1
+            },
+            "sum_over_finite_primes_equals_h_inf": true
+          }
+        ],
+        "sign_convention_check": "at v|p with p^e || c, log|c|_v=-e log p so P_lambda(c)=-lambda e log p <= 0 = H(c) and loss=+lambda e log p"
+      },
+      "title": "Simultaneous adelic comparison",
+      "unverified_premises": [
+        "Theorem 1.3 statement is an unverified preprint claim; no independent check found",
+        "Lean docs 385 explicitly excludes the main result",
+        "sum over p finite primes inferred from text 'for each prime p' and scalar equality; no archimedean term in sum"
+      ]
+    }
+  },
+  "source_inconsistencies": [
+    {
+      "evidence": "adelic.pdf text p.6; adelic_main_tex lines 70-79 and 386-401; simadelic_main_tex cites Adelic [19, Theorem A.1]; PDF printed anchor nameddest=theorem.A.1 in adelic_main_tex line 1727.",
+      "id": "INC-1",
+      "ledger_claim": "Adelic comparison (Dec 11) LaTeX labels its main theorem 'Theorem 1.1'/'thm:Aprices'; Dec-14 cites as A.1.",
+      "primary_source_fact": "The Dec-11 PDF prints 'Theorem A.1 (Adelic comparison theorem for tensors)' on PDF p.6. Its LaTeX has \\label{thm:Aprices} and uses \\technicalsections with \\renewcommand{\\thesection}{\\Alph{section}}; no printed 'Theorem 1.1' exists in the Dec-11 source (only citations to other works' Theorem 1.1/1.13).",
+      "verdict": "ledger numbering typo/inconsistency; paper and Dec-14 citation are consistent (A.1)",
+      "where": "sources/round17_sources.md R17-S09 summary wording"
+    },
+    {
+      "evidence": "adelic.pdf p.1 'OpenAI December 9, 2026' and adelic_main_tex line 28 \\date{December 9, 2026}.",
+      "id": "INC-2",
+      "ledger_claim": "Adelic comparison Dec 11 2026 edition.",
+      "primary_source_fact": "Folder/release name is December-11-2026, but the PDF title page and LaTeX \\date print December 9, 2026. The ledger itself notes PDF dated Dec 9 for ATG and Adelic in the summary table but not in every row.",
+      "verdict": "minor edition-vs-document-date distinction; not mathematical",
+      "where": "sources/round17_sources.md version table / R17-S09"
+    },
+    {
+      "evidence": "lean_docs_379 fetched text; SpectralFlatLaw.lean and BookConstruction.lean directory listing/first lines.",
+      "id": "INC-3",
+      "ledger_claim": "379: infinite-dimensional Hilbert extension & spectral flats unformalized.",
+      "primary_source_fact": "The exact scope text of lean/docs/379.md states: 'Over every field, Lean constructs prices for tensors whose indices lie at sites in Euclidean space of any finite dimension. A bit shared by two sites costs their distance.' It then states the chart mean-width law and explicitly only that 'The paper's extension to infinite-dimensional real Hilbert spaces remains unformalized.' The words 'spectral flats unformalized' do not appear in 379.md. (The formal Lean tree contains many SpectralBooks modules, e.g. SpectralFlatLaw.lean, BookConstruction.lean.)",
+      "verdict": "scope clarification; not a paper error: the ledger summary overstates what 379.md says about spectral flats; quote docs text directly",
+      "where": "sources/round17_sources.md R17-S05 summary row"
+    },
+    {
+      "evidence": "ATG main.tex lines 311-330; exact spectrum certificates in euclid_tensor_certificates.",
+      "id": "INC-4",
+      "ledger_claim": "ATG compares diagonal Y and little-CW U; the text says 'Both tensors have rank d across every nontrivial cut'.",
+      "primary_source_fact": "That sentence is true for cut ranks only. Exact cut spectra differ for d!=3: Y has flat spectrum 1/d while U has normalized spectrum {1/3, 2/(3(d-1))}; at d=3 both are flat 1/3. ATG does not claim full labeled bipartition spectral equality. The Round-17 matched pair D_d vs U_d uses the weighted diagonal D_d.",
+      "verdict": "scope clarification; not a paper error",
+      "where": "ATG section 1.1 prose vs full bipartition spectra"
+    },
+    {
+      "evidence": "mm94.pdf p.1 and p.2.",
+      "id": "INC-5",
+      "ledger_claim": "Abstract says at least n^{9/4}/2 multiplication or division gates; Cor 1.2 says at least ceil(n^{9/4}/2).",
+      "primary_source_fact": "Abstract: 'needs at least n^{9/4}/2 multiplication or division gates'; Theorem 1.1 text: 'at least ceil(n^{9/4}/2)'; Corollary 1.2: 'at least ceil(n^{9/4}/2) nonscalar multiplication or division gates'. The abstract drops the ceiling and 'nonscalar' but is not a mathematical contradiction.",
+      "verdict": "minor rounding/qualifier wording difference; not mathematical",
+      "where": "MM94 abstract vs Corollary 1.2"
+    },
+    {
+      "evidence": "SpectralFlatLaw.lean lines 27-120.",
+      "id": "INC-6",
+      "ledger_claim": "Lean proves mean-width law on finite-dimensional convex Euclidean chart in CAT(0) space with jointly convex diagonal prices.",
+      "primary_source_fact": "The file's theorem flatDiagonalLaw_chart takes hjoint : JointlyConvexDiagonal hX as an explicit input hypothesis and derives the mean-width law under the chart isometry and triangle semiperimeter inputs. Thus the hypothesis is not proved in that file.",
+      "verdict": "matches docs/379 wording; important for scope honesty",
+      "where": "LinearAlgebra SpectralFlatLaw.lean vs docs/379 scope"
+    }
+  ],
+  "status_conventions": {
+    "conjectural": "conditional on unverified preprint theorem or open/underdetermined",
+    "independently reproduced": "re-derived from primary statements/definitions in this lane",
+    "numerically supported": "not used; no floating-point arithmetic in this lane",
+    "proved": "exact algebra/identity or explicit source-fact verified here",
+    "refuted": "explicit counterexample or refuted overclaim"
+  },
+  "test_command": "python3 -m pytest -q tests/test_round17_openai.py",
+  "theorem_map": [
+    {
+      "dependencies": [
+        "E_thm_6_1",
+        "E_thm_1_2",
+        "E_thm_5_3"
+      ],
+      "file": "build/intro.tex",
+      "hypotheses": [
+        "k is any field",
+        "K is any real Hilbert space"
+      ],
+      "id": "E_thm_1_1",
+      "latex_label": "thm:main",
+      "lean_scope": "docs/379: 'Over every field, Lean constructs prices for tensors whose indices lie at sites in Euclidean space of any finite dimension. A bit shared by two sites costs their distance.' 'The paper's extension to infinite-dimensional real Hilbert spaces remains unformalized.'",
+      "normalization": "W(S): mean width normalized so a segment has its own length and a singleton has width zero; equivalently sqrt(2*pi)*E max_{s in S}<g,s> for standard Gaussian g in span(S), and half the perimeter for a planar polygon (half perimeter of a triangle).",
+      "page_orig": 2,
+      "page_rev": 2,
+      "printed": "Theorem 1.1",
+      "proof_route": "Assembled after Theorem 6.1: existence of a compatible H on K is constructed by subnet compactness from homogeneous flat prices on flats R^N; the shared-label formula follows from Theorem 5.3 and diagonal scaling (hilbert.tex final paragraphs).",
+      "proof_status": "preprint theorem conditional on Theorem 1.2 and Part I",
+      "section": "1 (Introduction)",
+      "statement": "There is a compatible assignment H(T;x) to every tensor over k and every placement x=(x_1,...,x_r) of its indices in K such that: (1) a binary wire between u and v costs ||u-v|| and more generally H(Delta_S(q))=W(S) log_2 q for every nonempty finite S subset K and integer q>=1; (2) for each finite S subset K of positive diameter there is a spectral point F_S with H(T;x)=W(S) log_2 F_S(T) for every tensor placed in S (group indices at each site and add trivial one-dimensional factors at unused sites; enlarging S leaves H(T;x) unchanged); (3) for every nonzero T, H(T;x) depends on x only through the labeled distances ||x_i-x_j|| and H(T;t x)=t H(T;x) for t>=0.",
+      "title": "Euclidean prices"
+    },
+    {
+      "dependencies": [
+        "E_lem_7_1",
+        "E_thm_9_2",
+        "E_thm_10_1",
+        "E_prop_11_2",
+        "E_thm_12_1",
+        "E_thm_13_1",
+        "E_prop_14_1",
+        "E_thm_15_1",
+        "E_sec_16"
+      ],
+      "file": "build/intro.tex",
+      "hypotheses": [
+        "every field"
+      ],
+      "id": "E_thm_1_2",
+      "latex_label": "thm:flats",
+      "lean_scope": "docs/379 does not mention formalizing Parts II-III; it reports finite-dimensional Euclidean price construction over every field and states the infinite-dimensional Hilbert extension is unformalized.",
+      "normalization": "wire prices are Euclidean lengths; no additional scale freedom.",
+      "page_orig": 3,
+      "page_rev": 4,
+      "printed": "Theorem 1.2",
+      "proof_route": "Proof by contradiction in Parts II-III (sections 7-16): field transfer (Lemma 7.1) reduces failure to a finite field with largest flat dimension k>=1; cube exclusion; routing protocol (Theorem 9.2); logarithmic-width tagged permutations (Theorem 10.1); port graphs (Proposition 11.2); compressor (Theorem 12.1/13.1); exact descent (Proposition 14.1); amortized simulation (Theorem 15.1); diagonal argument on external wires (section 16).",
+      "proof_status": "unverified central preprint argument (~60 pages); no independent human check found in audited sources",
+      "section": "1.3 (Proof strategy)",
+      "statement": "Over every field there is a spectral flat of every positive finite dimension. A spectral flat of dimension d is a copy of R^d with compatible spectral prices whose binary wires cost Euclidean lengths.",
+      "title": "Existence of spectral flats"
+    },
+    {
+      "dependencies": [],
+      "file": "build/prices.tex",
+      "hypotheses": [
+        "fixed finite tensor format",
+        "bound H(U;x)<=B on a set A"
+      ],
+      "id": "E_lem_2_1",
+      "latex_label": "lem:spectral-closure / lem:border-test",
+      "lean_scope": "not located in docs/379 scope text",
+      "normalization": "none beyond fixed placement and finite format.",
+      "page_orig": 9,
+      "page_rev": 10,
+      "printed": "Lemma 2.1",
+      "proof_route": "Expand T^{tensor n} in monomials; apply the ordinary-sum bound (eq. 2.5) at fixed placement and divide by n.",
+      "proof_status": "proved in preprint (short proof, imported Cor 2.4 for geometric closure)",
+      "section": "2 (The calculus of prices)",
+      "statement": "In a fixed finite tensor format, if H(U;x)<=B for all nonzero U in a set A, the same bound holds at every nonzero point of its Zariski closure. For geometric closure take tensors and spectral point over an algebraically closed field [SpectralSublevels, Cor 2.4].",
+      "title": "Closure at a fixed placement"
+    },
+    {
+      "dependencies": [],
+      "file": "build/prices.tex",
+      "hypotheses": [
+        "X,Y nonzero on J",
+        "F(X)<F(Y) for every spectral point on J"
+      ],
+      "id": "E_lem_2_2",
+      "latex_label": "lem:spectral-comparison",
+      "lean_scope": "not located in docs/379 scope text",
+      "normalization": "restriction preorder; integer scaling K permitted.",
+      "page_orig": 10,
+      "page_rev": 11,
+      "printed": "Lemma 2.2",
+      "proof_route": "Strassen asymptotic spectral comparison: separate by a rational cone functional, take an extreme state, clear denominators.",
+      "proof_status": "proved in preprint (lengthy cone/separation proof; standard Strassen form)",
+      "section": "2 (The calculus of prices)",
+      "statement": "There is an integer K>=1 such that K Y^m >= X^m for every m>=1.",
+      "title": "Strict spectral comparison"
+    },
+    {
+      "dependencies": [
+        "E_lem_2_2"
+      ],
+      "file": "build/prices.tex",
+      "hypotheses": [
+        "k subset K"
+      ],
+      "id": "E_lem_2_3",
+      "latex_label": "lem:comparison",
+      "lean_scope": "not located in docs/379 scope text",
+      "normalization": "spectral points normalized F(1)=1, F(Delta_J(r))=r.",
+      "page_orig": 11,
+      "page_rev": 12,
+      "printed": "Lemma 2.3",
+      "proof_route": "Restriction of K-spectrum to k; strict comparison + specialisation to finite extensions.",
+      "proof_status": "proved in preprint",
+      "section": "2 (The calculus of prices)",
+      "statement": "For k subset K, the possible joint values of spectral points on any family of tensors defined over k are the same over the two fields.",
+      "title": "Field comparison / scalar extension"
+    },
+    {
+      "dependencies": [
+        "E_lem_2_2"
+      ],
+      "file": "build/prices.tex",
+      "hypotheses": [
+        "F spectral point on J over k",
+        "a!=b in J",
+        "lambda_a,lambda_b>=0 with lambda_a+lambda_b=d_F(a,b)"
+      ],
+      "id": "E_thm_3_1",
+      "latex_label": "thm:extension",
+      "lean_scope": "not located in docs/379 scope text",
+      "normalization": "d_F(a,b)=log_2 F(E_{ab}(2)).",
+      "page_orig": 11,
+      "page_rev": 12,
+      "printed": "Theorem 3.1",
+      "proof_route": "Generator targets, contraction upper bounds, strict spectral comparison, compactness.",
+      "proof_status": "proved in preprint",
+      "section": "3 (Geodesic extension)",
+      "statement": "(1) There is an extension F' by a new party p with d_{F'}(a,p)=lambda_a and d_{F'}(p,b)=lambda_b. (2) For integer widths w_i>=0, with g_F(w)=sup_{h>=1,T!=0} log_2 F(T)/h over local dimensions 2^{h w_i}, g_F(w)=min_{F' extends F} sum_i w_i d_{F'}(p,i).",
+      "title": "Exact extension"
+    },
+    {
+      "dependencies": [
+        "E_thm_3_1"
+      ],
+      "file": "build/prices.tex",
+      "hypotheses": [
+        "0<=u<=1",
+        "d(A,C)=u d(A,B)",
+        "d(C,B)=(1-u)d(A,B)"
+      ],
+      "id": "E_lem_3_2",
+      "latex_label": "lem:wire-one-index",
+      "lean_scope": "not located in docs/379 scope text",
+      "normalization": "external algebra identity D_j L_i + L_i D_j = delta_{ij} I over Z.",
+      "page_orig": 14,
+      "page_rev": 15,
+      "printed": "Lemma 3.2",
+      "proof_route": "Exterior algebra on Lambda^b k^Q with binomial ratio tuning; nth roots.",
+      "proof_status": "proved in preprint",
+      "section": "3 (Geodesic extension)",
+      "statement": "Every nonzero tensor with a marked index satisfies F(T_C)<=F(T_A)^{1-u} F(T_B)^u.",
+      "title": "One index"
+    },
+    {
+      "dependencies": [
+        "E_lem_3_2"
+      ],
+      "file": "build/prices.tex",
+      "hypotheses": [
+        "marked indices with distances t_i d_i,(1-t_i)d_i to a_i,b_i",
+        "probability law mu on endpoint choices with marginals t_i"
+      ],
+      "id": "E_prop_3_3",
+      "latex_label": "prop:joint-convexity",
+      "lean_scope": "SpectralFlatLaw.lean takes JointlyConvexDiagonal as a hypothesis supplied by the chart/geodesic input; docs/379 reports a chart mean-width law conditional on jointly convex diagonal prices in a CAT(0) space.",
+      "normalization": "prices normalized by the scale on the finite set of all positions.",
+      "page_orig": 14,
+      "page_rev": 15,
+      "printed": "Proposition 3.3",
+      "proof_route": "Iterate Lemma 3.2, then exterior-algebra decomposition halves difference ranges.",
+      "proof_status": "proved in preprint",
+      "section": "3 (Geodesic extension)",
+      "statement": "H(T;z) <= E_mu H(T;x).",
+      "title": "Joint convexity of placement"
+    },
+    {
+      "dependencies": [
+        "E_prop_3_3",
+        "E_thm_3_1",
+        "E_lem_3_2"
+      ],
+      "file": "build/prices.tex",
+      "hypotheses": [
+        "any spectral space"
+      ],
+      "id": "E_cor_3_4",
+      "latex_label": "cor:spectral-geodesic",
+      "lean_scope": "not located in docs/379 scope text",
+      "normalization": "same wire prices; embeddings preserve prices.",
+      "page_orig": 16,
+      "page_rev": 17,
+      "printed": "Corollary 3.4",
+      "proof_route": "Apply Prop 3.3 to endpoints; insert midpoints via Thm 3.1; completion.",
+      "proof_status": "proved in preprint",
+      "section": "3 (Geodesic extension)",
+      "statement": "Every spectral space embeds with prices unchanged into a complete uniquely geodesic spectral space; prices are convex along simultaneous geodesics; d([a,b]_t,[c,e]_t)<=(1-t)d(a,c)+t d(b,e).",
+      "title": "Geodesic extension"
+    },
+    {
+      "dependencies": [],
+      "file": "build/curvature.tex (+ crossing-appendix.tex proof)",
+      "hypotheses": [
+        "t,u>0",
+        "S=t^2+u^2",
+        "-S<delta<S",
+        "n asymptotic"
+      ],
+      "id": "E_thm_4_1",
+      "latex_label": "thm:crossing",
+      "lean_scope": "not located in docs/379 scope text",
+      "normalization": "rank exponents normalized by n; fields arbitrary since integral.",
+      "page_orig": 16,
+      "page_rev": 17,
+      "printed": "Theorem 4.1",
+      "proof_route": "crossing-appendix.tex: exterior algebra over Z, vertex operators, normal ordering identity, determinant C_IJ, Vandermonde unimodularity, free-fermion state count log_2 D(H)~c sqrt(H).",
+      "proof_status": "proof present in appendix; uses imported free-fermion/vertex-algebra background and crossing ideas of Anthropic/Khoruzhii; not independently verified",
+      "section": "4 (From crossing decompositions to nonpositive curvature)",
+      "statement": "There are integers d_X,d_Y with log_2 d_X=n t+o(n), log_2 d_Y=n u+o(n) such that E_{X+X-}(d_X)E_{Y+Y-}(d_Y)=T_++T_-, where on cuts X+Y+|X-Y- and X+Y-|X-Y+ the flattening ranks of T_+,T_- are at most 2^{n sqrt(S+delta)+o(n)} and 2^{n sqrt(S-delta)+o(n)}. The tensors and factorizations are over Z.",
+      "title": "Shifted crossing"
+    },
+    {
+      "dependencies": [
+        "E_thm_4_1"
+      ],
+      "file": "build/curvature.tex",
+      "hypotheses": [
+        "V real normed plane",
+        "each finite subset of a nonempty open set realized at some scale by a spectral wire metric over fixed field"
+      ],
+      "id": "E_lem_4_2",
+      "latex_label": "lem:norm",
+      "lean_scope": "not located in docs/379 scope text",
+      "normalization": "scale free; differentiation at smooth unit vectors; dual unit ball.",
+      "page_orig": 20,
+      "page_rev": 21,
+      "printed": "Lemma 4.2",
+      "proof_route": "Shifted crossing dual inequality; derivative convex hull; parallelogram law.",
+      "proof_status": "proved in preprint conditional on Theorem 4.1",
+      "section": "4.2 (Rigidity of normed planes)",
+      "statement": "The norm comes from an inner product.",
+      "title": "Norm rigidity"
+    },
+    {
+      "dependencies": [
+        "E_thm_4_1",
+        "E_lem_4_2",
+        "E_lem_4_4",
+        "E_cor_3_4"
+      ],
+      "file": "build/curvature.tex",
+      "hypotheses": [
+        "complete geodesic spectral space X"
+      ],
+      "id": "E_thm_4_3",
+      "latex_label": "thm:geometry",
+      "lean_scope": "docs/379 reports chart mean-width law in a CAT(0) space under assumed joint convexity; no claim of formalizing this crossing proof.",
+      "normalization": "CAT(0) squared midpoint inequality d(z,x)^2+d(z,y)^2 >= 2d(z,m)^2 + (1/2)d(x,y)^2 (Lemma 4.4).",
+      "page_orig": 21,
+      "page_rev": 22,
+      "printed": "Theorem 4.3",
+      "proof_route": "Norm rigidity on sectors; ultralimit rescaling; squared midpoint; Alexandrov midpoint criterion.",
+      "proof_status": "proved in preprint conditional on Theorem 4.1",
+      "section": "4.3 (Nonpositive curvature)",
+      "statement": "Every complete geodesic spectral space X is CAT(0). Every spectral space embeds with prices in such a Hadamard spectral space.",
+      "title": "Curvature"
+    },
+    {
+      "dependencies": [
+        "E_lem_4_2",
+        "E_cor_3_4"
+      ],
+      "file": "build/curvature.tex",
+      "hypotheses": [
+        "x,y,z in X complete geodesic spectral space",
+        "m midpoint of [x,y]"
+      ],
+      "id": "E_lem_4_4",
+      "latex_label": "lem:catzero",
+      "lean_scope": "not located in docs/379 scope text",
+      "normalization": "squared-distance inequality.",
+      "page_orig": 21,
+      "page_rev": 22,
+      "printed": "Lemma 4.4",
+      "proof_route": "Pointed ultralimit at m with rescaling; sector cosine inequality u+v<=0.",
+      "proof_status": "proved in preprint conditional on Theorem 4.1 (sector argument uses Lemma 4.2)",
+      "section": "4.3 (Nonpositive curvature)",
+      "statement": "d(z,x)^2+d(z,y)^2 >= 2 d(z,m)^2 + (1/2) d(x,y)^2; equality forces Euclidean sectors at m.",
+      "title": "Squared midpoint inequality"
+    },
+    {
+      "dependencies": [
+        "E_thm_4_3",
+        "E_cor_3_4"
+      ],
+      "file": "build/ew.tex",
+      "hypotheses": [
+        "spectral flat"
+      ],
+      "id": "E_lem_5_1",
+      "latex_label": "lem:homogenization",
+      "lean_scope": "not located in docs/379 scope text",
+      "normalization": "same wire distances; binary diagonal price lies in [diameter, tree length].",
+      "page_orig": 23,
+      "page_rev": 24,
+      "printed": "Lemma 5.1",
+      "proof_route": "Embed in CAT(0) extension; convexity; translation invariance; limit H(T;tx)/t as t->inf; compactness.",
+      "proof_status": "proved in preprint conditional on Theorem 4.3",
+      "section": "5 (The cost of sharing a label on a Euclidean flat)",
+      "statement": "Every spectral flat admits a compatible price system with the same wire distances in which every nonzero tensor price is translation invariant, jointly convex in leg positions, and positively homogeneous under dilation.",
+      "title": "Homogeneous flat prices"
+    },
+    {
+      "dependencies": [
+        "E_lem_2_1",
+        "E_lem_2_3"
+      ],
+      "file": "build/ew.tex",
+      "hypotheses": [
+        "I finite nonempty set of sites",
+        "T carries same q-valued basis label at each site of I",
+        "z not in I",
+        "T' appends a copy at z"
+      ],
+      "id": "E_prop_5_2",
+      "latex_label": "lem:submod",
+      "lean_scope": "docs/379 reports Lean uses intersecting submodularity to prove the chart mean-width law; Proposition itself is not stated in docs/379.",
+      "normalization": "delta(S)=H(Delta_S(2)); base-2 logs.",
+      "page_orig": 24,
+      "page_rev": 25,
+      "printed": "Proposition 5.2",
+      "proof_route": "Coefficient extraction/interpolation with L=2r(q-1)+1; impose g=h+sum_{j>=2} v_j-(r-1)v_1; two Laurent degenerations; closure Lemma 2.1; tensor powers m->inf.",
+      "proof_status": "proved in preprint",
+      "section": "5.1 (The incremental cost of a common label)",
+      "statement": "H(T') <= H(T) + (delta(I union {z}) - delta(I)) log_2 q. In particular delta is intersecting-submodular: delta(A union B)+delta(A intersect B)<=delta(A)+delta(B) when A intersect B != empty.",
+      "title": "Copying a common label"
+    },
+    {
+      "dependencies": [
+        "E_lem_5_1",
+        "E_prop_5_2",
+        "E_lem_5_4",
+        "E_cor_3_4",
+        "E_lem_2_3"
+      ],
+      "file": "build/ew.tex",
+      "hypotheses": [
+        "R^D embeds isometrically in a spectral space",
+        "V nonempty finite subset of R^D"
+      ],
+      "id": "E_thm_5_3",
+      "latex_label": "thm:flatlaw",
+      "lean_scope": "docs/379: Lean proves normalized-mean-width law on a finite-dimensional convex Euclidean chart in a CAT(0) space with jointly convex diagonal prices; for three sites half perimeter. SpectralFlatLaw.lean makes JointlyConvexDiagonal an explicit hypothesis. Infinite-dimensional Hilbert extension unformalized.",
+      "normalization": "W(K)=sqrt(2*pi)*E s_K(G)=int_{S^{D-1}} s_K(u) d sigma_D(u), normalized so a segment has its length; for a planar polygon W=perimeter/2.",
+      "page_orig": 25,
+      "page_rev": 26,
+      "printed": "Theorem 5.3",
+      "proof_route": "(i) extra leg inside hull leaves delta unchanged; (ii) homogeneous case Minkowski subadditivity; (iii) segment additivity by submodular telescoping; (iv) triangle half-perimeter upper via 3-AP wire extraction and lower via T+(-T) edge segments; (v) triangle support density Lemma 5.4 + Hausdorff Lipschitz; (vi) transfer to original price via monotone quotient delta(tK)/t and both endpoint limits.",
+      "proof_status": "proved in preprint conditional on Part I and flat existence; no gap found in the flat-law argument itself; independent verification absent",
+      "section": "5.2 (Mean width on Euclidean flats)",
+      "statement": "The price of the binary diagonal on V is delta(V)=W(V). Consequently the price of a common q-valued label on V is (log_2 q) W(V).",
+      "title": "Mean width of a shared label"
+    },
+    {
+      "dependencies": [],
+      "file": "build/ew.tex",
+      "hypotheses": [
+        "finite signed measure mu on S^{D-1} annihilating all triangle support functions"
+      ],
+      "id": "E_lem_5_4",
+      "latex_label": "lem:triangle-density",
+      "lean_scope": "not located in docs/379 scope text",
+      "normalization": "triangle = conv(0,v,hw); bounded difference quotient; Gaussian b(a)=E|G_1+a|.",
+      "page_orig": 26,
+      "page_rev": 27,
+      "printed": "Lemma 5.4",
+      "proof_route": "Difference quotients -> |<w,u>| on hemispheres; b even derivatives at 0; oddness; Riesz/Hahn-Banach.",
+      "proof_status": "proved in preprint (analytic density proof; standard Riesz/Hahn-Banach)",
+      "section": "5.2 (Mean width on Euclidean flats)",
+      "statement": "Support functions of triangles (including degenerate) span a uniformly dense subspace of C(S^{D-1}).",
+      "title": "Approximation by triangle support functions"
+    },
+    {
+      "dependencies": [
+        "E_thm_1_2",
+        "E_lem_5_1",
+        "E_thm_5_3",
+        "E_lem_2_1"
+      ],
+      "file": "build/hilbert.tex",
+      "hypotheses": [
+        "F field over which there is a spectral flat in every finite dimension",
+        "K real Hilbert space"
+      ],
+      "id": "E_thm_6_1",
+      "latex_label": "thm:hilbert",
+      "lean_scope": "docs/379: infinite-dimensional real Hilbert extension remains unformalized.",
+      "normalization": "same Euclidean wire distances; homogeneous degree one.",
+      "page_orig": 27,
+      "page_rev": 28,
+      "printed": "Theorem 6.1",
+      "proof_route": "Homogeneous flat prices from Lemma 5.1; Gaussian N x m matrices, dimension-independent variance bound, polar factor J; subnet over finites (E, comparisons, q); Tychonoff compactness; spectral point on each finite S from Theorem 5.3 and closedness of spectrum.",
+      "proof_status": "proved in preprint conditional on Theorem 1.2; non-constructive subnet/choice construction; does not prove uniqueness",
+      "section": "6 (Isometry-invariant prices on Hilbert space)",
+      "statement": "There is a compatible spectral price system on K over F whose binary wire distance is the Hilbert distance. For every nonzero finite T, H(T;x) is jointly convex in x and depends only on labeled distances ||x_i-x_j||; H(T;tx)=t H(T;x) for t>=0.",
+      "title": "Isometry-invariant spectral prices"
+    },
+    {
+      "dependencies": [
+        "E_thm_4_1",
+        "E_thm_1_2",
+        "E_lem_2_1"
+      ],
+      "file": "build/hilbert.tex",
+      "hypotheses": [
+        "t,u>0",
+        "wire dimensions from Theorem 4.1 at delta=0",
+        "over every field"
+      ],
+      "id": "E_cor_6_2",
+      "latex_label": "cor:crossing-sharp",
+      "lean_scope": "not located in docs/379 scope text",
+      "normalization": "R_n least R for two-cut sum of flattening-rank R tensors.",
+      "page_orig": 29,
+      "page_rev": 30,
+      "printed": "Corollary 6.2",
+      "proof_route": "Theorem 4.1 upper; spectral Euclidean plane lower via centers \u00b1epsilon z_\u00b1 and price bound.",
+      "proof_status": "proved in preprint conditional on Theorem 1.2/4.1",
+      "section": "6.1 (Sharpness of the crossing decomposition)",
+      "statement": "lim_{n->inf} log_2 R_n/n = sqrt(t^2+u^2), also over algebraic closure in Zariski closure.",
+      "title": "Sharp common crossing exponent"
+    },
+    {
+      "dependencies": [
+        "E_lem_2_3"
+      ],
+      "file": "build/ports.tex",
+      "hypotheses": [
+        "a>=1",
+        "spectral a-flats exist over every finite prime field"
+      ],
+      "id": "E_lem_7_1",
+      "latex_label": "lem:field-transfer",
+      "lean_scope": "not located in docs/379 scope text",
+      "normalization": "wire lengths.",
+      "page_orig": 29,
+      "page_rev": 31,
+      "printed": "Lemma 7.1",
+      "proof_route": "Extend scalars from prime field by Lemma 2.3.",
+      "proof_status": "proved in preprint",
+      "section": "7 (Field transfer and cube exclusion)",
+      "statement": "Then spectral a-flats exist over every field.",
+      "title": "Field transfer"
+    },
+    {
+      "dependencies": [],
+      "file": "build/protocol.tex",
+      "hypotheses": [
+        "finite field F whose largest spectral flat has dimension k",
+        "real A>1 and parameters of Definition 9.1"
+      ],
+      "id": "E_thm_9_2",
+      "latex_label": "thm:protocol",
+      "lean_scope": "not located in docs/379 scope text",
+      "normalization": "logarithmic payload width / scale parameters.",
+      "page_orig": 32,
+      "page_rev": 34,
+      "printed": "Theorem 9.2",
+      "proof_route": "Local distance tests; activation purchases; adaptive probing (Prop 9.3); subdivision/scans.",
+      "proof_status": "unverified preprint argument (one link of Theorem 1.2)",
+      "section": "9 (Routing protocols from local spectral prices)",
+      "statement": "Routing protocol with the prescribed budget under maximal flat dimension k.",
+      "title": "Routing under a maximal flat dimension"
+    },
+    {
+      "dependencies": [
+        "E_thm_9_2"
+      ],
+      "file": "build/width.tex",
+      "hypotheses": [
+        "conclusion of Theorem 9.2",
+        "r>0",
+        "sufficiently large h"
+      ],
+      "id": "E_thm_10_1",
+      "latex_label": "thm:cheaptag",
+      "lean_scope": "not located in docs/379 scope text",
+      "normalization": "gap measured at fixed placements; payload width h.",
+      "page_orig": 46,
+      "page_rev": 48,
+      "printed": "Theorem 10.1",
+      "proof_route": "Compaction with slack; amplification; packing wide records; shorter calls; induction.",
+      "proof_status": "unverified preprint argument (one link of Theorem 1.2)",
+      "section": "10 (Approximate tagged permutations at logarithmic width)",
+      "statement": "There is C such that tagged permutations on 2^h records with h-bit payload have trivalent network size O(2^h h^{1+epsilon}).",
+      "title": "Approximation at logarithmic payload width"
+    },
+    {
+      "dependencies": [
+        "E_thm_4_3"
+      ],
+      "file": "build/compressor.tex",
+      "hypotheses": [
+        "finite field F has largest spectral flat dimension k"
+      ],
+      "id": "E_prop_11_2",
+      "latex_label": "prop:ports",
+      "lean_scope": "not located in docs/379 scope text",
+      "normalization": "uniform bounds in the finite field and k.",
+      "page_orig": 54,
+      "page_rev": 56,
+      "printed": "Proposition 11.2",
+      "proof_route": "Nonlinear spectral calculus / barycentric extension; cube exclusion.",
+      "proof_status": "unverified preprint argument (imports nonlinear spectral calculus)",
+      "section": "11 (Port graphs from cube exclusion)",
+      "statement": "F has ports (family of regular symmetric multigraphs with bounded degree/control).",
+      "title": "Port graphs from cube exclusion"
+    },
+    {
+      "dependencies": [],
+      "file": "build/compressor.tex",
+      "hypotheses": [
+        "motif bound on squared wire-distance comparisons",
+        "field with ports"
+      ],
+      "id": "E_thm_12_1",
+      "latex_label": "thm:conversion",
+      "lean_scope": "not located in docs/379 scope text",
+      "normalization": "squared distances; bounded-degree motif.",
+      "page_orig": 58,
+      "page_rev": 60,
+      "printed": "Theorem 12.1",
+      "proof_route": "Algebriac expansion of left/right half-wire indices; sums of squares.",
+      "proof_status": "unverified preprint argument",
+      "section": "12 (Fixed wire identities from metric inequalities)",
+      "statement": "A fixed wire configuration converts squared-distance estimates into wire-width bounds.",
+      "title": "Conversion of a fixed motif"
+    },
+    {
+      "dependencies": [
+        "E_thm_12_1",
+        "E_prop_11_2"
+      ],
+      "file": "build/compressor.tex",
+      "hypotheses": [
+        "ports over F",
+        "no spectral (k+1)-flat"
+      ],
+      "id": "E_thm_13_1",
+      "latex_label": "thm:compressor",
+      "lean_scope": "not located in docs/379 scope text",
+      "normalization": "energy/square-root estimates; degree restoration.",
+      "page_orig": 62,
+      "page_rev": 64,
+      "printed": "Theorem 13.1",
+      "proof_route": "Energy estimate; bounded degree refresh; iteration.",
+      "proof_status": "unverified preprint argument",
+      "section": "13 (Compression of a wire network)",
+      "statement": "Exact expansion of a wire network with controlled wire bits and cost.",
+      "title": "Iterated compression"
+    },
+    {
+      "dependencies": [
+        "E_thm_13_1"
+      ],
+      "file": "build/exact.tex",
+      "hypotheses": [
+        "finite field with ports",
+        "no spectral (k+1)-flat"
+      ],
+      "id": "E_prop_14_1",
+      "latex_label": "prop:oracle-descent",
+      "lean_scope": "not located in docs/379 scope text",
+      "normalization": "length lifting and compressed expansion.",
+      "page_orig": 70,
+      "page_rev": 72,
+      "printed": "Proposition 14.1",
+      "proof_route": "Theorem 13.1 plus exact tagged-permutation gate use.",
+      "proof_status": "unverified preprint argument",
+      "section": "14 (Exact descent with tagged-permutation gates)",
+      "statement": "Descent step reducing exact network size per copy using tagged-permutation gates.",
+      "title": "Descent with tagged-permutation gates"
+    },
+    {
+      "dependencies": [
+        "E_prop_14_1",
+        "E_thm_10_1"
+      ],
+      "file": "build/descent.tex",
+      "hypotheses": [
+        "finite field F with largest spectral flat dimension k",
+        "tick size <=V=2^w and at most V/w^{A'} pins",
+        "fixed sufficiently large integer A"
+      ],
+      "id": "E_thm_15_1",
+      "latex_label": "thm:collapse",
+      "lean_scope": "not located in docs/379 scope text",
+      "normalization": "pointwise gap in pins; asymptotic envelopes uniform in tick.",
+      "page_orig": 73,
+      "page_rev": 75,
+      "printed": "Theorem 15.1",
+      "proof_route": "Iterated descent, grid pricing, lens estimate, trace distribution.",
+      "proof_status": "unverified preprint argument",
+      "section": "15 (From tagged permutations to amortized simulation)",
+      "statement": "There is a trivalent network of size at most q V/w^A approximating q copies of the tick, q<=V^{o(1)}, with gap at least V^{1-o(1)} pointwise in separate pins; A'>=A.",
+      "title": "Amortized simulation"
+    },
+    {
+      "dependencies": [
+        "E_thm_15_1"
+      ],
+      "file": "build/diagonal.tex",
+      "hypotheses": [
+        "assume largest flat dimension k over finite field F",
+        "Theorems 9.2-15.1"
+      ],
+      "id": "E_sec_16",
+      "latex_label": "sec:diagonal",
+      "lean_scope": "not located in docs/379 scope text",
+      "normalization": "price deficit at external wires; diagonal trace distribution.",
+      "page_orig": 77,
+      "page_rev": 78,
+      "printed": "Section 16 (no numbered theorem)",
+      "proof_route": "Exact grid, accelerated evaluator, trace distribution, contradiction I=C+(...).",
+      "proof_status": "unverified preprint argument; section 16 is the final step of Theorem 1.2's contradiction proof",
+      "section": "16",
+      "statement": "Programs the exact contraction returning Zhat+I and derives a price contradiction, completing the proof of Theorem 1.2.",
+      "title": "A diagonal argument on the external wires"
+    },
+    {
+      "dependencies": [],
+      "file": "mm94.pdf",
+      "hypotheses": [
+        "omega_k < 9/4",
+        "eta>0"
+      ],
+      "id": "M_thm_2_1",
+      "latex_label": "thm:compression",
+      "lean_scope": "not located in docs/107 scope text",
+      "normalization": "per-copy saving; logarithmic charge per exterior bit.",
+      "page_rev": 7,
+      "printed": "Theorem 2.1",
+      "proof_route": "Sections 5-27 compression machinery.",
+      "proof_status": "unverified preprint argument",
+      "section": "2 (The obstruction from list distinctness)",
+      "statement": "A strict matrix-multiplication saving compresses tensor powers by a logarithmic saving per copy with controlled exterior-bit charge.",
+      "title": "Compression of tensor powers"
+    },
+    {
+      "dependencies": [],
+      "file": "mm94.pdf",
+      "hypotheses": [
+        "finite field k",
+        "t lists of 2^w words of length 2w bits",
+        "1<=t<=2^w",
+        "large w"
+      ],
+      "id": "M_thm_2_2",
+      "latex_label": "thm:listvolume",
+      "lean_scope": "not located in docs/107 scope text",
+      "normalization": "volume per input bit; exact zero-one answer at every exterior setting.",
+      "page_rev": 7,
+      "printed": "Theorem 2.2",
+      "proof_route": "Counting/list-distinctness bound and routing/compression lemmas.",
+      "proof_status": "unverified preprint argument",
+      "section": "2 (The obstruction from list distinctness)",
+      "statement": "There is sigma>0 depending only on k such that any trivalent tensor network for the product of list-distinctness answers has volume per input bit exceeding w^sigma.",
+      "title": "Volume of list distinctness"
+    },
+    {
+      "dependencies": [
+        "M_thm_2_1",
+        "M_thm_2_2"
+      ],
+      "file": "mm94.pdf",
+      "hypotheses": [
+        "finite field k"
+      ],
+      "id": "M_prop_2_3",
+      "latex_label": "prop:finite",
+      "lean_scope": "not located in docs/107 scope text",
+      "normalization": "formal arithmetic circuit exponent over finite field.",
+      "page_rev": 8,
+      "printed": "Proposition 2.3",
+      "proof_route": "Theorems 2.1 and 2.2 contradiction.",
+      "proof_status": "unverified preprint argument",
+      "section": "2 (The obstruction from list distinctness)",
+      "statement": "omega_k >= 9/4.",
+      "title": "Lower bound over finite fields"
+    },
+    {
+      "dependencies": [
+        "M_thm_2_1",
+        "M_thm_2_2",
+        "M_prop_2_3",
+        "M_lem_2_5"
+      ],
+      "file": "mm94.pdf / build/intro.tex",
+      "hypotheses": [
+        "F any field",
+        "formal arithmetic circuits with add/sub/mul/div by nonzero rational functions; rational-function identity outputs"
+      ],
+      "id": "M_thm_1_1",
+      "latex_label": "thm:square",
+      "lean_scope": "docs/107: exact square exponent omega(F;1,1,1)=9/4, dual alpha=1/2, rectangular formula, division-free model; docs/379: pointwise lower bound ceil(n^{9/4}/2) remains unformalized; Comparator MatrixExponent.lean targets end in sorry.",
+      "normalization": "omega_F=inf{s: two n x n matrices multiply in O_{F,s}(n^s)}.",
+      "page_rev": 1,
+      "printed": "Theorem 1.1",
+      "proof_route": "Contradiction assuming omega_F<9/4; compression Theorem 2.1 + list-distinctness lower bound Theorem 2.2; field specialization Lemma 2.5.",
+      "proof_status": "unverified preprint lower-bound prose proof; no independent human check found; Lean formal statement separately reported certified by Toledo",
+      "section": "1 (The exponent of matrix multiplication)",
+      "statement": "omega_F = 9/4.",
+      "title": "The exponent of matrix multiplication"
+    },
+    {
+      "dependencies": [],
+      "file": "mm94.pdf",
+      "hypotheses": [
+        "omega_F < 9/4 over a field F"
+      ],
+      "id": "M_lem_2_5",
+      "latex_label": "lem:specialization",
+      "lean_scope": "not located in docs/107 scope text",
+      "normalization": "formal circuit specialization to finite field.",
+      "page_rev": 9,
+      "printed": "Lemma 2.5",
+      "proof_route": "Specialize coefficients and clear denominators.",
+      "proof_status": "proved in preprint (short specialization argument)",
+      "section": "2 (The obstruction from list distinctness)",
+      "statement": "Then omega_k < 9/4 over some finite field (subfield of F).",
+      "title": "Finite specialization"
+    },
+    {
+      "dependencies": [
+        "M_thm_1_1"
+      ],
+      "file": "mm94.pdf",
+      "hypotheses": [
+        "n>=2",
+        "every field F"
+      ],
+      "id": "M_cor_1_2",
+      "latex_label": "cor:tight",
+      "lean_scope": "docs/379: pointwise ceil(n^{9/4}/2) bound remains unformalized.",
+      "normalization": "T_n=sum_{i,j,k} e_{ij} tensor e_{jk} tensor e_{ki}; border rank over algebraic closure.",
+      "page_rev": 2,
+      "printed": "Corollary 1.2",
+      "proof_route": "From Theorem 1.1 and Lemma 2.5 recursion/padding.",
+      "proof_status": "unverified preprint consequence of Theorem 1.1",
+      "section": "1.1 (Rank at each matrix size)",
+      "statement": "Geometric border rank of T_n is at least n^{9/4}; asymptotic rank equals n^{9/4}; every formal arithmetic circuit has at least ceil(n^{9/4}/2) nonscalar multiplication or division gates.",
+      "title": "Geometric border rank and asymptotic rank at each size"
+    },
+    {
+      "dependencies": [
+        "M_cor_1_2"
+      ],
+      "file": "mm94.pdf",
+      "hypotheses": [
+        "positive integers a,b,c",
+        "every field F"
+      ],
+      "id": "M_cor_1_3",
+      "latex_label": "cor:rectangular",
+      "lean_scope": "docs/107 states rectangular formula in Lean; mathcommunity caveat applies.",
+      "normalization": "alpha_F=sup{beta>=0: multiplying n x floor(n^beta) by floor(n^beta) x n has exponent 2 in n}.",
+      "page_rev": 2,
+      "printed": "Corollary 1.3",
+      "proof_route": "One-factor flattening ranks plus cube of rectangular tensor equals square.",
+      "proof_status": "unverified preprint consequence",
+      "section": "1.1 (Rank at each matrix size)",
+      "statement": "Border and asymptotic rank of T_{a,b,c} over F are at least max{ab,bc,ca,(abc)^{3/4}}; 1/2<=alpha_F<=2/3.",
+      "title": "Rectangular matrix multiplication"
+    },
+    {
+      "dependencies": [],
+      "file": "mm94.pdf",
+      "hypotheses": [
+        "algebraically closed field",
+        "three sites pairwise distances a_i+a_j with a_i>=0",
+        "common-label rate D(a)"
+      ],
+      "id": "M_prop_8_1",
+      "latex_label": "prop:tripod",
+      "lean_scope": "not located in docs/107 scope text",
+      "normalization": "D(a)=price per bit on pairwise distances a_i+a_j; D(1,1,1)=8/3 is obtained inside Theorem 7.1 proof, not as unconditional equality.",
+      "page_rev": 30,
+      "printed": "Proposition 8.1",
+      "proof_route": "Sections 9-11: polynomial multiplication profile; contact; radial contraction; equality propagation.",
+      "proof_status": "first inequality proved in preprint (sections 9-11); equality D(1,1,1)=8/3 used inside Theorem 7.1 under omega_F<9/4 contradiction",
+      "section": "8 (A lower bound from the price of a shared label)",
+      "statement": "D(a) >= D_*(a) := a_1+a_2+a_3 - (a_1^{-1}+a_2^{-1}+a_3^{-1})^{-1} (reciprocal term zero if any a_i=0). If three infinite rays form a metric tripod with homogeneous prices and D(a)-D_*(a) vanishes at one positive triple, it vanishes at every positive triple.",
+      "title": "Tripod principle"
+    },
+    {
+      "dependencies": [
+        "M_prop_8_1"
+      ],
+      "file": "mm94.pdf",
+      "hypotheses": [
+        "such a moving family exists over F"
+      ],
+      "id": "M_thm_7_1",
+      "latex_label": "thm:motion",
+      "lean_scope": "not located in docs/107 scope text",
+      "normalization": "rank lower bound n^{9/4}; tripod price D(1,1,1)=8/3 used in proof.",
+      "page_rev": 25,
+      "printed": "Theorem 7.1",
+      "proof_route": "Valuation threshold, CAT(0) spectral extension, tripod equality, three-wire price comparison.",
+      "proof_status": "unverified preprint argument",
+      "section": "7 (A moving family forces a lower bound of 9/4)",
+      "statement": "Square matrix multiplication over F has exact rank at least n^{9/4} for each side n.",
+      "title": "Rigidity of analytic motion"
+    },
+    {
+      "dependencies": [],
+      "file": "mm94.pdf",
+      "hypotheses": [
+        "omega_F < 9/4",
+        "polynomial tensor families U_1,...,U_a on F^d with common base and openings"
+      ],
+      "id": "M_thm_12_1",
+      "latex_label": "thm:sync",
+      "lean_scope": "not located in docs/107 scope text",
+      "normalization": "generic price beta_H^{gen}; leg grouping at openings; closures may couple factors.",
+      "page_rev": 44,
+      "printed": "Theorem 12.1",
+      "proof_route": "Gauss lift, valued price, specialization, submean inequality; not line-by-line verified here.",
+      "proof_status": "unverified preprint argument (used in 9/4 contradiction chain)",
+      "section": "12 (Synchronization of tensor parameters)",
+      "statement": "The generic assisted cost of the product tensor with independent parameters equals the diagonal-parameter generic assisted cost.",
+      "title": "Synchronization"
+    },
+    {
+      "dependencies": [
+        "A_thm_2_1",
+        "A_thm_4_2",
+        "A_thm_5_8"
+      ],
+      "file": "atg.pdf / build/main.tex",
+      "hypotheses": [
+        "complex tensors at nonempty finite sets S in Euclidean plane",
+        "compatible ordinary spectral functionals H with H(D_I(d))=Delta(I) log d",
+        "decomposition Y=Z+G+L with Z in 2^{-b}Z, G in 2^q Z, alpha=log(1+3||L||_F/||Y||_F), beta=b/(b+q), alpha+beta<1"
+      ],
+      "id": "A_thm_1_1",
+      "latex_label": "thm:geometric-cost",
+      "lean_scope": "docs/382: Comparator statements do not cover the papers' general tensor bounds.",
+      "normalization": "Delta(I)=half perimeter of convex hull; D_Y counts all entries of Y including zeros; base-2 logs.",
+      "page_rev": 2,
+      "printed": "Theorem 1.1",
+      "proof_route": "Section 8 two-error bound + modular spectral plane Theorem 5.8 + flat law Theorem 4.2 + Proposition 3.1 scalar extension; compactness.",
+      "proof_status": "unverified preprint theorem; cites Euclidean Theorems 1.1 and 5.3; Lean docs 382 excludes general tensor bounds",
+      "section": "1 (Introduction)",
+      "statement": "There exist compatible ordinary spectral functionals H on complex tensors in the plane with H(D_I(d))=Delta(I) log d; for Delta(S)>0, H=Delta(S) log phi_S. With P the pointwise supremum over all such systems, (1-alpha-beta)(P(Y)-P(Z)) <= (alpha+beta) diam(S) log D_Y + Delta(S) log 3.",
+      "title": "Planar spectral functionals and the two-error bound"
+    },
+    {
+      "dependencies": [
+        "A_thm_1_1"
+      ],
+      "file": "atg.pdf / build/main.tex",
+      "hypotheses": [
+        "fixed product Y of shared indices",
+        "Y^{tensor n}=Z_n+G_n+L_n with b_n/q_n->0 and ||L_n||_F/||Y||_F^n->0",
+        "Z_n sum of 2^{o(n)} restrictions of wire products on S for second assertion"
+      ],
+      "id": "A_cor_1_2",
+      "latex_label": "cor:no-saving",
+      "lean_scope": "docs/382 excludes general tensor bounds.",
+      "normalization": "w(Y)=sum_nu Delta(I_nu) log d_nu.",
+      "page_rev": 3,
+      "printed": "Corollary 1.2",
+      "proof_route": "Divide two-error estimate by n; ordinary-sum bound on direct sum of summands.",
+      "proof_status": "unverified preprint consequence",
+      "section": "1 (Introduction)",
+      "statement": "liminf_n P(Z_n)/n >= w(Y); if Z_n is a sum of 2^{o(n)} tensor restrictions of products of wires on S, the largest weighted wire length is at least n w(Y)-o(n).",
+      "title": "Lower bound per copy"
+    },
+    {
+      "dependencies": [],
+      "file": "atg.pdf / build/main.tex",
+      "hypotheses": [
+        "Y product of shared indices",
+        "Y=Z+G+E, Z in 2^{-b}Z, G in 2^q Z, ||E||_F<=epsilon||Y||_F, 0<=epsilon<1",
+        "fixed cut, r=rank of flattening of Y",
+        "integers b>=0,q>=1"
+      ],
+      "id": "A_thm_2_1",
+      "latex_label": "thm:robust-cut-rank",
+      "lean_scope": "docs/382 excludes general tensor bounds.",
+      "normalization": "Frobenius norm relative error; entrywise denominators 2^b, divisibility 2^q.",
+      "page_rev": 6,
+      "printed": "Theorem 2.1",
+      "proof_route": "Identity blocks; singular values; multilinearity in rows; lower divisibility bound vs upper norm bound.",
+      "proof_status": "proved in preprint (short linear-algebra proof)",
+      "section": "2 (A rank bound with two errors)",
+      "statement": "Rank R of flattening of Z satisfies R >= (1-epsilon^2) r (q - log_2(1+epsilon/sqrt(1-epsilon^2)))/(q+b).",
+      "title": "Rank under a norm error and a divisible error"
+    },
+    {
+      "dependencies": [],
+      "file": "atg.pdf / build/main.tex",
+      "hypotheses": [
+        "convex subset of R^D embeds isometrically in a spectral space"
+      ],
+      "id": "A_thm_4_2",
+      "latex_label": "spatial:thm:flatlaw",
+      "lean_scope": "docs/382 excludes general tensor bounds; docs/379 chart formalization separate.",
+      "normalization": "normalized mean width as in Euclidean paper.",
+      "page_rev": 10,
+      "printed": "Theorem 4.2",
+      "proof_route": "AT-local reconstruction following Euclidean flat law architecture.",
+      "proof_status": "proved in preprint conditional on spectral geometry inputs; not independently verified",
+      "section": "4 (Copying an index within a Euclidean region)",
+      "statement": "Price of binary diagonal on finite V in the region equals half perimeter/mean width W(V).",
+      "title": "Flat diagonal law"
+    },
+    {
+      "dependencies": [
+        "A_thm_2_1"
+      ],
+      "file": "atg.pdf / build/main.tex",
+      "hypotheses": [
+        "every positive integer d"
+      ],
+      "id": "A_thm_5_8",
+      "latex_label": "modular:thm:flat",
+      "lean_scope": "docs/382 excludes general tensor bounds.",
+      "normalization": "modular dyadic comparison; flat scale normalization.",
+      "page_rev": 16,
+      "printed": "Theorem 5.8",
+      "proof_route": "Sections 9-15: modular induction on dimension, compression, permutation routing, descent.",
+      "proof_status": "unverified preprint argument (~50 pages); cited selector check from Euclidean paper",
+      "section": "5 (Modular comparison and Euclidean flats)",
+      "statement": "There is a modular spectral flat of dimension d, and no modular (d+1)-flat over finite fields under cube exclusion machinery.",
+      "title": "Euclidean flats for modular comparison"
+    },
+    {
+      "dependencies": [],
+      "file": "adelic.pdf / build/main.tex",
+      "hypotheses": [
+        "K totally imaginary number field",
+        "fixed lambda>0; at each place v distribution on tensor functionals P_v over K_v",
+        "means are over P_v in the support; weights n_v=[K_v:Q_{v0}]/[K:Q]"
+      ],
+      "id": "D_thm_A_1",
+      "latex_label": "thm:Aprices",
+      "lean_scope": "docs/382: Comparator statements do not cover adelic comparison of Hodge filtrations.",
+      "normalization": "W(S)=sqrt(2*pi) E max_{x in S}<x,g> normalized to give a segment its length; soft_w(a_j)=w log sum_j e^{a_j/w}; F_v Euclidean norm at infinity, max norm at finite places; natural log base e.",
+      "page_rev": 6,
+      "printed": "Theorem A.1",
+      "proof_route": "Sections A1-A10: product inequality, bounded-block spectral comparison, height estimate, square amplification, trace, envelope of local functionals, product inequality, continuity/plurisubharmonicity, Frobenius bridge.",
+      "proof_status": "unverified preprint theorem; no independent check; Lean docs 382 excludes adelic Hodge comparison",
+      "section": "A (Arithmetic tensor geometry and the adelic comparison theorem)",
+      "statement": "There is a geometric tensor functional H on placed tensors over K, and for each lambda>0 at each place v a translation-invariant Borel probability distribution on P_v, with: (1) H scalar-invariant, homogeneous degree one under plane dilation, multiplicative, restriction-monotone, direct-sum rule soft_{W(S)}; (2) P_v multiplicative, scalar value lambda log|c|_v, contraction monotone, direct-sum rule soft_{W(S)+lambda/2} at infinity and soft_{W(S)} at finite places; (3) P_v(T)<=H(T)+lambda log F_v(T) throughout support and sum_v n_v(E P_v(T)-H(T))>=0; (4) uniform increase transfer.",
+      "title": "Adelic comparison theorem for tensors"
+    },
+    {
+      "dependencies": [
+        "D_thm_A_1"
+      ],
+      "file": "simadelic.pdf / build/main.tex",
+      "hypotheses": [
+        "algebraic closure Qbar; H geometric tensor functional over Qbar",
+        "for each prime p, Borel probability law on pairs (v,P_1), v|p, P_1 local functional of scale one",
+        "induced place distribution (n_w) on every number field K",
+        "P_lambda(T;x)=lambda P_1(T;x/lambda) for lambda>0",
+        "T nonzero integral placed tensor over K"
+      ],
+      "id": "S_thm_1_3",
+      "latex_label": "thm:A3",
+      "lean_scope": "docs/385: formalization does not cover the main results of the other three papers (incl. simultaneous adelic).",
+      "normalization": "h_infinity(T)=(1/[K:Q]) sum_{sigma:K->C} log ||sigma T||_F; local functional at v|p uses valuation -lambda log|.|_v with |p|_v=p^{-1}; sum in (1.2) is over finite rational primes p; for integral scalar c, loss is -lambda log|c|_v giving equality by product formula.",
+      "page_rev": 3,
+      "printed": "Theorem 1.3",
+      "proof_route": "Cites Adelic Theorem A.1 and ERH preprint Section 4.3; passes laws to Qbar; probe/tap machinery sections 2-15.",
+      "proof_status": "unverified preprint theorem; no independent check; Lean docs 385 excludes main result",
+      "section": "1 (Introduction)",
+      "statement": "P_lambda(T)<=H(T) on the entire support simultaneously for all T and lambda>0, and sum_p E_{lambda,p}[H(T)-P_lambda(T)] <= lambda h_infinity(T).",
+      "title": "Simultaneous adelic comparison"
+    }
+  ],
+  "theorem_map_checks": {
+    "acyclic": true,
+    "cycles": [],
+    "duplicate_ids": [],
+    "entry_count": 45,
+    "missing_fields": [],
+    "printed_numbers_present": true,
+    "required_euclidean_entries_present": true,
+    "required_other_entries_present": true,
+    "unknown_dependencies": []
+  },
+  "verdict_ledger": [
+    {
+      "evidence": [
+        "Euclidean intro.tex Theorem 1.1; hilbert.tex Theorem 6.1 proof",
+        "W(S) normalization unique only for shared labels/diagonals via Theorem 5.3",
+        "ATG defines P as pointwise supremum over all compatible systems, confirming non-uniqueness usage"
+      ],
+      "id": "V-1",
+      "question": "Does the source Euclidean text define a canonical single spectral point P_E on general tensors?",
+      "residual_risk": "Conditional on Theorem 1.2, an H and associated F_S do exist in the preprint proof; saying 'P_E does not exist' would be wrong. The precise negative is: no canonical single F_E or uniquely determined non-diagonal value is supplied.",
+      "status": "conjectural",
+      "verdict": "No. There is no canonical single spectral point P_E with determined non-diagonal values: Theorem 1.1 asserts existence of a compatible assignment H(T;x); the proof of Theorem 6.1 constructs at least one H by a non-canonical subnet/Tychonoff compactness argument and then sets F_S=2^{H/W(S)} on each finite S of positive diameter. No uniqueness on non-diagonals is asserted or proved. Different constructions/subnets and different finite supports S give different normalizations F_S."
+    },
+    {
+      "evidence": [
+        "ew.tex Lemma 5.1, Prop 5.2, Thm 5.3, Lemma 5.4",
+        "curvature.tex Thm 4.3/Lemma 4.4; crossing-appendix.tex",
+        "Lean 379 + SpectralFlatLaw.lean + mathcommunity caveat in sources ledger"
+      ],
+      "id": "V-2",
+      "question": "Is the flat law (Theorem 5.3 / H(Delta_S(q))=W(S) log_2 q) derivable from the proof itself?",
+      "residual_risk": "Theorem 1.2 proof is ~60 pages and unverified; any gap there propagates to flat law and Theorem 1.1.",
+      "status": "conjectural",
+      "verdict": "Yes conditionally: the primary text gives a complete-looking proof chain from Part I lemmas plus Theorem 1.2; no gap was found in the flat-law argument itself. It is not independently verified, and its upstream Theorem 1.2 and Theorem 4.1 are unverified preprint inputs. Lean docs 379 formalizes only the finite-dimensional convex chart law under assumed joint convexity in CAT(0); infinite-dimensional Hilbert extension is unformalized."
+    },
+    {
+      "evidence": [
+        "exact border polynomial identity (e1+eps e0)^3-e1^3 = eps*U_2+...",
+        "border_degeneration_U2 and euclid_price_certificates.d2"
+      ],
+      "id": "V-3",
+      "question": "What are the source Euclidean price values at d=2?",
+      "residual_risk": "Different spectral points (CVZ quantum functionals) do separate the pair; that is not the pinned Euclidean F_S and is outside this lane's claim.",
+      "status": "conjectural",
+      "verdict": "Flat law forces H(Y_2)=H(D_2)=3/2 on the unit equilateral triangle (F_S(Y_2)=F_S(D_2)=2). For U_2=W state, only 1<=F_S(U_2)<=2 is derivable: lower from product restriction, upper from border degeneration U_2 in Zariski closure of rank 2 tensors plus Lemma 2.1 (ordinary-sum gives weaker 3). The closure bound equals the target 2, so strict separation H(Y_2)>H(U_2) is NOT derived; the source proof is compatible with equality. Exact value is undetermined by the source."
+    },
+    {
+      "evidence": [
+        "exact contraction <0|_A U_3=Delta_BC(2)",
+        "exact wire decomposition U_3=T_BC+T_AC+T_AB",
+        "exact ordinary-sum upper and ratio d=3 ratio=1/4"
+      ],
+      "id": "V-4",
+      "question": "What are the source Euclidean price values at d=3?",
+      "residual_risk": "No source lower bound above 2^{2/3} or upper below 3 is available; equality/order remains open for the pinned system.",
+      "status": "conjectural",
+      "verdict": "Flat law forces H(Y_3)=H(D_3)=(3/2)log2 3 (F_S=3). For U_3=cw_2, the source-derived bounds are 2^{2/3} <= F_S(U_3) <= 3*2^{2/3}; the known border rank 4 gives F_S<=4. These straddle 3 (4<27<108 in cubes), so no strict separation is derived; exact value is undetermined by the source. At d=3, B(Y_3)=B(U_3) flat 1/3 (balanced case)."
+    },
+    {
+      "evidence": [
+        "exact integer proof g(d)=d^3-27(d-1)^2; delta g=3d(d-17)+28>=28 for d>=17; g(24)=-459,g(25)=73",
+        "D_d GL-equivalent to Y_d over fields containing sqrt2,sqrt(d-1)",
+        "ATG displays the same upper bound and gap tendency"
+      ],
+      "id": "V-5",
+      "question": "Is the claimed d>=25 separation actually supported?",
+      "residual_risk": "Conditional on unverified Euclidean Theorem 1.2/1.1; the source prints only 'gap tends to infinity with d', not d=25. Actual first tensor-price threshold remains open.",
+      "status": "proved",
+      "verdict": "Supported as a conditional consequence of Theorem 1.1 and eq. (2.5), not as an unconditional theorem and not as an 'actual first threshold'. For the matched pair D_d vs U_d on the unit equilateral triangle, flat law + GL invariance gives H(D_d)=H(Y_d)=(3/2)log2 d, and the ordinary-sum bound gives H(U_d)<=log2(d-1)+(3/2)log2 3. Strict separation holds iff d^3>27(d-1)^2, exactly d>=25. This is the threshold of this sufficient inequality only; no proof decides d=2..24."
+    },
+    {
+      "evidence": [
+        "euclid_price_certificates.d2,d3",
+        "verdicts V-3,V-4"
+      ],
+      "id": "V-6",
+      "question": "Does the source Euclidean proof derive or refute the d=2/d=3 separation?",
+      "residual_risk": "Do not infer 'no separation exists' from failure of this proof; only 'not established by source'.",
+      "status": "conjectural",
+      "verdict": "Neither derives nor refutes strict separation at d=2 or d=3. At d=2 the closure upper bound meets the target; at d=3 the bounds straddle the target. Pinning the exact values requires additional information about the chosen spectral point F_S or a different spectral point."
+    },
+    {
+      "evidence": [
+        "ATG main.tex lines 311-330; exact spectrum certificates rows d=2,3,4,5,25"
+      ],
+      "id": "V-7",
+      "question": "Does ATG's displayed U-vs-Y comparison support a full labeled bipartition-spectrum separation?",
+      "residual_risk": "Over Q, D_3 is not rational (sqrt2 times Y_3); the rational matched pair at d=3 is Y_3 vs U_3. Field conditions declared.",
+      "status": "proved",
+      "verdict": "No. ATG compares cut ranks (=d for both) and prices; its exact full labeled spectra differ for d!=3 (Y flat 1/d, U spectrum {1/3,2/(3(d-1))}). The Round-17 full-spectrum matched pair D_d vs U_d requires weighting the diagonal; D_d is GL-local equivalent to Y_d, so the ATG price bound transfers to D_d."
+    },
+    {
+      "evidence": [
+        "adelic_checks",
+        "simadelic_checks",
+        "atg_checks",
+        "lean docs 382/385"
+      ],
+      "id": "V-8",
+      "question": "Are the arithmetic/adelic claims independently verified by primary text?",
+      "residual_risk": "Adelic Theorem A.1 has 218 pages and simultaneous 162 pages; only statements and displayed scalar algebra audited.",
+      "status": "conjectural",
+      "verdict": "No. ATG Theorem 1.1, Adelic Theorem A.1 and Simultaneous Theorem 1.3 are unverified preprint theorems; Lean docs 382/385 explicitly exclude them. Exact elementary identities displayed in the texts (soft-bound formula, diag(1,p^m) example, scalar product-formula equality) are verified here symbolically; the existence and inequality theorems are not."
+    },
+    {
+      "evidence": [
+        "grep 25/separat in euclid_rev.txt and atg.txt; ATG main.tex lines 318-330; threshold table"
+      ],
+      "id": "V-9",
+      "question": "Does the source text state d>=25 or claim it as the actual first tensor-price threshold?",
+      "residual_risk": "Keep the conditional implication and the open actual-threshold status separate in all downstream prose.",
+      "status": "refuted",
+      "verdict": "No. Neither Euclidean nor ATG text contains '25' as a threshold; ATG says only 'the gap therefore tends to infinity with d'. The d>=25 statement is the exact threshold of the sufficient inequality d^3>27(d-1)^2 derived here; claiming it is the actual first tensor-price threshold is unsupported and refuted as an overclaim."
+    },
+    {
+      "evidence": [
+        "INC-1",
+        "INC-2",
+        "INC-3",
+        "INC-4",
+        "INC-5",
+        "INC-6"
+      ],
+      "id": "V-10",
+      "question": "Any source inconsistency found in the primary records?",
+      "residual_risk": "No mathematical correction to any OpenAI preprint found; these are ledger/scope wording issues.",
+      "status": "proved",
+      "verdict": "Yes: ledger R17-S09 mislabels the Dec-11 Adelic theorem as 'Theorem 1.1'; primary PDF/LaTeX print Theorem A.1 and Dec-14 cites A.1. R17-S05 summary says spectral flats unformalized; 379.md only says infinite-dimensional Hilbert extension is unformalized. Minor date/rounding word differences recorded."
+    }
+  ],
+  "web_search_startup": {
+    "available": true,
+    "checked": true,
+    "checked_on": "2026-12-23",
+    "provider": "openai",
+    "response_id": "my08xx49ha0k8o",
+    "result_summary": "web_search returned 5 sources including openai/math build/intro.tex, the mathcommunity revised PDF, and the GitHub preprint tree; full results stored under responseId my08xx49ha0k8o.",
+    "test_query": "OpenAI \"Euclidean geometry in the asymptotic spectrum of tensors\" Theorem 1.1 metric-geometric price spectral flat"
+  },
+  "wire_decompositions": {
+    "d2": {
+      "d": 2,
+      "decomposition": "U_d = T_BC + T_AC + T_AB, each T a wire of dimension d-1 padded at the third party by |0>",
+      "terms_match_U": true,
+      "wire_term_coefficients": [
+        {
+          "all_coefficients_one": true,
+          "entries": 1,
+          "term": "T_BC"
+        },
+        {
+          "all_coefficients_one": true,
+          "entries": 1,
+          "term": "T_AC"
+        },
+        {
+          "all_coefficients_one": true,
+          "entries": 1,
+          "term": "T_AB"
+        }
+      ]
+    },
+    "d25": {
+      "d": 25,
+      "decomposition": "U_d = T_BC + T_AC + T_AB, each T a wire of dimension d-1 padded at the third party by |0>",
+      "terms_match_U": true,
+      "wire_term_coefficients": [
+        {
+          "all_coefficients_one": true,
+          "entries": 24,
+          "term": "T_BC"
+        },
+        {
+          "all_coefficients_one": true,
+          "entries": 24,
+          "term": "T_AC"
+        },
+        {
+          "all_coefficients_one": true,
+          "entries": 24,
+          "term": "T_AB"
+        }
+      ]
+    },
+    "d3": {
+      "d": 3,
+      "decomposition": "U_d = T_BC + T_AC + T_AB, each T a wire of dimension d-1 padded at the third party by |0>",
+      "terms_match_U": true,
+      "wire_term_coefficients": [
+        {
+          "all_coefficients_one": true,
+          "entries": 2,
+          "term": "T_BC"
+        },
+        {
+          "all_coefficients_one": true,
+          "entries": 2,
+          "term": "T_AC"
+        },
+        {
+          "all_coefficients_one": true,
+          "entries": 2,
+          "term": "T_AB"
+        }
+      ]
+    },
+    "d4": {
+      "d": 4,
+      "decomposition": "U_d = T_BC + T_AC + T_AB, each T a wire of dimension d-1 padded at the third party by |0>",
+      "terms_match_U": true,
+      "wire_term_coefficients": [
+        {
+          "all_coefficients_one": true,
+          "entries": 3,
+          "term": "T_BC"
+        },
+        {
+          "all_coefficients_one": true,
+          "entries": 3,
+          "term": "T_AC"
+        },
+        {
+          "all_coefficients_one": true,
+          "entries": 3,
+          "term": "T_AB"
+        }
+      ]
+    },
+    "d5": {
+      "d": 5,
+      "decomposition": "U_d = T_BC + T_AC + T_AB, each T a wire of dimension d-1 padded at the third party by |0>",
+      "terms_match_U": true,
+      "wire_term_coefficients": [
+        {
+          "all_coefficients_one": true,
+          "entries": 4,
+          "term": "T_BC"
+        },
+        {
+          "all_coefficients_one": true,
+          "entries": 4,
+          "term": "T_AC"
+        },
+        {
+          "all_coefficients_one": true,
+          "entries": 4,
+          "term": "T_AB"
+        }
+      ]
+    }
+  }
+}

@@ -834,7 +834,7 @@ def twisted_family_analysis() -> Dict[str, object]:
         "group": "Z_2 x Z_2 (order 4)",
         "support": 16,
         "trivial_algebra": "C^4 (trivial cocycle)",
-        "cocycle_algebra": "M_2(C) (nondegenerate alternating cocycle, phases +-1)",
+        "cocycle_algebra": "C^4 (alternating cocycle is a coboundary via f(a)=(-1)^{a1 a2}; LU-equivalent to trivial)",
         "complete_labelled_profiles_equal": equal,
         "trivial_canonical_profile": canonical_profile(p0),
         "cocycle_canonical_profile": canonical_profile(p1),
@@ -845,7 +845,7 @@ def twisted_family_analysis() -> Dict[str, object]:
         "eq21_invariant_trivial": inv_val(ph_trivial),
         "eq21_invariant_cocycle": inv_val(ph_cocycle),
         "eq21_separates": inv_val(ph_trivial) != inv_val(ph_cocycle),
-        "honest_note": "Eq (21) does not separate the two cocycles; LU-equivalence status left open; tensor rank constant 16",
+        "honest_note": "Eq (21) does not separate the two cocycles; Wave-4 round17_fourparty_nonflat R17FOUR2-02/03 resolves them as LU-equivalent and corrects the alternating-cocycle algebra label from M_2(C) to C^4; the genuine M_2(C) Pauli cocycle is a different class.",
     }
 
 
@@ -987,7 +987,7 @@ def obstruction_results() -> Dict[str, object]:
             "family": "T_alpha = sum_{a,b} alpha(a,b)|a,b,a+b,a+b> on G=Z_2 x Z_2, amplitudes +-1 (d=4)",
             "B_constant": "complete labelled spectrum independent of unit phases: 1|3 flat 1/4 rank 4; aligned 2|2 flat 1/4 rank 4; crossing 2|2 flat 1/16 rank 16",
             "rank_constant": "max cut flattening rank = support size = 16 forces exact tensor rank 16 for every phase",
-            "algebra_cocycle": "trivial cocycle gives C^4; alternating nondegenerate cocycle gives M_2(C); spectra equal; Eq(21) invariant equal (256); LU status open",
+            "algebra_cocycle": "trivial cocycle gives C^4; alternating cocycle is a coboundary and also C^4 (LU-equivalent); genuine Pauli cocycle gives M_2(C) and is non-LU (Wave-4 R17FOUR2-02..06)",
         },
         "three_to_four_obstruction_summary": "the 3-party isospectral pair M_{C^4} (rank 4) vs M_{M_2} (rank 7) does not lift to a 4-party non-padded matched-B rank separation: splitting party 3 gives 1|3 cut ranks/eigenvalues 4 vs 8 (not isospectral); duplicating output gives non-isospectral matrix-unit tensors and constant rank 16 in the group/cocycle basis",
         "negative_findings": [

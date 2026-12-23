@@ -244,8 +244,10 @@ T_alpha = sum_{a,b in G} alpha(a,b) |a, b, a+b, a+b> .
 
 The support is the multiplication graph `{(a,b,a+b,a+b)}` (16 terms). Exact
 computation for the trivial cocycle (`alpha = 1`, algebra `C^4`) and the
-nondegenerate alternating cocycle `alpha(a,b) = (-1)^{a_1 b_2 + a_2 b_1}`
-(algebra `M_2(C)`, phases `±1`) gives identical complete labelled spectra:
+alternating cocycle `alpha(a,b) = (-1)^{a_1 b_2 + a_2 b_1}` (a coboundary:
+`alpha(a,b)=f(a)f(b)f(a+b)` with `f(a)=(-1)^{a_1 a_2}`, so its algebra is
+`C^4`, NOT `M_2(C)`; corrected by Wave-4 `R17FOUR2-02/03`) gives identical
+complete labelled spectra:
 
 - `1|3` cuts: flat `1/4` repeated 4, rank 4;
 - aligned `2|2` `{0,1}|{2,3}`: flat `1/4` repeated 4, rank 4, zeros 12;
@@ -257,9 +259,10 @@ exact tensor rank is **16 for every phase choice** (no rank separation). The
 Eq. (21) invariant evaluates to 256 for both phases: **it does not separate**
 the trivial and cocycle tensors (honest negative; LU-equivalence status open).
 The construction nonetheless shows that `B` is blind to a nontrivial
-associative-algebra cocycle (`C^4` vs `M_2(C)`): the two states lie in
-different algebra types on the same support, with identical `B` and identical
-tensor rank.
+associative-algebra cocycle (`C^4` vs `M_2(C)`): the alternating pair is actually LU-equivalent (both `C^4`); the genuine
+`M_2(C)` algebra arises for the distinct Pauli cocycle
+`omega(a,b)=(-1)^{a_1 b_2}` and yields a non-LU/non-GL connected balanced
+matched-`B` pair (`R17FOUR2-04..06`).
 
 ---
 
@@ -329,8 +332,9 @@ result.
   they are LU-equivalent.
 - Whether two finite groups of order 16 (or larger) give isospectral 4-party
   group tensors with different `R(C[G])`: order 8 has no such pair.
-- Whether `T_alpha` trivial and cocycle phases are LU-equivalent (Eq. (21) did
-  not separate; higher-degree invariants or proof open).
+- Resolved by Wave-4: trivial vs alternating are LU-equivalent (coboundary);
+  trivial vs Pauli cocycle are non-LU/non-GL via partial-transpose rank 4 vs16
+  (`R17FOUR2-02..06`).
 - Internal local-dimension tensor factorization of group tensors is not
   excluded by `B`.
 - **Geometric price separation is not established** for any 4-party family

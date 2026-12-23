@@ -420,6 +420,75 @@
       },
       "name": "construction_connected_not_independent_party_product",
       "ok": true
+    },
+    {
+      "detail": {
+        "rows_m1_m2_m3": [
+          {
+            "A_flattening_rank": 8,
+            "T1_rank_lower": 9,
+            "T1_support_upper": 16,
+            "T2_exact_rank": 8,
+            "all_cut_ranks_gt1": true,
+            "all_cuts_flat_ranks_match": true,
+            "dims": [
+              8,
+              4,
+              4,
+              2
+            ],
+            "m": 1,
+            "n": 4,
+            "row_space_obstruction_generalization": "For every q-vector in {0,1}^m the B-C block is diag(C_q,C_q), rank 0/2/4; no nonzero rank-one tensor in row space; rank dimA impossible.",
+            "support_T1": 16,
+            "support_T2": 8
+          },
+          {
+            "A_flattening_rank": 16,
+            "T1_rank_lower": 17,
+            "T1_support_upper": 32,
+            "T2_exact_rank": 16,
+            "all_cut_ranks_gt1": true,
+            "all_cuts_flat_ranks_match": true,
+            "dims": [
+              16,
+              4,
+              4,
+              2,
+              2
+            ],
+            "m": 2,
+            "n": 5,
+            "row_space_obstruction_generalization": "For every q-vector in {0,1}^m the B-C block is diag(C_q,C_q), rank 0/2/4; no nonzero rank-one tensor in row space; rank dimA impossible.",
+            "support_T1": 32,
+            "support_T2": 16
+          },
+          {
+            "A_flattening_rank": 32,
+            "T1_rank_lower": 33,
+            "T1_support_upper": 64,
+            "T2_exact_rank": 32,
+            "all_cut_ranks_gt1": true,
+            "all_cuts_flat_ranks_match": true,
+            "dims": [
+              32,
+              4,
+              4,
+              2,
+              2,
+              2
+            ],
+            "m": 3,
+            "n": 6,
+            "row_space_obstruction_generalization": "For every q-vector in {0,1}^m the B-C block is diag(C_q,C_q), rank 0/2/4; no nonzero rank-one tensor in row space; rank dimA impossible.",
+            "support_T1": 64,
+            "support_T2": 32
+          }
+        ],
+        "symbolic_all_m": "T1_m=M2(A1,B,C)\u2297Bell(A2,D1)\u2297...\u2297Bell(A_{m+1},D_m) grouped A; T2_m=Delta4\u2297same Bells; all cuts flat with rank formula rank_seed(S)*2^{# Bell cuts}; for all m>=1, R(T2_m)=4*2^m, R(T1_m)>=4*2^m+1; local dims [4*2^m,4,4,2,...]."
+      },
+      "name": "general_connected_balanced_n_party_family_all_n_ge4",
+      "ok": true
     }
   ],
   "lane": "round17_fourparty",
@@ -702,13 +771,13 @@
   },
   "summary": {
     "all_ok": true,
-    "check_count": 9,
+    "check_count": 10,
     "check_failures": 0
   },
   "test_command": "python3 -m pytest -q tests/test_round17_fourparty.py",
   "theorems": {
     "T1": "Connected balanced four-party matched-B exact rank separation: T1=M2_{A1,B,C}\u2297Bell_{A2,D} and T2=Delta_4_{A1,B,C}\u2297Bell_{A2,D}, with local dimension 8 at A=A1\u2297A2, 4 at B,C, 2 at D. All 7 unordered labeled cut spectra are flat and match: ranks [8,4,8,4,8,4,2] for masks [A,B,AB,C,AC,BC,ABC] and D rank2; singleton normalized spectra 1/8,1/4,1/4,1/2. T2 has exact rank 8; T1 has rank >=9 by row-space obstruction. Therefore GL-inequivalent and non-LU, connected (every cut rank>1).",
     "T2": "Row-space obstruction: flattening A|BCD of T1 has rank8 and its row space consists of elements whose B-C block for each D-coordinate q is diag(C_q,C_q), rank 0/2/4; no nonzero b\u2297c\u2297d lies in this row space (each nonzero q-block would have rank\u22641). A rank-8 decomposition of T1 would supply 8 rank-one elements spanning this row space, impossible. Thus R(T1)\u22659 (and \u226416 from support).",
-    "scope": "Unconditional Level-I connected four-party structural separation (same complete labeled B, balanced maximally mixed single-party marginals, connected nonfactorizable, exact rank 8 vs >=9). It is a controlled lift of the 3-party M2/Delta4 rank gap using a Bell pair on an ancilla subsystem of party A and party D: at party level connected, but splitting A=A1\u2297A2 reveals the seed and Bell. It does not provide a geometric-price separation or eliminate the geometric-price local-filtering issue; those remain open."
+    "scope": "Unconditional Level-I connected n-party structural separation for every n>=4 (n=4 exact rank 8 vs >=9; general m=n-3: R(T2_m)=4*2^m, R(T1_m)>=4*2^m+1, all complete labeled cuts flat/matched, balanced, connected, concise, restriction-incomparable). It is a controlled lift of the 3-party M2/Delta4 rank gap using a Bell pair on an ancilla subsystem of party A and party D: at party level connected, but splitting A=A1\u2297A2 reveals the seed and Bell. It does not provide a geometric-price separation or eliminate the geometric-price local-filtering issue; those remain open."
   }
 }

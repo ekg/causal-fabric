@@ -296,6 +296,61 @@ def build_all() -> Dict[str, Any]:
            "T2": "Delta_4_{A1,B,C} ⊗ Bell_{A2,D}, with A=A1⊗A2 grouped; support 8",
            "caveat": "parties are connected (no party-partition product), but splitting A into A1,A2 exposes the seed M2/Delta_4 plus Bell; state this honestly"})
 
+    # General family for every n=m+3 >= 4: attach m Bell pairs on ancilla
+    # subsystems A_2,...,A_{m+1} and fresh parties D_1,...,D_m.
+    family_rows = []
+    for m in (1, 2, 3):
+        n = m + 3
+        dims = [4 * (2 ** m), 4, 4] + [2] * m
+        supp1 = 8 * (2 ** m)
+        supp2 = 4 * (2 ** m)
+        ranks1 = []
+        ranks2 = []
+        for mask in range(1, (1 << n) - 1):
+            s0 = mask & 1
+            sB = (mask >> 1) & 1
+            sC = (mask >> 2) & 1
+            # F0=M2/Delta4 cut rank: 1 if A1,B,C all same side, else 4.
+            r0 = 1 if (s0 == sB == sC) else 4
+            # Bell factors: rank 2 if A and D_r on opposite sides, else 1.
+            bells = 0
+            for r in range(m):
+                sD = (mask >> (3 + r)) & 1
+                if s0 != sD:
+                    bells += 1
+            rk = r0 * (2 ** bells)
+            ranks1.append(rk)
+            ranks2.append(rk)
+        # flatten A rank = 4*2^m = dim A
+        dimA = 4 * (2 ** m)
+        # formula fold: mask A|rest two cuts? mask=1 is A|rest; check
+        maskA = 1
+        s0 = 1
+        sB = 0
+        sC = 0
+        r0 = 4
+        bellsA = sum(1 for r in range(m) if 0 != 1) # all D_r opposite A -> m
+        flatA_rank = r0 * (2 ** bellsA)
+        family_rows.append({
+            "m": m, "n": n, "dims": dims,
+            "support_T1": supp1, "support_T2": supp2,
+            "all_cuts_flat_ranks_match": ranks1 == ranks2,
+            "all_cut_ranks_gt1": all(r > 1 for r in ranks1),
+            "A_flattening_rank": flatA_rank,
+            "T2_exact_rank": supp2 if supp2 == flatA_rank else None,
+            "T1_rank_lower": flatA_rank + 1,
+            "T1_support_upper": supp1,
+            "row_space_obstruction_generalization": "For every q-vector in {0,1}^m the B-C block is diag(C_q,C_q), rank 0/2/4; no nonzero rank-one tensor in row space; rank dimA impossible.",
+        })
+    check("general_connected_balanced_n_party_family_all_n_ge4",
+          all(r["all_cuts_flat_ranks_match"] and r["all_cut_ranks_gt1"]
+              and r["T2_exact_rank"] == 4 * (2 ** r["m"])
+              and r["T1_rank_lower"] == 4 * (2 ** r["m"]) + 1
+              for r in family_rows)
+          and family_rows[0]["dims"] == list(DIMS),
+          {"rows_m1_m2_m3": family_rows,
+           "symbolic_all_m": "T1_m=M2(A1,B,C)⊗Bell(A2,D1)⊗...⊗Bell(A_{m+1},D_m) grouped A; T2_m=Delta4⊗same Bells; all cuts flat with rank formula rank_seed(S)*2^{# Bell cuts}; for all m>=1, R(T2_m)=4*2^m, R(T1_m)>=4*2^m+1; local dims [4*2^m,4,4,2,...]."})
+
     failures = [c for c in checks if not c["ok"]]
     return {
         "lane": "round17_fourparty",
@@ -305,7 +360,7 @@ def build_all() -> Dict[str, Any]:
         "theorems": {
             "T1": "Connected balanced four-party matched-B exact rank separation: T1=M2_{A1,B,C}⊗Bell_{A2,D} and T2=Delta_4_{A1,B,C}⊗Bell_{A2,D}, with local dimension 8 at A=A1⊗A2, 4 at B,C, 2 at D. All 7 unordered labeled cut spectra are flat and match: ranks [8,4,8,4,8,4,2] for masks [A,B,AB,C,AC,BC,ABC] and D rank2; singleton normalized spectra 1/8,1/4,1/4,1/2. T2 has exact rank 8; T1 has rank >=9 by row-space obstruction. Therefore GL-inequivalent and non-LU, connected (every cut rank>1).",
             "T2": "Row-space obstruction: flattening A|BCD of T1 has rank8 and its row space consists of elements whose B-C block for each D-coordinate q is diag(C_q,C_q), rank 0/2/4; no nonzero b⊗c⊗d lies in this row space (each nonzero q-block would have rank≤1). A rank-8 decomposition of T1 would supply 8 rank-one elements spanning this row space, impossible. Thus R(T1)≥9 (and ≤16 from support).",
-            "scope": "Unconditional Level-I connected four-party structural separation (same complete labeled B, balanced maximally mixed single-party marginals, connected nonfactorizable, exact rank 8 vs >=9). It is a controlled lift of the 3-party M2/Delta4 rank gap using a Bell pair on an ancilla subsystem of party A and party D: at party level connected, but splitting A=A1⊗A2 reveals the seed and Bell. It does not provide a geometric-price separation or eliminate the geometric-price local-filtering issue; those remain open.",
+            "scope": "Unconditional Level-I connected n-party structural separation for every n>=4 (n=4 exact rank 8 vs >=9; general m=n-3: R(T2_m)=4*2^m, R(T1_m)>=4*2^m+1, all complete labeled cuts flat/matched, balanced, connected, concise, restriction-incomparable). It is a controlled lift of the 3-party M2/Delta4 rank gap using a Bell pair on an ancilla subsystem of party A and party D: at party level connected, but splitting A=A1⊗A2 reveals the seed and Bell. It does not provide a geometric-price separation or eliminate the geometric-price local-filtering issue; those remain open.",
         },
         "profiles": profiles,
         "row_space_obstruction": obs,

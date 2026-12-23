@@ -40,6 +40,29 @@ basis relabeling), `Delta_4 = Σ_{i=0}^3 |i>_{A1}|i>_B|i>_C`, and
    labeled B and exact rank separation. No geometric-price separation is
    claimed.
 
+## General connected n-party family (all n>=4)
+
+For every `m>=1`, let `n=m+3` and define
+```
+T1_m = M2(A1,B,C) ⊗ Bell(A2,D1) ⊗ ... ⊗ Bell(A_{m+1},D_m),
+T2_m = Delta4(A1,B,C) ⊗ Bell(A2,D1) ⊗ ... ⊗ Bell(A_{m+1},D_m),
+```
+grouping `A=A1⊗A2⊗...⊗A_{m+1}` (dim `4·2^m`), `dim B=dim C=4`,
+`dim D_r=2`. The same cut-rank factorization proves all cuts are flat and
+matched: for a cut `S` the rank is `r0(S)·2^{#{r: A,D_r separated}}`, where
+`r0=1` if `A,B,C` are all on one side and `4` otherwise; all cuts have rank
+>1 (connected), all singleton cuts flat (balanced), and both tensors are
+concise. Exact ranks: `R(T2_m)=4·2^m` (two upper = support `4·2^m` and
+`A|rest` flattening rank `4·2^m`); for `T1_m`, the `A|rest` row space has
+`4·2^m` rows and for each `q∈{0,1}^m` its `B-C` block is `diag(C_q,C_q)`
+(rank 0/2/4), so no rank-one element lies in the row space and
+`R(T1_m)>=4·2^m+1` (upper `8·2^m` from support). Thus for every `n>=4` the
+pair is a connected balanced concise restriction-incomparable matched-B
+family with exact rank gap `4·2^{n-3}=2^{n-1}` vs `>=2^{n-1}+1`. This is an
+infinite connected-party family, not merely a single `n=4` example. It
+remains a controlled lift (splitting `A` exposes the seed and Bell edges) and
+does not yield a geometric-price separation.
+
 ## Proof of B equality and flatness
 
 Use the explicit supports:

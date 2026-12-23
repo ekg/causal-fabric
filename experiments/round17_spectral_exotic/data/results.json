@@ -1,0 +1,3652 @@
+{
+  "checks": [
+    {
+      "name": "sources_and_status",
+      "ok": true
+    },
+    {
+      "name": "tensor_catalog",
+      "ok": true
+    },
+    {
+      "name": "gauge_points",
+      "ok": true
+    },
+    {
+      "name": "rank_only_classification",
+      "ok": true
+    },
+    {
+      "name": "operation_candidates",
+      "ok": true
+    },
+    {
+      "name": "algebra_functionals",
+      "ok": true
+    },
+    {
+      "name": "finite_value_witnesses",
+      "ok": true
+    },
+    {
+      "name": "pair_evaluations",
+      "ok": true
+    },
+    {
+      "name": "d4_q8_lu",
+      "ok": true
+    },
+    {
+      "name": "subsemiring_and_collapse",
+      "ok": true
+    },
+    {
+      "name": "no_go_closure",
+      "ok": true
+    },
+    {
+      "name": "open_ledger",
+      "ok": true
+    }
+  ],
+  "command": "python3 -m experiments.round17_spectral_exotic.run_all",
+  "definitions": {
+    "algebra_functionals": {
+      "alder_strassen_bound": {
+        "additivity_checks": [
+          {
+            "A": "C^2",
+            "AS_add": 5,
+            "AS_sum": 5,
+            "B": "C^3"
+          },
+          {
+            "A": "M_2",
+            "AS_add": 14,
+            "AS_sum": 14,
+            "B": "M_2"
+          }
+        ],
+        "definition": "AS(A) = 2 dim(A) - t(A) (Alder-Strassen lower bound on algebra rank)",
+        "multiplicativity_counterexample": {
+          "A": "M_2",
+          "AS_M2_tensor_M2": 31,
+          "AS_M2_times_AS_M2": 49,
+          "B": "M_2",
+          "multiplicativity_fails": true,
+          "product": "M_4 (verified tensor identity above)",
+          "tensor_identity_verified": true
+        },
+        "normalization": "AS(C^r)=r",
+        "ok": true,
+        "values": {
+          "C^2": 2,
+          "C^3": 3,
+          "M_2": 7,
+          "M_4": 31
+        }
+      },
+      "ok": true,
+      "sum_of_block_degrees": {
+        "definition": "S(A) = sum of matrix-block degrees d_i for A = (+) M_{d_i}(C) (C^r -> r, M_n -> n)",
+        "explicit_violating_restriction_found": false,
+        "obstruction_to_monotonicity": "If S were restriction-monotone on the algebra subsemiring, Strassen's extension theorem (STR88 Prop. 3.3; WZ Thm 4.16) would yield a universal spectral point phi with phi(M_2)=S(M_2)=2, contradicting every universal spectral point satisfying phi(M_2) >= Q~(M_2)=4 (VZ26, Proposition 1.6 and Q~(MM_2)=4).",
+        "ok": true,
+        "passes_on_tested_algebra_semiring": {
+          "additivity": "S(A (+) B)=S(A)+S(B)",
+          "multiplicativity": "S(A (x) B)=S(A) S(B) (block degrees multiply)",
+          "normalization": "S(C^r)=r",
+          "sample_multiplicativity": {
+            "M_2 x M_2 = M_4": [
+              4,
+              4
+            ]
+          }
+        },
+        "status": "obstructed candidate; explicit monotonicity witness open",
+        "values": {
+          "C^2": 2,
+          "C^3": 3,
+          "M_2": 2,
+          "M_4": 4
+        }
+      },
+      "summary": {
+        "alder_strassen_bound": "passes normalization/additivity; multiplicativity refuted by exact M_2 (x) M_2 = M_4 witness (31 vs 49)",
+        "sum_of_block_degrees": "passes the three algebraic axioms on the algebra subsemiring; monotonicity must fail by Q~(M_2)=4, explicit witness open",
+        "t_blocks": "passes normalization/additivity/multiplicativity; monotonicity refuted by exact <2>_3 <= M_2 witness"
+      },
+      "t_blocks": {
+        "additivity_checks": [
+          {
+            "A": "C^2",
+            "B": "C^3",
+            "structural": "C^2 (+) C^3 = C^5",
+            "t_add": 5,
+            "t_sum": 5
+          },
+          {
+            "A": "M_2",
+            "B": "M_2",
+            "structural": "M_2 (+) M_2 (two blocks)",
+            "t_add": 2,
+            "t_sum": 2
+          }
+        ],
+        "definition": "t(A) = number of simple direct-summands of a semisimple algebra A (C^r -> r, M_n -> 1)",
+        "fails_monotonicity": true,
+        "monotonicity_counterexample": {
+          "S": "<2>_3 = M_{C^2}",
+          "T": "M_2",
+          "inequality_violated": "t(S) <= t(T) fails since 2 > 1",
+          "restriction_verified": true,
+          "t_S": 2,
+          "t_T": 1
+        },
+        "multiplicativity_checks": [
+          {
+            "A": "C^2",
+            "B": "C^3",
+            "structural": "C^2 (x) C^3 = C^6",
+            "t_mul": 6,
+            "t_prod": 6,
+            "tensor_identity_verified": true
+          },
+          {
+            "A": "M_2",
+            "B": "M_2",
+            "structural": "M_2 (x) M_2 = M_4",
+            "t_mul": 1,
+            "t_prod": 1,
+            "tensor_identity_verified": true
+          }
+        ],
+        "normalization": {
+          "C^r": "t(C^r) = r"
+        },
+        "ok": true,
+        "passes_normalization_additivity_multiplicativity": true,
+        "values": {
+          "C^2": 2,
+          "C^3": 3,
+          "M_2": 1,
+          "M_4": 1
+        }
+      }
+    },
+    "d4_q8_lu": {
+      "D4_ranks": [
+        8,
+        8,
+        20,
+        8,
+        8,
+        8,
+        8
+      ],
+      "Q8_ranks": [
+        8,
+        8,
+        20,
+        8,
+        8,
+        8,
+        8
+      ],
+      "U_D4_unitary": true,
+      "U_Q8_unitary": true,
+      "U_maps_T_D4_to_T_Q8_on_all_entries": true,
+      "U_unitary": true,
+      "entry_count": 512,
+      "group_axioms_D4": {
+        "associative": true,
+        "identity": 0,
+        "inverse_ok": true,
+        "ok": true,
+        "order": 8
+      },
+      "group_axioms_Q8": {
+        "associative": true,
+        "identity": 0,
+        "inverse_ok": true,
+        "ok": true,
+        "order": 8
+      },
+      "ok": true,
+      "profiles_equal": true
+    },
+    "finite_value_witnesses": {
+      "ALP_Tpq": {
+        "definition": "T_{p,q} = <p>_{1,3} (+) <q>_{1,4} (+) <p>_{2,4} (+) <q>_{2,3} (ALP26 Section 3.2.2)",
+        "external_dependency": true,
+        "external_theorems": "ALP26 Corollary 1.8 / Theorem 3.9 (ACR is a minimization of spectral points); Proposition 3.21 (ACR(T_{p,q}) = min_rho 2(p^rho + q^{1-rho})); Lemma 3.19 / Lemma 3.20 (min over quantum class = 2(sqrt(p)+sqrt(q)) when min(p,q) > 2(sqrt(p)+sqrt(q))); Theorem 3.22 / Proposition 1.9 (existence of phi in Z \\ Q needed for ACR, not among grouped quantum functionals).",
+        "ok": true,
+        "prior_adv2_witness": {
+          "condition": "4096 > 1586",
+          "note": "exact rational certificate at rho=1/3; recorded in committed R17SPEC2-08",
+          "p": 531441,
+          "q": 4096,
+          "quantum_class_min": "1586",
+          "sqrt_p": 729,
+          "sqrt_q": 64,
+          "value_at_rho_one_third": "674"
+        },
+        "smaller_witness": {
+          "ACR_upper_certificate": true,
+          "balanced": false,
+          "condition_min_gt_two_sqrt_sum": true,
+          "cut_profile": [
+            {
+              "dim_C": 250047,
+              "dim_S": 63,
+              "flat": false,
+              "mask": 1,
+              "max_rank": true,
+              "nonzero_eig": null,
+              "rank": 63,
+              "trace_G": 122,
+              "zeros": 0
+            },
+            {
+              "dim_C": 3969,
+              "dim_S": 3969,
+              "flat": true,
+              "mask": 3,
+              "max_rank": false,
+              "nonzero_eig": "1/122",
+              "rank": 122,
+              "trace_G": 122,
+              "zeros": 3847
+            },
+            {
+              "dim_C": 3969,
+              "dim_S": 3969,
+              "flat": false,
+              "mask": 5,
+              "max_rank": false,
+              "nonzero_eig": null,
+              "rank": 52,
+              "trace_G": 122,
+              "zeros": 3917
+            },
+            {
+              "dim_C": 63,
+              "dim_S": 250047,
+              "flat": false,
+              "mask": 7,
+              "max_rank": true,
+              "nonzero_eig": null,
+              "rank": 63,
+              "trace_G": 122,
+              "zeros": 249984
+            },
+            {
+              "dim_C": 3969,
+              "dim_S": 3969,
+              "flat": false,
+              "mask": 9,
+              "max_rank": false,
+              "nonzero_eig": null,
+              "rank": 74,
+              "trace_G": 122,
+              "zeros": 3895
+            },
+            {
+              "dim_C": 63,
+              "dim_S": 250047,
+              "flat": false,
+              "mask": 11,
+              "max_rank": true,
+              "nonzero_eig": null,
+              "rank": 63,
+              "trace_G": 122,
+              "zeros": 249984
+            },
+            {
+              "dim_C": 63,
+              "dim_S": 250047,
+              "flat": false,
+              "mask": 13,
+              "max_rank": true,
+              "nonzero_eig": null,
+              "rank": 63,
+              "trace_G": 122,
+              "zeros": 249984
+            }
+          ],
+          "dims": [
+            63,
+            63,
+            63,
+            63
+          ],
+          "explanation": "2(36^{23/50}+25^{27/50}) < 22 = 2(sqrt(36)+sqrt(25)) = min over the quantum/support class; hence ACR(T_{36,25}) < 22.  The gap is certified by exact big-integer comparisons; existence of the separating spectral point phi is the nonconstructive external ALP26 theorem.",
+          "min_p_q": 25,
+          "no_matched_B_separation": "T_{p,q} is not balanced and not all-cuts-flat (exact profile above); the ALP separation compares min over all spectral points with the minimum over the quantum class at a single tensor, not two matched-B tensors.",
+          "not_flat_cuts": [
+            1,
+            5,
+            7,
+            9,
+            11,
+            13
+          ],
+          "p": 36,
+          "q": 25,
+          "quantum_class_min_value": 22,
+          "rho_23_over_50_interval_check": {
+            "2_times_sum_lt_22": true,
+            "5^{27/25}_in_(568/100,569/100)": true,
+            "6^{23/25}_in_(519/100,520/100)": true,
+            "upper_bound_sum": "1089/100",
+            "witness_rho": "23/50"
+          },
+          "sqrt_p": 6,
+          "sqrt_q": 5,
+          "strict_gap_certified": true,
+          "support_size": 122,
+          "two_times_sqrt_sum": 22
+        }
+      },
+      "M_2_interval": {
+        "all_cuts_flat": true,
+        "exotic_value_exists_iff": "omega > 2",
+        "interval_source": "VZ26 Section 1 (Q~(MM_2)=4, R~(MM_2)=2^omega), Strassen 1988 Corollaries 6.7-6.8",
+        "ok": true,
+        "profile_flat": [
+          true,
+          true,
+          true
+        ],
+        "profile_ranks": [
+          4,
+          4,
+          4
+        ],
+        "quantum_laminar_exponent": "2",
+        "quantum_laminar_value": "4",
+        "reason": "Every useful quantum/laminar point evaluates to 4 on M_2 (and 4 on Delta_4).  All spectral point values at M_2 fill [4,2^omega]; hence a value different from 4 (equivalently, a separator from Delta_4) exists iff 2^omega > 4 iff omega > 2.",
+        "spectral_value_interval": "[4, 2^omega]"
+      },
+      "W_tensor": {
+        "asymptotic_rank": 2,
+        "asymptotic_rank_reason": "border rank <= 2 from the exact polynomial identity ((e1+eps e2)^{x3} - e1^{x3})/eps = W + eps*B + eps^2*e2^{x3}; flattening rank 2 gives R~(W) >= 2.",
+        "asymptotic_subrank": "3*2^{-2/3}",
+        "asymptotic_subrank_source": "VZ26 Section 1, attributing Strassen 1991 Theorem 6.7",
+        "border_rank_le_2": true,
+        "degeneration_certificate": {
+          "W_terms": [
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "coefficient_eps_0_is_zero": true,
+          "coefficient_eps_1_equals_W": true,
+          "coefficient_eps_2_support": [
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              0
+            ]
+          ],
+          "coefficient_eps_3_support": [
+            [
+              1,
+              1,
+              1
+            ]
+          ],
+          "ok": true
+        },
+        "dims": [
+          2,
+          2,
+          2
+        ],
+        "ok": true,
+        "profile_flat": [
+          false,
+          false,
+          false
+        ],
+        "profile_ranks": [
+          2,
+          2,
+          2
+        ],
+        "quantum_functionals_cover_interval": "theta -> F^theta(W) is continuous on the connected simplex, attains the minimum 3*2^{-2/3} at theta=(1/3,1/3,1/3) and the maximum 2 at vertices; hence every spectral value at W is already attained by a quantum functional (VZ26 interval theorem).",
+        "rational_point_19_over_10_in_interval": {
+          "(19/10)^3 < 8": true,
+          "(19/10)^3 > 27/4": true,
+          "strictly_inside": true
+        },
+        "spectral_value_interval": "[3*2^{-2/3}, 2]",
+        "support": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ],
+        "support_is_antichain": true,
+        "uniform_quantum_value_cube_bounds": {
+          "(1889/1000)^3 < 27/4": true,
+          "(1890/1000)^3 > 27/4": true,
+          "decimal_interval": "[1.889, 1.890]"
+        },
+        "uniform_quantum_value_cubed": "27/4",
+        "vertex_quantum_values": 2
+      },
+      "ok": true,
+      "unit_U2_to_4": {
+        "all_flat": true,
+        "dims": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "ok": true,
+        "profile_ranks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "reason": "normalisation phi(<2>_4)=2 for every spectral point",
+        "spectral_value_interval": "[2,2]"
+      }
+    },
+    "gauge_points": {
+      "identification": "For a single-bipartition weighting theta=delta_b, the CVZ upper quantum functional F^theta coincides with the flattening rank r_b (BCFLN26 intro; CVZ Theorem 3.30 and Corollary 3.31 for singleton theta; CVZ Example 1.4 gauge points, Strassen 1988 Eq. 3.10). The lower and upper quantum functionals agree there, so r_b is a universal spectral point.",
+      "k3": {
+        "additivity_checks": 300,
+        "additivity_ok": true,
+        "masks": [
+          1,
+          3,
+          5
+        ],
+        "monotonicity_ok": true,
+        "multiplicativity_checks": 300,
+        "multiplicativity_ok": true,
+        "normalization_checks": 9,
+        "normalization_ok": true,
+        "ok": true,
+        "per_mask_point": "r_mask: flattening rank across bipartition mask",
+        "restriction_checks": 378,
+        "restriction_pair_count": 126
+      },
+      "k4": {
+        "additivity_checks": 63,
+        "masks": [
+          1,
+          3,
+          5,
+          7,
+          9,
+          11,
+          13
+        ],
+        "multiplicativity_checks": 63,
+        "normalization_checks": 7,
+        "ok": true,
+        "restriction_checks": 385
+      },
+      "ok": true
+    },
+    "no_go_closure": {
+      "all_pairs_balanced": true,
+      "all_pairs_profile_equal": true,
+      "blind_classes": [
+        {
+          "blind_on": [
+            "Delta_4_vs_M_2",
+            "OA_plus_vs_OA_minus",
+            "D4_vs_Q8",
+            "T1_m1_vs_T2_m1",
+            "T1_m2_vs_T2_m2",
+            "Twisted_Z2xZ2_pair"
+          ],
+          "class": "QG4 (Wave-3: CVZ upper/lower quantum, support/edge, grouped, laminar T_lq extensions)",
+          "source": "R17SPEC2-09 plus this lane's independent profile/values certificates"
+        },
+        {
+          "blind_on": "every matched-B pair by definition",
+          "class": "rank-only universal spectral points (all cut-rank/gauge points r_b)",
+          "classification": "k=3 and k=4 proved: the only rank-only points are cut-rank points",
+          "source": "this lane, R17SPEC3-03"
+        },
+        {
+          "blind_on": "all declared pairs",
+          "class": "real spectral points (same values on rational tensors as complex points)",
+          "source": "this lane extension/restriction argument"
+        }
+      ],
+      "conditional_reductions": {
+        "Delta_4_vs_M_2": "universal separator exists iff omega > 2 (two-sided)",
+        "T1_m_vs_T2_m": "omega = 2 implies total spectral blindness for all m; a separator exists only if omega > 2 (one-way)",
+        "U_2^4": "all spectral point values equal 2 (unit tensor)",
+        "W": "no exotic value at W is possible: all spectral values in [3*2^{-2/3},2] are attained by quantum functionals",
+        "Y_3_vs_U_3": "separator iff R~(U_3) > 3 (open; omega>2 sufficient via AL26 Theorem 1.2)"
+      },
+      "declared_pairs": [
+        "Delta_4_vs_M_2",
+        "OA_plus_vs_OA_minus",
+        "D4_vs_Q8",
+        "T1_m1_vs_T2_m1",
+        "T1_m2_vs_T2_m2",
+        "Twisted_Z2xZ2_pair"
+      ],
+      "no_unconditional_separation": true,
+      "obstructed_candidates": [
+        "S(A)=sum of block degrees: passes norm/add/mult on tested algebra semiring but monotonicity must fail (else universal point with phi(M_2)=2 < Q~(M_2)=4); explicit witness open"
+      ],
+      "ok": true,
+      "refuted_or_failed_candidates": [
+        "geometric mean of spectral points: additivity fails",
+        "pointwise max/min: multiplicativity (and max additivity) fail",
+        "pointwise sum/product/convex combination: normalization or multiplicativity fail",
+        "inverse of a spectral point: monotonicity fails",
+        "same-arity tensor-product shift, direct-sum shift, powers: identities",
+        "algebra functional t(A)=number of simple blocks: monotonicity fails (<2>_3 <= M_2)",
+        "Alder-Strassen bound AS(A)=2 dim A - t(A): multiplicativity fails (M_2 (x) M_2 = M_4: 31 vs 49)",
+        "tensor rank: multiplicativity fails (<2,2,2>=<2,1,1>(x)<1,2,1>(x)<1,1,2>; 7 < 8); additivity fails (Shitov 2019)"
+      ]
+    },
+    "open_ledger": {
+      "finite_caps": {
+        "ALP_witness_pairs": [
+          [
+            36,
+            25
+          ],
+          [
+            531441,
+            4096
+          ]
+        ],
+        "catalogue_tensors": 12,
+        "declared_pairs": 6,
+        "k4_constraint_rank": 21,
+        "k4_rank_only_tensors": 14,
+        "note": "all finite computations certify finite identities/orderings only; all unbounded/asymptotic claims are symbolic or cite named theorems"
+      },
+      "honest_negatives": [
+        "no explicit universal spectral point separating any declared balanced matched-B pair was constructed",
+        "no real-vs-complex value gain exists on real tensors",
+        "same-arity tensor/direct-sum shifts and powers give no new points",
+        "pointwise algebraic operations on spectral points fail at least one axiom",
+        "the ALP higher-mode separation is a single-tensor min-over-spectrum separation, not a matched-B pair separation, and relies on an unrefereed FOCS 2026 preprint theorem"
+      ],
+      "ok": true,
+      "open_problems": [
+        "omega > 2 (equivalently a universal spectral point separating Delta_4 and M_2)",
+        "R~(U_3) > 3 (equivalently a universal spectral point separating Y_3 and U_3; omega>2 sufficient, converse open)",
+        "existence of any explicit universal spectral point outside the classes listed here (QG4, rank-only, groupings, extensions, interval-family points)",
+        "whether the twisted Z2xZ2 pair T_0,T_1 is separated by any universal spectral point (R~=16 both; QG4 blind)",
+        "whether OA/AME(4,4) phase pair is separated by any universal spectral point",
+        "whether T1_m,T2_m are separated by a universal spectral point when omega>2 (one-way reduction only)",
+        "explicit construction of the nonconstructive ALP26 phi in Z\\Q and its value on any matched-B pair",
+        "explicit monotonicity witness for the obstructed functional S(A)=sum of block degrees",
+        "complete classification of universal spectral points on 4-tensors",
+        "source geometric price P_E separation (remains open per Round-16/17 sources)"
+      ]
+    },
+    "operation_candidates": {
+      "geometric_mean_of_rank_points": {
+        "axioms": {
+          "additivity": false,
+          "multiplicativity": true,
+          "normalization": true,
+          "restriction_monotone": true
+        },
+        "bound_159_over_100_cubed_gt_4": true,
+        "cube_expansion_upper_bound": "462486/10000",
+        "ok": true,
+        "phi_cubed_Tx": 4,
+        "phi_cubed_U2": 8,
+        "phi_cubed_direct_sum": 48,
+        "profile_Tx": [
+          1,
+          2,
+          2
+        ],
+        "profile_U2": [
+          2,
+          2,
+          2
+        ],
+        "profile_direct_sum": [
+          3,
+          4,
+          4
+        ],
+        "reason": "phi(T)=prod_b r_b(T)^{theta_b} with sum theta=1 is normalized, restriction-monotone and multiplicative, but fails additivity: phi(Tx (+) <2>_3)^3 = (3)(4)(4) = 48 > (4^{1/3}+2)^3 (exact integer certificate).",
+        "strict_superadditivity_holds": true,
+        "strict_superadditivity_inequality": "462486 < 48*10000"
+      },
+      "inverse_rank_point": {
+        "S": "unit tensor <2>_3",
+        "T": "M_2",
+        "inverse_values_S_T": [
+          "1/2",
+          "1/4"
+        ],
+        "monotonicity_fails": true,
+        "normalization_fails": true,
+        "ok": true,
+        "r_mask1_S": 2,
+        "r_mask1_T": 4,
+        "restriction_S_le_T_verified": true
+      },
+      "ok": true,
+      "pointwise_max": {
+        "additivity_fails": true,
+        "multiplicativity_fails": true,
+        "ok": true,
+        "phi_S": 3,
+        "phi_T": 3,
+        "phi_direct_sum": 5,
+        "phi_product": 6,
+        "product_of_values": 9,
+        "profile_S": [
+          2,
+          2,
+          3
+        ],
+        "profile_T": [
+          3,
+          2,
+          2
+        ],
+        "profile_direct_sum": [
+          5,
+          4,
+          5
+        ],
+        "profile_product": [
+          6,
+          4,
+          6
+        ],
+        "sum_of_values": 6
+      },
+      "pointwise_min": {
+        "multiplicativity_fails": true,
+        "ok": true,
+        "phi_S": 2,
+        "phi_T": 2,
+        "phi_product": 6,
+        "product_of_values": 4,
+        "profile_S": [
+          3,
+          3,
+          2
+        ],
+        "profile_T": [
+          2,
+          3,
+          3
+        ],
+        "profile_product": [
+          6,
+          9,
+          6
+        ]
+      },
+      "shift_and_power": {
+        "ok": true,
+        "sample_checks": [
+          {
+            "equal": true,
+            "mask": 1,
+            "phi_T_times_C": 2,
+            "phi_T_times_phi_C": 2,
+            "tensor": "Tx"
+          },
+          {
+            "equal": true,
+            "mask": 1,
+            "phi_T_times_C": 4,
+            "phi_T_times_phi_C": 4,
+            "tensor": "Ty"
+          },
+          {
+            "equal": true,
+            "mask": 1,
+            "phi_T_times_C": 8,
+            "phi_T_times_phi_C": 8,
+            "tensor": "M2"
+          }
+        ],
+        "statement": "For a spectral point phi of k-tensors and fixed nonzero C in the same semiring, psi_C(T)=phi(T (x) C)/phi(C) equals phi(T) by multiplicativity; direct-sum shift psi(T)=phi(T (+) C)-phi(C) equals phi(T) by additivity; power psi(T)=phi(T^{x m})^{1/m} equals phi(T).  Hence these operations produce no new spectral points."
+      },
+      "sum_product_convex": {
+        "convex_Tx": "3/2",
+        "convex_Ty": "3/2",
+        "convex_multiplicativity_fails": true,
+        "convex_product": "2",
+        "convex_product_of_values": "9/4",
+        "f_Tx": 1,
+        "f_Ty": 2,
+        "g_Tx": 2,
+        "g_Ty": 1,
+        "ok": true,
+        "product_Tx": 2,
+        "product_Ty": 2,
+        "product_additivity_fails": true,
+        "product_direct_sum": 9,
+        "product_normalization_fails": true,
+        "profile_Tx": [
+          1,
+          2,
+          2
+        ],
+        "profile_Ty": [
+          2,
+          2,
+          1
+        ],
+        "profile_direct_sum": [
+          3,
+          4,
+          3
+        ],
+        "profile_product": [
+          2,
+          4,
+          2
+        ],
+        "sum_Tx": 3,
+        "sum_Ty": 3,
+        "sum_multiplicativity_fails": true,
+        "sum_normalization_value_on_U2": 4,
+        "sum_product": 4
+      },
+      "summary": {
+        "refuted_candidates": [
+          "geometric_mean_of_rank_points (additivity fails)",
+          "pointwise_max (multiplicativity and additivity fail)",
+          "pointwise_min (multiplicativity fails)",
+          "pointwise_sum (normalization and multiplicativity fail)",
+          "pointwise_product (normalization and additivity fail)",
+          "convex_combination (multiplicativity fails)",
+          "inverse_rank_point (monotonicity and normalization fail)"
+        ],
+        "spectral_candidates_passing_all_four_axioms": [
+          "cut-rank/gauge points"
+        ],
+        "trivial_operations": [
+          "same-arity tensor-product shift",
+          "direct-sum shift",
+          "power"
+        ]
+      }
+    },
+    "pair_evaluations": {
+      "all_ok": true,
+      "ok": true,
+      "pairs": [
+        {
+          "all_flat": true,
+          "all_maximal_rank": true,
+          "balanced_A": true,
+          "balanced_B": true,
+          "gauge_points_equal": true,
+          "interval_and_rank_notes": {
+            "separation_iff": "omega > 2 (open); quantum/laminar values are 4 on both",
+            "spectral_value_of_Delta_4": "4 (unit tensor <4>_3)",
+            "spectral_value_of_M_2_interval": "[4, 2^omega]"
+          },
+          "k": 3,
+          "ok": true,
+          "pair": "Delta_4_vs_M_2",
+          "profile_equal": true,
+          "qg4_flat_evaluation": {
+            "all_flat": true,
+            "single_bipartition_spectral_values": {
+              "1": 4,
+              "3": 4,
+              "5": 4
+            },
+            "singleton_uniform_spectral_exponent": "2",
+            "singleton_uniform_spectral_value_form": "2^(2)",
+            "uniform_all_spectral_exponent": "2",
+            "uniform_all_spectral_value_form": "2^(2)",
+            "uniform_is_laminar_spectral": true,
+            "uniform_ranks": [
+              4,
+              4,
+              4
+            ]
+          }
+        },
+        {
+          "all_flat": true,
+          "all_maximal_rank": true,
+          "balanced_A": true,
+          "balanced_B": true,
+          "gauge_points_equal": true,
+          "interval_and_rank_notes": {
+            "Q_tilde": "at most 4 (gauge point); lower bound 1; exact value open",
+            "R_tilde": "16 exactly (support 16 and maximal flattening rank 16)",
+            "notes": "non-LU (isospectral lane invariant 256 vs 208), restriction-incomparable; no spectral separator known"
+          },
+          "k": 4,
+          "ok": true,
+          "pair": "OA_plus_vs_OA_minus",
+          "profile_equal": true,
+          "qg4_flat_evaluation": {
+            "all_flat": true,
+            "crossing_pair_uniform_lower_quantum_exponent": "4",
+            "note": "On flat cuts the lower quantum functional equals sum_b theta_b log2 r_b for every theta; for non-laminar theta it is not a universal spectral point (BCFLN26 Theorem 3.14).  Single-bipartition and laminar theta values are universal spectral point values.",
+            "single_bipartition_spectral_values": {
+              "1": 4,
+              "11": 4,
+              "13": 4,
+              "3": 16,
+              "5": 16,
+              "7": 4,
+              "9": 16
+            },
+            "singleton_uniform_spectral_exponent": "2",
+            "singleton_uniform_spectral_value_form": "2^(2)",
+            "uniform_all_lower_quantum_exponent": "20/7",
+            "uniform_is_laminar_spectral": false,
+            "uniform_ranks": [
+              4,
+              16,
+              16,
+              4,
+              16,
+              4,
+              4
+            ]
+          }
+        },
+        {
+          "all_flat": false,
+          "all_maximal_rank": false,
+          "balanced_A": true,
+          "balanced_B": true,
+          "gauge_points_equal": true,
+          "interval_and_rank_notes": {
+            "R_bounds": "[20, 512] from own profile/support; group-algebra context 11 <= R(T_G) <= 36",
+            "all_spectral_points": "equal by exact local unitary equivalence (re-verified in d4_q8_lu)"
+          },
+          "k": 4,
+          "ok": true,
+          "pair": "D4_vs_Q8",
+          "profile_equal": true,
+          "qg4_flat_evaluation": {
+            "all_flat": false,
+            "uniform_ranks": [
+              8,
+              8,
+              20,
+              8,
+              8,
+              8,
+              8
+            ]
+          }
+        },
+        {
+          "all_flat": true,
+          "all_maximal_rank": false,
+          "balanced_A": true,
+          "balanced_B": true,
+          "gauge_points_equal": true,
+          "interval_and_rank_notes": {
+            "Q_tilde": "in [1,2] (committed R17BALADV)",
+            "R_tilde_T1": "in [8, 2^(omega+1)] (committed R17BALADV); rank bounds [8,16], committed refinement [9,14]",
+            "R_tilde_T2": "8 exact (4*2^m)",
+            "conditional": "omega=2 implies equality for every spectral point; a separator exists only if omega>2"
+          },
+          "k": 4,
+          "ok": true,
+          "pair": "T1_m1_vs_T2_m1",
+          "profile_equal": true,
+          "qg4_flat_evaluation": {
+            "all_flat": true,
+            "crossing_pair_uniform_lower_quantum_exponent": "8/3",
+            "note": "On flat cuts the lower quantum functional equals sum_b theta_b log2 r_b for every theta; for non-laminar theta it is not a universal spectral point (BCFLN26 Theorem 3.14).  Single-bipartition and laminar theta values are universal spectral point values.",
+            "single_bipartition_spectral_values": {
+              "1": 8,
+              "11": 4,
+              "13": 4,
+              "3": 8,
+              "5": 8,
+              "7": 2,
+              "9": 4
+            },
+            "singleton_uniform_spectral_exponent": "2",
+            "singleton_uniform_spectral_value_form": "2^(2)",
+            "uniform_all_lower_quantum_exponent": "16/7",
+            "uniform_is_laminar_spectral": false,
+            "uniform_ranks": [
+              8,
+              8,
+              8,
+              2,
+              4,
+              4,
+              4
+            ]
+          }
+        },
+        {
+          "all_flat": true,
+          "all_maximal_rank": false,
+          "balanced_A": true,
+          "balanced_B": true,
+          "gauge_points_equal": true,
+          "interval_and_rank_notes": {
+            "Q_tilde": "in [1,2]",
+            "R_tilde_T1": "in [16, 2^(omega+2)]",
+            "R_tilde_T2": "16 exact (4*2^m)",
+            "conditional": "omega=2 implies equality; separator only if omega>2"
+          },
+          "k": 5,
+          "ok": true,
+          "pair": "T1_m2_vs_T2_m2",
+          "profile_equal": true,
+          "qg4_flat_evaluation": {
+            "all_flat": true,
+            "note": "On flat cuts the lower quantum functional equals sum_b theta_b log2 r_b for every theta; for non-laminar theta it is not a universal spectral point (BCFLN26 Theorem 3.14).  Single-bipartition and laminar theta values are universal spectral point values.",
+            "single_bipartition_spectral_values": {
+              "1": 16,
+              "11": 8,
+              "13": 8,
+              "15": 2,
+              "17": 8,
+              "19": 8,
+              "21": 8,
+              "23": 2,
+              "25": 4,
+              "27": 4,
+              "29": 4,
+              "3": 16,
+              "5": 16,
+              "7": 4,
+              "9": 8
+            },
+            "singleton_uniform_spectral_exponent": "2",
+            "singleton_uniform_spectral_value_form": "2^(2)",
+            "uniform_all_lower_quantum_exponent": "8/3",
+            "uniform_is_laminar_spectral": false,
+            "uniform_ranks": [
+              16,
+              16,
+              16,
+              4,
+              8,
+              8,
+              8,
+              2,
+              8,
+              8,
+              8,
+              2,
+              4,
+              4,
+              4
+            ]
+          }
+        },
+        {
+          "all_flat": true,
+          "all_maximal_rank": false,
+          "balanced_A": true,
+          "balanced_B": true,
+          "gauge_points_equal": true,
+          "interval_and_rank_notes": {
+            "Q_tilde": "in [1,4] (trivial nonzero bound and gauge point 4)",
+            "R_tilde": "16 exactly for both (crossing mask 5 flattening rank 16; support 16)",
+            "notes": "all cuts flat with ranks [4,4,16,4,16,4,4]; not maximal-rank on aligned 2|2 cuts; LU status open; no spectral separator known",
+            "rank": "16 exactly for both (support and crossing flattening rank)"
+          },
+          "k": 4,
+          "ok": true,
+          "pair": "Twisted_Z2xZ2_pair",
+          "profile_equal": true,
+          "qg4_flat_evaluation": {
+            "all_flat": true,
+            "crossing_pair_uniform_lower_quantum_exponent": "10/3",
+            "note": "On flat cuts the lower quantum functional equals sum_b theta_b log2 r_b for every theta; for non-laminar theta it is not a universal spectral point (BCFLN26 Theorem 3.14).  Single-bipartition and laminar theta values are universal spectral point values.",
+            "single_bipartition_spectral_values": {
+              "1": 4,
+              "11": 4,
+              "13": 4,
+              "3": 4,
+              "5": 16,
+              "7": 4,
+              "9": 16
+            },
+            "singleton_uniform_spectral_exponent": "2",
+            "singleton_uniform_spectral_value_form": "2^(2)",
+            "uniform_all_lower_quantum_exponent": "18/7",
+            "uniform_is_laminar_spectral": false,
+            "uniform_ranks": [
+              4,
+              4,
+              16,
+              4,
+              16,
+              4,
+              4
+            ]
+          }
+        }
+      ]
+    },
+    "rank_only_classification": {
+      "k3": {
+        "all_certificates_ok": true,
+        "certificates": [
+          {
+            "constraint_E_before_c3_substitution": {
+              "1*0*1": "-1"
+            },
+            "constraint_coefficients": [
+              "-1",
+              "1",
+              "1"
+            ],
+            "constraint_monomials_after_c3_substitution": {
+              "1*0": "-1",
+              "1*1": "1",
+              "2*0": "1"
+            },
+            "p": [
+              1,
+              2,
+              2
+            ],
+            "p_times_q": [
+              2,
+              4,
+              2
+            ],
+            "q": [
+              2,
+              2,
+              1
+            ],
+            "relation_P_plus_E_substituted_is_zero": true
+          },
+          {
+            "constraint_E_before_c3_substitution": {
+              "1*1*0": "-1"
+            },
+            "constraint_coefficients": [
+              "-1"
+            ],
+            "constraint_monomials_after_c3_substitution": {
+              "1*1": "-1"
+            },
+            "p": [
+              1,
+              2,
+              2
+            ],
+            "p_times_q": [
+              2,
+              2,
+              4
+            ],
+            "q": [
+              2,
+              1,
+              2
+            ],
+            "relation_P_plus_E_substituted_is_zero": true
+          },
+          {
+            "constraint_E_before_c3_substitution": {
+              "0*1*1": "-1"
+            },
+            "constraint_coefficients": [
+              "-1",
+              "1",
+              "1"
+            ],
+            "constraint_monomials_after_c3_substitution": {
+              "0*1": "-1",
+              "0*2": "1",
+              "1*1": "1"
+            },
+            "p": [
+              2,
+              2,
+              1
+            ],
+            "p_times_q": [
+              4,
+              2,
+              2
+            ],
+            "q": [
+              2,
+              1,
+              2
+            ],
+            "relation_P_plus_E_substituted_is_zero": true
+          }
+        ],
+        "constraint_matrix_rank": 3,
+        "constraint_matrix_size": [
+          3,
+          3
+        ],
+        "constraint_pairs": [
+          [
+            [
+              1,
+              2,
+              2
+            ],
+            [
+              2,
+              2,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              2,
+              2
+            ],
+            [
+              2,
+              1,
+              2
+            ]
+          ],
+          [
+            [
+              2,
+              2,
+              1
+            ],
+            [
+              2,
+              1,
+              2
+            ]
+          ]
+        ],
+        "full_rank": true,
+        "ok": true,
+        "profile_set_is_three_permutations_of_122": true,
+        "profiles": [
+          [
+            1,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            1
+          ],
+          [
+            2,
+            1,
+            2
+          ]
+        ]
+      },
+      "k4": {
+        "constraint_matrix_rank": 21,
+        "constraint_matrix_shape": [
+          66,
+          21
+        ],
+        "distinct_profile_count": 14,
+        "full_rank": true,
+        "max_possible_rank": 21,
+        "ok": true,
+        "profile_rows": [
+          {
+            "dims": [
+              2,
+              2,
+              2,
+              2
+            ],
+            "name": "diag2",
+            "profile": [
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2
+            ]
+          },
+          {
+            "dims": [
+              4,
+              4,
+              4,
+              4
+            ],
+            "name": "diag4",
+            "profile": [
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4
+            ]
+          },
+          {
+            "dims": [
+              4,
+              4,
+              4,
+              4
+            ],
+            "name": "tw0",
+            "profile": [
+              4,
+              4,
+              16,
+              4,
+              16,
+              4,
+              4
+            ]
+          },
+          {
+            "dims": [
+              2,
+              2,
+              2,
+              2
+            ],
+            "name": "bell01_23",
+            "profile": [
+              2,
+              1,
+              4,
+              2,
+              4,
+              2,
+              2
+            ]
+          },
+          {
+            "dims": [
+              2,
+              2,
+              2,
+              2
+            ],
+            "name": "bell02_13",
+            "profile": [
+              2,
+              4,
+              1,
+              2,
+              4,
+              2,
+              2
+            ]
+          },
+          {
+            "dims": [
+              2,
+              2,
+              2,
+              2
+            ],
+            "name": "bell03_12",
+            "profile": [
+              2,
+              4,
+              4,
+              2,
+              1,
+              2,
+              2
+            ]
+          },
+          {
+            "dims": [
+              8,
+              4,
+              4,
+              2
+            ],
+            "name": "T1m1",
+            "profile": [
+              8,
+              8,
+              8,
+              2,
+              4,
+              4,
+              4
+            ]
+          },
+          {
+            "dims": [
+              4,
+              4,
+              4,
+              4
+            ],
+            "name": "OAplus",
+            "profile": [
+              4,
+              16,
+              16,
+              4,
+              16,
+              4,
+              4
+            ]
+          },
+          {
+            "dims": [
+              4,
+              4,
+              4,
+              4
+            ],
+            "name": "tw0_perm_(0, 2, 1, 3)",
+            "profile": [
+              4,
+              16,
+              4,
+              4,
+              16,
+              4,
+              4
+            ]
+          },
+          {
+            "dims": [
+              4,
+              4,
+              4,
+              4
+            ],
+            "name": "tw0_perm_(0, 3, 2, 1)",
+            "profile": [
+              4,
+              16,
+              16,
+              4,
+              4,
+              4,
+              4
+            ]
+          },
+          {
+            "dims": [
+              4,
+              8,
+              4,
+              2
+            ],
+            "name": "T1m1_perm_(1, 0, 2, 3)",
+            "profile": [
+              4,
+              8,
+              4,
+              2,
+              8,
+              4,
+              8
+            ]
+          },
+          {
+            "dims": [
+              8,
+              2,
+              4,
+              4
+            ],
+            "name": "T1m1_perm_(0, 3, 2, 1)",
+            "profile": [
+              8,
+              4,
+              8,
+              4,
+              8,
+              4,
+              2
+            ]
+          },
+          {
+            "dims": [
+              4,
+              4,
+              8,
+              2
+            ],
+            "name": "T1m1_perm_(2, 1, 0, 3)",
+            "profile": [
+              4,
+              4,
+              8,
+              2,
+              8,
+              8,
+              4
+            ]
+          },
+          {
+            "dims": [
+              2,
+              4,
+              4,
+              8
+            ],
+            "name": "T1m1_perm_(3, 1, 2, 0)",
+            "profile": [
+              2,
+              8,
+              8,
+              8,
+              4,
+              4,
+              4
+            ]
+          }
+        ],
+        "tensor_count": 14
+      },
+      "ok": true,
+      "theorem_statement": "Every universal spectral point whose value depends only on the vector of flattening ranks (a rank-only point) is one of the cut-rank (gauge) points r_b.  Proof: additivity on direct sums extends the induced function F on the profile monoid M to a group homomorphism on the Grothendieck lattice M^gp <= Z^m; any group homomorphism M^gp -> R is the restriction of a linear functional c.x on R^m.  Normalisation forces sum c_i = 1. Multiplicativity F(p box q)=F(p)F(q) is equivalent, after using sum c_i=1, to sum_{i<j} c_i c_j (p_i-p_j)(q_i-q_j)=0.  When the achievable profile pairs span R^{C(m,2)}, all pairwise products c_i c_j vanish, so exactly one c_i=1: F is r_b."
+    },
+    "sources_and_status": {
+      "additional_searches": [
+        {
+          "query": "Strassen asymptotic spectrum tensors field extension restriction map X(K) to X(F) surjective real complex",
+          "response_id": "my0cbvd99ps80d"
+        },
+        {
+          "query": "asymptotic spectrum tensors real complex spectral points field Strassen 1988 restriction map",
+          "response_id": "my0cbvp7z06d3d"
+        }
+      ],
+      "fetches": {
+        "ALP": "my0c8vzcf2xvty",
+        "Alman_Li": "my0ccj5p9au4hn",
+        "BCFLN": "my0c8ud7sv6phu",
+        "CVZ": "my0c8qcdocqtdg",
+        "SDW": "my0cchx14ysols",
+        "VZ_abstract": "my0c8yqk6cwfdw",
+        "VZ_html": "my0c92h2jpixfn",
+        "VanDenBerg": "my0cbyl7y83xhi"
+      },
+      "novelty_scope": "No priority claim is made.  The rank-only classification, pointwise-operation refutations, algebra-functional obstructions, smaller ALP (T_{p,q}) witness certificate (p,q)=(36,25), exact W interval and twisted-pair evaluation are incremental structural results on top of CVZ/BCFLN/VZ/ALP/SDW and the committed Wave-3 lanes (R17SPEC2, R17BALADV, R17FOUR, R17ISO, R17MINF).",
+      "ok": true,
+      "sources": [
+        {
+          "authors": "M. Christandl, P. Vrana, J. Zuiddam",
+          "key": "CVZ23",
+          "title": "Universal points in the asymptotic spectrum of tensors",
+          "url": "https://arxiv.org/abs/1709.07851",
+          "used": "S1.1 spectral-point axioms; Example 1.4 gauge points (Strassen 1988 Eq. 3.10); Theorem 1.1 spectral theorem; Proposition 1.6 Q~=min, R~=max; Lemma 3.2; Definition 3.14; Theorem 3.24; Theorem 3.30 (singleton E^theta=E_theta); Corollary 3.31 (singleton universal spectral point); Theorem 3.35; Theorem 5.3/Corollary 5.7 (asymptotic slice rank as min of singleton quantum functionals)",
+          "version": "arXiv:1709.07851v3 (26 May 2018); J. Amer. Math. Soc. 36(1) (2023) 31-79, DOI 10.1090/jams/996"
+        },
+        {
+          "authors": "N. Botero, M. Christandl, T. C. Fraser, I. Leigh, H. Nieuwboer",
+          "key": "BCFLN26",
+          "title": "On quantum functionals for higher-order tensors",
+          "url": "https://arxiv.org/abs/2604.18283",
+          "used": "intro: single-bipartition upper quantum functional equals flattening rank, and flattening rank is a universal spectral point for every subset S; Theorem 3.1; Theorem 3.14 (lower quantum functionals not spectral outside singleton regime); Definition 4.1 (T_lq); Proposition 4.2; Proposition 4.3 (Strassen/WZ extension); Remark 4.5; Theorem 4.6; Proposition 4.12; Claim D.3; Remark D.4; footnote 6 (grouping induces spectral points)",
+          "version": "arXiv:2604.18283v2 (18 Sep 2026)"
+        },
+        {
+          "authors": "J. Alman, B. Li, K. Pratt",
+          "key": "ALP26",
+          "title": "The edge of the asymptotic spectrum of tensors",
+          "url": "https://arxiv.org/abs/2604.01386",
+          "used": "Theorem 1.1/Corollary 8.7 (edge upper support functionals universal over every field); Theorem 1.2/Corollary 8.8 (HN formula); Proposition 1.9/Theorem 3.22 (higher-mode spectral point outside grouped quantum functionals); Corollary 1.8/Theorem 3.9 (ACR is a minimization of spectral points); Lemmas 3.17-3.21; Proposition 3.21 ACR(T_{p,q})=min_rho 2(p^rho+q^{1-rho}); Lemma 3.19 min over quantum class of T_{p,q} = 2(sqrt(p)+sqrt(q)) for min(p,q)>2(sqrt(p)+sqrt(q)); Theorem 8.11",
+          "version": "arXiv:2604.01386v2 (27 Sep 2026), FOCS 2026"
+        },
+        {
+          "authors": "P. Vrana, J. Zuiddam",
+          "key": "VZ26",
+          "title": "The asymptotic spectrum of tensors is connected",
+          "url": "https://arxiv.org/abs/2611.34664",
+          "used": "main theorem: path-connectedness/contractibility; values of spectral points at any fixed complex tensor form the closed interval [Q~(T),R~(T)]; Q~(MM_2)=4 and R~(MM_2)=2^omega; asymptotic rank and asymptotic subrank are not multiplicative (using <2,2,2>=<2,1,1>(x)<1,2,1>(x)<1,1,2>); W asymptotic subrank 3*2^{-2/3} (attributed to Strassen 1991 Theorem 6.7)",
+          "version": "arXiv:2611.34664v1 (25 Nov 2026)"
+        },
+        {
+          "authors": "K. Sakabe, M. L. Dogan, M. Walter",
+          "key": "SDW26",
+          "title": "Strassen's support functionals coincide with the quantum functionals",
+          "url": "https://arxiv.org/abs/2601.21553",
+          "used": "Theorem I.1: F_theta(t)=zeta^theta(t) for every complex tensor and every theta; Corollary I.2; Theorem I.3 minimax formula",
+          "version": "arXiv:2601.21553v2 (2 Oct 2026), FOCS 2026"
+        },
+        {
+          "authors": "J. Alman, B. Li",
+          "key": "AL26",
+          "title": "Asymptotic Rank Speedup Theorems, Revisited",
+          "url": "https://arxiv.org/abs/2605.21738",
+          "used": "Theorem 1.2 (R~(cw_2)=3 implies omega=2); Theorem 1.3 (R~(cw_2)<3.931); context only for open omega bounds",
+          "version": "arXiv:2605.21738v2 (23 Sep 2026), CCC 2026"
+        },
+        {
+          "authors": "M. Van Den Berg et al.",
+          "key": "VdB25",
+          "title": "Moment polytopes of tensors (arXiv:2503.22633v1)",
+          "url": "https://arxiv.org/abs/2503.22633",
+          "used": "context only (moment-polytope separation; border subrank bound); no lane theorem relies on it",
+          "version": "arXiv:2503.22633v1 (28 Mar 2025)"
+        },
+        {
+          "authors": "V. Strassen",
+          "key": "STR88",
+          "title": "The asymptotic spectrum of tensors",
+          "url": "https://doi.org/10.1515/crll.1988.384.102",
+          "used": "Proposition 3.3 (extension of spectral points from a sub-semiring, as cited in BCFLN Proposition 4.3 and WZ Theorem 4.16); Eq. 3.10 (gauge points); Corollaries 6.6-6.8 (intervals; as cited in VZ)",
+          "version": "J. Reine Angew. Math. 384 (1988) 102-152"
+        },
+        {
+          "authors": "V. Strassen",
+          "key": "STR91",
+          "title": "Degeneration and complexity of bilinear maps",
+          "url": "https://doi.org/10.1515/crll.1993.443.127",
+          "used": "cited via VZ26 for asymptotic subrank of W = 3*2^{-2/3}",
+          "version": "J. Reine Angew. Math. 443 (1993) 127-152; Theorem 6.7 (W subrank)"
+        },
+        {
+          "authors": "V. Strassen (1969); S. Winograd (1971); Y. Shitov (2019)",
+          "key": "STR69_WIN71_SH19",
+          "title": "Gaussian elimination is not optimal; On multiplication of 2x2 matrices; A counterexample to Strassen's direct sum conjecture",
+          "url": "https://doi.org/10.1007/BF02165411",
+          "used": "R(MM_2)=7 (upper 1969, lower 1971); tensor rank is not additive (2019); the seven-term decomposition itself is re-verified exactly in this lane",
+          "version": "Numer. Math. 13 (1969) 354-356; Linear Algebra Appl. 4 (1971) 381-388; Acta Math. 223 (2019) 1-12"
+        },
+        {
+          "authors": "A. Wigderson, J. Zuiddam",
+          "key": "WZ26",
+          "title": "Asymptotic spectra: theory, applications and extensions",
+          "url": "https://www.math.ias.edu/~avi/PUBLICATIONS/Wigderson_Zuiddam_Final_2025.pdf",
+          "used": "extension theorem for spectral points from a subsemiring",
+          "version": "book, Theorem 4.16 (as cited in BCFLN Proposition 4.3)"
+        },
+        {
+          "authors": "Houlberg",
+          "key": "HOULBERG_CAUTION",
+          "title": "AI-authored unrefereed packet (Zenodo DOI 10.5281/zenodo.25205987)",
+          "url": "https://doi.org/10.5281/zenodo.25205987",
+          "used": "no theorem, number or claim in this lane relies on it",
+          "version": "v1.1.0 (14 Dec 2026)"
+        }
+      ],
+      "status_labels": {
+        "conjectural": "open problems and explicit conditional links only",
+        "independently reproduced": "external theorem cited with exact version/theorem number and exact finite certificate",
+        "numerically supported": "not used",
+        "proved": "symbolic proof in notes.md plus exact integer/rational certificates",
+        "refuted": "explicit candidate functional refuted by an exact finite counterexample"
+      },
+      "web_search_startup": {
+        "provider": "openai",
+        "purpose": "required Round-17 startup verification before any lane edit; confirmed singleton quantum functional = one-leg flattening rank",
+        "query": "Christandl Vrana Zuiddam universal points asymptotic spectrum tensors quantum functionals singleton rank",
+        "response_id": "my0c8kx3qi6x3p"
+      }
+    },
+    "subsemiring_and_collapse": {
+      "cut_rank_multiplicative": {
+        "checks": 48,
+        "ok": true
+      },
+      "interval_value_family": {
+        "exact_examples": {
+          "Delta_4": {
+            "interval": "[4,4]"
+          },
+          "M_2": {
+            "exotic_value_iff": "omega > 2",
+            "interval": "[4, 2^omega]"
+          },
+          "W": {
+            "certified": true,
+            "interval": "[3*2^{-2/3}, 2]",
+            "rational_point": "19/10"
+          },
+          "unit_U2_to_4": {
+            "interval": "[2,2]"
+          }
+        },
+        "ok": true,
+        "statement": "For every complex tensor T, the set {phi(T): phi in X} equals the closed interval [Q~(T), R~(T)] (VZ26 main theorem).  Combined with Strassen duality this yields, for every x in that interval, a universal spectral point phi with phi(T)=x.  This is an existence schema (nonconstructive extension step), not an explicit new point formula and no claim that the point lies outside QG4."
+      },
+      "ok": true,
+      "real_vs_complex": {
+        "all_declared_tensors_are_rational": true,
+        "new_values_from_real_points": 0,
+        "ok": true,
+        "statement": "R-tensors form a unital sub-semiring of C-tensors, so by Strassen's extension theorem (STR88 Prop. 3.3; WZ Thm 4.16; cf. BCFLN26 Prop. 4.3) every real spectral point extends to a complex spectral point.  Conversely restricting a complex spectral point to real tensors gives a real spectral point.  Hence for real (in particular rational) tensors the set of values of real and complex spectral points coincides; the real/complex distinction cannot separate any declared pair."
+      },
+      "subsemiring_criterion": {
+        "application_flat_pair": "For a matched all-cuts-flat pair T,S, every monomial T^{x a} (x) S^{x b} has profile r_b^{a+b}, independent of the split between T and S.  Therefore the sub-semiring they generate has profile-swap symmetry, every rank-only spectral point on it agrees on T and S, and any extension of a rank-only point is blind.",
+        "ok": true,
+        "source": "STR88 Proposition 3.3; WZ Theorem 4.16; BCFLN26 Proposition 4.3",
+        "statement": "For tensors T,S of arity k, a universal spectral point separates T and S if and only if there exists a unital sub-semiring A of k-tensors containing T,S and a spectral point phi_A on A with phi_A(T) != phi_A(S).  In particular, if a specified spectral point on a sub-semiring has equal values on T,S, every universal extension of it is blind on the pair."
+      },
+      "tensor_power_collapse": {
+        "D4_Q8_m1_certificate": {
+          "local_unitary_equivalence_verified": true,
+          "values": "phi(T_D4)^1 = phi(T_Q8)^1"
+        },
+        "ok": true,
+        "statement": "If T^{x m} <= S^{x m} and S^{x m} <= T^{x m} for some m >= 1, then every universal spectral point satisfies phi(T)^m = phi(S)^m and hence phi(T)=phi(S).",
+        "twisted_pair_m2_rank": {
+          "all_three_equal_256": true,
+          "crossing_cut_rank_squared": 256,
+          "statement": "rank(T_0^{x2}) = rank(T_1^{x2}) = 256 (support 256; crossing cut rank 16^2 = 256 by cut-rank multiplicativity).  Equal ranks give no obstruction to LU equivalence at m=2; LU status of the squares is open.",
+          "support_T0_squared": 256,
+          "support_T1_squared": 256
+        }
+      }
+    },
+    "tensor_catalog": {
+      "ok": true,
+      "pairs": [
+        {
+          "A": "Delta_4",
+          "B": "M_2",
+          "all_flat_A": true,
+          "all_flat_B": true,
+          "all_maximal_rank_A": true,
+          "balanced_A": true,
+          "balanced_B": true,
+          "dims_A": [
+            4,
+            4,
+            4
+          ],
+          "dims_B": [
+            4,
+            4,
+            4
+          ],
+          "k": 3,
+          "ok": true,
+          "pair": "Delta_4_vs_M_2",
+          "profile_equal": true,
+          "ranks_A": [
+            4,
+            4,
+            4
+          ],
+          "ranks_B": [
+            4,
+            4,
+            4
+          ]
+        },
+        {
+          "A": "OA_plus",
+          "B": "OA_minus",
+          "all_flat_A": true,
+          "all_flat_B": true,
+          "all_maximal_rank_A": true,
+          "balanced_A": true,
+          "balanced_B": true,
+          "dims_A": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "dims_B": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "k": 4,
+          "ok": true,
+          "pair": "OA_plus_vs_OA_minus",
+          "profile_equal": true,
+          "ranks_A": [
+            4,
+            16,
+            16,
+            4,
+            16,
+            4,
+            4
+          ],
+          "ranks_B": [
+            4,
+            16,
+            16,
+            4,
+            16,
+            4,
+            4
+          ]
+        },
+        {
+          "A": "D4",
+          "B": "Q8",
+          "all_flat_A": false,
+          "all_flat_B": false,
+          "all_maximal_rank_A": false,
+          "balanced_A": true,
+          "balanced_B": true,
+          "dims_A": [
+            8,
+            8,
+            8,
+            8
+          ],
+          "dims_B": [
+            8,
+            8,
+            8,
+            8
+          ],
+          "k": 4,
+          "ok": true,
+          "pair": "D4_vs_Q8",
+          "profile_equal": true,
+          "ranks_A": [
+            8,
+            8,
+            20,
+            8,
+            8,
+            8,
+            8
+          ],
+          "ranks_B": [
+            8,
+            8,
+            20,
+            8,
+            8,
+            8,
+            8
+          ]
+        },
+        {
+          "A": "T1_m1",
+          "B": "T2_m1",
+          "all_flat_A": true,
+          "all_flat_B": true,
+          "all_maximal_rank_A": false,
+          "balanced_A": true,
+          "balanced_B": true,
+          "dims_A": [
+            8,
+            4,
+            4,
+            2
+          ],
+          "dims_B": [
+            8,
+            4,
+            4,
+            2
+          ],
+          "k": 4,
+          "ok": true,
+          "pair": "T1_m1_vs_T2_m1",
+          "profile_equal": true,
+          "ranks_A": [
+            8,
+            8,
+            8,
+            2,
+            4,
+            4,
+            4
+          ],
+          "ranks_B": [
+            8,
+            8,
+            8,
+            2,
+            4,
+            4,
+            4
+          ]
+        },
+        {
+          "A": "T1_m2",
+          "B": "T2_m2",
+          "all_flat_A": true,
+          "all_flat_B": true,
+          "all_maximal_rank_A": false,
+          "balanced_A": true,
+          "balanced_B": true,
+          "dims_A": [
+            16,
+            4,
+            4,
+            2,
+            2
+          ],
+          "dims_B": [
+            16,
+            4,
+            4,
+            2,
+            2
+          ],
+          "k": 5,
+          "ok": true,
+          "pair": "T1_m2_vs_T2_m2",
+          "profile_equal": true,
+          "ranks_A": [
+            16,
+            16,
+            16,
+            4,
+            8,
+            8,
+            8,
+            2,
+            8,
+            8,
+            8,
+            2,
+            4,
+            4,
+            4
+          ],
+          "ranks_B": [
+            16,
+            16,
+            16,
+            4,
+            8,
+            8,
+            8,
+            2,
+            8,
+            8,
+            8,
+            2,
+            4,
+            4,
+            4
+          ]
+        },
+        {
+          "A": "T_trivial_cocycle",
+          "B": "T_nondegenerate_cocycle",
+          "all_flat_A": true,
+          "all_flat_B": true,
+          "all_maximal_rank_A": false,
+          "balanced_A": true,
+          "balanced_B": true,
+          "dims_A": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "dims_B": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "k": 4,
+          "ok": true,
+          "pair": "Twisted_Z2xZ2_pair",
+          "profile_equal": true,
+          "ranks_A": [
+            4,
+            4,
+            16,
+            4,
+            16,
+            4,
+            4
+          ],
+          "ranks_B": [
+            4,
+            4,
+            16,
+            4,
+            16,
+            4,
+            4
+          ]
+        }
+      ],
+      "ranks": {
+        "D4": {
+          "rank_bounds": [
+            20,
+            512
+          ],
+          "reason": "max flattening rank 20 lower; support 512 upper"
+        },
+        "Delta_4": {
+          "rank": 4,
+          "reason": "unit tensor <4>_3; flattening ranks = 4"
+        },
+        "M_2": {
+          "rank_bounds": [
+            4,
+            7
+          ],
+          "rank_exact_cited": "R(M_2)=7 (Strassen 1969 upper; Winograd 1971 lower)",
+          "rank_upper_certificate": "Strassen seven-term decomposition (verified exact)"
+        },
+        "OA_minus": {
+          "rank": 16,
+          "reason": "support 16 upper; maximal flattening rank 16 lower"
+        },
+        "OA_plus": {
+          "rank": 16,
+          "reason": "support 16 upper; maximal flattening rank 16 lower"
+        },
+        "Q8": {
+          "rank_bounds": [
+            20,
+            512
+          ],
+          "reason": "max flattening rank 20 lower; support 512 upper"
+        },
+        "T1_m1": {
+          "context": "committed R17FOUR refines to [9,14] (row-space obstruction + Strassen7 (x) Bell2)",
+          "rank_bounds": [
+            8,
+            16
+          ]
+        },
+        "T1_m2": {
+          "context": "committed R17FOUR refines to [17,28]",
+          "rank_bounds": [
+            16,
+            32
+          ]
+        },
+        "T2_m1": {
+          "rank": 8,
+          "reason": "support 8 upper; maximal cut rank 8 lower"
+        },
+        "T2_m2": {
+          "rank": 16,
+          "reason": "support 16 upper; maximal cut rank 16 lower"
+        },
+        "T_nondegenerate_cocycle": {
+          "rank": 16,
+          "reason": "support 16 upper; crossing (mask 5) flattening rank 16 lower"
+        },
+        "T_trivial_cocycle": {
+          "rank": 16,
+          "reason": "support 16 upper; crossing (mask 5) flattening rank 16 lower"
+        }
+      },
+      "strassen7_certificate": {
+        "equal": true,
+        "ok": true,
+        "support_matrix_mult": 8,
+        "support_product": 8,
+        "term_count": 7
+      },
+      "tensors": {
+        "D4": {
+          "balanced": true,
+          "balanced_parties": [
+            {
+              "balanced": true,
+              "dim": 8,
+              "flat": true,
+              "mask": 1,
+              "party": 0,
+              "rank": 8
+            },
+            {
+              "balanced": true,
+              "dim": 8,
+              "flat": true,
+              "mask": 13,
+              "party": 1,
+              "rank": 8
+            },
+            {
+              "balanced": true,
+              "dim": 8,
+              "flat": true,
+              "mask": 11,
+              "party": 2,
+              "rank": 8
+            },
+            {
+              "balanced": true,
+              "dim": 8,
+              "flat": true,
+              "mask": 7,
+              "party": 3,
+              "rank": 8
+            }
+          ],
+          "dims": [
+            8,
+            8,
+            8,
+            8
+          ],
+          "norm_sq": 512,
+          "profile": [
+            {
+              "dim_C": 512,
+              "dim_S": 8,
+              "flat": true,
+              "mask": 1,
+              "max_rank": true,
+              "nonzero_eig": "1/8",
+              "rank": 8,
+              "trace_G": 512,
+              "zeros": 0
+            },
+            {
+              "dim_C": 64,
+              "dim_S": 64,
+              "flat": true,
+              "mask": 3,
+              "max_rank": false,
+              "nonzero_eig": "1/8",
+              "rank": 8,
+              "trace_G": 512,
+              "zeros": 56
+            },
+            {
+              "dim_C": 64,
+              "dim_S": 64,
+              "flat": false,
+              "mask": 5,
+              "max_rank": false,
+              "nonzero_eig": null,
+              "rank": 20,
+              "trace_G": 512,
+              "zeros": 44
+            },
+            {
+              "dim_C": 8,
+              "dim_S": 512,
+              "flat": true,
+              "mask": 7,
+              "max_rank": true,
+              "nonzero_eig": "1/8",
+              "rank": 8,
+              "trace_G": 512,
+              "zeros": 504
+            },
+            {
+              "dim_C": 64,
+              "dim_S": 64,
+              "flat": true,
+              "mask": 9,
+              "max_rank": false,
+              "nonzero_eig": "1/8",
+              "rank": 8,
+              "trace_G": 512,
+              "zeros": 56
+            },
+            {
+              "dim_C": 8,
+              "dim_S": 512,
+              "flat": true,
+              "mask": 11,
+              "max_rank": true,
+              "nonzero_eig": "1/8",
+              "rank": 8,
+              "trace_G": 512,
+              "zeros": 504
+            },
+            {
+              "dim_C": 8,
+              "dim_S": 512,
+              "flat": true,
+              "mask": 13,
+              "max_rank": true,
+              "nonzero_eig": "1/8",
+              "rank": 8,
+              "trace_G": 512,
+              "zeros": 504
+            }
+          ],
+          "support_size": 512
+        },
+        "Delta_4": {
+          "balanced": true,
+          "balanced_parties": [
+            {
+              "balanced": true,
+              "dim": 4,
+              "flat": true,
+              "mask": 1,
+              "party": 0,
+              "rank": 4
+            },
+            {
+              "balanced": true,
+              "dim": 4,
+              "flat": true,
+              "mask": 5,
+              "party": 1,
+              "rank": 4
+            },
+            {
+              "balanced": true,
+              "dim": 4,
+              "flat": true,
+              "mask": 3,
+              "party": 2,
+              "rank": 4
+            }
+          ],
+          "dims": [
+            4,
+            4,
+            4
+          ],
+          "norm_sq": 4,
+          "profile": [
+            {
+              "dim_C": 16,
+              "dim_S": 4,
+              "flat": true,
+              "mask": 1,
+              "max_rank": true,
+              "nonzero_eig": "1/4",
+              "rank": 4,
+              "trace_G": 4,
+              "zeros": 0
+            },
+            {
+              "dim_C": 4,
+              "dim_S": 16,
+              "flat": true,
+              "mask": 3,
+              "max_rank": true,
+              "nonzero_eig": "1/4",
+              "rank": 4,
+              "trace_G": 4,
+              "zeros": 12
+            },
+            {
+              "dim_C": 4,
+              "dim_S": 16,
+              "flat": true,
+              "mask": 5,
+              "max_rank": true,
+              "nonzero_eig": "1/4",
+              "rank": 4,
+              "trace_G": 4,
+              "zeros": 12
+            }
+          ],
+          "support_size": 4
+        },
+        "M_2": {
+          "balanced": true,
+          "balanced_parties": [
+            {
+              "balanced": true,
+              "dim": 4,
+              "flat": true,
+              "mask": 1,
+              "party": 0,
+              "rank": 4
+            },
+            {
+              "balanced": true,
+              "dim": 4,
+              "flat": true,
+              "mask": 5,
+              "party": 1,
+              "rank": 4
+            },
+            {
+              "balanced": true,
+              "dim": 4,
+              "flat": true,
+              "mask": 3,
+              "party": 2,
+              "rank": 4
+            }
+          ],
+          "dims": [
+            4,
+            4,
+            4
+          ],
+          "norm_sq": 8,
+          "profile": [
+            {
+              "dim_C": 16,
+              "dim_S": 4,
+              "flat": true,
+              "mask": 1,
+              "max_rank": true,
+              "nonzero_eig": "1/4",
+              "rank": 4,
+              "trace_G": 8,
+              "zeros": 0
+            },
+            {
+              "dim_C": 4,
+              "dim_S": 16,
+              "flat": true,
+              "mask": 3,
+              "max_rank": true,
+              "nonzero_eig": "1/4",
+              "rank": 4,
+              "trace_G": 8,
+              "zeros": 12
+            },
+            {
+              "dim_C": 4,
+              "dim_S": 16,
+              "flat": true,
+              "mask": 5,
+              "max_rank": true,
+              "nonzero_eig": "1/4",
+              "rank": 4,
+              "trace_G": 8,
+              "zeros": 12
+            }
+          ],
+          "support_size": 8
+        },
+        "OA_minus": {
+          "balanced": true,
+          "balanced_parties": [
+            {
+              "balanced": true,
+              "dim": 4,
+              "flat": true,
+              "mask": 1,
+              "party": 0,
+              "rank": 4
+            },
+            {
+              "balanced": true,
+              "dim": 4,
+              "flat": true,
+              "mask": 13,
+              "party": 1,
+              "rank": 4
+            },
+            {
+              "balanced": true,
+              "dim": 4,
+              "flat": true,
+              "mask": 11,
+              "party": 2,
+              "rank": 4
+            },
+            {
+              "balanced": true,
+              "dim": 4,
+              "flat": true,
+              "mask": 7,
+              "party": 3,
+              "rank": 4
+            }
+          ],
+          "dims": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "norm_sq": 16,
+          "profile": [
+            {
+              "dim_C": 64,
+              "dim_S": 4,
+              "flat": true,
+              "mask": 1,
+              "max_rank": true,
+              "nonzero_eig": "1/4",
+              "rank": 4,
+              "trace_G": 16,
+              "zeros": 0
+            },
+            {
+              "dim_C": 16,
+              "dim_S": 16,
+              "flat": true,
+              "mask": 3,
+              "max_rank": true,
+              "nonzero_eig": "1/16",
+              "rank": 16,
+              "trace_G": 16,
+              "zeros": 0
+            },
+            {
+              "dim_C": 16,
+              "dim_S": 16,
+              "flat": true,
+              "mask": 5,
+              "max_rank": true,
+              "nonzero_eig": "1/16",
+              "rank": 16,
+              "trace_G": 16,
+              "zeros": 0
+            },
+            {
+              "dim_C": 4,
+              "dim_S": 64,
+              "flat": true,
+              "mask": 7,
+              "max_rank": true,
+              "nonzero_eig": "1/4",
+              "rank": 4,
+              "trace_G": 16,
+              "zeros": 60
+            },
+            {
+              "dim_C": 16,
+              "dim_S": 16,
+              "flat": true,
+              "mask": 9,
+              "max_rank": true,
+              "nonzero_eig": "1/16",
+              "rank": 16,
+              "trace_G": 16,
+              "zeros": 0
+            },
+            {
+              "dim_C": 4,
+              "dim_S": 64,
+              "flat": true,
+              "mask": 11,
+              "max_rank": true,
+              "nonzero_eig": "1/4",
+              "rank": 4,
+              "trace_G": 16,
+              "zeros": 60
+            },
+            {
+              "dim_C": 4,
+              "dim_S": 64,
+              "flat": true,
+              "mask": 13,
+              "max_rank": true,
+              "nonzero_eig": "1/4",
+              "rank": 4,
+              "trace_G": 16,
+              "zeros": 60
+            }
+          ],
+          "support_size": 16
+        },
+        "OA_plus": {
+          "balanced": true,
+          "balanced_parties": [
+            {
+              "balanced": true,
+              "dim": 4,
+              "flat": true,
+              "mask": 1,
+              "party": 0,
+              "rank": 4
+            },
+            {
+              "balanced": true,
+              "dim": 4,
+              "flat": true,
+              "mask": 13,
+              "party": 1,
+              "rank": 4
+            },
+            {
+              "balanced": true,
+              "dim": 4,
+              "flat": true,
+              "mask": 11,
+              "party": 2,
+              "rank": 4
+            },
+            {
+              "balanced": true,
+              "dim": 4,
+              "flat": true,
+              "mask": 7,
+              "party": 3,
+              "rank": 4
+            }
+          ],
+          "dims": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "norm_sq": 16,
+          "profile": [
+            {
+              "dim_C": 64,
+              "dim_S": 4,
+              "flat": true,
+              "mask": 1,
+              "max_rank": true,
+              "nonzero_eig": "1/4",
+              "rank": 4,
+              "trace_G": 16,
+              "zeros": 0
+            },
+            {
+              "dim_C": 16,
+              "dim_S": 16,
+              "flat": true,
+              "mask": 3,
+              "max_rank": true,
+              "nonzero_eig": "1/16",
+              "rank": 16,
+              "trace_G": 16,
+              "zeros": 0
+            },
+            {
+              "dim_C": 16,
+              "dim_S": 16,
+              "flat": true,
+              "mask": 5,
+              "max_rank": true,
+              "nonzero_eig": "1/16",
+              "rank": 16,
+              "trace_G": 16,
+              "zeros": 0
+            },
+            {
+              "dim_C": 4,
+              "dim_S": 64,
+              "flat": true,
+              "mask": 7,
+              "max_rank": true,
+              "nonzero_eig": "1/4",
+              "rank": 4,
+              "trace_G": 16,
+              "zeros": 60
+            },
+            {
+              "dim_C": 16,
+              "dim_S": 16,
+              "flat": true,
+              "mask": 9,
+              "max_rank": true,
+              "nonzero_eig": "1/16",
+              "rank": 16,
+              "trace_G": 16,
+              "zeros": 0
+            },
+            {
+              "dim_C": 4,
+              "dim_S": 64,
+              "flat": true,
+              "mask": 11,
+              "max_rank": true,
+              "nonzero_eig": "1/4",
+              "rank": 4,
+              "trace_G": 16,
+              "zeros": 60
+            },
+            {
+              "dim_C": 4,
+              "dim_S": 64,
+              "flat": true,
+              "mask": 13,
+              "max_rank": true,
+              "nonzero_eig": "1/4",
+              "rank": 4,
+              "trace_G": 16,
+              "zeros": 60
+            }
+          ],
+          "support_size": 16
+        },
+        "Q8": {
+          "balanced": true,
+          "balanced_parties": [
+            {
+              "balanced": true,
+              "dim": 8,
+              "flat": true,
+              "mask": 1,
+              "party": 0,
+              "rank": 8
+            },
+            {
+              "balanced": true,
+              "dim": 8,
+              "flat": true,
+              "mask": 13,
+              "party": 1,
+              "rank": 8
+            },
+            {
+              "balanced": true,
+              "dim": 8,
+              "flat": true,
+              "mask": 11,
+              "party": 2,
+              "rank": 8
+            },
+            {
+              "balanced": true,
+              "dim": 8,
+              "flat": true,
+              "mask": 7,
+              "party": 3,
+              "rank": 8
+            }
+          ],
+          "dims": [
+            8,
+            8,
+            8,
+            8
+          ],
+          "norm_sq": 512,
+          "profile": [
+            {
+              "dim_C": 512,
+              "dim_S": 8,
+              "flat": true,
+              "mask": 1,
+              "max_rank": true,
+              "nonzero_eig": "1/8",
+              "rank": 8,
+              "trace_G": 512,
+              "zeros": 0
+            },
+            {
+              "dim_C": 64,
+              "dim_S": 64,
+              "flat": true,
+              "mask": 3,
+              "max_rank": false,
+              "nonzero_eig": "1/8",
+              "rank": 8,
+              "trace_G": 512,
+              "zeros": 56
+            },
+            {
+              "dim_C": 64,
+              "dim_S": 64,
+              "flat": false,
+              "mask": 5,
+              "max_rank": false,
+              "nonzero_eig": null,
+              "rank": 20,
+              "trace_G": 512,
+              "zeros": 44
+            },
+            {
+              "dim_C": 8,
+              "dim_S": 512,
+              "flat": true,
+              "mask": 7,
+              "max_rank": true,
+              "nonzero_eig": "1/8",
+              "rank": 8,
+              "trace_G": 512,
+              "zeros": 504
+            },
+            {
+              "dim_C": 64,
+              "dim_S": 64,
+              "flat": true,
+              "mask": 9,
+              "max_rank": false,
+              "nonzero_eig": "1/8",
+              "rank": 8,
+              "trace_G": 512,
+              "zeros": 56
+            },
+            {
+              "dim_C": 8,
+              "dim_S": 512,
+              "flat": true,
+              "mask": 11,
+              "max_rank": true,
+              "nonzero_eig": "1/8",
+              "rank": 8,
+              "trace_G": 512,
+              "zeros": 504
+            },
+            {
+              "dim_C": 8,
+              "dim_S": 512,
+              "flat": true,
+              "mask": 13,
+              "max_rank": true,
+              "nonzero_eig": "1/8",
+              "rank": 8,
+              "trace_G": 512,
+              "zeros": 504
+            }
+          ],
+          "support_size": 512
+        },
+        "T1_m1": {
+          "balanced": true,
+          "balanced_parties": [
+            {
+              "balanced": true,
+              "dim": 8,
+              "flat": true,
+              "mask": 1,
+              "party": 0,
+              "rank": 8
+            },
+            {
+              "balanced": true,
+              "dim": 4,
+              "flat": true,
+              "mask": 13,
+              "party": 1,
+              "rank": 4
+            },
+            {
+              "balanced": true,
+              "dim": 4,
+              "flat": true,
+              "mask": 11,
+              "party": 2,
+              "rank": 4
+            },
+            {
+              "balanced": true,
+              "dim": 2,
+              "flat": true,
+              "mask": 7,
+              "party": 3,
+              "rank": 2
+            }
+          ],
+          "dims": [
+            8,
+            4,
+            4,
+            2
+          ],
+          "norm_sq": 16,
+          "profile": [
+            {
+              "dim_C": 32,
+              "dim_S": 8,
+              "flat": true,
+              "mask": 1,
+              "max_rank": true,
+              "nonzero_eig": "1/8",
+              "rank": 8,
+              "trace_G": 16,
+              "zeros": 0
+            },
+            {
+              "dim_C": 8,
+              "dim_S": 32,
+              "flat": true,
+              "mask": 3,
+              "max_rank": true,
+              "nonzero_eig": "1/8",
+              "rank": 8,
+              "trace_G": 16,
+              "zeros": 24
+            },
+            {
+              "dim_C": 8,
+              "dim_S": 32,
+              "flat": true,
+              "mask": 5,
+              "max_rank": true,
+              "nonzero_eig": "1/8",
+              "rank": 8,
+              "trace_G": 16,
+              "zeros": 24
+            },
+            {
+              "dim_C": 2,
+              "dim_S": 128,
+              "flat": true,
+              "mask": 7,
+              "max_rank": true,
+              "nonzero_eig": "1/2",
+              "rank": 2,
+              "trace_G": 16,
+              "zeros": 126
+            },
+            {
+              "dim_C": 16,
+              "dim_S": 16,
+              "flat": true,
+              "mask": 9,
+              "max_rank": false,
+              "nonzero_eig": "1/4",
+              "rank": 4,
+              "trace_G": 16,
+              "zeros": 12
+            },
+            {
+              "dim_C": 4,
+              "dim_S": 64,
+              "flat": true,
+              "mask": 11,
+              "max_rank": true,
+              "nonzero_eig": "1/4",
+              "rank": 4,
+              "trace_G": 16,
+              "zeros": 60
+            },
+            {
+              "dim_C": 4,
+              "dim_S": 64,
+              "flat": true,
+              "mask": 13,
+              "max_rank": true,
+              "nonzero_eig": "1/4",
+              "rank": 4,
+              "trace_G": 16,
+              "zeros": 60
+            }
+          ],
+          "support_size": 16
+        },
+        "T1_m2": {
+          "balanced": true,
+          "balanced_parties": [
+            {
+              "balanced": true,
+              "dim": 16,
+              "flat": true,
+              "mask": 1,
+              "party": 0,
+              "rank": 16
+            },
+            {
+              "balanced": true,
+              "dim": 4,
+              "flat": true,
+              "mask": 29,
+              "party": 1,
+              "rank": 4
+            },
+            {
+              "balanced": true,
+              "dim": 4,
+              "flat": true,
+              "mask": 27,
+              "party": 2,
+              "rank": 4
+            },
+            {
+              "balanced": true,
+              "dim": 2,
+              "flat": true,
+              "mask": 23,
+              "party": 3,
+              "rank": 2
+            },
+            {
+              "balanced": true,
+              "dim": 2,
+              "flat": true,
+              "mask": 15,
+              "party": 4,
+              "rank": 2
+            }
+          ],
+          "dims": [
+            16,
+            4,
+            4,
+            2,
+            2
+          ],
+          "norm_sq": 32,
+          "profile": [
+            {
+              "dim_C": 64,
+              "dim_S": 16,
+              "flat": true,
+              "mask": 1,
+              "max_rank": true,
+              "nonzero_eig": "1/16",
+              "rank": 16,
+              "trace_G": 32,
+              "zeros": 0
+            },
+            {
+              "dim_C": 16,
+              "dim_S": 64,
+              "flat": true,
+              "mask": 3,
+              "max_rank": true,
+              "nonzero_eig": "1/16",
+              "rank": 16,
+              "trace_G": 32,
+              "zeros": 48
+            },
+            {
+              "dim_C": 16,
+              "dim_S": 64,
+              "flat": true,
+              "mask": 5,
+              "max_rank": true,
+              "nonzero_eig": "1/16",
+              "rank": 16,
+              "trace_G": 32,
+              "zeros": 48
+            },
+            {
+              "dim_C": 4,
+              "dim_S": 256,
+              "flat": true,
+              "mask": 7,
+              "max_rank": true,
+              "nonzero_eig": "1/4",
+              "rank": 4,
+              "trace_G": 32,
+              "zeros": 252
+            },
+            {
+              "dim_C": 32,
+              "dim_S": 32,
+              "flat": true,
+              "mask": 9,
+              "max_rank": false,
+              "nonzero_eig": "1/8",
+              "rank": 8,
+              "trace_G": 32,
+              "zeros": 24
+            },
+            {
+              "dim_C": 8,
+              "dim_S": 128,
+              "flat": true,
+              "mask": 11,
+              "max_rank": true,
+              "nonzero_eig": "1/8",
+              "rank": 8,
+              "trace_G": 32,
+              "zeros": 120
+            },
+            {
+              "dim_C": 8,
+              "dim_S": 128,
+              "flat": true,
+              "mask": 13,
+              "max_rank": true,
+              "nonzero_eig": "1/8",
+              "rank": 8,
+              "trace_G": 32,
+              "zeros": 120
+            },
+            {
+              "dim_C": 2,
+              "dim_S": 512,
+              "flat": true,
+              "mask": 15,
+              "max_rank": true,
+              "nonzero_eig": "1/2",
+              "rank": 2,
+              "trace_G": 32,
+              "zeros": 510
+            },
+            {
+              "dim_C": 32,
+              "dim_S": 32,
+              "flat": true,
+              "mask": 17,
+              "max_rank": false,
+              "nonzero_eig": "1/8",
+              "rank": 8,
+              "trace_G": 32,
+              "zeros": 24
+            },
+            {
+              "dim_C": 8,
+              "dim_S": 128,
+              "flat": true,
+              "mask": 19,
+              "max_rank": true,
+              "nonzero_eig": "1/8",
+              "rank": 8,
+              "trace_G": 32,
+              "zeros": 120
+            },
+            {
+              "dim_C": 8,
+              "dim_S": 128,
+              "flat": true,
+              "mask": 21,
+              "max_rank": true,
+              "nonzero_eig": "1/8",
+              "rank": 8,
+              "trace_G": 32,
+              "zeros": 120
+            },
+            {
+              "dim_C": 2,
+              "dim_S": 512,
+              "flat": true,
+              "mask": 23,
+              "max_rank": true,
+              "nonzero_eig": "1/2",
+              "rank": 2,
+              "trace_G": 32,
+              "zeros": 510
+            },
+            {
+              "dim_C": 16,
+              "dim_S": 64,
+              "flat": true,
+              "mask": 25,
+              "max_rank": false,
+              "nonzero_eig": "1/4",
+              "rank": 4,
+              "trace_G": 32,
+              "zeros": 60
+            },
+            {
+              "dim_C": 4,
+              "dim_S": 256,
+              "flat": true,
+              "mask": 27,
+              "max_rank": true,
+              "nonzero_eig": "1/4",
+              "rank": 4,
+              "trace_G": 32,
+              "zeros": 252
+            },
+            {
+              "dim_C": 4,
+              "dim_S": 256,
+              "flat": true,
+              "mask": 29,
+              "max_rank": true,
+              "nonzero_eig": "1/4",
+              "rank": 4,
+              "trace_G": 32,
+              "zeros": 252
+            }
+          ],
+          "support_size": 32
+        },
+        "T2_m1": {
+          "balanced": true,
+          "balanced_parties": [
+            {
+              "balanced": true,
+              "dim": 8,
+              "flat": true,
+              "mask": 1,
+              "party": 0,
+              "rank": 8
+            },
+            {
+              "balanced": true,
+              "dim": 4,
+              "flat": true,
+              "mask": 13,
+              "party": 1,
+              "rank": 4
+            },
+            {
+              "balanced": true,
+              "dim": 4,
+              "flat": true,
+              "mask": 11,
+              "party": 2,
+              "rank": 4
+            },
+            {
+              "balanced": true,
+              "dim": 2,
+              "flat": true,
+              "mask": 7,
+              "party": 3,
+              "rank": 2
+            }
+          ],
+          "dims": [
+            8,
+            4,
+            4,
+            2
+          ],
+          "norm_sq": 8,
+          "profile": [
+            {
+              "dim_C": 32,
+              "dim_S": 8,
+              "flat": true,
+              "mask": 1,
+              "max_rank": true,
+              "nonzero_eig": "1/8",
+              "rank": 8,
+              "trace_G": 8,
+              "zeros": 0
+            },
+            {
+              "dim_C": 8,
+              "dim_S": 32,
+              "flat": true,
+              "mask": 3,
+              "max_rank": true,
+              "nonzero_eig": "1/8",
+              "rank": 8,
+              "trace_G": 8,
+              "zeros": 24
+            },
+            {
+              "dim_C": 8,
+              "dim_S": 32,
+              "flat": true,
+              "mask": 5,
+              "max_rank": true,
+              "nonzero_eig": "1/8",
+              "rank": 8,
+              "trace_G": 8,
+              "zeros": 24
+            },
+            {
+              "dim_C": 2,
+              "dim_S": 128,
+              "flat": true,
+              "mask": 7,
+              "max_rank": true,
+              "nonzero_eig": "1/2",
+              "rank": 2,
+              "trace_G": 8,
+              "zeros": 126
+            },
+            {
+              "dim_C": 16,
+              "dim_S": 16,
+              "flat": true,
+              "mask": 9,
+              "max_rank": false,
+              "nonzero_eig": "1/4",
+              "rank": 4,
+              "trace_G": 8,
+              "zeros": 12
+            },
+            {
+              "dim_C": 4,
+              "dim_S": 64,
+              "flat": true,
+              "mask": 11,
+              "max_rank": true,
+              "nonzero_eig": "1/4",
+              "rank": 4,
+              "trace_G": 8,
+              "zeros": 60
+            },
+            {
+              "dim_C": 4,
+              "dim_S": 64,
+              "flat": true,
+              "mask": 13,
+              "max_rank": true,
+              "nonzero_eig": "1/4",
+              "rank": 4,
+              "trace_G": 8,
+              "zeros": 60
+            }
+          ],
+          "support_size": 8
+        },
+        "T2_m2": {
+          "balanced": true,
+          "balanced_parties": [
+            {
+              "balanced": true,
+              "dim": 16,
+              "flat": true,
+              "mask": 1,
+              "party": 0,
+              "rank": 16
+            },
+            {
+              "balanced": true,
+              "dim": 4,
+              "flat": true,
+              "mask": 29,
+              "party": 1,
+              "rank": 4
+            },
+            {
+              "balanced": true,
+              "dim": 4,
+              "flat": true,
+              "mask": 27,
+              "party": 2,
+              "rank": 4
+            },
+            {
+              "balanced": true,
+              "dim": 2,
+              "flat": true,
+              "mask": 23,
+              "party": 3,
+              "rank": 2
+            },
+            {
+              "balanced": true,
+              "dim": 2,
+              "flat": true,
+              "mask": 15,
+              "party": 4,
+              "rank": 2
+            }
+          ],
+          "dims": [
+            16,
+            4,
+            4,
+            2,
+            2
+          ],
+          "norm_sq": 16,
+          "profile": [
+            {
+              "dim_C": 64,
+              "dim_S": 16,
+              "flat": true,
+              "mask": 1,
+              "max_rank": true,
+              "nonzero_eig": "1/16",
+              "rank": 16,
+              "trace_G": 16,
+              "zeros": 0
+            },
+            {
+              "dim_C": 16,
+              "dim_S": 64,
+              "flat": true,
+              "mask": 3,
+              "max_rank": true,
+              "nonzero_eig": "1/16",
+              "rank": 16,
+              "trace_G": 16,
+              "zeros": 48
+            },
+            {
+              "dim_C": 16,
+              "dim_S": 64,
+              "flat": true,
+              "mask": 5,
+              "max_rank": true,
+              "nonzero_eig": "1/16",
+              "rank": 16,
+              "trace_G": 16,
+              "zeros": 48
+            },
+            {
+              "dim_C": 4,
+              "dim_S": 256,
+              "flat": true,
+              "mask": 7,
+              "max_rank": true,
+              "nonzero_eig": "1/4",
+              "rank": 4,
+              "trace_G": 16,
+              "zeros": 252
+            },
+            {
+              "dim_C": 32,
+              "dim_S": 32,
+              "flat": true,
+              "mask": 9,
+              "max_rank": false,
+              "nonzero_eig": "1/8",
+              "rank": 8,
+              "trace_G": 16,
+              "zeros": 24
+            },
+            {
+              "dim_C": 8,
+              "dim_S": 128,
+              "flat": true,
+              "mask": 11,
+              "max_rank": true,
+              "nonzero_eig": "1/8",
+              "rank": 8,
+              "trace_G": 16,
+              "zeros": 120
+            },
+            {
+              "dim_C": 8,
+              "dim_S": 128,
+              "flat": true,
+              "mask": 13,
+              "max_rank": true,
+              "nonzero_eig": "1/8",
+              "rank": 8,
+              "trace_G": 16,
+              "zeros": 120
+            },
+            {
+              "dim_C": 2,
+              "dim_S": 512,
+              "flat": true,
+              "mask": 15,
+              "max_rank": true,
+              "nonzero_eig": "1/2",
+              "rank": 2,
+              "trace_G": 16,
+              "zeros": 510
+            },
+            {
+              "dim_C": 32,
+              "dim_S": 32,
+              "flat": true,
+              "mask": 17,
+              "max_rank": false,
+              "nonzero_eig": "1/8",
+              "rank": 8,
+              "trace_G": 16,
+              "zeros": 24
+            },
+            {
+              "dim_C": 8,
+              "dim_S": 128,
+              "flat": true,
+              "mask": 19,
+              "max_rank": true,
+              "nonzero_eig": "1/8",
+              "rank": 8,
+              "trace_G": 16,
+              "zeros": 120
+            },
+            {
+              "dim_C": 8,
+              "dim_S": 128,
+              "flat": true,
+              "mask": 21,
+              "max_rank": true,
+              "nonzero_eig": "1/8",
+              "rank": 8,
+              "trace_G": 16,
+              "zeros": 120
+            },
+            {
+              "dim_C": 2,
+              "dim_S": 512,
+              "flat": true,
+              "mask": 23,
+              "max_rank": true,
+              "nonzero_eig": "1/2",
+              "rank": 2,
+              "trace_G": 16,
+              "zeros": 510
+            },
+            {
+              "dim_C": 16,
+              "dim_S": 64,
+              "flat": true,
+              "mask": 25,
+              "max_rank": false,
+              "nonzero_eig": "1/4",
+              "rank": 4,
+              "trace_G": 16,
+              "zeros": 60
+            },
+            {
+              "dim_C": 4,
+              "dim_S": 256,
+              "flat": true,
+              "mask": 27,
+              "max_rank": true,
+              "nonzero_eig": "1/4",
+              "rank": 4,
+              "trace_G": 16,
+              "zeros": 252
+            },
+            {
+              "dim_C": 4,
+              "dim_S": 256,
+              "flat": true,
+              "mask": 29,
+              "max_rank": true,
+              "nonzero_eig": "1/4",
+              "rank": 4,
+              "trace_G": 16,
+              "zeros": 252
+            }
+          ],
+          "support_size": 16
+        },
+        "T_nondegenerate_cocycle": {
+          "balanced": true,
+          "balanced_parties": [
+            {
+              "balanced": true,
+              "dim": 4,
+              "flat": true,
+              "mask": 1,
+              "party": 0,
+              "rank": 4
+            },
+            {
+              "balanced": true,
+              "dim": 4,
+              "flat": true,
+              "mask": 13,
+              "party": 1,
+              "rank": 4
+            },
+            {
+              "balanced": true,
+              "dim": 4,
+              "flat": true,
+              "mask": 11,
+              "party": 2,
+              "rank": 4
+            },
+            {
+              "balanced": true,
+              "dim": 4,
+              "flat": true,
+              "mask": 7,
+              "party": 3,
+              "rank": 4
+            }
+          ],
+          "dims": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "norm_sq": 16,
+          "profile": [
+            {
+              "dim_C": 64,
+              "dim_S": 4,
+              "flat": true,
+              "mask": 1,
+              "max_rank": true,
+              "nonzero_eig": "1/4",
+              "rank": 4,
+              "trace_G": 16,
+              "zeros": 0
+            },
+            {
+              "dim_C": 16,
+              "dim_S": 16,
+              "flat": true,
+              "mask": 3,
+              "max_rank": false,
+              "nonzero_eig": "1/4",
+              "rank": 4,
+              "trace_G": 16,
+              "zeros": 12
+            },
+            {
+              "dim_C": 16,
+              "dim_S": 16,
+              "flat": true,
+              "mask": 5,
+              "max_rank": true,
+              "nonzero_eig": "1/16",
+              "rank": 16,
+              "trace_G": 16,
+              "zeros": 0
+            },
+            {
+              "dim_C": 4,
+              "dim_S": 64,
+              "flat": true,
+              "mask": 7,
+              "max_rank": true,
+              "nonzero_eig": "1/4",
+              "rank": 4,
+              "trace_G": 16,
+              "zeros": 60
+            },
+            {
+              "dim_C": 16,
+              "dim_S": 16,
+              "flat": true,
+              "mask": 9,
+              "max_rank": true,
+              "nonzero_eig": "1/16",
+              "rank": 16,
+              "trace_G": 16,
+              "zeros": 0
+            },
+            {
+              "dim_C": 4,
+              "dim_S": 64,
+              "flat": true,
+              "mask": 11,
+              "max_rank": true,
+              "nonzero_eig": "1/4",
+              "rank": 4,
+              "trace_G": 16,
+              "zeros": 60
+            },
+            {
+              "dim_C": 4,
+              "dim_S": 64,
+              "flat": true,
+              "mask": 13,
+              "max_rank": true,
+              "nonzero_eig": "1/4",
+              "rank": 4,
+              "trace_G": 16,
+              "zeros": 60
+            }
+          ],
+          "support_size": 16
+        },
+        "T_trivial_cocycle": {
+          "balanced": true,
+          "balanced_parties": [
+            {
+              "balanced": true,
+              "dim": 4,
+              "flat": true,
+              "mask": 1,
+              "party": 0,
+              "rank": 4
+            },
+            {
+              "balanced": true,
+              "dim": 4,
+              "flat": true,
+              "mask": 13,
+              "party": 1,
+              "rank": 4
+            },
+            {
+              "balanced": true,
+              "dim": 4,
+              "flat": true,
+              "mask": 11,
+              "party": 2,
+              "rank": 4
+            },
+            {
+              "balanced": true,
+              "dim": 4,
+              "flat": true,
+              "mask": 7,
+              "party": 3,
+              "rank": 4
+            }
+          ],
+          "dims": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "norm_sq": 16,
+          "profile": [
+            {
+              "dim_C": 64,
+              "dim_S": 4,
+              "flat": true,
+              "mask": 1,
+              "max_rank": true,
+              "nonzero_eig": "1/4",
+              "rank": 4,
+              "trace_G": 16,
+              "zeros": 0
+            },
+            {
+              "dim_C": 16,
+              "dim_S": 16,
+              "flat": true,
+              "mask": 3,
+              "max_rank": false,
+              "nonzero_eig": "1/4",
+              "rank": 4,
+              "trace_G": 16,
+              "zeros": 12
+            },
+            {
+              "dim_C": 16,
+              "dim_S": 16,
+              "flat": true,
+              "mask": 5,
+              "max_rank": true,
+              "nonzero_eig": "1/16",
+              "rank": 16,
+              "trace_G": 16,
+              "zeros": 0
+            },
+            {
+              "dim_C": 4,
+              "dim_S": 64,
+              "flat": true,
+              "mask": 7,
+              "max_rank": true,
+              "nonzero_eig": "1/4",
+              "rank": 4,
+              "trace_G": 16,
+              "zeros": 60
+            },
+            {
+              "dim_C": 16,
+              "dim_S": 16,
+              "flat": true,
+              "mask": 9,
+              "max_rank": true,
+              "nonzero_eig": "1/16",
+              "rank": 16,
+              "trace_G": 16,
+              "zeros": 0
+            },
+            {
+              "dim_C": 4,
+              "dim_S": 64,
+              "flat": true,
+              "mask": 11,
+              "max_rank": true,
+              "nonzero_eig": "1/4",
+              "rank": 4,
+              "trace_G": 16,
+              "zeros": 60
+            },
+            {
+              "dim_C": 4,
+              "dim_S": 64,
+              "flat": true,
+              "mask": 13,
+              "max_rank": true,
+              "nonzero_eig": "1/4",
+              "rank": 4,
+              "trace_G": 16,
+              "zeros": 60
+            }
+          ],
+          "support_size": 16
+        }
+      }
+    }
+  },
+  "lane": "round17_spectral_exotic",
+  "owner": "round17-spectral-exotic",
+  "parameters": {
+    "caps": {
+      "ALP_witness_p": 36,
+      "ALP_witness_q": 25,
+      "declared_pairs": 6,
+      "k4_constraint_rank": 21,
+      "k4_rank_only_tensors": 14,
+      "note": "bounded exact maps/certificates certify finite identities/orderings only"
+    },
+    "exact_arithmetic": "int and fractions.Fraction (+ Q(sqrt(2),i) for the D4/Q8 unitary); no floats/RNG/clock/sibling imports",
+    "field": "Q exact certificates; C for CVZ/VZ/BCFLN/ALP/SDW statements",
+    "no_floating_point": true,
+    "no_randomness": true,
+    "no_sibling_imports": true
+  },
+  "prefix": "R17SPEC3-",
+  "round": 17,
+  "status_labels": {
+    "conjectural": "open problems and conditional links only",
+    "independently reproduced": "external theorem cited with exact version/theorem number and exact finite certificate",
+    "numerically supported": "not used",
+    "proved": "symbolic proof in notes.md plus exact integer/rational certificates",
+    "refuted": "candidate functional refuted by an exact finite counterexample"
+  },
+  "summary": {
+    "check_count": 12,
+    "check_failures": 0,
+    "failed_checks": [],
+    "ok": true
+  },
+  "test_command": "python3 -m pytest -q tests/test_round17_spectral_exotic.py"
+}

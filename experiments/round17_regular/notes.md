@@ -580,7 +580,7 @@ Machine-readable in `results.json["obstruction_register"]`.
 ## 9. Sources (exact versions, URLs, theorem numbers)
 
 1. **Matthias Christandl, Péter Vrana, Jeroen Zuiddam**, *Universal points in
-   the asymptotic spectrum of tensors*, arXiv:1709.07851v3 (2021;
+   the asymptotic spectrum of tensors*, arXiv:1709.07851v3 (2018-05-26;
    J. Amer. Math. Soc. 36(1) 2023, 31–79).
    URL `<https://arxiv.org/abs/1709.07851>`;
    fetched HTML `<https://ar5iv.labs.arxiv.org/html/1709.07851>`

@@ -211,7 +211,7 @@ def test_verdict_ledger(results):
     verdicts = {}
     for row in ledger:
         verdicts[row["verdict"]] = verdicts.get(row["verdict"], 0) + 1
-    assert verdicts == {"confirmed": 37, "confirmed_with_qualification": 6}
+    assert verdicts == {"confirmed": 38, "confirmed_with_qualification": 5}
     assert results["summary"]["promoted_claims_refuted"] == []
     ids = [row["id"] for row in ledger]
     assert len(set(ids)) == len(ids)
@@ -239,12 +239,16 @@ def test_novelty_ledger(results):
 
 
 def test_citation_audit_flags(results):
-    flags = results["citation_audit"]["flags"]
-    assert flags["spectral_2611_34664"] is True
-    assert flags["regular_1709_07851_year"] is True
-    assert flags["realize_1709_07851_no_version_date"] is True
-    issues = "\n".join(results["citation_audit"]["issues"])
-    assert "Vrana" in issues and "2026-11-02" in issues
+    ca = results["citation_audit"]
+    historical = ca["initial_flags"]
+    assert historical["spectral_2611_34664"] is True
+    assert historical["regular_1709_07851_year"] is True
+    assert historical["realize_1709_07851_no_version_date"] is True
+    assert ca["post_remediation_clean"] is True
+    assert ca["issues"] == []
+    flags = ca["flags"]
+    assert all(v is False for v in flags.values())
+    assert "\n".join(ca["issues"]) == ""
 
 
 # ---------------------------------------------------------------------------
@@ -255,12 +259,12 @@ def test_citation_audit_flags(results):
 def test_provenance_staleness_finding(results):
     scan = results["manifest_and_hygiene_audit"]["provenance_scan"]
     assert scan["regular"]["entries"] == 6
-    assert scan["regular"]["stale"] == ["tools/build_claims.py"]
+    assert scan["regular"]["stale"] == []
     for lane in ("openai", "spectral", "realize"):
         assert scan[lane]["entries"] == 0
     ledger = {row["id"]: row for row in results["verdict_ledger"]}
-    assert ledger["V-62"]["verdict"] == "confirmed_with_qualification"
-    assert "build_claims.py" in ledger["V-62"]["evidence"]
+    assert ledger["V-62"]["verdict"] == "confirmed"
+    assert "633bad3b" in ledger["V-62"]["evidence"] or "6/6" in ledger["V-62"]["evidence"]
 
 
 def test_claims_ledger_contract():

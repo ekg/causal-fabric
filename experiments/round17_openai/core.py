@@ -94,7 +94,7 @@ PROVENANCE = {
         872377,
         "c47ed2b56e4605fb957562dcfc4c1b89aa675f66085d877992b838f65abce239",
         "pdf",
-        "Hashes to Round-17 ledger R17-S01; revision changes only intro.tex/prices.tex/ew.tex; "
+        "Hashes to Round-17 ledger R17-S01; mathematical revisions touch intro.tex/prices.tex/ew.tex, with metadata/style changes in references.bib/style.tex (5 of 25 build files differ; 20 byte-identical); "
         "adds one paragraph and two unnumbered remarks, no theorem renumbering.",
     ),
     "euclid_original_pdf": _art(
@@ -336,10 +336,15 @@ EUCLID_BUILD_IDENTICAL_FILES = [
     "width.tex",
 ]
 EUCLID_CHANGED_FILES = ["intro.tex", "prices.tex", "ew.tex"]
+EUCLID_METADATA_CHANGED_FILES = ["references.bib", "style.tex"]
 
 # Exact version-diff observations directly computed by fetching both trees.
 EUCLID_REVISION_DIFF = {
     "changed_files": EUCLID_CHANGED_FILES,
+    "metadata_changed_files": EUCLID_METADATA_CHANGED_FILES,
+    "changed_file_count_total": 5,
+    "total_build_file_count": 25,
+    "byte_identical_file_count": 20,
     "byte_identical_files": [
         f for f in EUCLID_BUILD_IDENTICAL_FILES if f not in EUCLID_CHANGED_FILES
     ],
@@ -349,8 +354,9 @@ EUCLID_REVISION_DIFF = {
         "Bryant-Tupper 2012/2014/2026 and related cut work; prices.tex adds an "
         "unnumbered remark after eq. (2.1) identifying delta as a diversity; "
         "ew.tex adds an unnumbered remark before Theorem 5.3 identifying W as "
-        "the mean-width diversity. No theorem/lemma/proposition statement, "
-        "hypothesis, equation label or numbering is changed."
+        "the mean-width diversity. references.bib adds 43 bibliography entries "
+        "and style.tex changes author/date/hypersetup plus remark* style. "
+        "No theorem/lemma/proposition statement, hypothesis, equation label or numbering is changed."
     ),
     "printed_label_count_check": {
         "orig_occurrences": 209,
@@ -2569,7 +2575,7 @@ SOURCE_INCONSISTENCIES = [
     {
         "id": "INC-3",
         "where": "sources/round17_sources.md R17-S05 summary row",
-        "ledger_claim": "379: infinite-dimensional Hilbert extension & spectral flats unformalized.",
+        "ledger_claim": "379: infinite-dimensional Hilbert extension & spectral flats unformalized (imprecise summary; 379 never uses the word flat).",
         "primary_source_fact": (
             "The exact scope text of lean/docs/379.md states: 'Over every field, "
             "Lean constructs prices for tensors whose indices lie at sites in "
@@ -2580,7 +2586,7 @@ SOURCE_INCONSISTENCIES = [
             "unformalized' do not appear in 379.md. (The formal Lean tree contains "
             "many SpectralBooks modules, e.g. SpectralFlatLaw.lean, BookConstruction.lean.)"
         ),
-        "verdict": "scope clarification; not a paper error: the ledger summary overstates what 379.md says about spectral flats; quote docs text directly",
+        "verdict": "scope clarification; not a paper error: 379.md never uses the word flat and claims finite-dimensional Euclidean price construction with jointly convex diagonal prices, explicitly leaving only the infinite-dimensional Hilbert extension unformalized; the ledger summary is imprecise",
         "evidence": "lean_docs_379 fetched text; SpectralFlatLaw.lean and BookConstruction.lean directory listing/first lines.",
     },
     {
@@ -2809,9 +2815,11 @@ def verdict_ledger():
             "verdict": (
                 "Yes: ledger R17-S09 mislabels the Dec-11 Adelic theorem as "
                 "'Theorem 1.1'; primary PDF/LaTeX print Theorem A.1 and Dec-14 "
-                "cites A.1. R17-S05 summary says spectral flats unformalized; "
-                "379.md only says infinite-dimensional Hilbert extension is "
-                "unformalized. Minor date/rounding word differences recorded."
+                "cites A.1. R17-S05 summary wording 'spectral flats unformalized' "
+                "is imprecise: 379.md never uses the word flat and claims finite-dim "
+                "Euclidean price construction with jointly convex diagonal prices, "
+                "leaving only the infinite-dim Hilbert extension unformalized. "
+                "Minor date/rounding word differences recorded."
             ),
             "status": "proved",
             "evidence": [i["id"] for i in SOURCE_INCONSISTENCIES],

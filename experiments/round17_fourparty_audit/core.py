@@ -2375,8 +2375,9 @@ def target_crosscheck_record(target_snapshot: Dict[str, Any], independent: Dict[
             "id": "D5",
             "kind": "scope_wording_qualification",
             "target_claim": (
-                "claim 07: 'every spectral point on T_lq and its universal extension is "
-                "blind on this family'"
+                "initial audited claim 07 wording: 'every spectral point on T_lq and its universal "
+                "extension is blind on this family' (current target corrected after audit to "
+                "laminar quantum functionals and their universal extensions)"
             ),
             "audit_finding": (
                 "Independently verified: every laminar quantum functional F^theta "
@@ -2386,8 +2387,9 @@ def target_crosscheck_record(target_snapshot: Dict[str, Any], independent: Dict[
                 "values determined by the matched flat cut ranks. The cited results do "
                 "not assert that X(T_lq) consists only of laminar quantum functionals; "
                 "arbitrary other points of X(T_lq) and exotic points outside T_lq are "
-                "not covered. No mathematical refutation; read the phrase as laminar "
-                "quantum functionals and their universal extensions."
+                "not covered. No mathematical refutation; target claim 07 was reworded after "
+                "audit to explicitly say laminar quantum functionals and their universal "
+                "extensions; D5 is resolved as a wording correction."
             ),
             "severity": "scope wording; mathematical core replicated; not a refutation",
         }

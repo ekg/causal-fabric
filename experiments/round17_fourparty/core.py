@@ -453,7 +453,7 @@ def build_all() -> Dict[str, Any]:
     # (and every universal extension from T_lq) has equal values on both.
     check("laminar_quantum_functionals_blind_flat_T1_T2",
           matched and all(c["flat"] for c in all_cuts1 + all_cuts2),
-          {"reason": "Every cut is flat with equal rank, so E^theta=M^theta=sum theta_b log rank_b on both tensors; Botero et al. T_lq points F^theta=F_theta therefore agree; universal extensions from T_lq agree. T1 is a graph tensor and T2 is a product of embedded unit tensors (Delta4, Bell) in T_lq.",
+          {"reason": "Every cut is flat with equal rank, so E^theta=M^theta=sum theta_b log rank_b on both tensors; every laminar quantum functional (a spectral point on T_lq by Botero Prop. 4.2) and every universal extension agree; T1 is a graph tensor and T2 is a product of embedded unit tensors (Delta4, Bell) in T_lq.",
            "scope": "This does not rule out exotic universal spectral points outside T_lq; geometric-price separation remains open."})
     failures = [c for c in checks if not c["ok"]]
     return {

@@ -331,7 +331,10 @@ Theorem 6.6, `Q_tilde(<n,n,n>)=n^2`, as cited in ALP Fact 2.5) and
 **Specialization B (`Delta_3` vs `U_3`).** `Q_tilde(U_3)=3` (tight `D_(1,1,1)`
 model; Strassen 1991 / CVZ Theorem 4.4, Corollary 4.5; Round-17 `cw` claim
 CW07). `R_tilde(U_3)` is open in `[3, 3931/1000)` (flattening lower 3;
-Alman–Li Theorem 1.3 upper `<3.931`). Exact arithmetic: `3000<3931<4000`.
+Alman–Li Theorem 1.3 upper `<3.931`, sharpenable from Table 1 to `3.930872`).
+Exact arithmetic: `3000<3931<4000`. `Q_tilde(U_3)=3` is imported from the
+`round17_cw` lane's verified `U_3 ~ D_{(1,1,1)}` isomorphism and tightness
+argument (`U_3`'s standard support is not tight); it is not reproved here.
 Every spectral point has `F(U_3)>=3=F(Delta_3)`, so a spectral separator
 exists iff **`R_tilde(U_3)>3`**.
 
@@ -414,7 +417,7 @@ bipartition profile, and no B-matched separation exists there.
 
 *Proof.* The third flattening `M_3: C^{d3} -> C^{d1} tensor C^{d2}` of a
 balanced `T` satisfies
-`M_3 M_3^dagger = P_3(T) = (||T||^2/d3) I_{d3}`. Since `d3=d1 d2`, `M_3` is
+`M_3^dagger M_3 = P_3(T) = (||T||^2/d3) I_{d3}` (equivalently `M_3 M_3^dagger` for square `M_3`). Since `d3=d1 d2`, `M_3` is
 square and `M_3` is `sqrt(||T||^2/d3)` times a unitary `U`. Applying the
 scaled unitary `U^dagger` on party 3 gives `(d3/||T||^2)^{1/2} M_3 M_3^dagger
 = I`, i.e. the canonical tensor up to scalar. The first two party marginals are
@@ -634,8 +637,8 @@ classification statement, and they do not resolve items 1–6.
    (`gamma2=1 => gamma1+gamma3=1`); **Proposition 1.9/Theorem 3.22**
    (higher-mode spectral points beyond quantum functionals exist for `d>=4`).
    Primary source for edge formulas and rigidity used in Theorems 3–5.
-4. **J. Zuiddam**, *The asymptotic spectrum of tensors is connected*,
-   arXiv:2611.34664 (2026-11-02). URL <https://arxiv.org/abs/2611.34664>.
+4. **P. Vrana and J. Zuiddam**, *The asymptotic spectrum of tensors is connected*,
+   arXiv:2611.34664v1 (2026-11-25; 25 November 2026). URL <https://arxiv.org/abs/2611.34664>.
    Used: **Theorem 1.1** (path-connectedness/contractibility), **Theorem 1.3**
    (interpolation spectral point `F_t^{f0}`), **Theorem 1.8** (quantum
    functional uniqueness on jointly irreducible tensors), **Theorem 1.9**

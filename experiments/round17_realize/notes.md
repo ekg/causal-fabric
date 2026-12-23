@@ -130,9 +130,25 @@ unconditioning is claimed. Conversely, a spectral point separator would imply
 
 ## Sources
 
-Alman-Li arXiv:2605.21738v2 (CCC 2026) Theorems 1.2/1.3; CHL
-arXiv:2009.11391v1 Theorem 1.1 (border rank square 16, not asymptotic-rank
-lower bound); Strassen 1988/1991; CVZ arXiv:1709.07851 Proposition 1.6
-(`Q~=min`, `R~=max`); Alman-Li references for `Q~(M_2)=4` and
-`R~(M_2)=2^omega`; geoexist lane Proposition 1/Theorem 6/9 (parsed as data
-only, no import).
+- J. Alman and B. Li, *Asymptotic Rank Speedup Theorems, Revisited*,
+  arXiv:2605.21738v2 (2026-09-23; CCC 2026), URL
+  <https://arxiv.org/abs/2605.21738>, Theorems 1.2/1.3 and Table 1.
+
+
+
+- A. Conner, H. Huang, J. M. Landsberg (CHL), *Bad and good news for
+  Strassen's laser method: Border rank of the 3x3 permanent and strict
+  submultiplicativity*, arXiv:2009.11391v1 (2020-09-23), URL
+  <https://arxiv.org/abs/2009.11391>, Theorem 1.1 (border rank square 16, not
+  asymptotic-rank lower bound).
+
+
+
+- V. Strassen, *Relative bilinear complexity and matrix multiplication* (1987),
+  *The asymptotic spectrum of tensors* (1988), *Degeneration and complexity of
+  bilinear maps* (1991); M. Christandl, P. Vrana and J. Zuiddam (CVZ),
+  *Universal points in the asymptotic spectrum of tensors*,
+  arXiv:1709.07851v3 (2018-05-26), URL <https://arxiv.org/abs/1709.07851>,
+  Proposition 1.6 (`Q~=min`, `R~=max`); Alman-Li references for `Q~(M_2)=4`
+  and `R~(M_2)=2^omega`; geoexist lane Proposition 1/Theorem 6/9 (parsed as
+  data, no import).

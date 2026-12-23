@@ -1240,6 +1240,7 @@
     }
   },
   "euclid_revision_diff": {
+    "byte_identical_file_count": 20,
     "byte_identical_files": [
       "catalysts.tex",
       "compaction.tex",
@@ -1262,6 +1263,7 @@
       "two.tex",
       "width.tex"
     ],
+    "changed_file_count_total": 5,
     "changed_files": [
       "intro.tex",
       "prices.tex",
@@ -1272,7 +1274,11 @@
       "intro.tex": 26,
       "prices.tex": 29
     },
-    "nature": "intro.tex adds one paragraph in section 1.2 on diversities citing Bryant-Tupper 2012/2014/2026 and related cut work; prices.tex adds an unnumbered remark after eq. (2.1) identifying delta as a diversity; ew.tex adds an unnumbered remark before Theorem 5.3 identifying W as the mean-width diversity. No theorem/lemma/proposition statement, hypothesis, equation label or numbering is changed.",
+    "metadata_changed_files": [
+      "references.bib",
+      "style.tex"
+    ],
+    "nature": "intro.tex adds one paragraph in section 1.2 on diversities citing Bryant-Tupper 2012/2014/2026 and related cut work; prices.tex adds an unnumbered remark after eq. (2.1) identifying delta as a diversity; ew.tex adds an unnumbered remark before Theorem 5.3 identifying W as the mean-width diversity. references.bib adds 43 bibliography entries and style.tex changes author/date/hypersetup plus remark* style. No theorem/lemma/proposition statement, hypothesis, equation label or numbering is changed.",
     "page_count": {
       "orig": 86,
       "rev": 87
@@ -1307,7 +1313,8 @@
       "difference": "revised text contains two extra cross-references to 'Theorem 5.3' and 'Proposition 5.2' inside the new remarks; no new theorem-like statement labels appear.",
       "orig_occurrences": 209,
       "rev_occurrences": 211
-    }
+    },
+    "total_build_file_count": 25
   },
   "euclid_tensor_certificates": {
     "certificates": [
@@ -3580,7 +3587,7 @@
       "bytes": 872377,
       "fetched_on": "2026-12-23",
       "kind": "pdf",
-      "notes": "Hashes to Round-17 ledger R17-S01; revision changes only intro.tex/prices.tex/ew.tex; adds one paragraph and two unnumbered remarks, no theorem renumbering.",
+      "notes": "Hashes to Round-17 ledger R17-S01; mathematical revisions touch intro.tex/prices.tex/ew.tex, with metadata/style changes in references.bib/style.tex (5 of 25 build files differ; 20 byte-identical); adds one paragraph and two unnumbered remarks, no theorem renumbering.",
       "sha256": "c47ed2b56e4605fb957562dcfc4c1b89aa675f66085d877992b838f65abce239",
       "url": "https://mathcommunity.github.io/oai-math-revised/papers/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf",
       "version": "Euclidean geometry in the asymptotic spectrum of tensors; original Nov 24 2026, community revision Dec 10 2026; 87 pages"
@@ -4258,9 +4265,9 @@
     {
       "evidence": "lean_docs_379 fetched text; SpectralFlatLaw.lean and BookConstruction.lean directory listing/first lines.",
       "id": "INC-3",
-      "ledger_claim": "379: infinite-dimensional Hilbert extension & spectral flats unformalized.",
+      "ledger_claim": "379: infinite-dimensional Hilbert extension & spectral flats unformalized (imprecise summary; 379 never uses the word flat).",
       "primary_source_fact": "The exact scope text of lean/docs/379.md states: 'Over every field, Lean constructs prices for tensors whose indices lie at sites in Euclidean space of any finite dimension. A bit shared by two sites costs their distance.' It then states the chart mean-width law and explicitly only that 'The paper's extension to infinite-dimensional real Hilbert spaces remains unformalized.' The words 'spectral flats unformalized' do not appear in 379.md. (The formal Lean tree contains many SpectralBooks modules, e.g. SpectralFlatLaw.lean, BookConstruction.lean.)",
-      "verdict": "scope clarification; not a paper error: the ledger summary overstates what 379.md says about spectral flats; quote docs text directly",
+      "verdict": "scope clarification; not a paper error: 379.md never uses the word flat and claims finite-dimensional Euclidean price construction with jointly convex diagonal prices, explicitly leaving only the infinite-dimensional Hilbert extension unformalized; the ledger summary is imprecise",
       "where": "sources/round17_sources.md R17-S05 summary row"
     },
     {
@@ -5414,7 +5421,7 @@
       "question": "Any source inconsistency found in the primary records?",
       "residual_risk": "No mathematical correction to any OpenAI preprint found; these are ledger/scope wording issues.",
       "status": "proved",
-      "verdict": "Yes: ledger R17-S09 mislabels the Dec-11 Adelic theorem as 'Theorem 1.1'; primary PDF/LaTeX print Theorem A.1 and Dec-14 cites A.1. R17-S05 summary says spectral flats unformalized; 379.md only says infinite-dimensional Hilbert extension is unformalized. Minor date/rounding word differences recorded."
+      "verdict": "Yes: ledger R17-S09 mislabels the Dec-11 Adelic theorem as 'Theorem 1.1'; primary PDF/LaTeX print Theorem A.1 and Dec-14 cites A.1. R17-S05 summary wording 'spectral flats unformalized' is imprecise: 379.md never uses the word flat and claims finite-dim Euclidean price construction with jointly convex diagonal prices, leaving only the infinite-dim Hilbert extension unformalized. Minor date/rounding word differences recorded."
     }
   ],
   "web_search_startup": {

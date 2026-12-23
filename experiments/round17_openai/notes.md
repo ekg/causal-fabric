@@ -71,11 +71,13 @@ Euclidean `intro.tex` `d954afc0…`, `prices.tex` `46297bc9…`, `curvature.tex`
 
 ### 1.1 Euclidean Dec-10 revision diff (direct)
 
-All Euclidean `build/*.tex` files were fetched from both `openai/math` and
-`mathcommunity/oai-math-revised`. Exactly three differ:
-`intro.tex` (+26 diff lines), `prices.tex` (+29), `ew.tex` (+20); the other 20
-build files are byte-identical (including `locators.tex`, the 0-byte
-predetermined-number file).
+All 25 Euclidean `build/` files were fetched from both `openai/math` and
+`mathcommunity/oai-math-revised`. Five differ: three mathematical/remark files
+`intro.tex` (+26 diff lines), `prices.tex` (+29), `ew.tex` (+20), plus two
+metadata/style files `references.bib` (+43 bibliography entries) and `style.tex`
+(author/date/hypersetup and `\newtheorem*{remark*}`); the other 20 build files
+are byte-identical (including `locators.tex`, the 0-byte predetermined-number
+file).
 
 - `intro.tex` adds one paragraph in §1.2 on diversities (Bryant–Tupper 2012 /
   2014 / linear 2026, hypergraph cut applications).
@@ -492,14 +494,15 @@ pointwise `⌈n^{9/4}/2⌉` gate bound is unformalized.
 2. **Edition date vs title date.** Folder/release is Dec 11, 2026, but the
    Adelic PDF title page and `\date` print December 9, 2026 (same for ATG).
    Not mathematical.
-3. **Ledger R17-S05 summary says "spectral flats unformalized".** The exact
-   `lean/docs/379.md` text says Lean constructs prices for tensors at sites in
-   Euclidean space of any finite dimension, proves the chart mean-width law
-   under a CAT(0)/joint-convexity input, and explicitly states only that the
-   infinite-dimensional real Hilbert extension remains unformalized. The words
-   "spectral flats unformalized" do not appear in 379.md; the Lean tree
-   contains many `SpectralBooks` modules (we only inspected
-   `SpectralFlatLaw.lean` and `BookConstruction.lean` headers).
+3. **Ledger R17-S05 summary says "spectral flats unformalized" (imprecise).**
+   The exact `lean/docs/379.md` text never uses the word "flat": it says Lean
+   constructs prices for tensors at sites in Euclidean space of any finite
+   dimension, proves the chart mean-width law under a jointly convex diagonal
+   price hypothesis, and explicitly states only that the infinite-dimensional
+   real Hilbert extension remains unformalized. The summary wording is thus
+   imprecise rather than a claim refuted by 379; the Lean tree contains many
+   `SpectralBooks` modules, while `SpectralFlatLaw.lean` takes
+   `JointlyConvexDiagonal` as an argument.
 4. **ATG "both rank d across every cut" is cut-rank-only.** Full labeled
    spectra differ for `d≠3`; ATG makes no spectrum-equality claim. Round-17's
    matched pair uses weighted `D_d`, not ATG's `Y_d`.

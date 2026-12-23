@@ -92,6 +92,8 @@ def test_startup_and_provenance():
 
     diff = RESULTS["euclid_revision_diff"]
     assert sorted(diff["changed_files"]) == ["ew.tex", "intro.tex", "prices.tex"]
+    assert sorted(diff["metadata_changed_files"]) == ["references.bib", "style.tex"]
+    assert diff["changed_file_count_total"] == 5 and diff["byte_identical_file_count"] == 20
     assert len(diff["byte_identical_files"]) == 20
     assert diff["printed_label_count_check"]["orig_occurrences"] == 209
     assert diff["printed_label_count_check"]["rev_occurrences"] == 211

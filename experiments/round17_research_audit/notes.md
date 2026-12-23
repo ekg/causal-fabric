@@ -81,8 +81,12 @@ Result of the offline audit (63 checks, 0 failures):
 ## 1. Verdict vocabulary
 
 `confirmed` · `confirmed_with_qualification` · `not_confirmed` · `refuted`.
-Result: **37 confirmed, 6 confirmed-with-qualification, 0 not confirmed, 0
-refuted** (43 ledger rows). Novelty taxonomy: `established_literature`,
+Initial audit result: **37 confirmed, 6 confirmed-with-qualification, 0 not
+confirmed, 0 refuted** (43 ledger rows). After target-lane remediation of the
+nine qualifications and the V-62 provenance staleness, the current rerun is
+**38 confirmed, 5 confirmed-with-qualification** with all 63 audit checks
+passing and zero current citation issues; historical findings remain in the
+ledger and qualification register. Novelty taxonomy: `established_literature`,
 `independently_reproduced`, `original_reduction`, `original_theorem`,
 `conditional`, `open`.
 

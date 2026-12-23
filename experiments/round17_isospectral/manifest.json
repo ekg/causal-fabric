@@ -1,0 +1,50 @@
+{
+ "check_count": 40,
+ "check_failures": 0,
+ "claim_count": 16,
+ "claim_file": "claims.tsv",
+ "command": "python3 -m experiments.round17_isospectral.run_all",
+ "evidence_type": "exact rational and cyclotomic arithmetic; no floating point, no randomness, no wall clock",
+ "lane": "round17_isospectral",
+ "owner": "round17-isospectral",
+ "parameters": {
+  "caps": {
+   "fourier_cyclotomic_tuples": 4096,
+   "group_orders": [
+    8
+   ],
+   "group_profile_labelled_cuts": 14,
+   "lu_invariant_degree": 4,
+   "lu_invariant_support_size": 16,
+   "main_effect_rank_rows": 16,
+   "oa_orders": [
+    3,
+    4
+   ],
+   "oa_support_sizes": [
+    9,
+    16
+   ],
+   "three_party_algebra_dim": 4,
+   "twisted_group_order": 4
+  },
+  "exact_arithmetic": "integers, fractions.Fraction, exact cyclotomic ring Q[z]/(z^4+1); no floating point, no randomness, no wall clock",
+  "lane": "round17_isospectral",
+  "note": "bounded exact computation supports proofs only; it never proves an asymptotic or all-n statement",
+  "owner": "round17-isospectral",
+  "round": 17
+ },
+ "results_bytes": 55719,
+ "results_file": "data/results.json",
+ "results_sha256": "8a94031181ccf7e47e05a6cbe63ec3472222a5d778663fa19149c05c3cd640ba",
+ "round": 17,
+ "source_sha256": {
+  "experiments/round17_isospectral/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "experiments/round17_isospectral/claims.tsv": "86797bb38967fbe2a2683784f4acf125f9616e4f3c0c4f54a465b1197961989c",
+  "experiments/round17_isospectral/core.py": "22ac6c65f3467f88183cbb3f8aa52a5b017d88e283591afe2d1b2bd23eb08d1d",
+  "experiments/round17_isospectral/notes.md": "b851cbe935df59e2be4d1fe1c3df777cc3f54486f785ed04eb76a0a01e3e8486",
+  "experiments/round17_isospectral/run_all.py": "49705d5cc67c3cc7be71a8ef2dd801d259e626a3fec44554425d1b7596de3d4f",
+  "tests/test_round17_isospectral.py": "e3852945b8abf79763da21c6298d4dd1d6c5fb56d1cfcdc92c2c649e37c87cea"
+ },
+ "test_command": "python3 -m pytest -q tests/test_round17_isospectral.py"
+}

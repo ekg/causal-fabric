@@ -281,6 +281,7 @@ ID_PREFIX = {
     "experiments/round18_ca_spacetime/claims.tsv": "R18CA-",
     "experiments/round18_mm_connection/claims.tsv": "R18MM-",
     "experiments/round18_geometry_compression/claims.tsv": "R18COMP-",
+    "experiments/round18_ca_bridge/claims.tsv": "R18CAB-",
 }
 
 LEDGERS = [
@@ -558,6 +559,7 @@ LEDGERS = [
     "experiments/round18_ca_spacetime/claims.tsv",
     "experiments/round18_mm_connection/claims.tsv",
     "experiments/round18_geometry_compression/claims.tsv",
+    "experiments/round18_ca_bridge/claims.tsv",
 ]
 
 

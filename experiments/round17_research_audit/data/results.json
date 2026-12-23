@@ -1,0 +1,3362 @@
+{
+ "audited_lanes": [
+  "openai",
+  "spectral",
+  "regular",
+  "realize"
+ ],
+ "audited_on": "2026-12-23",
+ "checks": [
+  {
+   "detail": "26 artifacts, keys identical to openai-lane provenance: True",
+   "name": "evidence_artifact_count_26",
+   "ok": true
+  },
+  {
+   "detail": "26/26 independently re-fetched artifacts match openai-lane byte counts and SHA-256",
+   "name": "evidence_hashes_reproduced_26_of_26",
+   "ok": true
+  },
+  {
+   "detail": "64 required phrases; missing=[]",
+   "name": "evidence_quotes_all_present",
+   "ok": true
+  },
+  {
+   "detail": "window offsets/strings consistent; bad=[]",
+   "name": "evidence_quote_windows_consistent",
+   "ok": true
+  },
+  {
+   "detail": "41 printed-number page checks across 5 PDFs; failures=0",
+   "name": "evidence_pdf_pages_reproduced",
+   "ok": true
+  },
+  {
+   "detail": "openai-lane printed-label count convention reproduced: 209 -> 211, extras ['Proposition 5.2', 'Theorem 5.3']",
+   "name": "evidence_printed_label_counts_209_211",
+   "ok": true
+  },
+  {
+   "detail": "25 build files: 5 changed, 20 byte-identical",
+   "name": "evidence_build_dir_file_count",
+   "ok": true
+  },
+  {
+   "detail": "unified-diff total lines reproduce the openai-lane convention (26/29/20); added lines 17/20/11",
+   "name": "evidence_build_diff_line_counts",
+   "ok": true
+  },
+  {
+   "detail": "two further files differ (references.bib: bibliography additions; style.tex: author/date/newtheorem*)",
+   "name": "evidence_build_diff_metadata_files",
+   "ok": true
+  },
+  {
+   "detail": "openai-lane euclid_revision_diff numbers reproduced under an explicit diff convention",
+   "name": "evidence_openai_lane_diff_list_matches_prefix",
+   "ok": true
+  },
+  {
+   "detail": "openai lane says 'exactly three differ' but 5/25 differ; omitted: ['references.bib', 'style.tex']",
+   "name": "finding_openai_revision_omits_two_changed_files",
+   "ok": true
+  },
+  {
+   "detail": "all 7 ATG '25' occurrences are non-threshold (0.25 spacing, pp. 24--25, 0.25 constant, picture coords)",
+   "name": "evidence_atg_no_25_threshold",
+   "ok": true
+  },
+  {
+   "detail": "no '25' token in revised intro.tex or ew.tex",
+   "name": "evidence_euclid_no_25_string",
+   "ok": true
+  },
+  {
+   "detail": "word 'flat' never occurs in lean/docs/379.md",
+   "name": "evidence_379_no_word_flat",
+   "ok": true
+  },
+  {
+   "detail": "8 papers, 61 theorem/statement quotes, missing=[]",
+   "name": "literature_8_papers_phrases_present",
+   "ok": true
+  },
+  {
+   "detail": "arXiv comments confirm FOCS 2026 (SDW, ALP) and CCC 2026 (Alman-Li)",
+   "name": "literature_venue_comments",
+   "ok": true
+  },
+  {
+   "detail": "arXiv:2611.34664 is by Vrana and Zuiddam, v1 25 Nov 2026 (not solo Zuiddam, not 2026-11-02)",
+   "name": "literature_2611_34664_authors_and_date",
+   "ok": true
+  },
+  {
+   "detail": "11 (lane, arXiv id) citation entries inspected; 9 findings",
+   "name": "citation_audit_rows_cover_three_lanes",
+   "ok": true
+  },
+  {
+   "detail": "flagged citation metadata issues: {'spectral_2611_34664': True, 'regular_1709_07851_year': True, 'realize_1709_07851_no_version_date': True}",
+   "name": "citation_flags_recorded",
+   "ok": true
+  },
+  {
+   "detail": "Theorem 1.1 is existential ('There is a compatible assignment', 'there is a spectral point'); Theorem 1.2 is an independent 'Existence of spectral flats' statement occupying Parts II-III",
+   "name": "openai_theorem11_12_conditional_structure",
+   "ok": true
+  },
+  {
+   "detail": "Theorem 5.3 assumes R^D embeds isometrically in a spectral space; Theorem 6.1 assumes a field with spectral flats of every finite dimension; its proof uses a compactness subnet",
+   "name": "openai_flat_law_and_hilbert_conditional",
+   "ok": true
+  },
+  {
+   "detail": "ATG compares Y and U by cut ranks only, uses P as pointwise supremum, says only that the gap tends to infinity, and contains no d=25 threshold",
+   "name": "openai_atg_cut_rank_wording_and_no_threshold",
+   "ok": true
+  },
+  {
+   "detail": "Dec-11 Adelic prints Theorem A.1 (technical sections A/B/C, label thm:Aprices); Dec-14 prints Theorem 1.3",
+   "name": "openai_adelic_simadelic_theorem_numbers",
+   "ok": true
+  },
+  {
+   "detail": "27 printed Euclid results match recorded revised-PDF pages; T1.1 p2, T1.2 p4, T5.3 p26, T6.1 p28",
+   "name": "openai_theorem_map_pages_match",
+   "ok": true
+  },
+  {
+   "detail": "no mismatch between my re-extracted PDF pages and the openai-lane theorem_map; mismatches=[]",
+   "name": "openai_theorem_map_sibling_agreement",
+   "ok": true
+  },
+  {
+   "detail": "Lean scope claims verified: 379 finite-dim construction + CAT(0)/joint-convexity hypothesis + unformalized Hilbert extension and ceil gate bound; 382/385 exclusions; 3 sorrys; JointlyConvexDiagonal hypothesis",
+   "name": "openai_lean_scope_quotes",
+   "ok": true
+  },
+  {
+   "detail": "Lemma 2.1 (Zariski closure bound), ordinary-sum bound (2.5), Behrend 3-AP-free step, Lemma 5.4 triangle support density all present in primary text",
+   "name": "openai_flat_law_step_quotes",
+   "ok": true
+  },
+  {
+   "detail": "for d=2,3,4,5,25: Grams diag(d-1,2,...,2), norm^2=3(d-1), D_d and U_d spectra equal, flattening ranks d at all six cuts, L=diag(sqrt(d-1),sqrt2,..) reproduces D_d=L Y_d with L L^-1=1",
+   "name": "openai_tensor_grams_and_spectra",
+   "ok": true
+  },
+  {
+   "detail": "scan 2<=d<=64: B(Y_d)=B(U_d) only at [3]",
+   "name": "openai_profile_equality_only_d3",
+   "ok": true
+  },
+  {
+   "detail": "g(d)=d^3-27(d-1)^2: first positive d=25 (g(24)=-459, g(25)=73=15625-15552), exact difference identity 3d^2-51d+28>0 for d>=17",
+   "name": "openai_d25_threshold",
+   "ok": true
+  },
+  {
+   "detail": "d=2: U_2 in Zariski closure of rank-2 differences gives F_S<=2 while F_S(Y_2)=2 (no strict separation); d=3: cubes 4<27<108 straddle (and 64<... with border rank 4 still >27)",
+   "name": "openai_d2_d3_underdetermined",
+   "ok": true
+  },
+  {
+   "detail": "D_*(1,1,1)=8/3, 6/(8/3)=9/4, decoder slack (a-b)^2/(4(a+b)), adelic binary gap 2/(1+p^{-m lambda}) strictly increasing, scalar prime vectors reproduce c",
+   "name": "openai_mm94_and_adelic_algebra",
+   "ok": true
+  },
+  {
+   "detail": "openai verdict ids: ['V-1', 'V-10', 'V-2', 'V-3', 'V-4', 'V-5', 'V-6', 'V-7', 'V-8', 'V-9']",
+   "name": "openai_verdict_ledger_present",
+   "ok": true
+  },
+  {
+   "detail": "sources ledger SA12 says the Dec-11 LaTeX labels the theorem 'Theorem 1.1'; primary PDF prints Theorem A.1 (openai-lane INC-1 confirmed)",
+   "name": "openai_source_inconsistency_adlic_label",
+   "ok": true
+  },
+  {
+   "detail": "6 tensors x (dims, norm_sq, Grams, balancedness, 6 cuts) recomputed from scratch; mismatches=[]",
+   "name": "spectral_catalog_recomputed_matches_sibling",
+   "ok": true
+  },
+  {
+   "detail": "all six tensors have flat cut spectra with normalized eigenvalue 1/rank at every cut",
+   "name": "spectral_catalog_all_cuts_flat",
+   "ok": true
+  },
+  {
+   "detail": "Delta_3 (3I), U_3/A_3/M_2 (2I), Delta_4 (I) balanced with local dims 3,3,3,4",
+   "name": "spectral_balanced_values",
+   "ok": true
+  },
+  {
+   "detail": "normalized singleton charpolys t^3-t^2+t/3-1/27 and t^4-t^3+3t^2/8-t/16+1/256",
+   "name": "spectral_charpolys",
+   "ok": true
+  },
+  {
+   "detail": "independently verified (M^T)^{otimes 3} D_(1,1,1) = 2 U_3 over Q(i); D_(1,1,1) support tight so CVZ Thm 4.4/Cor 4.5 give Q~(U_3)=3; U_3's standard support is NOT tight",
+   "name": "spectral_Q_tilde_U3_via_tight_D111",
+   "ok": true
+  },
+  {
+   "detail": "theta grid denominator 6: 28 points (18 boundary / 10 interior); equivalences and sums verified; checks={'count_28': True, 'boundary_18': True, 'interior_10': True, 'gamma_sum_2': True, 'all_gamma_in_unit': True, 'interior_all_lt1': True, 'gamma1_eq1_iff_theta2_0': True, 'gamma2_eq1_iff_theta3_0': True, 'gamma3_eq1_iff_theta1_0': True}",
+   "name": "spectral_gamma_grid",
+   "ok": true
+  },
+  {
+   "detail": "4-cycle graph tensor (n_e=2): dims (4,4,4,4), norm^2 16, balanced, 14 cut ranks equal sibling record, all cuts flat",
+   "name": "spectral_graph_tensor_cycle4",
+   "ok": true
+  },
+  {
+   "detail": "log n_ij = (log r(i)+log r(j)-log r(ij))/2 verified with prime-exponent arithmetic: {'cycle4_unit': True, 'cycle4_weighted': True, 'K4_plus_diagonal': True, 'K5_pattern': True}",
+   "name": "spectral_graph_reconstruction_formula",
+   "ok": true
+  },
+  {
+   "detail": "bipartition/non-crossing counts recomputed: {'k=3': {'bipartition_count': 3, 'pair_count': 3, 'crossing_pair_count': 0, 'laminar_subset_count': 8, 'nonlaminar_subset_count': 0}, 'k=4': {'bipartition_count': 7, 'pair_count': 21, 'crossing_pair_count': 3, 'laminar_subset_count': 64, 'nonlaminar_subset_count': 64}}",
+   "name": "spectral_noncrossing_counts",
+   "ok": true
+  },
+  {
+   "detail": "boundary (2,2,4) Hadamard filter: det=-16, H H^T=4I, filtered tensor balanced with norm^2 16, inverse returns canonical tensor; (2,2,4),(2,3,6),(3,2,6),(3,3,9) canonical tensors balanced",
+   "name": "spectral_boundary_rigidity_certificate",
+   "ok": true
+  },
+  {
+   "detail": "7-point rational t-grid: exponent identities 2(1-t)+2t=2 and (1-t)+t=1 hold exactly",
+   "name": "spectral_interpolation_grid",
+   "ok": true
+  },
+  {
+   "detail": "separator criterion F(T)!=d iff Q~<d or R~>d; flattening ranks 4/4/3/3; Alman-Li Table 1 gives 3.930872 < 3.931 so [3,3931/1000) is valid but sharpenable",
+   "name": "spectral_diagonal_pair_criterion_and_cw_interval",
+   "ok": true
+  },
+  {
+   "detail": "bipartite charpolys recomputed: x^2-x+1/4 (Delta_2, nondiag rank-2), x^2-x+4/25 (diag(1,2)), x^2-x (rank 1), x^3-x^2+x/3-1/27 (Delta_3); same rank does not fix B",
+   "name": "regular_bipartite_profiles",
+   "ok": true
+  },
+  {
+   "detail": "H_theta(r_t B) = (1/t) H_theta(B) verified exactly on (1/25,4/25,4/25,16/25); exact match with recorded symbolic entropies",
+   "name": "regular_entropy_scaling",
+   "ok": true
+  },
+  {
+   "detail": "rooted t=2 profile (1/9)delta_{1/3}+(8/9)delta_{2/3} lies in M^infty(Delta_2) but not in M(Delta_2) (weights != atoms); naive regularisation transfer refuted",
+   "name": "regular_rooted_t2_refutation",
+   "ok": true
+  },
+  {
+   "detail": "Delta_2 mass bound: 2*(1/3+1/12)=5/6<1 on [1/4,5/12]; delta_{1/3} not in M^infty(Delta_2), so M^infty determines the unit-tensor normalisation",
+   "name": "regular_mass_bound_delta_1_3",
+   "ok": true
+  },
+  {
+   "detail": "explicit Fourier unitaries over Q(i) (Z4~Z2xZ2, 64 entries) and Q(sqrt2,i) (D4~Q8, 512 entries) independently reconstructed and verified; U unitary, algebra isomorphism, preserves coeff_e",
+   "name": "regular_group_lu_certificates",
+   "ok": true
+  },
+  {
+   "detail": "OA/AME(4,4) phase pair: 16 support, 14 labeled cuts flat (rank 4 on 1|3, 16 on 2|2), rank=border rank=16, uniform-theta quantum functional 20/7 bits for both phases",
+   "name": "regular_oa_ame_obstruction",
+   "ok": true
+  },
+  {
+   "detail": "Rule-150 N=5: P^3=I (d(5)=3), all 1022 cuts recomputed with flattening rank 2^lambda equal for depths 1 and 2, distribution 20/90/300/540/72, no radius-one rule at depth 1 realises P^2, rule 150 at depth 2 does",
+   "name": "regular_rule150_n5",
+   "ok": true
+  },
+  {
+   "detail": "GP1-GP8, transport Theorem 9, delta_F/G_S definitions and padding Proposition 1 all present in geoexist notes; missing=[]",
+   "name": "realize_geoexist_axioms_parsed_as_data",
+   "ok": true
+  },
+  {
+   "detail": "for CVZ quantum functionals on balanced 3-party tensors e_ab = 1 - theta_c: pseudometric, pair sums >= 1, perimeter = 2 exactly; matches recorded rows",
+   "name": "realize_pair_delta_pseudometric_perimeter",
+   "ok": true
+  },
+  {
+   "detail": "recorded GP8 rows: Euclidean mean-width refinement holds exactly when the pair-delta perimeter equals 2",
+   "name": "realize_gp8_perimeter_condition",
+   "ok": true
+  },
+  {
+   "detail": "16/16 block-diagonal matrix rank additivity checks pass, matching recorded 16",
+   "name": "realize_rank_additivity",
+   "ok": true
+  },
+  {
+   "detail": "2^omega>4 iff omega>2; R~(U_3) open in [3,3.931) with table value 3.930872; CHL Thm 1.1 gives border rank of the square 16=4^2 (upper constraint) and border rank is submultiplicative; Alman-Li Thm 1.2 quoted",
+   "name": "realize_conditional_logic_and_cw_scope",
+   "ok": true
+  },
+  {
+   "detail": "realize theorems keep the conditional/open/scope qualifiers (omega>2 open, GP8 optional, no P_E claim)",
+   "name": "realize_scope_honesty",
+   "ok": true
+  },
+  {
+   "detail": "7 realize claims; claim 05 is explicitly conditional on open omega>2 with the strongest objection recorded",
+   "name": "realize_claims_statuses",
+   "ok": true
+  },
+  {
+   "detail": "results.json provenance_sha256 entries checked against current files; unexpected staleness=[]; known staleness present=[('regular', ['tools/build_claims.py'])] (tools/build_claims.py changed by prefix-registration commit 4830f1d after the regular lane wrote its results)",
+   "name": "provenance_staleness_scan",
+   "ok": true
+  },
+  {
+   "detail": "4 sibling manifests: results/source hashes match, required keys present; claim ledgers 9 columns, allowed statuses, unique ids, owner/round correct; 0 float values, 0 sibling imports, 0 rng/clock uses",
+   "name": "manifests_and_claims_contract_four_lanes",
+   "ok": true
+  },
+  {
+   "detail": "heuristic modality scan: every headline open/conditional term has at least one caveat window; counts={'openai': {'d\\\\s*(?:>=|\u2265)\\\\s*25': {'hits': 9, 'guarded': 7}, 'threshold': {'hits': 17, 'guarded': 16}}, 'spectral': {'omega\\\\s*>\\\\s*2': {'hits': 29, 'guarded': 26}, 'quantum[- ]simplex': {'hits': 17, 'guarded': 13}}, 'realize': {'omega\\\\s*>\\\\s*2': {'hits': 18, 'guarded': 13}, 'conditional': {'hits': 14, 'guarded': 14}}, 'regular': {'M\\\\^?\u221e|M\\\\^infty': {'hits': 104, 'guarded': 36}, 'open': {'hits': 23, 'guarded': 23}}}",
+   "name": "headline_open_claims_guarded",
+   "ok": true
+  }
+ ],
+ "citation_audit": {
+  "flags": {
+   "realize_1709_07851_no_version_date": true,
+   "regular_1709_07851_year": true,
+   "spectral_2611_34664": true
+  },
+  "issues": [
+   "spectral/2611.34664: author surnames missing from citation entry: ['Vrana']",
+   "spectral/2611.34664: ISO date(s) ['2026-11-02'] not an arXiv version date",
+   "spectral/2611.34664: date 2026-11-02 is not an arXiv version date",
+   "regular/1709.07851: year 2021 directly after arXiv id differs from version year 2018",
+   "realize/1709.07851: author surnames missing from citation entry: ['Christandl', 'Vrana', 'Zuiddam']",
+   "realize/1709.07851: no arXiv version date recorded",
+   "realize/2009.11391: author surnames missing from citation entry: ['Conner', 'Huang', 'Landsberg']",
+   "realize/2009.11391: no arXiv version date recorded",
+   "realize/2605.21738: no arXiv version date recorded"
+  ],
+  "rows": [
+   {
+    "after_id_version_info": {
+     "day": "26",
+     "month": "05",
+     "version_tag": "3",
+     "year": "2018"
+    },
+    "arxiv_id": "1709.07851",
+    "entry_excerpt": " 1. **M. Christandl, P. Vrana, J. Zuiddam**, *Universal points in the asymptotic spectrum of tensors*, arXiv:1709.07851v3 (2018-05-26); J. Amer. Math. Soc. 36(1) (2023) 31\u201379, DOI 10.1090/jams/996. URL <https://arxiv.org",
+    "iso_dates_in_entry": [
+     "2018-05-26"
+    ],
+    "lane": "spectral",
+    "missing_author_surnames": [],
+    "stray_iso_dates": [],
+    "version_dates_present": [
+     "2018-05-26"
+    ]
+   },
+   {
+    "after_id_version_info": {
+     "day": "02",
+     "month": "10",
+     "version_tag": "2",
+     "year": "2026"
+    },
+    "arxiv_id": "2601.21553",
+    "entry_excerpt": " (tight tensor `Q_tilde` formula, cited via Round-17 `cw` CW07). 2. **K. Sakabe, M. L. Do\u011fan, M. Walter**, *Strassen's support functionals coincide with the quantum functionals*, arXiv:2601.21553v2 (2026-10-02), FOCS 202",
+    "iso_dates_in_entry": [
+     "2026-10-02"
+    ],
+    "lane": "spectral",
+    "missing_author_surnames": [],
+    "stray_iso_dates": [],
+    "version_dates_present": [
+     "2026-10-02"
+    ]
+   },
+   {
+    "after_id_version_info": {
+     "day": "27",
+     "month": "09",
+     "version_tag": "2",
+     "year": "2026"
+    },
+    "arxiv_id": "2604.01386",
+    "entry_excerpt": " Unrefereed preprint; theorem statement read from the arXiv HTML. 3. **J. Alman, B. Li, K. Pratt**, *The edge of the asymptotic spectrum of tensors*, arXiv:2604.01386v2 (2026-09-27), FOCS 2026. URL <https://arxiv.org/abs",
+    "iso_dates_in_entry": [
+     "2026-09-27"
+    ],
+    "lane": "spectral",
+    "missing_author_surnames": [],
+    "stray_iso_dates": [],
+    "version_dates_present": [
+     "2026-09-27"
+    ]
+   },
+   {
+    "after_id_version_info": {
+     "day": "18",
+     "month": "09",
+     "version_tag": "2",
+     "year": "2026"
+    },
+    "arxiv_id": "2604.18283",
+    "entry_excerpt": " Section 1.4 (`P_s^3 = P_lam^3 = P^3`). 5. **N. Botero, M. Christandl, T. C. Fraser, I. Leigh, H. Nieuwboer**, *On quantum functionals for higher-order tensors*, arXiv:2604.18283v2 (2026-09-18). URL <https://arxiv.org/ab",
+    "iso_dates_in_entry": [
+     "2026-09-18"
+    ],
+    "lane": "spectral",
+    "missing_author_surnames": [],
+    "stray_iso_dates": [],
+    "version_dates_present": [
+     "2026-09-18"
+    ]
+   },
+   {
+    "after_id_version_info": {
+     "day": "23",
+     "month": "09",
+     "version_tag": "2",
+     "year": "2026"
+    },
+    "arxiv_id": "2605.21738",
+    "entry_excerpt": " from singleton ones even after groupings), footnote 5 (`P_s^3=P_lam^3=P^3`). 6. **J. Alman, B. Li**, *Asymptotic Rank Speedup Theorems, Revisited*, arXiv:2605.21738v2 (2026-09-23), CCC 2026, LIPIcs vol. 383 art. 36, DOI",
+    "iso_dates_in_entry": [
+     "2026-09-23"
+    ],
+    "lane": "spectral",
+    "missing_author_surnames": [],
+    "stray_iso_dates": [],
+    "version_dates_present": [
+     "2026-09-23"
+    ]
+   },
+   {
+    "after_id_version_info": {
+     "day": "02",
+     "month": "11",
+     "version_tag": null,
+     "year": "2026"
+    },
+    "arxiv_id": "2611.34664",
+    "entry_excerpt": " Primary source for edge formulas and rigidity used in Theorems 3\u20135. 4. **J. Zuiddam**, *The asymptotic spectrum of tensors is connected*, arXiv:2611.34664 (2026-11-02). URL <https://arxiv.org/abs/2611.34664>. Used: **Th",
+    "iso_dates_in_entry": [
+     "2026-11-02"
+    ],
+    "lane": "spectral",
+    "missing_author_surnames": [
+     "Vrana"
+    ],
+    "stray_iso_dates": [
+     "2026-11-02"
+    ],
+    "version_dates_present": []
+   },
+   {
+    "after_id_version_info": {
+     "day": null,
+     "month": null,
+     "version_tag": "3",
+     "year": "2021"
+    },
+    "arxiv_id": "1709.07851",
+    "entry_excerpt": "response id is **`my08xuk2ualsf6`** (provider `openai`, query \"quantum resource theories asymptotic restriction multinomial tensor power closure monotone\"). Primary CVZ source `arXiv:1709.07851v3` was fetched from ar5iv;",
+    "iso_dates_in_entry": [],
+    "lane": "regular",
+    "missing_author_surnames": [],
+    "stray_iso_dates": [],
+    "version_dates_present": []
+   },
+   {
+    "after_id_version_info": {
+     "day": "28",
+     "month": "03",
+     "version_tag": "1",
+     "year": "2025"
+    },
+    "arxiv_id": "2503.22633",
+    "entry_excerpt": "The balanced lane proved, conditional on cited external results, that `B(\u0394_4)=B(M_2)` at balanced representatives while `M(\u0394_4)\u2260M(M_2)` (using `p_4=(u_2|u_3|u_4) \u2208 \u0394(\u0394_4)\\\u0394(M_2)`, `arXiv:2503.22633v1` Theorem 1.4 and `Q\u0303",
+    "iso_dates_in_entry": [
+     "2025-03-28"
+    ],
+    "lane": "regular",
+    "missing_author_surnames": [],
+    "stray_iso_dates": [],
+    "version_dates_present": [
+     "2025-03-28"
+    ]
+   },
+   {
+    "after_id_version_info": null,
+    "arxiv_id": "1709.07851",
+    "entry_excerpt": "Alman-Li arXiv:2605.21738v2 (CCC 2026) Theorems 1.2/1.3; CHL arXiv:2009.11391v1 Theorem 1.1 (border rank square 16, not asymptotic-rank lower bound); Strassen 1988/1991; CVZ arXiv:1709.07851 Proposition 1.6 (`Q~=min`, `R",
+    "iso_dates_in_entry": [],
+    "lane": "realize",
+    "missing_author_surnames": [
+     "Christandl",
+     "Vrana",
+     "Zuiddam"
+    ],
+    "stray_iso_dates": [],
+    "version_dates_present": []
+   },
+   {
+    "after_id_version_info": null,
+    "arxiv_id": "2009.11391",
+    "entry_excerpt": " Alman-Li arXiv:2605.21738v2 (CCC 2026) Theorems 1.2/1.3; CHL arXiv:2009.11391v1 Theorem 1.1 (border rank square 16, not asymptotic-rank lower bound); Strassen 1988/1991; CVZ arXiv:1709.07851 Proposition 1.6 (`Q~=min`, `",
+    "iso_dates_in_entry": [],
+    "lane": "realize",
+    "missing_author_surnames": [
+     "Conner",
+     "Huang",
+     "Landsberg"
+    ],
+    "stray_iso_dates": [],
+    "version_dates_present": []
+   },
+   {
+    "after_id_version_info": null,
+    "arxiv_id": "2605.21738",
+    "entry_excerpt": "## Sources Alman-Li arXiv:2605.21738v2 (CCC 2026) Theorems 1.2/1.3; CHL arXiv:2009.11391v1 Theorem 1.1 (border rank square 16, not asymptotic-rank lower bound); Strassen 1988/1991; CVZ arXiv:1709.07851 Proposition 1.6",
+    "iso_dates_in_entry": [],
+    "lane": "realize",
+    "missing_author_surnames": [],
+    "stray_iso_dates": [],
+    "version_dates_present": []
+   }
+  ]
+ },
+ "command": "python3 -m experiments.round17_research_audit.run_all",
+ "conventions": {
+  "exact_arithmetic": "fractions.Fraction, Python integers, GF(2) bit-masks, Q(i) and Q(sqrt2,i); no floating point, no randomness, no wall clock",
+  "network": "no network in core/run_all/tests; evidence captured once by fetch_primary.py into data/primary_evidence.json and data/literature_evidence.json",
+  "novelty_vocabulary": "established_literature | independently_reproduced | original_reduction | original_theorem | elementary_original | conditional | open",
+  "scope": "audit of source provenance, proof steps, exact certificates and novelty of four sibling Round-17 lanes; bounded finite computations certify only the finite statements they cover",
+  "sibling_access": "read-only parsing of committed results.json / manifest.json / claims.tsv / notes.md as data; no sibling import",
+  "verdict_vocabulary": "confirmed | confirmed_with_qualification | not_confirmed | refuted"
+ },
+ "lane": "round17_research_audit",
+ "lane_audits": {
+  "openai": {
+   "mm94_adelic": {
+    "D_star_111": "8/3",
+    "adelic_binary_gap_rows": [
+     {
+      "m": 1,
+      "two_over_soft": "4/3"
+     },
+     {
+      "m": 2,
+      "two_over_soft": "8/5"
+     },
+     {
+      "m": 3,
+      "two_over_soft": "16/9"
+     },
+     {
+      "m": 4,
+      "two_over_soft": "32/17"
+     },
+     {
+      "m": 5,
+      "two_over_soft": "64/33"
+     }
+    ],
+    "adelic_gap_strictly_increasing": true,
+    "adelic_scalar_prime_vectors": {
+     "12": {
+      "ok": true,
+      "prime_exponents": {
+       "2": 2,
+       "3": 1
+      },
+      "reconstructed": 12
+     },
+     "2": {
+      "ok": true,
+      "prime_exponents": {
+       "2": 1
+      },
+      "reconstructed": 2
+     },
+     "360": {
+      "ok": true,
+      "prime_exponents": {
+       "2": 3,
+       "3": 2,
+       "5": 1
+      },
+      "reconstructed": 360
+     },
+     "6": {
+      "ok": true,
+      "prime_exponents": {
+       "2": 1,
+       "3": 1
+      },
+      "reconstructed": 6
+     }
+    },
+    "adelic_scalars_ok": true,
+    "decoder_identity_all_ok": true,
+    "decoder_slack_rows": [
+     {
+      "a": "1",
+      "b": "1",
+      "equals_square_over_4sum": true,
+      "slack": "0"
+     },
+     {
+      "a": "1",
+      "b": "2",
+      "equals_square_over_4sum": true,
+      "slack": "1/12"
+     },
+     {
+      "a": "3",
+      "b": "5",
+      "equals_square_over_4sum": true,
+      "slack": "1/8"
+     },
+     {
+      "a": "1/2",
+      "b": "3/2",
+      "equals_square_over_4sum": true,
+      "slack": "1/8"
+     },
+     {
+      "a": "2/3",
+      "b": "4/3",
+      "equals_square_over_4sum": true,
+      "slack": "1/18"
+     }
+    ],
+    "ratio_6_over_D": "9/4"
+   },
+   "price_certificates": {
+    "atg_bound_algebra_ok": true,
+    "border_degeneration_identity_d2": {
+     "degree1_keys": [
+      [
+       0,
+       1,
+       1
+      ],
+      [
+       1,
+       0,
+       1
+      ],
+      [
+       1,
+       1,
+       0
+      ]
+     ],
+     "degree2_keys": [
+      [
+       0,
+       0,
+       1
+      ],
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       1,
+       0,
+       0
+      ]
+     ],
+     "degree3_keys": [
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     "ok": true
+    },
+    "contraction_0_U_d_equals_Delta_BC_d_minus_1": true,
+    "d25_integer_certificate": [
+     15625,
+     15552,
+     73
+    ],
+    "d2_bounds_cubes": {
+     "lower": 1,
+     "strict_separation_derived": false,
+     "target": 8,
+     "upper": 8
+    },
+    "d3_bounds_cubes": {
+     "lower": 4,
+     "straddles": true,
+     "target": 27,
+     "upper_border_rank4": 64,
+     "upper_ordinary_sum": 108
+    },
+    "difference_identity_ok": true,
+    "first_positive_d": 25,
+    "g24": -459,
+    "g25": 73,
+    "g_table": {
+     "10": -1187,
+     "11": -1369,
+     "12": -1539,
+     "13": -1691,
+     "14": -1819,
+     "15": -1917,
+     "16": -1979,
+     "17": -1999,
+     "18": -1971,
+     "19": -1889,
+     "2": -19,
+     "20": -1747,
+     "21": -1539,
+     "22": -1259,
+     "23": -901,
+     "24": -459,
+     "25": 73,
+     "26": 701,
+     "27": 1431,
+     "28": 2269,
+     "29": 3221,
+     "3": -81,
+     "30": 4293,
+     "4": -179,
+     "5": -307,
+     "6": -459,
+     "7": -629,
+     "8": -811,
+     "9": -999
+    },
+    "log_gap_d3_ratio": "27/108 = 1/4",
+    "tail_positive_from_17": true,
+    "wire_decomposition_ok": true
+   },
+   "source_inconsistency_ids": [
+    "INC-1",
+    "INC-2",
+    "INC-3",
+    "INC-4",
+    "INC-5",
+    "INC-6"
+   ],
+   "tensor_certificates": {
+    "by_d": {
+     "2": {
+      "d": 2,
+      "det_L_squared": 2,
+      "dims": [
+       2,
+       2,
+       2
+      ],
+      "flatten_ranks": {
+       "[0, 1]": {
+        "D": {
+         "rank": 2
+        },
+        "U": {
+         "rank": 2
+        },
+        "Y": {
+         "rank": 2
+        }
+       },
+       "[0, 2]": {
+        "D": {
+         "rank": 2
+        },
+        "U": {
+         "rank": 2
+        },
+        "Y": {
+         "rank": 2
+        }
+       },
+       "[0]": {
+        "D": {
+         "rank": 2
+        },
+        "U": {
+         "rank": 2
+        },
+        "Y": {
+         "rank": 2
+        }
+       },
+       "[1, 2]": {
+        "D": {
+         "rank": 2
+        },
+        "U": {
+         "rank": 2
+        },
+        "Y": {
+         "rank": 2
+        }
+       },
+       "[1]": {
+        "D": {
+         "rank": 2
+        },
+        "U": {
+         "rank": 2
+        },
+        "Y": {
+         "rank": 2
+        }
+       },
+       "[2]": {
+        "D": {
+         "rank": 2
+        },
+        "U": {
+         "rank": 2
+        },
+        "Y": {
+         "rank": 2
+        }
+       }
+      },
+      "flatten_ranks_all_d": true,
+      "gl_map_L_Linv_identity": true,
+      "gl_map_reconstructs_D_from_Y": true,
+      "gram_diag_expected": [
+       1,
+       2
+      ],
+      "gram_matches_expected": true,
+      "grams_equal_U_D": true,
+      "norm2_D": "3",
+      "norm2_U": "3",
+      "norm2_expected_3_d_minus_1": true,
+      "spectrum_D": {
+       "1/3": 1,
+       "2/3": 1
+      },
+      "spectrum_D_equals_U": true,
+      "spectrum_U": {
+       "1/3": 1,
+       "2/3": 1
+      },
+      "spectrum_Y": {
+       "1/2": 2
+      }
+     },
+     "25": {
+      "d": 25,
+      "det_L_squared": 402653184,
+      "dims": [
+       25,
+       25,
+       25
+      ],
+      "flatten_ranks": {
+       "[0, 1]": {
+        "D": {
+         "rank": 25
+        },
+        "U": {
+         "rank": 25
+        },
+        "Y": {
+         "rank": 25
+        }
+       },
+       "[0, 2]": {
+        "D": {
+         "rank": 25
+        },
+        "U": {
+         "rank": 25
+        },
+        "Y": {
+         "rank": 25
+        }
+       },
+       "[0]": {
+        "D": {
+         "rank": 25
+        },
+        "U": {
+         "rank": 25
+        },
+        "Y": {
+         "rank": 25
+        }
+       },
+       "[1, 2]": {
+        "D": {
+         "rank": 25
+        },
+        "U": {
+         "rank": 25
+        },
+        "Y": {
+         "rank": 25
+        }
+       },
+       "[1]": {
+        "D": {
+         "rank": 25
+        },
+        "U": {
+         "rank": 25
+        },
+        "Y": {
+         "rank": 25
+        }
+       },
+       "[2]": {
+        "D": {
+         "rank": 25
+        },
+        "U": {
+         "rank": 25
+        },
+        "Y": {
+         "rank": 25
+        }
+       }
+      },
+      "flatten_ranks_all_d": true,
+      "gl_map_L_Linv_identity": true,
+      "gl_map_reconstructs_D_from_Y": true,
+      "gram_diag_expected": [
+       24,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "gram_matches_expected": true,
+      "grams_equal_U_D": true,
+      "norm2_D": "72",
+      "norm2_U": "72",
+      "norm2_expected_3_d_minus_1": true,
+      "spectrum_D": {
+       "1/3": 1,
+       "1/36": 24
+      },
+      "spectrum_D_equals_U": true,
+      "spectrum_U": {
+       "1/3": 1,
+       "1/36": 24
+      },
+      "spectrum_Y": {
+       "1/25": 25
+      }
+     },
+     "3": {
+      "d": 3,
+      "det_L_squared": 8,
+      "dims": [
+       3,
+       3,
+       3
+      ],
+      "flatten_ranks": {
+       "[0, 1]": {
+        "D": {
+         "rank": 3
+        },
+        "U": {
+         "rank": 3
+        },
+        "Y": {
+         "rank": 3
+        }
+       },
+       "[0, 2]": {
+        "D": {
+         "rank": 3
+        },
+        "U": {
+         "rank": 3
+        },
+        "Y": {
+         "rank": 3
+        }
+       },
+       "[0]": {
+        "D": {
+         "rank": 3
+        },
+        "U": {
+         "rank": 3
+        },
+        "Y": {
+         "rank": 3
+        }
+       },
+       "[1, 2]": {
+        "D": {
+         "rank": 3
+        },
+        "U": {
+         "rank": 3
+        },
+        "Y": {
+         "rank": 3
+        }
+       },
+       "[1]": {
+        "D": {
+         "rank": 3
+        },
+        "U": {
+         "rank": 3
+        },
+        "Y": {
+         "rank": 3
+        }
+       },
+       "[2]": {
+        "D": {
+         "rank": 3
+        },
+        "U": {
+         "rank": 3
+        },
+        "Y": {
+         "rank": 3
+        }
+       }
+      },
+      "flatten_ranks_all_d": true,
+      "gl_map_L_Linv_identity": true,
+      "gl_map_reconstructs_D_from_Y": true,
+      "gram_diag_expected": [
+       2,
+       2,
+       2
+      ],
+      "gram_matches_expected": true,
+      "grams_equal_U_D": true,
+      "norm2_D": "6",
+      "norm2_U": "6",
+      "norm2_expected_3_d_minus_1": true,
+      "spectrum_D": {
+       "1/3": 3
+      },
+      "spectrum_D_equals_U": true,
+      "spectrum_U": {
+       "1/3": 3
+      },
+      "spectrum_Y": {
+       "1/3": 3
+      }
+     },
+     "4": {
+      "d": 4,
+      "det_L_squared": 24,
+      "dims": [
+       4,
+       4,
+       4
+      ],
+      "flatten_ranks": {
+       "[0, 1]": {
+        "D": {
+         "rank": 4
+        },
+        "U": {
+         "rank": 4
+        },
+        "Y": {
+         "rank": 4
+        }
+       },
+       "[0, 2]": {
+        "D": {
+         "rank": 4
+        },
+        "U": {
+         "rank": 4
+        },
+        "Y": {
+         "rank": 4
+        }
+       },
+       "[0]": {
+        "D": {
+         "rank": 4
+        },
+        "U": {
+         "rank": 4
+        },
+        "Y": {
+         "rank": 4
+        }
+       },
+       "[1, 2]": {
+        "D": {
+         "rank": 4
+        },
+        "U": {
+         "rank": 4
+        },
+        "Y": {
+         "rank": 4
+        }
+       },
+       "[1]": {
+        "D": {
+         "rank": 4
+        },
+        "U": {
+         "rank": 4
+        },
+        "Y": {
+         "rank": 4
+        }
+       },
+       "[2]": {
+        "D": {
+         "rank": 4
+        },
+        "U": {
+         "rank": 4
+        },
+        "Y": {
+         "rank": 4
+        }
+       }
+      },
+      "flatten_ranks_all_d": true,
+      "gl_map_L_Linv_identity": true,
+      "gl_map_reconstructs_D_from_Y": true,
+      "gram_diag_expected": [
+       3,
+       2,
+       2,
+       2
+      ],
+      "gram_matches_expected": true,
+      "grams_equal_U_D": true,
+      "norm2_D": "9",
+      "norm2_U": "9",
+      "norm2_expected_3_d_minus_1": true,
+      "spectrum_D": {
+       "1/3": 1,
+       "2/9": 3
+      },
+      "spectrum_D_equals_U": true,
+      "spectrum_U": {
+       "1/3": 1,
+       "2/9": 3
+      },
+      "spectrum_Y": {
+       "1/4": 4
+      }
+     },
+     "5": {
+      "d": 5,
+      "det_L_squared": 64,
+      "dims": [
+       5,
+       5,
+       5
+      ],
+      "flatten_ranks": {
+       "[0, 1]": {
+        "D": {
+         "rank": 5
+        },
+        "U": {
+         "rank": 5
+        },
+        "Y": {
+         "rank": 5
+        }
+       },
+       "[0, 2]": {
+        "D": {
+         "rank": 5
+        },
+        "U": {
+         "rank": 5
+        },
+        "Y": {
+         "rank": 5
+        }
+       },
+       "[0]": {
+        "D": {
+         "rank": 5
+        },
+        "U": {
+         "rank": 5
+        },
+        "Y": {
+         "rank": 5
+        }
+       },
+       "[1, 2]": {
+        "D": {
+         "rank": 5
+        },
+        "U": {
+         "rank": 5
+        },
+        "Y": {
+         "rank": 5
+        }
+       },
+       "[1]": {
+        "D": {
+         "rank": 5
+        },
+        "U": {
+         "rank": 5
+        },
+        "Y": {
+         "rank": 5
+        }
+       },
+       "[2]": {
+        "D": {
+         "rank": 5
+        },
+        "U": {
+         "rank": 5
+        },
+        "Y": {
+         "rank": 5
+        }
+       }
+      },
+      "flatten_ranks_all_d": true,
+      "gl_map_L_Linv_identity": true,
+      "gl_map_reconstructs_D_from_Y": true,
+      "gram_diag_expected": [
+       4,
+       2,
+       2,
+       2,
+       2
+      ],
+      "gram_matches_expected": true,
+      "grams_equal_U_D": true,
+      "norm2_D": "12",
+      "norm2_U": "12",
+      "norm2_expected_3_d_minus_1": true,
+      "spectrum_D": {
+       "1/3": 1,
+       "1/6": 4
+      },
+      "spectrum_D_equals_U": true,
+      "spectrum_U": {
+       "1/3": 1,
+       "1/6": 4
+      },
+      "spectrum_Y": {
+       "1/5": 5
+      }
+     }
+    },
+    "profile_equal_d_scan": [
+     3
+    ]
+   },
+   "text_checks": {
+    "euclid_original_page_count": 86,
+    "euclid_page_count": 87,
+    "flat_law_conditional": true,
+    "hilbert_conditional": true,
+    "hilbert_subnet": true,
+    "theorem11_existential": true,
+    "theorem12_independent": true
+   },
+   "verdict_ledger_ids": [
+    "V-1",
+    "V-10",
+    "V-2",
+    "V-3",
+    "V-4",
+    "V-5",
+    "V-6",
+    "V-7",
+    "V-8",
+    "V-9"
+   ]
+  },
+  "realize": {
+   "cw_scope": {
+    "2_pow_omega_gt_4_iff_omega_gt_2": true,
+    "alman_li_table_sharper_quote": true,
+    "alman_li_thm12_quote": true,
+    "border_rank_submultiplicative_quote": true,
+    "chl_border_square_16_quote": true,
+    "exact_rank_4_squared_is_16": true,
+    "flattening_lower_3": true,
+    "table_3_930872_below_3_931": true,
+    "upper_below_4": true
+   },
+   "geoexist_axiom_phrases_missing": [],
+   "pair_delta_rows": [
+    {
+     "d": [
+      "2/3",
+      "2/3",
+      "2/3"
+     ],
+     "matches_expected": true,
+     "pairs_sum_ge_1": true,
+     "perimeter": "2",
+     "perimeter_is_2": true,
+     "theta": [
+      "1/3",
+      "1/3",
+      "1/3"
+     ],
+     "triangle_ok": true
+    },
+    {
+     "d": [
+      "3/5",
+      "3/5",
+      "4/5"
+     ],
+     "matches_expected": true,
+     "pairs_sum_ge_1": true,
+     "perimeter": "2",
+     "perimeter_is_2": true,
+     "theta": [
+      "1/5",
+      "2/5",
+      "2/5"
+     ],
+     "triangle_ok": true
+    },
+    {
+     "d": [
+      "3/4",
+      "3/4",
+      "1/2"
+     ],
+     "matches_expected": true,
+     "pairs_sum_ge_1": true,
+     "perimeter": "2",
+     "perimeter_is_2": true,
+     "theta": [
+      "1/2",
+      "1/4",
+      "1/4"
+     ],
+     "triangle_ok": true
+    },
+    {
+     "d": [
+      "1/2",
+      "1/2",
+      "1"
+     ],
+     "matches_expected": true,
+     "pairs_sum_ge_1": true,
+     "perimeter": "2",
+     "perimeter_is_2": true,
+     "theta": [
+      "0",
+      "1/2",
+      "1/2"
+     ],
+     "triangle_ok": true
+    }
+   ],
+   "rank_additivity_pairs": 16
+  },
+  "regular": {
+   "bipartite_profiles": {
+    "Delta_2": {
+     "charpoly": [
+      "1",
+      "-1",
+      "1/4"
+     ],
+     "norm_sq": "2",
+     "rank": 2,
+     "trace": "1"
+    },
+    "Delta_3": {
+     "charpoly": [
+      "1",
+      "-1",
+      "1/3",
+      "-1/27"
+     ],
+     "norm_sq": "3",
+     "rank": 3,
+     "trace": "1"
+    },
+    "diag_1_2": {
+     "charpoly": [
+      "1",
+      "-1",
+      "4/25"
+     ],
+     "norm_sq": "5",
+     "rank": 2,
+     "trace": "1"
+    },
+    "nondiag_rank2": {
+     "charpoly": [
+      "1",
+      "-1",
+      "1/4"
+     ],
+     "norm_sq": "4",
+     "rank": 2,
+     "trace": "1"
+    },
+    "rank1_outer": {
+     "charpoly": [
+      "1",
+      "-1",
+      "0"
+     ],
+     "norm_sq": "25",
+     "rank": 1,
+     "trace": "1"
+    }
+   },
+   "entropy_scaling": {
+    "entropy_original": {
+     "2": "-16/5",
+     "5": "2"
+    },
+    "entropy_rooted": {
+     "2": "-8/5",
+     "5": "1"
+    },
+    "half_of_original": {
+     "2": "-8/5",
+     "5": "1"
+    },
+    "rooted_measure": [
+     [
+      "1/5",
+      "1/25"
+     ],
+     [
+      "2/5",
+      "8/25"
+     ],
+     [
+      "4/5",
+      "16/25"
+     ]
+    ],
+    "scaling_identity_holds": true
+   },
+   "group_lu": {
+    "D4_Q8_U_unitary": true,
+    "D4_Q8_algebra_iso": true,
+    "D4_Q8_coeff_e_preserved": true,
+    "D4_Q8_mapped_entries": 512,
+    "D4_Q8_support_sizes": [
+     512,
+     512
+    ],
+    "D4_Q8_tensor_map_ok": true,
+    "D4_fourier_unitary": true,
+    "Q8_fourier_unitary": true,
+    "Z2xZ2_fourier_unitary": true,
+    "Z4_Z2xZ2_U_unitary": true,
+    "Z4_Z2xZ2_support_sizes": [
+     64,
+     64
+    ],
+    "Z4_Z2xZ2_tensor_map_ok": true,
+    "Z4_fourier_unitary": true
+   },
+   "mass_bound": {
+    "delta_1_3_mass_inner": "1",
+    "epsilon": "1/12",
+    "inner_interval": [
+     "7/24",
+     "3/8"
+    ],
+    "mass_bound_lt_1": true,
+    "mass_bound_powers": [
+     "5/6",
+     "25/36",
+     "125/216",
+     "625/1296"
+    ],
+    "outer_interval": [
+     "1/4",
+     "5/12"
+    ],
+    "two_times_upper": "5/6"
+   },
+   "oa_ame": {
+    "all_cuts_flat": true,
+    "distinct": true,
+    "max_pair_cut_rank": 16,
+    "profiles_equal": true,
+    "rank_equals_border_rank_16": true,
+    "rank_lower_bound": 16,
+    "rank_upper_bound": 16,
+    "ranks_by_cut_size": {
+     "1": [
+      4
+     ],
+     "2": [
+      16
+     ],
+     "3": [
+      4
+     ]
+    },
+    "support_sizes": [
+     16,
+     16
+    ],
+    "uniform_theta_bits": "20/7",
+    "uniform_theta_is_20_over_7": true
+   },
+   "rooted_t2_witness": {
+    "M_Delta2_characterisation": "measures sum_{i<=2} p_i delta_{p_i}: weights equal atoms",
+    "filtered_norm_sq": "9",
+    "matches_recorded_measure": true,
+    "profile_spectrum": [
+     "1/9",
+     "4/9",
+     "4/9"
+    ],
+    "rooted_measure": [
+     [
+      "1/3",
+      "1/9"
+     ],
+     [
+      "2/3",
+      "8/9"
+     ]
+    ],
+    "rooted_measure_in_M_Delta2": false
+   },
+   "rule150": {
+    "N": 5,
+    "P2_not_identity": true,
+    "P_not_identity": true,
+    "P_power_3_is_identity": true,
+    "all_cuts_flat": true,
+    "cuts": 1022,
+    "d_N": 3,
+    "depth1_rules_matching_P2": [],
+    "lambda_distribution": {
+     "1": 20,
+     "2": 90,
+     "3": 300,
+     "4": 540,
+     "5": 72
+    },
+    "lambda_formula_ok": true,
+    "lambda_mismatches_P_vs_P2": 0,
+    "rule150_depth2_equals_P2": true,
+    "support_size_each": [
+     32,
+     32
+    ],
+    "tensors_distinct": true
+   }
+  },
+  "spectral": {
+   "boundary_rigidity": {
+    "H_Ht_equals_4I": true,
+    "H_squared_equals_4I": true,
+    "boundary_dims_balanced": {
+     "2x2x4": true,
+     "2x3x6": true,
+     "3x2x6": true,
+     "3x3x9": true
+    },
+    "canonical_balanced": true,
+    "det_H": "-16",
+    "filtered_balanced": true,
+    "filtered_norm_sq": "16",
+    "inverse_returns_T0": true
+   },
+   "catalog": {
+    "A_3": {
+     "cuts": {
+      "[0, 1]": {
+       "flat": true,
+       "normalized_eigenvalue": "1/3",
+       "rank": 3,
+       "trace": "6"
+      },
+      "[0, 2]": {
+       "flat": true,
+       "normalized_eigenvalue": "1/3",
+       "rank": 3,
+       "trace": "6"
+      },
+      "[0]": {
+       "flat": true,
+       "normalized_eigenvalue": "1/3",
+       "rank": 3,
+       "trace": "6"
+      },
+      "[1, 2]": {
+       "flat": true,
+       "normalized_eigenvalue": "1/3",
+       "rank": 3,
+       "trace": "6"
+      },
+      "[1]": {
+       "flat": true,
+       "normalized_eigenvalue": "1/3",
+       "rank": 3,
+       "trace": "6"
+      },
+      "[2]": {
+       "flat": true,
+       "normalized_eigenvalue": "1/3",
+       "rank": 3,
+       "trace": "6"
+      }
+     },
+     "dims": [
+      3,
+      3,
+      3
+     ],
+     "norm_sq": "6",
+     "parties": [
+      {
+       "balanced": true,
+       "diag": [
+        "2",
+        "2",
+        "2"
+       ],
+       "dim": 3,
+       "normalized_charpoly": [
+        "1",
+        "-1",
+        "1/3",
+        "-1/27"
+       ],
+       "scalar_coefficient": "2",
+       "scalar_identity": true
+      },
+      {
+       "balanced": true,
+       "diag": [
+        "2",
+        "2",
+        "2"
+       ],
+       "dim": 3,
+       "normalized_charpoly": [
+        "1",
+        "-1",
+        "1/3",
+        "-1/27"
+       ],
+       "scalar_coefficient": "2",
+       "scalar_identity": true
+      },
+      {
+       "balanced": true,
+       "diag": [
+        "2",
+        "2",
+        "2"
+       ],
+       "dim": 3,
+       "normalized_charpoly": [
+        "1",
+        "-1",
+        "1/3",
+        "-1/27"
+       ],
+       "scalar_coefficient": "2",
+       "scalar_identity": true
+      }
+     ]
+    },
+    "Delta_2": {
+     "cuts": {
+      "[0, 1]": {
+       "flat": true,
+       "normalized_eigenvalue": "1/2",
+       "rank": 2,
+       "trace": "2"
+      },
+      "[0, 2]": {
+       "flat": true,
+       "normalized_eigenvalue": "1/2",
+       "rank": 2,
+       "trace": "2"
+      },
+      "[0]": {
+       "flat": true,
+       "normalized_eigenvalue": "1/2",
+       "rank": 2,
+       "trace": "2"
+      },
+      "[1, 2]": {
+       "flat": true,
+       "normalized_eigenvalue": "1/2",
+       "rank": 2,
+       "trace": "2"
+      },
+      "[1]": {
+       "flat": true,
+       "normalized_eigenvalue": "1/2",
+       "rank": 2,
+       "trace": "2"
+      },
+      "[2]": {
+       "flat": true,
+       "normalized_eigenvalue": "1/2",
+       "rank": 2,
+       "trace": "2"
+      }
+     },
+     "dims": [
+      2,
+      2,
+      2
+     ],
+     "norm_sq": "2",
+     "parties": [
+      {
+       "balanced": true,
+       "diag": [
+        "1",
+        "1"
+       ],
+       "dim": 2,
+       "normalized_charpoly": [
+        "1",
+        "-1",
+        "1/4"
+       ],
+       "scalar_coefficient": "1",
+       "scalar_identity": true
+      },
+      {
+       "balanced": true,
+       "diag": [
+        "1",
+        "1"
+       ],
+       "dim": 2,
+       "normalized_charpoly": [
+        "1",
+        "-1",
+        "1/4"
+       ],
+       "scalar_coefficient": "1",
+       "scalar_identity": true
+      },
+      {
+       "balanced": true,
+       "diag": [
+        "1",
+        "1"
+       ],
+       "dim": 2,
+       "normalized_charpoly": [
+        "1",
+        "-1",
+        "1/4"
+       ],
+       "scalar_coefficient": "1",
+       "scalar_identity": true
+      }
+     ]
+    },
+    "Delta_3": {
+     "cuts": {
+      "[0, 1]": {
+       "flat": true,
+       "normalized_eigenvalue": "1/3",
+       "rank": 3,
+       "trace": "3"
+      },
+      "[0, 2]": {
+       "flat": true,
+       "normalized_eigenvalue": "1/3",
+       "rank": 3,
+       "trace": "3"
+      },
+      "[0]": {
+       "flat": true,
+       "normalized_eigenvalue": "1/3",
+       "rank": 3,
+       "trace": "3"
+      },
+      "[1, 2]": {
+       "flat": true,
+       "normalized_eigenvalue": "1/3",
+       "rank": 3,
+       "trace": "3"
+      },
+      "[1]": {
+       "flat": true,
+       "normalized_eigenvalue": "1/3",
+       "rank": 3,
+       "trace": "3"
+      },
+      "[2]": {
+       "flat": true,
+       "normalized_eigenvalue": "1/3",
+       "rank": 3,
+       "trace": "3"
+      }
+     },
+     "dims": [
+      3,
+      3,
+      3
+     ],
+     "norm_sq": "3",
+     "parties": [
+      {
+       "balanced": true,
+       "diag": [
+        "1",
+        "1",
+        "1"
+       ],
+       "dim": 3,
+       "normalized_charpoly": [
+        "1",
+        "-1",
+        "1/3",
+        "-1/27"
+       ],
+       "scalar_coefficient": "1",
+       "scalar_identity": true
+      },
+      {
+       "balanced": true,
+       "diag": [
+        "1",
+        "1",
+        "1"
+       ],
+       "dim": 3,
+       "normalized_charpoly": [
+        "1",
+        "-1",
+        "1/3",
+        "-1/27"
+       ],
+       "scalar_coefficient": "1",
+       "scalar_identity": true
+      },
+      {
+       "balanced": true,
+       "diag": [
+        "1",
+        "1",
+        "1"
+       ],
+       "dim": 3,
+       "normalized_charpoly": [
+        "1",
+        "-1",
+        "1/3",
+        "-1/27"
+       ],
+       "scalar_coefficient": "1",
+       "scalar_identity": true
+      }
+     ]
+    },
+    "Delta_4": {
+     "cuts": {
+      "[0, 1]": {
+       "flat": true,
+       "normalized_eigenvalue": "1/4",
+       "rank": 4,
+       "trace": "4"
+      },
+      "[0, 2]": {
+       "flat": true,
+       "normalized_eigenvalue": "1/4",
+       "rank": 4,
+       "trace": "4"
+      },
+      "[0]": {
+       "flat": true,
+       "normalized_eigenvalue": "1/4",
+       "rank": 4,
+       "trace": "4"
+      },
+      "[1, 2]": {
+       "flat": true,
+       "normalized_eigenvalue": "1/4",
+       "rank": 4,
+       "trace": "4"
+      },
+      "[1]": {
+       "flat": true,
+       "normalized_eigenvalue": "1/4",
+       "rank": 4,
+       "trace": "4"
+      },
+      "[2]": {
+       "flat": true,
+       "normalized_eigenvalue": "1/4",
+       "rank": 4,
+       "trace": "4"
+      }
+     },
+     "dims": [
+      4,
+      4,
+      4
+     ],
+     "norm_sq": "4",
+     "parties": [
+      {
+       "balanced": true,
+       "diag": [
+        "1",
+        "1",
+        "1",
+        "1"
+       ],
+       "dim": 4,
+       "normalized_charpoly": [
+        "1",
+        "-1",
+        "3/8",
+        "-1/16",
+        "1/256"
+       ],
+       "scalar_coefficient": "1",
+       "scalar_identity": true
+      },
+      {
+       "balanced": true,
+       "diag": [
+        "1",
+        "1",
+        "1",
+        "1"
+       ],
+       "dim": 4,
+       "normalized_charpoly": [
+        "1",
+        "-1",
+        "3/8",
+        "-1/16",
+        "1/256"
+       ],
+       "scalar_coefficient": "1",
+       "scalar_identity": true
+      },
+      {
+       "balanced": true,
+       "diag": [
+        "1",
+        "1",
+        "1",
+        "1"
+       ],
+       "dim": 4,
+       "normalized_charpoly": [
+        "1",
+        "-1",
+        "3/8",
+        "-1/16",
+        "1/256"
+       ],
+       "scalar_coefficient": "1",
+       "scalar_identity": true
+      }
+     ]
+    },
+    "M_2": {
+     "cuts": {
+      "[0, 1]": {
+       "flat": true,
+       "normalized_eigenvalue": "1/4",
+       "rank": 4,
+       "trace": "8"
+      },
+      "[0, 2]": {
+       "flat": true,
+       "normalized_eigenvalue": "1/4",
+       "rank": 4,
+       "trace": "8"
+      },
+      "[0]": {
+       "flat": true,
+       "normalized_eigenvalue": "1/4",
+       "rank": 4,
+       "trace": "8"
+      },
+      "[1, 2]": {
+       "flat": true,
+       "normalized_eigenvalue": "1/4",
+       "rank": 4,
+       "trace": "8"
+      },
+      "[1]": {
+       "flat": true,
+       "normalized_eigenvalue": "1/4",
+       "rank": 4,
+       "trace": "8"
+      },
+      "[2]": {
+       "flat": true,
+       "normalized_eigenvalue": "1/4",
+       "rank": 4,
+       "trace": "8"
+      }
+     },
+     "dims": [
+      4,
+      4,
+      4
+     ],
+     "norm_sq": "8",
+     "parties": [
+      {
+       "balanced": true,
+       "diag": [
+        "2",
+        "2",
+        "2",
+        "2"
+       ],
+       "dim": 4,
+       "normalized_charpoly": [
+        "1",
+        "-1",
+        "3/8",
+        "-1/16",
+        "1/256"
+       ],
+       "scalar_coefficient": "2",
+       "scalar_identity": true
+      },
+      {
+       "balanced": true,
+       "diag": [
+        "2",
+        "2",
+        "2",
+        "2"
+       ],
+       "dim": 4,
+       "normalized_charpoly": [
+        "1",
+        "-1",
+        "3/8",
+        "-1/16",
+        "1/256"
+       ],
+       "scalar_coefficient": "2",
+       "scalar_identity": true
+      },
+      {
+       "balanced": true,
+       "diag": [
+        "2",
+        "2",
+        "2",
+        "2"
+       ],
+       "dim": 4,
+       "normalized_charpoly": [
+        "1",
+        "-1",
+        "3/8",
+        "-1/16",
+        "1/256"
+       ],
+       "scalar_coefficient": "2",
+       "scalar_identity": true
+      }
+     ]
+    },
+    "U_3": {
+     "cuts": {
+      "[0, 1]": {
+       "flat": true,
+       "normalized_eigenvalue": "1/3",
+       "rank": 3,
+       "trace": "6"
+      },
+      "[0, 2]": {
+       "flat": true,
+       "normalized_eigenvalue": "1/3",
+       "rank": 3,
+       "trace": "6"
+      },
+      "[0]": {
+       "flat": true,
+       "normalized_eigenvalue": "1/3",
+       "rank": 3,
+       "trace": "6"
+      },
+      "[1, 2]": {
+       "flat": true,
+       "normalized_eigenvalue": "1/3",
+       "rank": 3,
+       "trace": "6"
+      },
+      "[1]": {
+       "flat": true,
+       "normalized_eigenvalue": "1/3",
+       "rank": 3,
+       "trace": "6"
+      },
+      "[2]": {
+       "flat": true,
+       "normalized_eigenvalue": "1/3",
+       "rank": 3,
+       "trace": "6"
+      }
+     },
+     "dims": [
+      3,
+      3,
+      3
+     ],
+     "norm_sq": "6",
+     "parties": [
+      {
+       "balanced": true,
+       "diag": [
+        "2",
+        "2",
+        "2"
+       ],
+       "dim": 3,
+       "normalized_charpoly": [
+        "1",
+        "-1",
+        "1/3",
+        "-1/27"
+       ],
+       "scalar_coefficient": "2",
+       "scalar_identity": true
+      },
+      {
+       "balanced": true,
+       "diag": [
+        "2",
+        "2",
+        "2"
+       ],
+       "dim": 3,
+       "normalized_charpoly": [
+        "1",
+        "-1",
+        "1/3",
+        "-1/27"
+       ],
+       "scalar_coefficient": "2",
+       "scalar_identity": true
+      },
+      {
+       "balanced": true,
+       "diag": [
+        "2",
+        "2",
+        "2"
+       ],
+       "dim": 3,
+       "normalized_charpoly": [
+        "1",
+        "-1",
+        "1/3",
+        "-1/27"
+       ],
+       "scalar_coefficient": "2",
+       "scalar_identity": true
+      }
+     ]
+    }
+   },
+   "catalog_mismatches": [],
+   "cw_interval_checks": {
+    "3931_over_1000_gt_3": true,
+    "3931_over_1000_lt_4": true,
+    "table_value_3_930872_lt_3_931": true,
+    "two_pow_omega_gt_4_iff_omega_gt_2": true
+   },
+   "d111_isomorphism": {
+    "D111_support_tight": true,
+    "Q_tilde_D_equals_3": true,
+    "U3_standard_support_nontight_witness": [
+     [
+      0,
+      1,
+      2
+     ],
+     [
+      1,
+      1,
+      2
+     ],
+     [
+      2,
+      1,
+      2
+     ]
+    ],
+    "U3_standard_support_tight": false,
+    "isomorphism_nonzero_entries": 6,
+    "isomorphism_ok": true,
+    "rank4_decomposition_ok": true
+   },
+   "gamma_grid": {
+    "boundary": 18,
+    "checks": {
+     "all_gamma_in_unit": true,
+     "boundary_18": true,
+     "count_28": true,
+     "gamma1_eq1_iff_theta2_0": true,
+     "gamma2_eq1_iff_theta3_0": true,
+     "gamma3_eq1_iff_theta1_0": true,
+     "gamma_sum_2": true,
+     "interior_10": true,
+     "interior_all_lt1": true
+    },
+    "count": 28,
+    "interior": 10
+   },
+   "graph_tensor": {
+    "all_cuts_ok": true,
+    "balanced": true,
+    "dims": [
+     4,
+     4,
+     4,
+     4
+    ],
+    "norm_sq": "16",
+    "reconstruction_family_cases": {
+     "K4_plus_diagonal": true,
+     "K5_pattern": true,
+     "cycle4_unit": true,
+     "cycle4_weighted": true
+    },
+    "support_size": 16
+   },
+   "interpolation_grid_ok": true,
+   "noncrossing_counts": {
+    "k=3": {
+     "bipartition_count": 3,
+     "crossing_pair_count": 0,
+     "laminar_subset_count": 8,
+     "nonlaminar_subset_count": 0,
+     "pair_count": 3
+    },
+    "k=4": {
+     "bipartition_count": 7,
+     "crossing_pair_count": 3,
+     "laminar_subset_count": 64,
+     "nonlaminar_subset_count": 64,
+     "pair_count": 21
+    }
+   }
+  }
+ },
+ "manifest_and_hygiene_audit": {
+  "hygiene": {
+   "openai": {
+    "claim_statuses": [
+     "conjectural",
+     "independently reproduced",
+     "proved",
+     "refuted"
+    ],
+    "claims_contract_violations": [],
+    "claims_rows": 14,
+    "float_literals_in_results": 0,
+    "manifest_claim_count": null,
+    "rng_or_clock_lines": 0,
+    "sibling_import_lines": 0
+   },
+   "realize": {
+    "claim_statuses": [
+     "proved"
+    ],
+    "claims_contract_violations": [],
+    "claims_rows": 7,
+    "float_literals_in_results": 0,
+    "manifest_claim_count": null,
+    "rng_or_clock_lines": 0,
+    "sibling_import_lines": 0
+   },
+   "regular": {
+    "claim_statuses": [
+     "conjectural",
+     "proved",
+     "refuted"
+    ],
+    "claims_contract_violations": [],
+    "claims_rows": 12,
+    "float_literals_in_results": 0,
+    "manifest_claim_count": 12,
+    "rng_or_clock_lines": 0,
+    "sibling_import_lines": 0
+   },
+   "spectral": {
+    "claim_statuses": [
+     "conjectural",
+     "proved"
+    ],
+    "claims_contract_violations": [],
+    "claims_rows": 10,
+    "float_literals_in_results": 0,
+    "manifest_claim_count": 10,
+    "rng_or_clock_lines": 0,
+    "sibling_import_lines": 0
+   }
+  },
+  "manifests": {
+   "openai": {
+    "missing_optional_keys": [
+     "notes_file",
+     "claim_count",
+     "evidence_type"
+    ],
+    "missing_required_keys": [],
+    "results_bytes_matches": true,
+    "results_sha256_matches": true,
+    "source_hashes": 6,
+    "source_mismatches": []
+   },
+   "realize": {
+    "missing_optional_keys": [
+     "notes_file",
+     "claim_count",
+     "evidence_type"
+    ],
+    "missing_required_keys": [],
+    "results_bytes_matches": true,
+    "results_sha256_matches": true,
+    "source_hashes": 6,
+    "source_mismatches": []
+   },
+   "regular": {
+    "missing_optional_keys": [
+     "prefix",
+     "notes",
+     "notes_file"
+    ],
+    "missing_required_keys": [],
+    "results_bytes_matches": true,
+    "results_sha256_matches": true,
+    "source_hashes": 6,
+    "source_mismatches": []
+   },
+   "spectral": {
+    "missing_optional_keys": [],
+    "missing_required_keys": [],
+    "results_bytes_matches": true,
+    "results_sha256_matches": true,
+    "source_hashes": 6,
+    "source_mismatches": []
+   }
+  },
+  "modality_scan": {
+   "openai": {
+    "d\\s*(?:>=|\u2265)\\s*25": {
+     "guarded": 7,
+     "hits": 9
+    },
+    "threshold": {
+     "guarded": 16,
+     "hits": 17
+    }
+   },
+   "realize": {
+    "conditional": {
+     "guarded": 14,
+     "hits": 14
+    },
+    "omega\\s*>\\s*2": {
+     "guarded": 13,
+     "hits": 18
+    }
+   },
+   "regular": {
+    "M\\^?\u221e|M\\^infty": {
+     "guarded": 36,
+     "hits": 104
+    },
+    "open": {
+     "guarded": 23,
+     "hits": 23
+    }
+   },
+   "spectral": {
+    "omega\\s*>\\s*2": {
+     "guarded": 26,
+     "hits": 29
+    },
+    "quantum[- ]simplex": {
+     "guarded": 13,
+     "hits": 17
+    }
+   }
+  },
+  "provenance_scan": {
+   "openai": {
+    "entries": 0,
+    "missing": [],
+    "stale": []
+   },
+   "realize": {
+    "entries": 0,
+    "missing": [],
+    "stale": []
+   },
+   "regular": {
+    "entries": 6,
+    "missing": [],
+    "stale": [
+     "tools/build_claims.py"
+    ]
+   },
+   "spectral": {
+    "entries": 0,
+    "missing": [],
+    "stale": []
+   }
+  }
+ },
+ "novelty_ledger": [
+  {
+   "attribution": "OpenAI math / mathcommunity preprints; audit evidence, not a mathematical novelty",
+   "classification": "independently_reproduced",
+   "lane": "openai",
+   "result": "primary-source provenance (26 artifact hashes) and theorem map"
+  },
+  {
+   "attribution": "overclaim refutation; the d>=25 sufficient inequality itself is the source's ordinary-sum bound (ATG sec. 1.1, Euclidean eq. 2.5)",
+   "classification": "original_reduction",
+   "lane": "openai",
+   "result": "refutation of 'd>=25 is the actual first tensor-price threshold'"
+  },
+  {
+   "attribution": "reading of Theorem 1.1, 5.3, 6.1; existence conditional on unverified Theorem 1.2",
+   "classification": "open",
+   "lane": "openai",
+   "result": "P_E non-canonicity / conditional status of flat law"
+  },
+  {
+   "attribution": "elementary exact certificates supporting the source statements",
+   "classification": "independently_reproduced",
+   "lane": "openai",
+   "result": "exact D_d/U_d/Y_d certificates, d=2 border identity, MM94/adelic algebra"
+  },
+  {
+   "attribution": "immediate from CVZ arXiv:1709.07851v3 Theorem 3.19(5) + Theorem 3.30; same theorem as balanced-lane claim 01",
+   "classification": "independently_reproduced",
+   "lane": "spectral",
+   "result": "balanced evaluation of CVZ quantum functionals (Theorem 1)"
+  },
+  {
+   "attribution": "ALP arXiv:2604.01386v2 sec. 2.3 / Proposition 2.3; Strassen 1988 Proposition 4.3; balancedness observation is elementary",
+   "classification": "established_literature",
+   "lane": "spectral",
+   "result": "rectangular MM balancedness and gamma monomial form (Theorem 2)"
+  },
+  {
+   "attribution": "SDW arXiv:2601.21553v2 Theorem I.1; ALP Theorem 1.1/1.2/1.5 + Cor 8.7-8.9",
+   "classification": "established_literature",
+   "lane": "spectral",
+   "result": "support=quantum identification and edge-functionals collapse (Theorem 3)"
+  },
+  {
+   "attribution": "short corollary of ALP Proposition 8.1 + Corollary 8.10 (Theorem 1.6) + SDW + balanced constancy; rules out edge-based balanced separators",
+   "classification": "original_reduction",
+   "lane": "spectral",
+   "result": "edge-rigidity obstruction gamma_i(F)=1 (Theorem 4)"
+  },
+  {
+   "attribution": "immediate from CVZ Proposition 1.6 min/max duality; specialisations Delta_4/M_2 <-> omega>2 and Delta_3/U_3 <-> R~(U_3)>3 package known folklore",
+   "classification": "original_reduction",
+   "lane": "spectral",
+   "result": "diagonal-pair separation criterion F(T)!=d iff Q~<d or R~>d (Theorem 5)"
+  },
+  {
+   "attribution": "new elementary corollary of Vrana-Zuiddam arXiv:2611.34664 Theorem 1.3; the interpolation itself is theirs",
+   "classification": "original_theorem",
+   "lane": "spectral",
+   "result": "interpolation stability (Theorem 6)"
+  },
+  {
+   "attribution": "elementary; closely related to the standard observation that balanced boundary-format states are LU-equivalent to the canonical tensor (quantum-information folklore)",
+   "classification": "original_theorem",
+   "lane": "spectral",
+   "result": "boundary balance rigidity single LU orbit (Theorem 7)"
+  },
+  {
+   "attribution": "cut-rank product formula for graph tensors is standard (graph-tensor literature); the injectivity formula is elementary; T_lq negative uses Botero et al. arXiv:2604.18283v2 Proposition 4.2",
+   "classification": "original_reduction",
+   "lane": "spectral",
+   "result": "graph-tensor reconstruction and no B-matched graph-tensor pair (Theorem 8)"
+  },
+  {
+   "attribution": "P_s^3 = P_lam^3 = P^3 follows from Zuiddam arXiv:2611.34664 Theorem 1.9 / footnote",
+   "classification": "independently_reproduced",
+   "lane": "spectral",
+   "result": "non-crossing collapse at k=3 (Theorem 8B)"
+  },
+  {
+   "attribution": "the implication 'quantum simplex => omega=2' is essentially recorded in arXiv:2503.22633v1 sec. 1.4; balanced-blindness packaging is the lane's",
+   "classification": "conditional",
+   "lane": "spectral",
+   "result": "conditional quantum-simplex determination (Conditional Theorem 9/10)"
+  },
+  {
+   "attribution": "elementary but new for the declared root-pushforward regularisation; adopts the balanced-lane definition",
+   "classification": "original_theorem",
+   "lane": "regular",
+   "result": "M^infty definition/basic properties, entropy scaling, regularised values (R17REG-01/02)"
+  },
+  {
+   "attribution": "elementary exact mass bound; bipartite rank-r GL-equivalence is classical",
+   "classification": "original_theorem",
+   "lane": "regular",
+   "result": "bipartite M^infty classification and rank determination (R17REG-03/04)"
+  },
+  {
+   "attribution": "explicit counterexample (1/9)delta_{1/3}+(8/9)delta_{2/3}",
+   "classification": "original_theorem",
+   "lane": "regular",
+   "result": "refutation of naive regularisation transfer (R17REG-06)"
+  },
+  {
+   "attribution": "Wedderburn decomposition + unitary Fourier transform + regular-trace identity; explicit D4~Q8 and Z4~Z2xZ2 unitaries; resolves the isospectral lane's LU open status",
+   "classification": "original_theorem",
+   "lane": "regular",
+   "result": "group-tensor LU collapse for equal irrep-degree multiset (R17REG-07)"
+  },
+  {
+   "attribution": "standard AME(4,4) construction (Latin square / GF(4)); rank/border-rank 16 and 20/7 are elementary exact computations",
+   "classification": "independently_reproduced",
+   "lane": "regular",
+   "result": "OA/AME(4,4) phase obstruction (R17REG-08)"
+  },
+  {
+   "attribution": "entropy <= log rank is standard; the causal minimal-depth separation is a finite exact instance of the CA lane's R17CA-06",
+   "classification": "original_reduction",
+   "lane": "regular",
+   "result": "additive ring-CA quantum-functional no-go and Rule-150 N=5 causal separation (R17REG-09)"
+  },
+  {
+   "attribution": "conditional on the quantum-simplex equality; honestly left open",
+   "classification": "open",
+   "lane": "regular",
+   "result": "n>=3 determination of all spectral points from M^infty"
+  },
+  {
+   "attribution": "geoexist Proposition 1(3) + rank normal form; the formula is elementary for any spectral point",
+   "classification": "independently_reproduced",
+   "lane": "realize",
+   "result": "pair-restriction power formula and pseudometric d_ab"
+  },
+  {
+   "attribution": "clean equivalence between finite-metric GP1-GP7 prices and 3-party spectral points; axiomatisation inherited from geoexist",
+   "classification": "original_theorem",
+   "lane": "realize",
+   "result": "GP1-GP7 realization of any 3-party spectral point and converse (Theorems 2-3)"
+  },
+  {
+   "attribution": "conditional on Strassen duality facts and the open omega>2; generalises the balanced lane's conditional statement to the GP1-GP7 class",
+   "classification": "conditional",
+   "lane": "realize",
+   "result": "conditional balanced reductions: Delta_4/M_2 iff omega>2 (Theorem 4), Y_3/U_3 if omega>2 (Theorem 5)"
+  },
+  {
+   "attribution": "Alman-Li arXiv:2605.21738v2 Theorem 1.2/1.3 + Table 1; CHL arXiv:2009.11391v1 Theorem 1.1; corrects the earlier R~(U_3)=4 / R~(U_d)=d+1 overclaims",
+   "classification": "established_literature",
+   "lane": "realize",
+   "result": "corrected CW asymptotic-rank scope R~(U_3) open in [3,3.931)"
+  },
+  {
+   "attribution": "none of the four lanes constructs one; equivalent to R~(U_3)>3, omega>2, or refuting the quantum-simplex hypothesis",
+   "classification": "open",
+   "lane": "all",
+   "result": "original universal spectral point or unconditional balanced price separator"
+  }
+ ],
+ "owner": "round17-research-audit",
+ "parameters": {
+  "caps": {
+   "arxiv_papers_audited": 8,
+   "audited_lanes": 4,
+   "ca_N": 5,
+   "ca_depth1_rules_exhausted": 256,
+   "graph_tensor_max_k": 5,
+   "group_tensor_max_order": 8,
+   "note": "finite checks certify only finite identities/samples; asymptotic/open statements are judged against the cited primary theorems",
+   "primary_artifacts_refetched": 26,
+   "profile_equality_scan_max_d": 64,
+   "tensor_d_values_exact": 5,
+   "theta_grid_denominator": 6
+  },
+  "exact_arithmetic": "fractions.Fraction, int, GF(2), Q(i), Q(sqrt2,i)",
+  "no_floating_point": true,
+  "no_randomness": true
+ },
+ "prefix": "R17RESAUD-",
+ "primary_evidence": {
+  "artifacts_matching_openai_lane": 26,
+  "artifacts_total": 26,
+  "atg_25_contexts": [
+   "etter \\renewcommand{\\paragraph}{\\@startsection{paragraph}{4}% \\z@{.5\\baselineskip \\@plus .25\\baselineskip \\@minus .15\\baselineskip}% {-.5em}{\\normalfont\\bfseries\\boldmath}} \\makeatot",
+   "a). \\] \\end{lemma} \\begin{proof} The coordinate restriction in~\\cite[Section~5.1, pp.~24--25]{OGeometry} extracts a diagonal of size \\(n^{2-o(1)}\\) from three size-\\(n\\) wires using ",
+   "ee $d_0$ as above. Carry the open fields as table arguments at every step. Let $\\kappa_0=.25$ and $w=2^{\\lfloor\\kappa_0\\log h\\rfloor}$. Bundle the replicas at a base in groups varyin",
+   "2)(-16,-31) \\linethickness{.55pt} \\multiput(0,0)(8,0){38}{\\line(1,0){4}} \\qbezier(0,0)(35,25)(70,50) \\qbezier(230,50)(265,25)(300,0) \\put(102,50){\\line(1,0){43}} \\put(155,50){\\line(1",
+   "} \\multiput(0,0)(8,0){38}{\\line(1,0){4}} \\qbezier(0,0)(35,25)(70,50) \\qbezier(230,50)(265,25)(300,0) \\put(102,50){\\line(1,0){43}} \\put(155,50){\\line(1,0){43}} \\multiput(73,50)(5,0){6",
+   "kebox(0,0)[l]{\\(p+tv\\)}} \\put(104,-36){\\makebox(0,0){\\((t+1)v+Q\\)}} \\qbezier[24](46,0)(46,25)(46,50) \\qbezier[15](116,18)(116,34)(116,50) \\put(81,45){\\vector(1,0){35}}\\put(81,45){\\ve",
+   "ector(-1,0){35}} \\put(81,56){\\makebox(0,0){support increment}} \\put(-95,-39){\\vector(1,0){25}}\\put(-63,-39){\\makebox(0,0){\\(g\\)}} \\end{picture} \\caption{Schematic view of a support i"
+  ],
+  "build_dir": {
+   "added_lines": {
+    "ew.tex": 11,
+    "intro.tex": 17,
+    "prices.tex": 20,
+    "references.bib": 43,
+    "style.tex": 4
+   },
+   "changed": [
+    "ew.tex",
+    "intro.tex",
+    "prices.tex",
+    "references.bib",
+    "style.tex"
+   ],
+   "file_count": 25,
+   "identical_count": 20,
+   "omitted_by_openai_lane": [
+    "references.bib",
+    "style.tex"
+   ],
+   "removed_lines": {
+    "ew.tex": 0,
+    "intro.tex": 0,
+    "prices.tex": 0,
+    "references.bib": 0,
+    "style.tex": 3
+   },
+   "unified_diff_lines": {
+    "ew.tex": 20,
+    "intro.tex": 26,
+    "prices.tex": 29,
+    "references.bib": 49,
+    "style.tex": 23
+   }
+  },
+  "literature": {
+   "1709.07851": {
+    "authors": [
+     "Christandl, Matthias",
+     "Vrana, P\u00e9ter",
+     "Zuiddam, Jeroen"
+    ],
+    "comments": "",
+    "html_bytes": 1614207,
+    "html_sha256": "c2c0057878f280ba61819af834c6779da335e8038db90c8cf2cfbafc3d3293ce",
+    "phrase_count": 12,
+    "version_dates": {
+     "1": "22 Sep 2017",
+     "2": "2 Nov 2017",
+     "3": "26 May 2018"
+    },
+    "versions": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "2009.11391": {
+    "authors": [
+     "Conner, Austin",
+     "Huang, Hang",
+     "Landsberg, J. M."
+    ],
+    "comments": "",
+    "html_bytes": 1142083,
+    "html_sha256": "8b0df0cb6f3b4880e2d0a46c67dad10e4823f168c6e332833508933b7d54565f",
+    "phrase_count": 4,
+    "version_dates": {
+     "1": "23 Sep 2020"
+    },
+    "versions": [
+     "1"
+    ]
+   },
+   "2503.22633": {
+    "authors": [
+     "Berg, Maxim van den",
+     "Christandl, Matthias",
+     "Lysikov, Vladimir",
+     "Nieuwboer, Harold",
+     "Walter, Michael",
+     "Zuiddam, Jeroen"
+    ],
+    "comments": "",
+    "html_bytes": 589476,
+    "html_sha256": "9ee8fddd98192265fe97c5dc04369ab10cd82b26a593fe8c4da09dc77495ac32",
+    "phrase_count": 6,
+    "version_dates": {
+     "1": "28 Mar 2025"
+    },
+    "versions": [
+     "1"
+    ]
+   },
+   "2601.21553": {
+    "authors": [
+     "Sakabe, Keiya",
+     "Do\u011fan, Mahmut Levent",
+     "Walter, Michael"
+    ],
+    "comments": "20 pages, Accepted to FOCS 2026",
+    "html_bytes": 1025013,
+    "html_sha256": "405e18d131440ef22497b1c849558fd4d543e629cb75f11cd43702d45bb8e534",
+    "phrase_count": 3,
+    "version_dates": {
+     "1": "29 Jan 2026",
+     "2": "2 Oct 2026"
+    },
+    "versions": [
+     "1",
+     "2"
+    ]
+   },
+   "2604.01386": {
+    "authors": [
+     "Alman, Josh",
+     "Li, Baitian",
+     "Pratt, Kevin"
+    ],
+    "comments": "65 pages, abstract shortened for arXiv, to appear in FOCS 2026",
+    "html_bytes": 1663211,
+    "html_sha256": "21ae8ddb7e2e5f4dbf604d378264687034e664c7260d0f513794007c492ec14a",
+    "phrase_count": 17,
+    "version_dates": {
+     "1": "1 Apr 2026",
+     "2": "27 Sep 2026"
+    },
+    "versions": [
+     "1",
+     "2"
+    ]
+   },
+   "2604.18283": {
+    "authors": [
+     "Botero, Alonso",
+     "Christandl, Matthias",
+     "Fraser, Thomas C.",
+     "Leigh, Itai",
+     "Nieuwboer, Harold"
+    ],
+    "comments": "28 pages; v2 shows new obstructions to asymptotic restrictions beyond previously known spectral points",
+    "html_bytes": 1375393,
+    "html_sha256": "821f2a120fa3e5d9459d0f3819e4b8a8ebbe8c18db459095f8c8884933b1f036",
+    "phrase_count": 5,
+    "version_dates": {
+     "1": "20 Apr 2026",
+     "2": "18 Sep 2026"
+    },
+    "versions": [
+     "1",
+     "2"
+    ]
+   },
+   "2605.21738": {
+    "authors": [
+     "Alman, Josh",
+     "Li, Baitian"
+    ],
+    "comments": "43 pages, minor typos fixed compared with proceeding version in CCC 2026",
+    "html_bytes": 1139736,
+    "html_sha256": "371da28679eade0573e187d7a6174ba3cd74a75c7be10c0734d8ed172007744a",
+    "phrase_count": 7,
+    "version_dates": {
+     "1": "20 May 2026",
+     "2": "23 Sep 2026"
+    },
+    "versions": [
+     "1",
+     "2"
+    ]
+   },
+   "2611.34664": {
+    "authors": [
+     "Vrana, P\u00e9ter",
+     "Zuiddam, Jeroen"
+    ],
+    "comments": "",
+    "html_bytes": 2478753,
+    "html_sha256": "2df56b139db3ddbe31012c12d7712c9fa5f61a3b216faaec42029428c8a7aff8",
+    "phrase_count": 7,
+    "version_dates": {
+     "1": "25 Nov 2026"
+    },
+    "versions": [
+     "1"
+    ]
+   }
+  },
+  "pdf_page_checks": 41,
+  "pdf_page_failures": 0,
+  "phrase_missing": [],
+  "printed_label_counts": {
+   "extra": [
+    "Proposition 5.2",
+    "Theorem 5.3"
+   ],
+   "orig": 209,
+   "rev": 211
+  },
+  "required_phrases": 64
+ },
+ "qualification_register": [
+  {
+   "action": "qualify wording 'exactly three differ'",
+   "claim": "R17OPENAI-01",
+   "id": "Q-01",
+   "lane": "openai",
+   "mathematical_impact": "none",
+   "qualified_statement": "5 of 25 Euclidean build files differ between openai/math and mathcommunity/oai-math-revised (intro.tex, prices.tex, ew.tex plus references.bib and style.tex); 20 are byte-identical; diff_line_counts 26/29/20 are unified-diff total line counts and 209->211 is the printed-label count under regex (Theorem|Lemma|Proposition|Corollary|Definition) \\d+\\.\\d+"
+  },
+  {
+   "action": "qualify the 'ledger inconsistency' framing; the ledger wording is imprecise rather than contradicted",
+   "claim": "R17OPENAI-14 (INC-3)",
+   "id": "Q-02",
+   "lane": "openai",
+   "mathematical_impact": "none",
+   "qualified_statement": "docs/379 does not contain the word 'flat', but it does claim Lean constructs Euclidean prices in every finite dimension and leaves only the infinite-dimensional Hilbert extension unformalized"
+  },
+  {
+   "action": "fix author list and date",
+   "claim": "R17SPECTRAL-10 (sources)",
+   "id": "Q-03",
+   "lane": "spectral",
+   "mathematical_impact": "none (theorem numbers 1.3/1.9 verified)",
+   "qualified_statement": "arXiv:2611.34664 is Vrana-Zuiddam, v1 25 Nov 2026 (not solo Zuiddam, not 2026-11-02)"
+  },
+  {
+   "action": "fix transposed dagger order in the proof text",
+   "claim": "R17SPECTRAL-07",
+   "id": "Q-04",
+   "lane": "spectral",
+   "mathematical_impact": "none",
+   "qualified_statement": "in the boundary-rigidity proof the identity is M_3^dagger M_3 = P_3(T) for M_3: C^{d3} -> C^{d1}(x)C^{d2}; for square M_3 the conclusion (M_3 is a scalar times a unitary) is unchanged"
+  },
+  {
+   "action": "cite the isomorphism/tightness step explicitly",
+   "claim": "R17SPECTRAL-05",
+   "id": "Q-05",
+   "lane": "spectral",
+   "mathematical_impact": "none once the isomorphism is verified",
+   "qualified_statement": "Q~(U_3)=3 depends on the cw lane's isomorphism U_3 ~ D_(1,1,1) (verified here over Q(i)) and on tightness of the D_(1,1,1) support; U_3's standard-basis support is not tight"
+  },
+  {
+   "action": "optional sharpening",
+   "claim": "R17SPECTRAL-05, R17REAL-06",
+   "id": "Q-06",
+   "lane": "spectral/realize",
+   "mathematical_impact": "strictly stronger valid upper bound",
+   "qualified_statement": "R~(U_3) is open in [3, 3.930872] using Alman-Li Table 1; [3, 3931/1000) is valid but coarser"
+  },
+  {
+   "action": "fix the version date or explain 2021",
+   "claim": "R17REG-09 (sources)",
+   "id": "Q-07",
+   "lane": "regular",
+   "mathematical_impact": "none",
+   "qualified_statement": "CVZ arXiv:1709.07851v3 is dated 2018-05-26 on arXiv; the lane's '(2021; J. Amer. Math. Soc. 36(1) 2023, 31-79)' mixes a 2021 year with the JAMS 2023 reference"
+  },
+  {
+   "action": "add versions/URLs/author expansions",
+   "claim": "R17REAL-01..07 (sources)",
+   "id": "Q-08",
+   "lane": "realize",
+   "mathematical_impact": "none",
+   "qualified_statement": "the sources block omits arXiv version dates for 1709.07851 and 2009.11391 and expands neither CVZ nor CHL; theorem numbers are correct"
+  },
+  {
+   "action": "treat sibling ids as unverified provenance metadata",
+   "claim": "web_search response ids",
+   "id": "Q-09",
+   "lane": "all",
+   "mathematical_impact": "none",
+   "qualified_statement": "each sibling lane's recorded web_search response id is self-reported metadata from another session; only this audit's own id (my09eniy5a1akg) is live-verified here"
+  }
+ ],
+ "round": 17,
+ "summary": {
+  "check_count": 63,
+  "check_failures": 0,
+  "failed_checks": [],
+  "headline": "no mathematical claim of the four audited lanes is refuted and none is not-confirmed; 43 verdict rows = 37 confirmed + 6 confirmed_with_qualification, with 9 registered qualifications (build-diff count, INC-3 wording, spectral citation author/date, boundary-proof dagger order, Q~(U_3)=3 dependency, optional CW interval sharpening, regular CVZ year, realize source gaps, self-reported web_search ids) plus the regular provenance-staleness finding; every exact certificate reproduced independently; open problems (Theorem 1.2, omega>2, R~(U_3)=3, quantum-simplex, n>=3 M^infty determination) remain open",
+  "novelty_counts": {
+   "conditional": 2,
+   "established_literature": 3,
+   "independently_reproduced": 6,
+   "open": 3,
+   "original_reduction": 5,
+   "original_theorem": 7
+  },
+  "ok": true,
+  "promoted_claims_refuted": [],
+  "promoted_claims_to_qualify": [
+   "Q-01",
+   "Q-02",
+   "Q-03",
+   "Q-04",
+   "Q-05",
+   "Q-06",
+   "Q-07",
+   "Q-08",
+   "Q-09"
+  ],
+  "qualification_count": 9,
+  "verdict_counts": {
+   "confirmed": 37,
+   "confirmed_with_qualification": 6
+  }
+ },
+ "test_command": "python3 -m pytest -q tests/test_round17_research_audit.py",
+ "verdict_ledger": [
+  {
+   "claim": "R17OPENAI-01",
+   "evidence": "fresh independent fetch: 26/26 byte counts and SHA-256 match the openai-lane record; 27 printed Euclid results, 5 ATG/MM94, 1 Adelic and 1 SimAdelic page locations reproduced",
+   "id": "V-01",
+   "item": "Provenance hashes/bytes of the 26 primary artifacts (PDFs, LaTeX, Lean docs)",
+   "lane": "openai",
+   "notes": "",
+   "verdict": "confirmed"
+  },
+  {
+   "claim": "R17OPENAI-01",
+   "evidence": "adds exactly one paragraph (intro) and two unnumbered remark* blocks (prices, ew); new printed labels are exactly 'Theorem 5.3' and 'Proposition 5.2'; 20/25 build files byte-identical",
+   "id": "V-02",
+   "item": "Dec-10 community revision scope (only intro/prices/ew changed; no statement changes; 209->211 printed labels; 86->87 pages)",
+   "lane": "openai",
+   "notes": "qualification: 5 of 25 build files differ, not 3; references.bib (+43 lines: Bryant-Tupper and related) and style.tex (author/date/hypersetup, \\newtheorem*{remark*}) also differ. Non-mathematical, but the lane's 'exactly three differ' wording omits two files.",
+   "verdict": "confirmed_with_qualification"
+  },
+  {
+   "claim": "R17OPENAI-02",
+   "evidence": "independently re-extracted from the 87-page revised PDF and the companion PDFs; 27 Euclid printed results on the recorded pages; ATG 1.1 p2 / Cor 1.2 p3 / Thm 2.1 p6 / Thm 4.2 p10 / Thm 5.8 p16; MM94 1.1 p1 / Cor 1.2-1.3 p2 / Lem 2.5 p9 / Thm 7.1 p25 / Prop 8.1 p30 / Thm 12.1 p44; Adelic Thm A.1 p6; SimAdelic Thm 1.3 p3",
+   "id": "V-03",
+   "item": "Theorem map: printed numbers, titles, sections and pages for the Euclidean chain plus ATG/MM94/Adelic/SimAdelic",
+   "lane": "openai",
+   "notes": "",
+   "verdict": "confirmed"
+  },
+  {
+   "claim": "R17OPENAI-03",
+   "evidence": "intro.tex Theorem 1.1: 'There is a compatible assignment H(T;x)' and 'there is a spectral point F_S'; hilbert.tex Theorem 6.1 is conditional on flats in every finite dimension and its proof uses 'Compactness of the product of these intervals gives a subnet'; ATG defines P as the pointwise supremum over all compatible systems",
+   "id": "V-04",
+   "item": "V-1: no canonical single source spectral point P_E with determined non-diagonal values",
+   "lane": "openai",
+   "notes": "The negative is non-canonicity/underdetermination, not non-existence; the lane states this correctly.",
+   "verdict": "confirmed"
+  },
+  {
+   "claim": "R17OPENAI-04",
+   "evidence": "ew.tex Theorem 5.3 assumes 'R^D embeds isometrically in a spectral space'; Lemma 2.1 (Zariski closure bound), eq. (2.5) ordinary-sum bound, Behrend 3-AP step and Lemma 5.4 triangle-support density all present; 379 states finite-dim Euclidean price construction, jointly convex diagonal prices as hypothesis, and unformalized infinite-dimensional Hilbert extension; SpectralFlatLaw.lean takes JointlyConvexDiagonal as argument",
+   "id": "V-05",
+   "item": "V-2: flat law Theorem 5.3 derived conditionally; inherits unverified Theorem 1.2 (and 4.1); Lean covers only the finite-dimensional chart law under a JointlyConvexDiagonal hypothesis",
+   "lane": "openai",
+   "notes": "The ~60-page Theorem 1.2 proof remains unverified by this audit (no independent human check found).",
+   "verdict": "confirmed"
+  },
+  {
+   "claim": "R17OPENAI-06",
+   "evidence": "exact identity (e1+eps e0)^{otimes 3} - e1^{otimes 3} = eps U_2 + eps^2 V_2 + eps^3 V_3 verified coefficientwise; two rank-1 terms each value 1 give H <= (3/2) log_2 2, Lemma 2.1 (fixed-placement Zariski closure bound) transfers to U_2; contraction <0|_A U_2 = Delta_BC(1) gives F_S(U_2) >= 1",
+   "id": "V-06",
+   "item": "V-3 d=2: 1 <= F_S(U_2) <= 2 with F_S(Y_2)=2, so strict separation is not derived",
+   "lane": "openai",
+   "notes": "Closure upper bound equals the target value 2; equality is compatible with the source proof.",
+   "verdict": "confirmed"
+  },
+  {
+   "claim": "R17OPENAI-07",
+   "evidence": "exact contraction <0|_A U_3 = Delta_BC(2) and wire decomposition U_3 = T_BC+T_AC+T_AB verified; cube arithmetic F^3 in [4,108] vs target 27; ratio 27/108 = 1/4",
+   "id": "V-07",
+   "item": "V-4 d=3: 2^(2/3) <= F_S(U_3) <= 3*2^(2/3) (and <= 4 via border rank 4); cubes 4 < 27 < 108 straddle; exact log gap -1",
+   "lane": "openai",
+   "notes": "",
+   "verdict": "confirmed"
+  },
+  {
+   "claim": "R17OPENAI-08",
+   "evidence": "g(d)=d^3-27(d-1)^2 recomputed: g(24)=-459, g(25)=73=15625-15552, difference 3d^2-51d+28>0 for d>=17; U_d ordinary-sum bound H <= log_2(d-1)+(3/2)log_2 3 = (1/2)log_2(27(d-1)^2); F_S(Y_d)=F_S(D_d)=d",
+   "id": "V-08",
+   "item": "V-5 / claim 08: d>=25 as the exact threshold of the sufficient ordinary-sum inequality, conditional on Theorem 1.1/1.2",
+   "lane": "openai",
+   "notes": "",
+   "verdict": "confirmed"
+  },
+  {
+   "claim": "R17OPENAI-09",
+   "evidence": "ATG main.tex has 7 '25' occurrences, none threshold-related (0.25 spacing, pp. 24--25, 0.25 constant, picture coordinates); Euclid intro/ew contain no '25'; ATG says only 'The gap therefore tends to infinity with d'; d=2 and d=3 bounds are undecided by the source proof",
+   "id": "V-09",
+   "item": "Claim 09: 'd>=25 is the actual first tensor-price threshold / is stated by the source' is refuted",
+   "lane": "openai",
+   "notes": "Refutation of the overclaim, not of the conditional d>=25 inequality.",
+   "verdict": "confirmed"
+  },
+  {
+   "claim": "R17OPENAI-10",
+   "evidence": "ATG text quoted; recomputed Grams diag(d-1,2,...,2) for U_d and D_d, norm^2=3(d-1), flattening ranks d at all six cuts, L=diag(sqrt(d-1),sqrt 2,...) with L L^{-1}=1 and D_d = L_A Y_d; profile equality scan 2<=d<=64 gives only d=3",
+   "id": "V-10",
+   "item": "V-6: ATG compares Y and U by cut rank only ('rank d across every nontrivial cut'); B(Y_d) != B(U_d) for d != 3; D_d is GL-equivalent to Y_d",
+   "lane": "openai",
+   "notes": "Field scope: sqrt 2 and sqrt(d-1) needed; over Q the d=3 pair Y_3 vs U_3 is rational.",
+   "verdict": "confirmed"
+  },
+  {
+   "claim": "R17OPENAI-13",
+   "evidence": "Proposition 8.1 defines D_*(a)=sum a_i-(sum 1/a_i)^{-1}; recomputed 3-1/3=8/3 and 6/(8/3)=9/4; decoder inequality present on p.31 with exact slack; abstract says 'n9/4/2' while Corollary 1.2 says ceiling and 'nonscalar'; docs/379 states the ceil gate bound remains unformalized; MatrixExponent.lean has 3 sorrys",
+   "id": "V-11",
+   "item": "V-8 / MM94: D_*(1,1,1)=8/3, ratio 6/(8/3)=9/4, decoder inequality slack (a-b)^2/(4(a+b))>=0, abstract rounding",
+   "lane": "openai",
+   "notes": "",
+   "verdict": "confirmed"
+  },
+  {
+   "claim": "R17OPENAI-11",
+   "evidence": "PDF pages and labels verified; SimAdelic Theorem 1.3 sums over finite primes p with scalar loss -lambda log|c|_v and height h_infty; my exact checks: binary gap 2/(1+p^{-m lambda}) strictly increasing for m=1..5, prime-exponent vectors reproduce c in {2,6,12,360}",
+   "id": "V-12",
+   "item": "Arithmetic/adelic statements (ATG 1.1/Cor 1.2/Thm 2.1, Adelic A.1, SimAdelic 1.3) recorded as unverified preprint theorems; displayed scalar algebra exact",
+   "lane": "openai",
+   "notes": "",
+   "verdict": "confirmed"
+  },
+  {
+   "claim": "R17OPENAI-14",
+   "evidence": "INC-1 confirmed: sources ledger SA12 says the Dec-11 Adelic LaTeX labels the theorem 'Theorem 1.1' while the PDF prints Theorem A.1 (technical sections via \\thesection=\\Alph; label thm:Aprices); INC-2 confirmed (edition Dec 11 vs printed Dec 9); INC-4 confirmed; INC-5 confirmed",
+   "id": "V-13",
+   "item": "Source/ledger inconsistencies INC-1..INC-5",
+   "lane": "openai",
+   "notes": "qualification on INC-3: docs/379 never uses the word 'flat', but it does assert 'Lean constructs prices for tensors whose indices lie at sites in Euclidean space of any finite dimension', so the ledger phrase 'spectral-flat existence excluded' is imprecise rather than baseless; the lane's reading is fair but the disagreement is partly interpretive.",
+   "verdict": "confirmed_with_qualification"
+  },
+  {
+   "claim": "R17SPECTRAL-01",
+   "evidence": "lower bound from the identity filter (marginals I/d_i) plus CVZ Theorem 3.19(5) upper bound prod min{d_i,d_j d_k}^{theta_i}, with CVZ Theorem 3.30 (E^theta = E_theta for singleton-supported theta, all of P^3); catalog recomputed: Delta_3/U_3/A_3 (3I,2I,2I) and Delta_4/M_2 (4I,2I) balanced, all cuts flat with charpolys t^3-t^2+t/3-1/27 and t^4-t^3+3t^2/8-t/16+1/256",
+   "id": "V-20",
+   "item": "Balanced evaluation theorem: CVZ quantum functionals constant on the balanced tripartite locus with F_theta(T)=prod d_i^{theta_i}",
+   "lane": "spectral",
+   "notes": "Independently reproduced from CVZ; the balanced-lane claim 01 already stated the same theorem.",
+   "verdict": "confirmed"
+  },
+  {
+   "claim": "R17SPECTRAL-02",
+   "evidence": "Gram coefficient p/n/m recomputed conceptually from disjoint row supports; formula agrees with ALP eq. (2)/Theorem 1.2 edge value E^rho H L^{1-rho} at theta=(rho,1-rho,0); ALP Proposition 2.3 uniqueness of gamma verified",
+   "id": "V-21",
+   "item": "Rectangular <n,m,p> balanced with dims (nm,mp,pn) and gamma(F_theta)=(theta1+theta3,theta1+theta2,theta2+theta3)",
+   "lane": "spectral",
+   "notes": "",
+   "verdict": "confirmed"
+  },
+  {
+   "claim": "R17SPECTRAL-03",
+   "evidence": "arXiv:2601.21553v2 Theorem I.1 'For every tensor t and every theta in Theta, F_theta(t)=zeta^theta(t)'; arXiv:2604.01386v2 Theorems 1.1/1.2/1.5/1.6 and Proposition 8.1 quoted verbatim from the snapshot",
+   "id": "V-22",
+   "item": "Support = quantum over C (SDW Theorem I.1); edge support functionals universal over every field (ALP Thm 1.1/Cor 8.7, 1.2/Cor 8.8, 1.5/Cor 8.9)",
+   "lane": "spectral",
+   "notes": "SDW is an unrefereed preprint (FOCS 2026 accepted per arXiv comments); the lane labels this eligibility honestly.",
+   "verdict": "confirmed"
+  },
+  {
+   "claim": "R17SPECTRAL-04",
+   "evidence": "ALP Proposition 8.1 (gamma2=1 => gamma1+gamma3=1) + Theorem 1.6/Cor 8.10 (phi(<1,n,1>)=n for all n => phi=zeta^theta) + SDW + Theorem 1; recomputed 28-point theta grid denominator 6 with 18 boundary / 10 interior points and the equivalences gamma1=1 iff theta2=0 etc.",
+   "id": "V-23",
+   "item": "Edge-rigidity obstruction: gamma_i(F)=1 forces F = zeta^theta (edge) hence blindness on balanced pairs; separators need gamma_i(F)<1",
+   "lane": "spectral",
+   "notes": "Necessary but not sufficient; the lane says so explicitly (interior quantum functionals have gamma_i<1 yet are blind).",
+   "verdict": "confirmed"
+  },
+  {
+   "claim": "R17SPECTRAL-05",
+   "evidence": "criterion is an immediate consequence of CVZ Proposition 1.6 (Q~=min, R~=max over the compact asymptotic spectrum); Q~(M_2)=4 from Strassen's asymptotic subrank n^2 (ALP Fact 2.5); Q~(U_3)=3 independently re-derived: (M^T)^{otimes 3} D_(1,1,1)=2U_3 over Q(i), D_(1,1,1) support tight (u_1=u_2=x, u_3=x-6), CVZ Thm 4.4/Cor 4.5 give max_P min_i 2^{H(P_i)}=3; flattening ranks 4/4/3/3 recomputed",
+   "id": "V-24",
+   "item": "Diagonal-pair separation criterion: separator exists iff Q~(T)<d or R~(T)>d; Delta_4/M_2 iff omega>2; Delta_3/U_3 iff R~(U_3)>3; Q~(U_3)=3",
+   "lane": "spectral",
+   "notes": "qualification: Q~(U_3)=3 is not self-contained in the spectral lane - it inherits the cw lane's isomorphism U_3 ~ D_(1,1,1); I verified that isomorphism and also that U_3's standard support is NOT tight, so the tightness step cannot be skipped.",
+   "verdict": "confirmed_with_qualification"
+  },
+  {
+   "claim": "R17SPECTRAL-06",
+   "evidence": "definition of F_t^{f0} and path property from Vrana-Zuiddam arXiv:2611.34664 Theorem 1.3/2.10; exact 7-point rational t-grid checks 2(1-t)+2t=2 and (1-t)+t=1",
+   "id": "V-25",
+   "item": "Interpolation stability: F_t(s) <= f0(s)^{1-t} f1(s)^t and F_t(T)=d when Q~(T)=d and endpoints equal d",
+   "lane": "spectral",
+   "notes": "Simple but genuine corollary; rules out only the interpolation construction, not all spectral points.",
+   "verdict": "confirmed"
+  },
+  {
+   "claim": "R17SPECTRAL-07",
+   "evidence": "recomputed: canonical boundary tensors (2,2,4),(2,3,6),(3,2,6),(3,3,9) balanced; Hadamard H with det=-16, H H^T=4I maps the (2,2,4) canonical tensor to a balanced tensor (norm^2 16) and H/4 returns the original; mathematically: P_3 = c I makes the party-3 flattening square and unitary up to scale, then a local unitary on party 3 maps any orthonormal basis {w_k} of C^{d1}(x)C^{d2} to the canonical one",
+   "id": "V-26",
+   "item": "Boundary balance rigidity: d3=d1 d2 boundary balanced locus is a single LU orbit",
+   "lane": "spectral",
+   "notes": "qualification: the proof text writes 'M_3 M_3^dagger = P_3(T)' but with M_3: C^{d3} -> C^{d1}(x)C^{d2} the correct identity is M_3^dagger M_3 = P_3; for square M_3 the conclusion is unaffected (transposed dagger order).",
+   "verdict": "confirmed_with_qualification"
+  },
+  {
+   "claim": "R17SPECTRAL-08",
+   "evidence": "double-counting identity verified; 4-cycle (n_e=2) tensor recomputed: dims (4,4,4,4), norm^2 16, 14 cut ranks matching the formula (4 singleton/aligned, two crossing 2|2 cuts rank 16), all cuts flat; reconstruction checked with prime-exponent arithmetic on K4+diagonal and a K5 pattern; Botero et al. Prop 4.2 / Thm 3.1 / Thm 3.14 quoted",
+   "id": "V-27",
+   "item": "Graph-tensor reconstruction (log n_ij formula), balancedness, no B-matched graph-tensor pair; laminar T_lq negative",
+   "lane": "spectral",
+   "notes": "Elementary; the cut-rank formula for graph tensors is standard in the graph-tensor literature.",
+   "verdict": "confirmed"
+  },
+  {
+   "claim": "R17SPECTRAL-09",
+   "evidence": "enumerated bipartitions: k=3 -> 3 bipartitions, 3 pairs, 0 crossing, 8 laminar / 0 non-laminar subsets; k=4 -> 7 bipartitions, 21 pairs, 3 crossing, 64/64; Zuiddam Theorem 1.9 quoted (non-crossing upper quantum functionals are spectral points); ALP Prop 1.9/Thm 3.22; vdBCLNWZ remark that quantum-simplex equality would give omega=2",
+   "id": "V-28",
+   "item": "Non-crossing collapse at k=3 and higher-mode non-quantum existence; conditional quantum-simplex determination",
+   "lane": "spectral",
+   "notes": "The conditional statement 'quantum simplex => omega=2' is essentially in arXiv:2503.22633v1 sec. 1.4; the lane's contribution is the balanced-blindness packaging.",
+   "verdict": "confirmed"
+  },
+  {
+   "claim": "R17SPECTRAL-10",
+   "evidence": "Alman-Li Theorem 1.2 is one-directional ('If AR(cw_2)=3 then omega=2'); no converse theorem found; interval [3,3931/1000) valid",
+   "id": "V-29",
+   "item": "Honest open ledger (omega>2, exact R~(U_3), converse implication, quantum-simplex conjecture, non-quantum points on balanced pairs)",
+   "lane": "spectral",
+   "notes": "documentation: the interval can be sharpened to [3, 3.930872] using Alman-Li Table 1 (q=2 row: gamma'_2 = 3.930872 < 3.931).",
+   "verdict": "confirmed"
+  },
+  {
+   "claim": "R17SPECTRAL-10 (citations)",
+   "evidence": "arXiv metadata snapshot: 8 papers, versions and dates; 1709.07851v3 (2018-05-26), 2601.21553v2 (2026-10-02, FOCS 2026), 2604.01386v2 (2026-09-27, FOCS 2026), 2604.18283v2 (2026-09-18), 2605.21738v2 (2026-09-23, CCC 2026)",
+   "id": "V-30",
+   "item": "Citation metadata of the spectral sources list",
+   "lane": "spectral",
+   "notes": "Two metadata errors in the citations: (1) arXiv:2611.34664 is by Vrana AND Zuiddam (lane lists 'J. Zuiddam' only) and v1 is 25 Nov 2026 (lane says 2026-11-02); (2) the JAMS 36(1) 2023 / DOI 10.1090/jams/996 detail for 1709.07851 is not on the arXiv abs page snapshot (not contradicted, unverified here).",
+   "verdict": "confirmed_with_qualification"
+  },
+  {
+   "claim": "R17REG-01",
+   "evidence": "definition matches the balanced lane's M^{(t)}(T) and entrywise t-th root pushforward; compactness/GL-invariance/monotonicity argument re-derived from compact projective orbit closure and continuity of the profile map",
+   "id": "V-40",
+   "item": "M^infty definition, compactness, GL-invariance, single-copy restriction/degeneration monotonicity",
+   "lane": "regular",
+   "notes": "Single-copy only; asymptotic monotonicity is left open by the lane.",
+   "verdict": "confirmed"
+  },
+  {
+   "claim": "R17REG-02",
+   "evidence": "verified exactly on (1/25,4/25,4/25,16/25): H = (-16/5)log2 2 + 2 log2 5, rooted H = (-8/5)log2 2 + log2 5; lower semicontinuity + Fekete argument valid (supermultiplicativity from CVZ Thm 3.19(3))",
+   "id": "V-41",
+   "item": "Entropy scaling H_theta(r_t B) = (1/t) H_theta(B) and determination of regularised quantum values",
+   "lane": "regular",
+   "notes": "The supremum is over the compact region and need not be attained; the lane notes this.",
+   "verdict": "confirmed"
+  },
+  {
+   "claim": "R17REG-03",
+   "evidence": "rank-r GL x GL equivalence over C, profile measure weights equal eigenvalues, explicit interval mass bound with epsilon = 1/12: 2(1/3+1/12)=5/6 < 1 separates delta_{1/3} from M^infty(Delta_2)",
+   "id": "V-42",
+   "item": "Bipartite classification: M(T) = probability measures sum_{1<=s<=r} lambda_i delta_{lambda_i}; M^infty equality iff rank equality; all spectral points agree",
+   "lane": "regular",
+   "notes": "n=2 only (as stated); the interval argument is elementary.",
+   "verdict": "confirmed"
+  },
+  {
+   "claim": "R17REG-06",
+   "evidence": "recomputed via filter diag(1,2,2,0) on Delta_4 = Delta_2^{otimes 2}: normalized spectrum (1/9,4/9,4/9), root weights (1/9,8/9) at atoms (1/3,2/3), weights != atoms so no measure of M(Delta_2); bipartite charpolys x^2-x+1/4 vs x^2-x+4/25",
+   "id": "V-43",
+   "item": "Refutation of naive regularisation transfer: (1/9)delta_{1/3}+(8/9)delta_{2/3} in M^infty(Delta_2) \\ M(Delta_2); same rank does not fix B",
+   "lane": "regular",
+   "notes": "Exact and honest negative finding.",
+   "verdict": "confirmed"
+  },
+  {
+   "claim": "R17REG-05",
+   "evidence": "logical implication proved from R17REG-02; the quantum-simplex hypothesis is stated as open; no unconditional n>=3 determination is claimed anywhere in the lane",
+   "id": "V-44",
+   "item": "Conditional all-spectral-point determination from M^infty; general n>=3 question honestly open",
+   "lane": "regular",
+   "notes": "Open status preserved; the lane's claim 12 lists the open problems.",
+   "verdict": "confirmed"
+  },
+  {
+   "claim": "R17REG-07",
+   "evidence": "independently reconstructed Fourier unitaries over Q(i) (4x4) and Q(sqrt2,i) (8x8): both unitary, U = U_Q^dag U_D unitary, U an algebra isomorphism on all 64 products, coeff_e preserved, (U^{otimes 4})T_D4 = T_Q8 on all 512 entries and T_Z4 -> T_Z2xZ2 on all 64; Wedderburn + regular-trace argument valid",
+   "id": "V-45",
+   "item": "Group-tensor LU collapse: equal order + matching irrep-degree multiset => LU-equivalent four-party T_G; Z4~Z2xZ2 and D4~Q8 certificates",
+   "lane": "regular",
+   "notes": "Only four-party group tensors; the lane does not claim a classification of general balanced 4-party tensors.",
+   "verdict": "confirmed"
+  },
+  {
+   "claim": "R17REG-08",
+   "evidence": "rebuilt T_+ and T_- over GF(4): 16 support entries, distinct tensors, 14 labeled cuts all flat (4 cuts of 1|3 rank 4, 6 of 2|2 rank 16, 4 of 3|1 rank 4), profiles equal, tensor rank <= 16 from support and >= 16 from 2|2 flattening so rank = border rank = 16; (4*2+3*4)/7 = 20/7",
+   "id": "V-46",
+   "item": "OA/AME(4,4) phase pair: identical complete profiles, flat maximal cuts (4 on 1|3, 16 on 2|2), rank=border rank=16, uniform-theta quantum functional 20/7 bits",
+   "lane": "regular",
+   "notes": "Non-LU status relies on the cited isospectral-lane invariant 256 vs 208 (not re-derived here); M(T_+)=M(T_-) is not claimed.",
+   "verdict": "confirmed"
+  },
+  {
+   "claim": "R17REG-09",
+   "evidence": "entropy <= log2(flattening rank) with local GL invariance and flat identity profile gives E_theta = sum theta(b) lambda(b); independently recomputed P=I+S+S^{-1} on the 5-ring (P^3=I, P != I, P^2 != I), all 1022 cuts: flattening ranks equal for depths 1 and 2 (0 mismatches), flat spectra, distribution {1:20,2:90,3:300,4:540,5:72}, lambda = rank P[J,I^c]+rank P[J^c,I]; exhaustive 256-rule depth-1 search finds no rule realising P^2 and rule 150 at depth 2 realises P^2 on all 32 inputs",
+   "id": "V-47",
+   "item": "Additive ring-CA no-go for CVZ quantum functionals; Rule-150 N=5 depth-1 vs depth-2 separation",
+   "lane": "regular",
+   "notes": "Only minimal radius-one depth is separated; M(T_1)=M(T_2) and M^infty equality are left open; static restriction is never identified with causal complexity.",
+   "verdict": "confirmed"
+  },
+  {
+   "claim": "R17REG-11",
+   "evidence": "consistent with arXiv:2503.22633v1 Theorem 1.4 (p_4 in Delta(U_4)\\Delta(M_2)) and Theorem 1.9 (asymptotic restriction does not imply moment polytope inclusion); the lane keeps omega symbolic and M^infty(Delta_4)=M^infty(M_2) open",
+   "id": "V-48",
+   "item": "Conditional link to Delta_4/M_2 and open M^infty questions",
+   "lane": "regular",
+   "notes": "Inherited conditional; not re-proved here beyond the quoted source theorems.",
+   "verdict": "confirmed"
+  },
+  {
+   "claim": "R17REAL-01",
+   "evidence": "rank normal form gives mutual local GL equivalence; squeeze 2^a <= q^b <= 2^{a+1} gives F(iota_S Delta_S(q))=q^{e_S} (geoexist Proposition 1(3)); E_ab(2) <= E_ac(2)(x)E_cb(2) and Delta_J(2) <= E_ab(2)(x)E_bc(2) give triangle and pair-sum >= 1; exact rational samples verified",
+   "id": "V-50",
+   "item": "Pair-restriction power formula F(iota_S M)=rank(M)^{e_S} and pseudometric properties of d_ab=e_ab",
+   "lane": "realize",
+   "notes": "No unproved pair-normalisation power identity is assumed.",
+   "verdict": "confirmed"
+  },
+  {
+   "claim": "R17REAL-02",
+   "evidence": "GP1-GP8 axioms and transport Theorem 9 read from geoexist notes; each axiom checked against the construction (wire, padding compatibility, site factorization with F_J and rank, multiplicativity/homothety, ordinary-sum bound from additivity+monotonicity, transport); CVZ pair deltas give e_ab = 1-theta_c and sum = 2 exactly",
+   "id": "V-51",
+   "item": "Every 3-party spectral point yields an admissible GP1-GP7 finite-metric price; GP8 iff perimeter identity e_01+e_02+e_12=2",
+   "lane": "realize",
+   "notes": "Without the perimeter identity the geometry is the finite star/tripod metric; no Euclidean mean-width claim is made.",
+   "verdict": "confirmed"
+  },
+  {
+   "claim": "R17REAL-03",
+   "evidence": "GP3 supplies F_J with H = delta_X(J) log_2 F_J; GP4 normalises F_J; equivalence is immediate",
+   "id": "V-52",
+   "item": "Converse: GP1-GP7 separability on nondegenerate 3-point spaces equals full-set spectral-point separability",
+   "lane": "realize",
+   "notes": "Does not decide whether any spectral point separates a given pair.",
+   "verdict": "confirmed"
+  },
+  {
+   "claim": "R17REAL-04",
+   "evidence": "Q~(M_2)=4 (Strassen asymptotic subrank, ALP Fact 2.5) and R~(M_2)=2^omega (Strassen 1988; CVZ Proposition 1.6); forward direction forces F_J(M_2)>4; reverse realises a price from a spectral point with F(M_2)>4; 2^omega>4 iff omega>2 checked exactly on rational samples",
+   "id": "V-53",
+   "item": "Delta_4/M_2: GP1-GP7 balanced matched-B separator exists iff omega>2 (conditional)",
+   "lane": "realize",
+   "notes": "omega>2 remains open; the equivalence is conditional on the cited Strassen facts.",
+   "verdict": "confirmed"
+  },
+  {
+   "claim": "R17REAL-05",
+   "evidence": "Alman-Li Theorem 1.2 quote 'If AR(cw_2)=3 then omega=2' verified; contrapositive gives omega>2 => R~(U_3)>3; spectral lane refines the exact criterion to R~(U_3)>3",
+   "id": "V-54",
+   "item": "Y_3/U_3: omega>2 implies a GP1-GP7 balanced separator (conditional); converse not established",
+   "lane": "realize",
+   "notes": "The two lanes are consistent: realize gives the sufficient condition, spectral the exact criterion.",
+   "verdict": "confirmed"
+  },
+  {
+   "claim": "R17REAL-06",
+   "evidence": "Alman-Li Theorem 1.3 + Table 1 (gamma'_2 = 3.930872); CHL Theorem 1.1 border rank(T_{cw,2}^{boxtimes 2})=16 and submultiplicativity of border rank quoted from arXiv:2009.11391v1; flattening rank 3 recomputed; exact rank 4 decomposition verified over Q(i)",
+   "id": "V-55",
+   "item": "Corrected CW asymptotic-rank scope: R~(U_3) open in [3,3.931); border rank of the square 16 is not a lower bound on R~",
+   "lane": "realize",
+   "notes": "documentation: the interval can be sharpened to [3, 3.930872].",
+   "verdict": "confirmed"
+  },
+  {
+   "claim": "R17REAL-07",
+   "evidence": "realize theorems and claims keep conditional/open qualifiers; no explicit spectral point, no proof of omega>2, no P_E claim, no elimination of local filtering for D_2/U_2",
+   "id": "V-56",
+   "item": "Scope and honesty record",
+   "lane": "realize",
+   "notes": "Sources block lacks arXiv version dates for 1709.07851 and 2009.11391 and expands neither CVZ nor CHL - a documentation gap, not a mathematical error.",
+   "verdict": "confirmed"
+  },
+  {
+   "claim": "manifests/hygiene",
+   "evidence": "results_sha256/bytes and all source_sha256 match committed files for all four lanes; claim ledgers have the 9 required columns, allowed statuses, unique ids and owner/round; no float values in any results.json; no sibling import lines; no RNG/clock usage in core/run_all",
+   "id": "V-60",
+   "item": "Four sibling manifests, claim ledgers, float-free results and no-sibling-import hygiene",
+   "lane": "all",
+   "notes": "I did not modify any sibling file.",
+   "verdict": "confirmed"
+  },
+  {
+   "claim": "web_search",
+   "evidence": "this audit's own web_search returned provider openai with 5 results and responseId my09eniy5a1akg (recorded in web_search_startup)",
+   "id": "V-61",
+   "item": "Startup web_search availability and own response id; sibling self-reported response ids",
+   "lane": "all",
+   "notes": "Sibling lanes' self-reported response ids (openai my08xx49ha0k8o, spectral my08xr0nkbmq4s, regular my08xuk2ualsf6) are not independently verifiable from this session; recorded as self-reported metadata.",
+   "verdict": "confirmed"
+  },
+  {
+   "claim": "provenance_sha256",
+   "evidence": "of the four lanes only regular records results.json provenance_sha256 (6 entries); 5 match and 1 is stale: tools/build_claims.py recorded ed0810eb... but the current file hashes 633bad3b... because commit 4830f1d (claim-prefix registration) edited tools/build_claims.py after the lane wrote its results",
+   "id": "V-62",
+   "item": "round17_regular results.json provenance_sha256 vs current committed files",
+   "lane": "regular",
+   "notes": "consequence: python3 -m pytest -q tests/test_round17_regular.py::test_results_deterministic_rebuild currently fails (provenance string mismatch, 1 of 72 round17 tests at this snapshot); repair is the regular lane's to regenerate results.json - this audit does not modify sibling files. The lane's manifest hashes still match its committed files.",
+   "verdict": "confirmed_with_qualification"
+  }
+ ],
+ "web_search_startup": {
+  "available": true,
+  "checked_on": "2026-12-23",
+  "provider": "openai",
+  "response_id": "my09eniy5a1akg",
+  "result_summary": "web_search returned 5 sources (arXiv:1709.07851, the pure.uva.nl PDF pages 6/9/10, and arXiv:2601.21553); full results stored under responseId my09eniy5a1akg.",
+  "test_query": "CVZ quantum functionals tensor asymptotic spectrum arXiv 1709.07851 Strassen support functional flat tensor"
+ }
+}

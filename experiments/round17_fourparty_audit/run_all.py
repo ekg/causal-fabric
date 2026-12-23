@@ -116,13 +116,19 @@ def write_results_and_manifest(results: dict) -> dict:
         "source_sha256": source_sha,
         "parameters": results["parameters"],
         "notes": (
-            "Fresh independent non-importing adversarial audit of round17_fourparty: "
-            "all 14 ordered cut spectra replicated; balanced/connected/concise; R(T2)=8; "
-            "R(T1) in [9,14] via row-space polynomial certificate and explicit Strassen*Bell "
-            "14-term upper; concise restriction incomparability; GL/LU inequivalence; "
-            "subsystem-split caveat; T1 exact graph tensor, T2 non-graph but both in T_lq; "
-            "laminar quantum functionals blind; novelty low/incremental; target claims "
-            "replicated with cap/zero-multiplicity discrepancies and no refutations."
+            "Fresh independent non-importing adversarial audit of round17_fourparty (follow-up "
+            "refresh): all 14 ordered cut spectra replicated; balanced/connected/concise; "
+            "R(T2)=8; R(T1) in [9,14] via row-space polynomial certificate and explicit "
+            "Strassen*Bell 14-term upper; concise restriction incomparability; GL/LU "
+            "inequivalence; subsystem-split caveat; T1 exact graph tensor, T2 non-graph but "
+            "both in T_lq; laminar quantum functionals blind. General all-n>=4 family T1_m/T2_m "
+            "independently reconstructed for m=1,2,3 over all cuts with symbolic all-m proof: "
+            "R(T2_m)=4*2^m, R(T1_m)>=4*2^m+1 via generalized row-space no-rank-one "
+            "obstruction, upper 7*2^m via Strassen7*Bell^(2^m), interval [4*2^m+1,7*2^m] "
+            "open beyond; all-m T_lq membership and flat-cut laminar blindness. Current "
+            "repaired target snapshot crosschecked: D1-D4 resolved, target claims 01-07 "
+            "replicated, zero refutations, D5 scope wording qualification only; novelty "
+            "low/incremental controlled lift; claims 01-10 recorded."
         ),
     }
     (LANE_DIR / "manifest.json").write_text(json.dumps(manifest, sort_keys=True, indent=2) + "\n")

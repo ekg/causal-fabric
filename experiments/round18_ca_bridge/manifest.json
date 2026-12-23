@@ -1,0 +1,161 @@
+{
+  "claim_count": 12,
+  "claim_file": "claims.tsv",
+  "command": "python3 -m experiments.round18_ca_bridge.run_all",
+  "evidence_type": "exact integers/Fraction/GF(2) bit-mask polynomials/integer Gram matrices/integer characteristic polynomials/exact BFS semigroups; deterministic JSON; no floating point, randomness, wall clock or sibling-lane import",
+  "lane": "round18_ca_bridge",
+  "notes": "Causal resource bridge for cellular spacetime: Model K, universal dependence-radius/minimal-wire theorem for all Boolean CA, additive bridge formulas with exact unit-radius BFS reachability, all-m analytic N=2^m Rule-150 separation (W_R_min 4N vs N^2), fiber/gap theorem, two scoped no-gos plus affine-coset separation, reversible zero-gap bridge, partitioned tradeoff, transducer state bridge, composition/repeated-execution theory; honest caps and gaps preserved.",
+  "owner": "round18-ca-bridge",
+  "parameters": {
+    "caps": {
+      "D1_search_caps": "max(T, rho)+1 per target; exact whenever found",
+      "affine_coset_N": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "asymptotic_family_m": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "circulant_fiber_census_N": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "composition_pair_samples": 80,
+      "dependence_scan": {
+        "N3_T": [
+          1,
+          2,
+          3
+        ],
+        "N4_T": [
+          1,
+          2
+        ],
+        "rules": 256
+      },
+      "frame_depth_N": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "gram_flat_spot_cuts": {
+        "N5_max_side": 3,
+        "N7_max_side": 2
+      },
+      "nonlinear_complete_spectra": {
+        "N": 3,
+        "T": 1,
+        "canonical_cuts": 31,
+        "rules": 256
+      },
+      "partitioned_cases": [
+        [
+          8,
+          1
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          16,
+          2
+        ],
+        [
+          16,
+          3
+        ],
+        [
+          12,
+          2
+        ]
+      ],
+      "rule150_exhaustive_cuts_N": [
+        5,
+        7,
+        8
+      ],
+      "rule150_families_N": [
+        5,
+        7,
+        8,
+        10,
+        11,
+        13
+      ],
+      "rule150_sampled_cuts": 400,
+      "streaming_DP_N": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        11,
+        13
+      ]
+    },
+    "novelty_search_response_ids": [
+      "my0rvmbik4mqrw",
+      "my0rva4n4jvfc7"
+    ],
+    "observation_limit": "bounded exact scans certify declared caps only; the all-m statements R18CAB-04, the frame-depth no-go R18CAB-07 and the Frobenius decoupling R18CAB-09 are proved analytically; no geometric-price separator is claimed; general-N fiber rigidity is conjectural.",
+    "theorems": {
+      "R18CAB-01": "Model K declarations, exact cost coordinates and composition/repeated-execution algebra",
+      "R18CAB-02": "Universal dependence-radius theorem: delta(Phi) <= sum_s R_s, W_R >= 2N(delta+tau) for all Boolean CA (nonlinear included); exact W_R_min(T_Phi) = 2N(delta(Phi)+1); min-depth with unbounded range is trivial",
+      "R18CAB-03": "Additive ring-CA bridge formulas: delta = rho(P), W_R_min = 2N(rho+1), exact depth-conditioned Pareto W_R_min(tau) = 2N(rho+tau), V*X_A >= 2N rho(rho+1), D_1 lower bound and exact Rule-150 depths",
+      "R18CAB-04": "All-m analytic asymptotic static-vs-causal separation on the ring N = 2^m (m >= 3): identical complete labelled spectra, D_1 = 1 vs N/2 - 1, W_R_min = 4N vs N^2, exact order d = N/2, explicit inverse polynomial",
+      "R18CAB-05": "Static-spectrum fiber / bridge-envelope theorem: circulant additive B-fibers are {P, rev(P^{-1})} (exact for all circulant P at N <= 7); Delta_W = 2N Delta_rho; Delta = 0 and singleton fibers for permutation (reversible linear) P; exact gap tables",
+      "R18CAB-06": "No-go 1 (cut-determined / B-factorizable class): quantitative estimator error >= Delta_c/2, unbounded on the N = 2^m family; affine-coset separation (identity vs output complement: equal B, W_R_min 0 vs 2N)",
+      "R18CAB-07": "No-go 2 (unlabeled / leg-permutation transport class): frame-depth pair T_{90,N,2^k} vs T_{102,N,2^{k+1}} has equal unlabeled spectra and causal depths differing by factor exactly 2",
+      "R18CAB-08": "Reversible linear ring-CA class: exact bridge with zero gap (singleton B-fibers {S^s}; B determines D_1 = rho and W_R_min exactly); no two distinct shifts are matched; honest no-separation negative",
+      "R18CAB-09": "Partitioned/blocked CA tradeoff: exact Frobenius decoupling identity (all linear radius-one rules), three declared presentations of the same Rule-150 tensor with exact cost vectors, exact coordinate-wise minima and lower bounds",
+      "R18CAB-10": "Transducer / sequential streaming-state positive bridge: exact state cost 2^{M_stream(T)}, B-determined (party-regrouped profile); cell streaming is strictly coarser than the complete leg profile",
+      "R18CAB-11": "Composition and repeated-execution cost theory: closure of matched-spectrum pairs, subadditivity, exact linear amplification on the N = 2^m Rule-150 family and static folding B(T) = B(d-T)",
+      "R18CAB-12": "Obstruction and gap register O1-O8, open problems and primary-source provenance / novelty audit"
+    },
+    "web_search_startup_response_id": "my0ruedlhsbhyo"
+  },
+  "prefix": "R18CAB-",
+  "read_only_provenance_sha256": {
+    "ROUND18_BRIEF.md": "733a4c353d8bfd9bd8c347f39a010892f19fc6cedba2789a0fa46f24b2dd0962",
+    "experiments/round16_ca_lab/notes.md": "1eaac992e922878a694663952073a90a3d94123ad83098a0ad297ace07d297c4",
+    "experiments/round17_ca/notes.md": "03464533a1f6e251843c44f41256eebff027f643efb1a5b9ed27f47da0f34854",
+    "experiments/round17_ca_level5/notes.md": "5473e6fc45625912ed8ea88342bc1ff32ff3aa06c90181020a2c66e492b38188",
+    "experiments/round17_inverse/notes.md": "5c607d449c2f2baf3fca513812d189c28a5414c1e77abb2f9e5f52ef55345eaf",
+    "experiments/round17_regular/notes.md": "3cba6ccf796a94744db4cc859a2fcb783618616ce5576a4ab2df035137e9f54c"
+  },
+  "results_bytes": 329247,
+  "results_file": "data/results.json",
+  "results_sha256": "6ce87e8c5191f3212fc43cb312bc50dfc9187520969a9c968a4266f66b205057",
+  "round": 18,
+  "source_sha256": {
+    "experiments/round18_ca_bridge/__init__.py": "57271e7a413af39865ea1c4467d8a5b59f85436c95b9c6af9a4284ac2e703cda",
+    "experiments/round18_ca_bridge/claims.tsv": "4e286e5049957e7da8a18b34a0db9d2bb9bbcea17e944dbbb75722c321d2d266",
+    "experiments/round18_ca_bridge/core.py": "2f39cc9bcc6c46f19c64e20c18bb9b7bd62fbfe1a924f9096c41139bfd321408",
+    "experiments/round18_ca_bridge/notes.md": "add058f89cbec44a5246414a434d44336b48505f52e2db91d194fb1bf69d91b3",
+    "experiments/round18_ca_bridge/run_all.py": "d1939b6bcdd7af9326dd5ece5f5e1990349e8b0ef1bd4058ea5eaa5b878fc520",
+    "experiments/round18_ca_bridge/sections.py": "e305918c580dcd9158c2e807168ae970ee15c5f420f1ab0c0e4f9570999db8e1",
+    "tests/test_round18_ca_bridge.py": "9e99841061993a6d12fe7f4c85c6f1c8a788a87b8e74c186c6790a073d15dcf7"
+  },
+  "test_command": "python3 -m pytest -q tests/test_round18_ca_bridge.py",
+  "wave": 1
+}

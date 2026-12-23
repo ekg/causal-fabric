@@ -346,6 +346,10 @@ python3 -m experiments.round17_fourparty.run_all >/tmp/causal_fabric_round17_fou
 python3 -m experiments.round17_openai.run_all >/tmp/causal_fabric_round17_openai.log
 python3 -m experiments.round17_spectral.run_all >/tmp/causal_fabric_round17_spectral.log
 python3 -m experiments.round17_regular.run_all >/tmp/causal_fabric_round17_regular.log
+python3 -m experiments.round17_balanced_adv.run_all >/tmp/causal_fabric_round17_balanced_adv.log
+python3 -m experiments.round17_minfty_adv.run_all >/tmp/causal_fabric_round17_minfty_adv.log
+python3 -m experiments.round17_spectral_adv2.run_all >/tmp/causal_fabric_round17_spectral_adv2.log
+python3 -m experiments.round17_ca_level5.run_all >/tmp/causal_fabric_round17_ca_level5.log
 CMDS
   run_batch <<'CMDS'
 python3 -m experiments.round17_adv.run_all >/tmp/causal_fabric_round17_adv.log

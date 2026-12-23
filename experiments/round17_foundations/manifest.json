@@ -1,0 +1,36 @@
+{
+  "command": "python3 -m experiments.round17_foundations.run_all",
+  "lane": "round17_foundations",
+  "notes": "Round-17 Wave-1 lane foundations: step-by-step Conjecture F proof audit (difference body, support identity, convex-union valuation, triangulation, Hausdorff extension), higher-dimensional tetrahedron obstruction, d=25 overclaim correction with actual threshold bounds and d=3 spectral coincidence, entropy correction U_2=(1/3,2/3) entropy log2 3-2/3<1, functional classification/signed-Radon hypothesis audit, exact correction matrix and primary-source novelty audit.",
+  "owner": "round17-foundations",
+  "parameters": {
+    "caps": {
+      "convex_union_cases": 8,
+      "d_inequality_scan": "2..64 exact integers (plus first positive up to 199)",
+      "d_threshold_table_range": "2..30 exact rational comparisons",
+      "entropy_factorisation_check_d_max": 30,
+      "entropy_spectrum_computation_d_max": 6,
+      "higher_dim_obstruction": "one explicit regular tetrahedron in R^3",
+      "note": "bounded checks are supporting certificates only; all unbounded statements are proved symbolically in notes.md",
+      "support_directions_per_triangle": 14,
+      "triangle_family_count": 6,
+      "triangulation_rectangles": 3
+    },
+    "exact_arithmetic": "fractions.Fraction",
+    "no_randomness": true
+  },
+  "prefix": "R17FOUND-",
+  "results_bytes": 91022,
+  "results_file": "data/results.json",
+  "results_sha256": "60e3860cedae403a330e8e653d7fb7806a879c25a57bec262afc0fcd206cccba",
+  "round": 17,
+  "source_sha256": {
+    "experiments/round17_foundations/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/round17_foundations/claims.tsv": "8f375e74e5dd6f6e0d2e4027e458998c58822143bdc76d2300825c60eace380b",
+    "experiments/round17_foundations/core.py": "e9fffb685a3d25240f743e62c4e60cae0162f5f1d34217c3ae76b379c92ccf86",
+    "experiments/round17_foundations/notes.md": "71d1ba4d5088d1630585a0c66a3120803d2f0060b036d4a5523474584f6ada3a",
+    "experiments/round17_foundations/run_all.py": "494b5a1fa17ba3607ace5c0fc9602d579a887c83bbde1efa6a3d6648ed68a94d",
+    "tests/test_round17_foundations.py": "e97a74836ddf1bde463f4f9b8f5014aff2418338bd93de1678cca358a5e052c6"
+  },
+  "test_command": "python3 -m pytest -q tests/test_round17_foundations.py"
+}

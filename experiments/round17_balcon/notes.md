@@ -240,7 +240,7 @@ and all coefficients are `±1`, Theorem 1 applies to all three.
 | `K_4` n=1 box max | 2 | exhaustive subset enumeration |
 | `T_rect` n=1 box max | 1 | exhaustive subset enumeration |
 | `T_trivial^{⊗2}`, `T_pauli^{⊗2}` `r=6` box | 6 | committed subsets `A=[0,1,2,4,8,15]`, `B=[0,6,9,12,13,14]`, `C=D=[0,3,5,7,10,11]` re-certified; coefficients `+1` (trivial) and `(1,1,-1,1,-1,-1)` (Pauli) normalised exactly; the six triples `(A_i,B_i,C_i)` verified tri-colored sum-free in `F_2^4` |
-| `Q_M(T^{⊗2}) = 6` | 6 | exhaustive group-box search `N=16, r=6`: 10 752 sols; `r=7`: 0 sols, 247 537 nodes `< 10^6` cap (exhaustive); subset monotonicity excludes `r>7` |
+| `Q_M(T^{⊗2}) = 6` | 6 | exhaustive group-box search `N=16, r=6`: 10 752 sols; `r=7`: 0 sols, 247 537 nodes `< 10^6` cap (exhaustive); subset monotonicity excludes `r>7`. The unique ordered matching recovering `C` is `(0,0,0),(1,6,7),(2,9,11),(4,14,10),(8,13,5),(15,12,3)`; sorted zip is not a TCSF. The 10 752 count is 16 times the `b_1=0`-translation normalized count 672 (audit D5). |
 
 ---
 
@@ -333,7 +333,8 @@ integer `k ≥ 1`: `Q~(S^{⊗k}) = Q~(S)^k`, and likewise
 **Exact identifications** (own certificates):
 - `T(G_1)^{⊗2} = T_trivial` under the Kronecker relabeling
   `l_1 ⊗ l_2 ↦ 2 l_1 + l_2`: support and all coefficients match.
-- `H_1 H_3 P4 = 4 T(G_1)` with the unnormalised integer Hadamard
+- `H_1 H_3 P4 = 4 T(G_1)` with the unnormalised integer Hadamard (0-indexed
+  parties/qubits 1 and 3; applying H on 0,2 gives a party permutation)
   `H = [[1,1],[1,-1]]`, `H^2 = 2I`; the 4-qubit path graph state is
   `P4 = Σ_x (-1)^{x_0x_1+x_1x_2+x_2x_3}|x>`.
 - `T_alternating = (D_f ⊗ D_f ⊗ D_f ⊗ I) T_trivial` with
@@ -626,3 +627,5 @@ proved symbolically in these notes or cited with exact version/theorem
 number, and Kleinberg-dependent bounds remain explicitly conditional on the cited
 external theorem, independently reproduced in `round17_tcsf` and audited in
 `round17_tcsf_audit`.
+
+- Field semantics (audit D8): `balanced_gram_scalars` stores `norm_sq/d` for every row; it is an actual scalar Gram eigenvalue only when `balanced=true` (the separate balanced flag is authoritative). For non-balanced rows (`W_3`, `W_4`) the actual singleton Grams are not scalar.

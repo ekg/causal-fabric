@@ -225,8 +225,9 @@ Qualifications Q1-Q12 and open risks R1-R8 are in `data/results.json`.
    `results.json`; exact brackets verified; decimals `3.571652...`, `1.8899`
    are truncated illustrations only.
 8. **Coherent single-copy values** — `Q(OA)=3` and `Q(T(G_1))=1` verified
-   exactly via rank-rigidity/profile mismatch; `Q(T_trivial),Q(T_pauli) in
-   {2,3}` remains open.
+   exactly via rank-rigidity/profile mismatch; post-audit remediation uses the
+   committed `R17K4-08` value `Q(T_trivial)=2` (imported, not re-proved here)
+   and leaves `Q(T_pauli) in {2,3}` open (`<3>_4` for T_pauli).
 
 ---
 
@@ -240,3 +241,28 @@ criteria; unrefereed preprints and unfetched STR88/STR91; cited-only values
 
 No priority over Kleinberg, KSS, BCCGNU, Pebody, Strassen, CVZ, VZ26 or the
 committed Round-17 lanes is claimed.
+
+
+---
+
+## 7. Post-audit remediation record (historical verdict ledger retained)
+
+After this audit's verdict ledger was committed, the target lanes applied the
+actionable findings without deleting historical qualifications/refutations:
+
+- `R17COHER-08` arithmetic typo `3571/2>2500` replaced by `3571*2>5000` (D2).
+- `R17COHER-02/10` non-standard 4-party "geometric rank=4" subclaim
+  qualified/dropped; certified flattening/cut-rank bounds retained (D3).
+- `R17COHER-05/notes/sections` updated so `Q(T_trivial)=2` is imported from
+  committed `R17K4-08`; `Q(T_pauli) in {2,3}` remains open.
+- `R17PAULI-03` and `R17TCSFA-05` state the party-0 vs D-leg gauge hypotheses
+  explicitly (D6); `R17PAULI-09` records the factor-16 translation count
+  normalization and node-count convention (D5).
+- `R17BALCON-04/notes` record the ordered r=6 triples (D7); `R17BALCON-05`
+  carries the Kleinberg padding/threshold caveat (D9); `R17BALCON-08` records
+  0-indexed parties 1,3 (D10); `R17BALCON-12` and the cross-pair threshold
+  string are marked conditional on the external Kleinberg theorem (D11);
+  `R17BALCON-02/notes` add the `balanced_gram_scalars=norm_sq/d` field
+  semantics note (D8).
+- The historical 52 confirmed / 14 qualified / 6 open / 0 refuted verdict
+  ledger and D1-D12 registers are preserved unchanged in `data/results.json`.

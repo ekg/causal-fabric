@@ -365,6 +365,7 @@ python3 -m experiments.round17_coherent.run_all >/tmp/causal_fabric_round17_cohe
 python3 -m experiments.round17_pauli.run_all >/tmp/causal_fabric_round17_pauli.log
 python3 -m experiments.round17_balcon.run_all >/tmp/causal_fabric_round17_balcon.log
 python3 -m experiments.round17_tcsf_audit.run_all >/tmp/causal_fabric_round17_tcsf_audit.log
+python3 -m experiments.round17_wave9_audit.run_all >/tmp/causal_fabric_round17_wave9_audit.log
 CMDS
   run_batch <<'CMDS'
 python3 -m experiments.round17_adv.run_all >/tmp/causal_fabric_round17_adv.log

@@ -167,9 +167,9 @@ def test_bounds_ledger_and_sources():
     sc = RESULTS["single_copy_bounds"]
     assert sc["OA_plus"]["Q_exact"] == 3
     assert sc["T_G1"]["Q_exact"] == 1
-    assert sc["T_trivial"]["Q_exact"] is None
+    assert sc["T_trivial"]["Q_exact"] == 2
     assert sc["T_pauli"]["Q_exact"] is None
-    assert sc["T_trivial"]["Q_upper"] == 3
+    assert sc["T_trivial"]["Q_upper"] == 2
     assert RESULTS["asymptotic_bounds"]["interval_T_trivial_T_pauli"] == [
         "2^{2 H_2(1/3)}", "4"
     ]

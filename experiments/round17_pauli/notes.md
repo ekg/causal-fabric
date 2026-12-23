@@ -167,7 +167,7 @@ formula was also checked against explicit tensor products with label
 ### 3.1 Matching sign cancellation (proved)
 
 Let `S = {(a_i,b_i,a_i+b_i,a_i+b_i)}_{i=1}^r` be support terms with distinct
-first-party labels `a_i`. The party-0 diagonal map
+first-party labels `a_i` (distinctness of `c_i=a_i+b_i` is not needed on party 0, unlike D-leg rescaling). The party-0 diagonal map, extended by 1 on unselected coordinates,
 `D_0 = diag(α(a_i,b_i)^{-1} on coordinate a_i, 1 elsewhere)` is invertible
 over `Q` (entries `±1` here) and multiplies the `i`-th coefficient
 `α(a_i,b_i)` to `1`; all other parties are left alone. If the box has no

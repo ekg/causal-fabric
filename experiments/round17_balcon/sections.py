@@ -410,9 +410,10 @@ def build_master_table() -> Dict[str, Any]:
 
     # ---- cross-pair threshold observation ----
     cross = {
-        "threshold": "((729/16)^(1/3)) = 3.571652...",
+        "threshold": "((729/16)^(1/3)) = 3.571652... (conditional on the external Kleinberg theorem)",
         "statement": (
-            "If a nonzero tensor S satisfies R~(S) < (729/16)^(1/3), then every universal "
+            "Conditional on the external Kleinberg theorem for the (729/16)^(1/3) lower endpoint: "
+            "if a nonzero tensor S satisfies R~(S) < (729/16)^(1/3), then every universal "
             "spectral point separates T_trivial and T_pauli from S: phi(T) >= Q~(T) >= "
             "(729/16)^(1/3) > R~(S) >= phi(S). The intervals are disjoint."
         ),
@@ -428,6 +429,10 @@ def build_master_table() -> Dict[str, Any]:
 
     return {"master_table": rows, "pair_ledger": pair_rows,
             "cross_pair_threshold": cross,
+            "master_table_field_semantics": (
+                "balanced_gram_scalars stores norm_sq/d for every row; it is an actual scalar "
+                "Gram eigenvalue only when balanced=true (the balanced flag is authoritative)."
+            ),
             "master_table_column_note": (
                 "Columns: meaning_in_committed_notation, family_field, arity, local_dims, support_size, "
                 "norm_sq, canonical_masks, cut_ranks, cut_flat, flat_all_cuts, balanced, concise, "
@@ -604,7 +609,7 @@ def build_conditional_results() -> Dict[str, Any]:
                 "Same for Q~_M."
             ),
             "T4_cluster_square_root": (
-                "T_trivial = T(G_1)^{x 2} exactly (integer relabeling); H_1 H_3 P4 = 4 T(G_1) "
+                "T_trivial = T(G_1)^{x 2} exactly (integer relabeling); H_1 H_3 P4 = 4 T(G_1) with 0-indexed parties 1,3 "
                 "(unormalised integer Hadamard); hence Q~(T(G_1)) = Q~(P4) = Q~(T_trivial)^{1/2} "
                 "and, conditional on Kleinberg, Q~(P4) = Q~(T(G_1)) in [2^{H_2(1/3)}, 2] = "
                 "[3/2^(2/3), 2]; this strictly improves the committed 6^{1/4} lower endpoint."

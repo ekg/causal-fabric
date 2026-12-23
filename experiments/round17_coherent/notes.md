@@ -48,13 +48,13 @@ Prior-lane results are used as committed text/data only (no imports).
    `(A^{-1})^{x3}T=<2>_3` so `Q(T)=2=min cut rank`. Therefore support-based /
    coordinate-combinatorial obstructions are **not** invariants under coherent
    changes and can in general be evaded; only GL-invariant monotone quantities
-   (cut ranks, rank/border rank, geometric rank, quantum/gauge spectral points)
+   (cut ranks, rank/border rank, singleton flattening rank 4, quantum/gauge spectral points)
    give coherent upper bounds.
 3. **Exact n=1 results for the central tensors.** Exhaustive exact box
    enumeration gives `Q_M(T_trivial)=Q_M(T_pauli)=2`,
    `Q_M(OA_+-)=3`, `Q_M(T(G_1))=1`. Single-copy coherent subranks:
    `Q(OA_+-)=3` exact and `Q(T(G_1))=1` exact (equal to `Q_M`, so no coherent
-   gap at n=1); `Q(T_trivial),Q(T_pauli) in {2,3}` with `Q_M=2` (a coherent
+   gap at n=1); `Q(T_trivial)=2` (imported committed R17K4-08) and `Q(T_pauli) in {2,3}` with `Q_M=2` (a coherent
    `<3>_4` restriction is open — no certificate found, and failed bounded
    search is not impossibility).
 4. **Tri-colored sum-free / Kleinberg improvement, exact and reproved.**
@@ -83,7 +83,7 @@ Prior-lane results are used as committed text/data only (no imports).
    bound is proved.
 6. **Honest negatives.** Exact `Q~` inside `[2^{2H_2(1/3)},4]` open; whether
    coherent local maps at some power beat `2^{2H_2(1/3)}` open; whether
-   `Q(T_trivial)` or `Q(T_pauli)` equals 3 open; `Q_M~` for OA open; `omega>2`
+   whether `Q(T_pauli)` equals 3 open (`Q(T_trivial)=2` is imported from R17K4-08); `Q_M~` for OA open; `omega>2`
    symbolic; exotic spectral points (ALP26) with no explicit values; no
    unconditional endpoint or geometric-price separator.
 
@@ -121,7 +121,7 @@ Prior-lane results are used as committed text/data only (no imports).
   limsup_n Q_M(T^{x n})^{1/n}`. `Q_M` is invariant only under monomial
   changes, not under general local GL.
 - Rank quantities: tensor rank `R`, border rank, flattening/cut ranks, slice
-  and partition rank, geometric rank, Strassen support and CVZ quantum
+  and partition rank, Strassen support and CVZ quantum
   functionals `F^theta`, gauge points. Cut ranks and `R`/border rank/quantum
   functionals are monotone under restriction and invariant under local GL.
 - Fields: all finite certificates over `Q` (exact `int`/`Fraction`); the
@@ -166,7 +166,7 @@ projections in every party, i.e., a matching box of size `r`. Hence
    bound `Q`/`Q~`. Conversely, monomial boxes give exact restriction lower
    bounds via `Q >= Q_M` and `Q~ >= Q_M~`.
 3. GL-invariant monotone quantities (flattening ranks, `R`, border rank,
-   geometric rank, spectral points) are the correct coherent obstructions.
+   singleton flattening rank 4, spectral points) are the correct coherent obstructions.
 
 ---
 
@@ -260,7 +260,7 @@ strictly sharpened to `2^{2H_2(1/3)}` for both `T_trivial` and `T_pauli`.
 
 | tensor | dims | cut profile | `Q_M` (n=1) | `Q` single-copy | coherent gap at n=1 |
 |---|---|---|---|---|---|
-| `T_trivial` | 4 | `[4,4,16,4,16,4,4]` | 2 | in `{2,3}` | open (`<3>_4`?) |
+| `T_trivial` | 4 | `[4,4,16,4,16,4,4]` | 2 | 2 exact (imported R17K4-08) | no coherent gap at n=1 |
 | `T_pauli` | 4 | `[4,4,16,4,16,4,4]` | 2 | in `{2,3}` | open (`<3>_4`?) |
 | `OA_plus/minus` | 4 | `[4,16,16,4,16,4,4]` | 3 | 3 exact | no |
 | `T(G_1)` | 2 | `[2,2,4,2,4,2,2]` | 1 | 1 exact | no |
@@ -316,8 +316,8 @@ and no coherent improvement over the tri-colored bound is proved**.
     gives `Q<=3` for `T_trivial/T_pauli/OA`;
   - tensor rank and border rank = 16 exactly (support upper, crossing
     flattening lower);
-  - geometric rank = 4 (codimension of singleton slice kernel; tensors are
-    concise);
+  - singleton flattening rank 4 gives the only upper bound used here; a
+    non-standard 4-party "geometric rank=4" reading is not relied on;
   - gauge points and singleton quantum functionals are spectral points
     (CVZ Example 1.4, Theorem 3.30, Corollary 3.31; STR88 Eq. (3.10)),
     evaluating to 4 on these balanced dims-4 tensors, so `Q~<=4`.
@@ -417,8 +417,9 @@ exact versions/theorem numbers.
    than `Q_M~ = 2^{2H_2(1/3)}`: **open**. Theorem 2.1 reduces this to whether
    some coherent local basis of a tensor power has a monomial box larger
    than `s(2n)`; failed bounded search is not a proof of impossibility.
-3. Single-copy `Q(T_trivial), Q(T_pauli) in {2,3}`: **open** whether a
-   coherent restriction `<3>_4` exists.
+3. Single-copy `Q(T_pauli) in {2,3}`: **open** whether a coherent restriction
+   `<3>_4 <= T_pauli` exists; `Q(T_trivial)=2` is imported from committed
+   R17K4-08 and excludes `<3>_4 <= T_trivial`.
 4. `Q_M~` for `OA_plus/OA_minus` and whether coherent maps improve its `[3,4]`
    interval: **open**.
 5. Pauli twist: identical monomial data and non-GL/non-LU structure; whether

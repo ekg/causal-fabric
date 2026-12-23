@@ -372,14 +372,13 @@ def build_all() -> dict:
             "profile": profiles["T_trivial"],
             "Q_M": 2,
             "Q_lower": 2,
-            "Q_upper": 3,
-            "Q_exact": None,
-            "coherent_gap_possible": True,
+            "Q_upper": 2,
+            "Q_exact": 2,
+            "coherent_gap_possible": False,
             "reason": (
-                "<2>_4 box gives Q>=2; <4>_4 is impossible because singleton "
-                "flattening rank 4 would force all local maps invertible, making T "
-                "equivalent to <4>_4 whose crossing cut rank is 4, contradicting "
-                "rank 16; hence Q in {2,3}. Whether <3>_4 <= T is open."
+                "<2>_4 box gives Q>=2; Q(T_trivial)=2 exactly is imported from "
+                "committed R17K4-08 (pointwise/correlation proof), so <3>_4 is "
+                "excluded and no coherent single-copy gap exists."
             ),
         },
         "T_pauli": {
@@ -392,7 +391,8 @@ def build_all() -> dict:
             "coherent_gap_possible": True,
             "reason": (
                 "same support/profiles and monomial box <2>_4 as T_trivial; the "
-                "same <4>_4 cut-rank obstruction gives Q<=3; <3>_4 <= T open."
+                "same <4>_4 cut-rank obstruction gives Q<=3; whether <3>_4 <= "
+                "T_pauli is open (unlike T_trivial whose Q=2 is imported)."
             ),
         },
         "OA_plus": {
@@ -426,18 +426,18 @@ def build_all() -> dict:
     _check(
         checks,
         "single_copy_coherent_bounds_criterion",
-        single_copy["T_trivial"]["Q_exact"] is None
+        single_copy["T_trivial"]["Q_exact"] == 2
         and single_copy["T_pauli"]["Q_exact"] is None
         and single_copy["OA_plus"]["Q_exact"] == 3
         and single_copy["T_G1"]["Q_exact"] == 1
         and single_copy["OA_plus"]["Q_M"] == 3
         and single_copy["T_G1"]["Q_M"] == 1
-        and single_copy["T_trivial"]["Q_upper"] == 3
+        and single_copy["T_trivial"]["Q_upper"] == 2
         and single_copy["T_pauli"]["Q_upper"] == 3,
         (
             "exact single-copy bounds: Q(OA_+-)=3=Q_M (no coherent gap at n=1); "
-            "Q(T(G_1))=1=Q_M; Q(T_trivial),Q(T_pauli) in {2,3} with Q_M=2 "
-            "(coherent improvement <3>_4 open)."
+            "Q(T(G_1))=1=Q_M; Q(T_trivial)=2 exact (imported R17K4-08), "
+            "Q(T_pauli) in {2,3} with Q_M=2 (T_pauli <3>_4 open)."
         ),
     )
 
@@ -478,7 +478,7 @@ def build_all() -> dict:
         ),
         "improvement_over_wave8": (
             "chain 2^{2H_2(1/3)} > 3571/1000 > 5/2 > sqrt(6) > sqrt(5), with "
-            "exact integer certificates (729/16 > 27 and 3571/2 > 2500; 6 < 25/4)."
+            "exact integer certificates (729/16 > 27 and 3571*2 > 5000; 6 < 25/4)."
         ),
     }
     _check(
@@ -521,11 +521,6 @@ def build_all() -> dict:
                     "support 16 gives R<=16; crossing 2|2 flattening rank 16 gives "
                     "R>=16 and border rank>=16; hence R=border rank=16 both"
                 ),
-            },
-            {
-                "name": "geometric rank",
-                "value": 4,
-                "reason": "codimension of the singleton slice kernel; T concise (rank 4)",
             },
         ],
         "basis_dependent_obstructions": [
@@ -574,7 +569,7 @@ def build_all() -> dict:
     open_ledger = [
         "exact Q~(T_trivial), Q~(T_pauli) inside [2^{2H_2(1/3)},4] (~[3.5716,4]) and whether they differ or equal 4",
         "whether coherent local maps at some tensor power beat the monomial/tri-colored lower bound 2^{2H_2(1/3)}",
-        "single-copy Q(T_trivial), Q(T_pauli) in {2,3}: whether a coherent restriction <3>_4 exists",
+        "exact coherent single-copy Q(T_pauli) in {2,3}: whether <3>_4 <= T_pauli exists (Q(T_trivial)=2 imported from R17K4-08)",
         "exact Q_M~ for OA_plus/OA_minus and whether coherent maps improve its [3,4] interval",
         "whether the Pauli twist changes Q~ or any spectral-point value (non-GL pair, all constructive class-K points blind; exotic points open)",
         "omega > 2 (kept symbolic; no unverified numerical lower bound used)",
@@ -706,7 +701,7 @@ def build_all() -> dict:
             {
                 "object": "Q~(T_trivial), Q~(T_pauli)",
                 "interval": ["2^{2H_2(1/3)}", "4"],
-                "single_copy_Q": "{2,3} (open; Q_M=2)",
+                "single_copy_Q": "Q(T_trivial)=2 (imported R17K4-08); Q(T_pauli) in {2,3} open; Q_M=2",
                 "monomial_asymptotic": "2^{2H_2(1/3)}",
             },
             {

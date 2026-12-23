@@ -82,7 +82,7 @@
       "T1_asymptotic_monomial_subrank": "Conditional on Kleinberg 1605.08416v1: Q~_M(T_trivial) = Q~_M(T_pauli) = Q~_M(T_alternating) = 2^{2H_2(1/3)} = 9/2^(4/3) = (729/16)^(1/3). Proof: Q_M(T^{x n}) = tcsf(F_2^{2n}); upper <= 6 C(2n, floor(2n/3)) <= 6*(729/16)^(n/3); lower > C(2n,floor(2n/3))*2^{-sqrt(32n/3)}; take n-th roots and use lim_n C(2n,floor(2n/3))^{1/n} = 2^{2H_2(1/3)}.",
       "T2_subrank_lower_bound": "Conditional on Kleinberg: (729/16)^(1/3) <= Q~(T_trivial), Q~(T_pauli), Q~(T_alternating) <= 4. Prior committed lower endpoint sqrt(6) is sharpened strictly: (729/16)^(1/3) > sqrt(6) (exact: (729/16)^2 > 6^3; 531441 > 55296).",
       "T3_power_identity": "For every tensor S and integer k>=1: Q~(S^{x k}) = Q~(S)^k. Proof from the definition Q~(S)=lim_n Q(S^{x n})^{1/n} and supermultiplicativity of Q (Fekete): Q~(S^{x2}) = lim_n Q(S^{x 2n})^{1/n} = (lim_m Q(S^{x m})^{1/m})^2 = Q~(S)^2. Same for Q~_M.",
-      "T4_cluster_square_root": "T_trivial = T(G_1)^{x 2} exactly (integer relabeling); H_1 H_3 P4 = 4 T(G_1) (unormalised integer Hadamard); hence Q~(T(G_1)) = Q~(P4) = Q~(T_trivial)^{1/2} and, conditional on Kleinberg, Q~(P4) = Q~(T(G_1)) in [2^{H_2(1/3)}, 2] = [3/2^(2/3), 2]; this strictly improves the committed 6^{1/4} lower endpoint."
+      "T4_cluster_square_root": "T_trivial = T(G_1)^{x 2} exactly (integer relabeling); H_1 H_3 P4 = 4 T(G_1) with 0-indexed parties 1,3 (unormalised integer Hadamard); hence Q~(T(G_1)) = Q~(P4) = Q~(T_trivial)^{1/2} and, conditional on Kleinberg, Q~(P4) = Q~(T(G_1)) in [2^{H_2(1/3)}, 2] = [3/2^(2/3), 2]; this strictly improves the committed 6^{1/4} lower endpoint."
     },
     "exact_inequalities": {
       "H2_bracket": [
@@ -446,8 +446,8 @@
         "tensor": "Y_3=Delta_3"
       }
     ],
-    "statement": "If a nonzero tensor S satisfies R~(S) < (729/16)^(1/3), then every universal spectral point separates T_trivial and T_pauli from S: phi(T) >= Q~(T) >= (729/16)^(1/3) > R~(S) >= phi(S). The intervals are disjoint.",
-    "threshold": "((729/16)^(1/3)) = 3.571652...",
+    "statement": "Conditional on the external Kleinberg theorem for the (729/16)^(1/3) lower endpoint: if a nonzero tensor S satisfies R~(S) < (729/16)^(1/3), then every universal spectral point separates T_trivial and T_pauli from S: phi(T) >= Q~(T) >= (729/16)^(1/3) > R~(S) >= phi(S). The intervals are disjoint.",
+    "threshold": "((729/16)^(1/3)) = 3.571652... (conditional on the external Kleinberg theorem)",
     "verdict": "No declared matched-B pair contains a member with R~ < (729/16)^(1/3); hence no new declared pair separation follows. The observation is a general interval-disjointness criterion, not a GP1-GP7 realization (which is only available for 3-party tensors)."
   },
   "definitions": {

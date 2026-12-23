@@ -1,0 +1,1343 @@
+{
+  "asymptotic_bounds": {
+    "growth_rate_F2": "By Kleinberg arXiv:1605.08416v1 abstract/Theorem 1 and Kleinberg-Sawin-Speyer arXiv:1607.00047v3 Theorem 1/Theorem 13, lim_{m->inf} s(m)^{1/m} = theta = 2^{H_2(1/3)} = 3/2^{2/3}, since at q=2 the KSS theta is min_{rho>0}(1+rho)rho^{-1/3} = 3/2^{2/3}.",
+    "improvement_over_wave8": "chain 2^{2H_2(1/3)} > 3571/1000 > 5/2 > sqrt(6) > sqrt(5), with exact integer certificates (729/16 > 27 and 3571/2 > 2500; 6 < 25/4).",
+    "interval_T_trivial_T_pauli": [
+      "2^{2 H_2(1/3)}",
+      "4"
+    ],
+    "interval_reason_lower": "Q~ >= Q_M~ (restriction monotonicity of Q~; Q_M box gives a restriction <s(2n)>_4 <= T^{x n}, hence Q(T^{x n})^{1/n} >= s(2n)^{1/n}, and the limit is 2^{2H_2(1/3)}).",
+    "interval_reason_upper": "Q~ <= min cut rank = 4 by the gauge/flattening-rank spectral point (CVZ Example 1.4 / STR88 Eq. (3.10)); equivalently the singleton quantum functional is spectral (CVZ Thm 3.30/Cor 3.31) and equals 4 on the balanced dims-4 tensors.",
+    "monomial_asymptotic_subrank": {
+      "T_G1": "lim_n Q_M(T(G_1)^{x n})^{1/n} = 2^{H_2(1/3)}",
+      "T_pauli": "lim_n Q_M(T_pauli^{x n})^{1/n} = 2^{2 H_2(1/3)}",
+      "T_trivial": "lim_n Q_M(T_trivial^{x n})^{1/n} = 2^{2 H_2(1/3)}",
+      "exact_tensor_constant": "2^{2 H_2(1/3)} = 9/2^{4/3} = (729/16)^{1/3}"
+    },
+    "tcs_box_bijection": "Q_M(T(G_m)) = max size of a tri-colored sum-free family in F_2^m; equivalently for T_trivial^{x n}=T(G_{2n}) and T_pauli^{x n} (same support, all coefficients +-1 nonzero) the monomial box maxima equal s(2n) for all n."
+  },
+  "balanced": {
+    "T_pauli": {
+      "balanced_scalar_singleton_grams": true,
+      "gram_scalars": [
+        "4",
+        "4",
+        "4",
+        "4"
+      ]
+    },
+    "T_trivial": {
+      "balanced_scalar_singleton_grams": true,
+      "gram_scalars": [
+        "4",
+        "4",
+        "4",
+        "4"
+      ]
+    }
+  },
+  "box_certificates": {
+    "OA_minus": {
+      "all_coefficients_nonzero": true,
+      "certified": true,
+      "exact_unit_after_last_leg_scaling": true,
+      "inside_count": 1,
+      "last_leg_scaling": {
+        "0": "-1"
+      },
+      "matching": true,
+      "r": 1,
+      "shape_ok": true,
+      "terms": [
+        [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          "-1"
+        ]
+      ]
+    },
+    "OA_minus_r3": {
+      "all_coefficients_nonzero": true,
+      "certified": true,
+      "exact_unit_after_last_leg_scaling": true,
+      "inside_count": 3,
+      "last_leg_scaling": {
+        "0": "1",
+        "1": "1",
+        "3": "1"
+      },
+      "matching": true,
+      "r": 3,
+      "shape_ok": true,
+      "terms": [
+        [
+          [
+            0,
+            2,
+            2,
+            3
+          ],
+          "1"
+        ],
+        [
+          [
+            1,
+            0,
+            1,
+            1
+          ],
+          "1"
+        ],
+        [
+          [
+            2,
+            1,
+            3,
+            0
+          ],
+          "1"
+        ]
+      ]
+    },
+    "OA_plus": {
+      "all_coefficients_nonzero": true,
+      "certified": true,
+      "exact_unit_after_last_leg_scaling": true,
+      "inside_count": 1,
+      "last_leg_scaling": {
+        "0": "1"
+      },
+      "matching": true,
+      "r": 1,
+      "shape_ok": true,
+      "terms": [
+        [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          "1"
+        ]
+      ]
+    },
+    "OA_plus_r3": {
+      "all_coefficients_nonzero": true,
+      "certified": true,
+      "exact_unit_after_last_leg_scaling": true,
+      "inside_count": 3,
+      "last_leg_scaling": {
+        "0": "1",
+        "1": "1",
+        "3": "1"
+      },
+      "matching": true,
+      "r": 3,
+      "shape_ok": true,
+      "terms": [
+        [
+          [
+            0,
+            2,
+            2,
+            3
+          ],
+          "1"
+        ],
+        [
+          [
+            1,
+            0,
+            1,
+            1
+          ],
+          "1"
+        ],
+        [
+          [
+            2,
+            1,
+            3,
+            0
+          ],
+          "1"
+        ]
+      ]
+    },
+    "T_G1": {
+      "all_coefficients_nonzero": true,
+      "certified": true,
+      "exact_unit_after_last_leg_scaling": true,
+      "inside_count": 1,
+      "last_leg_scaling": {
+        "0": "1"
+      },
+      "matching": true,
+      "r": 1,
+      "shape_ok": true,
+      "terms": [
+        [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          "1"
+        ]
+      ]
+    },
+    "T_G1_r1": {
+      "all_coefficients_nonzero": true,
+      "certified": true,
+      "exact_unit_after_last_leg_scaling": true,
+      "inside_count": 1,
+      "last_leg_scaling": {
+        "0": "1"
+      },
+      "matching": true,
+      "r": 1,
+      "shape_ok": true,
+      "terms": [
+        [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          "1"
+        ]
+      ]
+    },
+    "T_pauli": {
+      "all_coefficients_nonzero": true,
+      "certified": true,
+      "exact_unit_after_last_leg_scaling": true,
+      "inside_count": 1,
+      "last_leg_scaling": {
+        "0": "1"
+      },
+      "matching": true,
+      "r": 1,
+      "shape_ok": true,
+      "terms": [
+        [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          "1"
+        ]
+      ]
+    },
+    "T_pauli_r2": {
+      "all_coefficients_nonzero": true,
+      "certified": true,
+      "exact_unit_after_last_leg_scaling": true,
+      "inside_count": 2,
+      "last_leg_scaling": {
+        "0": "1",
+        "3": "1"
+      },
+      "matching": true,
+      "r": 2,
+      "shape_ok": true,
+      "terms": [
+        [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          "1"
+        ],
+        [
+          [
+            1,
+            2,
+            3,
+            3
+          ],
+          "1"
+        ]
+      ]
+    },
+    "T_trivial": {
+      "all_coefficients_nonzero": true,
+      "certified": true,
+      "exact_unit_after_last_leg_scaling": true,
+      "inside_count": 1,
+      "last_leg_scaling": {
+        "0": "1"
+      },
+      "matching": true,
+      "r": 1,
+      "shape_ok": true,
+      "terms": [
+        [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          "1"
+        ]
+      ]
+    },
+    "T_trivial_r2": {
+      "all_coefficients_nonzero": true,
+      "certified": true,
+      "exact_unit_after_last_leg_scaling": true,
+      "inside_count": 2,
+      "last_leg_scaling": {
+        "0": "1",
+        "3": "1"
+      },
+      "matching": true,
+      "r": 2,
+      "shape_ok": true,
+      "terms": [
+        [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          "1"
+        ],
+        [
+          [
+            1,
+            2,
+            3,
+            3
+          ],
+          "1"
+        ]
+      ]
+    }
+  },
+  "box_max_n1": {
+    "OA_minus": {
+      "box_cap": 5000,
+      "boxes_examined": 66,
+      "cap_hit": false,
+      "exhaustive": true,
+      "max_r": 3,
+      "witness": {
+        "subsets": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            0,
+            1,
+            3
+          ]
+        ],
+        "terms": [
+          [
+            0,
+            2,
+            2,
+            3
+          ],
+          [
+            1,
+            0,
+            1,
+            1
+          ],
+          [
+            2,
+            1,
+            3,
+            0
+          ]
+        ]
+      }
+    },
+    "OA_plus": {
+      "box_cap": 5000,
+      "boxes_examined": 66,
+      "cap_hit": false,
+      "exhaustive": true,
+      "max_r": 3,
+      "witness": {
+        "subsets": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            0,
+            1,
+            3
+          ]
+        ],
+        "terms": [
+          [
+            0,
+            2,
+            2,
+            3
+          ],
+          [
+            1,
+            0,
+            1,
+            1
+          ],
+          [
+            2,
+            1,
+            3,
+            0
+          ]
+        ]
+      }
+    },
+    "T_G1": {
+      "box_cap": 5000,
+      "boxes_examined": 2,
+      "cap_hit": false,
+      "exhaustive": true,
+      "max_r": 1,
+      "witness": {
+        "subsets": [
+          [
+            0
+          ],
+          [
+            0
+          ],
+          [
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        "terms": [
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "T_pauli": {
+      "box_cap": 5000,
+      "boxes_examined": 309,
+      "cap_hit": false,
+      "exhaustive": true,
+      "max_r": 2,
+      "witness": {
+        "subsets": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "terms": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            2,
+            3,
+            3
+          ]
+        ]
+      }
+    },
+    "T_trivial": {
+      "box_cap": 5000,
+      "boxes_examined": 309,
+      "cap_hit": false,
+      "exhaustive": true,
+      "max_r": 2,
+      "witness": {
+        "subsets": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "terms": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            2,
+            3,
+            3
+          ]
+        ]
+      }
+    }
+  },
+  "checks": [
+    {
+      "detail": "T_trivial and T_pauli share support {(a,b,a^b,a^b)} with 16 terms (T_pauli has 12 coefficients +1 and 4 coefficients -1); exact Fraction cut profiles in mask order [1,3,5,7,9,11,13].",
+      "name": "definitions_supports_profiles",
+      "ok": true
+    },
+    {
+      "detail": "exhaustive n=1 coordinate-box enumeration below the 5000-box cap: Q_M(T_trivial)=Q_M(T_pauli)=2, Q_M(OA_+-)=3, Q_M(T(G_1))=1; explicit matching certificates with exact last-leg rescaling.",
+      "name": "monomial_box_n1_maxima",
+      "ok": true
+    },
+    {
+      "detail": "exact DFS under the declared 60000-node cap: max TCS in F_2 is 1, in F_2^2 is 2; witness size 2 in F_2^3; explicit size-6 TCS in F_2^4 (all cross sums checked by xor).  Matches n=1 box maxima for T(G_1), T(G_2)=T_trivial/T_pauli and the committed Wave-8 size-6 box witness.",
+      "name": "tri_colored_sum_free_small_certificates",
+      "ok": true
+    },
+    {
+      "detail": "exact integer cube brackets: (1889/1000)^3 < 27/4 < (1890/1000)^3 for 2^{H_2(1/3)}; (3571/1000)^3 < 729/16 < (3572/1000)^3 for 2^{2H_2(1/3)}; exact chain 3 < 2^{2H_2(1/3)} < 4 and sqrt(6) < 5/2 < 3571/1000 < 2^{2H_2(1/3)}.",
+      "name": "entropy_constant_exact_brackets",
+      "ok": true
+    },
+    {
+      "detail": "explicit rational A=[[1,1],[1,2]], A^{-1}=[[2,-1],[-1,1]]: T=(A^{x3})<2>_3 has full support 8, Q_M(T)=1, yet (A^{-1})^{x3}T=<2>_3 so Q(T)=2; H_4 on one party preserves the full cut profile of T_trivial and T_pauli.  Monomial box maxima are not invariant under coherent local changes; Q and cut profiles are.",
+      "name": "coherent_basis_change_counterexample_and_invariance",
+      "ok": true
+    },
+    {
+      "detail": "exact integer H_4^{x4}: T_trivial maps to 16 times the (C,D,A,B)-permuted T_trivial (support 16), T_pauli maps to a support-64 tensor with coefficients +8 (48) and -8 (16); partial-transpose rank of rho_{AB} is 4 vs 16; both are balanced with singleton Gram 4I_4.  The Pauli twist changes coherent/Fourier structure although all monomial box maxima coincide.",
+      "name": "fourier_and_pauli_coherent_contrast",
+      "ok": true
+    },
+    {
+      "detail": "exact single-copy bounds: Q(OA_+-)=3=Q_M (no coherent gap at n=1); Q(T(G_1))=1=Q_M; Q(T_trivial),Q(T_pauli) in {2,3} with Q_M=2 (coherent improvement <3>_4 open).",
+      "name": "single_copy_coherent_bounds_criterion",
+      "ok": true
+    },
+    {
+      "detail": "independently reproduced monomial asymptotic subrank 2^{2H_2(1/3)} for T_trivial and T_pauli and interval [2^{2H_2(1/3)},4]; exact improvement over the Wave-8 [sqrt(6),4] endpoint; upper bound 4 is the gauge/singleton-quantum value.",
+      "name": "asymptotic_tri_colored_interval",
+      "ok": true
+    },
+    {
+      "detail": "GL-invariant monotone quantities audited (cut ranks, rank/border rank, geometric rank, quantum/gauge spectral points) vs basis-dependent monomial and support-code obstructions, with explicit coherent counterexample.",
+      "name": "obstruction_audit_gl_vs_basis_dependent",
+      "ok": true
+    },
+    {
+      "detail": "8 open items preserved; no finite computation promoted to an asymptotic claim.",
+      "name": "open_ledger_preserved",
+      "ok": true
+    }
+  ],
+  "coherent_basis_invariance": {
+    "T_pauli": {
+      "base_profile": [
+        4,
+        4,
+        16,
+        4,
+        16,
+        4,
+        4
+      ],
+      "profile_after_H_on_party0": [
+        4,
+        4,
+        16,
+        4,
+        16,
+        4,
+        4
+      ],
+      "profile_preserved": true
+    },
+    "T_trivial": {
+      "base_profile": [
+        4,
+        4,
+        16,
+        4,
+        16,
+        4,
+        4
+      ],
+      "profile_after_H_on_party0": [
+        4,
+        4,
+        16,
+        4,
+        16,
+        4,
+        4
+      ],
+      "profile_preserved": true
+    }
+  },
+  "coherent_equivalence_and_counterexample": {
+    "A": [
+      [
+        "1",
+        "1"
+      ],
+      [
+        "1",
+        "2"
+      ]
+    ],
+    "A_determinant": "1",
+    "A_inverse": [
+      [
+        "2",
+        "-1"
+      ],
+      [
+        "-1",
+        "1"
+      ]
+    ],
+    "T_back_equals_unit2": true,
+    "T_entries": {
+      "[0, 0, 0]": "2",
+      "[0, 0, 1]": "3",
+      "[0, 1, 0]": "3",
+      "[0, 1, 1]": "5",
+      "[1, 0, 0]": "3",
+      "[1, 0, 1]": "5",
+      "[1, 1, 0]": "5",
+      "[1, 1, 1]": "9"
+    },
+    "T_full_support_all_nonzero": true,
+    "T_monomial_box_max_n1": {
+      "box_cap": 5000,
+      "boxes_examined": 2,
+      "cap_hit": false,
+      "exhaustive": true,
+      "max_r": 1,
+      "witness": {
+        "subsets": [
+          [
+            0
+          ],
+          [
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        "terms": [
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "T_support": 8,
+    "cut_profile_T": [
+      2,
+      2,
+      2
+    ],
+    "cut_profile_unit2": [
+      2,
+      2,
+      2
+    ],
+    "inverse_verified": true,
+    "min_cut_rank_T": 2,
+    "single_copy_Q_T_exact": 2,
+    "single_copy_Q_T_reason": "min cut rank 2 gives Q(T)<=2; exact restriction (A^{-1})^{x3} T = <2>_3 gives Q(T)>=2",
+    "strict_coherent_gap": true,
+    "unit2_monomial_box_max_n1": {
+      "box_cap": 5000,
+      "boxes_examined": 2,
+      "cap_hit": false,
+      "exhaustive": true,
+      "max_r": 2,
+      "witness": {
+        "subsets": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "terms": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ]
+      }
+    }
+  },
+  "command": "python3 -m experiments.round17_coherent.run_all",
+  "definitions": {
+    "Q": "single-copy subrank Q(T) = max r with <r>_k <= T using arbitrary local linear maps.",
+    "Q_M": "monomial/coordinate diagonal subrank Q_M(T) = max r with a coordinate box restriction: subsets of equal size r on each party whose inside support terms form a matching with distinct projections and nonzero coefficients (last leg rescaled to 1).",
+    "Q_M_tilde": "asymptotic monomial subrank Q_M~(T) = limsup_n Q_M(T^{x n})^{1/n} (basis-dependent, only monomial-invariant).",
+    "Q_tilde": "asymptotic subrank Q~(T) = lim_n Q(T^{x n})^{1/n} = sup_n Q(T^{x n})^{1/n} (supermultiplicative).",
+    "coherent_change": "arbitrary invertible local matrices B_i in GL(V_i); Q and Q~ are invariant under such changes, Q_M is not.",
+    "coherent_vs_monomial_theorem": "Q(T) = max_{B_i in GL(V_i)} Q_M((x_i B_i) T); equivalently every <r>_k restriction is a monomial box in a suitable coherent local basis (proof in notes.md Section 2).",
+    "rank_border_slice_quantum": "R(T) tensor rank; border rank; slice/partition rank; quantum functionals F^theta and gauge points are monotone under restriction and GL-invariant (cited CVZ/STR); their upper bounds cannot be evaded by coherent changes.",
+    "restriction": "S <= T iff S = (A_1 (x) ... (x) A_k) T with local C-linear maps A_i (invertible for local-GL equivalence).",
+    "tensor": "k-tensor T in V_1 (x) ... (x) V_k; for our four-party tensors V_i = C^4 (or C^2 for T(G_1)).",
+    "unit_tensor": "<r>_k = sum_{j=1}^r e_j^{(x)k}."
+  },
+  "endpoint_ledger": [
+    {
+      "interval": [
+        "2^{2H_2(1/3)}",
+        "4"
+      ],
+      "monomial_asymptotic": "2^{2H_2(1/3)}",
+      "object": "Q~(T_trivial), Q~(T_pauli)",
+      "single_copy_Q": "{2,3} (open; Q_M=2)"
+    },
+    {
+      "interval": [
+        "3",
+        "4"
+      ],
+      "monomial_asymptotic": ">=3 (exact value open)",
+      "object": "Q~(OA_plus), Q~(OA_minus)",
+      "single_copy_Q": "3 exact (Q_M=3)"
+    },
+    {
+      "interval": [
+        "2^{H_2(1/3)}",
+        "2"
+      ],
+      "monomial_asymptotic": "2^{H_2(1/3)}",
+      "object": "Q~(T(G_1))",
+      "single_copy_Q": "1 exact (Q_M=1)"
+    }
+  ],
+  "entropy_bounds": {
+    "all_ok": true,
+    "brackets": {
+      "2_2H2_one_third": [
+        "3571/1000",
+        "3572/1000"
+      ],
+      "2_H2_one_third": [
+        "1889/1000",
+        "1890/1000"
+      ],
+      "exact_cube_ratio_first": "27/4",
+      "exact_cube_ratio_second": "729/16"
+    },
+    "checks": {
+      "H2_one_third_cube_is_27_over_4": true,
+      "double_constant_gt_five_halves": true,
+      "double_constant_lt_four": true,
+      "double_lower_cube_3571": true,
+      "double_upper_cube_3572": true,
+      "lower_cube_1889": true,
+      "three_lt_double_constant": true,
+      "upper_cube_1890": true
+    },
+    "identity_2_2H2": "2^{2 H_2(1/3)} = 9/2^{4/3} = (729/16)^{1/3}",
+    "identity_2_H2": "2^{H_2(1/3)} = 3/2^{2/3} = (27/4)^{1/3}"
+  },
+  "fourier": {
+    "H4": [
+      [
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        -1,
+        1,
+        -1
+      ],
+      [
+        1,
+        1,
+        -1,
+        -1
+      ],
+      [
+        1,
+        -1,
+        -1,
+        1
+      ]
+    ],
+    "H4_squared_is_4I": true,
+    "T_pauli_fourier_coeff_counts": {
+      "-8": 16,
+      "8": 48
+    },
+    "T_pauli_fourier_support": 64,
+    "T_pauli_fourier_support_is_64": true,
+    "T_trivial_fourier_coeff_counts": {
+      "16": 16
+    },
+    "T_trivial_fourier_equals_16_permuted_itself": true,
+    "T_trivial_fourier_support": 16,
+    "party_permutation_C_D_A_B": [
+      2,
+      3,
+      0,
+      1
+    ]
+  },
+  "lane": "round17_coherent",
+  "obstruction_audit": {
+    "basis_dependent_obstructions": [
+      {
+        "dependence": "not GL-invariant; explicit dense counterexample has Q_M=1 in the standard basis while Q=2 (coherent basis change recovers Q_M=2)",
+        "name": "monomial/coordinate box maxima"
+      },
+      {
+        "dependence": "uses the standard support code; arbitrary complex-linear local maps are not covered and can change support/coefficients (e.g. H_4 maps T_trivial to a different sparse tensor and T_pauli to a support-64 tensor)",
+        "name": "coordinatewise F2-linear support-code quotient (Wave-8)"
+      }
+    ],
+    "conclusion": "support/combinatorial upper bounds are not invariant under coherent local changes and cannot bound Q~ directly; only GL-invariant monotone quantities (flattening ranks, ranks, quantum/gauge spectral points) give coherent upper bounds.  Monomial boxes give restriction lower bounds only.",
+    "gl_invariant_monotone_obstructions": [
+      {
+        "consequence": "invariant under invertible local maps and non-increasing under restriction; min cut rank 4 gives Q~<=4 and single-copy Q<=4",
+        "name": "cut/flattening ranks",
+        "value_on_T_pauli": [
+          4,
+          4,
+          16,
+          4,
+          16,
+          4,
+          4
+        ],
+        "value_on_T_trivial": [
+          4,
+          4,
+          16,
+          4,
+          16,
+          4,
+          4
+        ]
+      },
+      {
+        "name": "tensor rank and border rank",
+        "reason": "support 16 gives R<=16; crossing 2|2 flattening rank 16 gives R>=16 and border rank>=16; hence R=border rank=16 both",
+        "value": 16
+      },
+      {
+        "name": "geometric rank",
+        "reason": "codimension of the singleton slice kernel; T concise (rank 4)",
+        "value": 4
+      }
+    ]
+  },
+  "open_ledger": [
+    "exact Q~(T_trivial), Q~(T_pauli) inside [2^{2H_2(1/3)},4] (~[3.5716,4]) and whether they differ or equal 4",
+    "whether coherent local maps at some tensor power beat the monomial/tri-colored lower bound 2^{2H_2(1/3)}",
+    "single-copy Q(T_trivial), Q(T_pauli) in {2,3}: whether a coherent restriction <3>_4 exists",
+    "exact Q_M~ for OA_plus/OA_minus and whether coherent maps improve its [3,4] interval",
+    "whether the Pauli twist changes Q~ or any spectral-point value (non-GL pair, all constructive class-K points blind; exotic points open)",
+    "omega > 2 (kept symbolic; no unverified numerical lower bound used)",
+    "exotic universal spectral points (ALP26) with explicit values on these four tensors",
+    "exact Q~(K_4), Q~(T_rect), R~(U_3)>3, D4/Q8 exact rank, source Euclidean price P_E and CA bridge (carried as open)"
+  ],
+  "owner": "round17-coherent",
+  "parameters": {
+    "caps": {
+      "matrix_dim_max": 16,
+      "n1_box_enumeration_cap": 5000,
+      "note": "bounded exact enumerations certify finite facts only",
+      "tcs_dfs_node_cap": 60000
+    },
+    "exact_arithmetic": "int and fractions.Fraction; exact integer Hadamard/Fourier; no floats, RNG, clock or sibling imports",
+    "field": "Q for all finite certificates; asymptotic statements over C via cited CVZ/STR/VZ/Kleinberg theorems"
+  },
+  "partial_transpose": {
+    "T_pauli": {
+      "partial_transpose_rank": 16,
+      "rho_AB_rank": 4
+    },
+    "T_trivial": {
+      "partial_transpose_rank": 4,
+      "rho_AB_rank": 4
+    },
+    "ranks_differ": true
+  },
+  "prefix": "R17COHER-",
+  "round": 17,
+  "single_copy_bounds": {
+    "OA_plus": {
+      "Q_M": 3,
+      "Q_exact": 3,
+      "Q_lower": 3,
+      "Q_upper": 3,
+      "coherent_gap_possible": false,
+      "dims": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "profile": [
+        4,
+        16,
+        16,
+        4,
+        16,
+        4,
+        4
+      ],
+      "reason": "<3>_4 box certified; <4>_4 impossible by crossing cut rank 16 vs 4; hence Q=3=Q_M, so no coherent local basis change yields a monomial box of size >3."
+    },
+    "T_G1": {
+      "Q_M": 1,
+      "Q_exact": 1,
+      "Q_lower": 1,
+      "Q_upper": 1,
+      "coherent_gap_possible": false,
+      "dims": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "profile": [
+        2,
+        2,
+        4,
+        2,
+        4,
+        2,
+        2
+      ],
+      "reason": "dims 2; <2>_4 would force invertible local maps and crossing cut rank 2, contradicting profile rank 4; hence Q=1=Q_M."
+    },
+    "T_pauli": {
+      "Q_M": 2,
+      "Q_exact": null,
+      "Q_lower": 2,
+      "Q_upper": 3,
+      "coherent_gap_possible": true,
+      "dims": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "profile": [
+        4,
+        4,
+        16,
+        4,
+        16,
+        4,
+        4
+      ],
+      "reason": "same support/profiles and monomial box <2>_4 as T_trivial; the same <4>_4 cut-rank obstruction gives Q<=3; <3>_4 <= T open."
+    },
+    "T_trivial": {
+      "Q_M": 2,
+      "Q_exact": null,
+      "Q_lower": 2,
+      "Q_upper": 3,
+      "coherent_gap_possible": true,
+      "dims": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "profile": [
+        4,
+        4,
+        16,
+        4,
+        16,
+        4,
+        4
+      ],
+      "reason": "<2>_4 box gives Q>=2; <4>_4 is impossible because singleton flattening rank 4 would force all local maps invertible, making T equivalent to <4>_4 whose crossing cut rank is 4, contradicting rank 16; hence Q in {2,3}. Whether <3>_4 <= T is open."
+    }
+  },
+  "sources": {
+    "committed_lane_data_used_as_text_only": [
+      {
+        "lane": "experiments/round17_oa_subrank",
+        "used": "exact profiles of T_trivial/T_pauli/OA [4,4,16,4,16,4,4] and [4,16,16,4,16,4,4]; exact n=1/n=2 monomial box maxima (single copy 2/3, tensor squares 6/9); exact <6>_4 box in twisted squares; Fourier support 16 vs 64/256; balanced singleton Grams 4I_4; exhaustive n=2 box searches and open ledger."
+      },
+      {
+        "lane": "experiments/round17_fourparty_nonflat",
+        "used": "T_trivial and T_pauli non-LU/non-GL via exact partial-transpose ranks 4 vs 16; identical all-cuts-flat labelled profiles and exact rank 16; class-K blindness on the matched pair."
+      },
+      {
+        "lane": "experiments/round17_endpoint_exact / round17_interval_subrank",
+        "used": "Q(OA_plus)=Q(OA_minus)=3; prior interval [sqrt(6),4] for the twisted pair; endpoint and no-separator ledger."
+      }
+    ],
+    "novelty_scope": "No priority over Strassen, Kleinberg, Kleinberg-Sawin-Speyer, CVZ, VZ26 or the committed Round-17 lanes is claimed.  This lane contributes: the exact single-copy equivalence Q(T)=max_{local GL B} Q_M((x B_i)T); an explicit exact rational counterexample showing monomial box maxima are not invariant under coherent local changes; the exact bijection between monomial boxes of T(G) and tri-colored sum-free families (with the consequent independently reproduced asymptotic monomial subrank 2^{2H_2(1/3)} for T_trivial and T_pauli); exact n=1 coherent/monomial bounds and the honest open ledger.",
+    "primary": [
+      {
+        "authors": "Robert Kleinberg",
+        "key": "KLEINBERG16",
+        "title": "A nearly tight upper bound on tri-colored sum-free sets in characteristic 2",
+        "url": "https://arxiv.org/abs/1605.08416",
+        "used": "Definition of a tri-colored sum-free set in an abelian group H (ordered triples (a_i,b_i,c_i) with a_i+b_j+c_k=0 iff i=j=k); Theorem 1 (polynomial-method bound for perfectly matched sequences, p=2 specialization gives |S| <= 6*C(n,floor(n/3))); abstract and Section 3 lower bound: tri-colored sum-free sets in F_2^n of size > C(n,floor(n/3))*2^{-sqrt(16n/3)} for all sufficiently large n.  Hence the exponential growth rate in F_2^n is 2^{H_2(1/3)}.",
+        "version": "arXiv:1605.08416v1 (26 May 2016), math.CO"
+      },
+      {
+        "authors": "Robert Kleinberg, Will Sawin, David E. Speyer",
+        "journal": "Discrete Analysis 2018:12, DOI 10.19086/da.3734",
+        "key": "KSS18",
+        "title": "The Growth Rate of Tri-Colored Sum-Free Sets",
+        "url": "https://arxiv.org/abs/1607.00047",
+        "used": "Theorem 1 (upper bound 3*theta^n for C_q^n, theta = min_{rho>0}(1+rho+...+rho^{q-1})rho^{-(q-1)/3}, citing [5] Theorem 4.14); Theorem 2 / Theorem 13 (lower bound (theta-delta)^n for all large n, using Pebody's Theorem 4); at q=2, theta = min_{rho>0}(1+rho)rho^{-1/3} = 3/2^{2/3} = 2^{H_2(1/3)} (minimizer rho=1/2).",
+        "version": "arXiv:1607.00047v3 (6 Jul 2018); Discrete Analysis 2018:12"
+      },
+      {
+        "authors": "Matthias Christandl, Peter Vrana, Jeroen Zuiddam",
+        "journal": "J. Amer. Math. Soc. 36(1) (2023) 31-79, DOI 10.1090/jams/996",
+        "key": "CVZ18",
+        "title": "Universal points in the asymptotic spectrum of tensors",
+        "url": "https://arxiv.org/abs/1709.07851",
+        "used": "Proposition 1.6 (Q~=min_phi phi, R~=max_phi phi); Example 1.4 (gauge/flattening-rank points are universal spectral points); Remark 1.2 (degeneration/restriction monotonicity); Theorem 3.30 and Corollary 3.31 (singleton quantum functionals are universal spectral points); Corollary 5.7 (asymptotic slice rank equals the minimum over singleton quantum functionals).  Restriction preorder S <= T iff S=(x_i A_i)T used throughout.",
+        "version": "arXiv:1709.07851v3 (26 May 2018)"
+      },
+      {
+        "authors": "Volker Strassen",
+        "journal": "DOI 10.1515/crll.1988.384.102",
+        "key": "STR88",
+        "title": "The asymptotic spectrum of tensors",
+        "url": "https://doi.org/10.1515/crll.1988.384.102",
+        "used": "Theorem 3.8 (asymptotic spectrum extremal characterisation), Proposition 3.3, Eq. (3.10) (gauge points).",
+        "version": "J. Reine Angew. Math. 384 (1988) 102-152"
+      },
+      {
+        "authors": "J. Alman, B. Li, K. Pratt",
+        "key": "ALP26",
+        "title": "The edge of the asymptotic spectrum of tensors",
+        "url": "https://arxiv.org/abs/2604.01386",
+        "used": "abstract existence of exotic universal spectral points beyond grouped quantum functionals for higher-mode tensors; no explicit values on T_trivial/T_pauli/OA are used or claimed (open context only)",
+        "version": "arXiv:2604.01386v2 (27 Sep 2026, FOCS 2026)"
+      },
+      {
+        "authors": "Jeroen Zuiddam",
+        "key": "VZ26",
+        "title": "The asymptotic spectrum of tensors is connected",
+        "url": "https://arxiv.org/abs/2611.34664",
+        "used": "Theorem 1.1/3.1 (value set of universal spectral points is the closed interval [Q~,R~]); Theorem 1.9/6.8 (laminar upper quantum functionals are spectral points).",
+        "version": "arXiv:2611.34664v1 (25 Nov 2026)"
+      }
+    ]
+  },
+  "startup_web_search": {
+    "executed_before_edits": true,
+    "fetch_content_response_ids": [
+      "my0orxg44s8x14",
+      "my0os25g0dlpq6"
+    ],
+    "queries": [
+      "tri-colored sum-free sets asymptotic subrank tensor Kleinberg",
+      "asymptotic subrank tensor 2^{2 H(1/3)} tri-colored",
+      "Kleinberg bound tri-colored sum-free set tensor rank subrank",
+      "coherent subrank monomial diagonal subrank tensor basis change"
+    ],
+    "verification_note": "Abstract and HTML of arXiv:1605.08416v1 (Kleinberg, Theorem 1 and abstract lower bound), arXiv:1607.00047v3 (KSS Theorem 1/2/13 and theta), and arXiv:1709.07851 (CVZ) were fetched and checked; exact versions/URLs/theorem numbers recorded in sources.",
+    "web_search_response_ids": [
+      "my0oihgytjmg92"
+    ]
+  },
+  "summary": {
+    "all_checks_passed": true,
+    "check_count": 10,
+    "checks_passed": 10
+  },
+  "tcs_certificates": {
+    "committed_context": "Wave-8 exhaustive searches give Q_M(T(G_m)) = 1,2,2,6 for m=1,2,3,4 (nodes 3,13,57,247537 under a 10^6 cap); only the m=1,2 maxima are re-proved exhaustively here (m=2,n=1 and small TCS enumeration); the size-6 F_2^4 witness is re-certified exactly.",
+    "exact_small_maxima": {
+      "F_2": 1,
+      "F_2^2": 2,
+      "F_2^3_at_least": 2,
+      "F_2^4_at_least": 6
+    },
+    "searches": {
+      "m1_r2": {
+        "N": 2,
+        "cap_hit": false,
+        "exhaustive": true,
+        "m": 1,
+        "node_cap": 60000,
+        "nodes": 5,
+        "r": 2,
+        "solutions": 0,
+        "witness": null
+      },
+      "m2_r2": {
+        "N": 4,
+        "cap_hit": false,
+        "exhaustive": true,
+        "m": 2,
+        "node_cap": 60000,
+        "nodes": 65,
+        "r": 2,
+        "solutions": 48,
+        "witness": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            2,
+            3
+          ]
+        ]
+      },
+      "m2_r3": {
+        "N": 4,
+        "cap_hit": false,
+        "exhaustive": true,
+        "m": 2,
+        "node_cap": 60000,
+        "nodes": 65,
+        "r": 3,
+        "solutions": 0,
+        "witness": null
+      },
+      "m3_r2": {
+        "N": 8,
+        "cap_hit": false,
+        "exhaustive": true,
+        "m": 3,
+        "node_cap": 60000,
+        "nodes": 1409,
+        "r": 2,
+        "solutions": 1344,
+        "witness": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            2,
+            3
+          ]
+        ]
+      }
+    },
+    "witness_F2_4_size6": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        6,
+        7
+      ],
+      [
+        2,
+        9,
+        11
+      ],
+      [
+        4,
+        14,
+        10
+      ],
+      [
+        8,
+        13,
+        5
+      ],
+      [
+        15,
+        12,
+        3
+      ]
+    ],
+    "witness_F2_4_verification": {
+      "certified": true,
+      "distinct_projections": true,
+      "no_off_diagonal_target_sum": true,
+      "r": 6,
+      "valid_shape_a_plus_b_eq_c": true
+    }
+  },
+  "tensor_catalog": {
+    "OA_plus": {
+      "definition": "sum_{i,j in F_4} |i,j,i+j,i+omega j>",
+      "dims": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "profile": [
+        4,
+        16,
+        16,
+        4,
+        16,
+        4,
+        4
+      ],
+      "support": 16
+    },
+    "T_G1": {
+      "definition": "sum_{a,b in F_2} |a,b,a^b,a^b>",
+      "dims": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "profile": [
+        2,
+        2,
+        4,
+        2,
+        4,
+        2,
+        2
+      ],
+      "support": 4
+    },
+    "T_pauli": {
+      "coeff_counts": {
+        "-1": 4,
+        "1": 12
+      },
+      "definition": "sum_{a,b in F_2^2} (-1)^{a1 b2} |a,b,a^b,a^b>",
+      "dims": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "profile": [
+        4,
+        4,
+        16,
+        4,
+        16,
+        4,
+        4
+      ],
+      "support": 16
+    },
+    "T_trivial": {
+      "coeff_counts": {
+        "1": 16
+      },
+      "definition": "sum_{a,b in F_2^2} |a,b,a^b,a^b>",
+      "dims": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "profile": [
+        4,
+        4,
+        16,
+        4,
+        16,
+        4,
+        4
+      ],
+      "support": 16
+    },
+    "tensor_power_conventions": "T_trivial^{x n} labels party values by the n-tuple in (F_2^2)^n = F_2^{2n}; its support is {(A,B,A^B,A^B)} with integer bitwise xor; T_trivial^{x 2} support verified in wave-8.  T_pauli^{x n} has identical support with coefficients product of +-1 phases."
+  },
+  "test_command": "python3 -m pytest -q tests/test_round17_coherent.py"
+}

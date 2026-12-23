@@ -1,0 +1,1129 @@
+{
+  "checks": [
+    {
+      "data": {
+        "novelty_scope": "No priority over CVZ/BCFLN/VZ26/SDW/ALP/Strassen is claimed. External: the quantum functionals, E^theta >= E_theta, the lamination/coincidence results, the S_p/Q_gamma separations, the determinant bound and Proposition A.1, VZ26's weight-regularisation theorem, SDW's zeta^theta = F^theta and ALP's Proposition 8.15.  Original here: the deficit formalism and its equivalences (Section 4), the test-class reduction to T_theta-decomposability (Section 3/4), the abstract toy-semiring no-go (Section 5), the exact bracket 0 < Delta_1(Q_{12/13}) = 50/13 - log_2 13 < 1/5, and the exact Pinsker-type certificate that the determinant bound only yields 2n - o(n) (Section 8).",
+        "primary_sources": [
+          {
+            "citation": "M. Christandl, P. Vrana, J. Zuiddam, Universal points in the asymptotic spectrum of tensors, arXiv:1709.07851v3 (26 May 2018); J. Amer. Math. Soc. 36(1) (2023) 31-79, DOI 10.1090/jams/996",
+            "key": "CVZ",
+            "url": "https://arxiv.org/abs/1709.07851",
+            "used": [
+              "Definition 3.3 / Definition 3.14 (upper quantum functional E^theta; laminar support)",
+              "Theorem 3.19 (lower E_theta: superadditivity under tensor product (iii), degeneration monotonicity (iv), flattening-rank bound (v))",
+              "Theorem 3.24 (E^theta >= E_theta for every theta)",
+              "Theorem 3.30 and Corollary 3.31 (singleton coincidence and universal spectral point)",
+              "Example 3.18 (E_theta(<r>_k) = log_2 r)"
+            ],
+            "version": "1709.07851v3"
+          },
+          {
+            "citation": "A. Botero, M. Christandl, T. C. Fraser, I. Leigh, H. Nieuwboer, On quantum functionals for higher-order tensors, arXiv:2604.18283v2 (18 Sep 2026)",
+            "key": "BCFLN",
+            "url": "https://arxiv.org/abs/2604.18283",
+            "used": [
+              "Lemma 2.17 (E_theta(psi) = max over the projective SL-orbit closure = max over the GL-orbit closure of H_theta)",
+              "Proposition 3.2 (E^theta <= M^theta for laminar theta)",
+              "footnote 10 (E_theta <= M^theta for every theta)",
+              "Theorem 3.1 (theta in P_lam^k \\ P_s^k: F_theta(psi) < F^theta(psi) for some psi)",
+              "Corollary 3.5 (uniform one-body marginals imply cap(psi) = ||psi||)",
+              "Proposition 3.8 (the S_p separation)",
+              "Lemma 3.9 (determinant bound det rho_b <= |det D|^2/||T||^{2d})",
+              "Corollary 3.10 and Proposition A.1 + Eq. (A.2) (determinant-constrained maximum entropy S_k(c))",
+              "Theorem 3.14 (for k >= 4, theta in P^k \\ P_s^k: F_theta is not a universal spectral point)",
+              "Definition 4.1 and Proposition 4.3 (T_lq and the anchored spectral point extension)",
+              "Theorem 4.24 and Corollary 4.25 (W_4 in T_lq^4)",
+              "Appendix B (Q_gamma: E_AB(Q_gamma) = H_{AB|CD}(Q_gamma) for gamma in [3/4,1])",
+              "Claim D.3 (non-laminar upper functionals not normalised on U_2^4)"
+            ],
+            "version": "2604.18283v2"
+          },
+          {
+            "citation": "J. Zuiddam, The asymptotic spectrum of tensors is connected, arXiv:2611.34664v1 (25 Nov 2026)",
+            "key": "VZ26",
+            "url": "https://arxiv.org/abs/2611.34664",
+            "used": [
+              "Section 1 (R~ and Q~ are not multiplicative; <2,2,2> = <2,1,1> (x) <1,2,1> (x) <1,1,2>)",
+              "Definition 2.1 (A-decomposable Strassen semiring)",
+              "Definition 2.2 (A-good weight: multiplicative, w(m) = m, subadditive bound)",
+              "Definition 2.3 and Theorem 2.4 (i)-(vi) (F_w is a spectral point and the unique one agreeing with w on A)",
+              "Lemma 2.5(iv) (multiplicativity of Q_w/R_w needs w(ab) = w(a)w(b))",
+              "Lemma 2.6 (F_w = lim Q_w(s^n)^{1/n} = lim R_w(s^n)^{1/n})",
+              "Theorem 1.1 / 3.1 (path-connectedness; value interval [Q~(T), R~(T)])",
+              "Theorem 1.9 / 6.8 (non-crossing upper quantum functionals are spectral points; F^theta is the largest spectral point <= prod_b R_b^{theta(b)})"
+            ],
+            "version": "2611.34664v1"
+          },
+          {
+            "citation": "K. Sakabe, M. L. Dogan, M. Walter, Strassen's support functionals coincide with the quantum functionals, arXiv:2601.21553v2 (2 Oct 2026), FOCS 2026",
+            "key": "SDW26",
+            "url": "https://arxiv.org/abs/2601.21553",
+            "used": [
+              "Theorem 1.1 (zeta^theta = F^theta for complex tensors)"
+            ],
+            "version": "2601.21553v2"
+          },
+          {
+            "citation": "J. Alman, B. Li, K. Pratt, The edge of the asymptotic spectrum of tensors, arXiv:2604.01386v2 (27 Sep 2026), FOCS 2026",
+            "key": "ALP26",
+            "url": "https://arxiv.org/abs/2604.01386",
+            "used": [
+              "Section 8.5 (Strassen's lower support functional zeta_theta: normalised, monotone, superadditive, supermultiplicative, zeta_theta <= zeta^theta, equality on oblique tensors)",
+              "Corollary 8.7 (edge upper support functionals zeta^theta are universal spectral points and uniquely determined by gamma)",
+              "Corollary 8.8 (zeta^{(rho,1-rho,0)}(T) = sum_u n_u^rho m_u^{1-rho} from the Harder-Narasimhan filtration)",
+              "Corollary 8.9 (zeta^theta(T) = sup{zeta^theta(<E,H,L>)^{1/n}})",
+              "Proposition 8.15 (the regularised lower support functional zeta~_theta = lim_n zeta_theta(T^{x n})^{1/n} equals zeta^theta on every edge Theta(kappa) of the 3-mode triangle)",
+              "Conjecture 8.14 (zeta_theta = zeta^theta on edges: open)"
+            ],
+            "version": "2604.01386v2"
+          },
+          {
+            "citation": "V. Strassen, The asymptotic spectrum of tensors, J. Reine Angew. Math. 384 (1988) 102-152",
+            "key": "STR88",
+            "url": "https://doi.org/10.1515/crll.1988.384.102",
+            "used": [
+              "Proposition 3.3 (extension of subsemiring spectral points)",
+              "Corollaries 6.6-6.8 (log-star-convexity; [4,2^omega] interval)"
+            ],
+            "version": "Crelle 384 (1988)"
+          },
+          {
+            "citation": "V. Strassen, Degeneration and complexity of bilinear maps: some asymptotic spectra, J. Reine Angew. Math. 413 (1991) 127-180",
+            "key": "STR91",
+            "url": "https://doi.org/10.1515/crll.1991.413.127",
+            "used": [
+              "support functionals zeta^theta (upper) and zeta_theta (lower); zeta_theta <= zeta^theta; equality on oblique tensors (quoted through ALP26 Section 8.5)"
+            ],
+            "version": "Crelle 413 (1991)"
+          }
+        ],
+        "startup_web_search": {
+          "followup_fetch_response_ids": {
+            "ALP_abs": "my0haz3f35knpe",
+            "ALP_html": "my0hb32wtt9ghi",
+            "BCFLN_abs": "my0h7p2ppehnc8",
+            "BCFLN_html": "my0h7tcwhmbbve",
+            "SDW_abs": "my0hayzr43ats8",
+            "VZ26_abs": "my0h7ov8agwzxz",
+            "VZ26_html": "my0h8fuhbqhdv9"
+          },
+          "main_response_id": "my0h7lpuwqz06f",
+          "performed_before_any_edit": true,
+          "provider": "openai",
+          "queries": [
+            "Christandl Vrana Zuiddam universal points asymptotic spectrum tensors quantum functional lower E_theta regularized",
+            "quantum functionals higher-order tensors non-crossing theta spectral point laminar",
+            "Strassen support functionals coincide with quantum functionals",
+            "Fekete lemma regularized monotone supermultiplicative functional spectral point asymptotic spectrum tensors"
+          ]
+        }
+      },
+      "name": "sources_and_status",
+      "ok": true
+    },
+    {
+      "data": {
+        "axioms": [
+          {
+            "name": "well_defined",
+            "proof": "a_n = E_theta(T^{x n}) is superadditive (CVZ Thm 3.19(iii)) and bounded above by n*M^theta(T) (BCFLN footnote 10, flattening ranks multiply under (x))",
+            "statement": "R_theta(T) = sup_n (1/n) E_theta(T^{x n}) exists as a Fekete limit"
+          },
+          {
+            "name": "restriction_monotone",
+            "proof": "E_theta is degeneration monotone (CVZ Thm 3.19(iv)) and restriction is a degeneration",
+            "statement": "S <= T implies R_theta(S) <= R_theta(T)"
+          },
+          {
+            "name": "normalised",
+            "proof": "E_theta(<r>_k) = log_2 r (CVZ Example 3.18) and M^theta(<r>_k) = r",
+            "statement": "F~_theta(<r>_k) = r"
+          },
+          {
+            "name": "supermultiplicative",
+            "proof": "E_theta(S^{x n} (x) T^{x n}) >= E_theta(S^{x n}) + E_theta(T^{x n}) (product of orbit-closure maximisers lies in the orbit closure of the tensor product; reduced states of a tensor product are tensor products)",
+            "statement": "F~_theta(S (x) T) >= F~_theta(S) F~_theta(T)"
+          },
+          {
+            "name": "superadditive",
+            "proof": "E_theta(A (+) B) >= log_2(2^{E_theta(A)} + 2^{E_theta(B)}): block-diagonal local maps with independent block scalings give phi_A (+) phi_B in the orbit closure of A (+) B, rho_b is the block-diagonal mixture with free weight p, and max_p [p E_A + (1-p) E_B + h_2(p)] = log_2(2^{E_A}+2^{E_B}); then (A(+)B)^{x n} >= A^{x n} (+) B^{x n}",
+            "statement": "F~_theta(A (+) B) >= F~_theta(A) + F~_theta(B)"
+          },
+          {
+            "name": "power_homogeneous",
+            "proof": "Fekete applied to the subadditive sequence q -> E_theta(T^{x m q})",
+            "statement": "R_theta(T^{x m}) = m R_theta(T), F~_theta(T^{x m}) = F~_theta(T)^m"
+          },
+          {
+            "name": "sandwich",
+            "proof": "term n=1; E_theta <= M^theta (BCFLN footnote 10) with M^theta multiplicative; for laminar theta E_theta <= E^theta (CVZ Thm 3.24) with E^theta additive under (x) (VZ26 Thm 6.8 / Thm 1.9)",
+            "statement": "F_theta <= F~_theta <= M^theta and, for laminar theta, F~_theta <= F^theta"
+          },
+          {
+            "name": "open_axioms",
+            "proof": "Strassen's axioms; all other axioms are listed above",
+            "statement": "F~_theta is a universal spectral point iff it is multiplicative under (x) and additive under (+)"
+          }
+        ],
+        "equivalences": [
+          "F~_theta is a spectral point  <=>  F~_theta(S (x) T) = F~_theta(S) F~_theta(T) for all S,T and F~_theta(A (+) B) = F~_theta(A) + F~_theta(B) for all A,B",
+          "F~_theta = F^theta  <=>  Delta_n(T) = o(n) for every T (Delta_n(T) := n E^theta(T) - E_theta(T^{x n}))",
+          "F~_theta = F^theta on T_theta = {T : F_theta(T) = F^theta(T)} for every laminar theta",
+          "F~_theta = F^theta  <=>  Psi_theta = F^theta, where Psi_theta(T) := sup{F^theta(a)^{1/n} : a in T_theta, a <= T^{x n}} is the T_theta test-class quantity"
+        ],
+        "k3_all_bipartitions_are_singleton": true,
+        "k3_canonical_masks": [
+          1,
+          3,
+          5
+        ],
+        "k3_party_masks": [
+          1,
+          5,
+          3
+        ],
+        "k4_canonical_masks": [
+          1,
+          3,
+          5,
+          7,
+          9,
+          11,
+          13
+        ],
+        "k4_laminar_pair_tests": {
+          "1_7": true,
+          "3_1": true,
+          "3_5": false,
+          "3_7": true,
+          "3_9": false,
+          "5_13": true,
+          "5_9": false
+        },
+        "k4_max_laminar_non_singleton_multiplicity": 1,
+        "k4_non_singleton_masks": [
+          3,
+          5,
+          9
+        ],
+        "k4_singleton_masks": [
+          1,
+          7,
+          11,
+          13
+        ],
+        "nonflat_superadditivity_k3": {
+          "M_a1": "2 = sqrt(1*4)",
+          "M_a1_checks": true,
+          "M_a2": "4 = sqrt(4*4)",
+          "M_a2_checks": true,
+          "M_sum_above_6": true,
+          "M_sum_below_7": true,
+          "M_sum_squared": 40,
+          "k": 3,
+          "k3_exact_value": "6: for k=3 every bipartition is singleton-vs-rest, so F_theta = F^theta is a spectral point (CVZ Thm 3.30/Cor 3.31) and is additive",
+          "profile_a1": [
+            1,
+            4,
+            4
+          ],
+          "profile_a2": [
+            4,
+            1,
+            4
+          ],
+          "profile_direct_sum": [
+            5,
+            5,
+            8
+          ],
+          "superadditivity_bound": "F_theta(a1) + F_theta(a2) = 2 + 4 = 6",
+          "theta": "delta_mask1/2 + delta_mask5/2"
+        },
+        "normalisation": {
+          "r=1": {
+            "M_delta3_equals_r": true,
+            "M_mix_equals_r": true,
+            "all_cuts_flat": true,
+            "balanced": true,
+            "profile": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          "r=2": {
+            "M_delta3_equals_r": true,
+            "M_mix_equals_r": true,
+            "all_cuts_flat": true,
+            "balanced": true,
+            "profile": [
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2
+            ]
+          },
+          "r=3": {
+            "M_delta3_equals_r": true,
+            "M_mix_equals_r": true,
+            "all_cuts_flat": true,
+            "balanced": true,
+            "profile": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ]
+          }
+        },
+        "power_homogeneity": {
+          "M_A": 4,
+          "M_A_sq": 16,
+          "profile_A": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "profile_A_sq": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "profile_components_multiply": true,
+          "squared_equals_value_of_square": true
+        },
+        "superadditivity": {
+          "M_theta_additive": true,
+          "direct_sum_all_cuts_flat": true,
+          "profile_U2": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "profile_U3": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "profile_components_add": true,
+          "profile_direct_sum": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "value_2_plus_3": 5
+        },
+        "supermultiplicativity": {
+          "M_theta_multiplicative": true,
+          "profile_A": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "profile_AtensorB": [
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8
+          ],
+          "profile_B": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "profile_components_multiply": true
+        }
+      },
+      "name": "axiom_package_reduction",
+      "ok": true
+    },
+    {
+      "data": {
+        "Q_12_13": {
+          "H_bracket_9_5_19_10": true,
+          "balanced": true,
+          "c_below_uniform": true,
+          "c_det_bound": "64/28561",
+          "not_in_T_delta3": true,
+          "optimizer_saturates": true,
+          "profile": [
+            2,
+            4,
+            4,
+            2,
+            4,
+            2,
+            2
+          ],
+          "rank_entrywise_square": 4,
+          "rho_mask3": [
+            "4/13",
+            "4/13",
+            "4/13",
+            "1/13"
+          ],
+          "two_to_entropy_power": [
+            302875106592253,
+            16777216,
+            13
+          ]
+        },
+        "S_1_5": {
+          "H_bracket_17_10_9_5": true,
+          "balanced": true,
+          "c_below_uniform": true,
+          "c_det_bound": "1/625",
+          "choi_matrix": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "choi_obstruction_ranks_n123": [
+            2,
+            4,
+            8
+          ],
+          "det_entrywise_square_of_choi_matrix": -15,
+          "is_choi_tensor": true,
+          "not_in_T_delta3": true,
+          "profile": [
+            2,
+            4,
+            2,
+            2,
+            4,
+            2,
+            2
+          ],
+          "rank_entrywise_square_of_choi_matrix": 2,
+          "rho_mask3": [
+            "2/5",
+            "2/5",
+            "1/10",
+            "1/10"
+          ],
+          "two_to_entropy_power": [
+            9765625,
+            64,
+            10
+          ]
+        },
+        "Theta_lam_cannot_put_two_non_singletons": "masks 3,5,9 pairwise cross, so a laminar theta puts positive mass on at most one of them",
+        "W4": {
+          "F_delta3_equals_2": true,
+          "H_mask1_lt_1": true,
+          "H_mask3_equals_1": true,
+          "flat_masks": [
+            3,
+            5,
+            9
+          ],
+          "in_T_lq_by_BCFLN_Thm424": true,
+          "note": "W_4 lies in T_lq^4 (BCFLN Thm 4.24, Cor 4.25), hence in T_theta for every laminar theta; for theta = (delta_1 + delta_3)/2 the value is (H(3/4,1/4) + 1)/2 < 1 and equals F^theta by Thm 4.24",
+          "profile": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "rho_mask1": [
+            "3/4",
+            "1/4"
+          ],
+          "rho_mask3": [
+            "1/2",
+            "1/2"
+          ]
+        },
+        "closure_certificates": {
+          "AdirectsumB_all_cuts_flat": true,
+          "AtensorB_all_cuts_flat": true,
+          "M_theta_direct_sum_equals_sum": true,
+          "M_theta_tensor_product_equals_product": true,
+          "direct_sum_profile_adds": true,
+          "profile_AdirectsumB": [
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6
+          ],
+          "profile_AtensorB": [
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8
+          ],
+          "tensor_product_profile_multiplies": true
+        },
+        "closure_proof": "F^theta multiplicative and additive (VZ26 Thm 6.8 / Thm 1.9), F_theta supermultiplicative and superadditive with F_theta <= F^theta; so A,B in T_theta forces equality for A (x) B and A (+) B; <r>_k in T_theta since F_theta(<r>_k) = r = F^theta(<r>_k)",
+        "definition": "T_theta = {T : F_theta(T) = F^theta(T)} for laminar theta; a unital sub-semiring of the tensor semiring",
+        "flat_tensors_in_T_theta": {
+          "A_flat": true,
+          "B_flat": true,
+          "profile_A": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "profile_B": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "why": "for all-cuts-flat T, E_theta(T) = M^theta(T) for every theta (identity filter attains the rank bound) and E^theta(T) = M^theta(T) for laminar theta (BCFLN Prop 3.2 upper bound plus E^theta >= E_theta); hence F_theta(T) = F~_theta(T) = F^theta(T) = M^theta(T)"
+        },
+        "theta_is_laminar_mix13": true,
+        "theta_is_laminar_uniform_k4": false
+      },
+      "name": "theta_robust_subsemiring",
+      "ok": true
+    },
+    {
+      "data": {
+        "Q_12_13": {
+          "Delta_1_exact": "50/13 - log_2 13",
+          "Delta_1_lt_one_fifth": true,
+          "Delta_1_positive": true,
+          "E_theta_exact": "log_2 13 - 24/13 = H_{AB|CD}(Q)",
+          "E_theta_power_two": "13 / 2^{24/13}",
+          "E_upper_exact": "2 = log_2 4 (F^theta = flattening rank 4)",
+          "F_theta_lt_4": true,
+          "epsilon_bracket": "0 <= epsilon_theta(Q) <= 50/13 - log_2 13 < 1/5",
+          "two_to_entropy_power": [
+            302875106592253,
+            16777216,
+            13
+          ]
+        },
+        "S_1_5": {
+          "Delta_1_bracket": "0 < Delta_1(S) < 3/10",
+          "E_theta_bracket": "17/10 < H_{AB|CD}(S) <= E_theta(S) < 2",
+          "E_upper_exact": "2 = log_2 4",
+          "epsilon_bracket": "0 <= epsilon_theta(S) < 3/10",
+          "strictness_source": "no flat AB|CD marginal in the local orbit closure of S (rank of the entrywise square of the flattening is 2), so the maximum of H(.) over the compact orbit closure is attained at a non-flat state and is < log_2 4",
+          "two_to_entropy_power": [
+            9765625,
+            64,
+            10
+          ]
+        },
+        "additivity_equivalence": "F~_theta(A (+) B) = F~_theta(A) + F~_theta(B)  <=>  R_theta(A (+) B) = R_theta(A) + R_theta(B); the inequality >= holds automatically (R_theta(A(+)B) >= log_2(2^{R_theta(A)} + 2^{R_theta(B)}))",
+        "definitions": {
+          "Delta_n(T)": "n E^theta(T) - E_theta(T^{x n}) >= 0",
+          "F~_theta_equals_F^theta": "epsilon_theta(T) = 0  <=>  Delta_n(T) = o(n)",
+          "bounds": "0 <= epsilon_theta(T) <= Delta_1(T) (Delta_n is subadditive in n)",
+          "epsilon_theta(T)": "E^theta(T) - R_theta(T) = inf_n Delta_n(T)/n"
+        },
+        "multiplicativity_equivalence": "F~_theta(S (x) T) = F~_theta(S) F~_theta(T)  <=>  epsilon_theta(S (x) T) = epsilon_theta(S) + epsilon_theta(T); the inequality <= holds automatically (supermultiplicativity of F~_theta)",
+        "on_T_theta": {
+          "Delta_1": "0",
+          "certificate": true,
+          "epsilon": "0",
+          "value": "F~_theta = F_theta = F^theta = M^theta"
+        },
+        "open_choice": "for Q_{12/13} and S_{1/5} the bracket [0, Delta_1] is not decided: epsilon_theta(T) = 0 (F~_theta = F^theta) and epsilon_theta(T) = Delta_1(T) (F~_theta = F_theta) are both consistent with every committed bound",
+        "subadditivity_proof": "Delta_{m+n} = (m+n) E^theta(T) - E_theta(T^{x(m+n)}); E^theta(T^{x(m+n)}) = (m+n) E^theta(T) (VZ26 Thm 6.8) and E_theta(T^{x(m+n)}) >= E_theta(T^{x m}) + E_theta(T^{x n}); therefore Delta_{m+n} <= Delta_m + Delta_n, so Delta_n <= n Delta_1 and epsilon_theta = inf_n Delta_n/n <= Delta_1"
+      },
+      "name": "deficit_formalism",
+      "ok": true
+    },
+    {
+      "data": {
+        "additivity_failure": {
+          "F_w(s)+F_w(t)": 3,
+          "F_w(s+t)_upper_bound": 4,
+          "conclusion": "F_w(s+t) > 7/2 > 3 = F_w(s) + F_w(t); the symbolic bounds give 7/2 < F_w(s+t) <= 4 and F_w(s+t) = 4 exactly (dominant types k = n/2)",
+          "fails": true,
+          "w_sum_12_times_2_pow12_gt_7_pow12": true,
+          "w_sum_power_at_n12": 11233873,
+          "w_sum_power_le_4_pow_n_checked_up_to_n8": true
+        },
+        "axioms_of_the_tensor_case": {
+          "sandwich_w_le_Fw_le_v": true,
+          "v_multiplicative_grid": true,
+          "v_normalised": true,
+          "w(m)=m_for_integers": true,
+          "w_le_v_pointwise_grid": true,
+          "w_normalised_w(1)=1": true,
+          "w_superadditive": true,
+          "w_supermultiplicative_grid_a_b_le_5": true
+        },
+        "monomial_Fw": {
+          "(0,1)": {
+            "F_w": 1,
+            "w_power_identity_up_to_n6": true
+          },
+          "(1,0)": {
+            "F_w": 2,
+            "w_power_identity_up_to_n6": true
+          },
+          "(1,1)": {
+            "F_w": 4,
+            "w_power_identity_up_to_n6": true
+          },
+          "(2,1)": {
+            "F_w": 8,
+            "w_power_identity_up_to_n6": true
+          }
+        },
+        "multiplicativity_failure": {
+          "F_w(s)": 2,
+          "F_w(st)": 4,
+          "F_w(t)": 1,
+          "fails": true,
+          "product": 2
+        },
+        "one_generator_toy": {
+          "F_w1(s)": "2^{3/2}",
+          "multiplicative_and_additive": true,
+          "power_identity": true,
+          "supermultiplicative": true,
+          "w1(s^n)": "2^{n + floor(n/2)}",
+          "why": "Fekete: b_n = log_2 w_1(s^n) superadditive gives F_{w_1}(s^m) = F_{w_1}(s)^m, and F_{w_1} is linear on the one-generator semiring"
+        },
+        "semiring": "N[s, t] (monomials s^a t^b are (x)-powers, + is (+) )",
+        "verdict": "The axiom package (monotone, normalised, supermultiplicative, superadditive, sandwiched by a multiplicative monotone upper bound) does not imply multiplicativity or additivity of the regularisation, and does not imply their failure either.  No abstract argument can settle OPEN-1; the proof must use tensor-specific structure (T_theta-decomposability / the test-class density).",
+        "weights": {
+          "extension": "additive on formal sums",
+          "v(s^a t^b)": "2^{a + b}",
+          "w(s^a t^b)": "2^{a + min(a,b)}"
+        }
+      },
+      "name": "toy_no_go",
+      "ok": true
+    },
+    {
+      "data": {
+        "ALP_Prop_8_15": {
+          "Conjecture_8_14_open": "zeta_theta = zeta^theta on edges for all tensors is still conjectural",
+          "consequence": "no new universal spectral point arises from regularising the 3-mode edge lower support functional",
+          "proof_mechanism": "zeta_theta <= zeta^theta gives <=; for >= one uses that the test class of matrix multiplication tensors <E,H,L> is oblique, so zeta_theta = zeta^theta there, and that sup over restrictions to <E,H,L> characterises xi_gamma = zeta^theta (ALP Cor 8.9)",
+          "statement": "ALP26 Proposition 8.15: for theta on an edge Theta(kappa) of the 3-mode triangle, the regularised lower support functional zeta~_theta = lim_n zeta_theta(T^{x n})^{1/n} exists and equals zeta^theta"
+        },
+        "chain": "zeta_theta <= zeta^theta = F^theta; F_theta <= F~_theta <= F^theta; both lower objects are monotone, normalised, superadditive, supermultiplicative and bounded by the same existing spectral point",
+        "edge_mask_data": {
+          "M_theta_checks": true,
+          "M_theta_value": "2 = sqrt(1*4)",
+          "edge_theta_laminar": true,
+          "edge_theta_masks": [
+            1,
+            5
+          ],
+          "flat_probe_all_cuts_flat": true,
+          "flat_probe_profile": [
+            1,
+            4,
+            4
+          ],
+          "k3_canonical_masks": [
+            1,
+            3,
+            5
+          ],
+          "party_masks": {
+            "0": 1,
+            "1": 5,
+            "2": 3
+          }
+        },
+        "settled_cases_no_new_point": [
+          "k = 3: P_s^3 = P_lam^3 = P^3 and F_theta = F^theta for all theta, so F~_theta = F_theta = F^theta (CVZ Thm 3.30/Cor 3.31); the regularisation is the identity and creates no new spectral point",
+          "theta singleton-supported, any k >= 3: same",
+          "T_theta (theta-robust tensors): F~_theta = F_theta = F^theta",
+          "all-cuts-flat tensors: F_theta = F~_theta = F^theta = M^theta",
+          "3-mode edge lower support functional: zeta~_theta = zeta^theta = F^theta (ALP Prop 8.15)"
+        ],
+        "strassen_lower_support_functional": {
+          "definition": "zeta_theta(T) = max over bases of U,V,W of 2^{H_theta(max supp T)} (STR91; ALP26 Sec. 8.5)",
+          "properties": [
+            "normalised",
+            "restriction monotone",
+            "superadditive",
+            "supermultiplicative",
+            "zeta_theta <= zeta^theta",
+            "zeta_theta = zeta^theta on oblique tensors"
+          ],
+          "source": "ALP26 Section 8.5 (quoting STR91)"
+        },
+        "transposition_to_F_tilde": "the same proof pattern for F~_theta requires a test class C with F_theta = F^theta on C and F^theta(T) = sup_n sup_{a in C, a <= T^{x n}} F^theta(a)^{1/n}.  The natural class is T_theta; the resulting statement is exactly the test-class density (star), equivalent to T_theta-decomposability of the tensor semiring in the sense of VZ26 Def 2.1.  Unlike the matrix-multiplication test class, T_theta restrictions need not exist at maximal flattening rank (the Choi obstruction forbids full-rank flatness at every tensor power), so the ALP argument does not transfer directly.",
+        "upper_support_functional": {
+          "consequence": "for non-crossing (laminar) theta, zeta^theta = F^theta is a universal spectral point (VZ26 Thm 1.9 / Thm 6.8) and is the largest spectral point <= prod_b R_b^{theta(b)}",
+          "theorem": "zeta^theta = F^theta for complex tensors (SDW26 Thm 1.1)"
+        },
+        "verdict": "No new universal spectral point results in any settled case; for k >= 4 and non-singleton laminar theta both regularisations (zeta~_theta and F~_theta) remain open; the question is reduced to the test-class density (star) / T_theta-decomposability, and the toy no-go shows the axioms alone do not decide it."
+      },
+      "name": "support_functionals_relation",
+      "ok": true
+    },
+    {
+      "data": {
+        "local_unitary_invariance_certificate": {
+          "H2_squares_to_identity": true,
+          "H2_unitary_over_Qsqrt2i": true,
+          "SWAP_unitary_over_Qi": true,
+          "conclusion": "exact local-unitary invariance of every cut Gram spectrum over Q(sqrt(2), i): B(T) and every F_theta, F~_theta, F^theta, zeta_theta, zeta~_theta are invariant, so the D4/Q8 pair (mutually locally equivalent via R17SPEC3-08) is blind",
+          "cut_gram_similarity_under_H4": {
+            "Q_12_13": {
+              "all_hold": true,
+              "masks": [
+                1,
+                3,
+                5,
+                7,
+                9,
+                11,
+                13
+              ]
+            },
+            "S_1_5": {
+              "all_hold": true,
+              "masks": [
+                1,
+                3,
+                5,
+                7,
+                9,
+                11,
+                13
+              ]
+            },
+            "U_2^4": {
+              "all_hold": true,
+              "masks": [
+                1,
+                3,
+                5,
+                7,
+                9,
+                11,
+                13
+              ]
+            },
+            "W_4": {
+              "all_hold": true,
+              "masks": [
+                1,
+                3,
+                5,
+                7,
+                9,
+                11,
+                13
+              ]
+            }
+          }
+        },
+        "n_pairs": 6,
+        "pairs": {
+          "D4_vs_Q8": {
+            "all_cuts_flat": false,
+            "balanced": true,
+            "blind_reason": "D4 and Q8 are mutually restricting by the committed exact Q(sqrt(2),i) unitary (R17SPEC3-08); every restriction-monotone functional agrees, in particular F_theta, F~_theta, F^theta, zeta_theta, zeta~_theta",
+            "blind_to_F_tilde": true,
+            "k": 4,
+            "n_masks": 7,
+            "rank_product": 5242880,
+            "rank_product_equals_20_times_2_pow18": true,
+            "ranks": [
+              8,
+              8,
+              20,
+              8,
+              8,
+              8,
+              8
+            ],
+            "source": "R17SPEC3-07 + R17SPEC3-08 (exact Q(sqrt(2),i) unitary)",
+            "uniform_M_theta_is_rank_product_to_1_over_km": true,
+            "uniform_bracket": "5242880^{1/7} > 2^{18/7} (20 > 1)",
+            "uniform_theta_F_value": "5242880^{1/7}"
+          },
+          "Delta_4_vs_M_2": {
+            "M_theta_equals_2_pow_exponent": true,
+            "all_cuts_flat": true,
+            "balanced": true,
+            "blind_reason": "matched all-cut rank profile => every theta gives the same M^theta, and all-cuts-flat tensors satisfy F_theta = F~_theta = F^theta = M^theta",
+            "blind_to_F_tilde": true,
+            "exponent_of_M_theta": "2",
+            "k": 3,
+            "n_masks": 3,
+            "rank_product": 64,
+            "ranks": [
+              4,
+              4,
+              4
+            ],
+            "source": "R17SPEC3-02/R17SPEC3-07",
+            "uniform_M_theta_is_rank_product_to_1_over_km": true,
+            "uniform_theta_F_value": "2^{2}"
+          },
+          "OA_plus_vs_OA_minus": {
+            "M_theta_equals_2_pow_exponent": true,
+            "all_cuts_flat": true,
+            "balanced": true,
+            "blind_reason": "matched all-cut rank profile => every theta gives the same M^theta, and all-cuts-flat tensors satisfy F_theta = F~_theta = F^theta = M^theta",
+            "blind_to_F_tilde": true,
+            "exponent_of_M_theta": "20/7",
+            "k": 4,
+            "n_masks": 7,
+            "rank_product": 1048576,
+            "ranks": [
+              4,
+              16,
+              16,
+              4,
+              16,
+              4,
+              4
+            ],
+            "source": "R17SPEC3-07",
+            "uniform_M_theta_is_rank_product_to_1_over_km": true,
+            "uniform_theta_F_value": "2^{20/7}"
+          },
+          "T1_m1_vs_T2_m1": {
+            "M_theta_equals_2_pow_exponent": true,
+            "all_cuts_flat": true,
+            "balanced": true,
+            "blind_reason": "matched all-cut rank profile => every theta gives the same M^theta, and all-cuts-flat tensors satisfy F_theta = F~_theta = F^theta = M^theta",
+            "blind_to_F_tilde": true,
+            "exponent_of_M_theta": "16/7",
+            "k": 4,
+            "n_masks": 7,
+            "rank_product": 65536,
+            "ranks": [
+              8,
+              8,
+              8,
+              2,
+              4,
+              4,
+              4
+            ],
+            "source": "R17SPEC3-07",
+            "uniform_M_theta_is_rank_product_to_1_over_km": true,
+            "uniform_theta_F_value": "2^{16/7}"
+          },
+          "T1_m2_vs_T2_m2": {
+            "M_theta_equals_2_pow_exponent": true,
+            "all_cuts_flat": true,
+            "balanced": true,
+            "blind_reason": "matched all-cut rank profile => every theta gives the same M^theta, and all-cuts-flat tensors satisfy F_theta = F~_theta = F^theta = M^theta",
+            "blind_to_F_tilde": true,
+            "exponent_of_M_theta": "8/3",
+            "k": 5,
+            "n_masks": 15,
+            "rank_product": 1099511627776,
+            "ranks": [
+              16,
+              16,
+              16,
+              4,
+              8,
+              8,
+              8,
+              2,
+              8,
+              8,
+              8,
+              2,
+              4,
+              4,
+              4
+            ],
+            "source": "R17SPEC3-07",
+            "uniform_M_theta_is_rank_product_to_1_over_km": true,
+            "uniform_theta_F_value": "2^{8/3}"
+          },
+          "Twisted_Z2xZ2_pair": {
+            "M_theta_equals_2_pow_exponent": true,
+            "all_cuts_flat": true,
+            "balanced": true,
+            "blind_reason": "matched all-cut rank profile => every theta gives the same M^theta, and all-cuts-flat tensors satisfy F_theta = F~_theta = F^theta = M^theta",
+            "blind_to_F_tilde": true,
+            "exponent_of_M_theta": "18/7",
+            "k": 4,
+            "n_masks": 7,
+            "rank_product": 262144,
+            "ranks": [
+              4,
+              4,
+              16,
+              4,
+              16,
+              4,
+              4
+            ],
+            "source": "R17SPEC3-07",
+            "uniform_M_theta_is_rank_product_to_1_over_km": true,
+            "uniform_theta_F_value": "2^{18/7}"
+          }
+        },
+        "verdict": "The entire sandwich F_theta <= Psi_theta <= F~_theta <= F^theta = zeta^theta is blind on all six declared balanced matched-B pairs.  Resolving OPEN-1 positively would therefore separate none of them; a separator would have to be a spectral point outside this sandwich (e.g. one detecting omega > 2)."
+      },
+      "name": "declared_pairs_blindness",
+      "ok": true
+    },
+    {
+      "data": {
+        "256_c_1": {
+          "Q_12_13": "16384/28561",
+          "S_1_5": "256/625"
+        },
+        "256_c_1_lt_1": {
+          "Q_12_13": true,
+          "S_1_5": true
+        },
+        "c_1": {
+          "Q_12_13": "64/28561",
+          "S_1_5": "1/625"
+        },
+        "consequence": "E_{delta_b}(T^{x n}) <= S_{d_n}(c_n) <= 2n - (1-eps_n)^2/(8*16^n), so Delta_n(T) >= (1-eps_n)^2/(8*16^n) > 0 with Delta_n(T)/n -> 0 exponentially.  The determinant method therefore yields only E_theta(T^{x n}) <= 2n - o(n) and can neither prove nor refute Delta_n(T) = o(n) (i.e. F~_theta(T) = F^theta(T)).",
+        "eps_formula": "eps_n = (256 c_1)^{n 4^{n-1}} = c_n d_n^{d_n}, d_n = 4^n",
+        "ladder_Q": [
+          {
+            "Delta_lower_bound_from_Pinsker": "148279329/104413532288",
+            "Delta_lower_bound_lt_eps_ratio": true,
+            "Delta_lower_bound_positive": true,
+            "c_n_times_d_pow_d_equals_eps_n": true,
+            "d_n": 4,
+            "eps_n": "16384/28561",
+            "eps_n_lt_1": true,
+            "n": 1
+          },
+          {
+            "Delta_lower_bound_from_Pinsker": "191482353616762516461293911195576158774502012435430864566634242464084225/401517519730198678181191189347463199589177917448429132983482293948925872128",
+            "Delta_lower_bound_lt_eps_ratio": true,
+            "Delta_lower_bound_positive": true,
+            "c_n_times_d_pow_d_equals_eps_n": true,
+            "d_n": 16,
+            "eps_n": "5192296858534827628530496329220096/442779263776840698304313192148785281",
+            "eps_n_lt_1": true,
+            "n": 2
+          },
+          {
+            "Delta_lower_bound_from_Pinsker": "56786785542553388365651486460758634878274669049193292632629592858940621049565469716383048325535981676419462524080931115994391028649219706535147894832111724932120366153204313780183962594864170033561637063619032381203434715538078662938405150079053009695468872570238671922747031214608775102953853469360120543431989831338183236192754676427930331926914945980855339361734921464334771992573490412517954028549730494871203256198073460225/1860789388668066873806207439088435695339825861938640888203579029472637287455148284546613033510424933120276389646315097866281011566027460492629370309885812010062288293618998647095221229596481474080059215554539084791968424839610264705660658083260842499855438712526579143199764774227103663151313676910369421335484020548498233716033477565440624203046851657644661004336925902443884992294415454788297512181112415088293054293109389320552448",
+            "Delta_lower_bound_lt_eps_ratio": true,
+            "Delta_lower_bound_positive": true,
+            "c_n_times_d_pow_d_equals_eps_n": true,
+            "d_n": 64,
+            "eps_n": "19595533242629369747791401605606558418088927130487463844933662202465281465266200982457647235235528838735010358900495684567911298014908298340170885513171109743249504533143507682501017145381579984990109696/7535700733365724663191166106985529571681484673164531019938456219988336072413642629979876228398560385883511077676265085389504814990066047123204521237153956287209478233521056971282286424480592961405918519035065127681",
+            "eps_n_lt_1": true,
+            "n": 3
+          }
+        ],
+        "ladder_S": [
+          {
+            "Delta_lower_bound_from_Pinsker": "136161/50000000",
+            "Delta_lower_bound_lt_eps_ratio": true,
+            "Delta_lower_bound_positive": true,
+            "c_n_times_d_pow_d_equals_eps_n": true,
+            "d_n": 4,
+            "eps_n": "256/625",
+            "eps_n_lt_1": true,
+            "n": 1
+          },
+          {
+            "Delta_lower_bound_from_Pinsker": "541242433065919137942189863809578287481102081/1110223024625156540423631668090820312500000000000",
+            "Delta_lower_bound_lt_eps_ratio": true,
+            "Delta_lower_bound_positive": true,
+            "c_n_times_d_pow_d_equals_eps_n": true,
+            "d_n": 16,
+            "eps_n": "18446744073709551616/23283064365386962890625",
+            "eps_n_lt_1": true,
+            "n": 2
+          },
+          {
+            "Delta_lower_bound_from_Pinsker": "25379418373156492220186042087532073942117127742896331919004871811929200508357880756440770901696894900322696863263885844796899122253082744978294794273892870990558745041471765060270875481723619207613983247828657016064093257769075975059758048137870873785971372397028948481/831632781251591937482432366454552509423163424670055000180673846063751724364365651618171266352999394911736493197803813551014566737491927597967181859283330589798798622633392559516109642356570130625643422410598223397317114991000863710723933763802051544189453125000000000000000",
+            "Delta_lower_bound_lt_eps_ratio": true,
+            "Delta_lower_bound_positive": true,
+            "c_n_times_d_pow_d_equals_eps_n": true,
+            "d_n": 64,
+            "eps_n": "39402006196394479212279040100143613805079739270465446667948293404245721771497210611414266254884915640806627990306816/159309191113245227702888039776771180559110455519261878607388585338616290151305816094308987472018268594098344692611135542392730712890625",
+            "eps_n_lt_1": true,
+            "n": 3
+          }
+        ],
+        "ln2_bracket": {
+          "ln2_gt_2_over_3": true,
+          "ln2_lt_1": true,
+          "partial_sum_k0_to_3": "53056/76545",
+          "series": "ln 2 = 2 sum_{k>=0} 1/((2k+1) 3^{2k+1})"
+        },
+        "pinsker_step": "D(p||u_d) = log_2 d - H(p) >= ||p-u_d||_1^2 / (2 ln 2) (Pinsker, bits); and prod_i (d p_i) >= 1 - (exp(S) - 1) >= 1 - 2 S with S = sum_i |d p_i - 1| <= d ||p-u_d||_1 (valid for S <= 1, and the case S > 1 already gives the weaker bound).  With prod_i (d p_i) <= eps_n this yields log_2 d_n - H(p) >= (1-eps_n)^2/(8 ln 2 d_n^2) >= (1-eps_n)^2/(8 d_n^2) using ln 2 < 1",
+        "source_theorems": [
+          "BCFLN Corollary 3.5 (uniform one-body marginals => cap = norm)",
+          "BCFLN Lemma 3.9 (det rho_b <= |det D|^2/||T||^{2d})",
+          "BCFLN Proposition A.1 (S_k(c) = max entropy with prod <= c)"
+        ]
+      },
+      "name": "determinant_slack",
+      "ok": true
+    },
+    {
+      "data": {
+        "items": [
+          {
+            "id": "OPEN-1",
+            "item": "multiplicativity of F~_theta under (x) for k >= 4 and non-singleton laminar theta (equivalently epsilon_theta(S (x) T) = epsilon_theta(S) + epsilon_theta(T))",
+            "status": "open"
+          },
+          {
+            "id": "OPEN-2",
+            "item": "additivity of F~_theta under (+) for k >= 4 and non-singleton laminar theta (equivalently R_theta(A (+) B) = R_theta(A) + R_theta(B))",
+            "status": "open"
+          },
+          {
+            "id": "OPEN-3",
+            "item": "whether F~_theta = F^theta (equivalently Delta_n(T) = o(n) for all T, equivalently the test-class density (star)); this is the sharp sufficient condition for a positive resolution of OPEN-1/OPEN-2 with no new spectral point",
+            "status": "open"
+          },
+          {
+            "id": "OPEN-4",
+            "item": "T_theta-decomposability of the complex tensor semiring in the sense of VZ26 Definition 2.1 (subexponential-length T_theta-decompositions of T^{x n})",
+            "status": "open"
+          },
+          {
+            "id": "OPEN-5",
+            "item": "the value of epsilon_theta(Q_{12/13}) in particular: [0, 50/13 - log_2 13] with 0 < 50/13 - log_2 13 < 1/5",
+            "status": "open"
+          },
+          {
+            "id": "OPEN-6",
+            "item": "k >= 4 analogue of ALP Proposition 8.15: zeta~_theta = zeta^theta for general order and non-singleton bipartition weights",
+            "status": "open"
+          },
+          {
+            "id": "OPEN-7",
+            "item": "whether any universal spectral point exists outside the QG4 / VZ26 / edge-support classes",
+            "status": "open"
+          },
+          {
+            "id": "OPEN-8",
+            "item": "omega > 2 (equivalently a universal spectral separator of Delta_4 and M_2); 2 <= omega <= 9/4",
+            "status": "open"
+          },
+          {
+            "id": "OPEN-9",
+            "item": "R~(U_3) > 3 (equivalently a separator of Y_3 and U_3)",
+            "status": "open"
+          },
+          {
+            "id": "OPEN-10",
+            "item": "source-side P_E existence/non-canonicality and the conditional statuses carried over from R17OPENAI/R17SRC",
+            "status": "open"
+          },
+          {
+            "id": "OPEN-11",
+            "item": "crossing (non-laminar) theta: no upper sandwich F~_theta <= F^theta is available (BCFLN Claim D.3: non-laminar upper functionals are not normalised on U_2^4)",
+            "status": "open"
+          }
+        ],
+        "negative_findings_preserved": [
+          "no proof of multiplicativity or additivity of F~_theta is obtained; the question is not settled in either direction",
+          "no counterexample to multiplicativity or additivity of F~_theta is constructed: all tensors with exactly computable F~_theta values (T_theta, flat tensors) lie on the side where F~_theta = F^theta is multiplicative and additive",
+          "no new universal spectral point is constructed; no declared balanced matched-B pair is separated",
+          "the abstract axiom package is provably insufficient (toy no-go), so any proof must use tensor-specific structure"
+        ]
+      },
+      "name": "open_ledger",
+      "ok": true
+    }
+  ],
+  "command": "python3 -m experiments.round17_ftilde_axioms.run_all",
+  "lane": "round17_ftilde_axioms",
+  "owner": "round17-ftilde-axioms",
+  "parameters": {
+    "caps": {
+      "declared_pairs": 6,
+      "determinant_ladder_n_max": 3,
+      "note": "bounded exact computations certify finite identities and orderings only",
+      "toy_grid_a_b_le": 5,
+      "toy_power_n_max": 12
+    },
+    "exact_arithmetic": "int, Fraction, Q(i), Q(sqrt(2),i), symbolic; no floats/RNG/clock/third-party numerical libraries",
+    "field": "Q for exact tensor/entropy certificates; Q(i) and Q(sqrt(2),i) for unitary certificates; C for quantum-functional statements",
+    "no_floating_point": true,
+    "no_randomness": true,
+    "no_sibling_imports": true
+  },
+  "prefix": "R17FTILDE-",
+  "round": 17,
+  "status_labels": {
+    "conjectural": "canonical label for the open-ledger claim (the ledger's items are all open)",
+    "independently reproduced": "external theorem cited with exact version/theorem number and exact finite certificate",
+    "open": "explicitly unresolved; recorded in the open ledger",
+    "proved": "symbolic proof in notes.md plus exact integer/rational certificates",
+    "refuted": "candidate strategy refuted by an exact finite certificate"
+  },
+  "summary": {
+    "check_count": 9,
+    "check_failures": 0,
+    "failed_checks": [],
+    "ok": true
+  },
+  "test_command": "python3 -m pytest -q tests/test_round17_ftilde_axioms.py"
+}

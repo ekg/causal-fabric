@@ -1,0 +1,68 @@
+{
+ "check_count": 90,
+ "check_failures": 0,
+ "claim_count": 18,
+ "command": "python3 -m experiments.round17_diagonal.run_all",
+ "evidence_type": "exact int/Fraction/multiquadratic radical arithmetic and symbolic polynomial identities; no floating point, no randomness, no wall clock",
+ "lane": "round17_diagonal",
+ "owner": "round17-diagonal",
+ "parameters": {
+  "caps": {
+   "d25_power_t_max": 3,
+   "rank_and_gram_d_max": 25,
+   "symmetric_constraint_scan_d_range": [
+    2,
+    40
+   ],
+   "tensor_power_samples": [
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     4,
+     2
+    ]
+   ],
+   "threshold_scan_d_range": [
+    2,
+    64
+   ],
+   "tiny_d_samples": [
+    2,
+    3,
+    4,
+    5,
+    25
+   ]
+  },
+  "exact_arithmetic": "int, fractions.Fraction, exact multiquadratic radical field Q(sqrt(squarefree integers)); no floating point, no randomness, no wall clock",
+  "lane": "round17_diagonal",
+  "note": "bounded exact computation supports proofs only; it never proves an asymptotic or all-n statement",
+  "owner": "round17-diagonal",
+  "round": 17,
+  "stage": "wave-1"
+ },
+ "results_bytes": 141194,
+ "results_file": "data/results.json",
+ "results_sha256": "531a5991b830868c28986a577a86de45bc52a69b4eef8e84ae837930e035847b",
+ "round": 17,
+ "source_sha256": {
+  "experiments/round17_diagonal/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "experiments/round17_diagonal/claims.tsv": "c8239d2751dcf4b8de486df60f3668a5705c1ee6477fb97fdf039848a4f28471",
+  "experiments/round17_diagonal/core.py": "52a81015a3514cadceccfface36d61c452ac3c12b9ed3ba5723e74d782b94552",
+  "experiments/round17_diagonal/notes.md": "7452ed09993e88c7b2217e23cacd7b3f03daf7e7433c173b4f1041e1d79e6b9f",
+  "experiments/round17_diagonal/run_all.py": "8defe0627a404243422a24d7e95dcf1eebd7d2aa45fdef0ae433e8572e333b2f",
+  "tests/test_round17_diagonal.py": "b3aa98870b538b22bb07a0dc0864e810ab88f3011cc883b79531a9aef6e21e30"
+ },
+ "stage": "wave-1",
+ "test_command": "python3 -m pytest -q tests/test_round17_diagonal.py"
+}

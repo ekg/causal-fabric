@@ -1,0 +1,2288 @@
+{
+  "claim_prefix": "R18CA-",
+  "conventions": {
+    "boundary_readout_gauge": "boundary readout is the pair (input register x_0..x_{n-1}, output register y_0..y_{n-1}); cuts are all nonempty proper labeled subsets A of the 2n legs; spectra are normalized rho_A(T)=Tr_{A^c}|T><T|/<T,T> over Q; <T,T>=2^n for a graph tensor; gauge is the exact labeled leg identity, no quotient by shifts",
+    "caps": {
+      "bfs_depth_N": [
+        5,
+        7,
+        8,
+        10,
+        11,
+        13,
+        14,
+        16,
+        17,
+        20,
+        31,
+        32,
+        64
+      ],
+      "gram_spot_N": [
+        5,
+        7
+      ],
+      "gram_spot_large_count_per_n": 6,
+      "gram_spot_large_side": 3,
+      "gram_spot_small_side": 2,
+      "note": "bounded exact computations certify only the declared finite caps; the all-n statements R18CA-02/03/04/05/06/10 are proved analytically",
+      "range_caps": [
+        1,
+        2,
+        3
+      ],
+      "resource_table_N": [
+        5,
+        7,
+        8,
+        10,
+        11,
+        13,
+        14,
+        16,
+        32,
+        64
+      ],
+      "rho_formula_N_max": 60,
+      "rho_formula_N_min": 4,
+      "spectrum_exhaustive_N": [
+        5,
+        7
+      ],
+      "spectrum_sample_max_small_side": 2,
+      "spectrum_sampled_N": [
+        8,
+        10,
+        11,
+        13,
+        14,
+        16
+      ]
+    },
+    "definitions": {
+      "B_T": "B(T) = family over all nonempty proper labeled leg subsets A of the eigenvalue multiset of rho_A(T), including zero eigenvalues and multiplicities, exact over Q",
+      "causal_dependency_radius": "dep(T_P)=max circular distance between an output cell i and an input cell j with P_{ij}=1; determined by the tensor support",
+      "lambda": "for a binary linear code C <= GF(2)^E, lambda_C(A)=r_C(A)+r_C(A^c)-r_C(E), r_C(S)=dim proj_S C",
+      "rho": "rho(p)=max_e min(e,n-e) over exponents e in the support of the circulant polynomial p (0 for the identity polynomial); equals the causal dependency radius dep(P) of the graph tensor T_P"
+    },
+    "fields": {
+      "amplitudes_and_spectra": "Q (rational eigenvalues, integer Gram matrices/charpolys)",
+      "no_floating_point": true,
+      "no_randomness": true,
+      "no_sibling_lane_import": true,
+      "no_wall_clock": true,
+      "rules_and_codes": "GF(2) (bit masks, cyclic polynomials)"
+    },
+    "model_G_axioms": {
+      "G1_lattice": "periodic ring Z_n of n >= 2 binary cells; cell i carries x_i in {0,1}; indices modulo n",
+      "G2_layers": "a presentation C=(n; R_0,...,R_{tau-1}; f_0,...,f_{tau-1}), tau >= 0 synchronous layers; layer s applies a deterministic Boolean map f_s on the circular interval {i-R_s,...,i+R_s} mod n at every cell (translation-invariant layer); R_s integers 0 <= R_s <= floor(n/2)",
+      "G3_boundary": "T(C) = sum_{x in {0,1}^n} |x>_{x_0..x_{n-1}} tensor |Phi_C(x)>_{y_0..y_{n-1}}, amplitudes 1 over Q, where Phi_C = f_{tau-1} o ... o f_0; the empty (tau=0) presentation is the identity map",
+      "G4_graph_tensors": "for P in M_n(F_2), the graph tensor T_P is T(C) for the function Phi(x)=Px (over GF(2)); graph code C_P={(x,Px)}; P circulant corresponds to a linear ring CA with transfer polynomial in GF(2)[S]/(S^n-1)",
+      "G5_cost_coordinates": "exact integers for a presentation C: depth tau; max radius R(C)=max_s R_s; radius sum Sigma(C)=sum_s R_s; causal area A(C)=R(C)*tau; communication volume Omega(C)=n*sum_s(2R_s+1) = n*(2*Sigma(C)+tau); spacetime volume V(C)=n*tau; peak interlayer memory M_peak(C)= n if tau>=2 else 0; cumulative interlayer storage M_cum(C)=n*(tau-1)",
+      "G6_minima": "A_min(T)=min_C A(C); Omega_min(T)=min_C Omega(C); one-layer minimum radius = min{R(C): tau(C)=1}; D_R0(T)=min{tau(C): R(C)<=R0}; minima over all declared deterministic presentations (additive or nonlinear as explicitly qualified)",
+      "G7_symmetry_and_labeling": "boundary legs are labeled x_0..x_{n-1}, y_0..y_{n-1}; dihedral cell relabeling and simultaneous cyclic shift of x,y transport the presentation and its cost; B(T) is labeled by leg subsets and invariant under complement (pure-state symmetry)"
+    },
+    "rule_convention": "polynomial bit e is the coefficient of S^e in GF(2)[S]/(S^n-1); S^n=1; circulant matrix P has row i bit j iff p_{(j-i) mod n}=1; Rule-150 transfer polynomial is P_n=1+S+S^{-1} (bits 0,1,n-1); 3 does not divide n is necessary and sufficient for P_n invertible",
+    "source_fetch_response_ids": [
+      "my0rs3droq5ixb",
+      "my0rs3jb7gpyy5",
+      "my0rslyprs3506",
+      "my0rsi9tvygysn",
+      "my0rx0vhuiak7n"
+    ],
+    "status_labels": [
+      "proved",
+      "independently reproduced",
+      "numerically supported",
+      "conjectural",
+      "refuted"
+    ],
+    "web_search_followup_response_ids": [
+      "my0rsfgect3x5f",
+      "my0rwsni875jxe",
+      "my0rww7yuicaq9"
+    ],
+    "web_search_startup_response_ids": [
+      "my0rrwuu8istqy",
+      "my0rs0n5scrtxh"
+    ]
+  },
+  "depth_certificates": {
+    "all_checks_pass": true,
+    "failures": 0,
+    "id": "R18CA-09",
+    "method": "exact BFS in the finite unit subgroup of GF(2)[S]/(S^n-1) generated by the radius-one unit layer polynomials {S, S^{-1}, 1+S+S^{-1}}; depth = number of layer multiplications",
+    "pinned_all_deterministic_n": [
+      5,
+      8,
+      16,
+      32,
+      64
+    ],
+    "rows": [
+      {
+        "additive_depth_equals_all_deterministic_lower_bound": true,
+        "all_deterministic_depth_pinned_exact": true,
+        "all_deterministic_lower_bound_Q_radius1": 2,
+        "min_depth_P_additive_radius1": 1,
+        "min_depth_Q_additive_radius1": 2,
+        "n": 5,
+        "ok": true,
+        "rho_P": 1,
+        "rho_Q": 2,
+        "unit_subgroup_size": 15
+      },
+      {
+        "additive_depth_equals_all_deterministic_lower_bound": false,
+        "all_deterministic_depth_pinned_exact": false,
+        "all_deterministic_lower_bound_Q_radius1": 3,
+        "min_depth_P_additive_radius1": 1,
+        "min_depth_Q_additive_radius1": 6,
+        "n": 7,
+        "ok": true,
+        "rho_P": 1,
+        "rho_Q": 3,
+        "unit_subgroup_size": 49
+      },
+      {
+        "additive_depth_equals_all_deterministic_lower_bound": true,
+        "all_deterministic_depth_pinned_exact": true,
+        "all_deterministic_lower_bound_Q_radius1": 3,
+        "min_depth_P_additive_radius1": 1,
+        "min_depth_Q_additive_radius1": 3,
+        "n": 8,
+        "ok": true,
+        "rho_P": 1,
+        "rho_Q": 3,
+        "unit_subgroup_size": 32
+      },
+      {
+        "additive_depth_equals_all_deterministic_lower_bound": false,
+        "all_deterministic_depth_pinned_exact": false,
+        "all_deterministic_lower_bound_Q_radius1": 4,
+        "min_depth_P_additive_radius1": 1,
+        "min_depth_Q_additive_radius1": 5,
+        "n": 10,
+        "ok": true,
+        "rho_P": 1,
+        "rho_Q": 4,
+        "unit_subgroup_size": 60
+      },
+      {
+        "additive_depth_equals_all_deterministic_lower_bound": false,
+        "all_deterministic_depth_pinned_exact": false,
+        "all_deterministic_lower_bound_Q_radius1": 5,
+        "min_depth_P_additive_radius1": 1,
+        "min_depth_Q_additive_radius1": 30,
+        "n": 11,
+        "ok": true,
+        "rho_P": 1,
+        "rho_Q": 5,
+        "unit_subgroup_size": 341
+      },
+      {
+        "additive_depth_equals_all_deterministic_lower_bound": false,
+        "all_deterministic_depth_pinned_exact": false,
+        "all_deterministic_lower_bound_Q_radius1": 6,
+        "min_depth_P_additive_radius1": 1,
+        "min_depth_Q_additive_radius1": 20,
+        "n": 13,
+        "ok": true,
+        "rho_P": 1,
+        "rho_Q": 6,
+        "unit_subgroup_size": 273
+      },
+      {
+        "additive_depth_equals_all_deterministic_lower_bound": false,
+        "all_deterministic_depth_pinned_exact": false,
+        "all_deterministic_lower_bound_Q_radius1": 6,
+        "min_depth_P_additive_radius1": 1,
+        "min_depth_Q_additive_radius1": 13,
+        "n": 14,
+        "ok": true,
+        "rho_P": 1,
+        "rho_Q": 6,
+        "unit_subgroup_size": 196
+      },
+      {
+        "additive_depth_equals_all_deterministic_lower_bound": true,
+        "all_deterministic_depth_pinned_exact": true,
+        "all_deterministic_lower_bound_Q_radius1": 7,
+        "min_depth_P_additive_radius1": 1,
+        "min_depth_Q_additive_radius1": 7,
+        "n": 16,
+        "ok": true,
+        "rho_P": 1,
+        "rho_Q": 7,
+        "unit_subgroup_size": 128
+      },
+      {
+        "additive_depth_equals_all_deterministic_lower_bound": false,
+        "all_deterministic_depth_pinned_exact": false,
+        "all_deterministic_lower_bound_Q_radius1": 8,
+        "min_depth_P_additive_radius1": 1,
+        "min_depth_Q_additive_radius1": 14,
+        "n": 17,
+        "ok": true,
+        "rho_P": 1,
+        "rho_Q": 8,
+        "unit_subgroup_size": 255
+      },
+      {
+        "additive_depth_equals_all_deterministic_lower_bound": false,
+        "all_deterministic_depth_pinned_exact": false,
+        "all_deterministic_lower_bound_Q_radius1": 9,
+        "min_depth_P_additive_radius1": 1,
+        "min_depth_Q_additive_radius1": 11,
+        "n": 20,
+        "ok": true,
+        "rho_P": 1,
+        "rho_Q": 9,
+        "unit_subgroup_size": 240
+      },
+      {
+        "additive_depth_equals_all_deterministic_lower_bound": false,
+        "all_deterministic_depth_pinned_exact": false,
+        "all_deterministic_lower_bound_Q_radius1": 15,
+        "min_depth_P_additive_radius1": 1,
+        "min_depth_Q_additive_radius1": 30,
+        "n": 31,
+        "ok": true,
+        "rho_P": 1,
+        "rho_Q": 15,
+        "unit_subgroup_size": 961
+      },
+      {
+        "additive_depth_equals_all_deterministic_lower_bound": true,
+        "all_deterministic_depth_pinned_exact": true,
+        "all_deterministic_lower_bound_Q_radius1": 15,
+        "min_depth_P_additive_radius1": 1,
+        "min_depth_Q_additive_radius1": 15,
+        "n": 32,
+        "ok": true,
+        "rho_P": 1,
+        "rho_Q": 15,
+        "unit_subgroup_size": 512
+      },
+      {
+        "additive_depth_equals_all_deterministic_lower_bound": true,
+        "all_deterministic_depth_pinned_exact": true,
+        "all_deterministic_lower_bound_Q_radius1": 31,
+        "min_depth_P_additive_radius1": 1,
+        "min_depth_Q_additive_radius1": 31,
+        "n": 64,
+        "ok": true,
+        "rho_P": 1,
+        "rho_Q": 31,
+        "unit_subgroup_size": 2048
+      }
+    ],
+    "scope": "exact minimum over additive GF(2)-linear radius-one layer factorizations; the lower bound rho_Q holds over all deterministic L5 presentations (R18CA-04)"
+  },
+  "gram_spot_checks": {
+    "all_checks_pass": true,
+    "cuts_checked": 172,
+    "examples": [
+      {
+        "I_mask": 1,
+        "J_mask": 0,
+        "charpoly_P": [
+          1,
+          -32,
+          256
+        ],
+        "charpoly_Q": [
+          1,
+          -32,
+          256
+        ],
+        "charpoly_matches": true,
+        "cut_mask": 1,
+        "cut_size": 1,
+        "flat_identity_G2_eq_2_to_n_minus_lambda_times_G": true,
+        "gram_size": 2,
+        "lambda": 1,
+        "n": 5,
+        "predicted_charpoly": [
+          1,
+          -32,
+          256
+        ],
+        "rank_Q": 2
+      },
+      {
+        "I_mask": 2,
+        "J_mask": 0,
+        "charpoly_P": [
+          1,
+          -32,
+          256
+        ],
+        "charpoly_Q": [
+          1,
+          -32,
+          256
+        ],
+        "charpoly_matches": true,
+        "cut_mask": 2,
+        "cut_size": 1,
+        "flat_identity_G2_eq_2_to_n_minus_lambda_times_G": true,
+        "gram_size": 2,
+        "lambda": 1,
+        "n": 5,
+        "predicted_charpoly": [
+          1,
+          -32,
+          256
+        ],
+        "rank_Q": 2
+      },
+      {
+        "I_mask": 3,
+        "J_mask": 0,
+        "charpoly_P": [
+          1,
+          -32,
+          384,
+          -2048,
+          4096
+        ],
+        "charpoly_Q": [
+          1,
+          -32,
+          384,
+          -2048,
+          4096
+        ],
+        "charpoly_matches": true,
+        "cut_mask": 3,
+        "cut_size": 2,
+        "flat_identity_G2_eq_2_to_n_minus_lambda_times_G": true,
+        "gram_size": 4,
+        "lambda": 2,
+        "n": 5,
+        "predicted_charpoly": [
+          1,
+          -32,
+          384,
+          -2048,
+          4096
+        ],
+        "rank_Q": 4
+      },
+      {
+        "I_mask": 4,
+        "J_mask": 0,
+        "charpoly_P": [
+          1,
+          -32,
+          256
+        ],
+        "charpoly_Q": [
+          1,
+          -32,
+          256
+        ],
+        "charpoly_matches": true,
+        "cut_mask": 4,
+        "cut_size": 1,
+        "flat_identity_G2_eq_2_to_n_minus_lambda_times_G": true,
+        "gram_size": 2,
+        "lambda": 1,
+        "n": 5,
+        "predicted_charpoly": [
+          1,
+          -32,
+          256
+        ],
+        "rank_Q": 2
+      },
+      {
+        "I_mask": 5,
+        "J_mask": 0,
+        "charpoly_P": [
+          1,
+          -32,
+          384,
+          -2048,
+          4096
+        ],
+        "charpoly_Q": [
+          1,
+          -32,
+          384,
+          -2048,
+          4096
+        ],
+        "charpoly_matches": true,
+        "cut_mask": 5,
+        "cut_size": 2,
+        "flat_identity_G2_eq_2_to_n_minus_lambda_times_G": true,
+        "gram_size": 4,
+        "lambda": 2,
+        "n": 5,
+        "predicted_charpoly": [
+          1,
+          -32,
+          384,
+          -2048,
+          4096
+        ],
+        "rank_Q": 4
+      },
+      {
+        "I_mask": 6,
+        "J_mask": 0,
+        "charpoly_P": [
+          1,
+          -32,
+          384,
+          -2048,
+          4096
+        ],
+        "charpoly_Q": [
+          1,
+          -32,
+          384,
+          -2048,
+          4096
+        ],
+        "charpoly_matches": true,
+        "cut_mask": 6,
+        "cut_size": 2,
+        "flat_identity_G2_eq_2_to_n_minus_lambda_times_G": true,
+        "gram_size": 4,
+        "lambda": 2,
+        "n": 5,
+        "predicted_charpoly": [
+          1,
+          -32,
+          384,
+          -2048,
+          4096
+        ],
+        "rank_Q": 4
+      },
+      {
+        "I_mask": 8,
+        "J_mask": 0,
+        "charpoly_P": [
+          1,
+          -32,
+          256
+        ],
+        "charpoly_Q": [
+          1,
+          -32,
+          256
+        ],
+        "charpoly_matches": true,
+        "cut_mask": 8,
+        "cut_size": 1,
+        "flat_identity_G2_eq_2_to_n_minus_lambda_times_G": true,
+        "gram_size": 2,
+        "lambda": 1,
+        "n": 5,
+        "predicted_charpoly": [
+          1,
+          -32,
+          256
+        ],
+        "rank_Q": 2
+      },
+      {
+        "I_mask": 9,
+        "J_mask": 0,
+        "charpoly_P": [
+          1,
+          -32,
+          384,
+          -2048,
+          4096
+        ],
+        "charpoly_Q": [
+          1,
+          -32,
+          384,
+          -2048,
+          4096
+        ],
+        "charpoly_matches": true,
+        "cut_mask": 9,
+        "cut_size": 2,
+        "flat_identity_G2_eq_2_to_n_minus_lambda_times_G": true,
+        "gram_size": 4,
+        "lambda": 2,
+        "n": 5,
+        "predicted_charpoly": [
+          1,
+          -32,
+          384,
+          -2048,
+          4096
+        ],
+        "rank_Q": 4
+      }
+    ],
+    "flat_failures": 0,
+    "id": "R18CA-08b",
+    "lambda_mismatches": 0,
+    "per_n": [
+      {
+        "cuts_checked": 61,
+        "large_side_cuts": 6,
+        "n": 5
+      },
+      {
+        "cuts_checked": 111,
+        "large_side_cuts": 6,
+        "n": 7
+      }
+    ],
+    "rank_failures": 0,
+    "statement": "On declared labeled cuts of n in {5,7} (all cuts with small side <=2 plus 6 cuts with side 3 per n), exact integer Gram matrices of the T_P and T_Q flattenings satisfy rank_Q = 2^lambda, G^2 = 2^{n-lambda} G, and the exact integer characteristic polynomial equals (x - 2^{n-lambda})^{2^lambda} x^{size-2^lambda} for both members, with identical charpolys."
+  },
+  "lane": "round18_ca_spacetime",
+  "no_go": {
+    "cut_determined_price_note": "A non-cut-determined geometric price separator on matched-spectrum CA pairs remains open; every separation proved here is a declared causal/resource separation.",
+    "id": "R18CA-06",
+    "matched_spectral_resources": [
+      "all flattening entropies H(A)=lambda(A) bits",
+      "all cut-determined prices sum_U a_U lambda(U) with a_U>=0",
+      "all CVZ quantum functionals on additive tensors (inherited R17REG-09)",
+      "all exact fixed-order tensor-network/MPS bond exponents max_k log_2 rank_{prefix_k}=max_k lambda(prefix_k)",
+      "all cut-LP lower bounds determined by flattening ranks"
+    ],
+    "quantitative_bounds_on_shared_B": {
+      "any_spectral_lower_bound_on_causal_area": "<= 1 (while A_min(Q_n)=floor((n-1)/2))",
+      "any_spectral_lower_bound_on_communication_volume": "<= 3n (while Omega_min(Q_n)=n*(2*floor((n-1)/2)+1))",
+      "any_spectral_lower_bound_on_depth_at_range_cap_R0": "<= 1 (while D_R0(Q_n) >= ceil(floor((n-1)/2)/R0))",
+      "any_spectral_upper_bound_on_causal_area": ">= floor((n-1)/2)"
+    },
+    "scope_note": "This is a scoped no-go for functions of the complete labeled boundary spectrum on the declared deterministic ring-CA class. It does not assert that causal costs are uncomputable, that no non-spectral invariant exists (rho is such an invariant), or anything about models outside the declared class. Static restriction obstructions are never identified with causal complexity.",
+    "statement": "Let B(T) be the complete labeled boundary spectrum. If F(T)=f(B(T)) for any function f, then F(T_{P_n})=F(T_{Q_n}) for all n>=4 with 3 not dividing n, although A_min, minimum one-layer radius, range-capped depth and communication volume differ exactly.",
+    "status": "proved"
+  },
+  "obstruction_register": {
+    "open_questions": [
+      "Does a non-cut-determined geometric price separate any matched-spectrum CA pair?",
+      "Can nonlinear or partitioned layers realize T_{Q_n} at radius-one depth below the additive BFS value while respecting the proved lower bound rho(Q_n)=floor((n-1)/2)?",
+      "What is rho(P_n^{-k}) for k>1, and is there an all-k closed form?",
+      "Are there matched-spectrum pairs with equal tensor rank and different causal area, or with communication-volume gaps larger than the linear-in-n factor proved here?",
+      "Does an analogous all-n dependency-radius inequality hold for non-abelian or higher-dimensional partitioned cellular processes?"
+    ],
+    "register": [
+      {
+        "content": "No function of the complete labeled boundary spectrum B(T) can witness the causal-area/depth/communication separation on the all-n matched pair; sharp quantitative bounds on what a spectral lower/upper bound can certify are given in R18CA-06.",
+        "id": "O1",
+        "kind": "proved scoped no-go"
+      },
+      {
+        "content": "R18CA-04 gives an explicit causal-cone bridge from the tensor-level dependency support invariant rho to exact lower bounds on sum of radii, causal area, range-capped depth and communication volume for ALL deterministic presentations (additive or nonlinear). The bridge is not through B(T).",
+        "id": "O2",
+        "kind": "proved resource bridge"
+      },
+      {
+        "content": "Without a range cap, spacetime volume V_min=n*tau and peak interlayer memory tie (both attained at depth 1, radius rho). Only radius-parameterised or communication-volume costs separate extensively.",
+        "id": "O3",
+        "kind": "honest tie"
+      },
+      {
+        "content": "The lower bound rho holds for all deterministic layers, but the exact radius-one depth BFS is exact only within additive GF(2)-linear layers. For n where additive depth > rho (e.g. n=7: rho=3, additive 6; n=11: rho=5, additive 30), the all-deterministic exact minimum lies in [rho, additive depth] and nonlinear shorter presentations are not excluded.",
+        "id": "O4",
+        "kind": "honest gap"
+      },
+      {
+        "content": "Finite computations certify declared caps only: rho formula n<=60; exhaustive cuts n=5,7; small-side sampled cuts n<=16; Gram spot checks 172 cuts; BFS n<=64. No bounded scan is promoted to an unbounded statement; all-n results are proved.",
+        "id": "O5",
+        "kind": "bounded caps"
+      },
+      {
+        "content": "No closed form is proved for rho(Q_n^k) for k>1; no general separation theorem for nonlinear/partitioned CA or finite-state transducers is proved; whether non-additive matched pairs can have smaller additive lower bounds is open.",
+        "id": "O6",
+        "kind": "open generalisation"
+      },
+      {
+        "content": "rho is a tensor-level dependency support invariant, NOT a spectral/entanglement obstruction. Static restriction obstructions are never identified with causal complexity; here the bridge is explicit causal-cone containment.",
+        "id": "O7",
+        "kind": "scope warning"
+      },
+      {
+        "content": "Quantum tensor-network/CQA literature is background context only; no quantum, special-relativity or physics claim is made. Euclidean/GP geometric prices are not evaluated in this lane.",
+        "id": "O8",
+        "kind": "external/conditional scope"
+      }
+    ]
+  },
+  "owner": "round18-ca-spacetime",
+  "power_execution_certificates": {
+    "all_checks_pass": true,
+    "failures": 0,
+    "id": "R18CA-10",
+    "rows": [
+      {
+        "k_n_minus_r_over_3": 1,
+        "listed_first_powers": [
+          {
+            "k": 1,
+            "rho_P_equals_k": true,
+            "rho_P_power_k": 1,
+            "rho_Q_power_k": 2
+          },
+          {
+            "k": 2,
+            "rho_P_equals_k": true,
+            "rho_P_power_k": 2,
+            "rho_Q_power_k": 1
+          }
+        ],
+        "n": 5,
+        "powers_checked_to_k": 2,
+        "rho_P_power_k_equals_k_mismatches": 0
+      },
+      {
+        "k_n_minus_r_over_3": 2,
+        "listed_first_powers": [
+          {
+            "k": 1,
+            "rho_P_equals_k": true,
+            "rho_P_power_k": 1,
+            "rho_Q_power_k": 3
+          },
+          {
+            "k": 2,
+            "rho_P_equals_k": true,
+            "rho_P_power_k": 2,
+            "rho_Q_power_k": 2
+          },
+          {
+            "k": 3,
+            "rho_P_equals_k": true,
+            "rho_P_power_k": 3,
+            "rho_Q_power_k": 3
+          }
+        ],
+        "n": 7,
+        "powers_checked_to_k": 3,
+        "rho_P_power_k_equals_k_mismatches": 0
+      },
+      {
+        "k_n_minus_r_over_3": 2,
+        "listed_first_powers": [
+          {
+            "k": 1,
+            "rho_P_equals_k": true,
+            "rho_P_power_k": 1,
+            "rho_Q_power_k": 3
+          },
+          {
+            "k": 2,
+            "rho_P_equals_k": true,
+            "rho_P_power_k": 2,
+            "rho_Q_power_k": 2
+          },
+          {
+            "k": 3,
+            "rho_P_equals_k": true,
+            "rho_P_power_k": 3,
+            "rho_Q_power_k": 1
+          }
+        ],
+        "n": 8,
+        "powers_checked_to_k": 3,
+        "rho_P_power_k_equals_k_mismatches": 0
+      },
+      {
+        "k_n_minus_r_over_3": 3,
+        "listed_first_powers": [
+          {
+            "k": 1,
+            "rho_P_equals_k": true,
+            "rho_P_power_k": 1,
+            "rho_Q_power_k": 4
+          },
+          {
+            "k": 2,
+            "rho_P_equals_k": true,
+            "rho_P_power_k": 2,
+            "rho_Q_power_k": 4
+          },
+          {
+            "k": 3,
+            "rho_P_equals_k": true,
+            "rho_P_power_k": 3,
+            "rho_Q_power_k": 3
+          },
+          {
+            "k": 4,
+            "rho_P_equals_k": true,
+            "rho_P_power_k": 4,
+            "rho_Q_power_k": 2
+          }
+        ],
+        "n": 10,
+        "powers_checked_to_k": 4,
+        "rho_P_power_k_equals_k_mismatches": 0
+      },
+      {
+        "k_n_minus_r_over_3": 3,
+        "listed_first_powers": [
+          {
+            "k": 1,
+            "rho_P_equals_k": true,
+            "rho_P_power_k": 1,
+            "rho_Q_power_k": 5
+          },
+          {
+            "k": 2,
+            "rho_P_equals_k": true,
+            "rho_P_power_k": 2,
+            "rho_Q_power_k": 5
+          },
+          {
+            "k": 3,
+            "rho_P_equals_k": true,
+            "rho_P_power_k": 3,
+            "rho_Q_power_k": 4
+          },
+          {
+            "k": 4,
+            "rho_P_equals_k": true,
+            "rho_P_power_k": 4,
+            "rho_Q_power_k": 3
+          },
+          {
+            "k": 5,
+            "rho_P_equals_k": true,
+            "rho_P_power_k": 5,
+            "rho_Q_power_k": 5
+          }
+        ],
+        "n": 11,
+        "powers_checked_to_k": 5,
+        "rho_P_power_k_equals_k_mismatches": 0
+      },
+      {
+        "k_n_minus_r_over_3": 4,
+        "listed_first_powers": [
+          {
+            "k": 1,
+            "rho_P_equals_k": true,
+            "rho_P_power_k": 1,
+            "rho_Q_power_k": 6
+          },
+          {
+            "k": 2,
+            "rho_P_equals_k": true,
+            "rho_P_power_k": 2,
+            "rho_Q_power_k": 6
+          },
+          {
+            "k": 3,
+            "rho_P_equals_k": true,
+            "rho_P_power_k": 3,
+            "rho_Q_power_k": 5
+          },
+          {
+            "k": 4,
+            "rho_P_equals_k": true,
+            "rho_P_power_k": 4,
+            "rho_Q_power_k": 4
+          },
+          {
+            "k": 5,
+            "rho_P_equals_k": true,
+            "rho_P_power_k": 5,
+            "rho_Q_power_k": 3
+          },
+          {
+            "k": 6,
+            "rho_P_equals_k": true,
+            "rho_P_power_k": 6,
+            "rho_Q_power_k": 6
+          }
+        ],
+        "n": 13,
+        "powers_checked_to_k": 6,
+        "rho_P_power_k_equals_k_mismatches": 0
+      },
+      {
+        "k_n_minus_r_over_3": 4,
+        "listed_first_powers": [
+          {
+            "k": 1,
+            "rho_P_equals_k": true,
+            "rho_P_power_k": 1,
+            "rho_Q_power_k": 6
+          },
+          {
+            "k": 2,
+            "rho_P_equals_k": true,
+            "rho_P_power_k": 2,
+            "rho_Q_power_k": 6
+          },
+          {
+            "k": 3,
+            "rho_P_equals_k": true,
+            "rho_P_power_k": 3,
+            "rho_Q_power_k": 5
+          },
+          {
+            "k": 4,
+            "rho_P_equals_k": true,
+            "rho_P_power_k": 4,
+            "rho_Q_power_k": 4
+          },
+          {
+            "k": 5,
+            "rho_P_equals_k": true,
+            "rho_P_power_k": 5,
+            "rho_Q_power_k": 6
+          },
+          {
+            "k": 6,
+            "rho_P_equals_k": true,
+            "rho_P_power_k": 6,
+            "rho_Q_power_k": 6
+          }
+        ],
+        "n": 14,
+        "powers_checked_to_k": 6,
+        "rho_P_power_k_equals_k_mismatches": 0
+      },
+      {
+        "k_n_minus_r_over_3": 5,
+        "listed_first_powers": [
+          {
+            "k": 1,
+            "rho_P_equals_k": true,
+            "rho_P_power_k": 1,
+            "rho_Q_power_k": 7
+          },
+          {
+            "k": 2,
+            "rho_P_equals_k": true,
+            "rho_P_power_k": 2,
+            "rho_Q_power_k": 6
+          },
+          {
+            "k": 3,
+            "rho_P_equals_k": true,
+            "rho_P_power_k": 3,
+            "rho_Q_power_k": 5
+          },
+          {
+            "k": 4,
+            "rho_P_equals_k": true,
+            "rho_P_power_k": 4,
+            "rho_Q_power_k": 4
+          },
+          {
+            "k": 5,
+            "rho_P_equals_k": true,
+            "rho_P_power_k": 5,
+            "rho_Q_power_k": 3
+          },
+          {
+            "k": 6,
+            "rho_P_equals_k": true,
+            "rho_P_power_k": 6,
+            "rho_Q_power_k": 2
+          }
+        ],
+        "n": 16,
+        "powers_checked_to_k": 7,
+        "rho_P_power_k_equals_k_mismatches": 0
+      },
+      {
+        "k_n_minus_r_over_3": 10,
+        "listed_first_powers": [
+          {
+            "k": 1,
+            "rho_P_equals_k": true,
+            "rho_P_power_k": 1,
+            "rho_Q_power_k": 15
+          },
+          {
+            "k": 2,
+            "rho_P_equals_k": true,
+            "rho_P_power_k": 2,
+            "rho_Q_power_k": 14
+          },
+          {
+            "k": 3,
+            "rho_P_equals_k": true,
+            "rho_P_power_k": 3,
+            "rho_Q_power_k": 13
+          },
+          {
+            "k": 4,
+            "rho_P_equals_k": true,
+            "rho_P_power_k": 4,
+            "rho_Q_power_k": 12
+          },
+          {
+            "k": 5,
+            "rho_P_equals_k": true,
+            "rho_P_power_k": 5,
+            "rho_Q_power_k": 11
+          },
+          {
+            "k": 6,
+            "rho_P_equals_k": true,
+            "rho_P_power_k": 6,
+            "rho_Q_power_k": 10
+          }
+        ],
+        "n": 32,
+        "powers_checked_to_k": 15,
+        "rho_P_power_k_equals_k_mismatches": 0
+      },
+      {
+        "k_n_minus_r_over_3": 21,
+        "listed_first_powers": [
+          {
+            "k": 1,
+            "rho_P_equals_k": true,
+            "rho_P_power_k": 1,
+            "rho_Q_power_k": 31
+          },
+          {
+            "k": 2,
+            "rho_P_equals_k": true,
+            "rho_P_power_k": 2,
+            "rho_Q_power_k": 30
+          },
+          {
+            "k": 3,
+            "rho_P_equals_k": true,
+            "rho_P_power_k": 3,
+            "rho_Q_power_k": 29
+          },
+          {
+            "k": 4,
+            "rho_P_equals_k": true,
+            "rho_P_power_k": 4,
+            "rho_Q_power_k": 28
+          },
+          {
+            "k": 5,
+            "rho_P_equals_k": true,
+            "rho_P_power_k": 5,
+            "rho_Q_power_k": 27
+          },
+          {
+            "k": 6,
+            "rho_P_equals_k": true,
+            "rho_P_power_k": 6,
+            "rho_Q_power_k": 26
+          }
+        ],
+        "n": 64,
+        "powers_checked_to_k": 31,
+        "rho_P_power_k_equals_k_mismatches": 0
+      }
+    ],
+    "statement": "For n >= 4 with 3 not dividing n and 1 <= k <= floor((n-1)/2), the k-fold repeated execution of rule 150 has rho(P^k) = k, so the causal area A(T_{P^k}) = k is exactly additive under repeated execution; the dual code of P^k is (P^k)^{-1} = Q^k, giving matched complete labeled spectra at every power."
+  },
+  "provenance_sha256": {
+    "ROUND18_BRIEF.md": "733a4c353d8bfd9bd8c347f39a010892f19fc6cedba2789a0fa46f24b2dd0962",
+    "experiments/round17_ca/notes.md": "03464533a1f6e251843c44f41256eebff027f643efb1a5b9ed27f47da0f34854",
+    "experiments/round17_ca_level5/notes.md": "5473e6fc45625912ed8ea88342bc1ff32ff3aa06c90181020a2c66e492b38188",
+    "experiments/round17_inverse/notes.md": "5c607d449c2f2baf3fca513812d189c28a5414c1e77abb2f9e5f52ef55345eaf",
+    "tools/build_claims.py": "7f8a3b396d19f58d21a5dd9b17d0baa0b44adc02826882e10531264659276183"
+  },
+  "resource_separation_table": {
+    "id": "R18CA-05",
+    "rows": [
+      {
+        "area_ratio_Q_over_P": 2,
+        "causal_area_min_P": 1,
+        "causal_area_min_Q": 2,
+        "communication_volume_lower_bound_at_R0_1_P": 15,
+        "communication_volume_lower_bound_at_R0_1_Q": 30,
+        "communication_volume_min_P": 15,
+        "communication_volume_min_Q": 25,
+        "communication_volume_ratio_exact": "25/15",
+        "cumulative_interlayer_memory_lower_bound_at_R0_1_P": 0,
+        "cumulative_interlayer_memory_lower_bound_at_R0_1_Q": 5,
+        "depth_P_at_any_positive_range_cap": 1,
+        "depth_lower_bound_Q_by_range_cap": {
+          "1": 2,
+          "2": 1,
+          "3": 1
+        },
+        "k": 1,
+        "n": 5,
+        "one_layer_min_radius_P": 1,
+        "one_layer_min_radius_Q": 2,
+        "peak_interlayer_memory_unbounded_range_P": 0,
+        "peak_interlayer_memory_unbounded_range_Q": 0,
+        "peak_interlayer_memory_unbounded_range_tie": true,
+        "r": 2,
+        "rho_P": 1,
+        "rho_Q": 2,
+        "spacetime_volume_lower_bound_at_R0_1_P": 5,
+        "spacetime_volume_lower_bound_at_R0_1_Q": 10,
+        "spacetime_volume_unbounded_range_P": 5,
+        "spacetime_volume_unbounded_range_Q": 5,
+        "spacetime_volume_unbounded_range_tie": true
+      },
+      {
+        "area_ratio_Q_over_P": 3,
+        "causal_area_min_P": 1,
+        "causal_area_min_Q": 3,
+        "communication_volume_lower_bound_at_R0_1_P": 21,
+        "communication_volume_lower_bound_at_R0_1_Q": 63,
+        "communication_volume_min_P": 21,
+        "communication_volume_min_Q": 49,
+        "communication_volume_ratio_exact": "49/21",
+        "cumulative_interlayer_memory_lower_bound_at_R0_1_P": 0,
+        "cumulative_interlayer_memory_lower_bound_at_R0_1_Q": 14,
+        "depth_P_at_any_positive_range_cap": 1,
+        "depth_lower_bound_Q_by_range_cap": {
+          "1": 3,
+          "2": 2,
+          "3": 1
+        },
+        "k": 2,
+        "n": 7,
+        "one_layer_min_radius_P": 1,
+        "one_layer_min_radius_Q": 3,
+        "peak_interlayer_memory_unbounded_range_P": 0,
+        "peak_interlayer_memory_unbounded_range_Q": 0,
+        "peak_interlayer_memory_unbounded_range_tie": true,
+        "r": 1,
+        "rho_P": 1,
+        "rho_Q": 3,
+        "spacetime_volume_lower_bound_at_R0_1_P": 7,
+        "spacetime_volume_lower_bound_at_R0_1_Q": 21,
+        "spacetime_volume_unbounded_range_P": 7,
+        "spacetime_volume_unbounded_range_Q": 7,
+        "spacetime_volume_unbounded_range_tie": true
+      },
+      {
+        "area_ratio_Q_over_P": 3,
+        "causal_area_min_P": 1,
+        "causal_area_min_Q": 3,
+        "communication_volume_lower_bound_at_R0_1_P": 24,
+        "communication_volume_lower_bound_at_R0_1_Q": 72,
+        "communication_volume_min_P": 24,
+        "communication_volume_min_Q": 56,
+        "communication_volume_ratio_exact": "56/24",
+        "cumulative_interlayer_memory_lower_bound_at_R0_1_P": 0,
+        "cumulative_interlayer_memory_lower_bound_at_R0_1_Q": 16,
+        "depth_P_at_any_positive_range_cap": 1,
+        "depth_lower_bound_Q_by_range_cap": {
+          "1": 3,
+          "2": 2,
+          "3": 1
+        },
+        "k": 2,
+        "n": 8,
+        "one_layer_min_radius_P": 1,
+        "one_layer_min_radius_Q": 3,
+        "peak_interlayer_memory_unbounded_range_P": 0,
+        "peak_interlayer_memory_unbounded_range_Q": 0,
+        "peak_interlayer_memory_unbounded_range_tie": true,
+        "r": 2,
+        "rho_P": 1,
+        "rho_Q": 3,
+        "spacetime_volume_lower_bound_at_R0_1_P": 8,
+        "spacetime_volume_lower_bound_at_R0_1_Q": 24,
+        "spacetime_volume_unbounded_range_P": 8,
+        "spacetime_volume_unbounded_range_Q": 8,
+        "spacetime_volume_unbounded_range_tie": true
+      },
+      {
+        "area_ratio_Q_over_P": 4,
+        "causal_area_min_P": 1,
+        "causal_area_min_Q": 4,
+        "communication_volume_lower_bound_at_R0_1_P": 30,
+        "communication_volume_lower_bound_at_R0_1_Q": 120,
+        "communication_volume_min_P": 30,
+        "communication_volume_min_Q": 90,
+        "communication_volume_ratio_exact": "90/30",
+        "cumulative_interlayer_memory_lower_bound_at_R0_1_P": 0,
+        "cumulative_interlayer_memory_lower_bound_at_R0_1_Q": 30,
+        "depth_P_at_any_positive_range_cap": 1,
+        "depth_lower_bound_Q_by_range_cap": {
+          "1": 4,
+          "2": 2,
+          "3": 2
+        },
+        "k": 3,
+        "n": 10,
+        "one_layer_min_radius_P": 1,
+        "one_layer_min_radius_Q": 4,
+        "peak_interlayer_memory_unbounded_range_P": 0,
+        "peak_interlayer_memory_unbounded_range_Q": 0,
+        "peak_interlayer_memory_unbounded_range_tie": true,
+        "r": 1,
+        "rho_P": 1,
+        "rho_Q": 4,
+        "spacetime_volume_lower_bound_at_R0_1_P": 10,
+        "spacetime_volume_lower_bound_at_R0_1_Q": 40,
+        "spacetime_volume_unbounded_range_P": 10,
+        "spacetime_volume_unbounded_range_Q": 10,
+        "spacetime_volume_unbounded_range_tie": true
+      },
+      {
+        "area_ratio_Q_over_P": 5,
+        "causal_area_min_P": 1,
+        "causal_area_min_Q": 5,
+        "communication_volume_lower_bound_at_R0_1_P": 33,
+        "communication_volume_lower_bound_at_R0_1_Q": 165,
+        "communication_volume_min_P": 33,
+        "communication_volume_min_Q": 121,
+        "communication_volume_ratio_exact": "121/33",
+        "cumulative_interlayer_memory_lower_bound_at_R0_1_P": 0,
+        "cumulative_interlayer_memory_lower_bound_at_R0_1_Q": 44,
+        "depth_P_at_any_positive_range_cap": 1,
+        "depth_lower_bound_Q_by_range_cap": {
+          "1": 5,
+          "2": 3,
+          "3": 2
+        },
+        "k": 3,
+        "n": 11,
+        "one_layer_min_radius_P": 1,
+        "one_layer_min_radius_Q": 5,
+        "peak_interlayer_memory_unbounded_range_P": 0,
+        "peak_interlayer_memory_unbounded_range_Q": 0,
+        "peak_interlayer_memory_unbounded_range_tie": true,
+        "r": 2,
+        "rho_P": 1,
+        "rho_Q": 5,
+        "spacetime_volume_lower_bound_at_R0_1_P": 11,
+        "spacetime_volume_lower_bound_at_R0_1_Q": 55,
+        "spacetime_volume_unbounded_range_P": 11,
+        "spacetime_volume_unbounded_range_Q": 11,
+        "spacetime_volume_unbounded_range_tie": true
+      },
+      {
+        "area_ratio_Q_over_P": 6,
+        "causal_area_min_P": 1,
+        "causal_area_min_Q": 6,
+        "communication_volume_lower_bound_at_R0_1_P": 39,
+        "communication_volume_lower_bound_at_R0_1_Q": 234,
+        "communication_volume_min_P": 39,
+        "communication_volume_min_Q": 169,
+        "communication_volume_ratio_exact": "169/39",
+        "cumulative_interlayer_memory_lower_bound_at_R0_1_P": 0,
+        "cumulative_interlayer_memory_lower_bound_at_R0_1_Q": 65,
+        "depth_P_at_any_positive_range_cap": 1,
+        "depth_lower_bound_Q_by_range_cap": {
+          "1": 6,
+          "2": 3,
+          "3": 2
+        },
+        "k": 4,
+        "n": 13,
+        "one_layer_min_radius_P": 1,
+        "one_layer_min_radius_Q": 6,
+        "peak_interlayer_memory_unbounded_range_P": 0,
+        "peak_interlayer_memory_unbounded_range_Q": 0,
+        "peak_interlayer_memory_unbounded_range_tie": true,
+        "r": 1,
+        "rho_P": 1,
+        "rho_Q": 6,
+        "spacetime_volume_lower_bound_at_R0_1_P": 13,
+        "spacetime_volume_lower_bound_at_R0_1_Q": 78,
+        "spacetime_volume_unbounded_range_P": 13,
+        "spacetime_volume_unbounded_range_Q": 13,
+        "spacetime_volume_unbounded_range_tie": true
+      },
+      {
+        "area_ratio_Q_over_P": 6,
+        "causal_area_min_P": 1,
+        "causal_area_min_Q": 6,
+        "communication_volume_lower_bound_at_R0_1_P": 42,
+        "communication_volume_lower_bound_at_R0_1_Q": 252,
+        "communication_volume_min_P": 42,
+        "communication_volume_min_Q": 182,
+        "communication_volume_ratio_exact": "182/42",
+        "cumulative_interlayer_memory_lower_bound_at_R0_1_P": 0,
+        "cumulative_interlayer_memory_lower_bound_at_R0_1_Q": 70,
+        "depth_P_at_any_positive_range_cap": 1,
+        "depth_lower_bound_Q_by_range_cap": {
+          "1": 6,
+          "2": 3,
+          "3": 2
+        },
+        "k": 4,
+        "n": 14,
+        "one_layer_min_radius_P": 1,
+        "one_layer_min_radius_Q": 6,
+        "peak_interlayer_memory_unbounded_range_P": 0,
+        "peak_interlayer_memory_unbounded_range_Q": 0,
+        "peak_interlayer_memory_unbounded_range_tie": true,
+        "r": 2,
+        "rho_P": 1,
+        "rho_Q": 6,
+        "spacetime_volume_lower_bound_at_R0_1_P": 14,
+        "spacetime_volume_lower_bound_at_R0_1_Q": 84,
+        "spacetime_volume_unbounded_range_P": 14,
+        "spacetime_volume_unbounded_range_Q": 14,
+        "spacetime_volume_unbounded_range_tie": true
+      },
+      {
+        "area_ratio_Q_over_P": 7,
+        "causal_area_min_P": 1,
+        "causal_area_min_Q": 7,
+        "communication_volume_lower_bound_at_R0_1_P": 48,
+        "communication_volume_lower_bound_at_R0_1_Q": 336,
+        "communication_volume_min_P": 48,
+        "communication_volume_min_Q": 240,
+        "communication_volume_ratio_exact": "240/48",
+        "cumulative_interlayer_memory_lower_bound_at_R0_1_P": 0,
+        "cumulative_interlayer_memory_lower_bound_at_R0_1_Q": 96,
+        "depth_P_at_any_positive_range_cap": 1,
+        "depth_lower_bound_Q_by_range_cap": {
+          "1": 7,
+          "2": 4,
+          "3": 3
+        },
+        "k": 5,
+        "n": 16,
+        "one_layer_min_radius_P": 1,
+        "one_layer_min_radius_Q": 7,
+        "peak_interlayer_memory_unbounded_range_P": 0,
+        "peak_interlayer_memory_unbounded_range_Q": 0,
+        "peak_interlayer_memory_unbounded_range_tie": true,
+        "r": 1,
+        "rho_P": 1,
+        "rho_Q": 7,
+        "spacetime_volume_lower_bound_at_R0_1_P": 16,
+        "spacetime_volume_lower_bound_at_R0_1_Q": 112,
+        "spacetime_volume_unbounded_range_P": 16,
+        "spacetime_volume_unbounded_range_Q": 16,
+        "spacetime_volume_unbounded_range_tie": true
+      },
+      {
+        "area_ratio_Q_over_P": 15,
+        "causal_area_min_P": 1,
+        "causal_area_min_Q": 15,
+        "communication_volume_lower_bound_at_R0_1_P": 96,
+        "communication_volume_lower_bound_at_R0_1_Q": 1440,
+        "communication_volume_min_P": 96,
+        "communication_volume_min_Q": 992,
+        "communication_volume_ratio_exact": "992/96",
+        "cumulative_interlayer_memory_lower_bound_at_R0_1_P": 0,
+        "cumulative_interlayer_memory_lower_bound_at_R0_1_Q": 448,
+        "depth_P_at_any_positive_range_cap": 1,
+        "depth_lower_bound_Q_by_range_cap": {
+          "1": 15,
+          "2": 8,
+          "3": 5
+        },
+        "k": 10,
+        "n": 32,
+        "one_layer_min_radius_P": 1,
+        "one_layer_min_radius_Q": 15,
+        "peak_interlayer_memory_unbounded_range_P": 0,
+        "peak_interlayer_memory_unbounded_range_Q": 0,
+        "peak_interlayer_memory_unbounded_range_tie": true,
+        "r": 2,
+        "rho_P": 1,
+        "rho_Q": 15,
+        "spacetime_volume_lower_bound_at_R0_1_P": 32,
+        "spacetime_volume_lower_bound_at_R0_1_Q": 480,
+        "spacetime_volume_unbounded_range_P": 32,
+        "spacetime_volume_unbounded_range_Q": 32,
+        "spacetime_volume_unbounded_range_tie": true
+      },
+      {
+        "area_ratio_Q_over_P": 31,
+        "causal_area_min_P": 1,
+        "causal_area_min_Q": 31,
+        "communication_volume_lower_bound_at_R0_1_P": 192,
+        "communication_volume_lower_bound_at_R0_1_Q": 5952,
+        "communication_volume_min_P": 192,
+        "communication_volume_min_Q": 4032,
+        "communication_volume_ratio_exact": "4032/192",
+        "cumulative_interlayer_memory_lower_bound_at_R0_1_P": 0,
+        "cumulative_interlayer_memory_lower_bound_at_R0_1_Q": 1920,
+        "depth_P_at_any_positive_range_cap": 1,
+        "depth_lower_bound_Q_by_range_cap": {
+          "1": 31,
+          "2": 16,
+          "3": 11
+        },
+        "k": 21,
+        "n": 64,
+        "one_layer_min_radius_P": 1,
+        "one_layer_min_radius_Q": 31,
+        "peak_interlayer_memory_unbounded_range_P": 0,
+        "peak_interlayer_memory_unbounded_range_Q": 0,
+        "peak_interlayer_memory_unbounded_range_tie": true,
+        "r": 1,
+        "rho_P": 1,
+        "rho_Q": 31,
+        "spacetime_volume_lower_bound_at_R0_1_P": 64,
+        "spacetime_volume_lower_bound_at_R0_1_Q": 1984,
+        "spacetime_volume_unbounded_range_P": 64,
+        "spacetime_volume_unbounded_range_Q": 64,
+        "spacetime_volume_unbounded_range_tie": true
+      }
+    ],
+    "summary": {
+      "causal_area_min_P_formula": "1",
+      "causal_area_min_Q_formula": "floor((n-1)/2)",
+      "communication_volume_min_P_formula": "3n",
+      "communication_volume_min_Q_formula": "n*(2*floor((n-1)/2)+1)",
+      "depth_lower_bound_Q_at_range_cap_R0": "ceil(floor((n-1)/2)/R0)",
+      "extensive": "area ratio, depth at any fixed radius cap and communication volume ratio all diverge as n grows; exact integer values listed for the declared n",
+      "rho_P_formula": "1",
+      "rho_Q_formula": "floor((n-1)/2)"
+    },
+    "tie_coordinates": [
+      "spacetime_volume_without_range_cap",
+      "peak_interlayer_memory_without_range_cap"
+    ]
+  },
+  "rho_formula_certificates": {
+    "all_checks_pass": true,
+    "cap": {
+      "exclude_multiples_of_3": true,
+      "n_max": 60,
+      "n_min": 4
+    },
+    "failures": 0,
+    "id": "R18CA-07",
+    "identity_checked": "P_n * Q_n = 1 in GF(2)[S]/(S^n-1) by exact cyclic bit-mask convolution; Q_n evaluated from the closed form D_k(S^3)",
+    "n_checked": 38,
+    "rows": [
+      {
+        "distinct_P_Q": false,
+        "distinct_matches_n_ge_5": true,
+        "inverse_identity_checked": true,
+        "k": 1,
+        "n": 4,
+        "ok": true,
+        "r": 1,
+        "rho_P": 1,
+        "rho_Q": 1,
+        "rho_formula_value": 1,
+        "support_count_Q": 3,
+        "support_count_is_2k_plus_1": true,
+        "support_matches_predicted": true,
+        "symmetric": true
+      },
+      {
+        "distinct_P_Q": true,
+        "distinct_matches_n_ge_5": true,
+        "inverse_identity_checked": true,
+        "k": 1,
+        "n": 5,
+        "ok": true,
+        "r": 2,
+        "rho_P": 1,
+        "rho_Q": 2,
+        "rho_formula_value": 2,
+        "support_count_Q": 3,
+        "support_count_is_2k_plus_1": true,
+        "support_matches_predicted": true,
+        "symmetric": true
+      },
+      {
+        "distinct_P_Q": true,
+        "distinct_matches_n_ge_5": true,
+        "inverse_identity_checked": true,
+        "k": 2,
+        "n": 7,
+        "ok": true,
+        "r": 1,
+        "rho_P": 1,
+        "rho_Q": 3,
+        "rho_formula_value": 3,
+        "support_count_Q": 5,
+        "support_count_is_2k_plus_1": true,
+        "support_matches_predicted": true,
+        "symmetric": true
+      },
+      {
+        "distinct_P_Q": true,
+        "distinct_matches_n_ge_5": true,
+        "inverse_identity_checked": true,
+        "k": 2,
+        "n": 8,
+        "ok": true,
+        "r": 2,
+        "rho_P": 1,
+        "rho_Q": 3,
+        "rho_formula_value": 3,
+        "support_count_Q": 5,
+        "support_count_is_2k_plus_1": true,
+        "support_matches_predicted": true,
+        "symmetric": true
+      },
+      {
+        "distinct_P_Q": true,
+        "distinct_matches_n_ge_5": true,
+        "inverse_identity_checked": true,
+        "k": 3,
+        "n": 10,
+        "ok": true,
+        "r": 1,
+        "rho_P": 1,
+        "rho_Q": 4,
+        "rho_formula_value": 4,
+        "support_count_Q": 7,
+        "support_count_is_2k_plus_1": true,
+        "support_matches_predicted": true,
+        "symmetric": true
+      },
+      {
+        "distinct_P_Q": true,
+        "distinct_matches_n_ge_5": true,
+        "inverse_identity_checked": true,
+        "k": 3,
+        "n": 11,
+        "ok": true,
+        "r": 2,
+        "rho_P": 1,
+        "rho_Q": 5,
+        "rho_formula_value": 5,
+        "support_count_Q": 7,
+        "support_count_is_2k_plus_1": true,
+        "support_matches_predicted": true,
+        "symmetric": true
+      },
+      {
+        "distinct_P_Q": true,
+        "distinct_matches_n_ge_5": true,
+        "inverse_identity_checked": true,
+        "k": 4,
+        "n": 13,
+        "ok": true,
+        "r": 1,
+        "rho_P": 1,
+        "rho_Q": 6,
+        "rho_formula_value": 6,
+        "support_count_Q": 9,
+        "support_count_is_2k_plus_1": true,
+        "support_matches_predicted": true,
+        "symmetric": true
+      },
+      {
+        "distinct_P_Q": true,
+        "distinct_matches_n_ge_5": true,
+        "inverse_identity_checked": true,
+        "k": 4,
+        "n": 14,
+        "ok": true,
+        "r": 2,
+        "rho_P": 1,
+        "rho_Q": 6,
+        "rho_formula_value": 6,
+        "support_count_Q": 9,
+        "support_count_is_2k_plus_1": true,
+        "support_matches_predicted": true,
+        "symmetric": true
+      },
+      {
+        "distinct_P_Q": true,
+        "distinct_matches_n_ge_5": true,
+        "inverse_identity_checked": true,
+        "k": 5,
+        "n": 16,
+        "ok": true,
+        "r": 1,
+        "rho_P": 1,
+        "rho_Q": 7,
+        "rho_formula_value": 7,
+        "support_count_Q": 11,
+        "support_count_is_2k_plus_1": true,
+        "support_matches_predicted": true,
+        "symmetric": true
+      },
+      {
+        "distinct_P_Q": true,
+        "distinct_matches_n_ge_5": true,
+        "inverse_identity_checked": true,
+        "k": 5,
+        "n": 17,
+        "ok": true,
+        "r": 2,
+        "rho_P": 1,
+        "rho_Q": 8,
+        "rho_formula_value": 8,
+        "support_count_Q": 11,
+        "support_count_is_2k_plus_1": true,
+        "support_matches_predicted": true,
+        "symmetric": true
+      },
+      {
+        "distinct_P_Q": true,
+        "distinct_matches_n_ge_5": true,
+        "inverse_identity_checked": true,
+        "k": 6,
+        "n": 19,
+        "ok": true,
+        "r": 1,
+        "rho_P": 1,
+        "rho_Q": 9,
+        "rho_formula_value": 9,
+        "support_count_Q": 13,
+        "support_count_is_2k_plus_1": true,
+        "support_matches_predicted": true,
+        "symmetric": true
+      },
+      {
+        "distinct_P_Q": true,
+        "distinct_matches_n_ge_5": true,
+        "inverse_identity_checked": true,
+        "k": 6,
+        "n": 20,
+        "ok": true,
+        "r": 2,
+        "rho_P": 1,
+        "rho_Q": 9,
+        "rho_formula_value": 9,
+        "support_count_Q": 13,
+        "support_count_is_2k_plus_1": true,
+        "support_matches_predicted": true,
+        "symmetric": true
+      },
+      {
+        "distinct_P_Q": true,
+        "distinct_matches_n_ge_5": true,
+        "inverse_identity_checked": true,
+        "k": 7,
+        "n": 22,
+        "ok": true,
+        "r": 1,
+        "rho_P": 1,
+        "rho_Q": 10,
+        "rho_formula_value": 10,
+        "support_count_Q": 15,
+        "support_count_is_2k_plus_1": true,
+        "support_matches_predicted": true,
+        "symmetric": true
+      },
+      {
+        "distinct_P_Q": true,
+        "distinct_matches_n_ge_5": true,
+        "inverse_identity_checked": true,
+        "k": 7,
+        "n": 23,
+        "ok": true,
+        "r": 2,
+        "rho_P": 1,
+        "rho_Q": 11,
+        "rho_formula_value": 11,
+        "support_count_Q": 15,
+        "support_count_is_2k_plus_1": true,
+        "support_matches_predicted": true,
+        "symmetric": true
+      },
+      {
+        "distinct_P_Q": true,
+        "distinct_matches_n_ge_5": true,
+        "inverse_identity_checked": true,
+        "k": 8,
+        "n": 25,
+        "ok": true,
+        "r": 1,
+        "rho_P": 1,
+        "rho_Q": 12,
+        "rho_formula_value": 12,
+        "support_count_Q": 17,
+        "support_count_is_2k_plus_1": true,
+        "support_matches_predicted": true,
+        "symmetric": true
+      },
+      {
+        "distinct_P_Q": true,
+        "distinct_matches_n_ge_5": true,
+        "inverse_identity_checked": true,
+        "k": 8,
+        "n": 26,
+        "ok": true,
+        "r": 2,
+        "rho_P": 1,
+        "rho_Q": 12,
+        "rho_formula_value": 12,
+        "support_count_Q": 17,
+        "support_count_is_2k_plus_1": true,
+        "support_matches_predicted": true,
+        "symmetric": true
+      },
+      {
+        "distinct_P_Q": true,
+        "distinct_matches_n_ge_5": true,
+        "inverse_identity_checked": true,
+        "k": 9,
+        "n": 28,
+        "ok": true,
+        "r": 1,
+        "rho_P": 1,
+        "rho_Q": 13,
+        "rho_formula_value": 13,
+        "support_count_Q": 19,
+        "support_count_is_2k_plus_1": true,
+        "support_matches_predicted": true,
+        "symmetric": true
+      },
+      {
+        "distinct_P_Q": true,
+        "distinct_matches_n_ge_5": true,
+        "inverse_identity_checked": true,
+        "k": 9,
+        "n": 29,
+        "ok": true,
+        "r": 2,
+        "rho_P": 1,
+        "rho_Q": 14,
+        "rho_formula_value": 14,
+        "support_count_Q": 19,
+        "support_count_is_2k_plus_1": true,
+        "support_matches_predicted": true,
+        "symmetric": true
+      },
+      {
+        "distinct_P_Q": true,
+        "distinct_matches_n_ge_5": true,
+        "inverse_identity_checked": true,
+        "k": 10,
+        "n": 31,
+        "ok": true,
+        "r": 1,
+        "rho_P": 1,
+        "rho_Q": 15,
+        "rho_formula_value": 15,
+        "support_count_Q": 21,
+        "support_count_is_2k_plus_1": true,
+        "support_matches_predicted": true,
+        "symmetric": true
+      },
+      {
+        "distinct_P_Q": true,
+        "distinct_matches_n_ge_5": true,
+        "inverse_identity_checked": true,
+        "k": 10,
+        "n": 32,
+        "ok": true,
+        "r": 2,
+        "rho_P": 1,
+        "rho_Q": 15,
+        "rho_formula_value": 15,
+        "support_count_Q": 21,
+        "support_count_is_2k_plus_1": true,
+        "support_matches_predicted": true,
+        "symmetric": true
+      },
+      {
+        "distinct_P_Q": true,
+        "distinct_matches_n_ge_5": true,
+        "inverse_identity_checked": true,
+        "k": 11,
+        "n": 34,
+        "ok": true,
+        "r": 1,
+        "rho_P": 1,
+        "rho_Q": 16,
+        "rho_formula_value": 16,
+        "support_count_Q": 23,
+        "support_count_is_2k_plus_1": true,
+        "support_matches_predicted": true,
+        "symmetric": true
+      },
+      {
+        "distinct_P_Q": true,
+        "distinct_matches_n_ge_5": true,
+        "inverse_identity_checked": true,
+        "k": 11,
+        "n": 35,
+        "ok": true,
+        "r": 2,
+        "rho_P": 1,
+        "rho_Q": 17,
+        "rho_formula_value": 17,
+        "support_count_Q": 23,
+        "support_count_is_2k_plus_1": true,
+        "support_matches_predicted": true,
+        "symmetric": true
+      },
+      {
+        "distinct_P_Q": true,
+        "distinct_matches_n_ge_5": true,
+        "inverse_identity_checked": true,
+        "k": 12,
+        "n": 37,
+        "ok": true,
+        "r": 1,
+        "rho_P": 1,
+        "rho_Q": 18,
+        "rho_formula_value": 18,
+        "support_count_Q": 25,
+        "support_count_is_2k_plus_1": true,
+        "support_matches_predicted": true,
+        "symmetric": true
+      },
+      {
+        "distinct_P_Q": true,
+        "distinct_matches_n_ge_5": true,
+        "inverse_identity_checked": true,
+        "k": 12,
+        "n": 38,
+        "ok": true,
+        "r": 2,
+        "rho_P": 1,
+        "rho_Q": 18,
+        "rho_formula_value": 18,
+        "support_count_Q": 25,
+        "support_count_is_2k_plus_1": true,
+        "support_matches_predicted": true,
+        "symmetric": true
+      },
+      {
+        "distinct_P_Q": true,
+        "distinct_matches_n_ge_5": true,
+        "inverse_identity_checked": true,
+        "k": 13,
+        "n": 40,
+        "ok": true,
+        "r": 1,
+        "rho_P": 1,
+        "rho_Q": 19,
+        "rho_formula_value": 19,
+        "support_count_Q": 27,
+        "support_count_is_2k_plus_1": true,
+        "support_matches_predicted": true,
+        "symmetric": true
+      },
+      {
+        "distinct_P_Q": true,
+        "distinct_matches_n_ge_5": true,
+        "inverse_identity_checked": true,
+        "k": 13,
+        "n": 41,
+        "ok": true,
+        "r": 2,
+        "rho_P": 1,
+        "rho_Q": 20,
+        "rho_formula_value": 20,
+        "support_count_Q": 27,
+        "support_count_is_2k_plus_1": true,
+        "support_matches_predicted": true,
+        "symmetric": true
+      },
+      {
+        "distinct_P_Q": true,
+        "distinct_matches_n_ge_5": true,
+        "inverse_identity_checked": true,
+        "k": 14,
+        "n": 43,
+        "ok": true,
+        "r": 1,
+        "rho_P": 1,
+        "rho_Q": 21,
+        "rho_formula_value": 21,
+        "support_count_Q": 29,
+        "support_count_is_2k_plus_1": true,
+        "support_matches_predicted": true,
+        "symmetric": true
+      },
+      {
+        "distinct_P_Q": true,
+        "distinct_matches_n_ge_5": true,
+        "inverse_identity_checked": true,
+        "k": 14,
+        "n": 44,
+        "ok": true,
+        "r": 2,
+        "rho_P": 1,
+        "rho_Q": 21,
+        "rho_formula_value": 21,
+        "support_count_Q": 29,
+        "support_count_is_2k_plus_1": true,
+        "support_matches_predicted": true,
+        "symmetric": true
+      },
+      {
+        "distinct_P_Q": true,
+        "distinct_matches_n_ge_5": true,
+        "inverse_identity_checked": true,
+        "k": 15,
+        "n": 46,
+        "ok": true,
+        "r": 1,
+        "rho_P": 1,
+        "rho_Q": 22,
+        "rho_formula_value": 22,
+        "support_count_Q": 31,
+        "support_count_is_2k_plus_1": true,
+        "support_matches_predicted": true,
+        "symmetric": true
+      },
+      {
+        "distinct_P_Q": true,
+        "distinct_matches_n_ge_5": true,
+        "inverse_identity_checked": true,
+        "k": 15,
+        "n": 47,
+        "ok": true,
+        "r": 2,
+        "rho_P": 1,
+        "rho_Q": 23,
+        "rho_formula_value": 23,
+        "support_count_Q": 31,
+        "support_count_is_2k_plus_1": true,
+        "support_matches_predicted": true,
+        "symmetric": true
+      },
+      {
+        "distinct_P_Q": true,
+        "distinct_matches_n_ge_5": true,
+        "inverse_identity_checked": true,
+        "k": 16,
+        "n": 49,
+        "ok": true,
+        "r": 1,
+        "rho_P": 1,
+        "rho_Q": 24,
+        "rho_formula_value": 24,
+        "support_count_Q": 33,
+        "support_count_is_2k_plus_1": true,
+        "support_matches_predicted": true,
+        "symmetric": true
+      },
+      {
+        "distinct_P_Q": true,
+        "distinct_matches_n_ge_5": true,
+        "inverse_identity_checked": true,
+        "k": 16,
+        "n": 50,
+        "ok": true,
+        "r": 2,
+        "rho_P": 1,
+        "rho_Q": 24,
+        "rho_formula_value": 24,
+        "support_count_Q": 33,
+        "support_count_is_2k_plus_1": true,
+        "support_matches_predicted": true,
+        "symmetric": true
+      },
+      {
+        "distinct_P_Q": true,
+        "distinct_matches_n_ge_5": true,
+        "inverse_identity_checked": true,
+        "k": 17,
+        "n": 52,
+        "ok": true,
+        "r": 1,
+        "rho_P": 1,
+        "rho_Q": 25,
+        "rho_formula_value": 25,
+        "support_count_Q": 35,
+        "support_count_is_2k_plus_1": true,
+        "support_matches_predicted": true,
+        "symmetric": true
+      },
+      {
+        "distinct_P_Q": true,
+        "distinct_matches_n_ge_5": true,
+        "inverse_identity_checked": true,
+        "k": 17,
+        "n": 53,
+        "ok": true,
+        "r": 2,
+        "rho_P": 1,
+        "rho_Q": 26,
+        "rho_formula_value": 26,
+        "support_count_Q": 35,
+        "support_count_is_2k_plus_1": true,
+        "support_matches_predicted": true,
+        "symmetric": true
+      },
+      {
+        "distinct_P_Q": true,
+        "distinct_matches_n_ge_5": true,
+        "inverse_identity_checked": true,
+        "k": 18,
+        "n": 55,
+        "ok": true,
+        "r": 1,
+        "rho_P": 1,
+        "rho_Q": 27,
+        "rho_formula_value": 27,
+        "support_count_Q": 37,
+        "support_count_is_2k_plus_1": true,
+        "support_matches_predicted": true,
+        "symmetric": true
+      },
+      {
+        "distinct_P_Q": true,
+        "distinct_matches_n_ge_5": true,
+        "inverse_identity_checked": true,
+        "k": 18,
+        "n": 56,
+        "ok": true,
+        "r": 2,
+        "rho_P": 1,
+        "rho_Q": 27,
+        "rho_formula_value": 27,
+        "support_count_Q": 37,
+        "support_count_is_2k_plus_1": true,
+        "support_matches_predicted": true,
+        "symmetric": true
+      },
+      {
+        "distinct_P_Q": true,
+        "distinct_matches_n_ge_5": true,
+        "inverse_identity_checked": true,
+        "k": 19,
+        "n": 58,
+        "ok": true,
+        "r": 1,
+        "rho_P": 1,
+        "rho_Q": 28,
+        "rho_formula_value": 28,
+        "support_count_Q": 39,
+        "support_count_is_2k_plus_1": true,
+        "support_matches_predicted": true,
+        "symmetric": true
+      },
+      {
+        "distinct_P_Q": true,
+        "distinct_matches_n_ge_5": true,
+        "inverse_identity_checked": true,
+        "k": 19,
+        "n": 59,
+        "ok": true,
+        "r": 2,
+        "rho_P": 1,
+        "rho_Q": 29,
+        "rho_formula_value": 29,
+        "support_count_Q": 39,
+        "support_count_is_2k_plus_1": true,
+        "support_matches_predicted": true,
+        "symmetric": true
+      }
+    ]
+  },
+  "round": 18,
+  "sources": [
+    {
+      "authors": "D. Hernandez Serrano, A. Martin del Rey",
+      "caveat": "Peer-reviewed journal article; the fetched PDF is the University of Salamanca repository copy. The R=1 original formula is attributed therein to Encinas and del Rey (2007), not independently fetched here.",
+      "doi": "10.1016/j.amc.2019.03.060",
+      "key": "HSMR2019",
+      "response_id": "my0rslyprs3506",
+      "title": "A closed formula for the inverse of a reversible cellular automaton with (2R+1)-cyclic rule",
+      "url": "https://gredos.usal.es/bitstream/handle/10366/161854/06%5BHM%5DAMC.pdf?isAllowed=y&sequence=1",
+      "used": "Primary source for the closed-form inverse of reversible (2R+1)-cyclic binary CA on finite rings. Theorem 1 (inverse transition dipolynomial D_b/N(x^N)), Theorem 2, Theorem 3, Corollary 4, and Theorem 4: for Rule 150 with n=3k+r, r in {1,2} (i.e. 3 does not divide n), the inverse dipolynomial is D_k(x^3)=1+sum_{i=1}^k (x^{3i}+x^{-3i}) mod x^n-1, with local rule sum_{l=-k}^k s_{i+3l}; Table 2 lists explicit formulas n=4,5,7,8,10,11,16,17 and Example 2 gives n=10.",
+      "venue": "Applied Mathematics and Computation 357 (2019) 23-34"
+    },
+    {
+      "authors": "O. Martin, A. M. Odlyzko, S. Wolfram",
+      "caveat": "Metadata and statements verified from search snippets (the PDF exceeds the fetch size limit); no theorem number is claimed and our explicit identity is proved self-containedly in this lane.",
+      "doi": "10.1007/BF01223745",
+      "key": "MOW1984",
+      "response_id": "my0rwsni875jxe",
+      "title": "Algebraic Properties of Cellular Automata",
+      "url": "https://content.wolfram.com/sw-publications/2020/07/algebraic-properties-cellular-automata.pdf",
+      "used": "Background for additive binary CA polynomial representation in GF(2)[x]/(x^n-1), the Rule-150 update polynomial T(x)=x+1+x^{-1}, and the invertibility criterion gcd(T(x),x^n-1)=1.",
+      "venue": "Communications in Mathematical Physics 93(2) (1984) 219-258"
+    },
+    {
+      "authors": "L. Piroli, J. I. Cirac, G. Sierra",
+      "caveat": "Quantum/unitary setting; cited as background, never as a claim about our classical deterministic binary CA or as a quantum/SR/physics result.",
+      "doi": "10.1103/PhysRevLett.125.190402",
+      "key": "PIROLI2020",
+      "response_id": "my0rx0vhuiak7n",
+      "title": "Quantum Cellular Automata, Tensor Networks, and Area Laws",
+      "url": "https://arxiv.org/abs/2007.15371v3",
+      "used": "Background context only: local cellular maps are identified with tensor-network (PEPU) realizations whose bond dimension need not depend on system size, and area-law behaviour; motivates asking whether tensor-network bond costs can separate matched spectra.",
+      "venue": "Physical Review Letters 125, 190402 (2020)"
+    },
+    {
+      "authors": "Y. Shi, L.-M. Duan, G. Vidal",
+      "caveat": "Quantum many-body context; only the standard rank-across-a-cut fact is used, and our no-go for fixed-order tensor-network bond costs follows from the exact rank formula certified in this lane.",
+      "doi": "10.1103/PhysRevA.74.022320",
+      "key": "SHIDUANVIDAL2006",
+      "response_id": "my0rs3jb7gpyy5",
+      "title": "Classical simulation of quantum many-body systems with a tree tensor network",
+      "url": "https://arxiv.org/abs/quant-ph/0511070",
+      "used": "Background: canonical tree tensor networks have bond dimension on an edge equal to the bipartite Schmidt rank (flattening rank), hence fixed-layout exact tree-network bond costs are spectral/cut-rank data.",
+      "venue": "Physical Review A 74, 022320 (2006)"
+    },
+    {
+      "authors": "G. A. Hedlund",
+      "caveat": "Infinite-line symbolic-dynamics setting; our finite periodic ring Rule-150 inverse radius growing with n is a finite-ring phenomenon.",
+      "doi": "10.1007/BF01691062",
+      "key": "HEDLUND1969",
+      "response_id": "my0rwsni875jxe",
+      "title": "Endomorphisms and automorphisms of the shift dynamical system",
+      "url": "https://doi.org/10.1007/BF01691062",
+      "used": "Background (Curtis-Hedlund-Lyndon): reversible cellular automata are shift-commuting homeomorphisms with finite-radius inverse.",
+      "venue": "Mathematical Systems Theory 3(4) (1969) 320-375"
+    },
+    {
+      "authors": "S. Wolfram",
+      "caveat": "Context only; no theorem of this paper is used as a premise.",
+      "doi": "10.1016/0167-2789(84)90245-8",
+      "key": "WOLFRAM1984",
+      "response_id": "my0rrwuu8istqy",
+      "title": "Universality and Complexity in Cellular Automata",
+      "url": "https://www.sciencedirect.com/science/article/pii/0167278984902458",
+      "used": "Background for elementary cellular automaton numbering (Rule 150).",
+      "venue": "Physica D 10(1-2) (1984) 1-35"
+    },
+    {
+      "authors": "S. Wolfram",
+      "caveat": "Not peer-reviewed; used only as qualitative context.",
+      "doi": null,
+      "key": "WOLFRAM_NKS_INVERSE",
+      "response_id": "my0rsi9tvygysn",
+      "title": "Inverse [cellular automaton] rules (A New Kind of Science online note)",
+      "url": "https://wolframscience.com/nks/notes-9-2--inverse-cellular-automaton-rules/",
+      "used": "Background: inverses of reversible CA can require larger neighbourhoods; for k=2, r=1 the reversible rules on the infinite line have neighbourhood size s=1, illustrating that our growing ring inverse radius is a periodic-ring effect (Rule 150 is not reversible on the infinite line).",
+      "venue": "wolframscience.com online note 9.2"
+    }
+  ],
+  "spectrum_certificates": {
+    "all_checks_pass": true,
+    "exhaustive": [
+      {
+        "all_equal": true,
+        "cuts_checked": 1022,
+        "distinct_lambda_values": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "lambda_mismatches": 0,
+        "max_lambda": 5,
+        "n": 5
+      },
+      {
+        "all_equal": true,
+        "cuts_checked": 16382,
+        "distinct_lambda_values": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "lambda_mismatches": 0,
+        "max_lambda": 7,
+        "n": 7
+      }
+    ],
+    "id": "R18CA-08",
+    "sampled": [
+      {
+        "all_equal": true,
+        "cuts_checked": 272,
+        "distinct_lambda_values": [
+          1,
+          2
+        ],
+        "lambda_mismatches": 0,
+        "max_lambda": 2,
+        "n": 8,
+        "rule": "all labeled cuts A with min(|A|, 2n-|A|) <= 2"
+      },
+      {
+        "all_equal": true,
+        "cuts_checked": 420,
+        "distinct_lambda_values": [
+          1,
+          2
+        ],
+        "lambda_mismatches": 0,
+        "max_lambda": 2,
+        "n": 10,
+        "rule": "all labeled cuts A with min(|A|, 2n-|A|) <= 2"
+      },
+      {
+        "all_equal": true,
+        "cuts_checked": 506,
+        "distinct_lambda_values": [
+          1,
+          2
+        ],
+        "lambda_mismatches": 0,
+        "max_lambda": 2,
+        "n": 11,
+        "rule": "all labeled cuts A with min(|A|, 2n-|A|) <= 2"
+      },
+      {
+        "all_equal": true,
+        "cuts_checked": 702,
+        "distinct_lambda_values": [
+          1,
+          2
+        ],
+        "lambda_mismatches": 0,
+        "max_lambda": 2,
+        "n": 13,
+        "rule": "all labeled cuts A with min(|A|, 2n-|A|) <= 2"
+      },
+      {
+        "all_equal": true,
+        "cuts_checked": 812,
+        "distinct_lambda_values": [
+          1,
+          2
+        ],
+        "lambda_mismatches": 0,
+        "max_lambda": 2,
+        "n": 14,
+        "rule": "all labeled cuts A with min(|A|, 2n-|A|) <= 2"
+      },
+      {
+        "all_equal": true,
+        "cuts_checked": 1056,
+        "distinct_lambda_values": [
+          1,
+          2
+        ],
+        "lambda_mismatches": 0,
+        "max_lambda": 2,
+        "n": 16,
+        "rule": "all labeled cuts A with min(|A|, 2n-|A|) <= 2"
+      }
+    ],
+    "total_cuts_checked": 21172,
+    "total_lambda_mismatches": 0
+  },
+  "summary": {
+    "all_checks_passed": true,
+    "check_count": 10,
+    "checks": [
+      {
+        "detail": "n_checked=38 failures=0",
+        "name": "rho_formula_certificates",
+        "ok": true
+      },
+      {
+        "detail": "total_cuts=21172 mismatches=0",
+        "name": "spectrum_exhaustive_n5_n7",
+        "ok": true
+      },
+      {
+        "detail": "cuts=172 lambda_mism=0 flat_fail=0 rank_fail=0",
+        "name": "gram_spot_checks",
+        "ok": true
+      },
+      {
+        "detail": "rows=13 pinned=[5, 8, 16, 32, 64]",
+        "name": "depth_certificates",
+        "ok": true
+      },
+      {
+        "detail": "rows=10; n=5 vs n=64 exact values checked",
+        "name": "resource_separation_exact_values",
+        "ok": true
+      },
+      {
+        "detail": "failures=0 rows=10",
+        "name": "power_execution_certificates",
+        "ok": true
+      },
+      {
+        "detail": "n=5,7 inverse identity and radii",
+        "name": "manual_arithmetic_spots",
+        "ok": true
+      },
+      {
+        "detail": "analytic theorems marked proved",
+        "name": "theorem_statuses",
+        "ok": true
+      },
+      {
+        "detail": "O1-O8 with open questions present",
+        "name": "obstruction_register_complete",
+        "ok": true
+      },
+      {
+        "detail": "7 source records with URLs/DOIs/response ids",
+        "name": "sources_exact_provenance",
+        "ok": true
+      }
+    ],
+    "checks_passed": 10
+  },
+  "theorems": {
+    "R18CA-01": {
+      "status": "proved (declaration)",
+      "summary": "Seven named axioms G1-G7, exact integer cost coordinates (depth, max radius, radius sum, causal area, communication volume, spacetime volume, peak/cumulative memory), labeled boundary spectrum B(T), and graph tensors T_P with dependency radius rho.",
+      "title": "Declared model G for deterministic cellular-spacetime presentations"
+    },
+    "R18CA-02": {
+      "all_n": true,
+      "proof_ref": "notes.md sec.2",
+      "statement": "Let n>=4 with 3 not dividing n, n=3k+r (r in {1,2}), and P_n=1+S+S^{-1} in R_n=GF(2)[S]/(S^n-1). Then P_n is a unit, P_n^{-1}=D_k(S^3)=1+sum_{i=1}^k(S^{3i}+S^{-3i}), supp(P_n^{-1})={e in [0,n-1]: e mod 3 in {0,n mod 3}} of size 2k+1, rho(P_n)=1, rho(P_n^{-1})=floor((n-1)/2), and P_n != P_n^{-1} for n>=5 (P_4=P_4^{-1}).",
+      "status": "proved",
+      "title": "All-n closed form, support and causal radius of the Rule-150 inverse"
+    },
+    "R18CA-03": {
+      "all_n": true,
+      "proof_ref": "notes.md sec.3",
+      "statement": "For every n>=4 with 3 not dividing n, the graph codes C_{P_n} and C_{Q_n} with Q_n=P_n^{-1} satisfy C_{P_n}^perp=C_{Q_n} and lambda_{P_n}(A)=lambda_{Q_n}(A) on every nonempty proper labeled leg subset A of the 2n boundary legs; both complete labeled spectra B(T_{P_n}) and B(T_{Q_n}) are flat with rank 2^{lambda(A)} and nonzero eigenvalue 2^{-lambda(A)} on every cut, hence are identical. The boundary tensors are distinct for n>=5.",
+      "status": "proved",
+      "title": "All-n matched complete labeled boundary spectra via graph-code duality"
+    },
+    "R18CA-04": {
+      "all_n": true,
+      "proof_ref": "notes.md sec.4",
+      "statement": "For any circulant P (graph tensor T_P, rho(P)=dep(P)) and any deterministic layered presentation C in model G computing T_P pointwise (additive or nonlinear layers), sum_s R_s >= rho(P), max_s R_s * tau >= rho(P), tau >= ceil(rho(P)/R0) if every R_s <= R0, max_s R_s >= ceil(rho(P)/tau0) if tau <= tau0, and Omega(C)=n*sum_s(2R_s+1) >= n*(2*rho(P)+1).",
+      "status": "proved",
+      "title": "Dependency-cone resource bridge for all deterministic presentations"
+    },
+    "R18CA-05": {
+      "all_n": true,
+      "proof_ref": "notes.md sec.5",
+      "statement": "For every graph tensor T_P, A_min(T_P)=rho(P), the minimum one-layer radius is rho(P), and Omega_min(T_P)=n*(2rho(P)+1). For the matched pair (P_n,Q_n), n>=4, 3 not dividing n: A_min=1 vs floor((n-1)/2); one-layer min radius 1 vs floor((n-1)/2); D_R0(P_n)=1 vs D_R0(Q_n)>=ceil(floor((n-1)/2)/R0) for every fixed R0>=1; Omega_min=3n vs n*(2floor((n-1)/2)+1). The area ratio, range-capped depth ratio and communication volume ratio are unbounded as n grows. Without a range cap spacetime volume and peak memory tie.",
+      "status": "proved",
+      "title": "Exact causal area/communication/one-layer-radius and extensive separation"
+    },
+    "R18CA-06": {
+      "all_n": true,
+      "proof_ref": "notes.md sec.6",
+      "statement": "No function of the complete labeled boundary spectrum B(T) can separate T_{P_n} from T_{Q_n}, whose causal area, range-capped depth, minimum one-layer radius and communication volume differ. Quantitatively, any B-based lower bound valid for all T in the class is <=1 on the shared B while A_min(Q_n)=floor((n-1)/2); any B-based upper bound is >=floor((n-1)/2). All flattening entropies lambda(A), cut-determined prices sum_U a_U lambda(U) with a_U>=0, CVZ functionals on additive tensors and fixed-order exact tensor-network bond costs 2^{max prefix lambda} are functions of B and therefore matched. Scope: no claim about arbitrary invariants or non-classical models; rho is a tensor-level non-spectral bridge.",
+      "status": "proved",
+      "title": "Scoped spectral-blindness no-go (quantitative)"
+    },
+    "R18CA-07": {
+      "proof_ref": "data/results.json rho_formula_certificates",
+      "statement": "For all 38 declared n in [4,60] with 3 not dividing n, exact GF(2) convolution verifies P_n*Q_n=1, the support equals the predicted residue set of size 2k+1, rho(P_n)=1, rho(Q_n)=floor((n-1)/2), symmetry, and distinctness for n>=5.",
+      "status": "proved (bounded exact cap n<=60)",
+      "title": "Bounded exact closed-form inverse/support/radius certificates"
+    },
+    "R18CA-08": {
+      "proof_ref": "data/results.json spectrum_certificates, gram_spot_checks",
+      "statement": "Exhaustive transfer-formula comparison on all 1022 cuts at n=5 and all 16382 cuts at n=7 (0 mismatches), deterministic small-side samples for n in {8,10,11,13,14,16} (0 mismatches), and exact rational Gram/flat-identity/integer-charpoly checks on 172 declared cuts at n=5,7 (0 discrepancies).",
+      "status": "independently reproduced (bounded caps)",
+      "title": "Exact complete-spectrum and Gram/charpoly certificates"
+    },
+    "R18CA-09": {
+      "proof_ref": "data/results.json depth_certificates",
+      "statement": "Exact BFS in the unit subgroup of R_n yields additive radius-one depth 1 for P_n and d(n)-1 for Q_n on the declared n list (including n=11 depth 30, n=13 depth 20, n=31 depth 30, n=32 depth 15, n=64 depth 31). Every depth is >=rho(Q_n). For n in {5,8,16,32,64} the additive depth equals rho(Q_n), pinning the all-deterministic radius-one minimum depth exactly to rho(Q_n).",
+      "status": "proved (bounded exact caps declared)",
+      "title": "Exact additive radius-one depth BFS certificates and pinned all-deterministic cases"
+    },
+    "R18CA-10": {
+      "all_n": true,
+      "proof_ref": "notes.md sec.7",
+      "statement": "For circulant polynomials, rho(AB)<=rho(A)+rho(B). For P_n and 1<=k<=floor((n-1)/2), rho(P_n^k)=k, so A_min(T_{P_n^k})=k is exactly linear under k-fold repeated execution, while the dual (P_n^k)^{-1}=Q_n^k gives matched complete labeled spectra at every k. No closed form is claimed for rho(Q_n^k) for k>1.",
+      "status": "proved",
+      "title": "Composition and repeated execution: subadditivity and exact linear area growth"
+    },
+    "R18CA-11": {
+      "proof_ref": "notes.md sec.8",
+      "statement": "Without a range cap, spacetime volume n*tau and peak interlayer memory tie between the matched pair (both attained at depth 1). The lower bound rho applies to all deterministic presentations, but the exact BFS depths are exact within additive GF(2)-linear radius-one layers; nonlinear layers might in principle be shorter than additive depth while never below rho. No geometric-price separation, no asymptotic claim beyond proved identities, and no quantum/SR/physics claim is made.",
+      "status": "proved (scope/negative)",
+      "title": "Honest ties, nonlinear scope and non-claims"
+    }
+  }
+}

@@ -459,3 +459,21 @@ python3 -m pytest -q tests/test_round17_*.py   # sibling snapshot: 166 passed, 5
 
 Owned outputs: `core.py`, `run_all.py`, `data/results.json`, `manifest.json`,
 `notes.md`, `claims.tsv`, `tests/test_round17_spec_adv.py`.
+
+
+> **Post-repair addendum (integration).** The original Wave-2 audit recorded 16 discrepancies
+> (D01–D16), including stale provenance (28 entries in 7 lanes), inverse caps mismatch
+> (LP constraints 127 > 64 > 12), balanced U_4 notation collision, source-ledger stale
+> Conjecture-F-open statements and CW/stabilizer coverage gaps, support-cone witness wording,
+> diagonal/balanced/inverse/CA notation fixes, Lean17 not yet merged, and non-hermetic
+> determinism tests. Integration repaired all contract/notation/caps/provenance issues:
+> all lane provenance refreshed (0 stale), caps aligned to 128/8/64/8 with 0 violations,
+> balanced uses Delta_4 (no U_4 collision), source ledger records Conjecture F as proved
+> abstractly by foundations F1–F6 with spectral existence separate plus supplemental CW/
+> stabilizer sources, support-cone witness corrected with outside-cone g_n, Round-17 Lean
+> merged (41 public theorems, 4 tests, Lake target, 65 jobs), and Round-17 tests grouped
+> sequentially. Refreshed audit: **243 checks 0 failures**, 0 contract violations, 2 hygiene
+> records, convention counts consistent 2 / scope 12 / needs 0 / conflict 0, discrepancy
+> counts consistent 3 / scope 13 / needs 0 / conflict 0, verdict ledger 52 entries with
+> consistent 25 / scope 27 / needs 0 / conflict 0. Original findings are retained in the
+> discrepancy register with `original_verdict` and `post_repair_resolution` fields.

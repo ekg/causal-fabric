@@ -340,6 +340,48 @@ audited evidence.)
 
 ### 6.1 Finalized audit results
 
+**C1 `round17_adv` (fresh non-importing proof/counterexample/simplest-explanation audit).**
+Own `experiments/round17_adv/` + `tests/test_round17_adv.py`; stdlib-only audit
+code with AST self-audit and provenance binding; **94 checks 0 failures**, 14/14
+target-data crosschecks, **216-entry verdict ledger: 100 replicated, 75
+replicated_with_qualification, 0 refuted, 41 underdetermined** (189 Wave-1
+claims + 27 Round-16 correction entries); 27/27 Round-16 corrections verified
+applied; 24 no-substitution/simplest-explanation items classified. Original
+findings and integration status: D1 28 stale provenance entries/5 determinism
+failures → refreshed to **0 stale**, tests grouped sequentially; D2 balanced
+A₃ 5-term note formula → corrected; D3 foundations correction line refs →
+applied; D4 functionals claims 02/04/07/09 → explicit unverified-preprint
+qualification added; D5 source coverage/M15 refutation → supplemental primary
+sources + SA20/SA23 cross-reference added; D6 honest negative preserved (no
+unconditional geometric-price separation). Key audit qualifications: Euclidean
+price arguments conditional on unrefreshed OpenAI preprints; full 64×64
+group-tensor charpolys checked via rank/trace/flatness invariants; external
+SLOCC/invariant formulas parsed/arithmetically checked, not re-derived; actual
+threshold, balanced d=3 price, general-tensor spectral points, CA/stabilizer
+price separation remain open; source priority search-bounded.
+
+**C2 `round17_spec_adv` (post-repair specification/axiom/no-substitution/schema audit).**
+Own `experiments/round17_spec_adv/` + `tests/test_round17_spec_adv.py`;
+**243 checks 0 failures**, 20 claims, 0 contract violations, 2 hygiene records
+(15 items: stabilizer manifest lane name, optional manifest metadata); 14
+convention rows: 2 `consistent`, 12 `consistent_with_declared_scope`, 0
+`needs_qualification`, 0 conflict; 11/11 independent reconciliation items
+consistent; 16-entry discrepancy register post-repair: 3 `consistent`, 13
+`consistent_with_declared_scope`, 0 needs, 0 conflict (original findings kept
+with `original_verdict` and `post_repair_resolution`); 52-entry verdict ledger:
+25 `consistent`, 27 `consistent_with_declared_scope`, 0 needs, 0 conflict;
+prohibited/unconditional/targeted-overclaim/broad-novelty scans 26/63/15/2
+hits all 0 unresolved; Lean inventory: Round17 present, 41 theorem keyword
+count, 0 sorry/admit, Lake Round17 target; Round16 45 theorems, 0 sorry;
+Round16 claim counts 210 (161/26/14/9); all manifests/claims/headers/source
+refs verified. Original findings repaired at integration: stale provenance
+28→0, inverse caps 12/6/36/5→128/8/64/8 with observed maxima 127/7/64/6 and 0
+violations, balanced U_4→Delta_4 symbol collision removed, source Conjecture-F
+stale hits 6→0, CW/stabilizer source coverage missing→[], support-cone witness
+corrected with outside-cone g_n, diagonal/balanced/inverse/CA notation fixes,
+Lean17 merged, determinism tests grouped sequentially. Final spec-adv tests
+15 passed.
+
 ## 7. Open map and next decisive experiments
 
 - **P1 central separation:** settle unconditional `B(T)=B(S)⇒P_X(T)=P_X(S)`
@@ -386,8 +428,19 @@ audited evidence.)
   `sources/round17_*`; Lean `proofs/lean/Round17.lean` (41 public
   kernel-checked theorems + private helpers, no sorry/admit, import
   `Contextual` only, 4 tests, Lake `Round17` target added, 65 jobs total).
-- `bash tools/reproduce.sh --quick`: final counts recorded at checkpoint after
-  integration (tests/pass, Lake jobs, manifest hashes, claims total).
-- All central exact certificates (Fraction/GF(2)/GF(3)/cyclotomic) reproduce
-  from committed code; manifests verify SHA-256; `git status` clean after
-  final push.
+- Final integrated verification: `bash tools/reproduce.sh --quick` →
+  **2,723 passed across 218 test files in 87.9 s, 0 failures** (Round-17
+  non-Lean 192 passed in the sequentially grouped 11 files plus 4 Lean tests =
+  196 Round-17 tests); Lake build **65 jobs** (including `Round17`); manifests
+  verified (**70 Round-16 hashes**, **85 Round-17 hashes** across 10 Round-17
+  manifests).
+- `claims.tsv`: **3,516 integrated claims, 241 Round-17** (192 proved, 22
+  conjectural, 21 independently reproduced, 6 refuted), 13 Round-17 claim
+  files (foundations 16, diagonal 18, balanced 15, cw 15, stabilizer 14,
+  isospectral 16, functionals 14, inverse 16, ca 16, source 49, Lean 15,
+  adversarial 17, spec-adv 20).
+- Standalone manuscript: `manuscript_round17.md` (surviving proofs,
+  dependencies, counterexamples, reproducible-artifact pointers).
+- All central exact certificates (Fraction/GF(2)/GF(3)/cyclotomic/Lean)
+  reproduce from committed code; manifests verify SHA-256; clean commit pushed
+  to `origin/main` with no untracked/modified files.

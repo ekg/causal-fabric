@@ -93,55 +93,55 @@ def test_schema_contract_hygiene_and_paths(results):
     assert schema["all_claims_headers_and_owners_ok"] is True
     assert len(schema["manifests"]) == 9
     assert len(schema["claims_files"]) == 10
-    assert len(schema["hygiene_deviations"]) == 4
-    assert schema["hygiene_deviation_items"] == 44
+    assert len(schema["hygiene_deviations"]) == 2
+    assert schema["hygiene_deviation_items"] == 15
     types = {h["type"] for h in schema["hygiene_deviations"]}
     assert "manifest_lane_name_differs_from_directory" in types
-    assert "extra_or_non_source_key_in_source_sha256" in types
     assert "missing_optional_manifest_metadata" in types
     assert schema["source_audit"]["files_exist"] is True
     assert schema["source_audit"]["claims_rows"] == 49
     assert schema["source_audit"]["source_entry_count"] == 46
     assert schema["source_audit"]["claim_reference_missing_in_sources_md"] == []
-    assert schema["lean_inventory"]["round17_lean_present"] is False
+    assert schema["lean_inventory"]["round17_lean_present"] is True
+    assert schema["lean_inventory"]["lakefile_mentions_Round17"] is True
+    assert schema["lean_inventory"]["round17_lean_theorem_keyword_count"] == 41
+    assert schema["lean_inventory"]["round17_lean_sorry_or_admit_count"] == 0
     assert schema["lean_inventory"]["round16_lean_present"] is True
     assert schema["lean_inventory"]["round16_lean_sorry_or_admit_count"] == 0
     assert schema["integrated_claims"]["r16_rows"] == 210
     assert schema["integrated_claims"]["r16_status_counts"] == {
         "proved": 161, "conjectural": 26, "independently reproduced": 14, "refuted": 9}
-    assert results["summary"]["round17_verify_manifests_hash_total"] == 67
+    assert results["summary"]["round17_verify_manifests_hash_total"] == 66
 
 
 def test_provenance_stale_and_test_risk_recorded(results):
     schema = results["schema_integrity_audit"]
     stale = schema["provenance_stale"]
-    assert len(stale) == 28
+    assert len(stale) == 0
     lanes = sorted({x["lane"] for x in stale})
-    assert lanes == [
-        "round17_balanced", "round17_ca", "round17_diagonal", "round17_functionals",
-        "round17_inverse", "round17_isospectral", "round17_stabilizer",
-    ]
-    assert all(x["status"] == "hash_mismatch" for x in stale)
-    assert results["summary"]["provenance_stale_lane_count"] == 7
-    assert results["summary"]["provenance_stale_entry_count"] == 28
+    assert lanes == []
+    assert results["summary"]["provenance_stale_lane_count"] == 0
+    assert results["summary"]["provenance_stale_entry_count"] == 0
     int01 = schema["integrity_findings"][0]
-    assert int01["id"] == "INT-01" and int01["verdict"] == "needs_qualification"
-    assert "166 passed" in int01["note"] and "5" in int01["note"]
+    assert int01["id"] == "INT-01" and int01["verdict"] == "consistent_with_declared_scope"
+    assert "Post-repair stale entries: 0" in int01["note"]
 
 
 def test_caps_audit_inverse_defect(results):
     caps = results["caps_audit"]
-    assert caps["violation_count"] == 5
-    assert len(caps["violations"]) == 5
+    assert caps["violation_count"] == 0
+    assert len(caps["violations"]) == 0
     inv = caps["inverse_caps"]
-    assert inv["manifest_caps"]["lp_max_constraints"] == 12
-    assert inv["results_caps"]["lp_max_constraints"] == 64
+    assert inv["manifest_caps"]["lp_max_constraints"] == 128
+    assert inv["results_caps"]["lp_max_constraints"] == 128
+    assert inv["manifest_caps"]["lp_max_variables"] == 8
+    assert inv["manifest_caps"]["network_cut_bound_networks"] == 64
+    assert inv["manifest_caps"]["network_vertices_max"] == 8
     assert inv["observed"]["lp_max_constraints"] == 127
     assert inv["observed"]["lp_max_edges"] == 7
     assert inv["observed"]["network_cut_bound_networks"] == 64
     assert inv["observed"]["max_vertices"] == 6
-    assert len(caps["manifest_results_caps_mismatches"]) == 1
-    assert caps["manifest_results_caps_mismatches"][0]["lane"] == "round17_inverse"
+    assert len(caps["manifest_results_caps_mismatches"]) == 0
 
 
 def test_convention_table_and_verdicts(results):
@@ -149,14 +149,14 @@ def test_convention_table_and_verdicts(results):
     assert len(table) == 14
     assert all(len(row["lane_assessments"]) == len(core.ALL_AUDIT_SUBJECTS) for row in table)
     assert results["convention_table_verdict_counts"] == {
-        "consistent": 2, "consistent_with_declared_scope": 10,
-        "needs_qualification": 2, "conflict": 0,
+        "consistent": 2, "consistent_with_declared_scope": 12,
+        "needs_qualification": 0, "conflict": 0,
     }
     needs = [row["concept_id"] for row in table if row["verdict"] == "needs_qualification"]
-    assert needs == ["C08", "C13"]
+    assert needs == []
     assert not [row for row in table if row["verdict"] == "conflict"]
     extras = results["convention_extras"]
-    assert extras["symbol_collision"]["balanced_U_4_equals_Delta_4"] is True
+    assert extras["symbol_collision"]["balanced_U_4_equals_Delta_4"] is False
     assert extras["symbol_collision"]["diagonal_U_d_little_CW"] is True
     assert extras["symbol_collision"]["cw_U_d_little_CW"] is True
     assert all(r["verdict"] == "consistent" for r in extras["modality_rows"])
@@ -283,10 +283,10 @@ def test_no_substitution_overclaim_priority_scans(results):
     assert ns["targeted_overclaim_scan"]["unresolved_count"] == 0
     assert ns["broad_novelty_scan"]["unresolved_count"] == 0
     assert ns["prohibited_phrase_scan"]["total_hits"] == 26
-    assert ns["unconditional_modality_scan"]["total_hits"] == 56
+    assert ns["unconditional_modality_scan"]["total_hits"] == 63
     assert ns["targeted_overclaim_scan"]["total_hits"] == 15
     assert ns["broad_novelty_scan"]["total_hits"] == 2
-    assert len(ns["stale_conjecture_f_source_hits"]) == 6
+    assert len(ns["stale_conjecture_f_source_hits"]) == 0
     assert all(bool(v) for v in ns["priority_checks"].values())
     assert all(r["verdict"] == "consistent" for r in ns["tripod_omega_caveat_rows"])
     assert all(not row["bounded_as_asymptotic"] for row in ns["lane_assessment"])
@@ -307,11 +307,11 @@ def test_round16_correction_audit_and_source_priority(results):
     assert r16["r16_manifest_hash_errors"] == []
     assert r16["stale_phrase_unresolved"] == []
     src = results["source_priority_audit"]
-    assert src["verdict"] == "conflict"
-    assert len(src["stale_conjecture_f_hits"]) == 6
+    assert src["verdict"] == "consistent_with_declared_scope"
+    assert len(src["stale_conjecture_f_hits"]) == 0
     assert src["source_ref_ids_resolve"] is True
-    assert src["cw_source_missing"]
-    assert src["stabilizer_source_missing"]
+    assert src["cw_source_missing"] == []
+    assert src["stabilizer_source_missing"] == []
     assert src["source_claims_rows"] == 49
 
 
@@ -319,9 +319,9 @@ def test_discrepancy_register_and_summary(results):
     disc = results["discrepancy_register"]
     assert len(disc) == 16
     by_id = {d["id"]: d for d in disc}
-    assert by_id["D04"]["verdict"] == "conflict"
-    assert by_id["D01"]["verdict"] == "needs_qualification"
-    assert by_id["D03"]["verdict"] == "needs_qualification"
+    assert by_id["D04"]["verdict"] == "consistent"
+    assert by_id["D01"]["verdict"] == "consistent_with_declared_scope"
+    assert by_id["D03"]["verdict"] == "consistent_with_declared_scope"
     assert by_id["D11"]["verdict"] == "consistent_with_declared_scope"
     ledger = results["verdict_ledger"]
     assert len(ledger) == 52

@@ -361,20 +361,27 @@ schedule at `3a8f6e5`), Round-11 (`mxyrp0b8-bk4d2n`), Round-10
 
 ## Verification checkpoint
 
-- Round-16 checkpoint quick suite: **2,524 passed** across 206 test files in
-  84.1 s with `REPRO_JOBS=16`; Lake build **61 jobs** (including `Round16`).
-- Round-17 correction re-verification: `python3 -m pytest -q
-  tests/test_round16_*.py` **166 passed** (Stage A/B 147, `round16_spec_adv`
-  10, `round16_adv` 6, Lean 3); `python3 tools/verify_manifests.py` verified
-  **70 Round-16 hashes** across 10 manifests plus all prior/round17 manifests;
-  `python3 tools/build_claims.py` rebuilt `claims.tsv`.
-- `claims.tsv`: **3,354** integrated claims (210 Round-16: 161 proved, 26
-  conjectural, 14 independently reproduced, 9 refuted), 12 Round-16 claim
-  files (tensor foundations 17, euclidean 18, arithmetic 15, ca_lab 17,
-  invariants 16, inverse 16, separations 16, competitive 14, Lean 12, source
-  audit 32, tensor-adv 17, spec-adv 20).
-- Report: `report_round16.md`; certificates: `experiments/round16_*`; source
-  ledger `sources/round16_findings.md`; Lean `proofs/lean/Round16.lean`.
+- Final Round-17 quick verification: **2,723 passed across 218 test files in
+  87.9 s, 0 failures** with `REPRO_JOBS=16`; Round-17 non-Lean 192 passed in
+  the sequentially grouped 11 files plus 4 Lean tests = **196 Round-17 tests**;
+  Lake build **65 jobs** (including `Round17`); manifests verified (**70
+  Round-16 hashes**, **85 Round-17 hashes** across 10 Round-17 experimental
+  manifests).
+- Round-16 correction re-verification: `python3 -m pytest -q
+  tests/test_round16_*.py` **166 passed**; `python3 tools/verify_manifests.py`
+  **70 Round-16 hashes**; `claims.tsv` Round-16 **210** (161 proved, 26
+  conjectural, 14 independently reproduced, 9 refuted).
+- `claims.tsv`: **3,516 integrated claims, 241 Round-17** (192 proved, 22
+  conjectural, 21 independently reproduced, 6 refuted), 13 Round-17 claim
+  files (foundations 16, diagonal 18, balanced 15, cw 15, stabilizer 14,
+  isospectral 16, functionals 14, inverse 16, ca 16, source 49, Lean 15,
+  adversarial 17, spec-adv 20).
+- Reports/manuscript: `report_round17.md` §6 (post-repair adversarial 94
+  checks 0 failures / 216-claim ledger 100/75/0/41; spec-adv 243 checks 0
+  failures / 20 claims / 0 contract violations / 2 hygiene records /
+  convention 2+12+0+0 / discrepancy 3+13+0+0 / ledger 25+27+0+0),
+  `manuscript_round17.md`, `GOAL_SPEC.md` G12, and updated
+  ASSUMPTIONS/COUNTEREXAMPLES/REFINEMENT/STATUS/README/notes.
 - Reproduce contract: `bash tools/reproduce.sh --quick`.
 - Repository checkpoint committed and pushed to `origin/main`; `git status`
   clean after final commit.

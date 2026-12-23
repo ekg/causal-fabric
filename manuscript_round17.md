@@ -1,0 +1,282 @@
+# Bipartition spectra, local filtering, and geometric tensor prices
+
+Standalone manuscript for Round 17 (`my00tti9-z7em1j`). All statements are
+scoped by the hypotheses and labels in the accompanying machine-checked
+artifacts; conditionality on unverified source preprints is stated explicitly.
+Exact arithmetic is used for central claims; finite enumerations are supporting
+certificates only.
+
+## Abstract
+
+We study whether the complete labeled bipartition singular-value spectral
+profile `B(T)` of a multipartite tensor determines its geometric tensor prices.
+We prove: (i) the abstract planar triangle-bound characterization formerly
+called Conjecture F for Minkowski-additive translation-invariant prices (with
+an explicit `R^3` obstruction to the difference-body proof); (ii) an explicit
+tripartite family `D_d/U_d` with identical complete labeled profiles and local
+`GL` equivalence `D_d~Y_d`, giving conditional Euclidean price separation for
+`d≥25` while showing why the literal problem is distorted by the
+local-filtering gauge; (iii) an unconditional balanced `d=3` structural
+separation `Y_3` vs `U_3=cw_2` with identical complete spectra and maximally
+mixed marginals but different exact rank/border rank/single-copy subrank;
+(iv) a cut-incidence determination dichotomy and `n=3` convex duality showing
+exactly which shared-label additive prices are visible to `B`; (v) a qubit
+stabilizer cut-collapse theorem and exhaustive `n≤6` graph-state certificates;
+(vi) connected four-party isospectral families and exact LU invariants; and
+(vii) an analytic additive cellular-automaton duality family whose members
+have identical complete cut spectra but different minimal CA depth, while
+showing that in the additive ring-CA class matched spectra force collapsed
+prices. We preserve the honest negative that no unconditional balanced or
+connected four-party pair with different geometric price is established.
+
+## 1. Conventions
+
+Let `T∈V_1⊗…⊗V_n` be a nonzero complex tensor with labeled local dimensions
+`d_i`. For `∅≠A⊊[n]`, let
+`ρ_A(T)=Tr_{A^c}|T><T|/<T,T>`, and define the complete labeled bipartition
+spectral profile
+`B(T)=(Spec ρ_A(T))_{∅≠A⊊[n]}` including multiplicities, zero eigenvalues and
+the identity of each labeled cut. `G_GL=∏ GL(V_i)` acts by local invertible
+maps; `G_U=∏ U(V_i)` by local unitaries. A tensor is balanced if
+`ρ_i(T)=I_{d_i}/d_i` for every `i`. The complete locally filtered spectral
+region is
+`M(T)=closure{B((A_1⊗…⊗A_n)T): A_i∈GL(V_i)}`.
+
+A **spectral point** `F` is a nonnegative function on tensors satisfying
+`F(0)=0`, `F(1)=1`, monotonicity under restriction `S≤T` (where
+`S=(⊗ local linear maps)T`), multiplicativity under `⊗`, and direct-sum
+additivity. Prices are `H=log_2 F`. Flattening rank across a cut, tensor rank,
+support/quantum functionals and geometric spectral points are distinguished;
+`G_GL`-invariance holds for spectral points but not for ordinary Schmidt
+spectra, which are `G_U`-invariant only.
+
+## 2. Former Conjecture F: abstract planar characterization
+
+**Theorem 2.1 (Triangle-bound forcing).** Let `f` be a translation-invariant
+(A1), Minkowski-additive (A2) functional on nonempty compact convex subsets of
+`R^2`, satisfying the segment law `f([x,y])=|x−y|` (A5) and the universal
+triangle bound `f(T)≤perimeter(T)/2` (TB) for every planar triangle. Then
+`f=W_2` on all planar triangles and convex polygons. If in addition `f` is
+Hausdorff continuous (A3) or inclusion-monotone (A6), then `f=W_2` on all
+planar compact convex bodies. Neither reflection/rotation invariance, joint
+convexity, nor four-point axioms is needed.
+
+*Proof.* For `T=conv{0,u,v}` let
+`Z=[0,u]+[0,v]+[0,v−u]`. For any direction `w`, put `x=u·w`, `y=v·w`. The
+four-sign case split gives
+`max(0,x)+max(0,y)+max(0,y−x)=h_{T−T}(w)+y·w`,
+so `Z=(T−T)+v=(T+(−T))+v` by support-function uniqueness. Translation
+invariance and Minkowski additivity yield
+`f(T)+f(−T)=f(Z)=|u|+|v|+|v−u|=perimeter(T)`. Applying TB to `T` and `−T`
+gives both values `≤perimeter(T)/2` and their sum is `perimeter(T)`, so
+`f(T)=f(−T)=perimeter(T)/2`.
+
+For a convex polygon split by a diagonal into convex `A,B` with segment
+`D=A∩B`, convexity of `K=A∪B` implies the minimum-support identity
+`h_A+h_B=h_K+h_D`: let `x_A,x_B` maximize a direction `w` on `A,B`; if
+`h_A(w)≤h_B(w)`, the segment `[x_A,x_B]⊂K` crosses `D` at a point with
+support `h_A(w)`, while `h_D(w)≤min(h_A,h_B)=h_A(w)`. Thus `A+B=K+D` and
+`f(K)=f(A)+f(B)−f(D)`. Fan triangulation induction cancels internal diagonal
+lengths and gives `f(K)=perimeter(K)/2`. For arbitrary compact convex bodies,
+monotonicity (or A3) squeezes `f` between inscribed and circumscribed
+polygons whose half-perimeters converge to `perimeter(K)/2`. ∎
+
+**Higher-dimensional obstruction.** Restricting to affine 2-planes gives the
+planar result on planar bodies, but the direct difference-body proof fails in
+`R^3`: the difference body of a tetrahedron is a cuboctahedron with
+non-centrally-symmetric triangular facet `{(0,2,2),(2,0,2),(2,2,0)}`, hence is
+not a zonotope and not a Minkowski sum of segments. No unconditional `n≥3`
+classification is claimed here.
+
+## 3. Literal full-spectrum family `D_d/U_d`
+
+Let `U_d=Σ_{j=1}^{d−1}(|0,j,j>+|j,0,j>+|j,j,0>)`,
+`D_d=√(d−1)|000>+√2 Σ_{j=1}^{d−1}|jjj>`, and
+`Y_d=Σ_{j=0}^{d−1}|jjj>`.
+
+**Theorem 3.1.** For every `d≥2`:
+1. `D_d` and `U_d` have identical one-party Gram matrices
+   `diag(d−1,2,…,2)` (trace `3(d−1)`), flattening rank `d` on each of the
+   three labeled cuts, and identical complete profile
+   `B(D_d)=B(U_d)` with nonzero spectrum `{1/3, 2/(3(d−1))^{×(d−1)}}`.
+2. `D_d=(diag(√(d−1),√2,…,√2)⊗I⊗I)Y_d` over `C`/`R`, with nonzero
+   determinant; hence `D_d` and `Y_d` are mutually restricting and every
+   restriction-monotone price satisfies `P(D_d)=P(Y_d)` unconditionally.
+3. `U_d` is not locally `GL`-equivalent to `Y_d` for any `d≥2` (the
+   `A`-slice space has no rank-one element for `d≥3`, and only one rank-one
+   line for `d=2`, whereas a diagonal equivalent slice space must be spanned
+   by `d` rank-one matrices).
+4. Conditional on the cited Round-16 Euclidean Theorem 1.1 and ordinary-sum
+   bound, on the unit equilateral triangle
+   `H_E(D_d)=H_E(Y_d)=(3/2)log_2 d` and
+   `H_E(U_d)≤(1/2)log_2(27(d−1)^2)`; strict separation is certified whenever
+   `d^3>27(d−1)^2`, first at integer `d=25` (`g(24)=−459`, `g(25)=73`,
+   `g(d+1)−g(d)=3d^2−51d+28>0` for `d≥17`). This is the threshold of the
+   sufficient wire-upper-bound inequality, **not** the actual tensor-price
+   separation threshold, which remains open for `2≤d≤24` (including `d=3`).
+
+**Local-filtering loophole.** Ordinary Schmidt spectra transform by congruence
+and partial trace under `GL` filters (e.g. `diag(2,1)` maps `(1/2,1/2)` to
+`(4/5,1/5)`), while spectral prices are constant on `GL` orbits. The `D_d`
+construction matches spectra only by choosing a `GL`-equivalent representative
+of `Y_d`; it resolves the literal question relative to the conditional
+Euclidean framework but is not an intrinsic separation.
+
+## 4. Balanced `d=3` structural separation
+
+**Theorem 4.1.** `Y_3` and `U_3=cw_2` are both balanced
+(`ρ_i=I_3/3`), have an identical complete labeled bipartition profile
+`(1/3,1/3,1/3)` on all cuts (and equal entropy `log_2 3`), yet are not locally
+`GL`-equivalent: `R_C(Y_3)=3` while `R_C(U_3)=4`. Moreover `U_3` has border
+rank `4` and single-copy subrank `2`, whereas `Y_3` has border rank `3` and
+subrank `3`; under the cited `CHL` border-rank theorem, asymptotic ranks are
+`3` vs `4`.
+
+*Proof of `R_C(U_3)=4`.* The slices of `U_3` with respect to the first party
+are `M_0=diag(0,1,1)`, `M_1=E_{01}+E_{10}`, `M_2=E_{02}+E_{20}`. A general
+element `αM_0+βM_1+γM_2` has matrix
+`[[0,β,γ],[β,α,0],[γ,0,α]]`; if it is rank one it must be `vv^T`, forcing
+`v_0=0`, `v_1v_2=0` and then `α=β=γ=0`. Hence the slice space contains no
+nonzero rank-one matrix, so a rank-3 decomposition (which would span the slice
+space by three rank-one matrices) is impossible: `R(U_3)≥4`. The exact
+identity
+`U_3=(1/8)Σ_{ε_1ε_2ε_3=1} L_ε^{⊗3}` with
+`L_ε=ε_1 e_0+ε_2(e_1+i e_2)+ε_3(e_1−i e_2)` over `Q(i)` gives the matching
+upper bound. ∎
+
+The three-qutrit balanced family `Δ_3,U_3,A_3` has identical complete
+profiles and ranks `3`, `4` (rank_C; `4≤rank_Q/R≤6`), `5`; all CVZ quantum
+functionals equal `3` on these balanced tripartite tensors. Balanced three-qubit
+tensors are all LU-equivalent to `GHZ_3`, so no `(3,2)` separation exists. No
+balanced geometric-price separator is proved: at `d=3`,
+`H_E(Y_3)=(3/2)log_2 3`, `H_E(U_3)∈[1,(3/2)log_2 3+1]` open.
+
+## 5. Cut-incidence determination and `n=3` duality
+
+For shared-label products `T_w=⊗_S Δ_S(2)^{⊗w_S}` and cuts
+`∅≠U⊊[n]`, the flat spectrum has log-rank `(Mw)_U` where `M` is the cut
+incidence matrix. **Theorem 5.1.** `rank M=2^{n−1}−1`, `dim ker M=2^{n−1}−n`
+(`1,4,11,26` for `n=3..6`); the reflection operator fixes a subspace `L_C` of
+dimension `2^{n−1}−1`; an additive shared-label price `H_f(T_w)=Σ_S w_S f(S)`
+is determined by `B` iff `f∈L_C` (equivalently `f` is cut-determined), leaving
+a `2^{n−1}−n`-dimensional undetermined quotient with explicit `n=3` witnesses.
+At `n=3`, the Euclidean mean-width cone equals the nonnegative cut cone, the
+triangle-inequality cone and the cone of planar-realizable triples, strictly
+inside the positive cut-determined cone; the Farkas witness
+`f_0=(1,1,10,6)` has `ℓ(f_0)=−8<0` while `ℓ(c_U)≥0` for cut indicators.
+Exponentiated prices must satisfy the direct-sum log-sum-exp law; the
+cut-integral `F=2^{C/W}` fails (`36≠32`) and the entropy-exponential candidate
+fails (`27/2<27`). `Δ_4` and `M_2` have identical complete flat spectra
+`(1/4×4)` rank 4, but `R(Δ_4)=4<5≤R(M_2)`, `M_2≰Δ_4` and bus costs differ;
+a spectral point separates them iff `ω>2` (conditional/open).
+
+## 6. Stabilizer cut-collapse theorem
+
+**Theorem 6.1.** For every binary linear-code tensor
+`T_C=Σ_{x∈C}|x>` (equivalently qubit stabilizer/CSS tensor), every flattening
+has flat nonzero spectrum `2^{−λ_M(A)}` with multiplicity `2^{λ_M(A)}`, where
+`λ_M(A)=r_M(A)+r_M(A^c)−k` is the labeled binary-matroid connectivity
+function. For qubit stabilizer tensors, `B(T)=B(S)` iff `T,S` are
+local-Clifford equivalent; consequently `B` equality implies local-unitary
+equivalence and equality of tensor rank, border rank, flattening ranks, orbit
+closures, restriction relations and tensor-network realization costs.
+
+*Proof.* Flatness comes from the linear-code Gram identity
+`M M^T=2^{λ}I` on the support after row reduction. The cut-rank function
+determines the Lagrangian matroid up to local Clifford by the cited
+Bouchet/Van den Nest results; the n≤6 exhaustive graph-state computation
+(46,032 labeled graphs; 0 profile/orbit exceptions; B-class counts
+`2,5,18,93,760`) supports the finite cases. Repetition and even-weight codes
+have identical `B` (λ≡1) yet different codes/matroids, but
+`H^{⊗n}T_even=2^{n−1}T_rep` is local-unitary, so no price contradiction.
+Perfect/AME/holographic tensors have constant `B`
+(`λ(A)=min(|A|,n−|A|)`); restriction between perfect tensors forces
+invertible local maps; LU nonuniqueness of AME(5,2) is conditional on a 2025
+preprint. No stabilizer or perfect-tensor geometric-price separator is
+established.
+
+## 7. Connected four-party isospectral families
+
+For a finite group `G` of order 8, `T_G=Σ_{abcd=e}|abcd>` is a connected
+four-party tensor. **Theorem 7.1.** `T_{D_4}` and `T_{Q_8}` have identical
+complete labeled spectra on all 14 cuts: `1|3` and aligned `2|2` cuts flat
+`1/8` rank 8; the crossing cut `{0,2}|{1,3}` non-flat rank 20. No product
+padding is used. An `OA/AME(4,4)` phase pair `T_±` has all cuts maximally mixed
+and identical spectra but a degree-4 LU invariant with exact values `256` vs
+`208` (normalized `1/256` vs `13/4096`), proving non-LU and
+restriction-incomparability. Twisted group-basis cocycles retain
+phase-independent spectra. Naive abelian-vs-nonabelian rank separation is
+refuted (`Z_8` is not isospectral with `D_4/Q_8`). A 1-uniform restriction
+rigidity lemma is proved. No geometric-price separation is established for
+these four-party families.
+
+## 8. Additive cellular-automaton spacetime
+
+**Theorem 8.1.** For an additive radius-one CA over `GF(2)` with ring size
+`N`, depth `T`, and transfer matrix `P`, every spacetime flattening has flat
+nonzero spectrum with log-rank equal to the labeled binary-matroid
+connectivity `λ(A)=r(A)+r(A^c)−r(E)=rank_GF2 P[J,I^c]+rank_GF2 P[J^c,I]`.
+Affine rules have the same spectra as their linear parts. Code duality
+`λ_{C^⊥}=λ_C` yields an infinite matching-spectrum family. For Rule 150 and
+all `N` with `3∤N`, `B(T_{150,N,T})=B(T_{150,N,d(N)−T})` for all `T`, while
+the minimal radius-one CA depth differs (`T` vs `d(N)−T`; unwrapped regime
+`N>2(d−T)` and exhaustive `N=5,7,8` certificates). Frobenius decimation gives
+`T_{R,N,2^k}=⊗_a T_{R,m,1}`, and the frame-depth identity
+`P_{90}^{(2^k)}=S^{2^k}P_{102}^{(2^{k+1})}` holds for all `N,k`.
+
+**Obstruction.** In the additive ring-CA class `B` is equivalent to `λ`, and
+Round-16 cut-collapse implies that matched complete spectra force matched
+cut-collapse prices. No CA pair with matched complete spectra and different
+geometric price exists in this lane; the Rule-150 family separates realization
+geometry/depth only. The GF(2)/Q field-rank witnesses (Rule 110 causal cone
+`T=2`: `rank_Q=5`, `rank_GF2=4`; Rule 22 ring `N=4,T=2`: `rank_Q=9`,
+`rank_GF2=8`) are non-flat and show that rational/field effects lie outside
+the additive flat regime.
+
+## 9. Inverse geometry and resource bounds
+
+Network cut theorem: `rank_{A(S)}(T)≤∏_{e∈δ(S)}D_e` for every vertex cut
+(1,132 exact checks, 0 violations, 6 tight all on trees). Cut-LP lower bounds
+are exact for declared path/star/cycle/complete shapes; path equality uses
+prefix flattening ranks, star equality uses single-party ranks, and 4-party
+double-star equality uses induced cut ranks. Bus/broadcast cost is
+`⌈log_2 R(T)⌉`; two-party one-way cost is `⌈log_2 rank⌉`. The cut bound is not
+tight: `W_3` has `max_A rank_A=2` but `R(W_3)=3`. `B(Δ_4)=B(M_2)` while
+`R(Δ_4)=4<5≤R(M_2)` and bus costs differ (`2` vs `3` bits). In the declared
+1D circuit model `τ≥⌈log_q rank_A/(2R)⌉`; the natural prefix-layout identity
+is refuted (`code6_a`: `λ_max=3`, natural prefix max `2`). Rank-normalized
+cut-rank submodularity fails on boundary pairs, while log-normalized
+submodularity has no counterexample in bounded scans (general statement open).
+`B` determines cut-rank/path/star/double-star/chain-memory/cut-LP quantities
+but not exact rank, bus cost or restriction order. No static-to-causal bridge
+is claimed.
+
+## 10. Dependencies and open problems
+
+- **Conditional/external dependencies:** OpenAI Euclidean tensor-geometry
+  Theorem 1.1/1.2/4.3/5.3/6.1 and ordinary-sum bound; tripod contact `8/3`
+  and `ω≥9/4` (unverified preprint chain, kept symbolic); `ω>2` equivalence;
+  CHL/CGLV border-rank theorems; 2025 GIT/pencil/minrank witness `p_4`;
+  AME(5,2) LU classification; classical convex valuation/support-function
+  machinery.
+- **Open:** unconditional `B(T)=B(S)⇒P_X(T)=P_X(S)` for a geometric price;
+  actual `Y_d/U_d` threshold below 25 including `d=3`; balanced `d=3` and
+  four-party geometric-price separators; full `M(T)` determination beyond
+  moment polytopes; higher-dimensional Conjecture F; non-additive CA family
+  with price separation; exact CW ranks `q≥3`, `Q̃` `d≥4`; cyclic cut-LP
+  attainability; general-n stabilizer/rank-width rigidity; source-preprint
+  lower-bound verification.
+
+## 11. Reproducible artifacts
+
+`experiments/round17_foundations` (F1–F6, correction matrix, tetrahedral
+obstruction), `round17_diagonal` (D_d/U_d, GL, threshold), `round17_balanced`
+(balanced/GIT/M(T), ω), `round17_cw` (CW ranks/functionals), `round17_stabilizer`
+(flat spectra/cut-collapse/n≤6 graphs), `round17_isospectral` (D4/Q8, OA/AME),
+`round17_functionals` (cut kernel/duality/hierarchy), `round17_inverse`
+(cut-LP/geometry/resources), `round17_ca` (CA spectra/duality/depth),
+`sources/round17_*` (primary-source/priority audit), `proofs/lean/Round17.lean`
+(41 public kernel-checked theorems, no sorry/admit), `round17_adv` (94 checks,
+0 failures), `round17_spec_adv` (243 checks, 0 failures). Final verification:
+`bash tools/reproduce.sh --quick` 2,723 tests passed / 218 files, 0 failures,
+Lake 65 jobs, 70 Round-16 + 85 Round-17 manifest hashes.

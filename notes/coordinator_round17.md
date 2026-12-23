@@ -106,3 +106,23 @@ laboratory; complete/correct Round 16 first.
 - Write `report_round17.md`, GOAL_SPEC G12, docs/status/README, standalone
   manuscript if a result survives; run `bash tools/reproduce.sh --quick`,
   commit/push clean, update tasks and goal.
+
+## Final integration status
+
+- Wave-1 lanes (foundations, diagonal, balanced, cw, stabilizer, isospectral,
+  functionals, inverse, ca, source) + Round16 corrections + Lean17 (41 public
+  theorems, 4 tests, lakefile Round17 target) + adv/spec_adv all integrated.
+- Post-repair audits: `round17_adv` 94 checks 0 failures; 216-claim ledger
+  100 replicated/75 qualified/0 refuted/41 underdetermined; 27 R16 corrections
+  verified; provenance stale 0. `round17_spec_adv` 243 checks 0 failures;
+  20 claims; 0 contract violations; 2 hygiene records; convention counts
+  consistent 2/scope 12/needs 0/conflict 0; discrepancy 3/13/0/0;
+  ledger 25/27/0/0; reconciliation 11/11; prohibited/unconditional/targeted/
+  broad scans 0 unresolved; Lean Round17 present 41 theorem keywords, 0 sorry,
+  Lake target present.
+- Final claims: 3,516 total / 241 Round-17 (192 proved, 22 conjectural, 21
+  independently reproduced, 6 refuted), 13 R17 claim files. Final quick:
+  2,723 passed / 218 files in 87.9s; Lake 65 jobs; round16_hashes=70,
+  round17_hashes=85. Report §6/§8, manuscript_round17.md, GOAL_SPEC G12,
+  ASSUMPTIONS/COUNTEREXAMPLES/REFINEMENT/STATUS/README updated; clean
+  commit/push to origin/main; task ledger and goal completed.

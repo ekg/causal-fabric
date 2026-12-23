@@ -272,13 +272,22 @@ all singleton support and quantum functionals take the value `3` on `U_3`
 
 ### 3.6 Asymptotic rank/subrank and irreversibility (`CW07`)
 
-- `R~(U_2)=2` (flattening 2 and border rank 2).
-- `R~(U_d)=d+1` for `d>=3`: upper from border rank `d+1` and
-  submultiplicativity of border rank; lower from published exact border ranks
-  of Kronecker squares: CHL20 Theorem 1.1 gives
-  `R_(T_{cw,2}^{boxtimes 2}) = 16`, so `R~(U_3) >= 16^{1/2}=4`;
-  CGLV22 Theorem 1.2 gives `R_(T_{cw,q}^{boxtimes 2}) = (q+2)^2` for `q>2`
-  (`d>=4`), so `R~(U_d) >= q+2=d+1`.
+- `R~(U_2)=2` (flattening lower 2; border-rank upper 2).
+- **Corrected scope (asymptotic rank).** The earlier claim `R~(U_d)=d+1` from
+  square border ranks was invalid: border rank is submultiplicative
+  (`R_(T^{boxtimes 2}) <= R_(T)^2`), and the `n=2` border rank is an upper
+  constraint on the submultiplicative border-rank limit, not a lower bound on
+  the asymptotic-rank limit `R~(T)=lim_n R(T^{boxtimes n})^{1/n}`.
+  - `R~(U_3)` is **open** in `[3, 3.931)`: flattening rank gives lower 3;
+    Alman-Li, CCC 2026 Theorem 1.3 proves `R~(cw_2) < 3.931`; exact rank 4
+    gives only `R~<=4`. CHL20 Theorem 1.1 proves
+    `R_(T_{cw,2}^{boxtimes 2})=16` (border rank of the square), consistent
+    with `R~<3.931`, not `R~>=4`. The open question `R~(cw_2)=3` implies
+    `omega=2` (CW90 §11 / Alman-Li Theorem 1.2).
+  - For `d>=4`, `R~(U_d)` is **open** in `[d, d+1-delta_d)`: flattening
+    lower `d`; Alman-Li Theorem 1.3 gives
+    `R~(cw_q) < q+2-delta_q = d+1-delta_d`; CGLV22 square border rank
+    `(q+2)^2` is not a lower bound on the asymptotic-rank limit.
 - `Q~(U_2) = (27/4)^{1/3} = 2^{h(1/3)}` (Strassen91 Thm 6.7, as cited in
   Barriers21 §2.3; CVZ17 Ex 4.8 for the type-tensor formula).
 - `Q~(U_3)=3`: `U_3` is `C`-isomorphic to the tight tensor `D_{(1,1,1)}`
@@ -293,12 +302,12 @@ all singleton support and quantum functionals take the value `3` on `U_3`
   `U_d` for `d>=4` is not established); lower bound `Q~(U_d) >= Q(U_d) >= 2`
   from `U_3 <= U_d` by projection.
 - Irreversibility `i(t)=log_2 R~(t)/log_2 Q~(t)`:
-  `i(U_2)=1/h(1/3)`, `2i=2/h(1/3)`;
-  `i(U_3)=2/log_2 3`, `2i=4/log_2 3` (decimal illustration `2.5237...`),
-  improving the published Barriers21 table `q=2` entry `2` (which used only
-  flattening rank `R~>=3`); for `d>=4`,
-  `2i(U_d) >= 6 log_2(d+1)/log_2(27(d-1)^2/4) -> 3` as `d->infinity`,
-  consistent with Barriers21 Example 2.16 (`i -> 3/2`).
+  `i(U_2)=1/h(1/3)`, `2i=2/h(1/3)`; for `U_3`, `2i(U_3)` is **open** in
+  `[2, 2 log_2(3.931)/log_2 3)` (lower from `R~>=3`, upper from Alman-Li and
+  `Q~=3`; no exact improvement over the published Barriers21 table `q=2`
+  lower bound `2` is established); for `d>=4`,
+  `2i(U_d) >= 6 log_2(d)/log_2(27(d-1)^2/4) -> 3` as `d->infinity` using
+  `R~>=d`, consistent with Barriers21 Example 2.16 (`i -> 3/2`).
 
 ### 3.7 Balanced `d=3` (`CW09`)
 
@@ -310,7 +319,7 @@ has the same; all labeled party bipartition spectra are flat
 |---|---|---|
 | exact rank `C` | 4 | 3 |
 | border rank `C` | 4 | 3 |
-| asymptotic rank | 4 | 3 |
+| asymptotic rank | open in `[3,3.931)` | 3 |
 | single-copy subrank `C` | 2 | 3 |
 | asymptotic subrank | 3 | 3 |
 | all singleton support/quantum functionals | 3 | 3 |
@@ -318,8 +327,9 @@ has the same; all labeled party bipartition spectra are flat
 | Euclidean price | open | `(3/2) log_2 3` |
 
 So known results already imply a **balanced, full-bipartition-spectrum-matched**
-separation at `d=3` by exact rank, border rank, asymptotic rank and
-single-copy subrank, but **not** by any bipartition spectrum, entropy,
+separation at `d=3` by exact rank, border rank and single-copy subrank, but
+asymptotic rank is open in `[3,3.931)` (open `R~=3` implies `omega=2`) and is
+not a certified separator; **not** by any bipartition spectrum, entropy,
 flattening rank or any singleton Strassen support/quantum functional. The
 Euclidean geometric price at `d=3` remains open: the Round-16 wire
 ordinary-sum upper bound is `log_2 2 + (3/2)log_2 3 = (3/2)log_2 3 + 1`,
@@ -472,10 +482,11 @@ Full versions/URLs/theorem numbers are recorded in
    `q+2 <= rank_C <= 2q`. No counterexample to the paper's border-rank
    theorems is claimed.
 4. **Barriers21 table improvement.** Barriers21 Theorem 5.1/table `q=2`
-   bound `2` is not optimal: combining CHL20 Theorem 1.1 (`R~(U_3)=4`) with
-   tight `Q~(U_3)=3` gives exact `2i(U_3)=4/log_2 3` (decimal illustration
-   `2.5237...`). For `q>=3`, exact `R~(U_d)=d+1` similarly improves the
-   published entries (which used `R~>=q+1`).
+   bound `2` remains the verified lower bound: CHL20 Theorem 1.1 gives
+   border rank `16` of the Kronecker square, not `R~(U_3)=4`. With
+   `R~(U_3) in [3,3.931)` (Alman-Li Thm 1.3) and `Q~(U_3)=3`, one obtains
+   only the open interval `2i(U_3) in [2, 2 log_2(3.931)/log_2 3)`; no exact
+   improvement over the published lower bound is claimed.
 5. **CVZ17 normalization.** CVZ17 Example 4.21 normalizes by
    `1/sqrt(3q)`; spectral points are scale-invariant for nonzero scalars, so
    all reported dimensionless values and the irreversibility agree with
@@ -496,10 +507,11 @@ Full versions/URLs/theorem numbers are recorded in
 - Exact rank `C` for `U_{q+1}` is open for `q>=3`; exact `Q~(U_d)` is open
   for `d>=4`; over `Q`/`R` even `U_3` rank is only bounded `[4,6]` because the
   rank-4 certificate uses `i`.
-- `Q~(U_3)=3` and `R~(U_3)=4` rely on external published theorems (Strassen
-  1991 / CVZ Cor 4.5 and CHL20 Theorem 1.1); the new part is the combination
-  with the tight isomorphism `U_3 ~ D_{(1,1,1)}` and the resulting exact
-  irreversibility/barrier value.
+- `Q~(U_3)=3` relies on external published theorems (Strassen 1991 / CVZ
+  Cor 4.5) plus the tight isomorphism `U_3 ~ D_{(1,1,1)}`. `R~(U_3)` is open
+  in `[3,3.931)`; CHL20 Theorem 1.1 gives border rank of the Kronecker square
+  (16), not asymptotic rank; no exact irreversibility/barrier improvement over
+  the published lower bound 2 is claimed.
 - `U_d` tightness for `d>=4` is not established; `cw_q` is free (CVZ Ex 4.21)
   but tight only at `q=1` (W) and `q=2` (via `D_{(1,1,1)}`), so
   `Q~ = min_theta zeta_theta` is not claimed for `d>=4`.

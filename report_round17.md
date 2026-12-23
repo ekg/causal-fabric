@@ -4,9 +4,9 @@ Goal id `my00tti9-z7em1j` (Round-16 checkpoint `a8c74b1`; Round-17
 scaffolding `88b3067`). This round tests whether the complete labeled
 bipartition singular-value spectral profile `B(T)` of a tensor determines its
 geometric tensor prices, constructs exact separation or determination results,
-eliminates the local-filtering loophole via balanced/intrinsic/filtered-region
-formulations, and extends tensor geometry with cellular-automaton spacetime as
-an exact laboratory. Labels: **proved**, **independently reproduced**,
+attacks the local-filtering loophole via balanced/intrinsic/filtered-region
+formulations (recording where it persists), and extends tensor geometry with
+cellular-automaton spacetime as an exact laboratory. Labels: **proved**, **independently reproduced**,
 **numerically supported**, **conjectural**, **refuted**. Exact arithmetic is
 used for all central claims; floating point appears only as labelled support.
 
@@ -35,7 +35,8 @@ geometric-price separator is proved. In detail:**
    functional gives `F_theta(D_2)=2` (balanced GHZ entropy bound) and
    `F_theta(U_2)=h(1/3)=log_2 3−2/3=(27/4)^{1/3}<2` (support-functional
    sandwich and W-class moment polytope `x_i≤x_j+x_k`, `Σx_i≤1`), exact log
-   gap `5/3−log_2 3=1/2 log_2(32/27)>0`. Normalizing the CVZ integration over
+   entropy log gap `1−h(1/3)=5/3−log_2 3=(1/3)log_2(32/27)>0`
+   (price gap `(1/2)log_2(32/27)>0`). Normalizing the CVZ integration over
    a 3-point star metric gives an admissible geometric price `P_theta`
    satisfying all declared GP1–GP8 axioms (wire distances, trivial slots,
    placement factorization, tensor powers, ordinary-sum, transport and
@@ -44,6 +45,10 @@ geometric-price separator is proved. In detail:**
    `P_theta(U_2)=(3/2)log_2 3−1`, same positive gap. Thus the universal
    statement "`B(T)=B(S)` implies equal price for every admissible geometric
    price/placement/geometry" is **refuted unconditionally within GP1–GP8**.
+   The gap is extensive under tensor powers: `B(D_2^{\otimes t})=B(U_2^{\otimes t})`
+   and `P_theta(D_2^{\otimes t})-P_theta(U_2^{\otimes t}) = t(1/2)log_2(32/27)>0`
+   for every `t>=1` (GP5 multiplicativity); this is extensive scaling inside the
+   finite-metric class, not balanced/intrinsic elimination of local filtering.
    We also prove: `F^{1/e}` normalization fails direct-sum additivity except
    under an extra power identity (exact free-semiring countermodels); CVZ
    satisfies it; every 2-party spectral point is matrix rank; Euclidean
@@ -55,13 +60,39 @@ geometric-price separator is proved. In detail:**
    constant on balanced tripartite tensors, so balanced `Y_3/U_3`,
    `Δ_4/M_2`, and `D_4/Q_8` remain blind to these prices; the source
    Euclidean `P_E` at `d=2,3` and actual threshold below 25 remain open.
+   **All-dimensional Conjecture F (`round17_higherdim`):** under A1,A2,A5,
+   universal planar triangle bound TB, and HL (or A6, which implies HL),
+   every translation-invariant Minkowski-additive functional on compact convex
+   bodies in `R^n` (`n≥2`) equals normalized mean width `W_2`; the proof uses
+   signed-support representation, cosine and Funk injectivity on even
+   measures, hyperplane moments and the planar F1–F6 theorem. The tetrahedral
+   cuboctahedron non-zonotope fact remains only an obstruction to the direct
+   segment-decomposition proof route.
+   **Spectral-point realization and conditional balanced separators
+   (`round17_realize`):** for any universal spectral point `F` on 3 parties and
+   pair `{a,b}`, `e_ab=log2 F(iota_ab Delta_ab(2)) in [0,1]` satisfies
+   `F(iota_ab M)=rank(M)^{e_ab}` and the `e_ab` form a pseudometric with
+   `e_ab+e_bc>=1`. Conversely every 3-party spectral point yields an
+   admissible GP1–GP7 finite-metric geometric price on `X={0,1,2}` with
+   `d_ab=e_ab`, full-set price `log2 F(T)`, and pair prices rank; GP8
+   Euclidean mean-width holds iff `e_01+e_02+e_12=2`. Consequently existence
+   of a GP1–GP7 finite-metric price separator for two 3-party tensors is
+   equivalent to existence of a separating universal spectral point, and a
+   balanced matched-`B` GP1–GP7 separator for `Delta_4/M_2` exists iff
+   `omega>2` (using `Q~(M_2)=4`, `R~(M_2)=2^omega`; `omega>2` is open).
+   Conditional on the open hypothesis `omega>2`, a GP1–GP7 balanced separator
+   also exists for `Y_3/U_3` (via `R~(cw_2)=3 => omega=2`, corrected
+   asymptotic-rank scope `R~(U_3) in [3,3.931)`, not 4). These are GP1–GP7
+   finite-metric results; optional GP8 and source `P_E` remain open.
 1. **Round 16 completed and corrected** (`round17_foundations`,
    `round16-corrections`): every step of the proposed Conjecture F proof is
    verified and the theorem is proved for the stated abstract
    Minkowski-additive price class: translation invariance (A1), Minkowski
    additivity (A2), segment law (A5), and universal triangle bound (TB) force
    `f=W_2` on all planar triangles/polygons; adding A3 Hausdorff continuity or
-   A6 monotonicity extends the equality to all planar compact convex bodies.
+   A6 monotonicity extends the equality to all planar compact convex bodies,
+   and `round17_higherdim` extends the result to every dimension `n≥2` under
+   HL/A6 using cosine/Funk injectivity on even measures.
    The `d=25` overclaim is corrected everywhere: `d^3>27(d-1)^2` is only the
    sufficient ordinary-sum wire-bound certificate inequality (first integer
    `d=25`, certified range `d≥25`), not the actual tensor-price separation
@@ -99,9 +130,12 @@ geometric-price separator is proved. In detail:**
    (`R_C(Y_3)=3`, `R_C(U_3)=4` via an explicit `Q(i)` 4-term decomposition and
    a self-contained slice-space rank-one-span lower bound). Border rank
    (`3` vs `4`; U3 upper by explicit degeneration, lower bound cited from
-   Bläser–Lysikov/Landsberg–Ottaviani), asymptotic rank (`3` vs `4`,
-   conditional on the cited CHL theorem), and single-copy subrank (`3` vs `2`,
-   per CW10) carry the declared dependencies in the CW ledger. Thus a balanced
+   Bläser–Lysikov/Landsberg–Ottaviani) and single-copy subrank (`3` vs `2`, per
+   CW10) carry the declared dependencies in the CW ledger. Asymptotic rank is
+   NOT a certified separator: `R~(U_3)` is open in `[3,3.931)` (flattening
+   lower 3; Alman-Li CCC 2026 Thm 1.3 upper; CHL square border rank 16 is not
+   a lower bound on the asymptotic-rank limit), and open `R~(U_3)=3` implies
+   `ω=2`; the earlier `R~=4` claim is corrected. Thus a balanced
    intrinsic **Level I structural separation** exists without local filtering;
    singleton support/quantum functionals, entropies and flattening ranks all
    agree. No balanced geometric-price separation is proved: at `d=3`,
@@ -167,8 +201,11 @@ geometric-price separator is proved. In detail:**
    (`U_2=W`; `U_3` is `Q(i)`-isomorphic to tight `D_{(1,1,1)}`); exact
    `rank_C(U_3)=4` via a `Q(i)` 4-term decomposition and border rank `4`;
    general border rank `R_(U_d)=d+1` (`d≥3`), `R_(U_2)=2`; exact `rank(U_2)=3`;
-   bounds `q+2≤rank_C(U_{q+1})≤2q` (open for `q≥3`); asymptotic rank exact
-   `4` for `U_3` conditional on `CHL`, `d+1` for `d≥4` conditional on `CGLV`;
+   bounds `q+2≤rank_C(U_{q+1})≤2q` (open for `q≥3`); asymptotic rank is
+   OPEN: `R~(U_3)∈[3,3.931)` (Alman-Li upper; `R~=3` implies `ω=2`) and
+   `R~(U_d)∈[d,d+1−δ_d)` for `d≥4` — the CHL/CGLV square border ranks are
+   NOT lower bounds on the asymptotic-rank limit (earlier exact-value claim
+   corrected);
    asymptotic subrank `Q̃(U_3)=3` exact, `U_2` `(27/4)^{1/3}`, open bounds for
    `d≥4`; singleton support/quantum functionals equal flattening rank `d` at
    vertices and uniform value `3((d-1)/2)^{2/3}`, equal `d` iff `d=3`
@@ -234,9 +271,11 @@ minimum-support identity `h_A+h_B=h_K+h_D` is proved via the segment joining
 maximizers; `A+B=K+D` then gives the valuation identity
 `f(K)=f(A)+f(B)−f(D)`. Triangulation induction cancels internal diagonals,
 and monotonicity gives a perimeter squeeze for arbitrary convex bodies.
-The direct `R^3` extension fails: the tetrahedron difference body is a
-cuboctahedron with non-centrally-symmetric triangular facets, not a zonotope;
-higher-dimensional classification remains open/conditional.
+The direct `R^3` segment-decomposition extension fails: the tetrahedron
+difference body is a cuboctahedron with non-centrally-symmetric triangular
+facets, not a zonotope; however `round17_higherdim` proves the all-dimensional
+theorem `f=W_2` for all `n≥2` by a cosine/Funk-injectivity argument under
+HL/A6, so the higher-dimensional classification is no longer open.
 
 **(b) From `D_d/U_d` to balanced `d=3`.** `D_d` and `U_d` have identical
 one-party Gram matrices `diag(d-1,2,…,2)` (normalized by `3(d-1)`); since
@@ -254,8 +293,11 @@ spectra with different tensor rank exist at local dimension 3.
 
 - **Genuinely new/proved results (within declared hypotheses/conditionals):**
   Conjecture F abstract characterization and full proof audit; explicit
-  `D_d/U_d` full-profile equality plus GL-equivalence and conditional
-  Euclidean separation for `d≥25`; balanced `d=3` structural separation and
+  all-dimensional Conjecture F theorem (`f=W_2` for every `n≥2` under
+  A1,A2,A5,TB+HL/A6); 3-party spectral-point realization theorem and exact
+  GP1–GP7 separation equivalence, with conditional balanced Δ4/M2 iff ω>2
+  and Y3/U3 under ω>2; `D_d/U_d` full-profile equality plus GL-equivalence and
+  conditional Euclidean separation for `d≥25`; balanced `d=3` structural separation and
   `Δ_3/U_3/A_3` matched family; balanced no-go for 3 qubits; filtered-region
   witness `M(U_4)≠M(M_2)` and conditional `ω>2` equivalence; four-party
   connected `D_4/Q_8` and OA/AME isospectral families with exact LU invariant;
@@ -273,12 +315,18 @@ spectra with different tensor rank exist at local dimension 3.
   conditional Euclidean `P_E` for `D_d/U_d` at `d≥25` and the unconditional
   CVZ `F_theta` separation for all `d≠3` are independent results. What
   remains open/limited: **no balanced or connected four-party pair with
-  unconditionally different geometric price is established**; actual source
+  unconditionally different geometric price is established** (for 3 sites the
+  balanced Δ4/M2 GP1–GP7 separation is equivalent to the open ω>2, and Y3/U3
+  follows from ω>2); the `D_2/U_2`
+  pair uses a locally `GL`-filtered GHZ representative (`D_2~GHZ_3`), so it
+  refutes the universal finite-metric statement but does not eliminate the
+  local-filtering loophole; actual source
   Euclidean `P_E` threshold for `Y_d/U_d` below 25 (incl. d=3) is open; `H_E(U_3)` is bounded
   only in `[1, (3/2)log_2 3+1]`; `M(U_4)≠M(M_2)` depends on a 2025 preprint;
-  `ω>2` equivalence conditional; asymptotic rank `U_3=4` conditional on CHL;
+  `ω>2` equivalence conditional; asymptotic rank `R~(U_3)` open in `[3,3.931)` (not 4; CHL square border rank 16 is not a lower bound; `R~=3` implies `ω=2`);
   perfect-tensor LU nonuniqueness conditional on a 2025 classification;
-  higher-dimensional Conjecture F open (tetrahedral obstruction); additive-CA
+  higher-dimensional Conjecture F now proved in `round17_higherdim` (tetrahedral
+  non-zonotope obstruction retained only against the direct proof route); additive-CA
   matched spectra force cut-collapse price equality (no price separator);
   CF(2) CA Code λ-classification only n≤3; GF(3) stabilizer n=4 not computed;
   inverse cyclic cut-LP attainability open; exact ranks `q≥3` CW open;
@@ -302,17 +350,22 @@ spectra with different tensor rank exist at local dimension 3.
   quantum functional `F_theta(D_2)=2` vs `F_theta(U_2)=(27/4)^{1/3}`, and
   CVZ-induced GP1–GP8 geometric price on the unit equilateral triangle
   `P_theta(D_2)=3/2` vs `P_theta(U_2)=(3/2)log_2 3−1`, exact gap
-  `(1/2)log_2(32/27)>0`; no local-filtering loophole because the price is
-  GL-invariant and the pair is proved GL-inequivalent.
+  `(1/2)log_2(32/27)>0`; this still does **not** eliminate the local-filtering
+  loophole because `D_2` is locally `GL`-equivalent to `GHZ_3` (the separating
+  price is GL-invariant and the pair is GL-inequivalent, but one member is a
+  GL-filtered GHZ representative). Balanced/intrinsic geometric-price
+  separation remains open.
 - **Normalization obstruction:** `G_S^{1/e}` fails direct-sum additivity
   unless power identity `(*)` holds; free-semiring countermodel with
   `e=1/2`, `F(u)=F(v)=2`, `F(z)=3` gives `(2²+2²)^{1/2}=2√2<3` contradiction;
   CVZ quantum functionals satisfy `(*)` exactly, and Euclidean 3-point
   realizability adds perimeter identity `Σ delta_F(pairs)=2`.
-- **Conjecture F higher-dimensional obstruction:** tetrahedron difference
-  body is a cuboctahedron with a non-centrally-symmetric triangular facet
-  `{(0,2,2),(2,0,2),(2,2,0)}`, hence not a zonotope; planar proof does not
-  extend directly.
+- **Conjecture F higher-dimensional obstruction scoped:** the tetrahedron
+  difference body is a cuboctahedron with a non-centrally-symmetric triangular
+  facet `{(0,2,2),(2,0,2),(2,2,0)}`, hence not a zonotope; this blocks the
+  direct planar segment-decomposition proof but not the theorem. `round17_higherdim`
+  proves `f=W_2` for all `n≥2` under A1,A2,A5,TB+HL/A6 via signed measures,
+  cosine/Funk injectivity on even measures and hyperplane moment annihilation.
 - **`d=25` overclaim refuted:** `g(24)=−459`, `g(25)=73`; inequality holds
   for `d≥25` only as wire-bound certificate; actual price separation below
   25 not excluded. Entropy direction at `d=2` refuted: `H(U_2)=log_2 3−2/3
@@ -331,8 +384,10 @@ spectra with different tensor rank exist at local dimension 3.
   separation by a universal non-cut spectral point iff `ω>2`.
 - **`U_3`/`Y_3` invariants:** rank 4 vs 3 (slice-space rank-one-span
   obstruction + explicit 4-term decomposition), border rank 4 vs 3,
-  single-copy subrank 2 vs 3; singleton support/quantum functionals,
-  entropies/flattenings all equal.
+  single-copy subrank 2 vs 3; asymptotic rank `R~(U_3)` is open in `[3,3.931)`
+  (not 4; CHL square border rank 16 is not a lower bound on the
+  asymptotic-rank limit; open `R~=3` implies `ω=2`); singleton
+  support/quantum functionals, entropies/flattenings all equal.
 - **CW rank formula refuted:** Landsberg–Michałek Prop 7.1 / Landsberg book
   Prop 5.5.1.1 claim rank `2q+1`; at `q=2` exact rank-4 `U_3` decomposition
   refutes `5`.
@@ -405,13 +460,17 @@ failures → refreshed to **0 stale**, tests grouped sequentially; D2 balanced
 A₃ 5-term note formula → corrected; D3 foundations correction line refs →
 applied; D4 functionals claims 02/04/07/09 → explicit unverified-preprint
 qualification added; D5 source coverage/M15 refutation → supplemental primary
-sources + SA20/SA23 cross-reference added; D6 honest negative preserved (no
-unconditional geometric-price separation). Key audit qualifications: Euclidean
+sources + SA20/SA23 cross-reference added; D6 original Wave-1 honest negative
+is updated at post-remediation integration: Wave-1 lanes alone had no
+unconditional geometric-price separation, while the later `geoexist/uncond`
+lanes establish the finite-metric GP1–GP8 `P_theta` counterexample (audited
+independently in `round17_audit2`). Key audit qualifications: Euclidean
 price arguments conditional on unrefreshed OpenAI preprints; full 64×64
 group-tensor charpolys checked via rank/trace/flatness invariants; external
 SLOCC/invariant formulas parsed/arithmetically checked, not re-derived; actual
 threshold, balanced d=3 price, general-tensor spectral points, CA/stabilizer
-price separation remain open; source priority search-bounded.
+price separation remain open; source priority search-bounded. This lane is a
+Wave-1 audit; remediation/higherdim are audited in `round17_audit2`.
 
 **C2 `round17_spec_adv` (post-repair specification/axiom/no-substitution/schema audit).**
 Own `experiments/round17_spec_adv/` + `tests/test_round17_spec_adv.py`;
@@ -445,12 +504,38 @@ realizability theorems; their exact tests pass and the main `D_2/U_2`
 spectrum/rank/price computations were independently re-derived in the
 coordinator audit.
 
+**C3 `round17_audit2` (fresh independent adversarial/spec audit of post-remediation results).**
+Own `experiments/round17_audit2/` + `tests/test_round17_audit2.py`; stdlib-only
+non-importing exact arithmetic; startup `web_search` response id
+`my05rqonvigone`; CVZ arXiv:1709.07851v3/JAMS 36(1) 2023 31-79 Thm 3.19(5),
+3.30, Cor 3.31, Thm 4.20, Ex 4.22 and SWK arXiv:1207.3849v3 Fact 6/Prop 1/Thm
+2 verified in primary fetched texts. **97 exact checks 0 failures; 12 tests
+passed;** verdict ledger (post-repair) **58 entries: 39 replicated, 15
+replicated_with_qualification, 0 refuted, 4 underdetermined**, covering all 54
+target claims of `round17_uncond` (22), `round17_geoexist` (22) and
+`round17_higherdim` (10). Central `D_2/U_2`/`P_theta` replicated; central
+pre-remediation `D_d/U_d` replicated_with_qualification (source `P_E`
+conditional/actual threshold open); all-dimensional Conjecture F
+replicated_with_qualification (H1–H5 sound; minor exposition notes on
+real-scalar extension, affine centering and n=2 Funk formula repaired, none
+affecting the theorem). Original snapshot (HEAD `b9b0647`) coordinator findings
+were arithmetic identity wording, local-filtering overclaim, stale
+D6/central-open/higherdim-open statements, pre-higherdim counts,
+uncond 3-qutrit Gram prose and GHZ normalization convention; all repaired at
+integration and the live post-repair scan reports **0 unresolved
+contradictions**. The audit also records the corrected CW asymptotic-rank
+scope (`R~(U_3)` open in `[3,3.931)`, not 4) and scope limits (source `P_E`,
+balanced/4-party separators, continuum/geodesic extension, local filtering for
+`D_2`).
+
 ## 7. Open map and next decisive experiments
 
-- **P1 central separation:** settle unconditional `B(T)=B(S)⇒P_X(T)=P_X(S)`
-  for a pinned geometric price class; determine whether `D_d`/`U_d` or
-  balanced d=3 `Y_3/U_3` separate under a non-Euclidean admissible price; find
-  a balanced or connected 4+-party pair with proved geometric-price difference.
+- **P1 central separation:** the universal statement is already refuted
+  unconditionally within the declared finite-metric GP1–GP8 class by `D_2/U_2`
+  and `P_theta`; still open are the source-Euclidean `P_E` value at `d=2,3`,
+  balanced/intrinsic `d=3` `Y_3/U_3`, and a balanced or connected 4+-party
+  pair with proved geometric-price difference (the `D_2/U_2` pair uses a
+  locally `GL`-filtered GHZ representative).
 - **P2 actual threshold:** determine exact first `d` with `H_E(Y_d)>H_E(U_d)`
   at unit equilateral placement, including `d=2,3`; improve ordinary-sum bound
   or prove tightness; compute/ bound `H_E(U_3)` exactly inside `[1,3.377]`.
@@ -467,9 +552,11 @@ coordinator audit.
   `cw_2`; relate CW support/quantum functionals to geometric prices; determine
   whether any spectral point separates `cw_2` from `⟨3⟩` (would need
   `R_asy(cw_2)>3`).
-- **P7 functionals:** prove general impossibility/determination theorem under
-  additivity/multiplicativity/normalization/GL invariance; characterize
-  continuous geometric prices determined by `B`; settle `ω>2` equivalence.
+- **P7 functionals:** 3-party GP1–GP7 realizability/determination is resolved
+  by `round17_realize` (every full-set spectral point gives a GP1–GP7 price
+  and conversely); remaining open: explicit separator or impossibility beyond
+  CVZ, GP8 perimeter/every placement, settle `ω>2` and unconditional balanced
+  pairs.
 - **P8 inverse geometry:** cyclic/2D-grid cut-LP attainability; general-n
   tree/star/double-star achievability; spatial dimension/interaction-range/
   congestion/spacetime-volume lower bounds; causal bridge for code tensors.
@@ -477,9 +564,13 @@ coordinator audit.
   matched complete spectra and differing geometric price or proved no-go;
   extend λ-classification beyond n≤3; exact resource consequence in a declared
   causal model.
-- **P10 Conjecture F higher dimensions:** prove/refute 3D classification with
-  triangle bounds; clarify support-function span density/tomography; weakest
-  hypotheses beyond monotonicity/Lipschitz.
+- **P10 Conjecture F higher dimensions (resolved, `round17_higherdim`):**
+  prove/refute is settled affirmatively for all `n≥2` under A1,A2,A5,TB+HL/A6
+  via signed-support representation, cosine/Funk injectivity on even measures
+  and hyperplane moments; the tetrahedral non-zonotope obstruction applies
+  only to the direct segment-decomposition proof. Remaining open question is
+  the bare-A3 proof gap and any spectral-point/Euclidean-flat-law existence
+  question, which is separate.
 - **P11 sources/priority:** human audit of MM lower-bound prose and 9/4;
   resolve Euclid/arithmetic/adelic truth; fetch Korten/Hexagon; verify AME LU
   classifications and 2025 GIT/minrank claims.
@@ -488,20 +579,16 @@ coordinator audit.
 
 - Round-17 lanes: `experiments/round17_*` with deterministic `run_all.py`,
   results, manifests, notes, claims ledgers, tests; source ledger
-  `sources/round17_*`; Lean `proofs/lean/Round17.lean` (41 public
+  `sources/round17_*`; Lean `proofs/lean/Round17.lean` (43 public
   kernel-checked theorems + private helpers, no sorry/admit, import
   `Contextual` only, 4 tests, Lake `Round17` target added, 65 jobs total).
 - Final integrated verification: `bash tools/reproduce.sh --quick` →
-  **2,761 passed across 220 test files in 85.9 s, 0 failures** (Round-17
-  non-Lean 230 passed in the sequentially grouped 13 files plus 4 Lean tests =
-  234 Round-17 tests); Lake build **65 jobs** (including `Round17`); manifests
-  verified (**70 Round-16 hashes**, **99 Round-17 hashes** across 13 Round-17
-  manifests).
-- `claims.tsv`: **3,562 integrated claims, 287 Round-17** (231 proved, 24
-  conjectural, 26 independently reproduced, 6 refuted), 15 Round-17 claim
-  files (foundations 16, diagonal 18, balanced 15, cw 15, stabilizer 14,
-  isospectral 16, functionals 14, inverse 16, ca 16, source 49, Lean 17,
-  adversarial 17, spec-adv 20, geoexist 22, uncond 22).
+  **2,784 passed across 223 test files, 0 failures**; Lake build **65
+  jobs** (including `Round17`); manifests verified (**70 Round-16 hashes**,
+  **121 Round-17 hashes** across 16 Round-17 manifests).
+- `claims.tsv`: **3605 integrated claims, 330 Round-17** (263 proved, 25
+  conjectural, 36 independently reproduced, 6 refuted), 18 Round-17 claim
+  files (including higherdim, realize, audit2, source and Lean).
 - Standalone manuscript: `manuscript_round17.md` (surviving proofs,
   dependencies, counterexamples, reproducible-artifact pointers).
 - All central exact certificates (Fraction/GF(2)/GF(3)/cyclotomic/Lean)

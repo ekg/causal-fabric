@@ -10,17 +10,20 @@ certificates only.
 
 We study whether the complete labeled bipartition singular-value spectral
 profile `B(T)` of a multipartite tensor determines its geometric tensor prices.
-We prove: (i) the abstract planar triangle-bound characterization formerly
-called Conjecture F for Minkowski-additive translation-invariant prices (with
-an explicit `R^3` obstruction to the difference-body proof); (ii) an explicit
+We prove: (i) the all-dimensional triangle-bound characterization formerly
+called Conjecture F for Minkowski-additive translation-invariant prices under
+support-function Lipschitz/monotonicity hypotheses, upgrading the planar
+theorem to every `n≥2` and retaining the tetrahedral non-zonotope fact only
+as an obstruction to the direct segment-decomposition proof; (ii) an explicit
 tripartite family `D_d/U_d` with identical complete labeled profiles and local
 `GL` equivalence `D_d~Y_d`, giving conditional Euclidean price separation for
 `d≥25` while showing why the literal problem is distorted by the
 local-filtering gauge; (iii) an unconditional balanced `d=3` structural
 separation `Y_3` vs `U_3=cw_2` with identical complete spectra and maximally
-mixed marginals and unconditional exact tensor-rank difference (border rank,
-asymptotic rank and single-copy subrank carry the cited dependencies declared
-in CW04/07/09/10);
+mixed marginals and unconditional exact tensor-rank difference (border rank and
+single-copy subrank carry the cited dependencies declared in CW04/CW10;
+asymptotic rank R~(U_3) is open in [3,3.931), not 4, correcting the earlier
+CHL-derived claim; the open value 3 implies ω=2);
 (iv) a cut-incidence determination dichotomy and `n=3` convex duality showing
 exactly which shared-label additive prices are visible to `B`; (v) a qubit
 stabilizer cut-collapse theorem and exhaustive `n≤6` graph-state certificates;
@@ -37,7 +40,11 @@ by the explicit CVZ-induced admissible geometric price `P_theta` on the unit
 equilateral triangle (`3/2` vs `(3/2)log_2 3−1`, gap
 `(1/2)log_2(32/27)>0`). The source Euclidean `P_E` at `d=2,3` and the
 balanced locus remain open; no unconditional balanced or connected
-four-party separator is claimed.
+four-party separator is claimed. The `D_2` pair does not eliminate the
+local-filtering loophole because `D_2` is locally `GL`-equivalent to
+`GHZ_3`; the finite-metric counterexample refutes the universal determination
+statement within GP1–GP8 while leaving the balanced/intrinsic formulation
+open.
 
 ## 1. Conventions
 
@@ -91,12 +98,30 @@ lengths and gives `f(K)=perimeter(K)/2`. For arbitrary compact convex bodies,
 monotonicity (or A3) squeezes `f` between inscribed and circumscribed
 polygons whose half-perimeters converge to `perimeter(K)/2`. ∎
 
-**Higher-dimensional obstruction.** Restricting to affine 2-planes gives the
-planar result on planar bodies, but the direct difference-body proof fails in
-`R^3`: the difference body of a tetrahedron is a cuboctahedron with
-non-centrally-symmetric triangular facet `{(0,2,2),(2,0,2),(2,2,0)}`, hence is
-not a zonotope and not a Minkowski sum of segments. No unconditional `n≥3`
-classification is claimed here.
+**Theorem 2.2 (All-dimensional extension; `round17_higherdim`).** Let `n≥2`
+and let `f` satisfy A1,A2,A5, the universal planar triangle bound TB on every
+triangle in `R^n`, and HL (sup-norm Lipschitz on the support-function span)
+or A6 inclusion monotonicity (which implies HL). Then `f(K)=W_2(K)` for every
+compact convex `K⊂R^n`.
+
+*Proof sketch.* A1+A2+HL yield a unique finite signed Radon measure `μ` on
+`S^{n−1}` with `f(K)=∫h_K dμ` and zero barycentre. A5 gives
+`∫|u·v|dμ_e=2|v|` for the even part; spherical cosine-transform injectivity
+on even measures (nonzero even Gegenbauer/Fourier coefficients) forces
+`μ_e=μ_0` and leaves an odd zero-barycentre `ν`. On every affine 2-plane, TB
+and Theorem 2.1 give `∫h_K dν=0`; odd parts of planar support functions span
+all odd continuous 1-homogeneous functions, so odd test functions pin the
+vector moment `∫_{H∩S^{n−1}}u dν=0` for every hyperplane `H`. For each
+coordinate `i`, `u_i dν` is even and has zero Funk transform on every great
+`(n−2)`-sphere; even Funk injectivity gives `u_i dν=0` for all `i`, hence
+`ν=0` and `f=W_2`. Neither A1,A2,A5 alone nor the tetrahedral
+non-zonotope obstruction prevents this result: the tetrahedron difference
+body is a cuboctahedron with non-centrally-symmetric facet
+`{(0,2,2),(2,0,2),(2,2,0)}` and is not a zonotope, which only rules out the
+direct planar segment-decomposition proof route. Bare Hausdorff continuity A3
+without HL remains the separate Round-16 proof gap, and Theorem 2.2 is an
+abstract convex-geometry characterization, not a tensor spectral-point
+existence or Euclidean flat-law theorem.
 
 ## 3. Literal full-spectrum family `D_d/U_d`
 
@@ -139,9 +164,11 @@ Euclidean framework but is not an intrinsic separation.
 `(1/3,1/3,1/3)` on all cuts (and equal entropy `log_2 3`), yet are not locally
 `GL`-equivalent: `R_C(Y_3)=3` while `R_C(U_3)=4` (unconditional). Border
 rank `4` for `U_3` uses an explicit degeneration plus the cited lower-bound
-theorem, and single-copy subrank `2` vs `3` is recorded in CW10; under the
-cited `CHL` border-rank theorem, asymptotic ranks are `3` vs `4`
-(conditional).
+theorem, and single-copy subrank `2` vs `3` is recorded in CW10. Asymptotic
+rank is NOT certified as a separator: `R~(Y_3)=3` while `R~(U_3)` is open in
+`[3,3.931)` (Alman-Li CCC 2026 Thm 1.3 upper; flattening lower 3; the CHL
+square border rank 16 is an upper constraint on the submultiplicative
+border-rank limit, not a lower bound `R~≥4`; open `R~(U_3)=3` implies `ω=2`).
 
 *Proof of `R_C(U_3)=4`.* The slices of `U_3` with respect to the first party
 are `M_0=diag(0,1,1)`, `M_1=E_{01}+E_{10}`, `M_2=E_{02}+E_{20}`. A general
@@ -177,7 +204,7 @@ Then:
 3. For uniform `θ=(1/3,1/3,1/3)` on the three bipartitions, the CVZ quantum
    functional satisfies `F_theta(D_2)=2` and
    `F_theta(U_2)=h(1/3)=log_2 3−2/3=(27/4)^{1/3}<2`; exact log gap
-   `5/3−log_2 3=(1/2)log_2(32/27)>0`. The value on W follows from the CVZ
+   `1−h(1/3)=5/3−log_2 3=(1/3)log_2(32/27)>0`. The value on W follows from the CVZ
    support-functional sandwich and the W-class entanglement polytope
    (`x_i≤x_j+x_k`, `x_1+x_2+x_3≤1` for smaller eigenvalues) together with
    binary-entropy concavity and Jensen: average entropy `≤h(1/3)`.
@@ -186,12 +213,18 @@ Then:
    `P_theta(T;x)=delta_X(S) log_2 F_{theta|_S/e_S}(T_S)` with
    `delta_X(S)=L Σ_{i∈S}p_i/L`, satisfying declared GP1–GP8 axioms. On the
    unit equilateral triangle (`L=3/2`) it gives `P_theta(D_2)=3/2` and
-   `P_theta(U_2)=(3/2)log_2 3−1`, gap same `(1/2)log_2(32/27)>0`.
+   `P_theta(U_2)=(3/2)log_2 3−1`, price gap `(1/2)log_2(32/27)>0`.
    Consequently the universal statement "`B(T)=B(S)` implies equal price for
    every admissible geometric price, placement and geometry" is refuted
    unconditionally within the finite-metric GP1–GP8 axiom class. This price
    `P_theta` is distinct from the unverified source Euclidean spectral-flat
-   price `P_E`; values of `P_E` at `d=2,3` remain open.
+   price `P_E`; values of `P_E` at `d=2,3` remain open. Moreover `D_2` is
+   locally `GL`-equivalent to `GHZ_3`, so this finite-metric counterexample
+   does **not** eliminate the local-filtering loophole; balanced/intrinsic
+   geometric-price separators remain open. The separation is extensive under
+   tensor powers: `B(D_2^{\otimes t})=B(U_2^{\otimes t})` and
+   `P_theta(D_2^{\otimes t})-P_theta(U_2^{\otimes t})=
+   t(1/2)log_2(32/27)>0` for all `t>=1` by GP5 multiplicativity.
 
 **Normalization and realizability obstructions.** For a spectral point `F`
 on `J` and `S⊂J`, `G_S=F∘iota_S` is monotone/multiplicative/subadditive and
@@ -213,6 +246,40 @@ tripartite tensors remain invisible to all CVZ quantum functionals. For
 `D_d/U_d`, the uniform quantum functional gives `F_theta(D_d)=d` and
 `F_theta(U_d)=3((d−1)/2)^{2/3}`, which separate unconditionally for every
 `d≥2, d≠3` because `4d^3−27(d−1)^2=(d−3)^2(4d−3)` and equal only at `d=3`.
+
+## 4ter. Spectral-point realization and balanced reductions
+
+**Theorem 4.3 (3-party spectral-point realization, `round17_realize`).** Let
+`F` be a universal spectral point on 3 parties and define
+`e_ab=log2 F(iota_ab Delta_ab(2)) in [0,1]`. Then for every two-party tensor
+`M`, `F(iota_ab M)=rank(M)^{e_ab}` (rank normal form + padding Proposition
+1(3)), and `d_ab=e_ab` is a pseudometric on `X={0,1,2}` with
+`e_ab+e_bc>=1` and positive full diameter. Conversely, every 3-party spectral
+point `F` induces an admissible GP1–GP7 finite-metric geometric price on `X`
+with `delta_X(J)=1`, `delta_X({a,b})=e_ab`, full-set `F_J=F` and pair
+`F_{ab}=rank`: `H(T;phi_J)=log2 F(T)`. GP1–GP7 follow from padding
+compatibility `F(iota_ab M)=rank(M)^{e_ab}`, spectral additivity and the
+transport lemma; the optional GP8 Euclidean mean-width refinement holds iff
+`e_01+e_02+e_12=2`. Hence for two 3-party tensors, existence of a GP1–GP7
+finite-metric price separator is equivalent to existence of a universal
+spectral point separating them.
+
+**Corollary 4.4 (balanced `Delta_4/M_2`).** Given `Q~(M_2)=4`,
+`R~(M_2)=2^omega`, `F(Delta_4)=4`, an admissible GP1–GP7 finite-metric
+balanced matched-`B` geometric-price separator for `Delta_4,M_2` exists iff
+`omega>2` (open). Any such GP1–GP7 price yields a full-set spectral point
+`F_J` with `F_J(M_2)!=4`, hence `2^omega>4`; conversely `omega>2` supplies
+`F` with `F(M_2)>4`, and Theorem 4.3 realizes the price. Optional GP8 requires
+the additional perimeter identity.
+
+**Corollary 4.5 (balanced `Y_3/U_3`, conditional).** Since open
+`R~(cw_2)=3` implies `omega=2` (CW90/Alman-Li Theorem 1.2),
+`omega>2` forces `R~(U_3)>3`. Strassen duality (`R~=max_F F`) then supplies
+a universal spectral point `F` with `F(U_3)>3=F(Y_3)`, and Theorem 4.3 gives
+a GP1–GP7 finite-metric balanced matched-`B` geometric-price separator. No
+unconditioning is claimed; `R~(U_3)` is open in `[3,3.931)` (not `4`; the
+CHL square border rank `16` is not a lower bound on the asymptotic-rank
+limit).
 
 ## 5. Cut-incidence determination and `n=3` duality
 
@@ -324,11 +391,12 @@ is claimed.
   CHL/CGLV border-rank theorems; 2025 GIT/pencil/minrank witness `p_4`;
   AME(5,2) LU classification; classical convex valuation/support-function
   machinery.
-- **Open:** unconditional `B(T)=B(S)⇒P_X(T)=P_X(S)` for a geometric price;
-  actual `Y_d/U_d` threshold below 25 including `d=3`; balanced `d=3` and
-  four-party geometric-price separators; full `M(T)` determination beyond
-  moment polytopes; higher-dimensional Conjecture F; non-additive CA family
-  with price separation; exact CW ranks `q≥3`, `Q̃` `d≥4`; cyclic cut-LP
+- **Open:** unconditional source-Euclidean `P_E` determination and its actual
+  `Y_d/U_d` threshold below 25 including `d=3`; balanced/intrinsic `d=3` and
+  four-party geometric-price separators (the D_2/W finite-metric counterexample
+  still uses a `GL`-filtered GHZ representative); full `M(T)` and regularized
+  `M^∞(T)` determination beyond moment polytopes; non-additive CA family with
+  price separation; exact CW ranks `q≥3`, `Q̃` `d≥4`; cyclic cut-LP
   attainability; general-n stabilizer/rank-width rigidity; source-preprint
   lower-bound verification.
 
@@ -346,8 +414,11 @@ obstruction), `round17_diagonal` (D_d/U_d, GL, threshold), `round17_balanced`
 0 failures), `round17_spec_adv` (243 checks, 0 failures), `round17_geoexist`
 (15 tests, CVZ finite-metric geometric price/unconditional D2/W separation)
 and `round17_uncond` (22 tests, 41 checks, CVZ functional separation and
-determination dichotomy). Full exact characteristic polynomials are
+determination dichotomy), `round17_higherdim` (6 tests, 7 exact checks,
+all-dimensional Conjecture F), `round17_realize` (5 tests, 7 exact checks,
+3-party spectral-point realization/conditional balanced reductions), and
+`round17_audit2` (fresh independent adversarial/spec audit; see report §6). Full exact characteristic polynomials are
 committed for all 14 D4/Q8 cuts. Final verification:
-`bash tools/reproduce.sh --quick` 2,761 tests passed / 220 files, 0 failures,
-Lake 65 jobs, 70 Round-16 + 99 Round-17 manifest hashes; claims 3,562 total /
-287 Round-17.
+`bash tools/reproduce.sh --quick` 2,784 tests passed / 223 files, 0
+failures, Lake 65 jobs, 70 Round-16 + 121 Round-17 manifest hashes; claims
+3605 total / 330 Round-17.

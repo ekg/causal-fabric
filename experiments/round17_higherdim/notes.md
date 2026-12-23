@@ -46,8 +46,12 @@ Let `H = span{h_K − h_L : K,L compact convex in R^n}` with the sup norm on
 real-linear functional on `H`, bounded by the HL constant times `||·||∞`.
 Under (A6), `K ⊂ L + εB` and `L ⊂ K + εB` whenever
 `||h_K − h_L||∞ <= ε`, so monotonicity and (A2) give
-`|f(K) − f(L)| <= f(εB) = ε f(B)` (using positive homogeneity on rational
-multiples and monotonicity for real ε); hence (A6) implies (HL).
+`|f(K) − f(L)| <= f(εB) = ε f(B)`. Here positive homogeneity holds because A2
+gives `f(nK)=n f(K)` and `f(K/n)=f(K)/n` for integers `n>=1` (as `n` copies
+of `K/n` sum to `K`), hence rational homogeneity, and monotonicity squeezes
+`f(εB)` between rational multiples `r_n f(B) <= f(εB) <= s_n f(B)` with
+`r_n,s_n -> ε`; also `f(point)=0` by A5 and monotonicity gives `f>=0`.
+Hence (A6) implies (HL).
 
 The support functions span a dense subspace of `C(S^{n-1})`: for any smooth
 odd or general `g` on the sphere, extend it 1-homogeneously to `R^n`; for
@@ -84,10 +88,13 @@ term `∫ u·v dμ`, and `|u·v|` is even in `u`, so only `μ_e` remains:
 The spherical cosine transform `Cη(v) := ∫ |u·v| dη(u)` is injective on
 finite even signed measures `η` on `S^{n-1}`.
 
-**Proof.** Homogeneity in `v` reduces to `v ∈ S^{n-1}`. Expand in spherical
-harmonics. By Funk–Hecke, on a spherical harmonic `Y_l` of degree `l`, `C`
-acts by the scalar obtained by expanding `|u·v|` in Gegenbauer polynomials
-`C_l^α`, `α = (n-2)/2`. Odd `l` have zero coefficients by parity. For
+**Proof.** Homogeneity in `v` reduces to `v ∈ S^{n-1}`. For a finite even signed
+measure `η`, integrate `Cη(v)` against any spherical harmonic `Y_l(v)` and
+use Fubini plus rotational invariance: by Funk–Hecke, the action of `C` on
+degree-`l` harmonics is the scalar obtained by expanding `|u·v|` in
+Gegenbauer polynomials `C_l^α`, `α = (n-2)/2`. Since even spherical harmonics
+are dense in even continuous functions, vanishing of all even harmonic
+moments forces `η=0` (uniqueness of Riesz representation on `S^{n-1}`). Odd `l` have zero coefficients by parity. For
 `n >= 3` (`α > 0`) and even `l = 2m`, the coefficient integral is
 
 `I_{2m} = ∫_{-1}^{1} |t| C_{2m}^α(t) (1-t^2)^{α-1/2} dt`.
@@ -121,9 +128,11 @@ triangle bound is what will kill `ν`.
 
 ## 3. Step H3 — planar restrictions
 
-Let `P` be any affine 2-plane in `R^n`, with unit direction plane `P_0`
-through the origin. For compact convex `K ⊂ P`, `h_K(u) = h_K^P(proj_{P_0} u)`
-where `h_K^P` is the planar support function on `P_0`. Restricting `f` to
+Let `P=x_0+P_0` be any affine 2-plane in `R^n`, with direction plane `P_0`
+through the origin. For compact convex `K ⊂ P`, writing `K-x_0 ⊂ P_0`,
+`h_K(u)=u·x_0 + h_{K-x_0}^P(proj_{P_0}u)`; the affine offset `u·x_0`
+integrates to zero against `ν` because `ν` has zero barycentre (A1), and the
+remaining planar support function is `h_{K-x_0}^P` on `P_0`. Restricting `f` to
 bodies in `P` inherits (A1),(A2),(A5),(TB) and HL (or A6). The planar F1–F6
 theorem of `round17_foundations` therefore gives `f(K)=W_2^P(K)`.
 
@@ -146,6 +155,11 @@ Thus, for every plane `P` and every odd continuous `φ` on the unit circle
 `∫_{S^{n-1}} |proj_P u| φ(proj_P u / |proj_P u|) dν(u) = 0`,   (3)
 
 where the integrand is `0` when `proj_P u=0`.
+
+For `n=2`, `P=R^2`, `|proj_P u|=|u|=1`, and (3) directly says
+`∫ φ(u) dν(u)=0` for all odd continuous `φ` on `S^1`; odd continuous
+functions are dense in the odd subspace, so `ν=0` immediately. Hence assume
+`n>=3` in Steps H4–H5.
 
 ## 4. Step H4 — hyperplane vector moments
 
@@ -178,11 +192,20 @@ unit normal `v`:
 `(Fν_i)(v) = ∫_{S^{n-1} ∩ v^\perp} dν_i(u) = ∫_{S^{n-1} ∩ v^\perp} u_i dν(u) = 0`.
 
 The spherical Funk transform `F` on `S^{n-1}` integrates over great
-`(n−2)`-spheres. By Funk–Hecke, its eigenvalue on spherical harmonics of
-degree `l` is proportional to `C_l^α(0)` (resp. vanishes for odd `l` by
-antipodal symmetry); for even `l=2m`, `C_{2m}^α(0)=(-1)^m(α)_m/m! != 0`
-(for `n=2`, `F(f)(v)=f(v)+f(-v)`). Hence `F` is injective on even finite
-signed measures. Therefore `ν_i=0` for every `i`. Since `Σ_i u_i^2 = 1`
+`(n−2)`-spheres. For a finite even signed measure `η`, integrating `Fη(v)`
+against a spherical harmonic `Y_l(v)` and applying Fubini/Funk–Hecke gives
+`λ_l ∫ Y_l dη`, where `λ_l` is proportional to `C_l^α(0)` (and vanishes for
+odd `l` by antipodal symmetry); for even `l=2m`,
+`C_{2m}^α(0)=(-1)^m(α)_m/m! != 0` (for `n=2` and unit `w ⊥ v`, `F(f)(v)=f(w)+f(-w)=2f(w)` on even functions). Since
+even spherical harmonics are dense in even continuous functions, all even
+moments of `η` vanish, so `η=0` by Riesz uniqueness. Hence `F` is injective on
+even finite signed measures (for finite signed measures this follows by
+taking the distributional Funk transform: `Fν_i=0` pointwise implies the
+distribution `Fν_i` vanishes, and the classical even Radon/Funk inversion
+(or its Fourier-spherical-harmonic multiplier) gives `ν_i=0`; equivalently,
+the even spherical-harmonic moments `∫Y_l dν_i` vanish because the Funk
+eigenvalue on even degree `l` is nonzero and the pairing with smooth `Y_l`
+is legitimate in the distributional sense). Therefore `ν_i=0` for every `i`. Since `Σ_i u_i^2 = 1`
 on `S^{n-1}`, at every point some `u_i != 0`, so `ν=0`. Thus `μ=μ_0` and
 
 `f(K) = ∫ h_K dμ_0 = W_2(K)`
@@ -228,13 +251,20 @@ the analytic proof above.
   obstruction to the theorem.
 - **Source/novelty discipline:** the ingredients—support-function Riesz
   representation, spherical cosine/Funk transforms and nonzero even
-  Gegenbauer coefficients—are classical convex geometry/integral geometry
+  Gegenbauer coefficients—are classical convex geometry/integral geometry.
+  This is a characterization of translation-invariant *Minkowski-additive*
+  functionals (linear in support functions), not a new theory of continuous
+  valuations/mixed volumes; the all-dimensional reduction and its exact
+  hypotheses are the contribution, with no broad priority claim.
   (Schneider, *Convex Bodies*, 2nd ed. 2014; Goodey–Weil, J. Differential
   Geom. 35 (1992) 675–688, DOI `10.4310/jdg/1214448262`; Zhang, Trans. AMS
   1994, DOI `10.1090/s0002-9947-1994-1254193-9`; Quellmalz, *A
   generalization of the Funk–Radon transform*, TU Berlin preprint
   `https://page.math.tu-berlin.de/~quellm/paper/sphericalTransform.pdf`,
-  accessed 2026-12-23, spherical-harmonic eigenvalue statement). The
+  accessed 2026-12-23, §4.2 Theorem 4.4 and intro p.1: the Funk–Radon
+  transform has nullspace the odd functions / is injective on even continuous
+  functions on `S^2`; our higher-dimensional statement follows from the same
+  Funk–Hecke/eigenvalue argument). The
   all-dimensional Theorem and its exact odd-measure/Funk proof route are
   established here by combining these classical lemmas with the Round-17
   planar F1–F6 theorem; no priority claim beyond the recorded source audit is

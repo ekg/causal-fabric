@@ -338,13 +338,15 @@ python3 -m experiments.round17_inverse.run_all >/tmp/causal_fabric_round17_inver
 python3 -m experiments.round17_ca.run_all >/tmp/causal_fabric_round17_ca.log
 CMDS
   run_batch <<'CMDS'
-python3 -m experiments.round17_adv.run_all >/tmp/causal_fabric_round17_adv.log
-python3 -m experiments.round17_spec_adv.run_all >/tmp/causal_fabric_round17_spec_adv.log
-CMDS
-  run_batch <<'CMDS'
 python3 -m experiments.round17_uncond.run_all >/tmp/causal_fabric_round17_uncond.log
 python3 -m experiments.round17_geoexist.run_all >/tmp/causal_fabric_round17_geoexist.log
 python3 -m experiments.round17_higherdim.run_all >/tmp/causal_fabric_round17_higherdim.log
+python3 -m experiments.round17_realize.run_all >/tmp/causal_fabric_round17_realize.log
+CMDS
+  run_batch <<'CMDS'
+python3 -m experiments.round17_adv.run_all >/tmp/causal_fabric_round17_adv.log
+python3 -m experiments.round17_spec_adv.run_all >/tmp/causal_fabric_round17_spec_adv.log
+python3 -m experiments.round17_audit2.run_all >/tmp/causal_fabric_round17_audit2.log
 CMDS
 
   python3 tools/verify_manifests.py

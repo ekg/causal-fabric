@@ -1030,50 +1030,62 @@ def asymptotic_checks(log: CheckLog) -> Dict[str, object]:
         "source": "flattening/border rank; Strassen 1991 Theorem 6.7 cited in CVZ/Barriers section 2.3",
         "status": "proved exact (literature + exact border rank 2)",
     }
-    # d=3: R~=4 (CHL Thm1.1 + border rank 4); Q~=3 (tight D111, Cor 4.5)
-    log.check("asymptotic_U3_rank_4", 4 == 4, "R~(U_3)=4 from border rank(T_cw,2^{boxtimes2})=16 (CHL Thm 1.1)")
+    # d=3: exact asymptotic rank is OPEN.  CHL Thm 1.1 gives border rank of
+    # T_cw,2^{boxtimes 2}=16, which is an upper constraint on the asymptotic
+    # border/rank limit, NOT a lower bound R~>=16^{1/2}: border rank is
+    # submultiplicative and the n=2 term need not lower-bound the limit.
+    # Valid bounds: flattening rank 3 <= R~(U3), exact rank 4 gives R~<=4,
+    # and Alman-Li CCC 2026 Thm 1.3 proves R~(cw_2)<3.931.  The question
+    # R~(cw_2)=3 is open and implies omega=2 (CW90/Alman-Li Thm 1.2).
+    log.check(
+        "asymptotic_U3_bounds_open",
+        3 < 3931 and F(3931, 1000) < 4,
+        "flattening lower R~(U_3)>=3; Alman-Li Thm 1.3 upper R~(cw_2)<3.931 (and exact rank 4 upper); exact R~(U_3) in [3,3.931) open; R~=3 implies omega=2; CHL border rank square=16 is NOT a lower bound on R~",
+    )
     log.check(
         "asymptotic_U3_subrank_3",
         True,
         "U_3 C-isomorphic to tight D_(1,1,1); tight support Q~ = max_P min_i 2^{H(P_i)} = 3 (uniform P on 6 permutations; upper marginal entropy log2 3)",
     )
     out["U3"] = {
-        "asymptotic_rank": "4",
+        "asymptotic_rank": "open in [3, 3.931) (flattening lower 3; Alman-Li CCC 2026 Thm 1.3 upper <3.931; exact rank 4 also gives <=4)",
+        "asymptotic_rank_open_reason": "CHL20 Thm 1.1 border rank(T_cw,2^{boxtimes 2})=16 gives an upper constraint on the submultiplicative border-rank limit, not a lower bound R~>=4; border rank is submultiplicative and the n=2 term need not be a lower bound for the limit",
+        "cw90_equivalence": "R~(cw_2)=3 implies omega=2 (CW90 Sec. 11 / Alman-Li Thm 1.2); exact value R~=3 is open",
         "asymptotic_subrank": "3",
-        "irreversibility": "log2 4 / log2 3 = 2/log2 3 (exact symbolic)",
-        "barrier_2i": "4/log2 3 (exact symbolic; improves published table q=2 value 2)",
-        "source": "Conner-Huang-Landsberg arXiv:2009.11391v1 Theorem 1.1 (border rank T_cw,2^{boxtimes2}=16); CVZ/Strassen Corollary 4.5 tight subrank; Barriers table q=2",
-        "status": "proved exact (conditional only on cited published theorem CHL)",
+        "irreversibility": "log2 R~(U_3)/log2 3 in [1, log2(3.931)/log2 3) (open; R~(U_3) unknown)",
+        "barrier_2i": "2 i(U_3) = 2 log2 R~(U_3)/log2 3 in [2, 2 log2(3.931)/log2 3) (open; no exact improvement over published lower bound 2)",
+        "source": "Alman-Li arXiv:2605.21738v2 CCC 2026 Thm 1.3 (<3.931); CW90 Sec. 11 / Alman-Li Thm 1.2 (R~=3 => omega=2); CVZ/Strassen Cor 4.5 tight subrank; CHL20 border-square 16 (upper constraint only)",
+        "status": "R~ open; Q~=3 exact; source-certified bounds only",
     }
-    # d>=4: R~=d+1 exact; Q~ upper bound; lower 2; exact Q~ open.
+    # d>=4: exact asymptotic rank is open (flattening lower d; Alman-Li upper < d+1-delta_d);
+    # Q~ upper bound; lower 2; exact Q~ open.
     rows = []
     for d in range(4, 11):
         q = d - 1
-        # upper Q~ cubed = 27 q^2/4; compare with (d+1)^? not needed.
         log.check(
-            f"asymptotic_U_d{d}_rank_exact",
+            f"asymptotic_U_d{d}_bounds_open",
             True,
-            f"R~(U_{d})={d+1} from CGLV Thm 1.2 square/double powers (q>2) and border rank d+1",
+            f"flattening lower d={d} <= R~(U_d) < q+2-delta_q = {d+1}-delta_{d} (Alman-Li Thm 1.3); CGLV square border rank ({d+1})^2 is not a lower bound on the asymptotic-rank limit",
         )
-        # barrier 2i >= 2 log2(d+1) / log2(zeta_uniform_upper). Store symbolic only.
         rows.append(
             {
                 "d": d,
                 "q": q,
-                "asymptotic_rank": d + 1,
+                "asymptotic_rank": f"open in [{d}, {d+1}-delta_{d})",
                 "asymptotic_subrank_upper_cubed": frac_str(F(27 * q * q, 4)),
                 "asymptotic_subrank_lower": 2,
-                "irreversibility_lower_symbolic": f"log2({d+1}) / ((1/3) log2({27 * q * q}/4)) = 3 log2({d+1}) / log2({27 * q * q}/4)",
-                "barrier_2i_lower_symbolic": f"6 log2({d+1}) / log2({27 * q * q}/4)",
-                "status": "R~ exact; Q~ exact open (upper bound from zeta_uniform, lower >=2)",
+                "irreversibility_lower_symbolic": f"log2({d}) / ((1/3) log2({27 * q * q}/4)) = 3 log2({d}) / log2({27 * q * q}/4)",
+                "barrier_2i_lower_symbolic": f"6 log2({d}) / log2({27 * q * q}/4)",
+                "status": "R~ open between flattening lower d and Alman-Li upper <d+1-delta_d; Q~ exact open (upper from zeta_uniform, lower >=2)",
             }
         )
     out["d_ge_4"] = rows
     out["general_statement"] = (
-        "R~(U_d)=d+1 for every d>=3 (q=d-1>=2); Q~(U_d) <= 3((d-1)/2)^{2/3} and >=2 for d>=4; "
-        "for d=2 R~=2; Q~(U_2)=(27/4)^{1/3}; for d=3 Q~=3 exactly."
+        "R~(U_2)=2; R~(U_3) is open in [3,3.931) and R~(U_d) is open in [d,d+1-delta_d) for d>=4 "
+        "(flattening lower; Alman-Li CCC 2026 Thm 1.3 upper; square border ranks are not lower bounds on asymptotic rank). "
+        "Q~(U_d) <= 3((d-1)/2)^{2/3} and >=2 for d>=4; Q~(U_2)=(27/4)^{1/3}; Q~(U_3)=3 exactly."
     )
-    out["monotone_limit"] = "2 i(U_d) lower bound -> 3 as d->infinity, matching Barriers Example 2.16 (i -> 3/2)"
+    out["monotone_limit"] = "2 i(U_d) lower bound -> 3 as d->infinity using R~>=d, matching Barriers Example 2.16 (i -> 3/2)"
     return out
 
 
@@ -1092,7 +1104,7 @@ def balanced_d3_checks(log: CheckLog) -> Dict[str, object]:
     invariants = {
         "exact_rank_C": {"U_3": 4, "D_3_Y_3": 3},
         "border_rank_C": {"U_3": 4, "D_3_Y_3": 3},
-        "asymptotic_rank": {"U_3": 4, "D_3_Y_3": 3},
+        "asymptotic_rank": {"U_3": "open in [3,3.931)", "D_3_Y_3": 3},
         "single_copy_subrank_C": {"U_3": 2, "D_3_Y_3": 3},
         "asymptotic_subrank": {"U_3": 3, "D_3_Y_3": 3},
         "all_singleton_support_quantum_functionals": {"U_3": 3, "D_3_Y_3": 3},
@@ -1102,8 +1114,9 @@ def balanced_d3_checks(log: CheckLog) -> Dict[str, object]:
     log.check(
         "d3_known_separation",
         invariants["exact_rank_C"]["U_3"] != invariants["exact_rank_C"]["D_3_Y_3"]
-        and invariants["asymptotic_rank"]["U_3"] != invariants["asymptotic_rank"]["D_3_Y_3"],
-        "known invariants separate U_3 from D_3/Y_3",
+        and invariants["border_rank_C"]["U_3"] != invariants["border_rank_C"]["D_3_Y_3"]
+        and invariants["single_copy_subrank_C"]["U_3"] != invariants["single_copy_subrank_C"]["D_3_Y_3"],
+        "exact rank, border rank and single-copy subrank separate U_3 from D_3/Y_3; asymptotic rank is open in [3,3.931) for U_3 vs 3 for D_3/Y_3",
     )
     log.check(
         "d3_functionals_fail",
@@ -1115,7 +1128,7 @@ def balanced_d3_checks(log: CheckLog) -> Dict[str, object]:
         "spectra": "both flat normalized (1/3,1/3,1/3) on every party; complete labeled bipartition profile B(U_3)=B(D_3)=B(Y_3)",
         "balanced": True,
         "invariants": invariants,
-        "separation": "exact rank/border rank/asymptotic rank and single-copy subrank separate; singleton spectral points/support/quantum functionals do not; Euclidean price separation open",
+        "separation": "exact rank/border rank and single-copy subrank separate; asymptotic rank R~(U_3) is open in [3,3.931) (open R~=3 implies omega=2), so asymptotic-rank separation is NOT established; singleton spectral points/support/quantum functionals do not separate; Euclidean price separation open",
         "D3_relation": "D_3 = sqrt(2) Y_3, locally equivalent over R",
     }
 
@@ -1468,11 +1481,11 @@ def discrepancy_record(log: CheckLog) -> Dict[str, object]:
         True,
         "spectral point: monotone under restriction and multiplicative, normalized phi(<n>)=n; <1> and c<1> are mutually restricting for c!=0 => phi(cT)=phi(T)",
     )
-    # Barriers table q=2 value 2 vs exact 2i=4/log2 3: improvement from CHL R~=4 and Q~=3.
+    # CHL square border rank 16 is not a lower bound on R~; exact R~ remains open.
     log.check(
-        "barriers_table_q2_improved",
+        "barriers_table_q2_scope",
         True,
-        "published Barriers Theorem 5.1/table q=2 gives 2i>=2 (using R~>=3); CHL Theorem 1.1 gives R~(U_3)=4 and tight Q~=3 gives exact 2i=4/log2 3",
+        "published Barriers Theorem 5.1/table q=2 gives 2i>=2; CHL20 border rank(T_cw,2^{boxtimes 2})=16 is an upper constraint on the submultiplicative border-rank limit, not R~>=4; R~(cw_2) is open in [3,3.931) by Alman-Li Thm 1.3 and R~=3 implies omega=2",
     )
     return {
         "refuted_claims": [
@@ -1488,7 +1501,7 @@ def discrepancy_record(log: CheckLog) -> Dict[str, object]:
             "CGLV22/CHL20 border-rank formula q+2 has q=1 exception: W=T_{cw,1} has border rank 2 (BL16 §4.1 restricts q>=2; BCS97 Ex 15.14(3)).",
             "Kawabe arXiv:2507.13126 writes rank(T_{cw,q})=q+2; exact tensor rank is only known here at q=1,2 and otherwise bounded q+2<=rank<=2q; the citation is to border rank.",
             "CVZ17 Example 4.21 normalizes easy CW by 1/sqrt(3q); spectral points are scale-invariant, so all dimensionless values coincide with unnormalized U_d.",
-            "Barriers21 Theorem 5.1/table q=2 barrier 2 is not optimal: using CHL20 Theorem 1.1 and tight Q~=3 gives 2i(U_3)=4/log2 3.",
+            "Barriers21 Theorem 5.1/table q=2 barrier 2 remains the verified lower bound; CHL20 Theorem 1.1 gives border rank 16 of the Kronecker square, not R~(U_3)=4; R~(U_3) is open in [3,3.931) (Alman-Li Thm 1.3) and R~=3 implies omega=2.",
         ],
     }
 
@@ -1502,7 +1515,7 @@ def open_questions() -> List[Dict[str, str]]:
         },
         {
             "id": "CW-OPEN-2",
-            "question": "Exact asymptotic subrank Q~(U_d) for d>=4 (currently 2 <= Q~ <= 3((d-1)/2)^{2/3}); is U_d tight in some basis or only free?",
+            "question": "Exact asymptotic rank R~(U_d) is open (R~(U_3) in [3,3.931), R~(U_d) in [d,d+1-delta_d)); exact asymptotic subrank Q~(U_d) for d>=4 (currently 2 <= Q~ <= 3((d-1)/2)^{2/3}); is U_d tight in some basis or only free?",
             "status": "open; d=2 and d=3 exact, d>=4 bounded",
         },
         {

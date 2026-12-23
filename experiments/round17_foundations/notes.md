@@ -40,7 +40,11 @@ explicit tensors `Y_d, U_d`; the higher-dimensional obstruction is exact over
    the difference body of a tetrahedron is a cuboctahedron with
    non-centrally-symmetric triangular facets, hence not a zonotope and not a
    Minkowski sum of segments; the 3-segment identity and internal-triangle
-   triangulation fail. No unconditional 3D classification is claimed.
+   triangulation fail. This lanes claims no unconditional 3D classification;
+   the later lane `round17_higherdim` proves `f=W_2` for every `n>=2` under
+   A1,A2,A5,TB+HL/A6 by cosine/Funk injectivity on even measures and
+   hyperplane moments, retaining the tetrahedral obstruction only against
+   the direct segment-decomposition proof.
 3. **`d=25` overclaim corrected:** `d^3 > 27(d-1)^2` is a sufficient
    inequality for the wire-upper-bound certificate proving
    `H_E(Y_d) > H_E(U_d)`; its first integer solution is `d=25`. It is **not**
@@ -649,7 +653,7 @@ this lane does not edit Round-16 files.
 | `entropy` | `CM-ENT-01..04` | Correct `round16_separations/notes.md` “`d=2: U_2 has larger entropy`” to smaller `log2 3-2/3~0.918296<1=H(Y_2)` (exact `27<32`); add normalization note (entropy base-2 of normalized squared spectrum; equals log2 rank only if flat); record no erroneous `U_2=1 bit` text found. |
 | `functional` | `CM-FUNC-01..05` | Add monotonicity (or support-function-span sup-norm Lipschitz) to classification premises; state converse gives A1,A2,A3,A4,A5,(HL) and A6 iff `mu>=0`; mark bare A3 as proof gap; no silent weakening. |
 | `Conjecture F` | `CM-CF-01..02` | Change Round-16 status from conjectural/open to proved for the abstract class under A1,A2,A5+triangle bound (+A3/A6 for all bodies); retain finite odd-harmonic checks as independent evidence; distinguish abstract characterization from spectral-point existence. |
-| `higher_dim` | `CM-HD-01` | Record tetrahedron difference-body non-zonotope obstruction; do not claim planar proof extends; keep 3D classification open/conditional. |
+| `higher_dim` | `CM-HD-01` | Record tetrahedron difference-body non-zonotope obstruction; do not claim the planar proof extends; the contemporaneous Round-16 open/conditional status is superseded by `round17_higherdim` all-dimensional theorem under HL/A6 (obstruction remains only against the direct segment-decomposition proof). |
 | `spectral_realization` | `CM-SP-01` | Keep separate geometric characterization from existence of genuine tensor spectral points/Euclidean flat law; no causal/nearest-neighbour realization claimed. |
 
 ---
@@ -663,11 +667,12 @@ this lane does not edit Round-16 files.
    needs (HL) or (A6); a bare-continuity representation theorem is neither
    proved nor refuted here. The support-cone witness shows the density argument
    alone does not supply the uniform bound.
-3. **Higher-dimensional classification open:** the planar difference-body
-   proof fails in `R^3` (tetrahedron cuboctahedron obstruction). Whether a
-   different spherical-transform/density argument forces a 3D classification
-   is open/conditional. No explicit counterexample to an alternative 3D
-   theorem is claimed.
+3. **Higher-dimensional classification superseded:** the planar difference-body
+   proof fails in `R^3` (tetrahedron cuboctahedron obstruction), but the
+   later `round17_higherdim` lane proves the all-dimensional theorem under
+   HL/A6 using the signed-measure representation, cosine/Funk injectivity on
+   even measures and hyperplane moments. The obstruction remains only against
+   the direct segment-decomposition proof; bare A3 remains a proof gap.
 4. **Spectral existence remains separate:** Conjecture F is proved for
    abstract prices, not for existence of tensor spectral points or the source
    Euclidean flat law; the source triple bound is a conditional premise.

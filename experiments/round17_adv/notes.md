@@ -114,8 +114,11 @@ lane uses exact integers, `Fraction`, GF(2)/GF(3), `Q(i)` and
   `(1/8) sum_{eps1 eps2 eps3=1} L_eps^tensor3`; slice space has no rank-one.
 * General border degeneration `sum eps(e0+eps e_j)^3 - (e0+eps^2 sum e_j)^3
   + (1-q eps)e0^3` has `eps^3` coefficient exactly `U_{q+1}` for q=1..4.
-* Balanced d=3: both `U_3,D_3` flat 1/3; ranks/border/asymptotic rank 4 vs 3,
-  subrank 2 vs 3; Euclidean price open (`H_E(U_3)<=H_E(D_3)+1`).
+* Balanced d=3: both `U_3,D_3` flat 1/3; exact rank 4 vs 3, border rank 4
+  vs 3 and subrank 2 vs 3; asymptotic rank `R~(U_3)` is OPEN in `[3,3.931)`
+  (not 4: CHL's square border rank 16 is not a lower bound on the
+  asymptotic-rank limit; Alman-Li Thm 1.3); Euclidean price open
+  (`H_E(U_3)<=H_E(D_3)+1`).
 * Ordinary-sum wire bound: first strict d=25; actual threshold open.
 * **Primary-source discrepancy verified (2026-12-23):**
   Landsberg–Michalek arXiv:1504.03732v2 Proposition 7.1 (also Landsberg book

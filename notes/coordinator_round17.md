@@ -92,9 +92,9 @@ laboratory; complete/correct Round 16 first.
   tensor rank `q+2=4` (must be independently proven/verified). Hence a
   balanced pair with identical complete bipartition spectra and different exact tensor rank
   `R_C=3` vs `4` and restriction orbit exists already at `d=3` (Level I
-  intrinsic structural separation), without local-filtering loophole; border/
-  asymptotic-rank/subrank differences carry cited dependencies; geometric-price
-  separation at d=3 remains open. Reconcile with `cw`, `balanced`, `diagonal`,
+  intrinsic structural separation), without local-filtering loophole; border-rank and single-copy subrank differences are certified; asymptotic rank
+  R~(U_3) is open in [3,3.931) (not 4; CHL square border rank 16 is not a lower
+  bound; R~=3 implies ω=2); geometric-price separation at d=3 remains open. Reconcile with `cw`, `balanced`, `diagonal`,
   `adv`.
 
 ## Integration plan
@@ -147,6 +147,23 @@ laboratory; complete/correct Round 16 first.
   functional separation F_theta(D2)=2 vs (27/4)^{1/3}, finite spectral-space
   realization, all-d≠3 F_theta separation, balanced/4-party blind negatives).
 - Unconditional resolution within GP1–GP8: `B(D_2)=B(U_2)` and
-  `P_theta(D_2)-P_theta(U_2)=1/2 log_2(32/27)>0`; source Euclidean `P_E` at
-  d=2,3 and balanced/4-party cases remain open. These new lanes close the
-  auditor's central-objective gap without assuming unverified preprints.
+  `P_theta(D_2)-P_theta(U_2)=1/2 log_2(32/27)>0` (entropy log gap
+  `5/3−log2 3=(1/3)log2(32/27)>0`); source Euclidean `P_E` at d=2,3 and
+  balanced/4-party cases remain open; D_2 is GL-equivalent to GHZ_3 so the
+  local-filtering loophole persists. These lanes address the central finite-
+  metric objective without assuming unverified preprints; a fresh independent
+  adversarial audit `round17_audit2` is launched to check the new central
+  result and the all-dimensional Conjecture F lane `round17_higherdim`.
+- All-dimensional Conjecture F (`round17_higherdim`): A1,A2,A5,TB+HL/A6
+  force f=W_2 for every n≥2; cosine/Funk injectivity on even measures,
+  hyperplane moment annihilation, and planar F1–F6; tetrahedral non-zonotope
+  obstruction only against direct segment-decomposition proof route.
+
+- 3-party spectral-point realization (`round17_realize`): every universal spectral
+  point F satisfies `F(iota_ab M)=rank(M)^{e_ab}` and induces a GP1–GP7
+  finite-metric price on `X={0,1,2}` (full-set `log2 F(T)`; GP8 iff pair-delta
+  sum 2); conversely GP3 factorization gives a full-set spectral point. Hence
+  GP1–GP7 separation is equivalent to universal spectral-point separation;
+  balanced Δ4/M2 GP1–GP7 separator exists iff ω>2 (open), and ω>2 implies one
+  for Y3/U3 via corrected `R~(cw_2)=3 ⇒ ω=2` and `R~(U_3)∈[3,3.931)` (not 4;
+  CHL square border rank 16 is not a lower bound on asymptotic rank).

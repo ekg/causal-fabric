@@ -1,0 +1,188 @@
+{
+  "command": "python3 -m experiments.round17_realize.run_all",
+  "conventions": {
+    "exact_arithmetic": "fractions.Fraction; no floating point/RNG/wall clock/sibling imports",
+    "field": "complex tensors; exact rational certificates",
+    "scope": "finite-metric GP1-GP7 spectral-space class; optional GP8 only when perimeter identity holds"
+  },
+  "finite_checks": [
+    {
+      "detail": [
+        {
+          "d": [
+            "2/3",
+            "2/3",
+            "2/3"
+          ],
+          "ok": true,
+          "sum_d": "2",
+          "theta": [
+            "1/3",
+            "1/3",
+            "1/3"
+          ]
+        },
+        {
+          "d": [
+            "3/5",
+            "3/5",
+            "4/5"
+          ],
+          "ok": true,
+          "sum_d": "2",
+          "theta": [
+            "1/5",
+            "2/5",
+            "2/5"
+          ]
+        },
+        {
+          "d": [
+            "3/4",
+            "3/4",
+            "1/2"
+          ],
+          "ok": true,
+          "sum_d": "2",
+          "theta": [
+            "1/2",
+            "1/4",
+            "1/4"
+          ]
+        }
+      ],
+      "name": "cvz_pair_deltas_pseudometric_and_perimeter_sum2",
+      "ok": true
+    },
+    {
+      "detail": {
+        "pairs": 16
+      },
+      "name": "direct_sum_matrix_rank_additive",
+      "ok": true
+    },
+    {
+      "detail": [
+        {
+          "delta": "2/3",
+          "log2_pair": "2/3 log2(1)",
+          "rank": 1
+        },
+        {
+          "delta": "2/3",
+          "log2_pair": "2/3 log2(2)",
+          "rank": 2
+        },
+        {
+          "delta": "2/3",
+          "log2_pair": "2/3 log2(3)",
+          "rank": 3
+        }
+      ],
+      "name": "cvz_pair_restriction_power_sample",
+      "ok": true
+    },
+    {
+      "detail": [
+        {
+          "gp8_euclidean_ok": false,
+          "sum_delta": "3/2"
+        },
+        {
+          "gp8_euclidean_ok": true,
+          "sum_delta": "2"
+        },
+        {
+          "gp8_euclidean_ok": false,
+          "sum_delta": "3"
+        }
+      ],
+      "name": "gp8_perimeter_identity_condition",
+      "ok": true
+    },
+    {
+      "detail": {
+        "F_Delta4": "4",
+        "Q_tilde": "4",
+        "R_tilde": "2^omega",
+        "condition": "2^omega>4 iff omega>2",
+        "note": "omega symbolic/open; no unverified lower bound used"
+      },
+      "name": "delta4_m2_omega_equivalence",
+      "ok": true
+    },
+    {
+      "detail": {
+        "Alman_Li_upper": "R~(cw_2)<3.931",
+        "CHL_border_square": "16=4^2 (upper constraint, not lower bound on R~)",
+        "flattening_lower": "3",
+        "implication": "R~(cw_2)=3 implies omega=2; exact value open in [3,3.931)"
+      },
+      "name": "cw_asymptotic_rank_correction",
+      "ok": true
+    },
+    {
+      "detail": {
+        "asymptotic_rank": {
+          "U3": "open in [3,3.931)",
+          "Y3": 3
+        },
+        "border_rank": {
+          "U3": 4,
+          "Y3": 3
+        },
+        "exact_rank": {
+          "U3": 4,
+          "Y3": 3
+        },
+        "single_copy_subrank": {
+          "U3": 2,
+          "Y3": 3
+        }
+      },
+      "name": "balanced_y3_u3_rank_arithmetic",
+      "ok": true
+    }
+  ],
+  "lane": "round17_realize",
+  "owner": "round17-realize",
+  "parameters": {
+    "caps": {
+      "matrix_rank_matrices": 4,
+      "note": "finite checks support the symbolic axiom/order proof only; no finite scan proves spectral-point separation or omega>2",
+      "theta_rational_samples": 3
+    },
+    "exact_arithmetic": "fractions.Fraction",
+    "no_floating_point": true,
+    "no_randomness": true
+  },
+  "prefix": "R17REAL-",
+  "round": 17,
+  "sources": {
+    "Alman_Li_2026": "arXiv:2605.21738v2 (CCC 2026) Theorem 1.3 R~(cw_2)<3.931 and Theorem 1.2 R~(cw_2)=3 => omega=2",
+    "CHL_2020": "arXiv:2009.11391v1 Theorem 1.1 border rank(T_cw,2^{boxtimes 2})=16 (not asymptotic-rank lower bound)",
+    "Strassen_CVZ": "Strassen 1988/1991; CVZ arXiv:1709.07851 Proposition 1.6 Q~=min, R~=max; two-party rank uniqueness",
+    "geoexist_round17": "experiments/round17_geoexist Proposition 1 padding facts and Theorem 6/9 realizability/transport (parsed as source data; no import)"
+  },
+  "status_labels": {
+    "conjectural": "omega>2 and R~(U3) value remain open; conditional statements labeled",
+    "independently reproduced": "geoexist padding/transport/GP axioms re-used as cited data",
+    "numerically supported": "not used",
+    "proved": "symbolic proof in notes.md plus exact rational finite certificates",
+    "refuted": "earlier CW R~(U3)=4/R~(U_d)=d+1 claim refuted"
+  },
+  "summary": {
+    "all_ok": true,
+    "check_count": 7,
+    "check_failures": 0
+  },
+  "test_command": "python3 -m pytest -q tests/test_round17_realize.py",
+  "theorems": {
+    "T1_pair_restriction": "For any universal spectral point F on J={0,1,2} and pair S={a,b}, e_S=log2 F(iota_S Delta_S(2)) in [0,1] and F(iota_S T)=rank(T)^{e_S} for every two-party tensor T. Proof: T and Delta_S(rank T) are mutually local-GL-equivalent; monotonicity gives equality; geoexist Proposition 1(3) gives G_S(Delta_S(q))=q^{e_S}. Values e_ab form a pseudometric (E_ab<=E_ac tensor E_cb) and satisfy e_ab+e_bc>=1 (Delta_J(2)<=E_ab tensor E_bc).",
+    "T2_realization_GP1_7": "Every universal spectral point F on 3 parties yields an admissible GP1-GP7 finite-metric geometric price on X={0,1,2} with d_ab=L e_ab (take L=1), delta_X(J)=L, delta_X({a,b})=L e_ab, delta_X({i})=0, full-set F_J=F, pair F_S=matrix rank, and H(T;phi_J)=L log2 F(T). GP1, GP2 compatibility (padding pair tensor to J uses F(iota T)=rank^{e_ab}), GP3-GP6 and GP7 transport hold. Optional GP8 Euclidean mean-width refinement holds iff e_01+e_02+e_12=2; otherwise the geometry is the declared finite star/tripod metric and GP8 is not imposed.",
+    "T3_converse": "Conversely any spectral-space price satisfying GP1-GP7 on a finite 3-point space with full used site set J has a full-set spectral point F_J in GP3 factorization and H(T;phi_J)=delta_X(J) log2 F_J(T). Hence for a pair T,S of 3-party tensors, existence of a GP1-GP7 finite-metric geometric-price separator is equivalent to existence of a universal spectral point F on 3 parties with F(T)!=F(S) (full-set factorization), up to the optional GP8 perimeter condition.",
+    "T4_balanced_Delta4_M2": "There exists an admissible GP1-GP7 finite-metric balanced matched-B geometric-price separator for Delta_4 and M_2 iff omega>2. Forward: price gives F_J(M2)!=F_J(Delta4)=4, spectral separator -> R~(M2)=2^omega>4 -> omega>2. Reverse: omega>2 gives some spectral point F with F(M2)>4 (Q~=4, R~=2^omega), and T2 produces a GP1-GP7 price separating them. Optional GP8 requires perimeter sum=2; no GP8 claim is made without it.",
+    "T5_balanced_Y3_U3": "If omega>2 then there exists an admissible GP1-GP7 finite-metric balanced matched-B geometric-price separator for Y_3=Delta_3 and U_3=cw_2: R~(cw_2)=3 implies omega=2 (Alman-Li/CW90), so omega>2 forces R~(U3)>3; since R~=max_F F, some universal spectral point F has F(U3)>3=F(Y3); T2 yields the price. This is a conditional implication only; omega>2 is open and no unconditioning is claimed. Conversely, any spectral separator would imply R~(U3)>3 (not known to imply omega>2).",
+    "T6_scope": "The realization theorem is for the declared finite-metric GP1-GP7 axiom class; GP8 is optional and needs the perimeter identity. It does not construct an explicit universal spectral point, does not prove omega>2, does not create a source-Euclidean P_E price, and does not eliminate local filtering for D2/W (D2~GHZ_3). Balanced pairs Delta4/M2 and Y3/U3 are intrinsically balanced; conditional separators remain conditional."
+  }
+}

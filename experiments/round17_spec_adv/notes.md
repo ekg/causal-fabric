@@ -338,7 +338,7 @@ Details in `no_substitution_overclaim_priority_audit`.
   source ledger, corrected Round-16 report/G11/corrected lanes: **26 hits,
   0 unresolved** (all disclaimer/meta/notation contexts; e.g. Round-16
   `spec_adv` meta-audit text and slice-rank GR/SR notation).
-- Unconditional modality scan: **56 hits, 0 unresolved**; every occurrence is
+- Unconditional modality scan: **82 hits, 0 unresolved**; every occurrence is
   in conditional/open/negated/algebraic/scope context.
 - Targeted overclaim scan for d=25 actual-threshold, U_2 larger/1-bit, and
   unconditional omega/contact phrases: **15 hits, 0 unresolved** (the one

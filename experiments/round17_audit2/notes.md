@@ -126,6 +126,14 @@ against the primary text:
 
 ## 2. Exact checks and audit ledger
 
+**Post-repair status.** The committed results now reflect the post-repair scan:
+`data/results.json` records **97 exact checks, 0 failures**, **58 verdict
+entries: 39 replicated, 15 replicated_with_qualification, 0 refuted,
+4 underdetermined** (54 target claims + 4 external/conditional items). The
+original snapshot audit findings against coordinator documents are retained
+in the historical register below and were repaired at integration; the live
+scan has 0 unresolved contradictions.
+
 `data/results.json` records **97 exact checks, 0 failures**:
 pair core (15), CVZ/log identities/polytope (14), finite spectral-space price
 (13), normalization/free models/perimeter/polytope/two-rank/star (13),
@@ -162,22 +170,24 @@ Independent recomputation highlights (all exact):
   odd harmonics; odd measure barycentre 0 / segment 0 / triangle integral 3;
   n=3 Funk zonal `P_l(0)` nonzero for l=0,2,4,6,8.
 
-**Verdict ledger:** 66 entries = **39 replicated, 16
-replicated_with_qualification, 7 refuted, 4 underdetermined**.  All 54 target
+**Verdict ledger (post-repair):** 58 entries = **39 replicated, 15
+replicated_with_qualification, 0 refuted, 4 underdetermined**. All 54 target
 claims across `round17_uncond` (22), `round17_geoexist` (22) and
-`round17_higherdim` (10) are covered; the 7 refuted entries are coordinator
-document statements (below), not target-lane mathematical claims; the 4
-underdetermined entries are external/conditional inputs (unverified OpenAI
-preprint, CHL/CGLV asymptotic rank, 2025 GIT/AME preprints, isospectral
-degree-4 LU invariant 256/208).
+`round17_higherdim` (10) are covered; the 4 underdetermined entries are
+external/conditional inputs (unverified OpenAI preprint, Alman-Li/CHL/CGLV
+asymptotic-rank inputs with corrected scope, 2025 GIT/AME preprints,
+isospectral degree-4 LU invariant 256/208). The original snapshot ledger had
+7 refuted coordinator-document entries, all repaired at integration.
 
 ---
 
-## 3. Remaining contradictions / bugs (short list, exact file/line)
+## 3. Original snapshot contradictions / bugs (historical; all repaired)
 
-All findings are recorded in `results.json["coordinator_repairs_audit"]`
-(grouped by issue with exact locations and required fixes).  Snapshot HEAD
-`b9b0647`.
+All original findings are recorded in `results.json["coordinator_repairs_audit"]`
+(grouped by issue with exact locations and required fixes) with the snapshot
+HEAD `b9b0647`. They were repaired in the post-remediation integration; the
+live post-repair scan reports 0 grouped findings. The bullets below preserve
+the historical record.
 
 1. **Arithmetic equality error (high).** `report_round17.md:38`,
    `GOAL_SPEC.md:215`, `manuscript_round17.md:180` assert
@@ -272,3 +282,19 @@ python3 tools/verify_manifests.py
 
 `run_all` writes deterministic canonical `data/results.json` and
 `manifest.json` (SHA-256 of results and every owned source/test file).
+
+
+## 6. Post-repair addendum
+
+Integration repaired all nine original grouped coordinator-document findings:
+the two logarithmic identities are separated (`(1/3)log2(32/27)` functional
+vs `(1/2)log2(32/27)` price); the `no local-filtering loophole` overclaim is
+replaced by the GL-filtered-GHZ caveat; D6, central-open, higherdim-open and
+verification-count statements are updated; the uncond 3-qutrit Gram prose
+and GHZ normalization convention are corrected. The live post-repair scan in
+`data/results.json` reports **0 grouped findings**, and the verdict ledger has
+**0 refuted entries**. The higherdim minor exposition notes (real-scalar
+extension, affine centering, n=2 Funk formula) were also repaired in the
+higherdim lane. This lane additionally notes the post-snapshot CW asymptotic
+rank correction (`R~(U_3)` open in `[3,3.931)`, not `4`) and the realization
+lane; those are recorded in the coordinator artifacts and their own tests.

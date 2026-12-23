@@ -240,7 +240,7 @@ ID_PREFIX = {
     "experiments/round17_geoexist/claims.tsv": "R17GEO-",
     "experiments/round17_higherdim/claims.tsv": "R17HDIM-",
     "experiments/round17_audit2/claims.tsv": "R17AUDIT2-",
-    "experiments/round17_stronger/claims.tsv": "R17STRONG-",
+    "experiments/round17_realize/claims.tsv": "R17REAL-",
 }
 
 LEDGERS = [
@@ -477,7 +477,7 @@ LEDGERS = [
     "experiments/round17_geoexist/claims.tsv",
     "experiments/round17_higherdim/claims.tsv",
     "experiments/round17_audit2/claims.tsv",
-    "experiments/round17_stronger/claims.tsv",
+    "experiments/round17_realize/claims.tsv",
 ]
 
 

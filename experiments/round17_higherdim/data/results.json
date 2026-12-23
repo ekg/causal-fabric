@@ -619,6 +619,14 @@
   },
   "prefix": "R17HDIM-",
   "round": 17,
+  "sources": {
+    "Goodey_Weil_1992": "Centrally symmetric convex bodies and the spherical Radon transform, J. Differential Geom. 35 (1992) 675-688, DOI 10.4310/jdg/1214448262",
+    "Quellmalz_pdf": "https://page.math.tu-berlin.de/~quellm/paper/sphericalTransform.pdf, accessed 2026-12-23; p.1 and section 4.2 Theorem 4.4: Funk-Radon transform nullspace is odd functions / injective on even continuous functions on S^2",
+    "Schneider_2014": "Convex Bodies: The Brunn-Minkowski Theory, 2nd ed., Cambridge (support functions and Riesz representation; chapter/section locations)",
+    "Zhang_1994": "Centered Bodies and Dual Mixed Volumes, Trans. AMS (1994), DOI 10.1090/s0002-9947-1994-1254193-9 (cosine transform injectivity on even functions)",
+    "proof_scope": "the all-dimensional Funk-Hecke/eigenvalue extension from S^2 to S^{n-1} is derived in notes.md from the classical transform identities; finite exact checks are supporting only",
+    "status": "search-bounded primary-source record; classical ingredients, no broad novelty claim"
+  },
   "status_labels": {
     "conjectural": "not used for the all-dimensional theorem",
     "independently reproduced": "classical ingredients and Round-17 foundations F1-F6 re-used with citation",
@@ -651,8 +659,8 @@
       "H3 Cosine injectivity: the spherical cosine transform is injective on even signed measures (nonzero even Gegenbauer/Fourier coefficients; exact formula in results); hence mu_e=mu_0, the unique rotation-invariant probability-scale measure. Set nu=mu-mu_0 (odd, zero barycentre).",
       "H4 Planar subspaces: on every affine 2-plane P, restriction of f satisfies the planar F1-F6 theorem (from round17_foundations), so f(K)=W_2^P(K)=int h_K dmu_0 on planar bodies; hence int h_K dnu=0 for all planar K and all P.",
       "H5 Odd support span: odd parts h_K^o=(h_K-h_K(-.))/2 of planar support functions span all odd continuous 1-homogeneous functions on P; thus for every plane P and every odd continuous phi on S^1_P, int_{S^{n-1}} |proj_P u| phi(proj_P u/|proj_P u|) dnu(u)=0.",
-      "H6 Hyperplane moment: taking phi to approximate delta_w-delta_{-w} in a plane P=span(v,w) with v perp w yields int_{H=v^perp cap S^{n-1}} (u.w) dnu(u)=0 for all w in H; hence vector moment int_{H cap S^{n-1}} u dnu(u)=0 for every hyperplane H through 0.",
-      "H7 Funk injectivity: for each coordinate i, the measure nu_i=u_i dnu is even; its Funk transform on S^{n-1} is int_{H_v} u_i dnu=0 for all v. The spherical Funk transform is injective on even signed measures (even spherical harmonic eigenvalue nonzero, odd eigenvalue zero; exact coefficients checked), so nu_i=0 for all i; since |u|=1, nu=0. Therefore mu=mu_0 and f=W_2."
+      "H6 Hyperplane moment (n>=3; for n=2, H3 already gives |proj_P u|=1 and nu=0 directly): taking phi to approximate delta_w-delta_{-w} in a plane P=span(v,w) with v perp w yields int_{H=v^perp cap S^{n-1}} (u.w) dnu(u)=0 for all w in H; hence vector moment int_{H cap S^{n-1}} u dnu(u)=0 for every hyperplane H through 0.",
+      "H7 Funk injectivity (n>=3): for each coordinate i, the measure nu_i=u_i dnu is even; its Funk transform on S^{n-1} is int_{H_v} u_i dnu=0 for all v. The spherical Funk transform is injective on even finite signed measures (distributional even Radon inversion; on even spherical harmonics the eigenvalue is nonzero, exact coefficients checked; for n=2 it is f(w)+f(-w)=2f(w) on even functions with w perpendicular to v), so nu_i=0 for all i; since |u|=1, nu=0. Therefore mu=mu_0 and f=W_2."
     ],
     "scope": "Abstract convex-geometry characterization. Does not construct a tensor spectral point, verify the OpenAI preprint/Euclidean flat law, or claim a causal realization. Bare A3 Hausdorff continuity alone remains the Round-16 proof gap; HL or A6 is used for the measure representation. The tetrahedral cuboctahedron obstruction only rules out the planar segment-decomposition proof route, not the theorem.",
     "statement": "Let n>=2 and let f be a real functional on nonempty compact convex bodies in R^n satisfying A1 translation invariance, A2 Minkowski additivity, A5 segment law f([x,y])=|x-y|, the universal planar triangle bound f(conv{a,b,c})<=half perimeter for every triangle in R^n, and HL (sup-norm Lipschitz continuity on the support-function span) or A6 inclusion monotonicity. Then f(K)=W_2(K) for every compact convex body K, where W_2 is normalized mean width (half perimeter in every affine 2-plane, segment length on segments)."

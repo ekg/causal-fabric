@@ -275,8 +275,9 @@ schedule at `3a8f6e5`), Round-11 (`mxyrp0b8-bk4d2n`), Round-10
   gap; cut-integral `2^{C/W}` direct-sum failure `36≠32`; 4-party rectangle
   prices 7/6/10; general-tensor spectral point (abstract F1–F6 characterization does not
   construct one), B1-13 nonlinear field separation, genuine spectral-point
-  realization/Euclidean flat law, higher-dimensional n≥3 classification
-  (tetrahedron difference-body obstruction), actual d=3 `W_3`/`U_3`
+  realization/Euclidean flat law, higher-dimensional n≥3 status now superseded by round17_higherdim all-dimensional
+  theorem (tetrahedral non-zonotope obstruction only against direct proof route),
+  actual d=3 `W_3`/`U_3`
   price/actual separation threshold below 25, inverse beyond matroid/graph
   promise open; arithmetic/adelic main theorems unrefereed/no CA
   instance; BFG/Winograd/Strassen/Euclidean source theorems cited; Lean
@@ -294,7 +295,9 @@ schedule at `3a8f6e5`), Round-11 (`mxyrp0b8-bk4d2n`), Round-10
   entropy; functional classification A1,A2,A5+A6/HL (bare A3 proof gap),
   converse A1,A2,A3,A4,A5+HL with A6 iff μ≥0, signed witness µ_9; former
   Conjecture F proved for abstract Minkowski-additive triple-bound class
-  (F1–F6; higher-dim tetrahedron cuboctahedron non-zonotope obstruction);
+  (F1–F6) and extended to every dimension n≥2 by round17_higherdim
+  (A1,A2,A5,TB+HL/A6 via cosine/Funk injectivity; tetrahedral cuboctahedron
+  non-zonotope obstruction retained only against direct segment decomposition);
   Round-16 tests refreshed 166 passed, 70 manifest hashes, R16 audit ledgers
   123/36 checks 0 failures.
 - **Unconditional central separation (remediation, `round17_uncond`, `round17_geoexist`):**
@@ -304,9 +307,11 @@ schedule at `3a8f6e5`), Round-11 (`mxyrp0b8-bk4d2n`), Round-10
   gives `F_theta(D_2)=2 > F_theta(U_2)=(27/4)^{1/3}`; the explicit CVZ-induced
   admissible geometric price `P_theta` on the finite unit-equilateral 3-point
   metric (GP1–GP8) gives `P_theta(D_2)=3/2 > P_theta(U_2)=(3/2)log_2 3−1`,
-  exact gap `(1/2)log_2(32/27)>0`. Thus the universal geometric-price
-  determination statement is refuted unconditionally within GP1–GP8; source
-  Euclidean `P_E` at d=2,3 and balanced/4-party separators remain open.
+  exact gap `(1/2)log_2(32/27)>0` (entropy log gap `5/3−log2 3=(1/3)log2(32/27)>0`).
+  Thus the universal geometric-price determination statement is refuted
+  unconditionally within GP1–GP8; source Euclidean `P_E` at d=2,3 and
+  balanced/4-party separators remain open, and D_2 is GL-equivalent to GHZ_3
+  so the pair does not eliminate the local-filtering loophole.
   Also proved: `F^{1/e}` normalization power-identity obstruction/free models,
   CVZ resolution, 2-party rank uniqueness, Euclidean perimeter identity
   `Σ delta_F(pairs)=2`, every 3-point metric star realization, 4-point star
@@ -328,8 +333,9 @@ schedule at `3a8f6e5`), Round-11 (`mxyrp0b8-bk4d2n`), Round-10
   balanced 3-qubit no-go (all LU GHZ_3); balanced d=3 `Y_3`/`U_3=cw_2` and
   `Δ_3,U_3,A_3` have identical complete profiles `(1/3,1/3,1/3)` but
   unconditional exact tensor-rank separation `R_C(Y_3)=3` vs `R_C(U_3)=4`
-  (Q(i) decomposition + slice-space obstruction; border/asymptotic-rank/single-copy
-  subrank differences subject to cited dependencies CW04/07/09/10;
+  (Q(i) decomposition + slice-space obstruction; border-rank and single-copy
+  subrank differences per CW04/CW10; asymptotic rank R~(U_3) OPEN in [3,3.931)
+  (not 4; CHL square border rank 16 is not a lower bound; R~=3 implies ω=2);
   `4≤R(U_3)≤6`, `R(A_3)=5`; quantum functionals all 3); `M(U_4)≠M(M_2)` via
   conditional 2025 witness `p_4`, conditional `ω>2` spectral-point
   equivalence; connected 4-party `D_4/Q_8` group tensors identical on all 14
@@ -374,25 +380,24 @@ schedule at `3a8f6e5`), Round-11 (`mxyrp0b8-bk4d2n`), Round-10
 - **Lean/source/audit (Wave 2):** `proofs/lean/Round17.lean` 43 public
   kernel-checked theorems (including abstract minimum-support identity and explicit square-split instance) + private helpers, no sorry/admit, import
   `Contextual` only, 4 tests, Lake `Round17` target added (65 jobs total), `round17_adv` independent proof/counterexample audit and
-  `round17_spec_adv` specification/schema audit (final counts report §6).
+  `round17_spec_adv` specification/schema audit; `round17_audit2` fresh
+  independent adversarial/spec audit (97 checks 0 failures, 12 tests; post-repair
+  ledger 58 = 39/15/0/4, 54 target claims covered, 0 target refuted, 0 live
+  unresolved coordinator contradictions); final counts report §6.
 
 ## Verification checkpoint
 
-- Final Round-17 quick verification: **2,761 passed across 220 test files in
-  85.9 s, 0 failures** with `REPRO_JOBS=16`; Round-17 non-Lean 230 passed in
-  the sequentially grouped 13 files plus 4 Lean tests = **234 Round-17 tests**;
-  Lake build **65 jobs** (including `Round17`); manifests verified (**70
-  Round-16 hashes**, **99 Round-17 hashes** across 13 Round-17 experimental
-  manifests).
+- Final Round-17 quick verification: **2,784 passed across 223 test
+  files, 0 failures** with `REPRO_JOBS=16`; Lake build **65 jobs** (including
+  `Round17`); manifests verified (**70 Round-16 hashes**, **121 Round-17
+  hashes** across 16 Round-17 manifests).
 - Round-16 correction re-verification: `python3 -m pytest -q
   tests/test_round16_*.py` **166 passed**; `python3 tools/verify_manifests.py`
   **70 Round-16 hashes**; `claims.tsv` Round-16 **210** (161 proved, 26
   conjectural, 14 independently reproduced, 9 refuted).
-- `claims.tsv`: **3,562 integrated claims, 287 Round-17** (231 proved, 24
-  conjectural, 26 independently reproduced, 6 refuted), 15 Round-17 claim
-  files (foundations 16, diagonal 18, balanced 15, cw 15, stabilizer 14,
-  isospectral 16, functionals 14, inverse 16, ca 16, source 49, Lean 17,
-  adversarial 17, spec-adv 20, geoexist 22, uncond 22).
+- `claims.tsv`: **3605 integrated claims, 330 Round-17** (263 proved, 25
+  conjectural, 36 independently reproduced, 6 refuted), 18 Round-17 claim
+  files (including higherdim, realize, audit2, source and Lean).
 - Reports/manuscript: `report_round17.md` §6 (post-repair adversarial 94
   checks 0 failures / 216-claim ledger 100/75/0/41; spec-adv 243 checks 0
   failures / 20 claims / 0 contract violations / 2 hygiene records /
@@ -402,3 +407,17 @@ schedule at `3a8f6e5`), Round-11 (`mxyrp0b8-bk4d2n`), Round-10
 - Reproduce contract: `bash tools/reproduce.sh --quick`.
 - Repository checkpoint committed and pushed to `origin/main`; `git status`
   clean after final commit.
+
+- **Round-17 higherdim/audit2 update:** all-dimensional Conjecture F theorem and
+  fresh independent adversarial/spec audit (`round17_audit2`) to be finalized
+  after lane merge; D_2 local-filtering caveat and exact entropy vs price gap
+  identities are recorded.
+
+- **Round-17 realization/conditional balanced update (`round17_realize`):** every
+  universal spectral point on 3 parties satisfies pair formula
+  `F(iota_ab M)=rank(M)^{e_ab}` and yields a GP1–GP7 finite-metric geometric price
+  on `X={0,1,2}` (full-set `log2 F(T)`; GP8 iff `e_01+e_02+e_12=2`), conversely
+  every GP1–GP7 price has a full-set spectral point; hence GP1–GP7 separation is
+  equivalent to universal spectral-point separation. Balanced Δ4/M2 GP1–GP7
+  separator exists iff ω>2 (open); ω>2 implies one for Y3/U3 via corrected
+  `R~(cw_2)=3 ⇒ ω=2` and `R~(U_3)∈[3,3.931)` (not 4).

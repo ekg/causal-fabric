@@ -490,7 +490,8 @@ samples remain unconditional.
 ## 6. Elementary spectral points on the other B-matched families
 
 **`Delta_3, U_3, A_3` (three qutrits, balanced).** Exact one-body Grams are
-all `2 I_3` (`norm^2=6`), normalized marginals `I_3/3`, so
+`I_3` for `Delta_3` (`norm^2=3`, scalar 1) and `2 I_3` for `U_3` and `A_3`
+(`norm^2=6`, scalar 2); normalized marginals are all `I_3/3`, so
 `B(Delta_3)=B(U_3)=B(A_3)` (all cuts flat `1/3`, rank 3). For every
 `theta in P_s`, `F_theta = 3` (rank 3, entropy `log2 3` achieved at identity;
 upper bound by rank invariance); the same for the oblique support functional

@@ -611,7 +611,7 @@ def _verdict_sets():
             "CW04": "border-rank lower bound uses cited BL16/LO15; upper degeneration exact",
             "CW05": "Waring upper bound cites Carlini Prop 4.4; exact rank open q>=3",
             "CW06": "support/quantum functional values cite CVZ; identities exact",
-            "CW07": "asymptotic ranks cite CHL Thm 1.1 and CGLV Thm 1.2; Q~(U3)=3 conditional",
+            "CW07": "corrected: R~(U3) open in [3,3.931) (Alman-Li upper; R~=3 implies omega=2); CHL square border rank 16 is not a lower bound; Q~(U3)=3 conditional",
             "CW09": "rank/asymptotic separations cite known literature; Euclidean price open",
             "CW10": "Q_C(U3)=2 uses C-isomorphism and cited free-diagonal construction",
             "CW11": "conditional on unverified source Euclidean theorem / ordinary-sum bound",

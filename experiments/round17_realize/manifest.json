@@ -1,0 +1,30 @@
+{
+  "command": "python3 -m experiments.round17_realize.run_all",
+  "lane": "round17_realize",
+  "notes": "3-party spectral point -> GP1-GP7 finite-metric price realization; converse separation equivalence; conditional Delta4/M2 iff omega>2 and Y3/U3 if omega>2; corrected CW asymptotic-rank scope; GP8 perimeter caveat.",
+  "owner": "round17-realize",
+  "parameters": {
+    "caps": {
+      "matrix_rank_matrices": 4,
+      "note": "finite checks support the symbolic axiom/order proof only; no finite scan proves spectral-point separation or omega>2",
+      "theta_rational_samples": 3
+    },
+    "exact_arithmetic": "fractions.Fraction",
+    "no_floating_point": true,
+    "no_randomness": true
+  },
+  "prefix": "R17REAL-",
+  "results_bytes": 7682,
+  "results_file": "data/results.json",
+  "results_sha256": "7010fd135b3da239b32ad88e465cb2c7c3f44cf811822c39b9007d3cb226e04f",
+  "round": 17,
+  "source_sha256": {
+    "experiments/round17_realize/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/round17_realize/claims.tsv": "2489a12b7f5a1f50163f9b23cf28a1cef6eda387a998357d26e6965ab7c470c3",
+    "experiments/round17_realize/core.py": "673adf7e2a9499b19f01392773bb26c43130c36142f155df990fd7c37dbd2288",
+    "experiments/round17_realize/notes.md": "17fa851539fd8463262bc6b1c5ecb80b07f4e974dea70cf3033c0e79ac6edc21",
+    "experiments/round17_realize/run_all.py": "45d9a8c8fc26ea948ae9c4604bf76068c82eca04510b9f7e21798a3ac7190341",
+    "tests/test_round17_realize.py": "18ba2322000c8563f75c551de2dd20bb0d1459ca03006fafbbc5e0745daa72e0"
+  },
+  "test_command": "python3 -m pytest -q tests/test_round17_realize.py"
+}

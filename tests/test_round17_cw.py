@@ -366,9 +366,10 @@ def test_asymptotic_invariants_and_tight_Q3():
         for x in p:
             marginal[x] = marginal.get(x, 0) + 1
     assert marginal == {1: 6, 2: 6, 3: 6}
-    # CHL border rank square: 16 = 4^2 gives R~(U_3)=4 between flattening 3 and border 4
+    # CHL border rank square=16 is an upper constraint on the submultiplicative
+    # border-rank limit, NOT a lower bound R~(U_3)>=4; Alman-Li gives R~<3.931.
     assert 16 == 4 ** 2
-    assert 3 < 4
+    assert 3 < 3.931 < 4
     # U_2 values
     assert 27 < 32  # (27/4) < 8 => Q~(U_2)<2
     # d>=4 Q~ upper cube < flattening cube
@@ -433,7 +434,7 @@ def test_balanced_d3_and_discrepancy():
     inv = bd["invariants"]
     assert inv["exact_rank_C"] == {"U_3": 4, "D_3_Y_3": 3}
     assert inv["border_rank_C"] == {"U_3": 4, "D_3_Y_3": 3}
-    assert inv["asymptotic_rank"] == {"U_3": 4, "D_3_Y_3": 3}
+    assert inv["asymptotic_rank"] == {"U_3": "open in [3,3.931)", "D_3_Y_3": 3}
     assert inv["single_copy_subrank_C"] == {"U_3": 2, "D_3_Y_3": 3}
     assert inv["all_singleton_support_quantum_functionals"] == {"U_3": 3, "D_3_Y_3": 3}
     assert inv["euclidean_price"] == {"U_3": "open", "D_3_Y_3": "(3/2) log2 3"}

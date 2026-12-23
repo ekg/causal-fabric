@@ -1,0 +1,41 @@
+{
+  "command": "python3 -m experiments.round16_competitive_discovery.run_all",
+  "lane": "round16_competitive_discovery",
+  "notes": "Round-16 Stage-B lane B5 independent competitive discovery: exact cut decomposition of Gaussian mean-width prices, tensor-price corollary, no-separation obstruction and tripod non-cut criterion.",
+  "owner": "round16-competitive-discovery",
+  "parameters": {
+    "caps": {
+      "ca_ring_N_max": 9,
+      "ca_rules": [
+        90,
+        102
+      ],
+      "ca_t_max": 3,
+      "configuration_n_max": 6,
+      "note": "bounded exact checks only; no bounded computation proves any asymptotic/unbounded statement.",
+      "pointwise_exhaustive_grid_n_max": 4,
+      "pointwise_fixed_rational_vectors_n_max": 6,
+      "pointwise_grid_values": 4,
+      "structural_rank_n_max": 7
+    },
+    "evidence_conventions": {
+      "asymptotic_status": "the reflection and cut-decomposition theorems are universal algebraic/probabilistic identities proved in notes.md; finite exact checks only support them and never prove asymptotic claims",
+      "exact_arithmetic": "fractions.Fraction for geometry and prices; integer GF(2) elimination for linear CA and matroid cut ranks",
+      "field": "geometry over R^d (finite-dimensional Euclidean, exact rational coordinates); tensor amplitudes in the shared-label class over Q/C; linear CA over GF(2)",
+      "source_conditionality": "Euclidean Theorem 1.1/5.3 and the tripod contact value D(1,1,1)=8/3 are cited source/preprint statements; tripod algebra is conditional on that contact value"
+    }
+  },
+  "results_bytes": 27141,
+  "results_file": "data/results.json",
+  "results_sha256": "333f6bc17184b02f0bff0b12b5588f24f3cd4c85f31db6584daa13aab0226e0a",
+  "round": 16,
+  "source_sha256": {
+    "experiments/round16_competitive_discovery/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/round16_competitive_discovery/claims.tsv": "d17bfaf8532ab3e73830a9852b0f3e3996ad782925791120642a38afa3ef6de9",
+    "experiments/round16_competitive_discovery/core.py": "674d73d060e9681e03ea8931c72c23ba03d3668af44120a60ab6faeca9fc2e2d",
+    "experiments/round16_competitive_discovery/notes.md": "9ec97bb67aaf4ab4b4e625721ffd17906f39c32bda81b49c427632b65785d0e3",
+    "experiments/round16_competitive_discovery/run_all.py": "26a784a8d577c99fcc0a68b1e071fa225cb5c15a78e06317c98fdd8916e50a15",
+    "tests/test_round16_competitive_discovery.py": "2956fb6f0e451784de2bad25c0d756c0595da8b19ec38c1c1b6e074eeb0035d0"
+  },
+  "test_command": "python3 -m pytest -q tests/test_round16_competitive_discovery.py"
+}

@@ -1,0 +1,2267 @@
+{
+  "checks": [
+    {
+      "detail": "support and coefficients of K_4 equal T_2(C_4)",
+      "name": "k4_is_cvz_graph_tensor_of_c4",
+      "ok": true
+    },
+    {
+      "detail": "cut ranks [4,4,16,4,4,4,4], support 16",
+      "name": "k4_profile_matches_wave6",
+      "ok": true
+    },
+    {
+      "detail": "Kronecker label isomorphism verified exactly",
+      "name": "k4_power2_is_k_general4",
+      "ok": true
+    },
+    {
+      "detail": "supports N^4 and ranks [N^2,N^2,N^4,N^2,N^2,N^2,N^2] for N=2,4",
+      "name": "k_general_profiles",
+      "ok": true
+    },
+    {
+      "detail": "explicit injective integer tightness maps with zero sum on the support",
+      "name": "k4_tight_explicit",
+      "ok": true
+    },
+    {
+      "detail": "K_4 tight",
+      "name": "k4_tight_in_standard_basis_possible",
+      "ok": true
+    },
+    {
+      "detail": "constant party projections in the whole solution space",
+      "name": "twisted_not_tight_standard_basis",
+      "ok": true
+    },
+    {
+      "detail": "all four party projections constant in the 3-dim solution space",
+      "name": "oa_not_tight_standard_basis",
+      "ok": true
+    },
+    {
+      "detail": "T_trivial and T_pauli have identical supports hence identical tightness verdicts",
+      "name": "twisted_same_tightness",
+      "ok": true
+    },
+    {
+      "detail": "Fourier-basis support of the twisted pair is not tight either",
+      "name": "twisted_fourier_not_tight",
+      "ok": true
+    },
+    {
+      "detail": "K_4 profile differs from twisted and OA profiles",
+      "name": "k4_profile_isolated",
+      "ok": true
+    },
+    {
+      "detail": "stabiliser Lie algebra dimensions 15/9/9/3/3",
+      "name": "stabilizer_dims",
+      "ok": true
+    },
+    {
+      "detail": "omega(a,b) != omega(b,a) excludes A(a)B(b)C(a+b)",
+      "name": "pauli_cocycle_not_coboundary_type",
+      "ok": true
+    },
+    {
+      "detail": "Delta(K_4) = [4,16], Delta(D4) = Delta(Q8) = [8,20]",
+      "name": "endpoints_exact_ledger",
+      "ok": true
+    },
+    {
+      "detail": "<2>_4 <= K_4, T_trivial, T_pauli",
+      "name": "boxes_lower_bound_2",
+      "ok": true
+    },
+    {
+      "detail": "<3>_4 <= OA_plus, OA_minus",
+      "name": "boxes_oa_r3",
+      "ok": true
+    },
+    {
+      "detail": "tr(M_1^p M_2^q M_3^r M_4^s) = delta_{pqrs} verified",
+      "name": "slice_delta_certificates",
+      "ok": true
+    },
+    {
+      "detail": "Phi(FZ,FW,FX,FY)=16 Phi(X,Y,Z,W) and F(X.Y)=(1/4)(Xhat star Yhat)",
+      "name": "fourier_identities_for_T_trivial",
+      "ok": true
+    },
+    {
+      "detail": "det is a nondegenerate quadratic form of rank 4 on M_2",
+      "name": "determinant_form_rank4",
+      "ok": true
+    },
+    {
+      "detail": "rank(Z M W^T) >= rank Z + rank W - 4 instance",
+      "name": "sylvester_rank_check",
+      "ok": true
+    },
+    {
+      "detail": "a 3-dim subspace of C^4 containing a full-support vector",
+      "name": "full_support_witness",
+      "ok": true
+    },
+    {
+      "detail": "<5>_4 <= K_4^{otimes 2} and <= K^{(4)}",
+      "name": "k4_power2_box_r5",
+      "ok": true
+    },
+    {
+      "detail": "<N>_4 <= K^{(N)} diagonal boxes for all tabulated N",
+      "name": "k_general_diagonal_boxes",
+      "ok": true
+    },
+    {
+      "detail": "r = N+1 and r = N + floor(N/4) boxes for N in {4,5,8,12,16}",
+      "name": "k_general_cycle_boxes",
+      "ok": true
+    },
+    {
+      "detail": "Wave-6 n=2 <5>_4 box for the twisted pair re-verified",
+      "name": "twisted_power2_boxes",
+      "ok": true
+    },
+    {
+      "detail": "(Phi^{x4}) T_G = 512<4>_4 (+) 64 K_4, no mixed blocks, Phi invertible",
+      "name": "wedderburn_d4_q8",
+      "ok": true
+    },
+    {
+      "detail": "<6>_4 <= D4, Q8 explicit",
+      "name": "six_restriction_d4_q8",
+      "ok": true
+    },
+    {
+      "detail": "group tables, characters, irreps and Schur orthogonality",
+      "name": "group_axioms_and_representations",
+      "ok": true
+    },
+    {
+      "detail": "all five catalog tensors are balanced (singleton cut rank 4)",
+      "name": "balanced_table",
+      "ok": true
+    },
+    {
+      "detail": "no declared pair has disjoint endpoint intervals",
+      "name": "pair_ledger_no_separator",
+      "ok": true
+    },
+    {
+      "detail": "Q(K_4^{otimes 2}) >= 5 > 4 = Q(K_4)^2",
+      "name": "k4_supermultiplicativity",
+      "ok": true
+    },
+    {
+      "detail": "open problems and obstructions recorded",
+      "name": "open_ledger_present",
+      "ok": true
+    },
+    {
+      "detail": "primary sources with exact versions/URLs/theorem numbers",
+      "name": "sources_recorded",
+      "ok": true
+    }
+  ],
+  "command": "python3 -m experiments.round17_k4_subrank.run_all",
+  "degeneration": {
+    "balanced_table": [
+      {
+        "balanced": true,
+        "local_dim": 4,
+        "min_cut_rank": 4,
+        "singleton_cut_ranks": [
+          4,
+          4
+        ],
+        "tensor": "K_4"
+      },
+      {
+        "balanced": true,
+        "local_dim": 4,
+        "min_cut_rank": 4,
+        "singleton_cut_ranks": [
+          4,
+          4
+        ],
+        "tensor": "T_trivial"
+      },
+      {
+        "balanced": true,
+        "local_dim": 4,
+        "min_cut_rank": 4,
+        "singleton_cut_ranks": [
+          4,
+          4
+        ],
+        "tensor": "T_pauli"
+      },
+      {
+        "balanced": true,
+        "local_dim": 4,
+        "min_cut_rank": 4,
+        "singleton_cut_ranks": [
+          4,
+          16
+        ],
+        "tensor": "OA_plus"
+      },
+      {
+        "balanced": true,
+        "local_dim": 4,
+        "min_cut_rank": 4,
+        "singleton_cut_ranks": [
+          4,
+          16
+        ],
+        "tensor": "OA_minus"
+      }
+    ],
+    "consequences": {
+      "border_subrank_K4": 2,
+      "note": "This re-derives and generalises the Wave-6 observation that balanced polystability blocks strict balanced degenerations of T_rect to <2>_4.  In particular K_4 admits no degeneration argument towards Q~ >= 4; the value Q~(K_4) = 4 comes instead from the external graph-tensor theorem (VC17).",
+      "strict_balanced_degenerations": "none for the five catalog tensors"
+    },
+    "theorem": "Let T be a balanced 4-tensor on (C^4)^{x 4} (all single-party marginals proportional to the identity).  By the Kempf-Ness criterion T is polystable for the SL(4)^4 action, so the SL-orbit is closed; since GL(4)^4 differs from SL(4)^4 only by scalars, the closure of the local-GL orbit of T is C* GL.T union {0}.  Hence: (i) every nonzero local-GL degeneration of T is GL-equivalent to T; (ii) the border subrank equals the subrank, Q_bar(T) = Q(T); (iii) no strict degeneration-based lower bound for Q~ can exist."
+  },
+  "endpoints": {
+    "D4_Q8": {
+      "Q_tilde_exact": 8,
+      "Q_tilde_reason": "Wedderburn identity phi(T_G) = 4 + phi(K_4) for every universal spectral point (wave-6 Theorem A; re-verified exactly here over Q for D4 and Q(i) for Q8), hence Q~(D4) = Q~(Q8) = 4 + Q~(K_4) = 4 + 4 = 8 exactly.",
+      "R_tilde_exact": 20,
+      "improvement": "Wave-6 proved Q~(D4) = Q~(Q8) = 4 + Q~(K_4) in [6,8]; the exact value 8 is now proved.",
+      "spectral_interval_exact": [
+        8,
+        20
+      ]
+    },
+    "K4": {
+      "Q_tilde_exact": 4,
+      "Q_tilde_reason": "K_4 = T_2(C_4); VC17 (arXiv:1603.03964v2) Theorem 1 gives omega(GHZ_H, GHZ) = 1/lambda(H) with lambda the hypergraph edge-connectivity; restated as CVZ arXiv:1609.07476v2 Theorem 1.1.37: q(T(G)) = g(G) = min-cut size.  g(C_4) = 2, and q(phi) = log_2 Q~(phi), so Q~(K_4) = 2^2 = 4.",
+      "R_tilde_exact": 16,
+      "R_tilde_reason": "support 16 = max cut rank 16 (rank/support squeeze, Wave-5 Thm 1); also 2^{maxcut(C_4)} = 2^4 = 16 by the bipartite exactness remark in CVZ arXiv:1609.07476v2 (Eq. (4) and Question 1.3.2)",
+      "max_cut_rank": 16,
+      "min_cut_rank": 4,
+      "spectral_interval_exact": [
+        4,
+        16
+      ],
+      "support": 16
+    },
+    "OA_pair": {
+      "Q_tilde_interval": [
+        "3",
+        "4"
+      ],
+      "R_tilde_exact": 16,
+      "single_copy_Q": 3,
+      "status": "open (index 3 sharpened in Wave-6; 4 is the min cut rank and the value of every support/quantum functional)"
+    },
+    "twisted_pair": {
+      "Q_tilde_interval": [
+        "sqrt(5)",
+        "4"
+      ],
+      "R_tilde_exact": 16,
+      "single_copy_Q": 2,
+      "status": "open (lower bound sqrt(5) from the Wave-6 n=2 <5>_4 box; re-verified exactly here)"
+    }
+  },
+  "invariants": {
+    "catalog": [
+      {
+        "cut_ranks": [
+          4,
+          4,
+          16,
+          4,
+          4,
+          4,
+          4
+        ],
+        "pair_multiplicity_profile": [
+          [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "single_copy_subrank": 2,
+        "single_copy_subrank_source": "R17K4-07 product-pairing theorem (this lane); <2>_4 box exact",
+        "stabilizer_lie_dim": 15,
+        "support": 16,
+        "tensor": "K_4"
+      },
+      {
+        "cut_ranks": [
+          4,
+          4,
+          16,
+          4,
+          16,
+          4,
+          4
+        ],
+        "pair_multiplicity_profile": [
+          [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            4,
+            4,
+            4,
+            4
+          ]
+        ],
+        "single_copy_subrank": 2,
+        "single_copy_subrank_source": "R17K4-07 product-pairing theorem (this lane); <2>_4 box exact",
+        "stabilizer_lie_dim": 9,
+        "support": 16,
+        "tensor": "T_trivial"
+      },
+      {
+        "cut_ranks": [
+          4,
+          4,
+          16,
+          4,
+          16,
+          4,
+          4
+        ],
+        "pair_multiplicity_profile": [
+          [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            4,
+            4,
+            4,
+            4
+          ]
+        ],
+        "single_copy_subrank": 2,
+        "single_copy_subrank_source": "R17K4-07 product-pairing theorem (this lane); <2>_4 box exact",
+        "stabilizer_lie_dim": 9,
+        "support": 16,
+        "tensor": "T_pauli"
+      },
+      {
+        "cut_ranks": [
+          4,
+          16,
+          16,
+          4,
+          16,
+          4,
+          4
+        ],
+        "pair_multiplicity_profile": [
+          [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        "single_copy_subrank": 3,
+        "single_copy_subrank_source": "R17K4-08 box <3>_4 (this lane re-verifies the Wave-6 box); certified exactly in section subrank_theorem",
+        "stabilizer_lie_dim": 3,
+        "support": 16,
+        "tensor": "OA_plus"
+      },
+      {
+        "cut_ranks": [
+          4,
+          16,
+          16,
+          4,
+          16,
+          4,
+          4
+        ],
+        "pair_multiplicity_profile": [
+          [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        "single_copy_subrank": 3,
+        "single_copy_subrank_source": "R17K4-08 box <3>_4 (this lane re-verifies the Wave-6 box); certified exactly in section subrank_theorem",
+        "stabilizer_lie_dim": 3,
+        "support": 16,
+        "tensor": "OA_minus"
+      }
+    ],
+    "k4_profile_isolated_in_catalog": true,
+    "note": "All five tensors have local dims (4,4,4,4) and singleton cut ranks 4, so any restriction between two of them is forced to be an invertible local map (a local-GL equivalence).  Differing canonical cut profiles therefore already separate them pairwise (K_4 is the only one with profile [4,4,16,4,4,4,4]); the stabiliser Lie algebra dimensions 15/9/9/3/3 and the exact single-copy subranks 2/2/2/3/3 are independent local-GL invariants.  Hence the five tensors are pairwise restriction-incomparable.",
+    "pauli_cocycle_asymmetric_witness": {
+      "asymmetric": true,
+      "omega_ab": 1,
+      "omega_ba": -1,
+      "pair": [
+        1,
+        2
+      ]
+    }
+  },
+  "lane": "round17_k4_subrank",
+  "open_ledger": {
+    "honest_negatives": [
+      "No unconditional endpoint difference for any declared matched-B pair.",
+      "No new universal spectral point and no unconditional geometric-price separator.",
+      "Q~ for OA\u00b1 and for T_trivial/T_pauli is not determined exactly.",
+      "The claim of an unreliable secondary source (an auto-generated wiki page) that Q~(T_n(C_4)) = n^2 with an explicit single-copy construction is inconsistent with Q(K_4) = 2 (proved here); the value Q~(K_4) = 4 is asymptotic only and comes from VC17."
+    ],
+    "obstructions_recorded": [
+      "Balanced polystability kills every strict local-GL degeneration, so degeneration-based lower bounds for Q~ are vacuous on all five catalog tensors (border subrank = subrank).",
+      "T_trivial, T_pauli (standard and Fourier basis) and OA_plus, OA_minus (standard basis) are not tight, so Strassen's tight-tensor formula (CVZ Cor. 4.5) and VC17's hypergraph min-cut theorem do not apply to them; CVZ Example 1.1.38 shows the entropy formula for tight 4-tensors fails in general, so tightness would not suffice either.",
+      "The only graph tensor with local dims (4,4,4,4) is T_2(C_4) = K_4; the cut profiles and stabiliser dimensions separate OA\u00b1 and the twisted pair from it, so no graph-tensor theorem can be transported.",
+      "Cut-rank gauge points and all support/quantum functionals take the value 4 on all five tensors, so the upper bound Q~ <= 4 cannot be improved by any of the constructive spectral points available."
+    ],
+    "open": [
+      "Exact Q~(OA_plus), Q~(OA_minus) in [3,4] and whether they differ.",
+      "Exact Q~(T_trivial) = Q~(T_pauli) in [sqrt(5),4] and whether they differ.",
+      "omega > 2 (equivalently a GP1-GP7 separator of Delta_4 and M_2).",
+      "R~(U_3) > 3 (equivalently a separator of Delta_3 and U_3).",
+      "Exact Q~(T_rect) in [4/3^(3/4),2].",
+      "Whether R~(T1_m) > 4*2^m for some m.",
+      "Non-tightness of OA_plus, OA_minus, T_trivial, T_pauli in every basis (only the standard basis and, for the twisted pair, the Fourier basis obstructions are established here)."
+    ]
+  },
+  "owner": "round17-k4-subrank",
+  "pair_ledger": {
+    "rows": [
+      {
+        "Q_tilde": [
+          "4",
+          "4"
+        ],
+        "R_tilde": [
+          "4",
+          "2^omega"
+        ],
+        "arity": 3,
+        "endpoint_difference": "iff omega > 2 (open)",
+        "pair": "Delta_4 / M_2"
+      },
+      {
+        "Q_tilde": [
+          "3",
+          "3"
+        ],
+        "R_tilde": [
+          "3",
+          "[3, 3931/1000)"
+        ],
+        "arity": 3,
+        "endpoint_difference": "iff R~(U_3) > 3 (open)",
+        "pair": "Delta_3 / U_3"
+      },
+      {
+        "Q_tilde": [
+          "[3,4]",
+          "[3,4]"
+        ],
+        "R_tilde": [
+          "16",
+          "16"
+        ],
+        "arity": 4,
+        "endpoint_difference": "possible only via Q~ inside [3,4] (open)",
+        "pair": "OA_plus / OA_minus"
+      },
+      {
+        "Q_tilde": [
+          "[sqrt(5),4]",
+          "[sqrt(5),4]"
+        ],
+        "R_tilde": [
+          "16",
+          "16"
+        ],
+        "arity": 4,
+        "endpoint_difference": "possible only via Q~ inside [sqrt(5),4] (open)",
+        "pair": "T_trivial / T_pauli"
+      },
+      {
+        "Q_tilde": [
+          "[4/3^(3/4),2]",
+          "[4/3^(3/4),2] (equal by conjugation)"
+        ],
+        "R_tilde": [
+          "4",
+          "4"
+        ],
+        "arity": 4,
+        "endpoint_difference": "impossible (equal Delta)",
+        "pair": "T_rect / T_rect_conj"
+      },
+      {
+        "Q_tilde": [
+          "2",
+          "2"
+        ],
+        "R_tilde": [
+          "[4*2^m, 2^(omega+m)]",
+          "4*2^m"
+        ],
+        "arity": "m+3",
+        "endpoint_difference": "requires R~(T1_m) > 4*2^m; implies omega > 2",
+        "pair": "T1_m / T2_m"
+      },
+      {
+        "Q_tilde": [
+          "8",
+          "8"
+        ],
+        "R_tilde": [
+          "20",
+          "20"
+        ],
+        "arity": 4,
+        "endpoint_difference": "impossible: exact equal endpoints [8,20] and exact local-unitary equivalence",
+        "pair": "D4 / Q8"
+      },
+      {
+        "Q_tilde": [
+          "4",
+          "4"
+        ],
+        "R_tilde": [
+          "16",
+          "16"
+        ],
+        "arity": 4,
+        "endpoint_difference": "Delta(K_4) = [4,16] exactly",
+        "pair": "K_4 (single tensor, new exact endpoints)"
+      }
+    ],
+    "verdict": "No declared balanced matched-B pair has disjoint Q~ or R~ intervals; the K_4/D4/Q8 side is now completely resolved (exact endpoints Delta(K_4) = [4,16], Delta(D4) = Delta(Q8) = [8,20]) so no endpoint separator can come from it.  The OA and twisted pairs keep identical endpoints inside their intervals and remain the only open sides."
+  },
+  "parameters": {
+    "caps": {
+      "box_restriction_certificates": 20,
+      "catalog_tensors": 5,
+      "group_tensors": 2,
+      "k_general_instances": [
+        2,
+        4,
+        5,
+        8,
+        12,
+        16
+      ],
+      "note": "bounded exact maps certify finite identities/ranks only",
+      "power_instances": 2,
+      "stabiliser_systems": 5,
+      "tightness_systems": 7,
+      "wedderburn_entries_checked": 4096
+    },
+    "exact_arithmetic": "int, fractions.Fraction, Q(i) (pairs of Fractions); no floats, no RNG, no clock, no sibling imports",
+    "field": "Q exact certificates (character tables, tightness systems, stabiliser systems, box certificates); Q(i) for the Q8 irrep, the Q8 Wedderburn map and complex-flavoured slices",
+    "no_floating_point": true,
+    "no_randomness": true,
+    "no_sibling_imports": true
+  },
+  "power_bounds": {
+    "k4_power2_box": {
+      "certified": true,
+      "diagonal_coefficients": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "inside_count": 5,
+      "r": 5,
+      "subsets": [
+        [
+          0,
+          1,
+          3,
+          12,
+          15
+        ],
+        [
+          0,
+          3,
+          6,
+          12,
+          15
+        ],
+        [
+          0,
+          3,
+          12,
+          13,
+          15
+        ],
+        [
+          0,
+          3,
+          10,
+          12,
+          15
+        ]
+      ]
+    },
+    "k4_power2_box_subsets_tensor_square_labelling": [
+      [
+        0,
+        1,
+        3,
+        12,
+        15
+      ],
+      [
+        0,
+        3,
+        6,
+        12,
+        15
+      ],
+      [
+        0,
+        3,
+        12,
+        13,
+        15
+      ],
+      [
+        0,
+        3,
+        10,
+        12,
+        15
+      ]
+    ],
+    "k4_power2_subrank_lower_bound": 5,
+    "k4_supermultiplicativity": "Q(K_4^{otimes 2}) >= 5 > 4 = Q(K_4)^2",
+    "k_general4_box": {
+      "certified": true,
+      "diagonal_coefficients": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "inside_count": 5,
+      "r": 5,
+      "subsets": [
+        [
+          0,
+          1,
+          5,
+          10,
+          15
+        ],
+        [
+          0,
+          5,
+          6,
+          10,
+          15
+        ],
+        [
+          0,
+          5,
+          10,
+          11,
+          15
+        ],
+        [
+          0,
+          5,
+          10,
+          12,
+          15
+        ]
+      ]
+    },
+    "k_general_boxes_table": [
+      {
+        "N": 2,
+        "cycle_box_certified": false,
+        "cycle_box_r": null,
+        "diagonal_box_certified": true,
+        "diagonal_box_r": 2,
+        "disjoint_cycle_box_certified": false,
+        "disjoint_cycle_box_r": null,
+        "upper_bound_N2_minus_N": 2
+      },
+      {
+        "N": 3,
+        "cycle_box_certified": false,
+        "cycle_box_r": null,
+        "diagonal_box_certified": true,
+        "diagonal_box_r": 3,
+        "disjoint_cycle_box_certified": false,
+        "disjoint_cycle_box_r": null,
+        "upper_bound_N2_minus_N": 6
+      },
+      {
+        "N": 4,
+        "cycle_box_certified": true,
+        "cycle_box_r": 5,
+        "diagonal_box_certified": true,
+        "diagonal_box_r": 4,
+        "disjoint_cycle_box_certified": true,
+        "disjoint_cycle_box_r": 5,
+        "upper_bound_N2_minus_N": 12
+      },
+      {
+        "N": 5,
+        "cycle_box_certified": true,
+        "cycle_box_r": 6,
+        "diagonal_box_certified": true,
+        "diagonal_box_r": 5,
+        "disjoint_cycle_box_certified": true,
+        "disjoint_cycle_box_r": 6,
+        "upper_bound_N2_minus_N": 20
+      },
+      {
+        "N": 8,
+        "cycle_box_certified": true,
+        "cycle_box_r": 9,
+        "diagonal_box_certified": true,
+        "diagonal_box_r": 8,
+        "disjoint_cycle_box_certified": true,
+        "disjoint_cycle_box_r": 10,
+        "upper_bound_N2_minus_N": 56
+      },
+      {
+        "N": 12,
+        "cycle_box_certified": true,
+        "cycle_box_r": 13,
+        "diagonal_box_certified": true,
+        "diagonal_box_r": 12,
+        "disjoint_cycle_box_certified": true,
+        "disjoint_cycle_box_r": 15,
+        "upper_bound_N2_minus_N": 132
+      },
+      {
+        "N": 16,
+        "cycle_box_certified": true,
+        "cycle_box_r": 17,
+        "diagonal_box_certified": true,
+        "diagonal_box_r": 16,
+        "disjoint_cycle_box_certified": true,
+        "disjoint_cycle_box_r": 20,
+        "upper_bound_N2_minus_N": 240
+      }
+    ],
+    "twisted_power2_boxes": {
+      "pauli": {
+        "certified": true,
+        "diagonal_coefficients": [
+          "1",
+          "1",
+          "-1",
+          "1",
+          "-1"
+        ],
+        "inside_count": 5,
+        "r": 5,
+        "subsets": [
+          [
+            0,
+            1,
+            2,
+            4,
+            8
+          ],
+          [
+            0,
+            6,
+            9,
+            14,
+            13
+          ],
+          [
+            0,
+            7,
+            11,
+            10,
+            5
+          ],
+          [
+            0,
+            7,
+            11,
+            10,
+            5
+          ]
+        ]
+      },
+      "trivial": {
+        "certified": true,
+        "diagonal_coefficients": [
+          "1",
+          "1",
+          "1",
+          "1",
+          "1"
+        ],
+        "inside_count": 5,
+        "r": 5,
+        "subsets": [
+          [
+            0,
+            1,
+            2,
+            4,
+            8
+          ],
+          [
+            0,
+            6,
+            9,
+            14,
+            13
+          ],
+          [
+            0,
+            7,
+            11,
+            10,
+            5
+          ],
+          [
+            0,
+            7,
+            11,
+            10,
+            5
+          ]
+        ]
+      }
+    },
+    "upper_bound_theorem": "For all N >= 2: Q(K^{(N)}) <= N^2 - N (with equality N=2: Q(K_4)=2).  Proof: slices M_t^{(p)} in M_N with tr(M_1^p M_2^q M_3^r M_4^s) = delta_{pqrs}; families independent; the map X -> (tr(M_1^p X))_p has 1-dim kernel when r = N^2 - 1 and, more generally, every product M_2^q M_3^{q'} has rank <= (2*delta+1)/N with delta = N^2 - r; if delta < N the products are all singular, forcing either all M_2^q or all M_3^{q'} into the singular locus, impossible since both families span r > N(N-1)-dimensional subspaces."
+  },
+  "prefix": "R17K4-",
+  "round": 17,
+  "sources": {
+    "novelty_notes": [
+      "The exact values Q~(K_4) = 4, R~(K_4) = 16, Q~(D4) = Q~(Q8) = 8, R~(D4) = R~(Q8) = 20 follow from the external theorems (VC17 Theorem 1 restated as CVZ Theorem 1.1.37; CVZ Eq. (4) and the bipartite exactness remark) combined with the Wave-6 Wedderburn identity; this lane contributes the exact identification K_4 = T_2(C_4), the explicit Wedderburn certificates over Q/Q(i), and the exact single-copy theory.",
+      "The single-copy subrank theorem (product-pairing form) and its corollaries Q(K_4) = Q(T_trivial) = Q(T_pauli) = 2, the power bound Q(K^{(N)}) <= N^2 - N, the explicit <N+1>_4 and <N + N//4>_4 boxes for K^{(N)}, the <5>_4 <= K_4^{otimes 2} certificate, the exact tightness obstructions, the stabiliser-dimension separation and the polystability no-go are new to this round's ledger; no priority over CVZ/VC17/Strassen/CGS is claimed."
+    ],
+    "primary": [
+      {
+        "citation": "M. Christandl, P. Vrana, J. Zuiddam, 'Asymptotic tensor rank of graph tensors: beyond matrix multiplication', arXiv:1609.07476v2 (10 Sep 2019), J. comput. complex. 28 (2019) 57-111, DOI 10.1007/s00037-018-0172-8",
+        "key": "CVZ_GRAPH",
+        "url": "https://arxiv.org/abs/1609.07476",
+        "used": [
+          "Definition 1.1.1 (graph tensor T_n(G))",
+          "Lemma 1.1.28 and Example 1.1.29 (graph tensors are tight; explicit tight maps for T(C_k))",
+          "Example 1.1.21 / Equation (4): q(T(G)) <= g(G) <= f(G) <= omega(T(G))",
+          "Theorem 1.1.31 ([Str91]): q(phi) = max_P min_i H(P_i) for tight 3-tensors",
+          "Example 1.1.38 and Remark 1.1.39: the entropy formula fails for tight 4-tensors (coefficients matter)",
+          "Theorem 1.1.37 (special case of VC17): q_M(T(G)) = q(T(G)) = g(G) = min-cut size; for k >= 3, q(T(C_k)) = 2",
+          "Theorem 1.2.2 / Corollary 1.2.6 (complete graph exponents)",
+          "Theorem 1.2.4 (monomial subexponent lower bound for tight tensors of any order)",
+          "Section 1.3, Question 1.3.2 remark: omega(T(G)) = max-cut is known for bipartite graphs"
+        ]
+      },
+      {
+        "citation": "P. Vrana, M. Christandl, 'Entanglement distillation from Greenberger-Horne-Zeilinger shares', arXiv:1603.03964v2 (30 Mar 2016), Commun. Math. Phys. 352(2) (2017) 621-627",
+        "key": "VC17",
+        "url": "https://arxiv.org/abs/1603.03964",
+        "used": [
+          "Definition 1 (SLOCC, asymptotic conversion rate)",
+          "Theorem 1: omega(GHZ_H, GHZ) = 1/lambda(H) (edge-connectivity); for a cycle lambda = 2, i.e. asymptotically two GHZ states per copy",
+          "Section 3 discussion: cycle graphs are 2-edge-connected"
+        ]
+      },
+      {
+        "citation": "M. Christandl, P. Vrana, J. Zuiddam, 'Universal points in the asymptotic spectrum of tensors', arXiv:1709.07851v3 (26 May 2018), J. Amer. Math. Soc. 36(1) (2023) 31-79",
+        "key": "CVZ",
+        "url": "https://arxiv.org/abs/1709.07851",
+        "used": [
+          "Proposition 1.6 (Q~ = min phi, R~ = max phi)",
+          "Example 1.4 (gauge points = flattening ranks)",
+          "Definition 2.3, 2.2 (upper support functional zeta^theta, H_theta(Phi) = max over distributions on the support)",
+          "Definition 4.1 (tight), Theorem 4.4 and Corollary 4.5 ([Str91, Prop. 5.4]): Q~(f) = min_theta zeta^theta(f) for tight 3-tensors",
+          "Remark 1.7 (asymptotic rank/subrank are not multiplicative)",
+          "Theorem 3.30 / Corollary 3.31 (singleton quantum functionals are universal spectral points)",
+          "Section 5.3, Corollary 5.10 (slice rank = subrank for tight 3-tensors)"
+        ]
+      },
+      {
+        "citation": "P. Vrana, J. Zuiddam, 'The asymptotic spectrum of tensors is connected', arXiv:2611.34664v1 (25 Nov 2026)",
+        "key": "VZ26",
+        "url": "https://arxiv.org/abs/2611.34664",
+        "used": [
+          "Theorem 1.1 and Section 1: Delta(s) = [Q~(s), R~(s)]"
+        ]
+      },
+      {
+        "citation": "V. Strassen, 'Degeneration and complexity of bilinear maps: some asymptotic spectra', J. Reine Angew. Math. 413 (1991) 127-180",
+        "key": "STR91",
+        "used": [
+          "Proposition 5.4 (tight tensors: asymptotic subrank = min over support functionals, quoted via CVZ Corollary 4.5)",
+          "Theorem 6.7 (asymptotic subrank of the W tensor; quoted via CVZ and VZ26)"
+        ]
+      },
+      {
+        "citation": "V. Strassen, 'The asymptotic spectrum of tensors', J. Reine Angew. Math. 384 (1988) 102-152",
+        "key": "STR88",
+        "used": [
+          "Theorem 3.8 (Q~ = min, R~ = max); Eq. 3.10 (gauge points)"
+        ]
+      },
+      {
+        "citation": "M. Christandl, F. Gesmundo, J. Zuiddam, 'A gap in the subrank of tensors', arXiv:2212.01668v2 (24 Nov 2023), SIAM J. Comput.",
+        "key": "CGS23",
+        "url": "https://arxiv.org/abs/2212.01668",
+        "used": [
+          "Theorem 1.1 / 1.7 (subrank gap c_k = k/(k-1)^{(k-1)/k} = 2^{h(1/k)})",
+          "Theorem 1.8 (second gap for 3-tensors)",
+          "Theorem 1.9 (degeneration to W_k iff no rank-1 flattening)"
+        ]
+      },
+      {
+        "citation": "H. Flanders, 'On spaces of linear transformations with bounded rank', J. London Math. Soc. 37 (1962) 10-16 (see also J. Dieudonne, 1949)",
+        "key": "FLANDERS",
+        "used": [
+          "maximal dimension of a space of N x N matrices of rank <= s is N*s; for s = N-1 this is N(N-1), hence any subspace of M_N of dimension > N(N-1) contains an invertible matrix"
+        ]
+      }
+    ],
+    "secondary_unreliable": [
+      {
+        "description": "auto-generated wiki pages (cslib.io 'Subrank', valency hub, borowiecki.dev summaries) returned by web search claim Q~(T_n(C_4)) = n^2 = 4 with a single-copy diagonalisation argument, and quote a 'graph-tensor asymptotic subrank = 2^{MinCut(G)}' theorem",
+        "verdict": "The value Q~(K_4) = 4 agrees with VC17, but the claimed single-copy construction is impossible: Q(K_4) = 2 is proved here (Theorem in section subrank_theorem), so the construction must fail.  Only the primary VC17 statement is cited."
+      }
+    ]
+  },
+  "structural": {
+    "k4_cut_profile": {
+      "masks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13
+      ],
+      "max_cut_rank": 16,
+      "min_cut_rank": 4,
+      "ranks": [
+        4,
+        4,
+        16,
+        4,
+        4,
+        4,
+        4
+      ],
+      "support": 16
+    },
+    "k4_equals_cvz_graph_tensor_T2_C4": true,
+    "k4_power2_dims": [
+      16,
+      16,
+      16,
+      16
+    ],
+    "k4_power2_equals_k_general4_under_label_map": true,
+    "k4_power2_support": 256,
+    "k_general_table": [
+      {
+        "N": 2,
+        "expected_ranks": [
+          4,
+          4,
+          16,
+          4,
+          4,
+          4,
+          4
+        ],
+        "expected_support_N_pow_4": 16,
+        "local_dim": 4,
+        "n_with_N_equals_2_to_n": 1,
+        "ranks": [
+          4,
+          4,
+          16,
+          4,
+          4,
+          4,
+          4
+        ],
+        "support": 16
+      },
+      {
+        "N": 4,
+        "expected_ranks": [
+          16,
+          16,
+          256,
+          16,
+          16,
+          16,
+          16
+        ],
+        "expected_support_N_pow_4": 256,
+        "local_dim": 16,
+        "n_with_N_equals_2_to_n": 2,
+        "ranks": [
+          16,
+          16,
+          256,
+          16,
+          16,
+          16,
+          16
+        ],
+        "support": 256
+      },
+      {
+        "N": 8,
+        "expected_ranks": [
+          64,
+          64,
+          4096,
+          64,
+          64,
+          64,
+          64
+        ],
+        "expected_support_N_pow_4": 4096,
+        "local_dim": 64,
+        "n_with_N_equals_2_to_n": 3,
+        "ranks": null,
+        "support": 4096
+      }
+    ],
+    "note": "K_4 = sum_{i,j,k,l in {0,1}} |(i,j),(j,k),(k,l),(l,i)> has exactly the CVZ graph-tensor support T_2(C_4) of arXiv:1609.07476v2 Def. 1.1.1 (parties = edges, vertex colours in [2]); K_4^{otimes n} = K^{(2^n)} = tensor of tr(X_1X_2X_3X_4) on M_{2^n} with local dim (2^n)^2."
+  },
+  "subrank_theorem": {
+    "box_lower_bounds_2": {
+      "K_4": {
+        "certified": true,
+        "diagonal_coefficients": [
+          "1",
+          "1"
+        ],
+        "inside_count": 2,
+        "r": 2,
+        "subsets": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      },
+      "OA_minus": {
+        "certified": true,
+        "diagonal_coefficients": [
+          "1",
+          "1",
+          "1"
+        ],
+        "inside_count": 3,
+        "r": 3,
+        "subsets": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            0,
+            1,
+            3
+          ]
+        ]
+      },
+      "OA_plus": {
+        "certified": true,
+        "diagonal_coefficients": [
+          "1",
+          "1",
+          "1"
+        ],
+        "inside_count": 3,
+        "r": 3,
+        "subsets": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            0,
+            1,
+            3
+          ]
+        ]
+      },
+      "T_pauli": {
+        "certified": true,
+        "diagonal_coefficients": [
+          "1",
+          "1"
+        ],
+        "inside_count": 2,
+        "r": 2,
+        "subsets": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            3
+          ]
+        ]
+      },
+      "T_trivial": {
+        "certified": true,
+        "diagonal_coefficients": [
+          "1",
+          "1"
+        ],
+        "inside_count": 2,
+        "r": 2,
+        "subsets": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            3
+          ]
+        ]
+      }
+    },
+    "conclusion": {
+      "Q_K4": 2,
+      "Q_M_K4": 2,
+      "Q_M_T_pauli": 2,
+      "Q_M_T_trivial": 2,
+      "Q_OA_minus": 3,
+      "Q_OA_plus": 3,
+      "Q_T_pauli": 2,
+      "Q_T_trivial": 2,
+      "strict_gap_K4": "Q(K_4) = 2 < 4 = Q~(K_4)",
+      "strict_gap_twisted": "Q(T) = 2 < sqrt(5) <= Q~(T) (Wave-6 n=2 box)"
+    },
+    "fourier_identity_checks": {
+      "correlation_of_characters": true,
+      "self_duality_16x": true
+    },
+    "linear_algebra_lemmas": {
+      "determinant_quadratic_form": {
+        "gram_matrix": [
+          [
+            "0",
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "0",
+            "-1",
+            "0"
+          ],
+          [
+            "0",
+            "-1",
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "0",
+            "0",
+            "0"
+          ]
+        ],
+        "nondegenerate": true,
+        "rank": 4
+      },
+      "dieudonne_flanders": "For general N >= 2 the maximal dimension of a linear subspace of singular N x N matrices is N(N-1) (Flanders 1962 / Dieudonne 1949); hence any subspace of dim > N(N-1) contains an invertible matrix. For N=2 this is the rank-4 quadratic form fact verified above.",
+      "full_support_element_example": {
+        "has_full_support": true,
+        "subspace_basis": [
+          [
+            "1",
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1",
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1",
+            "1"
+          ]
+        ],
+        "sum_vector": [
+          "1",
+          "2",
+          "2",
+          "1"
+        ]
+      },
+      "max_dim_singular_subspace_argument": "det is a nondegenerate quadratic form of rank 4 on M_2, so a 3-dimensional totally isotropic subspace cannot exist; hence every 3-dim subspace of M_2 contains an invertible matrix.",
+      "singular_subspace_max_dim_in_M2": 2,
+      "sylvester_rank_check": {
+        "rank_W": 3,
+        "rank_Z": 3,
+        "rank_ZMWt": 3,
+        "singular_subspace_max_dim_M2": 2,
+        "sylvester_bound": null,
+        "sylvester_bound_value": 2
+      }
+    },
+    "slice_delta_certificates": {
+      "k4_box": {
+        "N": 2,
+        "checked_tuples": 16,
+        "delta_certified": true,
+        "families": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        ],
+        "family_ranks": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "r": 2
+      },
+      "k_general4_cycle": {
+        "N": 4,
+        "checked_tuples": 625,
+        "delta_certified": true,
+        "families": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              3,
+              0
+            ]
+          ]
+        ],
+        "family_ranks": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "r": 5
+      },
+      "k_general5_cycle": {
+        "N": 5,
+        "checked_tuples": 1296,
+        "delta_certified": true,
+        "families": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              3,
+              0
+            ]
+          ]
+        ],
+        "family_ranks": [
+          6,
+          6,
+          6,
+          6
+        ],
+        "r": 6
+      }
+    },
+    "theorem": "Let V be 4-dimensional over C, <.,.> a nondegenerate bilinear form and * , diamond: V x V -> V bilinear.  For a 4-party tensor T = sum <X*Y, Z diamond W>: if every 3-dimensional subspace of V contains a non-zero-divisor for * (an x with y -> x*y injective), then Q(T) = 2.  Moreover Q(T) = 2 also holds for the pointwise product * on C^G (|G| = 4), where a 3-dim subspace contains a full-support vector unless it is contained in a coordinate hyperplane, and the remaining case is excluded by a separate argument."
+  },
+  "summary": {
+    "all_checks_passed": true,
+    "check_count": 33,
+    "checks_passed": 33,
+    "headline": {
+      "D4_Q8_Q_tilde_exact": 8,
+      "D4_Q8_R_tilde_exact": 20,
+      "D4_Q8_single_copy_Q_interval": [
+        6,
+        7
+      ],
+      "K4_Q_tilde_exact": 4,
+      "K4_R_tilde_exact": 16,
+      "K4_single_copy_Q": 2,
+      "OA_single_copy_Q": 3,
+      "T_pauli_single_copy_Q": 2,
+      "T_trivial_single_copy_Q": 2
+    }
+  },
+  "test_command": "python3 -m pytest -q tests/test_round17_k4_subrank.py",
+  "tightness": {
+    "fourier_basis_tightness": [
+      {
+        "party_projection_constant": [
+          false,
+          false,
+          true,
+          true
+        ],
+        "solution_dim": 6,
+        "support": 16,
+        "support_size": 16,
+        "system_rank": 10,
+        "tensor": "T_trivial_Fourier",
+        "tight_in_standard_basis_possible": false
+      },
+      {
+        "party_projection_constant": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "solution_dim": 3,
+        "support": 64,
+        "support_size": 64,
+        "system_rank": 13,
+        "tensor": "T_pauli_Fourier",
+        "tight_in_standard_basis_possible": false
+      }
+    ],
+    "k4_explicit_tight_maps": {
+      "certified": true,
+      "injective": true,
+      "support_zero_sum": true,
+      "u": [
+        [
+          0,
+          -4,
+          8,
+          4
+        ],
+        [
+          0,
+          -2,
+          4,
+          2
+        ],
+        [
+          0,
+          -1,
+          2,
+          1
+        ],
+        [
+          0,
+          -8,
+          1,
+          -7
+        ]
+      ]
+    },
+    "k4_tight_maps_definition": "u_1(i,j)=8i-4j, u_2(j,k)=4j-2k, u_3(k,l)=2k-l, u_4(l,i)=l-8i, local label a = 2*first+second",
+    "note": "Tightness is basis dependent (CVZ Def. 4.1).  K_4 is tight in the standard basis (exact certificate above, matching CVZ Example 1.1.29).  T_trivial/T_pauli (identical support) and OA_plus/OA_minus are NOT tight in the standard basis: the entire solution space of the tightness linear system has constant (hence non-injective) party maps.  T_pauli is not monomially diagonal-equivalent to T_trivial: the Pauli cocycle is not of the form A(a)B(b)C(a+b) (checked exactly: omega(a,e)=omega(e,b)=1 at the identity forces any A(a)B(b)C(a+b) representation to be symmetric, while omega(1,2)=-1 != 1=omega(2,1)).",
+    "standard_basis_tightness": [
+      {
+        "party_projection_constant": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "solution_dim": 7,
+        "support_size": 16,
+        "system_rank": 9,
+        "tensor": "K_4",
+        "tight_in_standard_basis_possible": true
+      },
+      {
+        "party_projection_constant": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "solution_dim": 6,
+        "support_size": 16,
+        "system_rank": 10,
+        "tensor": "T_trivial",
+        "tight_in_standard_basis_possible": false
+      },
+      {
+        "party_projection_constant": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "solution_dim": 6,
+        "support_size": 16,
+        "system_rank": 10,
+        "tensor": "T_pauli",
+        "tight_in_standard_basis_possible": false
+      },
+      {
+        "party_projection_constant": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "solution_dim": 3,
+        "support_size": 16,
+        "system_rank": 13,
+        "tensor": "OA_plus",
+        "tight_in_standard_basis_possible": false
+      },
+      {
+        "party_projection_constant": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "solution_dim": 3,
+        "support_size": 16,
+        "system_rank": 13,
+        "tensor": "OA_minus",
+        "tight_in_standard_basis_possible": false
+      }
+    ],
+    "twisted_pair_same_support_tightness": true
+  },
+  "wedderburn": {
+    "D4": {
+      "group_axioms": {
+        "associative": true,
+        "inverses": true,
+        "ok": true
+      },
+      "group_tensor_profile": [
+        8,
+        8,
+        20,
+        8,
+        8,
+        8,
+        8
+      ],
+      "representation_check": {
+        "character_homomorphisms": true,
+        "irrep_homomorphism": true,
+        "irrep_span_rank": 4,
+        "num_chars": 4,
+        "schur_orthogonality": true
+      },
+      "six_restriction": {
+        "certified_lt6_restriction": true,
+        "diagonal_coefficients": [
+          "512",
+          "512",
+          "512",
+          "512",
+          "64",
+          "64"
+        ],
+        "diagonal_only": true,
+        "entries": 6
+      },
+      "wedderburn_block_report": {
+        "char_block_is_512_unit4": true,
+        "char_block_nonzero": 4,
+        "matrix_block_is_64_K4": true,
+        "matrix_block_nonzero": 16,
+        "mixed_nonzero": 0,
+        "phi_rank": 8,
+        "total_nonzero": 20
+      }
+    },
+    "Q8": {
+      "group_axioms": {
+        "associative": true,
+        "inverses": true,
+        "ok": true
+      },
+      "group_tensor_profile": [
+        8,
+        8,
+        20,
+        8,
+        8,
+        8,
+        8
+      ],
+      "representation_check": {
+        "character_homomorphisms": true,
+        "irrep_homomorphism": true,
+        "irrep_span_rank": 4,
+        "num_chars": 4,
+        "schur_orthogonality": true
+      },
+      "six_restriction": {
+        "certified_lt6_restriction": true,
+        "diagonal_coefficients": [
+          "512",
+          "512",
+          "512",
+          "512",
+          "64",
+          "64"
+        ],
+        "diagonal_only": true,
+        "entries": 6
+      },
+      "wedderburn_block_report": {
+        "char_block_is_512_unit4": true,
+        "char_block_nonzero": 4,
+        "matrix_block_is_64_K4": true,
+        "matrix_block_nonzero": 16,
+        "mixed_nonzero": 0,
+        "phi_rank": 8,
+        "total_nonzero": 20
+      }
+    },
+    "consequences": {
+      "Q_D4_Q8_interval": [
+        6,
+        7
+      ],
+      "Q_interval_reason": "Q >= Q(<4>_4) + Q(K_4) = 4 + 2 = 6 by subrank additivity on direct sums (explicit <6>_4 certificate above: diagonal coefficients 512,512,512,512,64,64, rescalable to <6>_4); Q <= 7 because <8>_4 <= T_G would force all local maps invertible, hence T_G ~ <8>_4, contradicting the {0,2}|{1,3} cut rank 20.",
+      "Q_tilde_D4_Q8": 8,
+      "R_tilde_D4_Q8": 20
+    },
+    "identity": "(Phi^{x4}) T_G = 512 <4>_4  (+)  64 K_4  (block direct sum on C^4 + C^4 = C^8); all mixed blocks vanish.  phi(T_G) = 4 + phi(K_4) for every universal spectral point phi (Wave-6 Theorem A, re-verified here with explicit Phi over Q (D4) and Q(i) (Q8))."
+  }
+}

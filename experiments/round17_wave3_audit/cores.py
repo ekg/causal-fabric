@@ -3068,7 +3068,7 @@ SOURCES = [
 
 
 def verdict_ledger():
-    """Independent verdict ledger over all 45 committed claims."""
+    """Independent verdict ledger over all 46 committed claims (post-remediation)."""
     V = []
     def add(lane, cid, title, verdict, basis):
         V.append({"lane": lane, "claim_id": cid, "title": title,
@@ -3079,23 +3079,30 @@ def verdict_ledger():
     M = "round17_minfty_adv"
     A = "round17_ca_level5"
 
-    add(B, "R17BALADV-01", "all-quantum flat-blindness for all theta incl. crossing (upper and lower)",
+    add(B, "R17BALADV-01", "scoped flat quantum evaluation (repaired post-audit)",
+        "replicated",
+        "Target repaired after R17W3AUD-04: current R17BALADV-01 states the scoped theorem (lower "
+        "E_theta=sum theta log r_b for ALL theta on flat tensors; upper E^theta equality for "
+        "laminar/noncrossing theta by BCFLN Prop 3.2 + CVZ Thm 3.24; upper equality for maximal-rank "
+        "flat tensors all theta by R17SPEC2-02) and explicitly records that the prior unqualified "
+        "crossing-upper claim is refuted. Independent recomputation confirms the scoped statements "
+        "and the U_2^4 crossing witness E^theta>=5/4>1 (R17SPEC2-03).")
+    add(B, "R17BALADV-12", "refuted prior unqualified crossing-upper flat value formula (preserved)",
         "refuted",
-        "Upper-functional value equality E^theta(T)=sum theta_b log2 r_b is false for crossing theta "
-        "even on the single flat tensor T=S=<2>_4=U_2^4 (all 7 cuts flat rank 2): the exact ordered "
+        "Historical false statement preserved as a refuted claim: E^theta(T)=sum theta_b log2 r_b "
+        "fails for crossing theta even on T=S=<2>_4=U_2^4 (all 7 cuts flat rank 2). The exact ordered "
         "product P^AB_{(2,1,1)} P^BC_{(2,2)} T^{tensor 4} is nonzero (support 16->36->384, norm^2 1/4), "
-        "so E^theta(T) >= (1/2)(3/2)+(1/2)(1) = 5/4 > 1 = sum_b theta_b log2 r_b. The proof's step from "
-        "product nonvanishing to Tr(P_lambda rho_b^{tensor N})>0 is invalid for overlapping crossing "
-        "bipartitions (Q_{b^c} acts on V_b). Valid sub-statements: lower E_theta = sum theta log r_b for "
-        "ALL theta on flat tensors; upper equality for laminar/noncrossing theta (BCFLN Prop 3.2 + CVZ "
-        "Thm 3.24) and for maximal-rank flat tensors (R17SPEC2-02).")
+        "reverse order zero, giving E^theta(T) >= 5/4 > 1 = sum_b theta_b log2 r_b. CVZ Definition 3.3 "
+        "takes the ordered product (Remark 3.4); the original proof step Q_{b^c}>=0 / "
+        "Tr(P_lambda rho_b^{tensor N})>0 is invalid for overlapping crossing cuts. This is the "
+        "independently recomputed U_2^4 certificate of R17SPEC2-03/BCFLN Claim D.3.")
     add(B, "R17BALADV-02", "blindness of constructive class K",
         "replicated_with_qualification",
         "Blindness holds for: cut-rank/gauge points; lower CVZ quantum functionals (all theta); groupings "
         "(semiring homomorphism, finite grouped profiles recomputed m=1,2,3); Strassen support functionals "
         "over C (= F_theta by SDW Theorem I.1, which is scoped to singleton theta in Theta); laminar "
         "Botero points/extensions on T_lq. Qualification: K must NOT include crossing upper quantum "
-        "functionals, which the refutation of R17BALADV-01 shows are not values sum theta log r_b.")
+        "functionals, which R17BALADV-12/R17SPEC2-03 show are not values sum theta log r_b.")
     add(B, "R17BALADV-03", "(Delta_4, M_2) spectral separator iff omega > 2",
         "replicated_with_qualification",
         "Valid: F(Delta_4)=4 by normalisation, 4=Q~(M_2) <= F(M_2) <= R~(M_2)=2^omega (CVZ Prop 1.6, "
@@ -3150,7 +3157,7 @@ def verdict_ledger():
         "replicated_with_qualification",
         "Open ledger items are genuinely open and scoped. Qualification: the ledger's claim that balanced "
         "matched-flat pairs are blind to 'every CVZ quantum functional at every weighting' repeats the "
-        "refuted crossing-upper part of R17BALADV-01; lower and laminar upper functionals are blind.")
+        "refuted crossing-upper part (R17BALADV-12); lower and laminar upper functionals are blind.")
 
     add(C, "R17SPEC2-01", "flat-cut laminar quantum evaluation (Theorem 1) and certificates",
         "replicated",
@@ -3170,7 +3177,8 @@ def verdict_ledger():
         "45; idempotent; symmetric; nnz 2232 and 1824); P^AB_{(2,1,1)}P^BC_{(2,2)}<2>_4^{tensor 4} "
         "nonzero with support 16->36->384 and norm^2 1/4; reverse order 0; E^theta >= 5/4 > 1 = M^theta; "
         "matches BCFLN Claim D.3 / Remark D.4 verbatim. Order convention: CVZ Def 3.3 product over "
-        "b in supp theta, order fixed (CVZ Remark 3.4). This certificate refutes R17BALADV-01.")
+        "b in supp theta, order fixed (CVZ Remark 3.4). This certificate refutes the prior unqualified "
+        "crossing-upper claim R17BALADV-12 and underpins repaired R17BALADV-01.")
     add(C, "R17SPEC2-04", "support and edge functional evaluation over Q",
         "replicated_with_qualification",
         "Adapted rational bases verified exactly: invertible P_i, rank(P_i M_i)=r_i nonzero rows, "
@@ -3378,12 +3386,14 @@ def registers():
                 "contains overlapping bipartitions. balanced_adv's own 'all_theta_quantum_blindness_scans' "
                 "only evaluates the rank sum M^theta (logval_from_ranks), never E^theta."
             ),
-            "affected_claims": ["R17BALADV-01", "R17BALADV-02", "R17BALADV-11"],
+            "affected_claims": ["R17BALADV-01", "R17BALADV-02", "R17BALADV-11", "R17BALADV-12"],
             "resolution": (
-                "Audit verdict: R17BALADV-01 refuted as stated (upper crossing scope); lower "
-                "functional equality and laminar/maximal-rank upper equality replicated. "
-                "R17SPEC2-02/03 replicated and are the correct sharp statements. No target file "
-                "modified."
+                "Post-remediation: original R17BALADV-01 rewritten to the scoped theorem and the "
+                "refuted unqualified claim preserved as R17BALADV-12; R17BALADV-02 excludes crossing "
+                "upper points and scopes SDW to singleton weightings; R17BALADV-11 open ledger "
+                "corrected; scans labeled as rank-sum M^theta certificates. Independent U_2^4 "
+                "witness still refutes R17BALADV-12 (verdict refuted) and supports repaired "
+                "R17BALADV-01/R17SPEC2-02/03."
             ),
         },
         {
@@ -3391,12 +3401,12 @@ def registers():
             "severity": "metadata",
             "title": "task-prompt claim counts differ from committed claims.tsv",
             "detail": (
-                "Task prompt listed 12 claims for balanced_adv and 11 for spectral_adv2; committed "
-                "claims.tsv has 11 (R17BALADV-01..11) and 10 (ids 01..10) respectively. minfty has 13 "
-                "and ca_level5 has 11 as declared in their manifests."
+                "Initial audit: task prompt listed 12 for balanced_adv and 11 for spectral_adv2, "
+                "committed claims.tsv had 11 and 10. Post-remediation balanced_adv has 12 claims "
+                "(added R17BALADV-12); spectral_adv2 remains 10; minfty 13; ca_level5 11."
             ),
-            "affected_claims": [],
-            "resolution": "Dynamic schema audit used; counts 11/10/13/11 recorded.",
+            "affected_claims": ["R17BALADV-12"],
+            "resolution": "Post-remediation dynamic counts 12/10/13/11; spectral prompt-count mismatch is metadata only.",
         },
         {
             "id": "D3",
@@ -3406,10 +3416,10 @@ def registers():
                 "balanced_adv ids carry the manifest prefix R17BALADV-; spectral_adv2 (manifest prefix "
                 "R17SPEC2-), minfty_adv (R17MINF-) and ca_level5 (R17CA5-) use bare 2-digit ids "
                 "'01'..'NN'. Manifest claim_count matches row counts in the three lanes that declare "
-                "claim_count (10,13,11); balanced_adv manifest omits claim_count."
+                "claim_count (10,13,11); initial balanced_adv manifest omitted claim_count, repaired to 12 after audit."
             ),
             "affected_claims": ["R17SPEC2-01..10", "R17MINF-01..13", "R17CA5-01..11"],
-            "resolution": "Audit uses canonical prefixed ids in the verdict ledger; targets untouched.",
+            "resolution": "Audit uses canonical prefixed ids; balanced_adv manifest now has claim_count 12; bare ids in other lanes remain schema metadata.",
         },
         {
             "id": "D4",
@@ -3436,7 +3446,7 @@ def registers():
                 "conclusion holds via R17SPEC2-02; for general flat pairs it does not (see D1)."
             ),
             "affected_claims": ["R17BALADV-01", "R17BALADV-07"],
-            "resolution": "Recorded; OA/AME all-theta blindness confirmed via maximal-rank theorem.",
+            "resolution": "Post-remediation scans now explicitly record certificate_kind=rank-sum M^theta only; OA/AME all-theta blindness confirmed via maximal-rank theorem R17SPEC2-02.",
         },
         {
             "id": "D6",
@@ -3481,7 +3491,7 @@ def registers():
     ]
     open_risks = [
         "R1: Sibling run_all commands were not re-executed (would overwrite target paths); determinism is inferred from canonical JSON, manifest SHA-256 matches for results and all source files, and the static AST scan (0 float literals, no random/time imports except exact math.factorial/gcd).",
-        "R2: The refutation of R17BALADV-01 is a single-tensor (T=S) value refutation; whether two DISTINCT matched all-cuts-flat tensors can have different crossing E^theta (under a fixed ordering) is neither proved nor refuted here. The blindness assertion for crossing theta on matched flat pairs therefore remains underdetermined.",
+        "R2: The refuted prior claim R17BALADV-12 and its U_2^4 certificate are a single-tensor (T=S) value refutation; whether two DISTINCT matched all-cuts-flat tensors can have different crossing E^theta (under a fixed ordering) is neither proved nor refuted here. Blindness for crossing theta on distinct matched flat pairs remains underdetermined.",
         "R3: Open problems omega>2, R~(U_3)>3, exotic spectral points (ALP Prop 1.9), extension of 3-party spectral points to n-party (T1_m/T2_m), M^infty equality for the flat pairs, epsilon_* in M^infty(M_2), strictness R_theta>E_theta for n>=4: all remain open.",
         "R4: The 12-cut N=5 Gram spot checks and the 400-cut samples for N=8..13 certify only those cuts; the all-cut N>7 spectrum equality relies on flatness + lambda duality (inherited from round17_ca R17CA-05) rather than a direct all-cut enumeration.",
         "R5: Journal reference for arXiv:2007.15371 (PRL 125, 190402) was not confirmed from the arXiv abs page; Goyeneche-Zyczkowski and Rather et al. bibliographic details taken from lane notes.",
@@ -3633,11 +3643,11 @@ def build_all():
          "all_have_theorem_lists": all(s.get("used_theorems") for s in SOURCES)})
     schema = audit_claim_schema()
     counts = {lane: schema[lane]["row_count"] for lane in TARGET_LANES}
-    add("claim_schema_dynamic", counts == {"round17_balanced_adv": 11, "round17_spectral_adv2": 10,
+    add("claim_schema_dynamic", counts == {"round17_balanced_adv": 12, "round17_spectral_adv2": 10,
                                           "round17_minfty_adv": 13, "round17_ca_level5": 11}
         and all(schema[l]["malformed_rows"] == 0 and schema[l]["unique_ids"] for l in TARGET_LANES),
         {"counts": counts,
-         "prompt_discrepancy": {"balanced_adv": "prompt said 12, committed 11",
+         "prompt_discrepancy": {"balanced_adv": "resolved: repaired committed count is 12 (was 11 at initial audit)",
                                  "spectral_adv2": "prompt said 11, committed 10"},
          "ids_prefixed": {l: schema[l]["ids_prefixed"] for l in TARGET_LANES},
          "statuses": {l: schema[l]["statuses"] for l in TARGET_LANES}})
@@ -3869,7 +3879,8 @@ def build_all():
     ledger = verdict_ledger()
     refuted = [x for x in ledger if x["verdict"] == "refuted"]
     add("cross_lane_tension_adjudicated",
-        len(refuted) == 1 and refuted[0]["claim_id"] == "R17BALADV-01"
+        len(refuted) == 1 and refuted[0]["claim_id"] == "R17BALADV-12"
+        and any(x["claim_id"] == "R17BALADV-01" and x["verdict"] == "replicated" for x in ledger)
         and any(x["claim_id"] == "R17SPEC2-03" and x["verdict"] == "replicated" for x in ledger)
         and proj["strict_excess_over_rank_sum"],
         {"refuted_claims": [x["claim_id"] for x in refuted],
@@ -3883,12 +3894,12 @@ def build_all():
              "upper equality for maximal-rank flat tensors (R17SPEC2-02)",
          ]})
     add("verdict_ledger_complete",
-        len(ledger) == 45
+        len(ledger) == 46
         and all(x["verdict"] in {"replicated", "replicated_with_qualification",
                                  "underdetermined", "refuted"} for x in ledger)
         and {x["lane"] for x in ledger} == set(TARGET_LANES)
         and {x["claim_id"] for x in ledger} == {
-            *(f"R17BALADV-{i:02d}" for i in range(1, 12)),
+            *(f"R17BALADV-{i:02d}" for i in range(1, 13)),
             *(f"R17SPEC2-{i:02d}" for i in range(1, 11)),
             *(f"R17MINF-{i:02d}" for i in range(1, 14)),
             *(f"R17CA5-{i:02d}" for i in range(1, 12)),

@@ -521,3 +521,22 @@ catalogue tensors; projector n=4, D=4; diagonal family entries in [-2,2];
 m ≤ 3; CA circulant N ≤ 7, Rule-150 N ∈ {5,7,8,10,11,13}, tau ≤ 16, nonlinear
 N ∈ {3,4}; theta denominators 3,4,5,7,15. All bounded computations certify
 finite identities/orderings only.
+
+---
+
+## 13. Post-audit target remediation (coordinator, after commit d2e2299 / audit 12af771)
+
+The target `round17_balanced_adv` lane was repaired in response to D1/D4/D5:
+R17BALADV-01 was rewritten to the scoped theorem (lower E_theta all theta;
+upper E^theta for laminar/noncrossing theta; maximal-rank flat all theta via
+R17SPEC2-02), the refuted unqualified crossing-upper statement is preserved as
+R17BALADV-12 with the exact U_2^4 certificate (5/4 > 1; ordered product
+nonzero, reverse zero), R17BALADV-02 excludes crossing upper functionals from K
+and scopes SDW Theorem I.1 to singleton leg weightings, R17BALADV-11 corrects
+the open ledger, core scans are explicitly labeled rank-sum `M^theta`
+certificates (not crossing `E^theta`), manifest claim_count=12 added, and
+notes section 2/10 records the repair. Audit registers/claims were refreshed
+post-remediation: 46 target claims (12/10/13/11), verdict ledger 28 replicated,
+17 replicated_with_qualification, 1 refuted (R17BALADV-12 historical), and the
+U_2^4 crossing witness remains an independently reproduced certificate. No
+other target lane was changed.

@@ -50,7 +50,7 @@ def test_claims_schema_and_count():
         "owner",
         "round",
     ]
-    assert len(rows) - 1 == 11
+    assert len(rows) - 1 == 12
     seen = set()
     for r in rows[1:]:
         assert len(r) == 9, r[0]
@@ -169,6 +169,7 @@ def test_flat_blindness_pairs_and_scans():
         assert det["cut_ranks_T1"] == det["cut_ranks_T2"]
         assert min(det["cut_ranks_T1"]) > 1
     scans = _check("all_theta_quantum_blindness_scans")["detail"]
+    assert all("rank-sum" in v.get("certificate_kind", "") for v in scans.values())
     for label in ("Y3_U3", "Delta4_M2", "OA_AME44", "T1_T2_m1", "T1_T2_m2", "T1_T2_m3"):
         assert scans[label]["all_equal"] is True, label
         assert scans[label]["mismatch_count"] == 0
@@ -297,6 +298,7 @@ def test_mathematical_statement_ledger():
     st = {s["id"]: s for s in RESULTS["mathematical_statements"]}
     assert len(st) == 8
     assert st["Theorem-1-flat-blindness"]["status"] == "proved"
+    assert "REFUTED" in st["Theorem-1-flat-blindness"]["statement"]
     assert st["Theorem-2-class-K"]["status"] == "proved"
     assert st["Theorem-6-honest-open"]["status"] == "conjectural"
     assert "omega" in st["Theorem-3c-reduction-lifted-family"]["statement"]

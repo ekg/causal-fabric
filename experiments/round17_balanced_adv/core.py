@@ -3,11 +3,17 @@
 Mathematical charge: attack the remaining balanced/intrinsic geometric-price
 separation target.  Contents:
 
-* Theorem 1 (flat-blindness of *all* CVZ quantum functionals, all weightings
-  theta in P(B), lower and upper): on matched all-cuts-flat pairs.
+* Theorem 1 (scoped flat quantum evaluation): on matched all-cuts-flat pairs,
+  every CVZ lower quantum functional E_theta equals sum_b theta_b log2 r_b for
+  ALL theta in P(B); every upper quantum functional E^theta equals the same
+  value for laminar/noncrossing theta (and for maximal-rank flat tensors all
+  theta, citing round17_spectral_adv2). Crossing/non-laminar upper functionals
+  are order-dependent, need not be spectral, and fail this value formula:
+  exact U_2^4 counterexample E^theta >= 5/4 > 1 = log2 2.
 * Theorem 2 (blindness of the constructive class K of spectral points:
-  quantum functionals, cut-flat ranks / gauge points, arbitrary groupings of
-  parties, Strassen support functionals over C, Botero laminar points on T_lq).
+  lower quantum functionals, cut-flat ranks / gauge points, arbitrary
+  groupings of parties, singleton-scoped Strassen support functionals over C,
+  Botero laminar points on T_lq).
 * Theorem 3 (exact reductions to open problems for the balanced matched-flat
   pairs (Delta_4, M_2), (Y_3, U_3) and the lifted connected n-party family
   (T1_m, T2_m)): universal spectral point separation iff / implies omega > 2,
@@ -1145,7 +1151,8 @@ def subset_weightings(nb, max_subset_size=None, include_complements=True):
 
 
 def blindness_scan(profT, profS, weightings):
-    """Check exact M^theta(T) == M^theta(S) for all weightings in the family."""
+    """Check exact rank-sum M^theta(T)=sum_b theta_b log2 r_b equality (NOT the
+    upper quantum functional E^theta for crossing/non-laminar theta)."""
 
     ranksT = [c["rank"] for c in profT["cuts"]]
     ranksS = [c["rank"] for c in profS["cuts"]]
@@ -1661,23 +1668,23 @@ def mathematical_statements():
         {
             "id": "Theorem-1-flat-blindness",
             "title": "All-quantum-functional flat-blindness",
-            "statement": "Let T,S be nonzero complex n-party tensors with matched complete labelled bipartition profile B(T)=B(S), and suppose every unordered bipartition marginal of T is flat (rho_b = Pi_b / r_b). Then for EVERY weighting theta in P(B) (all unordered bipartitions; laminar, noncrossing or crossing; singleton or non-singleton) E_theta(T)=E^theta(T)=sum_b theta_b log2 r_b = E_theta(S)=E^theta(S); hence F_theta(T)=F_theta(S) and F^theta(T)=F^theta(S).",
+            "statement": "Let T,S be nonzero complex n-party tensors with matched complete labelled bipartition profile B(T)=B(S), and suppose every unordered bipartition marginal of T is flat (rho_b = Pi_b / r_b). Then (a) for EVERY weighting theta in P(B) (all unordered bipartitions, crossing included) the lower quantum functional satisfies E_theta(T)=E_theta(S)=sum_b theta_b log2 r_b; (b) for EVERY laminar/noncrossing theta the upper quantum functional satisfies E^theta(T)=E^theta(S)=sum_b theta_b log2 r_b (BCFLN Prop. 3.2 + CVZ Thm 3.24); (c) for maximal-rank flat tensors (r_b=min(dim V_b,dim V_{b^c}) for all b), E^theta equals the same value for all theta including crossing (round17_spectral_adv2 Theorem 2). Crossing/non-laminar upper E^theta is order-dependent and not a universal spectral point; the unqualified all-theta upper claim is REFUTED by the exact U_2^4 witness E^theta >= (1/2)(3/2)+(1/2)(1)=5/4 > 1 = log2 2 (round17_spectral_adv2 R17SPEC2-03; audit R17W3AUD-04).",
             "status": "proved",
             "hypotheses": [
                 "complex tensors, nonzero, pure-state marginals",
                 "matched complete labelled bipartition profile including multiplicities and zeros",
                 "every bipartition marginal flat (maximally mixed on its support)",
-                "CVZ Definition 3.3 (upper quantum functional), Definition 3.16 (lower), Theorem 3.24 (E^theta >= E_theta)",
+                "CVZ Definition 3.3 (upper quantum functional; fixed order over supp theta), Remark 3.4, Lemma 3.1-3.2, Definition 3.16 (lower), Theorem 3.24 (E^theta >= E_theta); BCFLN Prop. 3.2 for laminar theta; maximal-rank argument separately in round17_spectral_adv2",
             ],
         },
         {
             "id": "Theorem-2-class-K",
             "title": "Blindness of the constructive spectral-point class K",
-            "statement": "Define K recursively as the least class containing (i) all cut-flat ranks / gauge points xi_S and all CVZ quantum functionals F_theta (theta in P_s(B)), (ii) all compositions eta o pi with pi a grouping of the party set and eta in K on the grouped tensor system; and adjoin (iii) all Strassen support functionals zeta^theta over C (equal to F_theta by Sakabe-Dogan-Walter, arXiv:2601.21553v2 Theorem I.1) and (iv) the laminar spectral points of Botero et al. on T_lq. Every point of K takes equal values on every matched all-cuts-flat pair; a grouping of an all-cuts-flat tensor is all-cuts-flat with identical cut ranks (same flattening matrices), so K is blind.",
+            "statement": "Define K recursively as the least class containing (i) all cut-flat ranks / gauge points xi_S and all CVZ lower quantum functionals F_theta (theta in P(B)), (ii) all compositions eta o pi with pi a grouping of the party set and eta in K on the grouped tensor system; and adjoin (iii) all Strassen support functionals zeta^theta over C for singleton leg weightings theta in P([k]) (equal to F_theta there by Sakabe-Dogan-Walter arXiv:2601.21553v2 Theorem I.1) and (iv) the laminar spectral points of Botero et al. on T_lq. K does NOT include crossing/non-laminar upper quantum functionals (not spectral; order-dependent). Every point of K takes equal values on every matched all-cuts-flat pair; a grouping of an all-cuts-flat tensor is all-cuts-flat with identical cut ranks (same flattening matrices), so K is blind.",
             "status": "proved",
             "hypotheses": [
                 "matched all-cuts-flat pair (T,S)",
-                "cited theorems: CVZ Cor 3.31; Sakabe-Dogan-Walter Thm I.1; Botero et al. arXiv:2604.18283v2 Def 4.1/Prop 4.2/Thm 4.6 (T_lq membership of flat tensors derived from Theorem 1)",
+                "cited theorems: CVZ lower quantum functionals all theta; Sakabe-Dogan-Walter Thm I.1 scoped to singleton leg weightings P([k]); Botero et al. arXiv:2604.18283v2 Def 4.1/Prop 4.2/Thm 4.6 (T_lq membership via laminar flat-cut equality)",
             ],
         },
         {
@@ -1716,7 +1723,7 @@ def mathematical_statements():
         {
             "id": "Theorem-4-GL-balance-boundary",
             "title": "GL invariance, balanced gauge, sharp flatness boundary",
-            "statement": "Every spectral point and geometric price is GL-invariant, so spectral separations are properties of GL orbits and are unchanged by invertible local filters. If a GL orbit contains a balanced tensor, balanced representatives are unique up to local unitaries (Kempf-Ness rigidity; exact: rho_i((xA_j)T)=I/d_i given rho_i(T)=I/d_i forces A_i A_i^dagger proportional to I), and local unitaries preserve B, so matched-B is orbit-intrinsic for balanced pairs. The flatness hypothesis of Theorem 1 is sharp: the non-flat B-matched pair (D_2, U_2) is separated by the uniform CVZ quantum functional (exact: 2^(5/3) > 3, i.e. 32 > 27), while every all-cuts-flat matched pair is blind to all quantum functionals.",
+            "statement": "Every spectral point and geometric price is GL-invariant, so spectral separations are properties of GL orbits and are unchanged by invertible local filters. If a GL orbit contains a balanced tensor, balanced representatives are unique up to local unitaries (Kempf-Ness rigidity; exact: rho_i((xA_j)T)=I/d_i given rho_i(T)=I/d_i forces A_i A_i^dagger proportional to I), and local unitaries preserve B, so matched-B is orbit-intrinsic for balanced pairs. The flatness hypothesis of Theorem 1 is sharp: the non-flat B-matched pair (D_2, U_2) is separated by the uniform CVZ quantum functional (exact: 2^(5/3) > 3, i.e. 32 > 27), while every all-cuts-flat matched pair is blind to all CVZ lower quantum functionals and to upper functionals for laminar/noncrossing theta (and all theta when maximal-rank); crossing upper functionals are not spectral and do not obey the flat value formula.",
             "status": "proved",
             "hypotheses": [
                 "CVZ Theorem 4.20 + Prop 2.6/2.14 + Thm 2.15 for E_theta(U_2)=h(1/3)",
@@ -1737,7 +1744,7 @@ def mathematical_statements():
         {
             "id": "Theorem-6-honest-open",
             "title": "Open problems and honest negatives",
-            "statement": "Open: omega > 2; R~(U_3) > 3; exotic spectral points separating balanced matched-flat pairs (existence of non-quantum spectral points for d >= 4 modes is known by Alman-Li-Pratt arXiv:2604.01386v2 Prop 1.9/Thm 3.22, but no explicit values on our pairs are known); whether omega > 2 yields an n-party separating point for (T1_m, T2_m) (extension problem for spectral points); balanced matched-B pairs at n >= 4 with some non-flat 2-2 cut and distinct GL orbits (bounded scan of the 4-qubit diagonal family found none; crossing-theta lower quantum functionals are not spectral points by Botero et al. Thm 3.14, so at most a one-sided monotone/asymptotic obstruction is available there); the source Euclidean spectral-flat price P_E; the CA bridge. No unconditional balanced/intrinsic geometric-price separation is proved in this lane.",
+            "statement": "Open: omega > 2; R~(U_3) > 3; exotic spectral points separating balanced matched-flat pairs (existence of non-quantum spectral points for d >= 4 modes is known by Alman-Li-Pratt arXiv:2604.01386v2 Prop 1.9/Thm 3.22, but no explicit values on our pairs are known); whether omega > 2 yields an n-party separating point for (T1_m, T2_m) (extension problem for spectral points); balanced matched-B pairs at n >= 4 with some non-flat 2-2 cut and distinct GL orbits (bounded scan of the 4-qubit diagonal family found none); crossing/non-laminar upper quantum functionals (order-dependent, not spectral; exact U_2^4 witness shows they fail the flat value formula, so only lower and laminar/maximal-rank upper quantum functionals are blind); the source Euclidean spectral-flat price P_E; the CA bridge. No unconditional balanced/intrinsic geometric-price separation is proved in this lane.",
             "status": "conjectural",
             "hypotheses": ["honest scope of the lane"],
         },
@@ -1983,6 +1990,10 @@ def build_all():
             "all_equal": res["all_equal"],
             "mismatch_count": len(res["mismatches"]),
             "sample_values": res["sample_values"],
+            "certificate_kind": (
+                "rank-sum M^theta=sum theta_b log2 r_b equality only; "
+                "does NOT evaluate upper quantum functional E^theta for crossing theta"
+            ),
         }
         return res["all_equal"]
 

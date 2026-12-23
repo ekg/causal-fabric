@@ -357,6 +357,7 @@ python3 -m experiments.round17_spec_adv.run_all >/tmp/causal_fabric_round17_spec
 python3 -m experiments.round17_audit2.run_all >/tmp/causal_fabric_round17_audit2.log
 python3 -m experiments.round17_fourparty_audit.run_all >/tmp/causal_fabric_round17_fourparty_audit.log
 python3 -m experiments.round17_research_audit.run_all >/tmp/causal_fabric_round17_research_audit.log
+python3 -m experiments.round17_wave3_audit.run_all >/tmp/causal_fabric_round17_wave3_audit.log
 CMDS
 
   python3 tools/verify_manifests.py

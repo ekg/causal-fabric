@@ -66,8 +66,13 @@ def write_results_and_manifest(results: dict):
     test_path = ROOT / "tests" / "test_round17_balanced_adv.py"
     if test_path.exists():
         source_sha["tests/test_round17_balanced_adv.py"] = sha256_file(test_path)
+    claim_count = None
+    claims_path = LANE_DIR / "claims.tsv"
+    if claims_path.exists():
+        claim_count = max(0, len(claims_path.read_text().splitlines()) - 1)
     manifest = {
         "lane": LANE,
+        "claim_count": claim_count,
         "owner": OWNER,
         "round": ROUND,
         "prefix": PREFIX,
@@ -79,9 +84,10 @@ def write_results_and_manifest(results: dict):
         "source_sha256": source_sha,
         "parameters": results["parameters"],
         "notes": (
-            "Round-17 Wave-3 lane balanced_adv: all-quantum-functional flat-blindness theorem "
-            "(all theta in P(B), lower and upper), blindness of the constructive class K "
-            "(quantum/cut-rank/gauge/grouping/support/laminar points), exact reductions "
+            "Round-17 Wave-3 lane balanced_adv (repaired after R17W3AUD audit): scoped flat quantum evaluation "
+            "(lower E_theta all theta; upper E^theta laminar/noncrossing and maximal-rank all theta; "
+            "crossing upper non-laminar refuted by exact U_2^4 witness), blindness of constructive class K "
+            "(lower quantum/cut-rank/gauge/grouping/singleton support/laminar points), exact reductions "
             "(Delta_4,M_2) iff omega>2 and (Y_3,U_3) iff R~(U_3)>3, lifted connected all-n "
             "family (T1_m,T2_m) ratio identity with omega=2 blindness, GL/balance/filtering "
             "lemma and sharp flatness boundary, orbit-regularised determination, exact "

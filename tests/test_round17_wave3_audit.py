@@ -53,7 +53,7 @@ def test_manifest_hashes_and_schema(manifest):
         "round17_ca_level5",
     ]
     assert manifest["claim_counts_audited"] == {
-        "round17_balanced_adv": 11,
+        "round17_balanced_adv": 12,
         "round17_spectral_adv2": 10,
         "round17_minfty_adv": 13,
         "round17_ca_level5": 11,
@@ -112,7 +112,7 @@ def test_startup_and_sources(results):
 def test_claim_schema_and_discrepancy(results):
     schema = results["claim_schema"]
     assert {k: v["row_count"] for k, v in schema.items()} == {
-        "round17_balanced_adv": 11,
+        "round17_balanced_adv": 12,
         "round17_spectral_adv2": 10,
         "round17_minfty_adv": 13,
         "round17_ca_level5": 11,
@@ -129,17 +129,18 @@ def test_claim_schema_and_discrepancy(results):
 
 def test_verdict_ledger(results):
     ledger = results["verdict_ledger"]
-    assert len(ledger) == 45
+    assert len(ledger) == 46
     assert {x["verdict"] for x in ledger} <= {
         "replicated", "replicated_with_qualification", "underdetermined", "refuted"
     }
     refuted = [x for x in ledger if x["verdict"] == "refuted"]
     assert len(refuted) == 1
-    assert refuted[0]["claim_id"] == "R17BALADV-01"
+    assert refuted[0]["claim_id"] == "R17BALADV-12"
+    assert any(x["claim_id"] == "R17BALADV-01" and x["verdict"] == "replicated" for x in ledger)
     spec03 = [x for x in ledger if x["claim_id"] == "R17SPEC2-03"]
     assert spec03 and spec03[0]["verdict"] == "replicated"
     expected_ids = (
-        {f"R17BALADV-{i:02d}" for i in range(1, 12)}
+        {f"R17BALADV-{i:02d}" for i in range(1, 13)}
         | {f"R17SPEC2-{i:02d}" for i in range(1, 11)}
         | {f"R17MINF-{i:02d}" for i in range(1, 14)}
         | {f"R17CA5-{i:02d}" for i in range(1, 12)}
@@ -148,7 +149,7 @@ def test_verdict_ledger(results):
     counts = {}
     for x in ledger:
         counts[x["verdict"]] = counts.get(x["verdict"], 0) + 1
-    assert counts == {"replicated": 28, "replicated_with_qualification": 16, "refuted": 1}
+    assert counts == {"replicated": 29, "replicated_with_qualification": 16, "refuted": 1}
     assert len(results["underdetermined_findings"]) == 3
 
 
@@ -184,7 +185,7 @@ def test_projector_certificate_recorded(results):
     assert p["strict_excess_over_rank_sum"] is True
     cross = [c for c in results["checks"] if c["name"] == "cross_lane_tension_adjudicated"][0]
     assert cross["passed"] is True
-    assert cross["details"]["refuted_claims"] == ["R17BALADV-01"]
+    assert cross["details"]["refuted_claims"] == ["R17BALADV-12"]
 
 
 def test_catalog_and_reduction_values(results):

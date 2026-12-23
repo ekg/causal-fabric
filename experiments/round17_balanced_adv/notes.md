@@ -24,27 +24,33 @@ prove an all-`n` or asymptotic statement.
 
 ## 0. Headline results
 
-1. **Theorem 1 (flat-blindness of *all* CVZ quantum functionals, all
-   weightings).**  If `T,S` are nonzero complex `n`-party tensors with matched
+1. **Theorem 1 (scoped flat quantum evaluation; repaired after audit
+   R17W3AUD-04).**  If `T,S` are nonzero complex `n`-party tensors with matched
    complete labelled bipartition profile and every bipartition marginal is
-   flat (`rho_b = Pi_b / r_b`), then for **every** weighting
-   `theta in P(B)` — laminar, noncrossing or crossing, singleton or
-   non-singleton —
-   ```
-   E_theta(T) = E^theta(T) = sum_b theta_b log_2 r_b = E_theta(S) = E^theta(S),
-   ```
-   hence `F_theta(T)=F_theta(S)` and `F^theta(T)=F^theta(S)`.  This answers the
-   task's question about **upper quantum functionals `F^theta` for
-   non-laminar `theta`** on the flat matched families: exactly blind.  For
-   `n=3` every bipartition is a singleton cut, so balanced tripartite tensors
-   are all-cuts-flat and this recovers the known balanced-tripartite blindness
-   as a special case.
+   flat (`rho_b = Pi_b / r_b`), then:
+   - for **every** weighting `theta in P(B)` (crossing included), the CVZ
+     **lower** quantum functional satisfies
+     `E_theta(T)=E_theta(S)=sum_b theta_b log_2 r_b`;
+   - for every **laminar/noncrossing** `theta`, the upper functional satisfies
+     `E^theta(T)=E^theta(S)=sum_b theta_b log_2 r_b`;
+   - if all cuts are **maximal-rank** (`r_b=min(dim V_b,dim V_{b^c})`), the
+     upper equality holds for **all** `theta`, crossing included (round17_spectral_adv2
+     Theorem 2).
+   Crossing/non-laminar upper functionals are order-dependent and not spectral;
+   the earlier unqualified all-`theta` upper claim is **refuted** by the exact
+   `U_2^4=<2>_4` witness `E^theta >= (1/2)(3/2)+(1/2)(1)=5/4 > 1=log_2 2`
+   (`round17_spectral_adv2` R17SPEC2-03, BCFLN Claim D.3; audit R17W3AUD-04).
+   For `n=3` every bipartition is a singleton cut, so balanced tripartite
+   tensors are all-cuts-flat and the laminar/upper equality recovers the known
+   tripartite blindness as a special case.
 2. **Theorem 2 (blindness of the constructive class `K`).**  The least class
-   containing all cut-flat ranks/gauge points, all CVZ quantum functionals,
-   all compositions `eta o pi` with `pi` any grouping of the parties, all
-   Strassen support functionals over `C` (equal to quantum functionals by
-   Sakabe–Doğan–Walter Theorem I.1), and the Botero et al. laminar spectral
-   points on `T_lq`, is blind on every matched all-cuts-flat pair.
+   containing all cut-flat ranks/gauge points, all CVZ **lower** quantum
+   functionals (all `theta`), all compositions `eta o pi` with `pi` any
+   grouping of the parties, all Strassen support functionals over `C` for
+   singleton leg weightings (equal to `F_theta` there by Sakabe–Doğan–Walter
+   Theorem I.1), and the Botero et al. laminar spectral points on `T_lq`, is
+   blind on every matched all-cuts-flat pair. Crossing/non-laminar upper
+   quantum functionals are NOT in `K` (non-spectral/order-dependent).
 3. **Theorem 3 (exact reductions; all open facts preserved).**
    - `(Delta_4, M_2)`: a universal spectral point separates iff `omega > 2`
      (gap factor `2^{omega-2}`); any GP1–GP8 price separates only if
@@ -137,68 +143,46 @@ the cut rank.
 
 ---
 
-## 2. Theorem 1 — flat-blindness of all lower and upper quantum functionals
+## 2. Theorem 1 — scoped flat quantum evaluation (repaired after audit)
 
-**Statement.**  Let `T,S` be nonzero complex `n`-party tensors with
-`B(T)=B(S)`.  Suppose every bipartition marginal of `T` (equivalently of `S`)
-is flat with cut ranks `r_b`.  Then for every `theta in P(B)`:
-```
-E_theta(T) = E^theta(T) = sum_b theta_b log_2 r_b = E_theta(S) = E^theta(S).
-```
-In particular `F_theta(T)=F_theta(S)` and `F^theta(T)=F^theta(S)` for every
-`theta in P(B)`, including all non-laminar/noncrossing and non-singleton
-weightings.
+**Statement (corrected).**  Let `T,S` be nonzero complex `n`-party tensors
+with `B(T)=B(S)`, every bipartition marginal flat with cut ranks `r_b`.
 
-**Proof.**  Write `H_theta(psi) = sum_b theta_b H(rho_b(psi))` (CVZ
-Definition 3.15) and `E_theta(t) = sup_{A_i in GL} H_theta((x A_i) t)` (CVZ
-Definition 3.16), defined for *all* `theta in P(B)`.
+1. **Lower functional (all theta).**  For every `theta in P(B)`, crossing
+   included, `E_theta(T)=E_theta(S)=sum_b theta_b log_2 r_b`.
+2. **Upper functional (laminar theta).**  For every laminar/noncrossing
+   `theta`, `E^theta(T)=E^theta(S)=sum_b theta_b log_2 r_b` (BCFLN Prop. 3.2
+   plus CVZ Thm 3.24).
+3. **Maximal-rank flat (all theta).**  If `r_b=min(dim V_b,dim V_{b^c})`
+   for every cut, the same upper equality holds for all `theta` including
+   crossing (proved separately in `round17_spectral_adv2` Theorem 2).
 
-*(i) Lower functional.*  For an invertible local filter `A = (x A_i)` the
-flattening satisfies `flatten_b(A·t) = A_b · flatten_b(t) · A_{b^c}^T` with
-`A_b, A_{b^c}` invertible, so `rank rho_b(A·t) = rank flatten_b(A·t) = r_b`
-and `H(rho_b(A·t)) <= log_2 r_b`.  Hence
-`E_theta(t) <= sum_b theta_b log_2 r_b`.  The identity filter attains equality
-because `t` is flat (`H(rho_b(t)) = log_2 r_b`).  So
-`E_theta(t) = sum_b theta_b log_2 r_b`.
+**Proof of (1).**  For an invertible local filter `A=(x A_i)`, the
+flattening satisfies `flatten_b(A t)=A_b flatten_b(t) A_{b^c}^T`, so
+`rank rho_b(A t)=r_b` and `H(rho_b(A t))<=log_2 r_b`; the identity filter
+attains equality because `t` is flat.  Hence `E_theta(t)=sum_b theta_b log_2 r_b`.
 
-*(ii) Upper functional.*  By CVZ Definition 3.3, `E^theta(t)` is the
-supremum of `sum_b theta_b H(overline{lambda^{(b)}})` over tuples of Young
-diagrams `lambda^{(b)} |- N` with
-`prod_b P_{lambda^{(b)}}^{V_b} t^{otimes N} != 0` (`H(overline{lambda})` the
-entropy of the normalised partition `lambda/N`).  Fix such a tuple and put
-`Q = tensor_b P_{lambda^{(b)}}^{V_b}`.  Then `Q t^{otimes N} != 0`, so the
-normalised reduced state `sigma_b` of the pure state `Q t^{otimes N}` on the
-`b`-party space is a nonzero positive operator supported in
-`range(P_{lambda^{(b)}}^{V_b})`:
-`sigma_b ∝ P_{lambda^{(b)}}^{V_b} rho_b(t)^{otimes N} Q_{b^c} P_{lambda^{(b)}}^{V_b}`
-with `Q_{b^c} = tensor_{b' != b} P_{lambda^{(b')}}^{V_{b'}} >= 0`.  Therefore
-`Tr(P_{lambda^{(b)}}^{V_b} rho_b(t)^{otimes N}) > 0`.  By the Schur–Weyl
-character identity this trace equals the Schur polynomial `s_lambda` evaluated
-at the eigenvalues of `rho_b(t)` (checked exactly on `n=1,2` examples in
-§6.4: `Tr(P_{(2)} rho^{x2}) = (1+Tr rho^2)/2`, `Tr(P_{(1,1)} rho^{x2}) = (1-Tr rho^2)/2`).
-A Schur polynomial in `d_b` variables vanishes whenever the length
-`l(lambda) = #{i : lambda_i > 0}` exceeds the number of nonzero eigenvalues
-`r_b`.  Hence `l(lambda^{(b)}) <= r_b`, and
-`H(overline{lambda^{(b)}}) <= log_2 l(lambda^{(b)}) <= log_2 r_b`.
-Summing over `b` with weights `theta_b` gives
-`E^theta(t) <= sum_b theta_b log_2 r_b = E_theta(t)`.  CVZ Theorem 3.24
-(`E^theta >= E_theta` for all `theta in P(B)`) closes the chain.
+**Proof of (2).**  For pairwise noncrossing `theta`, the relevant
+isotypic projections commute (CVZ Lemma 3.2); each individual factor is
+nonzero, so `Tr(P_lambda^{V_b} rho_b(t)^{otimes N})>0`.  By the Schur–Weyl
+character identity this trace equals `s_lambda` evaluated at the eigenvalues
+of `rho_b(t)`, which vanishes if `ell(lambda)>r_b`.  Thus
+`ell(lambda^{(b)})<=r_b`, each entropy is `<=log_2 r_b`, and
+`E^theta(t)<=sum_b theta_b log_2 r_b`; CVZ Theorem 3.24 (`E^theta>=E_theta`)
+gives equality.  Matched `B` gives equality for `T,S`.  ∎
 
-*(iii) Comparison.*  Matched `B` gives `r_b(T)=r_b(S)` for every `b`, so all
-four quantities agree.  ∎
-
-**Remarks.**
-- No assumption on `theta`'s support is used: the proof covers crossing
-  supports (e.g. for `n=4`, `theta` uniform on the three two-two cuts, whose
-  exact value on `(T1_1,T2_1)` is `(1/3)(log_2 8 + log_2 8 + log_2 4) = 8/3`,
-  equal on both).
-- For non-`P_s` (in particular crossing) `theta`, `F^theta` is not known to
-  be additive/multiplicative (CVZ Theorem 3.5 only gives subadditivity and
-  submultiplicativity for noncrossing `theta`), so `F^theta` is generally not
-  a spectral point (Botero et al. Theorem 3.14: lower quantum functionals are
-  not spectral points for non-singleton `theta`).  Theorem 1 says that even
-  as monotone obstructions they are blind on matched-flat pairs.
-- Sharpness: flatness cannot be dropped; see Theorem 4.
+**Refuted unqualified version (preserved honestly).**  For crossing
+non-laminar `theta`, the factors of `Q=prod_b P_{lambda^{(b)}}^{V_b}` do not
+commute; the step `Q_{b^c}>=0` and `Tr(P_lambda rho_b^{otimes N})>0` is
+invalid.  Explicit counterexample: `T=<2>_4=U_2^4` (all seven cuts flat
+rank 2, balanced), `theta=(1/2,1/2)` on `AB|CD,BC|AD`; the ordered product
+`P^{AB}_{(2,1,1)}P^{BC}_{(2,2)}T^{otimes 4}` is nonzero (support
+`16→36→384`, norm² `1/4`), while the reverse order is zero, so
+`E^theta(T)>=(1/2)(3/2)+(1/2)(1)=5/4>1=sum_b theta_b log_2 r_b`.  Hence the
+all-`theta` upper value formula is **false**; crossing upper functionals are
+order-dependent and not spectral points (CVZ Remark 3.4; BCFLN Claim D.3 /
+Remark D.4).  The all-`theta` scans in `core.py` evaluate only the rank sum
+`M^theta=sum theta_b log_2 r_b`, not `E^theta` for crossing `theta`.
 
 ---
 
@@ -209,17 +193,19 @@ Define `K` recursively on finite party sets:
    quantum functional at `theta = delta_b`, equivalently the 2-party matrix
    rank of the grouped flattening; includes the gauge points
    `zeta_{(i)} = rank(flatten_i)`);
-2. every CVZ quantum functional `F_theta`, `theta in P_s(B)`;
+2. every CVZ **lower** quantum functional `F_theta` for all `theta in P(B)`;
 3. `eta o pi` for any grouping `pi` (a surjection of the party set onto
    blocks; `T_pi` the grouped tensor) and `eta in K` on the grouped system;
 4. adjoined with citations: all Strassen support functionals
-   `zeta^theta` over `C` (equal to `F_theta` for all tensors and all `theta`
-   by Sakabe–Doğan–Walter Theorem I.1), and the admissible laminar spectral
-   points of Botero et al. on `T_lq` (which equal the laminar quantum
-   functionals there by Botero et al. Definition 4.1 / Proposition 4.2).
+   `zeta^theta` over `C` for singleton leg weightings `theta in P([k])`
+   (equal to `F_theta` there by Sakabe–Doğan–Walter Theorem I.1; SDW is not
+   asserted for general bipartition distributions), and the admissible laminar
+   spectral points of Botero et al. on `T_lq`.  Crossing/non-laminar upper
+   quantum functionals are excluded (not spectral).
 
 **Proof of blindness on matched ACF pairs.**
-- (1),(2): Theorem 1.
+- (1),(2): Theorem 1 (lower all theta; upper for laminar/noncrossing or
+  maximal-rank flat cuts).
 - (3): grouping is a semiring homomorphism on `T` (additivity up to null
   summands, exact multiplicativity, `Delta(r) -> Delta(r)`), and the
   flattening matrix of `T_pi` across a cut of the grouped parties is, up to
@@ -230,8 +216,9 @@ Define `K` recursively on finite party sets:
   Exact grouped-profile checks: `m=1,2,3` with grouping
   `{A_1,A_2}, {B}, {C}, {D_*}` give grouped dims `[32,4,2]`, `[64,4,2,2]`,
   `[128,4,2,2,2]`, all grouped cuts flat and matched (`grouping_points_blind_on_lifted_family`).
-- (4): support functionals over `C` coincide with `F_theta` for all tensors
-  (SDW Theorem I.1), already covered by Theorem 1.  Flat tensors lie in
+- (4): singleton support functionals over `C` coincide with `F_theta`
+  (SDW Theorem I.1, scoped to singleton leg weightings), already covered by
+  the lower functional statement.  Flat tensors lie in
   `T_lq` directly: Theorem 1 gives `E^theta = E_theta` for every laminar
   `theta`, i.e. Botero's Definition 4.1; laminar spectral points agree with
   laminar quantum functionals on `T_lq`, so they equal `sum_b theta_b log_2 r_b`
@@ -553,20 +540,21 @@ Used and fetched in this lane:
   `round17_fourparty`/`round17_fourparty_audit` (`T1_m/T2_m`, `T_lq`),
   `round17_spectral`, `round17_cw`, `round17_isospectral`.
 
-**Novelty assessment (modest).**  Not new: CVZ axioms/quantum functionals,
-the balanced-tripartite CVZ blindness, the `(Delta_4,M_2)` `omega>2`
-equivalence, the `(Y_3,U_3)` reduction, `T1_m/T2_m` structural matching and
-ranks, the OA/AME construction, ALP's abstract existence of non-quantum
-points for `d>=4`.  New or sharpened in this lane: (i) the general
-**all-`theta` flat-blindness theorem** including crossing/non-singleton
-weightings and upper quantum functionals; (ii) the **recursive
-constructive-class blindness** (groupings, cut ranks/gauge, support,
-laminar points); (iii) the **exact ratio identity** for the lifted connected
-family with the two-sided bound `4^{a_xi} <= eta_xi(M_2) <= 2^{omega a_xi}`
-and the resulting `omega=2 =>` total-blindness statement, plus exact
-`R~_n(T2_m)`; (iv) the sharp **flatness phase boundary** linking `D_2/U_2`
-(non-flat, separated) and matched-flat pairs (blind); (v) exact certificates
-and the bounded negative diagonal-family scan.
+**Novelty assessment (modest; corrected after audit).**  Not new: CVZ
+axioms/quantum functionals, balanced-tripartite CVZ blindness, the
+`(Delta_4,M_2)` `omega>2` equivalence, the `(Y_3,U_3)` reduction, `T1_m/T2_m`
+structural matching and ranks, the OA/AME construction, ALP's abstract
+existence of non-quantum points for `d>=4`.  New or sharpened in this lane
+after repair: (i) the **scoped flat quantum evaluation** (lower E_theta all
+theta; upper laminar/noncrossing; maximal-rank all theta via spectral_adv2),
+together with the preserved refutation of the unqualified crossing-upper
+formula; (ii) the **recursive constructive-class blindness** (groupings, cut
+ranks/gauge, lower quantum, singleton support, laminar points; crossing upper
+excluded); (iii) the **exact ratio identity** for the lifted connected family
+with two-sided bound `4^{a_xi} <= eta_xi(M_2) <= 2^{omega a_xi}` and
+`omega=2 =>` total blindness, plus exact `R~_n(T2_m)`; (iv) the sharp
+**flatness phase boundary** linking `D_2/U_2` (non-flat, separated) and
+matched-flat pairs; (v) exact certificates and bounded negative diagonal scan.
 
 ---
 
@@ -585,3 +573,16 @@ strings/ints only) and `manifest.json` with matching SHA-256 hashes of
 manifest hashes, determinism (rebuilt hash), claim ledger shape, all finite
 checks, exact structural and functional values, and the absence of floats,
 randomness, wall-clock and sibling imports.
+
+## 10. Post-audit repair (R17W3AUD, commit 12af771)
+
+The independent Wave-3 audit refuted the original R17BALADV-01 upper-crossing
+claim via the exact U_2^4 witness (also R17SPEC2-03) and recorded D1–D7.  This
+lane now states the scoped theorem (lower all theta; upper laminar/noncrossing;
+maximal-rank all theta via spectral_adv2), preserves the refutation as claim
+R17BALADV-12, excludes crossing upper functionals from K (claim R17BALADV-02),
+scopes SDW support functionals to singleton leg weightings, labels all-theta
+scans as rank-sum M^theta certificates only, adds manifest claim_count=12, and
+updates the open ledger.  No unconditional balanced geometric-price separation
+is claimed; omega>2, R~(U_3)>3, crossing-upper classification and exotic
+spectral points remain open.

@@ -1,0 +1,5214 @@
+{
+  "bipartite_nogo": {
+    "criterion": "bipartite balanced <=> coefficient matrix M satisfies M M^T = c I (c = ||M||^2/2 > 0) <=> M is a nonzero scalar times an orthogonal matrix",
+    "d2_d3_checks": {
+      "delta_bipartite_d2": {
+        "balanced": true,
+        "flat_spectrum": "1/2 with multiplicity 2",
+        "single_cut_charpoly": {
+          "0": [
+            "1",
+            "-1",
+            "1/4"
+          ],
+          "1": [
+            "1",
+            "-1",
+            "1/4"
+          ]
+        }
+      },
+      "delta_bipartite_d3": {
+        "balanced": true,
+        "flat_spectrum": "1/3 with multiplicity 3",
+        "single_cut_charpoly": {
+          "0": [
+            "1",
+            "-1",
+            "1/3",
+            "-1/27"
+          ],
+          "1": [
+            "1",
+            "-1",
+            "1/3",
+            "-1/27"
+          ]
+        }
+      }
+    },
+    "generic_2x2_not_balanced": true,
+    "scaled_orthogonal_2x2_balanced": true
+  },
+  "check_count": 38,
+  "check_failures": 0,
+  "checks": [
+    {
+      "detail": "A_3, Delta_3, U_3 share identical complete labelled bipartition profiles",
+      "name": "profile_3qutrit_class",
+      "passed": true
+    },
+    {
+      "detail": "Delta_4 and M_2 share identical complete labelled bipartition profiles",
+      "name": "profile_4format_class",
+      "passed": true
+    },
+    {
+      "detail": "balanced flags for Delta_2, Delta_3, U_3, A_3, Delta_4, M_2; W_3 unbalanced",
+      "name": "balance_flags",
+      "passed": true
+    },
+    {
+      "detail": "10 exact partial-trace covariance checks",
+      "name": "covariance_identities",
+      "passed": true
+    },
+    {
+      "detail": "rational orthogonal filters preserve B(T) exactly",
+      "name": "unitary_invariance",
+      "passed": true
+    },
+    {
+      "detail": "diag(1,2,3) filter changes B(Delta_3)",
+      "name": "non_unitary_filter_changes_profile",
+      "passed": true
+    },
+    {
+      "detail": "explicit GL filter and inverse recover the tensor",
+      "name": "gl_filter_inverse",
+      "passed": true
+    },
+    {
+      "detail": "GL-equivalent tensors have different B but equal spectral-point values",
+      "name": "gl_prices_equal_spectra_differ",
+      "passed": true
+    },
+    {
+      "detail": "A_3 rank 5, Delta_3 rank 3, M_2 rank >= 5",
+      "name": "rank_bounds",
+      "passed": true
+    },
+    {
+      "detail": "Delta_d bipartite balanced for d=2,3",
+      "name": "bipartite_d2_d3",
+      "passed": true
+    },
+    {
+      "detail": "M M^T scalar I criterion for bipartite balance",
+      "name": "bipartite_criterion",
+      "passed": true
+    },
+    {
+      "detail": "12 exact hyperdeterminant scaling checks",
+      "name": "hyperdet_scaling_law",
+      "passed": true
+    },
+    {
+      "detail": "GHZ balanced, W unbalanced",
+      "name": "ghz_w_balance",
+      "passed": true
+    },
+    {
+      "detail": "rational local-unitary rotations of GHZ stay balanced with same hyperdeterminant",
+      "name": "lu_samples",
+      "passed": true
+    },
+    {
+      "detail": "Acin normal-form balance equations force GHZ",
+      "name": "acin_balance_proof",
+      "passed": true
+    },
+    {
+      "detail": "Delta_3, U_3, A_3 complete profiles identical",
+      "name": "three_qutrit_profiles_identical",
+      "passed": true
+    },
+    {
+      "detail": "A_3 exact rank 5: 5-term decomposition + no-rank-one slice-space lemma",
+      "name": "A3_rank_5",
+      "passed": true
+    },
+    {
+      "detail": "4 <= R(U_3) <= 6",
+      "name": "U3_rank_bounds",
+      "passed": true
+    },
+    {
+      "detail": "M_2 party-A slice space is diag(Lambda,Lambda); even ranks only",
+      "name": "M2_slice_block",
+      "passed": true
+    },
+    {
+      "detail": "all balanced formats have dimension-maximum quantum functional value",
+      "name": "qf_pinned",
+      "passed": true
+    },
+    {
+      "detail": "A_3 oblique; support functional equals 3 for all theta",
+      "name": "A3_support_oblique",
+      "passed": true
+    },
+    {
+      "detail": "diag(t,1) filters of GHZ give rank-2 marginals with exact formula; limit p -> 1",
+      "name": "ghz_boundary_profiles",
+      "passed": true
+    },
+    {
+      "detail": "pure product profile attained only in the closure",
+      "name": "product_profile_boundary",
+      "passed": true
+    },
+    {
+      "detail": "Delta_3 boundary family exact profiles",
+      "name": "delta3_boundary",
+      "passed": true
+    },
+    {
+      "detail": "explicit restriction Delta_2 <= Delta_3",
+      "name": "delta2_le_delta3",
+      "passed": true
+    },
+    {
+      "detail": "asymmetric non-unitary filter changes the A_3 profile",
+      "name": "A3_asymmetric_filter",
+      "passed": true
+    },
+    {
+      "detail": "explicit rational restriction P_4 <= U_4",
+      "name": "P4_le_U4",
+      "passed": true
+    },
+    {
+      "detail": "P'_4 balanced in Q(sqrt(2),sqrt(3)); diagonal scaling from P_4",
+      "name": "P4_prime_balanced",
+      "passed": true
+    },
+    {
+      "detail": "minrank(P_4)=3 exact",
+      "name": "minrank_P4",
+      "passed": true
+    },
+    {
+      "detail": "n=2 pencil determinant has a root over C",
+      "name": "pencil_root",
+      "passed": true
+    },
+    {
+      "detail": "M_2 all party flattening ranks 4",
+      "name": "M2_flattening_ranks",
+      "passed": true
+    },
+    {
+      "detail": "M_2 rank >= 5",
+      "name": "M2_rank_ge5",
+      "passed": true
+    },
+    {
+      "detail": "Q(M_2) <= 3",
+      "name": "M2_subrank_le3",
+      "passed": true
+    },
+    {
+      "detail": "common diag(1,2,3) filter breaks matching: A_3 stays balanced/invariant, Delta_3 unbalanced",
+      "name": "common_filter_breaks_matching",
+      "passed": true
+    },
+    {
+      "detail": "common rational orthogonal filter preserves profiles and balance",
+      "name": "common_unitary_preserves",
+      "passed": true
+    },
+    {
+      "detail": "64 four-qubit graph states: 18 profile groups = 18 LC orbits",
+      "name": "graph_state_lc_profiles",
+      "passed": true
+    },
+    {
+      "detail": "graph state balanced iff no isolated vertex (41 of 64)",
+      "name": "graph_state_balance",
+      "passed": true
+    },
+    {
+      "detail": "GHZ_4 (star) and cluster (path P4) exact profiles differ",
+      "name": "star_path_differs",
+      "passed": true
+    }
+  ],
+  "definitions": {
+    "M_region": "M(T) = closure{ B((A_1 (x) ... (x) A_n)T) : A_i in GL(V_i) }",
+    "balanced": "nonzero T is balanced iff rho_i(T) = I_{d_i}/d_i for every party i; equivalently the trace-free one-party moment map mu(T) = (Tr_{i^c}|T><T| - (||T||^2/d_i) I)_{i=1}^n vanishes",
+    "geometric_price": "P_X(T;x) = W(X,S) log_2 F_S(T) with geometry length W(X,S) and spectral point F_S on the placed party set",
+    "moment_polytope": "Delta(T) = Delta(closure(GL.T)) = {spec(mu(S)) : S in closure(GL.T) \\ {0}} (arXiv:2503.22633v1 Def 1.1)",
+    "spectral_point": "nonnegative, 1-normalised, restriction-monotone, multiplicative, direct-sum additive map; CVZ/Strassen",
+    "tensor_profile_B": "B(T) = (Spec rho_A(T))_{empty != A proper subset [n]} encoded exactly by the monic rational characteristic polynomial of rho_A(T) for every labelled cut A (with dimensions and zero multiplicities)"
+  },
+  "evidence_conventions": {
+    "bounded_computation": "finite exact checks support, never replace, proofs; caps declared in parameters",
+    "conditional_status": "omega is symbolic; the claimed unverified omega >= 9/4 of Round-16 sources is not used; moment-polytope separation p_4 not in Delta(M_2) is independently reconstructed conditional on cited GIT/pencil lemmas",
+    "exact_arithmetic": "integers, fractions.Fraction, Q(sqrt(2),sqrt(3)), sparse polynomials over Q; no floating point",
+    "field_scope": "GIT/Kempf-Ness statements over C; exact tensor certificates over Q; P'_4 in Q(sqrt(2),sqrt(3))",
+    "no_floating_point": true
+  },
+  "filtering_identity": {
+    "all_covariance_identities_hold": true,
+    "covariance_identity_checks": [
+      {
+        "cut": "0",
+        "identity_holds": true,
+        "lhs": [
+          [
+            "4",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "4",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "36"
+          ]
+        ],
+        "rhs": [
+          [
+            "4",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "4",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "36"
+          ]
+        ]
+      },
+      {
+        "cut": "0,1",
+        "identity_holds": true,
+        "lhs": [
+          [
+            "4",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "4",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "36"
+          ]
+        ],
+        "rhs": [
+          [
+            "4",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "4",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "36"
+          ]
+        ]
+      },
+      {
+        "cut": "1,2",
+        "identity_holds": true,
+        "lhs": [
+          [
+            "4",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "4",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "36"
+          ]
+        ],
+        "rhs": [
+          [
+            "4",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "4",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "36"
+          ]
+        ]
+      },
+      {
+        "cut": "0",
+        "identity_holds": true,
+        "lhs": [
+          [
+            "16",
+            "2",
+            "-8"
+          ],
+          [
+            "2",
+            "17",
+            "10"
+          ],
+          [
+            "-8",
+            "10",
+            "12"
+          ]
+        ],
+        "rhs": [
+          [
+            "16",
+            "2",
+            "-8"
+          ],
+          [
+            "2",
+            "17",
+            "10"
+          ],
+          [
+            "-8",
+            "10",
+            "12"
+          ]
+        ]
+      },
+      {
+        "cut": "1",
+        "identity_holds": true,
+        "lhs": [
+          [
+            "6",
+            "7",
+            "-5"
+          ],
+          [
+            "7",
+            "20",
+            "5"
+          ],
+          [
+            "-5",
+            "5",
+            "19"
+          ]
+        ],
+        "rhs": [
+          [
+            "6",
+            "7",
+            "-5"
+          ],
+          [
+            "7",
+            "20",
+            "5"
+          ],
+          [
+            "-5",
+            "5",
+            "19"
+          ]
+        ]
+      },
+      {
+        "cut": "0,1",
+        "identity_holds": true,
+        "lhs": [
+          [
+            "2",
+            "0",
+            "-5",
+            "2",
+            "5",
+            "0",
+            "0",
+            "3",
+            "3"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "-5",
+            "0",
+            "14",
+            "-6",
+            "-14",
+            "0",
+            "-1",
+            "-9",
+            "-8"
+          ],
+          [
+            "2",
+            "0",
+            "-6",
+            "3",
+            "6",
+            "0",
+            "1",
+            "4",
+            "3"
+          ],
+          [
+            "5",
+            "0",
+            "-14",
+            "6",
+            "14",
+            "0",
+            "1",
+            "9",
+            "8"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "-1",
+            "1",
+            "1",
+            "0",
+            "1",
+            "1",
+            "0"
+          ],
+          [
+            "3",
+            "0",
+            "-9",
+            "4",
+            "9",
+            "0",
+            "1",
+            "6",
+            "5"
+          ],
+          [
+            "3",
+            "0",
+            "-8",
+            "3",
+            "8",
+            "0",
+            "0",
+            "5",
+            "5"
+          ]
+        ],
+        "rhs": [
+          [
+            "2",
+            "0",
+            "-5",
+            "2",
+            "5",
+            "0",
+            "0",
+            "3",
+            "3"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "-5",
+            "0",
+            "14",
+            "-6",
+            "-14",
+            "0",
+            "-1",
+            "-9",
+            "-8"
+          ],
+          [
+            "2",
+            "0",
+            "-6",
+            "3",
+            "6",
+            "0",
+            "1",
+            "4",
+            "3"
+          ],
+          [
+            "5",
+            "0",
+            "-14",
+            "6",
+            "14",
+            "0",
+            "1",
+            "9",
+            "8"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "-1",
+            "1",
+            "1",
+            "0",
+            "1",
+            "1",
+            "0"
+          ],
+          [
+            "3",
+            "0",
+            "-9",
+            "4",
+            "9",
+            "0",
+            "1",
+            "6",
+            "5"
+          ],
+          [
+            "3",
+            "0",
+            "-8",
+            "3",
+            "8",
+            "0",
+            "0",
+            "5",
+            "5"
+          ]
+        ]
+      },
+      {
+        "cut": "0,2",
+        "identity_holds": true,
+        "lhs": [
+          [
+            "10",
+            "-3",
+            "7",
+            "1",
+            "-1",
+            "1",
+            "-6",
+            "-1",
+            "-3"
+          ],
+          [
+            "-3",
+            "1",
+            "-2",
+            "0",
+            "0",
+            "0",
+            "2",
+            "0",
+            "1"
+          ],
+          [
+            "7",
+            "-2",
+            "5",
+            "1",
+            "-1",
+            "1",
+            "-4",
+            "-1",
+            "-2"
+          ],
+          [
+            "1",
+            "0",
+            "1",
+            "10",
+            "-4",
+            "7",
+            "6",
+            "-4",
+            "3"
+          ],
+          [
+            "-1",
+            "0",
+            "-1",
+            "-4",
+            "2",
+            "-3",
+            "-2",
+            "2",
+            "-1"
+          ],
+          [
+            "1",
+            "0",
+            "1",
+            "7",
+            "-3",
+            "5",
+            "4",
+            "-3",
+            "2"
+          ],
+          [
+            "-6",
+            "2",
+            "-4",
+            "6",
+            "-2",
+            "4",
+            "8",
+            "-2",
+            "4"
+          ],
+          [
+            "-1",
+            "0",
+            "-1",
+            "-4",
+            "2",
+            "-3",
+            "-2",
+            "2",
+            "-1"
+          ],
+          [
+            "-3",
+            "1",
+            "-2",
+            "3",
+            "-1",
+            "2",
+            "4",
+            "-1",
+            "2"
+          ]
+        ],
+        "rhs": [
+          [
+            "10",
+            "-3",
+            "7",
+            "1",
+            "-1",
+            "1",
+            "-6",
+            "-1",
+            "-3"
+          ],
+          [
+            "-3",
+            "1",
+            "-2",
+            "0",
+            "0",
+            "0",
+            "2",
+            "0",
+            "1"
+          ],
+          [
+            "7",
+            "-2",
+            "5",
+            "1",
+            "-1",
+            "1",
+            "-4",
+            "-1",
+            "-2"
+          ],
+          [
+            "1",
+            "0",
+            "1",
+            "10",
+            "-4",
+            "7",
+            "6",
+            "-4",
+            "3"
+          ],
+          [
+            "-1",
+            "0",
+            "-1",
+            "-4",
+            "2",
+            "-3",
+            "-2",
+            "2",
+            "-1"
+          ],
+          [
+            "1",
+            "0",
+            "1",
+            "7",
+            "-3",
+            "5",
+            "4",
+            "-3",
+            "2"
+          ],
+          [
+            "-6",
+            "2",
+            "-4",
+            "6",
+            "-2",
+            "4",
+            "8",
+            "-2",
+            "4"
+          ],
+          [
+            "-1",
+            "0",
+            "-1",
+            "-4",
+            "2",
+            "-3",
+            "-2",
+            "2",
+            "-1"
+          ],
+          [
+            "-3",
+            "1",
+            "-2",
+            "3",
+            "-1",
+            "2",
+            "4",
+            "-1",
+            "2"
+          ]
+        ]
+      },
+      {
+        "cut": "0",
+        "identity_holds": true,
+        "lhs": [
+          [
+            "5",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "10",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "5",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "10"
+          ]
+        ],
+        "rhs": [
+          [
+            "5",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "10",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "5",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "10"
+          ]
+        ]
+      },
+      {
+        "cut": "1",
+        "identity_holds": true,
+        "lhs": [
+          [
+            "2",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "8",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "2",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "18"
+          ]
+        ],
+        "rhs": [
+          [
+            "2",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "8",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "2",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "18"
+          ]
+        ]
+      },
+      {
+        "cut": "0,1",
+        "identity_holds": true,
+        "lhs": [
+          [
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "4",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "6",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "6",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "9",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "4",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "6"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "6",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "9"
+          ]
+        ],
+        "rhs": [
+          [
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "4",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "6",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "6",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "9",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "4",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "6"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "6",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "9"
+          ]
+        ]
+      }
+    ],
+    "non_unitary_filter_changes_profile": {
+      "filtered_balanced": false,
+      "filtered_single_charpoly": [
+        "1",
+        "-1",
+        "47449/630436",
+        "-5832/62570773"
+      ],
+      "original_single_charpoly": [
+        "1",
+        "-1",
+        "1/3",
+        "-1/27"
+      ],
+      "profiles_equal": false
+    },
+    "unitary_invariance_checks": [
+      {
+        "equal_profiles": true,
+        "name": "ghz3",
+        "scaling_preserved_up_to_scalar": true
+      },
+      {
+        "equal_profiles": true,
+        "name": "antisym3",
+        "scaling_preserved_up_to_scalar": true
+      },
+      {
+        "equal_profiles": true,
+        "name": "delta3",
+        "scaling_preserved_up_to_scalar": true
+      }
+    ]
+  },
+  "gl_orbit_prices": {
+    "GL_filter_and_inverse_recover": true,
+    "monotone_rank_consequence": "different exact ranks imply the tensors are not mutually local-GL equivalent, and the higher-rank tensor is not a restriction of the lower-rank tensor (rank monotonicity)",
+    "profiles_not_equal_but_price_equal": true,
+    "rank_bounds": {
+      "A_3_certificate": "5-term integral decomposition; lower bound >=5 from slice-space rank-one-span obstruction",
+      "A_3_exact_rank": 5,
+      "Delta_3_certificate": "3 rank-one terms + flattening rank 3",
+      "Delta_3_exact_rank": 3,
+      "M_2_certificate": "party-A slice space is {diag(Lambda,Lambda)}: even ranks only, no rank-one slice; flattening rank 4",
+      "M_2_rank_lower_bound": 5,
+      "U_3_certificate": "6 explicit rank-one terms; slice-space has no rank-one matrix so rank >=4",
+      "U_3_rank_bounds": [
+        4,
+        6
+      ]
+    }
+  },
+  "graph_states_4q": {
+    "balanced_graph_count": 41,
+    "balanced_iff_no_isolated_vertex_check": true,
+    "conclusion": "bounded n=4,d=2 check: the 64 four-qubit graph states form 18 local-Clifford orbits, and the complete labelled cut-rank/spectral profile determines the LC orbit; no matched-spectrum non-LU graph-state pair at n=4,d=2",
+    "graph_count": 64,
+    "lc_orbit_count": 18,
+    "path_balanced": true,
+    "path_mask": 41,
+    "path_profile": {
+      "0": {
+        "charpoly": [
+          "1",
+          "-1",
+          "1/4"
+        ],
+        "dim": 2,
+        "rank": 2,
+        "trace": "1",
+        "zero_multiplicity": 0
+      },
+      "0,1": {
+        "charpoly": [
+          "1",
+          "-1",
+          "1/4",
+          "0",
+          "0"
+        ],
+        "dim": 4,
+        "rank": 2,
+        "trace": "1",
+        "zero_multiplicity": 2
+      },
+      "0,1,2": {
+        "charpoly": [
+          "1",
+          "-1",
+          "1/4",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "dim": 8,
+        "rank": 2,
+        "trace": "1",
+        "zero_multiplicity": 6
+      },
+      "0,1,3": {
+        "charpoly": [
+          "1",
+          "-1",
+          "1/4",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "dim": 8,
+        "rank": 2,
+        "trace": "1",
+        "zero_multiplicity": 6
+      },
+      "0,2": {
+        "charpoly": [
+          "1",
+          "-1",
+          "3/8",
+          "-1/16",
+          "1/256"
+        ],
+        "dim": 4,
+        "rank": 4,
+        "trace": "1",
+        "zero_multiplicity": 0
+      },
+      "0,2,3": {
+        "charpoly": [
+          "1",
+          "-1",
+          "1/4",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "dim": 8,
+        "rank": 2,
+        "trace": "1",
+        "zero_multiplicity": 6
+      },
+      "0,3": {
+        "charpoly": [
+          "1",
+          "-1",
+          "3/8",
+          "-1/16",
+          "1/256"
+        ],
+        "dim": 4,
+        "rank": 4,
+        "trace": "1",
+        "zero_multiplicity": 0
+      },
+      "1": {
+        "charpoly": [
+          "1",
+          "-1",
+          "1/4"
+        ],
+        "dim": 2,
+        "rank": 2,
+        "trace": "1",
+        "zero_multiplicity": 0
+      },
+      "1,2": {
+        "charpoly": [
+          "1",
+          "-1",
+          "3/8",
+          "-1/16",
+          "1/256"
+        ],
+        "dim": 4,
+        "rank": 4,
+        "trace": "1",
+        "zero_multiplicity": 0
+      },
+      "1,2,3": {
+        "charpoly": [
+          "1",
+          "-1",
+          "1/4",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "dim": 8,
+        "rank": 2,
+        "trace": "1",
+        "zero_multiplicity": 6
+      },
+      "1,3": {
+        "charpoly": [
+          "1",
+          "-1",
+          "3/8",
+          "-1/16",
+          "1/256"
+        ],
+        "dim": 4,
+        "rank": 4,
+        "trace": "1",
+        "zero_multiplicity": 0
+      },
+      "2": {
+        "charpoly": [
+          "1",
+          "-1",
+          "1/4"
+        ],
+        "dim": 2,
+        "rank": 2,
+        "trace": "1",
+        "zero_multiplicity": 0
+      },
+      "2,3": {
+        "charpoly": [
+          "1",
+          "-1",
+          "1/4",
+          "0",
+          "0"
+        ],
+        "dim": 4,
+        "rank": 2,
+        "trace": "1",
+        "zero_multiplicity": 2
+      },
+      "3": {
+        "charpoly": [
+          "1",
+          "-1",
+          "1/4"
+        ],
+        "dim": 2,
+        "rank": 2,
+        "trace": "1",
+        "zero_multiplicity": 0
+      }
+    },
+    "profile_group_count": 18,
+    "profile_groups_equal_lc_orbits": true,
+    "star_balanced": true,
+    "star_mask": 7,
+    "star_path_profiles_differ": true,
+    "star_profile": {
+      "0": {
+        "charpoly": [
+          "1",
+          "-1",
+          "1/4"
+        ],
+        "dim": 2,
+        "rank": 2,
+        "trace": "1",
+        "zero_multiplicity": 0
+      },
+      "0,1": {
+        "charpoly": [
+          "1",
+          "-1",
+          "1/4",
+          "0",
+          "0"
+        ],
+        "dim": 4,
+        "rank": 2,
+        "trace": "1",
+        "zero_multiplicity": 2
+      },
+      "0,1,2": {
+        "charpoly": [
+          "1",
+          "-1",
+          "1/4",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "dim": 8,
+        "rank": 2,
+        "trace": "1",
+        "zero_multiplicity": 6
+      },
+      "0,1,3": {
+        "charpoly": [
+          "1",
+          "-1",
+          "1/4",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "dim": 8,
+        "rank": 2,
+        "trace": "1",
+        "zero_multiplicity": 6
+      },
+      "0,2": {
+        "charpoly": [
+          "1",
+          "-1",
+          "1/4",
+          "0",
+          "0"
+        ],
+        "dim": 4,
+        "rank": 2,
+        "trace": "1",
+        "zero_multiplicity": 2
+      },
+      "0,2,3": {
+        "charpoly": [
+          "1",
+          "-1",
+          "1/4",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "dim": 8,
+        "rank": 2,
+        "trace": "1",
+        "zero_multiplicity": 6
+      },
+      "0,3": {
+        "charpoly": [
+          "1",
+          "-1",
+          "1/4",
+          "0",
+          "0"
+        ],
+        "dim": 4,
+        "rank": 2,
+        "trace": "1",
+        "zero_multiplicity": 2
+      },
+      "1": {
+        "charpoly": [
+          "1",
+          "-1",
+          "1/4"
+        ],
+        "dim": 2,
+        "rank": 2,
+        "trace": "1",
+        "zero_multiplicity": 0
+      },
+      "1,2": {
+        "charpoly": [
+          "1",
+          "-1",
+          "1/4",
+          "0",
+          "0"
+        ],
+        "dim": 4,
+        "rank": 2,
+        "trace": "1",
+        "zero_multiplicity": 2
+      },
+      "1,2,3": {
+        "charpoly": [
+          "1",
+          "-1",
+          "1/4",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "dim": 8,
+        "rank": 2,
+        "trace": "1",
+        "zero_multiplicity": 6
+      },
+      "1,3": {
+        "charpoly": [
+          "1",
+          "-1",
+          "1/4",
+          "0",
+          "0"
+        ],
+        "dim": 4,
+        "rank": 2,
+        "trace": "1",
+        "zero_multiplicity": 2
+      },
+      "2": {
+        "charpoly": [
+          "1",
+          "-1",
+          "1/4"
+        ],
+        "dim": 2,
+        "rank": 2,
+        "trace": "1",
+        "zero_multiplicity": 0
+      },
+      "2,3": {
+        "charpoly": [
+          "1",
+          "-1",
+          "1/4",
+          "0",
+          "0"
+        ],
+        "dim": 4,
+        "rank": 2,
+        "trace": "1",
+        "zero_multiplicity": 2
+      },
+      "3": {
+        "charpoly": [
+          "1",
+          "-1",
+          "1/4"
+        ],
+        "dim": 2,
+        "rank": 2,
+        "trace": "1",
+        "zero_multiplicity": 0
+      }
+    }
+  },
+  "lane": "round17_balanced",
+  "m_region": {
+    "A3_filtered_balanced": false,
+    "A3_filtered_profile_differs": true,
+    "A3_filtered_rank": 3,
+    "delta3_boundary_ok": true,
+    "delta3_boundary_profiles": [
+      {
+        "balanced": false,
+        "formula_matches": true,
+        "rank": 3,
+        "single_charpoly": [
+          "1",
+          "-1",
+          "43/1452",
+          "-8/35937"
+        ],
+        "t": 2
+      },
+      {
+        "balanced": false,
+        "formula_matches": true,
+        "rank": 3,
+        "single_charpoly": [
+          "1",
+          "-1",
+          "1459/534361",
+          "-729/390617891"
+        ],
+        "t": 3
+      }
+    ],
+    "ghz_boundary_all_rank2": true,
+    "ghz_boundary_formula_ok": true,
+    "ghz_boundary_profiles": [
+      {
+        "balanced": false,
+        "eigenvalues": [
+          "64/65",
+          "1/65"
+        ],
+        "formula_matches": true,
+        "limit_p_minus_1_identity": true,
+        "profile_single_charpoly": [
+          "1",
+          "-1",
+          "64/4225"
+        ],
+        "rank": 2,
+        "strictly_positive_eigenvalues": true,
+        "t": 2
+      },
+      {
+        "balanced": false,
+        "eigenvalues": [
+          "729/730",
+          "1/730"
+        ],
+        "formula_matches": true,
+        "limit_p_minus_1_identity": true,
+        "profile_single_charpoly": [
+          "1",
+          "-1",
+          "729/532900"
+        ],
+        "rank": 2,
+        "strictly_positive_eigenvalues": true,
+        "t": 3
+      },
+      {
+        "balanced": false,
+        "eigenvalues": [
+          "15625/15626",
+          "1/15626"
+        ],
+        "formula_matches": true,
+        "limit_p_minus_1_identity": true,
+        "profile_single_charpoly": [
+          "1",
+          "-1",
+          "15625/244171876"
+        ],
+        "rank": 2,
+        "strictly_positive_eigenvalues": true,
+        "t": 5
+      }
+    ],
+    "product_profile_charpoly": [
+      "1",
+      "-1",
+      "0"
+    ],
+    "product_profile_in_M_ghz_not_in_orbit": "rank-1 pure profile is the t -> infinity limit of diag(t,1) filters (formula exact: 1 - t^6/(t^6+1) = 1/(t^6+1)); every finite filter of GHZ has flattening rank 2 hence rank-2 single-party marginals",
+    "product_profile_rank": 1,
+    "properties": {
+      "GL_invariant": "M((x) g_i T) = M(T) for every g in GL",
+      "closure_vs_orbit": "B(GL.T) need not be closed; M(T) is its closure. Boundary profiles come from unstable degenerations and are generally not attained in GL.T",
+      "compact": true,
+      "definition": "M(T) = closure{ B((A_1 (x) ... (x) A_n) T) : A_i in GL(V_i) } in the compact space of complete labelled profiles",
+      "degeneration_monotone": "S in closure(GL.T) implies M(S) subset M(T); in particular S <= T or S trianglelefteq T (degeneration) implies M(S) subset M(T)",
+      "determination": "if M(T)=M(S) then E_theta(T)=E_theta(S) for all CVZ theta (lower quantum functionals), and all continuous functions sup_{g in GL} phi(B(g.T)) coincide; gauge/flattening points agree since B(T) in M(T)",
+      "equivalently": "M(T) = B(closure(GL.T) minus {0}) (image of the projective GL-orbit closure)"
+    },
+    "restriction_delta2_le_delta3": true
+  },
+  "moment_polytope_separation": {
+    "M2_slices_nonzero_positions": [
+      {
+        "i": 0,
+        "j": 0,
+        "nonzero": [
+          [
+            0,
+            0,
+            "1"
+          ],
+          [
+            1,
+            2,
+            "1"
+          ]
+        ],
+        "slice_index": 0
+      },
+      {
+        "i": 0,
+        "j": 1,
+        "nonzero": [
+          [
+            2,
+            0,
+            "1"
+          ],
+          [
+            3,
+            2,
+            "1"
+          ]
+        ],
+        "slice_index": 1
+      },
+      {
+        "i": 1,
+        "j": 0,
+        "nonzero": [
+          [
+            0,
+            1,
+            "1"
+          ],
+          [
+            1,
+            3,
+            "1"
+          ]
+        ],
+        "slice_index": 2
+      },
+      {
+        "i": 1,
+        "j": 1,
+        "nonzero": [
+          [
+            2,
+            1,
+            "1"
+          ],
+          [
+            3,
+            3,
+            "1"
+          ]
+        ],
+        "slice_index": 3
+      }
+    ],
+    "P4_le_U4": {
+      "A": [
+        [
+          "1",
+          "1",
+          "1",
+          "1"
+        ],
+        [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      ],
+      "B": [
+        [
+          "1",
+          "1",
+          "1",
+          "1"
+        ],
+        [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        [
+          "0",
+          "1",
+          "4",
+          "9"
+        ]
+      ],
+      "C": [
+        [
+          "1",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "-11/6",
+          "3",
+          "-3/2",
+          "1/3"
+        ],
+        [
+          "1",
+          "-5/2",
+          "2",
+          "-1/2"
+        ],
+        [
+          "-1/6",
+          "1/2",
+          "-1/2",
+          "1/6"
+        ]
+      ],
+      "image_equals_P4": true
+    },
+    "P4_prime_balanced": {
+      "DB": [
+        "Q23(0,0,1,0)",
+        "Q23(0,0,0,1)",
+        "Q23(0,0,1,0)"
+      ],
+      "DC": [
+        "Q23(1,0,0,0)",
+        "Q23(0,0,1/3,0)",
+        "Q23(0,0,1/3,0)",
+        "Q23(1,0,0,0)"
+      ],
+      "PA_scalar_6": true,
+      "PB_scalar_4": true,
+      "PC_scalar_3": true,
+      "balanced": true,
+      "norm_sq": "Q23(12,0,0,0)",
+      "scaled_from_P4_with_DB_DC": true
+    },
+    "conclusion": "B(U_4)=B(M_2) at the balanced representatives, but M(U_4) != M(M_2): equality of complete bipartition spectra at one balanced tensor does NOT imply equality of locally filtered spectral regions",
+    "independently_verified_ingredients": {
+      "P4_balanced_diagonal_scaling": true,
+      "P4_le_U4_explicit_rational_maps": true,
+      "minrank_P4_equals_3": true,
+      "pencil_det_quadratic_has_root_over_C": true
+    },
+    "minrank_P4": {
+      "all_sample_ranks_equal_3": true,
+      "left_block_det": "Poly({(3, 0): Fraction(1, 1)})",
+      "minrank": 3,
+      "right_block_det": "Poly({(0, 3): Fraction(1, 1)})",
+      "sample_nonzero_combination_ranks": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "slices": [
+        [
+          [
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1",
+            "0"
+          ]
+        ],
+        [
+          [
+            "0",
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "1"
+          ]
+        ]
+      ]
+    },
+    "pencil_root": {
+      "det_pencil_degree": 2,
+      "det_pencil_terms": {
+        "(0,)": "-1",
+        "(1,)": "15",
+        "(2,)": "9"
+      },
+      "note": "over C a nonconstant degree<=2 polynomial has a root; if det==0 identically, one slice already has rank<=1",
+      "quadratic_over_C_has_root": true
+    },
+    "separating_point": "p_4 = (u_2 | u_3 | u_4) = (1/2,1/2,0,0 | 1/3,1/3,1/3,0 | 1/4,1/4,1/4,1/4)",
+    "source_chain": [
+      "arXiv:2503.22633v1 Definition 1.1, Theorem 1.2: moment polytope Delta(T) = Delta(closure(GL.T))",
+      "Lemma 3.1: p_c=(u_2|u_{c-1}|u_c) in Delta(T) iff some SL-semistable tensor of shape 2x(c-1)xc is a restriction of T",
+      "Corollary 3.5: SL-semistable tensors in C^2 (x) C^3 (x) C^4 are exactly GL.P_4 (using Lemma 3.2 dense pencil orbit [Pok86], Lemma 3.3 closedness via P'_4 balanced, Lemma 3.4 boundary instability)",
+      "Lemma 3.7 / BCS97 Prop 14.47: U_4 >= P_4",
+      "Lemma 3.10: minrank(P_4) = 3",
+      "Lemma 3.11 with n=2,a=2: M_2 trianglelefteq T concise => minrank(T) <= 2 (uses n=2 case of Lemma 3.12: every 2-dim subspace of 2x2 matrices has a rank<=1 matrix)",
+      "Theorem 1.4 (n=2,c=4): p_4 in Delta(U_4) and p_4 not in Delta(M_2); hence M(U_4) != M(M_2)"
+    ]
+  },
+  "omega_equivalence": {
+    "Delta_4_rank": 4,
+    "M2_party_flattening_ranks": {
+      "0": 4,
+      "0,1": 4,
+      "0,2": 4,
+      "1": 4,
+      "1,2": 4,
+      "2": 4
+    },
+    "M2_rank_lower_bound_5": true,
+    "asymptotic_restriction_consequence": "U_4 = Delta_4 is an asymptotic restriction of M_2 (Q_tilde(M_2)=4), yet Delta(U_4) is not contained in Delta(M_2) (arXiv:2503.22633v1 Theorem 1.4/1.9); this pair is a concrete witness that asymptotic restriction does not imply moment polytope inclusion",
+    "conditional_status": "omega is kept symbolic; the unverified claimed lower bound omega >= 9/4 in Round-16 sources is NOT used. The Round-16 source Euclidean price corresponds to a particular spectral point, so its separation of Delta_4 and M_2 remains conditional/open",
+    "equivalence": "there exists a spectral point F with F(M_2) != F(Delta_4) iff 2^omega > 4 iff omega > 2; hence over the full class of spectral-point-derived geometric prices, the balanced matched-spectrum pair (Delta_4, M_2) is separated iff omega > 2",
+    "sources": [
+      "Strassen, The asymptotic spectrum of tensors, J. reine angew. Math. 384 (1988) 102-152; Relative bilinear complexity and matrix multiplication, J. reine angew. Math. 375/376 (1987) 406-443",
+      "Christandl, Vrana, Zuiddam, arXiv:1709.07851 Proposition 1.6 (Q_tilde=min, R_tilde=max)",
+      "Wigderson, Zuiddam, Asymptotic spectra: theory, applications and extensions (2025), Section 1.5 (largest point 2^omega, smallest point of MM_2 is 4)",
+      "van den Berg, Christandl, Lysikov, Nieuwboer, Walter, Zuiddam, arXiv:2503.22633v1 Theorems 1.4 and 1.9"
+    ],
+    "spectral_point_sandwich": {
+      "F_Delta4": "F(Delta_4) = 4 for every spectral point F",
+      "max_over_SP": "R_tilde(M_2) = 2^omega (Strassen 1988; Wigderson-Zuiddam survey)",
+      "min_over_SP": "Q_tilde(M_2) = Q_tilde(MM_2) = 4 (known asymptotic subrank of the matrix multiplication tensor; Strassen 1987; Wigderson-Zuiddam survey: smallest point of the asymptotic spectrum of MM_2 is 4)",
+      "quantum_functionals": "F_theta(M_2) = F_theta(Delta_4) = 4 for every CVZ quantum functional theta"
+    },
+    "subrank_argument": "any restriction Delta_4 <= M_2 with local dims 4 forces local maps invertible (flattening rank 4), so M_2 and Delta_4 would be GL-equivalent and have equal exact rank; R(M_2)>=5>4=R(Delta_4)",
+    "subrank_upper_bound_Q_M2": 3
+  },
+  "owner": "round17-balanced",
+  "parameters": {
+    "caps": {
+      "charpoly_matrix_size_max": 16,
+      "graph_state_n_max": 4,
+      "pencil_root_test_nvars": 1,
+      "signed_support_permutation_count": 6,
+      "tensor_local_dim_max": 4,
+      "tensor_party_count_max": 4
+    },
+    "exact_arithmetic": "integers, fractions.Fraction, Q(sqrt(2),sqrt(3)), sparse polynomials over Q with phase relation c^2+s^2=1; no floating point, no randomness, no wall clock",
+    "lane": "round17_balanced",
+    "note": "bounded exact computation supports proofs only; it never proves an asymptotic or all-n statement; omega is kept symbolic and no unverified claimed lower bound is assumed",
+    "owner": "round17-balanced",
+    "round": 17,
+    "wave": 1
+  },
+  "profiles_and_balance": {
+    "A3_balanced": true,
+    "U3_balanced": true,
+    "delta3_balanced": true,
+    "delta4_balanced": true,
+    "entries": {
+      "antisym_3": {
+        "balance": {
+          "balanced": true,
+          "norm_sq": "6",
+          "parties": [
+            {
+              "dim": 3,
+              "partial_trace_is_scalar_identity": true,
+              "party": 0,
+              "residual_nonzero": false,
+              "scalar": "2/3"
+            },
+            {
+              "dim": 3,
+              "partial_trace_is_scalar_identity": true,
+              "party": 1,
+              "residual_nonzero": false,
+              "scalar": "2/3"
+            },
+            {
+              "dim": 3,
+              "partial_trace_is_scalar_identity": true,
+              "party": 2,
+              "residual_nonzero": false,
+              "scalar": "2/3"
+            }
+          ]
+        },
+        "dims": [
+          3,
+          3,
+          3
+        ],
+        "party_ranks": {
+          "0": 3,
+          "1": 3,
+          "2": 3
+        },
+        "profile": {
+          "cuts": {
+            "0": {
+              "charpoly": [
+                "1",
+                "-1",
+                "1/3",
+                "-1/27"
+              ],
+              "dim": 3,
+              "rank": 3,
+              "trace": "1",
+              "zero_multiplicity": 0
+            },
+            "0,1": {
+              "charpoly": [
+                "1",
+                "-1",
+                "1/3",
+                "-1/27",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0"
+              ],
+              "dim": 9,
+              "rank": 3,
+              "trace": "1",
+              "zero_multiplicity": 6
+            },
+            "0,2": {
+              "charpoly": [
+                "1",
+                "-1",
+                "1/3",
+                "-1/27",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0"
+              ],
+              "dim": 9,
+              "rank": 3,
+              "trace": "1",
+              "zero_multiplicity": 6
+            },
+            "1": {
+              "charpoly": [
+                "1",
+                "-1",
+                "1/3",
+                "-1/27"
+              ],
+              "dim": 3,
+              "rank": 3,
+              "trace": "1",
+              "zero_multiplicity": 0
+            },
+            "1,2": {
+              "charpoly": [
+                "1",
+                "-1",
+                "1/3",
+                "-1/27",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0"
+              ],
+              "dim": 9,
+              "rank": 3,
+              "trace": "1",
+              "zero_multiplicity": 6
+            },
+            "2": {
+              "charpoly": [
+                "1",
+                "-1",
+                "1/3",
+                "-1/27"
+              ],
+              "dim": 3,
+              "rank": 3,
+              "trace": "1",
+              "zero_multiplicity": 0
+            }
+          },
+          "dims": [
+            3,
+            3,
+            3
+          ]
+        },
+        "single_cut_charpolys": {
+          "0": [
+            "1",
+            "-1",
+            "1/3",
+            "-1/27"
+          ],
+          "0,1": [
+            "1",
+            "-1",
+            "1/3",
+            "-1/27",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "0,2": [
+            "1",
+            "-1",
+            "1/3",
+            "-1/27",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "1": [
+            "1",
+            "-1",
+            "1/3",
+            "-1/27"
+          ],
+          "1,2": [
+            "1",
+            "-1",
+            "1/3",
+            "-1/27",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "2": [
+            "1",
+            "-1",
+            "1/3",
+            "-1/27"
+          ]
+        }
+      },
+      "delta_3": {
+        "balance": {
+          "balanced": true,
+          "norm_sq": "3",
+          "parties": [
+            {
+              "dim": 3,
+              "partial_trace_is_scalar_identity": true,
+              "party": 0,
+              "residual_nonzero": false,
+              "scalar": "1/3"
+            },
+            {
+              "dim": 3,
+              "partial_trace_is_scalar_identity": true,
+              "party": 1,
+              "residual_nonzero": false,
+              "scalar": "1/3"
+            },
+            {
+              "dim": 3,
+              "partial_trace_is_scalar_identity": true,
+              "party": 2,
+              "residual_nonzero": false,
+              "scalar": "1/3"
+            }
+          ]
+        },
+        "dims": [
+          3,
+          3,
+          3
+        ],
+        "party_ranks": {
+          "0": 3,
+          "1": 3,
+          "2": 3
+        },
+        "profile": {
+          "cuts": {
+            "0": {
+              "charpoly": [
+                "1",
+                "-1",
+                "1/3",
+                "-1/27"
+              ],
+              "dim": 3,
+              "rank": 3,
+              "trace": "1",
+              "zero_multiplicity": 0
+            },
+            "0,1": {
+              "charpoly": [
+                "1",
+                "-1",
+                "1/3",
+                "-1/27",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0"
+              ],
+              "dim": 9,
+              "rank": 3,
+              "trace": "1",
+              "zero_multiplicity": 6
+            },
+            "0,2": {
+              "charpoly": [
+                "1",
+                "-1",
+                "1/3",
+                "-1/27",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0"
+              ],
+              "dim": 9,
+              "rank": 3,
+              "trace": "1",
+              "zero_multiplicity": 6
+            },
+            "1": {
+              "charpoly": [
+                "1",
+                "-1",
+                "1/3",
+                "-1/27"
+              ],
+              "dim": 3,
+              "rank": 3,
+              "trace": "1",
+              "zero_multiplicity": 0
+            },
+            "1,2": {
+              "charpoly": [
+                "1",
+                "-1",
+                "1/3",
+                "-1/27",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0"
+              ],
+              "dim": 9,
+              "rank": 3,
+              "trace": "1",
+              "zero_multiplicity": 6
+            },
+            "2": {
+              "charpoly": [
+                "1",
+                "-1",
+                "1/3",
+                "-1/27"
+              ],
+              "dim": 3,
+              "rank": 3,
+              "trace": "1",
+              "zero_multiplicity": 0
+            }
+          },
+          "dims": [
+            3,
+            3,
+            3
+          ]
+        },
+        "single_cut_charpolys": {
+          "0": [
+            "1",
+            "-1",
+            "1/3",
+            "-1/27"
+          ],
+          "0,1": [
+            "1",
+            "-1",
+            "1/3",
+            "-1/27",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "0,2": [
+            "1",
+            "-1",
+            "1/3",
+            "-1/27",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "1": [
+            "1",
+            "-1",
+            "1/3",
+            "-1/27"
+          ],
+          "1,2": [
+            "1",
+            "-1",
+            "1/3",
+            "-1/27",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "2": [
+            "1",
+            "-1",
+            "1/3",
+            "-1/27"
+          ]
+        }
+      },
+      "delta_4": {
+        "balance": {
+          "balanced": true,
+          "norm_sq": "4",
+          "parties": [
+            {
+              "dim": 4,
+              "partial_trace_is_scalar_identity": true,
+              "party": 0,
+              "residual_nonzero": false,
+              "scalar": "1/4"
+            },
+            {
+              "dim": 4,
+              "partial_trace_is_scalar_identity": true,
+              "party": 1,
+              "residual_nonzero": false,
+              "scalar": "1/4"
+            },
+            {
+              "dim": 4,
+              "partial_trace_is_scalar_identity": true,
+              "party": 2,
+              "residual_nonzero": false,
+              "scalar": "1/4"
+            }
+          ]
+        },
+        "dims": [
+          4,
+          4,
+          4
+        ],
+        "party_ranks": {
+          "0": 4,
+          "1": 4,
+          "2": 4
+        },
+        "profile": {
+          "cuts": {
+            "0": {
+              "charpoly": [
+                "1",
+                "-1",
+                "3/8",
+                "-1/16",
+                "1/256"
+              ],
+              "dim": 4,
+              "rank": 4,
+              "trace": "1",
+              "zero_multiplicity": 0
+            },
+            "0,1": {
+              "charpoly": [
+                "1",
+                "-1",
+                "3/8",
+                "-1/16",
+                "1/256",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0"
+              ],
+              "dim": 16,
+              "rank": 4,
+              "trace": "1",
+              "zero_multiplicity": 12
+            },
+            "0,2": {
+              "charpoly": [
+                "1",
+                "-1",
+                "3/8",
+                "-1/16",
+                "1/256",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0"
+              ],
+              "dim": 16,
+              "rank": 4,
+              "trace": "1",
+              "zero_multiplicity": 12
+            },
+            "1": {
+              "charpoly": [
+                "1",
+                "-1",
+                "3/8",
+                "-1/16",
+                "1/256"
+              ],
+              "dim": 4,
+              "rank": 4,
+              "trace": "1",
+              "zero_multiplicity": 0
+            },
+            "1,2": {
+              "charpoly": [
+                "1",
+                "-1",
+                "3/8",
+                "-1/16",
+                "1/256",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0"
+              ],
+              "dim": 16,
+              "rank": 4,
+              "trace": "1",
+              "zero_multiplicity": 12
+            },
+            "2": {
+              "charpoly": [
+                "1",
+                "-1",
+                "3/8",
+                "-1/16",
+                "1/256"
+              ],
+              "dim": 4,
+              "rank": 4,
+              "trace": "1",
+              "zero_multiplicity": 0
+            }
+          },
+          "dims": [
+            4,
+            4,
+            4
+          ]
+        },
+        "single_cut_charpolys": {
+          "0": [
+            "1",
+            "-1",
+            "3/8",
+            "-1/16",
+            "1/256"
+          ],
+          "0,1": [
+            "1",
+            "-1",
+            "3/8",
+            "-1/16",
+            "1/256",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "0,2": [
+            "1",
+            "-1",
+            "3/8",
+            "-1/16",
+            "1/256",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "1": [
+            "1",
+            "-1",
+            "3/8",
+            "-1/16",
+            "1/256"
+          ],
+          "1,2": [
+            "1",
+            "-1",
+            "3/8",
+            "-1/16",
+            "1/256",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "2": [
+            "1",
+            "-1",
+            "3/8",
+            "-1/16",
+            "1/256"
+          ]
+        }
+      },
+      "ghz_2_3party": {
+        "balance": {
+          "balanced": true,
+          "norm_sq": "2",
+          "parties": [
+            {
+              "dim": 2,
+              "partial_trace_is_scalar_identity": true,
+              "party": 0,
+              "residual_nonzero": false,
+              "scalar": "1/2"
+            },
+            {
+              "dim": 2,
+              "partial_trace_is_scalar_identity": true,
+              "party": 1,
+              "residual_nonzero": false,
+              "scalar": "1/2"
+            },
+            {
+              "dim": 2,
+              "partial_trace_is_scalar_identity": true,
+              "party": 2,
+              "residual_nonzero": false,
+              "scalar": "1/2"
+            }
+          ]
+        },
+        "dims": [
+          2,
+          2,
+          2
+        ],
+        "party_ranks": {
+          "0": 2,
+          "1": 2,
+          "2": 2
+        },
+        "profile": {
+          "cuts": {
+            "0": {
+              "charpoly": [
+                "1",
+                "-1",
+                "1/4"
+              ],
+              "dim": 2,
+              "rank": 2,
+              "trace": "1",
+              "zero_multiplicity": 0
+            },
+            "0,1": {
+              "charpoly": [
+                "1",
+                "-1",
+                "1/4",
+                "0",
+                "0"
+              ],
+              "dim": 4,
+              "rank": 2,
+              "trace": "1",
+              "zero_multiplicity": 2
+            },
+            "0,2": {
+              "charpoly": [
+                "1",
+                "-1",
+                "1/4",
+                "0",
+                "0"
+              ],
+              "dim": 4,
+              "rank": 2,
+              "trace": "1",
+              "zero_multiplicity": 2
+            },
+            "1": {
+              "charpoly": [
+                "1",
+                "-1",
+                "1/4"
+              ],
+              "dim": 2,
+              "rank": 2,
+              "trace": "1",
+              "zero_multiplicity": 0
+            },
+            "1,2": {
+              "charpoly": [
+                "1",
+                "-1",
+                "1/4",
+                "0",
+                "0"
+              ],
+              "dim": 4,
+              "rank": 2,
+              "trace": "1",
+              "zero_multiplicity": 2
+            },
+            "2": {
+              "charpoly": [
+                "1",
+                "-1",
+                "1/4"
+              ],
+              "dim": 2,
+              "rank": 2,
+              "trace": "1",
+              "zero_multiplicity": 0
+            }
+          },
+          "dims": [
+            2,
+            2,
+            2
+          ]
+        },
+        "single_cut_charpolys": {
+          "0": [
+            "1",
+            "-1",
+            "1/4"
+          ],
+          "0,1": [
+            "1",
+            "-1",
+            "1/4",
+            "0",
+            "0"
+          ],
+          "0,2": [
+            "1",
+            "-1",
+            "1/4",
+            "0",
+            "0"
+          ],
+          "1": [
+            "1",
+            "-1",
+            "1/4"
+          ],
+          "1,2": [
+            "1",
+            "-1",
+            "1/4",
+            "0",
+            "0"
+          ],
+          "2": [
+            "1",
+            "-1",
+            "1/4"
+          ]
+        }
+      },
+      "m2_triangle": {
+        "balance": {
+          "balanced": true,
+          "norm_sq": "8",
+          "parties": [
+            {
+              "dim": 4,
+              "partial_trace_is_scalar_identity": true,
+              "party": 0,
+              "residual_nonzero": false,
+              "scalar": "1/2"
+            },
+            {
+              "dim": 4,
+              "partial_trace_is_scalar_identity": true,
+              "party": 1,
+              "residual_nonzero": false,
+              "scalar": "1/2"
+            },
+            {
+              "dim": 4,
+              "partial_trace_is_scalar_identity": true,
+              "party": 2,
+              "residual_nonzero": false,
+              "scalar": "1/2"
+            }
+          ]
+        },
+        "dims": [
+          4,
+          4,
+          4
+        ],
+        "party_ranks": {
+          "0": 4,
+          "1": 4,
+          "2": 4
+        },
+        "profile": {
+          "cuts": {
+            "0": {
+              "charpoly": [
+                "1",
+                "-1",
+                "3/8",
+                "-1/16",
+                "1/256"
+              ],
+              "dim": 4,
+              "rank": 4,
+              "trace": "1",
+              "zero_multiplicity": 0
+            },
+            "0,1": {
+              "charpoly": [
+                "1",
+                "-1",
+                "3/8",
+                "-1/16",
+                "1/256",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0"
+              ],
+              "dim": 16,
+              "rank": 4,
+              "trace": "1",
+              "zero_multiplicity": 12
+            },
+            "0,2": {
+              "charpoly": [
+                "1",
+                "-1",
+                "3/8",
+                "-1/16",
+                "1/256",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0"
+              ],
+              "dim": 16,
+              "rank": 4,
+              "trace": "1",
+              "zero_multiplicity": 12
+            },
+            "1": {
+              "charpoly": [
+                "1",
+                "-1",
+                "3/8",
+                "-1/16",
+                "1/256"
+              ],
+              "dim": 4,
+              "rank": 4,
+              "trace": "1",
+              "zero_multiplicity": 0
+            },
+            "1,2": {
+              "charpoly": [
+                "1",
+                "-1",
+                "3/8",
+                "-1/16",
+                "1/256",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0"
+              ],
+              "dim": 16,
+              "rank": 4,
+              "trace": "1",
+              "zero_multiplicity": 12
+            },
+            "2": {
+              "charpoly": [
+                "1",
+                "-1",
+                "3/8",
+                "-1/16",
+                "1/256"
+              ],
+              "dim": 4,
+              "rank": 4,
+              "trace": "1",
+              "zero_multiplicity": 0
+            }
+          },
+          "dims": [
+            4,
+            4,
+            4
+          ]
+        },
+        "single_cut_charpolys": {
+          "0": [
+            "1",
+            "-1",
+            "3/8",
+            "-1/16",
+            "1/256"
+          ],
+          "0,1": [
+            "1",
+            "-1",
+            "3/8",
+            "-1/16",
+            "1/256",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "0,2": [
+            "1",
+            "-1",
+            "3/8",
+            "-1/16",
+            "1/256",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "1": [
+            "1",
+            "-1",
+            "3/8",
+            "-1/16",
+            "1/256"
+          ],
+          "1,2": [
+            "1",
+            "-1",
+            "3/8",
+            "-1/16",
+            "1/256",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "2": [
+            "1",
+            "-1",
+            "3/8",
+            "-1/16",
+            "1/256"
+          ]
+        }
+      },
+      "w_3qubit": {
+        "balance": {
+          "balanced": false,
+          "norm_sq": "3",
+          "parties": [
+            {
+              "dim": 2,
+              "partial_trace_is_scalar_identity": false,
+              "party": 0,
+              "residual_nonzero": true,
+              "scalar": null
+            },
+            {
+              "dim": 2,
+              "partial_trace_is_scalar_identity": false,
+              "party": 1,
+              "residual_nonzero": true,
+              "scalar": null
+            },
+            {
+              "dim": 2,
+              "partial_trace_is_scalar_identity": false,
+              "party": 2,
+              "residual_nonzero": true,
+              "scalar": null
+            }
+          ]
+        },
+        "dims": [
+          2,
+          2,
+          2
+        ],
+        "party_ranks": {
+          "0": 2,
+          "1": 2,
+          "2": 2
+        },
+        "profile": {
+          "cuts": {
+            "0": {
+              "charpoly": [
+                "1",
+                "-1",
+                "2/9"
+              ],
+              "dim": 2,
+              "rank": 2,
+              "trace": "1",
+              "zero_multiplicity": 0
+            },
+            "0,1": {
+              "charpoly": [
+                "1",
+                "-1",
+                "2/9",
+                "0",
+                "0"
+              ],
+              "dim": 4,
+              "rank": 2,
+              "trace": "1",
+              "zero_multiplicity": 2
+            },
+            "0,2": {
+              "charpoly": [
+                "1",
+                "-1",
+                "2/9",
+                "0",
+                "0"
+              ],
+              "dim": 4,
+              "rank": 2,
+              "trace": "1",
+              "zero_multiplicity": 2
+            },
+            "1": {
+              "charpoly": [
+                "1",
+                "-1",
+                "2/9"
+              ],
+              "dim": 2,
+              "rank": 2,
+              "trace": "1",
+              "zero_multiplicity": 0
+            },
+            "1,2": {
+              "charpoly": [
+                "1",
+                "-1",
+                "2/9",
+                "0",
+                "0"
+              ],
+              "dim": 4,
+              "rank": 2,
+              "trace": "1",
+              "zero_multiplicity": 2
+            },
+            "2": {
+              "charpoly": [
+                "1",
+                "-1",
+                "2/9"
+              ],
+              "dim": 2,
+              "rank": 2,
+              "trace": "1",
+              "zero_multiplicity": 0
+            }
+          },
+          "dims": [
+            2,
+            2,
+            2
+          ]
+        },
+        "single_cut_charpolys": {
+          "0": [
+            "1",
+            "-1",
+            "2/9"
+          ],
+          "0,1": [
+            "1",
+            "-1",
+            "2/9",
+            "0",
+            "0"
+          ],
+          "0,2": [
+            "1",
+            "-1",
+            "2/9",
+            "0",
+            "0"
+          ],
+          "1": [
+            "1",
+            "-1",
+            "2/9"
+          ],
+          "1,2": [
+            "1",
+            "-1",
+            "2/9",
+            "0",
+            "0"
+          ],
+          "2": [
+            "1",
+            "-1",
+            "2/9"
+          ]
+        }
+      },
+      "w_tripartite_3": {
+        "balance": {
+          "balanced": true,
+          "norm_sq": "6",
+          "parties": [
+            {
+              "dim": 3,
+              "partial_trace_is_scalar_identity": true,
+              "party": 0,
+              "residual_nonzero": false,
+              "scalar": "2/3"
+            },
+            {
+              "dim": 3,
+              "partial_trace_is_scalar_identity": true,
+              "party": 1,
+              "residual_nonzero": false,
+              "scalar": "2/3"
+            },
+            {
+              "dim": 3,
+              "partial_trace_is_scalar_identity": true,
+              "party": 2,
+              "residual_nonzero": false,
+              "scalar": "2/3"
+            }
+          ]
+        },
+        "dims": [
+          3,
+          3,
+          3
+        ],
+        "party_ranks": {
+          "0": 3,
+          "1": 3,
+          "2": 3
+        },
+        "profile": {
+          "cuts": {
+            "0": {
+              "charpoly": [
+                "1",
+                "-1",
+                "1/3",
+                "-1/27"
+              ],
+              "dim": 3,
+              "rank": 3,
+              "trace": "1",
+              "zero_multiplicity": 0
+            },
+            "0,1": {
+              "charpoly": [
+                "1",
+                "-1",
+                "1/3",
+                "-1/27",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0"
+              ],
+              "dim": 9,
+              "rank": 3,
+              "trace": "1",
+              "zero_multiplicity": 6
+            },
+            "0,2": {
+              "charpoly": [
+                "1",
+                "-1",
+                "1/3",
+                "-1/27",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0"
+              ],
+              "dim": 9,
+              "rank": 3,
+              "trace": "1",
+              "zero_multiplicity": 6
+            },
+            "1": {
+              "charpoly": [
+                "1",
+                "-1",
+                "1/3",
+                "-1/27"
+              ],
+              "dim": 3,
+              "rank": 3,
+              "trace": "1",
+              "zero_multiplicity": 0
+            },
+            "1,2": {
+              "charpoly": [
+                "1",
+                "-1",
+                "1/3",
+                "-1/27",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0"
+              ],
+              "dim": 9,
+              "rank": 3,
+              "trace": "1",
+              "zero_multiplicity": 6
+            },
+            "2": {
+              "charpoly": [
+                "1",
+                "-1",
+                "1/3",
+                "-1/27"
+              ],
+              "dim": 3,
+              "rank": 3,
+              "trace": "1",
+              "zero_multiplicity": 0
+            }
+          },
+          "dims": [
+            3,
+            3,
+            3
+          ]
+        },
+        "single_cut_charpolys": {
+          "0": [
+            "1",
+            "-1",
+            "1/3",
+            "-1/27"
+          ],
+          "0,1": [
+            "1",
+            "-1",
+            "1/3",
+            "-1/27",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "0,2": [
+            "1",
+            "-1",
+            "1/3",
+            "-1/27",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "1": [
+            "1",
+            "-1",
+            "1/3",
+            "-1/27"
+          ],
+          "1,2": [
+            "1",
+            "-1",
+            "1/3",
+            "-1/27",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "2": [
+            "1",
+            "-1",
+            "1/3",
+            "-1/27"
+          ]
+        }
+      }
+    },
+    "equality_classes": [
+      [
+        "antisym_3",
+        "delta_3",
+        "w_tripartite_3"
+      ],
+      [
+        "delta_4",
+        "m2_triangle"
+      ]
+    ],
+    "equality_classes_note": "exact complete labelled bipartition profiles; compatible with declared dimensions",
+    "m2_balanced": true,
+    "w3_balanced": false
+  },
+  "provenance_sha256": {
+    "GOAL_SPEC.md": "37d9a209d346b6d64ed832bbb3c3bb1c8827317f0def51ba241a977526060e6e",
+    "LANE_BOARD_ROUND17.md": "1c61a54cc13a87ebb1e8c32376e66f98c324c146de7c36d89f211775fbf34726",
+    "ROUND17_BRIEF.md": "df99d23ff8e67a357ed7d24ca7b0b72fe82bd27413acdab2a8ac2fc8f508382f",
+    "report_round16.md": "0807e9ef6a4a55f2d514627dc3d9ccc8a7257b2bee51797268a31bc0423e841b",
+    "sources/round16_findings.md": "7bd2e621916492815775c58ff546dc47ee26edae38eedf3722278c96c8c9af96",
+    "sources/round16_sources.md": "35297d93007f2fc16d7ee6d48c417394a856c88137b8b61d4ef620dc8bbf5473"
+  },
+  "quantum_functional_blindness": {
+    "A3_support": [
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        2,
+        1
+      ],
+      [
+        1,
+        0,
+        2
+      ],
+      [
+        1,
+        2,
+        0
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        1,
+        0
+      ]
+    ],
+    "A3_support_functional_reason": "H_theta(Phi) = log2 3 for every theta: each marginal entropy <= log2 3 and the uniform distribution on the 6 permutation points has flat marginals (1/3,1/3,1/3); CVZ Theorem 2.19",
+    "A3_support_functional_value": 3,
+    "A3_support_is_antichain": true,
+    "A3_uniform_marginals": [
+      [
+        "1/3",
+        "1/3",
+        "1/3"
+      ],
+      [
+        "1/3",
+        "1/3",
+        "1/3"
+      ],
+      [
+        "1/3",
+        "1/3",
+        "1/3"
+      ]
+    ],
+    "A3_uniform_marginals_flat_1_3": true,
+    "M2_oblique_note": "structure tensor of 2x2 matrix multiplication is oblique (CVZ Section 2); the same sandwich E_theta <= rho_theta <= rho^theta <= E^theta with E_theta=E^theta=log2 4 gives support functional 4",
+    "all_balanced_formats_pinned": true,
+    "cvz_definitions": {
+      "lower": "E_theta(t) = sup_{A_i in GL} sum_{b={S,S^c}} theta(b) H((A dot t)_S), F_theta=2^{E_theta} (CVZ Def 3.15-3.16)",
+      "upper": "E^theta via isotypic projections (CVZ Def 3.3); equals E_theta for k=3 (CVZ Thm 3.30, Cor 3.31)",
+      "upper_bound": "0 <= F_theta(s) <= prod_{b={S,S^c}} min{dim V_S, dim V_{S^c}}^{theta(b)} (CVZ Thm 3.19(5))"
+    },
+    "formats": [
+      {
+        "balanced": true,
+        "dimension_maximum_applies": true,
+        "dims": [
+          2,
+          2,
+          2
+        ],
+        "name": "ghz_3qubit_Delta_2",
+        "quantum_functional_value_all_theta": 2,
+        "single_party_entropy_bits": [
+          "log2(2)",
+          "log2(2)",
+          "log2(2)"
+        ]
+      },
+      {
+        "balanced": true,
+        "dimension_maximum_applies": true,
+        "dims": [
+          3,
+          3,
+          3
+        ],
+        "name": "Delta_3",
+        "quantum_functional_value_all_theta": 3,
+        "single_party_entropy_bits": [
+          "log2(3)",
+          "log2(3)",
+          "log2(3)"
+        ]
+      },
+      {
+        "balanced": true,
+        "dimension_maximum_applies": true,
+        "dims": [
+          3,
+          3,
+          3
+        ],
+        "name": "U_3",
+        "quantum_functional_value_all_theta": 3,
+        "single_party_entropy_bits": [
+          "log2(3)",
+          "log2(3)",
+          "log2(3)"
+        ]
+      },
+      {
+        "balanced": true,
+        "dimension_maximum_applies": true,
+        "dims": [
+          3,
+          3,
+          3
+        ],
+        "name": "A_3",
+        "quantum_functional_value_all_theta": 3,
+        "single_party_entropy_bits": [
+          "log2(3)",
+          "log2(3)",
+          "log2(3)"
+        ]
+      },
+      {
+        "balanced": true,
+        "dimension_maximum_applies": true,
+        "dims": [
+          4,
+          4,
+          4
+        ],
+        "name": "Delta_4",
+        "quantum_functional_value_all_theta": 4,
+        "single_party_entropy_bits": [
+          "log2(4)",
+          "log2(4)",
+          "log2(4)"
+        ]
+      },
+      {
+        "balanced": true,
+        "dimension_maximum_applies": true,
+        "dims": [
+          4,
+          4,
+          4
+        ],
+        "name": "M_2",
+        "quantum_functional_value_all_theta": 4,
+        "single_party_entropy_bits": [
+          "log2(4)",
+          "log2(4)",
+          "log2(4)"
+        ]
+      }
+    ],
+    "sources": [
+      "Christandl, Vrana, Zuiddam, Universal points in the asymptotic spectrum of tensors, arXiv:1709.07851 (CVZ): Def 2.2, Thm 2.19, Def 3.15-3.16, Thm 3.19(5), Thm 3.24, Thm 3.30, Cor 3.31",
+      "Strassen, The asymptotic spectrum of tensors, J. reine angew. Math. 384 (1988) 102-152; support functionals 1991"
+    ],
+    "tripartite_bipartition_note": "for k=3 the set B of unordered bipartitions has 3 elements, each of the form {j}|{k,l}; hence P_s(B)=P(B) and CVZ Theorem 3.30 gives E^theta=E_theta for every theta (all lambda are universal spectral points)"
+  },
+  "round": 17,
+  "simultaneous_balancing": {
+    "balanced_pair": [
+      "Delta_3",
+      "A_3"
+    ],
+    "common_filter_D_diag_1_2_3": {
+      "A3_filtered_is_scalar_multiple_of_A3": true,
+      "A3_filtered_single_charpoly": [
+        "1",
+        "-1",
+        "1/3",
+        "-1/27"
+      ],
+      "A3_stays_balanced": true,
+      "Delta3_becomes_balanced": false,
+      "Delta3_filtered_single_charpoly": [
+        "1",
+        "-1",
+        "47449/630436",
+        "-5832/62570773"
+      ],
+      "profiles_still_equal": false
+    },
+    "common_unitary_filter": {
+      "balanced_after_common_rotation": true,
+      "profiles_equal_after_common_rotation": true
+    },
+    "conclusion": "common non-unitary local filters do NOT preserve matched complete bipartition spectra even for a balanced matched pair; simultaneous balancing of a filtered matched pair is therefore a non-trivial condition, though jointly filtered balanced-matched pairs can always be rebalanced by the inverse filter",
+    "inverse_filter_simultaneous_balancing": "if T=(x)A T0 and S=(x)A S0 with T0,S0 balanced and B(T0)=B(S0), then applying A^{-1} to both balances both and restores B equality"
+  },
+  "three_qubit": {
+    "acin_proof": {
+      "all_formulas_ok": true,
+      "all_identities_ok": true,
+      "balance_equation_identities": {
+        "E2_minus_E1_equals_l1sq_plus_l2sq": true,
+        "E4_minus_E1_equals_l1sq_plus_l3sq": true,
+        "E5_minus_E1_equals_l2sq_plus_l4sq_minus_l0sq": true,
+        "E5_minus_E3_equals_l2sq_minus_l3sq": true
+      },
+      "derivation": [
+        "balanced => E1=E2=E3=E4=E5=0 and both off-diagonal entries vanish",
+        "E2-E1 = l1^2 + l2^2 = 0 => l1=l2=0 (lambda_i >= 0 real)",
+        "E4-E1 = l1^2 + l3^2 = l3^2 = 0 => l3=0",
+        "E5-E1 = l2^2 + l4^2 - l0^2 = l4^2 - l0^2 = 0 => l0=l4",
+        "N = 2 l0^2; with N=1 => l0=l4=1/sqrt(2); off-diagonals vanish automatically"
+      ],
+      "formula_checks": {
+        "P1_00": true,
+        "P1_11": true,
+        "P2_00": true,
+        "P2_01_imag": true,
+        "P2_01_real": true,
+        "P2_11": true,
+        "P3_00": true,
+        "P3_01_imag": true,
+        "P3_01_real": true,
+        "P3_11_imag": true,
+        "P3_11_real": true,
+        "norm_sq": true
+      },
+      "formulas": {
+        "P1_00": "Poly({(2, 0, 0, 0, 0, 0, 0): Fraction(1, 1)})",
+        "P1_11": "Poly({(0, 2, 0, 0, 0, 0, 0): Fraction(1, 1), (0, 0, 2, 0, 0, 0, 0): Fraction(1, 1), (0, 0, 0, 2, 0, 0, 0): Fraction(1, 1), (0, 0, 0, 0, 2, 0, 0): Fraction(1, 1)})",
+        "P2_00": "Poly({(2, 0, 0, 0, 0, 0, 0): Fraction(1, 1), (0, 2, 0, 0, 0, 0, 0): Fraction(1, 1), (0, 0, 2, 0, 0, 0, 0): Fraction(1, 1)})",
+        "P2_01_imag": "Poly({(0, 1, 0, 1, 0, 0, 1): Fraction(1, 1)})",
+        "P2_01_real": "Poly({(0, 1, 0, 1, 0, 1, 0): Fraction(1, 1), (0, 0, 1, 0, 1, 0, 0): Fraction(1, 1)})",
+        "P2_11": "Poly({(0, 0, 0, 2, 0, 0, 0): Fraction(1, 1), (0, 0, 0, 0, 2, 0, 0): Fraction(1, 1)})",
+        "P3_00": "Poly({(2, 0, 0, 0, 0, 0, 0): Fraction(1, 1), (0, 2, 0, 0, 0, 0, 0): Fraction(1, 1), (0, 0, 0, 2, 0, 0, 0): Fraction(1, 1)})",
+        "P3_01_imag": "Poly({(0, 1, 1, 0, 0, 0, 1): Fraction(1, 1)})",
+        "P3_01_real": "Poly({(0, 1, 1, 0, 0, 1, 0): Fraction(1, 1), (0, 0, 0, 1, 1, 0, 0): Fraction(1, 1)})",
+        "P3_11_imag": "Poly({})",
+        "P3_11_real": "Poly({(0, 0, 2, 0, 0, 0, 0): Fraction(1, 1), (0, 0, 0, 0, 2, 0, 0): Fraction(1, 1)})",
+        "norm_sq": "Poly({(2, 0, 0, 0, 0, 0, 0): Fraction(1, 1), (0, 2, 0, 0, 0, 0, 0): Fraction(1, 1), (0, 0, 2, 0, 0, 0, 0): Fraction(1, 1), (0, 0, 0, 2, 0, 0, 0): Fraction(1, 1), (0, 0, 0, 0, 2, 0, 0): Fraction(1, 1)})"
+      },
+      "ghz_balanced": true
+    },
+    "all_lu_samples_balanced": true,
+    "all_lu_samples_same_hyperdet": true,
+    "ghz_balanced": true,
+    "ghz_hyperdet": "1",
+    "ghz_profile_cuts": {
+      "0": {
+        "charpoly": [
+          "1",
+          "-1",
+          "1/4"
+        ],
+        "dim": 2,
+        "rank": 2,
+        "trace": "1",
+        "zero_multiplicity": 0
+      },
+      "0,1": {
+        "charpoly": [
+          "1",
+          "-1",
+          "1/4",
+          "0",
+          "0"
+        ],
+        "dim": 4,
+        "rank": 2,
+        "trace": "1",
+        "zero_multiplicity": 2
+      },
+      "0,2": {
+        "charpoly": [
+          "1",
+          "-1",
+          "1/4",
+          "0",
+          "0"
+        ],
+        "dim": 4,
+        "rank": 2,
+        "trace": "1",
+        "zero_multiplicity": 2
+      },
+      "1": {
+        "charpoly": [
+          "1",
+          "-1",
+          "1/4"
+        ],
+        "dim": 2,
+        "rank": 2,
+        "trace": "1",
+        "zero_multiplicity": 0
+      },
+      "1,2": {
+        "charpoly": [
+          "1",
+          "-1",
+          "1/4",
+          "0",
+          "0"
+        ],
+        "dim": 4,
+        "rank": 2,
+        "trace": "1",
+        "zero_multiplicity": 2
+      },
+      "2": {
+        "charpoly": [
+          "1",
+          "-1",
+          "1/4"
+        ],
+        "dim": 2,
+        "rank": 2,
+        "trace": "1",
+        "zero_multiplicity": 0
+      }
+    },
+    "lu_samples": [
+      {
+        "balanced": true,
+        "det_factors": [
+          "1",
+          "1",
+          "1"
+        ],
+        "hyperdet": "1",
+        "hyperdet_equals_ghz": true,
+        "profile_equal_ghz": true
+      },
+      {
+        "balanced": true,
+        "det_factors": [
+          "1",
+          "1",
+          "1"
+        ],
+        "hyperdet": "1",
+        "hyperdet_equals_ghz": true,
+        "profile_equal_ghz": true
+      },
+      {
+        "balanced": true,
+        "det_factors": [
+          "1",
+          "1",
+          "1"
+        ],
+        "hyperdet": "1",
+        "hyperdet_equals_ghz": true,
+        "profile_equal_ghz": true
+      }
+    ],
+    "scaling_law": {
+      "all_hold": true,
+      "checks": [
+        {
+          "filter_set": 0,
+          "law_holds": true,
+          "tensor": 0
+        },
+        {
+          "filter_set": 1,
+          "law_holds": true,
+          "tensor": 0
+        },
+        {
+          "filter_set": 2,
+          "law_holds": true,
+          "tensor": 0
+        },
+        {
+          "filter_set": 0,
+          "law_holds": true,
+          "tensor": 1
+        },
+        {
+          "filter_set": 1,
+          "law_holds": true,
+          "tensor": 1
+        },
+        {
+          "filter_set": 2,
+          "law_holds": true,
+          "tensor": 1
+        },
+        {
+          "filter_set": 0,
+          "law_holds": true,
+          "tensor": 2
+        },
+        {
+          "filter_set": 1,
+          "law_holds": true,
+          "tensor": 2
+        },
+        {
+          "filter_set": 2,
+          "law_holds": true,
+          "tensor": 2
+        },
+        {
+          "filter_set": 0,
+          "law_holds": true,
+          "tensor": 3
+        },
+        {
+          "filter_set": 1,
+          "law_holds": true,
+          "tensor": 3
+        },
+        {
+          "filter_set": 2,
+          "law_holds": true,
+          "tensor": 3
+        }
+      ]
+    },
+    "sources": [
+      "Acin, Andrianov, Costa, Jane, Tarrach, Three-qubit pure-state canonical forms, J. Phys. A 34 (2001) 6725, doi:10.1088/0305-4470/34/35/301",
+      "Dur, Vidal, Cirac, Three qubits can be entangled in two inequivalent ways, Phys. Rev. A 62 (2000) 062314, arXiv:quant-ph/0005115",
+      "Kempf-Ness theorem as stated in arXiv:2503.22633v1 Theorem 2.2 (citing Walter 2017 Theorem 3.26)"
+    ],
+    "w_balanced": false,
+    "w_hyperdet": "0",
+    "w_profile_cuts": {
+      "0": {
+        "charpoly": [
+          "1",
+          "-1",
+          "2/9"
+        ],
+        "dim": 2,
+        "rank": 2,
+        "trace": "1",
+        "zero_multiplicity": 0
+      },
+      "0,1": {
+        "charpoly": [
+          "1",
+          "-1",
+          "2/9",
+          "0",
+          "0"
+        ],
+        "dim": 4,
+        "rank": 2,
+        "trace": "1",
+        "zero_multiplicity": 2
+      },
+      "0,2": {
+        "charpoly": [
+          "1",
+          "-1",
+          "2/9",
+          "0",
+          "0"
+        ],
+        "dim": 4,
+        "rank": 2,
+        "trace": "1",
+        "zero_multiplicity": 2
+      },
+      "1": {
+        "charpoly": [
+          "1",
+          "-1",
+          "2/9"
+        ],
+        "dim": 2,
+        "rank": 2,
+        "trace": "1",
+        "zero_multiplicity": 0
+      },
+      "1,2": {
+        "charpoly": [
+          "1",
+          "-1",
+          "2/9",
+          "0",
+          "0"
+        ],
+        "dim": 4,
+        "rank": 2,
+        "trace": "1",
+        "zero_multiplicity": 2
+      },
+      "2": {
+        "charpoly": [
+          "1",
+          "-1",
+          "2/9"
+        ],
+        "dim": 2,
+        "rank": 2,
+        "trace": "1",
+        "zero_multiplicity": 0
+      }
+    }
+  },
+  "three_qutrit_family": {
+    "all_profiles_identical": true,
+    "antisym3_rank_certificates": {
+      "decomposition_rebuilds_A3": true,
+      "five_term_decomposition": [
+        [
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          "1"
+        ],
+        [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ],
+          "-1"
+        ],
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          "-1"
+        ],
+        [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          "-1"
+        ],
+        [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          "1"
+        ]
+      ],
+      "lower_bound_ge5": {
+        "lagrange_identity_verified": true,
+        "skew_cross_identity_verified": true,
+        "slice_space_dim": 3,
+        "slice_space_has_no_rank_one": true,
+        "unique_skew_kernel_line_verified": true
+      },
+      "rank_equals_5": true,
+      "slice_space_certificate": {
+        "basis_slices": [
+          [
+            [
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "-1",
+              "0"
+            ]
+          ],
+          [
+            [
+              "0",
+              "0",
+              "-1"
+            ],
+            [
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "0",
+              "0"
+            ]
+          ],
+          [
+            [
+              "0",
+              "1",
+              "0"
+            ],
+            [
+              "-1",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0"
+            ]
+          ]
+        ],
+        "conclusion": "all 2x2 minors vanish only at lambda=0; the slice space contains no nonzero rank-<=1 matrix",
+        "minors": [
+          "Poly({(0, 0, 2): Fraction(1, 1)})",
+          "Poly({(0, 1, 1): Fraction(-1, 1)})",
+          "Poly({(1, 0, 1): Fraction(1, 1)})",
+          "Poly({(0, 1, 1): Fraction(-1, 1)})",
+          "Poly({(0, 2, 0): Fraction(1, 1)})",
+          "Poly({(1, 1, 0): Fraction(-1, 1)})",
+          "Poly({(1, 0, 1): Fraction(1, 1)})",
+          "Poly({(1, 1, 0): Fraction(-1, 1)})",
+          "Poly({(2, 0, 0): Fraction(1, 1)})"
+        ],
+        "no_nonzero_rank_one_matrix": true,
+        "nonzero_minor_count": 9,
+        "party": 0,
+        "pure_square_cover": [
+          true,
+          true,
+          true
+        ],
+        "slice_space_dim": 3
+      }
+    },
+    "delta3_rank": 3,
+    "domain_remark": "over Q in the certificates; exact-rank lower bound for A_3 is algebraic over any field of characteristic != 2",
+    "m2_slice_block_certificate": {
+      "block_structure_verified": true,
+      "even_rank_consequence": "rank(diag(Lambda,Lambda)) = 2*rank(Lambda) in {0,2,4}; no nonzero rank-one matrix in slice space",
+      "form": "diag(Lambda, Lambda), Lambda = [[l0, l2], [l1, l3]]",
+      "slice_space_dim": 4
+    },
+    "profiles": {
+      "A_3": {
+        "cuts": {
+          "0": {
+            "charpoly": [
+              "1",
+              "-1",
+              "1/3",
+              "-1/27"
+            ],
+            "dim": 3,
+            "rank": 3,
+            "trace": "1",
+            "zero_multiplicity": 0
+          },
+          "0,1": {
+            "charpoly": [
+              "1",
+              "-1",
+              "1/3",
+              "-1/27",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "dim": 9,
+            "rank": 3,
+            "trace": "1",
+            "zero_multiplicity": 6
+          },
+          "0,2": {
+            "charpoly": [
+              "1",
+              "-1",
+              "1/3",
+              "-1/27",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "dim": 9,
+            "rank": 3,
+            "trace": "1",
+            "zero_multiplicity": 6
+          },
+          "1": {
+            "charpoly": [
+              "1",
+              "-1",
+              "1/3",
+              "-1/27"
+            ],
+            "dim": 3,
+            "rank": 3,
+            "trace": "1",
+            "zero_multiplicity": 0
+          },
+          "1,2": {
+            "charpoly": [
+              "1",
+              "-1",
+              "1/3",
+              "-1/27",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "dim": 9,
+            "rank": 3,
+            "trace": "1",
+            "zero_multiplicity": 6
+          },
+          "2": {
+            "charpoly": [
+              "1",
+              "-1",
+              "1/3",
+              "-1/27"
+            ],
+            "dim": 3,
+            "rank": 3,
+            "trace": "1",
+            "zero_multiplicity": 0
+          }
+        },
+        "dims": [
+          3,
+          3,
+          3
+        ]
+      },
+      "Delta_3": {
+        "cuts": {
+          "0": {
+            "charpoly": [
+              "1",
+              "-1",
+              "1/3",
+              "-1/27"
+            ],
+            "dim": 3,
+            "rank": 3,
+            "trace": "1",
+            "zero_multiplicity": 0
+          },
+          "0,1": {
+            "charpoly": [
+              "1",
+              "-1",
+              "1/3",
+              "-1/27",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "dim": 9,
+            "rank": 3,
+            "trace": "1",
+            "zero_multiplicity": 6
+          },
+          "0,2": {
+            "charpoly": [
+              "1",
+              "-1",
+              "1/3",
+              "-1/27",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "dim": 9,
+            "rank": 3,
+            "trace": "1",
+            "zero_multiplicity": 6
+          },
+          "1": {
+            "charpoly": [
+              "1",
+              "-1",
+              "1/3",
+              "-1/27"
+            ],
+            "dim": 3,
+            "rank": 3,
+            "trace": "1",
+            "zero_multiplicity": 0
+          },
+          "1,2": {
+            "charpoly": [
+              "1",
+              "-1",
+              "1/3",
+              "-1/27",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "dim": 9,
+            "rank": 3,
+            "trace": "1",
+            "zero_multiplicity": 6
+          },
+          "2": {
+            "charpoly": [
+              "1",
+              "-1",
+              "1/3",
+              "-1/27"
+            ],
+            "dim": 3,
+            "rank": 3,
+            "trace": "1",
+            "zero_multiplicity": 0
+          }
+        },
+        "dims": [
+          3,
+          3,
+          3
+        ]
+      },
+      "U_3": {
+        "cuts": {
+          "0": {
+            "charpoly": [
+              "1",
+              "-1",
+              "1/3",
+              "-1/27"
+            ],
+            "dim": 3,
+            "rank": 3,
+            "trace": "1",
+            "zero_multiplicity": 0
+          },
+          "0,1": {
+            "charpoly": [
+              "1",
+              "-1",
+              "1/3",
+              "-1/27",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "dim": 9,
+            "rank": 3,
+            "trace": "1",
+            "zero_multiplicity": 6
+          },
+          "0,2": {
+            "charpoly": [
+              "1",
+              "-1",
+              "1/3",
+              "-1/27",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "dim": 9,
+            "rank": 3,
+            "trace": "1",
+            "zero_multiplicity": 6
+          },
+          "1": {
+            "charpoly": [
+              "1",
+              "-1",
+              "1/3",
+              "-1/27"
+            ],
+            "dim": 3,
+            "rank": 3,
+            "trace": "1",
+            "zero_multiplicity": 0
+          },
+          "1,2": {
+            "charpoly": [
+              "1",
+              "-1",
+              "1/3",
+              "-1/27",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "dim": 9,
+            "rank": 3,
+            "trace": "1",
+            "zero_multiplicity": 6
+          },
+          "2": {
+            "charpoly": [
+              "1",
+              "-1",
+              "1/3",
+              "-1/27"
+            ],
+            "dim": 3,
+            "rank": 3,
+            "trace": "1",
+            "zero_multiplicity": 0
+          }
+        },
+        "dims": [
+          3,
+          3,
+          3
+        ]
+      }
+    },
+    "u3_rank_certificates": {
+      "conclusion": "R(U_3) >= 4 (no rank-one slice) and R(U_3) <= 6 (explicit six terms); exact value not claimed",
+      "explicit_terms": 6,
+      "rank_lower_bound": 4,
+      "rank_upper_bound": 6,
+      "slice_space_certificate": {
+        "basis_slices": [
+          [
+            [
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "1"
+            ]
+          ],
+          [
+            [
+              "0",
+              "1",
+              "0"
+            ],
+            [
+              "1",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0"
+            ]
+          ],
+          [
+            [
+              "0",
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "0",
+              "0"
+            ]
+          ]
+        ],
+        "conclusion": "all 2x2 minors vanish only at lambda=0; the slice space contains no nonzero rank-<=1 matrix",
+        "minors": [
+          "Poly({(0, 2, 0): Fraction(-1, 1)})",
+          "Poly({(0, 1, 1): Fraction(-1, 1)})",
+          "Poly({(1, 0, 1): Fraction(-1, 1)})",
+          "Poly({(0, 1, 1): Fraction(-1, 1)})",
+          "Poly({(0, 0, 2): Fraction(-1, 1)})",
+          "Poly({(1, 1, 0): Fraction(1, 1)})",
+          "Poly({(1, 0, 1): Fraction(-1, 1)})",
+          "Poly({(1, 1, 0): Fraction(1, 1)})",
+          "Poly({(2, 0, 0): Fraction(1, 1)})"
+        ],
+        "no_nonzero_rank_one_matrix": true,
+        "nonzero_minor_count": 9,
+        "party": 0,
+        "pure_square_cover": [
+          true,
+          true,
+          true
+        ],
+        "slice_space_dim": 3
+      }
+    }
+  },
+  "wave": 1
+}

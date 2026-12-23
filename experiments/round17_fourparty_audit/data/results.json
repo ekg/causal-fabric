@@ -1,0 +1,1909 @@
+{
+  "command": "python3 -m experiments.round17_fourparty_audit.run_all",
+  "construction_caveat": {
+    "grouping_5to4_T1_matches": true,
+    "grouping_5to4_T2_matches": true,
+    "note": "Both 4-party tensors are connected at party level (all party-cut ranks > 1), but the 5-subsystem tensor factors across {A1,B,C}|{A2,D} with flattening rank 1 and equals the seed M2/Delta_4 tensor Bell. Splitting A reveals seed+Bell.",
+    "seed_Delta4_equals_T2_5_prod": true,
+    "seed_M2_equals_T1_5_prod": true,
+    "seed_support_sizes": {
+      "Bell": 2,
+      "Delta4": 4,
+      "M2": 8
+    },
+    "split": "A = A1 (x) A2; five subsystems (A1,A2,B,C,D)",
+    "subsystem_flattening_rank_T1": 1,
+    "subsystem_flattening_rank_T2": 1,
+    "subsystem_split": "{A1,B,C} | {A2,D}"
+  },
+  "conventions": {
+    "exact_arithmetic": "int/Fraction only; no floats/RNG/clock",
+    "field": "tensors with integer/Q amplitudes, considered over Q and C; exact Fraction/int arithmetic",
+    "no_sibling_imports": true,
+    "scope": "independent Level-I structural audit of round17_fourparty plus graph-tensor/T_lq and novelty audit",
+    "sibling_data_parsed_only": true
+  },
+  "exact_checks": [
+    {
+      "detail": null,
+      "name": "all_14_ordered_cuts_matched_flat_with_dims_and_zeros",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "complement_cut_spectra_consistent",
+      "ok": true
+    },
+    {
+      "detail": {
+        "T1": [
+          {
+            "all_rows_active": true,
+            "dim": 8,
+            "gram_scalar_on_identity": "2",
+            "mask": 1,
+            "party": "A",
+            "rank": 8,
+            "rho_equals_identity_over_dim": true,
+            "trace": 16
+          },
+          {
+            "all_rows_active": true,
+            "dim": 4,
+            "gram_scalar_on_identity": "4",
+            "mask": 2,
+            "party": "B",
+            "rank": 4,
+            "rho_equals_identity_over_dim": true,
+            "trace": 16
+          },
+          {
+            "all_rows_active": true,
+            "dim": 4,
+            "gram_scalar_on_identity": "4",
+            "mask": 4,
+            "party": "C",
+            "rank": 4,
+            "rho_equals_identity_over_dim": true,
+            "trace": 16
+          },
+          {
+            "all_rows_active": true,
+            "dim": 2,
+            "gram_scalar_on_identity": "8",
+            "mask": 8,
+            "party": "D",
+            "rank": 2,
+            "rho_equals_identity_over_dim": true,
+            "trace": 16
+          }
+        ],
+        "T2": [
+          {
+            "all_rows_active": true,
+            "dim": 8,
+            "gram_scalar_on_identity": "1",
+            "mask": 1,
+            "party": "A",
+            "rank": 8,
+            "rho_equals_identity_over_dim": true,
+            "trace": 8
+          },
+          {
+            "all_rows_active": true,
+            "dim": 4,
+            "gram_scalar_on_identity": "2",
+            "mask": 2,
+            "party": "B",
+            "rank": 4,
+            "rho_equals_identity_over_dim": true,
+            "trace": 8
+          },
+          {
+            "all_rows_active": true,
+            "dim": 4,
+            "gram_scalar_on_identity": "2",
+            "mask": 4,
+            "party": "C",
+            "rank": 4,
+            "rho_equals_identity_over_dim": true,
+            "trace": 8
+          },
+          {
+            "all_rows_active": true,
+            "dim": 2,
+            "gram_scalar_on_identity": "4",
+            "mask": 8,
+            "party": "D",
+            "rank": 2,
+            "rho_equals_identity_over_dim": true,
+            "trace": 8
+          }
+        ]
+      },
+      "name": "balanced_singletons_rho_identity",
+      "ok": true
+    },
+    {
+      "detail": {
+        "ranks_T1": [
+          8,
+          4,
+          8,
+          4,
+          8,
+          4,
+          2
+        ],
+        "ranks_T2": [
+          8,
+          4,
+          8,
+          4,
+          8,
+          4,
+          2
+        ]
+      },
+      "name": "connected_party_level_all_cut_ranks_gt_1",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "both_concise_singleton_ranks_equal_local_dims",
+      "ok": true
+    },
+    {
+      "detail": {
+        "A_flattening_rank": 8,
+        "support": 8
+      },
+      "name": "T2_exact_rank_8_support_and_flattening",
+      "ok": true
+    },
+    {
+      "detail": {
+        "rank_interval": [
+          9,
+          14
+        ],
+        "symbolic_certificate": true,
+        "upper_bounds": {
+          "lifted_terms": 14,
+          "m2_seed_decomposition_verified": true,
+          "strassen7_times_bell2_14_verified": true,
+          "strassen_terms": 7,
+          "support_16_verified": true,
+          "support_terms": 16
+        }
+      },
+      "name": "T1_row_space_obstruction_rank_ge_9_and_upper_bounds",
+      "ok": true
+    },
+    {
+      "detail": {
+        "GL_equivalent": false,
+        "LU_equivalent": false,
+        "concise": true,
+        "concise_T1": true,
+        "concise_T2": true,
+        "local_dims": [
+          8,
+          4,
+          4,
+          2
+        ],
+        "norm_sq": {
+          "T1": 16,
+          "T2": 8
+        },
+        "rank_gap": {
+          "R_T1_lower": 9,
+          "R_T1_upper": 14,
+          "R_T2": 8
+        },
+        "reason_GL_LU": "GL maps preserve tensor rank; R(T2)=8 while R(T1)>=9. LU is a subgroup of GL; also ||T1||^2=16 != 8=||T2||^2 (unitary maps preserve norm exactly).",
+        "restriction_T1_le_T2": false,
+        "restriction_T2_le_T1": false,
+        "restriction_incomparable": true,
+        "restriction_lemma": "If S=(M_A(x)M_B(x)M_C(x)M_D)T with equal local dimensions and S,T concise, then rank(S_i)=dim_i <= rank(M_i) <= dim_i for every party i, so every M_i is invertible and S,T are GL-equivalent; in particular R(S)=R(T).",
+        "singleton_flattening_ranks": {
+          "T1": [
+            8,
+            4,
+            4,
+            2
+          ],
+          "T2": [
+            8,
+            4,
+            4,
+            2
+          ]
+        }
+      },
+      "name": "concise_rank_gap_restriction_incomparable_GL_LU_inequivalent",
+      "ok": true
+    },
+    {
+      "detail": {
+        "grouping_5to4_T1_matches": true,
+        "grouping_5to4_T2_matches": true,
+        "note": "Both 4-party tensors are connected at party level (all party-cut ranks > 1), but the 5-subsystem tensor factors across {A1,B,C}|{A2,D} with flattening rank 1 and equals the seed M2/Delta_4 tensor Bell. Splitting A reveals seed+Bell.",
+        "seed_Delta4_equals_T2_5_prod": true,
+        "seed_M2_equals_T1_5_prod": true,
+        "seed_support_sizes": {
+          "Bell": 2,
+          "Delta4": 4,
+          "M2": 8
+        },
+        "split": "A = A1 (x) A2; five subsystems (A1,A2,B,C,D)",
+        "subsystem_flattening_rank_T1": 1,
+        "subsystem_flattening_rank_T2": 1,
+        "subsystem_split": "{A1,B,C} | {A2,D}"
+      },
+      "name": "construction_caveat_split_A_reveals_seed_and_bell",
+      "ok": true
+    },
+    {
+      "detail": {
+        "T1_in_Tlq": true,
+        "T2_graph_code_excluded": true,
+        "T2_in_Tlq": true,
+        "graph_equals_T1": true,
+        "laminar_blind": true
+      },
+      "name": "T1_exact_graph_tensor_T2_not_graph_both_in_Tlq_laminar_blind",
+      "ok": true
+    },
+    {
+      "detail": {
+        "discrepancy_ids": [
+          "D1",
+          "D2",
+          "D3",
+          "D4"
+        ],
+        "obstruction_match": true,
+        "profile_match": true
+      },
+      "name": "target_data_parsed_as_data_replicated_no_refutations",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "novelty_verdict_recorded_with_sources",
+      "ok": true
+    }
+  ],
+  "graph_tensor_and_Tlq": {
+    "T2_graph_status": {
+      "B_matched_graph_tensor_is_T1": true,
+      "GL_equivalent_to_graph_tensor": false,
+      "nonzero_codeword_hamming_weights": [
+        2,
+        3,
+        3,
+        5,
+        5,
+        6,
+        8
+      ],
+      "rank_T1_lower": 9,
+      "rank_T2": 8,
+      "reason_not_GL_equivalent": "Any graph tensor with B(T2) must have the reconstructed weights and therefore be the graph tensor equal to T1 (up to local basis permutation), whose rank is >=9; GL maps preserve tensor rank, while R(T2)=8. In the given basis the support code also has weight-3 generators, not a disjoint weight-2 edge code.",
+      "support_code_basis_dim": 3,
+      "support_code_excludes_graph_edge_code": true,
+      "support_is_binary_linear_subspace": true,
+      "support_size": 8,
+      "weight_two_nonzero_codeword_count": 1
+    },
+    "T_lq_and_flat_lemma": {
+      "T1_in_T_lq": true,
+      "T1_in_T_lq_source": "T1 is a graph tensor; graph tensors lie in T_lq by Botero et al. arXiv:2604.18283v2 Sec. 1.2 / Proposition 4.12 (plus semiring Prop. 4.2).",
+      "T2_in_T_lq": true,
+      "conclusion": "T1 and T2 both lie in T_lq; every laminar quantum functional (including all singleton ones) takes the same value on T1 and T2, determined only by the labeled cut-rank profile [A,B,C,D,AB,AC,BC] = [8,4,4,2,8,8,4]. No laminar quantum functional separates the pair.",
+      "crossing_pair_count": 3,
+      "crossing_pairs": [
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          5,
+          6
+        ]
+      ],
+      "flat_all_14_ordered_T1": true,
+      "flat_all_14_ordered_T2": true,
+      "flat_cut_lemma_argument": "Lower: for any local invertible filter A, rank(rho_S(A psi)) <= rank(flattening_S(psi)) = r_S, so H_S(A psi) <= log2 r_S; at A=1 flatness gives equality. Upper: any admissible Young diagram \u03bb^(b) with (prod_b P_{\u03bb^(b)}) psi^{tensor n} != 0 individually has P_{\u03bb^(b)} psi^{tensor n} != 0; psi^{tensor n} lies in W_S^{tensor n} where W_S=supp(rho_S) has dimension r_S, so the S_n-type \u03bb^(b) has at most r_S rows and H(\u03bb^(b)/n) <= log2 r_S. Since F_theta <= F^theta, equality.",
+      "flat_cut_lemma_statement": "If every nontrivial bipartition marginal of nonzero psi is flat (rho_S = projector/r_S with entropy log2 r_S), then for every laminar theta: F^theta(psi)=F_theta(psi)=2^{sum_b theta(b) log2 r_b} = prod_b r_b^{theta(b)}. Hence psi is in T_lq and every laminar quantum functional depends only on the labeled cut-rank profile.",
+      "laminar_bipartition_count": 7,
+      "laminar_functionals_blind": true,
+      "laminar_subsets": 64,
+      "matched_complete_ordered_profiles": true,
+      "nonlaminar_subsets": 64,
+      "sample_laminar_values": [
+        {
+          "subset_masks": [
+            1
+          ],
+          "subset_size": 1,
+          "uniform_exponent_sum_log2": 3
+        },
+        {
+          "subset_masks": [
+            2
+          ],
+          "subset_size": 1,
+          "uniform_exponent_sum_log2": 2
+        },
+        {
+          "subset_masks": [
+            1,
+            2
+          ],
+          "subset_size": 2,
+          "uniform_exponent_sum_log2": 5
+        },
+        {
+          "subset_masks": [
+            3
+          ],
+          "subset_size": 1,
+          "uniform_exponent_sum_log2": 3
+        },
+        {
+          "subset_masks": [
+            1,
+            3
+          ],
+          "subset_size": 2,
+          "uniform_exponent_sum_log2": 6
+        }
+      ]
+    },
+    "graph": {
+      "edge_weights": {
+        "AB": 2,
+        "AC": 2,
+        "AD": 2,
+        "BC": 2,
+        "BD": 1,
+        "CD": 1
+      },
+      "graph_cut_rank_formula_matches_all_14_ordered_cuts": true,
+      "graph_tensor_equals_T1_exact": true,
+      "reconstructed_edge_weights_from_labeled_cut_ranks": {
+        "AB": "2",
+        "AC": "2",
+        "AD": "2",
+        "BC": "2",
+        "BD": "1",
+        "CD": "1"
+      },
+      "reconstructed_weights_match": true,
+      "unique_graph_tensor_for_B": true,
+      "uniqueness_reason": "n_ij^2 = r({i}) r({j}) / r({ij}) determines every edge weight from the labeled cut-rank function; distinct graph tensors cannot share B. Within-vertex incident-edge ordering is only a local basis permutation.",
+      "vertex_dims": {
+        "A": "8",
+        "B": "4",
+        "C": "4",
+        "D": "2"
+      },
+      "vertex_incident_edge_orders": {
+        "A": [
+          "AC",
+          "AB",
+          "AD"
+        ],
+        "B": [
+          "AB",
+          "BC"
+        ],
+        "C": [
+          "BC",
+          "AC"
+        ],
+        "D": [
+          "AD"
+        ]
+      }
+    }
+  },
+  "independent_reconstruction": {
+    "T1": {
+      "formula": "sum_{i,j,k,q in {0,1}} |(i,j,q)>_A |(j,k)>_B |(k,i)>_C |q>_D",
+      "norm_sq": 16,
+      "support_size": 16
+    },
+    "T2": {
+      "formula": "sum_{i=0..3,q in {0,1}} |(i,q)>_A |i>_B |i>_C |q>_D",
+      "norm_sq": 8,
+      "support_size": 8
+    },
+    "balanced_singletons": {
+      "T1": [
+        {
+          "all_rows_active": true,
+          "dim": 8,
+          "gram_scalar_on_identity": "2",
+          "mask": 1,
+          "party": "A",
+          "rank": 8,
+          "rho_equals_identity_over_dim": true,
+          "trace": 16
+        },
+        {
+          "all_rows_active": true,
+          "dim": 4,
+          "gram_scalar_on_identity": "4",
+          "mask": 2,
+          "party": "B",
+          "rank": 4,
+          "rho_equals_identity_over_dim": true,
+          "trace": 16
+        },
+        {
+          "all_rows_active": true,
+          "dim": 4,
+          "gram_scalar_on_identity": "4",
+          "mask": 4,
+          "party": "C",
+          "rank": 4,
+          "rho_equals_identity_over_dim": true,
+          "trace": 16
+        },
+        {
+          "all_rows_active": true,
+          "dim": 2,
+          "gram_scalar_on_identity": "8",
+          "mask": 8,
+          "party": "D",
+          "rank": 2,
+          "rho_equals_identity_over_dim": true,
+          "trace": 16
+        }
+      ],
+      "T2": [
+        {
+          "all_rows_active": true,
+          "dim": 8,
+          "gram_scalar_on_identity": "1",
+          "mask": 1,
+          "party": "A",
+          "rank": 8,
+          "rho_equals_identity_over_dim": true,
+          "trace": 8
+        },
+        {
+          "all_rows_active": true,
+          "dim": 4,
+          "gram_scalar_on_identity": "2",
+          "mask": 2,
+          "party": "B",
+          "rank": 4,
+          "rho_equals_identity_over_dim": true,
+          "trace": 8
+        },
+        {
+          "all_rows_active": true,
+          "dim": 4,
+          "gram_scalar_on_identity": "2",
+          "mask": 4,
+          "party": "C",
+          "rank": 4,
+          "rho_equals_identity_over_dim": true,
+          "trace": 8
+        },
+        {
+          "all_rows_active": true,
+          "dim": 2,
+          "gram_scalar_on_identity": "4",
+          "mask": 8,
+          "party": "D",
+          "rank": 2,
+          "rho_equals_identity_over_dim": true,
+          "trace": 8
+        }
+      ]
+    },
+    "concise": {
+      "T1": true,
+      "T2": true
+    },
+    "connected_party_level": {
+      "ok": true,
+      "ranks_T1_masks1to7": [
+        8,
+        4,
+        8,
+        4,
+        8,
+        4,
+        2
+      ],
+      "ranks_T2_masks1to7": [
+        8,
+        4,
+        8,
+        4,
+        8,
+        4,
+        2
+      ]
+    },
+    "dims": [
+      8,
+      4,
+      4,
+      2
+    ],
+    "matched_all_14_ordered": true,
+    "ordered_cut_profiles": {
+      "T1": {
+        "1": {
+          "cut_label": "A|BCD",
+          "dim_S": 8,
+          "dim_comp": 32,
+          "flat": true,
+          "gram_flatness_identity": true,
+          "mask": 1,
+          "nonzero_multiplicity": 8,
+          "norm_sq": 16,
+          "normalized_nonzero_eigenvalue": "1/8",
+          "parties_S": "A",
+          "parties_comp": "BCD",
+          "rank": 8,
+          "rank_G": 8,
+          "rank_M": 8,
+          "trace": 16,
+          "zero_multiplicity_S": 0,
+          "zero_multiplicity_comp": 24
+        },
+        "10": {
+          "cut_label": "BD|AC",
+          "dim_S": 8,
+          "dim_comp": 32,
+          "flat": true,
+          "gram_flatness_identity": true,
+          "mask": 10,
+          "nonzero_multiplicity": 8,
+          "norm_sq": 16,
+          "normalized_nonzero_eigenvalue": "1/8",
+          "parties_S": "BD",
+          "parties_comp": "AC",
+          "rank": 8,
+          "rank_G": 8,
+          "rank_M": 8,
+          "trace": 16,
+          "zero_multiplicity_S": 0,
+          "zero_multiplicity_comp": 24
+        },
+        "11": {
+          "cut_label": "ABD|C",
+          "dim_S": 64,
+          "dim_comp": 4,
+          "flat": true,
+          "gram_flatness_identity": true,
+          "mask": 11,
+          "nonzero_multiplicity": 4,
+          "norm_sq": 16,
+          "normalized_nonzero_eigenvalue": "1/4",
+          "parties_S": "ABD",
+          "parties_comp": "C",
+          "rank": 4,
+          "rank_G": 4,
+          "rank_M": 4,
+          "trace": 16,
+          "zero_multiplicity_S": 60,
+          "zero_multiplicity_comp": 0
+        },
+        "12": {
+          "cut_label": "CD|AB",
+          "dim_S": 8,
+          "dim_comp": 32,
+          "flat": true,
+          "gram_flatness_identity": true,
+          "mask": 12,
+          "nonzero_multiplicity": 8,
+          "norm_sq": 16,
+          "normalized_nonzero_eigenvalue": "1/8",
+          "parties_S": "CD",
+          "parties_comp": "AB",
+          "rank": 8,
+          "rank_G": 8,
+          "rank_M": 8,
+          "trace": 16,
+          "zero_multiplicity_S": 0,
+          "zero_multiplicity_comp": 24
+        },
+        "13": {
+          "cut_label": "ACD|B",
+          "dim_S": 64,
+          "dim_comp": 4,
+          "flat": true,
+          "gram_flatness_identity": true,
+          "mask": 13,
+          "nonzero_multiplicity": 4,
+          "norm_sq": 16,
+          "normalized_nonzero_eigenvalue": "1/4",
+          "parties_S": "ACD",
+          "parties_comp": "B",
+          "rank": 4,
+          "rank_G": 4,
+          "rank_M": 4,
+          "trace": 16,
+          "zero_multiplicity_S": 60,
+          "zero_multiplicity_comp": 0
+        },
+        "14": {
+          "cut_label": "BCD|A",
+          "dim_S": 32,
+          "dim_comp": 8,
+          "flat": true,
+          "gram_flatness_identity": true,
+          "mask": 14,
+          "nonzero_multiplicity": 8,
+          "norm_sq": 16,
+          "normalized_nonzero_eigenvalue": "1/8",
+          "parties_S": "BCD",
+          "parties_comp": "A",
+          "rank": 8,
+          "rank_G": 8,
+          "rank_M": 8,
+          "trace": 16,
+          "zero_multiplicity_S": 24,
+          "zero_multiplicity_comp": 0
+        },
+        "2": {
+          "cut_label": "B|ACD",
+          "dim_S": 4,
+          "dim_comp": 64,
+          "flat": true,
+          "gram_flatness_identity": true,
+          "mask": 2,
+          "nonzero_multiplicity": 4,
+          "norm_sq": 16,
+          "normalized_nonzero_eigenvalue": "1/4",
+          "parties_S": "B",
+          "parties_comp": "ACD",
+          "rank": 4,
+          "rank_G": 4,
+          "rank_M": 4,
+          "trace": 16,
+          "zero_multiplicity_S": 0,
+          "zero_multiplicity_comp": 60
+        },
+        "3": {
+          "cut_label": "AB|CD",
+          "dim_S": 32,
+          "dim_comp": 8,
+          "flat": true,
+          "gram_flatness_identity": true,
+          "mask": 3,
+          "nonzero_multiplicity": 8,
+          "norm_sq": 16,
+          "normalized_nonzero_eigenvalue": "1/8",
+          "parties_S": "AB",
+          "parties_comp": "CD",
+          "rank": 8,
+          "rank_G": 8,
+          "rank_M": 8,
+          "trace": 16,
+          "zero_multiplicity_S": 24,
+          "zero_multiplicity_comp": 0
+        },
+        "4": {
+          "cut_label": "C|ABD",
+          "dim_S": 4,
+          "dim_comp": 64,
+          "flat": true,
+          "gram_flatness_identity": true,
+          "mask": 4,
+          "nonzero_multiplicity": 4,
+          "norm_sq": 16,
+          "normalized_nonzero_eigenvalue": "1/4",
+          "parties_S": "C",
+          "parties_comp": "ABD",
+          "rank": 4,
+          "rank_G": 4,
+          "rank_M": 4,
+          "trace": 16,
+          "zero_multiplicity_S": 0,
+          "zero_multiplicity_comp": 60
+        },
+        "5": {
+          "cut_label": "AC|BD",
+          "dim_S": 32,
+          "dim_comp": 8,
+          "flat": true,
+          "gram_flatness_identity": true,
+          "mask": 5,
+          "nonzero_multiplicity": 8,
+          "norm_sq": 16,
+          "normalized_nonzero_eigenvalue": "1/8",
+          "parties_S": "AC",
+          "parties_comp": "BD",
+          "rank": 8,
+          "rank_G": 8,
+          "rank_M": 8,
+          "trace": 16,
+          "zero_multiplicity_S": 24,
+          "zero_multiplicity_comp": 0
+        },
+        "6": {
+          "cut_label": "BC|AD",
+          "dim_S": 16,
+          "dim_comp": 16,
+          "flat": true,
+          "gram_flatness_identity": true,
+          "mask": 6,
+          "nonzero_multiplicity": 4,
+          "norm_sq": 16,
+          "normalized_nonzero_eigenvalue": "1/4",
+          "parties_S": "BC",
+          "parties_comp": "AD",
+          "rank": 4,
+          "rank_G": 4,
+          "rank_M": 4,
+          "trace": 16,
+          "zero_multiplicity_S": 12,
+          "zero_multiplicity_comp": 12
+        },
+        "7": {
+          "cut_label": "ABC|D",
+          "dim_S": 128,
+          "dim_comp": 2,
+          "flat": true,
+          "gram_flatness_identity": true,
+          "mask": 7,
+          "nonzero_multiplicity": 2,
+          "norm_sq": 16,
+          "normalized_nonzero_eigenvalue": "1/2",
+          "parties_S": "ABC",
+          "parties_comp": "D",
+          "rank": 2,
+          "rank_G": 2,
+          "rank_M": 2,
+          "trace": 16,
+          "zero_multiplicity_S": 126,
+          "zero_multiplicity_comp": 0
+        },
+        "8": {
+          "cut_label": "D|ABC",
+          "dim_S": 2,
+          "dim_comp": 128,
+          "flat": true,
+          "gram_flatness_identity": true,
+          "mask": 8,
+          "nonzero_multiplicity": 2,
+          "norm_sq": 16,
+          "normalized_nonzero_eigenvalue": "1/2",
+          "parties_S": "D",
+          "parties_comp": "ABC",
+          "rank": 2,
+          "rank_G": 2,
+          "rank_M": 2,
+          "trace": 16,
+          "zero_multiplicity_S": 0,
+          "zero_multiplicity_comp": 126
+        },
+        "9": {
+          "cut_label": "AD|BC",
+          "dim_S": 16,
+          "dim_comp": 16,
+          "flat": true,
+          "gram_flatness_identity": true,
+          "mask": 9,
+          "nonzero_multiplicity": 4,
+          "norm_sq": 16,
+          "normalized_nonzero_eigenvalue": "1/4",
+          "parties_S": "AD",
+          "parties_comp": "BC",
+          "rank": 4,
+          "rank_G": 4,
+          "rank_M": 4,
+          "trace": 16,
+          "zero_multiplicity_S": 12,
+          "zero_multiplicity_comp": 12
+        }
+      },
+      "T2": {
+        "1": {
+          "cut_label": "A|BCD",
+          "dim_S": 8,
+          "dim_comp": 32,
+          "flat": true,
+          "gram_flatness_identity": true,
+          "mask": 1,
+          "nonzero_multiplicity": 8,
+          "norm_sq": 8,
+          "normalized_nonzero_eigenvalue": "1/8",
+          "parties_S": "A",
+          "parties_comp": "BCD",
+          "rank": 8,
+          "rank_G": 8,
+          "rank_M": 8,
+          "trace": 8,
+          "zero_multiplicity_S": 0,
+          "zero_multiplicity_comp": 24
+        },
+        "10": {
+          "cut_label": "BD|AC",
+          "dim_S": 8,
+          "dim_comp": 32,
+          "flat": true,
+          "gram_flatness_identity": true,
+          "mask": 10,
+          "nonzero_multiplicity": 8,
+          "norm_sq": 8,
+          "normalized_nonzero_eigenvalue": "1/8",
+          "parties_S": "BD",
+          "parties_comp": "AC",
+          "rank": 8,
+          "rank_G": 8,
+          "rank_M": 8,
+          "trace": 8,
+          "zero_multiplicity_S": 0,
+          "zero_multiplicity_comp": 24
+        },
+        "11": {
+          "cut_label": "ABD|C",
+          "dim_S": 64,
+          "dim_comp": 4,
+          "flat": true,
+          "gram_flatness_identity": true,
+          "mask": 11,
+          "nonzero_multiplicity": 4,
+          "norm_sq": 8,
+          "normalized_nonzero_eigenvalue": "1/4",
+          "parties_S": "ABD",
+          "parties_comp": "C",
+          "rank": 4,
+          "rank_G": 4,
+          "rank_M": 4,
+          "trace": 8,
+          "zero_multiplicity_S": 60,
+          "zero_multiplicity_comp": 0
+        },
+        "12": {
+          "cut_label": "CD|AB",
+          "dim_S": 8,
+          "dim_comp": 32,
+          "flat": true,
+          "gram_flatness_identity": true,
+          "mask": 12,
+          "nonzero_multiplicity": 8,
+          "norm_sq": 8,
+          "normalized_nonzero_eigenvalue": "1/8",
+          "parties_S": "CD",
+          "parties_comp": "AB",
+          "rank": 8,
+          "rank_G": 8,
+          "rank_M": 8,
+          "trace": 8,
+          "zero_multiplicity_S": 0,
+          "zero_multiplicity_comp": 24
+        },
+        "13": {
+          "cut_label": "ACD|B",
+          "dim_S": 64,
+          "dim_comp": 4,
+          "flat": true,
+          "gram_flatness_identity": true,
+          "mask": 13,
+          "nonzero_multiplicity": 4,
+          "norm_sq": 8,
+          "normalized_nonzero_eigenvalue": "1/4",
+          "parties_S": "ACD",
+          "parties_comp": "B",
+          "rank": 4,
+          "rank_G": 4,
+          "rank_M": 4,
+          "trace": 8,
+          "zero_multiplicity_S": 60,
+          "zero_multiplicity_comp": 0
+        },
+        "14": {
+          "cut_label": "BCD|A",
+          "dim_S": 32,
+          "dim_comp": 8,
+          "flat": true,
+          "gram_flatness_identity": true,
+          "mask": 14,
+          "nonzero_multiplicity": 8,
+          "norm_sq": 8,
+          "normalized_nonzero_eigenvalue": "1/8",
+          "parties_S": "BCD",
+          "parties_comp": "A",
+          "rank": 8,
+          "rank_G": 8,
+          "rank_M": 8,
+          "trace": 8,
+          "zero_multiplicity_S": 24,
+          "zero_multiplicity_comp": 0
+        },
+        "2": {
+          "cut_label": "B|ACD",
+          "dim_S": 4,
+          "dim_comp": 64,
+          "flat": true,
+          "gram_flatness_identity": true,
+          "mask": 2,
+          "nonzero_multiplicity": 4,
+          "norm_sq": 8,
+          "normalized_nonzero_eigenvalue": "1/4",
+          "parties_S": "B",
+          "parties_comp": "ACD",
+          "rank": 4,
+          "rank_G": 4,
+          "rank_M": 4,
+          "trace": 8,
+          "zero_multiplicity_S": 0,
+          "zero_multiplicity_comp": 60
+        },
+        "3": {
+          "cut_label": "AB|CD",
+          "dim_S": 32,
+          "dim_comp": 8,
+          "flat": true,
+          "gram_flatness_identity": true,
+          "mask": 3,
+          "nonzero_multiplicity": 8,
+          "norm_sq": 8,
+          "normalized_nonzero_eigenvalue": "1/8",
+          "parties_S": "AB",
+          "parties_comp": "CD",
+          "rank": 8,
+          "rank_G": 8,
+          "rank_M": 8,
+          "trace": 8,
+          "zero_multiplicity_S": 24,
+          "zero_multiplicity_comp": 0
+        },
+        "4": {
+          "cut_label": "C|ABD",
+          "dim_S": 4,
+          "dim_comp": 64,
+          "flat": true,
+          "gram_flatness_identity": true,
+          "mask": 4,
+          "nonzero_multiplicity": 4,
+          "norm_sq": 8,
+          "normalized_nonzero_eigenvalue": "1/4",
+          "parties_S": "C",
+          "parties_comp": "ABD",
+          "rank": 4,
+          "rank_G": 4,
+          "rank_M": 4,
+          "trace": 8,
+          "zero_multiplicity_S": 0,
+          "zero_multiplicity_comp": 60
+        },
+        "5": {
+          "cut_label": "AC|BD",
+          "dim_S": 32,
+          "dim_comp": 8,
+          "flat": true,
+          "gram_flatness_identity": true,
+          "mask": 5,
+          "nonzero_multiplicity": 8,
+          "norm_sq": 8,
+          "normalized_nonzero_eigenvalue": "1/8",
+          "parties_S": "AC",
+          "parties_comp": "BD",
+          "rank": 8,
+          "rank_G": 8,
+          "rank_M": 8,
+          "trace": 8,
+          "zero_multiplicity_S": 24,
+          "zero_multiplicity_comp": 0
+        },
+        "6": {
+          "cut_label": "BC|AD",
+          "dim_S": 16,
+          "dim_comp": 16,
+          "flat": true,
+          "gram_flatness_identity": true,
+          "mask": 6,
+          "nonzero_multiplicity": 4,
+          "norm_sq": 8,
+          "normalized_nonzero_eigenvalue": "1/4",
+          "parties_S": "BC",
+          "parties_comp": "AD",
+          "rank": 4,
+          "rank_G": 4,
+          "rank_M": 4,
+          "trace": 8,
+          "zero_multiplicity_S": 12,
+          "zero_multiplicity_comp": 12
+        },
+        "7": {
+          "cut_label": "ABC|D",
+          "dim_S": 128,
+          "dim_comp": 2,
+          "flat": true,
+          "gram_flatness_identity": true,
+          "mask": 7,
+          "nonzero_multiplicity": 2,
+          "norm_sq": 8,
+          "normalized_nonzero_eigenvalue": "1/2",
+          "parties_S": "ABC",
+          "parties_comp": "D",
+          "rank": 2,
+          "rank_G": 2,
+          "rank_M": 2,
+          "trace": 8,
+          "zero_multiplicity_S": 126,
+          "zero_multiplicity_comp": 0
+        },
+        "8": {
+          "cut_label": "D|ABC",
+          "dim_S": 2,
+          "dim_comp": 128,
+          "flat": true,
+          "gram_flatness_identity": true,
+          "mask": 8,
+          "nonzero_multiplicity": 2,
+          "norm_sq": 8,
+          "normalized_nonzero_eigenvalue": "1/2",
+          "parties_S": "D",
+          "parties_comp": "ABC",
+          "rank": 2,
+          "rank_G": 2,
+          "rank_M": 2,
+          "trace": 8,
+          "zero_multiplicity_S": 0,
+          "zero_multiplicity_comp": 126
+        },
+        "9": {
+          "cut_label": "AD|BC",
+          "dim_S": 16,
+          "dim_comp": 16,
+          "flat": true,
+          "gram_flatness_identity": true,
+          "mask": 9,
+          "nonzero_multiplicity": 4,
+          "norm_sq": 8,
+          "normalized_nonzero_eigenvalue": "1/4",
+          "parties_S": "AD",
+          "parties_comp": "BC",
+          "rank": 4,
+          "rank_G": 4,
+          "rank_M": 4,
+          "trace": 8,
+          "zero_multiplicity_S": 12,
+          "zero_multiplicity_comp": 12
+        }
+      }
+    },
+    "unordered_cut_profiles_masks1to7": [
+      {
+        "T1": {
+          "cut_label": "A|BCD",
+          "dim_S": 8,
+          "dim_comp": 32,
+          "flat": true,
+          "gram_flatness_identity": true,
+          "mask": 1,
+          "nonzero_multiplicity": 8,
+          "norm_sq": 16,
+          "normalized_nonzero_eigenvalue": "1/8",
+          "parties_S": "A",
+          "parties_comp": "BCD",
+          "rank": 8,
+          "rank_G": 8,
+          "rank_M": 8,
+          "trace": 16,
+          "zero_multiplicity_S": 0,
+          "zero_multiplicity_comp": 24
+        },
+        "T2": {
+          "cut_label": "A|BCD",
+          "dim_S": 8,
+          "dim_comp": 32,
+          "flat": true,
+          "gram_flatness_identity": true,
+          "mask": 1,
+          "nonzero_multiplicity": 8,
+          "norm_sq": 8,
+          "normalized_nonzero_eigenvalue": "1/8",
+          "parties_S": "A",
+          "parties_comp": "BCD",
+          "rank": 8,
+          "rank_G": 8,
+          "rank_M": 8,
+          "trace": 8,
+          "zero_multiplicity_S": 0,
+          "zero_multiplicity_comp": 24
+        },
+        "canonical_mask": 1,
+        "cut_label": "A|BCD",
+        "matched": true
+      },
+      {
+        "T1": {
+          "cut_label": "B|ACD",
+          "dim_S": 4,
+          "dim_comp": 64,
+          "flat": true,
+          "gram_flatness_identity": true,
+          "mask": 2,
+          "nonzero_multiplicity": 4,
+          "norm_sq": 16,
+          "normalized_nonzero_eigenvalue": "1/4",
+          "parties_S": "B",
+          "parties_comp": "ACD",
+          "rank": 4,
+          "rank_G": 4,
+          "rank_M": 4,
+          "trace": 16,
+          "zero_multiplicity_S": 0,
+          "zero_multiplicity_comp": 60
+        },
+        "T2": {
+          "cut_label": "B|ACD",
+          "dim_S": 4,
+          "dim_comp": 64,
+          "flat": true,
+          "gram_flatness_identity": true,
+          "mask": 2,
+          "nonzero_multiplicity": 4,
+          "norm_sq": 8,
+          "normalized_nonzero_eigenvalue": "1/4",
+          "parties_S": "B",
+          "parties_comp": "ACD",
+          "rank": 4,
+          "rank_G": 4,
+          "rank_M": 4,
+          "trace": 8,
+          "zero_multiplicity_S": 0,
+          "zero_multiplicity_comp": 60
+        },
+        "canonical_mask": 2,
+        "cut_label": "B|ACD",
+        "matched": true
+      },
+      {
+        "T1": {
+          "cut_label": "AB|CD",
+          "dim_S": 32,
+          "dim_comp": 8,
+          "flat": true,
+          "gram_flatness_identity": true,
+          "mask": 3,
+          "nonzero_multiplicity": 8,
+          "norm_sq": 16,
+          "normalized_nonzero_eigenvalue": "1/8",
+          "parties_S": "AB",
+          "parties_comp": "CD",
+          "rank": 8,
+          "rank_G": 8,
+          "rank_M": 8,
+          "trace": 16,
+          "zero_multiplicity_S": 24,
+          "zero_multiplicity_comp": 0
+        },
+        "T2": {
+          "cut_label": "AB|CD",
+          "dim_S": 32,
+          "dim_comp": 8,
+          "flat": true,
+          "gram_flatness_identity": true,
+          "mask": 3,
+          "nonzero_multiplicity": 8,
+          "norm_sq": 8,
+          "normalized_nonzero_eigenvalue": "1/8",
+          "parties_S": "AB",
+          "parties_comp": "CD",
+          "rank": 8,
+          "rank_G": 8,
+          "rank_M": 8,
+          "trace": 8,
+          "zero_multiplicity_S": 24,
+          "zero_multiplicity_comp": 0
+        },
+        "canonical_mask": 3,
+        "cut_label": "AB|CD",
+        "matched": true
+      },
+      {
+        "T1": {
+          "cut_label": "C|ABD",
+          "dim_S": 4,
+          "dim_comp": 64,
+          "flat": true,
+          "gram_flatness_identity": true,
+          "mask": 4,
+          "nonzero_multiplicity": 4,
+          "norm_sq": 16,
+          "normalized_nonzero_eigenvalue": "1/4",
+          "parties_S": "C",
+          "parties_comp": "ABD",
+          "rank": 4,
+          "rank_G": 4,
+          "rank_M": 4,
+          "trace": 16,
+          "zero_multiplicity_S": 0,
+          "zero_multiplicity_comp": 60
+        },
+        "T2": {
+          "cut_label": "C|ABD",
+          "dim_S": 4,
+          "dim_comp": 64,
+          "flat": true,
+          "gram_flatness_identity": true,
+          "mask": 4,
+          "nonzero_multiplicity": 4,
+          "norm_sq": 8,
+          "normalized_nonzero_eigenvalue": "1/4",
+          "parties_S": "C",
+          "parties_comp": "ABD",
+          "rank": 4,
+          "rank_G": 4,
+          "rank_M": 4,
+          "trace": 8,
+          "zero_multiplicity_S": 0,
+          "zero_multiplicity_comp": 60
+        },
+        "canonical_mask": 4,
+        "cut_label": "C|ABD",
+        "matched": true
+      },
+      {
+        "T1": {
+          "cut_label": "AC|BD",
+          "dim_S": 32,
+          "dim_comp": 8,
+          "flat": true,
+          "gram_flatness_identity": true,
+          "mask": 5,
+          "nonzero_multiplicity": 8,
+          "norm_sq": 16,
+          "normalized_nonzero_eigenvalue": "1/8",
+          "parties_S": "AC",
+          "parties_comp": "BD",
+          "rank": 8,
+          "rank_G": 8,
+          "rank_M": 8,
+          "trace": 16,
+          "zero_multiplicity_S": 24,
+          "zero_multiplicity_comp": 0
+        },
+        "T2": {
+          "cut_label": "AC|BD",
+          "dim_S": 32,
+          "dim_comp": 8,
+          "flat": true,
+          "gram_flatness_identity": true,
+          "mask": 5,
+          "nonzero_multiplicity": 8,
+          "norm_sq": 8,
+          "normalized_nonzero_eigenvalue": "1/8",
+          "parties_S": "AC",
+          "parties_comp": "BD",
+          "rank": 8,
+          "rank_G": 8,
+          "rank_M": 8,
+          "trace": 8,
+          "zero_multiplicity_S": 24,
+          "zero_multiplicity_comp": 0
+        },
+        "canonical_mask": 5,
+        "cut_label": "AC|BD",
+        "matched": true
+      },
+      {
+        "T1": {
+          "cut_label": "BC|AD",
+          "dim_S": 16,
+          "dim_comp": 16,
+          "flat": true,
+          "gram_flatness_identity": true,
+          "mask": 6,
+          "nonzero_multiplicity": 4,
+          "norm_sq": 16,
+          "normalized_nonzero_eigenvalue": "1/4",
+          "parties_S": "BC",
+          "parties_comp": "AD",
+          "rank": 4,
+          "rank_G": 4,
+          "rank_M": 4,
+          "trace": 16,
+          "zero_multiplicity_S": 12,
+          "zero_multiplicity_comp": 12
+        },
+        "T2": {
+          "cut_label": "BC|AD",
+          "dim_S": 16,
+          "dim_comp": 16,
+          "flat": true,
+          "gram_flatness_identity": true,
+          "mask": 6,
+          "nonzero_multiplicity": 4,
+          "norm_sq": 8,
+          "normalized_nonzero_eigenvalue": "1/4",
+          "parties_S": "BC",
+          "parties_comp": "AD",
+          "rank": 4,
+          "rank_G": 4,
+          "rank_M": 4,
+          "trace": 8,
+          "zero_multiplicity_S": 12,
+          "zero_multiplicity_comp": 12
+        },
+        "canonical_mask": 6,
+        "cut_label": "BC|AD",
+        "matched": true
+      },
+      {
+        "T1": {
+          "cut_label": "ABC|D",
+          "dim_S": 128,
+          "dim_comp": 2,
+          "flat": true,
+          "gram_flatness_identity": true,
+          "mask": 7,
+          "nonzero_multiplicity": 2,
+          "norm_sq": 16,
+          "normalized_nonzero_eigenvalue": "1/2",
+          "parties_S": "ABC",
+          "parties_comp": "D",
+          "rank": 2,
+          "rank_G": 2,
+          "rank_M": 2,
+          "trace": 16,
+          "zero_multiplicity_S": 126,
+          "zero_multiplicity_comp": 0
+        },
+        "T2": {
+          "cut_label": "ABC|D",
+          "dim_S": 128,
+          "dim_comp": 2,
+          "flat": true,
+          "gram_flatness_identity": true,
+          "mask": 7,
+          "nonzero_multiplicity": 2,
+          "norm_sq": 8,
+          "normalized_nonzero_eigenvalue": "1/2",
+          "parties_S": "ABC",
+          "parties_comp": "D",
+          "rank": 2,
+          "rank_G": 2,
+          "rank_M": 2,
+          "trace": 8,
+          "zero_multiplicity_S": 126,
+          "zero_multiplicity_comp": 0
+        },
+        "canonical_mask": 7,
+        "cut_label": "ABC|D",
+        "matched": true
+      }
+    ]
+  },
+  "lane": "round17_fourparty_audit",
+  "novelty_audit": {
+    "bounded_search_caveat": "Search/repo audit is bounded; absence of an identical printed pair is not a proof of novelty.",
+    "closest_prior": [
+      {
+        "citation": "A. Botero, M. Christandl, T. C. Fraser, I. Leigh, H. Nieuwboer, On quantum functionals for higher-order tensors, arXiv:2604.18283v2 (18 Sep 2026).",
+        "id": "botero_2026",
+        "urls": [
+          "https://arxiv.org/abs/2604.18283",
+          "https://arxiv.org/html/2604.18283v2"
+        ],
+        "used": "Def. 2.8/2.9 (laminar weightings), Def. 2.12/2.15 (upper/lower quantum functionals), Def. 4.1 (T_lq), Prop. 4.2 (sub-semiring), Prop. 4.12 + Sec. 1.2 (graph tensors in T_lq).",
+        "version": "v2, 18 Sep 2026, 28 pages, unrefereed preprint"
+      },
+      {
+        "citation": "M. Christandl, P. Vrana, J. Zuiddam, Asymptotic tensor rank of graph tensors: beyond matrix multiplication, J. Comput. Complex. 28:57 (2019), arXiv:1609.07476v2 (10 Sep 2019).",
+        "doi": "10.1007/s00037-018-0172-8",
+        "id": "cvz_graph_tensors",
+        "urls": [
+          "https://arxiv.org/abs/1609.07476",
+          "https://arxiv.org/html/1609.07476v2"
+        ],
+        "used": "Graph-tensor definition (Sec. 2.1); triangle graph tensor = 2x2 matrix multiplication tensor; asymptotic rank context."
+      },
+      {
+        "citation": "A. Houlberg, Four-party tensors indistinguishable under every proper grouping have limiting asymptotic conversion rate 13/14, Version 1.1.0 (14 Dec 2026), Zenodo DOI 10.5281/zenodo.25205987.",
+        "id": "houlberg_2026",
+        "urls": [
+          "https://aixiv.online/abs/2612.06590",
+          "https://aixiv.online/pdf/2612.06590"
+        ],
+        "used": "Theorem 2.1, Proposition 3.3 (spectra U_q,V_q), Proposition 3.5/Cor 3.6 (equivalence after mergers), Proposition 3.7 (minimal degree in homogeneous matching class): closest connected balanced four-party matched-spectrum separation, but asymptotic conversion rate rather than tensor rank and non-flat 2|2 cuts.",
+        "version": "v1.1.0, 14 Dec 2026, 43 pages; AI-authored packet/unrefereed; note https://arxiv.org/abs/2612.06590 resolves to an unrelated PINN paper (metadata ID-collision)."
+      },
+      {
+        "citation": "S. Winograd, On multiplication of 2 x 2 matrices, Linear Algebra Appl. 4(4) (1971) 381-388, DOI 10.1016/0024-3795(71)90009-7 (metadata/classical context via sources/lane4_sources.md); Strassen 1969 rank-7 decomposition independently reconstructed exactly in this lane.",
+        "id": "winograd_1971_context",
+        "urls": [
+          "https://doi.org/10.1016/0024-3795(71)90009-7"
+        ],
+        "used": "Classical context that R(M_2)=7; audited explicit Strassen 7-term decomposition is exact over Q/integers and needs no external lower bound for the 14-term upper bound."
+      }
+    ],
+    "not_novel_or_prior": [
+      "B does not determine tensor rank / SLOCC / LU class: prior exact pairs (D_2 vs W, D_3 vs cw_2, 3EPR vs 2GHZ) and the 3-party (Delta_4,M_2) flat-spectrum rank gap 4 vs 7 (Strassen/Winograd; repo source audit C1).",
+      "Graph-tensor cut-rank reconstruction and balancedness; triangle graph tensor = M_2; graph tensors in T_lq (CVZ 1609.07476v2; Botero et al. 2604.18283v2 Prop 4.12).",
+      "General target of connected balanced four-party matched-Schmidt-spectra separation appears prior in Houlberg v1.1.0 (aixiv 2612.06590 packet; Theorem 2.1; rate 13/14 vs 1)."
+    ],
+    "possibly_incremental_or_new": [
+      "Explicit (8,4,4,2) all-flat matched-B pair T1,T2 with exact single-copy rank separation 8 vs >=9 (search-bounded; no identical pair found).",
+      "Tighter explicit 14-term Strassen*Bell upper bound on R(T1) narrowing [9,16] to [9,14].",
+      "Audit recognition that T1 is exactly a graph tensor and T2 is a non-graph tensor in T_lq with all laminar quantum functionals blind."
+    ],
+    "rating": "incremental_explicit_instance",
+    "search_log": [
+      {
+        "note": "startup test-query response id",
+        "provider": "openai",
+        "query": "matched-B rank separation four-party connected tensor concise restriction incomparability",
+        "response_id": "my09eg04utlw42"
+      },
+      {
+        "provider": "openai",
+        "query": "Botero Christandl Fraser Leigh Nieuwboer quantum functionals higher-order tensors laminar T_lq graph tensors",
+        "response_id": "my09fgyhhl4w7u"
+      },
+      {
+        "provider": "openai",
+        "query": "four-party tensors indistinguishable under every proper grouping asymptotic conversion rate 13/14 arXiv 2612.06590",
+        "response_id": "my09gl6vl0129r"
+      },
+      {
+        "provider": "openai",
+        "query": "\"identical\" \"bipartition\" spectra \"four-party\" tensor rank different connected balanced example",
+        "response_id": "my09ilcgnv8w5p"
+      },
+      {
+        "provider": "openai",
+        "query": "\"graph tensor\" triangle matrix multiplication tensor rank 7 Christandl Vrana Zuiddam",
+        "response_id": "my09ihghmzii1u"
+      },
+      {
+        "provider": "openai",
+        "query": "M2 tensor 2x2 matrix multiplication Delta_4 identical bipartition spectra rank separation",
+        "response_id": "my09i3el8wyuid"
+      },
+      {
+        "note": "arxiv.org/2612.06590 is a physics-informed neural network paper, unrelated to the aixiv packet",
+        "provider": "openai",
+        "query": "arxiv 2612.06590 metadata collision check",
+        "response_id": "my09gt2sthwfdq"
+      }
+    ],
+    "verdict": "LOW / INCREMENTAL EXPLICIT INSTANCE, NOT BROADLY NOVEL. The construction is a standard shared-party Bell lift of the classical/prior 3-party matched-spectrum pair (Delta_4, M_2) (flat rank 4 vs rank 7). Prior literature already contains connected balanced four-party tensors with identical complete labeled Schmidt spectra (Houlberg v1.1.0 U_q,V_q with asymptotic conversion-rate separation 13/14 vs 1; different family, non-flat 2|2 cuts, equal rank 3q^6). T1 is exactly a weighted graph tensor in T_lq and T2 is also in T_lq; all laminar quantum functionals are blind. The only potentially new content is the explicit small-format (8,4,4,2) all-flat pair, the exact row-space no-rank-one certificate and the tighter 14-term upper bound, packaged as a controlled Level-I example; no new phenomenon, spectral point, or geometric-price separation."
+  },
+  "open_risks": [
+    "Exact tensor rank of T1 is certified only in [9,14]; the row-space obstruction rules out rank 8 but does not rule out 9..13.",
+    "No conclusion is drawn about general universal spectral points or geometric prices separating T1,T2 beyond all singleton/laminar quantum functionals being blind.",
+    "Novelty search is bounded; absence of an identical pair in audited sources is not proof of novelty.",
+    "Closest prior Houlberg packet is unrefereed/AI-authored and its aixiv URL id collides with an unrelated arxiv.org paper; used only for literature positioning.",
+    "Target lane parameter cap discrepancy D1 and one-sided zero multiplicity evidence gap D3 remain in target files (audit does not modify target files)."
+  ],
+  "owner": "round17-fourparty-audit",
+  "parameters": {
+    "caps": {
+      "dims": [
+        8,
+        4,
+        4,
+        2
+      ],
+      "laminar_subsets_enumerated": "2^7 = 128",
+      "max_active_rank_matrix": {
+        "cols": 16,
+        "rows": 16
+      },
+      "max_dimension_side": 128,
+      "ordered_cuts_computed": "masks 1..14 (7 unordered pairs; both sides)",
+      "polynomial_minors": "4 square 2x2 minors + det C over Q[x00,x10,x01,x11]",
+      "tensor_support_max": 16
+    },
+    "exact_arithmetic": "int/Fraction",
+    "no_floating_point": true,
+    "no_randomness": true,
+    "no_sibling_imports": true,
+    "no_wall_clock": true
+  },
+  "prefix": "R17FOURAUD-",
+  "rank_audit": {
+    "T1": {
+      "A_row_rank": 8,
+      "basis_nonzero_block_ranks": [
+        {
+          "a": 0,
+          "i": 0,
+          "j": 0,
+          "q": 0,
+          "rank": 2,
+          "slice_q": 0
+        },
+        {
+          "a": 1,
+          "i": 0,
+          "j": 0,
+          "q": 1,
+          "rank": 2,
+          "slice_q": 1
+        },
+        {
+          "a": 2,
+          "i": 0,
+          "j": 1,
+          "q": 0,
+          "rank": 2,
+          "slice_q": 0
+        },
+        {
+          "a": 3,
+          "i": 0,
+          "j": 1,
+          "q": 1,
+          "rank": 2,
+          "slice_q": 1
+        },
+        {
+          "a": 4,
+          "i": 1,
+          "j": 0,
+          "q": 0,
+          "rank": 2,
+          "slice_q": 0
+        },
+        {
+          "a": 5,
+          "i": 1,
+          "j": 0,
+          "q": 1,
+          "rank": 2,
+          "slice_q": 1
+        },
+        {
+          "a": 6,
+          "i": 1,
+          "j": 1,
+          "q": 0,
+          "rank": 2,
+          "slice_q": 0
+        },
+        {
+          "a": 7,
+          "i": 1,
+          "j": 1,
+          "q": 1,
+          "rank": 2,
+          "slice_q": 1
+        }
+      ],
+      "basis_row_count": 8,
+      "block_structure_ok": true,
+      "cut_label": "A|BCD",
+      "mask": 1,
+      "no_nonzero_rank_one_in_row_space": true,
+      "rank8_decomposition_soundness": {
+        "conclusion": "No rank-8 decomposition; R(T1) >= 9.",
+        "field_C_loophole": "The polynomial minor certificate has integer coefficients and only uses that a field has no nonzero nilpotents; it holds over C (also Q, and any characteristic). Rank inequalities are field-independent.",
+        "flattening_rank_equals_8": true,
+        "rank8_forces_8_independent_m_and_a": true,
+        "reason_rows_span": "If T1=sum_{l=1}^8 a_l (x) m_l with m_l rank-one, flattening M=U V^T with 8 columns/rows; rank(M)=8 forces rank(U)=rank(V)=8. Thus {a_l} and {m_l} are independent, rowspace(M)=span{m_l} (both dimension 8), so every nonzero m_l lies in rowspace(M). Rank-one m_l cannot lie there; contradiction.",
+        "zero_or_empty_term_loophole": "A zero a_l or m_l makes the term zero, leaving <=7 rank-one terms and rank(M)<=7<8. Empty/zero matrices/cuts do not occur: T1 is nonzero, all cut dimensions are positive, and any nonzero m=b(x)c(x)d has at least one nonzero D-slice."
+      },
+      "rank_interval_T1": [
+        9,
+        14
+      ],
+      "row_slices": "8 basis rows; slice for D=q is block_diag(C_q,C_q)",
+      "symbolic_slice_certificate": {
+        "basis_evaluation_matches_actual_slices": true,
+        "conclusion": "For every q the D=q B-C slice of an arbitrary row-space element is block_diag(C_q,C_q). The 2x2 minors include x_00^2, x_10^2, x_01^2, x_11^2; over any field (including C) rank <= 1 forces C_q=0. Thus every nonzero row-space element has some nonzero slice of rank >=2 and no nonzero rank-one b(x)c(x)d lies in the row space.",
+        "det_C_expression": "-1*x_10*x_01 + 1*x_00*x_11",
+        "det_C_ok": true,
+        "direct_sum_over_D_slices": true,
+        "matrix_entries": [
+          [
+            "1*x_00",
+            "1*x_10",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1*x_00",
+            "1*x_10"
+          ],
+          [
+            "1*x_01",
+            "1*x_11",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1*x_01",
+            "1*x_11"
+          ]
+        ],
+        "minor_expressions": {
+          "minor_rows01_cols02": "1*x_00^2",
+          "minor_rows01_cols13": "1*x_10^2",
+          "minor_rows23_cols02": "1*x_01^2",
+          "minor_rows23_cols13": "1*x_11^2"
+        },
+        "square_minors_equal_variable_squares": true,
+        "variables": {
+          "(0, 0)": "x_00",
+          "(0, 1)": "x_01",
+          "(1, 0)": "x_10",
+          "(1, 1)": "x_11"
+        }
+      },
+      "target_claim_rank_upper_16_verified": true,
+      "target_rank_interval_9_16_still_open_narrowed_to_9_14": {
+        "audit_interval": [
+          9,
+          14
+        ],
+        "target": [
+          9,
+          16
+        ]
+      },
+      "upper_bounds": {
+        "lifted_terms": 14,
+        "m2_seed_decomposition_verified": true,
+        "strassen7_times_bell2_14_verified": true,
+        "strassen_terms": 7,
+        "support_16_verified": true,
+        "support_terms": 16
+      }
+    },
+    "T2": {
+      "A_flattening_rank": 8,
+      "exact_tensor_rank": 8,
+      "support": 8
+    }
+  },
+  "restriction_and_equivalence": {
+    "GL_equivalent": false,
+    "LU_equivalent": false,
+    "concise": true,
+    "concise_T1": true,
+    "concise_T2": true,
+    "local_dims": [
+      8,
+      4,
+      4,
+      2
+    ],
+    "norm_sq": {
+      "T1": 16,
+      "T2": 8
+    },
+    "rank_gap": {
+      "R_T1_lower": 9,
+      "R_T1_upper": 14,
+      "R_T2": 8
+    },
+    "reason_GL_LU": "GL maps preserve tensor rank; R(T2)=8 while R(T1)>=9. LU is a subgroup of GL; also ||T1||^2=16 != 8=||T2||^2 (unitary maps preserve norm exactly).",
+    "restriction_T1_le_T2": false,
+    "restriction_T2_le_T1": false,
+    "restriction_incomparable": true,
+    "restriction_lemma": "If S=(M_A(x)M_B(x)M_C(x)M_D)T with equal local dimensions and S,T concise, then rank(S_i)=dim_i <= rank(M_i) <= dim_i for every party i, so every M_i is invertible and S,T are GL-equivalent; in particular R(S)=R(T).",
+    "singleton_flattening_ranks": {
+      "T1": [
+        8,
+        4,
+        4,
+        2
+      ],
+      "T2": [
+        8,
+        4,
+        4,
+        2
+      ]
+    }
+  },
+  "round": 17,
+  "sources": [
+    {
+      "citation": "A. Botero, M. Christandl, T. C. Fraser, I. Leigh, H. Nieuwboer, On quantum functionals for higher-order tensors, arXiv:2604.18283v2 (18 Sep 2026).",
+      "id": "botero_2026",
+      "urls": [
+        "https://arxiv.org/abs/2604.18283",
+        "https://arxiv.org/html/2604.18283v2"
+      ],
+      "used": "Def. 2.8/2.9 (laminar weightings), Def. 2.12/2.15 (upper/lower quantum functionals), Def. 4.1 (T_lq), Prop. 4.2 (sub-semiring), Prop. 4.12 + Sec. 1.2 (graph tensors in T_lq).",
+      "version": "v2, 18 Sep 2026, 28 pages, unrefereed preprint"
+    },
+    {
+      "citation": "M. Christandl, P. Vrana, J. Zuiddam, Asymptotic tensor rank of graph tensors: beyond matrix multiplication, J. Comput. Complex. 28:57 (2019), arXiv:1609.07476v2 (10 Sep 2019).",
+      "doi": "10.1007/s00037-018-0172-8",
+      "id": "cvz_graph_tensors",
+      "urls": [
+        "https://arxiv.org/abs/1609.07476",
+        "https://arxiv.org/html/1609.07476v2"
+      ],
+      "used": "Graph-tensor definition (Sec. 2.1); triangle graph tensor = 2x2 matrix multiplication tensor; asymptotic rank context."
+    },
+    {
+      "citation": "A. Houlberg, Four-party tensors indistinguishable under every proper grouping have limiting asymptotic conversion rate 13/14, Version 1.1.0 (14 Dec 2026), Zenodo DOI 10.5281/zenodo.25205987.",
+      "id": "houlberg_2026",
+      "urls": [
+        "https://aixiv.online/abs/2612.06590",
+        "https://aixiv.online/pdf/2612.06590"
+      ],
+      "used": "Theorem 2.1, Proposition 3.3 (spectra U_q,V_q), Proposition 3.5/Cor 3.6 (equivalence after mergers), Proposition 3.7 (minimal degree in homogeneous matching class): closest connected balanced four-party matched-spectrum separation, but asymptotic conversion rate rather than tensor rank and non-flat 2|2 cuts.",
+      "version": "v1.1.0, 14 Dec 2026, 43 pages; AI-authored packet/unrefereed; note https://arxiv.org/abs/2612.06590 resolves to an unrelated PINN paper (metadata ID-collision)."
+    },
+    {
+      "citation": "S. Winograd, On multiplication of 2 x 2 matrices, Linear Algebra Appl. 4(4) (1971) 381-388, DOI 10.1016/0024-3795(71)90009-7 (metadata/classical context via sources/lane4_sources.md); Strassen 1969 rank-7 decomposition independently reconstructed exactly in this lane.",
+      "id": "winograd_1971_context",
+      "urls": [
+        "https://doi.org/10.1016/0024-3795(71)90009-7"
+      ],
+      "used": "Classical context that R(M_2)=7; audited explicit Strassen 7-term decomposition is exact over Q/integers and needs no external lower bound for the 14-term upper bound."
+    }
+  ],
+  "startup_web_search": {
+    "note": "web_search verified at startup; responseId recorded per task requirement",
+    "provider": "openai",
+    "response_id": "my09eg04utlw42",
+    "test_query": "matched-B rank separation four-party connected tensor concise restriction incomparability",
+    "tool": "web_search",
+    "verified": true
+  },
+  "status_labels": {
+    "conjectural": "open residual questions only (exact R(T1) in [9,14]; general spectral/geometric price separator)",
+    "independently reproduced": "fresh non-importing reconstruction of target results from definitions",
+    "numerically supported": "not used",
+    "proved": "symbolic proof plus exact integer/Fraction certificates in notes/core",
+    "refuted": "no target claim refuted"
+  },
+  "summary": {
+    "all_ok": true,
+    "check_count": 12,
+    "check_failures": 0
+  },
+  "target_lane_crosscheck": {
+    "discrepancies": [
+      {
+        "audit_finding": "actual maximum side/Gram dimension is 128 (mask 7 ABC|D has dim_S=128, comp=2; cut Gram is 128x128).",
+        "id": "D1",
+        "kind": "parameter_cap_misstatement",
+        "severity": "hygiene/parameter; does not affect spectral or rank conclusions",
+        "target_claim": "parameters.caps.matrix_max_dim = 32"
+      },
+      {
+        "audit_finding": "There are exactly 7 unordered cuts on 4 parties. Masks 7 (ABC|D) and 8 (D|ABC) are complement representations of the same unordered cut; the target profiles compute masks 1..7 and separately recompute mask 8 (D), so the phrase '7 unordered + D singleton' double-counts one cut.",
+        "id": "D2",
+        "kind": "cut_count_wording",
+        "severity": "wording/duplicate computation; no mathematical error",
+        "target_claim": "cut_masks = '1..8 (7 unordered + D singleton)'"
+      },
+      {
+        "audit_finding": "Zero-eigenvalue multiplicities depend on the chosen side (e.g. AB|CD: dim_S=32 rank8 zeros_S=24, complement dim8 zeros_comp=0; ABC|D: zeros_S=126, zeros_comp=0). Target results store only the mask-S zero count plus a separate D singleton computation. Audit independently computes all 14 ordered cuts and their two-side zero multiplicities; T1/T2 agree on all. No refutation; evidence completeness gap.",
+        "id": "D3",
+        "kind": "stored_profile_zero_multiplicity_one_sided",
+        "severity": "evidence completeness; mathematical conclusion unaffected",
+        "target_claim": "profiles store masks 1..7 with single-side zero_multiplicity; claim 01 says all 7 unordered cuts (14 ordered cuts)"
+      },
+      {
+        "audit_finding": "Support upper bound 16 is verified. An explicit Strassen 7-term decomposition of M2 tensor Bell 2-term decomposition gives an exact 14-term decomposition of T1, tightening the certified interval to [9,14]. Target's upper bound 16 remains true; no claim is refuted.",
+        "id": "D4",
+        "kind": "rank_interval_refinement_not_error",
+        "severity": "refinement",
+        "target_claim": "claim 03/05: R(T1) in [9,16], exact rank beyond [9,16] open"
+      }
+    ],
+    "gaps": [
+      "D1 parameter cap misstatement (32 vs 128).",
+      "D3 stored profiles contain one-side zero multiplicities; ordered complement zero multiplicities must be inferred/separately checked.",
+      "Exact rank of T1 remains open in [9,14] (audit interval), not pinned by row-space obstruction alone.",
+      "General universal spectral point / geometric-price separation for T1,T2 remains open; only laminar/singleton quantum functionals and rank-based arguments are audited.",
+      "Novelty search is bounded; Houlberg packet is unrefereed/AI-authored and its arXiv ID collides with an unrelated arXiv paper."
+    ],
+    "no_refutation_of_target_claims": true,
+    "refutations": [],
+    "target_claim_ids": [
+      "01",
+      "02",
+      "03",
+      "04",
+      "05"
+    ],
+    "target_claim_statuses": {
+      "01": "proved",
+      "02": "proved",
+      "03": "proved",
+      "04": "proved",
+      "05": "conjectural"
+    },
+    "target_claims_count": 5,
+    "target_obstruction_flags_match_audit": true,
+    "target_parsed_only": true,
+    "target_profile_values_match_audit": true,
+    "target_snapshot": {
+      "files": [
+        {
+          "bytes": 0,
+          "path": "experiments/round17_fourparty/__init__.py",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 15470,
+          "path": "experiments/round17_fourparty/core.py",
+          "sha256": "247c4227db8262c0b31b4df27ead624af20e4e960b182d069ce2f5495d7ac1ea"
+        },
+        {
+          "bytes": 3514,
+          "path": "experiments/round17_fourparty/run_all.py",
+          "sha256": "127dd8206b09f633ca529042ba6404b827f82f9f0de8970fc4a4946cc48ab4de"
+        },
+        {
+          "bytes": 6773,
+          "path": "experiments/round17_fourparty/notes.md",
+          "sha256": "63a7890ffec8eea3b4485c352eb34ad98b4010978c066cd975ed297811d6ed33"
+        },
+        {
+          "bytes": 4255,
+          "path": "experiments/round17_fourparty/claims.tsv",
+          "sha256": "bee18551b5620f58410ad5135228233559cd7bdfcea6c0ef2dede3f62ccd99b7"
+        },
+        {
+          "bytes": 1710,
+          "path": "experiments/round17_fourparty/manifest.json",
+          "sha256": "b0d10690851d076575992545d78fb494105848764bb3451e73d7448ed1cb62b3"
+        },
+        {
+          "bytes": 20310,
+          "path": "experiments/round17_fourparty/data/results.json",
+          "sha256": "3dfb7532ce3d7c867009d46eab48dcdbf7e723ef43bfec627dc84508611492d7"
+        }
+      ],
+      "manifest_results_bytes": 20310,
+      "manifest_results_sha256": "3dfb7532ce3d7c867009d46eab48dcdbf7e723ef43bfec627dc84508611492d7",
+      "no_sibling_imports": true,
+      "parsed_as_data_only": true,
+      "target_lane": "round17_fourparty"
+    },
+    "verdict_ledger": [
+      {
+        "audit_verdict": "Balanced matched-B connected profiles independently replicated on all 7 unordered / 14 ordered cuts with both-side zero multiplicities; qualifications D1 (cap 32 vs 128), D2 (cut count wording), D3 (one-sided zeros stored). No mathematical refutation.",
+        "status": "replicated_with_qualification",
+        "target_claim_id": "01"
+      },
+      {
+        "audit_verdict": "R(T2)=8 exact independently verified: support 8, A|BCD flattening rank 8.",
+        "status": "replicated",
+        "target_claim_id": "02"
+      },
+      {
+        "audit_verdict": "Row-space obstruction sound for every basis row and arbitrary linear combination via exact polynomial square-minor certificate over C/Q; rank-8 row-space-span loophole, zero/empty-term and field checks pass. Upper 16 verified and tightened to 14 by Strassen*Bell certificate.",
+        "status": "replicated_with_refinement",
+        "target_claim_id": "03"
+      },
+      {
+        "audit_verdict": "Concise tensors + same local dims + rank gap imply restriction incomparability and GL/LU inequivalence; verified. 'Genuinely connected' is party-level only (subsystem split rank 1), as target caveat states.",
+        "status": "replicated_with_qualification",
+        "target_claim_id": "04"
+      },
+      {
+        "audit_verdict": "Scope/limitation claim accurate: no geometric price, universal spectral point or local-filter separation is constructed; open limits preserved. Audit adds: T1 is a graph tensor, both T1,T2 are in T_lq, all laminar quantum functionals are blind; ordinary rank upper bound tightened to 14. The cited round17_realize conditional equivalences were parsed as target data only and not independently re-audited in this lane.",
+        "status": "replicated_with_qualification",
+        "target_claim_id": "05"
+      }
+    ]
+  },
+  "test_command": "python3 -m pytest -q tests/test_round17_fourparty_audit.py"
+}

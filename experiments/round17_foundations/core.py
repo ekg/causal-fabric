@@ -949,10 +949,12 @@ def functional_audit():
     # Segment law: h_segment odd part integrates to 0; check segment [(0,0),(3,4)] support differences
     seg = [pt(0, 0), pt(3, 4)]
     F_nu_seg = sum(poly_support(seg, v) - poly_support(seg, (-v[0], -v[1])) for v in atomic_vectors)
-    # support-function cone / span-Lipschitz gap witness: h_n(t)=2+(1/n^2)cos(nt)
-    # has h_n''+h_n = 2 - (1-1/n^2)cos(nt) >= 1 > 0 for n>=2, uniformly -> constant 2,
-    # while curvature amplitude does not vanish.
+    # Support-function curvature control witness (inside the cone): h_n(t)=2+(1/n^2)cos(nt)
+    # has h_n''+h_n = 2-(1-1/n^2)cos(nt) >= 1 > 0 for n>=2, converges uniformly to 2,
+    # while curvature amplitude does not vanish. It is a valid support function, so it
+    # witnesses failure of sup-norm control of curvature, NOT empty interior of the cone.
     gap_witness = []
+    outside_witness = []
     for n in [2, 3, 5, 10, 100]:
         sup_diff = F(1, n * n)
         min_curv = F(2) - (F(1) - F(1, n * n))
@@ -961,6 +963,18 @@ def functional_audit():
             "sup_norm_h_n_minus_constant_2": str(sup_diff),
             "min_of_h_plus_h_second_derivative": str(min_curv),
             "is_support_function": bool(min_curv > 0),
+            "role": "curvature_noncontrol_witness_inside_cone",
+        })
+        # Explicit outside-the-cone witness: g_n(t)=2+(3/n^2)cos(nt) has
+        # g_n''+g_n = 2-3(1-1/n^2)cos(nt), whose minimum at cos(nt)=1 is -1+3/n^2 < 0.
+        sup_g = F(3, n * n)
+        min_g = F(-1) + F(3, n * n)
+        outside_witness.append({
+            "n": n,
+            "sup_norm_g_n_minus_constant_2": str(sup_g),
+            "min_of_g_plus_g_second_derivative": str(min_g),
+            "is_support_function": bool(min_g > 0),
+            "role": "outside_support_cone_witness",
         })
     return {
         "status": "audited_exact_hypotheses",
@@ -974,7 +988,7 @@ def functional_audit():
             ],
             "conclusion": "There is a unique finite signed Radon measure mu on S^1 with zero barycentre int u dmu=0 such that f(K)=int h_K dmu for every nonempty compact convex K. The even part is forced to mu_e=(1/2)dtheta, so f=W_2+L_nu with nu=mu-mu_e odd and zero-barycentre. Positive homogeneity in degree 1 and Hausdorff continuity follow automatically; they do not have to be assumed separately. Uniqueness is uniqueness of the signed measure.",
             "converse": "Every finite signed Radon measure mu on S^1 with zero barycentre and even part mu_e=(1/2)dtheta defines f(K)=int h_K dmu satisfying A1,A2,A5 and (HL) with C=|mu|(S^1); it satisfies A3 (Hausdorff continuity) and A4 (positive homogeneity) automatically, and A6 (monotonicity) if and only if mu>=0. A signed mu with mu_e=(1/2)dtheta but mu not >=0 satisfies A1,A2,A3,A4,A5,(HL) but NOT A6.",
-            "not_sufficient_by_this_proof": "Bare Hausdorff continuity (A3) on compact convex bodies is not shown by the support-function-span density argument to bound the linear functional on the sup-norm span; the cone of support functions has empty sup-norm interior (witness h_n=2+(1/n^2)cos(nt) converging uniformly to the constant 2 while curvature does not vanish). Therefore A3 alone is a proof gap for the Riesz extension, not an established hypothesis for the representation theorem. Monotonicity A6 or explicit span-Lipschitz (HL) is the exact hypothesis used/proved.",
+            "not_sufficient_by_this_proof": "Bare Hausdorff continuity (A3) on compact convex bodies is not shown by the support-function-span density argument to bound the linear functional on the sup-norm span. h_n=2+(1/n^2)cos(nt) is a valid support function (h_n''+h_n>=1>0) converging uniformly to the constant 2 while curvature amplitude does not vanish: it witnesses sup-norm non-control of curvature, NOT empty interior. An explicit outside-the-cone witness is g_n=2+(3/n^2)cos(nt), whose curvature minimum is -1+3/n^2<0 for n>=2 and sup-norm distance 3/n^2->0 from constant 2. Therefore A3 alone is a proof gap for the Riesz extension, not an established hypothesis for the representation theorem. Monotonicity A6 or explicit span-Lipschitz (HL) is the exact hypothesis used/proved.",
         },
         "proof_steps_and_roles": [
             {"step": "A1 gives zero barycentre after representation; A2 gives rational homogeneity and additivity; A5 pins even part via |cos| Fourier transform", "status": "proved"},
@@ -1015,6 +1029,7 @@ def functional_audit():
             },
         },
         "proof_gap_witness_support_cone": gap_witness,
+        "outside_support_cone_witness": outside_witness,
         "synthesis_corrections": [
             "Round-16 synthesis phrases 'continuous translation-invariant Minkowski-additive planar segment-law prices are exactly...' must add 'with monotonicity (or sup-norm Lipschitz on the support-function span)'.",
             "Converse must not silently include inclusion monotonicity for signed mu; monotonicity iff mu>=0.",

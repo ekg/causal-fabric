@@ -240,6 +240,14 @@ def test_support_cone_gap_witness():
         assert F(r["sup_norm_h_n_minus_constant_2"]) == F(1, int(r["n"]) ** 2)
     ns = [r["n"] for r in rows]
     assert ns == sorted(ns)
+    out = fa["outside_support_cone_witness"]
+    assert len(out) >= 4
+    for r in out:
+        n = int(r["n"])
+        assert r["is_support_function"] is False
+        assert F(r["min_of_g_plus_g_second_derivative"]) == F(-1) + F(3, n * n)
+        assert F(r["sup_norm_g_n_minus_constant_2"]) == F(3, n * n)
+        assert F(r["min_of_g_plus_g_second_derivative"]) < 0
 
 
 def test_correction_matrix_completeness():

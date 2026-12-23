@@ -34,7 +34,7 @@ established:
    code and its dual — in particular graph codes `C_P = {(x,Px)}` and
    `C_{(P^T)^{-1}}` — have **identical complete labeled cut spectra**.  For
    rule 150 this produces `B(T_{150,N,T}) = B(T_{150,N,d(N)-T})` for every `N`
-   with `3 |/ N` and all `T` (`d(N) = ord(1+S+S^{-1})`): distinct tensors,
+   with `3 does not divide N` and all `T` (`d(N) = ord(1+S+S^{-1})`): distinct tensors,
    identical complete spectra, all `N` and all `T` (R17CA-05).
 3. **Matched spectra do not imply matched realization geometry.**  The
    isospectral pair above has provably different **minimal radius-one CA
@@ -219,7 +219,7 @@ using `|A| + |A^c| = |E|`.  For the graph form: `(u,v) in C_P^perp` iff
 ## 5. Theorem 4 (R17CA-05, proved): rule-150 spectral periodicity, all `N`, all `T`
 
 **Statement.** Let `P = 1 + S + S^{-1}` be the rule-150 transfer matrix on the
-`N`-ring, `3 |/ N` (so `P` is invertible: `gcd(1+S+S^2, S^N+1) = 1`), and
+`N`-ring, `3 does not divide N` (so `P` is invertible: `gcd(1+S+S^2, S^N+1) = 1`), and
 `d(N) = ord_{GF(2)[Z_N]}(P)`.  Then for every `T` with `0 < T < d(N)`:
 
 ```
@@ -259,7 +259,7 @@ spectra.
 ## 6. Theorem 5 (R17CA-06, proved in the unwrapped regime; certified exhaustively at the declared caps): minimal radius-one depth is not spectrally determined
 
 **Statement.** For `P` the rule-150 transfer matrix on the `N`-ring,
-`3 |/ N`, `d = ord(P)`, and `0 < T < d`, the depth-`T` tensor has **minimal
+`3 does not divide N`, `d = ord(P)`, and `0 < T < d`, the depth-`T` tensor has **minimal
 radius-one CA realization depth exactly `T`**, and its isospectral partner
 (depth `d-T`) has minimal radius-one depth exactly `d-T`.
 
@@ -398,8 +398,8 @@ asymmetric collinear placement (`x_i` at `2i`, `y_i` at `2i+1`):
 | pair (`N=5`) | pairing `x_j -> y_pi(j)` | exact `H_E` |
 |---|---|---|
 | rule 204 (identity), `T=1` | `(0,1,2,3,4)` | `5` |
-| rule 170 (`x_{i-1}`), `T=1` | `(4,0,1,2,3)` | `13` |
-| rule 240 (`x_{i+1}`), `T=1` | `(1,2,3,4,0)` | `19` |
+| rule 170 (`h=x_{i+1}`), `T=1` | `(4,0,1,2,3)` | `13` |
+| rule 240 (`l=x_{i-1}`), `T=1` | `(1,2,3,4,0)` | `19` |
 | rule 170, `T=2` | `(3,4,0,1,2)` | `23` |
 | rule 240, `T=2` | `(2,3,4,0,1)` | `25` |
 

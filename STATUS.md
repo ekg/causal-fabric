@@ -282,6 +282,83 @@ schedule at `3a8f6e5`), Round-11 (`mxyrp0b8-bk4d2n`), Round-10
   instance; BFG/Winograd/Strassen/Euclidean source theorems cited; Lean
   conditional rational/Boolean scope only.
 
+## Round-17 beyond bipartite information
+
+- **Round-16 correction matrix applied** (`round17_foundations` +
+  `round16-corrections`, merge `16118c0`): 27 entries across Round-16 claims/
+  notes/results/manifests/report/spec/ledgers. `d=25` relabelled only as the
+  sufficient ordinary-sum wire-bound certificate inequality (`g(24)=−459`,
+  `g(25)=73`; certified `d≥25`; actual tensor-price threshold open `2..24`
+  incl. `d=3`); entropy corrected `U_2=(1/3,2/3)`, `H(U_2)=log2 3−2/3≈0.918296
+  <1=H(Y_2)` (27<32), `H(Y_d)>H(U_d)` except `d=3`, uniform maximizes
+  entropy; functional classification A1,A2,A5+A6/HL (bare A3 proof gap),
+  converse A1,A2,A3,A4,A5+HL with A6 iff μ≥0, signed witness µ_9; former
+  Conjecture F proved for abstract Minkowski-additive triple-bound class
+  (F1–F6; higher-dim tetrahedron cuboctahedron non-zonotope obstruction);
+  Round-16 tests refreshed 166 passed, 70 manifest hashes, R16 audit ledgers
+  123/36 checks 0 failures.
+- **Literal full-spectrum separation family** (`round17_diagonal`, 18 claims,
+  16 tests, 90 checks): `D_d=√(d−1)|000>+√2Σ|jjj>` and `U_d` have identical
+  one-party Grams `diag(d−1,2,…,2)`/complete labeled profiles for all d≥2;
+  `D_d~Y_d` by local diagonal GL scaling (det²=(d−1)2^{d−1}>0), so any
+  restriction-monotone P has `P(D_d)=P(Y_d)` unconditionally; `U_d` not
+  GL-equivalent to `Y_d` (slice-space rank-one obstruction); conditional on
+  source Euclidean Thm 1.1/ordinary-sum, `H_E(Y_d)=3/2 log2 d > H_E(U_d)`
+  upper bound for `d≥25`; actual threshold open, d=3 open (H_E(U_3) in
+  [1, 3/2 log2 3+1]); local-filtering loophole explicit (Schmidt spectra GL
+  congruence `(1/2,1/2)→(4/5,1/5)` vs GL-invariant prices).
+- **Balanced/intrinsic/filtered/4-party** (`round17_balanced` 15 claims/20
+  tests/38 checks; `round17_isospectral` 16/13/40; `round17_cw` 15/18/300):
+  balanced 3-qubit no-go (all LU GHZ_3); balanced d=3 `Y_3`/`U_3=cw_2` and
+  `Δ_3,U_3,A_3` have identical complete profiles `(1/3,1/3,1/3)` but
+  unconditional rank/border/asymptotic-rank/single-copy-subrank separations
+  (`R_C(U_3)=4` via Q(i) decomposition + slice-space obstruction vs 3;
+  `4≤R(U_3)≤6`, `R(A_3)=5`; quantum functionals all 3); `M(U_4)≠M(M_2)` via
+  conditional 2025 witness `p_4`, conditional `ω>2` spectral-point
+  equivalence; connected 4-party `D_4/Q_8` group tensors identical on all 14
+  cuts (flat 1/8 rank 8 / crossing rank 20), OA/AME(4,4) pair separated by
+  exact LU invariant 256 vs 208, twisted cocycles; naive abelian rank
+  separation refuted; no geometric-price separation proved for balanced/4-party.
+- **Stabilizer/matroid** (`round17_stabilizer`, 14 claims, 18 tests, 194
+  checks): flat `2^{-λ_M}` spectra for all binary linear-code/qubit
+  stabilizer tensors; qubit stabilizer cut-collapse theorem `B` equality iff
+  local-Clifford => LU => same rank/border/flattening/orbit/restriction/network
+  cost; exhaustive n≤6 46,032 graphs profile class=LC orbit (B classes
+  2,5,18,93,760; connected LC 1,1,2,2,4,11); repetition vs even-weight code
+  non-identifiability yet Hadamard LU equivalence; perfect/AME constant B and
+  invertible restrictions, LU nonuniqueness conditional; GF(3) n≤3 only.
+- **Functionals/inverse** (`round17_functionals`, 14 claims, 19 tests;
+  `round17_inverse`, 16 claims, 19 tests): cut-incidence rank `2^{n-1}−1`,
+  kernel dim `2^{n-1}−n` (1,4,11,26 n=3..6), reflection fix `L_C`, additive
+  undetermined quotient, n=3 Farkas witness f0=(1,1,10,6) ℓ=−8; log-sum-exp
+  law, refuted cut-integral 36≠32/entropy 27/2<27; hierarchy `L0<L1<L2/L3`,
+  `B(Δ4)=B(M2)` flat rank4 but `R(Δ4)=4<5≤R(M2)`; conditional universal
+  non-cut point iff ω>2; network cut-LP optima/certificates, tree/star/
+  double-star attainability, bus/broadcast/two-party costs, W3 cut non-tight,
+  range-depth tradeoff, refuted prefix-layout identity, normalization-dependent
+  submodularity.
+- **CA laboratory** (`round17_ca`, 16 claims, 31 tests, 110 KB results):
+  additive-CA complete spectra flat matroid connectivity; affine=linear part;
+  code duality `λ_C=λ_C⊥` infinite matched family; `B(T_{150,N,T})=B(T_{150,N,
+  d(N)−T})` for all 3∤N with minimal depth separation T vs d(N)−T; Frobenius
+  decimation/frame-depth identities; reversible prices conditional; GF2/Q
+  witnesses reproduced (Rule 110 4 vs 5; Rule 22 8 vs 9) with non-flat spectra;
+  additive class `B↔λ` forces matched cut-collapse price, so no CA
+  geometric-price separator; 12 singular-core λ-class coincidences refute
+  code/dual-pair classification.
+- **Source/priority audit** (`sources/round17_*`, 46 entries, 49 claims):
+  OpenAI files byte-identical to Round 16, PR #100 attribution-only; Toledo
+  sealed audit certifies only Lean-formal division-free 9/4 (gaps G1–G7, no
+  human proof check; lower bound unverified); `U_d=cw_{d−1}` prior; moment
+  polytopes/CVZ quantum functionals already `sup_GL`; classical convex
+  valuation/difference-body/cosine-transform prior; verdict table scopes all
+  candidate claims `prior` or `partially novel at most`; `d=25` actual-
+  threshold and 3-qubit/Landsberg rank claims refuted; no broad novelty claim.
+- **Lean/source/audit (Wave 2):** `proofs/lean/Round17.lean` 41 public
+  kernel-checked theorems + private helpers, no sorry/admit, import
+  `Contextual` only, 4 tests, Lake `Round17` target added (65 jobs total), `round17_adv` independent proof/counterexample audit and
+  `round17_spec_adv` specification/schema audit (final counts report §6).
+
 ## Verification checkpoint
 
 - Round-16 checkpoint quick suite: **2,524 passed** across 206 test files in

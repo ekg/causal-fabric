@@ -1,0 +1,393 @@
+# Round 17 — Beyond bipartite information
+
+Goal id `my00tti9-z7em1j` (Round-16 checkpoint `a8c74b1`; Round-17
+scaffolding `88b3067`). This round tests whether the complete labeled
+bipartition singular-value spectral profile `B(T)` of a tensor determines its
+geometric tensor prices, constructs exact separation or determination results,
+eliminates the local-filtering loophole via balanced/intrinsic/filtered-region
+formulations, and extends tensor geometry with cellular-automaton spacetime as
+an exact laboratory. Labels: **proved**, **independently reproduced**,
+**numerically supported**, **conjectural**, **refuted**. Exact arithmetic is
+used for all central claims; floating point appears only as labelled support.
+
+## 1. Short answer
+
+**The literal full-spectrum question has an affirmative conditional answer
+within the cited Euclidean tensor-price framework, and the strengthened
+intrinsic question now has an unconditional structural separation at local
+dimension 3, but no unconditional geometric-price separation for balanced
+representatives survives. In detail:**
+
+1. **Round 16 completed and corrected** (`round17_foundations`,
+   `round16-corrections`): every step of the proposed Conjecture F proof is
+   verified and the theorem is proved for the stated abstract
+   Minkowski-additive price class: translation invariance (A1), Minkowski
+   additivity (A2), segment law (A5), and universal triangle bound (TB) force
+   `f=W_2` on all planar triangles/polygons; adding A3 Hausdorff continuity or
+   A6 monotonicity extends the equality to all planar compact convex bodies.
+   The `d=25` overclaim is corrected everywhere: `d^3>27(d-1)^2` is only the
+   sufficient ordinary-sum wire-bound certificate inequality (first integer
+   `d=25`, certified range `d≥25`), not the actual tensor-price separation
+   threshold; the actual threshold remains open in `2≤d≤24`, including `d=3`.
+   The entropy statement is corrected: `U_2` has normalized squared spectrum
+   `(1/3,2/3)`, entropy `log_2 3−2/3≈0.918295834<1=H(Y_2)`, and
+   `4d^3−27(d-1)^2=(d-3)^2(4d-3)` proves `H(Y_d)>H(U_d)` for all `d≥2` except
+   equality at `d=3`. The functional classification now states exact
+   hypotheses: signed-Radon representation follows under A1,A2,A5 plus A6
+   monotonicity (or sup-norm Lipschitz on the support-function span); bare
+   A3 Hausdorff continuity alone is explicitly a proof gap, and the converse
+   yields A1,A2,A3,A4,A5+(HL) with A6 iff `μ≥0`.
+2. **Literal full-spectrum separation, conditionally affirmative:**
+   for `U_d=Σ_{j=1}^{d-1}(|0,j,j>+|j,0,j>+|j,j,0>)` and
+   `D_d=√(d-1)|000>+√2Σ_{j=1}^{d-1}|jjj>`, all `d≥2` have identical one-party
+   Grams `diag(d-1,2,…,2)`, hence identical complete labeled bipartition
+   profiles `B(D_d)=B(U_d)` (three-party pure tensors: all cuts are single-party
+   vs rest). `D_d=(diag(√(d-1),√2,…,√2)⊗I⊗I)Y_d` over `C`/`R`, so `D_d` and
+   `Y_d` are locally `GL`-equivalent and every restriction-monotone price obeys
+   `P(D_d)=P(Y_d)` unconditionally. In the conditional Euclidean framework
+   (`round16` Thm 1.1 + ordinary-sum bound), `H_E(D_d)=H_E(Y_d)=(3/2)log_2 d`
+   and `H_E(U_d)≤(1/2)log_2(27(d-1)^2)`, giving strict separation for all
+   `d≥25` (sufficient inequality threshold). `U_d` is **not** locally
+   GL-equivalent to `Y_d` for any `d≥2` (slice-space rank-one-line
+   obstruction), so the separation is not a trivial identity. This resolves the
+   *literal* question relative to the cited Euclidean framework but uses the
+   local-filtering loophole: ordinary Schmidt spectra are `LU`-invariant only,
+   while prices are `GL`-invariant.
+3. **Eliminate the local-filtering loophole — balanced representatives:**
+   at `d=3`, `Y_3` (equivalently `D_3=√2Y_3`) and `U_3=cw_2` are both balanced
+   (`ρ_i=I_3/3`) and have identical complete labeled bipartition spectra
+   `(1/3,1/3,1/3)`, yet differ unconditionally in exact tensor rank
+   (`R_C(Y_3)=3`, `R_C(U_3)=4` via an explicit `Q(i)` 4-term decomposition and
+   a self-contained slice-space rank-one-span lower bound), border rank
+   (`3` vs `4`), asymptotic rank (conditional on cited `CHL` border-rank
+   theorem: `3` vs `4`), and single-copy subrank (`3` vs `2`). Thus a balanced
+   intrinsic **Level I structural separation** exists without local filtering;
+   singleton support/quantum functionals, entropies and flattening ranks all
+   agree. No balanced geometric-price separation is proved: at `d=3`,
+   `H_E(Y_3)=(3/2)log_2 3` while `H_E(U_3)∈[1, (3/2)log_2 3+1]` is open;
+   `Δ_3,U_3,A_3` give a three-qutrit balanced matched-spectrum family with
+   ranks `3, 4≤R(U_3)≤6, 5` and equal quantum functionals `3`.
+4. **Complete locally filtered regions and asymptotic data:**
+   `M(T)=closure{B((A_1⊗…⊗A_n)T):A_i∈GL(V_i)}` generalizes the moment/entanglement
+   polytope; single-party projection is the prior moment polytope (CVZ quantum
+   functionals are already `sup_{GL}Σθ_iH`). For balanced four-qutrit
+   `B(U_4)=B(M_2)` yet `M(U_4)≠M(M_2)` via an exact certified witness
+   `p_4∈Δ(U_4)\Δ(M_2)` (conditional on a 2025 GIT/pencil/minrank preprint);
+   a spectral point separates `(U_4,M_2)` iff `ω>2` (since `Q̃(M_2)=4`,
+   `R̃(M_2)=2^ω`, all quantum functionals equal 4), and `U_4≲M_2` while
+   `Δ(U_3)`/`Δ(M_2)` differ. No unconditional geometric price separator is
+   established.
+5. **Connected four-or-more-party isospectral families:** the group tensors
+   `T_G=Σ_{abcd=e}|abcd>` for `G=D_4` and `G=Q_8` (order 8) are genuinely
+   connected four-party tensors with identical complete labeled spectra on all
+   14 cuts (1|3 and aligned 2|2 cuts flat `1/8` rank 8; crossing cut
+   `{0,2}|{1,3}` non-flat rank 20), no product padding. An `OA/AME(4,4)` phase
+   pair `T_+`/`T_-` has all cuts maximally mixed and identical spectra but a
+   degree-4 LU invariant taking exact values `256` vs `208` (normalized
+   `1/256` vs `13/4096`), proving non-LU and restriction-incomparability; a
+   twisted group-basis family has spectra independent of unit phases. A
+   1-uniform restriction rigidity lemma is proved; naive abelian-vs-nonabelian
+   rank separation is refuted (`Z_8` vs `D_4/Q_8` not isospectral). No geometric
+   price separation is proved for these families.
+6. **Stabilizer/graph-state/matroid cut-collapse:** for every binary
+   linear-code (hence qubit stabilizer/CSS) tensor `T_C`, nonzero spectra are
+   flat with log-rank equal to the labeled binary-matroid connectivity
+   `λ_M(A)=r(A)+r(A^c)−k`, and `B(T_C)` determines `λ_M` on all cuts.
+   A **qubit stabilizer cut-collapse theorem** is proved: `B(T)=B(S)` iff
+   local-Clifford equivalent (=> local-unitary equivalent => equal tensor rank,
+   border rank, flattening ranks, orbit closures, restriction relations and
+   network realization costs). Exhaustive `n≤6` graph-state certification
+   (46,032 labeled graphs) finds profile class = LC orbit with 0 exceptions
+   (`B`-class counts `2,5,18,93,760`; connected LC classes up to iso
+   `1,1,2,4,11`). Code/matroid non-identifiability does not lift: repetition and
+   even-weight codes have identical `B` (λ≡1) yet `H^{⊗n}T_even=2^{n-1}T_rep`
+   is local-unitary. Perfect/AME/holographic tensors have constant `B`
+   (`λ(A)=min(|A|,n−|A|)`) and restriction between perfect tensors forces
+   invertible local maps; `B` does not determine LU orbit on perfect tensors
+   (conditional on a 2025 `AME(5,2)` classification) and does not separate
+   them by geometric price in this lane. Bounded GF(3) `n=2,3` profiles
+   determine `SL(2,3)^n` orbits; `n=4` open.
+7. **Functionals and determination/impossibility theory:** the cut-incidence
+   matrix `M` has rank `2^{n-1}−1` and kernel dimension `2^{n-1}−n`
+   (`1,4,11,26` for `n=3..6`); the reflection operator fixes `L_C` of dimension
+   `2^{n-1}−1`; shared-label products with the same `B` leave a
+   `2^{n-1}−n`-dimensional undetermined additive-price quotient, with explicit
+   same-spectrum/different-price witnesses at `n=3`. At `n=3`, the Euclidean
+   mean-width cone equals the nonnegative cut cone, triangle-inequality cone
+   and planar-realizable triples, strictly inside the positive cut-determined
+   cone (exact Farkas witness `f_0=(1,1,10,6)`, `ℓ(f_0)=−8`, `ℓ(c_U)≥0`).
+   Log-price/exponentiated spectral-point equivalence requires the direct-sum
+   log-sum-exp law; cut-integral (`36≠32`) and entropy-exponential
+   (`27/2<27`) candidates are refuted. A strict hierarchy `L0<L1<L2/L3` is
+   proved; `B(Δ_4)=B(M_2)` (flat rank 4) yet `R(Δ_4)=4<5≤R(M_2)` and
+   `M_2≰Δ_4`; existence of a universal non-cut spectral point on `M_2` is
+   conditionally equivalent to `R_asy(M_2)>4` and `ω>2` (open).
+8. **Small Coppersmith–Winograd tensor theory:** `U_d=T_{cw,d-1}` exactly
+   (`U_2=W`; `U_3` is `Q(i)`-isomorphic to tight `D_{(1,1,1)}`); exact
+   `rank_C(U_3)=4` via a `Q(i)` 4-term decomposition and border rank `4`;
+   general border rank `R_(U_d)=d+1` (`d≥3`), `R_(U_2)=2`; exact `rank(U_2)=3`;
+   bounds `q+2≤rank_C(U_{q+1})≤2q` (open for `q≥3`); asymptotic rank exact
+   `4` for `U_3` conditional on `CHL`, `d+1` for `d≥4` conditional on `CGLV`;
+   asymptotic subrank `Q̃(U_3)=3` exact, `U_2` `(27/4)^{1/3}`, open bounds for
+   `d≥4`; singleton support/quantum functionals equal flattening rank `d` at
+   vertices and uniform value `3((d-1)/2)^{2/3}`, equal `d` iff `d=3`
+   (`4d^3−27(d-1)^2=(d-3)^2(4d-3)`). The Round-16 ordinary-sum comparison is
+   exact only as an upper bound; support functional is strict for all `d≠3`
+   and equal at `d=3`; the actual Euclidean threshold remains open. The
+   published claim `rank(T_{cw,q})=2q+1` (Landsberg–Michałek/Landsberg book)
+   is refuted at `q=2` by the exact `U_3` rank-4 decomposition.
+9. **Inverse computational geometry and network resources:**
+   cut-rank lower bound `rank_{A(S)}(T)≤∏_{e∈δ(S)}D_e` (1,132 exact checks,
+   0 violations, 6 tight all trees); exact cut-LP optima for path/star/cycle/
+   complete and 6-vertex shapes with self-certified primal/dual solutions;
+   exact path/prefix, star/single-party and 4-party double-star/induced-cut
+   attainability; geometry ranking is tensor-dependent; bus/broadcast cost
+   `⌈log_2 R(T)⌉` and two-party one-way `⌈log_2 rank⌉`;
+   `W_3` has `max_A rank_A=2` yet `R(W_3)=3` (cut bound not tight);
+   `B(Δ_4)=B(M_2)` but `R(Δ_4)=4<5≤R(M_2)` and bus cost differs; range-depth
+   trade-off `τ≥⌈log_q rank_A/(2R)⌉` verified; refuted natural prefix-layout
+   identity (`code6_a`: λ_max 3, natural order prefixes `(1,2,2,2,1)` → 2);
+   rank-normalized vs log-normalized submodularity differ; determinacy table
+   shows `B` determines cut-rank-based path/star/double-star bond dims,
+   optimal chain memory and cut-LP bounds, but not exact rank, bus cost or
+   restriction order.
+10. **Cellular-automaton spacetime laboratory:** every flattening of an
+    additive-CA spacetime tensor has flat spectrum determined by the labeled
+    matroid connectivity `λ(A)=r(A)+r(A^c)−r(E)=rank_F2 P[J,I^c]+rank_F2 P[J^c,I]`
+    (all cuts, 3,248+ checks); affine rules share their linear part's
+    spectrum; code duality `λ_{C^⊥}=λ_C` gives infinite matched-spectrum
+    families; `B(T_{150,N,T})=B(T_{150,N,d(N)−T})` for all `N` with `3∤N` and
+    all `T`, while minimal radius-one CA depth differs `T` vs `d(N)−T`
+    (unwrapped regime `N>2(d−T)`, exhaustive 256-rule depth 1..6 certificates)
+    — analytic infinite Level I/V separation by realization geometry; Frobenius
+    decimation `T_{R,N,2^k}=⊗_aT_{R,m,1}`; frame/depth tradeoff
+    `P_90^{(2^k)}=S^{2^k}P_102^{(2^{k+1})}`; reversible ECA Euclidean prices
+    conditional; graph-code `λ`-class size ≤2 for `n≤3` with 12 singular-core
+    coincidences refuting naive code/dual-pair classification; GF(2)/Q field
+    witnesses reproduced (Rule 110 cone T=2 rank 4 vs 5; Rule 22 N=4,T=2 rank
+    8 vs 9) with non-flat spectra and party vs leg-cut coarsening. **Honest
+    obstruction:** in the additive ring-CA class `B↔λ`, so matched spectra
+    force matched cut-collapse prices; no CA pair with matched complete spectra
+    and differing geometric price exists in this lane — delivered separations
+    are realization-geometry/cost ones only.
+11. **Primary-source and priority audit** (`sources/round17_*`): 46 entries,
+    49 claims; OpenAI tensor-geometry files byte-identical to Round 16;
+    attribution-only PR #100; Toledo sealed audit certifies only the Lean
+    formal division-free 9/4 claim (gaps G1–G7, no human proof check; lower
+    bound unverified); `U_d=cw_{d-1}` prior; moment polytopes/CVZ quantum
+    functionals already `sup_{GL}`; classical convex valuation/difference-body/
+    cosine-transform machinery prior; all candidate claims scoped `prior` or
+    `partially novel at most`; no broad novelty claim.
+
+## 2. Worked examples
+
+**(a) Conjecture F and the convex-union support identity.** For
+`T=conv{0,u,v}`, put `Z=[0,u]+[0,v]+[0,v-u]`. For linear coordinates
+`x=u·w,y=v·w`, the support identity
+`max(0,x)+max(0,y)+max(0,y-x)=h_{T-T}(w)+y·w` is proved by complete sign case
+split; hence `Z=(T-T)+v` up to translation and
+`f(T)+f(-T)=f(Z)=|u|+|v|+|v-u|=perimeter(T)`. The triangle bound applied to
+`T` and `-T` gives both `≤perimeter/2` and sum `perimeter`, forcing equality
+for every triangle. For a convex union `K=A∪B` with segment `D=A∩B`, the
+minimum-support identity `h_A+h_B=h_K+h_D` is proved via the segment joining
+maximizers; `A+B=K+D` then gives the valuation identity
+`f(K)=f(A)+f(B)−f(D)`. Triangulation induction cancels internal diagonals,
+and monotonicity gives a perimeter squeeze for arbitrary convex bodies.
+The direct `R^3` extension fails: the tetrahedron difference body is a
+cuboctahedron with non-centrally-symmetric triangular facets, not a zonotope;
+higher-dimensional classification remains open/conditional.
+
+**(b) From `D_d/U_d` to balanced `d=3`.** `D_d` and `U_d` have identical
+one-party Gram matrices `diag(d-1,2,…,2)` (normalized by `3(d-1)`); since
+three-party pure cuts are single-party marginals, `B(D_d)=B(U_d)`. Local
+diagonal scaling with cube roots maps `Y_d` to `D_d`, so `P(D_d)=P(Y_d)` for
+any restriction-monotone price; `U_d` is not GL-equivalent to `Y_d`. At `d=3`
+the diagonal spectra become uniform `(1/3,1/3,1/3)` and both `Y_3` and `U_3`
+are balanced. `R(Y_3)=3`; `R(U_3)≥4` because the slice space
+`span{M_0,M_1,M_2}` has no nonzero rank-one matrix (any rank-3 decomposition
+would span it by three rank-one matrices), while a explicit 4-term `Q(i)`
+decomposition gives `R(U_3)=4`. Thus balanced identical complete bipartition
+spectra with different tensor rank exist at local dimension 3.
+
+## 3. Strongest results vs. honest limitations and sustained failure
+
+- **Genuinely new/proved results (within declared hypotheses/conditionals):**
+  Conjecture F abstract characterization and full proof audit; explicit
+  `D_d/U_d` full-profile equality plus GL-equivalence and conditional
+  Euclidean separation for `d≥25`; balanced `d=3` structural separation and
+  `Δ_3/U_3/A_3` matched family; balanced no-go for 3 qubits; filtered-region
+  witness `M(U_4)≠M(M_2)` and conditional `ω>2` equivalence; four-party
+  connected `D_4/Q_8` and OA/AME isospectral families with exact LU invariant;
+  qubit stabilizer cut-collapse theorem and exhaustive `n≤6` LC/profile
+  certification; cut-incidence determination dichotomy (`rank 2^{n-1}−1`,
+  `ker dim 2^{n-1}−n`) and n=3 convex duality/Farkas witness; exact `U_3`
+  rank/border rank 4 and `cw` bounds/refutation of a published rank formula;
+  network cut-LP/tree/star attainability and isospectral resource separation
+  `Δ_4/M_2`; additive-CA complete-spectrum matroid-connectivity theorem,
+  infinite code-duality family and Rule-150 depth separation; primary-source
+  priority audit; Round-16 correction matrix applied.
+- **Honest limitations/sustained failure:** the central question "does `B`
+  determine every geometric price?" is **not** settled unconditionally; what
+  is proved is (i) conditional Euclidean separation `D_d/U_d` for `d≥25`,
+  (ii) unconditional balanced Level I structural separation at d=3, (iii)
+  unconditional cut-determination dichotomy/undetermined price quotient and
+  stabilizer cut-collapse in their classes, and (iv) conditional/structural
+  isospectral families. **No balanced or connected four-party pair with
+  unconditionally different geometric price is established.** Actual Euclidean
+  threshold for `Y_d/U_d` below 25 (incl. d=3) is open; `H_E(U_3)` is bounded
+  only in `[1, (3/2)log_2 3+1]`; `M(U_4)≠M(M_2)` depends on a 2025 preprint;
+  `ω>2` equivalence conditional; asymptotic rank `U_3=4` conditional on CHL;
+  perfect-tensor LU nonuniqueness conditional on a 2025 classification;
+  higher-dimensional Conjecture F open (tetrahedral obstruction); additive-CA
+  matched spectra force cut-collapse price equality (no price separator);
+  CF(2) CA Code λ-classification only n≤3; GF(3) stabilizer n=4 not computed;
+  inverse cyclic cut-LP attainability open; exact ranks `q≥3` CW open;
+  unverified preprints (`ω=9/4`, tripod `8/3`, Euclidean Thm 1.1, arithmetic/
+  adelic truth) remain conditional; no operational advantage over
+  cut/treewidth/branchwidth/matroid/communication baselines is proved; no
+  static-to-causal bridge established.
+- **No-substitution discipline:** finite catalogues (`d` scans, `n≤6` graphs/
+  codes, 300 checks, 46k graphs) are explicit supporting certificates only;
+  central positive results are general theorems/constructions or exact
+  witnesses that legitimately refute universal claims. The `D_d` construction
+  is explicitly identified as a local-filtering/GL artifact; the balanced d=3
+  pair avoids that loophole. No definitional consequence is promoted as a
+  discovery; no source priority is overstated.
+
+## 4. Deepest counterexamples and obstructions
+
+- **Conjecture F higher-dimensional obstruction:** tetrahedron difference
+  body is a cuboctahedron with a non-centrally-symmetric triangular facet
+  `{(0,2,2),(2,0,2),(2,2,0)}`, hence not a zonotope; planar proof does not
+  extend directly.
+- **`d=25` overclaim refuted:** `g(24)=−459`, `g(25)=73`; inequality holds
+  for `d≥25` only as wire-bound certificate; actual price separation below
+  25 not excluded. Entropy direction at `d=2` refuted: `H(U_2)=log_2 3−2/3
+  <1=H(Y_2)` (exact via `27<32`); equality only `d=3`.
+- **Local-filtering loophole:** `GL` filters act by congruence/partial trace on
+  Schmidt spectra (`(1/2,1/2)→(4/5,1/5)` under `diag(2,1)`), while prices are
+  GL-invariant; `D_d` matches spectra only by GL-equivalent representative.
+- **Balanced 3-qubit no-go:** every balanced 3-qubit tensor is LU-equivalent
+  to GHZ_3; fpqc Acín normal-form proof; no `(3,2)` separation.
+- **Cut-incidence kernel/reflection obstruction:** `ker M` dim `2^{n-1}−n`;
+  n=3 reflection defect `−2` (Euclidean) vs `+2/3` raw tripod; Farkas witness
+  `f_0=(1,1,10,6)` with `ℓ(f_0)=−8`, `ℓ(c_U)≥0`; log-integral direct-sum
+  `36≠32`; entropy-exponential `27/2<27`.
+- **`M_2` vs `Δ_4`:** identical complete flat bipartition spectra `(1/4×4)`
+  rank 4, but `R(Δ_4)=4<5≤R(M_2)`, `M_2≰Δ_4`, bus cost differs; conditional
+  separation by a universal non-cut spectral point iff `ω>2`.
+- **`U_3`/`Y_3` invariants:** rank 4 vs 3 (slice-space rank-one-span
+  obstruction + explicit 4-term decomposition), border rank 4 vs 3,
+  single-copy subrank 2 vs 3; singleton support/quantum functionals,
+  entropies/flattenings all equal.
+- **CW rank formula refuted:** Landsberg–Michałek Prop 7.1 / Landsberg book
+  Prop 5.5.1.1 claim rank `2q+1`; at `q=2` exact rank-4 `U_3` decomposition
+  refutes `5`.
+- **Four-party/isospectral negatives:** naive abelian vs nonabelian rank
+  separation `Z_8` vs `D_4/Q_8` refuted (not isospectral); `D_4/Q_8` ranks
+  bounded `[11,36]`; twisted cocycles not separated by spectra; LU invariant
+  separates OA/AME(4,4) pair.
+- **Stabilizer/code non-identifiability:** repetition vs even-weight codes
+  have same `B` (λ≡1) and different codes/matroids, yet are LU-equivalent via
+  Hadamard (`H^{⊗n}T_even=2^{n-1}T_rep`); perfect tensors have constant `B`
+  across multiple LU classes (conditional 2025 AME(5,2) classification).
+- **Inverse/geometric negatives:** `W_3` cut bound non-tight (`max rank_A=2`
+  vs `R=3`); natural prefix max-layout identity refuted (`code6_a` 2 vs 3);
+  rank-normalized submodularity fails, log-normalized passes bounded scan;
+  cyclic cut-LP attainability open; no general-n tree achievability claimed.
+- **CA obstruction:** additive ring-CA `B↔λ` means matched spectra force
+  matched cut-collapse price; no CA geometric-price separator; Rule-150
+  duality gives depth/geometry separation only; 12 singular-core λ-class
+  coincidences at n=3 refute "classes=code/dual pairs"; Rule 41 output
+  complement non-isospectral.
+- **Source/foundation risks:** OpenAI preprints unverified; Toledo audit is
+  Lean-formal 9/4 only, no human proof check, lower bound unverified; classical
+  convex geometry priority; Korten CAT(0) reported only; arXiv ID collisions
+  and PDF underline traps recorded.
+
+## 5. Exact assumptions and conventions
+
+- Tensor profiles `B(T)`: nonzero complex tensors `T∈V_1⊗…⊗V_n`, labeled local
+  dimensions, `ρ_A(T)=Tr_{A^c}|T><T|/<T,T>`, `B(T)=(Spec ρ_A(T))_{∅≠A⊊[n]}`
+  with multiplicities, zero eigenvalues and labeled cuts; `G_GL` vs `G_U`
+  gauges explicit; exact/border/asymptotic rank, subrank, support/quantum
+  functionals distinguished; `Y_d,U_d,D_d` over `Q`/`C`/`R` declared per row;
+  `M(T)=closure{B((⊗A_i)T):A_i∈GL}`.
+- Geometric prices: abstract Minkowski-additive class (A1) translation
+  invariance, (A2) Minkowski additivity, (A5) segment law, (TB) universal
+  triangle bound, A3 Hausdorff continuity or A6 monotonicity (implies HL);
+  Euclidean half-perimeter normalization; tripod contact `8/3` and `ω=9/4`
+  conditional/unverified, kept symbolic; conditional dependency chain explicit.
+- Stabilizer/CA: binary linear codes over `GF(2)`, qudit bounded GF(3) table;
+  graph-state cut-rank `λ_G(A)=rank_GF2 A(G)[A,A^c]`, LC orbits via local
+  Cliffords; CA rule/ring/boundary/readout/gauge conventions from Round 16;
+  additive/affine CA rank formula; finite scans explicitly bounded.
+- Network/inverse: graph vertices/edges, edge dimensions `D_e`, cut identity
+  `|ψ>_E=C|GHZ>_A⊗|ψ>_{A^c}`, cut-LP over nonnegative edge/rank valuations
+  declared; circuit range/depth model declared; all finite optima certified by
+  primal/dual exact fractions.
+- Exact arithmetic for central claims (Q/Fraction/GF(2)/GF(3)/cyclotomic);
+  floating point only labelled support; bounded computation never proves
+  unbounded/asymptotic statements; no quantum/SR/physics or agency/biology
+  overclaim.
+
+## 6. Independent adversarial proof audit and specification audit
+
+(Wave-2 `round17_adv` and `round17_spec_adv`: final verdicts, field checks,
+discrepancies, repairs and qualifications are recorded here after merge. Both
+are integrated in `tools/reproduce.sh --full`; no result is promoted above
+audited evidence.)
+
+### 6.1 Finalized audit results
+
+## 7. Open map and next decisive experiments
+
+- **P1 central separation:** settle unconditional `B(T)=B(S)⇒P_X(T)=P_X(S)`
+  for a pinned geometric price class; determine whether `D_d`/`U_d` or
+  balanced d=3 `Y_3/U_3` separate under a non-Euclidean admissible price; find
+  a balanced or connected 4+-party pair with proved geometric-price difference.
+- **P2 actual threshold:** determine exact first `d` with `H_E(Y_d)>H_E(U_d)`
+  at unit equilateral placement, including `d=2,3`; improve ordinary-sum bound
+  or prove tightness; compute/ bound `H_E(U_3)` exactly inside `[1,3.377]`.
+- **P3 filtered regions:** characterize full `M(T)` beyond one-body moment
+  polytope; resolve `p_4` conjecture/preprint dependency; prove/refute whether
+  equality of regularized `M(T)` determines all Strassen/CVZ spectral points.
+- **P4 balanced/isospectral 4+:** find connected balanced 4+-party families
+  with matched all cuts and proved rank/restriction/price separation; resolve
+  LU status of `D_4/Q_8`, twisted cocycles, AME(5,2) SLOCC invariants.
+- **P5 stabilizer/GIT:** prove general-field cut-rank rigidity beyond n≤6 /
+  GF(3) n=4; settle perfect-tensor price equality; extend cut-collapse to CSS/
+  graph/CSS-matroid classes outside qubit stabilizer.
+- **P6 CW/support:** exact rank `cw_q` for q≥3; exact asymptotic rank/subrank
+  `cw_2`; relate CW support/quantum functionals to geometric prices; determine
+  whether any spectral point separates `cw_2` from `⟨3⟩` (would need
+  `R_asy(cw_2)>3`).
+- **P7 functionals:** prove general impossibility/determination theorem under
+  additivity/multiplicativity/normalization/GL invariance; characterize
+  continuous geometric prices determined by `B`; settle `ω>2` equivalence.
+- **P8 inverse geometry:** cyclic/2D-grid cut-LP attainability; general-n
+  tree/star/double-star achievability; spatial dimension/interaction-range/
+  congestion/spacetime-volume lower bounds; causal bridge for code tensors.
+- **P9 CA:** non-additive/non-stabilizer analytic infinite CA family with
+  matched complete spectra and differing geometric price or proved no-go;
+  extend λ-classification beyond n≤3; exact resource consequence in a declared
+  causal model.
+- **P10 Conjecture F higher dimensions:** prove/refute 3D classification with
+  triangle bounds; clarify support-function span density/tomography; weakest
+  hypotheses beyond monotonicity/Lipschitz.
+- **P11 sources/priority:** human audit of MM lower-bound prose and 9/4;
+  resolve Euclid/arithmetic/adelic truth; fetch Korten/Hexagon; verify AME LU
+  classifications and 2025 GIT/minrank claims.
+
+## 8. Reproduction and verification
+
+- Round-17 lanes: `experiments/round17_*` with deterministic `run_all.py`,
+  results, manifests, notes, claims ledgers, tests; source ledger
+  `sources/round17_*`; Lean `proofs/lean/Round17.lean` (41 public
+  kernel-checked theorems + private helpers, no sorry/admit, import
+  `Contextual` only, 4 tests, Lake `Round17` target added, 65 jobs total).
+- `bash tools/reproduce.sh --quick`: final counts recorded at checkpoint after
+  integration (tests/pass, Lake jobs, manifest hashes, claims total).
+- All central exact certificates (Fraction/GF(2)/GF(3)/cyclotomic) reproduce
+  from committed code; manifests verify SHA-256; `git status` clean after
+  final push.

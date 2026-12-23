@@ -532,14 +532,18 @@ The converse:
 - Extending `phi(h_K)=f(K)` linearly to the span and applying Riesz requires
   boundedness in the sup norm on the span. (HL) supplies it; (A6) implies (HL).
   **Bare (A3) Hausdorff continuity on compact convex bodies is not shown by
-  this proof to supply that bound.** The cone of support functions has empty
-  sup-norm interior in the span: the functions
-  `h_n(theta)=2+(1/n^2)cos(n theta)` are support functions for every `n>=2`
-  because `h_n''+h_n = 2-(1-1/n^2)cos(ntheta) >= 1 > 0`, and converge
+  this proof to supply that bound.** The functions
+  `h_n(theta)=2+(1/n^2)cos(n theta)` are valid support functions for every
+  `n>=2` because `h_n''+h_n = 2-(1-1/n^2)cos(ntheta) >= 1 > 0`, and converge
   uniformly to the constant `2` with `||h_n-2||_infinity=1/n^2 -> 0`, while
-  their curvature amplitude does not vanish. This is a proof-gap witness, not
-  a construction of a pathological A3-only functional; no counterexample to
-  the possible existence of an A3-only representation theorem is claimed.
+  their curvature amplitude does not vanish: this is a sup-norm non-control
+  of curvature witness, *not* an empty-interior witness. An explicit
+  outside-the-cone witness is `g_n(theta)=2+(3/n^2)cos(n theta)`, for which
+  `g_n''+g_n = 2-3(1-1/n^2)cos(ntheta)` has minimum `-1+3/n^2 < 0` at
+  `cos(ntheta)=1` for every `n>=2`, while `||g_n-2||_infinity=3/n^2 -> 0`.
+  This is a proof-gap witness, not a construction of a pathological A3-only
+  functional; no counterexample to the possible existence of an A3-only
+  representation theorem is claimed.
   Round-16 synthesis must either keep (A6)/HL or mark A3-only as unresolved.
 
 ### 5.3 Exact counterexamples

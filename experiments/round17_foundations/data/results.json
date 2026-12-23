@@ -2193,35 +2193,77 @@
         "zero_barycentre": true
       }
     },
+    "outside_support_cone_witness": [
+      {
+        "is_support_function": false,
+        "min_of_g_plus_g_second_derivative": "-1/4",
+        "n": 2,
+        "role": "outside_support_cone_witness",
+        "sup_norm_g_n_minus_constant_2": "3/4"
+      },
+      {
+        "is_support_function": false,
+        "min_of_g_plus_g_second_derivative": "-2/3",
+        "n": 3,
+        "role": "outside_support_cone_witness",
+        "sup_norm_g_n_minus_constant_2": "1/3"
+      },
+      {
+        "is_support_function": false,
+        "min_of_g_plus_g_second_derivative": "-22/25",
+        "n": 5,
+        "role": "outside_support_cone_witness",
+        "sup_norm_g_n_minus_constant_2": "3/25"
+      },
+      {
+        "is_support_function": false,
+        "min_of_g_plus_g_second_derivative": "-97/100",
+        "n": 10,
+        "role": "outside_support_cone_witness",
+        "sup_norm_g_n_minus_constant_2": "3/100"
+      },
+      {
+        "is_support_function": false,
+        "min_of_g_plus_g_second_derivative": "-9997/10000",
+        "n": 100,
+        "role": "outside_support_cone_witness",
+        "sup_norm_g_n_minus_constant_2": "3/10000"
+      }
+    ],
     "proof_gap_witness_support_cone": [
       {
         "is_support_function": true,
         "min_of_h_plus_h_second_derivative": "5/4",
         "n": 2,
+        "role": "curvature_noncontrol_witness_inside_cone",
         "sup_norm_h_n_minus_constant_2": "1/4"
       },
       {
         "is_support_function": true,
         "min_of_h_plus_h_second_derivative": "10/9",
         "n": 3,
+        "role": "curvature_noncontrol_witness_inside_cone",
         "sup_norm_h_n_minus_constant_2": "1/9"
       },
       {
         "is_support_function": true,
         "min_of_h_plus_h_second_derivative": "26/25",
         "n": 5,
+        "role": "curvature_noncontrol_witness_inside_cone",
         "sup_norm_h_n_minus_constant_2": "1/25"
       },
       {
         "is_support_function": true,
         "min_of_h_plus_h_second_derivative": "101/100",
         "n": 10,
+        "role": "curvature_noncontrol_witness_inside_cone",
         "sup_norm_h_n_minus_constant_2": "1/100"
       },
       {
         "is_support_function": true,
         "min_of_h_plus_h_second_derivative": "10001/10000",
         "n": 100,
+        "role": "curvature_noncontrol_witness_inside_cone",
         "sup_norm_h_n_minus_constant_2": "1/10000"
       }
     ],
@@ -2265,7 +2307,7 @@
         "one of: (HL) Lipschitz on support-function span: exists C<infinity with |f(K)-f(L)| <= C ||h_K-h_L||_infinity for all compact convex K,L; OR (A6) inclusion monotonicity K subseteq L => f(K)<=f(L), which implies (HL) with C=f(B) for any compact convex B (e.g. unit disk)"
       ],
       "label": "proved",
-      "not_sufficient_by_this_proof": "Bare Hausdorff continuity (A3) on compact convex bodies is not shown by the support-function-span density argument to bound the linear functional on the sup-norm span; the cone of support functions has empty sup-norm interior (witness h_n=2+(1/n^2)cos(nt) converging uniformly to the constant 2 while curvature does not vanish). Therefore A3 alone is a proof gap for the Riesz extension, not an established hypothesis for the representation theorem. Monotonicity A6 or explicit span-Lipschitz (HL) is the exact hypothesis used/proved."
+      "not_sufficient_by_this_proof": "Bare Hausdorff continuity (A3) on compact convex bodies is not shown by the support-function-span density argument to bound the linear functional on the sup-norm span. h_n=2+(1/n^2)cos(nt) is a valid support function (h_n''+h_n>=1>0) converging uniformly to the constant 2 while curvature amplitude does not vanish: it witnesses sup-norm non-control of curvature, NOT empty interior. An explicit outside-the-cone witness is g_n=2+(3/n^2)cos(nt), whose curvature minimum is -1+3/n^2<0 for n>=2 and sup-norm distance 3/n^2->0 from constant 2. Therefore A3 alone is a proof gap for the Riesz extension, not an established hypothesis for the representation theorem. Monotonicity A6 or explicit span-Lipschitz (HL) is the exact hypothesis used/proved."
     },
     "status": "audited_exact_hypotheses",
     "synthesis_corrections": [

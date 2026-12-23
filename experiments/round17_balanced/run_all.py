@@ -177,7 +177,7 @@ def build_checks(results: Dict[str, Any]) -> List[Dict[str, Any]]:
     mp = results["moment_polytope_separation"]
     ing = mp["independently_verified_ingredients"]
     add("P4_le_U4", ing["P4_le_U4_explicit_rational_maps"],
-        "explicit rational restriction P_4 <= U_4")
+        "explicit rational restriction P_4 <= Delta_4")
     add("P4_prime_balanced", ing["P4_balanced_diagonal_scaling"],
         "P'_4 balanced in Q(sqrt(2),sqrt(3)); diagonal scaling from P_4")
     add("minrank_P4", ing["minrank_P4_equals_3"],

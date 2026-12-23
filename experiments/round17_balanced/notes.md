@@ -213,7 +213,7 @@ single-party cuts; `x^6 (x - 1/3)^3` on two-party cuts).  Their exact tensor
 ranks separate them:
 - `R(Δ_3) = 3` (flattening rank 3 lower bound and 3 explicit rank-one terms);
 - `R(A_3) = 5` (self-contained proof below);
-- `4 ≤ R(U_3) ≤ 6` (slice space has no rank-one matrix, so `R ≥ 4`; six
+- `rank_C(U_3)=4` (CW03 Q(i) certificate); `rank_Q/rank_R(U_3) ∈ [4,6]` (slice space has no rank-one matrix, so `R ≥ 4`; six
   explicit rank-one terms; exact value not claimed).
 
 Hence `A_3 ≰ Δ_3` and `A_3` is not locally `GL`-equivalent to `Δ_3` (rank
@@ -319,9 +319,9 @@ Conversely:
 ### 2.2 Equality of a balanced profile does NOT imply equality of `M`
 
 **Theorem 5 (independently reproduced; conditional on cited GIT/pencil
-lemmas).** For `U_4 = Δ_4` (unit tensor of rank 4, local dimension 4) and
+lemmas).** For `Delta_4 = Δ_4` (unit tensor of rank 4, local dimension 4) and
 `M_2` (2×2 matrix multiplication tensor in the triangle grouping):
-1. Both are balanced and `B(U_4) = B(M_2)` (`charpoly (x-1/4)^4` on
+1. Both are balanced and `B(Delta_4) = B(M_2)` (`charpoly (x-1/4)^4` on
    single-party cuts, `x^12 (x-1/4)^4` on two-party cuts; all party
    flattening ranks 4).
 2. Their moment polytopes differ:
@@ -329,8 +329,8 @@ lemmas).** For `U_4 = Δ_4` (unit tensor of rank 4, local dimension 4) and
    p_4 = (u_2 | u_3 | u_4)
        = (1/2,1/2,0,0 | 1/3,1/3,1/3,0 | 1/4,1/4,1/4,1/4)
    ```
-   satisfies `p_4 ∈ Δ(U_4)` and `p_4 ∉ Δ(M_2)`, so
-   `M(U_4) ≠ M(M_2)`.
+   satisfies `p_4 ∈ Δ(Delta_4)` and `p_4 ∉ Δ(M_2)`, so
+   `M(Delta_4) ≠ M(M_2)`.
 
 *Source theorem.* `arXiv:2503.22633v1` (van den Berg, Christandl, Lysikov,
 Nieuwboer, Walter, Zuiddam, *The moment polytope of matrix multiplication is
@@ -346,23 +346,23 @@ not maximal*, v1 2025-03-28) Theorem 1.4 for `n = 2, c = 4`: the point
 - Corollary 3.5: the `SL`-semistable tensors in `C²⊗C³⊗C⁴` are exactly
   `GL·P_4` (Lemma 3.2 dense pencil orbit [Pok86]; Lemma 3.3 closedness via
   the balanced representative `P'_4`; Lemma 3.4 boundary instability);
-- Lemma 3.7 (BCS97 Prop. 14.47): `U_4 ≥ P_4`;
+- Lemma 3.7 (BCS97 Prop. 14.47): `Delta_4 ≥ P_4`;
 - Lemma 3.10: `minrank(P_4) = 3`;
 - Lemma 3.11 (with `n = 2, a = 2`): `M_2 ⊵ T` concise in `C²⊗C³⊗C⁴`
   implies `minrank(T) ≤ n(n − floor(sqrt(a−1))) = 2`, using the `n = 2`
   instance of Lemma 3.12 (every 2-dimensional subspace of `2×2` matrices
   contains a nonzero matrix of rank ≤ 1; the determinant of a `2×2` pencil
   is a quadratic over `C`, hence has a root);
-- Theorem 1.4 proof: `p_4 ∈ Δ(U_4)` since `U_4 ≥ P_4`; if `p_4 ∈ Δ(M_2)`
+- Theorem 1.4 proof: `p_4 ∈ Δ(Delta_4)` since `Delta_4 ≥ P_4`; if `p_4 ∈ Δ(M_2)`
   then `M_2 ⊵ P_4` would give `minrank(P_4) ≤ 2 < 3`, contradiction.
 
 *Independent exact certificates in this lane* (`moment_polytope_separation`):
-1. **`P_4 ≤ U_4` explicit rational maps.**  Lagrange interpolation at
+1. **`P_4 ≤ Delta_4` explicit rational maps.**  Lagrange interpolation at
    `x_s = 0,1,2,3`: `A (2×4)` rows `[1,1,1,1]`, `[0,1,2,3]`; `B (3×4)` rows
    `[1,1,1,1]`, `[0,1,2,3]`, `[0,1,4,9]`; `C (4×4)` columns the coefficient
    vectors of the Lagrange basis polynomials `L_s` (
    `[1,-11/6,1,-1/6]`, `[0,3,-5/2,1/2]`, `[0,-3/2,2,-1/2]`,
-   `[0,1/3,-1/2,1/6]`).  Then `(A⊗B⊗C)U_4 = P_4` exactly.
+   `[0,1/3,-1/2,1/6]`).  Then `(A⊗B⊗C)Delta_4 = P_4` exactly.
 2. **`P_4` is balanced by an exact diagonal scaling over
    `Q(sqrt(2),sqrt(3))`.**  `P'_4` has entries `sqrt(4-j)` at `(i=0,j,k=j)`
    and `sqrt(j)` at `(i=1,j,k=j+1)` (1-based `j = 1,2,3`).  Exact `Q23`
@@ -372,7 +372,7 @@ not maximal*, v1 2025-03-28) Theorem 1.4 for `n = 2, c = 4`: the point
    `D_B = diag(sqrt(3), sqrt(6), sqrt(3))`,
    `D_C = diag(1, 1/sqrt(3), 1/sqrt(3), 1)` satisfy
    `P'_4 = (I⊗D_B⊗D_C) P_4` exactly.  Hence `P_4` is `GL`-equivalent to a
-   balanced tensor and `p_4 ∈ Δ(P_4) ⊆ Δ(U_4)`.
+   balanced tensor and `p_4 ∈ Δ(P_4) ⊆ Δ(Delta_4)`.
 3. **`minrank(P_4) = 3`** (exact): slices of `P_4` are `[I_3 | 0]` and
    `[0 | I_3]`; every nonzero combination `beta_0 S_0 + beta_1 S_1` has a
    3×3 block equal to `beta_0 I_3` or `beta_1 I_3`, hence rank 3.  Symbolic
@@ -390,14 +390,14 @@ dense-orbit/closedness lemmas, and the minrank bound.  We do not claim a
 purely self-contained proof of the whole chain, only an independent
 verification of its exact finite algebraic ingredients.
 
-### 2.3 Balanced matched-spectrum separation for `(U_4, M_2)` is equivalent to `ω > 2`
+### 2.3 Balanced matched-spectrum separation for `(Delta_4, M_2)` is equivalent to `ω > 2`
 
 **Theorem 6 (proved, conditional structure explicit).**  For every spectral
 point `F` over `C`:
 ```
-Q̃(M_2) ≤ F(M_2) ≤ R̃(M_2),   Q̃(M_2) = 4,   R̃(M_2) = 2^ω,   F(U_4) = 4.
+Q̃(M_2) ≤ F(M_2) ≤ R̃(M_2),   Q̃(M_2) = 4,   R̃(M_2) = 2^ω,   F(Delta_4) = 4.
 ```
-Hence there exists a spectral point `F` with `F(M_2) ≠ F(U_4)` **iff**
+Hence there exists a spectral point `F` with `F(M_2) ≠ F(Delta_4)` **iff**
 `2^ω > 4` **iff** `ω > 2`.
 
 Ingredients:
@@ -407,20 +407,20 @@ Ingredients:
   point of the asymptotic spectrum"); `R̃(M_2) = 2^ω` (Strassen 1988;
   Wigderson–Zuiddam survey).  `Q̃ = min_φ φ`, `R̃ = max_φ φ`
   (Strassen; CVZ Proposition 1.6).
-- `F(U_4) = 4` for every spectral point (definition of a spectral point on the
+- `F(Delta_4) = 4` for every spectral point (definition of a spectral point on the
   diagonal/unit tensor `Δ(4)`).
-- All CVZ quantum functionals take the value `4` on both `U_4` and `M_2`
+- All CVZ quantum functionals take the value `4` on both `Delta_4` and `M_2`
   (Section 2.4), so the only possible separating spectral points are
   non-quantum points with value `> 4` (or `< 4`; but `Q̃ = 4` excludes `< 4`).
 - Under the declared Round-16 conventions `ω` is symbolic and the claimed
   unverified lower bound `ω ≥ 9/4` in Round-16 sources is **not** used.
   Therefore this balanced matched-spectrum separation is **conditional /
   open** (it would follow from any proof of `ω > 2`; conversely, a spectral
-  point separating `U_4` and `M_2` would prove `ω > 2`).
+  point separating `Delta_4` and `M_2` would prove `ω > 2`).
 
 **Exact self-contained side result:** `Q(M_2) ≤ 3` (single-copy subrank).
 Indeed `M_2` has exact rank `≥ 5` (slice space `diag(Λ,Λ)` has no rank-one
-matrix; flattening rank 4), while `Δ_4 = U_4` has rank 4.  If
+matrix; flattening rank 4), while `Δ_4 = Delta_4` has rank 4.  If
 `Δ_4 ≤ M_2` with local dims `(4,4,4)`, the flattening-rank equalities force
 every local map to be invertible; then `M_2` and `Δ_4` would be
 `GL`-equivalent and have equal exact rank, contradicting `R(M_2) ≥ 5 > 4`.
@@ -472,10 +472,10 @@ functional `4`.  Obliqueness of `Δ_3`/`Δ_4` is not claimed.
 
 `arXiv:2503.22633v1` Theorem 1.9 exhibits `S, T` with `S ≲ T` (asymptotic
 restriction) and `Δ(S) ⊄ Δ(T)`.  Its first counterexample is exactly our pair
-`(U_4, M_2)`:
-- `U_4 ≲ M_2` because `Q̃(M_2) = 4` (asymptotic subrank of `MM_2`), so
-  `U_4^{⊗n} = Δ_{4^n} ≤ M_2^{⊗(n+o(n))}` for large `n`;
-- `Δ(U_4) ⊄ Δ(M_2)` by Theorem 1.4 (`p_4` separates them; Section 2.2).
+`(Delta_4, M_2)`:
+- `Delta_4 ≲ M_2` because `Q̃(M_2) = 4` (asymptotic subrank of `MM_2`), so
+  `Delta_4^{⊗n} = Δ_{4^n} ≤ M_2^{⊗(n+o(n))}` for large `n`;
+- `Δ(Delta_4) ⊄ Δ(M_2)` by Theorem 1.4 (`p_4` separates them; Section 2.2).
 
 Consequences for part (c):
 1. The map `T ↦ Δ(T)` (hence `T ↦ M(T)`) is **not monotone under asymptotic
@@ -484,8 +484,8 @@ Consequences for part (c):
 2. The quantum functionals are entropy maximizations over `Δ(T)` (CVZ
    Definition 3.16 / Theorem 3.30): they extract a particular entropy
    optimization from `M(T)`, not the whole region.  Indeed all quantum
-   functionals agree on `U_4` and `M_2`, while `Δ(U_4) ≠ Δ(M_2)` and
-   `U_4 ≲ M_2`; this is precisely Theorem 1.9 of the source.
+   functionals agree on `Delta_4` and `M_2`, while `Δ(Delta_4) ≠ Δ(M_2)` and
+   `Delta_4 ≲ M_2`; this is precisely Theorem 1.9 of the source.
 3. **What is determined by `M(T)`:** all CVZ lower quantum functionals `E_θ`,
    all singletons/upper quantum functionals in the tripartite regime (where
    upper = lower), gauge/flattening spectral points, and every continuous
@@ -494,10 +494,10 @@ Consequences for part (c):
    the full asymptotic spectrum `Δ_AS` are determined by `M(T)`.  It is open
    whether `Δ_AS` consists only of the quantum functionals (CVZ; explicit
    remark in `arXiv:2503.22633v1` §1.4: if true, `ω = 2` would follow).
-   For the balanced matched-spectrum pair `(U_4, M_2)`, a spectral point
+   For the balanced matched-spectrum pair `(Delta_4, M_2)`, a spectral point
    containing strictly additional information beyond quantum functionals
    would force `ω > 2` (Theorem 6).  Conversely, if `Δ_AS` equals the quantum
-   simplex, no geometric price separates `U_4` from `M_2`.
+   simplex, no geometric price separates `Delta_4` from `M_2`.
 
 ### 3.3 Tensor-power regularisation
 
@@ -619,12 +619,12 @@ theorem; beyond LC-equivalent families the question remains open.
 
 1. **Unconditional balanced separation.** No balanced matched-spectrum pair
    with an unconditional distinct geometric price is certified.  The pair
-   `(U_4, M_2)` reduces the problem to `ω > 2` over the full spectral-point
+   `(Delta_4, M_2)` reduces the problem to `ω > 2` over the full spectral-point
    class; the Round-16 Euclidean spectral point is a particular point and is
    not identified in the sources.
 2. **Full asymptotic spectrum vs quantum simplex.** Open whether
    `Δ_AS(C)` consists only of quantum functionals; a positive separation of
-   `(U_4, M_2)` would prove `ω > 2`, and the conjecture `Δ_AS = quantum
+   `(Delta_4, M_2)` would prove `ω > 2`, and the conjecture `Δ_AS = quantum
    simplex` would imply `ω = 2`.
 3. **`p_4 ∉ Δ(M_2)` proof chain.** Independently verified exact finite
    ingredients, but the cited GIT lemmas (uniform marginals ⇔ semistability,
@@ -633,7 +633,7 @@ theorem; beyond LC-equivalent families the question remains open.
 4. **Support functionals for `Δ_3`/`Δ_4`.** Obliqueness is not decided; only
    `A_3` (antichain support) and `M_2` (cited matrix multiplication structure
    tensor) are used.
-5. **`R(U_3)`** is only bracketed `4 ≤ R(U_3) ≤ 6`; exact rank not settled.
+5. **`rank_Q/rank_R(U_3)`** is bracketed in `[4,6]`; `rank_C(U_3)=4` is certified by CW03; exact Q/R rank not settled.
 6. **Four-party isospectral families.** The `n = 4` check covers graph states
    only; the question of a genuinely connected four-party balanced
    matched-spectrum pair with distinct prices remains open (other Round-17

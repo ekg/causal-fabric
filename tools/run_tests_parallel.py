@@ -100,7 +100,8 @@ def main(argv: list[str] | None = None) -> int:
 
     lean_files = [f for f in files if Path(f).name.endswith("_lean.py")]
     round16_files = [f for f in files if Path(f).name.startswith("test_round16_") and not Path(f).name.endswith("_lean.py")]
-    grouped = set(lean_files) | set(round16_files)
+    round17_files = [f for f in files if Path(f).name.startswith("test_round17_") and not Path(f).name.endswith("_lean.py")]
+    grouped = set(lean_files) | set(round16_files) | set(round17_files)
     other_files = [f for f in files if f not in grouped]
 
     work: list[list[str]] = []
@@ -108,6 +109,8 @@ def main(argv: list[str] | None = None) -> int:
         work.append(lean_files)
     if round16_files:
         work.append(round16_files)
+    if round17_files:
+        work.append(round17_files)
     work.extend([f] for f in other_files)
 
     t0 = time.time()

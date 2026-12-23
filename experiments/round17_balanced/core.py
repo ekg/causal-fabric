@@ -656,7 +656,7 @@ def m2_triangle() -> Tuple[Tensor, Tuple[int, int, int]]:
 
 
 def delta4() -> Tuple[Tensor, Tuple[int, int, int]]:
-    """Unit tensor U_4 = Delta_4 (third-order diagonal, local dimension 4)."""
+    """Unit tensor Delta_4 (third-order diagonal, local dimension 4)."""
     return delta3(4)
 
 
@@ -772,7 +772,7 @@ def p4_prime_balanced_data() -> Dict[str, object]:
 
 
 def p4_le_U4_certificate() -> Dict[str, object]:
-    """Explicit rational restriction P_4 <= U_4 via Lagrange interpolation at 0,1,2,3.
+    """Explicit rational restriction P_4 <= Delta_4 via Lagrange interpolation at 0,1,2,3.
 
     A e_s = (1, x_s, ...)?  rows: A (2x4): [[1,1,1,1],[0,1,2,3]];
     B (3x4): [[1,1,1,1],[0,1,2,3],[0,1,4,9]];
@@ -787,7 +787,7 @@ def p4_le_U4_certificate() -> Dict[str, object]:
         [F(0), F(1, 3), F(-1, 2), F(1, 6)],
     ]
     C = [[L[s][k] for s in range(4)] for k in range(4)]
-    # Compute (A (x) B (x) C) U_4 = sum_s (A e_s) (x) (B e_s) (x) (C e_s)
+    # Compute (A (x) B (x) C) Delta_4 = sum_s (A e_s) (x) (B e_s) (x) (C e_s)
     T: Tensor = {}
     for s in range(4):
         u = [A[i][s] for i in range(2)]
@@ -1655,7 +1655,7 @@ def m_region_results() -> Dict[str, object]:
 
 
 # ---------------------------------------------------------------------------
-# Moment polytope separation: p_4 in Delta(U_4) \ Delta(M_2)
+# Moment polytope separation: p_4 in Delta(Delta_4) \ Delta(M_2)
 # ---------------------------------------------------------------------------
 
 
@@ -1685,10 +1685,10 @@ def moment_polytope_separation_results() -> Dict[str, object]:
             "arXiv:2503.22633v1 Definition 1.1, Theorem 1.2: moment polytope Delta(T) = Delta(closure(GL.T))",
             "Lemma 3.1: p_c=(u_2|u_{c-1}|u_c) in Delta(T) iff some SL-semistable tensor of shape 2x(c-1)xc is a restriction of T",
             "Corollary 3.5: SL-semistable tensors in C^2 (x) C^3 (x) C^4 are exactly GL.P_4 (using Lemma 3.2 dense pencil orbit [Pok86], Lemma 3.3 closedness via P'_4 balanced, Lemma 3.4 boundary instability)",
-            "Lemma 3.7 / BCS97 Prop 14.47: U_4 >= P_4",
+            "Lemma 3.7 / BCS97 Prop 14.47: Delta_4 >= P_4",
             "Lemma 3.10: minrank(P_4) = 3",
             "Lemma 3.11 with n=2,a=2: M_2 trianglelefteq T concise => minrank(T) <= 2 (uses n=2 case of Lemma 3.12: every 2-dim subspace of 2x2 matrices has a rank<=1 matrix)",
-            "Theorem 1.4 (n=2,c=4): p_4 in Delta(U_4) and p_4 not in Delta(M_2); hence M(U_4) != M(M_2)",
+            "Theorem 1.4 (n=2,c=4): p_4 in Delta(Delta_4) and p_4 not in Delta(M_2); hence M(Delta_4) != M(M_2)",
         ],
         "independently_verified_ingredients": {
             "P4_le_U4_explicit_rational_maps": p_le["image_equals_P4"],
@@ -1696,7 +1696,7 @@ def moment_polytope_separation_results() -> Dict[str, object]:
             "minrank_P4_equals_3": minr["all_sample_ranks_equal_3"] and minr["minrank"] == 3,
             "pencil_det_quadratic_has_root_over_C": pencil["quadratic_over_C_has_root"],
         },
-        "conclusion": "B(U_4)=B(M_2) at the balanced representatives, but M(U_4) != M(M_2): equality of complete bipartition spectra at one balanced tensor does NOT imply equality of locally filtered spectral regions",
+        "conclusion": "B(Delta_4)=B(M_2) at the balanced representatives, but M(Delta_4) != M(M_2): equality of complete bipartition spectra at one balanced tensor does NOT imply equality of locally filtered spectral regions",
     }
 
 
@@ -1733,7 +1733,7 @@ def omega_equivalence_results() -> Dict[str, object]:
         },
         "equivalence": "there exists a spectral point F with F(M_2) != F(Delta_4) iff 2^omega > 4 iff omega > 2; hence over the full class of spectral-point-derived geometric prices, the balanced matched-spectrum pair (Delta_4, M_2) is separated iff omega > 2",
         "conditional_status": "omega is kept symbolic; the unverified claimed lower bound omega >= 9/4 in Round-16 sources is NOT used. The Round-16 source Euclidean price corresponds to a particular spectral point, so its separation of Delta_4 and M_2 remains conditional/open",
-        "asymptotic_restriction_consequence": "U_4 = Delta_4 is an asymptotic restriction of M_2 (Q_tilde(M_2)=4), yet Delta(U_4) is not contained in Delta(M_2) (arXiv:2503.22633v1 Theorem 1.4/1.9); this pair is a concrete witness that asymptotic restriction does not imply moment polytope inclusion",
+        "asymptotic_restriction_consequence": "Delta_4 is an asymptotic restriction of M_2 (Q_tilde(M_2)=4), yet Delta(Delta_4) is not contained in Delta(M_2) (arXiv:2503.22633v1 Theorem 1.4/1.9); this pair is a concrete witness that asymptotic restriction does not imply moment polytope inclusion",
         "sources": [
             "Strassen, The asymptotic spectrum of tensors, J. reine angew. Math. 384 (1988) 102-152; Relative bilinear complexity and matrix multiplication, J. reine angew. Math. 375/376 (1987) 406-443",
             "Christandl, Vrana, Zuiddam, arXiv:1709.07851 Proposition 1.6 (Q_tilde=min, R_tilde=max)",

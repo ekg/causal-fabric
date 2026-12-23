@@ -63,7 +63,7 @@ CAPS = {
     "network_edge_dims_max": 3,
     "network_vertices_max": 8,
     "lp_max_variables": 8,
-    "lp_max_constraints": 64,
+    "lp_max_constraints": 128,
     "layout_n_max": 6,
     "circuit_matching_n_max": 8,
     "circuit_matching_R_max": 3,

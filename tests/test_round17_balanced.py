@@ -5,7 +5,7 @@ cover the balanced-representative formalisation, filtering covariance, GL
 orbit price invariance, bipartite and 3-qubit no-go theorems, the 3-qutrit
 matched-spectrum family and exact ranks, quantum-functional blindness, the
 locally filtered spectral region M(T) and its boundary, the moment-polytope
-separation of U_4 and M_2, the omega equivalence, simultaneous balancing and
+separation of Delta_4 and M_2, the omega equivalence, simultaneous balancing and
 the bounded 4-qubit graph-state negative check.
 """
 
@@ -281,7 +281,7 @@ def test_moment_polytope_separation(results):
     pb = results["profiles_and_balance"]
     assert pb["entries"]["delta_4"]["profile"] == pb["entries"]["m2_triangle"]["profile"]
     assert "p_4" in mp["separating_point"]
-    assert "M(U_4) != M(M_2)" in mp["conclusion"]
+    assert "M(Delta_4) != M(M_2)" in mp["conclusion"]
 
 
 def test_omega_equivalence_and_subrank_bound(results):

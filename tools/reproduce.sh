@@ -366,6 +366,13 @@ python3 -m experiments.round17_pauli.run_all >/tmp/causal_fabric_round17_pauli.l
 python3 -m experiments.round17_balcon.run_all >/tmp/causal_fabric_round17_balcon.log
 python3 -m experiments.round17_tcsf_audit.run_all >/tmp/causal_fabric_round17_tcsf_audit.log
 python3 -m experiments.round17_wave9_audit.run_all >/tmp/causal_fabric_round17_wave9_audit.log
+python3 -m experiments.round18_heterodox.run_all >/tmp/causal_fabric_round18_heterodox.log
+python3 -m experiments.round18_coherent_obstruction.run_all >/tmp/causal_fabric_round18_coherent_obstruction.log
+python3 -m experiments.round18_algebraic_sep.run_all >/tmp/causal_fabric_round18_algebraic_sep.log
+python3 -m experiments.round18_q2_proof.run_all >/tmp/causal_fabric_round18_q2_proof.log
+python3 -m experiments.round18_q2_adv.run_all >/tmp/causal_fabric_round18_q2_adv.log
+python3 -m experiments.round18_ca_spacetime.run_all >/tmp/causal_fabric_round18_ca_spacetime.log
+python3 -m experiments.round18_mm_connection.run_all >/tmp/causal_fabric_round18_mm_connection.log
 CMDS
   run_batch <<'CMDS'
 python3 -m experiments.round17_adv.run_all >/tmp/causal_fabric_round17_adv.log

@@ -273,6 +273,14 @@ ID_PREFIX = {
     "experiments/round17_tcsf_audit/claims.tsv": "R17TCSFA-",
     "experiments/round17_balcon/claims.tsv": "R17BALCON-",
     "experiments/round17_wave9_audit/claims.tsv": "R17W9AUD-",
+    "experiments/round18_heterodox/claims.tsv": "R18HET-",
+    "experiments/round18_coherent_obstruction/claims.tsv": "R18COBS-",
+    "experiments/round18_algebraic_sep/claims.tsv": "R18ALSEP-",
+    "experiments/round18_q2_proof/claims.tsv": "R18Q2P-",
+    "experiments/round18_q2_adv/claims.tsv": "R18Q2A-",
+    "experiments/round18_ca_spacetime/claims.tsv": "R18CA-",
+    "experiments/round18_mm_connection/claims.tsv": "R18MM-",
+    "experiments/round18_geometry_compression/claims.tsv": "R18COMP-",
 }
 
 LEDGERS = [
@@ -542,6 +550,14 @@ LEDGERS = [
     "experiments/round17_tcsf_audit/claims.tsv",
     "experiments/round17_balcon/claims.tsv",
     "experiments/round17_wave9_audit/claims.tsv",
+    "experiments/round18_heterodox/claims.tsv",
+    "experiments/round18_coherent_obstruction/claims.tsv",
+    "experiments/round18_algebraic_sep/claims.tsv",
+    "experiments/round18_q2_proof/claims.tsv",
+    "experiments/round18_q2_adv/claims.tsv",
+    "experiments/round18_ca_spacetime/claims.tsv",
+    "experiments/round18_mm_connection/claims.tsv",
+    "experiments/round18_geometry_compression/claims.tsv",
 ]
 
 

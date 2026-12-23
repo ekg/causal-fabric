@@ -321,6 +321,27 @@ python3 -m experiments.round16_adv.run_all >/tmp/causal_fabric_round16_adv.log
 python3 -m experiments.round16_spec_adv.run_all >/tmp/causal_fabric_round16_spec_adv.log
 CMDS
 
+  # ---- Round 17: beyond bipartite information (staged waves)
+  run_batch <<'CMDS'
+python3 -m experiments.round17_foundations.run_all >/tmp/causal_fabric_round17_foundations.log
+python3 -m experiments.round17_diagonal.run_all >/tmp/causal_fabric_round17_diagonal.log
+python3 -m experiments.round17_balanced.run_all >/tmp/causal_fabric_round17_balanced.log
+CMDS
+  run_batch <<'CMDS'
+python3 -m experiments.round17_cw.run_all >/tmp/causal_fabric_round17_cw.log
+python3 -m experiments.round17_stabilizer.run_all >/tmp/causal_fabric_round17_stabilizer.log
+python3 -m experiments.round17_isospectral.run_all >/tmp/causal_fabric_round17_isospectral.log
+CMDS
+  run_batch <<'CMDS'
+python3 -m experiments.round17_functionals.run_all >/tmp/causal_fabric_round17_functionals.log
+python3 -m experiments.round17_inverse.run_all >/tmp/causal_fabric_round17_inverse.log
+python3 -m experiments.round17_ca.run_all >/tmp/causal_fabric_round17_ca.log
+CMDS
+  run_batch <<'CMDS'
+python3 -m experiments.round17_adv.run_all >/tmp/causal_fabric_round17_adv.log
+python3 -m experiments.round17_spec_adv.run_all >/tmp/causal_fabric_round17_spec_adv.log
+CMDS
+
   python3 tools/verify_manifests.py
   python3 tools/build_claims.py
 }

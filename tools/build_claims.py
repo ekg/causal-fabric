@@ -223,6 +223,19 @@ ID_PREFIX = {
     "proofs/lean/round16/claims.tsv": "R16LEAN-",
     "experiments/round16_adv/claims.tsv": "R16ADV-",
     "experiments/round16_spec_adv/claims.tsv": "R16SPECADV-",
+    "experiments/round17_foundations/claims.tsv": "R17FOUND-",
+    "experiments/round17_diagonal/claims.tsv": "R17DIAG-",
+    "experiments/round17_balanced/claims.tsv": "R17BAL-",
+    "experiments/round17_cw/claims.tsv": "R17CW-",
+    "experiments/round17_stabilizer/claims.tsv": "R17STAB-",
+    "experiments/round17_isospectral/claims.tsv": "R17ISO-",
+    "experiments/round17_functionals/claims.tsv": "R17FUNC-",
+    "experiments/round17_inverse/claims.tsv": "R17INV-",
+    "experiments/round17_ca/claims.tsv": "R17CA-",
+    "sources/round17_claims.tsv": "R17SOURCE-",
+    "proofs/lean/round17/claims.tsv": "R17LEAN-",
+    "experiments/round17_adv/claims.tsv": "R17ADV-",
+    "experiments/round17_spec_adv/claims.tsv": "R17SPEC-",
 }
 
 LEDGERS = [
@@ -442,6 +455,19 @@ LEDGERS = [
     "proofs/lean/round16/claims.tsv",
     "experiments/round16_adv/claims.tsv",
     "experiments/round16_spec_adv/claims.tsv",
+    "experiments/round17_foundations/claims.tsv",
+    "experiments/round17_diagonal/claims.tsv",
+    "experiments/round17_balanced/claims.tsv",
+    "experiments/round17_cw/claims.tsv",
+    "experiments/round17_stabilizer/claims.tsv",
+    "experiments/round17_isospectral/claims.tsv",
+    "experiments/round17_functionals/claims.tsv",
+    "experiments/round17_inverse/claims.tsv",
+    "experiments/round17_ca/claims.tsv",
+    "sources/round17_claims.tsv",
+    "proofs/lean/round17/claims.tsv",
+    "experiments/round17_adv/claims.tsv",
+    "experiments/round17_spec_adv/claims.tsv",
 ]
 
 

@@ -167,3 +167,16 @@ laboratory; complete/correct Round 16 first.
   balanced Δ4/M2 GP1–GP7 separator exists iff ω>2 (open), and ω>2 implies one
   for Y3/U3 via corrected `R~(cw_2)=3 ⇒ ω=2` and `R~(U_3)∈[3,3.931)` (not 4;
   CHL square border rank 16 is not a lower bound on asymptotic rank).
+
+- New research lanes integrated from second wave: `round17_openai` (direct
+  primary-source OpenAI proof audit; P_E existential/noncanonical; flat law
+  conditional; d=2 [1,2], d=3 straddling, d>=25 conditional); `round17_spectral`
+  (balanced CVZ blindness, SDW support=quantum, edge gamma rigidity,
+  diagonal-pair criterion, graph T_lq obstruction); `round17_regular` (M^∞
+  compactness/entropy/bipartite classification/strict enlargement, D4/Q8 exact
+  LU equivalence, OA/AME rank16/QF20/7, additive-CA λ-QF no-go/Rule150 depth);
+  `round17_fourparty` (connected balanced all-n>=4 matched-B family with exact
+  rank 2^{n−1} vs >=2^{n−1}+1, restriction-incomparable, laminar-blind,
+  controlled Bell-lift). Fourparty and research audits launched/merged as
+  independent checks; geometric-price separation and source P_E limits remain
+  open.

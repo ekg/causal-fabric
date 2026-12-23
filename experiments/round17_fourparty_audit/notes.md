@@ -373,3 +373,20 @@ caveat keeps it Level-I structural only.
 * Internal repo prior parsed as data/context: `sources/round17_findings.md` C1/C6,
   `round17_spectral` notes Theorem 8A (graph-tensor reconstruction/balance), and
   `round17_fourparty` target files (parsed only, never imported).
+
+---
+
+## 10. Post-audit target reconciliation (coordinator, after merge)
+
+The target lane applied all audit findings before integration: D1 matrix cap
+`32→128`; D2 cut-mask wording now explicitly orders masks 1..15 (7 unordered
+canonical masks + complements 8..14, mask15 excluded; D singleton mask8 is the
+complement of ABC|D mask7, no double counting); D3 stored cut rows now carry
+both `zero_multiplicity_S` and `zero_multiplicity_comp`; D4 target rank interval
+tightened to `[9,14]` with an explicit 14-term Strassen⊗Bell certificate (and
+general-m upper `7·2^m`). `build_results()` now conditionally records D1–D4 only
+when present, so the deterministic crosscheck on the repaired target is clean.
+Target claims 06–07 (all-m family and all-m laminar blindness) were added after
+this audit's original five-claim snapshot; they remain flagged in `gaps` for a
+follow-up audit refresh, while the underlying m=1 graph/T_lq/laminar lemma was
+independently verified above.

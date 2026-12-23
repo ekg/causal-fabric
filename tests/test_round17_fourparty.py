@@ -75,7 +75,10 @@ def test_exact_tensor_rank_separation():
     sep = [c for c in RESULTS["finite_checks"]
            if c["name"] == "exact_tensor_rank_separation_T1_gt_T2"][0]
     assert sep["ok"] is True
-    assert sep["detail"] == {"R_T2": 8, "R_T1": ">=9 (<=16)"}
+    assert sep["detail"] == {"R_T2": 8, "R_T1": ">=9 (<=14 audited; support <=16)"}
+    upper = [c for c in RESULTS["finite_checks"]
+             if c["name"] == "T1_explicit_strassen_bell_14_term_upper"][0]
+    assert upper["ok"] is True and upper["detail"]["R_T1_upper"] == 14
 
 
 def test_general_connected_n_party_family():
@@ -87,6 +90,7 @@ def test_general_connected_n_party_family():
     assert [r["support_T2"] for r in rows] == [8, 16, 32]
     assert [r["T2_exact_rank"] for r in rows] == [8, 16, 32]
     assert [r["T1_rank_lower"] for r in rows] == [9, 17, 33]
+    assert [r["T1_rank_upper_best"] for r in rows] == [14, 28, 56]
     assert all(r["all_cuts_flat_ranks_match"] and r["all_cut_ranks_gt1"] for r in rows)
 
 
@@ -102,6 +106,8 @@ def test_exact_gram_flatness_certificate():
     t = core.tensor_T1()
     sp = core.cut_gram_and_spectrum(t, 3)  # AB|CD
     assert sp["rank"] == 8
+    assert sp["zero_multiplicity_S"] == 24 and sp["zero_multiplicity_comp"] == 0
     assert sp["flat"] is True
+    assert RESULTS["parameters"]["caps"]["matrix_max_dim"] == 128
     assert sp["trace"] == "16"
     assert sp["normalized_nonzero_eigenvalue"] == "1/8"

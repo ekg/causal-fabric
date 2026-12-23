@@ -1139,54 +1139,69 @@ def target_crosscheck_record(target_snapshot: Dict[str, Any], independent: Dict[
                 "severity": "hygiene/parameter; does not affect spectral or rank conclusions",
             }
         )
-    # D2 cut mask count wording
+    # D2 cut mask count wording (fixed in target after audit reconciliation)
     cm = target_results.get("parameters", {}).get("caps", {}).get("cut_masks")
-    discrepancies.append(
-        {
-            "id": "D2",
-            "kind": "cut_count_wording",
-            "target_claim": f"cut_masks = {cm!r}",
-            "audit_finding": (
-                "There are exactly 7 unordered cuts on 4 parties. Masks 7 (ABC|D) and "
-                "8 (D|ABC) are complement representations of the same unordered cut; the "
-                "target profiles compute masks 1..7 and separately recompute mask 8 (D), "
-                "so the phrase '7 unordered + D singleton' double-counts one cut."
-            ),
-            "severity": "wording/duplicate computation; no mathematical error",
-        }
+    cm_ok = isinstance(cm, str) and "no double counting" in cm and "ordered" in cm and "128" not in cm
+    if not cm_ok:
+        discrepancies.append(
+            {
+                "id": "D2",
+                "kind": "cut_count_wording",
+                "target_claim": f"cut_masks = {cm!r}",
+                "audit_finding": (
+                    "There are exactly 7 unordered cuts on 4 parties. Masks 7 (ABC|D) and "
+                    "8 (D|ABC) are complement representations of the same unordered cut; the "
+                    "target profiles compute masks 1..7 and separately recompute mask 8 (D), "
+                    "so the phrase '7 unordered + D singleton' double-counts one cut."
+                ),
+                "severity": "wording/duplicate computation; no mathematical error",
+            }
+        )
+    # D3 one-sided zero multiplicities in target stored profiles (fixed after audit)
+    target_cut_rows = []
+    for name in ("T1", "T2"):
+        target_cut_rows.extend(target_results.get("profiles", {}).get(name, {}).get("cuts", []))
+    d3_ok = bool(target_cut_rows) and all(
+        "zero_multiplicity_S" in row and "zero_multiplicity_comp" in row
+        for row in target_cut_rows
     )
-    # D3 one-sided zero multiplicities in target stored profiles
-    discrepancies.append(
-        {
-            "id": "D3",
-            "kind": "stored_profile_zero_multiplicity_one_sided",
-            "target_claim": "profiles store masks 1..7 with single-side zero_multiplicity; claim 01 says all 7 unordered cuts (14 ordered cuts)",
-            "audit_finding": (
-                "Zero-eigenvalue multiplicities depend on the chosen side (e.g. AB|CD: "
-                "dim_S=32 rank8 zeros_S=24, complement dim8 zeros_comp=0; ABC|D: zeros_S=126, "
-                "zeros_comp=0). Target results store only the mask-S zero count plus a "
-                "separate D singleton computation. Audit independently computes all 14 "
-                "ordered cuts and their two-side zero multiplicities; T1/T2 agree on all. "
-                "No refutation; evidence completeness gap."
-            ),
-            "severity": "evidence completeness; mathematical conclusion unaffected",
-        }
+    if not d3_ok:
+        discrepancies.append(
+            {
+                "id": "D3",
+                "kind": "stored_profile_zero_multiplicity_one_sided",
+                "target_claim": "profiles store masks 1..7 with single-side zero_multiplicity; claim 01 says all 7 unordered cuts (14 ordered cuts)",
+                "audit_finding": (
+                    "Zero-eigenvalue multiplicities depend on the chosen side (e.g. AB|CD: "
+                    "dim_S=32 rank8 zeros_S=24, complement dim8 zeros_comp=0; ABC|D: zeros_S=126, "
+                    "zeros_comp=0). Target results store only the mask-S zero count plus a "
+                    "separate D singleton computation. Audit independently computes all 14 "
+                    "ordered cuts and their two-side zero multiplicities; T1/T2 agree on all. "
+                    "No refutation; evidence completeness gap."
+                ),
+                "severity": "evidence completeness; mathematical conclusion unaffected",
+            }
+        )
+    # D4 tighter upper bound (target reconciled to [9,14] after audit)
+    target_checks = {c.get("name"): c.get("ok") for c in target_results.get("finite_checks", [])}
+    d4_ok = bool(target_checks.get("T1_explicit_strassen_bell_14_term_upper")) and any(
+        "[9,14]" in str(row.get("claim", "")) for row in target_claims
     )
-    # D4 tighter upper bound
-    discrepancies.append(
-        {
-            "id": "D4",
-            "kind": "rank_interval_refinement_not_error",
-            "target_claim": "claim 03/05: R(T1) in [9,16], exact rank beyond [9,16] open",
-            "audit_finding": (
-                "Support upper bound 16 is verified. An explicit Strassen 7-term "
-                "decomposition of M2 tensor Bell 2-term decomposition gives an exact "
-                "14-term decomposition of T1, tightening the certified interval to [9,14]. "
-                "Target's upper bound 16 remains true; no claim is refuted."
-            ),
-            "severity": "refinement",
-        }
-    )
+    if not d4_ok:
+        discrepancies.append(
+            {
+                "id": "D4",
+                "kind": "rank_interval_refinement_not_error",
+                "target_claim": "claim 03/05: R(T1) in [9,16], exact rank beyond [9,16] open",
+                "audit_finding": (
+                    "Support upper bound 16 is verified. An explicit Strassen 7-term "
+                    "decomposition of M2 tensor Bell 2-term decomposition gives an exact "
+                    "14-term decomposition of T1, tightening the certified interval to [9,14]. "
+                    "Target's upper bound 16 remains true; no claim is refuted."
+                ),
+                "severity": "refinement",
+            }
+        )
     # compare target profiles masks 1..7 and D singleton
     target_profile_matches = True
     for name in ("T1", "T2"):
@@ -1228,12 +1243,11 @@ def target_crosscheck_record(target_snapshot: Dict[str, Any], independent: Dict[
     verdict_ledger = [
         {
             "target_claim_id": "01",
-            "status": "replicated_with_qualification",
+            "status": "replicated_with_qualification" if discrepancies else "replicated",
             "audit_verdict": (
                 "Balanced matched-B connected profiles independently replicated on all "
                 "7 unordered / 14 ordered cuts with both-side zero multiplicities; "
-                "qualifications D1 (cap 32 vs 128), D2 (cut count wording), D3 (one-sided "
-                "zeros stored). No mathematical refutation."
+                f"{'qualifications ' + ','.join(d['id'] for d in discrepancies) if discrepancies else 'post-audit target reconciliation removes D1-D4 (cap 128, ordered cut wording, both-side zeros, [9,14] upper); no mathematical refutation.'}"
             ),
         },
         {
@@ -1248,7 +1262,7 @@ def target_crosscheck_record(target_snapshot: Dict[str, Any], independent: Dict[
                 "Row-space obstruction sound for every basis row and arbitrary linear "
                 "combination via exact polynomial square-minor certificate over C/Q; "
                 "rank-8 row-space-span loophole, zero/empty-term and field checks pass. "
-                "Upper 16 verified and tightened to 14 by Strassen*Bell certificate."
+                "Strassen*Bell 14-term upper certificate replicated; current target carries [9,14]."
             ),
         },
         {
@@ -1269,7 +1283,8 @@ def target_crosscheck_record(target_snapshot: Dict[str, Any], independent: Dict[
                 "Audit adds: T1 is a graph tensor, both T1,T2 are in T_lq, all laminar "
                 "quantum functionals are blind; ordinary rank upper bound tightened to 14. "
                 "The cited round17_realize conditional equivalences were parsed as target "
-                "data only and not independently re-audited in this lane."
+                "data only and not independently re-audited in this lane; target claims 06-07 "
+                "were added after the original 5-claim snapshot and are outside this snapshot ledger."
             ),
         },
     ]
@@ -1285,10 +1300,10 @@ def target_crosscheck_record(target_snapshot: Dict[str, Any], independent: Dict[
         "discrepancies": discrepancies,
         "refutations": [],
         "gaps": [
-            "D1 parameter cap misstatement (32 vs 128).",
-            "D3 stored profiles contain one-side zero multiplicities; ordered complement zero multiplicities must be inferred/separately checked.",
+            *([d["id"] + " remains in target snapshot: " + d["kind"] for d in discrepancies]),
             "Exact rank of T1 remains open in [9,14] (audit interval), not pinned by row-space obstruction alone.",
             "General universal spectral point / geometric-price separation for T1,T2 remains open; only laminar/singleton quantum functionals and rank-based arguments are audited.",
+            "Target claims 06-07 (all-n family and all-n laminar blindness) postdate the original 5-claim audit snapshot and require a follow-up audit refresh for independent coverage.",
             "Novelty search is bounded; Houlberg packet is unrefereed/AI-authored and its arXiv ID collides with an unrelated arXiv paper.",
         ],
         "no_refutation_of_target_claims": True,

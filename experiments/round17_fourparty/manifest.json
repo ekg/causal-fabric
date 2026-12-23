@@ -5,14 +5,14 @@
   "owner": "round17-fourparty",
   "parameters": {
     "caps": {
-      "cut_masks": "1..8 (7 unordered + D singleton)",
+      "cut_masks": "1..15 ordered cuts (7 unordered canonical masks 1..7 plus complements 8..14; mask 15 excluded; D singleton mask 8 is complement of ABC|D mask 7, no double counting)",
       "dims": [
         8,
         4,
         4,
         2
       ],
-      "matrix_max_dim": 32,
+      "matrix_max_dim": 128,
       "note": "exact finite certificates; all-claim proof is symbolic row-space argument"
     },
     "exact_arithmetic": "int/Fraction",
@@ -20,17 +20,17 @@
     "no_randomness": true
   },
   "prefix": "R17FOUR-",
-  "results_bytes": 23340,
+  "results_bytes": 26934,
   "results_file": "data/results.json",
-  "results_sha256": "1457d3600a9b2e33029a174b375a3be4e0c635fbaf0de7fd426d86ec1d4acffb",
+  "results_sha256": "fcc7ac0b913e56e42e2f86454c0cd367c324402fedba2ff706de9e7a69708b94",
   "round": 17,
   "source_sha256": {
     "experiments/round17_fourparty/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "experiments/round17_fourparty/claims.tsv": "2ede759664aa4c80a7b9cdc05f1969df00c12c61f096a67a9103003d79e6209e",
-    "experiments/round17_fourparty/core.py": "1ddce118b29fa40d8e1ad48b49c305e03f13fe5081a1534672d3e0a4909c8987",
-    "experiments/round17_fourparty/notes.md": "b48e9817489b19552e078535ce66f5ee0ee554d768aa23850c0ee6d7163dfb5a",
+    "experiments/round17_fourparty/claims.tsv": "93f2c192d840aac7ddc9e9e09c3e065f03ebe842d940016afda45945f01d9b3a",
+    "experiments/round17_fourparty/core.py": "be0a429af5d15eeaf4223c0b249ef08c50fae83139b7f9d0fc2b089bac35d424",
+    "experiments/round17_fourparty/notes.md": "8b9783aedb5215aaa6d379b0cb82a925b918d85aa36b1518d6170068c280653a",
     "experiments/round17_fourparty/run_all.py": "127dd8206b09f633ca529042ba6404b827f82f9f0de8970fc4a4946cc48ab4de",
-    "tests/test_round17_fourparty.py": "44b62add047e0484671e74510c1f53a5e4c5538c8b89842d8ea578157c49c70f"
+    "tests/test_round17_fourparty.py": "296e01b924b602adeac368a9c8ba5a78148a5313409c09181f37b99ab01effba"
   },
   "test_command": "python3 -m pytest -q tests/test_round17_fourparty.py"
 }

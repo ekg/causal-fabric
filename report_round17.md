@@ -84,6 +84,42 @@ geometric-price separator is proved. In detail:**
    also exists for `Y_3/U_3` (via `R~(cw_2)=3 => omega=2`, corrected
    asymptotic-rank scope `R~(U_3) in [3,3.931)`, not 4). These are GP1–GP7
    finite-metric results; optional GP8 and source `P_E` remain open.
+   **Direct OpenAI proof audit and new research lanes (`round17_openai`,
+   `round17_spectral`, `round17_regular`, `round17_fourparty`):** the original
+   OpenAI PDFs/LaTeX/Lean docs were fetched and hashed directly. Source
+   Theorem 1.1 constructs an existential, non-canonical Euclidean assignment
+   `H` (subnet/Tychonoff choices), not a unique canonical spectral point
+   `P_E`; the flat law is conditional on unverified Theorem 1.2/auxiliary
+   Theorems 4.1/6.1; `d=2` values are bounded in `[1,2]` (border closure meets
+   target 2) and `d=3` bounds straddle 3; `d≥25` is only the conditional
+   ordinary-sum wire-bound threshold (exact `g(d)` certificate, actual
+   threshold open in 2..24). Source-ledger metadata corrections recorded.
+   Every CVZ quantum functional is constant on balanced tripartite tensors;
+   SDW Theorem I.1 identifies Strassen upper support functionals with the
+   quantum simplex over C, and edge rigidity forces any balanced separator to
+   satisfy `gamma_i(F)<1` for all `i`; diagonal-pair separation criterion is
+   `Q~(T)<d or R~(T)>d` (Δ4/M2 iff `ω>2`, Δ3/U3 iff `R~(U3)>3`).
+   `M^∞` is compact, determines regularized quantum values, has complete
+   bipartite classification (`rank`), and strictly enlarges `M`; naive
+   regularization transfer is refuted. `D4/Q8` four-party group tensors are
+   exactly LU-equivalent over `Q(√2,i)` (explicit unitary map on all 512
+   entries), resolving their LU status and ruling out rank/price separation
+   there; the OA/AME(4,4) phase pair has exact rank/border 16 and uniform
+   quantum-functional value 20/7 bits; additive-CA quantum functionals are
+   determined by the labeled profile, and Rule-150 at N=5 separates minimal
+   radius-one depths 1 vs 2 on matched complete spectra (causal depth only,
+   no static-to-causal bridge). **Connected balanced n-party rank separation
+   (`round17_fourparty`):** for every `n=m+3≥4`, let
+   `T1_m=M2(A1,B,C)⊗Bell(A2,D1)⊗...⊗Bell(A_{m+1},D_m)` and
+   `T2_m=Delta_4⊗same Bells`, grouping `A=A1⊗...⊗A_{m+1}`. Both are balanced,
+   concise, connected, all labeled cuts flat and matched, with exact
+   `R(T2_m)=4·2^m=2^{n-1}` and `R(T1_m)∈[2^{n-1}+1,2^n]` by a row-space
+   rank-one obstruction; they are restriction-incomparable, GL/LU-inequivalent,
+   and blind to all laminar quantum functionals on `T_lq` (both lie in
+   `T_lq`). The construction is a controlled shared-party Bell lift of the
+   3-party `M2/Δ4` seed (`A` splits into seed+Bell subsystems); it gives no
+   geometric-price separation, and the geometric-price local-filtering
+   loophole remains open.
 1. **Round 16 completed and corrected** (`round17_foundations`,
    `round16-corrections`): every step of the proposed Conjecture F proof is
    verified and the theorem is proved for the stated abstract
@@ -306,7 +342,10 @@ spectra with different tensor rank exist at local dimension 3.
   `ker dim 2^{n-1}−n`) and n=3 convex duality/Farkas witness; exact `U_3`
   rank/border rank 4 and `cw` bounds/refutation of a published rank formula;
   network cut-LP/tree/star attainability and isospectral resource separation
-  `Δ_4/M_2`; additive-CA complete-spectrum matroid-connectivity theorem,
+  `Δ_4/M_2`; connected balanced all-n≥4 matched-B rank family (controlled
+  Bell lift, exact rank 2^{n−1} vs ≥2^{n−1}+1, restriction-
+  incomparable, laminar-blind); D4/Q8 exact LU collapse, OA/AME rank16/QF
+  20/7, M^∞ properties/bipartite classification; additive-CA complete-spectrum matroid-connectivity theorem,
   infinite code-duality family and Rule-150 depth separation; primary-source
   priority audit; Round-16 correction matrix applied.
 - **Honest limitations/sustained failure:** the universal geometric-price
@@ -539,12 +578,16 @@ balanced/4-party separators, continuum/geodesic extension, local filtering for
 - **P2 actual threshold:** determine exact first `d` with `H_E(Y_d)>H_E(U_d)`
   at unit equilateral placement, including `d=2,3`; improve ordinary-sum bound
   or prove tightness; compute/ bound `H_E(U_3)` exactly inside `[1,3.377]`.
-- **P3 filtered regions:** characterize full `M(T)` beyond one-body moment
-  polytope; resolve `p_4` conjecture/preprint dependency; prove/refute whether
-  equality of regularized `M(T)` determines all Strassen/CVZ spectral points.
-- **P4 balanced/isospectral 4+:** find connected balanced 4+-party families
-  with matched all cuts and proved rank/restriction/price separation; resolve
-  LU status of `D_4/Q_8`, twisted cocycles, AME(5,2) SLOCC invariants.
+- **P3 filtered regions:** `round17_regular` establishes compactness,
+  entropy scaling, bipartite classification and strict enlargement of `M^∞`;
+  still characterize full `M(T)` beyond one-body moment polytope, resolve
+  `p_4`/preprint dependency, and prove/refute whether equality of regularized
+  `M(T)` determines all Strassen/CVZ spectral points for n≥3.
+- **P4 balanced/isospectral 4+:** `round17_fourparty` gives connected balanced
+  n≥4 matched-B exact rank/restriction separation (controlled Bell lift);
+  `round17_regular` proves exact LU equivalence of D4/Q8; still find a
+  balanced pair with geometric-price or non-T_lq spectral-point separation,
+  and resolve twisted cocycles/AME(5,2) SLOCC invariants.
 - **P5 stabilizer/GIT:** prove general-field cut-rank rigidity beyond n≤6 /
   GF(3) n=4; settle perfect-tensor price equality; extend cut-collapse to CSS/
   graph/CSS-matroid classes outside qubit stabilizer.

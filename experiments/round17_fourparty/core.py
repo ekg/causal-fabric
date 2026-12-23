@@ -131,6 +131,8 @@ def cut_gram_and_spectrum(tensor: Dict[Tuple[int, int, int, int], int], mask: in
         "flat": bool(flat),
         "normalized_nonzero_eigenvalue": str(lam / trace),
         "zero_multiplicity": rs - r,
+        "zero_multiplicity_S": rs - r,
+        "zero_multiplicity_comp": cs - r,
         "gram_square_equals_lambda_gram": bool(flat),
         "M": M,
         "G": G,
@@ -209,6 +211,70 @@ def _row_space_rank_one_obstruction() -> Dict[str, Any]:
     }
 
 
+def _sum_rank_one_terms_4(terms: List[Dict[Tuple[int, int, int, int], F]]) -> Dict[Tuple[int, int, int, int], F]:
+    out: Dict[Tuple[int, int, int, int], F] = {}
+    for term in terms:
+        for key, val in term.items():
+            out[key] = out.get(key, F(0)) + F(val)
+    return {k: v for k, v in out.items() if v != 0}
+
+
+def _strassen_m2_terms() -> List[Tuple[Dict[int, F], Dict[int, F], Dict[int, F]]]:
+    """Explicit exact integer Strassen 7-term decomposition of M2."""
+    U = [
+        {(0, 0): 1, (1, 1): 1},
+        {(1, 0): 1, (1, 1): 1},
+        {(0, 0): 1},
+        {(1, 1): 1},
+        {(0, 0): 1, (0, 1): 1},
+        {(1, 0): 1, (0, 0): -1},
+        {(0, 1): 1, (1, 1): -1},
+    ]
+    V = [
+        {(0, 0): 1, (1, 1): 1},
+        {(0, 0): 1},
+        {(0, 1): 1, (1, 1): -1},
+        {(1, 0): 1, (0, 0): -1},
+        {(1, 1): 1},
+        {(0, 0): 1, (0, 1): 1},
+        {(1, 0): 1, (1, 1): 1},
+    ]
+
+    def ci(i, k):
+        return 2 * k + i  # C coordinate (k,i) for output entry (i,k)
+
+    W = [
+        {ci(0, 0): 1, ci(1, 1): 1},
+        {ci(1, 0): 1, ci(1, 1): -1},
+        {ci(0, 1): 1, ci(1, 1): 1},
+        {ci(0, 0): 1, ci(1, 0): 1},
+        {ci(0, 0): -1, ci(0, 1): 1},
+        {ci(1, 1): 1},
+        {ci(0, 0): 1},
+    ]
+    A = [{2 * i + j: F(c) for (i, j), c in d.items()} for d in U]
+    B = [{2 * j + k: F(c) for (j, k), c in d.items()} for d in V]
+    C = [{pack: F(c) for pack, c in d.items()} for d in W]
+    return list(zip(A, B, C))
+
+
+def _lift_m2_terms_with_bell(
+    terms: List[Tuple[Dict[int, F], Dict[int, F], Dict[int, F]]]
+) -> List[Dict[Tuple[int, int, int, int], F]]:
+    """T1 = M2 (x) Bell; 7*2 terms with A=(A1,A2) packed 2*a1+q."""
+    out: List[Dict[Tuple[int, int, int, int], F]] = []
+    for u, v, w in terms:
+        for q in (0, 1):
+            term: Dict[Tuple[int, int, int, int], F] = {}
+            for a1, ca in u.items():
+                for b, cb in v.items():
+                    for c, cc in w.items():
+                        a = 2 * a1 + q
+                        term[(a, b, c, q)] = term.get((a, b, c, q), F(0)) + ca * cb * cc
+            out.append({k: vv for k, vv in term.items() if vv != 0})
+    return out
+
+
 def build_all() -> Dict[str, Any]:
     checks: List[Dict[str, Any]] = []
 
@@ -238,7 +304,8 @@ def build_all() -> Dict[str, Any]:
         and c1["flat"] == c2["flat"]
         and c1["flat"]
         and c1["normalized_nonzero_eigenvalue"] == c2["normalized_nonzero_eigenvalue"]
-        and c1["zero_multiplicity"] == c2["zero_multiplicity"]
+        and c1["zero_multiplicity_S"] == c2["zero_multiplicity_S"]
+        and c1["zero_multiplicity_comp"] == c2["zero_multiplicity_comp"]
         for c1, c2 in zip(cuts1, cuts2)
     )
     check("B_profiles_all_7_unordered_cuts_equal_flat",
@@ -273,9 +340,32 @@ def build_all() -> Dict[str, Any]:
     check("T1_rank_at_least_9_by_row_space_no_rank_one",
           T1_rank_ge_9 and obs["A_row_rank"] == 8,
           obs)
+    # Tighten T1 upper bound from support 16 to an explicit Strassen*Bell 14.
+    strassen_terms = _strassen_m2_terms()
+    # verify Strassen seed on M2 via direct sum
+    def _sum3(terms):
+        out = {}
+        for u, v, w in terms:
+            for a, ca in u.items():
+                for b, cb in v.items():
+                    for c, cc in w.items():
+                        out[(a, b, c)] = out.get((a, b, c), F(0)) + ca * cb * cc
+        return {k: v for k, v in out.items() if v != 0}
+    m2_seed = {}
+    for i, j, k in product((0, 1), repeat=3):
+        m2_seed[(2*i+j, 2*j+k, 2*k+i)] = F(1)
+    strassen_M2_ok = (len(strassen_terms) == 7 and _sum3(strassen_terms) == m2_seed)
+    lifted_terms = _lift_m2_terms_with_bell(strassen_terms)
+    lifted_ok = (len(lifted_terms) == 14 and _sum_rank_one_terms_4(lifted_terms) ==
+                 {k: F(v) for k, v in T1.items()})
+    check("T1_explicit_strassen_bell_14_term_upper",
+          strassen_M2_ok and lifted_ok,
+          {"strassen_M2_terms": len(strassen_terms), "lifted_terms": len(lifted_terms),
+           "R_T1_upper": 14,
+           "note": "For general m, R(T1_m) <= 7*2^m by tensoring with 2^m Bell terms."})
     check("exact_tensor_rank_separation_T1_gt_T2",
-          T1_rank_ge_9 and T2_rank_exact_8 and len(T1) <= 16,
-          {"R_T2": 8, "R_T1": ">=9 (<=16)"})
+          T1_rank_ge_9 and T2_rank_exact_8 and strassen_M2_ok and lifted_ok,
+          {"R_T2": 8, "R_T1": ">=9 (<=14 audited; support <=16)"})
     check("GL_inequivalence_and_restriction_nonfactors",
           T1_rank_ge_9 and T2_rank_exact_8,
           {"reason": "GL-local equivalence preserves tensor rank; 8 != >=9. All party cuts have rank>1, so the 4-party tensor is connected/nonfactorizable (not a product across any party partition)."})
@@ -340,6 +430,8 @@ def build_all() -> Dict[str, Any]:
             "T2_exact_rank": supp2 if supp2 == flatA_rank else None,
             "T1_rank_lower": flatA_rank + 1,
             "T1_support_upper": supp1,
+            "T1_strassen_upper": 7 * (2 ** m),
+            "T1_rank_upper_best": 7 * (2 ** m),
             "row_space_obstruction_generalization": "For every q-vector in {0,1}^m the B-C block is diag(C_q,C_q), rank 0/2/4; no nonzero rank-one tensor in row space; rank dimA impossible.",
         })
     check("general_connected_balanced_n_party_family_all_n_ge4",
@@ -349,7 +441,7 @@ def build_all() -> Dict[str, Any]:
               for r in family_rows)
           and family_rows[0]["dims"] == list(DIMS),
           {"rows_m1_m2_m3": family_rows,
-           "symbolic_all_m": "T1_m=M2(A1,B,C)⊗Bell(A2,D1)⊗...⊗Bell(A_{m+1},D_m) grouped A; T2_m=Delta4⊗same Bells; all cuts flat with rank formula rank_seed(S)*2^{# Bell cuts}; for all m>=1, R(T2_m)=4*2^m, R(T1_m)>=4*2^m+1; local dims [4*2^m,4,4,2,...]."})
+           "symbolic_all_m": "T1_m=M2(A1,B,C)⊗Bell(A2,D1)⊗...⊗Bell(A_{m+1},D_m) grouped A; T2_m=Delta4⊗same Bells; all cuts flat with rank formula rank_seed(S)*2^{# Bell cuts}; for all m>=1, R(T2_m)=4*2^m, R(T1_m)>=4*2^m+1 and R(T1_m)<=7*2^m (Strassen7*Bell2^m); local dims [4*2^m,4,4,2,...]."})
 
     # Laminar quantum-functional blindness on the flat family.
     # Both T1_m and T2_m lie in T_lq: T1_m is a graph tensor (Bolero et al.
@@ -371,8 +463,8 @@ def build_all() -> Dict[str, Any]:
         "prefix": "R17FOUR-",
         "theorems": {
             "T1": "Connected balanced four-party matched-B exact rank separation: T1=M2_{A1,B,C}⊗Bell_{A2,D} and T2=Delta_4_{A1,B,C}⊗Bell_{A2,D}, with local dimension 8 at A=A1⊗A2, 4 at B,C, 2 at D. All 7 unordered labeled cut spectra are flat and match: ranks [8,4,8,4,8,4,2] for masks [A,B,AB,C,AC,BC,ABC] and D rank2; singleton normalized spectra 1/8,1/4,1/4,1/2. T2 has exact rank 8; T1 has rank >=9 by row-space obstruction. Therefore GL-inequivalent and non-LU, connected (every cut rank>1).",
-            "T2": "Row-space obstruction: flattening A|BCD of T1 has rank8 and its row space consists of elements whose B-C block for each D-coordinate q is diag(C_q,C_q), rank 0/2/4; no nonzero b⊗c⊗d lies in this row space (each nonzero q-block would have rank≤1). A rank-8 decomposition of T1 would supply 8 rank-one elements spanning this row space, impossible. Thus R(T1)≥9 (and ≤16 from support).",
-            "scope": "Unconditional Level-I connected n-party structural separation for every n>=4 (n=4 exact rank 8 vs >=9; general m=n-3: R(T2_m)=4*2^m, R(T1_m)>=4*2^m+1, all complete labeled cuts flat/matched, balanced, connected, concise, restriction-incomparable). It is a controlled lift of the 3-party M2/Delta4 rank gap using a Bell pair on an ancilla subsystem of party A and party D: at party level connected, but splitting A=A1⊗A2 reveals the seed and Bell. It does not provide a geometric-price separation or eliminate the geometric-price local-filtering issue; those remain open.",
+            "T2": "Row-space obstruction: flattening A|BCD of T1 has rank8 and its row space consists of elements whose B-C block for each D-coordinate q is diag(C_q,C_q), rank 0/2/4; no nonzero b⊗c⊗d lies in this row space (each nonzero q-block would have rank≤1). A rank-8 decomposition of T1 would supply 8 rank-one elements spanning this row space, impossible. Thus R(T1)≥9; R(T1)≤14 by explicit Strassen7⊗Bell2 (support gives ≤16).",
+            "scope": "Unconditional Level-I connected n-party structural separation for every n>=4 (n=4 exact rank 8 vs >=9; general m=n-3: R(T2_m)=4*2^m, R(T1_m)>=4*2^m+1 and <=7*2^m, all complete labeled cuts flat/matched, balanced, connected, concise, restriction-incomparable). It is a controlled lift of the 3-party M2/Delta4 rank gap using a Bell pair on an ancilla subsystem of party A and party D: at party level connected, but splitting A=A1⊗A2 reveals the seed and Bell. It does not provide a geometric-price separation or eliminate the geometric-price local-filtering issue; those remain open.",
         },
         "profiles": profiles,
         "row_space_obstruction": obs,
@@ -380,8 +472,8 @@ def build_all() -> Dict[str, Any]:
         "summary": {"check_count": len(checks), "check_failures": len(failures),
                     "all_ok": len(failures) == 0},
         "parameters": {
-            "caps": {"dims": list(DIMS), "cut_masks": "1..8 (7 unordered + D singleton)",
-                     "matrix_max_dim": 32,
+            "caps": {"dims": list(DIMS), "cut_masks": "1..15 ordered cuts (7 unordered canonical masks 1..7 plus complements 8..14; mask 15 excluded; D singleton mask 8 is complement of ABC|D mask 7, no double counting)",
+                     "matrix_max_dim": 128,
                      "note": "exact finite certificates; all-claim proof is symbolic row-space argument"},
             "exact_arithmetic": "int/Fraction",
             "no_randomness": True,

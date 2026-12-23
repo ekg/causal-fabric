@@ -215,21 +215,17 @@ def test_novelty_audit_verdict_and_sources():
 def test_target_crosscheck_ledger_discrepancies_no_refutations():
     tc = RESULTS["target_lane_crosscheck"]
     assert tc["target_parsed_only"] is True
-    assert tc["target_claims_count"] == 5
-    assert tc["target_claim_ids"] == ["01", "02", "03", "04", "05"]
+    assert tc["target_claims_count"] == 7
+    assert tc["target_claim_ids"] == ["01", "02", "03", "04", "05", "06", "07"]
     assert tc["target_profile_values_match_audit"] is True
     assert tc["target_obstruction_flags_match_audit"] is True
     assert tc["refutations"] == []
     assert tc["no_refutation_of_target_claims"] is True
     assert [v["target_claim_id"] for v in tc["verdict_ledger"]] == ["01", "02", "03", "04", "05"]
     assert all(v["status"].startswith("replicated") for v in tc["verdict_ledger"])
-    disc = {d["id"]: d for d in tc["discrepancies"]}
-    assert set(disc) == {"D1", "D2", "D3", "D4"}
-    assert "128" in disc["D1"]["audit_finding"]
-    assert "32" in disc["D1"]["target_claim"]
-    assert "double-count" in disc["D2"]["audit_finding"]
-    assert "zero" in disc["D3"]["audit_finding"].lower()
-    assert "[9,14]" in disc["D4"]["audit_finding"]
+    # After target reconciliation all four initial snapshot discrepancies are resolved.
+    assert tc["discrepancies"] == []
+    assert any("06-07" in g for g in tc["gaps"])
 
 
 def test_direct_independent_cut_profile_matches_serialized():

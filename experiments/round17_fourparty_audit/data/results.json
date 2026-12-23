@@ -258,12 +258,7 @@
     },
     {
       "detail": {
-        "discrepancy_ids": [
-          "D1",
-          "D2",
-          "D3",
-          "D4"
-        ],
+        "discrepancy_ids": [],
         "obstruction_match": true,
         "profile_match": true
       },
@@ -1776,41 +1771,11 @@
     "check_failures": 0
   },
   "target_lane_crosscheck": {
-    "discrepancies": [
-      {
-        "audit_finding": "actual maximum side/Gram dimension is 128 (mask 7 ABC|D has dim_S=128, comp=2; cut Gram is 128x128).",
-        "id": "D1",
-        "kind": "parameter_cap_misstatement",
-        "severity": "hygiene/parameter; does not affect spectral or rank conclusions",
-        "target_claim": "parameters.caps.matrix_max_dim = 32"
-      },
-      {
-        "audit_finding": "There are exactly 7 unordered cuts on 4 parties. Masks 7 (ABC|D) and 8 (D|ABC) are complement representations of the same unordered cut; the target profiles compute masks 1..7 and separately recompute mask 8 (D), so the phrase '7 unordered + D singleton' double-counts one cut.",
-        "id": "D2",
-        "kind": "cut_count_wording",
-        "severity": "wording/duplicate computation; no mathematical error",
-        "target_claim": "cut_masks = '1..8 (7 unordered + D singleton)'"
-      },
-      {
-        "audit_finding": "Zero-eigenvalue multiplicities depend on the chosen side (e.g. AB|CD: dim_S=32 rank8 zeros_S=24, complement dim8 zeros_comp=0; ABC|D: zeros_S=126, zeros_comp=0). Target results store only the mask-S zero count plus a separate D singleton computation. Audit independently computes all 14 ordered cuts and their two-side zero multiplicities; T1/T2 agree on all. No refutation; evidence completeness gap.",
-        "id": "D3",
-        "kind": "stored_profile_zero_multiplicity_one_sided",
-        "severity": "evidence completeness; mathematical conclusion unaffected",
-        "target_claim": "profiles store masks 1..7 with single-side zero_multiplicity; claim 01 says all 7 unordered cuts (14 ordered cuts)"
-      },
-      {
-        "audit_finding": "Support upper bound 16 is verified. An explicit Strassen 7-term decomposition of M2 tensor Bell 2-term decomposition gives an exact 14-term decomposition of T1, tightening the certified interval to [9,14]. Target's upper bound 16 remains true; no claim is refuted.",
-        "id": "D4",
-        "kind": "rank_interval_refinement_not_error",
-        "severity": "refinement",
-        "target_claim": "claim 03/05: R(T1) in [9,16], exact rank beyond [9,16] open"
-      }
-    ],
+    "discrepancies": [],
     "gaps": [
-      "D1 parameter cap misstatement (32 vs 128).",
-      "D3 stored profiles contain one-side zero multiplicities; ordered complement zero multiplicities must be inferred/separately checked.",
       "Exact rank of T1 remains open in [9,14] (audit interval), not pinned by row-space obstruction alone.",
       "General universal spectral point / geometric-price separation for T1,T2 remains open; only laminar/singleton quantum functionals and rank-based arguments are audited.",
+      "Target claims 06-07 (all-n family and all-n laminar blindness) postdate the original 5-claim audit snapshot and require a follow-up audit refresh for independent coverage.",
       "Novelty search is bounded; Houlberg packet is unrefereed/AI-authored and its arXiv ID collides with an unrelated arXiv paper."
     ],
     "no_refutation_of_target_claims": true,
@@ -1820,16 +1785,20 @@
       "02",
       "03",
       "04",
-      "05"
+      "05",
+      "06",
+      "07"
     ],
     "target_claim_statuses": {
       "01": "proved",
       "02": "proved",
       "03": "proved",
       "04": "proved",
-      "05": "conjectural"
+      "05": "conjectural",
+      "06": "proved",
+      "07": "proved"
     },
-    "target_claims_count": 5,
+    "target_claims_count": 7,
     "target_obstruction_flags_match_audit": true,
     "target_parsed_only": true,
     "target_profile_values_match_audit": true,
@@ -1841,9 +1810,9 @@
           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         {
-          "bytes": 15470,
+          "bytes": 23127,
           "path": "experiments/round17_fourparty/core.py",
-          "sha256": "247c4227db8262c0b31b4df27ead624af20e4e960b182d069ce2f5495d7ac1ea"
+          "sha256": "be0a429af5d15eeaf4223c0b249ef08c50fae83139b7f9d0fc2b089bac35d424"
         },
         {
           "bytes": 3514,
@@ -1851,36 +1820,36 @@
           "sha256": "127dd8206b09f633ca529042ba6404b827f82f9f0de8970fc4a4946cc48ab4de"
         },
         {
-          "bytes": 6773,
+          "bytes": 10334,
           "path": "experiments/round17_fourparty/notes.md",
-          "sha256": "63a7890ffec8eea3b4485c352eb34ad98b4010978c066cd975ed297811d6ed33"
+          "sha256": "8b9783aedb5215aaa6d379b0cb82a925b918d85aa36b1518d6170068c280653a"
         },
         {
-          "bytes": 4255,
+          "bytes": 7047,
           "path": "experiments/round17_fourparty/claims.tsv",
-          "sha256": "bee18551b5620f58410ad5135228233559cd7bdfcea6c0ef2dede3f62ccd99b7"
+          "sha256": "93f2c192d840aac7ddc9e9e09c3e065f03ebe842d940016afda45945f01d9b3a"
         },
         {
-          "bytes": 1710,
+          "bytes": 1843,
           "path": "experiments/round17_fourparty/manifest.json",
-          "sha256": "b0d10690851d076575992545d78fb494105848764bb3451e73d7448ed1cb62b3"
+          "sha256": "c8d781875587cc752330d63a887241333cbcb496ebb9d7e3b4c9168930239bba"
         },
         {
-          "bytes": 20310,
+          "bytes": 26934,
           "path": "experiments/round17_fourparty/data/results.json",
-          "sha256": "3dfb7532ce3d7c867009d46eab48dcdbf7e723ef43bfec627dc84508611492d7"
+          "sha256": "fcc7ac0b913e56e42e2f86454c0cd367c324402fedba2ff706de9e7a69708b94"
         }
       ],
-      "manifest_results_bytes": 20310,
-      "manifest_results_sha256": "3dfb7532ce3d7c867009d46eab48dcdbf7e723ef43bfec627dc84508611492d7",
+      "manifest_results_bytes": 26934,
+      "manifest_results_sha256": "fcc7ac0b913e56e42e2f86454c0cd367c324402fedba2ff706de9e7a69708b94",
       "no_sibling_imports": true,
       "parsed_as_data_only": true,
       "target_lane": "round17_fourparty"
     },
     "verdict_ledger": [
       {
-        "audit_verdict": "Balanced matched-B connected profiles independently replicated on all 7 unordered / 14 ordered cuts with both-side zero multiplicities; qualifications D1 (cap 32 vs 128), D2 (cut count wording), D3 (one-sided zeros stored). No mathematical refutation.",
-        "status": "replicated_with_qualification",
+        "audit_verdict": "Balanced matched-B connected profiles independently replicated on all 7 unordered / 14 ordered cuts with both-side zero multiplicities; post-audit target reconciliation removes D1-D4 (cap 128, ordered cut wording, both-side zeros, [9,14] upper); no mathematical refutation.",
+        "status": "replicated",
         "target_claim_id": "01"
       },
       {
@@ -1889,7 +1858,7 @@
         "target_claim_id": "02"
       },
       {
-        "audit_verdict": "Row-space obstruction sound for every basis row and arbitrary linear combination via exact polynomial square-minor certificate over C/Q; rank-8 row-space-span loophole, zero/empty-term and field checks pass. Upper 16 verified and tightened to 14 by Strassen*Bell certificate.",
+        "audit_verdict": "Row-space obstruction sound for every basis row and arbitrary linear combination via exact polynomial square-minor certificate over C/Q; rank-8 row-space-span loophole, zero/empty-term and field checks pass. Strassen*Bell 14-term upper certificate replicated; current target carries [9,14].",
         "status": "replicated_with_refinement",
         "target_claim_id": "03"
       },
@@ -1899,7 +1868,7 @@
         "target_claim_id": "04"
       },
       {
-        "audit_verdict": "Scope/limitation claim accurate: no geometric price, universal spectral point or local-filter separation is constructed; open limits preserved. Audit adds: T1 is a graph tensor, both T1,T2 are in T_lq, all laminar quantum functionals are blind; ordinary rank upper bound tightened to 14. The cited round17_realize conditional equivalences were parsed as target data only and not independently re-audited in this lane.",
+        "audit_verdict": "Scope/limitation claim accurate: no geometric price, universal spectral point or local-filter separation is constructed; open limits preserved. Audit adds: T1 is a graph tensor, both T1,T2 are in T_lq, all laminar quantum functionals are blind; ordinary rank upper bound tightened to 14. The cited round17_realize conditional equivalences were parsed as target data only and not independently re-audited in this lane; target claims 06-07 were added after the original 5-claim snapshot and are outside this snapshot ledger.",
         "status": "replicated_with_qualification",
         "target_claim_id": "05"
       }

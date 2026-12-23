@@ -40,11 +40,19 @@ by the explicit CVZ-induced admissible geometric price `P_theta` on the unit
 equilateral triangle (`3/2` vs `(3/2)log_2 3−1`, gap
 `(1/2)log_2(32/27)>0`). The source Euclidean `P_E` at `d=2,3` and the
 balanced locus remain open; no unconditional balanced or connected
-four-party separator is claimed. The `D_2` pair does not eliminate the
-local-filtering loophole because `D_2` is locally `GL`-equivalent to
-`GHZ_3`; the finite-metric counterexample refutes the universal determination
-statement within GP1–GP8 while leaving the balanced/intrinsic formulation
-open.
+four-party geometric-price separator is claimed. The `D_2` pair does not
+eliminate the local-filtering loophole because `D_2` is locally
+`GL`-equivalent to `GHZ_3`; the finite-metric counterexample refutes the
+universal determination statement within GP1–GP8 while leaving the
+balanced/intrinsic formulation open. Beyond that: direct audit of the
+original OpenAI proofs shows source `P_E` is existential/non-canonical and
+the flat law conditional on unverified theorem chains; spectral analysis shows
+CVZ/support/edge blindness on balanced tripartite tensors and reduces
+balanced separators to diagonals; `M^∞` and bipartite spectral regions are
+classified; D4/Q8 group tensors are locally unitary equivalent; and for
+every `n≥4` a connected balanced matched-B family has exact rank
+`2^{n−1}` versus `≥2^{n−1}+1` (controlled shared-party Bell lift from the
+`M2/Δ4` seed), while geometric-price separation remains open.
 
 ## 1. Conventions
 
@@ -281,6 +289,51 @@ unconditioning is claimed; `R~(U_3)` is open in `[3,3.931)` (not `4`; the
 CHL square border rank `16` is not a lower bound on the asymptotic-rank
 limit).
 
+## 4quater. Four-party connected rank family, `M^∞`, and spectral-point obstructions
+
+**Theorem 4.6 (connected balanced all-`n` rank separation; `round17_fourparty`).**
+For every `m≥1`, `n=m+3≥4`, let
+`T1_m=M2(A1,B,C)⊗Bell(A2,D1)⊗...⊗Bell(A_{m+1},D_m)` and
+`T2_m=Δ4(A1,B,C)⊗same Bells`, grouping `A=A1⊗...⊗A_{m+1}` with local dims
+`(4·2^m,4,4,2,...,2)`. Both tensors are balanced and concise; all 7 labelled
+cuts are flat and matched with rank formula `r0·2^{# separated Bell edges}`
+(`r0=1` if `A,B,C` same side else4), all cut ranks >1 (connected). Exact
+tensor ranks: `R(T2_m)=4·2^m=2^{n−1}` (support=flattening rank) and
+`R(T1_m)≥4·2^m+1=2^{n−1}+1` (upper `8·2^m=2^n`) by the generalized row-space
+obstruction: at every `D`-sector `q∈{0,1}^m` the `B-C` block is `diag(C_q,C_q)`,
+rank 0/2/4, so no nonzero rank-one element lies in the row space and a
+rank-`4·2^m` decomposition is impossible. Thus the pair is restriction-
+incomparable and `GL`/`LU`-inequivalent for every `n≥4`, and both lie in the
+laminar-quantum-robust semiring `T_lq` (T1_m is a graph tensor; T2_m is a
+product of embedded `U_4^3` and `U_2^2`), so every laminar quantum functional
+on `T_lq` evaluates to `∏_cuts R_cut^{θ_cut}`, identical on T1_m/T2_m.
+Honest caveat: the construction is a controlled shared-party Bell-lift of the
+3-party `M2/Δ4` seed (`A` splits into seed and Bell subsystems); no geometric-
+price or spectral-point separator is constructed from it.
+
+**Regularized regions and spectral obstructions (`round17_regular`,
+`round17_spectral`).** `M^∞(T)=closure ∪_t r_t(M(T^{⊗t}))` is compact,
+GL-invariant, monotone under single-copy restriction, determines all
+regularized quantum values and CVZ quantum functionals; the bipartite case is
+classified by `M^∞(T)=M^∞(S) iff rank(T)=rank(S)`, and `M^∞` strictly
+enlarges `M` (rooted `t=2` spectrum `(1/9,4/9,4/9)` gives
+`(1/9)δ_{1/3}+(8/9)δ_{2/3} ∈ M^∞(Δ_2)\M(Δ_2)`). General `n≥3` all-spectral-
+point determination remains open. Every CVZ quantum functional is constant on
+balanced tripartite tensors; SDW Theorem I.1 identifies Strassen upper
+support functionals with the quantum simplex over C, and edge rigidity forces
+any balanced separator to have `γ_i(F)<1`. A diagonal-pair separator exists
+iff `Q̃(T)<d` or `R̃(T)>d`, giving Δ4/M2 iff `ω>2` and Δ3/U3 iff
+`R̃(U3)>3` (open; `ω>2` implies it via Alman–Li Thm 1.2). `D4/Q8` group
+tensors are exactly LU-equivalent over `Q(√2,i)` (explicit unitary map on all
+512 entries); OA/AME(4,4) has rank/border 16 and uniform quantum value 20/7
+bits; additive-CA quantum functionals are λ-determined, and Rule-150 `N=5`
+matches all 1022 cuts with minimal radius-one depths 1 vs 2 (causal depth
+separation only, no static-to-causal bridge). Direct primary-source audit of
+the OpenAI artifacts (`round17_openai`) records source `P_E` as
+existential/non-canonical, flat law conditional on unverified Theorem 1.2,
+`d=2` interval `[1,2]`, `d=3` straddling bounds and `d≥25` as the conditional
+ordinary-sum threshold only.
+
 ## 5. Cut-incidence determination and `n=3` duality
 
 For shared-label products `T_w=⊗_S Δ_S(2)^{⊗w_S}` and cuts
@@ -390,7 +443,8 @@ is claimed.
   and `ω≥9/4` (unverified preprint chain, kept symbolic); `ω>2` equivalence;
   CHL/CGLV border-rank theorems; 2025 GIT/pencil/minrank witness `p_4`;
   AME(5,2) LU classification; classical convex valuation/support-function
-  machinery.
+  machinery; Botero et al. arXiv:2604.18283v2 previews on laminar quantum
+  functionals (cited, not reproved); SDW26/ALP edge statements (cited).
 - **Open:** unconditional source-Euclidean `P_E` determination and its actual
   `Y_d/U_d` threshold below 25 including `d=3`; balanced/intrinsic `d=3` and
   four-party geometric-price separators (the D_2/W finite-metric counterexample

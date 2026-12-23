@@ -26,7 +26,7 @@ basis relabeling), `Delta_4 = Σ_{i=0}^3 |i>_{A1}|i>_B|i>_C`, and
    bipartition flattening rank is `>1` (minimum rank `2`), so neither is a
    product across any party cut.
 3. **Exact tensor rank separation:** `R(T2)=8` (eight-term support and
-   `A|BCD` flattening rank 8), while `R(T1)>=9` (and `<=16` from support).
+   `A|BCD` flattening rank 8), while `R(T1)>=9`; explicit Strassen7⊗Bell2 gives `R(T1)<=14`, while support gives `<=16`.
    Therefore `T1,T2` are not locally `GL`-equivalent and not locally
    unitary-equivalent. Both tensors are concise (`rank_i = dim_i` for every
    singleton cut); any local-map restriction between concise tensors of the
@@ -56,7 +56,7 @@ concise. Exact ranks: `R(T2_m)=4·2^m` (two upper = support `4·2^m` and
 `A|rest` flattening rank `4·2^m`); for `T1_m`, the `A|rest` row space has
 `4·2^m` rows and for each `q∈{0,1}^m` its `B-C` block is `diag(C_q,C_q)`
 (rank 0/2/4), so no rank-one element lies in the row space and
-`R(T1_m)>=4·2^m+1` (upper `8·2^m` from support). Thus for every `n>=4` the
+`R(T1_m)>=4·2^m+1` (upper `7·2^m` via Strassen7⊗Bell2^m; support gives `8·2^m`). Thus for every `n>=4` the
 pair is a connected balanced concise restriction-incomparable matched-B
 family with exact rank gap `4·2^{n-3}=2^{n-1}` vs `>=2^{n-1}+1`. This is an
 infinite connected-party family, not merely a single `n=4` example. It
@@ -130,8 +130,8 @@ i.e. in the ordering `(j,k)` and `(k',i)` it is `diag(C_q,C_q)` where
 `B×C` matrix; by the block form it must be zero, forcing `C_q=0` (and the
 whole `q` block zero). If `d` has one nonzero component, `m=0`; if it has two,
 both blocks must vanish, so `m=0`. Contradiction. Therefore no rank-one element
-lies in `R`, so no rank-8 decomposition exists: `R(T1)≥9` (and `≤16` from the
-16-term support). In particular `R(T1)>R(T2)` and the pair is not `GL`- or
+lies in `R`, so no rank-8 decomposition exists: `R(T1)≥9`; `R(T1)≤14` via the explicit Strassen7⊗Bell2 decomposition
+(and `≤16` from the 16-term support). In particular `R(T1)>R(T2)` and the pair is not `GL`- or
 `LU`-equivalent.
 
 Exact certificates in `data/results.json` verify the block structure on all
@@ -163,3 +163,17 @@ eight basis rows, flatness/equality of all cuts, exact ranks and connectivity.
   support/flattening and row-space obstruction). `Delta_4/M_2` balanced
   matched-B rank separation in Round-17 balanced lane; D4/Q8 LU-collapse and
   OA/AME obstructions in Round-17 regular/isospectral lanes.
+
+## Post-audit reconciliation (fourparty audit `R17FOURAUD-`)
+
+The independent audit replicated all 5 original mathematical claims and recorded
+D1–D4. Fixed in this lane: caps `matrix_max_dim` corrected 32→128; cut-mask wording
+clarified 7 unordered + complements 8..14 (mask15 excluded; D singleton is complement
+of ABC|D, no double count); both-side zero multiplicities (`zero_multiplicity_S`,
+`zero_multiplicity_comp`) now stored and compared; rank upper bound tightened from
+16 to 14 (Strassen 7-term M2 × 2 Bell), and for general m to `7·2^m`. Exact rank of
+T1 remains open in `[9,14]` (general `[4·2^m+1,7·2^m]`). The audit also independently
+identified T1 as the exact weighted graph tensor on triangle+Bell edges and verified
+the laminar `T_lq` flat-cut blindness later added as claim 07; audit target snapshot
+covered claims 01–05, while claims 06–07 are direct all-m/`T_lq` extensions checked
+by lane tests and are noted for any future audit refresh.

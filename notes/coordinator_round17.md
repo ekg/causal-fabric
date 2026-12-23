@@ -254,3 +254,21 @@ laboratory; complete/correct Round 16 first.
   0 failures; 26 claims 18/7/1 historical partially_refuted R17FSTAT-10
   corrected/0/0; D1-D7 fixes). Final quick: 3138 tests/249 files, Lake65,
   70 R16+325 R17 hashes/42 manifests, claims 3925 total/650 R17 (510/77/47/16).
+
+- Wave-9 merged and audited: `round17_tcsf` (13 claims; support/TSC box
+  equivalence, Kleinberg arXiv:1605.08416v1 Def1/2 Thm1/2 Sec3 + KSS/BCCGNU/
+  Pebody, exact `Q_M~=2^{2H_2(1/3)}=9/2^{4/3}=(729/16)^{1/3}`, coherent
+  `Q~ in [3.571652...,4]`), `round17_tcsf_audit` (12 claims,7 checks 0; 3
+  qualified/0 core refuted), `round17_coherent` (13 claims; `Q=max_B Q_M`
+  theorem, exact counterexample Q_M=1<Q=2, n=1 bounds, P4 bracket),
+  `round17_pauli` (19 claims; party-0/D-leg gauge scope, identical monomial
+  boxes, PT/algebra/Fourier separation, no spectral separation),
+  `round17_balcon` (15 claims; 22-row master table/8-pair ledger, power
+  identity, Q_M/Q_M~ spectral refutations, class-K blindness, no new
+  endpoint/GP1–GP7 separator), `round17_wave9_audit` (13 claims,31 checks 0
+  failures; 72 target claims 52 confirmed/14 qualified/6 open/0 refuted;
+  D1-D12/Q1-Q12, actionable fixes applied post-audit). Final quick: 3196
+  tests/255 files, Lake 65, 70 R16+373 R17 hashes/48 manifests, claims 4010
+  total/735 R17 (570/94/54/17). Open: exact coherent Q~ in [3.571652...,4],
+  coherent improvement over monomial rate, exotic points, omega>2,
+  R~(U3)>3, source P_E.

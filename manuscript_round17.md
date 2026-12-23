@@ -572,6 +572,66 @@ pair; secondary `Q~OA=4` refuted.
 R17FSTAT-10 (rate corrected)/0 not_established/refuted; D1-D7 repaired.
 
 
+## 4undecies. Wave-9 tri-colored sum-free / Kleinberg frontier
+
+**Exact monomial endpoint and coherent interval (`round17_tcsf`,
+`round17_coherent`, `round17_pauli`).** For
+`T_trivial=sum_{a,b in F_2^2}|a,b,a+b,a+b>` and
+`T_pauli=sum_{a,b}(-1)^{a_1b_2}|a,b,a+b,a+b>`, tensor power `n` has support
+`{(A,B,A+B,A+B):A,B in F_2^{2n}}` with local dimension `4^n=2^{2n}` normalizing
+Kleinberg's `m=2n`. Coordinate boxes are exactly Kleinberg tri-colored
+sum-free families, so Kleinberg arXiv:1605.08416v1 (Def.1/2, Thm.1, Sec.3;
+KSS arXiv:1607.00047v3, BCCGNU arXiv:1605.06702v4, Pebody arXiv:1608.05740v3
+cross-checks) yields the exact displayed-basis asymptotic monomial subrank
+`Q_M~(T_trivial)=Q_M~(T_pauli)=2^{2H_2(1/3)}=9/2^{4/3}=(729/16)^{1/3}=3.571652...`
+and hence coherent `Q~(T_trivial), Q~(T_pauli) in [3.571652...,4]`,
+strictly improving `[sqrt6,4]`. Upper 4 comes independently from singleton
+flattening/gauge/quantum spectral points, not from Kleinberg; monomial upper
+bounds do not upper-bound coherent `Q~`. Pauli signs are removed on each
+selected diagonal matching by party-0 scaling (distinct `a_i`, broader) or
+D-leg scaling (distinct `c_i`); a repeated-`c` pair is not a matching and
+obstructs only D-leg scaling. Thus `T_trivial` and `T_pauli` have identical
+monomial box maxima at all powers, while coherent invariants differ (PT rank
+4 vs16 with integral charpolys, twisted algebras `C^4` vs `M_2(C)`, Fourier
+supports 16 vs64; 96 support-preserving permutations gauge 0/96 Pauli vs 96/96
+alternating).
+
+**Coherent/monomial theorem and counterexample (`round17_coherent`).** For
+every `k`-tensor `Q(T)=max_{B_i in GL(V_i)} Q_M((tensor B_i)T)`: any `<r>_k`
+restriction factors through an invertible local basis and becomes a matching
+box. Thus `Q,Q~` are GL-invariant and already maximize over coherent bases at
+each power, while `Q_M` is only monomial-invariant. The exact rational
+counterexample `A=[[1,1],[1,2]]`, `T=(A^{tensor 3})<2>_3` has full support 8,
+`Q_M(T)=1` in the standard basis, yet `(A^{-1})^{tensor 3}T=<2>_3` and `Q=2`.
+Exact n=1: `Q_M(T_trivial)=Q_M(T_pauli)=2`, `Q_M(OA±)=3`, `Q_M(T(G_1))=1`,
+`Q(OA±)=3`, `Q(T(G_1))=1`, `Q(T_trivial)=2` (imported R17K4-08), and
+`Q(T_pauli) in {2,3}` with `<3>_4 <= T_pauli` open. `T_trivial=T(G_1)^{tensor 2}`
+and `H_1H_3 P4=4T(G_1)` (0-indexed parties 1,3) give
+`Q~(P4)=Q~(T(G_1)) in [3/2^{2/3},2]`, strictly above `6^{1/4}` and below 2.
+`Q_M` and `Q_M~` fail restriction monotonicity/GL-invariance and
+multiplicativity (`<4>_3 ~ A_trivial`, `K_4^2` box 5>4, `M_2` factorization and
+7-term rank), so they are not universal spectral points.
+
+**Balanced-pair consequences (`round17_balcon`).** Exact 22-tensor master
+table and 8-pair endpoint ledger; exact `Q_M(T^{tensor n})=tcsf(F_2^{2n})`;
+conditional-on-external-Kleinberg `Q~_M=(729/16)^{1/3}` and
+`Q~(T_trivial/T_pauli) in [(729/16)^{1/3},4]`; exact power identity
+`Q~(S^{tensor k})=Q~(S)^k`; class-K rank-log averages 18/7, 10/3, 2
+(twisted) and 20/7, 4, 2 (OA); no disjoint endpoint interval, no GP1–GP7
+price advance, no universal spectral-point separator; cross-pair threshold
+observation conditional. Open problems `omega>2`, `R~(U_3)>3`,
+`R~(T1_m)>4·2^m`, exact coherent `Q~`, `Q~(P4)=2`, exotic points preserved.
+
+**Independent Wave-9 audit (`round17_tcsf_audit`, `round17_wave9_audit`).**
+tcsf audit 7 checks 0 failures: 12-component verdict, 0 core refuted, 3
+qualified (source status/wording, Pauli gauge scope, upper-4 attribution).
+Main audit 31 checks 0 failures over 72 target claims: 52 confirmed,
+14 qualified, 6 open, 0 refuted; D1-D12/Q1-Q12/R1-R8; all actionable
+discrepancies repaired post-audit (typo, geometric-rank subclaim, party-0 vs
+D-leg gauge, ordered r=6 triples, field semantics, padding/0-index/conditional
+wording, coherent single-copy consistency), historical verdict ledger retained.
+
+
 ## 5. Cut-incidence determination and `n=3` duality
 
 For shared-label products `T_w=⊗_S Δ_S(2)^{⊗w_S}` and cuts
@@ -744,7 +804,7 @@ partially_refuted/0 underdetermined), `round17_ftilde_status` (12 claims/
 partially_refuted/0/0), plus `round17_audit2` (fresh independent
 adversarial/spec audit; see report §6). Full exact characteristic polynomials
 are committed for all 14 D4/Q8 cuts. Final verification:
-`bash tools/reproduce.sh --quick` 3,138 tests passed / 249 files, 0
-failures, Lake 65 jobs, 70 Round-16 + 325 Round-17 manifest hashes across 42
-manifests; claims 3925 total / 650 Round-17 (510 proved, 77 independently
-reproduced, 47 conjectural, 16 refuted).
+`bash tools/reproduce.sh --quick` 3,196 tests passed / 255 files, 0
+failures, Lake 65 jobs, 70 Round-16 + 373 Round-17 manifest hashes across 48
+manifests; claims 4010 total / 735 Round-17 (570 proved, 94 independently
+reproduced, 54 conjectural, 17 refuted).

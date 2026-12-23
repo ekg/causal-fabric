@@ -418,6 +418,28 @@ geometric-price separator is proved. In detail:**
    data/profile/rate/bracket/typo/citation/wording fixes applied. No new
    universal spectral point or unconditional balanced separator.
 
+   **Wave-9 tri-colored sum-free/Kleinberg research (`round17_tcsf`, `round17_coherent`, `round17_pauli`, `round17_balcon`, `round17_tcsf_audit`, `round17_wave9_audit`):**
+   support of `T_trivial/T_pauli` tensor powers is `{(A,B,A+B,A+B)}` in
+   `F_2^{2n}`; coordinate boxes are exactly Kleinberg tri-colored sum-free
+   families, giving exact displayed-basis asymptotic monomial subrank
+   `Q_M~(T_trivial)=Q_M~(T_pauli)=2^{2H_2(1/3)}=9/2^{4/3}=(729/16)^{1/3}=3.571652...`
+   and coherent `Q~∈[2^{2H_2(1/3)},4]` (upper 4 from singleton flattening/gauge;
+   Kleinberg alone does not imply it), strictly sharpening `[sqrt6,4]`.
+   Primary Kleinberg arXiv:1605.08416v1 Def1/2 Thm1/2 Sec3 (with KSS/BCCGNU/
+   Pebody cross-checks, preprint-date/padding/threshold caveats) audited.
+   Pauli signs gauge away per matched diagonal (party-0 injective-a or D-leg
+   distinct-c; repeated-label obstruction), so monomial boxes agree for both
+   twists; coherent invariants still separate them (PT rank 4 vs16, C^4 vs
+   M_2(C), Fourier 16 vs64). Exact theorem `Q(T)=max_{B_i∈GL} Q_M((×B_i)T)`,
+   counterexample `(A^{×3})<2>_3` with `Q_M=1<Q=2`; `Q(T_trivial)=2` imported,
+   `Q(T_pauli)∈{2,3}` open; `Q~(P4)=Q~(T(G_1))∈[3/2^{2/3},2]`. Monomial/
+   asymptotic-monomial subrank refuted as universal spectral points; no new
+   disjoint balanced endpoint, no GP1–GP7 price advance, no separator.
+   Wave-9 audit: 31 checks 0 failures over 72 target claims (52 confirmed,
+   14 qualified, 6 open, 0 refuted); D1-D12/Q1-Q12 recorded and actionable
+   typo/scope/witness/field-semantics fixes applied post-audit, historical
+   ledger retained.
+
 ## 2. Worked examples
 
 **(a) Conjecture F and the convex-union support identity.** For
@@ -972,6 +994,29 @@ endpoint non-strict, T_theta notation corrected, OA `2^ω<=7<8` typo,
 failures. Open: Q~ OA/twisted exact, F~ mult/add, exotic ALP points, ω>2,
 R~(U3)>3, source P_E.
 
+### C12. Independent Wave-9 audit (`round17_wave9_audit`)
+
+Independent exact audit of the six Wave-9 lanes (72 committed claims; 13 audit
+claims, 31 checks 0 failures): primary Kleinberg/KSS/BCCGNU/Pebody provenance
+with quote hashes; independent support/sign/cocycle/TCS/box/enumeration
+recomputations (10752 vs 672 factor-16 b-translation reconciliation; node
+count convention 15470 vs 15472); 65536-box n=1 and r=7 DFS; endpoint integer
+brackets; full-support gauge ranks 8/42 and rectangle holonomy; PT rank 4 vs16
+and integral charpolys; C^4 vs M_2(C); 16-cocycle classification; coherent
+`Q=max_B Q_M` counterexample; cluster/P4/alternating; spectral-axis
+refutations; all 22 balcon master-table rows with 0 mismatches; class-K
+rank-log sums and endpoint ledger. Verdict ledger: 52 confirmed, 14 qualified,
+6 open, 0 refuted. Discrepancies D1-D12 and qualifications Q1-Q12 recorded;
+actionable fixes applied post-audit: coherent `3571/2>2500` typo, non-standard
+4-party geometric-rank subclaim dropped/qualified, coherent single-copy
+`Q(T_trivial)=2` imported from R17K4-08, party-0 vs D-leg gauge hypotheses,
+ordered r=6 triples, balcon field-semantics note, Kleinberg padding caveat,
+0-indexed qubit convention, conditional cross-pair threshold wording. Open:
+exact coherent `Q~` in `[3.571652...,4]` and equality/difference, coherent
+improvement over monomial rate, exotic spectral points, `omega>2`,
+`R~(U3)>3`, `R~(T1_m)>4·2^m`, source `P_E`.
+
+
 
 ## 7. Open map and next decisive experiments
 
@@ -1013,11 +1058,15 @@ R~(U3)>3, source P_E.
   by `round17_realize`; Wave-3/4 classify flat quantum evaluations, rank-only
   spectral points (k=3,4), refute natural operations/algebra functionals and
   prove QG4/collapse no-go; Wave-5 classifies regularized/interval candidates
-  and exact Q~/R~ endpoints; remaining open: explicit exotic separator outside
-  QG4, full k≥4 rank-only classification, F~_theta spectral status
-  (mult/add open), exact Q~ K4/OA/twisted (twisted in [sqrt(5),4]),
-  R~(T1_m), GP8 perimeter/every placement, settle `ω>2` and unconditional
-  balanced pairs (K4/D4/Q8 endpoints now exact: [4,16]/[8,20]).
+  and exact Q~/R~ endpoints; Wave-9 sharpens `Q~(T_trivial/T_pauli)` to
+  `[3.571652...,4]` (exact asymptotic monomial subrank `(729/16)^{1/3}`),
+  gives coherent-vs-monomial theorem/counterexample and Pauli gauge/invariant
+  contrast; remaining open: explicit exotic separator outside QG4, full k≥4
+  rank-only classification, F~_theta spectral status (mult/add open), exact
+  coherent Q~ OA/twisted/T_trivial/T_pauli, whether coherent maps beat the
+  monomial rate `2^{2H_2(1/3)}`, R~(T1_m), GP8 perimeter/every placement,
+  settle `ω>2` and unconditional balanced pairs (K4/D4/Q8 endpoints exact:
+  [4,16]/[8,20]).
 - **P8 inverse geometry:** cyclic/2D-grid cut-LP attainability; general-n
   tree/star/double-star achievability; spatial dimension/interaction-range/
   congestion/spacetime-volume lower bounds; causal bridge for code tensors.
@@ -1045,12 +1094,12 @@ R~(U3)>3, source P_E.
   kernel-checked theorems + private helpers, no sorry/admit, import
   `Contextual` only, 4 tests, Lake `Round17` target added, 65 jobs total).
 - Final integrated verification: `bash tools/reproduce.sh --quick` →
-  **3,138 passed across 249 test files, 0 failures**; Lake build **65
+  **3,196 passed across 255 test files, 0 failures**; Lake build **65
   jobs** (including `Round17`); manifests verified (**70 Round-16 hashes**,
-  **325 Round-17 hashes** across 42 Round-17 manifests).
-- `claims.tsv`: **3925 integrated claims, 650 Round-17** (510 proved, 77
-  independently reproduced, 47 conjectural, 16 refuted), 44 Round-17 claim
-  files (including Wave-3/4/5/6/7/8 research and audit lanes, source and Lean).
+  **373 Round-17 hashes** across 48 Round-17 manifests).
+- `claims.tsv`: **4010 integrated claims, 735 Round-17** (570 proved, 94
+  independently reproduced, 54 conjectural, 17 refuted), 50 Round-17 claim
+  files (including Wave-3/4/5/6/7/8/9 research and audit lanes, source and Lean).
 - Standalone manuscript: `manuscript_round17.md` (surviving proofs,
   dependencies, counterexamples, reproducible-artifact pointers).
 - All central exact certificates (Fraction/GF(2)/GF(3)/cyclotomic/Lean)

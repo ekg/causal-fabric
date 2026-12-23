@@ -104,7 +104,7 @@ def test_schema_contract_hygiene_and_paths(results):
     assert schema["source_audit"]["claim_reference_missing_in_sources_md"] == []
     assert schema["lean_inventory"]["round17_lean_present"] is True
     assert schema["lean_inventory"]["lakefile_mentions_Round17"] is True
-    assert schema["lean_inventory"]["round17_lean_theorem_keyword_count"] == 41
+    assert schema["lean_inventory"]["round17_lean_theorem_keyword_count"] == 43
     assert schema["lean_inventory"]["round17_lean_sorry_or_admit_count"] == 0
     assert schema["lean_inventory"]["round16_lean_present"] is True
     assert schema["lean_inventory"]["round16_lean_sorry_or_admit_count"] == 0

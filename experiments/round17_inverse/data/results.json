@@ -1,0 +1,4127 @@
+{
+  "bus_non_tightness": {
+    "delta4": {
+      "cut_bound_tight": true,
+      "cut_ranks": {
+        "1": 4,
+        "2": 4,
+        "3": 4,
+        "4": 4,
+        "5": 4,
+        "6": 4
+      },
+      "max_cut_rank": 4,
+      "tensor_rank": 4
+    },
+    "ghz3": {
+      "cut_bound_tight": true,
+      "cut_ranks": {
+        "1": 2,
+        "2": 2,
+        "3": 2,
+        "4": 2,
+        "5": 2,
+        "6": 2
+      },
+      "max_cut_rank": 2,
+      "tensor_rank": 2
+    },
+    "theorem": "max_A rank_A(T) <= R(T) always (each rank-1 product term contributes at most 1 to every flattening), and the inequality can be strict",
+    "w3": {
+      "cut_bound": 2,
+      "cut_ranks": {
+        "1": 2,
+        "2": 2,
+        "3": 2,
+        "4": 2,
+        "5": 2,
+        "6": 2
+      },
+      "exhaustive_finite_field_checks": [
+        {
+          "prime": 2,
+          "rank_1_matrices_examined": 9,
+          "rank_2_tensors_enumerated": 720,
+          "w3_realisable_with_rank_2": false
+        },
+        {
+          "prime": 3,
+          "rank_1_matrices_examined": 16,
+          "rank_2_tensors_enumerated": 11016,
+          "w3_realisable_with_rank_2": false
+        }
+      ],
+      "max_cut_rank": 2,
+      "rank2_obstruction_argument": "slices at party 0 are [[0,1],[1,0]] (rank 2) and [[1,0],[0,0]] (rank 1); a rank-2 decomposition forces the second rank-1 slice factor to be proportional to |0><0| and leaves a rank-1 factor with determinant -1 != 0, contradiction",
+      "rank2_obstruction_determinant": "-1",
+      "rank3_upper_certificate": {
+        "decomposition": "(|1>(x)|0>(x)|0>) + (|0>(x)|1>(x)|0>) + (|0>(x)|0>(x)|1>)",
+        "matches": true,
+        "terms": 3
+      },
+      "slice_ranks_at_party_0": [
+        2,
+        1
+      ],
+      "strict_gap": 1,
+      "tensor_rank": 3
+    }
+  },
+  "caps": {
+    "circuit_matching_R_max": 3,
+    "circuit_matching_n_max": 8,
+    "gf2_four_party_dim2_exhaustive": 65536,
+    "gf2_n5_sample": 4000,
+    "layout_n_max": 6,
+    "lp_max_constraints": 64,
+    "lp_max_variables": 8,
+    "matroid_catalogue_n_max": 7,
+    "network_cut_bound_networks": 64,
+    "network_edge_dims_max": 3,
+    "network_vertices_max": 8,
+    "note": "bounded exact certificate checks only; general claims are proved in notes.md",
+    "rational_random_tensor_sample": 400,
+    "rational_tensor_dims_max": 2
+  },
+  "circuit_range_depth": {
+    "all_R_bounds_satisfied": true,
+    "causal_model_caveat": "this is a statement about circuit depth inside the declared causal model; it is not a restriction-preorder obstruction, and it fails for depth-1 circuits with unbounded range or unbounded local dimension",
+    "depth_lower_bounds": [
+      {
+        "bound_formula": "tau >= ceil( max_A log_q rank_A(T) / (2 R) )",
+        "depth_lower_bound_tau": 2,
+        "local_dim_q": 2,
+        "max_log_q_rank_over_cuts": 3,
+        "n_sites": 6,
+        "range_R": 1,
+        "spacetime_volume_lower_bound": 12,
+        "tensor": "code6_a"
+      },
+      {
+        "bound_formula": "tau >= ceil( max_A log_q rank_A(T) / (2 R) )",
+        "depth_lower_bound_tau": 1,
+        "local_dim_q": 2,
+        "max_log_q_rank_over_cuts": 3,
+        "n_sites": 6,
+        "range_R": 2,
+        "spacetime_volume_lower_bound": 6,
+        "tensor": "code6_a"
+      },
+      {
+        "bound_formula": "tau >= ceil( max_A log_q rank_A(T) / (2 R) )",
+        "depth_lower_bound_tau": 1,
+        "local_dim_q": 2,
+        "max_log_q_rank_over_cuts": 1,
+        "n_sites": 6,
+        "range_R": 1,
+        "spacetime_volume_lower_bound": 6,
+        "tensor": "rep6"
+      },
+      {
+        "bound_formula": "tau >= ceil( max_A log_q rank_A(T) / (2 R) )",
+        "depth_lower_bound_tau": 1,
+        "local_dim_q": 2,
+        "max_log_q_rank_over_cuts": 1,
+        "n_sites": 6,
+        "range_R": 2,
+        "spacetime_volume_lower_bound": 6,
+        "tensor": "rep6"
+      }
+    ],
+    "enumeration_checks": [
+      {
+        "bound_R_satisfied": true,
+        "max_crossing_gates_per_layer": 1,
+        "max_crossing_per_cut": {
+          "0": 1,
+          "1": 1
+        },
+        "n_sites": 3,
+        "num_matchings": 3,
+        "range_R": 1
+      },
+      {
+        "bound_R_satisfied": true,
+        "max_crossing_gates_per_layer": 1,
+        "max_crossing_per_cut": {
+          "0": 1,
+          "1": 1
+        },
+        "n_sites": 3,
+        "num_matchings": 4,
+        "range_R": 2
+      },
+      {
+        "bound_R_satisfied": true,
+        "max_crossing_gates_per_layer": 1,
+        "max_crossing_per_cut": {
+          "0": 1,
+          "1": 1
+        },
+        "n_sites": 3,
+        "num_matchings": 4,
+        "range_R": 3
+      },
+      {
+        "bound_R_satisfied": true,
+        "max_crossing_gates_per_layer": 1,
+        "max_crossing_per_cut": {
+          "0": 1,
+          "1": 1,
+          "2": 1
+        },
+        "n_sites": 4,
+        "num_matchings": 5,
+        "range_R": 1
+      },
+      {
+        "bound_R_satisfied": true,
+        "max_crossing_gates_per_layer": 2,
+        "max_crossing_per_cut": {
+          "0": 1,
+          "1": 2,
+          "2": 1
+        },
+        "n_sites": 4,
+        "num_matchings": 8,
+        "range_R": 2
+      },
+      {
+        "bound_R_satisfied": true,
+        "max_crossing_gates_per_layer": 2,
+        "max_crossing_per_cut": {
+          "0": 1,
+          "1": 2,
+          "2": 1
+        },
+        "n_sites": 4,
+        "num_matchings": 10,
+        "range_R": 3
+      },
+      {
+        "bound_R_satisfied": true,
+        "max_crossing_gates_per_layer": 1,
+        "max_crossing_per_cut": {
+          "0": 1,
+          "1": 1,
+          "2": 1,
+          "3": 1
+        },
+        "n_sites": 5,
+        "num_matchings": 8,
+        "range_R": 1
+      },
+      {
+        "bound_R_satisfied": true,
+        "max_crossing_gates_per_layer": 2,
+        "max_crossing_per_cut": {
+          "0": 1,
+          "1": 2,
+          "2": 2,
+          "3": 1
+        },
+        "n_sites": 5,
+        "num_matchings": 15,
+        "range_R": 2
+      },
+      {
+        "bound_R_satisfied": true,
+        "max_crossing_gates_per_layer": 2,
+        "max_crossing_per_cut": {
+          "0": 1,
+          "1": 2,
+          "2": 2,
+          "3": 1
+        },
+        "n_sites": 5,
+        "num_matchings": 22,
+        "range_R": 3
+      },
+      {
+        "bound_R_satisfied": true,
+        "max_crossing_gates_per_layer": 1,
+        "max_crossing_per_cut": {
+          "0": 1,
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1
+        },
+        "n_sites": 6,
+        "num_matchings": 13,
+        "range_R": 1
+      },
+      {
+        "bound_R_satisfied": true,
+        "max_crossing_gates_per_layer": 2,
+        "max_crossing_per_cut": {
+          "0": 1,
+          "1": 2,
+          "2": 2,
+          "3": 2,
+          "4": 1
+        },
+        "n_sites": 6,
+        "num_matchings": 29,
+        "range_R": 2
+      },
+      {
+        "bound_R_satisfied": true,
+        "max_crossing_gates_per_layer": 3,
+        "max_crossing_per_cut": {
+          "0": 1,
+          "1": 2,
+          "2": 3,
+          "3": 2,
+          "4": 1
+        },
+        "n_sites": 6,
+        "num_matchings": 48,
+        "range_R": 3
+      },
+      {
+        "bound_R_satisfied": true,
+        "max_crossing_gates_per_layer": 1,
+        "max_crossing_per_cut": {
+          "0": 1,
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "n_sites": 7,
+        "num_matchings": 21,
+        "range_R": 1
+      },
+      {
+        "bound_R_satisfied": true,
+        "max_crossing_gates_per_layer": 2,
+        "max_crossing_per_cut": {
+          "0": 1,
+          "1": 2,
+          "2": 2,
+          "3": 2,
+          "4": 2,
+          "5": 1
+        },
+        "n_sites": 7,
+        "num_matchings": 56,
+        "range_R": 2
+      },
+      {
+        "bound_R_satisfied": true,
+        "max_crossing_gates_per_layer": 3,
+        "max_crossing_per_cut": {
+          "0": 1,
+          "1": 2,
+          "2": 3,
+          "3": 3,
+          "4": 2,
+          "5": 1
+        },
+        "n_sites": 7,
+        "num_matchings": 103,
+        "range_R": 3
+      },
+      {
+        "bound_R_satisfied": true,
+        "max_crossing_gates_per_layer": 1,
+        "max_crossing_per_cut": {
+          "0": 1,
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1,
+          "6": 1
+        },
+        "n_sites": 8,
+        "num_matchings": 34,
+        "range_R": 1
+      },
+      {
+        "bound_R_satisfied": true,
+        "max_crossing_gates_per_layer": 2,
+        "max_crossing_per_cut": {
+          "0": 1,
+          "1": 2,
+          "2": 2,
+          "3": 2,
+          "4": 2,
+          "5": 2,
+          "6": 1
+        },
+        "n_sites": 8,
+        "num_matchings": 108,
+        "range_R": 2
+      },
+      {
+        "bound_R_satisfied": true,
+        "max_crossing_gates_per_layer": 3,
+        "max_crossing_per_cut": {
+          "0": 1,
+          "1": 2,
+          "2": 3,
+          "3": 3,
+          "4": 3,
+          "5": 2,
+          "6": 1
+        },
+        "n_sites": 8,
+        "num_matchings": 225,
+        "range_R": 3
+      }
+    ],
+    "model": "declared 1D circuit model: n sites, local dimension q, depth tau, each layer a matching of two-site gates with interaction range R (|i-j| <= R), product input, boundary tensor = final state",
+    "proof_sketch": "each layer contributes at most R gates spanning the spatial cut (a matching crosses the cut using at most R distinct sites on the near side); each such gate contributes at most 2 wires to a spacetime cut separating the A-legs from the A^c-legs; each wire has capacity q",
+    "theorem": "for every prefix cut A|A^c, rank_A(T) <= q^{2 R tau}; equivalently tau >= ceil(log_q rank_A(T) / (2R))"
+  },
+  "communication_costs": {
+    "bus_costs": [
+      {
+        "bus_cost_bits_lower": 1,
+        "cut_bound_bits": 1,
+        "cut_bound_lower": 2,
+        "decision_rank_dimension_lower": 2,
+        "note": "exact tensor rank 2 (two product terms)",
+        "tensor": "ghz3"
+      },
+      {
+        "bus_cost_bits_lower": 2,
+        "cut_bound_bits": 1,
+        "cut_bound_lower": 2,
+        "decision_rank_dimension_lower": 3,
+        "note": "exact tensor rank 3; cut bound 2",
+        "tensor": "w3"
+      },
+      {
+        "bus_cost_bits_lower": 2,
+        "cut_bound_bits": 2,
+        "cut_bound_lower": 4,
+        "decision_rank_dimension_lower": 4,
+        "note": "exact tensor rank 4 (diagonal tensor); cut bound 4",
+        "tensor": "delta4"
+      },
+      {
+        "bus_cost_bits_lower": 3,
+        "cut_bound_bits": 2,
+        "cut_bound_lower": 4,
+        "decision_rank_dimension_lower": 5,
+        "note": "self-contained exact bound R >= 5 (classical exact value 7); cut bound 4",
+        "tensor": "m2_grouped"
+      }
+    ],
+    "cut_bound_bits_mismatch": "bus cost exceeds the cut-derived bound for w3 (2 vs 1 bit) and for m2_grouped (3 vs 2 bits)",
+    "theorem_bus": "in the declared bus/broadcast model (one message m in [D] broadcast to all parties, each party outputs a local vector), the exact minimal dimension is the tensor rank R(T), so the exact cost is ceil(log_2 R(T)) bits",
+    "theorem_two_party": "in the declared one-way exact state-preparation model (Alice sends c classical bits, then both prepare local states), the exact cost of a bipartite tensor of Schmidt rank r is ceil(log_2 r) bits; hence determined by B(T)",
+    "two_party_costs": [
+      {
+        "exact_one_way_cost_bits": 0,
+        "log2_rank_exact_integer": true,
+        "schmidt_rank": 1
+      },
+      {
+        "exact_one_way_cost_bits": 1,
+        "log2_rank_exact_integer": true,
+        "schmidt_rank": 2
+      },
+      {
+        "exact_one_way_cost_bits": 2,
+        "log2_rank_exact_integer": false,
+        "schmidt_rank": 3
+      },
+      {
+        "exact_one_way_cost_bits": 2,
+        "log2_rank_exact_integer": true,
+        "schmidt_rank": 4
+      },
+      {
+        "exact_one_way_cost_bits": 3,
+        "log2_rank_exact_integer": false,
+        "schmidt_rank": 5
+      },
+      {
+        "exact_one_way_cost_bits": 3,
+        "log2_rank_exact_integer": false,
+        "schmidt_rank": 6
+      },
+      {
+        "exact_one_way_cost_bits": 3,
+        "log2_rank_exact_integer": false,
+        "schmidt_rank": 7
+      },
+      {
+        "exact_one_way_cost_bits": 3,
+        "log2_rank_exact_integer": true,
+        "schmidt_rank": 8
+      }
+    ]
+  },
+  "cut_lp_bounds": {
+    "field": "Q (exact rational LP by simplex, cross-checked by vertex enumeration for small instances)",
+    "instances": [
+      {
+        "layouts": {
+          "complete_4": {
+            "cross_check": null,
+            "min_max_bond_dual_feasible": true,
+            "min_max_bond_exponent": "1/3",
+            "min_max_bond_primal_feasible": true,
+            "min_total_bond_bits": "2",
+            "min_total_dual_feasible": true,
+            "min_total_dual_value_matches": true,
+            "min_total_optimal_x": [
+              "0",
+              "1/2",
+              "1/2",
+              "1/2",
+              "1/2",
+              "0"
+            ],
+            "min_total_optimal_y": [
+              "1/2",
+              "1/2",
+              "0",
+              "1/2",
+              "0",
+              "0",
+              "1/2"
+            ],
+            "min_total_primal_feasible": true,
+            "min_total_primal_value_matches": true,
+            "n_constraints": 7,
+            "n_edges": 6
+          },
+          "cycle_4": {
+            "cross_check": {
+              "agrees_with_simplex": true,
+              "vertex_enumeration_optimum": "2"
+            },
+            "min_max_bond_dual_feasible": true,
+            "min_max_bond_exponent": "1/2",
+            "min_max_bond_primal_feasible": true,
+            "min_total_bond_bits": "2",
+            "min_total_dual_feasible": true,
+            "min_total_dual_value_matches": true,
+            "min_total_optimal_x": [
+              "1/2",
+              "1/2",
+              "1/2",
+              "1/2"
+            ],
+            "min_total_optimal_y": [
+              "1",
+              "0",
+              "0",
+              "1",
+              "0",
+              "0",
+              "0"
+            ],
+            "min_total_primal_feasible": true,
+            "min_total_primal_value_matches": true,
+            "n_constraints": 7,
+            "n_edges": 4
+          },
+          "path_4": {
+            "cross_check": {
+              "agrees_with_simplex": true,
+              "vertex_enumeration_optimum": "3"
+            },
+            "min_max_bond_dual_feasible": true,
+            "min_max_bond_exponent": "1",
+            "min_max_bond_primal_feasible": true,
+            "min_total_bond_bits": "3",
+            "min_total_dual_feasible": true,
+            "min_total_dual_value_matches": true,
+            "min_total_optimal_x": [
+              "1",
+              "1",
+              "1"
+            ],
+            "min_total_optimal_y": [
+              "1",
+              "0",
+              "1",
+              "0",
+              "0",
+              "0",
+              "1"
+            ],
+            "min_total_primal_feasible": true,
+            "min_total_primal_value_matches": true,
+            "n_constraints": 7,
+            "n_edges": 3
+          },
+          "star_4": {
+            "cross_check": {
+              "agrees_with_simplex": true,
+              "vertex_enumeration_optimum": "4"
+            },
+            "min_max_bond_dual_feasible": true,
+            "min_max_bond_exponent": "1",
+            "min_max_bond_primal_feasible": true,
+            "min_total_bond_bits": "4",
+            "min_total_dual_feasible": true,
+            "min_total_dual_value_matches": true,
+            "min_total_optimal_x": [
+              "1",
+              "1",
+              "1",
+              "1"
+            ],
+            "min_total_optimal_y": [
+              "1",
+              "1",
+              "0",
+              "1",
+              "0",
+              "0",
+              "0",
+              "1",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "min_total_primal_feasible": true,
+            "min_total_primal_value_matches": true,
+            "n_constraints": 15,
+            "n_edges": 4
+          }
+        },
+        "tensor": "rep4_code_tensor"
+      },
+      {
+        "layouts": {
+          "complete_4": {
+            "cross_check": null,
+            "min_max_bond_dual_feasible": true,
+            "min_max_bond_exponent": "1/3",
+            "min_max_bond_primal_feasible": true,
+            "min_total_bond_bits": "2",
+            "min_total_dual_feasible": true,
+            "min_total_dual_value_matches": true,
+            "min_total_optimal_x": [
+              "0",
+              "1/2",
+              "1/2",
+              "1/2",
+              "1/2",
+              "0"
+            ],
+            "min_total_optimal_y": [
+              "1/2",
+              "1/2",
+              "0",
+              "1/2",
+              "0",
+              "0",
+              "1/2"
+            ],
+            "min_total_primal_feasible": true,
+            "min_total_primal_value_matches": true,
+            "n_constraints": 7,
+            "n_edges": 6
+          },
+          "cycle_4": {
+            "cross_check": {
+              "agrees_with_simplex": true,
+              "vertex_enumeration_optimum": "2"
+            },
+            "min_max_bond_dual_feasible": true,
+            "min_max_bond_exponent": "1/2",
+            "min_max_bond_primal_feasible": true,
+            "min_total_bond_bits": "2",
+            "min_total_dual_feasible": true,
+            "min_total_dual_value_matches": true,
+            "min_total_optimal_x": [
+              "1/2",
+              "1/2",
+              "1/2",
+              "1/2"
+            ],
+            "min_total_optimal_y": [
+              "1",
+              "0",
+              "0",
+              "1",
+              "0",
+              "0",
+              "0"
+            ],
+            "min_total_primal_feasible": true,
+            "min_total_primal_value_matches": true,
+            "n_constraints": 7,
+            "n_edges": 4
+          },
+          "path_4": {
+            "cross_check": {
+              "agrees_with_simplex": true,
+              "vertex_enumeration_optimum": "3"
+            },
+            "min_max_bond_dual_feasible": true,
+            "min_max_bond_exponent": "1",
+            "min_max_bond_primal_feasible": true,
+            "min_total_bond_bits": "3",
+            "min_total_dual_feasible": true,
+            "min_total_dual_value_matches": true,
+            "min_total_optimal_x": [
+              "1",
+              "1",
+              "1"
+            ],
+            "min_total_optimal_y": [
+              "1",
+              "0",
+              "1",
+              "0",
+              "0",
+              "0",
+              "1"
+            ],
+            "min_total_primal_feasible": true,
+            "min_total_primal_value_matches": true,
+            "n_constraints": 7,
+            "n_edges": 3
+          },
+          "star_4": {
+            "cross_check": {
+              "agrees_with_simplex": true,
+              "vertex_enumeration_optimum": "4"
+            },
+            "min_max_bond_dual_feasible": true,
+            "min_max_bond_exponent": "1",
+            "min_max_bond_primal_feasible": true,
+            "min_total_bond_bits": "4",
+            "min_total_dual_feasible": true,
+            "min_total_dual_value_matches": true,
+            "min_total_optimal_x": [
+              "1",
+              "1",
+              "1",
+              "1"
+            ],
+            "min_total_optimal_y": [
+              "1",
+              "1",
+              "0",
+              "1",
+              "0",
+              "0",
+              "0",
+              "1",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "min_total_primal_feasible": true,
+            "min_total_primal_value_matches": true,
+            "n_constraints": 15,
+            "n_edges": 4
+          }
+        },
+        "tensor": "even4_code_tensor"
+      },
+      {
+        "layouts": {
+          "complete_4": {
+            "cross_check": null,
+            "min_max_bond_dual_feasible": true,
+            "min_max_bond_exponent": "1/2",
+            "min_max_bond_primal_feasible": true,
+            "min_total_bond_bits": "2",
+            "min_total_dual_feasible": true,
+            "min_total_dual_value_matches": true,
+            "min_total_optimal_x": [
+              "1",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1"
+            ],
+            "min_total_optimal_y": [
+              "1/2",
+              "0",
+              "0",
+              "1/2",
+              "1/2",
+              "0",
+              "0"
+            ],
+            "min_total_primal_feasible": true,
+            "min_total_primal_value_matches": true,
+            "n_constraints": 7,
+            "n_edges": 6
+          },
+          "cycle_4": {
+            "cross_check": {
+              "agrees_with_simplex": true,
+              "vertex_enumeration_optimum": "2"
+            },
+            "min_max_bond_dual_feasible": true,
+            "min_max_bond_exponent": "1",
+            "min_max_bond_primal_feasible": true,
+            "min_total_bond_bits": "2",
+            "min_total_dual_feasible": true,
+            "min_total_dual_value_matches": true,
+            "min_total_optimal_x": [
+              "1",
+              "0",
+              "1",
+              "0"
+            ],
+            "min_total_optimal_y": [
+              "1",
+              "0",
+              "0",
+              "1",
+              "0",
+              "0",
+              "0"
+            ],
+            "min_total_primal_feasible": true,
+            "min_total_primal_value_matches": true,
+            "n_constraints": 7,
+            "n_edges": 4
+          },
+          "path_4": {
+            "cross_check": {
+              "agrees_with_simplex": true,
+              "vertex_enumeration_optimum": "2"
+            },
+            "min_max_bond_dual_feasible": true,
+            "min_max_bond_exponent": "1",
+            "min_max_bond_primal_feasible": true,
+            "min_total_bond_bits": "2",
+            "min_total_dual_feasible": true,
+            "min_total_dual_value_matches": true,
+            "min_total_optimal_x": [
+              "1",
+              "0",
+              "1"
+            ],
+            "min_total_optimal_y": [
+              "1",
+              "0",
+              "0",
+              "1",
+              "0",
+              "0",
+              "0"
+            ],
+            "min_total_primal_feasible": true,
+            "min_total_primal_value_matches": true,
+            "n_constraints": 7,
+            "n_edges": 3
+          },
+          "star_4": {
+            "cross_check": {
+              "agrees_with_simplex": true,
+              "vertex_enumeration_optimum": "4"
+            },
+            "min_max_bond_dual_feasible": true,
+            "min_max_bond_exponent": "1",
+            "min_max_bond_primal_feasible": true,
+            "min_total_bond_bits": "4",
+            "min_total_dual_feasible": true,
+            "min_total_dual_value_matches": true,
+            "min_total_optimal_x": [
+              "1",
+              "1",
+              "1",
+              "1"
+            ],
+            "min_total_optimal_y": [
+              "1",
+              "1",
+              "0",
+              "1",
+              "0",
+              "0",
+              "0",
+              "1",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "min_total_primal_feasible": true,
+            "min_total_primal_value_matches": true,
+            "n_constraints": 15,
+            "n_edges": 4
+          }
+        },
+        "tensor": "mixed_profile_4"
+      },
+      {
+        "layouts": {
+          "double_star_6": {
+            "cross_check": null,
+            "min_max_bond_dual_feasible": true,
+            "min_max_bond_exponent": "2",
+            "min_max_bond_primal_feasible": true,
+            "min_total_bond_bits": "8",
+            "min_total_dual_feasible": true,
+            "min_total_dual_value_matches": true,
+            "min_total_optimal_x": [
+              "1",
+              "1",
+              "1",
+              "1",
+              "1",
+              "1",
+              "2"
+            ],
+            "min_total_optimal_y": [
+              "1",
+              "1",
+              "0",
+              "1",
+              "0",
+              "0",
+              "0",
+              "1",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "min_total_primal_feasible": true,
+            "min_total_primal_value_matches": true,
+            "n_constraints": 127,
+            "n_edges": 7
+          },
+          "grid_2x3": {
+            "cross_check": null,
+            "min_max_bond_dual_feasible": true,
+            "min_max_bond_exponent": "1",
+            "min_max_bond_primal_feasible": true,
+            "min_total_bond_bits": "6",
+            "min_total_dual_feasible": true,
+            "min_total_dual_value_matches": true,
+            "min_total_optimal_x": [
+              "3/2",
+              "3/2",
+              "1/2",
+              "1/2",
+              "1/2",
+              "1",
+              "1/2"
+            ],
+            "min_total_optimal_y": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1",
+              "0",
+              "1",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "min_total_primal_feasible": true,
+            "min_total_primal_value_matches": true,
+            "n_constraints": 31,
+            "n_edges": 7
+          },
+          "path_6": {
+            "cross_check": null,
+            "min_max_bond_dual_feasible": true,
+            "min_max_bond_exponent": "2",
+            "min_max_bond_primal_feasible": true,
+            "min_total_bond_bits": "8",
+            "min_total_dual_feasible": true,
+            "min_total_dual_value_matches": true,
+            "min_total_optimal_x": [
+              "1",
+              "2",
+              "2",
+              "2",
+              "1"
+            ],
+            "min_total_optimal_y": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1",
+              "0",
+              "0",
+              "0"
+            ],
+            "min_total_primal_feasible": true,
+            "min_total_primal_value_matches": true,
+            "n_constraints": 31,
+            "n_edges": 5
+          },
+          "ring_6": {
+            "cross_check": null,
+            "min_max_bond_dual_feasible": true,
+            "min_max_bond_exponent": "3/2",
+            "min_max_bond_primal_feasible": true,
+            "min_total_bond_bits": "8",
+            "min_total_dual_feasible": true,
+            "min_total_dual_value_matches": true,
+            "min_total_optimal_x": [
+              "3/2",
+              "5/2",
+              "3/2",
+              "3/2",
+              "1/2",
+              "1/2"
+            ],
+            "min_total_optimal_y": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1",
+              "0",
+              "0",
+              "0"
+            ],
+            "min_total_primal_feasible": true,
+            "min_total_primal_value_matches": true,
+            "n_constraints": 31,
+            "n_edges": 6
+          },
+          "star_6": {
+            "cross_check": null,
+            "min_max_bond_dual_feasible": true,
+            "min_max_bond_exponent": "1",
+            "min_max_bond_primal_feasible": true,
+            "min_total_bond_bits": "6",
+            "min_total_dual_feasible": true,
+            "min_total_dual_value_matches": true,
+            "min_total_optimal_x": [
+              "1",
+              "1",
+              "1",
+              "1",
+              "1",
+              "1"
+            ],
+            "min_total_optimal_y": [
+              "1",
+              "1",
+              "0",
+              "1",
+              "0",
+              "0",
+              "0",
+              "1",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "min_total_primal_feasible": true,
+            "min_total_primal_value_matches": true,
+            "n_constraints": 63,
+            "n_edges": 6
+          }
+        },
+        "tensor": "code6_a_[6,3]"
+      },
+      {
+        "layouts": {
+          "double_star_6": {
+            "cross_check": null,
+            "min_max_bond_dual_feasible": true,
+            "min_max_bond_exponent": "1",
+            "min_max_bond_primal_feasible": true,
+            "min_total_bond_bits": "7",
+            "min_total_dual_feasible": true,
+            "min_total_dual_value_matches": true,
+            "min_total_optimal_x": [
+              "1",
+              "1",
+              "1",
+              "1",
+              "1",
+              "1",
+              "1"
+            ],
+            "min_total_optimal_y": [
+              "1",
+              "1",
+              "0",
+              "1",
+              "0",
+              "0",
+              "0",
+              "1",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "min_total_primal_feasible": true,
+            "min_total_primal_value_matches": true,
+            "n_constraints": 127,
+            "n_edges": 7
+          },
+          "grid_2x3": {
+            "cross_check": null,
+            "min_max_bond_dual_feasible": true,
+            "min_max_bond_exponent": "1/2",
+            "min_max_bond_primal_feasible": true,
+            "min_total_bond_bits": "3",
+            "min_total_dual_feasible": true,
+            "min_total_dual_value_matches": true,
+            "min_total_optimal_x": [
+              "1/2",
+              "1/2",
+              "1/2",
+              "1/2",
+              "1/2",
+              "0",
+              "1/2"
+            ],
+            "min_total_optimal_y": [
+              "1",
+              "0",
+              "0",
+              "1",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "min_total_primal_feasible": true,
+            "min_total_primal_value_matches": true,
+            "n_constraints": 31,
+            "n_edges": 7
+          },
+          "path_6": {
+            "cross_check": null,
+            "min_max_bond_dual_feasible": true,
+            "min_max_bond_exponent": "1",
+            "min_max_bond_primal_feasible": true,
+            "min_total_bond_bits": "5",
+            "min_total_dual_feasible": true,
+            "min_total_dual_value_matches": true,
+            "min_total_optimal_x": [
+              "1",
+              "1",
+              "1",
+              "1",
+              "1"
+            ],
+            "min_total_optimal_y": [
+              "1",
+              "0",
+              "1",
+              "0",
+              "0",
+              "0",
+              "1",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1"
+            ],
+            "min_total_primal_feasible": true,
+            "min_total_primal_value_matches": true,
+            "n_constraints": 31,
+            "n_edges": 5
+          },
+          "ring_6": {
+            "cross_check": null,
+            "min_max_bond_dual_feasible": true,
+            "min_max_bond_exponent": "1/2",
+            "min_max_bond_primal_feasible": true,
+            "min_total_bond_bits": "3",
+            "min_total_dual_feasible": true,
+            "min_total_dual_value_matches": true,
+            "min_total_optimal_x": [
+              "1/2",
+              "1/2",
+              "1/2",
+              "1/2",
+              "1/2",
+              "1/2"
+            ],
+            "min_total_optimal_y": [
+              "1",
+              "0",
+              "0",
+              "1",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "min_total_primal_feasible": true,
+            "min_total_primal_value_matches": true,
+            "n_constraints": 31,
+            "n_edges": 6
+          },
+          "star_6": {
+            "cross_check": null,
+            "min_max_bond_dual_feasible": true,
+            "min_max_bond_exponent": "1",
+            "min_max_bond_primal_feasible": true,
+            "min_total_bond_bits": "6",
+            "min_total_dual_feasible": true,
+            "min_total_dual_value_matches": true,
+            "min_total_optimal_x": [
+              "1",
+              "1",
+              "1",
+              "1",
+              "1",
+              "1"
+            ],
+            "min_total_optimal_y": [
+              "1",
+              "1",
+              "0",
+              "1",
+              "0",
+              "0",
+              "0",
+              "1",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "min_total_primal_feasible": true,
+            "min_total_primal_value_matches": true,
+            "n_constraints": 63,
+            "n_edges": 6
+          }
+        },
+        "tensor": "code6_rep"
+      }
+    ],
+    "log_bits_note": "the LP is solved in exact integers for tensors whose flattening ranks are exact powers of two; general-tensor relaxations are not certified exactly here",
+    "theorem": "for a declared layout G and party placement, every realisation with bond exponents x_e = log_2 D_e satisfies sum_{e in delta(S)} x_e >= log_2 rank_{A(S)}(T) for every vertex subset S; hence sum_e x_e >= LP* and max_e x_e >= LP*_max"
+  },
+  "definitions": {
+    "bond_network": "N = (G=(W,E), D:E->Z_{>=1}, beta, {T_v}): graph, bond dimensions D_e, parties attached to vertices with one leg of dimension d_i each, arbitrary vertex tensors, realised tensor = exact contraction",
+    "bus_model": "one hyperedge shared by all parties of dimension D; realised tensors are exactly the D-term product sums, so minimal D = tensor rank R(T)",
+    "circuit_model": "declared 1D lattice circuit: local dimension q, depth tau, two-site gates of declared range R (|i-j| <= R), product input; boundary tensor = produced state; causal depth/range statements are proved inside this model only",
+    "cost_coordinates": [
+      "max_e D_e (max bond dimension)",
+      "sum_e log_2 D_e (total bond bits; communication-volume analogue)",
+      "number of edges / vertices (geometry size)",
+      "tensor rank R(T) (bus/broadcast dimension)",
+      "circuit depth tau (causal model only)"
+    ],
+    "cut_bound_statement": "for any vertex subset S of the network with party set A(S) on S, rank_{A(S)}(T) <= prod_{e in delta(S)} D_e",
+    "field": "Q (exact rationals) for tensor amplitudes, flattening ranks and constructions; GF(2) for Boolean codes, matroid connectivity and the 4-party profile scan; declared separately per section",
+    "flattening_rank": "rank_A(T) = rank of T_{(A)|(A^c)} (rows A-words increasing leg order, columns A^c-words); rank_{emptyset}(T) = rank_{[n]}(T) = 1 for T != 0",
+    "restriction_preorder": "S <= T iff S = (tensor of local linear maps)T",
+    "spectral_profile_B": "B(T) = (Spec rho_A(T))_{emptyset != A proper subset [n]}, labeled by the cut A, with multiplicities and zero eigenvalues, rho_A(T) = Tr_{A^c}|T><T| / <T,T>",
+    "tensor": "T in V_1 (x) ... (x) V_n, declared leg order and local dimensions d_i, sparse rational representation"
+  },
+  "evidence_conventions": {
+    "bounded_claims": "all enumerations are bounded exact certificates; no asymptotic or unbounded statement is inferred",
+    "causal_bridge": "depth/range bounds are statements inside the declared 1D circuit model; static restriction obstructions are never equated with causal complexity",
+    "cost_coordinates": "kept separate: max bond, total bond bits sum_e log_2 D_e, tensor rank R(T) (bus dimension), circuit depth tau (declared causal model only)",
+    "exact_arithmetic": "fractions.Fraction Gaussian elimination for rational flattening ranks, exact constructions and simplex; packed GF(2) elimination for codes and profiles; no floating point",
+    "fields": "Q for tensor amplitudes/ranks/constructions/LP; GF(2) for Boolean codes, matroid connectivity and the 4-party profile scan; declared per section"
+  },
+  "exact_geometries": {
+    "double_star_certificates_ok": 4,
+    "field": "Q",
+    "path_certificates_ok": 18,
+    "rows": [
+      {
+        "cut_ranks": {
+          "1": 2,
+          "2": 2,
+          "3": 2,
+          "4": 2,
+          "5": 2,
+          "6": 2
+        },
+        "dims": [
+          2,
+          2,
+          2
+        ],
+        "double_star": null,
+        "num_nonzero_entries": 2,
+        "path_checks": [
+          {
+            "bond_dims_equal_prefix_ranks": true,
+            "bonds": [
+              2,
+              2
+            ],
+            "exact_contraction": true,
+            "order": [
+              0,
+              1,
+              2
+            ],
+            "prefix_ranks": [
+              2,
+              2
+            ]
+          },
+          {
+            "bond_dims_equal_prefix_ranks": true,
+            "bonds": [
+              2,
+              2
+            ],
+            "exact_contraction": true,
+            "order": [
+              2,
+              1,
+              0
+            ],
+            "prefix_ranks": [
+              2,
+              2
+            ]
+          }
+        ],
+        "star": {
+          "bond_dims": [
+            2,
+            2,
+            2
+          ],
+          "bond_dims_equal_single_party_ranks": true,
+          "exact_contraction": true,
+          "single_party_ranks": [
+            2,
+            2,
+            2
+          ]
+        },
+        "tensor": "ghz3"
+      },
+      {
+        "cut_ranks": {
+          "1": 2,
+          "2": 2,
+          "3": 2,
+          "4": 2,
+          "5": 2,
+          "6": 2
+        },
+        "dims": [
+          2,
+          2,
+          2
+        ],
+        "double_star": null,
+        "num_nonzero_entries": 3,
+        "path_checks": [
+          {
+            "bond_dims_equal_prefix_ranks": true,
+            "bonds": [
+              2,
+              2
+            ],
+            "exact_contraction": true,
+            "order": [
+              0,
+              1,
+              2
+            ],
+            "prefix_ranks": [
+              2,
+              2
+            ]
+          },
+          {
+            "bond_dims_equal_prefix_ranks": true,
+            "bonds": [
+              2,
+              2
+            ],
+            "exact_contraction": true,
+            "order": [
+              2,
+              1,
+              0
+            ],
+            "prefix_ranks": [
+              2,
+              2
+            ]
+          }
+        ],
+        "star": {
+          "bond_dims": [
+            2,
+            2,
+            2
+          ],
+          "bond_dims_equal_single_party_ranks": true,
+          "exact_contraction": true,
+          "single_party_ranks": [
+            2,
+            2,
+            2
+          ]
+        },
+        "tensor": "w3"
+      },
+      {
+        "cut_ranks": {
+          "1": 4,
+          "2": 4,
+          "3": 4,
+          "4": 4,
+          "5": 4,
+          "6": 4
+        },
+        "dims": [
+          4,
+          4,
+          4
+        ],
+        "double_star": null,
+        "num_nonzero_entries": 4,
+        "path_checks": [
+          {
+            "bond_dims_equal_prefix_ranks": true,
+            "bonds": [
+              4,
+              4
+            ],
+            "exact_contraction": true,
+            "order": [
+              0,
+              1,
+              2
+            ],
+            "prefix_ranks": [
+              4,
+              4
+            ]
+          },
+          {
+            "bond_dims_equal_prefix_ranks": true,
+            "bonds": [
+              4,
+              4
+            ],
+            "exact_contraction": true,
+            "order": [
+              2,
+              1,
+              0
+            ],
+            "prefix_ranks": [
+              4,
+              4
+            ]
+          }
+        ],
+        "star": {
+          "bond_dims": [
+            4,
+            4,
+            4
+          ],
+          "bond_dims_equal_single_party_ranks": true,
+          "exact_contraction": true,
+          "single_party_ranks": [
+            4,
+            4,
+            4
+          ]
+        },
+        "tensor": "delta4"
+      },
+      {
+        "cut_ranks": {
+          "1": 4,
+          "2": 4,
+          "3": 4,
+          "4": 4,
+          "5": 4,
+          "6": 4
+        },
+        "dims": [
+          4,
+          4,
+          4
+        ],
+        "double_star": null,
+        "num_nonzero_entries": 8,
+        "path_checks": [
+          {
+            "bond_dims_equal_prefix_ranks": true,
+            "bonds": [
+              4,
+              4
+            ],
+            "exact_contraction": true,
+            "order": [
+              0,
+              1,
+              2
+            ],
+            "prefix_ranks": [
+              4,
+              4
+            ]
+          },
+          {
+            "bond_dims_equal_prefix_ranks": true,
+            "bonds": [
+              4,
+              4
+            ],
+            "exact_contraction": true,
+            "order": [
+              2,
+              1,
+              0
+            ],
+            "prefix_ranks": [
+              4,
+              4
+            ]
+          }
+        ],
+        "star": {
+          "bond_dims": [
+            4,
+            4,
+            4
+          ],
+          "bond_dims_equal_single_party_ranks": true,
+          "exact_contraction": true,
+          "single_party_ranks": [
+            4,
+            4,
+            4
+          ]
+        },
+        "tensor": "m2_grouped"
+      },
+      {
+        "cut_ranks": {
+          "1": 2,
+          "10": 2,
+          "11": 2,
+          "12": 2,
+          "13": 2,
+          "14": 2,
+          "2": 2,
+          "3": 2,
+          "4": 2,
+          "5": 2,
+          "6": 2,
+          "7": 2,
+          "8": 2,
+          "9": 2
+        },
+        "dims": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "double_star": {
+          "all_bonds_equal_induced_cut_ranks": true,
+          "exact_contraction": true,
+          "internal_bond_dim": 2,
+          "leaf_bond_dims": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "pair_cut_rank_01_23": 2
+        },
+        "num_nonzero_entries": 2,
+        "path_checks": [
+          {
+            "bond_dims_equal_prefix_ranks": true,
+            "bonds": [
+              2,
+              2,
+              2
+            ],
+            "exact_contraction": true,
+            "order": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "prefix_ranks": [
+              2,
+              2,
+              2
+            ]
+          },
+          {
+            "bond_dims_equal_prefix_ranks": true,
+            "bonds": [
+              2,
+              2,
+              2
+            ],
+            "exact_contraction": true,
+            "order": [
+              3,
+              2,
+              1,
+              0
+            ],
+            "prefix_ranks": [
+              2,
+              2,
+              2
+            ]
+          }
+        ],
+        "star": {
+          "bond_dims": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "bond_dims_equal_single_party_ranks": true,
+          "exact_contraction": true,
+          "single_party_ranks": [
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        "tensor": "rep4_code_tensor"
+      },
+      {
+        "cut_ranks": {
+          "1": 2,
+          "10": 2,
+          "11": 2,
+          "12": 2,
+          "13": 2,
+          "14": 2,
+          "2": 2,
+          "3": 2,
+          "4": 2,
+          "5": 2,
+          "6": 2,
+          "7": 2,
+          "8": 2,
+          "9": 2
+        },
+        "dims": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "double_star": {
+          "all_bonds_equal_induced_cut_ranks": true,
+          "exact_contraction": true,
+          "internal_bond_dim": 2,
+          "leaf_bond_dims": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "pair_cut_rank_01_23": 2
+        },
+        "num_nonzero_entries": 8,
+        "path_checks": [
+          {
+            "bond_dims_equal_prefix_ranks": true,
+            "bonds": [
+              2,
+              2,
+              2
+            ],
+            "exact_contraction": true,
+            "order": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "prefix_ranks": [
+              2,
+              2,
+              2
+            ]
+          },
+          {
+            "bond_dims_equal_prefix_ranks": true,
+            "bonds": [
+              2,
+              2,
+              2
+            ],
+            "exact_contraction": true,
+            "order": [
+              3,
+              2,
+              1,
+              0
+            ],
+            "prefix_ranks": [
+              2,
+              2,
+              2
+            ]
+          }
+        ],
+        "star": {
+          "bond_dims": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "bond_dims_equal_single_party_ranks": true,
+          "exact_contraction": true,
+          "single_party_ranks": [
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        "tensor": "even4_code_tensor"
+      },
+      {
+        "cut_ranks": {
+          "1": 2,
+          "10": 3,
+          "11": 2,
+          "12": 3,
+          "13": 2,
+          "14": 2,
+          "2": 2,
+          "3": 3,
+          "4": 2,
+          "5": 3,
+          "6": 3,
+          "7": 2,
+          "8": 2,
+          "9": 3
+        },
+        "dims": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "double_star": {
+          "all_bonds_equal_induced_cut_ranks": true,
+          "exact_contraction": true,
+          "internal_bond_dim": 3,
+          "leaf_bond_dims": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "pair_cut_rank_01_23": 3
+        },
+        "num_nonzero_entries": 10,
+        "path_checks": [
+          {
+            "bond_dims_equal_prefix_ranks": true,
+            "bonds": [
+              2,
+              3,
+              2
+            ],
+            "exact_contraction": true,
+            "order": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "prefix_ranks": [
+              2,
+              3,
+              2
+            ]
+          },
+          {
+            "bond_dims_equal_prefix_ranks": true,
+            "bonds": [
+              2,
+              3,
+              2
+            ],
+            "exact_contraction": true,
+            "order": [
+              3,
+              2,
+              1,
+              0
+            ],
+            "prefix_ranks": [
+              2,
+              3,
+              2
+            ]
+          }
+        ],
+        "star": {
+          "bond_dims": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "bond_dims_equal_single_party_ranks": true,
+          "exact_contraction": true,
+          "single_party_ranks": [
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        "tensor": "rand4_a"
+      },
+      {
+        "cut_ranks": {
+          "1": 2,
+          "10": 4,
+          "11": 2,
+          "12": 3,
+          "13": 2,
+          "14": 2,
+          "2": 2,
+          "3": 3,
+          "4": 2,
+          "5": 4,
+          "6": 4,
+          "7": 2,
+          "8": 2,
+          "9": 4
+        },
+        "dims": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "double_star": {
+          "all_bonds_equal_induced_cut_ranks": true,
+          "exact_contraction": true,
+          "internal_bond_dim": 3,
+          "leaf_bond_dims": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "pair_cut_rank_01_23": 3
+        },
+        "num_nonzero_entries": 9,
+        "path_checks": [
+          {
+            "bond_dims_equal_prefix_ranks": true,
+            "bonds": [
+              2,
+              3,
+              2
+            ],
+            "exact_contraction": true,
+            "order": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "prefix_ranks": [
+              2,
+              3,
+              2
+            ]
+          },
+          {
+            "bond_dims_equal_prefix_ranks": true,
+            "bonds": [
+              2,
+              3,
+              2
+            ],
+            "exact_contraction": true,
+            "order": [
+              3,
+              2,
+              1,
+              0
+            ],
+            "prefix_ranks": [
+              2,
+              3,
+              2
+            ]
+          }
+        ],
+        "star": {
+          "bond_dims": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "bond_dims_equal_single_party_ranks": true,
+          "exact_contraction": true,
+          "single_party_ranks": [
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        "tensor": "rand4_b"
+      },
+      {
+        "cut_ranks": {
+          "1": 2,
+          "10": 4,
+          "11": 4,
+          "12": 4,
+          "13": 8,
+          "14": 8,
+          "15": 4,
+          "16": 2,
+          "17": 4,
+          "18": 4,
+          "19": 8,
+          "2": 2,
+          "20": 4,
+          "21": 4,
+          "22": 8,
+          "23": 4,
+          "24": 4,
+          "25": 4,
+          "26": 8,
+          "27": 4,
+          "28": 8,
+          "29": 4,
+          "3": 4,
+          "30": 4,
+          "31": 2,
+          "32": 2,
+          "33": 4,
+          "34": 4,
+          "35": 8,
+          "36": 4,
+          "37": 8,
+          "38": 4,
+          "39": 4,
+          "4": 2,
+          "40": 4,
+          "41": 8,
+          "42": 4,
+          "43": 4,
+          "44": 8,
+          "45": 4,
+          "46": 4,
+          "47": 2,
+          "48": 4,
+          "49": 8,
+          "5": 4,
+          "50": 8,
+          "51": 4,
+          "52": 4,
+          "53": 4,
+          "54": 4,
+          "55": 2,
+          "56": 4,
+          "57": 4,
+          "58": 4,
+          "59": 2,
+          "6": 4,
+          "60": 4,
+          "61": 2,
+          "62": 2,
+          "7": 4,
+          "8": 2,
+          "9": 4
+        },
+        "dims": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "double_star": null,
+        "num_nonzero_entries": 8,
+        "path_checks": [
+          {
+            "bond_dims_equal_prefix_ranks": true,
+            "bonds": [
+              2,
+              4,
+              4,
+              4,
+              2
+            ],
+            "exact_contraction": true,
+            "order": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "prefix_ranks": [
+              2,
+              4,
+              4,
+              4,
+              2
+            ]
+          },
+          {
+            "bond_dims_equal_prefix_ranks": true,
+            "bonds": [
+              2,
+              4,
+              4,
+              4,
+              2
+            ],
+            "exact_contraction": true,
+            "order": [
+              5,
+              4,
+              3,
+              2,
+              1,
+              0
+            ],
+            "prefix_ranks": [
+              2,
+              4,
+              4,
+              4,
+              2
+            ]
+          }
+        ],
+        "star": {
+          "bond_dims": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "bond_dims_equal_single_party_ranks": true,
+          "exact_contraction": true,
+          "single_party_ranks": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        "tensor": "code6_a"
+      }
+    ],
+    "star_certificates_ok": 9,
+    "tensors": 9,
+    "theorem_double_star": "for the double-star geometry, minimal exact bond dims equal the induced cut ranks (leaves: rank_i; internal edge: rank_{01|23}), simultaneously attained",
+    "theorem_path": "for a fixed party order pi, minimal exact MPS bond dims equal the prefix flattening ranks rank(T_{pi(1..k)}), simultaneously attained",
+    "theorem_star": "for the star geometry, minimal exact bond dims equal the single-party flattening ranks rank_i(T), simultaneously attained"
+  },
+  "geometry_gap": {
+    "cases": [
+      {
+        "cheaper_geometry": "star",
+        "cut_rank_profile_bits": {
+          "1": 1,
+          "10": 2,
+          "11": 2,
+          "12": 2,
+          "13": 3,
+          "14": 3,
+          "15": 2,
+          "16": 1,
+          "17": 2,
+          "18": 2,
+          "19": 3,
+          "2": 1,
+          "20": 2,
+          "21": 2,
+          "22": 3,
+          "23": 2,
+          "24": 2,
+          "25": 2,
+          "26": 3,
+          "27": 2,
+          "28": 3,
+          "29": 2,
+          "3": 2,
+          "30": 2,
+          "31": 1,
+          "32": 1,
+          "33": 2,
+          "34": 2,
+          "35": 3,
+          "36": 2,
+          "37": 3,
+          "38": 2,
+          "39": 2,
+          "4": 1,
+          "40": 2,
+          "41": 3,
+          "42": 2,
+          "43": 2,
+          "44": 3,
+          "45": 2,
+          "46": 2,
+          "47": 1,
+          "48": 2,
+          "49": 3,
+          "5": 2,
+          "50": 3,
+          "51": 2,
+          "52": 2,
+          "53": 2,
+          "54": 2,
+          "55": 1,
+          "56": 2,
+          "57": 2,
+          "58": 2,
+          "59": 1,
+          "6": 2,
+          "60": 2,
+          "61": 1,
+          "62": 1,
+          "7": 2,
+          "8": 1,
+          "9": 2
+        },
+        "exact_min_max_bond_exponent_over_all_path_layouts": 2,
+        "exact_min_max_bond_exponent_star": 1,
+        "exact_path_memory_cost_bits": 8,
+        "exact_path_optimal_order": [
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "exact_star_cost_bits": 6,
+        "field": "Q",
+        "gap_bits": 2,
+        "lambda_max_over_all_cuts": 3,
+        "n_parties": 6,
+        "path_layout_optimisation_beats_max_cut_bound": true,
+        "tensor": "code6_a"
+      },
+      {
+        "cheaper_geometry": "path",
+        "cut_rank_profile_bits": {
+          "1": 1,
+          "10": 1,
+          "11": 1,
+          "12": 1,
+          "13": 1,
+          "14": 1,
+          "15": 1,
+          "16": 1,
+          "17": 1,
+          "18": 1,
+          "19": 1,
+          "2": 1,
+          "20": 1,
+          "21": 1,
+          "22": 1,
+          "23": 1,
+          "24": 1,
+          "25": 1,
+          "26": 1,
+          "27": 1,
+          "28": 1,
+          "29": 1,
+          "3": 1,
+          "30": 1,
+          "31": 1,
+          "32": 1,
+          "33": 1,
+          "34": 1,
+          "35": 1,
+          "36": 1,
+          "37": 1,
+          "38": 1,
+          "39": 1,
+          "4": 1,
+          "40": 1,
+          "41": 1,
+          "42": 1,
+          "43": 1,
+          "44": 1,
+          "45": 1,
+          "46": 1,
+          "47": 1,
+          "48": 1,
+          "49": 1,
+          "5": 1,
+          "50": 1,
+          "51": 1,
+          "52": 1,
+          "53": 1,
+          "54": 1,
+          "55": 1,
+          "56": 1,
+          "57": 1,
+          "58": 1,
+          "59": 1,
+          "6": 1,
+          "60": 1,
+          "61": 1,
+          "62": 1,
+          "7": 1,
+          "8": 1,
+          "9": 1
+        },
+        "exact_min_max_bond_exponent_over_all_path_layouts": 1,
+        "exact_min_max_bond_exponent_star": 1,
+        "exact_path_memory_cost_bits": 5,
+        "exact_path_optimal_order": [
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "exact_star_cost_bits": 6,
+        "field": "Q",
+        "gap_bits": 1,
+        "lambda_max_over_all_cuts": 1,
+        "n_parties": 6,
+        "path_layout_optimisation_beats_max_cut_bound": false,
+        "tensor": "rep6"
+      },
+      {
+        "cheaper_geometry": "path",
+        "cut_rank_profile_bits": {
+          "1": 2,
+          "2": 2,
+          "3": 2,
+          "4": 2,
+          "5": 2,
+          "6": 2,
+          "7": 0
+        },
+        "exact_path_memory_cost_bits": 4,
+        "exact_path_optimal_order": [
+          0,
+          1,
+          2
+        ],
+        "exact_star_cost_bits": 6,
+        "field": "Q",
+        "gap_bits": 2,
+        "n_parties": 3,
+        "tensor": "delta4"
+      },
+      {
+        "cheaper_geometry": "path",
+        "cut_rank_profile_bits": {
+          "1": 2,
+          "2": 2,
+          "3": 2,
+          "4": 2,
+          "5": 2,
+          "6": 2,
+          "7": 0
+        },
+        "exact_path_memory_cost_bits": 4,
+        "exact_path_optimal_order": [
+          0,
+          1,
+          2
+        ],
+        "exact_star_cost_bits": 6,
+        "field": "Q",
+        "gap_bits": 2,
+        "n_parties": 3,
+        "tensor": "m2_grouped"
+      }
+    ],
+    "field": "Q",
+    "finding": "geometry matters in two independent ways: (a) total cost: for code6_a the branching star geometry is exactly 2 bond bits cheaper than every 1D chain ordering (6 vs 8), while for rep6 (GHZ_6) and for Delta_4/M_2 every 1D chain is cheaper than the star; (b) max bond: optimising the party placement on a 1D chain reduces the required max-bond exponent strictly below the max-over-all-cuts bound (code6_a: 2 bits attained vs lambda_max = 3 bits), refuting the naive expectation that the layout optimisation is trivial",
+    "theorem": "for a fixed party order the exact minimal exact-MPS bond dims are the prefix flattening ranks (path theorem) and the exact star bond dims are the single-party flattening ranks (star theorem); both are therefore functions of the labeled rank profile, but the ranking of geometries depends on the tensor"
+  },
+  "identification_table": {
+    "rows": [
+      {
+        "determined_by_B": true,
+        "evidence": "rank_A(T) = number of nonzero eigenvalues of rho_A(T), read off B(T)",
+        "resource": "all labeled flattening ranks rank_A(T)"
+      },
+      {
+        "determined_by_B": true,
+        "evidence": "path theorem: bond_k = rank(T_{prefix_k}); certified in section_exact_geometries",
+        "resource": "exact bond dims of a fixed-order 1D chain (MPS)"
+      },
+      {
+        "determined_by_B": true,
+        "evidence": "star theorem: bond_i = rank_i(T); certified in section_exact_geometries",
+        "resource": "exact bond dims of the star geometry"
+      },
+      {
+        "determined_by_B": true,
+        "evidence": "double-star theorem: leaf bonds rank_i, internal bond rank_{01|23}; certified in section_exact_geometries",
+        "resource": "exact bond dims of the double-star geometry (4 parties)"
+      },
+      {
+        "determined_by_B": true,
+        "evidence": "function of the labeled rank profile; exact subset DP in section_matroid_catalogue",
+        "resource": "minimal 1D chain memory cost min_pi sum_k log_2 rank(prefix_k)"
+      },
+      {
+        "determined_by_B": true,
+        "evidence": "function of the labeled rank profile; exhaustive permutation search for n <= 6; strictly below max_A log_2 rank_A for code6_a (2 vs 3)",
+        "resource": "minimal max-bond exponent over all 1D layouts min_pi max_k log_2 rank(prefix_k)"
+      },
+      {
+        "determined_by_B": true,
+        "evidence": "LP data are the ranks rank_{A(S)}; exact simplex in section_cut_lp",
+        "resource": "cut-LP lower bounds for a declared layout (total bond bits, max bond)"
+      },
+      {
+        "determined_by_B": true,
+        "evidence": "exact cost = ceil(log_2 Schmidt rank) (section_communication_costs)",
+        "resource": "two-party one-way exact state-preparation cost"
+      },
+      {
+        "determined_by_B": false,
+        "evidence": "Delta_4 (R = 4) vs M_2 (R >= 5) have identical complete labeled spectra; section_isospectral_resource",
+        "resource": "tensor rank R(T) (number of product terms)"
+      },
+      {
+        "determined_by_B": false,
+        "evidence": "2 bits (Delta_4) vs 3 bits (M_2) with identical B(T); cut-derived bound 2 bits for both",
+        "resource": "bus / broadcast communication cost ceil(log_2 R(T))"
+      },
+      {
+        "determined_by_B": false,
+        "evidence": "M_2 <= Delta_4 fails (R(M_2) >= 5 > 4 = R(Delta_4)) while B(M_2) = B(Delta_4)",
+        "resource": "restriction order (which tensor is a restriction of which)"
+      },
+      {
+        "determined_by_B": "open",
+        "evidence": "the cut-LP gives a certified lower bound; no achievability theorem for cyclic interaction graphs is proved here",
+        "resource": "exact minimal cost on a cyclic / 2D grid layout"
+      },
+      {
+        "determined_by_B": "open",
+        "evidence": "only the range-depth lower bound tau >= ceil(log_q rank / (2R)) is proved (section_circuit_range_depth)",
+        "resource": "exact minimal circuit depth for a declared gate set"
+      }
+    ],
+    "theorem_determinacy": "every cost invariant that is a function of the labeled flattening-rank profile is determined by B(T); tensor rank, bus cost and the restriction order are not"
+  },
+  "isospectral_resource_separation": {
+    "bus_cost_bits": {
+      "delta4": 2,
+      "m2": 3
+    },
+    "cut_bound_bits": {
+      "delta4": 2,
+      "m2": 2
+    },
+    "cut_ranks_delta4": {
+      "1": 4,
+      "2": 4,
+      "3": 4,
+      "4": 4,
+      "5": 4,
+      "6": 4
+    },
+    "cut_ranks_m2": {
+      "1": 4,
+      "2": 4,
+      "3": 4,
+      "4": 4,
+      "5": 4,
+      "6": 4
+    },
+    "field": "Q",
+    "identical_complete_labelled_spectra": true,
+    "identical_cut_ranks": true,
+    "resource_separation": {
+      "bus_broadcast_cost_bits": "2 vs 3",
+      "cut_derived_bounds_identical": true,
+      "restriction_order": "M_2 <= Delta_4 fails (rank monotonicity with R(M_2) >= 5 > 4 = R(Delta_4))",
+      "tensor_rank": "4 vs >=5"
+    },
+    "slice_space_m2_party0": {
+      "argument": "every slice is P diag(c, c) P^T with c in Q^{2x2}, so rank(slice) = 2 rank(c) is even and no nonzero rank-one element exists in the 4-dimensional slice space; if T = sum_{a<=R} u_a (x) v_a (x) w_a then S_0(T) is spanned by R rank-one matrices, so R >= dim S_0(T) + 1 = 5",
+      "block_structure_verified": true,
+      "dim_slice_space": 4,
+      "no_rank_one_element": true,
+      "nonzero_entries_in_general_element": 8,
+      "slice_ranks": [
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    "spectra_delta4": {
+      "1": {
+        "flat": true,
+        "full_multiplicity": 4,
+        "nonzero_eigenvalues_sorted": [
+          "1/4",
+          "1/4",
+          "1/4",
+          "1/4"
+        ],
+        "rank": 4,
+        "sum": "1",
+        "zero_eigenvalues": 0
+      },
+      "2": {
+        "flat": true,
+        "full_multiplicity": 4,
+        "nonzero_eigenvalues_sorted": [
+          "1/4",
+          "1/4",
+          "1/4",
+          "1/4"
+        ],
+        "rank": 4,
+        "sum": "1",
+        "zero_eigenvalues": 0
+      },
+      "3": {
+        "flat": true,
+        "full_multiplicity": 16,
+        "nonzero_eigenvalues_sorted": [
+          "1/4",
+          "1/4",
+          "1/4",
+          "1/4"
+        ],
+        "rank": 4,
+        "sum": "1",
+        "zero_eigenvalues": 12
+      },
+      "4": {
+        "flat": true,
+        "full_multiplicity": 4,
+        "nonzero_eigenvalues_sorted": [
+          "1/4",
+          "1/4",
+          "1/4",
+          "1/4"
+        ],
+        "rank": 4,
+        "sum": "1",
+        "zero_eigenvalues": 0
+      },
+      "5": {
+        "flat": true,
+        "full_multiplicity": 16,
+        "nonzero_eigenvalues_sorted": [
+          "1/4",
+          "1/4",
+          "1/4",
+          "1/4"
+        ],
+        "rank": 4,
+        "sum": "1",
+        "zero_eigenvalues": 12
+      },
+      "6": {
+        "flat": true,
+        "full_multiplicity": 16,
+        "nonzero_eigenvalues_sorted": [
+          "1/4",
+          "1/4",
+          "1/4",
+          "1/4"
+        ],
+        "rank": 4,
+        "sum": "1",
+        "zero_eigenvalues": 12
+      }
+    },
+    "spectra_m2": {
+      "1": {
+        "flat": true,
+        "full_multiplicity": 4,
+        "nonzero_eigenvalues_sorted": [
+          "1/4",
+          "1/4",
+          "1/4",
+          "1/4"
+        ],
+        "rank": 4,
+        "sum": "1",
+        "zero_eigenvalues": 0
+      },
+      "2": {
+        "flat": true,
+        "full_multiplicity": 4,
+        "nonzero_eigenvalues_sorted": [
+          "1/4",
+          "1/4",
+          "1/4",
+          "1/4"
+        ],
+        "rank": 4,
+        "sum": "1",
+        "zero_eigenvalues": 0
+      },
+      "3": {
+        "flat": true,
+        "full_multiplicity": 16,
+        "nonzero_eigenvalues_sorted": [
+          "1/4",
+          "1/4",
+          "1/4",
+          "1/4"
+        ],
+        "rank": 4,
+        "sum": "1",
+        "zero_eigenvalues": 12
+      },
+      "4": {
+        "flat": true,
+        "full_multiplicity": 4,
+        "nonzero_eigenvalues_sorted": [
+          "1/4",
+          "1/4",
+          "1/4",
+          "1/4"
+        ],
+        "rank": 4,
+        "sum": "1",
+        "zero_eigenvalues": 0
+      },
+      "5": {
+        "flat": true,
+        "full_multiplicity": 16,
+        "nonzero_eigenvalues_sorted": [
+          "1/4",
+          "1/4",
+          "1/4",
+          "1/4"
+        ],
+        "rank": 4,
+        "sum": "1",
+        "zero_eigenvalues": 12
+      },
+      "6": {
+        "flat": true,
+        "full_multiplicity": 16,
+        "nonzero_eigenvalues_sorted": [
+          "1/4",
+          "1/4",
+          "1/4",
+          "1/4"
+        ],
+        "rank": 4,
+        "sum": "1",
+        "zero_eigenvalues": 12
+      }
+    },
+    "spectra_sources": {
+      "delta4": {
+        "1": "rho_A diagonal",
+        "2": "rho_A diagonal",
+        "3": "rho_A diagonal",
+        "4": "rho_A diagonal",
+        "5": "rho_A diagonal",
+        "6": "rho_A diagonal"
+      },
+      "m2": {
+        "1": "rho_A diagonal",
+        "2": "rho_A diagonal",
+        "3": "rho_A^c diagonal (pure-state Schmidt symmetry)",
+        "4": "rho_A diagonal",
+        "5": "rho_A^c diagonal (pure-state Schmidt symmetry)",
+        "6": "rho_A^c diagonal (pure-state Schmidt symmetry)"
+      }
+    },
+    "tensor_rank_delta4": {
+      "lower": "flattening rank 4",
+      "upper": "4 product terms i=0..3",
+      "value": 4
+    },
+    "tensor_rank_m2": {
+      "citation": "Winograd 7-multiplication algorithm (upper); classical rank 7 for 2x2 matrix multiplication; our self-contained bound R >= 5 suffices for ceil(log_2 R) = 3",
+      "classical_exact_value": 7,
+      "lower": 5
+    },
+    "theorem": "B(Delta_4) = B(M_2) exactly (identical complete labeled bipartition spectra) while R(Delta_4) = 4 < 5 <= R(M_2) and M_2 is not a restriction of Delta_4"
+  },
+  "lane": "round17_inverse",
+  "matroid_catalogue": {
+    "chain_memory_note": "the optimal 1D chain memory cost min_pi sum_k lambda(prefix_k) is layout dependent and computed exactly by subset DP (verified against exhaustive permutations for n <= 6)",
+    "identity_checks": 432,
+    "identity_violations": 0,
+    "max_bond_layout_optimisation": "the naive identity min_pi max_k lambda(prefix_k) = max_U lambda(U) is FALSE (refuted here): placing an argmax set first only shows min <= max_U lambda, and it can be strict. For code6_a max_U lambda = 3 while the natural ordering has every prefix value <= 2, so the minimal max-bond exponent over 1D layouts is 2 < 3 (achieved exactly by the canonical MPS of that ordering, Theorem 3)",
+    "rows": [
+      {
+        "chain_memory_dp_verified": true,
+        "chain_memory_min_total_bond_bits": 3,
+        "chain_memory_optimal_order": [
+          3,
+          2,
+          1,
+          0
+        ],
+        "code": "rep4",
+        "code_tensor_rank_Q_equals_2_lambda": true,
+        "dimension_GF2": 1,
+        "generators": [
+          "0b1111"
+        ],
+        "lambda": {
+          "1": 1,
+          "10": 1,
+          "11": 1,
+          "12": 1,
+          "13": 1,
+          "14": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1,
+          "6": 1,
+          "7": 1,
+          "8": 1,
+          "9": 1
+        },
+        "lambda_max": 1,
+        "layout_optimisation_strictly_beats_max_cut_bound": false,
+        "min_over_orderings_of_max_prefix_lambda": 1,
+        "minimum_distance_if_computed": 4,
+        "n": 4
+      },
+      {
+        "chain_memory_dp_verified": true,
+        "chain_memory_min_total_bond_bits": 3,
+        "chain_memory_optimal_order": [
+          3,
+          2,
+          1,
+          0
+        ],
+        "code": "even4",
+        "code_tensor_rank_Q_equals_2_lambda": true,
+        "dimension_GF2": 3,
+        "generators": [
+          "0b1100",
+          "0b1010",
+          "0b1001"
+        ],
+        "lambda": {
+          "1": 1,
+          "10": 1,
+          "11": 1,
+          "12": 1,
+          "13": 1,
+          "14": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1,
+          "6": 1,
+          "7": 1,
+          "8": 1,
+          "9": 1
+        },
+        "lambda_max": 1,
+        "layout_optimisation_strictly_beats_max_cut_bound": false,
+        "min_over_orderings_of_max_prefix_lambda": 1,
+        "minimum_distance_if_computed": 2,
+        "n": 4
+      },
+      {
+        "chain_memory_dp_verified": true,
+        "chain_memory_min_total_bond_bits": 2,
+        "chain_memory_optimal_order": [
+          3,
+          2,
+          1,
+          0
+        ],
+        "code": "span_1100_1010",
+        "code_tensor_rank_Q_equals_2_lambda": true,
+        "dimension_GF2": 2,
+        "generators": [
+          "0b1100",
+          "0b1010"
+        ],
+        "lambda": {
+          "1": 0,
+          "10": 1,
+          "11": 1,
+          "12": 1,
+          "13": 1,
+          "14": 0,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1,
+          "6": 1,
+          "7": 1,
+          "8": 1,
+          "9": 1
+        },
+        "lambda_max": 1,
+        "layout_optimisation_strictly_beats_max_cut_bound": false,
+        "min_over_orderings_of_max_prefix_lambda": 1,
+        "minimum_distance_if_computed": 2,
+        "n": 4
+      },
+      {
+        "chain_memory_dp_verified": true,
+        "chain_memory_min_total_bond_bits": 3,
+        "chain_memory_optimal_order": [
+          3,
+          2,
+          1,
+          0
+        ],
+        "code": "cycle_edge_code4",
+        "code_tensor_rank_Q_equals_2_lambda": true,
+        "dimension_GF2": 3,
+        "generators": [
+          "0b1100",
+          "0b110",
+          "0b11"
+        ],
+        "lambda": {
+          "1": 1,
+          "10": 1,
+          "11": 1,
+          "12": 1,
+          "13": 1,
+          "14": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1,
+          "6": 1,
+          "7": 1,
+          "8": 1,
+          "9": 1
+        },
+        "lambda_max": 1,
+        "layout_optimisation_strictly_beats_max_cut_bound": false,
+        "min_over_orderings_of_max_prefix_lambda": 1,
+        "minimum_distance_if_computed": 2,
+        "n": 4
+      },
+      {
+        "chain_memory_dp_verified": true,
+        "chain_memory_min_total_bond_bits": 5,
+        "chain_memory_optimal_order": [
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "code": "rep6",
+        "code_tensor_rank_Q_equals_2_lambda": true,
+        "dimension_GF2": 1,
+        "generators": [
+          "0b111111"
+        ],
+        "lambda": {
+          "1": 1,
+          "10": 1,
+          "11": 1,
+          "12": 1,
+          "13": 1,
+          "14": 1,
+          "15": 1,
+          "16": 1,
+          "17": 1,
+          "18": 1,
+          "19": 1,
+          "2": 1,
+          "20": 1,
+          "21": 1,
+          "22": 1,
+          "23": 1,
+          "24": 1,
+          "25": 1,
+          "26": 1,
+          "27": 1,
+          "28": 1,
+          "29": 1,
+          "3": 1,
+          "30": 1,
+          "31": 1,
+          "32": 1,
+          "33": 1,
+          "34": 1,
+          "35": 1,
+          "36": 1,
+          "37": 1,
+          "38": 1,
+          "39": 1,
+          "4": 1,
+          "40": 1,
+          "41": 1,
+          "42": 1,
+          "43": 1,
+          "44": 1,
+          "45": 1,
+          "46": 1,
+          "47": 1,
+          "48": 1,
+          "49": 1,
+          "5": 1,
+          "50": 1,
+          "51": 1,
+          "52": 1,
+          "53": 1,
+          "54": 1,
+          "55": 1,
+          "56": 1,
+          "57": 1,
+          "58": 1,
+          "59": 1,
+          "6": 1,
+          "60": 1,
+          "61": 1,
+          "62": 1,
+          "7": 1,
+          "8": 1,
+          "9": 1
+        },
+        "lambda_max": 1,
+        "layout_optimisation_strictly_beats_max_cut_bound": false,
+        "min_over_orderings_of_max_prefix_lambda": 1,
+        "minimum_distance_if_computed": 6,
+        "n": 6
+      },
+      {
+        "chain_memory_dp_verified": true,
+        "chain_memory_min_total_bond_bits": 8,
+        "chain_memory_optimal_order": [
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "code": "code6_a",
+        "code_tensor_rank_Q_equals_2_lambda": true,
+        "dimension_GF2": 3,
+        "generators": [
+          "0b111000",
+          "0b100110",
+          "0b10101"
+        ],
+        "lambda": {
+          "1": 1,
+          "10": 2,
+          "11": 2,
+          "12": 2,
+          "13": 3,
+          "14": 3,
+          "15": 2,
+          "16": 1,
+          "17": 2,
+          "18": 2,
+          "19": 3,
+          "2": 1,
+          "20": 2,
+          "21": 2,
+          "22": 3,
+          "23": 2,
+          "24": 2,
+          "25": 2,
+          "26": 3,
+          "27": 2,
+          "28": 3,
+          "29": 2,
+          "3": 2,
+          "30": 2,
+          "31": 1,
+          "32": 1,
+          "33": 2,
+          "34": 2,
+          "35": 3,
+          "36": 2,
+          "37": 3,
+          "38": 2,
+          "39": 2,
+          "4": 1,
+          "40": 2,
+          "41": 3,
+          "42": 2,
+          "43": 2,
+          "44": 3,
+          "45": 2,
+          "46": 2,
+          "47": 1,
+          "48": 2,
+          "49": 3,
+          "5": 2,
+          "50": 3,
+          "51": 2,
+          "52": 2,
+          "53": 2,
+          "54": 2,
+          "55": 1,
+          "56": 2,
+          "57": 2,
+          "58": 2,
+          "59": 1,
+          "6": 2,
+          "60": 2,
+          "61": 1,
+          "62": 1,
+          "7": 2,
+          "8": 1,
+          "9": 2
+        },
+        "lambda_max": 3,
+        "layout_optimisation_strictly_beats_max_cut_bound": true,
+        "min_over_orderings_of_max_prefix_lambda": 2,
+        "minimum_distance_if_computed": 3,
+        "n": 6
+      },
+      {
+        "chain_memory_dp_verified": true,
+        "chain_memory_min_total_bond_bits": 11,
+        "chain_memory_optimal_order": [
+          6,
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "code": "hamming74_parity_check_code",
+        "code_tensor_rank_Q_equals_2_lambda": true,
+        "dimension_GF2": 4,
+        "generators": [
+          "0b1100001",
+          "0b1010010",
+          "0b110100",
+          "0b1111000"
+        ],
+        "lambda": {
+          "1": 1,
+          "10": 2,
+          "100": 3,
+          "101": 3,
+          "102": 2,
+          "103": 2,
+          "104": 3,
+          "105": 3,
+          "106": 3,
+          "107": 2,
+          "108": 3,
+          "109": 2,
+          "11": 3,
+          "110": 2,
+          "111": 1,
+          "112": 3,
+          "113": 3,
+          "114": 3,
+          "115": 2,
+          "116": 3,
+          "117": 2,
+          "118": 2,
+          "119": 1,
+          "12": 2,
+          "120": 2,
+          "121": 2,
+          "122": 2,
+          "123": 1,
+          "124": 2,
+          "125": 1,
+          "126": 1,
+          "13": 3,
+          "14": 3,
+          "15": 3,
+          "16": 1,
+          "17": 2,
+          "18": 2,
+          "19": 3,
+          "2": 1,
+          "20": 2,
+          "21": 3,
+          "22": 3,
+          "23": 3,
+          "24": 2,
+          "25": 2,
+          "26": 3,
+          "27": 3,
+          "28": 3,
+          "29": 3,
+          "3": 2,
+          "30": 2,
+          "31": 2,
+          "32": 1,
+          "33": 2,
+          "34": 2,
+          "35": 3,
+          "36": 2,
+          "37": 3,
+          "38": 3,
+          "39": 3,
+          "4": 1,
+          "40": 2,
+          "41": 3,
+          "42": 2,
+          "43": 3,
+          "44": 3,
+          "45": 2,
+          "46": 3,
+          "47": 2,
+          "48": 2,
+          "49": 3,
+          "5": 2,
+          "50": 3,
+          "51": 2,
+          "52": 2,
+          "53": 3,
+          "54": 3,
+          "55": 2,
+          "56": 3,
+          "57": 3,
+          "58": 3,
+          "59": 2,
+          "6": 2,
+          "60": 3,
+          "61": 2,
+          "62": 2,
+          "63": 1,
+          "64": 1,
+          "65": 2,
+          "66": 2,
+          "67": 3,
+          "68": 2,
+          "69": 3,
+          "7": 2,
+          "70": 3,
+          "71": 3,
+          "72": 2,
+          "73": 3,
+          "74": 3,
+          "75": 2,
+          "76": 2,
+          "77": 3,
+          "78": 3,
+          "79": 2,
+          "8": 1,
+          "80": 2,
+          "81": 3,
+          "82": 2,
+          "83": 3,
+          "84": 3,
+          "85": 2,
+          "86": 3,
+          "87": 2,
+          "88": 3,
+          "89": 3,
+          "9": 2,
+          "90": 3,
+          "91": 2,
+          "92": 3,
+          "93": 2,
+          "94": 2,
+          "95": 1,
+          "96": 2,
+          "97": 2,
+          "98": 3,
+          "99": 3
+        },
+        "lambda_max": 3,
+        "layout_optimisation_strictly_beats_max_cut_bound": false,
+        "min_over_orderings_of_max_prefix_lambda": null,
+        "minimum_distance_if_computed": 3,
+        "n": 7
+      },
+      {
+        "chain_memory_dp_verified": true,
+        "chain_memory_min_total_bond_bits": 11,
+        "chain_memory_optimal_order": [
+          6,
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "code": "simplex73_parity_check_rows",
+        "code_tensor_rank_Q_equals_2_lambda": true,
+        "dimension_GF2": 3,
+        "generators": [
+          "0b1010101",
+          "0b1100110",
+          "0b1111000"
+        ],
+        "lambda": {
+          "1": 1,
+          "10": 2,
+          "100": 3,
+          "101": 3,
+          "102": 2,
+          "103": 2,
+          "104": 3,
+          "105": 3,
+          "106": 3,
+          "107": 2,
+          "108": 3,
+          "109": 2,
+          "11": 3,
+          "110": 2,
+          "111": 1,
+          "112": 3,
+          "113": 3,
+          "114": 3,
+          "115": 2,
+          "116": 3,
+          "117": 2,
+          "118": 2,
+          "119": 1,
+          "12": 2,
+          "120": 2,
+          "121": 2,
+          "122": 2,
+          "123": 1,
+          "124": 2,
+          "125": 1,
+          "126": 1,
+          "13": 3,
+          "14": 3,
+          "15": 3,
+          "16": 1,
+          "17": 2,
+          "18": 2,
+          "19": 3,
+          "2": 1,
+          "20": 2,
+          "21": 3,
+          "22": 3,
+          "23": 3,
+          "24": 2,
+          "25": 2,
+          "26": 3,
+          "27": 3,
+          "28": 3,
+          "29": 3,
+          "3": 2,
+          "30": 2,
+          "31": 2,
+          "32": 1,
+          "33": 2,
+          "34": 2,
+          "35": 3,
+          "36": 2,
+          "37": 3,
+          "38": 3,
+          "39": 3,
+          "4": 1,
+          "40": 2,
+          "41": 3,
+          "42": 2,
+          "43": 3,
+          "44": 3,
+          "45": 2,
+          "46": 3,
+          "47": 2,
+          "48": 2,
+          "49": 3,
+          "5": 2,
+          "50": 3,
+          "51": 2,
+          "52": 2,
+          "53": 3,
+          "54": 3,
+          "55": 2,
+          "56": 3,
+          "57": 3,
+          "58": 3,
+          "59": 2,
+          "6": 2,
+          "60": 3,
+          "61": 2,
+          "62": 2,
+          "63": 1,
+          "64": 1,
+          "65": 2,
+          "66": 2,
+          "67": 3,
+          "68": 2,
+          "69": 3,
+          "7": 2,
+          "70": 3,
+          "71": 3,
+          "72": 2,
+          "73": 3,
+          "74": 3,
+          "75": 2,
+          "76": 2,
+          "77": 3,
+          "78": 3,
+          "79": 2,
+          "8": 1,
+          "80": 2,
+          "81": 3,
+          "82": 2,
+          "83": 3,
+          "84": 3,
+          "85": 2,
+          "86": 3,
+          "87": 2,
+          "88": 3,
+          "89": 3,
+          "9": 2,
+          "90": 3,
+          "91": 2,
+          "92": 3,
+          "93": 2,
+          "94": 2,
+          "95": 1,
+          "96": 2,
+          "97": 2,
+          "98": 3,
+          "99": 3
+        },
+        "lambda_max": 3,
+        "layout_optimisation_strictly_beats_max_cut_bound": false,
+        "min_over_orderings_of_max_prefix_lambda": null,
+        "minimum_distance_if_computed": 4,
+        "n": 7
+      }
+    ],
+    "theorem": "for a binary linear code C <= GF(2)^n and support tensor T_C = sum_{x in C}|x> over Q, rank_U(T_C) = 2^{lambda_M(U)} exactly (Round-16 identity, re-certified here); hence the complete labeled cut-rank profile determines lambda_M and vice versa"
+  },
+  "network_cut_bound": {
+    "field": "Q",
+    "networks_tested": 64,
+    "per_shape": [
+      {
+        "cut_checks": 70,
+        "edge_dims": [
+          2,
+          2,
+          2
+        ],
+        "n_edges": 3,
+        "n_vertices": 4,
+        "networks": 8,
+        "party_dims": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "shape": "party_path_4",
+        "tight_cuts": 2,
+        "violations": 0
+      },
+      {
+        "cut_checks": 150,
+        "edge_dims": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "n_edges": 4,
+        "n_vertices": 5,
+        "networks": 8,
+        "party_dims": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "shape": "star_4",
+        "tight_cuts": 4,
+        "violations": 0
+      },
+      {
+        "cut_checks": 84,
+        "edge_dims": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "n_edges": 4,
+        "n_vertices": 4,
+        "networks": 8,
+        "party_dims": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "shape": "cycle_4",
+        "tight_cuts": 0,
+        "violations": 0
+      },
+      {
+        "cut_checks": 98,
+        "edge_dims": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "n_edges": 6,
+        "n_vertices": 4,
+        "networks": 8,
+        "party_dims": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "shape": "complete_4",
+        "tight_cuts": 0,
+        "violations": 0
+      },
+      {
+        "cut_checks": 62,
+        "edge_dims": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "n_edges": 5,
+        "n_vertices": 6,
+        "networks": 8,
+        "party_dims": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "shape": "double_star_4",
+        "tight_cuts": 0,
+        "violations": 0
+      },
+      {
+        "cut_checks": 48,
+        "edge_dims": [
+          3,
+          3,
+          3
+        ],
+        "n_edges": 3,
+        "n_vertices": 3,
+        "networks": 8,
+        "party_dims": [
+          2,
+          2,
+          2
+        ],
+        "shape": "triangle_edges_dim3",
+        "tight_cuts": 0,
+        "violations": 0
+      },
+      {
+        "cut_checks": 372,
+        "edge_dims": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "n_edges": 7,
+        "n_vertices": 6,
+        "networks": 8,
+        "party_dims": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "shape": "grid_2x3",
+        "tight_cuts": 0,
+        "violations": 0
+      },
+      {
+        "cut_checks": 248,
+        "edge_dims": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "n_edges": 6,
+        "n_vertices": 6,
+        "networks": 8,
+        "party_dims": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "shape": "ring_6",
+        "tight_cuts": 0,
+        "violations": 0
+      }
+    ],
+    "seed": 17170,
+    "shapes_tested": 8,
+    "theorem": "network cut bound: rank_{A(S)}(T) <= prod_{e in delta(S)} D_e for every vertex cut S",
+    "tight_cut_checks": 6,
+    "total_cut_checks": 1132,
+    "total_violations": 0
+  },
+  "obstructions_and_gaps": {
+    "open_gaps": [
+      "exact minimal cost on cyclic / 2D-grid interaction graphs (achievability of the cut-LP bound): no theorem; the LP bound is certified but not attained in general",
+      "general-n proof of tree achievability beyond stars, paths and the 4-party double star (cited canonical-form results for tree tensor networks; not reproved here)",
+      "whether cut-rank functions are submodular in the log normalisation in general (no counterexample in bounded scans, no proof)",
+      "whether an isospectral pair exists with equal tensor rank but different restriction order, or with a larger bus-cost gap",
+      "sharp per-gate capacity counting in the circuit model beyond the 2R per layer bound (exact constants for specific gate sets)",
+      "asymptotic versions (tensor powers, asymptotic rank/subrank) of the bus-cost separation: nothing asymptotic is claimed here"
+    ],
+    "proved_positive": [
+      "network cut bound rank_{A(S)}(T) <= prod_{e in delta(S)} D_e for every vertex cut (proof: contraction split over the cut bond indices)",
+      "exact path theorem: fixed-order minimal exact MPS bond dims equal the prefix flattening ranks (both bounds proved by iterated exact row-space factorization)",
+      "exact star theorem: minimal exact bond dims equal the single-party flattening ranks (intersection argument + dual functionals)",
+      "exact double-star theorem for 4 parties: leaf bonds rank_i, internal bond rank_{01|23}",
+      "cut-LP duality: exact rational lower bounds on total bond bits and max bond for any declared layout, certified with primal vertices and dual weights",
+      "bus model exact cost = ceil(log_2 R(T)); two-party exact one-way preparation cost = ceil(log_2 Schmidt rank)",
+      "inverse-resource non-identifiability: B(Delta_4) = B(M_2) with R(Delta_4) = 4 < 5 <= R(M_2), hence bus cost 2 vs 3 bits",
+      "geometry ranking: exact achievable costs differ across geometries for the same tensor (code6_a: star 6 < path 8 bond bits; rep6 and Delta_4/M_2: path cheaper)",
+      "range-depth trade-off tau >= ceil(log_q rank_A(T) / (2R)) in the declared 1D circuit model"
+    ],
+    "refutations_and_counterexamples": [
+      "the cut bound is not tight: W_3 has max_A rank_A = 2 but R(W_3) = 3 (bus cost 2 bits vs cut-derived 1 bit)",
+      "cut ranks (hence the complete labeled spectrum) do not determine the bus/broadcast cost or the restriction order (Delta_4 vs M_2)",
+      "submodularity in the rank normalisation f(empty)=f([n])=1 fails for general tensors (9 of 25 labeled GF(2) profiles at 4-party dim 2; 198 of 400 sampled Q tensors); every violation found has A cap B = empty or A cup B = [n]",
+      "refuted initial expectation: min_pi max_k lambda(prefix_k) = max_U lambda(U) is FALSE; for code6_a max_U lambda = 3 but the natural ordering has all prefix values <= 2, so the minimal max-bond exponent over 1D layouts is 2 < 3 (the layout optimisation is genuinely nontrivial, matching the NP-hardness of matroid pathwidth in the literature)"
+    ],
+    "scope_limitations": [
+      "static restriction obstruction is never identified with causal complexity: the only causal statements are inside the declared 1D circuit model and are proved by spacetime-cut counting",
+      "all finite enumerations are bounded certificates (n <= 7 codes, 4-party dim-2 GF(2) exhaustive, n=5 GF(2) sampled, small LP layouts); no asymptotic or unbounded statement follows from them",
+      "the cut-LP section is exact in integers only for tensors whose flattening ranks are exact powers of two; general-tensor relaxations are not certified",
+      "tensor rank is used only through exact self-contained bounds (R = 4 for Delta_4; R >= 5 for M_2); the classical value R(M_2) = 7 is cited, not reproved"
+    ]
+  },
+  "owner": "round17-inverse",
+  "provenance_sha256": {
+    "GOAL_SPEC.md": "37d9a209d346b6d64ed832bbb3c3bb1c8827317f0def51ba241a977526060e6e",
+    "LANE_BOARD_ROUND17.md": "1c61a54cc13a87ebb1e8c32376e66f98c324c146de7c36d89f211775fbf34726",
+    "ROUND17_BRIEF.md": "df99d23ff8e67a357ed7d24ca7b0b72fe82bd27413acdab2a8ac2fc8f508382f",
+    "experiments/round16_ca_lab/notes.md": "1eaac992e922878a694663952073a90a3d94123ad83098a0ad297ace07d297c4",
+    "experiments/round16_invariants/notes.md": "f437ced65067569f9dc9a2b296b32a80b52f69673b50b53fbdd079a8e5a2acc4",
+    "experiments/round16_inverse/notes.md": "447a8c6649d4b97120373db4ff8b3292d2ed8d3bdd53f86e5b24e7174a7adf81",
+    "experiments/round16_separations/notes.md": "a0f13abb0108e91e53bc6ee15928addd4ced77705c971c9dc4df539354aaedb5",
+    "report_round16.md": "0807e9ef6a4a55f2d514627dc3d9ccc8a7257b2bee51797268a31bc0423e841b",
+    "sources/round16_findings.md": "7bd2e621916492815775c58ff546dc47ee26edae38eedf3722278c96c8c9af96",
+    "sources/round16_sources.md": "35297d93007f2fc16d7ee6d48c417394a856c88137b8b61d4ef620dc8bbf5473"
+  },
+  "round": 17,
+  "submodularity_and_profiles": {
+    "field_Q_bounded_sample": {
+      "first_counterexample": {
+        "cut_ranks": {
+          "1": 2,
+          "2": 2,
+          "3": 4,
+          "4": 2,
+          "5": 4,
+          "6": 4,
+          "7": 2
+        },
+        "first_violating_pairs": [
+          {
+            "A": 1,
+            "B": 2,
+            "lhs": 4,
+            "rhs": 5
+          },
+          {
+            "A": 1,
+            "B": 4,
+            "lhs": 4,
+            "rhs": 5
+          },
+          {
+            "A": 1,
+            "B": 8,
+            "lhs": 4,
+            "rhs": 5
+          },
+          {
+            "A": 2,
+            "B": 1,
+            "lhs": 4,
+            "rhs": 5
+          }
+        ],
+        "support": [
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ]
+      },
+      "power_of_two_rank_tensors": 52,
+      "power_of_two_tensors_violating_submodularity_in_log_normalisation": 0,
+      "rank_normalisation_violations_only_at_trivial_pairs": true,
+      "sample_size": 400,
+      "tensors_with_submodularity_violation_rank_normalisation": 198
+    },
+    "field_gf2_exhaustive": {
+      "distinct_labelled_gf2_profiles": 25,
+      "first_counterexample": {
+        "first_violating_pairs": [
+          {
+            "A": 1,
+            "B": 4,
+            "lhs": 4,
+            "rhs": 5
+          },
+          {
+            "A": 1,
+            "B": 8,
+            "lhs": 4,
+            "rhs": 5
+          },
+          {
+            "A": 2,
+            "B": 4,
+            "lhs": 4,
+            "rhs": 5
+          },
+          {
+            "A": 2,
+            "B": 8,
+            "lhs": 4,
+            "rhs": 5
+          }
+        ],
+        "nonzero_entries": [
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1,
+            0
+          ]
+        ],
+        "profile_over_canonical_cuts_1_2_3_4_5_6_7": [
+          2,
+          2,
+          1,
+          2,
+          4,
+          4,
+          2
+        ],
+        "tensor_bitstring_word_order_i0_i1_i2_i3": "0000011001100000"
+      },
+      "power_of_two_and_submodular_rank_profiles": 12,
+      "power_of_two_profiles": 18,
+      "power_of_two_profiles_violating_submodularity_in_log_normalisation": 0,
+      "profiles_failing_submodularity": 9,
+      "rank_normalisation_violations_only_at_trivial_pairs": true,
+      "tensors_scanned": 65535
+    },
+    "gf2_sampled_n5": {
+      "distinct_labelled_profiles_seen": 165,
+      "n": 5,
+      "power_of_two_rank_tensors": 2653,
+      "power_of_two_tensors_violating_submodularity_in_log_normalisation": 0,
+      "rank_normalisation_violations_only_at_trivial_pairs": true,
+      "samples": 4000,
+      "seed": 4242,
+      "tensors_violating_submodularity_in_rank_normalisation": 3995
+    },
+    "matroid_connectivity_inventory_n4": {
+      "all_submodular": true,
+      "all_submodular_in_lambda_normalisation": true,
+      "distinct_labelled_lambda_functions": 18,
+      "normalisation": "lambda(empty)=lambda(E)=0",
+      "note": "binary-matroid connectivity functions are symmetric, normalised, submodular (verified on all 18 labelled functions at n=4); the flattening-rank normalisation f(empty)=f([n])=1 used above differs at empty/full only, and it is there that submodularity fails for general tensors"
+    },
+    "normalisation_finding": "in the rank normalisation f(A)=rank_A(T) with f(empty)=f([n])=1 submodularity fails, but every violation found has A cap B = empty or A cup B = [n], i.e. it is an artefact of the value at empty; in the log normalisation g(A)=log_2 rank_A (g(empty)=g([n])=0, the matroid-connectivity normalisation) no violation was found in the bounded scans; general (log-)submodularity of cut ranks is left OPEN",
+    "theorem": "cut-rank functions of general tensors need not be submodular: rank_{A}(T)+rank_{B}(T) >= rank_{A union B}(T)+rank_{A cap B}(T) can fail (unlike matroid connectivity), so submodularity/connectivity-based cut-collapse arguments do not extend to general tensors"
+  }
+}

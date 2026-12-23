@@ -1,0 +1,81 @@
+{
+  "command": "python3 -m experiments.round17_inverse.run_all",
+  "lane": "round17_inverse",
+  "notes": "Round-17 Wave-1 lane inverse: exact network cut bound, cut-LP lower bounds with certified primal/dual optima, exact attainability on path/star/4-party double-star geometries, bus and two-party exact communication costs, cut-bound non-tightness (W_3), isospectral resource separation (Delta_4 vs M_2), geometry ranking, circuit range-depth trade-off, refutation of the naive max-prefix identity, and normalisation-dependent submodularity findings.",
+  "owner": "round17-inverse",
+  "parameters": {
+    "caps": {
+      "gf2_four_party_dim2_exhaustive": 65536,
+      "gf2_n5_sample": 4000,
+      "layout_n_max": 6,
+      "lp_max_constraints": 12,
+      "lp_max_variables": 6,
+      "matroid_catalogue_n_max": 7,
+      "network_cut_bound_networks": 36,
+      "network_edge_dims_max": 3,
+      "network_vertices_max": 5,
+      "note": "bounded exact certificate checks only; general claims are proved in notes.md",
+      "rational_random_tensor_sample": 400,
+      "rational_tensor_dims_max": 2
+    },
+    "cost_coordinates": [
+      "max bond dimension",
+      "total bond bits sum_e log_2 D_e",
+      "tensor rank R(T) (bus dimension)",
+      "circuit depth tau (declared 1D circuit model only)"
+    ],
+    "declared_layouts": {
+      "n4": [
+        "complete_4",
+        "cycle_4",
+        "path_4",
+        "star_4"
+      ],
+      "n6": [
+        "grid_2x3",
+        "path_6",
+        "ring_6",
+        "star_6"
+      ]
+    },
+    "declared_seeds": {
+      "declared_tensors": 1701,
+      "gf2_n5_sample": 4242,
+      "mixed_profile_search": 5,
+      "network_cut_bound": 17170,
+      "q_sample": 20250
+    },
+    "declared_shapes": [
+      "party_path_4",
+      "star_4",
+      "cycle_4",
+      "complete_4",
+      "double_star_4",
+      "triangle_edges_dim3",
+      "grid_2x3",
+      "ring_6"
+    ],
+    "exact_arithmetic": "fractions.Fraction Gaussian elimination; packed GF(2); exact rational simplex (Bland) and vertex enumeration",
+    "fields": "Q for amplitudes/ranks/constructions/LP; GF(2) for codes, connectivity and the 4-party profile scan",
+    "models": [
+      "bond network (arbitrary vertex tensors)",
+      "bus/broadcast hyperedge",
+      "two-party one-way state preparation",
+      "1D depth-tau range-R two-site circuit (causal statements only here)"
+    ]
+  },
+  "results_bytes": 103996,
+  "results_file": "data/results.json",
+  "results_sha256": "fede70488e3eeff5ff098e0f2e022ca6babde0d6887624f24e94913058a531fc",
+  "round": 17,
+  "source_sha256": {
+    "experiments/round17_inverse/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/round17_inverse/claims.tsv": "d48501ebb0244fda33e7c001ef82634f977dfdff711a94851c26432523197c4c",
+    "experiments/round17_inverse/core.py": "bbec0055a3df60c7848dfbd396ca2a035702f6b6ffa9e9b7cab5e652c1b3f0db",
+    "experiments/round17_inverse/data/results.json": "fede70488e3eeff5ff098e0f2e022ca6babde0d6887624f24e94913058a531fc",
+    "experiments/round17_inverse/notes.md": "5c607d449c2f2baf3fca513812d189c28a5414c1e77abb2f9e5f52ef55345eaf",
+    "experiments/round17_inverse/run_all.py": "6a96bf5b3644f01dd240c661acba86a393e5377c1ec51f20daac7ded5016a380",
+    "tests/test_round17_inverse.py": "ed907edce47806fdda8cf1b743b13c3ca1ea8421886aec099bdaee336ea4fb18"
+  },
+  "test_command": "python3 -m pytest -q tests/test_round17_inverse.py"
+}

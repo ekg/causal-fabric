@@ -1,0 +1,2359 @@
+{
+  "audit_scope": [
+    "ROUND18_BRIEF.md, GOAL_SPEC.md (G1-G13), report_round17.md, manuscript_round17.md, claims.tsv",
+    "key lanes round17_pauli, round17_tcsf, round17_coherent, round17_balcon, round17_wave9_audit",
+    "supporting lanes round17_geoexist, round17_uncond, round17_ca, round17_ca_level5, round17_fourparty_audit, round17_realize",
+    "all Round-18 campaign directions 1-6 classified substantive vs vacuous/conditional",
+    "primary literature verified: CVZ arXiv:1709.07851v3/JAMS 2023, Kleinberg arXiv:1605.08416v1, Acin et al. quant-ph/0003050v3/PRL 2000, CKW quant-ph/9907047v2/PRA 2000"
+  ],
+  "audited_base": "fe1be4a",
+  "audited_head": "fe1be4a",
+  "audited_target_sha256": {
+    "GOAL_SPEC.md": "344839d1bfab741b9ff069a24072bbd8dcd53bd8b0351d3258d424f466e6cd19",
+    "ROUND17_BRIEF.md": "df99d23ff8e67a357ed7d24ca7b0b72fe82bd27413acdab2a8ac2fc8f508382f",
+    "ROUND18_BRIEF.md": "733a4c353d8bfd9bd8c347f39a010892f19fc6cedba2789a0fa46f24b2dd0962",
+    "claims.tsv": "8036926a12a7868149589f3e1420031300755a3456fe6988e85dc53558b4b07f",
+    "experiments/round17_balcon/claims.tsv": "1bfed4d3d176088fee04db0fd64933abd14ab63e3d3e63ae0e1b570a9b732034",
+    "experiments/round17_balcon/data/results.json": "31a76097fb85126cc2216ca1f0b6d602c5d5d543cd868cd38a4bfb5d5ad87217",
+    "experiments/round17_balcon/manifest.json": "7fabe222a0de3386bca37e1dd3ad4b0bbc3350133347b2234a7ec70f59e8a97c",
+    "experiments/round17_ca/claims.tsv": "15eb7a0e690ec43bca8aa6a1569ea1025dca42ffc0f175585e0fd240565c4bf0",
+    "experiments/round17_ca_level5/claims.tsv": "a48c1885174c8868585c4e4f52dbf0d2ca1608b6c7cc4bb0487827b1d2dfe64f",
+    "experiments/round17_coherent/claims.tsv": "cadfcc59e4363132fd1ccd6e053577b7ee0486a30fae3f25c50d7f2abe3c6886",
+    "experiments/round17_coherent/data/results.json": "5f6e98311c51f7bb29914966c5000e225e24f7c750059705f79483e305579f20",
+    "experiments/round17_coherent/manifest.json": "a08bcc8dcba8d9795ac654e4f2813257b2e8a145adfa54cc9a037107ca501d4f",
+    "experiments/round17_geoexist/claims.tsv": "ad70caf5a0e69c674beb2114c3770dcac2b66e6f18c535cd86205bd91a228151",
+    "experiments/round17_pauli/claims.tsv": "8b7325194e77aa8444e55d8ba61721c6be4b2e7ea9add1806794ec0785d56bba",
+    "experiments/round17_pauli/data/results.json": "34bd2f9f44f7b0ce3893cd525c63b9cea94bbef054884ea973bc4a8b1a088360",
+    "experiments/round17_pauli/manifest.json": "4d1e74674cd0f96fecd12c2e5dfd6f377c8528f7d18fa909bd0fb3cccea86aef",
+    "experiments/round17_tcsf/claims.tsv": "f2fc2a4a6a40a4a6e1b07530fcfa49f4342ec14dfcf7ec8b3fe7f7561bef5469",
+    "experiments/round17_tcsf/data/results.json": "62a7f575a02528b90675e05294cb5ac16d066a1cc2c45b3ee3ceb2c2700f75d4",
+    "experiments/round17_tcsf/manifest.json": "7befbf3294084ae8ef0e20467b90be0a5d95a6cb354b7b83e51335749f2f202e",
+    "experiments/round17_uncond/claims.tsv": "018e2f83d12683b57f22f1b91e9005df9c9b56f82355d245fce6a24191b139de",
+    "experiments/round17_wave9_audit/claims.tsv": "8d8c28da70b1c6ffbeedfab856f50ecda2c158a13f672192aca73f47a885b785",
+    "experiments/round17_wave9_audit/data/results.json": "5da11a7a85cd77e29c2cae96229487b24d3f32a19d169f6eacfb5744d0509a8f",
+    "experiments/round17_wave9_audit/manifest.json": "caa1021bdaf7c94ffc743526e26423931a4b99e6896c58d29ad935df3ac634e2",
+    "manuscript_round17.md": "3d26551c444fde54bc065538a34108647c0e8525fa5985658d8f6c2bf8a9f2a7",
+    "report_round17.md": "5aa94e0ab6bce14664cd2a0fbdd9635618bcca5b1caeba3ceff709eb873b8b62"
+  },
+  "campaign_classification": [
+    {
+      "campaign": "1. Coherent tensor extraction / immediate Pauli single-copy target",
+      "reason": "Exact finite subrank bounds are valid; Q(T_pauli) in {2,3} is a tiny finite distinction; Q~(T_pauli)>9/2^{4/3} (strict) requires a coherent improvement over the monomial rate and is open. The headline exact value is monomial/basis-dependent (Q_M~), not coherent Q~.",
+      "verdict": "partially_substantive_low_ceiling"
+    },
+    {
+      "campaign": "2. Algebraic separation (connected balanced same-B distinct asymptotic classes)",
+      "reason": "Exact rank/restriction-incomparability and LU/GL orbit inequivalence are real (Y_3/U_3, T_trivial/T_pauli, T1_m/T2_m). But 'distinct asymptotic restriction classes' and 'noncommutativity resource cost' are not established: all constructive spectral points agree, R~=16 both, and class-K is blind. Noncommutativity (C^4 vs M_2(C) Brauer class) is classical and yields no monotone cost on this pair.",
+      "verdict": "partially_substantive_conditional_on_exotic_points"
+    },
+    {
+      "campaign": "3. New tensor geometry (monotones / spectral points / incidence)",
+      "reason": "Abstract Minkowski-additive prices collapse to mean width (no-go); constructive spectral points are blind on flat balanced pairs; Q_M~ is not an invariant. The gauge-correct open question is moment-polytope/filtered-region determination, which on the central pair is omega>2.",
+      "verdict": "substantive_only_as_no_go_or_moment_polytope"
+    },
+    {
+      "campaign": "4. Cellular spacetime (matched boundary spectra, different realization costs)",
+      "reason": "Rule-150 depth/volume separations are exact but presentation-class-relative; in the additive ring-CA class B<->lambda so B-factorizable prices cannot separate (no-go). Without a static-to-causal bridge this is a circuit/presentation question, not 'structure invisible to bipartite information'.",
+      "verdict": "substantive_only_as_presentation_complexity"
+    },
+    {
+      "campaign": "5. Matrix multiplication connection (omega>2)",
+      "reason": "This is the actual open content: balanced GP1-GP7 separator for Delta_4/M_2 iff omega>2 (Round-17 realize). Finite scans cannot settle it; no geometric advance should be claimed without it.",
+      "verdict": "substantive_load_bearing_open_problem"
+    },
+    {
+      "campaign": "6. Independent heterodox audit",
+      "reason": "Provides gauge-correct definitions, classical prior explanations, exact counterexamples (PT non-invariance of GL, P_theta rescaling, Q_M basis dependence) and a redirected-question ledger.",
+      "verdict": "substantive_meta_level"
+    }
+  ],
+  "check_count": 22,
+  "checks": [
+    {
+      "detail": {
+        "experiments/round18_heterodox/__init__.py": true,
+        "experiments/round18_heterodox/core.py": true,
+        "experiments/round18_heterodox/run_all.py": true,
+        "experiments/round18_heterodox/sections.py": true,
+        "tests/test_round18_heterodox.py": true
+      },
+      "id": "C01_static_hygiene_no_float_no_forbidden_no_sibling",
+      "ok": true
+    },
+    {
+      "detail": {
+        "d2_sloccs_class_nonzero_det": true,
+        "det_d2": "2+0*sqrt2",
+        "det_d2_is_two": true,
+        "det_ghz": "1",
+        "det_norm_d2": "2/9",
+        "det_norm_ghz": "1/4",
+        "det_norm_w": "0",
+        "det_w": "0",
+        "ghz_sloccs_class_nonzero_det": true,
+        "norm_sq_d2": 3,
+        "norm_sq_ghz": 2,
+        "norm_sq_w": 3,
+        "three_tangle_d2": "8/9",
+        "three_tangle_ghz": "1",
+        "three_tangle_w": "0",
+        "w_sloccs_class_zero_det": true
+      },
+      "id": "C02_cayley_hyperdeterminant_classical_separation",
+      "ok": true
+    },
+    {
+      "detail": {
+        "D2_W_gram_equal": true,
+        "D2_W_profile_equal": true,
+        "D2_balanced": false,
+        "D2_gram": [
+          [
+            [
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ],
+          [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "2",
+              "0"
+            ]
+          ]
+        ],
+        "D2_normalized_spectrum": [
+          "1/3",
+          "2/3"
+        ],
+        "GHZ_gram": [
+          [
+            [
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ],
+          [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "0"
+            ]
+          ]
+        ],
+        "GHZ_normalized_spectrum": [
+          "1/2",
+          "1/2"
+        ],
+        "W_balanced": false,
+        "W_gram": [
+          [
+            [
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ],
+          [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "2",
+              "0"
+            ]
+          ]
+        ],
+        "W_normalized_spectrum": [
+          "1/3",
+          "2/3"
+        ],
+        "spectrum_text": "D2,W both {1/3,2/3} on every party; GHZ {1/2,1/2}"
+      },
+      "id": "C03_B_profile_D2_equals_W_differs_from_GHZ",
+      "ok": true
+    },
+    {
+      "detail": {
+        "R_D2": 2,
+        "R_W": 3,
+        "W_slices": {
+          "M0": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ],
+          "M1": [
+            [
+              "0",
+              "1"
+            ],
+            [
+              "1",
+              "0"
+            ]
+          ],
+          "rank_M0": 1,
+          "rank_M1": 2
+        },
+        "det_grid_identity_minus_beta_squared": true,
+        "flattening_rank_D2": 2,
+        "flattening_rank_W": 2,
+        "rank_gap_RW_minus_RD2": 1,
+        "rank_one_locus_single_line": true
+      },
+      "id": "C04_exact_ranks_R_D2_2_R_W_3",
+      "ok": true
+    },
+    {
+      "detail": {
+        "P_theta_D2_unit_equilateral_L_3_2": "3/2 + (0)*log2(3)",
+        "P_theta_W_unit_equilateral_L_3_2": "-1 + (3/2)*log2(3)",
+        "P_theta_gap": "5/2 + (-3/2)*log2(3)",
+        "P_theta_gap_equals_five_halves_minus_three_halves_log2_3": true,
+        "P_theta_gap_equals_one_half_log2_32_over_27": true,
+        "P_theta_gap_positive": true,
+        "gap_equals_five_thirds_minus_log2_3": true,
+        "gap_equals_one_third_log2_32_over_27": true,
+        "gap_log2": "5/3 + (-1)*log2(3)",
+        "gap_positive": true,
+        "gap_positive_witness": "32 > 27",
+        "log2_F_D2": "1 + (0)*log2(3)",
+        "log2_F_W": "-2/3 + (1)*log2(3)",
+        "log2_F_W_cubed_identity": "3 * log2_F_W = (3*log2(3) - 2) = log2(27/4), so F_W = (27/4)^(1/3)"
+      },
+      "id": "C05_CVZ_exact_log_gap_identities",
+      "ok": true
+    },
+    {
+      "detail": {
+        "Identity": "H(T;x) = delta_X(S) log2 F_{theta|_S/e_S}(T_S) = (delta_X(S)/e_S) log2 F_theta(iota_S T) = L log2 F_theta(iota_S T)",
+        "all_gaps_positive": true,
+        "all_scale_identities_hold": true,
+        "geometric_content": "scale L=W(triangle) and choice of weights theta=p/L only",
+        "invariant_content": "a scalar multiple L of one CVZ spectral point log2 F_theta",
+        "rows": [
+          {
+            "H_D2": "1 + (0)*log2(3)",
+            "H_D2_equals_L": true,
+            "H_W": "-2/3 + (1)*log2(3)",
+            "H_gap": "5/3 + (-1)*log2(3)",
+            "H_gap_positive": true,
+            "L": "1",
+            "arms": [
+              "1/3",
+              "1/3",
+              "1/3"
+            ],
+            "metric": "unit_equilateral_L_1",
+            "scale_identity_holds_all_subsets": true,
+            "theta": [
+              "1/3",
+              "1/3",
+              "1/3"
+            ]
+          },
+          {
+            "H_D2": "3/2 + (0)*log2(3)",
+            "H_D2_equals_L": true,
+            "H_W": "-1 + (3/2)*log2(3)",
+            "H_gap": "5/2 + (-3/2)*log2(3)",
+            "H_gap_positive": true,
+            "L": "3/2",
+            "arms": [
+              "1/2",
+              "1/2",
+              "1/2"
+            ],
+            "metric": "equilateral_side_1_L_3_2",
+            "scale_identity_holds_all_subsets": true,
+            "theta": [
+              "1/3",
+              "1/3",
+              "1/3"
+            ]
+          },
+          {
+            "H_D2": "2 + (0)*log2(3)",
+            "H_D2_equals_L": true,
+            "H_W": "-4/3 + (2)*log2(3)",
+            "H_gap": "10/3 + (-2)*log2(3)",
+            "H_gap_positive": true,
+            "L": "2",
+            "arms": [
+              "1/3",
+              "2/3",
+              "1"
+            ],
+            "metric": "scalene_L_2",
+            "scale_identity_holds_all_subsets": true,
+            "theta": [
+              "1/6",
+              "1/3",
+              "1/2"
+            ]
+          },
+          {
+            "H_D2": "1 + (0)*log2(3)",
+            "H_D2_equals_L": true,
+            "H_W": "-2/3 + (1)*log2(3)",
+            "H_gap": "5/3 + (-1)*log2(3)",
+            "H_gap_positive": true,
+            "L": "1",
+            "arms": [
+              "0",
+              "1/2",
+              "1/2"
+            ],
+            "metric": "degenerate_L_1",
+            "scale_identity_holds_all_subsets": true,
+            "theta": [
+              "0",
+              "1/2",
+              "1/2"
+            ]
+          }
+        ]
+      },
+      "id": "C06_P_theta_is_scalar_multiple_of_CVZ_point",
+      "ok": true
+    },
+    {
+      "detail": {
+        "B_point_underestimates_D2_by_log2": "5/3 + (-1)*log2(3)",
+        "D2_polytope_max_strictly_above_B_point": true,
+        "W_polytope_max_equals_B_point": true,
+        "interpretation": "F_theta is a sup over the GL-filtered spectral region M(T); B(T) is one point; determination by B fails precisely because B is not the polytope maximiser.",
+        "log2_2_to_sum_theta_H_of_B_of_D2": "-2/3 + (1)*log2(3)",
+        "log2_2_to_sum_theta_H_of_B_of_W": "-2/3 + (1)*log2(3)",
+        "log2_F_theta_D2": "1 + (0)*log2(3)",
+        "log2_F_theta_W": "-2/3 + (1)*log2(3)"
+      },
+      "id": "C07_moment_polytope_max_vs_B_point_gap",
+      "ok": true
+    },
+    {
+      "detail": {
+        "first_strict_d": 2,
+        "identity": "4*d^3 - 27*(d-1)^2 = (d-3)^2*(4*d-3)",
+        "identity_holds_all": true,
+        "strict_separation_d_ne_3": true,
+        "values_d_2_to_7": {
+          "2": 5,
+          "3": 0,
+          "4": 13,
+          "5": 68,
+          "6": 189,
+          "7": 400
+        },
+        "verified_d_range": [
+          1,
+          60
+        ]
+      },
+      "id": "C08_d_d_threshold_identity_and_signs",
+      "ok": true
+    },
+    {
+      "detail": {
+        "H2_at_third": "log2(3) - 2/3",
+        "binomial_all_below_limit": true,
+        "binomial_diagnostic": [
+          {
+            "C": 1,
+            "below_limit": true,
+            "n": 1
+          },
+          {
+            "C": 4,
+            "below_limit": true,
+            "n": 2
+          },
+          {
+            "C": 15,
+            "below_limit": true,
+            "n": 3
+          },
+          {
+            "C": 28,
+            "below_limit": true,
+            "n": 4
+          },
+          {
+            "C": 120,
+            "below_limit": true,
+            "n": 5
+          },
+          {
+            "C": 495,
+            "below_limit": true,
+            "n": 6
+          },
+          {
+            "C": 1001,
+            "below_limit": true,
+            "n": 7
+          },
+          {
+            "C": 4368,
+            "below_limit": true,
+            "n": 8
+          },
+          {
+            "C": 18564,
+            "below_limit": true,
+            "n": 9
+          },
+          {
+            "C": 38760,
+            "below_limit": true,
+            "n": 10
+          },
+          {
+            "C": 170544,
+            "below_limit": true,
+            "n": 11
+          },
+          {
+            "C": 735471,
+            "below_limit": true,
+            "n": 12
+          }
+        ],
+        "binomial_diagnostic_n_max": 12,
+        "bracket": [
+          "3571652/1000000",
+          "3571653/1000000"
+        ],
+        "bracket_verified_by_integer_cubes": true,
+        "c_cubed": "729/16",
+        "c_expression": "2^(2*H2(1/3)) = 9 / 2^(4/3) = (729/16)^(1/3)",
+        "c_gt_3": true,
+        "c_gt_sqrt6": true,
+        "c_lt_4": true,
+        "finite_values": {
+          "tau(1)=1": 1,
+          "tau(2)=2": 2,
+          "tau(4)=6": 6
+        },
+        "theta_bracket_verified": true,
+        "theta_expression": "3 / 2^(2/3)",
+        "theta_squared_equals_c": true
+      },
+      "id": "C09_wave9_constant_brackets_and_binomial",
+      "ok": true
+    },
+    {
+      "detail": {
+        "A": [
+          0,
+          1,
+          4,
+          6,
+          9,
+          10
+        ],
+        "B": [
+          0,
+          2,
+          8,
+          11,
+          14,
+          15
+        ],
+        "C": [
+          0,
+          3,
+          5,
+          7,
+          12,
+          13
+        ],
+        "all_pauli_coefficients_nonzero": true,
+        "cross_sum_free": true,
+        "distinct_labels": true,
+        "is_tricolored_sum_free": true,
+        "matched": true,
+        "note": "For T_pauli^{x2} the six matched coefficients are +-1 and are removed by a diagonal rescaling on the fourth leg, giving <6>_4 as a monomial restriction.",
+        "ordered_triples": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            4,
+            8,
+            12
+          ],
+          [
+            6,
+            11,
+            13
+          ],
+          [
+            9,
+            14,
+            7
+          ],
+          [
+            10,
+            15,
+            5
+          ]
+        ],
+        "pauli_coefficients": [
+          1,
+          1,
+          1,
+          -1,
+          -1,
+          1
+        ],
+        "r": 6
+      },
+      "id": "C10_n2_tricolored_sum_free_witness",
+      "ok": true
+    },
+    {
+      "detail": {
+        "A": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "A_inverse": [
+          [
+            2,
+            -1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        "A_times_Ainv": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "Ainv_cubed_T": {
+          "(0, 0, 0)": 1,
+          "(1, 1, 1)": 1
+        },
+        "Ainv_cubed_T_equals_unit2": true,
+        "Q_M_of_T_standard_basis": 1,
+        "Q_M_of_unit2": 2,
+        "Q_of_T_equals_two": true,
+        "T_support_size": 8,
+        "T_values_sorted": [
+          "2",
+          "3",
+          "3",
+          "3",
+          "5",
+          "5",
+          "5",
+          "9"
+        ],
+        "strict_coherent_gap": true
+      },
+      "id": "C11_coherent_counterexample_Q_M_1_Q_2",
+      "ok": true
+    },
+    {
+      "detail": {
+        "balanced": [
+          true,
+          true
+        ],
+        "pauli_profile": [
+          4,
+          4,
+          16,
+          4,
+          16,
+          4,
+          4
+        ],
+        "trivial_profile": [
+          4,
+          4,
+          16,
+          4,
+          16,
+          4,
+          4
+        ]
+      },
+      "id": "C12_twisted_pair_identical_profile_balanced",
+      "ok": true
+    },
+    {
+      "detail": {
+        "pauli_pt": 16,
+        "rho01_ranks": [
+          4,
+          4
+        ],
+        "trivial_pt": 4
+      },
+      "id": "C13_twisted_PT_ranks_4_vs_16",
+      "ok": true
+    },
+    {
+      "detail": {
+        "baseline_trivial_pt01_rank": 4,
+        "filtered_trivial_matches_pauli_pt_rank": true,
+        "filters": [
+          {
+            "diag": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "invertible": true,
+            "pt01_rank": 4,
+            "rho01_rank": 4,
+            "spectator_party": 2
+          },
+          {
+            "diag": [
+              1,
+              2,
+              1,
+              1
+            ],
+            "invertible": true,
+            "pt01_rank": 16,
+            "rho01_rank": 4,
+            "spectator_party": 2
+          },
+          {
+            "diag": [
+              1,
+              1,
+              3,
+              1
+            ],
+            "invertible": true,
+            "pt01_rank": 16,
+            "rho01_rank": 4,
+            "spectator_party": 2
+          },
+          {
+            "diag": [
+              2,
+              1,
+              1,
+              5
+            ],
+            "invertible": true,
+            "pt01_rank": 16,
+            "rho01_rank": 4,
+            "spectator_party": 2
+          },
+          {
+            "diag": [
+              1,
+              1,
+              1,
+              7
+            ],
+            "invertible": true,
+            "pt01_rank": 16,
+            "rho01_rank": 4,
+            "spectator_party": 2
+          }
+        ],
+        "pauli_pt01_rank": 16,
+        "pt_rank_changed_under_invertible_filter": true
+      },
+      "id": "C14_PT_rank_not_GL_invariant_spectator_filter",
+      "ok": true
+    },
+    {
+      "detail": {
+        "N": 5,
+        "T1_support_size": 32,
+        "T2_support_size": 32,
+        "cuts_checked": 1022,
+        "lambda_profiles_every_cut_equal": true,
+        "min_depth_differs": true,
+        "min_radius1_depth_T1": 1,
+        "min_radius1_depth_T2": 2,
+        "presentation_class_note": "Costs are minima over the declared 256-rule radius-one ECA presentation class; they are presentation-class-relative, not tensor invariants.",
+        "rule150_transfer_order_d_N": 3,
+        "search_cap_hit": false,
+        "search_cap_max_depth": 4,
+        "tensors_distinct": true
+      },
+      "id": "C15_CA_rule150_matched_spectra_distinct_tensors_depth_diff",
+      "ok": true
+    },
+    {
+      "detail": {
+        "count": 23,
+        "counts": {
+          "confirmed": 13,
+          "confirmed_with_counterexample": 1,
+          "confirmed_with_qualification": 7,
+          "confirmed_with_reframing": 2
+        },
+        "duplicates": 0
+      },
+      "id": "C16_verdict_ledger_consistency",
+      "ok": true
+    },
+    {
+      "detail": {
+        "conflation_risks": {
+          "count": 8,
+          "unique_ids": true
+        },
+        "critique_items": {
+          "count": 10,
+          "unique_ids": true
+        },
+        "definitions_audit": {
+          "count": 8,
+          "unique_ids": true
+        },
+        "hidden_assumptions": {
+          "count": 10,
+          "unique_ids": true
+        },
+        "redirected_questions": {
+          "count": 7,
+          "unique_ids": true
+        }
+      },
+      "id": "C17_qualitative_registers_unique_populated",
+      "ok": true
+    },
+    {
+      "detail": {
+        "count": 6,
+        "verdicts": [
+          "partially_substantive_low_ceiling",
+          "partially_substantive_conditional_on_exotic_points",
+          "substantive_only_as_no_go_or_moment_polytope",
+          "substantive_only_as_presentation_complexity",
+          "substantive_load_bearing_open_problem",
+          "substantive_meta_level"
+        ]
+      },
+      "id": "C18_campaign_classification_covers_six",
+      "ok": true
+    },
+    {
+      "detail": {
+        "fetched_verified": 4,
+        "sources": [
+          {
+            "id": "CVZ17",
+            "quote_sha256_ok": true,
+            "status": "fetched_verified"
+          },
+          {
+            "id": "KLEINBERG16",
+            "quote_sha256_ok": true,
+            "status": "fetched_verified"
+          },
+          {
+            "id": "AAJT00",
+            "quote_sha256_ok": true,
+            "status": "fetched_verified"
+          },
+          {
+            "id": "CKW00",
+            "quote_sha256_ok": true,
+            "status": "fetched_verified"
+          },
+          {
+            "id": "STRASSEN88_91",
+            "quote_sha256_ok": true,
+            "status": "cited_not_refetched"
+          },
+          {
+            "id": "R17_2026_PREPRINTS",
+            "quote_sha256_ok": true,
+            "status": "carried_unverified"
+          }
+        ]
+      },
+      "id": "C19_primary_sources_quote_hashes_and_provenance",
+      "ok": true
+    },
+    {
+      "detail": {
+        "columns_ok": true,
+        "duplicates": 0,
+        "prefix_ok": true,
+        "rows": 18,
+        "statuses": [
+          "conjectural",
+          "independently reproduced",
+          "proved"
+        ]
+      },
+      "id": "C20_claims_tsv_schema_and_prefix",
+      "ok": true
+    },
+    {
+      "detail": {
+        "count": 25,
+        "hashed": 25
+      },
+      "id": "C21_audited_target_artifacts_exist_and_hashed",
+      "ok": true
+    },
+    {
+      "detail": {
+        "residual_risks": 8,
+        "verdict_refuted_count": 0
+      },
+      "id": "C22_honest_negatives_and_open_ledger_present",
+      "ok": true
+    }
+  ],
+  "command": "python3 -m experiments.round18_heterodox.run_all",
+  "conflation_risks": [
+    {
+      "id": "C1",
+      "pair": "B(T) vs M(T)",
+      "resolution": "Use M(T)=closure B(GL.T); CVZ quantum functionals are maxima over M(T).",
+      "risk": "Treating a single marginal-spectrum point as the whole locally filtered region / entanglement polytope."
+    },
+    {
+      "id": "C2",
+      "pair": "Q_M~ vs Q~",
+      "resolution": "Q_M~ is a basis-dependent lower bound; Q~ remains in [9/2^{4/3},4].",
+      "risk": "Quoting the displayed-basis monomial value 9/2^{4/3} as the coherent asymptotic subrank."
+    },
+    {
+      "id": "C3",
+      "pair": "orbit inequivalence vs monotone separation",
+      "resolution": "Orbit inequivalence is qualitative; a numerical separation needs a restriction-monotone functional.",
+      "risk": "Using non-GL/non-LU (PT rank, hyperdeterminant, I_33) as if it were a price or resource cost."
+    },
+    {
+      "id": "C4",
+      "pair": "LU invariant vs GL invariant vs spectral point",
+      "resolution": "Keep LU invariants, GL invariants and spectral points separate; balance upgrades non-LU to non-GL only via 1-uniform rigidity.",
+      "risk": "PT rank is treated as GL-invariant; in fact spectator-party invertible filtering maps T_trivial PT rank 4 to 16."
+    },
+    {
+      "id": "C5",
+      "pair": "geometric price P_theta vs CVZ spectral point F_theta",
+      "resolution": "Exact identity H = L log2 F_theta shows P_theta carries no extra content.",
+      "risk": "Counting P_theta as a new geometric-price object separate from spectral points."
+    },
+    {
+      "id": "C6",
+      "pair": "abstract mean-width W_2 vs source Euclidean price P_E",
+      "resolution": "P_E is source-dependent and open at d=2,3; the abstract class is 1-dimensional (W_2).",
+      "risk": "Conflating the unique abstract mean-width functional with the existential/non-canonical source price P_E."
+    },
+    {
+      "id": "C7",
+      "pair": "presentation-class cost vs tensor invariant",
+      "resolution": "Costs are minima over the declared CA presentation class; no static-to-causal bridge exists.",
+      "risk": "Reporting minimal radius-one CA depth as an invariant of the spacetime tensor."
+    },
+    {
+      "id": "C8",
+      "pair": "labeled cuts count conventions (7 vs 14)",
+      "resolution": "Declare which convention is used; complement pairs always have equal spectra by construction.",
+      "risk": "Mixing unordered canonical masks and ordered complement-pair cut counts."
+    }
+  ],
+  "critique_items": [
+    {
+      "id": "F1",
+      "status": "heterodox_finding",
+      "summary": "Locally filtered prices/spectral points are G_GL-invariant while B is only G_U-invariant. Any B-fiber containing GL-inequivalent tensors refutes determination by B; for n>=3 such fibers are generic (3-dim B space vs 5-dim 3-qubit LU moduli). The program's unconditional counterexample is therefore a gauge-mismatch illustration, not an irreducible structure theorem.",
+      "title": "The 'wrong question' is the gauge mismatch, not a deep obstruction"
+    },
+    {
+      "id": "F2",
+      "status": "established_math_explanation",
+      "summary": "D_2=(diag(1,sqrt2) x I x I)GHZ_3 and W have equal B; the Cayley hyperdeterminant (1845) is Det(D_2)=2 != 0 and Det(W)=0 (three-tangles 8/9 vs 0), and CVZ F_theta separates them (2 vs (27/4)^{1/3}). This is the textbook GHZ (nonzero hyperdeterminant) vs W (zero) SLOCC distinction (CKW 2000; Acin et al. 2000; Dur-Vidal-Cirac 2000; CVZ Example/Theorem quantum functionals).",
+      "title": "Unconditional separation is the classical GHZ/W SLOCC dichotomy"
+    },
+    {
+      "id": "F3",
+      "status": "reduce_encode_triviality",
+      "summary": "For every star metric D_ab=p_a+p_b with L=sum p and theta=p/L, the geometric price obeys H(T;x)=L log2 F_theta(iota_S T). The metric enters only through L and theta; the invariant content is one CVZ spectral point. The unconditional 'geometric-price separation' adds no information beyond the CVZ GHZ/W separation.",
+      "title": "P_theta is a rescaling of a single CVZ spectral point"
+    },
+    {
+      "id": "F4",
+      "status": "concrete_counterexample_to_GL_invariance",
+      "summary": "Partial-transpose rank separates T_trivial (4) from T_pauli (16) as LU orbits, but an invertible filter diag(1,2,1,1) on a spectator party maps T_trivial PT rank to 16. So PT rank is not a G_GL invariant or a resource monotone. Non-GL holds only via 1-uniform rigidity (balancedness) and is still orbit inequivalence, not a monotone/price separation.",
+      "title": "PT rank is an LU invariant only; non-GL is orbit-level"
+    },
+    {
+      "id": "F5",
+      "status": "reframing_do_not_advertise_as_Q_tilde",
+      "summary": "Q_M~=9/2^{4/3} is the growth rate of tri-coloured sum-free sets in F_2^{2n} (Kleinberg 2016), equal for T_trivial and T_pauli. Q_M is not even monotone and fails GL invariance: (A^{x3})<2>_3 has Q_M=1 in the standard basis yet coherent Q=2. The exact value cannot determine the coherent Q~; it is one lower-bound inequality.",
+      "title": "Wave-9 exact constant is combinatorial and basis-dependent"
+    },
+    {
+      "id": "F6",
+      "status": "conflation_warning",
+      "summary": "Asymptotic subrank Q~ fails multiplicativity (R17BALCON-09 refutation with M_2 = <2,1,1>(x)<1,2,1>(x)<1,1,2>). The Round-18 campaign target 'attack Q~(T)>9/2^{4/3}' therefore targets a non-multiplicative quantity, not a spectral point or geometric price; the balanced separator remains equivalent to omega>2.",
+      "title": "Q~ is not a spectral point; determining it would not yield a price"
+    },
+    {
+      "id": "F7",
+      "status": "honest_negative_sharpened",
+      "summary": "On all-cuts-flat balanced pairs (Delta_4/M_2, Y_3/U_3, T_trivial/T_pauli, T1_m/T2_m) every CVZ quantum functional and every cut-rank/gauge/support point takes equal values; the certified separations are exact tensor rank (Y_3=3 vs U_3=4; T2_m=2^{n-1} vs T1_m>=2^{n-1}+1), which is monotone but not a spectral point. The only spectral-point separator for Delta_4/M_2 is equivalent to the open omega>2.",
+      "title": "Balanced flat-pair separations are orbit-level; constructive points are blind"
+    },
+    {
+      "id": "F8",
+      "status": "scoped_no_go_and_presentation_dependence",
+      "summary": "Rule-150 T=1 vs T=d(N)-1 at N=5 are distinct tensors with identical lambda profiles on all 1022 cuts and minimal radius-one depths 1 vs 2. Minimal depth is a minimum over the 256-rule radius-one presentation class and is not a tensor invariant; no static-to-causal bridge is proved. In the additive ring-CA class B<->lambda, so B-factorizable prices cannot separate.",
+      "title": "CA matched-spectrum separation is presentation-class relative"
+    },
+    {
+      "id": "F9",
+      "status": "rigidity_no_go",
+      "summary": "A1,A2,A5,TB+HL/A6 force f=W_2. The abstract price class is a 1-dimensional cone; combined with F3, the 'geometric price' programme is exhausted by (i) mean-width rigidity and (ii) CVZ/support spectral points.",
+      "title": "Abstract geometric prices are unique (mean width), so no geometric freedom"
+    },
+    {
+      "id": "F10",
+      "status": "redirected_question_priority",
+      "summary": "Round-17 realize proves GP1-GP7 balanced separator for Delta_4/M_2 iff omega>2; Y_3/U_3 under omega>2; T1_m/T2_m inherits the condition. On flat balanced pairs all constructive points are blind, so the remaining open content is a famous complexity conjecture or an exotic universal point with no explicit construction (ALP26 abstract).",
+      "title": "Central bounded campaign reduces to omega>2 or exotic spectral points"
+    }
+  ],
+  "definitions_audit": [
+    {
+      "declared": "B(T) = (Spec rho_A(T)) over all nonempty proper labeled cuts",
+      "gauge": "G_U (local unitary) invariant; NOT G_GL invariant",
+      "id": "DA-01",
+      "issue": "For n=3 pure tensors the cuts are the three one-party marginals, so B is only the triple of marginal spectra (3 real parameters) while the local-unitary moduli space of 3-qubit states is 5-dimensional (Acin et al. quant-ph/0003050); B omits relative alignment/phase data such as the Cayley hyperdeterminant / three-tangle.",
+      "object": "complete labeled bipartition spectral profile B(T)",
+      "verdict": "misleading_name_incomplete_by_construction"
+    },
+    {
+      "declared": "M(T)=closure{B((A_1 (x)...(x) A_n)T): A_i in GL}",
+      "gauge": "G_GL invariant (gauge-correct companion of B)",
+      "id": "DA-02",
+      "issue": "B(T) is a single point of M(T); CVZ quantum functionals are sup over M(T) (CVZ Definition/Theorem 3.30 entanglement polytope). Asking whether B determines a spectral point is asking whether one point of a polytope determines a maximum over it: generically false by definition.",
+      "object": "locally filtered spectral region M(T)",
+      "verdict": "correct_gauge_corrected_question_object"
+    },
+    {
+      "declared": "F(0)=0,F(1)=1, restriction-monotone, tensor-multiplicative, direct-sum-additive, F(<n>)=n",
+      "gauge": "G_GL invariant",
+      "id": "DA-03",
+      "issue": "Restriction-monotone quantities that are NOT spectral points are mixed into the same ledger: tensor rank R is monotone but not multiplicative/additive; asymptotic subrank Q~ fails multiplicativity (R17BALCON-09); partial-transpose rank is only a LU invariant and is not GL-invariant (exact filter witness in this lane).",
+      "object": "spectral point / geometric price H = log2 F",
+      "verdict": "conflation_invariant_classes"
+    },
+    {
+      "declared": "P_theta(T;x)=delta_X(S) log2 F_{theta|_S/e_S}(T_S)",
+      "gauge": "G_GL invariant scalar multiple of a CVZ spectral point",
+      "id": "DA-04",
+      "issue": "Exact identity H(T;x)=L log2 F_theta(iota_S T) for every star metric D_ab=p_a+p_b, L=sum p, theta=p/L. The 'geometry' only contributes the scale L and choice of weights theta; the invariant content is exactly the single CVZ spectral point F_theta. P_theta is NOT an independent geometric-price construction.",
+      "object": "geometric price P_theta on finite 3-point metrics (GP1-GP8)",
+      "verdict": "rescaling_of_cvz_spectral_point"
+    },
+    {
+      "declared": "translation-invariance, Minkowski additivity, segment law, universal triangle bound, monotonicity/Lipschitz",
+      "gauge": "abstract convex-body valuation",
+      "id": "DA-05",
+      "issue": "Under A1,A2,A5,TB+HL/A6 all such functionals are forced to be mean width W_2 (Round-17 Conjecture F theorem). The abstract class is a 1-dimensional cone, so 'does B determine the geometric price' has no room for a family of independent geometric prices at the abstract level.",
+      "object": "abstract Minkowski-additive geometric price (A1,A2,A5,TB+HL/A6)",
+      "verdict": "unique_functional_rigidity_no_room"
+    },
+    {
+      "declared": "Q_M uses coordinate boxes / monomial restrictions in a fixed basis; Q~ uses arbitrary local linear maps",
+      "gauge": "Q~ is GL-invariant; Q_M and Q_M~ are not GL-invariant and Q_M is not even restriction-monotone",
+      "id": "DA-06",
+      "issue": "Wave-9 exact value 9/2^{4/3} is proved for Q_M~ in the displayed basis. By the exact counterexample (A^{x3})<2>_3 (Q_M=1<Q=2) coherent changes strictly change Q_M, so Q_M~ cannot determine the coherent Q~; the Wave-9 value is a combinatorial constant of tri-coloured sum-free sets.",
+      "object": "asymptotic monomial subrank Q_M~ vs coherent asymptotic subrank Q~",
+      "verdict": "basis_dependent_lower_bound_not_invariant"
+    },
+    {
+      "declared": "B(T) static spectra; minimal radius-one depth D_1, volume, wire count over a declared CA presentation class",
+      "gauge": "B is presentation-invariant; minimal depth is presentation-class relative",
+      "id": "DA-07",
+      "issue": "The Rule-150 matched-spectrum pair T_{150,N,T} / T_{150,N,d(N)-T} are distinct tensors with identical B and different minimal radius-one depth. Depth is a minimum over a restricted presentation family, not a property of the spacetime tensor; no static-to-causal bridge is proved.",
+      "object": "cellular-spacetime tensor and CA realization cost",
+      "verdict": "presentation_relative_cost_no_bridge"
+    },
+    {
+      "declared": "all single-party marginals maximally mixed",
+      "gauge": "LU/GU invariant; makes local GL equivalence equal to local LU up to scalars",
+      "id": "DA-08",
+      "issue": "Balancedness plus 1-uniform rigidity is what upgrades an LU invariant (partial-transpose rank, invariant I_33) to non-GL. Without balance the upgrade fails; and even with it non-GL is orbit inequivalence, not a monotone/price separation.",
+      "object": "balanced condition rho_i=I/d_i",
+      "verdict": "load_bearing_but_only_orbit_level"
+    }
+  ],
+  "exact_computations": {
+    "B_profile_3qubit": {
+      "D2_W_gram_equal": true,
+      "D2_W_profile_equal": true,
+      "D2_balanced": false,
+      "D2_gram": [
+        [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "2",
+            "0"
+          ]
+        ]
+      ],
+      "D2_normalized_spectrum": [
+        "1/3",
+        "2/3"
+      ],
+      "GHZ_gram": [
+        [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "0"
+          ]
+        ]
+      ],
+      "GHZ_normalized_spectrum": [
+        "1/2",
+        "1/2"
+      ],
+      "W_balanced": false,
+      "W_gram": [
+        [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "2",
+            "0"
+          ]
+        ]
+      ],
+      "W_normalized_spectrum": [
+        "1/3",
+        "2/3"
+      ],
+      "spectrum_text": "D2,W both {1/3,2/3} on every party; GHZ {1/2,1/2}"
+    },
+    "P_theta_rescaling": {
+      "Identity": "H(T;x) = delta_X(S) log2 F_{theta|_S/e_S}(T_S) = (delta_X(S)/e_S) log2 F_theta(iota_S T) = L log2 F_theta(iota_S T)",
+      "all_gaps_positive": true,
+      "all_scale_identities_hold": true,
+      "geometric_content": "scale L=W(triangle) and choice of weights theta=p/L only",
+      "invariant_content": "a scalar multiple L of one CVZ spectral point log2 F_theta",
+      "rows": [
+        {
+          "H_D2": "1 + (0)*log2(3)",
+          "H_D2_equals_L": true,
+          "H_W": "-2/3 + (1)*log2(3)",
+          "H_gap": "5/3 + (-1)*log2(3)",
+          "H_gap_positive": true,
+          "L": "1",
+          "arms": [
+            "1/3",
+            "1/3",
+            "1/3"
+          ],
+          "metric": "unit_equilateral_L_1",
+          "scale_identity_holds_all_subsets": true,
+          "theta": [
+            "1/3",
+            "1/3",
+            "1/3"
+          ]
+        },
+        {
+          "H_D2": "3/2 + (0)*log2(3)",
+          "H_D2_equals_L": true,
+          "H_W": "-1 + (3/2)*log2(3)",
+          "H_gap": "5/2 + (-3/2)*log2(3)",
+          "H_gap_positive": true,
+          "L": "3/2",
+          "arms": [
+            "1/2",
+            "1/2",
+            "1/2"
+          ],
+          "metric": "equilateral_side_1_L_3_2",
+          "scale_identity_holds_all_subsets": true,
+          "theta": [
+            "1/3",
+            "1/3",
+            "1/3"
+          ]
+        },
+        {
+          "H_D2": "2 + (0)*log2(3)",
+          "H_D2_equals_L": true,
+          "H_W": "-4/3 + (2)*log2(3)",
+          "H_gap": "10/3 + (-2)*log2(3)",
+          "H_gap_positive": true,
+          "L": "2",
+          "arms": [
+            "1/3",
+            "2/3",
+            "1"
+          ],
+          "metric": "scalene_L_2",
+          "scale_identity_holds_all_subsets": true,
+          "theta": [
+            "1/6",
+            "1/3",
+            "1/2"
+          ]
+        },
+        {
+          "H_D2": "1 + (0)*log2(3)",
+          "H_D2_equals_L": true,
+          "H_W": "-2/3 + (1)*log2(3)",
+          "H_gap": "5/3 + (-1)*log2(3)",
+          "H_gap_positive": true,
+          "L": "1",
+          "arms": [
+            "0",
+            "1/2",
+            "1/2"
+          ],
+          "metric": "degenerate_L_1",
+          "scale_identity_holds_all_subsets": true,
+          "theta": [
+            "0",
+            "1/2",
+            "1/2"
+          ]
+        }
+      ]
+    },
+    "ca_static_causal": {
+      "N": 5,
+      "T1_support_size": 32,
+      "T2_support_size": 32,
+      "cuts_checked": 1022,
+      "lambda_profiles_every_cut_equal": true,
+      "min_depth_differs": true,
+      "min_radius1_depth_T1": 1,
+      "min_radius1_depth_T2": 2,
+      "presentation_class_note": "Costs are minima over the declared 256-rule radius-one ECA presentation class; they are presentation-class-relative, not tensor invariants.",
+      "rule150_transfer_order_d_N": 3,
+      "search_cap_hit": false,
+      "search_cap_max_depth": 4,
+      "tensors_distinct": true
+    },
+    "coherent_counterexample": {
+      "A": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "A_inverse": [
+        [
+          2,
+          -1
+        ],
+        [
+          -1,
+          1
+        ]
+      ],
+      "A_times_Ainv": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "Ainv_cubed_T": {
+        "(0, 0, 0)": 1,
+        "(1, 1, 1)": 1
+      },
+      "Ainv_cubed_T_equals_unit2": true,
+      "Q_M_of_T_standard_basis": 1,
+      "Q_M_of_unit2": 2,
+      "Q_of_T_equals_two": true,
+      "T_support_size": 8,
+      "T_values_sorted": [
+        "2",
+        "3",
+        "3",
+        "3",
+        "5",
+        "5",
+        "5",
+        "9"
+      ],
+      "strict_coherent_gap": true
+    },
+    "d_d_threshold": {
+      "first_strict_d": 2,
+      "identity": "4*d^3 - 27*(d-1)^2 = (d-3)^2*(4*d-3)",
+      "identity_holds_all": true,
+      "strict_separation_d_ne_3": true,
+      "values_d_2_to_7": {
+        "2": 5,
+        "3": 0,
+        "4": 13,
+        "5": 68,
+        "6": 189,
+        "7": 400
+      },
+      "verified_d_range": [
+        1,
+        60
+      ]
+    },
+    "hyperdeterminant_classical_separation": {
+      "d2_sloccs_class_nonzero_det": true,
+      "det_d2": "2+0*sqrt2",
+      "det_d2_is_two": true,
+      "det_ghz": "1",
+      "det_norm_d2": "2/9",
+      "det_norm_ghz": "1/4",
+      "det_norm_w": "0",
+      "det_w": "0",
+      "ghz_sloccs_class_nonzero_det": true,
+      "norm_sq_d2": 3,
+      "norm_sq_ghz": 2,
+      "norm_sq_w": 3,
+      "three_tangle_d2": "8/9",
+      "three_tangle_ghz": "1",
+      "three_tangle_w": "0",
+      "w_sloccs_class_zero_det": true
+    },
+    "log_gap": {
+      "P_theta_D2_unit_equilateral_L_3_2": "3/2 + (0)*log2(3)",
+      "P_theta_W_unit_equilateral_L_3_2": "-1 + (3/2)*log2(3)",
+      "P_theta_gap": "5/2 + (-3/2)*log2(3)",
+      "P_theta_gap_equals_five_halves_minus_three_halves_log2_3": true,
+      "P_theta_gap_equals_one_half_log2_32_over_27": true,
+      "P_theta_gap_positive": true,
+      "gap_equals_five_thirds_minus_log2_3": true,
+      "gap_equals_one_third_log2_32_over_27": true,
+      "gap_log2": "5/3 + (-1)*log2(3)",
+      "gap_positive": true,
+      "gap_positive_witness": "32 > 27",
+      "log2_F_D2": "1 + (0)*log2(3)",
+      "log2_F_W": "-2/3 + (1)*log2(3)",
+      "log2_F_W_cubed_identity": "3 * log2_F_W = (3*log2(3) - 2) = log2(27/4), so F_W = (27/4)^(1/3)"
+    },
+    "moment_polytope_vs_B": {
+      "B_point_underestimates_D2_by_log2": "5/3 + (-1)*log2(3)",
+      "D2_polytope_max_strictly_above_B_point": true,
+      "W_polytope_max_equals_B_point": true,
+      "interpretation": "F_theta is a sup over the GL-filtered spectral region M(T); B(T) is one point; determination by B fails precisely because B is not the polytope maximiser.",
+      "log2_2_to_sum_theta_H_of_B_of_D2": "-2/3 + (1)*log2(3)",
+      "log2_2_to_sum_theta_H_of_B_of_W": "-2/3 + (1)*log2(3)",
+      "log2_F_theta_D2": "1 + (0)*log2(3)",
+      "log2_F_theta_W": "-2/3 + (1)*log2(3)"
+    },
+    "n2_tricolored_witness": {
+      "A": [
+        0,
+        1,
+        4,
+        6,
+        9,
+        10
+      ],
+      "B": [
+        0,
+        2,
+        8,
+        11,
+        14,
+        15
+      ],
+      "C": [
+        0,
+        3,
+        5,
+        7,
+        12,
+        13
+      ],
+      "all_pauli_coefficients_nonzero": true,
+      "cross_sum_free": true,
+      "distinct_labels": true,
+      "is_tricolored_sum_free": true,
+      "matched": true,
+      "note": "For T_pauli^{x2} the six matched coefficients are +-1 and are removed by a diagonal rescaling on the fourth leg, giving <6>_4 as a monomial restriction.",
+      "ordered_triples": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          4,
+          8,
+          12
+        ],
+        [
+          6,
+          11,
+          13
+        ],
+        [
+          9,
+          14,
+          7
+        ],
+        [
+          10,
+          15,
+          5
+        ]
+      ],
+      "pauli_coefficients": [
+        1,
+        1,
+        1,
+        -1,
+        -1,
+        1
+      ],
+      "r": 6
+    },
+    "ranks_D2_W": {
+      "R_D2": 2,
+      "R_W": 3,
+      "W_slices": {
+        "M0": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "M1": [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "0"
+          ]
+        ],
+        "rank_M0": 1,
+        "rank_M1": 2
+      },
+      "det_grid_identity_minus_beta_squared": true,
+      "flattening_rank_D2": 2,
+      "flattening_rank_W": 2,
+      "rank_gap_RW_minus_RD2": 1,
+      "rank_one_locus_single_line": true
+    },
+    "twisted_invariants": {
+      "identical_complete_profile": true,
+      "identical_singleton_grams": true,
+      "pauli": {
+        "balanced": true,
+        "cut_profile": [
+          4,
+          4,
+          16,
+          4,
+          16,
+          4,
+          4
+        ],
+        "cut_profile_complement_equal": true,
+        "pt00_rank": 4,
+        "pt01_rank": 16,
+        "rho01_rank": 4,
+        "rho01_trace": "16",
+        "singleton_grams": [
+          [
+            [
+              "4",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "4",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "4",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "4"
+            ]
+          ],
+          [
+            [
+              "4",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "4",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "4",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "4"
+            ]
+          ],
+          [
+            [
+              "4",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "4",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "4",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "4"
+            ]
+          ],
+          [
+            [
+              "4",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "4",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "4",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "4"
+            ]
+          ]
+        ],
+        "support_size": 16
+      },
+      "spectator_filter_witness": {
+        "baseline_trivial_pt01_rank": 4,
+        "filtered_trivial_matches_pauli_pt_rank": true,
+        "filters": [
+          {
+            "diag": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "invertible": true,
+            "pt01_rank": 4,
+            "rho01_rank": 4,
+            "spectator_party": 2
+          },
+          {
+            "diag": [
+              1,
+              2,
+              1,
+              1
+            ],
+            "invertible": true,
+            "pt01_rank": 16,
+            "rho01_rank": 4,
+            "spectator_party": 2
+          },
+          {
+            "diag": [
+              1,
+              1,
+              3,
+              1
+            ],
+            "invertible": true,
+            "pt01_rank": 16,
+            "rho01_rank": 4,
+            "spectator_party": 2
+          },
+          {
+            "diag": [
+              2,
+              1,
+              1,
+              5
+            ],
+            "invertible": true,
+            "pt01_rank": 16,
+            "rho01_rank": 4,
+            "spectator_party": 2
+          },
+          {
+            "diag": [
+              1,
+              1,
+              1,
+              7
+            ],
+            "invertible": true,
+            "pt01_rank": 16,
+            "rho01_rank": 4,
+            "spectator_party": 2
+          }
+        ],
+        "pauli_pt01_rank": 16,
+        "pt_rank_changed_under_invertible_filter": true
+      },
+      "trivial": {
+        "balanced": true,
+        "cut_profile": [
+          4,
+          4,
+          16,
+          4,
+          16,
+          4,
+          4
+        ],
+        "cut_profile_complement_equal": true,
+        "pt00_rank": 4,
+        "pt01_rank": 4,
+        "rho01_rank": 4,
+        "rho01_trace": "16",
+        "singleton_grams": [
+          [
+            [
+              "4",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "4",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "4",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "4"
+            ]
+          ],
+          [
+            [
+              "4",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "4",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "4",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "4"
+            ]
+          ],
+          [
+            [
+              "4",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "4",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "4",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "4"
+            ]
+          ],
+          [
+            [
+              "4",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "4",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "4",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "4"
+            ]
+          ]
+        ],
+        "support_size": 16
+      }
+    },
+    "wave9_constant": {
+      "H2_at_third": "log2(3) - 2/3",
+      "binomial_all_below_limit": true,
+      "binomial_diagnostic": [
+        {
+          "C": 1,
+          "below_limit": true,
+          "n": 1
+        },
+        {
+          "C": 4,
+          "below_limit": true,
+          "n": 2
+        },
+        {
+          "C": 15,
+          "below_limit": true,
+          "n": 3
+        },
+        {
+          "C": 28,
+          "below_limit": true,
+          "n": 4
+        },
+        {
+          "C": 120,
+          "below_limit": true,
+          "n": 5
+        },
+        {
+          "C": 495,
+          "below_limit": true,
+          "n": 6
+        },
+        {
+          "C": 1001,
+          "below_limit": true,
+          "n": 7
+        },
+        {
+          "C": 4368,
+          "below_limit": true,
+          "n": 8
+        },
+        {
+          "C": 18564,
+          "below_limit": true,
+          "n": 9
+        },
+        {
+          "C": 38760,
+          "below_limit": true,
+          "n": 10
+        },
+        {
+          "C": 170544,
+          "below_limit": true,
+          "n": 11
+        },
+        {
+          "C": 735471,
+          "below_limit": true,
+          "n": 12
+        }
+      ],
+      "binomial_diagnostic_n_max": 12,
+      "bracket": [
+        "3571652/1000000",
+        "3571653/1000000"
+      ],
+      "bracket_verified_by_integer_cubes": true,
+      "c_cubed": "729/16",
+      "c_expression": "2^(2*H2(1/3)) = 9 / 2^(4/3) = (729/16)^(1/3)",
+      "c_gt_3": true,
+      "c_gt_sqrt6": true,
+      "c_lt_4": true,
+      "finite_values": {
+        "tau(1)=1": 1,
+        "tau(2)=2": 2,
+        "tau(4)=6": 6
+      },
+      "theta_bracket_verified": true,
+      "theta_expression": "3 / 2^(2/3)",
+      "theta_squared_equals_c": true
+    }
+  },
+  "failed_checks": [],
+  "hidden_assumptions": [
+    {
+      "assumption": "B(T) is treated as 'complete bipartite information' for a G_GL-invariant question.",
+      "consequence": "Determination fails definitionally whenever a B-fiber contains GL-inequivalent tensors.",
+      "id": "H1",
+      "why_hidden": "B is only G_U-invariant (LU-invariant); restriction/prices are G_GL-invariant."
+    },
+    {
+      "assumption": "For n=3 the labeled profile B is 'complete'.",
+      "consequence": "B cannot see the hyperdeterminant/three-tangle and is incomplete by construction.",
+      "id": "H2",
+      "why_hidden": "B records only the three one-party marginal spectra; 3-qubit LU moduli are 5-dimensional."
+    },
+    {
+      "assumption": "P_theta is an independent geometric-price construction.",
+      "consequence": "The 'unconditional geometric-price separation' is a repackaging of the textbook GHZ/W CVZ separation.",
+      "id": "H3",
+      "why_hidden": "P_theta = L log2 F_theta is a scalar multiple of one CVZ quantum functional."
+    },
+    {
+      "assumption": "Non-GL / non-LU orbit inequivalence is a resource cost or price separation.",
+      "consequence": "PT rank, hyperdeterminant, I_33 witness different orbits, not different measured costs.",
+      "id": "H4",
+      "why_hidden": "Orbit inequivalence only says no local invertible map relates the tensors; a monotone/spectral point must still be exhibited."
+    },
+    {
+      "assumption": "Displayed-basis monomial box maxima measure the coherent subrank Q~.",
+      "consequence": "Wave-9 exact value is a lower bound for Q~, not a determination; Q~ is not a spectral point (fails multiplicativity).",
+      "id": "H5",
+      "why_hidden": "Q_M fails GL invariance and monotonicity; coherent basis changes can strictly raise it."
+    },
+    {
+      "assumption": "The abstract geometric-price axioms leave room for many distinct prices.",
+      "consequence": "No independent 'geometric price' degree of freedom exists at the abstract level.",
+      "id": "H6",
+      "why_hidden": "A1,A2,A5,TB+HL/A6 force a unique mean-width functional W_2."
+    },
+    {
+      "assumption": "Minimal CA depth/volume are intrinsic resource costs of a spacetime tensor.",
+      "consequence": "Rule-150 separation is a presentation-class fact with no static-to-causal bridge.",
+      "id": "H7",
+      "why_hidden": "They are minima over a declared layered CA presentation class; different classes or radii change them."
+    },
+    {
+      "assumption": "Balanced geometric-price separation of Delta_4/M_2 is an independent geometric question.",
+      "consequence": "The central bounded campaign is equivalent to a major open complexity conjecture.",
+      "id": "H8",
+      "why_hidden": "Round-17 realizes a GP1-GP7 balanced separator iff omega>2 (open)."
+    },
+    {
+      "assumption": "The connected balanced all-n T1_m/T2_m rank family is an irreducibly n-party phenomenon.",
+      "consequence": "Its rank gap and any spectral separation inherit the omega>2 condition from the seed.",
+      "id": "H9",
+      "why_hidden": "It is a controlled shared-party Bell lift of the 3-party M2/Delta_4 seed (party A splits)."
+    },
+    {
+      "assumption": "Finite exact scans (boxes, graphs, catalogues) constrain asymptotic invariants.",
+      "consequence": "Finite catalogues cannot settle Q~, omega>2 or R~(U_3)>3.",
+      "id": "H10",
+      "why_hidden": "Bounded enumeration proves finite facts only; Kleinberg's theorem is asymptotic and its threshold is unspecified."
+    }
+  ],
+  "hygiene": {
+    "all_ok": true,
+    "modules": [
+      {
+        "float_or_complex_literals": [],
+        "forbidden_imports": [],
+        "imports": [],
+        "ok": true,
+        "path": "experiments/round18_heterodox/__init__.py",
+        "sibling_lane_import_hits": []
+      },
+      {
+        "float_or_complex_literals": [],
+        "forbidden_imports": [],
+        "imports": [
+          "__future__",
+          "collections",
+          "fractions",
+          "itertools",
+          "typing"
+        ],
+        "ok": true,
+        "path": "experiments/round18_heterodox/core.py",
+        "sibling_lane_import_hits": []
+      },
+      {
+        "float_or_complex_literals": [],
+        "forbidden_imports": [],
+        "imports": [
+          "__future__",
+          "hashlib",
+          "typing"
+        ],
+        "ok": true,
+        "path": "experiments/round18_heterodox/sections.py",
+        "sibling_lane_import_hits": []
+      },
+      {
+        "float_or_complex_literals": [],
+        "forbidden_imports": [],
+        "imports": [
+          "__future__",
+          "ast",
+          "csv",
+          "fractions",
+          "hashlib",
+          "json",
+          "pathlib",
+          "typing"
+        ],
+        "ok": true,
+        "path": "experiments/round18_heterodox/run_all.py",
+        "sibling_lane_import_hits": []
+      },
+      {
+        "float_or_complex_literals": [],
+        "forbidden_imports": [],
+        "imports": [
+          "__future__",
+          "ast",
+          "csv",
+          "experiments",
+          "fractions",
+          "hashlib",
+          "json",
+          "pathlib",
+          "pytest"
+        ],
+        "ok": true,
+        "path": "tests/test_round18_heterodox.py",
+        "sibling_lane_import_hits": []
+      }
+    ]
+  },
+  "lane": "round18_heterodox",
+  "novelty_verdicts": [
+    {
+      "heterodox_verdict": "Not a new phenomenon: the separation is the classical GHZ/W dichotomy. The novelty is at most the exact finite-metric packaging.",
+      "prior_art": "GHZ vs W SLOCC/LU classification: Cayley 2x2x2 hyperdeterminant (1845), CKW three-tangle (2000), Acin et al. 5-parameter classification (2000), Dur-Vidal-Cirac SLOCC classification (2000); CVZ quantum functionals (2017/2023) already separate GHZ from W.",
+      "program_mechanism": "Unconditional B-matched separation D_2 vs W by CVZ F_theta"
+    },
+    {
+      "heterodox_verdict": "Reducible to CVZ spectral point plus scale; no independent geometric content.",
+      "prior_art": "Exact identity H = L log2 F_theta shows P_theta is a scalar multiple of a single CVZ quantum functional; mean-width/star-metric geometry is elementary.",
+      "program_mechanism": "Finite-metric geometric price P_theta (GP1-GP8) on star metrics"
+    },
+    {
+      "heterodox_verdict": "Combinatorial prior art restated; basis-dependent monomial quantity, not the coherent asymptotic subrank Q~.",
+      "prior_art": "Kleinberg arXiv:1605.08416v1 (2016) and KSS (2016/2018) tri-colored sum-free growth rate 2^{H_2(1/3)}; the box-to-TCSF reduction is elementary.",
+      "program_mechanism": "Wave-9 exact Q_M~ = 2^{2H_2(1/3)} = 9/2^{4/3}"
+    },
+    {
+      "heterodox_verdict": "Modest packaging novelty; a rigidity/no-go result rather than a new family of geometric prices.",
+      "prior_art": "Classical support-function / cosine-transform / Minkowski-additive convex geometry machinery (Strassen support functionals; classical integral geometry).",
+      "program_mechanism": "All-dimensional Conjecture-F theorem (f=W_2 under A1,A2,A5,TB+HL/A6)"
+    },
+    {
+      "heterodox_verdict": "Elementary but useful; correctly scoped by R17COHER-04.",
+      "prior_art": "Elementary linear algebra: monomial/coordinate-subrank notions are basis-dependent by definition; Strassen/CVZ define Q via arbitrary local maps.",
+      "program_mechanism": "Q_M not GL-invariant; coherent counterexample (A^{x3})<2>_3"
+    },
+    {
+      "heterodox_verdict": "Classical; yields LU/GL orbit inequivalence, no monotone cost on this pair.",
+      "prior_art": "Classical projective representations / Brauer group of Z_2 x Z_2; the Pauli cocycle gives M_2(C).",
+      "program_mechanism": "Twisted group algebra C^4 vs M_2(C) for T_trivial vs T_pauli"
+    }
+  ],
+  "owner": "round18-heterodox",
+  "parameters": {
+    "binomial_diagnostic_n_max": 12,
+    "ca_check_N": 5,
+    "ca_cuts_checked": 1022,
+    "ca_max_depth": 4,
+    "ca_rules_enumerated": 256,
+    "d_identity_max": 60,
+    "exact_arithmetic": "int, Fraction, Q(sqrt(2)), GF(2) bit masks, exact a+b*log2(3) lattice",
+    "n2_witness_r": 6,
+    "no_clock": true,
+    "no_floating_point_in_lane_math": true,
+    "no_randomness": true,
+    "no_sibling_imports": true,
+    "note": "Bounded searches certify finite facts only; no asymptotic claim is promoted from finite enumeration.",
+    "target_artifacts_hashed": 25
+  },
+  "prefix": "R18HET-",
+  "primary_sources": [
+    {
+      "citation": "Matthias Christandl, Peter Vrana, Jeroen Zuiddam, 'Universal points in the asymptotic spectrum of tensors', arXiv:1709.07851v3, J. Amer. Math. Soc. 36(1) (2023) 31-79",
+      "doi": "10.1090/jams/996; arXiv 10.48550/arXiv.1709.07851",
+      "html_url": "https://arxiv.org/html/1709.07851v3",
+      "id": "CVZ17",
+      "notes": "Confirms the program's cited CVZ theorem numbers and that the quantum functionals are suprema over the entanglement polytope Delta_T = {(r_1(s),...,r_k(s)) : s in closure(G.t)}. The quantum functionals already separate GHZ from W in this framework.",
+      "quote": "Corollary 3.31. Let theta in P_s(B). Then F^theta = F_theta is a point in the asymptotic spectrum Delta(T), a universal spectral point.",
+      "quote_sha256": "d748fecbd21822b15fc48412521e06867111a9c18afbbd6d06baaa5535c6b8de",
+      "status": "fetched_verified",
+      "url": "https://arxiv.org/abs/1709.07851",
+      "verified_labels": [
+        "Example 1.4 (Gauge points: zeta_(i)(f)=dim V_i, universal spectral points)",
+        "Proposition 1.6 (Q~(a)=min_xi xi(a), R~(a)=max_xi xi(a))",
+        "Definition 3.32 (Quantum simplex)",
+        "Theorem 3.30 (E^theta(t)=E_theta(t))",
+        "Corollary 3.31 (F^theta=F_theta is a universal spectral point)",
+        "Corollary 5.7 (asymptotic slice rank min_theta 2^{E^theta(t)})",
+        "D_{(k-1,1)} encodes the (generalised) W state"
+      ],
+      "version": "v3 (26 May 2018)"
+    },
+    {
+      "citation": "Robert Kleinberg, 'A nearly tight upper bound on tri-colored sum-free sets in characteristic 2', arXiv:1605.08416v1 (single version, 26 May 2016)",
+      "doi": "10.48550/arXiv.1605.08416",
+      "id": "KLEINBERG16",
+      "notes": "Unrefereed v1 preprint; lower bound is asymptotic with an unspecified threshold. The rate gives 2^{H_2(1/3)} in F_2^m; the displayed-basis box connection uses m=2n and is a monomial quantity only.",
+      "quote": "the size of any tri-colored sum-free set in F_2^n is bounded above by 6 C(n, floor(n/3)) ... there exist tri-colored sum-free sets ... of size greater than C(n, floor(n/3)) * 2^{-sqrt(16 n / 3)} for all sufficiently large n.",
+      "quote_sha256": "5cbe8e73720c5cc16326f158cd43163f88120d301372448a1bb13197d0cf6eab",
+      "status": "fetched_verified",
+      "url": "https://arxiv.org/abs/1605.08416v1",
+      "verified_labels": [
+        "Abstract & Theorem 1: upper bound 6*C(n, floor(n/3)) in F_2^n",
+        "Abstract & Section 3: lower bound > C(n, floor(n/3))*2^{-sqrt(16n/3)} for all sufficiently large n"
+      ],
+      "version": "v1 (26 May 2016), single version, no journal reference shown"
+    },
+    {
+      "citation": "A. Acin, A. Andrianov, L. Costa, E. Jane, J. I. Latorre, R. Tarrach, 'Generalized Schmidt decomposition and classification of three-quantum-bit states', arXiv:quant-ph/0003050v3, Phys. Rev. Lett. 85 (2000) 1560",
+      "doi": "10.1103/PhysRevLett.85.1560",
+      "id": "AAJT00",
+      "notes": "The LU-moduli space of generic pure 3-qubit states is 5-dimensional, whereas B records only 3 marginal spectra; B is incomplete by construction.",
+      "quote": "It is uniquely characterized by the five entanglement parameters. It leads to a complete classification of the three-quantum-bit states.",
+      "quote_sha256": "ccfad43586cca66e7e0b9b2318aaf664365aa3a5a7508b8a1ecee4fda838a569",
+      "status": "fetched_verified",
+      "url": "https://arxiv.org/abs/quant-ph/0003050",
+      "verified_labels": [
+        "Abstract: canonical form uniquely characterized by five entanglement parameters; complete classification of three-qubit states"
+      ],
+      "version": "v3 (20 Sep 2000)"
+    },
+    {
+      "citation": "Valerie Coffman, Joydip Kundu, William K. Wootters, 'Distributed Entanglement', arXiv:quant-ph/9907047v2, Phys. Rev. A 61 (2000) 052306",
+      "doi": "10.1103/PhysRevA.61.052306",
+      "id": "CKW00",
+      "notes": "Together with the Cayley hyperdeterminant (Det = +-4*three-tangle/4) this is the classical invariant distinguishing GHZ/D_2 from W.",
+      "quote": "Further exploration of this result leads to a definition of the 'three-way tangle' of the system, which is invariant under permutations of the qubits.",
+      "quote_sha256": "6953235454f9a05a0780ddfd868282d585d3092fb5b195e34c47f3e6a7d77dfd",
+      "status": "fetched_verified",
+      "url": "https://arxiv.org/abs/quant-ph/9907047",
+      "verified_labels": [
+        "Abstract: three-way tangle, invariant under qubit permutations; GHZ nonzero, W zero"
+      ],
+      "version": "v2 (24 Jul 1999)"
+    },
+    {
+      "citation": "V. Strassen, 'The asymptotic spectrum of tensors' (1988) and 'Degeneration and complexity of bilinear maps' (1991), as cited by CVZ17",
+      "doi": "n/a",
+      "id": "STRASSEN88_91",
+      "notes": "Honest provenance limit: only quoted through CVZ17 here.",
+      "quote": "cited in CVZ17 bibliography and main text",
+      "quote_sha256": "05df7d82a5b51f89b92110691127056d8de436340c7cf82eeacc32bc03542c36",
+      "status": "cited_not_refetched",
+      "url": "cited via https://arxiv.org/abs/1709.07851",
+      "verified_labels": [
+        "Gauge points Eq. (3.10); support functionals; asymptotic spectrum"
+      ],
+      "version": "cited inside CVZ17 (not independently re-fetched in this lane)"
+    },
+    {
+      "citation": "VZ26 arXiv:2611.34664v1, ALP26 arXiv:2604.01386v2, BCFLN26 arXiv:2604.18283v2, SDW26 arXiv:2601.21553v2 and other 2026 sources cited by the program",
+      "doi": "n/a",
+      "id": "R17_2026_PREPRINTS",
+      "notes": "Heterodox caution: several load-bearing statements (exotic spectral points, asymptotic-rank bounds) rest on unrefereed 2026 preprints whose claims are not independently verified here.",
+      "quote": "carried as program citations only",
+      "quote_sha256": "59af8138a514f055e1e42cb5bbab7b977e7ac89c8bda2749b84c9d4ca5e53e0a",
+      "status": "carried_unverified",
+      "url": "recorded in committed Round-17 lanes",
+      "verified_labels": [
+        "relied on for asymptotic rank/spectral-point statements"
+      ],
+      "version": "unrefereed 2026 preprints; not re-fetched in this lane"
+    }
+  ],
+  "redirected_questions": [
+    {
+      "id": "Q1",
+      "question": "Is the locally filtered spectral region M(T)=closure B(GL.T) (or the entanglement polytope Delta_T) a complete invariant for all universal spectral points / asymptotic restriction?",
+      "status": "open_on_balanced_locus_reduces_to_omega_gt_2",
+      "why": "It is the gauge-correct replacement for B; CVZ quantum functionals are maxima over Delta_T. B-determination is a strawman (one point of a polytope)."
+    },
+    {
+      "id": "Q2",
+      "question": "Does Delta_T determine the asymptotic restriction preorder (i.e. T >_asym S iff Delta_T contains/dominates Delta_S)?",
+      "status": "open; classical GIT-flavoured",
+      "why": "Moment polytopes/moment cones are the natural geometric complete invariants in GIT."
+    },
+    {
+      "id": "Q3",
+      "question": "Find an explicit universal spectral point (or prove none exists) separating Delta_4 from M_2 inside the all-cuts-flat balanced locus.",
+      "status": "equivalent_to_omega_gt_2",
+      "why": "This is equivalent to omega>2 and is the only load-bearing separation target."
+    },
+    {
+      "id": "Q4",
+      "question": "Does noncommutativity of the twisted group algebra C^omega[G] produce a restriction-monotone cost, or only LU/GL orbit inequivalence?",
+      "status": "no_monotone_known; classical Brauer-class invariant",
+      "why": "T_trivial/T_pauli have C^4 vs M_2(C) algebras yet identical R=R~=16 and class-K values; the exact question is whether a monotone separates them."
+    },
+    {
+      "id": "Q5",
+      "question": "Is there a genuine static-to-causal bridge (a restriction-monotone quantity of the spacetime tensor equal to a realization cost asymptotically)?",
+      "status": "open; presentation-relative costs currently",
+      "why": "The additive ring-CA class has B<->lambda and matched B-factorizable prices, so any bridge must be presentation-dependent or leave the additive class."
+    },
+    {
+      "id": "Q6",
+      "question": "For Q~=lim Q(T^n)^{1/n}, find a coherent construction beating the monomial rate 9/2^{4/3}, or prove Q~ equals the monomial rate.",
+      "status": "open; coherent-vs-monomial gap untouched",
+      "why": "Q~ is not a spectral point (fails multiplicativity), so this is a separate combinatorial-algebraic target; 9/2^{4/3} is the tri-coloured sum-free rate."
+    },
+    {
+      "id": "Q7",
+      "question": "Classify all 3-qubit LU/SLOCC orbits and for each decide whether B determines the spectral points; for 3 qubits the classical AAJT/hyperdeterminant classification already answers this.",
+      "status": "3_qubit_case_classical_closed",
+      "why": "The 3-qubit case is closed by Acin-Andrianov-Costa-Jane-Latorre-Tarrach (5 parameters), CKW (three-tangle) and the Cayley hyperdeterminant; the open frontier starts at d=3 balanced or n>=4."
+    }
+  ],
+  "residual_risks": [
+    "Primary 2026 preprints (VZ26/ALP26/BCFLN26/SDW26 etc.) were not re-fetched; statements resting on them are carried as program citations, not independently verified.",
+    "Strassen 1988/1991 was verified only through CVZ17 citations, not re-fetched directly.",
+    "The dimension count '3-dim B space vs 5-dim 3-qubit LU moduli' uses the AAJT classification statement (five entanglement parameters) rather than an explicit symbolic Jacobian rank computation in this lane.",
+    "The audit does not refute the program's carefully scoped claims; its heterodox content is re-framing (gauge mismatch, rescaling, basis dependence, presentation relative cost) plus exact counterexamples; the program's own audited qualification language already anticipates several of these.",
+    "The CA reconstruction checks N=5 only (1022 cuts, radius-one depths 1 vs 2); general-N statements are not re-proved here.",
+    "The Clausen/CA depth result is finite; bounded searches certify finite facts only.",
+    "The exact PT non-invariance witness uses a spectator-party filter; the program's own claims only assert LU invariance of PT rank and use balance/1-uniform rigidity for non-GL, so this is a clarification/strengthened caveat, not a refutation of R17PAULI-11.",
+    "Q~ = [9/2^{4/3},4] remains open; omega>2 and R~(U_3)>3 remain open; no new separator is claimed by this lane."
+  ],
+  "round": 18,
+  "startup_web_search": {
+    "cvz_html_get_content_response_id": "my0rrj3g99tt13",
+    "fetch_response_id": "my0rr9k0n89mla",
+    "fetched_urls": [
+      "https://arxiv.org/abs/1709.07851",
+      "https://arxiv.org/html/1709.07851v3",
+      "https://arxiv.org/abs/1605.08416v1",
+      "https://arxiv.org/abs/quant-ph/0003050",
+      "https://arxiv.org/abs/quant-ph/9907047"
+    ],
+    "queries": [
+      "Christandl Vrana Zuiddam universal points asymptotic spectrum tensors quantum functionals GHZ W example",
+      "Kleinberg nearly tight upper bound tri-colored sum-free sets characteristic 2 arXiv 1605.08416",
+      "Coffman Kundu Wootters distributed entanglement 3-tangle GHZ W three qubits",
+      "Acin Andrianov Costa Jane Tarrach 3-qubit pure states five entanglement invariants hyperdeterminant"
+    ],
+    "search_response_id": "my0rr66j0gdjzk"
+  },
+  "test_command": "python3 -m pytest -q tests/test_round18_heterodox.py",
+  "verdict_ledger": {
+    "counts": {
+      "confirmed": 13,
+      "confirmed_with_counterexample": 1,
+      "confirmed_with_qualification": 7,
+      "confirmed_with_reframing": 2
+    },
+    "entries": [
+      {
+        "audit_note": "Exact recomputation matches. Heterodox note: this is the classical Cayley 1845 hyperdeterminant / CKW 2000 three-tangle, hence the simplest established-math explanation of the D_2 vs W separation.",
+        "claim": "Cayley hyperdeterminant Det(D_2)=2 != 0, Det(W)=0",
+        "id": "R17UNCOND-04",
+        "verdict": "confirmed"
+      },
+      {
+        "audit_note": "Exact LogF arithmetic matches; textbook CVZ quantum-functional separation of the GHZ and W SLOCC classes.",
+        "claim": "F_theta(D_2)=2 > F_theta(W)=(27/4)^{1/3} with log gap (1/3)log2(32/27)",
+        "id": "R17UNCOND-07",
+        "verdict": "confirmed"
+      },
+      {
+        "audit_note": "Values confirmed; reframed: H=L log2 F_theta is a scalar multiple of one CVZ spectral point (exact identity certified in this lane). No geometric content beyond the CVZ point and the scale L.",
+        "claim": "finite spectral-space geometric-price counterexample on K_theta",
+        "id": "R17UNCOND-12",
+        "verdict": "confirmed_with_reframing"
+      },
+      {
+        "audit_note": "Values confirmed; equals (3/2) log2 F_theta. The separation is the CVZ GHZ/W separation rescaled by L=3/2, and D_2 is GL-filtered GHZ_3.",
+        "claim": "P_theta(D_2)=3/2, P_theta(W)=(3/2)log2 3-1, gap (1/2)log2(32/27)",
+        "id": "R17GEO-15",
+        "verdict": "confirmed_with_reframing"
+      },
+      {
+        "audit_note": "Confirmed; consequence: all CVZ points are blind on balanced matched-B pairs (Delta_4/M_2, Y_3/U_3), leaving only exotic points or omega>2.",
+        "claim": "CVZ quantum functionals constant on balanced tripartite tensors",
+        "id": "R17GEO-16",
+        "verdict": "confirmed"
+      },
+      {
+        "audit_note": "Elementary exact linear algebra; party-0 injectivity is a light hypothesis.",
+        "claim": "diagonal sign-gauge removes Pauli phases on matchings (party-0 injective)",
+        "id": "R17PAULI-03",
+        "verdict": "confirmed"
+      },
+      {
+        "audit_note": "Exact arithmetic and tri-coloured sum-free reduction confirmed; qualification: this is displayed-basis asymptotic MONOMIAL subrank, a basis-dependent, non-monotone combinatorial constant, not the coherent Q~.",
+        "claim": "Q_M~(T_trivial)=Q_M~(T_pauli)=2^{2H_2(1/3)}=9/2^{4/3}",
+        "id": "R17PAULI-05",
+        "verdict": "confirmed_with_qualification"
+      },
+      {
+        "audit_note": "Integer cubes/brackets independently recomputed and match.",
+        "claim": "exact radical/bracket certificates for 9/2^{4/3}",
+        "id": "R17PAULI-06",
+        "verdict": "confirmed"
+      },
+      {
+        "audit_note": "Exact cut-rank recomputation matches on all 14 ordered cuts.",
+        "claim": "T_trivial, T_pauli identical 14-cut profile [4,4,16,4,16,4,4], balanced",
+        "id": "R17PAULI-10",
+        "verdict": "confirmed"
+      },
+      {
+        "audit_note": "Ranks recomputed (4 vs 16). New exact witness: invertible filter diag(1,2,1,1) on spectator party 2 maps T_trivial PT rank to 16, so PT rank is an LU invariant only, not GL-invariant or monotone. Non-GL is only via balance/1-uniform rigidity.",
+        "claim": "PT rank of rho_01 is 4 (trivial) vs 16 (pauli), non-LU",
+        "id": "R17PAULI-11",
+        "verdict": "confirmed_with_counterexample"
+      },
+      {
+        "audit_note": "Valid via 1-uniform rigidity; qualification: this is orbit inequivalence, not a monotone/price separation (no constructive spectral point separates).",
+        "claim": "T_trivial/T_pauli non-GL and restriction-incomparable",
+        "id": "R17PAULI-12",
+        "verdict": "confirmed_with_qualification"
+      },
+      {
+        "audit_note": "Exact recomputation matches (full support 8 values 2,3,3,3,5,5,5,9; A^{-1} contracts back to <2>_3). Supports the basis-dependence of Q_M/Q_M~.",
+        "claim": "(A^{x3})<2>_3 has Q_M=1 < Q=2 (coherent gap)",
+        "id": "R17COHER-04",
+        "verdict": "confirmed"
+      },
+      {
+        "audit_note": "Constant and theta^2 relation confirmed; Kleinberg is an unrefereed v1 preprint and the lower bound is asymptotic with unspecified threshold.",
+        "claim": "Q_M~=theta^2=9/2^{4/3} via Kleinberg + KSS",
+        "id": "R17COHER-07",
+        "verdict": "confirmed_with_qualification"
+      },
+      {
+        "audit_note": "Lower endpoint is monomial Q_M~; upper 4 is singleton flattening/gauge. Interval is not tight and Q~ is not a spectral point.",
+        "claim": "interval [9/2^{4/3},4] for Q~(T_trivial/T_pauli)",
+        "id": "R17COHER-08",
+        "verdict": "confirmed_with_qualification"
+      },
+      {
+        "audit_note": "Confirmed as LU/basis-dependent diagnostics; PT rank is not GL-invariant (see spectator-filter witness) and Fourier support is basis-dependent.",
+        "claim": "coherent contrast: Fourier support 16 vs 64, PT rank 4 vs 16",
+        "id": "R17COHER-09",
+        "verdict": "confirmed_with_qualification"
+      },
+      {
+        "audit_note": "Elementary box/diagonal equivalence; independently checked on the n=2 witness.",
+        "claim": "Q_M(T^{x n}) = tcsf(F_2^{2n}) for twisted tensors",
+        "id": "R17BALCON-03",
+        "verdict": "confirmed"
+      },
+      {
+        "audit_note": "Confirmed; consequence: determining Q~ would not produce a spectral point or price, so the Round-18 'attack Q~' target is not a price-separation target.",
+        "claim": "Q~ is not a universal spectral point (fails multiplicativity)",
+        "id": "R17BALCON-09",
+        "verdict": "confirmed"
+      },
+      {
+        "audit_note": "Load-bearing negative; consistent with CVZ balanced-constancy.",
+        "claim": "class-K blindness on matched all-cuts-flat pairs; no separator",
+        "id": "R17BALCON-11",
+        "verdict": "confirmed"
+      },
+      {
+        "audit_note": "Confirmed; the only below-threshold ledger member (Y_3, R~=3) has no matched partner.",
+        "claim": "endpoint ledger: all declared pairs intersect; no disjoint interval",
+        "id": "R17BALCON-12",
+        "verdict": "confirmed"
+      },
+      {
+        "audit_note": "N=5 recomputed: d(5)=3, lambda identical on all 1022 cuts, tensors distinct. Qualification: this is matched spectra of two different tensors, not a price separation.",
+        "claim": "Rule-150 depth-T and depth-(d(N)-T) tensors distinct with identical B",
+        "id": "R17CA-05",
+        "verdict": "confirmed_with_qualification"
+      },
+      {
+        "audit_note": "N=5 recomputed: minimal depths 1 vs 2 over the 256 radius-one rules. Qualification: presentation-class-relative cost; no static-to-causal bridge.",
+        "claim": "minimal radius-one depth = T vs d(N)-T",
+        "id": "R17CA-06",
+        "verdict": "confirmed_with_qualification"
+      },
+      {
+        "audit_note": "Follows from B<->lambda in the additive ring-CA class.",
+        "claim": "scoped no-go: no B-factorizable functional separates matched-profile CA pairs",
+        "id": "R17CA5-03",
+        "verdict": "confirmed"
+      },
+      {
+        "audit_note": "Averages match log-rank sums; reinforces that flat-pair separations are orbit-level / exotic-point-level, not constructive spectral-point-level.",
+        "claim": "no disjoint endpoint interval; class-K averages (18/7, 10/3, 2; 20/7, 4, 2)",
+        "id": "R17W9AUD-11",
+        "verdict": "confirmed"
+      }
+    ],
+    "total": 23
+  }
+}

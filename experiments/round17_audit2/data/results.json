@@ -1,0 +1,4157 @@
+{
+  "acceptance_evidence": {
+    "exact_checks_zero_failures": true,
+    "remaining_contradictions_grouped_count": 9,
+    "remaining_contradictions_occurrence_count": 34,
+    "verdict_counts": {
+      "refuted": 7,
+      "replicated": 39,
+      "replicated_with_qualification": 16,
+      "underdetermined": 4
+    }
+  },
+  "check_summary": {
+    "check_count": 97,
+    "check_failures": 0
+  },
+  "command": "python3 -m experiments.round17_audit2.run_all",
+  "conventions": {
+    "B(T)": "labeled bipartition spectra (Spec rho_A(T)) over nonempty proper labeled cuts",
+    "field": "Q(sqrt2) subset R subset C",
+    "log_forms": "LF(a,b) denotes a + b*log2(3); sign decisions by exact integer comparisons 2^A vs 3^B",
+    "status_labels": [
+      "proved",
+      "independently reproduced",
+      "numerically supported",
+      "conjectural",
+      "refuted"
+    ],
+    "verdict_vocabulary": [
+      "replicated",
+      "replicated_with_qualification",
+      "refuted",
+      "underdetermined"
+    ]
+  },
+  "coordinator_repairs_audit": {
+    "arith_hits": [
+      {
+        "file": "report_round17.md",
+        "line": 38,
+        "quote": "gap `5/3\u2212log_2 3=1/2 log_2(32/27)>0`. Normalizing the CVZ integration over"
+      },
+      {
+        "file": "GOAL_SPEC.md",
+        "line": 215,
+        "quote": "**Guarantee (selected frontier result).** If the clauses below hold, then Round 17 corrects Round 16 and establishes exact results on whether complete labeled bipartition spectra `B(T)` determine geometric tensor prices: **Unconditional separation (remediation):** the explicit B-matched pair `D_2=|000>+\u221a2|111>` and `U_2=W=|011>+|101>+|110>` has identical complete labeled spectra `{1/3,2/3}` and local dimensions `(2,2,2)`, but the uniform CVZ quantum functional separates them: `F_theta(D_2)=2 > F_theta(U_2)=(27/4)^{1/3}` (exact log gap `5/3\u2212log_2 3 = (1/2)log_2(32/27)>0`), and an explicitly constructed CVZ-induced admissible geometric price `P_theta` on the finite unit-equilateral 3-point metric (GP1\u2013GP8) gives `P_theta(D_2)=3/2 > P_theta(U_2)=(3/2)log_2 3\u22121`; hence the universal determination statement is refuted unconditionally within the declared finite-metric geometric-price axiom class, while the unverified source `P_E` at `d=2,3` and the balanced locus remain open. We also resolve the normalization `F^{1/e}` obstruction, prove the perimeter identity `\u03a3 delta_F(pairs)=2`, two-party rank uniqueness, the 3-qubit B-fiber determination dichotomy, and `F_theta` separation for `D_d/U_d` for all `d\u22603` (`4d^3\u221227(d\u22121)^2=(d\u22123)^2(4d\u22123)`). the literal tripartite family `D_d/U_d` has unconditional identical complete labeled profiles and local-GL equivalence `D_d~Y_d` (so `P(D_d)=P(Y_d)` for every restriction-monotone price), with conditional Euclidean separation for the sufficient-inequality range `d\u226525` (actual threshold open in `2\u2264d\u226424` incl. `d=3`; `U_d` not GL-equivalent to `Y_d`); a balanced `d=3` pair `Y_3`/`U_3=cw_2` has identical complete spectra and maximally mixed marginals and unconditional exact tensor-rank separation `R_C(Y_3)=3` vs `R_C(U_3)=4` (with border/asymptotic/subrank differences subject to the cited dependencies CW04/07/09/10), eliminating the local-filtering loophole at Level I without a geometric-price separator; connected four-party `D_4/Q_8` group tensors and an `OA/AME(4,4)` phase pair are isospectral on all 14 cuts; qubit stabilizer tensors satisfy a cut-collapse theorem (`B` equality iff LC-equivalent with equal rank/border/restriction/network cost) and cut-incidence determination dichotomy (`rank 2^{n-1}-1`, `ker dim 2^{n-1}-n`); inverse cut-LP/resource bounds and an analytic infinite additive-CA duality family (`Rule150` depth `T` vs `d(N)-T`) are proved; Conjecture F is proved for the abstract Minkowski-additive price class; Round-16 `d=25`/entropy/functional-classification overclaims are corrected; primary-source/novelty audit, Lean core and adversarial/spec audits are integrated."
+      },
+      {
+        "file": "manuscript_round17.md",
+        "line": 180,
+        "quote": "`5/3\u2212log_2 3=(1/2)log_2(32/27)>0`. The value on W follows from the CVZ"
+      }
+    ],
+    "central_open_hits": [
+      {
+        "file": "report_round17.md",
+        "line": 450,
+        "quote": "- **P1 central separation:** settle unconditional `B(T)=B(S)\u21d2P_X(T)=P_X(S)`"
+      },
+      {
+        "file": "manuscript_round17.md",
+        "line": 327,
+        "quote": "- **Open:** unconditional `B(T)=B(S)\u21d2P_X(T)=P_X(S)` for a geometric price;"
+      }
+    ],
+    "d2_open_scan": [
+      {
+        "file": "report_round17.md",
+        "line": 24,
+        "quote": "`P_E` of the unverified preprint is not computed at `d=2,3` (its `d\u226525`",
+        "scoped": true
+      },
+      {
+        "file": "report_round17.md",
+        "line": 57,
+        "quote": "Euclidean `P_E` at `d=2,3` and actual threshold below 25 remain open.",
+        "scoped": true
+      },
+      {
+        "file": "report_round17.md",
+        "line": 455,
+        "quote": "at unit equilateral placement, including `d=2,3`; improve ordinary-sum bound",
+        "scoped": true
+      },
+      {
+        "file": "GOAL_SPEC.md",
+        "line": 198,
+        "quote": "**Guarantee (selected frontier result).** If the clauses below hold, then Round 16 reconstructs the Euclidean/arithmetic tensor-geometry foundations in a dedicated understanding phase and proves new exact theorems/refutations/obstructions: complete classification of translation-invariant Minkowski-additive planar segment-law geometric prices under explicit inclusion-monotonicity/(HL) hypotheses (`f=W_2+L_\u03bd`; bare A3 Hausdorff continuity is a proof gap) and refutation of the Minkowski-additivity\u21d2mean-width conjecture (`\u03bc_\u03b5=(1/2+\u03b5 cos3\u03b8)d\u03b8`, 3-4-5 triangle `f=159/25\u2260W_2=6`; central/rotation symmetry uniquely forces `W_2`); exact cut-collapse theorem and matched-cut obstruction (nonnegative all-bipartition flattening-log-rank decomposition of Euclidean price on shared-label products, n=5 kernel vector universally annihilated); `diag_d`/`W_d` sufficient upper-bound-certificate inequality `d\u00b3>27(d\u22121)\u00b2` first at integer `d=25` (certified separation for all `d\u226525`; actual tensor-price separation threshold open below 25, including `d=3`); abstract triple-bound characterization (former Conjecture F) proved via Round-17 foundations F1\u2013F6, scope separated from spectral-point existence; additive-CA flattening theorem `rank_Q=rank_GF2=2^\u03bb` with locality bound and GF(2)/Q field-rank separation witnesses (Rule 110 causal cone T=2 rank 4 vs 5; Rule 22 ring N=4,T=2 rank 8 vs 9 det \u22122); inverse boundary-tensor reconstruction/no-go theorems (flat-spectrum/connectivity `2^\u03bb`, matroid rank-oracle query bound `1+n+\u230an\u00b2/4\u230b`, graph cut-rank reconstruction promise, GHZ_3 vs W_3 all-cut-rank no-go, CA calibration pair/witness); 45-theorem Mathlib-free Lean `Round16` core; and Stage-C independent proof/counterexample and specification audits.",
+        "scoped": true
+      },
+      {
+        "file": "GOAL_SPEC.md",
+        "line": 205,
+        "quote": "| g11-c4 | Geometric price classification/separation: translation-invariant Minkowski-additive planar segment-law prices satisfying (A1),(A2),(A5) plus inclusion monotonicity A6 or sup-norm Lipschitz (HL) on the support-function span (monotonicity implies HL; bare A3 Hausdorff continuity is a proof gap) exactly `f(K)=\u222bh_K d\u03bc` (unique finite signed Radon `\u03bc`, zero barycentre; even part `(1/2)d\u03b8`); converse defines A1,A2,A3,A4,A5+(HL) and A6 iff `\u03bc\u22650`, with signed non-monotone witness `\u03bc_9=(1/2+9cos3\u03b8)d\u03b8` giving `f_9(-T)=-12/25<0`; A3 conjecture refuted by `\u03bc_\u03b5` (positive `0<|\u03b5|\u22641/2`) with exact `W_2=6`, `f_{1/2}=159/25`; reflection/rotation invariance uniquely forces `W_2`; exact rational Fourier injection certificate; rank-profile rigidity `W` vs `GHZ`, `\u0394_4` vs `M_2`; entropy/spectra normalization (base-2 von Neumann entropy of normalized squared spectrum, equals log2 rank only when flat; uniform maximizes entropy): `Y_d=(1/d)\u00d7d`, `U_d=(1/3,2/(3(d\u22121)))\u00d7(d\u22121)`, `H(Y_d)=log2 d`, `H(U_d)=log2 3\u22122/3+(2/3)log2(d\u22121)`, `H(Y_d)>H(U_d)` for all d\u22652 except equality d=3, `U_2=(1/3,2/3)` entropy `log2 3\u22122/3\u22480.918296<1=H(Y_2)`; cut-collapse theorem `H_E(Y)=\u03a3_U a_U(S)\u03bb_Y(U)` with `a_U\u22650` and exact 4-config/2209-product certificates; Gaussian reflection/M\u00f6bius nonnegative cut decomposition and matched-cut obstruction; `diag_d` vs `W_d` upper-bound-certificate inequality `d\u00b3>27(d\u22121)\u00b2` (first integer d=25; certified separation for d\u226525; actual tensor-price separation threshold open for 2\u2264d\u226424 including d=3; tensor powers linear certified gap); exact cut-kernel n\u22646 (3,7,15,31; kernels 1,4,11,26; extra 0,0,1,6); tripod null-direction gap `2u/3` conditional; cut-determination dichotomy `c=3p/2`; abstract triple-bound characterization (former Conjecture F) proved via Round-17 foundations F1\u2013F6 for A1,A2,A5+universal triangle bound (A3/A6 for all compact convex bodies), scope separated from existence of genuine spectral points/Euclidean flat law; higher-dimensional `n\u22653` open/conditional (tetrahedron difference body not a zonotope) | positive geometry/separation theorems |",
+        "scoped": true
+      },
+      {
+        "file": "GOAL_SPEC.md",
+        "line": 209,
+        "quote": "| P | dedicated understanding reconstruction + invariant/gap/open map; new Minkowski-additive price classification and A3-conjecture refutation; cut-collapse/matched-cut obstruction + upper-bound-certificate d=25 diagonal/extension family (actual tensor-price threshold open below 25, d=3 unresolved); additive-CA exact flattening/locality theorem + field-separation witnesses; inverse identifiability/no-go/reconstruction theorems; Lean 45 theorems; source audit; Stage-C independent audits; honest conditional/refuted/open record preserved (`\u03c9=9/4`/tripod contact unverified, Prop 5.2 gap, cut-integral direct-sum failure, 4-party prices 7/6/10, B1-13 open, genuine spectral-point realization/Euclidean flat law separate/conditional, higher-dimensional n\u22653 open/conditional, d=3 actual price threshold open; former Conjecture F proved for the abstract Minkowski-additive price class via Round-17 F1\u2013F6) | conclusion |",
+        "scoped": true
+      },
+      {
+        "file": "GOAL_SPEC.md",
+        "line": 211,
+        "quote": "**Selected certificates:** `experiments/round16_tensor_foundations` (17 claims, 13 tests; 31 checks 0 failures; 12 invariants, 12 gaps, P1\u2013P18; exact reconstruction checks), `round16_euclidean_chart` (18 claims, 25 tests; calibration EPR/GHZ negative control, tripod shifts `2u/3`, `D_*=8/3` vs 3 conditional, cut-integral `36\u226032`, 4-party rectangle prices 7/6/10, convexity non-uniqueness), `round16_arithmetic_geom` (15 claims, 19 tests; arithmetic/adelic reconstruction, SNF atlas 41 rules/1477 entries, place-dependent quadratic multiplication gap, simultaneous adelic comparison non-applicability), `round16_source_audit` (32 claims; 51 entries 21 Direct/17 Abstract/7 Metadata/6 Reported; priority/conditional findings), `round16_ca_lab` (17 claims, 19 tests; 3248/328/328/211440/1624 exact checks; BFG/frame/field separation/MPO), `round16_invariants` (16 claims, 20 tests; Theorems A/B/A2/C/D/E + Theorem F (former Conjecture F, abstract price class); A3 refutation; hypothesis/converse/mu_9 audit), `round16_inverse` (16 claims, 21 tests; 5 theorems + graph/CA/price exact certificates), `round16_separations` (16 claims, 22 tests; 29 checks 0 failures; cut-collapse/2209 certs/upper-bound-certificate d=25/entropy correction/cut-kernel n\u22646), `round16_competitive_discovery` (14 claims, 8 tests; max-M\u00f6bius/Gaussian reflection nonnegative cut decomposition/matched-cut obstruction; 343 pointwise vectors), `proofs/lean/Round16.lean` (45 public + 11 private theorems, no sorryAx, 61 Lake jobs; 12 claims, 3 tests), `sources/round16_findings.md` (51 entries/32 claims; priority audit). **Adversarial:** `round16_adv` (fresh non-importing 123 checks 0 failures; 301,891 weighted field checks; 173-claim ledger 84 replicated/50 qualified/1 refuted/38 underdetermined; original findings and integration repairs: B2 Theorem A converse scoped to even-part 1/2d\u03b8 with cos3\u03b8 witness preserved, A4 C15(i) persistence refuted by Rule22 N4 T2 SNF `[1^8,2]` plus linear-code all-ones SNF proof, ca_lab/A4 cut-count conventions reconciled, A1 FOUND-02 general submodularity proof supplied, B3-15 orbit extended to n=6, source status/count reconciled) and `round16_spec_adv` (post-repair 36 checks 0 failures; 14/14 convention rows `consistent_with_declared_scope`; reconciliation 19/19 consistent; 0 contract violations, 4 hygiene deviations; 50-entry ledger consistent 27/scope 19/needs 4/conflict 0; original R09 Fourier I_1 counterexample and R12 inert coverage repaired: I_1=\u03c0/2 nonzero, inert Gaussian 3 added; inverse claim 13 conditional; source ledger canonical; Adelic label documented; Round-17 corrections: R19 relabelled upper-bound-certificate threshold, entropy audit no 1-bit U_2 claim, former Conjecture F proved abstractly, 20 claims). Final claims 3,354 total / 210 R16 (161 proved/26 conjectural/14 independently reproduced/9 refuted), Round-16 manifests 70 hashes; report \u00a76. **Open/honest limits:** unconditional tripod contact 8/3/`\u03c9\u22659/4` proof chain; general-tensor spectral point beyond shared-label products; nonlinear field-rank separation B1-13; genuine spectral-point realization/Euclidean flat law (abstract F1\u2013F6 characterization does not construct a spectral point); higher-dimensional n\u22653 classification (tetrahedron difference-body obstruction); d=3 `W_3`/`U_3` actual price/actual separation threshold open below 25; inverse identifiability beyond labeled matroid/graph promise; arithmetic/adelic applicability to computational models; charged nearest-neighbour moving-frame wiring cost.",
+        "scoped": true
+      },
+      {
+        "file": "GOAL_SPEC.md",
+        "line": 215,
+        "quote": "**Guarantee (selected frontier result).** If the clauses below hold, then Round 17 corrects Round 16 and establishes exact results on whether complete labeled bipartition spectra `B(T)` determine geometric tensor prices: **Unconditional separation (remediation):** the explicit B-matched pair `D_2=|000>+\u221a2|111>` and `U_2=W=|011>+|101>+|110>` has identical complete labeled spectra `{1/3,2/3}` and local dimensions `(2,2,2)`, but the uniform CVZ quantum functional separates them: `F_theta(D_2)=2 > F_theta(U_2)=(27/4)^{1/3}` (exact log gap `5/3\u2212log_2 3 = (1/2)log_2(32/27)>0`), and an explicitly constructed CVZ-induced admissible geometric price `P_theta` on the finite unit-equilateral 3-point metric (GP1\u2013GP8) gives `P_theta(D_2)=3/2 > P_theta(U_2)=(3/2)log_2 3\u22121`; hence the universal determination statement is refuted unconditionally within the declared finite-metric geometric-price axiom class, while the unverified source `P_E` at `d=2,3` and the balanced locus remain open. We also resolve the normalization `F^{1/e}` obstruction, prove the perimeter identity `\u03a3 delta_F(pairs)=2`, two-party rank uniqueness, the 3-qubit B-fiber determination dichotomy, and `F_theta` separation for `D_d/U_d` for all `d\u22603` (`4d^3\u221227(d\u22121)^2=(d\u22123)^2(4d\u22123)`). the literal tripartite family `D_d/U_d` has unconditional identical complete labeled profiles and local-GL equivalence `D_d~Y_d` (so `P(D_d)=P(Y_d)` for every restriction-monotone price), with conditional Euclidean separation for the sufficient-inequality range `d\u226525` (actual threshold open in `2\u2264d\u226424` incl. `d=3`; `U_d` not GL-equivalent to `Y_d`); a balanced `d=3` pair `Y_3`/`U_3=cw_2` has identical complete spectra and maximally mixed marginals and unconditional exact tensor-rank separation `R_C(Y_3)=3` vs `R_C(U_3)=4` (with border/asymptotic/subrank differences subject to the cited dependencies CW04/07/09/10), eliminating the local-filtering loophole at Level I without a geometric-price separator; connected four-party `D_4/Q_8` group tensors and an `OA/AME(4,4)` phase pair are isospectral on all 14 cuts; qubit stabilizer tensors satisfy a cut-collapse theorem (`B` equality iff LC-equivalent with equal rank/border/restriction/network cost) and cut-incidence determination dichotomy (`rank 2^{n-1}-1`, `ker dim 2^{n-1}-n`); inverse cut-LP/resource bounds and an analytic infinite additive-CA duality family (`Rule150` depth `T` vs `d(N)-T`) are proved; Conjecture F is proved for the abstract Minkowski-additive price class; Round-16 `d=25`/entropy/functional-classification overclaims are corrected; primary-source/novelty audit, Lean core and adversarial/spec audits are integrated.",
+        "scoped": true
+      },
+      {
+        "file": "GOAL_SPEC.md",
+        "line": 220,
+        "quote": "| g12-c2 | Round-16 corrections applied everywhere: `d^3>27(d-1)^2` only sufficient wire-bound certificate inequality first at d=25 (actual transition threshold open incl d=3); `U_2=(1/3,2/3)`, `H(U_2)=log2 3\u22122/3\u22480.918296<1=H(Y_2)`, `4d^3\u221227(d-1)^2=(d-3)^2(4d-3)`, uniform maximizes entropy; functional classification A1,A2,A5+A6 monotonicity or support-span Lipschitz (HL), bare A3 proof gap, converse A1,A2,A3,A4,A5+HL and A6 iff \u03bc\u22650; Conjecture F proved for abstract class under A1,A2,A5+TB(+A3/A6), higher-dimensional tetrahedral obstruction preserved | corrections/hypotheses |",
+        "scoped": true
+      },
+      {
+        "file": "manuscript_round17.md",
+        "line": 194,
+        "quote": "price `P_E`; values of `P_E` at `d=2,3` remain open.",
+        "scoped": true
+      },
+      {
+        "file": "STATUS.md",
+        "line": 309,
+        "quote": "Euclidean `P_E` at d=2,3 and balanced/4-party separators remain open.",
+        "scoped": true
+      },
+      {
+        "file": "README.md",
+        "line": 77,
+        "quote": "- **Round 17 frontier (beyond bipartite information):** complete labeled bipartition profile `B(T)` vs geometric tensor prices. **Unconditional finite-metric separation (remediation):** `D_2=|000>+\u221a2|111>` and `U_2=W=|011>+|101>+|110>` have identical complete profile `{1/3,2/3}` (Gram diag(1,2), charpoly x\u00b2\u2212x+2/9) but ranks 2 vs 3; uniform CVZ quantum functional gives `F_theta(D_2)=2 > F_theta(U_2)=(27/4)^{1/3}`, and the explicit CVZ-induced admissible geometric price `P_theta` on the unit-equilateral 3-point metric (GP1\u2013GP8) gives `3/2` vs `(3/2)log_2 3\u22121` (exact gap `1/2 log_2(32/27)>0`), refuting universal determination within GP1\u2013GP8; source Euclidean `P_E` at d=2,3 and balanced/4-party remain open. Also `F^{1/e}` normalization obstruction/CVZ resolution, perimeter identity, 3-qubit dichotomy, and `F_theta` separation `D_d/U_d` for all d\u22603. Literal `D_d/U_d` family: identical complete labeled spectra for all d\u22652, `D_d~Y_d` local GL (unconditional `P(D_d)=P(Y_d)`), conditional Euclidean separation certified for d\u226525 via `d\u00b3>27(d\u22121)\u00b2` \u2014 corrected as only the sufficient wire-bound certificate inequality, with actual threshold open (2\u2264d\u226424 incl. d=3); `U_d=cw_{d\u22121}` not GL-equivalent to `Y_d`; local-filtering loophole explicit. Balanced d=3 `Y_3/U_3` (and \u03943/U3/A3) matched profiles `(1/3,1/3,1/3)` with maximally mixed marginals and unconditional exact tensor-rank separation `R_C(Y_3)=3` vs `R_C(U_3)=4` (border/asymptotic-rank/single-copy-subrank differences subject to the cited dependencies declared in CW04/07/09/10; asymptotic rank conditional on CHL), no balanced geometric-price separator; `M(U_4)\u2260M(M_2)` conditional witness and conditional `\u03c9>2` equivalence; connected 4-party D4/Q8 all-14-cut isospectral and OA/AME(4,4) exact LU invariant 256 vs 208. Qubit stabilizer cut-collapse theorem (`B` equality iff LC \u21d2 LU \u21d2 equal rank/border/restriction/network), 46,032 n\u22646 graph certificates, code/matroid non-identifiability via Hadamard; cut-incidence determination dichotomy rank 2^{n\u22121}\u22121/kernel 2^{n\u22121}\u2212n, n=3 convex duality/Farkas; network cut-LP/tree/star bounds and \u03944/M2 resource separation; additive-CA complete matroid-connectivity spectra, code-duality family and Rule-150 `B` equality with different minimal depth; Conjecture F proved abstractly under Minkowski-additive+triangle-bound hypotheses (higher-dim tetrahedral obstruction); Round-16 d=25/entropy/functional-hypothesis corrections applied; source/priority audit (46 entries/49 claims, `U_d=cw_{d\u22121}`, classical prior art, `d=25`/Landsberg rank claims refuted); Lean Round17 core (43 public kernel-checked theorems incl. abstract minimum-support and square-split convex-union identities, 4 tests, Lake 65 jobs total) + adversarial audit (94 checks 0 failures; 216-claim ledger 100/75/0/41) and spec/schema audit (243 checks 0 failures; 0 contract violations; convention 2/12/0/0; discrepancy 3/13/0/0). Final quick after remediation: 2,761 tests passed across 220 files, 0 failures; round17_hashes=99; claims 3,562 total / 287 Round-17; unconditional separation lanes `round17_uncond` (22 claims, 22 tests) and `round17_geoexist` (22 claims, 15 tests) integrated. dedicated reconstruction of Euclidean/arithmetic/adelic tensor geometry (12 invariants, 12 proof gaps, P1\u2013P18, 51 source entries/32 claims); complete classification of translation-invariant Minkowski-additive planar segment-law prices under explicit A6 monotonicity or support-span Lipschitz (HL) hypotheses (`f=W_2+L_\u03bd`; bare A3 Hausdorff continuity is a proof gap; converse defines A1,A2,A3,A4,A5+(HL) and A6 iff `\u03bc\u22650`, signed `\u03bc_9` witness `f_9(-T)=-12/25<0`) and explicit refutation of the Minkowski-additivity\u21d2mean-width conjecture (`\u03bc_\u03b5=(1/2+\u03b5 cos3\u03b8)d\u03b8`, `f_{1/2}(3-4-5)=159/25\u2260W_2=6`; central/rotation symmetry uniquely forces `W_2`); functional/rank-profile/party-cut restriction obstructions (`W` vs `GHZ`, `\u0394_4` vs `M_2`); entropy normalization correction (base-2 von Neumann entropy of normalized squared spectrum; `H(Y_d)>H(U_d)` for all d\u22652 except equality d=3; `U_2=(1/3,2/3)` entropy `log2 3\u22122/3\u22480.918296<1=H(Y_2)`; uniform maximizes entropy); cut-collapse theorem `H_E(Y)=\u03a3_U a_U(S)\u03bb_Y(U)` (`a_U\u22650`) and nonnegative max-M\u00f6bius matched-cut obstruction; `diag_d`/`W_d` sufficient upper-bound-certificate inequality `d\u00b3>27(d\u22121)\u00b2` first at integer `d=25` (certified separation for d\u226525; actual tensor-price separation threshold open for 2\u2264d\u226424 including d=3); former Conjecture F proved for the abstract Minkowski-additive triple-bound class via Round-17 foundations F1\u2013F6 (finite harmonics supporting only; spectral-point/Euclidean flat-law existence separate/conditional; n\u22653 open/conditional, tetrahedron difference body not a zonotope); additive-CA flattening-rank theorem `rank_Q=rank_GF2=2^\u03bb` + locality bound + GF(2)/Q field-separation witnesses (Rule 110 4 vs 5; Rule 22 8 vs 9); inverse boundary-tensor reconstruction/no-go theorems (matroid oracle query bound, graph cut-rank reconstruction promise, GHZ_3/W_3 all-cut-rank no-go, CA calibration pair/witness); 45-theorem Mathlib-free Lean `Round16` (61 Lake jobs); Stage-C independent adversarial audit (`round16_adv`: 123 checks 0 failures, 301,891 weighted field checks, 173-claim ledger 84 replicated/50 qualified/1 refuted/38 underdetermined) and specification audit (`round16_spec_adv`: 36 checks 0 failures, 20 claims, 14/14 convention rows scope-consistent, 19/19 reconciliation consistent, 0 contract violations); source-priority audit; honest conditionals (`\u03c9=9/4`/tripod contact unverified, Prop 5.2 gap, cut-integral `36\u226032`, four-party prices 7/6/10) preserved.",
+        "scoped": true
+      },
+      {
+        "file": "notes/coordinator_round17.md",
+        "line": 151,
+        "quote": "d=2,3 and balanced/4-party cases remain open. These new lanes close the",
+        "scoped": true
+      }
+    ],
+    "d6_hits": [
+      {
+        "file": "report_round17.md",
+        "line": 408,
+        "quote": "sources + SA20/SA23 cross-reference added; D6 honest negative preserved (no"
+      }
+    ],
+    "doc_snapshot_sha256": {
+      "GOAL_SPEC.md": "bf1ae0cb5f25c8f88719d428b77abffba64e5f9248f799988a1136c1c21fa9f9",
+      "README.md": "ae9224d675fa94ba743cc63330ae26f37c57bf852afd3bec2cc073731fe10644",
+      "STATUS.md": "babd3cc14b38af960b2509d382acb777de1719bc96501eccba3c3d487711240e",
+      "manuscript_round17.md": "c3dd35d40be464e787c7584afe0a5c2637f8cc15033532a2a0c41655a3c5b409",
+      "notes/coordinator_round17.md": "64c31c166ba36f37945506f8dc7274ca0a846c4daa12d3bf2cd285d8e2fde817",
+      "report_round17.md": "e1a3c3377f07ada176257c716adb9080e155205f501a3b8afebacfd822e035a9"
+    },
+    "finding_count": 34,
+    "findings": [
+      {
+        "file": "report_round17.md",
+        "id": "ARITH-LOG-GAP",
+        "issue": "false equality: 5/3-log2 3=(1/3)log2(32/27) (quantum-functional log gap), not (1/2)log2(32/27) (which is the price gap P_theta(D_2)-P_theta(U_2))",
+        "line": 38,
+        "quote": "gap `5/3\u2212log_2 3=1/2 log_2(32/27)>0`. Normalizing the CVZ integration over",
+        "required_fix": "replace with 5/3-log2 3=(1/3)log2(32/27) and, if the price gap is meant, 5/2-(3/2)log2 3=(1/2)log2(32/27)=(3/2)(1-h(1/3))",
+        "severity": "high"
+      },
+      {
+        "file": "GOAL_SPEC.md",
+        "id": "ARITH-LOG-GAP",
+        "issue": "false equality: 5/3-log2 3=(1/3)log2(32/27) (quantum-functional log gap), not (1/2)log2(32/27) (which is the price gap P_theta(D_2)-P_theta(U_2))",
+        "line": 215,
+        "quote": "**Guarantee (selected frontier result).** If the clauses below hold, then Round 17 corrects Round 16 and establishes exact results on whether complete labeled bipartition spectra `B(T)` determine geometric tensor prices: **Unconditional separation (remediation):** the explicit B-matched pair `D_2=|000>+\u221a2|111>` and `U_2=W=|011>+|101>+|110>` has identical complete labeled spectra `{1/3,2/3}` and local dimensions `(2,2,2)`, but the uniform CVZ quantum functional separates them: `F_theta(D_2)=2 > F_theta(U_2)=(27/4)^{1/3}` (exact log gap `5/3\u2212log_2 3 = (1/2)log_2(32/27)>0`), and an explicitly constructed CVZ-induced admissible geometric price `P_theta` on the finite unit-equilateral 3-point metric (GP1\u2013GP8) gives `P_theta(D_2)=3/2 > P_theta(U_2)=(3/2)log_2 3\u22121`; hence the universal determination statement is refuted unconditionally within the declared finite-metric geometric-price axiom class, while the unverified source `P_E` at `d=2,3` and the balanced locus remain open. We also resolve the normalization `F^{1/e}` obstruction, prove the perimeter identity `\u03a3 delta_F(pairs)=2`, two-party rank uniqueness, the 3-qubit B-fiber determination dichotomy, and `F_theta` separation for `D_d/U_d` for all `d\u22603` (`4d^3\u221227(d\u22121)^2=(d\u22123)^2(4d\u22123)`). the literal tripartite family `D_d/U_d` has unconditional identical complete labeled profiles and local-GL equivalence `D_d~Y_d` (so `P(D_d)=P(Y_d)` for every restriction-monotone price), with conditional Euclidean separation for the sufficient-inequality range `d\u226525` (actual threshold open in `2\u2264d\u226424` incl. `d=3`; `U_d` not GL-equivalent to `Y_d`); a balanced `d=3` pair `Y_3`/`U_3=cw_2` has identical complete spectra and maximally mixed marginals and unconditional exact tensor-rank separation `R_C(Y_3)=3` vs `R_C(U_3)=4` (with border/asymptotic/subrank differences subject to the cited dependencies CW04/07/09/10), eliminating the local-filtering loophole at Level I without a geometric-price separator; connected four-party `D_4/Q_8` group tensors and an `OA/AME(4,4)` phase pair are isospectral on all 14 cuts; qubit stabilizer tensors satisfy a cut-collapse theorem (`B` equality iff LC-equivalent with equal rank/border/restriction/network cost) and cut-incidence determination dichotomy (`rank 2^{n-1}-1`, `ker dim 2^{n-1}-n`); inverse cut-LP/resource bounds and an analytic infinite additive-CA duality family (`Rule150` depth `T` vs `d(N)-T`) are proved; Conjecture F is proved for the abstract Minkowski-additive price class; Round-16 `d=25`/entropy/functional-classification overclaims are corrected; primary-source/novelty audit, Lean core and adversarial/spec audits are integrated.",
+        "required_fix": "replace with 5/3-log2 3=(1/3)log2(32/27) and, if the price gap is meant, 5/2-(3/2)log2 3=(1/2)log2(32/27)=(3/2)(1-h(1/3))",
+        "severity": "high"
+      },
+      {
+        "file": "manuscript_round17.md",
+        "id": "ARITH-LOG-GAP",
+        "issue": "false equality: 5/3-log2 3=(1/3)log2(32/27) (quantum-functional log gap), not (1/2)log2(32/27) (which is the price gap P_theta(D_2)-P_theta(U_2))",
+        "line": 180,
+        "quote": "`5/3\u2212log_2 3=(1/2)log_2(32/27)>0`. The value on W follows from the CVZ",
+        "required_fix": "replace with 5/3-log2 3=(1/3)log2(32/27) and, if the price gap is meant, 5/2-(3/2)log2 3=(1/2)log2(32/27)=(3/2)(1-h(1/3))",
+        "severity": "high"
+      },
+      {
+        "file": "report_round17.md",
+        "id": "LOCAL-FILTERING-OVERCLAIM",
+        "issue": "claims the construction has no local-filtering loophole; D_2=(diag(1,sqrt2) x I x I)GHZ_3 is locally GL-equivalent to GHZ_3, so the matched-B pair still uses a GL-filtered GHZ representative (geoexist claim 15 and notes say this explicitly)",
+        "line": 305,
+        "quote": "`(1/2)log_2(32/27)>0`; no local-filtering loophole because the price is",
+        "required_fix": "replace with the honest caveat: does NOT eliminate the local-filtering loophole; D_2 is GL-equivalent to GHZ_3; only the balanced d=3 Level I rank separation avoids filtering",
+        "severity": "high"
+      },
+      {
+        "file": "report_round17.md",
+        "id": "LOCAL-FILTERING-INTRO-WORDING",
+        "issue": "intro states the round 'eliminates the local-filtering loophole'; only the balanced d=3 Level I separation avoids filtering, while the central D_2/U_2 separation uses a GL-filtered GHZ representative",
+        "line": 7,
+        "quote": "eliminates the local-filtering loophole via balanced/intrinsic/filtered-region",
+        "required_fix": "qualify as a goal/partial result for the balanced/intrinsic class; state that the D_2/U_2 finite-metric separation does not eliminate the loophole",
+        "severity": "medium"
+      },
+      {
+        "file": "report_round17.md",
+        "id": "D6-STALE-REPORT",
+        "issue": "contradicts report section 1 and the post-remediation separation; adv notes/claims/results D6 record the Wave-1 negative as superseded",
+        "line": 408,
+        "quote": "sources + SA20/SA23 cross-reference added; D6 honest negative preserved (no",
+        "required_fix": "replace with superseded wording: Wave-1 negative superseded for the GP1-GP8 finite-metric class by D_2/U_2 and P_theta; audited in round17_audit2; balanced/4-party/source P_E remain open",
+        "severity": "high"
+      },
+      {
+        "file": "report_round17.md",
+        "id": "CENTRAL-OPEN-STALE",
+        "issue": "still lists unconditional B->P_X as open without the GP1-GP8 qualification; the manuscript's own Theorem 4.2 and report section 1 refute it unconditionally within GP1-GP8",
+        "line": 450,
+        "quote": "- **P1 central separation:** settle unconditional `B(T)=B(S)\u21d2P_X(T)=P_X(S)`",
+        "required_fix": "qualify: open only for the pinned source Euclidean P_E/non-finite-metric continuum, balanced, and connected 4-party classes; GP1-GP8 is refuted by D_2/U_2 and P_theta",
+        "severity": "high"
+      },
+      {
+        "file": "manuscript_round17.md",
+        "id": "CENTRAL-OPEN-STALE",
+        "issue": "still lists unconditional B->P_X as open without the GP1-GP8 qualification; the manuscript's own Theorem 4.2 and report section 1 refute it unconditionally within GP1-GP8",
+        "line": 327,
+        "quote": "- **Open:** unconditional `B(T)=B(S)\u21d2P_X(T)=P_X(S)` for a geometric price;",
+        "required_fix": "qualify: open only for the pinned source Euclidean P_E/non-finite-metric continuum, balanced, and connected 4-party classes; GP1-GP8 is refuted by D_2/U_2 and P_theta",
+        "severity": "high"
+      },
+      {
+        "file": "report_round17.md",
+        "id": "HIGHERDIM-OPEN-STALE",
+        "issue": "states or implies higher-dimensional Conjecture F is open/incomplete; round17_higherdim (HEAD) proves f=W_2 for all n>=2 under A1,A2,A5,TB+HL/A6",
+        "line": 239,
+        "quote": "higher-dimensional classification remains open/conditional.",
+        "required_fix": "record the all-dimensional theorem and its abstract-class scope in G12/top-level docs; keep the tetrahedron cuboctahedron obstruction scoped only to the planar segment-decomposition proof route",
+        "severity": "high"
+      },
+      {
+        "file": "report_round17.md",
+        "id": "HIGHERDIM-OPEN-STALE",
+        "issue": "states or implies higher-dimensional Conjecture F is open/incomplete; round17_higherdim (HEAD) proves f=W_2 for all n>=2 under A1,A2,A5,TB+HL/A6",
+        "line": 281,
+        "quote": "higher-dimensional Conjecture F open (tetrahedral obstruction); additive-CA",
+        "required_fix": "record the all-dimensional theorem and its abstract-class scope in G12/top-level docs; keep the tetrahedron cuboctahedron obstruction scoped only to the planar segment-decomposition proof route",
+        "severity": "high"
+      },
+      {
+        "file": "report_round17.md",
+        "id": "HIGHERDIM-OPEN-STALE",
+        "issue": "states or implies higher-dimensional Conjecture F is open/incomplete; round17_higherdim (HEAD) proves f=W_2 for all n>=2 under A1,A2,A5,TB+HL/A6",
+        "line": 480,
+        "quote": "- **P10 Conjecture F higher dimensions:** prove/refute 3D classification with",
+        "required_fix": "record the all-dimensional theorem and its abstract-class scope in G12/top-level docs; keep the tetrahedron cuboctahedron obstruction scoped only to the planar segment-decomposition proof route",
+        "severity": "high"
+      },
+      {
+        "file": "GOAL_SPEC.md",
+        "id": "HIGHERDIM-OPEN-STALE",
+        "issue": "Round-16 G11 historical line: states or implies higher-dimensional Conjecture F is open/incomplete; round17_higherdim (HEAD) proves f=W_2 for all n>=2 under A1,A2,A5,TB+HL/A6",
+        "line": 205,
+        "quote": "| g11-c4 | Geometric price classification/separation: translation-invariant Minkowski-additive planar segment-law prices satisfying (A1),(A2),(A5) plus inclusion monotonicity A6 or sup-norm Lipschitz (HL) on the support-function span (monotonicity implies HL; bare A3 Hausdorff continuity is a proof gap) exactly `f(K)=\u222bh_K d\u03bc` (unique finite signed Radon `\u03bc`, zero barycentre; even part `(1/2)d\u03b8`); converse defines A1,A2,A3,A4,A5+(HL) and A6 iff `\u03bc\u22650`, with signed non-monotone witness `\u03bc_9=(1/2+9cos3\u03b8)d\u03b8` giving `f_9(-T)=-12/25<0`; A3 conjecture refuted by `\u03bc_\u03b5` (positive `0<|\u03b5|\u22641/2`) with exact `W_2=6`, `f_{1/2}=159/25`; reflection/rotation invariance uniquely forces `W_2`; exact rational Fourier injection certificate; rank-profile rigidity `W` vs `GHZ`, `\u0394_4` vs `M_2`; entropy/spectra normalization (base-2 von Neumann entropy of normalized squared spectrum, equals log2 rank only when flat; uniform maximizes entropy): `Y_d=(1/d)\u00d7d`, `U_d=(1/3,2/(3(d\u22121)))\u00d7(d\u22121)`, `H(Y_d)=log2 d`, `H(U_d)=log2 3\u22122/3+(2/3)log2(d\u22121)`, `H(Y_d)>H(U_d)` for all d\u22652 except equality d=3, `U_2=(1/3,2/3)` entropy `log2 3\u22122/3\u22480.918296<1=H(Y_2)`; cut-collapse theorem `H_E(Y)=\u03a3_U a_U(S)\u03bb_Y(U)` with `a_U\u22650` and exact 4-config/2209-product certificates; Gaussian reflection/M\u00f6bius nonnegative cut decomposition and matched-cut obstruction; `diag_d` vs `W_d` upper-bound-certificate inequality `d\u00b3>27(d\u22121)\u00b2` (first integer d=25; certified separation for d\u226525; actual tensor-price separation threshold open for 2\u2264d\u226424 including d=3; tensor powers linear certified gap); exact cut-kernel n\u22646 (3,7,15,31; kernels 1,4,11,26; extra 0,0,1,6); tripod null-direction gap `2u/3` conditional; cut-determination dichotomy `c=3p/2`; abstract triple-bound characterization (former Conjecture F) proved via Round-17 foundations F1\u2013F6 for A1,A2,A5+universal triangle bound (A3/A6 for all compact convex bodies), scope separated from existence of genuine spectral points/Euclidean flat law; higher-dimensional `n\u22653` open/conditional (tetrahedron difference body not a zonotope) | positive geometry/separation theorems |",
+        "required_fix": "record the all-dimensional theorem and its abstract-class scope in G12/top-level docs; keep the tetrahedron cuboctahedron obstruction scoped only to the planar segment-decomposition proof route",
+        "severity": "medium"
+      },
+      {
+        "file": "GOAL_SPEC.md",
+        "id": "HIGHERDIM-OPEN-STALE",
+        "issue": "Round-16 G11 historical line: states or implies higher-dimensional Conjecture F is open/incomplete; round17_higherdim (HEAD) proves f=W_2 for all n>=2 under A1,A2,A5,TB+HL/A6",
+        "line": 209,
+        "quote": "| P | dedicated understanding reconstruction + invariant/gap/open map; new Minkowski-additive price classification and A3-conjecture refutation; cut-collapse/matched-cut obstruction + upper-bound-certificate d=25 diagonal/extension family (actual tensor-price threshold open below 25, d=3 unresolved); additive-CA exact flattening/locality theorem + field-separation witnesses; inverse identifiability/no-go/reconstruction theorems; Lean 45 theorems; source audit; Stage-C independent audits; honest conditional/refuted/open record preserved (`\u03c9=9/4`/tripod contact unverified, Prop 5.2 gap, cut-integral direct-sum failure, 4-party prices 7/6/10, B1-13 open, genuine spectral-point realization/Euclidean flat law separate/conditional, higher-dimensional n\u22653 open/conditional, d=3 actual price threshold open; former Conjecture F proved for the abstract Minkowski-additive price class via Round-17 F1\u2013F6) | conclusion |",
+        "required_fix": "record the all-dimensional theorem and its abstract-class scope in G12/top-level docs; keep the tetrahedron cuboctahedron obstruction scoped only to the planar segment-decomposition proof route",
+        "severity": "medium"
+      },
+      {
+        "file": "GOAL_SPEC.md",
+        "id": "HIGHERDIM-OPEN-STALE",
+        "issue": "states or implies higher-dimensional Conjecture F is open/incomplete; round17_higherdim (HEAD) proves f=W_2 for all n>=2 under A1,A2,A5,TB+HL/A6",
+        "line": 227,
+        "quote": "| P | Round-16 corrections; Conjecture F proof; conditional literal `D_d/U_d` separation and GL/filtering analysis; balanced d=3 intrinsic Level I separation; filtered-region/4-party isospectral families; stabilizer cut-collapse; determination dichotomy/convex duality; CW rank/border/asymptotic results incl refuted published rank formula; inverse cut-LP/resource bounds; analytic CA duality/depth family; source/priority audit; Lean; adversarial/spec audits; unconditional finite-metric CVZ geometric-price separation D_2/U_2 plus CVZ separation all d\u22603; honest open source Euclidean P_E threshold/balanced/4-party/higher-dim/conditional statuses | conclusion |",
+        "required_fix": "record the all-dimensional theorem and its abstract-class scope in G12/top-level docs; keep the tetrahedron cuboctahedron obstruction scoped only to the planar segment-decomposition proof route",
+        "severity": "high"
+      },
+      {
+        "file": "GOAL_SPEC.md",
+        "id": "HIGHERDIM-OPEN-STALE",
+        "issue": "states or implies higher-dimensional Conjecture F is open/incomplete; round17_higherdim (HEAD) proves f=W_2 for all n>=2 under A1,A2,A5,TB+HL/A6",
+        "line": 220,
+        "quote": "| g12-c2 | Round-16 corrections applied everywhere: `d^3>27(d-1)^2` only sufficient wire-bound certificate inequality first at d=25 (actual transition threshold open incl d=3); `U_2=(1/3,2/3)`, `H(U_2)=log2 3\u22122/3\u22480.918296<1=H(Y_2)`, `4d^3\u221227(d-1)^2=(d-3)^2(4d-3)`, uniform maximizes entropy; functional classification A1,A2,A5+A6 monotonicity or support-span Lipschitz (HL), bare A3 proof gap, converse A1,A2,A3,A4,A5+HL and A6 iff \u03bc\u22650; Conjecture F proved for abstract class under A1,A2,A5+TB(+A3/A6), higher-dimensional tetrahedral obstruction preserved | corrections/hypotheses |",
+        "required_fix": "record the all-dimensional theorem and its abstract-class scope in G12/top-level docs; keep the tetrahedron cuboctahedron obstruction scoped only to the planar segment-decomposition proof route",
+        "severity": "high"
+      },
+      {
+        "file": "report_round17.md",
+        "id": "HIGHERDIM-MISSING",
+        "issue": "top-level Round-17 documentation omits the post-Wave-1 all-dimensional Conjecture F theorem (round17_higherdim, 10 claims, 7 finite-check categories)",
+        "line": 0,
+        "quote": "(no mention of round17_higherdim / all-dimensional theorem)",
+        "required_fix": "add the theorem/scope, its claims prefix R17HDIM-, and its manifest/source hash count to the summary and counts",
+        "severity": "medium"
+      },
+      {
+        "file": "manuscript_round17.md",
+        "id": "HIGHERDIM-MISSING",
+        "issue": "top-level Round-17 documentation omits the post-Wave-1 all-dimensional Conjecture F theorem (round17_higherdim, 10 claims, 7 finite-check categories)",
+        "line": 0,
+        "quote": "(no mention of round17_higherdim / all-dimensional theorem)",
+        "required_fix": "add the theorem/scope, its claims prefix R17HDIM-, and its manifest/source hash count to the summary and counts",
+        "severity": "medium"
+      },
+      {
+        "file": "STATUS.md",
+        "id": "HIGHERDIM-MISSING",
+        "issue": "top-level Round-17 documentation omits the post-Wave-1 all-dimensional Conjecture F theorem (round17_higherdim, 10 claims, 7 finite-check categories)",
+        "line": 0,
+        "quote": "(no mention of round17_higherdim / all-dimensional theorem)",
+        "required_fix": "add the theorem/scope, its claims prefix R17HDIM-, and its manifest/source hash count to the summary and counts",
+        "severity": "medium"
+      },
+      {
+        "file": "README.md",
+        "id": "HIGHERDIM-MISSING",
+        "issue": "top-level Round-17 documentation omits the post-Wave-1 all-dimensional Conjecture F theorem (round17_higherdim, 10 claims, 7 finite-check categories)",
+        "line": 0,
+        "quote": "(no mention of round17_higherdim / all-dimensional theorem)",
+        "required_fix": "add the theorem/scope, its claims prefix R17HDIM-, and its manifest/source hash count to the summary and counts",
+        "severity": "medium"
+      },
+      {
+        "file": "GOAL_SPEC.md",
+        "id": "HIGHERDIM-MISSING",
+        "issue": "top-level Round-17 documentation omits the post-Wave-1 all-dimensional Conjecture F theorem (round17_higherdim, 10 claims, 7 finite-check categories)",
+        "line": 0,
+        "quote": "(no mention of round17_higherdim / all-dimensional theorem)",
+        "required_fix": "add the theorem/scope, its claims prefix R17HDIM-, and its manifest/source hash count to the summary and counts",
+        "severity": "medium"
+      },
+      {
+        "file": "notes/coordinator_round17.md",
+        "id": "HIGHERDIM-MISSING",
+        "issue": "top-level Round-17 documentation omits the post-Wave-1 all-dimensional Conjecture F theorem (round17_higherdim, 10 claims, 7 finite-check categories)",
+        "line": 0,
+        "quote": "(no mention of round17_higherdim / all-dimensional theorem)",
+        "required_fix": "add the theorem/scope, its claims prefix R17HDIM-, and its manifest/source hash count to the summary and counts",
+        "severity": "medium"
+      },
+      {
+        "file": "report_round17.md",
+        "id": "COUNTS-STALE",
+        "issue": "pre-higherdim verification count; measured prior-integration values are total claims=3572, R17 claims=297, R17 manifests=14, R17 hashes=106, R17 claim files=16",
+        "line": 500,
+        "quote": "- `claims.tsv`: **3,562 integrated claims, 287 Round-17** (231 proved, 24",
+        "required_fix": "refresh report/STATUS/manuscript/README counts after the higherdim and audit2 integrations",
+        "severity": "medium"
+      },
+      {
+        "file": "manuscript_round17.md",
+        "id": "COUNTS-STALE",
+        "issue": "pre-higherdim verification count; measured prior-integration values are total claims=3572, R17 claims=297, R17 manifests=14, R17 hashes=106, R17 claim files=16",
+        "line": 352,
+        "quote": "Lake 65 jobs, 70 Round-16 + 99 Round-17 manifest hashes; claims 3,562 total /",
+        "required_fix": "refresh report/STATUS/manuscript/README counts after the higherdim and audit2 integrations",
+        "severity": "medium"
+      },
+      {
+        "file": "STATUS.md",
+        "id": "COUNTS-STALE",
+        "issue": "pre-higherdim verification count; measured prior-integration values are total claims=3572, R17 claims=297, R17 manifests=14, R17 hashes=106, R17 claim files=16",
+        "line": 391,
+        "quote": "- `claims.tsv`: **3,562 integrated claims, 287 Round-17** (231 proved, 24",
+        "required_fix": "refresh report/STATUS/manuscript/README counts after the higherdim and audit2 integrations",
+        "severity": "medium"
+      },
+      {
+        "file": "README.md",
+        "id": "COUNTS-STALE",
+        "issue": "pre-higherdim verification count; measured prior-integration values are total claims=3572, R17 claims=297, R17 manifests=14, R17 hashes=106, R17 claim files=16",
+        "line": 77,
+        "quote": "- **Round 17 frontier (beyond bipartite information):** complete labeled bipartition profile `B(T)` vs geometric tensor prices. **Unconditional finite-metric separation (remediation):** `D_2=|000>+\u221a2|111>` and `U_2=W=|011>+|101>+|110>` have identical complete profile `{1/3,2/3}` (Gram diag(1,2), charpoly x\u00b2\u2212x+2/9) but ranks 2 vs 3; uniform CVZ quantum functional gives `F_theta(D_2)=2 > F_theta(U_2)=(27/4)^{1/3}`, and the explicit CVZ-induced admissible geometric price `P_theta` on the unit-equilateral 3-point metric (GP1\u2013GP8) gives `3/2` vs `(3/2)log_2 3\u22121` (exact gap `1/2 log_2(32/27)>0`), refuting universal determination within GP1\u2013GP8; source Euclidean `P_E` at d=2,3 and balanced/4-party remain open. Also `F^{1/e}` normalization obstruction/CVZ resolution, perimeter identity, 3-qubit dichotomy, and `F_theta` separation `D_d/U_d` for all d\u22603. Literal `D_d/U_d` family: identical complete labeled spectra for all d\u22652, `D_d~Y_d` local GL (unconditional `P(D_d)=P(Y_d)`), conditional Euclidean separation certified for d\u226525 via `d\u00b3>27(d\u22121)\u00b2` \u2014 corrected as only the sufficient wire-bound certificate inequality, with actual threshold open (2\u2264d\u226424 incl. d=3); `U_d=cw_{d\u22121}` not GL-equivalent to `Y_d`; local-filtering loophole explicit. Balanced d=3 `Y_3/U_3` (and \u03943/U3/A3) matched profiles `(1/3,1/3,1/3)` with maximally mixed marginals and unconditional exact tensor-rank separation `R_C(Y_3)=3` vs `R_C(U_3)=4` (border/asymptotic-rank/single-copy-subrank differences subject to the cited dependencies declared in CW04/07/09/10; asymptotic rank conditional on CHL), no balanced geometric-price separator; `M(U_4)\u2260M(M_2)` conditional witness and conditional `\u03c9>2` equivalence; connected 4-party D4/Q8 all-14-cut isospectral and OA/AME(4,4) exact LU invariant 256 vs 208. Qubit stabilizer cut-collapse theorem (`B` equality iff LC \u21d2 LU \u21d2 equal rank/border/restriction/network), 46,032 n\u22646 graph certificates, code/matroid non-identifiability via Hadamard; cut-incidence determination dichotomy rank 2^{n\u22121}\u22121/kernel 2^{n\u22121}\u2212n, n=3 convex duality/Farkas; network cut-LP/tree/star bounds and \u03944/M2 resource separation; additive-CA complete matroid-connectivity spectra, code-duality family and Rule-150 `B` equality with different minimal depth; Conjecture F proved abstractly under Minkowski-additive+triangle-bound hypotheses (higher-dim tetrahedral obstruction); Round-16 d=25/entropy/functional-hypothesis corrections applied; source/priority audit (46 entries/49 claims, `U_d=cw_{d\u22121}`, classical prior art, `d=25`/Landsberg rank claims refuted); Lean Round17 core (43 public kernel-checked theorems incl. abstract minimum-support and square-split convex-union identities, 4 tests, Lake 65 jobs total) + adversarial audit (94 checks 0 failures; 216-claim ledger 100/75/0/41) and spec/schema audit (243 checks 0 failures; 0 contract violations; convention 2/12/0/0; discrepancy 3/13/0/0). Final quick after remediation: 2,761 tests passed across 220 files, 0 failures; round17_hashes=99; claims 3,562 total / 287 Round-17; unconditional separation lanes `round17_uncond` (22 claims, 22 tests) and `round17_geoexist` (22 claims, 15 tests) integrated. dedicated reconstruction of Euclidean/arithmetic/adelic tensor geometry (12 invariants, 12 proof gaps, P1\u2013P18, 51 source entries/32 claims); complete classification of translation-invariant Minkowski-additive planar segment-law prices under explicit A6 monotonicity or support-span Lipschitz (HL) hypotheses (`f=W_2+L_\u03bd`; bare A3 Hausdorff continuity is a proof gap; converse defines A1,A2,A3,A4,A5+(HL) and A6 iff `\u03bc\u22650`, signed `\u03bc_9` witness `f_9(-T)=-12/25<0`) and explicit refutation of the Minkowski-additivity\u21d2mean-width conjecture (`\u03bc_\u03b5=(1/2+\u03b5 cos3\u03b8)d\u03b8`, `f_{1/2}(3-4-5)=159/25\u2260W_2=6`; central/rotation symmetry uniquely forces `W_2`); functional/rank-profile/party-cut restriction obstructions (`W` vs `GHZ`, `\u0394_4` vs `M_2`); entropy normalization correction (base-2 von Neumann entropy of normalized squared spectrum; `H(Y_d)>H(U_d)` for all d\u22652 except equality d=3; `U_2=(1/3,2/3)` entropy `log2 3\u22122/3\u22480.918296<1=H(Y_2)`; uniform maximizes entropy); cut-collapse theorem `H_E(Y)=\u03a3_U a_U(S)\u03bb_Y(U)` (`a_U\u22650`) and nonnegative max-M\u00f6bius matched-cut obstruction; `diag_d`/`W_d` sufficient upper-bound-certificate inequality `d\u00b3>27(d\u22121)\u00b2` first at integer `d=25` (certified separation for d\u226525; actual tensor-price separation threshold open for 2\u2264d\u226424 including d=3); former Conjecture F proved for the abstract Minkowski-additive triple-bound class via Round-17 foundations F1\u2013F6 (finite harmonics supporting only; spectral-point/Euclidean flat-law existence separate/conditional; n\u22653 open/conditional, tetrahedron difference body not a zonotope); additive-CA flattening-rank theorem `rank_Q=rank_GF2=2^\u03bb` + locality bound + GF(2)/Q field-separation witnesses (Rule 110 4 vs 5; Rule 22 8 vs 9); inverse boundary-tensor reconstruction/no-go theorems (matroid oracle query bound, graph cut-rank reconstruction promise, GHZ_3/W_3 all-cut-rank no-go, CA calibration pair/witness); 45-theorem Mathlib-free Lean `Round16` (61 Lake jobs); Stage-C independent adversarial audit (`round16_adv`: 123 checks 0 failures, 301,891 weighted field checks, 173-claim ledger 84 replicated/50 qualified/1 refuted/38 underdetermined) and specification audit (`round16_spec_adv`: 36 checks 0 failures, 20 claims, 14/14 convention rows scope-consistent, 19/19 reconciliation consistent, 0 contract violations); source-priority audit; honest conditionals (`\u03c9=9/4`/tripod contact unverified, Prop 5.2 gap, cut-integral `36\u226032`, four-party prices 7/6/10) preserved.",
+        "required_fix": "refresh report/STATUS/manuscript/README counts after the higherdim and audit2 integrations",
+        "severity": "medium"
+      },
+      {
+        "file": "manuscript_round17.md",
+        "id": "COUNTS-STALE",
+        "issue": "pre-higherdim verification count; measured prior-integration values are total claims=3572, R17 claims=297, R17 manifests=14, R17 hashes=106, R17 claim files=16",
+        "line": 353,
+        "quote": "287 Round-17.",
+        "required_fix": "refresh report/STATUS/manuscript/README counts after the higherdim and audit2 integrations",
+        "severity": "medium"
+      },
+      {
+        "file": "report_round17.md",
+        "id": "COUNTS-STALE",
+        "issue": "pre-higherdim verification count; measured prior-integration values are total claims=3572, R17 claims=297, R17 manifests=14, R17 hashes=106, R17 claim files=16",
+        "line": 498,
+        "quote": "verified (**70 Round-16 hashes**, **99 Round-17 hashes** across 13 Round-17",
+        "required_fix": "refresh report/STATUS/manuscript/README counts after the higherdim and audit2 integrations",
+        "severity": "medium"
+      },
+      {
+        "file": "STATUS.md",
+        "id": "COUNTS-STALE",
+        "issue": "pre-higherdim verification count; measured prior-integration values are total claims=3572, R17 claims=297, R17 manifests=14, R17 hashes=106, R17 claim files=16",
+        "line": 385,
+        "quote": "Round-16 hashes**, **99 Round-17 hashes** across 13 Round-17 experimental",
+        "required_fix": "refresh report/STATUS/manuscript/README counts after the higherdim and audit2 integrations",
+        "severity": "medium"
+      },
+      {
+        "file": "report_round17.md",
+        "id": "COUNTS-STALE",
+        "issue": "pre-higherdim verification count; measured prior-integration values are total claims=3572, R17 claims=297, R17 manifests=14, R17 hashes=106, R17 claim files=16",
+        "line": 501,
+        "quote": "conjectural, 26 independently reproduced, 6 refuted), 15 Round-17 claim",
+        "required_fix": "refresh report/STATUS/manuscript/README counts after the higherdim and audit2 integrations",
+        "severity": "medium"
+      },
+      {
+        "file": "STATUS.md",
+        "id": "COUNTS-STALE",
+        "issue": "pre-higherdim verification count; measured prior-integration values are total claims=3572, R17 claims=297, R17 manifests=14, R17 hashes=106, R17 claim files=16",
+        "line": 392,
+        "quote": "conjectural, 26 independently reproduced, 6 refuted), 15 Round-17 claim",
+        "required_fix": "refresh report/STATUS/manuscript/README counts after the higherdim and audit2 integrations",
+        "severity": "medium"
+      },
+      {
+        "file": "report_round17.md",
+        "id": "COUNTS-STALE",
+        "issue": "pre-higherdim verification count; measured prior-integration values are total claims=3572, R17 claims=297, R17 manifests=14, R17 hashes=106, R17 claim files=16",
+        "line": 495,
+        "quote": "**2,761 passed across 220 test files in 85.9 s, 0 failures** (Round-17",
+        "required_fix": "refresh report/STATUS/manuscript/README counts after the higherdim and audit2 integrations",
+        "severity": "medium"
+      },
+      {
+        "file": "STATUS.md",
+        "id": "COUNTS-STALE",
+        "issue": "pre-higherdim verification count; measured prior-integration values are total claims=3572, R17 claims=297, R17 manifests=14, R17 hashes=106, R17 claim files=16",
+        "line": 381,
+        "quote": "- Final Round-17 quick verification: **2,761 passed across 220 test files in",
+        "required_fix": "refresh report/STATUS/manuscript/README counts after the higherdim and audit2 integrations",
+        "severity": "medium"
+      },
+      {
+        "file": "experiments/round17_uncond/notes.md",
+        "id": "UNCOND-GRAM-SUMMARY",
+        "issue": "Delta_3 has one-body Gram I_3 (norm^2=3, scalar 1), not 2 I_3; U_3 and A_3 have 2 I_3 (norm^2=6). Normalized marginals are all I_3/3, so B equality and equal CVZ value 3 hold.",
+        "line": 493,
+        "quote": "all `2 I_3` (`norm^2=6`), normalized marginals `I_3/3`, so",
+        "required_fix": "correct the prose to Delta_3 Gram I_3 / U_3,A_3 Gram 2 I_3; normalized marginals all I_3/3",
+        "severity": "low"
+      },
+      {
+        "file": "experiments/round17_uncond/claims.tsv",
+        "id": "UNCOND-GRAM-SUMMARY",
+        "issue": "claim 19 says one-body Grams 2I_3 for the family including Delta_3; its own results data record Delta_3 scalar 1 (I_3) and U_3/A_3 scalar 2 (2I_3)",
+        "line": 20,
+        "quote": "Balanced tripartite negative (3 qutrits): Delta_3=sum|jjj>, A_3 (alternating tensor), U_3 form a balanced family with one-body Grams 2I_3 (normalized I_3/3), identical complete labeled profile (all cuts flat 1/3 rank 3),",
+        "required_fix": "change to 'Delta_3 Gram I_3 (normalized I_3/3); U_3,A_3 Gram 2I_3 (normalized I_3/3)'",
+        "severity": "low"
+      }
+    ],
+    "foundations_supersession_ok": true,
+    "g12_mentions_higherdim": false,
+    "grouped_finding_count": 9,
+    "grouped_findings": [
+      {
+        "id": "ARITH-LOG-GAP",
+        "issue": "false equality: 5/3-log2 3=(1/3)log2(32/27) (quantum-functional log gap), not (1/2)log2(32/27) (which is the price gap P_theta(D_2)-P_theta(U_2))",
+        "locations": [
+          {
+            "file": "report_round17.md",
+            "line": 38,
+            "quote": "gap `5/3\u2212log_2 3=1/2 log_2(32/27)>0`. Normalizing the CVZ integration over"
+          },
+          {
+            "file": "GOAL_SPEC.md",
+            "line": 215,
+            "quote": "**Guarantee (selected frontier result).** If the clauses below hold, then Round 17 corrects Round 16 and establishes exact results on whether complete labeled bipartition spectra `B(T)` determine geometric tensor prices: **Unconditional separation (remediation):** the explicit B-matched pair `D_2=|000>+\u221a2|111>` and `U_2=W=|011>+|101>+|110>` has identical complete labeled spectra `{1/3,2/3}` and local dimensions `(2,2,2)`, but the uniform CVZ quantum functional separates them: `F_theta(D_2)=2 > F_theta(U_2)=(27/4)^{1/3}` (exact log gap `5/3\u2212log_2 3 = (1/2)log_2(32/27)>0`), and an explicitly constructed CVZ-induced admissible geometric price `P_theta` on the finite unit-equilateral 3-point metric (GP1\u2013GP8) gives `P_theta(D_2)=3/2 > P_theta(U_2)=(3/2)log_2 3\u22121`; hence the universal determination statement is refuted unconditionally within the declared finite-metric geometric-price axiom class, while the unverified source `P_E` at `d=2,3` and the balanced locus remain open. We also resolve the normalization `F^{1/e}` obstruction, prove the perimeter identity `\u03a3 delta_F(pairs)=2`, two-party rank uniqueness, the 3-qubit B-fiber determination dichotomy, and `F_theta` separation for `D_d/U_d` for all `d\u22603` (`4d^3\u221227(d\u22121)^2=(d\u22123)^2(4d\u22123)`). the literal tripartite family `D_d/U_d` has unconditional identical complete labeled profiles and local-GL equivalence `D_d~Y_d` (so `P(D_d)=P(Y_d)` for every restriction-monotone price), with conditional Euclidean separation for the sufficient-inequality range `d\u226525` (actual threshold open in `2\u2264d\u226424` incl. `d=3`; `U_d` not GL-equivalent to `Y_d`); a balanced `d=3` pair `Y_3`/`U_3=cw_2` has identical complete spectra and maximally mixed marginals and unconditional exact tensor-rank separation `R_C(Y_3)=3` vs `R_C(U_3)=4` (with border/asymptotic/subrank differences subject to the cited dependencies CW04/07/09/10), eliminating the local-filtering loophole at Level I without a geometric-price separator; connected four-party `D_4/Q_8` group tensors and an `OA/AME(4,4)` phase pair are isospectral on all 14 cuts; qubit stabilizer tensors satisfy a cut-collapse theorem (`B` equality iff LC-equivalent with equal rank/border/restriction/network cost) and cut-incidence determination dichotomy (`rank 2^{n-1}-1`, `ker dim 2^{n-1}-n`); inverse cut-LP/resource bounds and an analytic infinite additive-CA duality family (`Rule150` depth `T` vs `d(N)-T`) are proved; Conjecture F is proved for the abstract Minkowski-additive price class; Round-16 `d=25`/entropy/functional-classification overclaims are corrected; primary-source/novelty audit, Lean core and adversarial/spec audits are integrated."
+          },
+          {
+            "file": "manuscript_round17.md",
+            "line": 180,
+            "quote": "`5/3\u2212log_2 3=(1/2)log_2(32/27)>0`. The value on W follows from the CVZ"
+          }
+        ],
+        "occurrence_count": 3,
+        "required_fix": "replace with 5/3-log2 3=(1/3)log2(32/27) and, if the price gap is meant, 5/2-(3/2)log2 3=(1/2)log2(32/27)=(3/2)(1-h(1/3))",
+        "severity": "high"
+      },
+      {
+        "id": "LOCAL-FILTERING-OVERCLAIM",
+        "issue": "claims the construction has no local-filtering loophole; D_2=(diag(1,sqrt2) x I x I)GHZ_3 is locally GL-equivalent to GHZ_3, so the matched-B pair still uses a GL-filtered GHZ representative (geoexist claim 15 and notes say this explicitly)",
+        "locations": [
+          {
+            "file": "report_round17.md",
+            "line": 305,
+            "quote": "`(1/2)log_2(32/27)>0`; no local-filtering loophole because the price is"
+          }
+        ],
+        "occurrence_count": 1,
+        "required_fix": "replace with the honest caveat: does NOT eliminate the local-filtering loophole; D_2 is GL-equivalent to GHZ_3; only the balanced d=3 Level I rank separation avoids filtering",
+        "severity": "high"
+      },
+      {
+        "id": "LOCAL-FILTERING-INTRO-WORDING",
+        "issue": "intro states the round 'eliminates the local-filtering loophole'; only the balanced d=3 Level I separation avoids filtering, while the central D_2/U_2 separation uses a GL-filtered GHZ representative",
+        "locations": [
+          {
+            "file": "report_round17.md",
+            "line": 7,
+            "quote": "eliminates the local-filtering loophole via balanced/intrinsic/filtered-region"
+          }
+        ],
+        "occurrence_count": 1,
+        "required_fix": "qualify as a goal/partial result for the balanced/intrinsic class; state that the D_2/U_2 finite-metric separation does not eliminate the loophole",
+        "severity": "medium"
+      },
+      {
+        "id": "D6-STALE-REPORT",
+        "issue": "contradicts report section 1 and the post-remediation separation; adv notes/claims/results D6 record the Wave-1 negative as superseded",
+        "locations": [
+          {
+            "file": "report_round17.md",
+            "line": 408,
+            "quote": "sources + SA20/SA23 cross-reference added; D6 honest negative preserved (no"
+          }
+        ],
+        "occurrence_count": 1,
+        "required_fix": "replace with superseded wording: Wave-1 negative superseded for the GP1-GP8 finite-metric class by D_2/U_2 and P_theta; audited in round17_audit2; balanced/4-party/source P_E remain open",
+        "severity": "high"
+      },
+      {
+        "id": "CENTRAL-OPEN-STALE",
+        "issue": "still lists unconditional B->P_X as open without the GP1-GP8 qualification; the manuscript's own Theorem 4.2 and report section 1 refute it unconditionally within GP1-GP8",
+        "locations": [
+          {
+            "file": "report_round17.md",
+            "line": 450,
+            "quote": "- **P1 central separation:** settle unconditional `B(T)=B(S)\u21d2P_X(T)=P_X(S)`"
+          },
+          {
+            "file": "manuscript_round17.md",
+            "line": 327,
+            "quote": "- **Open:** unconditional `B(T)=B(S)\u21d2P_X(T)=P_X(S)` for a geometric price;"
+          }
+        ],
+        "occurrence_count": 2,
+        "required_fix": "qualify: open only for the pinned source Euclidean P_E/non-finite-metric continuum, balanced, and connected 4-party classes; GP1-GP8 is refuted by D_2/U_2 and P_theta",
+        "severity": "high"
+      },
+      {
+        "id": "HIGHERDIM-OPEN-STALE",
+        "issue": "states or implies higher-dimensional Conjecture F is open/incomplete; round17_higherdim (HEAD) proves f=W_2 for all n>=2 under A1,A2,A5,TB+HL/A6",
+        "locations": [
+          {
+            "file": "report_round17.md",
+            "line": 239,
+            "quote": "higher-dimensional classification remains open/conditional."
+          },
+          {
+            "file": "report_round17.md",
+            "line": 281,
+            "quote": "higher-dimensional Conjecture F open (tetrahedral obstruction); additive-CA"
+          },
+          {
+            "file": "report_round17.md",
+            "line": 480,
+            "quote": "- **P10 Conjecture F higher dimensions:** prove/refute 3D classification with"
+          },
+          {
+            "file": "GOAL_SPEC.md",
+            "line": 205,
+            "quote": "| g11-c4 | Geometric price classification/separation: translation-invariant Minkowski-additive planar segment-law prices satisfying (A1),(A2),(A5) plus inclusion monotonicity A6 or sup-norm Lipschitz (HL) on the support-function span (monotonicity implies HL; bare A3 Hausdorff continuity is a proof gap) exactly `f(K)=\u222bh_K d\u03bc` (unique finite signed Radon `\u03bc`, zero barycentre; even part `(1/2)d\u03b8`); converse defines A1,A2,A3,A4,A5+(HL) and A6 iff `\u03bc\u22650`, with signed non-monotone witness `\u03bc_9=(1/2+9cos3\u03b8)d\u03b8` giving `f_9(-T)=-12/25<0`; A3 conjecture refuted by `\u03bc_\u03b5` (positive `0<|\u03b5|\u22641/2`) with exact `W_2=6`, `f_{1/2}=159/25`; reflection/rotation invariance uniquely forces `W_2`; exact rational Fourier injection certificate; rank-profile rigidity `W` vs `GHZ`, `\u0394_4` vs `M_2`; entropy/spectra normalization (base-2 von Neumann entropy of normalized squared spectrum, equals log2 rank only when flat; uniform maximizes entropy): `Y_d=(1/d)\u00d7d`, `U_d=(1/3,2/(3(d\u22121)))\u00d7(d\u22121)`, `H(Y_d)=log2 d`, `H(U_d)=log2 3\u22122/3+(2/3)log2(d\u22121)`, `H(Y_d)>H(U_d)` for all d\u22652 except equality d=3, `U_2=(1/3,2/3)` entropy `log2 3\u22122/3\u22480.918296<1=H(Y_2)`; cut-collapse theorem `H_E(Y)=\u03a3_U a_U(S)\u03bb_Y(U)` with `a_U\u22650` and exact 4-config/2209-product certificates; Gaussian reflection/M\u00f6bius nonnegative cut decomposition and matched-cut obstruction; `diag_d` vs `W_d` upper-bound-certificate inequality `d\u00b3>27(d\u22121)\u00b2` (first integer d=25; certified separation for d\u226525; actual tensor-price separation threshold open for 2\u2264d\u226424 including d=3; tensor powers linear certified gap); exact cut-kernel n\u22646 (3,7,15,31; kernels 1,4,11,26; extra 0,0,1,6); tripod null-direction gap `2u/3` conditional; cut-determination dichotomy `c=3p/2`; abstract triple-bound characterization (former Conjecture F) proved via Round-17 foundations F1\u2013F6 for A1,A2,A5+universal triangle bound (A3/A6 for all compact convex bodies), scope separated from existence of genuine spectral points/Euclidean flat law; higher-dimensional `n\u22653` open/conditional (tetrahedron difference body not a zonotope) | positive geometry/separation theorems |"
+          },
+          {
+            "file": "GOAL_SPEC.md",
+            "line": 209,
+            "quote": "| P | dedicated understanding reconstruction + invariant/gap/open map; new Minkowski-additive price classification and A3-conjecture refutation; cut-collapse/matched-cut obstruction + upper-bound-certificate d=25 diagonal/extension family (actual tensor-price threshold open below 25, d=3 unresolved); additive-CA exact flattening/locality theorem + field-separation witnesses; inverse identifiability/no-go/reconstruction theorems; Lean 45 theorems; source audit; Stage-C independent audits; honest conditional/refuted/open record preserved (`\u03c9=9/4`/tripod contact unverified, Prop 5.2 gap, cut-integral direct-sum failure, 4-party prices 7/6/10, B1-13 open, genuine spectral-point realization/Euclidean flat law separate/conditional, higher-dimensional n\u22653 open/conditional, d=3 actual price threshold open; former Conjecture F proved for the abstract Minkowski-additive price class via Round-17 F1\u2013F6) | conclusion |"
+          },
+          {
+            "file": "GOAL_SPEC.md",
+            "line": 227,
+            "quote": "| P | Round-16 corrections; Conjecture F proof; conditional literal `D_d/U_d` separation and GL/filtering analysis; balanced d=3 intrinsic Level I separation; filtered-region/4-party isospectral families; stabilizer cut-collapse; determination dichotomy/convex duality; CW rank/border/asymptotic results incl refuted published rank formula; inverse cut-LP/resource bounds; analytic CA duality/depth family; source/priority audit; Lean; adversarial/spec audits; unconditional finite-metric CVZ geometric-price separation D_2/U_2 plus CVZ separation all d\u22603; honest open source Euclidean P_E threshold/balanced/4-party/higher-dim/conditional statuses | conclusion |"
+          },
+          {
+            "file": "GOAL_SPEC.md",
+            "line": 220,
+            "quote": "| g12-c2 | Round-16 corrections applied everywhere: `d^3>27(d-1)^2` only sufficient wire-bound certificate inequality first at d=25 (actual transition threshold open incl d=3); `U_2=(1/3,2/3)`, `H(U_2)=log2 3\u22122/3\u22480.918296<1=H(Y_2)`, `4d^3\u221227(d-1)^2=(d-3)^2(4d-3)`, uniform maximizes entropy; functional classification A1,A2,A5+A6 monotonicity or support-span Lipschitz (HL), bare A3 proof gap, converse A1,A2,A3,A4,A5+HL and A6 iff \u03bc\u22650; Conjecture F proved for abstract class under A1,A2,A5+TB(+A3/A6), higher-dimensional tetrahedral obstruction preserved | corrections/hypotheses |"
+          }
+        ],
+        "occurrence_count": 7,
+        "required_fix": "record the all-dimensional theorem and its abstract-class scope in G12/top-level docs; keep the tetrahedron cuboctahedron obstruction scoped only to the planar segment-decomposition proof route",
+        "severity": "high"
+      },
+      {
+        "id": "HIGHERDIM-MISSING",
+        "issue": "top-level Round-17 documentation omits the post-Wave-1 all-dimensional Conjecture F theorem (round17_higherdim, 10 claims, 7 finite-check categories)",
+        "locations": [
+          {
+            "file": "report_round17.md",
+            "line": 0,
+            "quote": "(no mention of round17_higherdim / all-dimensional theorem)"
+          },
+          {
+            "file": "manuscript_round17.md",
+            "line": 0,
+            "quote": "(no mention of round17_higherdim / all-dimensional theorem)"
+          },
+          {
+            "file": "STATUS.md",
+            "line": 0,
+            "quote": "(no mention of round17_higherdim / all-dimensional theorem)"
+          },
+          {
+            "file": "README.md",
+            "line": 0,
+            "quote": "(no mention of round17_higherdim / all-dimensional theorem)"
+          },
+          {
+            "file": "GOAL_SPEC.md",
+            "line": 0,
+            "quote": "(no mention of round17_higherdim / all-dimensional theorem)"
+          },
+          {
+            "file": "notes/coordinator_round17.md",
+            "line": 0,
+            "quote": "(no mention of round17_higherdim / all-dimensional theorem)"
+          }
+        ],
+        "occurrence_count": 6,
+        "required_fix": "add the theorem/scope, its claims prefix R17HDIM-, and its manifest/source hash count to the summary and counts",
+        "severity": "medium"
+      },
+      {
+        "id": "COUNTS-STALE",
+        "issue": "pre-higherdim verification count; measured prior-integration values are total claims=3572, R17 claims=297, R17 manifests=14, R17 hashes=106, R17 claim files=16",
+        "locations": [
+          {
+            "file": "report_round17.md",
+            "line": 500,
+            "quote": "- `claims.tsv`: **3,562 integrated claims, 287 Round-17** (231 proved, 24"
+          },
+          {
+            "file": "manuscript_round17.md",
+            "line": 352,
+            "quote": "Lake 65 jobs, 70 Round-16 + 99 Round-17 manifest hashes; claims 3,562 total /"
+          },
+          {
+            "file": "STATUS.md",
+            "line": 391,
+            "quote": "- `claims.tsv`: **3,562 integrated claims, 287 Round-17** (231 proved, 24"
+          },
+          {
+            "file": "README.md",
+            "line": 77,
+            "quote": "- **Round 17 frontier (beyond bipartite information):** complete labeled bipartition profile `B(T)` vs geometric tensor prices. **Unconditional finite-metric separation (remediation):** `D_2=|000>+\u221a2|111>` and `U_2=W=|011>+|101>+|110>` have identical complete profile `{1/3,2/3}` (Gram diag(1,2), charpoly x\u00b2\u2212x+2/9) but ranks 2 vs 3; uniform CVZ quantum functional gives `F_theta(D_2)=2 > F_theta(U_2)=(27/4)^{1/3}`, and the explicit CVZ-induced admissible geometric price `P_theta` on the unit-equilateral 3-point metric (GP1\u2013GP8) gives `3/2` vs `(3/2)log_2 3\u22121` (exact gap `1/2 log_2(32/27)>0`), refuting universal determination within GP1\u2013GP8; source Euclidean `P_E` at d=2,3 and balanced/4-party remain open. Also `F^{1/e}` normalization obstruction/CVZ resolution, perimeter identity, 3-qubit dichotomy, and `F_theta` separation `D_d/U_d` for all d\u22603. Literal `D_d/U_d` family: identical complete labeled spectra for all d\u22652, `D_d~Y_d` local GL (unconditional `P(D_d)=P(Y_d)`), conditional Euclidean separation certified for d\u226525 via `d\u00b3>27(d\u22121)\u00b2` \u2014 corrected as only the sufficient wire-bound certificate inequality, with actual threshold open (2\u2264d\u226424 incl. d=3); `U_d=cw_{d\u22121}` not GL-equivalent to `Y_d`; local-filtering loophole explicit. Balanced d=3 `Y_3/U_3` (and \u03943/U3/A3) matched profiles `(1/3,1/3,1/3)` with maximally mixed marginals and unconditional exact tensor-rank separation `R_C(Y_3)=3` vs `R_C(U_3)=4` (border/asymptotic-rank/single-copy-subrank differences subject to the cited dependencies declared in CW04/07/09/10; asymptotic rank conditional on CHL), no balanced geometric-price separator; `M(U_4)\u2260M(M_2)` conditional witness and conditional `\u03c9>2` equivalence; connected 4-party D4/Q8 all-14-cut isospectral and OA/AME(4,4) exact LU invariant 256 vs 208. Qubit stabilizer cut-collapse theorem (`B` equality iff LC \u21d2 LU \u21d2 equal rank/border/restriction/network), 46,032 n\u22646 graph certificates, code/matroid non-identifiability via Hadamard; cut-incidence determination dichotomy rank 2^{n\u22121}\u22121/kernel 2^{n\u22121}\u2212n, n=3 convex duality/Farkas; network cut-LP/tree/star bounds and \u03944/M2 resource separation; additive-CA complete matroid-connectivity spectra, code-duality family and Rule-150 `B` equality with different minimal depth; Conjecture F proved abstractly under Minkowski-additive+triangle-bound hypotheses (higher-dim tetrahedral obstruction); Round-16 d=25/entropy/functional-hypothesis corrections applied; source/priority audit (46 entries/49 claims, `U_d=cw_{d\u22121}`, classical prior art, `d=25`/Landsberg rank claims refuted); Lean Round17 core (43 public kernel-checked theorems incl. abstract minimum-support and square-split convex-union identities, 4 tests, Lake 65 jobs total) + adversarial audit (94 checks 0 failures; 216-claim ledger 100/75/0/41) and spec/schema audit (243 checks 0 failures; 0 contract violations; convention 2/12/0/0; discrepancy 3/13/0/0). Final quick after remediation: 2,761 tests passed across 220 files, 0 failures; round17_hashes=99; claims 3,562 total / 287 Round-17; unconditional separation lanes `round17_uncond` (22 claims, 22 tests) and `round17_geoexist` (22 claims, 15 tests) integrated. dedicated reconstruction of Euclidean/arithmetic/adelic tensor geometry (12 invariants, 12 proof gaps, P1\u2013P18, 51 source entries/32 claims); complete classification of translation-invariant Minkowski-additive planar segment-law prices under explicit A6 monotonicity or support-span Lipschitz (HL) hypotheses (`f=W_2+L_\u03bd`; bare A3 Hausdorff continuity is a proof gap; converse defines A1,A2,A3,A4,A5+(HL) and A6 iff `\u03bc\u22650`, signed `\u03bc_9` witness `f_9(-T)=-12/25<0`) and explicit refutation of the Minkowski-additivity\u21d2mean-width conjecture (`\u03bc_\u03b5=(1/2+\u03b5 cos3\u03b8)d\u03b8`, `f_{1/2}(3-4-5)=159/25\u2260W_2=6`; central/rotation symmetry uniquely forces `W_2`); functional/rank-profile/party-cut restriction obstructions (`W` vs `GHZ`, `\u0394_4` vs `M_2`); entropy normalization correction (base-2 von Neumann entropy of normalized squared spectrum; `H(Y_d)>H(U_d)` for all d\u22652 except equality d=3; `U_2=(1/3,2/3)` entropy `log2 3\u22122/3\u22480.918296<1=H(Y_2)`; uniform maximizes entropy); cut-collapse theorem `H_E(Y)=\u03a3_U a_U(S)\u03bb_Y(U)` (`a_U\u22650`) and nonnegative max-M\u00f6bius matched-cut obstruction; `diag_d`/`W_d` sufficient upper-bound-certificate inequality `d\u00b3>27(d\u22121)\u00b2` first at integer `d=25` (certified separation for d\u226525; actual tensor-price separation threshold open for 2\u2264d\u226424 including d=3); former Conjecture F proved for the abstract Minkowski-additive triple-bound class via Round-17 foundations F1\u2013F6 (finite harmonics supporting only; spectral-point/Euclidean flat-law existence separate/conditional; n\u22653 open/conditional, tetrahedron difference body not a zonotope); additive-CA flattening-rank theorem `rank_Q=rank_GF2=2^\u03bb` + locality bound + GF(2)/Q field-separation witnesses (Rule 110 4 vs 5; Rule 22 8 vs 9); inverse boundary-tensor reconstruction/no-go theorems (matroid oracle query bound, graph cut-rank reconstruction promise, GHZ_3/W_3 all-cut-rank no-go, CA calibration pair/witness); 45-theorem Mathlib-free Lean `Round16` (61 Lake jobs); Stage-C independent adversarial audit (`round16_adv`: 123 checks 0 failures, 301,891 weighted field checks, 173-claim ledger 84 replicated/50 qualified/1 refuted/38 underdetermined) and specification audit (`round16_spec_adv`: 36 checks 0 failures, 20 claims, 14/14 convention rows scope-consistent, 19/19 reconciliation consistent, 0 contract violations); source-priority audit; honest conditionals (`\u03c9=9/4`/tripod contact unverified, Prop 5.2 gap, cut-integral `36\u226032`, four-party prices 7/6/10) preserved."
+          },
+          {
+            "file": "manuscript_round17.md",
+            "line": 353,
+            "quote": "287 Round-17."
+          },
+          {
+            "file": "report_round17.md",
+            "line": 498,
+            "quote": "verified (**70 Round-16 hashes**, **99 Round-17 hashes** across 13 Round-17"
+          },
+          {
+            "file": "STATUS.md",
+            "line": 385,
+            "quote": "Round-16 hashes**, **99 Round-17 hashes** across 13 Round-17 experimental"
+          },
+          {
+            "file": "report_round17.md",
+            "line": 501,
+            "quote": "conjectural, 26 independently reproduced, 6 refuted), 15 Round-17 claim"
+          },
+          {
+            "file": "STATUS.md",
+            "line": 392,
+            "quote": "conjectural, 26 independently reproduced, 6 refuted), 15 Round-17 claim"
+          },
+          {
+            "file": "report_round17.md",
+            "line": 495,
+            "quote": "**2,761 passed across 220 test files in 85.9 s, 0 failures** (Round-17"
+          },
+          {
+            "file": "STATUS.md",
+            "line": 381,
+            "quote": "- Final Round-17 quick verification: **2,761 passed across 220 test files in"
+          }
+        ],
+        "occurrence_count": 11,
+        "required_fix": "refresh report/STATUS/manuscript/README counts after the higherdim and audit2 integrations",
+        "severity": "medium"
+      },
+      {
+        "id": "UNCOND-GRAM-SUMMARY",
+        "issue": "Delta_3 has one-body Gram I_3 (norm^2=3, scalar 1), not 2 I_3; U_3 and A_3 have 2 I_3 (norm^2=6). Normalized marginals are all I_3/3, so B equality and equal CVZ value 3 hold.",
+        "locations": [
+          {
+            "file": "experiments/round17_uncond/notes.md",
+            "line": 493,
+            "quote": "all `2 I_3` (`norm^2=6`), normalized marginals `I_3/3`, so"
+          },
+          {
+            "file": "experiments/round17_uncond/claims.tsv",
+            "line": 20,
+            "quote": "Balanced tripartite negative (3 qutrits): Delta_3=sum|jjj>, A_3 (alternating tensor), U_3 form a balanced family with one-body Grams 2I_3 (normalized I_3/3), identical complete labeled profile (all cuts flat 1/3 rank 3),"
+          }
+        ],
+        "occurrence_count": 2,
+        "required_fix": "correct the prose to Delta_3 Gram I_3 / U_3,A_3 Gram 2 I_3; normalized marginals all I_3/3",
+        "severity": "low"
+      }
+    ],
+    "local_filtering_hits": [
+      {
+        "file": "report_round17.md",
+        "line": 305,
+        "quote": "`(1/2)log_2(32/27)>0`; no local-filtering loophole because the price is"
+      }
+    ],
+    "measured_counts": {
+      "root_claims_r17": 297,
+      "root_claims_total": 3572,
+      "round17_claim_file_names": [
+        "round17_adv",
+        "round17_balanced",
+        "round17_ca",
+        "round17_cw",
+        "round17_diagonal",
+        "round17_foundations",
+        "round17_functionals",
+        "round17_geoexist",
+        "round17_higherdim",
+        "round17_inverse",
+        "round17_isospectral",
+        "round17_spec_adv",
+        "round17_stabilizer",
+        "round17_uncond",
+        "sources/round17_claims.tsv",
+        "proofs/lean/round17/claims.tsv"
+      ],
+      "round17_claim_files_excl_audit2": 16,
+      "round17_manifest_hashes_excl_audit2": 106,
+      "round17_manifests_excl_audit2": 14
+    },
+    "severity_counts": {
+      "high": 12,
+      "low": 2,
+      "medium": 20
+    },
+    "unscoped_d2_open_count": 0
+  },
+  "exact_checks": [
+    {
+      "detail": "all six one-body Grams equal [[1,0],[0,2]] over Q(sqrt2)",
+      "name": "pair_one_body_grams_identical_diag12",
+      "ok": true
+    },
+    {
+      "detail": "x^2 - x + 2/9 on all six labeled cuts",
+      "name": "pair_normalized_charpoly_x2_minus_x_plus_2over9",
+      "ok": true
+    },
+    {
+      "detail": "T={'(0,)': 2, '(1,)': 2, '(2,)': 2}, S={'(0,)': 2, '(1,)': 2, '(2,)': 2}",
+      "name": "pair_flattening_ranks_full_2",
+      "ok": true
+    },
+    {
+      "detail": "2-term decomposition; flattening rank 2",
+      "name": "rank_T_at_most_2_decomposition",
+      "ok": true
+    },
+    {
+      "detail": "3-term decomposition",
+      "name": "rank_S_at_most_3_decomposition",
+      "ok": true
+    },
+    {
+      "detail": "coeffs=['0', '0', '-1']; unique rank-one line span(M0)",
+      "name": "slice_S_det_alpha_M0_plus_beta_M1_is_minus_beta2",
+      "ok": true
+    },
+    {
+      "detail": "coeffs=['0', 'sqrt2', '0']",
+      "name": "slice_T_quadratic_has_two_rank_one_lines",
+      "ok": true
+    },
+    {
+      "detail": "all rank-one elements of the 2D slice space lie in the 1D line span(M0)",
+      "name": "rank_S_lower_bound_3_via_slice_rank_one_locus",
+      "ok": true
+    },
+    {
+      "detail": "Det(T)=2, Det(S)=0",
+      "name": "hyperdet_values_T_2_S_0",
+      "ok": true
+    },
+    {
+      "detail": "rank-one product tensor has Det=0",
+      "name": "hyperdet_formula_product_tensor_zero",
+      "ok": true
+    },
+    {
+      "detail": "12 exact checks, all hold",
+      "name": "hyperdet_relative_invariance_scaling_law_12_checks",
+      "ok": true
+    },
+    {
+      "detail": "output exponents 1/2 and 1/2; det exponent 1/2 != 0",
+      "name": "gl_equivalence_D2_to_diag2_exact_exponents",
+      "ok": true
+    },
+    {
+      "detail": "image={(0, 0, 0):1, (1, 1, 1):sqrt2}",
+      "name": "D2_equals_A_tensor_I_tensor_I_GHZ_for_d2",
+      "ok": true
+    },
+    {
+      "detail": "full flattening ranks force all local maps invertible; Det differs",
+      "name": "restriction_incomparability",
+      "ok": true
+    },
+    {
+      "detail": "Det(normalized GHZ)=1/4; Det(<2> unnormalized)=1",
+      "name": "hyperdet_GHZ_normalisation_1over4_vs_diag2_1",
+      "ok": true
+    },
+    {
+      "detail": "1-h(1/3)=5/3-log2(3)=(1/3)log2(32/27)=5/3-log2(3)",
+      "name": "entropy_identity_1_minus_h13_equals_third_log_32_27",
+      "ok": true
+    },
+    {
+      "detail": "P_gap=5/2-3/2*log2(3)=(1/2)log2(32/27)=(3/2)(1-h(1/3))",
+      "name": "price_gap_equals_half_log_32_27",
+      "ok": true
+    },
+    {
+      "detail": "exact witness: 3*(5/3-log2 3)=log2(32/27) but 2*((1/2)log2(32/27))=log2(32/27); the claimed equality would force 1/3=1/2",
+      "name": "wrong_equality_5_3_minus_log2_3_equals_half_log_is_false",
+      "ok": true
+    },
+    {
+      "detail": "h(1/3)=-2/3+log2(3)<1 because 3^3=27<32=2^5",
+      "name": "h13_lt_1_iff_27_lt_32",
+      "ok": true
+    },
+    {
+      "detail": "2^(5/3)>3 <=> 2^5>3^3 <=> 32>27",
+      "name": "one_minus_h13_positive_iff_32_gt_27",
+      "ok": true
+    },
+    {
+      "detail": "(1/2)log2(32/27)>0 <=> 32>27",
+      "name": "price_gap_positive_iff_32_gt_27",
+      "ok": true
+    },
+    {
+      "detail": "2^3=8 > 27/4=(3*2^(-2/3))^3",
+      "name": "F_D2_cubed_8_gt_F_U2_cubed_27over4",
+      "ok": true
+    },
+    {
+      "detail": "(27/4)^(1/3)=3*2^(-2/3) because (3*2^(-2/3))^3=27/4",
+      "name": "F_U2_value_equivalence_3x2powminus23_and_27over4_cuberoot",
+      "ok": true
+    },
+    {
+      "detail": "log2 F(D_2)-log2 F(U_2)=5/3-log2(3)",
+      "name": "quantum_functional_log_gap_is_5_3_minus_log2_3",
+      "ok": true
+    },
+    {
+      "detail": "343 grid points, 0 mismatches",
+      "name": "psi_XW_conv_hull_equals_inequality_set_on_rational_grid",
+      "ok": true
+    },
+    {
+      "detail": "all four vertices satisfy both descriptions",
+      "name": "psi_XW_vertices_membership",
+      "ok": true
+    },
+    {
+      "detail": "(1/2,1/2,1/2) has sum 3/2>1 and is outside Psi(X_W)",
+      "name": "psi_XW_excludes_half_half_half",
+      "ok": true
+    },
+    {
+      "detail": "reconstruction=['1/3', '1/3', '1/3'] on face p1+p2+p3=1",
+      "name": "barycentric_1over3_face_weights_1over3_each",
+      "ok": true
+    },
+    {
+      "detail": "avg=5/3-1/2*log2(3); h(1/3)-avg=-7/3+3/2*log2(3)>0 because 3^9=19683>16384=2^14",
+      "name": "boundary_sample_1_2_1_4_1_4_average_lt_h13",
+      "ok": true
+    },
+    {
+      "detail": "side lengths ['2/3', '2/3', '2/3']",
+      "name": "K_theta_metrics_triangle_inequalities",
+      "ok": true
+    },
+    {
+      "detail": "p=['1/2', '1/2', '1/2'], L=3/2, theta=1/3",
+      "name": "unit_equilateral_star_decomposition",
+      "ok": true
+    },
+    {
+      "detail": "K_theta with theta uniform, e=1 has half-perimeter 1 and side 2/3",
+      "name": "delta_J_e1_equals_1_delta_pair_equals_2over3",
+      "ok": true
+    },
+    {
+      "detail": "H(E_ij(q)) = d_ij log2 q on the declared triangle",
+      "name": "GP1_binary_wire_price_q_2_3_4",
+      "ok": true
+    },
+    {
+      "detail": "e_S=2/3; normalized exponent 1 for ranks [1, 2, 3, 4, 6]",
+      "name": "two_site_normalization_Ftheta_pow_1_over_e_equals_rank",
+      "ok": true
+    },
+    {
+      "detail": "party outside used set has 1-dimensional pure marginal entropy 0; Delta_singleton is rank-one so F=1, log2 F=0",
+      "name": "singleton_and_trivial_slots_zero_price",
+      "ok": true
+    },
+    {
+      "detail": "theta_k=1/3 <= theta_i+theta_j=2/3",
+      "name": "transport_inequality_algebra_uniform",
+      "ok": true
+    },
+    {
+      "detail": "delta_pair=1=d_ab; delta_J=3/2=half_perimeter",
+      "name": "GP8_euclidean_mean_width_on_unit_triangle",
+      "ok": true
+    },
+    {
+      "detail": "P(D2)=3/2; P(U2)=-1+3/2*log2(3)",
+      "name": "unit_triangle_P_D2_3over2_P_U2_3over2_log2_3_minus_1",
+      "ok": true
+    },
+    {
+      "detail": "gap=5/2-3/2*log2(3)",
+      "name": "unit_triangle_gap_equals_half_log2_32_27",
+      "ok": true
+    },
+    {
+      "detail": "H(D2)=1; H(U2)=-2/3+log2(3); gap=5/3-log2(3)",
+      "name": "side_2over3_e1_prices_1_and_log2_3_minus_2over3",
+      "ok": true
+    },
+    {
+      "detail": "lambda=7/3",
+      "name": "positive_scaling_equivariance",
+      "ok": true
+    },
+    {
+      "detail": "Cayley-Menger determinant=-32; all triangle inequalities hold",
+      "name": "four_point_star_triangle_ineq_and_cayley_menger_minus32",
+      "ok": true
+    },
+    {
+      "detail": "2^(1/2)=sqrt2 != 2; additivity of G would force 2^e=2",
+      "name": "e_half_G_not_additive_sqrt2_ne_2",
+      "ok": true
+    },
+    {
+      "detail": "base ok=True, derived=40/0 failures",
+      "name": "free_normalization_model_8_base_40_derived_hold",
+      "ok": true
+    },
+    {
+      "detail": "predicted (2^2+2^2)^(1/2)=2*sqrt2; 3^2=9>8=(2*sqrt2)^2 so 3 != 2*sqrt2",
+      "name": "free_normalization_model_power_predicts_2sqrt2_vs_3",
+      "ok": true
+    },
+    {
+      "detail": "base ok=True, derived=55/0 failures",
+      "name": "free_perimeter_model_11_base_55_derived_hold_sum3",
+      "ok": true
+    },
+    {
+      "detail": "delta_X(J)=log2 F(Delta_J(2))=log2 2=1 != W(unit triangle)=3/2",
+      "name": "perimeter_identity_requires_sum_delta_pairs_2_fails_sum3",
+      "ok": true
+    },
+    {
+      "detail": "base ok=True, derived=50/0 failures",
+      "name": "free_lower_endpoint_model_10_base_50_derived_sum_3over2",
+      "ok": true
+    },
+    {
+      "detail": "vertices=[['0', '1', '1'], ['1/2', '1/2', '1/2'], ['1', '0', '1'], ['1', '1', '0'], ['1', '1', '1']]",
+      "name": "pair_delta_polytope_5_vertices_sum_range_3over2_to_3",
+      "ok": true
+    },
+    {
+      "detail": "ranks=[1, 2, 1, 2, 2, 0]",
+      "name": "two_party_rank_unique_samples",
+      "ok": true
+    },
+    {
+      "detail": "rank(A\u2295B)=rankA+rankB",
+      "name": "rank_additive_under_direct_sum",
+      "ok": true
+    },
+    {
+      "detail": "rank(A\u2297B)=rankA rankB",
+      "name": "rank_multiplicative_under_kron",
+      "ok": true
+    },
+    {
+      "detail": "rank(<r>)=r",
+      "name": "diagonal_unit_tensor_rank_r",
+      "ok": true
+    },
+    {
+      "detail": "deltas=['1', '1', '0']",
+      "name": "boundary_cvz_theta_1_0_0_realizes_delta_pairs_1_1_0",
+      "ok": true
+    },
+    {
+      "detail": "ordered valid triples 1..6 = 156, decomposition failures=0",
+      "name": "three_point_metric_star_scan_156_valid",
+      "ok": true
+    },
+    {
+      "detail": "Data: Delta_3 Gram I_3 (norm^2=3); U_3,A_3 Gram 2I_3 (norm^2=6); normalized all I_3/3",
+      "name": "three_qutrit_grams_Delta3_I3_U3_A3_2I3_normalized_flat",
+      "ok": true
+    },
+    {
+      "detail": "Delta_4 norm2=4 scalar=1; M_2 norm2=8 scalar=2; both normalized I_4/4",
+      "name": "Delta4_I4_M2_2I4_normalized_flat_rank4",
+      "ok": true
+    },
+    {
+      "detail": "4d^3-27(d-1)^2=(d-3)^2(4d-3); rows d=2..12; strict separation iff d!=3; first strict d=2",
+      "name": "all_d_threshold_polynomial_identity_and_sign",
+      "ok": true
+    },
+    {
+      "detail": "F(D_3)^3=27=27*4/4=F(U_3)^3",
+      "name": "d_3_equality_3_vs_3",
+      "ok": true
+    },
+    {
+      "detail": "A=diag(sqrt(d-1),sqrt2,...,sqrt2) on party 0 gives D_d exactly from Y_d",
+      "name": "D_d_equals_A_tensor_I_tensor_I_Y_d_d2",
+      "ok": true
+    },
+    {
+      "detail": "U,V rational orthogonal det 1; same Gram trace/det -> same Schmidt spectrum -> LU equivalent",
+      "name": "bipartite_determination_rational_orthogonal_sample",
+      "ok": true
+    },
+    {
+      "detail": "equal normalized one-body charpolys x^2-x and x^2-x+4/25; ranks 1,2,2; local X on party A maps T to S",
+      "name": "degenerate_3qubit_sample_equal_B_LU",
+      "ok": true
+    },
+    {
+      "detail": "D4 order-2 count 5, Q8 order-2 count 1 (non-isomorphic)",
+      "name": "group_tables_D4_Q8_associative_identity_inverses",
+      "ok": true
+    },
+    {
+      "detail": "D4=512, Q8=512",
+      "name": "group_tensor_support_size_512_each",
+      "ok": true
+    },
+    {
+      "detail": "all eight one-body Grams = 64 I_8 (normalized I_8/8)",
+      "name": "group_tensors_one_body_grams_64_I8",
+      "ok": true
+    },
+    {
+      "detail": "ranks D4={1: 8, 2: 8, 3: 8, 4: 8, 5: 20, 6: 8, 7: 8, 8: 8, 9: 8, 10: 20, 11: 8, 12: 8, 13: 8, 14: 8}; crossing masks 5,10 rank 20; all other 12 cuts rank 8",
+      "name": "D4_Q8_all_14_cuts_isospectral_crossing_rank20",
+      "ok": true
+    },
+    {
+      "detail": "aligned sumsq=32768 (=512^2/8 -> flat 1/8); crossing sumsq=20480 != 512^2/20 -> non-flat",
+      "name": "D4_aligned_cut_flat_rank8_crossing_nonflat_rank20",
+      "ok": true
+    },
+    {
+      "detail": "Z8 crossing rank 8 vs D4/Q8 20",
+      "name": "Z8_crossing_cut_rank8_not_isospectral_with_D4_Q8",
+      "ok": true
+    },
+    {
+      "detail": "GF(4) rows (i,j,i+j,i+omega j) distinct; all six column pairs bijective",
+      "name": "OA_AME44_16_rows_6_pairs_bijective",
+      "ok": true
+    },
+    {
+      "detail": "all 14 cuts equal; ranks 4 on 1|3 and 3|1, 16 on all 2|2; all flat",
+      "name": "OA_phase_pair_Tplus_Tminus_equal_all_14_cuts_flat",
+      "ok": true
+    },
+    {
+      "detail": "36 rows, all closed-form C_l(0)=(-1)^m (alpha)_m/m! nonzero and denominators factored positive",
+      "name": "gegenbauer_36_rows_closed_form_nonzero_denominator_positive",
+      "ok": true
+    },
+    {
+      "detail": "36 exact polynomial ODE checks",
+      "name": "gegenbauer_ode_residual_zero_36_rows",
+      "ok": true
+    },
+    {
+      "detail": "values m=0,1,2: 1, 1/4, -1/24",
+      "name": "n3_direct_abs_integral_matches_closed_form_m0_to_8",
+      "ok": true
+    },
+    {
+      "detail": "coefficient (4/pi)(-1)^m/(1-4m^2) all nonzero for m=1..20",
+      "name": "n2_fourier_coefficients_nonzero_m1_to_20",
+      "ok": true
+    },
+    {
+      "detail": "20 rows",
+      "name": "odd_harmonics_l_1_3_5_7_zero_cosine_coefficient",
+      "ok": true
+    },
+    {
+      "detail": "barycentre=['0', '0', '0']; triangle support integral=3",
+      "name": "odd_measure_barycentre_0_segment_0_triangle_integral_3",
+      "ok": true
+    },
+    {
+      "detail": "P_0(0),P_2(0),P_4(0),P_6(0),P_8(0) = ['1', '-1/2', '3/8', '-5/16', '35/128']",
+      "name": "n3_funk_eigenvalues_proportional_to_P_l_0_nonzero",
+      "ok": true
+    },
+    {
+      "detail": "H1-H5 audited; minor qualifications: real-scalar extension, affine centering, n=2 Funk formula",
+      "name": "higherdim_proof_steps_H1_H5_logic_all_sound",
+      "ok": true
+    },
+    {
+      "detail": "theorem is an abstract convex-geometry characterization; tensor spectral-point existence remains separate/open",
+      "name": "higherdim_theorem_is_abstract_not_spectral_point_existence",
+      "ok": true
+    },
+    {
+      "detail": "uncond 41 checks 0 failures; B_equal/grams_identical true; ratio_cubed 32/27",
+      "name": "target_uncond_results_crosscheck",
+      "ok": true
+    },
+    {
+      "detail": "geoexist summary counts; B_equal_D2_U2 and local_GL_equiv_D2_GHZ true; all_transport_ok true",
+      "name": "target_geoexist_results_crosscheck",
+      "ok": true
+    },
+    {
+      "detail": "B(D_2)={1/3,2/3} differs from B(GHZ_3)={1/2,1/2} because B is LU-invariant not GL-invariant, while D_2 is locally GL-equivalent to GHZ_3; this is exactly the local-filtering artifact",
+      "name": "geoexist_B_D2_ne_B_GHZ_while_locally_GL_equivalent",
+      "ok": true
+    },
+    {
+      "detail": "higherdim summary 7 checks 0 failures; 36/20/20 rows; all finite_checks ok",
+      "name": "target_higherdim_results_crosscheck",
+      "ok": true
+    },
+    {
+      "detail": "adv 94 checks 0 failures; 216-claim ledger 100/75/0/41",
+      "name": "target_adv_results_crosscheck",
+      "ok": true
+    },
+    {
+      "detail": "row counts uncond=22 geoexist=22 higherdim=10; statuses uncond={'proved': 18, 'independently reproduced': 3, 'conjectural': 1} geo={'independently reproduced': 2, 'proved': 19, 'conjectural': 1} hdim={'proved': 9, 'independently reproduced': 1}",
+      "name": "target_claims_tsv_schema_counts",
+      "ok": true
+    },
+    {
+      "detail": "results data: Delta_3 scalar=1, U_3=2, A_3=2; claim 19 text says 'one-body Grams 2I_3'",
+      "name": "uncond_claim19_prose_gram_vs_results_data_discrepancy",
+      "ok": true
+    },
+    {
+      "detail": "adv notes, claim 13 and results D6 all record Wave-1 negative superseded by geoexist/uncond finite-metric P_theta separation",
+      "name": "adv_D6_notes_claims_results_superseded_consistent",
+      "ok": true
+    },
+    {
+      "detail": "measured: {'root_claims_total': 3572, 'root_claims_r17': 297, 'round17_manifests_excl_audit2': 14, 'round17_manifest_hashes_excl_audit2': 106, 'round17_claim_files_excl_audit2': 16, 'round17_claim_file_names': ['round17_adv', 'round17_balanced', 'round17_ca', 'round17_cw', 'round17_diagonal', 'round17_foundations', 'round17_functionals', 'round17_geoexist', 'round17_higherdim', 'round17_inverse', 'round17_isospectral', 'round17_spec_adv', 'round17_stabilizer', 'round17_uncond', 'sources/round17_claims.tsv', 'proofs/lean/round17/claims.tsv']}",
+      "name": "measured_repo_counts_prior_integration",
+      "ok": true
+    },
+    {
+      "detail": "Det T/S, F_U2 cubed, P_D2 and GL-equivalence flag agree with target data",
+      "name": "independent_values_match_target_fields",
+      "ok": true
+    },
+    {
+      "detail": "3 hits in ['report_round17.md:38', 'GOAL_SPEC.md:215', 'manuscript_round17.md:180']",
+      "name": "scan_arith_wrong_equality_hits",
+      "ok": true
+    },
+    {
+      "detail": "geoexist notes and claim 15 explicitly say D_2 is locally GL-equivalent to GHZ_3 and the loophole is NOT eliminated",
+      "name": "geoexist_lane_states_local_filtering_caveat_correctly",
+      "ok": true
+    },
+    {
+      "detail": "round17_foundations notes and results mark the n>=3 item superseded by round17_higherdim",
+      "name": "foundations_old_open_status_correctly_superseded",
+      "ok": true
+    },
+    {
+      "detail": "uncond records Det(GHZ_3)=1/4, which uses the unit-normalized state; unnormalized <2> has Det=1 and D_2 has Det=2 (nonzero conclusions unaffected)",
+      "name": "uncond_GHZ_det_normalisation_convention_recorded",
+      "ok": true
+    },
+    {
+      "detail": "13 d=2/open lines; unscoped=0",
+      "name": "d2_open_statements_are_scoped_to_source_PE_or_threshold",
+      "ok": true
+    },
+    {
+      "detail": "uncond claim 12 has (1/3)log2(32/27); geoexist claim 15 has (1/2)log2(32/27) for the price gap",
+      "name": "target_lanes_state_correct_log_identities",
+      "ok": true
+    },
+    {
+      "detail": "core.py/audit_extra.py import stdlib and own package only; sibling lanes parsed as JSON/TSV/markdown data only",
+      "name": "audit_harness_no_sibling_imports",
+      "ok": true
+    },
+    {
+      "detail": "web_search test query response id my05rqonvigone; CVZ/SWK/PDF primary responses recorded",
+      "name": "startup_web_search_available_with_response_id",
+      "ok": true
+    }
+  ],
+  "higherdim_proof_audit": {
+    "H1_signed_support_representation": {
+      "A1_zero_barycentre": true,
+      "A2_implies_f_zero_at_origin": true,
+      "A6_implies_HL": true,
+      "HL_extension_real_scalars": true,
+      "note": "L_f on the support-function span is bounded by HL; real scalar well-definedness follows by rational approximation plus HL continuity (standard, not spelled out). Support functions dense: smooth g + C|v| has positive spherical Hessian for C large (Garding criterion), hence is a support function, and smooth functions are dense. A6->HL: ||h_K-h_L||inf<=eps => K subset L+eps B, L subset K+eps B; monotonicity+A2 give |f(K)-f(L)|<=f(eps B)=eps f(B) by rational squeeze of positive homogeneity.",
+      "support_functions_span_dense": true,
+      "verdict": "sound_with_minor_qualification"
+    },
+    "H2_cosine_injectivity": {
+      "I_l_formula_verified": true,
+      "n2_fourier_nonzero": true,
+      "note": "Sturm-Liouville integration gives I_l=-2 C_l^alpha(0)/[l(l+2alpha)-(2alpha+1)]; for l=2m the denominator is (2m-1)(2m+2alpha+1)>0 and C_{2m}^alpha(0)=(-1)^m (alpha)_m/m! !=0. n=2 handled by Fourier coefficients (4/pi)(-1)^m/(1-4m^2).",
+      "verdict": "sound"
+    },
+    "H3_planar_restriction": {
+      "affine_centering_uses_zero_barycentre": true,
+      "mu0_computes_planar_W2": true,
+      "note": "For K in an affine plane P=x0+P0, h_K(u)=u.x0+h^P_{K-x0}(proj_{P0}u); the u.x0 translation term integrates to zero against nu because nu has zero barycentre. The notes write h_K(u)=h^P_K(proj u), silently centering P; harmless but should be stated.",
+      "planar_F1_F6_applies": true,
+      "verdict": "sound_with_minor_qualification"
+    },
+    "H4_hyperplane_moments": {
+      "dominated_convergence_against_finite_measure": true,
+      "note": "phi_eps odd bumps at +-w; integrand bounded by 1 against finite |nu|; pointwise limit is u.w for u in H=v^perp (both hemispheres contribute u.w) and 0 elsewhere; on {proj_P u=0}, u.w=0. Gives int_{H cap S}(u.w)dnu=0 for all w in H.",
+      "pointwise_limit_equals_u_dot_w_on_H": true,
+      "proj_zero_set_contributes_zero": true,
+      "verdict": "sound"
+    },
+    "H5_Funk_injectivity_kills_nu": {
+      "Funk_transform_zero": true,
+      "even_Funk_injective_n_ge_3": true,
+      "n2_even_injective": true,
+      "n2_formula_note": "For n=2 the great (n-2)=0 sphere v^perp cap S^1 is {w,-w} with w perpendicular to v, so F(f)(v)=f(w)+f(-w)=2f(w) for even f; the notes write f(v)+f(-v). Both are injective on even measures; only the displayed formula is imprecise.",
+      "note": "nu_i(u)=u_i dnu is even because nu is odd and u_i is odd. Its Funk transform vanishes at every unit v by (5). Even Funk eigenvalues are proportional to C_{2m}^alpha(0) !=0 (n>=3) and to 2 (n=2), hence nu_i=0, and sum_i u_i^2=1 gives nu=0.",
+      "nu_i_even": true,
+      "verdict": "sound_with_minor_note"
+    },
+    "conclusion_all_dimensional_theorem": {
+      "abstract_geometric_price_characterization": true,
+      "is_tensor_spectral_point_existence": false,
+      "note": "The proof establishes f=W_2 on all compact convex bodies in R^n for n>=2 under the declared abstract functional hypotheses. It does not construct a tensor spectral point, verify the unverified OpenAI flat-law, or establish a causal realization; the lane states this explicitly (claims 08, 10).",
+      "notes_scope_honest": true,
+      "theorem_sound_under_A1_A2_A5_TB_HL_or_A6": true,
+      "verdict": "replicated_with_qualification"
+    }
+  },
+  "independent_recomputations": {
+    "cvz_and_entropy": {
+      "F_theta_D2": {
+        "cubed": "8",
+        "log2": "1",
+        "value": "2"
+      },
+      "F_theta_U2": {
+        "cubed": "27/4",
+        "log2": "-2/3+log2(3)",
+        "value": "3*2^(-2/3)=(27/4)^(1/3)"
+      },
+      "barycentric_1over3": {
+        "reconstruction": [
+          "1/3",
+          "1/3",
+          "1/3"
+        ],
+        "weights_on_(vSEP,vB1,vB2,vB3)": [
+          "0",
+          "1/3",
+          "1/3",
+          "1/3"
+        ]
+      },
+      "boundary_sample": {
+        "average_entropy": "5/3-1/2*log2(3)",
+        "h13_minus_average": "-7/3+3/2*log2(3)",
+        "integer_witness": "3^9=19683 > 2^14=16384",
+        "positive": true,
+        "x": [
+          "1/2",
+          "1/4",
+          "1/4"
+        ]
+      },
+      "comparison": {
+        "cubes": "8 > 27/4",
+        "integer_witness": "32 > 27",
+        "separates": true
+      },
+      "h_1_over_3": "-2/3+log2(3)",
+      "one_minus_h13": "5/3-log2(3)",
+      "one_minus_h13_equals_third_log2_32_27": true,
+      "price_gap_equals_half_log2_32_27": true,
+      "price_gap_equals_three_halves_one_minus_h13": true,
+      "price_gap_unit_triangle": "5/2-3/2*log2(3)",
+      "psi_XW_grid_mismatches": 0,
+      "psi_XW_grid_points_checked": 343,
+      "psi_XW_vertices": [
+        [
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1/2",
+          "1/2"
+        ],
+        [
+          "1/2",
+          "0",
+          "1/2"
+        ],
+        [
+          "1/2",
+          "1/2",
+          "0"
+        ]
+      ],
+      "quantum_functional_log_gap": "5/3-log2(3)",
+      "theta_uniform": [
+        "1/3",
+        "1/3",
+        "1/3"
+      ],
+      "third_log2_32_27": "5/3-log2(3)",
+      "wrong_doc_equality_holds": false,
+      "wrong_doc_equality_witness": "5/3-log2 3=(1/3)log2(32/27), not (1/2)log2(32/27); the latter is the price gap"
+    },
+    "determination_and_families": {
+      "all_d_Dd_Ud": {
+        "F_Dd_all_spectral_points": "d",
+        "F_Ud_uniform": "3*((d-1)/2)^(2/3)",
+        "coefficients_equal": true,
+        "equality_only_d_3": true,
+        "identity": "4d^3-27(d-1)^2=(d-3)^2(4d-3)",
+        "strict_separation_all_d_ge_2_except_3": true,
+        "table_d_2_to_12": [
+          {
+            "4d3_minus_27_dminus1_sq": 5,
+            "d": 2,
+            "separates": true,
+            "sign": 1,
+            "value_U_cubed": "27*1/4",
+            "value_d3": 8
+          },
+          {
+            "4d3_minus_27_dminus1_sq": 0,
+            "d": 3,
+            "separates": false,
+            "sign": 0,
+            "value_U_cubed": "27*4/4",
+            "value_d3": 27
+          },
+          {
+            "4d3_minus_27_dminus1_sq": 13,
+            "d": 4,
+            "separates": true,
+            "sign": 1,
+            "value_U_cubed": "27*9/4",
+            "value_d3": 64
+          },
+          {
+            "4d3_minus_27_dminus1_sq": 68,
+            "d": 5,
+            "separates": true,
+            "sign": 1,
+            "value_U_cubed": "27*16/4",
+            "value_d3": 125
+          },
+          {
+            "4d3_minus_27_dminus1_sq": 189,
+            "d": 6,
+            "separates": true,
+            "sign": 1,
+            "value_U_cubed": "27*25/4",
+            "value_d3": 216
+          },
+          {
+            "4d3_minus_27_dminus1_sq": 400,
+            "d": 7,
+            "separates": true,
+            "sign": 1,
+            "value_U_cubed": "27*36/4",
+            "value_d3": 343
+          },
+          {
+            "4d3_minus_27_dminus1_sq": 725,
+            "d": 8,
+            "separates": true,
+            "sign": 1,
+            "value_U_cubed": "27*49/4",
+            "value_d3": 512
+          },
+          {
+            "4d3_minus_27_dminus1_sq": 1188,
+            "d": 9,
+            "separates": true,
+            "sign": 1,
+            "value_U_cubed": "27*64/4",
+            "value_d3": 729
+          },
+          {
+            "4d3_minus_27_dminus1_sq": 1813,
+            "d": 10,
+            "separates": true,
+            "sign": 1,
+            "value_U_cubed": "27*81/4",
+            "value_d3": 1000
+          },
+          {
+            "4d3_minus_27_dminus1_sq": 2624,
+            "d": 11,
+            "separates": true,
+            "sign": 1,
+            "value_U_cubed": "27*100/4",
+            "value_d3": 1331
+          },
+          {
+            "4d3_minus_27_dminus1_sq": 3645,
+            "d": 12,
+            "separates": true,
+            "sign": 1,
+            "value_U_cubed": "27*121/4",
+            "value_d3": 1728
+          }
+        ]
+      },
+      "balanced_444_Delta4_M2": {
+        "B_equal": true,
+        "entries": {
+          "Delta_4": {
+            "flat_balanced": true,
+            "flattening_ranks": [
+              4,
+              4,
+              4
+            ],
+            "gram_scalar": "1",
+            "norm_squared": "4"
+          },
+          "M_2": {
+            "flat_balanced": true,
+            "flattening_ranks": [
+              4,
+              4,
+              4
+            ],
+            "gram_scalar": "2",
+            "norm_squared": "8"
+          }
+        },
+        "normalized_marginals_all_I4_over4": true
+      },
+      "bipartite_determination_sample": {
+        "U_orthogonal_det1": true,
+        "same_Gram_trace_det": true
+      },
+      "degenerate_3qubit_sample": {
+        "local_X_maps_T_to_S": true,
+        "normalized_charpolys_equal": true,
+        "ranks": [
+          1,
+          2,
+          2
+        ]
+      },
+      "four_party_D4_Q8": {
+        "Q8_same_all_14": true,
+        "Z8_crossing_rank": 8,
+        "aligned_flat_rank8": true,
+        "all_14_cuts_ranks": {
+          "1": 8,
+          "10": 20,
+          "11": 8,
+          "12": 8,
+          "13": 8,
+          "14": 8,
+          "2": 8,
+          "3": 8,
+          "4": 8,
+          "5": 20,
+          "6": 8,
+          "7": 8,
+          "8": 8,
+          "9": 8
+        },
+        "crossing_masks": [
+          5,
+          10
+        ],
+        "crossing_nonflat_rank20": true,
+        "crossing_rank": 20,
+        "one_body_grams_64_I8": true,
+        "support_size": 512
+      },
+      "four_party_OA_AME44": {
+        "Tplus_Tminus_equal_all_14_cuts": true,
+        "all_14_cuts_flat": true,
+        "all_six_column_pairs_bijective": true,
+        "degrees_4_LU_invariant": "256 vs 208 parsed from isospectral lane (not re-derived here)",
+        "ranks_by_mask": {
+          "1": 4,
+          "10": 16,
+          "11": 4,
+          "12": 16,
+          "13": 4,
+          "14": 4,
+          "2": 4,
+          "3": 16,
+          "4": 4,
+          "5": 16,
+          "6": 16,
+          "7": 4,
+          "8": 4,
+          "9": 16
+        },
+        "rows": 16
+      },
+      "three_qutrit_balanced_family": {
+        "B_equal": true,
+        "entries": {
+          "A_3": {
+            "flat_balanced": true,
+            "flattening_ranks": [
+              3,
+              3,
+              3
+            ],
+            "gram_scalar": "2",
+            "norm_squared": "6"
+          },
+          "Delta_3": {
+            "flat_balanced": true,
+            "flattening_ranks": [
+              3,
+              3,
+              3
+            ],
+            "gram_scalar": "1",
+            "norm_squared": "3"
+          },
+          "U_3": {
+            "flat_balanced": true,
+            "flattening_ranks": [
+              3,
+              3,
+              3
+            ],
+            "gram_scalar": "2",
+            "norm_squared": "6"
+          }
+        },
+        "gram_discrepancy": "Delta_3 has Gram I_3 (norm^2=3, scalar 1), not 2 I_3; U_3 and A_3 have Gram 2 I_3 (norm^2=6, scalar 2). Normalized marginals are all I_3/3, so B equality and equal CVZ value 3 hold.",
+        "normalized_marginals_all_I3_over3": true,
+        "prose_claim_all_Grams_2I3_is_false_for_Delta3": true
+      }
+    },
+    "higherdim": {
+      "finite_checks": {
+        "gegenbauer_row_count": 36,
+        "gegenbauer_rows": [
+          {
+            "C_l_alpha_at_0": "1",
+            "I_l": "1",
+            "alpha": "1/2",
+            "closed_form_C_at_0": "1",
+            "denominator_factor": "1",
+            "denominator_positive_and_factored": true,
+            "l": 0,
+            "m": 0,
+            "n": 3,
+            "nonzero": true,
+            "ok": true
+          },
+          {
+            "C_l_alpha_at_0": "-1/2",
+            "I_l": "1/4",
+            "alpha": "1/2",
+            "closed_form_C_at_0": "-1/2",
+            "denominator_factor": "4",
+            "denominator_positive_and_factored": true,
+            "l": 2,
+            "m": 1,
+            "n": 3,
+            "nonzero": true,
+            "ok": true
+          },
+          {
+            "C_l_alpha_at_0": "3/8",
+            "I_l": "-1/24",
+            "alpha": "1/2",
+            "closed_form_C_at_0": "3/8",
+            "denominator_factor": "18",
+            "denominator_positive_and_factored": true,
+            "l": 4,
+            "m": 2,
+            "n": 3,
+            "nonzero": true,
+            "ok": true
+          },
+          {
+            "C_l_alpha_at_0": "-5/16",
+            "I_l": "1/64",
+            "alpha": "1/2",
+            "closed_form_C_at_0": "-5/16",
+            "denominator_factor": "40",
+            "denominator_positive_and_factored": true,
+            "l": 6,
+            "m": 3,
+            "n": 3,
+            "nonzero": true,
+            "ok": true
+          },
+          {
+            "C_l_alpha_at_0": "35/128",
+            "I_l": "-1/128",
+            "alpha": "1/2",
+            "closed_form_C_at_0": "35/128",
+            "denominator_factor": "70",
+            "denominator_positive_and_factored": true,
+            "l": 8,
+            "m": 4,
+            "n": 3,
+            "nonzero": true,
+            "ok": true
+          },
+          {
+            "C_l_alpha_at_0": "-63/256",
+            "I_l": "7/1536",
+            "alpha": "1/2",
+            "closed_form_C_at_0": "-63/256",
+            "denominator_factor": "108",
+            "denominator_positive_and_factored": true,
+            "l": 10,
+            "m": 5,
+            "n": 3,
+            "nonzero": true,
+            "ok": true
+          },
+          {
+            "C_l_alpha_at_0": "231/1024",
+            "I_l": "-3/1024",
+            "alpha": "1/2",
+            "closed_form_C_at_0": "231/1024",
+            "denominator_factor": "154",
+            "denominator_positive_and_factored": true,
+            "l": 12,
+            "m": 6,
+            "n": 3,
+            "nonzero": true,
+            "ok": true
+          },
+          {
+            "C_l_alpha_at_0": "-429/2048",
+            "I_l": "33/16384",
+            "alpha": "1/2",
+            "closed_form_C_at_0": "-429/2048",
+            "denominator_factor": "208",
+            "denominator_positive_and_factored": true,
+            "l": 14,
+            "m": 7,
+            "n": 3,
+            "nonzero": true,
+            "ok": true
+          },
+          {
+            "C_l_alpha_at_0": "6435/32768",
+            "I_l": "-143/98304",
+            "alpha": "1/2",
+            "closed_form_C_at_0": "6435/32768",
+            "denominator_factor": "270",
+            "denominator_positive_and_factored": true,
+            "l": 16,
+            "m": 8,
+            "n": 3,
+            "nonzero": true,
+            "ok": true
+          },
+          {
+            "C_l_alpha_at_0": "1",
+            "I_l": "2/3",
+            "alpha": "1",
+            "closed_form_C_at_0": "1",
+            "denominator_factor": "1",
+            "denominator_positive_and_factored": true,
+            "l": 0,
+            "m": 0,
+            "n": 4,
+            "nonzero": true,
+            "ok": true
+          },
+          {
+            "C_l_alpha_at_0": "-1",
+            "I_l": "2/5",
+            "alpha": "1",
+            "closed_form_C_at_0": "-1",
+            "denominator_factor": "5",
+            "denominator_positive_and_factored": true,
+            "l": 2,
+            "m": 1,
+            "n": 4,
+            "nonzero": true,
+            "ok": true
+          },
+          {
+            "C_l_alpha_at_0": "1",
+            "I_l": "-2/21",
+            "alpha": "1",
+            "closed_form_C_at_0": "1",
+            "denominator_factor": "21",
+            "denominator_positive_and_factored": true,
+            "l": 4,
+            "m": 2,
+            "n": 4,
+            "nonzero": true,
+            "ok": true
+          },
+          {
+            "C_l_alpha_at_0": "-1",
+            "I_l": "2/45",
+            "alpha": "1",
+            "closed_form_C_at_0": "-1",
+            "denominator_factor": "45",
+            "denominator_positive_and_factored": true,
+            "l": 6,
+            "m": 3,
+            "n": 4,
+            "nonzero": true,
+            "ok": true
+          },
+          {
+            "C_l_alpha_at_0": "1",
+            "I_l": "-2/77",
+            "alpha": "1",
+            "closed_form_C_at_0": "1",
+            "denominator_factor": "77",
+            "denominator_positive_and_factored": true,
+            "l": 8,
+            "m": 4,
+            "n": 4,
+            "nonzero": true,
+            "ok": true
+          },
+          {
+            "C_l_alpha_at_0": "-1",
+            "I_l": "2/117",
+            "alpha": "1",
+            "closed_form_C_at_0": "-1",
+            "denominator_factor": "117",
+            "denominator_positive_and_factored": true,
+            "l": 10,
+            "m": 5,
+            "n": 4,
+            "nonzero": true,
+            "ok": true
+          },
+          {
+            "C_l_alpha_at_0": "1",
+            "I_l": "-2/165",
+            "alpha": "1",
+            "closed_form_C_at_0": "1",
+            "denominator_factor": "165",
+            "denominator_positive_and_factored": true,
+            "l": 12,
+            "m": 6,
+            "n": 4,
+            "nonzero": true,
+            "ok": true
+          },
+          {
+            "C_l_alpha_at_0": "-1",
+            "I_l": "2/221",
+            "alpha": "1",
+            "closed_form_C_at_0": "-1",
+            "denominator_factor": "221",
+            "denominator_positive_and_factored": true,
+            "l": 14,
+            "m": 7,
+            "n": 4,
+            "nonzero": true,
+            "ok": true
+          },
+          {
+            "C_l_alpha_at_0": "1",
+            "I_l": "-2/285",
+            "alpha": "1",
+            "closed_form_C_at_0": "1",
+            "denominator_factor": "285",
+            "denominator_positive_and_factored": true,
+            "l": 16,
+            "m": 8,
+            "n": 4,
+            "nonzero": true,
+            "ok": true
+          },
+          {
+            "C_l_alpha_at_0": "1",
+            "I_l": "1/2",
+            "alpha": "3/2",
+            "closed_form_C_at_0": "1",
+            "denominator_factor": "1",
+            "denominator_positive_and_factored": true,
+            "l": 0,
+            "m": 0,
+            "n": 5,
+            "nonzero": true,
+            "ok": true
+          },
+          {
+            "C_l_alpha_at_0": "-3/2",
+            "I_l": "1/2",
+            "alpha": "3/2",
+            "closed_form_C_at_0": "-3/2",
+            "denominator_factor": "6",
+            "denominator_positive_and_factored": true,
+            "l": 2,
+            "m": 1,
+            "n": 5,
+            "nonzero": true,
+            "ok": true
+          },
+          {
+            "C_l_alpha_at_0": "15/8",
+            "I_l": "-5/32",
+            "alpha": "3/2",
+            "closed_form_C_at_0": "15/8",
+            "denominator_factor": "24",
+            "denominator_positive_and_factored": true,
+            "l": 4,
+            "m": 2,
+            "n": 5,
+            "nonzero": true,
+            "ok": true
+          },
+          {
+            "C_l_alpha_at_0": "-35/16",
+            "I_l": "7/80",
+            "alpha": "3/2",
+            "closed_form_C_at_0": "-35/16",
+            "denominator_factor": "50",
+            "denominator_positive_and_factored": true,
+            "l": 6,
+            "m": 3,
+            "n": 5,
+            "nonzero": true,
+            "ok": true
+          },
+          {
+            "C_l_alpha_at_0": "315/128",
+            "I_l": "-15/256",
+            "alpha": "3/2",
+            "closed_form_C_at_0": "315/128",
+            "denominator_factor": "84",
+            "denominator_positive_and_factored": true,
+            "l": 8,
+            "m": 4,
+            "n": 5,
+            "nonzero": true,
+            "ok": true
+          },
+          {
+            "C_l_alpha_at_0": "-693/256",
+            "I_l": "11/256",
+            "alpha": "3/2",
+            "closed_form_C_at_0": "-693/256",
+            "denominator_factor": "126",
+            "denominator_positive_and_factored": true,
+            "l": 10,
+            "m": 5,
+            "n": 5,
+            "nonzero": true,
+            "ok": true
+          },
+          {
+            "C_l_alpha_at_0": "3003/1024",
+            "I_l": "-273/8192",
+            "alpha": "3/2",
+            "closed_form_C_at_0": "3003/1024",
+            "denominator_factor": "176",
+            "denominator_positive_and_factored": true,
+            "l": 12,
+            "m": 6,
+            "n": 5,
+            "nonzero": true,
+            "ok": true
+          },
+          {
+            "C_l_alpha_at_0": "-6435/2048",
+            "I_l": "55/2048",
+            "alpha": "3/2",
+            "closed_form_C_at_0": "-6435/2048",
+            "denominator_factor": "234",
+            "denominator_positive_and_factored": true,
+            "l": 14,
+            "m": 7,
+            "n": 5,
+            "nonzero": true,
+            "ok": true
+          },
+          {
+            "C_l_alpha_at_0": "109395/32768",
+            "I_l": "-7293/327680",
+            "alpha": "3/2",
+            "closed_form_C_at_0": "109395/32768",
+            "denominator_factor": "300",
+            "denominator_positive_and_factored": true,
+            "l": 16,
+            "m": 8,
+            "n": 5,
+            "nonzero": true,
+            "ok": true
+          },
+          {
+            "C_l_alpha_at_0": "1",
+            "I_l": "2/5",
+            "alpha": "2",
+            "closed_form_C_at_0": "1",
+            "denominator_factor": "1",
+            "denominator_positive_and_factored": true,
+            "l": 0,
+            "m": 0,
+            "n": 6,
+            "nonzero": true,
+            "ok": true
+          },
+          {
+            "C_l_alpha_at_0": "-2",
+            "I_l": "4/7",
+            "alpha": "2",
+            "closed_form_C_at_0": "-2",
+            "denominator_factor": "7",
+            "denominator_positive_and_factored": true,
+            "l": 2,
+            "m": 1,
+            "n": 6,
+            "nonzero": true,
+            "ok": true
+          },
+          {
+            "C_l_alpha_at_0": "3",
+            "I_l": "-2/9",
+            "alpha": "2",
+            "closed_form_C_at_0": "3",
+            "denominator_factor": "27",
+            "denominator_positive_and_factored": true,
+            "l": 4,
+            "m": 2,
+            "n": 6,
+            "nonzero": true,
+            "ok": true
+          },
+          {
+            "C_l_alpha_at_0": "-4",
+            "I_l": "8/55",
+            "alpha": "2",
+            "closed_form_C_at_0": "-4",
+            "denominator_factor": "55",
+            "denominator_positive_and_factored": true,
+            "l": 6,
+            "m": 3,
+            "n": 6,
+            "nonzero": true,
+            "ok": true
+          },
+          {
+            "C_l_alpha_at_0": "5",
+            "I_l": "-10/91",
+            "alpha": "2",
+            "closed_form_C_at_0": "5",
+            "denominator_factor": "91",
+            "denominator_positive_and_factored": true,
+            "l": 8,
+            "m": 4,
+            "n": 6,
+            "nonzero": true,
+            "ok": true
+          },
+          {
+            "C_l_alpha_at_0": "-6",
+            "I_l": "4/45",
+            "alpha": "2",
+            "closed_form_C_at_0": "-6",
+            "denominator_factor": "135",
+            "denominator_positive_and_factored": true,
+            "l": 10,
+            "m": 5,
+            "n": 6,
+            "nonzero": true,
+            "ok": true
+          },
+          {
+            "C_l_alpha_at_0": "7",
+            "I_l": "-14/187",
+            "alpha": "2",
+            "closed_form_C_at_0": "7",
+            "denominator_factor": "187",
+            "denominator_positive_and_factored": true,
+            "l": 12,
+            "m": 6,
+            "n": 6,
+            "nonzero": true,
+            "ok": true
+          },
+          {
+            "C_l_alpha_at_0": "-8",
+            "I_l": "16/247",
+            "alpha": "2",
+            "closed_form_C_at_0": "-8",
+            "denominator_factor": "247",
+            "denominator_positive_and_factored": true,
+            "l": 14,
+            "m": 7,
+            "n": 6,
+            "nonzero": true,
+            "ok": true
+          },
+          {
+            "C_l_alpha_at_0": "9",
+            "I_l": "-2/35",
+            "alpha": "2",
+            "closed_form_C_at_0": "9",
+            "denominator_factor": "315",
+            "denominator_positive_and_factored": true,
+            "l": 16,
+            "m": 8,
+            "n": 6,
+            "nonzero": true,
+            "ok": true
+          }
+        ],
+        "n2_fourier_rows": [
+          {
+            "denominator": -3,
+            "m": 1,
+            "nonzero": true,
+            "numerator": -1,
+            "ok": true
+          },
+          {
+            "denominator": -15,
+            "m": 2,
+            "nonzero": true,
+            "numerator": 1,
+            "ok": true
+          },
+          {
+            "denominator": -35,
+            "m": 3,
+            "nonzero": true,
+            "numerator": -1,
+            "ok": true
+          },
+          {
+            "denominator": -63,
+            "m": 4,
+            "nonzero": true,
+            "numerator": 1,
+            "ok": true
+          },
+          {
+            "denominator": -99,
+            "m": 5,
+            "nonzero": true,
+            "numerator": -1,
+            "ok": true
+          },
+          {
+            "denominator": -143,
+            "m": 6,
+            "nonzero": true,
+            "numerator": 1,
+            "ok": true
+          },
+          {
+            "denominator": -195,
+            "m": 7,
+            "nonzero": true,
+            "numerator": -1,
+            "ok": true
+          },
+          {
+            "denominator": -255,
+            "m": 8,
+            "nonzero": true,
+            "numerator": 1,
+            "ok": true
+          },
+          {
+            "denominator": -323,
+            "m": 9,
+            "nonzero": true,
+            "numerator": -1,
+            "ok": true
+          },
+          {
+            "denominator": -399,
+            "m": 10,
+            "nonzero": true,
+            "numerator": 1,
+            "ok": true
+          },
+          {
+            "denominator": -483,
+            "m": 11,
+            "nonzero": true,
+            "numerator": -1,
+            "ok": true
+          },
+          {
+            "denominator": -575,
+            "m": 12,
+            "nonzero": true,
+            "numerator": 1,
+            "ok": true
+          },
+          {
+            "denominator": -675,
+            "m": 13,
+            "nonzero": true,
+            "numerator": -1,
+            "ok": true
+          },
+          {
+            "denominator": -783,
+            "m": 14,
+            "nonzero": true,
+            "numerator": 1,
+            "ok": true
+          },
+          {
+            "denominator": -899,
+            "m": 15,
+            "nonzero": true,
+            "numerator": -1,
+            "ok": true
+          },
+          {
+            "denominator": -1023,
+            "m": 16,
+            "nonzero": true,
+            "numerator": 1,
+            "ok": true
+          },
+          {
+            "denominator": -1155,
+            "m": 17,
+            "nonzero": true,
+            "numerator": -1,
+            "ok": true
+          },
+          {
+            "denominator": -1295,
+            "m": 18,
+            "nonzero": true,
+            "numerator": 1,
+            "ok": true
+          },
+          {
+            "denominator": -1443,
+            "m": 19,
+            "nonzero": true,
+            "numerator": -1,
+            "ok": true
+          },
+          {
+            "denominator": -1599,
+            "m": 20,
+            "nonzero": true,
+            "numerator": 1,
+            "ok": true
+          }
+        ],
+        "n2_funk_formula_note": "For n=2 the great (n-2)=0 sphere v^perp cap S^1 is {w,-w} with w perpendicular to v, so F(f)(v)=f(w)+f(-w)=2f(w) for even f; the notes write f(v)+f(-v). Both are injective on even measures; only the displayed formula is imprecise.",
+        "n3_direct_rows": [
+          {
+            "closed": "1",
+            "direct": "1",
+            "l": 0,
+            "m": 0,
+            "ok": true
+          },
+          {
+            "closed": "1/4",
+            "direct": "1/4",
+            "l": 2,
+            "m": 1,
+            "ok": true
+          },
+          {
+            "closed": "-1/24",
+            "direct": "-1/24",
+            "l": 4,
+            "m": 2,
+            "ok": true
+          },
+          {
+            "closed": "1/64",
+            "direct": "1/64",
+            "l": 6,
+            "m": 3,
+            "ok": true
+          },
+          {
+            "closed": "-1/128",
+            "direct": "-1/128",
+            "l": 8,
+            "m": 4,
+            "ok": true
+          },
+          {
+            "closed": "7/1536",
+            "direct": "7/1536",
+            "l": 10,
+            "m": 5,
+            "ok": true
+          },
+          {
+            "closed": "-3/1024",
+            "direct": "-3/1024",
+            "l": 12,
+            "m": 6,
+            "ok": true
+          },
+          {
+            "closed": "33/16384",
+            "direct": "33/16384",
+            "l": 14,
+            "m": 7,
+            "ok": true
+          },
+          {
+            "closed": "-143/98304",
+            "direct": "-143/98304",
+            "l": 16,
+            "m": 8,
+            "ok": true
+          }
+        ],
+        "n3_funk_zonal_rows": [
+          {
+            "P_l_at_0": "1",
+            "l": 0,
+            "nonzero": true,
+            "ok": true
+          },
+          {
+            "P_l_at_0": "-1/2",
+            "l": 2,
+            "nonzero": true,
+            "ok": true
+          },
+          {
+            "P_l_at_0": "3/8",
+            "l": 4,
+            "nonzero": true,
+            "ok": true
+          },
+          {
+            "P_l_at_0": "-5/16",
+            "l": 6,
+            "nonzero": true,
+            "ok": true
+          },
+          {
+            "P_l_at_0": "35/128",
+            "l": 8,
+            "nonzero": true,
+            "ok": true
+          }
+        ],
+        "odd_harmonic_rows": [
+          {
+            "l": 1,
+            "n": 2,
+            "ok": true,
+            "zero_cosine_coefficient": true
+          },
+          {
+            "l": 3,
+            "n": 2,
+            "ok": true,
+            "zero_cosine_coefficient": true
+          },
+          {
+            "l": 5,
+            "n": 2,
+            "ok": true,
+            "zero_cosine_coefficient": true
+          },
+          {
+            "l": 7,
+            "n": 2,
+            "ok": true,
+            "zero_cosine_coefficient": true
+          },
+          {
+            "l": 1,
+            "n": 3,
+            "ok": true,
+            "zero_cosine_coefficient": true
+          },
+          {
+            "l": 3,
+            "n": 3,
+            "ok": true,
+            "zero_cosine_coefficient": true
+          },
+          {
+            "l": 5,
+            "n": 3,
+            "ok": true,
+            "zero_cosine_coefficient": true
+          },
+          {
+            "l": 7,
+            "n": 3,
+            "ok": true,
+            "zero_cosine_coefficient": true
+          },
+          {
+            "l": 1,
+            "n": 4,
+            "ok": true,
+            "zero_cosine_coefficient": true
+          },
+          {
+            "l": 3,
+            "n": 4,
+            "ok": true,
+            "zero_cosine_coefficient": true
+          },
+          {
+            "l": 5,
+            "n": 4,
+            "ok": true,
+            "zero_cosine_coefficient": true
+          },
+          {
+            "l": 7,
+            "n": 4,
+            "ok": true,
+            "zero_cosine_coefficient": true
+          },
+          {
+            "l": 1,
+            "n": 5,
+            "ok": true,
+            "zero_cosine_coefficient": true
+          },
+          {
+            "l": 3,
+            "n": 5,
+            "ok": true,
+            "zero_cosine_coefficient": true
+          },
+          {
+            "l": 5,
+            "n": 5,
+            "ok": true,
+            "zero_cosine_coefficient": true
+          },
+          {
+            "l": 7,
+            "n": 5,
+            "ok": true,
+            "zero_cosine_coefficient": true
+          },
+          {
+            "l": 1,
+            "n": 6,
+            "ok": true,
+            "zero_cosine_coefficient": true
+          },
+          {
+            "l": 3,
+            "n": 6,
+            "ok": true,
+            "zero_cosine_coefficient": true
+          },
+          {
+            "l": 5,
+            "n": 6,
+            "ok": true,
+            "zero_cosine_coefficient": true
+          },
+          {
+            "l": 7,
+            "n": 6,
+            "ok": true,
+            "zero_cosine_coefficient": true
+          }
+        ],
+        "odd_measure": {
+          "barycentre": [
+            "0",
+            "0",
+            "0"
+          ],
+          "segment_rows": [
+            {
+              "nu_segment": "0",
+              "ok": true,
+              "v": [
+                1,
+                0,
+                0
+              ]
+            },
+            {
+              "nu_segment": "0",
+              "ok": true,
+              "v": [
+                0,
+                1,
+                0
+              ]
+            },
+            {
+              "nu_segment": "0",
+              "ok": true,
+              "v": [
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "nu_segment": "0",
+              "ok": true,
+              "v": [
+                1,
+                1,
+                0
+              ]
+            },
+            {
+              "nu_segment": "0",
+              "ok": true,
+              "v": [
+                0,
+                1,
+                1
+              ]
+            },
+            {
+              "nu_segment": "0",
+              "ok": true,
+              "v": [
+                1,
+                0,
+                1
+              ]
+            },
+            {
+              "nu_segment": "0",
+              "ok": true,
+              "v": [
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "triangle_support_nu": "3",
+          "u": [
+            [
+              "1",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "1",
+              "0"
+            ],
+            [
+              "-3/5",
+              "-4/5",
+              "0"
+            ]
+          ],
+          "weights": [
+            "3",
+            "4",
+            "5"
+          ]
+        },
+        "ode_rows": [
+          {
+            "l": 0,
+            "n": 3,
+            "ode_residual_zero": true
+          },
+          {
+            "l": 2,
+            "n": 3,
+            "ode_residual_zero": true
+          },
+          {
+            "l": 4,
+            "n": 3,
+            "ode_residual_zero": true
+          },
+          {
+            "l": 6,
+            "n": 3,
+            "ode_residual_zero": true
+          },
+          {
+            "l": 8,
+            "n": 3,
+            "ode_residual_zero": true
+          },
+          {
+            "l": 10,
+            "n": 3,
+            "ode_residual_zero": true
+          },
+          {
+            "l": 12,
+            "n": 3,
+            "ode_residual_zero": true
+          },
+          {
+            "l": 14,
+            "n": 3,
+            "ode_residual_zero": true
+          },
+          {
+            "l": 16,
+            "n": 3,
+            "ode_residual_zero": true
+          },
+          {
+            "l": 0,
+            "n": 4,
+            "ode_residual_zero": true
+          },
+          {
+            "l": 2,
+            "n": 4,
+            "ode_residual_zero": true
+          },
+          {
+            "l": 4,
+            "n": 4,
+            "ode_residual_zero": true
+          },
+          {
+            "l": 6,
+            "n": 4,
+            "ode_residual_zero": true
+          },
+          {
+            "l": 8,
+            "n": 4,
+            "ode_residual_zero": true
+          },
+          {
+            "l": 10,
+            "n": 4,
+            "ode_residual_zero": true
+          },
+          {
+            "l": 12,
+            "n": 4,
+            "ode_residual_zero": true
+          },
+          {
+            "l": 14,
+            "n": 4,
+            "ode_residual_zero": true
+          },
+          {
+            "l": 16,
+            "n": 4,
+            "ode_residual_zero": true
+          },
+          {
+            "l": 0,
+            "n": 5,
+            "ode_residual_zero": true
+          },
+          {
+            "l": 2,
+            "n": 5,
+            "ode_residual_zero": true
+          },
+          {
+            "l": 4,
+            "n": 5,
+            "ode_residual_zero": true
+          },
+          {
+            "l": 6,
+            "n": 5,
+            "ode_residual_zero": true
+          },
+          {
+            "l": 8,
+            "n": 5,
+            "ode_residual_zero": true
+          },
+          {
+            "l": 10,
+            "n": 5,
+            "ode_residual_zero": true
+          },
+          {
+            "l": 12,
+            "n": 5,
+            "ode_residual_zero": true
+          },
+          {
+            "l": 14,
+            "n": 5,
+            "ode_residual_zero": true
+          },
+          {
+            "l": 16,
+            "n": 5,
+            "ode_residual_zero": true
+          },
+          {
+            "l": 0,
+            "n": 6,
+            "ode_residual_zero": true
+          },
+          {
+            "l": 2,
+            "n": 6,
+            "ode_residual_zero": true
+          },
+          {
+            "l": 4,
+            "n": 6,
+            "ode_residual_zero": true
+          },
+          {
+            "l": 6,
+            "n": 6,
+            "ode_residual_zero": true
+          },
+          {
+            "l": 8,
+            "n": 6,
+            "ode_residual_zero": true
+          },
+          {
+            "l": 10,
+            "n": 6,
+            "ode_residual_zero": true
+          },
+          {
+            "l": 12,
+            "n": 6,
+            "ode_residual_zero": true
+          },
+          {
+            "l": 14,
+            "n": 6,
+            "ode_residual_zero": true
+          },
+          {
+            "l": 16,
+            "n": 6,
+            "ode_residual_zero": true
+          }
+        ]
+      },
+      "proof_step_audit": {
+        "H1_signed_support_representation": {
+          "A1_zero_barycentre": true,
+          "A2_implies_f_zero_at_origin": true,
+          "A6_implies_HL": true,
+          "HL_extension_real_scalars": true,
+          "note": "L_f on the support-function span is bounded by HL; real scalar well-definedness follows by rational approximation plus HL continuity (standard, not spelled out). Support functions dense: smooth g + C|v| has positive spherical Hessian for C large (Garding criterion), hence is a support function, and smooth functions are dense. A6->HL: ||h_K-h_L||inf<=eps => K subset L+eps B, L subset K+eps B; monotonicity+A2 give |f(K)-f(L)|<=f(eps B)=eps f(B) by rational squeeze of positive homogeneity.",
+          "support_functions_span_dense": true,
+          "verdict": "sound_with_minor_qualification"
+        },
+        "H2_cosine_injectivity": {
+          "I_l_formula_verified": true,
+          "n2_fourier_nonzero": true,
+          "note": "Sturm-Liouville integration gives I_l=-2 C_l^alpha(0)/[l(l+2alpha)-(2alpha+1)]; for l=2m the denominator is (2m-1)(2m+2alpha+1)>0 and C_{2m}^alpha(0)=(-1)^m (alpha)_m/m! !=0. n=2 handled by Fourier coefficients (4/pi)(-1)^m/(1-4m^2).",
+          "verdict": "sound"
+        },
+        "H3_planar_restriction": {
+          "affine_centering_uses_zero_barycentre": true,
+          "mu0_computes_planar_W2": true,
+          "note": "For K in an affine plane P=x0+P0, h_K(u)=u.x0+h^P_{K-x0}(proj_{P0}u); the u.x0 translation term integrates to zero against nu because nu has zero barycentre. The notes write h_K(u)=h^P_K(proj u), silently centering P; harmless but should be stated.",
+          "planar_F1_F6_applies": true,
+          "verdict": "sound_with_minor_qualification"
+        },
+        "H4_hyperplane_moments": {
+          "dominated_convergence_against_finite_measure": true,
+          "note": "phi_eps odd bumps at +-w; integrand bounded by 1 against finite |nu|; pointwise limit is u.w for u in H=v^perp (both hemispheres contribute u.w) and 0 elsewhere; on {proj_P u=0}, u.w=0. Gives int_{H cap S}(u.w)dnu=0 for all w in H.",
+          "pointwise_limit_equals_u_dot_w_on_H": true,
+          "proj_zero_set_contributes_zero": true,
+          "verdict": "sound"
+        },
+        "H5_Funk_injectivity_kills_nu": {
+          "Funk_transform_zero": true,
+          "even_Funk_injective_n_ge_3": true,
+          "n2_even_injective": true,
+          "n2_formula_note": "For n=2 the great (n-2)=0 sphere v^perp cap S^1 is {w,-w} with w perpendicular to v, so F(f)(v)=f(w)+f(-w)=2f(w) for even f; the notes write f(v)+f(-v). Both are injective on even measures; only the displayed formula is imprecise.",
+          "note": "nu_i(u)=u_i dnu is even because nu is odd and u_i is odd. Its Funk transform vanishes at every unit v by (5). Even Funk eigenvalues are proportional to C_{2m}^alpha(0) !=0 (n>=3) and to 2 (n=2), hence nu_i=0, and sum_i u_i^2=1 gives nu=0.",
+          "nu_i_even": true,
+          "verdict": "sound_with_minor_note"
+        },
+        "conclusion_all_dimensional_theorem": {
+          "abstract_geometric_price_characterization": true,
+          "is_tensor_spectral_point_existence": false,
+          "note": "The proof establishes f=W_2 on all compact convex bodies in R^n for n>=2 under the declared abstract functional hypotheses. It does not construct a tensor spectral point, verify the unverified OpenAI flat-law, or establish a causal realization; the lane states this explicitly (claims 08, 10).",
+          "notes_scope_honest": true,
+          "theorem_sound_under_A1_A2_A5_TB_HL_or_A6": true,
+          "verdict": "replicated_with_qualification"
+        }
+      },
+      "theorem": {
+        "hypotheses_sufficient": "A1,A2,A5,TB+(HL); A6 implies HL with constant f(B).",
+        "not_used": "bare A3 Hausdorff continuity without HL/A6 remains the Round-16 proof gap; no spectral-point existence claim.",
+        "statement": "n>=2; f real on compact convex bodies in R^n; A1 translation invariance, A2 Minkowski additivity, A5 segment law, TB universal planar triangle bound, plus HL sup-norm Lipschitz on support-function span or A6 inclusion monotonicity; then f(K)=W_2(K)=int h_K dmu_0 with mu_0 the unique rotation-invariant even measure satisfying int |u.v| dmu_0=2|v|."
+      }
+    },
+    "normalization_obstruction_and_models": {
+      "degenerate_pseudometric": {
+        "delta_pairs": [
+          "1",
+          "1",
+          "0"
+        ],
+        "sum": "2",
+        "theta_boundary": "1,0,0"
+      },
+      "free_lower_endpoint_model": {
+        "all_base_ok": true,
+        "delta_pairs": [
+          "1/2",
+          "1/2",
+          "1/2"
+        ],
+        "derived_checks": 50,
+        "derived_failures": 0,
+        "note": "algebraically consistent scalar model; no universal tensor spectral point claimed",
+        "sum_delta_pairs": "3/2"
+      },
+      "free_normalization_model": {
+        "actual_c_value": "3",
+        "all_base_ok": true,
+        "base_rows": [
+          {
+            "lhs": "1",
+            "lhs_value": "1",
+            "ok": true,
+            "rhs": "u",
+            "rhs_value": "2"
+          },
+          {
+            "lhs": "1",
+            "lhs_value": "1",
+            "ok": true,
+            "rhs": "v",
+            "rhs_value": "2"
+          },
+          {
+            "lhs": "1",
+            "lhs_value": "1",
+            "ok": true,
+            "rhs": "z",
+            "rhs_value": "3"
+          },
+          {
+            "lhs": "1",
+            "lhs_value": "1",
+            "ok": true,
+            "rhs": "d",
+            "rhs_value": "sqrt2"
+          },
+          {
+            "lhs": "u",
+            "lhs_value": "2",
+            "ok": true,
+            "rhs": "z",
+            "rhs_value": "3"
+          },
+          {
+            "lhs": "v",
+            "lhs_value": "2",
+            "ok": true,
+            "rhs": "z",
+            "rhs_value": "3"
+          },
+          {
+            "lhs": "z",
+            "lhs_value": "3",
+            "ok": true,
+            "rhs": "v + u",
+            "rhs_value": "4"
+          },
+          {
+            "lhs": "d",
+            "lhs_value": "sqrt2",
+            "ok": true,
+            "rhs": "2",
+            "rhs_value": "2"
+          }
+        ],
+        "derived_checks": 40,
+        "derived_failures": 0,
+        "e": "1/2",
+        "exact_comparison": "3^2=9 > 8=(2*sqrt2)^2",
+        "predicted_power_value": "2*sqrt2",
+        "values": {
+          "d": "sqrt2",
+          "u": "2",
+          "v": "2",
+          "z": "3"
+        },
+        "violates_power_identity": true
+      },
+      "free_perimeter_model": {
+        "H_Delta_J(2)": "1",
+        "W_unit_triangle": "3/2",
+        "all_base_ok": true,
+        "base_rows": [
+          {
+            "lhs": "1",
+            "lhs_value": "1",
+            "ok": true,
+            "rhs": "e01",
+            "rhs_value": "2"
+          },
+          {
+            "lhs": "1",
+            "lhs_value": "1",
+            "ok": true,
+            "rhs": "e02",
+            "rhs_value": "2"
+          },
+          {
+            "lhs": "1",
+            "lhs_value": "1",
+            "ok": true,
+            "rhs": "e12",
+            "rhs_value": "2"
+          },
+          {
+            "lhs": "1",
+            "lhs_value": "1",
+            "ok": true,
+            "rhs": "D",
+            "rhs_value": "2"
+          },
+          {
+            "lhs": "e01",
+            "lhs_value": "2",
+            "ok": true,
+            "rhs": "D",
+            "rhs_value": "2"
+          },
+          {
+            "lhs": "e02",
+            "lhs_value": "2",
+            "ok": true,
+            "rhs": "D",
+            "rhs_value": "2"
+          },
+          {
+            "lhs": "e12",
+            "lhs_value": "2",
+            "ok": true,
+            "rhs": "D",
+            "rhs_value": "2"
+          },
+          {
+            "lhs": "D",
+            "lhs_value": "2",
+            "ok": true,
+            "rhs": "e01*e12",
+            "rhs_value": "4"
+          },
+          {
+            "lhs": "D",
+            "lhs_value": "2",
+            "ok": true,
+            "rhs": "e01*e02",
+            "rhs_value": "4"
+          },
+          {
+            "lhs": "D",
+            "lhs_value": "2",
+            "ok": true,
+            "rhs": "e02*e12",
+            "rhs_value": "4"
+          },
+          {
+            "lhs": "D",
+            "lhs_value": "2",
+            "ok": true,
+            "rhs": "e01*e02*e12",
+            "rhs_value": "8"
+          }
+        ],
+        "cannot_be_euclidean_realized": true,
+        "delta_pairs": [
+          "1",
+          "1",
+          "1"
+        ],
+        "derived_checks": 55,
+        "derived_failures": 0,
+        "required_for_euclidean_mean_width": "2",
+        "sum_delta_pairs": "3"
+      },
+      "normalization_theorem": {
+        "CVZ_resolution": "E_theta(iota_S T)=e_S E_{theta|_S/e_S}(T), so G_S=F_S^{e_S} and G_S^{1/e_S}=F_S is a genuine spectral point on S",
+        "e_in_0_1_G_not_additive": "2^(1/2)=sqrt2 != 2",
+        "e_zero_undefined": true,
+        "power_identity_condition": "G_S(X oplus_S Y) = (G_S(X)^(1/e) + G_S(Y)^(1/e))^e"
+      },
+      "pair_delta_polytope": {
+        "constraints": "0<=x,y,z<=1; x+y>=1; y+z>=1; z+x>=1",
+        "possible_vertex_sums": [
+          "3/2",
+          "2",
+          "3"
+        ],
+        "sum_range": [
+          "3/2",
+          "3"
+        ],
+        "vertex_count": 5,
+        "vertices": [
+          [
+            "0",
+            "1",
+            "1"
+          ],
+          [
+            "1/2",
+            "1/2",
+            "1/2"
+          ],
+          [
+            "1",
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "1",
+            "0"
+          ],
+          [
+            "1",
+            "1",
+            "1"
+          ]
+        ]
+      },
+      "three_point_star_scan": {
+        "decomposition_failures": 0,
+        "ordered_valid_triples_1_to_6": 156
+      },
+      "two_party_rank_uniqueness": {
+        "rank_normal_form": "GLxGL maps rank-r matrix to diag(I_r,0)",
+        "sample_ranks": [
+          1,
+          2,
+          1,
+          2,
+          2,
+          0
+        ],
+        "unique_two_party_spectral_point": "matrix rank"
+      }
+    },
+    "pair_core": {
+      "D2_equals_A_tensor_I_tensor_I_Y2_d2": true,
+      "S_support": {
+        "011": "1",
+        "101": "1",
+        "110": "1"
+      },
+      "T_support": {
+        "000": "1",
+        "111": "sqrt2"
+      },
+      "charpoly_normalized": [
+        "1",
+        "-1",
+        "2/9"
+      ],
+      "det_normalization_note": "Det(GHZ_3)=1/4 uses the unit-normalized state (|000>+|111>)/sqrt(2); the unnormalized tensor <2>=|000>+|111> has Det=1; D_2 has Det=2.",
+      "det_normalized_GHZ": "1/4",
+      "det_unnormalized_diag2": "1",
+      "flattening_ranks_S": {
+        "(0,)": 2,
+        "(1,)": 2,
+        "(2,)": 2
+      },
+      "flattening_ranks_T": {
+        "(0,)": 2,
+        "(1,)": 2,
+        "(2,)": 2
+      },
+      "gl_equivalence_to_diag2": {
+        "det_exponent_total": "1/2",
+        "det_nonzero": true,
+        "map": "diag(2^(1/6),1) on all three parties",
+        "output": "sqrt(2)*(|000>+|111>) = sqrt(2)*<2>",
+        "output_exponents": [
+          "1/2",
+          "1/2"
+        ]
+      },
+      "gram_diag12": [
+        "1",
+        "2"
+      ],
+      "grams_identical": true,
+      "hyperdet": {
+        "Det_S": "0",
+        "Det_T": "2",
+        "relative_invariance_law": "Det((A(x)B(x)C)t)=(detA detB detC)^2 Det(t)",
+        "scaling_checks": [
+          {
+            "filter": 0,
+            "holds": true,
+            "left": "2",
+            "right": "2",
+            "tensor": "T"
+          },
+          {
+            "filter": 0,
+            "holds": true,
+            "left": "0",
+            "right": "0",
+            "tensor": "S"
+          },
+          {
+            "filter": 1,
+            "holds": true,
+            "left": "2",
+            "right": "2",
+            "tensor": "T"
+          },
+          {
+            "filter": 1,
+            "holds": true,
+            "left": "0",
+            "right": "0",
+            "tensor": "S"
+          },
+          {
+            "filter": 2,
+            "holds": true,
+            "left": "1800",
+            "right": "1800",
+            "tensor": "T"
+          },
+          {
+            "filter": 2,
+            "holds": true,
+            "left": "0",
+            "right": "0",
+            "tensor": "S"
+          },
+          {
+            "filter": 3,
+            "holds": true,
+            "left": "8",
+            "right": "8",
+            "tensor": "T"
+          },
+          {
+            "filter": 3,
+            "holds": true,
+            "left": "0",
+            "right": "0",
+            "tensor": "S"
+          },
+          {
+            "filter": 4,
+            "holds": true,
+            "left": "8",
+            "right": "8",
+            "tensor": "T"
+          },
+          {
+            "filter": 4,
+            "holds": true,
+            "left": "0",
+            "right": "0",
+            "tensor": "S"
+          },
+          {
+            "filter": 5,
+            "holds": true,
+            "left": "32",
+            "right": "32",
+            "tensor": "T"
+          },
+          {
+            "filter": 5,
+            "holds": true,
+            "left": "0",
+            "right": "0",
+            "tensor": "S"
+          }
+        ],
+        "scaling_law_all_hold": true
+      },
+      "restriction_incomparable": true,
+      "slice_S_unique_rank_one_line": true,
+      "slice_quadratic_S_alpha_beta": [
+        "0",
+        "0",
+        "-1"
+      ],
+      "slice_quadratic_T_alpha_beta": [
+        "0",
+        "sqrt2",
+        "0"
+      ],
+      "tensor_ranks": {
+        "S": 3,
+        "S_rank_certified": true,
+        "T": 2,
+        "T_rank_certified": true
+      }
+    },
+    "spectral_space_and_price": {
+      "GP_axiom_checks": {
+        "GP1_binary_wire": true,
+        "GP2_trivial_slots": true,
+        "GP3_site_factorization": true,
+        "GP4_spectral_point_axioms": true,
+        "GP5_tensor_power_homothety": true,
+        "GP6_ordinary_sum_bound": true,
+        "GP7_transport": true,
+        "GP8_mean_width_on_unit_triangle": true
+      },
+      "delta_J_e1": "1",
+      "delta_pair_e1": "2/3",
+      "e_unit": "1",
+      "four_point_star": {
+        "cayley_menger_det": "-32",
+        "euclidean_planar_embeddable": false,
+        "leaf_distances": "2",
+        "legs": "1",
+        "triangle_inequalities_hold": true
+      },
+      "half_perimeter_e1": "1",
+      "normalization_rows": [
+        {
+          "F_exponent": "2/3",
+          "normalized_exponent": "1",
+          "ok": true,
+          "rank": 1
+        },
+        {
+          "F_exponent": "2/3",
+          "normalized_exponent": "1",
+          "ok": true,
+          "rank": 2
+        },
+        {
+          "F_exponent": "2/3",
+          "normalized_exponent": "1",
+          "ok": true,
+          "rank": 3
+        },
+        {
+          "F_exponent": "2/3",
+          "normalized_exponent": "1",
+          "ok": true,
+          "rank": 4
+        },
+        {
+          "F_exponent": "2/3",
+          "normalized_exponent": "1",
+          "ok": true,
+          "rank": 6
+        }
+      ],
+      "side_2over3_prices": {
+        "H_D2": "1",
+        "H_U2": "-2/3+log2(3)",
+        "gap": "5/3-log2(3)"
+      },
+      "theta_uniform": [
+        "1/3",
+        "1/3",
+        "1/3"
+      ],
+      "triangle_side_lengths_e1": [
+        "2/3",
+        "2/3",
+        "2/3"
+      ],
+      "unit_equilateral": {
+        "L": "3/2",
+        "P_D2": "3/2",
+        "P_U2": "-1+3/2*log2(3)",
+        "delta_J": "3/2",
+        "delta_pair": "1",
+        "gap": "5/2-3/2*log2(3)",
+        "gap_equals_half_log2_32_27": true,
+        "local_filtering_caveat": "D_2=(diag(1,sqrt2) tensor I tensor I)GHZ_3 is locally GL-equivalent to GHZ_3; the construction refutes universal B->P determination within GP1-GP8 but does NOT eliminate the local-filtering loophole (it uses a GL-filtered GHZ representative).",
+        "p": [
+          "1/2",
+          "1/2",
+          "1/2"
+        ],
+        "theta": [
+          "1/3",
+          "1/3",
+          "1/3"
+        ]
+      },
+      "wire_rows": [
+        {
+          "H_wire": "2/3",
+          "expected": "2/3",
+          "ok": true,
+          "q": 2
+        },
+        {
+          "H_wire": "2/3*log2(3)",
+          "expected": "2/3*log2(3)",
+          "ok": true,
+          "q": 3
+        },
+        {
+          "H_wire": "4/3",
+          "expected": "4/3",
+          "ok": true,
+          "q": 4
+        }
+      ]
+    }
+  },
+  "lane": "round17_audit2",
+  "open_risks": [
+    "Source Euclidean spectral-flat price P_E at d=2,3 and the actual tensor-price threshold in 2<=d<=24 remain open; not settled by P_theta.",
+    "Balanced d=3 and connected 4+-party geometric-price separations remain open; CVZ quantum functionals are constant on balanced tripartite tensors.",
+    "The central D_2/U_2 finite-metric separation does NOT eliminate the local-filtering loophole (D_2 is locally GL-equivalent to GHZ_3).",
+    "Extension of the finite 3-point metric price P_theta to a geodesic/Hilbert continuum or general non-star finite metrics remains open.",
+    "Higher-dimensional all-dimensional Conjecture F theorem is an abstract convex-geometry characterization; it does not construct a tensor spectral point, verify the unverified OpenAI Euclidean flat law, or prove causal realization.",
+    "Minor higherdim exposition gaps: real-scalar extension of L_f, affine-plane centering in H3, and n=2 Funk formula f(w)+f(-w) vs printed f(v)+f(-v); none affect the theorem.",
+    "External classification/asymptotic inputs (SWK Thm 2, DVC/Acin classification, CHL/CGLV asymptotic rank, 2025 preprints, isospectral degree-4 invariant) are cited/parsed rather than re-proved.",
+    "Coordinator documentation repairs remain: wrong 5/3-log2 3=(1/2)log2(32/27) equality, 'no local-filtering loophole' overclaim, stale D6/central-open lines, stale higher-dimensional-open lines, and pre-higherdim verification counts."
+  ],
+  "owner": "round17-audit2",
+  "parameters": {
+    "caps": {
+      "audit2_self_excluded_from_prior_counts": true,
+      "four_party_cuts": "all 14 labeled cuts for D4/Q8/Z8 and OA phase pair",
+      "gegenbauer_m_max": 8,
+      "gegenbauer_n_values": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "n2_fourier_m_max": 20,
+      "odd_harmonics": "l=1,3,5,7; n=2..6",
+      "three_point_integer_scan": "1..6 ordered triples (156 valid)"
+    },
+    "exact_arithmetic": "fractions.Fraction, Q(sqrt2), exact linear forms a+b*log2(3), exact integer power comparisons; no floating point, randomness or wall clock",
+    "note": "independent non-importing recomputation; sibling lanes parsed as JSON/TSV/markdown data only"
+  },
+  "prefix": "R17AUDIT2-",
+  "round": 17,
+  "sources": [
+    {
+      "citation": "M. Christandl, P. Vrana, J. Zuiddam, Universal points in the asymptotic spectrum of tensors",
+      "doi": "10.1090/jams/996",
+      "evidence_ids": [
+        "my05tj607qokkc",
+        "my05te9jdmmkmd",
+        "my05xrxudrxyte"
+      ],
+      "id": "CVZ",
+      "urls": [
+        "https://arxiv.org/abs/1709.07851v3",
+        "https://arxiv.org/html/1709.07851v3"
+      ],
+      "verified": "Def. 3.15/3.16; Thm 3.19 incl. item (5) bound prod min{dim}^{theta}; Thm 3.30; Cor. 3.31; Prop. 2.6; Prop. 2.14; Thm 2.15; Def. 4.17; Thm 4.20; Ex. 4.8; Ex. 4.22 E_theta(CW_q)=(2/3)log2 q+h(1/3)",
+      "version": "arXiv:1709.07851v3 (2018-05-26); J. Amer. Math. Soc. 36(1) (2023) 31-79"
+    },
+    {
+      "citation": "A. Sawicki, M. Walter, M. Kus, When is a pure state of three qubits determined by its single-particle reduced density matrices?",
+      "doi": "10.1088/1751-8113/46/5/055304",
+      "evidence_ids": [
+        "my05tmwdotbs1r",
+        "my05tf0eb2u4sv"
+      ],
+      "id": "SWK",
+      "urls": [
+        "https://arxiv.org/abs/1207.3849",
+        "https://arxiv.org/pdf/1207.3849"
+      ],
+      "verified": "Fact 6 (polygonal inequalities p_i<=sum_{j != i} p_j, p_i<=1/2); Proposition 1 (Psi(X_W)=conv{v_SEP,v_B1,v_B2,v_B3}); Theorem 2 (mu_W separates K-orbits in X_W)",
+      "version": "arXiv:1207.3849v3 (2012-12-21); J. Phys. A 46 (2013) 055304"
+    },
+    {
+      "citation": "W. Dur, G. Vidal, J. I. Cirac, PRA 62 (2000) 062314; A. Acin et al., PRL 85 (2000) 1560",
+      "doi": [
+        "10.1103/PhysRevA.62.062314",
+        "10.1103/PhysRevLett.85.1560"
+      ],
+      "evidence_ids": [
+        "my05xj5qu5jm31"
+      ],
+      "id": "DVC-ACIN",
+      "verified": "journal/DOI metadata confirmed via web search; classification statements treated as cited published inputs"
+    },
+    {
+      "citation": "P. Goodey, W. Weil, Centrally symmetric convex bodies and the spherical Radon transform, JDG 35 (1992) 675-688; G. Y. Zhang, Centered bodies and dual mixed volumes, Trans. AMS 345 (1994) 777-801; M. Quellmalz, spherical Funk-Radon transform eigenvalue statement",
+      "doi": [
+        "10.1090/S0002-9947-1994-1254193-9"
+      ],
+      "evidence_ids": [
+        "my05xjb99ylvm7",
+        "my05tpvpoofqft"
+      ],
+      "id": "GOODEY-WEIL-ZHANG-QUELLMALZ",
+      "verified": "Zhang DOI/title and Goodey-Weil bibliographic data checked; Funk/Funk-Hecke eigenvalues nonvanishing also independently verified exactly for n=3..6 and n=2 Fourier"
+    },
+    {
+      "citation": "OpenAI, Euclidean geometry in the asymptotic spectrum of tensors (Nov 24 2026 edition)",
+      "id": "OPENAI-UNVERIFIED",
+      "status": "unverified preprint; source record only, never assumed as a theorem for central claims"
+    }
+  ],
+  "startup": {
+    "fetch_tools_tested": [
+      "web_search",
+      "fetch_content",
+      "get_search_content"
+    ],
+    "test_query": "quantum state distinguishability GHZ local filtering equivalence",
+    "test_query_response_id": "my05rqonvigone",
+    "web_search_available": true
+  },
+  "target_data_crosscheck": {
+    "adv": {
+      "D6": {
+        "evidence": {
+          "refuted": 0,
+          "replicated": 100,
+          "replicated_with_qualification": 75,
+          "underdetermined": 41
+        },
+        "finding": "No target Wave-1 claim was refuted by the fresh Wave-1 audit; the original D6 honest negative records that no Wave-1 lane alone established an unconditional geometric-price separation B(T)=B(S), P_X(T)!=P_X(S). The later remediation lanes round17_geoexist and round17_uncond establish such a separation for the declared finite-metric GP1-GP8 price P_theta (D_2/U_2, exact gap (1/2)log2(32/27)); that new central result is independently audited in round17_audit2, while balanced, four-party, source-P_E and CA price separations remain open.",
+        "id": "D6",
+        "repair": "D6 wording updated at post-remediation audit integration; do not repeat the stale statement that no unconditional geometric-price separation exists.",
+        "severity": "honest_negative_preserved"
+      },
+      "claims_rows": 17,
+      "failures": 0,
+      "total_checks": 94,
+      "verdict_counts": {
+        "refuted": 0,
+        "replicated": 100,
+        "replicated_with_qualification": 75,
+        "underdetermined": 41
+      }
+    },
+    "adv_D6_consistency": true,
+    "counts": {
+      "root_claims_r17": 297,
+      "root_claims_total": 3572,
+      "round17_claim_file_names": [
+        "round17_adv",
+        "round17_balanced",
+        "round17_ca",
+        "round17_cw",
+        "round17_diagonal",
+        "round17_foundations",
+        "round17_functionals",
+        "round17_geoexist",
+        "round17_higherdim",
+        "round17_inverse",
+        "round17_isospectral",
+        "round17_spec_adv",
+        "round17_stabilizer",
+        "round17_uncond",
+        "sources/round17_claims.tsv",
+        "proofs/lean/round17/claims.tsv"
+      ],
+      "round17_claim_files_excl_audit2": 16,
+      "round17_manifest_hashes_excl_audit2": 106,
+      "round17_manifests_excl_audit2": 14
+    },
+    "geoexist": {
+      "B_equal_D2_GHZ": false,
+      "B_equal_D2_U2": true,
+      "GL_inequivalence": "rank(D_2)=2 != 3=rank(W), and tensor rank is invariant under invertible local maps, so D_2 and W are not locally GL-equivalent",
+      "all_transport_ok": true,
+      "claim_status_counts": {
+        "conjectural": 1,
+        "independently reproduced": 2,
+        "proved": 19
+      },
+      "claims_rows": 22,
+      "local_GL_equiv_D2_GHZ": true,
+      "summary_counts": {
+        "balanced_tensors": 6,
+        "bounded_integer_scan": 156,
+        "padding_free_model_base_inequalities": 8,
+        "padding_subset_degree_checks": 84,
+        "poly_delta_vertices": 5,
+        "realizability_family_rows": 7,
+        "star_decomposition_invalid_rows": 2,
+        "star_decomposition_valid_rows": 6,
+        "transport_rows": 7,
+        "two_party_checks": 7
+      }
+    },
+    "higherdim": {
+      "claim_status_counts": {
+        "independently reproduced": 1,
+        "proved": 9
+      },
+      "claims_rows": 10,
+      "summary": {
+        "all_ok": true,
+        "check_count": 7,
+        "check_failures": 0,
+        "gegenbauer_rows": 36,
+        "n2_frequency_rows": 20,
+        "odd_rows": 20
+      }
+    },
+    "independent_matches_target": true,
+    "uncond": {
+      "check_count": 41,
+      "check_failures": 0,
+      "claim19_text_mentions_2I3_for_all": true,
+      "claim_status_counts": {
+        "conjectural": 1,
+        "independently reproduced": 3,
+        "proved": 18
+      },
+      "claims_rows": 22,
+      "pair_ratio_cubed": "32/27",
+      "three_qutrit_gram_scalars": {
+        "A_3": "2",
+        "Delta_3": "1",
+        "U_3": "2"
+      }
+    },
+    "uncond_claim19_gram_discrepancy": true
+  },
+  "test_command": "python3 -m pytest -q tests/test_round17_audit2.py",
+  "verdict_ledger": {
+    "entries": [
+      {
+        "claim_id": "01",
+        "global_id": "R17UNCOND-01",
+        "lane": "round17_uncond",
+        "reason": "declared definitions match CVZ Sec 1.1 and Round-16 spectral space; finite metric spaces admitted",
+        "target_status": "proved",
+        "verdict": "replicated",
+        "witness": "uncond results definitions/evidence_conventions"
+      },
+      {
+        "claim_id": "02",
+        "global_id": "R17UNCOND-02",
+        "lane": "round17_uncond",
+        "reason": "exact Q(sqrt2) Gram computation reproduces diag(1,2), normalized spectra {1/3,2/3}, charpoly x^2-x+2/9 on all labeled cuts",
+        "target_status": "proved",
+        "verdict": "replicated",
+        "witness": "audit check pair_one_body_grams_identical_diag12 / pair_normalized_charpoly"
+      },
+      {
+        "claim_id": "03",
+        "global_id": "R17UNCOND-03",
+        "lane": "round17_uncond",
+        "reason": "rank 2 vs 3: 2-/3-term decompositions plus party-0 slice quadratic det=-beta^2 with unique rank-one line span(M0)",
+        "target_status": "proved",
+        "verdict": "replicated",
+        "witness": "audit checks rank_T..., rank_S..., slice_S_det..."
+      },
+      {
+        "claim_id": "04",
+        "global_id": "R17UNCOND-04",
+        "lane": "round17_uncond",
+        "reason": "Det(D_2)=2, Det(U_2)=0, 12 exact relative-invariance scaling checks; full flattening ranks force invertible local maps",
+        "target_status": "proved",
+        "verdict": "replicated",
+        "witness": "audit checks hyperdet_values..., hyperdet_relative_invariance..., restriction_incomparability"
+      },
+      {
+        "claim_id": "05",
+        "global_id": "R17UNCOND-05",
+        "lane": "round17_uncond",
+        "reason": "exact base-2 exponent arithmetic: diag(2^(1/6),1)^tensor3 maps D_2 to sqrt(2)<2> with nonzero determinant",
+        "target_status": "proved",
+        "verdict": "replicated",
+        "witness": "audit check gl_equivalence_D2_to_diag2_exact_exponents"
+      },
+      {
+        "claim_id": "06",
+        "global_id": "R17UNCOND-06",
+        "lane": "round17_uncond",
+        "reason": "CVZ Def 3.15/3.16, Thm 3.30 and Cor 3.31 verified in primary v3/JAMS text; theorem not re-proved",
+        "target_status": "independently reproduced",
+        "verdict": "replicated_with_qualification",
+        "witness": "primary source response ids my05tj607qokkc, my05te9jdmmkmd"
+      },
+      {
+        "claim_id": "07",
+        "global_id": "R17UNCOND-07",
+        "lane": "round17_uncond",
+        "reason": "F_theta(D_2)=2 and F_theta(U_2)=3*2^(-2/3)=(27/4)^(1/3); cubes 8>27/4 exact; log gap 5/3-log2 3=(1/3)log2(32/27)>0",
+        "target_status": "proved",
+        "verdict": "replicated",
+        "witness": "audit checks F_D2_cubed..., F_U2_value..., quantum_functional_log_gap..., CVZ Ex 4.22"
+      },
+      {
+        "claim_id": "08",
+        "global_id": "R17UNCOND-08",
+        "lane": "round17_uncond",
+        "reason": "SWK Prop 1 tetrahedron = {x in [0,1/2]^3: x_i<=x_j+x_k, sum<=1} verified on rational grid; Jensen + monotonicity; boundary sample 2^14<3^9",
+        "target_status": "proved",
+        "verdict": "replicated",
+        "witness": "audit checks psi_XW..., boundary_sample...; SWK response my05tmwdotbs1r"
+      },
+      {
+        "claim_id": "09",
+        "global_id": "R17UNCOND-09",
+        "lane": "round17_uncond",
+        "reason": "compactness + relative-invariant argument valid; Det(GHZ_3)=1/4 uses unit-normalized GHZ; relies on Acin normal form",
+        "target_status": "proved",
+        "verdict": "replicated_with_qualification",
+        "witness": "audit check hyperdet_GHZ_normalisation...; uncond compactness_certificate"
+      },
+      {
+        "claim_id": "10",
+        "global_id": "R17UNCOND-10",
+        "lane": "round17_uncond",
+        "reason": "Level-II asymptotic-spectrum obstruction follows from monotonicity/multiplicativity and 3*2^(-2/3)<2",
+        "target_status": "proved",
+        "verdict": "replicated",
+        "witness": "uncond claim 10 / exact inequality 27<32"
+      },
+      {
+        "claim_id": "11",
+        "global_id": "R17UNCOND-11",
+        "lane": "round17_uncond",
+        "reason": "K_theta construction: metric, delta=e, wire q^{theta_i+theta_j}, two-site normalization to rank, singleton 0, transport/scaling verified",
+        "target_status": "proved",
+        "verdict": "replicated",
+        "witness": "audit spectral-space checks GP1..., two_site_normalization..., transport_inequality..."
+      },
+      {
+        "claim_id": "12",
+        "global_id": "R17UNCOND-12",
+        "lane": "round17_uncond",
+        "reason": "theta uniform, e=1: H(D_2)=1, H(U_2)=log2 3-2/3, gap 5/3-log2 3=(1/3)log2(32/27)>0",
+        "target_status": "proved",
+        "verdict": "replicated",
+        "witness": "audit checks side_2over3_e1_prices..."
+      },
+      {
+        "claim_id": "13",
+        "global_id": "R17UNCOND-13",
+        "lane": "round17_uncond",
+        "reason": "open continuum/geodesic blocker preserved; D_*<=e arithmetic and Cauchy sum theta_i^{-1}>=9 verified",
+        "target_status": "conjectural",
+        "verdict": "replicated",
+        "witness": "audit normalization/star checks; no false positive claimed"
+      },
+      {
+        "claim_id": "14",
+        "global_id": "R17UNCOND-14",
+        "lane": "round17_uncond",
+        "reason": "two-party B equality fixes squared singular values; SVD implies LU equivalence and equal prices",
+        "target_status": "proved",
+        "verdict": "replicated",
+        "witness": "audit bipartite_determination_rational_orthogonal_sample"
+      },
+      {
+        "claim_id": "15",
+        "global_id": "R17UNCOND-15",
+        "lane": "round17_uncond",
+        "reason": "3-qubit dichotomy logic sound; depends on published SWK Thm 2 and SLOCC classification (metadata/statement verified, not re-proved)",
+        "target_status": "proved",
+        "verdict": "replicated_with_qualification",
+        "witness": "SWK Thm 2 response my05tmwdotbs1r; audit SWK coords"
+      },
+      {
+        "claim_id": "16",
+        "global_id": "R17UNCOND-16",
+        "lane": "round17_uncond",
+        "reason": "p=(1/3,1/3,1/3) lies on face sum=1 with weights (0,1/3,1/3,1/3); p_i<1/2 and strict polygonal inequalities",
+        "target_status": "proved",
+        "verdict": "replicated",
+        "witness": "audit barycentric check"
+      },
+      {
+        "claim_id": "17",
+        "global_id": "R17UNCOND-17",
+        "lane": "round17_uncond",
+        "reason": "F_theta(D_d)=d; F_uniform(U_d)=3((d-1)/2)^(2/3); polynomial identity and all d>=2, d!=3 sign verified d=2..12",
+        "target_status": "proved",
+        "verdict": "replicated",
+        "witness": "audit all_d_threshold_polynomial_identity_and_sign"
+      },
+      {
+        "claim_id": "18",
+        "global_id": "R17UNCOND-18",
+        "lane": "round17_uncond",
+        "reason": "flattening ranks d, uniform support/quantum value and polynomial identity verified; border/asymptotic/subrank conditional on cw lane + CHL/CGLV",
+        "target_status": "independently reproduced",
+        "verdict": "replicated_with_qualification",
+        "witness": "audit all_d threshold; external CHL/CGLV underdetermined"
+      },
+      {
+        "claim_id": "19",
+        "global_id": "R17UNCOND-19",
+        "lane": "round17_uncond",
+        "reason": "B equality and equal CVZ values 3 verified; prose/claims say Grams all 2I_3 but data (correct) have Delta_3 I_3 and U_3,A_3 2I_3; normalized marginals all I_3/3",
+        "target_status": "proved",
+        "verdict": "replicated_with_qualification",
+        "witness": "audit three_qutrit_grams... and coord finding UNCOND-GRAM-SUMMARY"
+      },
+      {
+        "claim_id": "20",
+        "global_id": "R17UNCOND-20",
+        "lane": "round17_uncond",
+        "reason": "balanced Delta_4/M_2 equal flat profiles; omega equivalence conditional on classical Strassen duality/Q_tilde and omega symbolic",
+        "target_status": "proved",
+        "verdict": "replicated_with_qualification",
+        "witness": "audit Delta4_I4_M2_2I4...; no omega value used"
+      },
+      {
+        "claim_id": "21",
+        "global_id": "R17UNCOND-21",
+        "lane": "round17_uncond",
+        "reason": "D4/Q8 14-cut isospectrality, 64 I_8 one-body Grams, OA 6 pairs bijective + 14 flat cuts independently recomputed; degree-4 LU invariant 256/208 parsed from isospectral lane",
+        "target_status": "proved",
+        "verdict": "replicated_with_qualification",
+        "witness": "audit D4_Q8..., OA_AME44...; LU invariant not re-derived"
+      },
+      {
+        "claim_id": "22",
+        "global_id": "R17UNCOND-22",
+        "lane": "round17_uncond",
+        "reason": "central claims use only published CVZ/SWK/DVC/Acin/Strassen and exact algebra; no unverified OpenAI preprint; priority scoped",
+        "target_status": "independently reproduced",
+        "verdict": "replicated_with_qualification",
+        "witness": "primary source verification responses"
+      },
+      {
+        "claim_id": "01",
+        "global_id": "R17GEO-01",
+        "lane": "round17_geoexist",
+        "reason": "GP1-GP8 reconstructed explicitly; CVZ spectral point axioms match source",
+        "target_status": "independently reproduced",
+        "verdict": "replicated",
+        "witness": "geoexist results definitions_reconstructed"
+      },
+      {
+        "claim_id": "02",
+        "global_id": "R17GEO-02",
+        "lane": "round17_geoexist",
+        "reason": "padding facts and q^{delta} squeeze reproduced exactly",
+        "target_status": "proved",
+        "verdict": "replicated",
+        "witness": "audit normalization/spectral checks"
+      },
+      {
+        "claim_id": "03",
+        "global_id": "R17GEO-03",
+        "lane": "round17_geoexist",
+        "reason": "normalization power-identity iff and e in (0,1) non-additivity verified",
+        "target_status": "proved",
+        "verdict": "replicated",
+        "witness": "audit normalization_theorem and sqrt2!=2"
+      },
+      {
+        "claim_id": "04",
+        "global_id": "R17GEO-04",
+        "lane": "round17_geoexist",
+        "reason": "free normalization model: 8 base + 40 derived checks pass; 3^2=9>8",
+        "target_status": "proved",
+        "verdict": "replicated",
+        "witness": "audit free_normalization_model..."
+      },
+      {
+        "claim_id": "05",
+        "global_id": "R17GEO-05",
+        "lane": "round17_geoexist",
+        "reason": "CVZ padding identity E_theta(iota_S T)=e_S E_{theta|_S/e_S}(T); two-site rank uniqueness",
+        "target_status": "proved",
+        "verdict": "replicated",
+        "witness": "audit two_site_normalization..., geoexist padding rows"
+      },
+      {
+        "claim_id": "06",
+        "global_id": "R17GEO-06",
+        "lane": "round17_geoexist",
+        "reason": "normalized 2-party spectral point = matrix rank via rank normal form",
+        "target_status": "proved",
+        "verdict": "replicated",
+        "witness": "audit two_party_rank_unique_samples, rank_additive, rank_multiplicative"
+      },
+      {
+        "claim_id": "07",
+        "global_id": "R17GEO-07",
+        "lane": "round17_geoexist",
+        "reason": "pair-delta feasible polytope has exactly 5 vertices with sums 3/2,2,3",
+        "target_status": "proved",
+        "verdict": "replicated",
+        "witness": "audit pair_delta_polytope_5_vertices..."
+      },
+      {
+        "claim_id": "08",
+        "global_id": "R17GEO-08",
+        "lane": "round17_geoexist",
+        "reason": "perimeter identity sum delta pairs=2 derived from GP8; GP8 is declared source-record refinement",
+        "target_status": "proved",
+        "verdict": "replicated",
+        "witness": "audit GP8_euclidean_mean_width..., free_perimeter_model"
+      },
+      {
+        "claim_id": "09",
+        "global_id": "R17GEO-09",
+        "lane": "round17_geoexist",
+        "reason": "realizability criterion exact for 3-point pseudometrics via H1+H2; n>=4 non-star metrics open as stated",
+        "target_status": "proved",
+        "verdict": "replicated_with_qualification",
+        "witness": "geoexist realizability rows parsed"
+      },
+      {
+        "claim_id": "10",
+        "global_id": "R17GEO-10",
+        "lane": "round17_geoexist",
+        "reason": "every 3-point metric is a star metric; construction on every 3-point metric; 156 integer triples valid with 0 failures",
+        "target_status": "proved",
+        "verdict": "replicated",
+        "witness": "audit three_point_metric_star_scan_156_valid"
+      },
+      {
+        "claim_id": "11",
+        "global_id": "R17GEO-11",
+        "lane": "round17_geoexist",
+        "reason": "4-point star leg-1 Cayley-Menger determinant -32, triangle inequalities hold; not Euclidean planar",
+        "target_status": "proved",
+        "verdict": "replicated",
+        "witness": "audit four_point_star..."
+      },
+      {
+        "claim_id": "12",
+        "global_id": "R17GEO-12",
+        "lane": "round17_geoexist",
+        "reason": "boundary CVZ theta=(1,0,0) gives delta pairs (1,1,0); flattening/gauge points sum 2",
+        "target_status": "proved",
+        "verdict": "replicated",
+        "witness": "audit boundary_cvz... and degenerate pseudometric"
+      },
+      {
+        "claim_id": "13",
+        "global_id": "R17GEO-13",
+        "lane": "round17_geoexist",
+        "reason": "D_2/U_2 exact Grams, ranks 2 vs 3, D_2 locally GL to GHZ_3, not GL-equivalent to W",
+        "target_status": "proved",
+        "verdict": "replicated",
+        "witness": "audit pair core checks"
+      },
+      {
+        "claim_id": "14",
+        "global_id": "R17GEO-14",
+        "lane": "round17_geoexist",
+        "reason": "CVZ values with uniform theta; h(1/3)<1 iff 27<32; Thm 3.19(5) bound verified in PDF",
+        "target_status": "proved",
+        "verdict": "replicated",
+        "witness": "primary PDF response my05xrxudrxyte; audit CVZ checks"
+      },
+      {
+        "claim_id": "15",
+        "global_id": "R17GEO-15",
+        "lane": "round17_geoexist",
+        "reason": "unit equilateral P_theta(D_2)=3/2, P_theta(U_2)=(3/2)log2 3-1, gap=(1/2)log2(32/27)>0; correctly states local-filtering loophole NOT eliminated",
+        "target_status": "proved",
+        "verdict": "replicated",
+        "witness": "audit unit_triangle_P...; geoexist claim 15"
+      },
+      {
+        "claim_id": "16",
+        "global_id": "R17GEO-16",
+        "lane": "round17_geoexist",
+        "reason": "balanced tripartite CVZ blindness theorem; exact checks on balanced rows",
+        "target_status": "proved",
+        "verdict": "replicated",
+        "witness": "audit Delta3/Delta4 balanced checks; geoexist balanced rows"
+      },
+      {
+        "claim_id": "17",
+        "global_id": "R17GEO-17",
+        "lane": "round17_geoexist",
+        "reason": "transport inequality proof for spectral spaces; 7 target rows ok",
+        "target_status": "proved",
+        "verdict": "replicated",
+        "witness": "audit transport_inequality_algebra; geoexist all_transport_ok"
+      },
+      {
+        "claim_id": "18",
+        "global_id": "R17GEO-18",
+        "lane": "round17_geoexist",
+        "reason": "CVZ direct-sum additivity gives ordinary-sum equality; exact log-sum-exp diagonal example",
+        "target_status": "proved",
+        "verdict": "replicated",
+        "witness": "geoexist transport_and_ordinary_sum parsed"
+      },
+      {
+        "claim_id": "19",
+        "global_id": "R17GEO-19",
+        "lane": "round17_geoexist",
+        "reason": "scope preserved: P_theta is not the source P_E; d>=25 conditional; cut-collapse unaffected; balanced/4-party open",
+        "target_status": "proved",
+        "verdict": "replicated",
+        "witness": "geoexist claim 19/22 crosscheck"
+      },
+      {
+        "claim_id": "20",
+        "global_id": "R17GEO-20",
+        "lane": "round17_geoexist",
+        "reason": "free perimeter-failure model 11 base + 55 derived pass with sum 3; lower-endpoint sum 3/2 model 10+50 pass",
+        "target_status": "proved",
+        "verdict": "replicated",
+        "witness": "audit free_perimeter_model..., free_lower_endpoint_model..."
+      },
+      {
+        "claim_id": "21",
+        "global_id": "R17GEO-21",
+        "lane": "round17_geoexist",
+        "reason": "CVZ/SWK/Strassen theorem numbers and versions verified in primary sources; literature audit search-bounded; OpenAI is unverified source record only",
+        "target_status": "independently reproduced",
+        "verdict": "replicated_with_qualification",
+        "witness": "primary responses; sources section"
+      },
+      {
+        "claim_id": "22",
+        "global_id": "R17GEO-22",
+        "lane": "round17_geoexist",
+        "reason": "open gaps preserved (P_E d=2,3, non-star n>=4, Hilbert extension, free-model tensor realization, balanced pairs)",
+        "target_status": "conjectural",
+        "verdict": "replicated",
+        "witness": "geoexist claim 22; audit coord findings also note coordinator docs not updated"
+      },
+      {
+        "claim_id": "01",
+        "global_id": "R17HDIM-01",
+        "lane": "round17_higherdim",
+        "reason": "signed representation under A1,A2,HL or A6 sound; real-scalar extension and support-span density standard but glossed",
+        "target_status": "proved",
+        "verdict": "replicated_with_qualification",
+        "witness": "audit higherdim proof_step H1"
+      },
+      {
+        "claim_id": "02",
+        "global_id": "R17HDIM-02",
+        "lane": "round17_higherdim",
+        "reason": "cosine-transform eigenvalue formula verified exactly for n=3..6 m=0..8 and n=3 direct integrals; n=2 Fourier coefficients nonzero; odd harmonics zero",
+        "target_status": "proved",
+        "verdict": "replicated",
+        "witness": "audit gegenbauer_36_rows..., n3_direct..., n2_fourier..., odd_harmonics..."
+      },
+      {
+        "claim_id": "03",
+        "global_id": "R17HDIM-03",
+        "lane": "round17_higherdim",
+        "reason": "all-dimensional theorem valid under A1,A2,A5,TB+HL/A6; abstract geometric-price characterization, not spectral-point existence",
+        "target_status": "proved",
+        "verdict": "replicated_with_qualification",
+        "witness": "audit higherdim proof_step conclusion; H1-H5 checks"
+      },
+      {
+        "claim_id": "04",
+        "global_id": "R17HDIM-04",
+        "lane": "round17_higherdim",
+        "reason": "H4 dominated convergence and H5 Funk injectivity sound; affine centering implicit and n=2 Funk formula f(w)+f(-w) (notes print f(v)+f(-v))",
+        "target_status": "proved",
+        "verdict": "replicated_with_qualification",
+        "witness": "audit proof_step H3/H4/H5"
+      },
+      {
+        "claim_id": "05",
+        "global_id": "R17HDIM-05",
+        "lane": "round17_higherdim",
+        "reason": "tetrahedron difference-body cuboctahedron facet non-centrally-symmetric so not a zonotope; scoped to direct proof route only",
+        "target_status": "proved",
+        "verdict": "replicated",
+        "witness": "foundations tetrahedron certificate; audit proof_step conclusion"
+      },
+      {
+        "claim_id": "06",
+        "global_id": "R17HDIM-06",
+        "lane": "round17_higherdim",
+        "reason": "36 Gegenbauer rows, 36 ODE rows, 9 n=3 direct rows, 20 n=2 rows, 20 odd rows all pass exact Fraction arithmetic",
+        "target_status": "proved",
+        "verdict": "replicated",
+        "witness": "audit higherdim finite_checks"
+      },
+      {
+        "claim_id": "07",
+        "global_id": "R17HDIM-07",
+        "lane": "round17_higherdim",
+        "reason": "explicit odd measure barycentre 0, segment functional 0 on 7 directions, triangle support integral 3",
+        "target_status": "proved",
+        "verdict": "replicated",
+        "witness": "audit odd_measure_barycentre_0..."
+      },
+      {
+        "claim_id": "08",
+        "global_id": "R17HDIM-08",
+        "lane": "round17_higherdim",
+        "reason": "weakest hypotheses and limits preserved: HL/A6, bare A3 gap, no spectral-point/Euclidean/causal existence claim",
+        "target_status": "proved",
+        "verdict": "replicated",
+        "witness": "audit proof_steps"
+      },
+      {
+        "claim_id": "09",
+        "global_id": "R17HDIM-09",
+        "lane": "round17_higherdim",
+        "reason": "classical source metadata verified (Goodey-Weil JDG 35 (1992) 675-688; Zhang Trans AMS 345 (1994) 777-801 DOI; Quellmalz spherical transform); search-bounded, no priority claim",
+        "target_status": "independently reproduced",
+        "verdict": "replicated_with_qualification",
+        "witness": "primary search responses my05xjb99ylvm7, my05tpvpoofqft"
+      },
+      {
+        "claim_id": "10",
+        "global_id": "R17HDIM-10",
+        "lane": "round17_higherdim",
+        "reason": "theorem supersedes n>=3 open status in the abstract class; tetrahedron obstruction only for planar route; coordinator docs still stale",
+        "target_status": "proved",
+        "verdict": "replicated_with_qualification",
+        "witness": "audit higherdim proof + coord finding HIGHERDIM-OPEN-STALE"
+      },
+      {
+        "claim_id": "OPENAI-PREPRINT",
+        "global_id": "external:OPENAI-PREPRINT",
+        "lane": "external",
+        "reason": "unverified OpenAI Euclidean preprint (Theorem 1.1/5.3, ordinary-sum, tripod 8/3, omega 9/4) not independently verified; not used for central unconditional claims",
+        "target_status": "source_record",
+        "verdict": "underdetermined",
+        "witness": "source record only; all Euclidean P_E statements conditional"
+      },
+      {
+        "claim_id": "CHL-CGLV-ASYMPTOTIC-RANK",
+        "global_id": "external:CHL-CGLV-ASYMPTOTIC-RANK",
+        "lane": "external",
+        "reason": "asymptotic rank U_3=4 and U_d=d+1 (d>=4) rely on CHL/CGLV theorems not re-proved or independently fetched in this audit",
+        "target_status": "cited_theorem",
+        "verdict": "underdetermined",
+        "witness": "uncond claim 18 conditional on cited CHL/CGLV"
+      },
+      {
+        "claim_id": "2025-GIT-AME-PREPRINTS",
+        "global_id": "external:2025-GIT-AME-PREPRINTS",
+        "lane": "external",
+        "reason": "M(U_4)!=M(M_2) p_4 witness and AME(5,2) LU classification rely on 2025 preprints not audited here",
+        "target_status": "cited_preprint",
+        "verdict": "underdetermined",
+        "witness": "balanced/isospectral lanes; not central to audit target"
+      },
+      {
+        "claim_id": "ISOSPECTRAL-DEGREE4-INVARIANT",
+        "global_id": "external:ISOSPECTRAL-DEGREE4-INVARIANT",
+        "lane": "external",
+        "reason": "OA/AME(4,4) degree-4 LU invariant values 256 vs 208 parsed from isospectral lane; not re-derived in this audit",
+        "target_status": "parsed",
+        "verdict": "underdetermined",
+        "witness": "uncond claim 21 qualification"
+      },
+      {
+        "claim_id": "ARITH-LOG-GAP",
+        "global_id": "coordinator_docs:ARITH-LOG-GAP",
+        "lane": "coordinator_docs",
+        "reason": "false equality: 5/3-log2 3=(1/3)log2(32/27) (quantum-functional log gap), not (1/2)log2(32/27) (which is the price gap P_theta(D_2)-P_theta(U_2))",
+        "target_status": "doc_statement",
+        "verdict": "refuted",
+        "witness": "locations: report_round17.md:38; GOAL_SPEC.md:215; manuscript_round17.md:180; required fix: replace with 5/3-log2 3=(1/3)log2(32/27) and, if the price gap is meant, 5/2-(3/2)log2 3=(1/2)log2(32/27)=(3/2)(1-h(1/3))"
+      },
+      {
+        "claim_id": "LOCAL-FILTERING-OVERCLAIM",
+        "global_id": "coordinator_docs:LOCAL-FILTERING-OVERCLAIM",
+        "lane": "coordinator_docs",
+        "reason": "claims the construction has no local-filtering loophole; D_2=(diag(1,sqrt2) x I x I)GHZ_3 is locally GL-equivalent to GHZ_3, so the matched-B pair still uses a GL-filtered GHZ representative (geoexist claim 15 and notes say this explicitly)",
+        "target_status": "doc_statement",
+        "verdict": "refuted",
+        "witness": "locations: report_round17.md:305; required fix: replace with the honest caveat: does NOT eliminate the local-filtering loophole; D_2 is GL-equivalent to GHZ_3; only the balanced d=3 Level I rank separation avoids filtering"
+      },
+      {
+        "claim_id": "LOCAL-FILTERING-INTRO-WORDING",
+        "global_id": "coordinator_docs:LOCAL-FILTERING-INTRO-WORDING",
+        "lane": "coordinator_docs",
+        "reason": "intro states the round 'eliminates the local-filtering loophole'; only the balanced d=3 Level I separation avoids filtering, while the central D_2/U_2 separation uses a GL-filtered GHZ representative",
+        "target_status": "doc_statement",
+        "verdict": "replicated_with_qualification",
+        "witness": "locations: report_round17.md:7; required fix: qualify as a goal/partial result for the balanced/intrinsic class; state that the D_2/U_2 finite-metric separation does not eliminate the loophole"
+      },
+      {
+        "claim_id": "D6-STALE-REPORT",
+        "global_id": "coordinator_docs:D6-STALE-REPORT",
+        "lane": "coordinator_docs",
+        "reason": "contradicts report section 1 and the post-remediation separation; adv notes/claims/results D6 record the Wave-1 negative as superseded",
+        "target_status": "doc_statement",
+        "verdict": "refuted",
+        "witness": "locations: report_round17.md:408; required fix: replace with superseded wording: Wave-1 negative superseded for the GP1-GP8 finite-metric class by D_2/U_2 and P_theta; audited in round17_audit2; balanced/4-party/source P_E remain open"
+      },
+      {
+        "claim_id": "CENTRAL-OPEN-STALE",
+        "global_id": "coordinator_docs:CENTRAL-OPEN-STALE",
+        "lane": "coordinator_docs",
+        "reason": "still lists unconditional B->P_X as open without the GP1-GP8 qualification; the manuscript's own Theorem 4.2 and report section 1 refute it unconditionally within GP1-GP8",
+        "target_status": "doc_statement",
+        "verdict": "refuted",
+        "witness": "locations: report_round17.md:450; manuscript_round17.md:327; required fix: qualify: open only for the pinned source Euclidean P_E/non-finite-metric continuum, balanced, and connected 4-party classes; GP1-GP8 is refuted by D_2/U_2 and P_theta"
+      },
+      {
+        "claim_id": "HIGHERDIM-OPEN-STALE",
+        "global_id": "coordinator_docs:HIGHERDIM-OPEN-STALE",
+        "lane": "coordinator_docs",
+        "reason": "states or implies higher-dimensional Conjecture F is open/incomplete; round17_higherdim (HEAD) proves f=W_2 for all n>=2 under A1,A2,A5,TB+HL/A6",
+        "target_status": "doc_statement",
+        "verdict": "refuted",
+        "witness": "locations: report_round17.md:239; report_round17.md:281; report_round17.md:480; GOAL_SPEC.md:205; GOAL_SPEC.md:209; GOAL_SPEC.md:227; GOAL_SPEC.md:220; required fix: record the all-dimensional theorem and its abstract-class scope in G12/top-level docs; keep the tetrahedron cuboctahedron obstruction scoped only to the planar segment-decomposition proof route"
+      },
+      {
+        "claim_id": "COUNTS-STALE",
+        "global_id": "coordinator_docs:COUNTS-STALE",
+        "lane": "coordinator_docs",
+        "reason": "pre-higherdim verification count; measured prior-integration values are total claims=3572, R17 claims=297, R17 manifests=14, R17 hashes=106, R17 claim files=16",
+        "target_status": "doc_statement",
+        "verdict": "refuted",
+        "witness": "locations: report_round17.md:500; manuscript_round17.md:352; STATUS.md:391; README.md:77; manuscript_round17.md:353; report_round17.md:498; STATUS.md:385; report_round17.md:501; STATUS.md:392; report_round17.md:495; STATUS.md:381; required fix: refresh report/STATUS/manuscript/README counts after the higherdim and audit2 integrations"
+      },
+      {
+        "claim_id": "UNCOND-GRAM-SUMMARY",
+        "global_id": "coordinator_docs:UNCOND-GRAM-SUMMARY",
+        "lane": "coordinator_docs",
+        "reason": "Delta_3 has one-body Gram I_3 (norm^2=3, scalar 1), not 2 I_3; U_3 and A_3 have 2 I_3 (norm^2=6). Normalized marginals are all I_3/3, so B equality and equal CVZ value 3 hold.",
+        "target_status": "doc_statement",
+        "verdict": "refuted",
+        "witness": "locations: experiments/round17_uncond/notes.md:493; experiments/round17_uncond/claims.tsv:20; required fix: correct the prose to Delta_3 Gram I_3 / U_3,A_3 Gram 2 I_3; normalized marginals all I_3/3"
+      }
+    ],
+    "summary": {
+      "by_lane": {
+        "coordinator_docs": {
+          "refuted": 7,
+          "replicated_with_qualification": 1
+        },
+        "external": {
+          "underdetermined": 4
+        },
+        "round17_geoexist": {
+          "replicated": 20,
+          "replicated_with_qualification": 2
+        },
+        "round17_higherdim": {
+          "replicated": 5,
+          "replicated_with_qualification": 5
+        },
+        "round17_uncond": {
+          "replicated": 14,
+          "replicated_with_qualification": 8
+        }
+      },
+      "counts": {
+        "refuted": 7,
+        "replicated": 39,
+        "replicated_with_qualification": 16,
+        "underdetermined": 4
+      },
+      "total": 66
+    }
+  },
+  "verdicts": {
+    "central_post_remediation_D2U2": {
+      "summary": "D_2=|000>+sqrt2|111> and U_2=W have identical complete labeled B, ranks 2 vs 3, are not GL-equivalent, and are separated by CVZ F_theta (2 vs (27/4)^(1/3)) and by the explicit GP1-GP8 price P_theta on the unit equilateral 3-point metric (3/2 vs (3/2)log2 3-1, gap (1/2)log2(32/27)>0). The refutation is valid unconditionally within the declared finite-metric GP1-GP8 class; it does NOT eliminate the local-filtering loophole, since D_2 is locally GL-equivalent to GHZ_3; source P_E, balanced and connected 4-party separations remain open.",
+      "verdict": "replicated"
+    },
+    "central_pre_remediation_DdUd": {
+      "summary": "D_d/U_d B-equality, D_d~Y_d and exact CVZ F_theta separation for all d!=3 are verified; the Euclidean P_E separation is conditional on the unverified source and certified only for d>=25 (sufficient wire-upper-bound inequality), actual threshold open; local-filtering loophole explicit.",
+      "verdict": "replicated_with_qualification"
+    },
+    "coordinator_repairs": {
+      "summary": "Adv D6 wording and remediation lane caveats are repaired, but fresh scan finds remaining contradictions: arithmetic wrong equality in report/GOAL_SPEC/manuscript; 'no local-filtering loophole' overclaim in report; stale D6 line in report; central-open stale lines; higherdim-old-open stale lines and missing all-dim theorem across report/manuscript/GOAL_SPEC/STATUS/README/coordinator notes; pre-higherdim counts; uncond 3-qutrit Gram summary error.",
+      "verdict": "partially_repaired_with_remaining_contradictions"
+    },
+    "higherdim_all_dimensional_Conjecture_F": {
+      "summary": "The H1-H5 proof chain is sound under A1,A2,A5,TB+(HL) with A6 implying HL, and the exact cosine/Funk eigenvalue formulas and finite certificates reproduce. Minor exposition gaps (real-scalar extension, affine centering, n=2 Funk printed formula) do not affect the result. The theorem is genuinely an abstract geometric-price characterization and explicitly not a tensor spectral-point existence or Euclidean flat-law result; coordinator docs have not yet recorded it.",
+      "verdict": "replicated_with_qualification"
+    }
+  }
+}

@@ -1,0 +1,2720 @@
+{
+  "causal_bridge_functional": {
+    "axioms": {
+      "B1_presentation_min_and_symmetry": "each coordinate is an exact minimum over all L5 presentations of T, hence independent of the chosen realizing circuit and invariant under ring dihedral cell relabeling and output-leg relabeling",
+      "B2_nonnegativity_and_identity": "coordinates are nonnegative integers; C(T_id)=(0,0,0,0) for the depth-0 identity tensor T_id=sum_x|x>|x>",
+      "B3_composition_subadditivity": "for additive tensors with T(C1)=T_A, T(C2)=T_B, concatenating C1 after C2 realizes the composed transfer matrix p_{A}p_{B} with cost <= cost(C1)+cost(C2); hence every coordinate of C is subadditive under composition",
+      "B4_static_blindness_separation": "there exist T_A,T_B with identical complete labeled profile B(T_A)=B(T_B) and C(T_A) != C(T_B) (exact Rule-150 certificates below)",
+      "B5_bridge_inequality": "W(T) >= 2 N (rho(p_T)+1) for every non-identity additive graph tensor, where rho(p_T) is the ring signed support radius of its transfer polynomial (R17CA5-01)"
+    },
+    "definition": "For an additive L5-realizable tensor T define the vector causal bridge functional C(T) = (D_1(T), V_1(T), K_1(T), W(T)) in (Z_{>=0} union {inf})^4 where D_1 is the minimum radius-one depth, V_1=N D_1 the minimum radius-one spacetime volume, K_1=D_1^2 the minimum radius-one causal-cone gate-read count, and W is the minimum circuit wire count over all affine L5 presentations.",
+    "exact_gap_examples": {
+      "N5_T1_vs_T2": {
+        "B_equal": true,
+        "C_member_T1": {
+          "D1": 1,
+          "K1": 1,
+          "V1": 5,
+          "W": 20
+        },
+        "C_member_T2": {
+          "D1": 2,
+          "K1": 4,
+          "V1": 10,
+          "W": 30
+        },
+        "exact_separations": {
+          "D1_gap": 1,
+          "K1_gap": 3,
+          "V1_gap": 5,
+          "W_gap": 10
+        }
+      },
+      "N7_T1_vs_T6": {
+        "B_equal": true,
+        "C_member_T1": {
+          "D1": 1,
+          "K1": 1,
+          "V1": 7,
+          "W": 28
+        },
+        "C_member_T6": {
+          "D1": 6,
+          "K1": 36,
+          "V1": 42,
+          "W": 56
+        },
+        "exact_separations": {
+          "D1_gap": 5,
+          "K1_gap": 35,
+          "V1_gap": 35,
+          "W_gap": 28
+        }
+      },
+      "N7_T2_vs_T5_wire_tie": {
+        "B_equal": true,
+        "C_member_T2": {
+          "D1": 2,
+          "K1": 4,
+          "V1": 14,
+          "W": 42
+        },
+        "C_member_T5": {
+          "D1": 5,
+          "K1": 25,
+          "V1": 35,
+          "W": 42
+        },
+        "note": "D1,V1,K1 separate; W ties exactly at 42 (min attained at (R=2,tau=1) for the partner and at (R=2,tau=1) for the target); this honest tie is preserved."
+      }
+    },
+    "id": "R17CA5-02",
+    "static_vs_causal_distinction": "B(T) is a static boundary spectral profile; D_1,V_1,K_1,W are properties of the declared causal layered presentation class.  The matched-spectrum examples show B cannot determine C; the support-spread bridge R17CA5-01 relates W to the transfer-polynomial support radius rho, which is a tensor-level algebraic invariant not determined by B.  No static-to-causal bridge through B is asserted.",
+    "status": "proved"
+  },
+  "circulant_census": {
+    "all_size_le_2_and_dual": true,
+    "id": "R17CA5-04",
+    "rows": [
+      {
+        "N": 2,
+        "all_size2_pairs_are_duality_pairs": true,
+        "class_size_histogram": {
+          "1": 4
+        },
+        "classes": 4,
+        "depth_difference_pairs": [],
+        "matrices": 4,
+        "max_class_size": 1,
+        "non_duality_pairs": [],
+        "num_size2_pairs": 0,
+        "pairs": [],
+        "size_gt2_classes": []
+      },
+      {
+        "N": 3,
+        "all_size2_pairs_are_duality_pairs": true,
+        "class_size_histogram": {
+          "1": 8
+        },
+        "classes": 8,
+        "depth_difference_pairs": [],
+        "matrices": 8,
+        "max_class_size": 1,
+        "non_duality_pairs": [],
+        "num_size2_pairs": 0,
+        "pairs": [],
+        "size_gt2_classes": []
+      },
+      {
+        "N": 4,
+        "all_size2_pairs_are_duality_pairs": true,
+        "class_size_histogram": {
+          "1": 16
+        },
+        "classes": 16,
+        "depth_difference_pairs": [],
+        "matrices": 16,
+        "max_class_size": 1,
+        "non_duality_pairs": [],
+        "num_size2_pairs": 0,
+        "pairs": [],
+        "size_gt2_classes": []
+      },
+      {
+        "N": 5,
+        "all_size2_pairs_are_duality_pairs": true,
+        "class_size_histogram": {
+          "1": 22,
+          "2": 5
+        },
+        "classes": 27,
+        "depth_difference_pairs": [
+          {
+            "is_duality_pair": true,
+            "members": [
+              13,
+              19
+            ],
+            "min_radius1_depth": [
+              2,
+              1
+            ],
+            "rho_signed_radius": [
+              2,
+              1
+            ]
+          }
+        ],
+        "matrices": 32,
+        "max_class_size": 2,
+        "non_duality_pairs": [],
+        "num_size2_pairs": 5,
+        "pairs": [
+          {
+            "is_duality_pair": true,
+            "members": [
+              7,
+              26
+            ],
+            "min_radius1_depth": [
+              null,
+              null
+            ],
+            "rho_signed_radius": [
+              2,
+              2
+            ]
+          },
+          {
+            "is_duality_pair": true,
+            "members": [
+              11,
+              28
+            ],
+            "min_radius1_depth": [
+              null,
+              null
+            ],
+            "rho_signed_radius": [
+              2,
+              2
+            ]
+          },
+          {
+            "is_duality_pair": true,
+            "members": [
+              13,
+              19
+            ],
+            "min_radius1_depth": [
+              2,
+              1
+            ],
+            "rho_signed_radius": [
+              2,
+              1
+            ]
+          },
+          {
+            "is_duality_pair": true,
+            "members": [
+              14,
+              21
+            ],
+            "min_radius1_depth": [
+              null,
+              null
+            ],
+            "rho_signed_radius": [
+              2,
+              2
+            ]
+          },
+          {
+            "is_duality_pair": true,
+            "members": [
+              22,
+              25
+            ],
+            "min_radius1_depth": [
+              null,
+              null
+            ],
+            "rho_signed_radius": [
+              2,
+              2
+            ]
+          }
+        ],
+        "size_gt2_classes": []
+      },
+      {
+        "N": 6,
+        "all_size2_pairs_are_duality_pairs": true,
+        "class_size_histogram": {
+          "1": 52,
+          "2": 6
+        },
+        "classes": 58,
+        "depth_difference_pairs": [],
+        "matrices": 64,
+        "max_class_size": 2,
+        "non_duality_pairs": [],
+        "num_size2_pairs": 6,
+        "pairs": [
+          {
+            "is_duality_pair": true,
+            "members": [
+              11,
+              38
+            ],
+            "min_radius1_depth": [
+              null,
+              null
+            ],
+            "rho_signed_radius": [
+              3,
+              2
+            ]
+          },
+          {
+            "is_duality_pair": true,
+            "members": [
+              13,
+              22
+            ],
+            "min_radius1_depth": [
+              null,
+              null
+            ],
+            "rho_signed_radius": [
+              3,
+              2
+            ]
+          },
+          {
+            "is_duality_pair": true,
+            "members": [
+              19,
+              37
+            ],
+            "min_radius1_depth": [
+              null,
+              null
+            ],
+            "rho_signed_radius": [
+              2,
+              2
+            ]
+          },
+          {
+            "is_duality_pair": true,
+            "members": [
+              25,
+              52
+            ],
+            "min_radius1_depth": [
+              null,
+              null
+            ],
+            "rho_signed_radius": [
+              3,
+              2
+            ]
+          },
+          {
+            "is_duality_pair": true,
+            "members": [
+              26,
+              44
+            ],
+            "min_radius1_depth": [
+              null,
+              null
+            ],
+            "rho_signed_radius": [
+              3,
+              3
+            ]
+          },
+          {
+            "is_duality_pair": true,
+            "members": [
+              41,
+              50
+            ],
+            "min_radius1_depth": [
+              null,
+              null
+            ],
+            "rho_signed_radius": [
+              3,
+              2
+            ]
+          }
+        ],
+        "size_gt2_classes": []
+      },
+      {
+        "N": 7,
+        "all_size2_pairs_are_duality_pairs": true,
+        "class_size_histogram": {
+          "1": 86,
+          "2": 21
+        },
+        "classes": 107,
+        "depth_difference_pairs": [
+          {
+            "is_duality_pair": true,
+            "members": [
+              25,
+              61
+            ],
+            "min_radius1_depth": [
+              4,
+              3
+            ],
+            "rho_signed_radius": [
+              3,
+              3
+            ]
+          },
+          {
+            "is_duality_pair": true,
+            "members": [
+              37,
+              103
+            ],
+            "min_radius1_depth": [
+              2,
+              5
+            ],
+            "rho_signed_radius": [
+              2,
+              2
+            ]
+          },
+          {
+            "is_duality_pair": true,
+            "members": [
+              67,
+              91
+            ],
+            "min_radius1_depth": [
+              1,
+              6
+            ],
+            "rho_signed_radius": [
+              1,
+              3
+            ]
+          }
+        ],
+        "matrices": 128,
+        "max_class_size": 2,
+        "non_duality_pairs": [],
+        "num_size2_pairs": 21,
+        "pairs": [
+          {
+            "is_duality_pair": true,
+            "members": [
+              7,
+              55
+            ],
+            "min_radius1_depth": [
+              null,
+              null
+            ],
+            "rho_signed_radius": [
+              2,
+              3
+            ]
+          },
+          {
+            "is_duality_pair": true,
+            "members": [
+              14,
+              110
+            ],
+            "min_radius1_depth": [
+              null,
+              null
+            ],
+            "rho_signed_radius": [
+              3,
+              3
+            ]
+          },
+          {
+            "is_duality_pair": true,
+            "members": [
+              19,
+              87
+            ],
+            "min_radius1_depth": [
+              null,
+              null
+            ],
+            "rho_signed_radius": [
+              3,
+              3
+            ]
+          },
+          {
+            "is_duality_pair": true,
+            "members": [
+              21,
+              31
+            ],
+            "min_radius1_depth": [
+              null,
+              null
+            ],
+            "rho_signed_radius": [
+              3,
+              3
+            ]
+          },
+          {
+            "is_duality_pair": true,
+            "members": [
+              25,
+              61
+            ],
+            "min_radius1_depth": [
+              4,
+              3
+            ],
+            "rho_signed_radius": [
+              3,
+              3
+            ]
+          },
+          {
+            "is_duality_pair": true,
+            "members": [
+              28,
+              93
+            ],
+            "min_radius1_depth": [
+              null,
+              null
+            ],
+            "rho_signed_radius": [
+              3,
+              3
+            ]
+          },
+          {
+            "is_duality_pair": true,
+            "members": [
+              37,
+              103
+            ],
+            "min_radius1_depth": [
+              2,
+              5
+            ],
+            "rho_signed_radius": [
+              2,
+              2
+            ]
+          },
+          {
+            "is_duality_pair": true,
+            "members": [
+              38,
+              47
+            ],
+            "min_radius1_depth": [
+              null,
+              null
+            ],
+            "rho_signed_radius": [
+              2,
+              3
+            ]
+          },
+          {
+            "is_duality_pair": true,
+            "members": [
+              41,
+              121
+            ],
+            "min_radius1_depth": [
+              null,
+              null
+            ],
+            "rho_signed_radius": [
+              3,
+              3
+            ]
+          },
+          {
+            "is_duality_pair": true,
+            "members": [
+              42,
+              62
+            ],
+            "min_radius1_depth": [
+              null,
+              null
+            ],
+            "rho_signed_radius": [
+              3,
+              3
+            ]
+          },
+          {
+            "is_duality_pair": true,
+            "members": [
+              50,
+              122
+            ],
+            "min_radius1_depth": [
+              null,
+              null
+            ],
+            "rho_signed_radius": [
+              3,
+              3
+            ]
+          },
+          {
+            "is_duality_pair": true,
+            "members": [
+              56,
+              59
+            ],
+            "min_radius1_depth": [
+              null,
+              null
+            ],
+            "rho_signed_radius": [
+              3,
+              3
+            ]
+          },
+          {
+            "is_duality_pair": true,
+            "members": [
+              67,
+              91
+            ],
+            "min_radius1_depth": [
+              1,
+              6
+            ],
+            "rho_signed_radius": [
+              1,
+              3
+            ]
+          },
+          {
+            "is_duality_pair": true,
+            "members": [
+              73,
+              107
+            ],
+            "min_radius1_depth": [
+              null,
+              null
+            ],
+            "rho_signed_radius": [
+              3,
+              3
+            ]
+          },
+          {
+            "is_duality_pair": true,
+            "members": [
+              74,
+              79
+            ],
+            "min_radius1_depth": [
+              null,
+              null
+            ],
+            "rho_signed_radius": [
+              3,
+              3
+            ]
+          },
+          {
+            "is_duality_pair": true,
+            "members": [
+              76,
+              94
+            ],
+            "min_radius1_depth": [
+              null,
+              null
+            ],
+            "rho_signed_radius": [
+              3,
+              3
+            ]
+          },
+          {
+            "is_duality_pair": true,
+            "members": [
+              82,
+              115
+            ],
+            "min_radius1_depth": [
+              null,
+              null
+            ],
+            "rho_signed_radius": [
+              3,
+              3
+            ]
+          },
+          {
+            "is_duality_pair": true,
+            "members": [
+              84,
+              124
+            ],
+            "min_radius1_depth": [
+              null,
+              null
+            ],
+            "rho_signed_radius": [
+              3,
+              3
+            ]
+          },
+          {
+            "is_duality_pair": true,
+            "members": [
+              97,
+              109
+            ],
+            "min_radius1_depth": [
+              null,
+              null
+            ],
+            "rho_signed_radius": [
+              2,
+              3
+            ]
+          },
+          {
+            "is_duality_pair": true,
+            "members": [
+              100,
+              117
+            ],
+            "min_radius1_depth": [
+              null,
+              null
+            ],
+            "rho_signed_radius": [
+              2,
+              3
+            ]
+          },
+          {
+            "is_duality_pair": true,
+            "members": [
+              112,
+              118
+            ],
+            "min_radius1_depth": [
+              null,
+              null
+            ],
+            "rho_signed_radius": [
+              3,
+              3
+            ]
+          }
+        ],
+        "size_gt2_classes": []
+      }
+    ],
+    "scope_note": "Bounded to N<=7 (all 2^N circulant matrices, half-cut complement symmetry).  General-N class size <= 2 remains the open conjecture R17CA-16(i); no unbounded conclusion is drawn.",
+    "statement": "For every N in {2,...,7}, among all 2^N circulant GF(2) transfer matrices (all linear ring CA rules of any radius on the N-ring), the labeled connectivity lambda-profile classes are all of size 1 or 2; every size-2 class is exactly a code-duality pair {P,(P^T)^{-1}} (0 non-duality pairs).  New matched-spectrum pairs with different radius-one minimal depth occur at N=5 {13,19} (depths 2,1) and N=7 {25,61} (4,3), {37,103} (2,5), {67,91} (1,6); the last is the Rule-150 pair (mask 67 = S^{-1}+1+S).",
+    "status": "proved (bounded exact census)"
+  },
+  "claim_prefix": "R17CA5-",
+  "conventions": {
+    "boundary_tensor": "T(C) = sum_{x in {0,1}^N} |x>_{x_0..x_{N-1}} tensor |Phi_C(x)>_{y_0..y_{N-1}} with amplitude 1 over Q",
+    "caps": {
+      "circulant_census_N": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "nonlinear_n3_T": [
+        1,
+        2,
+        3
+      ],
+      "nonlinear_n4_T": [
+        1,
+        2
+      ],
+      "nonlinear_n4_depth1_cap": 8,
+      "nonlinear_n4_filter_max_small": 2,
+      "radius_depth_cap": 16,
+      "rule150_N_T": {
+        "10": [
+          1
+        ],
+        "11": [
+          1
+        ],
+        "13": [
+          1
+        ],
+        "5": [
+          1,
+          2
+        ],
+        "7": [
+          1,
+          2,
+          3
+        ],
+        "8": [
+          1,
+          2,
+          3
+        ]
+      },
+      "rule150_exhaustive_cuts_N": [
+        5,
+        7
+      ],
+      "rule150_gram_spot_cuts": 12,
+      "rule150_order_cap": 4096,
+      "rule150_sampled_cuts": 400
+    },
+    "claim_prefix": "R17CA5-",
+    "complete_profile": "B(T) = (Spec rho_A(T)) over all nonempty proper labeled leg subsets A, including multiplicities, zero eigenvalues and cut identity",
+    "cost_coordinates": {
+      "causal_cone_width": "W_in(C) = min(N, 1 + 2*sum_s R_s) input cells influencing one output cell",
+      "cone_gate_read_count": "K(C) = sum_{l=0}^{tau-1} (1 + 2*sum_{s=tau-l}^{tau-1} R_s); for constant R: tau + R*tau*(tau-1), and K(1,tau)=tau^2",
+      "depth": "tau(C) = number of layers; depth 0 is the identity presentation T_id=sum_x|x>|x> with zero cost",
+      "gate_count": "G(C) = N * tau(C)",
+      "max_radius": "R(C) = max_s R_s (0 for depth 0)",
+      "spacetime_volume": "V(C) = N * tau(C)",
+      "wire_count": "Wire(C) = N * sum_s (2*R_s + 2) (input reads plus one write per cell-update gate)"
+    },
+    "eca_rule_convention": "f_R(l,c,h) = (R >> (4*l+2*c+h)) & 1",
+    "fields": {
+      "central_certificates": "Python integers, fractions.Fraction, GF(2) bit-masks, exact integer characteristic polynomials (Faddeev-LeVerrier over Z)",
+      "no_floating_point": true,
+      "no_randomness": true,
+      "no_sibling_lane_import": true,
+      "no_wall_clock": true
+    },
+    "lane": "round17_ca_level5",
+    "minimal_cost_functionals": {
+      "C(T)": "vector causal bridge functional (D_1, V_1, K_1, W)",
+      "D_1(T)": "min tau(C) over additive L5 presentations with every R_s <= 1 and T(C)=T",
+      "K_1(T)": "D_1(T)^2 (cone gate-read count of a radius-one presentation)",
+      "V_1(T)": "N * D_1(T)",
+      "W(T)": "min Wire(C) over all additive L5 presentations with T(C)=T"
+    },
+    "model_L5_axioms": {
+      "A1_lattice": "ring Z_N of N binary cells, N >= 2",
+      "A2_layers": "a presentation C=(N; R_0,...,R_{tau-1}; f_0,...,f_{tau-1}) consists of tau synchronous layers; layer s is a radius-R_s local map f_s:{0,1}^{2R_s+1}->{0,1} applied at every cell",
+      "A3_boundary": "boundary tensor T(C)=sum_x |x>|Phi_C(x)> with Phi_C=F_{tau-1} o ... o F_0, amplitudes 1 over Q",
+      "A4_additive": "additive class: every f_s is GF(2)-affine, f_s(z)=sum_k c_{s,k} z_k + e_s; then Phi_C(x)=p_C(S)x+b_C with p_C=prod_s p_s(S) mod (S^N-1)",
+      "A5_costs": "cost coordinates are exact integers as declared in conventions.cost_coordinates; no real-valued weights are used",
+      "A6_realization": "T is L5-realizable iff T=T(C) for some C in L5 (additive or general nonlinear as stated); minimal costs are infima/minima over such presentations",
+      "A7_symmetry": "cost coordinates depend only on the layered dependency DAG and arities; they are invariant under ring dihedral relabeling of cells and under leg relabeling that carries T to the relabeled tensor; static profile B(T) is invariant under output-leg permutations"
+    },
+    "observation_limit": "All bounded searches and tables are exact finite certificates over the declared caps; they never prove asymptotic, unbounded or all-N statements. The general support-spread / wire inequality R17CA5-01 is proved analytically for all N in the additive L5 class.  Euclidean / GP-type geometric prices are not computed here and remain conditional on the Round-16 source chain where cited; no sibling-lane result is imported.",
+    "owner": "round17-ca-level5",
+    "ring": "periodic N cells; polynomial arithmetic in GF(2)[Z_N]=GF(2)[S]/(S^N-1), bit k = coeff of S^k",
+    "round": 17,
+    "transfer_polynomial": "circulant GF(2) transfer matrix P_p with row i bit j iff p_{(j-i) mod N}=1; composition is polynomial multiplication mod S^N-1",
+    "web_search_startup_response_id": "my0aesmydu2ots"
+  },
+  "gram_spot_checks": {
+    "all_checks_pass": true,
+    "checks": [
+      {
+        "I_mask": 1,
+        "J_mask": 0,
+        "T1": {
+          "charpoly": [
+            1,
+            -32,
+            256
+          ],
+          "flat_identity_G2_eq_2N_minus_lam_G": true,
+          "gram_size": 2,
+          "ok": true,
+          "predicted_charpoly": [
+            1,
+            -32,
+            256
+          ],
+          "predicted_rank": 2,
+          "rank_Q": 2
+        },
+        "T2": {
+          "charpoly": [
+            1,
+            -32,
+            256
+          ],
+          "flat_identity_G2_eq_2N_minus_lam_G": true,
+          "gram_size": 2,
+          "ok": true,
+          "predicted_charpoly": [
+            1,
+            -32,
+            256
+          ],
+          "predicted_rank": 2,
+          "rank_Q": 2
+        },
+        "cut_mask": 1,
+        "lambda": 1
+      },
+      {
+        "I_mask": 2,
+        "J_mask": 0,
+        "T1": {
+          "charpoly": [
+            1,
+            -32,
+            256
+          ],
+          "flat_identity_G2_eq_2N_minus_lam_G": true,
+          "gram_size": 2,
+          "ok": true,
+          "predicted_charpoly": [
+            1,
+            -32,
+            256
+          ],
+          "predicted_rank": 2,
+          "rank_Q": 2
+        },
+        "T2": {
+          "charpoly": [
+            1,
+            -32,
+            256
+          ],
+          "flat_identity_G2_eq_2N_minus_lam_G": true,
+          "gram_size": 2,
+          "ok": true,
+          "predicted_charpoly": [
+            1,
+            -32,
+            256
+          ],
+          "predicted_rank": 2,
+          "rank_Q": 2
+        },
+        "cut_mask": 2,
+        "lambda": 1
+      },
+      {
+        "I_mask": 3,
+        "J_mask": 0,
+        "T1": {
+          "charpoly": [
+            1,
+            -32,
+            384,
+            -2048,
+            4096
+          ],
+          "flat_identity_G2_eq_2N_minus_lam_G": true,
+          "gram_size": 4,
+          "ok": true,
+          "predicted_charpoly": [
+            1,
+            -32,
+            384,
+            -2048,
+            4096
+          ],
+          "predicted_rank": 4,
+          "rank_Q": 4
+        },
+        "T2": {
+          "charpoly": [
+            1,
+            -32,
+            384,
+            -2048,
+            4096
+          ],
+          "flat_identity_G2_eq_2N_minus_lam_G": true,
+          "gram_size": 4,
+          "ok": true,
+          "predicted_charpoly": [
+            1,
+            -32,
+            384,
+            -2048,
+            4096
+          ],
+          "predicted_rank": 4,
+          "rank_Q": 4
+        },
+        "cut_mask": 3,
+        "lambda": 2
+      },
+      {
+        "I_mask": 4,
+        "J_mask": 0,
+        "T1": {
+          "charpoly": [
+            1,
+            -32,
+            256
+          ],
+          "flat_identity_G2_eq_2N_minus_lam_G": true,
+          "gram_size": 2,
+          "ok": true,
+          "predicted_charpoly": [
+            1,
+            -32,
+            256
+          ],
+          "predicted_rank": 2,
+          "rank_Q": 2
+        },
+        "T2": {
+          "charpoly": [
+            1,
+            -32,
+            256
+          ],
+          "flat_identity_G2_eq_2N_minus_lam_G": true,
+          "gram_size": 2,
+          "ok": true,
+          "predicted_charpoly": [
+            1,
+            -32,
+            256
+          ],
+          "predicted_rank": 2,
+          "rank_Q": 2
+        },
+        "cut_mask": 4,
+        "lambda": 1
+      },
+      {
+        "I_mask": 5,
+        "J_mask": 0,
+        "T1": {
+          "charpoly": [
+            1,
+            -32,
+            384,
+            -2048,
+            4096
+          ],
+          "flat_identity_G2_eq_2N_minus_lam_G": true,
+          "gram_size": 4,
+          "ok": true,
+          "predicted_charpoly": [
+            1,
+            -32,
+            384,
+            -2048,
+            4096
+          ],
+          "predicted_rank": 4,
+          "rank_Q": 4
+        },
+        "T2": {
+          "charpoly": [
+            1,
+            -32,
+            384,
+            -2048,
+            4096
+          ],
+          "flat_identity_G2_eq_2N_minus_lam_G": true,
+          "gram_size": 4,
+          "ok": true,
+          "predicted_charpoly": [
+            1,
+            -32,
+            384,
+            -2048,
+            4096
+          ],
+          "predicted_rank": 4,
+          "rank_Q": 4
+        },
+        "cut_mask": 5,
+        "lambda": 2
+      },
+      {
+        "I_mask": 6,
+        "J_mask": 0,
+        "T1": {
+          "charpoly": [
+            1,
+            -32,
+            384,
+            -2048,
+            4096
+          ],
+          "flat_identity_G2_eq_2N_minus_lam_G": true,
+          "gram_size": 4,
+          "ok": true,
+          "predicted_charpoly": [
+            1,
+            -32,
+            384,
+            -2048,
+            4096
+          ],
+          "predicted_rank": 4,
+          "rank_Q": 4
+        },
+        "T2": {
+          "charpoly": [
+            1,
+            -32,
+            384,
+            -2048,
+            4096
+          ],
+          "flat_identity_G2_eq_2N_minus_lam_G": true,
+          "gram_size": 4,
+          "ok": true,
+          "predicted_charpoly": [
+            1,
+            -32,
+            384,
+            -2048,
+            4096
+          ],
+          "predicted_rank": 4,
+          "rank_Q": 4
+        },
+        "cut_mask": 6,
+        "lambda": 2
+      },
+      {
+        "I_mask": 7,
+        "J_mask": 0,
+        "T1": {
+          "charpoly": [
+            1,
+            -32,
+            448,
+            -3584,
+            17920,
+            -57344,
+            114688,
+            -131072,
+            65536
+          ],
+          "flat_identity_G2_eq_2N_minus_lam_G": true,
+          "gram_size": 8,
+          "ok": true,
+          "predicted_charpoly": [
+            1,
+            -32,
+            448,
+            -3584,
+            17920,
+            -57344,
+            114688,
+            -131072,
+            65536
+          ],
+          "predicted_rank": 8,
+          "rank_Q": 8
+        },
+        "T2": {
+          "charpoly": [
+            1,
+            -32,
+            448,
+            -3584,
+            17920,
+            -57344,
+            114688,
+            -131072,
+            65536
+          ],
+          "flat_identity_G2_eq_2N_minus_lam_G": true,
+          "gram_size": 8,
+          "ok": true,
+          "predicted_charpoly": [
+            1,
+            -32,
+            448,
+            -3584,
+            17920,
+            -57344,
+            114688,
+            -131072,
+            65536
+          ],
+          "predicted_rank": 8,
+          "rank_Q": 8
+        },
+        "cut_mask": 7,
+        "lambda": 3
+      },
+      {
+        "I_mask": 8,
+        "J_mask": 0,
+        "T1": {
+          "charpoly": [
+            1,
+            -32,
+            256
+          ],
+          "flat_identity_G2_eq_2N_minus_lam_G": true,
+          "gram_size": 2,
+          "ok": true,
+          "predicted_charpoly": [
+            1,
+            -32,
+            256
+          ],
+          "predicted_rank": 2,
+          "rank_Q": 2
+        },
+        "T2": {
+          "charpoly": [
+            1,
+            -32,
+            256
+          ],
+          "flat_identity_G2_eq_2N_minus_lam_G": true,
+          "gram_size": 2,
+          "ok": true,
+          "predicted_charpoly": [
+            1,
+            -32,
+            256
+          ],
+          "predicted_rank": 2,
+          "rank_Q": 2
+        },
+        "cut_mask": 8,
+        "lambda": 1
+      },
+      {
+        "I_mask": 9,
+        "J_mask": 0,
+        "T1": {
+          "charpoly": [
+            1,
+            -32,
+            384,
+            -2048,
+            4096
+          ],
+          "flat_identity_G2_eq_2N_minus_lam_G": true,
+          "gram_size": 4,
+          "ok": true,
+          "predicted_charpoly": [
+            1,
+            -32,
+            384,
+            -2048,
+            4096
+          ],
+          "predicted_rank": 4,
+          "rank_Q": 4
+        },
+        "T2": {
+          "charpoly": [
+            1,
+            -32,
+            384,
+            -2048,
+            4096
+          ],
+          "flat_identity_G2_eq_2N_minus_lam_G": true,
+          "gram_size": 4,
+          "ok": true,
+          "predicted_charpoly": [
+            1,
+            -32,
+            384,
+            -2048,
+            4096
+          ],
+          "predicted_rank": 4,
+          "rank_Q": 4
+        },
+        "cut_mask": 9,
+        "lambda": 2
+      },
+      {
+        "I_mask": 10,
+        "J_mask": 0,
+        "T1": {
+          "charpoly": [
+            1,
+            -32,
+            384,
+            -2048,
+            4096
+          ],
+          "flat_identity_G2_eq_2N_minus_lam_G": true,
+          "gram_size": 4,
+          "ok": true,
+          "predicted_charpoly": [
+            1,
+            -32,
+            384,
+            -2048,
+            4096
+          ],
+          "predicted_rank": 4,
+          "rank_Q": 4
+        },
+        "T2": {
+          "charpoly": [
+            1,
+            -32,
+            384,
+            -2048,
+            4096
+          ],
+          "flat_identity_G2_eq_2N_minus_lam_G": true,
+          "gram_size": 4,
+          "ok": true,
+          "predicted_charpoly": [
+            1,
+            -32,
+            384,
+            -2048,
+            4096
+          ],
+          "predicted_rank": 4,
+          "rank_Q": 4
+        },
+        "cut_mask": 10,
+        "lambda": 2
+      },
+      {
+        "I_mask": 11,
+        "J_mask": 0,
+        "T1": {
+          "charpoly": [
+            1,
+            -32,
+            448,
+            -3584,
+            17920,
+            -57344,
+            114688,
+            -131072,
+            65536
+          ],
+          "flat_identity_G2_eq_2N_minus_lam_G": true,
+          "gram_size": 8,
+          "ok": true,
+          "predicted_charpoly": [
+            1,
+            -32,
+            448,
+            -3584,
+            17920,
+            -57344,
+            114688,
+            -131072,
+            65536
+          ],
+          "predicted_rank": 8,
+          "rank_Q": 8
+        },
+        "T2": {
+          "charpoly": [
+            1,
+            -32,
+            448,
+            -3584,
+            17920,
+            -57344,
+            114688,
+            -131072,
+            65536
+          ],
+          "flat_identity_G2_eq_2N_minus_lam_G": true,
+          "gram_size": 8,
+          "ok": true,
+          "predicted_charpoly": [
+            1,
+            -32,
+            448,
+            -3584,
+            17920,
+            -57344,
+            114688,
+            -131072,
+            65536
+          ],
+          "predicted_rank": 8,
+          "rank_Q": 8
+        },
+        "cut_mask": 11,
+        "lambda": 3
+      },
+      {
+        "I_mask": 12,
+        "J_mask": 0,
+        "T1": {
+          "charpoly": [
+            1,
+            -32,
+            384,
+            -2048,
+            4096
+          ],
+          "flat_identity_G2_eq_2N_minus_lam_G": true,
+          "gram_size": 4,
+          "ok": true,
+          "predicted_charpoly": [
+            1,
+            -32,
+            384,
+            -2048,
+            4096
+          ],
+          "predicted_rank": 4,
+          "rank_Q": 4
+        },
+        "T2": {
+          "charpoly": [
+            1,
+            -32,
+            384,
+            -2048,
+            4096
+          ],
+          "flat_identity_G2_eq_2N_minus_lam_G": true,
+          "gram_size": 4,
+          "ok": true,
+          "predicted_charpoly": [
+            1,
+            -32,
+            384,
+            -2048,
+            4096
+          ],
+          "predicted_rank": 4,
+          "rank_Q": 4
+        },
+        "cut_mask": 12,
+        "lambda": 2
+      }
+    ],
+    "cuts_checked": 12,
+    "id": "R17CA5-06",
+    "mismatches": 0,
+    "statement": "For N=5, T=1 and T=2 on the declared spot cuts, the exact integer Gram matrix of the flattening satisfies rank_Q = 2^lambda, G^2 = 2^{5-lambda} G, and its exact integer characteristic polynomial equals (x - 2^{5-lambda})^{2^lambda} x^{size-2^lambda}; the two depths have the same lambda at every cut, certifying rational flat spectra for the matched Rule-150 pair on these cuts.",
+    "status": "proved (exact rational/GF(2) certificate on declared cuts)"
+  },
+  "lane": "round17_ca_level5",
+  "no_go": {
+    "cut_determined_price_note": "Every cut-determined price and every CVZ quantum functional on additive CA tensors is matched on matched-profile pairs (cited: round17_ca R17CA-15 O1, round17_regular R17REG-09).  Whether an admissible NON-cut-determined geometric price separates a matched-profile CA pair remains open; no such example was found in this lane (honest gap O3).",
+    "id": "R17CA5-03",
+    "proof": "Immediate from B(T_1)=B(T_2) (certified exactly for N=5 all 1022 cuts and N=7 all 16382 cuts in rule150_resource_table, plus analytic duality R17CA-04/R17CA-05) and the exact value gaps of R17CA5-02.  For cut-determined prices, lambda-matching at every cut forces every nonnegative linear combination sum_U a_U lambda(U) to match (Round-16 matched-cut obstruction cited via R17CA-15 O1 and R17REG-09).",
+    "scope": "additive GF(2)-linear/affine ring-CA class and B-factorizable functionals; no claim about arbitrary non-spectral causal models",
+    "statement": "Let F be any function of the complete labeled profile B(T) on the additive ring-CA class (in particular any CVZ quantum functional F_theta, any cut-determined price sum_U a_U lambda(U) with a_U>=0, any flattening-run or entropy functional).  If B(T_1)=B(T_2) then F(T_1)=F(T_2).  Since the Rule-150 duality pairs at N=5,7 have B-matched members differing in D_1,V_1,K_1 and W, no such F can equal any cost coordinate that differs on those pairs; in particular no B-factorizable functional is a causal bridge functional in the sense of R17CA5-02 B4.  A genuine causal bridge functional must depend on the transfer-matrix presentation beyond B.",
+    "status": "proved",
+    "title": "No B-factorizable causal bridge functional on matched-spectrum additive CA pairs"
+  },
+  "nonlinear_census": {
+    "N3": {
+      "T1_canonical_cuts": 31,
+      "T1_class_size_histogram": {
+        "2": 16,
+        "4": 56
+      },
+      "T1_classes_match_round17_ca_R17CA11_histogram": true,
+      "T1_complete_profile_classes": 72,
+      "T_values": [
+        1,
+        2,
+        3
+      ],
+      "all_tensors_already_depth_1": true,
+      "min_depth_histogram": {
+        "1": 256
+      },
+      "rules_per_T": 256,
+      "unique_tensors_across_T": 256
+    },
+    "N4": {
+      "T_values": [
+        1,
+        2
+      ],
+      "filter_cuts": 36,
+      "filter_max_small": 2,
+      "filter_mixed_depth_classes": 1,
+      "filter_signature_classes": 162,
+      "min_depth_histogram": {
+        "1": 256,
+        "2": 201
+      },
+      "mixed_classes_resolution": [
+        {
+          "cross_depth_full_profile_match_exists": false,
+          "distinguishing_cut": {
+            "cut_mask": 21,
+            "rank_charpoly_depth1": [
+              4,
+              [
+                1,
+                -16,
+                96,
+                -256,
+                256,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "rank_charpoly_depth2": [
+              2,
+              [
+                1,
+                -16,
+                64,
+                0,
+                0
+              ]
+            ]
+          },
+          "full_profile_classes_among_members": 2,
+          "members": [
+            {
+              "depth": 1,
+              "rule_T_reps": [
+                [
+                  90,
+                  1
+                ]
+              ]
+            },
+            {
+              "depth": 1,
+              "rule_T_reps": [
+                [
+                  165,
+                  1
+                ]
+              ]
+            },
+            {
+              "depth": 2,
+              "rule_T_reps": [
+                [
+                  60,
+                  2
+                ],
+                [
+                  102,
+                  2
+                ]
+              ]
+            },
+            {
+              "depth": 2,
+              "rule_T_reps": [
+                [
+                  153,
+                  2
+                ],
+                [
+                  195,
+                  2
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "no_cross_depth_matched_complete_spectrum": true,
+      "rules_per_T": 256,
+      "unique_tensors_across_T": 457
+    },
+    "id": "R17CA5-05",
+    "scope_note": "Bounded finite scans; no claim for N>=5 or unbounded T.  The N=4 result also records that the small-cut filter is not sufficient, while the complete labeled profile resolves the only ambiguous class.",
+    "statement": "Nonlinear radius-one ECA scans: (N=3) across all 256 rules and T=1,2,3 there are exactly 256 distinct tensors and every one is already a depth-1 tensor (minimal-depth histogram {1:256}), so no minimal-depth separation exists at N=3; the T=1 padded complete-spectrum census has 72 classes with histogram {2:16, 4:56}, matching R17CA-11.  (N=4) across T=1,2 there are 457 distinct tensors (256 with minimal depth 1, 201 with minimal depth 2); the cuts with min side <=2 leave exactly one mixed-depth signature class (depth-1 rules 90,165 vs depth-2 tensors from rules 60,102 and 153,195), and the full 127 canonical-cut profiles split it into same-depth classes with no cross-depth match.  Hence no cross-depth matched-complete-spectrum pair exists for N<=4 within the declared caps.",
+    "status": "proved (bounded exact scan)"
+  },
+  "obstruction_register": {
+    "open_questions": [
+      "Does an admissible non-cut-determined geometric price separate any matched-profile additive CA pair?",
+      "Are there nonlinear CA matched-complete-spectrum pairs with different minimal depth for N>=5 or larger T (bounded scans found none for N<=4)?",
+      "Does the circulant lambda-class size<=2 (N<=7) persist for all N?",
+      "Can the wire lower bound R17CA5-01 be attained by a nonuniform radius profile with smaller total cost than the uniform optimum?"
+    ],
+    "register": [
+      {
+        "content": "No function F(T)=f(B(T)) of the complete labeled profile on the additive ring-CA class can separate matched-spectrum Rule-150 pairs, whose radius-one depth, spacetime volume, cone count and minimum wire cost differ exactly (R17CA5-02); a causal bridge functional must depend on the presentation beyond B.",
+        "id": "O1",
+        "kind": "proved scoped no-go"
+      },
+      {
+        "content": "Every cut-determined price sum_U a_U lambda(U) (a_U>=0) and every CVZ quantum functional on additive CA tensors is matched on matched-profile pairs (round17_ca R17CA-15 O1; round17_regular R17REG-09).",
+        "id": "O2",
+        "kind": "inherited obstruction"
+      },
+      {
+        "content": "No CA pair with matched complete labeled spectra and a differing admissible geometric price was found in this lane or in the cited additive lanes. All delivered separations are realization/cost separations (depth, volume, cone count, wire count), not geometric-price separations.",
+        "id": "O3",
+        "kind": "honest gap"
+      },
+      {
+        "content": "Nonlinear N<=4 exact scans found no cross-depth matched-complete-spectrum pair (N=3 all tensors depth 1; N=4 457 tensors, no mixed-depth full-profile class). No claim is made for N>=5.",
+        "id": "O4",
+        "kind": "bounded negative"
+      },
+      {
+        "content": "Radius-depth table uses cap tau<=16 and N in {5,7,8,10,11,13}; None entries mean not found within cap, not impossibility. Circulant census is bounded to N<=7.",
+        "id": "O5",
+        "kind": "bounded caps"
+      },
+      {
+        "content": "General-N circulant/graph-code lambda-class size <= 2 is open (R17CA-16(i)); the N<=7 census is finite evidence only.",
+        "id": "O6",
+        "kind": "open generalisation"
+      },
+      {
+        "content": "R17CA5-01 relates wire cost to the transfer-polynomial support radius rho, a tensor-level invariant not determined by B; it must not be read as a spectral-to-causal bridge. Static restriction is never identified with causal complexity.",
+        "id": "O7",
+        "kind": "scope warning"
+      },
+      {
+        "content": "Euclidean/GP-type geometric prices are not evaluated here; where referenced they remain conditional on the Round-16 source Euclidean Theorem 1.1 chain (R17CA-15 O6).",
+        "id": "O8",
+        "kind": "conditional external dependency"
+      }
+    ]
+  },
+  "owner": "round17-ca-level5",
+  "provenance_sha256": {
+    "LANE_BOARD_ROUND17.md": "1c61a54cc13a87ebb1e8c32376e66f98c324c146de7c36d89f211775fbf34726",
+    "ROUND17_BRIEF.md": "df99d23ff8e67a357ed7d24ca7b0b72fe82bd27413acdab2a8ac2fc8f508382f",
+    "experiments/round17_ca/notes.md": "03464533a1f6e251843c44f41256eebff027f643efb1a5b9ed27f47da0f34854",
+    "experiments/round17_regular/notes.md": "3cba6ccf796a94744db4cc859a2fcb783618616ce5576a4ab2df035137e9f54c",
+    "tools/build_claims.py": "d3aed5c242a34aa954deaa94987204e68670084a27d2072e41e6b649089187d4"
+  },
+  "round": 17,
+  "rule150_resource_table": {
+    "all_checks_pass": true,
+    "bridge_inequality_checks": 80,
+    "bridge_inequality_failures": 0,
+    "rows": [
+      {
+        "N": 5,
+        "T": 1,
+        "d=N_order": 3,
+        "d_minus_T": 2,
+        "member_A": {
+          "cost_vector": {
+            "D1": 1,
+            "K1": 1,
+            "V1": 5,
+            "W_min": 20,
+            "argmin_R_tau": [
+              1,
+              1
+            ],
+            "rho": 1,
+            "wire_lower_bound": 20
+          },
+          "depth_by_radius": [
+            {
+              "R": 1,
+              "min_depth": 1
+            },
+            {
+              "R": 2,
+              "min_depth": 1
+            }
+          ],
+          "mask": 19
+        },
+        "member_B": {
+          "cost_vector": {
+            "D1": 2,
+            "K1": 4,
+            "V1": 10,
+            "W_min": 30,
+            "argmin_R_tau": [
+              2,
+              1
+            ],
+            "rho": 2,
+            "wire_lower_bound": 30
+          },
+          "depth_by_radius": [
+            {
+              "R": 1,
+              "min_depth": 2
+            },
+            {
+              "R": 2,
+              "min_depth": 1
+            }
+          ],
+          "mask": 13
+        },
+        "spectra_identical_certificate": {
+          "T": 1,
+          "cut_source": "exhaustive_all_cuts",
+          "cuts_checked": 1022,
+          "d_minus_T": 2,
+          "lambda_mismatches": 0,
+          "masks_A_B": [
+            19,
+            13
+          ],
+          "transfer_identity_P_T_times_P_d_minus_T_is_identity": true,
+          "trivial_self_pair": false
+        }
+      },
+      {
+        "N": 5,
+        "T": 2,
+        "d=N_order": 3,
+        "d_minus_T": 1,
+        "member_A": {
+          "cost_vector": {
+            "D1": 2,
+            "K1": 4,
+            "V1": 10,
+            "W_min": 30,
+            "argmin_R_tau": [
+              2,
+              1
+            ],
+            "rho": 2,
+            "wire_lower_bound": 30
+          },
+          "depth_by_radius": [
+            {
+              "R": 1,
+              "min_depth": 2
+            },
+            {
+              "R": 2,
+              "min_depth": 1
+            }
+          ],
+          "mask": 13
+        },
+        "member_B": {
+          "cost_vector": {
+            "D1": 1,
+            "K1": 1,
+            "V1": 5,
+            "W_min": 20,
+            "argmin_R_tau": [
+              1,
+              1
+            ],
+            "rho": 1,
+            "wire_lower_bound": 20
+          },
+          "depth_by_radius": [
+            {
+              "R": 1,
+              "min_depth": 1
+            },
+            {
+              "R": 2,
+              "min_depth": 1
+            }
+          ],
+          "mask": 19
+        },
+        "spectra_identical_certificate": {
+          "T": 2,
+          "cut_source": "exhaustive_all_cuts",
+          "cuts_checked": 1022,
+          "d_minus_T": 1,
+          "lambda_mismatches": 0,
+          "masks_A_B": [
+            13,
+            19
+          ],
+          "transfer_identity_P_T_times_P_d_minus_T_is_identity": true,
+          "trivial_self_pair": false
+        }
+      },
+      {
+        "N": 7,
+        "T": 1,
+        "d=N_order": 7,
+        "d_minus_T": 6,
+        "member_A": {
+          "cost_vector": {
+            "D1": 1,
+            "K1": 1,
+            "V1": 7,
+            "W_min": 28,
+            "argmin_R_tau": [
+              1,
+              1
+            ],
+            "rho": 1,
+            "wire_lower_bound": 28
+          },
+          "depth_by_radius": [
+            {
+              "R": 1,
+              "min_depth": 1
+            },
+            {
+              "R": 2,
+              "min_depth": 1
+            },
+            {
+              "R": 3,
+              "min_depth": 1
+            }
+          ],
+          "mask": 67
+        },
+        "member_B": {
+          "cost_vector": {
+            "D1": 6,
+            "K1": 36,
+            "V1": 42,
+            "W_min": 56,
+            "argmin_R_tau": [
+              3,
+              1
+            ],
+            "rho": 3,
+            "wire_lower_bound": 56
+          },
+          "depth_by_radius": [
+            {
+              "R": 1,
+              "min_depth": 6
+            },
+            {
+              "R": 2,
+              "min_depth": 3
+            },
+            {
+              "R": 3,
+              "min_depth": 1
+            }
+          ],
+          "mask": 91
+        },
+        "spectra_identical_certificate": {
+          "T": 1,
+          "cut_source": "exhaustive_all_cuts",
+          "cuts_checked": 16382,
+          "d_minus_T": 6,
+          "lambda_mismatches": 0,
+          "masks_A_B": [
+            67,
+            91
+          ],
+          "transfer_identity_P_T_times_P_d_minus_T_is_identity": true,
+          "trivial_self_pair": false
+        }
+      },
+      {
+        "N": 7,
+        "T": 2,
+        "d=N_order": 7,
+        "d_minus_T": 5,
+        "member_A": {
+          "cost_vector": {
+            "D1": 2,
+            "K1": 4,
+            "V1": 14,
+            "W_min": 42,
+            "argmin_R_tau": [
+              2,
+              1
+            ],
+            "rho": 2,
+            "wire_lower_bound": 42
+          },
+          "depth_by_radius": [
+            {
+              "R": 1,
+              "min_depth": 2
+            },
+            {
+              "R": 2,
+              "min_depth": 1
+            },
+            {
+              "R": 3,
+              "min_depth": 1
+            }
+          ],
+          "mask": 37
+        },
+        "member_B": {
+          "cost_vector": {
+            "D1": 5,
+            "K1": 25,
+            "V1": 35,
+            "W_min": 42,
+            "argmin_R_tau": [
+              2,
+              1
+            ],
+            "rho": 2,
+            "wire_lower_bound": 42
+          },
+          "depth_by_radius": [
+            {
+              "R": 1,
+              "min_depth": 5
+            },
+            {
+              "R": 2,
+              "min_depth": 1
+            },
+            {
+              "R": 3,
+              "min_depth": 1
+            }
+          ],
+          "mask": 103
+        },
+        "spectra_identical_certificate": {
+          "T": 2,
+          "cut_source": "exhaustive_all_cuts",
+          "cuts_checked": 16382,
+          "d_minus_T": 5,
+          "lambda_mismatches": 0,
+          "masks_A_B": [
+            37,
+            103
+          ],
+          "transfer_identity_P_T_times_P_d_minus_T_is_identity": true,
+          "trivial_self_pair": false
+        }
+      },
+      {
+        "N": 7,
+        "T": 3,
+        "d=N_order": 7,
+        "d_minus_T": 4,
+        "member_A": {
+          "cost_vector": {
+            "D1": 3,
+            "K1": 9,
+            "V1": 21,
+            "W_min": 56,
+            "argmin_R_tau": [
+              3,
+              1
+            ],
+            "rho": 3,
+            "wire_lower_bound": 56
+          },
+          "depth_by_radius": [
+            {
+              "R": 1,
+              "min_depth": 3
+            },
+            {
+              "R": 2,
+              "min_depth": 2
+            },
+            {
+              "R": 3,
+              "min_depth": 1
+            }
+          ],
+          "mask": 61
+        },
+        "member_B": {
+          "cost_vector": {
+            "D1": 4,
+            "K1": 16,
+            "V1": 28,
+            "W_min": 56,
+            "argmin_R_tau": [
+              3,
+              1
+            ],
+            "rho": 3,
+            "wire_lower_bound": 56
+          },
+          "depth_by_radius": [
+            {
+              "R": 1,
+              "min_depth": 4
+            },
+            {
+              "R": 2,
+              "min_depth": 2
+            },
+            {
+              "R": 3,
+              "min_depth": 1
+            }
+          ],
+          "mask": 25
+        },
+        "spectra_identical_certificate": {
+          "T": 3,
+          "cut_source": "exhaustive_all_cuts",
+          "cuts_checked": 16382,
+          "d_minus_T": 4,
+          "lambda_mismatches": 0,
+          "masks_A_B": [
+            61,
+            25
+          ],
+          "transfer_identity_P_T_times_P_d_minus_T_is_identity": true,
+          "trivial_self_pair": false
+        }
+      },
+      {
+        "N": 8,
+        "T": 1,
+        "d=N_order": 4,
+        "d_minus_T": 3,
+        "member_A": {
+          "cost_vector": {
+            "D1": 1,
+            "K1": 1,
+            "V1": 8,
+            "W_min": 32,
+            "argmin_R_tau": [
+              1,
+              1
+            ],
+            "rho": 1,
+            "wire_lower_bound": 32
+          },
+          "depth_by_radius": [
+            {
+              "R": 1,
+              "min_depth": 1
+            },
+            {
+              "R": 2,
+              "min_depth": 1
+            },
+            {
+              "R": 3,
+              "min_depth": 1
+            },
+            {
+              "R": 4,
+              "min_depth": 1
+            }
+          ],
+          "mask": 131
+        },
+        "member_B": {
+          "cost_vector": {
+            "D1": 3,
+            "K1": 9,
+            "V1": 24,
+            "W_min": 64,
+            "argmin_R_tau": [
+              3,
+              1
+            ],
+            "rho": 3,
+            "wire_lower_bound": 64
+          },
+          "depth_by_radius": [
+            {
+              "R": 1,
+              "min_depth": 3
+            },
+            {
+              "R": 2,
+              "min_depth": 3
+            },
+            {
+              "R": 3,
+              "min_depth": 1
+            },
+            {
+              "R": 4,
+              "min_depth": 1
+            }
+          ],
+          "mask": 109
+        },
+        "spectra_identical_certificate": {
+          "T": 1,
+          "cut_source": "deterministic_first_400_cuts",
+          "cuts_checked": 400,
+          "d_minus_T": 3,
+          "lambda_mismatches": 0,
+          "masks_A_B": [
+            131,
+            109
+          ],
+          "transfer_identity_P_T_times_P_d_minus_T_is_identity": true,
+          "trivial_self_pair": false
+        }
+      },
+      {
+        "N": 8,
+        "T": 2,
+        "d=N_order": 4,
+        "d_minus_T": 2,
+        "member_A": {
+          "cost_vector": {
+            "D1": 2,
+            "K1": 4,
+            "V1": 16,
+            "W_min": 48,
+            "argmin_R_tau": [
+              2,
+              1
+            ],
+            "rho": 2,
+            "wire_lower_bound": 48
+          },
+          "depth_by_radius": [
+            {
+              "R": 1,
+              "min_depth": 2
+            },
+            {
+              "R": 2,
+              "min_depth": 1
+            },
+            {
+              "R": 3,
+              "min_depth": 1
+            },
+            {
+              "R": 4,
+              "min_depth": 1
+            }
+          ],
+          "mask": 69
+        },
+        "member_B": {
+          "cost_vector": {
+            "D1": 2,
+            "K1": 4,
+            "V1": 16,
+            "W_min": 48,
+            "argmin_R_tau": [
+              2,
+              1
+            ],
+            "rho": 2,
+            "wire_lower_bound": 48
+          },
+          "depth_by_radius": [
+            {
+              "R": 1,
+              "min_depth": 2
+            },
+            {
+              "R": 2,
+              "min_depth": 1
+            },
+            {
+              "R": 3,
+              "min_depth": 1
+            },
+            {
+              "R": 4,
+              "min_depth": 1
+            }
+          ],
+          "mask": 69
+        },
+        "spectra_identical_certificate": {
+          "T": 2,
+          "cut_source": "deterministic_first_400_cuts",
+          "cuts_checked": 400,
+          "d_minus_T": 2,
+          "lambda_mismatches": 0,
+          "masks_A_B": [
+            69,
+            69
+          ],
+          "transfer_identity_P_T_times_P_d_minus_T_is_identity": true,
+          "trivial_self_pair": true
+        }
+      },
+      {
+        "N": 8,
+        "T": 3,
+        "d=N_order": 4,
+        "d_minus_T": 1,
+        "member_A": {
+          "cost_vector": {
+            "D1": 3,
+            "K1": 9,
+            "V1": 24,
+            "W_min": 64,
+            "argmin_R_tau": [
+              3,
+              1
+            ],
+            "rho": 3,
+            "wire_lower_bound": 64
+          },
+          "depth_by_radius": [
+            {
+              "R": 1,
+              "min_depth": 3
+            },
+            {
+              "R": 2,
+              "min_depth": 3
+            },
+            {
+              "R": 3,
+              "min_depth": 1
+            },
+            {
+              "R": 4,
+              "min_depth": 1
+            }
+          ],
+          "mask": 109
+        },
+        "member_B": {
+          "cost_vector": {
+            "D1": 1,
+            "K1": 1,
+            "V1": 8,
+            "W_min": 32,
+            "argmin_R_tau": [
+              1,
+              1
+            ],
+            "rho": 1,
+            "wire_lower_bound": 32
+          },
+          "depth_by_radius": [
+            {
+              "R": 1,
+              "min_depth": 1
+            },
+            {
+              "R": 2,
+              "min_depth": 1
+            },
+            {
+              "R": 3,
+              "min_depth": 1
+            },
+            {
+              "R": 4,
+              "min_depth": 1
+            }
+          ],
+          "mask": 131
+        },
+        "spectra_identical_certificate": {
+          "T": 3,
+          "cut_source": "deterministic_first_400_cuts",
+          "cuts_checked": 400,
+          "d_minus_T": 1,
+          "lambda_mismatches": 0,
+          "masks_A_B": [
+            109,
+            131
+          ],
+          "transfer_identity_P_T_times_P_d_minus_T_is_identity": true,
+          "trivial_self_pair": false
+        }
+      },
+      {
+        "N": 10,
+        "T": 1,
+        "d=N_order": 6,
+        "d_minus_T": 5,
+        "member_A": {
+          "cost_vector": {
+            "D1": 1,
+            "K1": 1,
+            "V1": 10,
+            "W_min": 40,
+            "argmin_R_tau": [
+              1,
+              1
+            ],
+            "rho": 1,
+            "wire_lower_bound": 40
+          },
+          "depth_by_radius": [
+            {
+              "R": 1,
+              "min_depth": 1
+            },
+            {
+              "R": 2,
+              "min_depth": 1
+            },
+            {
+              "R": 3,
+              "min_depth": 1
+            },
+            {
+              "R": 4,
+              "min_depth": 1
+            },
+            {
+              "R": 5,
+              "min_depth": 1
+            }
+          ],
+          "mask": 515
+        },
+        "member_B": {
+          "cost_vector": {
+            "D1": 5,
+            "K1": 25,
+            "V1": 50,
+            "W_min": 100,
+            "argmin_R_tau": [
+              4,
+              1
+            ],
+            "rho": 4,
+            "wire_lower_bound": 100
+          },
+          "depth_by_radius": [
+            {
+              "R": 1,
+              "min_depth": 5
+            },
+            {
+              "R": 2,
+              "min_depth": 5
+            },
+            {
+              "R": 3,
+              "min_depth": 5
+            },
+            {
+              "R": 4,
+              "min_depth": 1
+            },
+            {
+              "R": 5,
+              "min_depth": 1
+            }
+          ],
+          "mask": 731
+        },
+        "spectra_identical_certificate": {
+          "T": 1,
+          "cut_source": "deterministic_first_400_cuts",
+          "cuts_checked": 400,
+          "d_minus_T": 5,
+          "lambda_mismatches": 0,
+          "masks_A_B": [
+            515,
+            731
+          ],
+          "transfer_identity_P_T_times_P_d_minus_T_is_identity": true,
+          "trivial_self_pair": false
+        }
+      },
+      {
+        "N": 11,
+        "T": 1,
+        "d=N_order": 31,
+        "d_minus_T": 30,
+        "member_A": {
+          "cost_vector": {
+            "D1": 1,
+            "K1": 1,
+            "V1": 11,
+            "W_min": 44,
+            "argmin_R_tau": [
+              1,
+              1
+            ],
+            "rho": 1,
+            "wire_lower_bound": 44
+          },
+          "depth_by_radius": [
+            {
+              "R": 1,
+              "min_depth": 1
+            },
+            {
+              "R": 2,
+              "min_depth": 1
+            },
+            {
+              "R": 3,
+              "min_depth": 1
+            },
+            {
+              "R": 4,
+              "min_depth": 1
+            },
+            {
+              "R": 5,
+              "min_depth": 1
+            }
+          ],
+          "mask": 1027
+        },
+        "member_B": {
+          "cost_vector": {
+            "D1": null,
+            "K1": null,
+            "V1": null,
+            "W_min": 132,
+            "argmin_R_tau": [
+              5,
+              1
+            ],
+            "rho": 5,
+            "wire_lower_bound": 132
+          },
+          "depth_by_radius": [
+            {
+              "R": 1,
+              "min_depth": null
+            },
+            {
+              "R": 2,
+              "min_depth": 14
+            },
+            {
+              "R": 3,
+              "min_depth": 8
+            },
+            {
+              "R": 4,
+              "min_depth": 2
+            },
+            {
+              "R": 5,
+              "min_depth": 1
+            }
+          ],
+          "mask": 877
+        },
+        "spectra_identical_certificate": {
+          "T": 1,
+          "cut_source": "deterministic_first_400_cuts",
+          "cuts_checked": 400,
+          "d_minus_T": 30,
+          "lambda_mismatches": 0,
+          "masks_A_B": [
+            1027,
+            877
+          ],
+          "transfer_identity_P_T_times_P_d_minus_T_is_identity": true,
+          "trivial_self_pair": false
+        }
+      },
+      {
+        "N": 13,
+        "T": 1,
+        "d=N_order": 21,
+        "d_minus_T": 20,
+        "member_A": {
+          "cost_vector": {
+            "D1": 1,
+            "K1": 1,
+            "V1": 13,
+            "W_min": 52,
+            "argmin_R_tau": [
+              1,
+              1
+            ],
+            "rho": 1,
+            "wire_lower_bound": 52
+          },
+          "depth_by_radius": [
+            {
+              "R": 1,
+              "min_depth": 1
+            },
+            {
+              "R": 2,
+              "min_depth": 1
+            },
+            {
+              "R": 3,
+              "min_depth": 1
+            },
+            {
+              "R": 4,
+              "min_depth": 1
+            },
+            {
+              "R": 5,
+              "min_depth": 1
+            },
+            {
+              "R": 6,
+              "min_depth": 1
+            }
+          ],
+          "mask": 4099
+        },
+        "member_B": {
+          "cost_vector": {
+            "D1": null,
+            "K1": null,
+            "V1": null,
+            "W_min": 182,
+            "argmin_R_tau": [
+              6,
+              1
+            ],
+            "rho": 6,
+            "wire_lower_bound": 182
+          },
+          "depth_by_radius": [
+            {
+              "R": 1,
+              "min_depth": null
+            },
+            {
+              "R": 2,
+              "min_depth": 10
+            },
+            {
+              "R": 3,
+              "min_depth": 10
+            },
+            {
+              "R": 4,
+              "min_depth": 3
+            },
+            {
+              "R": 5,
+              "min_depth": 3
+            },
+            {
+              "R": 6,
+              "min_depth": 1
+            }
+          ],
+          "mask": 5851
+        },
+        "spectra_identical_certificate": {
+          "T": 1,
+          "cut_source": "deterministic_first_400_cuts",
+          "cuts_checked": 400,
+          "d_minus_T": 20,
+          "lambda_mismatches": 0,
+          "masks_A_B": [
+            4099,
+            5851
+          ],
+          "transfer_identity_P_T_times_P_d_minus_T_is_identity": true,
+          "trivial_self_pair": false
+        }
+      }
+    ],
+    "scope_note": "Each depth_by_radius entry is the exact minimum tau within the declared linear radius-R L5 class and cap tau<=16 (None = not found within cap); it is a finite exact certificate, not an unbounded lower-bound claim.  The general inequality of R17CA5-01 is proved analytically for all N.",
+    "spectrum_certificates": {
+      "10": {
+        "all_pairs_spectra_identical": true,
+        "cut_source": "deterministic_first_400_cuts",
+        "cuts_checked_per_pair": 400,
+        "d": 6,
+        "pairs": [
+          {
+            "T": 1,
+            "cut_source": "deterministic_first_400_cuts",
+            "cuts_checked": 400,
+            "d_minus_T": 5,
+            "lambda_mismatches": 0,
+            "masks_A_B": [
+              515,
+              731
+            ],
+            "transfer_identity_P_T_times_P_d_minus_T_is_identity": true,
+            "trivial_self_pair": false
+          }
+        ]
+      },
+      "11": {
+        "all_pairs_spectra_identical": true,
+        "cut_source": "deterministic_first_400_cuts",
+        "cuts_checked_per_pair": 400,
+        "d": 31,
+        "pairs": [
+          {
+            "T": 1,
+            "cut_source": "deterministic_first_400_cuts",
+            "cuts_checked": 400,
+            "d_minus_T": 30,
+            "lambda_mismatches": 0,
+            "masks_A_B": [
+              1027,
+              877
+            ],
+            "transfer_identity_P_T_times_P_d_minus_T_is_identity": true,
+            "trivial_self_pair": false
+          }
+        ]
+      },
+      "13": {
+        "all_pairs_spectra_identical": true,
+        "cut_source": "deterministic_first_400_cuts",
+        "cuts_checked_per_pair": 400,
+        "d": 21,
+        "pairs": [
+          {
+            "T": 1,
+            "cut_source": "deterministic_first_400_cuts",
+            "cuts_checked": 400,
+            "d_minus_T": 20,
+            "lambda_mismatches": 0,
+            "masks_A_B": [
+              4099,
+              5851
+            ],
+            "transfer_identity_P_T_times_P_d_minus_T_is_identity": true,
+            "trivial_self_pair": false
+          }
+        ]
+      },
+      "5": {
+        "all_pairs_spectra_identical": true,
+        "cut_source": "exhaustive_all_cuts",
+        "cuts_checked_per_pair": 1022,
+        "d": 3,
+        "pairs": [
+          {
+            "T": 1,
+            "cut_source": "exhaustive_all_cuts",
+            "cuts_checked": 1022,
+            "d_minus_T": 2,
+            "lambda_mismatches": 0,
+            "masks_A_B": [
+              19,
+              13
+            ],
+            "transfer_identity_P_T_times_P_d_minus_T_is_identity": true,
+            "trivial_self_pair": false
+          },
+          {
+            "T": 2,
+            "cut_source": "exhaustive_all_cuts",
+            "cuts_checked": 1022,
+            "d_minus_T": 1,
+            "lambda_mismatches": 0,
+            "masks_A_B": [
+              13,
+              19
+            ],
+            "transfer_identity_P_T_times_P_d_minus_T_is_identity": true,
+            "trivial_self_pair": false
+          }
+        ]
+      },
+      "7": {
+        "all_pairs_spectra_identical": true,
+        "cut_source": "exhaustive_all_cuts",
+        "cuts_checked_per_pair": 16382,
+        "d": 7,
+        "pairs": [
+          {
+            "T": 1,
+            "cut_source": "exhaustive_all_cuts",
+            "cuts_checked": 16382,
+            "d_minus_T": 6,
+            "lambda_mismatches": 0,
+            "masks_A_B": [
+              67,
+              91
+            ],
+            "transfer_identity_P_T_times_P_d_minus_T_is_identity": true,
+            "trivial_self_pair": false
+          },
+          {
+            "T": 2,
+            "cut_source": "exhaustive_all_cuts",
+            "cuts_checked": 16382,
+            "d_minus_T": 5,
+            "lambda_mismatches": 0,
+            "masks_A_B": [
+              37,
+              103
+            ],
+            "transfer_identity_P_T_times_P_d_minus_T_is_identity": true,
+            "trivial_self_pair": false
+          },
+          {
+            "T": 3,
+            "cut_source": "exhaustive_all_cuts",
+            "cuts_checked": 16382,
+            "d_minus_T": 4,
+            "lambda_mismatches": 0,
+            "masks_A_B": [
+              61,
+              25
+            ],
+            "transfer_identity_P_T_times_P_d_minus_T_is_identity": true,
+            "trivial_self_pair": false
+          }
+        ]
+      },
+      "8": {
+        "all_pairs_spectra_identical": true,
+        "cut_source": "deterministic_first_400_cuts",
+        "cuts_checked_per_pair": 400,
+        "d": 4,
+        "pairs": [
+          {
+            "T": 1,
+            "cut_source": "deterministic_first_400_cuts",
+            "cuts_checked": 400,
+            "d_minus_T": 3,
+            "lambda_mismatches": 0,
+            "masks_A_B": [
+              131,
+              109
+            ],
+            "transfer_identity_P_T_times_P_d_minus_T_is_identity": true,
+            "trivial_self_pair": false
+          },
+          {
+            "T": 2,
+            "cut_source": "deterministic_first_400_cuts",
+            "cuts_checked": 400,
+            "d_minus_T": 2,
+            "lambda_mismatches": 0,
+            "masks_A_B": [
+              69,
+              69
+            ],
+            "transfer_identity_P_T_times_P_d_minus_T_is_identity": true,
+            "trivial_self_pair": true
+          },
+          {
+            "T": 3,
+            "cut_source": "deterministic_first_400_cuts",
+            "cuts_checked": 400,
+            "d_minus_T": 1,
+            "lambda_mismatches": 0,
+            "masks_A_B": [
+              109,
+              131
+            ],
+            "transfer_identity_P_T_times_P_d_minus_T_is_identity": true,
+            "trivial_self_pair": false
+          }
+        ]
+      }
+    },
+    "theorem": "R17CA5-02 (resource table) + R17CA-05 certificates"
+  },
+  "theorem_spread_wire": {
+    "consequences": "The transfer polynomial p_C is determined by the tensor T(C) (the graph code C_{P} determines P), so rho(p_C) is a tensor-level algebraic invariant; it is NOT determined by the complete labeled profile B(T), because duality partners have different rho.  Thus R17CA5-01 is a causal-support bridge on tensors, not a spectral bridge.",
+    "hypotheses": "additive GF(2)-affine L5 presentations on a periodic ring; exact integer costs as declared",
+    "id": "R17CA5-01",
+    "proof_sketch": "Each layer polynomial p_s is supported in [-R_s,R_s] as an ordinary Laurent polynomial before reduction mod S^N-1.  A product of terms with exponents |e_s|<=R_s has exponents bounded by sum_s R_s; reduction mod N can only decrease the signed distance min(k,N-k) <= |e|.  Hence every monomial of p_C has signed radius at most sum_s R_s, giving (i).  Adding 2 to each (2R_s) term gives Wire=N sum_s(2R_s+2)=2N(sum_s R_s + tau) >= 2N(rho(p_C)+tau), which is (ii); (iii) is the uniform-radius special case.  The bound is purely algebraic: it holds on every ring N without an unwrapped-regime hypothesis.",
+    "statement": "Let C be an additive L5 presentation on the N-ring with layer radii R_0,...,R_{tau-1}, transfer polynomial p_C(S)=prod_s p_s(S) mod (S^N-1), and boundary graph tensor T(C)=T_{P_{p_C}}.  Then (i) rho(p_C) <= sum_{s<tau} R_s, where rho(p)=max_{k in supp(p)} min(k, N-k) is the ring signed support radius; (ii) Wire(C)=N*sum_s (2R_s+2) >= 2N(rho(p_C)+tau); (iii) for uniform radius R, tau*R >= rho(p_C), and for non-identity T(C), Wire(C) >= 2N(rho(p_C)+1); (iv) the identity presentation (tau=0, p_C=1) has Wire=0=2N rho(1).",
+    "status": "proved"
+  }
+}

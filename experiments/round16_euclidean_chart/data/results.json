@@ -1,0 +1,1311 @@
+{
+  "blindness_criterion": {
+    "contact_tripod_not_blind": true,
+    "european_flat_blind": true,
+    "evidence": "elementary algebra, verified exactly below",
+    "rows": [
+      {
+        "D_triple": "3",
+        "blind": true,
+        "d_sum": "6",
+        "d_triple": [
+          "2",
+          "2",
+          "2"
+        ],
+        "half_perimeter": "3",
+        "price_change_u1": "0"
+      },
+      {
+        "D_triple": "8/3",
+        "blind": false,
+        "d_sum": "6",
+        "d_triple": [
+          "2",
+          "2",
+          "2"
+        ],
+        "half_perimeter": "3",
+        "price_change_u1": "2/3"
+      },
+      {
+        "D_triple": "6",
+        "blind": true,
+        "d_sum": "12",
+        "d_triple": [
+          "3",
+          "4",
+          "5"
+        ],
+        "half_perimeter": "6",
+        "price_change_u1": "0"
+      },
+      {
+        "D_triple": "5",
+        "blind": false,
+        "d_sum": "12",
+        "d_triple": [
+          "3",
+          "4",
+          "5"
+        ],
+        "half_perimeter": "6",
+        "price_change_u1": "2"
+      },
+      {
+        "D_triple": "3/2",
+        "blind": true,
+        "d_sum": "3",
+        "d_triple": [
+          "1",
+          "1",
+          "1"
+        ],
+        "half_perimeter": "3/2",
+        "price_change_u1": "0"
+      }
+    ],
+    "theorem": "For pair costs d_ij and a shared-triple rate D, the calibration null direction (e+u,g-2u) changes the price by u*(d_AB+d_BC+d_CA-2D); it is invisible iff D=(d_AB+d_BC+d_CA)/2, i.e. exactly the Euclidean half-perimeter (flat) value."
+  },
+  "calibration_cut_spectrum": {
+    "all_match": true,
+    "description": "Exact flattening ranks and normalized Gram-squared spectra over Q of GHZ^{2t} (Delta_{4^t}) and T_2^{otimes t} (M_{2^t} normal form) across a party cut.",
+    "note": "Party-cut spectra are identical and flat for the calibration pair, so Euclidean-cut/entropy baselines cannot distinguish them either.",
+    "rows": [
+      {
+        "epr_triangle_power": {
+          "flattening_rank": 4,
+          "gram_is_scalar_identity": true,
+          "gram_trace": "8",
+          "normalized_flat_eigenvalue": "1/4",
+          "number_of_eigenvalues": 4,
+          "row_count_nonzero": 4,
+          "row_norm_squared": "2"
+        },
+        "expected_flat_eigenvalue": "1/4",
+        "expected_rank_4_pow_t": 4,
+        "ghz2_power": {
+          "flattening_rank": 4,
+          "gram_is_scalar_identity": true,
+          "gram_trace": "4",
+          "normalized_flat_eigenvalue": "1/4",
+          "number_of_eigenvalues": 4,
+          "row_count_nonzero": 4,
+          "row_norm_squared": "1"
+        },
+        "same_flattening_rank": true,
+        "same_normalized_flat_eigenvalue": true,
+        "t": 1
+      },
+      {
+        "epr_triangle_power": {
+          "flattening_rank": 16,
+          "gram_is_scalar_identity": true,
+          "gram_trace": "64",
+          "normalized_flat_eigenvalue": "1/16",
+          "number_of_eigenvalues": 16,
+          "row_count_nonzero": 16,
+          "row_norm_squared": "4"
+        },
+        "expected_flat_eigenvalue": "1/16",
+        "expected_rank_4_pow_t": 16,
+        "ghz2_power": {
+          "flattening_rank": 16,
+          "gram_is_scalar_identity": true,
+          "gram_trace": "16",
+          "normalized_flat_eigenvalue": "1/16",
+          "number_of_eigenvalues": 16,
+          "row_count_nonzero": 16,
+          "row_norm_squared": "1"
+        },
+        "same_flattening_rank": true,
+        "same_normalized_flat_eigenvalue": true,
+        "t": 2
+      }
+    ]
+  },
+  "calibration_pair": {
+    "all_prices_equal": true,
+    "distance_triples_checked": [
+      [
+        "2",
+        "2",
+        "2"
+      ],
+      [
+        "3",
+        "4",
+        "5"
+      ],
+      [
+        "2",
+        "3",
+        "5"
+      ],
+      [
+        "6",
+        "8",
+        "10"
+      ],
+      [
+        "1/2",
+        "3/5",
+        "7/10"
+      ],
+      [
+        "1",
+        "2",
+        "3"
+      ]
+    ],
+    "note": "Euclidean price is equal for every distance triple and every t; the calibration pair is invisible to Euclidean charts (blindness criterion above).",
+    "null_direction_u_t": "Rule 90 -> Rule 102 is (e+u, g-2u) with u=t",
+    "per_t": [
+      {
+        "euclidean_price_coeff_of_distance_sum": 1,
+        "euclidean_price_equilateral_side2": 6,
+        "normalized_gap": "1/4",
+        "normalized_rule102_by_8_3": "9/4",
+        "normalized_rule90_by_8_3": "2",
+        "s": [
+          2,
+          2,
+          2
+        ],
+        "t": 1,
+        "tripod_gap_raw": "2/3",
+        "tripod_price_rule102": "6",
+        "tripod_price_rule90": "16/3"
+      },
+      {
+        "euclidean_price_coeff_of_distance_sum": 2,
+        "euclidean_price_equilateral_side2": 12,
+        "normalized_gap": "1/2",
+        "normalized_rule102_by_8_3": "9/2",
+        "normalized_rule90_by_8_3": "4",
+        "s": [
+          4,
+          4,
+          4
+        ],
+        "t": 2,
+        "tripod_gap_raw": "4/3",
+        "tripod_price_rule102": "12",
+        "tripod_price_rule90": "32/3"
+      },
+      {
+        "euclidean_price_coeff_of_distance_sum": 3,
+        "euclidean_price_equilateral_side2": 18,
+        "normalized_gap": "3/4",
+        "normalized_rule102_by_8_3": "27/4",
+        "normalized_rule90_by_8_3": "6",
+        "s": [
+          6,
+          6,
+          6
+        ],
+        "t": 3,
+        "tripod_gap_raw": "2",
+        "tripod_price_rule102": "18",
+        "tripod_price_rule90": "16"
+      },
+      {
+        "euclidean_price_coeff_of_distance_sum": 4,
+        "euclidean_price_equilateral_side2": 24,
+        "normalized_gap": "1",
+        "normalized_rule102_by_8_3": "9",
+        "normalized_rule90_by_8_3": "8",
+        "s": [
+          8,
+          8,
+          8
+        ],
+        "t": 4,
+        "tripod_gap_raw": "8/3",
+        "tripod_price_rule102": "24",
+        "tripod_price_rule90": "64/3"
+      },
+      {
+        "euclidean_price_coeff_of_distance_sum": 5,
+        "euclidean_price_equilateral_side2": 30,
+        "normalized_gap": "5/4",
+        "normalized_rule102_by_8_3": "45/4",
+        "normalized_rule90_by_8_3": "10",
+        "s": [
+          10,
+          10,
+          10
+        ],
+        "t": 5,
+        "tripod_gap_raw": "10/3",
+        "tripod_price_rule102": "30",
+        "tripod_price_rule90": "80/3"
+      },
+      {
+        "euclidean_price_coeff_of_distance_sum": 6,
+        "euclidean_price_equilateral_side2": 36,
+        "normalized_gap": "3/2",
+        "normalized_rule102_by_8_3": "27/2",
+        "normalized_rule90_by_8_3": "12",
+        "s": [
+          12,
+          12,
+          12
+        ],
+        "t": 6,
+        "tripod_gap_raw": "4",
+        "tripod_price_rule102": "36",
+        "tripod_price_rule90": "32"
+      },
+      {
+        "euclidean_price_coeff_of_distance_sum": 7,
+        "euclidean_price_equilateral_side2": 42,
+        "normalized_gap": "7/4",
+        "normalized_rule102_by_8_3": "63/4",
+        "normalized_rule90_by_8_3": "14",
+        "s": [
+          14,
+          14,
+          14
+        ],
+        "t": 7,
+        "tripod_gap_raw": "14/3",
+        "tripod_price_rule102": "42",
+        "tripod_price_rule90": "112/3"
+      },
+      {
+        "euclidean_price_coeff_of_distance_sum": 8,
+        "euclidean_price_equilateral_side2": 48,
+        "normalized_gap": "2",
+        "normalized_rule102_by_8_3": "18",
+        "normalized_rule90_by_8_3": "16",
+        "s": [
+          16,
+          16,
+          16
+        ],
+        "t": 8,
+        "tripod_gap_raw": "16/3",
+        "tripod_price_rule102": "48",
+        "tripod_price_rule90": "128/3"
+      },
+      {
+        "euclidean_price_coeff_of_distance_sum": 9,
+        "euclidean_price_equilateral_side2": 54,
+        "normalized_gap": "9/4",
+        "normalized_rule102_by_8_3": "81/4",
+        "normalized_rule90_by_8_3": "18",
+        "s": [
+          18,
+          18,
+          18
+        ],
+        "t": 9,
+        "tripod_gap_raw": "6",
+        "tripod_price_rule102": "54",
+        "tripod_price_rule90": "48"
+      },
+      {
+        "euclidean_price_coeff_of_distance_sum": 10,
+        "euclidean_price_equilateral_side2": 60,
+        "normalized_gap": "5/2",
+        "normalized_rule102_by_8_3": "45/2",
+        "normalized_rule90_by_8_3": "20",
+        "s": [
+          20,
+          20,
+          20
+        ],
+        "t": 10,
+        "tripod_gap_raw": "20/3",
+        "tripod_price_rule102": "60",
+        "tripod_price_rule90": "160/3"
+      },
+      {
+        "euclidean_price_coeff_of_distance_sum": 11,
+        "euclidean_price_equilateral_side2": 66,
+        "normalized_gap": "11/4",
+        "normalized_rule102_by_8_3": "99/4",
+        "normalized_rule90_by_8_3": "22",
+        "s": [
+          22,
+          22,
+          22
+        ],
+        "t": 11,
+        "tripod_gap_raw": "22/3",
+        "tripod_price_rule102": "66",
+        "tripod_price_rule90": "176/3"
+      },
+      {
+        "euclidean_price_coeff_of_distance_sum": 12,
+        "euclidean_price_equilateral_side2": 72,
+        "normalized_gap": "3",
+        "normalized_rule102_by_8_3": "27",
+        "normalized_rule90_by_8_3": "24",
+        "s": [
+          24,
+          24,
+          24
+        ],
+        "t": 12,
+        "tripod_gap_raw": "8",
+        "tripod_price_rule102": "72",
+        "tripod_price_rule90": "64"
+      },
+      {
+        "euclidean_price_coeff_of_distance_sum": 13,
+        "euclidean_price_equilateral_side2": 78,
+        "normalized_gap": "13/4",
+        "normalized_rule102_by_8_3": "117/4",
+        "normalized_rule90_by_8_3": "26",
+        "s": [
+          26,
+          26,
+          26
+        ],
+        "t": 13,
+        "tripod_gap_raw": "26/3",
+        "tripod_price_rule102": "78",
+        "tripod_price_rule90": "208/3"
+      },
+      {
+        "euclidean_price_coeff_of_distance_sum": 14,
+        "euclidean_price_equilateral_side2": 84,
+        "normalized_gap": "7/2",
+        "normalized_rule102_by_8_3": "63/2",
+        "normalized_rule90_by_8_3": "28",
+        "s": [
+          28,
+          28,
+          28
+        ],
+        "t": 14,
+        "tripod_gap_raw": "28/3",
+        "tripod_price_rule102": "84",
+        "tripod_price_rule90": "224/3"
+      },
+      {
+        "euclidean_price_coeff_of_distance_sum": 15,
+        "euclidean_price_equilateral_side2": 90,
+        "normalized_gap": "15/4",
+        "normalized_rule102_by_8_3": "135/4",
+        "normalized_rule90_by_8_3": "30",
+        "s": [
+          30,
+          30,
+          30
+        ],
+        "t": 15,
+        "tripod_gap_raw": "10",
+        "tripod_price_rule102": "90",
+        "tripod_price_rule90": "80"
+      },
+      {
+        "euclidean_price_coeff_of_distance_sum": 16,
+        "euclidean_price_equilateral_side2": 96,
+        "normalized_gap": "4",
+        "normalized_rule102_by_8_3": "36",
+        "normalized_rule90_by_8_3": "32",
+        "s": [
+          32,
+          32,
+          32
+        ],
+        "t": 16,
+        "tripod_gap_raw": "32/3",
+        "tripod_price_rule102": "96",
+        "tripod_price_rule90": "256/3"
+      }
+    ],
+    "rule102_normal_form": "(e_AB,e_BC,e_CA; g) = (t,t,t; 0), s=(2t,2t,2t)",
+    "rule90_normal_form": "(e_AB,e_BC,e_CA; g) = (0,0,0; 2t), s=(2t,2t,2t)"
+  },
+  "caps": {
+    "calibration_t_max": 16,
+    "cut_integral_tensor_local_dim_max": 6,
+    "distance_triples": 6,
+    "four_party_local_dim": 2,
+    "normal_form_grid_e_per_g": 4,
+    "note": "bounded exact checks only; no bounded computation is used to prove asymptotic/unbounded claims.",
+    "quadrature_3d_n": 220,
+    "quadrature_n_max": 4000,
+    "triangle_extraction_B_max_size": 3,
+    "triangle_extraction_n_max": 8,
+    "tripod_grid_arms": 6
+  },
+  "convexity_obstruction": {
+    "caveat": "The source Lean scope statement mentions a convex Euclidean chart in a CAT(0) space with 'jointly convex diagonal prices'; the exact stronger meaning of that condition is not available in our excerpts. If it includes additional structure, our obstruction identifies what that structure must supply.",
+    "collinear_agreement": {
+      "W": "5",
+      "all_extensions_agree_at": "diameter=W=5",
+      "diam": "5"
+    },
+    "conclusion": "W is strictly intermediate between the smallest (diameter) and largest (conical-decomposition gauge) monotone convex homogeneous extensions of pair distances on the equilateral tripod leaves. Any reconstruction of Theorem 5.3 (flat law) must use additional spectral-system compatibility beyond joint convexity, homogeneity, translation invariance, monotonicity and pair values. This is a precise proof-gap / obstruction for Stage A.",
+    "equilateral_values": {
+      "W_exact": "3",
+      "centroid_distance_each": "(0+2/3*sqrt3)",
+      "diameter_exact": "2",
+      "ordering_exact": "2 < 3 < 2*sqrt(3) (squares: 4 < 9 < 12)",
+      "steiner_gauge_exact": "(0+2*sqrt3)",
+      "steiner_gauge_float": "3.464101615"
+    },
+    "theorem": "Let d be any nonnegative function on finite site configurations that agrees with pair distances d({u,v})=||u-v||, is translation invariant, positively homogeneous of degree 1, monotone under inclusion, and jointly convex. Then for the equilateral leaf triple (side 2): 2 = diam <= d <= G = 2*sqrt(3) = 3.4641..., while W = 3. Hence these axioms do not force W.",
+    "triangle_3_4_5_values": {
+      "W": "6",
+      "W_squared": "36",
+      "diam": "5",
+      "steiner_gt_W_proof": "12*sqrt(3) > 11 iff 432 > 121 (exact integer comparison)",
+      "steiner_squared": "(25+12*sqrt3)"
+    },
+    "two_witness_extensions": {
+      "conical_decomposition_gauge": "G(S)=inf{sum_k |u_k-v_k| : S = sum_k (2-point configs k)} = min_x sum_i |s_i-x| for 3 sites (Fermat point sum / Steiner tree length); explicitly convex and positively homogeneous; equilateral value 2*sqrt(3) > 3 = W.",
+      "diameter": "diam(S)=max_{i<j}|s_i-s_j|: convex (max of convex), homogeneous, translation invariant, monotone, pair value = distance; equilateral value 2 < 3 = W."
+    }
+  },
+  "cut_integral": {
+    "axiom_gap": "CVZ/Strassen spectral points are additive under direct sums and multiplicative under tensor products (sources/round3_sources.md). Prices H(T)=W(S)log2 F_S(T) need not be direct-sum additive, so the raw criterion is on the induced point F_S=2^{C_S/W}. The cut integral is monotone and tensor-additive and normalizes diagonals, but F_S fails direct-sum additivity on the explicit witness above; therefore the cut-integral heuristic does not produce a CVZ spectral point on general tensors and no theorem identifies it with the Euclidean price. This is the exact gap where the heuristic stops.",
+    "definition": "C_S(T) = (1/2) int_0^pi int_R log2 rank(flattening across hyperplane cut at (theta,t)) dt dtheta; for collinear integer-spaced sites this is sum_i gap_i * log2(prefix_rank_i).",
+    "diagonal_direct_sum_note": {
+      "F_additive_on_diagonals": "F(Delta_3(2))+F(Delta_3(4))=2+4=6=F(Delta_3(6)) (holds; failure needs general tensors)",
+      "direct_sum_prefix_ranks": [
+        6,
+        6
+      ],
+      "prices_direct_sum_additive": false,
+      "product_of_individual_two_to_C": 64,
+      "tensors": "Delta_3(2) + Delta_3(4) = Delta_3(6) (up to local basis relabeling)",
+      "two_to_C_direct_sum": 36
+    },
+    "diagonal_matches_mean_width": [
+      {
+        "W_collinear": "2",
+        "matches_W_log2_q": true,
+        "prefix_ranks": [
+          2,
+          2
+        ],
+        "q": 2,
+        "two_to_C": 4
+      },
+      {
+        "W_collinear": "2",
+        "matches_W_log2_q": true,
+        "prefix_ranks": [
+          3,
+          3
+        ],
+        "q": 3,
+        "two_to_C": 9
+      },
+      {
+        "W_collinear": "2",
+        "matches_W_log2_q": true,
+        "prefix_ranks": [
+          4,
+          4
+        ],
+        "q": 4,
+        "two_to_C": 16
+      },
+      {
+        "W_collinear": "2",
+        "matches_W_log2_q": true,
+        "prefix_ranks": [
+          5,
+          5
+        ],
+        "q": 5,
+        "two_to_C": 25
+      }
+    ],
+    "direct_sum_obstruction": {
+      "F_T_plus_F_Tp_squared": 32,
+      "F_T_plus_Tp_squared": 36,
+      "F_T_squared": 8,
+      "F_Tp_squared": 8,
+      "T_plus_Tp_ranks": [
+        6,
+        6
+      ],
+      "T_ranks": [
+        2,
+        4
+      ],
+      "Tp_ranks": [
+        4,
+        2
+      ],
+      "additive": false,
+      "two_to_C_T": 8,
+      "two_to_C_T_plus_Tp": 36,
+      "two_to_C_Tp": 8,
+      "witness": "F(T)=F(T')=2*sqrt(2) (squared 8), F(T+T')=6 (squared 36); additivity would require (4*sqrt(2))^2 = 32 != 36. Exact integers: 36 != 32."
+    },
+    "exact_representation": "For integer gaps, 2^C = prod_i rank_i^{gap_i} is an exact integer; equality of C values is exact integer equality.",
+    "induced_spectral_point_candidate": {
+      "definition": "F_S(T) = 2^(C_S(T)/W(S)); equivalently F_S^2 = 2^C for the collinear test geometry W=2.",
+      "fails_direct_sum_additivity": true,
+      "monotone_under_restriction": "yes, because each flattening rank is nonincreasing and log is increasing",
+      "multiplicative_under_tensor_products": "yes, because C is additive and W(S) is fixed",
+      "on_diagonal": "F_S(Delta_S(q)) = q (matches spectral-point normalization on diagonals)"
+    },
+    "source_note": "Related failure of a geometric-mean-of-cut-ranks heuristic is recorded in sources/lane4_findings.md F9; our exact witness (rank profiles (2,4) and (4,2) -> direct sum (6,6)) exhibits the mechanism with rational/integer arithmetic.",
+    "tensor_product_additivity_example": {
+      "T_ranks": [
+        2,
+        4
+      ],
+      "W_ranks": [
+        2,
+        1
+      ],
+      "additive": true,
+      "product_ranks": [
+        4,
+        4
+      ],
+      "two_to_C_T": 8,
+      "two_to_C_W": 2,
+      "two_to_C_product": 16
+    },
+    "wire_matches_distance_price": [
+      {
+        "matches_wire_price_log2_q1_plus_log2_q2": true,
+        "prefix_ranks": [
+          2,
+          2
+        ],
+        "q1": 2,
+        "q2": 2,
+        "two_to_C": 4
+      },
+      {
+        "matches_wire_price_log2_q1_plus_log2_q2": true,
+        "prefix_ranks": [
+          2,
+          3
+        ],
+        "q1": 2,
+        "q2": 3,
+        "two_to_C": 6
+      },
+      {
+        "matches_wire_price_log2_q1_plus_log2_q2": true,
+        "prefix_ranks": [
+          3,
+          4
+        ],
+        "q1": 3,
+        "q2": 4,
+        "two_to_C": 12
+      }
+    ]
+  },
+  "definitions_and_basic_theory": {
+    "checks": {
+      "affine_dim_cube_corners": 3,
+      "affine_dim_planar_embedded_in_R3": 2,
+      "collinear_equals_diameter": true,
+      "convexity_collinear": true,
+      "cube_8_points_W3_box_1x1x1_exact": "3",
+      "interior_point_no_change": true,
+      "monotone_segment_to_triangle": true,
+      "positive_homogeneity_2x": true,
+      "rectangle_half_perimeter": true,
+      "segment_equals_distance": true,
+      "singleton_zero": true,
+      "translation_invariance": true,
+      "wS": "4",
+      "wT": "10",
+      "wmid": "7"
+    },
+    "cube_box_formula": {
+      "derivation": "W_3 = 4 * avg_{S^2} h; h(u)=a max(u1,0)+b max(u2,0)+c max(u3,0); avg max(u_i,0) = (1/2)avg|u_i| = 1/4",
+      "exact_value": "6",
+      "sample": "1x2x3 -> 6",
+      "statement": "For the box corners of [0,a]x[0,b]x[0,c] in R^3 (d=3): W_3 = a+b+c exactly"
+    },
+    "definition": {
+      "W_gaussian": "W(S) = sqrt(2*pi) * E_{g in span(S-s0)} max_{s in S} <g,s>, g standard Gaussian",
+      "W_support_integral_d": "W_d(S) = Gamma((d+1)/2) * pi^((1-d)/2) * integral_{S^{d-1}} h_S(u) dsigma(u), d = dim span(S-s0)",
+      "diagonal_price": "H(Delta_S(q)) = W(S) * log2(q)  [source Theorem 1.1; rate forced by additivity+monotonicity]",
+      "planar_half_perimeter": "W_2(S) = (1/2) perimeter(conv S) (Cauchy)",
+      "segment": "W({u,v}) = ||u-v||",
+      "singleton": "W({u}) = 0",
+      "wire_cost": "binary wire between sites u,v costs ||u-v||"
+    },
+    "hypotheses": {
+      "convexity": "chart taken as a convex subset of Euclidean space; W is computed on conv(S)",
+      "dimension": "finite dimension for the exact chart theorems; infinite-dimensional real Hilbert extension unformalized in source Lean (docs/379)",
+      "field": "any field k for tensor prices (source Theorem 1.1); mean-width geometry over R^d",
+      "normalization": "finite point sets; W(S)=W(conv S); translation invariant; positive homogeneous W(tS)=tW(S), t>=0"
+    },
+    "values": {
+      "collinear_0_2_5_diameter": "5",
+      "rectangle_3_4": "7",
+      "segment_length3": "3",
+      "singleton": "0",
+      "triangle_3_4_5": "6",
+      "triangle_3_4_5_dilated2": "12",
+      "triangle_3_4_5_shifted": "6",
+      "triangle_with_inner_point": "6"
+    }
+  },
+  "evidence_conventions": {
+    "exact_arithmetic": "fractions.Fraction and exact Q(sqrt(3)) (Quad3)",
+    "field": "tensor amplitude checks over Q; geometry over R^d (finite-dimensional Euclidean)",
+    "numerical_evidence_label": "numerically supported only (quadrature; not a certificate)",
+    "source_conditionality": "Euclidean Theorem 1.1/1.2/5.3 and tripod contact are cited source statements; all our algebraic verifications are conditional on those axioms and labelled accordingly"
+  },
+  "four_party_rectangle": {
+    "W_ABCD_half_perimeter": "7",
+    "conclusion": "All three tensors have identical local entropies (local rank 2 everywhere) and identical site distances, yet Euclidean prices differ: 6, 10, 7. So no function of local entropies and site pairwise distances alone recovers the four-party Euclidean price; the label incidence geometry matters.",
+    "cut_profile_note": "Exact all-bipartition ranks are recorded; they also differ (e.g. AC|BD: Delta rank 2, EPR_ABxCD rank 4, EPR_ACxBD rank 1).",
+    "geometry": "rectangle 3x4: A(0,0),B(3,0),C(3,4),D(0,4); all distances rational",
+    "naive_pair_sum_extension_refuted": true,
+    "rows": [
+      {
+        "euclidean_price_exact": "7",
+        "local_entropies_bits_log2": "1 each (local rank 2)",
+        "local_ranks": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "partition_ranks": {
+          "012|3": 2,
+          "013|2": 2,
+          "01|23": 2,
+          "023|1": 2,
+          "02|13": 2,
+          "03|12": 2,
+          "0|123": 2
+        },
+        "tensor": "Delta_ABCD(2)"
+      },
+      {
+        "euclidean_price_exact": "6",
+        "local_entropies_bits_log2": "1 each (local rank 2)",
+        "local_ranks": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "partition_ranks": {
+          "012|3": 2,
+          "013|2": 2,
+          "01|23": 1,
+          "023|1": 2,
+          "02|13": 4,
+          "03|12": 4,
+          "0|123": 2
+        },
+        "tensor": "EPR_AB x EPR_CD"
+      },
+      {
+        "euclidean_price_exact": "10",
+        "local_entropies_bits_log2": "1 each (local rank 2)",
+        "local_ranks": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "partition_ranks": {
+          "012|3": 2,
+          "013|2": 2,
+          "01|23": 4,
+          "023|1": 2,
+          "02|13": 1,
+          "03|12": 4,
+          "0|123": 2
+        },
+        "tensor": "EPR_AC x EPR_BD"
+      }
+    ],
+    "site_distances": {
+      "AB": "3",
+      "AC": "5",
+      "BC": "4",
+      "BD": "5",
+      "CD": "3",
+      "DA": "4"
+    },
+    "symmetric_linear_pairwise_formula_refuted": {
+      "collinear_0_1_2_3": {
+        "W": "3",
+        "c": "3/10",
+        "sum_distances": "10"
+      },
+      "comparison_exact": "3/10 > (2-sqrt(2))/2 iff 5*sqrt(2) > 7 iff 50 > 49",
+      "conjecture": "W(S) = c * sum_{i<j} d_ij for four sites with a shape-independent universal c",
+      "refuted": true,
+      "unit_square": {
+        "W": "2",
+        "c": "(2-sqrt(2))/2",
+        "sum_distances": "4+2*sqrt(2)"
+      }
+    }
+  },
+  "incremental_copying_gap": {
+    "exact_example": {
+      "W_AB": "2",
+      "W_ABz": "2",
+      "mean_width_increment": "0",
+      "sites": "A=(-1,0), B=(1,0), z=(0,0) midpoint",
+      "z_flattening_rank_of_Delta_ABz_2": 2,
+      "z_flattening_rank_of_any_tensor_on_AB_embedded_trivially": 1
+    },
+    "no_free_copy_lemma": "For every tensor T with no nontrivial leg at z (z-leg dimension 1), the z-flattening rank of T is <=1. A local map at z (restriction) cannot increase flattening rank: rank(M_z X) <= rank(X). Hence Delta_{S union {z}}(q) with q>=2 has z-flattening rank q and cannot be a restriction of any tensor on S (even with local ancillas). In particular a zero mean-width increment (z inside conv S, increment 0) cannot be realized by a tensor-restriction construction from tensors supported on S; the simple pair-wire copy z<-p costs d(p,z) log2 q > 0.",
+    "residual_question": "Whether Proposition 5.2 refers to a property of the constructed spectral price assignment (via the unspecified F_S or a spectral-space operation) rather than a tensor restriction; source audit / paper reading needed.",
+    "source_statement": "Proposition 5.2 (incremental/copying bound): appending a copy at z costs at most (W(S union {z}) - W(S)) log2 q.",
+    "status": "proof/reconstruction gap: the exact tensor construction behind Proposition 5.2 is not reconstructed from the available source excerpts; the zero-increment interior case cannot be a monotonicity/restriction consequence."
+  },
+  "lane": "round16_euclidean_chart",
+  "normal_form_and_null_direction": {
+    "distance_triples_checked": [
+      [
+        "2",
+        "2",
+        "2"
+      ],
+      [
+        "3",
+        "4",
+        "5"
+      ],
+      [
+        "2",
+        "3",
+        "5"
+      ],
+      [
+        "6",
+        "8",
+        "10"
+      ],
+      [
+        "1/2",
+        "3/5",
+        "7/10"
+      ],
+      [
+        "1",
+        "2",
+        "3"
+      ]
+    ],
+    "euclidean_price_invariant_under_null_direction": true,
+    "grid_checks": 1536,
+    "identity": "sum_{i<j} e_ij d_ij + g (d_AB+d_BC+d_CA)/2 = sum_{i<j} d_ij (s_i+s_j-s_k)/2",
+    "mismatches": 0,
+    "null_direction": "(e_AB,e_BC,e_CA; g) -> (e_AB+u, e_BC+u, e_CA+u; g-2u)",
+    "null_direction_checks": 648,
+    "polynomial_degree": "linear in (e_AB,e_BC,e_CA,g); coefficient vectors match identically",
+    "s_i_invariant_under_null_direction": true
+  },
+  "numerical_support_quadrature": {
+    "all_cases_below_1e-3": true,
+    "all_cases_error_decreased": true,
+    "cube_1x1x1_spherical_quadrature": {
+      "abs_error": "1.020e-04",
+      "computed": "3.000101961",
+      "expected_exact": "3",
+      "tolerance": "2e-2 (coarse support check; exact value proved by moment algebra)",
+      "within_tolerance": true
+    },
+    "evidence_label": "numerically supported (quadrature is supporting only; exact identities are algebraic)",
+    "tolerance_sweep_cases": [
+      {
+        "abs_error_below_1e-3": true,
+        "abs_error_n2000": "3.084e-07",
+        "abs_error_n4000": "7.711e-08",
+        "case": "segment_0_3",
+        "error_decreased": true,
+        "expected_exact": "3",
+        "n2000": "3.000000308",
+        "n4000": "3.000000077"
+      },
+      {
+        "abs_error_below_1e-3": true,
+        "abs_error_n2000": "2.718e-07",
+        "abs_error_n4000": "6.970e-08",
+        "case": "triangle_0_0__3_0__0_4",
+        "error_decreased": true,
+        "expected_exact": "6",
+        "n2000": "6.000000272",
+        "n4000": "6.000000070"
+      },
+      {
+        "abs_error_below_1e-3": true,
+        "abs_error_n2000": "5.140e-07",
+        "abs_error_n4000": "1.285e-07",
+        "case": "collinear_0_2_5",
+        "error_decreased": true,
+        "expected_exact": "5",
+        "n2000": "5.000000514",
+        "n4000": "5.000000129"
+      },
+      {
+        "abs_error_below_1e-3": true,
+        "abs_error_n2000": "7.197e-07",
+        "abs_error_n4000": "1.799e-07",
+        "case": "rectangle_3x4",
+        "error_decreased": true,
+        "expected_exact": "7",
+        "n2000": "7.000000720",
+        "n4000": "7.000000180"
+      },
+      {
+        "abs_error_below_1e-3": true,
+        "abs_error_n2000": "3.427e-08",
+        "abs_error_n4000": "8.567e-09",
+        "case": "equilateral_side2",
+        "error_decreased": true,
+        "expected_exact": "3",
+        "n2000": "3.000000034",
+        "n4000": "3.000000009"
+      }
+    ]
+  },
+  "owner": "round16-euclidean-chart",
+  "provenance_sha256": {
+    "BRIEF.md": "6ee0077e227e526eba3e3e87f60f451af7ec231f709e88b515d03000f7bc4b5f",
+    "LANE_BOARD_ROUND16.md": "b7648ab73af5f08c8537990fd259787560397613329f1e41b2c95bc3e7f40ef3",
+    "ROUND16_BRIEF.md": "275398f48828ac84a62ff0148344c60368195f508213ab8607a32fdef562b5fc",
+    "experiments/geometry/notes.md": "ac983210c68f2a98d13128ae23f9f193d4fc1983f392c1275b667263ba409472",
+    "experiments/geometry/round2_notes.md": "facc360354bada68bb6edbdc234ab347cc8fbb671e2325a9bce5886184792861",
+    "sources.md": "38b9763cbda2d4e16c48ffd7c171ebf588769414a878ab5f65f1450b37dc54ec",
+    "sources/lane4_findings.md": "797c29659f13d98d6ae0a01974bca9cf9881f0c44a4bd9c7140d167ba2fef93b",
+    "sources/lane4_sources.md": "39ccae2602009827cdab2c59d2714f6336091e7925b5c9c88d76190ea6416924",
+    "sources/round3_sources.md": "54e6c103528b656471f2a240bc9c61f1ddc9e1ee4f38f4a120aa905a6961eb11"
+  },
+  "round": 16,
+  "shared_label_products": {
+    "mismatches": 0,
+    "pair_and_triple_weights_grid_checks": 256,
+    "pair_weight_example": {
+      "manual": "49",
+      "price": "49",
+      "weights": "e_AB=2,e_BC=3,e_CA=1,g=4"
+    },
+    "scope_note": "Exact for products of shared labels; a general multipartite tensor is not such a product (see W-state/GHZ note and notes.md).",
+    "statement": "Price of a product of shared labels = sum_l W(S_l) w_l; by linearity weights can be any reals (rational weights checked exactly).",
+    "where_proof_stops": {
+      "cut_integral": "The naive hyperplane cut-integral heuristic matches diagonal and wire prices but fails direct-sum additivity (explicit obstruction in cut_integral_section); no spectral point is constructed for arbitrary tensors.",
+      "hadamard": "Hadamard-type local transforms change classical cut profiles but not local ranks; Euclidean price is defined on the tensor's local-equivalence class only via the unspecified spectral point F_S, not from support/wire pictures.",
+      "higher_parties": "Tripartite stabilizer normal-form classification does not extend to four or more parties (source audit); only the product-of-shared-labels price formula is proved.",
+      "w_state": "GHZ and W both have local flattening rank 2 at every party (s=(1,1,1)) but exact tensor rank 2 vs 3; W is not a product of pair/triple diagonal labels, so the normal-form price formula does not apply to it from local ranks alone."
+    }
+  },
+  "triangle_extraction": {
+    "all_exact_equal": true,
+    "asymptotic_citation": "With B subset [n/3] 3-AP-free of size n^{1-o(1)}, q=n^{2-o(1)} and the wire cost (d_AB+d_BC+d_CA) log2 n gives rate (d_AB+d_BC+d_CA)/2 = W_2({A,B,C}). The 3-AP-free lower bound is a cited external theorem, not proved in this lane.",
+    "cases": [
+      {
+        "B": [
+          1
+        ],
+        "extraction_ratio_log": "0.500000",
+        "local_state_injective": true,
+        "n": 4,
+        "n_squared": 16,
+        "per_wire_dimension": 4,
+        "q_diagonal_size": 2,
+        "restricted_equals_delta_q": true,
+        "three_ap_free": true
+      },
+      {
+        "B": [
+          1
+        ],
+        "extraction_ratio_log": "0.682606",
+        "local_state_injective": true,
+        "n": 5,
+        "n_squared": 25,
+        "per_wire_dimension": 5,
+        "q_diagonal_size": 3,
+        "restricted_equals_delta_q": true,
+        "three_ap_free": true
+      },
+      {
+        "B": [
+          1
+        ],
+        "extraction_ratio_log": "0.773706",
+        "local_state_injective": true,
+        "n": 6,
+        "n_squared": 36,
+        "per_wire_dimension": 6,
+        "q_diagonal_size": 4,
+        "restricted_equals_delta_q": true,
+        "three_ap_free": true
+      },
+      {
+        "B": [
+          1,
+          2
+        ],
+        "extraction_ratio_log": "1.000000",
+        "local_state_injective": true,
+        "n": 6,
+        "n_squared": 36,
+        "per_wire_dimension": 6,
+        "q_diagonal_size": 6,
+        "restricted_equals_delta_q": true,
+        "three_ap_free": true
+      },
+      {
+        "B": [
+          1
+        ],
+        "extraction_ratio_log": "0.827087",
+        "local_state_injective": true,
+        "n": 7,
+        "n_squared": 49,
+        "per_wire_dimension": 7,
+        "q_diagonal_size": 5,
+        "restricted_equals_delta_q": true,
+        "three_ap_free": true
+      },
+      {
+        "B": [
+          1,
+          2
+        ],
+        "extraction_ratio_log": "1.068622",
+        "local_state_injective": true,
+        "n": 7,
+        "n_squared": 49,
+        "per_wire_dimension": 7,
+        "q_diagonal_size": 8,
+        "restricted_equals_delta_q": true,
+        "three_ap_free": true
+      },
+      {
+        "B": [
+          1
+        ],
+        "extraction_ratio_log": "0.861654",
+        "local_state_injective": true,
+        "n": 8,
+        "n_squared": 64,
+        "per_wire_dimension": 8,
+        "q_diagonal_size": 6,
+        "restricted_equals_delta_q": true,
+        "three_ap_free": true
+      },
+      {
+        "B": [
+          1,
+          2
+        ],
+        "extraction_ratio_log": "1.107309",
+        "local_state_injective": true,
+        "n": 8,
+        "n_squared": 64,
+        "per_wire_dimension": 8,
+        "q_diagonal_size": 10,
+        "restricted_equals_delta_q": true,
+        "three_ap_free": true
+      },
+      {
+        "B": [
+          1
+        ],
+        "extraction_ratio_log": "0.885622",
+        "local_state_injective": true,
+        "n": 9,
+        "n_squared": 81,
+        "per_wire_dimension": 9,
+        "q_diagonal_size": 7,
+        "restricted_equals_delta_q": true,
+        "three_ap_free": true
+      },
+      {
+        "B": [
+          1,
+          2
+        ],
+        "extraction_ratio_log": "1.130930",
+        "local_state_injective": true,
+        "n": 9,
+        "n_squared": 81,
+        "per_wire_dimension": 9,
+        "q_diagonal_size": 12,
+        "restricted_equals_delta_q": true,
+        "three_ap_free": true
+      },
+      {
+        "B": [
+          1,
+          2,
+          4
+        ],
+        "extraction_ratio_log": "1.167359",
+        "local_state_injective": true,
+        "n": 9,
+        "n_squared": 81,
+        "per_wire_dimension": 9,
+        "q_diagonal_size": 13,
+        "restricted_equals_delta_q": true,
+        "three_ap_free": true
+      },
+      {
+        "B": [
+          1
+        ],
+        "extraction_ratio_log": "0.903090",
+        "local_state_injective": true,
+        "n": 10,
+        "n_squared": 100,
+        "per_wire_dimension": 10,
+        "q_diagonal_size": 8,
+        "restricted_equals_delta_q": true,
+        "three_ap_free": true
+      },
+      {
+        "B": [
+          1,
+          2
+        ],
+        "extraction_ratio_log": "1.146128",
+        "local_state_injective": true,
+        "n": 10,
+        "n_squared": 100,
+        "per_wire_dimension": 10,
+        "q_diagonal_size": 14,
+        "restricted_equals_delta_q": true,
+        "three_ap_free": true
+      },
+      {
+        "B": [
+          1,
+          2,
+          4
+        ],
+        "extraction_ratio_log": "1.204120",
+        "local_state_injective": true,
+        "n": 10,
+        "n_squared": 100,
+        "per_wire_dimension": 10,
+        "q_diagonal_size": 16,
+        "restricted_equals_delta_q": true,
+        "three_ap_free": true
+      }
+    ],
+    "construction": "Three pair wires of dimension n on the triangle sites (A=(i,k), B=(i,j), C=(j,k)); local projections retain a in B 3-AP-free, i in range(n-2a) with states A=(i,i+2a), B=(i,i+a), C=(i+a,i+2a).",
+    "exact_claim": "For every tested (n,B): restricted tensor = Delta_{ABC}(q) with q = sum_{a in B} (n-2a), exactly (dictionary equality over Q) and local states injective.",
+    "example_rate": {
+      "B": [
+        1,
+        2
+      ],
+      "euclidean_W_half_perimeter": 3,
+      "n": 8,
+      "q": 10,
+      "rate_labelled": "numerically supported for finite n; asymptotic rate -> W uses a 3-AP-free B of size n^{1-o(1)} (Roth/Behrend, cited source)",
+      "rate_wire_cost_over_log_q": "5.418540",
+      "wire_cost_log": "6*log2(n) (perimeter 6 for equilateral side 2; general perimeter log2 n)"
+    }
+  },
+  "tripod_contact": {
+    "D_star_properties": {
+      "ge_sum_of_two_largest_arms": true,
+      "grid_checks": 216,
+      "homogeneous_degree_1": true,
+      "le_arm_sum": true,
+      "monotone_in_each_arm": true,
+      "symmetric": true
+    },
+    "conditionality_and_source_chain": {
+      "chain": [
+        "thm:sync assumes omega_F < 9/4 and concludes synchronization on an algebraically closed field",
+        "thm:motion: nonconstant moving family + disk comparisons forces exact rank >= n^{9/4}",
+        "sec:boundary: square matrix product at tripod tips has price 6 log n; rank-r decomposition from shared label rate D gives r >= n^{6/D}",
+        "sec:contact: homogeneous tripod with contact has D(1,1,1)=3-1/3=8/3",
+        "rank comparison contradicts omega_F < 9/4"
+      ],
+      "omega_parameterization": "For any monotone additive price with pair rate 2 and shared-triple rate D: rank r >= n^{6/D}, hence omega >= 6/D. Tripod principle gives D >= D_*(1,1,1)=8/3 and triangle extraction gives D <= 3, so 6/D in [2, 9/4]; equality 9/4 needs contact D=8/3.",
+      "pairwise_distances_do_not_select_D": "The Euclidean flat and the contact tripod share leaf distances 2 but give D=3 vs D=8/3; the metric tripod branch point at distance 1 from all tips and radial homogeneity are additional structure.",
+      "status": "conditional on the reported tripod contact; source lower bound unverified",
+      "unverified": "Unverified preprint claims: OpenAI nine-fourths lower bound omega_F >= 9/4 and exact contact 8/3 are preprint claims without independent verification; Lean formalizes only the division-free square exponent and not the pointwise ceil(n^{9/4}/2) bound (source audit)."
+    },
+    "definitions": {
+      "D_at_1_1_1": "8/3",
+      "D_star": "D_*(a1,a2,a3) = a1+a2+a3 - (1/a1+1/a2+1/a3)^(-1) (reciprocal term 0 if some a_i=0)",
+      "defect_euclidean_minus_contact": "1/3",
+      "euclidean_half_perimeter_same_leaves": "3",
+      "unit_arm_tripod": "arm lengths a_i=1; tip pairwise distances a_i+a_j = 2"
+    },
+    "general_D_parameterization": [
+      {
+        "D": "8/3",
+        "six_over_D": "9/4"
+      },
+      {
+        "D": "14/5",
+        "six_over_D": "15/7"
+      },
+      {
+        "D": "3",
+        "six_over_D": "2"
+      }
+    ],
+    "per_t": [
+      {
+        "normalized_gap": "1/4",
+        "raw_gap": "2/3",
+        "rule102_price": "6",
+        "rule102_shared_bit_lb": "9/4",
+        "rule90_price": "16/3",
+        "rule90_shared_bit_lb": "2",
+        "t": 1
+      },
+      {
+        "normalized_gap": "1/2",
+        "raw_gap": "4/3",
+        "rule102_price": "12",
+        "rule102_shared_bit_lb": "9/2",
+        "rule90_price": "32/3",
+        "rule90_shared_bit_lb": "4",
+        "t": 2
+      },
+      {
+        "normalized_gap": "3/4",
+        "raw_gap": "2",
+        "rule102_price": "18",
+        "rule102_shared_bit_lb": "27/4",
+        "rule90_price": "16",
+        "rule90_shared_bit_lb": "6",
+        "t": 3
+      },
+      {
+        "normalized_gap": "1",
+        "raw_gap": "8/3",
+        "rule102_price": "24",
+        "rule102_shared_bit_lb": "9",
+        "rule90_price": "64/3",
+        "rule90_shared_bit_lb": "8",
+        "t": 4
+      },
+      {
+        "normalized_gap": "5/4",
+        "raw_gap": "10/3",
+        "rule102_price": "30",
+        "rule102_shared_bit_lb": "45/4",
+        "rule90_price": "80/3",
+        "rule90_shared_bit_lb": "10",
+        "t": 5
+      },
+      {
+        "normalized_gap": "3/2",
+        "raw_gap": "4",
+        "rule102_price": "36",
+        "rule102_shared_bit_lb": "27/2",
+        "rule90_price": "32",
+        "rule90_shared_bit_lb": "12",
+        "t": 6
+      },
+      {
+        "normalized_gap": "7/4",
+        "raw_gap": "14/3",
+        "rule102_price": "42",
+        "rule102_shared_bit_lb": "63/4",
+        "rule90_price": "112/3",
+        "rule90_shared_bit_lb": "14",
+        "t": 7
+      },
+      {
+        "normalized_gap": "2",
+        "raw_gap": "16/3",
+        "rule102_price": "48",
+        "rule102_shared_bit_lb": "18",
+        "rule90_price": "128/3",
+        "rule90_shared_bit_lb": "16",
+        "t": 8
+      },
+      {
+        "normalized_gap": "9/4",
+        "raw_gap": "6",
+        "rule102_price": "54",
+        "rule102_shared_bit_lb": "81/4",
+        "rule90_price": "48",
+        "rule90_shared_bit_lb": "18",
+        "t": 9
+      },
+      {
+        "normalized_gap": "5/2",
+        "raw_gap": "20/3",
+        "rule102_price": "60",
+        "rule102_shared_bit_lb": "45/2",
+        "rule90_price": "160/3",
+        "rule90_shared_bit_lb": "20",
+        "t": 10
+      },
+      {
+        "normalized_gap": "11/4",
+        "raw_gap": "22/3",
+        "rule102_price": "66",
+        "rule102_shared_bit_lb": "99/4",
+        "rule90_price": "176/3",
+        "rule90_shared_bit_lb": "22",
+        "t": 11
+      },
+      {
+        "normalized_gap": "3",
+        "raw_gap": "8",
+        "rule102_price": "72",
+        "rule102_shared_bit_lb": "27",
+        "rule90_price": "64",
+        "rule90_shared_bit_lb": "24",
+        "t": 12
+      },
+      {
+        "normalized_gap": "13/4",
+        "raw_gap": "26/3",
+        "rule102_price": "78",
+        "rule102_shared_bit_lb": "117/4",
+        "rule90_price": "208/3",
+        "rule90_shared_bit_lb": "26",
+        "t": 13
+      },
+      {
+        "normalized_gap": "7/2",
+        "raw_gap": "28/3",
+        "rule102_price": "84",
+        "rule102_shared_bit_lb": "63/2",
+        "rule90_price": "224/3",
+        "rule90_shared_bit_lb": "28",
+        "t": 14
+      },
+      {
+        "normalized_gap": "15/4",
+        "raw_gap": "10",
+        "rule102_price": "90",
+        "rule102_shared_bit_lb": "135/4",
+        "rule90_price": "80",
+        "rule90_shared_bit_lb": "30",
+        "t": 15
+      },
+      {
+        "normalized_gap": "4",
+        "raw_gap": "32/3",
+        "rule102_price": "96",
+        "rule102_shared_bit_lb": "36",
+        "rule90_price": "256/3",
+        "rule90_shared_bit_lb": "32",
+        "t": 16
+      }
+    ],
+    "price_identity": {
+      "checks": 256,
+      "euclidean_p=2_c=3_blind_in_g": true,
+      "formula": "P_tripod = 2 sum e_ij + (8/3) g = s_A+s_B+s_C - g/3 (general: p sum e + c g = (p/2) s_sum + (c-3p/2) g)",
+      "mismatches": 0
+    }
+  }
+}

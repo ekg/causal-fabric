@@ -1,0 +1,38 @@
+{
+  "command": "python3 -m experiments.round16_euclidean_chart.run_all",
+  "lane": "round16_euclidean_chart",
+  "notes": "Round-16 Stage-A dedicated understanding lane A3: Euclidean chart reconstruction and exact verification, with explicit proof gaps and conditional-source labels.",
+  "owner": "round16-euclidean-chart",
+  "parameters": {
+    "calibration_t_max": 16,
+    "caps": {
+      "calibration_t_max": 16,
+      "cut_integral_tensor_local_dim_max": 6,
+      "distance_triples": 6,
+      "four_party_local_dim": 2,
+      "normal_form_grid_e_per_g": 4,
+      "note": "bounded exact checks only; no bounded computation is used to prove asymptotic/unbounded claims.",
+      "quadrature_3d_n": 220,
+      "quadrature_n_max": 4000,
+      "triangle_extraction_B_max_size": 3,
+      "triangle_extraction_n_max": 8,
+      "tripod_grid_arms": 6
+    },
+    "exact_arithmetic": "Fraction and Q(sqrt(3))",
+    "normal_form_grid_checks": 1536,
+    "triangle_extraction_n_max": 8
+  },
+  "results_bytes": 42644,
+  "results_file": "data/results.json",
+  "results_sha256": "2e4e6d74b357d8311b3969df6c4645428fb5222f4378bc412023b2e42c6ccb18",
+  "round": 16,
+  "source_sha256": {
+    "experiments/round16_euclidean_chart/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/round16_euclidean_chart/claims.tsv": "90e680be439b470f2c3e78d894dc4c526857674b0695a0c602f6fba37b1bb7a3",
+    "experiments/round16_euclidean_chart/core.py": "bd45b557904e6fec61b03ef1a659e8212bf765869b0fabd1e330fa3e449feebb",
+    "experiments/round16_euclidean_chart/notes.md": "c8dff4eaebd0d0219ba6931b9b3bef94de2a6bd1a11647b153e28c35aef9401d",
+    "experiments/round16_euclidean_chart/run_all.py": "f5b0bbb09d6b87df354ef9420a5fe2cacf9caa390675164a29fe0ba479e2c7a0",
+    "tests/test_round16_euclidean_chart.py": "dedd5570628bbfd581d3f01bcbb3dce56d5db3c6151567ae07bceff834028073"
+  },
+  "test_command": "python3 -m pytest -q tests/test_round16_euclidean_chart.py"
+}

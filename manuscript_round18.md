@@ -1,151 +1,980 @@
-# Round-18 manuscript: exact single-copy subrank, invisible algebraic structure, and cellular-spacetime separations
+# Irreducible tensor and cellular-spacetime structure invisible to complete bipartite information
+
+**Round-18 manuscript** · goal `my0rmxio-n1hkoc` · repository
+`causal-fabric` (commit series from `a660db8`, final integration state at
+`d34c40d` and subsequent audits). All finite arithmetic in the cited lanes is
+exact; machine-readable certificates are under `experiments/round18_*` and
+the integrated ledger `claims.tsv`. Proofs below are self-contained unless an
+external theorem is explicitly cited with version and theorem number.
 
 ## Abstract
 
-We report independently audited results from six Round-18 campaigns on
-tensor geometry and cellular spacetime information invisible to complete
-labeled bipartitions. We prove `Q(T_pauli)=2` over C/Q by several independent
-slice-compression/rank-one routes, re-prove `Q(M_2)=2` and verify its
-literature status, classify internal-algebra invariants for four-party
-group-basis tensors, establish exact bilateral-spectrum blindness and no-gos
-for natural monotones, and prove extensive cellular-spacetime cost
-separations for cyclic Rule-150 inverse pairs and nonlinear local processes
-within declared resource models. All proofs are paired with exact
-arithmetic certificates, adversarial audits and explicit open problems.
+We report the independently audited results of six Round-18 campaigns on
+whether the internal algebra and geometry of a multipartite tensor determine
+costs invisible to its complete labeled bipartite spectra. We prove that the
+Pauli-twisted copied-output tensor has exact single-copy subrank
+`Q(T_pauli) = 2` over `C/Q` (four independent slice/rank proofs, upgraded from
+the committed interval `[2,3]`), and re-prove and audit the exact value
+`Q(M_2) = 2` for the `2 x 2` matrix multiplication tensor, with
+`R(M_2) = border-rank(M_2) = 7`, `Q~(M_2) = 4`, and
+`R~(M_2) = 2^omega`. We delimit the coherent extraction frontier with exact
+witness thresholds `4,13,46,163,582,2076,7415,26483`, prove that the first
+five are impossible for `T_pauli` via a quadratic subrank bound
+`Q(b,a,c) <= (a+1)bc/(b+c)`, and explicitly refute a proposed general
+`Q(T_omega) <= N/2` proof while preserving its open status. We classify
+four-party group-basis tensors and their partial-transpose ranks, establish
+the orbit-closure/moment-polytope hierarchy `M(T)`, `Delta_T`, produce no-go
+theorems for natural spectral-point/monotone candidates, introduce exact
+additive non-multiplicative slice invariants (`maxrank`, `ncrank`) that
+separate a new matched all-cuts-flat pair, and prove extensive
+cellular-spacetime causal-resource separations for Rule-150 inverse pairs and
+for nonlinear deterministic and streaming-transducer processes, with
+independent audits and preserved open problems.
 
-## 1. The Pauli single-copy theorem
+---
 
-Let `T_pauli = sum_{a,b in F_2^2} (-1)^{a_1 b_2}|a,b,a+b,a+b>` on four
-parties of dimension 4. Its flattening profile is `[4,4,16,4,16,4,4]` and
-its slice space across `(0,1)|(2,3)` is rationally equivalent to
-`M_2(C)⊗I_2`: explicit integer matrices `Q_0,Q_1` satisfy
-`Q_0^T S_c Q_1 = 2(X_c⊗I_2)` with determinants ±4 (respectively an
-equivalent normal form `K W_i=T_i K` with `det K=4` and
-`P^{-1}M_aP=I_2⊗ρ_a`). The rank spectrum of the slice space is `{0,2,4}`;
-there is no rank-one or rank-three element and `det W=(a^2-b^2-c^2+d^2)^2`.
-For any `<3>_4<=T_pauli`, compression of the first two legs to dimension 3
-forces rank `3` maps and yields either a rank-one slice compression
-contradiction (via the 2x2 orthogonality lemma / rank-one-factor
-collinearity) or an exhaustive reduced `Q(i)` affine-coset contradiction
-(72 configurations, all-invertible singleton cosets) / GF(3) 1600-class
-rank-three compression no-go. Together with the coordinate box
-`<2>_4<=T_pauli` (`[0,1],[0,2],[0,3],[0,3]`) this proves `Q(T_pauli)=2`.
-The naive inference “each individual slice singular implies the span is
-singular” and literal raw-basis equality with `M_2⊗I_2` are recorded as
-refuted; the four independent proofs and the reconciliation audit agree.
-The proposed `Q(T_omega)<=N/2` proof for general even group order is not
-established (the forward reduction lemma is refuted by an exact
-`Mat_2⊗Mat_2` counterexample), and all conditional consequences are labelled
-accordingly.
+## 1. Setting and notation
 
-## 2. Exact `Q(M_2)=2`, rank seven and omega
+A `k`-party tensor is `T in V_1 (x) ... (x) V_k` over a declared field. The
+restriction preorder is `S <= T` iff `S = (A_1 (x) ... (x) A_k) T` with
+linear maps `A_i`; `<r>_k = sum_{j=1}^r e_j^{(x) k}`. The subrank is
+`Q(T) = max{r : <r>_k <= T}`, and the asymptotic subrank is
+`Q~(T) = lim_n Q(T^{(x) n})^{1/n}` (existence by Fekete/supermultiplicativity).
+A universal spectral point is a normalized, restriction-monotone,
+direct-sum-additive, tensor-multiplicative functional `phi`; the asymptotic
+spectrum `Delta(T)` is the image of universal spectral points and equals the
+interval `[Q~(T), R~(T)]` (Vrana-Zuiddam, Thm. 1.1). For a nonzero tensor,
+`rho_A(T) = Tr_{A^c}|T><T| / <T,T>` and `B(T)` denotes the complete labeled
+family `(Spec rho_A(T))_{empty != A proper}` including zeros and
+multiplicities. `M(T) = closure B(GL(V_1)x...xGL(V_k) . T)` and
+`Delta_T = pi(M(T))`, where `pi` retains the one-party spectra.
 
-For the 3-party 2x2 matrix multiplication tensor `M_2=T_2(C_3)` (local
-dims 4), the `A`-slice block identity `rank S(c)=2 rank([[c0,c2],[c1,c3]])`
-gives rank spectrum `{0,2,4}` and no rank-one slice; a rank-one
-factorization/two-cover contradiction rules out `<3>_3<=M_2`, while
-`<2>_3<=M_2` is explicit. Hence `Q(M_2)=2` over any field. This was
-independently audited and prior-art checked: CLVW20 Proposition 15 already
-implies it, so novelty is explicitly refuted; the KMZ20 geometric-rank bound
-gives `Q(M_2)<=Q_bar(M_2)=GR(M_2)=ceil(3m^2/4)=3`, and `Q=2<3=Q_bar`.
-`R(M_2)=R_bar(M_2)=7` over C/Q (exact Strassen 7-term identity and
-Landsberg/Alder-Strassen lower bound). Asymptotically `Q~(M_2)=4` and
-`R~(M_2)=2^omega`, hence a universal spectral point separates
-`Delta_4=<4>_3` from `M_2` iff `omega>2`; GP1-GP7 finite-metric price
-separation is equivalent via the committed 3-party realization theorem.
-Single-copy invariants already separate the pair unconditionally
-(`Q(Delta_4)=4>2=Q(M_2)`, `R(Delta_4)=4<7=R(M_2)`), while party padding and
-GP1-GP7 geometry do not decouple the spectral question from `omega>2`.
+**Field/arithmetic convention.** Integer/Fraction arithmetic is used for all
+tensor, Gram, charpoly, rank and box certificates; cyclotomic/Gaussian
+rationals are used only where stated (`Q(i)` for roots of unity/group
+algebras, `GF(2)/GF(3)` for code/rank-locus checks). Floats are exploratory
+only and never lane evidence. Every bounded search has a declared cap and
+certifies finite facts only.
 
-## 3. Coherent extraction and the quadratic subrank bound
+---
 
-For `T_trivial,T_pauli` tensor powers local dimension `N=4^n`, the least
-diagonal-subrank witness exceeding `(9/2^{4/3})^n` is
-`r_n=min{r: 16^n r^3>729^n}` = `4,13,46,163,582,2076,7415,26483`.
-At n=2, duplicate-output contraction gives `Q(T_pauli^⊗2)<=Q(M_4)<=12<13`,
-so target 13 is impossible for Pauli; `T_trivial^⊗2` remains in `[6,16]`.
-A self-contained quadratic bound
-`Q(b,a,c)<=((a+1)bc)/(b+c)` (with `Q(M_2)=2`, `Q(M_3)=6`, `Q(M_4)=9`)
-rules out all Pauli targets at n=1..5 (`<=2,9,35,135,527`; n=6 open
-`2079 vs 2076`) and T_trivial at n=1 (`D-1` obstruction); T_trivial n>=2
-remains open. Exact boxes `<2>_4`, `<6>_4`, `<4>_4<=T(G_3)`,
-`<16>_4<=T_trivial^⊗3`, `<12>_4<=T_pauli^⊗3` and exact non-tightness of
-`T(G_m)` are certified. The proposed `Q(T_omega)<=N/2` theorem and its
-finite-witness obstruction are open after audit; no coherent asymptotic
-advantage over the tri-colored rate is proved or refuted.
+## 2. Exact Pauli single-copy subrank `Q(T_pauli) = 2`
 
-## 4. Algebraic separation, moment polytopes and spectral no-gos
+### 2.1 Tensors and slice normal form
 
-For a finite abelian group `G` of order `d` and cocycle `alpha`, the 4-party
-tensor `T_{G,alpha}=sum alpha(a,b)|a,b,ab,(ab)^{-1}>` is balanced, concise,
-connected, with complete labelled profile `[d,d,d^2,d,d^2,d,d]`, rank =
-border rank = asymptotic rank `d^2`. For abelian `G`, the partial-transpose
-rank of `rho_01` is `d·d_alg^2` (`d_alg` the Wedderburn block size; e.g. 4
-vs16 for `C^4` vs `M_2`), giving 11 matched-profile non-LU/non-GL pairs;
-single-copy internal-algebra ranks differ (`4 vs7`, `8 vs14`, `16 vs28`),
-while all cut spectra, tensor rank and asymptotic rank coincide, so no
-matroid-algebra asymptotic restriction or spectral-point separation is
-obtained. The gauge-correct orbit-closure object `M(T)=closure B(GL·T)` and
-`Delta_T=pi(M(T))` satisfy: `M(T)=M(S)` iff all continuous orbit-suprema
-agree; `B` is only `G_U`-invariant; for n=3 `B < CVZ vector < M/Delta`
-(e.g. `Delta_4/M_2` has identical flat `[4,4,4]` and all CVZ quantum values
-4, while the p4 certificate lies in `Delta(Delta_4)` not `Delta(M_2)`,
-conditional on `arXiv:2503.22633v1` Theorem 1.4); the noncommutative cocycle
-family yields a conditional parallel separation invisible to `B`/CVZ.
-Slice-algebra, polynomial-identity (`s_2,s_4`), rank-product Hölder,
-evaluation-matroid, sheaf-incidence and duality candidates fail at least
-one spectral axiom or are non-monotone; `maxrank` and `ncrank` are
-restriction-monotone, normalized and additive but fail multiplicativity
-(`(1,1)->2`), and separate the new matched all-cuts-flat pair `T_sk`
-(`maxrank 2`) vs `S_prime` (`maxrank 3`) with identical reduced Gram
-charpolys. `Q~` and `R~` are explicitly not spectral points (rectangular
-factorization `M_2=<2,1,1>⊗<1,2,1>⊗<1,1,2>` with `Q~=1` factors and
-`Q~(M_2)=4`). No new universal spectral point or unconditional balanced
-price separator is constructed.
+Let `G = F_2^2 = {0,1,2,3}` with XOR addition and bit encoding
+`(a_1,a_2)=((a>>1)&1,a&1)`, and
+`omega(a,b) = (-1)^{a_1 b_2}`. Define
 
-## 5. Cellular-spacetime separations and exact bridges
+```
+T_trivial = sum_{a,b in G} |a,b,a+b,a+b>,
+T_pauli   = sum_{a,b in G} omega(a,b) |a,b,a+b,a+b>.
+```
 
-On the periodic ring `Z_n`, for `n>=4`, `3∤n`, `P_n=1+S+S^{-1}` is a unit
-in `GF(2)[S]/(S^n-1)` with `Q_n=P_n^{-1}=D_k(S^3)`,
-`supp(Q_n)={e:e mod 3 in {0,n mod 3}}`, `rho(P_n)=1`,
-`rho(Q_n)=floor((n-1)/2)`, `P_n!=Q_n` for `n>=5` (`P_4=Q_4`). The graph
-codes satisfy `C_{P_n}^\perp=C_{Q_n}`, so `lambda` equality is pointwise and
-the complete labeled boundary spectra `B(T_{P_n})=B(T_{Q_n})` agree (flat
-spectra, exact Gram/charpoly certificates, exhaustive n=5/7 cuts). For
-non-identity maps, exact intrinsic minima are `A_min=rho(P)`, one-layer
-radius `rho(P)`, `Omega_min=n(2rho(P)+1)` (identity `T_1` has empty
-presentation `A_min=Omega_min=0`), with dependency-cone lower bounds for all
-deterministic layered (linear or nonlinear) maps. Distinct pairs begin at
-`n>=5` where causal area, one-layer radius, range-capped depth and
-communication volume diverge (`1 vs floor((n-1)/2)` and
-`3n vs n(2floor((n-1)/2)+1)`). `round18_ca_nonlinear` adds a transducer
-memory theorem `q_min(p)=2^{max(0,b)-a}` for linear local rules (Rule-150
-pair: `4` vs `2^{2floor((n-1)/2)}`), exact nonlinear 3-state counterexamples
-(rules 1=NOR,127=NAND,128=AND,254=OR), `S_4=AGL(2,2)` affine collapse for
-2-block partitioned layers, and bounded closure/depth pins. `round18_ca_bridge`
-defines Model K and proves all-Boolean dependence-radius bounds
-`delta<=sum R_s`, `W_R_min=2N(delta+1)`, additive bridge formulas and the
-all-`m` Rule-150 `N=2^m` family (`D_1 1 vs N/2-1`, `W_R_min 4N vs N^2`).
-Audits refuted the general reversible-linear no-separation claim
-(`N=8` masks 131/109 give matched spectra and `D_1=1 vs3`,
-`W_R_min=32 vs64`) and narrowed the exact zero-gap statement to permutation
-shifts `S^s`; layout analysis records that the standard radius coordinate is
-layout-dependent, leaving cyclic-layout-minimized support radii
-(`1 vs floor((n-1)/3)`) and declared weighted/capped costs as the robust
-separation statements. No static-spectrum-to-causal-complexity bridge or
-geometric-price separator is claimed.
+Both have support `{(a,b,a+b,a+b)}` of size 16, `norm^2 = 16`, balanced
+singleton marginals `4 I_4`, and seven canonical flattening ranks
+`[4,4,16,4,16,4,4]` (mask order `1,3,5,7,9,11,13`). Define the four
+`4 x 4` slice matrices
 
-## 6. Proof and audit status
+```
+S_c = sum_{a+b=c} omega(a,b) e_a (x) e_b ,    T_pauli = sum_{c in G} S_c (x) e_c (x) e_c .
+```
 
-All claims carry field/ring declarations, quantifiers, assumptions, exact
-caps and statuses in `claims.tsv`; targeted independent audits are
-`round18_wave1_audit`, `round18_wave2_audit`, `round18_wave3_audit`,
-`round18_q2_audit`, `round18_mm_audit`, `round18_ca_bridge_audit`,
-`round18_coherent_audit`, and the standing heterodox lanes
-`round18_heterodox{,2,3}`. Refuted historical claims (e.g. the GF(4) OA
-bug, `Q(M_2)=2` novelty, the global reversible-linear no-separation claim,
-naive Pauli proof inferences, the coherent construction forward lemma) are
-preserved as refuted/qualified records together with their corrected
-statements. Open problems (exact coherent `Q~`, `omega>2`, `R~(U_3)>3`,
-exotic spectral points, general CA fibers, exact `F~` multiplicativity/
-additivity and source `P_E`) remain open; no priority is claimed.
+Then `L = span{S_c}` has dimension 4 and `S_c` are signed permutation
+matrices (`det S_c = +-1`). Define the explicit integer matrices
+
+```
+Q0 = [[1,0,0,1],[1,0,0,-1],[0,1,1,0],[0,1,-1,0]],       det Q0  = 4,
+Q1s= [[1,0,0,1],[1,0,0,-1],[0,1,1,0],[0,-1,1,0]],       det Q1s = -4,
+```
+
+and Pauli matrices `X_c` as `I_2, Z=diag(1,-1), X=[[0,1],[1,0]],
+ZX=[[0,1],[-1,0]] indexed by `c=0,1,2,3`. Exact integer multiplication gives
+for every `c`:
+
+```
+Q0^T S_c Q1s = 2 (X_c (x) I_2).                              (1)
+```
+
+The `X_c` form a basis of `M_2(C)`, so `L` is left-right equivalent to the
+four-dimensional subspace `M_2(C) (x) I_2` of `M_4(C)`.
+
+**Lemma 2.1 (slice-space normal form).** Let `A_0,A_1: C^4 -> C^3` have rank
+3. Then the compressed slice space is
+
+```
+span{A_0 S_c A_1^T : c in G} = {U (X (x) I_2) V : X in M_2(C)}
+```
+
+for rank-3 matrices `U in C^{3 x 4}`, `V in C^{4 x 3}`, and conversely every
+rank-3 pair `U,V` arises from rank-3 `A_0,A_1`.
+
+*Proof.* From (1), `S_c = 2 Q0^{-T} (X_c (x) I_2) Q1s^{-1}`. Set
+`U = A_0 Q0^{-T}` and `V = Q1s^{-1} A_1^T`; both have rank 3 because
+`A_0,A_1` have rank 3 and `Q0,Q1s` are invertible. Since `{X_c}` spans
+`M_2(C)` and `I_2` is fixed, the span is `{U (X (x) I_2) V}`. Conversely
+given rank-3 `U,V`, choose `A_0 = U Q0^T` and `A_1 = (Q1s V)^T`. QED
+
+Note that a literal equality with `M_2 (x) I_2` in the raw basis is false;
+the explicit `Q0,Q1s` left-right equivalence is essential (audit D-record in
+`round18_q2_audit`).
+
+### 2.2 Core obstruction lemmas
+
+**Lemma 2.2 (2x2 orthogonality).** If nonzero `b_1,b_2,b_3,d_1,d_2,d_3 in
+C^2` satisfy `b_p . d_q = 0` for all `p != q`, then all `b_p` lie in one
+line `L` and all `d_q` lie in `L^perp`; in particular `b_p . d_q = 0` for
+all `p,q`.
+
+*Proof.* `b_1 != 0` makes `b_1^perp` one-dimensional, so nonzero `d_2,d_3`
+are proportional. Then `b_2,b_3 in (d_2)^perp` is one-dimensional, so
+`b_2,b_3` are proportional; `b_1,b_2 in d_3^perp` puts all `b_p` in the same
+line `L`. Finally `d_1 in b_2^perp = L^perp` and `d_2,d_3 in L^perp`. QED
+
+**Lemma 2.3 (no rank-three diagonal compression).** There do not exist
+rank-3 maps `U in C^{3x4}`, `V in C^{4x3}` such that `U (X (x) I_2) V` is
+diagonal for every `X in M_2(C)`.
+
+*Proof.* Let `u_p` be the rows of `U` and `v_q` the columns of `V`, reshaped
+into `2 x 2` matrices `U_p`, `W_q` in `M_2(C)` using `C^4 = C^2 (x) C^2`.
+Then `(U (X (x) I_2) V)_{pq} = u_p (X (x) I_2) v_q = <X, U_p W_q^T>` for the
+nondegenerate trace pairing. Diagonalness for all `X` gives
+`U_p W_q^T = 0` for all `p != q` (`(2)`). Rank `3` of `U` gives linearly
+independent nonzero `U_p`; rank `3` of `V` gives linearly independent nonzero
+`W_q`. If `rank(U_p)=2`, `W_q=0` for `q != p`, impossible; hence
+`rank(U_p)=1`, and similarly `rank(W_q)=1`. Write `U_p = a_p b_p^T`,
+`W_q = c_q d_q^T` with all factors nonzero. Then `(2)` gives
+`(b_p . d_q) a_p c_q^T = 0`, so `b_p . d_q = 0` for `p != q`. Lemma 2.2
+places all `b_p` in one line `L`, so every `U_p = a_p b_p^T` lies in the
+2-dimensional subspace `{a b^T : a in C^2}` (fixed `b in L`), contradicting
+linear independence of `U_1,U_2,U_3`. QED
+
+### 2.3 Main theorem and proof
+
+**Theorem 2.4.** Over `C` (also `Q`), `Q(T_pauli) = 2`.
+
+*Lower bound.* In the coordinate box `A={0,1}`, `B={0,2}`, `C=D={0,3}` the
+inside support terms are exactly `(0,0,0,0)` (coefficient `+1`) and
+`(1,2,3,3)` (coefficient `omega(1,2)=(-1)^{0}=+1`). The four projections have
+size two and form a matching; coordinate selection restricts `T_pauli` to
+`<2>_4`. So `Q(T_pauli) >= 2`.
+
+*Upper bound.* Suppose `<3>_4 <= T_pauli`, with maps
+`A_0,A_1,A_2,A_3: C^4 -> C^3`. The singleton flattening rank of `<3>_4` is
+3; that of the image is at most `rank(A_i) <= 3`, hence every `A_i` has rank
+3. Define
+
+```
+x_c = A_0 S_c A_1^T in C^3 (x) C^3,   w_c = (A_2 e_c) (x) (A_3 e_c) in C^3 (x) C^3,
+```
+
+so that
+
+```
+sum_{c in G} x_c (x) w_c = sum_{p=1}^3 delta_p (x) delta_p,   delta_p=e_p (x) e_p.  (3)
+```
+
+Let `W = span{w_c : c in G}`. The right mode support of the right side is
+`D_3 = span{delta_1,delta_2,delta_3}` (dimension 3), and the left mode
+support is contained in `W`; equality of tensors puts `D_3 subseteq W`.
+There are four vectors `w_c`, so `dim W in {3,4}`.
+
+*Case dim W = 3.* Then `W=D_3`. A nonzero product vector `u (x) v` in
+`D_3` must have `u,v` proportional to the same `e_p` (cross terms vanish).
+Thus each non-zero `w_c` is a non-zero scalar multiple `gamma_c delta_{p(c)}`;
+the labels `p(c)` cover `{1,2,3}` because `W=D_3`. Among four indices and
+three labels some label `p*` occurs exactly once, at `c*` (explicitly verified
+over all 60 valid patterns). Comparing the `delta_{p*}` coefficient in (3)
+gives `x_{c*} = gamma_{c*}^{-1} delta_{p*}`, rank 1. But each `S_{c*}` is
+invertible (signed permutation matrix), and
+`x_{c*} = (A_0 S_{c*}) A_1^T`; Sylvester's rank inequality yields
+`rank(x_{c*}) >= rank(A_0 S_{c*}) + rank(A_1^T) - 4 = 3+3-4 = 2`,
+a contradiction.
+
+*Case dim W = 4.* Then the `w_c` are linearly independent. Expanding
+`delta_p = sum_c T_{p,c} w_c` and comparing coefficients of `w_c` in (3)
+gives `x_c = sum_p T_{p,c} delta_p in D_3` for every `c`; in fact
+`span{x_c}=D_3`. By Lemma 2.1 there are rank-3 `U,V` with
+`span{x_c} = {U (X (x) I_2) V : X in M_2(C)} subseteq D_3`, so
+`U (X (x) I_2) V` is diagonal for all `X`, contradicting Lemma 2.3.
+
+Both cases are impossible; hence `<3>_4 <= T_pauli` has no solution and
+`Q(T_pauli) <= 2`. Together with the lower bound, `Q(T_pauli)=2`. QED
+
+**Independent verification and audit.** Three further lanes prove the same
+value: `round18_q2_adv` (rank-one collinearity plus a 72-case exact `Q(i)`
+affine-coset enumeration), `round18_geometry_compression` (rank spectrum
+`{0,2,4}` plus a GF(3) 1600-class compression classification), and
+`round18_coherent_construction` (duplicate-output contraction to `M_2`).
+`round18_q2_audit` reconciles them and records 10 confirmed components, 4
+qualifications, 2 refuted overclaims (literal raw-basis equality and the
+naive "all individual slices singular implies singular span" inference), and
+3 open items. In particular the proposed compression sketch's normalization
+to `E_11 (x) I_2` requires a left-right equivalence, not conjugation (nilpotent
+`E_12` cannot be conjugated to `E_11`), and the standalone rank-one-spanning
+inference is false (`E_01,E_10,E_11` are rank-one and span the 3-dimensional
+top-left-zero space); the theorem is closed by Lemma 2.2/2.3 instead.
+
+**Consequences.** The committed lower bound `Q~(T_pauli) >= 9/2^{4/3}`
+satisfies `(9/2^{4/3})^3 = 729/16 > 27 = 3^3`, so `Q~(T_pauli)>3` and
+`2 = Q(T_pauli) < Q~(T_pauli)` is a strict single-copy/asymptotic gap.
+`Q(T_trivial)=2` is imported from committed `R17K4-08`; the exact coherent
+`Q~` of either tensor remains open in `[9/2^{4/3},4]`.
+
+---
+
+## 3. Exact `Q(M_2)=2`, rank seven, and the omega barrier
+
+Let `M_m = <m,m,m> = sum_{i,j,k=1}^m E_{ij} (x) E_{jk} (x) E_{ki}` be the
+matrix multiplication tensor (local dimension `m^2`). For `m=2`, `M_2` is
+locally bit-swap equivalent to the CVZ graph tensor `T_2(C_3)`; `K_4 =
+T_2(C_4)`; `M_2 (x) M_2 = M_4` under the Kronecker label map
+`((i_1,i_2),(j_1,j_2)) |-> (2i_1+i_2, 2j_1+j_2)`.
+
+### 3.1 Slice block identity and the two-cover argument
+
+**Lemma 3.1 (slice block identity).** Let `S_a` be the four `A`-slices of
+`M_2`. For coefficients `c=(c_0,c_1,c_2,c_3)`, after the row permutation
+`(0,2,1,3)`,
+
+```
+S(c) = blockdiag(N,N),     N = [[c_0,c_2],[c_1,c_3]] = I_2 (x) N,
+rank S(c) = 2 rank(N) in {0,2,4}.
+```
+
+In particular the four-dimensional slice space contains no rank-one matrix,
+so `R(M_2) >= 5` (a rank-4 decomposition would require a 4-dimensional
+slice space spanned by four rank-one matrices).
+
+*Proof.* Direct support check: the basis slice supports are
+`S_0:{(0,0),(1,2)}`, `S_1:{(2,0),(3,2)}`, `S_2:{(0,1),(1,3)}`,
+`S_3:{(2,1),(3,3)}`; row permutation `(0,2,1,3)` sends `S(c)` to
+`blockdiag(N,N)`. Rank identity is immediate; no nonzero rank-one element
+since every nonzero `N` has rank 1 or 2. If `M_2 = sum_{t=1}^4 a_t (x) b_t
+(x) c_t`, the `A`-slice space lies in `span{b_t c_t^T}` (dimension ≤4),
+which is spanned by rank-one matrices and would contain a nonzero rank-one
+element unless zero; contradiction. QED
+
+**Theorem 3.2.** Over any field, `Q(M_2)=2`.
+
+*Lower bound.* Coordinate subsets `S_1=[0,1]`, `S_2=[0,3]`, `S_3=[0,2]`
+select inside terms `(0,0,0)` and `(1,3,2)`, a size-2 matching; exact
+exhaustive `n=1` monomial search over 3375 box families gives maximum 2
+(16 maximizers).
+
+*Upper bound.* Suppose `<3>_3 <= M_2`, with rank-3 maps `A,B,C` and
+`(A (x) B (x) C) M_2 = sum_{p=1}^3 E_{pp}$ in the diagonal slice basis.
+Let `S subset M_4(C)` be the slice space. Target slices are
+`D=span{E_{11},E_{22},E_{33}}`, and `D subseteq B S C^T`. Since
+`I_3=E_{11}+E_{22}+E_{33} in D subseteq B S C^T` has rank 3, both `B` and
+`C` have rank 3. By Lemma 3.1, `S={P^{-1}(I_2 (x) N)}`; writing
+`B'=B P^{-1}` and `V=C^T`, choose `N_p in M_2(C)` with
+`B'(I_2 (x) N_p)V=E_{pp}` for `p=1,2,3`.
+
+If `rank N_p=2`, then `I_2 (x) N_p` is invertible and
+`(I_2 (x) N_p)(im V)` is 3-dimensional; for `B':C^4 -> C^3` with
+`ker B'=span{b}`, `rank B'|_U = dim U - dim(U cap span b) >= 3-1 = 2`,
+contradicting `rank E_{pp}=1`. Hence `rank N_p=1`; factor
+`N_p=u_p v_p^T` and put `A_p=B'(I_2 (x) u_p)` (3x2) and
+`C_p=(I_2 (x) v_p^T)V` (2x3), so `E_{pp}=A_p C_p`. Both factors are nonzero
+and Sylvester gives `1 >= rank A_p+rank C_p - 2`, so at least one of
+`rank A_p`, `rank C_p` is 1.
+
+At most one `p` has `rank A_p=1`: with `Q(u)=im(I_2 (x) u)`, equality
+`rank A_p=1` means `b in Q(u_p)` (a 2-plane); two such `p,q` force
+`b in Q(u_p) cap Q(u_q)`, which is zero for independent `u_p,u_q`, so
+`Q(u_p)=Q(u_q)` and `B'` maps this common 2-plane to a line; `A_p C_p=E_{pp}`
+and `A_q C_q=E_{qq}` force that line to be both `span e_p` and `span e_q`,
+contradiction. At most one `p` has `rank C_p=1`: with
+`K(v)=ker(I_2 (x) v^T)=C^2 (x) v^perp` (a 2-plane), `rank C_p=1` means
+`K(v_p) subseteq im V`; two such give a nonzero intersection of two 2-planes
+in the 3-space `im V`, but `K(v_p) cap K(v_q)=0` for independent `v_p,v_q`;
+hence `v_p,v_q` are dependent, so `C_p,C_q` are proportional and their row
+spaces are both `span e_p^T` and `span e_q^T`, contradiction. Thus at most two
+of the three indices `p=1,2,3` can be covered by the two rank-1 branches,
+contradiction. QED
+
+**Audit and literature.** `round18_mm_audit` (24 checks: 15 confirmed, 6
+qualified, 1 novelty refuted) independently verifies every step, finite-field
+corroboration (GF(2) 3375, GF(3) 64000, GF(5) reduced 48672 triples; none
+with rank-3 image), Strassen's 7-term decomposition, and `R(M_2)=Rbar(M_2)=7`
+over `C/Q` (Landsberg Thm. 4.1 / Alder-Strassen) plus `R(M_2)>=5` from
+Lemma 3.1. Novelty of `Q(M_2)=2` is refuted: it is implied by CLVW20
+Proposition 15 (arXiv:1809.08185v2); the KMZ20 geometric-rank theorem gives
+only `Q(M_2)<=Qbar(M_2)=GR(M_2)=ceil(3m^2/4)=3`. Hence
+`Q(M_2)=2 < 3 = Qbar(M_2)`.
+
+**Asymptotic endpoints and decoupling.** `Q~(M_2)=4` (Strassen/CVZ graph
+theorem) and `R~(M_2)=2^omega` (CVZ graph tensor definition/via
+`M_2^{(x)N}=M_{2^N}`). Thus `Delta(M_2)=[4,2^omega]`, `Delta(Delta_4)=[4,4]`,
+and a universal spectral point separates `Delta_4=<4>_3` from `M_2` iff
+`2^omega>4`, i.e. iff `omega>2`; via the committed 3-party realization
+theorem (`round17_realize`), GP1-GP7 finite-metric geometric-price
+separation is equivalent to `omega>2`. At the single-copy non-multiplicative
+level the pair already separates unconditionally:
+`Q(Delta_4)=4>2=Q(M_2)`, `R(Delta_4)=4<7=R(M_2)`, border rank `4<7`.
+Padding by `<1>` does not decouple the spectral question (identical padded
+flat profile `[4,4,4,1,4,4,4]`, spectral values preserved); classical GP1-GP7
+geometry remains equivalent to spectral points. No proof of `omega>2` is
+claimed.
+
+---
+
+## 4. Coherent extraction and the quadratic subrank bound
+
+### 4.1 Exact target thresholds
+
+Let `c = 2^{2 H_2(1/3)} = (729/16)^{1/3} = 9/2^{4/3}`. The least integer
+`r_n > c^n` is the least `r` with `16^n r^3 > 729^n`. Exact integer
+certificates give
+
+```
+(r_1,...,r_8) = (4,13,46,163,582,2076,7415,26483).
+```
+
+`Q~(T)>c` iff some `r_n` is attained by `Q(T^{(x) n})` (given the committed
+Kleinberg lower bound `Q~>=c`). Exact class-K values `4^n` equal `r_1=4` at
+`n=1` and exceed `r_n` for `n>=2`; they cannot obstruct any target.
+
+**Finite obstruction for `T_pauli`.** `round18_coherent_obstruction` proves
+`Q(T_pauli^{(x)2}) <= Q(M_4) <= 12 < 13`, target 13 impossible at `n=2`;
+`T_trivial^{(x)2}` remains in `[6,16]`.
+
+### 4.2 Quadratic exact-subrank theorem
+
+**Theorem 4.1 (CALG-1).** For every field `F` and positive integers `a,b,c`,
+`Q(b,a,c) <= (a+1)bc/(b+c)`. For square `r`, `Q_r <= r(r+1)/2`; for even `r`,
+`Q_r <= r(r+1)/2 - 1`.
+
+*Proof.* Let `n=Q(b,a,c)` with witness maps `X:F^n -> F^{b x a}`,
+`Y:F^n -> F^{a x c}`, `L:F^{b x c} -> F^n` satisfying
+`L(X(x)Y(y)) = (x_i y_i)`. Extend to `K=F(T)`, write
+`X_i=X(e_i)`, `Y_j=Y(e_j)`, and write output functionals as
+`M |-> tr(M Z_l)`. The identity is
+
+```
+tr(X_i Y_j Z_l) = 1{i=j=l}.                                  (4)
+```
+
+The `X_i`, `Y_j`, `Z_l` are each linearly independent: a relation among
+`X_i` tested against `Y_j,Z_l` isolates `c_j=0`; symmetrically.
+
+**Generic basis lemma.** There is a basis `v_1,...,v_a` of `B` (dual
+`w_1,...,w_a`) such that for every subset `I subset [a]` and coordinate form
+`eps_i` of `K^n`, the dimension `dim U_I` (`U_j` = span of the `b` entries of
+`X(x)v_j` as linear forms in `x`) and the membership `eps_i in U_I` depend
+only on `|I|` and `i`; analogously for the `c` entries of `w_jY(y)`.
+
+*Proof of lemma.* For each subset and augmentation, the ranks of the
+measurement matrix and augmented matrix are maximal-nonzero-minor conditions.
+Each corresponding polynomial in the basis entries (with denominators cleared
+for `V_j` by a power of `det`) is nonzero somewhere on `GL_a`, because some
+basis attains the maximal rank. The product of these finitely many nonzero
+polynomials with `det` is nonzero on the infinite field `K`; choosing a basis
+there attains all maxima simultaneously. Permuting the basis makes each
+`k`-subset equivalent, so for a fixed augmentation the attained ranks and
+membership depend only on `k`; `eps_i in U_I` iff augmented rank equals
+original rank. QED
+
+Define `t_i` = least `k` such that `eps_i in U_I` for `|I|=k` (independent of
+`I`), and `u_i` analogously from `V_I`. Injectivity of `X,Y` gives
+`1<=t_i,u_i<=a`.
+
+**Lemma A.** `sum_i 1/t_i <= b`, `sum_i 1/u_i <= c`.
+
+*Proof.* Put `d_k=dim U_I` and `m_k=#{i:t_i<=k}`. Fix a `(k+1)`-set `J`
+and quotient out the same `m_k` forms known to lie in every `U_{J\{p\}}`.
+The `k+1` images of `U_{J\{p\}}`, each of dimension `d_k-m_k`, span
+`U_J` (dimension `d_{k+1}-m_k`). Selecting a basis of the quotient from the
+union, each vector lies in `U_{J\{p\}}` for at least `k` choices of `p`
+(all except its source index); counting incidences yields
+`(k+1)(d_k-m_k) >= k(d_{k+1}-m_k)`, i.e.
+`m_k/(k(k+1)) <= d_k/k - d_{k+1}/(k+1)`. Summing with
+`1/t = 1/a + sum_{k=t}^{a-1}1/(k(k+1))` and `m_a=n` gives
+`sum_i 1/t_i <= n/a + d_1 <= d_1 <= b`. Symmetry gives the `u` bound. QED
+
+**Lemma B.** `t_i+u_i <= a+1` for every `i`.
+
+*Proof.* Take `I` of size `t_i-1` with `eps_i notin U_I`. Choose `x` with
+`x_i != 0` and `X(x)v_j=0` for `j in I` (a functional vanishing on the
+common kernel lies in the row span `U_I`). If `u_i > |I^c|`, choose `y`
+with `y_i != 0` and `w_jY(y)=0` for `j notin I`; then
+`X(x)Y(y)=sum_j (X(x)v_j)(w_jY(y))=0`, contradicting the `i`-th readout
+`x_i y_i != 0`. Thus `u_i <= a+1-t_i`. QED
+
+By Cauchy-Schwarz `sum_i t_i >= n^2/b` and `sum_i u_i >= n^2/c`; using
+Lemma B,
+
+```
+n^2(1/b+1/c) <= sum_i(t_i+u_i) <= n(a+1),
+```
+
+so `n <= (a+1)bc/(b+c)`. For `a=b=c=r`, `n<=r(r+1)/2`. If `r` is even and
+equality holds, AM-GM `1/t_i+1/u_i >= 4/(t_i+u_i) >= 4/(r+1)` and
+`sum(1/t_i+1/u_i)<=2r` force equality throughout: `t_i=u_i=(r+1)/2`, which is
+not an integer for even `r`. Hence `Q_r <= r(r+1)/2 -1` for even `r`. QED
+
+*Provenance/audit.* The statement appears in an unrefereed AI-generated
+Hexagon note `hexagon:2612.04515v1`; `round18_coherent_algebra` reproves it
+self-containedly; `round18_wave2_audit` confirms the argument modulo the
+standard Zariski generic-basis lemma and records the unrefereed-source
+caveat. Exact integer refinement certifies the strict-even values used below.
+
+### 4.3 Consequences and remaining open status
+
+Explicit matching witnesses for `M_r` (`r>=3`: cyclic derangement
+`pi(i)=1+(i mod (r-1))` on `{1,...,r-1}`, triples `(0,i,i),(i,0,i),
+(i,pi(i),0)`) combined with Theorem 4.1 give
+
+```
+Q(M_2)=2,  Q(M_3)=6,  Q(M_4)=9  exact;
+Q(M_8) in [21,35], Q(M_16) in [45,135], Q(M_32) in [93,527],
+Q(M_64) in [189,2079].
+```
+
+Duplicate-output contraction (apply the all-ones covector to party 3) gives
+`Q_4(T_pauli^{(x) n}) <= Q_3(S_n)`, where `S_n` is the twisted group-algebra
+structure tensor of `G_n`; exact Pauli matrices `I,X,Z,ZX` verify
+`C^{chi_n}[G_n] ~= M_{2^n}(C)` by induction, so
+`Q(T_pauli^{(x)n}) <= Q(M_{2^n}) <= 2^{n-1}(2^n+1)-1`. For `n=1..5` these
+upper bounds are `2,9,35,135,527`, strictly below the targets
+`4,13,46,163,582`; hence the first five Pauli targets are impossible. At
+`n=6` the upper bound is `2079` vs `target_6=2076` (open); for `n>=7` the
+bound exceeds the target. For `T_trivial`, the crossing-cut rank gives
+`Q(T_trivial^{(x)n}) <= 4^n-1`: target `n=1` is obstructed, while
+`n=2..5` remain open. Certified lower bounds from tensor products of `<2>_4`,
+`<6>_4` give `Q(T_trivial^{(x)2}) in [6,16]` and
+`Q(T_pauli^{(x)2}) in [6,12]` (with contraction bound `<=12`).
+Exact boxes `<2>_4`, `<6>_4`, `<4>_4<=T(G_3)` (rational character
+certificate at N=8), `<16>_4<=T_trivial^{(x)3}`,
+`<12>_4<=T_pauli^{(x)3}` are certified; `T(G_m)` is not tight in the CVZ
+sense for any `m>=1`.
+
+**Refuted/open proposed theorem.** The wave1 coherent-construction lane
+proposed Theorem 1 (forward duplicate-output reduction) and Theorem 2
+`Q(T_omega)<=N/2`. The independent `round18_coherent_audit` refuted the
+forward proof lemma `span{u_c}=D_r` by the exact `Mat_2 (x) Mat_2`
+counterexample `T_1=E_11,T_2=E_22,T_3=E_11`,
+`u_1=E_11+E_12,u_2=E_22,u_3=-E_12`: `sum T_c (x) u_c =
+E_11 (x) E_11 + E_22 (x) E_22` but `dim span{u_c}=3>2` and `u_1` is
+non-diagonal. The converse of Theorem 1 remains proved/certified; Theorem 2
+and all dependent upper bounds (`Q<=2^{2n-1}`, n=2 `[6,8]`, n<=6 witness
+obstruction, exact `Q(T(G_3))=4`) are OPEN/removed from promoted claims.
+All lane artifacts/manifest/notes were reconciled post-rejection.
+Unconditional status: `Q~` open in `[9/2^{4/3},4]`; no coherent advantage
+over the monomial rate is proved or refuted.
+
+---
+
+## 5. Algebraic separation, moment polytopes and spectral no-gos
+
+### 5.1 Four-party group-basis tensors
+
+For a finite group `G` of order `d>=2` and unit-modulus normalized 2-cocycle
+`alpha`, define
+
+```
+T_{G,alpha} = sum_{a,b in G} alpha(a,b) |a,b,ab,(ab)^{-1}>.
+```
+
+**Theorem 5.1 (universal flat profile; `round18_algebraic_sep`).**
+`T_{G,alpha}` is balanced, concise, connected, with support `d^2` and for
+every nontrivial cut `A` the reduced Gram is flat with rank and eigenvalue:
+
+| cut type | rank | nonzero eigenvalue |
+|---|---|---|
+| singleton | `d` | `1/d` |
+| `{0,1}|{2,3}` and complement | `d` | `1/d` |
+| `{0,2}|{1,3}` and `{0,3}|{1,2}` | `d^2` | `1/d^2` |
+| three-party cuts | `d` | `1/d` |
+
+*Proof.* All `d^2` amplitudes have modulus 1. For a singleton `{0}`, terms
+with fixed `a` give distinct `(b,ab,(ab)^{-1})` disjoint across `a`, so the
+reduced Gram is `d I_d`, normalized `I_d/d`. For `{0,1}|{2,3}`, row `(a,b)`
+has unique nonzero column `(ab,(ab)^{-1})` and each of `d` columns has `d`
+rows, giving rank `d`, flat `1/d`. For crossing `{0,2}|{1,3}`, row `(a,ab)`
+determines `b=a^{-1}(ab)` and column `(b,(ab)^{-1})`; the flattening is a
+weighted permutation matrix with unit moduli, so its Gram is a permutation of
+`I_{d^2}` (rank `d^2`, flat `1/d^2`); `{0,3}|{1,2}` is symmetric. Complement
+cuts have the same nonzero spectrum. All ranks exceed 1 for `d>=2`, giving
+connectedness; singleton rank equals local dimension, giving conciseness and
+balance. QED
+
+**Theorem 5.2 (exact rank/asymptotic rank; `round18_algebraic_sep`).** For
+every such tensor, `R = border-rank = R~ = d^2` over `C`. Support size gives
+the upper bound `d^2`; the crossing `{0,2}` flattening has rank `d^2` (and is
+a weighted permutation), giving lower bounds for rank/border/asymptotic rank.
+Tensor powers have support `d^{2n}` and crossing flattening a weighted
+permutation of rank `d^{2n}` by the same unique-reconstruction calculation;
+`R(T^{(x)n})=d^{2n}` and `R~=lim (d^{2n})^{1/n}=d^2`. Thus the 4-party
+group-basis family cannot give a rank or asymptotic-rank separation.
+
+**Twisted algebras and cocycles.** For normalized 2-cocycles the twisted group
+algebra `C^alpha[G]` has basis `u_g u_h = alpha(g,h)u_{gh}`; over `C` it is
+semisimple and Artin-Wedderburn decomposes as `sum_pi M_{d_pi}(C)` with
+`sum d_pi^2=|G|`. For finite abelian `G`, with
+`beta(a,b)=alpha(a,b) alpha(b,a)^{-1}` and `R=rad(beta)`,
+`C^alpha[G] ~= bigoplus_{|R| copies} M_{sqrt(|G|/|R|)}(C)`; a nondegenerate
+`beta` gives `M_{sqrt(|G|)}(C)`. Exact certificates verify all products for
+`C_4`, `F_2^2`, `F_2^3`, `D_4`, `Q_8`, `F_2^4`, `Z_3^2`: e.g. `C^4` for
+trivial `C_4`, `M_2(C)` for the Pauli cocycle `q=a_0 b_1` on `F_2^2`, `M_4`
+for the nondegenerate `F_2^4` cocycle, `M_3` for `Z_3^2`. For `F_2^r`,
+normalized `+-1` cocycles have exact counts/dimensions (`r=2`:16; `r=3`:1024;
+`r=4`:2^21 counted via rank-6 `beta` map, not enumerated). Over `U(1)`
+phases the 16 `+-1` cocycles on `F_2^2` collapse to two LU classes (8
+trivial, 8 Pauli); the 8 `+-1` sign-gauge classes are finer than LU.
+
+**Theorem 5.3 (partial-transpose rank; `round18_algebraic_sep`).** For finite
+abelian `G` of order `d` and any unit-modulus 2-cocycle,
+`rank(rho_{01}^{T_1}) = d^2/|R| = d * d_alg^2`, where `d_alg=sqrt(d/|R|)`.
+Each of the `d` blocks indexed by `r=b-a` is a character matrix of the
+nondegenerate alternating bicharacter on `G/R`, satisfying `K K^* =
+(d/|R|) I`; `d` blocks give rank `d(d/|R|)=d^2/|R|`. Exact full-matrix
+checks for `d<=8`, exact block ranks for `d=9,16` give e.g. PT ranks 4 for
+`T_trivial`, 16 for `T_pauli`, 32 for `F_2^3` `k=1`, 256 for `F_2^4` `k=2`,
+81 for nondegenerate `Z_3^2`, 20 for `D_4/Q_8`. Eleven matched-profile pairs
+with different PT ranks are non-LU, non-GL and single-copy
+restriction-incomparable by 1-uniform rigidity (balanced singleton rank
+`d`); e.g. `C_4` trivial (4) vs `F_2^2` Pauli (16), `F_2^3` trivial (8) vs
+`k=1` (32), `F_2^4` classes (16,64,256), `Z_3^2` (9 vs81). The Fourier
+support diagnostic is basis-dependent and not used as a GL invariant. No
+asymptotic restriction class separation or spectral/geometric separator is
+obtained.
+
+### 5.2 Gauge-correct moment polytope and orbit-supremum hierarchy
+
+Let `S_1` be the one-party reduced spectra map. `B(T)` is only `G_U`/LU
+invariant: exact witness `GHZ_3` has profile `(1/2,1/2)` at every party, while
+`D_2=(diag(1,sqrt2))^{(x)3} GHZ_3` has profile `{1/3,2/3}` and is
+`B`-matched to `W_3`. In contrast `M(T)=closure B(GL.T)` and
+`Delta_T=pi(M(T))` are `G_GL`-invariant; `M(T)` is nonempty compact;
+`Delta_T=pi(M(T))` for every `n`; for `n=3`, `pi` is a bijection; for `n>=4`
+`pi` is not injective on profile points (the product of two Bell pairs and
+`GHZ_4` have identical one-party `(1/2,1/2)` spectra but 2|2 ranks
+`[1,4,4]` vs `[2,2,2]`). On the compact profile space, distinct compact sets
+are separated by continuous functions, so
+
+```
+M(T)=M(S) <=> sup_{mu in M(T)} psi = sup_{mu in M(S)} psi  for all continuous psi.
+```
+
+`Delta_T` is a bounded rational convex polytope (cited theorem
+`arXiv:2503.22633v1` Thm 1.2), so equality of `Delta_T` is equivalent to
+equality of rational support functionals. Every CVZ lower quantum functional
+`E_theta` and singleton upper functional are orbit-suprema, hence
+`M`-determined. Restriction monotonicity `S<=T => M(S) subseteq M(T)` holds,
+strictness holds on an exact example (`S<=GHZ_3` with profile ranks
+`[1,2,2]` and party-0 rank1 marginals vs `GHZ_3`), while the converse fails
+(generic `GL`-orbits share Kronecker polytopes when `abc>a^2+b^2+c^2`).
+
+For `n=2`, `Delta_T` is the diagonal majorisation polytope of the squared
+Schmidt spectrum; `Delta_T=Delta_S` iff squared spectra agree iff `GL.T=GL.S`
+iff mutual restriction; rank is the only universal spectral point. For `n=3`,
+the strict hierarchy `B < CVZ vector < M/Delta` is witnessed by `D_2` vs
+`W_3` (uniform CVZ values `1` bit vs `log2 3-2/3`; separating support
+functional `w=-(1,1,1)` has supremum `-3/2` vs `-2`) and by the explicit
+rational regions `P1={(1/2,1/2,1/2)}`, `P2=conv(P1,(1,1/2,1/2))`, `P3=[1/2,1]^3`
+where all entropy-suprema equal 1 bit while `w=e_1` gives `1/2,1,1`.
+At tensor level, `Delta_4` and `M_2` have matched flat `[4,4,4]` and all CVZ
+quantum values 4; the exact 6-term rational squared-weight tensor with
+diagonal Grams `((1/2,1/2,0,0),(1/3,1/3,1/3,0),(1/4,1/4,1/4,1/4))` gives
+`p_4=(u_2|u_3|u_4) in Delta(Delta_4)`, while `p_4 notin Delta(M_2)` is cited
+`arXiv:2503.22633v1` Thm 1.4 (conditional, unrefereed preprint). Under
+`omega>2`, `M_2 <= Delta_4` fails etc. No unconditional spectral separator
+for a balanced matched-B pair is constructed.
+
+### 5.3 Slice algebras, operator/matroid invariants, and no-gos
+
+`round18_geometry_monotones` computes exact slice algebras for the primary
+slicing `(0,1)|(2,3)`. Corrected (after the GF(4) audit): `T_trivial`,
+`T_alt`, `<4>_4`, and `M_2`-like 3-party unit give `C^4` (dim4, centre4,
+PI1, degree1); `T_pauli`, `K_4`, and the true `OA_plus/OA_minus` give
+`Mat_4` (dim16, centre1, PI4; degrees 2,2,1,1; word spans
+`[4,16,16]` for T_pauli/K4 and `[16,16,16]` for OA±). `MM2(0,2|1)=M_2`;
+`T_x` is nonsemisimple (dim2, trace-form rank1, `A''` dim4). For
+`OA_plus/OA_minus` corrected GF(4) multiplication (`omega^2=omega+1`) gives
+profile `[4,16,16,4,16,4,4]`, PT rank 16, and `Mat_4` slice algebra; the
+pre-audit GF(4) bug (`1*1=3`, making OA_plus equal T_trivial) and its
+dependent claims are recorded as refuted historical verdicts and corrected.
+Polynomial identities: `s_2=0, s_4=0` on `T_trivial` (checked 16 and 256
+tuples), `s_2!=0, s_4=0` on `M_2` (`MM2(0,2|1)`, Amitsur-Levitzki minimal
+degree 4), `s_4(E01,E12,E23,E30)=diag(1,-1,1,-1)` in `Mat_4`. If
+`span(word length m)=A(T)` for some `m`, then the Kronecker-slice theorem gives
+`A(T^{(x)n})=A(T)^{(x)n}` for all `n`; exact hypotheses `m*=1` for
+`T_trivial,T_alt,<4>_4,OA_±` and `m*=2` for `T_pauli,K4`, with direct `n=2`
+checks. All candidate invariants (`dim A`, centre, PI-degree, commutator
+dimension, `nu`, PT rank, stabilizer dimensions, support size, max/min
+flattening rank, rank-product functionals) fail at least one of
+normalization/monotonicity/multiplicativity/additivity, so no new universal
+spectral point is obtained. `Q~` and `R~` themselves are not spectral points:
+the rectangular factorization
+`M_2=<2,1,1> (x) <1,2,1> (x) <1,1,2>` has one-leg factors `Q~=1,R~=2`
+while `Q~(M_2)=4` and `R(M_2)<=7<8` (exact Strassen 7-term identity).
+
+**`round18_operator_matroids`** introduces, for a slice space `W subset M_n`,
+`maxrank(W)=max{rank X: X in W}` and the non-commutative rank `ncrank(W)`
+(Fortin-Reutenauer/derksen-Makam shrinkable-subspace characterization
+`ncrank(W)=max_d rank(W{×d})/d`). Both are normalized, GL-invariant,
+restriction-monotone and additive, but not multiplicative: exact witnesses
+`W_row` (rank1 rows) and `W_col` (rank1 columns) have `maxrank=ncrank=1` and
+`W_row (x) W_col` has `maxrank=ncrank=2`. They are therefore not universal
+spectral points, yet `maxrank` separates the new exact matched all-cuts-flat
+pair `T_sk` and `S_prime` in `C^3(x)C^3(x)C^3`: both have singleton Grams
+`2I_3`, balanced, concise, connected, and identical reduced Gram
+characteristic polynomials on all masks (`(L-2)^3` singleton,
+`L^6(L-2)^3` pair, `L^26(L-6)` full), while `maxrank(T_sk)=2` (all slices
+skew-symmetric 3x3, determinant zero) and `maxrank(S_prime)=3` (witness
+`-(N1+N2+N3)` with determinant `-2`). Singleton ranks equal local dimension
+3 force any restriction between them to be GL-equivalence; maxrank is
+GL-invariant, so they are restriction-incomparable in both directions.
+`ncrank` equals 3 on both; `maxrank <= ncrank < 2 maxrank` holds, attaining
+`3/2` on the skew space via an explicit rank-6 `d=2` blow-up element. Exact
+no-gos: `minrank` is not monotone (1→2), rank-locus counts are not monotone
+(0→8 under a rank-1 projection), sheaf kernel incidence `iota` increases
+(0→2), and trace-orthogonal dual invariants are anti-monotone. No new
+universal spectral point or balanced geometric-price separator follows.
+
+`round18_geometry_compression` independently proves the Pauli slice normal
+form and rational Wedderburn compression (`P^{-1}M_aP=I_2 (x) rho_a`,
+`rank S(c)=2 rank N` structures), the rank spectrum `{0,2,4},` the rank-3
+compression no-go (GF(3) exhaustive classification of 1600 projective classes
+with zero `D_3`-type images; symbolic case proof over Q/C), exact GF(3/5/7)
+rank-locus distributions, evaluation-matroid contraction identities, minrank
+and orthogonal-complement duality, and the regularized invariant `nu` with
+`nu(A_trivial)=1`, `nu(A_pauli)=2`; both `A_trivial` and `A_pauli` are
+balanced (`4I_4`), corrected after heterodox2. Minrank fails normalization and
+restriction monotonicity, so no spectral point.
+
+---
+
+## 6. Cellular-spacetime separations and causal bridges
+
+### 6.1 Cyclic Rule-150 inverse pairs and exact intrinsic costs
+
+Let `R_n = GF(2)[S]/(S^n-1)` and `P_n = 1 + S + S^{-1}`.
+
+**Theorem 6.1 (`round18_ca_spacetime`).** For `n>=4`, `3` not dividing `n`,
+write `n=3k+r` (`r in {1,2}`). Then `P_n` is a unit in `R_n` with
+
+```
+P_n^{-1} = Q_n = D_k(S^3) = 1 + sum_{i=1}^k (S^{3i}+S^{-3i}),
+supp(Q_n) = {e in [0,n-1] : e mod 3 in {0, n mod 3}} (size 2k+1),
+rho(P_n)=1,  rho(Q_n)=floor((n-1)/2),
+P_n != Q_n for n>=5,  P_4=Q_4=1+S^3+S.
+```
+
+Here `rho(P)=max_{e in supp P} min(e,n-e)` is the circular support radius.
+
+*Proof.* `P_n D_k(S^3)` expands to `sum_{j=-(3k+1)}^{3k+1} S^j` because
+three-term blocks `{3i-1,3i,3i+1}` are disjoint. If `n=3k+1`, the exponent
+range is `[-n,n]`; modulo `n`, residue 0 occurs three times and every other
+residue twice, so the sum is `S^0=1` in characteristic 2. If `n=3k+2`, the
+range `[-(n-1),n-1]` has residue 0 once and all other residues twice, again
+`1`. Thus `D_k(S^3)=P_n^{-1}`. The support residues are the two residue
+classes `0` and `n (mod 3)` in `[0,n-1]` (disjoint since `3∤n`), giving
+`2k+1` terms and `rho(P_n)=1`. For `rho(Q_n)`, `min(e,n-e)<=floor(n/2)`, with
+the antipode `n/2` excluded when `n` is even because `n/2` is in the third
+residue class; conversely for `n` odd two consecutive residues `r,r+1`
+include a support residue at distance `r=(n-1)/2`, and for `n` even `m-1,m+1`
+are the other two residue classes, giving `m-1=floor((n-1)/2)`. If
+`P_n=P_n^{-1}`, then `P_n^2=1`, i.e. `1+S^2+S^{-2}=1`, so `S^4=1` in `R_n`,
+i.e. `n|4`; among `n>=4,3∤n` only `n=4`, where `Q_4=P_4`. QED
+
+**Theorem 6.2 (matched complete labeled boundary spectra).** For
+`n>=4,3∤n` let `T_{P_n}` be the graph tensor of `P_n` on a periodic ring
+(each party is one of `2n` input/output legs; support `{(x,P_n x)}`). Then
+`C_{P_n}^perp = C_{Q_n}` and, pointwise on every nonempty proper labeled leg
+subset `A`, `lambda_{P_n}(A)=lambda_{Q_n}(A)`; every reduced Gram is flat
+with `2^{lambda(A)}` nonzero eigenvalues `2^{-lambda(A)}`, hence
+`B(T_{P_n})=B(T_{Q_n})` exactly on all `2^{2n}-2` labeled cuts. For `n>=5`
+the tensors are distinct.
+
+*Proof.* For a binary linear code `C` and `A subset E`,
+`(proj_A C^perp)^perp = {v in F_2^A : (v,0) in C}`; dimension counting gives
+`lambda_{C^perp}(A)=lambda_C(A)`. The dual of the graph code `C_P` is
+`C_{(P^T)^{-1}}` because `u·x+v·Px=0` for all `x` iff `u=P^T v`; since
+`P_n,Q_n` are symmetric, `C_{P_n}^perp=C_{Q_n}`. For the equal-superposition
+tensor of a graph code on `n+n` legs, the flattening `M_A` has
+`M_A M_A^T = 2^{dim K_A} Q` for a block all-ones matrix `Q` satisfying
+`Q^2 = 2^{dim K_{A^c}}Q`; hence `(M_A M_A^T)^2 = 2^{n-lambda} M_A M_A^T`,
+rank `2^{lambda}`, nonzero eigenvalue `2^{n-lambda}`; normalizing by
+`2^n` gives flat spectrum `2^{-lambda}` of multiplicity `2^{lambda}` and
+zeros elsewhere. Thus `B` is determined by `lambda`, giving the equality.
+Distinctness follows from `P_n!=Q_n` for `n>=5` (a graph code determines its
+transfer matrix). QED
+
+**Theorem 6.3 (intrinsic causal costs; `n>=5` for distinct pairs).** For any
+deterministic layered presentation (linear or nonlinear, radius bounds
+`R_s`) computing `F_P(x)=Px`, `sum_s R_s >= rho(P)`, `max_s R_s * tau >=
+rho(P)`, `tau >= ceil(rho(P)/R0)` if every `R_s<=R0`, `max_s R_s >=
+ceil(rho(P)/tau0)` if `tau<=tau0`, and `Omega(C)=n sum_s(2R_s+1) >=
+n(2rho(P)+1)` for non-identity `P` or `tau>=1`. For non-identity `P`, the
+intrinsic minima are exactly `A_min(T_P)=rho(P)`, one-layer radius `rho(P)`,
+and `Omega_min(T_P)=n(2rho(P)+1)` (for identity `P=1`, the empty `tau=0`
+presentation has `A_min=Omega_min=0`). For the distinct matched pair
+`T_{P_n},T_{Q_n}` (`n>=5`), causal area `1 vs floor((n-1)/2)`, minimum
+one-layer radius `1 vs floor((n-1)/2)`, range-capped depth
+`D_R0(P_n)=1` vs `D_R0(Q_n) >= ceil(floor((n-1)/2)/R0)`, and communication
+volume `3n vs n(2floor((n-1)/2)+1)`; ratios diverge as `n` grows.
+
+*Proof.* By induction on layers, output `i` after layer `s` depends on inputs
+within circular radius `sum_{t<s}R_t`; if `sum_s R_s < rho(P)`, an input
+differing at maximal support distance `rho(P)` cannot affect the output
+contradicting the dependency definition. This proves the lower bounds and
+`max_s R_s*tau >= sum R_s`. Equality is attained by a single layer of radius
+`rho(P)` implementing the rule on the circular window (and `tau=0` for
+identity). The exact separation values follow by substituting `rho(P_n)=1`,
+`rho(Q_n)=floor((n-1)/2)` from Theorem 6.1. QED
+
+**Spectral blindness no-go.** If `F(T)=f(B(T))` for any function of the
+complete labeled boundary spectrum, then `F(T_{P_n})=F(T_{Q_n})` for all
+`n>=4,3∤n`; thus no `B`-based bound can certify causal area above `1` or below
+`floor((n-1)/2)` on the pair. Flattening entropies, cut-determined prices,
+CVZ functionals on additive tensors and fixed-order exact tensor-network bond
+exponents are all matched. This is a no-go for `B`-factorizable costs, not for
+the causal bridge `rho(P)` itself. Exact certificates: 38 `n` values in
+`[4,60]` for formulas; exhaustive `lambda` equality on all 1022 cuts at
+`n=5` and 16382 cuts at `n=7`; declared sampled cuts at `n=8..16`; 172 exact
+Gram/charpoly spot cuts; bounded additive radius-one BFS depths for 13
+declared `n` (e.g. `n=11:30`, `n=13:20`, `n=32:15`, `n=64:31`), with exact
+pinning at `n in {5,8,16,32,64}` where additive depth equals `rho(Q_n)`.
+
+### 6.2 Nonlinear, partitioned and transducer extensions (`round18_ca_nonlinear`)
+
+For arbitrary deterministic translation-invariant Boolean boundary maps `f`
+(linear or nonlinear), let `dep(f)=max_{j in D(f)} min(j,n-j)` be the
+dependency radius. The same causal-cone induction proves for every
+non-identity `f`:
+
+```
+sum_s R_s >= dep(f),  A(C) >= dep(f),  tau(C) >= ceil(dep(f)/R0),
+max_s R_s >= ceil(dep(f)/tau0),  Omega(C) >= n(2dep(f)+1),
+```
+
+with equality in intrinsic `A_min`, one-layer radius and `Omega_min` by a
+single radius-`dep(f)` layer; `dep(f o g)<=dep(f)+dep(g)`, and for the
+identity `tau=0` presentation `Omega=0`. Local single-leg bit-flip (X) gates
+preserve `B(T)` exactly on every labeled cut (left/right multiplication of
+flattenings by permutation matrices), and the Klein four input/output
+complement orbit preserves dependency sets and all `dep`-based intrinsic
+costs. Thus no single-leg X-gauge pair can separate causal costs.
+
+**Nonlinear streaming-transducer theorem.** For a GF(2)-linear local rule `p`
+with signed support interval `[a,b]` and a causal deterministic stream
+transducer with state set `Q`, transition/output and delay `d>=max(0,b)`
+realizing `p` on bi-infinite streams, `|Q|>=2^{d-a}`; the sliding-window
+transducer attains `|Q|=2^{d-a}`, so `q_min(p)=2^{max(0,b)-a}`. For the
+matched Rule-150 pair `q_min(P_n)=4` and
+`q_min(Q_n)=2^{2floor((n-1)/2)}` (exponential persistent-memory separation,
+e.g. `2^{62}` vs 4 at `n=64`). *Proof of lower bound:* for the `L=d-a`
+past-window states `w in {0,1}^L`, choose inputs equal to `w` on
+`{-L,...,-1}` and zero at nonnegative times; if two distinct windows gave
+the same state at time 0, take the rightmost differing window index; the
+offset-`a` output at time `p` depends on that bit (coefficient 1) and all
+other support offsets lie strictly to its right, so future inputs are equal
+and determinism forces equal output — contradiction. The sliding window
+attains the bound. Note `q_min` is rule-intrinsic (not ring-table state
+count), causal (not a function of `B`), and distinct from fixed-layout
+tensor-network bond dimension. For nonlinear rules the lower bound can fail:
+ECA rules `1,127,128,254` (NOR, NAND, AND, OR) have exact delay-1
+Myhill-Nerode state count 3 rather than `2^2=4`, while span-2 rules 45,150
+need 4.
+
+**Partitioned CA.** Every permutation of `{0,1}^2` is affine (all 24 checked;
+`S_4=AGL(2,2)`), so every 2-block partitioned layer and every composition is
+affine and cannot realize a non-affine boundary map; a `b`-block layer gives
+causal-cone bound `dep(f)<=sum_t(b_t-1)` and `Omega_P(C)=n sum_t b_t >=
+n(dep(f)+1)` for non-identity `f` or `tau>=1`. Exact bounded closure sizes
+of 2-block linear group for `n=4,6,8,10` are `48,360,3072,24480`; `P_8,Q_8,
+P_10,Q_10` lie outside the singleton-offset closure. Nonlinear radius-one
+depth for `Q_n` is pinned to the additive depth at `n=5,7,8,10` (2,6,3,5);
+at `n=11` the value remains open in `[10,30]`. Complete labeled spectra of
+all 256 radius-one ECA rules at `n=3,4` have 72 and 68 classes; four
+non-local-unitary nonlinear merges occur at `n=4`, and the matched power pair
+`T_{24^2},T_{66^2}` has delay-2 state counts 10 vs 8 (finite witness only).
+
+### 6.3 Model K, dependence radius and all-`m` bridge (`round18_ca_bridge`)
+
+Model K declares periodic ring `Z_N`, uniform Boolean CA layers with
+nonempty read-offset sets `O_s`, radii `R_s`, exact coordinates
+`tau,R,V,G,W_R,W_a,delta,X_A,p,M_stream`, and exact composition algebra
+(addition of `tau,V,G,W_R,W_a,X_A`; max for `R`; subadditive `delta,rho`).
+Every Boolean CA presentation (linear or nonlinear) satisfies
+`delta(Phi)<=sum_s R_s`, `W_R(C)>=2N(delta+tau)>=2N(delta+1)`, with
+`W_R_min(T_Phi)=2N(delta(Phi)+1)` attained by a single window layer for
+non-identity tensors. For additive ring CA with transfer polynomial `P`:
+`delta=rho(P)`, `W_R_min=0` for identity and `2N(rho(P)+1)` for `P!=1`,
+depth-conditioned `W_R_min(tau)=2N(rho(P)+tau)`, `tau*R>=rho(P)`, and (for
+full-window contiguous-arc presentations) `X_A=sum_s2R_s(R_s+1)`,
+`V*X_A>=2N rho(P)(rho(P)+1)`; `D_1` is the shortest word in the unit-radius
+multiplicative semigroup `S_N`, exactly computed for `N<=13`. On `N=2^m`,
+Rule 150 has order `d=N/2`, explicit inverse `P^{-1}=U+R_j`, `rho(P)=1`,
+`rho(P^{-1})=d-1`, identical complete labeled spectra for all `2^{2N}-2`
+cuts, and `D_1=1 vs d-1`, `W_R_min=4N vs N^2` (ratio `N/4 -> infinity`);
+certificate checks `m=3..7` with exhaustive all-cut equality at `N=8` and
+formula checks to `m=12`. Model K also gives a cut-determined no-go
+(estimator error `>=Delta_c/2`), an unlabeled/leg-permutation transport no-go
+with corrected regime `4*2^k<=N` and `P_60=I+S^{-1}` (earlier mislabeled
+`P_102`), a transducer/streaming state bridge `2^{M_stream(T)}`, and
+composition/repeated-execution closure. *Audit corrections:* the ca-bridge
+audit refuted the claim that general reversible-linear circulants have no
+separation: `N=8` Rule-150 masks 131/109 are involutive/non-permutation with
+matched spectra, `D_1=1 vs3` and `W_R_min=32 vs64` (N=5 masks 19/13 give
+`1 vs2`, `20 vs30`); the exact zero-gap statement is restricted to permutation
+shifts `S^s` (singleton fibers, `D_1=rho=min(s,N-s)`). Sparse read-offset
+sets violate the `X_A` formula (exact counterexamples `X_A=2 vs4`,
+`V X_A=16<32`; `20 vs24`, `160<192`), so that formula is scoped to
+full-window/class-W presentations. The `p` coordinate is explicitly the
+declared per-layer contiguous read-patch count (P1=1,P2=q,P3=1, corrected in
+results/claims), and the identity `tau=0` edge gives `Omega=0` (not `n`).
+Heterodox3/layout analysis records that the standard circular radius of `Q_n`
+is coordinate-dependent under cyclic relabelings (`n=5` conjugacy, `n=11`
+ordering flip); the layout-robust cyclic-support radius is
+`1 vs floor((n-1)/3)` with slope `1/3`, and no static-spectrum causal bridge
+is claimed.
+
+---
+
+## 7. Heterodox critique, audits, and scope
+
+`round18_heterodox` establishes that `B(T)` is only LU/G_U-invariant while
+restriction-monotone prices are GL-invariant, so any `B`-fiber meeting
+GL-inequivalent tensors refutes determination definitionally; the
+gauge-correct object is `M(T)`/entanglement polytope `Delta_T`. It shows the
+unconditional `D_2/U_2` separation is the classical GHZ/W dichotomy (Cayley
+hyperdeterminant 2 vs0; three-tangle `8/9` vs0), that `P_theta` is a rescaling
+of one CVZ point on star metrics (`H(T;x)=L log2 F_theta(iota_S T)`), and
+that abstract Minkowski-additive prices satisfying A1,A2,A5,TB+HL/A6 are
+rigid (`f=W_2`). It records that PT rank is LU-only (a spectator filter
+changes 4→16) and is used only on balanced pairs via 1-uniform rigidity.
+`round18_heterodox2/3` independently confirm `Q(T_pauli)=Q(M_2)=2`, resolve
+the literature conflict on `Q(M_2)` (CLVW20 Prop.15 vs secondary `Q=3`/`4`
+confusions), discover the GF(4) OA bug (fixed), and critique CA
+layout/definitional content. Independent wave audits: `round18_q2_audit`
+(10 checks, 14 claims: 10 confirmed/4 qualified/2 overclaims refuted/3 open),
+`round18_mm_audit` (24 checks, 15/6/1 novelty refuted), `round18_coherent_audit`
+(14 checks, 26 entries 16/8/1 refuted/1 open), `round18_ca_bridge_audit` (41
+checks, 23 claims 14/8/1 refuted), `round18_wave1_audit` (36 checks, 89
+claims 68/20/0/1), `round18_wave2_audit` (19 checks, 41 components
+24/14/3/0), `round18_wave3_audit` (17 checks, 65 entries 34/22/5/4), and
+`round18_heterodox{,2,3}`. Historical refuted/qualified verdicts are retained
+in audit lanes; target lanes were corrected post-audit (coherent construction
+Theorem 1/2 honesty, GF(4) OA values, CA identity/n>=5/n=4/layout and
+reversible counterexample). No priority, completed-theory, quantum/SR/physics
+or unsupported novelty claim is made.
+
+---
+
+## 8. Open problems
+
+1. Exact coherent `Q~(T_trivial)`, `Q~(T_pauli)` in `[9/2^{4/3},4]`,
+   equality/difference of the two, and whether coherent maps beat the
+   tri-colored/monomial rate. Exact `Q(T_pauli^{(x)n})` for `n>=6` and
+   `Q(T_trivial^{(x)n})` for `n>=2`; whether some finite target is attained.
+2. `omega>2`; exact `R~(U_3)>3`; exact `Q~` of `OA±`, twisted, `K_4`-adjacent
+   families; F~ multiplicity/additivity and spectral status outside `T_lq`;
+   exotic universal spectral points and whether `M(T)` determines all
+   universal spectral points/asymptotic restriction.
+3. General-N fiber rigidity and layout-invariant causal costs for cellular
+   automata; nonlinear matched-spectrum separations beyond finite caps; any
+   unconditional geometric-price separator for a balanced matched-B pair.
+4. Source Euclidean `P_E` value/ordinary-sum threshold (`d=2..24`);
+   higher-dimensional Conjecture F under weaker hypotheses; priority/novelty
+   of all constructions bounded to fetched sources.
+
+---
+
+## References
+
+1. M. Christandl, P. Vrana, J. Zuiddam, *Universal points in the asymptotic
+   spectrum of tensors*, arXiv:1709.07851v3 (26 May 2018), J. Amer. Math.
+   Soc. 36(1) (2023) 31–79, DOI 10.1090/jams/996.
+2. P. Vrana, J. Zuiddam, *The asymptotic spectrum of tensors is connected*
+   (arXiv:2611.34664v1, 2026; unrefereed preprint as recorded in lanes),
+   Theorems 1.1, 1.9, 6.7/6.8, Section 1.
+3. R. Kleinberg, *A nearly tight upper bound on tri-colored sum-free sets in
+   characteristic 2*, arXiv:1605.08416v1 (26 May 2016; only v1, unrefereed;
+   Definition 1/2, Theorem 1/2, Section 3).
+4. R. Kleinberg, N. Sawin, M. Speyer, *The growth rate of tri-colored
+   sum-free sets*, arXiv:1607.00047v3, Discrete Analysis 2018:12, DOI
+   10.19086/da.3734 (Theorems 1, 2, 13).
+5. K. Kopparty, S. Moshkovitz, J. Zuiddam, *Geometric rank of tensors and
+   subrank of matrix multiplication*, arXiv:2002.09472v3 / LIPIcs CCC 2020
+   Article 35, DOI 10.4230/LIPIcs.CCC.2020.35 (Theorems 1, 2, 3, 6, 12, 17).
+6. M. Christandl, F. Gesmundo, J. Zuiddam, *A gap in the subrank of tensors*,
+   arXiv:2212.01668v2 (definition/context, as recorded in lanes).
+7. J. M. Landsberg, *The border rank of the multiplication of 2x2 matrices is
+   seven*, J. Amer. Math. Soc. 19(2) (2006) 447–459; arXiv:math/0407224v3,
+   Theorem 4.1 and title theorem.
+8. V. Strassen, *The asymptotic spectrum of tensors and the exponent of matrix
+   multiplication*, FOCS 1986; *Relative bilinear complexity and matrix
+   multiplication*, J. reine angew. Math. 375/376 (1987) 406–443; *The
+   asymptotic spectrum of tensors*, J. reine angew. Math. 384 (1988) 102–152
+   (cited via CVZ/VZ records in lanes).
+9. P. Burgisser, M. Clausen, M. A. Shokrollahi, *Algebraic complexity theory*
+   (context for bilinear complexity).
+10. L. Piroli, J. I. Cirac, *Quantum cellular automata, tensor networks, and
+    area laws*, arXiv:2007.15371v3 / Phys. Rev. Lett. 125, 190402 (2020)
+    (background only; no quantum claim).
+11. J. A. Hernandez Serrano, P. Martin del Rey, *Reversible cellular automata
+    and Rule 150*, Appl. Math. Comput. (2019), DOI
+    10.1016/j.amc.2019.03.060 (Theorem 4, inverse transition dipolynomial; also
+    arXiv/repository version used by CA lanes).
+12. R. Derksen, V. Makam, *On non-commutative rank and tensor rank*, Linear
+    and Multilinear Algebra 66(6) (2018) 1069–1084, DOI
+    10.1080/03081087.2017.1337058, arXiv:1606.06701v1 (Definition 1.3,
+    Blow-up Lemma 1.8, Example 1.6, Proposition 1.11).
+13. G. Ivanyos, Y. Qiao, K. V. Subrahmanyam, *Constructive non-commutative
+    rank computation is in deterministic polynomial time*, ITCS 2017,
+    LIPIcs 67, 55:1–55:19, DOI 10.4230/LIPIcs.ITCS.2017.55,
+    arXiv:1512.03531v6 (Fortin-Reutenauer Theorem 1, c-shrunk subspace).
+14. A. M. Vershik, *Asymptotic approaches to the representation theory of
+    symmetric groups* / Rényi entropy background for moment-polytope
+    majorisation (as recorded in lane notes).
+15. V. Bhattiprolu, M. Ghosh, V. Guruswami, E. Lee, M. Tulsiani, *Approximate
+    hypergraph matching* / ALP references as recorded in committed
+    `round17_*` lanes (context only).
+16. M. Christandl, A. Lucia, P. Vrana, *Tensor flattening ranks and asymptotic
+    rank* (graph tensor/min-cut context, arXiv:1609.07476v2, Definition
+    1.1.1/Theorem 1.1.37; VC17 Theorem 1 as recorded in lanes).
+17. Y. N. Alman, H. Li, *Asymptotic rank of complete graph tensors* (CCC
+    2026; arXiv:2605.21738v2, Theorems 1.2/1.3, Table 1; recorded in lanes).
+18. M. Christandl et al., *Moment polytopes and asymptotic spectra*,
+    arXiv:2503.22633v1 (Theorem 1.4, 1.9, Example 4.4; unrefereed preprint,
+    conditional dependencies recorded).
+19. C. Hexagon (AI-generated note), `hexagon:2612.04515v1` (quadratic bound
+    statement; unrefereed, DNS fetch issue; self-contained reproof in
+    `round18_coherent_algebra`, not relied on as authority).
+20. A. Wigderson, J. Zuiddam, *Asymptotic spectra: theory, applications and
+    extensions*, Bull. Amer. Math. Soc. 63(2) (2026), DOI
+    10.1090/bull/1880, Theorem 4.22 (Strassen asymptotic subrank context).
+21. V. V. Williams et al., *Matrix multiplication exponent upper bound*,
+    arXiv:2404.xxxxx / VVWXZ24 as recorded in `round18_mm_connection`
+    (2.371552 upper bound, exact rational use only).
+
+*All theorem numbers, URLs, versions and quote hashes are recorded in the
+cited lane `notes.md`/`data/results.json` provenance blocks;
+
+## Appendix A. Exact certificate/audit map
+
+- `round18_q2_proof` (10/10 checks), `round18_q2_adv` (10/10),
+  `round18_q2_audit` (10/10; 14 claims): `Q(T_pauli)=2`.
+- `round18_mm_connection` (22/22), `round18_mm_audit` (24/24): `Q(M_2)=2`,
+  `R=Rbar=7`, `Q~=4`, `R~=2^omega`, novelty refuted.
+- `round18_coherent_obstruction` (10/10), `round18_coherent_algebra`
+  (audited), `round18_coherent_trivial_n2` (10/10),
+  `round18_coherent_construction` (10/10 post-audit),
+  `round18_coherent_audit` (14/14): targets, quadratic bound, boxes,
+  refuted forward lemma and open Theorem 2.
+- `round18_algebraic_sep` (11/11), `round18_gauge_reformulation` (20/20),
+  `round18_moment_spectral` (22/22): group-basis/algebra/moment results.
+- `round18_geometry_compression` (41/41), `round18_geometry_monotones`
+  (9/9 post-GF4 correction), `round18_spectral_frontier` (14/14),
+  `round18_operator_matroids` (8/8): corrected catalogues, no-gos,
+  `maxrank/ncrank`, matched `T_sk/S_prime` separation.
+- `round18_ca_spacetime` (10/10), `round18_ca_nonlinear` (13/13),
+  `round18_ca_bridge` (checks all pass; post-audit corrections): exact
+  causal-resource theorems and audit-repaired reversible/layout/hypothesis
+  statements.
+- `round18_heterodox{,2,3}` and `round18_wave1/2/3_audit`: preserved
+  confirmed/qualified/refuted/open ledgers and remediation record.

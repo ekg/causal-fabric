@@ -1,0 +1,52 @@
+{
+  "check_count": 10,
+  "claim_count": 14,
+  "command": "python3 -m experiments.round18_q2_audit.run_all",
+  "evidence_type": "independent exact rational/Q(i)/GF(p) recomputation of target certificates, symbolic polynomial rank identities, read-only committed-target snapshot/reconciliation, primitive source quotes with SHA-256, and component verdict ledger",
+  "lane": "round18_q2_audit",
+  "notes": "Independent Round-18 audit of the three committed proofs of Q(T_pauli)=2: slice compression + 2x2 orthogonality (q2_proof), rank-one collinearity + 72-case affine-coset enumeration (q2_adv), and rank-three compression no-go + GF(3) exhaustive classification (geometry_compression). All three conclusions, slice normal forms, rank spectrum {0,2,4}, lower-bound box, finite GF certificates and relation to committed Q(T_trivial)=2/[2,3] interval are confirmed; q2_adv's uncommitted-sibling statement is reconciled (targets now committed); two notation/citation qualifications and open Q~/char-2 questions are recorded.",
+  "notes_file": "notes.md",
+  "owner": "round18-q2-audit",
+  "parameters": {
+    "caps": {
+      "case_A_label_patterns_enumerated": 256,
+      "coset_configurations": 72,
+      "gf3_compression_classes": 1600,
+      "gf3_kernel_lines": 40,
+      "minor_constraint_fields": [
+        3,
+        5
+      ],
+      "note": "bounded exact checks certify finite facts only; symbolic target proofs audited manually in notes.md",
+      "orthogonality_F2_assignments": 729,
+      "orthogonality_F3_projective_assignments": 4096,
+      "rank_distribution_fields": [
+        3,
+        5,
+        7
+      ],
+      "rational_negative_control_tuples": 6561,
+      "support_partition_triples": 60
+    },
+    "exact_arithmetic": "Python int, fractions.Fraction, Q(i) pairs of Fractions, and GF(p) modular linear algebra; no floats, RNG, clock or sibling imports",
+    "field": "audited statements over C/Q; geometry_compression additionally over GF(p), p != 2; characteristic 2 remains open",
+    "no_floating_point": true,
+    "no_randomness": true,
+    "no_sibling_imports": true
+  },
+  "prefix": "R18Q2AUD-",
+  "results_bytes": 49339,
+  "results_file": "data/results.json",
+  "results_sha256": "3342f3d031d5dab2386ea11b22fdc302f392bbc8aa784b996e6c379cd9854363",
+  "round": 18,
+  "source_sha256": {
+    "experiments/round18_q2_audit/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/round18_q2_audit/claims.tsv": "dc241ab23de2d4f221db7986e8e3c50e03ca9aa5d18191ce73e7bc98d6d0f182",
+    "experiments/round18_q2_audit/core.py": "55158379e2e71ce8f7ecae2f60f5a5fbc5c94fff89a050e9691b59f2d9a58c86",
+    "experiments/round18_q2_audit/notes.md": "e5a889def81ce0676719e962e6c3037460ffd142093a61c586354f5604cbfe68",
+    "experiments/round18_q2_audit/run_all.py": "8beb1411844f8514b65358e5f1a8abfcfefdde541bb247bab44d184890380d6a",
+    "experiments/round18_q2_audit/sections.py": "14ab0696619e80d00d190a63b2cc4c5cb9a71b70509baa371381910a19fd003c",
+    "tests/test_round18_q2_audit.py": "0409f3e7c3f545316e658eeca1af46eba19a9bd6a3b5893c9f46692a6661a13d"
+  },
+  "test_command": "python3 -m pytest -q tests/test_round18_q2_audit.py"
+}

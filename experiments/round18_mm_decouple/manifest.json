@@ -1,0 +1,40 @@
+{
+  "check_count": 12,
+  "claim_count": 16,
+  "command": "python3 -m experiments.round18_mm_decouple.run_all",
+  "evidence_type": "exact Q rank/Gram/slice-space and Wedderburn linear-map certificates for finite group/cocycle, alternating/det_3, OA/twisted and graph tensors; exact rational moment-polytope p_4 certificate; cited primary theorems with versions/URLs/theorem numbers",
+  "lane": "round18_mm_decouple",
+  "notes": "Wedderburn reduction generalises the Delta_4/M_2 pair to every finite group/cocycle A_{G,alpha} vs Delta_d: matched flat profile [d,d,d], Q~=d, single-copy Q<=d-1/R>=d+1 and monotone maxrank/class-K blind, universal spectral separator iff omega>2 (no proof of omega>2). Alt_3=det_3 gives an omega-independent matched-spectrum decoupling template (Q~=3, R=R_bar=5, maxrank 2 vs 3, spectral invitation open in [3,5]). Orbit-supremum moment-polytope geometry decouples conditionally on VBCLNWZ25 Theorem 1.4; multiplicative spectral and GP1-GP7 do not. Resource operations/powers and unit padding do not decouple.",
+  "notes_file": "notes.md",
+  "owner": "round18-mm-decouple",
+  "parameters": {
+    "caps": {
+      "graph_vertices_max": 4,
+      "group_orders_max": 8,
+      "max_gram_side": 16,
+      "monomial_box_cap": 8000,
+      "note": "bounded exact computations certify finite facts only; heavy exhaustive graph-pair search and 5-vertex profiles were deliberately not run (timebox); asymptotic statements are symbolic proofs or explicitly cited theorems",
+      "small_graph_count": 4
+    },
+    "exact_arithmetic": "Python integers and fractions.Fraction; rational certificates; no floats, no RNG, no clock, no sibling imports",
+    "field": "Q for all finite tensor profiles, flatness, slice-space and Wedderburn certificates; asymptotic statements over C via cited theorems",
+    "no_floating_point": true,
+    "no_randomness": true,
+    "no_sibling_imports": true
+  },
+  "prefix": "R18MMD-",
+  "results_bytes": 70705,
+  "results_file": "data/results.json",
+  "results_sha256": "f14d7255a359b436dfff6686e7d6d54e072382ef5d44f6abce549b7be4f1b094",
+  "round": 18,
+  "source_sha256": {
+    "experiments/round18_mm_decouple/__init__.py": "57c35ed02294283b2dea5a23947a53a34f99b213f9f50a642bb8c8fbceb7b70a",
+    "experiments/round18_mm_decouple/claims.tsv": "5f3f82968854ff717fe9f157e45f9959ae35b0bee3eb96be84eb287861c0f917",
+    "experiments/round18_mm_decouple/core.py": "a902541141ecada1f1e35c464bbbc477e8c99bd00d6d84c5abab71afd1bba093",
+    "experiments/round18_mm_decouple/notes.md": "a9e535f407486059d63efcfa12c5c7edb964100a33b7cad9187ea6abc359ab16",
+    "experiments/round18_mm_decouple/run_all.py": "3908fe48c4b8dae9f6ee4cd6dfcc9fbc218988b92b53997af47ea6be0d1c50c7",
+    "experiments/round18_mm_decouple/sections.py": "a9c40c694c92302d35cd0213bfe8dbf92e7c4ed5a9dc38f165bd63dbbaf333a8",
+    "tests/test_round18_mm_decouple.py": "7e1f57ba31034e9debe92660c3a1ce2144694366badc80f487a75f8fb282a2b7"
+  },
+  "test_command": "python3 -m pytest -q tests/test_round18_mm_decouple.py"
+}

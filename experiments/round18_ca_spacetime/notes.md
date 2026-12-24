@@ -16,7 +16,7 @@ reproduced**, **numerically supported**, **conjectural**, **refuted**.
 Startup web search response ids: `my0rrwuu8istqy`, `my0rs0n5scrtxh`.
 Follow-up searches: `my0rsfgect3x5f`, `my0rwsni875jxe`, `my0rww7yuicaq9`.
 Primary source fetches: `my0rslyprs3506` (HSMR2019 PDF), `my0rx0vhuiak7n`
-(Piroli–Cirac–Sierra v3), `my0rs3jb7gpyy5` (Shi–Duan–Vidal v2),
+(Piroli–Cirac v3), `my0rs3jb7gpyy5` (Shi–Duan–Vidal v2),
 `my0rsi9tvygysn` (Wolfram NKS inverse-rule note), `my0rs3droq5ixb` (Piroli v3
 earlier response).
 
@@ -86,7 +86,7 @@ Machine-readable in `data/results.json["conventions"]`.
 | G2 | presentation `C=(n; R_0,...,R_{tau-1}; f_0,...,f_{tau-1})`, `tau >= 0` synchronous layers, each `f_s` a deterministic Boolean map on the circular interval `{i-R_s,...,i+R_s} mod n` applied translation-invariantly; `0 <= R_s <= floor(n/2)` |
 | G3 | `T(C) = sum_{x in {0,1}^n} |x>_{x_0..x_{n-1}} tensor |Phi_C(x)>_{y_0..y_{n-1}}`, amplitudes `1` over `Q`, `Phi_C = f_{tau-1} o ... o f_0`; `tau=0` is the identity map |
 | G4 | graph tensor `T_P` for `P in M_n(F_2)` is `T(C)` for `Phi(x)=Px`; graph code `C_P={(x,Px)}`; circulant `P` corresponds to a GF(2)-linear ring CA polynomial in `R_n=GF(2)[S]/(S^n-1)` |
-| G5 | exact integer costs: depth `tau`; max radius `R(C)=max_s R_s`; radius sum `Sigma(C)=sum_s R_s`; causal area `A(C)=R(C)*tau`; communication volume `Omega(C)=n*sum_s(2R_s+1)=n*(2Sigma+tau)`; spacetime volume `V(C)=n*tau`; peak interlayer memory `M_peak(C)=n` if `tau>=2` else `0`; cumulative interlayer storage `M_cum(C)=n*(tau-1)` |
+| G5 | exact integer costs: depth `tau`; max radius `R(C)=max_s R_s`; radius sum `Sigma(C)=sum_s R_s`; causal area `A(C)=R(C)*tau`; communication volume `Omega(C)=n*sum_s(2R_s+1)=n*(2Sigma+tau)`; spacetime volume `V(C)=n*tau`; peak interlayer memory `M_peak(C)=n` if `tau>=2` else `0`; cumulative interlayer storage `M_cum(C)=n*max(tau-1,0)` |
 | G6 | minima over declared deterministic presentations: `A_min(T)`, `Omega_min(T)`, one-layer minimum radius `min{R(C): tau(C)=1}`, `D_R0(T)=min{tau(C): R(C)<=R0}`; additive/nonlinear scope qualified per theorem |
 | G7 | boundary legs labeled `x_0..x_{n-1}, y_0..y_{n-1}`; dihedral cell relabeling and simultaneous cyclic shift transport presentations and costs; `B(T)` is the labeled family over all nonempty proper subsets, invariant under complement |
 
@@ -298,10 +298,10 @@ of radius `rho(P)` with local map
 `f(z_{-rho..rho}) = sum_e p_e z_e` (GF(2)-linear) computes `Phi(x)=Px` exactly
 and is a legitimate model-G presentation: depth `1`, radius `rho`, so
 `A = rho`, one-layer radius `rho`, and
-`Omega = n(2rho+1)`. For `P=1` (`rho=0`) the empty presentation gives `A=0`
+`Omega = n(2rho+1)` for non-identity P or tau>=1. For `P=1` (`rho=0`) the empty presentation gives `A=0`, `Omega=0<n`
 and identity; the formulas agree. `square`
 
-**Part B (extensive separation for the matched pair).** Let `n>=4`, `3∤n`,
+**Part B (extensive separation for the matched pair).** Let `n>=5`, `3∤n`,
 `P_n=1+S+S^{-1}`, `Q_n=P_n^{-1}`. By R18CA-02, `rho(P_n)=1` and
 `rho(Q_n)=floor((n-1)/2)`. By R18CA-03, `B(T_{P_n})=B(T_{Q_n})`. Applying
 Part A and R18CA-04:
@@ -529,7 +529,7 @@ Exact records are in `data/results.json["sources"]`.
   polynomial `x+1+x^{-1}`, invertibility `gcd(T(x),x^n-1)=1`. Caveat: full PDF
   exceeded fetch size; details verified from search/Wolfram snippets; no
   theorem number claimed; our identity is proved self-containedly.
-* **PIROLI2020** — L. Piroli, J. I. Cirac, G. Sierra, "Quantum Cellular
+* **PIROLI2020** — L. Piroli, J. I. Cirac, "Quantum Cellular
   Automata, Tensor Networks, and Area Laws", *Phys. Rev. Lett.* **125**, 190402
   (2020), DOI `10.1103/PhysRevLett.125.190402`, arXiv:2007.15371v3 (fetched
   abstract response `my0rx0vhuiak7n`). Background only: QCA as simple tensor

@@ -210,4 +210,4 @@ def test_caps_and_open_ledger():
     assert len(RESULTS["open_ledger"]) >= 6
     assert "OPEN" in RESULTS["ledger"]["coherent_advantage_status"]
     assert RESULTS["ledger"]["n1_exact_values"] == {"T_trivial": 2, "T_pauli": 2}
-    assert RESULTS["ledger"]["n2_brackets"] == {"T_trivial": [6, 8], "T_pauli": [6, 8]}
+    assert RESULTS["ledger"]["n2_brackets"] == {"T_trivial": [6, 16], "T_pauli": [6, 12]}

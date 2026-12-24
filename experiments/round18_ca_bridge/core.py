@@ -1137,6 +1137,20 @@ def build_reversible_bridge():
             "distinguishing_cut_witness": witness,
             "all_D_1_equal_rho": all(sh["D_1_exact"] == sh["rho"] for sh in shifts),
         }
+    # exact counterexample to the historical global no-separation claim
+    ce = {}
+    for n, mask in ((8, 131), (5, 19)):
+        inv = inverse_mask(mask, n)
+        ce[str(n)] = {
+            "mask": mask, "inverse_mask": inv,
+            "mask_is_permutation": mask.bit_count() == 1,
+            "inverse_mask_is_permutation": inv.bit_count() == 1 if inv is not None else None,
+            "rho_mask": rho(mask, n), "rho_inverse": rho(inv, n) if inv is not None else None,
+            "D1_mask": min_radius_depth(mask, n)[0],
+            "D1_inverse": min_radius_depth(inv, n)[0] if inv is not None else None,
+            "matched_spectra_sample": (lambda_profile(circ_rows(mask, n), n, profile_cuts(n)) ==
+                                       lambda_profile(circ_rows(inv, n), n, profile_cuts(n))) if inv is not None else None,
+        }
     return {
         "id": "R18CAB-08",
         "status": "proved",
@@ -1145,6 +1159,7 @@ def build_reversible_bridge():
         "hypotheses": sections.THEOREM_STATEMENTS["R18CAB-08"]["hypotheses"],
         "scope": sections.THEOREM_STATEMENTS["R18CAB-08"]["scope"],
         "tables": rows,
+        "general_invertible_counterexamples": ce,
         "failures": failures,
         "all_checks_pass": failures == 0,
     }
@@ -1248,7 +1263,7 @@ def build_partitioned_tradeoff():
             "P3_direct_window": {
                 "tau": 1, "R": delta, "arity_per_layer": min(n, 2 * delta + 1),
                 "V": n, "W_R": wire_R(n, [delta]), "W_a": wire_a(n, [min(n, 2 * delta + 1)]),
-                "p": patch_count_from_map(p1_map, n),
+                "p": 1,
                 "realises_same_tensor": bool(p3_ok),
             },
             "coordinate_wise_minima": {

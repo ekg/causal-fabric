@@ -114,13 +114,11 @@ def build_sources() -> dict:
         ],
         "novelty_scope": (
             "No priority over Strassen, CVZ, Kleinberg, Kleinberg-Sawin-Speyer or "
-            "the committed Round-17 lanes is claimed.  This lane contributes: the "
-            "exact duplicate-output subrank reduction (Theorem 1); the sharp "
-            "finite bound Q <= N/2 (Theorem 2) with exact consequences Q(T_pauli) "
-            "= 2 and Q(T^{x n}) <= 2^{2n-1}, ruling out all brief finite witness "
-            "targets at powers n <= 6; the exact rational certificate "
-            "Q(T(G_3)) = 4 = N/2 at N = 8; the exact non-tightness of T(G_m); and "
-            "the honest open ledger."
+            "the committed Round-17 lanes is claimed. Post-audit this lane retains: "
+            "the verified converse of the duplicate-output reduction, exact lower-bound "
+            "boxes and tensor-product certificates, non-tightness of T(G_m), and the "
+            "arithmetic threshold table. The forward reduction and Q<=N/2 are open; "
+            "Theorem-2-dependent brackets were removed."
         ),
     }
 
@@ -235,7 +233,7 @@ def build_all() -> dict:
     ok_n8 = n8["verification"]["equal_unit"] and n8["r"] == 4
     # upper bound N/2 = 4 from Theorem 2; box lower bound <4>_4 already certified
     _check(checks, "coherent_N8_certificate_Q_equals_4", ok_n8,
-           "exact rational <4>_4 <= T(G_3) at N=8; bound N/2=4 makes it exact")
+           "exact rational <4>_4 <= T(G_3) at N=8 (lower bound); equality Q=4 conditional on unproven Theorem 2")
 
     # ------------------------------------------------------------------
     # 5. Exact finite bound Q(T^{x n}) <= 2^{2n-1} and threshold table
@@ -256,7 +254,7 @@ def build_all() -> dict:
         if threshold[n - 1]["threshold_witness_r"] != target:
             ok_threshold = False
     _check(checks, "finite_witness_obstruction_thresholds", ok_threshold,
-           "exact integer inequalities: bound 2^{2n-1} below the 9/2^{4/3} threshold for n<=6, above-allowed only from n=7")
+           "conditional arithmetic table only (Theorem 2 open after audit): 2^{2n-1} below target for n<=6, above from n=7; not a promoted obstruction")
 
     # ------------------------------------------------------------------
     # 6. Tightness / non-tightness exact linear checks
@@ -291,12 +289,11 @@ def build_all() -> dict:
         "interval": "[9/2^{4/3}, 4] for Q~(T_trivial) and Q~(T_pauli); unchanged by this lane",
         "coherent_advantage_status": (
             "OPEN: no construction with Q(T^{x n})^{1/n} > 9/2^{4/3} was found. "
-            "Theorem 2 proves no diagonal-subrank witness exists at powers n<=6; "
-            "the bound first fails to exclude a witness at n=7 (threshold r=7415 "
-            "vs bound 8192)."
+            "Theorem 2 is unproven/audit-refuted; its n<=6 witness obstruction is conditional "
+            "and not promoted; only the separate n=2 Pauli target13 obstruction (<=12) is unconditional."
         ),
         "n1_exact_values": {"T_trivial": 2, "T_pauli": 2},
-        "n2_brackets": {"T_trivial": [6, 8], "T_pauli": [6, 8]},
+        "n2_brackets": {"T_trivial": [6, 16], "T_pauli": [6, 12]},
         "n3_lower_bounds": {"T_trivial": 16, "T_pauli": 12,
                             "note": "T(G_3) certificate squared gives <16>_4 <= T(G_6)=T_trivial^{x3}; box products give <12>_4 <= T_pauli^{x3}"},
     }
@@ -312,12 +309,12 @@ def build_all() -> dict:
     # 8. Open ledger and exploration note (honest negatives)
     # ------------------------------------------------------------------
     open_ledger = [
-        "Exact Q(T^{x n}) for n>=2: at n=2 only 6 <= Q <= 8 is proved for both tensors; whether Q(T^{x 2}) is 6, 7 or 8 is open.",
+        "Exact Q(T^{x n}) for n>=2: at n=2 only 6 <= Q(T_trivial^{x2}) <= 16 and 6 <= Q(T_pauli^{x2}) <= 12 are proved; exact values open.",
         "Existence of coherent restrictions <7>_4 or <8>_4 into T_trivial^{x 2} or T_pauli^{x 2} (N=16) is open.",
-        "Growth of Q(T(G_m)) for m>=4 is open; exact values proved here: Q(T(G_1))=1, Q(T(G_3))=4 (new); for T(G_2)=T_trivial and T(G_4)=T_trivial^{x 2} only Q(T(G_2))=2 and 6<=Q(T(G_4))<=8 are proved.",
+        "Growth of Q(T(G_m)) for m>=4 is open; proved here: Q(T(G_1))=1, T(G_3)>=4 (Q(T(G_3))=4 conditional on Theorem 2); for T(G_2)=T_trivial and T(G_4)=T_trivial^{x2} only Q(T(G_2))=2 and Q(T(G_4))>=6 are proved.",
         "Asymptotic subrank Q~(T_trivial), Q~(T_pauli) inside [9/2^{4/3},4] and equality/inquality: open; no coherent advantage over the monomial rate is proved or refuted here.",
         "Whether Q(T_pauli^{x n}) differs from Q(T_trivial^{x n}) for any n>=2: open.",
-        "Generalization of the N/2 bound and equality-case classification (pairs partitioning G) to sharper constants: open.",
+        "Theorem 1 forward statement and Theorem 2 Q<=N/2: open after audit counterexample/refuted proof; exact Q(T(G_3)) open; sharper constants open.",
         "Exotic universal spectral points (ALP26 context of committed lanes) have no explicit values here; no separator claimed.",
         "Priority/novelty: no prior statement of the duplicate-output bound Q <= N/2 was found in the recorded searches; no priority is claimed.",
     ]

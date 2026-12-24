@@ -66,7 +66,7 @@ SOURCES = [
     },
     {
         "key": "PIROLI2020",
-        "authors": "L. Piroli, J. I. Cirac, G. Sierra",
+        "authors": "L. Piroli, J. I. Cirac",
         "title": "Quantum Cellular Automata, Tensor Networks, and Area Laws",
         "venue": "Physical Review Letters 125, 190402 (2020)",
         "doi": "10.1103/PhysRevLett.125.190402",
@@ -186,7 +186,7 @@ def conventions_section() -> dict:
                 "A(C)=R(C)*tau; communication volume Omega(C)=n*sum_s(2R_s+1) "
                 "= n*(2*Sigma(C)+tau); spacetime volume V(C)=n*tau; peak "
                 "interlayer memory M_peak(C)= n if tau>=2 else 0; cumulative "
-                "interlayer storage M_cum(C)=n*(tau-1)"
+                "interlayer storage M_cum(C)=n*max(tau-1,0)"
             ),
             "G6_minima": (
                 "A_min(T)=min_C A(C); Omega_min(T)=min_C Omega(C); one-layer "
@@ -328,7 +328,7 @@ def theorems_section() -> dict:
                 "sum_s R_s >= rho(P), max_s R_s * tau >= rho(P), "
                 "tau >= ceil(rho(P)/R0) if every R_s <= R0, "
                 "max_s R_s >= ceil(rho(P)/tau0) if tau <= tau0, and "
-                "Omega(C)=n*sum_s(2R_s+1) >= n*(2*rho(P)+1)."
+                "Omega(C)=n*sum_s(2R_s+1) >= n*(2*rho(P)+1) for P!=1 or tau>=1; for the identity P=1 the empty tau=0 presentation has Omega=0<n."
             ),
             "proof_ref": "notes.md sec.4",
             "all_n": True,

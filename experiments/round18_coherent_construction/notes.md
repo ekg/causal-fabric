@@ -53,7 +53,7 @@ the whole duplicate-output family `T_omega = sum_{a,b in G} omega(a,b)
    `P M_j Q^T = E_jj` on `G` (`|G| = N`), with `P,Q` of full row rank `r`,
    pairwise disjoint nonempty classes `C_1,...,C_r` partitioning a subset of
    `G`, and `M_j[a,b] = mu_j(a+b) omega(a,b)`.
-2. **Theorem 2 (sharp finite bound, proved).** For every finite abelian group
+2. **PROPOSED Theorem 2 (Q<=N/2) — OPEN after audit; proof lemma refuted.** For every finite abelian group
    of even order `N` and every `omega: G x G -> Q\{0}` (entries nonzero),
    `Q(T_omega) <= N/2`. Hence for both twisted tensors at tensor power `n`
    (`N = 4^n`):
@@ -168,9 +168,9 @@ singleton classes `C_j = {c_j}`, `mu_j(c_j) = 1/coefficient_j`).
 
 ---
 
-## 3. Theorem 2 — sharp finite bound `Q(T_omega) <= N/2` (proved)
+## 3. Proposed Theorem 2 — `Q(T_omega) <= N/2` (OPEN; proof refuted by audit)
 
-**Theorem 2.** Let `G` be a finite abelian group of even order `N` and
+**PROPOSED Theorem 2 (OPEN; proof invalid after audit).** Let `G` be a finite abelian group of even order `N` and
 `omega: G x G -> Q\{0}`. Then `Q(T_omega) <= N/2`.
 
 *Proof.* Assume `<r>_4 <= T_omega` and use Theorem 1.
@@ -194,12 +194,12 @@ singleton classes `C_j = {c_j}`, `mu_j(c_j) = 1/coefficient_j`).
 
 | quantity | exact status |
 |---|---|
-| `Q(T_trivial)`, `Q(T_pauli)` (`n=1`, `N=4`) | `= 2` exactly (`<=2` by Theorem 2; certified `<2>_4` box `[0,1],[0,2],[0,3],[0,3]`) |
+| `Q(T_trivial)`, `Q(T_pauli)` (`n=1`, `N=4`) | `Q(T_trivial)=2` imported R17K4-08; `Q(T_pauli)=2` proved by the independent q2 lanes/audit; certified `<2>_4` box |
 | `Q(T_trivial^{x n})`, `Q(T_pauli^{x n})` | `<= 4^n/2 = 2^{2n-1}` for all `n >= 1` |
-| `n=2` (`N=16`) | `6 <= Q <= 8` for both (certified `<6>_4` box; Theorem 2 upper `8`) |
+| `n=2` (`N=16`) | `6 <= Q(T_trivial^{x2}) <= 16` and `6 <= Q(T_pauli^{x2}) <= 12` (box lower6; upper via separate obstruction/GR lane; Theorem 2 upper8 not promoted) |
 | `n=3` (`N=64`) | `16 <= Q(T_trivial^{x3}) <= 32`, `12 <= Q(T_pauli^{x3}) <= 32` |
 | `Q(T(G_3))` (`N=8`, `T(G_1)^{x3}`) | `= 4` exactly (Section 4) |
-| `Q(T(G_1))` (`N=2`) | `= 1` exactly (`<=1` from Theorem 2; nonzero term `<1>_4`) |
+| `Q(T(G_1))` (`N=2`) | `= 1` (certified nonzero equality / profile argument) |
 
 **Pauli twist.** Theorem 2 holds for any nonzero `omega`, including all
 `±1` cocycles; the values `Q(T_pauli)=2`, `Q(T_pauli^{x2}) in [6,8]`,
@@ -207,14 +207,14 @@ singleton classes `C_j = {c_j}`, `mu_j(c_j) = 1/coefficient_j`).
 between the two twists is proved at any `n`.
 
 **Asymptotic weakness (honest).** `(4^n/2)^{1/n} = 4/2^{1/n} -> 4`, so
-Theorem 2 does **not** improve the asymptotic upper endpoint `4`.
+The proposed Theorem 2 would not improve the asymptotic upper endpoint `4`; its proof was refuted by audit (R18COHAUD-07/08).
 
 ---
 
 ## 4. Exact coherent certificate at N=8: `Q(T(G_3)) = 4` (proved)
 
 `T(G_3) = T(G_1)^{x3}` is `T_omega` on `G = F_2^3` (`N=8`, trivial cocycle),
-dims `(8,8,8,8)`. Theorem 2 gives `Q(T(G_3)) <= 8/2 = 4`. We exhibit an
+dims `(8,8,8,8)`. Theorem 2 would give `Q(T(G_3)) <= 8/2 = 4`, but Theorem 2 is unproven after audit; unconditional upper is 8. We exhibit an
 exact rational restriction `<4>_4 <= T(G_3)`, hence `Q(T(G_3)) = 4`.
 
 Data (all exact `Q`):
@@ -236,7 +236,7 @@ zero). This is verified in `core.n8_character_certificate` /
 `results.json coherent_N8_certificate.verification`.
 
 **Consequences.**
-- Shows the `N/2` bound of Theorem 2 is attained at `N=8` (and at `N=2,4` by
+- Would show the proposed `N/2` bound is attained at `N=8` if Theorem 2 held (and at `N=2,4` by
   `Q(T(G_1))=1`, `Q(T_trivial)=2`).
 - By the tensor-product lemma (Section 5), two copies give
   `<16>_4 <= T(G_3)(x)T(G_3) = T(G_6) = T_trivial^{x3}`; combining with the
@@ -340,7 +340,7 @@ unchanged as an open interval.
 
 ### 6.3 Open ledger (honest negatives)
 
-1. Exact `Q(T^{x2})` in `[6,8]` for `T_trivial^{x2}` and `T_pauli^{x2}`:
+1. Exact `Q(T_trivial^{x2})` in `[6,16]` and `Q(T_pauli^{x2})` in `[6,12]`:
    open (neither `6`, `7` nor `8` is decided).
 2. Existence of coherent restrictions `<7>_4` or `<8>_4` into
    `T_trivial^{x2}` or `T_pauli^{x2}` (`N=16`): open.
@@ -350,7 +350,7 @@ unchanged as an open interval.
    `Q(T(G_4)) in [6,8]`.
 4. Whether coherent (non-monomial) extraction beats the monomial rate
    `9/2^{4/3}` asymptotically (the campaign target): open. No construction
-   and no asymptotic no-go is proved; Theorem 2 only rules out witnesses at
+   and no asymptotic no-go is proved; The unproven Theorem 2 would only rule out witnesses at
    `n <= 6`.
 5. Whether `Q(T_pauli^{x n})` differs from `Q(T_trivial^{x n})` for any
    `n >= 2`: open.
@@ -444,3 +444,10 @@ allowed statuses), and hygiene (no float/RNG/clock/sibling import in lane
 modules; no float or `Fraction(` text in `results.json`). Bounded exact
 computation certifies finite facts only; every asymptotic statement is
 either elementary or cited with exact version/theorem number and response id.
+
+
+---
+
+## Post-audit correction (round18_coherent_audit, R18COHAUD-07/08)
+
+The forward proof of Theorem 1 is invalid: its lemma `span{u_c}=D_r` has the exact counterexample `u_1=E_11+E_12,u_2=E_22,u_3=-E_12` with `T_1=E_11,T_2=E_22,T_3=E_11` in `Mat_2⊗Mat_2` (`dim span{u_c}=3>2`, `u_1` non-diagonal). The converse of Theorem 1 and all exact lower-bound boxes remain valid. Theorem 2 (`Q(T_omega)<=N/2`) is OPEN, so the bounds `Q(T^{⊗n})<=2^{2n-1}`, n=2 bracket `[6,8]`, n<=6 witness obstruction, and exact `Q(T(G_3))=4` are conditional and were removed from promoted claims. Unconditional values now recorded: `Q(T_trivial)=2` (imported R17K4-08), `Q(T_pauli)=2` (independently proved by round18_q2_proof/q2_adv/geometry_compression and reconciled in round18_q2_audit), `Q(T_trivial^{⊗2})∈[6,16]`, `Q(T_pauli^{⊗2})∈[6,12]`, and lower bounds `<4>_4<=T(G_3)`, `<16>_4<=T_trivial^{⊗3}`, `<12>_4<=T_pauli^{⊗3}`. Retention of this correction is required; historical audit verdict ledger remains separate.

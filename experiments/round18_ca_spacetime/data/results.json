@@ -78,7 +78,7 @@
       "G2_layers": "a presentation C=(n; R_0,...,R_{tau-1}; f_0,...,f_{tau-1}), tau >= 0 synchronous layers; layer s applies a deterministic Boolean map f_s on the circular interval {i-R_s,...,i+R_s} mod n at every cell (translation-invariant layer); R_s integers 0 <= R_s <= floor(n/2)",
       "G3_boundary": "T(C) = sum_{x in {0,1}^n} |x>_{x_0..x_{n-1}} tensor |Phi_C(x)>_{y_0..y_{n-1}}, amplitudes 1 over Q, where Phi_C = f_{tau-1} o ... o f_0; the empty (tau=0) presentation is the identity map",
       "G4_graph_tensors": "for P in M_n(F_2), the graph tensor T_P is T(C) for the function Phi(x)=Px (over GF(2)); graph code C_P={(x,Px)}; P circulant corresponds to a linear ring CA with transfer polynomial in GF(2)[S]/(S^n-1)",
-      "G5_cost_coordinates": "exact integers for a presentation C: depth tau; max radius R(C)=max_s R_s; radius sum Sigma(C)=sum_s R_s; causal area A(C)=R(C)*tau; communication volume Omega(C)=n*sum_s(2R_s+1) = n*(2*Sigma(C)+tau); spacetime volume V(C)=n*tau; peak interlayer memory M_peak(C)= n if tau>=2 else 0; cumulative interlayer storage M_cum(C)=n*(tau-1)",
+      "G5_cost_coordinates": "exact integers for a presentation C: depth tau; max radius R(C)=max_s R_s; radius sum Sigma(C)=sum_s R_s; causal area A(C)=R(C)*tau; communication volume Omega(C)=n*sum_s(2R_s+1) = n*(2*Sigma(C)+tau); spacetime volume V(C)=n*tau; peak interlayer memory M_peak(C)= n if tau>=2 else 0; cumulative interlayer storage M_cum(C)=n*max(tau-1,0)",
       "G6_minima": "A_min(T)=min_C A(C); Omega_min(T)=min_C Omega(C); one-layer minimum radius = min{R(C): tau(C)=1}; D_R0(T)=min{tau(C): R(C)<=R0}; minima over all declared deterministic presentations (additive or nonlinear as explicitly qualified)",
       "G7_symmetry_and_labeling": "boundary legs are labeled x_0..x_{n-1}, y_0..y_{n-1}; dihedral cell relabeling and simultaneous cyclic shift of x,y transport the presentation and its cost; B(T) is labeled by leg subsets and invariant under complement (pure-state symmetry)"
     },
@@ -990,7 +990,7 @@
     "experiments/round17_ca/notes.md": "03464533a1f6e251843c44f41256eebff027f643efb1a5b9ed27f47da0f34854",
     "experiments/round17_ca_level5/notes.md": "5473e6fc45625912ed8ea88342bc1ff32ff3aa06c90181020a2c66e492b38188",
     "experiments/round17_inverse/notes.md": "5c607d449c2f2baf3fca513812d189c28a5414c1e77abb2f9e5f52ef55345eaf",
-    "tools/build_claims.py": "c6a4f7c14a698326ff3fb82345aa44744d82f72d4704d0d4e38dc1a44aeb41e4"
+    "tools/build_claims.py": "d87c5c4ace37864ee475dbe5bfaf3eae71e32f64ac311c13a7907b8753f01263"
   },
   "resource_separation_table": {
     "id": "R18CA-05",
@@ -1988,7 +1988,7 @@
       "venue": "Communications in Mathematical Physics 93(2) (1984) 219-258"
     },
     {
-      "authors": "L. Piroli, J. I. Cirac, G. Sierra",
+      "authors": "L. Piroli, J. I. Cirac",
       "caveat": "Quantum/unitary setting; cited as background, never as a claim about our classical deterministic binary CA or as a quantum/SR/physics result.",
       "doi": "10.1103/PhysRevLett.125.190402",
       "key": "PIROLI2020",
@@ -2235,7 +2235,7 @@
     "R18CA-04": {
       "all_n": true,
       "proof_ref": "notes.md sec.4",
-      "statement": "For any circulant P (graph tensor T_P, rho(P)=dep(P)) and any deterministic layered presentation C in model G computing T_P pointwise (additive or nonlinear layers), sum_s R_s >= rho(P), max_s R_s * tau >= rho(P), tau >= ceil(rho(P)/R0) if every R_s <= R0, max_s R_s >= ceil(rho(P)/tau0) if tau <= tau0, and Omega(C)=n*sum_s(2R_s+1) >= n*(2*rho(P)+1).",
+      "statement": "For any circulant P (graph tensor T_P, rho(P)=dep(P)) and any deterministic layered presentation C in model G computing T_P pointwise (additive or nonlinear layers), sum_s R_s >= rho(P), max_s R_s * tau >= rho(P), tau >= ceil(rho(P)/R0) if every R_s <= R0, max_s R_s >= ceil(rho(P)/tau0) if tau <= tau0, and Omega(C)=n*sum_s(2R_s+1) >= n*(2*rho(P)+1) for P!=1 or tau>=1; for the identity P=1 the empty tau=0 presentation has Omega=0<n.",
       "status": "proved",
       "title": "Dependency-cone resource bridge for all deterministic presentations"
     },

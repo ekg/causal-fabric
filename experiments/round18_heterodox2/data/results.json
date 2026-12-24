@@ -1,0 +1,1615 @@
+{
+  "audit_scope": {
+    "audited_lanes": [
+      "round18_heterodox (prior)",
+      "round18_q2_proof",
+      "round18_q2_adv",
+      "round18_geometry_compression",
+      "round18_mm_connection",
+      "round18_algebraic_sep",
+      "round18_ca_spacetime",
+      "round18_ca_bridge",
+      "round18_coherent_obstruction",
+      "committed round17_k4_subrank/round17_balcon text"
+    ],
+    "read_only": true,
+    "sibling_imports": false
+  },
+  "audited_base": "a4a3a61",
+  "audited_head": "a4a3a61",
+  "campaign_assessment": [
+    {
+      "campaign": "1. Coherent extraction / Q(T_pauli)=2 / Q~ targets",
+      "reason": "Q(T_pauli)=2 and Q(M_2)=2 are now proved and verified; Q~ remains in [c,4], and targets n>=3 are open. Target equivalence is Fekete-definitional; the coherent campaign has not produced a coherent construction beyond monomial.",
+      "verdict": "partially substantive; mostly finite-threshold bookkeeping"
+    },
+    {
+      "campaign": "2. Algebraic separation / twisted group algebras",
+      "reason": "Exact PT-rank formula and 11 non-LU/non-GL/restriction-incomparable balanced pairs; 3-party algebra rank gap 4 vs 7; 4-party T_{G,alpha} blind in rank and asymptotic rank (all d^2).",
+      "verdict": "substantive at single-copy rank/algebra level; no spectral or 4-party cost"
+    },
+    {
+      "campaign": "3. New tensor geometry / monotones / slice spaces",
+      "reason": "minrank/nu fail normalisation and monotonicity; evaluation matroids coordinate-dependent; mean-width rigidity; no new universal spectral point. A_triv/A_pauli is a balanced matched-B pair but endpoints intersect at Q~=4.",
+      "verdict": "substantive only as finite classification and no-go"
+    },
+    {
+      "campaign": "4. Cellular spacetime matched-spectra different costs",
+      "reason": "Exact all-n inverse radius and convexity lower bounds valid in fixed Model G; cost is range-weighted and not invariant under ring-automorphism cell relabeling; n=5 pair is same abstract tensor; unweighted depth/volume tie.",
+      "verdict": "presentation/layout complexity only; not intrinsic"
+    },
+    {
+      "campaign": "5. Matrix multiplication connection / omega>2",
+      "reason": "Q(M_2)=2 exact; Q~(M_2)=4; R~(M_2)=2^omega; spectral/GP separator for Delta_4/M_2 iff omega>2; Q(M_m), m>=3 open.",
+      "verdict": "load-bearing open problem; unchanged"
+    },
+    {
+      "campaign": "6. Independent heterodox audit",
+      "reason": "Independent reproduction of core certificates, exact refutation of R18COMP-18 balance subclaim, resolution of Q(M_2)=2 literature contradiction, layout-invariant CA cost analysis.",
+      "verdict": "substantive at meta level; one refuted subclaim and layout counterexamples"
+    }
+  ],
+  "check_count": 13,
+  "checks": [
+    {
+      "detail": "AST hygiene, no floats/RNG/clock/sibling imports, startup ids",
+      "name": "C01_hygiene_and_contract",
+      "ok": true
+    },
+    {
+      "detail": "three slice normal forms and determinants reproduced",
+      "name": "C02_slice_normal_forms",
+      "ok": true
+    },
+    {
+      "detail": "det polynomial, rank distributions, 60 Case-A patterns, F2 orth",
+      "name": "C03_det_rank_spectrum_case_A",
+      "ok": true
+    },
+    {
+      "detail": "72-case Q(i) enumeration and both refuted-inference witnesses",
+      "name": "C04_q2_adv_coset_and_counterexamples",
+      "ok": true
+    },
+    {
+      "detail": "1600 GF(3) rank-3 classes, 0 D3-type, rational negative control",
+      "name": "C05_gf3_compression_classification",
+      "ok": true
+    },
+    {
+      "detail": "M_2 slice block form, no rank-1 slice, box, 3375-box search",
+      "name": "C06_Q_M2_slice_box_monomial",
+      "ok": true
+    },
+    {
+      "detail": "A_triv/A_pauli balanced matched-B; minrank 1 vs 2; Fourier 16<4>",
+      "name": "C07_balance_refutation_A_pauli",
+      "ok": true
+    },
+    {
+      "detail": "38 declared n in [4,60]: inverse, support, rho formulas",
+      "name": "C08_ca_all_n_inverse_radius",
+      "ok": true
+    },
+    {
+      "detail": "unit decimation maps supp(Q_n) to radius floor((n-1)/3) ball; n=5 conjugacy; N=2^m tie/gap1; n=11 ordering flips",
+      "name": "C09_ca_layout_qualification",
+      "ok": true
+    },
+    {
+      "detail": "V_min=n and unconstrained depth=1 tie; all separators range-weighted",
+      "name": "C10_ca_range_weighted_ties",
+      "ok": true
+    },
+    {
+      "detail": "PT ranks 4/16/20, spectator filter non-GL, balance, rank 16 pair",
+      "name": "C11_pt_gauge_response",
+      "ok": true
+    },
+    {
+      "detail": "targets, c bounds, KMZ obstruction, group-algebra centre dims",
+      "name": "C12_coherent_targets_and_algebra",
+      "ok": true
+    },
+    {
+      "detail": "22-entry verdict ledger, allowed statuses, refutation present",
+      "name": "C13_verdict_reconciliation_ledger",
+      "ok": true
+    }
+  ],
+  "command": "python3 -m experiments.round18_heterodox2.run_all",
+  "committed_text_excerpts": [
+    {
+      "excerpt": "Compare `M_2`: `Q = 3 < Q~ = 4`; `U_3`: `Q = 2 < Q~ = 3` (section 'Corollaries / significance').",
+      "excerpt_sha256": "48143a4a753dcc82c5a0381bc31e2578f246542ee2e9a8996fa43e0273564211",
+      "file": "experiments/round17_k4_subrank/notes.md",
+      "finding": "Unsupported committed Round-17 note overstatement: Q(M_2)=3 conflates border subrank Q_bar(M_2)=3 with ordinary subrank Q(M_2). Refuted by Q(M_2)=2."
+    },
+    {
+      "excerpt": "Section 0 item 4 still says Q(T_pauli)=2 via the product-pairing theorem, while the same file's audit remediation D5 records a d_B=3 gap and claims.tsv R17K4-08 gives Q(T_pauli) in [2,3].",
+      "excerpt_sha256": "c3c1e69d2ab8121cdb07db2248fdf567adc6200f883a4159848f12bd310cd422",
+      "file": "experiments/round17_k4_subrank/notes.md",
+      "finding": "Stale notes-level claim; claims.tsv is authoritative. The value 2 is now proved by the Round-18 q2 lanes."
+    },
+    {
+      "excerpt": "R18COMP-18 (proved): 'A_triv/A_pauli are not a balanced matched pair (A_pauli is not balanced)'.",
+      "excerpt_sha256": "6fa0c0f723c5ede7a50216fbe88af22d43377fb226d0d99665bdbf5335e9dfde",
+      "file": "experiments/round18_geometry_compression/notes.md and claims.tsv",
+      "finding": "REFUTED subclaim: exact computation gives singleton marginals 4I_4 for all three parties of both A_triv and A_pauli; the complete labeled cut profile is [4,4,4] all flat for both. A_triv/A_pauli IS a balanced matched-B pair. Their no-spectral-separator conclusion is unaffected because minrank is not spectral and both have Q~=4."
+    },
+    {
+      "excerpt": "R18COBS-12/13: Q(T_pauli) <= 3; open ledger lists exact Q(T_pauli) in {2,3}.",
+      "excerpt_sha256": "2db2cef1ae5b356a168c8929e7d7e0b8197445c205ddb18da64bd3f7cd761b11",
+      "file": "experiments/round18_coherent_obstruction/claims.tsv",
+      "finding": "Outdated within the same wave: R18Q2P-07, R18Q2A-08 and R18COMP-03/09 all prove Q(T_pauli)=2; R18COBS-04 bound <=3 remains true but non-sharp."
+    }
+  ],
+  "definitions_and_scope": {
+    "bounded_searches_note": "bounded searches certify finite facts only; no finite scan promoted to an asymptotic theorem",
+    "caps": {
+      "ca_n_cap": 60,
+      "d4_cocycle_support": 64,
+      "gf3_rank3_pair_classes": 1600,
+      "monomial_box_scan_M2": 3375,
+      "negative_control_grid_coefficients": 6561,
+      "pt_matrix_max_dim": 64,
+      "qi_coset_configurations": 72,
+      "target_table_n_max": 8
+    },
+    "exact_arithmetic": true,
+    "fields": "Q (Fraction/int), GF(3)/GF(5), GF(2) bit polynomials, Q(i) Gaussian rationals, exact integer polynomials",
+    "no_clock": true,
+    "no_floats": true,
+    "no_randomness": true,
+    "no_sibling_imports": true,
+    "restriction": "S <= T iff S=(x_i A_i) T for linear maps A_i (CVZ arXiv:1709.07851v3 Section 1.1)",
+    "subrank": "Q(T)=max{r: <r>_k <= T}; Q~=lim Q(T^{x n})^{1/n}"
+  },
+  "failed_checks": [],
+  "hidden_assumptions": [
+    {
+      "assumption": "Party leg labels are identified with ring cells and locality is measured with the standard generator +-1.",
+      "id": "H1",
+      "risk": "Dihedral invariance (K8/G7) does not cover ring automorphisms i -> m i; costs change under unit decimation, n=5 pair is isomorphic to itself."
+    },
+    {
+      "assumption": "Causal cost separates only in range-weighted coordinates (Omega, W_R, range-capped depth).",
+      "id": "H2",
+      "risk": "Unweighted depth=1 and V_min=n tie for both members; a range-free gate model shows no separation."
+    },
+    {
+      "assumption": "A_pauli is not balanced (R18COMP-18).",
+      "id": "H3",
+      "risk": "False; exact singleton marginals are 4I_4 for both A_triv and A_pauli."
+    },
+    {
+      "assumption": "B(T) is complete bipartite information for GL-invariant costs.",
+      "id": "H4",
+      "risk": "Gauge mismatch: B is LU-invariant only; matched B pairs can be non-GL and have different support/rank/cost."
+    },
+    {
+      "assumption": "Border subrank/border rank statements transfer to exact subrank/rank.",
+      "id": "H5",
+      "risk": "KMZ gives Q_bar(M_2)=3, not Q(M_2)=3; Landsberg border rank 7 equals rank 7 only via separate rank lower bound."
+    },
+    {
+      "assumption": "Monomial box subrank Q_M is a coherent tensor invariant.",
+      "id": "H6",
+      "risk": "Q_M not GL-invariant; monomial lower bound only."
+    },
+    {
+      "assumption": "Orbit inequivalence / restriction-incomparability equals a monotone or price separation.",
+      "id": "H7",
+      "risk": "Order incomparability does not produce a spectral-point value gap; PT rank/minrank are not monotone spectral points."
+    },
+    {
+      "assumption": "Finite field certificates (GF(3), GF(5)) or grid scans certify all-field or all-n statements.",
+      "id": "H8",
+      "risk": "Only finite facts; symbolic proofs over C used separately."
+    },
+    {
+      "assumption": "Named tensor families with the same D_4/Q_8 labels coincide.",
+      "id": "H9",
+      "risk": "Support-64 cocycle tensor and support-512 trace tensor are different; profiles differ."
+    },
+    {
+      "assumption": "Q**~(T)=c iff a spectral point of exact value c exists (without using lower bound).",
+      "id": "H10",
+      "risk": "Needs Q~>=c (known conditionally via Kleinberg) and compactness; stated conditionally in the lane."
+    }
+  ],
+  "hygiene": {
+    "all_ok": true,
+    "modules": [
+      {
+        "float_or_complex_literals": [],
+        "forbidden_imports": [],
+        "imports": [],
+        "ok": true,
+        "path": "experiments/round18_heterodox2/__init__.py",
+        "sibling_lane_import_hits": []
+      },
+      {
+        "float_or_complex_literals": [],
+        "forbidden_imports": [],
+        "imports": [
+          "__future__",
+          "collections",
+          "fractions",
+          "itertools",
+          "math"
+        ],
+        "ok": true,
+        "path": "experiments/round18_heterodox2/core.py",
+        "sibling_lane_import_hits": []
+      },
+      {
+        "float_or_complex_literals": [],
+        "forbidden_imports": [],
+        "imports": [
+          "__future__",
+          "hashlib"
+        ],
+        "ok": true,
+        "path": "experiments/round18_heterodox2/sections.py",
+        "sibling_lane_import_hits": []
+      },
+      {
+        "float_or_complex_literals": [],
+        "forbidden_imports": [],
+        "imports": [
+          "__future__",
+          "ast",
+          "csv",
+          "fractions",
+          "hashlib",
+          "json",
+          "pathlib",
+          "typing"
+        ],
+        "ok": true,
+        "path": "experiments/round18_heterodox2/run_all.py",
+        "sibling_lane_import_hits": []
+      }
+    ],
+    "no_clock": true,
+    "no_floating_point": true,
+    "no_randomness": true,
+    "no_sibling_imports": true
+  },
+  "lane": "round18_heterodox2",
+  "narrative_sections": {
+    "0": "Executive verdict: the wave's strongest new exact theorems (Q(T_pauli)=2, Q(M_2)=2, all-n Rule-150 inverse) survive independent audit, but the programme still answers an orbit/complexity question rather than the intrinsic spectral-price question. One committed subclaim is refuted (A_pauli not balanced), one cross-lane stale open item is resolved (Q(T_pauli) in {2,3}), and the CA 'extensive' separation is shown to be coordinate/layout-relative (n=5 pair is isomorphic under cell relabeling).",
+    "1": "Q(T_pauli)=2: three independent normal forms and two independent obstruction proofs were audited; exact arithmetic and the GF(3) 1600-class enumeration plus the 72-case Q(i) coset enumeration reproduce the sibling certificates with 0 discrepancies.",
+    "2": "Q(M_2)=2: slice block identity, two-cover branch counting and the monomial box maximum 2 (3375 boxes, 16 maximisers) verified; the committed Round-17 note 'M_2: Q=3' and the secondary summary 'Q(M_2)=4' are refuted as border-subrank/upper-bound conflations; KMZ20 Theorem 3 only gives Q(M_2)<=Qbar(M_2)=3.",
+    "3": "CA spacetime: the all-n inverse radius theorem is correct in the fixed ring coordinates, but unit decimation i->m i maps supp(Q_n) to the radius floor((n-1)/3) ball for all 38 declared n; n=5 conjugacy swaps P5 and Q5; n=11 ordering reverses; on N=2^m the Q-optimal coordinate gives tie or gap 1. The separation is a range-weighted presentation artifact, not an intrinsic boundary spectrum cost.",
+    "4": "Gauge-mismatch response: algebraic_sep strengthens non-LU to non-GL/restriction-incomparability on balanced concise pairs via PT rank; geometry_compression constructs GL-invariant slice minrank (and falsely calls A_pauli unbalanced). Neither gives a restriction-monotone universal spectral point; class-K remains blind.",
+    "5": "Coherent/operator-algebra campaigns: Fekete target equivalence and the target table are definitional bookkeeping; the n=2 Pauli obstruction and the 3-party rank gap 4 vs 7 are real; the 4-party T pair has equal exact/asymptotic rank 16 and identical spectra, so no 4-party cost is produced.",
+    "6": "Redirected questions Q1-Q8 prioritise layout-invariant causal cost, range-free operational resources, Q(M_m) for m>=3, char-2/general cocycle obstructions, and whether grouping/Wedderburn invariants can ever yield a normalized monotone."
+  },
+  "owner": "round18-heterodox2",
+  "prefix": "R18HET2-",
+  "primary_sources": [
+    {
+      "citation": "M. Christandl, P. Vrana, J. Zuiddam, Universal points in the asymptotic spectrum of tensors, arXiv:1709.07851v3 (26 May 2018), J. Amer. Math. Soc. 36(1) (2023) 31-79",
+      "doi": "10.1090/jams/996; arXiv 10.48550/arXiv.1709.07851",
+      "fetched_url": "https://ar5iv.labs.arxiv.org/html/1709.07851",
+      "id": "CVZ17",
+      "normalized_quote": "Example 1.4 (Gauge points). In [Str88, Equation 3.10] k universal spectral points are given. Namely, given a multilinear map f: F^n1 x ... x F^nk -> F, let V_1 = {v in F^n1 | f(v, F^n2, ..., F^nk) != {0}} and similarly define V_i for i >= 2. Define zeta_(i): T -> R_>=0 : f |-> dim V_i. The maps zeta_(i) are universal spectral points and are named gauge points.",
+      "normalized_quote_sha256": "85d8a891dbe1de08b1fc8386491b7bb673f389af1561604971a69d23b8a91c20",
+      "response_id": "my0sx7une7613p",
+      "url": "https://arxiv.org/abs/1709.07851",
+      "verification_note": "Verified from fetched ar5iv HTML: exactly k gauge points; on a concise k-party tensor zeta_(i)(T)=dim V_i, hence 4 on both 4-party T_trivial and T_pauli at n=1 and 4^n on powers.",
+      "verified_labels": [
+        "Example 1.4 (gauge points zeta_(i)(f)=dim V_i; k universal spectral points)",
+        "Definition 1.5 (asymptotic spectrum Delta(X))",
+        "Proposition 1.6 (Q~(a)=min_xi xi(a); R~(a)=max_xi xi(a))",
+        "Theorem 1.1 (spectral theorem)"
+      ]
+    },
+    {
+      "citation": "S. Kopparty, G. Moshkovitz, J. Zuiddam, Geometric Rank of Tensors and Subrank of Matrix Multiplication, arXiv:2002.09472v3 (26 Apr 2023), Discrete Analysis 2023:1, DOI 10.19086/da.73322; earlier CCC 2020 version LIPIcs 169 Article 35, DOI 10.4230/LIPIcs.CCC.2020.35",
+      "doi": "10.19086/da.73322",
+      "fetched_url": "https://ar5iv.labs.arxiv.org/html/2002.09472",
+      "id": "KMZ20",
+      "normalized_quote": "Theorem 3. For any positive integers e <= h <= l, Q_bar(<e,h,l>) = GR(<e,h,l>) = eh - floor((e+h-l)^2/4) if e+h >= l, and eh otherwise. In particular, we have Q(<m,m,m>) <= Q_bar(<m,m,m>) = GR(<m,m,m>) = ceil(3m^2/4) for any m in N.",
+      "normalized_quote_sha256": "b213c9e325625c502930c4b866938f8f069c14b68b0cef78ae0890587a24c641",
+      "response_id": "fetched_direct (response id not surfaced); metadata also located via web_search my0stxai302q9a and my0swcgufm2ni6",
+      "url": "https://arxiv.org/abs/2002.09472",
+      "verification_note": "The statement is an equality for the BORDER subrank and only an inequality Q <= Q_bar for ordinary subrank. Neither Theorem 1/2/3 gives Q(M_2)=3. Journal Theorem 3 corresponds to CCC 2020 Theorem 17; underline over Q lost in some PDF text extractions, resolved from the explicit Q <= Q_bar <= GR chain and Theorem 1/2.",
+      "verified_labels": [
+        "Theorem 1 (Q(T) <= GR(T) <= SR(T))",
+        "Theorem 2 (border subrank Q_bar(T) <= GR(T))",
+        "Theorem 3 (journal numbering; CCC Theorem 17): border subrank equality Q_bar(<e,h,l>) = GR(<e,h,l>) = eh - floor((e+h-l)^2/4) when e+h >= l; in particular Q(<m,m,m>) <= Q_bar(<m,m,m>) = GR(<m,m,m>) = ceil(3m^2/4)"
+      ]
+    },
+    {
+      "citation": "G. Vengrovski, A quadratic bound for the exact subrank of matrix multiplication, Hexagon 2612.04515v1 (20 Dec 2026)",
+      "doi": "unverified",
+      "fetched_url": "FAILED_DNS",
+      "id": "HEX2612_04515",
+      "normalized_quote": "",
+      "normalized_quote_sha256": "",
+      "response_id": "n/a (DNS failure)",
+      "url": "https://hexagonmath.org/2612.04515v1",
+      "verification_note": "Search snippet claims a product bound (a+1)bc/(b+c), which at square side r gives r(r+1)/2 = 3 at r=2; consistent with the KMZ upper bound Q(M_2)<=3 but not with a claim Q(M_2)=3 as exact value. Unrefereed and unfetched; not used.",
+      "verified_labels": []
+    }
+  ],
+  "reconciliation_ledger": [
+    {
+      "detail": "All three lanes prove Q(T_pauli)=2 over characteristic != 2 with the same key obstruction (no rank-3 rank-one diagonal compression of W_std ~ M_2 tensor I_2 to D_3). Their three slice normal forms were recomputed and agree: Q0^T S_c Q1s = 2(X_c tensor I_2) (dets 4,-4); P^{-1} M_a P = I_2 tensor rho_a (det P=-4); K W_i = T_i K (det K=4). The slice spaces V=span{S_c} and W=span{M_a}=span{S_c CZ} are distinct but both left-right equivalent to M_2 tensor I_2; literal equality across conventions is false.",
+      "id": "REC-01",
+      "residual": "No gap found in the repaired q2_proof Case A/B proof or in q2_adv's 72-case coset proof; GF(3) exhaustive classification reproduced.",
+      "topic": "Q(T_pauli)=2 across q2_proof, q2_adv, geometry_compression",
+      "verdict": "consistent and confirmed"
+    },
+    {
+      "detail": "Committed round17_k4_subrank notes state 'M_2: Q = 3' and one secondary search summary claimed Q(M_2)=4. Neither is supported by primary literature: KMZ20 (Discrete Analysis 2023) Theorem 3 proves border subrank Q_bar(M_2)=3 and ordinary Q(M_2) <= Q_bar(M_2)=3; Theorem 1 gives Q <= GR =3, ruling out 4. The Round-18 mm_connection proof gives Q(M_2)=2; our independent audit of its slice block form, two-cover branch argument, certified box and exhaustive monomial box search (3375 boxes, max 2, count 16) found no gap. Round17 claims.tsv R17K4-08 ([2,3]) is consistent and now sharpened.",
+      "id": "REC-02",
+      "residual": "The exact subrank of M_m for m>=3 remains open in this lane; no priority claim over any unrefetched 2026 work.",
+      "topic": "Q(M_2)=2 versus committed Round-17 'Q(M_2)=3' and search summary 'Q(M_2)=4'",
+      "verdict": "new proof confirmed; prior statements refuted as conflations"
+    },
+    {
+      "detail": "Exact singleton marginals of A_triv and A_pauli are 4I_4 (normalised I_4/4) on every party; canonical profile [4,4,4] all flat and balanced; Fourier transform maps A_triv to 16<4>_3. Thus A_triv/A_pauli is a balanced matched-B pair with slice minrank 1 vs 2 and (cited) exact rank 4 vs 7. The programme's conclusion 'no spectral/GP separator exists here' is unaffected: minrank fails normalisation/monotonicity, rank is not a spectral point, and Q~(A_triv)=4=Q~(A_pauli) so endpoint intervals [4,4] and [4,2^omega] intersect at 4.",
+      "id": "REC-03",
+      "residual": "Exact R(A_pauli)=7 is cited from committed sibling certificates (Strassen 7-term); not recomputed here.",
+      "topic": "A_pauli balance and balanced matched-B pairs",
+      "verdict": "R18COMP-18 balance subclaim refuted; main no-separator conclusion preserved"
+    },
+    {
+      "detail": "Closed forms for P_n=1+S+S^{-1}, Q_n=P_n^{-1} were verified for all 38 declared n in [4,60] with 3 not dividing n. However the cost A_min=rho is layout-relative: under the ring automorphism (cell relabeling) i -> m i mod n with m=k for n=3k+1 and m=k+1 for n=3k+2, the support of Q_n maps exactly onto the ball of radius floor((n-1)/3). Layout-invariant minimum radius of T_{Q_n} is therefore floor((n-1)/3), not floor((n-1)/2). At n=5 the cell permutation i->2i swaps P_5 and Q_5 (exact conjugacy), so the matched pair is the same abstract boundary tensor under relabeling and both layout-minimal radii are 1 (standard 1 vs 2 is a coordinate artifact). At n=11 the decimated coordinate gives rho(Q)=3 < rho(P)=4, reversing the standard ordering 1 vs 5. On N=2^m in the Q-optimal coordinate the two radii are equal for N=16,64 and differ by 1 for N=8,32 (standard gaps 6,30,2,14). The qualitative divergence survives if one minimizes each tensor over layouts separately (1 vs floor((n-1)/3)), but the exact constants N/2-1, N^2 vs 4N are coordinate-specific.",
+      "id": "REC-04",
+      "residual": "Layout-invariant cost for arbitrary non-cyclic graph layouts / non-circulant local rules not computed.",
+      "topic": "CA spacetime extensive separation and ring layout",
+      "verdict": "fixed-coordinate theorem confirmed; layout invariance qualification and n=5 counterexample"
+    },
+    {
+      "detail": "For every declared n, both T_{P_n} and T_{Q_n} have unconstrained minimum depth 1 (radii 1 and rho(Q)) and minimum cell-update volume V_min=n. Peak interlayer memory at depth 1 is 0 for both. Every separating coordinate (causal area, radius, range-capped depth, Omega, W_R) is linear in the declared range radius. The two sibling lanes use different cost formulas for the same pair: Omega_spacetime=n(2 sum R_s + tau) and W_R_bridge=N sum(2R_s+2). The no-go R18CA-06 (any function of B agrees on a B-matched pair) is tautological once B-equality is established and reduces to the gauge-mismatch fact that B does not determine the tensor/support.",
+      "id": "REC-05",
+      "residual": "No model with range-free gate pricing separates the pair; no intrinsic resource separation established.",
+      "topic": "CA resource coordinates and triviality",
+      "verdict": "range-weighted separation confirmed; unweighted depth/gate count ties"
+    },
+    {
+      "detail": "The new lanes do not escape the gauge-mismatch critique but do sharpen two points: (i) algebraic_sep pairs are balanced and concise with PT-rank differences 4 vs 16 (and 4 vs 20/32/64/81/256); balanced 1-uniform rigidity converts non-LU into non-GL and single-copy restriction-incomparability, strengthening orbit inequivalence; (ii) geometry_compression constructs local-GL-invariant slice-space minrank (1 vs 2 on A_triv/A_pauli). Neither yields a restriction-monotone universal spectral point or a price: PT rank is not GL invariant in general (spectator filter diag(1,2,1,1) changes 4 to 16), minrank fails normalisation and monotonicity, and class-K points remain blind on flat profiles.",
+      "id": "REC-06",
+      "residual": "Existence of an exotic spectral point outside class K remains open; Q~=c equivalent to such a point existing.",
+      "topic": "Heterodox gauge-mismatch critique response",
+      "verdict": "partially absorbed and sharpened"
+    },
+    {
+      "detail": "R18COBS-01 target equivalence is Fekete/sup definitional given the monomial lower bound c; targets 4,13,46,163,582 and the n=2 Pauli obstruction (<=12<13) were recomputed. R18COBS-11 spectral equivalence holds given Q~>=c and compactness of Delta; it converts Q~ questions into existence of a new universal spectral point outside K, which is not constructed. Twisted group algebra C^{omega}[F_2^2]=M_2 versus C[F_2^2]=C^4 is exact; the single-copy rank gap R(A_triv)=4 vs R(A_pauli)=7 is a genuine monotone (physical rank) at the 3-party algebra level, but the 4-party boundary tensors T_trivial and T_pauli have identical complete spectra, exact rank 16 and asymptotic rank 16, so noncommutativity gives no 4-party monotone or spectral cost on this pair.",
+      "id": "REC-07",
+      "residual": "Q~ in [c,4] open; targets n>=3 open; Q(M_4) etc. open.",
+      "topic": "Coherent/operator-algebra campaign substantiveness",
+      "verdict": "definitional reformulation plus one obstruction and one 3-party rank gap; no new spectral point"
+    },
+    {
+      "detail": "Two different 'D_4' tensors appear in the wave: algebraic_sep T_{D4,1} (support 64, profile [8,8,64,8,64,8,8]) and the Round-17 trace tensor sum_{abcd=e}|a,b,c,d> (support 512, profile [8,8,20,8,8,8,8], mask 5 non-flat). Both were recomputed or separated; they are not the same tensor. Similarly A_pauli (3-party, dims 4) differs from T_pauli (4-party, dims 4) and from T_alt.",
+      "id": "REC-08",
+      "residual": "Notation standardization recommended for the manuscript.",
+      "topic": "Cross-lane notation collisions",
+      "verdict": "confirmed and separated"
+    }
+  ],
+  "redirected_questions": [
+    {
+      "id": "Q1",
+      "question": "Define a layout-invariant causal cost (minimum over ring generators/cyclic orderings, or over all graph layouts) and recompute the Rule-150 separation. Is floor((n-1)/3) the invariant radius, and what is the general graph-bandwidth/cycle-bandwidth formula for circulant support sets?"
+    },
+    {
+      "id": "Q2",
+      "question": "Is there any range-free operational cost (gate count, depth, exact streaming state) that separates a B-matched CA pair in a nonlinear/partitioned class, or is every such separation an artifact of range-weighted pricing?"
+    },
+    {
+      "id": "Q3",
+      "question": "Determine exact Q(M_m) for m>=3 (Q(M_3) is in [2, ceil(27/4)=7] from this lane's methods plus KMZ; is Q(M_3)=?); extend the two-cover / rank-one obstruction to general m."
+    },
+    {
+      "id": "Q4",
+      "question": "Extend the Q(T_pauli)=2 compression obstruction to arbitrary cocycles/twisted group algebras, other 4-party copied-output tensors, and characteristic 2 (where the normal forms degenerate)."
+    },
+    {
+      "id": "Q5",
+      "question": "A_triv/A_pauli is a balanced matched-B pair separated by exact rank 4 vs 7 and slice minrank 1 vs 2 while Q~=4=Q~ and endpoints intersect. Does any balanced matched-B pair have a normalized restriction-monotone separation not equivalent to constructing an exotic spectral point or omega>2?"
+    },
+    {
+      "id": "Q6",
+      "question": "Can Q(T_pauli)=2 or Q(M_2)=2 sharpen the finite targets n>=2 beyond the contraction bound Q(T_pauli^{x n}) <= Q(M_{2^n}) <= 3*4^{n-1} (e.g. is Q(T_pauli^{x2}) <= 12 sharp, or does a two-step contraction give a smaller bound)?"
+    },
+    {
+      "id": "Q7",
+      "question": "Can the 3-party algebra rank gap R(A_triv)=4 vs R(A_pauli)=7 be promoted to a monotone on 4-party tensors (e.g. a grouped/slice-rank monotone verified under 4-party restriction), or is grouping fundamentally non-monotone?"
+    },
+    {
+      "id": "Q8",
+      "question": "Do the Wedderburn invariants (centre dimension, Brauer class, representation dimension) yield any normalized restriction-monotone universal spectral point, or only single-copy orbit/algebra invariants?"
+    }
+  ],
+  "reports": {
+    "balance_refutation": {
+      "canonical_profiles_equal": true,
+      "fourier_A_triv_eq_16_unit4": true,
+      "fourier_nonzero_entries": 4,
+      "pair_is_balanced_matched_B": true,
+      "rank_facts": {
+        "R_A_pauli": 7,
+        "R_A_pauli_status": "cited from committed sibling Strassen 7-term certificate; not recomputed in this lane",
+        "R_A_triv": 4,
+        "R_A_triv_status": "proved here via GL-equivalence to <4>_3"
+      },
+      "refutes_R18COMP_18_A_pauli_not_balanced": true,
+      "spaces": {
+        "A_pauli": {
+          "balanced": true,
+          "balanced_per_party": [
+            {
+              "diag": [
+                4,
+                4,
+                4,
+                4
+              ],
+              "is_4I": true,
+              "off_abs_sum": 0,
+              "party": 0
+            },
+            {
+              "diag": [
+                4,
+                4,
+                4,
+                4
+              ],
+              "is_4I": true,
+              "off_abs_sum": 0,
+              "party": 1
+            },
+            {
+              "diag": [
+                4,
+                4,
+                4,
+                4
+              ],
+              "is_4I": true,
+              "off_abs_sum": 0,
+              "party": 2
+            }
+          ],
+          "canonical_profile": {
+            "1": 4,
+            "3": 4,
+            "5": 4
+          },
+          "flat_checks": {
+            "1": {
+              "flat": true,
+              "rank": 4,
+              "trace": 16
+            },
+            "3": {
+              "flat": true,
+              "rank": 4,
+              "trace": 16
+            },
+            "5": {
+              "flat": true,
+              "rank": 4,
+              "trace": 16
+            }
+          },
+          "slice_minrank_scan_grid_minus2_to_2": 2,
+          "support": 16
+        },
+        "A_triv": {
+          "balanced": true,
+          "balanced_per_party": [
+            {
+              "diag": [
+                4,
+                4,
+                4,
+                4
+              ],
+              "is_4I": true,
+              "off_abs_sum": 0,
+              "party": 0
+            },
+            {
+              "diag": [
+                4,
+                4,
+                4,
+                4
+              ],
+              "is_4I": true,
+              "off_abs_sum": 0,
+              "party": 1
+            },
+            {
+              "diag": [
+                4,
+                4,
+                4,
+                4
+              ],
+              "is_4I": true,
+              "off_abs_sum": 0,
+              "party": 2
+            }
+          ],
+          "canonical_profile": {
+            "1": 4,
+            "3": 4,
+            "5": 4
+          },
+          "flat_checks": {
+            "1": {
+              "flat": true,
+              "rank": 4,
+              "trace": 16
+            },
+            "3": {
+              "flat": true,
+              "rank": 4,
+              "trace": 16
+            },
+            "5": {
+              "flat": true,
+              "rank": 4,
+              "trace": 16
+            }
+          },
+          "slice_minrank_scan_grid_minus2_to_2": 1,
+          "support": 16
+        }
+      }
+    },
+    "ca_all_n": {
+      "all_ok": true,
+      "cap_n": 60,
+      "checked_n_count": 38,
+      "failures": 0,
+      "rows_sample": [
+        {
+          "distinct": false,
+          "floor_half": 1,
+          "k": 1,
+          "n": 4,
+          "ok": true,
+          "pred_support_size": 3,
+          "r": 1,
+          "rho_P": 1,
+          "rho_Q": 1,
+          "support_size": 3
+        },
+        {
+          "distinct": true,
+          "floor_half": 2,
+          "k": 1,
+          "n": 5,
+          "ok": true,
+          "pred_support_size": 3,
+          "r": 2,
+          "rho_P": 1,
+          "rho_Q": 2,
+          "support_size": 3
+        },
+        {
+          "distinct": true,
+          "floor_half": 3,
+          "k": 2,
+          "n": 7,
+          "ok": true,
+          "pred_support_size": 5,
+          "r": 1,
+          "rho_P": 1,
+          "rho_Q": 3,
+          "support_size": 5
+        },
+        {
+          "distinct": true,
+          "floor_half": 3,
+          "k": 2,
+          "n": 8,
+          "ok": true,
+          "pred_support_size": 5,
+          "r": 2,
+          "rho_P": 1,
+          "rho_Q": 3,
+          "support_size": 5
+        },
+        {
+          "distinct": true,
+          "floor_half": 4,
+          "k": 3,
+          "n": 10,
+          "ok": true,
+          "pred_support_size": 7,
+          "r": 1,
+          "rho_P": 1,
+          "rho_Q": 4,
+          "support_size": 7
+        },
+        {
+          "distinct": true,
+          "floor_half": 5,
+          "k": 3,
+          "n": 11,
+          "ok": true,
+          "pred_support_size": 7,
+          "r": 2,
+          "rho_P": 1,
+          "rho_Q": 5,
+          "support_size": 7
+        },
+        {
+          "distinct": true,
+          "floor_half": 6,
+          "k": 4,
+          "n": 13,
+          "ok": true,
+          "pred_support_size": 9,
+          "r": 1,
+          "rho_P": 1,
+          "rho_Q": 6,
+          "support_size": 9
+        },
+        {
+          "distinct": true,
+          "floor_half": 7,
+          "k": 5,
+          "n": 16,
+          "ok": true,
+          "pred_support_size": 11,
+          "r": 1,
+          "rho_P": 1,
+          "rho_Q": 7,
+          "support_size": 11
+        },
+        {
+          "distinct": true,
+          "floor_half": 15,
+          "k": 10,
+          "n": 32,
+          "ok": true,
+          "pred_support_size": 21,
+          "r": 2,
+          "rho_P": 1,
+          "rho_Q": 15,
+          "support_size": 21
+        },
+        {
+          "distinct": true,
+          "floor_half": 29,
+          "k": 19,
+          "n": 59,
+          "ok": true,
+          "pred_support_size": 39,
+          "r": 2,
+          "rho_P": 1,
+          "rho_Q": 29,
+          "support_size": 39
+        }
+      ]
+    },
+    "ca_cost_compare": {
+      "coordinate_definitions": {
+        "Omega_spacetime": "n*(2 sum_s R_s + tau)",
+        "V": "N*tau",
+        "W_R_bridge": "N*sum_s (2 R_s + 2)"
+      },
+      "note": "both separating coordinates are linear in declared range radius; unweighted gate count ties; the two sibling lanes use different cost formulas for the same pair",
+      "rows": [
+        {
+          "Omega_ratio_str": "25/15",
+          "Omega_spacetime_P": 15,
+          "Omega_spacetime_Q": 25,
+          "V_min_both": 5,
+          "W_R_bridge_P": 20,
+          "W_R_bridge_Q": 30,
+          "W_R_ratio_str": "30/20",
+          "depth_gate_tie": true,
+          "n": 5,
+          "rho_P": 1,
+          "rho_Q": 2,
+          "tau_unbounded_both": 1
+        },
+        {
+          "Omega_ratio_str": "49/21",
+          "Omega_spacetime_P": 21,
+          "Omega_spacetime_Q": 49,
+          "V_min_both": 7,
+          "W_R_bridge_P": 28,
+          "W_R_bridge_Q": 56,
+          "W_R_ratio_str": "56/28",
+          "depth_gate_tie": true,
+          "n": 7,
+          "rho_P": 1,
+          "rho_Q": 3,
+          "tau_unbounded_both": 1
+        },
+        {
+          "Omega_ratio_str": "56/24",
+          "Omega_spacetime_P": 24,
+          "Omega_spacetime_Q": 56,
+          "V_min_both": 8,
+          "W_R_bridge_P": 32,
+          "W_R_bridge_Q": 64,
+          "W_R_ratio_str": "64/32",
+          "depth_gate_tie": true,
+          "n": 8,
+          "rho_P": 1,
+          "rho_Q": 3,
+          "tau_unbounded_both": 1
+        },
+        {
+          "Omega_ratio_str": "90/30",
+          "Omega_spacetime_P": 30,
+          "Omega_spacetime_Q": 90,
+          "V_min_both": 10,
+          "W_R_bridge_P": 40,
+          "W_R_bridge_Q": 100,
+          "W_R_ratio_str": "100/40",
+          "depth_gate_tie": true,
+          "n": 10,
+          "rho_P": 1,
+          "rho_Q": 4,
+          "tau_unbounded_both": 1
+        },
+        {
+          "Omega_ratio_str": "121/33",
+          "Omega_spacetime_P": 33,
+          "Omega_spacetime_Q": 121,
+          "V_min_both": 11,
+          "W_R_bridge_P": 44,
+          "W_R_bridge_Q": 132,
+          "W_R_ratio_str": "132/44",
+          "depth_gate_tie": true,
+          "n": 11,
+          "rho_P": 1,
+          "rho_Q": 5,
+          "tau_unbounded_both": 1
+        },
+        {
+          "Omega_ratio_str": "169/39",
+          "Omega_spacetime_P": 39,
+          "Omega_spacetime_Q": 169,
+          "V_min_both": 13,
+          "W_R_bridge_P": 52,
+          "W_R_bridge_Q": 182,
+          "W_R_ratio_str": "182/52",
+          "depth_gate_tie": true,
+          "n": 13,
+          "rho_P": 1,
+          "rho_Q": 6,
+          "tau_unbounded_both": 1
+        },
+        {
+          "Omega_ratio_str": "240/48",
+          "Omega_spacetime_P": 48,
+          "Omega_spacetime_Q": 240,
+          "V_min_both": 16,
+          "W_R_bridge_P": 64,
+          "W_R_bridge_Q": 256,
+          "W_R_ratio_str": "256/64",
+          "depth_gate_tie": true,
+          "n": 16,
+          "rho_P": 1,
+          "rho_Q": 7,
+          "tau_unbounded_both": 1
+        },
+        {
+          "Omega_ratio_str": "992/96",
+          "Omega_spacetime_P": 96,
+          "Omega_spacetime_Q": 992,
+          "V_min_both": 32,
+          "W_R_bridge_P": 128,
+          "W_R_bridge_Q": 1024,
+          "W_R_ratio_str": "1024/128",
+          "depth_gate_tie": true,
+          "n": 32,
+          "rho_P": 1,
+          "rho_Q": 15,
+          "tau_unbounded_both": 1
+        },
+        {
+          "Omega_ratio_str": "4032/192",
+          "Omega_spacetime_P": 192,
+          "Omega_spacetime_Q": 4032,
+          "V_min_both": 64,
+          "W_R_bridge_P": 256,
+          "W_R_bridge_Q": 4096,
+          "W_R_ratio_str": "4096/256",
+          "depth_gate_tie": true,
+          "n": 64,
+          "rho_P": 1,
+          "rho_Q": 31,
+          "tau_unbounded_both": 1
+        }
+      ],
+      "ties": [
+        "tau_min unbounded = 1 for both",
+        "V_min = n gates for both",
+        "peak interlayer memory = 0 at depth 1 for both"
+      ]
+    },
+    "ca_layout": {
+      "formula": "m = k if n=3k+1; m = k+1 if n=3k+2; then m*supp(Q_n) = ball radius k = floor((n-1)/3)",
+      "n5_conjugacy": {
+        "P5_eq_Q5": false,
+        "Pi_P5_Pi_inv_eq_Q5": true,
+        "decimated_rho_P": 2,
+        "decimated_rho_Q": 1,
+        "note": "cell permutation i->2i swaps P5 and Q5; minimal layout-invariant cost is 1 for both",
+        "perm": [
+          0,
+          2,
+          4,
+          1,
+          3
+        ],
+        "standard_rho_P": 1,
+        "standard_rho_Q": 2
+      },
+      "table": [
+        {
+          "argmin_unit": 2,
+          "decimated_gap_abs": 1,
+          "decimated_m": 2,
+          "decimated_rho_P": 2,
+          "decimated_rho_Q": 1,
+          "layout_min_rho_Q_over_units": 1,
+          "n": 5,
+          "standard_gap": 1,
+          "standard_rho_P": 1,
+          "standard_rho_Q": 2,
+          "support_lower_bound_k": 1,
+          "support_size_Q": 3
+        },
+        {
+          "argmin_unit": 2,
+          "decimated_gap_abs": 0,
+          "decimated_m": 2,
+          "decimated_rho_P": 2,
+          "decimated_rho_Q": 2,
+          "layout_min_rho_Q_over_units": 2,
+          "n": 7,
+          "standard_gap": 2,
+          "standard_rho_P": 1,
+          "standard_rho_Q": 3,
+          "support_lower_bound_k": 2,
+          "support_size_Q": 5
+        },
+        {
+          "argmin_unit": 3,
+          "decimated_gap_abs": 1,
+          "decimated_m": 3,
+          "decimated_rho_P": 3,
+          "decimated_rho_Q": 2,
+          "layout_min_rho_Q_over_units": 2,
+          "n": 8,
+          "standard_gap": 2,
+          "standard_rho_P": 1,
+          "standard_rho_Q": 3,
+          "support_lower_bound_k": 2,
+          "support_size_Q": 5
+        },
+        {
+          "argmin_unit": 3,
+          "decimated_gap_abs": 0,
+          "decimated_m": 3,
+          "decimated_rho_P": 3,
+          "decimated_rho_Q": 3,
+          "layout_min_rho_Q_over_units": 3,
+          "n": 10,
+          "standard_gap": 3,
+          "standard_rho_P": 1,
+          "standard_rho_Q": 4,
+          "support_lower_bound_k": 3,
+          "support_size_Q": 7
+        },
+        {
+          "argmin_unit": 4,
+          "decimated_gap_abs": 1,
+          "decimated_m": 4,
+          "decimated_rho_P": 4,
+          "decimated_rho_Q": 3,
+          "layout_min_rho_Q_over_units": 3,
+          "n": 11,
+          "standard_gap": 4,
+          "standard_rho_P": 1,
+          "standard_rho_Q": 5,
+          "support_lower_bound_k": 3,
+          "support_size_Q": 7
+        },
+        {
+          "argmin_unit": 4,
+          "decimated_gap_abs": 0,
+          "decimated_m": 4,
+          "decimated_rho_P": 4,
+          "decimated_rho_Q": 4,
+          "layout_min_rho_Q_over_units": 4,
+          "n": 13,
+          "standard_gap": 5,
+          "standard_rho_P": 1,
+          "standard_rho_Q": 6,
+          "support_lower_bound_k": 4,
+          "support_size_Q": 9
+        },
+        {
+          "argmin_unit": 5,
+          "decimated_gap_abs": 0,
+          "decimated_m": 5,
+          "decimated_rho_P": 5,
+          "decimated_rho_Q": 5,
+          "layout_min_rho_Q_over_units": 5,
+          "n": 16,
+          "standard_gap": 6,
+          "standard_rho_P": 1,
+          "standard_rho_Q": 7,
+          "support_lower_bound_k": 5,
+          "support_size_Q": 11
+        },
+        {
+          "argmin_unit": 11,
+          "decimated_gap_abs": 1,
+          "decimated_m": 11,
+          "decimated_rho_P": 11,
+          "decimated_rho_Q": 10,
+          "layout_min_rho_Q_over_units": 10,
+          "n": 32,
+          "standard_gap": 14,
+          "standard_rho_P": 1,
+          "standard_rho_Q": 15,
+          "support_lower_bound_k": 10,
+          "support_size_Q": 21
+        },
+        {
+          "argmin_unit": 21,
+          "decimated_gap_abs": 0,
+          "decimated_m": 21,
+          "decimated_rho_P": 21,
+          "decimated_rho_Q": 21,
+          "layout_min_rho_Q_over_units": 21,
+          "n": 64,
+          "standard_gap": 30,
+          "standard_rho_P": 1,
+          "standard_rho_Q": 31,
+          "support_lower_bound_k": 21,
+          "support_size_Q": 43
+        }
+      ],
+      "two_power_table": [
+        {
+          "N": 8,
+          "abs_gap": 1,
+          "decimated_m": 3,
+          "rho_P_under_m": 3,
+          "rho_Q_under_m": 2,
+          "standard_gap": 2,
+          "two_power_exponent": 3
+        },
+        {
+          "N": 16,
+          "abs_gap": 0,
+          "decimated_m": 5,
+          "rho_P_under_m": 5,
+          "rho_Q_under_m": 5,
+          "standard_gap": 6,
+          "two_power_exponent": 4
+        },
+        {
+          "N": 32,
+          "abs_gap": 1,
+          "decimated_m": 11,
+          "rho_P_under_m": 11,
+          "rho_Q_under_m": 10,
+          "standard_gap": 14,
+          "two_power_exponent": 5
+        },
+        {
+          "N": 64,
+          "abs_gap": 0,
+          "decimated_m": 21,
+          "rho_P_under_m": 21,
+          "rho_Q_under_m": 21,
+          "standard_gap": 30,
+          "two_power_exponent": 6
+        }
+      ],
+      "unit_decimation_theorem_checked_n4_to_60": {
+        "all_ok": true,
+        "count": 38
+      }
+    },
+    "case_A_patterns": {
+      "all_have_singleton": true,
+      "all_nonzero": 36,
+      "patterns_with_singleton_label": 60,
+      "valid_patterns": 60,
+      "with_zero": 24
+    },
+    "coherent": {
+      "all_n_ge3_bound_exceeds_c_pow_n": true,
+      "c_bounds": {
+        "c_cubed": "729/16",
+        "c_gt_3": true,
+        "c_gt_3571_over_1000": true,
+        "c_lt_3572_over_1000": true,
+        "c_lt_4": true
+      },
+      "fekete_equivalence": "Q~(T)>c iff some target_n attained; definitional (supermultiplicativity/Fekete) given the exact monomial lower bound c",
+      "group_algebra": {
+        "F2_2_pauli_centre_dim": 1,
+        "F2_2_trivial_centre_dim": 4,
+        "pauli_products": {
+          "all_16": true,
+          "products_verified": 16
+        }
+      },
+      "n1_pauli_target_4_impossible": true,
+      "n2_pauli_target_13_impossible": true,
+      "pauli_kmz_upper_3_times_4_pow_n_minus_1": {
+        "1": 3,
+        "2": 12,
+        "3": 48
+      },
+      "spectral_equivalence": "Q~=min_phi phi(T); given Q~>=c, existence of phi with phi(T)=c is equivalent to Q~=c (attainment by compactness of Delta)",
+      "targets": {
+        "1": {
+          "lower_fail": true,
+          "target": 4,
+          "upper_ok": true
+        },
+        "2": {
+          "lower_fail": true,
+          "target": 13,
+          "upper_ok": true
+        },
+        "3": {
+          "lower_fail": true,
+          "target": 46,
+          "upper_ok": true
+        },
+        "4": {
+          "lower_fail": true,
+          "target": 163,
+          "upper_ok": true
+        },
+        "5": {
+          "lower_fail": true,
+          "target": 582,
+          "upper_ok": true
+        },
+        "6": {
+          "lower_fail": true,
+          "target": 2076,
+          "upper_ok": true
+        },
+        "7": {
+          "lower_fail": true,
+          "target": 7415,
+          "upper_ok": true
+        },
+        "8": {
+          "lower_fail": true,
+          "target": 26483,
+          "upper_ok": true
+        }
+      },
+      "targets_1_to_5": [
+        4,
+        13,
+        46,
+        163,
+        582
+      ],
+      "targets_match_4_13_46_163_582": true
+    },
+    "counterexample_report": {
+      "left_right_normalisation_identity": true,
+      "rank_one_spanning": {
+        "E01_E10_E11_ranks": [
+          1,
+          1,
+          1
+        ],
+        "all_have_M00_zero": true,
+        "refutes_rank_one_spanning_claim": true,
+        "span_dim": 3,
+        "traces_E12_vs_E11": [
+          0,
+          1
+        ]
+      },
+      "singular_basis_counterexample": {
+        "ranks": [
+          1,
+          1,
+          1
+        ],
+        "refutes_all_individual_singular_inference": true,
+        "sum_det": "-1",
+        "sum_rank": 2
+      }
+    },
+    "determinant_polynomial": {
+      "Delta_terms": 4,
+      "det_I2_tensor_X_eq_Delta_squared": true,
+      "det_I2_tensor_X_terms": 10,
+      "det_sum_c_S_eq_minus_Delta_squared": true,
+      "det_sum_c_S_terms": 10,
+      "rank_spectrum_theorem": "nonzero elements of W_pauli=~I2 tensor M2 have rank 2 or 4; rank 1 and rank 3 do not occur (rank(I2 tensor X)=2 rank(X))"
+    },
+    "f2_orthogonality": {
+      "all_cross_zero": 3,
+      "assignments": 729,
+      "expected_3_and_3": true,
+      "good_offdiagonal": 3
+    },
+    "gf3_compression": {
+      "D3_type_classes": 0,
+      "image_dimension_histogram": {
+        "3": 64,
+        "4": 1536
+      },
+      "matches_sibling_claims": true,
+      "max_independent_diagonal_batch_histogram": {
+        "0": 576,
+        "1": 768,
+        "2": 256
+      },
+      "projective_lines": 40,
+      "rank3_pair_classes": 1600
+    },
+    "gf_rank_distribution": {
+      "closed_form_check": {
+        "formula": "#rank0=1, #rank2=(p-1)(p+1)^2, #rank4=p^4-1-#rank2",
+        "p3_matches": true,
+        "p5_matches": true
+      },
+      "gf3": {
+        "0": 1,
+        "2": 32,
+        "4": 48
+      },
+      "gf5": {
+        "0": 1,
+        "2": 144,
+        "4": 480
+      }
+    },
+    "m2": {
+      "R_M2_at_least_5_from_slice": "no rank-one slice => 4-term rank decomposition impossible => R>=5",
+      "block_identity_under_row_perm_0_2_1_3": true,
+      "box_is_size_2_matching": true,
+      "box_terms": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          3,
+          2
+        ]
+      ],
+      "monomial_box_search": {
+        "checked": 3375,
+        "count_at_max": 16,
+        "matches_sibling_3375_2_16": true,
+        "max_r": 2
+      },
+      "no_rank1_slices": true,
+      "nonzero_slice_rank_histogram_on_grid": {
+        "2": 32,
+        "4": 48
+      },
+      "slice_dets": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "support": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          0
+        ],
+        [
+          1,
+          3,
+          2
+        ],
+        [
+          2,
+          0,
+          1
+        ],
+        [
+          2,
+          1,
+          3
+        ],
+        [
+          3,
+          2,
+          1
+        ],
+        [
+          3,
+          3,
+          3
+        ]
+      ],
+      "support_size": 8
+    },
+    "negative_control": {
+      "grid_rank1_elements_found": 152,
+      "image_dimension": 4,
+      "negative_control_certified": true,
+      "triple_with_left_and_right_rank_2_but_no_D3_type": {
+        "coefficients": [
+          [
+            -4,
+            -4,
+            -4,
+            -4
+          ],
+          [
+            -1,
+            3,
+            -1,
+            3
+          ],
+          [
+            0,
+            -4,
+            0,
+            -3
+          ]
+        ],
+        "left_factor_rank": 2,
+        "matrix_rank_span_dim": 3,
+        "right_factor_rank": 2
+      }
+    },
+    "pt_audit": {
+      "T_D4_family_distinction": "algebraic_sep T_{D4,1} has support 64 and profile [8,8,64,8,64,8,8]; the round-17 trace tensor sum_{abcd=e} has support 512 and profile [8,8,20,8,8,8,8]",
+      "T_D4_trace_tensor_profile": "cited from committed round17_balcon/round17_isospectral text: support 512, canonical ranks [8,8,20,8,8,8,8], mask 5 non-flat",
+      "T_D4_trace_tensor_support": 512,
+      "balanced": {
+        "T_C4_trivial": true,
+        "T_D4_cocycle_trivial": true,
+        "T_pauli": true,
+        "T_trivial": true
+      },
+      "balanced_1_uniform_rigidity": "if S=(x A_i)T with A_i invertible and both S,T balanced, then A_i A_i^dagger = c_i I, so A_i is scalar x unitary; hence non-LU => non-GL => restriction-incomparable on concise balanced tensors (proof restated, not re-derived in core)",
+      "gauge_mismatch_response_verdict": "algebraic_sep PT-rank separations strengthen orbit inequivalence to single-copy restriction-incomparability for balanced concise pairs; they still do not exhibit a monotone/spectral-point value gap; class-K points remain blind on flat profiles",
+      "profiles": {
+        "T_C4_trivial": {
+          "1": 4,
+          "11": 4,
+          "13": 4,
+          "3": 4,
+          "5": 16,
+          "7": 4,
+          "9": 16
+        },
+        "T_D4_cocycle_trivial": {
+          "1": 8,
+          "11": 8,
+          "13": 8,
+          "3": 8,
+          "5": 64,
+          "7": 8,
+          "9": 64
+        },
+        "T_pauli": {
+          "1": 4,
+          "11": 4,
+          "13": 4,
+          "3": 4,
+          "5": 16,
+          "7": 4,
+          "9": 16
+        },
+        "T_trivial": {
+          "1": 4,
+          "11": 4,
+          "13": 4,
+          "3": 4,
+          "5": 16,
+          "7": 4,
+          "9": 16
+        }
+      },
+      "pt_ranks": {
+        "T_C4_trivial": {
+          "PT_rank_rho01": 4,
+          "rank_rho01": 4
+        },
+        "T_D4_cocycle_trivial": {
+          "PT_rank_rho01": 20,
+          "rank_rho01": 8
+        },
+        "T_pauli": {
+          "PT_rank_rho01": 16,
+          "rank_rho01": 4
+        },
+        "T_trivial": {
+          "PT_rank_rho01": 4,
+          "rank_rho01": 4
+        }
+      },
+      "spectator_filter_PT_noninvarianance": {
+        "PT_rank_rho01": 16,
+        "changes_4_to_16": true,
+        "filter": [
+          1,
+          2,
+          1,
+          1
+        ],
+        "rank_rho01": 4,
+        "shows_PT_rank_not_GL_invariant": true
+      },
+      "twisted_pair_rank_equal_16": {
+        "T_pauli": {
+          "R_asymptotic": 16,
+          "R_exact": 16,
+          "crossing_rank": 16,
+          "reason": "support upper bound 16 equals {02}|{13} flattening rank lower bound 16; powers likewise d^{2n}",
+          "support": 16
+        },
+        "T_trivial": {
+          "R_asymptotic": 16,
+          "R_exact": 16,
+          "crossing_rank": 16,
+          "reason": "support upper bound 16 equals {02}|{13} flattening rank lower bound 16; powers likewise d^{2n}",
+          "support": 16
+        }
+      }
+    },
+    "q2_adv_coset": {
+      "all_invertible_coset_distribution": {
+        "2:0,1": 24,
+        "2:0,2": 24,
+        "2:1,2": 24
+      },
+      "all_singleton_cosets_all_invertible": true,
+      "bad_configurations": 0,
+      "configurations": 72,
+      "unused_coordinate_P_x0_dets": [
+        "1",
+        "-1",
+        "-1",
+        "1"
+      ]
+    },
+    "slice_normal_forms": {
+      "K_det": "4",
+      "P_det": "-4",
+      "Q0_det": "4",
+      "Q1s_det": "-4",
+      "S_dets": [
+        "-1",
+        "-1",
+        "-1",
+        "-1"
+      ],
+      "all_normal_form_identities": true,
+      "geom_identity_Pinv_M_a_P_eq_I2_tensor_rho_a": true,
+      "geom_slice_space_eq_pauli_slice_space": false,
+      "q2_adv_K_W_i_eq_T_index_K": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "q2_adv_K_mapping_all_hit": true,
+      "q2_adv_W_in_span_I_I_I_X_X_Z_X_XZ": true,
+      "q2_proof_identity_Q0T_S_Q1s_eq_2_Xc_tensor_I2": true,
+      "slice_space_basis_note": "q2_proof/q2_adv slice space V=span{S_c} and geometry_compression A-slice space W=span{M_a}=span{S_c CZ} are distinct 4-dim subspaces of M_4, each left-right equivalent to M_2 tensor I_2; literal equality across conventions is false"
+    }
+  },
+  "residual_risks": [
+    "Q(M_2)=2 proof audited via exact slice/box certificates and line-by-line symbolic case arguments, but not machine-formalized; GF(3) exhaustive verification covers only GF(3) (1600 classes), not all fields symbolically.",
+    "Q(T_pauli)=2 proof verified by re-deriving all lemmas and reproducing exact certificates; no independent formal proof assistant check.",
+    "Layout-invariant CA cost analysis is restricted to cyclic one-dimensional linear additive CA and ring-automorphism relabeling; general graph layouts and nonlinear/partitioned classes are not covered.",
+    "R(A_pauli)=7 cited from committed sibling Strassen 7-term certificate; not recomputed in this lane.",
+    "2026 preprints (Hexagon 2612.04515v1; VZ26 etc.) are unrefetched/unrefereed; Hexagon fetch failed DNS; no priority or novelty claim.",
+    "Geometric rank and asymptotic endpoints of M_2 rely on cited external theorems (KMZ20, Strassen 1987/1988, Landsberg 2006); Strassen originals not fetched.",
+    "The T_D4 trace tensor profile [8,8,20,8,8,8,8] is cited from committed Round-17 text (not recomputed; support 512); the support-64 cocycle profile [8,8,64,8,64,8,8] is recomputed here.",
+    "Exact R(M_2)=7 and R~(M_2)=2^omega remain cited; Q~ in [c,4], omega>2, R~(U_3)>3 and Q(M_m) for m>=3 remain open.",
+    "Bounded searches certify finite facts only; no finite scan is promoted to an asymptotic theorem."
+  ],
+  "round": 18,
+  "startup_web_search": {
+    "failed_fetches": [
+      {
+        "error": "DNS failure getaddrinfo EAI_AGAIN hexagonmath.org",
+        "note": "2026 Hexagon entry 'A quadratic bound for the exact subrank of matrix multiplication' (Vengrovski, 20 Dec 2026) could not be fetched; not used as evidence.",
+        "url": "https://hexagonmath.org/2612.04515v1",
+        "used": false
+      }
+    ],
+    "fetch_content_response_ids": [
+      "my0sx7une7613p"
+    ],
+    "fetched_urls": [
+      "https://ar5iv.labs.arxiv.org/html/1709.07851",
+      "https://ar5iv.labs.arxiv.org/html/2002.09472"
+    ],
+    "queries": [
+      "subrank of 2x2 matrix multiplication tensor Q(M_2) exact value",
+      "Kopparty Moshkovitz Zuiddam geometric rank subrank matrix multiplication M_2 = 2",
+      "exact subrank matrix multiplication tensor 2x2 equals 2 proof",
+      "\"exact subrank\" \"matrix multiplication\" 2x2 open problem",
+      "arxiv quadratic bound exact subrank matrix multiplication 2612.07631"
+    ],
+    "web_search_response_ids": [
+      "my0stxai302q9a",
+      "my0swcgufm2ni6"
+    ]
+  },
+  "test_command": "python3 -m pytest -q tests/test_round18_heterodox2.py",
+  "verdict_counts": {
+    "confirmed": 10,
+    "confirmed_with_counterexample": 1,
+    "confirmed_with_qualification": 4,
+    "confirmed_with_reframing": 4,
+    "outdated": 1,
+    "refuted": 2
+  },
+  "verdict_ledger": [
+    {
+      "evidence": "Proof audited line by line; slice identities, Case-A patterns and Lemma 3 obstruction reproduced exactly; no gap found.",
+      "id": "V01",
+      "target": "R18Q2P-07 (Q(T_pauli)=2)",
+      "verdict": "confirmed"
+    },
+    {
+      "evidence": "Independent Q(i) enumeration: 72 configurations, 0 bad, exactly 2 all-invertible cosets at singleton blocks in all 72; support partitions 60=24+36.",
+      "id": "V02",
+      "target": "R18Q2A-08 (independent Q(T_pauli)=2) and R18Q2A-07 (72-case coset)",
+      "verdict": "confirmed"
+    },
+    {
+      "evidence": "Sibling text now committed; both proofs agree; C13 open item resolved.",
+      "id": "V03",
+      "target": "R18Q2A-09/C13 and reconciliation with q2_proof",
+      "verdict": "confirmed_with_reframing"
+    },
+    {
+      "evidence": "1600 classes, dim hist {3:64,4:1536}, batch hist {0:576,1:768,2:256}, 0 D3-type; negative control dim 4 with three independent rank-one matrices of factor ranks 2,2.",
+      "id": "V04",
+      "target": "R18COMP-06 (Theorem 2) and GF(3) classification",
+      "verdict": "confirmed"
+    },
+    {
+      "evidence": "Slice block identity verified on 81 coefficient tuples; ranks 2/4 only; box <2>; exhaustive 3375 monomial boxes max 2 count 16; two-cover argument steps verified symbolically.",
+      "id": "V05",
+      "target": "R18MM-03 (Q(M_2)=2)",
+      "verdict": "confirmed"
+    },
+    {
+      "evidence": "KMZ20 Theorem 1 gives Q(M_2)<=GR(M_2)=3 (rules out 4); Theorem 3 gives only Q_bar(M_2)=3; Q(M_2)=2 proof rules out 3.",
+      "id": "V06",
+      "target": "secondary summary Q(M_2)=4 and committed note Q(M_2)=3",
+      "verdict": "refuted"
+    },
+    {
+      "evidence": "Exact singleton marginals 4I_4 for all three parties of A_pauli (and A_triv); balanced matched-B pair.",
+      "id": "V07",
+      "target": "R18COMP-18 subclaim 'A_pauli is not balanced'",
+      "verdict": "refuted"
+    },
+    {
+      "evidence": "R18Q2P-07/R18Q2A-08/R18COMP-09 prove Q(T_pauli)=2; R18COBS-04 <=3 remains true but non-sharp.",
+      "id": "V08",
+      "target": "R18COBS-12/13 Q(T_pauli) in {2,3} / <=3",
+      "verdict": "outdated"
+    },
+    {
+      "evidence": "All 38 n in [4,60], 3 not dividing n: inverse identity, support residue formula, rho formulas and distinctness verified.",
+      "id": "V09",
+      "target": "R18CA-02/03 Rule-150 inverse and duality spectrum",
+      "verdict": "confirmed"
+    },
+    {
+      "evidence": "Exact in fixed Model G coordinate; layout-dependent under ring automorphism: n=5 conjugacy swaps P5/Q5 (both layout-min costs 1), n=7/8 decimation reduces rho(Q) to floor((n-1)/3), n=11 flips ordering.",
+      "id": "V10",
+      "target": "R18CA-05 'intrinsic' causal costs A_min=rho",
+      "verdict": "confirmed_with_counterexample"
+    },
+    {
+      "evidence": "Standard-coordinate constants verified m=3..6; Q-optimal decimated coordinate gives tie (N=16,64) or gap 1 (N=8,32); layout-invariant separate-min costs are 1 vs floor((N-1)/3).",
+      "id": "V11",
+      "target": "R18CAB-04 all-m N=2^m separation N^2 vs 4N",
+      "verdict": "confirmed_with_qualification"
+    },
+    {
+      "evidence": "Proof audited; V_min=n and unbounded depth=1 tie for both members, all separating coordinates are range-weighted.",
+      "id": "V12",
+      "target": "R18CAB-02 universal W_R_min and depth triviality",
+      "verdict": "confirmed"
+    },
+    {
+      "evidence": "True for B-factorizable functionals; quantitative worst-case error bound is tautological from matched B; interpretation is gauge mismatch.",
+      "id": "V13",
+      "target": "R18CAB-06 cut-determined no-go",
+      "verdict": "confirmed_with_reframing"
+    },
+    {
+      "evidence": "Any function of B agrees on matched pair; no new obstruction beyond B-incompleteness.",
+      "id": "V14",
+      "target": "R18CA-06 spectral-blindness no-go",
+      "verdict": "confirmed_with_reframing"
+    },
+    {
+      "evidence": "Profiles/PT ranks reproduced for C4 4, F2^2 4 vs 16, D4 cocycle 20; spectator filter shows PT rank not GL invariant in general; balanced rigidity gives restriction-incomparability on balanced concise pairs.",
+      "id": "V15",
+      "target": "R18ALSEP Theorem A/D PT-rank pairs",
+      "verdict": "confirmed"
+    },
+    {
+      "evidence": "Genuine single-copy rank gap 4 vs 7 for 3-party A tensors; 4-party T_{G,alpha} have equal exact/asymptotic rank 16 and spectra; not a 4-party monotone cost.",
+      "id": "V16",
+      "target": "R18ALSEP 'noncommutativity cost'",
+      "verdict": "confirmed_with_qualification"
+    },
+    {
+      "evidence": "Targets 4,13,46,163,582 exact; n=2 Pauli <=12<13; equivalence definitional (Fekete) and spectral equivalence valid given Q~>=c and compactness.",
+      "id": "V17",
+      "target": "R18COBS-01/02/04/11 targets and equivalences",
+      "verdict": "confirmed_with_reframing"
+    },
+    {
+      "evidence": "CVZ Example 1.4 verified: k=4 gauge points zeta_(i)(T)=dim V_i=4 at n=1, hence 4^n on powers.",
+      "id": "V18",
+      "target": "R18COBS-06 gauge points value 4^n",
+      "verdict": "confirmed"
+    },
+    {
+      "evidence": "Balanced tensors polystable (cited GIT); rank=border=16^n exact by support and crossing flattening squeeze; no strict degeneration.",
+      "id": "V19",
+      "target": "R18COBS-10 polystability/no degeneration",
+      "verdict": "confirmed_with_qualification"
+    },
+    {
+      "evidence": "Conditional on Q~(M_2)=4, R~(M_2)=2^omega and 3-party GP realization; no omega>2 claim; single-copy Q/R separate unconditionally.",
+      "id": "V20",
+      "target": "R18MM-06 spectral separator iff omega>2",
+      "verdict": "confirmed_with_qualification"
+    },
+    {
+      "evidence": "Different tensors: support 512 profile [8,8,20,8,8,8,8] vs support 64 profile [8,8,64,8,64,8,8]; algebraic_sep profile recomputed.",
+      "id": "V21",
+      "target": "R18MM-09 D4 trace vs algebraic_sep D4 cocycle",
+      "verdict": "confirmed"
+    },
+    {
+      "evidence": "Self-flagged coordinate dependence; not a local-GL invariant.",
+      "id": "V22",
+      "target": "R18COMP-13 evaluation matroid GL non-invariance",
+      "verdict": "confirmed"
+    }
+  ]
+}

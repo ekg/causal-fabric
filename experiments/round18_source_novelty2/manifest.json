@@ -1,0 +1,36 @@
+{
+  "check_count": 14,
+  "claim_count": 14,
+  "command": "python3 -m experiments.round18_source_novelty2.run_all",
+  "evidence_type": "independent web_search/fetch_content primary-source provenance (exact URLs, versions, DOIs, authors, theorem numbers, response ids, declared ASCII quote sha256 and record sha256), deterministic exact arithmetic checks over int/Fraction/GF(2)/GF(p), novelty verdict ledger, clash register, read-only committed-artifact reconciliation, and committed-file SHA-256 snapshots",
+  "lane": "round18_source_novelty2",
+  "notes": "Round-18 Wave-7 independent source/novelty audit. 14 exact checks pass (0 failures). 30 primary/secondary source records with fetched text or arXiv API metadata. Major findings: (1) literature collision -- Q~(Alt_3)=3 proved in Gesmundo-Zuiddam arXiv:2307.06115v2 Lemma 2.5, contradicting R18MMD-10 open claim; (2) MAS-3 majorization direction inverted (explicit diag(1,1,1,2) filter counterexample); (3) manuscript_audit base inconsistency (3 failed checks vs stale claims/tests) and stale root docs/superseded target-13/46 status; (4) spectral_exotic2 BREMMER12 wrong authors/title; (5) various minor author/attribution omissions. Bounded novelty confirmed for crossing-cut Sylvester bound, 4^n-2 Fourier theorem, class/pair structured bounds and layout/tau package; Hexagon quadratic bound is unrefereed AI-generated.",
+  "notes_file": "notes.md",
+  "owner": "round18-source-novelty2",
+  "parameters": {
+    "k1_flattening_dims": "<=96 columns",
+    "no_floats_rng_clock": true,
+    "rectangular_formats": 64,
+    "rule150_n_range": [
+      4,
+      60
+    ],
+    "tensor_power_n": 2,
+    "unit_census_n_max": 14
+  },
+  "prefix": "R18SRC2-",
+  "results_bytes": 162757,
+  "results_file": "data/results.json",
+  "results_sha256": "b6b7035750e1222a981af45fd06a55ba860de349f6b6b192022b8a5266875f72",
+  "round": 18,
+  "source_sha256": {
+    "experiments/round18_source_novelty2/__init__.py": "132f7d6dc8bf6dafa6cab157f7bfaf7e566768c02b1e6b9f8c4355eb3c08f7de",
+    "experiments/round18_source_novelty2/claims.tsv": "beb0dc0ba1553b800381b884ab7de5ee050e98b901d214b32befba0a953dec99",
+    "experiments/round18_source_novelty2/core.py": "9c30d5d7957fa80ecb1205daf162bb092d8ed04c2712a49ada8476d1df6c6415",
+    "experiments/round18_source_novelty2/notes.md": "c0192000832a590ba5314d44b2574911a62074dff7352a8f49e208bc97c90d5b",
+    "experiments/round18_source_novelty2/run_all.py": "610445221162892b9622c8fd83dfbae68e86d9f4591b69a308691bd5d3c0487b",
+    "experiments/round18_source_novelty2/sections.py": "cde4d1f4bad576a1663822c113a05e77a55a4e18316748d7b668af9653b4736f",
+    "tests/test_round18_source_novelty2.py": "52e5ecab55c3fe28cc50e900e4a530590c0d113d9ef971378f64164e3e0d17a2"
+  },
+  "test_command": "python3 -m pytest -q tests/test_round18_source_novelty2.py"
+}

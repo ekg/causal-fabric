@@ -1,0 +1,3724 @@
+{
+  "check_summary": {
+    "failed": 0,
+    "failed_ids": [],
+    "passed": 20,
+    "total": 20
+  },
+  "checks": [
+    {
+      "details": {
+        "files_scanned": [
+          "__init__.py",
+          "core.py",
+          "run_all.py",
+          "sections.py"
+        ],
+        "float_literals_found": [],
+        "forbidden_imports_found": [],
+        "passed": true,
+        "sibling_imports_found": []
+      },
+      "id": "C01",
+      "name": "static_hygiene_no_float_no_sibling_import",
+      "passed": true,
+      "summary": "AST scan of owned modules: no forbidden imports, no float literals, no sibling imports"
+    },
+    {
+      "details": {
+        "b_d2": [
+          [
+            2,
+            2,
+            2
+          ],
+          [
+            false,
+            false,
+            false
+          ]
+        ],
+        "b_ghz": [
+          [
+            2,
+            2,
+            2
+          ],
+          [
+            true,
+            true,
+            true
+          ]
+        ]
+      },
+      "id": "C02",
+      "name": "definitions_and_B_not_GL_invariant",
+      "passed": true,
+      "summary": "canonical masks exact; D_2=(diag(1,sqrt2))^x3 GHZ has different B profile from GHZ (D2 non-flat {2/3,1/3}, GHZ flat {1/2,1/2}); B is not GL-invariant"
+    },
+    {
+      "details": {
+        "F_det": "16",
+        "P_det": "-1",
+        "Phi_det": "4"
+      },
+      "id": "C03",
+      "name": "exact_GL_equivalences_Fourier_Wedderburn_gauge",
+      "passed": true,
+      "summary": "F^2=4I maps A_trivial to 16 Delta_4; Phi (det 4) maps A_pauli to 4 M_2_mult; compose with transpose P gives 4 M_2; diagonal gauge maps A_alternating to A_trivial"
+    },
+    {
+      "details": {
+        "cuts_match": true,
+        "normalization": "1"
+      },
+      "id": "C04",
+      "name": "p4_exact_weight_certificate",
+      "passed": true,
+      "summary": "6-term rational squared-weight tensor has exact diagonal Gram marginals p4=(u2|u3|u4) with weights sum 1; membership in full moment polytope exact; nonmembership in Delta(M_2) cited external Thm 1.4"
+    },
+    {
+      "details": {
+        "D2_bits": "1",
+        "W3_bits": "-2/3 + log2(3)"
+      },
+      "id": "C05",
+      "name": "D2_W3_exact_B_match_Delta_CVZ_separation",
+      "passed": true,
+      "summary": "D_2 and W_3 have matched profile {1/3,2/3}; lambda=(1/2,1/2,1/2) in Delta(D_2) but lambda sum 3/2<2 excludes Delta(W_3); uniform CVZ values exact 1 vs log2 3-2/3 and 2>(27/4)^(1/3)"
+    },
+    {
+      "details": {
+        "ranks": [
+          4,
+          4,
+          4
+        ]
+      },
+      "id": "C06",
+      "name": "Delta4_M2_B_match_CVZ_blind_p4_Delta_difference",
+      "passed": true,
+      "summary": "Delta_4 and M_2 matched flat profile [4,4,4]; all CVZ quantum functionals equal 2 bits (F=4); p4 separates Delta(Delta_4) from Delta(M_2) conditionally on Thm 1.4"
+    },
+    {
+      "details": {
+        "PT": [
+          4,
+          16,
+          16
+        ]
+      },
+      "id": "C07",
+      "name": "T_trivial_T_pauli_B_match_CVZ_blind_PT_and_rigidity",
+      "passed": true,
+      "summary": "4-party T_trivial/T_pauli/alternating matched flat profile [4,4,16,4,16,4,4]; CVZ values equal (18/7 uniform, 2 singleton, 10/3 two-two); PT ranks 4 vs 16; spectator filter changes PT rank 4->16 showing PT is not GL-invariant; balanced rigidity supplies non-GL"
+    },
+    {
+      "details": {
+        "uniform_bits": "20/7"
+      },
+      "id": "C08",
+      "name": "OA_AME44_matched_maximal_flat_CVZ_blind_open_M",
+      "passed": true,
+      "summary": "OA_plus/OA_minus matched maximal-rank flat profile [4,16,16,4,16,4,4]; all CVZ values equal 20/7 bits; M/Delta equality open; no separator claimed"
+    },
+    {
+      "details": {
+        "bits": "log2(3)"
+      },
+      "id": "C09",
+      "name": "Y3_U3_matched_flat_profile_CVZ_equal_open",
+      "passed": true,
+      "summary": "Y_3=Delta_3 and U_3=cw_2 matched flat profile [3,3,3]; all CVZ weights equal log2 3 bits; M/Delta equality open; separator iff R~(U_3)>3 inherited"
+    },
+    {
+      "details": {
+        "D4_flat": [
+          true,
+          true,
+          false,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "id": "C10",
+      "name": "K4_and_D4_Q8_profile_negative_LU_equivalence",
+      "passed": true,
+      "summary": "K_4 flat profile [4,4,16,4,4,4,4] (uniform 16/7 bits); D4/Q8 support-512 group tensors profile [8,8,20,8,8,8,8] with mask 5 non-flat; LU equivalent cited => no separation; distinct from support-d^2 family"
+    },
+    {
+      "details": {
+        "profiles": {
+          "alternating": [
+            4,
+            4,
+            4
+          ],
+          "pauli": [
+            4,
+            4,
+            4
+          ],
+          "trivial": [
+            4,
+            4,
+            4
+          ]
+        }
+      },
+      "id": "C11",
+      "name": "cocycle_family_universal_flat_profile_and_noncommutative_contrast",
+      "passed": true,
+      "summary": "F_2^2 trivial/Pauli/alternating cocycle tensors all B-flat rank [4,4,4]; Fourier/Wedderburn/Gauge exact GL relations link Pauli twist to Delta_4/M_2 distinction"
+    },
+    {
+      "details": {
+        "D2_CVZ": {
+          "2": "1"
+        },
+        "W3_CVZ": {
+          "2": "-2/3",
+          "3": "1"
+        }
+      },
+      "id": "C12",
+      "name": "strict_information_hierarchy_B_CVZ_MDelta",
+      "passed": true,
+      "summary": "B fails to determine CVZ (D_2/W_3 differ at CVZ despite matched B); CVZ fails to determine M/Delta (Delta_4/M_2 equal at every CVZ value despite p4); M/Delta determines CVZ lower and n=3 upper values"
+    },
+    {
+      "details": {
+        "theorem1_9": true
+      },
+      "id": "C13",
+      "name": "asymptotic_restriction_no_go_records",
+      "passed": true,
+      "summary": "2503.22633v1 Theorem 1.9/Proposition 2.7/Example 4.4 recorded; Delta_4 lesssim M_2 with p4 in Delta(Delta_4) minus Delta(M_2); conditional reverse fails if omega>2; 2^2=4 base case exact"
+    },
+    {
+      "details": {
+        "checks": [
+          true,
+          true
+        ]
+      },
+      "id": "C14",
+      "name": "orbit_supremum_definition_and_flat_CVZ_consistency",
+      "passed": true,
+      "summary": "Definitions record Delta_T=pi(M(T)) and orbit-supremum dependence; flat CVZ values on T_trivial/T_pauli consistent exact 18/7 and 2 bits"
+    },
+    {
+      "details": {
+        "bracket": [
+          3571652,
+          3571653
+        ]
+      },
+      "id": "C15",
+      "name": "coherent_monomial_constant_exact_cube_bounds",
+      "passed": true,
+      "summary": "c=(729/16)^(1/3)=9/2^(4/3) bracketed exactly by 3571652/10^6 < c < 3571653/10^6 using integer cubes; c^2>6 witness 531441>55296"
+    },
+    {
+      "details": {
+        "sources": [
+          "BCFLN26",
+          "CVZ17",
+          "KLEINBERG_CARRIED",
+          "STRASSEN_CARRIED",
+          "VBCLNWZ25",
+          "VZ26",
+          "WDGC13"
+        ]
+      },
+      "id": "C16",
+      "name": "primary_sources_exact_provenance_and_hashes",
+      "passed": true,
+      "summary": "All primary source records contain version/URL/theorem labels/response ids/caveats; declared ASCII snippets carry SHA-256 hashes"
+    },
+    {
+      "details": {
+        "rows": 12
+      },
+      "id": "C17",
+      "name": "master_table_complete_and_consistent",
+      "passed": true,
+      "summary": "master table has 12 rows with all required fields and unique names"
+    },
+    {
+      "details": {
+        "open": 8,
+        "risks": 9
+      },
+      "id": "C18",
+      "name": "open_ledger_and_residual_risks_preserved",
+      "passed": true,
+      "summary": "Open problems OPEN-G1..G8 and residual risks recorded; no priority/novelty overclaim; conditional external premisses flagged"
+    },
+    {
+      "details": {
+        "float_paths": []
+      },
+      "id": "C19",
+      "name": "results_contain_no_floats_and_json_deterministic",
+      "passed": true,
+      "summary": "recursive scan: no float values in results; JSON contains no NaN/Infinity; sorted keys/indent deterministic"
+    },
+    {
+      "details": {
+        "claim_rows": 16
+      },
+      "id": "C20",
+      "name": "lane_artifacts_claims_prefix_notes_present",
+      "passed": true,
+      "summary": "claims.tsv has 16 rows all prefixed R18GAUGE-; notes.md present nonempty"
+    }
+  ],
+  "command": "python3 -m experiments.round18_gauge_reformulation.run_all",
+  "definitions": {
+    "B(T)": "complete labelled bipartition profile: tuple of probability measures mu_A(T)=sum_{lambda_i>0} lambda_i delta_{lambda_i} over all nonempty proper labelled cuts A (complements agree for pure tensors; canonical masks choose the side containing party 0).",
+    "CVZ_quantum_functional": "H_theta(psi)=sum_{S in B} theta(S) H(rho_S(psi)); E_theta(T)=sup_{A_i in GL} H_theta((x A_i)T); F_theta(T)=2^{E_theta(T)} for theta in P(B); upper quantum functional E^theta, equality E^theta=E_theta for theta in P_s(B) (CVZ Theorem 3.30, Corollary 3.31), hence for all theta when n=3.",
+    "Delta_T": "entanglement/moment polytope: closure{ (spec rho_1(s),...,spec rho_n(s)) : s in closure(GL.V) of the GL-orbit of T }, ordered eigenvalue vectors; CVZ arXiv:1709.07851v3 Sec. 1.3; 2503.22633v1 Definition 1.1 and Theorem 1.2 (bounded convex polytope with rational vertices).",
+    "G_GL": "local invertible linear group prod_i GL(V_i); M, Delta_T and all restriction-monotone spectral points are G_GL-invariant.",
+    "G_U": "local unitary group prod_i U(V_i); B is G_U-invariant.",
+    "M(T)": "closure{ B((A_1 (x) ... (x) A_n)T) : A_i in GL(V_i) } in the compact product of probability-measure spaces; normalisation by <.,.> is included in B.",
+    "balanced": "rho_i(T)=I_{d_i}/d_i for every party i (1-uniform).",
+    "caps": {
+      "d4_q8_group_order": 8,
+      "no_clock": true,
+      "no_floats": true,
+      "no_randomness": true,
+      "no_sibling_imports": true,
+      "note": "bounded exact certificates certify finite facts only; no finite scan is promoted to an asymptotic theorem.",
+      "pm_3_local_dim": 4,
+      "pm_3_terms": 6,
+      "profile_gram_max_side_dim": 64,
+      "pt_matrix_dim": 16,
+      "small_charpoly_max_dim": 4,
+      "tensor_support_max": 512
+    },
+    "cocycle_tensor": "for a finite group G and normalised unit-modulus 2-cocycle alpha: A_{G,alpha}=sum_{a,b} alpha(a,b)|a,b,ab> (3-party, dims |G|); T_{G,alpha}=sum alpha(a,b)|a,b,ab,(ab)^{-1}> (4-party duplicated-output, dims |G|).",
+    "fields": "all lane certificates are over Q (int, Fraction) and exact log expressions in Q[log_2 p]; tensor amplitudes for weighted-support certificates are positive square roots of declared rational squared weights; asymptotic/spectral statements over C use cited theorems and are labelled conditional where external.",
+    "flat_cut": "rho_b(T)=Pi_b/r_b with Pi_b the support projector and r_b the cut rank (all nonzero eigenvalues equal 1/r_b).",
+    "orbit_supremum_functional": "for continuous psi on the profile space, F_psi(T)=sup_{g in GL} psi(B(gT)) = sup_{mu in M(T)} psi(mu); these are precisely the continuous functionals that factor through M(T).",
+    "parties": "[n] = {0,...,n-1}; a labelled cut is a nonempty proper subset A; complementary cuts have equal nonzero reduced spectra for a pure tensor.",
+    "pi": "forgetful map from M(T) to Delta_T keeping only singleton-cut spectra (with eigenvalue multiplicities); Delta_T = pi(M(T)). For n=3 every bipartition is a singleton cut, so pi is a bijection between M(T) and Delta_T (up to the measure/eigenvalue encoding).",
+    "reduced_state": "rho_A(T) = Tr_{A^c}|T><T| / <T,T>; eigenvalues lambda_i >= 0 summing to 1.",
+    "restriction": "S <= T iff S=(x A_i)T for local linear maps A_i; S <=_asympt T (S lesssim T) iff S^{x n} <= T^{x(n+o(n))}; degeneration S trianglelefteq T is a limit of restrictions.",
+    "universal_spectral_point": "F: complex tensors -> R_{>=0} normalised F(<r>_k)=r, restriction-monotone, multiplicative under tensor product, additive under direct sum (CVZ arXiv:1709.07851v3 Sec. 1.1-1.2)."
+  },
+  "exact_results": {
+    "D2_W3": {
+      "B_matched": true,
+      "CVZ_separation_exact": "2 > (27/4)^(1/3) <=> 8 > 27/4",
+      "CVZ_uniform_theta_D2_bits": "1",
+      "CVZ_uniform_theta_D2_bits_dict": {
+        "2": "1"
+      },
+      "CVZ_uniform_theta_W3_bits": "-2/3 + log2(3)",
+      "CVZ_uniform_theta_W3_bits_dict": {
+        "2": "-2/3",
+        "3": "1"
+      },
+      "D2_profile": {
+        "all_flat": false,
+        "arity": 3,
+        "cuts": [
+          {
+            "charpoly": [
+              "1",
+              "-3",
+              "2"
+            ],
+            "diagonal_gram_certificate": true,
+            "flat": false,
+            "flat_eigenvalue": null,
+            "mask": 1,
+            "normalized_charpoly": [
+              "1",
+              "-1",
+              "2/9"
+            ],
+            "rank": 2,
+            "rest_dim": 4,
+            "side_dim": 2,
+            "spectrum_determined": true,
+            "trace": "3"
+          },
+          {
+            "charpoly": [
+              "1",
+              "-3",
+              "2"
+            ],
+            "diagonal_gram_certificate": true,
+            "flat": false,
+            "flat_eigenvalue": null,
+            "mask": 2,
+            "normalized_charpoly": [
+              "1",
+              "-1",
+              "2/9"
+            ],
+            "rank": 2,
+            "rest_dim": 4,
+            "side_dim": 2,
+            "spectrum_determined": true,
+            "trace": "3"
+          },
+          {
+            "charpoly": [
+              "1",
+              "-3",
+              "2"
+            ],
+            "diagonal_gram_certificate": true,
+            "flat": false,
+            "flat_eigenvalue": null,
+            "mask": 4,
+            "normalized_charpoly": [
+              "1",
+              "-1",
+              "2/9"
+            ],
+            "rank": 2,
+            "rest_dim": 4,
+            "side_dim": 2,
+            "spectrum_determined": true,
+            "trace": "3"
+          }
+        ],
+        "dims": [
+          2,
+          2,
+          2
+        ],
+        "label": "D2",
+        "masks_used": [
+          1,
+          2,
+          4
+        ],
+        "norm_sq": "3",
+        "ranks": [
+          2,
+          2,
+          2
+        ],
+        "support_size": 2
+      },
+      "GHZ3_is_in_Delta_D2_via_filter": "D2=(diag(1,sqrt(2)))^{x3}GHZ, invertible diagonal filter",
+      "GHZ3_marginal_lambda": [
+        "1/2",
+        "1/2",
+        "1/2"
+      ],
+      "GHZ3_profile": {
+        "all_flat": true,
+        "arity": 3,
+        "canonical_masks": [
+          1,
+          3,
+          5
+        ],
+        "cuts": [
+          {
+            "flat": true,
+            "flat_eigenvalue": "1/2",
+            "gram_mask": 1,
+            "mask": 1,
+            "normalized_charpoly": [
+              "1",
+              "-1",
+              "1/4"
+            ],
+            "rank": 2,
+            "rest_dim": 4,
+            "side_dim": 2,
+            "spectrum_determined": true,
+            "trace": "2"
+          },
+          {
+            "flat": true,
+            "flat_eigenvalue": "1/2",
+            "gram_mask": 4,
+            "mask": 3,
+            "normalized_charpoly": [
+              "1",
+              "-1",
+              "1/4"
+            ],
+            "rank": 2,
+            "rest_dim": 4,
+            "side_dim": 2,
+            "spectrum_determined": true,
+            "trace": "2"
+          },
+          {
+            "flat": true,
+            "flat_eigenvalue": "1/2",
+            "gram_mask": 2,
+            "mask": 5,
+            "normalized_charpoly": [
+              "1",
+              "-1",
+              "1/4"
+            ],
+            "rank": 2,
+            "rest_dim": 4,
+            "side_dim": 2,
+            "spectrum_determined": true,
+            "trace": "2"
+          }
+        ],
+        "dims": [
+          2,
+          2,
+          2
+        ],
+        "label": "GHZ_3",
+        "norm_sq": "2",
+        "ranks": [
+          2,
+          2,
+          2
+        ],
+        "support_size": 2
+      },
+      "W3_profile": {
+        "all_flat": false,
+        "arity": 3,
+        "cuts": [
+          {
+            "charpoly": [
+              "1",
+              "-3",
+              "2"
+            ],
+            "diagonal_gram_certificate": true,
+            "flat": false,
+            "flat_eigenvalue": null,
+            "mask": 1,
+            "normalized_charpoly": [
+              "1",
+              "-1",
+              "2/9"
+            ],
+            "rank": 2,
+            "rest_dim": 4,
+            "side_dim": 2,
+            "spectrum_determined": true,
+            "trace": "3"
+          },
+          {
+            "charpoly": [
+              "1",
+              "-3",
+              "2"
+            ],
+            "diagonal_gram_certificate": true,
+            "flat": false,
+            "flat_eigenvalue": null,
+            "mask": 2,
+            "normalized_charpoly": [
+              "1",
+              "-1",
+              "2/9"
+            ],
+            "rank": 2,
+            "rest_dim": 4,
+            "side_dim": 2,
+            "spectrum_determined": true,
+            "trace": "3"
+          },
+          {
+            "charpoly": [
+              "1",
+              "-3",
+              "2"
+            ],
+            "diagonal_gram_certificate": true,
+            "flat": false,
+            "flat_eigenvalue": null,
+            "mask": 4,
+            "normalized_charpoly": [
+              "1",
+              "-1",
+              "2/9"
+            ],
+            "rank": 2,
+            "rest_dim": 4,
+            "side_dim": 2,
+            "spectrum_determined": true,
+            "trace": "3"
+          }
+        ],
+        "dims": [
+          2,
+          2,
+          2
+        ],
+        "label": "W_3",
+        "masks_used": [
+          1,
+          2,
+          4
+        ],
+        "norm_sq": "3",
+        "ranks": [
+          2,
+          2,
+          2
+        ],
+        "support_size": 3
+      },
+      "W_polytope_upper_pyramid_lambda_sum_ge": "2",
+      "lambda_in_Delta_D2_not_Delta_W3": true,
+      "lambda_sum": "3/2",
+      "lambda_sum_lt_2": true
+    },
+    "Delta4_M2": {
+      "B_matched": true,
+      "CVZ_Delta4": {
+        "all_cuts_flat": true,
+        "log2_ranks": [
+          {
+            "2": "2"
+          },
+          {
+            "2": "2"
+          },
+          {
+            "2": "2"
+          }
+        ],
+        "ranks": [
+          4,
+          4,
+          4
+        ],
+        "weightings": {
+          "uniform_all_canonical": {
+            "F_minus_2_power": "2^(bits)",
+            "bits_dict": {
+              "2": "2"
+            },
+            "bits_display": "2"
+          },
+          "uniform_singletons": {
+            "F_minus_2_power": "2^(bits)",
+            "bits_dict": {
+              "2": "2"
+            },
+            "bits_display": "2"
+          },
+          "uniform_two_two": {
+            "F_minus_2_power": "2^(bits)",
+            "bits_dict": {
+              "2": "2"
+            },
+            "bits_display": "2"
+          }
+        }
+      },
+      "CVZ_M2": {
+        "all_cuts_flat": true,
+        "log2_ranks": [
+          {
+            "2": "2"
+          },
+          {
+            "2": "2"
+          },
+          {
+            "2": "2"
+          }
+        ],
+        "ranks": [
+          4,
+          4,
+          4
+        ],
+        "weightings": {
+          "uniform_all_canonical": {
+            "F_minus_2_power": "2^(bits)",
+            "bits_dict": {
+              "2": "2"
+            },
+            "bits_display": "2"
+          },
+          "uniform_singletons": {
+            "F_minus_2_power": "2^(bits)",
+            "bits_dict": {
+              "2": "2"
+            },
+            "bits_display": "2"
+          },
+          "uniform_two_two": {
+            "F_minus_2_power": "2^(bits)",
+            "bits_dict": {
+              "2": "2"
+            },
+            "bits_display": "2"
+          }
+        }
+      },
+      "CVZ_values_equal": true,
+      "Delta4_profile": {
+        "all_flat": true,
+        "arity": 3,
+        "canonical_masks": [
+          1,
+          3,
+          5
+        ],
+        "cuts": [
+          {
+            "flat": true,
+            "flat_eigenvalue": "1/4",
+            "gram_mask": 1,
+            "mask": 1,
+            "normalized_charpoly": [
+              "1",
+              "-1",
+              "3/8",
+              "-1/16",
+              "1/256"
+            ],
+            "rank": 4,
+            "rest_dim": 16,
+            "side_dim": 4,
+            "spectrum_determined": true,
+            "trace": "4"
+          },
+          {
+            "flat": true,
+            "flat_eigenvalue": "1/4",
+            "gram_mask": 4,
+            "mask": 3,
+            "normalized_charpoly": [
+              "1",
+              "-1",
+              "3/8",
+              "-1/16",
+              "1/256"
+            ],
+            "rank": 4,
+            "rest_dim": 16,
+            "side_dim": 4,
+            "spectrum_determined": true,
+            "trace": "4"
+          },
+          {
+            "flat": true,
+            "flat_eigenvalue": "1/4",
+            "gram_mask": 2,
+            "mask": 5,
+            "normalized_charpoly": [
+              "1",
+              "-1",
+              "3/8",
+              "-1/16",
+              "1/256"
+            ],
+            "rank": 4,
+            "rest_dim": 16,
+            "side_dim": 4,
+            "spectrum_determined": true,
+            "trace": "4"
+          }
+        ],
+        "dims": [
+          4,
+          4,
+          4
+        ],
+        "label": "Delta_4",
+        "norm_sq": "4",
+        "ranks": [
+          4,
+          4,
+          4
+        ],
+        "support_size": 4
+      },
+      "Delta_difference_conditional": "p4 in Delta(Delta4) and p4 not in Delta(M2) (external Theorem 1.4)",
+      "M2_profile": {
+        "all_flat": true,
+        "arity": 3,
+        "canonical_masks": [
+          1,
+          3,
+          5
+        ],
+        "cuts": [
+          {
+            "flat": true,
+            "flat_eigenvalue": "1/4",
+            "gram_mask": 1,
+            "mask": 1,
+            "normalized_charpoly": [
+              "1",
+              "-1",
+              "3/8",
+              "-1/16",
+              "1/256"
+            ],
+            "rank": 4,
+            "rest_dim": 16,
+            "side_dim": 4,
+            "spectrum_determined": true,
+            "trace": "8"
+          },
+          {
+            "flat": true,
+            "flat_eigenvalue": "1/4",
+            "gram_mask": 4,
+            "mask": 3,
+            "normalized_charpoly": [
+              "1",
+              "-1",
+              "3/8",
+              "-1/16",
+              "1/256"
+            ],
+            "rank": 4,
+            "rest_dim": 16,
+            "side_dim": 4,
+            "spectrum_determined": true,
+            "trace": "8"
+          },
+          {
+            "flat": true,
+            "flat_eigenvalue": "1/4",
+            "gram_mask": 2,
+            "mask": 5,
+            "normalized_charpoly": [
+              "1",
+              "-1",
+              "3/8",
+              "-1/16",
+              "1/256"
+            ],
+            "rank": 4,
+            "rest_dim": 16,
+            "side_dim": 4,
+            "spectrum_determined": true,
+            "trace": "8"
+          }
+        ],
+        "dims": [
+          4,
+          4,
+          4
+        ],
+        "label": "M_2",
+        "norm_sq": "8",
+        "ranks": [
+          4,
+          4,
+          4
+        ],
+        "support_size": 8
+      },
+      "all_CVZ_values_2_bits_F4": true,
+      "asymptotic_restriction_Delta4_lesssim_M2": "cited Strassen Q~(M_2)=4 (via committed sibling/literature)",
+      "p4": {
+        "all_singleton_marginals_match": true,
+        "cut_certificates": [
+          {
+            "diagonal_entries": [
+              "1/2",
+              "1/2",
+              "0",
+              "0"
+            ],
+            "diagonal_gram_certificate": true,
+            "mask": 1,
+            "matches_target": true,
+            "target_spectrum": [
+              "1/2",
+              "1/2",
+              "0",
+              "0"
+            ]
+          },
+          {
+            "diagonal_entries": [
+              "1/3",
+              "1/3",
+              "1/3",
+              "0"
+            ],
+            "diagonal_gram_certificate": true,
+            "mask": 2,
+            "matches_target": true,
+            "target_spectrum": [
+              "1/3",
+              "1/3",
+              "1/3",
+              "0"
+            ]
+          },
+          {
+            "diagonal_entries": [
+              "1/4",
+              "1/4",
+              "1/4",
+              "1/4"
+            ],
+            "diagonal_gram_certificate": true,
+            "mask": 4,
+            "matches_target": true,
+            "target_spectrum": [
+              "1/4",
+              "1/4",
+              "1/4",
+              "1/4"
+            ]
+          }
+        ],
+        "normalization_sum_weights": "1",
+        "p4_coordinates": [
+          [
+            "1/2",
+            "1/2",
+            "0",
+            "0"
+          ],
+          [
+            "1/3",
+            "1/3",
+            "1/3",
+            "0"
+          ],
+          [
+            "1/4",
+            "1/4",
+            "1/4",
+            "1/4"
+          ]
+        ],
+        "p4_in_Delta_Delta4": "cited: Delta(U_4)=Delta(C^4 x C^4 x C^4) in arXiv:2503.22633v1 Sec. 1",
+        "p4_in_full_moment_polytope": true,
+        "p4_not_in_Delta_M2": "cited: Theorem 1.4 of arXiv:2503.22633v1 (n=2,c=4)",
+        "terms": [
+          {
+            "amplitude_entry": "sqrt(1/4)",
+            "key": [
+              0,
+              0,
+              0
+            ],
+            "squared_weight": "1/4"
+          },
+          {
+            "amplitude_entry": "sqrt(1/6)",
+            "key": [
+              0,
+              1,
+              1
+            ],
+            "squared_weight": "1/6"
+          },
+          {
+            "amplitude_entry": "sqrt(1/12)",
+            "key": [
+              1,
+              0,
+              1
+            ],
+            "squared_weight": "1/12"
+          },
+          {
+            "amplitude_entry": "sqrt(1/12)",
+            "key": [
+              0,
+              2,
+              2
+            ],
+            "squared_weight": "1/12"
+          },
+          {
+            "amplitude_entry": "sqrt(1/6)",
+            "key": [
+              1,
+              1,
+              2
+            ],
+            "squared_weight": "1/6"
+          },
+          {
+            "amplitude_entry": "sqrt(1/4)",
+            "key": [
+              1,
+              2,
+              3
+            ],
+            "squared_weight": "1/4"
+          }
+        ]
+      },
+      "reverse_asymptotic_restriction_iff_omega_2": "M_2 lesssim Delta_4 => R~(M_2)=2^omega <= 4 = R~(Delta_4) => omega=2"
+    },
+    "GHZ3_profile": {
+      "all_flat": true,
+      "arity": 3,
+      "canonical_masks": [
+        1,
+        3,
+        5
+      ],
+      "cuts": [
+        {
+          "flat": true,
+          "flat_eigenvalue": "1/2",
+          "gram_mask": 1,
+          "mask": 1,
+          "normalized_charpoly": [
+            "1",
+            "-1",
+            "1/4"
+          ],
+          "rank": 2,
+          "rest_dim": 4,
+          "side_dim": 2,
+          "spectrum_determined": true,
+          "trace": "2"
+        },
+        {
+          "flat": true,
+          "flat_eigenvalue": "1/2",
+          "gram_mask": 4,
+          "mask": 3,
+          "normalized_charpoly": [
+            "1",
+            "-1",
+            "1/4"
+          ],
+          "rank": 2,
+          "rest_dim": 4,
+          "side_dim": 2,
+          "spectrum_determined": true,
+          "trace": "2"
+        },
+        {
+          "flat": true,
+          "flat_eigenvalue": "1/2",
+          "gram_mask": 2,
+          "mask": 5,
+          "normalized_charpoly": [
+            "1",
+            "-1",
+            "1/4"
+          ],
+          "rank": 2,
+          "rest_dim": 4,
+          "side_dim": 2,
+          "spectrum_determined": true,
+          "trace": "2"
+        }
+      ],
+      "dims": [
+        2,
+        2,
+        2
+      ],
+      "label": "GHZ_3",
+      "norm_sq": "2",
+      "ranks": [
+        2,
+        2,
+        2
+      ],
+      "support_size": 2
+    },
+    "K4_D4_Q8": {
+      "CVZ_K4": {
+        "all_cuts_flat": true,
+        "log2_ranks": [
+          {
+            "2": "2"
+          },
+          {
+            "2": "2"
+          },
+          {
+            "2": "4"
+          },
+          {
+            "2": "2"
+          },
+          {
+            "2": "2"
+          },
+          {
+            "2": "2"
+          },
+          {
+            "2": "2"
+          }
+        ],
+        "ranks": [
+          4,
+          4,
+          16,
+          4,
+          4,
+          4,
+          4
+        ],
+        "weightings": {
+          "uniform_all_canonical": {
+            "F_minus_2_power": "2^(bits)",
+            "bits_dict": {
+              "2": "16/7"
+            },
+            "bits_display": "16/7"
+          },
+          "uniform_singletons": {
+            "F_minus_2_power": "2^(bits)",
+            "bits_dict": {
+              "2": "2"
+            },
+            "bits_display": "2"
+          },
+          "uniform_two_two": {
+            "F_minus_2_power": "2^(bits)",
+            "bits_dict": {
+              "2": "8/3"
+            },
+            "bits_display": "8/3"
+          }
+        }
+      },
+      "D4_Q8_LU_equivalence": "cited committed Round-17 R17REG-07 explicit Q(sqrt2,i) unitary",
+      "D4_Q8_flat_pattern_match": true,
+      "D4_Q8_not_a_separation": "LU equivalent => same B, same M, same all spectral points",
+      "D4_Q8_ranks_match": true,
+      "D4_profile": {
+        "all_flat": false,
+        "arity": 4,
+        "canonical_masks": [
+          1,
+          3,
+          5,
+          7,
+          9,
+          11,
+          13
+        ],
+        "cuts": [
+          {
+            "flat": true,
+            "flat_eigenvalue": "1/8",
+            "gram_mask": 1,
+            "mask": 1,
+            "rank": 8,
+            "rest_dim": 512,
+            "side_dim": 8,
+            "spectrum_determined": true,
+            "trace": "512"
+          },
+          {
+            "flat": true,
+            "flat_eigenvalue": "1/8",
+            "gram_mask": 3,
+            "mask": 3,
+            "rank": 8,
+            "rest_dim": 64,
+            "side_dim": 64,
+            "spectrum_determined": true,
+            "trace": "512"
+          },
+          {
+            "flat": false,
+            "flat_eigenvalue": null,
+            "gram_mask": 5,
+            "mask": 5,
+            "rank": 20,
+            "rest_dim": 64,
+            "side_dim": 64,
+            "spectrum_determined": false,
+            "trace": "512"
+          },
+          {
+            "flat": true,
+            "flat_eigenvalue": "1/8",
+            "gram_mask": 8,
+            "mask": 7,
+            "rank": 8,
+            "rest_dim": 512,
+            "side_dim": 8,
+            "spectrum_determined": true,
+            "trace": "512"
+          },
+          {
+            "flat": true,
+            "flat_eigenvalue": "1/8",
+            "gram_mask": 9,
+            "mask": 9,
+            "rank": 8,
+            "rest_dim": 64,
+            "side_dim": 64,
+            "spectrum_determined": true,
+            "trace": "512"
+          },
+          {
+            "flat": true,
+            "flat_eigenvalue": "1/8",
+            "gram_mask": 4,
+            "mask": 11,
+            "rank": 8,
+            "rest_dim": 512,
+            "side_dim": 8,
+            "spectrum_determined": true,
+            "trace": "512"
+          },
+          {
+            "flat": true,
+            "flat_eigenvalue": "1/8",
+            "gram_mask": 2,
+            "mask": 13,
+            "rank": 8,
+            "rest_dim": 512,
+            "side_dim": 8,
+            "spectrum_determined": true,
+            "trace": "512"
+          }
+        ],
+        "dims": [
+          8,
+          8,
+          8,
+          8
+        ],
+        "label": "D4_group_tensor",
+        "norm_sq": "512",
+        "ranks": [
+          8,
+          8,
+          20,
+          8,
+          8,
+          8,
+          8
+        ],
+        "support_size": 512
+      },
+      "K4_profile": {
+        "all_flat": true,
+        "arity": 4,
+        "canonical_masks": [
+          1,
+          3,
+          5,
+          7,
+          9,
+          11,
+          13
+        ],
+        "cuts": [
+          {
+            "flat": true,
+            "flat_eigenvalue": "1/4",
+            "gram_mask": 1,
+            "mask": 1,
+            "normalized_charpoly": [
+              "1",
+              "-1",
+              "3/8",
+              "-1/16",
+              "1/256"
+            ],
+            "rank": 4,
+            "rest_dim": 64,
+            "side_dim": 4,
+            "spectrum_determined": true,
+            "trace": "16"
+          },
+          {
+            "flat": true,
+            "flat_eigenvalue": "1/4",
+            "gram_mask": 3,
+            "mask": 3,
+            "rank": 4,
+            "rest_dim": 16,
+            "side_dim": 16,
+            "spectrum_determined": true,
+            "trace": "16"
+          },
+          {
+            "flat": true,
+            "flat_eigenvalue": "1/16",
+            "gram_mask": 5,
+            "mask": 5,
+            "rank": 16,
+            "rest_dim": 16,
+            "side_dim": 16,
+            "spectrum_determined": true,
+            "trace": "16"
+          },
+          {
+            "flat": true,
+            "flat_eigenvalue": "1/4",
+            "gram_mask": 8,
+            "mask": 7,
+            "normalized_charpoly": [
+              "1",
+              "-1",
+              "3/8",
+              "-1/16",
+              "1/256"
+            ],
+            "rank": 4,
+            "rest_dim": 64,
+            "side_dim": 4,
+            "spectrum_determined": true,
+            "trace": "16"
+          },
+          {
+            "flat": true,
+            "flat_eigenvalue": "1/4",
+            "gram_mask": 9,
+            "mask": 9,
+            "rank": 4,
+            "rest_dim": 16,
+            "side_dim": 16,
+            "spectrum_determined": true,
+            "trace": "16"
+          },
+          {
+            "flat": true,
+            "flat_eigenvalue": "1/4",
+            "gram_mask": 4,
+            "mask": 11,
+            "normalized_charpoly": [
+              "1",
+              "-1",
+              "3/8",
+              "-1/16",
+              "1/256"
+            ],
+            "rank": 4,
+            "rest_dim": 64,
+            "side_dim": 4,
+            "spectrum_determined": true,
+            "trace": "16"
+          },
+          {
+            "flat": true,
+            "flat_eigenvalue": "1/4",
+            "gram_mask": 2,
+            "mask": 13,
+            "normalized_charpoly": [
+              "1",
+              "-1",
+              "3/8",
+              "-1/16",
+              "1/256"
+            ],
+            "rank": 4,
+            "rest_dim": 64,
+            "side_dim": 4,
+            "spectrum_determined": true,
+            "trace": "16"
+          }
+        ],
+        "dims": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "label": "K_4",
+        "norm_sq": "16",
+        "ranks": [
+          4,
+          4,
+          16,
+          4,
+          4,
+          4,
+          4
+        ],
+        "support_size": 16
+      },
+      "Q8_profile": {
+        "all_flat": false,
+        "arity": 4,
+        "canonical_masks": [
+          1,
+          3,
+          5,
+          7,
+          9,
+          11,
+          13
+        ],
+        "cuts": [
+          {
+            "flat": true,
+            "flat_eigenvalue": "1/8",
+            "gram_mask": 1,
+            "mask": 1,
+            "rank": 8,
+            "rest_dim": 512,
+            "side_dim": 8,
+            "spectrum_determined": true,
+            "trace": "512"
+          },
+          {
+            "flat": true,
+            "flat_eigenvalue": "1/8",
+            "gram_mask": 3,
+            "mask": 3,
+            "rank": 8,
+            "rest_dim": 64,
+            "side_dim": 64,
+            "spectrum_determined": true,
+            "trace": "512"
+          },
+          {
+            "flat": false,
+            "flat_eigenvalue": null,
+            "gram_mask": 5,
+            "mask": 5,
+            "rank": 20,
+            "rest_dim": 64,
+            "side_dim": 64,
+            "spectrum_determined": false,
+            "trace": "512"
+          },
+          {
+            "flat": true,
+            "flat_eigenvalue": "1/8",
+            "gram_mask": 8,
+            "mask": 7,
+            "rank": 8,
+            "rest_dim": 512,
+            "side_dim": 8,
+            "spectrum_determined": true,
+            "trace": "512"
+          },
+          {
+            "flat": true,
+            "flat_eigenvalue": "1/8",
+            "gram_mask": 9,
+            "mask": 9,
+            "rank": 8,
+            "rest_dim": 64,
+            "side_dim": 64,
+            "spectrum_determined": true,
+            "trace": "512"
+          },
+          {
+            "flat": true,
+            "flat_eigenvalue": "1/8",
+            "gram_mask": 4,
+            "mask": 11,
+            "rank": 8,
+            "rest_dim": 512,
+            "side_dim": 8,
+            "spectrum_determined": true,
+            "trace": "512"
+          },
+          {
+            "flat": true,
+            "flat_eigenvalue": "1/8",
+            "gram_mask": 2,
+            "mask": 13,
+            "rank": 8,
+            "rest_dim": 512,
+            "side_dim": 8,
+            "spectrum_determined": true,
+            "trace": "512"
+          }
+        ],
+        "dims": [
+          8,
+          8,
+          8,
+          8
+        ],
+        "label": "Q8_group_tensor",
+        "norm_sq": "512",
+        "ranks": [
+          8,
+          8,
+          20,
+          8,
+          8,
+          8,
+          8
+        ],
+        "support_size": 512
+      }
+    },
+    "OA": {
+      "B_matched": true,
+      "CVZ_OA_minus": {
+        "all_cuts_flat": true,
+        "log2_ranks": [
+          {
+            "2": "2"
+          },
+          {
+            "2": "4"
+          },
+          {
+            "2": "4"
+          },
+          {
+            "2": "2"
+          },
+          {
+            "2": "4"
+          },
+          {
+            "2": "2"
+          },
+          {
+            "2": "2"
+          }
+        ],
+        "ranks": [
+          4,
+          16,
+          16,
+          4,
+          16,
+          4,
+          4
+        ],
+        "weightings": {
+          "uniform_all_canonical": {
+            "F_minus_2_power": "2^(bits)",
+            "bits_dict": {
+              "2": "20/7"
+            },
+            "bits_display": "20/7"
+          },
+          "uniform_singletons": {
+            "F_minus_2_power": "2^(bits)",
+            "bits_dict": {
+              "2": "2"
+            },
+            "bits_display": "2"
+          },
+          "uniform_two_two": {
+            "F_minus_2_power": "2^(bits)",
+            "bits_dict": {
+              "2": "4"
+            },
+            "bits_display": "4"
+          }
+        }
+      },
+      "CVZ_OA_plus": {
+        "all_cuts_flat": true,
+        "log2_ranks": [
+          {
+            "2": "2"
+          },
+          {
+            "2": "4"
+          },
+          {
+            "2": "4"
+          },
+          {
+            "2": "2"
+          },
+          {
+            "2": "4"
+          },
+          {
+            "2": "2"
+          },
+          {
+            "2": "2"
+          }
+        ],
+        "ranks": [
+          4,
+          16,
+          16,
+          4,
+          16,
+          4,
+          4
+        ],
+        "weightings": {
+          "uniform_all_canonical": {
+            "F_minus_2_power": "2^(bits)",
+            "bits_dict": {
+              "2": "20/7"
+            },
+            "bits_display": "20/7"
+          },
+          "uniform_singletons": {
+            "F_minus_2_power": "2^(bits)",
+            "bits_dict": {
+              "2": "2"
+            },
+            "bits_display": "2"
+          },
+          "uniform_two_two": {
+            "F_minus_2_power": "2^(bits)",
+            "bits_dict": {
+              "2": "4"
+            },
+            "bits_display": "4"
+          }
+        }
+      },
+      "M_Delta_equality_status": "open",
+      "OA_minus_profile": {
+        "all_flat": true,
+        "arity": 4,
+        "canonical_masks": [
+          1,
+          3,
+          5,
+          7,
+          9,
+          11,
+          13
+        ],
+        "cuts": [
+          {
+            "flat": true,
+            "flat_eigenvalue": "1/4",
+            "gram_mask": 1,
+            "mask": 1,
+            "normalized_charpoly": [
+              "1",
+              "-1",
+              "3/8",
+              "-1/16",
+              "1/256"
+            ],
+            "rank": 4,
+            "rest_dim": 64,
+            "side_dim": 4,
+            "spectrum_determined": true,
+            "trace": "16"
+          },
+          {
+            "flat": true,
+            "flat_eigenvalue": "1/16",
+            "gram_mask": 3,
+            "mask": 3,
+            "rank": 16,
+            "rest_dim": 16,
+            "side_dim": 16,
+            "spectrum_determined": true,
+            "trace": "16"
+          },
+          {
+            "flat": true,
+            "flat_eigenvalue": "1/16",
+            "gram_mask": 5,
+            "mask": 5,
+            "rank": 16,
+            "rest_dim": 16,
+            "side_dim": 16,
+            "spectrum_determined": true,
+            "trace": "16"
+          },
+          {
+            "flat": true,
+            "flat_eigenvalue": "1/4",
+            "gram_mask": 8,
+            "mask": 7,
+            "normalized_charpoly": [
+              "1",
+              "-1",
+              "3/8",
+              "-1/16",
+              "1/256"
+            ],
+            "rank": 4,
+            "rest_dim": 64,
+            "side_dim": 4,
+            "spectrum_determined": true,
+            "trace": "16"
+          },
+          {
+            "flat": true,
+            "flat_eigenvalue": "1/16",
+            "gram_mask": 9,
+            "mask": 9,
+            "rank": 16,
+            "rest_dim": 16,
+            "side_dim": 16,
+            "spectrum_determined": true,
+            "trace": "16"
+          },
+          {
+            "flat": true,
+            "flat_eigenvalue": "1/4",
+            "gram_mask": 4,
+            "mask": 11,
+            "normalized_charpoly": [
+              "1",
+              "-1",
+              "3/8",
+              "-1/16",
+              "1/256"
+            ],
+            "rank": 4,
+            "rest_dim": 64,
+            "side_dim": 4,
+            "spectrum_determined": true,
+            "trace": "16"
+          },
+          {
+            "flat": true,
+            "flat_eigenvalue": "1/4",
+            "gram_mask": 2,
+            "mask": 13,
+            "normalized_charpoly": [
+              "1",
+              "-1",
+              "3/8",
+              "-1/16",
+              "1/256"
+            ],
+            "rank": 4,
+            "rest_dim": 64,
+            "side_dim": 4,
+            "spectrum_determined": true,
+            "trace": "16"
+          }
+        ],
+        "dims": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "label": "OA_minus",
+        "norm_sq": "16",
+        "ranks": [
+          4,
+          16,
+          16,
+          4,
+          16,
+          4,
+          4
+        ],
+        "support_size": 16
+      },
+      "OA_plus_profile": {
+        "all_flat": true,
+        "arity": 4,
+        "canonical_masks": [
+          1,
+          3,
+          5,
+          7,
+          9,
+          11,
+          13
+        ],
+        "cuts": [
+          {
+            "flat": true,
+            "flat_eigenvalue": "1/4",
+            "gram_mask": 1,
+            "mask": 1,
+            "normalized_charpoly": [
+              "1",
+              "-1",
+              "3/8",
+              "-1/16",
+              "1/256"
+            ],
+            "rank": 4,
+            "rest_dim": 64,
+            "side_dim": 4,
+            "spectrum_determined": true,
+            "trace": "16"
+          },
+          {
+            "flat": true,
+            "flat_eigenvalue": "1/16",
+            "gram_mask": 3,
+            "mask": 3,
+            "rank": 16,
+            "rest_dim": 16,
+            "side_dim": 16,
+            "spectrum_determined": true,
+            "trace": "16"
+          },
+          {
+            "flat": true,
+            "flat_eigenvalue": "1/16",
+            "gram_mask": 5,
+            "mask": 5,
+            "rank": 16,
+            "rest_dim": 16,
+            "side_dim": 16,
+            "spectrum_determined": true,
+            "trace": "16"
+          },
+          {
+            "flat": true,
+            "flat_eigenvalue": "1/4",
+            "gram_mask": 8,
+            "mask": 7,
+            "normalized_charpoly": [
+              "1",
+              "-1",
+              "3/8",
+              "-1/16",
+              "1/256"
+            ],
+            "rank": 4,
+            "rest_dim": 64,
+            "side_dim": 4,
+            "spectrum_determined": true,
+            "trace": "16"
+          },
+          {
+            "flat": true,
+            "flat_eigenvalue": "1/16",
+            "gram_mask": 9,
+            "mask": 9,
+            "rank": 16,
+            "rest_dim": 16,
+            "side_dim": 16,
+            "spectrum_determined": true,
+            "trace": "16"
+          },
+          {
+            "flat": true,
+            "flat_eigenvalue": "1/4",
+            "gram_mask": 4,
+            "mask": 11,
+            "normalized_charpoly": [
+              "1",
+              "-1",
+              "3/8",
+              "-1/16",
+              "1/256"
+            ],
+            "rank": 4,
+            "rest_dim": 64,
+            "side_dim": 4,
+            "spectrum_determined": true,
+            "trace": "16"
+          },
+          {
+            "flat": true,
+            "flat_eigenvalue": "1/4",
+            "gram_mask": 2,
+            "mask": 13,
+            "normalized_charpoly": [
+              "1",
+              "-1",
+              "3/8",
+              "-1/16",
+              "1/256"
+            ],
+            "rank": 4,
+            "rest_dim": 64,
+            "side_dim": 4,
+            "spectrum_determined": true,
+            "trace": "16"
+          }
+        ],
+        "dims": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "label": "OA_plus",
+        "norm_sq": "16",
+        "ranks": [
+          4,
+          16,
+          16,
+          4,
+          16,
+          4,
+          4
+        ],
+        "support_size": 16
+      },
+      "maximal_rank_flat_all_cuts": true
+    },
+    "T_trivial_T_pauli": {
+      "B_matched_all_three": true,
+      "B_matched_trivial_pauli": true,
+      "CVZ_T_pauli": {
+        "all_cuts_flat": true,
+        "log2_ranks": [
+          {
+            "2": "2"
+          },
+          {
+            "2": "2"
+          },
+          {
+            "2": "4"
+          },
+          {
+            "2": "2"
+          },
+          {
+            "2": "4"
+          },
+          {
+            "2": "2"
+          },
+          {
+            "2": "2"
+          }
+        ],
+        "ranks": [
+          4,
+          4,
+          16,
+          4,
+          16,
+          4,
+          4
+        ],
+        "weightings": {
+          "uniform_all_canonical": {
+            "F_minus_2_power": "2^(bits)",
+            "bits_dict": {
+              "2": "18/7"
+            },
+            "bits_display": "18/7"
+          },
+          "uniform_singletons": {
+            "F_minus_2_power": "2^(bits)",
+            "bits_dict": {
+              "2": "2"
+            },
+            "bits_display": "2"
+          },
+          "uniform_two_two": {
+            "F_minus_2_power": "2^(bits)",
+            "bits_dict": {
+              "2": "10/3"
+            },
+            "bits_display": "10/3"
+          }
+        }
+      },
+      "CVZ_T_trivial": {
+        "all_cuts_flat": true,
+        "log2_ranks": [
+          {
+            "2": "2"
+          },
+          {
+            "2": "2"
+          },
+          {
+            "2": "4"
+          },
+          {
+            "2": "2"
+          },
+          {
+            "2": "4"
+          },
+          {
+            "2": "2"
+          },
+          {
+            "2": "2"
+          }
+        ],
+        "ranks": [
+          4,
+          4,
+          16,
+          4,
+          16,
+          4,
+          4
+        ],
+        "weightings": {
+          "uniform_all_canonical": {
+            "F_minus_2_power": "2^(bits)",
+            "bits_dict": {
+              "2": "18/7"
+            },
+            "bits_display": "18/7"
+          },
+          "uniform_singletons": {
+            "F_minus_2_power": "2^(bits)",
+            "bits_dict": {
+              "2": "2"
+            },
+            "bits_display": "2"
+          },
+          "uniform_two_two": {
+            "F_minus_2_power": "2^(bits)",
+            "bits_dict": {
+              "2": "10/3"
+            },
+            "bits_display": "10/3"
+          }
+        }
+      },
+      "M_Delta_equality_status": "open",
+      "PT_rank_not_GL_invariant_witness": true,
+      "PT_rank_rho01_T_pauli": 16,
+      "PT_rank_rho01_T_trivial": 4,
+      "PT_rank_rho01_T_trivial_after_spectator_filter": 16,
+      "PT_rank_separates_LU": true,
+      "balanced_T_pauli": {
+        "0": {
+          "is_scalar_identity": true,
+          "normalized_is_I_over_d": true,
+          "scalar": "4"
+        },
+        "1": {
+          "is_scalar_identity": true,
+          "normalized_is_I_over_d": true,
+          "scalar": "4"
+        },
+        "2": {
+          "is_scalar_identity": true,
+          "normalized_is_I_over_d": true,
+          "scalar": "4"
+        },
+        "3": {
+          "is_scalar_identity": true,
+          "normalized_is_I_over_d": true,
+          "scalar": "4"
+        },
+        "all_balanced": true
+      },
+      "balanced_T_trivial": {
+        "0": {
+          "is_scalar_identity": true,
+          "normalized_is_I_over_d": true,
+          "scalar": "4"
+        },
+        "1": {
+          "is_scalar_identity": true,
+          "normalized_is_I_over_d": true,
+          "scalar": "4"
+        },
+        "2": {
+          "is_scalar_identity": true,
+          "normalized_is_I_over_d": true,
+          "scalar": "4"
+        },
+        "3": {
+          "is_scalar_identity": true,
+          "normalized_is_I_over_d": true,
+          "scalar": "4"
+        },
+        "all_balanced": true
+      },
+      "profiles": {
+        "T_alternating": {
+          "all_flat": true,
+          "arity": 4,
+          "canonical_masks": [
+            1,
+            3,
+            5,
+            7,
+            9,
+            11,
+            13
+          ],
+          "cuts": [
+            {
+              "flat": true,
+              "flat_eigenvalue": "1/4",
+              "gram_mask": 1,
+              "mask": 1,
+              "normalized_charpoly": [
+                "1",
+                "-1",
+                "3/8",
+                "-1/16",
+                "1/256"
+              ],
+              "rank": 4,
+              "rest_dim": 64,
+              "side_dim": 4,
+              "spectrum_determined": true,
+              "trace": "16"
+            },
+            {
+              "flat": true,
+              "flat_eigenvalue": "1/4",
+              "gram_mask": 3,
+              "mask": 3,
+              "rank": 4,
+              "rest_dim": 16,
+              "side_dim": 16,
+              "spectrum_determined": true,
+              "trace": "16"
+            },
+            {
+              "flat": true,
+              "flat_eigenvalue": "1/16",
+              "gram_mask": 5,
+              "mask": 5,
+              "rank": 16,
+              "rest_dim": 16,
+              "side_dim": 16,
+              "spectrum_determined": true,
+              "trace": "16"
+            },
+            {
+              "flat": true,
+              "flat_eigenvalue": "1/4",
+              "gram_mask": 8,
+              "mask": 7,
+              "normalized_charpoly": [
+                "1",
+                "-1",
+                "3/8",
+                "-1/16",
+                "1/256"
+              ],
+              "rank": 4,
+              "rest_dim": 64,
+              "side_dim": 4,
+              "spectrum_determined": true,
+              "trace": "16"
+            },
+            {
+              "flat": true,
+              "flat_eigenvalue": "1/16",
+              "gram_mask": 9,
+              "mask": 9,
+              "rank": 16,
+              "rest_dim": 16,
+              "side_dim": 16,
+              "spectrum_determined": true,
+              "trace": "16"
+            },
+            {
+              "flat": true,
+              "flat_eigenvalue": "1/4",
+              "gram_mask": 4,
+              "mask": 11,
+              "normalized_charpoly": [
+                "1",
+                "-1",
+                "3/8",
+                "-1/16",
+                "1/256"
+              ],
+              "rank": 4,
+              "rest_dim": 64,
+              "side_dim": 4,
+              "spectrum_determined": true,
+              "trace": "16"
+            },
+            {
+              "flat": true,
+              "flat_eigenvalue": "1/4",
+              "gram_mask": 2,
+              "mask": 13,
+              "normalized_charpoly": [
+                "1",
+                "-1",
+                "3/8",
+                "-1/16",
+                "1/256"
+              ],
+              "rank": 4,
+              "rest_dim": 64,
+              "side_dim": 4,
+              "spectrum_determined": true,
+              "trace": "16"
+            }
+          ],
+          "dims": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "label": "T_alternating",
+          "norm_sq": "16",
+          "ranks": [
+            4,
+            4,
+            16,
+            4,
+            16,
+            4,
+            4
+          ],
+          "support_size": 16
+        },
+        "T_pauli": {
+          "all_flat": true,
+          "arity": 4,
+          "canonical_masks": [
+            1,
+            3,
+            5,
+            7,
+            9,
+            11,
+            13
+          ],
+          "cuts": [
+            {
+              "flat": true,
+              "flat_eigenvalue": "1/4",
+              "gram_mask": 1,
+              "mask": 1,
+              "normalized_charpoly": [
+                "1",
+                "-1",
+                "3/8",
+                "-1/16",
+                "1/256"
+              ],
+              "rank": 4,
+              "rest_dim": 64,
+              "side_dim": 4,
+              "spectrum_determined": true,
+              "trace": "16"
+            },
+            {
+              "flat": true,
+              "flat_eigenvalue": "1/4",
+              "gram_mask": 3,
+              "mask": 3,
+              "rank": 4,
+              "rest_dim": 16,
+              "side_dim": 16,
+              "spectrum_determined": true,
+              "trace": "16"
+            },
+            {
+              "flat": true,
+              "flat_eigenvalue": "1/16",
+              "gram_mask": 5,
+              "mask": 5,
+              "rank": 16,
+              "rest_dim": 16,
+              "side_dim": 16,
+              "spectrum_determined": true,
+              "trace": "16"
+            },
+            {
+              "flat": true,
+              "flat_eigenvalue": "1/4",
+              "gram_mask": 8,
+              "mask": 7,
+              "normalized_charpoly": [
+                "1",
+                "-1",
+                "3/8",
+                "-1/16",
+                "1/256"
+              ],
+              "rank": 4,
+              "rest_dim": 64,
+              "side_dim": 4,
+              "spectrum_determined": true,
+              "trace": "16"
+            },
+            {
+              "flat": true,
+              "flat_eigenvalue": "1/16",
+              "gram_mask": 9,
+              "mask": 9,
+              "rank": 16,
+              "rest_dim": 16,
+              "side_dim": 16,
+              "spectrum_determined": true,
+              "trace": "16"
+            },
+            {
+              "flat": true,
+              "flat_eigenvalue": "1/4",
+              "gram_mask": 4,
+              "mask": 11,
+              "normalized_charpoly": [
+                "1",
+                "-1",
+                "3/8",
+                "-1/16",
+                "1/256"
+              ],
+              "rank": 4,
+              "rest_dim": 64,
+              "side_dim": 4,
+              "spectrum_determined": true,
+              "trace": "16"
+            },
+            {
+              "flat": true,
+              "flat_eigenvalue": "1/4",
+              "gram_mask": 2,
+              "mask": 13,
+              "normalized_charpoly": [
+                "1",
+                "-1",
+                "3/8",
+                "-1/16",
+                "1/256"
+              ],
+              "rank": 4,
+              "rest_dim": 64,
+              "side_dim": 4,
+              "spectrum_determined": true,
+              "trace": "16"
+            }
+          ],
+          "dims": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "label": "T_pauli",
+          "norm_sq": "16",
+          "ranks": [
+            4,
+            4,
+            16,
+            4,
+            16,
+            4,
+            4
+          ],
+          "support_size": 16
+        },
+        "T_trivial": {
+          "all_flat": true,
+          "arity": 4,
+          "canonical_masks": [
+            1,
+            3,
+            5,
+            7,
+            9,
+            11,
+            13
+          ],
+          "cuts": [
+            {
+              "flat": true,
+              "flat_eigenvalue": "1/4",
+              "gram_mask": 1,
+              "mask": 1,
+              "normalized_charpoly": [
+                "1",
+                "-1",
+                "3/8",
+                "-1/16",
+                "1/256"
+              ],
+              "rank": 4,
+              "rest_dim": 64,
+              "side_dim": 4,
+              "spectrum_determined": true,
+              "trace": "16"
+            },
+            {
+              "flat": true,
+              "flat_eigenvalue": "1/4",
+              "gram_mask": 3,
+              "mask": 3,
+              "rank": 4,
+              "rest_dim": 16,
+              "side_dim": 16,
+              "spectrum_determined": true,
+              "trace": "16"
+            },
+            {
+              "flat": true,
+              "flat_eigenvalue": "1/16",
+              "gram_mask": 5,
+              "mask": 5,
+              "rank": 16,
+              "rest_dim": 16,
+              "side_dim": 16,
+              "spectrum_determined": true,
+              "trace": "16"
+            },
+            {
+              "flat": true,
+              "flat_eigenvalue": "1/4",
+              "gram_mask": 8,
+              "mask": 7,
+              "normalized_charpoly": [
+                "1",
+                "-1",
+                "3/8",
+                "-1/16",
+                "1/256"
+              ],
+              "rank": 4,
+              "rest_dim": 64,
+              "side_dim": 4,
+              "spectrum_determined": true,
+              "trace": "16"
+            },
+            {
+              "flat": true,
+              "flat_eigenvalue": "1/16",
+              "gram_mask": 9,
+              "mask": 9,
+              "rank": 16,
+              "rest_dim": 16,
+              "side_dim": 16,
+              "spectrum_determined": true,
+              "trace": "16"
+            },
+            {
+              "flat": true,
+              "flat_eigenvalue": "1/4",
+              "gram_mask": 4,
+              "mask": 11,
+              "normalized_charpoly": [
+                "1",
+                "-1",
+                "3/8",
+                "-1/16",
+                "1/256"
+              ],
+              "rank": 4,
+              "rest_dim": 64,
+              "side_dim": 4,
+              "spectrum_determined": true,
+              "trace": "16"
+            },
+            {
+              "flat": true,
+              "flat_eigenvalue": "1/4",
+              "gram_mask": 2,
+              "mask": 13,
+              "normalized_charpoly": [
+                "1",
+                "-1",
+                "3/8",
+                "-1/16",
+                "1/256"
+              ],
+              "rank": 4,
+              "rest_dim": 64,
+              "side_dim": 4,
+              "spectrum_determined": true,
+              "trace": "16"
+            }
+          ],
+          "dims": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "label": "T_trivial",
+          "norm_sq": "16",
+          "ranks": [
+            4,
+            4,
+            16,
+            4,
+            16,
+            4,
+            4
+          ],
+          "support_size": 16
+        }
+      }
+    },
+    "Y3_U3": {
+      "B_matched": true,
+      "CVZ_U3": {
+        "all_cuts_flat": true,
+        "log2_ranks": [
+          {
+            "3": "1"
+          },
+          {
+            "3": "1"
+          },
+          {
+            "3": "1"
+          }
+        ],
+        "ranks": [
+          3,
+          3,
+          3
+        ],
+        "weightings": {
+          "uniform_all_canonical": {
+            "F_minus_2_power": "2^(bits)",
+            "bits_dict": {
+              "3": "1"
+            },
+            "bits_display": "log2(3)"
+          },
+          "uniform_singletons": {
+            "F_minus_2_power": "2^(bits)",
+            "bits_dict": {
+              "3": "1"
+            },
+            "bits_display": "log2(3)"
+          },
+          "uniform_two_two": {
+            "F_minus_2_power": "2^(bits)",
+            "bits_dict": {
+              "3": "1"
+            },
+            "bits_display": "log2(3)"
+          }
+        }
+      },
+      "CVZ_Y3": {
+        "all_cuts_flat": true,
+        "log2_ranks": [
+          {
+            "3": "1"
+          },
+          {
+            "3": "1"
+          },
+          {
+            "3": "1"
+          }
+        ],
+        "ranks": [
+          3,
+          3,
+          3
+        ],
+        "weightings": {
+          "uniform_all_canonical": {
+            "F_minus_2_power": "2^(bits)",
+            "bits_dict": {
+              "3": "1"
+            },
+            "bits_display": "log2(3)"
+          },
+          "uniform_singletons": {
+            "F_minus_2_power": "2^(bits)",
+            "bits_dict": {
+              "3": "1"
+            },
+            "bits_display": "log2(3)"
+          },
+          "uniform_two_two": {
+            "F_minus_2_power": "2^(bits)",
+            "bits_dict": {
+              "3": "1"
+            },
+            "bits_display": "log2(3)"
+          }
+        }
+      },
+      "M_Delta_equality_status": "open",
+      "U3_profile": {
+        "all_flat": true,
+        "arity": 3,
+        "canonical_masks": [
+          1,
+          3,
+          5
+        ],
+        "cuts": [
+          {
+            "flat": true,
+            "flat_eigenvalue": "1/3",
+            "gram_mask": 1,
+            "mask": 1,
+            "normalized_charpoly": [
+              "1",
+              "-1",
+              "1/3",
+              "-1/27"
+            ],
+            "rank": 3,
+            "rest_dim": 9,
+            "side_dim": 3,
+            "spectrum_determined": true,
+            "trace": "6"
+          },
+          {
+            "flat": true,
+            "flat_eigenvalue": "1/3",
+            "gram_mask": 4,
+            "mask": 3,
+            "normalized_charpoly": [
+              "1",
+              "-1",
+              "1/3",
+              "-1/27"
+            ],
+            "rank": 3,
+            "rest_dim": 9,
+            "side_dim": 3,
+            "spectrum_determined": true,
+            "trace": "6"
+          },
+          {
+            "flat": true,
+            "flat_eigenvalue": "1/3",
+            "gram_mask": 2,
+            "mask": 5,
+            "normalized_charpoly": [
+              "1",
+              "-1",
+              "1/3",
+              "-1/27"
+            ],
+            "rank": 3,
+            "rest_dim": 9,
+            "side_dim": 3,
+            "spectrum_determined": true,
+            "trace": "6"
+          }
+        ],
+        "dims": [
+          3,
+          3,
+          3
+        ],
+        "label": "U_3",
+        "norm_sq": "6",
+        "ranks": [
+          3,
+          3,
+          3
+        ],
+        "support_size": 6
+      },
+      "Y3_profile": {
+        "all_flat": true,
+        "arity": 3,
+        "canonical_masks": [
+          1,
+          3,
+          5
+        ],
+        "cuts": [
+          {
+            "flat": true,
+            "flat_eigenvalue": "1/3",
+            "gram_mask": 1,
+            "mask": 1,
+            "normalized_charpoly": [
+              "1",
+              "-1",
+              "1/3",
+              "-1/27"
+            ],
+            "rank": 3,
+            "rest_dim": 9,
+            "side_dim": 3,
+            "spectrum_determined": true,
+            "trace": "3"
+          },
+          {
+            "flat": true,
+            "flat_eigenvalue": "1/3",
+            "gram_mask": 4,
+            "mask": 3,
+            "normalized_charpoly": [
+              "1",
+              "-1",
+              "1/3",
+              "-1/27"
+            ],
+            "rank": 3,
+            "rest_dim": 9,
+            "side_dim": 3,
+            "spectrum_determined": true,
+            "trace": "3"
+          },
+          {
+            "flat": true,
+            "flat_eigenvalue": "1/3",
+            "gram_mask": 2,
+            "mask": 5,
+            "normalized_charpoly": [
+              "1",
+              "-1",
+              "1/3",
+              "-1/27"
+            ],
+            "rank": 3,
+            "rest_dim": 9,
+            "side_dim": 3,
+            "spectrum_determined": true,
+            "trace": "3"
+          }
+        ],
+        "dims": [
+          3,
+          3,
+          3
+        ],
+        "label": "Y_3",
+        "norm_sq": "3",
+        "ranks": [
+          3,
+          3,
+          3
+        ],
+        "support_size": 3
+      },
+      "spectral_separator_iff": "R~(U_3)>3 (committed Round-17 reduction); omega>2 sufficient"
+    },
+    "cocycle_family": {
+      "all_B_flat_rank_4": true,
+      "profiles": {
+        "alternating": {
+          "all_flat": true,
+          "arity": 3,
+          "canonical_masks": [
+            1,
+            3,
+            5
+          ],
+          "cuts": [
+            {
+              "flat": true,
+              "flat_eigenvalue": "1/4",
+              "gram_mask": 1,
+              "mask": 1,
+              "normalized_charpoly": [
+                "1",
+                "-1",
+                "3/8",
+                "-1/16",
+                "1/256"
+              ],
+              "rank": 4,
+              "rest_dim": 16,
+              "side_dim": 4,
+              "spectrum_determined": true,
+              "trace": "16"
+            },
+            {
+              "flat": true,
+              "flat_eigenvalue": "1/4",
+              "gram_mask": 4,
+              "mask": 3,
+              "normalized_charpoly": [
+                "1",
+                "-1",
+                "3/8",
+                "-1/16",
+                "1/256"
+              ],
+              "rank": 4,
+              "rest_dim": 16,
+              "side_dim": 4,
+              "spectrum_determined": true,
+              "trace": "16"
+            },
+            {
+              "flat": true,
+              "flat_eigenvalue": "1/4",
+              "gram_mask": 2,
+              "mask": 5,
+              "normalized_charpoly": [
+                "1",
+                "-1",
+                "3/8",
+                "-1/16",
+                "1/256"
+              ],
+              "rank": 4,
+              "rest_dim": 16,
+              "side_dim": 4,
+              "spectrum_determined": true,
+              "trace": "16"
+            }
+          ],
+          "dims": [
+            4,
+            4,
+            4
+          ],
+          "label": "A_alternating",
+          "norm_sq": "16",
+          "ranks": [
+            4,
+            4,
+            4
+          ],
+          "support_size": 16
+        },
+        "pauli": {
+          "all_flat": true,
+          "arity": 3,
+          "canonical_masks": [
+            1,
+            3,
+            5
+          ],
+          "cuts": [
+            {
+              "flat": true,
+              "flat_eigenvalue": "1/4",
+              "gram_mask": 1,
+              "mask": 1,
+              "normalized_charpoly": [
+                "1",
+                "-1",
+                "3/8",
+                "-1/16",
+                "1/256"
+              ],
+              "rank": 4,
+              "rest_dim": 16,
+              "side_dim": 4,
+              "spectrum_determined": true,
+              "trace": "16"
+            },
+            {
+              "flat": true,
+              "flat_eigenvalue": "1/4",
+              "gram_mask": 4,
+              "mask": 3,
+              "normalized_charpoly": [
+                "1",
+                "-1",
+                "3/8",
+                "-1/16",
+                "1/256"
+              ],
+              "rank": 4,
+              "rest_dim": 16,
+              "side_dim": 4,
+              "spectrum_determined": true,
+              "trace": "16"
+            },
+            {
+              "flat": true,
+              "flat_eigenvalue": "1/4",
+              "gram_mask": 2,
+              "mask": 5,
+              "normalized_charpoly": [
+                "1",
+                "-1",
+                "3/8",
+                "-1/16",
+                "1/256"
+              ],
+              "rank": 4,
+              "rest_dim": 16,
+              "side_dim": 4,
+              "spectrum_determined": true,
+              "trace": "16"
+            }
+          ],
+          "dims": [
+            4,
+            4,
+            4
+          ],
+          "label": "A_pauli",
+          "norm_sq": "16",
+          "ranks": [
+            4,
+            4,
+            4
+          ],
+          "support_size": 16
+        },
+        "trivial": {
+          "all_flat": true,
+          "arity": 3,
+          "canonical_masks": [
+            1,
+            3,
+            5
+          ],
+          "cuts": [
+            {
+              "flat": true,
+              "flat_eigenvalue": "1/4",
+              "gram_mask": 1,
+              "mask": 1,
+              "normalized_charpoly": [
+                "1",
+                "-1",
+                "3/8",
+                "-1/16",
+                "1/256"
+              ],
+              "rank": 4,
+              "rest_dim": 16,
+              "side_dim": 4,
+              "spectrum_determined": true,
+              "trace": "16"
+            },
+            {
+              "flat": true,
+              "flat_eigenvalue": "1/4",
+              "gram_mask": 4,
+              "mask": 3,
+              "normalized_charpoly": [
+                "1",
+                "-1",
+                "3/8",
+                "-1/16",
+                "1/256"
+              ],
+              "rank": 4,
+              "rest_dim": 16,
+              "side_dim": 4,
+              "spectrum_determined": true,
+              "trace": "16"
+            },
+            {
+              "flat": true,
+              "flat_eigenvalue": "1/4",
+              "gram_mask": 2,
+              "mask": 5,
+              "normalized_charpoly": [
+                "1",
+                "-1",
+                "3/8",
+                "-1/16",
+                "1/256"
+              ],
+              "rank": 4,
+              "rest_dim": 16,
+              "side_dim": 4,
+              "spectrum_determined": true,
+              "trace": "16"
+            }
+          ],
+          "dims": [
+            4,
+            4,
+            4
+          ],
+          "label": "A_trivial",
+          "norm_sq": "16",
+          "ranks": [
+            4,
+            4,
+            4
+          ],
+          "support_size": 16
+        }
+      },
+      "universal_profile_theorem": "For every finite group G of order d and unit-modulus normalised 2-cocycle, A_{G,alpha} has flat profile [d,d,d] on the 3 canonical cuts"
+    },
+    "coherent_constant": {
+      "c_cubed": "729/16",
+      "c_gt_3": true,
+      "c_lt_4": true,
+      "c_squared_gt_6": true,
+      "c_squared_gt_6_witness": "531441 > 55296",
+      "exact_integer_cube_bracket_lower": 3571652,
+      "exact_integer_cube_bracket_upper": 3571653,
+      "lower_ok": true,
+      "scale": 1000000,
+      "upper_ok": true
+    },
+    "gl_equivalences": {
+      "F_4x4": [
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          -1,
+          1,
+          -1
+        ],
+        [
+          1,
+          1,
+          -1,
+          -1
+        ],
+        [
+          1,
+          -1,
+          -1,
+          1
+        ]
+      ],
+      "F_det": "16",
+      "F_squared_is_4I": true,
+      "Fourier_maps_A_trivial_to_16_Delta4": true,
+      "Gauge_diag": [
+        1,
+        1,
+        1,
+        -1
+      ],
+      "Gauge_maps_A_alternating_to_A_trivial": true,
+      "Phi_4x4": [
+        [
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          -1
+        ],
+        [
+          1,
+          -1,
+          0,
+          0
+        ]
+      ],
+      "Phi_det": "4",
+      "Transpose_permutation_P_det": "-1",
+      "Wedderburn_maps_A_pauli_to_4_M2_mult": true,
+      "composed_maps_A_pauli_to_4_M2": true
+    },
+    "p4_certificate": {
+      "all_singleton_marginals_match": true,
+      "cut_certificates": [
+        {
+          "diagonal_entries": [
+            "1/2",
+            "1/2",
+            "0",
+            "0"
+          ],
+          "diagonal_gram_certificate": true,
+          "mask": 1,
+          "matches_target": true,
+          "target_spectrum": [
+            "1/2",
+            "1/2",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "diagonal_entries": [
+            "1/3",
+            "1/3",
+            "1/3",
+            "0"
+          ],
+          "diagonal_gram_certificate": true,
+          "mask": 2,
+          "matches_target": true,
+          "target_spectrum": [
+            "1/3",
+            "1/3",
+            "1/3",
+            "0"
+          ]
+        },
+        {
+          "diagonal_entries": [
+            "1/4",
+            "1/4",
+            "1/4",
+            "1/4"
+          ],
+          "diagonal_gram_certificate": true,
+          "mask": 4,
+          "matches_target": true,
+          "target_spectrum": [
+            "1/4",
+            "1/4",
+            "1/4",
+            "1/4"
+          ]
+        }
+      ],
+      "normalization_sum_weights": "1",
+      "p4_coordinates": [
+        [
+          "1/2",
+          "1/2",
+          "0",
+          "0"
+        ],
+        [
+          "1/3",
+          "1/3",
+          "1/3",
+          "0"
+        ],
+        [
+          "1/4",
+          "1/4",
+          "1/4",
+          "1/4"
+        ]
+      ],
+      "p4_in_Delta_Delta4": "cited: Delta(U_4)=Delta(C^4 x C^4 x C^4) in arXiv:2503.22633v1 Sec. 1",
+      "p4_in_full_moment_polytope": true,
+      "p4_not_in_Delta_M2": "cited: Theorem 1.4 of arXiv:2503.22633v1 (n=2,c=4)",
+      "terms": [
+        {
+          "amplitude_entry": "sqrt(1/4)",
+          "key": [
+            0,
+            0,
+            0
+          ],
+          "squared_weight": "1/4"
+        },
+        {
+          "amplitude_entry": "sqrt(1/6)",
+          "key": [
+            0,
+            1,
+            1
+          ],
+          "squared_weight": "1/6"
+        },
+        {
+          "amplitude_entry": "sqrt(1/12)",
+          "key": [
+            1,
+            0,
+            1
+          ],
+          "squared_weight": "1/12"
+        },
+        {
+          "amplitude_entry": "sqrt(1/12)",
+          "key": [
+            0,
+            2,
+            2
+          ],
+          "squared_weight": "1/12"
+        },
+        {
+          "amplitude_entry": "sqrt(1/6)",
+          "key": [
+            1,
+            1,
+            2
+          ],
+          "squared_weight": "1/6"
+        },
+        {
+          "amplitude_entry": "sqrt(1/4)",
+          "key": [
+            1,
+            2,
+            3
+          ],
+          "squared_weight": "1/4"
+        }
+      ]
+    }
+  },
+  "lane": "round18_gauge_reformulation",
+  "master_table": [
+    {
+      "CVZ_uniform_all_canonical_bits": "2",
+      "M_Delta_status": "p4 in Delta(Delta_4) (exact weight certificate; Delta(U_4)=full Kronecker cited 2503.22633v1 Sec.1); paired with M_2 where p4 notin Delta(M_2) (cited Thm 1.4)",
+      "all_flat": true,
+      "arity": 3,
+      "dims": [
+        4,
+        4,
+        4
+      ],
+      "name": "Delta_4 = U_4",
+      "profile_ranks": [
+        4,
+        4,
+        4
+      ],
+      "spectral_status": "paired Delta_4/M_2: universal spectral point separator iff omega>2 (inherited Round-17 reduction)",
+      "support": 4
+    },
+    {
+      "CVZ_uniform_all_canonical_bits": "2",
+      "M_Delta_status": "p4 notin Delta(M_2) (cited 2503.22633v1 Thm 1.4); B matched to Delta_4; all CVZ values equal 4",
+      "all_flat": true,
+      "arity": 3,
+      "dims": [
+        4,
+        4,
+        4
+      ],
+      "name": "M_2",
+      "profile_ranks": [
+        4,
+        4,
+        4
+      ],
+      "spectral_status": "no known universal spectral point separator unless omega>2; iff omega>2",
+      "support": 8
+    },
+    {
+      "CVZ_uniform_all_canonical_bits": "2",
+      "M_Delta_status": "exact Fourier F (F^2=4I) maps A_trivial to 16 Delta_4; inherits Delta_4/M_2 distinction",
+      "all_flat": true,
+      "arity": 3,
+      "dims": [
+        4,
+        4,
+        4
+      ],
+      "name": "A_trivial = sum|a,b,a+b> on F_2^2",
+      "profile_ranks": [
+        4,
+        4,
+        4
+      ],
+      "spectral_status": "inherits Delta_4/M_2 status; noncommutative cocycle family",
+      "support": 16
+    },
+    {
+      "CVZ_uniform_all_canonical_bits": "2",
+      "M_Delta_status": "exact Wedderburn Phi (det 4) + transpose P maps A_pauli to 4 M_2; inherits p4 nonmembership difference",
+      "all_flat": true,
+      "arity": 3,
+      "dims": [
+        4,
+        4,
+        4
+      ],
+      "name": "A_pauli = sum(-1)^{a1 b2}|a,b,a+b> on F_2^2",
+      "profile_ranks": [
+        4,
+        4,
+        4
+      ],
+      "spectral_status": "inherits Delta_4/M_2 status; twisted algebra C^4 vs M_2",
+      "support": 16
+    },
+    {
+      "CVZ_uniform_all_canonical_bits": "log2(3)",
+      "M_Delta_status": "paired Y_3/U_3: M/Delta equality open",
+      "all_flat": true,
+      "arity": 3,
+      "dims": [
+        3,
+        3,
+        3
+      ],
+      "name": "Y_3 = Delta_3",
+      "profile_ranks": [
+        3,
+        3,
+        3
+      ],
+      "spectral_status": "no known separator; separator iff R~(U_3)>3 (inherited), omega>2 sufficient",
+      "support": 3
+    },
+    {
+      "CVZ_uniform_all_canonical_bits": "log2(3)",
+      "M_Delta_status": "paired Y_3/U_3: M/Delta equality open",
+      "all_flat": true,
+      "arity": 3,
+      "dims": [
+        3,
+        3,
+        3
+      ],
+      "name": "U_3 = cw_2",
+      "profile_ranks": [
+        3,
+        3,
+        3
+      ],
+      "spectral_status": "no known separator; iff R~(U_3)>3 (inherited)",
+      "support": 6
+    },
+    {
+      "CVZ_uniform_all_canonical_bits": "1",
+      "M_Delta_status": "lambda=(1/2,1/2,1/2) in Delta(D_2) via D_2=(diag(1,sqrt2))^x3 GHZ; not in Delta(W_3) (WDGC13 W upper pyramid sum>=2)",
+      "all_flat": false,
+      "arity": 3,
+      "dims": [
+        2,
+        2,
+        2
+      ],
+      "name": "D_2 = |000>+sqrt(2)|111>",
+      "profile_ranks": [
+        2,
+        2,
+        2
+      ],
+      "spectral_status": "uniform CVZ value 1 bit separates D_2 from W_3 (h(1/3))",
+      "support": 2
+    },
+    {
+      "CVZ_uniform_all_canonical_bits": "-2/3 + log2(3)",
+      "M_Delta_status": "B matched to D_2; Delta differs (lambda sum 3/2<2)",
+      "all_flat": false,
+      "arity": 3,
+      "dims": [
+        2,
+        2,
+        2
+      ],
+      "name": "W_3 = |011>+|101>+|110>",
+      "profile_ranks": [
+        2,
+        2,
+        2
+      ],
+      "spectral_status": "uniform CVZ value log2 3 - 2/3 separates from D_2",
+      "support": 3
+    },
+    {
+      "CVZ_uniform_all_canonical_bits": "18/7",
+      "M_Delta_status": "B matched; M/Delta equality open; PT rank 4 vs 16 (non-LU, balanced rigidity => non-GL)",
+      "all_flat": true,
+      "arity": 4,
+      "dims": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "name": "T_trivial / T_pauli (4-party duplicated output, F_2^2)",
+      "profile_ranks": [
+        4,
+        4,
+        16,
+        4,
+        16,
+        4,
+        4
+      ],
+      "spectral_status": "all constructive CVZ values equal (18/7 uniform, 2 singleton, 10/3 two-two); no known spectral separator",
+      "support": 16
+    },
+    {
+      "CVZ_uniform_all_canonical_bits": "20/7",
+      "M_Delta_status": "B matched maximal-rank flat; M/Delta equality open; non-LU cited degree-4 invariant 256 vs 208",
+      "all_flat": true,
+      "arity": 4,
+      "dims": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "name": "OA_plus / OA_minus (AME(4,4) phase pair)",
+      "profile_ranks": [
+        4,
+        16,
+        16,
+        4,
+        16,
+        4,
+        4
+      ],
+      "spectral_status": "all constructive CVZ values equal (20/7 uniform); no known separator",
+      "support": 16
+    },
+    {
+      "CVZ_uniform_all_canonical_bits": "16/7",
+      "M_Delta_status": "not matched to D_4/Q_8; Q~=4, R~=16 (cited committed)",
+      "all_flat": true,
+      "arity": 4,
+      "dims": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "name": "K_4",
+      "profile_ranks": [
+        4,
+        4,
+        16,
+        4,
+        4,
+        4,
+        4
+      ],
+      "spectral_status": "not a matched-B pair with D_4/Q_8; no lane claim",
+      "support": 16
+    },
+    {
+      "CVZ_uniform_all_canonical_bits": "not a flat profile formula (mask 5 non-flat)",
+      "M_Delta_status": "LU-equivalent (cited R17REG-07 explicit Q(sqrt2,i) unitary); equal B, equal M, equal all spectral values",
+      "all_flat": false,
+      "arity": 4,
+      "dims": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "name": "D_4 / Q_8 four-party group tensors (support 512)",
+      "profile_ranks": [
+        8,
+        8,
+        20,
+        8,
+        8,
+        8,
+        8
+      ],
+      "spectral_status": "no separation; negative result",
+      "support": 512
+    }
+  ],
+  "open_problems": [
+    {
+      "id": "OPEN-G1",
+      "statement": "Does M(T)=M(S) imply F(T)=F(S) for every universal spectral point F? Proved for n=2 (rank); for n=3 conditional on the quantum-simplex equality; open in general. A counterexample would be a universal spectral point outside the quantum simplex."
+    },
+    {
+      "id": "OPEN-G2",
+      "statement": "Is the map T -> Delta_T monotone under asymptotic restriction? No in the necessary direction (2503.22633v1 Theorem 1.9); whether Delta(S) subset Delta(T) implies S lesssim T is open and fails conditionally on omega>2 for Delta_4/M_2 if omega>2."
+    },
+    {
+      "id": "OPEN-G3",
+      "statement": "Do T_trivial and T_pauli have M(T_trivial)=M(T_pauli) (or equal Delta_T)? Their B profiles and all constructive CVZ values agree; orbit non-LU; no exact ROI point separates them."
+    },
+    {
+      "id": "OPEN-G4",
+      "statement": "Do the OA/AME(4,4) phase pair OA_plus/OA_minus have M(OA_plus)=M(OA_minus)? B profiles, maximal flat cuts and CVZ values agree; non-LU invariant 256 vs 208; M equality open."
+    },
+    {
+      "id": "OPEN-G5",
+      "statement": "Does M(Y_3)=M(U_3) for the 3-level pair Y_3=Delta_3 and U_3=cw_2? A spectral separator exists iff R~(U_3)>3; omega>2 is sufficient, converse open."
+    },
+    {
+      "id": "OPEN-G6",
+      "statement": "Construct a universal spectral point separating Delta_4 from M_2 (equiv. omega>2) or prove none exists; decide whether M/Delta equality implies asymptotic equivalence on balanced matched pairs."
+    },
+    {
+      "id": "OPEN-G7",
+      "statement": "Does M/Delta determine coherent asymptotic subrank Q~ or asymptotic restriction on non-flat/balanced classes? Q~ is not a spectral point and fails multiplicativity."
+    },
+    {
+      "id": "OPEN-G8",
+      "statement": "Exact coherent Q~(T_pauli), Q~(T_trivial) in [9/2^{4/3},4]; coherent vs monomial gap; construction of non-cut-determined spectral points outside entanglement-polytope functionals."
+    }
+  ],
+  "owner": "round18-gauge-reformulation",
+  "parameters": {
+    "caps": {
+      "d4_q8_group_order": 8,
+      "no_clock": true,
+      "no_floats": true,
+      "no_randomness": true,
+      "no_sibling_imports": true,
+      "note": "bounded exact certificates certify finite facts only; no finite scan is promoted to an asymptotic theorem.",
+      "pm_3_local_dim": 4,
+      "pm_3_terms": 6,
+      "profile_gram_max_side_dim": 64,
+      "pt_matrix_dim": 16,
+      "small_charpoly_max_dim": 4,
+      "tensor_support_max": 512
+    },
+    "exact_arithmetic": "int, Fraction over Q, exact prime-factorised Q[log_2 p] expressions; weighted-support amplitudes are positive square roots of declared rational squared weights",
+    "no_clock": true,
+    "no_floating_point_in_lane_math": true,
+    "no_randomness": true,
+    "no_sibling_imports": true,
+    "note": "Bounded exact certificates certify finite facts only; no finite scan is promoted to an asymptotic theorem."
+  },
+  "prefix": "R18GAUGE-",
+  "primary_sources": {
+    "BCFLN26": {
+      "authors": "Matthias Christandl, Thomas C. Fraser, Itai Leigh, Harold Nieuwboer",
+      "caveats": "2026 preprint; not used as a proof premiss for any lane theorem; context only.",
+      "fetched": "https://arxiv.org/abs/2604.18283",
+      "response_ids": [
+        "my0sivo3x38rsw (abstract)"
+      ],
+      "title": "On quantum functionals for higher-order tensors",
+      "url": "https://arxiv.org/abs/2604.18283",
+      "used_labels": [
+        "Abstract context: non-crossing (laminar) quantum functionals anchor new spectral points beyond previously known ones"
+      ],
+      "verified_ascii_snippet_sha256": [
+        {
+          "sha256": "f4f9df67b367255eb8aa7028055cf0df7c5d82cdb1b9bdb62be9009e91833ab4",
+          "snippet": "On quantum functionals for higher-order tensors"
+        }
+      ],
+      "verified_ascii_snippets": [
+        "On quantum functionals for higher-order tensors"
+      ],
+      "version": "arXiv:2604.18283v2 (18 Sep 2026); DOI 10.48550/arXiv.2604.18283"
+    },
+    "CVZ17": {
+      "authors": "Matthias Christandl, Peter Vrana, Jeroen Zuiddam",
+      "caveats": "ar5iv HTML rendering used for theorem labels; published JAMS version metadata from arXiv listing; no complete line-by-line proof audit in this lane.",
+      "fetched": "https://ar5iv.labs.arxiv.org/html/1709.07851",
+      "response_ids": [
+        "my0sinvjs7nb94 (search)",
+        "my0sixfgfxjzsv (fetch ar5iv HTML)"
+      ],
+      "title": "Universal points in the asymptotic spectrum of tensors",
+      "url": "https://arxiv.org/abs/1709.07851",
+      "used_labels": [
+        "Theorem 1.1 (spectral theorem)",
+        "Example 1.4 (gauge points)",
+        "Proposition 1.6 (Q~=min, R~=max over asymptotic spectrum)",
+        "Section 1.3 (main results, quantum functionals, entanglement polytope optimization)",
+        "Definition 3.15/3.16 (H_theta, E_theta)",
+        "Theorem 3.30 (E^theta=E_theta for theta in P_s(B))",
+        "Corollary 3.31 (F_theta universal spectral point for singleton theta)"
+      ],
+      "verified_ascii_snippet_sha256": [
+        {
+          "sha256": "0af1ef1506763a0ac16d7fe087091dabf2ed58ad72cbbcee259071668ff38739",
+          "snippet": "Universal points in the asymptotic spectrum of tensors"
+        },
+        {
+          "sha256": "1c3eb13780741e8040e2e2281af63b8a73b40845b6033359764459c975824c61",
+          "snippet": "Definition 3.16"
+        },
+        {
+          "sha256": "438ba755102210c04b0b87bf0e7bf6ca38271a84f82278dbf873d2960a184670",
+          "snippet": "Theorem 3.30"
+        },
+        {
+          "sha256": "56c1bc438ea8c9f219b57a60aa1c269979a54f126469b44d70a97d7cff3d1912",
+          "snippet": "Corollary 3.31"
+        }
+      ],
+      "verified_ascii_snippets": [
+        "Universal points in the asymptotic spectrum of tensors",
+        "Definition 3.16",
+        "Theorem 3.30",
+        "Corollary 3.31"
+      ],
+      "version": "arXiv:1709.07851v3 (26 May 2018); J. Amer. Math. Soc. 36(1) (2023) 31-79; DOI 10.1090/jams/996"
+    },
+    "KLEINBERG_CARRIED": {
+      "authors": "Robert Kleinberg",
+      "caveats": "Unrefereed v1; carried as explicitly conditional external premiss.",
+      "fetched": "not re-fetched in this lane (carried)",
+      "response_ids": [],
+      "title": "A nearly tight upper bound on tri-colored sum-free sets in groups of even order",
+      "url": "https://arxiv.org/abs/1605.08416",
+      "used_labels": [
+        "Q~_M(T_trivial)=Q~_M(T_pauli)=2^{2H_2(1/3)} conditional"
+      ],
+      "verified_ascii_snippet_sha256": [],
+      "verified_ascii_snippets": [],
+      "version": "arXiv:1605.08416v1 (26 May 2016); carried via committed Round-17/18 sibling text"
+    },
+    "STRASSEN_CARRIED": {
+      "authors": "Volker Strassen",
+      "caveats": "Not independently fetched; values are used only as explicitly cited external input for conditional omega statements.",
+      "fetched": "not re-fetched in this lane (carried/unverified primary metadata)",
+      "response_ids": [],
+      "title": "The asymptotic spectrum of tensors / Relative bilinear complexity and matrix multiplication",
+      "url": "https://doi.org/10.1515/crll.1988.384.102",
+      "used_labels": [
+        "Q~(M_2)=4",
+        "R~(M_2)=2^omega"
+      ],
+      "verified_ascii_snippet_sha256": [],
+      "verified_ascii_snippets": [],
+      "version": "J. reine angew. Math. 384 (1988) 102-152; 375/376 (1987) 406-443; Q~(M_2)=4 and R~(M_2)=2^omega carried via committed Round-17 lanes and 2503.22633 references"
+    },
+    "VBCLNWZ25": {
+      "authors": "Maxim van den Berg, Matthias Christandl, Vladimir Lysikov, Harold Nieuwboer, Michael Walter, Jeroen Zuiddam",
+      "caveats": "Unrefereed 2025 arXiv v1 preprint; nonmembership p_4 notin Delta(M_2) is an external theorem relied on conditionally, not re-proved in this lane.",
+      "fetched": "https://arxiv.org/html/2503.22633v1",
+      "response_ids": [
+        "my0sish4ezsg7w (search context)",
+        "my0sivk9kpmly4 (abstract)",
+        "my0sizo1nmixe4 (HTML full text)"
+      ],
+      "title": "The moment polytope of matrix multiplication is not maximal",
+      "url": "https://arxiv.org/abs/2503.22633",
+      "used_labels": [
+        "Definition 1.1 (moment polytope of GL-closed variety/orbit)",
+        "Theorem 1.2 (moment polytope is bounded convex polytope with rational vertices)",
+        "Theorem 1.4 (Delta(U_c) not subset Delta(M_n); p_c=(u_2|u_{c-1}|u_c) separates)",
+        "Theorem 1.9 (there exist S,T with S lesssim T and Delta(S) not subset Delta(T))",
+        "Proposition 2.7 (degeneration implies moment polytope inclusion)",
+        "Example 4.4 (S=U_{m^2}, T=M_m; Delta(U_{m^2}) not subset Delta(M_m))",
+        "Corollary 4.7 (uniform point membership equivalence for M_{a,1,b})",
+        "Section 1 text: Delta(U_4)=Delta(C^4 x C^4 x C^4); generic tensors have full polytope; reverse implication false for generic tensors"
+      ],
+      "verified_ascii_snippet_sha256": [
+        {
+          "sha256": "345040af394703f21682286da70180c7c44e39f22ebfaf13f63edc44e1cc4743",
+          "snippet": "Asymptotic restriction does not imply moment polytope inclusion"
+        },
+        {
+          "sha256": "cc1853fca2bb1f5a55e3375e5ead123ab1c378304ef83959c7cb9cc899a96057",
+          "snippet": "The moment polytope of matrix multiplication is not maximal"
+        },
+        {
+          "sha256": "a916f07907a9c3bce4d012ae9bd9d404f2773eacc7441b3b028decf334036e15",
+          "snippet": "Theorem 1.9"
+        },
+        {
+          "sha256": "0d8a230d2af319997f2497a8b65ed2a56370432cb64ad1083b5ca4c4b2c60ae4",
+          "snippet": "Proposition 2.7"
+        },
+        {
+          "sha256": "56350385d64e6e570000e6c1149a6bb535125d67ae804ae3189fbe5cd6f25375",
+          "snippet": "Example 4.4"
+        }
+      ],
+      "verified_ascii_snippets": [
+        "Asymptotic restriction does not imply moment polytope inclusion",
+        "The moment polytope of matrix multiplication is not maximal",
+        "Theorem 1.9",
+        "Proposition 2.7",
+        "Example 4.4"
+      ],
+      "version": "arXiv:2503.22633v1 (28 Mar 2025); DOI 10.48550/arXiv.2503.22633"
+    },
+    "VZ26": {
+      "authors": "Jeroen Zuiddam",
+      "caveats": "2026 preprint; context only, no lane theorem depends on it.",
+      "fetched": "https://arxiv.org/abs/2611.34664",
+      "response_ids": [
+        "my0sixjqlxulfo (abstract)"
+      ],
+      "title": "The asymptotic spectrum of tensors is connected",
+      "url": "https://arxiv.org/abs/2611.34664",
+      "used_labels": [
+        "Abstract context: asymptotic spectrum evaluated at a fixed tensor is a closed interval; path-connectedness"
+      ],
+      "verified_ascii_snippet_sha256": [
+        {
+          "sha256": "2f575a10197f49916a30f5d31e108521a8e95dac7c8f37a8c5c39e0707dfc91f",
+          "snippet": "The asymptotic spectrum of tensors is connected"
+        }
+      ],
+      "verified_ascii_snippets": [
+        "The asymptotic spectrum of tensors is connected"
+      ],
+      "version": "arXiv:2611.34664v1 (25 Nov 2026); DOI 10.48550/arXiv.2611.34664"
+    },
+    "WDGC13": {
+      "authors": "Michael Walter, Brent Doran, David Gross, Matthias Christandl",
+      "caveats": "Inequality lambda_1+lambda_2+lambda_3>=2 for the W upper pyramid is read from the published theorem/supplementary text; no independent proof of the invariant-theoretic polytope classification is given in this lane.",
+      "fetched": "https://ar5iv.labs.arxiv.org/html/1208.0365",
+      "response_ids": [
+        "my0sn0whzrcsd0 (search)",
+        "my0sn4bp94ztem (abstract)",
+        "my0sn4untt22rb (ar5iv HTML)"
+      ],
+      "title": "Entanglement Polytopes: Multiparticle Entanglement from Single-Particle Information",
+      "url": "https://arxiv.org/abs/1208.0365",
+      "used_labels": [
+        "Main text three-qubit discussion: two full-dimensional entanglement polytopes, W class = upper pyramid, GHZ class = entire polytope",
+        "Supplementary criterion (S4) and three-qubit example: lower pyramid lambda_max(1)+lambda_max(2)+lambda_max(3)<2 is outside all smaller polytopes",
+        "Four-qubit W inequality lambda_max sums >=3 (used only as analogy)"
+      ],
+      "verified_ascii_snippet_sha256": [
+        {
+          "sha256": "aefc1c6c68a7827d499dab721308e24998817780d243892994a9f4c27698bb29",
+          "snippet": "the W class (the upper pyramid in Fig. 1) and the other for the GHZ class (the entire polytope, i.e., the union of both pyramids)"
+        },
+        {
+          "sha256": "bab4ee0f57d7426bb2ca05d394611dabbd9c7e1b499ea4f27c63224b4594759a",
+          "snippet": "Three Qubits"
+        }
+      ],
+      "verified_ascii_snippets": [
+        "the W class (the upper pyramid in Fig. 1) and the other for the GHZ class (the entire polytope, i.e., the union of both pyramids)",
+        "Three Qubits"
+      ],
+      "version": "arXiv:1208.0365v4 (14 Nov 2014); Science 340(6137) (2013) 1205-1208; DOI 10.1126/science.1232957"
+    }
+  },
+  "residual_risks": [
+    "p_4 notin Delta(M_2) is Theorem 1.4 of unrefereed arXiv:2503.22633v1; the lane certifies p_4 in the full moment polytope exactly by rational squared weights but does not re-prove the nonmembership/minrank argument.",
+    "The W-class upper-pyramid inequality lambda_1+lambda_2+lambda_3>=2 is taken from the published WDGC13 entanglement-polytope classification; not re-proved from invariants here.",
+    "Strassen Q~(M_2)=4, R~(M_2)=2^omega and Kleinberg's tri-coloured rate are carried external inputs, not re-fetched/re-proved in this lane.",
+    "D4/Q8 LU equivalence is cited from committed Round-17 text (explicit Q(sqrt2,i) unitary); this lane recomputes the profile ranks and non-flat mask but does not re-verify the 8x8 Fourier unitaries.",
+    "Upper quantum functionals for non-laminar crossing theta are order-dependent and not spectral points; the lane restricts 'all CVZ spectral values agree' to singleton/laminar cases (all theta for n=3).",
+    "Bounded exact certificates (support <=512, local dim <=8, Gram side <=64, p4 6 terms) certify finite facts only; no finite computation is promoted to an asymptotic theorem.",
+    "T_trivial/T_pauli M/Delta equality, OA+/- M equality, Y3/U3 M equality and all omega-linked separation questions remain open; no separator is constructed on balanced matched-flat pairs.",
+    "D4/Q8 group tensors (support 512) are distinct from the Round-18 duplicated-output T_{G,alpha} family (support d^2); no conflation is made, but cross-lane naming should be checked by the coordinator.",
+    "No priority or novelty over CVZ, Strassen, Van den Berg-Christandl-Lysikov-Nieuwboer-Walter-Zuiddam, Walter-Doran-Gross-Christandl, BCFLN, VZ26 or committed sibling lanes is claimed."
+  ],
+  "round": 18,
+  "startup_web_search": {
+    "fetch_response_ids": [
+      "my0sixfgfxjzsv (CVZ ar5iv HTML)",
+      "my0sivk9kpmly4 (2503.22633 abstract)",
+      "my0sivo3x38rsw (BCFLN v2 abstract)",
+      "my0sixjqlxulfo (VZ26 v1 abstract)",
+      "my0sn4bp94ztem (WDGC13 abstract)",
+      "my0sn4untt22rb (WDGC13 ar5iv HTML)",
+      "my0sizo1nmixe4 (2503.22633v1 HTML full text)"
+    ],
+    "search_response_ids": [
+      "my0sinvjs7nb94",
+      "my0sish4ezsg7w",
+      "my0sit66efhjfq",
+      "my0sn0whzrcsd0"
+    ]
+  },
+  "test_command": "python3 -m pytest -q tests/test_round18_gauge_reformulation.py",
+  "theorems": {
+    "G1_gauge_and_orbit_supremum": {
+      "statement": "B(T) is G_U-invariant but not G_GL-invariant. M(T) and Delta_T are G_GL-invariant, B(T) in M(T), and Delta_T = pi(M(T)). For every continuous psi on profile space, F_psi(T)=sup_{g in GL} psi(B(gT)) depends only on M(T). In particular all CVZ lower quantum functionals E_theta(T)=sup_{mu in M(T)} H_theta(mu) (all theta in P(B)) and, for singleton theta (all theta when n=3), the upper quantum functionals E^theta=E_theta are determined by M(T) (and by Delta_T in the singleton case).",
+      "status": "proved"
+    },
+    "G2_strict_hierarchy": {
+      "statement": "(i) B does not determine M/Delta or CVZ values: D_2=(diag(1,sqrt2))^{x3}GHZ and W_3 have identical profile {1/3,2/3} at every party, while lambda=(1/2,1/2,1/2) lies in Delta(D_2) and not in Delta(W_3) (W upper pyramid lambda_1+lambda_2+lambda_3>=2, WDGC13; lambda sum=3/2), and the uniform CVZ value is 1 bit for D_2 versus log2(3)-2/3 bits for W_3. (ii) The vector of all CVZ quantum functionals does not determine M/Delta: Delta_4=U_4 and M_2 have identical flat profile [4,4,4] and every CVZ quantum functional equals 2 bits (F=4), while p_4=(u_2|u_3|u_4) lies in Delta(Delta_4) and not in Delta(M_2) (2503.22633v1 Theorem 1.4; p_4 in Delta(U_4) uses Delta(U_4)=Delta(C^4 x C^4 x C^4)). Hence for n=3 the information chain is B (too coarse for CVZ) < CVZ quantum functionals (too coarse for M/Delta) < M/Delta (determines all n=3 quantum functionals).",
+      "status": "proved_for_B_and_CVZ_vs_M; conditional_for_p4_nonmembership"
+    },
+    "G3_asymptotic_restriction_no_go": {
+      "statement": "Degeneration/restriction is monotone for the moment polytope: S trianglelefteq T => Delta(S) subseteq Delta(T) (2503.22633v1 Proposition 2.7). The inclusion is not sufficient for degeneration/restriction (non-equivalent generic tensors in C^3 x C^3 x C^3 share the full Kronecker moment polytope). Asymptotic restriction is not monotone for Delta: there exist S,T with S lesssim T and Delta(S) not subseteq Delta(T) (2503.22633v1 Theorem 1.9); Example 4.4 is exactly Delta_4=U_4 lesssim M_2 (Strassen Q~(M_2)=4) with p_4 in Delta(Delta_4) minus Delta(M_2). Conversely, if omega>2 then M_2 lesssim Delta_4 would force R~(M_2)=2^omega <= 4=R~(Delta_4), hence omega=2; so conditionally on omega>2, Delta(M_2) subsetneq Delta(Delta_4) holds while M_2 lesssim Delta_4 fails. Thus Delta/M neither necessary nor sufficient for asymptotic restriction, and M-equality of generic full-polytope tensors does not imply GL equivalence.",
+      "status": "proved_conditional_on_cited_theorems"
+    },
+    "G4_flat_quantum_values_and_table": {
+      "statement": "On matched all-cuts-flat pairs with cut ranks r_b, every lower CVZ value is exactly E_theta=sum_b theta_b log2(r_b) for all theta (identity filter attains maximal marginal entropy log2 r_b; rank bound caps every filter), and every laminar upper functional equals the lower value (CVZ Theorem 3.24 / scoped flat theorem; inherited from Round-17 balanced_adv Theorem 1). For n=3 all bipartitions are singletons, so all CVZ quantum functionals are spectral and equal the flat formula. Exact values certified here: Delta_4/M_2: 2 bits (F=4); T_trivial/T_pauli: uniform 7-cut 18/7 bits, singleton 2 bits, two-two 10/3 bits; OA_plus/OA_minus: 20/7, 2, 4 bits; Y_3/U_3: log2 3 bits; K_4: 16/7 bits; profiles: Delta_4/M_2 [4,4,4], T_trivial/T_pauli [4,4,16,4,16,4,4], OA+/- [4,16,16,4,16,4,4], Y_3/U_3 [3,3,3], K_4 [4,4,16,4,4,4,4], D4/Q8 group tensors [8,8,20,8,8,8,8] with mask 5 non-flat.",
+      "status": "proved_and_exact_certificates"
+    },
+    "G5_balanced_rigidity_and_orbit": {
+      "statement": "Balanced 1-uniform rigidity: if T,S are balanced (all single-party reductions I_{d_i}/d_i) and S=(x A_i)T with A_i in GL, then tracing out all parties but i gives A_i A_i^* = c_i I, so polar decomposition makes every A_i a nonzero scalar times a unitary. Hence on balanced tensors GL-equivalence equals LU-equivalence (up to scalar). Exact certificates: T_trivial and T_pauli are balanced; partial-transpose rank of rho_{01} is 4 versus 16 (LU invariant), so they are not LU and hence not GL; PT rank is not GL invariant (spectator filter diag(1,2,1,1) on T_trivial changes it from 4 to 16), so rigidity, not PT alone, is required. D_4/Q_8 are LU-equivalent (committed exact Q(sqrt2,i) unitary), so they have equal B, equal M and equal value at every spectral point: no separation.",
+      "status": "proved_with_exact_certificates"
+    },
+    "G6_cocycle_family": {
+      "statement": "For every finite group G of order d and normalised unit-modulus 2-cocycle alpha, A_{G,alpha}=sum_{a,b} alpha(a,b)|a,b,ab> has flat complete profile [d,d,d] (unique support projections; exact certificates for F_2^2 trivial/Pauli/alternating). Over Q, the Walsh-Hadamard matrix F satisfies F^2=4I and maps A_trivial to 16 Delta_4; the Wedderburn matrix Phi (det 4) maps A_pauli to 4 M_2 (after the transpose permutation on party 2), and the diagonal sign gauge maps A_alternating to A_trivial. Thus the noncommutative Pauli twist C^4 vs M_2 creates a strict M/Delta difference (conditional on p_4 notin Delta(M_2), 2503.22633v1 Theorem 1.4) that is invisible to B and to all CVZ quantum functionals. No universal spectral point or asymptotic restriction separation is known; on the 3-party pair a separator exists iff omega>2. For the 4-party duplicated-output T_trivial/T_pauli, M/Delta equality is open.",
+      "status": "proved_and_conditional_on_p4_nonmembership"
+    },
+    "G7_coherent_extraction": {
+      "statement": "Coherent subrank Q and asymptotic subrank Q~ are not spectral points (Q~ fails multiplicativity, witness M_2=<2,1,1>(x)<1,2,1>(x)<1,1,2> with Q~(M_2)=4>1). M/Delta determines orbit-supremum functionals and CVZ quantum functionals but does not by itself determine Q or Q~. For T_trivial/T_pauli, B and all CVZ values agree; committed Round-18 siblings prove Q(T_pauli)=2 and Q(T_trivial)=2, and conditional on Kleinberg arXiv:1605.08416v1 both have Q~_M=9/2^{4/3} and Q~ in [9/2^{4/3},4]. Exact integer-cube certificate: c=(729/16)^{1/3} satisfies 3571652/10^6 < c < 3571653/10^6 and c^2>6 (531441>55296). For the 3-party algebra pair A_trivial~GL Delta_4 vs A_pauli~GL M_2, the single-copy Q differs (4 vs at most 3), and M/Delta differs, but this gives no Q~ separation; coherent vs monomial gap remains open.",
+      "status": "proved_relations_and_cited_values"
+    },
+    "G8_omega_connection": {
+      "statement": "On the balanced matched-flat pair (Delta_4,M_2), M/Delta differ (conditional on 2503.22633v1 Theorem 1.4) while all CVZ quantum functionals equal 4. A universal spectral point separates them if and only if omega>2 (inherited Round-17 reduction; gap factor 2^{omega-2}); Delta_4 lesssim M_2 holds unconditionally (Strassen Q~(M_2)=4), while M_2 lesssim Delta_4 holds iff omega=2. If omega=2, all universal spectral points agree on Delta_4 and M_2 although their M/Delta regions differ, so M is strictly finer than the value vector of the asymptotic spectrum at this pair; whether M(T)=M(S) forces equality at all universal spectral points remains open.",
+      "status": "conditional_inherited_reduction"
+    },
+    "G9_d4_q8_negative_and_k4": {
+      "statement": "The four-party group tensors T_G=sum_{abcd=e}|a,b,c,d> for G=D_4,Q_8 (order 8, support 512) have identical exact profile [8,8,20,8,8,8,8] (all cuts flat except mask 5, the {0,2}|{1,3} cut, which is non-flat), and are locally unitary equivalent by the committed Round-17 Q(sqrt2,i) unitary. Hence D_4/Q_8 is not a matched-spectrum non-LU/GL or M-vs-spectral separation. These support-512 tensors are a different family from the support-d^2 duplicated-output T_{G,alpha} studied in Round-18 algebraic_sep; no conflation is made. K_4 has profile [4,4,16,4,4,4,4] flat (uniform CVZ 16/7 bits), not matched to D_4/Q_8, and its Q~=4, R~=16 intervals are cited from committed results.",
+      "status": "proved_negative"
+    }
+  }
+}

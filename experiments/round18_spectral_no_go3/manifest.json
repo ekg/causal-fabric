@@ -1,0 +1,60 @@
+{
+  "base_commit": "fbaf7c8",
+  "check_count": 11,
+  "cited_text_sha256": {
+    "ROUND18_BRIEF.md": "733a4c353d8bfd9bd8c347f39a010892f19fc6cedba2789a0fa46f24b2dd0962",
+    "experiments/round18_group_restriction/notes.md": "bc1f460f412019a21cfc6089a37356c7cfd74746f985b7d1a6da77c232cee79a",
+    "experiments/round18_operatorsystems/notes.md": "8a84c47d67c5a472a2b7f59fdc6e32329bea170a98d439c5605073589b46ab95",
+    "experiments/round18_orbit_separator/notes.md": "dd01835ce6c4e31adc7f4611dcdfc47d772998e50f7c92b45e4dd63253515398",
+    "experiments/round18_spectral_frontier/notes.md": "0186da8f182f774d7443ced118fab167303e4d92f33f840da3daf0b255f90953",
+    "experiments/round18_spectral_support2/notes.md": "7f70ad64a8a64a879353321eac74f750c32cfb0821b997263262ce46d5b3541a"
+  },
+  "claim_count": 11,
+  "claim_prefix_ok": true,
+  "command": "python3 -m experiments.round18_spectral_no_go3.run_all",
+  "failed_checks": [],
+  "lane": "round18_spectral_no_go3",
+  "notes": "Round-18 spectral-no-go3 lane: exact four-party matched-profile group/cocycle profiles; diagonal/torus cocycle-blindness theorem and exact grid; ambient-box support-functional sandwich certificates; corrected 2x2x2 rational polytope separator; operator-invariant axiom counterexamples (stab_dim, maxrank/ncrank, dual maxrank, slice determinant, I_4, R_d, LP); structural relative-character and domain no-gos; symmetric candidate failures and open ledger.",
+  "owned_source_sha256": {
+    "experiments/round18_spectral_no_go3/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/round18_spectral_no_go3/claims.tsv": "de0cc619495e5128dffa194829a1b8c0a0ba538b29282124de3fbacdca2979c0",
+    "experiments/round18_spectral_no_go3/core.py": "bad9f58e66b54b8d1f88aeb84fb30d3e32fdae11d80c8332280a8eafe56a246e",
+    "experiments/round18_spectral_no_go3/notes.md": "c73141690167a6e9748fd3dd6bdc50cd2f19b146ba41de18015ef256cf46466e",
+    "experiments/round18_spectral_no_go3/run_all.py": "0d9a3aa193d05ecf1e5bbf7c170824ebe46e87726cb3fcfdcce42c1c964981fa",
+    "experiments/round18_spectral_no_go3/sections.py": "e9b425e3631a46e5c2d7915d26f667d8bdd11f04d713a40d3e8b1188bff68c95",
+    "tests/test_round18_spectral_no_go3.py": "4e0dc5b893ac6c82faa2282353ad20f5958062556e2f158496282b50a0edfa59"
+  },
+  "owner": "round18-spectral-no-go3",
+  "parameters": {
+    "caps": {
+      "alternating_contraction": "format 4^4, 4! = 24 permutations",
+      "bounded_scan_disclaimer": "all bounded scans certify finite facts only; nothing is promoted to an asymptotic theorem",
+      "canonical_cuts": "n=4: 7; n=3: 3",
+      "diagonal_filter_grid_n4_d4": "3^4 = 81 per cocycle record (four-party)",
+      "diagonal_filter_grid_n4_d8": "3^4 = 81 per cocycle record (four-party; filtered profile Gram size <= 64)",
+      "four_party_records": 6,
+      "max_group_order": 8,
+      "max_support": 64,
+      "maxrank_grid_search": "coefficient grid {-1,0,1}^k for k <= 4 (at most 81 tuples); paired with a structural active-row/column upper bound",
+      "polytope_vertices": "2x2x2 corrected vertex lists: 5 (Kronecker/GHZ class) and 4 (W class)",
+      "slice_det_polynomials": "square slice spaces up to 4 x 4, 24 Leibniz terms",
+      "stab_dim_linear_systems": "matrix spaces of size at most 4 x 4 and basis dimension <= 4 (at most 36 variables and 64 equations for the four-party slice spaces)",
+      "top_weight_vertex_enumeration": "subsets of size <= d; subgroup enumeration over 2^d <= 256 subsets for d <= 8",
+      "weight_grid_n4": "8^4 = 4096 per-party weight combinations"
+    },
+    "exact_arithmetic": "int and fractions.Fraction over Q"
+  },
+  "prefix": "R18SNG3-",
+  "primary_source_ids": [
+    "CVZ17",
+    "VZ26",
+    "VBCLNWZ25",
+    "DM18",
+    "LANDSBERG22",
+    "WDGC13"
+  ],
+  "results_bytes": 178348,
+  "results_sha256": "c6bc322058d0081a1374d1f3c71ed0ae3cddbd10b0793fe213bc5c4687e579f2",
+  "round": 18,
+  "test_command": "python3 -m pytest -q tests/test_round18_spectral_no_go3.py"
+}

@@ -1,0 +1,56 @@
+{
+  "check_count": 13,
+  "claim_count": 11,
+  "command": "python3 -m experiments.round18_coherent_bounds5.run_all",
+  "evidence_type": "exact symbolic Lemma A (output-slice dependency support bound), Lemma B0 (mixing matrix is monomial) and Theorem B1 (character spanning bound 2r <= 2^t + N/2^t refining the committed one-sided character bound); exact rational certificates for the n=1/n=2 boxes (both twists), the m=3 r=4 and m=4 r=5 pair-class character restrictions; exact target/crossing/frontier/rank tables; bounded grid check of Lemma B0",
+  "lane": "round18_coherent_bounds5",
+  "notes": "No new general upper bound below the committed frontier and no asymptotic improvement: the exact window Q~ in [(729/16)^{1/3},4] and the open targets T_trivial n>=4 and T_pauli n>=6 are preserved.  Theorem B1 caps the one-sided character family at floor((N+1)/2) (recovering the committed bound at t = m) and at r = 4 = N/2 for N = 8, so that family cannot close the [4,5] gap of Q(T(F_2^3)).  Lemma A gives |supp lambda| <= 2(N-r) for output slice dependencies (tight at N=8, r=4) and the combination with the slice-dimension inequality collapses to the trivial r <= N.",
+  "notes_file": "notes.md",
+  "owner": "round18-coherent-bounds5",
+  "parameters": {
+    "caps": {
+      "black_box_optimization": "not used",
+      "brute_force": "not used",
+      "character_family_cap_rank_checks_per_certificate": 64,
+      "character_family_caps_n_max": 4,
+      "cmom_grid_r_max": 3,
+      "cmom_grid_values": [
+        -1,
+        0,
+        1
+      ],
+      "crossing_table_n_max": 8,
+      "dependency_kernel_combos_cap": 64,
+      "direct_contraction_r4_cap": 4000,
+      "exact_contraction_r_max": 6,
+      "frontier_table_n_max": 8,
+      "lower_bound_dp_n_max": 8,
+      "matrix_dimension_max": 16,
+      "note": "bounded exact computations certify finite facts only",
+      "orthogonality_character_sets_per_m_cap": 40,
+      "orthogonality_m_max": 6,
+      "target_table_n_max": 12,
+      "unbounded_search": "not used"
+    },
+    "exact_arithmetic": "Python int and fractions.Fraction; F_2 bit labels; no floats, no RNG, no clock, no third-party library, no sibling-lane imports",
+    "field": "Q for every finite certificate; rank/dimension statements over any field; Walsh/character statements (Lemmas B0, B1) require char != 2; no asymptotic statement is new",
+    "no_floating_point": true,
+    "no_randomness": true,
+    "no_sibling_imports": true
+  },
+  "prefix": "R18CB5-",
+  "results_bytes": 46249,
+  "results_file": "data/results.json",
+  "results_sha256": "1f8f83e2f46eec9ac2b42c88ba56ce766c0c2dcd1224b52dcc77789b1c69f5e4",
+  "round": 18,
+  "source_sha256": {
+    "experiments/round18_coherent_bounds5/__init__.py": "308950d07e59752119a412a075728674743e9b6ec7270e0de472da9cfa356d8e",
+    "experiments/round18_coherent_bounds5/claims.tsv": "47b61056106cd2d3e530b2ec45b2e7ce1945684ae5d370b52736fddc2fe35937",
+    "experiments/round18_coherent_bounds5/core.py": "a1224bec78908638f6e85e31caeafab72f6582be9aefd8028e1a65ed8b80dab6",
+    "experiments/round18_coherent_bounds5/notes.md": "3b4ec822c2738c03b6cb87c69d83bec3ffaaa2256b7415e94ddcfc148f79d95a",
+    "experiments/round18_coherent_bounds5/run_all.py": "5e78c0009149ba8c50d7de9a6d153783d467287c9e7e74d9b300a9dbcd09a003",
+    "experiments/round18_coherent_bounds5/sections.py": "19629690775a6ac4dec0e0787193dba7bb0a93879086bda6ca46bf9c1e364734",
+    "tests/test_round18_coherent_bounds5.py": "9f4ad2f48d0addb4393e9dd40cd6cd0d1156ee007224b39e1f4fe20a0d4a25c7"
+  },
+  "test_command": "python3 -m pytest -q tests/test_round18_coherent_bounds5.py"
+}

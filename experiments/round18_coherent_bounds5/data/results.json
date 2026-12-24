@@ -1,0 +1,1581 @@
+{
+  "all_checks_pass": true,
+  "base_commit": "fbaf7c8",
+  "check_count": 13,
+  "check_names": [
+    "targets_and_rate_arithmetic",
+    "crossing_and_frontier_intervals",
+    "lower_bound_dp",
+    "box_certificates_n1_n2",
+    "pair_class_certificates_m3_m4",
+    "theorem_B1_character_ansatz_audit",
+    "lemma_B0_c_monomial_grid",
+    "lemma_A_slice_dependencies",
+    "slice_dimension_method_no_go",
+    "character_family_caps_and_targets",
+    "sources_and_startup_provenance",
+    "caps_fields_scope",
+    "no_go_open_ledger"
+  ],
+  "checks": {
+    "all_ok": true,
+    "check_count": 13,
+    "check_names": [
+      "targets_and_rate_arithmetic",
+      "crossing_and_frontier_intervals",
+      "lower_bound_dp",
+      "box_certificates_n1_n2",
+      "pair_class_certificates_m3_m4",
+      "theorem_B1_character_ansatz_audit",
+      "lemma_B0_c_monomial_grid",
+      "lemma_A_slice_dependencies",
+      "slice_dimension_method_no_go",
+      "character_family_caps_and_targets",
+      "sources_and_startup_provenance",
+      "caps_fields_scope",
+      "no_go_open_ledger"
+    ],
+    "checks": {
+      "box_certificates_n1_n2": {
+        "certificates": {
+          "n1_box_pauli": {
+            "N": 4,
+            "direct_contraction_ok": true,
+            "map_ranks": [
+              2,
+              2,
+              2,
+              2
+            ],
+            "r": 2,
+            "r_equals_n_half": true,
+            "slice_identity_ok": true,
+            "w_ranks_max": 1,
+            "x_ranks_min": 1
+          },
+          "n1_box_trivial": {
+            "N": 4,
+            "direct_contraction_ok": true,
+            "map_ranks": [
+              2,
+              2,
+              2,
+              2
+            ],
+            "r": 2,
+            "r_equals_n_half": true,
+            "slice_identity_ok": true,
+            "w_ranks_max": 1,
+            "x_ranks_min": 1
+          },
+          "n2_identity_box_pauli": {
+            "N": 16,
+            "direct_contraction_ok": true,
+            "map_ranks": [
+              6,
+              6,
+              6,
+              6
+            ],
+            "r": 6,
+            "r_equals_n_half": true,
+            "slice_identity_ok": true,
+            "w_ranks_max": 1,
+            "x_ranks_min": 1
+          },
+          "n2_identity_box_trivial": {
+            "N": 16,
+            "direct_contraction_ok": true,
+            "map_ranks": [
+              6,
+              6,
+              6,
+              6
+            ],
+            "r": 6,
+            "r_equals_n_half": true,
+            "slice_identity_ok": true,
+            "w_ranks_max": 1,
+            "x_ranks_min": 1
+          },
+          "n2_obstruction_box_pauli": {
+            "N": 16,
+            "direct_contraction_ok": true,
+            "map_ranks": [
+              6,
+              6,
+              6,
+              6
+            ],
+            "r": 6,
+            "r_equals_n_half": true,
+            "slice_identity_ok": true,
+            "w_ranks_max": 1,
+            "x_ranks_min": 1
+          },
+          "n2_obstruction_box_trivial": {
+            "N": 16,
+            "direct_contraction_ok": true,
+            "map_ranks": [
+              6,
+              6,
+              6,
+              6
+            ],
+            "r": 6,
+            "r_equals_n_half": true,
+            "slice_identity_ok": true,
+            "w_ranks_max": 1,
+            "x_ranks_min": 1
+          }
+        },
+        "ok": true
+      },
+      "caps_fields_scope": {
+        "caps": {
+          "black_box_optimization": "not used",
+          "brute_force": "not used",
+          "character_family_cap_rank_checks_per_certificate": 64,
+          "character_family_caps_n_max": 4,
+          "cmom_grid_r_max": 3,
+          "cmom_grid_values": [
+            -1,
+            0,
+            1
+          ],
+          "crossing_table_n_max": 8,
+          "dependency_kernel_combos_cap": 64,
+          "direct_contraction_r4_cap": 4000,
+          "exact_contraction_r_max": 6,
+          "frontier_table_n_max": 8,
+          "lower_bound_dp_n_max": 8,
+          "matrix_dimension_max": 16,
+          "note": "bounded exact computations certify finite facts only",
+          "orthogonality_character_sets_per_m_cap": 40,
+          "orthogonality_m_max": 6,
+          "target_table_n_max": 12,
+          "unbounded_search": "not used"
+        },
+        "fields": {
+          "asymptotic_statements": "none new; Q~ stays open in [c,4]",
+          "character_walsh_statements": "char != 2",
+          "finite_certificates": "Q (Python int / fractions.Fraction)",
+          "rank_dimension_statements": "any field"
+        },
+        "ok": true
+      },
+      "character_family_caps_and_targets": {
+        "N8_no_go": "at N = 8 (T(F_2^3)) the family cap is 4 = N/2, so the character family cannot reach r = 5 and cannot settle Q(T(F_2^3)) in {4,5}",
+        "ok": true,
+        "rows": [
+          {
+            "N": 4,
+            "family_cap": 2,
+            "m": 2,
+            "n": 1,
+            "obstructs_target": true,
+            "per_t": [
+              {
+                "cap_floor": 2,
+                "r_cap_effective": 2,
+                "rhs": 4,
+                "t": 1
+              },
+              {
+                "cap_floor": 2,
+                "r_cap_effective": 2,
+                "rhs": 5,
+                "t": 2
+              }
+            ],
+            "target": 4
+          },
+          {
+            "N": 16,
+            "family_cap": 8,
+            "m": 4,
+            "n": 2,
+            "obstructs_target": true,
+            "per_t": [
+              {
+                "cap_floor": 5,
+                "r_cap_effective": 2,
+                "rhs": 10,
+                "t": 1
+              },
+              {
+                "cap_floor": 4,
+                "r_cap_effective": 4,
+                "rhs": 8,
+                "t": 2
+              },
+              {
+                "cap_floor": 5,
+                "r_cap_effective": 5,
+                "rhs": 10,
+                "t": 3
+              },
+              {
+                "cap_floor": 8,
+                "r_cap_effective": 8,
+                "rhs": 17,
+                "t": 4
+              }
+            ],
+            "target": 13
+          },
+          {
+            "N": 64,
+            "family_cap": 32,
+            "m": 6,
+            "n": 3,
+            "obstructs_target": true,
+            "per_t": [
+              {
+                "cap_floor": 17,
+                "r_cap_effective": 2,
+                "rhs": 34,
+                "t": 1
+              },
+              {
+                "cap_floor": 10,
+                "r_cap_effective": 4,
+                "rhs": 20,
+                "t": 2
+              },
+              {
+                "cap_floor": 8,
+                "r_cap_effective": 8,
+                "rhs": 16,
+                "t": 3
+              },
+              {
+                "cap_floor": 10,
+                "r_cap_effective": 10,
+                "rhs": 20,
+                "t": 4
+              },
+              {
+                "cap_floor": 17,
+                "r_cap_effective": 17,
+                "rhs": 34,
+                "t": 5
+              },
+              {
+                "cap_floor": 32,
+                "r_cap_effective": 32,
+                "rhs": 65,
+                "t": 6
+              }
+            ],
+            "target": 46
+          },
+          {
+            "N": 256,
+            "family_cap": 128,
+            "m": 8,
+            "n": 4,
+            "obstructs_target": true,
+            "per_t": [
+              {
+                "cap_floor": 65,
+                "r_cap_effective": 2,
+                "rhs": 130,
+                "t": 1
+              },
+              {
+                "cap_floor": 34,
+                "r_cap_effective": 4,
+                "rhs": 68,
+                "t": 2
+              },
+              {
+                "cap_floor": 20,
+                "r_cap_effective": 8,
+                "rhs": 40,
+                "t": 3
+              },
+              {
+                "cap_floor": 16,
+                "r_cap_effective": 16,
+                "rhs": 32,
+                "t": 4
+              },
+              {
+                "cap_floor": 20,
+                "r_cap_effective": 20,
+                "rhs": 40,
+                "t": 5
+              },
+              {
+                "cap_floor": 34,
+                "r_cap_effective": 34,
+                "rhs": 68,
+                "t": 6
+              },
+              {
+                "cap_floor": 65,
+                "r_cap_effective": 65,
+                "rhs": 130,
+                "t": 7
+              },
+              {
+                "cap_floor": 128,
+                "r_cap_effective": 128,
+                "rhs": 257,
+                "t": 8
+              }
+            ],
+            "target": 163
+          }
+        ],
+        "statement": "Theorem B1: 2r <= 2^t + N/2^t, t = dim span of the r characters; family cap max_t floor((2^t + N/2^t)/2) = floor((N+1)/2) at t = m, recovering the committed CRM-2 bound; strictly sharper for t < m"
+      },
+      "crossing_and_frontier_intervals": {
+        "crossing_caps_n1_to_n8": [
+          3,
+          11,
+          45,
+          181,
+          724,
+          2896,
+          11585,
+          46341
+        ],
+        "frontier_rows": [
+          {
+            "N": 4,
+            "n": 1,
+            "pauli_lower": 2,
+            "pauli_status": "obstructed",
+            "pauli_upper": 2,
+            "target": 4,
+            "trivial_lower": 2,
+            "trivial_status": "obstructed",
+            "trivial_upper": 2
+          },
+          {
+            "N": 16,
+            "n": 2,
+            "pauli_lower": 6,
+            "pauli_status": "obstructed",
+            "pauli_upper": 9,
+            "target": 13,
+            "trivial_lower": 6,
+            "trivial_status": "obstructed",
+            "trivial_upper": 11
+          },
+          {
+            "N": 64,
+            "n": 3,
+            "pauli_lower": 12,
+            "pauli_status": "obstructed",
+            "pauli_upper": 35,
+            "target": 46,
+            "trivial_lower": 16,
+            "trivial_status": "obstructed",
+            "trivial_upper": 45
+          },
+          {
+            "N": 256,
+            "n": 4,
+            "pauli_lower": 36,
+            "pauli_status": "obstructed",
+            "pauli_upper": 135,
+            "target": 163,
+            "trivial_lower": 36,
+            "trivial_status": "open",
+            "trivial_upper": 181
+          },
+          {
+            "N": 1024,
+            "n": 5,
+            "pauli_lower": 72,
+            "pauli_status": "obstructed",
+            "pauli_upper": 527,
+            "target": 582,
+            "trivial_lower": 96,
+            "trivial_status": "open",
+            "trivial_upper": 724
+          },
+          {
+            "N": 4096,
+            "n": 6,
+            "pauli_lower": 216,
+            "pauli_status": "open",
+            "pauli_upper": 2079,
+            "target": 2076,
+            "trivial_lower": 256,
+            "trivial_status": "open",
+            "trivial_upper": 2896
+          },
+          {
+            "N": 16384,
+            "n": 7,
+            "pauli_lower": 432,
+            "pauli_status": "open",
+            "pauli_upper": 8255,
+            "target": 7415,
+            "trivial_lower": 576,
+            "trivial_status": "open",
+            "trivial_upper": 11585
+          },
+          {
+            "N": 65536,
+            "n": 8,
+            "pauli_lower": 1296,
+            "pauli_status": "open",
+            "pauli_upper": 32895,
+            "target": 26483,
+            "trivial_lower": 1536,
+            "trivial_status": "open",
+            "trivial_upper": 46341
+          }
+        ],
+        "ok": true
+      },
+      "lemma_A_slice_dependencies": {
+        "ok": true,
+        "reports": {
+          "m3_r4_N8": {
+            "basis_max_support": 2,
+            "combo_max_support": 8,
+            "combos_tested": 15,
+            "d_w": 4,
+            "d_w_ge_2r_minus_N": true,
+            "dim_ker": 4,
+            "lemma_A_bound_2(N-r)": 8,
+            "max_support_generic": 8,
+            "max_support_generic_vector_in_kernel": true,
+            "max_support_seen": 8,
+            "within_bound": true
+          },
+          "m4_r5_N16": {
+            "basis_max_support": 2,
+            "combo_max_support": 0,
+            "combos_tested": 0,
+            "d_w": 5,
+            "d_w_ge_2r_minus_N": true,
+            "dim_ker": 11,
+            "lemma_A_bound_2(N-r)": 22,
+            "max_support_generic": 16,
+            "max_support_generic_vector_in_kernel": true,
+            "max_support_seen": 16,
+            "within_bound": true
+          }
+        },
+        "tight_at_N8_r4": true
+      },
+      "lemma_B0_c_monomial_grid": {
+        "invertible_2x2_on_grid": 48,
+        "lemma_B0_holds_on_grid": true,
+        "ok": true,
+        "r_max": 3,
+        "row_coverage_ok": true,
+        "rows_enumerated": 26,
+        "systems_checked": 676,
+        "value_grid": [
+          -1,
+          0,
+          1
+        ],
+        "violations": 0
+      },
+      "lower_bound_dp": {
+        "blocks_pauli": {
+          "1": 2,
+          "2": 6
+        },
+        "blocks_trivial": {
+          "1": 2,
+          "2": 6,
+          "3": 16
+        },
+        "ok": true,
+        "pauli_lower_n1_to_n8": [
+          2,
+          6,
+          12,
+          36,
+          72,
+          216,
+          432,
+          1296
+        ],
+        "trivial_lower_n1_to_n8": [
+          2,
+          6,
+          16,
+          36,
+          96,
+          256,
+          576,
+          1536
+        ]
+      },
+      "no_go_open_ledger": {
+        "honest_negatives": [
+          "no coherent restriction <7>_4 <= T_trivial^{tensor 2} is constructed",
+          "no coherent restriction <7>_4 <= T_pauli^{tensor 2} is constructed",
+          "no <5>_4 <= T(F_2^3) witness is constructed",
+          "no new asymptotic bound: Q~ stays in [c, 4] for both twists"
+        ],
+        "no_go": [
+          "Lemma A + slice-dimension method: r <= N only (no improvement).",
+          "Theorem B1 at N = 8: the one-sided character family caps at r = 4, so it cannot close the [4,5] gap of Q(T(F_2^3)).",
+          "No new general upper bound below the committed frontier (r_max crossing, D-2, quadratic) is proved in this lane."
+        ],
+        "ok": true,
+        "open_ledger": [
+          {
+            "interval": [
+              36,
+              181
+            ],
+            "item": "Q(T_trivial^{tensor 4}) and target 163",
+            "status": "open"
+          },
+          {
+            "interval": [
+              216,
+              2079
+            ],
+            "item": "Q(T_pauli^{tensor 6}) and target 2076",
+            "status": "open"
+          },
+          {
+            "interval": [
+              4,
+              5
+            ],
+            "item": "Q(T(F_2^3))",
+            "status": "open"
+          },
+          {
+            "interval": null,
+            "item": "character-family restriction at r = 5 for T(F_2^3)",
+            "status": "proved impossible inside the one-sided character family"
+          },
+          {
+            "interval": [
+              "(729/16)^{1/3}",
+              4
+            ],
+            "item": "exact Q~(T_trivial), Q~(T_pauli)",
+            "status": "open"
+          }
+        ],
+        "residual_risks": [
+          "symbolic proofs (Lemma A, Lemmas B0/B1) are human-audited, not machine-formalised",
+          "the character-family cap at t = m coincides with the committed CRM-2 bound, so no numerical improvement there",
+          "the n = 2 Pauli interval [6, 9] relies on the committed quadratic bound traced to an unrefereed 2026 note (hexagon:2612.04515v1)",
+          "all finite certificates are bounded by the declared caps"
+        ]
+      },
+      "pair_class_certificates_m3_m4": {
+        "certificates": {
+          "m3_r4_N8": {
+            "N": 8,
+            "character_ansatz": {
+              "F_diag_nonzero_all": true,
+              "F_diagonal": true,
+              "F_equals_direct_fourier": true,
+              "bound_holds": true,
+              "class_sizes": [
+                1
+              ],
+              "classes_equal_size_s": true,
+              "is_character_matrix": true,
+              "lhs_2r": 8,
+              "num_pattern_classes": 8,
+              "rank_D_is_r": true,
+              "rank_G_le_num_pat_minus_r": true,
+              "rank_G_max": 4,
+              "rank_S_le_s": true,
+              "rank_S_max": 1,
+              "rhs_2t_plus_s": 9,
+              "s_class_size": 1,
+              "t": 3
+            },
+            "direct_contraction_ok": true,
+            "r": 4,
+            "slice_dependency": {
+              "basis_max_support": 2,
+              "combo_max_support": 8,
+              "combos_tested": 15,
+              "d_w": 4,
+              "d_w_ge_2r_minus_N": true,
+              "dim_ker": 4,
+              "lemma_A_bound_2(N-r)": 8,
+              "max_support_generic": 8,
+              "max_support_generic_vector_in_kernel": true,
+              "max_support_seen": 8,
+              "within_bound": true
+            },
+            "slice_identity_ok": true
+          },
+          "m4_r5_N16": {
+            "M_is_I_plus_J": true,
+            "M_matrix_F2": [
+              [
+                0,
+                1,
+                1,
+                1,
+                1
+              ],
+              [
+                1,
+                0,
+                1,
+                1,
+                1
+              ],
+              [
+                1,
+                1,
+                0,
+                1,
+                1
+              ],
+              [
+                1,
+                1,
+                1,
+                0,
+                1
+              ],
+              [
+                1,
+                1,
+                1,
+                1,
+                0
+              ]
+            ],
+            "N": 16,
+            "character_ansatz": {
+              "F_diag_nonzero_all": true,
+              "F_diagonal": true,
+              "F_equals_direct_fourier": true,
+              "bound_holds": true,
+              "class_sizes": [
+                1
+              ],
+              "classes_equal_size_s": true,
+              "is_character_matrix": true,
+              "lhs_2r": 10,
+              "num_pattern_classes": 16,
+              "rank_D_is_r": true,
+              "rank_G_le_num_pat_minus_r": true,
+              "rank_G_max": 5,
+              "rank_S_le_s": true,
+              "rank_S_max": 1,
+              "rhs_2t_plus_s": 17,
+              "s_class_size": 1,
+              "t": 4
+            },
+            "deltas": [
+              15,
+              8,
+              4,
+              2,
+              1
+            ],
+            "direct_contraction_ok": true,
+            "lambdas": {
+              "0": "1/32",
+              "1": "-1/32",
+              "10": "1/32",
+              "11": "1/32",
+              "15": "1/32",
+              "2": "-1/32",
+              "5": "1/32",
+              "6": "-1/32",
+              "7": "1/32",
+              "9": "-1/32"
+            },
+            "p_list": [
+              15,
+              7,
+              11,
+              13,
+              14
+            ],
+            "pairs": [
+              [
+                0,
+                15
+              ],
+              [
+                1,
+                9
+              ],
+              [
+                2,
+                6
+              ],
+              [
+                5,
+                7
+              ],
+              [
+                10,
+                11
+              ]
+            ],
+            "r": 5,
+            "slice_dependency": {
+              "basis_max_support": 2,
+              "combo_max_support": 0,
+              "combos_tested": 0,
+              "d_w": 5,
+              "d_w_ge_2r_minus_N": true,
+              "dim_ker": 11,
+              "lemma_A_bound_2(N-r)": 22,
+              "max_support_generic": 16,
+              "max_support_generic_vector_in_kernel": true,
+              "max_support_seen": 16,
+              "within_bound": true
+            },
+            "slice_identity_ok": true
+          }
+        },
+        "ok": true
+      },
+      "slice_dimension_method_no_go": {
+        "ok": true,
+        "rows": [
+          {
+            "N": 4,
+            "largest_r_not_excluded": 4,
+            "method_is_trivial": true,
+            "n": 1,
+            "trivial_bound_N": 4
+          },
+          {
+            "N": 16,
+            "largest_r_not_excluded": 16,
+            "method_is_trivial": true,
+            "n": 2,
+            "trivial_bound_N": 16
+          },
+          {
+            "N": 64,
+            "largest_r_not_excluded": 64,
+            "method_is_trivial": true,
+            "n": 3,
+            "trivial_bound_N": 64
+          },
+          {
+            "N": 256,
+            "largest_r_not_excluded": 256,
+            "method_is_trivial": true,
+            "n": 4,
+            "trivial_bound_N": 256
+          },
+          {
+            "N": 1024,
+            "largest_r_not_excluded": 1024,
+            "method_is_trivial": true,
+            "n": 5,
+            "trivial_bound_N": 1024
+          },
+          {
+            "N": 4096,
+            "largest_r_not_excluded": 4096,
+            "method_is_trivial": true,
+            "n": 6,
+            "trivial_bound_N": 4096
+          }
+        ],
+        "statement": "d_x + d_w <= N + r (Sylvester), d_x >= 2r - N and d_w >= 2r - N (Lemma A) give 4r - 3N <= r, i.e. r <= N: the slice-dimension + dependency package cannot beat the trivial bound"
+      },
+      "sources_and_startup_provenance": {
+        "ok": true,
+        "quotes_sha256": {
+          "CVZ18_abstract_statement": "0ba53e58f68ee94ec52b1e420c14f0ad77d9ab28867b903c502813aa05744041"
+        },
+        "sources": [
+          {
+            "citation": "M. Christandl, P. Vrana, J. Zuiddam, \"Universal points in the asymptotic spectrum of tensors\", arXiv:1709.07851v3 (26 May 2018); J. Amer. Math. Soc. 36(1) (2023) 31-79, DOI 10.1090/jams/996; arXiv DOI 10.48550/arXiv.1709.07851",
+            "fetched": "fetch_content readable abstract, response id my146uu3jrsamx",
+            "key": "CVZ18",
+            "url": "https://arxiv.org/abs/1709.07851",
+            "used_for": "asymptotic subrank / restriction definitions and the open asymptotic window [c,4]; no theorem of CVZ is re-proved here",
+            "version": "v3 (submitted 2018-05-26)"
+          },
+          {
+            "citation": "R. Kleinberg, \"A nearly tight upper bound on tri-colored sum-free sets in characteristic 2\", arXiv:1605.08416v1",
+            "fetched": "web_search response id my1470o2zrfeok (autogenerated summary: not used as evidence); the bound |S| <= 6 C(m, floor(m/3)) is carried from committed sibling text R18CF2-04/R18CRM-12",
+            "key": "KLEINBERG16",
+            "url": "https://arxiv.org/abs/1605.08416",
+            "used_for": "context for the monomial-box ledger only; no new number",
+            "version": "v1"
+          },
+          {
+            "citation": "P. Vrana et al. (KMZ) arXiv:2002.09472v3, Discrete Analysis 2023:1, DOI 10.19086/da.73322 (cited via committed sibling text)",
+            "fetched": "not re-fetched in this lane; carried from committed text",
+            "key": "KMZ20",
+            "url": "https://arxiv.org/abs/2002.09472",
+            "used_for": "slice rank / geometric rank context only; the slice-rank value N used in the method no-go is re-derived symbolically in notes",
+            "version": "v3"
+          },
+          {
+            "citation": "committed Round-18 sibling lanes read as text/JSON/TSV only (never imported or edited): round18_coherent_n2_exact, round18_coherent_group_algebra, round18_coherent_frontier2, round18_coherent_witness4, round18_coherent_rank_methods, round18_coherent_n6, round18_coherent_asymptotic3",
+            "fetched": "read-only text inspection",
+            "key": "SIBLINGS",
+            "url": "local repository (git history at base commit fbaf7c8)",
+            "used_for": "committed frontier bounds, boxes, N=8/N=16 pair-class parameters and the one-sided character ansatz theorem CRM-2 that Theorem B1 refines",
+            "version": "base commit fbaf7c8"
+          }
+        ],
+        "startup_web_search": {
+          "fetch_content_response_ids": [
+            "my146uu3jrsamx"
+          ],
+          "notes": "Two web_search calls and one fetch_content call were executed before any lane file was created.  The Kleinberg statement was returned as an autogenerated search summary and is NOT used as evidence; the Kleinberg numbers used in this lane are carried from committed sibling text (round18_coherent_frontier2 R18CF2-04/R18CF2-11 and round18_coherent_rank_methods R18CRM-12).",
+          "performed_before_lane_edits": true,
+          "web_search_response_ids": [
+            "my146swxtth038",
+            "my1470o2zrfeok"
+          ]
+        }
+      },
+      "targets_and_rate_arithmetic": {
+        "c_cubed": "729/16",
+        "c_gt_2pow4over3": true,
+        "c_gt_3": true,
+        "c_lt_4": true,
+        "c_squared_gt_12": true,
+        "c_squared_lt_13": true,
+        "ok": true,
+        "targets_n1_to_n12": [
+          4,
+          13,
+          46,
+          163,
+          582,
+          2076,
+          7415,
+          26483,
+          94586,
+          337826,
+          1206594,
+          4309533
+        ]
+      },
+      "theorem_B1_character_ansatz_audit": {
+        "box_escape": {
+          "n2_identity_box_pauli": {
+            "in_character_family": false,
+            "r": 6,
+            "rows_with_full_fourier_support": 6
+          },
+          "n2_identity_box_trivial": {
+            "in_character_family": false,
+            "r": 6,
+            "rows_with_full_fourier_support": 6
+          }
+        },
+        "note": "each box row is a Dirac vector whose Walsh transform is a full-support character, so the rowspace of a monomial A_0 needs N characters; the character family is genuinely restricted",
+        "ok": true,
+        "orthogonality_rows": [
+          {
+            "character_sets_checked": 1,
+            "m": 1
+          },
+          {
+            "character_sets_checked": 6,
+            "m": 2
+          },
+          {
+            "character_sets_checked": 28,
+            "m": 3
+          },
+          {
+            "character_sets_checked": 77,
+            "m": 4
+          },
+          {
+            "character_sets_checked": 174,
+            "m": 5
+          },
+          {
+            "character_sets_checked": 250,
+            "m": 6
+          }
+        ]
+      }
+    },
+    "failure_count": 0
+  },
+  "command": "python3 -m experiments.round18_coherent_bounds5.run_all",
+  "failure_count": 0,
+  "lane": "round18_coherent_bounds5",
+  "owner": "round18-coherent-bounds5",
+  "parameters": {
+    "caps": {
+      "black_box_optimization": "not used",
+      "brute_force": "not used",
+      "character_family_cap_rank_checks_per_certificate": 64,
+      "character_family_caps_n_max": 4,
+      "cmom_grid_r_max": 3,
+      "cmom_grid_values": [
+        -1,
+        0,
+        1
+      ],
+      "crossing_table_n_max": 8,
+      "dependency_kernel_combos_cap": 64,
+      "direct_contraction_r4_cap": 4000,
+      "exact_contraction_r_max": 6,
+      "frontier_table_n_max": 8,
+      "lower_bound_dp_n_max": 8,
+      "matrix_dimension_max": 16,
+      "note": "bounded exact computations certify finite facts only",
+      "orthogonality_character_sets_per_m_cap": 40,
+      "orthogonality_m_max": 6,
+      "target_table_n_max": 12,
+      "unbounded_search": "not used"
+    },
+    "exact_arithmetic": "Python int and fractions.Fraction; F_2 bit labels; no floats, no RNG, no clock, no third-party library, no sibling-lane imports",
+    "field": "Q for every finite certificate; rank/dimension statements over any field; Walsh/character statements (Lemmas B0, B1) require char != 2; no asymptotic statement is new",
+    "no_floating_point": true,
+    "no_randomness": true,
+    "no_sibling_imports": true
+  },
+  "prefix": "R18CB5-",
+  "quotes_sha256": {
+    "CVZ18_abstract_statement": "0ba53e58f68ee94ec52b1e420c14f0ad77d9ab28867b903c502813aa05744041"
+  },
+  "round": 18,
+  "sources": [
+    {
+      "citation": "M. Christandl, P. Vrana, J. Zuiddam, \"Universal points in the asymptotic spectrum of tensors\", arXiv:1709.07851v3 (26 May 2018); J. Amer. Math. Soc. 36(1) (2023) 31-79, DOI 10.1090/jams/996; arXiv DOI 10.48550/arXiv.1709.07851",
+      "fetched": "fetch_content readable abstract, response id my146uu3jrsamx",
+      "key": "CVZ18",
+      "url": "https://arxiv.org/abs/1709.07851",
+      "used_for": "asymptotic subrank / restriction definitions and the open asymptotic window [c,4]; no theorem of CVZ is re-proved here",
+      "version": "v3 (submitted 2018-05-26)"
+    },
+    {
+      "citation": "R. Kleinberg, \"A nearly tight upper bound on tri-colored sum-free sets in characteristic 2\", arXiv:1605.08416v1",
+      "fetched": "web_search response id my1470o2zrfeok (autogenerated summary: not used as evidence); the bound |S| <= 6 C(m, floor(m/3)) is carried from committed sibling text R18CF2-04/R18CRM-12",
+      "key": "KLEINBERG16",
+      "url": "https://arxiv.org/abs/1605.08416",
+      "used_for": "context for the monomial-box ledger only; no new number",
+      "version": "v1"
+    },
+    {
+      "citation": "P. Vrana et al. (KMZ) arXiv:2002.09472v3, Discrete Analysis 2023:1, DOI 10.19086/da.73322 (cited via committed sibling text)",
+      "fetched": "not re-fetched in this lane; carried from committed text",
+      "key": "KMZ20",
+      "url": "https://arxiv.org/abs/2002.09472",
+      "used_for": "slice rank / geometric rank context only; the slice-rank value N used in the method no-go is re-derived symbolically in notes",
+      "version": "v3"
+    },
+    {
+      "citation": "committed Round-18 sibling lanes read as text/JSON/TSV only (never imported or edited): round18_coherent_n2_exact, round18_coherent_group_algebra, round18_coherent_frontier2, round18_coherent_witness4, round18_coherent_rank_methods, round18_coherent_n6, round18_coherent_asymptotic3",
+      "fetched": "read-only text inspection",
+      "key": "SIBLINGS",
+      "url": "local repository (git history at base commit fbaf7c8)",
+      "used_for": "committed frontier bounds, boxes, N=8/N=16 pair-class parameters and the one-sided character ansatz theorem CRM-2 that Theorem B1 refines",
+      "version": "base commit fbaf7c8"
+    }
+  ],
+  "startup_web_search": {
+    "fetch_content_response_ids": [
+      "my146uu3jrsamx"
+    ],
+    "notes": "Two web_search calls and one fetch_content call were executed before any lane file was created.  The Kleinberg statement was returned as an autogenerated search summary and is NOT used as evidence; the Kleinberg numbers used in this lane are carried from committed sibling text (round18_coherent_frontier2 R18CF2-04/R18CF2-11 and round18_coherent_rank_methods R18CRM-12).",
+    "performed_before_lane_edits": true,
+    "web_search_response_ids": [
+      "my146swxtth038",
+      "my1470o2zrfeok"
+    ]
+  },
+  "status_labels": {
+    "conjectural": "conditional statement",
+    "independently_reproduced": "named committed sibling result (text only) re-certified by exact arithmetic in this lane",
+    "open": "honest open problem; no impossibility claim",
+    "proved": "exact symbolic argument in notes.md plus finite exact certificates inside declared caps",
+    "scoped_structured_no_go": "proved only for a declared family"
+  },
+  "summary": {
+    "box_escape_from_character_family": {
+      "n2_identity_box_pauli": {
+        "in_character_family": false,
+        "r": 6,
+        "rows_with_full_fourier_support": 6
+      },
+      "n2_identity_box_trivial": {
+        "in_character_family": false,
+        "r": 6,
+        "rows_with_full_fourier_support": 6
+      }
+    },
+    "character_family_N8_no_go": "at N = 8 (T(F_2^3)) the family cap is 4 = N/2, so the character family cannot reach r = 5 and cannot settle Q(T(F_2^3)) in {4,5}",
+    "character_family_caps_n1_to_n4": [
+      {
+        "N": 4,
+        "family_cap": 2,
+        "n": 1,
+        "obstructs_target": true,
+        "per_t": [
+          {
+            "cap_floor": 2,
+            "r_cap_effective": 2,
+            "rhs": 4,
+            "t": 1
+          },
+          {
+            "cap_floor": 2,
+            "r_cap_effective": 2,
+            "rhs": 5,
+            "t": 2
+          }
+        ],
+        "target": 4
+      },
+      {
+        "N": 16,
+        "family_cap": 8,
+        "n": 2,
+        "obstructs_target": true,
+        "per_t": [
+          {
+            "cap_floor": 5,
+            "r_cap_effective": 2,
+            "rhs": 10,
+            "t": 1
+          },
+          {
+            "cap_floor": 4,
+            "r_cap_effective": 4,
+            "rhs": 8,
+            "t": 2
+          },
+          {
+            "cap_floor": 5,
+            "r_cap_effective": 5,
+            "rhs": 10,
+            "t": 3
+          },
+          {
+            "cap_floor": 8,
+            "r_cap_effective": 8,
+            "rhs": 17,
+            "t": 4
+          }
+        ],
+        "target": 13
+      },
+      {
+        "N": 64,
+        "family_cap": 32,
+        "n": 3,
+        "obstructs_target": true,
+        "per_t": [
+          {
+            "cap_floor": 17,
+            "r_cap_effective": 2,
+            "rhs": 34,
+            "t": 1
+          },
+          {
+            "cap_floor": 10,
+            "r_cap_effective": 4,
+            "rhs": 20,
+            "t": 2
+          },
+          {
+            "cap_floor": 8,
+            "r_cap_effective": 8,
+            "rhs": 16,
+            "t": 3
+          },
+          {
+            "cap_floor": 10,
+            "r_cap_effective": 10,
+            "rhs": 20,
+            "t": 4
+          },
+          {
+            "cap_floor": 17,
+            "r_cap_effective": 17,
+            "rhs": 34,
+            "t": 5
+          },
+          {
+            "cap_floor": 32,
+            "r_cap_effective": 32,
+            "rhs": 65,
+            "t": 6
+          }
+        ],
+        "target": 46
+      },
+      {
+        "N": 256,
+        "family_cap": 128,
+        "n": 4,
+        "obstructs_target": true,
+        "per_t": [
+          {
+            "cap_floor": 65,
+            "r_cap_effective": 2,
+            "rhs": 130,
+            "t": 1
+          },
+          {
+            "cap_floor": 34,
+            "r_cap_effective": 4,
+            "rhs": 68,
+            "t": 2
+          },
+          {
+            "cap_floor": 20,
+            "r_cap_effective": 8,
+            "rhs": 40,
+            "t": 3
+          },
+          {
+            "cap_floor": 16,
+            "r_cap_effective": 16,
+            "rhs": 32,
+            "t": 4
+          },
+          {
+            "cap_floor": 20,
+            "r_cap_effective": 20,
+            "rhs": 40,
+            "t": 5
+          },
+          {
+            "cap_floor": 34,
+            "r_cap_effective": 34,
+            "rhs": 68,
+            "t": 6
+          },
+          {
+            "cap_floor": 65,
+            "r_cap_effective": 65,
+            "rhs": 130,
+            "t": 7
+          },
+          {
+            "cap_floor": 128,
+            "r_cap_effective": 128,
+            "rhs": 257,
+            "t": 8
+          }
+        ],
+        "target": 163
+      }
+    ],
+    "exact_certificates": {
+      "N16_r5_character_ansatz": {
+        "F_diag_nonzero_all": true,
+        "F_diagonal": true,
+        "F_equals_direct_fourier": true,
+        "bound_holds": true,
+        "class_sizes": [
+          1
+        ],
+        "classes_equal_size_s": true,
+        "is_character_matrix": true,
+        "lhs_2r": 10,
+        "num_pattern_classes": 16,
+        "rank_D_is_r": true,
+        "rank_G_le_num_pat_minus_r": true,
+        "rank_G_max": 5,
+        "rank_S_le_s": true,
+        "rank_S_max": 1,
+        "rhs_2t_plus_s": 17,
+        "s_class_size": 1,
+        "t": 4
+      },
+      "N16_r5_pairs": [
+        [
+          0,
+          15
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          10,
+          11
+        ]
+      ],
+      "N8_r4_character_ansatz": {
+        "F_diag_nonzero_all": true,
+        "F_diagonal": true,
+        "F_equals_direct_fourier": true,
+        "bound_holds": true,
+        "class_sizes": [
+          1
+        ],
+        "classes_equal_size_s": true,
+        "is_character_matrix": true,
+        "lhs_2r": 8,
+        "num_pattern_classes": 8,
+        "rank_D_is_r": true,
+        "rank_G_le_num_pat_minus_r": true,
+        "rank_G_max": 4,
+        "rank_S_le_s": true,
+        "rank_S_max": 1,
+        "rhs_2t_plus_s": 9,
+        "s_class_size": 1,
+        "t": 3
+      },
+      "boxes": {
+        "n1_box_pauli": {
+          "N": 4,
+          "direct_contraction_ok": true,
+          "map_ranks": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "r": 2,
+          "r_equals_n_half": true,
+          "slice_identity_ok": true,
+          "w_ranks_max": 1,
+          "x_ranks_min": 1
+        },
+        "n1_box_trivial": {
+          "N": 4,
+          "direct_contraction_ok": true,
+          "map_ranks": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "r": 2,
+          "r_equals_n_half": true,
+          "slice_identity_ok": true,
+          "w_ranks_max": 1,
+          "x_ranks_min": 1
+        },
+        "n2_identity_box_pauli": {
+          "N": 16,
+          "direct_contraction_ok": true,
+          "map_ranks": [
+            6,
+            6,
+            6,
+            6
+          ],
+          "r": 6,
+          "r_equals_n_half": true,
+          "slice_identity_ok": true,
+          "w_ranks_max": 1,
+          "x_ranks_min": 1
+        },
+        "n2_identity_box_trivial": {
+          "N": 16,
+          "direct_contraction_ok": true,
+          "map_ranks": [
+            6,
+            6,
+            6,
+            6
+          ],
+          "r": 6,
+          "r_equals_n_half": true,
+          "slice_identity_ok": true,
+          "w_ranks_max": 1,
+          "x_ranks_min": 1
+        },
+        "n2_obstruction_box_pauli": {
+          "N": 16,
+          "direct_contraction_ok": true,
+          "map_ranks": [
+            6,
+            6,
+            6,
+            6
+          ],
+          "r": 6,
+          "r_equals_n_half": true,
+          "slice_identity_ok": true,
+          "w_ranks_max": 1,
+          "x_ranks_min": 1
+        },
+        "n2_obstruction_box_trivial": {
+          "N": 16,
+          "direct_contraction_ok": true,
+          "map_ranks": [
+            6,
+            6,
+            6,
+            6
+          ],
+          "r": 6,
+          "r_equals_n_half": true,
+          "slice_identity_ok": true,
+          "w_ranks_max": 1,
+          "x_ranks_min": 1
+        }
+      }
+    },
+    "frontier_n1_to_n8": [
+      {
+        "N": 4,
+        "n": 1,
+        "pauli_lower": 2,
+        "pauli_status": "obstructed",
+        "pauli_upper": 2,
+        "target": 4,
+        "trivial_lower": 2,
+        "trivial_status": "obstructed",
+        "trivial_upper": 2
+      },
+      {
+        "N": 16,
+        "n": 2,
+        "pauli_lower": 6,
+        "pauli_status": "obstructed",
+        "pauli_upper": 9,
+        "target": 13,
+        "trivial_lower": 6,
+        "trivial_status": "obstructed",
+        "trivial_upper": 11
+      },
+      {
+        "N": 64,
+        "n": 3,
+        "pauli_lower": 12,
+        "pauli_status": "obstructed",
+        "pauli_upper": 35,
+        "target": 46,
+        "trivial_lower": 16,
+        "trivial_status": "obstructed",
+        "trivial_upper": 45
+      },
+      {
+        "N": 256,
+        "n": 4,
+        "pauli_lower": 36,
+        "pauli_status": "obstructed",
+        "pauli_upper": 135,
+        "target": 163,
+        "trivial_lower": 36,
+        "trivial_status": "open",
+        "trivial_upper": 181
+      },
+      {
+        "N": 1024,
+        "n": 5,
+        "pauli_lower": 72,
+        "pauli_status": "obstructed",
+        "pauli_upper": 527,
+        "target": 582,
+        "trivial_lower": 96,
+        "trivial_status": "open",
+        "trivial_upper": 724
+      },
+      {
+        "N": 4096,
+        "n": 6,
+        "pauli_lower": 216,
+        "pauli_status": "open",
+        "pauli_upper": 2079,
+        "target": 2076,
+        "trivial_lower": 256,
+        "trivial_status": "open",
+        "trivial_upper": 2896
+      },
+      {
+        "N": 16384,
+        "n": 7,
+        "pauli_lower": 432,
+        "pauli_status": "open",
+        "pauli_upper": 8255,
+        "target": 7415,
+        "trivial_lower": 576,
+        "trivial_status": "open",
+        "trivial_upper": 11585
+      },
+      {
+        "N": 65536,
+        "n": 8,
+        "pauli_lower": 1296,
+        "pauli_status": "open",
+        "pauli_upper": 32895,
+        "target": 26483,
+        "trivial_lower": 1536,
+        "trivial_status": "open",
+        "trivial_upper": 46341
+      }
+    ],
+    "method_no_go": {
+      "ok": true,
+      "rows": [
+        {
+          "N": 4,
+          "largest_r_not_excluded": 4,
+          "method_is_trivial": true,
+          "n": 1,
+          "trivial_bound_N": 4
+        },
+        {
+          "N": 16,
+          "largest_r_not_excluded": 16,
+          "method_is_trivial": true,
+          "n": 2,
+          "trivial_bound_N": 16
+        },
+        {
+          "N": 64,
+          "largest_r_not_excluded": 64,
+          "method_is_trivial": true,
+          "n": 3,
+          "trivial_bound_N": 64
+        },
+        {
+          "N": 256,
+          "largest_r_not_excluded": 256,
+          "method_is_trivial": true,
+          "n": 4,
+          "trivial_bound_N": 256
+        },
+        {
+          "N": 1024,
+          "largest_r_not_excluded": 1024,
+          "method_is_trivial": true,
+          "n": 5,
+          "trivial_bound_N": 1024
+        },
+        {
+          "N": 4096,
+          "largest_r_not_excluded": 4096,
+          "method_is_trivial": true,
+          "n": 6,
+          "trivial_bound_N": 4096
+        }
+      ],
+      "statement": "d_x + d_w <= N + r (Sylvester), d_x >= 2r - N and d_w >= 2r - N (Lemma A) give 4r - 3N <= r, i.e. r <= N: the slice-dimension + dependency package cannot beat the trivial bound"
+    },
+    "new_lemma_A_slice_dependency": {
+      "reports": {
+        "m3_r4_N8": {
+          "basis_max_support": 2,
+          "combo_max_support": 8,
+          "combos_tested": 15,
+          "d_w": 4,
+          "d_w_ge_2r_minus_N": true,
+          "dim_ker": 4,
+          "lemma_A_bound_2(N-r)": 8,
+          "max_support_generic": 8,
+          "max_support_generic_vector_in_kernel": true,
+          "max_support_seen": 8,
+          "within_bound": true
+        },
+        "m4_r5_N16": {
+          "basis_max_support": 2,
+          "combo_max_support": 0,
+          "combos_tested": 0,
+          "d_w": 5,
+          "d_w_ge_2r_minus_N": true,
+          "dim_ker": 11,
+          "lemma_A_bound_2(N-r)": 22,
+          "max_support_generic": 16,
+          "max_support_generic_vector_in_kernel": true,
+          "max_support_seen": 16,
+          "within_bound": true
+        }
+      },
+      "statement": "any nonzero lambda in ker(lambda -> sum_c lambda_c w_c) of a restriction <r>_4 <= T_omega has |supp lambda| <= 2(N - r); hence dim ker <= 2(N - r) and d_w = dim span{w_c} >= 2r - N",
+      "tight_at_N8_r4": true
+    },
+    "new_lemma_B0_c_monomial": {
+      "invertible_2x2_on_grid": 48,
+      "lemma_B0_holds_on_grid": true,
+      "ok": true,
+      "r_max": 3,
+      "row_coverage_ok": true,
+      "rows_enumerated": 26,
+      "systems_checked": 676,
+      "value_grid": [
+        -1,
+        0,
+        1
+      ],
+      "violations": 0
+    },
+    "new_theorem_B1_character_spanning_bound": "Theorem B1: 2r <= 2^t + N/2^t, t = dim span of the r characters; family cap max_t floor((2^t + N/2^t)/2) = floor((N+1)/2) at t = m, recovering the committed CRM-2 bound; strictly sharper for t < m",
+    "no_go_and_open_ledger": {
+      "honest_negatives": [
+        "no coherent restriction <7>_4 <= T_trivial^{tensor 2} is constructed",
+        "no coherent restriction <7>_4 <= T_pauli^{tensor 2} is constructed",
+        "no <5>_4 <= T(F_2^3) witness is constructed",
+        "no new asymptotic bound: Q~ stays in [c, 4] for both twists"
+      ],
+      "no_go": [
+        "Lemma A + slice-dimension method: r <= N only (no improvement).",
+        "Theorem B1 at N = 8: the one-sided character family caps at r = 4, so it cannot close the [4,5] gap of Q(T(F_2^3)).",
+        "No new general upper bound below the committed frontier (r_max crossing, D-2, quadratic) is proved in this lane."
+      ],
+      "open_ledger": [
+        {
+          "interval": [
+            36,
+            181
+          ],
+          "item": "Q(T_trivial^{tensor 4}) and target 163",
+          "status": "open"
+        },
+        {
+          "interval": [
+            216,
+            2079
+          ],
+          "item": "Q(T_pauli^{tensor 6}) and target 2076",
+          "status": "open"
+        },
+        {
+          "interval": [
+            4,
+            5
+          ],
+          "item": "Q(T(F_2^3))",
+          "status": "open"
+        },
+        {
+          "interval": null,
+          "item": "character-family restriction at r = 5 for T(F_2^3)",
+          "status": "proved impossible inside the one-sided character family"
+        },
+        {
+          "interval": [
+            "(729/16)^{1/3}",
+            4
+          ],
+          "item": "exact Q~(T_trivial), Q~(T_pauli)",
+          "status": "open"
+        }
+      ],
+      "residual_risks": [
+        "symbolic proofs (Lemma A, Lemmas B0/B1) are human-audited, not machine-formalised",
+        "the character-family cap at t = m coincides with the committed CRM-2 bound, so no numerical improvement there",
+        "the n = 2 Pauli interval [6, 9] relies on the committed quadratic bound traced to an unrefereed 2026 note (hexagon:2612.04515v1)",
+        "all finite certificates are bounded by the declared caps"
+      ]
+    }
+  },
+  "test_command": "python3 -m pytest -q tests/test_round18_coherent_bounds5.py"
+}

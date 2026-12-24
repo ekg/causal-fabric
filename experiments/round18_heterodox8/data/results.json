@@ -1,0 +1,2536 @@
+{
+ "all_checks_passed": true,
+ "caps": {
+  "audited_lanes": [
+   "round18_mm_windows6",
+   "round18_coherent_bounds5",
+   "round18_group_restriction3",
+   "round18_ca_nonlinear4",
+   "round18_spectral_no_go3",
+   "round18_ca_higherdim"
+  ],
+  "ca_higherdim_aut_census_tori": [
+   [
+    2,
+    2,
+    2
+   ],
+   [
+    2,
+    2,
+    4
+   ],
+   [
+    2,
+    3,
+    3
+   ]
+  ],
+  "ca_higherdim_dp_vectors": 25,
+  "ca_higherdim_sampled_cuts_N20": 820,
+  "ca_higherdim_volume_masks": 399,
+  "ca_nonlinear_exhaustive_rules": 65812,
+  "ca_nonlinear_power_window_max": 10,
+  "ca_nonlinear_symmetric_W_max": 6,
+  "ca_nonlinear_threshold_W_max": 10,
+  "coherent_character_caps_N_max": 256,
+  "coherent_crossing_dp_n_max": 8,
+  "coherent_targets_n_max": 12,
+  "group_lp_groups": 17,
+  "group_pair_lp_n2_sides": 134,
+  "mm_catalogue_formats": 216,
+  "mm_cell_ansatz_subsets_3x5": 6435,
+  "note": "all audit recomputations are bounded exact certificates; no bounded scan is promoted to an unbound theorem",
+  "spectral_four_party_records": 6
+ },
+ "check_count": 11,
+ "checks": {
+  "C01_hygiene_and_contract": {
+   "ast_findings": [],
+   "exact_arithmetic": "int / fractions.Fraction / GF(2) bit masks only",
+   "modules_scanned": [
+    "__init__.py",
+    "core.py",
+    "sections.py",
+    "run_all.py"
+   ],
+   "ok": true,
+   "reads_committed_lanes_as_text_only": true,
+   "sibling_imports": 0
+  },
+  "C02_manifests_hashes_and_schema": {
+   "finding_bare_numeric_ids": [
+    "round18_mm_windows6"
+   ],
+   "lanes": {
+    "round18_ca_higherdim": {
+     "bare_numeric_ids": 0,
+     "caps_declared": true,
+     "claim_count_ok": true,
+     "claim_rows": 12,
+     "committed_failed_checks": [],
+     "empty_required_cells": 0,
+     "field": null,
+     "header_ok": true,
+     "manifest_check_count": 12,
+     "manifest_claim_count": 12,
+     "manifest_owner": "round18-ca-higherdim",
+     "n_cols": 9,
+     "owner_consistent": true,
+     "owner_set": [
+      "round18-ca-higherdim"
+     ],
+     "prefix": "R18CAHD-",
+     "prefixed_ids": 12,
+     "results_bytes_ok": true,
+     "results_sha_ok": true,
+     "round_values": [
+      "18"
+     ],
+     "source_hash_bad": [],
+     "source_hash_entries": 7,
+     "status_counts": {
+      "attested": 1,
+      "proved": 11
+     },
+     "test_file_present": true
+    },
+    "round18_ca_nonlinear4": {
+     "bare_numeric_ids": 0,
+     "caps_declared": true,
+     "claim_count_ok": true,
+     "claim_rows": 8,
+     "committed_failed_checks": [],
+     "empty_required_cells": 0,
+     "field": null,
+     "header_ok": true,
+     "manifest_check_count": 10,
+     "manifest_claim_count": 8,
+     "manifest_owner": "round18-ca-nonlinear4",
+     "n_cols": 9,
+     "owner_consistent": true,
+     "owner_set": [
+      "round18-ca-nonlinear4"
+     ],
+     "prefix": "R18CNL4-",
+     "prefixed_ids": 8,
+     "results_bytes_ok": true,
+     "results_sha_ok": true,
+     "round_values": [
+      "18"
+     ],
+     "source_hash_bad": [],
+     "source_hash_entries": 7,
+     "status_counts": {
+      "independently reproduced (certificates) / proved (scope statements)": 1,
+      "proved": 6,
+      "proved (closure) / bounded (power table)": 1
+     },
+     "test_file_present": true
+    },
+    "round18_coherent_bounds5": {
+     "bare_numeric_ids": 0,
+     "caps_declared": true,
+     "claim_count_ok": true,
+     "claim_rows": 11,
+     "committed_failed_checks": [],
+     "empty_required_cells": 0,
+     "field": "Q for every finite certificate; rank/dimension statements over any field; Walsh/character statements (Lemmas B0, B1) require char != 2; no asymptotic statement is new",
+     "header_ok": true,
+     "manifest_check_count": 13,
+     "manifest_claim_count": 11,
+     "manifest_owner": "round18-coherent-bounds5",
+     "n_cols": 9,
+     "owner_consistent": true,
+     "owner_set": [
+      "round18-coherent-bounds5"
+     ],
+     "prefix": "R18CB5-",
+     "prefixed_ids": 11,
+     "results_bytes_ok": true,
+     "results_sha_ok": true,
+     "round_values": [
+      "18"
+     ],
+     "source_hash_bad": [],
+     "source_hash_entries": 7,
+     "status_counts": {
+      "independently_reproduced": 1,
+      "open": 1,
+      "proved": 7,
+      "scoped_structured_no_go": 2
+     },
+     "test_file_present": true
+    },
+    "round18_group_restriction3": {
+     "bare_numeric_ids": 0,
+     "caps_declared": true,
+     "claim_count_ok": true,
+     "claim_rows": 11,
+     "committed_failed_checks": [],
+     "empty_required_cells": 0,
+     "field": "Q / Q(i) / Q(zeta_3) / Q(zeta_6) / Q(zeta_8) / Q(zeta_12) exact certificates; asymptotic statements over C via cited CVZ theorems",
+     "header_ok": true,
+     "manifest_check_count": 10,
+     "manifest_claim_count": 11,
+     "manifest_owner": "round18-group-restriction3",
+     "n_cols": 9,
+     "owner_consistent": true,
+     "owner_set": [
+      "round18-group-restriction3"
+     ],
+     "prefix": "R18GR3-",
+     "prefixed_ids": 11,
+     "results_bytes_ok": true,
+     "results_sha_ok": true,
+     "round_values": [
+      "18"
+     ],
+     "source_hash_bad": [],
+     "source_hash_entries": 7,
+     "status_counts": {
+      "independently reproduced": 2,
+      "open": 1,
+      "proved": 8
+     },
+     "test_file_present": true
+    },
+    "round18_mm_windows6": {
+     "bare_numeric_ids": 11,
+     "caps_declared": true,
+     "claim_count_ok": true,
+     "claim_rows": 11,
+     "committed_failed_checks": [],
+     "empty_required_cells": 0,
+     "field": "Q (hence C and characteristic 0) for explicit witnesses; quadratic/integer-refinement upper over every field; KMZ border/geometric rank over an algebraically closed field (C)",
+     "header_ok": true,
+     "manifest_check_count": 10,
+     "manifest_claim_count": 11,
+     "manifest_owner": "round18-mm-windows6",
+     "n_cols": 9,
+     "owner_consistent": true,
+     "owner_set": [
+      "round18-mm-windows6"
+     ],
+     "prefix": "R18MW6-",
+     "prefixed_ids": 0,
+     "results_bytes_ok": true,
+     "results_sha_ok": true,
+     "round_values": [
+      "18"
+     ],
+     "source_hash_bad": [],
+     "source_hash_entries": 7,
+     "status_counts": {
+      "conjectural": 4,
+      "independently reproduced": 3,
+      "proved": 4
+     },
+     "test_file_present": true
+    },
+    "round18_spectral_no_go3": {
+     "bare_numeric_ids": 0,
+     "caps_declared": true,
+     "claim_count_ok": true,
+     "claim_rows": 11,
+     "committed_failed_checks": [],
+     "empty_required_cells": 0,
+     "field": null,
+     "header_ok": true,
+     "manifest_check_count": 11,
+     "manifest_claim_count": 11,
+     "manifest_owner": "round18-spectral-no-go3",
+     "n_cols": 9,
+     "owner_consistent": true,
+     "owner_set": [
+      "round18-spectral-no-go3"
+     ],
+     "prefix": "R18SNG3-",
+     "prefixed_ids": 11,
+     "results_bytes_ok": true,
+     "results_sha_ok": true,
+     "round_values": [
+      "18"
+     ],
+     "source_hash_bad": [],
+     "source_hash_entries": 7,
+     "status_counts": {
+      "independently reproduced": 1,
+      "open": 1,
+      "proved": 9
+     },
+     "test_file_present": true
+    }
+   },
+   "mismatches": [],
+   "ok": true
+  },
+  "C03_claims_status_scope_and_root_integration": {
+   "bare_numeric_ids": {
+    "bare": 11,
+    "prefix": "R18MW6-",
+    "prefixed": 0,
+    "remediated_in_root": true,
+    "root_ids": [
+     "R18MW6-01",
+     "R18MW6-02",
+     "R18MW6-03",
+     "R18MW6-04",
+     "R18MW6-05",
+     "R18MW6-06",
+     "R18MW6-07",
+     "R18MW6-08",
+     "R18MW6-09",
+     "R18MW6-10",
+     "R18MW6-11"
+    ]
+   },
+   "ca_higherdim_checks": {
+    "aut_rows": [
+     168,
+     192,
+     48
+    ],
+    "duality_exhaustive_units": {
+     "N": 8,
+     "all_units_involutions": true,
+     "cuts_checked": 65534,
+     "exhaustive_inverse": 11,
+     "exhaustive_mask": 11,
+     "lambda_mismatches": 0,
+     "mask_is_involution": true,
+     "mask_is_symmetric": true,
+     "subspace_duality_all_units": true,
+     "torus": [
+      2,
+      2,
+      2
+     ],
+     "units": 128,
+     "units_that_are_involutions": 128
+    },
+    "intrinsic_volume_masks": 399,
+    "intrinsic_volume_nondecomposable": 228,
+    "intrinsic_volume_tight": 3,
+    "product_unit_criterion_rows": [
+     {
+      "N": 8,
+      "sides": [
+       2,
+       2,
+       2
+      ],
+      "triples_tested": 64,
+      "unit_products": 8
+     },
+     {
+      "N": 12,
+      "sides": [
+       2,
+       2,
+       3
+      ],
+      "triples_tested": 128,
+      "unit_products": 12
+     },
+     {
+      "N": 16,
+      "sides": [
+       2,
+       2,
+       4
+      ],
+      "triples_tested": 256,
+      "unit_products": 32
+     },
+     {
+      "N": 18,
+      "sides": [
+       2,
+       3,
+       3
+      ],
+      "triples_tested": 256,
+      "unit_products": 18
+     },
+     {
+      "N": 20,
+      "sides": [
+       2,
+       2,
+       5
+      ],
+      "triples_tested": 512,
+      "unit_products": 60
+     }
+    ]
+   },
+   "ca_nonlinear_rule_count_conflict": {
+    "claim_mentions_65808": true,
+    "conflict": true,
+    "note": "65808 = 16+256+65536 (W=1..3); results also includes the 4 W=0 rules (65812)",
+    "results_exhaustive_rules_checked": 65812,
+    "results_rules_by_W": {
+     "0": 4,
+     "1": 16,
+     "2": 256,
+     "3": 65536
+    },
+    "sum_by_W": 65812
+   },
+   "diagonal_grid_cap_conflict": {
+    "conflict": true,
+    "declared_cap_n4_d4": "3^4 = 81 per cocycle record (four-party)",
+    "declared_cap_n4_d8": "3^4 = 81 per cocycle record (four-party; filtered profile Gram size <= 64)",
+    "executed_f22_grid": 1296,
+    "executed_f23_grid": 16,
+    "note": "1296 = 6^4 filters executed, declared cap text says 3^4 = 81"
+   },
+   "group_restriction_checks": {
+    "R_d_defined_records": 19,
+    "matches_family_claim_8": true,
+    "zero_count": 8,
+    "zero_records": [
+     "C4_triv",
+     "F2_2_pauli",
+     "C6_triv",
+     "S3_triv",
+     "C8_triv",
+     "D4_nontriv",
+     "C12_triv",
+     "Z2Z6_nontriv"
+    ]
+   },
+   "integration_issues": [
+    [
+     "round18_coherent_bounds5",
+     "R18CB5-07",
+     "scope_qualifier_lost_in_root_status",
+     "scoped_structured_no_go -> proved"
+    ],
+    [
+     "round18_coherent_bounds5",
+     "R18CB5-08",
+     "scope_qualifier_lost_in_root_status",
+     "scoped_structured_no_go -> proved"
+    ]
+   ],
+   "lanes": {
+    "round18_ca_higherdim": {
+     "claim_rows": 12,
+     "evidence_ungrounded": [],
+     "header_ok": true,
+     "lane_to_root_status_map": {
+      "('attested', 'independently reproduced')": 1,
+      "('proved', 'proved')": 11
+     },
+     "missing_in_root": [],
+     "noncanonical_lane_statuses": {},
+     "overclaim_hits": [],
+     "root_owner_diff": [],
+     "root_round_diff": [],
+     "root_rows_found": 12,
+     "root_text_diff": []
+    },
+    "round18_ca_nonlinear4": {
+     "claim_rows": 8,
+     "evidence_ungrounded": [
+      "R18CNL4-04",
+      "R18CNL4-06"
+     ],
+     "header_ok": true,
+     "lane_to_root_status_map": {
+      "('independently reproduced (certificates) / proved (scope statements)', 'independently reproduced')": 1,
+      "('proved (closure) / bounded (power table)', 'proved')": 1,
+      "('proved', 'proved')": 6
+     },
+     "missing_in_root": [],
+     "noncanonical_lane_statuses": {},
+     "overclaim_hits": [],
+     "root_owner_diff": [],
+     "root_round_diff": [],
+     "root_rows_found": 8,
+     "root_text_diff": []
+    },
+    "round18_coherent_bounds5": {
+     "claim_rows": 11,
+     "evidence_ungrounded": [
+      "R18CB5-03"
+     ],
+     "header_ok": true,
+     "lane_to_root_status_map": {
+      "('independently_reproduced', 'independently reproduced')": 1,
+      "('open', 'conjectural')": 1,
+      "('proved', 'proved')": 7,
+      "('scoped_structured_no_go', 'proved')": 2
+     },
+     "missing_in_root": [],
+     "noncanonical_lane_statuses": {},
+     "overclaim_hits": [],
+     "root_owner_diff": [],
+     "root_round_diff": [],
+     "root_rows_found": 11,
+     "root_text_diff": []
+    },
+    "round18_group_restriction3": {
+     "claim_rows": 11,
+     "evidence_ungrounded": [],
+     "header_ok": true,
+     "lane_to_root_status_map": {
+      "('independently reproduced', 'independently reproduced')": 2,
+      "('open', 'conjectural')": 1,
+      "('proved', 'proved')": 8
+     },
+     "missing_in_root": [],
+     "noncanonical_lane_statuses": {},
+     "overclaim_hits": [],
+     "root_owner_diff": [],
+     "root_round_diff": [],
+     "root_rows_found": 11,
+     "root_text_diff": []
+    },
+    "round18_mm_windows6": {
+     "claim_rows": 11,
+     "evidence_ungrounded": [
+      "05",
+      "06",
+      "07"
+     ],
+     "header_ok": true,
+     "lane_to_root_status_map": {
+      "('conjectural', 'conjectural')": 4,
+      "('independently reproduced', 'independently reproduced')": 3,
+      "('proved', 'proved')": 4
+     },
+     "missing_in_root": [],
+     "noncanonical_lane_statuses": {},
+     "overclaim_hits": [],
+     "root_owner_diff": [],
+     "root_round_diff": [],
+     "root_rows_found": 11,
+     "root_text_diff": []
+    },
+    "round18_spectral_no_go3": {
+     "claim_rows": 11,
+     "evidence_ungrounded": [],
+     "header_ok": true,
+     "lane_to_root_status_map": {
+      "('independently reproduced', 'independently reproduced')": 1,
+      "('open', 'conjectural')": 1,
+      "('proved', 'proved')": 9
+     },
+     "missing_in_root": [],
+     "noncanonical_lane_statuses": {},
+     "overclaim_hits": [],
+     "root_owner_diff": [],
+     "root_round_diff": [],
+     "root_rows_found": 11,
+     "root_text_diff": []
+    }
+   },
+   "ok": true,
+   "orthogonality_cap_conflict": {
+    "conflict": true,
+    "declared_cap_per_m": 40,
+    "executed_counts_by_m": [
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      6
+     ],
+     [
+      3,
+      28
+     ],
+     [
+      4,
+      77
+     ],
+     [
+      5,
+      174
+     ],
+     [
+      6,
+      250
+     ]
+    ],
+    "max_executed": 250,
+    "note": "the cap is applied inside the per-r character-set family, so the table totals per m exceed 40"
+   },
+   "root_claim_rows": 5094,
+   "undecided_count_conflict": {
+    "claim_says_f23_undecided": 2580,
+    "conflict": true,
+    "f22_undecided": 2580,
+    "results_f23_blind": 976,
+    "results_f23_grid": 4096,
+    "results_f23_undecided": 3120,
+    "sum_blind_plus_undecided_f23": 4096
+   }
+  },
+  "C04_mm_windows6_recomputation": {
+   "ansatz_recompute": {
+    "equality_profile": 930,
+    "matches_committed": true,
+    "no_complete_directed_K4": 1710,
+    "profile_with_k4": 210,
+    "profile_without_k4": 720,
+    "subsets": 6435,
+    "underlying_clique_ge4": 6435
+   },
+   "catalogue_field_mismatches": [],
+   "catalogue_missing_formats": [],
+   "catalogue_rows_recomputed": 216,
+   "exact_count_committed": 105,
+   "exact_count_own": 105,
+   "kmz_squares_committed": {
+    "2": 3,
+    "3": 7,
+    "4": 12,
+    "5": 19,
+    "6": 27
+   },
+   "kmz_squares_own": {
+    "2": 3,
+    "3": 7,
+    "4": 12,
+    "5": 19,
+    "6": 27
+   },
+   "lower_or_exact_mismatches": [],
+   "min_dim_one_formats_committed": 91,
+   "min_dim_one_formats_own": 91,
+   "ok": true,
+   "rank47_caveat_present": true,
+   "rank47_overclaim_present": false,
+   "s3_invariance_committed": {
+    "all_invariant": true,
+    "formats_checked": 216,
+    "permutations_per_format": 6
+   },
+   "s3_invariance_own": true,
+   "status_counts_committed": {
+    "exact_cited_lower": 5,
+    "exact_min_dim_one": 91,
+    "exact_own_witness": 9,
+    "open": 111
+   },
+   "strassen_m2_exact": true,
+   "strassen_m2_terms": 7,
+   "target_335_committed_bound": 7,
+   "target_335_equality_consistent": true,
+   "target_335_own_upper": 7,
+   "target_m5_cited_window": [
+    12,
+    14
+   ],
+   "target_m5_committed_unconditional_upper": 15,
+   "target_m5_own_upper": 15,
+   "witness_all_clean": true,
+   "witness_checks": [
+    {
+     "clean": true,
+     "duplicates": false,
+     "format": [
+      2,
+      2,
+      2
+     ],
+     "size": 2
+    },
+    {
+     "clean": true,
+     "duplicates": false,
+     "format": [
+      2,
+      2,
+      3
+     ],
+     "size": 3
+    },
+    {
+     "clean": true,
+     "duplicates": false,
+     "format": [
+      2,
+      2,
+      4
+     ],
+     "size": 4
+    },
+    {
+     "clean": true,
+     "duplicates": false,
+     "format": [
+      2,
+      2,
+      5
+     ],
+     "size": 4
+    },
+    {
+     "clean": true,
+     "duplicates": false,
+     "format": [
+      2,
+      2,
+      6
+     ],
+     "size": 4
+    },
+    {
+     "clean": true,
+     "duplicates": false,
+     "format": [
+      2,
+      3,
+      5
+     ],
+     "size": 5
+    },
+    {
+     "clean": true,
+     "duplicates": false,
+     "format": [
+      2,
+      4,
+      5
+     ],
+     "size": 6
+    },
+    {
+     "clean": true,
+     "duplicates": false,
+     "format": [
+      3,
+      3,
+      3
+     ],
+     "size": 6
+    },
+    {
+     "clean": true,
+     "duplicates": false,
+     "format": [
+      3,
+      3,
+      4
+     ],
+     "size": 6
+    },
+    {
+     "clean": true,
+     "duplicates": false,
+     "format": [
+      3,
+      3,
+      5
+     ],
+     "size": 6
+    }
+   ]
+  },
+  "C05_coherent_bounds5_recomputation": {
+   "character_caps_match": true,
+   "character_caps_own": {
+    "16": {
+     "family_cap": 8,
+     "per_t": [
+      {
+       "cap_floor": 5,
+       "effective": 2,
+       "rhs": 10,
+       "t": 1
+      },
+      {
+       "cap_floor": 4,
+       "effective": 4,
+       "rhs": 8,
+       "t": 2
+      },
+      {
+       "cap_floor": 5,
+       "effective": 5,
+       "rhs": 10,
+       "t": 3
+      },
+      {
+       "cap_floor": 8,
+       "effective": 8,
+       "rhs": 17,
+       "t": 4
+      }
+     ]
+    },
+    "256": {
+     "family_cap": 128,
+     "per_t": [
+      {
+       "cap_floor": 65,
+       "effective": 2,
+       "rhs": 130,
+       "t": 1
+      },
+      {
+       "cap_floor": 34,
+       "effective": 4,
+       "rhs": 68,
+       "t": 2
+      },
+      {
+       "cap_floor": 20,
+       "effective": 8,
+       "rhs": 40,
+       "t": 3
+      },
+      {
+       "cap_floor": 16,
+       "effective": 16,
+       "rhs": 32,
+       "t": 4
+      },
+      {
+       "cap_floor": 20,
+       "effective": 20,
+       "rhs": 40,
+       "t": 5
+      },
+      {
+       "cap_floor": 34,
+       "effective": 34,
+       "rhs": 68,
+       "t": 6
+      },
+      {
+       "cap_floor": 65,
+       "effective": 65,
+       "rhs": 130,
+       "t": 7
+      },
+      {
+       "cap_floor": 128,
+       "effective": 128,
+       "rhs": 257,
+       "t": 8
+      }
+     ]
+    },
+    "4": {
+     "family_cap": 2,
+     "per_t": [
+      {
+       "cap_floor": 2,
+       "effective": 2,
+       "rhs": 4,
+       "t": 1
+      },
+      {
+       "cap_floor": 2,
+       "effective": 2,
+       "rhs": 5,
+       "t": 2
+      }
+     ]
+    },
+    "64": {
+     "family_cap": 32,
+     "per_t": [
+      {
+       "cap_floor": 17,
+       "effective": 2,
+       "rhs": 34,
+       "t": 1
+      },
+      {
+       "cap_floor": 10,
+       "effective": 4,
+       "rhs": 20,
+       "t": 2
+      },
+      {
+       "cap_floor": 8,
+       "effective": 8,
+       "rhs": 16,
+       "t": 3
+      },
+      {
+       "cap_floor": 10,
+       "effective": 10,
+       "rhs": 20,
+       "t": 4
+      },
+      {
+       "cap_floor": 17,
+       "effective": 17,
+       "rhs": 34,
+       "t": 5
+      },
+      {
+       "cap_floor": 32,
+       "effective": 32,
+       "rhs": 65,
+       "t": 6
+      }
+     ]
+    },
+    "8": {
+     "family_cap": 4,
+     "per_t": [
+      {
+       "cap_floor": 3,
+       "effective": 2,
+       "rhs": 6,
+       "t": 1
+      },
+      {
+       "cap_floor": 3,
+       "effective": 3,
+       "rhs": 6,
+       "t": 2
+      },
+      {
+       "cap_floor": 4,
+       "effective": 4,
+       "rhs": 9,
+       "t": 3
+      }
+     ]
+    }
+   },
+   "character_caps_per_t_match": true,
+   "crossing_ok": true,
+   "crossing_own": [
+    3,
+    11,
+    45,
+    181,
+    724,
+    2896,
+    11585,
+    46341
+   ],
+   "declared_orthogonality_cap": 40,
+   "dp_ok": true,
+   "dp_pauli_own": [
+    2,
+    6,
+    12,
+    36,
+    72,
+    216,
+    432,
+    1296
+   ],
+   "dp_trivial_own": [
+    2,
+    6,
+    16,
+    36,
+    96,
+    256,
+    576,
+    1536
+   ],
+   "frontier_status_ok": true,
+   "lemma_B0_grid_facts": {
+    "committed": {
+     "invertible_2x2_on_grid": 48,
+     "lemma_B0_holds_on_grid": true,
+     "ok": true,
+     "r_max": 3,
+     "row_coverage_ok": true,
+     "rows_enumerated": 26,
+     "systems_checked": 676,
+     "value_grid": [
+      -1,
+      0,
+      1
+     ],
+     "violations": 0
+    },
+    "invertible_2x2_grid_matrices": 48,
+    "matches": true,
+    "nonzero_vectors_in_grid3": 26,
+    "systems": 676
+   },
+   "ok": true,
+   "orthogonality_cap_label_conflict": true,
+   "orthogonality_max_checked": 250,
+   "pair_class_match": {
+    "m3_r4_N8": true,
+    "m4_r5_N16": true
+   },
+   "pair_class_recompute": {
+    "m3_r4_N8": {
+     "N": 8,
+     "bound_2N_minus_r": 8,
+     "d_w_own": 4,
+     "dim_ker_equals_N_minus_r": true,
+     "dim_ker_own": 4,
+     "generic_support_own": 8,
+     "kernel_basis_annihilates_psi": true,
+     "max_kernel_support_own": 2,
+     "r": 4,
+     "tight": false,
+     "within_bound": true
+    },
+    "m4_r5_N16": {
+     "N": 16,
+     "bound_2N_minus_r": 22,
+     "d_w_own": 5,
+     "dim_ker_equals_N_minus_r": true,
+     "dim_ker_own": 11,
+     "generic_support_own": 16,
+     "kernel_basis_annihilates_psi": true,
+     "max_kernel_support_own": 2,
+     "r": 5,
+     "tight": false,
+     "within_bound": true
+    }
+   },
+   "slice_identity_committed": true,
+   "slice_identity_own_m3_r4": true,
+   "targets_ok": true,
+   "targets_own_n1_to_n12": [
+    4,
+    13,
+    46,
+    163,
+    582,
+    2076,
+    7415,
+    26483,
+    94586,
+    337826,
+    1206594,
+    4309533
+   ]
+  },
+  "C06_ca_nonlinear4_recomputation": {
+   "and_or_shift_ok": true,
+   "and_or_shift_rows": {
+    "1": {
+     "and": 2,
+     "expected": 2,
+     "or": 2
+    },
+    "2": {
+     "and": 3,
+     "expected": 3,
+     "or": 3
+    },
+    "3": {
+     "and": 4,
+     "expected": 4,
+     "or": 4
+    },
+    "4": {
+     "and": 5,
+     "expected": 5,
+     "or": 5
+    },
+    "5": {
+     "and": 6,
+     "expected": 6,
+     "or": 6
+    },
+    "6": {
+     "and": 7,
+     "expected": 7,
+     "or": 7
+    }
+   },
+   "and_past_q": 3,
+   "closed_forms": {
+    "W1": 2,
+    "q(W,2)_formula": [
+     2,
+     4,
+     7,
+     11,
+     16,
+     22,
+     29,
+     37,
+     46,
+     56
+    ],
+    "q(W,2)_own": [
+     2,
+     4,
+     7,
+     11,
+     16,
+     22,
+     29,
+     37,
+     46,
+     56
+    ],
+    "q(W,3)_formula": [
+     3,
+     7,
+     14,
+     25,
+     41,
+     63,
+     92,
+     129
+    ],
+    "q(W,3)_own": [
+     3,
+     7,
+     14,
+     25,
+     41,
+     63,
+     92,
+     129
+    ]
+   },
+   "closed_ok": true,
+   "closure_failures": 0,
+   "closure_rows": 9,
+   "committed_power_table_present": true,
+   "copy_q": 2,
+   "criterion_violations_plus_classgraph": 0,
+   "fibonacci_ok": true,
+   "ok": true,
+   "partial_matches_committed": true,
+   "partial_monomial_rows": [
+    {
+     "W": 4,
+     "k": 1,
+     "q": 16
+    },
+    {
+     "W": 4,
+     "k": 2,
+     "q": 9
+    },
+    {
+     "W": 4,
+     "k": 3,
+     "q": 6
+    },
+    {
+     "W": 4,
+     "k": 4,
+     "q": 5
+    }
+   ],
+   "past_window_mismatches": 0,
+   "polarities_checked": 30,
+   "polarity_failures": 0,
+   "power_checks": {
+    "q2_equals_3W_plus_1": true,
+    "q3_equals_7W_plus_1": true,
+    "q4_equals_2q3": true,
+    "w1_ties_power2": true
+   },
+   "power_rows": [
+    {
+     "W": 1,
+     "m": 1,
+     "q": 2
+    },
+    {
+     "W": 1,
+     "m": 2,
+     "q": 4
+    },
+    {
+     "W": 1,
+     "m": 3,
+     "q": 8
+    },
+    {
+     "W": 1,
+     "m": 4,
+     "q": 16
+    },
+    {
+     "W": 2,
+     "m": 1,
+     "q": 3
+    },
+    {
+     "W": 2,
+     "m": 2,
+     "q": 7
+    },
+    {
+     "W": 2,
+     "m": 3,
+     "q": 15
+    },
+    {
+     "W": 2,
+     "m": 4,
+     "q": 30
+    },
+    {
+     "W": 3,
+     "m": 1,
+     "q": 4
+    },
+    {
+     "W": 3,
+     "m": 2,
+     "q": 10
+    },
+    {
+     "W": 3,
+     "m": 3,
+     "q": 22
+    },
+    {
+     "W": 4,
+     "m": 1,
+     "q": 5
+    },
+    {
+     "W": 4,
+     "m": 2,
+     "q": 13
+    }
+   ],
+   "profile_vs_mealy_mismatches": 0,
+   "profile_vs_mealy_rules_checked": 65812,
+   "submultiplicativity_failures": 0,
+   "submultiplicativity_witness": {
+    "product": 12,
+    "q_f": 3,
+    "q_fog": 8,
+    "q_g": 4
+   },
+   "symmetric_committed_match": true,
+   "symmetric_rows": [
+    {
+     "W": 1,
+     "attain": 6,
+     "no_three_consecutive": 6,
+     "nonconstant": 6,
+     "two_F_W_plus_3": 6
+    },
+    {
+     "W": 2,
+     "attain": 10,
+     "no_three_consecutive": 10,
+     "nonconstant": 14,
+     "two_F_W_plus_3": 10
+    },
+    {
+     "W": 3,
+     "attain": 16,
+     "no_three_consecutive": 16,
+     "nonconstant": 30,
+     "two_F_W_plus_3": 16
+    },
+    {
+     "W": 4,
+     "attain": 26,
+     "no_three_consecutive": 26,
+     "nonconstant": 62,
+     "two_F_W_plus_3": 26
+    },
+    {
+     "W": 5,
+     "attain": 42,
+     "no_three_consecutive": 42,
+     "nonconstant": 126,
+     "two_F_W_plus_3": 42
+    },
+    {
+     "W": 6,
+     "attain": 68,
+     "no_three_consecutive": 68,
+     "nonconstant": 254,
+     "two_F_W_plus_3": 68
+    }
+   ],
+   "threshold_committed_match": true,
+   "threshold_mismatches_W_le_10": 0
+  },
+  "C07_ca_higherdim_recomputation": {
+   "all_units_involutions": true,
+   "aut_counts_ok": true,
+   "aut_counts_own": {
+    "[2, 2, 2]": 168,
+    "[2, 2, 4]": 192,
+    "[2, 3, 3]": 48
+   },
+   "box_never_optimal_own": true,
+   "cuts_820_checked": 820,
+   "cuts_820_lambda_mismatches": 0,
+   "d_equivalence_ok": true,
+   "dp_all_ok": true,
+   "dp_reports": {
+    "d2": {
+     "match": 24,
+     "r_max": 4,
+     "vectors": 25
+    },
+    "d3": {
+     "match": 63,
+     "r_max": 3,
+     "vectors": 64
+    },
+    "d4": {
+     "match": 80,
+     "r_max": 2,
+     "vectors": 81
+    }
+   },
+   "factor_criterion_checks": {
+    "[2, 2, 2]": {
+     "criterion_mismatches": 0,
+     "distinct_product_masks": 28,
+     "oneD_unit_counts": [
+      2,
+      2,
+      2
+     ],
+     "product_tuples_checked": 64,
+     "unit_products": 8
+    },
+    "[2, 2, 3]": {
+     "criterion_mismatches": 0,
+     "distinct_product_masks": 64,
+     "oneD_unit_counts": [
+      2,
+      2,
+      3
+     ],
+     "product_tuples_checked": 128,
+     "unit_products": 12
+    },
+    "[2, 2, 4]": {
+     "criterion_mismatches": 0,
+     "distinct_product_masks": 136,
+     "oneD_unit_counts": [
+      2,
+      2,
+      8
+     ],
+     "product_tuples_checked": 256,
+     "unit_products": 32
+    },
+    "[2, 2, 5]": {
+     "criterion_mismatches": 0,
+     "distinct_product_masks": 280,
+     "oneD_unit_counts": [
+      2,
+      2,
+      15
+     ],
+     "product_tuples_checked": 512,
+     "unit_products": 60
+    },
+    "[2, 3, 3]": {
+     "criterion_mismatches": 0,
+     "distinct_product_masks": 148,
+     "oneD_unit_counts": [
+      2,
+      3,
+      3
+     ],
+     "product_tuples_checked": 256,
+     "unit_products": 18
+    }
+   },
+   "first_symmetric_non_involution_torus": {
+    "N": 20,
+    "count": 8,
+    "example": [
+     13,
+     19
+    ],
+    "sides": [
+     2,
+     2,
+     5
+    ],
+    "symmetric_units": 12,
+    "units": 60
+   },
+   "first_torus_ok": true,
+   "layer_volume_inequality_ok": true,
+   "local_ring_even_units": 0,
+   "local_ring_odd_units": 128,
+   "local_ring_ok": true,
+   "local_ring_total_units": 128,
+   "masks_committed": 399,
+   "nondecomposable_rows_committed": 228,
+   "nondecomposable_rows_own": 228,
+   "ok": true,
+   "subspace_duality_committed": {
+    "N": 8,
+    "all_units_involutions": true,
+    "cuts_checked": 65534,
+    "exhaustive_inverse": 11,
+    "exhaustive_mask": 11,
+    "lambda_mismatches": 0,
+    "mask_is_involution": true,
+    "mask_is_symmetric": true,
+    "subspace_duality_all_units": true,
+    "torus": [
+     2,
+     2,
+     2
+    ],
+    "units": 128,
+    "units_that_are_involutions": 128
+   },
+   "subspace_duality_units_ok_at_N8": 128,
+   "torus_225": {
+    "13_involution": false,
+    "13_times_19_is_one": true,
+    "inverse_of_13": 19,
+    "inverse_of_19": 13,
+    "mask13_symmetric": true,
+    "pair_13_19_present": true,
+    "pair_reversed": false,
+    "symmetric_non_involutive": 8,
+    "symmetric_units": 12,
+    "units": 60
+   },
+   "units_at_222_involutions": 128,
+   "volume_ge_weight_failures": 0,
+   "volume_rows_checked": 399,
+   "volume_tight_rows_committed": 3,
+   "volume_tight_rows_own": 3
+  },
+  "C08_group_restriction3_recomputation": {
+   "I_d_consistency_bad": [],
+   "I_d_table_rows": 27,
+   "all_n_pairs": 67,
+   "all_n_separated": 67,
+   "bound_2_16fact_lt_mod": true,
+   "ledger_all_separated": true,
+   "ledger_separator_counts": {
+    "A_2_cut_ranks": 64,
+    "I_d": 61,
+    "LP_cycle_products": 33,
+    "LP_histogram": 55,
+    "determinant_factor_pattern": 54
+   },
+   "lp_C4_own": [
+    [
+     2,
+     2
+    ],
+    [
+     4,
+     4
+    ]
+   ],
+   "lp_F2_2_own": [
+    [
+     2,
+     6
+    ]
+   ],
+   "lp_formula_all_groups_ok": true,
+   "lp_histogram_own": {
+    "C12": {
+     "d": 12,
+     "formula_ok": true,
+     "histogram_own": {
+      "12": 24,
+      "2": 6,
+      "3": 12,
+      "4": 12,
+      "6": 12
+     },
+     "order_dist": {
+      "1": 1,
+      "12": 4,
+      "2": 1,
+      "3": 2,
+      "4": 2,
+      "6": 2
+     }
+    },
+    "C2_4": {
+     "d": 16,
+     "formula_ok": true,
+     "histogram_own": {
+      "2": 120
+     },
+     "order_dist": {
+      "1": 1,
+      "2": 15
+     }
+    },
+    "C4": {
+     "d": 4,
+     "formula_ok": true,
+     "histogram_own": {
+      "2": 2,
+      "4": 4
+     },
+     "order_dist": {
+      "1": 1,
+      "2": 1,
+      "4": 2
+     }
+    },
+    "C4Z4": {
+     "d": 16,
+     "formula_ok": true,
+     "histogram_own": {
+      "2": 24,
+      "4": 96
+     },
+     "order_dist": {
+      "1": 1,
+      "2": 3,
+      "4": 12
+     }
+    },
+    "C6": {
+     "d": 6,
+     "formula_ok": true,
+     "histogram_own": {
+      "2": 3,
+      "3": 6,
+      "6": 6
+     },
+     "order_dist": {
+      "1": 1,
+      "2": 1,
+      "3": 2,
+      "6": 2
+     }
+    },
+    "C8": {
+     "d": 8,
+     "formula_ok": true,
+     "histogram_own": {
+      "2": 4,
+      "4": 8,
+      "8": 16
+     },
+     "order_dist": {
+      "1": 1,
+      "2": 1,
+      "4": 2,
+      "8": 4
+     }
+    },
+    "D4": {
+     "d": 8,
+     "formula_ok": true,
+     "histogram_own": {
+      "2": 20,
+      "4": 8
+     },
+     "order_dist": {
+      "1": 1,
+      "2": 5,
+      "4": 2
+     }
+    },
+    "D6": {
+     "d": 12,
+     "formula_ok": true,
+     "histogram_own": {
+      "2": 42,
+      "3": 12,
+      "6": 12
+     },
+     "order_dist": {
+      "1": 1,
+      "2": 7,
+      "3": 2,
+      "6": 2
+     }
+    },
+    "D8": {
+     "d": 16,
+     "formula_ok": true,
+     "histogram_own": {
+      "2": 72,
+      "4": 16,
+      "8": 32
+     },
+     "order_dist": {
+      "1": 1,
+      "2": 9,
+      "4": 2,
+      "8": 4
+     }
+    },
+    "F2_2": {
+     "d": 4,
+     "formula_ok": true,
+     "histogram_own": {
+      "2": 6
+     },
+     "order_dist": {
+      "1": 1,
+      "2": 3
+     }
+    },
+    "F2_3": {
+     "d": 8,
+     "formula_ok": true,
+     "histogram_own": {
+      "2": 28
+     },
+     "order_dist": {
+      "1": 1,
+      "2": 7
+     }
+    },
+    "Q16": {
+     "d": 32,
+     "formula_ok": true,
+     "histogram_own": {
+      "16": 128,
+      "2": 16,
+      "4": 288,
+      "8": 64
+     },
+     "order_dist": {
+      "1": 1,
+      "16": 8,
+      "2": 1,
+      "4": 18,
+      "8": 4
+     }
+    },
+    "Q8": {
+     "d": 16,
+     "formula_ok": true,
+     "histogram_own": {
+      "2": 8,
+      "4": 80,
+      "8": 32
+     },
+     "order_dist": {
+      "1": 1,
+      "2": 1,
+      "4": 10,
+      "8": 4
+     }
+    },
+    "S3": {
+     "d": 6,
+     "formula_ok": true,
+     "histogram_own": {
+      "2": 9,
+      "3": 6
+     },
+     "order_dist": {
+      "1": 1,
+      "2": 3,
+      "3": 2
+     }
+    },
+    "Z2Z4": {
+     "d": 8,
+     "formula_ok": true,
+     "histogram_own": {
+      "2": 12,
+      "4": 16
+     },
+     "order_dist": {
+      "1": 1,
+      "2": 3,
+      "4": 4
+     }
+    },
+    "Z2Z6": {
+     "d": 12,
+     "formula_ok": true,
+     "histogram_own": {
+      "2": 18,
+      "3": 12,
+      "6": 36
+     },
+     "order_dist": {
+      "1": 1,
+      "2": 3,
+      "3": 2,
+      "6": 6
+     }
+    },
+    "Z3_2": {
+     "d": 9,
+     "formula_ok": true,
+     "histogram_own": {
+      "3": 36
+     },
+     "order_dist": {
+      "1": 1,
+      "3": 8
+     }
+    }
+   },
+   "mod_minus_2_16fact": 97,
+   "mod_mod_24": 1,
+   "mod_prime": true,
+   "mod_trial_division_ok": true,
+   "n2_lp_count_mismatches": [],
+   "n2_lp_counts_recomputed": 134,
+   "new_order16_values": {
+    "C2_4_rank2": 314689472383942656000,
+    "C2_4_rank4": 215963363400744960000,
+    "C2_4_triv": 1060620073590325248000,
+    "C4Z4_triv": 501172122685538304000,
+    "C4Z4_wi": 67874199925948416000,
+    "C4Z4_wm1": 18511145434349568000,
+    "D8_triv": 44563868638248960000,
+    "Q16_triv": -21253537350549504000
+   },
+   "ok": true,
+   "order_pair_census": {
+    "12": 4,
+    "16": 8,
+    "4": 3,
+    "6": 2,
+    "8": 8,
+    "9": 2
+   },
+   "pairs_with_equal_block_multisets": 13,
+   "pt_committed_after": 16,
+   "pt_committed_before": 4,
+   "pt_formula_sum_deg4_own": 4,
+   "pt_rank_after_filter_own": 16,
+   "pt_rank_before_own": 4,
+   "ratio_I_Q8_over_I_D4": "-3",
+   "ratio_ok": true,
+   "ratio_pow8": 6561,
+   "same_order_pairs_committed": 67,
+   "same_order_pairs_own": 67,
+   "sibling_cross_check_match": true,
+   "two_16_factorial": 41845579776000
+  },
+  "C09_spectral_no_go3_recomputation": {
+   "I4_committed": {
+    "LP": {
+     "catalogue_histograms": {
+      "T_C4_triv": {
+       "cycle_length_histogram": [
+        [
+         2,
+         2
+        ],
+        [
+         4,
+         4
+        ]
+       ],
+       "group": "C4"
+      },
+      "T_F2_2_alt": {
+       "cycle_length_histogram": [
+        [
+         2,
+         6
+        ]
+       ],
+       "group": "F2_2"
+      },
+      "T_F2_2_pauli": {
+       "cycle_length_histogram": [
+        [
+         2,
+         6
+        ]
+       ],
+       "group": "F2_2"
+      },
+      "T_F2_2_triv": {
+       "cycle_length_histogram": [
+        [
+         2,
+         6
+        ]
+       ],
+       "group": "F2_2"
+      },
+      "T_F2_3_k1": {
+       "cycle_length_histogram": [
+        [
+         2,
+         28
+        ]
+       ],
+       "group": "F2_3"
+      },
+      "T_F2_3_triv": {
+       "cycle_length_histogram": [
+        [
+         2,
+         28
+        ]
+       ],
+       "group": "F2_3"
+      }
+     },
+     "unit_domain": {
+      "1": {
+       "all_slices_invertible": true,
+       "num_rank1_lines": 1,
+       "slice_matrix_ranks": [
+        1
+       ]
+      },
+      "2": {
+       "all_slices_invertible": false,
+       "num_rank1_lines": 2,
+       "slice_matrix_ranks": [
+        1,
+        1
+       ]
+      },
+      "3": {
+       "all_slices_invertible": false,
+       "num_rank1_lines": 3,
+       "slice_matrix_ranks": [
+        1,
+        1,
+        1
+       ]
+      },
+      "4": {
+       "all_slices_invertible": false,
+       "num_rank1_lines": 4,
+       "slice_matrix_ranks": [
+        1,
+        1,
+        1,
+        1
+       ]
+      }
+     }
+    },
+    "R_d_domain": {
+     "1": {
+      "ambient_crossing_dim_sq": 1,
+      "crossing_rank": 1,
+      "determinant_defined": true
+     },
+     "2": {
+      "ambient_crossing_dim_sq": 4,
+      "crossing_rank": 2,
+      "determinant_defined": false
+     },
+     "3": {
+      "ambient_crossing_dim_sq": 9,
+      "crossing_rank": 3,
+      "determinant_defined": false
+     },
+     "4": {
+      "ambient_crossing_dim_sq": 16,
+      "crossing_rank": 4,
+      "determinant_defined": false
+     }
+    },
+    "alternating_contraction": {
+     "direct_sum_failure": {
+      "I4_of_2plus2_equals_I4_of_4": "24",
+      "I4_of_each_2_summand": "0"
+     },
+     "multiplicativity_failure": {
+      "I4_factor_embedded_2": "0",
+      "I4_of_product_2x2_equals_I4_of_4": "24"
+     },
+     "scaling_covariance_base": "24",
+     "scaling_covariance_scaled_party0_det2": "48",
+     "scaling_factor": "2",
+     "values": {
+      "1": {
+       "I_4_fixed_format4": "0",
+       "I_r_natural_format_r4": "1",
+       "required_normalization_value": 1
+      },
+      "2": {
+       "I_4_fixed_format4": "0",
+       "I_r_natural_format_r4": "2",
+       "required_normalization_value": 2
+      },
+      "3": {
+       "I_4_fixed_format4": "0",
+       "I_r_natural_format_r4": "6",
+       "required_normalization_value": 3
+      },
+      "4": {
+       "I_4_fixed_format4": "24",
+       "I_r_natural_format_r4": "24",
+       "required_normalization_value": 4
+      }
+     }
+    },
+    "dual_antimonotone_witness": {
+     "S_terms": [
+      "|110>"
+     ],
+     "T_terms": [
+      "|000>",
+      "|110>"
+     ],
+     "W_S_dim": 1,
+     "W_T_dim": 2,
+     "dual_maxrank_S": 2,
+     "dual_maxrank_T": 1,
+     "dual_maxrank_upper_S": 2,
+     "dual_maxrank_upper_T": 1
+    },
+    "ncrank_witnesses": {
+     "W_col": {
+      "blowup_d2_ratio": "1",
+      "blowup_d2_witness_rank": 2,
+      "maxrank": 1,
+      "ncrank_exact": 1,
+      "structural_ncrank_upper": 1
+     },
+     "W_prod": {
+      "blowup_d2_ratio": "2",
+      "blowup_d2_witness_rank": 4,
+      "maxrank": 2,
+      "ncrank_exact": 2,
+      "structural_ncrank_upper": 2
+     },
+     "W_row": {
+      "blowup_d2_ratio": "1",
+      "blowup_d2_witness_rank": 2,
+      "maxrank": 1,
+      "ncrank_exact": 1,
+      "structural_ncrank_upper": 1
+     }
+    },
+    "slice_determinants": {
+     "matched_pair": {
+      "T_F2_2_pauli": {
+       "nonzero": true,
+       "polynomial_terms": 10,
+       "slice_dim": 4
+      },
+      "T_F2_2_triv": {
+       "nonzero": true,
+       "polynomial_terms": 11,
+       "slice_dim": 4
+      },
+      "pauli_distinct_irreducible_factor_count": 1,
+      "pauli_equals_minus_q_squared": true,
+      "pauli_max_factor_multiplicity": 2,
+      "triv_distinct_irreducible_factor_count": 4,
+      "triv_equals_product_of_four_linear_forms": true
+     },
+     "unit_tensors": {
+      "1": {
+       "distinct_linear_factors": 1,
+       "nonzero": true,
+       "terms": 1,
+       "total_degree": 1,
+       "zero_locus_indicator": 1
+      },
+      "2": {
+       "distinct_linear_factors": 2,
+       "nonzero": true,
+       "terms": 1,
+       "total_degree": 2,
+       "zero_locus_indicator": 1
+      },
+      "3": {
+       "distinct_linear_factors": 3,
+       "nonzero": true,
+       "terms": 1,
+       "total_degree": 3,
+       "zero_locus_indicator": 1
+      },
+      "4": {
+       "distinct_linear_factors": 4,
+       "nonzero": true,
+       "terms": 1,
+       "total_degree": 4,
+       "zero_locus_indicator": 1
+      }
+     }
+    },
+    "spaces": {
+     "W_col": {
+      "dim": 2,
+      "dual_dim": 2,
+      "maxrank": {
+       "exact": true,
+       "structural_upper": 1,
+       "value": 1,
+       "witness_coeffs": [
+        -1,
+        -1
+       ],
+       "witness_rank": 1
+      },
+      "stab_dim": 7
+     },
+     "W_prod": {
+      "dim": 4,
+      "dual_dim": 12,
+      "maxrank": {
+       "exact": true,
+       "structural_upper": 2,
+       "value": 2,
+       "witness_coeffs": [
+        -1,
+        -1,
+        -1,
+        0
+       ],
+       "witness_rank": 2
+      },
+      "stab_dim": 24
+     },
+     "W_row": {
+      "dim": 2,
+      "dual_dim": 2,
+      "maxrank": {
+       "exact": true,
+       "structural_upper": 1,
+       "value": 1,
+       "witness_coeffs": [
+        -1,
+        -1
+       ],
+       "witness_rank": 1
+      },
+      "stab_dim": 7
+     },
+     "W_sum": {
+      "dim": 4,
+      "dual_dim": 12,
+      "maxrank": {
+       "exact": true,
+       "structural_upper": 2,
+       "value": 2,
+       "witness_coeffs": [
+        -1,
+        -1,
+        -1,
+        -1
+       ],
+       "witness_rank": 2
+      },
+      "stab_dim": 18
+     }
+    },
+    "stab_dim_catalogue": {
+     "<2>_3": {
+      "slice_dim": 2,
+      "stab_dim": 4
+     },
+     "<3>_3": {
+      "slice_dim": 3,
+      "stab_dim": 6
+     },
+     "GHZ_3": {
+      "slice_dim": 2,
+      "stab_dim": 4
+     },
+     "T_C4_triv": {
+      "slice_dim": 4,
+      "stab_dim": 8
+     },
+     "T_F2_2_alt": {
+      "slice_dim": 4,
+      "stab_dim": 8
+     },
+     "T_F2_2_pauli": {
+      "slice_dim": 4,
+      "stab_dim": 11
+     },
+     "T_F2_2_triv": {
+      "slice_dim": 4,
+      "stab_dim": 8
+     },
+     "T_F2_3_k1": {
+      "slice_dim": 8,
+      "stab_dim": 22
+     },
+     "T_F2_3_triv": {
+      "slice_dim": 8,
+      "stab_dim": 16
+     },
+     "W_3": {
+      "slice_dim": 2,
+      "stab_dim": 5
+     }
+    },
+    "unit_diag_spaces": {
+     "1": {
+      "diag_space_dim": 1,
+      "dual_dim": 0,
+      "dual_maxrank": 0,
+      "dual_maxrank_witness": null,
+      "maxrank": 1,
+      "maxrank_structural_upper": 1,
+      "maxrank_witness": "identity rank 1",
+      "minrank_grid": 1,
+      "stab_dim": 2
+     },
+     "2": {
+      "diag_space_dim": 2,
+      "dual_dim": 2,
+      "dual_maxrank": 2,
+      "dual_maxrank_witness": "all-ones-off-diagonal (J-I) rank 2",
+      "maxrank": 2,
+      "maxrank_structural_upper": 2,
+      "maxrank_witness": "identity rank 2",
+      "minrank_grid": 1,
+      "stab_dim": 4
+     },
+     "3": {
+      "diag_space_dim": 3,
+      "dual_dim": 6,
+      "dual_maxrank": 3,
+      "dual_maxrank_witness": "all-ones-off-diagonal (J-I) rank 3",
+      "maxrank": 3,
+      "maxrank_structural_upper": 3,
+      "maxrank_witness": "identity rank 3",
+      "minrank_grid": 1,
+      "stab_dim": 6
+     },
+     "4": {
+      "diag_space_dim": 4,
+      "dual_dim": 12,
+      "dual_maxrank": 4,
+      "dual_maxrank_witness": "all-ones-off-diagonal (J-I) rank 4",
+      "maxrank": 4,
+      "maxrank_structural_upper": 4,
+      "maxrank_witness": "identity rank 4",
+      "minrank_grid": 1,
+      "stab_dim": 8
+     }
+    }
+   },
+   "I4_scaled_own": 48,
+   "I4_unit_values_own": [
+    0,
+    0,
+    0,
+    24
+   ],
+   "all_cuts_flat": true,
+   "axiom_arithmetic": {
+    "I4_S1_vals_vs_r": [
+     0,
+     0,
+     0,
+     24
+    ],
+    "I4_S3_0x0_vs_24": true,
+    "I4_S4_0plus0_vs_24": true,
+    "dual_maxrank_S2_1_to_2": true,
+    "dual_maxrank_S3_1x1_vs_4": true,
+    "maxrank_S3_1x1_vs_2": true,
+    "np_rank_S3_1x1_vs_2": true,
+    "stab_dim_S2_4_to_6": true,
+    "stab_dim_S3_7x7_vs_24": true,
+    "stab_dim_S4_18_vs_14": true
+   },
+   "claim04_claims_2580": true,
+   "claim11_claims_2580": false,
+   "cocycle_violations_total": 0,
+   "diagonal_filter_grid_sizes": {
+    "committed_filters_f22": null,
+    "f22": 1296,
+    "f23": 16
+   },
+   "dual_maxrank_expected": {
+    "1": 0,
+    "2": 2,
+    "3": 3,
+    "4": 4
+   },
+   "matched_pairs_own": {
+    "T_C4_triv/T_F2_2_triv": true,
+    "T_F2_2_triv/T_F2_2_alt": true,
+    "T_F2_2_triv/T_F2_2_pauli": true,
+    "T_F2_3_triv/T_F2_3_k1": true
+   },
+   "ok": true,
+   "purity_committed": {
+    "T_C4_triv": "-11/8",
+    "T_F2_2_alt": "-11/8",
+    "T_F2_2_pauli": "-11/8",
+    "T_F2_2_triv": "-11/8",
+    "T_F2_3_k1": "-21/32",
+    "T_F2_3_triv": "-21/32"
+   },
+   "purity_own": {
+    "T_F2_2_triv": "-11/8",
+    "T_F2_3_triv": "-21/32"
+   },
+   "rank_match_committed": true,
+   "spectra_match_committed": true,
+   "stab_dim_2r_ok": true,
+   "support_sizes_ok": true,
+   "three_party_committed": [
+    "-3/2",
+    "-2",
+    "1/2"
+   ],
+   "three_party_gap": "1/2",
+   "three_party_ghz_value": "-3/2",
+   "three_party_w_value": "-2",
+   "undecided_count_conflict": true,
+   "unit_diag_spaces": {
+    "1": {
+     "dual_dim_formula": 0,
+     "stab_dim_formula_2r": 2,
+     "stab_dim_own": 2
+    },
+    "2": {
+     "dual_dim_formula": 2,
+     "stab_dim_formula_2r": 4,
+     "stab_dim_own": 4
+    },
+    "3": {
+     "dual_dim_formula": 6,
+     "stab_dim_formula_2r": 6,
+     "stab_dim_own": 6
+    },
+    "4": {
+     "dual_dim_formula": 12,
+     "stab_dim_formula_2r": 8,
+     "stab_dim_own": 8
+    }
+   },
+   "weight_sandwich_counts": {
+    "f22_blind": 1516,
+    "f22_grid": 4096,
+    "f22_sum_ok": true,
+    "f22_tuples": 17,
+    "f22_undecided": 2580,
+    "f23_blind": 976,
+    "f23_grid": 4096,
+    "f23_sum_ok": true,
+    "f23_tuples": 42,
+    "f23_undecided": 3120
+   }
+  },
+  "C10_verdict_ledger_and_discrepancy_register": {
+   "discrepancy_count": 10,
+   "discrepancy_tally": {
+    "informational": 4,
+    "low": 5,
+    "medium": 1
+   },
+   "ok": true,
+   "qualified_verdicts": [
+    "V05",
+    "V08",
+    "V11",
+    "V16",
+    "V17"
+   ],
+   "refuted_verdicts": [
+    "V13"
+   ],
+   "verdict_count": 18,
+   "verdict_tally": {
+    "confirmed": 11,
+    "open": 1,
+    "qualified": 5,
+    "refuted": 1
+   },
+   "verdict_targets": [
+    "cross-lane",
+    "integration/root ledger",
+    "round18_ca_higherdim",
+    "round18_ca_nonlinear4",
+    "round18_coherent_bounds5",
+    "round18_group_restriction3",
+    "round18_mm_windows6",
+    "round18_spectral_no_go3"
+   ]
+  },
+  "C11_open_ledger_and_residual_risks": {
+   "check_count": 11,
+   "ok": true,
+   "open_items": 11,
+   "residual_risk_items": 6
+  }
+ },
+ "checks_passed": 11,
+ "command": "python3 -m experiments.round18_heterodox8.run_all",
+ "discrepancy_register": [
+  {
+   "evidence": "core.audit_spectral_no_go3 weight_sandwich_counts; claim row R18SNG3-04",
+   "finding": "R18SNG3-04 states F_2^3 '976/4096 certified blind (remaining 2580 recorded undecided)' but results.json weight_sandwich.F2_3 has certified_blind_count 976 and undecided_count 3120 (976+3120=4096); 2580 is the F_2^2 undecided count.",
+   "id": "D01",
+   "lane": "round18_spectral_no_go3",
+   "severity": "medium"
+  },
+  {
+   "evidence": "results.json diagonal_blindness.filter_grid_size_per_record vs parameters.caps",
+   "finding": "Declared caps diagonal_filter_grid_n4_d4/n4_d8 say '3^4 = 81 per cocycle record' while the executed grids are 1296=6^4 (F2_2) and 16=2^4 (F2_3); results values are honest, the cap text understates the F2_2 grid.",
+   "id": "D02",
+   "lane": "round18_spectral_no_go3",
+   "severity": "low"
+  },
+  {
+   "evidence": "results.json theorem_B1_character_ansatz_audit.orthogonality_rows vs parameters.caps",
+   "finding": "Declared cap orthogonality_character_sets_per_m_cap=40 is exceeded by the executed orthogonality table (m=4:77, m=5:174, m=6:250); the cap is applied per (m,r) inside the family generator, so the 'per_m' label in R18CB5-01 is inaccurate.",
+   "id": "D03",
+   "lane": "round18_coherent_bounds5",
+   "severity": "low"
+  },
+  {
+   "evidence": "core.audit_schema_and_manifests bare_numeric_ids; root claims.tsv",
+   "finding": "Lane claims.tsv ids are bare numeric 01..11 while manifest declares prefix R18MW6- and every other audited lane is prefixed; root claims.tsv remediates all 11 ids as R18MW6-01..11.",
+   "id": "D04",
+   "lane": "round18_mm_windows6",
+   "severity": "low"
+  },
+  {
+   "evidence": "results.json C02_profile_formula rules_by_W {0:4,1:16,2:256,3:65536}",
+   "finding": "Claim R18CNL4-01/02 and notes say 65808 W<=3 rules; results C02 exhaustive_rules_checked is 65812 (additionally the 4 W=0 rules). Both are exact and mismatch-free; label only.",
+   "id": "D05",
+   "lane": "round18_ca_nonlinear4",
+   "severity": "low"
+  },
+  {
+   "evidence": "core.sections.audit_claims_and_integration lane_to_root_status_map",
+   "finding": "Root claims.tsv canonicalization maps the two coherent_bounds5 scoped_structured_no_go claims (R18CB5-07/08) to status 'proved', dropping the scoped qualifier from the status column (claim text retains the scope statements).",
+   "id": "D06",
+   "lane": "integration/root ledger",
+   "severity": "low"
+  },
+  {
+   "evidence": "core.audit_ca_higherdim units_at_222_involutions=128; torus_225",
+   "finding": "The exhaustive 65534 labelled-cut matched-pair scan at N=8 is structurally vacuous because all 128 units at Z_2^3 are involutions (T_P = T_{P^{-1}}); the lane declares this (K5) and provides the first non-degenerate pair at torus (2,2,5) (mask 13, inverse 19).",
+   "id": "D07",
+   "lane": "round18_ca_higherdim",
+   "severity": "informational"
+  },
+  {
+   "evidence": "core.audit_ca_higherdim box_never_optimal_own / d_equivalence_ok",
+   "finding": "'prod_i(2rho_i+1) > 2 sum rho_i + d (equivalently (2d-1)(d-1) > 0)': the polynomial equivalence holds only at the equality case rho_i=1; the general inequality is proved by the product expansion 1+2 sum rho_i+4 C(d,2) <= prod.",
+   "id": "D08",
+   "lane": "round18_ca_higherdim",
+   "severity": "informational"
+  },
+  {
+   "evidence": "claim rows R18MW6-01/07/09; rank47_caveat_present",
+   "finding": "Quadratic/integer-refinement upper bounds and the Q(M_5)<=14 upper are cited from the unrefereed HEXAGON26 note via committed sibling text; the lane says so explicitly, and the rank-47 F_2 sources were not fetched as primary PDFs (caveat recorded as R18MW6-09).",
+   "id": "D09",
+   "lane": "round18_mm_windows6",
+   "severity": "informational"
+  },
+  {
+   "evidence": "core.audit_schema_and_manifests; float-free parse check",
+   "finding": "All six lanes are float-free exact JSON (parser rejects any float literal) and every manifest results_sha256/results_bytes and source_sha256 (including tests) verifies at the audited commit.",
+   "id": "D10",
+   "lane": "cross-lane",
+   "severity": "informational"
+  }
+ ],
+ "failed_checks": [],
+ "lane": "round18_heterodox8",
+ "literature_checks": {
+  "BEAURKARI2020": "confirmed: LIPIcs MFCS 2020 vol. 170 Art. No. 12, DOI 10.4230/LIPIcs.MFCS.2020.12; theorem numbers in R18CAHD-11 not re-derived in-lane",
+  "CHL19_arxiv_1911.07981": "confirmed: border rank of M_3 >= 17 (implies rank >= 17); consistent with R18MW6-08 lower bound 17",
+  "VZ26_arxiv_2611.34664": "resolves: 'The asymptotic spectrum of tensors is connected' (Vrana-Zuiddam); unrefereed v1 preprint as declared by spectral_no_go3",
+  "web_search_response_id": "my15270bbig1un"
+ },
+ "novelty_and_scope": {
+  "audit_scope": "independent exact recomputation, schema/hash checks, claim/scope consistency, verdict and discrepancy ledger",
+  "no_new_theorem_claimed_by_this_audit": true,
+  "no_priority_claim": true
+ },
+ "open_ledger": [
+  {
+   "item": "Q(M_{3,3,5}) exact value in [6,7]",
+   "status": "open"
+  },
+  {
+   "item": "Q(M_5) in [12,14] (own unconditional [12,15])",
+   "status": "open"
+  },
+  {
+   "item": "exact R(M_3) in [17,23], R(M_4) in [31,48], Rbar(M_4) in [29,48]",
+   "status": "open"
+  },
+  {
+   "item": "exact coherent Q~(T_trivial), Q~(T_pauli) in [(729/16)^{1/3},4]",
+   "status": "open"
+  },
+  {
+   "item": "Q(T(F_2^3)) in [4,5]; character-ansatz cap only",
+   "status": "open"
+  },
+  {
+   "item": "assumption-free Q~ and omega > 2",
+   "status": "open"
+  },
+  {
+   "item": "exact four-party moment polytopes and any non-diagonal four-party separator",
+   "status": "open"
+  },
+  {
+   "item": "standard asymptotic (n+o(n)) restriction and exact Q~ for matched group/cocycle pairs",
+   "status": "open"
+  },
+  {
+   "item": "Omega_min for non-product d-dimensional masks; intrinsic all-S_N minima; nonlinear matched pairs",
+   "status": "open"
+  },
+  {
+   "item": "I_d and A_m for group order > 16; A_3 for d > 9",
+   "status": "open"
+  },
+  {
+   "item": "general non-symmetric local criterion for q_min = 2^W; class-A power closed form",
+   "status": "open"
+  }
+ ],
+ "owner": "round18-heterodox8",
+ "prefix": "R18HET8-",
+ "residual_risks": [
+  "Audit recomputations are bounded exact certificates (largest: 65812 CA rules, 65536-rule symmetric scan W<=6, 1216 product-unit tuples, 399 Aut-minimised masks, 134 LP n=2 counts); no bounded scan is promoted to an unbounded theorem.",
+  "Symbolic proofs of the audited lanes (Lemma A/B0/B1, cone bridge, product-ring factorization, CA model theorems, profile formula) were human-audited and cross-checked on finite instances, not machine-formalised.",
+  "Some certificates are carried as cited committed-sibling or external results (HEXAGON26 unrefereed note, CHL19/Landsberg/DPS rank brackets, WDGC13 polytope vertices, CVZ/KMZ/WZ theorems); this audit did not independently reprove them.",
+  "Literature checks used web_search summaries (response my15270bbig1un) for arXiv:1911.07981, arXiv:2611.34664, and LIPIcs MFCS 2020 Art. 12; no primary PDF text was re-derived in-lane.",
+  "My own audit found the D01 count error and the D02/D03 cap labels; other prose-level count drift inside long claim cells could exist beyond the patterns scanned.",
+  "Root claims.tsv status canonicalization (scoped_structured_no_go -> proved) is coordinator-owned; this lane edits nothing outside experiments/round18_heterodox8/** and tests/test_round18_heterodox8.py."
+ ],
+ "round": 18,
+ "test_command": "python3 -m pytest -q tests/test_round18_heterodox8.py",
+ "verdict_ledger": [
+  {
+   "evidence": "own 216-row recomputation: quadratic/integer-refinement/flattening/min-cut/KMZ fields match on all 216 formats; 91 min-dim-one, 105 exact (91+9 own +5 cited); S3 invariance holds",
+   "id": "V01",
+   "subject": "216-format rectangular catalogue (R18MW6-01/02/03)",
+   "target": "round18_mm_windows6",
+   "verdict": "confirmed"
+  },
+  {
+   "evidence": "all 10 witness triples clean by own projection/survival check; integer refinement at (3,3,5) gives 7 (binding rotation, j=2: 28=3*6+5*2); equality counts sum 1/t=3, 1/u=5 exact",
+   "id": "V02",
+   "subject": "10 coordinate witnesses and Q(M_{3,3,5}) in [6,7] (R18MW6-04/05)",
+   "target": "round18_mm_windows6",
+   "verdict": "confirmed"
+  },
+  {
+   "evidence": "own C(15,7)=6435 enumeration: 6435 clique>=4, 1710 without complete directed K4, 930 equality-profile, 210 profile-with-K4, 720 unresolved; K4 infeasible in dim 3 by hand-checked rank-case argument; scope explicitly finite-ansatz-only",
+   "id": "V03",
+   "subject": "3x5 rank-one cell-ansatz finite obstruction (R18MW6-06)",
+   "target": "round18_mm_windows6",
+   "verdict": "confirmed"
+  },
+  {
+   "evidence": "own 7-term Strassen recomposition equals M_2 tensor coefficientwise over Z; rank-47 caveat present with explicit 'does not imply a 47-term ordinary rational/complex decomposition' and '48 remains the cited ordinary upper bound'; CHL19 arXiv:1911.07981 border-rank>=17 verified by search (response my15270bbig1un)",
+   "id": "V04",
+   "subject": "Strassen M_2, rank brackets and rank-47 F_2 caveat (R18MW6-08/09)",
+   "target": "round18_mm_windows6",
+   "verdict": "confirmed"
+  },
+  {
+   "evidence": "lane claims.tsv uses bare numeric ids 01..11 while manifest declares prefix R18MW6-; root claims.tsv remediates all 11 as R18MW6-01..11 with identical text",
+   "id": "V05",
+   "subject": "claim id schema (R18MW6-*)",
+   "target": "round18_mm_windows6",
+   "verdict": "qualified"
+  },
+  {
+   "evidence": "own exact recomputation: targets 4..4309533 by 16^n t^3>729^n>=16^n(t-1)^3; crossing caps 3..46341 by 2r^2-r<=N^2; multiplicative DP bounds trivial [2,6,16,36,96,256,576,1536] and Pauli [2,6,12,36,72,216,432,1296]; frontier statuses match upper<target; per-t character caps min(2^t, floor((2^t+N/2^t)/2)) reproduce every committed row (N=4,16,64,256) and N=8 cap 4",
+   "id": "V06",
+   "subject": "frontier/crossing/DP/character-cap arithmetic (R18CB5-02/07/08)",
+   "target": "round18_coherent_bounds5",
+   "verdict": "confirmed"
+  },
+  {
+   "evidence": "own reconstruction of both pair-class certificates: d_w=r, dim ker psi=N-r (4 at N=8 r=4; 11 at N=16 r=5), kernel basis annihilates psi, support bounds 8<=8 (tight) and 16<=22; own exact m=3 r=4 slice identity sum_c x_c(x)w_c=sum_j E_jj(x)E_jj verified; slice-dimension arithmetic 4r-3N<=r => r<=N correct",
+   "id": "V07",
+   "subject": "Lemma A output-slice kernel/d_w and slice identity (R18CB5-04/05/09)",
+   "target": "round18_coherent_bounds5",
+   "verdict": "confirmed"
+  },
+  {
+   "evidence": "26 nonzero {-1,0,1}^3 vectors, 676 systems, 48 invertible 2x2 grid matrices confirmed; but declared cap 'orthogonality_character_sets_per_m_cap: 40' is exceeded by the executed table (m=4:77, m=5:174, m=6:250) because the cap acts per (m,r)",
+   "id": "V08",
+   "subject": "Lemma B0 grid and declared caps (R18CB5-01/06)",
+   "target": "round18_coherent_bounds5",
+   "verdict": "qualified"
+  },
+  {
+   "evidence": "MOD=41845579776097 prime (Miller-Rabin bases 2..37 + trial division to 199999), =1 mod 24, 2*16!<MOD (gap 97); all 27 I_d divisible by d! with |c_top|<=d!; 14 sibling values and 8 new order-16 values consistent; R_8 ratio (-3)^8=6561; 67 same-order pairs (3/1/28/1/6/28) and separator ledger 61/55/64/54/33/0 reproduced; 13 equal-block pairs; n=2 LP counts recomputed for all 134 sides with 0 mismatches; LP histogram formula verified on 17 groups (C4 [[2,2],[4,4]], F2^2 [[2,6]]); PT rank 4->16 under diag(1,2,1,1) recomputed",
+   "id": "V09",
+   "subject": "MOD prime, I_d table, R_d ratio, ledger, LP formulas, PT certificate (R18GR3-01..11)",
+   "target": "round18_group_restriction3",
+   "verdict": "confirmed"
+  },
+  {
+   "evidence": "own independent Mealy refinement and suffix-profile engine: 65812 rules (W<=3 plus 4 W=0) 0 mismatches; 16 past-window rules 0 mismatches, AND{-2,-1}=3, x_{i-1}=2; symmetric W<=6: 6/14/30/62/126/254 rules and attainment 6,10,16,26,42,68=2F_{W+3}, criterion violations 0, class-graph path counts equal; threshold W<=10 matches C(W,theta-2)+C(W,theta-1)+C(W,theta) and closed forms; 30 polarities all W+1; partial monomials 16,9,6,5; 9 closure rows 0 failures, submultiplicativity 8<12; powers q(f_W^2)=3W+1, q(f_W^3)=7W+1 (W<=4,<=3), q4=2q3",
+   "id": "V10",
+   "subject": "profile formula, symmetric class-graph, attainment/Fibonacci, threshold, class-A, powers (R18CNL4-02..07)",
+   "target": "round18_ca_nonlinear4",
+   "verdict": "confirmed"
+  },
+  {
+   "evidence": "claim/notes say 65808 W<=3 rules while results C02 reports exhaustive_rules_checked 65812 including the 4 W=0 rules; both sets are exact and mismatch-free, only the label differs",
+   "id": "V11",
+   "subject": "rule-count labels (R18CNL4-01/02)",
+   "target": "round18_ca_nonlinear4",
+   "verdict": "qualified"
+  },
+  {
+   "evidence": "own independent tensors/cocycles: 0 cocycle violations, support d^2, flat spectra match every committed rank ([4,4,16,4,16,4,4] for d=4; [8,8,64,8,64,8,8] for d=8) and spectrum, 4 matched pairs; purity orbit suprema -11/8 (d=4) and -21/32 (d=8); 3-party separator max values -3/2 vs -2 gap 1/2; stab_dim=2r for unit diagonal spaces r=1..4; dual dims r(r-1); I_4 values 0,0,0,24 and 24->48; grid sizes 1296=6^4 and 16=2^4; axiom failure arithmetic verified",
+   "id": "V12",
+   "subject": "four-party catalogue, diagonal blindness, separator, operator invariants, axiom failures (R18SNG3-02..10)",
+   "target": "round18_spectral_no_go3",
+   "verdict": "confirmed"
+  },
+  {
+   "evidence": "claim says F2_3 '976/4096 certified blind (remaining 2580 recorded undecided)' but results give certified_blind 976 and undecided 3120 (976+3120=4096); 2580 is the F2_2 undecided count. Declared cap text '3^4 = 81' understates the executed 6^4=1296 diagonal grid for F2_2",
+   "id": "V13",
+   "subject": "R18SNG3-04 F_2^3 undecided count and diagonal-grid cap text",
+   "target": "round18_spectral_no_go3",
+   "verdict": "refuted"
+  },
+  {
+   "evidence": "own DP layered minimum on 25/64/81 radius vectors equals 2 sum rho_i + k (axis layers) with 0 mismatches; box-vs-axis inequality prod(1+2rho_i)>2 sum+d verified d<=5 rho<=6; layer-volume inequality prod(2u_i+1)>=2 sum u_i+c(u)>=1+2 sum u_i verified; product-family weights 3^d and Omega_min=3dN verified e.g. (4,4,4) 1728 vs 576, (7,7,7) 9261 vs 3087",
+   "id": "V14",
+   "subject": "axis factorization, Omega_min, cone/volume inequalities, DP (R18CAHD-02/06/07)",
+   "target": "round18_ca_higherdim",
+   "verdict": "confirmed"
+  },
+  {
+   "evidence": "own product-unit criterion on 1216 tuples (64+128+256+256+512) with 0 mismatches and 130 unit products (8+12+32+18+60) exactly matching the claim; |Aut|=168/192/48 recomputed; unit iff odd weight at Z_2^3 (128 units) and all 128 involutions; subspace duality C_P^perp=C_{(P^T)^{-1}} verified for all 128 units; first symmetric non-involutive unit on torus (2,2,5): mask 13, inverse 19, P symmetric, P!=P^{-1}; lambda invariance on all 820 sampled cuts; Vol_aut>=weight on 399 masks with exactly 3 tight rows and 228 non-decomposable rows",
+   "id": "V15",
+   "subject": "transfer algebra, local ring, Aut, matched spectra and intrinsic volume (R18CAHD-03/04/05)",
+   "target": "round18_ca_higherdim",
+   "verdict": "confirmed"
+  },
+  {
+   "evidence": "at N=8 every unit is an involution, so T_P = T_{P^{-1}} and the 65534-cut check is structurally vacuous as a separation test; the lane states this explicitly (K5) and the first non-degenerate 3-torus pair is (2,2,5) which is verified; the 'equivalently (2d-1)(d-1)>0' phrasing holds at rho_i=1 (equality case) and is otherwise a sufficient proof step",
+   "id": "V16",
+   "subject": "N=8 exhaustive 65534-cut matched-pair scan (R18CAHD-04) and (2d-1)(d-1) parenthetical",
+   "target": "round18_ca_higherdim",
+   "verdict": "qualified"
+  },
+  {
+   "evidence": "all 64 lane claims present in root claims.tsv with identical text, owner round=18; canonicalization maps open->conjectural and attested->independently reproduced; but scoped_structured_no_go (R18CB5-07/08) is promoted to 'proved', dropping the scoped qualifier from the status column (scope text retained in the claim)",
+   "id": "V17",
+   "subject": "root claims.tsv integration of the six lanes",
+   "target": "integration/root ledger",
+   "verdict": "qualified"
+  },
+  {
+   "evidence": "Q(M_{3,3,5}) in [6,7], Q(M_5) in [12,14] (upper 14 cited from unrefereed HEXAGON26 note), omega>2, Q~(T) in [(729/16)^{1/3},4], Q(T(F_2^3)) in [4,5], exact four-party moment polytopes, standard asymptotic restriction and Q~ for matched group/cocycle pairs, Omega_min for non-product masks, intrinsic all-S_N minima, nonlinear matched pairs, Q(M_m) m>=8, R(M_3)/R(M_4) exact, A_4_nontriv PT, order>16 I_d, and all bounded caps remain genuinely open",
+   "id": "V18",
+   "subject": "open problems and honest negatives",
+   "target": "cross-lane",
+   "verdict": "open"
+  }
+ ]
+}

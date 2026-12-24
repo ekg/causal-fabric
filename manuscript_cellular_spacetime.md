@@ -1100,20 +1100,42 @@ The general characterization question is now well posed:
 > layout/dilation symmetries together with a finite family of exact
 > presentation-level invariants.
 
-Known answers for declared subclasses: dependency radius and its orbit
-minimum determine one-layer area/communication (Theorems 3.4, 5.1); the
-Myhill–Nerode residual partition determines `q_min` (Theorems 4.1–4.5);
+Known answers for declared subclasses (ledger `R18CACH-06`,
+`round18_ca_characterization`): dependency radius and its declared `U_n`/
+`Aut(G)` orbit minima determine one-layer area, radius, range-capped depth
+bounds and communication (R18CACH-02; Theorems 3.4, 5.1); the Myhill–Nerode
+residual/suffix signature determines `q_min` (R18CACH-04; Theorems 4.1–4.5);
 radius-one word metric and exact defect laws determine the composition
-coordinates for `G_n=<S,P_n>` (Theorem 6.1). Unknown/open: exact `Omega_min`
-for non-product masks in `d>=2`; intrinsic all-`S_N` minima; full equivalence
-classes of nonlinear rules under `q_min` and under joint cost vectors;
-partitioned/reversible `d`-dimensional costs; nonlinear matched-spectrum pairs
-outside finite caps; classification of all tori admitting symmetric
-non-involutive units and of good decimation sets all-`n`; global
-characterization of boundary/rule properties beyond the declared linear,
-extreme-permutive, symmetric, threshold and class-A families. These are
-honest mathematical frontiers, not claimed resolved; see Section 8 for lane
-open registers.
+coordinates for `G_n=<S,P_n>` (Theorem 6.1); and the labeled graph code
+determines `P` uniquely (`224/224` units checked), while the algebraic
+involution `tau(p)=rev(p^{-1})` is an anti-automorphism with
+`C_{tau(p)}=C_p^perp` and does **not** preserve weight (Rule-150 weights
+`3` vs `2k+1`) (R18CACH-05). Support/decimation orbits determine
+`R_circ,R_tw,Lambda` and the associated communication costs, whereas weight
+alone fails (`n=5` weight-3 masks `19` vs `7` have `R_circ=1` vs `2`) and
+unlabeled multiset cut-rank data fails (`n=5` class size `10` has
+`R_circ in {1,2}`); the labeled cut-rank vector is all-singleton at `n=4,5`
+(bounded observation only). The sharp boundary-spectrum separation is strict
+with `R_circ=R_tw=1` vs `k=floor((n-1)/3)`, `Omega_circ=3n` vs `n(2k+1)`,
+capped `R0=1` bounds `(1,n,3n)` vs `(k,nk,3nk)`, `q_min=4` vs
+`2^{2floor((n-1)/2)}`, and layout-minimized `q_circ=4` vs `2^{2k}` for all
+`n>=7`, `3∤n`; the labeled slice function `r_C(A)` does separate the pair,
+so the obstruction is specifically for `B`, `lambda`, PT/LU profile and
+multiset slice data. Small nonlinear counterexamples show width/dependency
+radius alone do not determine `q_min`: on `[0,2]`, NOR3 `tt=1` gives `q=3`
+while `tt=6` gives `q=4` (full dependency `[0,1,2]`); on `[0,1]`, `tt=3`
+gives `q=3` vs `tt=60` `q=4`; all 256 rules on `[0,2]` distribute as
+`{1:4,2:12,3:96,4:144}`. Unknown/open (Q1–Q5): whether the full labeled
+cut-rank slice profile `r_C(A)` determines the support/decimation orbit and
+all cyclic costs for all `n` (certified all-singleton only at `n=4,5`);
+exact `Omega_min` for non-product masks in `d>=2`; intrinsic all-`S_N`
+minima; general nonlinear `q_min` beyond threshold/AND-shift/left-permutive
+classes and exact wrap-around delay monotonicity; full equivalence classes
+under joint cost vectors; partitioned/reversible `d`-dimensional costs;
+nonlinear matched-spectrum pairs outside finite caps; classification of all
+tori admitting symmetric non-involutive units and of good decimation sets
+all-`n`. These are honest mathematical frontiers, not claimed resolved; see
+Section 8 for lane open registers.
 
 ---
 
@@ -1163,6 +1185,11 @@ prior-art caveats where applicable.
 - `round18_ca_multirule`, `round18_ca_composition4`: word metric, order
   recurrence, decimation classification `n<=44`, exact defect laws, disjoint
   layouts, 2D product composition laws.
+- `round18_ca_characterization`: `R18CACH-01..09` cost-determination
+  theorem, sharp boundary/PT/LU-profile separation, Myhill–Nerode small
+  nonlinear pairs, algebraic graph-code/`tau`/orbit characterization, and
+  machine-readable determination/obstruction/open ledger (8 D laws, 6 O
+  obstructions, 5 Q open conjectures).
 - `round18_heterodox9`: independent final completion audit (11/11 checks;
   14 confirmed/2 qualified/0 refuted/1 open; no blocker/required mathematical
   fix) with independent spot recomputations of Rule-150/memory/higher-dim

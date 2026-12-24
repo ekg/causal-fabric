@@ -91,3 +91,15 @@ programmes and does not claim novelty over cited primary literature
 (`HSMR2019`, `KARI2024`, `BEAURKARI2020`, `CVZ` only where spectral context
 is invoked; exact source/provenance records remain in the corresponding
 committed lane notes/results).
+
+## Characterization follow-on added to standalone paper
+
+`round18_ca_characterization` (R18CACH-01..09, 12/12 checks, 8 tests) is
+included in the standalone paper's Section 7 as the determination/obstruction
+ledger: cost-determination theorems for cyclic/d-dimensional models
+(R18CACH-02), sharp boundary-only separation starting n>=7 with n=4/n=5
+degenerate edges and labeled-slice separation caveat (R18CACH-03), exact
+Myhill–Nerode small nonlinear counterexamples and formulas (R18CACH-04),
+algebraic graph-code/tau/weight-not-preserved/support-orbit characterization
+(R18CACH-05), and D1–D8/O1–O6/Q1–Q5 ledger (R18CACH-06). Independent audits
+cover both the characterization lane and this standalone manuscript.

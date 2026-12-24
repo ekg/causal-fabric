@@ -587,6 +587,7 @@ def build_regularized_duality(checks: List[Dict[str, Any]]) -> Dict[str, Any]:
     gl = c.gl_equivalence_algebra_tensors()
     A_triv = c.algebra_tensor("trivial")
     A_pauli = c.algebra_tensor("pauli")
+    balanced_algebras = c.algebra_tensor_balanced_report()
     flat_triv = c.flattening_profile(A_triv, 3)
     flat_pauli = c.flattening_profile(A_pauli, 3)
     # annihilator dimension check: flattening rank 4 in B (x) C of dim 16
@@ -653,6 +654,7 @@ def build_regularized_duality(checks: List[Dict[str, Any]]) -> Dict[str, Any]:
                 "flattening ranks [4,4,4] and equal Q~ = 4."
             ),
         },
+        "A_triv_A_pauli_balanced": balanced_algebras,
         "A_triv_A_pauli_comparison": {
             "flattening_ranks_triv": flat_triv["ranks"],
             "flattening_ranks_pauli": flat_pauli["ranks"],
@@ -755,10 +757,11 @@ def build_open_and_negative(checks: List[Dict[str, Any]]) -> Dict[str, Any]:
             "independent rank-one matrices' is strictly weaker than "
             "'contains a D_3-type diagonal 3-space'; any proof using only the "
             "former would be invalid.",
-            "A_triv and A_pauli are not a balanced matched pair (A_pauli is "
-            "not balanced: its singleton marginals have zeros); even though "
-            "both have Q~=4 and equal flattening ranks, this is not a "
-            "counterexample to any balanced-pair criterion.",
+            "A_triv and A_pauli are both balanced (singleton Gram matrices "
+            "4I_4, complete flat profile [4,4,4]) and form a balanced "
+            "matched-B pair; the equal Q~=4/different-minrank phenomenon "
+            "shows minrank is not a spectral/monotone invariant, not a "
+            "balanced-pair counterexample.",
             "No claims about priority, novelty, quantum mechanics, physics, "
             "biological/agency systems or completed theory are made.",
         ],

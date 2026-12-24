@@ -1102,7 +1102,7 @@
       "The evaluation matroid and its contraction family are coordinate-dependent; they are not left-right GL invariants and thus cannot themselves separate local-GL orbits without a fixed basis.",
       "The GF(3) exhaustive compression classification is a finite bounded certificate (1600 classes); the general statement rests on the symbolic case proof in notes.md, not on extrapolation from GF(3).",
       "The rational negative control shows that 'image contains three independent rank-one matrices' is strictly weaker than 'contains a D_3-type diagonal 3-space'; any proof using only the former would be invalid.",
-      "A_triv and A_pauli are not a balanced matched pair (A_pauli is not balanced: its singleton marginals have zeros); even though both have Q~=4 and equal flattening ranks, this is not a counterexample to any balanced-pair criterion.",
+      "A_triv and A_pauli are both balanced (singleton Gram matrices 4I_4, complete flat profile [4,4,4]) and form a balanced matched-B pair; the equal Q~=4/different-minrank phenomenon shows minrank is not a spectral/monotone invariant, not a balanced-pair counterexample.",
       "No claims about priority, novelty, quantum mechanics, physics, biological/agency systems or completed theory are made."
     ],
     "open_problems": [
@@ -1608,6 +1608,216 @@
     }
   },
   "regularized_duality": {
+    "A_triv_A_pauli_balanced": {
+      "pauli": {
+        "balanced": true,
+        "norm_sq": "16",
+        "parts": [
+          {
+            "balanced": true,
+            "gram_matrix": [
+              [
+                "4",
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "4",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "4",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "4"
+              ]
+            ],
+            "party": 0,
+            "scalar": "4"
+          },
+          {
+            "balanced": true,
+            "gram_matrix": [
+              [
+                "4",
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "4",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "4",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "4"
+              ]
+            ],
+            "party": 1,
+            "scalar": "4"
+          },
+          {
+            "balanced": true,
+            "gram_matrix": [
+              [
+                "4",
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "4",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "4",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "4"
+              ]
+            ],
+            "party": 2,
+            "scalar": "4"
+          }
+        ],
+        "profile": [
+          4,
+          4,
+          4
+        ]
+      },
+      "trivial": {
+        "balanced": true,
+        "norm_sq": "16",
+        "parts": [
+          {
+            "balanced": true,
+            "gram_matrix": [
+              [
+                "4",
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "4",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "4",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "4"
+              ]
+            ],
+            "party": 0,
+            "scalar": "4"
+          },
+          {
+            "balanced": true,
+            "gram_matrix": [
+              [
+                "4",
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "4",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "4",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "4"
+              ]
+            ],
+            "party": 1,
+            "scalar": "4"
+          },
+          {
+            "balanced": true,
+            "gram_matrix": [
+              [
+                "4",
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "4",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "4",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "4"
+              ]
+            ],
+            "party": 2,
+            "scalar": "4"
+          }
+        ],
+        "profile": [
+          4,
+          4,
+          4
+        ]
+      }
+    },
     "A_triv_A_pauli_comparison": {
       "Qtilde_pauli": 4,
       "Qtilde_sources": {

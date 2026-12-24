@@ -1830,3 +1830,33 @@ def tensor_power_minrank_certificate() -> Dict[str, Any]:
         "minrank_formula_triv_power_n": "1^n = 1 (n>=1)",
         "rank_one_witness_W_triv_power2_in_span": bool(rank1_power_ok),
     }
+
+
+def algebra_tensor_balanced_report() -> Dict[str, Any]:
+    """Exact singleton Gram check for the 3-party algebra tensors."""
+    out: Dict[str, Any] = {}
+    for kind in ("trivial", "pauli"):
+        T = algebra_tensor(kind)
+        norm2 = Fraction(sum((v * v for v in T.values()), Fraction(0)))
+        grams = []
+        for party in range(3):
+            d = 4
+            K = [[Fraction(0) for _ in range(d)] for _ in range(d)]
+            for a in range(d):
+                for b in range(d):
+                    for c in range(d):
+                        va = T.get(tuple((a if i == party else x) for i, x in enumerate((a, b, c))), Fraction(0))
+                        if va == 0:
+                            continue
+                        for ap in range(d):
+                            vp = T.get(tuple((ap if i == party else x) for i, x in enumerate((a, b, c))), Fraction(0))
+                            if vp:
+                                K[a][ap] += va * vp
+            scalar = norm2 / d
+            ok = all(K[i][j] == (scalar if i == j else 0) for i in range(d) for j in range(d))
+            grams.append({"party": party, "gram_matrix": [[str(x) for x in row] for row in K],
+                          "scalar": str(scalar), "balanced": bool(ok)})
+        out[kind] = {"norm_sq": str(norm2), "parts": grams,
+                     "balanced": all(g["balanced"] for g in grams),
+                     "profile": [4, 4, 4]}
+    return out

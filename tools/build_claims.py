@@ -287,6 +287,9 @@ ID_PREFIX = {
     "experiments/round18_gauge_reformulation/claims.tsv": "R18GAUGE-",
     "experiments/round18_spectral_frontier/claims.tsv": "R18SPF-",
     "experiments/round18_geometry_monotones/claims.tsv": "R18GEOM-",
+    "experiments/round18_wave1_audit/claims.tsv": "R18W1AUD-",
+    "experiments/round18_heterodox2/claims.tsv": "R18HET2-",
+    "experiments/round18_coherent_algebra/claims.tsv": "R18CALG-",
 }
 
 LEDGERS = [
@@ -570,6 +573,9 @@ LEDGERS = [
     "experiments/round18_gauge_reformulation/claims.tsv",
     "experiments/round18_spectral_frontier/claims.tsv",
     "experiments/round18_geometry_monotones/claims.tsv",
+    "experiments/round18_wave1_audit/claims.tsv",
+    "experiments/round18_heterodox2/claims.tsv",
+    "experiments/round18_coherent_algebra/claims.tsv",
 ]
 
 

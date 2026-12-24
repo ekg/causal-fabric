@@ -130,8 +130,10 @@ Henselman-Petrusek / Oxley or committed sibling lanes is claimed.
    monotonicity (exact `S <= T` with slice minrank `1 -> 3`). Hence it yields
    no `Q~`/`R~` bound; no new spectral point, no endpoint separator and no new
    asymptotic value is obtained. All committed sibling intervals and honest
-   negatives are preserved. `A_triv`/`A_pauli` are not a balanced matched
-   pair (`A_pauli` is not balanced).
+   negatives are preserved. `A_triv`/`A_pauli` are both balanced (singleton
+   Gram matrices `4I_4`, flat profile `[4,4,4]`) and do form a balanced
+   matched pair; the equal `Q~=4`/different-minrank phenomenon shows minrank
+   is not a spectral/monotone invariant, not a balanced-pair counterexample.
 
 ---
 
@@ -641,8 +643,10 @@ is GL-equivalent to `<4>_3` via `F=H_2 (x) H_2`:
 `Q~(A_pauli) = 4` is **independently reproduced** from Strassen 1987 (as
 stated in Wigderson–Zuiddam Theorem 4.22: `Q~(MM_m)=m^2`, so
 `Q~(MM_2)=4`); `Q~(A_triv)=4` is elementary from GL-equivalence to `<4>_3`
-(whose subrank is 4). Note that `A_pauli` is **not balanced** (its singleton
-marginals have zeros), so `A_triv`/`A_pauli` is not a balanced matched pair.
+(whose subrank is 4). Both `A_pauli` and `A_triv` are balanced (singleton
+Gram matrices `4I_4`, complete flat profile `[4,4,4]`) and form a balanced
+matched-B pair; corrected post-audit against heterodox2 (the earlier claim that
+`A_pauli` had zero marginals was false).
 
 ### 7.3 Spectral-point no-go (Theorem 10)
 
@@ -673,7 +677,8 @@ distinguishes `A_triv` from `A_pauli` and `T_trivial` from `T_pauli` at the
    the exact single-copy `Q(T_pauli)=2`.
 2. **No universal spectral point / endpoint separator.** `minrank` and `nu`
    fail normalization and restriction monotonicity; evaluation matroids are
-   coordinate-dependent; the `A_triv`/`A_pauli` pair is not balanced. No
+   coordinate-dependent; the `A_triv`/`A_pauli` pair is balanced but separated
+   only by non-spectral minrank. No
    balanced matched-`B` pair has disjoint endpoint intervals as a result of
    this lane.
 3. **Finite-field certificates are finite.** The GF(3) compression

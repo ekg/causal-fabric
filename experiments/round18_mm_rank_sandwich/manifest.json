@@ -1,0 +1,58 @@
+{
+  "check_count": 13,
+  "claim_count": 14,
+  "command": "python3 -m experiments.round18_mm_rank_sandwich.run_all",
+  "evidence_type": "exact Q rational ranks, exact coordinate restriction certificates, exhaustive finite coordinate-box and graph enumerations, exact Strassen 7-term and 49-term M_4 certificates, exact twisted group-algebra and Fourier identities, exact rational omega comparisons, and cited primary theorems with versions/URLs/theorem numbers",
+  "lane": "round18_mm_rank_sandwich",
+  "notes": "Q(M_2)=2, Q(M_3)=6, Q(M_4)=9 exact; Q(M_5) sharpened to [12,14] via audited quadratic equality exclusion and exhaustive box maximum 12; exact rectangular Q table for all 1<=b,a,c<=4 except [7,8] for the three cyclic permutations of (3,4,4); exact min-dim-1 family; border/geometric rank sandwiches; asymptotic interval [r^2, r^omega] with strictness conditional on open omega>2; twisted group-algebra S_pauli~M_2 and S_trivial~<4>_3; T(G_3) in [4,7] and rank 64.",
+  "notes_file": "notes.md",
+  "owner": "round18-mm-rank-sandwich",
+  "parameters": {
+    "caps": {
+      "graph_enumeration_5x5_3regular": 2040,
+      "group_clean_box_m_values": [
+        2,
+        3
+      ],
+      "max_coordinate_matching_formats": "all b,a,c in {1,2,3,4} plus r=5 square",
+      "max_exact_rank_matrix_dimension": 64,
+      "max_patterns_square_r5": 1545,
+      "note": "All computations are bounded exact integer/Fraction algebra. Finite checks certify finite facts only and are not promoted to asymptotic theorems.",
+      "rectangular_dims_each_1_to_4": 64,
+      "square_bounds_r_values": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        16,
+        32,
+        64
+      ],
+      "t_g3_local_dimension": 8
+    },
+    "exact_arithmetic": "Python integers and fractions.Fraction; exact GF(2) bit labels; rational certificates; no floats, no RNG, no clock, no sibling imports",
+    "field": "Q for all finite tensor, rank, box, graph and table certificates; asymptotic statements over C via cited theorems; border subrank/GR formula over an algebraically closed field (C)",
+    "no_floating_point": true,
+    "no_randomness": true,
+    "no_sibling_imports": true
+  },
+  "prefix": "R18MMR-",
+  "results_bytes": 113453,
+  "results_file": "data/results.json",
+  "results_sha256": "b2427fc5e44fe7d77f96efeb801911d25bd9f4c5656231299bdb051ea5a40fdc",
+  "round": 18,
+  "source_sha256": {
+    "experiments/round18_mm_rank_sandwich/__init__.py": "cd45a70344aa86b77014b46b90fe692a8816f86ff459cd8b12d06680e5327af1",
+    "experiments/round18_mm_rank_sandwich/claims.tsv": "4d03e1d6a4a5d20fed0ee752e41561ab11618e545e3bd8d5c953233ae2e7a916",
+    "experiments/round18_mm_rank_sandwich/core.py": "66cc6464b9b6b0c5f85fe1300f2c0b7abe4a1d74e6da6dd5850671dde6a5414e",
+    "experiments/round18_mm_rank_sandwich/notes.md": "5cc3049d8ceb8410328c8744e7fc61ceff10c078560189b151c119eceb41745a",
+    "experiments/round18_mm_rank_sandwich/run_all.py": "8f8cc7543789b1fc61765747871af2a42ecbca3d554111099bd9721429b74f69",
+    "experiments/round18_mm_rank_sandwich/sections.py": "171f1c7434b77888e26039971d9681f1491835ad5f9d15180eb1586a67fcd965",
+    "tests/test_round18_mm_rank_sandwich.py": "80c48967cfa5239413a193bf9cf1dc85d82fea5f29cdd18f7d1df9f154b984e5"
+  },
+  "test_command": "python3 -m pytest -q tests/test_round18_mm_rank_sandwich.py"
+}

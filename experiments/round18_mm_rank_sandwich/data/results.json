@@ -1,0 +1,4949 @@
+{
+  "asymptotic_spectrum": {
+    "conditional_flags": {
+      "no_omega_gt_2_claim": true,
+      "note": "Only omega>=2 (trivial / from Q~<=R~) and the upper bound omega<=2371552/1000000 are used. Strictness r^2<r^omega is equivalent to omega>2 and remains open here.",
+      "omega_gt_2_proved": false,
+      "strict_Rtilde_gt_Qtilde_iff_omega_gt_2": true
+    },
+    "exact_integer_comparisons": {
+      "2^12=4096 < 7^5=16807 (so 2^(12/5)<7)": true,
+      "2^24=16777216 < 32^5=33554432 (so 4^(12/5)<32)": true,
+      "2^24=16777216 < 49^5=282475249 (so 4^(12/5)<49)": true,
+      "3^12=531441 < 14^5=537824 (so 3^(12/5)<14)": true
+    },
+    "general_statements": {
+      "Delta_M_r": "[r^2, r^omega] conditional on VZ26 interval theorem",
+      "Q_tilde_M_2k_via_homogeneity": "4^k = (2^k)^2",
+      "Q_tilde_M_r": "r^2 (WZ25 Theorem 4.22 / Strassen)",
+      "R_tilde_M_2k_via_homogeneity": "2^(k*omega)",
+      "R_tilde_M_r": "r^omega (standard definition; r=2 primary, powers of two from homogeneity)",
+      "single_copy_border_asymptotic_strict_gaps": [
+        "Q(M_2)=2 < Qbar(M_2)=3 < Q~(M_2)=4",
+        "Q(M_3)=6 < Qbar(M_3)=7 < Q~(M_3)=9",
+        "Q(M_4)=9 < Qbar(M_4)=12 < Q~(M_4)=16",
+        "Q(M_5)<=14 < Qbar(M_5)=19 < Q~(M_5)=25"
+      ]
+    },
+    "omega_upper_input": "2371552/1000000",
+    "omega_upper_input_equals_simplified": true,
+    "omega_upper_lt_12_5": true,
+    "omega_upper_lt_3": true,
+    "omega_upper_simplified": "74111/31250",
+    "power_bounds": {
+      "M2": {
+        "Delta": "[4, 2^omega]",
+        "Q_tilde": 4,
+        "R_tilde": "2^omega",
+        "Rtilde_lt_7": true,
+        "lower_le_Rtilde": "4 <= 2^omega",
+        "strict_gap_iff": "omega > 2"
+      },
+      "M3": {
+        "Q_tilde": 9,
+        "R_tilde": "3^omega",
+        "R_upper_naive": 27,
+        "Rtilde_lt_14": true,
+        "lower_le_Rtilde": "9 <= 3^omega"
+      },
+      "M4": {
+        "Delta": "[16, 4^omega]",
+        "Q_tilde": 16,
+        "R_tilde": "4^omega",
+        "R_upper_exact_certificate": 49,
+        "Rtilde_lt_32": true,
+        "Rtilde_lt_49": true,
+        "lower_le_Rtilde": "16 <= 4^omega"
+      }
+    }
+  },
+  "border_geometric_sandwiches": {
+    "field_caveat": "KMZ20 formula is over an algebraically closed field (C); over Q only Q(M)<=Qbar_Q(M)<=KMZ value is recorded",
+    "formula_symmetry_checks": {
+      "samples": [
+        {
+          "dims": [
+            1,
+            1,
+            1
+          ],
+          "value": 1
+        },
+        {
+          "dims": [
+            1,
+            1,
+            2
+          ],
+          "value": 1
+        },
+        {
+          "dims": [
+            1,
+            1,
+            3
+          ],
+          "value": 1
+        },
+        {
+          "dims": [
+            1,
+            1,
+            4
+          ],
+          "value": 1
+        },
+        {
+          "dims": [
+            1,
+            2,
+            1
+          ],
+          "value": 1
+        }
+      ],
+      "symmetric_all_permutations_1_to_4": true
+    },
+    "kmz_formula": "for e<=h<=l: Qbar(<e,h,l>)=GR(<e,h,l>)=eh-floor((e+h-l)^2/4) if e+h>=l else eh; square ceil(3r^2/4)",
+    "rectangular_samples": {
+      "(2,2,3)": {
+        "Q_exact": 3,
+        "Qbar_over_C": 4
+      },
+      "(2,2,4)": {
+        "Q_exact": 4,
+        "Qbar_over_C": 4
+      },
+      "(2,3,4)": {
+        "Q_exact": 4,
+        "Qbar_over_C": 6
+      },
+      "(3,3,4)": {
+        "Q_exact": 6,
+        "Qbar_over_C": 8
+      },
+      "(3,4,4)": {
+        "Q_window": [
+          7,
+          8
+        ],
+        "Qbar_over_C": 10
+      },
+      "(4,4,4)": {
+        "Q_exact": 9,
+        "Qbar_over_C": 12
+      }
+    },
+    "square_rows": [
+      {
+        "Q_exact_or_upper": 2,
+        "Q_tilde": 4,
+        "Q_window": [
+          2,
+          2
+        ],
+        "Qbar_GR_over_C": 3,
+        "equality_Q_eq_Qbar": false,
+        "r": 2,
+        "strict_Q_lt_Qbar": true
+      },
+      {
+        "Q_exact_or_upper": 6,
+        "Q_tilde": 9,
+        "Q_window": [
+          6,
+          6
+        ],
+        "Qbar_GR_over_C": 7,
+        "equality_Q_eq_Qbar": false,
+        "r": 3,
+        "strict_Q_lt_Qbar": true
+      },
+      {
+        "Q_exact_or_upper": 9,
+        "Q_tilde": 16,
+        "Q_window": [
+          9,
+          9
+        ],
+        "Qbar_GR_over_C": 12,
+        "equality_Q_eq_Qbar": false,
+        "r": 4,
+        "strict_Q_lt_Qbar": true
+      },
+      {
+        "Q_exact_or_upper": 14,
+        "Q_tilde": 25,
+        "Q_window": [
+          12,
+          14
+        ],
+        "Qbar_GR_over_C": 19,
+        "equality_Q_eq_Qbar": false,
+        "r": 5,
+        "strict_Q_lt_Qbar": true
+      },
+      {
+        "Q_exact_or_upper": 20,
+        "Q_tilde": 36,
+        "Q_window": [
+          15,
+          20
+        ],
+        "Qbar_GR_over_C": 27,
+        "equality_Q_eq_Qbar": false,
+        "r": 6,
+        "strict_Q_lt_Qbar": true
+      },
+      {
+        "Q_exact_or_upper": 27,
+        "Q_tilde": 49,
+        "Q_window": [
+          18,
+          27
+        ],
+        "Qbar_GR_over_C": 37,
+        "equality_Q_eq_Qbar": false,
+        "r": 7,
+        "strict_Q_lt_Qbar": true
+      },
+      {
+        "Q_exact_or_upper": 35,
+        "Q_tilde": 64,
+        "Q_window": [
+          21,
+          35
+        ],
+        "Qbar_GR_over_C": 48,
+        "equality_Q_eq_Qbar": false,
+        "r": 8,
+        "strict_Q_lt_Qbar": true
+      },
+      {
+        "Q_exact_or_upper": 44,
+        "Q_tilde": 81,
+        "Q_window": [
+          24,
+          44
+        ],
+        "Qbar_GR_over_C": 61,
+        "equality_Q_eq_Qbar": false,
+        "r": 9,
+        "strict_Q_lt_Qbar": true
+      },
+      {
+        "Q_exact_or_upper": 135,
+        "Q_tilde": 256,
+        "Q_window": [
+          45,
+          135
+        ],
+        "Qbar_GR_over_C": 192,
+        "equality_Q_eq_Qbar": false,
+        "r": 16,
+        "strict_Q_lt_Qbar": true
+      },
+      {
+        "Q_exact_or_upper": 527,
+        "Q_tilde": 1024,
+        "Q_window": [
+          93,
+          527
+        ],
+        "Qbar_GR_over_C": 768,
+        "equality_Q_eq_Qbar": false,
+        "r": 32,
+        "strict_Q_lt_Qbar": true
+      },
+      {
+        "Q_exact_or_upper": 2079,
+        "Q_tilde": 4096,
+        "Q_window": [
+          189,
+          2079
+        ],
+        "Qbar_GR_over_C": 3072,
+        "equality_Q_eq_Qbar": false,
+        "r": 64,
+        "strict_Q_lt_Qbar": true
+      }
+    ]
+  },
+  "caps": {
+    "graph_enumeration_5x5_3regular": 2040,
+    "group_clean_box_m_values": [
+      2,
+      3
+    ],
+    "max_coordinate_matching_formats": "all b,a,c in {1,2,3,4} plus r=5 square",
+    "max_exact_rank_matrix_dimension": 64,
+    "max_patterns_square_r5": 1545,
+    "note": "All computations are bounded exact integer/Fraction algebra. Finite checks certify finite facts only and are not promoted to asymptotic theorems.",
+    "rectangular_dims_each_1_to_4": 64,
+    "square_bounds_r_values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      16,
+      32,
+      64
+    ],
+    "t_g3_local_dimension": 8
+  },
+  "checks": [
+    {
+      "details": {
+        "elementary_rank_lower_r": {
+          "2": 5,
+          "3": 10,
+          "4": 17
+        },
+        "kronecker_identities_equal": {
+          "2x2->4": true,
+          "2x3->6": true,
+          "3x3->9": true
+        },
+        "no_low_rank_slices": {
+          "2": true,
+          "3": true,
+          "4": true
+        },
+        "slice_formula_ok": {
+          "2": true,
+          "3": true,
+          "4": true
+        }
+      },
+      "name": "structural_identities_and_slice_space",
+      "ok": true
+    },
+    {
+      "details": {
+        "coord_max_r2_to_5": {
+          "2": 2,
+          "3": 6,
+          "4": 9,
+          "5": 12
+        },
+        "matching_certified_r1_to_6": {
+          "1": true,
+          "2": true,
+          "3": true,
+          "4": true,
+          "5": true,
+          "6": true
+        },
+        "windows": {
+          "16": [
+            45,
+            135
+          ],
+          "2": [
+            2,
+            2
+          ],
+          "3": [
+            6,
+            6
+          ],
+          "32": [
+            93,
+            527
+          ],
+          "4": [
+            9,
+            9
+          ],
+          "5": [
+            12,
+            14
+          ],
+          "64": [
+            189,
+            2079
+          ],
+          "7": [
+            18,
+            27
+          ],
+          "8": [
+            21,
+            35
+          ],
+          "9": [
+            24,
+            44
+          ]
+        }
+      },
+      "name": "quadratic_bound_and_square_bounds",
+      "ok": true
+    },
+    {
+      "details": {
+        "S3_table_invariant": true,
+        "exact_count": 61,
+        "format_count": 64,
+        "min_dim_one_family_count": 37,
+        "open_rows": [
+          [
+            3,
+            4,
+            4
+          ],
+          [
+            4,
+            3,
+            4
+          ],
+          [
+            4,
+            4,
+            3
+          ]
+        ],
+        "sample_exact": {
+          "2,2,2": [
+            2,
+            2
+          ],
+          "2,2,3": [
+            3,
+            3
+          ],
+          "2,2,4": [
+            4,
+            4
+          ],
+          "2,3,4": [
+            4,
+            4
+          ],
+          "3,3,3": [
+            6,
+            6
+          ],
+          "3,4,4": [
+            7,
+            8
+          ],
+          "4,4,4": [
+            9,
+            9
+          ]
+        }
+      },
+      "name": "rectangular_table_symmetry_and_exact_values",
+      "ok": true
+    },
+    {
+      "details": {
+        "group_clean_box_max_m2": 2,
+        "group_clean_box_max_m3": 2,
+        "group_m3_box_example": {
+          "A": [
+            0,
+            1
+          ],
+          "B": [
+            0,
+            2
+          ],
+          "C": [
+            0,
+            3
+          ],
+          "r": 2,
+          "triples": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              2,
+              3
+            ]
+          ]
+        },
+        "negative_finding": "no clean coordinate box of size 13 exists for M_5 (exhaustive maximum 12); T(G_3) clean coordinate boxes max out at 2 despite a rational non-coordinate <4>_4 restriction",
+        "square_maxima": {
+          "2": 2,
+          "3": 6,
+          "4": 9,
+          "5": 12
+        },
+        "square_r5_certified": true,
+        "square_r5_patterns": [
+          [
+            -1,
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            0,
+            -1,
+            -1,
+            -1,
+            4
+          ],
+          [
+            1,
+            -1,
+            -1,
+            4,
+            -1
+          ],
+          [
+            2,
+            -1,
+            4,
+            -1,
+            -1
+          ],
+          [
+            3,
+            4,
+            -1,
+            -1,
+            -1
+          ]
+        ],
+        "square_r5_triples": [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            2,
+            1
+          ],
+          [
+            0,
+            3,
+            2
+          ],
+          [
+            0,
+            4,
+            3
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            4,
+            4
+          ],
+          [
+            2,
+            0,
+            1
+          ],
+          [
+            2,
+            3,
+            4
+          ],
+          [
+            3,
+            0,
+            2
+          ],
+          [
+            3,
+            2,
+            4
+          ],
+          [
+            4,
+            0,
+            3
+          ],
+          [
+            4,
+            1,
+            4
+          ]
+        ]
+      },
+      "name": "coordinate_box_exhaustion_and_negative_findings",
+      "ok": true
+    },
+    {
+      "details": {
+        "M3_lower_landsberg": 17,
+        "M3_upper_naive": 27,
+        "M4_49_equal_to_M4": true,
+        "M4_49_term_count": 49,
+        "M4_lower_landsberg": 31,
+        "M4_upper_explicit": 49,
+        "elementary_slice_lower_r2_r3_r4": [
+          5,
+          10,
+          17
+        ],
+        "strassen_equal_to_M2": true,
+        "strassen_terms": 7
+      },
+      "name": "rank_border_rank_sandwiches",
+      "ok": true
+    },
+    {
+      "details": {
+        "field_caveat": "KMZ20 formula is over an algebraically closed field (C); over Q only Q(M)<=Qbar_Q(M)<=KMZ value is recorded",
+        "formula_symmetry_checks": {
+          "samples": [
+            {
+              "dims": [
+                1,
+                1,
+                1
+              ],
+              "value": 1
+            },
+            {
+              "dims": [
+                1,
+                1,
+                2
+              ],
+              "value": 1
+            },
+            {
+              "dims": [
+                1,
+                1,
+                3
+              ],
+              "value": 1
+            },
+            {
+              "dims": [
+                1,
+                1,
+                4
+              ],
+              "value": 1
+            },
+            {
+              "dims": [
+                1,
+                2,
+                1
+              ],
+              "value": 1
+            }
+          ],
+          "symmetric_all_permutations_1_to_4": true
+        },
+        "kmz_formula": "for e<=h<=l: Qbar(<e,h,l>)=GR(<e,h,l>)=eh-floor((e+h-l)^2/4) if e+h>=l else eh; square ceil(3r^2/4)",
+        "rectangular_samples": {
+          "(2,2,3)": {
+            "Q_exact": 3,
+            "Qbar_over_C": 4
+          },
+          "(2,2,4)": {
+            "Q_exact": 4,
+            "Qbar_over_C": 4
+          },
+          "(2,3,4)": {
+            "Q_exact": 4,
+            "Qbar_over_C": 6
+          },
+          "(3,3,4)": {
+            "Q_exact": 6,
+            "Qbar_over_C": 8
+          },
+          "(3,4,4)": {
+            "Q_window": [
+              7,
+              8
+            ],
+            "Qbar_over_C": 10
+          },
+          "(4,4,4)": {
+            "Q_exact": 9,
+            "Qbar_over_C": 12
+          }
+        },
+        "square_rows": [
+          {
+            "Q_exact_or_upper": 2,
+            "Q_tilde": 4,
+            "Q_window": [
+              2,
+              2
+            ],
+            "Qbar_GR_over_C": 3,
+            "equality_Q_eq_Qbar": false,
+            "r": 2,
+            "strict_Q_lt_Qbar": true
+          },
+          {
+            "Q_exact_or_upper": 6,
+            "Q_tilde": 9,
+            "Q_window": [
+              6,
+              6
+            ],
+            "Qbar_GR_over_C": 7,
+            "equality_Q_eq_Qbar": false,
+            "r": 3,
+            "strict_Q_lt_Qbar": true
+          },
+          {
+            "Q_exact_or_upper": 9,
+            "Q_tilde": 16,
+            "Q_window": [
+              9,
+              9
+            ],
+            "Qbar_GR_over_C": 12,
+            "equality_Q_eq_Qbar": false,
+            "r": 4,
+            "strict_Q_lt_Qbar": true
+          },
+          {
+            "Q_exact_or_upper": 14,
+            "Q_tilde": 25,
+            "Q_window": [
+              12,
+              14
+            ],
+            "Qbar_GR_over_C": 19,
+            "equality_Q_eq_Qbar": false,
+            "r": 5,
+            "strict_Q_lt_Qbar": true
+          },
+          {
+            "Q_exact_or_upper": 20,
+            "Q_tilde": 36,
+            "Q_window": [
+              15,
+              20
+            ],
+            "Qbar_GR_over_C": 27,
+            "equality_Q_eq_Qbar": false,
+            "r": 6,
+            "strict_Q_lt_Qbar": true
+          },
+          {
+            "Q_exact_or_upper": 27,
+            "Q_tilde": 49,
+            "Q_window": [
+              18,
+              27
+            ],
+            "Qbar_GR_over_C": 37,
+            "equality_Q_eq_Qbar": false,
+            "r": 7,
+            "strict_Q_lt_Qbar": true
+          },
+          {
+            "Q_exact_or_upper": 35,
+            "Q_tilde": 64,
+            "Q_window": [
+              21,
+              35
+            ],
+            "Qbar_GR_over_C": 48,
+            "equality_Q_eq_Qbar": false,
+            "r": 8,
+            "strict_Q_lt_Qbar": true
+          },
+          {
+            "Q_exact_or_upper": 44,
+            "Q_tilde": 81,
+            "Q_window": [
+              24,
+              44
+            ],
+            "Qbar_GR_over_C": 61,
+            "equality_Q_eq_Qbar": false,
+            "r": 9,
+            "strict_Q_lt_Qbar": true
+          },
+          {
+            "Q_exact_or_upper": 135,
+            "Q_tilde": 256,
+            "Q_window": [
+              45,
+              135
+            ],
+            "Qbar_GR_over_C": 192,
+            "equality_Q_eq_Qbar": false,
+            "r": 16,
+            "strict_Q_lt_Qbar": true
+          },
+          {
+            "Q_exact_or_upper": 527,
+            "Q_tilde": 1024,
+            "Q_window": [
+              93,
+              527
+            ],
+            "Qbar_GR_over_C": 768,
+            "equality_Q_eq_Qbar": false,
+            "r": 32,
+            "strict_Q_lt_Qbar": true
+          },
+          {
+            "Q_exact_or_upper": 2079,
+            "Q_tilde": 4096,
+            "Q_window": [
+              189,
+              2079
+            ],
+            "Qbar_GR_over_C": 3072,
+            "equality_Q_eq_Qbar": false,
+            "r": 64,
+            "strict_Q_lt_Qbar": true
+          }
+        ]
+      },
+      "name": "border_subrank_and_geometric_rank_sandwiches",
+      "ok": true
+    },
+    {
+      "details": {
+        "after_leg3_bit_swap_equals_4_M2": true,
+        "fourier_H2_equals_4I": true,
+        "fourier_S_trivial_equals_16_unit4": true,
+        "invariants": {
+          "S_pauli": {
+            "GL3_equivalent_to_M2_after_leg3_bit_swap_scalar_4": true,
+            "Q": 2,
+            "Q_tilde": 4,
+            "Qbar_over_C": 3,
+            "R": 7,
+            "R_tilde": "2^omega",
+            "algebra": "M_2(C)"
+          },
+          "S_trivial": {
+            "Q": 4,
+            "Q_tilde": 4,
+            "Qbar_over_C": 4,
+            "R": 4,
+            "R_tilde": 4,
+            "R_tilde_note": "unit tensor <4>",
+            "algebra": "C^4"
+          }
+        },
+        "pauli_basis_rank": 4,
+        "pauli_cocycle_all_64_ok": true,
+        "pauli_products_all_16_ok": true,
+        "structure_tensor_support": 8
+      },
+      "name": "twisted_group_algebra_structure",
+      "ok": true
+    },
+    {
+      "details": {
+        "Q_window": [
+          4,
+          7
+        ],
+        "balanced": {
+          "balanced_check": true,
+          "singleton_marginal_unnormalized": "8 I_8"
+        },
+        "clean_coordinate_box_max_m2": {
+          "A": [
+            0,
+            1
+          ],
+          "B": [
+            0,
+            2
+          ],
+          "C": [
+            0,
+            3
+          ],
+          "r": 2,
+          "triples": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              2,
+              3
+            ]
+          ]
+        },
+        "clean_coordinate_box_max_m3": {
+          "A": [
+            0,
+            1
+          ],
+          "B": [
+            0,
+            2
+          ],
+          "C": [
+            0,
+            3
+          ],
+          "r": 2,
+          "triples": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              2,
+              3
+            ]
+          ]
+        },
+        "conditional_note": "round18_coherent_construction reports <4>_4<=T(G_3) and a conditional Q=4 under its unproved Theorem 2; this lane uses only the exact lower certificate and its own unconditional upper 7",
+        "definition": "T(G_3)=sum_{a,b in F_2^3} |a,b,a+b,a+b>, local dim 8",
+        "lower_bound_4_certificate": {
+          "N": 8,
+          "certified": true,
+          "characters": [
+            3,
+            5,
+            6,
+            7
+          ],
+          "lambda_values": {
+            "0": "1/16",
+            "1": "-1/16",
+            "2": "-1/16",
+            "3": "-1/16",
+            "4": "1/16",
+            "5": "1/16",
+            "6": "1/16",
+            "7": "1/16"
+          },
+          "pairs": [
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              2,
+              5
+            ]
+          ],
+          "r": 4
+        },
+        "profile": {
+          "balanced_singleton_marginals": {
+            "balanced": true,
+            "trace_each": [
+              64,
+              64,
+              64,
+              64
+            ],
+            "unnormalized_singleton_marginal_diagonal": [
+              8,
+              8,
+              8,
+              8
+            ]
+          },
+          "crossing_cut_mask5_rank": 64,
+          "dims": [
+            8,
+            8,
+            8,
+            8
+          ],
+          "masks": [
+            1,
+            3,
+            5,
+            7,
+            9,
+            11,
+            13
+          ],
+          "max_cut_rank": 64,
+          "min_singleton_rank": 8,
+          "profile": [
+            8,
+            8,
+            64,
+            8,
+            64,
+            8,
+            8
+          ],
+          "support": 64
+        },
+        "rank_equals_border_rank": 64,
+        "upper_7_argument": "if <8>_4 <= T(G_3), each local map is square 8x8 and must have rank 8 (singleton flattening ranks are 8); hence T(G_3) would be locally GL-equivalent to <8>_4 and all cut ranks would be 8, contradicting crossing cut {0,2}|{1,3} rank 64"
+      },
+      "name": "t_g3_bounds_and_certificates",
+      "ok": true
+    },
+    {
+      "details": {
+        "block_form_graphs": 600,
+        "block_form_unique_repeated_class": 600,
+        "block_structure_matches_repeated_class": 600,
+        "conclusion": "every block-form graph has unique repeated class A\\A0 of size 2; no graph has two distinct block forms; hence a tripartite extension with all C-degrees 3 is impossible",
+        "degree": 3,
+        "expected_block_form_count_C5_3_sq_times_3_fact": 600,
+        "graphs_with_multiple_block_forms": 0,
+        "part_size": 5,
+        "total_3_regular_bipartite_graphs_5x5": 2040,
+        "total_block_forms": 600
+      },
+      "name": "odd_equality_graph_obstruction_k3",
+      "ok": true
+    },
+    {
+      "details": {
+        "conditional_flags": {
+          "no_omega_gt_2_claim": true,
+          "note": "Only omega>=2 (trivial / from Q~<=R~) and the upper bound omega<=2371552/1000000 are used. Strictness r^2<r^omega is equivalent to omega>2 and remains open here.",
+          "omega_gt_2_proved": false,
+          "strict_Rtilde_gt_Qtilde_iff_omega_gt_2": true
+        },
+        "exact_integer_comparisons": {
+          "2^12=4096 < 7^5=16807 (so 2^(12/5)<7)": true,
+          "2^24=16777216 < 32^5=33554432 (so 4^(12/5)<32)": true,
+          "2^24=16777216 < 49^5=282475249 (so 4^(12/5)<49)": true,
+          "3^12=531441 < 14^5=537824 (so 3^(12/5)<14)": true
+        },
+        "general_statements": {
+          "Delta_M_r": "[r^2, r^omega] conditional on VZ26 interval theorem",
+          "Q_tilde_M_2k_via_homogeneity": "4^k = (2^k)^2",
+          "Q_tilde_M_r": "r^2 (WZ25 Theorem 4.22 / Strassen)",
+          "R_tilde_M_2k_via_homogeneity": "2^(k*omega)",
+          "R_tilde_M_r": "r^omega (standard definition; r=2 primary, powers of two from homogeneity)",
+          "single_copy_border_asymptotic_strict_gaps": [
+            "Q(M_2)=2 < Qbar(M_2)=3 < Q~(M_2)=4",
+            "Q(M_3)=6 < Qbar(M_3)=7 < Q~(M_3)=9",
+            "Q(M_4)=9 < Qbar(M_4)=12 < Q~(M_4)=16",
+            "Q(M_5)<=14 < Qbar(M_5)=19 < Q~(M_5)=25"
+          ]
+        },
+        "omega_upper_input": "2371552/1000000",
+        "omega_upper_input_equals_simplified": true,
+        "omega_upper_lt_12_5": true,
+        "omega_upper_lt_3": true,
+        "omega_upper_simplified": "74111/31250",
+        "power_bounds": {
+          "M2": {
+            "Delta": "[4, 2^omega]",
+            "Q_tilde": 4,
+            "R_tilde": "2^omega",
+            "Rtilde_lt_7": true,
+            "lower_le_Rtilde": "4 <= 2^omega",
+            "strict_gap_iff": "omega > 2"
+          },
+          "M3": {
+            "Q_tilde": 9,
+            "R_tilde": "3^omega",
+            "R_upper_naive": 27,
+            "Rtilde_lt_14": true,
+            "lower_le_Rtilde": "9 <= 3^omega"
+          },
+          "M4": {
+            "Delta": "[16, 4^omega]",
+            "Q_tilde": 16,
+            "R_tilde": "4^omega",
+            "R_upper_exact_certificate": 49,
+            "Rtilde_lt_32": true,
+            "Rtilde_lt_49": true,
+            "lower_le_Rtilde": "16 <= 4^omega"
+          }
+        }
+      },
+      "name": "asymptotic_omega_exact_arithmetic",
+      "ok": true
+    },
+    {
+      "details": {
+        "conditional_dependency_count": 7,
+        "honest_negative_count": 7,
+        "no_priority_claim": true,
+        "open_count": 8
+      },
+      "name": "open_ledger_and_honest_negatives",
+      "ok": true
+    },
+    {
+      "details": {
+        "failed_fetches_recorded": 1,
+        "fetch_response_ids": [
+          "my0ye6wa7x8hqw",
+          "my0yefn5mnz3je",
+          "my0yku4vqcl394",
+          "my0ykx4w14y497",
+          "my0ykz3foznb80",
+          "my0yl1exv0hxxx",
+          "my0yl1p6xirmn9",
+          "my0ylksrmfq3ei",
+          "my0yllrgu15nc2",
+          "my0ylkpjg5k8uv"
+        ],
+        "primary_keys": [
+          "HEXAGON2612",
+          "KMZ20",
+          "WZ25",
+          "VZ26",
+          "CVZ23",
+          "LANDSBERG06",
+          "STRASSEN69_87",
+          "VVWXZ24",
+          "CLVW20",
+          "ALMAN_LI26"
+        ],
+        "startup_web_search_response_id": "my0ydngz2w0r0n"
+      },
+      "name": "sources_and_startup_provenance",
+      "ok": true
+    },
+    {
+      "details": {
+        "check_count": 12,
+        "checks_passed": 12
+      },
+      "name": "summary_consistency",
+      "ok": true
+    }
+  ],
+  "command": "python3 -m experiments.round18_mm_rank_sandwich.run_all",
+  "coordinate_box_exhaustion": {
+    "group_clean_box_max_m2": 2,
+    "group_clean_box_max_m3": 2,
+    "group_m3_box_example": {
+      "A": [
+        0,
+        1
+      ],
+      "B": [
+        0,
+        2
+      ],
+      "C": [
+        0,
+        3
+      ],
+      "r": 2,
+      "triples": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ]
+    },
+    "negative_finding": "no clean coordinate box of size 13 exists for M_5 (exhaustive maximum 12); T(G_3) clean coordinate boxes max out at 2 despite a rational non-coordinate <4>_4 restriction",
+    "square_maxima": {
+      "2": 2,
+      "3": 6,
+      "4": 9,
+      "5": 12
+    },
+    "square_r5_certified": true,
+    "square_r5_patterns": [
+      [
+        -1,
+        0,
+        1,
+        2,
+        3
+      ],
+      [
+        0,
+        -1,
+        -1,
+        -1,
+        4
+      ],
+      [
+        1,
+        -1,
+        -1,
+        4,
+        -1
+      ],
+      [
+        2,
+        -1,
+        4,
+        -1,
+        -1
+      ],
+      [
+        3,
+        4,
+        -1,
+        -1,
+        -1
+      ]
+    ],
+    "square_r5_triples": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        2,
+        1
+      ],
+      [
+        0,
+        3,
+        2
+      ],
+      [
+        0,
+        4,
+        3
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        4,
+        4
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        3,
+        4
+      ],
+      [
+        3,
+        0,
+        2
+      ],
+      [
+        3,
+        2,
+        4
+      ],
+      [
+        4,
+        0,
+        3
+      ],
+      [
+        4,
+        1,
+        4
+      ]
+    ]
+  },
+  "lane": "round18_mm_rank_sandwich",
+  "open_ledger": {
+    "conditional_dependencies": [
+      "Q~(M_2)=4: WZ25 Theorem 4.22 (Strassen 1987) and CVZ/VC17 graph-tensor route.",
+      "R~(M_2)=2^omega: VZ26 introduction citing Strassen [Str88,(1.3)].",
+      "Delta(M_2)=[4,2^omega]: VZ26 Theorem 1.1 interval theorem plus Strassen facts.",
+      "Qbar(M_{b,a,c})=GR(M_{b,a,c})=KMZ formula: KMZ20 Theorems 2/3 over C.",
+      "R(M_2)=Rbar(M_2)=7: Landsberg title theorem plus own exact Strassen 7-term certificate; rank lower via Landsberg Theorem 4.1.",
+      "Strictness of r^2<r^omega: conditional on omega>2 (open).",
+      "T(G_3) lower bound 4: exact rational certificate reproduced from committed round18_coherent_construction text; conditional exact value 4 is not promoted."
+    ],
+    "honest_negatives": [
+      "No proof of omega>2; all strict asymptotic gaps r^2<r^omega are recorded conditionally on omega>2.",
+      "No non-coordinate restriction of size 13 for M_5 was constructed; exhaustive coordinate-box search proves only that coordinate boxes max out at 12.",
+      "No exact value for Q(M_5) (only 12<=Q<=14); no exact values for the three [7,8] rectangular windows.",
+      "The equality-exclusion proof for odd r>=5 audits and re-derives the argument of an unrefereed AI-generated note; the generic-basis lemma over F(T) is a standard Zariski-density argument not machine-formalized.",
+      "The border subrank/geometric-rank equality Qbar(M)=GR(M)=ceil(3r^2/4) is a complex/algebraically closed statement; over Q the lane only records Q(M)<=Qbar_Q(M)<=ceil(3r^2/4).",
+      "No new spectral point separating a matched complete-bipartite-spectrum pair is constructed.",
+      "T(G_3) has clean coordinate-box maximum 2 while a rational (non-coordinate) restriction of size 4 exists; coordinate-box maxima are basis dependent and are not GL invariants."
+    ],
+    "no_priority_claim": true,
+    "open": [
+      "Exact Q(M_5) in [12,14]; exact Q(M_7) in [18,27]; exact Q(M_8) in [21,35].",
+      "Whether the remaining three rectangular windows [7,8] for the cyclic permutations of (3,4,4) are exact 7 or 8.",
+      "Exact Q(M_r) for all r>=5 and the equality classification of the quadratic bound (lane proves strictness for even r and odd r>=5; odd r=3 attains equality).",
+      "Asymptotic strictness r^2 = Q~(M_r) < R~(M_r) = r^omega for the matrix multiplication tensors (equivalent to omega > 2; no proof claimed here).",
+      "Exact Q(T(G_3)) in [4,7]; the conditional sibling bound Q=4 relies on the unproved Theorem 2 of round18_coherent_construction.",
+      "Exact Qbar(M_r) over Q (over C Qbar(M_r)=ceil(3r^2/4) by KMZ20).",
+      "Exact tensor rank R(M_3) (lane gives [17,27] using cited Landsberg and naive upper) and exact R(M_r) for r>=3.",
+      "Exact Q~(M_3), R~(M_3) beyond the cited standard identities Q~(M_3)=9 and R~(M_3)=3^omega."
+    ],
+    "status_labels": [
+      "proved",
+      "independently reproduced",
+      "conjectural/open",
+      "refuted"
+    ]
+  },
+  "owner": "round18-mm-rank-sandwich",
+  "parameters": {
+    "caps": {
+      "graph_enumeration_5x5_3regular": 2040,
+      "group_clean_box_m_values": [
+        2,
+        3
+      ],
+      "max_coordinate_matching_formats": "all b,a,c in {1,2,3,4} plus r=5 square",
+      "max_exact_rank_matrix_dimension": 64,
+      "max_patterns_square_r5": 1545,
+      "note": "All computations are bounded exact integer/Fraction algebra. Finite checks certify finite facts only and are not promoted to asymptotic theorems.",
+      "rectangular_dims_each_1_to_4": 64,
+      "square_bounds_r_values": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        16,
+        32,
+        64
+      ],
+      "t_g3_local_dimension": 8
+    },
+    "exact_arithmetic": "Python integers and fractions.Fraction; exact GF(2) bit labels; rational certificates; no floats, no RNG, no clock, no sibling imports",
+    "field": "Q for all finite tensor, rank, box, graph and table certificates; asymptotic statements over C via cited theorems; border subrank/GR formula over an algebraically closed field (C)",
+    "no_floating_point": true,
+    "no_randomness": true,
+    "no_sibling_imports": true
+  },
+  "prefix": "R18MMR-",
+  "rank_sandwiches": {
+    "general_identities": {
+      "M2_exact_rank": "R(M_2)=Rbar(M_2)=7 (own 7-term upper + Landsberg)",
+      "M3_upper_naive": 27,
+      "M4_explicit_upper_49": {
+        "equal_to_M4": true,
+        "support": 64,
+        "term_count": 49
+      },
+      "M4_upper_explicit": 49,
+      "R_upper_support": "a*b*c",
+      "Rbar_lower_max_flattening": "max(a*b, a*c, b*c)",
+      "elementary_R_lower_M_r": "r^2+1 for r>=2 (slice space has no rank-one element)",
+      "flattening_ranks_M_bac": "[b*a, a*c, c*b] by exact support-per-row check",
+      "landsberg_lower_simple_algebra": "2 r^2 - 1 for M_r(C) (Theorem 4.1)",
+      "min_dim_one_family_exact_R": "R=Rbar=R~=a*b*c",
+      "min_dim_one_rows": [
+        {
+          "Q_exact": 1,
+          "Q_tilde": 1,
+          "Qbar_equals_Q": true,
+          "R_equals_border_R_equals_R_tilde": 1,
+          "coordinate_lower": 1,
+          "dims": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "Q_exact": 1,
+          "Q_tilde": 1,
+          "Qbar_equals_Q": true,
+          "R_equals_border_R_equals_R_tilde": 2,
+          "coordinate_lower": 1,
+          "dims": [
+            1,
+            1,
+            2
+          ]
+        },
+        {
+          "Q_exact": 1,
+          "Q_tilde": 1,
+          "Qbar_equals_Q": true,
+          "R_equals_border_R_equals_R_tilde": 3,
+          "coordinate_lower": 1,
+          "dims": [
+            1,
+            1,
+            3
+          ]
+        },
+        {
+          "Q_exact": 1,
+          "Q_tilde": 1,
+          "Qbar_equals_Q": true,
+          "R_equals_border_R_equals_R_tilde": 4,
+          "coordinate_lower": 1,
+          "dims": [
+            1,
+            1,
+            4
+          ]
+        },
+        {
+          "Q_exact": 1,
+          "Q_tilde": 1,
+          "Qbar_equals_Q": true,
+          "R_equals_border_R_equals_R_tilde": 2,
+          "coordinate_lower": 1,
+          "dims": [
+            1,
+            2,
+            1
+          ]
+        },
+        {
+          "Q_exact": 2,
+          "Q_tilde": 2,
+          "Qbar_equals_Q": true,
+          "R_equals_border_R_equals_R_tilde": 4,
+          "coordinate_lower": 2,
+          "dims": [
+            1,
+            2,
+            2
+          ]
+        },
+        {
+          "Q_exact": 2,
+          "Q_tilde": 2,
+          "Qbar_equals_Q": true,
+          "R_equals_border_R_equals_R_tilde": 6,
+          "coordinate_lower": 2,
+          "dims": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "Q_exact": 2,
+          "Q_tilde": 2,
+          "Qbar_equals_Q": true,
+          "R_equals_border_R_equals_R_tilde": 8,
+          "coordinate_lower": 2,
+          "dims": [
+            1,
+            2,
+            4
+          ]
+        },
+        {
+          "Q_exact": 1,
+          "Q_tilde": 1,
+          "Qbar_equals_Q": true,
+          "R_equals_border_R_equals_R_tilde": 3,
+          "coordinate_lower": 1,
+          "dims": [
+            1,
+            3,
+            1
+          ]
+        },
+        {
+          "Q_exact": 2,
+          "Q_tilde": 2,
+          "Qbar_equals_Q": true,
+          "R_equals_border_R_equals_R_tilde": 6,
+          "coordinate_lower": 2,
+          "dims": [
+            1,
+            3,
+            2
+          ]
+        },
+        {
+          "Q_exact": 3,
+          "Q_tilde": 3,
+          "Qbar_equals_Q": true,
+          "R_equals_border_R_equals_R_tilde": 9,
+          "coordinate_lower": 3,
+          "dims": [
+            1,
+            3,
+            3
+          ]
+        },
+        {
+          "Q_exact": 3,
+          "Q_tilde": 3,
+          "Qbar_equals_Q": true,
+          "R_equals_border_R_equals_R_tilde": 12,
+          "coordinate_lower": 3,
+          "dims": [
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "Q_exact": 1,
+          "Q_tilde": 1,
+          "Qbar_equals_Q": true,
+          "R_equals_border_R_equals_R_tilde": 4,
+          "coordinate_lower": 1,
+          "dims": [
+            1,
+            4,
+            1
+          ]
+        },
+        {
+          "Q_exact": 2,
+          "Q_tilde": 2,
+          "Qbar_equals_Q": true,
+          "R_equals_border_R_equals_R_tilde": 8,
+          "coordinate_lower": 2,
+          "dims": [
+            1,
+            4,
+            2
+          ]
+        },
+        {
+          "Q_exact": 3,
+          "Q_tilde": 3,
+          "Qbar_equals_Q": true,
+          "R_equals_border_R_equals_R_tilde": 12,
+          "coordinate_lower": 3,
+          "dims": [
+            1,
+            4,
+            3
+          ]
+        },
+        {
+          "Q_exact": 4,
+          "Q_tilde": 4,
+          "Qbar_equals_Q": true,
+          "R_equals_border_R_equals_R_tilde": 16,
+          "coordinate_lower": 4,
+          "dims": [
+            1,
+            4,
+            4
+          ]
+        },
+        {
+          "Q_exact": 1,
+          "Q_tilde": 1,
+          "Qbar_equals_Q": true,
+          "R_equals_border_R_equals_R_tilde": 2,
+          "coordinate_lower": 1,
+          "dims": [
+            2,
+            1,
+            1
+          ]
+        },
+        {
+          "Q_exact": 2,
+          "Q_tilde": 2,
+          "Qbar_equals_Q": true,
+          "R_equals_border_R_equals_R_tilde": 4,
+          "coordinate_lower": 2,
+          "dims": [
+            2,
+            1,
+            2
+          ]
+        },
+        {
+          "Q_exact": 2,
+          "Q_tilde": 2,
+          "Qbar_equals_Q": true,
+          "R_equals_border_R_equals_R_tilde": 6,
+          "coordinate_lower": 2,
+          "dims": [
+            2,
+            1,
+            3
+          ]
+        },
+        {
+          "Q_exact": 2,
+          "Q_tilde": 2,
+          "Qbar_equals_Q": true,
+          "R_equals_border_R_equals_R_tilde": 8,
+          "coordinate_lower": 2,
+          "dims": [
+            2,
+            1,
+            4
+          ]
+        },
+        {
+          "Q_exact": 2,
+          "Q_tilde": 2,
+          "Qbar_equals_Q": true,
+          "R_equals_border_R_equals_R_tilde": 4,
+          "coordinate_lower": 2,
+          "dims": [
+            2,
+            2,
+            1
+          ]
+        },
+        {
+          "Q_exact": 2,
+          "Q_tilde": 2,
+          "Qbar_equals_Q": true,
+          "R_equals_border_R_equals_R_tilde": 6,
+          "coordinate_lower": 2,
+          "dims": [
+            2,
+            3,
+            1
+          ]
+        },
+        {
+          "Q_exact": 2,
+          "Q_tilde": 2,
+          "Qbar_equals_Q": true,
+          "R_equals_border_R_equals_R_tilde": 8,
+          "coordinate_lower": 2,
+          "dims": [
+            2,
+            4,
+            1
+          ]
+        },
+        {
+          "Q_exact": 1,
+          "Q_tilde": 1,
+          "Qbar_equals_Q": true,
+          "R_equals_border_R_equals_R_tilde": 3,
+          "coordinate_lower": 1,
+          "dims": [
+            3,
+            1,
+            1
+          ]
+        },
+        {
+          "Q_exact": 2,
+          "Q_tilde": 2,
+          "Qbar_equals_Q": true,
+          "R_equals_border_R_equals_R_tilde": 6,
+          "coordinate_lower": 2,
+          "dims": [
+            3,
+            1,
+            2
+          ]
+        },
+        {
+          "Q_exact": 3,
+          "Q_tilde": 3,
+          "Qbar_equals_Q": true,
+          "R_equals_border_R_equals_R_tilde": 9,
+          "coordinate_lower": 3,
+          "dims": [
+            3,
+            1,
+            3
+          ]
+        },
+        {
+          "Q_exact": 3,
+          "Q_tilde": 3,
+          "Qbar_equals_Q": true,
+          "R_equals_border_R_equals_R_tilde": 12,
+          "coordinate_lower": 3,
+          "dims": [
+            3,
+            1,
+            4
+          ]
+        },
+        {
+          "Q_exact": 2,
+          "Q_tilde": 2,
+          "Qbar_equals_Q": true,
+          "R_equals_border_R_equals_R_tilde": 6,
+          "coordinate_lower": 2,
+          "dims": [
+            3,
+            2,
+            1
+          ]
+        },
+        {
+          "Q_exact": 3,
+          "Q_tilde": 3,
+          "Qbar_equals_Q": true,
+          "R_equals_border_R_equals_R_tilde": 9,
+          "coordinate_lower": 3,
+          "dims": [
+            3,
+            3,
+            1
+          ]
+        },
+        {
+          "Q_exact": 3,
+          "Q_tilde": 3,
+          "Qbar_equals_Q": true,
+          "R_equals_border_R_equals_R_tilde": 12,
+          "coordinate_lower": 3,
+          "dims": [
+            3,
+            4,
+            1
+          ]
+        },
+        {
+          "Q_exact": 1,
+          "Q_tilde": 1,
+          "Qbar_equals_Q": true,
+          "R_equals_border_R_equals_R_tilde": 4,
+          "coordinate_lower": 1,
+          "dims": [
+            4,
+            1,
+            1
+          ]
+        },
+        {
+          "Q_exact": 2,
+          "Q_tilde": 2,
+          "Qbar_equals_Q": true,
+          "R_equals_border_R_equals_R_tilde": 8,
+          "coordinate_lower": 2,
+          "dims": [
+            4,
+            1,
+            2
+          ]
+        },
+        {
+          "Q_exact": 3,
+          "Q_tilde": 3,
+          "Qbar_equals_Q": true,
+          "R_equals_border_R_equals_R_tilde": 12,
+          "coordinate_lower": 3,
+          "dims": [
+            4,
+            1,
+            3
+          ]
+        },
+        {
+          "Q_exact": 4,
+          "Q_tilde": 4,
+          "Qbar_equals_Q": true,
+          "R_equals_border_R_equals_R_tilde": 16,
+          "coordinate_lower": 4,
+          "dims": [
+            4,
+            1,
+            4
+          ]
+        },
+        {
+          "Q_exact": 2,
+          "Q_tilde": 2,
+          "Qbar_equals_Q": true,
+          "R_equals_border_R_equals_R_tilde": 8,
+          "coordinate_lower": 2,
+          "dims": [
+            4,
+            2,
+            1
+          ]
+        },
+        {
+          "Q_exact": 3,
+          "Q_tilde": 3,
+          "Qbar_equals_Q": true,
+          "R_equals_border_R_equals_R_tilde": 12,
+          "coordinate_lower": 3,
+          "dims": [
+            4,
+            3,
+            1
+          ]
+        },
+        {
+          "Q_exact": 4,
+          "Q_tilde": 4,
+          "Qbar_equals_Q": true,
+          "R_equals_border_R_equals_R_tilde": 16,
+          "coordinate_lower": 4,
+          "dims": [
+            4,
+            4,
+            1
+          ]
+        }
+      ]
+    },
+    "square_rank_rows": [
+      {
+        "border_rank_between": [
+          4,
+          7
+        ],
+        "elementary_slice_lower": 5,
+        "explicit_upper": 7,
+        "landsberg_simple_algebra_lower": 7,
+        "max_flattening_lower": 4,
+        "naive_upper_certificate": {
+          "equals_tensor": true,
+          "r": 2,
+          "terms": 8
+        },
+        "r": 2,
+        "support_upper": 8
+      },
+      {
+        "border_rank_between": [
+          9,
+          27
+        ],
+        "elementary_slice_lower": 10,
+        "explicit_upper": 27,
+        "landsberg_simple_algebra_lower": 17,
+        "max_flattening_lower": 9,
+        "naive_upper_certificate": {
+          "equals_tensor": true,
+          "r": 3,
+          "terms": 27
+        },
+        "r": 3,
+        "support_upper": 27
+      },
+      {
+        "border_rank_between": [
+          16,
+          49
+        ],
+        "elementary_slice_lower": 17,
+        "explicit_upper": 49,
+        "landsberg_simple_algebra_lower": 31,
+        "max_flattening_lower": 16,
+        "naive_upper_certificate": {
+          "equals_tensor": true,
+          "r": 4,
+          "terms": 64
+        },
+        "r": 4,
+        "support_upper": 64
+      },
+      {
+        "border_rank_between": [
+          25,
+          125
+        ],
+        "elementary_slice_lower": 26,
+        "explicit_upper": 125,
+        "landsberg_simple_algebra_lower": 49,
+        "max_flattening_lower": 25,
+        "naive_upper_certificate": {
+          "equals_tensor": true,
+          "r": 5,
+          "terms": 125
+        },
+        "r": 5,
+        "support_upper": 125
+      },
+      {
+        "border_rank_between": [
+          36,
+          216
+        ],
+        "elementary_slice_lower": 37,
+        "explicit_upper": 216,
+        "landsberg_simple_algebra_lower": 71,
+        "max_flattening_lower": 36,
+        "naive_upper_certificate": {
+          "note": "naive r^3 terms; not separately expanded",
+          "terms": 216
+        },
+        "r": 6,
+        "support_upper": 216
+      },
+      {
+        "border_rank_between": [
+          49,
+          343
+        ],
+        "elementary_slice_lower": 50,
+        "explicit_upper": 343,
+        "landsberg_simple_algebra_lower": 97,
+        "max_flattening_lower": 49,
+        "naive_upper_certificate": {
+          "note": "naive r^3 terms; not separately expanded",
+          "terms": 343
+        },
+        "r": 7,
+        "support_upper": 343
+      },
+      {
+        "border_rank_between": [
+          64,
+          512
+        ],
+        "elementary_slice_lower": 65,
+        "explicit_upper": 512,
+        "landsberg_simple_algebra_lower": 127,
+        "max_flattening_lower": 64,
+        "naive_upper_certificate": {
+          "note": "naive r^3 terms; not separately expanded",
+          "terms": 512
+        },
+        "r": 8,
+        "support_upper": 512
+      },
+      {
+        "border_rank_between": [
+          81,
+          729
+        ],
+        "elementary_slice_lower": 82,
+        "explicit_upper": 729,
+        "landsberg_simple_algebra_lower": 161,
+        "max_flattening_lower": 81,
+        "naive_upper_certificate": {
+          "note": "naive r^3 terms; not separately expanded",
+          "terms": 729
+        },
+        "r": 9,
+        "support_upper": 729
+      },
+      {
+        "border_rank_between": [
+          256,
+          4096
+        ],
+        "elementary_slice_lower": 257,
+        "explicit_upper": 4096,
+        "landsberg_simple_algebra_lower": 511,
+        "max_flattening_lower": 256,
+        "naive_upper_certificate": {
+          "note": "naive r^3 terms; not separately expanded",
+          "terms": 4096
+        },
+        "r": 16,
+        "support_upper": 4096
+      },
+      {
+        "border_rank_between": [
+          1024,
+          32768
+        ],
+        "elementary_slice_lower": 1025,
+        "explicit_upper": 32768,
+        "landsberg_simple_algebra_lower": 2047,
+        "max_flattening_lower": 1024,
+        "naive_upper_certificate": {
+          "note": "naive r^3 terms; not separately expanded",
+          "terms": 32768
+        },
+        "r": 32,
+        "support_upper": 32768
+      },
+      {
+        "border_rank_between": [
+          4096,
+          262144
+        ],
+        "elementary_slice_lower": 4097,
+        "explicit_upper": 262144,
+        "landsberg_simple_algebra_lower": 8191,
+        "max_flattening_lower": 4096,
+        "naive_upper_certificate": {
+          "note": "naive r^3 terms; not separately expanded",
+          "terms": 262144
+        },
+        "r": 64,
+        "support_upper": 262144
+      }
+    ],
+    "strassen_7_term": {
+      "equal_to_M2": true,
+      "support": 8,
+      "terms": 7
+    }
+  },
+  "round": 18,
+  "sources": {
+    "committed_siblings_read_as_text_only": [
+      "round18_mm_connection/notes.md",
+      "round18_mm_audit/notes.md",
+      "round18_coherent_algebra/notes.md",
+      "round18_coherent_obstruction/notes.md",
+      "round18_q2_audit/notes.md",
+      "round18_coherent_construction/notes.md",
+      "round18_heterodox3/notes.md"
+    ],
+    "failed_fetches": [
+      "https://hexagonmath.org/pdf/2612.04515v1 (DNS EAI_AGAIN); succeeded via https://r.jina.ai/https://hexagonmath.org/pdf/2612.04515v1"
+    ],
+    "fetch_response_ids": [
+      "my0ye6wa7x8hqw",
+      "my0yefn5mnz3je",
+      "my0yku4vqcl394",
+      "my0ykx4w14y497",
+      "my0ykz3foznb80",
+      "my0yl1exv0hxxx",
+      "my0yl1p6xirmn9",
+      "my0ylksrmfq3ei",
+      "my0yllrgu15nc2",
+      "my0ylkpjg5k8uv"
+    ],
+    "primary": [
+      {
+        "access": "direct hexagonmath.org fetch failed DNS EAI_AGAIN; page and PDF text fetched via https://r.jina.ai/",
+        "authors": "George Vengrovski (AI-generated work)",
+        "caveat": "unrefereed AI-generated note with no separate human verification reported; lane notes independently audit/re-derive the equality argument and verify the k=3 graph step finitely; no priority claim",
+        "key": "HEXAGON2612",
+        "pdf_url": "https://hexagonmath.org/pdf/2612.04515v1",
+        "response_ids": [
+          "my0ye6wa7x8hqw",
+          "my0yefn5mnz3je"
+        ],
+        "theorems": "Theorem 1: Q(b,a,c) <= (a+1)bc/(b+c), cyclic rotations, Q_r <= r(r+1)/2; Theorem 2: equality iff r in {1,3}; Sections 2-6: Lemma 3 recovery times, Eq (2), Lemma 4 rank-one generators, Lemma 5, Lemma 6, Proposition 7, Lemma 8 triangles, graph obstruction",
+        "title": "A quadratic bound for the exact subrank of matrix multiplication",
+        "url": "https://hexagonmath.org/2612.04515v1",
+        "version": "hexagon:2612.04515v1, Version 1, 20 Dec 2026, 7 pages"
+      },
+      {
+        "authors": "Swastik Kopparty, Guy Moshkovitz, Jeroen Zuiddam",
+        "caveat": "border subrank/geometric rank theorem stated over algebraically closed field (complex in lane); over Q only upper bound and Q<=Qbar are used",
+        "html_url": "https://ar5iv.labs.arxiv.org/html/2002.09472",
+        "key": "KMZ20",
+        "response_ids": [
+          "my0ykx4w14y497"
+        ],
+        "theorems": "Theorem 1 / body Theorem 4.1: Q(T)<=GR(T)<=SR(T); Theorem 2 / body Theorem 5.1: Qbar(T)<=GR(T); Theorem 3 / body Theorem 6.1: Qbar(<e,h,l>)=GR(<e,h,l>) formula and square value ceil(3m^2/4); Remark 6.4; introduction records prior CLVW bound Q(<m,m,m>)<=m^2-m",
+        "title": "Geometric Rank of Tensors and Subrank of Matrix Multiplication",
+        "url": "https://arxiv.org/abs/2002.09472",
+        "version": "arXiv:2002.09472v3 (26 Apr 2023), Discrete Analysis 2023:1, DOI 10.19086/da.73322; CCC 2020 LIPIcs 169 Article 35, DOI 10.4230/LIPIcs.CCC.2020.35"
+      },
+      {
+        "authors": "Avi Wigderson, Jeroen Zuiddam",
+        "caveat": "used for Q~(MM_m)=m^2; R~(MM_2)=2^omega cited via VZ26",
+        "key": "WZ25",
+        "response_ids": [
+          "my0yku4vqcl394"
+        ],
+        "theorems": "Definition 2.9 (asymptotic subrank Q~); Definition 3.20 (asymptotic spectrum); Theorem 4.22 (Strassen [Str87]): Q~(MM_m)=m^2 for every m, in particular Q~(MM_2)=4",
+        "title": "Asymptotic Spectra: Theory, Applications and Extensions",
+        "url": "https://www.math.ias.edu/~avi/PUBLICATIONS/Wigderson_Zuiddam_Final_2025.pdf",
+        "version": "author final PDF 2025, Bull. Amer. Math. Soc., DOI 10.1090/bull/1880"
+      },
+      {
+        "authors": "Jeroen Zuiddam",
+        "caveat": "unrefereed 2026 preprint; used for interval context only",
+        "html_url": "https://ar5iv.labs.arxiv.org/html/2611.34664",
+        "key": "VZ26",
+        "response_ids": [
+          "my0yl1exv0hxxx"
+        ],
+        "theorems": "Theorem 1.1 (= Theorem 3.1): asymptotic spectrum of complex k-tensors contractible/path-connected, values at fixed tensor form closed interval [Q~(s),R~(s)]; Corollary 1.2; introduction records Strassen [Str88,(1.3)] 2^omega=R~(<2,2,2>) and [Str88, Corollaries 6.7 and 6.8] interval [4,2^omega]",
+        "title": "The asymptotic spectrum of tensors is connected",
+        "url": "https://arxiv.org/abs/2611.34664",
+        "version": "arXiv:2611.34664v1 (2 Nov 2026)"
+      },
+      {
+        "authors": "Matthias Christandl, Peter Vrana, Jeroen Zuiddam",
+        "caveat": "standard definitions and spectral duality",
+        "html_url": "https://ar5iv.labs.arxiv.org/html/1709.07851",
+        "key": "CVZ23",
+        "response_ids": [
+          "my0ykz3foznb80"
+        ],
+        "theorems": "Section 1.1 (restriction, unit tensor, Q, Q~, R~); Theorem 1.1 spectral theorem; Example 1.4 gauge points; Proposition 1.6 Q~(a)=min_xi xi(a), R~(a)=max_xi xi(a)",
+        "title": "Universal points in the asymptotic spectrum of tensors",
+        "url": "https://arxiv.org/abs/1709.07851",
+        "version": "arXiv:1709.07851v3 (26 May 2018), J. Amer. Math. Soc. 36(1) (2023) 31-79, DOI 10.1090/jams/996"
+      },
+      {
+        "authors": "Joseph M. Landsberg",
+        "caveat": "complex setting for the title theorem; Theorem 4.1 algebraic",
+        "html_url": "https://ar5iv.labs.arxiv.org/html/math/0407224",
+        "key": "LANDSBERG06",
+        "response_ids": [
+          "my0yllrgu15nc2"
+        ],
+        "theorems": "title theorem: M_Mult not in sigma_6(Seg(P^3 x P^3 x P^3)), border rank 7; Theorem 4.1: for a simple k-algebra A, rank of multiplication operator M_A >= 2 dim A - 1",
+        "title": "The border rank of the multiplication of 2 x 2 matrices is seven",
+        "url": "https://arxiv.org/abs/math/0407224v3",
+        "version": "arXiv:math/0407224v3 (5 Apr 2006), J. Amer. Math. Soc. 19(2) (2006) 447-459"
+      },
+      {
+        "authors": "Volker Strassen",
+        "caveat": "1987 original text not fetched; quoted via fetched WZ25/VZ26",
+        "key": "STRASSEN69_87",
+        "response_ids": [
+          "my0yku4vqcl394",
+          "my0yl1exv0hxxx"
+        ],
+        "theorems": "1969: 7-term decomposition of M_2 (rebuilt and exact-verified in this lane); 1987: Q~(MM_m)=m^2 and 2^omega=R~(<2,2,2>), quoted through WZ25 and VZ26",
+        "title": "Gaussian elimination is not optimal (1969); Relative bilinear complexity and matrix multiplication (1987)",
+        "url": "https://doi.org/10.1007/BF02165411",
+        "version": "Numer. Math. 13 (1969) 354-356, DOI 10.1007/BF02165411; J. Reine Angew. Math. 375-376 (1987) 406-443, DOI 10.1515/crll.1987.375-376.406"
+      },
+      {
+        "authors": "Virginia Vassilevska Williams, Yinzhan Xu, Zixuan Xu, Renfei Zhou",
+        "caveat": "later reported bounds (VZ26 reports 2026 omega<=9/4 [Ope26]; Alman-Li arXiv:2605.21738v2 states current omega<2.371339) are recorded as context only; exact arithmetic uses 2.371552",
+        "key": "VVWXZ24",
+        "response_ids": [
+          "my0ylksrmfq3ei"
+        ],
+        "theorems": "abstract: omega <= 2.371552; alpha >= 0.321334",
+        "title": "New Bounds for Matrix Multiplication: from Alpha to Omega",
+        "url": "https://arxiv.org/abs/2307.07970",
+        "version": "arXiv:2307.07970v2 (4 Nov 2023), SODA 2024"
+      },
+      {
+        "authors": "Matthias Christandl, Angelo Lucia, Peter Vrana, Albert H. Werner",
+        "caveat": "full Proposition 15 text not fetched in this lane; the bound m^2-m is cited through fetched KMZ20",
+        "key": "CLVW20",
+        "response_ids": [
+          "my0yl1p6xirmn9"
+        ],
+        "theorems": "Proposition 15 and Eq. (29) (as quoted in KMZ20): Q(<m,m,m>) <= m^2 - m for r>=2",
+        "title": "Tensor network representations from the geometry of entangled states",
+        "url": "https://arxiv.org/abs/1809.08185",
+        "version": "arXiv:1809.08185v3, SciPost Phys. 9, 042 (2020), DOI 10.21468/SciPostPhys.9.3.042"
+      },
+      {
+        "authors": "Baitian Li (arXiv listing author; committed sibling text cites Alman-Li)",
+        "caveat": "unrefereed 2026 preprint; context only, not used for bounds",
+        "key": "ALMAN_LI26",
+        "response_ids": [
+          "my0ylkpjg5k8uv"
+        ],
+        "theorems": "abstract context only: R~(cw_2)<3.931",
+        "title": "Asymptotic Rank Speedup Theorems, Revisited",
+        "url": "https://arxiv.org/abs/2605.21738",
+        "version": "arXiv:2605.21738v2 (23 Sep 2026), CCC 2026"
+      }
+    ],
+    "search_engine": "web_search + fetch_content (Exa/OpenAI providers)",
+    "startup_web_search_response_id": "my0ydngz2w0r0n"
+  },
+  "structural_identities": {
+    "elementary_slice_rank_lower": {
+      "2": {
+        "r": 2,
+        "rank_lower_bound": 5,
+        "slice_rank_multiples_of_r": true,
+        "slice_space_dimension": 4,
+        "valid": true
+      },
+      "3": {
+        "r": 3,
+        "rank_lower_bound": 10,
+        "slice_rank_multiples_of_r": true,
+        "slice_space_dimension": 9,
+        "valid": true
+      },
+      "4": {
+        "r": 4,
+        "rank_lower_bound": 17,
+        "slice_rank_multiples_of_r": true,
+        "slice_space_dimension": 16,
+        "valid": true
+      }
+    },
+    "kronecker": [
+      {
+        "dims_product": [
+          16,
+          16,
+          16
+        ],
+        "dims_target": [
+          16,
+          16,
+          16
+        ],
+        "equal": true,
+        "product_support": 64,
+        "r": 2,
+        "s": 2,
+        "target_support": 64
+      },
+      {
+        "dims_product": [
+          36,
+          36,
+          36
+        ],
+        "dims_target": [
+          36,
+          36,
+          36
+        ],
+        "equal": true,
+        "product_support": 216,
+        "r": 2,
+        "s": 3,
+        "target_support": 216
+      },
+      {
+        "dims_product": [
+          81,
+          81,
+          81
+        ],
+        "dims_target": [
+          81,
+          81,
+          81
+        ],
+        "equal": true,
+        "product_support": 729,
+        "r": 3,
+        "s": 3,
+        "target_support": 729
+      }
+    ],
+    "slice_space": {
+      "2": {
+        "all_basis_slices_rank_r": true,
+        "basis_slice_rank_set": [
+          2
+        ],
+        "no_nonzero_slice_rank_below_r": true,
+        "r": 2,
+        "rank_formula_ok": true,
+        "sample_slice_ranks": [
+          0,
+          4
+        ]
+      },
+      "3": {
+        "all_basis_slices_rank_r": true,
+        "basis_slice_rank_set": [
+          3
+        ],
+        "no_nonzero_slice_rank_below_r": true,
+        "r": 3,
+        "rank_formula_ok": true,
+        "sample_slice_ranks": [
+          0,
+          9
+        ]
+      },
+      "4": {
+        "all_basis_slices_rank_r": true,
+        "basis_slice_rank_set": [
+          4
+        ],
+        "no_nonzero_slice_rank_below_r": true,
+        "r": 4,
+        "rank_formula_ok": true,
+        "sample_slice_ranks": [
+          0,
+          12,
+          16
+        ]
+      }
+    }
+  },
+  "subrank_sandwiches": {
+    "coordinate_box_maxima_square": {
+      "2": {
+        "certified": true,
+        "dims": [
+          2,
+          2,
+          2
+        ],
+        "max_matching": 2,
+        "pattern_count": 6,
+        "patterns": [
+          [
+            0,
+            1
+          ]
+        ],
+        "triples": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1
+          ]
+        ]
+      },
+      "3": {
+        "certified": true,
+        "dims": [
+          3,
+          3,
+          3
+        ],
+        "max_matching": 6,
+        "pattern_count": 33,
+        "patterns": [
+          [
+            -1,
+            0,
+            1
+          ],
+          [
+            0,
+            -1,
+            2
+          ],
+          [
+            1,
+            2,
+            -1
+          ]
+        ],
+        "triples": [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            2,
+            1
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            2,
+            2
+          ],
+          [
+            2,
+            0,
+            1
+          ],
+          [
+            2,
+            1,
+            2
+          ]
+        ]
+      },
+      "4": {
+        "certified": true,
+        "dims": [
+          4,
+          4,
+          4
+        ],
+        "max_matching": 9,
+        "pattern_count": 208,
+        "patterns": [
+          [
+            -1,
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            -1,
+            -1,
+            3
+          ],
+          [
+            1,
+            3,
+            -1,
+            -1
+          ],
+          [
+            2,
+            -1,
+            3,
+            -1
+          ]
+        ],
+        "triples": [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            2,
+            1
+          ],
+          [
+            0,
+            3,
+            2
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            3,
+            3
+          ],
+          [
+            2,
+            0,
+            1
+          ],
+          [
+            2,
+            1,
+            3
+          ],
+          [
+            3,
+            0,
+            2
+          ],
+          [
+            3,
+            2,
+            3
+          ]
+        ]
+      },
+      "5": {
+        "certified": true,
+        "dims": [
+          5,
+          5,
+          5
+        ],
+        "max_matching": 12,
+        "pattern_count": 1545,
+        "patterns": [
+          [
+            -1,
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            0,
+            -1,
+            -1,
+            -1,
+            4
+          ],
+          [
+            1,
+            -1,
+            -1,
+            4,
+            -1
+          ],
+          [
+            2,
+            -1,
+            4,
+            -1,
+            -1
+          ],
+          [
+            3,
+            4,
+            -1,
+            -1,
+            -1
+          ]
+        ],
+        "triples": [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            2,
+            1
+          ],
+          [
+            0,
+            3,
+            2
+          ],
+          [
+            0,
+            4,
+            3
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            4,
+            4
+          ],
+          [
+            2,
+            0,
+            1
+          ],
+          [
+            2,
+            3,
+            4
+          ],
+          [
+            3,
+            0,
+            2
+          ],
+          [
+            3,
+            2,
+            4
+          ],
+          [
+            4,
+            0,
+            3
+          ],
+          [
+            4,
+            1,
+            4
+          ]
+        ]
+      }
+    },
+    "min_dim_one_family": [
+      {
+        "Q_exact": 1,
+        "Q_tilde": 1,
+        "Qbar_equals_Q": true,
+        "R_equals_border_R_equals_R_tilde": 1,
+        "coordinate_lower": 1,
+        "dims": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "Q_exact": 1,
+        "Q_tilde": 1,
+        "Qbar_equals_Q": true,
+        "R_equals_border_R_equals_R_tilde": 2,
+        "coordinate_lower": 1,
+        "dims": [
+          1,
+          1,
+          2
+        ]
+      },
+      {
+        "Q_exact": 1,
+        "Q_tilde": 1,
+        "Qbar_equals_Q": true,
+        "R_equals_border_R_equals_R_tilde": 3,
+        "coordinate_lower": 1,
+        "dims": [
+          1,
+          1,
+          3
+        ]
+      },
+      {
+        "Q_exact": 1,
+        "Q_tilde": 1,
+        "Qbar_equals_Q": true,
+        "R_equals_border_R_equals_R_tilde": 4,
+        "coordinate_lower": 1,
+        "dims": [
+          1,
+          1,
+          4
+        ]
+      },
+      {
+        "Q_exact": 1,
+        "Q_tilde": 1,
+        "Qbar_equals_Q": true,
+        "R_equals_border_R_equals_R_tilde": 2,
+        "coordinate_lower": 1,
+        "dims": [
+          1,
+          2,
+          1
+        ]
+      },
+      {
+        "Q_exact": 2,
+        "Q_tilde": 2,
+        "Qbar_equals_Q": true,
+        "R_equals_border_R_equals_R_tilde": 4,
+        "coordinate_lower": 2,
+        "dims": [
+          1,
+          2,
+          2
+        ]
+      },
+      {
+        "Q_exact": 2,
+        "Q_tilde": 2,
+        "Qbar_equals_Q": true,
+        "R_equals_border_R_equals_R_tilde": 6,
+        "coordinate_lower": 2,
+        "dims": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "Q_exact": 2,
+        "Q_tilde": 2,
+        "Qbar_equals_Q": true,
+        "R_equals_border_R_equals_R_tilde": 8,
+        "coordinate_lower": 2,
+        "dims": [
+          1,
+          2,
+          4
+        ]
+      },
+      {
+        "Q_exact": 1,
+        "Q_tilde": 1,
+        "Qbar_equals_Q": true,
+        "R_equals_border_R_equals_R_tilde": 3,
+        "coordinate_lower": 1,
+        "dims": [
+          1,
+          3,
+          1
+        ]
+      },
+      {
+        "Q_exact": 2,
+        "Q_tilde": 2,
+        "Qbar_equals_Q": true,
+        "R_equals_border_R_equals_R_tilde": 6,
+        "coordinate_lower": 2,
+        "dims": [
+          1,
+          3,
+          2
+        ]
+      },
+      {
+        "Q_exact": 3,
+        "Q_tilde": 3,
+        "Qbar_equals_Q": true,
+        "R_equals_border_R_equals_R_tilde": 9,
+        "coordinate_lower": 3,
+        "dims": [
+          1,
+          3,
+          3
+        ]
+      },
+      {
+        "Q_exact": 3,
+        "Q_tilde": 3,
+        "Qbar_equals_Q": true,
+        "R_equals_border_R_equals_R_tilde": 12,
+        "coordinate_lower": 3,
+        "dims": [
+          1,
+          3,
+          4
+        ]
+      },
+      {
+        "Q_exact": 1,
+        "Q_tilde": 1,
+        "Qbar_equals_Q": true,
+        "R_equals_border_R_equals_R_tilde": 4,
+        "coordinate_lower": 1,
+        "dims": [
+          1,
+          4,
+          1
+        ]
+      },
+      {
+        "Q_exact": 2,
+        "Q_tilde": 2,
+        "Qbar_equals_Q": true,
+        "R_equals_border_R_equals_R_tilde": 8,
+        "coordinate_lower": 2,
+        "dims": [
+          1,
+          4,
+          2
+        ]
+      },
+      {
+        "Q_exact": 3,
+        "Q_tilde": 3,
+        "Qbar_equals_Q": true,
+        "R_equals_border_R_equals_R_tilde": 12,
+        "coordinate_lower": 3,
+        "dims": [
+          1,
+          4,
+          3
+        ]
+      },
+      {
+        "Q_exact": 4,
+        "Q_tilde": 4,
+        "Qbar_equals_Q": true,
+        "R_equals_border_R_equals_R_tilde": 16,
+        "coordinate_lower": 4,
+        "dims": [
+          1,
+          4,
+          4
+        ]
+      },
+      {
+        "Q_exact": 1,
+        "Q_tilde": 1,
+        "Qbar_equals_Q": true,
+        "R_equals_border_R_equals_R_tilde": 2,
+        "coordinate_lower": 1,
+        "dims": [
+          2,
+          1,
+          1
+        ]
+      },
+      {
+        "Q_exact": 2,
+        "Q_tilde": 2,
+        "Qbar_equals_Q": true,
+        "R_equals_border_R_equals_R_tilde": 4,
+        "coordinate_lower": 2,
+        "dims": [
+          2,
+          1,
+          2
+        ]
+      },
+      {
+        "Q_exact": 2,
+        "Q_tilde": 2,
+        "Qbar_equals_Q": true,
+        "R_equals_border_R_equals_R_tilde": 6,
+        "coordinate_lower": 2,
+        "dims": [
+          2,
+          1,
+          3
+        ]
+      },
+      {
+        "Q_exact": 2,
+        "Q_tilde": 2,
+        "Qbar_equals_Q": true,
+        "R_equals_border_R_equals_R_tilde": 8,
+        "coordinate_lower": 2,
+        "dims": [
+          2,
+          1,
+          4
+        ]
+      },
+      {
+        "Q_exact": 2,
+        "Q_tilde": 2,
+        "Qbar_equals_Q": true,
+        "R_equals_border_R_equals_R_tilde": 4,
+        "coordinate_lower": 2,
+        "dims": [
+          2,
+          2,
+          1
+        ]
+      },
+      {
+        "Q_exact": 2,
+        "Q_tilde": 2,
+        "Qbar_equals_Q": true,
+        "R_equals_border_R_equals_R_tilde": 6,
+        "coordinate_lower": 2,
+        "dims": [
+          2,
+          3,
+          1
+        ]
+      },
+      {
+        "Q_exact": 2,
+        "Q_tilde": 2,
+        "Qbar_equals_Q": true,
+        "R_equals_border_R_equals_R_tilde": 8,
+        "coordinate_lower": 2,
+        "dims": [
+          2,
+          4,
+          1
+        ]
+      },
+      {
+        "Q_exact": 1,
+        "Q_tilde": 1,
+        "Qbar_equals_Q": true,
+        "R_equals_border_R_equals_R_tilde": 3,
+        "coordinate_lower": 1,
+        "dims": [
+          3,
+          1,
+          1
+        ]
+      },
+      {
+        "Q_exact": 2,
+        "Q_tilde": 2,
+        "Qbar_equals_Q": true,
+        "R_equals_border_R_equals_R_tilde": 6,
+        "coordinate_lower": 2,
+        "dims": [
+          3,
+          1,
+          2
+        ]
+      },
+      {
+        "Q_exact": 3,
+        "Q_tilde": 3,
+        "Qbar_equals_Q": true,
+        "R_equals_border_R_equals_R_tilde": 9,
+        "coordinate_lower": 3,
+        "dims": [
+          3,
+          1,
+          3
+        ]
+      },
+      {
+        "Q_exact": 3,
+        "Q_tilde": 3,
+        "Qbar_equals_Q": true,
+        "R_equals_border_R_equals_R_tilde": 12,
+        "coordinate_lower": 3,
+        "dims": [
+          3,
+          1,
+          4
+        ]
+      },
+      {
+        "Q_exact": 2,
+        "Q_tilde": 2,
+        "Qbar_equals_Q": true,
+        "R_equals_border_R_equals_R_tilde": 6,
+        "coordinate_lower": 2,
+        "dims": [
+          3,
+          2,
+          1
+        ]
+      },
+      {
+        "Q_exact": 3,
+        "Q_tilde": 3,
+        "Qbar_equals_Q": true,
+        "R_equals_border_R_equals_R_tilde": 9,
+        "coordinate_lower": 3,
+        "dims": [
+          3,
+          3,
+          1
+        ]
+      },
+      {
+        "Q_exact": 3,
+        "Q_tilde": 3,
+        "Qbar_equals_Q": true,
+        "R_equals_border_R_equals_R_tilde": 12,
+        "coordinate_lower": 3,
+        "dims": [
+          3,
+          4,
+          1
+        ]
+      },
+      {
+        "Q_exact": 1,
+        "Q_tilde": 1,
+        "Qbar_equals_Q": true,
+        "R_equals_border_R_equals_R_tilde": 4,
+        "coordinate_lower": 1,
+        "dims": [
+          4,
+          1,
+          1
+        ]
+      },
+      {
+        "Q_exact": 2,
+        "Q_tilde": 2,
+        "Qbar_equals_Q": true,
+        "R_equals_border_R_equals_R_tilde": 8,
+        "coordinate_lower": 2,
+        "dims": [
+          4,
+          1,
+          2
+        ]
+      },
+      {
+        "Q_exact": 3,
+        "Q_tilde": 3,
+        "Qbar_equals_Q": true,
+        "R_equals_border_R_equals_R_tilde": 12,
+        "coordinate_lower": 3,
+        "dims": [
+          4,
+          1,
+          3
+        ]
+      },
+      {
+        "Q_exact": 4,
+        "Q_tilde": 4,
+        "Qbar_equals_Q": true,
+        "R_equals_border_R_equals_R_tilde": 16,
+        "coordinate_lower": 4,
+        "dims": [
+          4,
+          1,
+          4
+        ]
+      },
+      {
+        "Q_exact": 2,
+        "Q_tilde": 2,
+        "Qbar_equals_Q": true,
+        "R_equals_border_R_equals_R_tilde": 8,
+        "coordinate_lower": 2,
+        "dims": [
+          4,
+          2,
+          1
+        ]
+      },
+      {
+        "Q_exact": 3,
+        "Q_tilde": 3,
+        "Qbar_equals_Q": true,
+        "R_equals_border_R_equals_R_tilde": 12,
+        "coordinate_lower": 3,
+        "dims": [
+          4,
+          3,
+          1
+        ]
+      },
+      {
+        "Q_exact": 4,
+        "Q_tilde": 4,
+        "Qbar_equals_Q": true,
+        "R_equals_border_R_equals_R_tilde": 16,
+        "coordinate_lower": 4,
+        "dims": [
+          4,
+          4,
+          1
+        ]
+      }
+    ],
+    "odd_equality_exclusion": {
+      "k3_finite_graph_certificate": {
+        "block_form_graphs": 600,
+        "block_form_unique_repeated_class": 600,
+        "block_structure_matches_repeated_class": 600,
+        "conclusion": "every block-form graph has unique repeated class A\\A0 of size 2; no graph has two distinct block forms; hence a tripartite extension with all C-degrees 3 is impossible",
+        "degree": 3,
+        "expected_block_form_count_C5_3_sq_times_3_fact": 600,
+        "graphs_with_multiple_block_forms": 0,
+        "part_size": 5,
+        "total_3_regular_bipartite_graphs_5x5": 2040,
+        "total_block_forms": 600
+      },
+      "r5_bound": 14,
+      "r7_bound": 27,
+      "r9_bound": 44,
+      "statement": "Q_r < r(r+1)/2 for odd r=2k-1 with k>=3 (r>=5), over every field; proof audited in notes: equality forces rank-one generators, simultaneous matrix-unit bases, a k-regular tripartite triangle-unique graph, and the block-form repeated-neighbourhood contradiction"
+    },
+    "quadratic_bound_statement": "Q(b,a,c) <= (a+1)bc/(b+c) over every field, with cyclic rotations; square Q_r <= r(r+1)/2; integer refinement Eq (2); strict -1 for even r>=2 and for odd r>=5 via equality exclusion",
+    "rectangular": {
+      "exact_count": 61,
+      "format_count": 64,
+      "open_count": 3,
+      "open_rows": [
+        {
+          "border_KMZ_over_C": 10,
+          "dims": [
+            3,
+            4,
+            4
+          ],
+          "exact": false,
+          "lower_coordinate": 7,
+          "upper_final": 8,
+          "upper_flattening": 12,
+          "upper_integer_refinement": 8,
+          "upper_simple_cyclic": 8,
+          "window": [
+            7,
+            8
+          ]
+        },
+        {
+          "border_KMZ_over_C": 10,
+          "dims": [
+            4,
+            3,
+            4
+          ],
+          "exact": false,
+          "lower_coordinate": 7,
+          "upper_final": 8,
+          "upper_flattening": 12,
+          "upper_integer_refinement": 8,
+          "upper_simple_cyclic": 8,
+          "window": [
+            7,
+            8
+          ]
+        },
+        {
+          "border_KMZ_over_C": 10,
+          "dims": [
+            4,
+            4,
+            3
+          ],
+          "exact": false,
+          "lower_coordinate": 7,
+          "upper_final": 8,
+          "upper_flattening": 12,
+          "upper_integer_refinement": 8,
+          "upper_simple_cyclic": 8,
+          "window": [
+            7,
+            8
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "border_KMZ_over_C": 1,
+          "dims": [
+            1,
+            1,
+            1
+          ],
+          "exact": true,
+          "lower_coordinate": 1,
+          "upper_final": 1,
+          "upper_flattening": 1,
+          "upper_integer_refinement": 1,
+          "upper_simple_cyclic": 1,
+          "window": [
+            1,
+            1
+          ]
+        },
+        {
+          "border_KMZ_over_C": 1,
+          "dims": [
+            1,
+            1,
+            2
+          ],
+          "exact": true,
+          "lower_coordinate": 1,
+          "upper_final": 1,
+          "upper_flattening": 1,
+          "upper_integer_refinement": 1,
+          "upper_simple_cyclic": 1,
+          "window": [
+            1,
+            1
+          ]
+        },
+        {
+          "border_KMZ_over_C": 1,
+          "dims": [
+            1,
+            1,
+            3
+          ],
+          "exact": true,
+          "lower_coordinate": 1,
+          "upper_final": 1,
+          "upper_flattening": 1,
+          "upper_integer_refinement": 1,
+          "upper_simple_cyclic": 1,
+          "window": [
+            1,
+            1
+          ]
+        },
+        {
+          "border_KMZ_over_C": 1,
+          "dims": [
+            1,
+            1,
+            4
+          ],
+          "exact": true,
+          "lower_coordinate": 1,
+          "upper_final": 1,
+          "upper_flattening": 1,
+          "upper_integer_refinement": 1,
+          "upper_simple_cyclic": 1,
+          "window": [
+            1,
+            1
+          ]
+        },
+        {
+          "border_KMZ_over_C": 1,
+          "dims": [
+            1,
+            2,
+            1
+          ],
+          "exact": true,
+          "lower_coordinate": 1,
+          "upper_final": 1,
+          "upper_flattening": 1,
+          "upper_integer_refinement": 1,
+          "upper_simple_cyclic": 1,
+          "window": [
+            1,
+            1
+          ]
+        },
+        {
+          "border_KMZ_over_C": 2,
+          "dims": [
+            1,
+            2,
+            2
+          ],
+          "exact": true,
+          "lower_coordinate": 2,
+          "upper_final": 2,
+          "upper_flattening": 2,
+          "upper_integer_refinement": 2,
+          "upper_simple_cyclic": 2,
+          "window": [
+            2,
+            2
+          ]
+        },
+        {
+          "border_KMZ_over_C": 2,
+          "dims": [
+            1,
+            2,
+            3
+          ],
+          "exact": true,
+          "lower_coordinate": 2,
+          "upper_final": 2,
+          "upper_flattening": 2,
+          "upper_integer_refinement": 2,
+          "upper_simple_cyclic": 2,
+          "window": [
+            2,
+            2
+          ]
+        },
+        {
+          "border_KMZ_over_C": 2,
+          "dims": [
+            1,
+            2,
+            4
+          ],
+          "exact": true,
+          "lower_coordinate": 2,
+          "upper_final": 2,
+          "upper_flattening": 2,
+          "upper_integer_refinement": 2,
+          "upper_simple_cyclic": 2,
+          "window": [
+            2,
+            2
+          ]
+        },
+        {
+          "border_KMZ_over_C": 1,
+          "dims": [
+            1,
+            3,
+            1
+          ],
+          "exact": true,
+          "lower_coordinate": 1,
+          "upper_final": 1,
+          "upper_flattening": 1,
+          "upper_integer_refinement": 1,
+          "upper_simple_cyclic": 1,
+          "window": [
+            1,
+            1
+          ]
+        },
+        {
+          "border_KMZ_over_C": 2,
+          "dims": [
+            1,
+            3,
+            2
+          ],
+          "exact": true,
+          "lower_coordinate": 2,
+          "upper_final": 2,
+          "upper_flattening": 2,
+          "upper_integer_refinement": 2,
+          "upper_simple_cyclic": 2,
+          "window": [
+            2,
+            2
+          ]
+        },
+        {
+          "border_KMZ_over_C": 3,
+          "dims": [
+            1,
+            3,
+            3
+          ],
+          "exact": true,
+          "lower_coordinate": 3,
+          "upper_final": 3,
+          "upper_flattening": 3,
+          "upper_integer_refinement": 3,
+          "upper_simple_cyclic": 3,
+          "window": [
+            3,
+            3
+          ]
+        },
+        {
+          "border_KMZ_over_C": 3,
+          "dims": [
+            1,
+            3,
+            4
+          ],
+          "exact": true,
+          "lower_coordinate": 3,
+          "upper_final": 3,
+          "upper_flattening": 3,
+          "upper_integer_refinement": 3,
+          "upper_simple_cyclic": 3,
+          "window": [
+            3,
+            3
+          ]
+        },
+        {
+          "border_KMZ_over_C": 1,
+          "dims": [
+            1,
+            4,
+            1
+          ],
+          "exact": true,
+          "lower_coordinate": 1,
+          "upper_final": 1,
+          "upper_flattening": 1,
+          "upper_integer_refinement": 1,
+          "upper_simple_cyclic": 1,
+          "window": [
+            1,
+            1
+          ]
+        },
+        {
+          "border_KMZ_over_C": 2,
+          "dims": [
+            1,
+            4,
+            2
+          ],
+          "exact": true,
+          "lower_coordinate": 2,
+          "upper_final": 2,
+          "upper_flattening": 2,
+          "upper_integer_refinement": 2,
+          "upper_simple_cyclic": 2,
+          "window": [
+            2,
+            2
+          ]
+        },
+        {
+          "border_KMZ_over_C": 3,
+          "dims": [
+            1,
+            4,
+            3
+          ],
+          "exact": true,
+          "lower_coordinate": 3,
+          "upper_final": 3,
+          "upper_flattening": 3,
+          "upper_integer_refinement": 3,
+          "upper_simple_cyclic": 3,
+          "window": [
+            3,
+            3
+          ]
+        },
+        {
+          "border_KMZ_over_C": 4,
+          "dims": [
+            1,
+            4,
+            4
+          ],
+          "exact": true,
+          "lower_coordinate": 4,
+          "upper_final": 4,
+          "upper_flattening": 4,
+          "upper_integer_refinement": 4,
+          "upper_simple_cyclic": 4,
+          "window": [
+            4,
+            4
+          ]
+        },
+        {
+          "border_KMZ_over_C": 1,
+          "dims": [
+            2,
+            1,
+            1
+          ],
+          "exact": true,
+          "lower_coordinate": 1,
+          "upper_final": 1,
+          "upper_flattening": 1,
+          "upper_integer_refinement": 1,
+          "upper_simple_cyclic": 1,
+          "window": [
+            1,
+            1
+          ]
+        },
+        {
+          "border_KMZ_over_C": 2,
+          "dims": [
+            2,
+            1,
+            2
+          ],
+          "exact": true,
+          "lower_coordinate": 2,
+          "upper_final": 2,
+          "upper_flattening": 2,
+          "upper_integer_refinement": 2,
+          "upper_simple_cyclic": 2,
+          "window": [
+            2,
+            2
+          ]
+        },
+        {
+          "border_KMZ_over_C": 2,
+          "dims": [
+            2,
+            1,
+            3
+          ],
+          "exact": true,
+          "lower_coordinate": 2,
+          "upper_final": 2,
+          "upper_flattening": 2,
+          "upper_integer_refinement": 2,
+          "upper_simple_cyclic": 2,
+          "window": [
+            2,
+            2
+          ]
+        },
+        {
+          "border_KMZ_over_C": 2,
+          "dims": [
+            2,
+            1,
+            4
+          ],
+          "exact": true,
+          "lower_coordinate": 2,
+          "upper_final": 2,
+          "upper_flattening": 2,
+          "upper_integer_refinement": 2,
+          "upper_simple_cyclic": 2,
+          "window": [
+            2,
+            2
+          ]
+        },
+        {
+          "border_KMZ_over_C": 2,
+          "dims": [
+            2,
+            2,
+            1
+          ],
+          "exact": true,
+          "lower_coordinate": 2,
+          "upper_final": 2,
+          "upper_flattening": 2,
+          "upper_integer_refinement": 2,
+          "upper_simple_cyclic": 2,
+          "window": [
+            2,
+            2
+          ]
+        },
+        {
+          "border_KMZ_over_C": 3,
+          "dims": [
+            2,
+            2,
+            2
+          ],
+          "exact": true,
+          "lower_coordinate": 2,
+          "upper_final": 2,
+          "upper_flattening": 4,
+          "upper_integer_refinement": 2,
+          "upper_simple_cyclic": 3,
+          "window": [
+            2,
+            2
+          ]
+        },
+        {
+          "border_KMZ_over_C": 4,
+          "dims": [
+            2,
+            2,
+            3
+          ],
+          "exact": true,
+          "lower_coordinate": 3,
+          "upper_final": 3,
+          "upper_flattening": 4,
+          "upper_integer_refinement": 3,
+          "upper_simple_cyclic": 3,
+          "window": [
+            3,
+            3
+          ]
+        },
+        {
+          "border_KMZ_over_C": 4,
+          "dims": [
+            2,
+            2,
+            4
+          ],
+          "exact": true,
+          "lower_coordinate": 4,
+          "upper_final": 4,
+          "upper_flattening": 4,
+          "upper_integer_refinement": 4,
+          "upper_simple_cyclic": 4,
+          "window": [
+            4,
+            4
+          ]
+        },
+        {
+          "border_KMZ_over_C": 2,
+          "dims": [
+            2,
+            3,
+            1
+          ],
+          "exact": true,
+          "lower_coordinate": 2,
+          "upper_final": 2,
+          "upper_flattening": 2,
+          "upper_integer_refinement": 2,
+          "upper_simple_cyclic": 2,
+          "window": [
+            2,
+            2
+          ]
+        },
+        {
+          "border_KMZ_over_C": 4,
+          "dims": [
+            2,
+            3,
+            2
+          ],
+          "exact": true,
+          "lower_coordinate": 3,
+          "upper_final": 3,
+          "upper_flattening": 4,
+          "upper_integer_refinement": 3,
+          "upper_simple_cyclic": 3,
+          "window": [
+            3,
+            3
+          ]
+        },
+        {
+          "border_KMZ_over_C": 5,
+          "dims": [
+            2,
+            3,
+            3
+          ],
+          "exact": true,
+          "lower_coordinate": 4,
+          "upper_final": 4,
+          "upper_flattening": 6,
+          "upper_integer_refinement": 4,
+          "upper_simple_cyclic": 4,
+          "window": [
+            4,
+            4
+          ]
+        },
+        {
+          "border_KMZ_over_C": 6,
+          "dims": [
+            2,
+            3,
+            4
+          ],
+          "exact": true,
+          "lower_coordinate": 4,
+          "upper_final": 4,
+          "upper_flattening": 6,
+          "upper_integer_refinement": 4,
+          "upper_simple_cyclic": 5,
+          "window": [
+            4,
+            4
+          ]
+        },
+        {
+          "border_KMZ_over_C": 2,
+          "dims": [
+            2,
+            4,
+            1
+          ],
+          "exact": true,
+          "lower_coordinate": 2,
+          "upper_final": 2,
+          "upper_flattening": 2,
+          "upper_integer_refinement": 2,
+          "upper_simple_cyclic": 2,
+          "window": [
+            2,
+            2
+          ]
+        },
+        {
+          "border_KMZ_over_C": 4,
+          "dims": [
+            2,
+            4,
+            2
+          ],
+          "exact": true,
+          "lower_coordinate": 4,
+          "upper_final": 4,
+          "upper_flattening": 4,
+          "upper_integer_refinement": 4,
+          "upper_simple_cyclic": 4,
+          "window": [
+            4,
+            4
+          ]
+        },
+        {
+          "border_KMZ_over_C": 6,
+          "dims": [
+            2,
+            4,
+            3
+          ],
+          "exact": true,
+          "lower_coordinate": 4,
+          "upper_final": 4,
+          "upper_flattening": 6,
+          "upper_integer_refinement": 4,
+          "upper_simple_cyclic": 5,
+          "window": [
+            4,
+            4
+          ]
+        },
+        {
+          "border_KMZ_over_C": 7,
+          "dims": [
+            2,
+            4,
+            4
+          ],
+          "exact": true,
+          "lower_coordinate": 5,
+          "upper_final": 5,
+          "upper_flattening": 8,
+          "upper_integer_refinement": 5,
+          "upper_simple_cyclic": 6,
+          "window": [
+            5,
+            5
+          ]
+        },
+        {
+          "border_KMZ_over_C": 1,
+          "dims": [
+            3,
+            1,
+            1
+          ],
+          "exact": true,
+          "lower_coordinate": 1,
+          "upper_final": 1,
+          "upper_flattening": 1,
+          "upper_integer_refinement": 1,
+          "upper_simple_cyclic": 1,
+          "window": [
+            1,
+            1
+          ]
+        },
+        {
+          "border_KMZ_over_C": 2,
+          "dims": [
+            3,
+            1,
+            2
+          ],
+          "exact": true,
+          "lower_coordinate": 2,
+          "upper_final": 2,
+          "upper_flattening": 2,
+          "upper_integer_refinement": 2,
+          "upper_simple_cyclic": 2,
+          "window": [
+            2,
+            2
+          ]
+        },
+        {
+          "border_KMZ_over_C": 3,
+          "dims": [
+            3,
+            1,
+            3
+          ],
+          "exact": true,
+          "lower_coordinate": 3,
+          "upper_final": 3,
+          "upper_flattening": 3,
+          "upper_integer_refinement": 3,
+          "upper_simple_cyclic": 3,
+          "window": [
+            3,
+            3
+          ]
+        },
+        {
+          "border_KMZ_over_C": 3,
+          "dims": [
+            3,
+            1,
+            4
+          ],
+          "exact": true,
+          "lower_coordinate": 3,
+          "upper_final": 3,
+          "upper_flattening": 3,
+          "upper_integer_refinement": 3,
+          "upper_simple_cyclic": 3,
+          "window": [
+            3,
+            3
+          ]
+        },
+        {
+          "border_KMZ_over_C": 2,
+          "dims": [
+            3,
+            2,
+            1
+          ],
+          "exact": true,
+          "lower_coordinate": 2,
+          "upper_final": 2,
+          "upper_flattening": 2,
+          "upper_integer_refinement": 2,
+          "upper_simple_cyclic": 2,
+          "window": [
+            2,
+            2
+          ]
+        },
+        {
+          "border_KMZ_over_C": 4,
+          "dims": [
+            3,
+            2,
+            2
+          ],
+          "exact": true,
+          "lower_coordinate": 3,
+          "upper_final": 3,
+          "upper_flattening": 4,
+          "upper_integer_refinement": 3,
+          "upper_simple_cyclic": 3,
+          "window": [
+            3,
+            3
+          ]
+        },
+        {
+          "border_KMZ_over_C": 5,
+          "dims": [
+            3,
+            2,
+            3
+          ],
+          "exact": true,
+          "lower_coordinate": 4,
+          "upper_final": 4,
+          "upper_flattening": 6,
+          "upper_integer_refinement": 4,
+          "upper_simple_cyclic": 4,
+          "window": [
+            4,
+            4
+          ]
+        },
+        {
+          "border_KMZ_over_C": 6,
+          "dims": [
+            3,
+            2,
+            4
+          ],
+          "exact": true,
+          "lower_coordinate": 4,
+          "upper_final": 4,
+          "upper_flattening": 6,
+          "upper_integer_refinement": 4,
+          "upper_simple_cyclic": 5,
+          "window": [
+            4,
+            4
+          ]
+        },
+        {
+          "border_KMZ_over_C": 3,
+          "dims": [
+            3,
+            3,
+            1
+          ],
+          "exact": true,
+          "lower_coordinate": 3,
+          "upper_final": 3,
+          "upper_flattening": 3,
+          "upper_integer_refinement": 3,
+          "upper_simple_cyclic": 3,
+          "window": [
+            3,
+            3
+          ]
+        },
+        {
+          "border_KMZ_over_C": 5,
+          "dims": [
+            3,
+            3,
+            2
+          ],
+          "exact": true,
+          "lower_coordinate": 4,
+          "upper_final": 4,
+          "upper_flattening": 6,
+          "upper_integer_refinement": 4,
+          "upper_simple_cyclic": 4,
+          "window": [
+            4,
+            4
+          ]
+        },
+        {
+          "border_KMZ_over_C": 7,
+          "dims": [
+            3,
+            3,
+            3
+          ],
+          "exact": true,
+          "lower_coordinate": 6,
+          "upper_final": 6,
+          "upper_flattening": 9,
+          "upper_integer_refinement": 6,
+          "upper_simple_cyclic": 6,
+          "window": [
+            6,
+            6
+          ]
+        },
+        {
+          "border_KMZ_over_C": 8,
+          "dims": [
+            3,
+            3,
+            4
+          ],
+          "exact": true,
+          "lower_coordinate": 6,
+          "upper_final": 6,
+          "upper_flattening": 9,
+          "upper_integer_refinement": 6,
+          "upper_simple_cyclic": 6,
+          "window": [
+            6,
+            6
+          ]
+        },
+        {
+          "border_KMZ_over_C": 3,
+          "dims": [
+            3,
+            4,
+            1
+          ],
+          "exact": true,
+          "lower_coordinate": 3,
+          "upper_final": 3,
+          "upper_flattening": 3,
+          "upper_integer_refinement": 3,
+          "upper_simple_cyclic": 3,
+          "window": [
+            3,
+            3
+          ]
+        },
+        {
+          "border_KMZ_over_C": 6,
+          "dims": [
+            3,
+            4,
+            2
+          ],
+          "exact": true,
+          "lower_coordinate": 4,
+          "upper_final": 4,
+          "upper_flattening": 6,
+          "upper_integer_refinement": 4,
+          "upper_simple_cyclic": 5,
+          "window": [
+            4,
+            4
+          ]
+        },
+        {
+          "border_KMZ_over_C": 8,
+          "dims": [
+            3,
+            4,
+            3
+          ],
+          "exact": true,
+          "lower_coordinate": 6,
+          "upper_final": 6,
+          "upper_flattening": 9,
+          "upper_integer_refinement": 6,
+          "upper_simple_cyclic": 6,
+          "window": [
+            6,
+            6
+          ]
+        },
+        {
+          "border_KMZ_over_C": 10,
+          "dims": [
+            3,
+            4,
+            4
+          ],
+          "exact": false,
+          "lower_coordinate": 7,
+          "upper_final": 8,
+          "upper_flattening": 12,
+          "upper_integer_refinement": 8,
+          "upper_simple_cyclic": 8,
+          "window": [
+            7,
+            8
+          ]
+        },
+        {
+          "border_KMZ_over_C": 1,
+          "dims": [
+            4,
+            1,
+            1
+          ],
+          "exact": true,
+          "lower_coordinate": 1,
+          "upper_final": 1,
+          "upper_flattening": 1,
+          "upper_integer_refinement": 1,
+          "upper_simple_cyclic": 1,
+          "window": [
+            1,
+            1
+          ]
+        },
+        {
+          "border_KMZ_over_C": 2,
+          "dims": [
+            4,
+            1,
+            2
+          ],
+          "exact": true,
+          "lower_coordinate": 2,
+          "upper_final": 2,
+          "upper_flattening": 2,
+          "upper_integer_refinement": 2,
+          "upper_simple_cyclic": 2,
+          "window": [
+            2,
+            2
+          ]
+        },
+        {
+          "border_KMZ_over_C": 3,
+          "dims": [
+            4,
+            1,
+            3
+          ],
+          "exact": true,
+          "lower_coordinate": 3,
+          "upper_final": 3,
+          "upper_flattening": 3,
+          "upper_integer_refinement": 3,
+          "upper_simple_cyclic": 3,
+          "window": [
+            3,
+            3
+          ]
+        },
+        {
+          "border_KMZ_over_C": 4,
+          "dims": [
+            4,
+            1,
+            4
+          ],
+          "exact": true,
+          "lower_coordinate": 4,
+          "upper_final": 4,
+          "upper_flattening": 4,
+          "upper_integer_refinement": 4,
+          "upper_simple_cyclic": 4,
+          "window": [
+            4,
+            4
+          ]
+        },
+        {
+          "border_KMZ_over_C": 2,
+          "dims": [
+            4,
+            2,
+            1
+          ],
+          "exact": true,
+          "lower_coordinate": 2,
+          "upper_final": 2,
+          "upper_flattening": 2,
+          "upper_integer_refinement": 2,
+          "upper_simple_cyclic": 2,
+          "window": [
+            2,
+            2
+          ]
+        },
+        {
+          "border_KMZ_over_C": 4,
+          "dims": [
+            4,
+            2,
+            2
+          ],
+          "exact": true,
+          "lower_coordinate": 4,
+          "upper_final": 4,
+          "upper_flattening": 4,
+          "upper_integer_refinement": 4,
+          "upper_simple_cyclic": 4,
+          "window": [
+            4,
+            4
+          ]
+        },
+        {
+          "border_KMZ_over_C": 6,
+          "dims": [
+            4,
+            2,
+            3
+          ],
+          "exact": true,
+          "lower_coordinate": 4,
+          "upper_final": 4,
+          "upper_flattening": 6,
+          "upper_integer_refinement": 4,
+          "upper_simple_cyclic": 5,
+          "window": [
+            4,
+            4
+          ]
+        },
+        {
+          "border_KMZ_over_C": 7,
+          "dims": [
+            4,
+            2,
+            4
+          ],
+          "exact": true,
+          "lower_coordinate": 5,
+          "upper_final": 5,
+          "upper_flattening": 8,
+          "upper_integer_refinement": 5,
+          "upper_simple_cyclic": 6,
+          "window": [
+            5,
+            5
+          ]
+        },
+        {
+          "border_KMZ_over_C": 3,
+          "dims": [
+            4,
+            3,
+            1
+          ],
+          "exact": true,
+          "lower_coordinate": 3,
+          "upper_final": 3,
+          "upper_flattening": 3,
+          "upper_integer_refinement": 3,
+          "upper_simple_cyclic": 3,
+          "window": [
+            3,
+            3
+          ]
+        },
+        {
+          "border_KMZ_over_C": 6,
+          "dims": [
+            4,
+            3,
+            2
+          ],
+          "exact": true,
+          "lower_coordinate": 4,
+          "upper_final": 4,
+          "upper_flattening": 6,
+          "upper_integer_refinement": 4,
+          "upper_simple_cyclic": 5,
+          "window": [
+            4,
+            4
+          ]
+        },
+        {
+          "border_KMZ_over_C": 8,
+          "dims": [
+            4,
+            3,
+            3
+          ],
+          "exact": true,
+          "lower_coordinate": 6,
+          "upper_final": 6,
+          "upper_flattening": 9,
+          "upper_integer_refinement": 6,
+          "upper_simple_cyclic": 6,
+          "window": [
+            6,
+            6
+          ]
+        },
+        {
+          "border_KMZ_over_C": 10,
+          "dims": [
+            4,
+            3,
+            4
+          ],
+          "exact": false,
+          "lower_coordinate": 7,
+          "upper_final": 8,
+          "upper_flattening": 12,
+          "upper_integer_refinement": 8,
+          "upper_simple_cyclic": 8,
+          "window": [
+            7,
+            8
+          ]
+        },
+        {
+          "border_KMZ_over_C": 4,
+          "dims": [
+            4,
+            4,
+            1
+          ],
+          "exact": true,
+          "lower_coordinate": 4,
+          "upper_final": 4,
+          "upper_flattening": 4,
+          "upper_integer_refinement": 4,
+          "upper_simple_cyclic": 4,
+          "window": [
+            4,
+            4
+          ]
+        },
+        {
+          "border_KMZ_over_C": 7,
+          "dims": [
+            4,
+            4,
+            2
+          ],
+          "exact": true,
+          "lower_coordinate": 5,
+          "upper_final": 5,
+          "upper_flattening": 8,
+          "upper_integer_refinement": 5,
+          "upper_simple_cyclic": 6,
+          "window": [
+            5,
+            5
+          ]
+        },
+        {
+          "border_KMZ_over_C": 10,
+          "dims": [
+            4,
+            4,
+            3
+          ],
+          "exact": false,
+          "lower_coordinate": 7,
+          "upper_final": 8,
+          "upper_flattening": 12,
+          "upper_integer_refinement": 8,
+          "upper_simple_cyclic": 8,
+          "window": [
+            7,
+            8
+          ]
+        },
+        {
+          "border_KMZ_over_C": 12,
+          "dims": [
+            4,
+            4,
+            4
+          ],
+          "exact": true,
+          "lower_coordinate": 9,
+          "upper_final": 9,
+          "upper_flattening": 16,
+          "upper_integer_refinement": 9,
+          "upper_simple_cyclic": 10,
+          "window": [
+            9,
+            9
+          ]
+        }
+      ]
+    },
+    "rectangular_symmetry": {
+      "cyclic_rotation_statement": "Q(b,a,c)=Q(a,c,b) by cyclic leg permutation",
+      "full_S3_symmetry": true,
+      "table_permutation_invariant": true,
+      "transpose_duality_statement": "Q(b,a,c)=Q(c,a,b) via X'=Y^T, Y'=X^T, L'(N)=L(N^T)"
+    },
+    "square_bounds": [
+      {
+        "Q_tilde": 4,
+        "border_KMZ_over_C": 3,
+        "exact": true,
+        "lower_explicit_matching": 2,
+        "r": 2,
+        "rank_lower_elementary": 5,
+        "rank_lower_landsberg": 7,
+        "rank_lower_max_flattening": 4,
+        "rank_upper_explicit": 7,
+        "rank_upper_naive": 8,
+        "upper_final": 2,
+        "upper_flattening": 4,
+        "upper_integer_refinement": 2,
+        "upper_simple_cyclic": 3,
+        "window": [
+          2,
+          2
+        ]
+      },
+      {
+        "Q_tilde": 9,
+        "border_KMZ_over_C": 7,
+        "exact": true,
+        "lower_explicit_matching": 6,
+        "r": 3,
+        "rank_lower_elementary": 10,
+        "rank_lower_landsberg": 17,
+        "rank_lower_max_flattening": 9,
+        "rank_upper_explicit": 27,
+        "rank_upper_naive": 27,
+        "upper_final": 6,
+        "upper_flattening": 9,
+        "upper_integer_refinement": 6,
+        "upper_simple_cyclic": 6,
+        "window": [
+          6,
+          6
+        ]
+      },
+      {
+        "Q_tilde": 16,
+        "border_KMZ_over_C": 12,
+        "exact": true,
+        "lower_explicit_matching": 9,
+        "r": 4,
+        "rank_lower_elementary": 17,
+        "rank_lower_landsberg": 31,
+        "rank_lower_max_flattening": 16,
+        "rank_upper_explicit": 49,
+        "rank_upper_naive": 64,
+        "upper_final": 9,
+        "upper_flattening": 16,
+        "upper_integer_refinement": 9,
+        "upper_simple_cyclic": 10,
+        "window": [
+          9,
+          9
+        ]
+      },
+      {
+        "Q_tilde": 25,
+        "border_KMZ_over_C": 19,
+        "exact": false,
+        "lower_explicit_matching": 12,
+        "r": 5,
+        "rank_lower_elementary": 26,
+        "rank_lower_landsberg": 49,
+        "rank_lower_max_flattening": 25,
+        "rank_upper_explicit": 125,
+        "rank_upper_naive": 125,
+        "upper_final": 14,
+        "upper_flattening": 25,
+        "upper_integer_refinement": 15,
+        "upper_simple_cyclic": 15,
+        "window": [
+          12,
+          14
+        ]
+      },
+      {
+        "Q_tilde": 36,
+        "border_KMZ_over_C": 27,
+        "exact": false,
+        "lower_explicit_matching": 15,
+        "r": 6,
+        "rank_lower_elementary": 37,
+        "rank_lower_landsberg": 71,
+        "rank_lower_max_flattening": 36,
+        "rank_upper_explicit": 216,
+        "rank_upper_naive": 216,
+        "upper_final": 20,
+        "upper_flattening": 36,
+        "upper_integer_refinement": 20,
+        "upper_simple_cyclic": 21,
+        "window": [
+          15,
+          20
+        ]
+      },
+      {
+        "Q_tilde": 49,
+        "border_KMZ_over_C": 37,
+        "exact": false,
+        "lower_explicit_matching": 18,
+        "r": 7,
+        "rank_lower_elementary": 50,
+        "rank_lower_landsberg": 97,
+        "rank_lower_max_flattening": 49,
+        "rank_upper_explicit": 343,
+        "rank_upper_naive": 343,
+        "upper_final": 27,
+        "upper_flattening": 49,
+        "upper_integer_refinement": 28,
+        "upper_simple_cyclic": 28,
+        "window": [
+          18,
+          27
+        ]
+      },
+      {
+        "Q_tilde": 64,
+        "border_KMZ_over_C": 48,
+        "exact": false,
+        "lower_explicit_matching": 21,
+        "r": 8,
+        "rank_lower_elementary": 65,
+        "rank_lower_landsberg": 127,
+        "rank_lower_max_flattening": 64,
+        "rank_upper_explicit": 512,
+        "rank_upper_naive": 512,
+        "upper_final": 35,
+        "upper_flattening": 64,
+        "upper_integer_refinement": 35,
+        "upper_simple_cyclic": 36,
+        "window": [
+          21,
+          35
+        ]
+      },
+      {
+        "Q_tilde": 81,
+        "border_KMZ_over_C": 61,
+        "exact": false,
+        "lower_explicit_matching": 24,
+        "r": 9,
+        "rank_lower_elementary": 82,
+        "rank_lower_landsberg": 161,
+        "rank_lower_max_flattening": 81,
+        "rank_upper_explicit": 729,
+        "rank_upper_naive": 729,
+        "upper_final": 44,
+        "upper_flattening": 81,
+        "upper_integer_refinement": 45,
+        "upper_simple_cyclic": 45,
+        "window": [
+          24,
+          44
+        ]
+      },
+      {
+        "Q_tilde": 256,
+        "border_KMZ_over_C": 192,
+        "exact": false,
+        "lower_explicit_matching": 45,
+        "r": 16,
+        "rank_lower_elementary": 257,
+        "rank_lower_landsberg": 511,
+        "rank_lower_max_flattening": 256,
+        "rank_upper_explicit": 4096,
+        "rank_upper_naive": 4096,
+        "upper_final": 135,
+        "upper_flattening": 256,
+        "upper_integer_refinement": 135,
+        "upper_simple_cyclic": 136,
+        "window": [
+          45,
+          135
+        ]
+      },
+      {
+        "Q_tilde": 1024,
+        "border_KMZ_over_C": 768,
+        "exact": false,
+        "lower_explicit_matching": 93,
+        "r": 32,
+        "rank_lower_elementary": 1025,
+        "rank_lower_landsberg": 2047,
+        "rank_lower_max_flattening": 1024,
+        "rank_upper_explicit": 32768,
+        "rank_upper_naive": 32768,
+        "upper_final": 527,
+        "upper_flattening": 1024,
+        "upper_integer_refinement": 527,
+        "upper_simple_cyclic": 528,
+        "window": [
+          93,
+          527
+        ]
+      },
+      {
+        "Q_tilde": 4096,
+        "border_KMZ_over_C": 3072,
+        "exact": false,
+        "lower_explicit_matching": 189,
+        "r": 64,
+        "rank_lower_elementary": 4097,
+        "rank_lower_landsberg": 8191,
+        "rank_lower_max_flattening": 4096,
+        "rank_upper_explicit": 262144,
+        "rank_upper_naive": 262144,
+        "upper_final": 2079,
+        "upper_flattening": 4096,
+        "upper_integer_refinement": 2079,
+        "upper_simple_cyclic": 2080,
+        "window": [
+          189,
+          2079
+        ]
+      }
+    ],
+    "square_matching_certificates": {
+      "1": {
+        "certified": true,
+        "image_nonzero_entries": 1,
+        "off_diagonal_entries": 0,
+        "r": 1,
+        "triples": [
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "2": {
+        "certified": true,
+        "image_nonzero_entries": 2,
+        "off_diagonal_entries": 0,
+        "r": 2,
+        "triples": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ]
+      },
+      "3": {
+        "certified": true,
+        "image_nonzero_entries": 6,
+        "off_diagonal_entries": 0,
+        "r": 6,
+        "triples": [
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            2,
+            2
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            2,
+            0
+          ],
+          [
+            2,
+            0,
+            2
+          ],
+          [
+            2,
+            1,
+            0
+          ]
+        ]
+      },
+      "4": {
+        "certified": true,
+        "image_nonzero_entries": 9,
+        "off_diagonal_entries": 0,
+        "r": 9,
+        "triples": [
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            2,
+            2
+          ],
+          [
+            0,
+            3,
+            3
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            2,
+            0
+          ],
+          [
+            2,
+            0,
+            2
+          ],
+          [
+            2,
+            3,
+            0
+          ],
+          [
+            3,
+            0,
+            3
+          ],
+          [
+            3,
+            1,
+            0
+          ]
+        ]
+      },
+      "5": {
+        "certified": true,
+        "image_nonzero_entries": 12,
+        "off_diagonal_entries": 0,
+        "r": 12,
+        "triples": [
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            2,
+            2
+          ],
+          [
+            0,
+            3,
+            3
+          ],
+          [
+            0,
+            4,
+            4
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            2,
+            0
+          ],
+          [
+            2,
+            0,
+            2
+          ],
+          [
+            2,
+            3,
+            0
+          ],
+          [
+            3,
+            0,
+            3
+          ],
+          [
+            3,
+            4,
+            0
+          ],
+          [
+            4,
+            0,
+            4
+          ],
+          [
+            4,
+            1,
+            0
+          ]
+        ]
+      },
+      "6": {
+        "certified": true,
+        "image_nonzero_entries": 15,
+        "off_diagonal_entries": 0,
+        "r": 15,
+        "triples": [
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            2,
+            2
+          ],
+          [
+            0,
+            3,
+            3
+          ],
+          [
+            0,
+            4,
+            4
+          ],
+          [
+            0,
+            5,
+            5
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            2,
+            0
+          ],
+          [
+            2,
+            0,
+            2
+          ],
+          [
+            2,
+            3,
+            0
+          ],
+          [
+            3,
+            0,
+            3
+          ],
+          [
+            3,
+            4,
+            0
+          ],
+          [
+            4,
+            0,
+            4
+          ],
+          [
+            4,
+            5,
+            0
+          ],
+          [
+            5,
+            0,
+            5
+          ],
+          [
+            5,
+            1,
+            0
+          ]
+        ]
+      }
+    }
+  },
+  "summary": {
+    "all_checks_passed": true,
+    "check_count": 13,
+    "check_names": [
+      "structural_identities_and_slice_space",
+      "quadratic_bound_and_square_bounds",
+      "rectangular_table_symmetry_and_exact_values",
+      "coordinate_box_exhaustion_and_negative_findings",
+      "rank_border_rank_sandwiches",
+      "border_subrank_and_geometric_rank_sandwiches",
+      "twisted_group_algebra_structure",
+      "t_g3_bounds_and_certificates",
+      "odd_equality_graph_obstruction_k3",
+      "asymptotic_omega_exact_arithmetic",
+      "open_ledger_and_honest_negatives",
+      "sources_and_startup_provenance",
+      "summary_consistency"
+    ],
+    "checks_passed": 13
+  },
+  "t_g3": {
+    "Q_window": [
+      4,
+      7
+    ],
+    "balanced": {
+      "balanced_check": true,
+      "singleton_marginal_unnormalized": "8 I_8"
+    },
+    "clean_coordinate_box_max_m2": {
+      "A": [
+        0,
+        1
+      ],
+      "B": [
+        0,
+        2
+      ],
+      "C": [
+        0,
+        3
+      ],
+      "r": 2,
+      "triples": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ]
+    },
+    "clean_coordinate_box_max_m3": {
+      "A": [
+        0,
+        1
+      ],
+      "B": [
+        0,
+        2
+      ],
+      "C": [
+        0,
+        3
+      ],
+      "r": 2,
+      "triples": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ]
+    },
+    "conditional_note": "round18_coherent_construction reports <4>_4<=T(G_3) and a conditional Q=4 under its unproved Theorem 2; this lane uses only the exact lower certificate and its own unconditional upper 7",
+    "definition": "T(G_3)=sum_{a,b in F_2^3} |a,b,a+b,a+b>, local dim 8",
+    "lower_bound_4_certificate": {
+      "N": 8,
+      "certified": true,
+      "characters": [
+        3,
+        5,
+        6,
+        7
+      ],
+      "lambda_values": {
+        "0": "1/16",
+        "1": "-1/16",
+        "2": "-1/16",
+        "3": "-1/16",
+        "4": "1/16",
+        "5": "1/16",
+        "6": "1/16",
+        "7": "1/16"
+      },
+      "pairs": [
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          2,
+          5
+        ]
+      ],
+      "r": 4
+    },
+    "profile": {
+      "balanced_singleton_marginals": {
+        "balanced": true,
+        "trace_each": [
+          64,
+          64,
+          64,
+          64
+        ],
+        "unnormalized_singleton_marginal_diagonal": [
+          8,
+          8,
+          8,
+          8
+        ]
+      },
+      "crossing_cut_mask5_rank": 64,
+      "dims": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "masks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13
+      ],
+      "max_cut_rank": 64,
+      "min_singleton_rank": 8,
+      "profile": [
+        8,
+        8,
+        64,
+        8,
+        64,
+        8,
+        8
+      ],
+      "support": 64
+    },
+    "rank_equals_border_rank": 64,
+    "upper_7_argument": "if <8>_4 <= T(G_3), each local map is square 8x8 and must have rank 8 (singleton flattening ranks are 8); hence T(G_3) would be locally GL-equivalent to <8>_4 and all cut ranks would be 8, contradicting crossing cut {0,2}|{1,3} rank 64"
+  },
+  "test_command": "python3 -m pytest -q tests/test_round18_mm_rank_sandwich.py",
+  "twisted_group_algebra": {
+    "after_leg3_bit_swap_equals_4_M2": true,
+    "fourier_H2_equals_4I": true,
+    "fourier_S_trivial_equals_16_unit4": true,
+    "invariants": {
+      "S_pauli": {
+        "GL3_equivalent_to_M2_after_leg3_bit_swap_scalar_4": true,
+        "Q": 2,
+        "Q_tilde": 4,
+        "Qbar_over_C": 3,
+        "R": 7,
+        "R_tilde": "2^omega",
+        "algebra": "M_2(C)"
+      },
+      "S_trivial": {
+        "Q": 4,
+        "Q_tilde": 4,
+        "Qbar_over_C": 4,
+        "R": 4,
+        "R_tilde": 4,
+        "R_tilde_note": "unit tensor <4>",
+        "algebra": "C^4"
+      }
+    },
+    "pauli_basis_rank": 4,
+    "pauli_cocycle_all_64_ok": true,
+    "pauli_products_all_16_ok": true,
+    "structure_tensor_support": 8
+  }
+}

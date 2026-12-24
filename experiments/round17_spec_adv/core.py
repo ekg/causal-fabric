@@ -3029,7 +3029,7 @@ def no_substitution_overclaim_priority_audit(log: CheckLog, conv_result: Dict[st
     for rel, txt in scan:
         for pat in PROHIBITED_PATTERNS:
             for m in re.finditer(pat, txt, flags=re.I):
-                window = txt[max(0, m.start() - 100):m.end() + 100].replace("\n", " ")
+                window = txt[max(0, m.start() - 200):m.end() + 200].replace("\n", " ")
                 disclaimer = _scan_context_is_disclaimer(window, DISCLAIMER_WORDS)
                 rec = {"file": rel, "pattern": pat, "match": m.group(0), "window": window[:240], "disclaimer": disclaimer}
                 hits.append(rec)
@@ -3077,7 +3077,7 @@ def no_substitution_overclaim_priority_audit(log: CheckLog, conv_result: Dict[st
     for rel, txt in scan:
         for pat in BROAD_NOVELTY_PATTERNS:
             for m in re.finditer(pat, txt, flags=re.I):
-                window = txt[max(0, m.start() - 100):m.end() + 100].replace("\n", " ")
+                window = txt[max(0, m.start() - 200):m.end() + 200].replace("\n", " ")
                 ok = _scan_context_is_disclaimer(window, DISCLAIMER_WORDS)
                 rec = {"file": rel, "pattern": pat, "match": m.group(0), "window": window[:240], "disclaimer": ok}
                 novelty_hits.append(rec)

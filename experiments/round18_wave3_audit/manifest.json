@@ -1,0 +1,68 @@
+{
+  "check_count": 17,
+  "claim_count": 17,
+  "command": "python3 -m experiments.round18_wave3_audit.run_all",
+  "evidence_type": "independent exact recomputation over Q/GF(2)/GF(3)/GF(4)/exact log2 of central Wave-3 claims (operator_matroids, coherent_trivial_n2, moment_spectral, heterodox3; post-audit geometry_monotones and coherent_algebra/q2_audit cross-checks), target-file sha256 provenance (text-only reads), verdict ledger, discrepancy register, primary source URL/version/theorem provenance",
+  "lane": "round18_wave3_audit",
+  "notes": "Independent adversarial audit of Round-18 Wave-3 targets. All exact checks pass with 0 failures. Central claims independently reproduced: operator invariant axioms and T_sk/S_prime matched-spectrum maxrank separation (2 vs 3); coherent square boxes and target-13 Pauli obstruction; moment B/Delta/M reductions, D2/W3 CVZ separation, p4 certificate, cocycle family, PT ranks, Y3/U3; heterodox3 GF(4) bug refutation and corrected OA data, Q(T_pauli)=Q(M_2)=2 robustness, quadratic Q(M_2)=2/Q(M_3)=6/Q(M_4)=9 and Pauli n<=5 obstructions, CA layout critique. Discrepancies: operator_matroids inherits the buggy GF(4) table (OA dim_W=4 vs true 16); geometry_monotones corrected results but claims.tsv/root claims remain stale; coherent_trivial_n2 bounds superseded by coherent_algebra [6,9]/[6,15]; minor D2 notation and S=|010> label issues; moment tensor-level strictness conditional on unrefereed 2503.22633v1.",
+  "notes_file": "notes.md",
+  "owner": "round18-wave3-audit",
+  "parameters": {
+    "audited_lanes": [
+      "round18_operator_matroids",
+      "round18_coherent_trivial_n2",
+      "round18_moment_spectral",
+      "round18_heterodox3",
+      "round18_geometry_monotones",
+      "round18_coherent_algebra",
+      "round18_q2_audit"
+    ],
+    "base_commit": "6909f78",
+    "caps": {
+      "ca_declared_n_range": [
+        4,
+        60
+      ],
+      "ca_n_max": 64,
+      "coherent_matrix_dim_max": 16,
+      "coherent_target_n_max": 8,
+      "coherent_tensor_power_n_max": 2,
+      "moment_charpoly_side_max": 9,
+      "moment_cocycle_enumeration": "all 2^9 = 512 free-bit assignments",
+      "moment_gauge_enumeration": "all 4^4 = 256 exponent tuples",
+      "moment_gram_side_max": 64,
+      "moment_support_max": 512,
+      "note": "bounded exact computations certify finite facts only",
+      "operator_blowup_d_max": 2,
+      "operator_gf3_enumeration": "dim W <= 4, at most 3^4 = 81 elements",
+      "operator_maxrank_grid": "coeffs in {-1,0,1}^dimW, at most 3^4 = 81 tuples"
+    },
+    "cross_check_lanes": [
+      "round18_geometry_monotones",
+      "round18_coherent_algebra",
+      "round18_q2_audit"
+    ],
+    "exact_arithmetic": "int, fractions.Fraction (Q), GF(2) bit masks, exact GF(3)/GF(4) tables, exact prime-factorised log2 comparisons; no floats, RNG, clock or sibling-lane imports",
+    "primary_lanes": [
+      "round18_operator_matroids",
+      "round18_coherent_trivial_n2",
+      "round18_moment_spectral",
+      "round18_heterodox3"
+    ]
+  },
+  "prefix": "R18W3AUD-",
+  "results_bytes": 208484,
+  "results_file": "data/results.json",
+  "results_sha256": "729199e1857e1f9ac11692c0c2c53f1fdbbad32c046dd099831b7bf83a4ea219",
+  "round": 18,
+  "source_sha256": {
+    "experiments/round18_wave3_audit/__init__.py": "d04a21944bf1b54bf1d20c2def53981a2f16b170c2e31fca807307b86614b2d9",
+    "experiments/round18_wave3_audit/claims.tsv": "6b4c5799b5fd041929b5fa3a673d2dc892e49bc0ae9fefab1fd6f1c1b3ab1252",
+    "experiments/round18_wave3_audit/core.py": "05e09deb826319d1852859c6c5afb73921493e9f1f90852319279adef24601da",
+    "experiments/round18_wave3_audit/notes.md": "30c60866876980e3918bfef4866e0f4d5e88e5e3ec14e712fcaccb5143d90bc5",
+    "experiments/round18_wave3_audit/run_all.py": "74efc90747b5069ed1954a906d4e62da5147bdfd90c9233de90280f9b697c7e7",
+    "experiments/round18_wave3_audit/sections.py": "5be83183062dd4f4163b08375feedfc30e747a7b47c9f21cb9edb1a2d043fd08",
+    "tests/test_round18_wave3_audit.py": "822333addb6cc02ebc9d07ab4260ccc4bf84a1d64c12a338a9d7190aa4ade58b"
+  },
+  "test_command": "python3 -m pytest -q tests/test_round18_wave3_audit.py"
+}

@@ -30,9 +30,9 @@ CAPS = {
     "product_bruteforce_verification_domain": 4,
     "note": (
         "bounded exact searches certify finite statements only; no finite check "
-        "is promoted to an all-n asymptotic theorem.  The unbounded growth claim "
-        "of the organization gap is proved analytically by exact additivity of "
-        "C_realizable under the declared coordinate-wise Cartesian product."
+        "is promoted to an all-n asymptotic theorem.  Product additivity of "
+        "C_realizable is proved analytically; the corrected G* has zero gap "
+        "against the declared bounds including the integer collision bound."
     ),
 }
 
@@ -175,7 +175,10 @@ DEFINITIONS = {
         "R4": (
             "averaging (Plotkin/Bush-type) bound for pairwise-injective families of m partitions of an "
             "n-set: sum_i 1/q_i <= (n-1)/n + m/n (from counting pair-coordinate agreements); sharp "
-            "integer form R4* adds the LP pairwise constraints q_i q_j >= n and q_i in [2, n]"
+            "integer form R4* adds the LP pairwise constraints q_i q_j >= n and q_i in [1, n] "
+            "(constants allowed; q_i in [2,n] is the historical nonconstant variant), and R4c adds "
+            "the integer collision bound sum_i a(q_i) <= C(n,2) where a(q) is the minimum number of "
+            "unordered input pairs identified by a q-class partition"
         ),
         "R5": (
             "vertexwise relaxed-optimum sum: L(v) = least sum of incident half-edge budgets satisfying "
@@ -252,27 +255,30 @@ THEOREMS = [
         "id": "T4-cycles",
         "statement": (
             "Directed cycles are outside the declared DAG model (single-shot semantics; a fixed point "
-            "would be needed).  Undirected cycles in a DAG are exactly reconvergence; the minimal "
-            "reconvergent DAGs with Delta > 0 are the 2-layer broadcast/layer-2 pair-reconvergence "
-            "networks found in checks.small_two_layer_enumeration and checks.pairwise_gap_table."
+            "would be needed).  Undirected cycles in a DAG are exactly reconvergence.  Under the "
+            "declared bound family including R4c (integer collision bound), all declared bounded "
+            "pairwise-injective rows have zero gap; the minimal structural 3-edge counterexample in "
+            "checks.small_two_layer_enumeration remains a kernel-shape obstruction."
         ),
-        "proof": "DAG definition plus T3 for the two-path diamond and the explicit enumerated witnesses.",
+        "proof": "DAG definition plus T3 for the two-path diamond, T5 for the pairwise rows, and the explicit enumerated 3-edge witness.",
         "status": "proved (model scope) + finite certificates",
     },
     {
         "id": "T5-bounded-treewidth",
         "statement": (
             "Treewidth 1 (trees/forests with one source) has Delta = 0 (T2).  For the declared "
-            "2-layer broadcast networks, Delta = 0 iff no pairwise-injective obstruction is present: "
-            "the exact threshold in our tables is m <= q + 1 where q is the largest achievable class "
-            "count with q^2 >= n (Bush/averaging equality case)."
+            "pairwise-injective 2-layer family (n in {4,5,6}, declared m ranges), the exact minimum "
+            "product equals the maximum of R4* and the integer collision bound R4c; all rows have "
+            "Delta = 0 against that declared combined bound.  The historical distinct-partitions-only "
+            "variant has minimum 2916 at (n,m)=(4,7), while the message model with repeated discrete "
+            "partitions has exact minimum 2048."
         ),
         "proof": (
-            "T2 for treewidth 1; the threshold statement is verified exactly by the bounded "
-            "enumeration in checks.pairwise_gap_table (finite n in {4,5,6}, declared m ranges), and "
-            "the averaging inequality of R4 gives the upper side analytically."
+            "T2 for treewidth 1; the pairwise table is verified exactly by the corrected bounded "
+            "enumeration in checks.pairwise_gap_table (profiles with q in [1,n] and self-compatible "
+            "discrete partitions repeated), and R4/R4* / R4c lower bounds are proved in notes.md."
         ),
-        "status": "proved for treewidth 1; finite exact certificates for the 2-layer threshold",
+        "status": "proved for treewidth 1; finite exact certificates for the 2-layer family",
     },
     {
         "id": "T6-linear-vs-nonlinear",
@@ -298,36 +304,37 @@ THEOREMS = [
         "id": "T7-scalable-gap",
         "statement": (
             "Let G* be the 2-layer broadcast network on |X| = 4 with m = 7 source edges broadcast to "
-            "all C(7,2) = 21 output boundaries, each requiring the identity kernel (4 classes).  Then "
-            "C_realizable(G*) = log2 2916 = 2 + 6 log2 3 bits, all declared local bounds are at most "
-            "log2 1458 bits (R4*, dominating R1 = 7 bits, R2 = R1, R3 vacuous, R5 weaker), so "
-            "Delta(G*) = log2(2916/1458) = 1 bit exactly.  For the t-fold coordinate-wise Cartesian "
-            "product G*^{x t} (domain X^t, t copies of the 7 edges, outputs F_{c,ij}(x) = identity of "
-            "x_c), C_realizable is exactly additive: C_realizable(G*^{x t}) = t * log2 2916, and the "
-            "component-wise local bound family gives exactly t * log2 1458, hence "
-            "Delta(G*^{x t}) = t bits, unbounded as t -> infinity, with constant relative gap "
-            "Delta / cost = 1 / (2 + 6 log2 3) = 0.0869... ."
+            "all C(7,2) = 21 output boundaries, each requiring the identity kernel (4 classes).  "
+            "Under the standard message model (repeated discrete partitions allowed), the exact "
+            "realizable minimum product is 2048 = 2^3*4^4, profile (2,2,2,4,4,4,4), attained by the "
+            "three balanced binary splits and four copies of the discrete partition.  R4* with "
+            "q_i in [2,4] (also with q_i in [1,4]) gives 1458, profile (2,3,3,3,3,3,3), so the "
+            "log2-product gap against R4* alone is log2(2048/1458) = log2(1024/729) (~0.490225 bits), "
+            "not 1 bit.  The integer collision bound R4c gives 2048 exactly (sum_i a(q_i) <= 6 and "
+            "(prod q_i)^2 >= 16^7/2^6 = 2^22), closing the gap against the combined declared bounds: "
+            "Delta_combined(G*) = 0.  The historical distinct-partitions-only variant has minimum "
+            "2916 with R4* 1458 (1-bit gap), retained separately as a variant, not the message model. "
+            "For the t-fold Cartesian product, C_realizable is exactly additive; component-wise "
+            "combined bounds give Delta_combined(t G*) = 0."
         ),
         "proof": (
-            "G* optimum by exact bounded enumeration (brute force 15^7 assignments plus an independent "
-            "exact clique/profile search); local bounds by exact LP and exact integer sharp R4* "
-            "search; additivity of C_realizable by the slice-restriction argument (restricting any "
-            "realization of the product to a slice X_c x {y} yields a feasible realization of G* with "
-            "no larger class counts, so cost >= sum_c C_realizable(G*); conversely per-copy optima "
-            "depending only on x_c are feasible), and component-wise evaluation of the declared "
-            "bounds (each bound is a valid lower bound on each single-copy slice instance)."
+            "G* optimum by exact bounded enumeration with replacement and independent collision-set "
+            "lower bound; R4* by exact integer search; collision inequality sum_i a(q_i) <= C(4,2)=6 "
+            "with min a(q)=6,2,1,0 for q=1,2,3,4 gives (prod q_i)^2 >= 16^7/2^6; additivity of "
+            "C_realizable by slice restriction and per-copy construction."
         ),
-        "status": "proved (exact, both finite certificates and analytic additivity)",
+        "status": "proved (exact finite + analytic collision bound + analytic additivity); historical 2916 claim refuted",
     },
     {
         "id": "T8-composition",
         "statement": (
             "C_realizable is exactly additive under coordinate-wise Cartesian products of networks "
-            "(T7 proof); hence the organization gap satisfies Delta(N_1 x N_2) = Delta(N_1) + "
-            "Delta(N_2) for the component-wise declared bound family, and the gap density "
-            "Delta / C_realizable = Delta(G*)/C_realizable(G*) is a product invariant "
-            "(regularization does not remove the gap).  The naive global averaging inequality "
-            "applied to the product edges jointly is exponentially weaker (computed exactly)."
+            "(slice restriction and per-copy construction).  For the declared bound family augmented "
+            "by the integer collision bound R4c, Delta is additive along products; on the corrected "
+            "G*, Delta_combined(G*) = 0.  The historical distinct-partitions-only gadget has a "
+            "separately labeled constant-density 1-bit gap (Delta_distinct(t G*_distinct) = t), not "
+            "a gap of the standard message model.  The naive global averaging inequality applied "
+            "jointly across product edges is invalid and exponentially weaker."
         ),
         "proof": (
             "Slice restriction + separate combination (proved); exact finite verification of "
@@ -335,7 +342,7 @@ THEOREMS = [
             "exact computation of the naive global averaging bound on the product."
         ),
         "status": "proved + finite exact verification",
-    },
+    }
 ]
 
 # ---------------------------------------------------------------------------
@@ -701,87 +708,135 @@ def check_pairwise_gap_table():
         for m in range(2, mmax + 1):
             r = core.pairwise_min_product(n, m, cap_nodes=CAPS["pairwise_profile_dfs_node_cap"])
             r4 = core.sharp_pairwise_bound(n, m)
-            lp_half = Fraction(m, 2)  # LP cost = (m/2) log2 n  -> product = n^{m/2}
-            # compare n^{m/2} with integer r4 product: compare n^m with r4^2
-            bound = r4["min_product"]
-            which = "R4*"
-            if bound is None:
-                which = "R4*-infeasible"
-            else:
-                if Fraction(n) ** m > Fraction(bound) ** 2:
-                    which = "LP"
-                    bound = None
+            r4_nonconst = core.sharp_pairwise_bound(n, m, qmin=2)
+            coll = core.collision_bound_product(n, m, include_constants=True)
+            bounds = [x for x in (r4["min_product"], coll["min_product"]) if x is not None]
+            combined = max(bounds) if bounds else None
+            lp_bound = Fraction(n) ** m
+            which = "R4*+R4c"
+            if combined is None:
+                which = "infeasible-bound"
+            elif lp_bound > Fraction(combined) ** 2:
+                which = "LP"
             row = {
                 "n": n,
                 "m": m,
                 "feasible": r["feasible"],
                 "realizable_product": r["min_product"],
                 "realizable_class_profile": r["min_class_profile"],
-                "lp_product_description": "n^(m/2) = %d^(%s)" % (n, lp_half),
+                "optimal_partitions": r["optimal_partitions"],
+                "lp_product_description": "n^(m/2) = %d^(%s)" % (n, Fraction(m, 2)),
                 "r4_star_product": r4["min_product"],
                 "r4_star_profile": r4["min_class_profile"],
+                "r4_star_nonconstant_product": r4_nonconst["min_product"],
+                "collision_bound_product": coll["min_product"],
+                "collision_bound_profile": coll["min_class_profile"],
+                "combined_local_bound_product": combined,
                 "dominating_bound": which,
                 "search_nodes": r["search_nodes"],
             }
-            if r["feasible"] and r4["min_product"] is not None:
-                ratio_sq = Fraction(r["min_product"]) ** 2 / Fraction(r4["min_product"]) ** 2
-                row["gap_ratio_squared_vs_r4_star"] = str(ratio_sq)
-                row["gap_positive"] = ratio_sq > 1
+            if r["min_product"] is not None and combined is not None:
+                row["gap_vs_combined_positive"] = r["min_product"] > combined
+                row["gap_vs_combined_ratio"] = str(Fraction(r["min_product"], combined))
+                row["delta_vs_combined_is_zero"] = r["min_product"] == combined
+            if r["min_product"] is not None and r4["min_product"] is not None:
+                row["gap_vs_r4_star_only_positive"] = r["min_product"] > r4["min_product"]
+                row["gap_vs_r4_star_only_ratio"] = str(Fraction(r["min_product"], r4["min_product"]))
             rows.append(row)
-    positive = [x for x in rows if x.get("gap_positive")]
-    # full reconstruction of the canonical gadget (n=4, m=7)
+    positive_combined = [x for x in rows if x.get("gap_vs_combined_positive")]
+    positive_r4_only = [x for x in rows if x.get("gap_vs_r4_star_only_positive")]
     canon = core.pairwise_min_product(4, 7, cap_nodes=CAPS["pairwise_profile_dfs_node_cap"])
+    canon_distinct = core.pairwise_min_product_distinct(4, 7)
     r4c = core.sharp_pairwise_bound(4, 7)
-    # infeasibility witness: every tuple with product <= R4* product fails
+    r4c_nonconst = core.sharp_pairwise_bound(4, 7, qmin=2)
+    collc = core.collision_bound_product(4, 7, include_constants=True)
+    combined_c = max(r4c["min_product"], collc["min_product"])
+    parts = core.gen_partitions(4)
+    # Exact witness: enumerate the historical 16 R4*-profiles (q>=2) and all
+    # q>=1 profiles up to the combined/collision bound.
     witness = None
     if r4c["min_product"] is not None:
-        parts = core.gen_partitions(4)
-        # enumerate all profiles with product == r4 product that satisfy the R4* necessary conditions
         feasible_cheaper = 0
-        for prof in core._profiles(4, 7):
+        for prof in core._profiles(4, 7, qmin=2):
             if core.prod_of(prof) > r4c["min_product"]:
                 continue
             ok, _ = core._profile_feasible(4, prof, cap_nodes=200000)
             if ok:
                 feasible_cheaper += 1
+        feasible_at_or_below_2048 = 0
+        for prof in core._profiles(4, 7, qmin=1):
+            if core.prod_of(prof) > 2048:
+                continue
+            ok, _ = core._profile_feasible(4, prof, cap_nodes=200000)
+            if ok:
+                feasible_at_or_below_2048 += 1
         witness = {
             "r4_star_product": r4c["min_product"],
             "r4_star_profile": r4c["min_class_profile"],
-            "profiles_at_or_below_bound": sum(
-                1 for prof in core._profiles(4, 7) if core.prod_of(prof) <= r4c["min_product"]
-            ),
-            "feasible_profiles_at_or_below_bound": feasible_cheaper,
+            "r4_star_nonconstant_product": r4c_nonconst["min_product"],
+            "collision_bound_product": collc["min_product"],
+            "combined_bound_product": combined_c,
+            "profiles_at_or_below_r4_star_q_1_to_4": sum(
+                1 for prof in core._profiles(4, 7, qmin=1)
+                if core.prod_of(prof) <= r4c["min_product"]),
+            "profiles_at_or_below_r4_star_q_2_to_4": sum(
+                1 for prof in core._profiles(4, 7, qmin=2)
+                if core.prod_of(prof) <= r4c["min_product"]),
+            "feasible_profiles_at_or_below_r4_star": feasible_cheaper,
+            "profiles_at_or_below_2048": sum(
+                1 for prof in core._profiles(4, 7, qmin=1)
+                if core.prod_of(prof) <= 2048),
+            "feasible_profiles_at_or_below_2048": feasible_at_or_below_2048,
         }
     ok = (
         len(rows) > 0
-        and any(x["gap_positive"] for x in rows)
-        and canon["min_product"] == 2916
+        and positive_combined == []
+        and len(positive_r4_only) > 0
+        and canon["min_product"] == 2048
+        and canon["min_class_profile"] == [2, 2, 2, 4, 4, 4, 4]
+        and canon_distinct["min_product"] == 2916
         and r4c["min_product"] == 1458
+        and collc["min_product"] == 2048
+        and combined_c == 2048
         and witness is not None
-        and witness["feasible_profiles_at_or_below_bound"] == 0
+        and witness["feasible_profiles_at_or_below_r4_star"] == 0
+        and witness["feasible_profiles_at_or_below_2048"] == 1
     )
     return {
         "name": "pairwise_gap_table",
         "passed": bool(ok),
         "rows": rows,
-        "positive_gap_rows": positive,
+        "positive_gap_rows": positive_combined,
+        "positive_gap_vs_r4_star_only_rows": positive_r4_only,
         "canonical_gadget": {
             "n": 4,
             "m": 7,
             "realizable_product": canon["min_product"],
             "realizable_class_profile": canon["min_class_profile"],
             "optimal_partitions": canon["optimal_partitions"],
+            "distinct_only_variant_product": canon_distinct["min_product"],
+            "distinct_only_variant_profile": canon_distinct["min_class_profile"],
+            "distinct_only_variant_partitions": canon_distinct["optimal_partitions"],
             "r4_star_product": r4c["min_product"],
-            "gap_bits_symbolic": "log2(2916/1458) = 1",
-            "gap_exact_ratio": "2916/1458 = 2",
+            "r4_star_nonconstant_product": r4c_nonconst["min_product"],
+            "collision_bound_product": collc["min_product"],
+            "combined_bound_product": combined_c,
+            "gap_vs_r4_star_ratio": str(Fraction(canon["min_product"], r4c["min_product"])),
+            "gap_vs_r4_star_log2_symbolic": "log2(2048/1458) = log2(1024/729)",
+            "gap_vs_combined_ratio": str(Fraction(canon["min_product"], combined_c)),
+            "delta_vs_combined_bits": 0,
             "infeasibility_witness": witness,
         },
+        "historical_refuted": {
+            "claim": "G* optimum 2916, R4* 1458, Delta=1 bit and Delta(tG*)=t for the standard model",
+            "verdict": "refuted: repeated discrete partitions give 2048 and collision bound R4c closes the gap; 2916 is exact only in the distinct-only variant",
+        },
         "note": (
-            "realizable optimum is exact by the bounded profile/clique search (and cross-checked by "
-            "brute force for n=4, m in {2,3,4} in check_realizable_cross_check); R4* combines the LP "
-            "pairwise capacity constraints, the pair-agreement (Plotkin/Bush) inequality and "
-            "integrality; positive gap rows are exactly those where the structural design obstruction "
-            "strictly exceeds every declared cardinality bound."
+            "Realizable optima are exact by bounded profile/self-compatible-discrete search "
+            "(cross-checked against brute force for n=4,m in {2,3,4}) and include constants q=1. "
+            "R4* uses exact averaging and capacity constraints; R4c is the exact integer collision "
+            "bound.  The combined bound equals the exact optimum on every declared row, so no "
+            "organization gap remains in this pairwise family."
         ),
     }
 
@@ -812,39 +867,45 @@ def check_realizable_cross_check():
 
 
 def check_scalable_family():
-    P_single = 2916  # exact realizable product for the n=4, m=7 gadget
-    B_single = 1458  # sharp R4* local bound product
+    P_single = 2048  # corrected exact realizable product for n=4, m=7
+    B_single = 2048  # combined R4*+R4c local bound
+    R4_ONLY = 1458
+    P_HIST = 2916   # historical distinct-partitions-only variant
+    B_HIST = 1458
     rows = []
     for t in CAPS["scalable_product_copies_t"]:
-        gap_ratio = Fraction(P_single, B_single) ** t  # = 2^t
+        ratio = Fraction(P_single, B_single) ** t
         rows.append(
             {
                 "t": t,
                 "realizable_product": P_single ** t,
                 "componentwise_local_bound_product": B_single ** t,
-                "lp_bound_product_description": "2^(7*%d) = 4^(7*%d/2)" % (t, t),
-                "gap_ratio": str(gap_ratio),
-                "gap_bits_symbolic": "log2(%d)" % gap_ratio,
-                "gap_equals_t_bits": gap_ratio == 2 ** t,
+                "gap_ratio": str(ratio),
+                "gap_equals_zero": ratio == 1,
+                "gap_equals_t_bits": ratio == 2 ** t,
             }
         )
-    # brute-force verification of exact additivity on a tiny product:
-    # single gadget: |X| = 2, m = 2, one output (the single pair) with identity kernel (2 classes)
+    historical_rows = []
+    for t in CAPS["scalable_product_copies_t"]:
+        ratio = Fraction(P_HIST, B_HIST) ** t
+        historical_rows.append({
+            "t": t,
+            "distinct_only_realizable_product": P_HIST ** t,
+            "r4_star_only_bound_product": B_HIST ** t,
+            "historical_distinct_gap_ratio": str(ratio),
+            "historical_gap_equals_t_bits": ratio == 2 ** t,
+        })
+    # brute-force verification of exact additivity on a tiny product
     id2 = core.identity_partition(2)
     single = core.Network(
         2, ["a0", "a1"], ["a0", "a1"], [], [("o", ["a0", "a1"], id2)], caps={"a0": 2, "a1": 2}
     )
     r_single = single.realizable()
-    # product gadget on X1 x X2 (4 points, encoded i = 2*x1 + x2):
-    # copy-1 edges a0,a1 feed output deciding x1 (kernel ker1); copy-2 edges b0,b1 decide x2
     ker1 = core._canon([i // 2 for i in range(4)])
     ker2 = core._canon([i % 2 for i in range(4)])
     edges = ["a0", "a1", "b0", "b1"]
     net = core.Network(
-        4,
-        edges,
-        edges,
-        [],
+        4, edges, edges, [],
         [("o1", ["a0", "a1"], ker1), ("o2", ["b0", "b1"], ker2)],
         caps={e: 4 for e in edges},
     )
@@ -852,9 +913,11 @@ def check_scalable_family():
     expected = r_single["min_product"] ** 2
     add_ok = r["min_product"] == expected
     ok = (
-        all(x["gap_equals_t_bits"] for x in rows)
+        all(x["gap_equals_zero"] for x in rows)
+        and all(x["historical_gap_equals_t_bits"] for x in historical_rows)
         and add_ok
-        and Fraction(P_single, B_single) == 2
+        and Fraction(P_single, B_single) == 1
+        and Fraction(P_HIST, B_HIST) == 2
     )
     return {
         "name": "scalable_family_and_additivity",
@@ -864,13 +927,23 @@ def check_scalable_family():
             "m": 7,
             "pair_outputs": 21,
             "realizable_product": P_single,
-            "realizable_cost_symbolic": "log2(2916) = 2 + 6*log2(3) bits",
-            "r4_star_bound_product": B_single,
-            "local_bound_cost_symbolic": "log2(1458) = 1 + 6*log2(3) bits",
-            "delta_bits": 1,
-            "delta_exact_ratio": "2916/1458 = 2",
+            "realizable_class_profile": [2, 2, 2, 4, 4, 4, 4],
+            "realizable_cost_symbolic": "log2(2048) = 11 bits",
+            "r4_star_product": R4_ONLY,
+            "collision_bound_product": B_single,
+            "combined_local_bound_product": B_single,
+            "delta_vs_combined_bits": 0,
+            "gap_vs_r4_star_ratio": str(Fraction(P_single, R4_ONLY)),
+            "gap_vs_r4_star_log2_symbolic": "log2(2048/1458) = log2(1024/729)",
         },
         "product_rows": rows,
+        "historical_distinct_only_variant": {
+            "labeled": "historical distinct-partitions-only variant (not standard message model)",
+            "realizable_product": P_HIST,
+            "r4_star_product": B_HIST,
+            "delta_bits_per_copy": 1,
+            "rows": historical_rows,
+        },
         "additivity_bruteforce_check": {
             "single_network": "|X|=2, m=2, one output with identity (2-class) kernel",
             "single_min_product": r_single["min_product"],
@@ -880,24 +953,16 @@ def check_scalable_family():
             "passed": bool(add_ok),
         },
         "claim": (
-            "Delta(G*^{x t}) = t bits exactly; unbounded in t; relative gap constant "
-            "1/(2+6*log2(3))."
+            "C_realizable is exactly additive under coordinate-wise Cartesian products; "
+            "Delta_combined(G*^{x t})=0 under the declared bound family including R4c. "
+            "The historical distinct-only t-bit gap is refuted for the standard message model."
         ),
         "honest_limits": [
-            "unbounded growth is obtained by the declared coordinate-wise Cartesian product of the "
-            "7-edge gadget (an explicitly allowed product/composition construction); the gap per "
-            "copy is constant (1 bit) and the realizable cost per copy is constant, so the relative "
-            "gap does not grow with t",
-            "no superlinear-in-gadget-size or growing-relative-gap asymptotic family is proved here; "
-            "for fixed |X| the single-network gap is bounded (the pair-agreement inequality caps m at "
-            "the design maximum)",
-            "a strictly stronger hypothetical local bound (the exact extremal least-product "
-            "pairwise-orthogonal partition design) would close the cost gap for this gadget; "
-            "computing that extremal function is open in general (it contains the MOLS/OA existence "
-            "problem, e.g. no OA(36,4,6,2) by Tarry)",
+            "with the integer collision bound R4c combined with R4*, the corrected G* and all declared pairwise rows have zero gap; no unbounded gap is claimed for the standard pairwise family",
+            "the distinct-partitions-only variant has a constant 1-bit per-copy gap against R4* alone, but it is not the message-model optimum and is retained only as a labeled historical variant",
+            "no superlinear-in-gadget-size or growing-relative-gap asymptotic family is proved here; the stronger connected high-girth program is stated separately in Round-20 work",
         ],
     }
-
 
 # ---------------------------------------------------------------------------
 # check 7: linear (GF(2)) vs nonlinear messages
@@ -1072,24 +1137,28 @@ def check_linear_vs_nonlinear():
 
 
 def check_composition():
-    P, B = 2916, 1458
+    P, B = 2048, 2048
     rows = []
     for t in (1, 2, 3):
         rows.append(
             {
                 "t": t,
-                "realizable_cost_symbolic": "log2(2916^%d) = %d*(2+6*log2(3))" % (t, t),
-                "componentwise_local_bound_symbolic": "log2(1458^%d)" % t,
-                "delta_bits": t,
-                "delta_over_cost_symbolic": "1/(2+6*log2(3))",
+                "realizable_cost_symbolic": "log2(2048^%d) = %d*log2(2048)" % (t, t),
+                "componentwise_local_bound_symbolic": "log2(2048^%d)" % t,
+                "delta_bits": 0,
+                "delta_over_cost_symbolic": "0",
             }
         )
-    # naive global averaging applied across all product edges (t = 2): NOT a valid bound,
-    # because the pair-agreement premise fails across copies; compute the exact comparison.
+    historical_rows = [
+        {
+            "t": t,
+            "historical_distinct_only_gap_bits": t,
+            "labeled": "historical distinct-only variant (not standard message model)",
+        } for t in (1, 2, 3)
+    ]
     t = 2
     n_prod, m_prod = 4 ** t, 7 * t
     rhs = Fraction(n_prod - 1, n_prod) + Fraction(m_prod, n_prod)
-    # AM-GM product bound implied by the naive inequality: (m / rhs)^m
     naive_product = (Fraction(m_prod) / rhs) ** m_prod
     realizable_product = P ** t
     rows_naive = {
@@ -1108,26 +1177,25 @@ def check_composition():
         ),
     }
     ok = (
-        rows[1]["delta_bits"] == 2
-        and rows[2]["delta_bits"] == 3
+        all(x["delta_bits"] == 0 for x in rows)
+        and all(x["historical_distinct_only_gap_bits"] == x["t"] for x in historical_rows)
         and rows_naive["naive_bound_exceeds_truth"] is True
     )
     return {
         "name": "composition_parallel_product_regularization",
         "passed": bool(ok),
         "rows": rows,
+        "historical_distinct_only_rows": historical_rows,
         "naive_global_averaging_on_product": rows_naive,
         "notes": [
             "C_realizable is exactly additive under coordinate-wise Cartesian products (slice "
             "restriction lower bound + per-copy construction upper bound)",
-            "Delta is exactly additive for the component-wise bound family; gap density "
-            "Delta / C_realizable is a product invariant, so no regularization/repetition removes "
-            "the gap: min_t Delta(t G)/t = Delta(G) = 1 bit",
+            "with R4c included, Delta is additive along products and Delta_combined(t G*)=0; "
+            "historical distinct-only gap density 1/(2+6 log2 3) is retained as a refuted variant",
             "tensor-style products (requiring joint injectivity across all coordinates) behave "
             "differently and are outside the declared bound family",
         ],
     }
-
 
 # ---------------------------------------------------------------------------
 # check 9: source ledger

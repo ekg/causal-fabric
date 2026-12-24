@@ -793,11 +793,13 @@ def _orthogonality_graph(n):
     return parts, adj
 
 
-def _orthogonality_bitsets(n):
+def _orthogonality_bitsets(n, include_self=False):
     parts = gen_partitions(n)
     m = len(parts)
     bits = [0] * m
     for i in range(m):
+        if include_self and pairwise_orthogonal(parts[i], parts[i], n):
+            bits[i] |= 1 << i
         for j in range(i + 1, m):
             if pairwise_orthogonal(parts[i], parts[j], n):
                 bits[i] |= 1 << j
@@ -808,14 +810,16 @@ def _orthogonality_bitsets(n):
 _BITSET_CACHE = {}
 
 
-def _get_bitsets(n):
-    if n not in _BITSET_CACHE:
-        _BITSET_CACHE[n] = _orthogonality_bitsets(n)
-    return _BITSET_CACHE[n]
+def _get_bitsets(n, include_self=False):
+    key = (n, bool(include_self))
+    if key not in _BITSET_CACHE:
+        _BITSET_CACHE[key] = _orthogonality_bitsets(n, include_self=include_self)
+    return _BITSET_CACHE[key]
 
 
-def _profiles(n, m):
-    """Nondecreasing class-count profiles q_1 <= ... <= q_m with q_i in [2, n]."""
+def _profiles(n, m, qmin=1):
+    """Nondecreasing class-count profiles q_1 <= ... <= q_m in [qmin, n].
+    The default qmin=1 includes the constant partition (one class)."""
     out = []
 
     def rec(start, left, cur):
@@ -825,20 +829,24 @@ def _profiles(n, m):
         for q in range(start, n + 1):
             rec(q, left - 1, cur + [q])
 
-    rec(2, m, [])
+    rec(qmin, m, [])
     return out
 
 
-def _profile_feasible(n, profile, cap_nodes=400000, counter=None):
-    """Exact existence test: pairwise-orthogonal partitions with the given
-    class counts (one partition per profile entry).  Bitset DFS with
-    within-group symmetry breaking (indices strictly increasing inside a
-    repeated class count) and cardinality pruning."""
-    parts, bits = _get_bitsets(n)
+def _profile_feasible(n, profile, cap_nodes=400000, counter=None,
+                      distinct_only=False):
+    """Exact existence test for pairwise-orthogonal partitions with the given
+    class counts (one partition per profile entry).
+
+    Under the message model a discrete partition is pairwise orthogonal to
+    itself, so it may be reused on several edges.  Non-discrete partitions
+    cannot repeat on a constrained pair because meet(p,p)=p is not discrete.
+    ``distinct_only=True`` keeps the historical all-distinct variant.
+    """
+    parts, bits = _get_bitsets(n, include_self=not distinct_only)
     groups = {}
     for i, p in enumerate(parts):
-        groups.setdefault(class_count(p), 0)
-        groups[class_count(p)] |= 1 << i
+        groups[class_count(p)] = groups.get(class_count(p), 0) | (1 << i)
     prof = list(profile)
     result = [None]
 
@@ -850,15 +858,23 @@ def _profile_feasible(n, profile, cap_nodes=400000, counter=None):
         if pos == len(prof):
             result[0] = chosen
             return True
-        # cardinality pruning: each remaining class count needs enough candidates
         need = {}
         for q in prof[pos:]:
             need[q] = need.get(q, 0) + 1
         for q, r in need.items():
-            if bin(mask & groups[q]).count("1") < r:
+            if q == n and not distinct_only:
+                if not (mask & groups[q]):
+                    return False
+            elif bin(mask & groups[q]).count("1") < r:
                 return False
         q = prof[pos]
         cand_mask = mask & groups[q]
+        if q == n and not distinct_only:
+            if not cand_mask:
+                return False
+            i = (cand_mask & -cand_mask).bit_length() - 1
+            return dfs(pos + 1, mask & bits[i], chosen + [i],
+                       low if pos > 0 and prof[pos - 1] == q else i)
         if pos > 0 and prof[pos] == prof[pos - 1]:
             cand_mask &= ~((1 << (low + 1)) - 1)
         while cand_mask:
@@ -873,14 +889,14 @@ def _profile_feasible(n, profile, cap_nodes=400000, counter=None):
     return ok, result[0]
 
 
-def pairwise_min_product(n, m, cap_nodes=400000):
+def pairwise_min_product(n, m, cap_nodes=400000, distinct_only=False):
     """Exact minimum prod_i |pi_i| for m partitions of range(n) with all
     pairwise meets = identity (the 2-layer pairwise-injective gadget), or None
     if infeasible.
 
-    Exact bounded search: profiles (nondecreasing class-count tuples, q_i in
-    [2, n]) are tested in increasing product order by an exact bitset DFS
-    feasibility check; the first feasible profile gives the minimum product.
+    With standard message semantics a discrete partition may repeat because it
+    is self-orthogonal; non-discrete partitions cannot repeat on a constrained
+    pair.  ``distinct_only=True`` returns the historical all-distinct variant.
     """
     counter = [0]
     best = None
@@ -891,7 +907,9 @@ def pairwise_min_product(n, m, cap_nodes=400000):
     for prof in sorted(_profiles(n, m), key=lambda t: (prod_of(t), t)):
         if best is not None and prod_of(prof) >= best:
             break
-        ok, chosen = _profile_feasible(n, prof, cap_nodes=cap_nodes, counter=counter)
+        ok, chosen = _profile_feasible(
+            n, prof, cap_nodes=cap_nodes, counter=counter,
+            distinct_only=distinct_only)
         if ok:
             best = prod_of(prof)
             best_profile = prof
@@ -911,7 +929,15 @@ def pairwise_min_product(n, m, cap_nodes=400000):
         "search_nodes": counter[0],
         "num_partitions": len(parts),
         "max_clique_size": max_clique_size(n) if n <= 6 else None,
+        "distinct_only": bool(distinct_only),
+        "allow_repeated_discrete": not distinct_only,
     }
+
+
+def pairwise_min_product_distinct(n, m, cap_nodes=400000):
+    """Historical all-partitions-distinct variant (not the message model)."""
+    return pairwise_min_product(
+        n, m, cap_nodes=cap_nodes, distinct_only=True)
 
 
 def prod_of(t):
@@ -950,15 +976,17 @@ def max_clique_size(n):
     return best[0]
 
 
-def sharp_pairwise_bound(n, m):
+def sharp_pairwise_bound(n, m, qmin=1):
     """R4*: sharp integer local bound combining the LP pairwise capacity
     constraints q_i*q_j >= n, the averaging (Plotkin/Bush) inequality
         sum_i 1/q_i <= (n-1)/n + m/n,
-    and integrality q_i in [2, n].
+    and integrality q_i in [qmin, n].  Default qmin=1 includes constants
+    (q=1); qmin=2 reproduces the historical nonconstant domain (for which
+    the n=4,m=7 minimum is 1458; with qmin=1 it is also 1458).
 
     Every realizable pairwise-injective family satisfies all three, hence its
     product prod_i q_i is at least the minimum computed here (a valid lower
-    bound on the realizable cost 2^? product).  Exact integer search.
+    bound).  Exact integer search.
     """
     rhs = Fraction(n - 1, n) + Fraction(m, n)
     best = None
@@ -979,11 +1007,64 @@ def sharp_pairwise_bound(n, m):
                 continue
             rec(q, left - 1, cur + Fraction(1, q), prof + [q])
 
-    rec(2, m, Fraction(0), [])
+    rec(qmin, m, Fraction(0), [])
     return {
         "n": n,
         "m": m,
+        "q_min": qmin,
         "agreement_rhs": str(rhs),
+        "min_product": best,
+        "min_class_profile": None if best_prof is None else list(best_prof),
+    }
+
+
+def min_collisions_for_classes(n, q):
+    """Minimum unordered input pairs identified by any q-class partition of
+    an n-set: balanced block sizes minimize sum_i C(s_i,2) by convexity."""
+    if q < 1 or q > n:
+        raise ValueError("q must be in 1..n")
+    base, extra = divmod(n, q)
+    sizes = [base + (1 if i < extra else 0) for i in range(q)]
+    return sum(s * (s - 1) // 2 for s in sizes)
+
+
+def collision_bound_product(n, m, include_constants=True):
+    """Integer collision-set lower bound for m pairwise-injective partitions.
+
+    For a partition with q classes let a(q) be the number of unordered input
+    pairs it identifies.  Pairwise injectivity makes the m collision sets
+    pairwise disjoint, so sum_i a(q_i) <= C(n,2).  Minimizing prod_i q_i over
+    integer profiles satisfying this inequality is a valid lower bound; the
+    default includes q=1 (constant partition), which is also covered by the
+    same collision argument.
+    """
+    qmin = 1 if include_constants else 2
+    cap_collisions = n * (n - 1) // 2
+    best = None
+    best_prof = None
+
+    def rec(start, left, collisions, prof):
+        nonlocal best, best_prof
+        if left == 0:
+            if collisions <= cap_collisions:
+                p = prod_of(prof)
+                if best is None or p < best or (p == best and tuple(prof) < best_prof):
+                    best = p
+                    best_prof = tuple(prof)
+            return
+        for q in range(start, n + 1):
+            a = min_collisions_for_classes(n, q)
+            if collisions + a > cap_collisions:
+                continue
+            rec(q, left - 1, collisions + a, prof + [q])
+
+    rec(qmin, m, 0, [])
+    return {
+        "n": n,
+        "m": m,
+        "include_constants": bool(include_constants),
+        "min_collisions": {str(q): min_collisions_for_classes(n, q)
+                           for q in range(1, n + 1)},
         "min_product": best,
         "min_class_profile": None if best_prof is None else list(best_prof),
     }

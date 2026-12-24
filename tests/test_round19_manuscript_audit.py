@@ -176,12 +176,12 @@ def test_manifest_verification_and_root_claims():
     assert mv["mismatches"] == []
     assert mv["schema_issues"] == []
     rc = RESULTS["root_claims"]
-    assert rc["r19_row_count"] == 135
+    assert rc["r19_row_count"] == 139
     assert rc["bad_statuses"] == []
     assert rc["manuscript_claim_refs_missing"] == []
     assert rc["lane_claim_counts"]["claim_counts"] == {
         "round19_foundation": 12, "round19_distinctions": 13,
-        "round19_gap": 12, "round19_algebra": 9, "round19_resource": 9,
+        "round19_gap": 16, "round19_algebra": 9, "round19_resource": 9,
         "round19_ca_recovery": 13, "round19_cybernetics": 12,
         "round19_prior_art": 16}
     bad = rc["lane_claim_counts"]["bad_claims"]

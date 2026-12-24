@@ -45,7 +45,7 @@
       "ok": true
     },
     {
-      "detail": "135 R19 root claims (historical 96 target rows preserved plus audit rows); all manuscript claim refs exist; 0 non-vocabulary lane statuses; stated test counts match",
+      "detail": "139 R19 root claims (historical 96 target rows preserved plus audit rows); all manuscript claim refs exist; 0 non-vocabulary lane statuses; stated test counts match",
       "id": "C06",
       "name": "root claims coverage and test-count cross-check",
       "ok": true
@@ -216,8 +216,8 @@
       },
       {
         "lane": "round19_gap",
-        "manifest_sha256": "44e705a1e91442578a57aaad4234b714052336dab8b5bc2d55a43199e52f9d5a",
-        "results_sha256": "11c732066f81cc7dd770acd97ebdec90bb447277b7ff07169c05ac42a02917cf"
+        "manifest_sha256": "d496e6bf0216dec7c6c4fdc8149848e97e3c7899d50db000115d5ad832748541",
+        "results_sha256": "e7bcd640e4a6e787c7004cfd8410cd8856dfb4a53744e65ac6c4e416b039480d"
       },
       {
         "lane": "round19_algebra",
@@ -247,9 +247,9 @@
     ],
     "root_files": [
       {
-        "bytes": 60668,
+        "bytes": 62765,
         "path": "manuscript_necessary_organization.md",
-        "sha256": "756950d5dcf166771378b8e90f6483d5492ad891c64370d7dc877a87b403e813"
+        "sha256": "290c603fe6c0fb7426e96481a7ccf90e2646f7f4f1639770a1993f62b02c4215"
       },
       {
         "bytes": 10907,
@@ -257,9 +257,9 @@
         "sha256": "258263fae2dffa5ae4c4294f017122bf1e75b1d3489bef2429d14bebde79527e"
       },
       {
-        "bytes": 5578754,
+        "bytes": 5584552,
         "path": "claims.tsv",
-        "sha256": "fcd6222087c608f3a4c2c7370b4836097f46e4bf8e11ecbc0c28033b17541417"
+        "sha256": "855466cf2ff61b9f5e8eca0c4772daea603807c761e4cd03fb4f8669b37ea465"
       },
       {
         "bytes": 66339,
@@ -295,9 +295,9 @@
       {
         "basename_only_keys": [],
         "check_count": 10,
-        "claim_count": 12,
+        "claim_count": 16,
         "lane": "round19_gap",
-        "results_sha256": "11c732066f81cc7dd770acd97ebdec90bb447277b7ff07169c05ac42a02917cf",
+        "results_sha256": "e7bcd640e4a6e787c7004cfd8410cd8856dfb4a53744e65ac6c4e416b039480d",
         "source_entries": 7
       },
       {
@@ -378,7 +378,7 @@
       "R19GAP-01",
       "R19GAP-03",
       "R19GAP-06",
-      "R19GAP-08",
+      "R19GAP-13",
       "R19RES-01",
       "R19RES-03",
       "R19RES-04",
@@ -414,7 +414,7 @@
       "R19GAP-01",
       "R19GAP-03",
       "R19GAP-06",
-      "R19GAP-08",
+      "R19GAP-13",
       "R19RES-01",
       "R19RES-03",
       "R19RES-04",
@@ -426,10 +426,12 @@
   },
   "manuscript_tokens": {
     "0/4-one-state": true,
+    "1024/729": true,
     "14563/9": true,
     "1458": true,
     "17404": true,
     "19683": true,
+    "2048": true,
     "2224/2224": true,
     "2592>2500": true,
     "27 source records": true,
@@ -440,6 +442,8 @@
     "493": true,
     "7,425": true,
     "AND-two-classes": true,
+    "Delta_combined": true,
+    "R4c": true,
     "audit-lanes-cited": true,
     "finite-interface-subtitle": true,
     "mangled-sentence-absent": true,
@@ -895,15 +899,15 @@
         "actual": [
           4,
           7,
-          2916,
+          2048,
           1458,
           [
-            3,
-            3,
-            3,
-            3,
-            3,
-            3,
+            2,
+            2,
+            2,
+            4,
+            4,
+            4,
             4
           ],
           [
@@ -916,21 +920,22 @@
             3
           ],
           16,
-          0
+          0,
+          2916
         ],
         "equal": true,
         "expected": [
           4,
           7,
-          2916,
+          2048,
           1458,
           [
-            3,
-            3,
-            3,
-            3,
-            3,
-            3,
+            2,
+            2,
+            2,
+            4,
+            4,
+            4,
             4
           ],
           [
@@ -943,45 +948,50 @@
             3
           ],
           16,
-          0
+          0,
+          2916
         ],
         "id": "G07",
         "lane": "round19_gap",
-        "manuscript_token": "2916=2\u00b73^6",
+        "manuscript_token": "2048=2^3\u00b74^4",
         "manuscript_token_present": true,
-        "probe": false,
+        "probe": true,
         "source_path": "checks[pairwise].canonical_gadget"
       },
       {
         "actual": [
-          144,
-          108
+          128,
+          108,
+          128
         ],
         "equal": true,
         "expected": [
-          144,
-          108
+          128,
+          108,
+          128
         ],
         "id": "G08",
         "lane": "round19_gap",
-        "manuscript_token": "realizable 144 vs R4* 108",
-        "manuscript_token_present": false,
+        "manuscript_token": "R4c",
+        "manuscript_token_present": true,
         "probe": false,
         "source_path": "checks[pairwise].rows[(4,5)]"
       },
       {
         "actual": [
-          2916,
-          1458
+          2048,
+          1458,
+          2048
         ],
         "equal": true,
         "expected": [
-          2916,
-          1458
+          2048,
+          1458,
+          2048
         ],
         "id": "G09",
         "lane": "round19_gap",
-        "manuscript_token": "(|X|,m)=(4,7)",
+        "manuscript_token": "log2(1024/729)",
         "manuscript_token_present": true,
         "probe": false,
         "source_path": "checks[pairwise].rows[(4,7)]"
@@ -1011,21 +1021,23 @@
         "actual": [
           7,
           21,
-          2916,
+          2048,
           1458,
-          1
+          0,
+          2048
         ],
         "equal": true,
         "expected": [
           7,
           21,
-          2916,
+          2048,
           1458,
-          1
+          0,
+          2048
         ],
         "id": "G11",
         "lane": "round19_gap",
-        "manuscript_token": "\u0394(tG*)=t",
+        "manuscript_token": "\u0394_combined(G*)=0",
         "manuscript_token_present": true,
         "probe": false,
         "source_path": "checks[scalable_family].gadget"
@@ -1938,7 +1950,7 @@
         "round19_cybernetics": 12,
         "round19_distinctions": 13,
         "round19_foundation": 12,
-        "round19_gap": 12,
+        "round19_gap": 16,
         "round19_prior_art": 16,
         "round19_resource": 9
       }
@@ -1974,7 +1986,7 @@
       "R19GAP-01",
       "R19GAP-03",
       "R19GAP-06",
-      "R19GAP-08",
+      "R19GAP-13",
       "R19RES-01",
       "R19RES-03",
       "R19RES-04",
@@ -1989,16 +2001,16 @@
       "R19CYB": 12,
       "R19DIST": 13,
       "R19FND": 12,
-      "R19GAP": 12,
+      "R19GAP": 16,
       "R19MANA": 15,
       "R19RES": 9
     },
-    "r19_row_count": 135,
+    "r19_row_count": 139,
     "r19_status_counts": {
       "conjectural": 1,
-      "independently reproduced": 27,
-      "proved": 106,
-      "refuted": 1
+      "independently reproduced": 29,
+      "proved": 104,
+      "refuted": 5
     },
     "test_function_counts": {
       "round19_algebra": 13,
@@ -2010,7 +2022,7 @@
       "round19_prior_art": 8,
       "round19_resource": 10
     },
-    "total_rows": 5285
+    "total_rows": 5289
   },
   "round": 19,
   "spot_checks": {
@@ -2291,7 +2303,7 @@
         "has_proof": true,
         "header": "**Theorem 2.1 (local compatibility; `R19FND-02`, all finite `X`). [Tier 1]** Let",
         "kind": "Theorem",
-        "line": 153,
+        "line": 159,
         "number": "2.1",
         "qed_count": 1,
         "tier_tag_in_header": true,
@@ -2304,7 +2316,7 @@
         "has_proof": true,
         "header": "**Theorem 2.2 (global realization equivalence; `R19FND-03`, all finite DAGs). [Tier 3]** Fix finite nonempty `X` and a network `N=(G,I,F,cap)` as in \u00a71.2. Then ",
         "kind": "Theorem",
-        "line": 186,
+        "line": 192,
         "number": "2.2",
         "qed_count": 1,
         "tier_tag_in_header": true,
@@ -2317,7 +2329,7 @@
         "has_proof": true,
         "header": "**Theorem 2.3 (capacity-free characterization and partial extension; `R19FND-04`). [Tier 3]** Suppose `cap_e >= |X|` for every edge (no effective capacity const",
         "kind": "Theorem",
-        "line": 221,
+        "line": 227,
         "number": "2.3",
         "qed_count": 1,
         "tier_tag_in_header": true,
@@ -2330,7 +2342,7 @@
         "has_proof": true,
         "header": "**Proposition 2.4 (capacities: monotonicity, attained minima and no least element under caps; `R19FND-05`). [Tier 3]** Increasing any `cap_e` preserves every re",
         "kind": "Proposition",
-        "line": 246,
+        "line": 252,
         "number": "2.4",
         "qed_count": 1,
         "tier_tag_in_header": true,
@@ -2343,7 +2355,7 @@
         "has_proof": true,
         "header": "**Theorem 3.1 (universal property and minimal interface; `R19DIST-03`). [Tier 3]** For",
         "kind": "Theorem",
-        "line": 301,
+        "line": 307,
         "number": "3.1",
         "qed_count": 1,
         "tier_tag_in_header": true,
@@ -2356,7 +2368,7 @@
         "has_proof": true,
         "header": "**Theorem 4.1 (`R19GAP-03/04/05`). [Tier 3]** For the declared network classes:",
         "kind": "Theorem",
-        "line": 386,
+        "line": 392,
         "number": "4.1",
         "qed_count": 1,
         "tier_tag_in_header": true,
@@ -2369,7 +2381,7 @@
         "has_proof": true,
         "header": "**Theorem 4.2 (minimal structural counterexample and bounded enumeration; `R19GAP-06/07`). [Tier 2]** For `|X|=4`, `m=3` broadcast source edges and three pair o",
         "kind": "Theorem",
-        "line": 412,
+        "line": 418,
         "number": "4.2",
         "qed_count": 1,
         "tier_tag_in_header": true,
@@ -2377,12 +2389,12 @@
       },
       {
         "claim_refs": [
-          "R19GAP-08"
+          "R19GAP-13"
         ],
         "has_proof": true,
-        "header": "**Theorem 4.3 (canonical gadget and product additivity; `R19GAP-08/09/11`). [Tier 3]**",
+        "header": "**Theorem 4.3 (corrected gadget, collision bound and product additivity; `R19GAP-13/14/15/16`). [Tier 3]** Let `G*` be the canonical gadget with `|X|=4`, `m=7` ",
         "kind": "Theorem",
-        "line": 433,
+        "line": 442,
         "number": "4.3",
         "qed_count": 1,
         "tier_tag_in_header": true,
@@ -2395,7 +2407,7 @@
         "has_proof": true,
         "header": "**Theorem 5.1 (linear factorization; `R19ALG-A`). [Tier 3]** For finite linear maps",
         "kind": "Theorem",
-        "line": 482,
+        "line": 509,
         "number": "5.1",
         "qed_count": 1,
         "tier_tag_in_header": true,
@@ -2408,7 +2420,7 @@
         "has_proof": true,
         "header": "**Proposition 5.2 (what partitions lose; `R19ALG-04`). [Tier 3]** Class counts map to ranks as",
         "kind": "Proposition",
-        "line": 501,
+        "line": 528,
         "number": "5.2",
         "qed_count": 1,
         "tier_tag_in_header": true,
@@ -2421,7 +2433,7 @@
         "has_proof": true,
         "header": "**Theorem 5.3 (Ingleton separation and representability; `R19ALG-06`). [Tier 3]**",
         "kind": "Theorem",
-        "line": 521,
+        "line": 548,
         "number": "5.3",
         "qed_count": 1,
         "tier_tag_in_header": true,
@@ -2434,7 +2446,7 @@
         "has_proof": true,
         "header": "**Theorem 6.1 (BASE collapse/star normal form; `R19RES-03`). [Tier 3]** In BASE (a",
         "kind": "Theorem",
-        "line": 567,
+        "line": 594,
         "number": "6.1",
         "qed_count": 1,
         "tier_tag_in_header": true,
@@ -2448,7 +2460,7 @@
         "has_proof": true,
         "header": "**Theorem 6.2 (serial composition, product and amortization; `R19RES-04/05/06`). [Tier 3]** Serial boundary gluing adds depth/edges/class sums, takes maxima of ",
         "kind": "Theorem",
-        "line": 584,
+        "line": 611,
         "number": "6.2",
         "qed_count": 1,
         "tier_tag_in_header": true,
@@ -2461,7 +2473,7 @@
         "has_proof": true,
         "header": "**Theorem 7.1 (causal-cone bridge; `R19CA-02/03/04/07`). [Tier 3]** In model `N`, for",
         "kind": "Theorem",
-        "line": 633,
+        "line": 660,
         "number": "7.1",
         "qed_count": 1,
         "tier_tag_in_header": true,
@@ -2474,7 +2486,7 @@
         "has_proof": true,
         "header": "**Theorem 7.2 (attainability vs algebraic factorization; `R19CA-08`). [Tier 3]** In",
         "kind": "Theorem",
-        "line": 668,
+        "line": 695,
         "number": "7.2",
         "qed_count": 1,
         "tier_tag_in_header": true,
@@ -2487,7 +2499,7 @@
         "has_proof": true,
         "header": "**Theorem 7.3 (communication-constrained product force; `R19CA-09`). [Tier 3]** For",
         "kind": "Theorem",
-        "line": 688,
+        "line": 715,
         "number": "7.3",
         "qed_count": 1,
         "tier_tag_in_header": true,
@@ -2500,7 +2512,7 @@
         "has_proof": true,
         "header": "**Theorem 8.1 (blockwise common-action and exact hitting number; `R19CYB-02`). [Tier 3]** For a finite one-shot table `\u03c6:D\u00d7A\u2192Z` with per-disturbance goal sets `",
         "kind": "Theorem",
-        "line": 724,
+        "line": 751,
         "number": "8.1",
         "qed_count": 1,
         "tier_tag_in_header": true,
@@ -2513,7 +2525,7 @@
         "has_proof": true,
         "header": "**Theorem 8.2 (integer requisite variety and deterministic good regulator; `R19CYB-03/04`). [Tier 3]** Under Ashby's column-injectivity hypothesis (for each act",
         "kind": "Theorem",
-        "line": 742,
+        "line": 769,
         "number": "8.2",
         "qed_count": 1,
         "tier_tag_in_header": true,
@@ -2526,7 +2538,7 @@
         "has_proof": true,
         "header": "**Theorem 8.3 (belief recursion and time-unrolling; `R19CYB-05/06`). [Tier 3]** For a",
         "kind": "Theorem",
-        "line": 765,
+        "line": 792,
         "number": "8.3",
         "qed_count": 1,
         "tier_tag_in_header": true,
@@ -2577,7 +2589,7 @@
       "## 4. Local relaxations and the organization gap",
       "### 4.1 Definitions and validity",
       "### 4.2 Tractable cases and minimal counterexamples",
-      "### 4.3 Scalable unbounded organization gap",
+      "### 4.3 Corrected canonical gadget, collision bound and product additivity",
       "## 5. Algebra, geometry and ranks",
       "### 5.1 Linear specialization",
       "## 6. Resource theory",
@@ -2594,7 +2606,7 @@
       "### 11.1 Primary and classical literature (exact records in committed Round-19 lanes)",
       "### 11.2 Exact certificate map (committed lanes)"
     ],
-    "line_count": 1031,
+    "line_count": 1065,
     "numbering_ok": true,
     "orphan_qed_lines": [],
     "placeholders": {},
@@ -2610,35 +2622,35 @@
       "core_audit": true
     },
     "spacetime_mentions": [
-      46,
-      50,
-      616
+      52,
+      56,
+      643
     ],
     "theorem_block_count": 19,
     "tier1_claim_explicit": true,
     "tier_mentions": [
-      135,
-      137,
-      140,
-      153,
-      187,
-      222,
-      247,
-      301,
-      386,
-      413,
-      433,
-      482,
-      501,
-      521,
-      567,
-      585,
-      633,
-      668,
-      688,
-      725,
-      743,
-      765
+      141,
+      143,
+      146,
+      159,
+      193,
+      228,
+      253,
+      307,
+      392,
+      419,
+      443,
+      509,
+      528,
+      548,
+      594,
+      612,
+      660,
+      695,
+      715,
+      752,
+      770,
+      792
     ],
     "unprotected_blocks": []
   },
@@ -2660,7 +2672,7 @@
     "open_count": 1,
     "qualified_count": 8,
     "refuted_count": 0,
-    "root_r19_claim_count": 135,
+    "root_r19_claim_count": 139,
     "spot_checks_ok": true,
     "verdict_count": 15
   },
@@ -2698,7 +2710,7 @@
     },
     {
       "area": "Organization gap (\u00a74) numerical cross-check",
-      "evidence": "Chains/tree/diamond tables, 512-network census 493=268+225, minimal 3-edge delta=1 (8 vs 108? no: vs 2-bit LP), G* 2916/1458 profile (3^6,4)/(2,3^6), 16 infeasible profiles, 1024/243, positive-gap rows all match; independent 15^3 enumeration reproduces 1039 feasible tuples, min product 8, 0 feasible <=4, exact R1 LP=2 bits.",
+      "evidence": "Baseline-repair corrected cross-check: chains/tree/diamond, 512-network census 493=268+225, minimal 3-edge delta=1 (8 vs 2-bit LP), corrected G* 2048 profile (2,2,2,4,4,4,4), R4* 1458 profile (2,3,3,3,3,3,3), R4c/combined 2048, Delta_combined=0, distinct-only 2916 labeled historical, 1024, nonlinear 243; 116,280 multiset search; independent 15^3 enumeration 1039 feasible/min 8/0<=4; old 2916/1-bit gap preserved as refuted ledger entry.",
       "id": "V06",
       "verdict": "confirmed"
     },

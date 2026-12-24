@@ -9,7 +9,7 @@ statements are proved symbolically in the accompanying notes.
 from __future__ import annotations
 
 from fractions import Fraction
-from itertools import combinations, product
+from itertools import combinations, combinations_with_replacement, product
 
 
 # ---------------------------------------------------------------------------
@@ -1126,73 +1126,129 @@ def check_gap_tractable_and_counterexample():
 
 
 def check_gap_gadget_additivity():
+    """Independent audit of the corrected G* semantics.
+
+    This recomputation deliberately tests multisets (repetition allowed) of all
+    partitions of the 4-set, including constants; the historical distinct-only
+    subset search (2916) and the historical irreflexive error are preserved as
+    labeled refuted entries.
+    """
     P4 = all_partitions(4)
     idp = discrete_rgs(4)
-    # pairwise orthogonal = meet is the discrete identity partition
     orth = [[meet(a, b) == idp for b in P4] for a in P4]
+
+    # Corrected message-model search: combinations with replacement.
     best = None
-    best_idxs = []
+    best_tuples = []
     candidate_count = 0
-    for idx in combinations(range(len(P4)), 7):
+    for tup in combinations_with_replacement(range(len(P4)), 7):
         candidate_count += 1
+        if all(orth[i][j] for i, j in combinations(tup, 2)):
+            prod = 1
+            for i in tup:
+                prod *= class_count(P4[i])
+            if best is None or prod < best:
+                best = prod
+                best_tuples = [tup]
+            elif prod == best:
+                best_tuples.append(tup)
+    opt_parts = [list(P4[i]) for i in best_tuples[0]]
+    opt_profile = sorted(class_count(P4[i]) for i in best_tuples[0])
+
+    # Historical distinct-only subset search, preserved for the ledger.
+    hist_best = None
+    hist_tuples = []
+    for idx in combinations(range(len(P4)), 7):
         if all(orth[i][j] for i, j in combinations(idx, 2)):
             prod = 1
             for i in idx:
                 prod *= class_count(P4[i])
-            if best is None or prod < best:
-                best = prod
-                best_idxs = [idx]
-            elif prod == best:
-                best_idxs.append(idx)
-    opt_parts = [list(P4[i]) for i in best_idxs[0]]
-    opt_profile = sorted(class_count(P4[i]) for i in best_idxs[0])
-    # R4* exact integer profile search for m=7, n=4, q in [2,4]
+            if hist_best is None or prod < hist_best:
+                hist_best = prod
+                hist_tuples = [idx]
+            elif prod == hist_best:
+                hist_tuples.append(idx)
+    hist_profile = sorted(class_count(P4[i]) for i in hist_tuples[0])
+
+    # R4* exact integer profile search for n=4, m=7 with q in [2,4] (and check [1,4]).
     rhs = Fraction(4 - 1, 4) + Fraction(7, 4)
-    best_r4 = None
-    r4_profiles = []
 
-    def rec(start, left, cur, prod_v, prof):
-        nonlocal best_r4, r4_profiles
-        if left == 0:
-            if cur <= rhs:
-                if best_r4 is None or prod_v < best_r4:
-                    best_r4 = prod_v
-                    r4_profiles = [tuple(prof)]
-                elif prod_v == best_r4:
-                    r4_profiles.append(tuple(prof))
-            return
-        for q in range(start, 5):
-            rec(q, left - 1, cur + Fraction(1, q), prod_v * q, prof + [q])
+    def r4_search(qmin):
+        best_r4 = None
+        profiles = []
 
-    rec(2, 7, Fraction(0), 1, [])
+        def rec(start, left, cur, prod_v, prof):
+            nonlocal best_r4, profiles
+            if left == 0:
+                if cur <= rhs:
+                    if best_r4 is None or prod_v < best_r4:
+                        best_r4 = prod_v
+                        profiles = [tuple(prof)]
+                    elif prod_v == best_r4:
+                        profiles.append(tuple(prof))
+                return
+            for q in range(start, 5):
+                rec(q, left - 1, cur + Fraction(1, q), prod_v * q, prof + [q])
+
+        rec(qmin, 7, Fraction(0), 1, [])
+        return best_r4, profiles
+
+    best_r4, r4_profiles = r4_search(2)
+    best_r4_q1, r4_profiles_q1 = r4_search(1)
     r4_profile = r4_profiles[0]
     r4_equality = sum(Fraction(1, q) for q in r4_profile) == rhs
-    # product rows t=1,2,3
-    P = 2916
-    B = 1458
+
+    # Independent collision-bound enumeration over all profiles q in [1,4].
+    a_min = {}
+    for q in range(1, 5):
+        vals = []
+        for p in P4:
+            if class_count(p) == q:
+                cnt = sum(1 for i, j in combinations(range(4), 2) if p[i] == p[j])
+                vals.append(cnt)
+        a_min[q] = min(vals)
+    coll_best = None
+    coll_profiles = []
+    for prof in combinations_with_replacement(range(1, 5), 7):
+        if sum(a_min[q] for q in prof) <= 6:
+            prod = 1
+            for q in prof:
+                prod *= q
+            if coll_best is None or prod < coll_best:
+                coll_best = prod
+                coll_profiles = [prof]
+            elif prod == coll_best:
+                coll_profiles.append(prof)
+    coll_profile = list(coll_profiles[0])
+    combined = max(best_r4, coll_best)
+
+    # Product rows: corrected model (zero combined gap) and historical distinct variant.
+    P, B = 2048, 2048
+    P_HIST, B_HIST = 2916, 1458
     rows = []
+    hist_rows = []
     for t in (1, 2, 3):
-        rows.append(
-            {
-                "t": t,
-                "realizable_product": P ** t,
-                "local_bound_product": B ** t,
-                "gap_ratio": (P ** t) // (B ** t),
-                "gap_bits": t,
-            }
-        )
-    # naive joint averaging bound for t=2 (invalid application across copies)
+        rows.append({
+            "t": t,
+            "realizable_product": P ** t,
+            "local_bound_product": B ** t,
+            "gap_ratio": "1",
+            "gap_bits": 0,
+        })
+        hist_rows.append({
+            "t": t,
+            "distinct_only_realizable_product": P_HIST ** t,
+            "r4_star_only_bound_product": B_HIST ** t,
+            "historical_gap_ratio": str(Fraction(P_HIST, B_HIST) ** t),
+            "historical_gap_bits": t,
+        })
     n_prod, m_prod = 4 ** 2, 7 * 2
     naive_rhs = Fraction(n_prod - 1, n_prod) + Fraction(m_prod, n_prod)
     naive_product = (Fraction(m_prod) / naive_rhs) ** m_prod
     naive_expected = Fraction(
         800704476782743824084831595134976, 297558232675799463481
     )
-    # additivity brute force on declared small product: X^2 = 4 points, 4 edges,
-    # two outputs projecting to each copy's coordinate identity.
-    # Copy 1 edges e1,e2 -> output kernel ker(projection to copy 1) = {00,01}|{10,11}
-    # Copy 2 edges f1,f2 -> output kernel ker(projection to copy 2) = {00,10}|{01,11}
-    proj1 = ker_rgs([(x // 2) for x in range(4)])  # points 0,1 -> 0; 2,3 -> 1
+    proj1 = ker_rgs([(x // 2) for x in range(4)])
     proj2 = ker_rgs([(x % 2) for x in range(4)])
     prod_net = {
         "n": 4,
@@ -1202,13 +1258,9 @@ def check_gap_gadget_additivity():
         "sources": {"e1": ["I"], "e2": ["I"], "f1": ["I"], "f2": ["I"]},
         "boundary": {"I": discrete_rgs(4)},
         "vertices": [],
-        "outputs": [
-            ("o1", ["e1", "e2"], proj1),
-            ("o2", ["f1", "f2"], proj2),
-        ],
+        "outputs": [("o1", ["e1", "e2"], proj1), ("o2", ["f1", "f2"], proj2)],
     }
     pr = realize_min_product(prod_net)
-    # single gadget n=2, m=2, output identity: min product 2
     single = realize_min_product(
         {
             "n": 2,
@@ -1222,15 +1274,21 @@ def check_gap_gadget_additivity():
         }
     )
     ok = (
-        best == 2916
-        and len(best_idxs) == 1
-        and opt_profile == [3, 3, 3, 3, 3, 3, 4]
+        best == 2048
+        and len(best_tuples) == 1
+        and opt_profile == [2, 2, 2, 4, 4, 4, 4]
+        and hist_best == 2916
+        and len(hist_tuples) == 1
+        and hist_profile == [3, 3, 3, 3, 3, 3, 4]
         and best_r4 == 1458
+        and best_r4_q1 == 1458
         and r4_profile == (2, 3, 3, 3, 3, 3, 3)
         and r4_equality
-        and rows[0]["gap_ratio"] == 2
-        and rows[1]["gap_ratio"] == 4
-        and rows[2]["gap_ratio"] == 8
+        and coll_best == 2048
+        and coll_profile == [2, 2, 2, 4, 4, 4, 4]
+        and combined == best
+        and all(r["gap_bits"] == 0 for r in rows)
+        and all(r["historical_gap_bits"] == r["t"] for r in hist_rows)
         and naive_product == naive_expected
         and naive_product > Fraction(P ** 2)
         and pr["feasible"]
@@ -1241,17 +1299,34 @@ def check_gap_gadget_additivity():
         "name": "check_gap_canonical_gadget_additivity_unbounded",
         "passed": bool(ok),
         "G_star": {
-            "subsets_of_7_from_15_scanned": candidate_count,
-            "optimal_set_count": len(best_idxs),
+            "multisets_of_7_from_15_scanned": candidate_count,
+            "optimal_multiset_count": len(best_tuples),
             "min_realizable_product": best,
             "optimal_profile": opt_profile,
             "optimal_partitions": opt_parts,
-            "r4_star_product": best_r4,
+            "r4_star_product_q2_to_4": best_r4,
             "r4_star_profile": list(r4_profile),
+            "r4_star_product_q1_to_4": best_r4_q1,
+            "r4_star_profiles_q1_to_4": [list(x) for x in r4_profiles_q1],
             "r4_star_equality": r4_equality,
             "r4_star_rhs": str(rhs),
+            "collision_min_a": {str(k): v for k, v in a_min.items()},
+            "collision_bound_product": coll_best,
+            "collision_bound_profile": coll_profile,
+            "combined_bound_product": combined,
+            "gap_vs_r4_star_ratio": str(Fraction(best, best_r4)),
+            "delta_vs_combined_bits": 0,
+            "distinct_only_historical": {
+                "subsets_of_7_from_15_scanned": 6435,
+                "optimal_set_count": len(hist_tuples),
+                "min_realizable_product": hist_best,
+                "optimal_profile": hist_profile,
+                "gap_vs_r4_star_bits": 1,
+                "status": "historical distinct-only variant / refuted for standard model",
+            },
         },
         "product_rows": rows,
+        "historical_distinct_only_rows": hist_rows,
         "naive_joint_averaging": {
             "t": 2,
             "n_product": n_prod,
@@ -1268,11 +1343,9 @@ def check_gap_gadget_additivity():
             "feasible_assignments_product": pr["feasible_assignments"],
             "additive_expected": single["min_product"] * single["min_product"],
         },
-        "unbounded_claim": {
-            "delta_t_bits": "t",
-            "relative_gap": "1/(2+6*log2 3)",
-            "analytic_additivity": "slice restriction lower bound + per-copy construction upper bound",
-            "honest_limit": "constant relative gap; product construction explicitly declared; no superlinear gap",
+        "historical_refuted": {
+            "old_claim": "2916, Delta=1 bit, Delta(tG*)=t for standard model",
+            "verdict": "refuted by repeated-discrete-partition multiset search (2048) and collision bound R4c=2048",
         },
     }
 

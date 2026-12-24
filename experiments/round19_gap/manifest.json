@@ -1,6 +1,6 @@
 {
   "check_count": 10,
-  "claim_count": 12,
+  "claim_count": 16,
   "claim_ids": [
     "R19GAP-01",
     "R19GAP-02",
@@ -13,12 +13,16 @@
     "R19GAP-09",
     "R19GAP-10",
     "R19GAP-11",
-    "R19GAP-12"
+    "R19GAP-12",
+    "R19GAP-13",
+    "R19GAP-14",
+    "R19GAP-15",
+    "R19GAP-16"
   ],
   "command": "python3 -m experiments.round19_gap.run_all",
   "evidence_type": "exact finite deterministic partition-network certificates (bounded enumeration of realizations and relaxations), exact rational LP vertex enumeration, exact integer profile/clique searches, exact GF(2) subspace certificates for linear message constructions, analytic proofs of relaxation validity, nonnegativity, tractable exactness and product additivity, and cited primary-theorem metadata",
   "lane": "round19_gap",
-  "notes": "Local relaxations R1 (separator/cut LP), R1+DMB (dominator-meet), R2 (incidence-decoupled), R4/R4* (pair-agreement averaging with LP and integrality) and R5 (vertexwise optimum sum) are each proved valid lower bounds; Delta = C_realizable - max-bound >= 0.  Delta = 0 exactly on chains, trees and diamonds; Delta > 0 exactly for the pairwise-injective reconvergent 2-layer family at m >= 4 (|X| = 4) with sharpest gap Delta = 1 bit at m = 7, and Delta(t G*) = t bits unbounded under the declared coordinate-wise product.  No superlinear-in-gadget-size asymptotic gap is proved.",
+  "notes": "Local relaxations R1 (separator/cut LP), R1+DMB (dominator-meet), R2 (incidence-decoupled), R4/R4* (pair-agreement averaging with LP/averaging/integrality), R4c (integer collision bound) and R5 (vertexwise optimum sum) are proved valid lower bounds; Delta >= 0.  Delta = 0 on chains, trees and diamonds and, with R4c included, on all declared pairwise-injective rows: the corrected G* optimum is 2048 (repeated discrete partitions allowed), not 2916; R4*=1458 gives diagnostic log2(2048/1458) and R4c=2048 closes the gap.  Historical 2916/1-bit claims are preserved as refuted ledger entries; no unbounded gap is claimed for the standard pairwise model.",
   "notes_file": "notes.md",
   "owner": "round19-gap",
   "parameters": {
@@ -27,7 +31,7 @@
       "lp_vertex_enumeration_cap": 400000,
       "max_domain_size_bruteforce": 4,
       "max_edges_bruteforce": 4,
-      "note": "bounded exact searches certify finite statements only; no finite check is promoted to an all-n asymptotic theorem.  The unbounded growth claim of the organization gap is proved analytically by exact additivity of C_realizable under the declared coordinate-wise Cartesian product.",
+      "note": "bounded exact searches certify finite statements only; no finite check is promoted to an all-n asymptotic theorem.  Product additivity of C_realizable is proved analytically; the corrected G* has zero gap against the declared bounds including the integer collision bound.",
       "pairwise_domain_sizes": [
         4,
         5,
@@ -60,18 +64,18 @@
     "no_sibling_imports": true
   },
   "prefix": "R19GAP-",
-  "results_bytes": 71456,
+  "results_bytes": 114646,
   "results_file": "data/results.json",
-  "results_sha256": "11c732066f81cc7dd770acd97ebdec90bb447277b7ff07169c05ac42a02917cf",
+  "results_sha256": "e7bcd640e4a6e787c7004cfd8410cd8856dfb4a53744e65ac6c4e416b039480d",
   "round": 19,
   "source_sha256": {
     "experiments/round19_gap/__init__.py": "559cb8c38952fa9b760e432f85b35dcea56c25cc779be24ad074b7f2786974bb",
-    "experiments/round19_gap/claims.tsv": "1f80d295e00b42f3b23ad718eb10db4dd32afb23113dc13918f415fa85ad018b",
-    "experiments/round19_gap/core.py": "1111121034ddd59bcef633a443571d786a8d13b9f1e5911c91cec31287a8af23",
-    "experiments/round19_gap/notes.md": "afc42aec36eba1eb941697f49aff440baabbcc10d38a2833e22e9360282b7836",
-    "experiments/round19_gap/run_all.py": "1c230264ba74da1ab6c4a9cee6e178a3254d9c225efbd501ceab97e95c5ee398",
-    "experiments/round19_gap/sections.py": "ae7ad7c3046e196f7e6b0eb660a7fd294725655b5be407a2949c0a6ea80966a6",
-    "tests/test_round19_gap.py": "ddc58c7cc192aabce32b11814121b41fef846cd53fbd91d2432e67445b441abc"
+    "experiments/round19_gap/claims.tsv": "09a3663d92d33d9a633a8eed990dfe345efdff93a2a5ec806fd67a5737cd9414",
+    "experiments/round19_gap/core.py": "f6c5d9255bfca94ec085d82cd73eb897bc9dd237c9305d6e7dd8558f7682e775",
+    "experiments/round19_gap/notes.md": "e255dd606672a15465cb3fa4f7876bb1d3db8d5b820d6b347ad2a7a8ccddda2c",
+    "experiments/round19_gap/run_all.py": "3ef62bd2022919bd28ca8158c7f2e030007976bd7e0402588308468168eea9d8",
+    "experiments/round19_gap/sections.py": "7043184518a0f7b9af75830f343e320e7d9e398358773769842c84b31163e3ed",
+    "tests/test_round19_gap.py": "57c95590e1d917bdcb57045eb1bb4897485546911efc3569412dba639e32f875"
   },
   "test_command": "python3 -m pytest -q tests/test_round19_gap.py"
 }

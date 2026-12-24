@@ -123,11 +123,16 @@ def test_G_star_and_unbounded_products():
     r = core.check_gap_gadget_additivity()
     assert r["passed"]
     g = r["G_star"]
-    assert g["min_realizable_product"] == 2916
-    assert g["r4_star_product"] == 1458
-    assert g["optimal_profile"] == [3, 3, 3, 3, 3, 3, 4]
-    assert g["r4_star_profile"] == [2, 3, 3, 3, 3, 3, 3]
-    assert [row["gap_ratio"] for row in r["product_rows"]] == [2, 4, 8]
+    assert g["min_realizable_product"] == 2048
+    assert g["optimal_profile"] == [2, 2, 2, 4, 4, 4, 4]
+    assert g["r4_star_product_q2_to_4"] == 1458
+    assert g["r4_star_product_q1_to_4"] == 1458
+    assert g["collision_bound_product"] == 2048
+    assert g["combined_bound_product"] == 2048
+    assert g["distinct_only_historical"]["min_realizable_product"] == 2916
+    assert g["gap_vs_r4_star_ratio"] == "1024/729"
+    assert [row["gap_ratio"] for row in r["product_rows"]] == ["1", "1", "1"]
+    assert [row["historical_gap_bits"] for row in r["historical_distinct_only_rows"]] == [1, 2, 3]
     assert r["additivity_bruteforce"]["product_min_product"] == 4
     assert r["naive_joint_averaging"]["naive_amgm_product"] == "800704476782743824084831595134976/297558232675799463481"
 
@@ -174,9 +179,9 @@ def test_results_summary_and_ledgers():
     assert results["summary"]["check_count"] == 14
     assert results["summary"]["checks_passed"] == 14
     verdicts = results["verdict_ledger"]
-    assert len(verdicts) == 43
+    assert len(verdicts) == 47
     assert all(v["verdict"] in {"confirmed", "qualified", "refuted", "open"} for v in verdicts)
-    assert results["summary"]["verdict_counts"] == {"confirmed": 31, "qualified": 9, "refuted": 0, "open": 3}
+    assert results["summary"]["verdict_counts"] == {"confirmed": 32, "qualified": 8, "refuted": 4, "open": 3}
     disc = results["discrepancy_register"]
     assert [d["id"] for d in disc] == ["D-0%d" % i for i in range(1, 10)]
     assert all(d["severity"] in {"moderate", "minor", "informational"} for d in disc)
@@ -204,8 +209,10 @@ def test_verdicts_and_discrepancies_cover_audited_lanes():
         "R19DIST-08",
         "R19DIST-10",
         "R19GAP-06",
-        "R19GAP-08",
-        "R19GAP-09",
+        "R19GAP-13",
+        "R19GAP-14",
+        "R19GAP-15",
+        "R19GAP-16",
         "R19ALG-02",
         "R19ALG-06",
         "R19AUD-13",

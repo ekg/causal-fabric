@@ -221,31 +221,36 @@ def build_numeric_crosscheck(root: Path, manuscript: str) -> dict:
     cg = pg["canonical_gadget"]
     rows.append(_row("G07", "round19_gap",
                      "checks[pairwise].canonical_gadget",
-                     [4, 7, 2916, 1458,
-                      [3, 3, 3, 3, 3, 3, 4],
-                      [2, 3, 3, 3, 3, 3, 3], 16, 0],
+                     [4, 7, 2048, 1458,
+                      [2, 2, 2, 4, 4, 4, 4],
+                      [2, 3, 3, 3, 3, 3, 3], 16, 0, 2916],
                      [cg["n"], cg["m"], cg["realizable_product"],
                       cg["r4_star_product"], cg["realizable_class_profile"],
                       cg["infeasibility_witness"]["r4_star_profile"],
-                      cg["infeasibility_witness"]["profiles_at_or_below_bound"],
-                      cg["infeasibility_witness"]["feasible_profiles_at_or_below_bound"]],
-                     "2916=2·3^6", manuscript))
+                      cg["infeasibility_witness"]["profiles_at_or_below_r4_star_q_2_to_4"],
+                      cg["infeasibility_witness"]["feasible_profiles_at_or_below_r4_star"],
+                      cg["distinct_only_variant_product"]],
+                     "2048=2^3·4^4", manuscript, probe=True))
     rows.append(_row("G08", "round19_gap",
                      "checks[pairwise].rows[(4,5)]",
-                     [144, 108],
+                     [128, 108, 128],
                      [next(r["realizable_product"] for r in pg["rows"]
                            if (r["n"], r["m"]) == (4, 5)),
                       next(r["r4_star_product"] for r in pg["rows"]
+                           if (r["n"], r["m"]) == (4, 5)),
+                      next(r["collision_bound_product"] for r in pg["rows"]
                            if (r["n"], r["m"]) == (4, 5))],
-                     "realizable 144 vs R4* 108", manuscript))
+                     "R4c", manuscript))
     rows.append(_row("G09", "round19_gap",
                      "checks[pairwise].rows[(4,7)]",
-                     [2916, 1458],
+                     [2048, 1458, 2048],
                      [next(r["realizable_product"] for r in pg["rows"]
                            if (r["n"], r["m"]) == (4, 7)),
                       next(r["r4_star_product"] for r in pg["rows"]
+                           if (r["n"], r["m"]) == (4, 7)),
+                      next(r["collision_bound_product"] for r in pg["rows"]
                            if (r["n"], r["m"]) == (4, 7))],
-                     "(|X|,m)=(4,7)", manuscript))
+                     "log2(1024/729)", manuscript))
     ln = None
     for c in gap["checks"]:
         if c.get("name") == "linear_vs_nonlinear_messages":
@@ -264,10 +269,11 @@ def build_numeric_crosscheck(root: Path, manuscript: str) -> dict:
             scg = c["gadget"]
     rows.append(_row("G11", "round19_gap",
                      "checks[scalable_family].gadget",
-                     [7, 21, 2916, 1458, 1],
+                     [7, 21, 2048, 1458, 0, 2048],
                      [scg["m"], scg["pair_outputs"], scg["realizable_product"],
-                      scg["r4_star_bound_product"], scg["delta_bits"]],
-                     "Δ(tG*)=t", manuscript))
+                      scg["r4_star_product"], scg["delta_vs_combined_bits"],
+                      scg["combined_local_bound_product"]],
+                     "Δ_combined(G*)=0", manuscript))
 
     # --- algebra (§5) ---
     ing = alg["checks"]["ingleton_and_representability"]
@@ -556,12 +562,14 @@ def build_verdict_ledger(manuscript: str) -> list:
                      "N1-N8/N10 refuted (N9 open), Q1-Q7 all match lane data."},
         {"id": "V06", "area": "Organization gap (§4) numerical cross-check",
          "verdict": "confirmed",
-         "evidence": "Chains/tree/diamond tables, 512-network census 493=268+225, "
-                     "minimal 3-edge delta=1 (8 vs 108? no: vs 2-bit LP), G* "
-                     "2916/1458 profile (3^6,4)/(2,3^6), 16 infeasible profiles, "
-                     "1024/243, positive-gap rows all match; independent 15^3 "
-                     "enumeration reproduces 1039 feasible tuples, min product 8, "
-                     "0 feasible <=4, exact R1 LP=2 bits."},
+         "evidence": "Baseline-repair corrected cross-check: chains/tree/diamond, "
+                     "512-network census 493=268+225, minimal 3-edge delta=1 "
+                     "(8 vs 2-bit LP), corrected G* 2048 profile (2,2,2,4,4,4,4), "
+                     "R4* 1458 profile (2,3,3,3,3,3,3), R4c/combined 2048, "
+                     "Delta_combined=0, distinct-only 2916 labeled historical, "
+                     "1024, nonlinear 243; 116,280 multiset search; independent "
+                     "15^3 enumeration 1039 feasible/min 8/0<=4; old 2916/1-bit gap "
+                     "preserved as refuted ledger entry."},
         {"id": "V07", "area": "Algebra (§5) numerical cross-check",
          "verdict": "qualified",
          "evidence": "Ingleton 625/0, 2592>2500 and 15 counts independently "
@@ -888,6 +896,10 @@ def build_all() -> dict:
         "493": "493 networks" in manuscript,
         "2916": "2916" in manuscript,
         "1458": "1458" in manuscript,
+        "2048": "2048" in manuscript,
+        "1024/729": "1024/729" in manuscript,
+        "R4c": "R4c" in manuscript,
+        "Delta_combined": "Δ_combined" in manuscript,
         "2592>2500": "2592>2500" in manuscript,
         "2·3^6": "2·3^6" in manuscript,
         "17404": "17,404" in manuscript,

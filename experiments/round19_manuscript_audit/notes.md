@@ -33,8 +33,9 @@ caps: 19 theorem/proposition blocks, 3,375 partition triples on `|X|=4`,
   15/8/7 instances; distinctions 64/5,832 DFAs, flats 5/15/52, 11 4x4 and
   512 3x3 functions, shared-edge gap 2 classes/1 bit; gap 4/16/64 chains,
   tree 16 vs 3/4 bits, diamond 16/4, 512-network census 493=268+225,
-  minimal 3-edge delta=1 (product 8 vs 2-bit LP, 0 tuples <=4), G* 2916 vs
-  1458 with profiles (3^6,4)/(2,3^6) and 16 infeasible profiles, 1024/243,
+  minimal 3-edge delta=1 (product 8 vs 2-bit LP, 0 tuples <=4), corrected G*
+  2048 vs R4* 1458 with profiles (2,2,2,4,4,4,4)/(2,3^6), R4c/combined 2048,
+  Delta_combined=0, distinct-only 2916 labeled historical, 1024/243;
   additivity; algebra Ingleton 625/0 and 2592>2500 with exact 15-count
   profile, U24 field dependence, all-rule ranks n=4,5,6 and Rule-150 rows;
   resource 13 fields, q=6 factors 6/3/2 sums 6/5/6, M=2 k=3 Q=8 log2(4/3),
@@ -150,3 +151,15 @@ caps: 19 theorem/proposition blocks, 3,375 partition triples on `|X|=4`,
    ROUND19_BRIEF.md/root snapshot hashes after the Revision-2 brief
    integration; this lane neither caused nor edited that lane, and flags it
    for coordinator manifest refresh.
+
+
+## Baseline repair addendum (R19GAP-13..16)
+
+The initial manuscript audit at snapshot 64cb316 cross-checked the then-committed
+G*=2916 vs R4*=1458 values.  Baseline repair refuted those values for the standard
+message model (repeated discrete partitions are self-orthogonal): multiset search
+gives G*=2048, R4c=2048, combined gap 0; R4* remains 1458 and the R4*-only
+diagnostic log-gap is log2(1024/729).  Distinct-only 2916 is retained as a labeled
+historical variant.  Historical D-ledger and the original snapshot validity are
+preserved; current numeric cross-check rows G07-G11 and V06 record the corrected
+values.

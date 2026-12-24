@@ -121,12 +121,13 @@ def build_manifest(results, results_path):
         "parameters": PARAMETERS,
         "notes": (
             "Local relaxations R1 (separator/cut LP), R1+DMB (dominator-meet), R2 "
-            "(incidence-decoupled), R4/R4* (pair-agreement averaging with LP and integrality) and "
-            "R5 (vertexwise optimum sum) are each proved valid lower bounds; Delta = C_realizable - "
-            "max-bound >= 0.  Delta = 0 exactly on chains, trees and diamonds; Delta > 0 exactly for "
-            "the pairwise-injective reconvergent 2-layer family at m >= 4 (|X| = 4) with sharpest "
-            "gap Delta = 1 bit at m = 7, and Delta(t G*) = t bits unbounded under the declared "
-            "coordinate-wise product.  No superlinear-in-gadget-size asymptotic gap is proved."
+            "(incidence-decoupled), R4/R4* (pair-agreement averaging with LP/averaging/integrality), "
+            "R4c (integer collision bound) and R5 (vertexwise optimum sum) are proved valid lower "
+            "bounds; Delta >= 0.  Delta = 0 on chains, trees and diamonds and, with R4c included, on "
+            "all declared pairwise-injective rows: the corrected G* optimum is 2048 (repeated "
+            "discrete partitions allowed), not 2916; R4*=1458 gives diagnostic log2(2048/1458) and "
+            "R4c=2048 closes the gap.  Historical 2916/1-bit claims are preserved as refuted ledger "
+            "entries; no unbounded gap is claimed for the standard pairwise model."
         ),
         "notes_file": "notes.md",
         "results_file": "data/results.json",

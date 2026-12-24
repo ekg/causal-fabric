@@ -394,19 +394,25 @@ def check_evidence_vs_results():
     A(
         "gap",
         "canonical_gadget_G_star",
-        pg["realizable_product"] == 2916
+        pg["realizable_product"] == 2048
+        and pg["realizable_class_profile"] == [2, 2, 2, 4, 4, 4, 4]
+        and pg["distinct_only_variant_product"] == 2916
         and pg["r4_star_product"] == 1458
-        and pg["realizable_class_profile"] == [3, 3, 3, 3, 3, 3, 4],
-        "2916 vs 1458, profile 3^6,4",
+        and pg["collision_bound_product"] == 2048
+        and pg["combined_bound_product"] == 2048
+        and pg["gap_vs_r4_star_ratio"] == "1024/729"
+        and pg["gap_vs_combined_ratio"] == "1",
+        "G* 2048 vs R4* 1458; collision/combined 2048 closes gap; distinct-only 2916 historical",
     )
     sf = checks_by_name["scalable_family_and_additivity"]
     A(
         "gap",
         "product_additivity_unbounded",
         [r["t"] for r in sf["product_rows"]] == [1, 2, 3]
-        and [r["gap_ratio"] for r in sf["product_rows"]] == ["2", "4", "8"]
-        and sf["additivity_bruteforce_check"]["product_min_product"] == 4,
-        "t=1,2,3 ratios 2,4,8; product min 4",
+        and [r["gap_equals_zero"] for r in sf["product_rows"]] == [True, True, True]
+        and sf["additivity_bruteforce_check"]["product_min_product"] == 4
+        and sf["historical_distinct_only_variant"]["delta_bits_per_copy"] == 1,
+        "product additivity; corrected combined gap 0; historical distinct-only variant labeled",
     )
     A(
         "gap",
@@ -663,18 +669,26 @@ def verdict_ledger():
          "own recomputation: min product 16, R1=4 bits, DMB vacuous"),
         ("R19GAP-06", "minimal structural counterexample kernel triple", "confirmed",
          "own enumeration: 1039 feasible tuples, 0 with product <=4, min product 8, R1=DMB=2 bits; status label caveat D-02"),
-        ("R19GAP-07", "pairwise-injective table", "qualified",
-         "G* row (n=4,m=7) independently recomputed; other declared rows not exhaustively re-enumerated in timebox"),
-        ("R19GAP-08", "canonical gadget G* min product 2916 vs R4* 1458", "confirmed",
-         "exhaustive 6435 seven-subsets of 15 partitions: unique optimum product 2916 profile (3^6,4); R4* unique profile (2,3^6) product 1458 at equality"),
-        ("R19GAP-09", "product additivity and unbounded Delta(tG*)", "confirmed",
-         "product min 4=2*2 by own enumeration (21316 feasible assignments); exact products 2916^t/1458^t ratios 2,4,8; unbounded analytic with constant relative gap and explicit product construction"),
+        ("R19GAP-07", "historical pairwise-injective table (2916/1458 values)", "refuted",
+         "standard message model allows repeated discrete partitions and constants; exhaustive multiset search gives 2048 at (4,7), distinct-only 2916 labeled variant; old table refuted"),
+        ("R19GAP-08", "historical G* min product 2916 vs R4* 1458", "refuted",
+         "multiset search 116280 gives unique optimum product 2048 profile (2,2,2,4,4,4,4); R4*=1458 diagnostic log gap log2(1024/729); collision bound R4c=2048 closes gap; historical 2916 only distinct-only variant"),
+        ("R19GAP-09", "historical product and unbounded Delta(tG*)", "refuted",
+         "product min 4=2*2 and additivity remain confirmed; corrected combined Delta(tG*)=0; distinct-only 2916^t/1458^t historical variant labeled non-model"),
         ("R19GAP-10", "linear vs nonlinear messages", "open",
-         "F2/F2^4 spread claims not independently re-enumerated in timebox; no refutation; remains cited/exact in lane"),
-        ("R19GAP-11", "regularization/product invariant", "confirmed",
-         "Delta additive; min_t Delta(tG)/t=1 bit; naive joint AM-GM fraction exactly 800704476782743824084831595134976/297558232675799463481 > 8503056 confirmed"),
+         "F2/F2^4 spread claims not independently re-enumerated in timebox; nonlinear n=6,m=5 product 243 and collision bound 243 confirmed; no refutation"),
+        ("R19GAP-11", "historical regularization/product invariant", "refuted",
+         "historical distinct-only gap density 1/(2+6log2 3) refuted for standard model; combined R4*+R4c gives Delta=0; naive joint AM-GM fraction > 2048^2=4194304 confirmed"),
         ("R19GAP-12", "primary-source ledger metadata", "confirmed",
          "records present with URLs/DOIs/caveats; secondary records disclosed"),
+        ("R19GAP-13", "corrected repeated-discrete-partition semantics and 2048 witness", "confirmed",
+         "own multiset search over all 15 partitions (116280 multisets): unique optimum 2048 profile (2,2,2,4,4,4,4); witness rows pairwise orthogonal; distinct-only 2916 preserved"),
+        ("R19GAP-14", "R4c collision bound and combined R4*+R4c exact closure", "confirmed",
+         "own a_min (6,2,1,0), sum<=6, product^2>=2^22=4194304, collision 2048; R4*=1458; combined row-by-row audit 0 positive gaps; ceiling-bit distinction recorded"),
+        ("R19GAP-15", "corrected pairwise exact table including constants", "confirmed",
+         "own exact multiset/profile checks agree with lane table for n=4,5,6 declared m; e.g. (4,5)=128,(4,7)=2048,(5,2)=5,(5,11)=3796875,(6,7)=8748"),
+        ("R19GAP-16", "corrected product additivity and historical refutation ledger", "confirmed",
+         "own product enumeration min 4=2*2; combined Delta_combined(tG*)=0; historical distinct-only t-bit variant labeled; refuted old values preserved in historical_ledger.md"),
         ("R19ALG-02", "linear factorization theorem", "confirmed",
          "own GF(2) exhaustive 320 pairs: all five conditions agree; all 176 constructed factors satisfy A M = L"),
         ("R19ALG-03", "linear global realization and scalar-rank gap", "confirmed",

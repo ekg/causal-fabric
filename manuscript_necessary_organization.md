@@ -39,10 +39,16 @@ lattices and causal-cut necessities, while failing canonicity under restricted
 operations or non-closed continuation families. (3) Local versus global
 compatibility: we define explicit cost-preserving relaxations and an
 organization gap `Δ = C_realizable - C_local ≥ 0`; chains, trees and
-reconvergent diamonds have `Δ=0` under the appropriate declared bounds, while
-a minimal 3-edge kernel-shape counterexample has `Δ=1` bit and a pairwise-
-injective reconvergent gadget `G*` has `C=2·3^6` versus a sharp local bound
-`1458`, giving `Δ=1` bit; Cartesian products make `Δ(tG*)=t` bits unbounded.
+reconvergent diamonds have `Δ=0` under the appropriate declared bounds.  A
+minimal 3-edge kernel-shape counterexample has `Δ=1` bit.  For the pairwise-
+injective reconvergent gadget `G*` the exact standard-message optimum is
+`2048=2^3·4^4` (the three balanced binary splits and four copies of the
+discrete partition; repeated discrete partitions are self-orthogonal),
+`R4*=1458` gives the diagnostic log-product gap `log2(2048/1458)=log2(1024/729)`
+(about 0.4902 bits), and the integer collision bound `R4c` proves `2048`, so
+the combined declared bounds close the gap (`Δ_combined=0`).  The all-distinct
+variant `2916` versus `1458` is retained only as a labeled historical variant;
+Cartesian products preserve exact cost additivity.
 (4) Algebra, resources, cellular spacetime and cybernetics: linear messages give
 a subspace-lattice specialization with rank/entropy losses and an explicit
 8-point Ingleton separation; resource regions exhibit star collapse,
@@ -420,54 +426,75 @@ give 2 bits but the realizable product is 8 (3 bits), with exactly 0 feasible
 tuples of product ≤4, so `Δ=1` bit; the obstruction is kernel shape, invisible
 to scalar class counts. The pairwise-injective two-layer family
 (all `C(m,2)` pair outputs with identity kernels) is tabulated exactly for
-`n∈{4,5,6}` and declared `m` ranges; e.g. `(|X|,m)=(4,7)` has minimum product
-`2916=2·3^6`. All tables are bounded exact certificates, not asymptotic claims.
+`n∈{4,5,6}` and declared `m` ranges with constants allowed and discrete
+partitions repeatable; e.g. `(|X|,m)=(4,7)` has exact minimum product
+`2048=2^3·4^4` (profile `(2,2,2,4,4,4,4)`), while the separately labeled
+all-distinct variant has minimum `2916=2·3^6` (profile `(3,3,3,3,3,3,4)`).
+All tables are bounded exact certificates, not asymptotic claims.
 
 *Proof.* Exhaustive finite enumeration verifies the counts and the minimal
 counterexample; the zero-feasible-tuple statement follows by checking all
 `15^3` partition triples. The pairwise-injective minimum is computed by exact
 integer product optimization over the declared finite partitions. QED
 
-### 4.3 Scalable unbounded organization gap
+### 4.3 Corrected canonical gadget, collision bound and product additivity
 
-**Theorem 4.3 (canonical gadget and product additivity; `R19GAP-08/09/11`). [Tier 3]**
-Let `G*` be the canonical gadget with `|X|=4`, `m=7` broadcast source edges
-and `21` pair outputs with identity kernels. Its exact realizable minimum is
-`C(G*) = log2(2916) = 2 + 6 log2 3` bits (product `2916=2·3^6`, profile
-`(3,3,3,3,3,3,4)`); the R1/R2/R3 bounds give 7 bits, and the sharp pair-
-agreement R4\* bound gives `1458` (product), so `Δ(G*)=log2(2916/1458)=1`
-bit. The R4\*-optimal profile satisfies the averaging inequality with equality,
-yet all 16 profiles at or below the bound are structurally infeasible, showing
-the gap survives every classical bound in the lane.
+**Theorem 4.3 (corrected gadget, collision bound and product additivity;
+`R19GAP-13/14/15/16`). [Tier 3]** Let `G*` be the canonical gadget with
+`|X|=4`, `m=7` broadcast source edges and `21` pair outputs with identity
+kernels. Under the standard deterministic message model (constants allowed;
+a discrete partition is self-orthogonal and may repeat on constrained edges,
+while non-discrete partitions cannot repeat on a constrained pair), the exact
+realizable minimum is
+
+```
+C(G*) = log2 2048 = 11 bits,
+```
+
+attained by the three balanced binary splits and four copies of the discrete
+partition, profile `(2,2,2,4,4,4,4)`.  The pair-agreement R4\* bound (with
+`q_i∈[1,4]`; its historical nonconstant domain `q_i∈[2,4]` gives the same
+minimum) is `1458`, profile `(2,3,3,3,3,3,3)`, so the R4\*-only diagnostic
+log-product gap is `log2(2048/1458)=log2(1024/729)` (about 0.4902 bits), not
+one bit.  For a q-class partition let `a(q)` be its minimum number of
+identified unordered input pairs; on four points `(a(1),a(2),a(3),a(4))=
+(6,2,1,0)`.  Pairwise injectivity makes the seven collision sets disjoint, so
+`Σ_i a(q_i)≤C(4,2)=6`; since `q^2·2^{a(q)}≥16`, multiplying gives
+`(Π_i q_i)^2≥16^7/2^6=2^22`, hence `Π_i q_i≥2048`.  This integer collision
+bound `R4c` attains the exact optimum and closes the log-product gap against
+the combined bound `max(R4*,R4c)`.  The all-distinct variant has minimum
+`2916=2·3^6` and `Δ=1` bit against R4\* alone; it is retained only as a
+separately labeled historical variant, not the message model.
 
 For the declared coordinate-wise Cartesian product `G^t` (domain `X^t`, `t`
 edge copies, outputs deciding each coordinate), the realizable minimum cost is
 exactly additive:
 
 ```
-    C_realizable(G^t) = t C_realizable(G),
+    C_realizable(G^t) = t C_realizable(G).
 ```
 
-so `Δ(tG*) = t` bits, unbounded as `t -> infinity`. The gap density
-`Δ/C_realizable = 1/(2+6 log2 3)` is a product invariant; no repetition or
-regularization closes the gap (`min_t Δ(tG)/t = Δ(G) = 1` bit). Linear vs
-nonlinear messages: on `X=F_2^d` (`d` even) with `q=2^{d/2}`, the
-pairwise-injective family has exactly `q+1` pairwise-orthogonal partitions, so
-linear coset/subspace messages attain the extremum for `d=2,4` (Desarguesian
-spread of 5 planes in `F_2^4`, product 1024); nonlinear one-factorization
-designs at `n=6,m=5` hit R4\* 243. **Honest limit:** additivity gives constant
-gap per copy (linear total growth); no superlinear-in-single-gadget or growing
-relative-gap single-network family is proved, and an exact instance-specific
-least-product pairwise-orthogonal design function is open (it contains
-Tarry's no-`OA(36,4,6,2)` extremal question).
+Consequently `Δ_combined(G*)=0` and `Δ_combined(tG*)=0`; the historical
+distinct-only unbounded-gap claim is refuted for the standard model and
+preserved in the lane's historical ledger.  Linear vs nonlinear messages: on
+`X=F_2^d` (`d` even) with `q=2^{d/2}`, the pairwise-injective family has
+exactly `q+1` pairwise-orthogonal partitions, so linear coset/subspace messages
+attain the extremum for `d=2,4` (Desarguesian spread of 5 planes in `F_2^4`,
+product 1024); nonlinear one-factorization designs at `n=6,m=5` hit R4\* 243.
+**Honest limit:** the corrected pairwise family has no unbounded gap once
+`R4c` is included; no superlinear-in-single-gadget or connected high-girth gap
+is proved here, and the exact extremal least-product function (including
+Tarry's no-`OA(36,4,6,2)` and unequal-alphabet questions) remains open.
 
-*Proof.* Additivity lower bound: restricting a realization of `G^t` to any
-coordinate slice gives a realization of `G` of at least `C_realizable(G)`;
-summing over the `t` slices gives `C(G^t) >= t C(G)`. Upper bound: take the
-coordinatewise Cartesian product of optimal realizations; outputs depend only
-on their coordinate, and every vertex constraint is local to one copy, giving
-cost `t C(G)`. The `G*` product/profile certificate is exact finite computation
-in the lane. QED
+*Proof.* The collision-bound argument above proves `2048` directly from
+message semantics and the witness attains it; replacement-partition semantics
+was independently enumerated in `round19_gap` and recorded with the historical
+refutation in `historical_ledger.md`.  Additivity lower bound: restricting a
+realization of `G^t` to any coordinate slice gives a realization of `G` of at
+least `C_realizable(G)`; summing over the `t` slices gives `C(G^t)≥t C(G)`.
+Upper bound: take the coordinatewise Cartesian product of optimal
+realizations; outputs depend only on their coordinate, and every vertex
+constraint is local to one copy, giving cost `t C(G)`. QED
 
 ---
 
@@ -821,14 +848,17 @@ The results yield a precise, scoped answer to the organizing question.
    characterized by continuation equivalence but can fail to be congruent or
    canonical under restricted operations/non-closed continuation families
    (§3).
-4. **Local relaxations can be simultaneously insufficient.** The organization
-   gap `Δ=C_realizable-C_local≥0` vanishes on declared chains, trees (with the
-   appropriate combined bound) and reconvergent diamonds, but is strictly
-   positive on a minimal 3-edge kernel-shape counterexample (`Δ=1` bit) and on
-   the canonical gadget `G*` (`C=2+6log2 3` vs sharp local bound `1458`,
-   `Δ=1` bit). Cartesian product additivity gives `Δ(tG*)=t` bits unbounded
-   (Theorems 4.1–4.3). These are exact finite and analytic statements; the
-   gap is the cost of making locally optimal descriptions globally compatible.
+4. **Local relaxations can be insufficient, but the corrected pairwise
+   family is closed by collision costs.** The organization gap
+   `Δ=C_realizable-C_local≥0` vanishes on declared chains, trees (with the
+   appropriate combined bound) and reconvergent diamonds; it is strictly
+   positive on a minimal 3-edge kernel-shape counterexample (`Δ=1` bit). On
+   the canonical pairwise gadget `G*` the standard model has exact optimum
+   `2048` versus R4\* `1458` (diagnostic log-gap `log2(1024/729)`), while the
+   integer collision bound R4c=2048 closes the gap for the combined declared
+   bounds; the all-distinct `2916` variant and its 1-bit/unbounded additive
+   claims are preserved as refuted historical entries (Theorems 4.1–4.3).
+   Product additivity of `C_realizable` is exact.
 5. **Algebraic/geometric specialization is partial.** Linear messages reduce
    the problem to subspace arrangements, matroids and rank profiles with exact
    linear factorization and exact rank/class-count dictionary, but lose
@@ -995,10 +1025,14 @@ statements with declared caps; finite scans certify only Tier-2 facts.
   continuation quotients, universal minimal quotient, finite separating
   subfamily, adaptive closure, DFA/communication/matroid/lattice censuses,
   causal-cut gap and non-canonicity/failure witnesses.
-- `round19_gap` (R19GAP-01..12; 10/10 checks): five valid local relaxations,
-  chains/trees/diamonds exactness, exhaustive 512-network gap census, minimal
-  structural counterexample, `G*` exact product/optimal profile, product
-  additivity and unbounded `Δ(tG*)=t`, linear vs nonlinear extremality.
+- `round19_gap` (R19GAP-01..16; 10/10 checks; corrected baseline): valid
+  local relaxations including R4c collision bound, chains/trees/diamonds
+  exactness, exhaustive 512-network gap census, minimal structural 3-edge
+  counterexample, corrected `G*` optimum `2048` (profile `(2,2,2,4,4,4,4)`),
+  R4* `1458` diagnostic log-gap `log2(1024/729)`, combined gap `0`, exact
+  product additivity, separately labeled distinct-only `2916` historical
+  variant, linear vs nonlinear extremality; refuted old values preserved in
+  `historical_ledger.md`.
 - `round19_algebra` (R19ALG-01..09; 8/8 checks, 13 tests): linear
   factorization/global realization, partition-to-rank dictionary and losses,
   AND/U24 field-dependence, Ingleton `2592>2500` separation, CA transfer-ring

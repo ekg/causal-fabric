@@ -98,16 +98,25 @@ min product 16, R1 = 4 bits, DMB vacuous; independent-bit tree family analytic
 structural counterexample `(theta, theta, identity)` with `theta =
 {0,1,2}|{3}`: own enumeration finds 1039 feasible tuples, 0 with product <= 4,
 min product 8 (assignment `(trivial, theta, identity)`), R1 = R1+DMB = 2 bits,
-Delta = 1 bit. Canonical gadget `G*`: exhaustive `C(15,7)=6435` seven-subsets
-gives unique optimal pairwise-orthogonal set product 2916 profile
-`(3,3,3,3,3,3,4)`; R4* integer profile search gives unique minimum 1458 profile
-`(2,3,3,3,3,3,3)` at equality `sum 1/q_i = 5/2`. Product rows `t=1,2,3` give
-ratios 2,4,8; product additivity verified by own enumeration (single gadget min
-2, product min 4, 21316 feasible assignments); naive joint AM-GM fraction
-equals `800704476782743824084831595134976/297558232675799463481 > 8503056`.
-`Delta(t G*) = t` bits is analytic under the explicitly declared coordinate-wise
-Cartesian product with constant relative gap `1/(2+6 log2 3)`; no superlinear
-gap is claimed or promoted from finite caps.
+Delta = 1 bit. **Corrected G* audit (baseline repair):** exhaustive multiset
+search over all 15 partitions (`C(21,7)=116280` multisets, repetition and
+constants allowed) gives unique optimal pairwise-orthogonal product **2048**,
+profile `(2,2,2,4,4,4,4)` (three balanced binary splits plus four discrete
+partitions). The historical distinct-only subset search (`C(15,7)=6435`) gives
+`2916`, profile `(3,3,3,3,3,3,4)`, preserved only as a labeled variant. R4*
+integer profile search with `q in [2,4]` (and also `[1,4]`) gives unique minimum
+`1458`, profile `(2,3,3,3,3,3,3)`, equality `sum 1/q_i = 5/2`; R4*-only
+diagnostic log-gap is `log2(1024/729)`. Exact collision minima
+`a(1..4)=(6,2,1,0)`, disjointness `sum a<=6`, and `q^2*2^a>=16` give
+`(prod q)^2>=2^22=4194304`, hence `R4c=2048`, `combined=2048`, and
+`Delta_combined(G*)=0`; all 22 declared rows have combined gap 0. Product
+additivity verified by own enumeration (single gadget min 2, product min 4,
+21316 feasible assignments); corrected product rows have gap 0 while historical
+distinct-only rows give ratios 2,4,8. Naive joint AM-GM fraction equals
+`800704476782743824084831595134976/297558232675799463481 > 4194304`.
+Old claims R19GAP-07/08/09/11 (2916/1-bit/unbounded) are refuted for the
+standard model and preserved in the historical ledger; no unbounded gap is
+claimed for the corrected pairwise family.
 
 ### Relaxation validity notes (qualified)
 

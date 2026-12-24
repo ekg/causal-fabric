@@ -4,8 +4,11 @@ Lane: `round19_gap` (prefix `R19GAP-`), owner `round19-gap`, Round 19.
 Scope: necessary organization — a rigorous local relaxation of finite DAG deterministic
 partition-network realizability, the resulting **organization gap**
 `Δ = C_realizable − C_local_bounds`, exact minimal incompatible partition systems, tractable
-exact cases (`Δ = 0`), positive-gap cases, a scalable product family with unbounded gap, and
-composition/regularization behaviour.
+exact cases (`Δ = 0`), the minimal 3-edge kernel-shape counterexample, corrected pairwise-injective
+tables (including repeated discrete partitions), product additivity, and composition/regularization
+behaviour.  The earlier G*=2916 vs R4*=1458 gap claim is preserved below as a refuted historical
+ledger entry; the standard message-model optimum is 2048 and the combined declared bounds have zero
+gap.
 
 All arithmetic is exact: `int`, `fractions.Fraction`, GF(2) vectors, and symbolic `log2` of exact
 rational class-count products compared by exact integer exponentiation. No floats, no RNG, no
@@ -92,18 +95,21 @@ other `Σ_{blocks B} C(|B|,2) = (Σ_B |B|² − n)/2 ≥ (n²/q_i − n)/2` (Cau
 `Σ_i (n²/q_i − n) ≤ n(n−1)`, i.e. `Σ_i 1/q_i ≤ 1 + (m−1)/n`. ∎
 Writing `N = λq²` and solving gives `m ≤ q(N−1)/(N−q)`, which for `λ = 1` is exactly the index-one
 Bush bound `m ≤ q+1` (BUSH1952) and for `N = 2q` gives `m ≤ q+1 = 2n−1`-type 1-factorization
-bounds. **R4\*** = the sharp integer form: minimize `Π_i q_i` over integers `q_i ∈ [2,n]` satisfying
-also the LP pairwise capacity constraints `q_i q_j ≥ n`. Every realization satisfies all three, so
-`Π_i q_i ≥ R4*`. ∎
+bounds. **R4\*** = the sharp integer form: minimize `Π_i q_i` over integers `q_i ∈ [1,n]` satisfying
+also the LP pairwise capacity constraints `q_i q_j ≥ n` (the historical `q_i∈[2,n]` nonconstant
+domain is also recorded; both give 1458 at n=4,m=7). **R4c** adds the integer collision bound
+`Σ_i a(q_i) ≤ C(n,2)` with `a(q)` the minimum identified unordered input pairs for a q-class
+partition. Every realization satisfies all these inequalities, so its product is at least their
+combined lower bound. ∎
 
 **R5 — vertexwise relaxed-optimum sum.** `L(v)` = least sum of incident half-edge budgets satisfying
 the vertexwise cardinality constraint; bound `Σ_v L(v) / max_e incidence_degree(e)`.
 *Validity:* `Σ_e b_e · deg(e) ≥ Σ_v L(v)` and `deg(e) ≤ max deg`. ∎ (Very weak: without
 output constraints internal vertex optima degenerate to 0; retained only as a valid declared bound.)
 
-**Declared bound family:** `C_local_bounds = max{R1, R1+R3, R2, R4/R4*, R5}` (for the pairwise
-family the binding bound is R4*, for trees R1+R3, for chains/diamonds R1). The organization gap is
-`Δ = C_realizable − C_local_bounds = log2(P*/B*)`.
+**Declared bound family:** `C_local_bounds = max{R1, R1+R3, R2, R4/R4*, R4c, R5}` (for the
+pairwise family the binding bound is `max(R4*, R4c)`, for trees R1+R3, for chains/diamonds R1).
+The organization gap is `Δ = C_realizable − C_local_bounds = log2(P*/B*)`.
 
 ## 4. Tractable exact cases (`Δ = 0`)
 
@@ -171,89 +177,113 @@ tuples:
 * All-identity-kernel system at `m = 3` has R1 = 3 bits and realizable product 8, `Δ = 0` (three
   pairwise-orthogonal binary partitions exist: the `F_2^2` directions).
 
-## 6. Pairwise-injective reconvergent family (exact tables, positive gaps)
+## 6. Pairwise-injective reconvergent family (corrected exact tables)
 
-Class: `|X| = n`, `m` broadcast source edges, all `C(m,2)` pair outputs with identity kernel
-(degree-2 reconvergence with a single shared broadcast edge per source edge). Exact realizable
-products `P*(n,m) = min Π q_i` over `m` pairwise-orthogonal partitions of an `n`-set, computed by a
-bounded exact profile/clique search (profiles nondecreasing in `q`, exact bitset feasibility DFS),
-cross-checked against brute force for `n = 4`, `m ∈ {2,3,4}` (4, 8, 32).
+Class: `|X| = n`, `m` broadcast source edges, all `C(m,2)` pair outputs with identity kernel.
+A message partition is any partition of `X`, including the constant partition `q=1`.  Thus
+`P*(n,m) = min Π q_i` over `m` partitions with all pairwise meets discrete.
 
-Selected exact rows (realizable product vs R4* product; LP product is `n^{m/2}`):
+**Semantics correction (external counterexample reproduced).** A discrete partition is
+pairwise-orthogonal to itself (`meet(id,id)=id`), so it may repeat on several constrained edges;
+non-discrete partitions cannot repeat on a constrained edge because `meet(p,p)=p != id`.  The
+earlier solver imposed strict partition-index ordering and an irreflexive compatibility graph,
+excluding repeated discrete partitions.  For `n=4,m=7`, the valid rows
 
-| n | m | realizable profile | P* | R4* | gap (bits, symbolic) |
-|---|---|--------------------|----|-----|----------------------|
-| 4 | 4 | (2,2,2,4) | 32 | 32 | 0 |
-| 4 | 5 | (2,2,3,3,4) | 144 | 108 | log2(4/3) |
-| 4 | 6 | (2,3,3,3,3,4) | 648 | 432 | log2(3/2) |
-| 4 | 7 | (3,3,3,3,3,3,4) | **2916** | **1458** | **1** |
-| 5 | 6 | (3,3,3,3,3,5) | 1215 | 729 | log2(5/3) |
-| 5 | 11 | (4^10,5) | 5242880 | 1769472 | log2(80/27) |
-| 6 | 6 | (3,3,3,3,3,6) | 1458 | 1296 | log2(9/8) |
-| 6 | 7 | (3,3,3,3,4,5,6) | 9720 | 6912 | log2(45/32) |
+`0011, 0101, 0110, 0123, 0123, 0123, 0123`
 
-(Full table of 22 rows in `data/results.json`; 12 rows have positive gap against the full declared
-bound family.)
+have pairwise discrete meets and product `2^3·4^4 = 2048`.  Exhaustive search with replacement
+over partitions (including constants) gives exact minimum `2048`, profile `(2,2,2,4,4,4,4)`.
+The all-partitions-distinct variant gives `2916`, profile `(3,3,3,3,3,3,4)`; it is retained as a
+separately labeled variant, not the message model.
 
-**Canonical gadget `G*`** = `(n = 4, m = 7)` with all 21 pair outputs:
-`P* = 2916 = 2·3^6`, cost `2 + 6 log2 3` bits, optimal assignment = the six 3-class partitions of a
-4-set plus the discrete partition (all pairwise orthogonal). R1 = 7 bits (product 128), R2 = R1,
-R3 vacuous (no internal vertices), R4* = 1458 (`[2,3,3,3,3,3,3]`), so
-**`Δ(G*) = log2(2916/1458) = 1` bit exactly**. The R4*-optimal profile satisfies the pair-agreement
-inequality with equality (`1/2 + 6/3 = 5/2 = 3/4 + 7/4`) yet is **structurally infeasible**: all 16
-profiles with product ≤ 1458 are infeasible (exact witness in results). Every declared cardinality
-bound is simultaneously insufficient here.
+**Integer collision bound R4c.** For a q-class partition let `a(q)` be the number of unordered
+input pairs it identifies.  Balanced block sizes minimize this number: for `n=4`,
+`a(1)=6, a(2)=2, a(3)=1, a(4)=0`.  Pairwise injectivity means the collision sets of all m messages
+are pairwise disjoint, so `Σ_i a(q_i) ≤ C(4,2)=6`.  Since `q^2·2^{a(q)} ≥ 16` for all q in
+`1..4`, multiplying gives `(Π q_i)^2 ≥ 16^7/2^6 = 2^22`, hence `Π q_i ≥ 2048`.  The witness attains
+equality.  Thus the collision bound closes the log-product gap completely for `n=4,m=7` (and,
+combined with R4*, equals the exact optimum on every declared pairwise table row).
 
-## 7. Scalable family with unbounded gap
+**R4* domain.** With `q_i ∈ [2,4]` and `q_i q_j ≥ 4`, `Σ 1/q_i ≤ 5/2`, exact integer search gives
+`R4*=1458`, profile `(2,3,3,3,3,3,3)`.  Extending to `q_i ∈ [1,4]` leaves the minimum `1458`
+(the constant-containing profile `(1,4^6)` has product 4096), while correctly handling rows where
+constants matter (e.g. `n=5,m=2`).  The log-product gap versus R4* alone is
+`log2(2048/1458)=log2(1024/729)≈0.490225` bits, not 1 bit.  This is different from the sum of
+per-edge fixed-length ceiling bits: the 2048 profile uses only class counts 2 and 4, so its exact
+log-product and ceiling-bit sums are both 11 bits; R4*'s profile has exact log-cost
+`1+6log2 3` but ceiling-bit sum `1+6·2=13` bits.  Any comparison must name the cost convention.
+
+Corrected selected exact rows (full table in `data/results.json`; `R4*+R4c` means the maximum of
+the two valid lower bounds, which equals the exact realizable product on all declared rows):
+
+| n | m | realizable profile | P* | R4* | R4c | combined gap |
+|---|---|--------------------|----|-----|-----|--------------|
+| 4 | 4 | (2,2,2,4) | 32 | 32 | 32 | 0 |
+| 4 | 5 | (2,2,2,4,4) | 128 | 108 | 128 | 0 |
+| 4 | 6 | (2,2,2,4,4,4) | 512 | 432 | 512 | 0 |
+| 4 | 7 | (2,2,2,4,4,4,4) | **2048** | **1458** | **2048** | **0** |
+| 5 | 2 | (1,5) | 5 | 5 | 4 | 0 |
+| 5 | 6 | (3,3,3,3,3,5) | 1215 | 729 | 1215 | 0 |
+| 5 | 11 | (3,3,3,3,3,5,5,5,5,5,5) | 3796875 | 1769472 | 3796875 | 0 |
+| 6 | 6 | (3,3,3,3,3,6) | 1458 | 1296 | 1458 | 0 |
+| 6 | 7 | (3,3,3,3,3,6,6) | 8748 | 6912 | 8748 | 0 |
+
+**Canonical gadget `G*`** is therefore exact minimum product `2048=2^11` (11 bits), attained by
+three balanced binary partitions and four copies of the discrete partition.  Its 3 balanced
+binary splits have class counts 2; four discrete partitions have class count 4, giving
+`2^3·4^4=2048`.  R4* alone gives `1458`, so the R4*-only diagnostic gap is
+`log2(1024/729)`; the combined valid bound `R4*+R4c` is `2048`, so `Δ_combined(G*)=0`.
+Every declared pairwise table row also has `Δ_combined=0`; the 3-edge structural counterexample
+of Section 5 remains a genuine kernel-shape gap not seen by the declared cardinality bounds.
+
+**Historical refuted ledger (preserved).** The earlier `round19_gap` claims R19GAP-07/08/09/10/11
+reported `2916` for `(4,7)`, `Delta=1` bit, and `Delta(tG*)=t` bits based on an irreflexive
+compatibility graph that excluded repeated discrete partitions.  Those values are preserved here
+as refuted for the standard message model; `2916` and the 1-bit distinct-only gap remain valid only
+in the explicitly labeled distinct-partitions-only variant.
+
+## 7. Product additivity and corrected gap
 
 **Theorem (additivity).** For the coordinate-wise Cartesian product of networks (domain `X^t`, `t`
-copies of the edges, outputs deciding each copy's own coordinate, or more generally output kernels
-extended so that a slice fixes the other coordinates), `C_realizable` is exactly additive:
+copies of the edges, outputs deciding each copy's own coordinate), `C_realizable` is exactly additive:
 `C_realizable(N_1 ⊞ N_2) = C_realizable(N_1) + C_realizable(N_2)`.
 *Proof.* (≤) combine per-copy optimal partitions depending only on their own coordinate.
 (≥) restrict any realization to a slice `X_1 × {y}`: restriction preserves all refinement
-constraints pointwise and never increases class counts, so each copy's restricted messages are a
-feasible realization of that copy, giving `cost ≥ Σ_c C_realizable(N_c)`. ∎
-Verified by brute force on the product of two `|X| = 2, m = 2` gadgets (product minimum 4 = 2·2).
+constraints pointwise and never increases class counts, giving `cost ≥ Σ_c C_realizable(N_c)`. ∎
+Verified by brute force on the product of two `|X|=2,m=2` gadgets (product minimum `4=2·2`).
 
-**Consequence.** For `G*^t`: `C_realizable = t (2 + 6 log2 3)` bits; the component-wise declared
-bound family gives `t (1 + 6 log2 3)` bits (LP `7t` bits is weaker); hence
-`Δ(t G*) = t` bits → ∞, with constant relative gap `1/(2 + 6 log2 3) ≈ 0.0869`.
+**Consequence.** For `G*^{×t}`, `C_realizable= t log2 2048 = 11t` bits and the component-wise
+combined local bound is also `2048^t`, hence `Δ_combined(tG*)=0`.  The distinct-only historical
+variant has `2916^t` versus `1458^t` (additive `t`-bit gap against R4* alone), but that variant is
+not the standard message model.
 
 **Honest limits (open).**
-1. The unbounded growth is obtained through the explicitly allowed product construction; the gap
-   per copy is constant (1 bit) and the relative gap does **not** grow with `t`.
-2. We do **not** prove a superlinear-in-gadget-size or growing-relative-gap family. For fixed
-   `|X|` the single-network gap is bounded: the pair-agreement inequality caps `m` at the design
-   maximum, and `q_i ≤ n`.
-3. The naive joint application of R4 to all product edges is **invalid** (the "≤ 1 agreement"
-   premise fails across copies; exact comparison: naive AM-GM product
-   `800704476782743824084831595134976/297558232675799463481` ≫ realizable product `8503056`), so
-   the bound family is declared component-wise.
-4. A strictly stronger *instance-specific* bound (the exact extremal least-product
-   pairwise-orthogonal partition design) would close the cost gap for `G*`; computing that extremal
-   function is the combinatorial core and is open in general (it contains orthogonal-array/MOLS
-   existence, e.g. no `OA(36,4,6,2)`).
+1. The corrected standard pairwise family has no unbounded gap once the integer collision bound
+   R4c is included; the historical unbounded `Delta(tG*)=t` claim is refuted for the model.
+2. No superlinear-in-gadget-size or growing-relative-gap family is proved here; the stronger
+   connected high-girth graph constriction is a separate Round-20 research target.
+3. The naive joint application of R4 to all product edges is invalid (the "≤ 1 agreement" premise
+   fails across copies; exact comparison remains in results.json), so the bound family is
+   component-wise.
+4. The exact extremal least-product function (OA/MOLS existence, e.g. `OA(36,4,6,2)`) remains open;
+   no claim of a general closed form is made.
 
 ## 8. Composition, parallel product, regularization
 
-* `Δ` is exactly additive under the declared product, so the gap density
-  `Δ / C_realizable = 1/(2 + 6 log2 3)` is a product invariant: **no regularization or repetition
-  removes the gap** (`min_t Δ(t G*)/t = Δ(G*) = 1` bit).
-* Tensor-style products (messages must be jointly injective across all coordinates) are a
-  different operation: they raise the required kernel size to `n^t` and lie outside the declared
-  bound family.
-* Composition (cascading a behaviour computed at a boundary into a downstream network) is not
-  needed for any claim here and is left undeveloped (open).
+* `C_realizable` is additive under the declared coordinate-wise product; with R4c included `Δ` is
+  additive along products and `Δ_combined(G*)=0`.  The historical distinct-only gap density
+  `1/(2+6 log2 3)` is retained only as a refuted/labeled variant.
+* Tensor-style products (messages jointly injective across all coordinates) are a different
+  operation outside the declared bound family.
+* Composition (cascading a behavior into a downstream network) is left for the Round-20 theory.
 
 ## 9. Open problems / residual risks
 
-* Growth of `Δ` for a *single connected* network as the gadget grows: observed increasing but
-  sublinear in the exact tables (n=5: 0.17, 0.74, 0.83, 0.92, 1.15, 1.24, 1.57 bits for m=5..11);
-  no theorem.
-* Exact extremal least-product pairwise-orthogonal partition function (OA existence); ties to
-  Tarry/Euler-36-officers-type non-existence.
-* Whether kernel-shape (lattice-position) obstructions can be bounded by a non-cardinality local
-  dual (a "meet-feasibility rank" bound) — not attempted.
+* The corrected pairwise family is closed by R4c; the remaining true kernel-shape gap is the
+  3-edge structural witness of Section 5, and the Round-20 four-state graph model provides a
+  bridge to 3-coloring/high-girth obstructions.
+* Exact extremal least-product pairwise-orthogonal partition function (OA existence); Tarry's
+  `OA(36,4,6,2)` non-existence is prior mathematics; unequal-alphabet optimization remains open.
+* Whether kernel-shape obstructions can be bounded by a non-cardinality local dual.
 * Directed cycles / fixed-point semantics excluded by the model.
-* All finite certificates are bounded by the declared caps and certify only the finite instances.
+* All finite certificates are bounded by the declared caps and certify only finite instances.

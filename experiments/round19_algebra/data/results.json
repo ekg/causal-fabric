@@ -1,0 +1,1823 @@
+{
+  "checks": {
+    "ca_transfer_ring_and_cut_rank_recovery": {
+      "check_ok": true,
+      "cut_rank_recovery": {
+        "checks": 76,
+        "committed_context": "R17ADV committed text records cut-rank = log2 Schmidt rank + LC orbit for graph states; re-derived here on small graphs as a special case of a linear GF(2) subspace profile.",
+        "graph_state_model": "amplitude (-1)^{sum_edges x_i x_j} over F2^n; integer tensor over Q (normalization irrelevant to rank)",
+        "identity": "rank_Q(flattening_S) = 2^{rank_F2(A[S,S^c])}",
+        "mismatch_count": 0,
+        "mismatches": []
+      },
+      "honest_non_recovery": "The committed Round-18 CA layout-wise inverse-pair uncertainty (R18CAA-06, R18CA2D-05: rho(phi_m(p))+rho(phi_m(q)) >= ceil(n/2)) is a Laurent-support/radius statement, not a subspace-dimension inequality; it does not follow from and is not claimed as a special case of this linear rank model. Only the rank-nullity tradeoff is recovered.",
+      "rank_nullity_uncertainty": {
+        "identity": "rank(m) + dim ker(m) = n (linear image of log class count + log fiber = log |X|)",
+        "rows": [
+          {
+            "field": "F2",
+            "kernel_dim": 1,
+            "n": 3,
+            "rank": 2,
+            "rank_plus_kernel_eq_n": true
+          },
+          {
+            "field": "F3",
+            "kernel_dim": 2,
+            "n": 3,
+            "rank": 1,
+            "rank_plus_kernel_eq_n": true
+          },
+          {
+            "field": "F5",
+            "kernel_dim": 1,
+            "n": 4,
+            "rank": 3,
+            "rank_plus_kernel_eq_n": true
+          },
+          {
+            "field": "Q",
+            "kernel_dim": 1,
+            "n": 3,
+            "rank": 2,
+            "rank_plus_kernel_eq_n": true
+          }
+        ]
+      },
+      "transfer_ring": {
+        "declared_model": "R_n = GF(2)[S]/(S^n+1); (P_p x)_i = sum_{e in supp p} x_{i+e mod n}; composition is ring multiplication",
+        "linear_specialization_note": "M_p is a linear edge message on the group algebra; M_{pq}=M_p M_q is the commuting transfer factorization; kernel inclusion and factorization are instances of R19ALG-A.",
+        "rank_formula": "rank_F2(M_p) = n - deg gcd(p, S^n+1)",
+        "recovered_committed": "R18CC4-01 (committed text): transfer/composition is ring multiplication; no sibling import",
+        "rule150_rows": [
+          {
+            "expected_invertible": true,
+            "inverse_mask": 11,
+            "matrix_inverse_identity": true,
+            "n": 4,
+            "ok": true,
+            "p_mask": 11,
+            "poly_inverse_exists": true,
+            "rank": 4,
+            "unit_identity": true
+          },
+          {
+            "expected_invertible": true,
+            "inverse_mask": 13,
+            "matrix_inverse_identity": true,
+            "n": 5,
+            "ok": true,
+            "p_mask": 19,
+            "poly_inverse_exists": true,
+            "rank": 5,
+            "unit_identity": true
+          },
+          {
+            "expected_invertible": false,
+            "inverse_mask": null,
+            "n": 6,
+            "ok": true,
+            "p_mask": 35,
+            "poly_inverse_exists": false,
+            "rank": 4
+          },
+          {
+            "expected_invertible": true,
+            "inverse_mask": 91,
+            "matrix_inverse_identity": true,
+            "n": 7,
+            "ok": true,
+            "p_mask": 67,
+            "poly_inverse_exists": true,
+            "rank": 7,
+            "unit_identity": true
+          },
+          {
+            "expected_invertible": true,
+            "inverse_mask": 109,
+            "matrix_inverse_identity": true,
+            "n": 8,
+            "ok": true,
+            "p_mask": 131,
+            "poly_inverse_exists": true,
+            "rank": 8,
+            "unit_identity": true
+          }
+        ],
+        "rule_census": [
+          {
+            "composition_matrix_equals_ring_product": true,
+            "n": 4,
+            "rank_formula_mismatches": 0,
+            "rules_checked": 15
+          },
+          {
+            "composition_matrix_equals_ring_product": true,
+            "n": 5,
+            "rank_formula_mismatches": 0,
+            "rules_checked": 31
+          },
+          {
+            "composition_matrix_equals_ring_product": true,
+            "n": 6,
+            "rank_formula_mismatches": 0,
+            "rules_checked": 63
+          }
+        ]
+      }
+    },
+    "ingleton_and_representability": {
+      "F2_subspace_quadruples": {
+        "cap": 625,
+        "checked": 625,
+        "violation_count": 0,
+        "violations": []
+      },
+      "U_2_4_field_dependence": {
+        "F2_pairwise_independence_tuples_found": 0,
+        "F2_possible_nonzero_vectors": 3,
+        "F3_vectors": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "conclusion": "U_{2,4} is representable over F3 and Q but not over F2; representability is field-dependent.",
+        "ground_set_size": 4,
+        "rank": 2,
+        "representable_over_F2": false,
+        "representable_over_F3": true,
+        "representable_over_Q": true
+      },
+      "check_ok": true,
+      "citations_not_reproved": {
+        "DFZ05": "linear vs general network-coding rate regions can strictly differ",
+        "KINSER09": "inequalities for n>=4 subspace arrays; n=4 recovers Ingleton",
+        "VAMOS": "V8 non-representable, violates Ingleton, not almost entropic (search snippet only)"
+      },
+      "declared_subspace_quadruples": {
+        "F3": {
+          "holds": true,
+          "ingleton_lhs": 13,
+          "ingleton_rhs": 15,
+          "rho": {
+            "0": 0,
+            "1": 2,
+            "10": 3,
+            "11": 3,
+            "12": 3,
+            "13": 3,
+            "14": 3,
+            "15": 3,
+            "2": 2,
+            "3": 3,
+            "4": 2,
+            "5": 3,
+            "6": 3,
+            "7": 3,
+            "8": 2,
+            "9": 3
+          },
+          "submodular": true
+        },
+        "Q": {
+          "holds": true,
+          "ingleton_lhs": 16,
+          "ingleton_rhs": 17,
+          "rho": {
+            "0": 0,
+            "1": 2,
+            "10": 3,
+            "11": 4,
+            "12": 4,
+            "13": 4,
+            "14": 4,
+            "15": 4,
+            "2": 2,
+            "3": 3,
+            "4": 2,
+            "5": 4,
+            "6": 3,
+            "7": 4,
+            "8": 2,
+            "9": 4
+          },
+          "submodular": true
+        }
+      },
+      "entropic_ingleton_witness": {
+        "X_size": 8,
+        "class_count_cost_submodular": false,
+        "class_count_cost_submodularity_violations": 2,
+        "entropic_ingleton_violated": true,
+        "ingleton_lhs_product": 2592,
+        "ingleton_rhs_product": 2500,
+        "joint_class_counts": {
+          "0": 1,
+          "1": 4,
+          "10": 5,
+          "11": 6,
+          "12": 6,
+          "13": 6,
+          "14": 7,
+          "15": 7,
+          "2": 3,
+          "3": 5,
+          "4": 3,
+          "5": 5,
+          "6": 4,
+          "7": 6,
+          "8": 3,
+          "9": 5
+        },
+        "no_linear_realization_argument": "If a linear realization over a field F produced the same joint class counts c(S), its rank profile rho(S)=log_{|F|} c(S)=log2 c(S)/log2|F| would be a positive scalar multiple of a linear rank function. Since Ingleton is homogeneous and holds for every subspace arrangement over every field, rho would satisfy Ingleton; but log2 c(S) violates it exactly (2592>2500). Hence no linear realization over any field matches this partition profile.",
+        "partitions": [
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            2,
+            3
+          ],
+          [
+            0,
+            1,
+            0,
+            1,
+            2,
+            1,
+            1,
+            2
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            2,
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            2
+          ]
+        ]
+      },
+      "ingleton_statement": {
+        "formula_entropy_product": "c1*c2*c123*c124*c34 <= c12*c13*c14*c23*c24",
+        "formula_rational": "rho(X1)+rho(X2)+rho(X1uX2uX3)+rho(X1uX2uX4)+rho(X3uX4) <= rho(X1uX2)+rho(X1uX3)+rho(X1uX4)+rho(X2uX3)+rho(X2uX4)",
+        "holds_for": "rank functions of subspace arrangements over any field (Ingleton 1971; Wikipedia formula re-verified on declared instances)",
+        "not_a_shannon_inequality": "cited: Zhang-Yeung 1998 non-Shannon inequality; entropic profiles can violate Ingleton (explicit 8-point witness here)"
+      }
+    },
+    "linear_factorization_theorem": {
+      "check_ok": true,
+      "declared_field_examples": {
+        "F3": [
+          {
+            "L": [
+              [
+                1,
+                1,
+                2
+              ]
+            ],
+            "contained": true,
+            "factor": [
+              [
+                1,
+                1
+              ]
+            ],
+            "kernel_contained": true,
+            "ok": true,
+            "rank_M": 2,
+            "rank_stack": 2
+          },
+          {
+            "L": [
+              [
+                1,
+                0,
+                0
+              ]
+            ],
+            "contained": false,
+            "factor": null,
+            "kernel_contained": false,
+            "ok": true,
+            "rank_M": 2,
+            "rank_stack": 3
+          }
+        ],
+        "Q": [
+          {
+            "L": [
+              [
+                1,
+                2,
+                1
+              ]
+            ],
+            "contained": true,
+            "factor": [
+              [
+                1,
+                1
+              ]
+            ],
+            "kernel_contained": true,
+            "ok": true,
+            "rank_M": 2,
+            "rank_stack": 2
+          },
+          {
+            "L": [
+              [
+                2,
+                0,
+                1
+              ]
+            ],
+            "contained": false,
+            "factor": null,
+            "kernel_contained": false,
+            "ok": true,
+            "rank_M": 2,
+            "rank_stack": 3
+          }
+        ]
+      },
+      "exhaustive_F2": {
+        "all_five_conditions_agree": true,
+        "cap": 320,
+        "mismatch_count": 0,
+        "mismatches": [],
+        "pairs_checked": 320
+      },
+      "theorem": {
+        "name": "Theorem R19ALG-A (linear factorization)",
+        "proof": "(i)=>(iii): the map A(Mu)=Lu is well defined on image(M) because Mu=Mu' implies u-u' in ker(M) subset ker(L), hence Lu=Lu'; extend A by a basis of the complement of image(M). (iii)=>(i): Mu=0 gives Lu=A Mu=0. (ii)<=>(iii): every row of L is a linear combination of rows of M exactly when L=A M for some A. (i)<=>(iv): rank([M;L])=rank(M) iff every row of L is determined on ker(M), equivalently ker(M) subset ker(L). (ii)<=>(v): dim(row L) - dim(row L cap row M) = 0.",
+        "statement": "Let M: U -> W be the stacked incoming linear map and L: U -> Z an outgoing linear map over a field F. Then TFAE: (i) ker(M) subset ker(L); (ii) rowspace(L) subset rowspace(M); (iii) there exists linear A: W -> Z with L = A M; (iv) rank(M) = rank([M; L]); (v) dim(rowspace(L) cap rowspace(M)^perp)=0 in the quotient sense dim L - dim(L cap M) = 0."
+      }
+    },
+    "linear_network_and_organization_gap": {
+      "check_ok": true,
+      "networks": {
+        "bad_output_decoding_F2": {
+          "expected_ok": false,
+          "field": "F2",
+          "ok": true,
+          "result": {
+            "edges": {
+              "s": {
+                "available": [
+                  "I"
+                ],
+                "factor": [
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                "factor_exists": true,
+                "kernel_containment": true,
+                "kernel_dim": 1,
+                "kind": "source",
+                "rank": 1
+              }
+            },
+            "ok": false,
+            "outputs": {
+              "F": {
+                "decodable": false,
+                "decoder": null,
+                "decoder_exists": false,
+                "incoming": [
+                  "s"
+                ],
+                "output_kernel_dim": 1,
+                "output_rank": 1
+              }
+            }
+          }
+        },
+        "bad_vertex_containment_F2": {
+          "expected_ok": false,
+          "field": "F2",
+          "ok": true,
+          "result": {
+            "edges": {
+              "s": {
+                "available": [
+                  "I"
+                ],
+                "factor": [
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                "factor_exists": true,
+                "kernel_containment": true,
+                "kernel_dim": 1,
+                "kind": "source",
+                "rank": 1
+              },
+              "u": {
+                "factor": null,
+                "factor_exists": false,
+                "incoming": [
+                  "s"
+                ],
+                "kernel_containment": false,
+                "kernel_dim": 1,
+                "kind": "vertex",
+                "rank": 1,
+                "vertex": "v"
+              }
+            },
+            "ok": false,
+            "outputs": {
+              "F": {
+                "decodable": true,
+                "decoder": [
+                  [
+                    1
+                  ]
+                ],
+                "decoder_exists": true,
+                "incoming": [
+                  "u"
+                ],
+                "output_kernel_dim": 1,
+                "output_rank": 1
+              }
+            }
+          }
+        },
+        "valid_F2": {
+          "expected_ok": true,
+          "field": "F2",
+          "ok": true,
+          "result": {
+            "edges": {
+              "s": {
+                "available": [
+                  "I"
+                ],
+                "factor": [
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                "factor_exists": true,
+                "kernel_containment": true,
+                "kernel_dim": 1,
+                "kind": "source",
+                "rank": 1
+              },
+              "t": {
+                "available": [
+                  "I"
+                ],
+                "factor": [
+                  [
+                    0,
+                    1
+                  ]
+                ],
+                "factor_exists": true,
+                "kernel_containment": true,
+                "kernel_dim": 1,
+                "kind": "source",
+                "rank": 1
+              },
+              "u": {
+                "factor": [
+                  [
+                    1,
+                    1
+                  ]
+                ],
+                "factor_exists": true,
+                "incoming": [
+                  "s",
+                  "t"
+                ],
+                "kernel_containment": true,
+                "kernel_dim": 1,
+                "kind": "vertex",
+                "rank": 1,
+                "vertex": "v"
+              }
+            },
+            "ok": true,
+            "outputs": {
+              "F": {
+                "decodable": true,
+                "decoder": [
+                  [
+                    1
+                  ]
+                ],
+                "decoder_exists": true,
+                "incoming": [
+                  "u"
+                ],
+                "output_kernel_dim": 1,
+                "output_rank": 1
+              }
+            }
+          }
+        },
+        "valid_F3": {
+          "expected_ok": true,
+          "field": "F3",
+          "ok": true,
+          "result": {
+            "edges": {
+              "a": {
+                "available": [
+                  "I"
+                ],
+                "factor": [
+                  [
+                    1,
+                    2
+                  ]
+                ],
+                "factor_exists": true,
+                "kernel_containment": true,
+                "kernel_dim": 1,
+                "kind": "source",
+                "rank": 1
+              },
+              "b": {
+                "available": [
+                  "I"
+                ],
+                "factor": [
+                  [
+                    0,
+                    1
+                  ]
+                ],
+                "factor_exists": true,
+                "kernel_containment": true,
+                "kernel_dim": 1,
+                "kind": "source",
+                "rank": 1
+              },
+              "c": {
+                "factor": [
+                  [
+                    1,
+                    1
+                  ]
+                ],
+                "factor_exists": true,
+                "incoming": [
+                  "a",
+                  "b"
+                ],
+                "kernel_containment": true,
+                "kernel_dim": 1,
+                "kind": "vertex",
+                "rank": 1,
+                "vertex": "v"
+              }
+            },
+            "ok": true,
+            "outputs": {
+              "F": {
+                "decodable": true,
+                "decoder": [
+                  [
+                    2
+                  ]
+                ],
+                "decoder_exists": true,
+                "incoming": [
+                  "c"
+                ],
+                "output_kernel_dim": 1,
+                "output_rank": 1
+              }
+            }
+          }
+        },
+        "valid_Q": {
+          "expected_ok": true,
+          "field": "Q",
+          "ok": true,
+          "result": {
+            "edges": {
+              "e1": {
+                "available": [
+                  "I"
+                ],
+                "factor": [
+                  [
+                    1,
+                    1,
+                    0
+                  ]
+                ],
+                "factor_exists": true,
+                "kernel_containment": true,
+                "kernel_dim": 2,
+                "kind": "source",
+                "rank": 1
+              },
+              "e2": {
+                "available": [
+                  "I"
+                ],
+                "factor": [
+                  [
+                    0,
+                    1,
+                    1
+                  ]
+                ],
+                "factor_exists": true,
+                "kernel_containment": true,
+                "kernel_dim": 2,
+                "kind": "source",
+                "rank": 1
+              },
+              "e3": {
+                "factor": [
+                  [
+                    1,
+                    1
+                  ]
+                ],
+                "factor_exists": true,
+                "incoming": [
+                  "e1",
+                  "e2"
+                ],
+                "kernel_containment": true,
+                "kernel_dim": 2,
+                "kind": "vertex",
+                "rank": 1,
+                "vertex": "v"
+              }
+            },
+            "ok": true,
+            "outputs": {
+              "F": {
+                "decodable": true,
+                "decoder": [
+                  [
+                    3
+                  ]
+                ],
+                "decoder_exists": true,
+                "incoming": [
+                  "e3"
+                ],
+                "output_kernel_dim": 2,
+                "output_rank": 1
+              }
+            }
+          }
+        }
+      },
+      "non_power_class_count_witness": {
+        "class_count": 3,
+        "not_linear_realizable_over_F2_on_same_X": true,
+        "partition": [
+          0,
+          1,
+          2,
+          2
+        ],
+        "possible_F2_linear_class_counts": [
+          1,
+          2,
+          4
+        ]
+      },
+      "nonlinear_vs_linear_behavior_F2_2": {
+        "AND_classes": 2,
+        "AND_fiber_sizes": [
+          1,
+          3
+        ],
+        "AND_linear_cost_bits_symbolic": "2*log2(2)",
+        "AND_min_linear_boundary_rank": 2,
+        "AND_nonlinear_cost_bits_symbolic": "1*log2(2)",
+        "AND_period_subspace_dim": 0,
+        "AND_table": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "X": [
+          "00",
+          "01",
+          "10",
+          "11"
+        ],
+        "XOR_classes": 2,
+        "XOR_min_linear_boundary_rank": 1,
+        "XOR_period_subspace_dim": 1,
+        "XOR_table": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "conclusion": "AND is realizable by a nonlinear 1-bit message (2 classes) but requires a linear boundary rank 2 over F2; XOR matches at 1 bit. Fiber sizes of AND are [1,3], so its partition is not a coset partition of any subspace."
+      },
+      "rank_profile_tightness": {
+        "equivalence_ok": true,
+        "profile_is_monotone_normalized": true,
+        "profile_is_submodular": true,
+        "rho_In_union_e_equals_rho_In": true,
+        "rowspace_containment": true,
+        "valid_F2_profile": {
+          "0": 0,
+          "1": 1,
+          "2": 1,
+          "3": 2,
+          "4": 1,
+          "5": 2,
+          "6": 2,
+          "7": 2
+        }
+      },
+      "scalar_rank_relaxation_gap": {
+        "exact_rowspace_containment_holds": false,
+        "field": "F2",
+        "gap_witness": true,
+        "incoming_map": [
+          [
+            1,
+            0
+          ]
+        ],
+        "outgoing_map": [
+          [
+            0,
+            1
+          ]
+        ],
+        "scalar_rank_inequality_holds": true,
+        "tightness_holds": false
+      },
+      "theorem_B": {
+        "name": "Theorem R19ALG-B (linear global realization / rank profiles)",
+        "proof_sketch": "The direction (i)=>(ii) is exact factorization R19ALG-A composed with rank inequalities: containments force dim(R_e) <= dim(sum In) and, for a subspace arrangement, rho(In u {e})=dim(R_e + sum In)=dim(sum In)=rho(In) iff R_e subset sum In. Conversely the same equality implies containment for the chosen representing subspaces, and choosing a rowspace basis as the matrix rows gives the edge maps. Note (ii) is NOT a characterization of linear realizability inside the polymatroid cone: representability is the extra condition, and non-representable submodular profiles can satisfy the scalar inequalities (see check ingleton_and_representability).",
+        "statement": "Fix a finite DAG topology with declared boundary linear maps I_j, source sets, vertices, outputs and rank capacities. (i) A linear edge assignment exists iff there exist rowspaces R_e <= U^* with R_e subset sum_{j in S(e)} R(I_j) for source edges, R_e subset sum_{i in In(v)} R_i at vertices, R(out_j) subset sum_{i in In(j)} R_i at outputs, and dim R_e <= c_e. (ii) Every linear realization induces the normalized monotone submodular rank profile rho(S)=dim(sum_{e in S} R_e) on the edge/information variables, and a locally tight profile rho(In u {e})=rho(In) at every outgoing edge. (iii) Conversely, if a rank profile rho is linearly representable over F (i.e. comes from a subspace arrangement) and satisfies all local tightness equalities and capacity bounds, then the representing subspaces themselves satisfy the rowspace containments and yield a linear realization."
+      }
+    },
+    "machine_ledger_and_open": {
+      "caps": {
+        "CA_ring_census": "n in {4,5,6}, all 1..2^n-1 rules (<=63 each)",
+        "F2_factorization_pairs": "all M (2x2) and L (1x2, 2x2): 16*(4+16)=320 pairs",
+        "F2_subspace_quadruples": "all 5^4=625 quadruples of subspaces of F2^2",
+        "flattening_profiles": "dims <= 2^4 tensors",
+        "graph_state_cuts": "n=3 all 8 graphs (48 cuts) + 2 four-vertex graphs (28 cuts)",
+        "note": "all bounded checks certify finite statements only; no bounded scan is promoted to an all-n theorem",
+        "partition_witness_ingleton": "one 8-point 4-partition witness, exact integer verification; discovered by bounded offline search, not exhaustive over all partitions",
+        "period_subspace": "finite-field table over F2^2 (4 points)"
+      },
+      "category_counts": {
+        "conjectural": 1,
+        "open": 4,
+        "proved": 7,
+        "recovered": 4
+      },
+      "check_ok": true,
+      "honest_negatives": [
+        "No multi-edge network cost separation between nonlinear deterministic and linear realization was constructed; the separation is at the single-edge behavior (AND) and 4-message entropy-profile level.",
+        "The Round-18 CA layout-wise inverse-pair radius uncertainty R18CAA-06/R18CA2D-05 is not recovered as a rank inequality (different mathematical structure).",
+        "The 8-point Ingleton-violating partition witness was found by bounded offline search and verified deterministically; exhaustive classification of all partitions of an 8-point set was not performed.",
+        "VAMOS, ZY98, DFZ05, LYC03, PGM18 are cited/contextual only; not re-proved or re-verified.",
+        "All finite checks are bounded by CAPS and certify finite statements only."
+      ],
+      "ledger": [
+        {
+          "category": "proved",
+          "evidence": "check linear_factorization_theorem; exhaustive F2 320 pairs + F3/Q examples",
+          "id": "R19ALG-L1",
+          "item": "linear factorization theorem (TFAE conditions)"
+        },
+        {
+          "category": "proved",
+          "evidence": "check linear_network_and_organization_gap; valid F2/F3/Q networks and exact tightness equivalence",
+          "id": "R19ALG-L2",
+          "item": "linear global realization / rank-profile theorem and local tightness"
+        },
+        {
+          "category": "proved",
+          "evidence": "check partition_rank_dictionary_and_loss",
+          "id": "R19ALG-L3",
+          "item": "partition->rank dictionary (class count p^r, entropy r log2 p, joint/conditional ranks, fiber tradeoff)"
+        },
+        {
+          "category": "proved",
+          "evidence": "checks linear_network_and_organization_gap, partition_rank_dictionary_and_loss",
+          "id": "R19ALG-L4",
+          "item": "nonlinear partition structure lost: non-coset/unequal fibers (AND), non-power class count, raw class-count non-submodularity, partition-lattice non-modularity"
+        },
+        {
+          "category": "proved",
+          "evidence": "check ingleton_and_representability",
+          "id": "R19ALG-L5",
+          "item": "explicit 8-point deterministic partition profile violates Ingleton (2592>2500), hence no linear realization over any field matches it"
+        },
+        {
+          "category": "proved",
+          "evidence": "check ingleton_and_representability",
+          "id": "R19ALG-L6",
+          "item": "field-dependent representability: U_{2,4} representable over F3/Q, not over F2"
+        },
+        {
+          "category": "proved",
+          "evidence": "check linear_network_and_organization_gap",
+          "id": "R19ALG-L7",
+          "item": "scalar-rank relaxation strictly weaker than exact kernel containment (organization gap witness)"
+        },
+        {
+          "category": "recovered",
+          "evidence": "check ca_transfer_ring_and_cut_rank_recovery; R18CC4-01 cited as committed text",
+          "id": "R19ALG-L8",
+          "item": "GF(2) CA transfer ring composition/factorization and rank=gcd formula; Rule 150 invertibility for 3 not dividing n"
+        },
+        {
+          "category": "recovered",
+          "evidence": "check ca_transfer_ring_and_cut_rank_recovery; R17ADV cited as committed text",
+          "id": "R19ALG-L9",
+          "item": "graph-state cut-rank = log2 flattening rank; rank-nullity uncertainty"
+        },
+        {
+          "category": "recovered",
+          "evidence": "check tensor_restriction_and_flattening_spectra",
+          "id": "R19ALG-L10",
+          "item": "tensor restriction monotonicity of flattening ranks and complete labeled flattening spectra; Ye-Lim restriction lemma cited"
+        },
+        {
+          "category": "recovered",
+          "evidence": "check ingleton_and_representability",
+          "id": "R19ALG-L11",
+          "item": "Ingleton inequality holds on all 625 F2^2 subspace quadruples and declared F3/Q instances"
+        },
+        {
+          "category": "conjectural",
+          "evidence": "citation KINSER09; not proved in-lane",
+          "id": "R19ALG-L12",
+          "item": "linear-rank relaxation (all linear rank inequalities) strictly inside the polymatroid cone for every n>=4 (Kinser hierarchy provides necessary conditions; completeness open)"
+        },
+        {
+          "category": "open",
+          "evidence": "not constructed; only single-edge behavior AND and a 4-message profile separated here",
+          "id": "R19ALG-L13",
+          "item": "existence of an explicit network where the optimal nonlinear deterministic cost is strictly below the optimal linear cost under the BRIEF's exact topology/capacity model"
+        },
+        {
+          "category": "open",
+          "evidence": "open; Kinser 2009 open questions cited",
+          "id": "R19ALG-L14",
+          "item": "complete characterization of linearly representable polymatroids over a declared field, and exact complexity of the linear organization gap"
+        },
+        {
+          "category": "open",
+          "evidence": "open",
+          "id": "R19ALG-L15",
+          "item": "non-submodular/entropic vs linear separation inside multi-edge network cost (not just profiles)"
+        },
+        {
+          "category": "open",
+          "evidence": "explicitly not claimed; support/radius vs subspace rank are different structures",
+          "id": "R19ALG-L16",
+          "item": "recover CA layout-wise radius uncertainty or other support-based CA inequalities as rank statements"
+        }
+      ],
+      "open_problems": [
+        {
+          "category": "conjectural",
+          "evidence": "citation KINSER09; not proved in-lane",
+          "id": "R19ALG-L12",
+          "item": "linear-rank relaxation (all linear rank inequalities) strictly inside the polymatroid cone for every n>=4 (Kinser hierarchy provides necessary conditions; completeness open)"
+        },
+        {
+          "category": "open",
+          "evidence": "not constructed; only single-edge behavior AND and a 4-message profile separated here",
+          "id": "R19ALG-L13",
+          "item": "existence of an explicit network where the optimal nonlinear deterministic cost is strictly below the optimal linear cost under the BRIEF's exact topology/capacity model"
+        },
+        {
+          "category": "open",
+          "evidence": "open; Kinser 2009 open questions cited",
+          "id": "R19ALG-L14",
+          "item": "complete characterization of linearly representable polymatroids over a declared field, and exact complexity of the linear organization gap"
+        },
+        {
+          "category": "open",
+          "evidence": "open",
+          "id": "R19ALG-L15",
+          "item": "non-submodular/entropic vs linear separation inside multi-edge network cost (not just profiles)"
+        },
+        {
+          "category": "open",
+          "evidence": "explicitly not claimed; support/radius vs subspace rank are different structures",
+          "id": "R19ALG-L16",
+          "item": "recover CA layout-wise radius uncertainty or other support-based CA inequalities as rank statements"
+        }
+      ]
+    },
+    "partition_rank_dictionary_and_loss": {
+      "check_ok": true,
+      "dictionary": [
+        {
+          "linear_value": "|F|^{r_e}",
+          "partition_quantity": "edge class count",
+          "status": "proved"
+        },
+        {
+          "linear_value": "r_e*log2|F|",
+          "partition_quantity": "edge log class count",
+          "status": "proved"
+        },
+        {
+          "linear_value": "(log2|F|)*rho(S)",
+          "partition_quantity": "joint log class count",
+          "status": "proved"
+        },
+        {
+          "linear_value": "(log2|F|)*(rho(S u {e})-rho(S))",
+          "partition_quantity": "conditional log class count",
+          "status": "proved"
+        },
+        {
+          "linear_value": "rowspace containment <=> local tightness for representable rho",
+          "partition_quantity": "local kernel containment",
+          "status": "proved"
+        },
+        {
+          "linear_value": "rank + kernel_dim = n",
+          "partition_quantity": "log count + log fiber = log|X|",
+          "status": "proved"
+        },
+        {
+          "linear_value": "preserved for linear messages (equal fibers); lost for general nonlinear partitions (exact witness 4*5 < 7*3)",
+          "partition_quantity": "log class count (brief cost) submodularity",
+          "status": "proved"
+        },
+        {
+          "linear_value": "equal only for equal-fiber (linear) partitions; no Shannon entropy is computed here",
+          "partition_quantity": "brief class-count cost vs Shannon entropy",
+          "status": "proved"
+        },
+        {
+          "linear_value": "lost: raw class counts fail additive submodularity",
+          "partition_quantity": "raw class count additive submodularity",
+          "status": "proved"
+        },
+        {
+          "linear_value": "lost: partition lattice is non-modular, subspace lattice modular",
+          "partition_quantity": "partition lattice modularity",
+          "status": "proved"
+        },
+        {
+          "linear_value": "lost: linear fibers are equal-size cosets, counts are powers of |F|",
+          "partition_quantity": "arbitrary block sizes / non-power class count",
+          "status": "proved"
+        },
+        {
+          "linear_value": "lost: no linearly representable rank profile can violate Ingleton",
+          "partition_quantity": "entropic profiles violating Ingleton",
+          "status": "proved"
+        }
+      ],
+      "linear_instances": [
+        {
+          "ambient_size": 4,
+          "class_count": 2,
+          "class_count_times_fiber_eq_ambient": true,
+          "fiber_size": 2,
+          "field": "F2",
+          "kernel_dim": 1,
+          "n": 2,
+          "ok": true,
+          "rank": 1,
+          "rank_plus_kernel_eq_n": true
+        },
+        {
+          "ambient_size": 4,
+          "class_count": 4,
+          "class_count_times_fiber_eq_ambient": true,
+          "fiber_size": 1,
+          "field": "F2",
+          "kernel_dim": 0,
+          "n": 2,
+          "ok": true,
+          "rank": 2,
+          "rank_plus_kernel_eq_n": true
+        },
+        {
+          "ambient_size": 9,
+          "class_count": 3,
+          "class_count_times_fiber_eq_ambient": true,
+          "fiber_size": 3,
+          "field": "F3",
+          "kernel_dim": 1,
+          "n": 2,
+          "ok": true,
+          "rank": 1,
+          "rank_plus_kernel_eq_n": true
+        },
+        {
+          "ambient_size": 125,
+          "class_count": 25,
+          "class_count_times_fiber_eq_ambient": true,
+          "fiber_size": 5,
+          "field": "F5",
+          "kernel_dim": 1,
+          "n": 3,
+          "ok": true,
+          "rank": 2,
+          "rank_plus_kernel_eq_n": true
+        }
+      ],
+      "partition_lattice_nonmodularity": {
+        "a": [
+          0,
+          0,
+          1,
+          2
+        ],
+        "a_finer_than_b": true,
+        "b": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "b_incomparable_c": true,
+        "c": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "class_counts": {
+          "a": 3,
+          "c": 2,
+          "join_ac": 1,
+          "meet_ac": 4
+        },
+        "join_b_c_is_top": true,
+        "meet_a_c_is_discrete": true,
+        "modular_equality_in_entropy_units": false
+      },
+      "raw_class_count_vs_entropy": {
+        "class_count_cost_submodular_on_two_partitions": true,
+        "counts": {
+          "0": 1,
+          "1": 2,
+          "2": 2,
+          "3": 4
+        },
+        "partitions": {
+          "pi": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "sigma": [
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        "raw_additive_submodularity_fails": true,
+        "raw_violation_count": 2,
+        "two_partition_class_count_cost_violations": 0
+      },
+      "subspace_lattice_modularity": {
+        "U": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ],
+        "V": [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "dimU": 2,
+        "dimUcapV": 1,
+        "dimUplusV": 3,
+        "dimV": 2,
+        "field": "F2",
+        "modularity_holds": true,
+        "n": 3
+      },
+      "witness_class_count_cost_submodularity_violations": 2
+    },
+    "sources_and_status": {
+      "check_ok": true,
+      "dictionary_headlines": [
+        {
+          "quantity": "edge class count |image(m_e)|",
+          "specialization": "|F|^{r_e}, r_e = n - dim ker(m_e)",
+          "status": "proved"
+        },
+        {
+          "quantity": "log2 class count (entropy)",
+          "specialization": "r_e * log2|F|",
+          "status": "proved"
+        },
+        {
+          "quantity": "joint class count over subset S",
+          "specialization": "|F|^{rho(S)}, rho(S)=dim sum_{e in S} R_e",
+          "status": "proved"
+        },
+        {
+          "quantity": "conditional entropy H(e | In)",
+          "specialization": "(log2|F|)*(rho(In u {e}) - rho(In))",
+          "status": "proved"
+        },
+        {
+          "quantity": "local vertex condition",
+          "specialization": "ker(m_e) supset cap ker(In) <=> R_e subset sum R_i <=> rho(In u {e})=rho(In) for representable rho",
+          "status": "proved"
+        },
+        {
+          "quantity": "output decodability",
+          "specialization": "R_out subset sum R_in <=> ker(m_out) supset cap ker(In)",
+          "status": "proved"
+        },
+        {
+          "quantity": "fiber size of a linear message",
+          "specialization": "|F|^{n-r_e}, equal for every class",
+          "status": "proved"
+        },
+        {
+          "quantity": "class count vs fiber-size tradeoff",
+          "specialization": "|image| * |fiber| = |X| <=> r_e + (n - r_e) = n",
+          "status": "proved"
+        },
+        {
+          "quantity": "log class count (brief cost) submodularity",
+          "specialization": "holds for linear ranks (equal fibers); fails for general nonlinear partitions: exact 8-point witness has 4*5 < 7*3",
+          "status": "proved"
+        },
+        {
+          "quantity": "raw class count (no log)",
+          "specialization": "not additively submodular; counterexample on 4 points",
+          "status": "proved"
+        },
+        {
+          "quantity": "Shannon entropy vs brief class-count cost",
+          "specialization": "log2|image| equals Shannon entropy only when fibers are equal (linear messages); the lane computes only the brief class-count cost",
+          "status": "proved"
+        },
+        {
+          "quantity": "partition lattice modularity",
+          "specialization": "fails (pentagon sublattice on 4 points); subspace lattices are modular",
+          "status": "proved"
+        },
+        {
+          "quantity": "non-coset partitions",
+          "specialization": "not linear-realizable (unequal fiber sizes; class count not a power of |F|)",
+          "status": "proved"
+        },
+        {
+          "quantity": "entropic vs linear rank profile",
+          "specialization": "subspace ranks satisfy Ingleton; an explicit 8-point partition profile violates Ingleton",
+          "status": "proved"
+        }
+      ],
+      "novelty_caveat": "the lane proves standard linear-algebra facts in the brief's language, gives exact small witnesses, and recovers/marks prior Round-17/18 results; no new primary theorem about network coding or polymatroid classification is claimed.",
+      "sources": [
+        {
+          "caveat": "abstract read from arXiv HTML; individual higher-n inequalities not re-derived in this lane",
+          "id": "KINSER09",
+          "statement": "For each n>=4 there is an inequality satisfied by rank functions of arrangements of n subspaces; n=4 recovers Ingleton's inequality; hierarchy of necessary conditions for (poly)matroid realizability.",
+          "url": "https://arxiv.org/abs/0905.1519",
+          "version": "arXiv:0905.1519v3 (26 Oct 2009); J. Combin. Theory Ser. A 2010 DOI 10.1016/j.jcta.2009.10.014"
+        },
+        {
+          "caveat": "secondary source for the exact formula; direct exact verification of the subspace instance carried out in-lane over F2/F3/Q",
+          "id": "INGLETON71",
+          "statement": "For representable matroid rank rho and subsets X1..X4: rho(X1)+rho(X2)+rho(X1uX2uX3)+rho(X1uX2uX4)+rho(X3uX4) <= rho(X1uX2)+rho(X1uX3)+rho(X1uX4)+rho(X2uX3)+rho(X2uX4).",
+          "url": "https://en.wikipedia.org/wiki/Ingleton%27s_inequality",
+          "version": "secondary Wikipedia summary of A. W. Ingleton, Representation of matroids, in Combinatorial Mathematics and its Applications (Oxford 1969), Academic Press 1971, pp. 149-167"
+        },
+        {
+          "caveat": "preprint; PDF lemma text read; the full tensor-network-subspace identity is cited, only its flattening-rank shadows are recomputed here",
+          "id": "YEHL18",
+          "statement": "Lemma 3.6 (Restriction lemma): tns(G;r1..rc;V1..Vd) cap (W1 tensor ... tensor Wd) = tns(G;r1..rc;W1..Wd).",
+          "url": "https://arxiv.org/abs/1801.02662",
+          "version": "K. Ye and L.-H. Lim, Tensor network ranks, arXiv:1801.02662 (8 Jan 2018); PDF https://www.stat.uchicago.edu/~lekheng/work/tnr.pdf"
+        },
+        {
+          "caveat": "bibliographic record and search summaries; original inequality not re-derived or re-verified",
+          "id": "ZY98",
+          "statement": "non-Shannon-type information inequality; Ingleton's inequality is not implied by the Shannon inequalities",
+          "url": "https://doi.org/10.1109/18.681320",
+          "version": "Z. Zhang and R. W. Yeung, On characterization of entropy function via information inequalities, IEEE Trans. Inform. Theory 44(4):1440-1452, 1998"
+        },
+        {
+          "caveat": "unverified snippet; NOT used as evidence; the lane uses its own exact 8-point partition witness instead",
+          "id": "PGM18",
+          "statement": "reports a four-variable entropy profile violating Ingleton (approx -0.12 in the stated convention)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5719630/",
+          "version": "search snippet only (JS-rendered page could not be fetched)"
+        },
+        {
+          "caveat": "search snippet only; not re-verified in-lane",
+          "id": "VAMOS",
+          "statement": "the Vamos matroid V8 is non-representable, violates Ingleton, and is not almost entropic",
+          "url": "https://www.mdpi.com/2227-7390/14/16/3015",
+          "version": "search snippet only"
+        },
+        {
+          "caveat": "secondary source; no DFZ network constructed in-lane",
+          "id": "DFZ05",
+          "statement": "the region achievable by linear network coding can be strictly smaller than the region achievable by general (nonlinear) network coding",
+          "url": "https://en.wikipedia.org/wiki/Ingleton%27s_inequality",
+          "version": "secondary pointer to Dougherty-Freiling-Zeger (2005, 2007) network-coding separations"
+        },
+        {
+          "caveat": "search snippet only; used as context, not as lane evidence",
+          "id": "LYC03",
+          "statement": "single-source multicast admits a linear network code over a sufficiently large finite field when every sink min-cut is at least r",
+          "url": "https://pdos.csail.mit.edu/archive/decouto/papers/li03.pdf",
+          "version": "Li-Yeung-Cai, IEEE Trans. Inform. Theory 2003 (search snippet)"
+        }
+      ],
+      "startup_web_search": {
+        "failed_fetches": [
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC5719630/ (JS-rendered; search snippet only)"
+        ],
+        "fetch_response_ids": [
+          "my1izba2a8wpzl"
+        ],
+        "followup_search_response_ids": [
+          "my1j5adg9ouqpd",
+          "my1j620cc81s7m"
+        ],
+        "performed_before_any_lane_edit": true,
+        "search_response_ids": [
+          "my1iydfbpzfqk8"
+        ],
+        "topic_queries": [
+          "subspace arrangements/matroids/polymatroids linear rank inequalities",
+          "network coding linear solvability over finite fields",
+          "tensor network restriction/communication rank flattening",
+          "Ingleton inequality entropic polymatroid Zhang Yeung counterexample"
+        ]
+      },
+      "status_legend": [
+        "proved",
+        "recovered",
+        "conjectural",
+        "open"
+      ]
+    },
+    "tensor_restriction_and_flattening_spectra": {
+      "W4_restriction": {
+        "after_rank1_on_leg0": {
+          "1": 1,
+          "10": 2,
+          "11": 2,
+          "12": 2,
+          "13": 2,
+          "14": 1,
+          "2": 2,
+          "3": 2,
+          "4": 2,
+          "5": 2,
+          "6": 2,
+          "7": 2,
+          "8": 2,
+          "9": 2
+        },
+        "invertible_leg0_preserves_all_cuts": true,
+        "monotone_all_cuts": true,
+        "old_ranks": {
+          "1": 2,
+          "10": 2,
+          "11": 2,
+          "12": 2,
+          "13": 2,
+          "14": 2,
+          "2": 2,
+          "3": 2,
+          "4": 2,
+          "5": 2,
+          "6": 2,
+          "7": 2,
+          "8": 2,
+          "9": 2
+        },
+        "strict_drop_masks": [
+          1,
+          14
+        ]
+      },
+      "check_ok": true,
+      "flattening_commutation_and_monotonicity": [
+        {
+          "S": [
+            0
+          ],
+          "flattening_commutes": true,
+          "maps": "invertible_leg0",
+          "rank_after": 2,
+          "rank_before": 2,
+          "rank_monotone": true
+        },
+        {
+          "S": [
+            0
+          ],
+          "flattening_commutes": true,
+          "maps": "rank1_leg1",
+          "rank_after": 1,
+          "rank_before": 2,
+          "rank_monotone": true
+        },
+        {
+          "S": [
+            0
+          ],
+          "flattening_commutes": true,
+          "maps": "mixed",
+          "rank_after": 1,
+          "rank_before": 2,
+          "rank_monotone": true
+        },
+        {
+          "S": [
+            0,
+            1
+          ],
+          "flattening_commutes": true,
+          "maps": "invertible_leg0",
+          "rank_after": 2,
+          "rank_before": 2,
+          "rank_monotone": true
+        },
+        {
+          "S": [
+            0,
+            1
+          ],
+          "flattening_commutes": true,
+          "maps": "rank1_leg1",
+          "rank_after": 1,
+          "rank_before": 2,
+          "rank_monotone": true
+        },
+        {
+          "S": [
+            0,
+            1
+          ],
+          "flattening_commutes": true,
+          "maps": "mixed",
+          "rank_after": 1,
+          "rank_before": 2,
+          "rank_monotone": true
+        },
+        {
+          "S": [
+            0,
+            2
+          ],
+          "flattening_commutes": true,
+          "maps": "invertible_leg0",
+          "rank_after": 2,
+          "rank_before": 2,
+          "rank_monotone": true
+        },
+        {
+          "S": [
+            0,
+            2
+          ],
+          "flattening_commutes": true,
+          "maps": "rank1_leg1",
+          "rank_after": 1,
+          "rank_before": 2,
+          "rank_monotone": true
+        },
+        {
+          "S": [
+            0,
+            2
+          ],
+          "flattening_commutes": true,
+          "maps": "mixed",
+          "rank_after": 1,
+          "rank_before": 2,
+          "rank_monotone": true
+        },
+        {
+          "S": [
+            1
+          ],
+          "flattening_commutes": true,
+          "maps": "invertible_leg0",
+          "rank_after": 2,
+          "rank_before": 2,
+          "rank_monotone": true
+        },
+        {
+          "S": [
+            1
+          ],
+          "flattening_commutes": true,
+          "maps": "rank1_leg1",
+          "rank_after": 1,
+          "rank_before": 2,
+          "rank_monotone": true
+        },
+        {
+          "S": [
+            1
+          ],
+          "flattening_commutes": true,
+          "maps": "mixed",
+          "rank_after": 1,
+          "rank_before": 2,
+          "rank_monotone": true
+        }
+      ],
+      "flattening_profile_submodularity": {
+        "GHZ3": {
+          "normalized_empty_zero_profile": {
+            "0": 0,
+            "1": 2,
+            "2": 2,
+            "3": 2,
+            "4": 2,
+            "5": 2,
+            "6": 2,
+            "7": 1
+          },
+          "normalized_failure_count": 0,
+          "normalized_failure_examples": [],
+          "raw_failure_count": 0,
+          "raw_failure_examples": [],
+          "raw_profile": {
+            "0": 1,
+            "1": 2,
+            "2": 2,
+            "3": 2,
+            "4": 2,
+            "5": 2,
+            "6": 2,
+            "7": 1
+          }
+        },
+        "GHZ4": {
+          "normalized_empty_zero_profile": {
+            "0": 0,
+            "1": 2,
+            "10": 2,
+            "11": 2,
+            "12": 2,
+            "13": 2,
+            "14": 2,
+            "15": 1,
+            "2": 2,
+            "3": 2,
+            "4": 2,
+            "5": 2,
+            "6": 2,
+            "7": 2,
+            "8": 2,
+            "9": 2
+          },
+          "normalized_failure_count": 0,
+          "normalized_failure_examples": [],
+          "raw_failure_count": 0,
+          "raw_failure_examples": [],
+          "raw_profile": {
+            "0": 1,
+            "1": 2,
+            "10": 2,
+            "11": 2,
+            "12": 2,
+            "13": 2,
+            "14": 2,
+            "15": 1,
+            "2": 2,
+            "3": 2,
+            "4": 2,
+            "5": 2,
+            "6": 2,
+            "7": 2,
+            "8": 2,
+            "9": 2
+          }
+        },
+        "T_flatten_submod": {
+          "normalized_empty_zero_profile": {
+            "0": 0,
+            "1": 2,
+            "10": 4,
+            "11": 2,
+            "12": 4,
+            "13": 2,
+            "14": 2,
+            "15": 1,
+            "2": 2,
+            "3": 4,
+            "4": 2,
+            "5": 4,
+            "6": 3,
+            "7": 2,
+            "8": 2,
+            "9": 3
+          },
+          "normalized_failure_count": 8,
+          "normalized_failure_examples": [
+            [
+              7,
+              11
+            ],
+            [
+              7,
+              13
+            ],
+            [
+              11,
+              7
+            ]
+          ],
+          "raw_failure_count": 16,
+          "raw_failure_examples": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "raw_profile": {
+            "0": 1,
+            "1": 2,
+            "10": 4,
+            "11": 2,
+            "12": 4,
+            "13": 2,
+            "14": 2,
+            "15": 1,
+            "2": 2,
+            "3": 4,
+            "4": 2,
+            "5": 4,
+            "6": 3,
+            "7": 2,
+            "8": 2,
+            "9": 3
+          }
+        },
+        "W3": {
+          "normalized_empty_zero_profile": {
+            "0": 0,
+            "1": 2,
+            "2": 2,
+            "3": 2,
+            "4": 2,
+            "5": 2,
+            "6": 2,
+            "7": 1
+          },
+          "normalized_failure_count": 0,
+          "normalized_failure_examples": [],
+          "raw_failure_count": 0,
+          "raw_failure_examples": [],
+          "raw_profile": {
+            "0": 1,
+            "1": 2,
+            "2": 2,
+            "3": 2,
+            "4": 2,
+            "5": 2,
+            "6": 2,
+            "7": 1
+          }
+        },
+        "W4": {
+          "normalized_empty_zero_profile": {
+            "0": 0,
+            "1": 2,
+            "10": 2,
+            "11": 2,
+            "12": 2,
+            "13": 2,
+            "14": 2,
+            "15": 1,
+            "2": 2,
+            "3": 2,
+            "4": 2,
+            "5": 2,
+            "6": 2,
+            "7": 2,
+            "8": 2,
+            "9": 2
+          },
+          "normalized_failure_count": 0,
+          "normalized_failure_examples": [],
+          "raw_failure_count": 0,
+          "raw_failure_examples": [],
+          "raw_profile": {
+            "0": 1,
+            "1": 2,
+            "10": 2,
+            "11": 2,
+            "12": 2,
+            "13": 2,
+            "14": 2,
+            "15": 1,
+            "2": 2,
+            "3": 2,
+            "4": 2,
+            "5": 2,
+            "6": 2,
+            "7": 2,
+            "8": 2,
+            "9": 2
+          }
+        }
+      },
+      "flattening_spectra": {
+        "GHZ3": {
+          "0": 2,
+          "0,1": 2,
+          "0,2": 2,
+          "1": 2,
+          "1,2": 2,
+          "2": 2
+        },
+        "GHZ4": {
+          "0": 2,
+          "0,1": 2,
+          "0,1,2": 2,
+          "0,1,3": 2,
+          "0,2": 2,
+          "0,2,3": 2,
+          "0,3": 2,
+          "1": 2,
+          "1,2": 2,
+          "1,2,3": 2,
+          "1,3": 2,
+          "2": 2,
+          "2,3": 2,
+          "3": 2
+        },
+        "K3_graph_state": {
+          "0": 2,
+          "0,1": 2,
+          "0,2": 2,
+          "1": 2,
+          "1,2": 2,
+          "2": 2
+        },
+        "T_flatten_submod": {
+          "0": 2,
+          "0,1": 4,
+          "0,1,2": 2,
+          "0,1,3": 2,
+          "0,2": 4,
+          "0,2,3": 2,
+          "0,3": 3,
+          "1": 2,
+          "1,2": 3,
+          "1,2,3": 2,
+          "1,3": 4,
+          "2": 2,
+          "2,3": 4,
+          "3": 2
+        },
+        "W3": {
+          "0": 2,
+          "0,1": 2,
+          "0,2": 2,
+          "1": 2,
+          "1,2": 2,
+          "2": 2
+        },
+        "W4": {
+          "0": 2,
+          "0,1": 2,
+          "0,1,2": 2,
+          "0,1,3": 2,
+          "0,2": 2,
+          "0,2,3": 2,
+          "0,3": 2,
+          "1": 2,
+          "1,2": 2,
+          "1,2,3": 2,
+          "1,3": 2,
+          "2": 2,
+          "2,3": 2,
+          "3": 2
+        }
+      },
+      "honest_scope": "Flattening ranks are matrix ranks of bipartitions and need not form a polymatroid: the exact tensor T_flatten_submod=(0,1,0,0,1,0,0,1,1,0,1,1,1,0,1,0) fails both raw and normalized submodularity (exact counts above; normalized interior witness masks (7,11): 2+2 < 1+4), in contrast to the subspace-arrangement rank rho(S)=dim sum R_e which is always a normalized monotone submodular polymatroid. Boundary failures at empty/full masks are normalization artifacts; reported raw and normalized.",
+      "restriction_lemma_citation": {
+        "caveat": "cited; only flattening-rank shadows and the tensor-map identity are checked exactly here",
+        "source": "Ye-Lim arXiv:1801.02662, Lemma 3.6",
+        "statement": "tns(G;r;V1..Vd) cap (W1 tensor ... tensor Wd) = tns(G;r;W1..Wd)"
+      }
+    }
+  },
+  "command": "python3 -m experiments.round19_algebra.run_all",
+  "lane": "round19_algebra",
+  "owner": "round19-algebra",
+  "parameters": {
+    "caps": {
+      "CA_ring_census": "n in {4,5,6}, all 1..2^n-1 rules (<=63 each)",
+      "F2_factorization_pairs": "all M (2x2) and L (1x2, 2x2): 16*(4+16)=320 pairs",
+      "F2_subspace_quadruples": "all 5^4=625 quadruples of subspaces of F2^2",
+      "flattening_profiles": "dims <= 2^4 tensors",
+      "graph_state_cuts": "n=3 all 8 graphs (48 cuts) + 2 four-vertex graphs (28 cuts)",
+      "note": "all bounded checks certify finite statements only; no bounded scan is promoted to an all-n theorem",
+      "partition_witness_ingleton": "one 8-point 4-partition witness, exact integer verification; discovered by bounded offline search, not exhaustive over all partitions",
+      "period_subspace": "finite-field table over F2^2 (4 points)"
+    },
+    "exact_arithmetic": "int and fractions.Fraction only",
+    "field": "F2, F3, F5, F7, F11 and Q for exact certificates; symbolic log2|F| for entropies",
+    "no_floating_point": true,
+    "no_randomness": true,
+    "no_sibling_imports": true
+  },
+  "prefix": "R19ALG-",
+  "round": 19,
+  "summary": {
+    "check_count": 8,
+    "check_failures": 0,
+    "check_names": [
+      "sources_and_status",
+      "linear_factorization_theorem",
+      "linear_network_and_organization_gap",
+      "partition_rank_dictionary_and_loss",
+      "ingleton_and_representability",
+      "ca_transfer_ring_and_cut_rank_recovery",
+      "tensor_restriction_and_flattening_spectra",
+      "machine_ledger_and_open"
+    ],
+    "failed_checks": []
+  },
+  "test_command": "python3 -m pytest -q tests/test_round19_algebra.py"
+}

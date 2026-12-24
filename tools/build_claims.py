@@ -359,6 +359,14 @@ ID_PREFIX = {
     "experiments/round18_ca_characterization/claims.tsv": "R18CACH-",
     "experiments/round18_ca_characterization_audit/claims.tsv": "R18CAAU-",
     "experiments/round18_cellular_spacetime_paper_audit/claims.tsv": "R18CSPA-",
+    "experiments/round19_foundation/claims.tsv": "R19FND-",
+    "experiments/round19_distinctions/claims.tsv": "R19DIST-",
+    "experiments/round19_gap/claims.tsv": "R19GAP-",
+    "experiments/round19_algebra/claims.tsv": "R19ALG-",
+    "experiments/round19_resource/claims.tsv": "R19RES-",
+    "experiments/round19_ca_recovery/claims.tsv": "R19CA-",
+    "experiments/round19_cybernetics/claims.tsv": "R19CYB-",
+    "experiments/round19_prior_art/claims.tsv": "R19AUD-",
 }
 
 LEDGERS = [
@@ -714,6 +722,14 @@ LEDGERS = [
     "experiments/round18_ca_characterization/claims.tsv",
     "experiments/round18_ca_characterization_audit/claims.tsv",
     "experiments/round18_cellular_spacetime_paper_audit/claims.tsv",
+    "experiments/round19_foundation/claims.tsv",
+    "experiments/round19_distinctions/claims.tsv",
+    "experiments/round19_gap/claims.tsv",
+    "experiments/round19_algebra/claims.tsv",
+    "experiments/round19_resource/claims.tsv",
+    "experiments/round19_ca_recovery/claims.tsv",
+    "experiments/round19_cybernetics/claims.tsv",
+    "experiments/round19_prior_art/claims.tsv",
 ]
 
 

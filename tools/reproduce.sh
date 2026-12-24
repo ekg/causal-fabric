@@ -411,6 +411,14 @@ python3 -m experiments.round18_heterodox9.run_all >/tmp/causal_fabric_round18_he
 python3 -m experiments.round18_ca_characterization.run_all >/tmp/causal_fabric_round18_ca_characterization.log
 python3 -m experiments.round18_ca_characterization_audit.run_all >/tmp/causal_fabric_round18_ca_characterization_audit.log
 python3 -m experiments.round18_cellular_spacetime_paper_audit.run_all >/tmp/causal_fabric_round18_cellular_spacetime_paper_audit.log
+python3 -m experiments.round19_foundation.run_all >/tmp/causal_fabric_round19_foundation.log
+python3 -m experiments.round19_distinctions.run_all >/tmp/causal_fabric_round19_distinctions.log
+python3 -m experiments.round19_gap.run_all >/tmp/causal_fabric_round19_gap.log
+python3 -m experiments.round19_algebra.run_all >/tmp/causal_fabric_round19_algebra.log
+python3 -m experiments.round19_resource.run_all >/tmp/causal_fabric_round19_resource.log
+python3 -m experiments.round19_ca_recovery.run_all >/tmp/causal_fabric_round19_ca_recovery.log
+python3 -m experiments.round19_cybernetics.run_all >/tmp/causal_fabric_round19_cybernetics.log
+python3 -m experiments.round19_prior_art.run_all >/tmp/causal_fabric_round19_prior_art.log
 python3 -m experiments.round18_coherent_asymptotic3.run_all >/tmp/causal_fabric_round18_coherent_asymptotic3.log
 python3 -m experiments.round18_operator_dual4.run_all >/tmp/causal_fabric_round18_operator_dual4.log
 python3 -m experiments.round18_ca_multirule.run_all >/tmp/causal_fabric_round18_ca_multirule.log

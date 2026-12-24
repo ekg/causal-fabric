@@ -135,3 +135,15 @@ Freiling-Zeger 2005 (CiteseerX 404), Bulatov 2017 (PDF fetch aborted), Nerode
 - Root docs and manifests are coordinator-owned; this lane does not register
   itself in `tools/build_claims.py`, `tools/reproduce.sh` or
   `tools/verify_manifests.py`.
+
+## Coordinator remediation record (Revision 2)
+
+The coordinator applied the required revisions in `ROUND19_BRIEF.md`
+(Revision 2): normative empty-meet `top`; integer class capacities and exact
+ceil-bit accounting; free-fanout per-edge/copy and uncharged boundary/topology
+conventions; relaxation-by-cost-preserving restriction with explicit shared-edge
+charging; prior-art anchor ledger and scope tiers; rename/time-unrolling
+semantics; and removal of unification/completed-theory overclaims. The
+historical audit findings and qualified/required-revision rows above are
+preserved as the audit-time record; the final independent audit lane will
+verify the remediated integrated state.

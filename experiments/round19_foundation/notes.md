@@ -388,3 +388,15 @@ Fetched primary/background sources (exact URLs in `conventions.sources`):
 - **N7 (relation to Rounds 1-18):** Historical results are untouched; this lane
   introduces a shared foundational model and does not replace or overclaim any
   prior CA, tensor, spectral or organization result.
+
+## Prior-art audit alignment (`R19AUD` revision 2)
+
+The model's empty-meet convention (`top`), normalized integer edge class
+capacities, exact bit ceiling `ceil(log2|image|)`, free fanout/copy convention,
+uncharged fixed boundary, fixed topology and unrestricted local-gate class are
+normative and match `ROUND19_BRIEF.md` Revision 2. The local
+quotient-factorization fact is classical (Armstrong 1974; Witsenhausen 1976;
+Appuswamy et al. Definition I.4/Remark I.6; Koulgi et al. 2003); our lane's
+contribution is the self-contained finite-network formulation, exact solver,
+bounded certificates and fixed-network realization theorem. No priority or
+general unification claim is made.

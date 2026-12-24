@@ -104,3 +104,72 @@ For a declared finite behavior `(X,F)` and network universe `U`:
   `tools/reproduce.sh` and `tools/verify_manifests.py`, refreshes manifests,
   integrates audits/remediations, and finalizes
   `manuscript_necessary_organization.md` and root documentation.
+
+## Revision 2 — normative model clarifications after prior-art audit (`R19AUD`)
+
+The independent prior-art audit (`round19_prior_art`) identified specification
+ambiguities and classical prior art. The following clauses are normative for
+all lanes and the final manuscript:
+
+1. **Name and time semantics.** The base object is a **finite deterministic
+   acyclic message network**; "spacetime network" is used only when a layered
+   time/state semantics or time-unrolling is explicitly declared (feedback and
+   sequential systems require time-unrolling into such a DAG). Acyclicity is a
+   declared scope restriction, not a claim about all computation.
+2. **Empty meet convention.** Any intersection over an empty family of
+   equivalence relations is the universal relation `X x X` (`top`). Thus a
+   source/vertex with no incoming/available inputs can emit only a constant
+   message.
+3. **Capacities and costs.** Integer class capacities `cap_e` with
+   `|image(m_e)| <= cap_e` are the primary resource declaration. If a bit cost
+   is reported, use the exact integer ceiling `ceil(log2 |image(m_e)|)` for
+   fixed-length wires (or explicitly declare a symbolic `log2` entropy
+   convention); never treat fractional `log2` class counts as exact integer
+   evidence. Cap/cost accounting is per normalized edge message; free fanout
+   shares one message/cap among consumers, and any optional `copy_of` copy is
+   declared zero-charge (or separately charged in a declared variant). Boundary
+   inputs/outputs and decoders are uncharged unless a variant charges them.
+   Topology is fixed in the realizability problem unless an optimization over
+   topologies is explicitly declared. Local gates are unrestricted deterministic
+   functions of the joint incoming tuple unless a restricted gate class
+   (linear/reversible/local-cap/etc.) is declared.
+4. **Local relaxation validity.** A local relaxation must be defined by an
+   explicit **cost-preserving restriction/map** from every global realization to
+   a feasible relaxed object of the same declared cost (or prove directly that
+   the relaxed optimum is a lower bound). Then
+   `Δ = C_realizable - C_local >= 0`; decoupled tail/head accounting must state
+   precisely how each shared edge's class count/capacity is charged to avoid
+   sign-flipping gaps. Scalar/cut/entropy inequalities are lower bounds, never
+   exact replacements for kernel containment.
+5. **Prior-art classical anchors (not novelty claims).** The local
+   quotient-factorization lemma and joint-kernel meet are classical
+   functional-dependency/partition-lattice facts (Armstrong 1974; Birkhoff
+   partition lattice; Witsenhausen 1976; Appuswamy et al. 2011 Definition I.4 /
+   Remark I.6; Koulgi et al. 2003). Fixed-DAG capacity realization is the
+   finite deterministic zero-error specialization of network coding for
+   computing (Ahlswede et al. 2000; Li–Yeung–Cai 2003; Appuswamy et al. 2011),
+   and min-cut/linear relaxations are known to be loose or insufficient in
+   general (Appuswamy et al. Theorem IV.7; Yang 2017; Zhang–Yeung 1998; DFE
+   2005). Automata/behavioral/coalgebraic systems (Moore 1956; Willems 2007;
+   Rutten 2000), categorical compositional frameworks (Fong 2015; Spivak 2022),
+   cybernetics (Ashby 1958; Conant–Ashby 1970), tensor restriction (CVZ 2023;
+   Håstad 1990), CSP (Zhuk 2017; Bulatov 2017), graph entropy (Körner 1973;
+   Gács–Körner 1973; Lovász 1979), database dependencies/data exchange
+   (Armstrong 1974; Denning 1976; Fagin–Kolaitis–Popa 2005) and finite-state
+   realization are respectively classical/analogous/specialized contexts; no
+   completed unification or priority is claimed.
+6. **Three scope tiers.** (Tier 1) classical/single-source or unrestricted
+   capacity-free facts; (Tier 2) exact bounded finite enumerations with declared
+   caps (e.g. `|X| <= 4/5`, declared DAG/network lists); (Tier 3) analytic
+   all-`n`/asymptotic theorems with symbolic proofs. Finite scans never promote
+   to Tier 3. First-theorem map: T1 classical quotient-factorization/footprint
+   (cited/rediscovered); T2 equivalence to monotone `Pi(X)`-CSP with declared
+   capacities; T3 validity conditions for scalar/cut/entropy relaxations; T4
+   scalable organization-gap transfer under explicit hypotheses; T5 exact
+   bounded certificates; T6 complexity/hardness questions (open/conjecture);
+   T7 minimal witness classification (bounded where unresolved).
+7. **No overclaim.** The programme's contribution is at most the declared exact
+   finite-network specialization, bounded exact atlas/witness results and
+   proved characterization/impossibility/transfer theorems—not a new algebra or
+   completed theory. All historical Rounds 1–18 results and open problems are
+   preserved.

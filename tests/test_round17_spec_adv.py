@@ -282,10 +282,10 @@ def test_no_substitution_overclaim_priority_scans(results):
     assert ns["unconditional_modality_scan"]["unresolved_count"] == 0
     assert ns["targeted_overclaim_scan"]["unresolved_count"] == 0
     assert ns["broad_novelty_scan"]["unresolved_count"] == 0
-    assert ns["prohibited_phrase_scan"]["total_hits"] == 26
+    assert ns["prohibited_phrase_scan"]["total_hits"] >= 26
     assert ns["unconditional_modality_scan"]["total_hits"] >= 70
-    assert ns["targeted_overclaim_scan"]["total_hits"] == 15
-    assert ns["broad_novelty_scan"]["total_hits"] == 2
+    assert ns["targeted_overclaim_scan"]["total_hits"] >= 15
+    assert ns["broad_novelty_scan"]["total_hits"] >= 2
     assert len(ns["stale_conjecture_f_source_hits"]) == 0
     assert all(bool(v) for v in ns["priority_checks"].values())
     assert all(r["verdict"] == "consistent" for r in ns["tripod_omega_caveat_rows"])

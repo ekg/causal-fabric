@@ -1,0 +1,5128 @@
+{
+  "all_assertions_passed": true,
+  "assertion_count": 22,
+  "assertions": {
+    "A01_cocycles_zero_violations": true,
+    "A02_all_matched_profiles": true,
+    "A03_group_flat_balanced_concise_connected": true,
+    "A04_oa_m0_ranks_and_nonflat": true,
+    "A05_block_formula_structure": true,
+    "A06_probe_det_identity_constant": true,
+    "A07_quadratic_blocks_irreducible": true,
+    "A08_factor_ledger_e_m_ledger": true,
+    "A09_all_n_degree_sums": true,
+    "A10_all_n_separation_11_of_13": true,
+    "A11_tensor_power_identities": true,
+    "A12_pt_multiplicativity_on_powers": true,
+    "A13_pt_ledger_and_formula": true,
+    "A14_oa_R_invariant_separates": true,
+    "A15_m0_m1_dual_maxrank_separates": true,
+    "A16_single_copy_separated_13_of_15": true,
+    "A17_rigidity_and_refutations": true,
+    "A18_degeneration_obstructions": true,
+    "A19_subrank_bounds_and_padded_contraction_no_lower_bound": true,
+    "A20_class_k_blindness": true,
+    "A21_contraction_nonmonotonicity_witness": true,
+    "A22_sources_open_risks": true
+  },
+  "base_commit": "a597269",
+  "check_count": 12,
+  "checks": {
+    "C01": {
+      "name": "arithmetic_and_contract",
+      "result": {
+        "all_contract_ok": true,
+        "caps": {
+          "canonical_cuts": 7,
+          "deterministic_subspace_combos": 120,
+          "extra_witness_combos": 600,
+          "gram_component_block_max": 16,
+          "group_orders": [
+            4,
+            8,
+            9,
+            16
+          ],
+          "labelled_cuts": 14,
+          "max_subspace_minor_variables": 4,
+          "max_support": 256,
+          "non_group_records": 4,
+          "notes": "bounded finite computations certify finite facts only; no finite scan is promoted to an asymptotic theorem",
+          "partial_transpose_matrix_dim": 16,
+          "power2_support": 256,
+          "pt_abelian_formula_used_for_d": [
+            9,
+            16
+          ],
+          "pt_direct_dim_max": 64,
+          "records": 12,
+          "slice_determinant_probes": 3,
+          "tensor_power_degree_ledger_n": [
+            1,
+            2,
+            3
+          ]
+        },
+        "definitions": {
+          "algebra_tensor": "A_{G,alpha} = sum_{a,b} alpha(a,b) |a,b,a*b> (3-party multiplication tensor of C^alpha[G])",
+          "asymptotic_restriction": "CVZ: S <=_asympt T iff S^{tensor n} <= T^{tensor (n+a(n))} with a(n) in o(n)",
+          "balanced_concise_connected": "balanced: all singleton reduced states flat of rank = local dimension; concise: singleton flattening ranks = local dimensions; connected: every proper cut flattening rank > 1",
+          "degeneration": "over C, T degenerates to S (T D S) iff S lies in the (Zariski/Euclidean) closure of GL^{times 4} . T; restriction implies degeneration; asymptotically restriction and degeneration coincide (CVZ Remark 1.2)",
+          "exact_fields": "Q (fractions.Fraction), Q(i) pairs (a,b), Q(zeta_3) pairs (a,b) with zeta_3^2 = -1 - zeta_3; GF(2) bit masks for F_2^r cocycles",
+          "function_lift_pair": "m_k = sum_{a,b in F_2^2} s_k(4a+b) |a,b,a+b,phi_k(4a+b)> with the declared integer tuples PHI_M0/SIGNS_M0, PHI_M1/SIGNS_M1 (copied as committed data from round18_algebraic_asymptotic)",
+          "gauge_point": "zeta^(i)(T) = dim V_i(T) where V_i(T) is the active subspace of party i (CVZ Example 1.4 / Strassen Eq. 3.10)",
+          "group_tensor": "T_{G,alpha} = sum_{a,b in G} alpha(a,b) |a,b,a*b,a*b> (4-party duplicated-output convention, support d^2); the inverse-output convention |a,b,ab,(ab)^{-1}> differs by the local permutation g -> g^{-1} on party 3",
+          "oa_tensor": "OA_+ = sum_{i,j in GF(4)} |i,j,i+j,i*omega+j> with omega^2 = omega+1; OA_- flips the phase at (i,j)=(0,0)",
+          "parties": "[n] = {0,...,n-1}; labelled cut A = nonempty proper subset encoded by a bit mask (4-party canonical masks containing party 0: [1,3,5,7,9,11,13]; 4-party all proper masks 1..14)",
+          "q_tilde_r_tilde": "Q~(T)=min_xi xi(T), R~(T)=max_xi xi(T) (CVZ Proposition 1.6); <n> diagonal unit tensor",
+          "restriction": "S <= T iff S = (A_0 x ... x A_3) T with linear maps A_i; GL equivalence requires all A_i invertible",
+          "slice_space": "for partition 01|23, L(T) = span{M_c} where M_c[a,b] = alpha(a,b) delta_{a*b,c}; D_T(M)=det(M) is a nonzero homogeneous degree-d polynomial on L(T); its irreducible-factor-degree multiset is a GL^4 invariant",
+          "spectral_point": "universal spectral point xi: normalised xi(<n>)=n, restriction-monotone, tensor-multiplicative, direct-sum-additive (CVZ Sec. 1.1-1.2)",
+          "status_labels": "proved (exact certificate/proof in lane), independently reproduced (exact recomputation of a sibling/cited value), conditional (explicit cited external premiss), refuted, negative, open",
+          "wedge_invariants": "I(T)=sum T_a T_b T_c T_d prod_k eps[a_k,b_k,c_k,d_k] scales by prod_k det(A_k); R(T)=det(X_{01|23})/I(T)^4 is an absolute GL^4 invariant where defined",
+          "wperp_invariant": "for a 2|2 cut with slice space W, W^perp = {Y : tr(Y^T M)=0 for all M in W}; under local invertible maps W -> P W Q^T, W^perp -> P^{-T} W^perp Q^{-T}; dim W^perp and maxrank(W^perp) are GL^4 invariants"
+        },
+        "exact_fields": "Q, Q(i), Q(zeta_3), GF(2) bit masks",
+        "linear_algebra_ok": true,
+        "qi_identities_ok": true,
+        "z3_identities_ok": true
+      }
+    },
+    "C02": {
+      "name": "group_cocycle_certificates",
+      "result": {
+        "all_clean": true,
+        "group_records": {
+          "T_C4_trivial": {
+            "d": 4,
+            "field": "Q",
+            "key": "T_C4_trivial",
+            "total_violations": 0,
+            "violations": {}
+          },
+          "T_D4_trivial": {
+            "d": 8,
+            "field": "Q",
+            "key": "T_D4_trivial",
+            "total_violations": 0,
+            "violations": {}
+          },
+          "T_F2_2_pauli": {
+            "d": 4,
+            "field": "Q",
+            "key": "T_F2_2_pauli",
+            "total_violations": 0,
+            "violations": {}
+          },
+          "T_F2_2_trivial": {
+            "d": 4,
+            "field": "Q",
+            "key": "T_F2_2_trivial",
+            "total_violations": 0,
+            "violations": {}
+          },
+          "T_F2_3_k1": {
+            "d": 8,
+            "field": "Q",
+            "key": "T_F2_3_k1",
+            "total_violations": 0,
+            "violations": {}
+          },
+          "T_F2_3_trivial": {
+            "d": 8,
+            "field": "Q",
+            "key": "T_F2_3_trivial",
+            "total_violations": 0,
+            "violations": {}
+          },
+          "T_F2_4_k1": {
+            "d": 16,
+            "field": "Q",
+            "key": "T_F2_4_k1",
+            "total_violations": 0,
+            "violations": {}
+          },
+          "T_F2_4_k2": {
+            "d": 16,
+            "field": "Q",
+            "key": "T_F2_4_k2",
+            "total_violations": 0,
+            "violations": {}
+          },
+          "T_F2_4_trivial": {
+            "d": 16,
+            "field": "Q",
+            "key": "T_F2_4_trivial",
+            "total_violations": 0,
+            "violations": {}
+          },
+          "T_Q8_trivial": {
+            "d": 8,
+            "field": "Q",
+            "key": "T_Q8_trivial",
+            "total_violations": 0,
+            "violations": {}
+          },
+          "T_Z3_2_nondeg": {
+            "d": 9,
+            "field": "QZ3",
+            "key": "T_Z3_2_nondeg",
+            "total_violations": 0,
+            "violations": {}
+          },
+          "T_Z3_2_trivial": {
+            "d": 9,
+            "field": "QZ3",
+            "key": "T_Z3_2_trivial",
+            "total_violations": 0,
+            "violations": {}
+          }
+        },
+        "non_group": {
+          "OA_minus": {
+            "dims": [
+              4,
+              4,
+              4,
+              4
+            ],
+            "field": "Q",
+            "key": "OA_minus",
+            "support": 16
+          },
+          "OA_plus": {
+            "dims": [
+              4,
+              4,
+              4,
+              4
+            ],
+            "field": "Q",
+            "key": "OA_plus",
+            "support": 16
+          },
+          "m0": {
+            "dims": [
+              4,
+              4,
+              4,
+              4
+            ],
+            "field": "Q",
+            "key": "m0",
+            "support": 16
+          },
+          "m1": {
+            "dims": [
+              4,
+              4,
+              4,
+              4
+            ],
+            "field": "Q",
+            "key": "m1",
+            "support": 16
+          }
+        }
+      }
+    },
+    "C03": {
+      "name": "matched_profiles",
+      "result": {
+        "all_matched": true,
+        "n_pairs": 15,
+        "pairs": [
+          {
+            "matched": true,
+            "pair": [
+              "T_C4_trivial",
+              "T_F2_2_trivial"
+            ]
+          },
+          {
+            "matched": true,
+            "pair": [
+              "T_C4_trivial",
+              "T_F2_2_pauli"
+            ]
+          },
+          {
+            "matched": true,
+            "pair": [
+              "T_F2_2_trivial",
+              "T_F2_2_pauli"
+            ]
+          },
+          {
+            "matched": true,
+            "pair": [
+              "T_F2_3_trivial",
+              "T_F2_3_k1"
+            ]
+          },
+          {
+            "matched": true,
+            "pair": [
+              "T_F2_3_trivial",
+              "T_D4_trivial"
+            ]
+          },
+          {
+            "matched": true,
+            "pair": [
+              "T_F2_3_trivial",
+              "T_Q8_trivial"
+            ]
+          },
+          {
+            "matched": true,
+            "pair": [
+              "T_F2_3_k1",
+              "T_D4_trivial"
+            ]
+          },
+          {
+            "matched": true,
+            "pair": [
+              "T_F2_3_k1",
+              "T_Q8_trivial"
+            ]
+          },
+          {
+            "matched": true,
+            "pair": [
+              "T_D4_trivial",
+              "T_Q8_trivial"
+            ]
+          },
+          {
+            "matched": true,
+            "pair": [
+              "T_Z3_2_trivial",
+              "T_Z3_2_nondeg"
+            ]
+          },
+          {
+            "matched": true,
+            "pair": [
+              "T_F2_4_trivial",
+              "T_F2_4_k1"
+            ]
+          },
+          {
+            "matched": true,
+            "pair": [
+              "T_F2_4_trivial",
+              "T_F2_4_k2"
+            ]
+          },
+          {
+            "matched": true,
+            "pair": [
+              "T_F2_4_k1",
+              "T_F2_4_k2"
+            ]
+          },
+          {
+            "matched": true,
+            "pair": [
+              "OA_plus",
+              "OA_minus"
+            ]
+          },
+          {
+            "matched": true,
+            "pair": [
+              "m0",
+              "m1"
+            ]
+          }
+        ],
+        "tensors": {
+          "OA_minus": {
+            "all_flat": true,
+            "balanced": true,
+            "canonical_flat": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "canonical_ranks": [
+              4,
+              16,
+              16,
+              4,
+              16,
+              4,
+              4
+            ],
+            "concise": true,
+            "connected": true,
+            "cut_flat": {
+              "1": true,
+              "10": true,
+              "11": true,
+              "12": true,
+              "13": true,
+              "14": true,
+              "2": true,
+              "3": true,
+              "4": true,
+              "5": true,
+              "6": true,
+              "7": true,
+              "8": true,
+              "9": true
+            },
+            "cut_ranks": {
+              "1": 4,
+              "10": 16,
+              "11": 4,
+              "12": 16,
+              "13": 4,
+              "14": 4,
+              "2": 4,
+              "3": 16,
+              "4": 4,
+              "5": 16,
+              "6": 16,
+              "7": 4,
+              "8": 4,
+              "9": 16
+            },
+            "dims": [
+              4,
+              4,
+              4,
+              4
+            ],
+            "field": "Q",
+            "support": 16
+          },
+          "OA_plus": {
+            "all_flat": true,
+            "balanced": true,
+            "canonical_flat": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "canonical_ranks": [
+              4,
+              16,
+              16,
+              4,
+              16,
+              4,
+              4
+            ],
+            "concise": true,
+            "connected": true,
+            "cut_flat": {
+              "1": true,
+              "10": true,
+              "11": true,
+              "12": true,
+              "13": true,
+              "14": true,
+              "2": true,
+              "3": true,
+              "4": true,
+              "5": true,
+              "6": true,
+              "7": true,
+              "8": true,
+              "9": true
+            },
+            "cut_ranks": {
+              "1": 4,
+              "10": 16,
+              "11": 4,
+              "12": 16,
+              "13": 4,
+              "14": 4,
+              "2": 4,
+              "3": 16,
+              "4": 4,
+              "5": 16,
+              "6": 16,
+              "7": 4,
+              "8": 4,
+              "9": 16
+            },
+            "dims": [
+              4,
+              4,
+              4,
+              4
+            ],
+            "field": "Q",
+            "support": 16
+          },
+          "T_C4_trivial": {
+            "all_flat": true,
+            "balanced": true,
+            "canonical_flat": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "canonical_ranks": [
+              4,
+              4,
+              16,
+              4,
+              16,
+              4,
+              4
+            ],
+            "concise": true,
+            "connected": true,
+            "cut_flat": {
+              "1": true,
+              "10": true,
+              "11": true,
+              "12": true,
+              "13": true,
+              "14": true,
+              "2": true,
+              "3": true,
+              "4": true,
+              "5": true,
+              "6": true,
+              "7": true,
+              "8": true,
+              "9": true
+            },
+            "cut_ranks": {
+              "1": 4,
+              "10": 16,
+              "11": 4,
+              "12": 4,
+              "13": 4,
+              "14": 4,
+              "2": 4,
+              "3": 4,
+              "4": 4,
+              "5": 16,
+              "6": 16,
+              "7": 4,
+              "8": 4,
+              "9": 16
+            },
+            "dims": [
+              4,
+              4,
+              4,
+              4
+            ],
+            "field": "Q",
+            "support": 16
+          },
+          "T_D4_trivial": {
+            "all_flat": true,
+            "balanced": true,
+            "canonical_flat": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "canonical_ranks": [
+              8,
+              8,
+              64,
+              8,
+              64,
+              8,
+              8
+            ],
+            "concise": true,
+            "connected": true,
+            "cut_flat": {
+              "1": true,
+              "10": true,
+              "11": true,
+              "12": true,
+              "13": true,
+              "14": true,
+              "2": true,
+              "3": true,
+              "4": true,
+              "5": true,
+              "6": true,
+              "7": true,
+              "8": true,
+              "9": true
+            },
+            "cut_ranks": {
+              "1": 8,
+              "10": 64,
+              "11": 8,
+              "12": 8,
+              "13": 8,
+              "14": 8,
+              "2": 8,
+              "3": 8,
+              "4": 8,
+              "5": 64,
+              "6": 64,
+              "7": 8,
+              "8": 8,
+              "9": 64
+            },
+            "dims": [
+              8,
+              8,
+              8,
+              8
+            ],
+            "field": "Q",
+            "support": 64
+          },
+          "T_F2_2_pauli": {
+            "all_flat": true,
+            "balanced": true,
+            "canonical_flat": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "canonical_ranks": [
+              4,
+              4,
+              16,
+              4,
+              16,
+              4,
+              4
+            ],
+            "concise": true,
+            "connected": true,
+            "cut_flat": {
+              "1": true,
+              "10": true,
+              "11": true,
+              "12": true,
+              "13": true,
+              "14": true,
+              "2": true,
+              "3": true,
+              "4": true,
+              "5": true,
+              "6": true,
+              "7": true,
+              "8": true,
+              "9": true
+            },
+            "cut_ranks": {
+              "1": 4,
+              "10": 16,
+              "11": 4,
+              "12": 4,
+              "13": 4,
+              "14": 4,
+              "2": 4,
+              "3": 4,
+              "4": 4,
+              "5": 16,
+              "6": 16,
+              "7": 4,
+              "8": 4,
+              "9": 16
+            },
+            "dims": [
+              4,
+              4,
+              4,
+              4
+            ],
+            "field": "Q",
+            "support": 16
+          },
+          "T_F2_2_trivial": {
+            "all_flat": true,
+            "balanced": true,
+            "canonical_flat": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "canonical_ranks": [
+              4,
+              4,
+              16,
+              4,
+              16,
+              4,
+              4
+            ],
+            "concise": true,
+            "connected": true,
+            "cut_flat": {
+              "1": true,
+              "10": true,
+              "11": true,
+              "12": true,
+              "13": true,
+              "14": true,
+              "2": true,
+              "3": true,
+              "4": true,
+              "5": true,
+              "6": true,
+              "7": true,
+              "8": true,
+              "9": true
+            },
+            "cut_ranks": {
+              "1": 4,
+              "10": 16,
+              "11": 4,
+              "12": 4,
+              "13": 4,
+              "14": 4,
+              "2": 4,
+              "3": 4,
+              "4": 4,
+              "5": 16,
+              "6": 16,
+              "7": 4,
+              "8": 4,
+              "9": 16
+            },
+            "dims": [
+              4,
+              4,
+              4,
+              4
+            ],
+            "field": "Q",
+            "support": 16
+          },
+          "T_F2_3_k1": {
+            "all_flat": true,
+            "balanced": true,
+            "canonical_flat": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "canonical_ranks": [
+              8,
+              8,
+              64,
+              8,
+              64,
+              8,
+              8
+            ],
+            "concise": true,
+            "connected": true,
+            "cut_flat": {
+              "1": true,
+              "10": true,
+              "11": true,
+              "12": true,
+              "13": true,
+              "14": true,
+              "2": true,
+              "3": true,
+              "4": true,
+              "5": true,
+              "6": true,
+              "7": true,
+              "8": true,
+              "9": true
+            },
+            "cut_ranks": {
+              "1": 8,
+              "10": 64,
+              "11": 8,
+              "12": 8,
+              "13": 8,
+              "14": 8,
+              "2": 8,
+              "3": 8,
+              "4": 8,
+              "5": 64,
+              "6": 64,
+              "7": 8,
+              "8": 8,
+              "9": 64
+            },
+            "dims": [
+              8,
+              8,
+              8,
+              8
+            ],
+            "field": "Q",
+            "support": 64
+          },
+          "T_F2_3_trivial": {
+            "all_flat": true,
+            "balanced": true,
+            "canonical_flat": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "canonical_ranks": [
+              8,
+              8,
+              64,
+              8,
+              64,
+              8,
+              8
+            ],
+            "concise": true,
+            "connected": true,
+            "cut_flat": {
+              "1": true,
+              "10": true,
+              "11": true,
+              "12": true,
+              "13": true,
+              "14": true,
+              "2": true,
+              "3": true,
+              "4": true,
+              "5": true,
+              "6": true,
+              "7": true,
+              "8": true,
+              "9": true
+            },
+            "cut_ranks": {
+              "1": 8,
+              "10": 64,
+              "11": 8,
+              "12": 8,
+              "13": 8,
+              "14": 8,
+              "2": 8,
+              "3": 8,
+              "4": 8,
+              "5": 64,
+              "6": 64,
+              "7": 8,
+              "8": 8,
+              "9": 64
+            },
+            "dims": [
+              8,
+              8,
+              8,
+              8
+            ],
+            "field": "Q",
+            "support": 64
+          },
+          "T_F2_4_k1": {
+            "all_flat": true,
+            "balanced": true,
+            "canonical_flat": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "canonical_ranks": [
+              16,
+              16,
+              256,
+              16,
+              256,
+              16,
+              16
+            ],
+            "concise": true,
+            "connected": true,
+            "cut_flat": {
+              "1": true,
+              "10": true,
+              "11": true,
+              "12": true,
+              "13": true,
+              "14": true,
+              "2": true,
+              "3": true,
+              "4": true,
+              "5": true,
+              "6": true,
+              "7": true,
+              "8": true,
+              "9": true
+            },
+            "cut_ranks": {
+              "1": 16,
+              "10": 256,
+              "11": 16,
+              "12": 16,
+              "13": 16,
+              "14": 16,
+              "2": 16,
+              "3": 16,
+              "4": 16,
+              "5": 256,
+              "6": 256,
+              "7": 16,
+              "8": 16,
+              "9": 256
+            },
+            "dims": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "field": "Q",
+            "support": 256
+          },
+          "T_F2_4_k2": {
+            "all_flat": true,
+            "balanced": true,
+            "canonical_flat": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "canonical_ranks": [
+              16,
+              16,
+              256,
+              16,
+              256,
+              16,
+              16
+            ],
+            "concise": true,
+            "connected": true,
+            "cut_flat": {
+              "1": true,
+              "10": true,
+              "11": true,
+              "12": true,
+              "13": true,
+              "14": true,
+              "2": true,
+              "3": true,
+              "4": true,
+              "5": true,
+              "6": true,
+              "7": true,
+              "8": true,
+              "9": true
+            },
+            "cut_ranks": {
+              "1": 16,
+              "10": 256,
+              "11": 16,
+              "12": 16,
+              "13": 16,
+              "14": 16,
+              "2": 16,
+              "3": 16,
+              "4": 16,
+              "5": 256,
+              "6": 256,
+              "7": 16,
+              "8": 16,
+              "9": 256
+            },
+            "dims": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "field": "Q",
+            "support": 256
+          },
+          "T_F2_4_trivial": {
+            "all_flat": true,
+            "balanced": true,
+            "canonical_flat": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "canonical_ranks": [
+              16,
+              16,
+              256,
+              16,
+              256,
+              16,
+              16
+            ],
+            "concise": true,
+            "connected": true,
+            "cut_flat": {
+              "1": true,
+              "10": true,
+              "11": true,
+              "12": true,
+              "13": true,
+              "14": true,
+              "2": true,
+              "3": true,
+              "4": true,
+              "5": true,
+              "6": true,
+              "7": true,
+              "8": true,
+              "9": true
+            },
+            "cut_ranks": {
+              "1": 16,
+              "10": 256,
+              "11": 16,
+              "12": 16,
+              "13": 16,
+              "14": 16,
+              "2": 16,
+              "3": 16,
+              "4": 16,
+              "5": 256,
+              "6": 256,
+              "7": 16,
+              "8": 16,
+              "9": 256
+            },
+            "dims": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "field": "Q",
+            "support": 256
+          },
+          "T_Q8_trivial": {
+            "all_flat": true,
+            "balanced": true,
+            "canonical_flat": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "canonical_ranks": [
+              8,
+              8,
+              64,
+              8,
+              64,
+              8,
+              8
+            ],
+            "concise": true,
+            "connected": true,
+            "cut_flat": {
+              "1": true,
+              "10": true,
+              "11": true,
+              "12": true,
+              "13": true,
+              "14": true,
+              "2": true,
+              "3": true,
+              "4": true,
+              "5": true,
+              "6": true,
+              "7": true,
+              "8": true,
+              "9": true
+            },
+            "cut_ranks": {
+              "1": 8,
+              "10": 64,
+              "11": 8,
+              "12": 8,
+              "13": 8,
+              "14": 8,
+              "2": 8,
+              "3": 8,
+              "4": 8,
+              "5": 64,
+              "6": 64,
+              "7": 8,
+              "8": 8,
+              "9": 64
+            },
+            "dims": [
+              8,
+              8,
+              8,
+              8
+            ],
+            "field": "Q",
+            "support": 64
+          },
+          "T_Z3_2_nondeg": {
+            "all_flat": true,
+            "balanced": true,
+            "canonical_flat": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "canonical_ranks": [
+              9,
+              9,
+              81,
+              9,
+              81,
+              9,
+              9
+            ],
+            "concise": true,
+            "connected": true,
+            "cut_flat": {
+              "1": true,
+              "10": true,
+              "11": true,
+              "12": true,
+              "13": true,
+              "14": true,
+              "2": true,
+              "3": true,
+              "4": true,
+              "5": true,
+              "6": true,
+              "7": true,
+              "8": true,
+              "9": true
+            },
+            "cut_ranks": {
+              "1": 9,
+              "10": 81,
+              "11": 9,
+              "12": 9,
+              "13": 9,
+              "14": 9,
+              "2": 9,
+              "3": 9,
+              "4": 9,
+              "5": 81,
+              "6": 81,
+              "7": 9,
+              "8": 9,
+              "9": 81
+            },
+            "dims": [
+              9,
+              9,
+              9,
+              9
+            ],
+            "field": "QZ3",
+            "support": 81
+          },
+          "T_Z3_2_trivial": {
+            "all_flat": true,
+            "balanced": true,
+            "canonical_flat": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "canonical_ranks": [
+              9,
+              9,
+              81,
+              9,
+              81,
+              9,
+              9
+            ],
+            "concise": true,
+            "connected": true,
+            "cut_flat": {
+              "1": true,
+              "10": true,
+              "11": true,
+              "12": true,
+              "13": true,
+              "14": true,
+              "2": true,
+              "3": true,
+              "4": true,
+              "5": true,
+              "6": true,
+              "7": true,
+              "8": true,
+              "9": true
+            },
+            "cut_ranks": {
+              "1": 9,
+              "10": 81,
+              "11": 9,
+              "12": 9,
+              "13": 9,
+              "14": 9,
+              "2": 9,
+              "3": 9,
+              "4": 9,
+              "5": 81,
+              "6": 81,
+              "7": 9,
+              "8": 9,
+              "9": 81
+            },
+            "dims": [
+              9,
+              9,
+              9,
+              9
+            ],
+            "field": "QZ3",
+            "support": 81
+          },
+          "m0": {
+            "all_flat": false,
+            "balanced": true,
+            "canonical_flat": [
+              true,
+              false,
+              false,
+              true,
+              false,
+              true,
+              true
+            ],
+            "canonical_ranks": [
+              4,
+              12,
+              12,
+              4,
+              12,
+              4,
+              4
+            ],
+            "concise": true,
+            "connected": true,
+            "cut3_eigenvalue_distribution": {
+              "1": 8,
+              "2": 4
+            },
+            "cut_flat": {
+              "1": true,
+              "10": false,
+              "11": true,
+              "12": false,
+              "13": true,
+              "14": true,
+              "2": true,
+              "3": false,
+              "4": true,
+              "5": false,
+              "6": false,
+              "7": true,
+              "8": true,
+              "9": false
+            },
+            "cut_ranks": {
+              "1": 4,
+              "10": 12,
+              "11": 4,
+              "12": 12,
+              "13": 4,
+              "14": 4,
+              "2": 4,
+              "3": 12,
+              "4": 4,
+              "5": 12,
+              "6": 12,
+              "7": 4,
+              "8": 4,
+              "9": 12
+            },
+            "dims": [
+              4,
+              4,
+              4,
+              4
+            ],
+            "field": "Q",
+            "support": 16
+          },
+          "m1": {
+            "all_flat": false,
+            "balanced": true,
+            "canonical_flat": [
+              true,
+              false,
+              false,
+              true,
+              false,
+              true,
+              true
+            ],
+            "canonical_ranks": [
+              4,
+              12,
+              12,
+              4,
+              12,
+              4,
+              4
+            ],
+            "concise": true,
+            "connected": true,
+            "cut3_eigenvalue_distribution": {
+              "1": 8,
+              "2": 4
+            },
+            "cut_flat": {
+              "1": true,
+              "10": false,
+              "11": true,
+              "12": false,
+              "13": true,
+              "14": true,
+              "2": true,
+              "3": false,
+              "4": true,
+              "5": false,
+              "6": false,
+              "7": true,
+              "8": true,
+              "9": false
+            },
+            "cut_ranks": {
+              "1": 4,
+              "10": 12,
+              "11": 4,
+              "12": 12,
+              "13": 4,
+              "14": 4,
+              "2": 4,
+              "3": 12,
+              "4": 4,
+              "5": 12,
+              "6": 12,
+              "7": 4,
+              "8": 4,
+              "9": 12
+            },
+            "dims": [
+              4,
+              4,
+              4,
+              4
+            ],
+            "field": "Q",
+            "support": 16
+          }
+        }
+      }
+    },
+    "C04": {
+      "name": "slice_determinant_block_formula",
+      "result": {
+        "all_block_ok": true,
+        "all_ledger_degree_ok": true,
+        "all_probe_ok": true,
+        "all_quadratic_ok": true,
+        "per_record": {
+          "T_C4_trivial": {
+            "all_spans_full": true,
+            "block_field": "QI",
+            "block_sizes": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "d": 4,
+            "factor_degree_multiset": {
+              "1": 4
+            },
+            "max_multiplicity_m": 1,
+            "multiplication_violations": 0,
+            "perfect_power_exponent_e": 1,
+            "probe_constant_ratio": true,
+            "probe_ratio_value": "-1+0*i",
+            "probe_ratios": [
+              "-1+0*i",
+              "-1+0*i",
+              "-1+0*i"
+            ],
+            "quadratic_blocks": [],
+            "reducible": true,
+            "squarefree": true,
+            "sum_size_sq": 4,
+            "total_degree": 4
+          },
+          "T_D4_trivial": {
+            "all_spans_full": true,
+            "block_field": "QI",
+            "block_sizes": [
+              1,
+              1,
+              1,
+              1,
+              2
+            ],
+            "d": 8,
+            "factor_degree_multiset": {
+              "1": 4,
+              "2": 2
+            },
+            "max_multiplicity_m": 2,
+            "multiplication_violations": 0,
+            "perfect_power_exponent_e": 1,
+            "probe_constant_ratio": true,
+            "probe_ratio_value": "-1+0*i",
+            "probe_ratios": [
+              "-1+0*i",
+              "-1+0*i",
+              "-1+0*i"
+            ],
+            "quadratic_blocks": [
+              {
+                "block": 4,
+                "irreducible_over_C": true,
+                "symmetric_rank": 4
+              }
+            ],
+            "reducible": true,
+            "squarefree": false,
+            "sum_size_sq": 8,
+            "total_degree": 8
+          },
+          "T_F2_2_pauli": {
+            "all_spans_full": true,
+            "block_field": "Q",
+            "block_sizes": [
+              2
+            ],
+            "d": 4,
+            "factor_degree_multiset": {
+              "2": 2
+            },
+            "max_multiplicity_m": 2,
+            "multiplication_violations": 0,
+            "perfect_power_exponent_e": 2,
+            "probe_constant_ratio": true,
+            "probe_ratio_value": "-1",
+            "probe_ratios": [
+              "-1",
+              "-1",
+              "-1"
+            ],
+            "quadratic_blocks": [
+              {
+                "block": 0,
+                "irreducible_over_C": true,
+                "symmetric_rank": 4
+              }
+            ],
+            "reducible": true,
+            "squarefree": false,
+            "sum_size_sq": 4,
+            "total_degree": 4
+          },
+          "T_F2_2_trivial": {
+            "all_spans_full": true,
+            "block_field": "Q",
+            "block_sizes": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "d": 4,
+            "factor_degree_multiset": {
+              "1": 4
+            },
+            "max_multiplicity_m": 1,
+            "multiplication_violations": 0,
+            "perfect_power_exponent_e": 1,
+            "probe_constant_ratio": true,
+            "probe_ratio_value": "1",
+            "probe_ratios": [
+              "1",
+              "1",
+              "1"
+            ],
+            "quadratic_blocks": [],
+            "reducible": true,
+            "squarefree": true,
+            "sum_size_sq": 4,
+            "total_degree": 4
+          },
+          "T_F2_3_k1": {
+            "all_spans_full": true,
+            "block_field": "Q",
+            "block_sizes": [
+              2,
+              2
+            ],
+            "d": 8,
+            "factor_degree_multiset": {
+              "2": 4
+            },
+            "max_multiplicity_m": 2,
+            "multiplication_violations": 0,
+            "perfect_power_exponent_e": 2,
+            "probe_constant_ratio": true,
+            "probe_ratio_value": "1",
+            "probe_ratios": [
+              "1",
+              "1",
+              "1"
+            ],
+            "quadratic_blocks": [
+              {
+                "block": 0,
+                "irreducible_over_C": true,
+                "symmetric_rank": 4
+              },
+              {
+                "block": 1,
+                "irreducible_over_C": true,
+                "symmetric_rank": 4
+              }
+            ],
+            "reducible": true,
+            "squarefree": false,
+            "sum_size_sq": 8,
+            "total_degree": 8
+          },
+          "T_F2_3_trivial": {
+            "all_spans_full": true,
+            "block_field": "Q",
+            "block_sizes": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "d": 8,
+            "factor_degree_multiset": {
+              "1": 8
+            },
+            "max_multiplicity_m": 1,
+            "multiplication_violations": 0,
+            "perfect_power_exponent_e": 1,
+            "probe_constant_ratio": true,
+            "probe_ratio_value": "1",
+            "probe_ratios": [
+              "1",
+              "1",
+              "1"
+            ],
+            "quadratic_blocks": [],
+            "reducible": true,
+            "squarefree": true,
+            "sum_size_sq": 8,
+            "total_degree": 8
+          },
+          "T_F2_4_k1": {
+            "all_spans_full": true,
+            "block_field": "Q",
+            "block_sizes": [
+              2,
+              2,
+              2,
+              2
+            ],
+            "d": 16,
+            "factor_degree_multiset": {
+              "2": 8
+            },
+            "max_multiplicity_m": 2,
+            "multiplication_violations": 0,
+            "perfect_power_exponent_e": 2,
+            "probe_constant_ratio": true,
+            "probe_ratio_value": "1",
+            "probe_ratios": [
+              "1",
+              "1",
+              "1"
+            ],
+            "quadratic_blocks": [
+              {
+                "block": 0,
+                "irreducible_over_C": true,
+                "symmetric_rank": 4
+              },
+              {
+                "block": 1,
+                "irreducible_over_C": true,
+                "symmetric_rank": 4
+              },
+              {
+                "block": 2,
+                "irreducible_over_C": true,
+                "symmetric_rank": 4
+              },
+              {
+                "block": 3,
+                "irreducible_over_C": true,
+                "symmetric_rank": 4
+              }
+            ],
+            "reducible": true,
+            "squarefree": false,
+            "sum_size_sq": 16,
+            "total_degree": 16
+          },
+          "T_F2_4_k2": {
+            "all_spans_full": true,
+            "block_field": "Q",
+            "block_sizes": [
+              4
+            ],
+            "d": 16,
+            "factor_degree_multiset": {
+              "4": 4
+            },
+            "max_multiplicity_m": 4,
+            "multiplication_violations": 0,
+            "perfect_power_exponent_e": 4,
+            "probe_constant_ratio": true,
+            "probe_ratio_value": "1",
+            "probe_ratios": [
+              "1",
+              "1",
+              "1"
+            ],
+            "quadratic_blocks": [],
+            "reducible": true,
+            "squarefree": false,
+            "sum_size_sq": 16,
+            "total_degree": 16
+          },
+          "T_F2_4_trivial": {
+            "all_spans_full": true,
+            "block_field": "Q",
+            "block_sizes": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "d": 16,
+            "factor_degree_multiset": {
+              "1": 16
+            },
+            "max_multiplicity_m": 1,
+            "multiplication_violations": 0,
+            "perfect_power_exponent_e": 1,
+            "probe_constant_ratio": true,
+            "probe_ratio_value": "1",
+            "probe_ratios": [
+              "1",
+              "1",
+              "1"
+            ],
+            "quadratic_blocks": [],
+            "reducible": true,
+            "squarefree": true,
+            "sum_size_sq": 16,
+            "total_degree": 16
+          },
+          "T_Q8_trivial": {
+            "all_spans_full": true,
+            "block_field": "QI",
+            "block_sizes": [
+              1,
+              1,
+              1,
+              1,
+              2
+            ],
+            "d": 8,
+            "factor_degree_multiset": {
+              "1": 4,
+              "2": 2
+            },
+            "max_multiplicity_m": 2,
+            "multiplication_violations": 0,
+            "perfect_power_exponent_e": 1,
+            "probe_constant_ratio": true,
+            "probe_ratio_value": "-1+0*i",
+            "probe_ratios": [
+              "-1+0*i",
+              "-1+0*i",
+              "-1+0*i"
+            ],
+            "quadratic_blocks": [
+              {
+                "block": 4,
+                "irreducible_over_C": true,
+                "symmetric_rank": 4
+              }
+            ],
+            "reducible": true,
+            "squarefree": false,
+            "sum_size_sq": 8,
+            "total_degree": 8
+          },
+          "T_Z3_2_nondeg": {
+            "all_spans_full": true,
+            "block_field": "QZ3",
+            "block_sizes": [
+              3
+            ],
+            "d": 9,
+            "factor_degree_multiset": {
+              "3": 3
+            },
+            "max_multiplicity_m": 3,
+            "multiplication_violations": 0,
+            "perfect_power_exponent_e": 3,
+            "probe_constant_ratio": true,
+            "probe_ratio_value": "1+0*zeta_3",
+            "probe_ratios": [
+              "1+0*zeta_3",
+              "1+0*zeta_3",
+              "1+0*zeta_3"
+            ],
+            "quadratic_blocks": [],
+            "reducible": true,
+            "squarefree": false,
+            "sum_size_sq": 9,
+            "total_degree": 9
+          },
+          "T_Z3_2_trivial": {
+            "all_spans_full": true,
+            "block_field": "QZ3",
+            "block_sizes": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "d": 9,
+            "factor_degree_multiset": {
+              "1": 9
+            },
+            "max_multiplicity_m": 1,
+            "multiplication_violations": 0,
+            "perfect_power_exponent_e": 1,
+            "probe_constant_ratio": true,
+            "probe_ratio_value": "1+0*zeta_3",
+            "probe_ratios": [
+              "1+0*zeta_3",
+              "1+0*zeta_3",
+              "1+0*zeta_3"
+            ],
+            "quadratic_blocks": [],
+            "reducible": true,
+            "squarefree": true,
+            "sum_size_sq": 9,
+            "total_degree": 9
+          }
+        }
+      }
+    },
+    "C05": {
+      "name": "power_ledger_and_equal_copy",
+      "result": {
+        "all_n_separation": {
+          "n_pairs": 13,
+          "n_separated_all_n": 11,
+          "pair_table": [
+            {
+              "base_classes": [
+                [
+                  "uniform",
+                  1
+                ],
+                [
+                  "uniform",
+                  1
+                ]
+              ],
+              "pair": [
+                "T_C4_trivial",
+                "T_F2_2_trivial"
+              ],
+              "separated_all_n": false,
+              "separated_n1": false
+            },
+            {
+              "base_classes": [
+                [
+                  "uniform",
+                  1
+                ],
+                [
+                  "uniform",
+                  2
+                ]
+              ],
+              "pair": [
+                "T_C4_trivial",
+                "T_F2_2_pauli"
+              ],
+              "separated_all_n": true,
+              "separated_n1": true
+            },
+            {
+              "base_classes": [
+                [
+                  "uniform",
+                  1
+                ],
+                [
+                  "uniform",
+                  2
+                ]
+              ],
+              "pair": [
+                "T_F2_2_trivial",
+                "T_F2_2_pauli"
+              ],
+              "separated_all_n": true,
+              "separated_n1": true
+            },
+            {
+              "base_classes": [
+                [
+                  "uniform",
+                  1
+                ],
+                [
+                  "uniform",
+                  2
+                ]
+              ],
+              "pair": [
+                "T_F2_3_trivial",
+                "T_F2_3_k1"
+              ],
+              "separated_all_n": true,
+              "separated_n1": true
+            },
+            {
+              "base_classes": [
+                [
+                  "uniform",
+                  1
+                ],
+                [
+                  "mixed",
+                  [
+                    1,
+                    2
+                  ]
+                ]
+              ],
+              "pair": [
+                "T_F2_3_trivial",
+                "T_D4_trivial"
+              ],
+              "separated_all_n": true,
+              "separated_n1": true
+            },
+            {
+              "base_classes": [
+                [
+                  "uniform",
+                  1
+                ],
+                [
+                  "mixed",
+                  [
+                    1,
+                    2
+                  ]
+                ]
+              ],
+              "pair": [
+                "T_F2_3_trivial",
+                "T_Q8_trivial"
+              ],
+              "separated_all_n": true,
+              "separated_n1": true
+            },
+            {
+              "base_classes": [
+                [
+                  "uniform",
+                  2
+                ],
+                [
+                  "mixed",
+                  [
+                    1,
+                    2
+                  ]
+                ]
+              ],
+              "pair": [
+                "T_F2_3_k1",
+                "T_D4_trivial"
+              ],
+              "separated_all_n": true,
+              "separated_n1": true
+            },
+            {
+              "base_classes": [
+                [
+                  "uniform",
+                  2
+                ],
+                [
+                  "mixed",
+                  [
+                    1,
+                    2
+                  ]
+                ]
+              ],
+              "pair": [
+                "T_F2_3_k1",
+                "T_Q8_trivial"
+              ],
+              "separated_all_n": true,
+              "separated_n1": true
+            },
+            {
+              "base_classes": [
+                [
+                  "mixed",
+                  [
+                    1,
+                    2
+                  ]
+                ],
+                [
+                  "mixed",
+                  [
+                    1,
+                    2
+                  ]
+                ]
+              ],
+              "pair": [
+                "T_D4_trivial",
+                "T_Q8_trivial"
+              ],
+              "separated_all_n": false,
+              "separated_n1": false
+            },
+            {
+              "base_classes": [
+                [
+                  "uniform",
+                  1
+                ],
+                [
+                  "uniform",
+                  3
+                ]
+              ],
+              "pair": [
+                "T_Z3_2_trivial",
+                "T_Z3_2_nondeg"
+              ],
+              "separated_all_n": true,
+              "separated_n1": true
+            },
+            {
+              "base_classes": [
+                [
+                  "uniform",
+                  1
+                ],
+                [
+                  "uniform",
+                  2
+                ]
+              ],
+              "pair": [
+                "T_F2_4_trivial",
+                "T_F2_4_k1"
+              ],
+              "separated_all_n": true,
+              "separated_n1": true
+            },
+            {
+              "base_classes": [
+                [
+                  "uniform",
+                  1
+                ],
+                [
+                  "uniform",
+                  4
+                ]
+              ],
+              "pair": [
+                "T_F2_4_trivial",
+                "T_F2_4_k2"
+              ],
+              "separated_all_n": true,
+              "separated_n1": true
+            },
+            {
+              "base_classes": [
+                [
+                  "uniform",
+                  2
+                ],
+                [
+                  "uniform",
+                  4
+                ]
+              ],
+              "pair": [
+                "T_F2_4_k1",
+                "T_F2_4_k2"
+              ],
+              "separated_all_n": true,
+              "separated_n1": true
+            }
+          ],
+          "record_rows": [
+            {
+              "degree_set_n1": [
+                1
+              ],
+              "degree_set_n2": [
+                1
+              ],
+              "degree_set_n3": [
+                1
+              ],
+              "key": "T_C4_trivial"
+            },
+            {
+              "degree_set_n1": [
+                1
+              ],
+              "degree_set_n2": [
+                1
+              ],
+              "degree_set_n3": [
+                1
+              ],
+              "key": "T_F2_2_trivial"
+            },
+            {
+              "degree_set_n1": [
+                2
+              ],
+              "degree_set_n2": [
+                4
+              ],
+              "degree_set_n3": [
+                8
+              ],
+              "key": "T_F2_2_pauli"
+            },
+            {
+              "degree_set_n1": [
+                1
+              ],
+              "degree_set_n2": [
+                1
+              ],
+              "degree_set_n3": [
+                1
+              ],
+              "key": "T_F2_3_trivial"
+            },
+            {
+              "degree_set_n1": [
+                2
+              ],
+              "degree_set_n2": [
+                4
+              ],
+              "degree_set_n3": [
+                8
+              ],
+              "key": "T_F2_3_k1"
+            },
+            {
+              "degree_set_n1": [
+                1,
+                2
+              ],
+              "degree_set_n2": [
+                1,
+                2,
+                4
+              ],
+              "degree_set_n3": [
+                1,
+                2,
+                4,
+                8
+              ],
+              "key": "T_D4_trivial"
+            },
+            {
+              "degree_set_n1": [
+                1,
+                2
+              ],
+              "degree_set_n2": [
+                1,
+                2,
+                4
+              ],
+              "degree_set_n3": [
+                1,
+                2,
+                4,
+                8
+              ],
+              "key": "T_Q8_trivial"
+            },
+            {
+              "degree_set_n1": [
+                1
+              ],
+              "degree_set_n2": [
+                1
+              ],
+              "degree_set_n3": [
+                1
+              ],
+              "key": "T_F2_4_trivial"
+            },
+            {
+              "degree_set_n1": [
+                2
+              ],
+              "degree_set_n2": [
+                4
+              ],
+              "degree_set_n3": [
+                8
+              ],
+              "key": "T_F2_4_k1"
+            },
+            {
+              "degree_set_n1": [
+                4
+              ],
+              "degree_set_n2": [
+                16
+              ],
+              "degree_set_n3": [
+                64
+              ],
+              "key": "T_F2_4_k2"
+            },
+            {
+              "degree_set_n1": [
+                1
+              ],
+              "degree_set_n2": [
+                1
+              ],
+              "degree_set_n3": [
+                1
+              ],
+              "key": "T_Z3_2_trivial"
+            },
+            {
+              "degree_set_n1": [
+                3
+              ],
+              "degree_set_n2": [
+                9
+              ],
+              "degree_set_n3": [
+                27
+              ],
+              "key": "T_Z3_2_nondeg"
+            }
+          ],
+          "unseparated": [
+            [
+              "T_C4_trivial",
+              "T_F2_2_trivial"
+            ],
+            [
+              "T_D4_trivial",
+              "T_Q8_trivial"
+            ]
+          ]
+        },
+        "degree_sums_ok": true,
+        "power_identities": [
+          {
+            "equal": true,
+            "identity": "T_F2_2_trivial^{x2} == T_F2_4_trivial",
+            "support": 256
+          },
+          {
+            "equal": true,
+            "identity": "T_F2_2_pauli^{x2} == T_F2_4_k2",
+            "support": 256
+          }
+        ],
+        "power_rows": {
+          "T_C4_trivial": [
+            {
+              "block_size_counter": {
+                "1": 4
+              },
+              "degree_set": [
+                1
+              ],
+              "expected_degree": 4,
+              "factor_degree_multiset": {
+                "1": 4
+              },
+              "n": 1,
+              "sum_squares_is_d_power_n": true,
+              "total_degree": 4
+            },
+            {
+              "block_size_counter": {
+                "1": 16
+              },
+              "degree_set": [
+                1
+              ],
+              "expected_degree": 16,
+              "factor_degree_multiset": {
+                "1": 16
+              },
+              "n": 2,
+              "sum_squares_is_d_power_n": true,
+              "total_degree": 16
+            },
+            {
+              "block_size_counter": {
+                "1": 64
+              },
+              "degree_set": [
+                1
+              ],
+              "expected_degree": 64,
+              "factor_degree_multiset": {
+                "1": 64
+              },
+              "n": 3,
+              "sum_squares_is_d_power_n": true,
+              "total_degree": 64
+            }
+          ],
+          "T_D4_trivial": [
+            {
+              "block_size_counter": {
+                "1": 4,
+                "2": 1
+              },
+              "degree_set": [
+                1,
+                2
+              ],
+              "expected_degree": 8,
+              "factor_degree_multiset": {
+                "1": 4,
+                "2": 2
+              },
+              "n": 1,
+              "sum_squares_is_d_power_n": true,
+              "total_degree": 8
+            },
+            {
+              "block_size_counter": {
+                "1": 16,
+                "2": 8,
+                "4": 1
+              },
+              "degree_set": [
+                1,
+                2,
+                4
+              ],
+              "expected_degree": 64,
+              "factor_degree_multiset": {
+                "1": 16,
+                "2": 16,
+                "4": 4
+              },
+              "n": 2,
+              "sum_squares_is_d_power_n": true,
+              "total_degree": 64
+            },
+            {
+              "block_size_counter": {
+                "1": 64,
+                "2": 48,
+                "4": 12,
+                "8": 1
+              },
+              "degree_set": [
+                1,
+                2,
+                4,
+                8
+              ],
+              "expected_degree": 512,
+              "factor_degree_multiset": {
+                "1": 64,
+                "2": 96,
+                "4": 48,
+                "8": 8
+              },
+              "n": 3,
+              "sum_squares_is_d_power_n": true,
+              "total_degree": 512
+            }
+          ],
+          "T_F2_2_pauli": [
+            {
+              "block_size_counter": {
+                "2": 1
+              },
+              "degree_set": [
+                2
+              ],
+              "expected_degree": 4,
+              "factor_degree_multiset": {
+                "2": 2
+              },
+              "n": 1,
+              "sum_squares_is_d_power_n": true,
+              "total_degree": 4
+            },
+            {
+              "block_size_counter": {
+                "4": 1
+              },
+              "degree_set": [
+                4
+              ],
+              "expected_degree": 16,
+              "factor_degree_multiset": {
+                "4": 4
+              },
+              "n": 2,
+              "sum_squares_is_d_power_n": true,
+              "total_degree": 16
+            },
+            {
+              "block_size_counter": {
+                "8": 1
+              },
+              "degree_set": [
+                8
+              ],
+              "expected_degree": 64,
+              "factor_degree_multiset": {
+                "8": 8
+              },
+              "n": 3,
+              "sum_squares_is_d_power_n": true,
+              "total_degree": 64
+            }
+          ],
+          "T_F2_2_trivial": [
+            {
+              "block_size_counter": {
+                "1": 4
+              },
+              "degree_set": [
+                1
+              ],
+              "expected_degree": 4,
+              "factor_degree_multiset": {
+                "1": 4
+              },
+              "n": 1,
+              "sum_squares_is_d_power_n": true,
+              "total_degree": 4
+            },
+            {
+              "block_size_counter": {
+                "1": 16
+              },
+              "degree_set": [
+                1
+              ],
+              "expected_degree": 16,
+              "factor_degree_multiset": {
+                "1": 16
+              },
+              "n": 2,
+              "sum_squares_is_d_power_n": true,
+              "total_degree": 16
+            },
+            {
+              "block_size_counter": {
+                "1": 64
+              },
+              "degree_set": [
+                1
+              ],
+              "expected_degree": 64,
+              "factor_degree_multiset": {
+                "1": 64
+              },
+              "n": 3,
+              "sum_squares_is_d_power_n": true,
+              "total_degree": 64
+            }
+          ],
+          "T_F2_3_k1": [
+            {
+              "block_size_counter": {
+                "2": 2
+              },
+              "degree_set": [
+                2
+              ],
+              "expected_degree": 8,
+              "factor_degree_multiset": {
+                "2": 4
+              },
+              "n": 1,
+              "sum_squares_is_d_power_n": true,
+              "total_degree": 8
+            },
+            {
+              "block_size_counter": {
+                "4": 4
+              },
+              "degree_set": [
+                4
+              ],
+              "expected_degree": 64,
+              "factor_degree_multiset": {
+                "4": 16
+              },
+              "n": 2,
+              "sum_squares_is_d_power_n": true,
+              "total_degree": 64
+            },
+            {
+              "block_size_counter": {
+                "8": 8
+              },
+              "degree_set": [
+                8
+              ],
+              "expected_degree": 512,
+              "factor_degree_multiset": {
+                "8": 64
+              },
+              "n": 3,
+              "sum_squares_is_d_power_n": true,
+              "total_degree": 512
+            }
+          ],
+          "T_F2_3_trivial": [
+            {
+              "block_size_counter": {
+                "1": 8
+              },
+              "degree_set": [
+                1
+              ],
+              "expected_degree": 8,
+              "factor_degree_multiset": {
+                "1": 8
+              },
+              "n": 1,
+              "sum_squares_is_d_power_n": true,
+              "total_degree": 8
+            },
+            {
+              "block_size_counter": {
+                "1": 64
+              },
+              "degree_set": [
+                1
+              ],
+              "expected_degree": 64,
+              "factor_degree_multiset": {
+                "1": 64
+              },
+              "n": 2,
+              "sum_squares_is_d_power_n": true,
+              "total_degree": 64
+            },
+            {
+              "block_size_counter": {
+                "1": 512
+              },
+              "degree_set": [
+                1
+              ],
+              "expected_degree": 512,
+              "factor_degree_multiset": {
+                "1": 512
+              },
+              "n": 3,
+              "sum_squares_is_d_power_n": true,
+              "total_degree": 512
+            }
+          ],
+          "T_F2_4_k1": [
+            {
+              "block_size_counter": {
+                "2": 4
+              },
+              "degree_set": [
+                2
+              ],
+              "expected_degree": 16,
+              "factor_degree_multiset": {
+                "2": 8
+              },
+              "n": 1,
+              "sum_squares_is_d_power_n": true,
+              "total_degree": 16
+            },
+            {
+              "block_size_counter": {
+                "4": 16
+              },
+              "degree_set": [
+                4
+              ],
+              "expected_degree": 256,
+              "factor_degree_multiset": {
+                "4": 64
+              },
+              "n": 2,
+              "sum_squares_is_d_power_n": true,
+              "total_degree": 256
+            },
+            {
+              "block_size_counter": {
+                "8": 64
+              },
+              "degree_set": [
+                8
+              ],
+              "expected_degree": 4096,
+              "factor_degree_multiset": {
+                "8": 512
+              },
+              "n": 3,
+              "sum_squares_is_d_power_n": true,
+              "total_degree": 4096
+            }
+          ],
+          "T_F2_4_k2": [
+            {
+              "block_size_counter": {
+                "4": 1
+              },
+              "degree_set": [
+                4
+              ],
+              "expected_degree": 16,
+              "factor_degree_multiset": {
+                "4": 4
+              },
+              "n": 1,
+              "sum_squares_is_d_power_n": true,
+              "total_degree": 16
+            },
+            {
+              "block_size_counter": {
+                "16": 1
+              },
+              "degree_set": [
+                16
+              ],
+              "expected_degree": 256,
+              "factor_degree_multiset": {
+                "16": 16
+              },
+              "n": 2,
+              "sum_squares_is_d_power_n": true,
+              "total_degree": 256
+            },
+            {
+              "block_size_counter": {
+                "64": 1
+              },
+              "degree_set": [
+                64
+              ],
+              "expected_degree": 4096,
+              "factor_degree_multiset": {
+                "64": 64
+              },
+              "n": 3,
+              "sum_squares_is_d_power_n": true,
+              "total_degree": 4096
+            }
+          ],
+          "T_F2_4_trivial": [
+            {
+              "block_size_counter": {
+                "1": 16
+              },
+              "degree_set": [
+                1
+              ],
+              "expected_degree": 16,
+              "factor_degree_multiset": {
+                "1": 16
+              },
+              "n": 1,
+              "sum_squares_is_d_power_n": true,
+              "total_degree": 16
+            },
+            {
+              "block_size_counter": {
+                "1": 256
+              },
+              "degree_set": [
+                1
+              ],
+              "expected_degree": 256,
+              "factor_degree_multiset": {
+                "1": 256
+              },
+              "n": 2,
+              "sum_squares_is_d_power_n": true,
+              "total_degree": 256
+            },
+            {
+              "block_size_counter": {
+                "1": 4096
+              },
+              "degree_set": [
+                1
+              ],
+              "expected_degree": 4096,
+              "factor_degree_multiset": {
+                "1": 4096
+              },
+              "n": 3,
+              "sum_squares_is_d_power_n": true,
+              "total_degree": 4096
+            }
+          ],
+          "T_Q8_trivial": [
+            {
+              "block_size_counter": {
+                "1": 4,
+                "2": 1
+              },
+              "degree_set": [
+                1,
+                2
+              ],
+              "expected_degree": 8,
+              "factor_degree_multiset": {
+                "1": 4,
+                "2": 2
+              },
+              "n": 1,
+              "sum_squares_is_d_power_n": true,
+              "total_degree": 8
+            },
+            {
+              "block_size_counter": {
+                "1": 16,
+                "2": 8,
+                "4": 1
+              },
+              "degree_set": [
+                1,
+                2,
+                4
+              ],
+              "expected_degree": 64,
+              "factor_degree_multiset": {
+                "1": 16,
+                "2": 16,
+                "4": 4
+              },
+              "n": 2,
+              "sum_squares_is_d_power_n": true,
+              "total_degree": 64
+            },
+            {
+              "block_size_counter": {
+                "1": 64,
+                "2": 48,
+                "4": 12,
+                "8": 1
+              },
+              "degree_set": [
+                1,
+                2,
+                4,
+                8
+              ],
+              "expected_degree": 512,
+              "factor_degree_multiset": {
+                "1": 64,
+                "2": 96,
+                "4": 48,
+                "8": 8
+              },
+              "n": 3,
+              "sum_squares_is_d_power_n": true,
+              "total_degree": 512
+            }
+          ],
+          "T_Z3_2_nondeg": [
+            {
+              "block_size_counter": {
+                "3": 1
+              },
+              "degree_set": [
+                3
+              ],
+              "expected_degree": 9,
+              "factor_degree_multiset": {
+                "3": 3
+              },
+              "n": 1,
+              "sum_squares_is_d_power_n": true,
+              "total_degree": 9
+            },
+            {
+              "block_size_counter": {
+                "9": 1
+              },
+              "degree_set": [
+                9
+              ],
+              "expected_degree": 81,
+              "factor_degree_multiset": {
+                "9": 9
+              },
+              "n": 2,
+              "sum_squares_is_d_power_n": true,
+              "total_degree": 81
+            },
+            {
+              "block_size_counter": {
+                "27": 1
+              },
+              "degree_set": [
+                27
+              ],
+              "expected_degree": 729,
+              "factor_degree_multiset": {
+                "27": 27
+              },
+              "n": 3,
+              "sum_squares_is_d_power_n": true,
+              "total_degree": 729
+            }
+          ],
+          "T_Z3_2_trivial": [
+            {
+              "block_size_counter": {
+                "1": 9
+              },
+              "degree_set": [
+                1
+              ],
+              "expected_degree": 9,
+              "factor_degree_multiset": {
+                "1": 9
+              },
+              "n": 1,
+              "sum_squares_is_d_power_n": true,
+              "total_degree": 9
+            },
+            {
+              "block_size_counter": {
+                "1": 81
+              },
+              "degree_set": [
+                1
+              ],
+              "expected_degree": 81,
+              "factor_degree_multiset": {
+                "1": 81
+              },
+              "n": 2,
+              "sum_squares_is_d_power_n": true,
+              "total_degree": 81
+            },
+            {
+              "block_size_counter": {
+                "1": 729
+              },
+              "degree_set": [
+                1
+              ],
+              "expected_degree": 729,
+              "factor_degree_multiset": {
+                "1": 729
+              },
+              "n": 3,
+              "sum_squares_is_d_power_n": true,
+              "total_degree": 729
+            }
+          ]
+        },
+        "pt_power_multiplicativity": {
+          "multiplicativity_holds": true,
+          "pt_F2_2_pauli": 16,
+          "pt_F2_2_trivial": 4,
+          "pt_F2_4_k2_formula": 256,
+          "pt_F2_4_trivial_formula": 16
+        }
+      }
+    },
+    "C06": {
+      "name": "gl_invariants_non_group",
+      "result": {
+        "all_n_separated_pairs": 11,
+        "m0_m1_separated_n1": true,
+        "note": "13 of 15 matched pairs separated at n=1 (single-copy restriction-incomparable): 11 group pairs + OA_+/- + m0/m1; 2 group pairs unseparated (C_4 vs F_2^2 trivial; D_4 vs Q_8); all-n separation proved for 11 group pairs only",
+        "oa_invariant_R": {
+          "OA_minus": {
+            "I": "48",
+            "R_01": "-1/5308416",
+            "det_01": "-1"
+          },
+          "OA_plus": {
+            "I": "96",
+            "R_01": "1/84934656",
+            "det_01": "1"
+          }
+        },
+        "oa_separated_n1": true,
+        "pt_ledger": {
+          "abelian_formula_checks": [
+            {
+              "agree": true,
+              "direct": 4,
+              "formula": 4,
+              "key": "T_C4_trivial"
+            },
+            {
+              "agree": true,
+              "direct": 4,
+              "formula": 4,
+              "key": "T_F2_2_trivial"
+            },
+            {
+              "agree": true,
+              "direct": 16,
+              "formula": 16,
+              "key": "T_F2_2_pauli"
+            },
+            {
+              "agree": true,
+              "direct": 8,
+              "formula": 8,
+              "key": "T_F2_3_trivial"
+            },
+            {
+              "agree": true,
+              "direct": 32,
+              "formula": 32,
+              "key": "T_F2_3_k1"
+            }
+          ],
+          "all_formula_checks_agree": true
+        },
+        "pt_ranks": {
+          "OA_minus": 16,
+          "OA_plus": 16,
+          "T_C4_trivial": 4,
+          "T_D4_trivial": 20,
+          "T_F2_2_pauli": 16,
+          "T_F2_2_trivial": 4,
+          "T_F2_3_k1": 32,
+          "T_F2_3_trivial": 8,
+          "T_F2_4_k1": 64,
+          "T_F2_4_k2": 256,
+          "T_F2_4_trivial": 16,
+          "T_Q8_trivial": 20,
+          "T_Z3_2_nondeg": 81,
+          "T_Z3_2_trivial": 9,
+          "m0": 14,
+          "m1": 12
+        },
+        "r_invariant_covariance": {
+          "all_covariance_ok": true,
+          "certificates": [
+            {
+              "I0": "48",
+              "I1": "192",
+              "I_scales_by_chi": true,
+              "R_invariant": true,
+              "chi": 4,
+              "det0": "-1",
+              "det1": "-256",
+              "det_scales_by_chi4": true,
+              "key": "OA_minus"
+            },
+            {
+              "I0": "192",
+              "I1": "768",
+              "I_scales_by_chi": true,
+              "R_invariant": true,
+              "chi": 4,
+              "det0": "0",
+              "det1": "0",
+              "det_scales_by_chi4": true,
+              "key": "T_F2_2_trivial"
+            }
+          ],
+          "phi_chi": 4
+        },
+        "single_copy_separated_pairs": 13,
+        "single_copy_unseparated_pairs": 2,
+        "slice_table": {
+          "OA_minus": {
+            "3": {
+              "common_kernel_dim_Wperp": 4,
+              "dim_W": 16,
+              "dim_Wperp": 0,
+              "maxrank_W": 4,
+              "maxrank_W_cert": "witness_reaches_full_rank_d",
+              "maxrank_Wperp": 0,
+              "maxrank_Wperp_cert": "zero"
+            },
+            "5": {
+              "common_kernel_dim_Wperp": 4,
+              "dim_W": 16,
+              "dim_Wperp": 0,
+              "maxrank_W": 4,
+              "maxrank_W_cert": "witness_reaches_full_rank_d",
+              "maxrank_Wperp": 0,
+              "maxrank_Wperp_cert": "zero"
+            },
+            "9": {
+              "common_kernel_dim_Wperp": 4,
+              "dim_W": 16,
+              "dim_Wperp": 0,
+              "maxrank_W": 4,
+              "maxrank_W_cert": "witness_reaches_full_rank_d",
+              "maxrank_Wperp": 0,
+              "maxrank_Wperp_cert": "zero"
+            }
+          },
+          "OA_plus": {
+            "3": {
+              "common_kernel_dim_Wperp": 4,
+              "dim_W": 16,
+              "dim_Wperp": 0,
+              "maxrank_W": 4,
+              "maxrank_W_cert": "witness_reaches_full_rank_d",
+              "maxrank_Wperp": 0,
+              "maxrank_Wperp_cert": "zero"
+            },
+            "5": {
+              "common_kernel_dim_Wperp": 4,
+              "dim_W": 16,
+              "dim_Wperp": 0,
+              "maxrank_W": 4,
+              "maxrank_W_cert": "witness_reaches_full_rank_d",
+              "maxrank_Wperp": 0,
+              "maxrank_Wperp_cert": "zero"
+            },
+            "9": {
+              "common_kernel_dim_Wperp": 4,
+              "dim_W": 16,
+              "dim_Wperp": 0,
+              "maxrank_W": 4,
+              "maxrank_W_cert": "witness_reaches_full_rank_d",
+              "maxrank_Wperp": 0,
+              "maxrank_Wperp_cert": "zero"
+            }
+          },
+          "m0": {
+            "3": {
+              "common_kernel_dim_Wperp": 0,
+              "dim_W": 12,
+              "dim_Wperp": 4,
+              "maxrank_W": 4,
+              "maxrank_W_cert": "witness_reaches_full_rank_d",
+              "maxrank_Wperp": 4,
+              "maxrank_Wperp_cert": "witness_reaches_full_rank_d"
+            },
+            "5": {
+              "common_kernel_dim_Wperp": 1,
+              "dim_W": 12,
+              "dim_Wperp": 4,
+              "maxrank_W": 4,
+              "maxrank_W_cert": "witness_reaches_full_rank_d",
+              "maxrank_Wperp": 3,
+              "maxrank_Wperp_cert": "common_kernel_dim_1"
+            },
+            "9": {
+              "common_kernel_dim_Wperp": 1,
+              "dim_W": 12,
+              "dim_Wperp": 4,
+              "maxrank_W": 4,
+              "maxrank_W_cert": "witness_reaches_full_rank_d",
+              "maxrank_Wperp": 3,
+              "maxrank_Wperp_cert": "common_kernel_dim_1"
+            }
+          },
+          "m1": {
+            "3": {
+              "common_kernel_dim_Wperp": 0,
+              "dim_W": 12,
+              "dim_Wperp": 4,
+              "maxrank_W": 4,
+              "maxrank_W_cert": "witness_reaches_full_rank_d",
+              "maxrank_Wperp": 4,
+              "maxrank_Wperp_cert": "witness_reaches_full_rank_d"
+            },
+            "5": {
+              "common_kernel_dim_Wperp": 1,
+              "dim_W": 12,
+              "dim_Wperp": 4,
+              "maxrank_W": 4,
+              "maxrank_W_cert": "witness_reaches_full_rank_d",
+              "maxrank_Wperp": 3,
+              "maxrank_Wperp_cert": "common_kernel_dim_1"
+            },
+            "9": {
+              "common_kernel_dim_Wperp": 2,
+              "dim_W": 12,
+              "dim_Wperp": 4,
+              "maxrank_W": 4,
+              "maxrank_W_cert": "witness_reaches_full_rank_d",
+              "maxrank_Wperp": 2,
+              "maxrank_Wperp_cert": "common_kernel_dim_2"
+            }
+          }
+        }
+      }
+    },
+    "C07": {
+      "name": "rigidity_and_refutations",
+      "result": {
+        "balanced_rigidity_counterexample_GHZ3": {
+          "GHZ_3_balanced": true,
+          "balanced_rigidity_lemma_refuted": true,
+          "fixed_by_nonunitary_local_maps": true,
+          "local_map_determinants": [
+            "2",
+            "1/2",
+            "1"
+          ]
+        },
+        "full_rank_singleton_rigidity": {
+          "proof": "view the i-flattening of T as full-row-rank d x d^3 matrix M_T with right inverse R; M_S = A_i M_T C implies d = rank(M_S) <= rank(A_i M_T) = rank(A_i) <= d",
+          "statement": "if S,T are same-format 4-party tensors with singleton flattening ranks equal d and S=(A_0 x ... x A_3)T, then every A_i is invertible",
+          "verified_all_concise": true
+        },
+        "pt_filter_non_gl_invariance": {
+          "base_pt_rank": 4,
+          "filter": [
+            1,
+            1,
+            2,
+            1
+          ],
+          "filtered_pt_rank": 16,
+          "pt_rank_changed": true
+        },
+        "refuted_lemma_not_used": true
+      }
+    },
+    "C08": {
+      "name": "degeneration_obstructions",
+      "result": {
+        "invariants": {
+          "OA_minus": {
+            "e": 1,
+            "m": 1,
+            "reducible": false,
+            "total_factor_count": 1
+          },
+          "OA_plus": {
+            "e": 1,
+            "m": 1,
+            "reducible": false,
+            "total_factor_count": 1
+          },
+          "T_C4_trivial": {
+            "e": 1,
+            "m": 1,
+            "reducible": true,
+            "total_factor_count": 4
+          },
+          "T_D4_trivial": {
+            "e": 1,
+            "m": 2,
+            "reducible": true,
+            "total_factor_count": 6
+          },
+          "T_F2_2_pauli": {
+            "e": 2,
+            "m": 2,
+            "reducible": true,
+            "total_factor_count": 2
+          },
+          "T_F2_2_trivial": {
+            "e": 1,
+            "m": 1,
+            "reducible": true,
+            "total_factor_count": 4
+          },
+          "T_F2_3_k1": {
+            "e": 2,
+            "m": 2,
+            "reducible": true,
+            "total_factor_count": 4
+          },
+          "T_F2_3_trivial": {
+            "e": 1,
+            "m": 1,
+            "reducible": true,
+            "total_factor_count": 8
+          },
+          "T_F2_4_k1": {
+            "e": 2,
+            "m": 2,
+            "reducible": true,
+            "total_factor_count": 8
+          },
+          "T_F2_4_k2": {
+            "e": 4,
+            "m": 4,
+            "reducible": true,
+            "total_factor_count": 4
+          },
+          "T_F2_4_trivial": {
+            "e": 1,
+            "m": 1,
+            "reducible": true,
+            "total_factor_count": 16
+          },
+          "T_Q8_trivial": {
+            "e": 1,
+            "m": 2,
+            "reducible": true,
+            "total_factor_count": 6
+          },
+          "T_Z3_2_nondeg": {
+            "e": 3,
+            "m": 3,
+            "reducible": true,
+            "total_factor_count": 3
+          },
+          "T_Z3_2_trivial": {
+            "e": 1,
+            "m": 1,
+            "reducible": true,
+            "total_factor_count": 9
+          }
+        },
+        "n_d4_4party_obstructed": 8,
+        "n_group_only_obstructed": 11,
+        "n_obstructed": 17,
+        "note": "all 11 committed sibling directed obstructions among the 12 group records are reproduced; the 6 additional d=4 obstructions into OA_+/OA_- use irreducibility of det_4. Unobstructed directions are not asserted realizable.",
+        "obstructed": [
+          {
+            "reasons": [
+              "irreducible_target_reducible_source"
+            ],
+            "source": "T_C4_trivial",
+            "target": "OA_plus"
+          },
+          {
+            "reasons": [
+              "irreducible_target_reducible_source"
+            ],
+            "source": "T_C4_trivial",
+            "target": "OA_minus"
+          },
+          {
+            "reasons": [
+              "irreducible_target_reducible_source"
+            ],
+            "source": "T_F2_2_trivial",
+            "target": "OA_plus"
+          },
+          {
+            "reasons": [
+              "irreducible_target_reducible_source"
+            ],
+            "source": "T_F2_2_trivial",
+            "target": "OA_minus"
+          },
+          {
+            "reasons": [
+              "perfect_power_exponent_2_to_1",
+              "max_multiplicity_2_to_1"
+            ],
+            "source": "T_F2_2_pauli",
+            "target": "T_C4_trivial"
+          },
+          {
+            "reasons": [
+              "perfect_power_exponent_2_to_1",
+              "max_multiplicity_2_to_1"
+            ],
+            "source": "T_F2_2_pauli",
+            "target": "T_F2_2_trivial"
+          },
+          {
+            "reasons": [
+              "perfect_power_exponent_2_to_1",
+              "max_multiplicity_2_to_1",
+              "irreducible_target_reducible_source"
+            ],
+            "source": "T_F2_2_pauli",
+            "target": "OA_plus"
+          },
+          {
+            "reasons": [
+              "perfect_power_exponent_2_to_1",
+              "max_multiplicity_2_to_1",
+              "irreducible_target_reducible_source"
+            ],
+            "source": "T_F2_2_pauli",
+            "target": "OA_minus"
+          },
+          {
+            "reasons": [
+              "perfect_power_exponent_2_to_1",
+              "max_multiplicity_2_to_1"
+            ],
+            "source": "T_F2_3_k1",
+            "target": "T_F2_3_trivial"
+          },
+          {
+            "reasons": [
+              "perfect_power_exponent_2_to_1"
+            ],
+            "source": "T_F2_3_k1",
+            "target": "T_D4_trivial"
+          },
+          {
+            "reasons": [
+              "perfect_power_exponent_2_to_1"
+            ],
+            "source": "T_F2_3_k1",
+            "target": "T_Q8_trivial"
+          },
+          {
+            "reasons": [
+              "max_multiplicity_2_to_1"
+            ],
+            "source": "T_D4_trivial",
+            "target": "T_F2_3_trivial"
+          },
+          {
+            "reasons": [
+              "max_multiplicity_2_to_1"
+            ],
+            "source": "T_Q8_trivial",
+            "target": "T_F2_3_trivial"
+          },
+          {
+            "reasons": [
+              "perfect_power_exponent_2_to_1",
+              "max_multiplicity_2_to_1"
+            ],
+            "source": "T_F2_4_k1",
+            "target": "T_F2_4_trivial"
+          },
+          {
+            "reasons": [
+              "perfect_power_exponent_4_to_1",
+              "max_multiplicity_4_to_1"
+            ],
+            "source": "T_F2_4_k2",
+            "target": "T_F2_4_trivial"
+          },
+          {
+            "reasons": [
+              "perfect_power_exponent_4_to_2",
+              "max_multiplicity_4_to_2"
+            ],
+            "source": "T_F2_4_k2",
+            "target": "T_F2_4_k1"
+          },
+          {
+            "reasons": [
+              "perfect_power_exponent_3_to_1",
+              "max_multiplicity_3_to_1"
+            ],
+            "source": "T_Z3_2_nondeg",
+            "target": "T_Z3_2_trivial"
+          }
+        ],
+        "obstruction_rules": [
+          "perfect-power exponent e cannot decrease in a limit (set of e-th powers is closed)",
+          "maximal irreducible-factor multiplicity m cannot decrease in a limit (non-squarefree/multiplicity strata are closed)",
+          "reducible homogeneous forms form a closed set (multiplication map on projective spaces is projective, hence closed), so an irreducible target forces an irreducible source"
+        ],
+        "unobstructed_count": 23
+      }
+    },
+    "C09": {
+      "name": "asymptotic_subrank_bounds",
+      "result": {
+        "all_group_checks_ok": true,
+        "contractions": {
+          "T_C4_trivial": {
+            "contraction_equals_algebra_padded": true,
+            "d": 4,
+            "key": "T_C4_trivial"
+          },
+          "T_D4_trivial": {
+            "contraction_equals_algebra_padded": true,
+            "d": 8,
+            "key": "T_D4_trivial"
+          },
+          "T_F2_2_pauli": {
+            "contraction_equals_algebra_padded": true,
+            "d": 4,
+            "key": "T_F2_2_pauli"
+          },
+          "T_F2_2_trivial": {
+            "contraction_equals_algebra_padded": true,
+            "d": 4,
+            "key": "T_F2_2_trivial"
+          },
+          "T_F2_3_k1": {
+            "contraction_equals_algebra_padded": true,
+            "d": 8,
+            "key": "T_F2_3_k1"
+          },
+          "T_F2_3_trivial": {
+            "contraction_equals_algebra_padded": true,
+            "d": 8,
+            "key": "T_F2_3_trivial"
+          },
+          "T_F2_4_k1": {
+            "contraction_equals_algebra_padded": true,
+            "d": 16,
+            "key": "T_F2_4_k1"
+          },
+          "T_F2_4_k2": {
+            "contraction_equals_algebra_padded": true,
+            "d": 16,
+            "key": "T_F2_4_k2"
+          },
+          "T_F2_4_trivial": {
+            "contraction_equals_algebra_padded": true,
+            "d": 16,
+            "key": "T_F2_4_trivial"
+          },
+          "T_Q8_trivial": {
+            "contraction_equals_algebra_padded": true,
+            "d": 8,
+            "key": "T_Q8_trivial"
+          },
+          "T_Z3_2_nondeg": {
+            "contraction_equals_algebra_padded": true,
+            "d": 9,
+            "key": "T_Z3_2_nondeg"
+          },
+          "T_Z3_2_trivial": {
+            "contraction_equals_algebra_padded": true,
+            "d": 9,
+            "key": "T_Z3_2_trivial"
+          }
+        },
+        "gauge_upper": {
+          "T_C4_trivial": {
+            "active_subspace_dims": [
+              4,
+              4,
+              4,
+              4
+            ],
+            "all_equal_d": true,
+            "d": 4,
+            "gauge_value": 4,
+            "key": "T_C4_trivial"
+          },
+          "T_D4_trivial": {
+            "active_subspace_dims": [
+              8,
+              8,
+              8,
+              8
+            ],
+            "all_equal_d": true,
+            "d": 8,
+            "gauge_value": 8,
+            "key": "T_D4_trivial"
+          },
+          "T_F2_2_pauli": {
+            "active_subspace_dims": [
+              4,
+              4,
+              4,
+              4
+            ],
+            "all_equal_d": true,
+            "d": 4,
+            "gauge_value": 4,
+            "key": "T_F2_2_pauli"
+          },
+          "T_F2_2_trivial": {
+            "active_subspace_dims": [
+              4,
+              4,
+              4,
+              4
+            ],
+            "all_equal_d": true,
+            "d": 4,
+            "gauge_value": 4,
+            "key": "T_F2_2_trivial"
+          },
+          "T_F2_3_k1": {
+            "active_subspace_dims": [
+              8,
+              8,
+              8,
+              8
+            ],
+            "all_equal_d": true,
+            "d": 8,
+            "gauge_value": 8,
+            "key": "T_F2_3_k1"
+          },
+          "T_F2_3_trivial": {
+            "active_subspace_dims": [
+              8,
+              8,
+              8,
+              8
+            ],
+            "all_equal_d": true,
+            "d": 8,
+            "gauge_value": 8,
+            "key": "T_F2_3_trivial"
+          },
+          "T_F2_4_k1": {
+            "active_subspace_dims": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "all_equal_d": true,
+            "d": 16,
+            "gauge_value": 16,
+            "key": "T_F2_4_k1"
+          },
+          "T_F2_4_k2": {
+            "active_subspace_dims": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "all_equal_d": true,
+            "d": 16,
+            "gauge_value": 16,
+            "key": "T_F2_4_k2"
+          },
+          "T_F2_4_trivial": {
+            "active_subspace_dims": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "all_equal_d": true,
+            "d": 16,
+            "gauge_value": 16,
+            "key": "T_F2_4_trivial"
+          },
+          "T_Q8_trivial": {
+            "active_subspace_dims": [
+              8,
+              8,
+              8,
+              8
+            ],
+            "all_equal_d": true,
+            "d": 8,
+            "gauge_value": 8,
+            "key": "T_Q8_trivial"
+          },
+          "T_Z3_2_nondeg": {
+            "active_subspace_dims": [
+              9,
+              9,
+              9,
+              9
+            ],
+            "all_equal_d": true,
+            "d": 9,
+            "gauge_value": 9,
+            "key": "T_Z3_2_nondeg"
+          },
+          "T_Z3_2_trivial": {
+            "active_subspace_dims": [
+              9,
+              9,
+              9,
+              9
+            ],
+            "all_equal_d": true,
+            "d": 9,
+            "gauge_value": 9,
+            "key": "T_Z3_2_trivial"
+          }
+        },
+        "oa_reports": {
+          "OA_minus_contraction_associative": false,
+          "OA_minus_contraction_normalised_cocycle": false,
+          "OA_minus_contraction_size": 16,
+          "OA_minus_gauge_upper_bound": 4,
+          "OA_minus_padded_contraction_last_party_flattening_rank": 1,
+          "OA_plus_Q_tilde_lower_bound_status": "open; padded contraction gives order-4 subrank 1 only (cited sibling interval [3,4] is context, not recomputed here)",
+          "OA_plus_Q_tilde_upper_bound_gauge": 4,
+          "OA_plus_contracts_to_A_F2_2_trivial": true,
+          "OA_plus_padded_contraction_last_party_flattening_rank": 1,
+          "OA_plus_padded_contraction_order4_subrank": 1,
+          "m0_contraction_normalised_cocycle": false,
+          "m0_contraction_size": 16,
+          "m0_gauge_upper_bound": 4,
+          "m0_padded_contraction_last_party_flattening_rank": 1,
+          "m1_contraction_normalised_cocycle": false,
+          "m1_contraction_size": 16,
+          "m1_gauge_upper_bound": 4,
+          "m1_padded_contraction_last_party_flattening_rank": 1
+        },
+        "rank_support": {
+          "T_C4_trivial": {
+            "R_tilde": 16,
+            "crossing_eq_d2": true,
+            "crossing_rank": 16,
+            "d": 4,
+            "key": "T_C4_trivial",
+            "support": 16,
+            "support_eq_d2": true
+          },
+          "T_D4_trivial": {
+            "R_tilde": 64,
+            "crossing_eq_d2": true,
+            "crossing_rank": 64,
+            "d": 8,
+            "key": "T_D4_trivial",
+            "support": 64,
+            "support_eq_d2": true
+          },
+          "T_F2_2_pauli": {
+            "R_tilde": 16,
+            "crossing_eq_d2": true,
+            "crossing_rank": 16,
+            "d": 4,
+            "key": "T_F2_2_pauli",
+            "support": 16,
+            "support_eq_d2": true
+          },
+          "T_F2_2_trivial": {
+            "R_tilde": 16,
+            "crossing_eq_d2": true,
+            "crossing_rank": 16,
+            "d": 4,
+            "key": "T_F2_2_trivial",
+            "support": 16,
+            "support_eq_d2": true
+          },
+          "T_F2_3_k1": {
+            "R_tilde": 64,
+            "crossing_eq_d2": true,
+            "crossing_rank": 64,
+            "d": 8,
+            "key": "T_F2_3_k1",
+            "support": 64,
+            "support_eq_d2": true
+          },
+          "T_F2_3_trivial": {
+            "R_tilde": 64,
+            "crossing_eq_d2": true,
+            "crossing_rank": 64,
+            "d": 8,
+            "key": "T_F2_3_trivial",
+            "support": 64,
+            "support_eq_d2": true
+          },
+          "T_F2_4_k1": {
+            "R_tilde": 256,
+            "crossing_eq_d2": true,
+            "crossing_rank": 256,
+            "d": 16,
+            "key": "T_F2_4_k1",
+            "support": 256,
+            "support_eq_d2": true
+          },
+          "T_F2_4_k2": {
+            "R_tilde": 256,
+            "crossing_eq_d2": true,
+            "crossing_rank": 256,
+            "d": 16,
+            "key": "T_F2_4_k2",
+            "support": 256,
+            "support_eq_d2": true
+          },
+          "T_F2_4_trivial": {
+            "R_tilde": 256,
+            "crossing_eq_d2": true,
+            "crossing_rank": 256,
+            "d": 16,
+            "key": "T_F2_4_trivial",
+            "support": 256,
+            "support_eq_d2": true
+          },
+          "T_Q8_trivial": {
+            "R_tilde": 64,
+            "crossing_eq_d2": true,
+            "crossing_rank": 64,
+            "d": 8,
+            "key": "T_Q8_trivial",
+            "support": 64,
+            "support_eq_d2": true
+          },
+          "T_Z3_2_nondeg": {
+            "R_tilde": 81,
+            "crossing_eq_d2": true,
+            "crossing_rank": 81,
+            "d": 9,
+            "key": "T_Z3_2_nondeg",
+            "support": 81,
+            "support_eq_d2": true
+          },
+          "T_Z3_2_trivial": {
+            "R_tilde": 81,
+            "crossing_eq_d2": true,
+            "crossing_rank": 81,
+            "d": 9,
+            "key": "T_Z3_2_trivial",
+            "support": 81,
+            "support_eq_d2": true
+          }
+        },
+        "subrank_bounds": {
+          "T_C4_trivial": {
+            "Q_tilde_exact_status": "open in [1, d]",
+            "Q_tilde_upper_bound_gauge": 4,
+            "R_tilde_exact": 16,
+            "asympt_le_diag_open": true,
+            "crossing_rank": 16,
+            "d": 4,
+            "diag_tensor_R_tilde": 4,
+            "key": "T_C4_trivial",
+            "not_asympt_le_diag": true,
+            "padded_contraction_gives_Q_lower_bound": false,
+            "padded_contraction_last_party_flattening_rank": 1,
+            "padded_contraction_order4_subrank": 1,
+            "padded_contraction_origin_nonzero": true,
+            "singleton_flattening_ranks": [
+              4,
+              4,
+              4,
+              4
+            ],
+            "support": 16
+          },
+          "T_D4_trivial": {
+            "Q_tilde_exact_status": "open in [1, d]",
+            "Q_tilde_upper_bound_gauge": 8,
+            "R_tilde_exact": 64,
+            "asympt_le_diag_open": true,
+            "crossing_rank": 64,
+            "d": 8,
+            "diag_tensor_R_tilde": 8,
+            "key": "T_D4_trivial",
+            "not_asympt_le_diag": true,
+            "padded_contraction_gives_Q_lower_bound": false,
+            "padded_contraction_last_party_flattening_rank": 1,
+            "padded_contraction_order4_subrank": 1,
+            "padded_contraction_origin_nonzero": true,
+            "singleton_flattening_ranks": [
+              8,
+              8,
+              8,
+              8
+            ],
+            "support": 64
+          },
+          "T_F2_2_pauli": {
+            "Q_tilde_exact_status": "open in [1, d]",
+            "Q_tilde_upper_bound_gauge": 4,
+            "R_tilde_exact": 16,
+            "asympt_le_diag_open": true,
+            "crossing_rank": 16,
+            "d": 4,
+            "diag_tensor_R_tilde": 4,
+            "key": "T_F2_2_pauli",
+            "not_asympt_le_diag": true,
+            "padded_contraction_gives_Q_lower_bound": false,
+            "padded_contraction_last_party_flattening_rank": 1,
+            "padded_contraction_order4_subrank": 1,
+            "padded_contraction_origin_nonzero": true,
+            "singleton_flattening_ranks": [
+              4,
+              4,
+              4,
+              4
+            ],
+            "support": 16
+          },
+          "T_F2_2_trivial": {
+            "Q_tilde_exact_status": "open in [1, d]",
+            "Q_tilde_upper_bound_gauge": 4,
+            "R_tilde_exact": 16,
+            "asympt_le_diag_open": true,
+            "crossing_rank": 16,
+            "d": 4,
+            "diag_tensor_R_tilde": 4,
+            "key": "T_F2_2_trivial",
+            "not_asympt_le_diag": true,
+            "padded_contraction_gives_Q_lower_bound": false,
+            "padded_contraction_last_party_flattening_rank": 1,
+            "padded_contraction_order4_subrank": 1,
+            "padded_contraction_origin_nonzero": true,
+            "singleton_flattening_ranks": [
+              4,
+              4,
+              4,
+              4
+            ],
+            "support": 16
+          },
+          "T_F2_3_k1": {
+            "Q_tilde_exact_status": "open in [1, d]",
+            "Q_tilde_upper_bound_gauge": 8,
+            "R_tilde_exact": 64,
+            "asympt_le_diag_open": true,
+            "crossing_rank": 64,
+            "d": 8,
+            "diag_tensor_R_tilde": 8,
+            "key": "T_F2_3_k1",
+            "not_asympt_le_diag": true,
+            "padded_contraction_gives_Q_lower_bound": false,
+            "padded_contraction_last_party_flattening_rank": 1,
+            "padded_contraction_order4_subrank": 1,
+            "padded_contraction_origin_nonzero": true,
+            "singleton_flattening_ranks": [
+              8,
+              8,
+              8,
+              8
+            ],
+            "support": 64
+          },
+          "T_F2_3_trivial": {
+            "Q_tilde_exact_status": "open in [1, d]",
+            "Q_tilde_upper_bound_gauge": 8,
+            "R_tilde_exact": 64,
+            "asympt_le_diag_open": true,
+            "crossing_rank": 64,
+            "d": 8,
+            "diag_tensor_R_tilde": 8,
+            "key": "T_F2_3_trivial",
+            "not_asympt_le_diag": true,
+            "padded_contraction_gives_Q_lower_bound": false,
+            "padded_contraction_last_party_flattening_rank": 1,
+            "padded_contraction_order4_subrank": 1,
+            "padded_contraction_origin_nonzero": true,
+            "singleton_flattening_ranks": [
+              8,
+              8,
+              8,
+              8
+            ],
+            "support": 64
+          },
+          "T_F2_4_k1": {
+            "Q_tilde_exact_status": "open in [1, d]",
+            "Q_tilde_upper_bound_gauge": 16,
+            "R_tilde_exact": 256,
+            "asympt_le_diag_open": true,
+            "crossing_rank": 256,
+            "d": 16,
+            "diag_tensor_R_tilde": 16,
+            "key": "T_F2_4_k1",
+            "not_asympt_le_diag": true,
+            "padded_contraction_gives_Q_lower_bound": false,
+            "padded_contraction_last_party_flattening_rank": 1,
+            "padded_contraction_order4_subrank": 1,
+            "padded_contraction_origin_nonzero": true,
+            "singleton_flattening_ranks": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "support": 256
+          },
+          "T_F2_4_k2": {
+            "Q_tilde_exact_status": "open in [1, d]",
+            "Q_tilde_upper_bound_gauge": 16,
+            "R_tilde_exact": 256,
+            "asympt_le_diag_open": true,
+            "crossing_rank": 256,
+            "d": 16,
+            "diag_tensor_R_tilde": 16,
+            "key": "T_F2_4_k2",
+            "not_asympt_le_diag": true,
+            "padded_contraction_gives_Q_lower_bound": false,
+            "padded_contraction_last_party_flattening_rank": 1,
+            "padded_contraction_order4_subrank": 1,
+            "padded_contraction_origin_nonzero": true,
+            "singleton_flattening_ranks": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "support": 256
+          },
+          "T_F2_4_trivial": {
+            "Q_tilde_exact_status": "open in [1, d]",
+            "Q_tilde_upper_bound_gauge": 16,
+            "R_tilde_exact": 256,
+            "asympt_le_diag_open": true,
+            "crossing_rank": 256,
+            "d": 16,
+            "diag_tensor_R_tilde": 16,
+            "key": "T_F2_4_trivial",
+            "not_asympt_le_diag": true,
+            "padded_contraction_gives_Q_lower_bound": false,
+            "padded_contraction_last_party_flattening_rank": 1,
+            "padded_contraction_order4_subrank": 1,
+            "padded_contraction_origin_nonzero": true,
+            "singleton_flattening_ranks": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "support": 256
+          },
+          "T_Q8_trivial": {
+            "Q_tilde_exact_status": "open in [1, d]",
+            "Q_tilde_upper_bound_gauge": 8,
+            "R_tilde_exact": 64,
+            "asympt_le_diag_open": true,
+            "crossing_rank": 64,
+            "d": 8,
+            "diag_tensor_R_tilde": 8,
+            "key": "T_Q8_trivial",
+            "not_asympt_le_diag": true,
+            "padded_contraction_gives_Q_lower_bound": false,
+            "padded_contraction_last_party_flattening_rank": 1,
+            "padded_contraction_order4_subrank": 1,
+            "padded_contraction_origin_nonzero": true,
+            "singleton_flattening_ranks": [
+              8,
+              8,
+              8,
+              8
+            ],
+            "support": 64
+          },
+          "T_Z3_2_nondeg": {
+            "Q_tilde_exact_status": "open in [1, d]",
+            "Q_tilde_upper_bound_gauge": 9,
+            "R_tilde_exact": 81,
+            "asympt_le_diag_open": true,
+            "crossing_rank": 81,
+            "d": 9,
+            "diag_tensor_R_tilde": 9,
+            "key": "T_Z3_2_nondeg",
+            "not_asympt_le_diag": true,
+            "padded_contraction_gives_Q_lower_bound": false,
+            "padded_contraction_last_party_flattening_rank": 1,
+            "padded_contraction_order4_subrank": 1,
+            "padded_contraction_origin_nonzero": true,
+            "singleton_flattening_ranks": [
+              9,
+              9,
+              9,
+              9
+            ],
+            "support": 81
+          },
+          "T_Z3_2_trivial": {
+            "Q_tilde_exact_status": "open in [1, d]",
+            "Q_tilde_upper_bound_gauge": 9,
+            "R_tilde_exact": 81,
+            "asympt_le_diag_open": true,
+            "crossing_rank": 81,
+            "d": 9,
+            "diag_tensor_R_tilde": 9,
+            "key": "T_Z3_2_trivial",
+            "not_asympt_le_diag": true,
+            "padded_contraction_gives_Q_lower_bound": false,
+            "padded_contraction_last_party_flattening_rank": 1,
+            "padded_contraction_order4_subrank": 1,
+            "padded_contraction_origin_nonzero": true,
+            "singleton_flattening_ranks": [
+              9,
+              9,
+              9,
+              9
+            ],
+            "support": 81
+          }
+        },
+        "theorem": {
+          "OA_plus": "contraction to A_{F_2^2,trivial} padded is exact, but the padded tensor has order-4 subrank 1, so Q~(OA_+) is open in [1,4] (gauge upper 4; cited sibling interval [3,4] is context only)",
+          "Q_tilde_exact": "Q~(T_{G,alpha}) remains open in [1,d]; the padded contraction A'=A_{G,alpha} (x) e_0 is a restriction of T but has a 1-dimensional 4th party so its order-4 <s>_4 subrank is 1 and it gives NO lower bound on Q~(T). The 3-party algebra bound Q~(A_{G,alpha})=d (sum_i m_i^2=d, R18ALAS/Strassen/quantum functionals) does NOT transfer to order-4 Q~.",
+          "Q_tilde_upper": "Q~(T) <= d via the singleton gauge points zeta^(i)(T)=dim V_i(T)=d (CVZ Example 1.4) and CVZ Proposition 1.6 (equivalently singleton flattening rank d)",
+          "R_tilde": "R~(T_{G,alpha}) = d^2 exactly: support size and crossing {0,2}|{1,3} flattening rank both equal d^2 for all 12 records and every tensor power T^{x n}=T_{G^n,...} (support/crossing rank d^{2n})",
+          "asymptotic_vs_diag": "T_{G,alpha} is NOT asymptotically restrictable to the 4-party diagonal <d>_4 because R~(T)=d^2 > d=R~(<d>_4); the reverse <d>_4 <=_asympt T is open (it would require Q~(T)=d)"
+        },
+        "wedderburn_ingredients": {
+          "T_C4_trivial": {
+            "block_sizes": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "d": 4,
+            "ingredient_holds": true,
+            "key": "T_C4_trivial",
+            "sum_squares": 4
+          },
+          "T_D4_trivial": {
+            "block_sizes": [
+              1,
+              1,
+              1,
+              1,
+              2
+            ],
+            "d": 8,
+            "ingredient_holds": true,
+            "key": "T_D4_trivial",
+            "sum_squares": 8
+          },
+          "T_F2_2_pauli": {
+            "block_sizes": [
+              2
+            ],
+            "d": 4,
+            "ingredient_holds": true,
+            "key": "T_F2_2_pauli",
+            "sum_squares": 4
+          },
+          "T_F2_2_trivial": {
+            "block_sizes": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "d": 4,
+            "ingredient_holds": true,
+            "key": "T_F2_2_trivial",
+            "sum_squares": 4
+          },
+          "T_F2_3_k1": {
+            "block_sizes": [
+              2,
+              2
+            ],
+            "d": 8,
+            "ingredient_holds": true,
+            "key": "T_F2_3_k1",
+            "sum_squares": 8
+          },
+          "T_F2_3_trivial": {
+            "block_sizes": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "d": 8,
+            "ingredient_holds": true,
+            "key": "T_F2_3_trivial",
+            "sum_squares": 8
+          },
+          "T_F2_4_k1": {
+            "block_sizes": [
+              2,
+              2,
+              2,
+              2
+            ],
+            "d": 16,
+            "ingredient_holds": true,
+            "key": "T_F2_4_k1",
+            "sum_squares": 16
+          },
+          "T_F2_4_k2": {
+            "block_sizes": [
+              4
+            ],
+            "d": 16,
+            "ingredient_holds": true,
+            "key": "T_F2_4_k2",
+            "sum_squares": 16
+          },
+          "T_F2_4_trivial": {
+            "block_sizes": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "d": 16,
+            "ingredient_holds": true,
+            "key": "T_F2_4_trivial",
+            "sum_squares": 16
+          },
+          "T_Q8_trivial": {
+            "block_sizes": [
+              1,
+              1,
+              1,
+              1,
+              2
+            ],
+            "d": 8,
+            "ingredient_holds": true,
+            "key": "T_Q8_trivial",
+            "sum_squares": 8
+          },
+          "T_Z3_2_nondeg": {
+            "block_sizes": [
+              3
+            ],
+            "d": 9,
+            "ingredient_holds": true,
+            "key": "T_Z3_2_nondeg",
+            "sum_squares": 9
+          },
+          "T_Z3_2_trivial": {
+            "block_sizes": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "d": 9,
+            "ingredient_holds": true,
+            "key": "T_Z3_2_trivial",
+            "sum_squares": 9
+          }
+        }
+      }
+    },
+    "C10": {
+      "name": "class_k_blindness",
+      "result": {
+        "all_class_k_equal": true,
+        "class_k_table": {
+          "all_equal": true,
+          "comparisons": [
+            {
+              "class_k_equal": true,
+              "pair": [
+                "T_C4_trivial",
+                "T_F2_2_trivial"
+              ]
+            },
+            {
+              "class_k_equal": true,
+              "pair": [
+                "T_C4_trivial",
+                "T_F2_2_pauli"
+              ]
+            },
+            {
+              "class_k_equal": true,
+              "pair": [
+                "T_F2_2_trivial",
+                "T_F2_2_pauli"
+              ]
+            },
+            {
+              "class_k_equal": true,
+              "pair": [
+                "T_F2_3_trivial",
+                "T_F2_3_k1"
+              ]
+            },
+            {
+              "class_k_equal": true,
+              "pair": [
+                "T_F2_3_trivial",
+                "T_D4_trivial"
+              ]
+            },
+            {
+              "class_k_equal": true,
+              "pair": [
+                "T_F2_3_trivial",
+                "T_Q8_trivial"
+              ]
+            },
+            {
+              "class_k_equal": true,
+              "pair": [
+                "T_F2_3_k1",
+                "T_D4_trivial"
+              ]
+            },
+            {
+              "class_k_equal": true,
+              "pair": [
+                "T_F2_3_k1",
+                "T_Q8_trivial"
+              ]
+            },
+            {
+              "class_k_equal": true,
+              "pair": [
+                "T_D4_trivial",
+                "T_Q8_trivial"
+              ]
+            },
+            {
+              "class_k_equal": true,
+              "pair": [
+                "T_Z3_2_trivial",
+                "T_Z3_2_nondeg"
+              ]
+            },
+            {
+              "class_k_equal": true,
+              "pair": [
+                "T_F2_4_trivial",
+                "T_F2_4_k1"
+              ]
+            },
+            {
+              "class_k_equal": true,
+              "pair": [
+                "T_F2_4_trivial",
+                "T_F2_4_k2"
+              ]
+            },
+            {
+              "class_k_equal": true,
+              "pair": [
+                "T_F2_4_k1",
+                "T_F2_4_k2"
+              ]
+            },
+            {
+              "class_k_equal": true,
+              "pair": [
+                "OA_plus",
+                "OA_minus"
+              ]
+            }
+          ],
+          "rows": {
+            "OA_minus": {
+              "all_flat": true,
+              "canonical_ranks": [
+                4,
+                16,
+                16,
+                4,
+                16,
+                4,
+                4
+              ],
+              "dims": [
+                4,
+                4,
+                4,
+                4
+              ],
+              "gauge_value": 4,
+              "key": "OA_minus",
+              "min_class_k_value": 4,
+              "product_over_7_bipartitions": 1048576,
+              "singleton_ranks": [
+                4,
+                4,
+                4,
+                4
+              ],
+              "two_two_ranks": [
+                16,
+                16,
+                16
+              ],
+              "uniform_22_root_token": {
+                "product": 4096,
+                "root_degree": 3
+              },
+              "uniform_7_root_token": {
+                "product": 1048576,
+                "root_degree": 7
+              },
+              "uniform_singleton_value": 4
+            },
+            "OA_plus": {
+              "all_flat": true,
+              "canonical_ranks": [
+                4,
+                16,
+                16,
+                4,
+                16,
+                4,
+                4
+              ],
+              "dims": [
+                4,
+                4,
+                4,
+                4
+              ],
+              "gauge_value": 4,
+              "key": "OA_plus",
+              "min_class_k_value": 4,
+              "product_over_7_bipartitions": 1048576,
+              "singleton_ranks": [
+                4,
+                4,
+                4,
+                4
+              ],
+              "two_two_ranks": [
+                16,
+                16,
+                16
+              ],
+              "uniform_22_root_token": {
+                "product": 4096,
+                "root_degree": 3
+              },
+              "uniform_7_root_token": {
+                "product": 1048576,
+                "root_degree": 7
+              },
+              "uniform_singleton_value": 4
+            },
+            "T_C4_trivial": {
+              "all_flat": true,
+              "canonical_ranks": [
+                4,
+                4,
+                16,
+                4,
+                16,
+                4,
+                4
+              ],
+              "dims": [
+                4,
+                4,
+                4,
+                4
+              ],
+              "gauge_value": 4,
+              "key": "T_C4_trivial",
+              "min_class_k_value": 4,
+              "product_over_7_bipartitions": 262144,
+              "singleton_ranks": [
+                4,
+                4,
+                4,
+                4
+              ],
+              "two_two_ranks": [
+                4,
+                16,
+                16
+              ],
+              "uniform_22_root_token": {
+                "product": 1024,
+                "root_degree": 3
+              },
+              "uniform_7_root_token": {
+                "product": 262144,
+                "root_degree": 7
+              },
+              "uniform_singleton_value": 4
+            },
+            "T_D4_trivial": {
+              "all_flat": true,
+              "canonical_ranks": [
+                8,
+                8,
+                64,
+                8,
+                64,
+                8,
+                8
+              ],
+              "dims": [
+                8,
+                8,
+                8,
+                8
+              ],
+              "gauge_value": 8,
+              "key": "T_D4_trivial",
+              "min_class_k_value": 8,
+              "product_over_7_bipartitions": 134217728,
+              "singleton_ranks": [
+                8,
+                8,
+                8,
+                8
+              ],
+              "two_two_ranks": [
+                8,
+                64,
+                64
+              ],
+              "uniform_22_root_token": {
+                "product": 32768,
+                "root_degree": 3
+              },
+              "uniform_7_root_token": {
+                "product": 134217728,
+                "root_degree": 7
+              },
+              "uniform_singleton_value": 8
+            },
+            "T_F2_2_pauli": {
+              "all_flat": true,
+              "canonical_ranks": [
+                4,
+                4,
+                16,
+                4,
+                16,
+                4,
+                4
+              ],
+              "dims": [
+                4,
+                4,
+                4,
+                4
+              ],
+              "gauge_value": 4,
+              "key": "T_F2_2_pauli",
+              "min_class_k_value": 4,
+              "product_over_7_bipartitions": 262144,
+              "singleton_ranks": [
+                4,
+                4,
+                4,
+                4
+              ],
+              "two_two_ranks": [
+                4,
+                16,
+                16
+              ],
+              "uniform_22_root_token": {
+                "product": 1024,
+                "root_degree": 3
+              },
+              "uniform_7_root_token": {
+                "product": 262144,
+                "root_degree": 7
+              },
+              "uniform_singleton_value": 4
+            },
+            "T_F2_2_trivial": {
+              "all_flat": true,
+              "canonical_ranks": [
+                4,
+                4,
+                16,
+                4,
+                16,
+                4,
+                4
+              ],
+              "dims": [
+                4,
+                4,
+                4,
+                4
+              ],
+              "gauge_value": 4,
+              "key": "T_F2_2_trivial",
+              "min_class_k_value": 4,
+              "product_over_7_bipartitions": 262144,
+              "singleton_ranks": [
+                4,
+                4,
+                4,
+                4
+              ],
+              "two_two_ranks": [
+                4,
+                16,
+                16
+              ],
+              "uniform_22_root_token": {
+                "product": 1024,
+                "root_degree": 3
+              },
+              "uniform_7_root_token": {
+                "product": 262144,
+                "root_degree": 7
+              },
+              "uniform_singleton_value": 4
+            },
+            "T_F2_3_k1": {
+              "all_flat": true,
+              "canonical_ranks": [
+                8,
+                8,
+                64,
+                8,
+                64,
+                8,
+                8
+              ],
+              "dims": [
+                8,
+                8,
+                8,
+                8
+              ],
+              "gauge_value": 8,
+              "key": "T_F2_3_k1",
+              "min_class_k_value": 8,
+              "product_over_7_bipartitions": 134217728,
+              "singleton_ranks": [
+                8,
+                8,
+                8,
+                8
+              ],
+              "two_two_ranks": [
+                8,
+                64,
+                64
+              ],
+              "uniform_22_root_token": {
+                "product": 32768,
+                "root_degree": 3
+              },
+              "uniform_7_root_token": {
+                "product": 134217728,
+                "root_degree": 7
+              },
+              "uniform_singleton_value": 8
+            },
+            "T_F2_3_trivial": {
+              "all_flat": true,
+              "canonical_ranks": [
+                8,
+                8,
+                64,
+                8,
+                64,
+                8,
+                8
+              ],
+              "dims": [
+                8,
+                8,
+                8,
+                8
+              ],
+              "gauge_value": 8,
+              "key": "T_F2_3_trivial",
+              "min_class_k_value": 8,
+              "product_over_7_bipartitions": 134217728,
+              "singleton_ranks": [
+                8,
+                8,
+                8,
+                8
+              ],
+              "two_two_ranks": [
+                8,
+                64,
+                64
+              ],
+              "uniform_22_root_token": {
+                "product": 32768,
+                "root_degree": 3
+              },
+              "uniform_7_root_token": {
+                "product": 134217728,
+                "root_degree": 7
+              },
+              "uniform_singleton_value": 8
+            },
+            "T_F2_4_k1": {
+              "all_flat": true,
+              "canonical_ranks": [
+                16,
+                16,
+                256,
+                16,
+                256,
+                16,
+                16
+              ],
+              "dims": [
+                16,
+                16,
+                16,
+                16
+              ],
+              "gauge_value": 16,
+              "key": "T_F2_4_k1",
+              "min_class_k_value": 16,
+              "product_over_7_bipartitions": 68719476736,
+              "singleton_ranks": [
+                16,
+                16,
+                16,
+                16
+              ],
+              "two_two_ranks": [
+                16,
+                256,
+                256
+              ],
+              "uniform_22_root_token": {
+                "product": 1048576,
+                "root_degree": 3
+              },
+              "uniform_7_root_token": {
+                "product": 68719476736,
+                "root_degree": 7
+              },
+              "uniform_singleton_value": 16
+            },
+            "T_F2_4_k2": {
+              "all_flat": true,
+              "canonical_ranks": [
+                16,
+                16,
+                256,
+                16,
+                256,
+                16,
+                16
+              ],
+              "dims": [
+                16,
+                16,
+                16,
+                16
+              ],
+              "gauge_value": 16,
+              "key": "T_F2_4_k2",
+              "min_class_k_value": 16,
+              "product_over_7_bipartitions": 68719476736,
+              "singleton_ranks": [
+                16,
+                16,
+                16,
+                16
+              ],
+              "two_two_ranks": [
+                16,
+                256,
+                256
+              ],
+              "uniform_22_root_token": {
+                "product": 1048576,
+                "root_degree": 3
+              },
+              "uniform_7_root_token": {
+                "product": 68719476736,
+                "root_degree": 7
+              },
+              "uniform_singleton_value": 16
+            },
+            "T_F2_4_trivial": {
+              "all_flat": true,
+              "canonical_ranks": [
+                16,
+                16,
+                256,
+                16,
+                256,
+                16,
+                16
+              ],
+              "dims": [
+                16,
+                16,
+                16,
+                16
+              ],
+              "gauge_value": 16,
+              "key": "T_F2_4_trivial",
+              "min_class_k_value": 16,
+              "product_over_7_bipartitions": 68719476736,
+              "singleton_ranks": [
+                16,
+                16,
+                16,
+                16
+              ],
+              "two_two_ranks": [
+                16,
+                256,
+                256
+              ],
+              "uniform_22_root_token": {
+                "product": 1048576,
+                "root_degree": 3
+              },
+              "uniform_7_root_token": {
+                "product": 68719476736,
+                "root_degree": 7
+              },
+              "uniform_singleton_value": 16
+            },
+            "T_Q8_trivial": {
+              "all_flat": true,
+              "canonical_ranks": [
+                8,
+                8,
+                64,
+                8,
+                64,
+                8,
+                8
+              ],
+              "dims": [
+                8,
+                8,
+                8,
+                8
+              ],
+              "gauge_value": 8,
+              "key": "T_Q8_trivial",
+              "min_class_k_value": 8,
+              "product_over_7_bipartitions": 134217728,
+              "singleton_ranks": [
+                8,
+                8,
+                8,
+                8
+              ],
+              "two_two_ranks": [
+                8,
+                64,
+                64
+              ],
+              "uniform_22_root_token": {
+                "product": 32768,
+                "root_degree": 3
+              },
+              "uniform_7_root_token": {
+                "product": 134217728,
+                "root_degree": 7
+              },
+              "uniform_singleton_value": 8
+            },
+            "T_Z3_2_nondeg": {
+              "all_flat": true,
+              "canonical_ranks": [
+                9,
+                9,
+                81,
+                9,
+                81,
+                9,
+                9
+              ],
+              "dims": [
+                9,
+                9,
+                9,
+                9
+              ],
+              "gauge_value": 9,
+              "key": "T_Z3_2_nondeg",
+              "min_class_k_value": 9,
+              "product_over_7_bipartitions": 387420489,
+              "singleton_ranks": [
+                9,
+                9,
+                9,
+                9
+              ],
+              "two_two_ranks": [
+                9,
+                81,
+                81
+              ],
+              "uniform_22_root_token": {
+                "product": 59049,
+                "root_degree": 3
+              },
+              "uniform_7_root_token": {
+                "product": 387420489,
+                "root_degree": 7
+              },
+              "uniform_singleton_value": 9
+            },
+            "T_Z3_2_trivial": {
+              "all_flat": true,
+              "canonical_ranks": [
+                9,
+                9,
+                81,
+                9,
+                81,
+                9,
+                9
+              ],
+              "dims": [
+                9,
+                9,
+                9,
+                9
+              ],
+              "gauge_value": 9,
+              "key": "T_Z3_2_trivial",
+              "min_class_k_value": 9,
+              "product_over_7_bipartitions": 387420489,
+              "singleton_ranks": [
+                9,
+                9,
+                9,
+                9
+              ],
+              "two_two_ranks": [
+                9,
+                81,
+                81
+              ],
+              "uniform_22_root_token": {
+                "product": 59049,
+                "root_degree": 3
+              },
+              "uniform_7_root_token": {
+                "product": 387420489,
+                "root_degree": 7
+              },
+              "uniform_singleton_value": 9
+            }
+          }
+        },
+        "q_r_rows": {
+          "T_C4_trivial": {
+            "Q_tilde": 4,
+            "R_tilde": 16,
+            "gauge_value": 4,
+            "min_class_k_value": 4
+          },
+          "T_D4_trivial": {
+            "Q_tilde": 8,
+            "R_tilde": 64,
+            "gauge_value": 8,
+            "min_class_k_value": 8
+          },
+          "T_F2_2_pauli": {
+            "Q_tilde": 4,
+            "R_tilde": 16,
+            "gauge_value": 4,
+            "min_class_k_value": 4
+          },
+          "T_F2_2_trivial": {
+            "Q_tilde": 4,
+            "R_tilde": 16,
+            "gauge_value": 4,
+            "min_class_k_value": 4
+          },
+          "T_F2_3_k1": {
+            "Q_tilde": 8,
+            "R_tilde": 64,
+            "gauge_value": 8,
+            "min_class_k_value": 8
+          },
+          "T_F2_3_trivial": {
+            "Q_tilde": 8,
+            "R_tilde": 64,
+            "gauge_value": 8,
+            "min_class_k_value": 8
+          },
+          "T_F2_4_k1": {
+            "Q_tilde": 16,
+            "R_tilde": 256,
+            "gauge_value": 16,
+            "min_class_k_value": 16
+          },
+          "T_F2_4_k2": {
+            "Q_tilde": 16,
+            "R_tilde": 256,
+            "gauge_value": 16,
+            "min_class_k_value": 16
+          },
+          "T_F2_4_trivial": {
+            "Q_tilde": 16,
+            "R_tilde": 256,
+            "gauge_value": 16,
+            "min_class_k_value": 16
+          },
+          "T_Q8_trivial": {
+            "Q_tilde": 8,
+            "R_tilde": 64,
+            "gauge_value": 8,
+            "min_class_k_value": 8
+          },
+          "T_Z3_2_nondeg": {
+            "Q_tilde": 9,
+            "R_tilde": 81,
+            "gauge_value": 9,
+            "min_class_k_value": 9
+          },
+          "T_Z3_2_trivial": {
+            "Q_tilde": 9,
+            "R_tilde": 81,
+            "gauge_value": 9,
+            "min_class_k_value": 9
+          }
+        },
+        "reduction": "any universal spectral point separation of a matched pair must come from a non-class-K point; gauge, quantum functionals F_theta, support functionals (=quantum by SDW26 cited in sibling text) and asymptotic slice rank (min_theta F_theta, CVZ Corollary 5.7) are rank-determined and equal; Q~ is only bounded above by d and R~ equals d^2 exactly for every group record"
+      }
+    },
+    "C11": {
+      "name": "reduction_and_contraction_witness",
+      "result": {
+        "asymptotic_status": "standard asymptotic restriction (n+o(n) copies) remains open in both directions for all 15 matched pairs",
+        "contraction_nonmonotonicity_witness": {
+          "A": [
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          "C": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "S": [
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          "S_is_restriction_of_T": true,
+          "T": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          "contraction_monotone_fails": true,
+          "rank_CS": 1,
+          "rank_CT": 0
+        },
+        "cvz_remark_1_2": "restriction implies degeneration; asymptotic restriction coincides with asymptotic degeneration",
+        "invalid_transfer": "T_S <=_asympt T_T does NOT formally imply A_S <=_asympt A_T by applying the same contraction to both sides: applying a local map to both sides of a restriction is not monotone (exact witness provided)"
+      }
+    },
+    "C12": {
+      "name": "sources_open_risks",
+      "result": {
+        "open_ledger": [
+          "OPEN-1 standard asymptotic restriction S <=_asympt T (n+o(n) copies) between any two matched-profile pairs: open in both directions; all class-K values, Q~=d and R~=d^2 agree (proved here for the 4-party group-basis family)",
+          "OPEN-2 existence of a non-class-K universal spectral point separating a matched pair; equivalently Q~ or R~ equal and quantum functionals blind",
+          "OPEN-3 all-n GL non-equivalence of C_4 trivial vs F_2^2 trivial (C4) and D_4 vs Q_8 (d=8); unseparated by every invariant computed here",
+          "OPEN-4 all-n GL separation of OA_+/OA_- beyond n=1 (separated at n=1 by R(T) = det/I^4); and of m0/m1 beyond n=1 (separated at n=1 by maxrank(W^perp) 3 vs 2)",
+          "OPEN-5 exact Q~(OA_-) (gauge upper 4; contraction to a non-associative signed F_2^2 tensor gives no Wedderburn lower bound) and Q~(m0), Q~(m1)",
+          "OPEN-6 extension of the fixed-format slice-determinant invariant to rectangular local maps / different formats (needed for asymptotic restriction), or a proof of impossibility",
+          "OPEN-7 exact factor pattern / e,m of m0,m1 slice determinant (currently not certified; only dim W=12, maxrank W=4 and W^perp invariants computed)",
+          "OPEN-8 omega > 2; no proof or assumption here",
+          "OPEN-9 whether the Wedderburn direct-sum asymptotic obstruction for the 3-party algebra tensor A_{G,alpha} can be transferred to the 4-party T_{G,alpha}; the naive same-contraction argument is refuted (C11 witness)"
+        ],
+        "residual_risks": [
+          "external theorems (CVZ18, Strassen 1987/1988, Yamaguchi 2014, WZ25, generic determinant irreducibility) are cited, not re-proved; only exact statements and finite consequences are used",
+          "finite bounded computations (caps above) certify finite facts only",
+          "the new Q~(T_{G,alpha})=d proof uses Q~(A_{G,alpha})=d (Strassen Q~(MM_m)=m^2 + direct-sum superadditivity + quantum functional upper bound) and restriction monotonicity under the contraction restriction T -> A padded",
+          "the no-contraction-monotonicity witness is a two-party matrix example over Q (it refutes the general inference, not necessarily every special case)",
+          "slice-determinant factor-degree separation is a fixed-format GL-orbit invariant; it does not constrain rectangular maps",
+          "the reducibility closure obstruction for OA_+/OA_- targets uses irreducibility of the generic determinant (standard)",
+          "no omega > 2, priority or novelty claim is made; no physics/quantum/completed-theory claim"
+        ],
+        "sources": [
+          {
+            "authors": "M. Christandl, P. Vrana, J. Zuiddam",
+            "doi": "10.1090/jams/996",
+            "id": "CVZ18",
+            "response_ids": [
+              "my10lzic2gp3k7",
+              "my10m67s1zt38v"
+            ],
+            "title": "Universal points in the asymptotic spectrum of tensors",
+            "urls": [
+              "https://arxiv.org/abs/1709.07851",
+              "https://pure.uva.nl/ws/files/63847365/1709.07851.pdf"
+            ],
+            "used": [
+              "Sec. 1.1 restriction >= and asymptotic restriction with n+o(n)",
+              "Theorem 1.1 (spectral theorem): a <= b iff phi(a) <= phi(b) on the asymptotic spectrum (Strassen duality for the asymptotic preorder)",
+              "Remark 1.2: f >= g implies f D g (restriction implies degeneration); asymptotically restriction and degeneration coincide (f asymp g iff f^{tensor n+o(n)} D g^{tensor n})",
+              "Example 1.4 gauge points zeta^(i)(T) = dim V_i(T) (Strassen 1988 Eq. 3.10)",
+              "Proposition 1.6 Q~ = min_xi xi and R~ = max_xi xi",
+              "Theorem 3.30 / Corollary 3.31 lower quantum functionals equal upper on singleton regime and F_theta are universal spectral points",
+              "Corollary 5.7 asymptotic slice rank = min_theta F_theta"
+            ],
+            "venue": "STOC 2018 pp. 289-296; J. Amer. Math. Soc. 36(1) (2023) 31-79",
+            "version": "arXiv:1709.07851v3 (26 May 2018)"
+          },
+          {
+            "authors": "N. Yamaguchi",
+            "doi": null,
+            "id": "YAMAGUCHI14",
+            "response_ids": [
+              "my10lzic2gp3k7",
+              "my10lhrk8h13ed"
+            ],
+            "title": "Factorization of group determinant in some group algebras",
+            "urls": [
+              "https://arxiv.org/abs/1405.1900"
+            ],
+            "used": [
+              "Theorem 8 (Frobenius group determinant factorization Theta(G)=prod_phi det(sum_g phi(g) x_g)^{deg phi})",
+              "Theorem 20 (dihedral/quaternion group determinant form)"
+            ],
+            "venue": "arXiv:1405.1900 (math.RT)",
+            "version": "arXiv:1405.1900v1 (8 May 2014)"
+          },
+          {
+            "authors": "A. Wigderson, J. Zuiddam",
+            "doi": "10.1090/bull/1880",
+            "id": "WZ25",
+            "response_ids": [
+              "my10p4olz6mhw8",
+              "my10ovx6k0hcy5"
+            ],
+            "title": "Asymptotic spectra: theory, applications and extensions",
+            "urls": [
+              "https://www.math.ias.edu/~avi/PUBLICATIONS/Wigderson_Zuiddam_Final_2025.pdf"
+            ],
+            "used": [
+              "Theorem 4.22: Q~(MM_m) = m^2 (Strassen 1987)",
+              "omega bracket 2 <= omega < 2.371339 (2025 edition, p. 59)",
+              "asymptotic spectrum of MM_2 is [4, 2^omega] context only"
+            ],
+            "venue": "Bulletin (New Series) of the American Mathematical Society; author PDF dated August 5, 2025",
+            "version": "2025 author PDF"
+          },
+          {
+            "authors": "V. Strassen",
+            "doi": "10.1515/crll.1988.384.102",
+            "id": "STRASSEN87_88",
+            "response_ids": [
+              "my10p4olz6mhw8"
+            ],
+            "title": "Relative bilinear complexity and matrix multiplication (1987); The asymptotic spectrum of tensors (1988)",
+            "urls": [
+              "https://eudml.org/doc/152921"
+            ],
+            "used": [
+              "Q~(MM_m)=m^2 cited via WZ25 Theorem 4.22",
+              "asymptotic spectrum / gauge points / spectral duality cited via CVZ18 and WZ25"
+            ],
+            "venue": "J. reine angew. Math. 375/376 (1987) 406-443; 384 (1988) 102-152",
+            "version": "published"
+          },
+          {
+            "authors": "standard algebraic geometry",
+            "doi": null,
+            "id": "GENERIC_DET",
+            "response_ids": [
+              "my10p4olz6mhw8"
+            ],
+            "title": "Irreducibility of the generic determinant det_n",
+            "urls": [
+              "https://public.websites.umich.edu/brgould/det.pdf"
+            ],
+            "used": [
+              "det_n is irreducible over an algebraically closed field; used for OA_+/OA_- slice determinant (L = Mat_4, D = det_4) and for the 3x3 / 4x4 Wedderburn block determinants (M_3, M_4)"
+            ],
+            "venue": "determinantal variety {rank <= n-1} is irreducible (image of an irreducible source under a polynomial map)",
+            "version": "standard"
+          },
+          {
+            "authors": "committed Round-18 lanes (read as text only, never imported or edited)",
+            "doi": null,
+            "id": "COMMITTED_SIBLINGS",
+            "response_ids": [],
+            "title": "round18_algebraic_restriction, round18_operator_algebra3, round18_algebraic_asymptotic, round18_mm_decouple, round18_algebraic_sep, round18_moment_asymptotic",
+            "urls": [],
+            "used": [
+              "declared record conventions and PHI_M0/SIGNS_M0/PHI_M1/SIGNS_M1 integer tuples (round18_algebraic_asymptotic)",
+              "prior determinant factor pattern and PT formula values independently recomputed here",
+              "sibling open-problem ledgers used as context only"
+            ],
+            "venue": "committed repository text",
+            "version": "base commit a597269"
+          }
+        ],
+        "startup": {
+          "fetch_content_response_ids": [
+            "my10lhrk8h13ed",
+            "my10m67s1zt38v",
+            "my10ovx6k0hcy5"
+          ],
+          "note": "all primary statements above were verified before lane files were finalised; failed answer-mode fetch of CVZ PDF recorded in notes (empty model response); full text re-fetched via pure.uva.nl PDF",
+          "web_search_response_ids": [
+            "my10lzic2gp3k7",
+            "my10p4olz6mhw8"
+          ]
+        }
+      }
+    }
+  },
+  "claim_prefix": "R18AAS-",
+  "failures": [],
+  "lane": "round18_algebraic_asymptotic_sep"
+}

@@ -1,0 +1,98 @@
+{
+  "check_count": 8,
+  "claim_count": 14,
+  "command": "python3 -m experiments.round18_mm_higher.run_all",
+  "evidence_type": "exact Q/GF(2) ranks and integer tensor identities, closed-form Koszul dimension caps with brute-force verification, exhaustive 0/1 projection search for the M_2 Koszul certificate, bounded clean coordinate matching DFS witnesses, exact rational quadratic/integer-refinement bounds and asymptotic limit identities, composite and squared-format subrank windows, exact rational omega comparisons, and cited primary theorems with versions/URLs/theorem numbers",
+  "lane": "round18_mm_higher",
+  "notes": "Closed-form Koszul dimension cap for M_n: 2n^2-2 (even n), 2n^4/(n^2+1) (odd n), strictly below 2n^2-1 for even n; asymptotic quadratic bound equals min-cut gauge; self-contained Koszul certificate Rbar(M_2)>=6; improved squared/composite and side-5/6 rectangular subrank lower bounds; candidate invariant no-gos; no omega>2 proof; target windows Q(M_5) [12,14], Q(M_{3,4,4}) [7,8], R(M_3) [17,23], R(M_4) [31,48] unchanged.",
+  "notes_file": "notes.md",
+  "owner": "round18-mm-higher",
+  "parameters": {
+    "caps": {
+      "clean_matching_node_cap": 400000,
+      "clean_matching_targets": 14,
+      "composite_square_n": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        15,
+        16,
+        18,
+        20,
+        24,
+        25,
+        27,
+        32,
+        36,
+        48,
+        64,
+        81
+      ],
+      "koszul_cap_catalogue_formats": 16,
+      "koszul_functional_max_matrix_dim": 8960,
+      "m2_certificate_exhaustive_projections": 4096,
+      "note": "All computations are bounded exact integer/Fraction/GF(2) algebra. Finite certificates certify finite facts only and are never promoted to unbounded or asymptotic theorems.",
+      "omega_upper_rational": "74111/31250",
+      "profile_n": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "quadratic_asymptotic_k": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "square_koszul_cap_bruteforce_n": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "square_witness_r": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "exact_arithmetic": "Python int, fractions.Fraction, exact GF(2) bitsets; no floats, no RNG, no clock, no sibling imports",
+    "field": "Q and GF(2) for finite certificates; C for asymptotic/spectral statements and the KMZ border/GR formula",
+    "no_floating_point": true,
+    "no_randomness": true,
+    "no_sibling_imports": true
+  },
+  "prefix": "R18MMH-",
+  "results_bytes": 94467,
+  "results_file": "data/results.json",
+  "results_sha256": "4a6497dc47d1ef0b229605e9b2bcde4fd01c77c616dd0ec22ef45e41b407b287",
+  "round": 18,
+  "source_sha256": {
+    "experiments/round18_mm_higher/__init__.py": "c30d24edfaf82596ea74f1c2babbfb62a611255bdb233d44d6cccd2e88ebb103",
+    "experiments/round18_mm_higher/claims.tsv": "78c2cc4500d255342c3b1ffd3d9a96c21e92a777363dab669d7d331165269562",
+    "experiments/round18_mm_higher/core.py": "204b15926d71abecd7551cc2e31e11d1907a829cc235160612c05b3e40f7f3c0",
+    "experiments/round18_mm_higher/notes.md": "297251c738bfa99ed954c3c22abae834371721b6adcfb26be1c3983a6ecf47fe",
+    "experiments/round18_mm_higher/run_all.py": "2b3f1fec3af6ee6741c52426b52d7ec3e697915f825827067a91fdf5b8b6965c",
+    "experiments/round18_mm_higher/sections.py": "2a5336ecd079138c159385337c1e9088a6ff684e4384d023cf7c997798f1d757",
+    "tests/test_round18_mm_higher.py": "e3166f79c9802618ac09c505af1d3101b4c05bcdcc6a774a9316813a9c4e0f96"
+  },
+  "test_command": "python3 -m pytest -q tests/test_round18_mm_higher.py"
+}

@@ -234,13 +234,13 @@
       "ok": true
     },
     {
-      "detail": "exact rational <4>_4 <= T(G_3) at N=8 (lower bound); equality Q=4 conditional on unproven Theorem 2",
-      "name": "coherent_N8_certificate_Q_equals_4",
+      "detail": "exact rational <4>_4 <= T(G_3) at N=8 (lower bound only); equality Q=4 is OPEN",
+      "name": "coherent_N8_lower_bound_certificate_r4",
       "ok": true
     },
     {
-      "detail": "conditional arithmetic table only (Theorem 2 open after audit): 2^{2n-1} below target for n<=6, above from n=7; not a promoted obstruction",
-      "name": "finite_witness_obstruction_thresholds",
+      "detail": "arithmetic table only (Theorem 2 open after audit): 2^{2n-1} below target for n<=6, above from n=7; NOT a promoted bound or obstruction",
+      "name": "conditional_arithmetic_threshold_table",
       "ok": true
     },
     {
@@ -362,6 +362,16 @@
       "source": "committed round17_tcsf/round17_pauli/round17_balcon text (Kleinberg arXiv:1605.08416v1); not re-proved here",
       "value_symbolic": "9/2^{4/3} = (729/16)^{1/3} = 2^{2 H_2(1/3)}"
     },
+    "conditional_arithmetic_sequence_not_promoted": [
+      2,
+      8,
+      32,
+      128,
+      512,
+      2048,
+      8192,
+      32768
+    ],
     "interval": "[9/2^{4/3}, 4] for Q~(T_trivial) and Q~(T_pauli); unchanged by this lane",
     "n1_exact_values": {
       "T_pauli": 2,
@@ -381,17 +391,7 @@
       "T_pauli": 12,
       "T_trivial": 16,
       "note": "T(G_3) certificate squared gives <16>_4 <= T(G_6)=T_trivial^{x3}; box products give <12>_4 <= T_pauli^{x3}"
-    },
-    "theorem_bound_sequence": [
-      2,
-      8,
-      32,
-      128,
-      512,
-      2048,
-      8192,
-      32768
-    ]
+    }
   },
   "n1_exhaustive_box_maxima": {
     "T_G1": {
@@ -763,80 +763,80 @@
       "N": 4,
       "bound_below_threshold": true,
       "bound_cube_below_monomial_cube": true,
+      "conditional_not_promoted_2pow2n_1": 2,
       "cube_comparison_lhs": 128,
       "cube_comparison_rhs": 729,
       "n": 1,
-      "theorem_bound_2pow2n_1": 2,
       "threshold_witness_r": 4
     },
     {
       "N": 16,
       "bound_below_threshold": true,
       "bound_cube_below_monomial_cube": true,
+      "conditional_not_promoted_2pow2n_1": 8,
       "cube_comparison_lhs": 131072,
       "cube_comparison_rhs": 531441,
       "n": 2,
-      "theorem_bound_2pow2n_1": 8,
       "threshold_witness_r": 13
     },
     {
       "N": 64,
       "bound_below_threshold": true,
       "bound_cube_below_monomial_cube": true,
+      "conditional_not_promoted_2pow2n_1": 32,
       "cube_comparison_lhs": 134217728,
       "cube_comparison_rhs": 387420489,
       "n": 3,
-      "theorem_bound_2pow2n_1": 32,
       "threshold_witness_r": 46
     },
     {
       "N": 256,
       "bound_below_threshold": true,
       "bound_cube_below_monomial_cube": true,
+      "conditional_not_promoted_2pow2n_1": 128,
       "cube_comparison_lhs": 137438953472,
       "cube_comparison_rhs": 282429536481,
       "n": 4,
-      "theorem_bound_2pow2n_1": 128,
       "threshold_witness_r": 163
     },
     {
       "N": 1024,
       "bound_below_threshold": true,
       "bound_cube_below_monomial_cube": true,
+      "conditional_not_promoted_2pow2n_1": 512,
       "cube_comparison_lhs": 140737488355328,
       "cube_comparison_rhs": 205891132094649,
       "n": 5,
-      "theorem_bound_2pow2n_1": 512,
       "threshold_witness_r": 582
     },
     {
       "N": 4096,
       "bound_below_threshold": true,
       "bound_cube_below_monomial_cube": true,
+      "conditional_not_promoted_2pow2n_1": 2048,
       "cube_comparison_lhs": 144115188075855872,
       "cube_comparison_rhs": 150094635296999121,
       "n": 6,
-      "theorem_bound_2pow2n_1": 2048,
       "threshold_witness_r": 2076
     },
     {
       "N": 16384,
       "bound_below_threshold": false,
       "bound_cube_below_monomial_cube": false,
+      "conditional_not_promoted_2pow2n_1": 8192,
       "cube_comparison_lhs": 147573952589676412928,
       "cube_comparison_rhs": 109418989131512359209,
       "n": 7,
-      "theorem_bound_2pow2n_1": 8192,
       "threshold_witness_r": 7415
     },
     {
       "N": 65536,
       "bound_below_threshold": false,
       "bound_cube_below_monomial_cube": false,
+      "conditional_not_promoted_2pow2n_1": 32768,
       "cube_comparison_lhs": 151115727451828646838272,
       "cube_comparison_rhs": 79766443076872509863361,
       "n": 8,
-      "theorem_bound_2pow2n_1": 32768,
       "threshold_witness_r": 26483
     }
   ],

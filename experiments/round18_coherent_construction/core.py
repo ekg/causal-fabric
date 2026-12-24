@@ -434,7 +434,8 @@ def tightness_linear_check(m: int) -> dict:
 def exact_threshold_table(max_n: int = 8) -> List[dict]:
     """r_n = least integer r with r^3 * 16^n > 729^n (i.e. r > (9/2^{4/3})^n).
 
-    Compares with the exact finite bound 2^{2n-1}.  No floats.
+    Compares arithmetically with 2^{2n-1}; Theorem 2 is OPEN after audit, so
+    this conditional sequence is NOT a promoted bound.  No floats.
     """
     out = []
     for n in range(1, max_n + 1):
@@ -446,7 +447,7 @@ def exact_threshold_table(max_n: int = 8) -> List[dict]:
             "n": n,
             "N": 4 ** n,
             "threshold_witness_r": r,
-            "theorem_bound_2pow2n_1": bound,
+            "conditional_not_promoted_2pow2n_1": bound,
             "bound_below_threshold": bound < r,
             "cube_comparison_lhs": 2 ** (10 * n - 3),
             "cube_comparison_rhs": 729 ** n,

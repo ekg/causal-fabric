@@ -227,21 +227,21 @@ def build_all() -> dict:
            "Theorem 1 matrices P,Q,C_j,mu_j verified for both n=2 boxes (r=6)")
 
     # ------------------------------------------------------------------
-    # 4. Exact N=8 coherent certificate: Q(T(G_3)) = 4 = N/2
+    # 4. Exact N=8 coherent lower-bound certificate: <4>_4 <= T(G_3)
     # ------------------------------------------------------------------
     n8 = core.n8_character_certificate()
     ok_n8 = n8["verification"]["equal_unit"] and n8["r"] == 4
-    # upper bound N/2 = 4 from Theorem 2; box lower bound <4>_4 already certified
-    _check(checks, "coherent_N8_certificate_Q_equals_4", ok_n8,
-           "exact rational <4>_4 <= T(G_3) at N=8 (lower bound); equality Q=4 conditional on unproven Theorem 2")
+    # only the exact rational lower bound is certified; any N/2 upper bound would depend on the OPEN Theorem 2
+    _check(checks, "coherent_N8_lower_bound_certificate_r4", ok_n8,
+           "exact rational <4>_4 <= T(G_3) at N=8 (lower bound only); equality Q=4 is OPEN")
 
     # ------------------------------------------------------------------
-    # 5. Exact finite bound Q(T^{x n}) <= 2^{2n-1} and threshold table
+    # 5. Conditional arithmetic threshold table (Theorem 2 OPEN; not a promoted bound)
     # ------------------------------------------------------------------
     threshold = core.exact_threshold_table(8)
     ok_threshold = True
     for row in threshold:
-        expected_below = row["n"] <= 6
+        expected_below = row["n"] <= 6  # arithmetic comparison ONLY (conditional bound)
         if row["bound_below_threshold"] != expected_below:
             ok_threshold = False
         if row["bound_cube_below_monomial_cube"] != expected_below:
@@ -253,8 +253,8 @@ def build_all() -> dict:
             ok_threshold = False
         if threshold[n - 1]["threshold_witness_r"] != target:
             ok_threshold = False
-    _check(checks, "finite_witness_obstruction_thresholds", ok_threshold,
-           "conditional arithmetic table only (Theorem 2 open after audit): 2^{2n-1} below target for n<=6, above from n=7; not a promoted obstruction")
+    _check(checks, "conditional_arithmetic_threshold_table", ok_threshold,
+           "arithmetic table only (Theorem 2 open after audit): 2^{2n-1} below target for n<=6, above from n=7; NOT a promoted bound or obstruction")
 
     # ------------------------------------------------------------------
     # 6. Tightness / non-tightness exact linear checks
@@ -277,7 +277,7 @@ def build_all() -> dict:
            "exact integer identities for x=9/2^{4/3}=(729/16)^{1/3}: 3<x<4, x^6>6^3")
 
     ledger = {
-        "theorem_bound_sequence": [2 ** (2 * n - 1) for n in range(1, 9)],
+        "conditional_arithmetic_sequence_not_promoted": [2 ** (2 * n - 1) for n in range(1, 9)],
         "bound_nth_root_identity": (
             "(2^{2n-1})^{1/n} = 4 / 2^{1/n} -> 4; the factor 1/2 vanishes "
             "asymptotically, so Theorem 2 does not lower the upper endpoint 4"
@@ -298,8 +298,8 @@ def build_all() -> dict:
                             "note": "T(G_3) certificate squared gives <16>_4 <= T(G_6)=T_trivial^{x3}; box products give <12>_4 <= T_pauli^{x3}"},
     }
     ok_ledger = (
-        ledger["theorem_bound_sequence"][0] == 2
-        and ledger["theorem_bound_sequence"][6] == 8192
+        ledger["conditional_arithmetic_sequence_not_promoted"][0] == 2
+        and ledger["conditional_arithmetic_sequence_not_promoted"][6] == 8192
         and ledger["n1_exact_values"] == {"T_trivial": 2, "T_pauli": 2}
     )
     _check(checks, "asymptotic_and_open_ledger", ok_ledger,

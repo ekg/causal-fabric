@@ -1,0 +1,56 @@
+{
+  "check_count": 10,
+  "claim_count": 10,
+  "command": "python3 -m experiments.round18_coherent_witness4.run_all",
+  "evidence_type": "exact integer/Fraction computations only: exact target, crossing-cut Sylvester cap and finite-rate threshold tables; exact rational witness certificates for the n=1 boxes (r=2), n=2 boxes (r=6) both twists, N=8 r=4 character certificate and n=1 tensor square (r=4) with direct and compressed contraction checks; exact slice-dimension certificates e_x=d-r, e_w=d_prime-r, d+d_prime<=N+r; exact structured-cap and candidate necessary-condition tables; primary sources with exact versions, DOIs, response ids and quote hashes. No numerical optimisation, floating point or approximate candidate enters lane results.",
+  "lane": "round18_coherent_witness4",
+  "notes": "Honest negative lane: no rational coherent witness above the committed boxes is constructed, and no certified finite rate above theta_* >= 2^{2/3} or Q~ >= 2^{4/3} is obtained. The best trivial rates remain 4^{1/3}=2^{2/3} and 16^{1/3}=2^{4/3}; Pauli best finite rate remains 6^{1/2} < 2^{4/3}. First rate-improving thresholds are r=3 (m=2), r=5 (m=3), r=7 (m=4), r=11 (m=5), r=17 (m=6), r=41 (m=8); exact structured caps exclude r=5 at N=8 from all listed structured families and r=7 at N=16 from monomial, pair-class-character and sqrt(N) families, leaving exact surviving dimension cases (3 pairs at N=8 r=5; 55 pairs at N=16 r=7). Open targets T_trivial^{tensor 4} (163 in [36,181]) and T_pauli^{tensor 6} (2076 in [216,2079]) are unchanged.",
+  "notes_file": "notes.md",
+  "owner": "round18-coherent-witness4",
+  "parameters": {
+    "caps": {
+      "backtracking_search": "not used",
+      "black_box_optimization": "not used",
+      "box_enumeration": "not performed in this lane",
+      "candidate_condition_N_max": 256,
+      "candidate_condition_r_max": 41,
+      "candidate_pair_list_limit": 200,
+      "crossing_table_n_max": 8,
+      "exact_contraction_r_max": 6,
+      "finite_rate_threshold_m_max": 10,
+      "matrix_dimension_max": 16,
+      "note": "bounded exact computations certify finite facts only",
+      "structured_caps_m_values": [
+        2,
+        3,
+        4,
+        6,
+        8
+      ],
+      "target_tables_n_max": 12,
+      "tensor_square_certificate_r_max": 4,
+      "unbounded_search": "not used"
+    },
+    "exact_arithmetic": "Python int and fractions.Fraction; F_2 bit labels for group elements and Walsh characters; no floats, no RNG, no clock, no third-party library and no sibling imports",
+    "field": "Q for all finite certificates; C via cited CVZ/KMZ definitions and committed sibling text",
+    "no_floating_point": true,
+    "no_randomness": true,
+    "no_sibling_imports": true,
+    "no_wall_clock": true
+  },
+  "prefix": "R18CW4-",
+  "results_bytes": 174114,
+  "results_file": "data/results.json",
+  "results_sha256": "0dba25d550325178764bca3154d048b1d4ec5f6144a503c201a96dd49c3d4775",
+  "round": 18,
+  "source_sha256": {
+    "experiments/round18_coherent_witness4/__init__.py": "922905158d2d35c282f68398c0e135dae5a6c9edd156b6db78e90be0da4aa8e0",
+    "experiments/round18_coherent_witness4/claims.tsv": "8eab9992a1e09a8ed10a146a2ab4d5fceba564108b8852618180fa23fc54b1d1",
+    "experiments/round18_coherent_witness4/core.py": "f6c21193e704d00650d6ab798c2d3a34bed029897db1d8c00636fe17826499ad",
+    "experiments/round18_coherent_witness4/notes.md": "06978ac1a995d31e51d6122d7fd81db8d2684b6ff60aa605a5135dab1d441c17",
+    "experiments/round18_coherent_witness4/run_all.py": "b448e81b089f5920f6508862f2f9cc79886caf12ea8d14594205bf5a0b559477",
+    "experiments/round18_coherent_witness4/sections.py": "6e41319915f859e4bebe7e6824eb1c00e869ae682492f3e60bde3eebc0abf9b4",
+    "tests/test_round18_coherent_witness4.py": "739197166bfe3e4d4061031ccaee5ac2682c6bfe2f751bca2790b459b7e6c9c5"
+  },
+  "test_command": "python3 -m pytest -q tests/test_round18_coherent_witness4.py"
+}

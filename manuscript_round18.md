@@ -956,6 +956,44 @@ not normalized; no new spectral point or multiplicative invariant. `D4/Q8`
 and `C4` vs `F_2^2` trivial remain unseparated by all in-lane invariants;
 dual slice dimensions for `d=16` exceed the declared cap; no `omega>2` claim.
 
+**Four-party cut-rank classification and slice-rank no-gos (`round18_monotone_frontier4`).**
+Any normalized additive tensor-multiplicative function of the seven canonical
+4-party cut-rank coordinates equals one of the seven single-cut flattening
+ranks: seven tensors (`<1>_4` plus six rank-2 pair-GHZ) span `Q^7` with
+determinant `-8`, all 49 basis-pair direct-sum/Kronecker rank-vector laws
+hold, and the bilinear-form argument forces one-hot coefficients. Exact
+nonlinear rank-candidate axiom failures: `mean7` `17/7 != 121/49`, `geom7`
+`2592>2048`, `two_two_mean` `8/3!=25/9`, `min7` `3>2`, `prod22` `8!=2`
+(`max7` unrefuted on 22 exact rank vectors, not promoted). Slice rank is
+normalized, restriction-monotone and direct-sum additive (Gowers cited), but
+**fails multiplicativity** on `Tx (x) Ty`: `sr(Tx)=sr(Ty)=1`,
+`sr(Tx(x)Ty)=2` (dims `(4,4,4)`, flattening ranks `[2,2,4]`). Exact
+slice-rank values: `Y_3=U_3=T_sk=S_prime=3`, `W_3=T_d=<2>_3=2`,
+`Tx=Ty=1`, `<4>_3=Delta_4=4`, `M_2 in {3,4}`; slice rank is blind on
+`Y_3/U_3` and `T_sk/S_prime`. Koszul `K_1` is not restriction-monotone
+(`K_1(<2>_3)=2` but `K_1((A⊗B⊗C)<2>_3)=4`; `K_1(<1>_3)=0` but
+`K_1(|000> in dims 3)=2`); ambient formula `K_1(<r>_3 in dims d)=r(d-1)`.
+All 12 four-party groupings give OA± identical `[4,16,24,16]`, while
+`T_trivial/T_pauli` differ in only 2/12 groupings; no new universal spectral
+point or balanced matched-pair separator.
+
+**Group-algebra endpoints, border subrank and chains (`round18_mm_asymptotic2`).**
+Exact Wedderburn/projective-representation certificates are recorded for 11
+group/cocycle records (`V4`, `Z2^3`, `F2^4`, `S3`, `D4`, `Q8`, `A4`). Exact
+endpoints: `Q~(A_{G,alpha})=|G|`, `R~(A)=sum_i n_i^omega`, with product/power
+laws `A_{G,alpha}(x)A_{H,beta}=A_{G×H,alpha×beta}` and 4-party
+`R=Rbar=R~=d^2` squeeze on small records. Exact single-copy block ranks for
+`{1,2}` are `4,7,9,11,11,8,14,16,28`; lanes record own windows `A_4 [20,30]`
+and `M_4 [31,64]` (cited sharpening `[20,26]`, `[31,48]` noted as cited).
+Exact border-subrank/geometric-rank formula
+`Qbar(A)=GR(A)=sum_i ceil(3n_i^2/4)` gives strict chain
+`Q <= Qbar < Q~=|G|` for every noncommutative block, with asymptotic rates
+`lim GR(T^{(x)k})^{1/k}=Q~`; all 64 rectangular KMZ values and 37
+min-dimension-1 equalities are verified. Unconditional chains
+`Delta_8 <~ C^4 oplus M_2 <~ M_2^{oplus 2}` and
+`Delta_16 <~ M_2^{oplus 4} <~ M_4` hold, with strict classes iff `omega>2`
+via exact polynomial checks in `2^omega`; no proof of `omega>2`.
+
 **Moment/orbit-supremum results (`round18_moment_asymptotic`).**
 (a) `M(T)` determines exactly the orbit-supremum functionals; `Delta_T` is a
 rational polytope, so rational linear support functionals determine it; for

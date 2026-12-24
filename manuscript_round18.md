@@ -1018,3 +1018,120 @@ used. No priority or completed-theory claim is made.*
   statements.
 - `round18_heterodox{,2,3}` and `round18_wave1/2/3_audit`: preserved
   confirmed/qualified/refuted/open ledgers and remediation record.
+
+---
+
+## Appendix B. Exact tables and certificates
+
+### B.1 Coherent target thresholds and quadratic Pauli obstructions
+
+`target_n = min{r in Z_{>0}: 16^n r^3 > 729^n}`; the column
+`U_n = Q(M_{2^n}) <= 2^{n-1}(2^n+1)-1` is the exact quadratic
+duplicate-output upper bound from Theorem 4.1.
+
+| n | N=4^n | target_n | U_n | status for T_pauli |
+|---:|---:|---:|---:|---|
+| 1 | 4 | 4 | 2 | impossible (also exact Q=2) |
+| 2 | 16 | 13 | 9 | impossible |
+| 3 | 64 | 46 | 35 | impossible |
+| 4 | 256 | 163 | 135 | impossible |
+| 5 | 1024 | 582 | 527 | impossible |
+| 6 | 4096 | 2076 | 2079 | open (2076 < 2079) |
+| 7 | 16384 | 7415 | 8255 | open |
+| 8 | 65536 | 26483 | 32895 | open |
+
+The old contraction/geometric-rank bound `3*4^{n-1}` (12 at n=2) is
+strictly weaker for n>=3; the current unconditional quadratic bound above
+supersedes it for Pauli obstructions while the historical `<=12` n=2
+certificate remains valid. For `T_trivial`, the crossing-cut rank bound is
+`4^n-1` (target n=1 obstructed; n>=2 open), with certified lower bounds
+`Q(T_trivial^{x2}) >= 6`, `Q(T_trivial^{x3}) >= 16`.
+
+### B.2 Exact matrix-multiplication/quadratic ledger
+
+| M_r | constructive lower | quadratic upper | exact/interval |
+|---:|---:|---:|---|
+| M_2 | 2 | 2 | 2 |
+| M_3 | 6 | 6 | 6 |
+| M_4 | 9 | 9 | 9 |
+| M_8 | 21 | 35 | `[21,35]` |
+| M_16 | 45 | 135 | `[45,135]` |
+| M_32 | 93 | 527 | `[93,527]` |
+| M_64 | 189 | 2079 | `[189,2079]` |
+
+For `M_2`: `R(M_2)=Rbar(M_2)=7`, `Q~(M_2)=4`, `R~(M_2)=2^omega`,
+`Q(M_2)=2 < 3=Qbar(M_2)=GR(M_2)`. Exact Strassen 7-term identity and the
+slice block form `blockdiag(N,N)` are in `round18_mm_connection`/
+`round18_mm_audit`; CLVW20 Proposition 15 already implies `Q(M_2)=2`.
+
+### B.3 Group-basis profiles and PT ranks (`round18_algebraic_sep`)
+
+All listed tensors have live profile `[d,d,d,d^2,d,d^2,d,d]` (with the
+seven nontrivial cuts; e.g. `d=4`: `[4,4,16,4,16,4,4]`), singleton Gram
+`d I_d`, rank=border=asymptotic rank `d^2`, and exact partial-transpose rank
+`d^2/|R|`:
+
+| G, cocycle class | d | profile | PT rank |
+|---|---:|---|---:|
+| C_4 trivial | 4 | `[4,4,16,4,16,4,4]` | 4 |
+| F_2^2 trivial | 4 | `[4,4,16,4,16,4,4]` | 4 |
+| F_2^2 Pauli (nondegenerate beta) | 4 | `[4,4,16,4,16,4,4]` | 16 |
+| F_2^3 trivial | 8 | `[8,8,64,8,64,8,8]` | 8 |
+| F_2^3 k=1 | 8 | `[8,8,64,8,64,8,8]` | 32 |
+| F_2^4 classes | 16 | `[16,16,256,16,256,16,16]` | 16, 64, 256 |
+| Z_3^2 trivial / nondegenerate | 9 | `[9,9,81,9,81,9,9]` | 9 / 81 |
+| D_4 or Q_8 | 8 | `[8,8,64,8,64,8,8]` | 20 |
+
+These give matched-profile non-LU/non-GL/non-restriction pairs; `OA_plus,
+OA_minus` have the corrected profile `[4,16,16,4,16,4,4]`, PT rank 16, slice
+algebra `Mat_4`. The matched all-cuts-flat `T_sk/S_prime` pair in
+`C^3(x)C^3(x)C^3` has common Grams `2I_3` singleton and characteristic
+polynomials `(L-2)^3` singleton, `L^6(L-2)^3` pair, `L^26(L-6)` full, with
+`maxrank(T_sk)=2 < 3=maxrank(S_prime)` and `ncrank=3` on both.
+
+### B.4 Rule-150/cyclic CA exact separation values
+
+For `n>=5`, `3∤n`, `P_n=1+S+S^{-1}`, `Q_n=P_n^{-1}=D_k(S^3)` with
+`n=3k+r`, `r in {1,2}`: `rho(P_n)=1`, `rho(Q_n)=floor((n-1)/2)`,
+`A_min=rho`, `Omega_min=n(2rho+1)` (non-identity; identity has
+`Omega_min=0`), Model-K `W_R_min=2n(delta+1)` with `delta=rho`,
+`D_1(P_n)=1`, `D_R0(Q_n)>=ceil(rho(Q_n)/R0)`, transducer
+`q_min(P_n)=4`, `q_min(Q_n)=2^{2 floor((n-1)/2)}`.
+
+| n | rho(P) | rho(Q) | A_min(P/Q) | W_R_min(P/Q) | q_min(P/Q) |
+|---:|---:|---:|---|---|---|
+| 5 | 1 | 2 | 1 / 2 | 20 / 30 | 4 / 16 |
+| 7 | 1 | 3 | 1 / 3 | 28 / 56 | 4 / 64 |
+| 8 | 1 | 3 | 1 / 3 | 32 / 64 | 4 / 64 |
+| 10 | 1 | 4 | 1 / 4 | 40 / 100 | 4 / 256 |
+| 11 | 1 | 5 | 1 / 5 | 44 / 132 | 4 / 1024 |
+| 13 | 1 | 6 | 1 / 6 | 52 / 182 | 4 / 4096 |
+| 64 | 1 | 31 | 1 / 31 | 256 / 4096 | 4 / 2^{62} |
+
+(The `q_min` columns use the exact linear-transducer theorem; `n=5,7,8,10,
+11,13` `rho` identities are certified by exact GF(2) arithmetic in
+`round18_ca_nonlinear/depth_certificates` and `round18_ca_spacetime`; the
+`n=64` row is the analytic formula, with bounded additive depth certificates
+at `n in {5,8,16,32,64}`. The layout-robust cyclic support distance is
+`1 vs floor((n-1)/3)` and differs from the standard radius for n>=5 under
+certain cyclic relabelings, as recorded in `heterodox3`.)
+
+### B.5 Audit verdict ledger
+
+| lane | checks | verdict summary |
+|---|---:|---|
+| `round18_q2_audit` | 10/10 | 10 confirmed, 4 qualified, 2 overclaims refuted, 3 open |
+| `round18_mm_audit` | 24/24 | 15 confirmed, 6 qualified, 1 novelty refuted |
+| `round18_coherent_audit` | 14/14 | 16 confirmed, 8 qualified, 1 refuted, 1 open |
+| `round18_ca_bridge_audit` | 41/41 | 14 confirmed, 8 qualified, 1 refuted |
+| `round18_wave1_audit` | 36/36 | 68 confirmed, 20 qualified, 0 refuted, 1 open |
+| `round18_wave2_audit` | 19/19 | 24 confirmed, 14 qualified, 3 refuted, 0 open |
+| `round18_wave3_audit` | 17/17 | 34 confirmed, 22 qualified, 5 refuted, 4 open |
+| `round18_heterodox` | 22/22 | 13 confirmed, 7 qualified, 2 reframed, 1 counterexample |
+| `round18_heterodox2` | 13/13 | 14 confirmed, 6 qualified, 1 refuted, 1 open |
+| `round18_heterodox3` | 12/12 | 18 confirmed, 8 qualified, 4 reframed, 3 refuted |
+
+All exact certificate files are deterministic JSON with canonical SHA-256
+manifests; the current `tools/verify_manifests.py` counts 174 Round-18
+manifest hashes at the pre-wave-4 snapshot (to be refreshed after the
+authorized wave-4/5/6 integration and final reproduction run).

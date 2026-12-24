@@ -1210,7 +1210,8 @@ frontier is recorded in `report_round21.md` §6. ∎
 |---|---|---|
 | Half-integral vertex-cover LP, LP duality | classical prior (`NEMHAUSER_TROTTER1975` metadata, own tight-edge proof) | `R21JE` notes; theorem 13.1 |
 | Bush `q+1` bound / finite-field directions | classical prior (`BUSH1952`, `MANGANIELLO2008` fetched, `GORLA_RAVAGNANI2013` fetched) | `R21JE`; `R21GX`; `k4T2_*` NO-18 |
-| `C_t=2t*tau_f` constants-allowed joint law | finite structural specialization (no priority claim) | `R21JE` + `R21JA`; theorem 13.1; general Lean open |
-| Regularization taxonomy / constants-forbidden / product-form survival | bounded lane synthesis with exact finite witnesses | `R21REG` + `R21REGA`; theorem 13.2; Lean arithmetic/status markers |
+| `C_t=2t*tau_f` constants-allowed joint law | finite structural specialization (no priority claim) | `R21JE` + `R21JA`; theorem 13.1; Lean `JointEncoding.weighted_joint_encoding_law_certified` (certificate form with definitions `CtValue`, `TauFValue`, `HalfIntegralCover`, `ProjectiveFamily`), concrete `clique_threshold_two`; all-t projective family/LP existence remains certificate-scope/open |
+| Regularization taxonomy / constants-forbidden / product-form survival | bounded lane synthesis with exact finite witnesses | `R21REG` + `R21REGA`; theorem 13.2; Lean `JointEncoding.regularization_constants_gap` (star K_{1,2}: allowed 2 vs forbidden 3) and `OrganizationRegime` |
 | 3-colourability one-shot anchor; order-6 MOLS background | classical (`MEAGHER2007` fetched, `STINSON1984`/`BETTEN2020` metadata) | `R21GX` scope; `threeColorable_iff_binaryCap` |
-| Finite exact certificates and solvers | bounded exact verification only | `R21FND`/`R21CAR`/`R21SOLV`/`R21SRC`; checker 133 probes |
+| Shared-interface gluing | finite partition-component theorem + disjoint-argmin witness | `R21FND` + `R21FCA`; Lean `Gluing.shared_interface_gluing_iff`/`shared_interface_cost_product`; general network interface optimization open |
+| Finite exact certificates and solvers | bounded exact verification only | `R21FND`/`R21CAR`/`R21SOLV`/`R21SRC`; checker 152 probes, 13 modules |

@@ -208,7 +208,8 @@ verified conditional source-ledger scope; general growing-template
 CSP/hierarchy complexity; all-n odd Rule-150 order/`sup D_n/n`, all-n `D_n`
 classification, nonlinear no-shortening, general all-n `R_circ`/`R_tw` maxima,
 general control/interface/infinite-history resource laws; and full Lean
-formalizations of the general Round-21 theorem, shared-interface gluing and
-operational DAG equivalence.  No open problem is claimed solved by bounded
+formalizations of all-`t` projective-family/half-integrality existence (certificate
+scope only) and general network shared-interface gluing beyond the proved finite
+partition-table theorem, plus operational DAG equivalence.  No open problem is claimed solved by bounded
 certificates, and no priority/novelty or completed-universal-theory claim is
 made.

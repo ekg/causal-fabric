@@ -181,6 +181,7 @@ def test_necessary_organization_theorem_map_coverage(check_result):
 def test_necessary_organization_claims_ledger_schema(check_result):
     by = _by_name(check_result)
     assert by["claims_schema"]["passed"], by["claims_schema"]
+    assert by["claims_theorem_map_correspondence"]["passed"], by["claims_theorem_map_correspondence"]
     with (META_DIR / "claims.tsv").open(newline="", encoding="utf-8") as f:
         reader = csv.DictReader(f, delimiter="\t")
         assert reader.fieldnames == checker.CLAIM_COLUMNS

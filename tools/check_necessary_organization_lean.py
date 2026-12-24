@@ -237,6 +237,44 @@ def check() -> tuple[bool, list[dict[str, object]], dict[str, object]]:
         claims_detail = "claims.tsv schema/ids/statuses/owner/round valid" if claims_ok else "; ".join(errs[:8])
     add("claims_schema", claims_ok, claims_detail)
 
+    # 6. declaration-to-claim correspondence: module coverage, declaration token
+    # coverage, and status consistency against theorem_map.
+    corr_errors: list[str] = []
+    if CLAIMS.exists() and THEOREM_MAP.exists():
+        with THEOREM_MAP.open(newline="", encoding="utf-8") as f:
+            tm_rows = list(csv.DictReader(f, delimiter="\t"))
+        tm_by_id = {r.get("assignment", "").strip(): r for r in tm_rows}
+        with CLAIMS.open(newline="", encoding="utf-8") as f:
+            c_rows = list(csv.DictReader(f, delimiter="\t"))
+        for r in c_rows:
+            cid = r.get("id", "").strip()
+            tr = tm_by_id.get(cid)
+            if tr is None:
+                corr_errors.append(f"{cid}:missing_theorem_map_row")
+                continue
+            decls = [d.strip() for d in tr.get("lean_declarations", "").split(";") if d.strip()]
+            modules = sorted({d.split(".")[1] for d in decls if d.startswith("NecessaryOrganization.") and len(d.split(".")) >= 3})
+            claim_blob = " ".join([r.get("claim", ""), r.get("evidence", ""), r.get("source", "")])
+            for mod in modules:
+                if mod not in claim_blob:
+                    corr_errors.append(f"{cid}:module_not_in_claim:{mod}")
+            names = [d.split(".")[-1] for d in decls if d.startswith("NecessaryOrganization.")]
+            if names and not any(nm in claim_blob for nm in names):
+                corr_errors.append(f"{cid}:no_declaration_in_claim")
+            mstat = tr.get("status", "").strip().lower()
+            cstat = r.get("status", "").strip().lower()
+            if cstat == "proved" and mstat.startswith("open"):
+                corr_errors.append(f"{cid}:proved_claim_but_open_map")
+            if mstat.startswith("proved") and "open" not in mstat and "partial" not in mstat:
+                if cstat not in {"proved", "independently reproduced"}:
+                    corr_errors.append(f"{cid}:map_proved_but_claim_{cstat}")
+    else:
+        corr_errors.append("missing_claims_or_theorem_map")
+    add("claims_theorem_map_correspondence", not corr_errors,
+        "claims module/declaration coverage and status consistency against theorem_map"
+        if not corr_errors else "; ".join(corr_errors[:8]))
+    details["correspondence_errors"] = corr_errors
+
     passed = all(bool(r["passed"]) for r in results)
     return passed, results, details
 

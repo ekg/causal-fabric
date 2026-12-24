@@ -60,7 +60,7 @@ THEOREMS: Dict[str, Any] = {
         "name": "Gauge-correct objects: M(T) compact, Delta_T = pi(M(T)), n=3 bijection, B is only G_U-invariant",
         "status": "proved",
         "statement": (
-            "B(T) is invariant under local unitaries only: D_2 = (diag(1,sqrt2))^{x3} GHZ_3 has profile "
+            "B(T) is invariant under local unitaries only: D_2 = (diag(1,2^{1/6}))^{x3} GHZ_3 = |000>+sqrt(2)|111> has profile "
             "{1/3,2/3} while GHZ_3 has {1/2,1/2}, so an invertible local filter changes B. M(T) and Delta_T are "
             "G_GL-invariant, B(T) in M(T), M(T) is compact and nonempty, and Delta_T = pi(M(T)) for every n "
             "(pi is continuous on the compact profile space). For n=3 every bipartition is a singleton cut, so pi "

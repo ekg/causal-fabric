@@ -251,7 +251,9 @@ Then, writing `rho(P)=max_{e in supp(p)} min(e,n-e) = dep(P)`:
 (ii)   A(C) = max_s R_s * tau(C) >= rho(P) ;
 (iii)  if every R_s <= R0 then tau(C) >= ceil(rho(P)/R0) ;
 (iv)   if tau(C) <= tau0 then max_s R_s >= ceil(rho(P)/tau0) ;
-(v)    Omega(C) = n * sum_s (2 R_s + 1) >= n * (2 rho(P) + 1) .
+(v)    for tau(C)>=1 (all non-identity P), Omega(C) = n * sum_s (2 R_s + 1)
+       >= n * (2 rho(P) + 1); the identity tau=0 empty presentation has
+       Omega=0 and is handled separately.
 ```
 
 **Proof.** By induction on layers, after `s` layers the state of cell `i`
@@ -268,9 +270,11 @@ dependence only on the ball of radius `S < rho(P)`. Hence (i). Now
 `max_s R_s * tau >= sum_s R_s` because each of the `tau` radii is at most the
 maximum; this gives (ii). Under `R_s <= R0`, `rho <= Sigma <= R0*tau`, giving
 (iii); under `tau <= tau0`, `rho <= tau*max R <= tau0*max R`, giving (iv).
-Finally `Omega = n(2 Sigma + tau) >= n(2 rho + 1)` since `Sigma >= rho` and
-`tau >= 1` for a non-identity tensor (for identity `rho=0`, `tau=0`, both sides
-0). `square`
+Finally, for every presentation with `tau>=1` (in particular every
+non-identity tensor) `Omega = n(2 Sigma + tau) >= n(2 rho + 1)` since
+`Sigma >= rho` and `tau >= 1`. For the identity tensor the empty `tau=0`
+presentation has `Omega=0`; it is a separate identity edge and must not be
+substituted into the `n(2rho+1)` formula (`0 < n`). `square`
 
 *Bridge status and scope warning.* This is an explicit bridge from the
 tensor-level dependency support invariant `rho` to causal costs, valid over all
@@ -290,7 +294,7 @@ binary `P` with graph tensor `T_P`:
 ```
 A_min(T_P) = rho(P) ,
 minimum one-layer radius = rho(P) ,
-Omega_min(T_P) = n * (2 rho(P) + 1) .
+Omega_min(T_P) = n * (2 rho(P) + 1)   (for P != 1; Omega_min(T_1)=0).
 ```
 
 *Proof.* Lower bounds are R18CA-04 (i, ii, v). Upper bounds: the single layer
@@ -298,8 +302,9 @@ of radius `rho(P)` with local map
 `f(z_{-rho..rho}) = sum_e p_e z_e` (GF(2)-linear) computes `Phi(x)=Px` exactly
 and is a legitimate model-G presentation: depth `1`, radius `rho`, so
 `A = rho`, one-layer radius `rho`, and
-`Omega = n(2rho+1)` for non-identity P or tau>=1. For `P=1` (`rho=0`) the empty presentation gives `A=0`, `Omega=0<n`
-and identity; the formulas agree. `square`
+`Omega = n(2rho+1)` for non-identity P or tau>=1. For `P=1` (`rho=0`) the
+empty presentation gives `A=0`, `Omega=0<n`; this identity edge is handled
+separately and does not satisfy the non-identity lower-bound formula. `square`
 
 **Part B (extensive separation for the matched pair).** Let `n>=5`, `3∤n`,
 `P_n=1+S+S^{-1}`, `Q_n=P_n^{-1}`. By R18CA-02, `rho(P_n)=1` and

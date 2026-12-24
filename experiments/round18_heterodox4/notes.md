@@ -78,6 +78,20 @@ found residual stale text/subclaims and one stale results theorem statement:
 
 ---
 
+## 0.1 Post-audit coordinator remediation update
+
+After this audit (base `d34c40d`), the coordinator fixed all residual stale
+items listed below in the target lanes: `ca_bridge` R18CAB-04 full-window
+caveat/notes/permutation-shift reversible scope/semigroup table, corrected
+`geometry_monotones` OA notes and claim06 (`m*=1` for OA_minus),
+`ca_spacetime` identity displays (`Omega=0<n`), and `moment_spectral`
+`D_2=(diag(1,2^{1/6}))^{x3}GHZ_3=|000>+sqrt(2)|111>` notation.  The historical
+audit findings remain in Section 0 below and in claims `R18HET4-03/14/16`;
+the runner's current read-only report (`C04_post_audit_residual_remediation_confirmed`)
+verifies all residual flags are now false and corrected caveats/values are
+present.  At the audit snapshot, the findings were real and load-bearing; no
+historical verdict is erased.
+
 ## 1. Scope, provenance and exact arithmetic
 
 Targets audited read-only (hashed in `manifest.json`): `ROUND18_BRIEF.md`,

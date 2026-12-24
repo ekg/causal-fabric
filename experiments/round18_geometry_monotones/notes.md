@@ -67,8 +67,9 @@ tensor-power structure theorem and a sharp no-go package:
    minimal identity `s_8` cited from Amitsur–Levitzki via PI-degree 4.
 4. **Slice-closed tensor-power theorem.**  If the span of exact-length `m`
    slice products equals `A(T)` then `A(T^{x n}) = A(T)^{x n}` for all
-   `n >= 1`.  Verified hypothesis degrees: `m* = 1,1,1,1,2,2,3` for
-   `T_trivial, T_alt, OA_plus, <4>_4, T_pauli, K4, OA_minus`.  All-`n` values:
+   `n >= 1`.  Verified hypothesis degrees: `m* = 1,1,1,1,2,2,1` for
+   `T_trivial, T_alt, OA_plus, <4>_4, T_pauli, K4, OA_minus` (all OA word
+   spans `[16,16,16]`; post-GF4 correction).  All-`n` values:
    `dim A = 4^n` vs `16^n`, centre `4^n` vs `1`, PI-degree `1` vs `4^n`,
    commutator `0` vs `16^n - 1`.  Per-copy exponents: `log2 dim A = 2` vs `4`,
    `log2 PI = 0` vs `2`.
@@ -101,9 +102,11 @@ tensor-power structure theorem and a sharp no-go package:
 8. **Separation table and no-go ledger N1–N6**, with the computed GL
    invariants (cut ranks, stabilizer dimension `9/9/9/15/9/6/12`, stabilizer
    derived dimension `0/3/0/12/0/0/0`) separating `T_pauli` from
-   `T_trivial/T_alt/OA_plus`, `OA_minus` from `OA_plus`, and `K4`, `<4>_4`
-   from the rest; the pairs `(T_trivial, T_alt)` and `(T_trivial, OA_plus)`
-   remain blind for the computed invariants (committed data covers them).
+   `T_trivial/T_alt/OA_plus/OA_minus`, `K4` from `OA_plus/OA_minus/<4>_4`,
+   and `<4>_4` from `OA_plus/OA_minus`; the pairs `(T_trivial, T_alt)` and
+   `(OA_plus, OA_minus)` remain blind for all computed GL invariants
+   (committed data covers them; the earlier five-tensor/OA_plus C^4 claims are
+   preserved as refuted historical data).
 9. **Honest open ledger (OPEN-1..6)** and negative findings preserved.
 
 ---
@@ -173,8 +176,8 @@ All values exact (`data/results.json: checks.slice_algebra_catalog`).
 | `T_pauli` | `0,1\|2,3` | 4 | 16 | 1 | 15 | 16 | `[4]` | 4 | 2 | 1 | 16 |
 | `T_alt` | `0,1\|2,3` | 4 | 4 | 4 | 0 | 4 | `[1,1,1,1]` | 1 | 1 | 4 | 4 |
 | `K4` | `0,1\|2,3` | 4 | 16 | 1 | 15 | 16 | `[4]` | 4 | 2 | 1 | 16 |
-| `OA_plus` | `0,1\|2,3` | 4 | 16 | 1 | 15 | 16 | `[4]` | 4 | 1 | 1 | 16 |
-| `OA_minus` | `0,1\|2,3` | 4 | 16 | 1 | 15 | 16 | `[4]` | 4 | 1 | 1 | 16 |
+| `OA_plus` | `0,1\|2,3` | 16 | 16 | 1 | 15 | 16 | `[4]` | 4 | 1 | 1 | 16 |
+| `OA_minus` | `0,1\|2,3` | 16 | 16 | 1 | 15 | 16 | `[4]` | 4 | 1 | 1 | 16 |
 | `<4>_4` | `0,1\|2,3` | 4 | 4 | 4 | 0 | 4 | `[1,1,1,1]` | 1 | 1 | 4 | 4 |
 | `MM2(0,1\|2)` | 3-party | 4 | 16 | 1 | 15 | 16 | `[4]` | 4 | 2 | 1 | 16 |
 | `MM2(0,2\|1)` | 3-party | 4 | 4 | 1 | 3 | 4 | `[2]` | 2 | 1 | 4 | 4 |
@@ -183,8 +186,8 @@ All values exact (`data/results.json: checks.slice_algebra_catalog`).
 | `T_x` | `0,1\|2` | 2 | 2 | 0 | 1 | 1 | – | – | 1 | 1 | 4 |
 
 Exact-length word spans: `[4,4,4]` for the `C^4` tensors; `[4,16,16]` for
-`T_pauli` and `K4`; `[4,10,16]` for `OA_minus`; `[4,16,16]` for `MM2(0,1|2)`
-and `[4,4,4]` for `MM2(0,2|1)`.
+`T_pauli`, `K4`, and `MM2(0,1|2)`; `[16,16,16]` for `OA_plus` and
+`OA_minus`; and `[4,4,4]` for `MM2(0,2|1)`.
 
 **Unit normalization.**  `<r>_4` in local dimension 4: `dim L = dim A =
 dim Z = r` for `r = 1,2,3,4`, PI-degree `1`.
@@ -193,8 +196,8 @@ dim Z = r` for `r = 1,2,3,4`, PI-degree `1`.
 `T_trivial`: `dim A = 4` at `(0,1),(1,0),(2,3),(3,2)` and `16` at the other
 eight; `T_pauli`: `16` at ten schemes and `4` at `(2,3),(3,2)`.  Three-scheme
 table for all seven tensors: `T_trivial` `(0,1|2,3)=4`, `(0,2|1,3)=16`,
-`(2,3|0,1)=4`; `T_pauli` `16, 16, 4`; `K4` `16, 16, 16`; `OA_plus` `4, 16,
-4`; `OA_minus` `16, 16, 4`; `T_alt` `4, 16, 4`; `<4>_4` `4, 4, 4`.  The
+`(2,3|0,1)=4`; `T_pauli` `16, 16, 4`; `K4` `16, 16, 16`; `OA_plus` `16, 16,
+16`; `OA_minus` `16, 16, 16`; `T_alt` `4, 16, 4`; `<4>_4` `4, 4, 4`.  The
 separation of the Pauli pair therefore requires the "input-pair" slicing
 `(0,1|2,3)` (slices indexed by the correlated output legs); slicing
 `(2,3|0,1)` is blind (both `C^4`).
@@ -205,7 +208,8 @@ criterion; block degrees are the unique solution of `sum n_i^2 = dim A`,
 `#blocks = dim Z`; `T_trivial` slices are the four commuting
 Klein-group permutation matrices (a closed commutative algebra `C^4`);
 `T_pauli` slices are four `4 x 4` matrices whose length-2 products span
-`Mat_4` (dim 16); `OA_minus` requires length-3 products (`dim L^2 = 11`);
+`Mat_4` (dim 16); `OA_plus` and `OA_minus` already have length-1 slice
+span 16 (`dim L = dim A = 16`, `m* = 1`);
 `MM2(0,2|1)` slices span `M_2`.
 
 ---
@@ -216,16 +220,18 @@ Klein-group permutation matrices (a closed commutative algebra `C^4`);
 `(1,3,5,7,9,11,13)`; crossing cuts are masks 5 and 9; singleton cuts are
 masks 1, 7, 11, 13.
 
-- `T_trivial, T_pauli, T_alt, OA_plus, OA_minus`: identical Gram
-  characteristic polynomials on all seven masks, profile
-  `[4,4,16,4,16,4,4]`, all cuts flat, identical traces (`16`).
+- `T_trivial, T_pauli, T_alt`: identical Gram characteristic polynomials on
+  all seven masks, profile `[4,4,16,4,16,4,4]`, all cuts flat, identical
+  traces (`16`). `OA_plus, OA_minus`: separate matched pair with profile
+  `[4,16,16,4,16,4,4]`, all cuts flat, identical traces (`16`).
 - `K4`: profile `[4,4,16,4,4,4,4]` (all flat); characteristic-polynomial
   vector distinct from every other catalogue tensor.
 - `<4>_4`: profile `[4,4,4,4,4,4,4]`, traces `4`.
 - PT rank of the `(01)|(23)` Gram matrix in leg 0: `4` for `T_trivial`,
   `T_alt`, `<4>_4`; `16` for `T_pauli`, `K4`, `OA_plus`, `OA_minus`.
   (`T_trivial` PT charpoly `lambda^12 (lambda-4)^4` reproduces the committed
-  R17PAULI value; `OA_minus` rank 10 is new exact data.)
+  R17PAULI value; `OA_plus`/`OA_minus` PT rank 16 is the post-GF4 corrected
+  value (the earlier rank-10 claim is preserved as refuted historical data).)
 
 Thus `T_trivial,T_pauli,T_alt` are indistinguishable by complete labelled spectra
 and `OA_plus,OA_minus` form a separate matched pair; slice-algebra invariants
@@ -285,9 +291,9 @@ reverse inclusion holds because the Kronecker product of `n` slices lies in
 `L^{x n} <= A^{x n}` and `A^{x n}` is an algebra. ∎
 
 **Exact hypothesis certificates.**  Exact-length word spans (lengths 1..3):
-`T_trivial [4,4,4]` (`m*=1`), `T_alt [4,4,4]` (`1`), `OA_plus [4,4,4]`
+`T_trivial [4,4,4]` (`m*=1`), `T_alt [4,4,4]` (`1`), `OA_plus [16,16,16]`
 (`1`), `<4>_4 [4,4,4]` (`1`), `T_pauli [4,16,16]` (`2`), `K4 [4,16,16]`
-(`2`), `OA_minus [4,10,16]` (`3`).
+(`2`), `OA_minus [16,16,16]` (`1`).
 
 **Direct `n = 2` exact checks (cheap cases).**  `T_trivial^{x 2}`: dims
 `(16,16,16,16)`, 256 support terms, `dim A = 16 = 4^2`, centre 16,
@@ -303,8 +309,8 @@ with `m* = 2`; the 256-dimensional closure is **not** computed directly.
 
 | tensor | `dim A` per copy | `log2 dim A` per copy | `log2 Z` per copy | `log2 PI` per copy |
 |---|---|---|---|---|
-| `T_trivial, T_alt, OA_plus, <4>_4` | `4^n` | 2 | 2 | 0 |
-| `T_pauli, K4, OA_minus` | `16^n` | 4 | 0 | 2 |
+| `T_trivial, T_alt, <4>_4` | `4^n` | 2 | 2 | 0 |
+| `T_pauli, K4, OA_plus, OA_minus` | `16^n` | 4 | 0 | 2 |
 
 So the *additive* `log dim A` capacity and the *max-type* `log PI-degree`
 capacity both separate the Pauli pair along tensor powers (rates 2 vs 4 and
@@ -327,8 +333,8 @@ Invertible local maps used (exact determinants): `U1` (`det = -13`), `U2`
 | `<4>_4` | id | 4 | 4 | `[1,1,1,1]` | 4 | 4 |
 | `<4>_4` | `U2` all four legs | 16 | 1 | `[4]` | 4 | 10 |
 | `T_pauli` | id | 16 | 1 | `[4]` | 4 | 16 |
-| `OA_plus` | id | 4 | 4 | `[1,1,1,1]` | 4 | 4 |
-| `OA_plus` | `U1` legs 0,2 | 16 | 1 | `[4]` | 4 | 16 |
+| `OA_plus` | id | 16 | 1 | `[4]` | 16 | 16 |
+| `OA_plus` | `U1` legs 0,2 | 16 | 1 | `[4]` | 16 | 16 |
 
 Consequences (exact):
 
@@ -340,9 +346,9 @@ Consequences (exact):
    `M M^T` — verified exactly above.)
 2. The orbit-supremum of `dim A` is `16 = dim Mat_4` for `<4>_4` (via `U2`)
    and for `T_pauli` (already at the identity); it separates nothing.
-3. Slice-algebra isomorphism types of the catalogue: `C^4` type
-   `{T_trivial, T_alt, OA_plus, <4>_4}`; `Mat_4` type
-   `{T_pauli, K4, OA_minus}`; and `A(U2 . <4>_4) = Mat_4` too.
+3. Slice-algebra isomorphism types of the catalogue (post-GF4 correction):
+   `C^4` type `{T_trivial, T_alt, <4>_4}`; `Mat_4` type
+   `{T_pauli, K4, OA_plus, OA_minus}`; and `A(U2 . <4>_4) = Mat_4` too.
 4. **Conditional no-go.**  Universal spectral points are invariant under
    invertible local maps: if `S = (A_0 (x) ... (x) A_k) T` with invertible
    `A_i` then `S <= T` and `T <= S`, so monotonicity gives `phi(S) = phi(T)`.
@@ -401,8 +407,9 @@ Consequences (exact):
 
 **Verdicts.**  No candidate satisfies all four universal-spectral-point
 axioms.  `dim_span = dim L = r_{row,col}` (cut rank) is the unique spectral
-point in the table (CVZ Example 1.4 gauge point) and is blind on the five
-isospectral tensors.  `pt_rank` fails monotonicity because it is not
+point in the table (CVZ Example 1.4 gauge point) and is blind on the three
+isospectral tensors `{T_trivial,T_pauli,T_alt}` and the separate matched pair
+`{OA_plus,OA_minus}`.  `pt_rank` fails monotonicity because it is not
 GL-invariant.  Stabilizer dim and derived dim are genuine local-GL invariants
 (monotonicity-consistent) but not normalized.
 
@@ -441,9 +448,11 @@ GL-invariant): PT rank (`4, 16, 4, 16, 16, 16, 4`).
 - **N2.**  Conditional type-functional no-go (Section 7): any spectral point
   factoring through the primary slice-algebra isomorphism type equals `4` on
   all seven catalogue tensors.
-- **N3.**  The five isospectral tensors share profile `[4,4,16,4,16,4,4]`;
-  every rank-only spectral point is a gauge point (committed R17SPEC3
-  Theorem 2), hence blind on them; all quantum-flat values equal `4`.
+- **N3.**  The three isospectral tensors `{T_trivial,T_pauli,T_alt}` share
+  profile `[4,4,16,4,16,4,4]`; `{OA_plus,OA_minus}` form a separate matched
+  pair with profile `[4,16,16,4,16,4,4]`; every rank-only spectral point is a
+  gauge point (committed R17SPEC3 Theorem 2), hence blind on them; all
+  quantum-flat values equal `4`.
 - **N4.**  Non-laminar/crossing upper quantum functionals are not spectral
   (BCFLN Theorem 3.14, Claim D.3 order dependence); no lane claim uses a
   crossing distribution.
@@ -457,7 +466,8 @@ GL-invariant): PT rank (`4, 16, 4, 16, 16, 16, 4`).
 ## 10. Honest open ledger
 
 1. **OPEN-1** Existence of a universal spectral point separating any two of
-   `T_trivial, T_pauli, T_alt, OA_plus, OA_minus` (all known values equal `4`).
+   `T_trivial, T_pauli, T_alt`, or of `OA_plus, OA_minus` (all known values
+   equal `4`).
 2. **OPEN-2** Orbit-minimum of `dim A` over invertible local maps for
    `T_trivial` vs `T_pauli` (supremum is `16` for both; minimum not
    determined).

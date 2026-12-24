@@ -44,7 +44,7 @@ delivers:
 3. **Additive ring-CA bridge formulas** (`R18CAB-03`): `delta = rho(P)`,
    `W_R_min = 2N(rho+1)`, the exact depth-conditioned Pareto curve
    `W_R_min(tau) = 2N(rho+tau)`, `tau*R >= rho`, the exact contiguous-cut
-   formula `X_A = sum_s 2R_s(R_s+1)` and `V*X_A >= 2N rho(rho+1)`, and **exact
+   formula `X_A = sum_s 2R_s(R_s+1)` and `V*X_A >= 2N rho(rho+1)` for full-window contiguous-arc presentations (sparse-offset counterexamples in audit D2), and **exact
    unit-radius depth `D_1` via BFS over the radius-one multiplicative
    semigroup `S_N`** (including exact `D_1 = infinity` for unreachable masks).
 4. **All-`m` analytic asymptotic static-vs-causal separation** (`R18CAB-04`):
@@ -65,8 +65,11 @@ delivers:
    leg-permutation-invariant functional can see the exact factor-2 frame-depth
    tradeoff. Plus an exact affine-coset separation (identity vs output
    complement: identical `B`, `W_R_min = 0` vs `2N`).
-7. **Reversible class exact bridge with zero gap** (`R18CAB-08`, honest
-   negative): no separation inside reversible linear ring CA.
+7. **Permutation-shift subclass exact bridge with zero gap** (`R18CAB-08`,
+   corrected scope): singleton `B`-fibers `{S^s}` and `Delta=0` for shifts;
+   general reversible linear circulant CA are not zero-gap (audit D1:
+   Rule-150 mask 131/167 vs inverse 109 at N=8 gives `D_1=1 vs3`,
+   `W_R_min=32 vs64`; the earlier general reversible-linear claim is refuted).
 8. **Partitioned / blocked CA tradeoff** (`R18CAB-09`): exact Frobenius
    decoupling identity for every linear radius-one rule; for Rule 150 the same
    tensor has three declared presentations with exact cost vectors and exact
@@ -235,7 +238,7 @@ W_R(C) >= 2N(rho + tau) >= 2N(rho + 1) ;
 W_R_min(T_P) = 0 for P = 1 (identity) and 2N(rho(P)+1) exactly for P != 1 ;
 W_R_min over depth-tau presentations (tau >= 1) = 2N(rho(P)+tau) ;
 tau * R(C) >= rho(P) ;
-contiguous arc A of size m, R_s <= min(m, N-m):
+full-window contiguous arc A of size m, R_s <= min(m, N-m):
     X_A(C) = sum_s 2 R_s (R_s + 1) ;   V(C) X_A(C) >= 2N rho(rho+1) ;
 D_1(T_P) = shortest word length of P in the semigroup S_N = <radius-one masks> ;
 D_1(T_P) >= rho(P) with equality iff P is a product of rho(P) radius-one masks.
@@ -247,8 +250,8 @@ is supported in `[-R_s, R_s]`; products are supported in
 `[-sum R_s, sum R_s]`, and reduction mod `N` never increases signed distance,
 giving `rho(p_C) <= sum R_s`. Then `W_R = 2N(sum R_s + tau)`, and a single
 layer with `O` = signed support of `P` attains `2N(rho+1)` (padding with
-zero-radius identity layers attains `2N(rho+tau)`). For a contiguous arc of
-size `m` with `R_s <= min(m, N-m)`, each signed offset `d = 1..R_s` contributes
+zero-radius identity layers attains `2N(rho+tau)`). For a full-window contiguous arc of
+size `m` with `O_s={-R_s..R_s}` and `R_s <= min(m, N-m)`, each signed offset `d = 1..R_s` contributes
 exactly `4d` directed crossing reads, so the layer contributes
 `sum_{d=1}^{R_s} 4d = 2R_s(R_s+1)`; Cauchy-Schwarz gives
 `X_A >= 2( (sum R_s)^2/tau + sum R_s )` and hence
@@ -288,17 +291,17 @@ preserves `S_N`. `square`
 
 | `N` | `|S_N|` | max word length | units | unreachable units | reversal-closed | inversion-closed | mixed duality pairs |
 |---|---|---|---|---|---|---|---|
-| 2 | 4 | 1 | 2 | 0 | yes | yes | 0 |
-| 3 | 8 | 1 | 3 | 0 | yes | yes | 0 |
-| 4 | 16 | 1 | 8 | 0 | yes | yes | 0 |
+| 2 | 4 | 2 | 2 | 0 | yes | yes | 0 |
+| 3 | 8 | 2 | 3 | 0 | yes | yes | 0 |
+| 4 | 16 | 3 | 8 | 0 | yes | yes | 0 |
 | 5 | 30 | 4 | 15 | 0 | yes | yes | 0 |
-| 6 | 40 | 5 | 24 | 18 | yes | yes | 0 |
+| 6 | 40 | 4 | 24 | 18 | yes | yes | 0 |
 | 7 | 98 | 9 | 49 | 0 | yes | yes | 0 |
 | 8 | 112 | 7 | 128 | 96 | yes | yes | 0 |
-| 9 | 198 | 7 | 189 | 180 | yes | yes | 0 |
+| 9 | 198 | 11 | 189 | 180 | yes | yes | 0 |
 | 10 | 240 | 10 | 480 | 420 | yes | yes | 0 |
 | 11 | 682 | 35 | 1023 | 682 | yes | yes | 0 |
-| 12 | 292 | 7 | 1536 | 1524 | yes | yes | 0 |
+| 12 | 292 | 9 | 1536 | 1524 | yes | yes | 0 |
 | 13 | 1092 | 26 | 4095 | 3822 | yes | yes | 0 |
 
 **Consequence (honest negative).** Unit-radius realizability is a strong
@@ -324,7 +327,7 @@ Then:
 (e) B(T_P) = B(T_{P^{-1}}) on all 2^{2N}-2 labelled cuts, T_P != T_{P^{-1}} ;
 (f) D_1(T_P) = 1, D_1(T_{P^{-1}}) = d - 1 (exact) ;
     W_R_min = 4N vs N^2 (ratio exactly N/4 -> infinity) ;
-    tau*R = 1 vs N/2 - 1 ;  V*X_A lower bound 4N vs N^2(N/2 - 1).
+    tau*R = 1 vs N/2 - 1 ;  V*X_A lower-bound (full-window contiguous-arc presentations only) 4N vs N^2(N/2 - 1) (sparse-offset counterexamples audit D2).
 ```
 
 **Proof.** (a) char-2 Frobenius:
@@ -342,7 +345,7 @@ has three distinct monomials for `m >= 3`, so the order is exactly `2^{m-1}`.
 `P^2 != 1` since `d >= 4`. (f) `D_1 >= rho` (R18CAB-03) and the explicit
 realisations `P^1 = P`, `P^{d-1} = P^{-1}` give `D_1(P) <= 1`,
 `D_1(P^{-1}) <= d-1`, hence equality; `W_R_min = 2N(rho+1)` gives
-`4N` vs `2N(N/2) = N^2`; `V*X_A` from R18CAB-03(iv). `square`
+`4N` vs `2N(N/2) = N^2`; `V*X_A` from R18CAB-03(iv) for full-window contiguous-arc presentations (sparse-offset counterexamples audit D2). `square`
 
 **Exact certificate rows** (`asymptotic_separation.rows`, 0 failures):
 
@@ -481,7 +484,7 @@ functionals, the same no-go applies to the whole R18CAB-04 family. Presentation
 transport (ring dihedral relabeling) leaves all cost coordinates invariant by
 K8: no separation can come from transport, only from structural resources.
 
-### 7.3 Reversible linear class: exact bridge, zero gap (`R18CAB-08`)
+### 7.3 Permutation-shift subclass: exact bridge, zero gap (`R18CAB-08` corrected)
 
 For a permutation transfer matrix `P = S^s`, `rev(P^{-1}) = S^s = P`, so the
 duality partner is `P` itself and the `B`-fiber is the singleton `{S^s}`. The
@@ -489,10 +492,14 @@ labelled profile determines `s`; exact certificates: pairwise distinct
 profiles for all `N` shifts on 511 (`N=5`), 8191 (`N=7`), 32767 (`N=8`)
 canonical cuts, with an explicit distinguishing cut recorded. Costs:
 `D_1(T_{S^s}) = rho(S^s) = min(s, N-s)` exactly (BFS; `s=0` gives 0) and
-`W_R_min = 0` for `s=0` (identity tensor) and `2N(rho+1)` for `s != 0`. Hence inside the reversible linear class the
-static-to-causal bridge has **gap 0** and no two distinct reversible linear
-shifts are matched. The only reversible matched pair found is the affine
-identity/complement coset of §7.1.
+`W_R_min = 0` for `s=0` (identity tensor) and `2N(rho+1)` for `s != 0`. Hence
+inside the **permutation-shift subclass** the static-to-causal bridge has
+**gap 0** and no two distinct shifts are matched. **Historical correction:**
+the earlier claim that the entire reversible linear class has zero gap was
+refuted by audit D1 exact counterexamples (N=8 Rule-150 mask 131/inverse 109:
+identical complete spectra, `D_1=1 vs 3`, `W_R_min=32 vs 64`; N=5 masks
+19/13: `D_1=1 vs 2`, `W_R_min=20 vs 30`). General reversible linear circulant
+CA are not zero-gap.
 
 ---
 
@@ -607,8 +614,10 @@ exactly `N/4 -> infinity`.
   distinguish the R18CAB-04 pairs; estimator error `>= Delta_c/2`, unbounded.
 * **O2 (no-go, scoped).** Leg-permutation-invariant (unlabeled/transport)
   functionals cannot distinguish the exact factor-2 frame-depth pair.
-* **O3 (proved negative).** Reversible linear ring-CA `B`-fibers are
-  singletons; `Delta = 0`; no separation in the reversible linear class.
+* **O3 (proved negative, corrected scope).** Permutation-shift `B`-fibers are
+  singletons; `Delta = 0`; no separation in the permutation-shift subclass.
+  The historical claim for all reversible linear circulant CA is refuted by
+  audit D1 counterexamples (N=8 masks 131/109; N=5 masks 19/13).
 * **O4 (scope warning).** Depth without a range budget is trivial (`= 1` for
   every non-identity uniform CA tensor); use `D_1`, `D_R`, `W_R`, `W_a`, `X_A`.
 * **O5 (scope warning).** Cost is presentation-dependent (partitioned

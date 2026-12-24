@@ -429,7 +429,7 @@ def run_checks(raw: Dict[str, Any]) -> List[Dict[str, Any]]:
         "C03",
         "gauge_mismatch_B_is_only_local_unitary_invariant",
         passed,
-        "GHZ_3 is 1-uniform flat {1/2,1/2}; D_2 = (diag(1,sqrt2))^{x3}GHZ_3 has profile {1/3,2/3} and is B-matched to W_3; B is only G_U-invariant, M and Delta_T are G_GL-invariant with Delta_T = pi(M(T))",
+        "GHZ_3 is 1-uniform flat {1/2,1/2}; D_2 = (diag(1,2^{1/6}))^{x3} GHZ_3 = |000>+sqrt(2)|111> has profile {1/3,2/3} and is B-matched to W_3; B is only G_U-invariant, M and Delta_T are G_GL-invariant with Delta_T = pi(M(T))",
         {"ghz_ranks": r["GHZ3_profile"]["ranks"], "d2_spectra": [c["normalized_spectrum"] for c in d2w["D2_profile"]["cuts"]]},
     )
 

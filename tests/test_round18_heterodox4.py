@@ -157,37 +157,37 @@ def test_remediation_and_stale_findings():
     assert ccoh["claims_theorem2_open"]
     assert ccoh["results_n2_brackets"] == {"T_pauli": [6, 12],
                                            "T_trivial": [6, 16]}
-    assert ccoh["residual_check_name_old"]
-    assert ccoh["residual_check_detail_says_conditional"]
+    assert not ccoh["residual_check_name_old"]
+    assert not ccoh["residual_check_detail_says_conditional"]
     geo = rem["geometry_monotones"]
-    assert geo["notes_stale_count"] == 6
-    assert geo["claim06_stale_mstar3"]
+    assert geo["notes_stale_count"] == 0  # post-audit coordinator remediation
+    assert not geo["claim06_stale_mstar3"]
     assert geo["results_OA_values_corrected"]
     assert geo["claims02_mstar_corrected"]
     cab = rem["ca_bridge"]
-    assert not cab["results_R18CAB_04_statement_has_full_window_caveat"]
+    assert cab["results_R18CAB_04_statement_has_full_window_caveat"]
     assert cab["results_R18CAB_04_mentions_VXA_bound"]
     assert cab["claims_R18CAB_04_has_full_window_caveat"]
     assert cab["results_R18CAB_08_status"] == "refuted"
-    assert cab["notes_stale_reversible_heading"]
-    assert cab["notes_stale_reversible_paragraph"]
-    assert cab["notes_stale_zero_gap_item"]
-    assert cab["notes_stale_VXA_bound"]
+    assert not cab["notes_stale_reversible_heading"]
+    assert not cab["notes_stale_reversible_paragraph"]
+    assert not cab["notes_stale_zero_gap_item"]
+    assert not cab["notes_stale_VXA_bound"]
     cas = rem["ca_spacetime_notes"]
-    assert cas["notes_identity_slip_present"]
-    assert cas["notes_identity_both_sides_zero_line"] == 272
+    assert not cas["notes_identity_slip_present"]
+    assert cas["notes_identity_both_sides_zero_line"] is None
     assert cas["results_R18CA_04_has_identity_caveat"]
     assert cas["results_R18CA_05_has_identity_caveat"]
     assert all(rem["ca_nonlinear"].values())
     assert all(rem["operator_matroids"].values())
     assert all(rem["geometry_compression"].values())
     mom = rem["moment_spectral"]
-    assert mom["claims_R18MOM_02_stale_notation"]
-    assert mom["notes_stale_notation_line"] == 132
+    assert not mom["claims_R18MOM_02_stale_notation"]
+    assert mom["notes_stale_notation_line"] is None
     assert mom["results_has_correct_label"]
     root = rem["root_claims"]
-    assert root["R18GEOM_06_stale_mstar3"]
-    assert root["R18MOM_02_stale_D2"]
+    assert not root["R18GEOM_06_stale_mstar3"]
+    assert not root["R18MOM_02_stale_D2"]
     assert root["R18CAB_04_corrected_caveat"]
     assert root["R18CAB_08_refuted_status"]
     assert root["R18CA_04_identity_caveat"]

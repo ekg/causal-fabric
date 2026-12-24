@@ -129,7 +129,7 @@ Machine-readable in `data/results.json["definitions"]` (sections.DEFINITIONS).
 
 * `B` is only `G_U`-invariant.  Exact witness: `GHZ_3` is 1-uniform flat
   (`[1/2,1/2]` at every cut, ranks `[2,2,2]`), while
-  `D_2 = (diag(1,sqrt2))^{x3} GHZ_3` has profile `{1/3,2/3}` (weights
+  `D_2 = (diag(1,2^{1/6}))^{x3} GHZ_3 = |000>+sqrt(2)|111>` has profile `{1/3,2/3}` (weights
   `1,2`, normalized `(2/3,1/3)`) and is `B`-matched to `W_3`.
 * `M(T)`, `Delta_T` are `G_GL`-invariant by definition; `M(T)` is the closure
   of a bounded set, hence compact nonempty, and `B(T) in M(T)`.

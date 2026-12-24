@@ -262,26 +262,27 @@ def build_checks(hygiene: Dict[str, Any], reports: Dict[str, Any]) -> List[Dict[
     cas = rem["ca_spacetime_notes"]
     momr = rem["moment_spectral"]
     root = rem["root_claims"]
-    add("C04_residual_stale_text_and_subclaims_detected",
-        geo["notes_stale_count"] == 6 and geo["claim06_stale_mstar3"] and
-        geo["results_OA_values_corrected"] and
-        not cab["results_R18CAB_04_statement_has_full_window_caveat"] and
+    add("C04_post_audit_residual_remediation_confirmed",
+        geo["notes_stale_count"] == 0 and not geo["claim06_stale_mstar3"] and
+        geo["results_OA_values_corrected"] and geo["claims02_mstar_corrected"] and
+        cab["results_R18CAB_04_statement_has_full_window_caveat"] and
         cab["results_R18CAB_04_mentions_VXA_bound"] and
-        cab["notes_stale_reversible_heading"] and
-        cab["notes_stale_reversible_paragraph"] and
-        cab["notes_stale_zero_gap_item"] and cab["notes_stale_VXA_bound"] and
+        not cab["notes_stale_reversible_heading"] and
+        not cab["notes_stale_reversible_paragraph"] and
+        not cab["notes_stale_zero_gap_item"] and not cab["notes_stale_VXA_bound"] and
         cab["results_R18CAB_08_status"] == "refuted" and
-        cas["notes_identity_slip_present"] and
-        cas["notes_PartA_display_unqualified"] and
-        cas["notes_v_display_unqualified"] and
+        not cas["notes_identity_slip_present"] and
+        not cas["notes_PartA_display_unqualified"] and
+        not cas["notes_v_display_unqualified"] and
         cas["results_R18CA_04_has_identity_caveat"] and
         cas["results_R18CA_05_has_identity_caveat"] and
-        momr["claims_R18MOM_02_stale_notation"] and
-        momr["notes_stale_notation_line"] == 132 and
+        not momr["claims_R18MOM_02_stale_notation"] and
+        momr["notes_stale_notation_line"] is None and
         momr["results_has_correct_label"] and
-        root["R18GEOM_06_stale_mstar3"] and root["R18MOM_02_stale_D2"],
-        "stale ca_bridge results/notes, geometry notes/claim06/root06, "
-        "ca_spacetime identity slip, moment D2 notation detected")
+        not root["R18GEOM_06_stale_mstar3"] and not root["R18MOM_02_stale_D2"],
+        "post-audit coordinator remediation verified: CA bridge full-window/"
+        "permutation-shift caveats, geometry OA notes/claim06/root06, "
+        "ca_spacetime identity displays, moment D2 notation all fixed")
 
     add("C05_OA_GF4_true_and_buggy_certificates",
         oa["true_OA_profile_is_4_16_16_4_16_4_4"] and

@@ -300,6 +300,12 @@ ID_PREFIX = {
     "experiments/round18_moment_spectral/claims.tsv": "R18MOM-",
     "experiments/round18_wave2_audit/claims.tsv": "R18W2AUD-",
     "experiments/round18_wave3_audit/claims.tsv": "R18W3AUD-",
+    "experiments/round18_coherent_target_n4/claims.tsv": "R18CTN4-",
+    "experiments/round18_mm_border3/claims.tsv": "R18MB3-",
+    "experiments/round18_algebraic_asymptotic_sep/claims.tsv": "R18AAS-",
+    "experiments/round18_spectral_support2/claims.tsv": "R18SSP2-",
+    "experiments/round18_ca_2d/claims.tsv": "R18CA2D-",
+    "experiments/round18_ca_nonlinear3/claims.tsv": "R18CNL3-",
     "experiments/round18_mm_asymptotic2/claims.tsv": "R18MMAS2-",
     "experiments/round18_monotone_frontier4/claims.tsv": "R18MF4-",
     "experiments/round18_operator_algebra3/claims.tsv": "R18OA3-",
@@ -628,6 +634,12 @@ LEDGERS = [
     "experiments/round18_moment_spectral/claims.tsv",
     "experiments/round18_wave2_audit/claims.tsv",
     "experiments/round18_wave3_audit/claims.tsv",
+    "experiments/round18_coherent_target_n4/claims.tsv",
+    "experiments/round18_mm_border3/claims.tsv",
+    "experiments/round18_algebraic_asymptotic_sep/claims.tsv",
+    "experiments/round18_spectral_support2/claims.tsv",
+    "experiments/round18_ca_2d/claims.tsv",
+    "experiments/round18_ca_nonlinear3/claims.tsv",
     "experiments/round18_mm_asymptotic2/claims.tsv",
     "experiments/round18_monotone_frontier4/claims.tsv",
     "experiments/round18_operator_algebra3/claims.tsv",
@@ -679,7 +691,7 @@ def canonical_status(raw: str) -> str:
         or low.startswith("researcher inference")
     ):
         return "conjectural"
-    if low == "open" or "conjectural" in low or "coverage-limited negative" in low or "open_obstructed" in low or "register/open" in low:
+    if low == "open" or "conjectural" in low or "coverage-limited negative" in low or "open_obstructed" in low or "register/open" in low or "open_conditional" in low:
         return "conjectural"
     if low == "attested":
         return "independently reproduced"

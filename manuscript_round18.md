@@ -561,10 +561,11 @@ exact Koszul subspace ranks give `Rbar(M_n)>=2n^2-n` for `n=2,3,4,5`
 dimension-cap no-gos (`M_2:6<7`, `M_3:81/5` (ceil17), `M_4:30<31`,
 `M_5:625/13` (ceil49), `(3,4,4):176/7`). Its own `Q(M_5)` interval is
 `[12,15]` (explicit size-12 matching, integer-refinement upper 15; the cited
-odd-side exclusion gives `[12,14]`), with `Q(M_{3,4,4}) in [7,8]` open and
-coordinate-box maxima `3,4,4,6,7,9,12`; the rectangular table resolves 61 of
-64 formats with `1<=b,a,c<=4` exactly (only cyclic permutations of
-`(3,4,4)` remain in `[7,8]`); the `min(a,b,c)=1` family has exact
+odd-side exclusion gives `[12,14]`), with `Q(M_{3,4,4})=8` exact by
+`round18_mm_border3` (see below) and coordinate-box maxima `3,4,4,6,7,9,12`;
+the rectangular table resolves all 64 formats with `1<=b,a,c<=4` exactly
+(the snapshot's three open cyclic `(3,4,4)` windows `[7,8]` are closed in
+Section 4.8); the `min(a,b,c)=1` family has exact
 `Q=Qbar=min`, `R=Rbar=R~=abc`, `Delta=[min,abc]`. Squared bounds
 `M_9 in [36,45]`, `M_16 in [81,135]`, `M_25 in [144,325]`; exact omega
 brackets `2^omega<6`, `3^omega<14`, `4^omega<27`, `5^omega<46`,
@@ -684,6 +685,27 @@ non-monomial, non-character-rowspace restriction (diagonal excess 70), while
 `T_pauli^{⊗6}` target `2076` lies in the window `[216,2079]` (margin 3,
 diagonal excess 56) and the `CALG-1` feasible multiset of size `2079` has
 `sum(1/t)=sum(1/u)=4223/66<64`. All open windows remain open.
+
+**Exact `Q(M_{3,4,4})=8` and the infinite family `Q(M_{m,3,m})=2m`
+(`round18_mm_border3`).** All three cyclic permutations of `(3,4,4)` have
+subrank exactly 8, closing the last rectangular window: an explicit rational
+restriction `<8>_3<=M_{3,4,4}` contracts canonically to
+`diag(8,1,2,2,4,20,35,56)` (max entry 42, all constants nonzero), with upper
+bound 8 from quadratic/integer refinement at `(4,3,4)`; the witness is
+non-coordinate (coordinate box maximum remains 7). More generally
+`Q(M_{m,3,m})=2m` for every `m>=3` (symbolic non-degeneracy/eigenvalue
+compatibility plus exact witnesses `m=3..8`; all three leg orientations at
+`m=3..6`), with the sharp exception `Q(M_{2,3,2})=Q(M_{2,2,3})=3<4`.
+At `(4,3,4)` equality-case structure forces pairwise complementary 4-planes
+(`U_dims=[4,4,4]`, pair sums `[8,8,8]`), rank-one `Z_l`, and
+`s_1 lambda_1+s_2 lambda_2=-1`. Asymptotic windows improve:
+`Q~(M_{3,4,4}) in [8,12]`, `Q~(M_{m,3,m}) in [2m,3m]` with
+`Qbar_C=GR_C(M_{m,3,m})=3m-2` (`10` for `(3,4,4)`); `Q(M_{3,3,5}) in [6,7]`
+remains open; no improvement for `Q(M_5)`, `R(M_3)`, `R(M_4)` or border
+ranks, and no `omega>2` claim. The equality-case derivation uses the standard
+generic-basis Zariski-density lemma and exact rational checks; the upper
+bound uses the unrefereed Hexagon-derived quadratic bound while the witness is
+unconditional.
 
 ---
 
@@ -993,6 +1015,23 @@ min-dimension-1 equalities are verified. Unconditional chains
 `Delta_8 <~ C^4 oplus M_2 <~ M_2^{oplus 2}` and
 `Delta_16 <~ M_2^{oplus 4} <~ M_4` hold, with strict classes iff `omega>2`
 via exact polynomial checks in `2^omega`; no proof of `omega>2`.
+
+**Support/orbit-supremum evaluations and diagonal-filter witnesses (`round18_spectral_support2`).**
+On all-cuts-flat tensors the elementary lower flat-evaluation theorem
+`E_theta=R_theta=M^theta` holds for all `theta` (upper laminar equality
+cited conditionally); the non-flat matched pair `m0/m1` has exact brackets
+`7/2 <= E <= R <= log_2(12)`. Explicit rational orbit-suprema separate the
+B-matched `D_2/W_3` pair: WDGC13 support functional `-3/2` vs `-2`, uniform
+quantum functional `1` vs `log_2 3-2/3`, and purity-sum orbit-supremum
+`-3/2` vs `-5/3`. Torus phase-blindness has zero differences on a 16-filter
+grid, while the explicit rational diagonal filter `diag(1,2,4,8)` separates
+the `m0/m1` party-0 spectra. Majorization/pure-corner no-gos and
+rank-vector/candidate invariant no-gos (`det -5`, exact axiom failures) are
+reproduced; exact GL-invariant separations include `T_sk/S_prime`
+(`maxrank` 2 vs 3) and `m0/m1` dual slice `maxrank(W^perp)` (3 vs 2,
+common-kernel-certified). Fourier/Wedderburn relations, the `p_4`
+certificate and conditional `Delta_4/M_2` moment separation are recorded;
+no new universal spectral point is constructed.
 
 **Moment/orbit-supremum results (`round18_moment_asymptotic`).**
 (a) `M(T)` determines exactly the orbit-supremum functionals; `Delta_T` is a
@@ -1432,6 +1471,61 @@ and representative 3-block nonlinear layers have `q=4` (identity) or `12`
 are explicit (`Q_5` standard `q_min=16` vs layout-minimized `4`); no `B(T)`
 function determines these memory values.
 
+### 6.8 Left-permutive composition, dilation asymmetry and full window classification (`round18_ca_nonlinear3`)
+
+For local rules permutive in their minimal dependency offset, the exact
+composition endpoints are `D(f∘g)=[a_f+a_g, b_f+b_g]`, `f∘g` stays
+left-permutive, and
+`q_min(f∘g)=2^{max(0,b_f+b_g)-a_f-a_g}`; submultiplicativity is equality iff
+`max(0,b_f+b_g)=max(0,b_f)+max(0,b_g)` (strict defect only for mixed signs
+with `b_f+b_g<0`), giving `q_min(f^m)=q_min(f)^m` for every left-permutive
+rule and all `m` (484 ECA pairs, 762 triangular-power rows, 0 failures;
+explicit strict witness `30∘(x_{i-2}⊕x_{i-1})`: 8<16). Two-offset theorem:
+`|D|=2, max D>=0 => q_min=2^{b-a}` (170 rows, 0 failures); the boundary
+counterexample `AND(x_{i-2},x_{i-1})` has `q_min=3<4`. One-sided-permutive
+dilation theorem for all `u>=1`: `y_i=x_{i+u}⊕phi(x_{i-u},x_i)` has exact
+`q_min=(f_0+f_1)^u` (`3^u` for the 8 one-sided-column `phi`, `4^u` for
+XOR/XNOR), while the reflected orientation `y_i=x_{i-u}⊕phi(x_i,x_{i+u})`
+has `4^u`: exact causal-orientation asymmetry `(4/3)^u` at identical
+dependency offsets. Ring certificates `n in {5,7}` over all units and 10 ECA
+rules (100 rows, 0 failures) give `rho(Phi_m)=circ(m^{-1})` and orbit
+`q_min` values e.g. rule 30 on `n=5`: `4,9,16,3`. Exhaustive classification
+of all 65,536 rules on the four-cell window `(-1,0,1,2)` gives `q_min`
+distribution `{1:8, 2:32, 3:176, 4:1384, 5:4176, 6:11456, 7:27584, 8:20720}`;
+permutivity is sufficient (0 violations) but 20,760 rules attain `2^W`
+without it, and delay monotonicity has 0 violations. Obstructions O1-O6 and
+six open questions are recorded; no `B(T)`-based cost or static-to-causal
+bridge is claimed.
+
+### 6.9 Two-dimensional cellular boxes and transfer algebra (`round18_ca_2d`)
+
+For arbitrary deterministic layered maps on the `m x n` torus, a 2D box
+dependency-cone bridge gives `Sigma_u >= rho_rows`, `Sigma_v >= rho_cols`,
+exact `V_cone=(2 Sigma_u+1)(2 Sigma_v+1)` with minimum
+`(2 rho_1+1)(2 rho_2+1)`, relabeling-robust bound
+`(2 rho_1+1)(2 rho_2+1) >= |supp p|`, and the sharp communication-volume
+minimum for product rules `Omega_min = N(2 rho_1+2 rho_2+2)`, attained by two
+axis-aligned layers. Transfer algebra: `R_{m,n}=R_m (x) R_n`, product unit
+criterion, projection and dilation-lift homomorphisms, `Aut(Z_m x Z_n)`
+equivariance, CRT cyclic reduction when `gcd(m,n)=1`, and local-ring criterion
+for 2-power sides. 2D matched complete labeled boundary spectra
+(`lambda_{C^perp}=lambda_C` plus flat Gram charpoly) hold for every invertible
+symmetric GF(2) matrix; row/column width uncertainty is sharp on the product
+family. Extensive 2D separation with `Aut`-minimized coordinates:
+`Vol_aut=|supp|` attained, and `R_aut_iso=1 vs floor((L-1)/3)` exact on
+square tori; the dimension dichotomy gives 1D-reducible rules (explicit
+diagonal dilation `phi(i,j)=(i,i+j)`) versus product rules (proved
+irreducible by a generating-set argument), with `V_cone` separation
+`Theta(sqrt N)` vs `Theta(N)`. Repeated execution obeys the product power law
+and matched power spectra, with Frobenius-power intrinsic periodicity no-go for
+odd sides. **Honest correction:** the draft claim
+`Omega_min=N(2 rho_1+1)(2 rho_2+1)` and a quadratic `Omega` gain are false;
+the axis split is strictly cheaper, so the intrinsic `Omega` ratio
+`(2k+1)/3` coincides with the lifted 1D pair. The quadratic coordinate is
+`V_cone/|supp|`. Uncapped depth, spacetime volume and peak memory tie; no
+nonlinear 2D matched pair or 2D partitioned/radius-one-depth result is claimed;
+exhaustive all-cut spectra are at `N=8` only.
+
 ---
 
 ## 7. Heterodox critique, audits, and scope
@@ -1510,8 +1604,8 @@ is made.
    Theorem 4.2; open upper intervals are `181,724,2896,11585,46341` for
    `T_trivial n=4..8`); whether some finite target is attained. General
    `Q(T_omega)<=N/2` remains open; exact `Q(T(G_3))`, `Q(M_5)` in `[12,14]`,
-   rectangular `(3,4,4)`, `Q(M_m)` for `m>=5` and exact `R(M_3),R(M_4)`
-   remain open.
+   `Q(M_{3,3,5}) in [6,7]`, `Q(M_m)` for `m>=5` and exact `R(M_3),R(M_4)`
+   remain open (`Q(M_{3,4,4})=8` is now exact).
 2. `omega>2`; exact `R~(U_3)>3`; exact `Q~` of `OA±`, twisted, `K_4`-adjacent
    families; F~ multiplicity/additivity and spectral status outside `T_lq`;
    exotic universal spectral points and whether `M(T)` determines all

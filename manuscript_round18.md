@@ -886,74 +886,114 @@ or unsupported novelty claim is made.
 
 ## References
 
-1. M. Christandl, P. Vrana, J. Zuiddam, *Universal points in the asymptotic
-   spectrum of tensors*, arXiv:1709.07851v3 (26 May 2018), J. Amer. Math.
-   Soc. 36(1) (2023) 31–79, DOI 10.1090/jams/996.
-2. P. Vrana, J. Zuiddam, *The asymptotic spectrum of tensors is connected*
-   (arXiv:2611.34664v1, 2026; unrefereed preprint as recorded in lanes),
-   Theorems 1.1, 1.9, 6.7/6.8, Section 1.
-3. R. Kleinberg, *A nearly tight upper bound on tri-colored sum-free sets in
-   characteristic 2*, arXiv:1605.08416v1 (26 May 2016; only v1, unrefereed;
-   Definition 1/2, Theorem 1/2, Section 3).
-4. R. Kleinberg, N. Sawin, M. Speyer, *The growth rate of tri-colored
-   sum-free sets*, arXiv:1607.00047v3, Discrete Analysis 2018:12, DOI
-   10.19086/da.3734 (Theorems 1, 2, 13).
-5. K. Kopparty, S. Moshkovitz, J. Zuiddam, *Geometric rank of tensors and
-   subrank of matrix multiplication*, arXiv:2002.09472v3 / LIPIcs CCC 2020
-   Article 35, DOI 10.4230/LIPIcs.CCC.2020.35 (Theorems 1, 2, 3, 6, 12, 17).
-6. M. Christandl, F. Gesmundo, J. Zuiddam, *A gap in the subrank of tensors*,
-   arXiv:2212.01668v2 (definition/context, as recorded in lanes).
-7. J. M. Landsberg, *The border rank of the multiplication of 2x2 matrices is
-   seven*, J. Amer. Math. Soc. 19(2) (2006) 447–459; arXiv:math/0407224v3,
-   Theorem 4.1 and title theorem.
-8. V. Strassen, *The asymptotic spectrum of tensors and the exponent of matrix
-   multiplication*, FOCS 1986; *Relative bilinear complexity and matrix
-   multiplication*, J. reine angew. Math. 375/376 (1987) 406–443; *The
-   asymptotic spectrum of tensors*, J. reine angew. Math. 384 (1988) 102–152
-   (cited via CVZ/VZ records in lanes).
-9. P. Burgisser, M. Clausen, M. A. Shokrollahi, *Algebraic complexity theory*
-   (context for bilinear complexity).
-10. L. Piroli, J. I. Cirac, *Quantum cellular automata, tensor networks, and
-    area laws*, arXiv:2007.15371v3 / Phys. Rev. Lett. 125, 190402 (2020)
-    (background only; no quantum claim).
-11. J. A. Hernandez Serrano, P. Martin del Rey, *Reversible cellular automata
-    and Rule 150*, Appl. Math. Comput. (2019), DOI
-    10.1016/j.amc.2019.03.060 (Theorem 4, inverse transition dipolynomial; also
-    arXiv/repository version used by CA lanes).
-12. R. Derksen, V. Makam, *On non-commutative rank and tensor rank*, Linear
-    and Multilinear Algebra 66(6) (2018) 1069–1084, DOI
-    10.1080/03081087.2017.1337058, arXiv:1606.06701v1 (Definition 1.3,
-    Blow-up Lemma 1.8, Example 1.6, Proposition 1.11).
-13. G. Ivanyos, Y. Qiao, K. V. Subrahmanyam, *Constructive non-commutative
-    rank computation is in deterministic polynomial time*, ITCS 2017,
-    LIPIcs 67, 55:1–55:19, DOI 10.4230/LIPIcs.ITCS.2017.55,
-    arXiv:1512.03531v6 (Fortin-Reutenauer Theorem 1, c-shrunk subspace).
-14. A. M. Vershik, *Asymptotic approaches to the representation theory of
-    symmetric groups* / Rényi entropy background for moment-polytope
-    majorisation (as recorded in lane notes).
-15. V. Bhattiprolu, M. Ghosh, V. Guruswami, E. Lee, M. Tulsiani, *Approximate
-    hypergraph matching* / ALP references as recorded in committed
-    `round17_*` lanes (context only).
-16. M. Christandl, A. Lucia, P. Vrana, *Tensor flattening ranks and asymptotic
-    rank* (graph tensor/min-cut context, arXiv:1609.07476v2, Definition
-    1.1.1/Theorem 1.1.37; VC17 Theorem 1 as recorded in lanes).
-17. Y. N. Alman, H. Li, *Asymptotic rank of complete graph tensors* (CCC
-    2026; arXiv:2605.21738v2, Theorems 1.2/1.3, Table 1; recorded in lanes).
-18. M. Christandl et al., *Moment polytopes and asymptotic spectra*,
-    arXiv:2503.22633v1 (Theorem 1.4, 1.9, Example 4.4; unrefereed preprint,
-    conditional dependencies recorded).
-19. C. Hexagon (AI-generated note), `hexagon:2612.04515v1` (quadratic bound
-    statement; unrefereed, DNS fetch issue; self-contained reproof in
-    `round18_coherent_algebra`, not relied on as authority).
-20. A. Wigderson, J. Zuiddam, *Asymptotic spectra: theory, applications and
-    extensions*, Bull. Amer. Math. Soc. 63(2) (2026), DOI
-    10.1090/bull/1880, Theorem 4.22 (Strassen asymptotic subrank context).
-21. V. V. Williams et al., *Matrix multiplication exponent upper bound*,
-    arXiv:2404.xxxxx / VVWXZ24 as recorded in `round18_mm_connection`
-    (2.371552 upper bound, exact rational use only).
+1. V. Strassen, *Gaussian elimination is not optimal*, Numerische Mathematik 13
+   (1969) 354–356, DOI `10.1007/BF02165411` (7-term `M_2` algorithm).
+2. S. Winograd, *On multiplication of 2 x 2 matrices*, Linear Algebra and its
+   Applications 4 (1971) 381–388, DOI `10.1016/0024-3795(71)90009-7` (`R(M_2)>=7`;
+   metadata verified via Crossref reference list, direct publisher fetch HTTP 429
+   as recorded in lanes).
+3. A. Alder, V. Strassen, *On the algorithmic complexity of associative
+   algebras*, Theoretical Computer Science 15(2) (1981) 201–211, DOI
+   `10.1016/0304-3975(81)90070-0` (`R(A)>=2 dim A - t(A)`).
+4. J. M. Landsberg, *The border rank of the multiplication of two by two
+   matrices is seven*, Journal of the American Mathematical Society 19(2)
+   (2006) 447–459; arXiv:math/0407224v3, Theorem 4.1 and title theorem.
+5. S. Kopparty, G. Moshkovitz, J. Zuiddam, *Geometric rank of tensors and
+   subrank of matrix multiplication*, CCC 2020, LIPIcs 169, Article 35, 35:1–35:21,
+   DOI `10.4230/LIPIcs.CCC.2020.35`; Discrete Analysis 2023:1, DOI
+   `10.19086/da.73322`, arXiv:2002.09472v3, Theorems 1, 2, 3.
+6. M. Christandl, P. Vrana, J. Zuiddam, *Asymptotic tensor rank of graph
+   tensors: beyond matrix multiplication*, Journal of Computational Complexity
+   28 (2019) 57–111, DOI `10.1007/s00037-018-0172-8`, arXiv:1609.07476v2
+   (Definition 1.1.1, Examples 1.1.2/1.1.21, Definition 1.1.22, Theorems
+   1.1.34 and 1.1.37).
+7. P. Vrana, M. Christandl, *Entanglement distillation from
+   Greenberger–Horne–Zeilinger shares*, Communications in Mathematical Physics
+   352(2) (2017) 621–627, DOI `10.1007/s00220-017-2861-6`, arXiv:1603.03964v2,
+   Theorem 1.
+8. M. Christandl, P. Vrana, J. Zuiddam, *Universal points in the asymptotic
+   spectrum of tensors*, Journal of the American Mathematical Society 36(1)
+   (2023) 31–79, DOI `10.1090/jams/996`, arXiv:1709.07851v3, Theorem 1.1,
+   Example 1.4, Proposition 1.6, Remark 1.7, Theorem 3.30/Corollary 3.31,
+   Corollary 5.7.
+9. P. Vrana, J. Zuiddam, *The asymptotic spectrum of tensors is connected*,
+   arXiv:2611.34664v1 (25 Nov 2026; unrefereed preprint), Theorem 1.1.
+10. V. Strassen, *The asymptotic spectrum of tensors*, Journal für die reine
+    und angewandte Mathematik 384 (1988) 102–152, DOI
+    `10.1515/crll.1988.384.102`, Theorem 3.8 and Eq. (3.10).
+11. V. Strassen, *Degeneration and complexity of bilinear maps: some asymptotic
+    spectra*, Journal für die reine und angewandte Mathematik 413 (1991)
+    127–180, DOI `10.1515/crll.1991.413.127`.
+12. V. Vassilevska Williams, Y. Xu, Z. Xu, R. Zhou, *New bounds for matrix
+    multiplication: from alpha to omega*, SODA 2024, DOI
+    `10.1137/1.9781611977912.134`, arXiv:2307.07970v2 (abstract:
+    `omega <= 2.371552 = 2371552/1000000`).
+13. J. Alman, B. Li (listing and committed sibling text; arXiv listing author
+    B. Li), *Asymptotic rank speedup theorems, revisited*, arXiv:2605.21738v2
+    (23 Sep 2026; unrefereed preprint), Theorem 1.3 (`R~(cw_2) < 3.931`).
+14. M. Christandl, A. Lucia, P. Vrana, A. H. Werner, *Tensor network
+    representations from the geometry of entangled states*, SciPost Physics 9,
+    042 (2020), DOI `10.21468/SciPostPhys.9.3.042`, arXiv:1809.08185v2,
+    Proposition 15 (for `n=2`: `M_2` does not restrict to
+    `<3>_3`, `Q(M_2)<=2`; also notes the strict gap to border rank 3).
+15. R. Kleinberg, *A nearly tight upper bound on tri-colored sum-free sets in
+    characteristic 2*, arXiv:1605.08416v1 (26 May 2016; unrefereed v1 only),
+    Definition 1/2, Theorem 1/2, Section 3.
+16. R. Kleinberg, N. Sawin, M. Speyer, *The growth rate of tri-colored
+    sum-free sets*, Discrete Analysis 2018:12, DOI `10.19086/da.3734`,
+    arXiv:1607.00047v3, Theorems 1, 2, 13.
+17. M. Christandl, F. Gesmundo, J. Zuiddam, *A gap in the subrank of tensors*,
+    SIAM Journal on Applied Algebra and Geometry 7(4) (2023) 742–767, DOI
+    `10.1137/22M1543276`, arXiv:2212.01668v2 (context only).
+18. D. Hernández Serrano, A. Martín del Rey, *A closed formula for the inverse
+    of a reversible cellular automaton with (2R+1)-cyclic rule*, Applied
+    Mathematics and Computation 357 (2019) 23–34, DOI
+    `10.1016/j.amc.2019.03.060`, Theorem 4 (Rule-150 inverse
+    `D_k(x^3)`).
+19. O. Martin, A. M. Odlyzko, S. Wolfram, *Algebraic properties of cellular
+    automata*, Communications in Mathematical Physics 93(2) (1984) 219–258,
+    DOI `10.1007/BF01223745` (background additive CA polynomial representation).
+20. G. A. Hedlund, *Endomorphisms and automorphisms of the shift dynamical
+    system*, Mathematical Systems Theory 3(4) (1969) 320–375, DOI
+    `10.1007/BF01691062` (reversible CA finite-radius shift-commuting context).
+21. L. Piroli, J. I. Cirac, *Quantum cellular automata, tensor networks, and
+    area laws*, Physical Review Letters 125, 190402 (2020), DOI
+    `10.1103/PhysRevLett.125.190402`, arXiv:2007.15371v3 (background only; no
+    quantum claim).
+22. R. Derksen, V. Makam, *On non-commutative rank and tensor rank*, Linear and
+    Multilinear Algebra 66(6) (2018) 1069–1084, DOI
+    `10.1080/03081087.2017.1337058`, arXiv:1606.06701v1, Definition 1.3,
+    Definition 1.5, Lemma 1.8, Definition 1.9, Example 1.6, Proposition 1.11.
+23. G. Ivanyos, Y. Qiao, K. V. Subrahmanyam, *Constructive non-commutative
+    rank computation is in deterministic polynomial time*, ITCS 2017, LIPIcs
+    67, 55:1–55:19, DOI `10.4230/LIPIcs.ITCS.2017.55`, arXiv:1512.03531v6,
+    Definition 1.1, Fortin–Reutenauer Theorem 1, Definition 1.2.
+24. A. Gordienko, O. Schnabel, *On weak equivalences of gradings*,
+    arXiv:1704.07170v2 (11 May 2018), Section 2.1 (normalized 2-cocycles and
+    twisted group algebras).
+25. M. van den Berg, M. Christandl, V. Lysikov et al., *The moment polytope
+    of matrix multiplication is not maximal*, arXiv:2503.22633v1 (28 Mar 2025;
+    unrefereed v1), Definition 1.1, Theorems 1.2, 1.4, 1.9, Example 4.4.
+26. N. Botero, M. Christandl, T. C. Fraser, I. Leigh, H. Nieuwboer, *On
+    quantum functionals for higher-order tensors*, arXiv:2604.18283v2 (18 Sep
+    2026; unrefereed preprint), Theorem 3.14 / Claim D.3 (context only).
+27. G. Vengrovski (AI-generated work), *A quadratic bound for the exact subrank
+    of matrix multiplication*, `hexagon:2612.04515v1`, Version 1, 20 Dec 2026,
+    7 pages, <https://hexagonmath.org/2612.04515v1> and
+    <https://hexagonmath.org/pdf/2612.04515v1>. Direct DNS failed; fetched via
+    `https://r.jina.ai/...`. AI-generated and unrefereed; used only as a
+    provenance pointer, with an independent self-contained reproof in
+    `round18_coherent_algebra`.
+28. A. Wigderson, J. Zuiddam, *Asymptotic spectra: theory, applications and
+    extensions*, Bulletin of the American Mathematical Society 63(2) (2026),
+    DOI `10.1090/bull/1880`, Theorem 4.22 (author final 2025 PDF used as
+    recorded in `round18_geometry_compression`/`round18_q2_audit`).
 
-*All theorem numbers, URLs, versions and quote hashes are recorded in the
-cited lane `notes.md`/`data/results.json` provenance blocks;
+*The exact response ids, URLs, versions, quote hashes and theorem numbers are
+stored in the cited lane `notes.md` and `data/results.json` provenance blocks.
+2025–2026 preprints (`VZ26`, `2503.22633v1`, `2604.18283v2`, `2605.21738v2`,
+`Hexagon 2612.04515v1`) are unrefereed and are explicitly caveated wherever
+used. No priority or completed-theory claim is made.*
 
 ## Appendix A. Exact certificate/audit map
 

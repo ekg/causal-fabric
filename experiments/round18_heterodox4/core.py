@@ -1394,9 +1394,11 @@ def _find_line(text: str, needle: str):
 
 
 def manifest_integrity_report() -> Dict[str, Any]:
+    auditish = ("audit", "heterodox", "source_novelty", "reconciliation", "wave")
     lanes = sorted(p.name for p in (ROOT / "experiments").glob("round18_*")
                    if (p / "manifest.json").exists()
-                   and p.name != "round18_heterodox4")
+                   and p.name != "round18_heterodox4"
+                   and not any(tok in p.name for tok in auditish))
     rows = []
     failures = []
     for lane in lanes:

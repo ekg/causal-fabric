@@ -56,12 +56,12 @@
       "ok": true
     },
     {
-      "detail": "current 81 lanes; all manifest claim_counts/results hashes/self source hashes match; report/manuscript check-count ledgers consistent",
+      "detail": "current 82 lanes; all manifest claim_counts/results hashes/self source hashes match; report/manuscript check-count ledgers consistent",
       "name": "artifact_counts_consistency",
       "ok": true
     },
     {
-      "detail": "81/81 results_sha256 match; 1803 hash entries match; self source hashes all valid (historical audited_target_sha256 snapshot drift is reported separately)",
+      "detail": "82/82 results_sha256 match; 1818 hash entries match; self source hashes all valid (historical audited_target_sha256 snapshot drift is reported separately)",
       "name": "manifest_hash_verification",
       "ok": true
     },
@@ -98,26 +98,26 @@
   "data": {
     "artifact_consistency": {
       "claims": {
-        "claims_round18": 1096,
-        "claims_total": 5106,
+        "claims_round18": 1108,
+        "claims_total": 5118,
         "hash_entries": {
-          "audited_target_sha256": 1255,
+          "audited_target_sha256": 1268,
           "other": 55,
           "owned_source_sha256": 113,
-          "results_sha256": 81,
-          "source_sha256": 434
+          "results_sha256": 82,
+          "source_sha256": 441
         },
-        "lanes": 81,
-        "static_test_functions": 4177,
-        "static_test_functions_including_this_lane": 4205,
+        "lanes": 82,
+        "static_test_functions": 4188,
+        "static_test_functions_including_this_lane": 4216,
         "status_counts_round18": {
-          "conjectural": 75,
-          "independently reproduced": 198,
-          "proved": 791,
+          "conjectural": 76,
+          "independently reproduced": 201,
+          "proved": 799,
           "refuted": 32
         },
-        "tests_files": 336,
-        "tests_files_including_this_lane": 337
+        "tests_files": 337,
+        "tests_files_including_this_lane": 338
       },
       "goal_spec_certificate_count_mismatches": [
         {
@@ -181,7 +181,7 @@
         "spectral_support2",
         "tensor_subrank5"
       ],
-      "lane_count_base": 81,
+      "lane_count_base": 82,
       "lanes": [
         "round18_algebraic_asymptotic",
         "round18_algebraic_asymptotic_sep",
@@ -231,6 +231,7 @@
         "round18_heterodox6",
         "round18_heterodox7",
         "round18_heterodox8",
+        "round18_heterodox9",
         "round18_mm_asymptotic2",
         "round18_mm_audit",
         "round18_mm_border3",
@@ -557,6 +558,12 @@
           "manifest_check_count": 11,
           "manifest_claim_count": 12
         },
+        "round18_heterodox9": {
+          "claims_rows": 12,
+          "first_claim_id": "R18HET9-01",
+          "manifest_check_count": 11,
+          "manifest_claim_count": 12
+        },
         "round18_mm_asymptotic2": {
           "claims_rows": 14,
           "first_claim_id": "R18MMAS2-01",
@@ -758,7 +765,7 @@
       },
       "report_ledger_check_count_mismatches": [],
       "results_hash_bad": [],
-      "results_hash_ok": 81,
+      "results_hash_ok": 82,
       "source_hash_bad": [
         {
           "key": "audited_target_sha256",
@@ -779,11 +786,6 @@
           "key": "audited_target_sha256",
           "lane": "round18_ca_bridge_audit",
           "path": "experiments/round18_ca_spacetime/manifest.json"
-        },
-        {
-          "key": "audited_target_sha256",
-          "lane": "round18_heterodox",
-          "path": "GOAL_SPEC.md"
         },
         {
           "key": "audited_target_sha256",
@@ -952,6 +954,16 @@
         },
         {
           "key": "audited_target_sha256",
+          "lane": "round18_heterodox4",
+          "path": "manuscript_round18.md"
+        },
+        {
+          "key": "audited_target_sha256",
+          "lane": "round18_heterodox4",
+          "path": "report_round18.md"
+        },
+        {
+          "key": "audited_target_sha256",
           "lane": "round18_heterodox5",
           "path": "claims.tsv"
         },
@@ -967,12 +979,32 @@
         },
         {
           "key": "audited_target_sha256",
+          "lane": "round18_heterodox5",
+          "path": "experiments/round18_heterodox7/data/results.json"
+        },
+        {
+          "key": "audited_target_sha256",
+          "lane": "round18_heterodox5",
+          "path": "experiments/round18_heterodox7/manifest.json"
+        },
+        {
+          "key": "audited_target_sha256",
           "lane": "round18_heterodox6",
           "path": "claims.tsv"
+        },
+        {
+          "key": "audited_target_sha256",
+          "lane": "round18_heterodox6",
+          "path": "experiments/round18_heterodox7/data/results.json"
+        },
+        {
+          "key": "audited_target_sha256",
+          "lane": "round18_heterodox6",
+          "path": "experiments/round18_heterodox7/manifest.json"
         }
       ],
       "source_hash_bad_self": [],
-      "source_hash_ok": 1803,
+      "source_hash_ok": 1818,
       "status_doc_claims": {
         "hash_arithmetic_source_plus_results": false,
         "hashes_declared": 174,
@@ -980,7 +1012,7 @@
         "round18_claims_declared": 387,
         "round18_claims_matches": false,
         "static_test_functions_vs_declared": [
-          4177,
+          4188,
           3491
         ],
         "status_vector_declared": "255/98/22/12",
@@ -2218,21 +2250,21 @@
         "where": "GOAL_SPEC.md G14 Selected certificates"
       },
       {
-        "detail": "'3,491 tests across 282 files': the file count matches (336 test_*.py) but the static count of 'def test_' is 4177; the figure 3,491 equals the previous 3,196 snapshot plus the 295 static round-18 test functions, i.e. it mixes a collected count with a static count. No pytest run was made in this audit (per scope).",
+        "detail": "'3,491 tests across 282 files': the file count matches (337 test_*.py) but the static count of 'def test_' is 4188; the figure 3,491 equals the previous 3,196 snapshot plus the 295 static round-18 test functions, i.e. it mixes a collected count with a static count. No pytest run was made in this audit (per scope).",
         "id": "D05",
         "recommendation": "record the exact command and pytest-collected count in the snapshot, or state the static count",
         "severity": "low",
         "where": "STATUS.md / GOAL_SPEC.md / README.md / REFINEMENT.md snapshot"
       },
       {
-        "detail": "'174 R18 hashes across 27 manifests' is reproducible only as source_sha256 (147) + results_sha256 (27); the manifests also carry owned_source_sha256, audited_target_sha256, primary_source_quote_sha256 and cited_text_sha256 blocks (all *_sha256 dict entries: {'source_sha256': 434, 'results_sha256': 81, 'owned_source_sha256': 113, 'audited_target_sha256': 1255, 'other': 55}).",
+        "detail": "'174 R18 hashes across 27 manifests' is reproducible only as source_sha256 (147) + results_sha256 (27); the manifests also carry owned_source_sha256, audited_target_sha256, primary_source_quote_sha256 and cited_text_sha256 blocks (all *_sha256 dict entries: {'source_sha256': 441, 'results_sha256': 82, 'owned_source_sha256': 113, 'audited_target_sha256': 1268, 'other': 55}).",
         "id": "D06",
         "recommendation": "state the counting rule explicitly",
         "severity": "low",
         "where": "STATUS.md / GOAL_SPEC.md hash snapshot"
       },
       {
-        "detail": "42 recorded target hashes no longer match the committed files because the targets were remediated after those audits: ['experiments/round17_ca_level5/data/results.json', 'experiments/round17_ca_level5/manifest.json', 'experiments/round18_ca_spacetime/data/results.json', 'experiments/round18_ca_spacetime/manifest.json', 'GOAL_SPEC.md', 'claims.tsv', 'experiments/round18_ca_spacetime/data/results.json', 'claims.tsv', 'experiments/round18_algebraic_sep/claims.tsv', 'experiments/round18_algebraic_sep/data/results.json', 'experiments/round18_algebraic_sep/notes.md', 'experiments/round18_ca_bridge/data/results.json', 'experiments/round18_ca_bridge/notes.md', 'experiments/round18_ca_bridge_audit/data/results.json', 'experiments/round18_ca_spacetime/data/results.json', 'experiments/round18_ca_spacetime/notes.md', 'experiments/round18_coherent_algebra/claims.tsv', 'experiments/round18_coherent_audit/claims.tsv', 'experiments/round18_coherent_audit/data/results.json', 'experiments/round18_coherent_construction/claims.tsv', 'experiments/round18_coherent_construction/data/results.json', 'experiments/round18_coherent_construction/notes.md', 'experiments/round18_coherent_obstruction/claims.tsv', 'experiments/round18_coherent_obstruction/notes.md', 'experiments/round18_gauge_reformulation/claims.tsv', 'experiments/round18_gauge_reformulation/data/results.json', 'experiments/round18_gauge_reformulation/notes.md', 'experiments/round18_geometry_monotones/claims.tsv', 'experiments/round18_geometry_monotones/notes.md', 'experiments/round18_heterodox/claims.tsv', 'experiments/round18_heterodox/data/results.json', 'experiments/round18_heterodox/notes.md', 'experiments/round18_heterodox2/claims.tsv', 'experiments/round18_heterodox2/data/results.json', 'experiments/round18_heterodox2/notes.md', 'experiments/round18_spectral_frontier/data/results.json', 'experiments/round18_wave1_audit/data/results.json', 'claims.tsv', 'claims.tsv', 'experiments/round18_heterodox6/data/results.json', 'experiments/round18_heterodox6/manifest.json', 'claims.tsv']",
+        "detail": "47 recorded target hashes no longer match the committed files because the targets were remediated after those audits: ['experiments/round17_ca_level5/data/results.json', 'experiments/round17_ca_level5/manifest.json', 'experiments/round18_ca_spacetime/data/results.json', 'experiments/round18_ca_spacetime/manifest.json', 'claims.tsv', 'experiments/round18_ca_spacetime/data/results.json', 'claims.tsv', 'experiments/round18_algebraic_sep/claims.tsv', 'experiments/round18_algebraic_sep/data/results.json', 'experiments/round18_algebraic_sep/notes.md', 'experiments/round18_ca_bridge/data/results.json', 'experiments/round18_ca_bridge/notes.md', 'experiments/round18_ca_bridge_audit/data/results.json', 'experiments/round18_ca_spacetime/data/results.json', 'experiments/round18_ca_spacetime/notes.md', 'experiments/round18_coherent_algebra/claims.tsv', 'experiments/round18_coherent_audit/claims.tsv', 'experiments/round18_coherent_audit/data/results.json', 'experiments/round18_coherent_construction/claims.tsv', 'experiments/round18_coherent_construction/data/results.json', 'experiments/round18_coherent_construction/notes.md', 'experiments/round18_coherent_obstruction/claims.tsv', 'experiments/round18_coherent_obstruction/notes.md', 'experiments/round18_gauge_reformulation/claims.tsv', 'experiments/round18_gauge_reformulation/data/results.json', 'experiments/round18_gauge_reformulation/notes.md', 'experiments/round18_geometry_monotones/claims.tsv', 'experiments/round18_geometry_monotones/notes.md', 'experiments/round18_heterodox/claims.tsv', 'experiments/round18_heterodox/data/results.json', 'experiments/round18_heterodox/notes.md', 'experiments/round18_heterodox2/claims.tsv', 'experiments/round18_heterodox2/data/results.json', 'experiments/round18_heterodox2/notes.md', 'experiments/round18_spectral_frontier/data/results.json', 'experiments/round18_wave1_audit/data/results.json', 'claims.tsv', 'manuscript_round18.md', 'report_round18.md', 'claims.tsv', 'experiments/round18_heterodox6/data/results.json', 'experiments/round18_heterodox6/manifest.json', 'experiments/round18_heterodox7/data/results.json', 'experiments/round18_heterodox7/manifest.json', 'claims.tsv', 'experiments/round18_heterodox7/data/results.json', 'experiments/round18_heterodox7/manifest.json']",
         "id": "D07",
         "recommendation": "annotate these blocks as pre-remediation snapshots (or refresh them) so verify_manifests-style checks do not flag them as corruption",
         "severity": "informational",
@@ -2558,13 +2590,13 @@
         "verdict": "confirmed"
       },
       {
-        "evidence": "81 round-18 lanes, 5106 total claims, 1096 round-18 claims with status vector {'proved': 791, 'independently reproduced': 198, 'conjectural': 75, 'refuted': 32}; all 27 lanes' manifest claim_count match their claims.tsv; GOAL_SPEC count mismatch [{'lane': 'wave2_audit', 'goal': 12, 'actual': 15}]; declared 3,491 tests vs 4177 static def test_ functions; 282 test files matches",
+        "evidence": "82 round-18 lanes, 5118 total claims, 1108 round-18 claims with status vector {'proved': 799, 'independently reproduced': 201, 'conjectural': 76, 'refuted': 32}; all 27 lanes' manifest claim_count match their claims.tsv; GOAL_SPEC count mismatch [{'lane': 'wave2_audit', 'goal': 12, 'actual': 15}]; declared 3,491 tests vs 4188 static def test_ functions; 282 test files matches",
         "id": "V16",
         "title": "claims / manifest / docs count consistency",
         "verdict": "qualified"
       },
       {
-        "evidence": "81/27 results hashes and 1803 source-hash entries match the committed bytes; 42 stale entries all in audit-lane audited_target_sha256 blocks for post-audit remediated targets (D07)",
+        "evidence": "82/27 results hashes and 1818 source-hash entries match the committed bytes; 47 stale entries all in audit-lane audited_target_sha256 blocks for post-audit remediated targets (D07)",
         "id": "V17",
         "title": "provenance hash verification",
         "verdict": "qualified"

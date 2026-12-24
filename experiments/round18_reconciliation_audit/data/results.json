@@ -68,8 +68,8 @@
       "metrics": {
         "audited_target_sha256": {
           "entries": 1268,
-          "match": 1209,
-          "mismatches": 59,
+          "match": 1195,
+          "mismatches": 73,
           "non_path_keyed": 0
         },
         "cited_text_sha256": {
@@ -739,7 +739,7 @@
           },
           {
             "current_status": "expected drift (documented)",
-            "evidence": "59 of 1268 audited_target_sha256 entries differ from post-remediation targets; snapshot hashes are pinned to the audited head commit recorded in each audit manifest",
+            "evidence": "73 of 1268 audited_target_sha256 entries differ from post-remediation targets; snapshot hashes are pinned to the audited head commit recorded in each audit manifest",
             "id": "D07",
             "prior_severity": "informational"
           },
@@ -1080,8 +1080,8 @@
       "category": "manifest_integrity",
       "id": "D23",
       "key": "manifest_audited_target_snapshot_drift",
-      "location": "59 entries across audit-lane manifests",
-      "observation": "59 of 1268 audited_target_sha256 entries differ from the committed targets: expected post-remediation snapshot drift (each audit manifest pins the audited head commit); not a live contradiction but the hashes are not re-verifiable",
+      "location": "73 entries across audit-lane manifests",
+      "observation": "73 of 1268 audited_target_sha256 entries differ from the committed targets: expected post-remediation snapshot drift (each audit manifest pins the audited head commit); not a live contradiction but the hashes are not re-verifiable",
       "recommendation": "re-run the affected lane runner (python3 -m experiments.<lane>.run_all) so its manifest self-hashes match the remediated claims/notes",
       "severity": "informational"
     },
@@ -3161,7 +3161,7 @@
       "hash_groups": {
         "audited_target_sha256": {
           "entries": 1268,
-          "match": 1209,
+          "match": 1195,
           "mismatch": [
             "round18_ca_bridge_audit:experiments/round17_ca_level5/data/results.json",
             "round18_ca_bridge_audit:experiments/round17_ca_level5/manifest.json",
@@ -3200,9 +3200,11 @@
             "round18_heterodox3:experiments/round18_spectral_frontier/data/results.json",
             "round18_heterodox3:experiments/round18_wave1_audit/data/results.json",
             "round18_heterodox4:claims.tsv",
-            "round18_heterodox4:manuscript_round18.md",
-            "round18_heterodox4:report_round18.md",
             "round18_heterodox5:claims.tsv",
+            "round18_heterodox5:experiments/round18_ca_spacetime/data/results.json",
+            "round18_heterodox5:experiments/round18_ca_spacetime/manifest.json",
+            "round18_heterodox5:experiments/round18_heterodox4/data/results.json",
+            "round18_heterodox5:experiments/round18_heterodox4/manifest.json",
             "round18_heterodox5:experiments/round18_heterodox6/data/results.json",
             "round18_heterodox5:experiments/round18_heterodox6/manifest.json",
             "round18_heterodox5:experiments/round18_heterodox7/data/results.json",
@@ -3213,7 +3215,15 @@
             "round18_heterodox5:experiments/round18_reconciliation_audit/manifest.json",
             "round18_heterodox5:experiments/round18_source_novelty2/data/results.json",
             "round18_heterodox5:experiments/round18_source_novelty2/manifest.json",
+            "round18_heterodox5:experiments/round18_wave1_audit/data/results.json",
+            "round18_heterodox5:experiments/round18_wave1_audit/manifest.json",
+            "round18_heterodox5:experiments/round18_wave2_audit/data/results.json",
+            "round18_heterodox5:experiments/round18_wave2_audit/manifest.json",
             "round18_heterodox6:claims.tsv",
+            "round18_heterodox6:experiments/round18_ca_spacetime/data/results.json",
+            "round18_heterodox6:experiments/round18_ca_spacetime/manifest.json",
+            "round18_heterodox6:experiments/round18_heterodox4/data/results.json",
+            "round18_heterodox6:experiments/round18_heterodox4/manifest.json",
             "round18_heterodox6:experiments/round18_heterodox7/data/results.json",
             "round18_heterodox6:experiments/round18_heterodox7/manifest.json",
             "round18_heterodox6:experiments/round18_manuscript_audit/data/results.json",
@@ -3221,7 +3231,11 @@
             "round18_heterodox6:experiments/round18_reconciliation_audit/data/results.json",
             "round18_heterodox6:experiments/round18_reconciliation_audit/manifest.json",
             "round18_heterodox6:experiments/round18_source_novelty2/data/results.json",
-            "round18_heterodox6:experiments/round18_source_novelty2/manifest.json"
+            "round18_heterodox6:experiments/round18_source_novelty2/manifest.json",
+            "round18_heterodox6:experiments/round18_wave1_audit/data/results.json",
+            "round18_heterodox6:experiments/round18_wave1_audit/manifest.json",
+            "round18_heterodox6:experiments/round18_wave2_audit/data/results.json",
+            "round18_heterodox6:experiments/round18_wave2_audit/manifest.json"
           ],
           "non_path_keyed": 0
         },
@@ -4226,7 +4240,7 @@
     },
     {
       "current_status": "expected drift (documented)",
-      "evidence": "59 of 1268 audited_target_sha256 entries differ from post-remediation targets; snapshot hashes are pinned to the audited head commit recorded in each audit manifest",
+      "evidence": "73 of 1268 audited_target_sha256 entries differ from post-remediation targets; snapshot hashes are pinned to the audited head commit recorded in each audit manifest",
       "id": "D07",
       "prior_severity": "informational"
     },

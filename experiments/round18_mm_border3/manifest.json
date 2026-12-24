@@ -1,0 +1,122 @@
+{
+  "check_count": 9,
+  "claim_count": 12,
+  "command": "python3 -m experiments.round18_mm_border3.run_all",
+  "evidence_type": "exact rational (Fraction) restriction witnesses <8>_3 <= M_{3,4,4} and <2m>_3 <= M_{m,3,m}, integer-cleared canonical contraction certificates, exact quadratic / integer-refinement upper bounds, exact 3-subspace configuration and eigenvalue compatibility checks, exact Koszul dimension caps and asymptotic obstruction inequalities, symbolic infinite-family proof, and primary theorems with versions/URLs/theorem numbers and response ids",
+  "lane": "round18_mm_border3",
+  "notes": "NEW: Q(M_{3,4,4}) = 8 exactly (all permutations of (3,4,4)); infinite family Q(M_{m,3,m}) = 2m for all m >= 3 via an explicit rational equality-case witness; m=2 exception Q(M_{2,3,2})=3<4; asymptotic single-Koszul cap <= n^2 for square M_n (cannot prove omega>2).  Unchanged: Q(M_5) in [12,14], R(M_3) in [17,23], R(M_4) in [31,48].  No omega>2 proof or priority claim.",
+  "notes_file": "notes.md",
+  "owner": "round18-mm-border3",
+  "parameters": {
+    "caps": {
+      "clean_coordinate_m2_exception_subsets": "exhaustive over C(12,3)=220",
+      "family_canonical_contract_m": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "family_exact_int_certificate_m": [
+        4
+      ],
+      "family_witness_m": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "koszul_algebraic_inequality_xy_max": 24,
+      "koszul_asymptotic_k": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "koszul_asymptotic_square_n": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "koszul_cap_entries_b_max": 16,
+      "note": "All computations are bounded exact integer/Fraction algebra.  The infinite-family theorem Q(M_{m,3,m}) = 2m for all m >= 3 is proved symbolically; finite witnesses for m = 3..8 corroborate it and are never promoted to the unbounded statement by themselves.",
+      "quadratic_upper_formats": [
+        [
+          3,
+          4,
+          4
+        ],
+        [
+          4,
+          3,
+          4
+        ],
+        [
+          4,
+          4,
+          3
+        ],
+        [
+          3,
+          3,
+          4
+        ],
+        [
+          2,
+          2,
+          3
+        ],
+        [
+          2,
+          3,
+          2
+        ],
+        [
+          3,
+          2,
+          2
+        ],
+        [
+          5,
+          3,
+          5
+        ],
+        [
+          5,
+          5,
+          3
+        ],
+        [
+          3,
+          5,
+          5
+        ]
+      ]
+    },
+    "exact_arithmetic": "Python int and fractions.Fraction only; no floats, no RNG, no clock, no sibling imports",
+    "field": "Q (hence C and characteristic 0) for explicit witnesses; quadratic/integer-refinement upper over every field; KMZ border/geometric rank over an algebraically closed field (C)",
+    "no_floating_point": true,
+    "no_randomness": true,
+    "no_sibling_imports": true
+  },
+  "prefix": "R18MB3-",
+  "results_bytes": 60398,
+  "results_file": "data/results.json",
+  "results_sha256": "bc65192967f5563eb3098bd969ce72395892d6253935161c359cc1167566a045",
+  "round": 18,
+  "source_sha256": {
+    "experiments/round18_mm_border3/__init__.py": "3f5d950351b90f546837fb8beb6da676dbf2996c05b58a58c073823411d362d4",
+    "experiments/round18_mm_border3/claims.tsv": "3315468d4791557a308d24c4458c3f4016711ce8291e0ad321cc2c12ffbc48f5",
+    "experiments/round18_mm_border3/core.py": "c804543be35e491e847ae662543ef9cba41fa52cc69543f5977e828c0857e413",
+    "experiments/round18_mm_border3/notes.md": "c64187e74d4a069806b5f1727d183a907a9d80b33d400fa3f7674bf9c6440732",
+    "experiments/round18_mm_border3/run_all.py": "27f0a4555683e5b59bcb65441184aaa9dc5c23e9c04d1dbc21d5aa92742a5cb3",
+    "experiments/round18_mm_border3/sections.py": "9fcc82b1b1c9f753c5ada3807660a594a87b0992ea1ff3dcab613597c93f25ae",
+    "tests/test_round18_mm_border3.py": "c62961c059af93fa8b8354a5c88733eac2599b82c5f6bd7830e90dbebb22a02b"
+  },
+  "test_command": "python3 -m pytest -q tests/test_round18_mm_border3.py"
+}

@@ -706,6 +706,36 @@ generic-basis Zariski-density lemma and exact rational checks; the upper
 bound uses the unrefereed Hexagon-derived quadratic bound while the witness is
 unconditional.
 
+**Monomial rate and support-functional pinning (`round18_coherent_asymptotic3`).**
+Coordinate boxes of `T_omega(F_2^m)` are in exact bijection with
+tri-colored sum-free sets for every all-nonzero phase, so the box maximum
+`T(m)` is twist-independent. Exact values/ranges: `T(1)=1, T(2)=2, T(3)=2`
+(bounded 630-case exhaustion, sharpening the CRM-1 bound), `T(4)=6`,
+`T(5) in [6,11]`, `T(6) in [12,22]`; boxes `m=2 (r=2)` and `m=4 (r=6)` are
+contracted exactly for both twists. By KSS+Kleinberg,
+`lim_m T(m)^{1/m} = theta = 3/2^{2/3}` (exact certificate
+`2^{m-k} C(m,k) <= 3^m`, `k=floor(m/3)`), so the tensor-power monomial rate is
+`theta^2 = c = 9/2^{4/3}`. Thus **`c` is exactly the monomial rate**, and
+`Q~ > c` iff coherent restrictions beat coordinate boxes at the exponential
+rate. Strassen's upper support functional is pinned:
+`rho^theta(T_omega^{(x)n}) = 2n` bits and
+`zeta^theta(T_omega^{(x)n}) = 4^n` for every `theta in P([4])` and every
+basis; hence `Q(T^{(x)n}) <= 4^n` and `Q~ <= 4`. Single-party marginals are
+`rho_j=I/N`, so every CVZ quantum functional satisfies
+`F_theta(T_trivial)=F_theta(T_pauli)=4` for all `theta in P_s(B)`, and all
+four gauge points are 4; no explicit CVZ universal spectral point can
+certify `Q~<4`. New scoped no-gos: the balanced coset-pair class-structured
+family at `r=N/2` is empty for `N>=4` (Fourier inversion forces a diagonal
+matrix of rank `r` vs rank `<=1`; the tight `N=8`/`N=4` certificates lie
+outside), and two-sided character-spanned rowspaces with singleton diagonal
+output classes require `t=|P cap P'| >= r+1` for `r>=2` (16 `r=2`, 512 `r=3`
+sign matrices certified). Finally `Q~(T^{(x)k})=Q~(T)^k`; target attainment
+iff `Q~>c`; `Q~(T_trivial)=theta_*^2`, `theta_*=lim a_m^{1/m}` with
+`a_m=Q(T(F_2^m))`; best certified finite rates are
+`theta_* >= 4^{1/3}=2^{2/3}`, `Q~ >= 2^{4/3}` (cubes `16<729/16`), strictly
+below asymptotic `c`. Open targets `T_trivial n=4` (163 in `[36,181]`) and
+`T_pauli n=6` (2076 in `[216,2079]`) are not closed; `Q~ in [c,4]` unchanged.
+
 ---
 
 ## 5. Algebraic separation, moment polytopes and spectral no-gos

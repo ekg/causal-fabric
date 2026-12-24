@@ -1,0 +1,1439 @@
+{
+  "adaptation_family_universe": {
+    "both_individually_regulable": 992,
+    "both_individually_regulable_and_identical_obs_no_common": 100,
+    "both_individually_regulable_but_no_common_policy": 308,
+    "common_policy_exists": 684,
+    "models": 64,
+    "no_common_policy_with_identical_observation_map": 832,
+    "note": "One-shot unknown-regime families: 100 ordered pairs (50 unordered) are individually regulable with identical observation maps but have disjoint required actions; no observation-based policy (even with memory) can distinguish them without an additional probe/observation channel.",
+    "ordered_distinct_model_pairs": 4032,
+    "witness": {
+      "model0": {
+        "good": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "obs": [
+          0,
+          0
+        ]
+      },
+      "model1": {
+        "good": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "obs": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "base_commit": "03b9fd9",
+  "check_count": 12,
+  "checks": [
+    {
+      "detail": "5 primary sources with URLs/DOIs/locators/caveats; BRIEF base model definitions and caps present",
+      "id": "C01",
+      "name": "conventions, BRIEF base model and primary sources",
+      "passed": true
+    },
+    {
+      "detail": "blockwise common-action condition; 3x3 Helly witness; exhaustive 19683-table universe scanned with 216 column-injective tables; 48 Helly failures (size-2 goal)",
+      "id": "C02",
+      "name": "one-shot exact blockwise partition condition and Helly obstruction",
+      "passed": true
+    },
+    {
+      "detail": "V_O*V_R_used>=D exact under column injectivity; tight equality 2*2=4=D; noninjective constant table violates (1<4); restricted actuator satisfies bound but has no good regulator",
+      "id": "C03",
+      "name": "exact integer Ashby requisite-variety inequality, tight witness and failures",
+      "passed": true
+    },
+    {
+      "detail": "partial observation aliases incompatible demands; exact behavior corollary realizes F=[0,1,0,1] with V_O*V_R=2*2=4",
+      "id": "C04",
+      "name": "deterministic good-regulator model theorem, partial observation and exact-behavior corollaries",
+      "passed": true
+    },
+    {
+      "detail": "probe T=2 (13 vertices/13 edges, depth 9), memory T=3 (18/18, depth 13) and adaptation T=2 (has 4 Omega words) unroll with 0 local kernel/output/capacity/DAG failures",
+      "id": "C05",
+      "name": "finite time-unrolling DAG certificates (BRIEF partition network class)",
+      "passed": true
+    },
+    {
+      "detail": "belief DP matches brute-force history strategies on all 4096 T=2 X=2 frames and blockwise condition on all 2224 T=1 frame checks",
+      "id": "C06",
+      "name": "belief-state recursion equivalence",
+      "passed": true
+    },
+    {
+      "detail": "4096 frames: open=history=2352, memoryless=2256; cross-table {111:2256, 000:1744, 101:96}; 0 feedback-only frames in this X=2 universe; explicit X=4 probe gives strict separation",
+      "id": "C07",
+      "name": "exhaustive small interactive frame universe",
+      "passed": true
+    },
+    {
+      "detail": "probe frame: 0 open-loop sequences, 1 memoryless observation policy, constant action-independent observation has no winning strategy; static initial partition argument invalid",
+      "id": "C08",
+      "name": "action-dependent observation / feedback probe counterexample",
+      "passed": true
+    },
+    {
+      "detail": "0/4 memoryless policies and 0/256 m=1 controllers win; 24/256 two-state controllers win; final beliefs {3},{4} share current observation 0 with disjoint safe sets {0},{1}",
+      "id": "C09",
+      "name": "memory-necessity counterexample (minimal memory = 2)",
+      "passed": true
+    },
+    {
+      "detail": "one-shot 64-model universe: 308 ordered individually-regulable pairs lack a common policy and 100 share observations with conflict; explicit 2-model frame: 0 common open-loop/memoryless, exactly 1 time-aware tree, 24/1296 joint two-state controllers",
+      "id": "C10",
+      "name": "unknown-regime adaptation exact family and frame",
+      "passed": true
+    },
+    {
+      "detail": "explicit limits/open problems and caps; AST scan shows 0 float literals, 0 forbidden imports, 0 sibling imports in evidence modules",
+      "id": "C11",
+      "name": "honest limits, caps and discipline scan",
+      "passed": true
+    },
+    {
+      "detail": "two independent builds agree on canonical payload hash; results contain no floating-point values",
+      "id": "C12",
+      "name": "determinism and no-float output",
+      "passed": true
+    }
+  ],
+  "conventions": {
+    "base_brief_model": {
+      "behavior": "finite map F: X -> Y or tuple of maps; finite nonempty sets, deterministic",
+      "capacity": "|image(m_e)| <= cap_e; class count is exact capacity, ceil_log2(class count) is the declared integer bit bound (no floating point log in evidence)",
+      "finite_spacetime_network": "finite DAG G=(V,E), boundary input legs I_j, edge alphabet A_e, deterministic message m_e: X -> A_e, partition ker(m_e)",
+      "local_condition": "at every vertex v, for every outgoing edge e, there is a deterministic local map from joint incoming messages iff intersection of incoming kernels is contained in ker(m_e)",
+      "output_condition": "output boundary behavior decodes from joint incoming messages (kernel containment)",
+      "reference": "ROUND19_BRIEF.md sections 1-3",
+      "source_condition": "boundary source message is a function of the declared boundary input partition(s)"
+    },
+    "caps": {
+      "adaptation_one_shot_family_universe": {
+        "A": 2,
+        "D": 2,
+        "Y": 2,
+        "models": 64,
+        "ordered_distinct_pairs": 4032
+      },
+      "controller_enumeration": {
+        "adaptation_example": {
+          "A": 3,
+          "T": 2,
+          "Y": 2,
+          "m1_controllers": 9,
+          "m2_controllers": 1296,
+          "states": 2
+        },
+        "memory_example": {
+          "A": 2,
+          "T": 3,
+          "Y": 2,
+          "m1_controllers": 4,
+          "m2_controllers": 256,
+          "states": 2
+        }
+      },
+      "interactive_frame_universe": {
+        "A": 2,
+        "D": 2,
+        "T": 2,
+        "X": 2,
+        "X0": [
+          0
+        ],
+        "Y": 2,
+        "delta_functions": 256,
+        "frames": 4096,
+        "h0_constant": true,
+        "observation_functions": 16,
+        "target": [
+          0
+        ]
+      },
+      "one_shot_frame_equivalence": {
+        "D2_A2_Z2": {
+          "checks": 64,
+          "partitions": 2,
+          "tables": 16
+        },
+        "D3_A3_Z3_col_injective": {
+          "checks": 2160,
+          "goals": 2,
+          "partitions": 5,
+          "tables": 216
+        }
+      },
+      "one_shot_universes": {
+        "D2_A2_Z2_boolean": {
+          "actions": 2,
+          "observation_partitions": 2,
+          "outcomes": 2,
+          "tables": 16
+        },
+        "D3_A2_Z3": {
+          "actions": 2,
+          "goals": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ]
+          ],
+          "outcomes": 3,
+          "tables": 729
+        },
+        "D3_A3_Z3_full": {
+          "actions": 3,
+          "column_injective_tables": 216,
+          "goals": [
+            [
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "observation_partitions": 5,
+          "outcomes": 3,
+          "tables": 19683
+        }
+      },
+      "unrolling": {
+        "examples": [
+          "probe_T2",
+          "memory_T3",
+          "adaptation_T2"
+        ],
+        "omega_size_max": 16
+      }
+    },
+    "interactive_frame": {
+      "T": "finite positive horizon",
+      "feedback_loop": "closed loop resolved by time unrolling into a layered finite DAG with boundary input Omega = X0 x D^T; no cyclic graph is used",
+      "finite_sets": "X plant states, D disturbances, A actions, Y observations, Z outcomes; all finite nonempty",
+      "full_history": "arbitrary map from observation histories (y_0,...,y_t) to A (subject to finite-horizon controller implementation)",
+      "initial_uncertainty": "declared nonempty X0 subset X and initial observation map h0: X -> Y",
+      "observation": "deterministic h: X x A -> Y, y_{t+1} = h(x_{t+1}, a_t) for t+1 < T (action-dependent observation allowed); y_0 = h0(x_0)",
+      "open_loop": "fixed action schedule (a_0,...,a_{T-1}) independent of observations (declared clock/time resource)",
+      "plant_transition": "deterministic delta: X x D x A -> X, x_{t+1} = delta(x_t, d_t, a_t)",
+      "strategy": "finite-state controller (C, c0, alpha, beta), alpha: C x Y -> A, beta: C x Y -> C; special case |C|=1 is a memoryless observation policy sigma: Y -> A",
+      "target": "declared final target G_X subset X (goal regulation), or declared exact input-output behavior F: D^T -> Z with output map o: X -> Z"
+    },
+    "no_floats_no_rng_no_clock_no_sibling_import": true,
+    "one_shot_table": {
+      "A": "finite nonempty action/response set",
+      "D": "finite nonempty disturbance set",
+      "R_d": "admissible action list {a in A : phi(d,a) in G}",
+      "Z": "finite nonempty outcome set",
+      "goal": "G subset Z (or per-disturbance acceptance sets G_d)",
+      "observation": "declared observation map obs: D -> Y (or a partition of D)",
+      "phi": "deterministic map phi: D x A -> Z"
+    },
+    "scope_disclaimer": "All statements are finite deterministic exact combinatorial/partition statements inside declared caps; no biological, physical, agency, asymptotic, general-intelligence or completed-theory claim is made.",
+    "status_vocabulary": [
+      "proved",
+      "finite-checked",
+      "independently reproduced",
+      "conjectural",
+      "refuted",
+      "open"
+    ]
+  },
+  "determinism": {
+    "payload_sha256_excluding_determinism": "0d1712efc7513ca2b2c1f0c6d11d1373fe3644a820dd58a633731659acc29ecd",
+    "rerun_equal": true
+  },
+  "discipline_scan": [
+    {
+      "file": "__init__.py",
+      "float_literals": 0,
+      "forbidden_imports": [],
+      "ok": true,
+      "sibling_imports": []
+    },
+    {
+      "file": "core.py",
+      "float_literals": 0,
+      "forbidden_imports": [],
+      "ok": true,
+      "sibling_imports": []
+    },
+    {
+      "file": "sections.py",
+      "float_literals": 0,
+      "forbidden_imports": [],
+      "ok": true,
+      "sibling_imports": []
+    },
+    {
+      "file": "run_all.py",
+      "float_literals": 0,
+      "forbidden_imports": [],
+      "ok": true,
+      "sibling_imports": []
+    }
+  ],
+  "failed_checks": [],
+  "interactive_examples": {
+    "adaptation_unknown_regime": {
+      "common_memoryless_policies": [],
+      "common_open_loop_sequences": [],
+      "common_time_aware_trees": [
+        [
+          0,
+          [
+            1,
+            2
+          ]
+        ]
+      ],
+      "first_joint_m2": {
+        "alpha": [
+          0,
+          0,
+          1,
+          2
+        ],
+        "beta": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "frame_parameters_each": {
+        "A": 3,
+        "D": 2,
+        "T": 2,
+        "X": 4,
+        "X0": [
+          0
+        ],
+        "Y": 2,
+        "target": [
+          3
+        ]
+      },
+      "joint_m2_controller_count": 24,
+      "joint_m2_total_controllers": 1296,
+      "models": 2,
+      "note": "Neither any open-loop schedule nor any stationary memoryless policy (0/9) works for both unknown regimes; exactly one time-aware tree (a0=0 probe, then action 1 on observation 0 and action 2 on observation 1) works for both. 24/1296 two-state controllers jointly work. Minimal controller states 2 and minimal action symbol usage 3.",
+      "unrolled_dag_theta0": {
+        "acyclic": true,
+        "all_ok": true,
+        "capacity_checks": 13,
+        "dag_checks": 9,
+        "depth_longest_layer": 9,
+        "edge_caps": {
+          "a0": 1,
+          "a1": 1,
+          "c0": 1,
+          "c1": 1,
+          "c2": 1,
+          "d0": 2,
+          "d1": 2,
+          "x0": 1,
+          "x1": 1,
+          "x2": 1,
+          "y0": 1,
+          "y1": 1,
+          "z": 1
+        },
+        "edge_class_counts": {
+          "a0": 1,
+          "a1": 1,
+          "c0": 1,
+          "c1": 1,
+          "c2": 1,
+          "d0": 2,
+          "d1": 2,
+          "x0": 1,
+          "x1": 1,
+          "x2": 1,
+          "y0": 1,
+          "y1": 1,
+          "z": 1
+        },
+        "edge_count": 13,
+        "failures": [],
+        "interaction_vertex_count": 9,
+        "local_kernel_checks": 9,
+        "max_edge_class_count": 2,
+        "omega_size": 4,
+        "output_checks": 1,
+        "source_checks": 4,
+        "sum_edge_ceil_log2_bits": 2,
+        "sum_edge_class_counts": 15,
+        "time_steps": 2,
+        "variable_class_counts": {
+          "a0": 1,
+          "a1": 1,
+          "c0": 1,
+          "c1": 1,
+          "c2": 1,
+          "d0": 2,
+          "d1": 2,
+          "x0": 1,
+          "x1": 1,
+          "x2": 1,
+          "y0": 1,
+          "y1": 1,
+          "z": 1
+        },
+        "vertex_count": 13
+      },
+      "unrolled_dag_theta1": {
+        "acyclic": true,
+        "all_ok": true,
+        "capacity_checks": 13,
+        "dag_checks": 9,
+        "depth_longest_layer": 9,
+        "edge_caps": {
+          "a0": 1,
+          "a1": 1,
+          "c0": 1,
+          "c1": 1,
+          "c2": 1,
+          "d0": 2,
+          "d1": 2,
+          "x0": 1,
+          "x1": 1,
+          "x2": 1,
+          "y0": 1,
+          "y1": 1,
+          "z": 1
+        },
+        "edge_class_counts": {
+          "a0": 1,
+          "a1": 1,
+          "c0": 1,
+          "c1": 1,
+          "c2": 1,
+          "d0": 2,
+          "d1": 2,
+          "x0": 1,
+          "x1": 1,
+          "x2": 1,
+          "y0": 1,
+          "y1": 1,
+          "z": 1
+        },
+        "edge_count": 13,
+        "failures": [],
+        "interaction_vertex_count": 9,
+        "local_kernel_checks": 9,
+        "max_edge_class_count": 2,
+        "omega_size": 4,
+        "output_checks": 1,
+        "source_checks": 4,
+        "sum_edge_ceil_log2_bits": 2,
+        "sum_edge_class_counts": 15,
+        "time_steps": 2,
+        "variable_class_counts": {
+          "a0": 1,
+          "a1": 1,
+          "c0": 1,
+          "c1": 1,
+          "c2": 1,
+          "d0": 2,
+          "d1": 2,
+          "x0": 1,
+          "x1": 1,
+          "x2": 1,
+          "y0": 1,
+          "y1": 1,
+          "z": 1
+        },
+        "vertex_count": 13
+      }
+    },
+    "memory_necessity": {
+      "belief_dp": {
+        "per_initial_observation": {
+          "0": {
+            "initial_belief": [
+              0
+            ],
+            "safe_actions": [
+              0
+            ],
+            "win": true
+          }
+        },
+        "target": [
+          5
+        ],
+        "win": true
+      },
+      "final_step_safe_sets": {
+        "belief_state_3_remaining_1": [
+          0
+        ],
+        "belief_state_4_remaining_1": [
+          1
+        ],
+        "safe_intersection": [],
+        "same_current_observation": 0
+      },
+      "first_winning_m2": {
+        "alpha": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "beta": [
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      "frame_parameters": {
+        "A": 2,
+        "D": 2,
+        "T": 3,
+        "X": 6,
+        "X0": [
+          0
+        ],
+        "Y": 2,
+        "target": [
+          5
+        ]
+      },
+      "full_history_winning_count": 16,
+      "interaction_tree": {
+        "action_symbols_used": [
+          0,
+          1
+        ],
+        "all_leaves_in_target": true,
+        "distinct_observation_histories": 5,
+        "expected_leaves_if_full_disturbance_tree": 8,
+        "leaves": 8,
+        "leaves_in_target": 8,
+        "max_observation_history_depth": 3,
+        "nodes": 15,
+        "observation_symbols_used": [
+          0,
+          1
+        ],
+        "reachable_controller_states": [
+          0,
+          1
+        ]
+      },
+      "m2_controller_enumeration": {
+        "first_winner": {
+          "alpha": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "beta": [
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        "m": 2,
+        "total_controllers": 256,
+        "winning_controllers": 24
+      },
+      "memoryless_policy_count": 4,
+      "memoryless_winning_count": 0,
+      "note": "At the final decision two reachable beliefs {3} and {4} both have current observation 0, with disjoint safe action sets {0} and {1}; a stationary memoryless policy or a controller sharing state with the same observation cannot win. Exhaustively 0/4 memoryless policies and 0/256 m=1 controllers (m=1 controller = memoryless policy) win; 24/256 two-state controllers win. Minimal memory is 2.",
+      "unrolled_dag": {
+        "acyclic": true,
+        "all_ok": true,
+        "capacity_checks": 18,
+        "dag_checks": 13,
+        "depth_longest_layer": 13,
+        "edge_caps": {
+          "a0": 1,
+          "a1": 1,
+          "a2": 2,
+          "c0": 1,
+          "c1": 1,
+          "c2": 2,
+          "c3": 1,
+          "d0": 2,
+          "d1": 2,
+          "d2": 2,
+          "x0": 1,
+          "x1": 2,
+          "x2": 2,
+          "x3": 1,
+          "y0": 1,
+          "y1": 2,
+          "y2": 1,
+          "z": 1
+        },
+        "edge_class_counts": {
+          "a0": 1,
+          "a1": 1,
+          "a2": 2,
+          "c0": 1,
+          "c1": 1,
+          "c2": 2,
+          "c3": 1,
+          "d0": 2,
+          "d1": 2,
+          "d2": 2,
+          "x0": 1,
+          "x1": 2,
+          "x2": 2,
+          "x3": 1,
+          "y0": 1,
+          "y1": 2,
+          "y2": 1,
+          "z": 1
+        },
+        "edge_count": 18,
+        "failures": [],
+        "interaction_vertex_count": 13,
+        "local_kernel_checks": 13,
+        "max_edge_class_count": 2,
+        "omega_size": 8,
+        "output_checks": 1,
+        "source_checks": 5,
+        "sum_edge_ceil_log2_bits": 8,
+        "sum_edge_class_counts": 26,
+        "time_steps": 3,
+        "variable_class_counts": {
+          "a0": 1,
+          "a1": 1,
+          "a2": 2,
+          "c0": 1,
+          "c1": 1,
+          "c2": 2,
+          "c3": 1,
+          "d0": 2,
+          "d1": 2,
+          "d2": 2,
+          "x0": 1,
+          "x1": 2,
+          "x2": 2,
+          "x3": 1,
+          "y0": 1,
+          "y1": 2,
+          "y2": 1,
+          "z": 1
+        },
+        "vertex_count": 18
+      }
+    },
+    "probe_action_dependent_observation": {
+      "action_independent_constant_observation": {
+        "belief_dp_win": false,
+        "memoryless_winning_policies": []
+      },
+      "belief_dp_win": true,
+      "frame_parameters": {
+        "A": 2,
+        "D": 2,
+        "T": 2,
+        "X": 4,
+        "X0": [
+          0
+        ],
+        "Y": 2,
+        "target": [
+          3
+        ]
+      },
+      "history_strategies_T2": [
+        [
+          0,
+          [
+            0,
+            1
+          ]
+        ]
+      ],
+      "interaction_tree": {
+        "action_symbols_used": [
+          0,
+          1
+        ],
+        "all_leaves_in_target": true,
+        "distinct_observation_histories": 3,
+        "expected_leaves_if_full_disturbance_tree": 4,
+        "leaves": 4,
+        "leaves_in_target": 4,
+        "max_observation_history_depth": 2,
+        "nodes": 7,
+        "observation_symbols_used": [
+          0,
+          1
+        ],
+        "reachable_controller_states": [
+          0
+        ]
+      },
+      "memoryless_winning_policies": [
+        [
+          0,
+          1
+        ]
+      ],
+      "note": "No open-loop action sequence works; one memoryless observation policy works using the action-dependent observation channel. With observation forced independent of the action (constant zero) the belief DP reports no winning strategy. A static one-shot partition argument uses the initial observation partition, which is trivial here, and would incorrectly reject the protocol.",
+      "open_loop_winning_sequences": [],
+      "static_pre_action_observation_partition_on_disturbances": [
+        [
+          0,
+          1
+        ]
+      ],
+      "successful_controller": {
+        "alpha": [
+          0,
+          1
+        ],
+        "beta": [
+          0,
+          0
+        ],
+        "m": 1
+      },
+      "unrolled_dag": {
+        "acyclic": true,
+        "all_ok": true,
+        "capacity_checks": 13,
+        "dag_checks": 9,
+        "depth_longest_layer": 9,
+        "edge_caps": {
+          "a0": 1,
+          "a1": 2,
+          "c0": 1,
+          "c1": 1,
+          "c2": 1,
+          "d0": 2,
+          "d1": 2,
+          "x0": 1,
+          "x1": 2,
+          "x2": 1,
+          "y0": 1,
+          "y1": 2,
+          "z": 1
+        },
+        "edge_class_counts": {
+          "a0": 1,
+          "a1": 2,
+          "c0": 1,
+          "c1": 1,
+          "c2": 1,
+          "d0": 2,
+          "d1": 2,
+          "x0": 1,
+          "x1": 2,
+          "x2": 1,
+          "y0": 1,
+          "y1": 2,
+          "z": 1
+        },
+        "edge_count": 13,
+        "failures": [],
+        "interaction_vertex_count": 9,
+        "local_kernel_checks": 9,
+        "max_edge_class_count": 2,
+        "omega_size": 4,
+        "output_checks": 1,
+        "source_checks": 4,
+        "sum_edge_ceil_log2_bits": 5,
+        "sum_edge_class_counts": 18,
+        "time_steps": 2,
+        "variable_class_counts": {
+          "a0": 1,
+          "a1": 2,
+          "c0": 1,
+          "c1": 1,
+          "c2": 1,
+          "d0": 2,
+          "d1": 2,
+          "x0": 1,
+          "x1": 2,
+          "x2": 1,
+          "y0": 1,
+          "y1": 2,
+          "z": 1
+        },
+        "vertex_count": 13
+      }
+    }
+  },
+  "interactive_universe": {
+    "action_dependent_observation_frames": 3072,
+    "action_dependent_observation_solvable": 1764,
+    "action_dependent_solvable_with_no_state_only_h_prime": 0,
+    "belief_dp_agrees_with_bruteforce": 4096,
+    "belief_dp_win_true": 2352,
+    "frames": 4096,
+    "full_history_solvable": 2352,
+    "memoryless_but_not_open": 0,
+    "memoryless_solvable": 2256,
+    "note": "Within this declared tiny X=2/2-symbol universe feedback gives no strict advantage over open-loop: 2352 open-loop = 2352 full-history, 0 history-not-open. Strict feedback separation is witnessed separately by the explicit X=4 probe frame (T=2: 0 open-loop sequences, 1 memoryless winning policy).",
+    "open_loop_but_not_memoryless": 96,
+    "open_loop_solvable": 2352,
+    "open_mem_hist_cross_table": {
+      "000": 1744,
+      "101": 96,
+      "111": 2256
+    },
+    "state_only_observation_frames": 1024,
+    "state_only_observation_solvable": 588
+  },
+  "lane": "round19_cybernetics",
+  "limits_and_open": {
+    "established_exact_scope": [
+      "One-shot blockwise common-action partition condition (necessary and sufficient) for memoryless observation regulators under a declared deterministic table and goal.",
+      "Exact integer Ashby variety inequality V_O * V_R_used >= V_D for every deterministic strategy under column injectivity; sharp/tight witness; failures when column injectivity, actuator availability, or observation separation is dropped.",
+      "Deterministic good-regulator model statement: any good policy must separate every incompatible demand pair; if demand lists are pairwise disjoint the policy is injective on D; partial observation must refine incompatible-pair separation.",
+      "Exact finite-horizon belief-state recursion: a strategy exists iff the initial belief wins; validated by exhaustive agreement with brute-force history strategies on all 4096 declared T=2 X=2 frames.",
+      "Exact time-unrolling of a finite-state closed-loop protocol into a layered finite DAG in the BRIEF partition-network class, with verified local kernel containments, output decodability, capacity and acyclicity.",
+      "Explicit finite witnesses: Helly failure of pairwise compatibility; column-noninjective Ashby counterexample; restricted actuator counterexample; partial-observation counterexample; action-dependent probe success vs open-loop failure; memory-necessity example (m_min=2); unknown-regime adaptation example (2 models, 24/1296 two-state joint controllers, exactly 1 time-aware tree)."
+    ],
+    "honest_limits": [
+      "Every enumeration is bounded by CAPS; no finite scan is promoted to an asymptotic or all-n theorem.",
+      "The Ashby inequality proved here is a one-shot deterministic table bound under column injectivity; it is not a universal law over all deterministic interactive systems. Multi-round outcome-variety lower bounds without column injectivity or with adaptive observations are not claimed.",
+      "The Conant-Ashby entropy-optimality theorem is not re-proved and its probabilistic hypotheses are not imported; only a separate deterministic combinatorial model statement is proved.",
+      "The Francis-Wonham internal model principle and POMDP finite-state-controller theory are cited as related literature with different (continuous/linear or stochastic) settings; no result of those frameworks is claimed as derived here.",
+      "No floating-point entropy or log2 values are computed; class counts and exact ceil_log2 integer bit bounds are reported instead. A scalar real log2 is not evidence in this lane.",
+      "Observation alphabets, controller memory bounds, horizons and plant-state caps are finite and small; minimal memory results are exact only for the declared examples or exhaustive caps.",
+      "No biological, physical, agency, general-intelligence, P-vs-NP, omega-consistency or completed-theory-of-regulation claim is made."
+    ],
+    "open_problems": [
+      "General exact multi-round outcome-variety inequality when columns are not injective or observations are action-dependent; the exact object is a strategy-dependent list-coloring/hitting problem, whose complexity is not settled here.",
+      "All-n characterization of minimal controller memory and minimal observation alphabet for a declared finite-horizon goal beyond the small exhaustive caps.",
+      "Adaptive/stochastic variants with probabilities, expected cost, and non-stationary regimes: not covered (stochastic POMDP frameworks are a different model class).",
+      "General partial-observation distributed/decentralized protocols where multiple regulators share plant interfaces: not covered by the single-controller frames here.",
+      "Whether and how the finite deterministic demand-partition condition lifts to continuous or infinite state/action spaces: open and outside the exact finite theory."
+    ]
+  },
+  "one_shot_examples": {
+    "ashby_counterexample_noninjective_column": {
+      "D": 4,
+      "ashby_bound_would_claim": 4,
+      "ashby_product_for_constant_strategy": 1,
+      "column_injective": false,
+      "constant_strategy_outcomes": 1,
+      "constant_strategy_used_actions": 1,
+      "demand_lists": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "goal": [
+        0
+      ],
+      "min_outcome_variety": 1,
+      "note": "With all cells equal, V_O=1 and V_R_used=1 although D=4; the column-injectivity hypothesis is essential.",
+      "phi": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "violates_bound": true
+    },
+    "ashby_tight_equality": {
+      "admissible_partitions": [
+        [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ]
+        ],
+        [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ]
+        ]
+      ],
+      "ashby_equalities": 4,
+      "ashby_violations": 0,
+      "column_injective": true,
+      "demand_lists": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "full_policy_count": 1,
+      "goal": [
+        0,
+        1
+      ],
+      "min_response_variety": 2,
+      "note": "D=4, |G|=2, column-injective; unique good policy uses 2 distinct actions and produces V_O=2 outcomes, so V_O*V_R_used = 2*2 = 4 = D (tight equality).",
+      "phi": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "tau": 2
+    },
+    "exact_behavior_corollary": {
+      "ashby_strategy_scan": {
+        "ashby_product_equalities": 4,
+        "ashby_product_violations": 0,
+        "column_injective": true,
+        "max_v_o_times_used_actions": 6,
+        "min_outcome_variety_over_strategies": 2,
+        "strategy_count": 16
+      },
+      "demand_lists": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "full_policy_count": 1,
+      "image_F_variety": 2,
+      "min_response_variety": 2,
+      "necessary_product_image_F_times_used_actions_ge_D": true,
+      "note": "For exact behavior F under column-injectivity, |image(F)| * |image(h)| >= |D| holds for every strategy; here 2*2 = 4. A rich injective F can be realized with fewer actions; a constant F with column-injective D=4 and |A|=2 cannot be realized because some row has empty demand.",
+      "phi": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "target_behavior_F": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "tau": 2
+    },
+    "helly_pairwise_compatible_no_common_action": {
+      "admissible_partition_count": 4,
+      "common_intersection": [],
+      "demand_lists": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "full_policy_count": 8,
+      "goal": [
+        0
+      ],
+      "helly_failure": true,
+      "incompatibility_edges": [],
+      "min_response_variety": 2,
+      "note": "All pairs of demands share an action, but no action is admissible for all three; pairwise compatibility is not sufficient and the minimal admissible partition has 2 blocks (tau=2).",
+      "pairwise_compatible": true,
+      "phi": [
+        [
+          0,
+          0,
+          2
+        ],
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0
+        ]
+      ],
+      "tau": 2
+    },
+    "partial_observation_counterexample": {
+      "admissible_partitions": [
+        [
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ]
+      ],
+      "column_injective": true,
+      "demand_lists": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "full_access_policy_count": 1,
+      "goal": [
+        0
+      ],
+      "note": "Full-information regulator exists (h=(0,1)), but the trivial observation partition has an empty common-action intersection; only the discrete observation partition is admissible.",
+      "obs_discrete": [
+        0,
+        1
+      ],
+      "obs_discrete_ok": true,
+      "obs_discrete_report": [
+        {
+          "block": [
+            0
+          ],
+          "common_admissible_actions": [
+            0
+          ],
+          "observation": 0,
+          "ok": true
+        },
+        {
+          "block": [
+            1
+          ],
+          "common_admissible_actions": [
+            1
+          ],
+          "observation": 1,
+          "ok": true
+        }
+      ],
+      "obs_trivial": [
+        0,
+        0
+      ],
+      "obs_trivial_ok": false,
+      "obs_trivial_report": [
+        {
+          "block": [
+            0,
+            1
+          ],
+          "common_admissible_actions": [],
+          "observation": 0,
+          "ok": false
+        }
+      ],
+      "phi": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    "restricted_actuator_counterexample": {
+      "all_demand_lists_nonempty": false,
+      "ashby_equalities": 2,
+      "ashby_violations": 0,
+      "column_injective": true,
+      "demand_lists": [
+        [
+          0
+        ],
+        []
+      ],
+      "full_policy_count": 0,
+      "goal": [
+        0
+      ],
+      "note": "Column-injective and |A|=|D|=2, the Ashby product bound is satisfied for every strategy, yet row d1 has no acceptable response, so no good regulator exists: the bound is a necessary not a sufficient condition.",
+      "phi": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "tau": null
+    }
+  },
+  "one_shot_frame_equivalence": {
+    "agree": 2224,
+    "checks": 2224,
+    "column_injective_tables_D3": 216,
+    "note": "T=1 belief DP exactly equals the blockwise common-action criterion on all declared small tables and partitions.",
+    "win_true": 704
+  },
+  "one_shot_universes": {
+    "D2_A2_Z2": {
+      "ashby_equalities": 12,
+      "ashby_strategy_cases": 64,
+      "ashby_violations": 0,
+      "column_injective_tables": 4,
+      "full_policy_count_sum": 16,
+      "tables": 16,
+      "tables_with_all_demand_lists_nonempty": 9,
+      "tau_histogram": {
+        "1": 7,
+        "2": 2
+      }
+    },
+    "D3_A2_Z3": {
+      "column_injective_all_demand_lists_nonempty": 0,
+      "column_injective_ashby_equalities": 216,
+      "column_injective_ashby_strategy_cases": 864,
+      "column_injective_ashby_violations": 0,
+      "column_injective_goal_cases": 108,
+      "column_injective_tables": 36,
+      "goals_scanned": 3,
+      "tables": 729
+    },
+    "D3_A3_Z3": {
+      "column_injective_tables": 216,
+      "goals": {
+        "singleton_0": {
+          "admissible_partition_count_histogram": {
+            "1": 48
+          },
+          "all_demand_lists_nonempty": 48,
+          "ashby_equalities": 792,
+          "ashby_strategy_cases": 5832,
+          "ashby_violations": 0,
+          "full_access_policy_exists": 48,
+          "pairwise_but_no_common_helly_failures": 0,
+          "some_empty_demand_list": 168,
+          "tau_histogram": {
+            "3": 48
+          }
+        },
+        "size2_01": {
+          "admissible_partition_count_histogram": {
+            "3": 144,
+            "4": 48
+          },
+          "all_demand_lists_nonempty": 192,
+          "ashby_equalities": 792,
+          "ashby_strategy_cases": 5832,
+          "ashby_violations": 0,
+          "full_access_policy_exists": 192,
+          "pairwise_but_no_common_helly_failures": 48,
+          "some_empty_demand_list": 24,
+          "tau_histogram": {
+            "2": 192
+          }
+        }
+      },
+      "tables_scanned": 19683
+    }
+  },
+  "owner": "round19-cybernetics",
+  "prefix": "R19CYB-",
+  "round": 19,
+  "sources": {
+    "additional_search_response_ids": [
+      "my1iz23et38cl9",
+      "my1j48uwvj243u"
+    ],
+    "fetch_response_ids": [
+      "my1iysvdhsogqs",
+      "my1iyykrr6t2aa",
+      "my1iyrraoc8nad",
+      "my1izjojsi7c9u",
+      "my1izhijkavd9y",
+      "my1j42zm546cob"
+    ],
+    "items": [
+      {
+        "authors": "W. Ross Ashby",
+        "caveats": "The 1956 table argument assumes a fixed rectangular pay-off table with distinct entries within each column (stated explicitly in the 1958 paper, S.11/5). It is a finite combinatorial bound, not a physical, biological or universal law.",
+        "fetch_response_ids": [
+          "my1iysvdhsogqs",
+          "my1iyykrr6t2aa"
+        ],
+        "key": "ASHBY1956",
+        "locator": "Chapter 11 'Requisite Variety', sections 11/5 and 11/7",
+        "publisher": "Chapman & Hall, London (second impression 1957)",
+        "quote_sha256_ascii": [
+          "df97ebace0ed0e35a1918021c0b4fe3d2fe4a53ffb111b00e13a19e480fbf548"
+        ],
+        "quotes": [
+          "Only variety in R can force down the variety due to D; variety can destroy variety."
+        ],
+        "search_response_ids": [
+          "my1iz23et38cl9"
+        ],
+        "title": "An Introduction to Cybernetics",
+        "urls": [
+          "https://www.inist.org/Library/1956.Ashby.Introduction%20to%20Cybernetics.Chapman%20and%20Hall.pdf",
+          "https://physicsoflife.pl/bibliografia/books/Ashby-IntroToCybernetics.pdf"
+        ],
+        "use": "primary statement of the Law of Requisite Variety and its table/logarithmic form",
+        "year": 1956
+      },
+      {
+        "authors": "W. Ross Ashby",
+        "caveats": "Explicitly a finite set-theoretic table argument; logarithms are base-2 bits in the source; the bound is a lower bound on outcome variety, not a guarantee that a regulator exists or is computable.",
+        "fetch_response_ids": [
+          "my1izjojsi7c9u"
+        ],
+        "key": "ASHBY1958",
+        "locator": "Sections 'Variety', 'Regulation and the pay-off matrix', 'Requisite variety'",
+        "quote_sha256_ascii": [
+          "8f333b0c0b511aec228db0c23d2582fb62c3dacf923a384eb013e8c8d3fc2e22",
+          "36907442deeb069dd7db90c05b3dd3d5c5a2682856d9f2b44ef63b40b77a1146",
+          "894c5fe7051b05544b3517fbece5d54499743f4a1b29ab83d430deacc06d5a34"
+        ],
+        "quotes": [
+          "Consider now the case in which, given the table of outcomes (the pay-off matrix), the regulator R has the best opportunities for success.",
+          "in which each column has all its elements different",
+          "If the varieties are measured logarithmically, this means that if the varieties of D, R, and actual outcomes are respectively Vd, Vr, and Vo then the minimal value of Vo is Vd - Vr."
+        ],
+        "search_response_ids": [
+          "my1iz23et38cl9"
+        ],
+        "title": "Requisite variety and its implications for the control of complex systems",
+        "urls": [
+          "https://pespmc1.vub.ac.be/books/AshbyReqVar.pdf"
+        ],
+        "use": "explicit injective-column hypothesis, quotient bound V_O >= V_D/V_R, logarithmic bound V_O >= V_D - V_R",
+        "venue": "Cybernetica 1(2), 83-99",
+        "year": 1958
+      },
+      {
+        "authors": "Roger C. Conant and W. Ross Ashby",
+        "caveats": "The paper's proof assumes a probability distribution p(S), conditional distributions p(R|S), and minimises outcome entropy H(Z); it explicitly leaves open unnecessarily complex optimal regulators and the interrelation of R,S,Z inputs. This lane proves a separate exact deterministic combinatorial analogue, not their entropy theorem.",
+        "doi": "10.1080/00207727008920220",
+        "fetch_response_ids": [
+          "my1j42zm546cob",
+          "my1iyrraoc8nad"
+        ],
+        "key": "CONANT_ASHBY1970",
+        "quote_sha256_ascii": [
+          "808c1f2b6f1193a9249f5941ec4a7c10233c86db08dd91e0b90f76741b2725da",
+          "d846b653a9a0062e5dd6755baa5737bdd37394bbb8122ff0b205567008a4913a",
+          "8dcbc3f42e0445c1377424564e08dbe45c4b6da2c316edd92a57267390c7ef4f",
+          "8976d3ec9a001c9429ce65006dcbb8aa0fb83807efed120c8f7ffbdf76d40de2"
+        ],
+        "quotes": [
+          "Theorem: The simplest optimal regulator R of a reguland S produces events R which are related to the events S by a mapping h : S -> R.",
+          "First, it leaves open the possibility that there are regulators which are just as successful (just as 'optimal') as the simplest optimal regulator(s) but which are unnecessarily complex.",
+          "Third, the proof of the theorem, by avoiding all mention of the inputs to the regulator R and its opponent S, leaves open the question of how R, S, and Z, are interrelated.",
+          "We will assume that over the set S there exists a probability distribution p(S)"
+        ],
+        "search_response_ids": [
+          "my1iyohfb0o28q",
+          "my1j48uwvj243u"
+        ],
+        "title": "Every good regulator of a system must be a model of that system",
+        "urls": [
+          "https://doi.org/10.1080/00207727008920220",
+          "https://firstlaw.wordpress.com/wp-content/uploads/2011/10/goodregulator.pdf",
+          "https://www.theisticscience.com/papers/tree/BioRegulation/Conant-IJSS1970.pdf"
+        ],
+        "use": "primary theorem statement and caveats for the good-regulator/model theorem",
+        "venue": "International Journal of Systems Science 1(2), 89-97",
+        "year": 1970
+      },
+      {
+        "authors": "Leslie Pack Kaelbling, Michael L. Littman and Anthony R. Cassandra",
+        "caveats": "Stochastic POMDP setting with probabilities, expected reward and infinite-horizon value; this lane uses a deterministic adversarial finite-horizon belief recursion and imports no stochastic result.",
+        "doi": "10.1016/S0004-3702(98)00023-X",
+        "fetch_response_ids": [],
+        "key": "KLC1998",
+        "quote_sha256_ascii": [],
+        "quotes": [],
+        "search_response_ids": [
+          "my1iylz39qpp7y"
+        ],
+        "title": "Planning and acting in partially observable stochastic domains",
+        "urls": [
+          "https://doi.org/10.1016/S0004-3702(98)00023-X",
+          "https://people.smp.uq.edu.au/YoniNazarathy/Control4406_2014/resources/KaelblingLittmanCassandra1998.pdf"
+        ],
+        "use": "related primary literature on finite-state controllers and belief states under partial observation",
+        "venue": "Artificial Intelligence 101(1-2), 99-134",
+        "year": 1998
+      },
+      {
+        "authors": "Bruce A. Francis and W. Murray Wonham",
+        "caveats": "Continuous/linear control, transfer functions, asymptotic regulation and stability notions differ from our finite deterministic set-theoretic models; the internal model principle is not derived or claimed here.",
+        "doi": "10.1016/0005-1098(76)90006-6",
+        "fetch_response_ids": [],
+        "key": "FW1976",
+        "quote_sha256_ascii": [],
+        "quotes": [],
+        "search_response_ids": [
+          "my1iylz39qpp7y"
+        ],
+        "title": "The internal model principle of control theory",
+        "urls": [
+          "https://doi.org/10.1016/0005-1098(76)90006-6"
+        ],
+        "use": "related primary literature for the phrase/internal-model theme; cited only as background",
+        "venue": "Automatica 12(5), 457-465",
+        "year": 1976
+      }
+    ],
+    "no_primary_source_import": true,
+    "quote_normalization": "Quotes are whitespace-normalized ASCII transcriptions of the fetched primary text; OCR ligatures/line breaks are normalized and the stored quote string is hashed.",
+    "startup_web_search_response_ids": [
+      "my1iyohfb0o28q",
+      "my1iylz39qpp7y"
+    ]
+  },
+  "startup_web_search": {
+    "additional_search_response_ids": [
+      "my1iz23et38cl9",
+      "my1j48uwvj243u"
+    ],
+    "fetch_response_ids": [
+      "my1iysvdhsogqs",
+      "my1iyykrr6t2aa",
+      "my1iyrraoc8nad",
+      "my1izjojsi7c9u",
+      "my1izhijkavd9y",
+      "my1j42zm546cob"
+    ],
+    "response_ids": [
+      "my1iyohfb0o28q",
+      "my1iylz39qpp7y"
+    ]
+  },
+  "status": "proved/finite-checked"
+}

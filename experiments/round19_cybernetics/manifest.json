@@ -1,0 +1,158 @@
+{
+  "base_commit": "03b9fd9",
+  "caps": {
+    "adaptation_one_shot_family_universe": {
+      "A": 2,
+      "D": 2,
+      "Y": 2,
+      "models": 64,
+      "ordered_distinct_pairs": 4032
+    },
+    "controller_enumeration": {
+      "adaptation_example": {
+        "A": 3,
+        "T": 2,
+        "Y": 2,
+        "m1_controllers": 9,
+        "m2_controllers": 1296,
+        "states": 2
+      },
+      "memory_example": {
+        "A": 2,
+        "T": 3,
+        "Y": 2,
+        "m1_controllers": 4,
+        "m2_controllers": 256,
+        "states": 2
+      }
+    },
+    "interactive_frame_universe": {
+      "A": 2,
+      "D": 2,
+      "T": 2,
+      "X": 2,
+      "X0": [
+        0
+      ],
+      "Y": 2,
+      "delta_functions": 256,
+      "frames": 4096,
+      "h0_constant": true,
+      "observation_functions": 16,
+      "target": [
+        0
+      ]
+    },
+    "one_shot_frame_equivalence": {
+      "D2_A2_Z2": {
+        "checks": 64,
+        "partitions": 2,
+        "tables": 16
+      },
+      "D3_A3_Z3_col_injective": {
+        "checks": 2160,
+        "goals": 2,
+        "partitions": 5,
+        "tables": 216
+      }
+    },
+    "one_shot_universes": {
+      "D2_A2_Z2_boolean": {
+        "actions": 2,
+        "observation_partitions": 2,
+        "outcomes": 2,
+        "tables": 16
+      },
+      "D3_A2_Z3": {
+        "actions": 2,
+        "goals": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ],
+        "outcomes": 3,
+        "tables": 729
+      },
+      "D3_A3_Z3_full": {
+        "actions": 3,
+        "column_injective_tables": 216,
+        "goals": [
+          [
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "observation_partitions": 5,
+        "outcomes": 3,
+        "tables": 19683
+      }
+    },
+    "unrolling": {
+      "examples": [
+        "probe_T2",
+        "memory_T3",
+        "adaptation_T2"
+      ],
+      "omega_size_max": 16
+    }
+  },
+  "check_count": 12,
+  "claim_count": 12,
+  "claim_ids": [
+    "R19CYB-01",
+    "R19CYB-02",
+    "R19CYB-03",
+    "R19CYB-04",
+    "R19CYB-05",
+    "R19CYB-06",
+    "R19CYB-07",
+    "R19CYB-08",
+    "R19CYB-09",
+    "R19CYB-10",
+    "R19CYB-11",
+    "R19CYB-12"
+  ],
+  "command": "python3 -m experiments.round19_cybernetics.run_all",
+  "failed_checks": [],
+  "lane": "round19_cybernetics",
+  "no_floats_no_rng_no_clock_no_sibling_import": true,
+  "owner": "round19-cybernetics",
+  "prefix": "R19CYB-",
+  "results_bytes": 43916,
+  "results_file": "experiments/round19_cybernetics/data/results.json",
+  "results_sha256": "9c455cc0120bf7f0bcc596de4f3454ca8f152242863ac9a310d8f9d7c6b8c790",
+  "round": 19,
+  "source_sha256": {
+    "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "claims.tsv": "0b08f7e2d4baeac2eb1869067c8a6cd6b653b43ad22a071fef5118e6cdde5e29",
+    "core.py": "794ac591abcb40aabbeb8df4701667814dac8fed7a3ccd50475446b5c2059815",
+    "notes.md": "e25a30083d6fae07ca31688322d351b64dfca3b73bcd99610459646f8b3cd069",
+    "run_all.py": "384887d3f20fbfb884a9ab592818a3d385fe593d27cab267da2c0f3e2afb102c",
+    "sections.py": "1cc71fc4d7d8d1527c6219699205833e88a52e28dda7a0d9cfc3a78b95a5640c",
+    "tests/test_round19_cybernetics.py": "dbbdbfeeef101a25a6761c6f384300cbe9bb51f8dc86dc11556c15de947a37e4"
+  },
+  "test_command": "python3 -m pytest -q tests/test_round19_cybernetics.py",
+  "theorem_index": {
+    "R19CYB-01": "declared interactive/feedback extension and source provenance",
+    "R19CYB-02": "one-shot exact blockwise information/partition condition and Helly obstruction",
+    "R19CYB-03": "exact integer Ashby requisite variety under column injectivity, tightness and failures",
+    "R19CYB-04": "deterministic good-regulator/model theorem and converse/partial-observation cases",
+    "R19CYB-05": "feedback unrolling into a layered finite DAG in the BRIEF partition-network class",
+    "R19CYB-06": "exact belief-state recursion and minimal-memory decision-condition bound",
+    "R19CYB-07": "action-dependent observation and feedback probe separation",
+    "R19CYB-08": "memory-necessity exact certificate",
+    "R19CYB-09": "unknown-regime adaptation/internal-model cost family census and explicit 2-model frame",
+    "R19CYB-10": "exhaustive bounded enumeration ledger",
+    "R19CYB-11": "resource signatures, exact bit bounds and certificates",
+    "R19CYB-12": "honest limits, caveats and open problems"
+  }
+}

@@ -1,0 +1,3736 @@
+{
+  "all_assertions_passed": true,
+  "assertion_count": 20,
+  "assertions": {
+    "A01_cocycles_zero_violations": true,
+    "A02_group_canonical_ranks": true,
+    "A03_group_all_flat_balanced_concise_connected": true,
+    "A04_m0_m1_matched_profile": true,
+    "A05_oa_plus_minus_matched_profile": true,
+    "A06_m0_m1_dual_maxrank_separates": true,
+    "A07_block_spans_multiplications": true,
+    "A08_probe_determinant_identity_constant_ratio": true,
+    "A09_quadratic_blocks_irreducible": true,
+    "A10_factor_degree_ledger_total_degree": true,
+    "A11_all_n_separation_count": true,
+    "A12_tensor_power_identities": true,
+    "A13_epsilon_covariance": true,
+    "A14_R_absolute_invariant": true,
+    "A15_oa_plus_minus_separated_by_R": true,
+    "A16_oa_diagonal_sign_exclusion": true,
+    "A17_m0_m1_pt_ranks_differ": true,
+    "A18_dual_maxrank_not_monotone": true,
+    "A19_normalization_refutations": true,
+    "A20_sources_and_open_recorded": true
+  },
+  "base_commit": "1c9c316",
+  "check_count": 11,
+  "checks": {
+    "C01": {
+      "name": "records_and_cocycles",
+      "result": {
+        "all_clean": true,
+        "n_records": 12,
+        "records": [
+          {
+            "d": 4,
+            "field": "Q",
+            "key": "T_C4_trivial",
+            "total_violations": 0,
+            "violations": {}
+          },
+          {
+            "d": 4,
+            "field": "Q",
+            "key": "T_F2_2_trivial",
+            "total_violations": 0,
+            "violations": {}
+          },
+          {
+            "d": 4,
+            "field": "Q",
+            "key": "T_F2_2_pauli",
+            "total_violations": 0,
+            "violations": {}
+          },
+          {
+            "d": 8,
+            "field": "Q",
+            "key": "T_F2_3_trivial",
+            "total_violations": 0,
+            "violations": {}
+          },
+          {
+            "d": 8,
+            "field": "Q",
+            "key": "T_F2_3_k1",
+            "total_violations": 0,
+            "violations": {}
+          },
+          {
+            "d": 8,
+            "field": "Q",
+            "key": "T_D4_trivial",
+            "total_violations": 0,
+            "violations": {}
+          },
+          {
+            "d": 8,
+            "field": "Q",
+            "key": "T_Q8_trivial",
+            "total_violations": 0,
+            "violations": {}
+          },
+          {
+            "d": 16,
+            "field": "Q",
+            "key": "T_F2_4_trivial",
+            "total_violations": 0,
+            "violations": {}
+          },
+          {
+            "d": 16,
+            "field": "Q",
+            "key": "T_F2_4_k1",
+            "total_violations": 0,
+            "violations": {}
+          },
+          {
+            "d": 16,
+            "field": "Q",
+            "key": "T_F2_4_k2",
+            "total_violations": 0,
+            "violations": {}
+          },
+          {
+            "d": 9,
+            "field": "QZ3",
+            "key": "T_Z3_2_trivial",
+            "total_violations": 0,
+            "violations": {}
+          },
+          {
+            "d": 9,
+            "field": "QZ3",
+            "key": "T_Z3_2_nondeg",
+            "total_violations": 0,
+            "violations": {}
+          }
+        ],
+        "total_violations": 0
+      }
+    },
+    "C02": {
+      "name": "all_cut_flat_profiles",
+      "result": {
+        "matched_profile_pairs": [
+          [
+            "T_C4_trivial",
+            "T_F2_2_trivial"
+          ],
+          [
+            "T_C4_trivial",
+            "T_F2_2_pauli"
+          ],
+          [
+            "T_F2_2_trivial",
+            "T_F2_2_pauli"
+          ],
+          [
+            "T_F2_3_trivial",
+            "T_F2_3_k1"
+          ],
+          [
+            "T_F2_3_trivial",
+            "T_D4_trivial"
+          ],
+          [
+            "T_F2_3_trivial",
+            "T_Q8_trivial"
+          ],
+          [
+            "T_F2_3_k1",
+            "T_D4_trivial"
+          ],
+          [
+            "T_F2_3_k1",
+            "T_Q8_trivial"
+          ],
+          [
+            "T_D4_trivial",
+            "T_Q8_trivial"
+          ],
+          [
+            "T_F2_4_trivial",
+            "T_F2_4_k1"
+          ],
+          [
+            "T_F2_4_trivial",
+            "T_F2_4_k2"
+          ],
+          [
+            "T_F2_4_k1",
+            "T_F2_4_k2"
+          ],
+          [
+            "T_Z3_2_trivial",
+            "T_Z3_2_nondeg"
+          ],
+          [
+            "OA_plus",
+            "OA_minus"
+          ],
+          [
+            "m0",
+            "m1"
+          ]
+        ],
+        "n_matched_profile_pairs": 15,
+        "tensors": {
+          "OA_minus": {
+            "all_flat": true,
+            "balanced": true,
+            "canonical_ranks": [
+              4,
+              16,
+              16,
+              4,
+              16,
+              4,
+              4
+            ],
+            "concise": true,
+            "connected": true,
+            "cut_count": 14,
+            "d": 4,
+            "eigenvalue_distribution_cut01": {
+              "1": 16
+            },
+            "field": "Q",
+            "max_gram_block": 1
+          },
+          "OA_plus": {
+            "all_flat": true,
+            "balanced": true,
+            "canonical_ranks": [
+              4,
+              16,
+              16,
+              4,
+              16,
+              4,
+              4
+            ],
+            "concise": true,
+            "connected": true,
+            "cut_count": 14,
+            "d": 4,
+            "eigenvalue_distribution_cut01": {
+              "1": 16
+            },
+            "field": "Q",
+            "max_gram_block": 1
+          },
+          "T_C4_trivial": {
+            "all_flat": true,
+            "balanced": true,
+            "canonical_ranks": [
+              4,
+              4,
+              16,
+              4,
+              16,
+              4,
+              4
+            ],
+            "canonical_ranks_match": true,
+            "concise": true,
+            "connected": true,
+            "cut_count": 14,
+            "d": 4,
+            "eigenvalue_distribution_cut01": {
+              "4": 4
+            },
+            "expected_canonical": [
+              4,
+              4,
+              16,
+              4,
+              16,
+              4,
+              4
+            ],
+            "field": "Q",
+            "max_gram_block": 4
+          },
+          "T_D4_trivial": {
+            "all_flat": true,
+            "balanced": true,
+            "canonical_ranks": [
+              8,
+              8,
+              64,
+              8,
+              64,
+              8,
+              8
+            ],
+            "canonical_ranks_match": true,
+            "concise": true,
+            "connected": true,
+            "cut_count": 14,
+            "d": 8,
+            "eigenvalue_distribution_cut01": {
+              "8": 8
+            },
+            "expected_canonical": [
+              8,
+              8,
+              64,
+              8,
+              64,
+              8,
+              8
+            ],
+            "field": "Q",
+            "max_gram_block": 8
+          },
+          "T_F2_2_pauli": {
+            "all_flat": true,
+            "balanced": true,
+            "canonical_ranks": [
+              4,
+              4,
+              16,
+              4,
+              16,
+              4,
+              4
+            ],
+            "canonical_ranks_match": true,
+            "concise": true,
+            "connected": true,
+            "cut_count": 14,
+            "d": 4,
+            "eigenvalue_distribution_cut01": {
+              "4": 4
+            },
+            "expected_canonical": [
+              4,
+              4,
+              16,
+              4,
+              16,
+              4,
+              4
+            ],
+            "field": "Q",
+            "max_gram_block": 4
+          },
+          "T_F2_2_trivial": {
+            "all_flat": true,
+            "balanced": true,
+            "canonical_ranks": [
+              4,
+              4,
+              16,
+              4,
+              16,
+              4,
+              4
+            ],
+            "canonical_ranks_match": true,
+            "concise": true,
+            "connected": true,
+            "cut_count": 14,
+            "d": 4,
+            "eigenvalue_distribution_cut01": {
+              "4": 4
+            },
+            "expected_canonical": [
+              4,
+              4,
+              16,
+              4,
+              16,
+              4,
+              4
+            ],
+            "field": "Q",
+            "max_gram_block": 4
+          },
+          "T_F2_3_k1": {
+            "all_flat": true,
+            "balanced": true,
+            "canonical_ranks": [
+              8,
+              8,
+              64,
+              8,
+              64,
+              8,
+              8
+            ],
+            "canonical_ranks_match": true,
+            "concise": true,
+            "connected": true,
+            "cut_count": 14,
+            "d": 8,
+            "eigenvalue_distribution_cut01": {
+              "8": 8
+            },
+            "expected_canonical": [
+              8,
+              8,
+              64,
+              8,
+              64,
+              8,
+              8
+            ],
+            "field": "Q",
+            "max_gram_block": 8
+          },
+          "T_F2_3_trivial": {
+            "all_flat": true,
+            "balanced": true,
+            "canonical_ranks": [
+              8,
+              8,
+              64,
+              8,
+              64,
+              8,
+              8
+            ],
+            "canonical_ranks_match": true,
+            "concise": true,
+            "connected": true,
+            "cut_count": 14,
+            "d": 8,
+            "eigenvalue_distribution_cut01": {
+              "8": 8
+            },
+            "expected_canonical": [
+              8,
+              8,
+              64,
+              8,
+              64,
+              8,
+              8
+            ],
+            "field": "Q",
+            "max_gram_block": 8
+          },
+          "T_F2_4_k1": {
+            "all_flat": true,
+            "balanced": true,
+            "canonical_ranks": [
+              16,
+              16,
+              256,
+              16,
+              256,
+              16,
+              16
+            ],
+            "canonical_ranks_match": true,
+            "concise": true,
+            "connected": true,
+            "cut_count": 14,
+            "d": 16,
+            "eigenvalue_distribution_cut01": {
+              "16": 16
+            },
+            "expected_canonical": [
+              16,
+              16,
+              256,
+              16,
+              256,
+              16,
+              16
+            ],
+            "field": "Q",
+            "max_gram_block": 16
+          },
+          "T_F2_4_k2": {
+            "all_flat": true,
+            "balanced": true,
+            "canonical_ranks": [
+              16,
+              16,
+              256,
+              16,
+              256,
+              16,
+              16
+            ],
+            "canonical_ranks_match": true,
+            "concise": true,
+            "connected": true,
+            "cut_count": 14,
+            "d": 16,
+            "eigenvalue_distribution_cut01": {
+              "16": 16
+            },
+            "expected_canonical": [
+              16,
+              16,
+              256,
+              16,
+              256,
+              16,
+              16
+            ],
+            "field": "Q",
+            "max_gram_block": 16
+          },
+          "T_F2_4_trivial": {
+            "all_flat": true,
+            "balanced": true,
+            "canonical_ranks": [
+              16,
+              16,
+              256,
+              16,
+              256,
+              16,
+              16
+            ],
+            "canonical_ranks_match": true,
+            "concise": true,
+            "connected": true,
+            "cut_count": 14,
+            "d": 16,
+            "eigenvalue_distribution_cut01": {
+              "16": 16
+            },
+            "expected_canonical": [
+              16,
+              16,
+              256,
+              16,
+              256,
+              16,
+              16
+            ],
+            "field": "Q",
+            "max_gram_block": 16
+          },
+          "T_Q8_trivial": {
+            "all_flat": true,
+            "balanced": true,
+            "canonical_ranks": [
+              8,
+              8,
+              64,
+              8,
+              64,
+              8,
+              8
+            ],
+            "canonical_ranks_match": true,
+            "concise": true,
+            "connected": true,
+            "cut_count": 14,
+            "d": 8,
+            "eigenvalue_distribution_cut01": {
+              "8": 8
+            },
+            "expected_canonical": [
+              8,
+              8,
+              64,
+              8,
+              64,
+              8,
+              8
+            ],
+            "field": "Q",
+            "max_gram_block": 8
+          },
+          "T_Z3_2_nondeg": {
+            "all_flat": true,
+            "balanced": true,
+            "canonical_ranks": [
+              9,
+              9,
+              81,
+              9,
+              81,
+              9,
+              9
+            ],
+            "canonical_ranks_match": true,
+            "concise": true,
+            "connected": true,
+            "cut_count": 14,
+            "d": 9,
+            "eigenvalue_distribution_cut01": {
+              "(9)+(0)*zeta3": 9
+            },
+            "expected_canonical": [
+              9,
+              9,
+              81,
+              9,
+              81,
+              9,
+              9
+            ],
+            "field": "QZ3",
+            "max_gram_block": 9
+          },
+          "T_Z3_2_trivial": {
+            "all_flat": true,
+            "balanced": true,
+            "canonical_ranks": [
+              9,
+              9,
+              81,
+              9,
+              81,
+              9,
+              9
+            ],
+            "canonical_ranks_match": true,
+            "concise": true,
+            "connected": true,
+            "cut_count": 14,
+            "d": 9,
+            "eigenvalue_distribution_cut01": {
+              "(9)+(0)*zeta3": 9
+            },
+            "expected_canonical": [
+              9,
+              9,
+              81,
+              9,
+              81,
+              9,
+              9
+            ],
+            "field": "QZ3",
+            "max_gram_block": 9
+          },
+          "m0": {
+            "all_flat": false,
+            "balanced": true,
+            "canonical_ranks": [
+              4,
+              12,
+              12,
+              4,
+              12,
+              4,
+              4
+            ],
+            "concise": true,
+            "connected": true,
+            "cut_count": 14,
+            "d": 4,
+            "eigenvalue_distribution_cut01": {
+              "1": 8,
+              "2": 4
+            },
+            "field": "Q",
+            "max_gram_block": 2
+          },
+          "m1": {
+            "all_flat": false,
+            "balanced": true,
+            "canonical_ranks": [
+              4,
+              12,
+              12,
+              4,
+              12,
+              4,
+              4
+            ],
+            "concise": true,
+            "connected": true,
+            "cut_count": 14,
+            "d": 4,
+            "eigenvalue_distribution_cut01": {
+              "1": 8,
+              "2": 4
+            },
+            "field": "Q",
+            "max_gram_block": 2
+          }
+        }
+      }
+    },
+    "C03": {
+      "name": "slice_dual_invariant_table",
+      "result": {
+        "T_F2_4_k1_slice_row": {
+          "01|23": {
+            "dim_W": 16,
+            "dim_Wperp": 240,
+            "maxrank_W_lower": 16,
+            "n_slices": 16
+          },
+          "02|13": {
+            "dim_W": 256,
+            "dim_Wperp": 0,
+            "maxrank_W_lower": 16,
+            "n_slices": 256
+          },
+          "03|12": {
+            "dim_W": 256,
+            "dim_Wperp": 0,
+            "maxrank_W_lower": 16,
+            "n_slices": 256
+          }
+        },
+        "caps": {
+          "dual_space_cap_d": 8
+        },
+        "d16_cap_note": "dual slice spaces for d = 16 have dimension d^2 - d = 240 and exceed the declared cap cap_dual_dim <= 8; only dim W, maxrank W and dim W^perp are recorded",
+        "table": {
+          "OA_minus": {
+            "01|23": {
+              "dim_W": 16,
+              "dim_Wperp": 0,
+              "matrix_dims": [
+                4,
+                4
+              ],
+              "maxrank_W_lower": 4,
+              "maxrank_Wperp_lower": 0,
+              "n_slices": 16
+            },
+            "02|13": {
+              "dim_W": 16,
+              "dim_Wperp": 0,
+              "matrix_dims": [
+                4,
+                4
+              ],
+              "maxrank_W_lower": 4,
+              "maxrank_Wperp_lower": 0,
+              "n_slices": 16
+            },
+            "03|12": {
+              "dim_W": 16,
+              "dim_Wperp": 0,
+              "matrix_dims": [
+                4,
+                4
+              ],
+              "maxrank_W_lower": 4,
+              "maxrank_Wperp_lower": 0,
+              "n_slices": 16
+            }
+          },
+          "OA_plus": {
+            "01|23": {
+              "dim_W": 16,
+              "dim_Wperp": 0,
+              "matrix_dims": [
+                4,
+                4
+              ],
+              "maxrank_W_lower": 4,
+              "maxrank_Wperp_lower": 0,
+              "n_slices": 16
+            },
+            "02|13": {
+              "dim_W": 16,
+              "dim_Wperp": 0,
+              "matrix_dims": [
+                4,
+                4
+              ],
+              "maxrank_W_lower": 4,
+              "maxrank_Wperp_lower": 0,
+              "n_slices": 16
+            },
+            "03|12": {
+              "dim_W": 16,
+              "dim_Wperp": 0,
+              "matrix_dims": [
+                4,
+                4
+              ],
+              "maxrank_W_lower": 4,
+              "maxrank_Wperp_lower": 0,
+              "n_slices": 16
+            }
+          },
+          "T_C4_trivial": {
+            "01|23": {
+              "common_kernel_dim_Wperp": 0,
+              "dim_W": 4,
+              "dim_Wperp": 12,
+              "image_dim_Wperp": 4,
+              "matrix_dims": [
+                4,
+                4
+              ],
+              "maxrank_W_lower": 4,
+              "maxrank_Wperp_lower": 4,
+              "n_slices": 4,
+              "ncrank_Wperp_upper": 4
+            },
+            "02|13": {
+              "dim_W": 16,
+              "dim_Wperp": 0,
+              "matrix_dims": [
+                4,
+                4
+              ],
+              "maxrank_W_lower": 4,
+              "maxrank_Wperp_lower": 0,
+              "n_slices": 16
+            },
+            "03|12": {
+              "dim_W": 16,
+              "dim_Wperp": 0,
+              "matrix_dims": [
+                4,
+                4
+              ],
+              "maxrank_W_lower": 4,
+              "maxrank_Wperp_lower": 0,
+              "n_slices": 16
+            }
+          },
+          "T_D4_trivial": {
+            "01|23": {
+              "common_kernel_dim_Wperp": 0,
+              "dim_W": 8,
+              "dim_Wperp": 56,
+              "image_dim_Wperp": 8,
+              "matrix_dims": [
+                8,
+                8
+              ],
+              "maxrank_W_lower": 8,
+              "maxrank_Wperp_lower": 2,
+              "n_slices": 8,
+              "ncrank_Wperp_upper": 8
+            },
+            "02|13": {
+              "dim_W": 64,
+              "dim_Wperp": 0,
+              "matrix_dims": [
+                8,
+                8
+              ],
+              "maxrank_W_lower": 8,
+              "maxrank_Wperp_lower": 0,
+              "n_slices": 64
+            },
+            "03|12": {
+              "dim_W": 64,
+              "dim_Wperp": 0,
+              "matrix_dims": [
+                8,
+                8
+              ],
+              "maxrank_W_lower": 8,
+              "maxrank_Wperp_lower": 0,
+              "n_slices": 64
+            }
+          },
+          "T_F2_2_pauli": {
+            "01|23": {
+              "common_kernel_dim_Wperp": 0,
+              "dim_W": 4,
+              "dim_Wperp": 12,
+              "image_dim_Wperp": 4,
+              "matrix_dims": [
+                4,
+                4
+              ],
+              "maxrank_W_lower": 4,
+              "maxrank_Wperp_lower": 4,
+              "n_slices": 4,
+              "ncrank_Wperp_upper": 4
+            },
+            "02|13": {
+              "dim_W": 16,
+              "dim_Wperp": 0,
+              "matrix_dims": [
+                4,
+                4
+              ],
+              "maxrank_W_lower": 4,
+              "maxrank_Wperp_lower": 0,
+              "n_slices": 16
+            },
+            "03|12": {
+              "dim_W": 16,
+              "dim_Wperp": 0,
+              "matrix_dims": [
+                4,
+                4
+              ],
+              "maxrank_W_lower": 4,
+              "maxrank_Wperp_lower": 0,
+              "n_slices": 16
+            }
+          },
+          "T_F2_2_trivial": {
+            "01|23": {
+              "common_kernel_dim_Wperp": 0,
+              "dim_W": 4,
+              "dim_Wperp": 12,
+              "image_dim_Wperp": 4,
+              "matrix_dims": [
+                4,
+                4
+              ],
+              "maxrank_W_lower": 4,
+              "maxrank_Wperp_lower": 4,
+              "n_slices": 4,
+              "ncrank_Wperp_upper": 4
+            },
+            "02|13": {
+              "dim_W": 16,
+              "dim_Wperp": 0,
+              "matrix_dims": [
+                4,
+                4
+              ],
+              "maxrank_W_lower": 4,
+              "maxrank_Wperp_lower": 0,
+              "n_slices": 16
+            },
+            "03|12": {
+              "dim_W": 16,
+              "dim_Wperp": 0,
+              "matrix_dims": [
+                4,
+                4
+              ],
+              "maxrank_W_lower": 4,
+              "maxrank_Wperp_lower": 0,
+              "n_slices": 16
+            }
+          },
+          "T_F2_3_k1": {
+            "01|23": {
+              "common_kernel_dim_Wperp": 0,
+              "dim_W": 8,
+              "dim_Wperp": 56,
+              "image_dim_Wperp": 8,
+              "matrix_dims": [
+                8,
+                8
+              ],
+              "maxrank_W_lower": 8,
+              "maxrank_Wperp_lower": 3,
+              "n_slices": 8,
+              "ncrank_Wperp_upper": 8
+            },
+            "02|13": {
+              "dim_W": 64,
+              "dim_Wperp": 0,
+              "matrix_dims": [
+                8,
+                8
+              ],
+              "maxrank_W_lower": 8,
+              "maxrank_Wperp_lower": 0,
+              "n_slices": 64
+            },
+            "03|12": {
+              "dim_W": 64,
+              "dim_Wperp": 0,
+              "matrix_dims": [
+                8,
+                8
+              ],
+              "maxrank_W_lower": 8,
+              "maxrank_Wperp_lower": 0,
+              "n_slices": 64
+            }
+          },
+          "T_F2_3_trivial": {
+            "01|23": {
+              "common_kernel_dim_Wperp": 0,
+              "dim_W": 8,
+              "dim_Wperp": 56,
+              "image_dim_Wperp": 8,
+              "matrix_dims": [
+                8,
+                8
+              ],
+              "maxrank_W_lower": 8,
+              "maxrank_Wperp_lower": 2,
+              "n_slices": 8,
+              "ncrank_Wperp_upper": 8
+            },
+            "02|13": {
+              "dim_W": 64,
+              "dim_Wperp": 0,
+              "matrix_dims": [
+                8,
+                8
+              ],
+              "maxrank_W_lower": 8,
+              "maxrank_Wperp_lower": 0,
+              "n_slices": 64
+            },
+            "03|12": {
+              "dim_W": 64,
+              "dim_Wperp": 0,
+              "matrix_dims": [
+                8,
+                8
+              ],
+              "maxrank_W_lower": 8,
+              "maxrank_Wperp_lower": 0,
+              "n_slices": 64
+            }
+          },
+          "T_Q8_trivial": {
+            "01|23": {
+              "common_kernel_dim_Wperp": 0,
+              "dim_W": 8,
+              "dim_Wperp": 56,
+              "image_dim_Wperp": 8,
+              "matrix_dims": [
+                8,
+                8
+              ],
+              "maxrank_W_lower": 8,
+              "maxrank_Wperp_lower": 2,
+              "n_slices": 8,
+              "ncrank_Wperp_upper": 8
+            },
+            "02|13": {
+              "dim_W": 64,
+              "dim_Wperp": 0,
+              "matrix_dims": [
+                8,
+                8
+              ],
+              "maxrank_W_lower": 8,
+              "maxrank_Wperp_lower": 0,
+              "n_slices": 64
+            },
+            "03|12": {
+              "dim_W": 64,
+              "dim_Wperp": 0,
+              "matrix_dims": [
+                8,
+                8
+              ],
+              "maxrank_W_lower": 8,
+              "maxrank_Wperp_lower": 0,
+              "n_slices": 64
+            }
+          },
+          "m0": {
+            "01|23": {
+              "common_kernel_dim_Wperp": 0,
+              "dim_W": 12,
+              "dim_Wperp": 4,
+              "image_dim_Wperp": 4,
+              "matrix_dims": [
+                4,
+                4
+              ],
+              "maxrank_W_lower": 4,
+              "maxrank_Wperp_lower": 4,
+              "n_slices": 12,
+              "ncrank_Wperp_exact": false,
+              "ncrank_Wperp_lower": "3",
+              "ncrank_Wperp_upper": 4,
+              "nonzero_4x4_minors": 1
+            },
+            "02|13": {
+              "common_kernel_dim_Wperp": 1,
+              "dim_W": 12,
+              "dim_Wperp": 4,
+              "image_dim_Wperp": 4,
+              "matrix_dims": [
+                4,
+                4
+              ],
+              "maxrank_W_lower": 4,
+              "maxrank_Wperp_exact": 3,
+              "maxrank_Wperp_lower": 3,
+              "n_slices": 12,
+              "ncrank_Wperp_exact": false,
+              "ncrank_Wperp_lower": "5/2",
+              "ncrank_Wperp_upper": 3,
+              "nonzero_4x4_minors": 0
+            },
+            "03|12": {
+              "common_kernel_dim_Wperp": 1,
+              "dim_W": 12,
+              "dim_Wperp": 4,
+              "image_dim_Wperp": 4,
+              "matrix_dims": [
+                4,
+                4
+              ],
+              "maxrank_W_lower": 4,
+              "maxrank_Wperp_exact": 3,
+              "maxrank_Wperp_lower": 3,
+              "n_slices": 16,
+              "ncrank_Wperp_exact": false,
+              "ncrank_Wperp_lower": "3/2",
+              "ncrank_Wperp_upper": 3,
+              "nonzero_4x4_minors": 0
+            }
+          },
+          "m1": {
+            "01|23": {
+              "common_kernel_dim_Wperp": 0,
+              "dim_W": 12,
+              "dim_Wperp": 4,
+              "image_dim_Wperp": 4,
+              "matrix_dims": [
+                4,
+                4
+              ],
+              "maxrank_W_lower": 4,
+              "maxrank_Wperp_lower": 4,
+              "n_slices": 12,
+              "ncrank_Wperp_exact": false,
+              "ncrank_Wperp_lower": "3",
+              "ncrank_Wperp_upper": 4,
+              "nonzero_4x4_minors": 1
+            },
+            "02|13": {
+              "common_kernel_dim_Wperp": 1,
+              "dim_W": 12,
+              "dim_Wperp": 4,
+              "image_dim_Wperp": 4,
+              "matrix_dims": [
+                4,
+                4
+              ],
+              "maxrank_W_lower": 4,
+              "maxrank_Wperp_exact": 3,
+              "maxrank_Wperp_lower": 3,
+              "n_slices": 12,
+              "ncrank_Wperp_exact": false,
+              "ncrank_Wperp_lower": "5/2",
+              "ncrank_Wperp_upper": 3,
+              "nonzero_4x4_minors": 0
+            },
+            "03|12": {
+              "common_kernel_dim_Wperp": 2,
+              "dim_W": 12,
+              "dim_Wperp": 4,
+              "image_dim_Wperp": 4,
+              "matrix_dims": [
+                4,
+                4
+              ],
+              "maxrank_W_lower": 4,
+              "maxrank_Wperp_exact": 2,
+              "maxrank_Wperp_lower": 2,
+              "n_slices": 16,
+              "ncrank_Wperp_exact": false,
+              "ncrank_Wperp_lower": "3/2",
+              "ncrank_Wperp_upper": 2,
+              "nonzero_4x4_minors": 0
+            }
+          }
+        }
+      }
+    },
+    "C04": {
+      "name": "function_lift_separation",
+      "result": {
+        "concise": {
+          "m0": true,
+          "m1": true
+        },
+        "conclusion": "maxrank(W^perp) is a GL^4 invariant; m0 and m1 are concise with singleton flattening ranks equal to 4, so full-rank singleton rigidity forces any restriction between them to be a GL equivalence; hence m0 and m1 are non-GL and single-copy restriction-incomparable in both directions",
+        "eigenvalue_distribution_cut01": {
+          "m0": {
+            "1": 8,
+            "2": 4
+          },
+          "m1": {
+            "1": 8,
+            "2": 4
+          }
+        },
+        "profile": [
+          4,
+          12,
+          12,
+          4,
+          12,
+          4,
+          4
+        ],
+        "profiles_identical": true,
+        "pt_ranks": {
+          "m0": {
+            "01": 14,
+            "02": 16,
+            "03": 12
+          },
+          "m1": {
+            "01": 12,
+            "02": 14,
+            "03": 12
+          }
+        },
+        "separating_cut": "03|12",
+        "separator": {
+          "certificates_m0": "explicit rank-3 witness + vanishing 4x4 minors (maxrank <= 3)",
+          "certificates_m1": "explicit rank-2 witness + 2-dim common kernel of W^perp (all elements rank <= 2)",
+          "invariant": "maxrank(W^perp) on cut 0,3|1,2",
+          "m0": 3,
+          "m1": 2
+        },
+        "singleton_flattening_ranks": {
+          "m0": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "m1": [
+            4,
+            4,
+            4,
+            4
+          ]
+        },
+        "slice_vectors": {
+          "m0": {
+            "common_kernel_dim_Wperp": [
+              0,
+              1,
+              1
+            ],
+            "dim_W": [
+              12,
+              12,
+              12
+            ],
+            "dim_Wperp": [
+              4,
+              4,
+              4
+            ],
+            "maxrank_W": [
+              4,
+              4,
+              4
+            ],
+            "maxrank_Wperp_exact": [
+              null,
+              3,
+              3
+            ],
+            "maxrank_Wperp_lower": [
+              4,
+              3,
+              3
+            ],
+            "ncrank_Wperp_upper": [
+              4,
+              3,
+              3
+            ],
+            "nonzero_4x4_minors": [
+              1,
+              0,
+              0
+            ]
+          },
+          "m1": {
+            "common_kernel_dim_Wperp": [
+              0,
+              1,
+              2
+            ],
+            "dim_W": [
+              12,
+              12,
+              12
+            ],
+            "dim_Wperp": [
+              4,
+              4,
+              4
+            ],
+            "maxrank_W": [
+              4,
+              4,
+              4
+            ],
+            "maxrank_Wperp_exact": [
+              null,
+              3,
+              2
+            ],
+            "maxrank_Wperp_lower": [
+              4,
+              3,
+              2
+            ],
+            "ncrank_Wperp_upper": [
+              4,
+              3,
+              2
+            ],
+            "nonzero_4x4_minors": [
+              1,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "C05": {
+      "name": "wedderburn_determinant_identity",
+      "result": {
+        "all_block_multiplications_ok": true,
+        "all_block_spans_full": true,
+        "all_probe_ratios_constant": true,
+        "all_quadratic_blocks_irreducible": true,
+        "block_decomposition": {
+          "T_C4_trivial": {
+            "block_field": "QI",
+            "block_image_spans": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "block_multiplication_ok": true,
+            "block_sizes": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "d": 4,
+            "expected_spans": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "guaranteed_power_exponents": [
+              1
+            ],
+            "n_blocks": 4,
+            "sum_size_sq": 4,
+            "uniform_block_size": 1
+          },
+          "T_D4_trivial": {
+            "block_field": "Q",
+            "block_image_spans": [
+              1,
+              1,
+              1,
+              1,
+              4
+            ],
+            "block_multiplication_ok": true,
+            "block_sizes": [
+              1,
+              1,
+              1,
+              1,
+              2
+            ],
+            "d": 8,
+            "expected_spans": [
+              1,
+              1,
+              1,
+              1,
+              4
+            ],
+            "guaranteed_power_exponents": [
+              1,
+              2
+            ],
+            "n_blocks": 5,
+            "sum_size_sq": 8,
+            "uniform_block_size": null
+          },
+          "T_F2_2_pauli": {
+            "block_field": "Q",
+            "block_image_spans": [
+              4
+            ],
+            "block_multiplication_ok": true,
+            "block_sizes": [
+              2
+            ],
+            "d": 4,
+            "expected_spans": [
+              4
+            ],
+            "guaranteed_power_exponents": [
+              2
+            ],
+            "n_blocks": 1,
+            "sum_size_sq": 4,
+            "uniform_block_size": 2
+          },
+          "T_F2_2_trivial": {
+            "block_field": "Q",
+            "block_image_spans": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "block_multiplication_ok": true,
+            "block_sizes": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "d": 4,
+            "expected_spans": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "guaranteed_power_exponents": [
+              1
+            ],
+            "n_blocks": 4,
+            "sum_size_sq": 4,
+            "uniform_block_size": 1
+          },
+          "T_F2_3_k1": {
+            "block_field": "Q",
+            "block_image_spans": [
+              4,
+              4
+            ],
+            "block_multiplication_ok": true,
+            "block_sizes": [
+              2,
+              2
+            ],
+            "d": 8,
+            "expected_spans": [
+              4,
+              4
+            ],
+            "guaranteed_power_exponents": [
+              2
+            ],
+            "n_blocks": 2,
+            "sum_size_sq": 8,
+            "uniform_block_size": 2
+          },
+          "T_F2_3_trivial": {
+            "block_field": "Q",
+            "block_image_spans": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "block_multiplication_ok": true,
+            "block_sizes": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "d": 8,
+            "expected_spans": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "guaranteed_power_exponents": [
+              1
+            ],
+            "n_blocks": 8,
+            "sum_size_sq": 8,
+            "uniform_block_size": 1
+          },
+          "T_F2_4_k1": {
+            "block_field": "Q",
+            "block_image_spans": [
+              4,
+              4,
+              4,
+              4
+            ],
+            "block_multiplication_ok": true,
+            "block_sizes": [
+              2,
+              2,
+              2,
+              2
+            ],
+            "d": 16,
+            "expected_spans": [
+              4,
+              4,
+              4,
+              4
+            ],
+            "guaranteed_power_exponents": [
+              2
+            ],
+            "n_blocks": 4,
+            "sum_size_sq": 16,
+            "uniform_block_size": 2
+          },
+          "T_F2_4_k2": {
+            "block_field": "Q",
+            "block_image_spans": [
+              16
+            ],
+            "block_multiplication_ok": true,
+            "block_sizes": [
+              4
+            ],
+            "d": 16,
+            "expected_spans": [
+              16
+            ],
+            "guaranteed_power_exponents": [
+              4
+            ],
+            "n_blocks": 1,
+            "sum_size_sq": 16,
+            "uniform_block_size": 4
+          },
+          "T_F2_4_trivial": {
+            "block_field": "Q",
+            "block_image_spans": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "block_multiplication_ok": true,
+            "block_sizes": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "d": 16,
+            "expected_spans": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "guaranteed_power_exponents": [
+              1
+            ],
+            "n_blocks": 16,
+            "sum_size_sq": 16,
+            "uniform_block_size": 1
+          },
+          "T_Q8_trivial": {
+            "block_field": "Q",
+            "block_image_spans": [
+              1,
+              1,
+              1,
+              1,
+              4
+            ],
+            "block_multiplication_ok": true,
+            "block_sizes": [
+              1,
+              1,
+              1,
+              1,
+              2
+            ],
+            "d": 8,
+            "expected_spans": [
+              1,
+              1,
+              1,
+              1,
+              4
+            ],
+            "guaranteed_power_exponents": [
+              1,
+              2
+            ],
+            "n_blocks": 5,
+            "sum_size_sq": 8,
+            "uniform_block_size": null
+          },
+          "T_Z3_2_nondeg": {
+            "block_field": "QZ3",
+            "block_image_spans": [
+              9
+            ],
+            "block_multiplication_ok": true,
+            "block_sizes": [
+              3
+            ],
+            "d": 9,
+            "expected_spans": [
+              9
+            ],
+            "guaranteed_power_exponents": [
+              3
+            ],
+            "n_blocks": 1,
+            "sum_size_sq": 9,
+            "uniform_block_size": 3
+          },
+          "T_Z3_2_trivial": {
+            "block_field": "QZ3",
+            "block_image_spans": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "block_multiplication_ok": true,
+            "block_sizes": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "d": 9,
+            "expected_spans": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "guaranteed_power_exponents": [
+              1
+            ],
+            "n_blocks": 9,
+            "sum_size_sq": 9,
+            "uniform_block_size": 1
+          }
+        },
+        "block_product_determinant_identity": {
+          "T_C4_trivial": {
+            "ambient_field": "QI",
+            "constant_ratio": true,
+            "constant_ratio_value": "(-1)+(0)*i",
+            "distinct_nonzero_ratios": [
+              "(-1)+(0)*i"
+            ],
+            "probes": 5,
+            "ratios": [
+              "(-1)+(0)*i",
+              "(-1)+(0)*i",
+              "ZERO_BOTH",
+              "(-1)+(0)*i",
+              "(-1)+(0)*i"
+            ],
+            "zero_probes_both_sides": 1
+          },
+          "T_D4_trivial": {
+            "ambient_field": "Q",
+            "constant_ratio": true,
+            "constant_ratio_value": "-1",
+            "distinct_nonzero_ratios": [
+              "-1"
+            ],
+            "probes": 4,
+            "ratios": [
+              "-1",
+              "-1",
+              "ZERO_BOTH",
+              "-1"
+            ],
+            "zero_probes_both_sides": 1
+          },
+          "T_F2_2_pauli": {
+            "ambient_field": "Q",
+            "constant_ratio": true,
+            "constant_ratio_value": "-1",
+            "distinct_nonzero_ratios": [
+              "-1"
+            ],
+            "probes": 5,
+            "ratios": [
+              "-1",
+              "-1",
+              "ZERO_BOTH",
+              "-1",
+              "-1"
+            ],
+            "zero_probes_both_sides": 1
+          },
+          "T_F2_2_trivial": {
+            "ambient_field": "Q",
+            "constant_ratio": true,
+            "constant_ratio_value": "1",
+            "distinct_nonzero_ratios": [
+              "1"
+            ],
+            "probes": 5,
+            "ratios": [
+              "1",
+              "1",
+              "ZERO_BOTH",
+              "1",
+              "ZERO_BOTH"
+            ],
+            "zero_probes_both_sides": 2
+          },
+          "T_F2_3_k1": {
+            "ambient_field": "Q",
+            "constant_ratio": true,
+            "constant_ratio_value": "1",
+            "distinct_nonzero_ratios": [
+              "1"
+            ],
+            "probes": 4,
+            "ratios": [
+              "1",
+              "1",
+              "ZERO_BOTH",
+              "1"
+            ],
+            "zero_probes_both_sides": 1
+          },
+          "T_F2_3_trivial": {
+            "ambient_field": "Q",
+            "constant_ratio": true,
+            "constant_ratio_value": "1",
+            "distinct_nonzero_ratios": [
+              "1"
+            ],
+            "probes": 4,
+            "ratios": [
+              "1",
+              "1",
+              "ZERO_BOTH",
+              "1"
+            ],
+            "zero_probes_both_sides": 1
+          },
+          "T_F2_4_k1": {
+            "ambient_field": "Q",
+            "constant_ratio": true,
+            "constant_ratio_value": "1",
+            "distinct_nonzero_ratios": [
+              "1"
+            ],
+            "probes": 3,
+            "ratios": [
+              "1",
+              "ZERO_BOTH",
+              "ZERO_BOTH"
+            ],
+            "zero_probes_both_sides": 2
+          },
+          "T_F2_4_k2": {
+            "ambient_field": "Q",
+            "constant_ratio": true,
+            "constant_ratio_value": "1",
+            "distinct_nonzero_ratios": [
+              "1"
+            ],
+            "probes": 3,
+            "ratios": [
+              "1",
+              "1",
+              "ZERO_BOTH"
+            ],
+            "zero_probes_both_sides": 1
+          },
+          "T_F2_4_trivial": {
+            "ambient_field": "Q",
+            "constant_ratio": true,
+            "constant_ratio_value": "1",
+            "distinct_nonzero_ratios": [
+              "1"
+            ],
+            "probes": 3,
+            "ratios": [
+              "1",
+              "ZERO_BOTH",
+              "ZERO_BOTH"
+            ],
+            "zero_probes_both_sides": 2
+          },
+          "T_Q8_trivial": {
+            "ambient_field": "QI",
+            "constant_ratio": true,
+            "constant_ratio_value": "(-1)+(0)*i",
+            "distinct_nonzero_ratios": [
+              "(-1)+(0)*i"
+            ],
+            "probes": 4,
+            "ratios": [
+              "(-1)+(0)*i",
+              "(-1)+(0)*i",
+              "ZERO_BOTH",
+              "(-1)+(0)*i"
+            ],
+            "zero_probes_both_sides": 1
+          },
+          "T_Z3_2_nondeg": {
+            "ambient_field": "QZ3",
+            "constant_ratio": true,
+            "constant_ratio_value": "(1)+(0)*zeta3",
+            "distinct_nonzero_ratios": [
+              "(1)+(0)*zeta3"
+            ],
+            "probes": 2,
+            "ratios": [
+              "(1)+(0)*zeta3",
+              "(1)+(0)*zeta3"
+            ],
+            "zero_probes_both_sides": 0
+          },
+          "T_Z3_2_trivial": {
+            "ambient_field": "QZ3",
+            "constant_ratio": true,
+            "constant_ratio_value": "(1)+(0)*zeta3",
+            "distinct_nonzero_ratios": [
+              "(1)+(0)*zeta3"
+            ],
+            "probes": 2,
+            "ratios": [
+              "(1)+(0)*zeta3",
+              "(1)+(0)*zeta3"
+            ],
+            "zero_probes_both_sides": 0
+          }
+        },
+        "constant_ratio_values": {
+          "T_C4_trivial": "(-1)+(0)*i",
+          "T_D4_trivial": "-1",
+          "T_F2_2_pauli": "-1",
+          "T_F2_2_trivial": "1",
+          "T_F2_3_k1": "1",
+          "T_F2_3_trivial": "1",
+          "T_F2_4_k1": "1",
+          "T_F2_4_k2": "1",
+          "T_F2_4_trivial": "1",
+          "T_Q8_trivial": "(-1)+(0)*i",
+          "T_Z3_2_nondeg": "(1)+(0)*zeta3",
+          "T_Z3_2_trivial": "(1)+(0)*zeta3"
+        },
+        "factor_degree_ledger_n1": {
+          "T_C4_trivial": {
+            "block_sizes": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "d": 4,
+            "degree_matches_d": true,
+            "degree_set": [
+              1
+            ],
+            "factor_degree_multiset": {
+              "1": 4
+            },
+            "total_degree": 4
+          },
+          "T_D4_trivial": {
+            "block_sizes": [
+              1,
+              1,
+              1,
+              1,
+              2
+            ],
+            "d": 8,
+            "degree_matches_d": true,
+            "degree_set": [
+              1,
+              2
+            ],
+            "factor_degree_multiset": {
+              "1": 4,
+              "2": 2
+            },
+            "total_degree": 8
+          },
+          "T_F2_2_pauli": {
+            "block_sizes": [
+              2
+            ],
+            "d": 4,
+            "degree_matches_d": true,
+            "degree_set": [
+              2
+            ],
+            "factor_degree_multiset": {
+              "2": 2
+            },
+            "total_degree": 4
+          },
+          "T_F2_2_trivial": {
+            "block_sizes": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "d": 4,
+            "degree_matches_d": true,
+            "degree_set": [
+              1
+            ],
+            "factor_degree_multiset": {
+              "1": 4
+            },
+            "total_degree": 4
+          },
+          "T_F2_3_k1": {
+            "block_sizes": [
+              2,
+              2
+            ],
+            "d": 8,
+            "degree_matches_d": true,
+            "degree_set": [
+              2
+            ],
+            "factor_degree_multiset": {
+              "2": 4
+            },
+            "total_degree": 8
+          },
+          "T_F2_3_trivial": {
+            "block_sizes": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "d": 8,
+            "degree_matches_d": true,
+            "degree_set": [
+              1
+            ],
+            "factor_degree_multiset": {
+              "1": 8
+            },
+            "total_degree": 8
+          },
+          "T_F2_4_k1": {
+            "block_sizes": [
+              2,
+              2,
+              2,
+              2
+            ],
+            "d": 16,
+            "degree_matches_d": true,
+            "degree_set": [
+              2
+            ],
+            "factor_degree_multiset": {
+              "2": 8
+            },
+            "total_degree": 16
+          },
+          "T_F2_4_k2": {
+            "block_sizes": [
+              4
+            ],
+            "d": 16,
+            "degree_matches_d": true,
+            "degree_set": [
+              4
+            ],
+            "factor_degree_multiset": {
+              "4": 4
+            },
+            "total_degree": 16
+          },
+          "T_F2_4_trivial": {
+            "block_sizes": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "d": 16,
+            "degree_matches_d": true,
+            "degree_set": [
+              1
+            ],
+            "factor_degree_multiset": {
+              "1": 16
+            },
+            "total_degree": 16
+          },
+          "T_Q8_trivial": {
+            "block_sizes": [
+              1,
+              1,
+              1,
+              1,
+              2
+            ],
+            "d": 8,
+            "degree_matches_d": true,
+            "degree_set": [
+              1,
+              2
+            ],
+            "factor_degree_multiset": {
+              "1": 4,
+              "2": 2
+            },
+            "total_degree": 8
+          },
+          "T_Z3_2_nondeg": {
+            "block_sizes": [
+              3
+            ],
+            "d": 9,
+            "degree_matches_d": true,
+            "degree_set": [
+              3
+            ],
+            "factor_degree_multiset": {
+              "3": 3
+            },
+            "total_degree": 9
+          },
+          "T_Z3_2_trivial": {
+            "block_sizes": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "d": 9,
+            "degree_matches_d": true,
+            "degree_set": [
+              1
+            ],
+            "factor_degree_multiset": {
+              "1": 9
+            },
+            "total_degree": 9
+          }
+        },
+        "quadratic_block_irreducibility": {
+          "T_D4_trivial": [
+            {
+              "block_index": 4,
+              "irreducible_over_C": true,
+              "n_monomials": 12,
+              "symmetric_matrix_rank": 4
+            }
+          ],
+          "T_F2_2_pauli": [
+            {
+              "block_index": 0,
+              "irreducible_over_C": true,
+              "n_monomials": 4,
+              "symmetric_matrix_rank": 4
+            }
+          ],
+          "T_F2_3_k1": [
+            {
+              "block_index": 0,
+              "irreducible_over_C": true,
+              "n_monomials": 12,
+              "symmetric_matrix_rank": 4
+            },
+            {
+              "block_index": 1,
+              "irreducible_over_C": true,
+              "n_monomials": 12,
+              "symmetric_matrix_rank": 4
+            }
+          ],
+          "T_F2_4_k1": [
+            {
+              "block_index": 0,
+              "irreducible_over_C": true,
+              "n_monomials": 40,
+              "symmetric_matrix_rank": 4
+            },
+            {
+              "block_index": 1,
+              "irreducible_over_C": true,
+              "n_monomials": 40,
+              "symmetric_matrix_rank": 4
+            },
+            {
+              "block_index": 2,
+              "irreducible_over_C": true,
+              "n_monomials": 40,
+              "symmetric_matrix_rank": 4
+            },
+            {
+              "block_index": 3,
+              "irreducible_over_C": true,
+              "n_monomials": 40,
+              "symmetric_matrix_rank": 4
+            }
+          ],
+          "T_Q8_trivial": [
+            {
+              "block_index": 4,
+              "irreducible_over_C": true,
+              "n_monomials": 12,
+              "symmetric_matrix_rank": 4
+            }
+          ]
+        }
+      }
+    },
+    "C06": {
+      "name": "power_ledger_all_n_separation",
+      "result": {
+        "F2_4_k1_k2_power2": {
+          "T_F2_4_k1": {
+            "block_multiset": {
+              "4": 16
+            },
+            "d_power_n": 256,
+            "degree_matches_d_power_n": true,
+            "degree_set": [
+              4
+            ],
+            "factor_degree_multiset": {
+              "4": 64
+            },
+            "n": 2,
+            "sum_block_squares": 256
+          },
+          "T_F2_4_k2": {
+            "block_multiset": {
+              "16": 1
+            },
+            "d_power_n": 256,
+            "degree_matches_d_power_n": true,
+            "degree_set": [
+              16
+            ],
+            "factor_degree_multiset": {
+              "16": 16
+            },
+            "n": 2,
+            "sum_block_squares": 256
+          }
+        },
+        "matched_pairs": [
+          {
+            "d": 4,
+            "degree_multiset_n1": {
+              "T_C4_trivial": {
+                "1": 4
+              },
+              "T_F2_2_trivial": {
+                "1": 4
+              }
+            },
+            "pair": [
+              "T_C4_trivial",
+              "T_F2_2_trivial"
+            ],
+            "reason": "uniform block sizes m_A^n vs m_B^n",
+            "separated_at_n1": false,
+            "separated_for_all_n": false
+          },
+          {
+            "d": 4,
+            "degree_multiset_n1": {
+              "T_C4_trivial": {
+                "1": 4
+              },
+              "T_F2_2_pauli": {
+                "2": 2
+              }
+            },
+            "pair": [
+              "T_C4_trivial",
+              "T_F2_2_pauli"
+            ],
+            "reason": "uniform block sizes m_A^n vs m_B^n",
+            "separated_at_n1": true,
+            "separated_for_all_n": true
+          },
+          {
+            "d": 4,
+            "degree_multiset_n1": {
+              "T_F2_2_pauli": {
+                "2": 2
+              },
+              "T_F2_2_trivial": {
+                "1": 4
+              }
+            },
+            "pair": [
+              "T_F2_2_trivial",
+              "T_F2_2_pauli"
+            ],
+            "reason": "uniform block sizes m_A^n vs m_B^n",
+            "separated_at_n1": true,
+            "separated_for_all_n": true
+          },
+          {
+            "d": 8,
+            "degree_multiset_n1": {
+              "T_F2_3_k1": {
+                "2": 4
+              },
+              "T_F2_3_trivial": {
+                "1": 8
+              }
+            },
+            "pair": [
+              "T_F2_3_trivial",
+              "T_F2_3_k1"
+            ],
+            "reason": "uniform block sizes m_A^n vs m_B^n",
+            "separated_at_n1": true,
+            "separated_for_all_n": true
+          },
+          {
+            "d": 8,
+            "degree_multiset_n1": {
+              "T_D4_trivial": {
+                "1": 4,
+                "2": 2
+              },
+              "T_F2_3_trivial": {
+                "1": 8
+              }
+            },
+            "pair": [
+              "T_F2_3_trivial",
+              "T_D4_trivial"
+            ],
+            "reason": "mixed degree set {1,2,...,2^n} vs uniform {1^n} differ for every n",
+            "separated_at_n1": true,
+            "separated_for_all_n": true
+          },
+          {
+            "d": 8,
+            "degree_multiset_n1": {
+              "T_F2_3_trivial": {
+                "1": 8
+              },
+              "T_Q8_trivial": {
+                "1": 4,
+                "2": 2
+              }
+            },
+            "pair": [
+              "T_F2_3_trivial",
+              "T_Q8_trivial"
+            ],
+            "reason": "mixed degree set {1,2,...,2^n} vs uniform {1^n} differ for every n",
+            "separated_at_n1": true,
+            "separated_for_all_n": true
+          },
+          {
+            "d": 8,
+            "degree_multiset_n1": {
+              "T_D4_trivial": {
+                "1": 4,
+                "2": 2
+              },
+              "T_F2_3_k1": {
+                "2": 4
+              }
+            },
+            "pair": [
+              "T_F2_3_k1",
+              "T_D4_trivial"
+            ],
+            "reason": "mixed degree set {1,2,...,2^n} vs uniform {2^n} differ for every n",
+            "separated_at_n1": true,
+            "separated_for_all_n": true
+          },
+          {
+            "d": 8,
+            "degree_multiset_n1": {
+              "T_F2_3_k1": {
+                "2": 4
+              },
+              "T_Q8_trivial": {
+                "1": 4,
+                "2": 2
+              }
+            },
+            "pair": [
+              "T_F2_3_k1",
+              "T_Q8_trivial"
+            ],
+            "reason": "mixed degree set {1,2,...,2^n} vs uniform {2^n} differ for every n",
+            "separated_at_n1": true,
+            "separated_for_all_n": true
+          },
+          {
+            "d": 8,
+            "degree_multiset_n1": {
+              "T_D4_trivial": {
+                "1": 4,
+                "2": 2
+              },
+              "T_Q8_trivial": {
+                "1": 4,
+                "2": 2
+              }
+            },
+            "pair": [
+              "T_D4_trivial",
+              "T_Q8_trivial"
+            ],
+            "reason": "identical mixed block multisets for every n",
+            "separated_at_n1": false,
+            "separated_for_all_n": false
+          },
+          {
+            "d": 9,
+            "degree_multiset_n1": {
+              "T_Z3_2_nondeg": {
+                "3": 3
+              },
+              "T_Z3_2_trivial": {
+                "1": 9
+              }
+            },
+            "pair": [
+              "T_Z3_2_trivial",
+              "T_Z3_2_nondeg"
+            ],
+            "reason": "uniform block sizes m_A^n vs m_B^n",
+            "separated_at_n1": true,
+            "separated_for_all_n": true
+          },
+          {
+            "d": 16,
+            "degree_multiset_n1": {
+              "T_F2_4_k1": {
+                "2": 8
+              },
+              "T_F2_4_trivial": {
+                "1": 16
+              }
+            },
+            "pair": [
+              "T_F2_4_trivial",
+              "T_F2_4_k1"
+            ],
+            "reason": "uniform block sizes m_A^n vs m_B^n",
+            "separated_at_n1": true,
+            "separated_for_all_n": true
+          },
+          {
+            "d": 16,
+            "degree_multiset_n1": {
+              "T_F2_4_k2": {
+                "4": 4
+              },
+              "T_F2_4_trivial": {
+                "1": 16
+              }
+            },
+            "pair": [
+              "T_F2_4_trivial",
+              "T_F2_4_k2"
+            ],
+            "reason": "uniform block sizes m_A^n vs m_B^n",
+            "separated_at_n1": true,
+            "separated_for_all_n": true
+          },
+          {
+            "d": 16,
+            "degree_multiset_n1": {
+              "T_F2_4_k1": {
+                "2": 8
+              },
+              "T_F2_4_k2": {
+                "4": 4
+              }
+            },
+            "pair": [
+              "T_F2_4_k1",
+              "T_F2_4_k2"
+            ],
+            "reason": "uniform block sizes m_A^n vs m_B^n",
+            "separated_at_n1": true,
+            "separated_for_all_n": true
+          }
+        ],
+        "n_pairs": 13,
+        "n_separated_all_n": 11,
+        "n_separated_n1": 11,
+        "power_ledgers": {
+          "T_C4_trivial": [
+            {
+              "block_multiset": {
+                "1": 4
+              },
+              "d_power_n": 4,
+              "degree_matches_d_power_n": true,
+              "degree_set": [
+                1
+              ],
+              "factor_degree_multiset": {
+                "1": 4
+              },
+              "n": 1
+            },
+            {
+              "block_multiset": {
+                "1": 16
+              },
+              "d_power_n": 16,
+              "degree_matches_d_power_n": true,
+              "degree_set": [
+                1
+              ],
+              "factor_degree_multiset": {
+                "1": 16
+              },
+              "n": 2
+            },
+            {
+              "block_multiset": {
+                "1": 64
+              },
+              "d_power_n": 64,
+              "degree_matches_d_power_n": true,
+              "degree_set": [
+                1
+              ],
+              "factor_degree_multiset": {
+                "1": 64
+              },
+              "n": 3
+            }
+          ],
+          "T_D4_trivial": [
+            {
+              "block_multiset": {
+                "1": 4,
+                "2": 1
+              },
+              "d_power_n": 8,
+              "degree_matches_d_power_n": true,
+              "degree_set": [
+                1,
+                2
+              ],
+              "factor_degree_multiset": {
+                "1": 4,
+                "2": 2
+              },
+              "n": 1
+            },
+            {
+              "block_multiset": {
+                "1": 16,
+                "2": 8,
+                "4": 1
+              },
+              "d_power_n": 64,
+              "degree_matches_d_power_n": true,
+              "degree_set": [
+                1,
+                2,
+                4
+              ],
+              "factor_degree_multiset": {
+                "1": 16,
+                "2": 16,
+                "4": 4
+              },
+              "n": 2
+            },
+            {
+              "block_multiset": {
+                "1": 64,
+                "2": 48,
+                "4": 12,
+                "8": 1
+              },
+              "d_power_n": 512,
+              "degree_matches_d_power_n": true,
+              "degree_set": [
+                1,
+                2,
+                4,
+                8
+              ],
+              "factor_degree_multiset": {
+                "1": 64,
+                "2": 96,
+                "4": 48,
+                "8": 8
+              },
+              "n": 3
+            }
+          ],
+          "T_F2_2_pauli": [
+            {
+              "block_multiset": {
+                "2": 1
+              },
+              "d_power_n": 4,
+              "degree_matches_d_power_n": true,
+              "degree_set": [
+                2
+              ],
+              "factor_degree_multiset": {
+                "2": 2
+              },
+              "n": 1
+            },
+            {
+              "block_multiset": {
+                "4": 1
+              },
+              "d_power_n": 16,
+              "degree_matches_d_power_n": true,
+              "degree_set": [
+                4
+              ],
+              "factor_degree_multiset": {
+                "4": 4
+              },
+              "n": 2
+            },
+            {
+              "block_multiset": {
+                "8": 1
+              },
+              "d_power_n": 64,
+              "degree_matches_d_power_n": true,
+              "degree_set": [
+                8
+              ],
+              "factor_degree_multiset": {
+                "8": 8
+              },
+              "n": 3
+            }
+          ],
+          "T_F2_2_trivial": [
+            {
+              "block_multiset": {
+                "1": 4
+              },
+              "d_power_n": 4,
+              "degree_matches_d_power_n": true,
+              "degree_set": [
+                1
+              ],
+              "factor_degree_multiset": {
+                "1": 4
+              },
+              "n": 1
+            },
+            {
+              "block_multiset": {
+                "1": 16
+              },
+              "d_power_n": 16,
+              "degree_matches_d_power_n": true,
+              "degree_set": [
+                1
+              ],
+              "factor_degree_multiset": {
+                "1": 16
+              },
+              "n": 2
+            },
+            {
+              "block_multiset": {
+                "1": 64
+              },
+              "d_power_n": 64,
+              "degree_matches_d_power_n": true,
+              "degree_set": [
+                1
+              ],
+              "factor_degree_multiset": {
+                "1": 64
+              },
+              "n": 3
+            }
+          ],
+          "T_F2_3_k1": [
+            {
+              "block_multiset": {
+                "2": 2
+              },
+              "d_power_n": 8,
+              "degree_matches_d_power_n": true,
+              "degree_set": [
+                2
+              ],
+              "factor_degree_multiset": {
+                "2": 4
+              },
+              "n": 1
+            },
+            {
+              "block_multiset": {
+                "4": 4
+              },
+              "d_power_n": 64,
+              "degree_matches_d_power_n": true,
+              "degree_set": [
+                4
+              ],
+              "factor_degree_multiset": {
+                "4": 16
+              },
+              "n": 2
+            },
+            {
+              "block_multiset": {
+                "8": 8
+              },
+              "d_power_n": 512,
+              "degree_matches_d_power_n": true,
+              "degree_set": [
+                8
+              ],
+              "factor_degree_multiset": {
+                "8": 64
+              },
+              "n": 3
+            }
+          ],
+          "T_F2_3_trivial": [
+            {
+              "block_multiset": {
+                "1": 8
+              },
+              "d_power_n": 8,
+              "degree_matches_d_power_n": true,
+              "degree_set": [
+                1
+              ],
+              "factor_degree_multiset": {
+                "1": 8
+              },
+              "n": 1
+            },
+            {
+              "block_multiset": {
+                "1": 64
+              },
+              "d_power_n": 64,
+              "degree_matches_d_power_n": true,
+              "degree_set": [
+                1
+              ],
+              "factor_degree_multiset": {
+                "1": 64
+              },
+              "n": 2
+            },
+            {
+              "block_multiset": {
+                "1": 512
+              },
+              "d_power_n": 512,
+              "degree_matches_d_power_n": true,
+              "degree_set": [
+                1
+              ],
+              "factor_degree_multiset": {
+                "1": 512
+              },
+              "n": 3
+            }
+          ],
+          "T_F2_4_k1": [
+            {
+              "block_multiset": {
+                "2": 4
+              },
+              "d_power_n": 16,
+              "degree_matches_d_power_n": true,
+              "degree_set": [
+                2
+              ],
+              "factor_degree_multiset": {
+                "2": 8
+              },
+              "n": 1
+            },
+            {
+              "block_multiset": {
+                "4": 16
+              },
+              "d_power_n": 256,
+              "degree_matches_d_power_n": true,
+              "degree_set": [
+                4
+              ],
+              "factor_degree_multiset": {
+                "4": 64
+              },
+              "n": 2
+            },
+            {
+              "block_multiset": {
+                "8": 64
+              },
+              "d_power_n": 4096,
+              "degree_matches_d_power_n": true,
+              "degree_set": [
+                8
+              ],
+              "factor_degree_multiset": {
+                "8": 512
+              },
+              "n": 3
+            }
+          ],
+          "T_F2_4_k2": [
+            {
+              "block_multiset": {
+                "4": 1
+              },
+              "d_power_n": 16,
+              "degree_matches_d_power_n": true,
+              "degree_set": [
+                4
+              ],
+              "factor_degree_multiset": {
+                "4": 4
+              },
+              "n": 1
+            },
+            {
+              "block_multiset": {
+                "16": 1
+              },
+              "d_power_n": 256,
+              "degree_matches_d_power_n": true,
+              "degree_set": [
+                16
+              ],
+              "factor_degree_multiset": {
+                "16": 16
+              },
+              "n": 2
+            },
+            {
+              "block_multiset": {
+                "64": 1
+              },
+              "d_power_n": 4096,
+              "degree_matches_d_power_n": true,
+              "degree_set": [
+                64
+              ],
+              "factor_degree_multiset": {
+                "64": 64
+              },
+              "n": 3
+            }
+          ],
+          "T_F2_4_trivial": [
+            {
+              "block_multiset": {
+                "1": 16
+              },
+              "d_power_n": 16,
+              "degree_matches_d_power_n": true,
+              "degree_set": [
+                1
+              ],
+              "factor_degree_multiset": {
+                "1": 16
+              },
+              "n": 1
+            },
+            {
+              "block_multiset": {
+                "1": 256
+              },
+              "d_power_n": 256,
+              "degree_matches_d_power_n": true,
+              "degree_set": [
+                1
+              ],
+              "factor_degree_multiset": {
+                "1": 256
+              },
+              "n": 2
+            },
+            {
+              "block_multiset": {
+                "1": 4096
+              },
+              "d_power_n": 4096,
+              "degree_matches_d_power_n": true,
+              "degree_set": [
+                1
+              ],
+              "factor_degree_multiset": {
+                "1": 4096
+              },
+              "n": 3
+            }
+          ],
+          "T_Q8_trivial": [
+            {
+              "block_multiset": {
+                "1": 4,
+                "2": 1
+              },
+              "d_power_n": 8,
+              "degree_matches_d_power_n": true,
+              "degree_set": [
+                1,
+                2
+              ],
+              "factor_degree_multiset": {
+                "1": 4,
+                "2": 2
+              },
+              "n": 1
+            },
+            {
+              "block_multiset": {
+                "1": 16,
+                "2": 8,
+                "4": 1
+              },
+              "d_power_n": 64,
+              "degree_matches_d_power_n": true,
+              "degree_set": [
+                1,
+                2,
+                4
+              ],
+              "factor_degree_multiset": {
+                "1": 16,
+                "2": 16,
+                "4": 4
+              },
+              "n": 2
+            },
+            {
+              "block_multiset": {
+                "1": 64,
+                "2": 48,
+                "4": 12,
+                "8": 1
+              },
+              "d_power_n": 512,
+              "degree_matches_d_power_n": true,
+              "degree_set": [
+                1,
+                2,
+                4,
+                8
+              ],
+              "factor_degree_multiset": {
+                "1": 64,
+                "2": 96,
+                "4": 48,
+                "8": 8
+              },
+              "n": 3
+            }
+          ],
+          "T_Z3_2_nondeg": [
+            {
+              "block_multiset": {
+                "3": 1
+              },
+              "d_power_n": 9,
+              "degree_matches_d_power_n": true,
+              "degree_set": [
+                3
+              ],
+              "factor_degree_multiset": {
+                "3": 3
+              },
+              "n": 1
+            },
+            {
+              "block_multiset": {
+                "9": 1
+              },
+              "d_power_n": 81,
+              "degree_matches_d_power_n": true,
+              "degree_set": [
+                9
+              ],
+              "factor_degree_multiset": {
+                "9": 9
+              },
+              "n": 2
+            },
+            {
+              "block_multiset": {
+                "27": 1
+              },
+              "d_power_n": 729,
+              "degree_matches_d_power_n": true,
+              "degree_set": [
+                27
+              ],
+              "factor_degree_multiset": {
+                "27": 27
+              },
+              "n": 3
+            }
+          ],
+          "T_Z3_2_trivial": [
+            {
+              "block_multiset": {
+                "1": 9
+              },
+              "d_power_n": 9,
+              "degree_matches_d_power_n": true,
+              "degree_set": [
+                1
+              ],
+              "factor_degree_multiset": {
+                "1": 9
+              },
+              "n": 1
+            },
+            {
+              "block_multiset": {
+                "1": 81
+              },
+              "d_power_n": 81,
+              "degree_matches_d_power_n": true,
+              "degree_set": [
+                1
+              ],
+              "factor_degree_multiset": {
+                "1": 81
+              },
+              "n": 2
+            },
+            {
+              "block_multiset": {
+                "1": 729
+              },
+              "d_power_n": 729,
+              "degree_matches_d_power_n": true,
+              "degree_set": [
+                1
+              ],
+              "factor_degree_multiset": {
+                "1": 729
+              },
+              "n": 3
+            }
+          ]
+        },
+        "tensor_power_identities": [
+          {
+            "coefficients_identical": true,
+            "dims_match": true,
+            "source": "T_F2_2_trivial",
+            "support_size": 256,
+            "target": "T_F2_4_trivial"
+          },
+          {
+            "coefficients_identical": true,
+            "dims_match": true,
+            "source": "T_F2_2_pauli",
+            "support_size": 256,
+            "target": "T_F2_4_k2"
+          }
+        ]
+      }
+    },
+    "C07": {
+      "name": "epsilon_invariant_absolute_R",
+      "result": {
+        "all_R_invariant": true,
+        "all_covariance_ok": true,
+        "covariance_certificates": [
+          {
+            "I_after": "192",
+            "I_before": "48",
+            "I_scaling_ok": true,
+            "R_after": "-1/5308416",
+            "R_before": "-1/5308416",
+            "R_invariant": true,
+            "chi": "4",
+            "det_scaling_ok": true,
+            "map": "D2 on legs 0,1 + shear on legs 2,3",
+            "support_after": 25,
+            "tensor": "OA_minus"
+          },
+          {
+            "I_after": "192",
+            "I_before": "48",
+            "I_scaling_ok": true,
+            "R_after": "-1/5308416",
+            "R_before": "-1/5308416",
+            "R_invariant": true,
+            "chi": "4",
+            "det_scaling_ok": true,
+            "map": "shear on legs 0,1 + D2 on legs 2,3",
+            "support_after": 25,
+            "tensor": "OA_minus"
+          },
+          {
+            "I_after": "768",
+            "I_before": "192",
+            "I_scaling_ok": true,
+            "R_after": "0",
+            "R_before": "0",
+            "R_invariant": true,
+            "chi": "4",
+            "det_scaling_ok": true,
+            "map": "D2 on legs 0,1 + shear on legs 2,3",
+            "support_after": 28,
+            "tensor": "T_F2_2_trivial"
+          },
+          {
+            "I_after": "768",
+            "I_before": "192",
+            "I_scaling_ok": true,
+            "R_after": "0",
+            "R_before": "0",
+            "R_invariant": true,
+            "chi": "4",
+            "det_scaling_ok": true,
+            "map": "shear on legs 0,1 + D2 on legs 2,3",
+            "support_after": 23,
+            "tensor": "T_F2_2_trivial"
+          }
+        ],
+        "values": {
+          "<2>_4": {
+            "I": "0",
+            "R_01": null,
+            "defined": false,
+            "det_01": "0",
+            "det_02": "0",
+            "det_03": "0"
+          },
+          "K4": {
+            "I": "288",
+            "R_01": "0",
+            "R_01_den": "1",
+            "R_01_num": "0",
+            "defined": false,
+            "det_01": "0",
+            "det_02": "1",
+            "det_03": "0"
+          },
+          "OA_minus": {
+            "I": "48",
+            "R_01": "-1/5308416",
+            "R_01_den": "5308416",
+            "R_01_num": "-1",
+            "defined": true,
+            "det_01": "-1",
+            "det_02": "-1",
+            "det_03": "-1"
+          },
+          "OA_plus": {
+            "I": "96",
+            "R_01": "1/84934656",
+            "R_01_den": "84934656",
+            "R_01_num": "1",
+            "defined": true,
+            "det_01": "1",
+            "det_02": "1",
+            "det_03": "1"
+          },
+          "T_C4_trivial": {
+            "I": "0",
+            "R_01": null,
+            "defined": false,
+            "det_01": "0",
+            "det_02": "1",
+            "det_03": "1"
+          },
+          "T_F2_2_pauli": {
+            "I": "0",
+            "R_01": null,
+            "defined": false,
+            "det_01": "0",
+            "det_02": "1",
+            "det_03": "1"
+          },
+          "T_F2_2_trivial": {
+            "I": "192",
+            "R_01": "0",
+            "R_01_den": "1",
+            "R_01_num": "0",
+            "defined": false,
+            "det_01": "0",
+            "det_02": "1",
+            "det_03": "1"
+          },
+          "m0": {
+            "I": "0",
+            "R_01": null,
+            "defined": false,
+            "det_01": "0",
+            "det_02": "0",
+            "det_03": "0"
+          },
+          "m1": {
+            "I": "0",
+            "R_01": null,
+            "defined": false,
+            "det_01": "0",
+            "det_02": "0",
+            "det_03": "0"
+          }
+        }
+      }
+    },
+    "C08": {
+      "name": "oa_plus_minus_status",
+      "result": {
+        "I_minus": "48",
+        "I_plus": "96",
+        "R_differs": true,
+        "R_minus": "-1/5308416",
+        "R_plus": "1/84934656",
+        "R_ratio_minus_over_plus": "-16",
+        "canonical_ranks": {
+          "OA_minus": [
+            4,
+            16,
+            16,
+            4,
+            16,
+            4,
+            4
+          ],
+          "OA_plus": [
+            4,
+            16,
+            16,
+            4,
+            16,
+            4,
+            4
+          ]
+        },
+        "conclusion": "R(OA_plus) != R(OA_minus) with R an absolute GL^4 invariant, so the pair is not GL equivalent (hence not LU equivalent); both tensors are concise with singleton flattening rank 4, so full-rank singleton rigidity makes them single-copy restriction-incomparable in both directions.  Diagonal +-1 local maps do not relate them (delta_(0,0) is outside the 13-dimensional diagonal sign span), and all three flattening determinants flip sign together so their ratios are blind.",
+        "delta_00_in_diagonal_sign_span": false,
+        "det01_minus": "-1",
+        "det01_plus": "1",
+        "diagonal_sign_space_rank": 13,
+        "flattening_det_ratios_blind": true,
+        "pt_ranks": {
+          "OA_minus": {
+            "01": 16,
+            "02": 16,
+            "03": 16
+          },
+          "OA_plus": {
+            "01": 16,
+            "02": 16,
+            "03": 16
+          }
+        },
+        "singleton_flattening_ranks": {
+          "OA_minus": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "OA_plus": [
+            4,
+            4,
+            4,
+            4
+          ]
+        }
+      }
+    },
+    "C09": {
+      "name": "partial_transpose_ledger",
+      "result": {
+        "cap": "charpolys computed for the seven rational d = 4 tensors on cut 01 only; d = 8 charpolys exceed the declared cap",
+        "pt_cut01_charpolys_d4": {
+          "OA_minus": {
+            "charpoly": [
+              "1",
+              "-16",
+              "120",
+              "-560",
+              "1820",
+              "-4368",
+              "8008",
+              "-11440",
+              "12870",
+              "-11440",
+              "8008",
+              "-4368",
+              "1820",
+              "-560",
+              "120",
+              "-16",
+              "1"
+            ],
+            "rank": 16,
+            "tr_P2": "16",
+            "tr_P3": "16"
+          },
+          "OA_plus": {
+            "charpoly": [
+              "1",
+              "-16",
+              "120",
+              "-560",
+              "1820",
+              "-4368",
+              "8008",
+              "-11440",
+              "12870",
+              "-11440",
+              "8008",
+              "-4368",
+              "1820",
+              "-560",
+              "120",
+              "-16",
+              "1"
+            ],
+            "rank": 16,
+            "tr_P2": "16",
+            "tr_P3": "16"
+          },
+          "T_C4_trivial": {
+            "charpoly": [
+              "1",
+              "-16",
+              "96",
+              "-256",
+              "256",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "rank": 4,
+            "tr_P2": "64",
+            "tr_P3": "256"
+          },
+          "T_F2_2_pauli": {
+            "charpoly": [
+              "1",
+              "-16",
+              "96",
+              "-192",
+              "-576",
+              "3840",
+              "-5632",
+              "-11264",
+              "50688",
+              "-45056",
+              "-90112",
+              "245760",
+              "-147456",
+              "-196608",
+              "393216",
+              "-262144",
+              "65536"
+            ],
+            "rank": 16,
+            "tr_P2": "64",
+            "tr_P3": "64"
+          },
+          "T_F2_2_trivial": {
+            "charpoly": [
+              "1",
+              "-16",
+              "96",
+              "-256",
+              "256",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "rank": 4,
+            "tr_P2": "64",
+            "tr_P3": "256"
+          },
+          "m0": {
+            "charpoly": [
+              "1",
+              "-16",
+              "116",
+              "-504",
+              "1461",
+              "-2972",
+              "4332",
+              "-4512",
+              "3243",
+              "-1432",
+              "196",
+              "184",
+              "-129",
+              "36",
+              "-4",
+              "0",
+              "0"
+            ],
+            "rank": 14,
+            "tr_P2": "24",
+            "tr_P3": "40"
+          },
+          "m1": {
+            "charpoly": [
+              "1",
+              "-16",
+              "116",
+              "-504",
+              "1462",
+              "-2984",
+              "4396",
+              "-4712",
+              "3649",
+              "-1992",
+              "728",
+              "-160",
+              "16",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "rank": 12,
+            "tr_P2": "24",
+            "tr_P3": "40"
+          }
+        },
+        "pt_ranks_all_cuts": {
+          "OA_minus": {
+            "01": 16,
+            "02": 16,
+            "03": 16
+          },
+          "OA_plus": {
+            "01": 16,
+            "02": 16,
+            "03": 16
+          },
+          "T_C4_trivial": {
+            "01": 4,
+            "02": 16,
+            "03": 16
+          },
+          "T_D4_trivial": {
+            "01": 20,
+            "02": 64,
+            "03": 64
+          },
+          "T_F2_2_pauli": {
+            "01": 16,
+            "02": 16,
+            "03": 16
+          },
+          "T_F2_2_trivial": {
+            "01": 4,
+            "02": 16,
+            "03": 16
+          },
+          "T_F2_3_k1": {
+            "01": 32,
+            "02": 64,
+            "03": 64
+          },
+          "T_F2_3_trivial": {
+            "01": 8,
+            "02": 64,
+            "03": 64
+          },
+          "T_Q8_trivial": {
+            "01": 20,
+            "02": 64,
+            "03": 64
+          },
+          "m0": {
+            "01": 14,
+            "02": 16,
+            "03": 12
+          },
+          "m1": {
+            "01": 12,
+            "02": 14,
+            "03": 12
+          }
+        }
+      }
+    },
+    "C10": {
+      "name": "no_gos",
+      "result": {
+        "maxrank_Wperp_non_monotone": {
+          "S": {
+            "dim_W": 1,
+            "dim_Wperp": 15,
+            "maxrank_Wperp": 2,
+            "name": "(E00 x E00 x I x I) OA_plus",
+            "support": 1
+          },
+          "T": {
+            "dim_W": 16,
+            "dim_Wperp": 0,
+            "maxrank_Wperp": 0,
+            "name": "OA_plus"
+          },
+          "candidate": "maxrank(W^perp) on cut 01|23",
+          "monotone": false,
+          "restriction_witness": "S = (E_00 x E_00 x I x I) T is a restriction of T (singular local maps)"
+        },
+        "normalization_failures": {
+          "maxrank_Wperp": {
+            "refuted": true,
+            "required": "phi(<r>_4) = r",
+            "values": {
+              "<1>_4": 0,
+              "<2>_4": 2,
+              "<3>_4": 3,
+              "<4>_4": 4
+            }
+          },
+          "slice_det_max_factor_degree": {
+            "refuted": true,
+            "required": "phi(<r>_4) = r",
+            "values": {
+              "<1>_4": 1,
+              "<2>_4": 1,
+              "<3>_4": 1,
+              "<4>_4": 1
+            }
+          }
+        },
+        "note": "maxrank(W^perp) and the slice determinant factor-degree multiset are GL-orbit invariants of a fixed format; they are not normalized and not restriction-monotone under singular local maps, so they are not universal spectral points",
+        "unit_tensor_normalization": {
+          "<1>_4": {
+            "dim_W": 1,
+            "local_dim": 1,
+            "maxrank_Wperp_lower": 0,
+            "slice_det_all_monomials_squarefree": true,
+            "slice_det_degree": 1,
+            "slice_det_max_factor_degree_lower_bound": 1,
+            "slice_det_monomials": 1
+          },
+          "<2>_4": {
+            "dim_W": 2,
+            "local_dim": 2,
+            "maxrank_Wperp_lower": 2,
+            "slice_det_all_monomials_squarefree": true,
+            "slice_det_degree": 2,
+            "slice_det_max_factor_degree_lower_bound": 1,
+            "slice_det_monomials": 1
+          },
+          "<3>_4": {
+            "dim_W": 3,
+            "local_dim": 3,
+            "maxrank_Wperp_lower": 3,
+            "slice_det_all_monomials_squarefree": true,
+            "slice_det_degree": 3,
+            "slice_det_max_factor_degree_lower_bound": 1,
+            "slice_det_monomials": 1
+          },
+          "<4>_4": {
+            "dim_W": 4,
+            "local_dim": 4,
+            "maxrank_Wperp_lower": 4,
+            "slice_det_all_monomials_squarefree": true,
+            "slice_det_degree": 4,
+            "slice_det_max_factor_degree_lower_bound": 1,
+            "slice_det_monomials": 1
+          }
+        }
+      }
+    },
+    "C11": {
+      "name": "definitions_sources_open",
+      "result": {
+        "caps": {
+          "blowup_witness_combo_cap": 120,
+          "charpoly_cut": "01",
+          "charpoly_tensor_cap": 7,
+          "deterministic_probes_per_record": {
+            "16": 3,
+            "4": 5,
+            "8": 4,
+            "9": 2
+          },
+          "epsilon_invariant_support_cap": 256,
+          "labelled_cuts_per_tensor": 14,
+          "matched_pair_count": 13,
+          "max_gram_block": 16,
+          "max_group_order": 16,
+          "max_support": 256,
+          "minors_rank_cap": 3,
+          "power_ledger_powers": [
+            1,
+            2,
+            3
+          ],
+          "records": 12,
+          "slice_cuts": 3,
+          "slice_space_matrix_order_cap_for_dual": 8
+        },
+        "claims_status": [
+          {
+            "id": "R18OA3-01",
+            "status": "proved",
+            "text": "lane provenance, exact arithmetic, declared caps"
+          },
+          {
+            "id": "R18OA3-02",
+            "status": "independently reproduced",
+            "text": "group/cocycle certificates and all-14-cut flat profiles for 12 records plus OA_+/OA_- and m0/m1"
+          },
+          {
+            "id": "R18OA3-03",
+            "status": "proved",
+            "text": "slice-space and dual slice-space invariant package on the three 2|2 cuts"
+          },
+          {
+            "id": "R18OA3-04",
+            "status": "proved",
+            "text": "maxrank(W^perp) = 3 vs 2 separates m0 from m1; non-GL and single-copy restriction-incomparable"
+          },
+          {
+            "id": "R18OA3-05",
+            "status": "proved",
+            "text": "absolute GL^4 invariant R separates OA_+ from OA_- (1/84934656 vs -1/5308416)"
+          },
+          {
+            "id": "R18OA3-06",
+            "status": "proved",
+            "text": "Wedderburn block determinant identity and n=1 factor-degree ledger for all 12 records"
+          },
+          {
+            "id": "R18OA3-07",
+            "status": "proved",
+            "text": "all-n factor-degree theorem; F_2^4 k1 vs k2 separated for all n; 11 of 13 matched pairs separated for all n"
+          },
+          {
+            "id": "R18OA3-08",
+            "status": "refuted",
+            "text": "maxrank(W^perp), slice factor-degree and I are not spectral points (normalization/monotonicity failures)"
+          },
+          {
+            "id": "R18OA3-09",
+            "status": "negative",
+            "text": "D_4 vs Q_8 and C_4 vs F_2^2 trivial unseparated by every in-lane invariant"
+          },
+          {
+            "id": "R18OA3-10",
+            "status": "open",
+            "text": "open ledger and residual risks"
+          }
+        ],
+        "definitions": {
+          "OA": "OA_pm = sum_{i,j in GF(4)} (+-1) |i,j,i+j,i*omega+j> (support 16, GF(4) with omega^2 = omega+1)",
+          "absolute_R": "R(T) = det(flattening_{01|23}) / I(T)^4, an absolute GL^4 invariant where defined",
+          "balanced_concise_connected": "balanced: every singleton reduced state flat of rank d; concise: singleton flattening ranks equal d; connected: every cut rank > 1",
+          "dual_slice_space": "W^perp = {Y : tr(Y^T M) = 0 for all M in W}; under local GL maps (P,Q) on the cut legs W -> P W Q^T and W^perp -> P^{-T} W^perp Q^{-T}",
+          "epsilon_invariant": "I(T) = sum_{a,b,c,d} T_a T_b T_c T_d prod_k eps[a_k,b_k,c_k,d_k] (degree-4 relative GL^4 invariant with character prod_k det A_k)",
+          "function_lift": "m_phi,s = sum_{a,b in F_2^2} s(4a+b) |a,b,a+b,phi(4a+b)> (support 16, +-1 amplitudes; phi, s are the declared integer tuples)",
+          "maxrank": "max{rank M : M in W} (Derksen-Makam commutative rank)",
+          "ncrank": "non-commutative rank of a matrix space, certified here only by explicit shrunk subspaces (upper bounds) and explicit M_2-blow-up witnesses (lower bounds)",
+          "records": "T_{G,alpha} = sum_{a,b in G} alpha(a,b) |a,b,ab,ab> (support d^2); inverse-output convention differs by a local permutation on party 3 (GL-equivalent)",
+          "slice_determinant": "D_T(lambda) = det(sum_g lambda_g M_g) for the cut 0,1|2,3 slice pencil",
+          "slice_space": "W(T) = span of the (row,col) slice matrices of T on a labelled 2|2 cut; dim W equals the cut flattening rank"
+        },
+        "open": [
+          "OPEN-1: standard asymptotic restriction (n+o(n) copies) between matched-profile pairs remains open in both directions",
+          "OPEN-2: exact Q~ and R~ of the matched 4-party tensors (R~ = d^2 for group-basis tensors by support = crossing rank)",
+          "OPEN-3: all-n GL non-equivalence of D4 vs Q8 and C4 vs F_2^2-trivial is not decided here (sibling text cites LU equivalence for D4/Q8)",
+          "OPEN-4: dual slice-space invariants for d = 16 records (dim W^perp = 240) exceed the lane cap",
+          "OPEN-5: ncrank of the d >= 8 slice spaces is only bracketed (exact where shrink upper bound meets blow-up lower bound)",
+          "OPEN-6: no witness found that I(T) is non-monotone; the degree-4 relative invariant is only refuted as a spectral point by normalization"
+        ],
+        "residual_risks": [
+          "Wedderburn block decompositions are declared and verified in-lane (multiplication, spans, probe determinant identity), but the general block formula is the standard Artin-Wedderburn statement, not reproved from first principles",
+          "the factor-degree multiset statement relies on irreducibility of generic determinants (standard) plus the block formula; exact factorization is certified symbolically only for d = 4 quadratic blocks (symmetric rank 4) and for the unit tensors",
+          "deterministic probe checks are finite certificates, not proofs of the general identity",
+          "R is defined only where I != 0 and the (0,1)|(2,3) flattening is invertible; it is not a spectral point and not monotone",
+          "no omega > 2, priority or novelty claim is made anywhere"
+        ],
+        "sources": [
+          {
+            "citation": "M. Christandl, P. Vrana, J. Zuiddam, Universal points in the asymptotic spectrum of tensors, arXiv:1709.07851v3 (26 May 2018); J. Amer. Math. Soc. 36(1) (2023) 31-79; DOI 10.1090/jams/996",
+            "id": "CVZ18",
+            "provenance": "cited in committed sibling text (round18_algebraic_restriction, round18_spectral_monotones2); not refetched in this wave",
+            "url": "https://arxiv.org/abs/1709.07851",
+            "used": "restriction preorder, asymptotic restriction with n+o(n) copies, universal spectral point axioms (S1)-(S4), gauge points Example 1.4, Q~ = min_xi, R~ = max_xi (Proposition 1.6)"
+          },
+          {
+            "citation": "N. Yamaguchi, Factorization of group determinant in some group algebras, arXiv:1405.1900v1 (8 May 2014), math.RT",
+            "id": "FROBENIUS_YAMAGUCHI14",
+            "provenance": "cited in committed sibling text (round18_algebraic_restriction); not refetched in this wave",
+            "url": "https://arxiv.org/abs/1405.1900",
+            "used": "Frobenius group determinant factorization Theorem 8; dihedral/quaternion group determinant Theorem 20"
+          },
+          {
+            "citation": "H. Derksen, V. Makam, Polynomial identity testing and non-commutative rank over C, arXiv:1606.06701 (2016); J. Algebra 492 (2017)",
+            "id": "DM18",
+            "provenance": "cited in committed sibling text (round18_operator_matroids, round18_spectral_monotones2); not refetched in this wave",
+            "url": "https://arxiv.org/abs/1606.06701",
+            "used": "commutative rank rk(X) (Definition 1.3), non-commutative rank (Definition 1.9, Lemma 1.8), inequality rk < ncrank < 2 rk (Proposition 1.11)"
+          },
+          {
+            "citation": "Wedderburn/Artin-Wedderburn semisimplicity of twisted group algebras of finite groups over C; generic determinant irreducibility det_m in C[x_ij]",
+            "id": "FROBENIUS_WEDDERBURN",
+            "provenance": "standard; the block decompositions used here are verified explicitly in-lane (C05)",
+            "url": "n/a (standard textbook facts)",
+            "used": "block decomposition C^alpha[G] = bigoplus M_m; irreducibility of the generic determinant"
+          },
+          {
+            "citation": "committed lane round17_regular (notes.md R17REG-07, R17REG-08): explicit D4 -> Q8 Fourier unitary over Q(sqrt2,i); degree-4 LU invariant 256 vs 208 for OA_+/OA_-",
+            "id": "R17REG",
+            "provenance": "read as committed text only",
+            "url": "experiments/round17_regular/notes.md",
+            "used": "context only: D4/Q8 LU equivalence and OA_+/OA_- non-LU; not recomputed in this lane"
+          },
+          {
+            "citation": "startup web_search executed before lane files were finalised: response id my10dxtfkjuws3 (queries: CVZ arXiv:1709.07851 spectral point axioms; Yamaguchi arXiv:1405.1900 group determinant factorization; irreducibility of the generic determinant / hyperdeterminant epsilon contractions)",
+            "id": "STARTUP_SEARCH",
+            "provenance": "web_search response my10dxtfkjuws3 (openai provider); no answer-mode fetch used in this wave",
+            "url": "https://arxiv.org/abs/1709.07851 ; https://arxiv.org/abs/1405.1900 ; https://en.wikipedia.org/wiki/Determinantal_variety",
+            "used": "confirmation of the four spectral-point axioms (restriction monotonicity, additivity, multiplicativity, normalization), of the Yamaguchi 1405.1900 Frobenius group-determinant factorization, and of irreducibility of the generic determinant via the irreducible determinantal variety of rank <= n-1 matrices"
+          },
+          {
+            "citation": "committed sibling lanes read as text: round18_algebraic_restriction (slice determinant pattern, Lemma AR-2 full-rank singleton rigidity, OPEN-4), round18_algebraic_asymptotic (function-lift pair m0/m1), round18_geometry_monotones (slice-algebra catalogue, GF(4) OA correction), round18_operator_matroids / round18_spectral_monotones2 (maxrank/ncrank audits)",
+            "id": "SIBLINGS",
+            "provenance": "read as committed text only; never imported or edited",
+            "url": "experiments/round18_*/notes.md",
+            "used": "context, definitions of the matched families and the rigidity lemma (re-proved in-lane as Lemma OA3-2)"
+          }
+        ]
+      }
+    }
+  },
+  "claim_prefix": "R18OA3-",
+  "failures": [],
+  "lane": "round18_operator_algebra3"
+}

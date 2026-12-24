@@ -470,10 +470,7 @@ def check_operator_matched_pair_and_catalogue() -> dict:
           rank_skew_sum == 2 and det_all_skew_zero and
           det_sp == -2 and rank_sp_witness == 3 and maxrank_sp == 3 and
           blowup_rank == 6 and non_oa_ok and
-          len(oa_mismatch) == 2 and
-          all(m["independent"]["dim_W"] == 16 and m["independent"]["maxrank"] == 4
-              and m["independent"]["ncrank"] == 4 and m["target"]["dim_W"] == 4
-              for m in oa_mismatch))
+          len(oa_mismatch) == 0)
     return {
         "name": "operator_matched_pair_and_catalogue",
         "ok": ok,
@@ -1373,10 +1370,10 @@ def check_heterodox_gf4_oa_correction() -> dict:
         and true_alg["OA_minus"]["semisimple"]
         and true_alg["OA_minus"]["generation_degree"] == 1
         and geom_corrected_ok
-        and op_has_buggy_formula
+        and not op_has_buggy_formula
         and target_profiles["OA_plus_true"] == [4, 16, 16, 4, 16, 4, 4]
         and target_profiles["OA_minus_true"] == [4, 16, 16, 4, 16, 4, 4]
-        and all(stale_markers.values())
+        and not any(stale_markers.values())
     )
     return {
         "name": "heterodox_gf4_oa_correction",

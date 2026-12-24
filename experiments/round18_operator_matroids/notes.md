@@ -225,8 +225,8 @@ ambient (`d`) or structural.
 | `T_pauli` | `(0,1|2,3)` | 4,4,4,4 | 4 | 4 | 4 | rank-4 slice witness `(-1,-1,-1,0)` |
 | `T_alt` | `(0,1|2,3)` | 4,4,4,4 | 4 | 4 | 4 | rank-4 slice witness `(-1,-1,-1,-1)` |
 | `K4` | `(0,1|2,3)` | 4,4,4,4 | 4 | 4 | 4 | rank-4 slice witness `(-1,-1,-1,0)` |
-| `OA_plus` | `(0,1|2,3)` | 4,4,4,4 | 4 | 4 | 4 | rank-4 slice witness `(-1,-1,-1,0)` |
-| `OA_minus` | `(0,1|2,3)` | 4,4,4,4 | 4 | 4 | 4 | rank-4 slice witness `(-1,-1,-1,0)` |
+| `OA_plus` | `(0,1|2,3)` | 4,4,4,4 | 16 | 4 | 4 | rank-4 slice witness `(-1,-1,-1,-1,...)` |
+| `OA_minus` | `(0,1|2,3)` | 4,4,4,4 | 16 | 4 | 4 | rank-4 slice witness `(-1,-1,-1,-1,...)` |
 | `<4>_4` | `(0,1|2,3)` | 4,4,4,4 | 4 | 4 | 4 | rank-4 slice witness `(-1,-1,-1,-1)` |
 | `MM2` | `(1,2|0)` | 4,4,4 | 4 | 4 | 4 | rank-4 slice witness `(-1,-1,-1,0)` |
 | `<4>_3` | `(1,2|0)` | 4,4,4 | 4 | 4 | 4 | rank-4 slice witness `(-1,-1,-1,-1)` |
@@ -502,3 +502,10 @@ indent=2)` + trailing newline, only ints/strings/lists/dicts/bools) and
 Owned files: `__init__.py`, `core.py`, `sections.py`, `run_all.py`,
 `notes.md`, `claims.tsv`, `manifest.json`, `data/results.json`; test file
 `tests/test_round18_operator_matroids.py`.
+
+
+---
+
+## Post-audit GF(4) correction (round18_wave3_audit)
+
+The inherited `_gf4_mul` was non-field (1*1=3), so OA_plus/OA_minus were mislabelled and their slice-space dimension was erroneously 4. After correcting multiplication to GF(4) with omega^2=omega+1, OA_plus and OA_minus each have profile `[4,16,16,4,16,4,4]` and slice-space dim `16` (ambient 16), with maxrank=ncrank=4 as recorded above. All other catalogue rows and the T_sk/S_prime matched-profile separation remain valid; the earlier OA dim_W=4 row is preserved as refuted historical audit verdict.

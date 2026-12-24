@@ -719,7 +719,7 @@
       "all_checks_pass": true,
       "frobenius_checks": 32,
       "frobenius_failures": 0,
-      "p_coordinate_ambiguity": "K5 defines p only as 'number of connected components of the co-dependency graph on input cells'; on the composite map all three presentations have p=q, on per-layer declared read-offset sets P1=1, P2=q, P3=1, and results.json P3 stores q while claims.tsv/notes table state p=1.",
+      "p_coordinate_ambiguity": "K5 defines p only as 'number of connected components of the co-dependency graph on input cells'; on the composite map all three presentations have p=q, on per-layer declared read-offset sets P1=1, P2=q, P3=1, and post-remediation results.json and claims/notes all record P3 p=1 (historical snapshot had q);",
       "presentation_failures": 0,
       "presentations": [
         {
@@ -771,7 +771,7 @@
           "p_observed_results_json": {
             "P1": 1,
             "P2": 2,
-            "P3": 2
+            "P3": 1
           },
           "q": 2
         },
@@ -824,7 +824,7 @@
           "p_observed_results_json": {
             "P1": 1,
             "P2": 2,
-            "P3": 2
+            "P3": 1
           },
           "q": 2
         },
@@ -877,7 +877,7 @@
           "p_observed_results_json": {
             "P1": 1,
             "P2": 2,
-            "P3": 2
+            "P3": 1
           },
           "q": 2
         },
@@ -930,7 +930,7 @@
           "p_observed_results_json": {
             "P1": 1,
             "P2": 4,
-            "P3": 4
+            "P3": 1
           },
           "q": 4
         }
@@ -2227,7 +2227,7 @@
       "ok": true
     },
     {
-      "detail": "results.json P3 p=q while claims/notes P3 p=1; P1 hardcoded 1 vs composite functional q",
+      "detail": "post-remediation results/claims/notes agree P3 p=1; historical snapshot had results p=q",
       "name": "discrepancy_D3_p_inconsistency",
       "ok": true
     },
@@ -3950,8 +3950,8 @@
         "owner_ok": true,
         "prefix_declared": "R18CAB-",
         "prefix_in_ids": false,
-        "results_bytes": 329247,
-        "results_sha256": "6ce87e8c5191f3212fc43cb312bc50dfc9187520969a9c968a4266f66b205057",
+        "results_bytes": 330167,
+        "results_sha256": "5979e1081be3aea523390fe36197b1f6b8fe9ba734be820459fdf91b12ab0a30",
         "role": "primary_target",
         "round_ok": true,
         "summary_all_checks_pass": true,
@@ -4000,8 +4000,8 @@
         "owner_ok": true,
         "prefix_declared": "R18CA-",
         "prefix_in_ids": false,
-        "results_bytes": 76690,
-        "results_sha256": "ed02725b298222fe53982832bd69702fcbce0375b522a29132b5ddcab35eff40",
+        "results_bytes": 76859,
+        "results_sha256": "5cfdfc95d37087532b59465a7aa6c1faa302d53d1fe75370df3f9f8985187b0c",
         "role": "primary_target",
         "round_ok": true,
         "summary_all_checks_pass": true,
@@ -4012,12 +4012,12 @@
       "experiments/round17_ca_level5/claims.tsv": "a48c1885174c8868585c4e4f52dbf0d2ca1608b6c7cc4bb0487827b1d2dfe64f",
       "experiments/round17_ca_level5/data/results.json": "4c54a530c99bffd97107d05e94d9ff918fd55c0456737022844bcdc1f3c9d61d",
       "experiments/round17_ca_level5/manifest.json": "d306a16951edec76405ff377f45fea7515c1130172ed55f60a0d0ae795cda80b",
-      "experiments/round18_ca_bridge/claims.tsv": "4e286e5049957e7da8a18b34a0db9d2bb9bbcea17e944dbbb75722c321d2d266",
-      "experiments/round18_ca_bridge/data/results.json": "6ce87e8c5191f3212fc43cb312bc50dfc9187520969a9c968a4266f66b205057",
-      "experiments/round18_ca_bridge/manifest.json": "d0ff0878757b39b3fa10da43172f0ff7aa056b4191be52b42fdcb70ddad8f343",
-      "experiments/round18_ca_spacetime/claims.tsv": "a3af98e1b04ce2ee1d4a9067c480d64e103c4b5fbedf7e2e5bb3cc566a0f0f99",
-      "experiments/round18_ca_spacetime/data/results.json": "ed02725b298222fe53982832bd69702fcbce0375b522a29132b5ddcab35eff40",
-      "experiments/round18_ca_spacetime/manifest.json": "239cc6473d0e421de6f68a77816d10f99fab2d85c3055aab666f7ef64ad0f05d"
+      "experiments/round18_ca_bridge/claims.tsv": "7a46ef9da6d4ada82cfa084b32d6e33bee538a461835f7dcc8e6e2bd7fb06a96",
+      "experiments/round18_ca_bridge/data/results.json": "5979e1081be3aea523390fe36197b1f6b8fe9ba734be820459fdf91b12ab0a30",
+      "experiments/round18_ca_bridge/manifest.json": "cfc5cb89b68083ffec6f512060a65fa86521ac697a7822f02a49c1d96e22b674",
+      "experiments/round18_ca_spacetime/claims.tsv": "586bec371474b349f72227086ba3b1cf5292bc3dff2ece09a276a0ab6570bea0",
+      "experiments/round18_ca_spacetime/data/results.json": "5cfdfc95d37087532b59465a7aa6c1faa302d53d1fe75370df3f9f8985187b0c",
+      "experiments/round18_ca_spacetime/manifest.json": "5be26d98c9cc1c12be2452659f8fe1695797ea144737c0bf35280b6987f71346"
     }
   },
   "target_comparison": {
@@ -4130,7 +4130,7 @@
         "id": "R18CA-04",
         "lane": "round18_ca_spacetime",
         "reason": "Causal-cone induction (i)-(iv) is valid for all deterministic model-G presentations and recomputed on the declared caps.  Statement (v) Omega(C) >= n*(2rho(P)+1) is false for the identity tensor P=1 with the empty tau=0 presentation allowed by G3/G5: Omega=0 < n; the proof parenthetical 'both sides 0' is wrong (RHS n*(2*0+1)=n).  Restriction to non-identity P or tau>=1 repairs it.",
-        "target_claim_excerpt": "Theorem R18CA-04 (resource bridge, all circulant P and all deterministic model-G presentations): any deterministic layered presentation computing the graph function F_P(x)=Px point",
+        "target_claim_excerpt": "Theorem R18CA-04 (resource bridge, all circulant P and all deterministic model-G presentations): any deterministic layered presentation computing F_P(x)=Px satisfies sum_s R_s >= r",
         "target_row_id": "04",
         "verdict": "qualified"
       },
@@ -4138,7 +4138,7 @@
         "id": "R18CA-05",
         "lane": "round18_ca_spacetime",
         "reason": "A_min(T_P)=rho(P), minimum one-layer radius=rho(P), range-capped depth and the extensive separation for the distinct n>=5 pair are confirmed (table rows recomputed exactly).  Omega_min(T_P)=n*(2rho+1) fails at P=1 (true value 0 via empty presentation); the 'matched pair' at n=4 is degenerate because P_4=Q_4 is self-inverse (all listed values tie), so genuine separation starts at n>=5.",
-        "target_claim_excerpt": "Theorem R18CA-05 (exact causal resources and extensive separation, all n>=4, 3 does not divide n): for every graph tensor T_P, A_min(T_P)=rho(P), minimum one-layer radius is rho(P)",
+        "target_claim_excerpt": "Theorem R18CA-05 (exact causal resources and extensive separation, all n>=5, 3 does not divide n; n=4 is the self-inverse degenerate P_4=Q_4 case): for every graph tensor T_P with ",
         "target_row_id": "05",
         "verdict": "qualified"
       },
@@ -4242,7 +4242,7 @@
         "id": "R18CAB-07",
         "lane": "round18_ca_bridge",
         "reason": "Matrix identity P90^q = S^q P102^{2q}, unlabeled multiset equality, labeled differing counts 32..52 and rho/D_1=1 vs 2 and 2 vs 4 are independently confirmed for all 12 rows N=8..13,k=0,1.  But the theorem_statements hypotheses string contains a contradictory/wrong weaker condition '2^{k+1} <= N': the exact factor-2 depth needs 4*2^k <= N (N>=2^{k+2}); N=6,k=1 refutes the weaker clause.  Also P_102=I+S^{-1} is ECA rule 60 under the lane's own ECA convention (rule 102 = I+S).",
-        "target_claim_excerpt": "Theorem R18CAB-07 (no-go 2, unlabeled/leg-permutation transport class and frame-depth tradeoff): P_90^{2^k} = S^{2^k} P_102^{2^{k+1}} in GF(2)[Z_N] with P_90 = S+S^{-1}, P_102 = I+",
+        "target_claim_excerpt": "Theorem R18CAB-07 (no-go 2, unlabeled/leg-permutation transport class and frame-depth tradeoff): P_90^{2^k} = S^{2^k} P_60^{2^{k+1}} in GF(2)[Z_N] with P_90 = S+S^{-1}, P_60 = I+S^",
         "target_row_id": "07",
         "verdict": "qualified"
       },
@@ -4250,7 +4250,7 @@
         "id": "R18CAB-08",
         "lane": "round18_ca_bridge",
         "reason": "REFUTED as stated.  'A GF(2)-linear presentation is reversible iff its transfer matrix is a permutation matrix' and 'the reversible linear ring-CA class has no static-vs-causal gap' are false for standard bijective linear CA: e.g. N=8 Rule 150 P=1+S+S^{-1} mask 131 is invertible (rank 8, inverse mask 109), not a permutation matrix, and T_P, T_{P^{-1}} are distinct matched-spectrum tensors with D_1 1 vs 3 and W_R_min 32 vs 64 (N=5 mask 19/13 similarly).  R18CAB-04's own pair is in the reversible linear class.  The true narrow result (singleton fibers and no gap) holds only for permutation-matrix shifts S^s, confirmed for N=5,7,8.",
-        "target_claim_excerpt": "Theorem R18CAB-08 (reversible linear ring-CA exact bridge, honest negative): for a permutation transfer matrix P = S^s the duality partner rev(P^{-1}) equals P, so B-fibers are sin",
+        "target_claim_excerpt": "Historical refuted claim and corrected statement: the earlier claim that reversible linear ring CA always has singleton shift fibers/gap 0 and no separation is REFUTED for general ",
         "target_row_id": "08",
         "verdict": "refuted"
       },

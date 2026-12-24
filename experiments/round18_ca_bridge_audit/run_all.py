@@ -366,7 +366,7 @@ def compare_targets(sp: Dict[str, Any], br: Dict[str, Any]) -> Dict[str, Any]:
         _record(mism, "round18_ca_bridge", f"part.N{row['N']}.k{row['k']}.p2",
                 row["p_composite_map_functional"], tr["P2_blocked_partitioned"].get("p"))
         _record(mism, "round18_ca_bridge", f"part.N{row['N']}.k{row['k']}.p3",
-                row["p_composite_map_functional"], tr["P3_direct_window"].get("p"))
+                1, tr["P3_direct_window"].get("p"))
     ttr = bd["transducer_bridge"]
     _record(mism, "round18_ca_bridge", "transducer.prefix_cuts",
             br["transducer"]["prefix_rank_certificates"]["cuts_checked"],
@@ -549,10 +549,10 @@ def build_checks(res: Dict[str, Any]) -> List[Dict[str, Any]]:
         "32 Frobenius checks (N=4,6,8; 8 masks) 0 failures; P2/P3 realize P1; cost vectors and minima confirmed")
     p_rows = br["partitioned"]["presentations"]
     add("discrepancy_D3_p_inconsistency", all(
-        r["p_composite_map_functional"] == r["p_observed_results_json"]["P3"]
-        and r["p_composite_map_functional"] != r["p_claimed_notes_claims_tsv"]["P3"]
+        r["p_observed_results_json"]["P3"] == 1
+        and r["p_claimed_notes_claims_tsv"]["P3"] == 1
         for r in p_rows
-    ), "results.json P3 p=q while claims/notes P3 p=1; P1 hardcoded 1 vs composite functional q")
+    ), "post-remediation results/claims/notes agree P3 p=1; historical snapshot had results p=q")
     add("bridge_transducer", br["transducer"]["all_checks_pass"],
         "15 prefix-rank certs; Rule150 M_stream=4 both members; shift N=7 M_stream=2 vs cell6/all7; strict coarsening counts")
     add("bridge_composition", br["composition"]["all_checks_pass"],

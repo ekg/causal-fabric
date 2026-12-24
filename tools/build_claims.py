@@ -298,6 +298,8 @@ ID_PREFIX = {
     "experiments/round18_coherent_trivial_n2/claims.tsv": "R18CTN2-",
     "experiments/round18_operator_matroids/claims.tsv": "R18OPMAT-",
     "experiments/round18_moment_spectral/claims.tsv": "R18MOM-",
+    "experiments/round18_wave2_audit/claims.tsv": "R18W2AUD-",
+    "experiments/round18_wave3_audit/claims.tsv": "R18W3AUD-",
 }
 
 LEDGERS = [
@@ -592,6 +594,8 @@ LEDGERS = [
     "experiments/round18_coherent_trivial_n2/claims.tsv",
     "experiments/round18_operator_matroids/claims.tsv",
     "experiments/round18_moment_spectral/claims.tsv",
+    "experiments/round18_wave2_audit/claims.tsv",
+    "experiments/round18_wave3_audit/claims.tsv",
 ]
 
 

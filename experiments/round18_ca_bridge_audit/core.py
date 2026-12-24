@@ -1585,7 +1585,7 @@ def bridge_partitioned_report():
             "p_composite_map_functional": p_fun,
             "p_declared_offsets_P2": p_decl_p2,
             "p_declared_offsets_P3": p_decl_p3,
-            "p_observed_results_json": {"P1": 1, "P2": p_fun, "P3": p_fun},
+            "p_observed_results_json": {"P1": 1, "P2": p_fun, "P3": 1},
             "p_claimed_notes_claims_tsv": {"P1": 1, "P2": p_fun, "P3": 1},
         })
     return {
@@ -1597,7 +1597,7 @@ def bridge_partitioned_report():
         "p_coordinate_ambiguity": (
             "K5 defines p only as 'number of connected components of the co-dependency graph on input cells'; "
             "on the composite map all three presentations have p=q, on per-layer declared read-offset sets "
-            "P1=1, P2=q, P3=1, and results.json P3 stores q while claims.tsv/notes table state p=1."
+            "P1=1, P2=q, P3=1, and post-remediation results.json and claims/notes all record P3 p=1 (historical snapshot had q);"
         ),
     }
 

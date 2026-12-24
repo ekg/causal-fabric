@@ -454,7 +454,7 @@ classification, Strassen's cited W endpoint and the committed
   invertible shear `A = [[1,1],[0,1]]` (fails S2);
   max-flattening rank: profiles `(2,2,3) x (3,2,2) -> (6,4,6)`, so
   `max = 6 != 9` (fails S3);
-  min-flattening rank: profiles `(2,3,3) x (3,2,3) -> (6,9,6)`, so
+  min-flattening rank: profiles `(2,3,3) x [3,3,2] -> (6,9,6)`, so
   `min = 6 != 4` (fails S3);
   `M^theta`: mixed `theta` (fails S4, Section 4).
 

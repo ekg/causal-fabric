@@ -338,8 +338,9 @@ def theorems_section() -> dict:
             "status": "proved",
             "statement": (
                 "For every graph tensor T_P, A_min(T_P)=rho(P), the minimum "
-                "one-layer radius is rho(P), and Omega_min(T_P)=n*(2rho(P)+1). "
-                "For the matched pair (P_n,Q_n), n>=4, 3 not dividing n: "
+                "one-layer radius is rho(P), and Omega_min(T_P)=n*(2rho(P)+1) for P!=1 "
+                "(Omega_min(T_1)=0 via empty presentation). For the distinct matched pair "
+                "(P_n,Q_n), n>=5, 3 not dividing n (n=4 has P_4=Q_4 self-inverse): "
                 "A_min=1 vs floor((n-1)/2); one-layer min radius 1 vs "
                 "floor((n-1)/2); D_R0(P_n)=1 vs D_R0(Q_n)>=ceil(floor((n-1)/2)/R0) "
                 "for every fixed R0>=1; Omega_min=3n vs "

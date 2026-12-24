@@ -6162,7 +6162,7 @@
         6,
         7
       ],
-      "composition_pair_samples": 80,
+      "composition_pair_samples": 249,
       "dependence_scan": {
         "N3_T": [
           1,
@@ -9990,7 +9990,7 @@
       ],
       "hypotheses": "unlabeled/leg-permutation-invariant functionals; regime 4*2^k <= N (equivalently N >= 2^{k+2}) for both tensors to be unwrapped; P_60 = I+S^{-1} (earlier labeled P_102/rule102 in error)",
       "id": "R18CAB-07",
-      "proof": "P_90 = S + S^{-1}, P_60 = I + S^{-1}; char-2 Frobenius gives P_90^{2^k} = S^{2^k} + S^{-2^k} and P_60^{2^{k+1}} = I + S^{-2^{k+1}}, hence S^{2^k} P_60^{2^{k+1}} = S^{2^k} + S^{-2^k}. The entrywise tensor identity follows. Costs: delta(T_{90,N,2^k}) = rho(S^{2^k} + S^{-2^k}) = min(2^k, N - 2^k) = 2^k for 2^{k+1} <= N, and iterating rule 90 2^k times attains D_1 <= 2^k, so D_1 = 2^k by R18CAB-03(v); similarly D_1(T_{102,N,2^{k+1}}) = 2^{k+1} because P_102 is a radius-one polynomial with rho(P_60^{2^{k+1}}) = 2^{k+1} in the unwrapped regime.",
+      "proof": "P_90 = S + S^{-1}, P_60 = I + S^{-1}; char-2 Frobenius gives P_90^{2^k} = S^{2^k} + S^{-2^k} and P_60^{2^{k+1}} = I + S^{-2^{k+1}}, hence S^{2^k} P_60^{2^{k+1}} = S^{2^k} + S^{-2^k}. The entrywise tensor identity follows. Costs: delta(T_{90,N,2^k}) = rho(S^{2^k} + S^{-2^k}) = min(2^k, N - 2^k) = 2^k for 2^{k+1} <= N, and iterating rule 90 2^k times attains D_1 <= 2^k, so D_1 = 2^k by R18CAB-03(v); similarly D_1(T_{102,N,2^{k+1}}) = 2^{k+1} because P_60 is a radius-one polynomial with rho(P_60^{2^{k+1}}) = 2^{k+1} in the unwrapped regime.",
       "scope": "No-go for transport/unlabeled static data; labeled spectral data does distinguish the two tensors in general (recorded in the certificates), so the no-go is specific to the unlabeled class.",
       "statement": "No-go 2 (transport/unlabeled class): let F be any functional invariant under arbitrary leg permutations (unlabeled/frame-orbit data, e.g. multiset of labelled cut spectra or any function of the unlabeled spectrum). For every N and k >= 0 the exact matrix identity P_90^{2^k} = S^{2^k} P_60^{2^{k+1}} holds in GF(2)[Z_N], giving T_{90,N,2^k}[x,y] = T_{102,N,2^{k+1}}[x, y'] with y'_j = y_{j+2^k}; hence F(T_{90,N,2^k}) = F(T_{102,N,2^{k+1}}) while in the unwrapped regime 2^{k+1} <= N/2 the exact unit-radius depths are D_1 = 2^k and D_1 = 2^{k+1} (factor exactly 2) and spacetime volumes differ by exactly 2. In addition every complete-spectrum-matched pair (in particular the R18CAB-04 family) is also matched by every leg-permutation-invariant functional. Presentation transport (ring dihedral relabeling) leaves all declared cost coordinates invariant by K8."
     }
@@ -10985,7 +10985,7 @@
     "proof": "For a permutation P = S^s, P^{-1} = S^{-s} and rev(P^{-1}) = S^s = P, so by R18CAB-05 the fiber of B(T_{S^s}) is the singleton {P}. The labelled lambda function counts pairs {x_i, y_{i+s}} split by the cut; the cut {x_0, y_t} separates shift s from shift t whenever t != s (certificates below), so the profile determines s. The shift tensor is realised by iterating the radius-1 shift min(s, N-s) times in the direction of the sign and no presentation can beat rho(S^s) by R18CAB-03(v).",
     "scope": "Exact bridge only for permutation shifts S^s; general reversible linear circulant rules (e.g. Rule 150) have matched-spectrum gaps, confirmed by audit D1; nonlinear reversible rules (ECA 51 complement, 105) remain outside this linear subclass.",
     "statement": "Corrected reversible-linear statement (historical general no-separation claim refuted): for permutation shifts P=S^s, B(T_{S^s}) has singleton fiber {S^s}, D_1(T_{S^s})=rho(S^s)=min(s,N-s), W_R_min=0 for s=0 and 2N(rho+1) for s!=0; hence gap Delta=0 in the permutation-shift subclass. For general invertible circulant transfer matrices the reversible linear class is NOT zero-gap: N=8 Rule-150 mask 131 (inverse 109) is invertible/non-permutation and T_P vs T_{P^{-1}} have identical complete spectra with D_1=1 vs 3 and W_R_min=32 vs 64 (N=5 masks 19/13: 1 vs 2, 20 vs 30).",
-    "status": "proved",
+    "status": "refuted",
     "tables": {
       "5": {
         "N": 5,
@@ -11277,7 +11277,7 @@
     },
     "R18CAB-07": {
       "hypotheses": "unlabeled/leg-permutation-invariant functionals; regime 4*2^k <= N (equivalently N >= 2^{k+2}) for both tensors to be unwrapped; P_60 = I+S^{-1} (earlier labeled P_102/rule102 in error)",
-      "proof": "P_90 = S + S^{-1}, P_60 = I + S^{-1}; char-2 Frobenius gives P_90^{2^k} = S^{2^k} + S^{-2^k} and P_60^{2^{k+1}} = I + S^{-2^{k+1}}, hence S^{2^k} P_60^{2^{k+1}} = S^{2^k} + S^{-2^k}. The entrywise tensor identity follows. Costs: delta(T_{90,N,2^k}) = rho(S^{2^k} + S^{-2^k}) = min(2^k, N - 2^k) = 2^k for 2^{k+1} <= N, and iterating rule 90 2^k times attains D_1 <= 2^k, so D_1 = 2^k by R18CAB-03(v); similarly D_1(T_{102,N,2^{k+1}}) = 2^{k+1} because P_102 is a radius-one polynomial with rho(P_60^{2^{k+1}}) = 2^{k+1} in the unwrapped regime.",
+      "proof": "P_90 = S + S^{-1}, P_60 = I + S^{-1}; char-2 Frobenius gives P_90^{2^k} = S^{2^k} + S^{-2^k} and P_60^{2^{k+1}} = I + S^{-2^{k+1}}, hence S^{2^k} P_60^{2^{k+1}} = S^{2^k} + S^{-2^k}. The entrywise tensor identity follows. Costs: delta(T_{90,N,2^k}) = rho(S^{2^k} + S^{-2^k}) = min(2^k, N - 2^k) = 2^k for 2^{k+1} <= N, and iterating rule 90 2^k times attains D_1 <= 2^k, so D_1 = 2^k by R18CAB-03(v); similarly D_1(T_{102,N,2^{k+1}}) = 2^{k+1} because P_60 is a radius-one polynomial with rho(P_60^{2^{k+1}}) = 2^{k+1} in the unwrapped regime.",
       "scope": "No-go for transport/unlabeled static data; labeled spectral data does distinguish the two tensors in general (recorded in the certificates), so the no-go is specific to the unlabeled class.",
       "statement": "No-go 2 (transport/unlabeled class): let F be any functional invariant under arbitrary leg permutations (unlabeled/frame-orbit data, e.g. multiset of labelled cut spectra or any function of the unlabeled spectrum). For every N and k >= 0 the exact matrix identity P_90^{2^k} = S^{2^k} P_60^{2^{k+1}} holds in GF(2)[Z_N], giving T_{90,N,2^k}[x,y] = T_{102,N,2^{k+1}}[x, y'] with y'_j = y_{j+2^k}; hence F(T_{90,N,2^k}) = F(T_{102,N,2^{k+1}}) while in the unwrapped regime 2^{k+1} <= N/2 the exact unit-radius depths are D_1 = 2^k and D_1 = 2^{k+1} (factor exactly 2) and spacetime volumes differ by exactly 2. In addition every complete-spectrum-matched pair (in particular the R18CAB-04 family) is also matched by every leg-permutation-invariant functional. Presentation transport (ring dihedral relabeling) leaves all declared cost coordinates invariant by K8.",
       "status": "proved"
@@ -11287,7 +11287,7 @@
       "proof": "For a permutation P = S^s, P^{-1} = S^{-s} and rev(P^{-1}) = S^s = P, so by R18CAB-05 the fiber of B(T_{S^s}) is the singleton {P}. The labelled lambda function counts pairs {x_i, y_{i+s}} split by the cut; the cut {x_0, y_t} separates shift s from shift t whenever t != s (certificates below), so the profile determines s. The shift tensor is realised by iterating the radius-1 shift min(s, N-s) times in the direction of the sign and no presentation can beat rho(S^s) by R18CAB-03(v).",
       "scope": "Exact bridge only for permutation shifts S^s; general reversible linear circulant rules (e.g. Rule 150) have matched-spectrum gaps, confirmed by audit D1; nonlinear reversible rules (ECA 51 complement, 105) remain outside this linear subclass.",
       "statement": "Corrected reversible-linear statement (historical general no-separation claim refuted): for permutation shifts P=S^s, B(T_{S^s}) has singleton fiber {S^s}, D_1(T_{S^s})=rho(S^s)=min(s,N-s), W_R_min=0 for s=0 and 2N(rho+1) for s!=0; hence gap Delta=0 in the permutation-shift subclass. For general invertible circulant transfer matrices the reversible linear class is NOT zero-gap: N=8 Rule-150 mask 131 (inverse 109) is invertible/non-permutation and T_P vs T_{P^{-1}} have identical complete spectra with D_1=1 vs 3 and W_R_min=32 vs 64 (N=5 masks 19/13: 1 vs 2, 20 vs 30).",
-      "status": "proved"
+      "status": "refuted"
     },
     "R18CAB-09": {
       "hypotheses": "N = 2^k m, m >= 3 for the exact cost vector statements (m >= 2 for the Frobenius identity); Rule 150 for the cost vectors",

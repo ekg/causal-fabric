@@ -149,7 +149,7 @@ def test_catalogue_values_and_derksen_makam_inequalities():
     by = {r["tensor"]: r for r in cat["catalogue"]}
     expected = {
         "T_trivial": (4, 4, 4), "T_pauli": (4, 4, 4), "T_alt": (4, 4, 4),
-        "K4": (4, 4, 4), "OA_plus": (4, 4, 4), "OA_minus": (4, 4, 4),
+        "K4": (4, 4, 4), "OA_plus": (16, 4, 4), "OA_minus": (16, 4, 4),
         "<4>_4": (4, 4, 4), "MM2": (4, 4, 4), "<4>_3": (4, 4, 4),
         "<2>_3": (2, 2, 2), "W3": (2, 2, 2), "Tx": (1, 2, 2),
         "T_sk": (3, 2, 3), "S_prime": (3, 3, 3),

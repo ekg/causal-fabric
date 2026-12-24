@@ -49,15 +49,13 @@ constructed.**  The lane delivers an exact slice-geometry invariant package, a
 tensor-power structure theorem and a sharp no-go package:
 
 1. **Exact slice-algebra catalogue.**  For the primary slicing
-   `row=0, col=1, fixed=(2,3)`: `A(T_trivial) = A(T_alt) = A(OA_plus) =
-   A(<4>_4) = C^4` (dim 4, centre 4, PI-degree 1, generation degree 1) while
-   `A(T_pauli) = A(K4) = A(OA_plus) = A(OA_minus) = Mat_4` (dim 16, centre 1, PI-degree 4,
-   generation degrees 2, 2, 3).  `A(MM2(0,1|2)) = Mat_4`,
+   `row=0, col=1, fixed=(2,3)` (post-audit GF(4) correction): `A(T_trivial)=A(T_alt)=A(<4>_4)=C^4` (dim4, centre4, PI-degree1, degree1); `A(T_pauli)=A(K4)=A(OA_plus)=A(OA_minus)=Mat_4` (dim16, centre1, PI-degree4; degrees 2,2,1,1).  `A(MM2(0,1|2)) = Mat_4`,
    `A(MM2(0,2|1)) = M_2`, `A(<2>_3) = C^2`, `A(T_x)` nonsemisimple (dim 2,
    trace-form rank 1, nilpotent slice, `A''` dim 4).
-2. **Bipartite blindness verified exactly.**  `T_trivial, T_pauli, T_alt,
-   OA_plus, OA_minus` have identical Gram characteristic polynomials on all
-   seven canonical bipartitions (profile `[4,4,16,4,16,4,4]`, all flat); the
+2. **Bipartite blindness verified exactly.**  `T_trivial, T_pauli, T_alt`
+   have identical Gram characteristic polynomials on all seven canonical
+   bipartitions (profile `[4,4,16,4,16,4,4]`, all flat); `OA_plus, OA_minus`
+   form a separate matched pair with profile `[4,16,16,4,16,4,4]`; the
    slice-algebra geometry still separates them.  `K4` has profile
    `[4,4,16,4,4,4,4]`, `<4>_4` has `[4,4,4,4,4,4,4]`.
 3. **Exact polynomial-identity certificates.**  `s_2 = 0` and `s_4 = 0`
@@ -225,15 +223,14 @@ masks 1, 7, 11, 13.
   vector distinct from every other catalogue tensor.
 - `<4>_4`: profile `[4,4,4,4,4,4,4]`, traces `4`.
 - PT rank of the `(01)|(23)` Gram matrix in leg 0: `4` for `T_trivial`,
-  `T_alt`, `OA_plus`, `<4>_4`; `16` for `T_pauli`, `K4`; `10` for `OA_minus`.
+  `T_alt`, `<4>_4`; `16` for `T_pauli`, `K4`, `OA_plus`, `OA_minus`.
   (`T_trivial` PT charpoly `lambda^12 (lambda-4)^4` reproduces the committed
   R17PAULI value; `OA_minus` rank 10 is new exact data.)
 
-So five tensors are indistinguishable by *any* function of the complete
-labelled bipartite spectra, while the slice-algebra invariants of Theorem 1
-separate `{T_trivial, T_alt, OA_plus}` from `{T_pauli, K4}` and from
-`OA_minus`, and even separate `T_pauli` (deg 2, `dim L^2 = 16`) from
-`OA_minus` (deg 3, `dim L^2 = 11`).
+Thus `T_trivial,T_pauli,T_alt` are indistinguishable by complete labelled spectra
+and `OA_plus,OA_minus` form a separate matched pair; slice-algebra invariants
+separate the T-group from the OA pair and K4, while OA_plus/OA_minus are both
+Mat_4 degree1 (not separated by these invariants).
 
 ---
 
@@ -417,16 +414,15 @@ GL-invariant.  Stabilizer dim and derived dim are genuine local-GL invariants
 all 21 pairs of the seven 4-party catalogue tensors.
 
 Local-GL invariants computed: cut ranks; stabilizer dimension
-(`T_trivial 9, T_pauli 9, T_alt 9, K4 15, OA_plus 9, OA_minus 6, <4>_4 12`);
+(`T_trivial 9, T_pauli 9, T_alt 9, K4 15, OA_plus 3, OA_minus 3, <4>_4 12`);
 stabilizer derived dimension (`0, 3, 0, 12, 0, 0, 0`).  LU-invariant (not
-GL-invariant): PT rank (`4, 16, 4, 16, 4, 10, 4`).
+GL-invariant): PT rank (`4, 16, 4, 16, 16, 16, 4`).
 
-- Pairs separated by the slice algebra (dim A and/or generation degree): 14
-  pairs including `(T_trivial, T_pauli)`, `(OA_plus, OA_minus)`,
-  `(T_pauli, OA_minus)` (generation degree 2 vs 3), `(K4, everything)`.
-- Pairs separated by the computed local-GL invariants (cut ranks, stabilizer
-  invariants): 18 pairs including `(T_trivial, T_pauli)` (derived 0 vs 3),
-  `(OA_plus, OA_minus)` (dim 9 vs 6), `(T_trivial, K4)` (cut ranks),
+- Pairs separated by the slice algebra: 16 pairs including `(T_trivial,T_pauli)`,
+  `(T_pauli,OA_minus)` (degree 2 vs1), `(K4,everything)`; `OA_plus/OA_minus`
+  are both Mat_4 degree1 and not separated.
+- Pairs separated by computed local-GL invariants: include `(T_trivial,T_pauli)`
+  (derived 0 vs3), `(T_trivial,K4)` (cut ranks),
   `(T_trivial, <4>_4)` (cut ranks).
 - Pairs blind for the computed invariants: `(T_trivial, T_alt)` (committed
   R17PAULI: `T_alt` is LU-equivalent to `T_trivial`), `(T_trivial, OA_plus)`

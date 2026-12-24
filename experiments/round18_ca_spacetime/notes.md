@@ -54,7 +54,7 @@ separation and a sharp bridge/no-go pair:
    support to arbitrary Boolean layers via causal-cone containment.
 4. **Exact causal-cost identification and extensive separation (R18CA-05):**
    `A_min(T_P) := min_C max_s R_s * tau(C) = rho(P)` exactly, minimum one-layer
-   radius `= rho(P)`, and `Omega_min(T_P) = n(2rho(P)+1)` exactly. For the
+   radius `= rho(P)`, and `Omega_min(T_P) = n(2rho(P)+1) for P!=1 (Omega_min(T_1)=0)` exactly. For the
    matched pair, causal area is `1` vs `floor((n-1)/2)`, minimum one-layer
    radius `1` vs `floor((n-1)/2)`, range-capped depth lower bound
    `ceil(floor((n-1)/2)/R0)` vs `1`, and communication volume `3n` vs
@@ -282,7 +282,7 @@ Laurent support) to arbitrary nonlinear layers for graph tensors.
 
 ---
 
-## 5. Theorem R18CA-05 (proved, all `n`): exact causal resources and extensive separation
+## 5. Theorem R18CA-05 (proved, distinct matches `n>=5`): exact causal resources and extensive separation
 
 **Part A (exact intrinsic costs of any graph tensor).** For every circulant
 binary `P` with graph tensor `T_P`:

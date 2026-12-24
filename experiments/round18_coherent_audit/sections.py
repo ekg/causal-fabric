@@ -902,8 +902,8 @@ def build_checks(results):
         len(dr) >= 6
         and {d["id"] for d in dr} >= {"D1", "D2", "D3", "D4", "D5", "D6"}
         and sib["R18COBS"]["R18COBS-06"] == "proved"
-        and sib["R18COBS"]["R18COBS-13"] == "conjectural/open"
-        and sib["R18CCOH"]["R18CCOH-04"] == "proved"
+        and sib["R18COBS"]["R18COBS-13"] == "conjectural"
+        and sib["R18CCOH"]["R18CCOH-04"] == "conjectural"
         and sib["R17K4"]["08"] == "proved",
         "sibling claim statuses snapshotted and discrepancy register populated",
     )

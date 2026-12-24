@@ -214,8 +214,8 @@ def test_discrepancy_register_verdict_ledger_and_sources():
     assert counts == RESULTS["summary"]["verdict_counts"]
     assert counts["refuted"] >= 1 and counts["open"] >= 1 and counts["confirmed"] >= 10
     sib = RESULTS["sources"]["sibling_claim_status_snapshot"]
-    assert sib["R18COBS"]["R18COBS-13"] == "conjectural/open"
-    assert sib["R18CCOH"]["R18CCOH-04"] == "proved"
+    assert sib["R18COBS"]["R18COBS-13"] == "conjectural"
+    assert sib["R18CCOH"]["R18CCOH-04"] == "conjectural"
     assert sib["R17K4"]["08"] == "proved"
     snap = RESULTS["sources"]["target_snapshot"]
     assert all(v["exists"] for v in snap.values())

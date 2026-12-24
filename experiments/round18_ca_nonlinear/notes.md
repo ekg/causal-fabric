@@ -40,7 +40,7 @@ This lane extends the campaign in four directions:
    translation-invariant deterministic boundary map `f` (arbitrary Boolean
    layers, linear or nonlinear), the dependency-cone bridge gives
    `Sigma(C) >= dep(f)`, exact intrinsic minima `A_min=dep(f)`, one-layer
-   radius `dep(f)`, `Omega_min=n(2dep(f)+1)`, and subadditivity
+   radius `dep(f)`, `Omega_min=n(2dep(f)+1)` for non-identity f (identity has empty tau=0 giving 0), and subadditivity
    `dep(f o g) <= dep(f)+dep(g)`. This generalizes `R18CA-04/05 Part A` from
    graph tensors `T_P` to all nonlinear translation-invariant processes.
 2. **Local-unitary gauge no-go (R18CAN-03).** Single-leg X gates (bit flips on
@@ -137,12 +137,12 @@ presentation `C=(n;R_s;f_s)` computing `f` pointwise:
 (ii)   A(C) = max_s R_s * tau(C) >= dep(f) ;
 (iii)  if every R_s <= R0 then tau(C) >= ceil(dep(f)/R0) ;
 (iv)   if tau(C) <= tau0 then max_s R_s >= ceil(dep(f)/tau0) ;
-(v)    Omega(C) = n * sum_s (2 R_s + 1) >= n * (2 dep(f) + 1) .
+(v)    Omega(C) = n * sum_s (2 R_s + 1) >= n * (2 dep(f) + 1) for f non-identity or tau>=1 (identity tau=0 gives Omega=0<n).
 ```
 
 Moreover the intrinsic minima are exact:
 `A_min(T_f)=dep(f)`, the minimum one-layer radius is `dep(f)`, and
-`Omega_min(T_f)=n(2dep(f)+1)`. Finally `dep(f o g) <= dep(f)+dep(g)` for
+`Omega_min(T_f)=n(2dep(f)+1)` for non-identity f (and 0 for identity via empty presentation). Finally `dep(f o g) <= dep(f)+dep(g)` for
 translation-invariant `f,g`.
 
 **Proof.** By induction on layers, after `s` layers output cell `i` depends
@@ -302,7 +302,7 @@ equivalence classes of the 2-bit past windows are
 
 with well-defined transition/output tables and all three classes pairwise
 distinguished by explicit continuations. The same 3-state count holds on the
-local-unitary Klein orbit rules `127` (OR), `128` (AND), `254` (NAND); in
+local-unitary Klein orbit rules `127` (NAND), `128` (AND), `254` (OR); in
 contrast the span-2 rules `45` (nonlinear) and `150` (linear) need `2^2=4`
 states.
 
@@ -353,7 +353,7 @@ Omega_P(C) = n * sum_t b_t >= n * (dep(f) + 1) .
 
 If all `b_t <= B0` with `B0 >= 2`, then `tau >= ceil(dep(f)/(B0-1))`. If
 `tau <= tau0` and `dep(f)>=1`, then `max_t b_t >= ceil(dep(f)/tau0) + 1`.
-For `tau=0` (identity) the inequalities read trivially with `dep=0`.
+For `tau=0` (identity) the empty presentation has `Omega=0` and `Omega_P=0`; the display inequalities are therefore stated for non-identity f or tau>=1.
 
 **Proof.** A `b`-block layer partitions the ring into disjoint contiguous
 blocks of size `b`; the new content of a cell in a block is a function of the
@@ -373,7 +373,7 @@ realizable at their `dep`-implied block sizes.
 
 Translation-invariant 2-block layers on even `n` have linear parts that are
 block-diagonal with the same `GL(2,2)` matrix (6 choices) on every block, for
-offsets `0` and `1` (12 generators). Exact closure of the generated subgroup of
+offsets `0` and `1` (11 unique generators after deduplication; originally 12 listed). Exact closure of the generated subgroup of
 `GL(n,2)` (BFS in the finite group; `partitioned_linear_closure`):
 
 | `n` | group size | diameter | `P_n` / `Q_n` in group | notes |

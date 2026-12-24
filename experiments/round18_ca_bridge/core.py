@@ -1153,7 +1153,7 @@ def build_reversible_bridge():
         }
     return {
         "id": "R18CAB-08",
-        "status": "proved",
+        "status": "refuted",
         "statement": sections.THEOREM_STATEMENTS["R18CAB-08"]["statement"],
         "proof": sections.THEOREM_STATEMENTS["R18CAB-08"]["proof"],
         "hypotheses": sections.THEOREM_STATEMENTS["R18CAB-08"]["hypotheses"],
@@ -1824,7 +1824,7 @@ def build_all() -> dict:
         "asymptotic_family_m": [3, 4, 5, 6, 7],
         "partitioned_cases": [[8, 1], [8, 2], [16, 2], [16, 3], [12, 2]],
         "streaming_DP_N": [2, 3, 4, 5, 6, 7, 8, 10, 11, 13],
-        "composition_pair_samples": 80,
+        "composition_pair_samples": 249,
         "affine_coset_N": [2, 3, 4, 5, 6, 7, 8],
         "frame_depth_N": [8, 9, 10, 11, 12, 13],
     }

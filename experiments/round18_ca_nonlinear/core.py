@@ -63,7 +63,7 @@ PARTITIONED_AFFINE_N = (4, 6)
 PARTITIONED_GROUP_N = (4, 6, 8, 10)
 PARTITIONED_GROUP_CAP = 100000
 
-# Nonlinear transducer counterexample (ECA rule 1 = NOR(l,c,h); orbit also 127 OR, 128 AND, 254 NAND).
+# Nonlinear transducer counterexample (ECA rule 1 = NOR(l,c,h); orbit also 127 NAND, 128 AND, 254 OR).
 NONLINEAR_STATE_EXAMPLE_RULES = (1, 127, 128, 254)
 
 # Structural facts about bijective radius-one ECA rules.
@@ -1298,7 +1298,7 @@ def nonlinear_state_example_certificate() -> dict:
         "all_checks_pass": failures == 0,
         "statement": (
             "Nonlinear local rules can need strictly fewer streaming states than "
-            "2^{span}: for NOR/OR/AND/NAND (ECA 1,127,128,254) with dependency "
+            "2^{span}: for NOR/NAND/AND/OR (ECA 1,127,128,254) with dependency "
             "offsets [-1,1] (span 2) the declared delay-1 transducer has exactly "
             "3 states, whereas span-2 rules 45 (nonlinear) and 150 (linear) "
             "need 4 states.  This "

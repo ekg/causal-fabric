@@ -77,7 +77,7 @@ target_1..target_5 = 4, 13, 46, 163, 582.
    singleton-parameter Strassen upper support functionals and all bipartition
    flattening spectral points evaluate to `4^n` on `T^{tensor n}` (base value
    `4`); partition rank is `4^n`; asymptotic slice rank is `4` (CVZ
-   Corollary 5.7). Since `4^n > target_n`, none of these invariants can
+   Corollary 5.7). Since `4^n >= target_n` (equality at n=1, strict for n>=2), none of these invariants can
    obstruct any target.
 5. **Exact spectral-point / monotone equivalence (Theorem 5).** For universal
    spectral points `Delta` (CVZ Proposition 1.6), `Q~(T) = min_phi phi(T)`.

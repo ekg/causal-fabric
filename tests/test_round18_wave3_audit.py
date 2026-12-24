@@ -137,10 +137,7 @@ def test_operator_matroids_recomputations():
     assert mp["ncrank_T_sk"] == 3 and mp["ncrank_S_prime"] == 3
     assert mp["skew_d2_blowup_rank"] == 6
     assert mp["non_oa_rows_match_target"] is True
-    assert len(mp["oa_rows_discrepancy"]) == 2
-    for m in mp["oa_rows_discrepancy"]:
-        assert m["independent"] == {"dim_W": 16, "maxrank": 4, "ncrank": 4}
-        assert m["target"]["dim_W"] == 4
+    assert len(mp["oa_rows_discrepancy"]) == 0
     ng = rep["operator_no_gos"]
     assert ng["gf3_rank_distributions"]["W_sk"] == {"0": 1, "2": 26}
     assert ng["gf3_rank_distributions"]["W_Ssk_basis"] == {"0": 1, "1": 8}
@@ -217,8 +214,8 @@ def test_heterodox3_recomputations():
     assert gf["true_slice_algebra"]["OA_plus"]["dim_A"] == 16
     assert gf["true_slice_algebra"]["OA_minus"]["generation_degree"] == 1
     assert gf["geometry_post_audit_corrected_matches"] is True
-    assert all(gf["geometry_stale_text_markers"].values())
-    assert gf["operator_matroids_has_buggy_gf4_formula"] is True
+    assert not any(gf["geometry_stale_text_markers"].values())
+    assert gf["operator_matroids_has_buggy_gf4_formula"] is False
     q2 = rep["heterodox_q2_quadratic_routes"]
     assert q2["pauli_n1_box_terms"] == [[0, 0, 0, 0], [1, 2, 3, 3]]
     assert q2["m2_unit2_box_inside_terms"] == [[[0, 0, 0], "1"], [[1, 3, 2], "1"]]

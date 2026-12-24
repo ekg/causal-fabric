@@ -368,13 +368,11 @@ def build_all() -> dict:
         "n1_exhaustive_box_maxima": max_n1,
         "reduction_theorem": {
             "statement": (
-                "Theorem 1 (duplicate-output subrank reduction): If <r>_4 <= T_omega "
-                "then there exist disjoint nonempty subsets C_1,...,C_r of G, nonzero "
-                "lambdas on union C_j, and full-row-rank P,Q (r x N) with "
-                "P M_j Q^T = E_jj for all j, where M_j[a,b] = mu_j(a+b) omega(a,b), "
-                "mu_j = lambda on C_j and 0 elsewhere. Conversely such data yield "
-                "<r>_4 <= T_omega via A_1=P, A_2=Q, A_3[row j, c] = lambda_c on C_j, "
-                "A_4[row j, c] = 1 on C_j."
+                "Theorem 1 (duplicate-output reduction; post-audit status): the CONVERSE "
+                "is proved: disjoint nonempty C_j, nonzero lambdas, full-row-rank P,Q with "
+                "P M_j Q^T = E_jj imply <r>_4 <= T_omega via A_1=P,A_2=Q,A_3=row lambda, "
+                "A_4=row 1. The forward statement is OPEN: its proof lemma span{u_c}=D_r "
+                "is refuted by the round18_coherent_audit Mat_2 tensor counterexample."
             ),
             "certificate_trivial_n2": red,
             "certificate_pauli_n2": red_pauli,

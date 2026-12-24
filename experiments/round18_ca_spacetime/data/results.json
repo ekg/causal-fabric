@@ -990,7 +990,7 @@
     "experiments/round17_ca/notes.md": "03464533a1f6e251843c44f41256eebff027f643efb1a5b9ed27f47da0f34854",
     "experiments/round17_ca_level5/notes.md": "5473e6fc45625912ed8ea88342bc1ff32ff3aa06c90181020a2c66e492b38188",
     "experiments/round17_inverse/notes.md": "5c607d449c2f2baf3fca513812d189c28a5414c1e77abb2f9e5f52ef55345eaf",
-    "tools/build_claims.py": "d87c5c4ace37864ee475dbe5bfaf3eae71e32f64ac311c13a7907b8753f01263"
+    "tools/build_claims.py": "10aa72c3c9123aebcb05beeb2f427e04a9abdf1ff099d556481a3245f6e82440"
   },
   "resource_separation_table": {
     "id": "R18CA-05",
@@ -2242,7 +2242,7 @@
     "R18CA-05": {
       "all_n": true,
       "proof_ref": "notes.md sec.5",
-      "statement": "For every graph tensor T_P, A_min(T_P)=rho(P), the minimum one-layer radius is rho(P), and Omega_min(T_P)=n*(2rho(P)+1). For the matched pair (P_n,Q_n), n>=4, 3 not dividing n: A_min=1 vs floor((n-1)/2); one-layer min radius 1 vs floor((n-1)/2); D_R0(P_n)=1 vs D_R0(Q_n)>=ceil(floor((n-1)/2)/R0) for every fixed R0>=1; Omega_min=3n vs n*(2floor((n-1)/2)+1). The area ratio, range-capped depth ratio and communication volume ratio are unbounded as n grows. Without a range cap spacetime volume and peak memory tie.",
+      "statement": "For every graph tensor T_P, A_min(T_P)=rho(P), the minimum one-layer radius is rho(P), and Omega_min(T_P)=n*(2rho(P)+1) for P!=1 (Omega_min(T_1)=0 via empty presentation). For the distinct matched pair (P_n,Q_n), n>=5, 3 not dividing n (n=4 has P_4=Q_4 self-inverse): A_min=1 vs floor((n-1)/2); one-layer min radius 1 vs floor((n-1)/2); D_R0(P_n)=1 vs D_R0(Q_n)>=ceil(floor((n-1)/2)/R0) for every fixed R0>=1; Omega_min=3n vs n*(2floor((n-1)/2)+1). The area ratio, range-capped depth ratio and communication volume ratio are unbounded as n grows. Without a range cap spacetime volume and peak memory tie.",
       "status": "proved",
       "title": "Exact causal area/communication/one-layer-radius and extensive separation"
     },

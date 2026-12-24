@@ -188,7 +188,7 @@ def test_bridge_window_counterexamples_and_p_discrepancy():
     assert part["frobenius_failures"] == 0
     for row in part["presentations"]:
         assert row["p_composite_map_functional"] == row["q"]
-        assert row["p_observed_results_json"]["P3"] == row["q"]
+        assert row["p_observed_results_json"]["P3"] == 1
         assert row["p_claimed_notes_claims_tsv"]["P3"] == 1
 
 

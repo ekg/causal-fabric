@@ -1,0 +1,379 @@
+{
+  "baseline_commit": "d5e9a35",
+  "checks": [
+    {
+      "name": "tool_access_provenance",
+      "passed": true,
+      "tool_access": {
+        "fetch_content_response_ids": [
+          "my1utbrtec5gwm",
+          "my1pdfngp8qi71"
+        ],
+        "https_retrieval_verified": true,
+        "note": "Primary-source retrieval checked via web_search, fetch_content and HTTPS/PDF extraction; publisher blocks and metadata-only status are explicit per record.",
+        "web_search_available": true,
+        "web_search_queries": [
+          "Nemhauser Trotter 1975 Vertex packings structural properties and algorithms half-integral vertex cover LP",
+          "fractional vertex cover polytope half-integral extreme points Nemhauser Trotter theorem",
+          "Bush bound orthogonal arrays index unity pairwise orthogonal partitions q+1"
+        ],
+        "web_search_response_ids": [
+          "my1ui6av5rkn22"
+        ]
+      }
+    },
+    {
+      "bad_quote_hashes": [],
+      "fetched_file_count": 3,
+      "missing_fields": [],
+      "name": "source_ledger_coverage_and_integrity",
+      "passed": true,
+      "source_count": 7,
+      "source_ids": [
+        "NEMHAUSER_TROTTER1975",
+        "BUSH1952",
+        "STINSON1984",
+        "BETTEN2020",
+        "MANGANIELLO2008_SPREAD_CODES",
+        "GORLA_RAVAGNANI2013_PARTIAL_SPREADS",
+        "MEAGHER2007_THESIS"
+      ],
+      "uncovered_topics": []
+    },
+    {
+      "name": "novelty_uncertainty_and_translation",
+      "note": "Conservative novelty verdicts; classical components and open non-prime-power obstructions explicit; no priority or asymptotic claim.",
+      "novelty_verdicts": [
+        {
+          "basis": [
+            "NEMHAUSER_TROTTER1975",
+            "own tight-edge proof in R21JE"
+          ],
+          "id": "NV21-01",
+          "note": "Classical theorem; Round-21 contributes a self-contained proof presentation and exact finite certificates, not a new half-integrality result.",
+          "target": "Half-integrality of vertex-cover LP and LP duality",
+          "verdict": "classical_prior"
+        },
+        {
+          "basis": [
+            "BUSH1952",
+            "pair-agreement proof in R21JE"
+          ],
+          "id": "NV21-02",
+          "note": "Classical bound and prime-power construction; R21JE re-proves strength-two bound by elementary counting and uses it for the clique threshold.",
+          "target": "Bush q+1 pairwise orthogonal partitions / OA(q^2,q+1,q,2)",
+          "verdict": "classical_prior_reproved_special"
+        },
+        {
+          "basis": [
+            "own R21JE proof",
+            "classical LP/half-integrality + finite-field direction construction"
+          ],
+          "id": "NV21-03",
+          "note": "A clean finite-graph joint-encoding law obtained by combining classical half-integrality and classical finite-field directions; not a new universal theory of organization; priority not claimed.",
+          "target": "C_t^w(H)=2t*tau_f^w(H) for constants-allowed partition model",
+          "verdict": "new_finite_structural_specialization"
+        },
+        {
+          "basis": [
+            "R21REG classical star/product-form calculations",
+            "R21JE theorem"
+          ],
+          "id": "NV21-04",
+          "note": "Framing plus exact finite separation examples; classical components; no broad priority or complete classification claimed.",
+          "target": "Regularization taxonomy and constants-forbidden/product-form survival mechanisms",
+          "verdict": "new_lane_synthesis"
+        },
+        {
+          "basis": [
+            "R21JE/R21REG/R21GX exact checks",
+            "R21JA/R21REGA/R21GXA audits"
+          ],
+          "id": "NV21-05",
+          "note": "Bounded finite verification only; no asymptotic or general unrestricted-network claim.",
+          "target": "Finite exact computational certificates on graphs <=5 and cliques <=9",
+          "verdict": "bounded_exact_certificate"
+        },
+        {
+          "basis": [
+            "STINSON1984",
+            "BETTEN2020",
+            "MANGANIELLO2008_SPREAD_CODES",
+            "GORLA_RAVAGNANI2013_PARTIAL_SPREADS"
+          ],
+          "id": "NV21-06",
+          "note": "Order-6 MOLS nonexistence is classical background; general non-prime-power q remains open/obstructed and is not claimed.",
+          "target": "Non-prime-power orthogonality/spread obstructions",
+          "verdict": "classical_background_open"
+        }
+      ],
+      "passed": true,
+      "uncertainty_register": [
+        "NEMHAUSER_TROTTER1975 full text not retrieved; metadata verified via Crossref/MaRDI and half-integrality proof is supplied self-containedly in R21JE.",
+        "BUSH1952 and STINSON1984/BETTEN2020 full texts not retrieved (publisher/portal challenge or 403/503); metadata/abstracts only; strength-two bound re-proved in lane.",
+        "Manganiello/Gorla-Ravagnani and Meagher PDFs fetched and quoted with exact byte/SHA-256; their relation to the R21 graph model is an explicit interpretation, not a direct theorem transfer.",
+        "The phrase 'projective GF(2^t) codes' has multiple classical readings; lane uses finite-field linear functionals on GF(2^t)^2 explicitly.",
+        "No priority or completed-theory claim; regularization taxonomy is an exact finite-model synthesis, not a universal classification."
+      ],
+      "verdict_count": 6
+    }
+  ],
+  "fetched_files": {
+    "gorla_ravagnani_1306": {
+      "bytes": 160031,
+      "sha256": "8a6e0873e13656780f05083aefe89661209bd848b050b223dab5d9d170652bc1",
+      "url": "https://arxiv.org/pdf/1306.5609v1"
+    },
+    "manganiello_0805": {
+      "bytes": 83336,
+      "sha256": "f787d5de5cee14f348e6e7871881ef323049310fcc1dbdb96103e3ce262a193b",
+      "url": "https://arxiv.org/pdf/0805.0507"
+    },
+    "meagher_0701553": {
+      "bytes": 955564,
+      "sha256": "11514e8cea44fb6920845ee1347fda6804bd0370b5065833226b8b814f564fee",
+      "url": "https://arxiv.org/pdf/math/0701553v1"
+    }
+  },
+  "lane": "round21_sources",
+  "owner": "round21-sources",
+  "prefix": "R21SRC-",
+  "round": 21,
+  "sources": [
+    {
+      "authors": [
+        "George L. Nemhauser",
+        "Leslie E. Trotter Jr."
+      ],
+      "caveats": "Primary full text not retrieved (publisher/portal access); title, authors, venue, year and DOI verified via Crossref and MaRDI. Theorem labels/summary are classical background corroborated by secondary lecture notes and the self-contained proof in R21JE; no quote of the original theorem body is claimed.",
+      "doi": "10.1007/BF01580444",
+      "fetch_status": "metadata_verified_crossref_mardi_fulltext_not_retrieved",
+      "fetched_file": null,
+      "hypotheses": "Finite simple graph; vertex-cover LP x>=0, x_u+x_v>=1 for edges.",
+      "id": "NEMHAUSER_TROTTER1975",
+      "novelty_verdict": "classical_prior",
+      "quotes": [
+        {
+          "sha256": "607d6a7a78f3c81a7274d4011195f7378670f7dde215b51b41ee4d470f978c81",
+          "text": "Vertex packings: Structural properties and algorithms"
+        }
+      ],
+      "theorem_labels": [
+        "half-integral vertex-cover LP optimum",
+        "Nemhauser-Trotter persistency theorem"
+      ],
+      "theorem_summary": "Classical structural theorem for vertex-packing/vertex-cover LP: an optimal basic solution of the vertex-cover LP can be chosen half-integral, with persistency of 0/1 coordinates; our Round-21 proof also gives a self-contained tight-edge proof of half-integrality.",
+      "title": "Vertex packings: Structural properties and algorithms",
+      "topics": [
+        "half_integrality",
+        "fractional_vertex_cover"
+      ],
+      "translation": "Supplies the classical half-integrality reference for the Round-21 cover decomposition {0,1/2,1}; Round-21 proof is independent and finite-certificate checked on n<=4 atlas.",
+      "url": "https://doi.org/10.1007/BF01580444",
+      "venue": "Mathematical Programming 8:232-248",
+      "year": 1975
+    },
+    {
+      "authors": [
+        "K. A. Bush"
+      ],
+      "caveats": "Full text not retrieved (Project Euclid challenge HTML); DOI/venue metadata verified in Round-20 prior-art ledger and Crossref. Strength-two consequence is re-proved from scratch by pair-agreement counting in R21JE notes.",
+      "doi": "10.1214/aoms/1177729387",
+      "fetch_status": "abstract_metadata_only_pdf_challenge",
+      "fetched_file": null,
+      "hypotheses": "Index-one orthogonal array OA(q^2,k,q,2); q symbols; strength two.",
+      "id": "BUSH1952",
+      "novelty_verdict": "classical_prior",
+      "quotes": [],
+      "theorem_labels": [
+        "Bush bound for index-one orthogonal arrays",
+        "OA(q^2,q+1,q,2) finite-field attainment"
+      ],
+      "theorem_summary": "Classical index-one orthogonal-array bound (strength two specialization: at most q+1 pairwise orthogonal q-class partitions of q^2 points); finite-field construction attains q+1 for prime powers.",
+      "title": "Orthogonal Arrays of Index Unity",
+      "topics": [
+        "orthogonal_arrays",
+        "covering_arrays"
+      ],
+      "translation": "Supports the clique threshold m<=2^t+1 in R21JE; our proof of the strength-two bound is self-contained.",
+      "url": "https://doi.org/10.1214/aoms/1177729387",
+      "venue": "Annals of Mathematical Statistics 23(3):426-434",
+      "year": 1952
+    },
+    {
+      "authors": [
+        "Douglas R. Stinson"
+      ],
+      "caveats": "Publisher full text not retrieved (403); metadata verified by Crossref/OpenAlex; used only as background obstruction for non-prime-power q=6, not as a Round-21 theorem certificate.",
+      "doi": "10.1016/0097-3165(84)90044-X",
+      "fetch_status": "metadata_only_publisher_403",
+      "fetched_file": null,
+      "hypotheses": "order 6 Latin squares; orthogonal pair / OA(36,4,6,2).",
+      "id": "STINSON1984",
+      "novelty_verdict": "background_not_reproved",
+      "quotes": [],
+      "theorem_labels": [
+        "short proof of nonexistence of pair of OLS order 6"
+      ],
+      "theorem_summary": "Classical short proof that no pair of orthogonal Latin squares of order 6 exists, equivalent to nonexistence of OA(36,4,6,2) / two MOLS of order 6.",
+      "title": "A short proof of the nonexistence of a pair of orthogonal latin squares of order six",
+      "topics": [
+        "orthogonal_arrays",
+        "mols_order6"
+      ],
+      "translation": "Explains why p=6 is not covered by the prime-power spread construction and why non-prime-power orthogonality remains open/obstructed in general.",
+      "url": "https://doi.org/10.1016/0097-3165(84)90044-X",
+      "venue": "Journal of Combinatorial Theory, Series A 36(3):373-376",
+      "year": 1984
+    },
+    {
+      "authors": [
+        "Dieter Betten"
+      ],
+      "caveats": "Publisher PDF 503; only metadata/abstract-level record. Used as background cross-reference, not a quantitative input.",
+      "doi": "10.1007/s13366-020-00547-y",
+      "fetch_status": "abstract_metadata_only_pdf_503",
+      "fetched_file": null,
+      "hypotheses": "Order 6.",
+      "id": "BETTEN2020",
+      "novelty_verdict": "background_not_reproved",
+      "quotes": [],
+      "theorem_labels": [
+        "Euler/Tarry order-6 obstruction revisited"
+      ],
+      "theorem_summary": "Modern treatment of Euler's 36 officers/Tarry problem: no pair of orthogonal Latin squares of order 6; metadata/abstract verified only.",
+      "title": "The problem of Euler/Tarry revisited",
+      "topics": [
+        "mols_order6"
+      ],
+      "translation": "Background for non-prime-power q=6 obstruction; not used as proof of any R21 claim.",
+      "url": "https://doi.org/10.1007/s13366-020-00547-y",
+      "venue": "Beitrage zur Algebra und Geometrie 62:1-10",
+      "year": 2020
+    },
+    {
+      "arxiv": "0805.0507v2",
+      "authors": [
+        "Felice Manganiello",
+        "Elisa Gorla",
+        "Joachim Rosenthal"
+      ],
+      "caveats": "arXiv v2 PDF fetched and byte/SHA-256 hashed; published ISIT DOI metadata recorded. Relation to t-copy partitions is an explicit lane interpretation, not a theorem about our graph model.",
+      "doi": "10.1109/ISIT.2008.4595113",
+      "fetch_status": "fetched_primary_pdf",
+      "fetched_file": "manganiello_0805",
+      "hypotheses": "q prime power; finite-dimensional vector space; irreducible degree-k polynomial/companion matrix.",
+      "id": "MANGANIELLO2008_SPREAD_CODES",
+      "novelty_verdict": "classical_prior_interpretation",
+      "quotes": [
+        {
+          "sha256": "68dce16d068ed7a645f570f3edebcc9b7b07032f4099a47e74ca5a7a3a6ab1c8",
+          "text": "Spread Codes are based on the construction of spreads in \ufb01nite\nprojective geometry."
+        },
+        {
+          "sha256": "c5503dbea4fce1adf79873204692fef1d74a729b7ee7d51362f3564f3958e155",
+          "text": "Theorem 1: The collection of subspaces\nS :=\nr\u22c3\ni=1\n{rowsp [0k \u00b7 \u00b7 \u00b70k Ik Ai+1 \u00b7 \u00b7 \u00b7Ar] |\nAi+1, . . . , Ar \u2208 Fq[P ]} \u2282 G(k, Fn\nq )\nis a spread of Fn\nq ."
+        }
+      ],
+      "theorem_labels": [
+        "Theorem 1 spread construction"
+      ],
+      "theorem_summary": "Constructs spreads of F_q^{rk} from companion matrices/local fields and proves pairwise trivial intersection; relevant classical geometry behind projective-direction partitions for prime-power q.",
+      "title": "Spread Codes and Spread Decoding in Network Coding",
+      "topics": [
+        "projective_spreads",
+        "network_coding_closure"
+      ],
+      "translation": "Classical projective-spread/subspace language; Round-21 direction partitions use the simpler 2-dimensional linear-functional family over GF(q) and do not claim spread novelty.",
+      "url": "https://arxiv.org/pdf/0805.0507",
+      "venue": "IEEE International Symposium on Information Theory (ISIT 2008); arXiv:0805.0507v2",
+      "year": 2008
+    },
+    {
+      "arxiv": "1306.5609v1",
+      "authors": [
+        "Elisa Gorla",
+        "Alberto Ravagnani"
+      ],
+      "caveats": "Preprint v1 fetched/byte-hashed; no theorem imported as a quantitative graph cost; only background interpretation. Relation to our direction partitions is explicit and does not claim spread novelty.",
+      "doi": "10.48550/arXiv.1306.5609",
+      "fetch_status": "fetched_primary_pdf",
+      "fetched_file": "gorla_ravagnani_1306",
+      "hypotheses": "q prime power; vector space F_q^n; Grassmannian.",
+      "id": "GORLA_RAVAGNANI2013_PARTIAL_SPREADS",
+      "novelty_verdict": "classical_prior_interpretation",
+      "quotes": [
+        {
+          "sha256": "de0e52639f585709d97512d9ebae9141f928fd4d7907e239ae126d488af8a5ff",
+          "text": "A k-spread of Fn\nq is a collection of subspaces {Vi}t\ni= 1 of Fn\nq (here we take k < n)\nsuch that"
+        },
+        {
+          "sha256": "32dc7aa1c4cc548ff5d82ff1c18dba52d574dc4931e6ddacc275ea4793085b18",
+          "text": "exists if and only if k divides n (see [11], Corollary 4.17)."
+        },
+        {
+          "sha256": "2fbbebef48dd6b6f4cd1749c1a0e480625c96fce4c9e8bdf8acffdb09e67fc79",
+          "text": "partial k-spread of Fn\nq is a subset C \u2286 Gq(k, n) such that U \u2229 V = {0} for any\nU, V \u2208 C with U \u0338= V ."
+        }
+      ],
+      "theorem_labels": [
+        "Definition k-spread",
+        "Remark 5 existence iff k|n",
+        "Definition partial k-spread"
+      ],
+      "theorem_summary": "Defines spreads and partial spreads of subspaces of F_q^n and records existence iff k divides n; provides classical network-code subspace language.",
+      "title": "Partial Spreads in Random Network Coding",
+      "topics": [
+        "projective_spreads",
+        "network_coding_closure"
+      ],
+      "translation": "Background finite-geometry/projective-subspace interpretation for projective directions; Round-21 constructions are elementary and self-contained.",
+      "url": "https://arxiv.org/pdf/1306.5609v1",
+      "venue": "arXiv:1306.5609v1",
+      "year": 2013
+    },
+    {
+      "arxiv": "math/0701553v1",
+      "authors": [
+        "Karen Meagher"
+      ],
+      "caveats": "arXiv thesis version deposited 2007; version differences with journal paper possible; used as classical anchor for one-shot binary-cap/3-colouring equivalence.",
+      "doi": "10.48550/arXiv.math/0701553",
+      "fetch_status": "fetched_primary_pdf",
+      "fetched_file": "meagher_0701553",
+      "hypotheses": "Strength-2 covering arrays on graphs; k-partitions of n-set.",
+      "id": "MEAGHER2007_THESIS",
+      "novelty_verdict": "classical_anchor",
+      "quotes": [
+        {
+          "sha256": "2b4fd9db0dc1a6a73f163d5d9f77d8f8a0f5f6b512d615275fb180803950537a",
+          "text": "Since QI(4, 2) is isomorphic to K3, there\nexists a CA(4, G, 2) if and only if G is 3-colourable."
+        },
+        {
+          "sha256": "d952044cccc75d2e31ff4e31fd7ee752f59247cbe36cc4df5af13d9b099bcf43",
+          "text": "a CA(n, G, k) exists if and only if there exists a graph homomorphism G -> QI(n, k)."
+        }
+      ],
+      "theorem_labels": [
+        "QI(4,2)=K3",
+        "CA(4,G,2) iff 3-colourable"
+      ],
+      "theorem_summary": "Covering arrays on graphs: CA(4,G,2) exists iff G maps to QI(4,2)=K3, hence iff G is 3-colourable; qualitative-independence partition framework.",
+      "title": "Covering arrays on graphs: qualitative independence graphs and extremal set partition theory",
+      "topics": [
+        "covering_arrays",
+        "qualitative_independence"
+      ],
+      "translation": "Anchors R21GX scope preservation: one-shot binary cap iff 3-colourability is classical, while joint t-copy projective-direction equality and regularization taxonomy are the Round-21 additions.",
+      "url": "https://arxiv.org/pdf/math/0701553v1",
+      "venue": "PhD thesis, University of Ottawa (arXiv:math/0701553v1)",
+      "year": 2007
+    }
+  ],
+  "summary": {
+    "all_checks_passed": true,
+    "check_count": 3,
+    "checks_passed": 3,
+    "failed_checks": []
+  }
+}

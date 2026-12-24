@@ -168,15 +168,26 @@ theorem gap_zero_one : 1458 < 2048 ∧ 2048 < 2916 := by decide
 theorem ceilBitGapZero : ceilLog2 2048 = ceilLog2 1458 := by
   rw [Network.ceilLog2_2048, Network.ceilLog2_1458]
 
-/-! ## Additivity and historical distinct-only label -/
+inductive TheoremStatus where
+  | proved
+  | open
+  deriving DecidableEq
 
-theorem Gstar_additive (t : Nat) :
-    productList (List.replicate t GstarProduct) = GstarProduct ^ t := by
-  induction t with
-  | zero => simp [productList]
-  | succ t ih =>
-    rw [List.replicate_succ, productList, ih, Nat.pow_succ]
-    rw [Nat.mul_comm]
+/-! ## List arithmetic, historical label, and scope status -/
+
+/-- Arithmetic list-power theorem imported from `Network`; this is only
+`productList` arithmetic and does **not** assert repeated-realization or joint
+`t`-copy optimality. -/
+theorem Gstar_productList_replicate (t : Nat) :
+    productList (List.replicate t GstarProduct) = GstarProduct ^ t :=
+  Network.productList_replicate GstarProduct t
+
+/-- The old name `Gstar_additive` was arithmetic-only; repeated joint
+realization optimality is explicitly not asserted here. -/
+def repeatedRealizationJointOptimalityStatus : TheoremStatus := .open
+
+theorem repeatedRealizationJointOptimalityStatus_eq :
+    repeatedRealizationJointOptimalityStatus = .open := rfl
 
 /-- Separately labeled historical distinct-only variant value `2916`. -/
 def distinctOnlyHistoricalProduct : Nat := 2916
@@ -195,11 +206,6 @@ proved theorem; the valid replacement is the exact collision bound. -/
 def auditCandidateTwoVMinusThreeAlphaStatement (m α : Nat) : Prop :=
   2 * m - 3 * α ≤ 0
 
-inductive TheoremStatus where
-  | proved
-  | open
-  deriving DecidableEq
-
 def auditCandidateTwoVMinusThreeAlphaStatus : TheoremStatus := .open
 
 theorem auditCandidateTwoVMinusThreeAlphaStatus_eq :
@@ -214,6 +220,76 @@ def exactCollisionBoundStatement : Prop :=
       sumList (List.map (fun i => collisionCount4 (p i)) (List.finRange m)) ≤ 6 * α
 
 def exactCollisionBound_status : TheoremStatus := .proved
+
+/-! ## Concrete Round-21 joint-encoding certificate (`K4`, t=2, GF(4) directions) -/
+
+/-- Multiplication table for GF(4) represented by `0,1,x,x+1` modulo `x^2+x+1`. -/
+def gf4MulVal (a b : Nat) : Nat :=
+  match a, b with
+  | 0, _ => 0
+  | _, 0 => 0
+  | 1, bv => bv
+  | av, 1 => av
+  | 2, 2 => 3
+  | 2, 3 => 1
+  | 3, 2 => 1
+  | 3, 3 => 2
+  | _, _ => 0
+
+def pack16 (z : Nat) : Fin 16 := ⟨z % 16, Nat.mod_lt _ (by decide)⟩
+
+/-- The four non-infinity projective direction partitions on GF(4)^2 ≃ Fin 16. -/
+def dirPart4 (c : Fin 4) : Part 16 := fun s =>
+  pack16 (Nat.xor (s.val / 4) (gf4MulVal c.val (s.val % 4)))
+
+/-- The infinity projective direction partition on GF(4)^2 ≃ Fin 16. -/
+def dirPartInf : Part 16 := fun s => pack16 (s.val % 4)
+
+def dirPart5 (d : Fin 5) : Part 16 :=
+  if h : d.val < 4 then dirPart4 ⟨d.val, h⟩ else dirPartInf
+
+private theorem dirPart5_classCount (d : Fin 5) : classCount (dirPart5 d) = 4 := by
+  revert d
+  unfold dirPart5 dirPart4 dirPartInf pack16 gf4MulVal classCount values
+  decide
+
+private theorem dirPart5_meetDiscrete (a b : Fin 5) (h : a ≠ b) :
+    MeetDiscrete (dirPart5 a) (dirPart5 b) := by
+  revert a b
+  unfold MeetDiscrete Refines meet normalizeNat dirPart5 dirPart4 dirPartInf
+    pack16 gf4MulVal
+  decide
+
+/-- First four of the five GF(4) directions, assigned to the four vertices of K4. -/
+def k4T2Partitions : Fin 4 → Part 16 := fun v =>
+  dirPart5 ⟨v.val, by have := v.isLt; omega⟩
+
+theorem k4T2_classCounts (v : Fin 4) : classCount (k4T2Partitions v) = 4 := by
+  revert v
+  unfold k4T2Partitions
+  decide
+
+theorem k4T2_meetDiscrete (u v : Fin 4) (h : u ≠ v) :
+    MeetDiscrete (k4T2Partitions u) (k4T2Partitions v) := by
+  unfold k4T2Partitions
+  have hne : (⟨u.val, by have := u.isLt; omega⟩ : Fin 5) ≠
+      ⟨v.val, by have := v.isLt; omega⟩ := by
+    intro heq
+    apply h
+    apply Fin.ext
+    have hval : u.val = v.val := congrArg (fun x : Fin 5 => x.val) heq
+    exact hval
+  exact dirPart5_meetDiscrete _ _ hne
+
+theorem k4T2_product :
+    productList (List.map (fun v : Fin 4 => classCount (k4T2Partitions v))
+      (List.finRange 4)) = 256 := by
+  decide
+
+theorem k4T2_product_eq_lp_bound :
+    productList (List.map (fun v : Fin 4 => classCount (k4T2Partitions v))
+      (List.finRange 4)) = 2 ^ (2 * 2 * 2) := by
+  decide
 
 end Gstar
 end NecessaryOrganization

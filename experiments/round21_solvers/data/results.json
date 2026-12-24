@@ -1,0 +1,152 @@
+{
+  "baseline_commit": "d5e9a35",
+  "checks": [
+    {
+      "baseline_commit": "d5e9a35",
+      "caps": {
+        "direction_t_max": 3,
+        "n_max": 4,
+        "simplex_edges_max": 6
+      },
+      "name": "solver_contract",
+      "passed": true,
+      "scope": "two independent exact Fraction solvers for weighted fractional vertex cover/joint-encoding LP: Solver A primal+dual vertex enumeration, Solver B half-integral primal enumeration + exact rational simplex dual; witnesses, dual lower-bound certificates, construction witnesses, differential/metamorphic tests"
+    },
+    {
+      "cases": 218,
+      "certificates_checked": 436,
+      "construction_witnesses": 218,
+      "dual_lower_bound_certificates": 218,
+      "failures": [],
+      "name": "differential_solvers_witnesses_and_negative_certificates",
+      "note": "Solver A and B agree exactly on all 218 integer-weight n<=4 atlas cases; primal witness x and dual y certificates verify; each has a projective-direction realization witness attaining 2t*tau_f^w; rows match R21JE target weighted results.",
+      "passed": true,
+      "sample_rows": [
+        {
+          "both_solvers_agree": true,
+          "cert_ok": true,
+          "dual": "0",
+          "edges": [],
+          "n": 1,
+          "primal": "0",
+          "weights": [
+            1
+          ],
+          "witness_ok": true
+        },
+        {
+          "both_solvers_agree": true,
+          "cert_ok": true,
+          "dual": "0",
+          "edges": [],
+          "n": 1,
+          "primal": "0",
+          "weights": [
+            2
+          ],
+          "witness_ok": true
+        },
+        {
+          "both_solvers_agree": true,
+          "cert_ok": true,
+          "dual": "0",
+          "edges": [],
+          "n": 2,
+          "primal": "0",
+          "weights": [
+            1,
+            1
+          ],
+          "witness_ok": true
+        },
+        {
+          "both_solvers_agree": true,
+          "cert_ok": true,
+          "dual": "0",
+          "edges": [],
+          "n": 2,
+          "primal": "0",
+          "weights": [
+            1,
+            2
+          ],
+          "witness_ok": true
+        },
+        {
+          "both_solvers_agree": true,
+          "cert_ok": true,
+          "dual": "0",
+          "edges": [],
+          "n": 2,
+          "primal": "0",
+          "weights": [
+            2,
+            1
+          ],
+          "witness_ok": true
+        },
+        {
+          "both_solvers_agree": true,
+          "cert_ok": true,
+          "dual": "0",
+          "edges": [],
+          "n": 2,
+          "primal": "0",
+          "weights": [
+            2,
+            2
+          ],
+          "witness_ok": true
+        }
+      ],
+      "target_weighted_rows_checked": 218
+    },
+    {
+      "cases": 18,
+      "issues": [],
+      "name": "metamorphic_invariance_and_monotonicity",
+      "note": "Vertex relabelling invariance, positive weight scaling, edge-deletion monotonicity, and disjoint-union additivity checked exactly.",
+      "passed": true
+    },
+    {
+      "K4_dual_y": [
+        "0",
+        "0",
+        "1",
+        "1",
+        "0",
+        "0"
+      ],
+      "K4_lower_bound_bits_at_t": "4*t",
+      "K4_primal": "2",
+      "name": "explicit_checkable_negative_certificate",
+      "note": "A dual fractional matching y=sum=2 certifies every K4 realization has cost >=4t bits; an explicit direction construction attains 4t at t=2 (witness product 256).",
+      "passed": true
+    },
+    {
+      "name": "open_scope",
+      "open": [
+        "general mixed-integer/non-half-integral solver for arbitrary restricted message families",
+        "scalable polynomial-time general network solver beyond LP/half-integral graph model",
+        "solver for non-prime-power alphabet orthogonality designs"
+      ],
+      "passed": true,
+      "proved": [
+        "two exact solvers agree on 218 atlas weighted cases with verified primal/dual certificates",
+        "construction witnesses attain 2t*tau_f^w at threshold",
+        "relabelling/scaling/edge-deletion/disjoint-union metamorphic checks pass",
+        "explicit K4 dual lower-bound certificate and t=2 witness"
+      ]
+    }
+  ],
+  "lane": "round21_solvers",
+  "owner": "round21-solvers",
+  "prefix": "R21SOLV-",
+  "round": 21,
+  "summary": {
+    "all_checks_passed": true,
+    "check_count": 5,
+    "checks_passed": 5,
+    "failed_checks": []
+  }
+}

@@ -65,6 +65,15 @@ theorem productList_append (l₁ l₂ : List Nat) :
   | cons a as ih =>
     simp [productList, ih, Nat.mul_assoc]
 
+/-- Arithmetic list-power identity (not an optimality statement). -/
+theorem productList_replicate (a t : Nat) :
+    productList (List.replicate t a) = a ^ t := by
+  induction t with
+  | zero => simp [productList]
+  | succ t ih =>
+    rw [List.replicate_succ, productList, ih, Nat.pow_succ]
+    rw [Nat.mul_comm]
+
 theorem sumList_append (l₁ l₂ : List Nat) :
     sumList (l₁ ++ l₂) = sumList l₁ + sumList l₂ := by
   induction l₁ with

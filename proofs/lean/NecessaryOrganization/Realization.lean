@@ -83,7 +83,7 @@ def relationAssignmentOfRealization {n : Nat} {V E O : Type} {N : Network n V E 
     vertexOK := R.vertexOK
     outputOK := R.outputOK }
 
-theorem realization_iff_relationAssignment {n : Nat} {V E O : Type}
+theorem relationAssignment_realization_iff {n : Nat} {V E O : Type}
     (N : Network n V E O) :
     Realizable N ↔
       ∃ A : RelationAssignment N, ∀ e : E, e ∈ N.edges → classCount (A.msg e) ≤ N.cap e := by
@@ -173,6 +173,14 @@ def capacityFreePartialExtensionStatus : TheoremStatus := .open
 
 theorem capacityFreePartialExtensionStatus_eq :
     capacityFreePartialExtensionStatus = .open := rfl
+
+/-- The partition/relation-assignment equivalence above is not by itself a
+full operational DAG-with-executable-local-tables equivalence; that stronger
+statement is explicitly open (local single-gate factorization is proved). -/
+def operationalDagEquivalenceStatus : TheoremStatus := .open
+
+theorem operationalDagEquivalenceStatus_eq :
+    operationalDagEquivalenceStatus = .open := rfl
 
 end Realization
 end NecessaryOrganization

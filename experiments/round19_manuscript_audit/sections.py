@@ -855,7 +855,11 @@ def build_input_snapshot(root: Path) -> dict:
 def build_all() -> dict:
     manuscript_path = ROOT / "manuscript_necessary_organization.md"
     manuscript = manuscript_path.read_text(encoding="utf-8")
-    structure = core.parse_theorem_blocks(manuscript)
+    # Round-19 audit scopes structural theorem/QED count to the original
+    # Round-19 core sections; later Round-21 extension blocks are audited by
+    # their own lanes and must not invalidate this historical snapshot.
+    round19_manuscript = manuscript.split("\n## 13.", 1)[0]
+    structure = core.parse_theorem_blocks(round19_manuscript)
     claim_refs = core.extract_manuscript_claim_refs(manuscript)
     numeric = build_numeric_crosscheck(ROOT, manuscript)
 

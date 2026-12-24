@@ -163,7 +163,7 @@ def audit_snapshot_and_stale():
     root_claims_total = len(claims_rows)
     # Round-19 integrations add later rows; the historical Round-18 audit target
     # excludes all round-19 rows as well as the post-Round-18 follow-on rows.
-    historical_rows = [r for r in claims_rows if r["round"].strip() not in ("19", "20")]
+    historical_rows = [r for r in claims_rows if r["round"].strip() not in ("19", "20", "21")]
     round19_rows_excluded = root_claims_total - len(historical_rows)
     self_rows = [r for r in historical_rows
                  if any(r["id"].startswith(p) for p in FOLLOWON_PREFIXES)]

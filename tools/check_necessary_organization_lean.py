@@ -231,7 +231,7 @@ def check() -> tuple[bool, list[dict[str, object]], dict[str, object]]:
                     errs.append(f"{r['id']}:empty:{col}")
             if r["owner"].strip() != "necessary-organization-lean":
                 errs.append(f"{r['id']}:owner")
-            if r["round"].strip() != "20":
+            if r["round"].strip() not in {"20", "21"}:
                 errs.append(f"{r['id']}:round")
         claims_ok = not errs
         claims_detail = "claims.tsv schema/ids/statuses/owner/round valid" if claims_ok else "; ".join(errs[:8])

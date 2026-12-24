@@ -147,7 +147,7 @@ def combineRealization {n : Nat} {V₁ E₁ O₁ V₂ E₂ O₂ : Type}
           simpa [NetworkGlue.combined, List.mem_append, List.mem_map] using this
         exact R₂.capOK y hy }
 
-theorem glue_realization_iff {n : Nat} {V₁ E₁ O₁ V₂ E₂ O₂ : Type}
+theorem disjointGlue_realization_iff {n : Nat} {V₁ E₁ O₁ V₂ E₂ O₂ : Type}
     (g : NetworkGlue n V₁ E₁ O₁ V₂ E₂ O₂) :
     Realizable g.combined ↔ Realizable g.left ∧ Realizable g.right := by
   constructor
@@ -190,6 +190,17 @@ theorem cost_product {n : Nat} {V₁ E₁ O₁ V₂ E₂ O₂ : Type}
 theorem direct_sum_class_count (l₁ l₂ : List Nat) :
     productList (l₁ ++ l₂) = productList l₁ * productList l₂ :=
   productList_append l₁ l₂
+
+inductive TheoremStatus where
+  | proved
+  | open
+  deriving DecidableEq
+
+/-- Disjoint gluing is proved above; genuine shared-interface gluing (identified
+boundary ports with compatibility constraints) is explicitly open here. -/
+def sharedInterfaceGluingStatus : TheoremStatus := .open
+
+theorem sharedInterfaceGluingStatus_eq : sharedInterfaceGluingStatus = .open := rfl
 
 end Gluing
 end NecessaryOrganization

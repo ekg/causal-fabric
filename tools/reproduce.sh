@@ -437,6 +437,17 @@ python3 -m experiments.round20_composition.run_all >/tmp/causal_fabric_round20_c
 python3 -m experiments.round20_ca_nonlinear.run_all >/tmp/causal_fabric_round20_ca_nonlinear.log
 python3 -m experiments.round20_baseline_audit.run_all >/tmp/causal_fabric_round20_baseline_audit.log
 python3 -m experiments.round20_algebra_ca_control.run_all >/tmp/causal_fabric_round20_algebra_ca_control.log
+python3 -m experiments.round21_joint_encoding.run_all >/tmp/causal_fabric_round21_joint_encoding.log
+python3 -m experiments.round21_joint_audit.run_all >/tmp/causal_fabric_round21_joint_audit.log
+python3 -m experiments.round21_regularization.run_all >/tmp/causal_fabric_round21_regularization.log
+python3 -m experiments.round21_regularization_audit.run_all >/tmp/causal_fabric_round21_regularization_audit.log
+python3 -m experiments.round21_graph_extension.run_all >/tmp/causal_fabric_round21_graph_extension.log
+python3 -m experiments.round21_graph_extension_audit.run_all >/tmp/causal_fabric_round21_graph_extension_audit.log
+python3 -m experiments.round21_foundation.run_all >/tmp/causal_fabric_round21_foundation.log
+python3 -m experiments.round21_ca_resource.run_all >/tmp/causal_fabric_round21_ca_resource.log
+python3 -m experiments.round21_foundation_ca_audit.run_all >/tmp/causal_fabric_round21_foundation_ca_audit.log
+python3 -m experiments.round21_solvers.run_all >/tmp/causal_fabric_round21_solvers.log
+python3 -m experiments.round21_sources.run_all >/tmp/causal_fabric_round21_sources.log
 python3 -m experiments.round18_coherent_asymptotic3.run_all >/tmp/causal_fabric_round18_coherent_asymptotic3.log
 python3 -m experiments.round18_operator_dual4.run_all >/tmp/causal_fabric_round18_operator_dual4.log
 python3 -m experiments.round18_ca_multirule.run_all >/tmp/causal_fabric_round18_ca_multirule.log

@@ -1,0 +1,325 @@
+{
+  "baseline_commit": "d5e9a35",
+  "checks": [
+    {
+      "baseline_commit": "d5e9a35",
+      "caps": {
+        "alphabet_max": 3,
+        "n_max": 4,
+        "partition_enum_max": 15
+      },
+      "name": "foundation_contract",
+      "passed": true,
+      "scope": "finite maps/DAG local tables, partition kernels, shared boundary gluing, subadditivity/composition laws; exact int/Fraction only"
+    },
+    {
+      "empty_input_ok": true,
+      "name": "local_gate_factorization_equivalence",
+      "note": "Exhaustive small-map checks of total local table existence iff kernel inclusion (including empty tuple/top).",
+      "passed": true,
+      "rows": [
+        {
+          "alphabet": 2,
+          "checks": 84,
+          "families": 21,
+          "mismatches": 0,
+          "n": 2
+        },
+        {
+          "alphabet": 2,
+          "checks": 584,
+          "families": 73,
+          "mismatches": 0,
+          "n": 3
+        },
+        {
+          "alphabet": 2,
+          "checks": 4368,
+          "families": 273,
+          "mismatches": 0,
+          "n": 4
+        }
+      ]
+    },
+    {
+      "mismatches": 0,
+      "n": 3,
+      "name": "operational_dag_chain_equivalence",
+      "note": "Small DAG chain operational local-table existence matches partition kernel/refinement semantics everywhere.",
+      "operational_pairs": 344,
+      "partition_pairs": 344,
+      "passed": true,
+      "wire_and_demand_checks": 262144
+    },
+    {
+      "certificates": [
+        {
+          "analysis": {
+            "boundary_feasible_count": 1,
+            "components_feasible_sizes": [
+              4,
+              4
+            ],
+            "global_min_product": 4,
+            "joint_optimal_boundary_count": 1,
+            "local_argmin_sets_disjoint": false,
+            "optimal_boundary_choices_left": [
+              [
+                0,
+                0,
+                1,
+                1
+              ],
+              [
+                0,
+                1,
+                2,
+                3
+              ]
+            ],
+            "optimal_boundary_choices_right": [
+              [
+                0,
+                1,
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                2,
+                3
+              ]
+            ],
+            "optimal_boundary_count": 1,
+            "optimal_boundary_entries": [
+              {
+                "boundary": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "global_product": 4,
+                "left_count": 1,
+                "left_internal_min": 1,
+                "q_b": 4,
+                "right_count": 1,
+                "right_internal_min": 1
+              }
+            ]
+          },
+          "bruteforce_count": 1,
+          "bruteforce_min": 4,
+          "matches": true,
+          "name": "incompatible_kernels"
+        },
+        {
+          "analysis": {
+            "boundary_feasible_count": 4,
+            "components_feasible_sizes": [
+              4,
+              4
+            ],
+            "global_min_product": 4,
+            "joint_optimal_boundary_count": 1,
+            "local_argmin_sets_disjoint": false,
+            "optimal_boundary_choices_left": [
+              [
+                0,
+                0,
+                1,
+                1
+              ],
+              [
+                0,
+                1,
+                2,
+                3
+              ]
+            ],
+            "optimal_boundary_choices_right": [
+              [
+                0,
+                0,
+                1,
+                1
+              ],
+              [
+                0,
+                1,
+                2,
+                3
+              ]
+            ],
+            "optimal_boundary_count": 1,
+            "optimal_boundary_entries": [
+              {
+                "boundary": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "global_product": 4,
+                "left_count": 1,
+                "left_internal_min": 1,
+                "q_b": 4,
+                "right_count": 1,
+                "right_internal_min": 1
+              }
+            ]
+          },
+          "bruteforce_count": 1,
+          "bruteforce_min": 4,
+          "matches": true,
+          "name": "compatible_kernels"
+        },
+        {
+          "analysis": {
+            "boundary_feasible_count": 15,
+            "components_feasible_sizes": [
+              15,
+              15
+            ],
+            "global_min_product": 16,
+            "joint_optimal_boundary_count": 8,
+            "local_argmin_sets_disjoint": true,
+            "optimal_boundary_choices_left": [
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "optimal_boundary_choices_right": [
+              [
+                0,
+                1,
+                2,
+                3
+              ]
+            ],
+            "optimal_boundary_count": 1,
+            "optimal_boundary_entries": [
+              {
+                "boundary": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "global_product": 16,
+                "left_count": 8,
+                "left_internal_min": 4,
+                "q_b": 4,
+                "right_count": 1,
+                "right_internal_min": 1
+              }
+            ]
+          },
+          "bruteforce_count": 8,
+          "bruteforce_min": 16,
+          "matches": true,
+          "name": "no_kernel_asymmetric"
+        }
+      ],
+      "name": "shared_interface_gluing",
+      "note": "Finite shared-boundary partition components: global optimum is min over common boundary partitions b of q_b * min_internal_product_left(b) * min_internal_product_right(b); realization count is sum over optimal b of left_count(b)*right_count(b). The asymmetric no-kernel example has disjoint local argmin boundary sets, demonstrating why independent local optimality is not shared-interface gluing; kernel-constrained examples show boundary feasibility intersection and exact count formula.",
+      "passed": true,
+      "witness": {
+        "analysis": {
+          "boundary_feasible_count": 15,
+          "components_feasible_sizes": [
+            15,
+            15
+          ],
+          "global_min_product": 16,
+          "joint_optimal_boundary_count": 8,
+          "local_argmin_sets_disjoint": true,
+          "optimal_boundary_choices_left": [
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "optimal_boundary_choices_right": [
+            [
+              0,
+              1,
+              2,
+              3
+            ]
+          ],
+          "optimal_boundary_count": 1,
+          "optimal_boundary_entries": [
+            {
+              "boundary": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "global_product": 16,
+              "left_count": 8,
+              "left_internal_min": 4,
+              "q_b": 4,
+              "right_count": 1,
+              "right_internal_min": 1
+            }
+          ]
+        },
+        "bruteforce_count": 8,
+        "bruteforce_min": 16,
+        "matches": true,
+        "name": "no_kernel_asymmetric"
+      }
+    },
+    {
+      "K4_subadditive_witness": {
+        "C1": 5,
+        "C2": 8,
+        "C3": 12,
+        "C3_le_C1_plus_C2": true,
+        "C4": 16,
+        "strict_gap": 1
+      },
+      "capacity_monotone_checks": 18,
+      "minplus_assoc": true,
+      "name": "subadditivity_minplus_capacity_laws",
+      "note": "Block concatenation proves log-cost subadditivity; K4 demonstrates strict subadditivity (batching beats one-shot repetition); min-plus composition associativity and capacity monotonicity checked exactly.",
+      "passed": true
+    },
+    {
+      "name": "open_scope_ledger",
+      "open": [
+        "full general DAG operational equivalence with executable typed tables in Lean (status open)",
+        "general shared-interface gluing theorem beyond finite partition tables and cost sharing rules",
+        "general contextual/min-plus conversion/Pareto composition laws beyond finite examples and Round-20 scoped results",
+        "infinite-history/topology optimization claims"
+      ],
+      "passed": true,
+      "proved": [
+        "local table factorization iff kernel inclusion including empty incoming family",
+        "exhaustive small DAG chain operational-vs-partition equivalence",
+        "shared-interface gluing formula with boundary partition table and exact count/product rule",
+        "explicit incompatible-optimal-boundary witness",
+        "general log-cost subadditivity by block concatenation; K4 strict witness",
+        "min-plus associativity and capacity monotonicity"
+      ]
+    }
+  ],
+  "lane": "round21_foundation",
+  "owner": "round21-foundation",
+  "prefix": "R21FND-",
+  "round": 21,
+  "summary": {
+    "all_checks_passed": true,
+    "check_count": 6,
+    "checks_passed": 6,
+    "failed_checks": []
+  }
+}

@@ -1,6 +1,6 @@
 # NecessaryOrganization Lean library — notes, inventory, limitations
 
-Owner: `necessary-organization-lean` · round 20 · dedicated Mathlib-free Lake
+Owner: `necessary-organization-lean` · rounds 20–21 · dedicated Mathlib-free Lake
 target `NecessaryOrganization`.
 
 Owned paths:
@@ -34,7 +34,7 @@ The umbrella file `proofs/lean/NecessaryOrganization.lean` imports all twelve.
 
 ## Public theorem inventory
 
-The exact kernel-checked public theorem inventory is 123 declarations (see
+The exact kernel-checked public theorem inventory is 133 declarations (see
 `theorem_map.tsv`, which lists every fully qualified theorem by module and is
 enforced by the test and tool checker).  Proof-assignment map:
 
@@ -45,11 +45,16 @@ enforced by the test and tool checker).  Proof-assignment map:
   `local_quotient_factorization`; empty-input `top` convention appears in
   `meetList`/`refines_top`.
 - NO-03 `Network` + `Realization`: declared finite networks, `ceilLog2` spec
-  and leastness, exact integer product/sum costs, relation-assignment
-  equivalence, realization cost equality, capacity monotonicity.
+  and leastness, exact integer product/sum costs and `productList_replicate`
+  arithmetic, renamed relation-assignment equivalence
+  `relationAssignment_realization_iff`, realization cost equality, capacity
+  monotonicity.  Full operational DAG-with-executable-tables equivalence is
+  not claimed by this partition-structure equivalence and is recorded as
+  `operationalDagEquivalenceStatus = .open`.
 - NO-04 `Realization`: `forcedClosure = meetList` with
   `forcedClosure_refines_iff`/`forcedClosure_least`,
-  `capacityFree_realizable_iff` (vacuous cap `n`).
+  `capacityFree_realizable_iff` (vacuous cap `n`), plus explicit
+  `operationalDagEquivalenceStatus = .open`.
 - NO-05 `Interface`: `ResidualEq` equivalence, sufficiency iff normalized
   refinement, `factor_unique`, finite class representatives.
 - NO-06 `Relaxation`: valid bound and `gap_nonneg`, chain product lower bound
@@ -90,9 +95,16 @@ enforced by the test and tool checker).  Proof-assignment map:
   definitional `wordLength_formula` or assumed `CanonicalForm` is counted as
   proved coverage.
 - NO-12 `Certificate`: executable Bool/Nat checkers with soundness theorems
-  for partition families, network costs, graph coloring, G* witness, local
-  bound ordering, GF(2)/Ingleton arithmetic, Rule-150 n=8 endpoint, and
-  `checkAll_sound`/`checkAll_true`.
+  for partition families, legacy list capacity helper renamed
+  `checkCapacityList_sound`, actual realization capacity checker
+  `checkRealizationCapacity_sound`/`checkRealizationCapacity_complete`,
+  graph coloring, G* witness, local bound ordering, GF(2)/Ingleton arithmetic,
+  Rule-150 n=8 endpoint, and `checkAll_sound`/`checkAll_true`.
+- NO-18 `Gstar` Round-21 formalization: concrete `GF(4)` projective-direction
+  partitions on `Fin 16` form four pairwise meet-discrete class-4 partitions
+  with product `256=2^8` for `K4,t=2`; general all-`t` joint-encoding
+  optimality remains explicitly open in Lean (status marker and theorem-map
+  note).
 
 ## Explicitly open or limited statements (not proved / not assumed)
 
@@ -133,6 +145,21 @@ enforced by the test and tool checker).  Proof-assignment map:
    all-n Rule-150 word metric** are not formalized; finite `n=5,7` ring inverse
    checks and the monomial layout core are proved, while the general statements
    remain explicit open markers.
+9. **Round-21 joint-encoding general theorem and shared-interface gluing** —
+   Python lanes `round21_joint_encoding`, `round21_regularization`,
+   `round21_graph_extension`, `round21_foundation` prove the finite-graph
+   theorem, taxonomies and exact certificates; in Lean only the concrete
+   `K4,t=2` GF(4) realization is formalized. General all-`t` joint optimality
+   (`repeatedRealizationJointOptimalityStatus`), shared-interface gluing
+   (`sharedInterfaceGluingStatus`) and general operational DAG equivalence
+   (`operationalDagEquivalenceStatus`) are explicit `.open` markers.
+10. **Weak declarations remediated/qualified:** `Gstar_additive` was removed
+    and replaced by arithmetic-only `Gstar_productList_replicate`; `glue_realization_iff`
+    was renamed `disjointGlue_realization_iff`; `checkNetworkRealization_sound`
+    was replaced by real `checkRealizationCapacity_sound`/`_complete` (legacy
+    list helper renamed `checkCapacityList_sound`); `realization_iff_relationAssignment`
+    was renamed `relationAssignment_realization_iff` and full operational
+    equivalence explicitly opened.
 
 ## Conventions kept distinct
 

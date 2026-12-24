@@ -16,6 +16,7 @@ namespace NecessaryOrganization
 namespace Certificate
 
 open Partition Graph Gstar Linear Rule150 Layout
+open Network Realization
 open Network (productList sumList)
 
 /-- Boolean check that two partitions of `Fin 4` have injective meet. -/
@@ -84,14 +85,34 @@ theorem pointwiseLe_sound {a b : List Nat} (h : pointwiseLe a b = true) :
       have hxy' : x ≤ y := by simpa using hxy
       exact PointwiseLe.cons hxy' (ih hrest)
 
-/-- Network-realization capacity checker: realized edge costs must be
-pointwise bounded by declared capacities. -/
-def checkNetworkRealization (costs caps : List Nat) : Bool :=
+/-- Legacy list-vs-list capacity comparison helper (renamed to avoid claiming
+it checks a network realization). -/
+def checkCapacityList (costs caps : List Nat) : Bool :=
   pointwiseLe costs caps
 
-theorem checkNetworkRealization_sound {costs caps : List Nat}
-    (h : checkNetworkRealization costs caps = true) : PointwiseLe costs caps :=
+theorem checkCapacityList_sound {costs caps : List Nat}
+    (h : checkCapacityList costs caps = true) : PointwiseLe costs caps :=
   pointwiseLe_sound h
+
+/-- Actual finite realization capacity checker: every declared cost-bearing
+edge of the network must satisfy the capacity bound in the given realization. -/
+def checkRealizationCapacity {n : Nat} {V E O : Type}
+    (N : Network n V E O) (R : Realization N) : Bool :=
+  N.edges.all (fun e => decide (classCount (R.msg e) ≤ N.cap e))
+
+theorem checkRealizationCapacity_sound {n : Nat} {V E O : Type}
+    (N : Network n V E O) (R : Realization N)
+    (h : checkRealizationCapacity N R = true) :
+    ∀ e : E, e ∈ N.edges → classCount (R.msg e) ≤ N.cap e := by
+  intro e he
+  have hh := List.all_eq_true.mp h e he
+  simpa using hh
+
+theorem checkRealizationCapacity_complete {n : Nat} {V E O : Type}
+    (N : Network n V E O) (R : Realization N)
+    (h : ∀ e : E, e ∈ N.edges → classCount (R.msg e) ≤ N.cap e) :
+    checkRealizationCapacity N R = true := by
+  exact List.all_eq_true.mpr (fun e he => by simp [h e he])
 
 /-- Boolean proper-3-coloring checker. -/
 def checkGraphColor {m : Nat} (G : Graph m) (c : Fin m → Fin 3) : Bool :=

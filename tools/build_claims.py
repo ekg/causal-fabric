@@ -383,6 +383,17 @@ ID_PREFIX = {
     "experiments/round20_solver/claims.tsv": "R20SOLV-",
     "experiments/round20_baseline_repair/claims.tsv": "R20BASE-",
     "experiments/round20_prior_art/claims.tsv": "R20PRIOR-",
+    "experiments/round21_joint_encoding/claims.tsv": "R21JE-",
+    "experiments/round21_joint_audit/claims.tsv": "R21JA-",
+    "experiments/round21_regularization/claims.tsv": "R21REG-",
+    "experiments/round21_regularization_audit/claims.tsv": "R21REGA-",
+    "experiments/round21_graph_extension/claims.tsv": "R21GX-",
+    "experiments/round21_graph_extension_audit/claims.tsv": "R21GXA-",
+    "experiments/round21_foundation/claims.tsv": "R21FND-",
+    "experiments/round21_ca_resource/claims.tsv": "R21CAR-",
+    "experiments/round21_foundation_ca_audit/claims.tsv": "R21FCA-",
+    "experiments/round21_solvers/claims.tsv": "R21SOLV-",
+    "experiments/round21_sources/claims.tsv": "R21SRC-",
 }
 
 LEDGERS = [
@@ -763,6 +774,17 @@ LEDGERS = [
     "experiments/round20_solver/claims.tsv",
     "experiments/round20_baseline_repair/claims.tsv",
     "experiments/round20_prior_art/claims.tsv",
+    "experiments/round21_joint_encoding/claims.tsv",
+    "experiments/round21_joint_audit/claims.tsv",
+    "experiments/round21_regularization/claims.tsv",
+    "experiments/round21_regularization_audit/claims.tsv",
+    "experiments/round21_graph_extension/claims.tsv",
+    "experiments/round21_graph_extension_audit/claims.tsv",
+    "experiments/round21_foundation/claims.tsv",
+    "experiments/round21_ca_resource/claims.tsv",
+    "experiments/round21_foundation_ca_audit/claims.tsv",
+    "experiments/round21_solvers/claims.tsv",
+    "experiments/round21_sources/claims.tsv",
 ]
 
 

@@ -1123,3 +1123,79 @@ declarations/probes checked with allowed axioms and an acyclic import graph,
 with NO-10/NO-11 explicitly partial/open (no tautological `FieldDuality` or
 definitional `wordLength` coverage). All open problems and bounded caps remain
 explicit; this extension is not a completed universal characterization.
+
+
+## 13. Round-21 extension: joint encoding, regularization and Lean upgrade
+
+**Theorem 13.1 (joint-encoding regularization law; `R21JE-02/03/04`, `R21JA-02/03`). [Tier 2]**
+Let `H` be a finite simple graph, `t>=1`, `X={0,1,2,3}`, and let a `t`-copy
+realization assign partitions `pi_v` of `X^t` with `q_v` classes so that
+`pi_u ^ pi_v` is discrete on every edge; constants (`q_v=1`) are allowed.
+For nonnegative rational weights `w`, define `C_t^w(H)`, `C_t^{w,ceil}(H)` and
+`tau_f^w(H)` as in `experiments/round21_joint_encoding/notes.md`.  Then for
+every `t>=1` both costs are at least `2t*tau_f^w(H)`.  Moreover, using an
+optimal half-integral cover `x in {0,1/2,1}^V` and
+`T(chi)=1` if `chi<=3` else `ceil(log_2(chi-1))` with
+`chi=chi(H[V_{1/2}])`, for every `t>=T(chi)` one has exact equality
+`C_t^w(H)=C_t^{w,ceil}(H)=2t*tau_f^w(H)`.  For unweighted `w=1`, the
+attaining product is `2^{2t*tau_f(H)}`.  Consequently every finite graph
+attains its LP lower bound for all sufficiently large `t`; batching with
+constants allowed eliminates the one-shot simultaneous-representation
+obstruction in this model.  *Proof.*  Discrete meet implies `q_u q_v>=4^t`
+on every edge (each class-pair intersection has size at most one), so both
+log and ceiling edge costs are at least `2t`.  Averaging against a dual
+fractional matching and strong LP duality gives the weighted lower bound.
+Half-integrality of vertex-cover LP extreme points gives an optimal
+`x in {0,1/2,1}^V`; assign constant partitions on `x=0`, discrete partitions
+on `x=1`, and `GF(2^t)` linear-functional direction partitions (`q=2^t`) to
+`x=1/2`, choosing distinct directions for adjacent half-integral vertices via
+a proper coloring with `chi` colors and the `2^t+1` projective directions.
+Distinct directions are linearly independent, so adjacent partitions meet
+discretely; costs are `0,t,2t=2t x_v`, attaining the bound in both cost
+conventions. ∎
+
+**Theorem 13.2 (clique threshold and regularization taxonomy;
+`R21JE-06`, `R21REG-02/03/04/05`, `R21REGA-02`). [Tier 2]**  For `m>=2`,
+`tau_f(K_m)=m/2` and `C_t(K_m)=m*t` iff `m<=2^t+1`; if `m>2^t+1` then
+`C_t(K_m)>m*t` by the pair-agreement/Bush bound `q+1`, and at `t=1` the exact
+base cost is `2m-3` bits for `m=3..8`.  Thus `K_m` (`m>=4`) has one-shot gap
+`m-3` bits removed by batching.  By contrast: (i) bipartite graphs have
+integral optimal cover, threshold 1, and `C_t=2t*tau` for all `t>=1`;
+(ii) with constants forbidden the star `K_{1,k}` has exact cost
+`2t+k-1=2t*tau+k-1`, an additive gap surviving every finite `t`;
+(iii) under copywise product-form local maps `C_t^{prod}(H)=t*C_1(H)`, so
+`K_m` retains a linear gap `t(m-3)` at every `t`.  *Proof.*  Lower bounds
+follow from edge product and LP dual averaging; upper constructions use
+constant/discrete partitions or the `2^t+1` projective directions.  The
+star lower bound follows from `q_leaf>=2` and `q_center q_leaf>=4^t`
+attained by `center=state>>1`, `leaf=state&1`; product-form feasibility is
+equivalent to base feasibility coordinatewise, so costs scale by `t`. ∎
+
+**Proposition 13.3 (exact certificates, solvers and Lean correspondence;
+`R21GX-02/03/04`, `R21FND-01/02/03`, `R21CAR-01/02/03`,
+`R21SOLV-01/02/03`, `R21SRC-01/02`, `R21FCA-01`). [Tier 2]**  Finite exact
+certificates cover all 52 unlabeled graphs `n<=5` (1,2,4,11,34), 218 weighted
+`n<=4` cases by two independent exact solvers with verified primal witnesses
+and dual negative certificates, all 36 base `t=1` allowed/forbidden rows, 26
+bipartite graphs at `t=1,2,3`, clique `m=2..9`, `GF(2^t)`/`GF(3^t)`
+directions, shared-interface gluing counts, Rule-150 ring orders/word metrics
+for declared `n`, and monomial layout defects for `4|n<=32`.  The
+`NecessaryOrganization` Lean checker passes with 133 theorem probes,
+NO-01..NO-18, the concrete `K4,t=2` GF(4) direction certificate
+`k4T2_*`, renamed/qualified weak declarations, and explicit open statuses for
+general all-`t` joint optimality, shared-interface gluing and operational DAG
+equivalence.  *Proof.*  The finite claims are verified by exhaustive exact
+enumeration, the two independent `Fraction` solvers, independent audit lanes
+and the Lean checker; no finite check is promoted to an all-`n` theorem, and
+the open frontier is recorded in `report_round21.md` §6. ∎
+
+### 13.1 Novelty matrix and theorem-to-Lean correspondence
+
+| Component | Status / source basis | Lean / lane correspondence |
+|---|---|---|
+| Half-integral vertex-cover LP, LP duality | classical prior (`NEMHAUSER_TROTTER1975` metadata, own tight-edge proof) | `R21JE` notes; theorem 13.1 |
+| Bush `q+1` bound / finite-field directions | classical prior (`BUSH1952`, `MANGANIELLO2008` fetched, `GORLA_RAVAGNANI2013` fetched) | `R21JE`; `R21GX`; `k4T2_*` NO-18 |
+| `C_t=2t*tau_f` constants-allowed joint law | finite structural specialization (no priority claim) | `R21JE` + `R21JA`; theorem 13.1; general Lean open |
+| Regularization taxonomy / constants-forbidden / product-form survival | bounded lane synthesis with exact finite witnesses | `R21REG` + `R21REGA`; theorem 13.2; Lean arithmetic/status markers |
+| 3-colourability one-shot anchor; order-6 MOLS background | classical (`MEAGHER2007` fetched, `STINSON1984`/`BETTEN2020` metadata) | `R21GX` scope; `threeColorable_iff_binaryCap` |
+| Finite exact certificates and solvers | bounded exact verification only | `R21FND`/`R21CAR`/`R21SOLV`/`R21SRC`; checker 133 probes |

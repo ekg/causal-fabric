@@ -27,7 +27,7 @@ LEAN_DIR = REPO_ROOT / "proofs" / "lean"
 LIB_DIR = LEAN_DIR / "NecessaryOrganization"
 META_DIR = LEAN_DIR / "necessary_organization"
 
-EXPECTED_THEOREM_COUNT = 123
+EXPECTED_THEOREM_COUNT = 133
 
 MAIN_THEOREMS = [
     # NO-01 Partition
@@ -38,7 +38,7 @@ MAIN_THEOREMS = [
     # NO-02..NO-04 Realization/Network
     "NecessaryOrganization.Realization.local_quotient_factorization",
     "NecessaryOrganization.Network.ceilLog2_spec",
-    "NecessaryOrganization.Realization.realization_iff_relationAssignment",
+    "NecessaryOrganization.Realization.relationAssignment_realization_iff",
     "NecessaryOrganization.Realization.forcedClosure_least",
     "NecessaryOrganization.Realization.capacityFree_realizable_iff",
     # NO-05 Interface
@@ -58,9 +58,10 @@ MAIN_THEOREMS = [
     "NecessaryOrganization.Gstar.sharpLocalBound_eq",
     "NecessaryOrganization.Gstar.gapRatio_cross",
     "NecessaryOrganization.Gstar.ceilBitGapZero",
-    "NecessaryOrganization.Gstar.Gstar_additive",
+    "NecessaryOrganization.Gstar.Gstar_productList_replicate",
+    "NecessaryOrganization.Gstar.k4T2_meetDiscrete",
     # NO-09 Gluing
-    "NecessaryOrganization.Gluing.glue_realization_iff",
+    "NecessaryOrganization.Gluing.disjointGlue_realization_iff",
     "NecessaryOrganization.Gluing.cost_serial_additive",
     # NO-10 Linear
     "NecessaryOrganization.Linear.linearDualityStatus_eq",
@@ -88,6 +89,9 @@ OPEN_MARKERS = [
     "nonMonomial_Rtw_maximumStatus",
     "general_Rcirc_maximumStatus",
     "auditCandidateTwoVMinusThreeAlphaStatus",
+    "repeatedRealizationJointOptimalityStatus",
+    "sharedInterfaceGluingStatus",
+    "operationalDagEquivalenceStatus",
 ]
 
 
@@ -161,7 +165,7 @@ def test_necessary_organization_theorem_map_coverage(check_result):
     tm = (META_DIR / "theorem_map.tsv").read_text(encoding="utf-8")
     for i in range(1, 13):
         assert f"NO-{i:02d}" in tm
-    for i in range(13, 18):
+    for i in range(13, 19):
         assert f"NO-{i:02d}" in tm
     assert "124" not in tm  # no stale theorem count in map notes
     assert "theorem_map.tsv" in (META_DIR / "notes.md").read_text(encoding="utf-8")
@@ -177,7 +181,7 @@ def test_necessary_organization_claims_ledger_schema(check_result):
     assert rows
     ids = [r["id"].strip() for r in rows]
     assert len(ids) == len(set(ids))
-    for i in range(1, 18):
+    for i in range(1, 19):
         assert f"NO-{i:02d}" in ids
     assert any(r["status"].strip() == "refuted" for r in rows)
     assert any(r["status"].strip() == "conjectural" for r in rows)

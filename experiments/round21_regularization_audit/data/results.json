@@ -1,0 +1,129 @@
+{
+  "baseline_commit": "d5e9a35",
+  "checks": [
+    {
+      "claim_count": 6,
+      "name": "target_integrity_schema_claims",
+      "passed": true,
+      "source_hash_issues": []
+    },
+    {
+      "bad_integral": [],
+      "bipartite_count": 26,
+      "name": "independent_bipartite_and_one_shot_gap",
+      "passed": true,
+      "positive_gap_rows": [
+        {
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "gap": "1",
+          "n": 4,
+          "product": 32
+        }
+      ]
+    },
+    {
+      "clique_rows": [
+        {
+          "base_bits": 3,
+          "base_product": 8,
+          "expected": 0,
+          "m": 3,
+          "one_shot_gap": 0
+        },
+        {
+          "base_bits": 5,
+          "base_product": 32,
+          "expected": 1,
+          "m": 4,
+          "one_shot_gap": 1
+        },
+        {
+          "base_bits": 7,
+          "base_product": 128,
+          "expected": 2,
+          "m": 5,
+          "one_shot_gap": 2
+        },
+        {
+          "base_bits": 9,
+          "base_product": 512,
+          "expected": 3,
+          "m": 6,
+          "one_shot_gap": 3
+        },
+        {
+          "base_bits": 11,
+          "base_product": 2048,
+          "expected": 4,
+          "m": 7,
+          "one_shot_gap": 4
+        },
+        {
+          "base_bits": 13,
+          "base_product": 8192,
+          "expected": 5,
+          "m": 8,
+          "one_shot_gap": 5
+        }
+      ],
+      "name": "independent_clique_product_form_star",
+      "passed": true,
+      "product_form_mismatches": [],
+      "star_failures": []
+    },
+    {
+      "claim_statuses": {
+        "R21REG-01": "proved",
+        "R21REG-02": "proved",
+        "R21REG-03": "proved",
+        "R21REG-04": "proved",
+        "R21REG-05": "proved",
+        "R21REG-06": "conjectural"
+      },
+      "discrepancy_count": 0,
+      "findings": [
+        "Type I bipartite integrality verified independently on n<=5 atlas",
+        "Type II K4 unique positive one-shot gap on n<=4 verified",
+        "Type III star and product-form checks independently reproduced",
+        "No discrepancy with target exact recomputation"
+      ],
+      "name": "audit_verdict_and_claim_statuses",
+      "passed": true
+    }
+  ],
+  "lane": "round21_regularization_audit",
+  "owner": "round21-regularization-audit",
+  "prefix": "R21REGA-",
+  "round": 21,
+  "summary": {
+    "all_checks_passed": true,
+    "check_count": 4,
+    "checks_passed": 4,
+    "failed_checks": []
+  }
+}

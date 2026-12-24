@@ -1,0 +1,75 @@
+{
+  "check_count": 13,
+  "claim_count": 14,
+  "command": "python3 -m experiments.round18_mm_frontier2.run_all",
+  "evidence_type": "exact Q/GF(2) ranks and tensor identities, exact verified rank-23 and rational rank-48 decompositions, exact subspace Koszul flattening rank certificates and dimension caps, exhaustive coordinate-box maxima, exact profile/slice invariants, exact rational omega comparisons, and cited primary theorems with versions/URLs/theorem numbers",
+  "lane": "round18_mm_frontier2",
+  "notes": "M_3 rank upper 23 (Laderman/CBH exact); M_4 rank upper 48 (rational triads exact, type 16X2Y2Z2+32XYZ); Koszul subspace certificates reach Rbar>=2n^2-n (6,15,28,45) for n=2..5 and Rbar(M_344)>=21, while dimension caps prove Koszul cannot improve known 17/31/49 targets; Q(M_5) in [12,15] own and [12,14] cited; Q(3,4,4) in [7,8]; class-K blindness and GR/Qbar non-spectral no-gos; omega>2 never proved or claimed.",
+  "notes_file": "notes.md",
+  "owner": "round18-mm-frontier2",
+  "parameters": {
+    "caps": {
+      "koszul_full_p_M2": "p=0..3",
+      "koszul_full_p_M3": "p=0..8",
+      "koszul_full_p_M4": "p=0..2",
+      "koszul_full_p_M5": "p=0..1",
+      "koszul_subspace_certificates": 6,
+      "laderman_and_cbh_terms": 23,
+      "m4_rational_triads": 48,
+      "m4_triad_denominators": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "max_coordinate_dfs_nodes": 50000,
+      "max_coordinate_patterns": 1545,
+      "max_koszul_matrix_cols": 7500,
+      "max_koszul_matrix_rows": 3150,
+      "note": "All computations are bounded exact integer/Fraction/GF(2) algebra. Finite checks certify finite facts only and are never promoted to asymptotic theorems.",
+      "omega_upper_bound": "74111/31250",
+      "profile_n_values": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "subrank_coordinate_formats": [
+        "(2,2,3)",
+        "(2,2,4)",
+        "(2,3,4)",
+        "(3,3,4)",
+        "(3,4,4)",
+        "(4,4,4)",
+        "(5,5,5)"
+      ],
+      "tensor_formats_kronecker": [
+        "(2,2,2)x(2,2,2)",
+        "(2,2,3)x(2,2,3)",
+        "(2,3,4)x(2,2,2)",
+        "(3,4,4)x(2,2,2)",
+        "M_3 x M_3 = M_9"
+      ]
+    },
+    "exact_arithmetic": "Python int, fractions.Fraction, exact GF(2) bitsets; no floats, no RNG, no clock, no sibling imports",
+    "field": "Q and GF(2) for finite certificates; C for asymptotic/spectral statements and the KMZ border/GR formula",
+    "no_floating_point": true,
+    "no_randomness": true,
+    "no_sibling_imports": true
+  },
+  "prefix": "R18MMF2-",
+  "results_bytes": 66287,
+  "results_file": "data/results.json",
+  "results_sha256": "a3f53d2320c61d00bf053ff56c05be563ed8ed1d1de326bdb18823c3bebdcdc1",
+  "round": 18,
+  "source_sha256": {
+    "experiments/round18_mm_frontier2/__init__.py": "a581f1b4ef76032529acb8a7c8c16a5e34750e8ccb6ad59463942f9c9014b1d4",
+    "experiments/round18_mm_frontier2/claims.tsv": "466cbcad2a2ff5b8cf817b50539be275bba88888d7736c2fbc4ccef5e38d004a",
+    "experiments/round18_mm_frontier2/core.py": "bac11599346b263f589e91410cee36db3cd010d78905521bc830bf37f1e468ad",
+    "experiments/round18_mm_frontier2/notes.md": "627232f294d35fffcd5def72e1f401287d04bce14d30c51b5389ff1d21506d28",
+    "experiments/round18_mm_frontier2/run_all.py": "afe2ae3f334576d9090cbfe49a9759e6efd1a357375732acfa89915d4317fb34",
+    "experiments/round18_mm_frontier2/sections.py": "8a3a177ea4b53c3861ea1d3839b2fd4d527040ace6ada2ec2c478851f5318e0f",
+    "tests/test_round18_mm_frontier2.py": "2484af5f58e878e713d7756f127f5369d6df14166c92cbb54c9c591800cfb454"
+  },
+  "test_command": "python3 -m pytest -q tests/test_round18_mm_frontier2.py"
+}

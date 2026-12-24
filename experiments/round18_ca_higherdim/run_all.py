@@ -15,7 +15,7 @@ import os
 from . import sections as S
 
 LANE = "round18_ca_higherdim"
-OWNER = "round17-worker"
+OWNER = "round18-ca-higherdim"
 ROUND = 18
 PREFIX = "R18CAHD-"
 BASE_COMMIT = "fbaf7c8"

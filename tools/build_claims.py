@@ -282,6 +282,9 @@ ID_PREFIX = {
     "experiments/round18_mm_connection/claims.tsv": "R18MM-",
     "experiments/round18_geometry_compression/claims.tsv": "R18COMP-",
     "experiments/round18_ca_bridge/claims.tsv": "R18CAB-",
+    "experiments/round18_q2_audit/claims.tsv": "R18Q2AUD-",
+    "experiments/round18_coherent_construction/claims.tsv": "R18CCOH-",
+    "experiments/round18_gauge_reformulation/claims.tsv": "R18GAUGE-",
 }
 
 LEDGERS = [
@@ -560,6 +563,9 @@ LEDGERS = [
     "experiments/round18_mm_connection/claims.tsv",
     "experiments/round18_geometry_compression/claims.tsv",
     "experiments/round18_ca_bridge/claims.tsv",
+    "experiments/round18_q2_audit/claims.tsv",
+    "experiments/round18_coherent_construction/claims.tsv",
+    "experiments/round18_gauge_reformulation/claims.tsv",
 ]
 
 

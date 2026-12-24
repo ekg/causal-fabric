@@ -1,0 +1,1858 @@
+{
+  "bibliography": {
+    "checks": {
+      "beaunkari_background_only": true,
+      "excluded_tokens_only_in_exclusion_context": true,
+      "excludes_broad_programmes": true,
+      "hsmr_doi_in_lane_sources": true,
+      "hsmr_doi_in_manuscript": true,
+      "hsmr_prior_art_caveat": true,
+      "kari_background_unrefereed": true,
+      "kari_url_in_lane_sources": true,
+      "kari_url_in_manuscript": true,
+      "mfcs_doi_in_lane_sources": true,
+      "mfcs_doi_in_manuscript": true,
+      "no_quantum_sr_claim": true,
+      "response_ids_in_manuscript": true,
+      "separate_from_round18_manuscript": true
+    },
+    "ok": true
+  },
+  "checks": [
+    {
+      "detail": "caps declared; exact int/Fraction/GF(2); no floats/RNG/clock/third-party/sibling imports (AST scan in lane tests)",
+      "name": "C01_hygiene_and_contract",
+      "ok": true
+    },
+    {
+      "detail": "17 *Proof.* blocks, all end QED=True; 20 QED markers; unprotected theorems=['3.6']; orphan QED lines=[902]; placeholder hits=1",
+      "name": "C02_manuscript_proof_structure",
+      "ok": true
+    },
+    {
+      "detail": "38 n in [4,60] with 3 not dividing n; failures=0",
+      "name": "C03_rule150_inverse_formula",
+      "ok": true
+    },
+    {
+      "detail": "all invertible n=2,3 matrices on all cuts (10500 cut rows) + graph-code dual identity; Rule-150 exhaustive cuts {5: {'cuts': 1022, 'mismatches': 0}, 7: {'cuts': 16382, 'mismatches': 0}}; flat Gram n=4 all cuts + n=5 sample; failures=0",
+      "name": "C04_code_duality_and_flat_gram",
+      "ok": true
+    },
+    {
+      "detail": "178 invertible P (n=1,2,3 all + n=4 spot), exact integer H^{tensor 2n}T_P = 2^n T_{(P^T)^{-1}}; failures=0",
+      "name": "C05_hadamard_product_local_unitary",
+      "ok": true
+    },
+    {
+      "detail": "n=[5, 7, 8, 10, 11, 13] exact Mealy q_min(P)=4, q_min(Q)=2^{2 rho}; Q5 delay seq=[16, 32, 64]; ECA delay-monotonicity violations=0; failures=0",
+      "name": "C06_rule150_streaming_memory",
+      "ok": true
+    },
+    {
+      "detail": "distribution={'1': 6, '2': 22, '3': 88, '4': 140}; full-dependency={'3': 88, '4': 130}; left-permutive-q4/right-only-q3/3-state rules verified",
+      "name": "C07_all256_eca_distribution",
+      "ok": true
+    },
+    {
+      "detail": "exhaustive 2329 rules W<=3 plus 16 past-window rules on [-2,-1]; failures=0",
+      "name": "C08_suffix_profile_vs_mealy",
+      "ok": true
+    },
+    {
+      "detail": "W<=8 all theta: profile=Mealy=formula; strict<2^W for W>=3=True; manuscript specialisation mismatch recorded (D03)",
+      "name": "C09_threshold_binomial_law",
+      "ok": true
+    },
+    {
+      "detail": "492 non-constant symmetric rules W<=6; counts [6, 10, 16, 26, 42, 68] vs 2F [6, 10, 16, 26, 42, 68]; criterion verified; failures=0",
+      "name": "C10_symmetric_fibonacci_attainment",
+      "ok": true
+    },
+    {
+      "detail": "30 single-point rules W<=4 all q=W+1; partial subcube W=4={1: 16, 2: 9, 3: 6, 4: 5}; AND-shift powers=[{'W': 1, 'q1': 2, 'q2': 4, 'q3': 8}, {'W': 2, 'q1': 3, 'q2': 7, 'q3': 15}]; failures=0",
+      "name": "C11_classA_single_point",
+      "ok": true
+    },
+    {
+      "detail": "n=[5, 7, 8, 10, 11, 13]; d_n=[3, 7, 4, 6, 31, 21]; metric/composition-defect formula checks; failures=0",
+      "name": "C12_word_metric_and_defects",
+      "ok": true
+    },
+    {
+      "detail": "11 rows; failures=0",
+      "name": "C13_order_recurrence",
+      "ok": true
+    },
+    {
+      "detail": "120 family rows (h<=5,k<=12); unit criterion 177 (h<=3,n<=60); failures=0",
+      "name": "C14_odd_ball_family_Bh",
+      "ok": true
+    },
+    {
+      "detail": "units n<=14=13824 self-inverse=538 pairs=6643; n<=12=3457/1548; higherdim box/ring checks ok",
+      "name": "C15_unit_census_and_higherdim",
+      "ok": true
+    },
+    {
+      "detail": "closure sizes=[(4, 48), (6, 360), (8, 3072), (10, 24480)]; P8/Q8/P10/Q10 outside; failures=0",
+      "name": "C16_partitioned_2block_closure",
+      "ok": true
+    },
+    {
+      "detail": "defect rows=[{'n': 8, 'weight_pq': 7, 'R_p': 1, 'R_q': 1, 'R_pq': 3, 'expected_R_pq': 3, 'defect': 1, 'expected_defect': 1}, {'n': 16, 'weight_pq': 7, 'R_p': 1, 'R_q': 1, 'R_pq': 5, 'expected_R_pq': 5, 'defect': 3, 'expected_defect': 3}, {'n': 20, 'weight_pq': 7, 'R_p': 1, 'R_q': 1, 'R_pq': 7, 'expected_R_pq': 7, 'defect': 5, 'expected_defect': 5}]; layout-conflict rows=[{'n': 7, 'weight_p': 3, 'twist_argmins': [1, 6], 'R_tw': 1, 'R_circ': 2, 'expected_R_circ': 2, 'circ_rho_argmins': [2, 5], 'disjoint': True}, {'n': 11, 'weight_p': 3, 'twist_argmins': [1, 10], 'R_tw': 1, 'R_circ': 3, 'expected_R_circ': 3, 'circ_rho_argmins': [2, 5, 6, 9], 'disjoint': True}, {'n': 13, 'weight_p': 3, 'twist_argmins': [1, 12], 'R_tw': 1, 'R_circ': 3, 'expected_R_circ': 3, 'circ_rho_argmins': [6, 7], 'disjoint': True}, {'n': 17, 'weight_p': 3, 'twist_argmins': [1, 16], 'R_tw': 1, 'R_circ': 3, 'expected_R_circ': 3, 'circ_rho_argmins': [8, 9], 'disjoint': True}]; failures=0",
+      "name": "C17_composition_defect_and_layout_conflict",
+      "ok": true
+    },
+    {
+      "detail": "36 token rows; missing=[]; sentence checks={'extraction_mentions_deviation_layout': True, 'manuscript_has_both_scopes': True, 'manuscript_states_no_priority_claim': True, 'manuscript_flags_kari_unrefereed': True, 'manuscript_flags_hsmr_prior_art': True}",
+      "name": "C18_numeric_crosscheck",
+      "ok": true
+    },
+    {
+      "detail": "checks={'hsmr_doi_in_manuscript': True, 'hsmr_doi_in_lane_sources': True, 'mfcs_doi_in_manuscript': True, 'mfcs_doi_in_lane_sources': True, 'kari_url_in_manuscript': True, 'kari_url_in_lane_sources': True, 'kari_background_unrefereed': True, 'hsmr_prior_art_caveat': True, 'beaunkari_background_only': True, 'response_ids_in_manuscript': True, 'separate_from_round18_manuscript': True, 'excludes_broad_programmes': True, 'no_quantum_sr_claim': True, 'excluded_tokens_only_in_exclusion_context': True}",
+      "name": "C19_bibliography_provenance",
+      "ok": true
+    },
+    {
+      "detail": "verdict ledger and discrepancy register built below",
+      "name": "C20_verdict_and_discrepancy_registers",
+      "ok": true
+    }
+  ],
+  "claim_prefix": "R18CSPA-",
+  "conventions": {
+    "audit_base_commit": "ebd1210",
+    "caps": {
+      "ball_family_h_max": 5,
+      "ball_family_k_max": 12,
+      "ball_unit_n_max": 60,
+      "box_dimension_subset": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          2,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          2,
+          2,
+          2
+        ]
+      ],
+      "classa_W_max": 4,
+      "defect_family_n": [
+        8,
+        16,
+        20
+      ],
+      "duality_all_matrices_n_max": 3,
+      "duality_rule150_exhaustive_n": [
+        5,
+        7
+      ],
+      "gram_flat_n": 4,
+      "hadamard_all_matrices_n_max": 3,
+      "layout_conflict_n": [
+        7,
+        11,
+        13,
+        17
+      ],
+      "memory_rule150_n": [
+        5,
+        7,
+        8,
+        10,
+        11,
+        13
+      ],
+      "order_recurrence_n_max": 44,
+      "partitioned_closure_n": [
+        4,
+        6,
+        8,
+        10
+      ],
+      "profile_W3_sample_size": 2048,
+      "profile_exhaustive_W_max": 2,
+      "rule150_extended_n_max": 120,
+      "rule150_formula_n_max": 60,
+      "symmetric_W_max": 5,
+      "threshold_W_max": 8,
+      "unit_census_n_max": 14,
+      "unit_census_pairs_n_max": 12,
+      "word_metric_n": [
+        5,
+        7,
+        8,
+        10,
+        11,
+        13
+      ]
+    },
+    "exact_arithmetic": "Python int bit masks, GF(2) linear algebra, exact integer Grams, fractions.Fraction; no floats/RNG/clock/third-party/sibling import",
+    "read_only_paths": [
+      "manuscript_cellular_spacetime.md",
+      "notes/cellular_spacetime_paper_extraction.md",
+      "manuscript_round18.md",
+      "claims.tsv",
+      "experiments/round18_ca_*/**",
+      "tests/test_*.py"
+    ],
+    "target_extraction_sha256": "3b20cc6f31fcfc7ba013d6fbbb6faf7158aa399bf23009337ce811da88ceace0",
+    "target_manuscript_sha256": "56ce017e041c061e7f23aa984daf362e346a5c0b56cb1debea3e4358f7bdca19"
+  },
+  "discrepancy_register": {
+    "items": [
+      {
+        "finding": "Promoted Theorem 3.6 (layout-minimized Rule-150 pair: rho_circ/R_tw, Omega_circ, slope, shared-layout gap, uncertainty, R^*(P64)+R^*(Q64)=22<32) has no proof block and no QED in the standalone paper; the coordinate calculus and bounds are asserted with citations only.",
+        "id": "D01",
+        "location": "manuscript_cellular_spacetime.md Theorem 3.6",
+        "remediation": "Add a self-contained *Proof.* block (decimation m with 3m=1 mod n maps the residue-class support to an interval; Lambda lower bound) or relabel as an imported/cited proposition with explicit lane certificate pointers (R18CAG-04/06, R18CI2-03/04).",
+        "severity": "medium"
+      },
+      {
+        "finding": "M1 defines causal area A = sum_s prod_i (2u_{s,i}+1), but Theorem 3.4 and Section 7.1 state A_min(T_f)=rho_min(f)=dep(f). Under the M1 definition a single radius-dep layer gives A = 2dep+1 (in 1D), not dep; the cited lane definition is A(C)=R(C)*tau (R18CA-01/R18CA-05). The higher-dimensional lane uses A=tau*prod_i(2U_i+1), a third variant.",
+        "id": "D02",
+        "location": "manuscript_cellular_spacetime.md Section 2.3 (M1) vs Theorem 3.4 / Section 7.1",
+        "remediation": "Define A(C)=R(C)*tau with R(C)=max_s max_i u_{s,i} in M1 (matching R18CA-01/05), or state Theorem 3.4 with explicit 'causal area as R(C)*tau' and record the d-dimensional box-time variant separately.",
+        "severity": "medium"
+      },
+      {
+        "finding": "Binomial formula q_min(W,theta)=C(W,theta-2)+C(W,theta-1)+C(W,theta) is correct, but the 'In particular' specialisations are off by one: exact q_min(W,1)=W+1, q_min(W,2)=W(W+1)/2+1, q_min(W,W+1)=W+1 (W>=1), q_min(W,0)=1 for the constant rule; the manuscript states q_min(W,0)=q_min(W,W+1)=1 and q_min(W,1)=W(W+1)/2+1, contradicting both the displayed formula (theta=W+1 gives W+1) and committed R18CNL4-05. Also 'q_min(W,theta)=Theta(W^3)' fails for theta=1 or theta=W+1 (both W+1); the committed statement is O(W^3) with strict <2^W for W>=3.",
+        "id": "D03",
+        "location": "manuscript_cellular_spacetime.md Theorem 4.4 (line ~660)",
+        "remediation": "Replace with q_min(W,1)=q_min(W,W+1)=W+1, q_min(W,2)=W(W+1)/2+1, q_min(W,0)=1, and state 'bounded by a cubic polynomial in W; max_theta q_min(W,theta)=Theta(W^3)'.",
+        "severity": "medium"
+      },
+      {
+        "finding": "Proof contains a literal unresolved placeholder: 'using the semidirect product relation P^jS^t=S^{t-j?}'. In fact S and P_n commute (both are polynomials in S), so G_n is abelian Z_n x Z_{d_n} and canonical forms multiply by adding exponents mod d_n and shifts mod n.",
+        "id": "D04",
+        "location": "manuscript_cellular_spacetime.md Section 6.1/Theorem 6.1 proof (line ~975)",
+        "remediation": "Replace the sentence with: 'S and P_n commute (both are polynomials in S), so G_n = Z_n x Z_{d_n} and canonical forms multiply by adding shifts mod n and exponents mod d_n; the defect is the cyclic-shift carry.'",
+        "severity": "low"
+      },
+      {
+        "finding": "Proof says 'B_h D_k(S^d) is the constant-1 sum over residues modulo d, equal to 1 in R_n when gcd(d,n)=1'. The product is the constant-1 sum over the contiguous interval [-(dk+h), dk+h] (the d-blocks tile without gaps); it reduces to 1 for n=dk+r with r in {h,h+1} by pairing residues, not by a residue-mod-d argument. gcd(d,n)=1 is the unit criterion, separate from the inverse identity.",
+        "id": "D05",
+        "location": "manuscript_cellular_spacetime.md Theorem 3.7 closing proof sentence",
+        "remediation": "Rewrite as the interval-sum argument of Theorem 3.1 with block width d=2h+1: B_h*D_k(S^d) = sum_{j=-(dk+h)}^{dk+h} S^j, which equals 1 for r=h (range [-n,n]) and r=h+1 (range [-(n-1),n-1]).",
+        "severity": "low"
+      },
+      {
+        "finding": "Notation 'rho_i(p)=rho_1(q_i)' is a typo: the coordinate radius in coordinate i equals the 1D radius of the factor q_i in R_{n_i}.",
+        "id": "D06",
+        "location": "manuscript_cellular_spacetime.md Theorem 5.2",
+        "remediation": "Write 'rho_i(p)=rho(q_i) (the radius of q_i in R_{n_i})'.",
+        "severity": "low"
+      },
+      {
+        "finding": "States the range-capped nearest-neighbor depths 'are 1 versus ceil(floor((n-1)/2)/R0)' as an equality for Q_n. Only the lower bound D_R0(Q_n) >= ceil(rho(Q_n)/R0) is proved (Theorem 3.4, R18CA-05, R18CI2-10); Q-side exact capped attainment is explicitly open (R18CI2-10/R18CI2-14 O7). The Section 1 table and Theorem 3.4 correctly use '>='.",
+        "id": "D07",
+        "location": "manuscript_cellular_spacetime.md Theorem 7.1 second bullet",
+        "remediation": "Change Theorem 7.1 to '>= ceil(floor((n-1)/2)/R0)' (or 'at least'), keeping the separation conclusion.",
+        "severity": "medium"
+      },
+      {
+        "finding": "(a) Section 5.4 ends with a QED marker but has no theorem statement or *Proof.* header; its scaling/dichotomy/Frobenius claims are unnumbered theorem-level assertions. (b) Section 3.6 (Model K bridge) and Section 6.1 (word metric) likewise assert theorem-level results without numbered theorem/proof blocks (6.1 has embedded 'Proof of the word metric' ending in QED). (c) Section 5.1 calls 192 checks 'Boolean Minkowski-sum checks', whereas committed R18CAHD reports '192 box subadditivity checks, 192 GF(2) box product checks (90 equalities)'.",
+        "id": "D08",
+        "location": "manuscript_cellular_spacetime.md Section 5.4, Sections 3.6/6.1, Section 5.1 certificate sentence",
+        "remediation": "Promote Section 5.4 to Theorem 5.4 with a proof block (or remove its orphan QED and mark the content as cited lane results); number the Model-K and word-metric statements; align the 5.1 certificate wording with the committed lane detail.",
+        "severity": "low"
+      },
+      {
+        "finding": "Uses k_i in 'Omega_min(Q)=N(2 sum_i k_i + d)' for the fixed-layout radius floor((n_i-1)/2), while Section 3.1/3.4/Theorem 3.6 use k=floor((n-1)/3) for the layout-minimized radius and rho_i for the fixed-layout one (Theorem 5.1 notation).",
+        "id": "D09",
+        "location": "manuscript_cellular_spacetime.md Section 5.4",
+        "remediation": "Replace k_i by rho_i (fixed-layout coordinate radius) to match Theorem 5.1, or define k_i explicitly.",
+        "severity": "low"
+      },
+      {
+        "finding": "Repeats committed R18HET9-11 wording '14 confirmed/2 qualified/0 refuted/1 open', which sums to 17 against the committed '16 verdicts' line in the same claim. The '11/11 checks' part matches the committed R18HET9 manifest.",
+        "id": "D10",
+        "location": "manuscript_cellular_spacetime.md Section 8 (R18HET9 summary)",
+        "remediation": "Cite '11/11 checks, 0 refuted, 1 open item' or reconcile the verdict counts in the R18HET9 source claim; documentation only.",
+        "severity": "informational"
+      },
+      {
+        "finding": "Abstract phrasing 'nearest-neighbor depth is Omega(n)' is the R0=1 range-capped depth lower bound only; the paper itself states uncapped depth ties at 1 (honest and later qualified in the table and Section 5.4).",
+        "id": "D11",
+        "location": "manuscript_cellular_spacetime.md Table/Section 1",
+        "remediation": "Optional: say 'range-capped nearest-neighbor depth' in the abstract for maximal precision; no mathematical change.",
+        "severity": "informational"
+      }
+    ],
+    "refuted_or_qualified_manuscript_statements": [
+      "D03 (Theorem 4.4 specialisations)",
+      "D07 (Theorem 7.1 range-capped equality)"
+    ],
+    "required_paper_corrections": [
+      "D01",
+      "D02",
+      "D03",
+      "D07"
+    ],
+    "severity_counts": {
+      "informational": 2,
+      "low": 5,
+      "medium": 4
+    }
+  },
+  "lane": "round18_cellular_spacetime_paper_audit",
+  "manuscript_structure": {
+    "all_proof_blocks_end_qed": true,
+    "embedded_qed_lines": [
+      500,
+      946
+    ],
+    "line_count": 1203,
+    "orphan_qed_lines": [
+      902
+    ],
+    "placeholder_hits": [
+      {
+        "line": 976,
+        "text": "`S^sP^j` and using the semidirect product relation `P^jS^t=S^{t-j?}`,"
+      }
+    ],
+    "proof_block_count": 17,
+    "proof_blocks": [
+      {
+        "ends_qed": true,
+        "first_line": "*Proof.* Expand `P_n D_k(S^3)`. Each factor contributes three exponents",
+        "line": 258,
+        "qed_line": 270
+      },
+      {
+        "ends_qed": true,
+        "first_line": "*Proof.* For a code `C` on `E=A union A^c`, write",
+        "line": 295,
+        "qed_line": 314
+      },
+      {
+        "ends_qed": true,
+        "first_line": "*Proof.* For `T_P=\u2211_x |x,Px>` with normalized state",
+        "line": 329,
+        "qed_line": 338
+      },
+      {
+        "ends_qed": true,
+        "first_line": "*Proof.* By induction on layers, output cell `i` after `s` layers depends only",
+        "line": 386,
+        "qed_line": 394
+      },
+      {
+        "ends_qed": true,
+        "first_line": "*Proof.* A single-leg bit-flip acts on the boundary tensor by a permutation",
+        "line": 403,
+        "qed_line": 408
+      },
+      {
+        "ends_qed": true,
+        "first_line": "*Proof.* Delay monotonicity follows because a machine of delay `d+1` can be",
+        "line": 566,
+        "qed_line": 575
+      },
+      {
+        "ends_qed": true,
+        "first_line": "*Proof.* In the canonical sliding-window Mealy machine for delay `d`, a state",
+        "line": 609,
+        "qed_line": 619
+      },
+      {
+        "ends_qed": true,
+        "first_line": "*Proof.* For a weight-symmetric rule, the residual output depends only on the",
+        "line": 635,
+        "qed_line": 648
+      },
+      {
+        "ends_qed": true,
+        "first_line": "*Proof.* For a threshold rule, every window of weight `<theta` is absorbing",
+        "line": 665,
+        "qed_line": 673
+      },
+      {
+        "ends_qed": true,
+        "first_line": "*Proof.* Rule `f=z_W xor [z_0..z_{W-1}=pattern]` differs from the shift",
+        "line": 686,
+        "qed_line": 693
+      },
+      {
+        "ends_qed": true,
+        "first_line": "*Proof.* Permutivity in the minimal dependency offset makes the state",
+        "line": 724,
+        "qed_line": 734
+      },
+      {
+        "ends_qed": true,
+        "first_line": "*Proof.* Induct on layers: a layer of box `u` maps a dependency set inside",
+        "line": 790,
+        "qed_line": 798
+      },
+      {
+        "ends_qed": true,
+        "first_line": "*Proof.* The tensor-product ring decomposition follows from",
+        "line": 839,
+        "qed_line": 847
+      },
+      {
+        "ends_qed": true,
+        "first_line": "*Proof.* Apply Theorem 3.2 with `E` the `2N` input/output legs of the torus",
+        "line": 872,
+        "qed_line": 878
+      },
+      {
+        "ends_qed": true,
+        "first_line": "*Proof.* The composition law for `D_1` follows by writing canonical forms",
+        "line": 975,
+        "qed_line": 983
+      },
+      {
+        "ends_qed": true,
+        "first_line": "*Proof.* In characteristic 2, `(sum a_i S^i)^{2^a}=sum a_i S^{2^a i}`, so",
+        "line": 996,
+        "qed_line": 1001
+      },
+      {
+        "ends_qed": true,
+        "first_line": "*Proof.* The equality `B(T_{P_n})=B(T_{Q_n})` is Theorem 3.2; the local",
+        "line": 1081,
+        "qed_line": 1087
+      }
+    ],
+    "qed_count": 20,
+    "theorem_like": [
+      {
+        "has_proof_header": true,
+        "id": "3.1",
+        "kind": "Theorem",
+        "line": 240,
+        "qed_in_block": true
+      },
+      {
+        "has_proof_header": true,
+        "id": "3.2",
+        "kind": "Theorem",
+        "line": 278,
+        "qed_in_block": true
+      },
+      {
+        "has_proof_header": true,
+        "id": "3.3",
+        "kind": "Proposition",
+        "line": 316,
+        "qed_in_block": true
+      },
+      {
+        "has_proof_header": true,
+        "id": "3.4",
+        "kind": "Theorem",
+        "line": 349,
+        "qed_in_block": true
+      },
+      {
+        "has_proof_header": true,
+        "id": "3.5",
+        "kind": "Corollary",
+        "line": 396,
+        "qed_in_block": true
+      },
+      {
+        "has_proof_header": false,
+        "id": "3.6",
+        "kind": "Theorem",
+        "line": 423,
+        "qed_in_block": false
+      },
+      {
+        "has_proof_header": false,
+        "id": "3.7",
+        "kind": "Theorem",
+        "line": 472,
+        "qed_in_block": true
+      },
+      {
+        "has_proof_header": true,
+        "id": "4.1",
+        "kind": "Theorem",
+        "line": 549,
+        "qed_in_block": true
+      },
+      {
+        "has_proof_header": true,
+        "id": "4.2",
+        "kind": "Theorem",
+        "line": 585,
+        "qed_in_block": true
+      },
+      {
+        "has_proof_header": true,
+        "id": "4.3",
+        "kind": "Theorem",
+        "line": 621,
+        "qed_in_block": true
+      },
+      {
+        "has_proof_header": true,
+        "id": "4.4",
+        "kind": "Theorem",
+        "line": 650,
+        "qed_in_block": true
+      },
+      {
+        "has_proof_header": true,
+        "id": "4.5",
+        "kind": "Theorem",
+        "line": 675,
+        "qed_in_block": true
+      },
+      {
+        "has_proof_header": true,
+        "id": "4.6",
+        "kind": "Theorem",
+        "line": 695,
+        "qed_in_block": true
+      },
+      {
+        "has_proof_header": true,
+        "id": "5.1",
+        "kind": "Theorem",
+        "line": 751,
+        "qed_in_block": true
+      },
+      {
+        "has_proof_header": true,
+        "id": "5.2",
+        "kind": "Theorem",
+        "line": 807,
+        "qed_in_block": true
+      },
+      {
+        "has_proof_header": true,
+        "id": "5.3",
+        "kind": "Theorem",
+        "line": 851,
+        "qed_in_block": true
+      },
+      {
+        "has_proof_header": true,
+        "id": "6.1",
+        "kind": "Theorem",
+        "line": 950,
+        "qed_in_block": true
+      },
+      {
+        "has_proof_header": true,
+        "id": "6.2",
+        "kind": "Theorem",
+        "line": 985,
+        "qed_in_block": true
+      },
+      {
+        "has_proof_header": true,
+        "id": "7.1",
+        "kind": "Theorem",
+        "line": 1054,
+        "qed_in_block": true
+      }
+    ],
+    "theorem_like_count": 19,
+    "unprotected_theorems": [
+      {
+        "has_proof_header": false,
+        "id": "3.6",
+        "kind": "Theorem",
+        "line": 423,
+        "qed_in_block": false
+      }
+    ]
+  },
+  "numeric_crosscheck": {
+    "missing_tokens": [],
+    "ok": true,
+    "sentence_checks": {
+      "extraction_mentions_deviation_layout": true,
+      "manuscript_flags_hsmr_prior_art": true,
+      "manuscript_flags_kari_unrefereed": true,
+      "manuscript_has_both_scopes": true,
+      "manuscript_states_no_priority_claim": true
+    },
+    "token_rows": [
+      {
+        "in_committed_lane": true,
+        "in_manuscript": true,
+        "lane": "round18_ca_nonlinear4",
+        "token": "65812"
+      },
+      {
+        "in_committed_lane": true,
+        "in_manuscript": true,
+        "lane": "round18_ca_nonlinear4",
+        "token": "65808"
+      },
+      {
+        "in_committed_lane": true,
+        "in_manuscript": true,
+        "lane": "round18_ca_nonlinear4",
+        "token": "492"
+      },
+      {
+        "in_committed_lane": true,
+        "in_manuscript": true,
+        "lane": "round18_ca_spacetime",
+        "token": "1022"
+      },
+      {
+        "in_committed_lane": true,
+        "in_manuscript": true,
+        "lane": "round18_ca_spacetime",
+        "token": "16382"
+      },
+      {
+        "in_committed_lane": true,
+        "in_manuscript": true,
+        "lane": "round18_ca_spacetime",
+        "token": "38"
+      },
+      {
+        "in_committed_lane": true,
+        "in_manuscript": true,
+        "lane": "round18_ca_general",
+        "token": "13824"
+      },
+      {
+        "in_committed_lane": true,
+        "in_manuscript": true,
+        "lane": "round18_ca_general",
+        "token": "186848"
+      },
+      {
+        "in_committed_lane": true,
+        "in_manuscript": false,
+        "lane": "round18_ca_general",
+        "token": "6643"
+      },
+      {
+        "in_committed_lane": true,
+        "in_manuscript": true,
+        "lane": "round18_ca_higherdim",
+        "token": "65534"
+      },
+      {
+        "in_committed_lane": true,
+        "in_manuscript": true,
+        "lane": "round18_ca_higherdim",
+        "token": "820"
+      },
+      {
+        "in_committed_lane": true,
+        "in_manuscript": true,
+        "lane": "round18_ca_higherdim",
+        "token": "160"
+      },
+      {
+        "in_committed_lane": true,
+        "in_manuscript": true,
+        "lane": "round18_ca_higherdim",
+        "token": "148"
+      },
+      {
+        "in_committed_lane": true,
+        "in_manuscript": true,
+        "lane": "round18_ca_higherdim",
+        "token": "9261"
+      },
+      {
+        "in_committed_lane": true,
+        "in_manuscript": true,
+        "lane": "round18_ca_higherdim",
+        "token": "3087"
+      },
+      {
+        "in_committed_lane": true,
+        "in_manuscript": true,
+        "lane": "round18_ca_higherdim",
+        "token": "4657"
+      },
+      {
+        "in_committed_lane": true,
+        "in_manuscript": true,
+        "lane": "round18_ca_higherdim",
+        "token": "399"
+      },
+      {
+        "in_committed_lane": true,
+        "in_manuscript": true,
+        "lane": "round18_ca_higherdim",
+        "token": "228"
+      },
+      {
+        "in_committed_lane": true,
+        "in_manuscript": true,
+        "lane": "round18_ca_process2",
+        "token": "3457"
+      },
+      {
+        "in_committed_lane": true,
+        "in_manuscript": true,
+        "lane": "round18_ca_process2",
+        "token": "1548"
+      },
+      {
+        "in_committed_lane": true,
+        "in_manuscript": true,
+        "lane": "round18_ca_process2",
+        "token": "156"
+      },
+      {
+        "in_committed_lane": true,
+        "in_manuscript": true,
+        "lane": "round18_ca_process2",
+        "token": "236"
+      },
+      {
+        "in_committed_lane": true,
+        "in_manuscript": true,
+        "lane": "round18_ca_process2",
+        "token": "82554"
+      },
+      {
+        "in_committed_lane": true,
+        "in_manuscript": true,
+        "lane": "round18_ca_process2",
+        "token": "217"
+      },
+      {
+        "in_committed_lane": true,
+        "in_manuscript": true,
+        "lane": "round18_ca_process2",
+        "token": "144"
+      },
+      {
+        "in_committed_lane": true,
+        "in_manuscript": true,
+        "lane": "round18_ca_nonlinear",
+        "token": "48"
+      },
+      {
+        "in_committed_lane": true,
+        "in_manuscript": false,
+        "lane": "round18_ca_nonlinear",
+        "token": "360"
+      },
+      {
+        "in_committed_lane": true,
+        "in_manuscript": false,
+        "lane": "round18_ca_nonlinear",
+        "token": "3072"
+      },
+      {
+        "in_committed_lane": true,
+        "in_manuscript": false,
+        "lane": "round18_ca_nonlinear",
+        "token": "24480"
+      },
+      {
+        "in_committed_lane": true,
+        "in_manuscript": true,
+        "lane": "round18_ca_nonlinear3",
+        "token": "20760"
+      },
+      {
+        "in_committed_lane": true,
+        "in_manuscript": true,
+        "lane": "round18_ca_nonlinear3",
+        "token": "484"
+      },
+      {
+        "in_committed_lane": true,
+        "in_manuscript": true,
+        "lane": "round18_ca_nonlinear3",
+        "token": "762"
+      },
+      {
+        "in_committed_lane": true,
+        "in_manuscript": true,
+        "lane": "round18_ca_nonlinear3",
+        "token": "27584"
+      },
+      {
+        "in_committed_lane": true,
+        "in_manuscript": true,
+        "lane": "round18_ca_nonlinear3",
+        "token": "65536"
+      },
+      {
+        "in_committed_lane": true,
+        "in_manuscript": true,
+        "lane": "round18_ca_nonlinear3",
+        "token": "20720"
+      },
+      {
+        "in_committed_lane": false,
+        "in_manuscript": false,
+        "lane": "round18_ca_composition4",
+        "token": "568"
+      }
+    ]
+  },
+  "open_risk_register": [
+    {
+      "id": "R01",
+      "risk": "Bounded exact recomputations certify only declared caps; all-n theorems rely on cited analytic proofs."
+    },
+    {
+      "id": "R02",
+      "risk": "Manuscript defects D01-D07 are proposal-level corrections; they are not fixed here because the manuscript is outside this lane's owned paths."
+    },
+    {
+      "id": "R03",
+      "risk": "The two medium statement defects (D03 threshold specialisations, D07 range-capped equality) should be corrected before treating the standalone paper as publication-ready; they are localised and do not affect the central matched-spectrum separation."
+    },
+    {
+      "id": "R04",
+      "risk": "Bibliography was cross-checked against committed lane source records, not re-fetched from the web in this lane; metadata provenance inherits R18CA/R18CABA/R18HET9 provenance."
+    },
+    {
+      "id": "R05",
+      "risk": "No full suite or Lake rebuild was run; only this lane's tests and tools/verify_manifests.py were run."
+    }
+  ],
+  "owner": "round18-cellular-spacetime-paper-audit",
+  "qualification_register": [
+    {
+      "id": "Q01",
+      "item": "Theorem 3.4/7.1 causal area A",
+      "note": "All inequalities and exact values hold for the cited lane definition A=R*tau; only the manuscript M1 display is inconsistent (D02)."
+    },
+    {
+      "id": "Q02",
+      "item": "Theorem 3.6",
+      "note": "Values rho_circ(Q_n)=floor((n-1)/3), R^*(P_64)+R^*(Q_64)=22<32 etc are confirmed by exact spot checks and committed lanes; standalone proof absent (D01)."
+    },
+    {
+      "id": "Q03",
+      "item": "Theorem 4.4",
+      "note": "Binomial law proved/confirmed; specialisations corrected (D03)."
+    },
+    {
+      "id": "Q04",
+      "item": "Theorem 7.1",
+      "note": "No-go conclusion valid; range-capped Q-side depth is a lower bound (D07)."
+    },
+    {
+      "id": "Q05",
+      "item": "Coverage of independent recomputation",
+      "note": "Not recomputed here: full n=4 256-rule charpoly complete-spectrum 68-class census, 65,536 four-cell distribution, 82,554 process2 canonical cuts, R18CC4 43,080 defect pairs, N=20/80 sampled cut schemes. These are covered by committed lane certificates and prior audits; they are cross-checked as text (C18) and the 256-ECA / 492-symmetric / W<=3 profile sub-cases are recomputed independently here."
+    },
+    {
+      "id": "Q06",
+      "item": "One-sided (4/3)^u orientation asymmetry",
+      "note": "Cross-checked against committed R18CNL3/R18CM3 claims only; not independently recomputed in this lane."
+    }
+  ],
+  "round": 18,
+  "spot_checks": {
+    "C03_rule150": {
+      "failures": [],
+      "n_checked": 38,
+      "n_max": 60,
+      "n_min": 4,
+      "ok": true
+    },
+    "C04_code_duality": {
+      "failures": [],
+      "flat_gram": [
+        {
+          "cuts": 66,
+          "n": 4,
+          "ok": true
+        },
+        {
+          "cuts": 60,
+          "n": 5,
+          "ok": true
+        }
+      ],
+      "matrix_cut_checks_n2_n3": 10500,
+      "ok": true,
+      "rule150_exhaustive": {
+        "5": {
+          "cuts": 1022,
+          "mismatches": 0
+        },
+        "7": {
+          "cuts": 16382,
+          "mismatches": 0
+        }
+      }
+    },
+    "C05_hadamard": {
+      "failures": [],
+      "matrices_checked": 178,
+      "ok": true
+    },
+    "C06_memory": {
+      "eca_delay_monotone_violations": 0,
+      "failures": [],
+      "ok": true,
+      "q5_delay_sequence": [
+        16,
+        32,
+        64
+      ],
+      "rows": [
+        {
+          "expected_q_P": 4,
+          "expected_q_Q": 16,
+          "n": 5,
+          "q_P": 4,
+          "q_Q": 16,
+          "q_Q_log2": 4,
+          "rho_Q": 2
+        },
+        {
+          "expected_q_P": 4,
+          "expected_q_Q": 64,
+          "n": 7,
+          "q_P": 4,
+          "q_Q": 64,
+          "q_Q_log2": 6,
+          "rho_Q": 3
+        },
+        {
+          "expected_q_P": 4,
+          "expected_q_Q": 64,
+          "n": 8,
+          "q_P": 4,
+          "q_Q": 64,
+          "q_Q_log2": 6,
+          "rho_Q": 3
+        },
+        {
+          "expected_q_P": 4,
+          "expected_q_Q": 256,
+          "n": 10,
+          "q_P": 4,
+          "q_Q": 256,
+          "q_Q_log2": 8,
+          "rho_Q": 4
+        },
+        {
+          "expected_q_P": 4,
+          "expected_q_Q": 1024,
+          "n": 11,
+          "q_P": 4,
+          "q_Q": 1024,
+          "q_Q_log2": 10,
+          "rho_Q": 5
+        },
+        {
+          "expected_q_P": 4,
+          "expected_q_Q": 4096,
+          "n": 13,
+          "q_P": 4,
+          "q_Q": 4096,
+          "q_Q_log2": 12,
+          "rho_Q": 6
+        }
+      ]
+    },
+    "C07_eca256": {
+      "distribution": {
+        "1": 6,
+        "2": 22,
+        "3": 88,
+        "4": 140
+      },
+      "distribution_matches": true,
+      "full_dependency_matches": true,
+      "full_dependency_split": {
+        "3": 88,
+        "4": 130
+      },
+      "left_permutive_q4": true,
+      "nonlinear_3state_q3": true,
+      "ok": true,
+      "right_permutive_only_q3": true,
+      "rule1_nor_127_nand_128_and_254_or": {
+        "1": 3,
+        "127": 3,
+        "128": 3,
+        "254": 3
+      },
+      "rule45_150_q4": true
+    },
+    "C08_profile": {
+      "failures": [],
+      "ok": true,
+      "past_window_rules": 16,
+      "rules_checked_W_le_3": 2329
+    },
+    "C09_threshold": {
+      "boundary_values": {
+        "W=6,theta=1": 7,
+        "W=6,theta=7": 7,
+        "W=8,theta=1": 9,
+        "W=8,theta=9": 9,
+        "max_W8": 182
+      },
+      "failures": [],
+      "ok": true,
+      "sample_rows": [
+        {
+          "W": 0,
+          "formula": 1,
+          "q_exact": 1,
+          "theta": 0
+        },
+        {
+          "W": 0,
+          "formula": 1,
+          "q_exact": 1,
+          "theta": 1
+        },
+        {
+          "W": 1,
+          "formula": 1,
+          "q_exact": 1,
+          "theta": 0
+        },
+        {
+          "W": 1,
+          "formula": 2,
+          "q_exact": 2,
+          "theta": 1
+        },
+        {
+          "W": 1,
+          "formula": 2,
+          "q_exact": 2,
+          "theta": 2
+        },
+        {
+          "W": 2,
+          "formula": 1,
+          "q_exact": 1,
+          "theta": 0
+        },
+        {
+          "W": 2,
+          "formula": 3,
+          "q_exact": 3,
+          "theta": 1
+        },
+        {
+          "W": 2,
+          "formula": 4,
+          "q_exact": 4,
+          "theta": 2
+        },
+        {
+          "W": 2,
+          "formula": 3,
+          "q_exact": 3,
+          "theta": 3
+        },
+        {
+          "W": 3,
+          "formula": 1,
+          "q_exact": 1,
+          "theta": 0
+        },
+        {
+          "W": 3,
+          "formula": 4,
+          "q_exact": 4,
+          "theta": 1
+        },
+        {
+          "W": 3,
+          "formula": 7,
+          "q_exact": 7,
+          "theta": 2
+        },
+        {
+          "W": 3,
+          "formula": 4,
+          "q_exact": 4,
+          "theta": 4
+        },
+        {
+          "W": 4,
+          "formula": 1,
+          "q_exact": 1,
+          "theta": 0
+        },
+        {
+          "W": 4,
+          "formula": 5,
+          "q_exact": 5,
+          "theta": 1
+        },
+        {
+          "W": 4,
+          "formula": 11,
+          "q_exact": 11,
+          "theta": 2
+        },
+        {
+          "W": 4,
+          "formula": 5,
+          "q_exact": 5,
+          "theta": 5
+        },
+        {
+          "W": 5,
+          "formula": 1,
+          "q_exact": 1,
+          "theta": 0
+        },
+        {
+          "W": 5,
+          "formula": 6,
+          "q_exact": 6,
+          "theta": 1
+        },
+        {
+          "W": 5,
+          "formula": 16,
+          "q_exact": 16,
+          "theta": 2
+        },
+        {
+          "W": 5,
+          "formula": 6,
+          "q_exact": 6,
+          "theta": 6
+        },
+        {
+          "W": 6,
+          "formula": 1,
+          "q_exact": 1,
+          "theta": 0
+        },
+        {
+          "W": 6,
+          "formula": 7,
+          "q_exact": 7,
+          "theta": 1
+        },
+        {
+          "W": 6,
+          "formula": 22,
+          "q_exact": 22,
+          "theta": 2
+        }
+      ],
+      "specialisation_rows": [
+        {
+          "W": 1,
+          "q_theta1": 2,
+          "q_theta1_manuscript": 2,
+          "q_theta2": 2,
+          "q_theta2_committed": 2,
+          "q_thetaW1": 2,
+          "q_thetaW1_manuscript": 1
+        },
+        {
+          "W": 2,
+          "q_theta1": 3,
+          "q_theta1_manuscript": 4,
+          "q_theta2": 4,
+          "q_theta2_committed": 4,
+          "q_thetaW1": 3,
+          "q_thetaW1_manuscript": 1
+        },
+        {
+          "W": 3,
+          "q_theta1": 4,
+          "q_theta1_manuscript": 7,
+          "q_theta2": 7,
+          "q_theta2_committed": 7,
+          "q_thetaW1": 4,
+          "q_thetaW1_manuscript": 1
+        },
+        {
+          "W": 4,
+          "q_theta1": 5,
+          "q_theta1_manuscript": 11,
+          "q_theta2": 11,
+          "q_theta2_committed": 11,
+          "q_thetaW1": 5,
+          "q_thetaW1_manuscript": 1
+        }
+      ],
+      "strict_below_2W_Wge3": true
+    },
+    "C10_symmetric": {
+      "failures": [],
+      "ok": true,
+      "table": [
+        {
+          "W": 1,
+          "attain": 6,
+          "criterion_ok": true,
+          "expected_2F": 6,
+          "expected_nonperm": 4,
+          "nonconstant_rules": 6,
+          "nonpermutive_attain": 4
+        },
+        {
+          "W": 2,
+          "attain": 10,
+          "criterion_ok": true,
+          "expected_2F": 10,
+          "expected_nonperm": 8,
+          "nonconstant_rules": 14,
+          "nonpermutive_attain": 8
+        },
+        {
+          "W": 3,
+          "attain": 16,
+          "criterion_ok": true,
+          "expected_2F": 16,
+          "expected_nonperm": 14,
+          "nonconstant_rules": 30,
+          "nonpermutive_attain": 14
+        },
+        {
+          "W": 4,
+          "attain": 26,
+          "criterion_ok": true,
+          "expected_2F": 26,
+          "expected_nonperm": 24,
+          "nonconstant_rules": 62,
+          "nonpermutive_attain": 24
+        },
+        {
+          "W": 5,
+          "attain": 42,
+          "criterion_ok": true,
+          "expected_2F": 42,
+          "expected_nonperm": 40,
+          "nonconstant_rules": 126,
+          "nonpermutive_attain": 40
+        },
+        {
+          "W": 6,
+          "attain": 68,
+          "criterion_ok": true,
+          "expected_2F": 68,
+          "expected_nonperm": 66,
+          "nonconstant_rules": 254,
+          "nonpermutive_attain": 66
+        }
+      ],
+      "total_rules_W1_6": 492
+    },
+    "C11_classA": {
+      "and_shift_powers": [
+        {
+          "W": 1,
+          "q1": 2,
+          "q2": 4,
+          "q3": 8
+        },
+        {
+          "W": 2,
+          "q1": 3,
+          "q2": 7,
+          "q3": 15
+        }
+      ],
+      "failures": [],
+      "ok": true,
+      "partial_subcube_W4": {
+        "1": 16,
+        "2": 9,
+        "3": 6,
+        "4": 5
+      },
+      "single_point_rules_checked": 30
+    },
+    "C12_word_metric": {
+      "failures": [],
+      "ok": true,
+      "rows": [
+        {
+          "d_n": 3,
+          "defect_formula_failures": 0,
+          "expected_max_defect": 7,
+          "group_size": 15,
+          "max_additive_defect": 7,
+          "metric_failures": 0,
+          "n": 5
+        },
+        {
+          "d_n": 7,
+          "defect_formula_failures": 0,
+          "expected_max_defect": 13,
+          "group_size": 49,
+          "max_additive_defect": 13,
+          "metric_failures": 0,
+          "n": 7
+        },
+        {
+          "d_n": 4,
+          "defect_formula_failures": 0,
+          "expected_max_defect": 12,
+          "group_size": 32,
+          "max_additive_defect": 12,
+          "metric_failures": 0,
+          "n": 8
+        },
+        {
+          "d_n": 6,
+          "defect_formula_failures": 0,
+          "expected_max_defect": 16,
+          "group_size": 60,
+          "max_additive_defect": 16,
+          "metric_failures": 0,
+          "n": 10
+        },
+        {
+          "d_n": 31,
+          "defect_formula_failures": 0,
+          "expected_max_defect": 41,
+          "group_size": 341,
+          "max_additive_defect": 0,
+          "metric_failures": 0,
+          "n": 11
+        },
+        {
+          "d_n": 21,
+          "defect_formula_failures": 0,
+          "expected_max_defect": 33,
+          "group_size": 273,
+          "max_additive_defect": 0,
+          "metric_failures": 0,
+          "n": 13
+        }
+      ]
+    },
+    "C13_order": {
+      "failures": [],
+      "ok": true,
+      "rows": [
+        {
+          "expected": 1,
+          "n": 2,
+          "order": 1
+        },
+        {
+          "expected": 2,
+          "n": 4,
+          "order": 2
+        },
+        {
+          "expected": 4,
+          "n": 8,
+          "order": 4
+        },
+        {
+          "expected": 8,
+          "n": 16,
+          "order": 8
+        },
+        {
+          "A": 1,
+          "expected": 6,
+          "m": 5,
+          "n": 10,
+          "order": 6
+        },
+        {
+          "A": 2,
+          "expected": 12,
+          "m": 5,
+          "n": 20,
+          "order": 12
+        },
+        {
+          "A": 1,
+          "expected": 14,
+          "m": 7,
+          "n": 14,
+          "order": 14
+        },
+        {
+          "A": 2,
+          "expected": 28,
+          "m": 7,
+          "n": 28,
+          "order": 28
+        },
+        {
+          "A": 1,
+          "expected": 62,
+          "m": 11,
+          "n": 22,
+          "order": 62
+        },
+        {
+          "A": 2,
+          "expected": 124,
+          "m": 11,
+          "n": 44,
+          "order": 124
+        },
+        {
+          "A": 1,
+          "expected": 42,
+          "m": 13,
+          "n": 26,
+          "order": 42
+        }
+      ]
+    },
+    "C14_ball_family": {
+      "failures": [],
+      "family_rows": 120,
+      "ok": true,
+      "unit_criterion_rows": 177
+    },
+    "C15_higherdim": {
+      "box_rows": [
+        {
+          "N": 64,
+          "Omega_axis": 576,
+          "Omega_box": 1728,
+          "Omega_min_formula": 576,
+          "box_gt_axis": true,
+          "inequality_ok": true,
+          "rho": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "N": 144,
+          "Omega_axis": 1872,
+          "Omega_box": 10800,
+          "Omega_min_formula": 1872,
+          "box_gt_axis": true,
+          "inequality_ok": true,
+          "rho": [
+            2,
+            1,
+            2
+          ]
+        },
+        {
+          "N": 192,
+          "Omega_axis": 2880,
+          "Omega_box": 20160,
+          "Omega_min_formula": 2880,
+          "box_gt_axis": true,
+          "inequality_ok": true,
+          "rho": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "N": 216,
+          "Omega_axis": 3240,
+          "Omega_box": 27000,
+          "Omega_min_formula": 3240,
+          "box_gt_axis": true,
+          "inequality_ok": true,
+          "rho": [
+            2,
+            2,
+            2
+          ]
+        }
+      ],
+      "failures": [],
+      "ok": true,
+      "ring_222_involutions_failures": 0,
+      "ring_222_units": 128
+    },
+    "C15_units": {
+      "distinct_pairs_n2_12": 1548,
+      "distinct_pairs_n2_14": 6643,
+      "ok": true,
+      "self_inverse_n2_12": 361,
+      "self_inverse_n2_14": 538,
+      "units_by_n": {
+        "10": {
+          "tau_fixed": 40,
+          "units": 480
+        },
+        "11": {
+          "tau_fixed": 33,
+          "units": 1023
+        },
+        "12": {
+          "tau_fixed": 192,
+          "units": 1536
+        },
+        "13": {
+          "tau_fixed": 65,
+          "units": 4095
+        },
+        "14": {
+          "tau_fixed": 112,
+          "units": 6272
+        },
+        "2": {
+          "tau_fixed": 2,
+          "units": 2
+        },
+        "3": {
+          "tau_fixed": 3,
+          "units": 3
+        },
+        "4": {
+          "tau_fixed": 8,
+          "units": 8
+        },
+        "5": {
+          "tau_fixed": 5,
+          "units": 15
+        },
+        "6": {
+          "tau_fixed": 12,
+          "units": 24
+        },
+        "7": {
+          "tau_fixed": 7,
+          "units": 49
+        },
+        "8": {
+          "tau_fixed": 32,
+          "units": 128
+        },
+        "9": {
+          "tau_fixed": 27,
+          "units": 189
+        }
+      },
+      "units_n2_12": 3457,
+      "units_total_n2_14": 13824
+    },
+    "C16_partitioned": {
+      "failures": [],
+      "ok": true,
+      "rows": [
+        {
+          "closure_size": 48,
+          "generators": 11,
+          "n": 4
+        },
+        {
+          "closure_size": 360,
+          "generators": 11,
+          "n": 6
+        },
+        {
+          "P_in_closure": false,
+          "Q_in_closure": false,
+          "closure_size": 3072,
+          "generators": 11,
+          "n": 8
+        },
+        {
+          "P_in_closure": false,
+          "Q_in_closure": false,
+          "closure_size": 24480,
+          "generators": 11,
+          "n": 10
+        }
+      ]
+    },
+    "C17_defect_family": {
+      "failures": [],
+      "ok": true,
+      "rows": [
+        {
+          "R_p": 1,
+          "R_pq": 3,
+          "R_q": 1,
+          "defect": 1,
+          "expected_R_pq": 3,
+          "expected_defect": 1,
+          "n": 8,
+          "weight_pq": 7
+        },
+        {
+          "R_p": 1,
+          "R_pq": 5,
+          "R_q": 1,
+          "defect": 3,
+          "expected_R_pq": 5,
+          "expected_defect": 3,
+          "n": 16,
+          "weight_pq": 7
+        },
+        {
+          "R_p": 1,
+          "R_pq": 7,
+          "R_q": 1,
+          "defect": 5,
+          "expected_R_pq": 7,
+          "expected_defect": 5,
+          "n": 20,
+          "weight_pq": 7
+        }
+      ]
+    },
+    "C17_layout_conflict": {
+      "failures": [],
+      "ok": true,
+      "rows": [
+        {
+          "R_circ": 2,
+          "R_tw": 1,
+          "circ_rho_argmins": [
+            2,
+            5
+          ],
+          "disjoint": true,
+          "expected_R_circ": 2,
+          "n": 7,
+          "twist_argmins": [
+            1,
+            6
+          ],
+          "weight_p": 3
+        },
+        {
+          "R_circ": 3,
+          "R_tw": 1,
+          "circ_rho_argmins": [
+            2,
+            5,
+            6,
+            9
+          ],
+          "disjoint": true,
+          "expected_R_circ": 3,
+          "n": 11,
+          "twist_argmins": [
+            1,
+            10
+          ],
+          "weight_p": 3
+        },
+        {
+          "R_circ": 3,
+          "R_tw": 1,
+          "circ_rho_argmins": [
+            6,
+            7
+          ],
+          "disjoint": true,
+          "expected_R_circ": 3,
+          "n": 13,
+          "twist_argmins": [
+            1,
+            12
+          ],
+          "weight_p": 3
+        },
+        {
+          "R_circ": 3,
+          "R_tw": 1,
+          "circ_rho_argmins": [
+            8,
+            9
+          ],
+          "disjoint": true,
+          "expected_R_circ": 3,
+          "n": 17,
+          "twist_argmins": [
+            1,
+            16
+          ],
+          "weight_p": 3
+        }
+      ]
+    }
+  },
+  "summary": {
+    "all_checks_passed": true,
+    "check_count": 20,
+    "checks_passed": 20,
+    "failed_checks": []
+  },
+  "verdict_ledger": {
+    "counts": {
+      "confirmed": 17,
+      "qualified": 8,
+      "refuted": 1
+    },
+    "items": [
+      {
+        "evidence": "exact recomputation n=4..60 (38 n) plus ring_inverse cross-check; 0 failures",
+        "id": "V01",
+        "status": "confirmed",
+        "target": "Theorem 3.1 Rule-150 inverse formula/support/radius/distinctness"
+      },
+      {
+        "evidence": "all invertible n=2,3 matrices on all cuts, n=5/7 exhaustive Rule-150 cuts, flat Gram n=4/5",
+        "id": "V02",
+        "status": "confirmed",
+        "target": "Theorem 3.2 complete labeled spectra/code duality/flat Gram"
+      },
+      {
+        "evidence": "exact integer H^{tensor 2n} T_P = 2^n T_{(P^T)^{-1}} for n=1,2,3 all + n=4 spot",
+        "id": "V03",
+        "status": "confirmed",
+        "target": "Proposition 3.3 product local Hadamard identity"
+      },
+      {
+        "evidence": "inequalities and exact values confirmed; causal-area symbol A conflicts with M1 definition (D02)",
+        "id": "V04",
+        "status": "qualified",
+        "target": "Theorem 3.4 dependency-radius determination"
+      },
+      {
+        "evidence": "standard local-unitary Gram conjugation; matches committed R18CAN-03",
+        "id": "V05",
+        "status": "confirmed",
+        "target": "Corollary 3.5 local bit-flip/Klein orbit no-go"
+      },
+      {
+        "evidence": "stated rho_circ/R_tw values confirmed by spot checks and cited lanes; no proof block/QED in standalone (D01)",
+        "id": "V06",
+        "status": "qualified",
+        "target": "Theorem 3.6 layout-minimized Rule-150 pair"
+      },
+      {
+        "evidence": "156 family rows + 236 unit-criterion rows confirmed; proof sketch last sentence imprecise (D05)",
+        "id": "V07",
+        "status": "qualified",
+        "target": "Theorem 3.7 generalized ball family B_h"
+      },
+      {
+        "evidence": "values match committed R18CAB/R18CA lanes; unnumbered theorem-level prose without proof block",
+        "id": "V08",
+        "status": "qualified",
+        "target": "Section 3.6 Model K dependence bridge"
+      },
+      {
+        "evidence": "exact Mealy q_min for n=5,7,8,10,11,13 and 256 ECA; delay monotonicity 0 violations",
+        "id": "V09",
+        "status": "confirmed",
+        "target": "Theorem 4.1 streaming-transducer Myhill-Nerode law"
+      },
+      {
+        "evidence": "profile=Mealy on all 65,812 rules W<=3 (cap) and all 16 past-window rules; 0 mismatches",
+        "id": "V10",
+        "status": "confirmed",
+        "target": "Theorem 4.2 all-width suffix-profile theorem"
+      },
+      {
+        "evidence": "all 492 non-constant symmetric rules W<=6; counts 6,10,16,26,42,68 = 2F_{W+3}; criterion 0 violations",
+        "id": "V11",
+        "status": "confirmed",
+        "target": "Theorem 4.3 symmetric/Fibonacci attainment"
+      },
+      {
+        "evidence": "binomial formula confirmed W<=8 all theta; manuscript 'In particular' specialisations are wrong (q(W,1)=W+1 not W(W+1)/2+1; q(W,W+1)=W+1 not 1 for W>=1) and 'Theta(W^3)' overstates boundary theta (D03)",
+        "id": "V12",
+        "status": "refuted",
+        "target": "Theorem 4.4 threshold binomial law and specialisations"
+      },
+      {
+        "evidence": "all 30 single-point rules W<=4 q=W+1; partial subcube W=4 = 16,9,6,5; AND-shift powers W<=2 match",
+        "id": "V13",
+        "status": "confirmed",
+        "target": "Theorem 4.5 class-A single-point W+1 law"
+      },
+      {
+        "evidence": "four-cell distribution matches committed exhaustive class and 256-ECA sub-window; left-permutive laws cross-checked against committed R18CNL3/R18CM3 (one-sided (4/3)^u family not independently recomputed here)",
+        "id": "V14",
+        "status": "confirmed",
+        "target": "Theorem 4.6 left-permutive composition/one-sided/four-cell distribution"
+      },
+      {
+        "evidence": "product-mask Omega_min formula, box>axis inequality and (7,7,7) 9261>3087 reproduced exactly",
+        "id": "V15",
+        "status": "confirmed",
+        "target": "Theorem 5.1 d-dimensional dependency-cone bridge and axis factorization"
+      },
+      {
+        "evidence": "committed counts 168/192/48, 399/3/228 cross-checked; notation 'rho_i(p)=rho_1(q_i)' is a typo (D06)",
+        "id": "V16",
+        "status": "qualified",
+        "target": "Theorem 5.2 transfer algebra, layouts and Vol_aut"
+      },
+      {
+        "evidence": "dimension-independent proof from Theorem 3.2; 128 units on Z_2^3 all involutions verified; committed N=8/20/80 certificates present",
+        "id": "V17",
+        "status": "confirmed",
+        "target": "Theorem 5.3 matched spectra in arbitrary dimension"
+      },
+      {
+        "evidence": "ratios arithmetically correct; orphan QED with no theorem/proof header and unnumbered claims (D08); k_i notation clash (D09)",
+        "id": "V18",
+        "status": "qualified",
+        "target": "Section 5.4 scaling, repeated execution and honest limits"
+      },
+      {
+        "evidence": "D_1 formula, d_n, tau gaps and composition defect verified by exact BFS n=5,7,8,10,11; proof placeholder 'P^jS^t=S^{t-j?}' must be fixed (D04)",
+        "id": "V19",
+        "status": "qualified",
+        "target": "Section 6.1 radius-one word metric and duality word gap"
+      },
+      {
+        "evidence": "linear defect family n=8,16,20 and layout conflicts n=7,11,13,17 reproduced exactly; committed n<=100 certificates cited",
+        "id": "V20",
+        "status": "confirmed",
+        "target": "Theorem 6.1 composition defects and disjoint layouts"
+      },
+      {
+        "evidence": "Frobenius identity p^{2^a}=sigma_{2^a}(p) standard; committed certificates cited",
+        "id": "V21",
+        "status": "confirmed",
+        "target": "Theorem 6.2 repeated execution and Frobenius"
+      },
+      {
+        "evidence": "no-go logic valid; range-capped depth equality for Q_n stated without '>=' (only lower bound proved) (D07)",
+        "id": "V22",
+        "status": "qualified",
+        "target": "Theorem 7.1 boundary-spectrum no-go"
+      },
+      {
+        "evidence": "stated as open; known answers scoped; no unsupported completeness claim",
+        "id": "V23",
+        "status": "confirmed",
+        "target": "Section 7.3 open characterization problem"
+      },
+      {
+        "evidence": "HSMR2019 prior-art caveat, KARI2024 unrefereed flag, BEAURKARI2020 background, response ids and DOIs match committed lanes; 11/11 R18HET9 check count verified (D10 arithmetic note)",
+        "id": "V24",
+        "status": "confirmed",
+        "target": "Section 8/9 bibliography, provenance and novelty caveats"
+      },
+      {
+        "evidence": "explicit exclusion statements; excluded-programme tokens appear only in exclusion contexts",
+        "id": "V25",
+        "status": "confirmed",
+        "target": "Standalone separation from manuscript_round18.md and non-CA programmes"
+      },
+      {
+        "evidence": "all sampled manuscript numeric tokens present in cited committed lane artifacts (C18); D03/D07 are statement-level defects, not table transcription errors",
+        "id": "V26",
+        "status": "confirmed",
+        "target": "Numeric statements/tables vs committed lanes"
+      }
+    ]
+  }
+}

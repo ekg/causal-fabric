@@ -1,0 +1,2672 @@
+{
+  "checks": {
+    "definitions_and_caps": {
+      "caps": {
+        "alternating_invariant_basis_change": "single invertible 4x4 integer change of basis (det 1 and det 2)",
+        "amitsur_levitzki_s4_scan": "all 81 coefficient tuples in {-1,0,1}^4 on the Mat_2 slice space",
+        "blowup_d_max": 2,
+        "coordinate_matroid": "Mat_2 only (4 coordinate ground elements, 16 subsets)",
+        "determinant_polynomial": "square matrices size <= 4 with basis dim <= 4 (Leibniz 24 terms)",
+        "deterministic_coefficient_patterns": "<= 28 per space (unit, all-ones, alternating, integer scrambles)",
+        "gf3_rank_distribution": "GF(3), spaces dim <= 3, at most 27 elements",
+        "gram_charpoly_size_max": 16,
+        "group_order8_cocycle_scan": "5 groups of order 8, d^3 = 512 triples each",
+        "invertible_filter_examples": 4,
+        "max_local_dimension": 8,
+        "max_matrix_size": 8,
+        "max_slice_space_dim": 16,
+        "note": "bounded exact computations certify finite facts only; no bounded scan is promoted to an unbounded or asymptotic theorem",
+        "stab_linear_system_unknowns_max": 192,
+        "stab_m0_unknowns": 176,
+        "tensor_catalogue_max_count": 30
+      },
+      "check_ok": true,
+      "definitions": {
+        "alternating_invariant": "S_k(W) = s_k(B_1,...,B_k) for a k-dimensional matrix space (standard polynomial s_k); basis change multiplies S_k by det(change)",
+        "coordinate_matroid": "matroid on coordinate ground set [m]x[n] with rank r(S) = dim span{ M -> M_{ij} : (i,j) in S } restricted to W",
+        "dual_slice_space": "W^perp = {Y in Mat_{d_row x d_col}(Q) : tr(M^T Y) = 0 for all M in W}",
+        "full_rank_singleton_rigidity": "if S=T with singleton flattening ranks equal to local dimension then every local map is invertible (proved in notes Section 2)",
+        "matched_profile": "identical exact Gram characteristic polynomials / ranks / flatness / traces on every labelled cut; concise and balanced flags equal",
+        "maxrank": "max{rank M : M in W} (Derksen-Makam Definition 1.3 commutative rank)",
+        "minrank": "min{rank M : 0 != M in W}",
+        "ncrank": "non-commutative rank, max_d rk(W{d})/d, characterised by c-shrunk subspaces (Derksen-Makam Definition 1.9; Fortin-Reutenauer formula as quoted there)",
+        "slice_determinant": "D_W(lambda) = det(sum_i lambda_i B_i) for a basis B_i of a square slice space; defined up to nonzero scalar under basis change and multiplied by det(P) det(Q) under W -> P W Q^T",
+        "slice_space": "W(T) = Q-span of slice matrices; dim W equals flattening rank across {row,col}|fixed",
+        "slicing_scheme": "(row, col, fixed) partition of legs; slice matrices M_f in Mat_{d_row x d_col}(Q)",
+        "stab_dim": "dim{ (X,Y) in Mat_m(Q) x Mat_n(Q) : X M + M Y^T in W for all M in W }; infinitesimal left-right stabiliser Lie algebra",
+        "tensor": "(dims, supp) with finite exact rational support; nonzero global scaling irrelevant"
+      },
+      "fields": {
+        "cited_spectral_statements": "C in cited CVZ18 axioms",
+        "exact_certificates": "Q (int / Fraction)",
+        "finite_rank_loci": "GF(3) labelled finite evidence only (never used for rational rank or nc-rank)"
+      },
+      "no_floating_point": true,
+      "no_randomness": true,
+      "no_sibling_imports": true
+    },
+    "determinant_and_amitsur_levitzki": {
+      "alternating_invariant_S4": {
+        "T_trivial_after_Jordan_left_filter_rank": 2,
+        "T_trivial_after_Jordan_left_filter_zero": false,
+        "T_trivial_identity_basis_zero": true,
+        "alt_C_zero": true,
+        "basis_change_B_det": "2",
+        "basis_change_C_det": "1",
+        "basis_change_covariance_exact": true,
+        "left_right_invariance_refuted": true
+      },
+      "amitsur_levitzki": {
+        "Mat_2_s2_nonzero_witness": true,
+        "Mat_2_s4_scan_tuples": 81,
+        "Mat_2_s4_vanishes_on_declared_cap": true,
+        "Mat_2_s4_zero_tuples": 81,
+        "Mat_4_s4_witness_diagonal": [
+          "1",
+          "-1",
+          "1",
+          "-1"
+        ],
+        "Mat_4_s4_witness_matrix": [
+          [
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "-1",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "-1"
+          ]
+        ],
+        "Mat_4_s4_witness_nonzero": true,
+        "cited_theorem": "Amitsur-Levitzki: M_n satisfies s_{2n} and no lower-degree polynomial identity (AL50)"
+      },
+      "check_ok": true,
+      "slice_determinant": {
+        "Delta4": {
+          "equals_lambda0_lambda1_lambda2_lambda3": true,
+          "factor_pattern": "{1,1,1,1}",
+          "squarefree_over_C": true
+        },
+        "T_pauli": {
+          "equals_minus_q_squared": true,
+          "explicit_projective_rep_ok": true,
+          "factor_pattern": "{2,2} with multiplicity 2",
+          "monomial_count": 10,
+          "perfect_square_up_to_nonzero_scalar": true,
+          "q_has_cross_terms": false,
+          "q_irreducible_over_C_certificate": true,
+          "q_symmetric_rank": 4,
+          "q_terms": {
+            "(0, 0, 0, 2)": "1",
+            "(0, 0, 2, 0)": "-1",
+            "(0, 2, 0, 0)": "-1",
+            "(2, 0, 0, 0)": "1"
+          },
+          "squarefree_over_C": false
+        },
+        "T_trivial": {
+          "equals_product_of_four_linear_forms": true,
+          "factor_pattern": "{1,1,1,1}",
+          "factors_pairwise_distinct": true,
+          "linear_factor_coefficients": [
+            [
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              -1,
+              1,
+              -1
+            ],
+            [
+              1,
+              1,
+              -1,
+              -1
+            ],
+            [
+              1,
+              -1,
+              -1,
+              1
+            ]
+          ],
+          "monomial_count": 11,
+          "squarefree_over_C": true
+        },
+        "covariance_under_P_Q": {
+          "P_det": "1",
+          "Q_det": "2",
+          "exact_polynomial_equality": true,
+          "expected_scalar": "2"
+        }
+      }
+    },
+    "dual_axiom_audit": {
+      "additivity_witness": {
+        "W_row_plus_W_col_block": {
+          "dim_W_perp": 12,
+          "maxrank_W_perp": 4
+        },
+        "dim_W_perp_additive": false,
+        "maxrank_W_perp_additive": false
+      },
+      "check_ok": true,
+      "monotonicity_witness": {
+        "OA_plus_dim_W_perp": 0,
+        "OA_plus_maxrank_W_perp": 0,
+        "S_abs_dim_W_perp": 15,
+        "S_abs_maxrank_W_perp": 4,
+        "dim_W_perp_monotone": false,
+        "maxrank_W_perp_monotone": false,
+        "restriction": "S_abs = (E00 x E00 x I x I) OA_plus = |0000>",
+        "restriction_recomputed_exactly": true
+      },
+      "multiplicativity_witness": {
+        "W_col": {
+          "dim_W_perp": 2,
+          "maxrank_W_perp": 1
+        },
+        "W_product": {
+          "dim_W_perp": 12,
+          "maxrank_W_perp": 4
+        },
+        "W_row": {
+          "dim_W_perp": 2,
+          "maxrank_W_perp": 1
+        },
+        "dim_W_perp_multiplicative": false,
+        "maxrank_W_perp_multiplicative": false
+      },
+      "normalization_on_unit_tensors": [
+        {
+          "dim_W_perp": 15,
+          "maxrank_W_perp": 4,
+          "r": 1
+        },
+        {
+          "dim_W_perp": 14,
+          "maxrank_W_perp": 4,
+          "r": 2
+        },
+        {
+          "dim_W_perp": 13,
+          "maxrank_W_perp": 4,
+          "r": 3
+        },
+        {
+          "dim_W_perp": 12,
+          "maxrank_W_perp": 4,
+          "r": 4
+        }
+      ],
+      "normalized_dim_W_perp": false,
+      "normalized_maxrank_W_perp": false
+    },
+    "group_order8_records": {
+      "blind_negatives": [
+        {
+          "note": "committed sibling text records LU equivalence; not recomputed here",
+          "pair": "D4_triv/Q8_triv",
+          "stab_dim_1": 19,
+          "stab_dim_2": 19
+        },
+        {
+          "note": "unseparated by stab_dim; no equivalence claimed",
+          "pair": "Z2Z4_nontriv/D4_nontriv",
+          "stab_dim_1": 22,
+          "stab_dim_2": 22
+        }
+      ],
+      "check_ok": true,
+      "cocycle_group_report": {
+        "D4_nontriv": {
+          "associativity_violations": 0,
+          "cocycle_identity_violations": 0,
+          "cocycle_normalisation_violations": 0,
+          "cocycle_unit_modulus_violations": 0,
+          "identity": 0,
+          "inverse_violations": 0,
+          "order": 8
+        },
+        "D4_triv": {
+          "associativity_violations": 0,
+          "cocycle_identity_violations": 0,
+          "cocycle_normalisation_violations": 0,
+          "cocycle_unit_modulus_violations": 0,
+          "identity": 0,
+          "inverse_violations": 0,
+          "order": 8
+        },
+        "Q8_triv": {
+          "associativity_violations": 0,
+          "cocycle_identity_violations": 0,
+          "cocycle_normalisation_violations": 0,
+          "cocycle_unit_modulus_violations": 0,
+          "identity": 0,
+          "inverse_violations": 0,
+          "order": 8
+        },
+        "Z2Z4_nontriv": {
+          "associativity_violations": 0,
+          "cocycle_identity_violations": 0,
+          "cocycle_normalisation_violations": 0,
+          "cocycle_unit_modulus_violations": 0,
+          "identity": 0,
+          "inverse_violations": 0,
+          "order": 8
+        },
+        "Z2Z4_triv": {
+          "associativity_violations": 0,
+          "cocycle_identity_violations": 0,
+          "cocycle_normalisation_violations": 0,
+          "cocycle_unit_modulus_violations": 0,
+          "identity": 0,
+          "inverse_violations": 0,
+          "order": 8
+        }
+      },
+      "expected_stab_by_group": {
+        "D4_nontriv": 22,
+        "D4_triv": 19,
+        "Q8_triv": 19,
+        "Z2Z4_nontriv": 22,
+        "Z2Z4_triv": 16
+      },
+      "profile_caveat": "for these auxiliary order-8 records only the 3-party canonical pair ranks [8,8,8] and exact group/cocycle tables are re-certified in-lane; complete matched-profile certification is not claimed for order-8 records here",
+      "records": [
+        {
+          "dim_W": 8,
+          "matrix_size": [
+            8,
+            8
+          ],
+          "record": "T_Z2Z4_triv",
+          "stab_dim": 16
+        },
+        {
+          "canonical_pair_ranks": [
+            8,
+            8,
+            8
+          ],
+          "dim_W": 8,
+          "matrix_size": [
+            8,
+            8
+          ],
+          "record": "A_Z2Z4_triv",
+          "stab_dim": 16
+        },
+        {
+          "dim_W": 8,
+          "matrix_size": [
+            8,
+            8
+          ],
+          "record": "T_Z2Z4_nontriv",
+          "stab_dim": 22
+        },
+        {
+          "canonical_pair_ranks": [
+            8,
+            8,
+            8
+          ],
+          "dim_W": 8,
+          "matrix_size": [
+            8,
+            8
+          ],
+          "record": "A_Z2Z4_nontriv",
+          "stab_dim": 22
+        },
+        {
+          "dim_W": 8,
+          "matrix_size": [
+            8,
+            8
+          ],
+          "record": "T_D4_triv",
+          "stab_dim": 19
+        },
+        {
+          "canonical_pair_ranks": [
+            8,
+            8,
+            8
+          ],
+          "dim_W": 8,
+          "matrix_size": [
+            8,
+            8
+          ],
+          "record": "A_D4_triv",
+          "stab_dim": 19
+        },
+        {
+          "dim_W": 8,
+          "matrix_size": [
+            8,
+            8
+          ],
+          "record": "T_D4_nontriv",
+          "stab_dim": 22
+        },
+        {
+          "canonical_pair_ranks": [
+            8,
+            8,
+            8
+          ],
+          "dim_W": 8,
+          "matrix_size": [
+            8,
+            8
+          ],
+          "record": "A_D4_nontriv",
+          "stab_dim": 22
+        },
+        {
+          "dim_W": 8,
+          "matrix_size": [
+            8,
+            8
+          ],
+          "record": "T_Q8_triv",
+          "stab_dim": 19
+        },
+        {
+          "canonical_pair_ranks": [
+            8,
+            8,
+            8
+          ],
+          "dim_W": 8,
+          "matrix_size": [
+            8,
+            8
+          ],
+          "record": "A_Q8_triv",
+          "stab_dim": 19
+        }
+      ]
+    },
+    "matched_profiles": {
+      "all_matched": true,
+      "check_ok": true,
+      "mask_order_3": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "mask_order_4": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13
+      ],
+      "pairs": {
+        "T_sk/S_prime": {
+          "charpolys_equal_all_masks": true,
+          "concise": true,
+          "connected": true,
+          "flat_flags": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "flat_flags_equal": true,
+          "local_dimension": 3,
+          "matched_profile": true,
+          "profiles_tensor_1": [
+            {
+              "charpoly_coeffs": [
+                1,
+                -6,
+                12,
+                -8
+              ],
+              "flat": true,
+              "mask": 1,
+              "rank": 3,
+              "trace": 6
+            },
+            {
+              "charpoly_coeffs": [
+                1,
+                -6,
+                12,
+                -8
+              ],
+              "flat": true,
+              "mask": 2,
+              "rank": 3,
+              "trace": 6
+            },
+            {
+              "charpoly_coeffs": [
+                1,
+                -6,
+                12,
+                -8
+              ],
+              "flat": true,
+              "mask": 3,
+              "rank": 3,
+              "trace": 6
+            },
+            {
+              "charpoly_coeffs": [
+                1,
+                -6,
+                12,
+                -8
+              ],
+              "flat": true,
+              "mask": 4,
+              "rank": 3,
+              "trace": 6
+            },
+            {
+              "charpoly_coeffs": [
+                1,
+                -6,
+                12,
+                -8
+              ],
+              "flat": true,
+              "mask": 5,
+              "rank": 3,
+              "trace": 6
+            },
+            {
+              "charpoly_coeffs": [
+                1,
+                -6,
+                12,
+                -8
+              ],
+              "flat": true,
+              "mask": 6,
+              "rank": 3,
+              "trace": 6
+            },
+            {
+              "charpoly_coeffs": [
+                1,
+                -6
+              ],
+              "flat": true,
+              "mask": 7,
+              "rank": 1,
+              "trace": 6
+            }
+          ],
+          "profiles_tensor_2": [
+            {
+              "charpoly_coeffs": [
+                1,
+                -6,
+                12,
+                -8
+              ],
+              "flat": true,
+              "mask": 1,
+              "rank": 3,
+              "trace": 6
+            },
+            {
+              "charpoly_coeffs": [
+                1,
+                -6,
+                12,
+                -8
+              ],
+              "flat": true,
+              "mask": 2,
+              "rank": 3,
+              "trace": 6
+            },
+            {
+              "charpoly_coeffs": [
+                1,
+                -6,
+                12,
+                -8
+              ],
+              "flat": true,
+              "mask": 3,
+              "rank": 3,
+              "trace": 6
+            },
+            {
+              "charpoly_coeffs": [
+                1,
+                -6,
+                12,
+                -8
+              ],
+              "flat": true,
+              "mask": 4,
+              "rank": 3,
+              "trace": 6
+            },
+            {
+              "charpoly_coeffs": [
+                1,
+                -6,
+                12,
+                -8
+              ],
+              "flat": true,
+              "mask": 5,
+              "rank": 3,
+              "trace": 6
+            },
+            {
+              "charpoly_coeffs": [
+                1,
+                -6,
+                12,
+                -8
+              ],
+              "flat": true,
+              "mask": 6,
+              "rank": 3,
+              "trace": 6
+            },
+            {
+              "charpoly_coeffs": [
+                1,
+                -6
+              ],
+              "flat": true,
+              "mask": 7,
+              "rank": 1,
+              "trace": 6
+            }
+          ],
+          "rank_profile": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            1
+          ],
+          "ranks_equal": true,
+          "singleton_ranks": [
+            3,
+            3,
+            3
+          ],
+          "traces_equal": true
+        },
+        "T_trivial/T_pauli": {
+          "charpolys_equal_all_masks": true,
+          "concise": true,
+          "connected": true,
+          "flat_flags": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "flat_flags_equal": true,
+          "local_dimension": 4,
+          "matched_profile": true,
+          "profiles_tensor_1": [
+            {
+              "charpoly_coeffs": [
+                1,
+                -16,
+                96,
+                -256,
+                256
+              ],
+              "flat": true,
+              "mask": 1,
+              "rank": 4,
+              "trace": 16
+            },
+            {
+              "charpoly_coeffs": [
+                1,
+                -16,
+                96,
+                -256,
+                256,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "flat": true,
+              "mask": 3,
+              "rank": 4,
+              "trace": 16
+            },
+            {
+              "charpoly_coeffs": [
+                1,
+                -16,
+                120,
+                -560,
+                1820,
+                -4368,
+                8008,
+                -11440,
+                12870,
+                -11440,
+                8008,
+                -4368,
+                1820,
+                -560,
+                120,
+                -16,
+                1
+              ],
+              "flat": true,
+              "mask": 5,
+              "rank": 16,
+              "trace": 16
+            },
+            {
+              "charpoly_coeffs": [
+                1,
+                -16,
+                96,
+                -256,
+                256
+              ],
+              "flat": true,
+              "mask": 7,
+              "rank": 4,
+              "trace": 16
+            },
+            {
+              "charpoly_coeffs": [
+                1,
+                -16,
+                120,
+                -560,
+                1820,
+                -4368,
+                8008,
+                -11440,
+                12870,
+                -11440,
+                8008,
+                -4368,
+                1820,
+                -560,
+                120,
+                -16,
+                1
+              ],
+              "flat": true,
+              "mask": 9,
+              "rank": 16,
+              "trace": 16
+            },
+            {
+              "charpoly_coeffs": [
+                1,
+                -16,
+                96,
+                -256,
+                256
+              ],
+              "flat": true,
+              "mask": 11,
+              "rank": 4,
+              "trace": 16
+            },
+            {
+              "charpoly_coeffs": [
+                1,
+                -16,
+                96,
+                -256,
+                256
+              ],
+              "flat": true,
+              "mask": 13,
+              "rank": 4,
+              "trace": 16
+            }
+          ],
+          "profiles_tensor_2": [
+            {
+              "charpoly_coeffs": [
+                1,
+                -16,
+                96,
+                -256,
+                256
+              ],
+              "flat": true,
+              "mask": 1,
+              "rank": 4,
+              "trace": 16
+            },
+            {
+              "charpoly_coeffs": [
+                1,
+                -16,
+                96,
+                -256,
+                256,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "flat": true,
+              "mask": 3,
+              "rank": 4,
+              "trace": 16
+            },
+            {
+              "charpoly_coeffs": [
+                1,
+                -16,
+                120,
+                -560,
+                1820,
+                -4368,
+                8008,
+                -11440,
+                12870,
+                -11440,
+                8008,
+                -4368,
+                1820,
+                -560,
+                120,
+                -16,
+                1
+              ],
+              "flat": true,
+              "mask": 5,
+              "rank": 16,
+              "trace": 16
+            },
+            {
+              "charpoly_coeffs": [
+                1,
+                -16,
+                96,
+                -256,
+                256
+              ],
+              "flat": true,
+              "mask": 7,
+              "rank": 4,
+              "trace": 16
+            },
+            {
+              "charpoly_coeffs": [
+                1,
+                -16,
+                120,
+                -560,
+                1820,
+                -4368,
+                8008,
+                -11440,
+                12870,
+                -11440,
+                8008,
+                -4368,
+                1820,
+                -560,
+                120,
+                -16,
+                1
+              ],
+              "flat": true,
+              "mask": 9,
+              "rank": 16,
+              "trace": 16
+            },
+            {
+              "charpoly_coeffs": [
+                1,
+                -16,
+                96,
+                -256,
+                256
+              ],
+              "flat": true,
+              "mask": 11,
+              "rank": 4,
+              "trace": 16
+            },
+            {
+              "charpoly_coeffs": [
+                1,
+                -16,
+                96,
+                -256,
+                256
+              ],
+              "flat": true,
+              "mask": 13,
+              "rank": 4,
+              "trace": 16
+            }
+          ],
+          "rank_profile": [
+            4,
+            4,
+            16,
+            4,
+            16,
+            4,
+            4
+          ],
+          "ranks_equal": true,
+          "singleton_ranks": [
+            4
+          ],
+          "traces_equal": true
+        },
+        "m0/m1": {
+          "charpolys_equal_all_masks": true,
+          "concise": true,
+          "connected": true,
+          "flat_flags": [
+            true,
+            false,
+            false,
+            true,
+            false,
+            true,
+            true
+          ],
+          "flat_flags_equal": true,
+          "local_dimension": 4,
+          "matched_profile": true,
+          "profiles_tensor_1": [
+            {
+              "charpoly_coeffs": [
+                1,
+                -16,
+                96,
+                -256,
+                256
+              ],
+              "flat": true,
+              "mask": 1,
+              "rank": 4,
+              "trace": 16
+            },
+            {
+              "charpoly_coeffs": [
+                1,
+                -16,
+                116,
+                -504,
+                1462,
+                -2984,
+                4396,
+                -4712,
+                3649,
+                -1992,
+                728,
+                -160,
+                16,
+                0,
+                0,
+                0,
+                0
+              ],
+              "flat": false,
+              "mask": 3,
+              "rank": 12,
+              "trace": 16
+            },
+            {
+              "charpoly_coeffs": [
+                1,
+                -16,
+                116,
+                -504,
+                1462,
+                -2984,
+                4396,
+                -4712,
+                3649,
+                -1992,
+                728,
+                -160,
+                16,
+                0,
+                0,
+                0,
+                0
+              ],
+              "flat": false,
+              "mask": 5,
+              "rank": 12,
+              "trace": 16
+            },
+            {
+              "charpoly_coeffs": [
+                1,
+                -16,
+                96,
+                -256,
+                256
+              ],
+              "flat": true,
+              "mask": 7,
+              "rank": 4,
+              "trace": 16
+            },
+            {
+              "charpoly_coeffs": [
+                1,
+                -16,
+                116,
+                -504,
+                1462,
+                -2984,
+                4396,
+                -4712,
+                3649,
+                -1992,
+                728,
+                -160,
+                16,
+                0,
+                0,
+                0,
+                0
+              ],
+              "flat": false,
+              "mask": 9,
+              "rank": 12,
+              "trace": 16
+            },
+            {
+              "charpoly_coeffs": [
+                1,
+                -16,
+                96,
+                -256,
+                256
+              ],
+              "flat": true,
+              "mask": 11,
+              "rank": 4,
+              "trace": 16
+            },
+            {
+              "charpoly_coeffs": [
+                1,
+                -16,
+                96,
+                -256,
+                256
+              ],
+              "flat": true,
+              "mask": 13,
+              "rank": 4,
+              "trace": 16
+            }
+          ],
+          "profiles_tensor_2": [
+            {
+              "charpoly_coeffs": [
+                1,
+                -16,
+                96,
+                -256,
+                256
+              ],
+              "flat": true,
+              "mask": 1,
+              "rank": 4,
+              "trace": 16
+            },
+            {
+              "charpoly_coeffs": [
+                1,
+                -16,
+                116,
+                -504,
+                1462,
+                -2984,
+                4396,
+                -4712,
+                3649,
+                -1992,
+                728,
+                -160,
+                16,
+                0,
+                0,
+                0,
+                0
+              ],
+              "flat": false,
+              "mask": 3,
+              "rank": 12,
+              "trace": 16
+            },
+            {
+              "charpoly_coeffs": [
+                1,
+                -16,
+                116,
+                -504,
+                1462,
+                -2984,
+                4396,
+                -4712,
+                3649,
+                -1992,
+                728,
+                -160,
+                16,
+                0,
+                0,
+                0,
+                0
+              ],
+              "flat": false,
+              "mask": 5,
+              "rank": 12,
+              "trace": 16
+            },
+            {
+              "charpoly_coeffs": [
+                1,
+                -16,
+                96,
+                -256,
+                256
+              ],
+              "flat": true,
+              "mask": 7,
+              "rank": 4,
+              "trace": 16
+            },
+            {
+              "charpoly_coeffs": [
+                1,
+                -16,
+                116,
+                -504,
+                1462,
+                -2984,
+                4396,
+                -4712,
+                3649,
+                -1992,
+                728,
+                -160,
+                16,
+                0,
+                0,
+                0,
+                0
+              ],
+              "flat": false,
+              "mask": 9,
+              "rank": 12,
+              "trace": 16
+            },
+            {
+              "charpoly_coeffs": [
+                1,
+                -16,
+                96,
+                -256,
+                256
+              ],
+              "flat": true,
+              "mask": 11,
+              "rank": 4,
+              "trace": 16
+            },
+            {
+              "charpoly_coeffs": [
+                1,
+                -16,
+                96,
+                -256,
+                256
+              ],
+              "flat": true,
+              "mask": 13,
+              "rank": 4,
+              "trace": 16
+            }
+          ],
+          "rank_profile": [
+            4,
+            12,
+            12,
+            4,
+            12,
+            4,
+            4
+          ],
+          "ranks_equal": true,
+          "singleton_ranks": [
+            4
+          ],
+          "traces_equal": true
+        }
+      }
+    },
+    "matroid_rank_locus_no_go": {
+      "check_ok": true,
+      "coordinate_matroid": {
+        "W_diag_after_shear_rank_table": {
+          "0": 0,
+          "1": 1,
+          "10": 1,
+          "11": 2,
+          "12": 1,
+          "13": 2,
+          "14": 1,
+          "15": 2,
+          "2": 1,
+          "3": 2,
+          "4": 0,
+          "5": 1,
+          "6": 1,
+          "7": 2,
+          "8": 1,
+          "9": 2
+        },
+        "W_diag_alternate_basis_rank_table": {
+          "0": 0,
+          "1": 1,
+          "10": 1,
+          "11": 2,
+          "12": 1,
+          "13": 2,
+          "14": 1,
+          "15": 2,
+          "2": 0,
+          "3": 1,
+          "4": 0,
+          "5": 1,
+          "6": 0,
+          "7": 1,
+          "8": 1,
+          "9": 2
+        },
+        "W_diag_rank_table": {
+          "0": 0,
+          "1": 1,
+          "10": 1,
+          "11": 2,
+          "12": 1,
+          "13": 2,
+          "14": 1,
+          "15": 2,
+          "2": 0,
+          "3": 1,
+          "4": 0,
+          "5": 1,
+          "6": 0,
+          "7": 1,
+          "8": 1,
+          "9": 2
+        },
+        "basis_independent": true,
+        "changed_subsets": [
+          "2",
+          "3",
+          "6",
+          "7"
+        ],
+        "changed_subsets_count": 4,
+        "definition": "matroid on coordinate ground set [m]x[n]; r(S)=dim span{M -> M_ij : (i,j) in S} restricted to W",
+        "left_right_invariance_refuted": true
+      },
+      "rank_locus_no_go": {
+        "GF3_S_sk_counts": {
+          "0": 1,
+          "1": 8
+        },
+        "GF3_W_sk_counts": {
+          "0": 1,
+          "2": 26
+        },
+        "GF3_caveat": "finite-field rank counts are finite labelled evidence only and are not Q-invariants",
+        "S_sk_dim_W": 2,
+        "W_sk_all_skew_symmetric": true,
+        "W_sk_rank1_over_Q": "empty (all nonzero skew 3x3 matrices have even rank; finite pattern cap finds none)",
+        "rank1_existence_monotone": false,
+        "rank1_in_Ssk": true,
+        "rank1_in_declared_pattern_cap_Wsk": false,
+        "rank1_witness_coeffs_Ssk": [
+          1,
+          0
+        ],
+        "restriction": "S_sk = (I_3 x diag(1,0,0) x I_3) T_sk"
+      }
+    },
+    "no_go_and_open_ledger": {
+      "caps": {
+        "alternating_invariant_basis_change": "single invertible 4x4 integer change of basis (det 1 and det 2)",
+        "amitsur_levitzki_s4_scan": "all 81 coefficient tuples in {-1,0,1}^4 on the Mat_2 slice space",
+        "blowup_d_max": 2,
+        "coordinate_matroid": "Mat_2 only (4 coordinate ground elements, 16 subsets)",
+        "determinant_polynomial": "square matrices size <= 4 with basis dim <= 4 (Leibniz 24 terms)",
+        "deterministic_coefficient_patterns": "<= 28 per space (unit, all-ones, alternating, integer scrambles)",
+        "gf3_rank_distribution": "GF(3), spaces dim <= 3, at most 27 elements",
+        "gram_charpoly_size_max": 16,
+        "group_order8_cocycle_scan": "5 groups of order 8, d^3 = 512 triples each",
+        "invertible_filter_examples": 4,
+        "max_local_dimension": 8,
+        "max_matrix_size": 8,
+        "max_slice_space_dim": 16,
+        "note": "bounded exact computations certify finite facts only; no bounded scan is promoted to an unbounded or asymptotic theorem",
+        "stab_linear_system_unknowns_max": 192,
+        "stab_m0_unknowns": 176,
+        "tensor_catalogue_max_count": 30
+      },
+      "check_ok": true,
+      "no_go_ledger": [
+        {
+          "id": "OS-1",
+          "statement": "stab_dim(W) = dim{(X,Y): X M + M Y^T in W for all M in W} is a left-right invariant of a matrix space (hence a local-GL invariant of the slice space). Exact new separations on verified matched-profile concise pairs: T_sk 10 vs S_prime 4; m0 6 vs m1 5; T_trivial 8 vs T_pauli 11. Full-rank singleton rigidity makes each pair non-GL and single-copy restriction-incomparable in both directions.",
+          "status": "proved"
+        },
+        {
+          "id": "OS-2",
+          "statement": "The dual slice space satisfies stab_dim(W^perp) = stab_dim(W) (via (X,Y) -> (-X^T,-Y)); the dual stabiliser gives no additional separation data.",
+          "status": "proved"
+        },
+        {
+          "id": "OS-3",
+          "statement": "Slice determinant factor pattern is a local-GL invariant: T_trivial D = product of four distinct linear character forms (squarefree {1,1,1,1}); T_pauli D = -q^2 with q a rank-4 quadratic form, hence irreducible over C (perfect square {2,2}, multiplicity 2); Delta4 D = product of four coordinate forms; covariance D_{P W Q^T} = det(P)det(Q) D verified exactly.",
+          "status": "independently reproduced"
+        },
+        {
+          "id": "OS-4",
+          "statement": "Amitsur-Levitzki: s_4 vanishes on all 81 declared {-1,0,1}^4 tuples of the Mat_2 slice space (cap certificate) and s_2 is nonzero; s_4(E01,E12,E23,E30) = diag(1,-1,1,-1) on M_4 is nonzero. The alternating basis-invariant S_4(W) = s_4(B_1,...,B_4) is basis-covariant but not left-right invariant: zero on the identity T_trivial basis and nonzero rank 2 after an invertible Jordan left filter.",
+          "status": "proved"
+        },
+        {
+          "id": "OS-5",
+          "statement": "Coordinate matroid M(W) on [m]x[n] is basis-independent but not left-right invariant (exact rank-table change under an invertible shear). Existence of a rank-1 element in the slice space is invariant but not restriction-monotone: T_sk (skew, even ranks) -> S_sk (explicit rank-1 element). GF(3) counts {0:1,2:26} vs {0:1,1:8} are labelled finite evidence only.",
+          "status": "proved"
+        },
+        {
+          "id": "OS-6",
+          "statement": "Candidate spectral points: dim W is the class-K gauge point only; maxrank and ncrank fail multiplicativity (W_row x W_col: 1,1 -> 2); minrank fails normalization and monotonicity (Td 1 -> Tx 2); dim W^perp and maxrank(W^perp) fail normalization, monotonicity (OA_plus 0 -> S_abs 15/4), multiplicativity (2*2 -> 12; 1*1 -> 4) and additivity; stab_dim fails all four axioms (normalization 26,20,14,8; monotonicity Td 4 -> Tx 5; multiplicativity 7*7 -> 24; additivity 7+7 -> 18). No new universal spectral point.",
+          "status": "refuted"
+        },
+        {
+          "id": "OS-7",
+          "statement": "Honest negatives: stab_dim(OA_plus)=stab_dim(OA_minus)=32; K4/T_pauli 11=11; T_trivial/T_alt 8=8; order-8 D4_triv/Q8_triv 19=19 and Z2Z4_nontriv/D4_nontriv 22=22 (auxiliary group records, not matched-profile re-certified in-lane). No equivalence of unseparated pairs is claimed; no omega > 2, priority or asymptotic restriction claim is made.",
+          "status": "open"
+        }
+      ],
+      "open_ledger": [
+        "OPEN-1: complete classification of left-right invariants of matrix spaces of dimension 3-4 (stabiliser Lie algebra, rank loci, determinant, ncrank) and whether any invariant separates OA_plus/OA_minus or D4_triv/Q8_triv without the epsilon contraction.",
+        "OPEN-2: whether stab_dim or any operator-system invariant is restriction-monotone (it fails normalization/monotonicity/additivity/multiplicativity here, but regularized or normalized variants were not constructed).",
+        "OPEN-3: exact asymptotic/regularized rates lim_n stab_dim(W(T^{x n}))^{1/n} and lim_n ncrank(W(T^{x n}))^{1/n}; no equality with R~ or Q~ is claimed.",
+        "OPEN-4: exact minimal polynomial identity degrees for the slice algebras of all declared matched-profile tensors beyond the s_4 certificate on Mat_2 and the s_4 witness on M_4.",
+        "OPEN-5: whether a genuine GL-invariant matroid-like invariant exists (the coordinate matroid is basis-independent but not GL-invariant); finite-field rank-locus counts are not Q-invariants.",
+        "OPEN-6: matched-profile separation of the order-8 nontrivial cocycle pairs and exact Q~ of the four-party group-basis tensors; nothing here bears on omega > 2."
+      ]
+    },
+    "slice_space_and_dual_invariants": {
+      "check_ok": true,
+      "derksen_makam_inequality_holds_on_exact_rows": true,
+      "expected_checked": [
+        "<4>_4",
+        "Delta4",
+        "K4",
+        "M2_slices",
+        "MM2",
+        "OA_minus",
+        "OA_plus",
+        "S_prime",
+        "T_alt",
+        "T_pauli",
+        "T_sk",
+        "T_trivial",
+        "Td",
+        "U3",
+        "Y3",
+        "m0",
+        "m1"
+      ],
+      "rows": [
+        {
+          "dim_W": 4,
+          "dim_W_matches_flattening_rank": true,
+          "dim_W_perp": 12,
+          "matrix_size": [
+            4,
+            4
+          ],
+          "maxrank": 4,
+          "maxrank_W_perp": 4,
+          "maxrank_W_perp_exact": true,
+          "maxrank_W_perp_upper": 4,
+          "maxrank_W_perp_witness_coeffs": [
+            -2,
+            5,
+            1,
+            -3,
+            4,
+            0,
+            -4,
+            3,
+            -1,
+            -5,
+            2,
+            -2
+          ],
+          "maxrank_W_perp_witness_rank": 4,
+          "maxrank_exact": true,
+          "maxrank_upper_bound": 4,
+          "maxrank_witness_coeffs": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "maxrank_witness_rank": 4,
+          "ncrank": 4,
+          "ncrank_certificate": {
+            "ambient_upper": 4,
+            "certificate": "ambient+ambient-rank",
+            "maxrank_lower": 4,
+            "ncrank": 4
+          },
+          "scheme": "0,1|2,3",
+          "tensor": "T_trivial"
+        },
+        {
+          "dim_W": 4,
+          "dim_W_matches_flattening_rank": true,
+          "dim_W_perp": 12,
+          "matrix_size": [
+            4,
+            4
+          ],
+          "maxrank": 4,
+          "maxrank_W_perp": 4,
+          "maxrank_W_perp_exact": true,
+          "maxrank_W_perp_upper": 4,
+          "maxrank_W_perp_witness_coeffs": [
+            -2,
+            5,
+            1,
+            -3,
+            4,
+            0,
+            -4,
+            3,
+            -1,
+            -5,
+            2,
+            -2
+          ],
+          "maxrank_W_perp_witness_rank": 4,
+          "maxrank_exact": true,
+          "maxrank_upper_bound": 4,
+          "maxrank_witness_coeffs": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "maxrank_witness_rank": 4,
+          "ncrank": 4,
+          "ncrank_certificate": {
+            "ambient_upper": 4,
+            "certificate": "ambient+ambient-rank",
+            "maxrank_lower": 4,
+            "ncrank": 4
+          },
+          "scheme": "0,1|2,3",
+          "tensor": "T_pauli"
+        },
+        {
+          "dim_W": 4,
+          "dim_W_matches_flattening_rank": true,
+          "dim_W_perp": 12,
+          "matrix_size": [
+            4,
+            4
+          ],
+          "maxrank": 4,
+          "maxrank_W_perp": 4,
+          "maxrank_W_perp_exact": true,
+          "maxrank_W_perp_upper": 4,
+          "maxrank_W_perp_witness_coeffs": [
+            -2,
+            5,
+            1,
+            -3,
+            4,
+            0,
+            -4,
+            3,
+            -1,
+            -5,
+            2,
+            -2
+          ],
+          "maxrank_W_perp_witness_rank": 4,
+          "maxrank_exact": true,
+          "maxrank_upper_bound": 4,
+          "maxrank_witness_coeffs": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "maxrank_witness_rank": 4,
+          "ncrank": 4,
+          "ncrank_certificate": {
+            "ambient_upper": 4,
+            "certificate": "ambient+ambient-rank",
+            "maxrank_lower": 4,
+            "ncrank": 4
+          },
+          "scheme": "0,1|2,3",
+          "tensor": "T_alt"
+        },
+        {
+          "dim_W": 4,
+          "dim_W_matches_flattening_rank": true,
+          "dim_W_perp": 12,
+          "matrix_size": [
+            4,
+            4
+          ],
+          "maxrank": 4,
+          "maxrank_W_perp": 4,
+          "maxrank_W_perp_exact": true,
+          "maxrank_W_perp_upper": 4,
+          "maxrank_W_perp_witness_coeffs": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "maxrank_W_perp_witness_rank": 4,
+          "maxrank_exact": true,
+          "maxrank_upper_bound": 4,
+          "maxrank_witness_coeffs": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "maxrank_witness_rank": 4,
+          "ncrank": 4,
+          "ncrank_certificate": {
+            "ambient_upper": 4,
+            "certificate": "ambient+ambient-rank",
+            "maxrank_lower": 4,
+            "ncrank": 4
+          },
+          "scheme": "0,1|2,3",
+          "tensor": "K4"
+        },
+        {
+          "dim_W": 16,
+          "dim_W_matches_flattening_rank": true,
+          "dim_W_perp": 0,
+          "matrix_size": [
+            4,
+            4
+          ],
+          "maxrank": 4,
+          "maxrank_W_perp": 0,
+          "maxrank_W_perp_exact": true,
+          "maxrank_W_perp_upper": 0,
+          "maxrank_W_perp_witness_coeffs": [],
+          "maxrank_W_perp_witness_rank": 0,
+          "maxrank_exact": true,
+          "maxrank_upper_bound": 4,
+          "maxrank_witness_coeffs": [
+            -2,
+            5,
+            1,
+            -3,
+            4,
+            0,
+            -4,
+            3,
+            -1,
+            -5,
+            2,
+            -2,
+            5,
+            1,
+            -3,
+            4
+          ],
+          "maxrank_witness_rank": 4,
+          "ncrank": 4,
+          "ncrank_certificate": {
+            "ambient_upper": 4,
+            "certificate": "ambient+ambient-rank",
+            "maxrank_lower": 4,
+            "ncrank": 4
+          },
+          "scheme": "0,1|2,3",
+          "tensor": "OA_plus"
+        },
+        {
+          "dim_W": 16,
+          "dim_W_matches_flattening_rank": true,
+          "dim_W_perp": 0,
+          "matrix_size": [
+            4,
+            4
+          ],
+          "maxrank": 4,
+          "maxrank_W_perp": 0,
+          "maxrank_W_perp_exact": true,
+          "maxrank_W_perp_upper": 0,
+          "maxrank_W_perp_witness_coeffs": [],
+          "maxrank_W_perp_witness_rank": 0,
+          "maxrank_exact": true,
+          "maxrank_upper_bound": 4,
+          "maxrank_witness_coeffs": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "maxrank_witness_rank": 4,
+          "ncrank": 4,
+          "ncrank_certificate": {
+            "ambient_upper": 4,
+            "certificate": "ambient+ambient-rank",
+            "maxrank_lower": 4,
+            "ncrank": 4
+          },
+          "scheme": "0,1|2,3",
+          "tensor": "OA_minus"
+        },
+        {
+          "dim_W": 4,
+          "dim_W_matches_flattening_rank": true,
+          "dim_W_perp": 12,
+          "matrix_size": [
+            4,
+            4
+          ],
+          "maxrank": 4,
+          "maxrank_W_perp": 4,
+          "maxrank_W_perp_exact": true,
+          "maxrank_W_perp_upper": 4,
+          "maxrank_W_perp_witness_coeffs": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "maxrank_W_perp_witness_rank": 4,
+          "maxrank_exact": true,
+          "maxrank_upper_bound": 4,
+          "maxrank_witness_coeffs": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "maxrank_witness_rank": 4,
+          "ncrank": 4,
+          "ncrank_certificate": {
+            "ambient_upper": 4,
+            "certificate": "ambient+ambient-rank",
+            "maxrank_lower": 4,
+            "ncrank": 4
+          },
+          "scheme": "0,1|2,3",
+          "tensor": "<4>_4"
+        },
+        {
+          "dim_W": 12,
+          "dim_W_matches_flattening_rank": true,
+          "dim_W_perp": 4,
+          "matrix_size": [
+            4,
+            4
+          ],
+          "maxrank": 4,
+          "maxrank_W_perp": 4,
+          "maxrank_W_perp_exact": true,
+          "maxrank_W_perp_upper": 4,
+          "maxrank_W_perp_witness_coeffs": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "maxrank_W_perp_witness_rank": 4,
+          "maxrank_exact": true,
+          "maxrank_upper_bound": 4,
+          "maxrank_witness_coeffs": [
+            1,
+            -1,
+            1,
+            -1,
+            1,
+            -1,
+            1,
+            -1,
+            1,
+            -1,
+            1,
+            -1
+          ],
+          "maxrank_witness_rank": 4,
+          "ncrank": 4,
+          "ncrank_certificate": {
+            "ambient_upper": 4,
+            "certificate": "ambient+ambient-rank",
+            "maxrank_lower": 4,
+            "ncrank": 4
+          },
+          "scheme": "0,1|2,3",
+          "tensor": "m0"
+        },
+        {
+          "dim_W": 12,
+          "dim_W_matches_flattening_rank": true,
+          "dim_W_perp": 4,
+          "matrix_size": [
+            4,
+            4
+          ],
+          "maxrank": 4,
+          "maxrank_W_perp": 4,
+          "maxrank_W_perp_exact": true,
+          "maxrank_W_perp_upper": 4,
+          "maxrank_W_perp_witness_coeffs": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "maxrank_W_perp_witness_rank": 4,
+          "maxrank_exact": true,
+          "maxrank_upper_bound": 4,
+          "maxrank_witness_coeffs": [
+            1,
+            -1,
+            1,
+            -1,
+            1,
+            -1,
+            1,
+            -1,
+            1,
+            -1,
+            1,
+            -1
+          ],
+          "maxrank_witness_rank": 4,
+          "ncrank": 4,
+          "ncrank_certificate": {
+            "ambient_upper": 4,
+            "certificate": "ambient+ambient-rank",
+            "maxrank_lower": 4,
+            "ncrank": 4
+          },
+          "scheme": "0,1|2,3",
+          "tensor": "m1"
+        },
+        {
+          "dim_W": 3,
+          "dim_W_matches_flattening_rank": true,
+          "dim_W_perp": 6,
+          "matrix_size": [
+            3,
+            3
+          ],
+          "maxrank": 3,
+          "maxrank_W_perp": 3,
+          "maxrank_W_perp_exact": true,
+          "maxrank_W_perp_upper": 3,
+          "maxrank_W_perp_witness_coeffs": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "maxrank_W_perp_witness_rank": 3,
+          "maxrank_exact": true,
+          "maxrank_upper_bound": 3,
+          "maxrank_witness_coeffs": [
+            1,
+            1,
+            1
+          ],
+          "maxrank_witness_rank": 3,
+          "ncrank": 3,
+          "ncrank_certificate": {
+            "ambient_upper": 3,
+            "certificate": "ambient+ambient-rank",
+            "maxrank_lower": 3,
+            "ncrank": 3
+          },
+          "scheme": "1,2|0",
+          "tensor": "Y3"
+        },
+        {
+          "dim_W": 3,
+          "dim_W_matches_flattening_rank": true,
+          "dim_W_perp": 6,
+          "matrix_size": [
+            3,
+            3
+          ],
+          "maxrank": 3,
+          "maxrank_W_perp": 3,
+          "maxrank_W_perp_exact": true,
+          "maxrank_W_perp_upper": 3,
+          "maxrank_W_perp_witness_coeffs": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "maxrank_W_perp_witness_rank": 3,
+          "maxrank_exact": true,
+          "maxrank_upper_bound": 3,
+          "maxrank_witness_coeffs": [
+            1,
+            1,
+            1
+          ],
+          "maxrank_witness_rank": 3,
+          "ncrank": 3,
+          "ncrank_certificate": {
+            "ambient_upper": 3,
+            "certificate": "ambient+ambient-rank",
+            "maxrank_lower": 3,
+            "ncrank": 3
+          },
+          "scheme": "1,2|0",
+          "tensor": "U3"
+        },
+        {
+          "dim_W": 3,
+          "dim_W_matches_flattening_rank": true,
+          "dim_W_perp": 6,
+          "matrix_size": [
+            3,
+            3
+          ],
+          "maxrank": 2,
+          "maxrank_W_perp": 3,
+          "maxrank_W_perp_exact": true,
+          "maxrank_W_perp_upper": 3,
+          "maxrank_W_perp_witness_coeffs": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "maxrank_W_perp_witness_rank": 3,
+          "maxrank_exact": true,
+          "maxrank_upper_bound": 2,
+          "maxrank_witness_coeffs": [
+            1,
+            0,
+            0
+          ],
+          "maxrank_witness_rank": 2,
+          "ncrank": 3,
+          "ncrank_certificate": {
+            "ambient_upper": 3,
+            "blowup_d2_rank": 6,
+            "certificate": "explicit-d2-blowup-rank-6-style (DM18 Example 1.6)",
+            "maxrank_lower": 2,
+            "ncrank": 3
+          },
+          "scheme": "1,2|0",
+          "tensor": "T_sk"
+        },
+        {
+          "dim_W": 3,
+          "dim_W_matches_flattening_rank": true,
+          "dim_W_perp": 6,
+          "matrix_size": [
+            3,
+            3
+          ],
+          "maxrank": 3,
+          "maxrank_W_perp": 3,
+          "maxrank_W_perp_exact": true,
+          "maxrank_W_perp_upper": 3,
+          "maxrank_W_perp_witness_coeffs": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "maxrank_W_perp_witness_rank": 3,
+          "maxrank_exact": true,
+          "maxrank_upper_bound": 3,
+          "maxrank_witness_coeffs": [
+            1,
+            1,
+            1
+          ],
+          "maxrank_witness_rank": 3,
+          "ncrank": 3,
+          "ncrank_certificate": {
+            "ambient_upper": 3,
+            "certificate": "ambient+ambient-rank",
+            "maxrank_lower": 3,
+            "ncrank": 3
+          },
+          "scheme": "1,2|0",
+          "tensor": "S_prime"
+        },
+        {
+          "dim_W": 4,
+          "dim_W_matches_flattening_rank": true,
+          "dim_W_perp": 12,
+          "matrix_size": [
+            4,
+            4
+          ],
+          "maxrank": 4,
+          "maxrank_W_perp": 4,
+          "maxrank_W_perp_exact": true,
+          "maxrank_W_perp_upper": 4,
+          "maxrank_W_perp_witness_coeffs": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "maxrank_W_perp_witness_rank": 4,
+          "maxrank_exact": true,
+          "maxrank_upper_bound": 4,
+          "maxrank_witness_coeffs": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "maxrank_witness_rank": 4,
+          "ncrank": 4,
+          "ncrank_certificate": {
+            "ambient_upper": 4,
+            "certificate": "ambient+ambient-rank",
+            "maxrank_lower": 4,
+            "ncrank": 4
+          },
+          "scheme": "1,2|0",
+          "tensor": "Delta4"
+        },
+        {
+          "dim_W": 4,
+          "dim_W_matches_flattening_rank": true,
+          "dim_W_perp": 12,
+          "matrix_size": [
+            4,
+            4
+          ],
+          "maxrank": 4,
+          "maxrank_W_perp": 4,
+          "maxrank_W_perp_exact": true,
+          "maxrank_W_perp_upper": 4,
+          "maxrank_W_perp_witness_coeffs": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "maxrank_W_perp_witness_rank": 4,
+          "maxrank_exact": true,
+          "maxrank_upper_bound": 4,
+          "maxrank_witness_coeffs": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "maxrank_witness_rank": 4,
+          "ncrank": 4,
+          "ncrank_certificate": {
+            "ambient_upper": 4,
+            "certificate": "ambient+ambient-rank",
+            "maxrank_lower": 4,
+            "ncrank": 4
+          },
+          "scheme": "1,2|0",
+          "tensor": "MM2"
+        },
+        {
+          "dim_W": 1,
+          "dim_W_matches_flattening_rank": true,
+          "dim_W_perp": 3,
+          "matrix_size": [
+            2,
+            2
+          ],
+          "maxrank": 2,
+          "maxrank_W_perp": 2,
+          "maxrank_W_perp_exact": true,
+          "maxrank_W_perp_upper": 2,
+          "maxrank_W_perp_witness_coeffs": [
+            0,
+            0,
+            1
+          ],
+          "maxrank_W_perp_witness_rank": 2,
+          "maxrank_exact": true,
+          "maxrank_upper_bound": 2,
+          "maxrank_witness_coeffs": [
+            1
+          ],
+          "maxrank_witness_rank": 2,
+          "ncrank": 2,
+          "ncrank_certificate": {
+            "ambient_upper": 2,
+            "certificate": "ambient+ambient-rank",
+            "maxrank_lower": 2,
+            "ncrank": 2
+          },
+          "scheme": "1,2|0",
+          "tensor": "W3"
+        },
+        {
+          "dim_W": 2,
+          "dim_W_matches_flattening_rank": true,
+          "dim_W_perp": 2,
+          "matrix_size": [
+            2,
+            2
+          ],
+          "maxrank": 2,
+          "maxrank_W_perp": 2,
+          "maxrank_W_perp_exact": true,
+          "maxrank_W_perp_upper": 2,
+          "maxrank_W_perp_witness_coeffs": [
+            1,
+            1
+          ],
+          "maxrank_W_perp_witness_rank": 2,
+          "maxrank_exact": true,
+          "maxrank_upper_bound": 2,
+          "maxrank_witness_coeffs": [
+            1,
+            1
+          ],
+          "maxrank_witness_rank": 2,
+          "ncrank": 2,
+          "ncrank_certificate": {
+            "ambient_upper": 2,
+            "certificate": "ambient+ambient-rank",
+            "maxrank_lower": 2,
+            "ncrank": 2
+          },
+          "scheme": "1,2|0",
+          "tensor": "Td"
+        },
+        {
+          "dim_W": 1,
+          "dim_W_matches_flattening_rank": true,
+          "dim_W_perp": 3,
+          "matrix_size": [
+            2,
+            2
+          ],
+          "maxrank": 2,
+          "maxrank_W_perp": 2,
+          "maxrank_W_perp_exact": true,
+          "maxrank_W_perp_upper": 2,
+          "maxrank_W_perp_witness_coeffs": [
+            0,
+            0,
+            1
+          ],
+          "maxrank_W_perp_witness_rank": 2,
+          "maxrank_exact": true,
+          "maxrank_upper_bound": 2,
+          "maxrank_witness_coeffs": [
+            1
+          ],
+          "maxrank_witness_rank": 2,
+          "ncrank": 2,
+          "ncrank_certificate": {
+            "ambient_upper": 2,
+            "certificate": "ambient+ambient-rank",
+            "maxrank_lower": 2,
+            "ncrank": 2
+          },
+          "scheme": "1,2|0",
+          "tensor": "Tx"
+        },
+        {
+          "dim_W": 2,
+          "dim_W_matches_flattening_rank": true,
+          "dim_W_perp": 2,
+          "matrix_size": [
+            2,
+            2
+          ],
+          "maxrank": 1,
+          "maxrank_W_perp": 1,
+          "maxrank_W_perp_exact": true,
+          "maxrank_W_perp_upper": 1,
+          "maxrank_W_perp_witness_coeffs": [
+            1,
+            0
+          ],
+          "maxrank_W_perp_witness_rank": 1,
+          "maxrank_exact": true,
+          "maxrank_upper_bound": 1,
+          "maxrank_witness_coeffs": [
+            1,
+            0
+          ],
+          "maxrank_witness_rank": 1,
+          "ncrank": 1,
+          "ncrank_certificate": {
+            "ambient_upper": 2,
+            "certificate": "explicit-shrinkable-subspace",
+            "maxrank_lower": 1,
+            "ncrank": 1,
+            "shrinkable": {
+              "U_basis": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  1
+                ]
+              ],
+              "defect": 1
+            }
+          },
+          "scheme": "1,2|0",
+          "tensor": "Ty"
+        },
+        {
+          "dim_W": 4,
+          "dim_W_matches_flattening_rank": true,
+          "dim_W_perp": 0,
+          "matrix_size": [
+            2,
+            2
+          ],
+          "maxrank": 2,
+          "maxrank_W_perp": 0,
+          "maxrank_W_perp_exact": true,
+          "maxrank_W_perp_upper": 0,
+          "maxrank_W_perp_witness_coeffs": [],
+          "maxrank_W_perp_witness_rank": 0,
+          "maxrank_exact": true,
+          "maxrank_upper_bound": 2,
+          "maxrank_witness_coeffs": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "maxrank_witness_rank": 2,
+          "ncrank": 2,
+          "ncrank_certificate": {
+            "ambient_upper": 2,
+            "certificate": "ambient+ambient-rank",
+            "maxrank_lower": 2,
+            "ncrank": 2
+          },
+          "scheme": "1,2|0",
+          "tensor": "M2_slices"
+        }
+      ]
+    },
+    "sources_and_status": {
+      "check_ok": true,
+      "field": "Q (Python int / fractions.Fraction) for all exact certificates; GF(3) only for labelled finite rank distributions; C only in cited spectral-point statements",
+      "sources": [
+        {
+          "caveat": "PDF fetched to text; statements quoted from exact PDF numbering, not full-document hash",
+          "citation": "H. Derksen, V. Makam, On non-commutative rank and tensor rank, Linear and Multilinear Algebra 66(6) (2018) 1069-1084; arXiv:1606.06701v1 (21 Jun 2016)",
+          "doi": "10.1080/03081087.2017.1337058",
+          "id": "DM18",
+          "response_ids": [
+            "my11udmjskxe1i",
+            "my11uy458pjzi5"
+          ],
+          "urls": [
+            "https://arxiv.org/abs/1606.06701",
+            "https://arxiv.org/pdf/1606.06701v1"
+          ],
+          "used": "Definition 1.3 maxrank rk(X); Definition 1.5 tensor blow-up; Definition 1.9 ncrk; Proposition 1.11 ncrk < 2 rk; Example 1.6 skew 3x3 blow-up rank 6; Lemma 1.8 blow-up formula"
+        },
+        {
+          "caveat": "HTML fetched; URLs/theorem labels checked from full text",
+          "citation": "M. Christandl, P. Vrana, J. Zuiddam, Universal points in the asymptotic spectrum of tensors, arXiv:1709.07851v3 (26 May 2018); J. Amer. Math. Soc. 36(1) (2023) 31-79",
+          "doi": "10.1090/jams/996",
+          "id": "CVZ18",
+          "response_ids": [
+            "my11ufr58096ju",
+            "my11uvqvlo2n0z"
+          ],
+          "urls": [
+            "https://arxiv.org/abs/1709.07851",
+            "https://arxiv.org/html/1709.07851v3"
+          ],
+          "used": "Section 1.1 restriction preorder and asymptotic restriction n+o(n); spectral point axioms (monotone, normalised on diagonal tensors, additive, multiplicative); Example 1.4 gauge points"
+        },
+        {
+          "caveat": "Encyclopedia entry fetched; bibliographic reference [a1] Amitsur-Levitzki 1950",
+          "citation": "S. A. Amitsur, J. Levitzki, Minimal identities for algebras, Proc. Amer. Math. Soc. 1 (1950) 449-463; Encyclopedia of Mathematics entry Amitsur-Levitzki theorem",
+          "id": "AL50",
+          "response_ids": [
+            "my11uf718uqx48",
+            "my11vb2dj2g0tr"
+          ],
+          "urls": [
+            "https://encyclopediaofmath.org/wiki/Amitsur-Levitzki_theorem"
+          ],
+          "used": "standard polynomial s_n = sum_sigma sgn(sigma) x_{sigma(1)}...x_{sigma(n)}; M_n satisfies s_{2n} and no polynomial of lower degree; s_2 is the commutativity identity"
+        },
+        {
+          "caveat": "Full PDF fetch failed (host unreachable from fetcher); definition/method taken from web_search result snippet and recorded as context only. The left-right stabiliser Lie algebra used in-lane is derived directly from the definition.",
+          "citation": "M. D. Atkinson, S. Lloyd, Primitive spaces of matrices of bounded rank, J. Austral. Math. Soc. (Series A) 30 (1981) 473-482; part II 34 (1983) 306-315",
+          "id": "ATKINSON_LLOYD81",
+          "response_ids": [
+            "my11uksy4t5sr0"
+          ],
+          "urls": [
+            "https://www.cs.otago.ac.nz/staffpriv/mike/Papers/Matrices/PrimitiveSpaces-1.pdf"
+          ],
+          "used": "equivalence of matrix spaces W,T subset M_{m,n}(F): T = P W Q with P,Q invertible preserves ranks; primitive bounded-rank space context"
+        },
+        {
+          "caveat": "search snippet only; not a proof premiss",
+          "citation": "left-right action (P,Q).X = P X Q on matrix subspaces and infinitesimal stabiliser AX + XB in W (search snippet, SIMAX 24-4 bitstream context)",
+          "id": "LR_STAB_SNIPPET",
+          "response_ids": [
+            "my11v84hp5zsbh"
+          ],
+          "urls": [
+            "https://upcommons.upc.edu/bitstreams/da39c4bd-eded-4b6d-92c6-25a9ccb61090/download"
+          ],
+          "used": "standard left-right action and derivative; lane gives its own direct linear-algebra derivation"
+        },
+        {
+          "caveat": "search snippet only; not a proof premiss",
+          "citation": "rank loci D_r(V) = {A in V : rank A <= r} cut out by (r+1)-minors and transported by left-right equivalence (search snippet)",
+          "id": "DETVAR_SNIPPET",
+          "response_ids": [
+            "my11v81sxpk9tg"
+          ],
+          "urls": [
+            "https://oaktrust.library.tamu.edu/server/api/core/bitstreams/4caedf6c-7ee1-49fa-9323-4b8b15fd6efe/content"
+          ],
+          "used": "rank-locus determinantal context; lane finite-field rank counts are labelled finite evidence only"
+        }
+      ],
+      "startup_web_search": {
+        "failed_fetches": [
+          {
+            "note": "fetch failed; search snippet used as context only",
+            "url": "https://www.cs.otago.ac.nz/staffpriv/mike/Papers/Matrices/PrimitiveSpaces-1.pdf"
+          },
+          {
+            "note": "abstract answer returned empty once; full PDF arXiv:1606.06701v1 fetched instead",
+            "url": "https://arxiv.org/abs/1606.06701"
+          }
+        ],
+        "fetch_response_ids": [
+          "my11uy458pjzi5",
+          "my11uvqvlo2n0z",
+          "my11vb2dj2g0tr"
+        ],
+        "performed_before_any_lane_edit": true,
+        "search_response_ids": [
+          "my11uksy4t5sr0",
+          "my11udmjskxe1i",
+          "my11uf718uqx48",
+          "my11ufr58096ju",
+          "my11v84hp5zsbh",
+          "my11v81sxpk9tg"
+        ]
+      },
+      "status_labels": [
+        "proved",
+        "independently reproduced",
+        "conjectural",
+        "refuted",
+        "open"
+      ]
+    },
+    "spectral_candidate_audit": {
+      "candidate_table": [
+        {
+          "GL_invariant": true,
+          "additive": true,
+          "candidate": "dim W",
+          "monotone": true,
+          "multiplicative": true,
+          "normalized": true,
+          "verdict": "class-K gauge point (CVZ18 Example 1.4); blind on matched pairs"
+        },
+        {
+          "GL_invariant": true,
+          "additive": true,
+          "candidate": "maxrank(W)",
+          "monotone": true,
+          "multiplicative": false,
+          "normalized": true,
+          "verdict": "fails multiplicativity: W_row (1) x W_col (1) has maxrank 2",
+          "witness": {
+            "col": 1,
+            "product": 2,
+            "row": 1
+          }
+        },
+        {
+          "GL_invariant": true,
+          "additive": true,
+          "candidate": "ncrank(W)",
+          "monotone": true,
+          "multiplicative": false,
+          "normalized": true,
+          "verdict": "fails multiplicativity: W_row (1) x W_col (1) has ncrank 2",
+          "witness": {
+            "col": 1,
+            "product": 2,
+            "row": 1
+          }
+        },
+        {
+          "GL_invariant": true,
+          "additive": "not claimed",
+          "candidate": "minrank(W)",
+          "monotone": false,
+          "multiplicative": "not claimed",
+          "normalized": false,
+          "verdict": "fails normalization (minrank(D_r)=1 all r) and monotonicity (Td 1 -> Tx 2)",
+          "witness": {
+            "minrank_Td": 1,
+            "minrank_Tx": 2,
+            "restriction_exact": true
+          }
+        },
+        {
+          "GL_invariant": true,
+          "additive": false,
+          "candidate": "stab_dim(W)",
+          "monotone": false,
+          "multiplicative": false,
+          "normalized": false,
+          "verdict": "fails all four axioms: normalization <r>_4 = 26,20,14,8 vs r; Td 4 -> Tx 5; product 24 != 49; direct sum 18 != 14",
+          "witness": {
+            "Td_stab": 4,
+            "Tx_stab": 5,
+            "W_col_stab": 7,
+            "W_product_stab": 24,
+            "W_row_plus_W_col_block_stab": 18,
+            "W_row_stab": 7,
+            "normalization_unit_values": [
+              26,
+              20,
+              14,
+              8
+            ]
+          }
+        },
+        {
+          "GL_invariant": true,
+          "additive": false,
+          "candidate": "dim W^perp",
+          "monotone": false,
+          "multiplicative": false,
+          "normalized": false,
+          "verdict": "refuted on all four axioms (see dual_axiom_audit)"
+        },
+        {
+          "GL_invariant": true,
+          "additive": false,
+          "candidate": "maxrank(W^perp)",
+          "monotone": false,
+          "multiplicative": false,
+          "normalized": false,
+          "verdict": "refuted on all four axioms (see dual_axiom_audit)"
+        }
+      ],
+      "check_ok": true,
+      "minrank_monotonicity_witness": {
+        "minrank_Td": 1,
+        "minrank_Tx": 2,
+        "minrank_monotone": false,
+        "restriction": "Tx = ([[1,1],[0,0]] x I x I) Td",
+        "restriction_exact": true
+      },
+      "stab_dim_witnesses": {
+        "Td": 4,
+        "Tx": 5,
+        "W_col": 7,
+        "W_product": 24,
+        "W_row": 7,
+        "W_row_plus_W_col_block": 18,
+        "additivity_holds": false,
+        "multiplicativity_holds": false,
+        "unit_values_r_1_4": [
+          26,
+          20,
+          14,
+          8
+        ]
+      },
+      "unit_tensor_values": [
+        {
+          "dim_W": 1,
+          "maxrank": 1,
+          "minrank": 1,
+          "r": 1,
+          "stab_dim": 26
+        },
+        {
+          "dim_W": 2,
+          "maxrank": 2,
+          "minrank": 1,
+          "r": 2,
+          "stab_dim": 20
+        },
+        {
+          "dim_W": 3,
+          "maxrank": 3,
+          "minrank": 1,
+          "r": 3,
+          "stab_dim": 14
+        },
+        {
+          "dim_W": 4,
+          "maxrank": 4,
+          "minrank": 1,
+          "r": 4,
+          "stab_dim": 8
+        }
+      ]
+    },
+    "stabilizer_invariant_and_separations": {
+      "GL_invariance_proof": "for W' = P W Q with P,Q invertible, (X,Y) -> (P X P^{-1}, Q Y Q^{-1}) is a Lie algebra isomorphism; hence stab_dim is invariant under invertible local maps and slice basis changes",
+      "check_ok": true,
+      "definition": "stab_dim(W) = dim{(X,Y): X M + M Y^T in W for all M in W}",
+      "dual_stabilizer_checks": {
+        "T_pauli": {
+          "stab_W": 11,
+          "stab_W_perp": 11
+        },
+        "T_sk": {
+          "stab_W": 10,
+          "stab_W_perp": 10
+        },
+        "m0": {
+          "stab_W": 6,
+          "stab_W_perp": 6
+        },
+        "m1": {
+          "stab_W": 5,
+          "stab_W_perp": 5
+        }
+      },
+      "dual_stabilizer_identity_ok": true,
+      "filter_invariance_checks": {
+        "T_sk_filtered": 10,
+        "T_sk_original": 10,
+        "m0_filtered": 6,
+        "m0_original": 6
+      },
+      "filter_invariance_ok": true,
+      "full_rank_singleton_rigidity": {
+        "proved": true,
+        "singleton_ranks_verified": {
+          "S_prime": 3,
+          "T_pauli": 4,
+          "T_sk": 3,
+          "T_trivial": 4,
+          "m0": 4,
+          "m1": 4
+        },
+        "statement": "same-format concise S,T with singleton flattening ranks equal to local dimension: any restriction S=(A_0 x ... )T has every A_i invertible"
+      },
+      "ledger_ok": true,
+      "pair_ledger": [
+        {
+          "expected_separates": true,
+          "matched_profile_verified": true,
+          "non_GL_and_restriction_incomparable": true,
+          "pair": "T_sk/S_prime",
+          "separates": true,
+          "stab_dim_1": 10,
+          "stab_dim_2": 4
+        },
+        {
+          "expected_separates": true,
+          "matched_profile_verified": true,
+          "non_GL_and_restriction_incomparable": true,
+          "pair": "m0/m1",
+          "separates": true,
+          "stab_dim_1": 6,
+          "stab_dim_2": 5
+        },
+        {
+          "expected_separates": true,
+          "matched_profile_verified": true,
+          "non_GL_and_restriction_incomparable": true,
+          "pair": "T_trivial/T_pauli",
+          "separates": true,
+          "stab_dim_1": 8,
+          "stab_dim_2": 11
+        },
+        {
+          "expected_separates": true,
+          "matched_profile_verified": false,
+          "non_GL_and_restriction_incomparable": false,
+          "note": "rank profile [3,3,3] and flatness agree, but exact Gram spectra differ (norm^2 3 vs 6); not a matched-profile pair",
+          "pair": "Y3/U3",
+          "separates": true,
+          "stab_dim_1": 6,
+          "stab_dim_2": 4
+        },
+        {
+          "expected_separates": false,
+          "matched_profile_verified": true,
+          "non_GL_and_restriction_incomparable": false,
+          "pair": "OA_plus/OA_minus",
+          "separates": false,
+          "stab_dim_1": 32,
+          "stab_dim_2": 32
+        },
+        {
+          "expected_separates": false,
+          "matched_profile_verified": true,
+          "non_GL_and_restriction_incomparable": false,
+          "pair": "K4/T_pauli",
+          "separates": false,
+          "stab_dim_1": 11,
+          "stab_dim_2": 11
+        },
+        {
+          "expected_separates": false,
+          "matched_profile_verified": true,
+          "non_GL_and_restriction_incomparable": false,
+          "pair": "T_trivial/T_alt",
+          "separates": false,
+          "stab_dim_1": 8,
+          "stab_dim_2": 8
+        }
+      ]
+    }
+  },
+  "command": "python3 -m experiments.round18_operatorsystems.run_all",
+  "lane": "round18_operatorsystems",
+  "owner": "round18-operator-systems",
+  "parameters": {
+    "caps": {
+      "alternating_invariant_basis_change": "single invertible 4x4 integer change of basis (det 1 and det 2)",
+      "amitsur_levitzki_s4_scan": "all 81 coefficient tuples in {-1,0,1}^4 on the Mat_2 slice space",
+      "blowup_d_max": 2,
+      "coordinate_matroid": "Mat_2 only (4 coordinate ground elements, 16 subsets)",
+      "determinant_polynomial": "square matrices size <= 4 with basis dim <= 4 (Leibniz 24 terms)",
+      "deterministic_coefficient_patterns": "<= 28 per space (unit, all-ones, alternating, integer scrambles)",
+      "gf3_rank_distribution": "GF(3), spaces dim <= 3, at most 27 elements",
+      "gram_charpoly_size_max": 16,
+      "group_order8_cocycle_scan": "5 groups of order 8, d^3 = 512 triples each",
+      "invertible_filter_examples": 4,
+      "max_local_dimension": 8,
+      "max_matrix_size": 8,
+      "max_slice_space_dim": 16,
+      "note": "bounded exact computations certify finite facts only; no bounded scan is promoted to an unbounded or asymptotic theorem",
+      "stab_linear_system_unknowns_max": 192,
+      "stab_m0_unknowns": 176,
+      "tensor_catalogue_max_count": 30
+    },
+    "exact_arithmetic": "int and fractions.Fraction only",
+    "field": "Q (int / Fraction) for all exact certificates; GF(3) only for labelled finite rank distributions; C only in cited spectral-point statements",
+    "no_floating_point": true,
+    "no_randomness": true,
+    "no_sibling_imports": true
+  },
+  "prefix": "R18OS-",
+  "round": 18,
+  "summary": {
+    "check_count": 11,
+    "check_failures": 0,
+    "check_names": [
+      "sources_and_status",
+      "definitions_and_caps",
+      "matched_profiles",
+      "slice_space_and_dual_invariants",
+      "stabilizer_invariant_and_separations",
+      "dual_axiom_audit",
+      "group_order8_records",
+      "spectral_candidate_audit",
+      "determinant_and_amitsur_levitzki",
+      "matroid_rank_locus_no_go",
+      "no_go_and_open_ledger"
+    ],
+    "failed_checks": []
+  },
+  "test_command": "python3 -m pytest -q tests/test_round18_operatorsystems.py"
+}

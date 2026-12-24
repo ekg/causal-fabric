@@ -63,7 +63,7 @@ def test_claims_schema_and_statuses():
         assert len(r) == 9, (r[0], len(r))
         assert r[0] not in seen
         seen.add(r[0])
-        assert r[0] == "%02d" % int(r[0])
+        assert r[0] == "R18MW6-%02d" % int(r[0].split("-")[-1])
         assert r[7] == "round18-mm-windows6"
         assert r[8] == "18"
         assert r[2] in {"proved", "independently reproduced",

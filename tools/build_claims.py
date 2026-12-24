@@ -354,6 +354,7 @@ ID_PREFIX = {
     "experiments/round18_ca_nonlinear4/claims.tsv": "R18CNL4-",
     "experiments/round18_spectral_no_go3/claims.tsv": "R18SNG3-",
     "experiments/round18_ca_higherdim/claims.tsv": "R18CAHD-",
+    "experiments/round18_heterodox8/claims.tsv": "R18HET8-",
 }
 
 LEDGERS = [
@@ -704,6 +705,7 @@ LEDGERS = [
     "experiments/round18_ca_nonlinear4/claims.tsv",
     "experiments/round18_spectral_no_go3/claims.tsv",
     "experiments/round18_ca_higherdim/claims.tsv",
+    "experiments/round18_heterodox8/claims.tsv",
 ]
 
 

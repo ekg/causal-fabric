@@ -153,3 +153,20 @@ audited lanes were human-audited and cross-checked on finite instances, not
 machine-formalised; several certificates are carried as cited sibling or
 external results.  No priority, novelty, quantum, relativistic or
 completed-theory claim is made.
+
+
+## Post-audit remediation verification (coordinator integration)
+
+The historical verdict/discrepancy ledger above is preserved as the audit-time
+snapshot. After the audit, the coordinator applied and verified the bounded
+remediations without changing any mathematical theorem: D01 `R18SNG3-04`
+now records 3120 undecided on `F_2^3` (and R18SNG3-11 states both 2580/3120);
+D02 diagonal-grid caps now declare `6^4=1296` (`F_2^2`) and `2^4=16`
+(`F_2^3`); D03 the orthogonality cap key/claims/notes now say per `(m,r)`
+with totals `1,6,28,77,174,250`; D04 `round18_mm_windows6` lane claim ids are
+prefixed `R18MW6-01..11`; D05 `round18_ca_nonlinear4` labels 65,812 rules
+(4 at `W=0` plus 65,808 at `W=1..3`); D06 the root five-label canonicalization
+keeps `proved` for `scoped_structured_no_go` while the claim text retains the
+scoped qualifier; D08 `R18CAHD-02` wording uses the product-expansion proof
+step. `remediation_verification` in `data/results.json` records these checks;
+historical D01-D10/V01-V18 remain unchanged.

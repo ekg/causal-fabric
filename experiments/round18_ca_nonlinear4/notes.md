@@ -67,7 +67,7 @@ on offsets `[0,W]`; every class-A rule is permutive (bijective) in its maximum o
 `F_1 = F_2 = 1`, `F_n = F_{n-1} + F_{n-2}`.  Window bound `2^W`.
 
 **Caps (declared, in `results.json conventions.caps`).**  exhaustive profile-vs-Mealy for
-all `16 + 256 + 65536 = 65808` rules of width `W <= 3`; exhaustive past-window test on
+all `4 + 16 + 256 + 65536 = 65812` rules of width `W <= 3` (`4` at `W=0` plus `16+256+65536=65808` at `W=1..3`); exhaustive past-window test on
 all 16 width-1 rules on `[-2,-1]`; exhaustive symmetric rules `W <= 6`
 (492 non-constant rules); attainment criterion `W <= 6`; threshold closed form vs class
 graph `W <= 10` all `theta`; threshold Mealy cross-check `W <= 6`; threshold
@@ -418,7 +418,7 @@ strict submultiplicativity `q(f_W^2) < q(f_W)^2` and `q(f_W^m) < q(f_W)^m`.
 
 * `C01`: conventions, model parameters `(d0, L, W)` for six representative reduced
   windows, AST scan finding no float literal, no forbidden and no sibling import.
-* `C02`: suffix-profile formula = Mealy refinement on all 65808 rules `W <= 3` and all
+* `C02`: suffix-profile formula = Mealy refinement on all 65812 rules `W <= 3` and all
   16 past-window width-1 rules on `[-2,-1]`; `q_min(AND on {-2,-1}) = 3`,
   `q_min(x_{i-1}) = 2`.
 * `C03`: symmetric class-graph path count = Mealy refinement on all 492 non-constant

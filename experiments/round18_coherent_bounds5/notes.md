@@ -429,5 +429,5 @@ Declared caps: target table `n <= 12`, crossing/frontier/DP `n <= 8`, exact
 contraction `r <= 6` (`r^4 <= 4000` for the direct path), character-family caps
 `n <= 4`, rank checks per certificate `<= 64`, Lemma B0 grid `r <= 3` on
 `{-1,0,1}` (676 exact systems), orthogonality `m <= 6` with `<= 40` character
-sets per `m`, dependency kernel combinations `<= 64`, matrix dimension
+sets per `(m,r)` (totals `1,6,28,77,174,250` for `m=1..6`), dependency kernel combinations `<= 64`, matrix dimension
 `<= 16`.  No unbounded search, no brute force, no black-box optimisation.

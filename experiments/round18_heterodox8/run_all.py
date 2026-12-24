@@ -149,6 +149,7 @@ def run():
         "discrepancy_register": discrepancies,
         "open_ledger": opens,
         "residual_risks": risks,
+        "remediation_verification": claims.get("remediation_verification", {}),
         "literature_checks": {
             "web_search_response_id": "my15270bbig1un",
             "CHL19_arxiv_1911.07981": "confirmed: border rank of M_3 >= 17 (implies rank >= 17); consistent with R18MW6-08 lower bound 17",

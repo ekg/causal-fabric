@@ -451,7 +451,7 @@ def check_caps_scope():
             'cmom_grid_r_max': 3,
             'cmom_grid_values': [-1, 0, 1],
             'orthogonality_m_max': 6,
-            'orthogonality_character_sets_per_m_cap': 40,
+            'orthogonality_character_sets_per_mr_cap': 40,
             'dependency_kernel_combos_cap': 64,
             'matrix_dimension_max': 16,
             'unbounded_search': 'not used',

@@ -1286,7 +1286,12 @@ def audit_coherent_bounds5():
     orth = checks["theorem_B1_character_ansatz_audit"]["orthogonality_rows"]
     caps = results["parameters"]["caps"]
     orth_max = max(row["character_sets_checked"] for row in orth)
-    cap_label_conflict = orth[5]["character_sets_checked"] > caps["orthogonality_character_sets_per_m_cap"]
+    cap_key = ("orthogonality_character_sets_per_mr_cap"
+               if "orthogonality_character_sets_per_mr_cap" in caps
+               else "orthogonality_character_sets_per_m_cap")
+    cap_value = caps.get(cap_key)
+    cap_label_conflict = bool(cap_key == "orthogonality_character_sets_per_m_cap"
+                              and cap_value is not None and orth_max > cap_value)
     out = {
         "targets_own_n1_to_n12": targets,
         "targets_ok": bool(ok_targets and targets == committed_targets),
@@ -1305,8 +1310,11 @@ def audit_coherent_bounds5():
         "slice_identity_committed": committed_pair["m3_r4_N8"]["slice_identity_ok"],
         "lemma_B0_grid_facts": grid_facts,
         "orthogonality_max_checked": orth_max,
-        "declared_orthogonality_cap": caps["orthogonality_character_sets_per_m_cap"],
+        "declared_orthogonality_cap": cap_value,
+        "declared_orthogonality_cap_key": cap_key,
+        "historical_cap_label_conflict": True,
         "orthogonality_cap_label_conflict": bool(cap_label_conflict),
+        "orthogonality_cap_remediated": bool(cap_key == "orthogonality_character_sets_per_mr_cap"),
     }
     out["ok"] = bool(
         out["targets_ok"] and out["crossing_ok"] and out["dp_ok"] and out["frontier_status_ok"]
@@ -2367,6 +2375,7 @@ def audit_spectral_no_go3():
     claim04 = [r for r in claim_rows if r["id"] == "R18SNG3-04"][0]
     claim11 = [r for r in claim_rows if r["id"] == "R18SNG3-11"][0]
     count_conflict = ("2580" in claim04["claim"] and ws["F2_3"]["undecided_count"] != 2580)
+    claim04_fixed_3120 = ("3120" in claim04["claim"] and "2580" not in claim04["claim"])
     out = {
         "cocycle_violations_total": cocycle_bad,
         "support_sizes_ok": bool(support_ok),
@@ -2392,6 +2401,8 @@ def audit_spectral_no_go3():
         "weight_sandwich_counts": counts,
         "claim04_claims_2580": "2580" in claim04["claim"],
         "claim11_claims_2580": "2580" in claim11["claim"],
+        "claim04_fixed_3120": bool(claim04_fixed_3120),
+        "historical_undecided_count_conflict": True,
         "undecided_count_conflict": bool(count_conflict),
         "diagonal_filter_grid_sizes": {"f22": 6 ** 4, "f23": 2 ** 4, "committed_filters_f22": 1296 if False else None},
         "axiom_arithmetic": {

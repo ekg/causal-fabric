@@ -140,7 +140,8 @@ def canonical_status(raw: str) -> str:
         return "proved"
     if "numerically supported" in low:
         return "numerically supported"
-    if "independently reproduced" in low:
+    norm = low.replace("_", " ").replace("-", " ")
+    if "independently reproduced" in norm:
         return "independently reproduced"
     if low.startswith(
         ("proved", "derived", "formalization", "standard", "exact")

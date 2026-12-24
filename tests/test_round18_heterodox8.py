@@ -56,7 +56,7 @@ def test_audited_lane_manifests_verify():
     assert set(out["lanes"].keys()) == set(core.TARGET_LANES)
     assert all(v["results_sha_ok"] and v["results_bytes_ok"] and not v["source_hash_bad"]
                for v in out["lanes"].values())
-    assert out["finding_bare_numeric_ids"] == ["round18_mm_windows6"]
+    assert out["finding_bare_numeric_ids"] == []
 
 
 def test_mm_windows6_recomputation():
@@ -86,7 +86,9 @@ def test_coherent_bounds5_recomputation():
     assert out["pair_class_recompute"]["m3_r4_N8"]["dim_ker_own"] == 4
     assert out["pair_class_recompute"]["m4_r5_N16"]["dim_ker_own"] == 11
     assert out["lemma_B0_grid_facts"]["matches"] is True
-    assert out["orthogonality_cap_label_conflict"] is True
+    assert out["orthogonality_cap_label_conflict"] is False
+    assert out["historical_cap_label_conflict"] is True
+    assert out["orthogonality_cap_remediated"] is True
 
 
 def test_ca_nonlinear4_engine():
@@ -159,7 +161,9 @@ def test_spectral_no_go3_recomputation_and_count_error():
     counts = out["weight_sandwich_counts"]
     assert counts["f23_blind"] + counts["f23_undecided"] == 4096
     assert counts["f23_undecided"] == 3120
-    assert out["undecided_count_conflict"] is True
+    assert out["undecided_count_conflict"] is False
+    assert out["historical_undecided_count_conflict"] is True
+    assert out["claim04_fixed_3120"] is True
 
 
 def test_root_integration_and_claims_text():
@@ -170,12 +174,19 @@ def test_root_integration_and_claims_text():
         assert rep["root_rows_found"] == rep["claim_rows"]
         assert rep["root_text_diff"] == []
         assert rep["overclaim_hits"] == []
-    assert out["undecided_count_conflict"]["conflict"] is True
-    assert out["orthogonality_cap_conflict"]["conflict"] is True
-    assert out["ca_nonlinear_rule_count_conflict"]["conflict"] is True
+    assert out["undecided_count_conflict"]["conflict"] is False
+    assert out["undecided_count_conflict"]["remediated"] is True
+    assert out["orthogonality_cap_conflict"]["conflict"] is False
+    assert out["orthogonality_cap_conflict"]["remediated"] is True
+    assert out["ca_nonlinear_rule_count_conflict"]["conflict"] is False
+    assert out["ca_nonlinear_rule_count_conflict"]["remediated"] is True
+    assert out["diagonal_grid_cap_conflict"]["conflict"] is False
+    assert out["diagonal_grid_cap_conflict"]["remediated"] is True
     assert out["bare_numeric_ids"]["remediated_in_root"] is True
+    assert out["bare_numeric_ids"]["remediated"] is True
     assert any(i[2] == "scope_qualifier_lost_in_root_status"
                for i in out["integration_issues"])
+    assert out["remediation_verification"]["all_remediated_or_accepted"] is True
 
 
 def test_verdict_ledger_and_discrepancy_register():

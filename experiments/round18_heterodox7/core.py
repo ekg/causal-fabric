@@ -547,7 +547,8 @@ def manifest_root_report():
             return "proved"
         if "numerically supported" in low:
             return "numerically supported"
-        if "independently reproduced" in low:
+        norm = low.replace("_", " ").replace("-", " ")
+        if "independently reproduced" in norm:
             return "independently reproduced"
         if (low.startswith("proved") or low.startswith("derived") or
                 low.startswith("formalization") or low.startswith("standard") or

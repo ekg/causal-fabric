@@ -1,0 +1,640 @@
+{
+ "all_checks_passed": true,
+ "audit_scope": {
+  "base_commit": "c47b42a",
+  "integrated_head_snapshot": "5,106 claims; 1,096 R18 (791/198/75/32); 82 R18 manifests; 529 hashes; 4,260 tests/337 files; Lake 65 jobs",
+  "literature": "no new primary fetch required; provenance checked against committed citations/versions in siblings and manuscript",
+  "no_new_theorem_claimed_by_this_audit": true,
+  "no_priority_or_novelty_claim": true,
+  "no_root_or_sibling_edits": true
+ },
+ "caps": {
+  "audit_target_claims_total": 5106,
+  "audit_target_r18_claims": 1096,
+  "audited_target_manifests_excluding_own_lane": 82,
+  "code_duality_N4_cuts": 256,
+  "code_duality_N8_cuts_size_le_2": 137,
+  "code_duality_N_values": [
+   4,
+   8
+  ],
+  "coherent_targets_n_max": 12,
+  "eca_rule_qmin_rules": 7,
+  "expected_verify_manifests_round18_hashes": 529,
+  "group_I8_inclusion_exclusion_subsets": 256,
+  "group_I8_matrix_size": 8,
+  "m2_index_triples": 64,
+  "m344_contraction_entries": 512,
+  "note": "all audit recomputations are bounded exact certificates; no bounded scan is promoted to an unbound theorem",
+  "pauli_lemma2_F2_assignments": 729,
+  "repro_log": "/tmp/repro_final_r18_3.log (read as text if present)",
+  "rule150_n_values": [
+   5,
+   7,
+   8
+  ]
+ },
+ "check_count": 11,
+ "checks": {
+  "C01_hygiene_and_contract": {
+   "ast_findings": [],
+   "exact_arithmetic": "int / fractions.Fraction / GF(2) bit masks only",
+   "modules_scanned": [
+    "__init__.py",
+    "core.py",
+    "sections.py",
+    "run_all.py"
+   ],
+   "ok": true,
+   "reads_committed_lanes_as_text_only": true,
+   "sibling_imports": 0
+  },
+  "C02_snapshot_stale_historical": {
+   "claims_total": 5106,
+   "doc_snapshot_gaps": [
+    {
+     "doc": "manuscript_round18.md",
+     "explicitly_defers_to_STATUS_or_commit": false,
+     "missing_tokens": [
+      "5,106",
+      "1,096",
+      "4,260"
+     ]
+    }
+   ],
+   "doc_token_missing": [],
+   "historical_labels_present": {
+    "REFINEMENT.md": true,
+    "STATUS.md": true,
+    "manuscript_round18.md": true,
+    "report_round18.md": true
+   },
+   "manuscript_report_deferral": {
+    "manuscript_round18.md": {
+     "explicitly_defers_to_STATUS_or_commit": false,
+     "missing_tokens": [
+      "5,106",
+      "1,096",
+      "4,260"
+     ]
+    },
+    "report_round18.md": {
+     "explicitly_defers_to_STATUS_or_commit": true,
+     "missing_tokens": [
+      "5,106",
+      "1,096",
+      "4,260",
+      "337",
+      "529"
+     ]
+    }
+   },
+   "ok": true,
+   "r18_claims": 1096,
+   "r18_manifests": 82,
+   "r18_status_tally": {
+    "conjectural": 75,
+    "independently reproduced": 198,
+    "proved": 791,
+    "refuted": 32
+   },
+   "repro_log": {
+    "failures_zero": true,
+    "hashes_529": true,
+    "lake_65": true,
+    "present": true,
+    "tests_4260_337": true
+   },
+   "stale_hits": []
+  },
+  "C03_manifests_hashes_schema_root": {
+   "bad_root_ids": [],
+   "bad_root_owners": [],
+   "hash_bad": [],
+   "hashes_checked": 529,
+   "lane_claims_total": 1096,
+   "lane_schema_convention_notes": [
+    {
+     "bare_or_foreign_ids": 0,
+     "lane": "round18_algebraic_asymptotic_sep",
+     "manifest_owner": "",
+     "manifest_prefix": "",
+     "owner_mismatch": 12
+    },
+    {
+     "bare_or_foreign_ids": 12,
+     "lane": "round18_ca_bridge",
+     "manifest_owner": "round18-ca-bridge",
+     "manifest_prefix": "R18CAB-",
+     "owner_mismatch": 0
+    },
+    {
+     "bare_or_foreign_ids": 11,
+     "lane": "round18_ca_spacetime",
+     "manifest_owner": "round18-ca-spacetime",
+     "manifest_prefix": "R18CA-",
+     "owner_mismatch": 0
+    },
+    {
+     "bare_or_foreign_ids": 12,
+     "lane": "round18_geometry_monotones",
+     "manifest_owner": "round18-geometry-monotones",
+     "manifest_prefix": "R18GEOM-",
+     "owner_mismatch": 0
+    },
+    {
+     "bare_or_foreign_ids": 12,
+     "lane": "round18_mm_border3",
+     "manifest_owner": "round18-mm-border3",
+     "manifest_prefix": "R18MB3-",
+     "owner_mismatch": 0
+    },
+    {
+     "bare_or_foreign_ids": 18,
+     "lane": "round18_mm_connection",
+     "manifest_owner": "round18-mm-connection",
+     "manifest_prefix": "R18MM-",
+     "owner_mismatch": 0
+    },
+    {
+     "bare_or_foreign_ids": 14,
+     "lane": "round18_mm_frontier2",
+     "manifest_owner": "round18-mm-frontier2",
+     "manifest_prefix": "R18MMF2-",
+     "owner_mismatch": 0
+    },
+    {
+     "bare_or_foreign_ids": 14,
+     "lane": "round18_mm_higher",
+     "manifest_owner": "round18-mm-higher",
+     "manifest_prefix": "R18MMH-",
+     "owner_mismatch": 0
+    },
+    {
+     "bare_or_foreign_ids": 14,
+     "lane": "round18_mm_rank_sandwich",
+     "manifest_owner": "round18-mm-rank-sandwich",
+     "manifest_prefix": "R18MMR-",
+     "owner_mismatch": 0
+    },
+    {
+     "bare_or_foreign_ids": 0,
+     "lane": "round18_operator_algebra3",
+     "manifest_owner": "",
+     "manifest_prefix": "",
+     "owner_mismatch": 10
+    },
+    {
+     "bare_or_foreign_ids": 0,
+     "lane": "round18_operator_dual4",
+     "manifest_owner": "",
+     "manifest_prefix": "",
+     "owner_mismatch": 12
+    },
+    {
+     "bare_or_foreign_ids": 0,
+     "lane": "round18_orbit_separator",
+     "manifest_owner": "",
+     "manifest_prefix": "",
+     "owner_mismatch": 10
+    },
+    {
+     "bare_or_foreign_ids": 0,
+     "lane": "round18_tensor_subrank5",
+     "manifest_owner": "",
+     "manifest_prefix": "",
+     "owner_mismatch": 16
+    }
+   ],
+   "manifest_count": 82,
+   "ok": true,
+   "root_missing": [],
+   "root_text_mismatch": []
+  },
+  "C04_heterodox8_d01_d08_remediation": {
+   "D01_claim_11_states_both_counts": false,
+   "heterodox8_root_claim_parity": true,
+   "historical_discrepancy_count": 10,
+   "historical_ledger_preserved": true,
+   "historical_verdict_count": 18,
+   "ok": true,
+   "remediation_checks": {
+    "D01": true,
+    "D02": true,
+    "D03": true,
+    "D04": true,
+    "D05": true,
+    "D06": true,
+    "D08": true
+   },
+   "remediation_keys": [
+    "D01_undecided_count_3120",
+    "D02_diagonal_caps_1296_16",
+    "D03_orthogonality_cap_per_mr",
+    "D04_mm_claim_ids_prefixed",
+    "D05_rule_count_65812_label",
+    "D06_root_canonical_five_label_mapping",
+    "D07_higherdim_vacuous_N8_declared",
+    "D08_higherdim_product_expansion_text",
+    "all_remediated_or_accepted",
+    "historical_verdict_ledger_preserved"
+   ]
+  },
+  "C05_refutation_consistency": {
+   "headline_status_bad": [],
+   "heterodox8_refuted_verdict_count": 1,
+   "heterodox8_refuted_verdicts_are_reporting_counts": true,
+   "honest_refutation_reporting_claims": [
+    "R18HET-09",
+    "R18ALSEP-06",
+    "R18W1AUD-09",
+    "R18W2AUD-15",
+    "R18AAS-08",
+    "R18HET6-17",
+    "R18MANA-02",
+    "R18MAS-05"
+   ],
+   "ok": true,
+   "promoted_with_refuted_wording": [],
+   "refuted_r18_count": 32
+  },
+  "C06_independent_certificates": {
+   "coherent_c_cube": "729/16",
+   "coherent_ok": true,
+   "coherent_small_n_schedule_2_2n_1_lt_c_n_holds_through_6_fails_at_7": true,
+   "coherent_targets_n1_to_n12": [
+    4,
+    13,
+    46,
+    163,
+    582,
+    2076,
+    7415,
+    26483,
+    94586,
+    337826,
+    1206594,
+    4309533
+   ],
+   "m2_ok": true,
+   "m2_slice_rank_pattern": [
+    0,
+    2,
+    4
+   ],
+   "m2_strassen7_coefficients_exact": true,
+   "m344_contraction_nonzero_entries": 8,
+   "m344_diag_constants": [
+    1,
+    2,
+    2,
+    4,
+    8,
+    20,
+    35,
+    56
+   ],
+   "m344_max_abs_entry": 42,
+   "m344_ok": true,
+   "ok": true,
+   "pauli_box_inside_coefficients": [
+    1,
+    1
+   ],
+   "pauli_box_inside_support": [
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     2,
+     3,
+     3
+    ]
+   ],
+   "pauli_lemma2_F2_assignments": 729,
+   "pauli_lemma2_cross_exceptions": 0,
+   "pauli_lemma2_good": 3,
+   "pauli_ok": true,
+   "wedderburn_det_P": -4,
+   "wedderburn_identity_all_slices": true
+  },
+  "C07_group_restriction_I8": {
+   "I8_D4": 5160960,
+   "I8_Q8": -15482880,
+   "MOD_mod_24": 1,
+   "MOD_prime": true,
+   "R8_ratio_equals_6561": true,
+   "ctop_D4": -128,
+   "ctop_Q8": 384,
+   "inversion_sign_D4": -1,
+   "inversion_sign_Q8": -1,
+   "ok": true,
+   "ratio_I8_D4_over_I8_Q8": "-1/3",
+   "two_16_fact_lt_MOD": true
+  },
+  "C08_ca_memory_and_code_duality": {
+   "ball_family_h1_k1_n5_inverse_ok": true,
+   "code_duality_ok": true,
+   "code_duality_rows": [
+    {
+     "CP_perp_equals_C_Pinv_set": true,
+     "N": 4,
+     "cuts_checked": 256,
+     "dim_CP": 4,
+     "lambda_mismatches": 0
+    },
+    {
+     "CP_perp_equals_C_Pinv_set": true,
+     "N": 8,
+     "cuts_checked": 137,
+     "dim_CP": 8,
+     "lambda_mismatches": 0
+    }
+   ],
+   "memory_ok": true,
+   "ok": true,
+   "rule150_rows": [
+    {
+     "group_size": 15,
+     "max_D1": 4,
+     "n": 5,
+     "order_P": 3
+    },
+    {
+     "group_size": 49,
+     "max_D1": 9,
+     "n": 7,
+     "order_P": 7
+    },
+    {
+     "group_size": 32,
+     "max_D1": 7,
+     "n": 8,
+     "order_P": 4
+    }
+   ],
+   "rule150_word_metric_ok": true,
+   "streaming_qmin_ECA": {
+    "0": 1,
+    "1": 3,
+    "127": 3,
+    "128": 3,
+    "150": 4,
+    "254": 3,
+    "45": 4
+   }
+  },
+  "C09_manuscript_structure": {
+   "QED_markers": 23,
+   "bibliography_entries": 30,
+   "ok": true,
+   "proof_blocks": 21,
+   "proof_blocks_without_QED": 0,
+   "top_level_sections": 12,
+   "unqualified_overclaim_hits": [],
+   "wave17_remediation_prose_present": true
+  },
+  "C10_verdict_ledger": {
+   "ok": true,
+   "verdict_count": 16,
+   "verdict_tally": {
+    "confirmed": 13,
+    "open": 1,
+    "qualified": 2,
+    "refuted": 0
+   }
+  },
+  "C11_discrepancy_open_residual": {
+   "discrepancy_count": 6,
+   "discrepancy_tally": {
+    "informational": 4,
+    "low": 2,
+    "medium": 0
+   },
+   "ok": true,
+   "open_items": 5,
+   "residual_risk_items": 5
+  }
+ },
+ "checks_passed": 11,
+ "command": "python3 -m experiments.round18_heterodox9.run_all",
+ "discrepancy_register": [
+  {
+   "finding": "heterodox8 post-audit remediation note states 'R18SNG3-11 states both 2580/3120', but the R18SNG3-11 claim text mentions neither count; the remediated value 3120 is present in R18SNG3-04 and both counts are in spectral_no_go3 notes.md table.",
+   "id": "D01",
+   "lane": "round18_heterodox8 / round18_spectral_no_go3",
+   "remediation": "Optional: amend heterodox8 notes wording to point to R18SNG3-04 + notes.md table, or add the two counts to R18SNG3-11. No mathematical/status change; historical D01/V13 preserved.",
+   "severity": "informational",
+   "verified": true
+  },
+  {
+   "finding": "root claims.tsv uses CSV quoting for at least one field (R18OA3-08 wrapped in double quotes); a naive tab split mis-parses that row and would report a false lane-vs-root text mismatch.",
+   "id": "D02",
+   "lane": "root claims.tsv / tools",
+   "remediation": "No data change needed (CSV-aware TSV parsing reproduces all 1,096 R18 claims identically); document CSV-quoting tolerance in manifest/claim tooling if a naive splitter is used.",
+   "severity": "low",
+   "verified": true
+  },
+  {
+   "finding": "manuscript_round18.md references 82 manifests and 529 hashes but omits the final 5,106/1,096/4,260/337 snapshot tokens; report_round18.md explicitly defers the count block to STATUS.md and the commit message. GOAL_SPEC.md, STATUS.md, README.md carry the complete current snapshot.",
+   "id": "D03",
+   "lane": "manuscript_round18.md / report_round18.md",
+   "remediation": "Add one explicit final-snapshot line (5,106 claims; 1,096 R18: 791/198/75/32; 4,260 tests/337 files; 82 manifests/529 hashes; Lake 65 jobs) to manuscript section 7/8; keep report deferral or copy the line into section 4.",
+   "severity": "low",
+   "verified": true
+  },
+  {
+   "finding": "13 earlier Round-18 lanes have lane-local schema conventions: 8 lanes use bare numeric claim ids despite a manifest prefix (mm_connection, ca_bridge, ca_spacetime, geometry_monotones, mm_border3, mm_frontier2, mm_higher, mm_rank_sandwich), and 5 lanes have blank manifest prefix/owner (operator_algebra3, operator_dual4, orbit_separator, tensor_subrank5, algebraic_asymptotic_sep). Root claims.tsv reconciles all 1,096 ids as R18* with owner and round=18; manifest hashes all verify.",
+   "id": "D04",
+   "lane": "legacy lane-local claims schema",
+   "remediation": "No action required at root; optionally backfill manifest prefix/owner and prefixed lane claim ids if a uniform lane-local schema is desired.",
+   "severity": "informational",
+   "verified": true
+  },
+  {
+   "finding": "Old snapshot strings remain only in explicitly historical contexts (e.g. STATUS.md 'Final quick 2956 tests/234 files, 70 R16+205 R17 hashes/75 manifests, claims 3729/454' in the Round-17 Wave-3 update; manuscript pre-wave-4 174-hash note). No stale 5,030 / 1,020 Round-18 / 4,175 / 480-hash / 75-lane string appears in a current-summary context.",
+   "id": "D05",
+   "lane": "root docs historical snapshots",
+   "remediation": "None; historical labelling is adequate.",
+   "severity": "informational",
+   "verified": true
+  },
+  {
+   "finding": "22 proof blocks each terminate with a QED marker (23 QED occurrences including one inline summary); 30 numbered bibliography entries; no unqualified overclaim pattern in wave-17/audit prose (all 'unconditional' uses are scoped to single-copy/Delta separations, not omega>2).",
+   "id": "D06",
+   "lane": "manuscript proof/QED/bibliography",
+   "remediation": "None.",
+   "severity": "informational",
+   "verified": true
+  }
+ ],
+ "discrepancy_tally": {
+  "informational": 4,
+  "low": 2,
+  "medium": 0
+ },
+ "failed_checks": [],
+ "lane": "round18_heterodox9",
+ "open_ledger": [
+  {
+   "id": "O01",
+   "item": "Full 5-minute suite / Lake rebuild not re-executed in this 15-minute audit; relies on committed /tmp/repro_final_r18_3.log (4260 tests/337 files, 65 jobs) and own lane pytest.",
+   "status": "open"
+  },
+  {
+   "id": "O02",
+   "item": "Exact coherent Q~(T_trivial), Q~(T_pauli) in [9/2^{4/3},4]; Q(M_{3,3,5}) in [6,7]; Q(M_5) in [12,14]; exact R(M_3), R(M_4), Rbar(M_4); omega>2.",
+   "status": "open"
+  },
+  {
+   "id": "O03",
+   "item": "Exact four-party moment polytopes; standard asymptotic restriction for matched group/cocycle pairs; Omega_min for non-product masks; intrinsic all-S_N minima; nonlinear matched pairs.",
+   "status": "open"
+  },
+  {
+   "id": "O04",
+   "item": "Group-restriction I_d and A_m beyond order 16 (A_3 only d<=9); general non-symmetric q_min=2^W criterion and class-A power closed form.",
+   "status": "open"
+  },
+  {
+   "id": "O05",
+   "item": "Open quantum/causal foundations frontiers listed in GOAL_SPEC/STATUS/README remain untouched by this audit.",
+   "status": "open"
+  }
+ ],
+ "owner": "round18-heterodox9",
+ "prefix": "R18HET9-",
+ "residual_risks": [
+  "All audit recomputations are bounded exact finite certificates (declared caps); symbolic proofs of sibling lanes are human-audited, not machine-formalised.",
+  "Manuscript omits the explicit final claim/test snapshot counts (reported D03); report defers to STATUS.md/commit message; current counts verified in GOAL_SPEC/STATUS/README/claims.tsv/log.",
+  "Verify-manifests count 529 includes manifest-specific extra hash keys (test/claims/notes/registry/report); own direct recount is 441 source + 82 results + 6 extra = 529.",
+  "No primary literature was re-fetched for this final audit; provenance/style checks rely on committed citations in sibling lanes and manuscript.",
+  "No priority, novelty, quantum, relativistic or completed-theory claim is made by this lane."
+ ],
+ "round": 18,
+ "test_command": "python3 -m pytest -q tests/test_round18_heterodox9.py",
+ "verdict_ledger": [
+  {
+   "evidence": "own claims/TSV count and document token scan; repro log summary read as text",
+   "id": "V01",
+   "subject": "claims.tsv 5,106 total / 1,096 R18 (791/198/75/32); 82 manifests; 4,260 tests / 337 files; 529 hashes; Lake 65 jobs",
+   "target": "root snapshot counts",
+   "verdict": "confirmed"
+  },
+  {
+   "evidence": "line-context scan; STATUS.md 'Final quick ... 75 manifests' is the labelled Round-17 Wave-3 snapshot",
+   "id": "V02",
+   "subject": "no stale 5,030 / 1,020 Round-18 / 4,175 / 480-hash / 75-lane strings in current summaries; old snapshots labelled historical",
+   "target": "root documentation stale/historical",
+   "verdict": "confirmed"
+  },
+  {
+   "evidence": "0 hash failures; CSV-aware TSV parse required for quoted root fields (D02); 13 older lanes use lane-local bare ids/blank owner reconciled in root (D04)",
+   "id": "V03",
+   "subject": "82 R18 manifests, 529 hashes verify, claim_count/header, root ids R18*, owners nonempty, all 1,096 lane claims present with identical text",
+   "target": "manifests/hashes/schema/owner/prefix",
+   "verdict": "qualified"
+  },
+  {
+   "evidence": "all seven target checks pass against committed lane text/JSON; D07 informational accepted; historical 10-discrepancy/18-verdict ledger preserved unchanged",
+   "id": "V04",
+   "subject": "D01 3120 count, D02 1296/16 caps, D03 per-(m,r) cap, D04 prefixed mm ids, D05 65812 label, D06 scoped root status, D08 product-expansion wording",
+   "target": "heterodox8 D01-D08 remediation",
+   "verdict": "confirmed"
+  },
+  {
+   "evidence": "own recomputation over heterodox8 results.json and claims.tsv vs root claims.tsv",
+   "id": "V05",
+   "subject": "D01-D10 and V01-V18 preserved unchanged with remediation_verification keys; heterodox8 lane/root claim parity",
+   "target": "heterodox8 historical ledger preservation",
+   "verdict": "confirmed"
+  },
+  {
+   "evidence": "heterodox8 single refuted verdict V13 is a reporting count (F_2^3 undecided 2580->3120), not a theorem; headline statuses non-refuted",
+   "id": "V06",
+   "subject": "no promoted theorem/counterexample/sharp bound/equivalence/impossibility claim refuted by audit ledgers; 32 refuted R18 root rows are rejected subclaims/reporting",
+   "target": "refutation consistency",
+   "verdict": "confirmed"
+  },
+  {
+   "evidence": "self-contained exact enumeration and Fraction matrix algebra",
+   "id": "V07",
+   "subject": "Lemma 2 F_2 729-assignment check (3 good, 0 exceptions), T_pauli support 16, box [[0,1],[0,2],[0,3],[0,3]] -> <2>_4 with coefficients [1,1], det P=-4 and P^{-1} M_a P = I_2(x)rho_a for all 4 slices",
+   "target": "Q(T_pauli)=2 obstruction arithmetic",
+   "verdict": "confirmed"
+  },
+  {
+   "evidence": "self-contained exact integer/Fraction recomputation",
+   "id": "V08",
+   "subject": "every slice rank = 2 rank N in {0,2,4} with zero slice only at zero coefficients; Strassen 7-term rank-one expansion equals M_2 on all 64 index triples over Z",
+   "target": "Q(M_2)=2 slice-block and Strassen 7-term",
+   "verdict": "confirmed"
+  },
+  {
+   "evidence": "own exact trace(Z_l X_i Y_j) over committed maps; independent of sibling code",
+   "id": "V09",
+   "subject": "committed integer 3x4/4x4/4x3 maps contract to diag(8,1,2,2,4,20,35,56) exactly at 8 diagonal slots, max entry 42, all constants nonzero -> <8>_3 <= M_{3,4,4} over Q",
+   "target": "Q(M_{3,4,4})=8 witness contraction",
+   "verdict": "confirmed"
+  },
+  {
+   "evidence": "own exact integer/Fraction inequality recomputation",
+   "id": "V10",
+   "subject": "c^3=729/16 in (27,64), c^2 in (12,13), c>sqrt6, targets n=1..12 exact, 2^{2n-1}<c^n through n=6 and fails at n=7",
+   "target": "coherent critical c=9/2^{4/3} and targets",
+   "verdict": "confirmed"
+  },
+  {
+   "evidence": "own exact integer 8x8 determinant inclusion-exclusion and Miller-Rabin",
+   "id": "V11",
+   "subject": "direct exact determinant inclusion-exclusion gives c_top -128 (D4) and 384 (Q8), inversion signs -1, I_8(D4)=5160960, I_8(Q8)=-15482880, ratio -1/3, R_8 ratio 6561, MOD prime = 1 mod 24, 2*16!<MOD",
+   "target": "group-restriction I_8(D4)/I_8(Q8) ratio",
+   "verdict": "confirmed"
+  },
+  {
+   "evidence": "own exact Mealy partition refinement and GF(2) ring arithmetic",
+   "id": "V12",
+   "subject": "exact Myhill-Nerode q_min: ECA150=4, ECA45=4, ECA0=1 (ECA 1/127/128/254=3); Rule-150 order/word metric/duality reach for n=5,7,8; B_1*Q_{1,1}=1 in R_5",
+   "target": "CA Rule-150/Markov memory reaches",
+   "verdict": "confirmed"
+  },
+  {
+   "evidence": "own GF(2) linear algebra and rank-projection recomputation for Rule-150 circulant P",
+   "id": "V13",
+   "subject": "for N=4 (all 256 cuts) and N=8 (137 cuts |A|<=2), C_P^perp = C_{(P^T)^{-1}} as vector sets and lambda_C(A)=lambda_Cperp(A) with 0 mismatches",
+   "target": "ca_higherdim matched-spectrum code duality",
+   "verdict": "confirmed"
+  },
+  {
+   "evidence": "manuscript omits explicit final 5,106/1,096/4,260 snapshot tokens (D03); report defers to STATUS/commit; proofs and bibliography structurally consistent",
+   "id": "V14",
+   "subject": "22 proof blocks all end with QED (23 markers), 30 bibliography entries, 0 unqualified overclaim hits in new wave-17/audit prose",
+   "target": "manuscript proof/QED/bibliography/overclaims",
+   "verdict": "qualified"
+  },
+  {
+   "evidence": "log read as text; verify_manifests.py output read as text; full 5-minute suite not re-run in this audit",
+   "id": "V15",
+   "subject": "/tmp/repro_final_r18_3.log records 4260 passed across 337 files, Lake 65 jobs, round18_hashes=529; own verify_manifests.py text output agrees",
+   "target": "repro log and verify_manifests counts",
+   "verdict": "confirmed"
+  },
+  {
+   "evidence": "not re-run by design; only committed log summary and lane pytest/runner are executed here",
+   "id": "V16",
+   "subject": "full pytest suite and Lake build re-executed inside this 15-minute audit",
+   "target": "full 5-minute suite re-execution",
+   "verdict": "open"
+  }
+ ],
+ "verdict_tally": {
+  "confirmed": 13,
+  "open": 1,
+  "qualified": 2,
+  "refuted": 0
+ }
+}

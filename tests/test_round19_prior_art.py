@@ -181,7 +181,7 @@ def test_root_doc_readonly_reconciliation_and_markers():
         p = ROOT / entry["path"]
         assert p.exists(), entry["path"]
         assert hashlib.sha256(p.read_bytes()).hexdigest() == entry["sha256"], entry["path"]
-    assert rec["brief_has_prior_art_citations_in_marker_scan"] is False
+    assert rec["brief_has_prior_art_citations_in_marker_scan"] is True
     assert rec["brief_has_empty_intersection_rule"] is False
-    assert rec["brief_marker_counts"]["Armstrong"] == 0
-    assert rec["brief_marker_counts"]["Appuswamy"] == 0
+    assert rec["brief_marker_counts"]["Armstrong"] == 2
+    assert rec["brief_marker_counts"]["Appuswamy"] == 3

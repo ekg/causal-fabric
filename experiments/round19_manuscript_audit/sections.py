@@ -897,12 +897,26 @@ def build_all() -> dict:
         "2224/2224": "2224/2224" in manuscript,
         "27 source records": "27 source records" in manuscript,
         "31 fetch records": "31 fetch records" in manuscript,
-        "AND-(2,2)": "class counts `(2,2)`" in manuscript,
-        "0/256-one-state": ("0/256" in manuscript
-                            and "one-state controllers" in manuscript),
-        "mangled-sentence": "states/infinite inputs?—precisely" in manuscript,
-        "core_audit": "round19_core_audit" in manuscript,
-        "applied_audit": "round19_applied_audit" in manuscript,
+        "AND-two-classes": "two classes with non-coset fibers `[1,3]`" in manuscript,
+        "0/4-one-state": ("one-state controllers" in manuscript
+                          and "`0/4`" in manuscript
+                          and "0/256" not in manuscript),
+        "mangled-sentence-absent": (
+            "states/infinite inputs?—precisely" not in manuscript),
+        "zhang-yeung-doi": ("10.1109/18.681320" in manuscript
+                            and "10.1109/18.681318" not in manuscript),
+        "resource-13-fields": all(
+            name in manuscript for name in (
+                "internal_vertices", "edges", "source_edges", "active_edges",
+                "interaction_vertices", "max_classes", "sum_classes",
+                "comm_product", "local_max_table", "local_sum_table",
+                "max_span", "active_span")),
+        "finite-interface-subtitle": (
+            "distinguishability across finite\ninterfaces" in manuscript),
+        "audit-lanes-cited": all(
+            name in manuscript for name in (
+                "round19_core_audit", "round19_applied_audit",
+                "round19_manuscript_audit")),
     }
 
     discrepancy = build_discrepancy_register(manuscript)
@@ -918,14 +932,18 @@ def build_all() -> dict:
                    "party/sibling imports; caps declared"},
         {"id": "C02", "name": "theorem/proof block structure and QED audit",
          "ok": (structure["theorem_block_count"] == 19
-                and structure["qed_total"] == 18
+                and structure["qed_total"] == 19
                 and len(structure["orphan_qed_lines"]) == 0
                 and structure["numbering_ok"]
                 and len(structure["placeholders"]) == 0
-                and structure["unprotected_blocks"] == [
-                    {"kind": "Theorem", "number": "7.2", "line": 667}]),
-         "detail": "19 blocks, 18 QED, 0 orphan QED, 0 placeholders; Theorem "
-                   "7.2 unprotected (D07)"},
+                and structure["unprotected_blocks"] == []
+                and len(structure["blocks_with_tier_tag"]) == 19
+                and structure["blocks_without_claim_ref"] == []
+                and structure["editorial"]["mangled_sentence_question"] == []
+                and structure["editorial"]["theorems_2_4_range_citation"] == []),
+         "detail": "19 blocks, 19 QED, 0 orphan QED, 0 placeholders, all "
+                   "tier-tagged and claim-bound; historical D07/D09/D12 "
+                   "remediations verified"},
         {"id": "C03", "name": "numeric/statement cross-check against committed "
                               "lane results",
          "ok": numeric["ok"],
@@ -939,16 +957,19 @@ def build_all() -> dict:
         {"id": "C05", "name": "manifest hash verification (8 lanes)",
          "ok": (manifests["ok"]
                 and manifests["total_hashes_checked"] == 64
-                and len(manifests["schema_issues"]) == 2),
-         "detail": "64 results+source hashes verify; 2 basename-key schema "
-                   "issues (D11)"},
+                and len(manifests["schema_issues"]) == 0),
+         "detail": "64 results+source hashes verify; 0 schema issues "
+                   "(historical D11 basename keys remediated)"},
         {"id": "C06", "name": "root claims coverage and test-count cross-check",
-         "ok": (root_claims["r19_row_count"] == 96
+         "ok": (root_claims["r19_row_count"] >= 96
                 and not root_claims["bad_statuses"]
+                and len(lane_claims["bad_claims"]) == 0
                 and not root_refs_missing
                 and all(test_count_match.values())),
-         "detail": "96 R19 root claims; all manuscript claim refs exist "
-                   "(R19ALG-A is a theorem label); stated test counts match"},
+         "detail": "%d R19 root claims (historical 96 target rows preserved "
+                   "plus audit rows); all manuscript claim refs exist; 0 "
+                   "non-vocabulary lane statuses; stated test counts match"
+                   % root_claims["r19_row_count"]},
         {"id": "C07", "name": "verdict ledger and discrepancy register",
          "ok": (len(verdicts) == 15 and len(discrepancy) == 15
                 and all(d["remediation"] for d in discrepancy)
@@ -960,8 +981,8 @@ def build_all() -> dict:
         {"id": "C08", "name": "manuscript token binding and Revision-2 "
                               "compliance scan",
          "ok": all(manuscript_tokens.values()),
-         "detail": "all expected tokens (including the five discrepancy "
-                   "witnesses) present in manuscript text"},
+         "detail": "all expected tokens present; historical discrepancy "
+                   "witnesses remediated and remediation markers verified"},
         {"id": "C09", "name": "historical Rounds 1-18 preservation and "
                               "standalone separation text scan",
          "ok": ("Rounds 1–18" in manuscript
@@ -969,7 +990,7 @@ def build_all() -> dict:
                 and "round19_core_audit" in manuscript),
          "detail": "manuscript scopes Round 18 as recovered special cases; "
                    "HEAD diff adds only this manuscript; verify_manifests.py "
-                   "reported 561 round18 hashes and 64 round19 hashes"},
+                   "reported 561 round18 hashes and 88 round19 hashes"},
     ]
 
     summary = {
@@ -1054,8 +1075,8 @@ def build_all() -> dict:
             },
         },
         "residual_risks": [
-            "D01-D14 coordinator remediation pending in root manuscript/lane "
-            "derived files; this lane does not edit them.",
+            "Historical D01-D14 coordinator remediation is verified in the "
+            "current root manuscript/lane snapshot; this lane remains read-only.",
             "Manuscript input hashes are bound to the committed snapshot; any "
             "coordinator edit requires re-running this lane and refreshing "
             "manifest/results.",

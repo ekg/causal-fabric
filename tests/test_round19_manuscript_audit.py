@@ -108,17 +108,15 @@ def test_all_declared_checks_pass():
 def test_structure_proof_qed_audit():
     st = RESULTS["structure_audit"]
     assert st["theorem_block_count"] == 19
-    assert st["qed_total"] == 18
+    assert st["qed_total"] == 19
     assert st["orphan_qed_lines"] == []
     assert st["numbering_ok"] is True
     assert st["placeholders"] == {}
-    assert st["unprotected_blocks"] == [
-        {"kind": "Theorem", "number": "7.2", "line": 667}]
-    assert st["blocks_without_claim_ref"] == [
-        {"kind": "Proposition", "number": "5.2", "line": 501}]
-    assert st["blocks_with_tier_tag"] == []
-    assert st["editorial"]["mangled_sentence_question"] == [328]
-    assert st["editorial"]["theorems_2_4_range_citation"] == [805]
+    assert st["unprotected_blocks"] == []
+    assert st["blocks_without_claim_ref"] == []
+    assert len(st["blocks_with_tier_tag"]) == 19
+    assert st["editorial"]["mangled_sentence_question"] == []
+    assert st["editorial"]["theorems_2_4_range_citation"] == []
     assert st["references_present"]["core_audit"] is True
     assert st["references_present"]["applied_audit"] is True
 
@@ -128,10 +126,10 @@ def test_numeric_crosscheck_and_spot_checks():
     assert nc["total"] == len(nc["rows"]) == 64
     assert nc["failed"] == 0
     assert nc["failed_ids"] == []
-    assert nc["probe_ids"] == ["P06"]
+    assert nc["probe_ids"] == []
     probe = [r for r in nc["rows"] if r["id"] == "P06"][0]
     assert probe["expected"] == "10.1109/18.681320"
-    assert probe["actual"] == "10.1109/18.681318"
+    assert probe["actual"] == "10.1109/18.681320"
     spot = RESULTS["spot_checks"]
     assert all(v["ok"] for v in spot.values())
     assert spot["partition_meet_prop_2_4"]["meet_classes"] == 3
@@ -176,10 +174,9 @@ def test_manifest_verification_and_root_claims():
     assert len(mv["lanes"]) == 8
     assert mv["total_hashes_checked"] == 64
     assert mv["mismatches"] == []
-    assert [x["lane"] for x in mv["schema_issues"]] == [
-        "round19_resource", "round19_cybernetics"]
+    assert mv["schema_issues"] == []
     rc = RESULTS["root_claims"]
-    assert rc["r19_row_count"] == 96
+    assert rc["r19_row_count"] == 135
     assert rc["bad_statuses"] == []
     assert rc["manuscript_claim_refs_missing"] == []
     assert rc["lane_claim_counts"]["claim_counts"] == {
@@ -188,8 +185,7 @@ def test_manifest_verification_and_root_claims():
         "round19_ca_recovery": 13, "round19_cybernetics": 12,
         "round19_prior_art": 16}
     bad = rc["lane_claim_counts"]["bad_claims"]
-    assert len(bad) == 9
-    assert all(b[0] == "round19_gap" for b in bad)
+    assert bad == []
     assert all(rc["cited_test_counts_match"].values())
     for entry in RESULTS["input_snapshot"]["root_files"]:
         p = ROOT / entry["path"]

@@ -522,7 +522,7 @@ def relax_decoupled_lp(net):
     global realization all shadows equal b_e).  Local constraints are imposed
     per vertex (cardinality form of the exact partition constraint):
       * output j:  sum_{i in In(j)} b_{j,i} >= log2 |ker F_j|
-      * internal v: b_{v,e} >= sum_{i in In(v)} b_{v,i} for each e in Out(v)
+      * internal v: b_{v,e} <= sum_{i in In(v)} b_{v,i} for each e in Out(v)
       * source:    no constraint (source holds X)
     Objective: min sum_e m_e.  Variables: all incidence budgets + all m_e.
     """
@@ -559,9 +559,9 @@ def relax_decoupled_lp(net):
     for v, ins, outs in net.internal:
         for e in outs:
             a = [Fraction(0)] * nvars
-            a[var[("b", v, e)]] += Fraction(1)
+            a[var[("b", v, e)]] -= Fraction(1)
             for i in ins:
-                a[var[("b", v, i)]] -= Fraction(1)
+                a[var[("b", v, i)]] += Fraction(1)
             ineqs.append((a, Fraction(0)))
     for j, ins, ker in net.outputs:
         a = [Fraction(0)] * nvars

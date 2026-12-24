@@ -95,7 +95,7 @@
       "passed": true
     },
     {
-      "detail": "0/4 memoryless policies and 0/256 m=1 controllers win; 24/256 two-state controllers win; final beliefs {3},{4} share current observation 0 with disjoint safe sets {0},{1}",
+      "detail": "0/4 memoryless policies and 0/4 m=1 controllers win; 24/256 two-state controllers win; final beliefs {3},{4} share current observation 0 with disjoint safe sets {0},{1}",
       "id": "C09",
       "name": "memory-necessity counterexample (minimal memory = 2)",
       "passed": true
@@ -267,7 +267,7 @@
     ]
   },
   "determinism": {
-    "payload_sha256_excluding_determinism": "0d1712efc7513ca2b2c1f0c6d11d1373fe3644a820dd58a633731659acc29ecd",
+    "payload_sha256_excluding_determinism": "d7364a9cb632c0548224267e7dc85943debfe80e288974b85a37a2b6b73fe155",
     "rerun_equal": true
   },
   "discipline_scan": [
@@ -551,6 +551,12 @@
           1
         ]
       },
+      "m1_controller_enumeration": {
+        "first_winner": null,
+        "m": 1,
+        "total_controllers": 4,
+        "winning_controllers": 0
+      },
       "m2_controller_enumeration": {
         "first_winner": {
           "alpha": [
@@ -572,7 +578,7 @@
       },
       "memoryless_policy_count": 4,
       "memoryless_winning_count": 0,
-      "note": "At the final decision two reachable beliefs {3} and {4} both have current observation 0, with disjoint safe action sets {0} and {1}; a stationary memoryless policy or a controller sharing state with the same observation cannot win. Exhaustively 0/4 memoryless policies and 0/256 m=1 controllers (m=1 controller = memoryless policy) win; 24/256 two-state controllers win. Minimal memory is 2.",
+      "note": "At the final decision two reachable beliefs {3} and {4} both have current observation 0, with disjoint safe action sets {0} and {1}; a stationary memoryless policy or a controller sharing state with the same observation cannot win. Exhaustively 0/4 memoryless policies and 0/4 m=1 controllers (the four one-state controllers coincide with the four memoryless policies) win; 24/256 two-state controllers win. Minimal memory is 2.",
       "unrolled_dag": {
         "acyclic": true,
         "all_ok": true,
@@ -681,6 +687,7 @@
           ]
         ]
       ],
+      "history_strategy_total": 8,
       "interaction_tree": {
         "action_symbols_used": [
           0,

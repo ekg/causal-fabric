@@ -44,13 +44,15 @@ def test_manifest_hashes_and_owned_sources():
         "python3 -m pytest -q tests/test_round19_cybernetics.py"
     assert manifest["failed_checks"] == []
     assert manifest["no_floats_no_rng_no_clock_no_sibling_import"] is True
+    prefix = "experiments/round19_cybernetics/"
     owned = {
-        "__init__.py", "core.py", "sections.py", "run_all.py",
-        "notes.md", "claims.tsv", "tests/test_round19_cybernetics.py",
+        prefix + "__init__.py", prefix + "core.py", prefix + "sections.py",
+        prefix + "run_all.py", prefix + "notes.md", prefix + "claims.tsv",
+        "tests/test_round19_cybernetics.py",
     }
     assert set(manifest["source_sha256"]) == owned
     for rel, sha in manifest["source_sha256"].items():
-        p = (REPO / rel) if rel.startswith("tests/") else (BASE / rel)
+        p = REPO / rel
         assert p.exists(), rel
         assert hashlib.sha256(p.read_bytes()).hexdigest() == sha, rel
 

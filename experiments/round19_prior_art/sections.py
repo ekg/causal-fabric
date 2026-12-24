@@ -379,7 +379,7 @@ SOURCE_SPECS = [
         "year": 1998,
         "version": "author-hosted PDF, July 1998",
         "url": "https://www.cs.cornell.edu/courses/cs783/2007fa/papers/ZYnonShannon.pdf",
-        "doi": "10.1109/18.681318",
+        "doi": "10.1109/18.681320",
         "response_ids": ["my1j16mc24va79"],
         "fetch_status": "fetched_primary_pdf",
         "theorem_labels": ["Theorem 3", "Theorem 4", "Theorem 5", "Theorem 6"],

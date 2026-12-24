@@ -76,7 +76,7 @@ constraint is vacuous.)
 
 **R2 — incidence-decoupled relaxation.** Give each `(vertex, edge)` incidence its own shadow budget
 `b_{v,e}` and each edge a charge `m_e ≥ b_{v,e}`; impose the local constraints per vertex only
-(output: `Σ_{In(j)} b ≥ log2|ker F_j|`; internal: `b_{v,e} ≥ Σ_{In(v)} b_{v,i}`; source: none);
+(output: `Σ_{In(j)} b ≥ log2|ker F_j|`; internal: `b_{v,e} ≤ Σ_{In(v)} b_{v,i}`; source: none);
 objective `min Σ m_e`. *Validity:* a global realization with `b_{v,e} = m_e = log2 q_e` is feasible.
 For 2-layer networks (no internal vertices) eliminating shadows gives `m_i + m_j ≥ log2|ker|` per
 output, identical to R1, so `R2 = R1` there. ∎
@@ -98,7 +98,8 @@ also the LP pairwise capacity constraints `q_i q_j ≥ n`. Every realization sat
 
 **R5 — vertexwise relaxed-optimum sum.** `L(v)` = least sum of incident half-edge budgets satisfying
 the vertexwise cardinality constraint; bound `Σ_v L(v) / max_e incidence_degree(e)`.
-*Validity:* `Σ_e b_e · deg(e) ≥ Σ_v L(v)` and `deg(e) ≤ max deg`. ∎ (Weak but valid.)
+*Validity:* `Σ_e b_e · deg(e) ≥ Σ_v L(v)` and `deg(e) ≤ max deg`. ∎ (Very weak: without
+output constraints internal vertex optima degenerate to 0; retained only as a valid declared bound.)
 
 **Declared bound family:** `C_local_bounds = max{R1, R1+R3, R2, R4/R4*, R5}` (for the pairwise
 family the binding bound is R4*, for trees R1+R3, for chains/diamonds R1). The organization gap is

@@ -161,9 +161,13 @@ def audit_snapshot_and_stale():
     # Historical audit target excludes this audit lane itself; the post-integration
     # root independently adds the 12 claims of this lane (5118 total / 1108 r18).
     root_claims_total = len(claims_rows)
-    self_rows = [r for r in claims_rows
+    # Round-19 integrations add later rows; the historical Round-18 audit target
+    # excludes all round-19 rows as well as the post-Round-18 follow-on rows.
+    historical_rows = [r for r in claims_rows if r["round"].strip() != "19"]
+    round19_rows_excluded = root_claims_total - len(historical_rows)
+    self_rows = [r for r in historical_rows
                  if any(r["id"].startswith(p) for p in FOLLOWON_PREFIXES)]
-    total = root_claims_total - len(self_rows)
+    total = len(historical_rows) - len(self_rows)
     r18_all = [r for r in claims_rows if r["round"].strip() == "18"]
     r18 = [r for r in r18_all
            if not any(r["id"].startswith(p) for p in FOLLOWON_PREFIXES)]
@@ -238,6 +242,7 @@ def audit_snapshot_and_stale():
         "ok": checks_ok,
         "claims_total": total,
         "root_claims_total": root_claims_total,
+        "round19_rows_excluded": round19_rows_excluded,
         "r18_claims": len(r18),
         "root_r18_claims": len(r18_all),
         "r18_status_tally": tally,

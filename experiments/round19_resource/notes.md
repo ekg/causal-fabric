@@ -20,7 +20,7 @@ arbitrary functions of the global input in BASE; an optional declared
 `source_legs` set restricts a source edge to a declared subset of input
 coordinates (used for PRODUCT and the shared-XOR regularization certificate).
 
-Resource signature fields: `depth` (longest edge path), `internal_vertices`,
+Resource signature fields (13): `depth` (longest edge path), `internal_vertices`,
 `edges`, `source_edges`, `active_edges` (q_e>=2; interaction edges),
 `interaction_vertices`, `max_classes` (max_e q_e), `sum_classes` (sum_e q_e),
 `comm_product = prod_e q_e` (total communication bits `log2(comm_product)`),
@@ -212,3 +212,14 @@ third-party or sibling imports; AST scan confirms zero float literals and zero
 forbidden imports.  Runner `python3 -m experiments.round19_resource.run_all`
 and lane pytest are deterministic.  Exact source/result hashes are in
 `manifest.json`.
+
+
+**Accounting notes (applied-audit D3–D5).** In serial gluing the interface
+splice is treated as an uncharged boundary (boundary decoders are uncharged);
+the canonical composed vector therefore records `internal_vertices=0` for the
+two-step identity example, while the strict depth/edge/communication
+comparisons are unchanged. `k_min_active_edges`, `min_comm_product` and
+`min_sum_classes` in the memory/tradeoff table are separate optima over
+possibly different edge counts; at `M=6` the minimum class sum `5` is attained
+by the two-edge `(2,3)` star. `BASE` is a single-shot acyclic message-network
+variant with a declared line coordinate, not a layered time semantics.

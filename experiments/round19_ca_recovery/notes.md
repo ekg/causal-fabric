@@ -179,27 +179,18 @@ single d-dimensional box layer of radius vector `(ρ_1,…,ρ_d)` costs
 **Proof.** (i) is the box version of the causal-cone induction of section
 3, now over `∏_i(2u_{s,i}+1)` offsets per layer; the Minkowski sum of box
 radii is the box of summed radii. (ii) is the declared edge/communication
-count. For (iii), any layered presentation with layer box radii `u_s`
-covers at most `u_{s,i}` in coordinate `i`; hence `∑_s u_{s,i} ≥ ρ_i`.
-Each layer with `r≥1` active axes (`u_{s,i}≥1`) has volume factor
-`∏_i(2u_{s,i}+1) ≥ 3^r ≥ 3r` (with equality only when `u_{s,i}=1` on its
-active axes and 0 elsewhere), since `3^r ≥ 3r` for all integers `r≥0`
-(check r=0,1 equality; r≥2 by induction `3^{r}≥3·3^{r-1}≥9(r-1)≥3r`).
-Summing over layers and using total active-axis incidences
-`∑_s r_s ≥ k` gives `∑_s ∏_i(2u_{s,i}+1) ≥ 3∑_s r_s ≥ 3k`, which yields
-`Ω=N·3k` for the product-mask level? Careful: the per-axis `ρ_i` count
-gives each coordinate `i` needs total radius `≥ρ_i`, so a layer with
-`u_{s,i}=v≥1` contributes `2v+1` to volume and `v` to axis coverage.
-Write `V(u)=∏_i(2u_i+1)`. For an axis layer with `u_i=ρ_i` single axis,
-volume `2ρ_i+1`. Summing single-axis layers gives `∑_i(2ρ_i+1)=2∑ρ_i+d`
-(over nonzero axes d; zero axes contribute 1 if included? A layer with zero
-radius in an axis has factor 1, so cost unaffected; for `k` active axes sum
-`2∑_{ρ_i≥1}ρ_i+k`). Lower bound: each layer with active support `S` has
-`∏_{i∈S}(2u_{s,i}+1) ≥ 1+2∑_{i∈S}u_{s,i}` and actually
-`≥∑_{i∈S}(2u_{s,i}+1) - (|S|-1)`? We need exact DP result for all declared
-rows and can prove the general inequality by induction on the number of
-active coordinates: for `r` positive integers `v_i≥1`,
-`∏_i(1+2v_i) ≥ 1 + 2∑ v_i + (r-1)`? Let's check r=1 equality with `1+2v_1`; r=2: `(1+2a)(1+2b)=1+2a+2b+4ab ≥ 1+2a+2b+1` since ab≥1 gives 4ab≥4>1; actually stronger. Need sum over layers: `∑_s ∏_i(2u_{s,i}+1) ≥ ∑_s [2∑_i u_{s,i} + 1_{r_s≥1}] = 2∑_i (∑_s u_{s,i}) + #layers_positive ≥ 2∑_i ρ_i + (#layers positive)`. Since each coordinate with `ρ_i≥1` needs at least one positive layer, but one layer can cover multiple coordinates, #positive layers ≥ 1 not k. Wait the bound `2∑ρ_i + k` is stronger than #layers≥k? Let's test layer covering all coordinates with u_i=1: contributions `3^d`, while `2∑ρ_i + #layers?` For rho_i=1, layer cost 3^d vs formula 2d+d=3d; for d=2, 9≥6 yes; #layers=1 but need +k=+2. The extra `(r-1)` per layer must sum to at least k over d axes: when a layer covers r axes, the stronger inequality `∏_{i∈S}(2u_{s,i}+1) ≥ 2∑_{i∈S}u_{s,i} + r` (for r≥1)? Check r=2,u=(1,1): 9 ≥2*2+2=6 yes; u=(1,2):15≥6+2=8 yes; r=1: 2u+1 =2u+1 (r=1) equality; r=3,(1,1,1):27≥6+3=9. If this holds, summing over layers yields `2∑_i ∑_s u_{s,i} + ∑_s r_s ≥ 2∑ρ_i + k` because each active coordinate `i` is covered by at least one layer, so `∑_s r_s` counts incidences ≥ k. Proof of `∏_{i=1}^r(2u_i+1) ≥ 2∑u_i + r` for integers `u_i≥1`: for r=1 equality. For r≥2, expand: product `≥ 1+2∑u_i + 4∑_{i<j}u_iu_j`; need `1+4∑_{i<j}u_iu_j ≥ r`. Since `∑_{i<j}u_iu_j ≥ C(r,2)`, left `≥1+4C(r,2)=1+2r(r-1) ≥ r` for all r≥1 (equality check r=1 left1≥1; r=2 1+4=5≥2). Therefore the inequality holds and `Ω/N ≥ 2∑ρ_i + k`. Axis layers attain equality: for each active axis `i`, layer `u=(0,…,ρ_i,…,0)` has volume `2ρ_i+1`, sum `2∑_{active}ρ_i+k`. This proves (iii) all d, all product masks. (iv) is the r=d,u_i=ρ_i case `∏(2ρ_i+1) ≥ 2∑ρ_i+d` with strictness from the expansion term `4C(d,2)` for d≥2, ρ_i≥1. (v) support of polynomial product is contained in box of half-widths ρ_i, of size ∏(2ρ_i+1). QED
+count. For (iii), write `r_s` for the number of active coordinates of layer
+`s` (`u_{s,i}>=1`). For any `r>=1` and positive integers `u_1,...,u_r`,
+`∏_{i=1}^r(1+2u_i) >= 1+2∑_i u_i+4∑_{i<j}u_i u_j >= 2∑_i u_i+r`,
+because `1+4 C(r,2)>=r` for all `r>=1`; for `r=1` this is equality
+`1+2u_1=2u_1+1`. Summing over layers gives
+`Omega/N >= 2∑_i∑_s u_{s,i}+∑_s r_s >= 2∑_i ρ_i+k`, since each active
+coordinate `i` is covered by at least one layer and hence
+`∑_s r_s >= k`. The `k` axis layers `u=(0,...,ρ_i,...,0)` attain equality,
+with total `∑_{ρ_i>=1}(2ρ_i+1)=2∑ρ_i+k`. (iv) is the `r=d`, `u_i=ρ_i`
+case with `ρ_i>=1`, where the cross term `4C(d,2)` makes the inequality
+strict for `d>=2`; (v) follows because the support of the polynomial product
+is contained in the box of half-widths `ρ_i`, of size `∏(2ρ_i+1)`. QED
 
 **Certificates.** `box_dp` checks all 36 radius vectors in `{0,1,2}^d`,
 `d=2,3`, against `2∑R_i+k`; `depth_dp` checks `d=2..5`: min split cost
@@ -303,14 +294,14 @@ mod n: 0 once, every other residue twice yes because `-(n-1)≡1` and
 `1` etc. Good), so sum is `1`. Thus `D_k(S^3)` is the inverse. The support
 is the set of residues of `3i` and `-3i` for `i=0..k`, i.e. the two
 residue classes `0` and `n mod 3` in `[0,n-1]` (disjoint since `3∤n`).
-`ρ(P_n)=1`. For `ρ(Q_n)`, `max min(e,n-e)` over those two classes: for
-`n` odd, two consecutive residues `(n-1)/2`? The two residue classes
-include one of each pair at distance `(n-1)/2`; for `n` even `n/2` is in
-the third residue class (since `n/2 mod 3` is not 0 or n mod3? Check
-`n=8, n/2=4≡1, n mod3=2; third class=1 -> excluded`), and the maximal
-distance is `n/2-1=floor((n-1)/2)`; for odd `n=7`, n/2 not integer,
-distance 3=floor((7-1)/2). In general the two classes `{0,r}` with r=1 or2
-meet the pair `{m,m+1}` for `n=2m+1`? For n=7 m=3, classes {0,1}: 3 mod3=0 yes distance3. For n=11 m=5, r=2 classes {0,2}: 5 mod3=2 yes distance5. For n=2m even, need classes contain m-1 or m+1 but not m? `m mod3` is one residue; the other two residues are m±1 mod3; classes are 0 and r where r=n mod3=2m mod3. The excluded class is the third residue; is it `m mod3`? `m mod3` vs 0 and 2m mod3. Need if m≡0 then 2m≡0 so classes {0,0} only one class? But n=6 (3|n) excluded; for n even 3∤n, m not divisible by3? n=8 m=4≡1, 2m≡2 -> classes {0,2}; excluded {1}=m mod3 yes. n=10 m=5≡2, 2m≡1 -> classes {0,1}; excluded {2}=m mod3 yes. Since 2m≡-m mod3, if m≠0 mod3 then residues of m and -m are distinct nonzero; classes are {0,-m}, third is {m}; yes antipode m excluded. Distances max m-1. Good. `P_n=Q_n` iff `P_n^2=1` i.e. `1+S^2+S^{-2}=1` so `S^4=1`, `n|4`; among `n≥4,3∤n` only n=4. QED.
+`ρ(P_n)=1`. The support of `Q_n` is the union of residue classes `{0,r}`
+with `r=n mod 3` in `Z_n`. If `n` is odd, two adjacent residues contain a
+support point at distance `(n-1)/2 = floor((n-1)/2)`. If `n=2m` is even and
+`3∤n`, then `m` is not divisible by 3; `2m≡-m mod 3` means the support
+classes are `{0,-m}` and the antipodal class `{m}` is excluded, so the
+maximum circular distance is `m-1=floor((n-1)/2)`. Finally `P_n=Q_n` iff
+`P_n^2=1`, i.e. `S^4=1`, so `n|4`; among `n>=4, 3∤n` this holds only at
+`n=4`. QED.
 Proof of (4): code duality: `(u,v)∈C_P^⊥` iff `u·x+v·Px=0` for all x
 iff `u=P^T v` (P symmetric) so `C_P^⊥=C_{P^{-1}}=C_Q`. For any linear code
 `C`, `proj_A(C^⊥)^⊥={v∈F_2^A:(v,0)∈C}`, dimension counting gives

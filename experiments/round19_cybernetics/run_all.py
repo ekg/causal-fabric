@@ -217,7 +217,7 @@ def _build_checks(results):
         ["total_controllers"] == 256
         and inter["memory_necessity"]["final_step_safe_sets"]
         ["safe_intersection"] == [],
-        "0/4 memoryless policies and 0/256 m=1 controllers win; 24/256 "
+        "0/4 memoryless policies and 0/4 m=1 controllers win; 24/256 "
         "two-state controllers win; final beliefs {3},{4} share current "
         "observation 0 with disjoint safe sets {0},{1}")
 
@@ -329,7 +329,7 @@ def run():
                  "notes.md", "claims.tsv"):
         path = os.path.join(HERE, name)
         if os.path.exists(path):
-            source_hashes[name] = sha256_file(path)
+            source_hashes[os.path.join("experiments", LANE, name)] = sha256_file(path)
     if os.path.exists(TEST_PATH):
         source_hashes["tests/test_round19_cybernetics.py"] = \
             sha256_file(TEST_PATH)

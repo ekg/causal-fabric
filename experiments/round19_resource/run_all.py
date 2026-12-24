@@ -217,7 +217,7 @@ def run():
                  "notes.md", "claims.tsv"):
         path = os.path.join(HERE, name)
         if os.path.exists(path):
-            source_hashes[name] = sha256_file(path)
+            source_hashes[os.path.join("experiments", LANE, name)] = sha256_file(path)
     if os.path.exists(TEST_PATH):
         source_hashes["tests/test_round19_resource.py"] = sha256_file(TEST_PATH)
 

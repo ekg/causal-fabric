@@ -419,6 +419,9 @@ python3 -m experiments.round19_resource.run_all >/tmp/causal_fabric_round19_reso
 python3 -m experiments.round19_ca_recovery.run_all >/tmp/causal_fabric_round19_ca_recovery.log
 python3 -m experiments.round19_cybernetics.run_all >/tmp/causal_fabric_round19_cybernetics.log
 python3 -m experiments.round19_prior_art.run_all >/tmp/causal_fabric_round19_prior_art.log
+python3 -m experiments.round19_core_audit.run_all >/tmp/causal_fabric_round19_core_audit.log
+python3 -m experiments.round19_applied_audit.run_all >/tmp/causal_fabric_round19_applied_audit.log
+python3 -m experiments.round19_manuscript_audit.run_all >/tmp/causal_fabric_round19_manuscript_audit.log
 python3 -m experiments.round18_coherent_asymptotic3.run_all >/tmp/causal_fabric_round18_coherent_asymptotic3.log
 python3 -m experiments.round18_operator_dual4.run_all >/tmp/causal_fabric_round18_operator_dual4.log
 python3 -m experiments.round18_ca_multirule.run_all >/tmp/causal_fabric_round18_ca_multirule.log

@@ -377,7 +377,7 @@ In the memory example (`T=3, X=6, D=2, A=2, Y=2`, target `{5}`): the probe
 reveals a hidden bit (`y_1 in {0,1}`); at round 2 the two hidden states `{3}`
 and `{4}` both produce current observation `0`, while
 `Safe_1({3}) = {0}` and `Safe_1({4}) = {1}`; intersection is empty. Exhaustive
-enumeration: `0/4` memoryless policies win, `0/256` `m=1` controllers win,
+enumeration: `0/4` memoryless policies win, `0/4` `m=1` controllers win,
 `24/256` `m=2` controllers win, and `16/128` full-history strategies win.
 Minimal controller memory is exactly `2`.
 

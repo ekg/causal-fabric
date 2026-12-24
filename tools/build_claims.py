@@ -367,6 +367,9 @@ ID_PREFIX = {
     "experiments/round19_ca_recovery/claims.tsv": "R19CA-",
     "experiments/round19_cybernetics/claims.tsv": "R19CYB-",
     "experiments/round19_prior_art/claims.tsv": "R19AUD-",
+    "experiments/round19_core_audit/claims.tsv": "R19CAUD-",
+    "experiments/round19_applied_audit/claims.tsv": "R19AAUD-",
+    "experiments/round19_manuscript_audit/claims.tsv": "R19MANA-",
 }
 
 LEDGERS = [
@@ -730,6 +733,9 @@ LEDGERS = [
     "experiments/round19_ca_recovery/claims.tsv",
     "experiments/round19_cybernetics/claims.tsv",
     "experiments/round19_prior_art/claims.tsv",
+    "experiments/round19_core_audit/claims.tsv",
+    "experiments/round19_applied_audit/claims.tsv",
+    "experiments/round19_manuscript_audit/claims.tsv",
 ]
 
 

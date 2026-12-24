@@ -1,6 +1,6 @@
 # A Theory of Necessary Organization
 
-**Finite deterministic message networks, distinguishability across spacetime
+**Finite deterministic message networks, distinguishability across finite
 interfaces, and the gap between local and global realization**
 
 *Round-19 foundational manuscript* · repository `causal-fabric`, clean base
@@ -31,7 +31,7 @@ realization is equivalent to a single simultaneous assignment of equivalence
 relations on the edge set satisfying source, vertex, fanout/capacity and output
 constraints; capacity-free cases collapse to meet propagation, while
 capacities introduce a finite lattice CSP with an exact executable solver and
-bounded certificates. (2) Necessary distinctions: arbitrary spacetime
+bounded certificates. (2) Necessary distinctions: arbitrary finite
 interfaces induce quotient equivalence relations `x ~_A x'` over admissible
 continuations; the quotient `D_E(A)` has a universal minimal property and
 recovers Myhill–Nerode minimization, communication row quotients, partition
@@ -150,7 +150,7 @@ claim names its field/ring, hypotheses and exact certificates.
 
 ### 2.1 The local quotient-factorization theorem
 
-**Theorem 2.1 (local compatibility; `R19FND-02`, all finite `X`).** Let
+**Theorem 2.1 (local compatibility; `R19FND-02`, all finite `X`). [Tier 1]** Let
 `m_i: X -> A_i` (`i in S`, `S` finite possibly empty) and `m_e: X -> A_e` be
 finite maps. There exists a deterministic
 `g: prod_{i in S} A_i -> A_e` with
@@ -184,7 +184,7 @@ new theorem.
 ### 2.2 Global fixed-network realization
 
 **Theorem 2.2 (global realization equivalence; `R19FND-03`, all finite
-DAGs).** Fix finite nonempty `X` and a network `N=(G,I,F,cap)` as in §1.2.
+DAGs). [Tier 3]** Fix finite nonempty `X` and a network `N=(G,I,F,cap)` as in §1.2.
 Then `N` has a realization of `(X,F)` satisfying all edge capacities if and
 only if there exists a **single simultaneous assignment** of equivalence
 relations `R_e` on `X` (one per edge) such that:
@@ -219,7 +219,7 @@ decoupled local relaxations can be strictly weaker, §3). QED
 ### 2.3 Capacity-free collapse and capacitated CSP
 
 **Theorem 2.3 (capacity-free characterization and partial extension;
-`R19FND-04`).** Suppose `cap_e >= |X|` for every edge (no effective
+`R19FND-04`). [Tier 3]** Suppose `cap_e >= |X|` for every edge (no effective
 capacity constraint). Define `R^min` in topological order by setting source
 groups to `B_e`, internal edge groups to the intersection (meet) of incoming
 `R^min` relations, and copy groups equal to their root. Then for every
@@ -244,7 +244,7 @@ running the same closure with fixed groups pinned and checking the resulting
 conditions. QED
 
 **Proposition 2.4 (capacities: monotonicity, attained minima and no least
-element under caps; `R19FND-05`).** Increasing any `cap_e` preserves every
+element under caps; `R19FND-05`). [Tier 3]** Increasing any `cap_e` preserves every
 realization and its cost. If the capacitated feasible set is nonempty, the
 integer cost `C(R)=sum_g |X/R_g|` attains a positive minimum over the finite
 set `prod_e Pi(X)`. Capacitated partial extension is exactly the same finite
@@ -273,8 +273,8 @@ meet/join laws on all triples for `|X|=2,3,4` (8/125/3375, zero failures);
 single-input local-compatibility predictions matching explicit truth tables on
 3/12/60 pairs; joint two-input predictions matching on 7/94/2188 cases;
 `7,425` exact solver calls with zero predictor mismatches; 15 representative
-instances (8 feasible, 7 infeasible) all certificate-verified and cross-checked
-by brute force; and minimal infeasible examples including the cap-2 broadcast
+instances (8 feasible, 7 infeasible) 8 realization certificates verified, 7 exhaustive infeasibility certificates,
+and all 15 instances cross-checked by brute force; and minimal infeasible examples including the cap-2 broadcast
 fanout obstruction and cap-induced `two_index` obstruction. All are Tier-2
 finite statements inside declared caps; the analytic theorems above are not
 promoted from these enumerations.
@@ -298,7 +298,7 @@ Variants cover distributed tuple observations `(F_1,...,F_r)`, multiple output
 ports, interventions `do(u)` represented as additional continuation symbols,
 and composed/adaptive continuations represented by finite interaction trees.
 
-**Theorem 3.1 (universal property and minimal interface; `R19DIST-03`).** For
+**Theorem 3.1 (universal property and minimal interface; `R19DIST-03`). [Tier 3]** For
 finite `X` and deterministic experiments, `~_A` is an equivalence relation and
 `q_A: X -> D_E(A)` is the coarsest sufficient message: a message map
 `m: X -> A_m` is sufficient to compute every `F_A(.,e)` iff
@@ -325,7 +325,7 @@ word set, two incomparable sufficient restricted messages, topology/restricted
 operation witnesses). QED
 
 The lane recovers classical Myhill–Nerode automaton minimization as the
-special case where `X` is states/infinite inputs?—precisely, for a reachable
+special case of sequential state words: for a reachable
 `n`-state DFA the equivalence classes are determined by words of length
 `<= n-1` and equal Moore refinement (exhaustive binary DFA census `n=2`: 64
 automata zero failures; `n=3`: 5,832 zero failures). It also recovers
@@ -383,7 +383,7 @@ to kernel containment.
 
 ### 4.2 Tractable cases and minimal counterexamples
 
-**Theorem 4.1 (`R19GAP-03/04/05`).** For the declared network classes:
+**Theorem 4.1 (`R19GAP-03/04/05`). [Tier 3]** For the declared network classes:
 
 - **Chains:** source -> `e_1 -> ... -> e_L` -> output with final kernel `θ`
   has `C_realizable = L log2|θ|`, achieved by `π_e=θ` on every edge; R1
@@ -410,7 +410,7 @@ diamond requires two edge partitions whose meet is `θ`, and taking both equal
 to `θ` gives cost `2 log2|θ|`, meeting the R1 bound. QED
 
 **Theorem 4.2 (minimal structural counterexample and bounded enumeration;
-`R19GAP-06/07`).** For `|X|=4`, `m=3` broadcast source edges and three pair
+`R19GAP-06/07`). [Tier 2]** For `|X|=4`, `m=3` broadcast source edges and three pair
 outputs with kernels `{2,4}`, exhaustive enumeration of all 512 networks
 (`15^3=3375` relation tuples each) finds 493 networks with `Δ>0` against R1:
 268 fractional-LP artifacts (LP optimum half-integral and realizable product
@@ -430,7 +430,7 @@ integer product optimization over the declared finite partitions. QED
 
 ### 4.3 Scalable unbounded organization gap
 
-**Theorem 4.3 (canonical gadget and product additivity; `R19GAP-08/09/11`).**
+**Theorem 4.3 (canonical gadget and product additivity; `R19GAP-08/09/11`). [Tier 3]**
 Let `G*` be the canonical gadget with `|X|=4`, `m=7` broadcast source edges
 and `21` pair outputs with identity kernels. Its exact realizable minimum is
 `C(G*) = log2(2916) = 2 + 6 log2 3` bits (product `2916=2·3^6`, profile
@@ -479,11 +479,11 @@ Let the finite set be `X=V` a finite-dimensional vector space over a declared
 field `F` (`F2,F3,F5,F7` or `Q`), and let edge messages be `F`-linear maps
 `m_e: V -> W_e` with kernel subspaces `R_e=ker(m_e)`.
 
-**Theorem 5.1 (linear factorization; `R19ALG-A`).** For finite linear maps
+**Theorem 5.1 (linear factorization; `R19ALG-A`). [Tier 3]** For finite linear maps
 `M: V -> U` and `L: V -> W` over a field, the following are equivalent:
 `ker M ⊆ ker L`; `rowspace L ⊆ rowspace M`; there exists a linear map `A`
 with `L=A M`; `rank M = rank [M;L]`; and
-`dim(im L) - dim(rowspace L ∩ rowspace M)=0`. In global networks, a linear
+`dim(rowspace L) - dim(rowspace L ∩ rowspace M)=0`. In global networks, a linear
 edge assignment exists iff the rowspaces `R_e` satisfy source, vertex and
 output containments and rank/capacity inequalities; every linear realization
 induces the normalized monotone submodular rank profile
@@ -498,12 +498,12 @@ reduces to choosing subspace kernels satisfying the same containments; the
 perfect matroid/linear rank profile is submodular because subspace dimension
 is submodular. QED
 
-**Proposition 5.2 (what partitions lose).** Class counts map to ranks as
+**Proposition 5.2 (what partitions lose; `R19ALG-04`). [Tier 3]** Class counts map to ranks as
 `|image(m_e)|=|F|^{r_e}` (so class-count log costs become rank times
 `log2|F|`), joint class counts become `|F|^{rho(S)}`, and conditional costs
 become rank increments. This dictionary is exact for linear partitions, but
 not every finite partition is linear: the binary AND partition on `F2^2` has
-class counts `(2,2)` but non-coset fibers `[1,3]` and period subspace `{0}`
+two classes with non-coset fibers `[1,3]` and period subspace `{0}`
 (dimension 0), so its 1-bit nonlinear cost cannot be realized by a linear
 message of rank 1 (minimal linear rank is 2). Raw class counts need not be
 submodular (`2+2<4+1`); the partition lattice is non-modular (`Pi_3=M_3`,
@@ -518,7 +518,7 @@ so its fibers all have size `|ker|` and class count `|F|^r`. AND has unequal
 fibers so cannot be a coset partition; the listed small witnesses directly
 verify non-submodularity/non-modularity and the rank relaxation gap. QED
 
-**Theorem 5.3 (Ingleton separation and representability; `R19ALG-06`).**
+**Theorem 5.3 (Ingleton separation and representability; `R19ALG-06`). [Tier 3]**
 Ingleton's inequality holds for every 4-subspace quadruple of `F2^2` (all 625
 checked, zero violations) and declared `F3/Q` instances. An explicit
 deterministic profile of four partitions on 8 points has joint class counts
@@ -552,9 +552,9 @@ full CA layout-wise radius uncertainty does not recover from rank alone.
 ### 6.1 Declarative resource coordinates and lower bounds
 
 The lane `round19_resource` declares 13 exact resource fields on finite
-networks (depth, internal vertices, total/source/internal/copy edges, edge
-groups, max/sum class counts, symbolic log2 integer products, interaction
-vertices/edges, locality range, local-table sizes/caps) and variants
+networks (depth, internal_vertices, edges, source_edges, active_edges,
+interaction_vertices, max_classes, sum_classes, comm_product,
+local_max_table, local_sum_table, max_span, active_span) and variants
 BASE/PRODUCT/LOCALITY/LOCAL_CAP/BROADCAST. Cut and path monotonicity hold for
 all finite networks: any cut separating input from all outputs has
 `∏_{e∈C} q_e >= q` (where `q` is the output class count), so
@@ -564,7 +564,7 @@ when `q>=2`. These are exact integer inequalities (no floating-point logs).
 
 ### 6.2 Exact regions and tradeoffs
 
-**Theorem 6.1 (BASE collapse/star normal form; `R19RES-03`).** In BASE (a
+**Theorem 6.1 (BASE collapse/star normal form; `R19RES-03`). [Tier 3]** In BASE (a
 fixed single output behavior with free output boundary), every realization is
 coordinatewise dominated by a depth-1 star using the same source messages at
 the uncharged output. A star with capacities `c_i` realizes `F` iff there exist
@@ -582,7 +582,7 @@ or sum of integer factors with product at least `q` gives the stated exact
 region. QED
 
 **Theorem 6.2 (serial composition, product and amortization;
-`R19RES-04/05/06`).** Serial boundary gluing adds depth/edges/class sums,
+`R19RES-04/05/06`). [Tier 3]** Serial boundary gluing adds depth/edges/class sums,
 takes maxima of max coordinates, and multiplies communication products; its
 optimum is not additive (two `q=2` steps compose to depth 2/edges 2/product 4
 vs direct identity depth 1/edge 1/product 2). PRODUCT (coordinate-respecting
@@ -630,7 +630,7 @@ layers, and a delay-`d` causal streaming transducer embeds as a uniform
 time-expanded finite network whose state-edge class count is the
 Myhill–Nerode residual count.
 
-**Theorem 7.1 (causal-cone bridge; `R19CA-02/03/04/07`).** In model `N`, for
+**Theorem 7.1 (causal-cone bridge; `R19CA-02/03/04/07`). [Tier 3]** In model `N`, for
 every edge `e` the message `m_e` factors through the boundary inputs in the
 ancestor set `Anc(e)`; hence every output `F_k` factors through its ancestral
 boundary inputs. For a cyclic layered CA on `Z_n` computing a map `f` with
@@ -641,7 +641,8 @@ and wire communication `Ω_wire >= n(2dep(f)+1)` for non-identity `f`. On a
 Minkowski box `B(Σ u_t)`, giving `V_cone=∏_i(2Σ_i+1)` and
 `Σ_i >= rho_i(p_M)`; for product masks the layered minimum is
 `Omega_min=N(2∑_i rho_i+k)` with `k=#{i:rho_i>=1}`, attained by `k` axis
-layers and strictly below one box layer `N∏_i(2rho_i+1)`.
+layers and strictly below one box layer `N∏_i(2rho_i+1)` whenever at least
+two coordinates are active (`k>=2`; in particular when all `rho_i>=1`).
 
 *Proof.* Induct on layers: the ancestor set of an edge is contained in the
 union of ancestor sets of its incoming edges; a layer of box radius `u` expands
@@ -664,18 +665,27 @@ specializations of the message-network model; no static-spectrum function
 `f(B)` can separate the pair, while the rule/partition reachability coords
 differ.
 
-**Theorem 7.2 (attainability vs algebraic factorization; `R19CA-08`).** In
+**Theorem 7.2 (attainability vs algebraic factorization; `R19CA-08`). [Tier 3]** In
 the binary translation-invariant reversible linear radius-one CA regime,
 every layer is a radius-one unit mask and the radius-one unit group is
 `G_n=<S,P_n>` with canonical form `S^s P_n^j` and `d_n=ord(P_n)`. The exact
 minimum depth is the word length
 `D_1(S^s P_n^j)=j+min(s,n-s)`; for `Q_n=P_n^{-1}` it is `d_n-1`. The causal
 cone bound `floor((n-1)/2)` is attained at `n=5` and all `n=2^A` (`A>=2`) and
-fails strictly elsewhere among certified `n<=43` (max ratio `14563/9` at
-`n=37`). Unboundedness of the ratio `D_1/dep` reduces exactly to the open
-question `sup_{m odd,3∤m} ord(P_m)/m = infinity`.
+fails strictly elsewhere among certified `n<=43` within the declared
+`3∤n` regime (max ratio `14563/9` at `n=37`). Unboundedness of the ratio
+`D_1/dep` reduces exactly to the open question
+`sup_{m odd,3∤m} ord(P_m)/m = infinity`.
 
-**Theorem 7.3 (communication-constrained product force; `R19CA-09`).** For
+*Proof.* Both the shift `S` and `P_n` are polynomials in `S`, hence commute;
+the order recurrence gives `G_n≈Z_n×Z_{d_n}` with canonical form `S^sP_n^j`.
+The normal-form reduction gives the word metric
+`D_1(S^sP_n^j)=j+min(s,n-s)`; therefore `D_1(P_n)=1` and
+`D_1(Q_n)=d_n-1` because `Q_n=P_n^{-1}`. Comparing with the causal-cone
+dependency bound `rho(Q_n)=floor((n-1)/2)` gives the equality criterion,
+the certified ratio table and the reduction to `sup ord(P_m)/m`. QED
+
+**Theorem 7.3 (communication-constrained product force; `R19CA-09`). [Tier 3]** For
 the `d`-dimensional product Rule-150 mask `p=∏_{i=1}^d P_{n_i}`
 (`n_i>=4,3∤n_i`), `rho_i(p)=1`, `dep(p)=1` in the product-box metric, and a
 single box layer of radius `(1,...,1)` computes `p` at depth 1 with
@@ -685,9 +695,8 @@ execution depth is `d` while propagation distance is 1, giving an unbounded
 depth-to-propagation ratio `d` as `d→∞`. All `d>=2` are proved; DP certifies
 `d=2..5`.
 
-*Proof.* The word metric follows from commutativity of `S` and `P_n` and normal
-form reduction; `D_1(Q_n)=ord(P_n)-1` because `Q_n=P_n^{-1}`. For the product
-box, each coordinate layer is a factor `P_{n_i}`; the `Omega_min=3dN`
+*Proof.* For the product box, each coordinate layer is a factor `P_{n_i}`;
+the `Omega_min=3dN`
 factorization forces exactly one nonzero axis layer per coordinate, so depth
 is at least `d` and `d` axis layers attain it; propagation distance in the
 product metric is 1 because each single layer has radius 1. QED
@@ -713,7 +722,7 @@ observation, and target/goal sets. A controller is a finite-state machine with
 initial state, action map and memory-update map.
 
 **Theorem 8.1 (blockwise common-action and exact hitting number;
-`R19CYB-02`).** For a finite one-shot table `φ:D×A→Z` with per-disturbance
+`R19CYB-02`). [Tier 3]** For a finite one-shot table `φ:D×A→Z` with per-disturbance
 goal sets `G_d` and admissible action sets `R_d={a:φ(d,a)∈G_d}`, a memoryless
 observation regulator exists for observation partition `π` of `D` iff every
 block `B∈π` has `⋂_{d∈B} R_d != ∅`. Equivalently full access exists iff all
@@ -731,7 +740,7 @@ hitting number. The three-demand witness directly checks pairwise/nonempty
 triple intersections. QED
 
 **Theorem 8.2 (integer requisite variety and deterministic good regulator;
-`R19CYB-03/04`).** Under Ashby's column-injectivity hypothesis (for each
+`R19CYB-03/04`). [Tier 3]** Under Ashby's column-injectivity hypothesis (for each
 action `a`, `d↦φ(d,a)` is injective on `D`), every deterministic strategy
 `h:D→A` satisfies `V_O·V_R >= V_D` where `V_D=|D|`, `V_R=|image(h)|` and
 `V_O=|{φ(d,h(d))}|`; equivalently `V_O>=ceil(V_D/V_R)` and
@@ -753,7 +762,7 @@ same action class; counting pairs `(d,h(d))` by action and observation classes
 gives `V_D <= V_O·V_R`. The failures and good-regulator separation follow
 directly from the demand-set definitions. QED
 
-**Theorem 8.3 (belief recursion and time-unrolling; `R19CYB-05/06`).** For a
+**Theorem 8.3 (belief recursion and time-unrolling; `R19CYB-05/06`). [Tier 3]** For a
 belief `B` and action `a`, define
 `B_{a,y}={δ(x,d,a):x∈B,d∈D,h(δ(x,d,a),a)=y}`. Then `Win_0(B)` iff
 `B⊆target`, and `Win_r(B)` iff some action `a` makes all nonempty `B_{a,y}`
@@ -775,8 +784,8 @@ Exact bounded certificates (`R19CYB-07/09/10/11`) include: a `T=2,X=4,D=2,A=2,Y=
 probe where 0 open-loop sequences work, exactly 1 of 4 memoryless observation
 policies wins, 1 of 4 full-history strategies wins, with a 7-node/4-leaf
 interaction tree; a `T=3,X=6` memory-necessity frame where `0/4` memoryless
-policies and `0/256` one-state controllers win while `24/256` two-state
-controllers win and safe sets are disjoint; a 64-model adaptation family with
+policies (equivalently `0/4` one-state controllers) win while `24/256`
+two-state controllers win and safe sets are disjoint; a 64-model adaptation family with
 `308` individually regulable ordered pairs having no common policy and `100`
 identical-observation conflicts; belief DP checked against brute force
 `4096/4096` and `2224/2224`; and exact finite ashby/table ledgers
@@ -802,7 +811,7 @@ The results yield a precise, scoped answer to the organizing question.
    realization is exactly a single edge-relation assignment satisfying (S),
    (V), (F), (O), (C). Capacity-free instances collapse to meet propagation;
    capacities turn it into a finite lattice CSP with exact solver and minimal
-   infeasibility certificates (Theorems 2.2–2.4).
+   infeasibility certificates (Theorem 2.2, Theorem 2.3 and Proposition 2.4).
 3. **Boundary behavior alone is insufficient.** Complete labeled spectra and
    even local-unitary equivalence do not determine causal realization costs:
    the Rule-150 inverse pair has identical `B(T)` and product-Hadamard
@@ -907,7 +916,7 @@ statements with declared caps; finite scans certify only Tier-2 facts.
 
 ## 11. References and certificate map
 
-### 11.1 Primary and classical literature (exact records in `round19_prior_art`)
+### 11.1 Primary and classical literature (exact records in committed Round-19 lanes)
 
 1. W. W. Armstrong, *Dependency Structures of Data Base Relationships*, IFIP
    1974 (functional dependencies/full families; fetched, source ledger).
@@ -940,7 +949,7 @@ statements with declared caps; finite scans certify only Tier-2 facts.
 12. S. Yang, *Comments on Cut-Set Bounds on Network Function Computation*,
     arXiv:1501.01084v3 / DOI `10.48550/arXiv.1501.01084`.
 13. Z. Zhang and R. W. Yeung, *On Characterization of Entropy Function via
-    Information Inequalities*, IEEE TIT 1998, DOI `10.1109/18.681318`.
+    Information Inequalities*, IEEE TIT 1998, DOI `10.1109/18.681320`.
 14. R. Dougherty, C. Freiling and K. Zeger, *Insufficiency of Linear Coding in
     Network Information Flow*, IEEE TIT 2005, DOI `10.1109/TIT.2005.851744`
     (record secondary in the audit).
@@ -960,17 +969,21 @@ statements with declared caps; finite scans certify only Tier-2 facts.
     Theorem for Nonuniform CSPs*, FOCS 2017, DOI `10.1109/FOCS.2017.37`.
 19. B. Fong, *Decorated Cospans*, arXiv:1502.00872; D. I. Spivak, *A reference
     for categorical structures on Poly*, arXiv:2202.00534.
-20. B. Bollobás / R. C. Bose (Bush bound), orthogonal arrays and pairwise-
-    orthogonal partitions, cited in `round19_gap` for the R4\* sharp bound;
-    Tarry's no-`OA(36,4,6,2)` is cited only as an open extremal limit.
+20. Pairwise-orthogonal design bounds and orthogonal arrays (Bush bound;
+    Tarry's no-`OA(36,4,6,2)` open limit) are discussed and certified in
+    `round19_gap`; they are context/limits there, not used as unproved
+    quantitative premises in this manuscript.
 21. D. Hernandez Serrano and A. Martin del Rey, *A closed formula for the
     inverse of a reversible cellular automaton with (2R+1)-cyclic rule*,
     Appl. Math. Comput. 357 (2019) 23–34, DOI `10.1016/j.amc.2019.03.060`
-    (Rule-150 inverse prior art; Round-18/19 CA lanes carry exact provenance).
+    (Rule-150 inverse prior art; exact source record in `round19_ca_recovery`).
 22. J. Kari, *Cellular Automata* lecture notes (University of Turku, 2024)
     and P. Beaur and J. Kari, *Decidability in Group Shifts and Group Cellular
     Automata*, MFCS 2020, LIPIcs 170 Art. 12, DOI
-    `10.4230/LIPIcs.MFCS.2020.12` (background notation/caveats).
+    `10.4230/LIPIcs.MFCS.2020.12` (background notation/caveats; source record
+    in `round19_ca_recovery`/`round19_foundation`). Kinser, Vámos and related
+    non-Shannon/representability context is cited in `round19_algebra`; those
+    names are context pointers, not promoted theorem-number sources.
 
 ### 11.2 Exact certificate map (committed lanes)
 
@@ -1003,9 +1016,14 @@ statements with declared caps; finite scans certify only Tier-2 facts.
 - `round19_prior_art` (R19AUD-01..16; 13/13 checks, 8 tests): 27-source
   primary ledger, 9 search ids, 31 fetch records, classical-anchor findings,
   specification faults, Revision-2 required coordinator changes preserved.
-- Independent audits `round19_core_audit` and `round19_applied_audit` (final
-  integrated verification; see their committed verdict/discrepancy ledgers),
-  plus all historical Rounds 1–18 claims/manifests/tests preserved intact.
+- Independent audits `round19_core_audit` (14/14 checks; 31 confirmed/9
+  qualified/0 refuted/3 open), `round19_applied_audit` (12/12 checks; 50
+  verdict rows, 11 discrepancies) and `round19_manuscript_audit` (9/9 checks;
+  historical 15 discrepancies D01–D15 with remediation verified; 64/64 numeric
+  cross-checks), plus all historical Rounds 1–18 claims/manifests/tests
+  preserved intact. The 11 Round-19 lanes carry 135 claims and 153 targeted
+  tests across 11 files; the repository snapshot has 5,285 claims and 4,471
+  tests/352 files with 88 Round-19 manifest hashes.
 
 All certificate files are deterministic canonical JSON with SHA-256 manifests;
 full-repository reproduction is verified by

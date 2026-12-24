@@ -703,6 +703,7 @@ def interactive_examples():
         "open_loop_winning_sequences": open_sequences,
         "memoryless_winning_policies": mem_dep["winning_policies"],
         "history_strategies_T2": hist_strategies,
+        "history_strategy_total": 8,
         "belief_dp_win": dp_dep["win"],
         "action_independent_constant_observation": {
             "memoryless_winning_policies": mem_const["winning_policies"],
@@ -727,6 +728,7 @@ def interactive_examples():
     dp_mem = C.BeliefDP(f_mem)
     dp_mem_report = dp_mem.initial_report()
     mem_pol = C.enumerate_memoryless_policies(f_mem)
+    win1 = C.enumerate_fsm_winners(f_mem, 1)
     win2 = C.enumerate_fsm_winners(f_mem, 2)
     safe3 = sorted(dp_mem.safe(frozenset({3}), 1))
     safe4 = sorted(dp_mem.safe(frozenset({4}), 1))
@@ -755,6 +757,7 @@ def interactive_examples():
         "memoryless_policy_count": mem_pol["policy_count"],
         "memoryless_winning_count": mem_pol["winning_count"],
         "full_history_winning_count": full_hist_winners,
+        "m1_controller_enumeration": win1,
         "m2_controller_enumeration": win2,
         "first_winning_m2": {
             "alpha": first_m2["alpha"], "beta": first_m2["beta"]},
@@ -770,8 +773,8 @@ def interactive_examples():
                 "both have current observation 0, with disjoint safe action "
                 "sets {0} and {1}; a stationary memoryless policy or a "
                 "controller sharing state with the same observation cannot "
-                "win. Exhaustively 0/4 memoryless policies and 0/256 m=1 "
-                "controllers (m=1 controller = memoryless policy) win; "
+                "win. Exhaustively 0/4 memoryless policies and 0/4 m=1 "
+                "controllers (the four one-state controllers coincide with the four memoryless policies) win; "
                 "24/256 two-state controllers win. Minimal memory is 2.",
     }
 

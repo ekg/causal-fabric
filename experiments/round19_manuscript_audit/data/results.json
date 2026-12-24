@@ -21,7 +21,7 @@
       "ok": true
     },
     {
-      "detail": "19 blocks, 18 QED, 0 orphan QED, 0 placeholders; Theorem 7.2 unprotected (D07)",
+      "detail": "19 blocks, 19 QED, 0 orphan QED, 0 placeholders, all tier-tagged and claim-bound; historical D07/D09/D12 remediations verified",
       "id": "C02",
       "name": "theorem/proof block structure and QED audit",
       "ok": true
@@ -39,13 +39,13 @@
       "ok": true
     },
     {
-      "detail": "64 results+source hashes verify; 2 basename-key schema issues (D11)",
+      "detail": "64 results+source hashes verify; 0 schema issues (historical D11 basename keys remediated)",
       "id": "C05",
       "name": "manifest hash verification (8 lanes)",
       "ok": true
     },
     {
-      "detail": "96 R19 root claims; all manuscript claim refs exist (R19ALG-A is a theorem label); stated test counts match",
+      "detail": "135 R19 root claims (historical 96 target rows preserved plus audit rows); all manuscript claim refs exist; 0 non-vocabulary lane statuses; stated test counts match",
       "id": "C06",
       "name": "root claims coverage and test-count cross-check",
       "ok": true
@@ -57,13 +57,13 @@
       "ok": true
     },
     {
-      "detail": "all expected tokens (including the five discrepancy witnesses) present in manuscript text",
+      "detail": "all expected tokens present; historical discrepancy witnesses remediated and remediation markers verified",
       "id": "C08",
       "name": "manuscript token binding and Revision-2 compliance scan",
       "ok": true
     },
     {
-      "detail": "manuscript scopes Round 18 as recovered special cases; HEAD diff adds only this manuscript; verify_manifests.py reported 561 round18 hashes and 64 round19 hashes",
+      "detail": "manuscript scopes Round 18 as recovered special cases; HEAD diff adds only this manuscript; verify_manifests.py reported 561 round18 hashes and 88 round19 hashes",
       "id": "C09",
       "name": "historical Rounds 1-18 preservation and standalone separation text scan",
       "ok": true
@@ -216,40 +216,40 @@
       },
       {
         "lane": "round19_gap",
-        "manifest_sha256": "f235d9b60f8f8446dec70a1be70bf996926744b7e9234bca83d5d92ab59a52b6",
+        "manifest_sha256": "44e705a1e91442578a57aaad4234b714052336dab8b5bc2d55a43199e52f9d5a",
         "results_sha256": "11c732066f81cc7dd770acd97ebdec90bb447277b7ff07169c05ac42a02917cf"
       },
       {
         "lane": "round19_algebra",
-        "manifest_sha256": "f89a99e7ae0b6984c0c8f7f2f0cc7e29925679ee4e021133b1bfa820bb831ab3",
+        "manifest_sha256": "3a46a27773f158c2b9ef90973903348df6e120c46dd79799d9a20bd103b25eb1",
         "results_sha256": "ea15d2eef0ae6b94a698e46f6296fab47916c5d1dbebb75fc2328658583bc1e4"
       },
       {
         "lane": "round19_resource",
-        "manifest_sha256": "077ab63b868fb384d1261441791ef68e5475fdec3eaba9f02697d5b3a3860d81",
+        "manifest_sha256": "e726e7a9b3b4b5b66eed166405288815bf3a37111d19fa7ba5f840b381a36ec0",
         "results_sha256": "cc3b440ce3933f3264517f1017933310d86823fcdcce8535513f98e607414e95"
       },
       {
         "lane": "round19_ca_recovery",
-        "manifest_sha256": "ae5a1c148322f654351f74e22d56d5b58e9f3680c073b8cea8614cda517d8fee",
+        "manifest_sha256": "a621b2cc072e4dac057ee0de860375b0e618ca42c7cdc67de6f942a0ca8f2003",
         "results_sha256": "789913f45cf4d9af452b3fb2e681fe0c079e379c8338117a315a2894426e7eee"
       },
       {
         "lane": "round19_cybernetics",
-        "manifest_sha256": "96b8f8c8fdc5bbcc912ab35c4a7fa3789432ca017b3cf0d427187ecd871e28a1",
-        "results_sha256": "9c455cc0120bf7f0bcc596de4f3454ca8f152242863ac9a310d8f9d7c6b8c790"
+        "manifest_sha256": "e43f17ffad575878bbe6a09f9478741a4897892b34e591534390f842da41565f",
+        "results_sha256": "f49576d484f592fe592789590c2d4610d5bd728090d01305d2a9616083e88272"
       },
       {
         "lane": "round19_prior_art",
-        "manifest_sha256": "ccaf629fba9311a39f61c77dffd3fa14b2ad91f53f70c177395ce3558411ecb0",
-        "results_sha256": "bada19e43917380747b4e82593973773ffe41c577a0624b9134efd1449b940ab"
+        "manifest_sha256": "cbfcade19f0695be0ff875f80903e6f928054bd8b2e88a5a918e01c22d1ea811",
+        "results_sha256": "0b628363d62ab7639352947fea6ac027caeee2f0ad1a996432498d25083e1212"
       }
     ],
     "root_files": [
       {
-        "bytes": 59321,
+        "bytes": 60668,
         "path": "manuscript_necessary_organization.md",
-        "sha256": "cc4f5a6e1f8b5fd7d64a1fa7fb7094f6c8021b4b61635bb6e0af6c9da54e5854"
+        "sha256": "756950d5dcf166771378b8e90f6483d5492ad891c64370d7dc877a87b403e813"
       },
       {
         "bytes": 10907,
@@ -257,9 +257,9 @@
         "sha256": "258263fae2dffa5ae4c4294f017122bf1e75b1d3489bef2429d14bebde79527e"
       },
       {
-        "bytes": 5539551,
+        "bytes": 5578754,
         "path": "claims.tsv",
-        "sha256": "c3519cf31fb5e35f2ea67f94e717844db8b96e16984add9269138d5f19a429aa"
+        "sha256": "fcd6222087c608f3a4c2c7370b4836097f46e4bf8e11ecbc0c28033b17541417"
       },
       {
         "bytes": 66339,
@@ -309,14 +309,7 @@
         "source_entries": 7
       },
       {
-        "basename_only_keys": [
-          "__init__.py",
-          "claims.tsv",
-          "core.py",
-          "notes.md",
-          "run_all.py",
-          "sections.py"
-        ],
+        "basename_only_keys": [],
         "check_count": 12,
         "claim_count": 9,
         "lane": "round19_resource",
@@ -332,18 +325,11 @@
         "source_entries": 7
       },
       {
-        "basename_only_keys": [
-          "__init__.py",
-          "claims.tsv",
-          "core.py",
-          "notes.md",
-          "run_all.py",
-          "sections.py"
-        ],
+        "basename_only_keys": [],
         "check_count": 12,
         "claim_count": 12,
         "lane": "round19_cybernetics",
-        "results_sha256": "9c455cc0120bf7f0bcc596de4f3454ca8f152242863ac9a310d8f9d7c6b8c790",
+        "results_sha256": "f49576d484f592fe592789590c2d4610d5bd728090d01305d2a9616083e88272",
         "source_entries": 7
       },
       {
@@ -351,43 +337,19 @@
         "check_count": 13,
         "claim_count": 16,
         "lane": "round19_prior_art",
-        "results_sha256": "bada19e43917380747b4e82593973773ffe41c577a0624b9134efd1449b940ab",
+        "results_sha256": "0b628363d62ab7639352947fea6ac027caeee2f0ad1a996432498d25083e1212",
         "source_entries": 7
       }
     ],
     "mismatches": [],
     "ok": true,
-    "schema_issues": [
-      {
-        "issue": "source_sha256 keys are basenames, not repo-relative",
-        "keys": [
-          "__init__.py",
-          "claims.tsv",
-          "core.py",
-          "notes.md",
-          "run_all.py",
-          "sections.py"
-        ],
-        "lane": "round19_resource"
-      },
-      {
-        "issue": "source_sha256 keys are basenames, not repo-relative",
-        "keys": [
-          "__init__.py",
-          "claims.tsv",
-          "core.py",
-          "notes.md",
-          "run_all.py",
-          "sections.py"
-        ],
-        "lane": "round19_cybernetics"
-      }
-    ],
+    "schema_issues": [],
     "total_hashes_checked": 64
   },
   "manuscript_claim_refs": {
     "all": [
       "R19ALG-01",
+      "R19ALG-04",
       "R19ALG-06",
       "R19ALG-07",
       "R19ALG-A",
@@ -424,6 +386,7 @@
     ],
     "claim_ids": [
       "R19ALG-01",
+      "R19ALG-04",
       "R19ALG-06",
       "R19ALG-07",
       "R19AUD-01",
@@ -462,7 +425,7 @@
     ]
   },
   "manuscript_tokens": {
-    "0/256-one-state": true,
+    "0/4-one-state": true,
     "14563/9": true,
     "1458": true,
     "17404": true,
@@ -476,19 +439,19 @@
     "4096/4096": true,
     "493": true,
     "7,425": true,
-    "AND-(2,2)": true,
-    "applied_audit": true,
-    "core_audit": true,
-    "mangled-sentence": true
+    "AND-two-classes": true,
+    "audit-lanes-cited": true,
+    "finite-interface-subtitle": true,
+    "mangled-sentence-absent": true,
+    "resource-13-fields": true,
+    "zhang-yeung-doi": true
   },
   "numeric_crosscheck": {
     "failed": 0,
     "failed_ids": [],
     "ok": true,
-    "probe_count": 1,
-    "probe_ids": [
-      "P06"
-    ],
+    "probe_count": 0,
+    "probe_ids": [],
     "rows": [
       {
         "actual": [
@@ -1923,13 +1886,13 @@
         "source_path": "sources ids count"
       },
       {
-        "actual": "10.1109/18.681318",
-        "equal": false,
+        "actual": "10.1109/18.681320",
+        "equal": true,
         "expected": "10.1109/18.681320",
         "id": "P06",
         "lane": "round19_prior_art",
         "manuscript_token": "10.1109/18.681318",
-        "manuscript_token_present": true,
+        "manuscript_token_present": false,
         "probe": true,
         "source_path": "ZHANG_YEUNG98.doi"
       },
@@ -1950,7 +1913,7 @@
   "owner": "round19-manuscript-audit",
   "prefix": "R19MANA-",
   "residual_risks": [
-    "D01-D14 coordinator remediation pending in root manuscript/lane derived files; this lane does not edit them.",
+    "Historical D01-D14 coordinator remediation is verified in the current root manuscript/lane snapshot; this lane remains read-only.",
     "Manuscript input hashes are bound to the committed snapshot; any coordinator edit requires re-running this lane and refreshing manifest/results.",
     "Full REPRO_JOBS=16 bash tools/reproduce.sh --quick was not run under the 60s per-command cap; manifest verification and exact spot checks were run instead.",
     "Web verification was used only for the Zhang-Yeung DOI (response ids my1jnlkjb11oag, my1jnmj7idhlvx); other DOIs were cross-checked against committed primary-source ledger records, not refetched.",
@@ -1968,53 +1931,7 @@
       "round19_resource": true
     },
     "lane_claim_counts": {
-      "bad_claims": [
-        [
-          "round19_gap",
-          "R19GAP-03",
-          "proved (analytic) + exact finite certificates"
-        ],
-        [
-          "round19_gap",
-          "R19GAP-04",
-          "proved (analytic) + exact finite certificate"
-        ],
-        [
-          "round19_gap",
-          "R19GAP-05",
-          "proved (analytic) + exact finite certificate"
-        ],
-        [
-          "round19_gap",
-          "R19GAP-06",
-          "independently reproduced (exhaustive bounded enumeration)"
-        ],
-        [
-          "round19_gap",
-          "R19GAP-07",
-          "proved (bounded exact enumeration, two independent implementations)"
-        ],
-        [
-          "round19_gap",
-          "R19GAP-08",
-          "proved (exact bounded computation + exact infeasibility certificate)"
-        ],
-        [
-          "round19_gap",
-          "R19GAP-09",
-          "proved (analytic additivity + exact finite certificates)"
-        ],
-        [
-          "round19_gap",
-          "R19GAP-10",
-          "proved (linear extremality + exact finite certificates)"
-        ],
-        [
-          "round19_gap",
-          "R19GAP-11",
-          "proved (analytic) + exact computations"
-        ]
-      ],
+      "bad_claims": [],
       "claim_counts": {
         "round19_algebra": 9,
         "round19_ca_recovery": 13,
@@ -2029,6 +1946,7 @@
     "manuscript_claim_refs_missing": [],
     "manuscript_claim_refs_resolved": [
       "R19ALG-01",
+      "R19ALG-04",
       "R19ALG-06",
       "R19ALG-07",
       "R19AUD-01",
@@ -2063,20 +1981,23 @@
       "R19RES-08"
     ],
     "r19_prefix_counts": {
+      "R19AAUD": 12,
       "R19ALG": 9,
       "R19AUD": 16,
       "R19CA": 13,
+      "R19CAUD": 12,
       "R19CYB": 12,
       "R19DIST": 13,
       "R19FND": 12,
       "R19GAP": 12,
+      "R19MANA": 15,
       "R19RES": 9
     },
-    "r19_row_count": 96,
+    "r19_row_count": 135,
     "r19_status_counts": {
       "conjectural": 1,
-      "independently reproduced": 13,
-      "proved": 81,
+      "independently reproduced": 27,
+      "proved": 106,
       "refuted": 1
     },
     "test_function_counts": {
@@ -2089,7 +2010,7 @@
       "round19_prior_art": 8,
       "round19_resource": 10
     },
-    "total_rows": 5246
+    "total_rows": 5285
   },
   "round": 19,
   "spot_checks": {
@@ -2368,12 +2289,12 @@
           "R19FND-02"
         ],
         "has_proof": true,
-        "header": "**Theorem 2.1 (local compatibility; `R19FND-02`, all finite `X`).** Let",
+        "header": "**Theorem 2.1 (local compatibility; `R19FND-02`, all finite `X`). [Tier 1]** Let",
         "kind": "Theorem",
         "line": 153,
         "number": "2.1",
         "qed_count": 1,
-        "tier_tag_in_header": false,
+        "tier_tag_in_header": true,
         "unprotected": false
       },
       {
@@ -2381,12 +2302,12 @@
           "R19FND-03"
         ],
         "has_proof": true,
-        "header": "**Theorem 2.2 (global realization equivalence; `R19FND-03`, all finite DAGs).** Fix finite nonempty `X` and a network `N=(G,I,F,cap)` as in \u00a71.2. Then `N` has a",
+        "header": "**Theorem 2.2 (global realization equivalence; `R19FND-03`, all finite DAGs). [Tier 3]** Fix finite nonempty `X` and a network `N=(G,I,F,cap)` as in \u00a71.2. Then ",
         "kind": "Theorem",
         "line": 186,
         "number": "2.2",
         "qed_count": 1,
-        "tier_tag_in_header": false,
+        "tier_tag_in_header": true,
         "unprotected": false
       },
       {
@@ -2394,12 +2315,12 @@
           "R19FND-04"
         ],
         "has_proof": true,
-        "header": "**Theorem 2.3 (capacity-free characterization and partial extension; `R19FND-04`).** Suppose `cap_e >= |X|` for every edge (no effective capacity constraint). D",
+        "header": "**Theorem 2.3 (capacity-free characterization and partial extension; `R19FND-04`). [Tier 3]** Suppose `cap_e >= |X|` for every edge (no effective capacity const",
         "kind": "Theorem",
         "line": 221,
         "number": "2.3",
         "qed_count": 1,
-        "tier_tag_in_header": false,
+        "tier_tag_in_header": true,
         "unprotected": false
       },
       {
@@ -2407,12 +2328,12 @@
           "R19FND-05"
         ],
         "has_proof": true,
-        "header": "**Proposition 2.4 (capacities: monotonicity, attained minima and no least element under caps; `R19FND-05`).** Increasing any `cap_e` preserves every realization",
+        "header": "**Proposition 2.4 (capacities: monotonicity, attained minima and no least element under caps; `R19FND-05`). [Tier 3]** Increasing any `cap_e` preserves every re",
         "kind": "Proposition",
         "line": 246,
         "number": "2.4",
         "qed_count": 1,
-        "tier_tag_in_header": false,
+        "tier_tag_in_header": true,
         "unprotected": false
       },
       {
@@ -2420,12 +2341,12 @@
           "R19DIST-03"
         ],
         "has_proof": true,
-        "header": "**Theorem 3.1 (universal property and minimal interface; `R19DIST-03`).** For",
+        "header": "**Theorem 3.1 (universal property and minimal interface; `R19DIST-03`). [Tier 3]** For",
         "kind": "Theorem",
         "line": 301,
         "number": "3.1",
         "qed_count": 1,
-        "tier_tag_in_header": false,
+        "tier_tag_in_header": true,
         "unprotected": false
       },
       {
@@ -2433,12 +2354,12 @@
           "R19GAP-03"
         ],
         "has_proof": true,
-        "header": "**Theorem 4.1 (`R19GAP-03/04/05`).** For the declared network classes:",
+        "header": "**Theorem 4.1 (`R19GAP-03/04/05`). [Tier 3]** For the declared network classes:",
         "kind": "Theorem",
         "line": 386,
         "number": "4.1",
         "qed_count": 1,
-        "tier_tag_in_header": false,
+        "tier_tag_in_header": true,
         "unprotected": false
       },
       {
@@ -2446,12 +2367,12 @@
           "R19GAP-06"
         ],
         "has_proof": true,
-        "header": "**Theorem 4.2 (minimal structural counterexample and bounded enumeration; `R19GAP-06/07`).** For `|X|=4`, `m=3` broadcast source edges and three pair outputs wi",
+        "header": "**Theorem 4.2 (minimal structural counterexample and bounded enumeration; `R19GAP-06/07`). [Tier 2]** For `|X|=4`, `m=3` broadcast source edges and three pair o",
         "kind": "Theorem",
         "line": 412,
         "number": "4.2",
         "qed_count": 1,
-        "tier_tag_in_header": false,
+        "tier_tag_in_header": true,
         "unprotected": false
       },
       {
@@ -2459,12 +2380,12 @@
           "R19GAP-08"
         ],
         "has_proof": true,
-        "header": "**Theorem 4.3 (canonical gadget and product additivity; `R19GAP-08/09/11`).**",
+        "header": "**Theorem 4.3 (canonical gadget and product additivity; `R19GAP-08/09/11`). [Tier 3]**",
         "kind": "Theorem",
         "line": 433,
         "number": "4.3",
         "qed_count": 1,
-        "tier_tag_in_header": false,
+        "tier_tag_in_header": true,
         "unprotected": false
       },
       {
@@ -2472,23 +2393,25 @@
           "R19ALG-A"
         ],
         "has_proof": true,
-        "header": "**Theorem 5.1 (linear factorization; `R19ALG-A`).** For finite linear maps",
+        "header": "**Theorem 5.1 (linear factorization; `R19ALG-A`). [Tier 3]** For finite linear maps",
         "kind": "Theorem",
         "line": 482,
         "number": "5.1",
         "qed_count": 1,
-        "tier_tag_in_header": false,
+        "tier_tag_in_header": true,
         "unprotected": false
       },
       {
-        "claim_refs": [],
+        "claim_refs": [
+          "R19ALG-04"
+        ],
         "has_proof": true,
-        "header": "**Proposition 5.2 (what partitions lose).** Class counts map to ranks as",
+        "header": "**Proposition 5.2 (what partitions lose; `R19ALG-04`). [Tier 3]** Class counts map to ranks as",
         "kind": "Proposition",
         "line": 501,
         "number": "5.2",
         "qed_count": 1,
-        "tier_tag_in_header": false,
+        "tier_tag_in_header": true,
         "unprotected": false
       },
       {
@@ -2496,12 +2419,12 @@
           "R19ALG-06"
         ],
         "has_proof": true,
-        "header": "**Theorem 5.3 (Ingleton separation and representability; `R19ALG-06`).**",
+        "header": "**Theorem 5.3 (Ingleton separation and representability; `R19ALG-06`). [Tier 3]**",
         "kind": "Theorem",
         "line": 521,
         "number": "5.3",
         "qed_count": 1,
-        "tier_tag_in_header": false,
+        "tier_tag_in_header": true,
         "unprotected": false
       },
       {
@@ -2509,12 +2432,12 @@
           "R19RES-03"
         ],
         "has_proof": true,
-        "header": "**Theorem 6.1 (BASE collapse/star normal form; `R19RES-03`).** In BASE (a",
+        "header": "**Theorem 6.1 (BASE collapse/star normal form; `R19RES-03`). [Tier 3]** In BASE (a",
         "kind": "Theorem",
         "line": 567,
         "number": "6.1",
         "qed_count": 1,
-        "tier_tag_in_header": false,
+        "tier_tag_in_header": true,
         "unprotected": false
       },
       {
@@ -2523,12 +2446,12 @@
           "R19RES-08"
         ],
         "has_proof": true,
-        "header": "**Theorem 6.2 (serial composition, product and amortization; `R19RES-04/05/06`).** Serial boundary gluing adds depth/edges/class sums, takes maxima of max coord",
+        "header": "**Theorem 6.2 (serial composition, product and amortization; `R19RES-04/05/06`). [Tier 3]** Serial boundary gluing adds depth/edges/class sums, takes maxima of ",
         "kind": "Theorem",
         "line": 584,
         "number": "6.2",
         "qed_count": 1,
-        "tier_tag_in_header": false,
+        "tier_tag_in_header": true,
         "unprotected": false
       },
       {
@@ -2536,38 +2459,38 @@
           "R19CA-02"
         ],
         "has_proof": true,
-        "header": "**Theorem 7.1 (causal-cone bridge; `R19CA-02/03/04/07`).** In model `N`, for",
+        "header": "**Theorem 7.1 (causal-cone bridge; `R19CA-02/03/04/07`). [Tier 3]** In model `N`, for",
         "kind": "Theorem",
         "line": 633,
         "number": "7.1",
         "qed_count": 1,
-        "tier_tag_in_header": false,
+        "tier_tag_in_header": true,
         "unprotected": false
       },
       {
         "claim_refs": [
           "R19CA-08"
         ],
-        "has_proof": false,
-        "header": "**Theorem 7.2 (attainability vs algebraic factorization; `R19CA-08`).** In",
+        "has_proof": true,
+        "header": "**Theorem 7.2 (attainability vs algebraic factorization; `R19CA-08`). [Tier 3]** In",
         "kind": "Theorem",
-        "line": 667,
+        "line": 668,
         "number": "7.2",
-        "qed_count": 0,
-        "tier_tag_in_header": false,
-        "unprotected": true
+        "qed_count": 1,
+        "tier_tag_in_header": true,
+        "unprotected": false
       },
       {
         "claim_refs": [
           "R19CA-09"
         ],
         "has_proof": true,
-        "header": "**Theorem 7.3 (communication-constrained product force; `R19CA-09`).** For",
+        "header": "**Theorem 7.3 (communication-constrained product force; `R19CA-09`). [Tier 3]** For",
         "kind": "Theorem",
-        "line": 678,
+        "line": 688,
         "number": "7.3",
         "qed_count": 1,
-        "tier_tag_in_header": false,
+        "tier_tag_in_header": true,
         "unprotected": false
       },
       {
@@ -2575,12 +2498,12 @@
           "R19CYB-02"
         ],
         "has_proof": true,
-        "header": "**Theorem 8.1 (blockwise common-action and exact hitting number; `R19CYB-02`).** For a finite one-shot table `\u03c6:D\u00d7A\u2192Z` with per-disturbance goal sets `G_d` and ",
+        "header": "**Theorem 8.1 (blockwise common-action and exact hitting number; `R19CYB-02`). [Tier 3]** For a finite one-shot table `\u03c6:D\u00d7A\u2192Z` with per-disturbance goal sets `",
         "kind": "Theorem",
-        "line": 715,
+        "line": 724,
         "number": "8.1",
         "qed_count": 1,
-        "tier_tag_in_header": false,
+        "tier_tag_in_header": true,
         "unprotected": false
       },
       {
@@ -2588,12 +2511,12 @@
           "R19CYB-03"
         ],
         "has_proof": true,
-        "header": "**Theorem 8.2 (integer requisite variety and deterministic good regulator; `R19CYB-03/04`).** Under Ashby's column-injectivity hypothesis (for each action `a`, ",
+        "header": "**Theorem 8.2 (integer requisite variety and deterministic good regulator; `R19CYB-03/04`). [Tier 3]** Under Ashby's column-injectivity hypothesis (for each act",
         "kind": "Theorem",
-        "line": 733,
+        "line": 742,
         "number": "8.2",
         "qed_count": 1,
-        "tier_tag_in_header": false,
+        "tier_tag_in_header": true,
         "unprotected": false
       },
       {
@@ -2601,30 +2524,40 @@
           "R19CYB-05"
         ],
         "has_proof": true,
-        "header": "**Theorem 8.3 (belief recursion and time-unrolling; `R19CYB-05/06`).** For a",
+        "header": "**Theorem 8.3 (belief recursion and time-unrolling; `R19CYB-05/06`). [Tier 3]** For a",
         "kind": "Theorem",
-        "line": 756,
+        "line": 765,
         "number": "8.3",
         "qed_count": 1,
-        "tier_tag_in_header": false,
+        "tier_tag_in_header": true,
         "unprotected": false
       }
     ],
-    "blocks_with_tier_tag": [],
-    "blocks_without_claim_ref": [
-      {
-        "kind": "Proposition",
-        "line": 501,
-        "number": "5.2"
-      }
+    "blocks_with_tier_tag": [
+      "2.1",
+      "2.2",
+      "2.3",
+      "2.4",
+      "3.1",
+      "4.1",
+      "4.2",
+      "4.3",
+      "5.1",
+      "5.2",
+      "5.3",
+      "6.1",
+      "6.2",
+      "7.1",
+      "7.2",
+      "7.3",
+      "8.1",
+      "8.2",
+      "8.3"
     ],
+    "blocks_without_claim_ref": [],
     "editorial": {
-      "mangled_sentence_question": [
-        328
-      ],
-      "theorems_2_4_range_citation": [
-        805
-      ]
+      "mangled_sentence_question": [],
+      "theorems_2_4_range_citation": []
     },
     "headers": [
       "# A Theory of Necessary Organization",
@@ -2658,14 +2591,14 @@
       "## 9. What behavior determines organization",
       "## 10. Prior art, adversarial audit and scope",
       "## 11. References and certificate map",
-      "### 11.1 Primary and classical literature (exact records in `round19_prior_art`)",
+      "### 11.1 Primary and classical literature (exact records in committed Round-19 lanes)",
       "### 11.2 Exact certificate map (committed lanes)"
     ],
-    "line_count": 1013,
+    "line_count": 1031,
     "numbering_ok": true,
     "orphan_qed_lines": [],
     "placeholders": {},
-    "qed_total": 18,
+    "qed_total": 19,
     "references_present": {
       "Beaur": true,
       "HSMR": true,
@@ -2677,8 +2610,6 @@
       "core_audit": true
     },
     "spacetime_mentions": [
-      3,
-      34,
       46,
       50,
       616
@@ -2688,15 +2619,28 @@
     "tier_mentions": [
       135,
       137,
-      140
+      140,
+      153,
+      187,
+      222,
+      247,
+      301,
+      386,
+      413,
+      433,
+      482,
+      501,
+      521,
+      567,
+      585,
+      633,
+      668,
+      688,
+      725,
+      743,
+      765
     ],
-    "unprotected_blocks": [
-      {
-        "kind": "Theorem",
-        "line": 667,
-        "number": "7.2"
-      }
-    ]
+    "unprotected_blocks": []
   },
   "summary": {
     "all_checks_passed": true,
@@ -2716,7 +2660,7 @@
     "open_count": 1,
     "qualified_count": 8,
     "refuted_count": 0,
-    "root_r19_claim_count": 96,
+    "root_r19_claim_count": 135,
     "spot_checks_ok": true,
     "verdict_count": 15
   },

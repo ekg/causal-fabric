@@ -865,6 +865,16 @@ def manifest_integrity_audit() -> dict:
             for name, want in g.items():
                 want = want["sha256"] if isinstance(want, dict) else want
                 grp = groups[key]
+                # A lane's own result/manifest hashes recorded as audit targets in
+                # another manifest are self-referential for this recomputation.
+                # Exclude those target-pin entries so the reconciliation audit is
+                # byte-idempotent when it writes new results/manifest bytes.
+                if (lane != "round18_reconciliation_audit" and
+                        isinstance(name, str) and
+                        name.startswith("experiments/round18_reconciliation_audit/")):
+                    grp.setdefault("self_referential_excluded", 0)
+                    grp["self_referential_excluded"] += 1
+                    continue
                 grp["entries"] += 1
                 if not isinstance(want, str):
                     # list/empty quote-hash collections are not file paths

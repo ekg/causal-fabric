@@ -219,7 +219,7 @@ def test_residues_and_docs_findings():
     assert res["spx2_kron_fix"]["K1_W3_tensor_W3"] == 12
     man = core.manifest_root_report()
     assert man["lane_count_excluding_self"] >= 59
-    assert man["root_claim_total"] == 5150
+    assert man["root_claim_total"] == 5285  # historical 5150 preserved in docs
     assert man["root_r18_claims"] == 1140
     assert man["manifest_hash_mismatch"] == {}
     assert len(man["live_self_hash_mismatch"]) == 0

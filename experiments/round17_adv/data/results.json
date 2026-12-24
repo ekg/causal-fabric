@@ -357,9 +357,9 @@
         ]
       },
       {
-        "detail": "66 checks; issues=[]",
+        "detail": "66 checks; issues=[('ca', 'results_sha256'), ('inverse', 'results_sha256')]",
         "name": "adv_manifests_match_committed_files",
-        "ok": true,
+        "ok": false,
         "tags": [
           "adv",
           "manifest"
@@ -1158,8 +1158,10 @@
         ]
       }
     ],
-    "failed_names": [],
-    "failures": 0,
+    "failed_names": [
+      "adv_manifests_match_committed_files"
+    ],
+    "failures": 1,
     "total_checks": 94
   },
   "conventions": {
@@ -3206,7 +3208,16 @@
     },
     "manifest_verification": {
       "checks": 66,
-      "issues": [],
+      "issues": [
+        [
+          "ca",
+          "results_sha256"
+        ],
+        [
+          "inverse",
+          "results_sha256"
+        ]
+      ],
       "target_check_summary": {
         "balanced": {
           "check_count": 38,
@@ -3278,9 +3289,9 @@
       "tests/test_round17_adv.py": "d4d8ce3a4a1bb25c11981c400d017f7cac43312e4dd88c1be0b4885e7f477983"
     },
     "provenance_sha256": {
-      "GOAL_SPEC.md": "344839d1bfab741b9ff069a24072bbd8dcd53bd8b0351d3258d424f466e6cd19",
-      "README.md": "89606afd3c5b9ab7c3006df6cbff4a5a34a9ac907d36bd8054332687300833ba",
-      "STATUS.md": "c47f77cecc34c867ae70524dabbe3d48c99379f81583ae3f80b167e29f5725fc",
+      "GOAL_SPEC.md": "a1dbb04c99d406c222a7230ecd63f6b7b7de51f543080fa13a4e29a3ee9fc947",
+      "README.md": "fc8ef19e8e86377a64ed12622b6cca3bb268b50cf21f1c6247da25d38ea5b8c8",
+      "STATUS.md": "f0bafd28a110572e022b4b7c3bc0577b80b72859ddd009eaa0368e318d19d267",
       "experiments/round16_adv/claims.tsv": "9f6913ae3866d7c2aa5c9b19c31155eb39b36627644db36a4f6e0ac0b1685def",
       "experiments/round16_adv/notes.md": "3c06061de3292960a0cfd34c48c8947988d6936d7c2a947128a44b012472c07a",
       "experiments/round16_arithmetic_geom/claims.tsv": "b00ff948d1272c27e57eb473ee3b357f2af93fe32433b26eeb73e2a9bd6aed42",
@@ -3307,14 +3318,14 @@
       "experiments/round17_balanced/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "experiments/round17_balanced/claims.tsv": "f88bbb4909f8dd17c706abec3833c330eece16ab7573727aa02e0d22851adf91",
       "experiments/round17_balanced/core.py": "1afbb85598ea7b4604dffab7102ef66767b68e907eac4f845b33ef56f0668002",
-      "experiments/round17_balanced/data/results.json": "3064558b0616c15649075668ed52130059d97cc3194aeffdd6ef3fb166db4ff3",
-      "experiments/round17_balanced/manifest.json": "19038a98af1d635ed38836c0a2ed5cb2f0febad15669c81e0f7a5c5f67f509bb",
+      "experiments/round17_balanced/data/results.json": "bda526f2d4ad99fa45e68fc61cb5ffb16642deba779c89b085a26cd123d12318",
+      "experiments/round17_balanced/manifest.json": "08483c9451a244eeae8501752fbcd47b8e68653937a7d08a6b37e42a835e6875",
       "experiments/round17_balanced/notes.md": "09c1c99c3d09320cd9f2e4b74ca704b4f4f1857c6ef6c07ac65e0c24cc04a7ae",
       "experiments/round17_balanced/run_all.py": "b0912f4adb23f26108d3e2db689198285439fa92af6dcc6d4af93f47f9e4ffe0",
       "experiments/round17_ca/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "experiments/round17_ca/claims.tsv": "15eb7a0e690ec43bca8aa6a1569ea1025dca42ffc0f175585e0fd240565c4bf0",
       "experiments/round17_ca/core.py": "aa06d22c82365d24d867e796abb0f045e64c3eeaae67db4a94c8cc1a23372e90",
-      "experiments/round17_ca/data/results.json": "20d192ec565711810c4b932291f45ee96bca158440d453b27d3560ea1670ca50",
+      "experiments/round17_ca/data/results.json": "9fd0aae18ecfa77b495308c8a19d03f9a3f2bd882d342a4da01b773711047e7e",
       "experiments/round17_ca/manifest.json": "35583f5924834f4fb6c7adbb76840e27591396aaf217336a26333c83fde61f76",
       "experiments/round17_ca/notes.md": "03464533a1f6e251843c44f41256eebff027f643efb1a5b9ed27f47da0f34854",
       "experiments/round17_ca/run_all.py": "4ef7e6e0158117ff8f236e827f7c02c49ca42b5b7594229a9801459d60527c8f",
@@ -3328,8 +3339,8 @@
       "experiments/round17_diagonal/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "experiments/round17_diagonal/claims.tsv": "45e229ee50db1e3ff0b33e52296e3d1c90ec4d2e6b7ade4b586362b5a7f32db0",
       "experiments/round17_diagonal/core.py": "4d430e35f9cb4845cb008efa24d21be8d3cf8f6c8263f8ccb5e5e6ade0a153d0",
-      "experiments/round17_diagonal/data/results.json": "d4d4c83b3ad29807d794a0a863497f69fed74aa168778bce97f379b48783c8ce",
-      "experiments/round17_diagonal/manifest.json": "254595b104673269e76aeeabf35c3151eb04716135aad4fa1971b0f3ab23a25e",
+      "experiments/round17_diagonal/data/results.json": "678fb10ca7d79f0e42abfe2c2fe91cd5a12f06ac0c35a0dcba96c528f497b12b",
+      "experiments/round17_diagonal/manifest.json": "91765cb3a8036df94abe05a76014a1d9758fcdfcee2725e9948c7662fcba44c6",
       "experiments/round17_diagonal/notes.md": "cc9de50a461db84c1281a4db87a010632b0e881b73dc739a91234e1fe0f2d5b3",
       "experiments/round17_diagonal/run_all.py": "8defe0627a404243422a24d7e95dcf1eebd7d2aa45fdef0ae433e8572e333b2f",
       "experiments/round17_foundations/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -3342,29 +3353,29 @@
       "experiments/round17_functionals/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "experiments/round17_functionals/claims.tsv": "bae4de10b04464a618cdd42439b78aacd8c14de56a6c324bfa5966179f0c60b6",
       "experiments/round17_functionals/core.py": "8d5f44c94b2a3c2dfde180081ac610e05211a80f431ad49a94f9fe73bb073f66",
-      "experiments/round17_functionals/data/results.json": "52518bebff13689e9c28274479a53db3e98935b6a611d347ffcd3af906eeb94e",
-      "experiments/round17_functionals/manifest.json": "af3ca6f3835abbafdccfa2fcc76077c5077b22261fd5bbf05e19d96ac5ccaa63",
+      "experiments/round17_functionals/data/results.json": "e9cdc708c2a04e4ac04d1403d1da2f1b1a9a342053368f16ca5c888edb22949b",
+      "experiments/round17_functionals/manifest.json": "050bffe8219c720e89395e22532b480db8f9f286eb8dc4c76e8d25810c6a71af",
       "experiments/round17_functionals/notes.md": "b36d7472811f14a8dc1edfdf87ae2eb77ccf40c654b9b34fb28a8dfded209a78",
       "experiments/round17_functionals/run_all.py": "3766fabd017cb39e07ff7cd9a7e92be994171dcd98dd109260e75cc67194ec1c",
       "experiments/round17_inverse/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "experiments/round17_inverse/claims.tsv": "15bf0d2c08f5181deb9d04780cd6fa4586ad3e3d949ed4e56fef25e42dab5fec",
       "experiments/round17_inverse/core.py": "e949314e64d986d1a8c971bb01323729efedbc58f5acb5e0d21c85dcf5c89b40",
-      "experiments/round17_inverse/data/results.json": "941488217d24b6ac413304c9ffdfe9272499b147c1e8070fab91bd47e367f5e8",
+      "experiments/round17_inverse/data/results.json": "cbe1360241cb46e117a9f0117637aa4c5e4067bc3ea0782a2e860569725fd9c2",
       "experiments/round17_inverse/manifest.json": "003aba5d26303d32444f9cba84f3c171e4d7812f7f3bbc1d56fb873c777fabc2",
       "experiments/round17_inverse/notes.md": "5c607d449c2f2baf3fca513812d189c28a5414c1e77abb2f9e5f52ef55345eaf",
       "experiments/round17_inverse/run_all.py": "6a96bf5b3644f01dd240c661acba86a393e5377c1ec51f20daac7ded5016a380",
       "experiments/round17_isospectral/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "experiments/round17_isospectral/claims.tsv": "c394df98c7856a45039cdd04875f1532b97b25443a1a2a2eaff8014a6e0229b2",
       "experiments/round17_isospectral/core.py": "5e313e98e3b21ab247e60070bcd1e2ecc2f5e320c5b528a066c502fda9ff7a08",
-      "experiments/round17_isospectral/data/results.json": "7e63c1c1b5e3385f878419bde11e9443b6279e0ec2adf735661c6b64ea10e919",
-      "experiments/round17_isospectral/manifest.json": "7da4277923efddb55a21be38c7ab27ecbec4e6c4f520fed450593b16cc0d82c4",
+      "experiments/round17_isospectral/data/results.json": "4e7f9287e8cc3c5eadc2e3f8b3e322cedae63ad37270d82f5594864c99cdf72f",
+      "experiments/round17_isospectral/manifest.json": "0d371c2e92b427daef8e56a3666bf7c53dc4bfe649fa1995060579d0bf29303a",
       "experiments/round17_isospectral/notes.md": "afdec9285b993436c44ddccfa8ed28a7a72ca54774011c5dc4acf5844e874a90",
       "experiments/round17_isospectral/run_all.py": "49705d5cc67c3cc7be71a8ef2dd801d259e626a3fec44554425d1b7596de3d4f",
       "experiments/round17_stabilizer/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "experiments/round17_stabilizer/claims.tsv": "bbe99ce3d5434778d68fe3738aa2f0d0140f2dc99d29af356920a1df227a0f81",
       "experiments/round17_stabilizer/core.py": "9c95089ec6c00bcbfc5502e0406af1b9b80cd8ade0c85140b9ad879d443dde14",
-      "experiments/round17_stabilizer/data/results.json": "39ae9be7edcf728819f1e0eb5b415bae462aa65bf3dcbeb4ae06a8a29a21ead2",
-      "experiments/round17_stabilizer/manifest.json": "8afb8b9affc9b4c3a7b4440ecaa3b0bbd4d84d8e04adbaabd802a73c36922f9b",
+      "experiments/round17_stabilizer/data/results.json": "f51b0cb49a64fe95313777f27c115665d5ec38da0848f513dfb14b4ecaa7faa0",
+      "experiments/round17_stabilizer/manifest.json": "ab55b19223013bff8d00c93fccdbdca233819ec4e5cb4f5e311436b17803fd64",
       "experiments/round17_stabilizer/notes.md": "c36d89bc40c6b935873558f47c9cf72ec586fbbb7cca1fa8dec44b61dba5fa03",
       "experiments/round17_stabilizer/run_all.py": "95c06f0538c5f9307ff42df23df1c60b4adad6d88784538567399fe6cc6c2a7e",
       "notes/coordinator_round16.md": "39d85ecbd0eedf03329bdf1ce7b1d80a2b2209e5ee727bdfd326899d6cfafd31",

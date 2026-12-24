@@ -1,133 +1,133 @@
 {
- "check_count": 300,
- "check_failures": 0,
- "claim_count": 15,
- "claim_file": "claims.tsv",
- "command": "python3 -m experiments.round17_cw.run_all",
- "evidence_type": "exact integers/Fractions/Q(i)/rational polynomials in epsilon/RREF over Q; no floating point, no randomness, no wall clock",
- "lane": "round17_cw",
- "notes_file": "notes.md",
- "owner": "round17-cw",
- "parameters": {
-  "arithmetic": "exact integers, Fraction, Q(i) pairs, rational Laurent polynomials in eps, exact RREF over Q; no floating point",
-  "asymptotic_d_max": 10,
-  "border_degeneration_q_max": 6,
-  "equivalence_d_max": 8,
-  "field_conventions": {
-   "Euclidean_price": "R (planar Euclidean placement); ordinary-sum bound cited from Round-16 source reconstruction",
-   "U_d": "Q entries (0/1 tensor); all data 0/1",
-   "border_rank": "C / algebraically closed characteristic 0; explicit upper certificates over Q(eps)",
-   "rank_C": "complex tensor rank; exact Q(i) certificate for U_3"
+  "check_count": 300,
+  "check_failures": 0,
+  "claim_count": 15,
+  "claim_file": "claims.tsv",
+  "command": "python3 -m experiments.round17_cw.run_all",
+  "evidence_type": "exact integers/Fractions/Q(i)/rational polynomials in epsilon/RREF over Q; no floating point, no randomness, no wall clock",
+  "lane": "round17_cw",
+  "notes_file": "notes.md",
+  "owner": "round17-cw",
+  "parameters": {
+    "arithmetic": "exact integers, Fraction, Q(i) pairs, rational Laurent polynomials in eps, exact RREF over Q; no floating point",
+    "asymptotic_d_max": 10,
+    "border_degeneration_q_max": 6,
+    "equivalence_d_max": 8,
+    "field_conventions": {
+      "Euclidean_price": "R (planar Euclidean placement); ordinary-sum bound cited from Round-16 source reconstruction",
+      "U_d": "Q entries (0/1 tensor); all data 0/1",
+      "border_rank": "C / algebraically closed characteristic 0; explicit upper certificates over Q(eps)",
+      "rank_C": "complex tensor rank; exact Q(i) certificate for U_3"
+    },
+    "koszul_K1_d_max": 8,
+    "mu_slice_d_max": 8,
+    "ordinary_sum_scan_d_max": 200,
+    "spectra_d_max": 8,
+    "support_quantum_d_max": 10
   },
-  "koszul_K1_d_max": 8,
-  "mu_slice_d_max": 8,
-  "ordinary_sum_scan_d_max": 200,
-  "spectra_d_max": 8,
-  "support_quantum_d_max": 10
- },
- "primary_sources": [
-  {
-   "citation": "D. Coppersmith, S. Winograd, Matrix multiplication via arithmetic progressions, J. Symbolic Comput. 9(3):251-280 (1990)",
-   "key": "CW90",
-   "url": "https://doi.org/10.1016/S0747-7171(08)80013-2",
-   "used_for": "introduction of small and big Coppersmith-Winograd tensors; border rank q+2 identity; Section 11 powers"
+  "primary_sources": [
+    {
+      "citation": "D. Coppersmith, S. Winograd, Matrix multiplication via arithmetic progressions, J. Symbolic Comput. 9(3):251-280 (1990)",
+      "key": "CW90",
+      "url": "https://doi.org/10.1016/S0747-7171(08)80013-2",
+      "used_for": "introduction of small and big Coppersmith-Winograd tensors; border rank q+2 identity; Section 11 powers"
+    },
+    {
+      "citation": "A. Conner, F. Gesmundo, J. M. Landsberg, E. Ventura, Rank and border rank of Kronecker powers of tensors and Strassen's laser method, arXiv:1909.04785v2 (2021-12-27); computational complexity 31:1 (2022), DOI 10.1007/s00037-021-00217-y",
+      "key": "CGLV22",
+      "theorems": "eq. (1) T_{cw,q}; Theorem 1.1 (laser bound); Theorem 1.2 (border rank square (q+2)^2 for q>2, cube (q+2)^3 for q>4, lower bounds for powers); eq. (5) symmetric form a_0(a_1^2+...+a_q^2)",
+      "url": "https://arxiv.org/abs/1909.04785v2"
+    },
+    {
+      "citation": "A. Conner, H. Huang, J. M. Landsberg, Bad and Good News for Strassen's Laser Method: Border Rank of perm_3 and Strict Submultiplicativity, arXiv:2009.11391v1 (2020-09-23)",
+      "key": "CHL20",
+      "theorems": "Theorem 1.1 R_(T_{cw,2}^{boxtimes2})=16; p.2 T_{cw,2} is monomial sum over S_3 after change of basis; p.2 CW showed R_(T_{cw,q})=q+2; Theorems 1.5/1.6 VSP(T_{cw,q})",
+      "url": "https://arxiv.org/abs/2009.11391v1"
+    },
+    {
+      "citation": "M. Christandl, P. Vrana, J. Zuiddam, Universal points in the asymptotic spectrum of tensors, arXiv:1709.07851v2; J. Amer. Math. Soc. 36(1) (2023), URL https://www.ams.org/journals/jams/2023-36-01/S0894-0347-2021-00996-7/",
+      "key": "CVZ17",
+      "theorems": "Defs 2.1-2.3 support functionals; Theorem 2.4; Def 4.1 tight; Theorem 4.4 and Corollary 4.5 (tight asymptotic subrank); Example 4.8 type/W-state; Theorem 4.19 free tensors; Example 4.21 easy CW tensor values; Remark 1.3 field independence for 0/1 tensors",
+      "url": "https://arxiv.org/abs/1709.07851v2"
+    },
+    {
+      "citation": "M. Christandl, P. Vrana, J. Zuiddam, Barriers for Fast Matrix Multiplication from Irreversibility, Theory of Computing 17(2):1-32 (2021), DOI 10.4086/toc.2021.v017a002",
+      "key": "Barriers21",
+      "theorems": "Section 2.3 W irreversible with log2 Q~(W)=h(1/3) citing Strassen Thm 6.7; Section 4.2 support functional of W = 2^{h(1/3)}; Theorem 5.1 small CW barrier; Remark 5.2 table q=2 barrier 2; Theorem 5.4 big CW; Example 2.16 i->3/2",
+      "url": "http://theoryofcomputing.org/articles/v017a002/v017a002.pdf"
+    },
+    {
+      "citation": "V. Strassen, Degeneration and complexity of bilinear maps: Some asymptotic spectra, J. Reine Angew. Math. 413:127-180 (1991), DOI 10.1515/crll.1991.413.127",
+      "key": "Strassen91",
+      "theorems": "support functionals; Proposition 5.4 tight tensors min_theta zeta = Q~; Theorem 6.7 reduced polynomial multiplication spectrum and W value",
+      "url": "https://doi.org/10.1515/crll.1991.413.127"
+    },
+    {
+      "citation": "V. Strassen, The asymptotic spectrum of tensors, J. Reine Angew. Math. 384:102-152 (1988), DOI 10.1515/crll.1988.384.102",
+      "key": "Strassen88",
+      "theorems": "Theorem 3.8 Q~=min, R~=max over spectral points; Theorem 3.10 field extension",
+      "url": "https://doi.org/10.1515/crll.1988.384.102"
+    },
+    {
+      "citation": "M. Blaser, V. Lysikov, On degeneration of tensors and algebras, MFCS 2016, LIPIcs 58, 19:1-19:11, DOI 10.4230/LIPIcs.MFCS.2016.19; arXiv:1606.04253v1",
+      "key": "BL16",
+      "theorems": "Section 4.1 easy CW border rank q+2 exact (BCS97 Exercise 15.14(3)); eq. (2) explicit approximate decomposition (big CW); Corollary 13 substitution bound; Lemma 14; Corollary 15 power lower bound",
+      "url": "https://arxiv.org/abs/1606.04253v1"
+    },
+    {
+      "citation": "E. Carlini, M. V. Catalisano, L. Chiantini, A. V. Geramita, Y. Woo, Symmetric tensors: rank, Strassen's conjecture and e-computability, arXiv:1506.03176v2",
+      "key": "CCCGW17",
+      "theorems": "Proposition 4.4: for F=x_0^a(x_1^b+...+x_n^b), a+1>=b, Waring rank=(a+1)n; with a=1,b=2,n=q>=2 gives Waring rank 2q; Remark 4.5 x(y^2+z^2) rank 4",
+      "url": "https://arxiv.org/abs/1506.03176v2"
+    },
+    {
+      "citation": "J. M. Landsberg, M. Michalek, Abelian tensors, arXiv:1504.03732; J. Math. Pures Appl. 108(3):333-371 (2017)",
+      "key": "LM15",
+      "theorems": "Section 7.2 eq. (8) T_{q,CW}; Proposition 7.1 claims R(T_{q,CW})=2q+1, border rank q+2; Proposition 3.1 substitution method; Section 7.3 Strassen tensor rank 2q",
+      "url": "https://arxiv.org/abs/1504.03732"
+    },
+    {
+      "citation": "J. M. Landsberg, Geometry and Complexity Theory, Cambridge University Press, prepublication PDF https://people.tamu.edu/~jml/simons662.pdf (copyright 2016)",
+      "key": "LandsbergBook",
+      "theorems": "Section 3.4.9 border rank q+2 and Exercise 3.4.9.1 R_>=q+2; Section 5.5.1 Proposition 5.5.1.1 claims R(T_{q,cw})=2q+1, R(T_{q,CW})=2q+3",
+      "url": "https://people.tamu.edu/~jml/simons662.pdf"
+    },
+    {
+      "citation": "D. Kawabe, Some concerns on the border rank of Kronecker products of the Coppersmith-Winograd tensor, arXiv:2507.13126 (2025-07-17)",
+      "key": "Kawabe25",
+      "theorems": "Theorem 3.1 re-proof R_(T_{cw,q}^{boxtimes2})=(q+2)^2 for q>=3; Section 2.3 Landsberg-Ottaviani Koszul inequality; notes cube conjecture",
+      "url": "https://arxiv.org/abs/2507.13126"
+    },
+    {
+      "citation": "J. M. Landsberg, G. Ottaviani, New lower bounds for the border rank of matrix multiplication, Theory of Computing 11 (2015) 285-298, DOI 10.4086/toc.2015.v011a011",
+      "key": "LO15",
+      "theorems": "Koszul flattening inequality R_(T) >= rank(T^{wedge p})/binom(dim A -1,p)",
+      "url": "https://doi.org/10.4086/toc.2015.v011a011"
+    },
+    {
+      "citation": "A. Ambainis, Y. Filmus, F. Le Gall, Fast Matrix Multiplication: Limitations of the Laser Method, arXiv:1411.5414v1 (2014)",
+      "key": "AFG14",
+      "theorems": "Section 2.2 Coppersmith-Winograd identity R_(T)<=q+2 for the big partitioned tensor; laser-method framework",
+      "url": "https://arxiv.org/abs/1411.5414v1"
+    },
+    {
+      "citation": "OpenAI, Euclidean geometry in the asymptotic spectrum of tensors (Nov 24, 2026), build/prices.tex (ordinary-sum bound eq. eq:price-ordinary-sum) and Theorem 1.1/5.3; reconstructed in Round 16",
+      "key": "OpenAI-Euclidean",
+      "theorems": "prices.tex eq. eq:price-ordinary-sum; source Euclidean Theorem 1.1/5.3 as cited conditionally in Round 16",
+      "url": "https://raw.githubusercontent.com/openai/math/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/prices.tex"
+    }
+  ],
+  "results_bytes": 107932,
+  "results_file": "data/results.json",
+  "results_sha256": "8b856db5ee53f1112c7786afb018422d599777963dd52072dbe9abfd9dccfcfd",
+  "round": 17,
+  "source_sha256": {
+    "experiments/round17_cw/__init__.py": "69149b9b07f14fb8e72dc017ce00533c49184c1d41dbbc1be8f05babd9c2fc18",
+    "experiments/round17_cw/claims.tsv": "df58edbff9ee6bcf4188ca7b7834435143373fc04b6e25c3fafed1a4b88fb18c",
+    "experiments/round17_cw/core.py": "ec25763c484d2b6642ef6b0669cea07b94298eee7efe45ff093bb6acd1f567a5",
+    "experiments/round17_cw/notes.md": "a78f53ef7daf074bf6f2a8e962f5ccde3272d3b78a55f1476009a2ccd3cc9889",
+    "experiments/round17_cw/run_all.py": "17cb2cb93c304dd4a4df48b3624ecf968b5d44d010c748942173b834ebbac82a",
+    "tests/test_round17_cw.py": "e5d69b699c7c9852223b0c993deca03b065270e7f3ef520685dfc979efcd8d03"
   },
-  {
-   "citation": "A. Conner, F. Gesmundo, J. M. Landsberg, E. Ventura, Rank and border rank of Kronecker powers of tensors and Strassen's laser method, arXiv:1909.04785v2 (2021-12-27); computational complexity 31:1 (2022), DOI 10.1007/s00037-021-00217-y",
-   "key": "CGLV22",
-   "theorems": "eq. (1) T_{cw,q}; Theorem 1.1 (laser bound); Theorem 1.2 (border rank square (q+2)^2 for q>2, cube (q+2)^3 for q>4, lower bounds for powers); eq. (5) symmetric form a_0(a_1^2+...+a_q^2)",
-   "url": "https://arxiv.org/abs/1909.04785v2"
-  },
-  {
-   "citation": "A. Conner, H. Huang, J. M. Landsberg, Bad and Good News for Strassen's Laser Method: Border Rank of perm_3 and Strict Submultiplicativity, arXiv:2009.11391v1 (2020-09-23)",
-   "key": "CHL20",
-   "theorems": "Theorem 1.1 R_(T_{cw,2}^{boxtimes2})=16; p.2 T_{cw,2} is monomial sum over S_3 after change of basis; p.2 CW showed R_(T_{cw,q})=q+2; Theorems 1.5/1.6 VSP(T_{cw,q})",
-   "url": "https://arxiv.org/abs/2009.11391v1"
-  },
-  {
-   "citation": "M. Christandl, P. Vrana, J. Zuiddam, Universal points in the asymptotic spectrum of tensors, arXiv:1709.07851v2; J. Amer. Math. Soc. 36(1) (2023), URL https://www.ams.org/journals/jams/2023-36-01/S0894-0347-2021-00996-7/",
-   "key": "CVZ17",
-   "theorems": "Defs 2.1-2.3 support functionals; Theorem 2.4; Def 4.1 tight; Theorem 4.4 and Corollary 4.5 (tight asymptotic subrank); Example 4.8 type/W-state; Theorem 4.19 free tensors; Example 4.21 easy CW tensor values; Remark 1.3 field independence for 0/1 tensors",
-   "url": "https://arxiv.org/abs/1709.07851v2"
-  },
-  {
-   "citation": "M. Christandl, P. Vrana, J. Zuiddam, Barriers for Fast Matrix Multiplication from Irreversibility, Theory of Computing 17(2):1-32 (2021), DOI 10.4086/toc.2021.v017a002",
-   "key": "Barriers21",
-   "theorems": "Section 2.3 W irreversible with log2 Q~(W)=h(1/3) citing Strassen Thm 6.7; Section 4.2 support functional of W = 2^{h(1/3)}; Theorem 5.1 small CW barrier; Remark 5.2 table q=2 barrier 2; Theorem 5.4 big CW; Example 2.16 i->3/2",
-   "url": "http://theoryofcomputing.org/articles/v017a002/v017a002.pdf"
-  },
-  {
-   "citation": "V. Strassen, Degeneration and complexity of bilinear maps: Some asymptotic spectra, J. Reine Angew. Math. 413:127-180 (1991), DOI 10.1515/crll.1991.413.127",
-   "key": "Strassen91",
-   "theorems": "support functionals; Proposition 5.4 tight tensors min_theta zeta = Q~; Theorem 6.7 reduced polynomial multiplication spectrum and W value",
-   "url": "https://doi.org/10.1515/crll.1991.413.127"
-  },
-  {
-   "citation": "V. Strassen, The asymptotic spectrum of tensors, J. Reine Angew. Math. 384:102-152 (1988), DOI 10.1515/crll.1988.384.102",
-   "key": "Strassen88",
-   "theorems": "Theorem 3.8 Q~=min, R~=max over spectral points; Theorem 3.10 field extension",
-   "url": "https://doi.org/10.1515/crll.1988.384.102"
-  },
-  {
-   "citation": "M. Blaser, V. Lysikov, On degeneration of tensors and algebras, MFCS 2016, LIPIcs 58, 19:1-19:11, DOI 10.4230/LIPIcs.MFCS.2016.19; arXiv:1606.04253v1",
-   "key": "BL16",
-   "theorems": "Section 4.1 easy CW border rank q+2 exact (BCS97 Exercise 15.14(3)); eq. (2) explicit approximate decomposition (big CW); Corollary 13 substitution bound; Lemma 14; Corollary 15 power lower bound",
-   "url": "https://arxiv.org/abs/1606.04253v1"
-  },
-  {
-   "citation": "E. Carlini, M. V. Catalisano, L. Chiantini, A. V. Geramita, Y. Woo, Symmetric tensors: rank, Strassen's conjecture and e-computability, arXiv:1506.03176v2",
-   "key": "CCCGW17",
-   "theorems": "Proposition 4.4: for F=x_0^a(x_1^b+...+x_n^b), a+1>=b, Waring rank=(a+1)n; with a=1,b=2,n=q>=2 gives Waring rank 2q; Remark 4.5 x(y^2+z^2) rank 4",
-   "url": "https://arxiv.org/abs/1506.03176v2"
-  },
-  {
-   "citation": "J. M. Landsberg, M. Michalek, Abelian tensors, arXiv:1504.03732; J. Math. Pures Appl. 108(3):333-371 (2017)",
-   "key": "LM15",
-   "theorems": "Section 7.2 eq. (8) T_{q,CW}; Proposition 7.1 claims R(T_{q,CW})=2q+1, border rank q+2; Proposition 3.1 substitution method; Section 7.3 Strassen tensor rank 2q",
-   "url": "https://arxiv.org/abs/1504.03732"
-  },
-  {
-   "citation": "J. M. Landsberg, Geometry and Complexity Theory, Cambridge University Press, prepublication PDF https://people.tamu.edu/~jml/simons662.pdf (copyright 2016)",
-   "key": "LandsbergBook",
-   "theorems": "Section 3.4.9 border rank q+2 and Exercise 3.4.9.1 R_>=q+2; Section 5.5.1 Proposition 5.5.1.1 claims R(T_{q,cw})=2q+1, R(T_{q,CW})=2q+3",
-   "url": "https://people.tamu.edu/~jml/simons662.pdf"
-  },
-  {
-   "citation": "D. Kawabe, Some concerns on the border rank of Kronecker products of the Coppersmith-Winograd tensor, arXiv:2507.13126 (2025-07-17)",
-   "key": "Kawabe25",
-   "theorems": "Theorem 3.1 re-proof R_(T_{cw,q}^{boxtimes2})=(q+2)^2 for q>=3; Section 2.3 Landsberg-Ottaviani Koszul inequality; notes cube conjecture",
-   "url": "https://arxiv.org/abs/2507.13126"
-  },
-  {
-   "citation": "J. M. Landsberg, G. Ottaviani, New lower bounds for the border rank of matrix multiplication, Theory of Computing 11 (2015) 285-298, DOI 10.4086/toc.2015.v011a011",
-   "key": "LO15",
-   "theorems": "Koszul flattening inequality R_(T) >= rank(T^{wedge p})/binom(dim A -1,p)",
-   "url": "https://doi.org/10.4086/toc.2015.v011a011"
-  },
-  {
-   "citation": "A. Ambainis, Y. Filmus, F. Le Gall, Fast Matrix Multiplication: Limitations of the Laser Method, arXiv:1411.5414v1 (2014)",
-   "key": "AFG14",
-   "theorems": "Section 2.2 Coppersmith-Winograd identity R_(T)<=q+2 for the big partitioned tensor; laser-method framework",
-   "url": "https://arxiv.org/abs/1411.5414v1"
-  },
-  {
-   "citation": "OpenAI, Euclidean geometry in the asymptotic spectrum of tensors (Nov 24, 2026), build/prices.tex (ordinary-sum bound eq. eq:price-ordinary-sum) and Theorem 1.1/5.3; reconstructed in Round 16",
-   "key": "OpenAI-Euclidean",
-   "theorems": "prices.tex eq. eq:price-ordinary-sum; source Euclidean Theorem 1.1/5.3 as cited conditionally in Round 16",
-   "url": "https://raw.githubusercontent.com/openai/math/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/prices.tex"
-  }
- ],
- "results_bytes": 107932,
- "results_file": "data/results.json",
- "results_sha256": "8b856db5ee53f1112c7786afb018422d599777963dd52072dbe9abfd9dccfcfd",
- "round": 17,
- "source_sha256": {
-  "experiments/round17_cw/__init__.py": "69149b9b07f14fb8e72dc017ce00533c49184c1d41dbbc1be8f05babd9c2fc18",
-  "experiments/round17_cw/claims.tsv": "df58edbff9ee6bcf4188ca7b7834435143373fc04b6e25c3fafed1a4b88fb18c",
-  "experiments/round17_cw/core.py": "ec25763c484d2b6642ef6b0669cea07b94298eee7efe45ff093bb6acd1f567a5",
-  "experiments/round17_cw/notes.md": "a78f53ef7daf074bf6f2a8e962f5ccde3272d3b78a55f1476009a2ccd3cc9889",
-  "experiments/round17_cw/run_all.py": "17cb2cb93c304dd4a4df48b3624ecf968b5d44d010c748942173b834ebbac82a",
-  "tests/test_round17_cw.py": "e5d69b699c7c9852223b0c993deca03b065270e7f3ef520685dfc979efcd8d03"
- },
- "test_command": "python3 -m pytest -q tests/test_round17_cw.py"
+  "test_command": "python3 -m pytest -q tests/test_round17_cw.py"
 }

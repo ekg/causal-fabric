@@ -1,0 +1,3442 @@
+{
+  "all_checks_pass": true,
+  "base_commit": "d82f2b9",
+  "check_count": 10,
+  "check_names": [
+    "sources_and_startup_provenance",
+    "target_frontier_exact_tables",
+    "diagonal_sparsity_no_go",
+    "monomial_box_no_go",
+    "q_m5_window_and_constructions",
+    "rectangular_and_squared_bounds",
+    "endpoint_scaling_no_go",
+    "monomial_coherent_gap_ledger",
+    "no_go_open_ledger",
+    "caps_fields_scope"
+  ],
+  "checks": {
+    "all_ok": true,
+    "check_count": 10,
+    "check_names": [
+      "sources_and_startup_provenance",
+      "target_frontier_exact_tables",
+      "diagonal_sparsity_no_go",
+      "monomial_box_no_go",
+      "q_m5_window_and_constructions",
+      "rectangular_and_squared_bounds",
+      "endpoint_scaling_no_go",
+      "monomial_coherent_gap_ledger",
+      "no_go_open_ledger",
+      "caps_fields_scope"
+    ],
+    "checks": {
+      "caps_fields_scope": {
+        "caps": {
+          "box_enumeration_m_max": 3,
+          "box_enumeration_matchings_checked_m3": 136419,
+          "box_enumeration_subsets_m3": 8,
+          "heavy_black_box_optimization": "not used",
+          "matrix_rank_dimension_max": 4,
+          "monomial_obstruction_table_n_max": 24,
+          "note": "bounded exact computations certify finite facts only",
+          "rectangular_format_dims_max": 4,
+          "target_tables_n_max": 24,
+          "tensor_powers_certified_n_max": 2,
+          "unbounded_search": "not used"
+        },
+        "fields": {
+          "exact_arithmetic": "Python int and fractions.Fraction; F_2 bit labels",
+          "field": "Q for all finite certificates; C via cited theorems",
+          "no_floating_point": true,
+          "no_randomness": true,
+          "no_sibling_imports": true,
+          "no_wall_clock": true
+        },
+        "ok": true
+      },
+      "diagonal_sparsity_no_go": {
+        "arithmetic_table": [
+          {
+            "N": 4,
+            "N_half": 2,
+            "even_N_equality": true,
+            "n": 1,
+            "singleton_bound_floor": 2
+          },
+          {
+            "N": 16,
+            "N_half": 8,
+            "even_N_equality": true,
+            "n": 2,
+            "singleton_bound_floor": 8
+          },
+          {
+            "N": 64,
+            "N_half": 32,
+            "even_N_equality": true,
+            "n": 3,
+            "singleton_bound_floor": 32
+          },
+          {
+            "N": 256,
+            "N_half": 128,
+            "even_N_equality": true,
+            "n": 4,
+            "singleton_bound_floor": 128
+          },
+          {
+            "N": 1024,
+            "N_half": 512,
+            "even_N_equality": true,
+            "n": 5,
+            "singleton_bound_floor": 512
+          },
+          {
+            "N": 4096,
+            "N_half": 2048,
+            "even_N_equality": true,
+            "n": 6,
+            "singleton_bound_floor": 2048
+          },
+          {
+            "N": 16384,
+            "N_half": 8192,
+            "even_N_equality": true,
+            "n": 7,
+            "singleton_bound_floor": 8192
+          },
+          {
+            "N": 65536,
+            "N_half": 32768,
+            "even_N_equality": true,
+            "n": 8,
+            "singleton_bound_floor": 32768
+          }
+        ],
+        "certificates": {
+          "N8_saturation": {
+            "N": 8,
+            "all_classes_size_two": true,
+            "any_singleton": false,
+            "bound_ok": true,
+            "class_sizes": [
+              2,
+              2,
+              2,
+              2
+            ],
+            "contraction_ok": true,
+            "disjoint": true,
+            "r": 4,
+            "t_c": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "tight_integer_bound": true,
+            "total_diagonal_incidences": 8
+          },
+          "n1_box": {
+            "N": 4,
+            "any_singleton": true,
+            "bound_ok": true,
+            "class_sizes": [
+              1,
+              1
+            ],
+            "disjoint": true,
+            "r": 2,
+            "t_c": [
+              1,
+              0,
+              0,
+              1
+            ],
+            "tight_integer_bound": true,
+            "total_diagonal_incidences": 2
+          },
+          "n2_box": {
+            "N": 16,
+            "any_singleton": true,
+            "bound_ok": true,
+            "class_sizes": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "disjoint": true,
+            "r": 6,
+            "t_c": [
+              1,
+              0,
+              0,
+              1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "tight_integer_bound": false,
+            "total_diagonal_incidences": 6
+          }
+        },
+        "ok": true,
+        "strictness_example": {
+          "matrix": [
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "nonzero_diagonal_entries": 1,
+          "note": "A diagonal rank-one matrix has at most one nonzero diagonal entry, so diagonal-slice restrictions are a strict special case of the hypothesis.",
+          "off_diagonal_nonzero": true,
+          "rank": 1
+        },
+        "target_necessity": [
+          {
+            "N": 4,
+            "forced_excess_ge": 4,
+            "forced_max_t_c_ge_2": true,
+            "forced_total_incidences_ge": 8,
+            "n": 1,
+            "target": 4,
+            "target_gt_N_half": true
+          },
+          {
+            "N": 16,
+            "forced_excess_ge": 10,
+            "forced_max_t_c_ge_2": true,
+            "forced_total_incidences_ge": 26,
+            "n": 2,
+            "target": 13,
+            "target_gt_N_half": true
+          },
+          {
+            "N": 64,
+            "forced_excess_ge": 28,
+            "forced_max_t_c_ge_2": true,
+            "forced_total_incidences_ge": 92,
+            "n": 3,
+            "target": 46,
+            "target_gt_N_half": true
+          },
+          {
+            "N": 256,
+            "forced_excess_ge": 70,
+            "forced_max_t_c_ge_2": true,
+            "forced_total_incidences_ge": 326,
+            "n": 4,
+            "target": 163,
+            "target_gt_N_half": true
+          },
+          {
+            "N": 1024,
+            "forced_excess_ge": 140,
+            "forced_max_t_c_ge_2": true,
+            "forced_total_incidences_ge": 1164,
+            "n": 5,
+            "target": 582,
+            "target_gt_N_half": true
+          },
+          {
+            "N": 4096,
+            "forced_excess_ge": 56,
+            "forced_max_t_c_ge_2": true,
+            "forced_total_incidences_ge": 4152,
+            "n": 6,
+            "target": 2076,
+            "target_gt_N_half": true
+          },
+          {
+            "N": 16384,
+            "forced_excess_ge": null,
+            "forced_max_t_c_ge_2": false,
+            "forced_total_incidences_ge": null,
+            "n": 7,
+            "target": 7415,
+            "target_gt_N_half": false
+          },
+          {
+            "N": 65536,
+            "forced_excess_ge": null,
+            "forced_max_t_c_ge_2": false,
+            "forced_total_incidences_ge": null,
+            "n": 8,
+            "target": 26483,
+            "target_gt_N_half": false
+          }
+        ],
+        "theorem": "Let <r>_4 <= T_omega on G of even order N, all phase entries nonzero, and let t_c = #{i : (w_c)_{ii} != 0} for the output slices w_c = (A_2 e_c)(A_3 e_c)^T. Then r <= max((N+1)/2, (1/2) sum_c t_c). In particular, if every w_c has at most one nonzero diagonal entry, then r <= (N+1)/2 and hence r <= N/2 for even N."
+      },
+      "endpoint_scaling_no_go": {
+        "c_bounds": {
+          "c_gt_3": true,
+          "c_lt_4": true,
+          "note": "c^3 = 729/16 and 27 < 729/16 < 64, so 3 < c < 4."
+        },
+        "c_exact_cube": [
+          729,
+          16
+        ],
+        "endpoint_scaling_rows_n1_to_12": [
+          {
+            "N": 4,
+            "half_N": 2,
+            "half_N_equals_2_pow_2n_minus_1": true,
+            "half_N_lt_N": true,
+            "n": 1,
+            "rmax": 3,
+            "rmax_le_N": true,
+            "rmax_plus1_violates_crossing": true
+          },
+          {
+            "N": 16,
+            "half_N": 8,
+            "half_N_equals_2_pow_2n_minus_1": true,
+            "half_N_lt_N": true,
+            "n": 2,
+            "rmax": 11,
+            "rmax_le_N": true,
+            "rmax_plus1_violates_crossing": true
+          },
+          {
+            "N": 64,
+            "half_N": 32,
+            "half_N_equals_2_pow_2n_minus_1": true,
+            "half_N_lt_N": true,
+            "n": 3,
+            "rmax": 45,
+            "rmax_le_N": true,
+            "rmax_plus1_violates_crossing": true
+          },
+          {
+            "N": 256,
+            "half_N": 128,
+            "half_N_equals_2_pow_2n_minus_1": true,
+            "half_N_lt_N": true,
+            "n": 4,
+            "rmax": 181,
+            "rmax_le_N": true,
+            "rmax_plus1_violates_crossing": true
+          },
+          {
+            "N": 1024,
+            "half_N": 512,
+            "half_N_equals_2_pow_2n_minus_1": true,
+            "half_N_lt_N": true,
+            "n": 5,
+            "rmax": 724,
+            "rmax_le_N": true,
+            "rmax_plus1_violates_crossing": true
+          },
+          {
+            "N": 4096,
+            "half_N": 2048,
+            "half_N_equals_2_pow_2n_minus_1": true,
+            "half_N_lt_N": true,
+            "n": 6,
+            "rmax": 2896,
+            "rmax_le_N": true,
+            "rmax_plus1_violates_crossing": true
+          },
+          {
+            "N": 16384,
+            "half_N": 8192,
+            "half_N_equals_2_pow_2n_minus_1": true,
+            "half_N_lt_N": true,
+            "n": 7,
+            "rmax": 11585,
+            "rmax_le_N": true,
+            "rmax_plus1_violates_crossing": true
+          },
+          {
+            "N": 65536,
+            "half_N": 32768,
+            "half_N_equals_2_pow_2n_minus_1": true,
+            "half_N_lt_N": true,
+            "n": 8,
+            "rmax": 46341,
+            "rmax_le_N": true,
+            "rmax_plus1_violates_crossing": true
+          },
+          {
+            "N": 262144,
+            "half_N": 131072,
+            "half_N_equals_2_pow_2n_minus_1": true,
+            "half_N_lt_N": true,
+            "n": 9,
+            "rmax": 185364,
+            "rmax_le_N": true,
+            "rmax_plus1_violates_crossing": true
+          },
+          {
+            "N": 1048576,
+            "half_N": 524288,
+            "half_N_equals_2_pow_2n_minus_1": true,
+            "half_N_lt_N": true,
+            "n": 10,
+            "rmax": 741455,
+            "rmax_le_N": true,
+            "rmax_plus1_violates_crossing": true
+          },
+          {
+            "N": 4194304,
+            "half_N": 2097152,
+            "half_N_equals_2_pow_2n_minus_1": true,
+            "half_N_lt_N": true,
+            "n": 11,
+            "rmax": 2965821,
+            "rmax_le_N": true,
+            "rmax_plus1_violates_crossing": true
+          },
+          {
+            "N": 16777216,
+            "half_N": 8388608,
+            "half_N_equals_2_pow_2n_minus_1": true,
+            "half_N_lt_N": true,
+            "n": 12,
+            "rmax": 11863283,
+            "rmax_le_N": true,
+            "rmax_plus1_violates_crossing": true
+          }
+        ],
+        "linear_bound_scaling_rows": [
+          {
+            "base4_of_N": 4,
+            "half_N_equals_4_pow_n_over_2": true,
+            "half_N_lt_N": true,
+            "n": 1,
+            "nth_root_base_of_half_below_4": true,
+            "target_gt_half_N": true
+          },
+          {
+            "base4_of_N": 4,
+            "half_N_equals_4_pow_n_over_2": true,
+            "half_N_lt_N": true,
+            "n": 2,
+            "nth_root_base_of_half_below_4": true,
+            "target_gt_half_N": true
+          },
+          {
+            "base4_of_N": 4,
+            "half_N_equals_4_pow_n_over_2": true,
+            "half_N_lt_N": true,
+            "n": 3,
+            "nth_root_base_of_half_below_4": true,
+            "target_gt_half_N": true
+          },
+          {
+            "base4_of_N": 4,
+            "half_N_equals_4_pow_n_over_2": true,
+            "half_N_lt_N": true,
+            "n": 4,
+            "nth_root_base_of_half_below_4": true,
+            "target_gt_half_N": true
+          },
+          {
+            "base4_of_N": 4,
+            "half_N_equals_4_pow_n_over_2": true,
+            "half_N_lt_N": true,
+            "n": 5,
+            "nth_root_base_of_half_below_4": true,
+            "target_gt_half_N": true
+          },
+          {
+            "base4_of_N": 4,
+            "half_N_equals_4_pow_n_over_2": true,
+            "half_N_lt_N": true,
+            "n": 6,
+            "nth_root_base_of_half_below_4": true,
+            "target_gt_half_N": true
+          },
+          {
+            "base4_of_N": 4,
+            "half_N_equals_4_pow_n_over_2": true,
+            "half_N_lt_N": true,
+            "n": 7,
+            "nth_root_base_of_half_below_4": true,
+            "target_gt_half_N": false
+          },
+          {
+            "base4_of_N": 4,
+            "half_N_equals_4_pow_n_over_2": true,
+            "half_N_lt_N": true,
+            "n": 8,
+            "nth_root_base_of_half_below_4": true,
+            "target_gt_half_N": false
+          },
+          {
+            "base4_of_N": 4,
+            "half_N_equals_4_pow_n_over_2": true,
+            "half_N_lt_N": true,
+            "n": 9,
+            "nth_root_base_of_half_below_4": true,
+            "target_gt_half_N": false
+          },
+          {
+            "base4_of_N": 4,
+            "half_N_equals_4_pow_n_over_2": true,
+            "half_N_lt_N": true,
+            "n": 10,
+            "nth_root_base_of_half_below_4": true,
+            "target_gt_half_N": false
+          },
+          {
+            "base4_of_N": 4,
+            "half_N_equals_4_pow_n_over_2": true,
+            "half_N_lt_N": true,
+            "n": 11,
+            "nth_root_base_of_half_below_4": true,
+            "target_gt_half_N": false
+          },
+          {
+            "base4_of_N": 4,
+            "half_N_equals_4_pow_n_over_2": true,
+            "half_N_lt_N": true,
+            "n": 12,
+            "nth_root_base_of_half_below_4": true,
+            "target_gt_half_N": false
+          }
+        ],
+        "no_go_statement": "Any upper bound of the form Q(T^{tensor n}) <= C * 4^n (including the crossing bound r_max(n) <= 4^n, the monomial / diagonal-sparsity bound N/2 = 2^{2n-1}, and D-1) has nth-root base 4 (for N/2, 4 * 2^{-1/(2n)} < 4), so it yields only Q~ <= 4 and can never prove Q~ = c < 4. A bound of base lambda obstructs all targets only if lambda <= c; in particular a sublinear-in-N exponent alpha <= log_4 c is required.",
+        "ok": true,
+        "target_above_c_power": true,
+        "target_nonexclusive_below_c_power": true
+      },
+      "monomial_box_no_go": {
+        "box_example_contractions": {
+          "m2_pauli": {
+            "contraction_ok": true,
+            "matching": true,
+            "output_support": 2,
+            "r": 2,
+            "selected_terms": [
+              [
+                0,
+                0,
+                0,
+                0,
+                1
+              ],
+              [
+                1,
+                2,
+                3,
+                3,
+                1
+              ]
+            ]
+          },
+          "m2_trivial": {
+            "contraction_ok": true,
+            "matching": true,
+            "output_support": 2,
+            "r": 2,
+            "selected_terms": [
+              [
+                0,
+                0,
+                0,
+                0,
+                1
+              ],
+              [
+                1,
+                2,
+                3,
+                3,
+                1
+              ]
+            ]
+          },
+          "m3_trivial": {
+            "contraction_ok": true,
+            "matching": true,
+            "output_support": 2,
+            "r": 2,
+            "selected_terms": [
+              [
+                0,
+                0,
+                0,
+                0,
+                1
+              ],
+              [
+                1,
+                2,
+                3,
+                3,
+                1
+              ]
+            ]
+          }
+        },
+        "box_max_m2": {
+          "N": 4,
+          "bound_N_plus_1_over_2": 2,
+          "example": {
+            "A": [
+              0,
+              1
+            ],
+            "B": [
+              0,
+              2
+            ],
+            "C": [
+              0,
+              3
+            ]
+          },
+          "m": 2,
+          "matchings_checked": 3,
+          "max_r": 2
+        },
+        "box_max_m3": {
+          "N": 8,
+          "bound_N_plus_1_over_2": 4,
+          "example": {
+            "A": [
+              0,
+              1
+            ],
+            "B": [
+              0,
+              2
+            ],
+            "C": [
+              0,
+              3
+            ]
+          },
+          "m": 3,
+          "matchings_checked": 136419,
+          "max_r": 2
+        },
+        "equivalence_arithmetic_ok": true,
+        "monomial_target_table_n1_to_12": [
+          {
+            "N": 4,
+            "N_half": 2,
+            "combined_bound": 2,
+            "kleinberg_bound": 6,
+            "n": 1,
+            "obstructed_by_N_half": true,
+            "obstructed_by_kleinberg": false,
+            "obstructed_combined": true,
+            "target": 4
+          },
+          {
+            "N": 16,
+            "N_half": 8,
+            "combined_bound": 8,
+            "kleinberg_bound": 24,
+            "n": 2,
+            "obstructed_by_N_half": true,
+            "obstructed_by_kleinberg": false,
+            "obstructed_combined": true,
+            "target": 13
+          },
+          {
+            "N": 64,
+            "N_half": 32,
+            "combined_bound": 32,
+            "kleinberg_bound": 90,
+            "n": 3,
+            "obstructed_by_N_half": true,
+            "obstructed_by_kleinberg": false,
+            "obstructed_combined": true,
+            "target": 46
+          },
+          {
+            "N": 256,
+            "N_half": 128,
+            "combined_bound": 128,
+            "kleinberg_bound": 168,
+            "n": 4,
+            "obstructed_by_N_half": true,
+            "obstructed_by_kleinberg": false,
+            "obstructed_combined": true,
+            "target": 163
+          },
+          {
+            "N": 1024,
+            "N_half": 512,
+            "combined_bound": 512,
+            "kleinberg_bound": 720,
+            "n": 5,
+            "obstructed_by_N_half": true,
+            "obstructed_by_kleinberg": false,
+            "obstructed_combined": true,
+            "target": 582
+          },
+          {
+            "N": 4096,
+            "N_half": 2048,
+            "combined_bound": 2048,
+            "kleinberg_bound": 2970,
+            "n": 6,
+            "obstructed_by_N_half": true,
+            "obstructed_by_kleinberg": false,
+            "obstructed_combined": true,
+            "target": 2076
+          },
+          {
+            "N": 16384,
+            "N_half": 8192,
+            "combined_bound": 6006,
+            "kleinberg_bound": 6006,
+            "n": 7,
+            "obstructed_by_N_half": false,
+            "obstructed_by_kleinberg": true,
+            "obstructed_combined": true,
+            "target": 7415
+          },
+          {
+            "N": 65536,
+            "N_half": 32768,
+            "combined_bound": 26208,
+            "kleinberg_bound": 26208,
+            "n": 8,
+            "obstructed_by_N_half": false,
+            "obstructed_by_kleinberg": true,
+            "obstructed_combined": true,
+            "target": 26483
+          },
+          {
+            "N": 262144,
+            "N_half": 131072,
+            "combined_bound": 111384,
+            "kleinberg_bound": 111384,
+            "n": 9,
+            "obstructed_by_N_half": false,
+            "obstructed_by_kleinberg": false,
+            "obstructed_combined": false,
+            "target": 94586
+          },
+          {
+            "N": 1048576,
+            "N_half": 524288,
+            "combined_bound": 232560,
+            "kleinberg_bound": 232560,
+            "n": 10,
+            "obstructed_by_N_half": false,
+            "obstructed_by_kleinberg": true,
+            "obstructed_combined": true,
+            "target": 337826
+          },
+          {
+            "N": 4194304,
+            "N_half": 2097152,
+            "combined_bound": 1023264,
+            "kleinberg_bound": 1023264,
+            "n": 11,
+            "obstructed_by_N_half": false,
+            "obstructed_by_kleinberg": true,
+            "obstructed_combined": true,
+            "target": 1206594
+          },
+          {
+            "N": 16777216,
+            "N_half": 8388608,
+            "combined_bound": 4412826,
+            "kleinberg_bound": 4412826,
+            "n": 12,
+            "obstructed_by_N_half": false,
+            "obstructed_by_kleinberg": false,
+            "obstructed_combined": false,
+            "target": 4309533
+          }
+        ],
+        "ok": true,
+        "theorem": "For any all-nonzero phase omega on a finite group G of order N, any monomial/coordinate-box restriction <r>_4 <= T_omega satisfies r(r-1) <= r(N-r), hence r <= (N+1)/2 (<= N/2 for even N). Proof: the r(r-1) off-matching sums a_i + b_j (i != j) lie outside the target set C of size r, and each value has at most r preimages."
+      },
+      "monomial_coherent_gap_ledger": {
+        "asymptotic_note": "Kleinberg bound K(n) = 6 C(2n, floor(2n/3)) satisfies K(n)/c^n = O(n^{-1/2}) by the standard binomial asymptotic (c^n = 2^{2n H_2(1/3)}), so monomial boxes eventually lie below target_n; the exact all-n threshold is not certified in this lane (exact checks cover n=1..24 with exceptions n=9,12).",
+        "exceptions_in_n1_to_24": [
+          9,
+          12
+        ],
+        "gap_rows": [
+          {
+            "N": 4,
+            "coherent_lower": 2,
+            "coherent_upper": 2,
+            "gap_proved": false,
+            "m": 2,
+            "monomial_box_max": 2,
+            "note": "Q(T_trivial)=2 committed exact; no monomial gap at N=4."
+          },
+          {
+            "N": 8,
+            "coherent_lower": 4,
+            "coherent_upper": 4,
+            "gap_proved": true,
+            "m": 3,
+            "monomial_box_max": 2,
+            "note": "Exact rational <4>_4 <= T(G_3) certificate (verified here) beats the exact monomial box maximum 2 on the same tensor T(G_3)."
+          },
+          {
+            "N": 16,
+            "coherent_lower": 6,
+            "coherent_upper": 11,
+            "gap_proved": false,
+            "m": 4,
+            "monomial_box_lower": 6,
+            "monomial_box_max": null,
+            "monomial_box_upper": 8,
+            "note": "At N=16 the exact box maximum is not computed (cap m<=3); box lower 6, bound <=8; coherent window [6,11]."
+          }
+        ],
+        "ledger": [
+          "Monomial/coordinate-box restrictions cannot attain target_n for n=1..8 (combined N/2 and Kleinberg bounds).",
+          "At the same tensor T(G_3) (N=8), monomial box maximum is 2 while the exact rational coherent restriction reaches 4=N/2.",
+          "No claim is made about Q~ of either tensor; monomial methods cannot prove Q~ > c."
+        ],
+        "monomial_table_n1_to_24": [
+          {
+            "N_half": 2,
+            "combined_bound": 2,
+            "kleinberg_bound": 6,
+            "n": 1,
+            "obstructed_combined": true,
+            "target": 4
+          },
+          {
+            "N_half": 8,
+            "combined_bound": 8,
+            "kleinberg_bound": 24,
+            "n": 2,
+            "obstructed_combined": true,
+            "target": 13
+          },
+          {
+            "N_half": 32,
+            "combined_bound": 32,
+            "kleinberg_bound": 90,
+            "n": 3,
+            "obstructed_combined": true,
+            "target": 46
+          },
+          {
+            "N_half": 128,
+            "combined_bound": 128,
+            "kleinberg_bound": 168,
+            "n": 4,
+            "obstructed_combined": true,
+            "target": 163
+          },
+          {
+            "N_half": 512,
+            "combined_bound": 512,
+            "kleinberg_bound": 720,
+            "n": 5,
+            "obstructed_combined": true,
+            "target": 582
+          },
+          {
+            "N_half": 2048,
+            "combined_bound": 2048,
+            "kleinberg_bound": 2970,
+            "n": 6,
+            "obstructed_combined": true,
+            "target": 2076
+          },
+          {
+            "N_half": 8192,
+            "combined_bound": 6006,
+            "kleinberg_bound": 6006,
+            "n": 7,
+            "obstructed_combined": true,
+            "target": 7415
+          },
+          {
+            "N_half": 32768,
+            "combined_bound": 26208,
+            "kleinberg_bound": 26208,
+            "n": 8,
+            "obstructed_combined": true,
+            "target": 26483
+          },
+          {
+            "N_half": 131072,
+            "combined_bound": 111384,
+            "kleinberg_bound": 111384,
+            "n": 9,
+            "obstructed_combined": false,
+            "target": 94586
+          },
+          {
+            "N_half": 524288,
+            "combined_bound": 232560,
+            "kleinberg_bound": 232560,
+            "n": 10,
+            "obstructed_combined": true,
+            "target": 337826
+          },
+          {
+            "N_half": 2097152,
+            "combined_bound": 1023264,
+            "kleinberg_bound": 1023264,
+            "n": 11,
+            "obstructed_combined": true,
+            "target": 1206594
+          },
+          {
+            "N_half": 8388608,
+            "combined_bound": 4412826,
+            "kleinberg_bound": 4412826,
+            "n": 12,
+            "obstructed_combined": false,
+            "target": 4309533
+          },
+          {
+            "N_half": 33554432,
+            "combined_bound": 9373650,
+            "kleinberg_bound": 9373650,
+            "n": 13,
+            "obstructed_combined": true,
+            "target": 15392153
+          },
+          {
+            "N_half": 134217728,
+            "combined_bound": 41441400,
+            "kleinberg_bound": 41441400,
+            "n": 14,
+            "obstructed_combined": true,
+            "target": 54975419
+          },
+          {
+            "N_half": 536870912,
+            "combined_bound": 180270090,
+            "kleinberg_bound": 180270090,
+            "n": 15,
+            "obstructed_combined": true,
+            "target": 196353085
+          },
+          {
+            "N_half": 2147483648,
+            "combined_bound": 387073440,
+            "kleinberg_bound": 387073440,
+            "n": 16,
+            "obstructed_combined": true,
+            "target": 701304960
+          },
+          {
+            "N_half": 8589934592,
+            "combined_bound": 1716586560,
+            "kleinberg_bound": 1716586560,
+            "n": 17,
+            "obstructed_combined": true,
+            "target": 2504817519
+          },
+          {
+            "N_half": 34359738368,
+            "combined_bound": 7510066200,
+            "kleinberg_bound": 7510066200,
+            "n": 18,
+            "obstructed_combined": true,
+            "target": 8946337420
+          },
+          {
+            "N_half": 137438953472,
+            "combined_bound": 16244850888,
+            "kleinberg_bound": 16244850888,
+            "n": 19,
+            "obstructed_combined": true,
+            "target": 31953207220
+          },
+          {
+            "N_half": 549755813888,
+            "combined_bound": 72199337280,
+            "kleinberg_bound": 72199337280,
+            "n": 20,
+            "obstructed_combined": true,
+            "target": 114125748199
+          },
+          {
+            "N_half": 2199023255552,
+            "combined_bound": 317161374480,
+            "kleinberg_bound": 317161374480,
+            "n": 21,
+            "obstructed_combined": true,
+            "target": 407617498680
+          },
+          {
+            "N_half": 8796093022208,
+            "combined_bound": 689734851168,
+            "kleinberg_bound": 689734851168,
+            "n": 22,
+            "obstructed_combined": true,
+            "target": 1455868003959
+          },
+          {
+            "N_half": 35184372088832,
+            "combined_bound": 3070432563264,
+            "kleinberg_bound": 3070432563264,
+            "n": 23,
+            "obstructed_combined": true,
+            "target": 5199854402275
+          },
+          {
+            "N_half": 140737488355328,
+            "combined_bound": 13529093481882,
+            "kleinberg_bound": 13529093481882,
+            "n": 24,
+            "obstructed_combined": true,
+            "target": 18572072283568
+          }
+        ],
+        "obstructed_n13_to_24": true,
+        "obstructed_n1_to_8": true,
+        "ok": true
+      },
+      "no_go_open_ledger": {
+        "no_go": [
+          "Diagonal-sparsity / total diagonal-incidence no-go: if output slices w_c have at most one nonzero diagonal entry then r <= N/2 (even N); general bound r <= max((N+1)/2, (1/2) sum_c t_c).",
+          "Monomial/coordinate-box bound r <= (N+1)/2 for every all-nonzero phase; coordinate boxes cannot reach targets n=1..6 by N/2, and n=1..8 using Kleinberg bound.",
+          "Endpoint scaling no-go: every linear-in-N bound (r_max, N/2, D-1) has base 4 and cannot improve Q~ <= 4 or prove Q~ = c.",
+          "Rectangular slice-rank necessary condition does not improve the quadratic/integer upper bound on any of the 64 formats <=4.",
+          "Q(M_5) <= 14 relies on the committed odd-side equality-case exclusion (unrefereed source caveat); no new upper bound <= 13."
+        ],
+        "ok": true,
+        "open_ledger": [
+          "exact Q(T_trivial^{tensor n}) for n >= 4 (targets 163, 582, 2076, 7415, 26483)",
+          "exact Q(T_pauli^{tensor n}) for n >= 6 (target 2076 has margin 3)",
+          "exact Q(M_5) in [12,14]; exact Q(M_7), Q(M_8), Q(M_64)",
+          "three rectangular windows (3,4,4) cyclic permutations in [7,8]",
+          "exact monomial/coordinate box maxima for m >= 4 (N >= 16)",
+          "general Q(T_omega) <= N/2 conjecture and general non-diagonal slice families",
+          "exact coherent Q~(T_trivial), Q~(T_pauli) inside [c,4] and whether they differ",
+          "any explicit coherent lower bound above 6 into T_trivial^{tensor 2}",
+          "exact all-n threshold for Kleinberg bound below target_n (only n<=24 checked)"
+        ],
+        "positive_findings": [
+          "New exact necessary condition: any target witness at n=4,5,6 must have sum_c t_c >= 2r and some output slice with at least 2 nonzero diagonal entries (excess 70, 140, 56 respectively).",
+          "Exact monomial separation at N=8: box max 2 < coherent 4.",
+          "Explicit exact 7-term closed boxes for all three cyclic (3,4,4) formats and 12-term box for M_5, plus N=8, n=1,n=2 box contractions re-verified over Q."
+        ],
+        "residual_risks": [
+          "All finite certificates are bounded exact computations (box enumeration only m<=3; target/monomial tables n<=24; contractions n<=2; rectangular formats <=4); no finite check is promoted to an asymptotic theorem.",
+          "The quadratic bound and odd-side exclusion Q(M_5) <= 14 are taken from committed sibling text traced to the unrefereed AI-generated hexagon:2612.04515v1; independent human/formal audit recommended.",
+          "Kleinberg K(n)/c^n = O(n^{-1/2}) uses the standard binomial asymptotic without in-lane formalization; exact verified range is n=1..24.",
+          "Committed Q(T_trivial)=Q(T_pauli)=2, the constant c, class-K blindness, and the tensor-product identity M_a (x) M_b = M_ab are cited as committed text and not re-proved here.",
+          "Autogenerated web_search summaries contained a conflicting small tri-colored claim (F_2^3 max 4) not supported by our exact enumeration (max 2) or Kleinberg text; summaries were not used as evidence."
+        ]
+      },
+      "q_m5_window_and_constructions": {
+        "bounds": {
+          "M2": {
+            "box_lower": 2,
+            "exact_status": "exact",
+            "int_refinement": 2,
+            "quad_ceil": 3,
+            "quad_exact": "3",
+            "r": 2
+          },
+          "M3": {
+            "box_lower": 6,
+            "exact_status": "exact",
+            "int_refinement": 6,
+            "quad_ceil": 6,
+            "quad_exact": "6",
+            "r": 3
+          },
+          "M4": {
+            "box_lower": 9,
+            "exact_status": "exact",
+            "int_refinement": 9,
+            "quad_ceil": 10,
+            "quad_exact": "10",
+            "r": 4
+          },
+          "M5": {
+            "box_lower": 12,
+            "exact_status": "open",
+            "int_refinement": 15,
+            "quad_ceil": 15,
+            "quad_exact": "15",
+            "r": 5
+          }
+        },
+        "box_constructions": {
+          "M2": {
+            "contraction_ok": true,
+            "distinct_pairs": true,
+            "output_support": 2,
+            "r": 2,
+            "triples": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                1,
+                1
+              ]
+            ]
+          },
+          "M3": {
+            "contraction_ok": true,
+            "distinct_pairs": true,
+            "output_support": 6,
+            "r": 6,
+            "triples": [
+              [
+                0,
+                1,
+                1
+              ],
+              [
+                1,
+                0,
+                1
+              ],
+              [
+                1,
+                2,
+                0
+              ],
+              [
+                0,
+                2,
+                2
+              ],
+              [
+                2,
+                0,
+                2
+              ],
+              [
+                2,
+                1,
+                0
+              ]
+            ]
+          },
+          "M4": {
+            "contraction_ok": true,
+            "distinct_pairs": true,
+            "output_support": 9,
+            "r": 9,
+            "triples": [
+              [
+                0,
+                1,
+                1
+              ],
+              [
+                1,
+                0,
+                1
+              ],
+              [
+                1,
+                2,
+                0
+              ],
+              [
+                0,
+                2,
+                2
+              ],
+              [
+                2,
+                0,
+                2
+              ],
+              [
+                2,
+                3,
+                0
+              ],
+              [
+                0,
+                3,
+                3
+              ],
+              [
+                3,
+                0,
+                3
+              ],
+              [
+                3,
+                1,
+                0
+              ]
+            ]
+          },
+          "M5": {
+            "contraction_ok": true,
+            "distinct_pairs": true,
+            "output_support": 12,
+            "r": 12,
+            "triples": [
+              [
+                0,
+                1,
+                1
+              ],
+              [
+                1,
+                0,
+                1
+              ],
+              [
+                1,
+                2,
+                0
+              ],
+              [
+                0,
+                2,
+                2
+              ],
+              [
+                2,
+                0,
+                2
+              ],
+              [
+                2,
+                3,
+                0
+              ],
+              [
+                0,
+                3,
+                3
+              ],
+              [
+                3,
+                0,
+                3
+              ],
+              [
+                3,
+                4,
+                0
+              ],
+              [
+                0,
+                4,
+                4
+              ],
+              [
+                4,
+                0,
+                4
+              ],
+              [
+                4,
+                1,
+                0
+              ]
+            ]
+          }
+        },
+        "ok": true,
+        "q_m5": {
+          "lower": 12,
+          "note": "Upper 14 is the committed round18_mm_rank_sandwich odd-side equality-case exclusion (read as committed text, traced to the unrefereed hexagon note); the lane re-derives only the quadratic/integer bound 15 and re-certifies <12>_3 <= M_5.",
+          "status": "open",
+          "upper_committed_odd_exclusion": 14,
+          "upper_quadratic_integer_refinement": 15,
+          "window": [
+            12,
+            14
+          ]
+        }
+      },
+      "rectangular_and_squared_bounds": {
+        "counts": {
+          "exact": 61,
+          "formats": 64,
+          "open": 3,
+          "open_dims": [
+            [
+              3,
+              4,
+              4
+            ],
+            [
+              4,
+              3,
+              4
+            ],
+            [
+              4,
+              4,
+              3
+            ]
+          ],
+          "slice_rank_improves_count": 0
+        },
+        "key_slice_rows": [
+          {
+            "committed_lower": 7,
+            "dims": [
+              3,
+              4,
+              4
+            ],
+            "int_refinement": 8,
+            "quad_ceil": 8,
+            "quad_exact": "8",
+            "slice_improves": false,
+            "slice_rank_upper": 11,
+            "status": "open",
+            "upper": 8,
+            "upper_equals_lower": false
+          },
+          {
+            "committed_lower": 5,
+            "dims": [
+              4,
+              2,
+              4
+            ],
+            "int_refinement": 5,
+            "quad_ceil": 6,
+            "quad_exact": "6",
+            "slice_improves": false,
+            "slice_rank_upper": 7,
+            "status": "exact",
+            "upper": 5,
+            "upper_equals_lower": true
+          },
+          {
+            "committed_lower": 7,
+            "dims": [
+              4,
+              3,
+              4
+            ],
+            "int_refinement": 8,
+            "quad_ceil": 8,
+            "quad_exact": "8",
+            "slice_improves": false,
+            "slice_rank_upper": 11,
+            "status": "open",
+            "upper": 8,
+            "upper_equals_lower": false
+          },
+          {
+            "committed_lower": 5,
+            "dims": [
+              4,
+              4,
+              2
+            ],
+            "int_refinement": 5,
+            "quad_ceil": 6,
+            "quad_exact": "6",
+            "slice_improves": false,
+            "slice_rank_upper": 7,
+            "status": "exact",
+            "upper": 5,
+            "upper_equals_lower": true
+          },
+          {
+            "committed_lower": 7,
+            "dims": [
+              4,
+              4,
+              3
+            ],
+            "int_refinement": 8,
+            "quad_ceil": 8,
+            "quad_exact": "8",
+            "slice_improves": false,
+            "slice_rank_upper": 11,
+            "status": "open",
+            "upper": 8,
+            "upper_equals_lower": false
+          }
+        ],
+        "note": "The three open windows remain exactly [7,8]; the lane constructs explicit 7-term closed boxes for all three cyclic permutations but neither an 8-term box nor an upper bound 7.",
+        "ok": true,
+        "rect_box_constructions": {
+          "(3, 4, 4)": {
+            "contraction_ok": true,
+            "distinct_pairs": true,
+            "output_support": 7,
+            "r": 7,
+            "triples": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                1
+              ],
+              [
+                0,
+                2,
+                2
+              ],
+              [
+                1,
+                0,
+                3
+              ],
+              [
+                1,
+                3,
+                1
+              ],
+              [
+                2,
+                1,
+                3
+              ],
+              [
+                2,
+                3,
+                0
+              ]
+            ]
+          },
+          "(4, 3, 4)": {
+            "contraction_ok": true,
+            "distinct_pairs": true,
+            "output_support": 7,
+            "r": 7,
+            "triples": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                1
+              ],
+              [
+                1,
+                0,
+                2
+              ],
+              [
+                1,
+                2,
+                1
+              ],
+              [
+                2,
+                0,
+                3
+              ],
+              [
+                3,
+                1,
+                2
+              ],
+              [
+                3,
+                2,
+                0
+              ]
+            ]
+          },
+          "(4, 4, 3)": {
+            "contraction_ok": true,
+            "distinct_pairs": true,
+            "output_support": 7,
+            "r": 7,
+            "triples": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                1
+              ],
+              [
+                1,
+                0,
+                2
+              ],
+              [
+                1,
+                2,
+                1
+              ],
+              [
+                2,
+                1,
+                2
+              ],
+              [
+                2,
+                2,
+                0
+              ],
+              [
+                3,
+                3,
+                0
+              ]
+            ]
+          }
+        },
+        "rectangular_rows": [
+          {
+            "committed_lower": 1,
+            "dims": [
+              1,
+              1,
+              1
+            ],
+            "int_refinement": 1,
+            "quad_ceil": 1,
+            "quad_exact": "1",
+            "slice_improves": false,
+            "slice_rank_upper": 1,
+            "status": "exact",
+            "upper": 1,
+            "upper_equals_lower": true
+          },
+          {
+            "committed_lower": 1,
+            "dims": [
+              1,
+              1,
+              2
+            ],
+            "int_refinement": 1,
+            "quad_ceil": 2,
+            "quad_exact": "4/3",
+            "slice_improves": false,
+            "slice_rank_upper": 1,
+            "status": "exact",
+            "upper": 1,
+            "upper_equals_lower": true
+          },
+          {
+            "committed_lower": 1,
+            "dims": [
+              1,
+              1,
+              3
+            ],
+            "int_refinement": 1,
+            "quad_ceil": 2,
+            "quad_exact": "3/2",
+            "slice_improves": false,
+            "slice_rank_upper": 2,
+            "status": "exact",
+            "upper": 1,
+            "upper_equals_lower": true
+          },
+          {
+            "committed_lower": 1,
+            "dims": [
+              1,
+              1,
+              4
+            ],
+            "int_refinement": 1,
+            "quad_ceil": 2,
+            "quad_exact": "8/5",
+            "slice_improves": false,
+            "slice_rank_upper": 2,
+            "status": "exact",
+            "upper": 1,
+            "upper_equals_lower": true
+          },
+          {
+            "committed_lower": 1,
+            "dims": [
+              1,
+              2,
+              1
+            ],
+            "int_refinement": 1,
+            "quad_ceil": 2,
+            "quad_exact": "4/3",
+            "slice_improves": false,
+            "slice_rank_upper": 1,
+            "status": "exact",
+            "upper": 1,
+            "upper_equals_lower": true
+          },
+          {
+            "committed_lower": 2,
+            "dims": [
+              1,
+              2,
+              2
+            ],
+            "int_refinement": 2,
+            "quad_ceil": 2,
+            "quad_exact": "2",
+            "slice_improves": false,
+            "slice_rank_upper": 2,
+            "status": "exact",
+            "upper": 2,
+            "upper_equals_lower": true
+          },
+          {
+            "committed_lower": 2,
+            "dims": [
+              1,
+              2,
+              3
+            ],
+            "int_refinement": 2,
+            "quad_ceil": 3,
+            "quad_exact": "9/4",
+            "slice_improves": false,
+            "slice_rank_upper": 2,
+            "status": "exact",
+            "upper": 2,
+            "upper_equals_lower": true
+          },
+          {
+            "committed_lower": 2,
+            "dims": [
+              1,
+              2,
+              4
+            ],
+            "int_refinement": 2,
+            "quad_ceil": 3,
+            "quad_exact": "12/5",
+            "slice_improves": false,
+            "slice_rank_upper": 3,
+            "status": "exact",
+            "upper": 2,
+            "upper_equals_lower": true
+          },
+          {
+            "committed_lower": 1,
+            "dims": [
+              1,
+              3,
+              1
+            ],
+            "int_refinement": 1,
+            "quad_ceil": 2,
+            "quad_exact": "3/2",
+            "slice_improves": false,
+            "slice_rank_upper": 2,
+            "status": "exact",
+            "upper": 1,
+            "upper_equals_lower": true
+          },
+          {
+            "committed_lower": 2,
+            "dims": [
+              1,
+              3,
+              2
+            ],
+            "int_refinement": 2,
+            "quad_ceil": 3,
+            "quad_exact": "9/4",
+            "slice_improves": false,
+            "slice_rank_upper": 2,
+            "status": "exact",
+            "upper": 2,
+            "upper_equals_lower": true
+          },
+          {
+            "committed_lower": 3,
+            "dims": [
+              1,
+              3,
+              3
+            ],
+            "int_refinement": 3,
+            "quad_ceil": 3,
+            "quad_exact": "3",
+            "slice_improves": false,
+            "slice_rank_upper": 3,
+            "status": "exact",
+            "upper": 3,
+            "upper_equals_lower": true
+          },
+          {
+            "committed_lower": 3,
+            "dims": [
+              1,
+              3,
+              4
+            ],
+            "int_refinement": 3,
+            "quad_ceil": 4,
+            "quad_exact": "16/5",
+            "slice_improves": false,
+            "slice_rank_upper": 3,
+            "status": "exact",
+            "upper": 3,
+            "upper_equals_lower": true
+          },
+          {
+            "committed_lower": 1,
+            "dims": [
+              1,
+              4,
+              1
+            ],
+            "int_refinement": 1,
+            "quad_ceil": 2,
+            "quad_exact": "8/5",
+            "slice_improves": false,
+            "slice_rank_upper": 2,
+            "status": "exact",
+            "upper": 1,
+            "upper_equals_lower": true
+          },
+          {
+            "committed_lower": 2,
+            "dims": [
+              1,
+              4,
+              2
+            ],
+            "int_refinement": 2,
+            "quad_ceil": 3,
+            "quad_exact": "12/5",
+            "slice_improves": false,
+            "slice_rank_upper": 3,
+            "status": "exact",
+            "upper": 2,
+            "upper_equals_lower": true
+          },
+          {
+            "committed_lower": 3,
+            "dims": [
+              1,
+              4,
+              3
+            ],
+            "int_refinement": 3,
+            "quad_ceil": 4,
+            "quad_exact": "16/5",
+            "slice_improves": false,
+            "slice_rank_upper": 3,
+            "status": "exact",
+            "upper": 3,
+            "upper_equals_lower": true
+          },
+          {
+            "committed_lower": 4,
+            "dims": [
+              1,
+              4,
+              4
+            ],
+            "int_refinement": 4,
+            "quad_ceil": 4,
+            "quad_exact": "4",
+            "slice_improves": false,
+            "slice_rank_upper": 4,
+            "status": "exact",
+            "upper": 4,
+            "upper_equals_lower": true
+          },
+          {
+            "committed_lower": 1,
+            "dims": [
+              2,
+              1,
+              1
+            ],
+            "int_refinement": 1,
+            "quad_ceil": 2,
+            "quad_exact": "4/3",
+            "slice_improves": false,
+            "slice_rank_upper": 1,
+            "status": "exact",
+            "upper": 1,
+            "upper_equals_lower": true
+          },
+          {
+            "committed_lower": 2,
+            "dims": [
+              2,
+              1,
+              2
+            ],
+            "int_refinement": 2,
+            "quad_ceil": 2,
+            "quad_exact": "2",
+            "slice_improves": false,
+            "slice_rank_upper": 2,
+            "status": "exact",
+            "upper": 2,
+            "upper_equals_lower": true
+          },
+          {
+            "committed_lower": 2,
+            "dims": [
+              2,
+              1,
+              3
+            ],
+            "int_refinement": 2,
+            "quad_ceil": 3,
+            "quad_exact": "9/4",
+            "slice_improves": false,
+            "slice_rank_upper": 2,
+            "status": "exact",
+            "upper": 2,
+            "upper_equals_lower": true
+          },
+          {
+            "committed_lower": 2,
+            "dims": [
+              2,
+              1,
+              4
+            ],
+            "int_refinement": 2,
+            "quad_ceil": 3,
+            "quad_exact": "12/5",
+            "slice_improves": false,
+            "slice_rank_upper": 3,
+            "status": "exact",
+            "upper": 2,
+            "upper_equals_lower": true
+          },
+          {
+            "committed_lower": 2,
+            "dims": [
+              2,
+              2,
+              1
+            ],
+            "int_refinement": 2,
+            "quad_ceil": 2,
+            "quad_exact": "2",
+            "slice_improves": false,
+            "slice_rank_upper": 2,
+            "status": "exact",
+            "upper": 2,
+            "upper_equals_lower": true
+          },
+          {
+            "committed_lower": 2,
+            "dims": [
+              2,
+              2,
+              2
+            ],
+            "int_refinement": 2,
+            "quad_ceil": 3,
+            "quad_exact": "3",
+            "slice_improves": false,
+            "slice_rank_upper": 3,
+            "status": "exact",
+            "upper": 2,
+            "upper_equals_lower": true
+          },
+          {
+            "committed_lower": 3,
+            "dims": [
+              2,
+              2,
+              3
+            ],
+            "int_refinement": 3,
+            "quad_ceil": 4,
+            "quad_exact": "18/5",
+            "slice_improves": false,
+            "slice_rank_upper": 4,
+            "status": "exact",
+            "upper": 3,
+            "upper_equals_lower": true
+          },
+          {
+            "committed_lower": 4,
+            "dims": [
+              2,
+              2,
+              4
+            ],
+            "int_refinement": 4,
+            "quad_ceil": 4,
+            "quad_exact": "4",
+            "slice_improves": false,
+            "slice_rank_upper": 5,
+            "status": "exact",
+            "upper": 4,
+            "upper_equals_lower": true
+          },
+          {
+            "committed_lower": 2,
+            "dims": [
+              2,
+              3,
+              1
+            ],
+            "int_refinement": 2,
+            "quad_ceil": 3,
+            "quad_exact": "9/4",
+            "slice_improves": false,
+            "slice_rank_upper": 2,
+            "status": "exact",
+            "upper": 2,
+            "upper_equals_lower": true
+          },
+          {
+            "committed_lower": 3,
+            "dims": [
+              2,
+              3,
+              2
+            ],
+            "int_refinement": 3,
+            "quad_ceil": 4,
+            "quad_exact": "18/5",
+            "slice_improves": false,
+            "slice_rank_upper": 4,
+            "status": "exact",
+            "upper": 3,
+            "upper_equals_lower": true
+          },
+          {
+            "committed_lower": 4,
+            "dims": [
+              2,
+              3,
+              3
+            ],
+            "int_refinement": 4,
+            "quad_ceil": 5,
+            "quad_exact": "9/2",
+            "slice_improves": false,
+            "slice_rank_upper": 5,
+            "status": "exact",
+            "upper": 4,
+            "upper_equals_lower": true
+          },
+          {
+            "committed_lower": 4,
+            "dims": [
+              2,
+              3,
+              4
+            ],
+            "int_refinement": 4,
+            "quad_ceil": 6,
+            "quad_exact": "36/7",
+            "slice_improves": false,
+            "slice_rank_upper": 6,
+            "status": "exact",
+            "upper": 4,
+            "upper_equals_lower": true
+          },
+          {
+            "committed_lower": 2,
+            "dims": [
+              2,
+              4,
+              1
+            ],
+            "int_refinement": 2,
+            "quad_ceil": 3,
+            "quad_exact": "12/5",
+            "slice_improves": false,
+            "slice_rank_upper": 3,
+            "status": "exact",
+            "upper": 2,
+            "upper_equals_lower": true
+          },
+          {
+            "committed_lower": 4,
+            "dims": [
+              2,
+              4,
+              2
+            ],
+            "int_refinement": 4,
+            "quad_ceil": 4,
+            "quad_exact": "4",
+            "slice_improves": false,
+            "slice_rank_upper": 5,
+            "status": "exact",
+            "upper": 4,
+            "upper_equals_lower": true
+          },
+          {
+            "committed_lower": 4,
+            "dims": [
+              2,
+              4,
+              3
+            ],
+            "int_refinement": 4,
+            "quad_ceil": 6,
+            "quad_exact": "36/7",
+            "slice_improves": false,
+            "slice_rank_upper": 6,
+            "status": "exact",
+            "upper": 4,
+            "upper_equals_lower": true
+          },
+          {
+            "committed_lower": 5,
+            "dims": [
+              2,
+              4,
+              4
+            ],
+            "int_refinement": 5,
+            "quad_ceil": 6,
+            "quad_exact": "6",
+            "slice_improves": false,
+            "slice_rank_upper": 7,
+            "status": "exact",
+            "upper": 5,
+            "upper_equals_lower": true
+          },
+          {
+            "committed_lower": 1,
+            "dims": [
+              3,
+              1,
+              1
+            ],
+            "int_refinement": 1,
+            "quad_ceil": 2,
+            "quad_exact": "3/2",
+            "slice_improves": false,
+            "slice_rank_upper": 2,
+            "status": "exact",
+            "upper": 1,
+            "upper_equals_lower": true
+          },
+          {
+            "committed_lower": 2,
+            "dims": [
+              3,
+              1,
+              2
+            ],
+            "int_refinement": 2,
+            "quad_ceil": 3,
+            "quad_exact": "9/4",
+            "slice_improves": false,
+            "slice_rank_upper": 2,
+            "status": "exact",
+            "upper": 2,
+            "upper_equals_lower": true
+          },
+          {
+            "committed_lower": 3,
+            "dims": [
+              3,
+              1,
+              3
+            ],
+            "int_refinement": 3,
+            "quad_ceil": 3,
+            "quad_exact": "3",
+            "slice_improves": false,
+            "slice_rank_upper": 3,
+            "status": "exact",
+            "upper": 3,
+            "upper_equals_lower": true
+          },
+          {
+            "committed_lower": 3,
+            "dims": [
+              3,
+              1,
+              4
+            ],
+            "int_refinement": 3,
+            "quad_ceil": 4,
+            "quad_exact": "16/5",
+            "slice_improves": false,
+            "slice_rank_upper": 3,
+            "status": "exact",
+            "upper": 3,
+            "upper_equals_lower": true
+          },
+          {
+            "committed_lower": 2,
+            "dims": [
+              3,
+              2,
+              1
+            ],
+            "int_refinement": 2,
+            "quad_ceil": 3,
+            "quad_exact": "9/4",
+            "slice_improves": false,
+            "slice_rank_upper": 2,
+            "status": "exact",
+            "upper": 2,
+            "upper_equals_lower": true
+          },
+          {
+            "committed_lower": 3,
+            "dims": [
+              3,
+              2,
+              2
+            ],
+            "int_refinement": 3,
+            "quad_ceil": 4,
+            "quad_exact": "18/5",
+            "slice_improves": false,
+            "slice_rank_upper": 4,
+            "status": "exact",
+            "upper": 3,
+            "upper_equals_lower": true
+          },
+          {
+            "committed_lower": 4,
+            "dims": [
+              3,
+              2,
+              3
+            ],
+            "int_refinement": 4,
+            "quad_ceil": 5,
+            "quad_exact": "9/2",
+            "slice_improves": false,
+            "slice_rank_upper": 5,
+            "status": "exact",
+            "upper": 4,
+            "upper_equals_lower": true
+          },
+          {
+            "committed_lower": 4,
+            "dims": [
+              3,
+              2,
+              4
+            ],
+            "int_refinement": 4,
+            "quad_ceil": 6,
+            "quad_exact": "36/7",
+            "slice_improves": false,
+            "slice_rank_upper": 6,
+            "status": "exact",
+            "upper": 4,
+            "upper_equals_lower": true
+          },
+          {
+            "committed_lower": 3,
+            "dims": [
+              3,
+              3,
+              1
+            ],
+            "int_refinement": 3,
+            "quad_ceil": 3,
+            "quad_exact": "3",
+            "slice_improves": false,
+            "slice_rank_upper": 3,
+            "status": "exact",
+            "upper": 3,
+            "upper_equals_lower": true
+          },
+          {
+            "committed_lower": 4,
+            "dims": [
+              3,
+              3,
+              2
+            ],
+            "int_refinement": 4,
+            "quad_ceil": 5,
+            "quad_exact": "9/2",
+            "slice_improves": false,
+            "slice_rank_upper": 5,
+            "status": "exact",
+            "upper": 4,
+            "upper_equals_lower": true
+          },
+          {
+            "committed_lower": 6,
+            "dims": [
+              3,
+              3,
+              3
+            ],
+            "int_refinement": 6,
+            "quad_ceil": 6,
+            "quad_exact": "6",
+            "slice_improves": false,
+            "slice_rank_upper": 8,
+            "status": "exact",
+            "upper": 6,
+            "upper_equals_lower": true
+          },
+          {
+            "committed_lower": 6,
+            "dims": [
+              3,
+              3,
+              4
+            ],
+            "int_refinement": 6,
+            "quad_ceil": 7,
+            "quad_exact": "48/7",
+            "slice_improves": false,
+            "slice_rank_upper": 9,
+            "status": "exact",
+            "upper": 6,
+            "upper_equals_lower": true
+          },
+          {
+            "committed_lower": 3,
+            "dims": [
+              3,
+              4,
+              1
+            ],
+            "int_refinement": 3,
+            "quad_ceil": 4,
+            "quad_exact": "16/5",
+            "slice_improves": false,
+            "slice_rank_upper": 3,
+            "status": "exact",
+            "upper": 3,
+            "upper_equals_lower": true
+          },
+          {
+            "committed_lower": 4,
+            "dims": [
+              3,
+              4,
+              2
+            ],
+            "int_refinement": 4,
+            "quad_ceil": 6,
+            "quad_exact": "36/7",
+            "slice_improves": false,
+            "slice_rank_upper": 6,
+            "status": "exact",
+            "upper": 4,
+            "upper_equals_lower": true
+          },
+          {
+            "committed_lower": 6,
+            "dims": [
+              3,
+              4,
+              3
+            ],
+            "int_refinement": 6,
+            "quad_ceil": 7,
+            "quad_exact": "48/7",
+            "slice_improves": false,
+            "slice_rank_upper": 9,
+            "status": "exact",
+            "upper": 6,
+            "upper_equals_lower": true
+          },
+          {
+            "committed_lower": 7,
+            "dims": [
+              3,
+              4,
+              4
+            ],
+            "int_refinement": 8,
+            "quad_ceil": 8,
+            "quad_exact": "8",
+            "slice_improves": false,
+            "slice_rank_upper": 11,
+            "status": "open",
+            "upper": 8,
+            "upper_equals_lower": false
+          },
+          {
+            "committed_lower": 1,
+            "dims": [
+              4,
+              1,
+              1
+            ],
+            "int_refinement": 1,
+            "quad_ceil": 2,
+            "quad_exact": "8/5",
+            "slice_improves": false,
+            "slice_rank_upper": 2,
+            "status": "exact",
+            "upper": 1,
+            "upper_equals_lower": true
+          },
+          {
+            "committed_lower": 2,
+            "dims": [
+              4,
+              1,
+              2
+            ],
+            "int_refinement": 2,
+            "quad_ceil": 3,
+            "quad_exact": "12/5",
+            "slice_improves": false,
+            "slice_rank_upper": 3,
+            "status": "exact",
+            "upper": 2,
+            "upper_equals_lower": true
+          },
+          {
+            "committed_lower": 3,
+            "dims": [
+              4,
+              1,
+              3
+            ],
+            "int_refinement": 3,
+            "quad_ceil": 4,
+            "quad_exact": "16/5",
+            "slice_improves": false,
+            "slice_rank_upper": 3,
+            "status": "exact",
+            "upper": 3,
+            "upper_equals_lower": true
+          },
+          {
+            "committed_lower": 4,
+            "dims": [
+              4,
+              1,
+              4
+            ],
+            "int_refinement": 4,
+            "quad_ceil": 4,
+            "quad_exact": "4",
+            "slice_improves": false,
+            "slice_rank_upper": 4,
+            "status": "exact",
+            "upper": 4,
+            "upper_equals_lower": true
+          },
+          {
+            "committed_lower": 2,
+            "dims": [
+              4,
+              2,
+              1
+            ],
+            "int_refinement": 2,
+            "quad_ceil": 3,
+            "quad_exact": "12/5",
+            "slice_improves": false,
+            "slice_rank_upper": 3,
+            "status": "exact",
+            "upper": 2,
+            "upper_equals_lower": true
+          },
+          {
+            "committed_lower": 4,
+            "dims": [
+              4,
+              2,
+              2
+            ],
+            "int_refinement": 4,
+            "quad_ceil": 4,
+            "quad_exact": "4",
+            "slice_improves": false,
+            "slice_rank_upper": 5,
+            "status": "exact",
+            "upper": 4,
+            "upper_equals_lower": true
+          },
+          {
+            "committed_lower": 4,
+            "dims": [
+              4,
+              2,
+              3
+            ],
+            "int_refinement": 4,
+            "quad_ceil": 6,
+            "quad_exact": "36/7",
+            "slice_improves": false,
+            "slice_rank_upper": 6,
+            "status": "exact",
+            "upper": 4,
+            "upper_equals_lower": true
+          },
+          {
+            "committed_lower": 5,
+            "dims": [
+              4,
+              2,
+              4
+            ],
+            "int_refinement": 5,
+            "quad_ceil": 6,
+            "quad_exact": "6",
+            "slice_improves": false,
+            "slice_rank_upper": 7,
+            "status": "exact",
+            "upper": 5,
+            "upper_equals_lower": true
+          },
+          {
+            "committed_lower": 3,
+            "dims": [
+              4,
+              3,
+              1
+            ],
+            "int_refinement": 3,
+            "quad_ceil": 4,
+            "quad_exact": "16/5",
+            "slice_improves": false,
+            "slice_rank_upper": 3,
+            "status": "exact",
+            "upper": 3,
+            "upper_equals_lower": true
+          },
+          {
+            "committed_lower": 4,
+            "dims": [
+              4,
+              3,
+              2
+            ],
+            "int_refinement": 4,
+            "quad_ceil": 6,
+            "quad_exact": "36/7",
+            "slice_improves": false,
+            "slice_rank_upper": 6,
+            "status": "exact",
+            "upper": 4,
+            "upper_equals_lower": true
+          },
+          {
+            "committed_lower": 6,
+            "dims": [
+              4,
+              3,
+              3
+            ],
+            "int_refinement": 6,
+            "quad_ceil": 7,
+            "quad_exact": "48/7",
+            "slice_improves": false,
+            "slice_rank_upper": 9,
+            "status": "exact",
+            "upper": 6,
+            "upper_equals_lower": true
+          },
+          {
+            "committed_lower": 7,
+            "dims": [
+              4,
+              3,
+              4
+            ],
+            "int_refinement": 8,
+            "quad_ceil": 8,
+            "quad_exact": "8",
+            "slice_improves": false,
+            "slice_rank_upper": 11,
+            "status": "open",
+            "upper": 8,
+            "upper_equals_lower": false
+          },
+          {
+            "committed_lower": 4,
+            "dims": [
+              4,
+              4,
+              1
+            ],
+            "int_refinement": 4,
+            "quad_ceil": 4,
+            "quad_exact": "4",
+            "slice_improves": false,
+            "slice_rank_upper": 4,
+            "status": "exact",
+            "upper": 4,
+            "upper_equals_lower": true
+          },
+          {
+            "committed_lower": 5,
+            "dims": [
+              4,
+              4,
+              2
+            ],
+            "int_refinement": 5,
+            "quad_ceil": 6,
+            "quad_exact": "6",
+            "slice_improves": false,
+            "slice_rank_upper": 7,
+            "status": "exact",
+            "upper": 5,
+            "upper_equals_lower": true
+          },
+          {
+            "committed_lower": 7,
+            "dims": [
+              4,
+              4,
+              3
+            ],
+            "int_refinement": 8,
+            "quad_ceil": 8,
+            "quad_exact": "8",
+            "slice_improves": false,
+            "slice_rank_upper": 11,
+            "status": "open",
+            "upper": 8,
+            "upper_equals_lower": false
+          },
+          {
+            "committed_lower": 9,
+            "dims": [
+              4,
+              4,
+              4
+            ],
+            "int_refinement": 9,
+            "quad_ceil": 10,
+            "quad_exact": "10",
+            "slice_improves": false,
+            "slice_rank_upper": 14,
+            "status": "exact",
+            "upper": 9,
+            "upper_equals_lower": true
+          }
+        ],
+        "slice_rank_theorem": "For <n>_3 <= M_{b,a,c}, the leg-0 slices S(C) of M_{b,a,c} have rank c*rank(C); Sylvester on A_1 S(C_t) A_2^T = E_tt gives c*rank(C_t) <= c(a+b) - 2n + 1, hence 2n <= c(a+b-1)+1, and cyclically. This necessary condition never improves the minimum of the quadratic ceiling and integer refinement over all 64 formats with 1 <= b,a,c <= 4.",
+        "squared_bounds": {
+          "M3_squared_to_M9": {
+            "base_r": 3,
+            "int_refinement": 45,
+            "lower_from_square": 36,
+            "quad_ceil": 45,
+            "squared_r": 9,
+            "upper": 45
+          },
+          "M4_squared_to_M16": {
+            "base_r": 4,
+            "int_refinement": 135,
+            "lower_from_square": 81,
+            "quad_ceil": 136,
+            "squared_r": 16,
+            "upper": 135
+          },
+          "M5_squared_to_M25": {
+            "base_r": 5,
+            "int_refinement": 325,
+            "lower_from_square": 144,
+            "quad_ceil": 325,
+            "squared_r": 25,
+            "upper": 325
+          }
+        }
+      },
+      "sources_and_startup_provenance": {
+        "note": "Autogenerated web_search summaries were not used as evidence; all literature facts were read from fetched primary pages or recorded committed sibling text.",
+        "ok": true,
+        "quotes_sha256": {
+          "cvz_prop16": "f0505492743bede4ac5ba7df71b6c366627af4c423ca1dd491af7902427daf0a",
+          "cvz_restriction": "61ba1cda89566597d02c3c5a70e83a316ff8b23da9961f7aba44f9ed70e9e6a0",
+          "cvz_subrank": "6189ee8fd8ff7127946a436add77d68b51dfba26fa056be231747fe611567799",
+          "hexagon_abstract_provenance": "dab6540f57de9246984454d214838adb5ace488c87801cccab79a16b668404e8",
+          "kleinberg_def": "f8b17daa9c1885378fafe38dbc6dded17be9e04d8a33207bfcd4300c97d31019",
+          "kleinberg_thm1": "20c4f5b3221d533d43129505ed80505fa29872aedde85181645757c8310e9cf4",
+          "kmz_thm1": "b9b821defd9219f111da25761554c7d2281e16b6d81dfb414a340ebfe78e9fbb",
+          "kmz_thm61": "1a0a451c6a911c3b833414f57c432fb4d6da8458939e5d9a96bd878116e1673c",
+          "kss_theta": "440e8ca7dfa2a309bdbfe438e929e17df43ea537a8670235ebdb4f0801c16463",
+          "mmrs_odd_exclusion": "c826c1db8bee16c01e68451fedf7cbe7a3ffb1db86fbde84c075444546e36223"
+        },
+        "sources": [
+          {
+            "authors": "Matthias Christandl, Peter Vrana, Jeroen Zuiddam",
+            "fetched": "https://arxiv.org/html/1709.07851",
+            "id": "CVZ_JAMS2023",
+            "response_ids": [
+              "my0za3dvids0nt"
+            ],
+            "title": "Universal points in the asymptotic spectrum of tensors",
+            "url": "https://arxiv.org/abs/1709.07851",
+            "used": "Section 1.1 restriction/subrank/Q~ definitions; Proposition 1.6 (Q~ = min_phi phi); Section 1.2 spectral theorem context.",
+            "venue": "arXiv:1709.07851v3 (26 May 2018); J. Amer. Math. Soc. 36(1) (2023) 31-79, DOI 10.1090/jams/996"
+          },
+          {
+            "authors": "Swastik Kopparty, Guy Moshkovitz, Jeroen Zuiddam",
+            "fetched": "https://arxiv.org/html/2002.09472v3",
+            "id": "KMZ_DA2023",
+            "response_ids": [
+              "my0z9zirajl8sv"
+            ],
+            "title": "Geometric rank of tensors and subrank of matrix multiplication",
+            "url": "https://arxiv.org/abs/2002.09472",
+            "used": "Theorem 1 (Q <= GR <= SR); Theorem 6.1 (Q_bar(<e,h,l>) = GR formula, square ceil(3m^2/4)); Theorem 2 (border subrank <= GR).",
+            "venue": "arXiv:2002.09472v3 (26 Apr 2023); Discrete Analysis 2023:1, DOI 10.19086/da.73322"
+          },
+          {
+            "authors": "Robert Kleinberg",
+            "fetched": "https://arxiv.org/html/1605.08416",
+            "id": "KLEINBERG2016",
+            "response_ids": [
+              "my0z9yi2zas0j0"
+            ],
+            "title": "A nearly tight upper bound on tri-colored sum-free sets in characteristic 2",
+            "url": "https://arxiv.org/abs/1605.08416",
+            "used": "Definition 1 (tri-colored sum-free sets); Section 2 Theorem 1 and characteristic-2 corollary |set| <= 6 C(n,floor(n/3)).",
+            "venue": "arXiv:1605.08416v1 (26 May 2016), DOI 10.48550/arXiv.1605.08416"
+          },
+          {
+            "authors": "Robert Kleinberg, Will Sawin, David E. Speyer",
+            "fetched": "https://arxiv.org/abs/1607.00047 (abstract)",
+            "id": "KSS2018",
+            "response_ids": [
+              "my0z9zswg02zdy"
+            ],
+            "title": "The Growth Rate of Tri-Colored Sum-Free Sets",
+            "url": "https://arxiv.org/abs/1607.00047",
+            "used": "Abstract: theta = min_rho (1+rho+...+rho^{q-1}) rho^{-(q-1)/3}; for q = 2 gives theta = 3/2^{2/3} and c = theta^2 = 9/2^{4/3}.",
+            "venue": "arXiv:1607.00047v3 (6 Jul 2018); Discrete Analysis 2018:12, DOI 10.19086/da.3734"
+          },
+          {
+            "authors": "George Vengrovski (AI-generated; unrefereed)",
+            "fetched": "https://r.jina.ai/https://hexagonmath.org/2612.04515v1",
+            "id": "HEXAGON_VENGROVSKI2026",
+            "response_ids": [
+              "my0zd7qzrtibgt"
+            ],
+            "title": "A quadratic bound for the exact subrank of matrix multiplication",
+            "url": "https://hexagonmath.org/2612.04515v1",
+            "used": "Abstract statement of the quadratic bound and equality cases; provenance statement (AI-generated, no separate human verification). Used only via committed sibling reproof/audit text; no Lean archive or odd-side classification relied on.",
+            "venue": "Hexagon 2612.04515v1 (20 Dec 2026), <https://hexagonmath.org/2612.04515v1>"
+          },
+          {
+            "authors": "committed Round-18 lanes: coherent_n6, coherent_n2_exact, coherent_algebra, coherent_obstruction, coherent_group_algebra, mm_rank_sandwich, wave3_audit",
+            "fetched": "text read only",
+            "id": "R18_SIBLING_TEXT_ONLY",
+            "response_ids": [],
+            "title": "Committed sibling notes/claims/results read as text only",
+            "url": "local",
+            "used": "Frontier tables and bounds; committed Q(T_trivial)=Q(T_pauli)=2; crossing r_max; quadratic CALG-1; odd-side exclusion Q(M_5) <= 14; diagonal-slice no-go baseline; N=8 saturation certificate parameters; rectangular table committed lower values; class-K blindness ledger.",
+            "venue": "local repository committed text (never imported or edited)"
+          }
+        ],
+        "startup_web_search": {
+          "fetch_content_response_ids": [
+            "my0za3dvids0nt",
+            "my0z9zirajl8sv",
+            "my0z9yi2zas0j0",
+            "my0z9zswg02zdy",
+            "my0zd7qzrtibgt"
+          ],
+          "queries": [
+            "Christandl Vrana Zuiddam universal points asymptotic spectrum tensors arXiv 1709.07851 subrank definition Proposition 1.6",
+            "Kopparty Moshkovitz Zuiddam geometric rank tensors subrank matrix multiplication arXiv 2002.09472 theorems",
+            "Kleinberg tri-colored sum-free sets characteristic 2 arXiv 1605.08416 upper bound constant 9/2^{4/3}",
+            "Kleinberg Sawin Speyer growth rate tri-colored sum-free sets arXiv 1607.00047 theta 3/2^{2/3}",
+            "Vengrovski quadratic bound exact subrank matrix multiplication hexagon 2612.04515v1",
+            "exact subrank matrix multiplication tensor M_5 upper bound 14 13",
+            "tri-colored sum-free set maximum size F_2^4 F_2^3 exact"
+          ],
+          "web_search_response_ids": [
+            "my0z9kxh180jzb",
+            "my0z9mhnzdsahv"
+          ]
+        }
+      },
+      "target_frontier_exact_tables": {
+        "frontier_rows_n1_to_8": [
+          {
+            "N": 4,
+            "N_half": 2,
+            "crossing_rmax": 3,
+            "kleinberg_monomial": 6,
+            "n": 1,
+            "pauli_lower": 2,
+            "pauli_status": "obstructed",
+            "pauli_upper": 2,
+            "target": 4,
+            "trivial_lower": 2,
+            "trivial_status": "obstructed",
+            "trivial_upper": 3
+          },
+          {
+            "N": 16,
+            "N_half": 8,
+            "crossing_rmax": 11,
+            "kleinberg_monomial": 24,
+            "n": 2,
+            "pauli_lower": 6,
+            "pauli_status": "obstructed",
+            "pauli_upper": 9,
+            "target": 13,
+            "trivial_lower": 6,
+            "trivial_status": "obstructed",
+            "trivial_upper": 11
+          },
+          {
+            "N": 64,
+            "N_half": 32,
+            "crossing_rmax": 45,
+            "kleinberg_monomial": 90,
+            "n": 3,
+            "pauli_lower": 12,
+            "pauli_status": "obstructed",
+            "pauli_upper": 35,
+            "target": 46,
+            "trivial_lower": 16,
+            "trivial_status": "obstructed",
+            "trivial_upper": 45
+          },
+          {
+            "N": 256,
+            "N_half": 128,
+            "crossing_rmax": 181,
+            "kleinberg_monomial": 168,
+            "n": 4,
+            "pauli_lower": 36,
+            "pauli_status": "obstructed",
+            "pauli_upper": 135,
+            "target": 163,
+            "trivial_lower": 36,
+            "trivial_status": "open",
+            "trivial_upper": 181
+          },
+          {
+            "N": 1024,
+            "N_half": 512,
+            "crossing_rmax": 724,
+            "kleinberg_monomial": 720,
+            "n": 5,
+            "pauli_lower": 72,
+            "pauli_status": "obstructed",
+            "pauli_upper": 527,
+            "target": 582,
+            "trivial_lower": 96,
+            "trivial_status": "open",
+            "trivial_upper": 724
+          },
+          {
+            "N": 4096,
+            "N_half": 2048,
+            "crossing_rmax": 2896,
+            "kleinberg_monomial": 2970,
+            "n": 6,
+            "pauli_lower": 216,
+            "pauli_status": "open",
+            "pauli_upper": 2079,
+            "target": 2076,
+            "trivial_lower": 256,
+            "trivial_status": "open",
+            "trivial_upper": 2896
+          },
+          {
+            "N": 16384,
+            "N_half": 8192,
+            "crossing_rmax": 11585,
+            "kleinberg_monomial": 6006,
+            "n": 7,
+            "pauli_lower": 432,
+            "pauli_status": "open",
+            "pauli_upper": 8255,
+            "target": 7415,
+            "trivial_lower": 576,
+            "trivial_status": "open",
+            "trivial_upper": 11585
+          },
+          {
+            "N": 65536,
+            "N_half": 32768,
+            "crossing_rmax": 46341,
+            "kleinberg_monomial": 26208,
+            "n": 8,
+            "pauli_lower": 1296,
+            "pauli_status": "open",
+            "pauli_upper": 32895,
+            "target": 26483,
+            "trivial_lower": 1536,
+            "trivial_status": "open",
+            "trivial_upper": 46341
+          }
+        ],
+        "lower_bounds_n1_to_8": {
+          "pauli": [
+            2,
+            6,
+            12,
+            36,
+            72,
+            216,
+            432,
+            1296
+          ],
+          "trivial": [
+            2,
+            6,
+            16,
+            36,
+            96,
+            256,
+            576,
+            1536
+          ]
+        },
+        "ok": true,
+        "reconciliation": [
+          "T_trivial targets n=1,2,3 are obstructed (n=1 exact Q=2; n=2 upper 11; n=3 upper 45) by committed n6 crossing theorem; n=4..8 remain open with best upper r_max = 181, 724, 2896, 11585, 46341 vs targets 163, 582, 2076, 7415, 26483.",
+          "T_pauli targets n=1..5 are obstructed by the committed quadratic bound Q(M_{2^n}) <= 2^{n-1}(2^n+1)-1; n=6..8 remain open (n=6 upper 2079 vs target 2076, margin 3).",
+          "All bounds in this lane are exact integer/Fraction arithmetic; no new general upper bound below the committed frontier was found."
+        ],
+        "target_rows_n1_to_12": [
+          {
+            "n": 1,
+            "nonexclusive_below": true,
+            "strict_above": true,
+            "target": 4
+          },
+          {
+            "n": 2,
+            "nonexclusive_below": true,
+            "strict_above": true,
+            "target": 13
+          },
+          {
+            "n": 3,
+            "nonexclusive_below": true,
+            "strict_above": true,
+            "target": 46
+          },
+          {
+            "n": 4,
+            "nonexclusive_below": true,
+            "strict_above": true,
+            "target": 163
+          },
+          {
+            "n": 5,
+            "nonexclusive_below": true,
+            "strict_above": true,
+            "target": 582
+          },
+          {
+            "n": 6,
+            "nonexclusive_below": true,
+            "strict_above": true,
+            "target": 2076
+          },
+          {
+            "n": 7,
+            "nonexclusive_below": true,
+            "strict_above": true,
+            "target": 7415
+          },
+          {
+            "n": 8,
+            "nonexclusive_below": true,
+            "strict_above": true,
+            "target": 26483
+          },
+          {
+            "n": 9,
+            "nonexclusive_below": true,
+            "strict_above": true,
+            "target": 94586
+          },
+          {
+            "n": 10,
+            "nonexclusive_below": true,
+            "strict_above": true,
+            "target": 337826
+          },
+          {
+            "n": 11,
+            "nonexclusive_below": true,
+            "strict_above": true,
+            "target": 1206594
+          },
+          {
+            "n": 12,
+            "nonexclusive_below": true,
+            "strict_above": true,
+            "target": 4309533
+          }
+        ]
+      }
+    },
+    "failure_count": 0,
+    "failures": []
+  },
+  "command": "python3 -m experiments.round18_coherent_frontier2.run_all",
+  "failure_count": 0,
+  "lane": "round18_coherent_frontier2",
+  "owner": "round18-coherent-frontier2",
+  "parameters": {
+    "caps": {
+      "box_enumeration_m_max": 3,
+      "box_enumeration_matchings_checked_m3": 136419,
+      "heavy_black_box_optimization": "not used",
+      "matrix_rank_dimension_max": 4,
+      "monomial_obstruction_table_n_max": 24,
+      "note": "bounded exact computations certify finite facts only",
+      "rectangular_format_dims_max": 4,
+      "target_tables_n_max": 24,
+      "tensor_powers_certified_n_max": 2,
+      "unbounded_search": "not used"
+    },
+    "exact_arithmetic": "Python int and fractions.Fraction; F_2 bit labels; no floats, no RNG, no clock, no sibling imports",
+    "field": "Q for all finite certificates; C via cited theorems",
+    "no_floating_point": true,
+    "no_randomness": true,
+    "no_sibling_imports": true
+  },
+  "prefix": "R18CF2-",
+  "quotes_sha256": {
+    "cvz_prop16": "f0505492743bede4ac5ba7df71b6c366627af4c423ca1dd491af7902427daf0a",
+    "cvz_restriction": "61ba1cda89566597d02c3c5a70e83a316ff8b23da9961f7aba44f9ed70e9e6a0",
+    "cvz_subrank": "6189ee8fd8ff7127946a436add77d68b51dfba26fa056be231747fe611567799",
+    "hexagon_abstract_provenance": "dab6540f57de9246984454d214838adb5ace488c87801cccab79a16b668404e8",
+    "kleinberg_def": "f8b17daa9c1885378fafe38dbc6dded17be9e04d8a33207bfcd4300c97d31019",
+    "kleinberg_thm1": "20c4f5b3221d533d43129505ed80505fa29872aedde85181645757c8310e9cf4",
+    "kmz_thm1": "b9b821defd9219f111da25761554c7d2281e16b6d81dfb414a340ebfe78e9fbb",
+    "kmz_thm61": "1a0a451c6a911c3b833414f57c432fb4d6da8458939e5d9a96bd878116e1673c",
+    "kss_theta": "440e8ca7dfa2a309bdbfe438e929e17df43ea537a8670235ebdb4f0801c16463",
+    "mmrs_odd_exclusion": "c826c1db8bee16c01e68451fedf7cbe7a3ffb1db86fbde84c075444546e36223"
+  },
+  "round": 18,
+  "sources": [
+    {
+      "authors": "Matthias Christandl, Peter Vrana, Jeroen Zuiddam",
+      "fetched": "https://arxiv.org/html/1709.07851",
+      "id": "CVZ_JAMS2023",
+      "response_ids": [
+        "my0za3dvids0nt"
+      ],
+      "title": "Universal points in the asymptotic spectrum of tensors",
+      "url": "https://arxiv.org/abs/1709.07851",
+      "used": "Section 1.1 restriction/subrank/Q~ definitions; Proposition 1.6 (Q~ = min_phi phi); Section 1.2 spectral theorem context.",
+      "venue": "arXiv:1709.07851v3 (26 May 2018); J. Amer. Math. Soc. 36(1) (2023) 31-79, DOI 10.1090/jams/996"
+    },
+    {
+      "authors": "Swastik Kopparty, Guy Moshkovitz, Jeroen Zuiddam",
+      "fetched": "https://arxiv.org/html/2002.09472v3",
+      "id": "KMZ_DA2023",
+      "response_ids": [
+        "my0z9zirajl8sv"
+      ],
+      "title": "Geometric rank of tensors and subrank of matrix multiplication",
+      "url": "https://arxiv.org/abs/2002.09472",
+      "used": "Theorem 1 (Q <= GR <= SR); Theorem 6.1 (Q_bar(<e,h,l>) = GR formula, square ceil(3m^2/4)); Theorem 2 (border subrank <= GR).",
+      "venue": "arXiv:2002.09472v3 (26 Apr 2023); Discrete Analysis 2023:1, DOI 10.19086/da.73322"
+    },
+    {
+      "authors": "Robert Kleinberg",
+      "fetched": "https://arxiv.org/html/1605.08416",
+      "id": "KLEINBERG2016",
+      "response_ids": [
+        "my0z9yi2zas0j0"
+      ],
+      "title": "A nearly tight upper bound on tri-colored sum-free sets in characteristic 2",
+      "url": "https://arxiv.org/abs/1605.08416",
+      "used": "Definition 1 (tri-colored sum-free sets); Section 2 Theorem 1 and characteristic-2 corollary |set| <= 6 C(n,floor(n/3)).",
+      "venue": "arXiv:1605.08416v1 (26 May 2016), DOI 10.48550/arXiv.1605.08416"
+    },
+    {
+      "authors": "Robert Kleinberg, Will Sawin, David E. Speyer",
+      "fetched": "https://arxiv.org/abs/1607.00047 (abstract)",
+      "id": "KSS2018",
+      "response_ids": [
+        "my0z9zswg02zdy"
+      ],
+      "title": "The Growth Rate of Tri-Colored Sum-Free Sets",
+      "url": "https://arxiv.org/abs/1607.00047",
+      "used": "Abstract: theta = min_rho (1+rho+...+rho^{q-1}) rho^{-(q-1)/3}; for q = 2 gives theta = 3/2^{2/3} and c = theta^2 = 9/2^{4/3}.",
+      "venue": "arXiv:1607.00047v3 (6 Jul 2018); Discrete Analysis 2018:12, DOI 10.19086/da.3734"
+    },
+    {
+      "authors": "George Vengrovski (AI-generated; unrefereed)",
+      "fetched": "https://r.jina.ai/https://hexagonmath.org/2612.04515v1",
+      "id": "HEXAGON_VENGROVSKI2026",
+      "response_ids": [
+        "my0zd7qzrtibgt"
+      ],
+      "title": "A quadratic bound for the exact subrank of matrix multiplication",
+      "url": "https://hexagonmath.org/2612.04515v1",
+      "used": "Abstract statement of the quadratic bound and equality cases; provenance statement (AI-generated, no separate human verification). Used only via committed sibling reproof/audit text; no Lean archive or odd-side classification relied on.",
+      "venue": "Hexagon 2612.04515v1 (20 Dec 2026), <https://hexagonmath.org/2612.04515v1>"
+    },
+    {
+      "authors": "committed Round-18 lanes: coherent_n6, coherent_n2_exact, coherent_algebra, coherent_obstruction, coherent_group_algebra, mm_rank_sandwich, wave3_audit",
+      "fetched": "text read only",
+      "id": "R18_SIBLING_TEXT_ONLY",
+      "response_ids": [],
+      "title": "Committed sibling notes/claims/results read as text only",
+      "url": "local",
+      "used": "Frontier tables and bounds; committed Q(T_trivial)=Q(T_pauli)=2; crossing r_max; quadratic CALG-1; odd-side exclusion Q(M_5) <= 14; diagonal-slice no-go baseline; N=8 saturation certificate parameters; rectangular table committed lower values; class-K blindness ledger.",
+      "venue": "local repository committed text (never imported or edited)"
+    }
+  ],
+  "startup_web_search": {
+    "fetch_content_response_ids": [
+      "my0za3dvids0nt",
+      "my0z9zirajl8sv",
+      "my0z9yi2zas0j0",
+      "my0z9zswg02zdy",
+      "my0zd7qzrtibgt"
+    ],
+    "queries": [
+      "Christandl Vrana Zuiddam universal points asymptotic spectrum tensors arXiv 1709.07851 subrank definition Proposition 1.6",
+      "Kopparty Moshkovitz Zuiddam geometric rank tensors subrank matrix multiplication arXiv 2002.09472 theorems",
+      "Kleinberg tri-colored sum-free sets characteristic 2 arXiv 1605.08416 upper bound constant 9/2^{4/3}",
+      "Kleinberg Sawin Speyer growth rate tri-colored sum-free sets arXiv 1607.00047 theta 3/2^{2/3}",
+      "Vengrovski quadratic bound exact subrank matrix multiplication hexagon 2612.04515v1",
+      "exact subrank matrix multiplication tensor M_5 upper bound 14 13",
+      "tri-colored sum-free set maximum size F_2^4 F_2^3 exact"
+    ],
+    "web_search_response_ids": [
+      "my0z9kxh180jzb",
+      "my0z9mhnzdsahv"
+    ]
+  },
+  "status_labels": {
+    "conjectural": "conditional statement",
+    "independently_reproduced": "named external/committed result with exact version/theorem and exact certificate",
+    "open": "honest open problem; no impossibility claim",
+    "proved": "exact symbolic argument here plus finite exact certificates",
+    "refuted": "explicit exact counterexample",
+    "scoped_structured_no_go": "proved only for a declared restricted family"
+  },
+  "summary": {
+    "diagonal_sparsity_theorem": "Let <r>_4 <= T_omega on G of even order N, all phase entries nonzero, and let t_c = #{i : (w_c)_{ii} != 0} for the output slices w_c = (A_2 e_c)(A_3 e_c)^T. Then r <= max((N+1)/2, (1/2) sum_c t_c). In particular, if every w_c has at most one nonzero diagonal entry, then r <= (N+1)/2 and hence r <= N/2 for even N.",
+    "diagonal_target_necessity": [
+      {
+        "N": 4,
+        "forced_excess_ge": 4,
+        "forced_max_t_c_ge_2": true,
+        "forced_total_incidences_ge": 8,
+        "n": 1,
+        "target": 4,
+        "target_gt_N_half": true
+      },
+      {
+        "N": 16,
+        "forced_excess_ge": 10,
+        "forced_max_t_c_ge_2": true,
+        "forced_total_incidences_ge": 26,
+        "n": 2,
+        "target": 13,
+        "target_gt_N_half": true
+      },
+      {
+        "N": 64,
+        "forced_excess_ge": 28,
+        "forced_max_t_c_ge_2": true,
+        "forced_total_incidences_ge": 92,
+        "n": 3,
+        "target": 46,
+        "target_gt_N_half": true
+      },
+      {
+        "N": 256,
+        "forced_excess_ge": 70,
+        "forced_max_t_c_ge_2": true,
+        "forced_total_incidences_ge": 326,
+        "n": 4,
+        "target": 163,
+        "target_gt_N_half": true
+      },
+      {
+        "N": 1024,
+        "forced_excess_ge": 140,
+        "forced_max_t_c_ge_2": true,
+        "forced_total_incidences_ge": 1164,
+        "n": 5,
+        "target": 582,
+        "target_gt_N_half": true
+      },
+      {
+        "N": 4096,
+        "forced_excess_ge": 56,
+        "forced_max_t_c_ge_2": true,
+        "forced_total_incidences_ge": 4152,
+        "n": 6,
+        "target": 2076,
+        "target_gt_N_half": true
+      },
+      {
+        "N": 16384,
+        "forced_excess_ge": null,
+        "forced_max_t_c_ge_2": false,
+        "forced_total_incidences_ge": null,
+        "n": 7,
+        "target": 7415,
+        "target_gt_N_half": false
+      },
+      {
+        "N": 65536,
+        "forced_excess_ge": null,
+        "forced_max_t_c_ge_2": false,
+        "forced_total_incidences_ge": null,
+        "n": 8,
+        "target": 26483,
+        "target_gt_N_half": false
+      }
+    ],
+    "endpoint_no_go": "Any upper bound of the form Q(T^{tensor n}) <= C * 4^n (including the crossing bound r_max(n) <= 4^n, the monomial / diagonal-sparsity bound N/2 = 2^{2n-1}, and D-1) has nth-root base 4 (for N/2, 4 * 2^{-1/(2n)} < 4), so it yields only Q~ <= 4 and can never prove Q~ = c < 4. A bound of base lambda obstructs all targets only if lambda <= c; in particular a sublinear-in-N exponent alpha <= log_4 c is required.",
+    "frontier_n1_to_n8": [
+      {
+        "N": 4,
+        "N_half": 2,
+        "crossing_rmax": 3,
+        "kleinberg_monomial": 6,
+        "n": 1,
+        "pauli_lower": 2,
+        "pauli_status": "obstructed",
+        "pauli_upper": 2,
+        "target": 4,
+        "trivial_lower": 2,
+        "trivial_status": "obstructed",
+        "trivial_upper": 3
+      },
+      {
+        "N": 16,
+        "N_half": 8,
+        "crossing_rmax": 11,
+        "kleinberg_monomial": 24,
+        "n": 2,
+        "pauli_lower": 6,
+        "pauli_status": "obstructed",
+        "pauli_upper": 9,
+        "target": 13,
+        "trivial_lower": 6,
+        "trivial_status": "obstructed",
+        "trivial_upper": 11
+      },
+      {
+        "N": 64,
+        "N_half": 32,
+        "crossing_rmax": 45,
+        "kleinberg_monomial": 90,
+        "n": 3,
+        "pauli_lower": 12,
+        "pauli_status": "obstructed",
+        "pauli_upper": 35,
+        "target": 46,
+        "trivial_lower": 16,
+        "trivial_status": "obstructed",
+        "trivial_upper": 45
+      },
+      {
+        "N": 256,
+        "N_half": 128,
+        "crossing_rmax": 181,
+        "kleinberg_monomial": 168,
+        "n": 4,
+        "pauli_lower": 36,
+        "pauli_status": "obstructed",
+        "pauli_upper": 135,
+        "target": 163,
+        "trivial_lower": 36,
+        "trivial_status": "open",
+        "trivial_upper": 181
+      },
+      {
+        "N": 1024,
+        "N_half": 512,
+        "crossing_rmax": 724,
+        "kleinberg_monomial": 720,
+        "n": 5,
+        "pauli_lower": 72,
+        "pauli_status": "obstructed",
+        "pauli_upper": 527,
+        "target": 582,
+        "trivial_lower": 96,
+        "trivial_status": "open",
+        "trivial_upper": 724
+      },
+      {
+        "N": 4096,
+        "N_half": 2048,
+        "crossing_rmax": 2896,
+        "kleinberg_monomial": 2970,
+        "n": 6,
+        "pauli_lower": 216,
+        "pauli_status": "open",
+        "pauli_upper": 2079,
+        "target": 2076,
+        "trivial_lower": 256,
+        "trivial_status": "open",
+        "trivial_upper": 2896
+      },
+      {
+        "N": 16384,
+        "N_half": 8192,
+        "crossing_rmax": 11585,
+        "kleinberg_monomial": 6006,
+        "n": 7,
+        "pauli_lower": 432,
+        "pauli_status": "open",
+        "pauli_upper": 8255,
+        "target": 7415,
+        "trivial_lower": 576,
+        "trivial_status": "open",
+        "trivial_upper": 11585
+      },
+      {
+        "N": 65536,
+        "N_half": 32768,
+        "crossing_rmax": 46341,
+        "kleinberg_monomial": 26208,
+        "n": 8,
+        "pauli_lower": 1296,
+        "pauli_status": "open",
+        "pauli_upper": 32895,
+        "target": 26483,
+        "trivial_lower": 1536,
+        "trivial_status": "open",
+        "trivial_upper": 46341
+      }
+    ],
+    "monomial_asymptotic_note": "Kleinberg bound K(n) = 6 C(2n, floor(2n/3)) satisfies K(n)/c^n = O(n^{-1/2}) by the standard binomial asymptotic (c^n = 2^{2n H_2(1/3)}), so monomial boxes eventually lie below target_n; the exact all-n threshold is not certified in this lane (exact checks cover n=1..24 with exceptions n=9,12).",
+    "monomial_coherent_gap": [
+      {
+        "N": 4,
+        "coherent_lower": 2,
+        "coherent_upper": 2,
+        "gap_proved": false,
+        "m": 2,
+        "monomial_box_max": 2,
+        "note": "Q(T_trivial)=2 committed exact; no monomial gap at N=4."
+      },
+      {
+        "N": 8,
+        "coherent_lower": 4,
+        "coherent_upper": 4,
+        "gap_proved": true,
+        "m": 3,
+        "monomial_box_max": 2,
+        "note": "Exact rational <4>_4 <= T(G_3) certificate (verified here) beats the exact monomial box maximum 2 on the same tensor T(G_3)."
+      },
+      {
+        "N": 16,
+        "coherent_lower": 6,
+        "coherent_upper": 11,
+        "gap_proved": false,
+        "m": 4,
+        "monomial_box_lower": 6,
+        "monomial_box_max": null,
+        "monomial_box_upper": 8,
+        "note": "At N=16 the exact box maximum is not computed (cap m<=3); box lower 6, bound <=8; coherent window [6,11]."
+      }
+    ],
+    "monomial_target_obstructions_n1_to_8": [
+      {
+        "N": 4,
+        "N_half": 2,
+        "combined_bound": 2,
+        "kleinberg_bound": 6,
+        "n": 1,
+        "obstructed_by_N_half": true,
+        "obstructed_by_kleinberg": false,
+        "obstructed_combined": true,
+        "target": 4
+      },
+      {
+        "N": 16,
+        "N_half": 8,
+        "combined_bound": 8,
+        "kleinberg_bound": 24,
+        "n": 2,
+        "obstructed_by_N_half": true,
+        "obstructed_by_kleinberg": false,
+        "obstructed_combined": true,
+        "target": 13
+      },
+      {
+        "N": 64,
+        "N_half": 32,
+        "combined_bound": 32,
+        "kleinberg_bound": 90,
+        "n": 3,
+        "obstructed_by_N_half": true,
+        "obstructed_by_kleinberg": false,
+        "obstructed_combined": true,
+        "target": 46
+      },
+      {
+        "N": 256,
+        "N_half": 128,
+        "combined_bound": 128,
+        "kleinberg_bound": 168,
+        "n": 4,
+        "obstructed_by_N_half": true,
+        "obstructed_by_kleinberg": false,
+        "obstructed_combined": true,
+        "target": 163
+      },
+      {
+        "N": 1024,
+        "N_half": 512,
+        "combined_bound": 512,
+        "kleinberg_bound": 720,
+        "n": 5,
+        "obstructed_by_N_half": true,
+        "obstructed_by_kleinberg": false,
+        "obstructed_combined": true,
+        "target": 582
+      },
+      {
+        "N": 4096,
+        "N_half": 2048,
+        "combined_bound": 2048,
+        "kleinberg_bound": 2970,
+        "n": 6,
+        "obstructed_by_N_half": true,
+        "obstructed_by_kleinberg": false,
+        "obstructed_combined": true,
+        "target": 2076
+      },
+      {
+        "N": 16384,
+        "N_half": 8192,
+        "combined_bound": 6006,
+        "kleinberg_bound": 6006,
+        "n": 7,
+        "obstructed_by_N_half": false,
+        "obstructed_by_kleinberg": true,
+        "obstructed_combined": true,
+        "target": 7415
+      },
+      {
+        "N": 65536,
+        "N_half": 32768,
+        "combined_bound": 26208,
+        "kleinberg_bound": 26208,
+        "n": 8,
+        "obstructed_by_N_half": false,
+        "obstructed_by_kleinberg": true,
+        "obstructed_combined": true,
+        "target": 26483
+      }
+    ],
+    "monomial_theorem": "For any all-nonzero phase omega on a finite group G of order N, any monomial/coordinate-box restriction <r>_4 <= T_omega satisfies r(r-1) <= r(N-r), hence r <= (N+1)/2 (<= N/2 for even N). Proof: the r(r-1) off-matching sums a_i + b_j (i != j) lie outside the target set C of size r, and each value has at most r preimages.",
+    "no_go_and_open_ledger": {
+      "no_go": [
+        "Diagonal-sparsity / total diagonal-incidence no-go: if output slices w_c have at most one nonzero diagonal entry then r <= N/2 (even N); general bound r <= max((N+1)/2, (1/2) sum_c t_c).",
+        "Monomial/coordinate-box bound r <= (N+1)/2 for every all-nonzero phase; coordinate boxes cannot reach targets n=1..6 by N/2, and n=1..8 using Kleinberg bound.",
+        "Endpoint scaling no-go: every linear-in-N bound (r_max, N/2, D-1) has base 4 and cannot improve Q~ <= 4 or prove Q~ = c.",
+        "Rectangular slice-rank necessary condition does not improve the quadratic/integer upper bound on any of the 64 formats <=4.",
+        "Q(M_5) <= 14 relies on the committed odd-side equality-case exclusion (unrefereed source caveat); no new upper bound <= 13."
+      ],
+      "open_ledger": [
+        "exact Q(T_trivial^{tensor n}) for n >= 4 (targets 163, 582, 2076, 7415, 26483)",
+        "exact Q(T_pauli^{tensor n}) for n >= 6 (target 2076 has margin 3)",
+        "exact Q(M_5) in [12,14]; exact Q(M_7), Q(M_8), Q(M_64)",
+        "three rectangular windows (3,4,4) cyclic permutations in [7,8]",
+        "exact monomial/coordinate box maxima for m >= 4 (N >= 16)",
+        "general Q(T_omega) <= N/2 conjecture and general non-diagonal slice families",
+        "exact coherent Q~(T_trivial), Q~(T_pauli) inside [c,4] and whether they differ",
+        "any explicit coherent lower bound above 6 into T_trivial^{tensor 2}",
+        "exact all-n threshold for Kleinberg bound below target_n (only n<=24 checked)"
+      ],
+      "positive_findings": [
+        "New exact necessary condition: any target witness at n=4,5,6 must have sum_c t_c >= 2r and some output slice with at least 2 nonzero diagonal entries (excess 70, 140, 56 respectively).",
+        "Exact monomial separation at N=8: box max 2 < coherent 4.",
+        "Explicit exact 7-term closed boxes for all three cyclic (3,4,4) formats and 12-term box for M_5, plus N=8, n=1,n=2 box contractions re-verified over Q."
+      ],
+      "residual_risks": [
+        "All finite certificates are bounded exact computations (box enumeration only m<=3; target/monomial tables n<=24; contractions n<=2; rectangular formats <=4); no finite check is promoted to an asymptotic theorem.",
+        "The quadratic bound and odd-side exclusion Q(M_5) <= 14 are taken from committed sibling text traced to the unrefereed AI-generated hexagon:2612.04515v1; independent human/formal audit recommended.",
+        "Kleinberg K(n)/c^n = O(n^{-1/2}) uses the standard binomial asymptotic without in-lane formalization; exact verified range is n=1..24.",
+        "Committed Q(T_trivial)=Q(T_pauli)=2, the constant c, class-K blindness, and the tensor-product identity M_a (x) M_b = M_ab are cited as committed text and not re-proved here.",
+        "Autogenerated web_search summaries contained a conflicting small tri-colored claim (F_2^3 max 4) not supported by our exact enumeration (max 2) or Kleinberg text; summaries were not used as evidence."
+      ]
+    },
+    "q_m5_status": "open",
+    "q_m5_window": [
+      12,
+      14
+    ],
+    "rectangular_counts": {
+      "exact": 61,
+      "formats": 64,
+      "open": 3,
+      "open_dims": [
+        [
+          3,
+          4,
+          4
+        ],
+        [
+          4,
+          3,
+          4
+        ],
+        [
+          4,
+          4,
+          3
+        ]
+      ],
+      "slice_rank_improves_count": 0
+    },
+    "squared_bounds": {
+      "M3_squared_to_M9": {
+        "base_r": 3,
+        "int_refinement": 45,
+        "lower_from_square": 36,
+        "quad_ceil": 45,
+        "squared_r": 9,
+        "upper": 45
+      },
+      "M4_squared_to_M16": {
+        "base_r": 4,
+        "int_refinement": 135,
+        "lower_from_square": 81,
+        "quad_ceil": 136,
+        "squared_r": 16,
+        "upper": 135
+      },
+      "M5_squared_to_M25": {
+        "base_r": 5,
+        "int_refinement": 325,
+        "lower_from_square": 144,
+        "quad_ceil": 325,
+        "squared_r": 25,
+        "upper": 325
+      }
+    }
+  },
+  "test_command": "python3 -m pytest -q tests/test_round18_coherent_frontier2.py"
+}

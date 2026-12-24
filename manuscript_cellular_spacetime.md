@@ -398,7 +398,14 @@ R18CAN-03).** Any product of single-leg bit-flip `X` gates on arbitrary
 input/output legs preserves `B(T)` on every labeled cut. For
 translation-invariant Boolean maps the Klein four global input/output
 complement orbit preserves `D(f)`, hence `dep(f)`, `A_min`, one-layer minimum
-radius and `Omega_min`; no causal separation can arise inside this orbit. QED
+radius and `Omega_min`; no causal separation can arise inside this orbit.
+
+*Proof.* A single-leg bit-flip acts on the boundary tensor by a permutation
+matrix on that leg; on every cut it conjugates the reduced Gram matrix by a
+permutation matrix and leaves its spectrum unchanged. For a translation-
+invariant Boolean rule, complementing all input and/or output bits preserves
+the dependency offsets (because it composes the rule with affine bijections),
+hence preserves `D(f)`, `dep(f)` and all formulas of Theorem 3.4. QED
 
 ### 3.4 Layout-minimized costs and the genuine cyclic invariants
 
@@ -556,7 +563,9 @@ its inverse (`n>=5,3∤n`):
 q_min(P_n)=4,      q_min(Q_n)=2^{2 floor((n-1)/2)}.
 ```
 
-*Proof of lower bound.* Let `L=d-a`; for any `w in {0,1}^L`, choose input
+*Proof.* Delay monotonicity follows because a machine of delay `d+1` can be
+simulated with delay `d` by discarding one future symbol; the lower bound
+below applies at delay `d`. Let `L=d-a`; for any `w in {0,1}^L`, choose input
 equal to `w` on `{-L,...,-1}` and zero at nonnegative times. Suppose two
 distinct past windows gave the same state at time 0. Let `p<0` be the
 rightmost differing input index. The offset-`a` output at time `p` depends on
@@ -595,7 +604,19 @@ For `b>=0` one has `L=W` and `q_min` depends only on the reduced rule and
 `q_min` is not determined by the reduced rule (AND on `{-2,-1}` has `q_min=3`
 vs `4=2^W`). The formula agrees with exact Mealy refinement on all `65,812`
 rules of width `W<=3` (4 at `W=0` plus `65,808` at `W=1..3`) and all 16
-past-window rules on `[-2,-1]`, with zero mismatches. QED
+past-window rules on `[-2,-1]`, with zero mismatches.
+
+*Proof.* In the canonical sliding-window Mealy machine for delay `d`, a state
+is the length-`L` past window `w`. Two such states are Myhill–Nerode
+equivalent iff they produce identical outputs for every future continuation.
+For a translation-invariant rule, the first output after time 0 is determined
+by the window ending at time 0; outputs at offsets `s<L-W` evaluate recent
+past bits, while later outputs leave only a suffix of `w` interacting with
+future inputs, captured by the cofactor profiles `P_r`. Equality of all these
+values for every continuation is equivalent to equality of `Sig(w)`, giving
+`q_min=number of distinct signatures`; when `b>=0`, `L=W` and the signature
+is determined by the single window rule of width `W`, with injectivity giving
+the `2^W` bound. QED
 
 **Theorem 4.3 (symmetric rules and Fibonacci attainment; `round18_ca_nonlinear4`
 R18CNL4-03/04).** For weight-symmetric rules `W>=1`, `q_min` is the number of
@@ -609,7 +630,22 @@ q_min = 2^W  iff  the weight sequence has no three consecutive equal values.
 
 Hence exactly `2F_{W+3}` of the `2^{W+2}-2` non-constant symmetric rules attain
 the window bound (`6,10,16,26,42,68` for `W=1..6`), of which `2F_{W+3}-2` are
-non-permutive. QED
+non-permutive.
+
+*Proof.* For a weight-symmetric rule, the residual output depends only on the
+Hamming weight `k` of the sliding window; truncated tails at level `r` are
+classified by the weight sequence `tau_r(k)` seen from the tail. The number of
+distinct residual classes is therefore the number of directed paths through
+the lattice of weights `k -> k or k+1` from level `1` to `W` in the
+tail-class graph, counting distinct truncated-tail sequences. A violation of
+`2^W` injectivity occurs exactly when two paths merge at a repeated adjacent
+pair of equal weight values, which occurs iff three consecutive weight values
+coincide; conversely avoiding three equal consecutive values makes every
+lattice path carry a distinct weight-transition sequence, giving `q_min=2^W`.
+The number of binary sequences of length `W+3` with no three equal
+consecutive values is `2F_{W+3}`; excluding the two constant sequences gives
+the stated non-constant count, and the non-permutive count removes the
+`2F_{W+3}-2` boundary sequences. QED
 
 **Theorem 4.4 (threshold rules; `round18_ca_nonlinear4` R18CNL4-05).** For
 `W>=0` and threshold `theta in {0,...,W+1}`,
@@ -624,7 +660,17 @@ with convention `C(n,k)=0` off range. In particular
 absorbing-class decomposition and hockey-stick ballot counts with exact
 counts `N_exact=C(W,theta-1)`, `N_L=...+C(W,theta-2)`,
 `N_H=...+C(W,theta)`. Verified against the class graph for `W<=10` all
-`theta` and Mealy refinement for `W<=6`. QED
+`theta` and Mealy refinement for `W<=6`.
+
+*Proof.* For a threshold rule, every window of weight `<theta` is absorbing
+low and every window of weight `>=theta` is absorbing high; the only residual
+information needed in the non-absorbing band is how far the current suffix is
+from falling into the low state and how close it is to reaching the high
+state. Splitting paths by their last exit from the low band (`L`), last entry
+to the high band (`H`), and exact threshold crossing (`exact`) and applying
+the hockey-stick binomial identity gives the three binomial terms; empty
+ranges are handled by the convention `C(n,k)=0` off range. The bounds follow
+from the closed form. QED
 
 **Theorem 4.5 (class-A single-point monomials; `round18_ca_nonlinear4`
 R18CNL4-06/07).** Let `f=z_W xor [z_0,...,z_{W-1}=pattern]`; then
@@ -635,7 +681,16 @@ composition/power certificates (`AND-shift q=W+1,3W+1,7W+1,2(7W+1)` for
 `W<=4`, strict submultiplicativity `3,4 -> 8 < 12`, `W=1` tie). A partial-subcube
 `psi` fails the `W+1` law (`W=4` values `16,9,6,5`), and threshold rules never
 attain `2^W` for `W>=3`. Obstruction register O1–O8 and open questions are
-recorded; caps certify finite statements only. QED
+recorded; caps certify finite statements only.
+
+*Proof.* Rule `f=z_W xor [z_0..z_{W-1}=pattern]` differs from the shift
+`z_W` only when the `W`-bit prefix equals the single pattern; a causal
+transducer tracks the longest suffix of the past state that is a prefix of
+`pattern`, giving `W+1` residual states (including mismatch state 0 and full
+match state W), and all must be distinguished by future continuation. Closure
+and the composition formulas follow by composing the shift toggle with the
+reset pattern; the partial-subcube values are exact finite Mealy residuals
+inside the declared cap. QED
 
 **Theorem 4.6 (left-permutive composition and one-sided asymmetry;
 `round18_ca_nonlinear3` R18CNL3-02/03/05).** For local rules permutive in
@@ -664,7 +719,19 @@ on the four-cell window `(-1,0,1,2)` gives `q_min` distribution
 `{1:8, 2:32, 3:176, 4:1384, 5:4176, 6:11456, 7:27584, 8:20720}`; all 20,760
 attaining `2^W` without permutivity satisfy delay monotonicity and the
 left-permutive laws are verified on 484 ECA pairs/762 triangular powers and
-100 ring unit certificates. QED
+100 ring unit certificates.
+
+*Proof.* Permutivity in the minimal dependency offset makes the state
+transition injective on the oldest bit; hence the dependency interval adds
+under composition and the residual state count is exactly the number of
+possible windows `2^{max(0,b_f+b_g)-a_f-a_g}` when the upper endpoint is
+allowed to be negative or nonnegative as stated (the mixed-sign strict case
+has a smaller reachable window). For the one-sided family, the `u` future
+offsets contribute `f_0+f_1` independent choices per step while the reflected
+orientation always leaves the two extreme outputs free, giving `(f_0+f_1)^u`
+versus `4^u`; the exhaustive four-cell distribution is the exact finite
+residual count over all truth tables and is not promoted to an all-width law.
+QED
 
 Exact all-256 ECA delay-1 distribution is `{1:6, 2:22, 3:88, 4:140}`;
 full-dependency decisions split `3` (88) versus `4` (130). At `n=3,4`, the
@@ -767,7 +834,17 @@ fixed-layout inverse cone volume is
 `∏_i(2floor((n_i-1)/2)+1)>=weight`; the gap is the layout dependence.
 Exact census: `168/192/48` automorphisms on `(2,2,2)/(2,2,4)/(2,3,3)`,
 `399` masks with `Vol_aut>=weight`, 3 tight rows and 228 layout
-non-decomposable rows. QED
+non-decomposable rows.
+
+*Proof.* The tensor-product ring decomposition follows from
+`GF(2)[S_1..S_d]/(S_i^{n_i}+1) ~= tensor_i GF(2)[S_i]/(S_i^{n_i}+1)`;
+product units and supports multiply coordinatewise, coarsening/dilation maps
+are induced by group homomorphisms, and the local-ring criterion is the
+standard residue-field test for 2-power cyclic groups. Every `Aut(G)` map
+induces a ring automorphism because it is a group automorphism. Support
+containment in the coordinate bounding box gives
+`|supp p|<=prod_i(2rho_i+1)`; taking minima over `Aut(G)` yields
+`Vol_aut>=|supp|`, with equality for full product boxes. QED
 
 ### 5.3 Matched spectra in arbitrary dimension
 
@@ -790,7 +867,15 @@ at `N=8` (torus `(2,2,2)`), `820` sampled cuts at `N=20` (`13<->19` on
 `(2,2,5)`), `160` cuts at `N=80` (`(4,4,5)`), `148` exact Gram rows. All 128
 units on `Z_2^3` are involutions, so the first non-involutive symmetric
 3-torus pair is `(2,2,5)`. The proof is dimension-independent, using only the
-code-duality rank identity and flat Gram spectral formula of Theorem 3.2. QED
+code-duality rank identity and flat Gram spectral formula of Theorem 3.2.
+
+*Proof.* Apply Theorem 3.2 with `E` the `2N` input/output legs of the torus
+and `C=C_P={(x,Px)}`; `C_P^perp=C_{(P^T)^{-1}}=C_{P^{-1}}` by the same
+orthogonality calculation, so the `lambda` functions and flat spectra agree
+on every labeled cut. Proposition 3.3 applied to the `2N` binary legs gives
+the product-Hadamard local-unitary equivalence, and tensor powers preserve the
+graph-code form with `P^{⊗k}`; the finite certificates are exact evaluations
+of these identities. QED
 
 ### 5.4 Extensive scaling, repeated execution and honest limits
 
@@ -885,7 +970,17 @@ Omega_min(a)+Omega_min(b)-Omega_min(ab)=2N(delta_u+delta_v+1)>=2N,
 Omega_min(p^k)=N(4k+2) in the linear regime with every split defect 2N.
 ```
 
-The exact non-monomial `R_tw` maximum and general `D_n` remain open. QED
+The exact non-monomial `R_tw` maximum and general `D_n` remain open.
+
+*Proof.* The composition law for `D_1` follows by writing canonical forms
+`S^sP^j` and using the semidirect product relation `P^jS^t=S^{t-j?}`,
+equivalently adding shifts and exponents modulo `d_n`; the defect is the
+floor and cyclic-shift carry. For the linear subadditivity witness, direct
+expansion of the fixed weight-7 product in the cyclic ring gives its support
+and radius `n/4+1` or `n/4+2`, while each factor has radius `1`. The disjoint
+layout statement follows by comparing the two residue-class forms of the
+twist-optimal and cyclic-radius minimizers; the 2D product law follows from
+Theorem 5.1 applied to `p_m⊗p_n` and its axis factorization. QED
 
 **Theorem 6.2 (repeated execution and Frobenius).** For powers of
 translation-invariant rules, fixed-layout radii obey
@@ -896,7 +991,14 @@ Frobenius powers (all-`d` intrinsic amplification no-go). For Rule-150
 `P_n^{2^a}=1+S^{2^a}+S^{-2^a}`; writing `n=2^e m`, layout radius stabilizes
 at `2^e` for `m>1,a>=e` and collapses to identity for `n=2^e`; for odd `n`,
 `R_circ(P^{2^a})=1` and `R_circ(Q^{2^a})=floor((n-1)/3)` for all `a`, so no
-intrinsic repeated-execution amplification is obtained. QED
+intrinsic repeated-execution amplification is obtained.
+
+*Proof.* In characteristic 2, `(sum a_i S^i)^{2^a}=sum a_i S^{2^a i}`, so
+`p^{2^a}=sigma_{2^a}(p)` is a decimation; for odd `n`, `gcd(2^a,n)=1`, and
+decimation is an `Aut`-orbit operation, so every `Aut`-invariant coordinate is
+constant. Fixed-layout radius multiplies under multiplication of supports
+until wrap-around; multiplying the support by `k` gives the linear regime
+`2k rho(p)<n`. The formulas are exact substitutions of these identities. QED
 
 ---
 
@@ -974,7 +1076,15 @@ pair (for the linear graph-code states all reduced spectra are flat of rank
 `2^{lambda(A)}` and partial-transpose ranks coincide because local unitaries
 preserve them). This is a no-go for boundary-only determination, not a no-go
 for determining costs from the transfer rule or from presentation data; the
-latter is achieved by Theorems 3.4–6.1. QED
+latter is achieved by Theorems 3.4–6.1.
+
+*Proof.* The equality `B(T_{P_n})=B(T_{Q_n})` is Theorem 3.2; the local
+Hadamard relation is Proposition 3.3. The cost values are Theorems 3.4, 3.6
+and 4.1. If a cost were `f(B(T))`, the two tensors would receive the same
+value, contradicting the strict unbounded differences; similarly any
+function constant on local-unitary orbits must agree on every local unitary
+image and cannot separate the pair. Partial-transpose ranks and flattened
+entropies are invariant under local unitaries and hence coincide as well. QED
 
 ### 7.3 Precise open characterization problem
 

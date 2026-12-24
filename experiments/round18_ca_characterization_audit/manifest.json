@@ -1,0 +1,151 @@
+{
+  "audit_target": "experiments/round18_ca_characterization",
+  "base_commit": "7c1bb3b-audit",
+  "caps": {
+    "aut_tori": [
+      [
+        4,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        4,
+        7
+      ]
+    ],
+    "cut_rank_exhaustive_n": [
+      5,
+      7,
+      8
+    ],
+    "cut_rank_structured_n": 11,
+    "cyclic_family_n": [
+      4,
+      5,
+      7,
+      8,
+      10,
+      11,
+      13,
+      16,
+      32,
+      64
+    ],
+    "edge_n": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      9,
+      12,
+      15
+    ],
+    "family_width_max": 6,
+    "gram_spectrum_cuts": [
+      [
+        5,
+        "01111"
+      ],
+      [
+        5,
+        "1111000000"
+      ],
+      [
+        7,
+        "1111111"
+      ],
+      [
+        7,
+        "1111000000000000"
+      ]
+    ],
+    "left_permutive_width_max": 2,
+    "linear_composition_n_max": 8,
+    "nonlinear_composition_n": [
+      5,
+      6,
+      7
+    ],
+    "nonlinear_first_rule_stride": 32,
+    "note": "bounded scans certify only these finite caps; all-n statements belong to the audited lane's analytic proofs and are only checked structurally here",
+    "pt_rank_exhaustive_n": 5,
+    "pt_rank_sample_n": 7,
+    "rule_enum_window": [
+      0,
+      2
+    ],
+    "units_n_range": [
+      4,
+      8
+    ]
+  },
+  "check_count": 12,
+  "claim_count": 12,
+  "claim_ids": [
+    "R18CAAU-01",
+    "R18CAAU-02",
+    "R18CAAU-03",
+    "R18CAAU-04",
+    "R18CAAU-05",
+    "R18CAAU-06",
+    "R18CAAU-07",
+    "R18CAAU-08",
+    "R18CAAU-09",
+    "R18CAAU-10",
+    "R18CAAU-11",
+    "R18CAAU-12"
+  ],
+  "command": "python3 -m experiments.round18_ca_characterization_audit.run_all",
+  "discrepancy_counts": {
+    "info": 4,
+    "minor": 2,
+    "moderate": 1
+  },
+  "failed_checks": [],
+  "lane": "round18_ca_characterization_audit",
+  "no_floats_no_rng_no_clock_no_third_party_no_sibling_import": true,
+  "owner": "round18-ca-characterization-audit",
+  "prefix": "R18CAAU-",
+  "results_bytes": 52588,
+  "results_file": "experiments/round18_ca_characterization_audit/data/results.json",
+  "results_sha256": "848b939dadd6ec66017ec436fe02ae7f2d21b39ec9ab89cf2ea21d3c9368cfcf",
+  "round": 18,
+  "source_sha256": {
+    "__init__.py": "e88f6609a610518d5a004791f44b69b463523a43accb4ddb98fb4c636497c149",
+    "claims.tsv": "324920c0e402e171d10241413155ebdb20beddb2e0bbddc397d273f298e81a1a",
+    "core.py": "7f513e49c83776495ef6765d2cfb630631f8c0f79bc4e0a3ee50dec77852194c",
+    "notes.md": "74a3ccc68e58ab632116c07a6c0770fe094fe91afb38a4d9db896d81443ae312",
+    "run_all.py": "b75234f0e6fe0374502d2aa9f69464bdef6a299bedce5db21ed3013c39b112c3",
+    "sections.py": "f2cd434e930816e487f0dc05043cfe509893936bbd03ee349a9770479c8b65a9",
+    "tests/test_round18_ca_characterization_audit.py": "550f699616d145405bd0f28ab8e4ae6683a55ab55d246c8cd66a9a8bd7336284"
+  },
+  "test_command": "python3 -m pytest -q tests/test_round18_ca_characterization_audit.py",
+  "theorem_index": {
+    "R18CAAU-01": "audit scope, method, caps, discipline",
+    "R18CAAU-02": "confirmed: cyclic cost table and edge cases",
+    "R18CAAU-03": "confirmed: matched-spectrum separation and lambda",
+    "R18CAAU-04": "confirmed: PT/LU equality and 2^(2 lambda) law",
+    "R18CAAU-05": "confirmed: Myhill-Nerode census, NOR3 pair, all-width families",
+    "R18CAAU-06": "qualified: second counterexample pair outside the reduced-rule model",
+    "R18CAAU-07": "confirmed: tau algebra, graph-code recovery, weight and slice counterexamples",
+    "R18CAAU-08": "refuted: rule150(2) vs stated P_2=1",
+    "R18CAAU-09": "qualified: manuscript Theorem 7.1 coordinate wording and n=5 tie",
+    "R18CAAU-10": "confirmed: claims.tsv schema, owner, manifest hashes, results consistency",
+    "R18CAAU-11": "refuted items preserved",
+    "R18CAAU-12": "open: inherited Q1-Q5 remain open"
+  },
+  "verdict_counts": {
+    "confirmed": 15,
+    "open": 1,
+    "qualified": 4,
+    "refuted": 2
+  }
+}

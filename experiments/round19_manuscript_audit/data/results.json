@@ -1,0 +1,2816 @@
+{
+  "caps": {
+    "exact_arithmetic": "int, Fraction, GF(2) bit masks, finite RGS partitions; no floating point",
+    "ingleton_points": 8,
+    "manuscript_blocks": 19,
+    "partition_domain_n": 4,
+    "partition_triples": 3375,
+    "rule150_n": [
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  "checks": [
+    {
+      "detail": "read-only committed root/lane inputs; exact int/Fraction/GF(2)/partition arithmetic; no floats/RNG/clock/third-party/sibling imports; caps declared",
+      "id": "C01",
+      "name": "ownership, provenance and exact-arithmetic contract",
+      "ok": true
+    },
+    {
+      "detail": "19 blocks, 18 QED, 0 orphan QED, 0 placeholders; Theorem 7.2 unprotected (D07)",
+      "id": "C02",
+      "name": "theorem/proof block structure and QED audit",
+      "ok": true
+    },
+    {
+      "detail": "64 claims checked, 0 failed",
+      "id": "C03",
+      "name": "numeric/statement cross-check against committed lane results",
+      "ok": true
+    },
+    {
+      "detail": "partition meet, 3375-tuple 3-edge gap + exact R1 LP, 8-point Ingleton, q=6 factors, Rule150 n=4..8, AND on F2^2 all exact",
+      "id": "C04",
+      "name": "independent exact arithmetic spot checks",
+      "ok": true
+    },
+    {
+      "detail": "64 results+source hashes verify; 2 basename-key schema issues (D11)",
+      "id": "C05",
+      "name": "manifest hash verification (8 lanes)",
+      "ok": true
+    },
+    {
+      "detail": "96 R19 root claims; all manuscript claim refs exist (R19ALG-A is a theorem label); stated test counts match",
+      "id": "C06",
+      "name": "root claims coverage and test-count cross-check",
+      "ok": true
+    },
+    {
+      "detail": "15 verdicts (6 confirmed/8 qualified/1 open), 15 discrepancies (1 high/7 moderate/7 low) with remediations",
+      "id": "C07",
+      "name": "verdict ledger and discrepancy register",
+      "ok": true
+    },
+    {
+      "detail": "all expected tokens (including the five discrepancy witnesses) present in manuscript text",
+      "id": "C08",
+      "name": "manuscript token binding and Revision-2 compliance scan",
+      "ok": true
+    },
+    {
+      "detail": "manuscript scopes Round 18 as recovered special cases; HEAD diff adds only this manuscript; verify_manifests.py reported 561 round18 hashes and 64 round19 hashes",
+      "id": "C09",
+      "name": "historical Rounds 1-18 preservation and standalone separation text scan",
+      "ok": true
+    }
+  ],
+  "command": "python3 -m experiments.round19_manuscript_audit.run_all",
+  "coordinator_fixes": [
+    "manuscript_necessary_organization.md: apply D01 (remove/replace non-existent audit lane reference), D02 (Zhang-Yeung DOI 10.1109/18.681320), D03 (0/4 one-state controllers), D04 (AND two classes), D05 (resource 13-field list), D06 (Theorem 7.1 rho_i>=1 hypothesis), D07 (split Theorem 7.2 proof/QED), D08 (bibliography custody/records), D09 (tier tags), D10 (spacetime terminology), D12 (editorial nits), D14 (certificate wording).",
+    "experiments/round19_cybernetics: correct 0/256 one-state controller wording in claims.tsv, notes.md, sections.py; regenerate data/results.json and manifest.json (D03).",
+    "experiments/round19_prior_art: correct ZHANG_YEUNG98 DOI in sections.py/source ledger; re-run lane and refresh manifest (D02).",
+    "experiments/round19_algebra: correct R19ALG-05 subset labels in claims.tsv (D13); experiments/round19_gap: normalize 9 compound claim statuses to the declared vocabulary (D15).",
+    "experiments/round19_resource and round19_cybernetics: normalize manifest source_sha256 keys to repo-relative paths; refresh manifests (D11).",
+    "Register round19_manuscript_audit in tools/build_claims.py (prefix R19MANA-), tools/reproduce.sh and tools/verify_manifests.py; refresh root claims.tsv and manifests after applying fixes.",
+    "Refresh round19_prior_art results/manifest after the Revision-2 ROUND19_BRIEF update: its committed pytest currently fails on stale ROUND19_BRIEF.md/root-doc snapshot hash and deterministic rebuild (pre-existing, independent of this lane and observed read-only)."
+  ],
+  "discrepancy_register": [
+    {
+      "finding": "Cites committed independent audits `round19_core_audit` and `round19_applied_audit` with verdict/discrepancy ledgers; neither lane/directory exists in the committed repository (git log --all for those paths is empty).",
+      "id": "D01",
+      "location": "manuscript_necessary_organization.md \u00a711.2",
+      "remediation": "Replace with actual committed audit lane(s) (round19_manuscript_audit and any merged core/applied audit) once present, or remove the claim until those lanes are committed and merged.",
+      "severity": "high"
+    },
+    {
+      "finding": "DOI 10.1109/18.681318 belongs to Bennett et al., 'Information distance'; Zhang-Yeung 1998 DOI is 10.1109/18.681320 (as correctly recorded by the algebra lane R19ALG-01). Web-verified via response ids my1jnlkjb11oag and my1jnmj7idhlvx.",
+      "id": "D02",
+      "location": "\u00a711.1 item 13; round19_prior_art source ZHANG_YEUNG98",
+      "remediation": "Correct DOI in manuscript \u00a711.1 item 13 and in the prior_art source ledger; refresh manifests/claims.",
+      "severity": "moderate"
+    },
+    {
+      "finding": "'0/256 one-state controllers' is inconsistent with the lane's own controller enumeration m**(m*Y) * A**(m*Y): for m=1,Y=2,A=2 it is 4 (same as the 4 memoryless policies); lane conventions explicitly record m1_controllers=4.",
+      "id": "D03",
+      "location": "\u00a78.1; round19_cybernetics claims/notes/sections note",
+      "remediation": "Correct to '0/4 memoryless policies (equivalently 0/4 one-state controllers)' in cybernetics derived files and manuscript \u00a78.1; regenerate lane results.",
+      "severity": "moderate"
+    },
+    {
+      "finding": "Manuscript states AND 'has class counts `(2,2)` but non-coset fibers `[1,3]`'; a 2-class partition of 4 points cannot have both block sizes 2 (fibers are 1 and 3). Lane R19ALG-04 records 2 classes, fibers [1,3], period dim 0; independent computation confirms.",
+      "id": "D04",
+      "location": "\u00a75.2 sentence on AND on F2^2",
+      "remediation": "Replace 'class counts `(2,2)`' with 'two classes' (or 'class count 2, fibers [1,3]').",
+      "severity": "moderate"
+    },
+    {
+      "finding": "Parenthetical lists total/source/internal/copy edges, edge groups, locality range and local-table sizes/caps; round19_resource conventions declare exactly 13 fields (depth, internal_vertices, edges, source_edges, active_edges, interaction_vertices, max_classes, sum_classes, comm_product, local_max_table, local_sum_table, max_span, active_span) and contain no internal_edges/copy_edges/edge_groups fields.",
+      "id": "D05",
+      "location": "\u00a76.1 parenthetical '13 exact resource fields'",
+      "remediation": "Replace the parenthetical with the exact 13-field list from R19RES-01/conventions; keep \u00a71.2 signature fields separate.",
+      "severity": "moderate"
+    },
+    {
+      "finding": "States the layered minimum is 'strictly below one box layer N\u220f(2rho_i+1)' without the lane's rho_i>=1 (equivalently >=2 nonzero coordinates) hypothesis. Counterexample d=2, rho=(1,0): axis bound N(2*1+1)=3N equals box layer N(3*1)=3N (not strict).",
+      "id": "D06",
+      "location": "Theorem 7.1 product-box inequality",
+      "remediation": "Add 'for product masks with all rho_i>=1 (d>=2)' or 'when at least two coordinates are active', matching R19CA-03.",
+      "severity": "moderate"
+    },
+    {
+      "finding": "19 theorem/proposition blocks carry 18 QED lines. Theorem 7.2 has no own Proof/QED; its proof content is merged into the single proof block after Theorem 7.3, which ends QED. All other 18 blocks have 1 proof + QED; 0 orphan QED.",
+      "id": "D07",
+      "location": "\u00a77.2 Theorem 7.2 block",
+      "remediation": "Split the proof: terminate Theorem 7.2's word-metric proof with QED before Theorem 7.3, and retain the product-box proof/QED for Theorem 7.3.",
+      "severity": "moderate"
+    },
+    {
+      "finding": "Header says 'exact records in round19_prior_art', but the 27-record ledger lacks Kari/Beaur-Kari, Tarry, Bollob\u00e1s/Bose, Kinser, V\u00e1mos; HSMR2019/GMRT2009 are in round19_ca_recovery, not prior_art. Tarry and Kari/Beaur have no source record in any committed lane.",
+      "id": "D08",
+      "location": "\u00a711.1 header and items 20-22; \u00a75.3",
+      "remediation": "Retitle to 'exact records in committed Round-19 lanes' with per-item lane pointers; add source records (or drop names) for Kinser, V\u00e1mos, Tarry, Bollob\u00e1s/Bose, Kari, Beaur-Kari.",
+      "severity": "moderate"
+    },
+    {
+      "finding": "\u00a71.3 asserts every statement is explicitly in one of three tiers, but 0/19 theorem/proposition headers carry a Tier 1/2/3 tag (Tier text appears only in \u00a71.3, \u00a72.4, \u00a710).",
+      "id": "D09",
+      "location": "\u00a71.3 tier assertion vs theorem blocks",
+      "remediation": "Add explicit Tier tags to each theorem/proposition (Tier 1/2/3) or qualify the assertion as 'tiered in the lane certificate map'.",
+      "severity": "low"
+    },
+    {
+      "finding": "Uses 'spacetime interfaces' without declared layered time/state semantics, whereas Revision 2 clause 1 reserves 'spacetime network' for explicitly declared time/state semantics (continuation quotients are single-shot finite interfaces).",
+      "id": "D10",
+      "location": "title subtitle and abstract",
+      "remediation": "Replace with 'finite interfaces' in the subtitle/abstract, or declare the layered semantics at each use; \u00a77 already declares CA time slices.",
+      "severity": "low"
+    },
+    {
+      "finding": "source_sha256 keys are lane-local basenames ('__init__.py', 'core.py', 'claims.tsv', ...) unlike the repo-relative keys of the other six lanes; hashes still resolve via base/name fallback and all match, but a strict ROOT join would hit root claims.tsv and fail.",
+      "id": "D11",
+      "location": "round19_resource/manifest.json; round19_cybernetics/manifest.json",
+      "remediation": "Normalize source_sha256 keys to experiments/round19_<lane>/<name>; regenerate both manifests.",
+      "severity": "low"
+    },
+    {
+      "finding": "Editorial/statement nits: 'where X is states/infinite inputs?\u2014precisely,' (mangled sentence); \u00a79 cites 'Theorems 2.2\u20132.4' though 2.4 is a Proposition; Theorem 5.1 writes dim(im L) alongside rowspace intersection; \u00a75.1 says rank formula tested 'over all units' while the lane tested all 15+31+63 rules n=4,5,6.",
+      "id": "D12",
+      "location": "\u00a73.1 line 327; \u00a79 item 2; Theorem 5.1; \u00a75.1 CA sentence",
+      "remediation": "Fix the sentence, change to 'Theorem 2.2, Theorem 2.3 and Proposition 2.4', write dim(rowspace L) (=dim im L), and state 'over all rules (15/31/63)'.",
+      "severity": "low"
+    },
+    {
+      "finding": "Subset labels for the 8-point submodularity violation are misidentified: actual violations are masks 6 and 10 (c({2,3})c({2,4})=4*5=20 < 21=7*3=c({2,3,4})c({2})), not c({1,2})c({1,3}). Numeric 4*5<7*3 and manuscript usage are correct.",
+      "id": "D13",
+      "location": "round19_algebra claims.tsv R19ALG-05",
+      "remediation": "Correct subset labels/index convention in R19ALG-05 claim text; no manuscript numeric change needed.",
+      "severity": "low"
+    },
+    {
+      "finding": "Lane JSON records certificates_verified=8 (feasible realization certificates) while 7 infeasible instances carry exhaustive infeasibility certificates; brute_force agreements=15. 'all certificate-verified' is imprecise.",
+      "id": "D14",
+      "location": "\u00a72.4 '15 representative instances ... all certificate-verified'",
+      "remediation": "State '8 realization certificates verified, 7 exhaustive infeasibility certificates, all 15 brute-force cross-checked'.",
+      "severity": "low"
+    },
+    {
+      "finding": "R19GAP-03/04/05/06/07/08/09/10/11 use compound status strings ('proved (analytic) + exact finite certificates', 'independently reproduced (exhaustive bounded enumeration)', etc.) outside the declared status vocabulary; root claims.tsv normalizes all 9 to 'proved'/'independently reproduced', so root and lane claims statuses diverge.",
+      "id": "D15",
+      "location": "experiments/round19_gap/claims.tsv (9 rows)",
+      "remediation": "Normalize round19_gap claims.tsv statuses to the declared vocabulary, moving certificate detail to evidence text, and refresh Janus/manifests.",
+      "severity": "low"
+    }
+  ],
+  "historical_preservation": {
+    "base_commit": "acfe8ce",
+    "head_adds_only_manuscript": true,
+    "prior_art_findings_preserved": [
+      "R19AUD-01..16 claims and 27-source/9-search/31-fetch ledger read only and not modified",
+      "Revision 2 clauses (empty meet top, integer class caps/ceil bits, relaxation validity, time-unrolling, tiered scope, no completed-unification/priority claim) preserved"
+    ],
+    "round18_manuscript_present": true,
+    "round19_claim_rows_preserved": 96,
+    "tools_verify_manifests_snapshot": {
+      "historical_rounds_untouched": true,
+      "round18_hashes": 561,
+      "round19_hashes_before_this_lane": 64,
+      "round19_hashes_with_this_lane": 72
+    }
+  },
+  "input_snapshot": {
+    "lane_files": [
+      {
+        "lane": "round19_foundation",
+        "manifest_sha256": "8b363ded26022c009b67cf81428e8068186ce6066672d59512d5e73711fb1a0e",
+        "results_sha256": "5bc39f3f33a1b869fb8698c73192c0ccfea2c5320ab7c25c6f4d085ba89eff00"
+      },
+      {
+        "lane": "round19_distinctions",
+        "manifest_sha256": "72051d754c4bf1c98d360b9c984c6ff2981e31308906effd6de3250a2ccf58b7",
+        "results_sha256": "1b8da11e269315512a5eb3b4177f71910454be40db5aa0d296492f5ccb3d7241"
+      },
+      {
+        "lane": "round19_gap",
+        "manifest_sha256": "f235d9b60f8f8446dec70a1be70bf996926744b7e9234bca83d5d92ab59a52b6",
+        "results_sha256": "11c732066f81cc7dd770acd97ebdec90bb447277b7ff07169c05ac42a02917cf"
+      },
+      {
+        "lane": "round19_algebra",
+        "manifest_sha256": "f89a99e7ae0b6984c0c8f7f2f0cc7e29925679ee4e021133b1bfa820bb831ab3",
+        "results_sha256": "ea15d2eef0ae6b94a698e46f6296fab47916c5d1dbebb75fc2328658583bc1e4"
+      },
+      {
+        "lane": "round19_resource",
+        "manifest_sha256": "077ab63b868fb384d1261441791ef68e5475fdec3eaba9f02697d5b3a3860d81",
+        "results_sha256": "cc3b440ce3933f3264517f1017933310d86823fcdcce8535513f98e607414e95"
+      },
+      {
+        "lane": "round19_ca_recovery",
+        "manifest_sha256": "ae5a1c148322f654351f74e22d56d5b58e9f3680c073b8cea8614cda517d8fee",
+        "results_sha256": "789913f45cf4d9af452b3fb2e681fe0c079e379c8338117a315a2894426e7eee"
+      },
+      {
+        "lane": "round19_cybernetics",
+        "manifest_sha256": "96b8f8c8fdc5bbcc912ab35c4a7fa3789432ca017b3cf0d427187ecd871e28a1",
+        "results_sha256": "9c455cc0120bf7f0bcc596de4f3454ca8f152242863ac9a310d8f9d7c6b8c790"
+      },
+      {
+        "lane": "round19_prior_art",
+        "manifest_sha256": "ccaf629fba9311a39f61c77dffd3fa14b2ad91f53f70c177395ce3558411ecb0",
+        "results_sha256": "bada19e43917380747b4e82593973773ffe41c577a0624b9134efd1449b940ab"
+      }
+    ],
+    "root_files": [
+      {
+        "bytes": 59321,
+        "path": "manuscript_necessary_organization.md",
+        "sha256": "cc4f5a6e1f8b5fd7d64a1fa7fb7094f6c8021b4b61635bb6e0af6c9da54e5854"
+      },
+      {
+        "bytes": 10907,
+        "path": "ROUND19_BRIEF.md",
+        "sha256": "258263fae2dffa5ae4c4294f017122bf1e75b1d3489bef2429d14bebde79527e"
+      },
+      {
+        "bytes": 5539551,
+        "path": "claims.tsv",
+        "sha256": "c3519cf31fb5e35f2ea67f94e717844db8b96e16984add9269138d5f19a429aa"
+      },
+      {
+        "bytes": 66339,
+        "path": "manuscript_cellular_spacetime.md",
+        "sha256": "b5886866d745d297fcb1a913588c36516f614891f23cd7f71cb12a83604458ed"
+      },
+      {
+        "bytes": 140038,
+        "path": "manuscript_round18.md",
+        "sha256": "8767d9a56f8419be45052d36ea5f7ceecb9c9778f2f9be567c5b7dfcd5932c5f"
+      }
+    ]
+  },
+  "lane": "round19_manuscript_audit",
+  "manifest_verification": {
+    "lanes": [
+      {
+        "basename_only_keys": [],
+        "check_count": 9,
+        "claim_count": 12,
+        "lane": "round19_foundation",
+        "results_sha256": "5bc39f3f33a1b869fb8698c73192c0ccfea2c5320ab7c25c6f4d085ba89eff00",
+        "source_entries": 7
+      },
+      {
+        "basename_only_keys": [],
+        "check_count": 18,
+        "claim_count": 13,
+        "lane": "round19_distinctions",
+        "results_sha256": "1b8da11e269315512a5eb3b4177f71910454be40db5aa0d296492f5ccb3d7241",
+        "source_entries": 7
+      },
+      {
+        "basename_only_keys": [],
+        "check_count": 10,
+        "claim_count": 12,
+        "lane": "round19_gap",
+        "results_sha256": "11c732066f81cc7dd770acd97ebdec90bb447277b7ff07169c05ac42a02917cf",
+        "source_entries": 7
+      },
+      {
+        "basename_only_keys": [],
+        "check_count": 8,
+        "claim_count": 9,
+        "lane": "round19_algebra",
+        "results_sha256": "ea15d2eef0ae6b94a698e46f6296fab47916c5d1dbebb75fc2328658583bc1e4",
+        "source_entries": 7
+      },
+      {
+        "basename_only_keys": [
+          "__init__.py",
+          "claims.tsv",
+          "core.py",
+          "notes.md",
+          "run_all.py",
+          "sections.py"
+        ],
+        "check_count": 12,
+        "claim_count": 9,
+        "lane": "round19_resource",
+        "results_sha256": "cc3b440ce3933f3264517f1017933310d86823fcdcce8535513f98e607414e95",
+        "source_entries": 7
+      },
+      {
+        "basename_only_keys": [],
+        "check_count": 10,
+        "claim_count": 13,
+        "lane": "round19_ca_recovery",
+        "results_sha256": "789913f45cf4d9af452b3fb2e681fe0c079e379c8338117a315a2894426e7eee",
+        "source_entries": 7
+      },
+      {
+        "basename_only_keys": [
+          "__init__.py",
+          "claims.tsv",
+          "core.py",
+          "notes.md",
+          "run_all.py",
+          "sections.py"
+        ],
+        "check_count": 12,
+        "claim_count": 12,
+        "lane": "round19_cybernetics",
+        "results_sha256": "9c455cc0120bf7f0bcc596de4f3454ca8f152242863ac9a310d8f9d7c6b8c790",
+        "source_entries": 7
+      },
+      {
+        "basename_only_keys": [],
+        "check_count": 13,
+        "claim_count": 16,
+        "lane": "round19_prior_art",
+        "results_sha256": "bada19e43917380747b4e82593973773ffe41c577a0624b9134efd1449b940ab",
+        "source_entries": 7
+      }
+    ],
+    "mismatches": [],
+    "ok": true,
+    "schema_issues": [
+      {
+        "issue": "source_sha256 keys are basenames, not repo-relative",
+        "keys": [
+          "__init__.py",
+          "claims.tsv",
+          "core.py",
+          "notes.md",
+          "run_all.py",
+          "sections.py"
+        ],
+        "lane": "round19_resource"
+      },
+      {
+        "issue": "source_sha256 keys are basenames, not repo-relative",
+        "keys": [
+          "__init__.py",
+          "claims.tsv",
+          "core.py",
+          "notes.md",
+          "run_all.py",
+          "sections.py"
+        ],
+        "lane": "round19_cybernetics"
+      }
+    ],
+    "total_hashes_checked": 64
+  },
+  "manuscript_claim_refs": {
+    "all": [
+      "R19ALG-01",
+      "R19ALG-06",
+      "R19ALG-07",
+      "R19ALG-A",
+      "R19AUD-01",
+      "R19CA-01",
+      "R19CA-02",
+      "R19CA-05",
+      "R19CA-06",
+      "R19CA-08",
+      "R19CA-09",
+      "R19CA-10",
+      "R19CYB-01",
+      "R19CYB-02",
+      "R19CYB-03",
+      "R19CYB-05",
+      "R19CYB-07",
+      "R19DIST-01",
+      "R19DIST-03",
+      "R19DIST-08",
+      "R19DIST-10",
+      "R19FND-01",
+      "R19FND-02",
+      "R19FND-03",
+      "R19FND-04",
+      "R19FND-05",
+      "R19GAP-01",
+      "R19GAP-03",
+      "R19GAP-06",
+      "R19GAP-08",
+      "R19RES-01",
+      "R19RES-03",
+      "R19RES-04",
+      "R19RES-08"
+    ],
+    "claim_ids": [
+      "R19ALG-01",
+      "R19ALG-06",
+      "R19ALG-07",
+      "R19AUD-01",
+      "R19CA-01",
+      "R19CA-02",
+      "R19CA-05",
+      "R19CA-06",
+      "R19CA-08",
+      "R19CA-09",
+      "R19CA-10",
+      "R19CYB-01",
+      "R19CYB-02",
+      "R19CYB-03",
+      "R19CYB-05",
+      "R19CYB-07",
+      "R19DIST-01",
+      "R19DIST-03",
+      "R19DIST-08",
+      "R19DIST-10",
+      "R19FND-01",
+      "R19FND-02",
+      "R19FND-03",
+      "R19FND-04",
+      "R19FND-05",
+      "R19GAP-01",
+      "R19GAP-03",
+      "R19GAP-06",
+      "R19GAP-08",
+      "R19RES-01",
+      "R19RES-03",
+      "R19RES-04",
+      "R19RES-08"
+    ],
+    "non_claim_labels": [
+      "R19ALG-A"
+    ]
+  },
+  "manuscript_tokens": {
+    "0/256-one-state": true,
+    "14563/9": true,
+    "1458": true,
+    "17404": true,
+    "19683": true,
+    "2224/2224": true,
+    "2592>2500": true,
+    "27 source records": true,
+    "2916": true,
+    "2\u00b73^6": true,
+    "31 fetch records": true,
+    "4096/4096": true,
+    "493": true,
+    "7,425": true,
+    "AND-(2,2)": true,
+    "applied_audit": true,
+    "core_audit": true,
+    "mangled-sentence": true
+  },
+  "numeric_crosscheck": {
+    "failed": 0,
+    "failed_ids": [],
+    "ok": true,
+    "probe_count": 1,
+    "probe_ids": [
+      "P06"
+    ],
+    "rows": [
+      {
+        "actual": [
+          8,
+          125,
+          3375
+        ],
+        "equal": true,
+        "expected": [
+          8,
+          125,
+          3375
+        ],
+        "id": "F01",
+        "lane": "round19_foundation",
+        "manuscript_token": "8/125/3375",
+        "manuscript_token_present": true,
+        "probe": false,
+        "source_path": "partition_lattice_certificates.rows.lattice_triple_checks"
+      },
+      {
+        "actual": [
+          3,
+          12,
+          60
+        ],
+        "equal": true,
+        "expected": [
+          3,
+          12,
+          60
+        ],
+        "id": "F02",
+        "lane": "round19_foundation",
+        "manuscript_token": "3/12/60",
+        "manuscript_token_present": true,
+        "probe": false,
+        "source_path": "partition_lattice_certificates.single_input.actual_compatible"
+      },
+      {
+        "actual": [
+          7,
+          94,
+          2188
+        ],
+        "equal": true,
+        "expected": [
+          7,
+          94,
+          2188
+        ],
+        "id": "F03",
+        "lane": "round19_foundation",
+        "manuscript_token": "7/94/2188",
+        "manuscript_token_present": true,
+        "probe": false,
+        "source_path": "partition_lattice_certificates.joint_two_input.actual_compatible"
+      },
+      {
+        "actual": 7425,
+        "equal": true,
+        "expected": 7425,
+        "id": "F04",
+        "lane": "round19_foundation",
+        "manuscript_token": "7,425",
+        "manuscript_token_present": true,
+        "probe": false,
+        "source_path": "enumeration.total_solver_calls"
+      },
+      {
+        "actual": 15,
+        "equal": true,
+        "expected": 15,
+        "id": "F05",
+        "lane": "round19_foundation",
+        "manuscript_token": null,
+        "manuscript_token_present": null,
+        "probe": false,
+        "source_path": "solver_verification_suite.representative_count"
+      },
+      {
+        "actual": 8,
+        "equal": true,
+        "expected": 8,
+        "id": "F06",
+        "lane": "round19_foundation",
+        "manuscript_token": "8 feasible",
+        "manuscript_token_present": true,
+        "probe": false,
+        "source_path": "solver_verification_suite.feasible_instances"
+      },
+      {
+        "actual": 7,
+        "equal": true,
+        "expected": 7,
+        "id": "F07",
+        "lane": "round19_foundation",
+        "manuscript_token": "7 infeasible",
+        "manuscript_token_present": true,
+        "probe": false,
+        "source_path": "solver_verification_suite.infeasible_instances"
+      },
+      {
+        "actual": 15,
+        "equal": true,
+        "expected": 15,
+        "id": "F08",
+        "lane": "round19_foundation",
+        "manuscript_token": null,
+        "manuscript_token_present": null,
+        "probe": false,
+        "source_path": "solver_verification_suite.brute_force_agreements"
+      },
+      {
+        "actual": 8,
+        "equal": true,
+        "expected": 8,
+        "id": "F09",
+        "lane": "round19_foundation",
+        "manuscript_token": null,
+        "manuscript_token_present": null,
+        "probe": false,
+        "source_path": "solver_verification_suite.certificates_verified"
+      },
+      {
+        "actual": 3,
+        "equal": true,
+        "expected": 3,
+        "id": "F10",
+        "lane": "round19_foundation",
+        "manuscript_token": "(0,1,2)",
+        "manuscript_token_present": true,
+        "probe": false,
+        "source_path": "capacitated_nonclosure_witness.meet_class_count"
+      },
+      {
+        "actual": [
+          "cap_free_obstruction_two_index_n3",
+          "cap_induced_two_index_n3",
+          "min_broadcast_n3_cap2",
+          "min_direct_n2_cap1",
+          "two_source_n4_1_1_4"
+        ],
+        "equal": true,
+        "expected": [
+          "cap_free_obstruction_two_index_n3",
+          "cap_induced_two_index_n3",
+          "min_broadcast_n3_cap2",
+          "min_direct_n2_cap1",
+          "two_source_n4_1_1_4"
+        ],
+        "id": "F11",
+        "lane": "round19_foundation",
+        "manuscript_token": "cap-2 broadcast fanout obstruction",
+        "manuscript_token_present": false,
+        "probe": false,
+        "source_path": "minimal_infeasible_examples.examples.keys"
+      },
+      {
+        "actual": [
+          [
+            2,
+            64,
+            0
+          ],
+          [
+            3,
+            5832,
+            0
+          ]
+        ],
+        "equal": true,
+        "expected": [
+          [
+            2,
+            64,
+            0
+          ],
+          [
+            3,
+            5832,
+            0
+          ]
+        ],
+        "id": "D01",
+        "lane": "round19_distinctions",
+        "manuscript_token": "5,832",
+        "manuscript_token_present": true,
+        "probe": false,
+        "source_path": "certificates.automata_and_transducer.dfa_census"
+      },
+      {
+        "actual": [
+          5,
+          15,
+          52
+        ],
+        "equal": true,
+        "expected": [
+          5,
+          15,
+          52
+        ],
+        "id": "D02",
+        "lane": "round19_distinctions",
+        "manuscript_token": "flats 5,15,52",
+        "manuscript_token_present": true,
+        "probe": false,
+        "source_path": "certificates.matroids_and_partitions.graphic_kn_flats.flats"
+      },
+      {
+        "actual": 11,
+        "equal": true,
+        "expected": 11,
+        "id": "D03",
+        "lane": "round19_distinctions",
+        "manuscript_token": "11 Boolean functions",
+        "manuscript_token_present": true,
+        "probe": false,
+        "source_path": "certificates.communication_complexity.functions.count"
+      },
+      {
+        "actual": 512,
+        "equal": true,
+        "expected": 512,
+        "id": "D04",
+        "lane": "round19_distinctions",
+        "manuscript_token": "512 functions",
+        "manuscript_token_present": true,
+        "probe": false,
+        "source_path": "certificates.communication_complexity.gap_census_3x3.functions_enumerated"
+      },
+      {
+        "actual": [
+          0,
+          0
+        ],
+        "equal": true,
+        "expected": [
+          0,
+          0
+        ],
+        "id": "D05",
+        "lane": "round19_distinctions",
+        "manuscript_token": null,
+        "manuscript_token_present": null,
+        "probe": false,
+        "source_path": "certificates.communication_complexity.gap_census_3x3"
+      },
+      {
+        "actual": [
+          4,
+          2,
+          2,
+          1,
+          2,
+          1
+        ],
+        "equal": true,
+        "expected": [
+          4,
+          2,
+          2,
+          1,
+          2,
+          1
+        ],
+        "id": "D06",
+        "lane": "round19_distinctions",
+        "manuscript_token": "class gap 2 and bit gap 1",
+        "manuscript_token_present": true,
+        "probe": false,
+        "source_path": "certificates.causal_cuts_and_gap.shared_edge"
+      },
+      {
+        "actual": [
+          10,
+          9,
+          7
+        ],
+        "equal": true,
+        "expected": [
+          10,
+          9,
+          7
+        ],
+        "id": "D07",
+        "lane": "round19_distinctions",
+        "manuscript_token": "N1\u2013N8/N10",
+        "manuscript_token_present": true,
+        "probe": false,
+        "source_path": "summary.naive_claim_count/refuted_naive_count/open_problem_count"
+      },
+      {
+        "actual": [
+          4,
+          16,
+          64
+        ],
+        "equal": true,
+        "expected": [
+          4,
+          16,
+          64
+        ],
+        "id": "G01",
+        "lane": "round19_gap",
+        "manuscript_token": "products `4,16,64`",
+        "manuscript_token_present": false,
+        "probe": false,
+        "source_path": "checks[tractable].results.chain products"
+      },
+      {
+        "actual": [
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        "equal": true,
+        "expected": [
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        "id": "G02",
+        "lane": "round19_gap",
+        "manuscript_token": "`2,4,6` bits",
+        "manuscript_token_present": true,
+        "probe": false,
+        "source_path": "checks[tractable].results.chain r1/r1_dmb bits"
+      },
+      {
+        "actual": [
+          16,
+          "3",
+          "4"
+        ],
+        "equal": true,
+        "expected": [
+          16,
+          "3",
+          "4"
+        ],
+        "id": "G03",
+        "lane": "round19_gap",
+        "manuscript_token": "R1 = 3 bits, R1+DMB = 4 bits",
+        "manuscript_token_present": false,
+        "probe": false,
+        "source_path": "checks[tractable].results.tree_2leaves"
+      },
+      {
+        "actual": [
+          16,
+          "4",
+          "4"
+        ],
+        "equal": true,
+        "expected": [
+          16,
+          "4",
+          "4"
+        ],
+        "id": "G04",
+        "lane": "round19_gap",
+        "manuscript_token": "product 16 and R1 4 bits",
+        "manuscript_token_present": true,
+        "probe": false,
+        "source_path": "checks[tractable].results.diamond_identity_kernel"
+      },
+      {
+        "actual": [
+          512,
+          268,
+          225,
+          493,
+          225
+        ],
+        "equal": true,
+        "expected": [
+          512,
+          268,
+          225,
+          493,
+          225
+        ],
+        "id": "G05",
+        "lane": "round19_gap",
+        "manuscript_token": "493 networks",
+        "manuscript_token_present": true,
+        "probe": false,
+        "source_path": "checks[small_two_layer].counts"
+      },
+      {
+        "actual": [
+          4,
+          3,
+          8,
+          "2",
+          "2",
+          0,
+          1039,
+          1
+        ],
+        "equal": true,
+        "expected": [
+          4,
+          3,
+          8,
+          "2",
+          "2",
+          0,
+          1039,
+          1
+        ],
+        "id": "G06",
+        "lane": "round19_gap",
+        "manuscript_token": "realizable product is 8 (3 bits)",
+        "manuscript_token_present": true,
+        "probe": false,
+        "source_path": "checks[small_two_layer].minimal_structural_counterexample"
+      },
+      {
+        "actual": [
+          4,
+          7,
+          2916,
+          1458,
+          [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            4
+          ],
+          [
+            2,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          16,
+          0
+        ],
+        "equal": true,
+        "expected": [
+          4,
+          7,
+          2916,
+          1458,
+          [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            4
+          ],
+          [
+            2,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          16,
+          0
+        ],
+        "id": "G07",
+        "lane": "round19_gap",
+        "manuscript_token": "2916=2\u00b73^6",
+        "manuscript_token_present": true,
+        "probe": false,
+        "source_path": "checks[pairwise].canonical_gadget"
+      },
+      {
+        "actual": [
+          144,
+          108
+        ],
+        "equal": true,
+        "expected": [
+          144,
+          108
+        ],
+        "id": "G08",
+        "lane": "round19_gap",
+        "manuscript_token": "realizable 144 vs R4* 108",
+        "manuscript_token_present": false,
+        "probe": false,
+        "source_path": "checks[pairwise].rows[(4,5)]"
+      },
+      {
+        "actual": [
+          2916,
+          1458
+        ],
+        "equal": true,
+        "expected": [
+          2916,
+          1458
+        ],
+        "id": "G09",
+        "lane": "round19_gap",
+        "manuscript_token": "(|X|,m)=(4,7)",
+        "manuscript_token_present": true,
+        "probe": false,
+        "source_path": "checks[pairwise].rows[(4,7)]"
+      },
+      {
+        "actual": [
+          5,
+          1024,
+          3,
+          243
+        ],
+        "equal": true,
+        "expected": [
+          5,
+          1024,
+          3,
+          243
+        ],
+        "id": "G10",
+        "lane": "round19_gap",
+        "manuscript_token": "product 1024",
+        "manuscript_token_present": true,
+        "probe": false,
+        "source_path": "checks[linear_vs_nonlinear].results"
+      },
+      {
+        "actual": [
+          7,
+          21,
+          2916,
+          1458,
+          1
+        ],
+        "equal": true,
+        "expected": [
+          7,
+          21,
+          2916,
+          1458,
+          1
+        ],
+        "id": "G11",
+        "lane": "round19_gap",
+        "manuscript_token": "\u0394(tG*)=t",
+        "manuscript_token_present": true,
+        "probe": false,
+        "source_path": "checks[scalable_family].gadget"
+      },
+      {
+        "actual": [
+          625,
+          0
+        ],
+        "equal": true,
+        "expected": [
+          625,
+          0
+        ],
+        "id": "A01",
+        "lane": "round19_algebra",
+        "manuscript_token": "all 625 checked, zero violations",
+        "manuscript_token_present": false,
+        "probe": false,
+        "source_path": "checks.ingleton_and_representability.F2_subspace_quadruples"
+      },
+      {
+        "actual": [
+          8,
+          2592,
+          2500,
+          [
+            4,
+            3,
+            5,
+            3,
+            5,
+            4,
+            6,
+            3,
+            5,
+            5,
+            6,
+            6,
+            6,
+            7,
+            7
+          ]
+        ],
+        "equal": true,
+        "expected": [
+          8,
+          2592,
+          2500,
+          [
+            4,
+            3,
+            5,
+            3,
+            5,
+            4,
+            6,
+            3,
+            5,
+            5,
+            6,
+            6,
+            6,
+            7,
+            7
+          ]
+        ],
+        "id": "A02",
+        "lane": "round19_algebra",
+        "manuscript_token": "2592>2500",
+        "manuscript_token_present": true,
+        "probe": false,
+        "source_path": "checks.ingleton_and_representability.entropic_ingleton_witness"
+      },
+      {
+        "actual": [
+          false,
+          true,
+          true
+        ],
+        "equal": true,
+        "expected": [
+          false,
+          true,
+          true
+        ],
+        "id": "A03",
+        "lane": "round19_algebra",
+        "manuscript_token": "F3/Q yes, F2 no",
+        "manuscript_token_present": true,
+        "probe": false,
+        "source_path": "checks.ingleton_and_representability.U_2_4_field_dependence"
+      },
+      {
+        "actual": [
+          [
+            4,
+            15
+          ],
+          [
+            5,
+            31
+          ],
+          [
+            6,
+            63
+          ]
+        ],
+        "equal": true,
+        "expected": [
+          [
+            4,
+            15
+          ],
+          [
+            5,
+            31
+          ],
+          [
+            6,
+            63
+          ]
+        ],
+        "id": "A04",
+        "lane": "round19_algebra",
+        "manuscript_token": "n=4,5,6",
+        "manuscript_token_present": true,
+        "probe": false,
+        "source_path": "checks[ca_transfer].transfer_ring.rule_census"
+      },
+      {
+        "actual": [
+          [
+            4,
+            4,
+            true
+          ],
+          [
+            5,
+            5,
+            true
+          ],
+          [
+            6,
+            4,
+            false
+          ],
+          [
+            7,
+            7,
+            true
+          ],
+          [
+            8,
+            8,
+            true
+          ]
+        ],
+        "equal": true,
+        "expected": [
+          [
+            4,
+            4,
+            true
+          ],
+          [
+            5,
+            5,
+            true
+          ],
+          [
+            6,
+            4,
+            false
+          ],
+          [
+            7,
+            7,
+            true
+          ],
+          [
+            8,
+            8,
+            true
+          ]
+        ],
+        "id": "A05",
+        "lane": "round19_algebra",
+        "manuscript_token": "rank 4<6 at n=6",
+        "manuscript_token_present": false,
+        "probe": false,
+        "source_path": "checks[ca_transfer].transfer_ring.rule150_rows"
+      },
+      {
+        "actual": [
+          76,
+          0
+        ],
+        "equal": true,
+        "expected": [
+          76,
+          0
+        ],
+        "id": "A06",
+        "lane": "round19_algebra",
+        "manuscript_token": "76 cuts",
+        "manuscript_token_present": true,
+        "probe": false,
+        "source_path": "checks[ca_transfer].cut_rank_recovery"
+      },
+      {
+        "actual": 2,
+        "equal": true,
+        "expected": 2,
+        "id": "A07",
+        "lane": "round19_algebra",
+        "manuscript_token": "4\u00b75<7\u00b73",
+        "manuscript_token_present": true,
+        "probe": false,
+        "source_path": "checks[partition_rank_dictionary].witness_class_count_cost_submodularity_violations"
+      },
+      {
+        "actual": [
+          3,
+          2,
+          4,
+          1
+        ],
+        "equal": true,
+        "expected": [
+          3,
+          2,
+          4,
+          1
+        ],
+        "id": "A08",
+        "lane": "round19_algebra",
+        "manuscript_token": "Pi_3=M_3",
+        "manuscript_token_present": true,
+        "probe": false,
+        "source_path": "checks[partition_rank_dictionary].partition_lattice_nonmodularity.class_counts"
+      },
+      {
+        "actual": 13,
+        "equal": true,
+        "expected": 13,
+        "id": "R01",
+        "lane": "round19_resource",
+        "manuscript_token": "13 exact resource fields",
+        "manuscript_token_present": true,
+        "probe": false,
+        "source_path": "conventions.resource_signature_fields.count"
+      },
+      {
+        "actual": [
+          [
+            2,
+            6,
+            8,
+            "4/3"
+          ],
+          [
+            3,
+            5,
+            6,
+            "1"
+          ],
+          [
+            6,
+            5,
+            6,
+            "1"
+          ]
+        ],
+        "equal": true,
+        "expected": [
+          [
+            2,
+            6,
+            8,
+            "4/3"
+          ],
+          [
+            3,
+            5,
+            6,
+            "1"
+          ],
+          [
+            6,
+            5,
+            6,
+            "1"
+          ]
+        ],
+        "id": "R02",
+        "lane": "round19_resource",
+        "manuscript_token": "M=2 -> k=3,Q=8,penalty log2(4/3)",
+        "manuscript_token_present": true,
+        "probe": false,
+        "source_path": "tradeoffs.q6_detail"
+      },
+      {
+        "actual": [
+          [
+            6,
+            [
+              6
+            ],
+            6,
+            2
+          ],
+          [
+            3,
+            [
+              2,
+              3
+            ],
+            3,
+            4
+          ],
+          [
+            2,
+            [
+              2,
+              2,
+              2
+            ],
+            2,
+            6
+          ]
+        ],
+        "equal": true,
+        "expected": [
+          [
+            6,
+            [
+              6
+            ],
+            6,
+            2
+          ],
+          [
+            3,
+            [
+              2,
+              3
+            ],
+            3,
+            4
+          ],
+          [
+            2,
+            [
+              2,
+              2,
+              2
+            ],
+            2,
+            6
+          ]
+        ],
+        "id": "R03",
+        "lane": "round19_resource",
+        "manuscript_token": "factors `(6)`/`(2,3)`/`(2,2,2)`",
+        "manuscript_token_present": true,
+        "probe": false,
+        "source_path": "tradeoffs.locality_memory_tradeoff_q6_h2"
+      },
+      {
+        "actual": [
+          2,
+          2,
+          4,
+          1,
+          1,
+          2
+        ],
+        "equal": true,
+        "expected": [
+          2,
+          2,
+          4,
+          1,
+          1,
+          2
+        ],
+        "id": "R04",
+        "lane": "round19_resource",
+        "manuscript_token": "depth 2/edges 2/product 4",
+        "manuscript_token_present": true,
+        "probe": false,
+        "source_path": "composition.composed_vector/direct_optimal_vector"
+      },
+      {
+        "actual": [
+          true,
+          true,
+          3,
+          4
+        ],
+        "equal": true,
+        "expected": [
+          true,
+          true,
+          3,
+          4
+        ],
+        "id": "R05",
+        "lane": "round19_resource",
+        "manuscript_token": "`1+1/k` vs edge-charged 2",
+        "manuscript_token_present": false,
+        "probe": false,
+        "source_path": "amortization.xor_certificates"
+      },
+      {
+        "actual": [
+          6,
+          9
+        ],
+        "equal": true,
+        "expected": [
+          6,
+          9
+        ],
+        "id": "R06",
+        "lane": "round19_resource",
+        "manuscript_token": "`q_1+q_2` classes",
+        "manuscript_token_present": true,
+        "probe": false,
+        "source_path": "product.direct_sum_rows[0]"
+      },
+      {
+        "actual": [
+          38,
+          0
+        ],
+        "equal": true,
+        "expected": [
+          38,
+          0
+        ],
+        "id": "C01",
+        "lane": "round19_ca_recovery",
+        "manuscript_token": "38 Rule-150 rows",
+        "manuscript_token_present": true,
+        "probe": false,
+        "source_path": "rule150.count/failures"
+      },
+      {
+        "actual": [
+          17404,
+          320,
+          0
+        ],
+        "equal": true,
+        "expected": [
+          17404,
+          320,
+          0
+        ],
+        "id": "C02",
+        "lane": "round19_ca_recovery",
+        "manuscript_token": "17,404 cuts",
+        "manuscript_token_present": true,
+        "probe": false,
+        "source_path": "spectra"
+      },
+      {
+        "actual": [
+          276,
+          16,
+          1772,
+          0
+        ],
+        "equal": true,
+        "expected": [
+          276,
+          16,
+          1772,
+          0
+        ],
+        "id": "C03",
+        "lane": "round19_ca_recovery",
+        "manuscript_token": "276/16/1772",
+        "manuscript_token_present": true,
+        "probe": false,
+        "source_path": "streaming.profile_vs_mealy"
+      },
+      {
+        "actual": [
+          [
+            5
+          ],
+          [
+            4,
+            5,
+            8,
+            16,
+            32
+          ],
+          [
+            14563,
+            9,
+            37
+          ],
+          0
+        ],
+        "equal": true,
+        "expected": [
+          [
+            5
+          ],
+          [
+            4,
+            5,
+            8,
+            16,
+            32
+          ],
+          [
+            14563,
+            9,
+            37
+          ],
+          0
+        ],
+        "id": "C04",
+        "lane": "round19_ca_recovery",
+        "manuscript_token": "14563/9",
+        "manuscript_token_present": true,
+        "probe": false,
+        "source_path": "attainability"
+      },
+      {
+        "actual": [
+          [
+            4,
+            48
+          ],
+          [
+            6,
+            360
+          ],
+          [
+            8,
+            3072
+          ]
+        ],
+        "equal": true,
+        "expected": [
+          [
+            4,
+            48
+          ],
+          [
+            6,
+            360
+          ],
+          [
+            8,
+            3072
+          ]
+        ],
+        "id": "C05",
+        "lane": "round19_ca_recovery",
+        "manuscript_token": "48,360,3072",
+        "manuscript_token_present": true,
+        "probe": false,
+        "source_path": "partitioned.closure_rows"
+      },
+      {
+        "actual": [
+          24,
+          24
+        ],
+        "equal": true,
+        "expected": [
+          24,
+          24
+        ],
+        "id": "C06",
+        "lane": "round19_ca_recovery",
+        "manuscript_token": "S_4=AGL(2,2)",
+        "manuscript_token_present": true,
+        "probe": false,
+        "source_path": "partitioned.affine_2bit"
+      },
+      {
+        "actual": [
+          [
+            4,
+            1,
+            true
+          ],
+          [
+            5,
+            2,
+            false
+          ],
+          [
+            7,
+            3,
+            false
+          ],
+          [
+            8,
+            3,
+            false
+          ]
+        ],
+        "equal": true,
+        "expected": [
+          [
+            4,
+            1,
+            true
+          ],
+          [
+            5,
+            2,
+            false
+          ],
+          [
+            7,
+            3,
+            false
+          ],
+          [
+            8,
+            3,
+            false
+          ]
+        ],
+        "id": "C07",
+        "lane": "round19_ca_recovery",
+        "manuscript_token": "rho(Q_n)=floor((n-1)/2)",
+        "manuscript_token_present": true,
+        "probe": false,
+        "source_path": "rule150.rows rho_q/supports"
+      },
+      {
+        "actual": [
+          19683,
+          216,
+          0,
+          3,
+          2
+        ],
+        "equal": true,
+        "expected": [
+          19683,
+          216,
+          0,
+          3,
+          2
+        ],
+        "id": "Y01",
+        "lane": "round19_cybernetics",
+        "manuscript_token": "19,683 scanned / 216 column-injective",
+        "manuscript_token_present": true,
+        "probe": false,
+        "source_path": "one_shot_universes.D3_A3_Z3"
+      },
+      {
+        "actual": [
+          2,
+          4,
+          true
+        ],
+        "equal": true,
+        "expected": [
+          2,
+          4,
+          true
+        ],
+        "id": "Y02",
+        "lane": "round19_cybernetics",
+        "manuscript_token": "4/5 partitions admissible",
+        "manuscript_token_present": true,
+        "probe": false,
+        "source_path": "one_shot_examples.helly_pairwise_compatible_no_common_action"
+      },
+      {
+        "actual": [
+          0,
+          1,
+          1,
+          7,
+          4
+        ],
+        "equal": true,
+        "expected": [
+          0,
+          1,
+          1,
+          7,
+          4
+        ],
+        "id": "Y03",
+        "lane": "round19_cybernetics",
+        "manuscript_token": "7-node/4-leaf",
+        "manuscript_token_present": true,
+        "probe": false,
+        "source_path": "interactive_examples.probe_action_dependent_observation"
+      },
+      {
+        "actual": [
+          0,
+          4,
+          0,
+          24,
+          256,
+          16
+        ],
+        "equal": true,
+        "expected": [
+          0,
+          4,
+          0,
+          24,
+          256,
+          16
+        ],
+        "id": "Y04",
+        "lane": "round19_cybernetics",
+        "manuscript_token": "24/256 two-state controllers",
+        "manuscript_token_present": false,
+        "probe": false,
+        "source_path": "interactive_examples.memory_necessity"
+      },
+      {
+        "actual": [
+          308,
+          100,
+          992,
+          684,
+          832,
+          4032
+        ],
+        "equal": true,
+        "expected": [
+          308,
+          100,
+          992,
+          684,
+          832,
+          4032
+        ],
+        "id": "Y05",
+        "lane": "round19_cybernetics",
+        "manuscript_token": "308 individually regulable ordered pairs",
+        "manuscript_token_present": false,
+        "probe": false,
+        "source_path": "adaptation_family_universe"
+      },
+      {
+        "actual": [
+          4096,
+          4096,
+          2224,
+          2224
+        ],
+        "equal": true,
+        "expected": [
+          4096,
+          4096,
+          2224,
+          2224
+        ],
+        "id": "Y06",
+        "lane": "round19_cybernetics",
+        "manuscript_token": "4096/4096 and 2224/2224",
+        "manuscript_token_present": false,
+        "probe": false,
+        "source_path": "interactive_universe + one_shot_frame_equivalence"
+      },
+      {
+        "actual": [
+          4,
+          256
+        ],
+        "equal": true,
+        "expected": [
+          4,
+          256
+        ],
+        "id": "Y07",
+        "lane": "round19_cybernetics",
+        "manuscript_token": "0/256 one-state controllers",
+        "manuscript_token_present": false,
+        "probe": false,
+        "source_path": "conventions.controller_enumeration.memory_example"
+      },
+      {
+        "actual": [
+          27,
+          9,
+          31,
+          13
+        ],
+        "equal": true,
+        "expected": [
+          27,
+          9,
+          31,
+          13
+        ],
+        "id": "P01",
+        "lane": "round19_prior_art",
+        "manuscript_token": "27 source records",
+        "manuscript_token_present": true,
+        "probe": false,
+        "source_path": "summary counts"
+      },
+      {
+        "actual": 27,
+        "equal": true,
+        "expected": 27,
+        "id": "P02",
+        "lane": "round19_prior_art",
+        "manuscript_token": "9 search response ids",
+        "manuscript_token_present": false,
+        "probe": false,
+        "source_path": "sources count"
+      },
+      {
+        "actual": 31,
+        "equal": true,
+        "expected": 31,
+        "id": "P03",
+        "lane": "round19_prior_art",
+        "manuscript_token": "31 fetch records",
+        "manuscript_token_present": true,
+        "probe": false,
+        "source_path": "fetch_records count"
+      },
+      {
+        "actual": 9,
+        "equal": true,
+        "expected": 9,
+        "id": "P04",
+        "lane": "round19_prior_art",
+        "manuscript_token": null,
+        "manuscript_token_present": null,
+        "probe": false,
+        "source_path": "startup_searches count"
+      },
+      {
+        "actual": 27,
+        "equal": true,
+        "expected": 27,
+        "id": "P05",
+        "lane": "round19_prior_art",
+        "manuscript_token": null,
+        "manuscript_token_present": null,
+        "probe": false,
+        "source_path": "sources ids count"
+      },
+      {
+        "actual": "10.1109/18.681318",
+        "equal": false,
+        "expected": "10.1109/18.681320",
+        "id": "P06",
+        "lane": "round19_prior_art",
+        "manuscript_token": "10.1109/18.681318",
+        "manuscript_token_present": true,
+        "probe": true,
+        "source_path": "ZHANG_YEUNG98.doi"
+      },
+      {
+        "actual": [],
+        "equal": true,
+        "expected": [],
+        "id": "P07",
+        "lane": "round19_prior_art",
+        "manuscript_token": "Kinser/V\u00e1mos",
+        "manuscript_token_present": true,
+        "probe": false,
+        "source_path": "external refs absent from ledger"
+      }
+    ],
+    "total": 64
+  },
+  "owner": "round19-manuscript-audit",
+  "prefix": "R19MANA-",
+  "residual_risks": [
+    "D01-D14 coordinator remediation pending in root manuscript/lane derived files; this lane does not edit them.",
+    "Manuscript input hashes are bound to the committed snapshot; any coordinator edit requires re-running this lane and refreshing manifest/results.",
+    "Full REPRO_JOBS=16 bash tools/reproduce.sh --quick was not run under the 60s per-command cap; manifest verification and exact spot checks were run instead.",
+    "Web verification was used only for the Zhang-Yeung DOI (response ids my1jnlkjb11oag, my1jnmj7idhlvx); other DOIs were cross-checked against committed primary-source ledger records, not refetched.",
+    "Pre-existing out-of-scope: round19_prior_art pytest fails on stale ROUND19_BRIEF/root snapshot hashes after Revision-2 integration; not modified by this lane, flagged for coordinator.",
+    "Tier-2 finite checks certify only declared caps; this audit makes no asymptotic claim."
+  ],
+  "root_claims": {
+    "bad_statuses": [],
+    "cited_test_counts_match": {
+      "round19_algebra": true,
+      "round19_cybernetics": true,
+      "round19_distinctions": true,
+      "round19_foundation": true,
+      "round19_prior_art": true,
+      "round19_resource": true
+    },
+    "lane_claim_counts": {
+      "bad_claims": [
+        [
+          "round19_gap",
+          "R19GAP-03",
+          "proved (analytic) + exact finite certificates"
+        ],
+        [
+          "round19_gap",
+          "R19GAP-04",
+          "proved (analytic) + exact finite certificate"
+        ],
+        [
+          "round19_gap",
+          "R19GAP-05",
+          "proved (analytic) + exact finite certificate"
+        ],
+        [
+          "round19_gap",
+          "R19GAP-06",
+          "independently reproduced (exhaustive bounded enumeration)"
+        ],
+        [
+          "round19_gap",
+          "R19GAP-07",
+          "proved (bounded exact enumeration, two independent implementations)"
+        ],
+        [
+          "round19_gap",
+          "R19GAP-08",
+          "proved (exact bounded computation + exact infeasibility certificate)"
+        ],
+        [
+          "round19_gap",
+          "R19GAP-09",
+          "proved (analytic additivity + exact finite certificates)"
+        ],
+        [
+          "round19_gap",
+          "R19GAP-10",
+          "proved (linear extremality + exact finite certificates)"
+        ],
+        [
+          "round19_gap",
+          "R19GAP-11",
+          "proved (analytic) + exact computations"
+        ]
+      ],
+      "claim_counts": {
+        "round19_algebra": 9,
+        "round19_ca_recovery": 13,
+        "round19_cybernetics": 12,
+        "round19_distinctions": 13,
+        "round19_foundation": 12,
+        "round19_gap": 12,
+        "round19_prior_art": 16,
+        "round19_resource": 9
+      }
+    },
+    "manuscript_claim_refs_missing": [],
+    "manuscript_claim_refs_resolved": [
+      "R19ALG-01",
+      "R19ALG-06",
+      "R19ALG-07",
+      "R19AUD-01",
+      "R19CA-01",
+      "R19CA-02",
+      "R19CA-05",
+      "R19CA-06",
+      "R19CA-08",
+      "R19CA-09",
+      "R19CA-10",
+      "R19CYB-01",
+      "R19CYB-02",
+      "R19CYB-03",
+      "R19CYB-05",
+      "R19CYB-07",
+      "R19DIST-01",
+      "R19DIST-03",
+      "R19DIST-08",
+      "R19DIST-10",
+      "R19FND-01",
+      "R19FND-02",
+      "R19FND-03",
+      "R19FND-04",
+      "R19FND-05",
+      "R19GAP-01",
+      "R19GAP-03",
+      "R19GAP-06",
+      "R19GAP-08",
+      "R19RES-01",
+      "R19RES-03",
+      "R19RES-04",
+      "R19RES-08"
+    ],
+    "r19_prefix_counts": {
+      "R19ALG": 9,
+      "R19AUD": 16,
+      "R19CA": 13,
+      "R19CYB": 12,
+      "R19DIST": 13,
+      "R19FND": 12,
+      "R19GAP": 12,
+      "R19RES": 9
+    },
+    "r19_row_count": 96,
+    "r19_status_counts": {
+      "conjectural": 1,
+      "independently reproduced": 13,
+      "proved": 81,
+      "refuted": 1
+    },
+    "test_function_counts": {
+      "round19_algebra": 13,
+      "round19_ca_recovery": 14,
+      "round19_cybernetics": 9,
+      "round19_distinctions": 25,
+      "round19_foundation": 24,
+      "round19_gap": 16,
+      "round19_prior_art": 8,
+      "round19_resource": 10
+    },
+    "total_rows": 5246
+  },
+  "round": 19,
+  "spot_checks": {
+    "and_on_f2_2_prop_5_2": {
+      "class_count": 2,
+      "coset_partition": false,
+      "fiber_sizes": [
+        1,
+        3
+      ],
+      "min_linear_rank_factorizing_and": 2,
+      "ok": true,
+      "period_dim": 0,
+      "period_subspace": [
+        0
+      ],
+      "values": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "ingleton_8_point_theorem_5_3": {
+      "class_count_submodularity_violations": 2,
+      "first_violation": {
+        "a": 6,
+        "b": 10,
+        "lhs_product": 20,
+        "rhs_product": 21
+      },
+      "ingleton_lhs_product": 2592,
+      "ingleton_rhs_product": 2500,
+      "ingleton_violated": true,
+      "joint_class_counts_mask_1_to_15": [
+        4,
+        3,
+        5,
+        3,
+        5,
+        4,
+        6,
+        3,
+        5,
+        5,
+        6,
+        6,
+        6,
+        7,
+        7
+      ],
+      "n": 8,
+      "ok": true
+    },
+    "partition_meet_prop_2_4": {
+      "meet_classes": 3,
+      "meet_rgs": [
+        0,
+        1,
+        2
+      ],
+      "meet_violates_cap2": true,
+      "n": 3,
+      "ok": true,
+      "p": [
+        0,
+        1,
+        1
+      ],
+      "p_classes": 2,
+      "q": [
+        0,
+        0,
+        1
+      ],
+      "q_classes": 2
+    },
+    "q6_factors_theorem_6_2": {
+      "M2_min_k": 3,
+      "M2_min_product": 8,
+      "M2_penalty_ratio": "4/3",
+      "factor_table": [
+        {
+          "factors": [
+            6
+          ],
+          "feasible_q6": true,
+          "max_classes": 6,
+          "product": 6,
+          "sum_classes": 6
+        },
+        {
+          "factors": [
+            2,
+            3
+          ],
+          "feasible_q6": true,
+          "max_classes": 3,
+          "product": 6,
+          "sum_classes": 5
+        },
+        {
+          "factors": [
+            2,
+            2,
+            2
+          ],
+          "feasible_q6": true,
+          "max_classes": 2,
+          "product": 8,
+          "sum_classes": 6
+        }
+      ],
+      "max_classes_sequence": [
+        6,
+        3,
+        2
+      ],
+      "ok": true,
+      "sum_classes_sequence": [
+        6,
+        5,
+        6
+      ]
+    },
+    "rule150_ring_n_4_5_6_7_8": {
+      "ok": true,
+      "rows": [
+        {
+          "P_eq_Q": true,
+          "expected_rank": 4,
+          "invertible": true,
+          "n": 4,
+          "p_support": [
+            0,
+            1,
+            3
+          ],
+          "q_support": [
+            0,
+            1,
+            3
+          ],
+          "rank": 4
+        },
+        {
+          "D1_Q": 2,
+          "P_eq_Q": false,
+          "expected_q_radius": 2,
+          "expected_q_support_size": 3,
+          "expected_rank": 5,
+          "formula_q_matches": true,
+          "invertible": true,
+          "n": 5,
+          "ord_P": 3,
+          "p_support": [
+            0,
+            1,
+            4
+          ],
+          "q_radius": 2,
+          "q_support": [
+            0,
+            2,
+            3
+          ],
+          "q_support_size": 3,
+          "rank": 5
+        },
+        {
+          "P_eq_Q": false,
+          "expected_rank": 4,
+          "invertible": false,
+          "n": 6,
+          "p_support": [
+            0,
+            1,
+            5
+          ],
+          "q_support": null,
+          "rank": 4
+        },
+        {
+          "D1_Q": 6,
+          "P_eq_Q": false,
+          "expected_q_radius": 3,
+          "expected_q_support_size": 5,
+          "expected_rank": 7,
+          "formula_q_matches": true,
+          "invertible": true,
+          "n": 7,
+          "ord_P": 7,
+          "p_support": [
+            0,
+            1,
+            6
+          ],
+          "q_radius": 3,
+          "q_support": [
+            0,
+            1,
+            3,
+            4,
+            6
+          ],
+          "q_support_size": 5,
+          "rank": 7
+        },
+        {
+          "D1_Q": 3,
+          "P_eq_Q": false,
+          "expected_q_radius": 3,
+          "expected_q_support_size": 5,
+          "expected_rank": 8,
+          "formula_q_matches": true,
+          "invertible": true,
+          "n": 8,
+          "ord_P": 4,
+          "p_support": [
+            0,
+            1,
+            7
+          ],
+          "q_radius": 3,
+          "q_support": [
+            0,
+            2,
+            3,
+            5,
+            6
+          ],
+          "q_support_size": 5,
+          "rank": 8
+        }
+      ]
+    },
+    "three_edge_kernel_gap_theorem_4_2": {
+      "bell4": 15,
+      "domain_size": 4,
+      "feasible_tuples_product_le_2": 0,
+      "feasible_tuples_product_le_4": 0,
+      "feasible_tuples_total": 1039,
+      "gap_bits_from_lp": 1,
+      "min_realizable_product": 8,
+      "min_witness": {
+        "p0": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "p1": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "p2": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "product": 8
+      },
+      "ok": true,
+      "r1_lp_is_2": true,
+      "r1_lp_optimum_bits": "2",
+      "triples_total": 3375
+    }
+  },
+  "structure_audit": {
+    "blocks": [
+      {
+        "claim_refs": [
+          "R19FND-02"
+        ],
+        "has_proof": true,
+        "header": "**Theorem 2.1 (local compatibility; `R19FND-02`, all finite `X`).** Let",
+        "kind": "Theorem",
+        "line": 153,
+        "number": "2.1",
+        "qed_count": 1,
+        "tier_tag_in_header": false,
+        "unprotected": false
+      },
+      {
+        "claim_refs": [
+          "R19FND-03"
+        ],
+        "has_proof": true,
+        "header": "**Theorem 2.2 (global realization equivalence; `R19FND-03`, all finite DAGs).** Fix finite nonempty `X` and a network `N=(G,I,F,cap)` as in \u00a71.2. Then `N` has a",
+        "kind": "Theorem",
+        "line": 186,
+        "number": "2.2",
+        "qed_count": 1,
+        "tier_tag_in_header": false,
+        "unprotected": false
+      },
+      {
+        "claim_refs": [
+          "R19FND-04"
+        ],
+        "has_proof": true,
+        "header": "**Theorem 2.3 (capacity-free characterization and partial extension; `R19FND-04`).** Suppose `cap_e >= |X|` for every edge (no effective capacity constraint). D",
+        "kind": "Theorem",
+        "line": 221,
+        "number": "2.3",
+        "qed_count": 1,
+        "tier_tag_in_header": false,
+        "unprotected": false
+      },
+      {
+        "claim_refs": [
+          "R19FND-05"
+        ],
+        "has_proof": true,
+        "header": "**Proposition 2.4 (capacities: monotonicity, attained minima and no least element under caps; `R19FND-05`).** Increasing any `cap_e` preserves every realization",
+        "kind": "Proposition",
+        "line": 246,
+        "number": "2.4",
+        "qed_count": 1,
+        "tier_tag_in_header": false,
+        "unprotected": false
+      },
+      {
+        "claim_refs": [
+          "R19DIST-03"
+        ],
+        "has_proof": true,
+        "header": "**Theorem 3.1 (universal property and minimal interface; `R19DIST-03`).** For",
+        "kind": "Theorem",
+        "line": 301,
+        "number": "3.1",
+        "qed_count": 1,
+        "tier_tag_in_header": false,
+        "unprotected": false
+      },
+      {
+        "claim_refs": [
+          "R19GAP-03"
+        ],
+        "has_proof": true,
+        "header": "**Theorem 4.1 (`R19GAP-03/04/05`).** For the declared network classes:",
+        "kind": "Theorem",
+        "line": 386,
+        "number": "4.1",
+        "qed_count": 1,
+        "tier_tag_in_header": false,
+        "unprotected": false
+      },
+      {
+        "claim_refs": [
+          "R19GAP-06"
+        ],
+        "has_proof": true,
+        "header": "**Theorem 4.2 (minimal structural counterexample and bounded enumeration; `R19GAP-06/07`).** For `|X|=4`, `m=3` broadcast source edges and three pair outputs wi",
+        "kind": "Theorem",
+        "line": 412,
+        "number": "4.2",
+        "qed_count": 1,
+        "tier_tag_in_header": false,
+        "unprotected": false
+      },
+      {
+        "claim_refs": [
+          "R19GAP-08"
+        ],
+        "has_proof": true,
+        "header": "**Theorem 4.3 (canonical gadget and product additivity; `R19GAP-08/09/11`).**",
+        "kind": "Theorem",
+        "line": 433,
+        "number": "4.3",
+        "qed_count": 1,
+        "tier_tag_in_header": false,
+        "unprotected": false
+      },
+      {
+        "claim_refs": [
+          "R19ALG-A"
+        ],
+        "has_proof": true,
+        "header": "**Theorem 5.1 (linear factorization; `R19ALG-A`).** For finite linear maps",
+        "kind": "Theorem",
+        "line": 482,
+        "number": "5.1",
+        "qed_count": 1,
+        "tier_tag_in_header": false,
+        "unprotected": false
+      },
+      {
+        "claim_refs": [],
+        "has_proof": true,
+        "header": "**Proposition 5.2 (what partitions lose).** Class counts map to ranks as",
+        "kind": "Proposition",
+        "line": 501,
+        "number": "5.2",
+        "qed_count": 1,
+        "tier_tag_in_header": false,
+        "unprotected": false
+      },
+      {
+        "claim_refs": [
+          "R19ALG-06"
+        ],
+        "has_proof": true,
+        "header": "**Theorem 5.3 (Ingleton separation and representability; `R19ALG-06`).**",
+        "kind": "Theorem",
+        "line": 521,
+        "number": "5.3",
+        "qed_count": 1,
+        "tier_tag_in_header": false,
+        "unprotected": false
+      },
+      {
+        "claim_refs": [
+          "R19RES-03"
+        ],
+        "has_proof": true,
+        "header": "**Theorem 6.1 (BASE collapse/star normal form; `R19RES-03`).** In BASE (a",
+        "kind": "Theorem",
+        "line": 567,
+        "number": "6.1",
+        "qed_count": 1,
+        "tier_tag_in_header": false,
+        "unprotected": false
+      },
+      {
+        "claim_refs": [
+          "R19RES-04",
+          "R19RES-08"
+        ],
+        "has_proof": true,
+        "header": "**Theorem 6.2 (serial composition, product and amortization; `R19RES-04/05/06`).** Serial boundary gluing adds depth/edges/class sums, takes maxima of max coord",
+        "kind": "Theorem",
+        "line": 584,
+        "number": "6.2",
+        "qed_count": 1,
+        "tier_tag_in_header": false,
+        "unprotected": false
+      },
+      {
+        "claim_refs": [
+          "R19CA-02"
+        ],
+        "has_proof": true,
+        "header": "**Theorem 7.1 (causal-cone bridge; `R19CA-02/03/04/07`).** In model `N`, for",
+        "kind": "Theorem",
+        "line": 633,
+        "number": "7.1",
+        "qed_count": 1,
+        "tier_tag_in_header": false,
+        "unprotected": false
+      },
+      {
+        "claim_refs": [
+          "R19CA-08"
+        ],
+        "has_proof": false,
+        "header": "**Theorem 7.2 (attainability vs algebraic factorization; `R19CA-08`).** In",
+        "kind": "Theorem",
+        "line": 667,
+        "number": "7.2",
+        "qed_count": 0,
+        "tier_tag_in_header": false,
+        "unprotected": true
+      },
+      {
+        "claim_refs": [
+          "R19CA-09"
+        ],
+        "has_proof": true,
+        "header": "**Theorem 7.3 (communication-constrained product force; `R19CA-09`).** For",
+        "kind": "Theorem",
+        "line": 678,
+        "number": "7.3",
+        "qed_count": 1,
+        "tier_tag_in_header": false,
+        "unprotected": false
+      },
+      {
+        "claim_refs": [
+          "R19CYB-02"
+        ],
+        "has_proof": true,
+        "header": "**Theorem 8.1 (blockwise common-action and exact hitting number; `R19CYB-02`).** For a finite one-shot table `\u03c6:D\u00d7A\u2192Z` with per-disturbance goal sets `G_d` and ",
+        "kind": "Theorem",
+        "line": 715,
+        "number": "8.1",
+        "qed_count": 1,
+        "tier_tag_in_header": false,
+        "unprotected": false
+      },
+      {
+        "claim_refs": [
+          "R19CYB-03"
+        ],
+        "has_proof": true,
+        "header": "**Theorem 8.2 (integer requisite variety and deterministic good regulator; `R19CYB-03/04`).** Under Ashby's column-injectivity hypothesis (for each action `a`, ",
+        "kind": "Theorem",
+        "line": 733,
+        "number": "8.2",
+        "qed_count": 1,
+        "tier_tag_in_header": false,
+        "unprotected": false
+      },
+      {
+        "claim_refs": [
+          "R19CYB-05"
+        ],
+        "has_proof": true,
+        "header": "**Theorem 8.3 (belief recursion and time-unrolling; `R19CYB-05/06`).** For a",
+        "kind": "Theorem",
+        "line": 756,
+        "number": "8.3",
+        "qed_count": 1,
+        "tier_tag_in_header": false,
+        "unprotected": false
+      }
+    ],
+    "blocks_with_tier_tag": [],
+    "blocks_without_claim_ref": [
+      {
+        "kind": "Proposition",
+        "line": 501,
+        "number": "5.2"
+      }
+    ],
+    "editorial": {
+      "mangled_sentence_question": [
+        328
+      ],
+      "theorems_2_4_range_citation": [
+        805
+      ]
+    },
+    "headers": [
+      "# A Theory of Necessary Organization",
+      "## Abstract",
+      "## 1. The question and the finite model",
+      "### 1.1 Behavior, universe and necessary organization",
+      "### 1.2 Finite deterministic acyclic message networks",
+      "### 1.3 Scope tiers and status discipline",
+      "## 2. Local compatibility and global realization",
+      "### 2.1 The local quotient-factorization theorem",
+      "### 2.2 Global fixed-network realization",
+      "### 2.3 Capacity-free collapse and capacitated CSP",
+      "### 2.4 Exact executable solver and bounded foundation atlas",
+      "## 3. Necessary distinctions across arbitrary interfaces",
+      "### 3.1 Continuation equivalence and the minimal quotient",
+      "### 3.2 Failure catalogue and causal-cut gap",
+      "## 4. Local relaxations and the organization gap",
+      "### 4.1 Definitions and validity",
+      "### 4.2 Tractable cases and minimal counterexamples",
+      "### 4.3 Scalable unbounded organization gap",
+      "## 5. Algebra, geometry and ranks",
+      "### 5.1 Linear specialization",
+      "## 6. Resource theory",
+      "### 6.1 Declarative resource coordinates and lower bounds",
+      "### 6.2 Exact regions and tradeoffs",
+      "## 7. Cellular spacetime as a special case",
+      "### 7.1 Exact embedding of layered CA presentations",
+      "### 7.2 Recovered matched-spectrum pair and new attainability results",
+      "## 8. Cybernetics and interactive behavior",
+      "### 8.1 Finite interaction frames and one-shot necessity",
+      "## 9. What behavior determines organization",
+      "## 10. Prior art, adversarial audit and scope",
+      "## 11. References and certificate map",
+      "### 11.1 Primary and classical literature (exact records in `round19_prior_art`)",
+      "### 11.2 Exact certificate map (committed lanes)"
+    ],
+    "line_count": 1013,
+    "numbering_ok": true,
+    "orphan_qed_lines": [],
+    "placeholders": {},
+    "qed_total": 18,
+    "references_present": {
+      "Beaur": true,
+      "HSMR": true,
+      "Kari": true,
+      "Kinser": true,
+      "Tarry": true,
+      "V\u00e1mos": true,
+      "applied_audit": true,
+      "core_audit": true
+    },
+    "spacetime_mentions": [
+      3,
+      34,
+      46,
+      50,
+      616
+    ],
+    "theorem_block_count": 19,
+    "tier1_claim_explicit": true,
+    "tier_mentions": [
+      135,
+      137,
+      140
+    ],
+    "unprotected_blocks": [
+      {
+        "kind": "Theorem",
+        "line": 667,
+        "number": "7.2"
+      }
+    ]
+  },
+  "summary": {
+    "all_checks_passed": true,
+    "check_count": 9,
+    "checks_failed": 0,
+    "checks_passed": 9,
+    "confirmed_count": 6,
+    "discrepancy_by_severity": {
+      "high": 1,
+      "low": 7,
+      "moderate": 7
+    },
+    "discrepancy_count": 15,
+    "manifest_hashes_checked": 64,
+    "numeric_claims_failed": 0,
+    "numeric_claims_total": 64,
+    "open_count": 1,
+    "qualified_count": 8,
+    "refuted_count": 0,
+    "root_r19_claim_count": 96,
+    "spot_checks_ok": true,
+    "verdict_count": 15
+  },
+  "test_command": "python3 -m pytest -q tests/test_round19_manuscript_audit.py",
+  "verdict_ledger": [
+    {
+      "area": "Title/goal scope and Revision-2 no-overclaim",
+      "evidence": "Title/abstract scope to finite deterministic setting; 'spacetime interfaces' in subtitle/abstract lacks declared layered time semantics (Revision 2 clause 1); see D10.",
+      "id": "V01",
+      "verdict": "qualified"
+    },
+    {
+      "area": "Structure and proof-block hygiene",
+      "evidence": "19 theorem/proposition blocks numbered sequentially; 18 QED lines, 0 orphan QED, no placeholders; Theorem 7.2 is unprotected (proof pooled in the shared proof after 7.3); see D07.",
+      "id": "V02",
+      "verdict": "qualified"
+    },
+    {
+      "area": "Tier 1/2/3 and status discipline",
+      "evidence": "Tier definitions and status vocabulary present; every block's claim/lane id cross-checks, but 0/19 blocks carry an explicit Tier tag despite \u00a71.3's 'every statement ... explicitly in one of three tiers' (D09).",
+      "id": "V03",
+      "verdict": "qualified"
+    },
+    {
+      "area": "Foundation (\u00a72) numerical cross-check",
+      "evidence": "8/125/3375 triples, 3/12/60 and 7/94/2188 compatibility counts, 7,425 solver calls, 15/8/7 instances and cap-2 obstruction all match committed lane JSON; independent partition meet 2-class -> 3-class verified.",
+      "id": "V04",
+      "verdict": "confirmed"
+    },
+    {
+      "area": "Distinctions (\u00a73) numerical cross-check",
+      "evidence": "DFA censuses 64/5,832, flats 5/15/52, 11 4x4 functions, 512 3x3 functions, shared-edge delta 2 classes / 1 bit, N1-N8/N10 refuted (N9 open), Q1-Q7 all match lane data.",
+      "id": "V05",
+      "verdict": "confirmed"
+    },
+    {
+      "area": "Organization gap (\u00a74) numerical cross-check",
+      "evidence": "Chains/tree/diamond tables, 512-network census 493=268+225, minimal 3-edge delta=1 (8 vs 108? no: vs 2-bit LP), G* 2916/1458 profile (3^6,4)/(2,3^6), 16 infeasible profiles, 1024/243, positive-gap rows all match; independent 15^3 enumeration reproduces 1039 feasible tuples, min product 8, 0 feasible <=4, exact R1 LP=2 bits.",
+      "id": "V06",
+      "verdict": "confirmed"
+    },
+    {
+      "area": "Algebra (\u00a75) numerical cross-check",
+      "evidence": "Ingleton 625/0, 2592>2500 and 15 counts independently reproduced; U24, rank dictionary, CA ranks, cut-rank 76 match. Refuted manuscript statement: AND 'class counts (2,2)' contradicts lane fibers [1,3] (D04); source claim R19ALG-05 subset labels mislabelled (D13).",
+      "id": "V07",
+      "verdict": "qualified"
+    },
+    {
+      "area": "Resource (\u00a76) numerical cross-check",
+      "evidence": "q=6 factors 6/3/2, sums 6/5/6, M=2 k=3 Q=8 log2(4/3), composition/product/amortization/XOR all independently verified and match lane data. \u00a76.1's 13-field parenthetical mismatches the lane's actual declared fields (D05).",
+      "id": "V08",
+      "verdict": "qualified"
+    },
+    {
+      "area": "CA recovery (\u00a77) numerical cross-check",
+      "evidence": "38 rows, 17,404 cuts, 320 Gram spots, 276/16/1772 suffix rows, max ratio 14563/9 at n=37, closure 48/360/3072 and Rule-150 n=5/7/8 inverses/ranks/orders independently verified. Theorem 7.1 strict box inequality omits rho_i>=1 hypothesis (D06); Theorem 7.2 lacks own proof/QED (D07).",
+      "id": "V09",
+      "verdict": "qualified"
+    },
+    {
+      "area": "Cybernetics (\u00a78) numerical cross-check",
+      "evidence": "Helly tau=2/4-of-5, 19,683/216/0 Ashby, probe 7-node/4-leaf, memory 0/4 and 24/256, adaptation 308/100/992/684/832/4032, belief DP 4096/4096 and 2224/2224 match. Refuted: '0/256 one-state controllers' contradicts controller formula and lane convention m1_controllers=4 (0/4); see D03.",
+      "id": "V10",
+      "verdict": "qualified"
+    },
+    {
+      "area": "Prior-art provenance and bibliography",
+      "evidence": "27 source records, 9 search ids, 31 fetch records and classical-anchor scope confirmed. Zhang-Yeung DOI in prior_art/manuscript is 10.1109/18.681318 (Bennett et al. Information distance); correct DOI 10.1109/18.681320 verified externally (my1jnlkjb11oag, my1jnmj7idhlvx) and in algebra lane (D02). Several cited works absent from the 27-record prior_art ledger (D08).",
+      "id": "V11",
+      "verdict": "qualified"
+    },
+    {
+      "area": "Revision-2 conventions (empty meet/caps/ceil/relaxation/time-unrolling)",
+      "evidence": "Empty meet=top, integer class caps, exact ceil(log2) bit-length formula, cost-preserving relaxation definition, free fanout/uncharged boundaries, time-unrolling for sequential/CA systems all present and consistent in \u00a71.2, \u00a74.1, \u00a77, \u00a78; terminology qualified in D10.",
+      "id": "V12",
+      "verdict": "confirmed"
+    },
+    {
+      "area": "Historical Rounds 1-18 preservation and standalone vs Round-18 separation",
+      "evidence": "HEAD adds only manuscript_necessary_organization.md on base acfe8ce; manuscript_cellular_spacetime.md and manuscript_round18.md untouched; verify_manifests.py passes all historical counts (round18_hashes=561, round19_hashes=64). Standalone manuscript references Round 18 only as recovered special cases.",
+      "id": "V13",
+      "verdict": "confirmed"
+    },
+    {
+      "area": "Manifest hashes and reproducibility",
+      "evidence": "All 8 lane results hashes/bytes and 56 source hashes/counts verify (64 total hashes); resource & cybernetics use basename source keys (schema issue D11, resolver fallback passes).",
+      "id": "V14",
+      "verdict": "confirmed"
+    },
+    {
+      "area": "Residual publication risks / open audit items",
+      "evidence": "Coordinator fixes D01-D13 pending; full `REPRO_JOBS=16 bash tools/reproduce.sh --quick` not run within the 60s command cap; manifest verification and all spot checks are exact and green.",
+      "id": "V15",
+      "verdict": "open"
+    }
+  ]
+}

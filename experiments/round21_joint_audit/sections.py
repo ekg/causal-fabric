@@ -45,7 +45,7 @@ def check_target_integrity():
         and man["results_sha256"] == actual
         and man["results_bytes"] == results_path.stat().st_size
         and not source_bad
-        and len(lines) - 1 == man["claim_count"] == len(claim_rows) == 10
+        and len(lines) - 1 == man["claim_count"] == len(claim_rows) == 11
     )
     return {
         "name": "target_manifest_claims_and_schema",

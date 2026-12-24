@@ -27,7 +27,7 @@ LEAN_DIR = REPO_ROOT / "proofs" / "lean"
 LIB_DIR = LEAN_DIR / "NecessaryOrganization"
 META_DIR = LEAN_DIR / "necessary_organization"
 
-EXPECTED_THEOREM_COUNT = 133
+EXPECTED_THEOREM_COUNT = 152
 
 MAIN_THEOREMS = [
     # NO-01 Partition
@@ -76,6 +76,13 @@ MAIN_THEOREMS = [
     # NO-12 Certificate
     "NecessaryOrganization.Certificate.checkAll_sound",
     "NecessaryOrganization.Certificate.checkAll_true",
+    # NO-18 JointEncoding / shared-interface gluing
+    "NecessaryOrganization.JointEncoding.weighted_joint_encoding_law_certified",
+    "NecessaryOrganization.JointEncoding.clique_threshold_of_projective_family",
+    "NecessaryOrganization.JointEncoding.clique_threshold_two",
+    "NecessaryOrganization.JointEncoding.regularization_constants_gap",
+    "NecessaryOrganization.Gluing.shared_interface_gluing_iff",
+    "NecessaryOrganization.Gluing.shared_interface_cost_product",
 ]
 
 OPEN_MARKERS = [
@@ -185,6 +192,10 @@ def test_necessary_organization_claims_ledger_schema(check_result):
         assert f"NO-{i:02d}" in ids
     assert any(r["status"].strip() == "refuted" for r in rows)
     assert any(r["status"].strip() == "conjectural" for r in rows)
+    claims_text = (META_DIR / "claims.tsv").read_text(encoding="utf-8")
+    for stale in ["Gstar_additive", "glue_realization_iff",
+                  "checkNetworkRealization_sound", "realization_iff_relationAssignment"]:
+        assert stale not in claims_text, f"stale declaration name in claims.tsv: {stale}"
 
 
 def test_necessary_organization_corrected_gstar_and_collision():

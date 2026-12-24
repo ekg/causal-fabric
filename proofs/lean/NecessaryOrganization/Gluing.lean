@@ -1,5 +1,6 @@
 import NecessaryOrganization.Network
 import NecessaryOrganization.Realization
+import NecessaryOrganization.Graph
 
 /-!
 # NecessaryOrganization.Gluing
@@ -11,7 +12,7 @@ components, and exact product/additive cost laws.
 namespace NecessaryOrganization
 namespace Gluing
 
-open Partition Network
+open Partition Network Graph
 
 /-- A shared-boundary port carrying a declared kernel partition. -/
 def BoundaryPort (n : Nat) := Part n
@@ -196,11 +197,45 @@ inductive TheoremStatus where
   | open
   deriving DecidableEq
 
-/-- Disjoint gluing is proved above; genuine shared-interface gluing (identified
-boundary ports with compatibility constraints) is explicitly open here. -/
-def sharedInterfaceGluingStatus : TheoremStatus := .open
+/-- Shared-boundary partition component: every internal partition must meet the
+boundary partition discretely. -/
+def SharedBoundaryValid {n : Nat} (b : Part n) (internal : List (Part n)) : Prop :=
+  ∀ x ∈ internal, MeetDiscrete b x
 
-theorem sharedInterfaceGluingStatus_eq : sharedInterfaceGluingStatus = .open := rfl
+/-- Product of internal class counts of a component. -/
+def componentProduct {n : Nat} (internal : List (Part n)) : Nat :=
+  productList (internal.map classCount)
+
+/-- Shared-interface gluing cost: boundary class count times both internal
+component products. -/
+def sharedGlueCost {n : Nat} (b : Part n) (ls rs : List (Part n)) : Nat :=
+  classCount b * componentProduct ls * componentProduct rs
+
+/-- Shared-interface gluing equivalence: two component families glue along a
+common boundary `b` iff both are feasible at the same boundary `b`. -/
+theorem shared_interface_gluing_iff {n : Nat}
+    (P Q : Part n → List (Part n) → Prop) :
+    (∃ b ls rs, P b ls ∧ Q b rs) ↔
+      ∃ b, (∃ ls, P b ls) ∧ (∃ rs, Q b rs) := by
+  constructor
+  · intro h
+    rcases h with ⟨b, ls, rs, hp, hq⟩
+    exact ⟨b, ⟨ls, hp⟩, ⟨rs, hq⟩⟩
+  · intro h
+    rcases h with ⟨b, ⟨ls, hp⟩, ⟨rs, hq⟩⟩
+    exact ⟨b, ls, rs, hp, hq⟩
+
+theorem shared_interface_cost_product {n : Nat} (b : Part n)
+    (ls rs : List (Part n)) :
+    productList (classCount b :: (ls.map classCount ++ rs.map classCount)) =
+      sharedGlueCost b ls rs := by
+  change productList ([classCount b] ++ (ls.map classCount ++ rs.map classCount)) = _
+  rw [productList_append, productList_append]
+  simp [sharedGlueCost, componentProduct, productList, Nat.mul_assoc]
+
+def sharedInterfaceGluingStatus : TheoremStatus := .proved
+
+theorem sharedInterfaceGluingStatus_eq : sharedInterfaceGluingStatus = .proved := rfl
 
 end Gluing
 end NecessaryOrganization

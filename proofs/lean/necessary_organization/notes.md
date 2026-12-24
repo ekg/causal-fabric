@@ -28,13 +28,14 @@ arithmetic is checked by core `decide` (kernel reduction), not `native_decide`.
 
 `Partition -> Network -> Realization -> Interface -> Relaxation`;
 `Graph` (uses Interface), `Gstar` (uses Graph), `Gluing` (uses Network,
-Realization), `Linear` (uses Partition), `Rule150` (uses Partition), `Layout`
+Realization, Graph), `JointEncoding` (uses Partition, Network, Graph, Gstar,
+Gluing), `Linear` (uses Partition), `Rule150` (uses Partition), `Layout`
 (uses Rule150), `Certificate` (uses Gstar, Gluing, Linear, Rule150, Layout).
-The umbrella file `proofs/lean/NecessaryOrganization.lean` imports all twelve.
+The umbrella file `proofs/lean/NecessaryOrganization.lean` imports all thirteen.
 
 ## Public theorem inventory
 
-The exact kernel-checked public theorem inventory is 133 declarations (see
+The exact kernel-checked public theorem inventory is 152 declarations (see
 `theorem_map.tsv`, which lists every fully qualified theorem by module and is
 enforced by the test and tool checker).  Proof-assignment map:
 
@@ -100,11 +101,21 @@ enforced by the test and tool checker).  Proof-assignment map:
   `checkRealizationCapacity_sound`/`checkRealizationCapacity_complete`,
   graph coloring, G* witness, local bound ordering, GF(2)/Ingleton arithmetic,
   Rule-150 n=8 endpoint, and `checkAll_sound`/`checkAll_true`.
-- NO-18 `Gstar` Round-21 formalization: concrete `GF(4)` projective-direction
-  partitions on `Fin 16` form four pairwise meet-discrete class-4 partitions
-  with product `256=2^8` for `K4,t=2`; general all-`t` joint-encoding
-  optimality remains explicitly open in Lean (status marker and theorem-map
-  note).
+- NO-18 `JointEncoding` + `Gstar`/`Gluing` Round-21 formalization:
+  definitions `CtValue`, `TauFValue`, `HalfIntegralCover`, `TauFHalfValue`,
+  `ProjectiveFamily`, `DirectionAssignment`, `DualCertificate`,
+  `OrganizationRegime`, `JointGraph`; proved `edge_bits_lower_bound`,
+  `weighted_lower_bound_of_dual`, `coverPartition_feasible`,
+  `weightedCeilCost_coverPartition`, and the certificate-scope weighted law
+  `weighted_joint_encoding_law_certified`; general clique lower bound and
+  upper/equality threshold given a `ProjectiveFamily`
+  (`clique_threshold_of_projective_family`), with concrete t=2 family from
+  `Gstar.dirPart5` giving `clique_threshold_two`; concrete regularization
+  separation `regularization_constants_gap` (star K_{1,2}: constants-allowed
+  exact 2 vs constants-forbidden exact 3); shared-interface partition gluing
+  equivalence and cost product (`Gluing.shared_interface_gluing_iff`,
+  `shared_interface_cost_product`); concrete `K4,t=2` GF(4) direction
+  certificate product `256=2^8` (`Gstar.k4T2_*`).
 
 ## Explicitly open or limited statements (not proved / not assumed)
 
@@ -148,11 +159,16 @@ enforced by the test and tool checker).  Proof-assignment map:
 9. **Round-21 joint-encoding general theorem and shared-interface gluing** —
    Python lanes `round21_joint_encoding`, `round21_regularization`,
    `round21_graph_extension`, `round21_foundation` prove the finite-graph
-   theorem, taxonomies and exact certificates; in Lean only the concrete
-   `K4,t=2` GF(4) realization is formalized. General all-`t` joint optimality
-   (`repeatedRealizationJointOptimalityStatus`), shared-interface gluing
-   (`sharedInterfaceGluingStatus`) and general operational DAG equivalence
-   (`operationalDagEquivalenceStatus`) are explicit `.open` markers.
+   theorem, taxonomies and exact certificates. In Lean, `JointEncoding.lean`
+   defines `CtValue`/`TauFValue` etc., proves the weighted law in
+   primal/dual certificate form (`weighted_joint_encoding_law_certified`),
+   clique threshold lower and conditional upper/exact `clique_threshold_two`,
+   concrete regularization separation `regularization_constants_gap`, and
+   `Gluing` proves finite shared-interface gluing equivalence/cost product.
+   The classical half-integrality/LP-optimum existence and all-`t` projective
+   family existence enter as explicit primal/dual/direction certificates, not
+   as conclusion-restating hypotheses; full operational DAG equivalence
+   (`operationalDagEquivalenceStatus`) remains explicitly open.
 10. **Weak declarations remediated/qualified:** `Gstar_additive` was removed
     and replaced by arithmetic-only `Gstar_productList_replicate`; `glue_realization_iff`
     was renamed `disjointGlue_realization_iff`; `checkNetworkRealization_sound`

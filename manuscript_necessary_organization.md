@@ -1127,7 +1127,7 @@ explicit; this extension is not a completed universal characterization.
 
 ## 13. Round-21 extension: joint encoding, regularization and Lean upgrade
 
-**Theorem 13.1 (joint-encoding regularization law; `R21JE-02/03/04`, `R21JA-02/03`). [Tier 2]**
+**Theorem 13.1 (joint-encoding regularization law; `R21JE-02/03/04`, `R21JA-02/03`). [Tier 3]**
 Let `H` be a finite simple graph, `t>=1`, `X={0,1,2,3}`, and let a `t`-copy
 realization assign partitions `pi_v` of `X^t` with `q_v` classes so that
 `pi_u ^ pi_v` is discrete on every edge; constants (`q_v=1`) are allowed.
@@ -1155,7 +1155,7 @@ discretely; costs are `0,t,2t=2t x_v`, attaining the bound in both cost
 conventions. ∎
 
 **Theorem 13.2 (clique threshold and regularization taxonomy;
-`R21JE-06`, `R21REG-02/03/04/05`, `R21REGA-02`). [Tier 2]**  For `m>=2`,
+`R21JE-06`, `R21REG-02/03/04/05`, `R21REGA-02`). [Tier 3]**  For `m>=2`,
 `tau_f(K_m)=m/2` and `C_t(K_m)=m*t` iff `m<=2^t+1`; if `m>2^t+1` then
 `C_t(K_m)>m*t` by the pair-agreement/Bush bound `q+1`, and at `t=1` the exact
 base cost is `2m-3` bits for `m=3..8`.  Thus `K_m` (`m>=4`) has one-shot gap
@@ -1180,14 +1180,29 @@ and dual negative certificates, all 36 base `t=1` allowed/forbidden rows, 26
 bipartite graphs at `t=1,2,3`, clique `m=2..9`, `GF(2^t)`/`GF(3^t)`
 directions, shared-interface gluing counts, Rule-150 ring orders/word metrics
 for declared `n`, and monomial layout defects for `4|n<=32`.  The
-`NecessaryOrganization` Lean checker passes with 133 theorem probes,
-NO-01..NO-18, the concrete `K4,t=2` GF(4) direction certificate
-`k4T2_*`, renamed/qualified weak declarations, and explicit open statuses for
-general all-`t` joint optimality, shared-interface gluing and operational DAG
-equivalence.  *Proof.*  The finite claims are verified by exhaustive exact
-enumeration, the two independent `Fraction` solvers, independent audit lanes
-and the Lean checker; no finite check is promoted to an all-`n` theorem, and
-the open frontier is recorded in `report_round21.md` §6. ∎
+`NecessaryOrganization` Lean library now has 13 modules + umbrella and passes
+the checker with 152 theorem probes, NO-01..NO-18.  `JointEncoding.lean`
+defines `CtValue` (exact weighted ceiling minimum relation), `TauFValue`
+(rational fractional vertex cover LP optimum relation), `HalfIntegralCover`,
+`TauFHalfValue`, `ProjectiveFamily`, `DirectionAssignment`, `DualCertificate`,
+and `OrganizationRegime`, and proves `classCount_product_ge_of_meetDiscrete`,
+`edge_bits_lower_bound`, `weighted_lower_bound_of_dual`,
+`coverPartition_feasible`, `weightedCeilCost_coverPartition`, the
+certificate-scope weighted law `weighted_joint_encoding_law_certified`, the
+general clique lower bound and conditional/equality threshold
+`clique_threshold_of_projective_family`, the concrete `clique_threshold_two`
+from `Gstar.dirPart5`, and concrete regularization separation
+`regularization_constants_gap` (star K_{1,2}: constants-allowed exact 2 vs
+constants-forbidden exact 3).  `Gluing.lean` proves finite shared-interface
+gluing `shared_interface_gluing_iff`/`shared_interface_cost_product`;
+`Gstar.k4T2_*` remains the concrete GF(4) product-256 certificate.  The refuted
+threshold-free all-`t` statement is preserved as row `R21JE-11`; the
+certificate form leaves half-integrality/LP-existence and all-`t` projective
+family existence explicit, and full operational DAG equivalence remains open.
+*Proof.*  The finite claims are verified by exhaustive exact enumeration, the
+two independent `Fraction` solvers, independent audit lanes and the Lean
+checker; no finite check is promoted to an all-`n` theorem, and the open
+frontier is recorded in `report_round21.md` §6. ∎
 
 ### 13.1 Novelty matrix and theorem-to-Lean correspondence
 

@@ -215,7 +215,7 @@ Exact finite witnesses (full evidence in each lane `data/results.json` and `clai
 
 ## Round-21 counterexamples and boundary cases
 
-- **Joint encoding threshold is not universal at `t=1`:** with constants allowed, `K4` has exact base cost `5` bits vs LP bound `4` bits (gap `1`), and `K_m` has base gap `m-3` bits for `m>=3`; batching removes the gap once `t>=T(chi)` (`m<=2^t+1`). `K_m` for `m>2^t+1` is strictly above the LP bound at that `t` by the pair-agreement/Bush bound.
+- **Joint encoding threshold is not universal at `t=1` (refuted naive all-`t` claim `R21JE-11`):** with constants allowed, `K4` has exact base cost `5` bits vs LP bound `4` bits (gap `1`), and `K_m` has base gap `m-3` bits for `m>=3`; batching removes the gap once `t>=T(chi)` (`m<=2^t+1`). `K_m` for `m>2^t+1` is strictly above the LP bound at that `t` by the pair-agreement/Bush bound.
 - **Constants forbidden:** star `K_{1,k}` has exact cost `2t+k-1` for all `t>=1` (additive gap `k-1` at every finite `t`), vs `2t` when constants are allowed.
 - **Copywise product-form local maps:** restricting messages to coordinatewise products gives `C_t^prod(H)=t*C_1(H)`, so `K_m` (`m>=4`) retains linear gap `t(m-3)` at every `t`; this is a natural restricted-gate model, not unrestricted joint encoding.
 - **Ceiling rounding:** for prime-power base `p=3`, `q=3^t` is not a power of two, so exact log equality does not give exact ceiling equality (e.g. `K4`, `t=1`: ceiling cost `8` bits vs real log cost `4 log2 3<8`).

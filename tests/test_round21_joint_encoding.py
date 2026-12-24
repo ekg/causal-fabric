@@ -42,7 +42,7 @@ def test_schema_manifest_and_claim_ledger():
     assert res["summary"]["check_count"] == len(res["checks"]) == 9
     assert man["results_sha256"] == hashlib.sha256(RESULTS.read_bytes()).hexdigest()
     assert man["results_bytes"] == RESULTS.stat().st_size
-    assert man["claim_count"] == 10
+    assert man["claim_count"] == 11
     assert man["check_count"] == 9
     for rel, digest in man["source_sha256"].items():
         p = ROOT / rel
@@ -51,7 +51,7 @@ def test_schema_manifest_and_claim_ledger():
     lines = [ln for ln in CLAIMS.read_text(encoding="utf-8").splitlines() if ln.strip()]
     header = lines[0].split("\t")
     assert header[:3] == ["id", "claim", "status"]
-    assert len(lines) - 1 == 10
+    assert len(lines) - 1 == 11
     for i, ln in enumerate(lines[1:], 1):
         cols = ln.split("\t")
         assert len(cols) == len(header)

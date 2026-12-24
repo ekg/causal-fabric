@@ -142,38 +142,56 @@ for stars and finite base atlas.
 ## 5. Lean `NecessaryOrganization` upgrade
 
 `proofs/lean/NecessaryOrganization` remains Mathlib-free; `lake build`
-93 default jobs / 29 target jobs; checker PASS with **133 theorem probes**
+95 default jobs / 31 target jobs; checker PASS with **152 theorem probes**
 within allowed axiom footprint `{propext, Classical.choice, Quot.sound}`, no
 forbidden tokens/imports/sorry/admit/custom axioms, acyclic import graph, and
-18 Lean claims (NO-01..NO-18).
+13 modules + umbrella, 18 Lean claims (NO-01..NO-18).
+
+Round-21 Lean formalization (`JointEncoding.lean`, `Gstar.lean`,
+`Gluing.lean`):
+- defined `CtValue` (exact minimum weighted ceiling cost relation),
+  `TauFValue` (rational fractional vertex-cover LP optimum relation),
+  `HalfIntegralCover`, `TauFHalfValue`, `ProjectiveFamily`,
+  `DirectionAssignment`, `DualCertificate`, `OrganizationRegime` and
+  `JointGraph`;
+- proved `classCount_product_ge_of_meetDiscrete`, `edge_bits_lower_bound`,
+  `weighted_lower_bound_of_dual`, `coverPartition_feasible`,
+  `weightedCeilCost_coverPartition`, and the certificate-scope weighted law
+  `weighted_joint_encoding_law_certified`;
+- proved general clique lower bound and conditional upper/equality threshold
+  `clique_threshold_of_projective_family`, with concrete t=2 projective family
+  from `Gstar.dirPart5` giving `clique_threshold_two`;
+- proved concrete regularization separation `regularization_constants_gap`
+  (star `K_{1,2}`: constants-allowed exact cost 2 vs constants-forbidden
+  exact cost 3);
+- proved finite shared-interface partition gluing
+  `Gluing.shared_interface_gluing_iff` and `shared_interface_cost_product`;
+- retained concrete GF(4) `K4,t=2` direction certificate `k4T2_*` (product
+  `256=2^8`).
 
 Remediated weak declarations:
-- removed `Gstar_additive` (arithmetic-only) → arithmetic
-  `Gstar_productList_replicate` + explicit open
-  `repeatedRealizationJointOptimalityStatus`;
-- `glue_realization_iff` → `disjointGlue_realization_iff` + open
-  `sharedInterfaceGluingStatus`;
+- removed `Gstar_additive` (arithmetic-only) → `Gstar_productList_replicate`
+  and updated `repeatedRealizationJointOptimalityStatus = .proved` pointing to
+  the certificate-form law;
+- `glue_realization_iff` → `disjointGlue_realization_iff` plus proved
+  shared-interface gluing theorems and `sharedInterfaceGluingStatus = .proved`;
 - `checkNetworkRealization_sound` → actual
   `checkRealizationCapacity_sound`/`_complete` (legacy list helper renamed
   `checkCapacityList_sound`);
-- `realization_iff_relationAssignment` → `relationAssignment_realization_iff`
-  + open `operationalDagEquivalenceStatus`; local single-gate factorization
-  remains proved.
-- Concrete Round-21 certificate `k4T2_*`: explicit GF(4) projective-direction
-  partitions on `Fin 16` give four pairwise meet-discrete class-4 partitions
-  with product `256=2^8` for `K4,t=2` (NO-18).  General all-`t` joint
-  optimality, shared-interface gluing and full operational DAG equivalence in
-  Lean remain explicit open statuses.
+- `realization_iff_relationAssignment` → `relationAssignment_realization_iff`;
+  full operational DAG equivalence remains explicitly open
+  (`operationalDagEquivalenceStatus = .open`).
 
 ## 6. Snapshot, verification and open frontier
 
 - Starting snapshot: `d5e9a35`; 11 new Round-21 lanes: joint encoding + audit,
   regularization + audit, graph extension + audit, foundation, CA/resource,
   foundation/CA audit, solvers, sources.
-- Claims: **5,509 total**; Round-21 **52** (46 proved, 6 conjectural; 51 lane
-  claims + Lean NO-18), with all prior Rounds 1–20 claims preserved.
+- Claims: **5,510 total**; Round-21 **53** (46 proved, 6 conjectural,
+  1 refuted; 52 lane claims including refuted naive all-`t` row `R21JE-11` +
+  Lean NO-18), with all prior Rounds 1–20 claims preserved.
 - Tests: **4,686 tests across 377 files**; all targeted Round-21 and Lean
-  tests pass; clean Lean checker PASS 133 theorem probes; 88 Round-21 manifest
+  tests pass; clean Lean checker PASS 152 theorem probes; 88 Round-21 manifest
   hashes verified across 11 lane manifests.
 - Full verification: `REPRO_JOBS=16 bash tools/reproduce.sh --quick` exited 0
   (4,686 passed, Lake builds, checker PASS, manifests verified) and tree was

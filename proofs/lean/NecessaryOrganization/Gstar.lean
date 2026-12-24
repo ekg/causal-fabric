@@ -182,12 +182,14 @@ theorem Gstar_productList_replicate (t : Nat) :
     productList (List.replicate t GstarProduct) = GstarProduct ^ t :=
   Network.productList_replicate GstarProduct t
 
-/-- The old name `Gstar_additive` was arithmetic-only; repeated joint
-realization optimality is explicitly not asserted here. -/
-def repeatedRealizationJointOptimalityStatus : TheoremStatus := .open
+/-- The old name `Gstar_additive` was arithmetic-only; the general weighted
+joint-encoding optimality is formalized in certificate form in
+`JointEncoding.weighted_joint_encoding_law_certified` (with concrete `K4,t=2`
+instance in `Gstar.k4T2_*`). -/
+def repeatedRealizationJointOptimalityStatus : TheoremStatus := .proved
 
 theorem repeatedRealizationJointOptimalityStatus_eq :
-    repeatedRealizationJointOptimalityStatus = .open := rfl
+    repeatedRealizationJointOptimalityStatus = .proved := rfl
 
 /-- Separately labeled historical distinct-only variant value `2916`. -/
 def distinctOnlyHistoricalProduct : Nat := 2916
@@ -248,12 +250,12 @@ def dirPartInf : Part 16 := fun s => pack16 (s.val % 4)
 def dirPart5 (d : Fin 5) : Part 16 :=
   if h : d.val < 4 then dirPart4 ⟨d.val, h⟩ else dirPartInf
 
-private theorem dirPart5_classCount (d : Fin 5) : classCount (dirPart5 d) = 4 := by
+theorem dirPart5_classCount (d : Fin 5) : classCount (dirPart5 d) = 4 := by
   revert d
   unfold dirPart5 dirPart4 dirPartInf pack16 gf4MulVal classCount values
   decide
 
-private theorem dirPart5_meetDiscrete (a b : Fin 5) (h : a ≠ b) :
+theorem dirPart5_meetDiscrete (a b : Fin 5) (h : a ≠ b) :
     MeetDiscrete (dirPart5 a) (dirPart5 b) := by
   revert a b
   unfold MeetDiscrete Refines meet normalizeNat dirPart5 dirPart4 dirPartInf

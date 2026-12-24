@@ -10,3 +10,4 @@ import NecessaryOrganization.Linear
 import NecessaryOrganization.Rule150
 import NecessaryOrganization.Layout
 import NecessaryOrganization.Certificate
+import NecessaryOrganization.JointEncoding

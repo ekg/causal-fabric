@@ -8,6 +8,9 @@ grouped into a single sequential process because each invokes ``lake`` in
 The Round-16 test files are likewise grouped sequentially because several
 lanes invoke ``run_all`` and rewrite committed ``data/results.json`` files
 while the adversarial audit lanes hash those files for provenance.
+Round-17 producer tests run in parallel first (each writes only its own lane);
+round-17 audit tests then run sequentially after all producers finish so that
+their committed-file hash/provenance reads are race-free.
 
 Usage:
     python3 tools/run_tests_parallel.py [--jobs N] [test-file ...]
@@ -101,37 +104,64 @@ def main(argv: list[str] | None = None) -> int:
     lean_files = [f for f in files if Path(f).name.endswith("_lean.py")]
     round16_files = [f for f in files if Path(f).name.startswith("test_round16_") and not Path(f).name.endswith("_lean.py")]
     round17_files = [f for f in files if Path(f).name.startswith("test_round17_") and not Path(f).name.endswith("_lean.py")]
-    grouped = set(lean_files) | set(round16_files) | set(round17_files)
-    other_files = [f for f in files if f not in grouped]
+
+    def _is_round17_audit(f: str) -> bool:
+        stem = Path(f).stem[len("test_round17_"):]
+        parts = stem.split("_")
+        return any(part.startswith("audit") or part in ("adv", "adv2") for part in parts)
+
+    round17_audit_files = [f for f in round17_files if _is_round17_audit(f)]
+    round17_prod_files = [f for f in round17_files if not _is_round17_audit(f)]
+    grouped = set(lean_files) | set(round16_files)
+    other_files = [f for f in files if f not in grouped and f not in round17_files]
 
     work: list[list[str]] = []
     if lean_files:
         work.append(lean_files)
     if round16_files:
         work.append(round16_files)
-    if round17_files:
-        work.append(round17_files)
+    work.extend([f] for f in round17_prod_files)
     work.extend([f] for f in other_files)
 
     t0 = time.time()
     results: list[dict[str, object]] = []
-    with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, min(jobs, len(work)))) as pool:
-        futs = {pool.submit(_run, group, timeout): group for group in work}
-        for fut in concurrent.futures.as_completed(futs):
-            res = fut.result()
-            results.append(res)
-            passed, failed, errors = res["counts"]
-            label = res["files"][0] if len(res["files"]) == 1 else f"{len(res['files'])} grouped test files"
-            if res["rc"] == 0:
-                print(
-                    f"ok   {label} ({passed} passed, {res['secs']:.1f}s)",
-                    flush=True,
-                )
-            else:
-                print(
-                    f"FAIL {label} (rc={res['rc']}, {passed} passed, {failed} failed, {errors} errors, {res['secs']:.1f}s)",
-                    flush=True,
-                )
+
+    def _run_stage(stage_work: list[list[str]]) -> None:
+        if not stage_work:
+            return
+        with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, min(jobs, len(stage_work)))) as pool:
+            futs = {pool.submit(_run, group, timeout): group for group in stage_work}
+            for fut in concurrent.futures.as_completed(futs):
+                res = fut.result()
+                results.append(res)
+                passed, failed, errors = res["counts"]
+                label = res["files"][0] if len(res["files"]) == 1 else f"{len(res['files'])} grouped test files"
+                if res["rc"] == 0:
+                    print(
+                        f"ok   {label} ({passed} passed, {res['secs']:.1f}s)",
+                        flush=True,
+                    )
+                else:
+                    print(
+                        f"FAIL {label} (rc={res['rc']}, {passed} passed, {failed} failed, {errors} errors, {res['secs']:.1f}s)",
+                        flush=True,
+                    )
+
+    _run_stage(work)
+    # Round-17 audit files run after all producer files finish. Level-1 audits
+    # are independent of one another; audit2/wave3_audit depend on level-1
+    # audit lanes, and spec_adv runs after audit2.
+    def _audit_name(f: str) -> str:
+        return Path(f).stem[len("test_round17_"):]
+
+    late2 = {"audit2", "wave3_audit"}
+    late3 = {"spec_adv"}
+    stage1_audits = [f for f in round17_audit_files if _audit_name(f) not in late2 | late3]
+    stage2_audits = [f for f in round17_audit_files if _audit_name(f) in late2]
+    stage3_audits = [f for f in round17_audit_files if _audit_name(f) in late3]
+    _run_stage([[f] for f in stage1_audits])
+    _run_stage([[f] for f in stage2_audits])
+    _run_stage([[f] for f in stage3_audits])
 
     failures = [r for r in results if r["rc"] != 0]
     total_passed = sum(r["counts"][0] for r in results)

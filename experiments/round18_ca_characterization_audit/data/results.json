@@ -1,0 +1,2018 @@
+{
+  "algebraic_audit": {
+    "all_ok": true,
+    "anti_automorphism": {
+      "failures": 0,
+      "pairs": 1120
+    },
+    "dual_code_ok": 224,
+    "graph_code_recovery_ok": 224,
+    "labeled_cut_rank_rows": [
+      {
+        "all_singleton": true,
+        "labeled_r_classes": 3,
+        "n": 3,
+        "units": 3
+      },
+      {
+        "all_singleton": true,
+        "labeled_r_classes": 8,
+        "n": 4,
+        "units": 8
+      },
+      {
+        "all_singleton": true,
+        "labeled_r_classes": 15,
+        "n": 5,
+        "units": 15
+      }
+    ],
+    "labeled_lambda_classes_n5": {
+      "all_singleton": false,
+      "classes": 10,
+      "units": 15
+    },
+    "slice_multiset_classes_size_gt_one": [
+      [
+        [
+          1,
+          2,
+          4,
+          8,
+          16
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      [
+        [
+          7,
+          11,
+          13,
+          14,
+          19,
+          21,
+          22,
+          25,
+          26,
+          28
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    ],
+    "symmetric_tau_equals_inverse": 34,
+    "symmetric_units": 34,
+    "tau_involution_ok": 224,
+    "units": 224,
+    "weight_counterexample": [
+      {
+        "Lambda": 1,
+        "Omega_circ": 15,
+        "R_circ": 1,
+        "R_tw": 1,
+        "is_unit": true,
+        "mask": 19,
+        "rho": 1,
+        "weight": 3
+      },
+      {
+        "Lambda": 1,
+        "Omega_circ": 25,
+        "R_circ": 2,
+        "R_tw": 1,
+        "is_unit": true,
+        "mask": 7,
+        "rho": 2,
+        "weight": 3
+      }
+    ],
+    "weight_counterexample_ok": true,
+    "weight_not_preserved": true,
+    "weight_rows": [
+      {
+        "n": 5,
+        "tau_P_eq_Q": true,
+        "weight_P": 3,
+        "weight_Q": 3,
+        "weight_preserved": true
+      },
+      {
+        "n": 7,
+        "tau_P_eq_Q": true,
+        "weight_P": 3,
+        "weight_Q": 5,
+        "weight_preserved": false
+      },
+      {
+        "n": 8,
+        "tau_P_eq_Q": true,
+        "weight_P": 3,
+        "weight_Q": 5,
+        "weight_preserved": false
+      },
+      {
+        "n": 10,
+        "tau_P_eq_Q": true,
+        "weight_P": 3,
+        "weight_Q": 7,
+        "weight_preserved": false
+      }
+    ]
+  },
+  "audit_target": "experiments/round18_ca_characterization",
+  "base_commit": "7c1bb3b-audit",
+  "check_count": 12,
+  "checks": [
+    {
+      "detail": "__init__.py float=0 bad=0 sib=0; core.py float=0 bad=0 sib=0; sections.py float=0 bad=0 sib=0; run_all.py float=0 bad=0 sib=0",
+      "id": "C01",
+      "name": "audit conventions, caps and own-module AST discipline",
+      "passed": true
+    },
+    {
+      "detail": "10 cyclic rows, 224 units order census, linear 87296 pairs, nonlinear 6144 pairs, edge cases n=2/4/5/3|n",
+      "id": "C02",
+      "name": "independent recomputation of cost-determination certificates and edge cases",
+      "passed": true
+    },
+    {
+      "detail": "cut rows [(5, 1022, 0), (7, 16382, 0), (8, 65534, 0), (11, 1815, 0)]; PT rows [(5, 1022, 0), (7, 18, 0)]; gram rows 8",
+      "id": "C03",
+      "name": "matched-spectrum separation: exhaustive lambda, exact PT ranks, flat Gram spectrum",
+      "passed": true
+    },
+    {
+      "detail": "distribution {'1': 4, '2': 12, '3': 96, '4': 144}; reduced-hull {'1': 8, '2': 20, '3': 88, '4': 140}; pairs [(1, 6, [3, 4], [3, 4]), (3, 60, [3, 4], [2, 2])]; families W<=6",
+      "id": "C04",
+      "name": "Myhill-Nerode census, counterexample pairs, all-width families",
+      "passed": true
+    },
+    {
+      "detail": "224 units: tau involution 224, dual code 224, recovery 224; labeled r_C classes [(3, 3, 3), (4, 8, 8), (5, 15, 15)]",
+      "id": "C05",
+      "name": "algebraic characterization: tau algebra, dual code, weight and slice counterexamples, labeled cut-rank classes",
+      "passed": true
+    },
+    {
+      "detail": "Aut sizes {'4,4': 96, '4,5': 8, '5,5': 480, '4,7': 12}; 8 Aut rows; 75 volume triples; 6 axis rows",
+      "id": "C06",
+      "name": "d-dimensional block: Aut sizes, Vol_aut=|supp|, layer-volume inequality, axis split",
+      "passed": true
+    },
+    {
+      "detail": "root columns ok True; R18CACH rows 9; manifest hash mismatches []; results hash ok True; counts ok True",
+      "id": "C07",
+      "name": "integration: root claims.tsv schema/status/owner, manifest hashes, results consistency, manuscript wording",
+      "passed": true
+    },
+    {
+      "detail": "counts {'confirmed': 15, 'refuted': 2, 'qualified': 4, 'open': 1}",
+      "id": "C08",
+      "name": "verdict ledger covers confirmed/qualified/refuted/open and preserves refuted findings",
+      "passed": true
+    },
+    {
+      "detail": "7 discrepancies, severities {'minor': 2, 'moderate': 1, 'info': 4}",
+      "id": "C09",
+      "name": "discrepancy register well formed with severity and remediation",
+      "passed": true
+    },
+    {
+      "detail": "recursive no-float walk over all audit sections",
+      "id": "C10",
+      "name": "no floats in results and no sibling import anywhere in the lane",
+      "passed": true
+    },
+    {
+      "detail": "source hash mismatches: []",
+      "id": "C11",
+      "name": "audited lane untouched: source hashes match its committed manifest and no audit module imports it",
+      "passed": true
+    },
+    {
+      "detail": "audited results.json sha256 matches its manifest; audit manifest is written canonically below",
+      "id": "C12",
+      "name": "reproducible canonical JSON results and manifest",
+      "passed": true
+    }
+  ],
+  "conventions": {
+    "arithmetic": "own int bit masks, GF(2) elimination, exact Fraction",
+    "audit_target": "experiments/round18_ca_characterization",
+    "caps": {
+      "aut_tori": [
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          4,
+          7
+        ]
+      ],
+      "cut_rank_exhaustive_n": [
+        5,
+        7,
+        8
+      ],
+      "cut_rank_structured_n": 11,
+      "cyclic_family_n": [
+        4,
+        5,
+        7,
+        8,
+        10,
+        11,
+        13,
+        16,
+        32,
+        64
+      ],
+      "edge_n": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        12,
+        15
+      ],
+      "family_width_max": 6,
+      "gram_spectrum_cuts": [
+        [
+          5,
+          "01111"
+        ],
+        [
+          5,
+          "1111000000"
+        ],
+        [
+          7,
+          "1111111"
+        ],
+        [
+          7,
+          "1111000000000000"
+        ]
+      ],
+      "left_permutive_width_max": 2,
+      "linear_composition_n_max": 8,
+      "nonlinear_composition_n": [
+        5,
+        6,
+        7
+      ],
+      "nonlinear_first_rule_stride": 32,
+      "note": "bounded scans certify only these finite caps; all-n statements belong to the audited lane's analytic proofs and are only checked structurally here",
+      "pt_rank_exhaustive_n": 5,
+      "pt_rank_sample_n": 7,
+      "rule_enum_window": [
+        0,
+        2
+      ],
+      "units_n_range": [
+        4,
+        8
+      ]
+    },
+    "inversion": "own GF(2) Gaussian elimination on the circulant matrix (independent of the audited lane's extended Euclid)",
+    "manuscript": "manuscript_cellular_spacetime.md",
+    "no_floats_no_rng_no_clock_no_third_party": true,
+    "ring": "R_n = GF(2)[S]/(S^n+1); mask bit e = coeff of S^e",
+    "sibling_policy": "audited lane read as committed text/JSON/TSV only; never imported, never edited",
+    "verdict_labels": [
+      "confirmed",
+      "qualified",
+      "refuted",
+      "open"
+    ]
+  },
+  "cost_audit": {
+    "all_ok": true,
+    "cyclic_row_count": 10,
+    "cyclic_rows": [
+      {
+        "A_min": [
+          1,
+          1
+        ],
+        "Omega_circ": [
+          12,
+          12
+        ],
+        "P": 11,
+        "P_eq_Q": true,
+        "P_strictly_cheaper": false,
+        "P_times_Q_is_one": true,
+        "Q": 11,
+        "R_circ": [
+          1,
+          1
+        ],
+        "R_tw": [
+          1,
+          1
+        ],
+        "cap_R0_1": {
+          "D": [
+            1,
+            1
+          ],
+          "Omega": [
+            12,
+            12
+          ],
+          "V": [
+            4,
+            4
+          ]
+        },
+        "in_same_decimation_orbit": true,
+        "k": 1,
+        "n": 4,
+        "ok": true,
+        "q_circ": [
+          4,
+          4
+        ],
+        "q_min_fixed": [
+          4,
+          4
+        ],
+        "rho_fixed_layout": [
+          1,
+          1
+        ],
+        "weight_Q": 3,
+        "weight_Q_expected_2k_plus_1": 3
+      },
+      {
+        "A_min": [
+          1,
+          1
+        ],
+        "Omega_circ": [
+          15,
+          15
+        ],
+        "P": 19,
+        "P_eq_Q": false,
+        "P_strictly_cheaper": false,
+        "P_times_Q_is_one": true,
+        "Q": 13,
+        "R_circ": [
+          1,
+          1
+        ],
+        "R_tw": [
+          1,
+          1
+        ],
+        "cap_R0_1": {
+          "D": [
+            1,
+            1
+          ],
+          "Omega": [
+            15,
+            15
+          ],
+          "V": [
+            5,
+            5
+          ]
+        },
+        "in_same_decimation_orbit": true,
+        "k": 1,
+        "n": 5,
+        "ok": true,
+        "q_circ": [
+          4,
+          4
+        ],
+        "q_min_fixed": [
+          4,
+          16
+        ],
+        "rho_fixed_layout": [
+          1,
+          2
+        ],
+        "weight_Q": 3,
+        "weight_Q_expected_2k_plus_1": 3
+      },
+      {
+        "A_min": [
+          1,
+          2
+        ],
+        "Omega_circ": [
+          21,
+          35
+        ],
+        "P": 67,
+        "P_eq_Q": false,
+        "P_strictly_cheaper": true,
+        "P_times_Q_is_one": true,
+        "Q": 91,
+        "R_circ": [
+          1,
+          2
+        ],
+        "R_tw": [
+          1,
+          2
+        ],
+        "cap_R0_1": {
+          "D": [
+            1,
+            2
+          ],
+          "Omega": [
+            21,
+            42
+          ],
+          "V": [
+            7,
+            14
+          ]
+        },
+        "in_same_decimation_orbit": false,
+        "k": 2,
+        "n": 7,
+        "ok": true,
+        "q_circ": [
+          4,
+          16
+        ],
+        "q_min_fixed": [
+          4,
+          64
+        ],
+        "rho_fixed_layout": [
+          1,
+          3
+        ],
+        "weight_Q": 5,
+        "weight_Q_expected_2k_plus_1": 5
+      },
+      {
+        "A_min": [
+          1,
+          2
+        ],
+        "Omega_circ": [
+          24,
+          40
+        ],
+        "P": 131,
+        "P_eq_Q": false,
+        "P_strictly_cheaper": true,
+        "P_times_Q_is_one": true,
+        "Q": 109,
+        "R_circ": [
+          1,
+          2
+        ],
+        "R_tw": [
+          1,
+          2
+        ],
+        "cap_R0_1": {
+          "D": [
+            1,
+            2
+          ],
+          "Omega": [
+            24,
+            48
+          ],
+          "V": [
+            8,
+            16
+          ]
+        },
+        "in_same_decimation_orbit": false,
+        "k": 2,
+        "n": 8,
+        "ok": true,
+        "q_circ": [
+          4,
+          16
+        ],
+        "q_min_fixed": [
+          4,
+          64
+        ],
+        "rho_fixed_layout": [
+          1,
+          3
+        ],
+        "weight_Q": 5,
+        "weight_Q_expected_2k_plus_1": 5
+      },
+      {
+        "A_min": [
+          1,
+          3
+        ],
+        "Omega_circ": [
+          30,
+          70
+        ],
+        "P": 515,
+        "P_eq_Q": false,
+        "P_strictly_cheaper": true,
+        "P_times_Q_is_one": true,
+        "Q": 731,
+        "R_circ": [
+          1,
+          3
+        ],
+        "R_tw": [
+          1,
+          3
+        ],
+        "cap_R0_1": {
+          "D": [
+            1,
+            3
+          ],
+          "Omega": [
+            30,
+            90
+          ],
+          "V": [
+            10,
+            30
+          ]
+        },
+        "in_same_decimation_orbit": false,
+        "k": 3,
+        "n": 10,
+        "ok": true,
+        "q_circ": [
+          4,
+          64
+        ],
+        "q_min_fixed": [
+          4,
+          256
+        ],
+        "rho_fixed_layout": [
+          1,
+          4
+        ],
+        "weight_Q": 7,
+        "weight_Q_expected_2k_plus_1": 7
+      },
+      {
+        "A_min": [
+          1,
+          3
+        ],
+        "Omega_circ": [
+          33,
+          77
+        ],
+        "P": 1027,
+        "P_eq_Q": false,
+        "P_strictly_cheaper": true,
+        "P_times_Q_is_one": true,
+        "Q": 877,
+        "R_circ": [
+          1,
+          3
+        ],
+        "R_tw": [
+          1,
+          3
+        ],
+        "cap_R0_1": {
+          "D": [
+            1,
+            3
+          ],
+          "Omega": [
+            33,
+            99
+          ],
+          "V": [
+            11,
+            33
+          ]
+        },
+        "in_same_decimation_orbit": false,
+        "k": 3,
+        "n": 11,
+        "ok": true,
+        "q_circ": [
+          4,
+          64
+        ],
+        "q_min_fixed": [
+          4,
+          1024
+        ],
+        "rho_fixed_layout": [
+          1,
+          5
+        ],
+        "weight_Q": 7,
+        "weight_Q_expected_2k_plus_1": 7
+      },
+      {
+        "A_min": [
+          1,
+          4
+        ],
+        "Omega_circ": [
+          39,
+          117
+        ],
+        "P": 4099,
+        "P_eq_Q": false,
+        "P_strictly_cheaper": true,
+        "P_times_Q_is_one": true,
+        "Q": 5851,
+        "R_circ": [
+          1,
+          4
+        ],
+        "R_tw": [
+          1,
+          4
+        ],
+        "cap_R0_1": {
+          "D": [
+            1,
+            4
+          ],
+          "Omega": [
+            39,
+            156
+          ],
+          "V": [
+            13,
+            52
+          ]
+        },
+        "in_same_decimation_orbit": false,
+        "k": 4,
+        "n": 13,
+        "ok": true,
+        "q_circ": [
+          4,
+          256
+        ],
+        "q_min_fixed": [
+          4,
+          4096
+        ],
+        "rho_fixed_layout": [
+          1,
+          6
+        ],
+        "weight_Q": 9,
+        "weight_Q_expected_2k_plus_1": 9
+      },
+      {
+        "A_min": [
+          1,
+          5
+        ],
+        "Omega_circ": [
+          48,
+          176
+        ],
+        "P": 32771,
+        "P_eq_Q": false,
+        "P_strictly_cheaper": true,
+        "P_times_Q_is_one": true,
+        "Q": 46811,
+        "R_circ": [
+          1,
+          5
+        ],
+        "R_tw": [
+          1,
+          5
+        ],
+        "cap_R0_1": {
+          "D": [
+            1,
+            5
+          ],
+          "Omega": [
+            48,
+            240
+          ],
+          "V": [
+            16,
+            80
+          ]
+        },
+        "in_same_decimation_orbit": false,
+        "k": 5,
+        "n": 16,
+        "ok": true,
+        "q_circ": [
+          4,
+          1024
+        ],
+        "q_min_fixed": [
+          4,
+          16384
+        ],
+        "rho_fixed_layout": [
+          1,
+          7
+        ],
+        "weight_Q": 11,
+        "weight_Q_expected_2k_plus_1": 11
+      },
+      {
+        "A_min": [
+          1,
+          10
+        ],
+        "Omega_circ": [
+          96,
+          672
+        ],
+        "P": 2147483651,
+        "P_eq_Q": false,
+        "P_strictly_cheaper": true,
+        "P_times_Q_is_one": true,
+        "Q": 1840700269,
+        "R_circ": [
+          1,
+          10
+        ],
+        "R_tw": [
+          1,
+          10
+        ],
+        "cap_R0_1": {
+          "D": [
+            1,
+            10
+          ],
+          "Omega": [
+            96,
+            960
+          ],
+          "V": [
+            32,
+            320
+          ]
+        },
+        "in_same_decimation_orbit": false,
+        "k": 10,
+        "n": 32,
+        "ok": true,
+        "q_circ": [
+          4,
+          1048576
+        ],
+        "q_min_fixed": [
+          4,
+          1073741824
+        ],
+        "rho_fixed_layout": [
+          1,
+          15
+        ],
+        "weight_Q": 21,
+        "weight_Q_expected_2k_plus_1": 21
+      },
+      {
+        "A_min": [
+          1,
+          21
+        ],
+        "Omega_circ": [
+          192,
+          2752
+        ],
+        "P": 9223372036854775811,
+        "P_eq_Q": false,
+        "P_strictly_cheaper": true,
+        "P_times_Q_is_one": true,
+        "Q": 13176245766935394011,
+        "R_circ": [
+          1,
+          21
+        ],
+        "R_tw": [
+          1,
+          21
+        ],
+        "cap_R0_1": {
+          "D": [
+            1,
+            21
+          ],
+          "Omega": [
+            192,
+            4032
+          ],
+          "V": [
+            64,
+            1344
+          ]
+        },
+        "in_same_decimation_orbit": false,
+        "k": 21,
+        "n": 64,
+        "ok": true,
+        "q_circ": [
+          4,
+          4398046511104
+        ],
+        "q_min_fixed": [
+          4,
+          4611686018427387904
+        ],
+        "rho_fixed_layout": [
+          1,
+          31
+        ],
+        "weight_Q": 43,
+        "weight_Q_expected_2k_plus_1": 43
+      }
+    ],
+    "cyclic_rows_ok": true,
+    "edges": [
+      {
+        "P": 7,
+        "P_is_unit": false,
+        "case": "3|n",
+        "n": 3
+      },
+      {
+        "P": 35,
+        "P_is_unit": false,
+        "case": "3|n",
+        "n": 6
+      },
+      {
+        "P": 259,
+        "P_is_unit": false,
+        "case": "3|n",
+        "n": 9
+      },
+      {
+        "P": 2051,
+        "P_is_unit": false,
+        "case": "3|n",
+        "n": 12
+      },
+      {
+        "P": 16387,
+        "P_is_unit": false,
+        "case": "3|n",
+        "n": 15
+      },
+      {
+        "P_naive_bitwise_or": 3,
+        "P_ring_sum": 1,
+        "case": "n=2 identity edge",
+        "identity_costs": {
+          "A": 0,
+          "Omega": 0,
+          "R_circ": 0,
+          "R_tw": 0,
+          "V": 0,
+          "dep": 0,
+          "q_min": 1
+        },
+        "n": 2,
+        "naive_is_unit": false,
+        "ring_sum_is_identity": true
+      },
+      {
+        "P": 11,
+        "P_eq_Q": true,
+        "Q": 11,
+        "case": "self-inverse edge",
+        "n": 4
+      },
+      {
+        "P": 19,
+        "Q": 13,
+        "Q_in_decimation_orbit_of_P": true,
+        "R_circ": [
+          1,
+          1
+        ],
+        "case": "degenerate (1,1) tie",
+        "n": 5,
+        "q_circ": [
+          4,
+          4
+        ],
+        "q_min_fixed": [
+          4,
+          16
+        ]
+      }
+    ],
+    "edges_ok": true,
+    "linear_subadditivity": {
+      "all_ok": true,
+      "pairs": 87296,
+      "violations": 0
+    },
+    "nonlinear_subadditivity": {
+      "all_ok": true,
+      "pairs": 6144,
+      "violations": 0
+    },
+    "order_census": {
+      "all_ok": true,
+      "unit_count": 224,
+      "violations": 0
+    }
+  },
+  "dd_audit": {
+    "all_ok": true,
+    "aut_ok": true,
+    "aut_rows": [
+      {
+        "V_cone_fixed_layout": 9,
+        "Vol_aut": 9,
+        "attains_weight": true,
+        "aut_size": 96,
+        "ok": true,
+        "side": "P_pair",
+        "torus": [
+          4,
+          4
+        ],
+        "weight": 9
+      },
+      {
+        "V_cone_fixed_layout": 9,
+        "Vol_aut": 9,
+        "attains_weight": true,
+        "aut_size": 96,
+        "ok": true,
+        "side": "Q_pair",
+        "torus": [
+          4,
+          4
+        ],
+        "weight": 9
+      },
+      {
+        "V_cone_fixed_layout": 9,
+        "Vol_aut": 9,
+        "attains_weight": true,
+        "aut_size": 8,
+        "ok": true,
+        "side": "P_pair",
+        "torus": [
+          4,
+          5
+        ],
+        "weight": 9
+      },
+      {
+        "V_cone_fixed_layout": 15,
+        "Vol_aut": 9,
+        "attains_weight": true,
+        "aut_size": 8,
+        "ok": true,
+        "side": "Q_pair",
+        "torus": [
+          4,
+          5
+        ],
+        "weight": 9
+      },
+      {
+        "V_cone_fixed_layout": 9,
+        "Vol_aut": 9,
+        "attains_weight": true,
+        "aut_size": 480,
+        "ok": true,
+        "side": "P_pair",
+        "torus": [
+          5,
+          5
+        ],
+        "weight": 9
+      },
+      {
+        "V_cone_fixed_layout": 15,
+        "Vol_aut": 9,
+        "attains_weight": true,
+        "aut_size": 480,
+        "ok": true,
+        "side": "Q_pair",
+        "torus": [
+          5,
+          5
+        ],
+        "weight": 9
+      },
+      {
+        "V_cone_fixed_layout": 9,
+        "Vol_aut": 9,
+        "attains_weight": true,
+        "aut_size": 12,
+        "ok": true,
+        "side": "P_pair",
+        "torus": [
+          4,
+          7
+        ],
+        "weight": 9
+      },
+      {
+        "V_cone_fixed_layout": 21,
+        "Vol_aut": 15,
+        "attains_weight": true,
+        "aut_size": 12,
+        "ok": true,
+        "side": "Q_pair",
+        "torus": [
+          4,
+          7
+        ],
+        "weight": 15
+      }
+    ],
+    "aut_sizes": {
+      "4,4": 96,
+      "4,5": 8,
+      "4,7": 12,
+      "5,5": 480
+    },
+    "axis_split_ok": true,
+    "axis_split_rows": [
+      {
+        "axis_layers": 216,
+        "one_box_layer": 324,
+        "rhos": [
+          1,
+          1
+        ],
+        "strictly_cheaper": true
+      },
+      {
+        "axis_layers": 288,
+        "one_box_layer": 540,
+        "rhos": [
+          1,
+          2
+        ],
+        "strictly_cheaper": true
+      },
+      {
+        "axis_layers": 360,
+        "one_box_layer": 900,
+        "rhos": [
+          2,
+          2
+        ],
+        "strictly_cheaper": true
+      },
+      {
+        "axis_layers": 324,
+        "one_box_layer": 972,
+        "rhos": [
+          1,
+          1,
+          1
+        ],
+        "strictly_cheaper": true
+      },
+      {
+        "axis_layers": 288,
+        "one_box_layer": 540,
+        "rhos": [
+          2,
+          1
+        ],
+        "strictly_cheaper": true
+      },
+      {
+        "axis_layers": 360,
+        "one_box_layer": 756,
+        "rhos": [
+          3,
+          1
+        ],
+        "strictly_cheaper": true
+      }
+    ],
+    "volume_inequality": {
+      "all_ok": true,
+      "checks": 75,
+      "violations": 0
+    }
+  },
+  "discipline_scan": [
+    {
+      "file": "__init__.py",
+      "float_literals": 0,
+      "forbidden_imports": [],
+      "ok": true,
+      "sibling_imports": []
+    },
+    {
+      "file": "core.py",
+      "float_literals": 0,
+      "forbidden_imports": [],
+      "ok": true,
+      "sibling_imports": []
+    },
+    {
+      "file": "sections.py",
+      "float_literals": 0,
+      "forbidden_imports": [],
+      "ok": true,
+      "sibling_imports": []
+    },
+    {
+      "file": "run_all.py",
+      "float_literals": 0,
+      "forbidden_imports": [],
+      "ok": true,
+      "sibling_imports": []
+    }
+  ],
+  "failed_checks": [],
+  "integration": {
+    "all_ok": true,
+    "claim_text_counts_consistent": {
+      "aut_rows_8": true,
+      "bool_comp_16": true,
+      "cone_masks_25": true,
+      "cyclic_rows_10": true,
+      "dd_rows_20": true,
+      "ledger_8_6_5": true,
+      "orbit_checks_788": true,
+      "order_units_224": true,
+      "pt_rows_8": true,
+      "range_capped_21": true,
+      "recovery_rows_224": true,
+      "sep_rows_9": true
+    },
+    "counts_ok": true,
+    "ledger_counts": {
+      "laws": 8,
+      "obstructions": 6,
+      "open": 5
+    },
+    "ledger_ids": {
+      "laws": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5",
+        "D6",
+        "D7",
+        "D8"
+      ],
+      "obstructions": [
+        "O1",
+        "O2",
+        "O3",
+        "O4",
+        "O5",
+        "O6"
+      ],
+      "open": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4",
+        "Q5"
+      ]
+    },
+    "manifest": {
+      "check_count": 12,
+      "checks_all_pass": true,
+      "no_float_results": true,
+      "ok": true,
+      "results_bytes_ok": true,
+      "results_hash_ok": true,
+      "source_hash_mismatches": [],
+      "stray_files": []
+    },
+    "manuscript_flags": {
+      "claim_for_every_n_ge_5": true,
+      "floor_n_minus_1_over_2_present": true,
+      "floor_n_minus_1_over_3_present": true,
+      "n5_tie_mentioned_near_thm71": false,
+      "r18cach_cited": false,
+      "rules_1_127_128_254_vs_45": true,
+      "thm71_block": "Theorem 7.1 (boundary-spectrum no-go; `round18_ca_spacetime` R18CA-07,\n`round18_ca_nonlinear` R18CAN-03).** In the declared deterministic layered\nmodels, for every `n>=5` with `3` not dividing `n`, the distinct tensors\n`T_{P_n}` and `T_{Q_n}` satisfy:\n\n- `B(T_{P_n})=B(T_{Q_n})` on all `2^{2n}-2` labeled cuts (and the same holds\n  for the generalized odd-ball family `B_h` and `d`-dimensional product\n  pairs);\n- the two boundary tensors are product-local-unitary equivalent by\n  `H^{\u22972n}` (Proposition 3.3);\n- yet their fixed-layout intrinsic one-layer radii are `1` versus\n  `floor((n-1)/2)` (difference unbounded), their fixed-layout communication\n  volumes are `3n` versus `n(2floor((n-1)/2)+1)` (ratio `Theta(n)`), their\n  range-capped nearest-neighbor depths are `1` versus\n  `ceil(floor((n-1)/2)/R0)`, and their streaming memories are `4` versus\n  `2^{2floor((n-1)/2)}` (exponential ratio).\n\nConsequently **no function `F(T)=f(B(T))` of the complete labeled boundary\nspectrum can determine any of these causal costs**, and no function constant\non the local-unitary orbit can determine them. Flattening entropies,\npartial-transpose ranks and cut-determined prices are likewise blind on the\npai"
+    },
+    "root_claims": {
+      "columns": [
+        "id",
+        "claim",
+        "status",
+        "evidence",
+        "source",
+        "assumptions",
+        "strongest_objection",
+        "owner",
+        "round"
+      ],
+      "columns_ok": true,
+      "empty_fields": [],
+      "ids_ok": true,
+      "lane_to_root_status": [
+        {
+          "id": "R18CACH-01",
+          "lane": "proved",
+          "root": "proved"
+        },
+        {
+          "id": "R18CACH-02",
+          "lane": "proved",
+          "root": "proved"
+        },
+        {
+          "id": "R18CACH-03",
+          "lane": "proved",
+          "root": "proved"
+        },
+        {
+          "id": "R18CACH-04",
+          "lane": "proved",
+          "root": "proved"
+        },
+        {
+          "id": "R18CACH-05",
+          "lane": "proved",
+          "root": "proved"
+        },
+        {
+          "id": "R18CACH-06",
+          "lane": "open",
+          "root": "conjectural"
+        },
+        {
+          "id": "R18CACH-07",
+          "lane": "proved",
+          "root": "proved"
+        },
+        {
+          "id": "R18CACH-08",
+          "lane": "refuted",
+          "root": "refuted"
+        },
+        {
+          "id": "R18CACH-09",
+          "lane": "independently reproduced",
+          "root": "independently reproduced"
+        }
+      ],
+      "non_canonical_lane_statuses": [
+        "R18CACH-06"
+      ],
+      "ok": true,
+      "owner_ok": true,
+      "prefix_ok": true,
+      "r18cach_rows": 9,
+      "round_ok": true,
+      "rows_malformed": [],
+      "statuses_canonical": true
+    }
+  },
+  "lane": "round18_ca_characterization_audit",
+  "owner": "round18-ca-characterization-audit",
+  "prefix": "R18CAAU-",
+  "round": 18,
+  "separation_audit": {
+    "all_ok": true,
+    "cut_rank_ok": true,
+    "cut_rank_rows": [
+      {
+        "lambda_mismatches": 0,
+        "mode": "exhaustive",
+        "n": 5,
+        "ok": true,
+        "subsets": 1022
+      },
+      {
+        "lambda_mismatches": 0,
+        "mode": "exhaustive",
+        "n": 7,
+        "ok": true,
+        "subsets": 16382
+      },
+      {
+        "lambda_mismatches": 0,
+        "mode": "exhaustive",
+        "n": 8,
+        "ok": true,
+        "subsets": 65534
+      },
+      {
+        "lambda_mismatches": 0,
+        "mode": "structured (size<=3 subsets + windows)",
+        "n": 11,
+        "ok": true,
+        "subsets": 1815
+      }
+    ],
+    "gram_ok": true,
+    "gram_rows": [
+      {
+        "flat_ok": true,
+        "lambda": 4,
+        "n": 5,
+        "ok": true,
+        "rank": 16,
+        "rank_expected": 16,
+        "side": "P",
+        "subset": "01111",
+        "trace_is_one": true
+      },
+      {
+        "flat_ok": true,
+        "lambda": 4,
+        "n": 5,
+        "ok": true,
+        "rank": 16,
+        "rank_expected": 16,
+        "side": "Q",
+        "subset": "01111",
+        "trace_is_one": true
+      },
+      {
+        "flat_ok": true,
+        "lambda": 4,
+        "n": 5,
+        "ok": true,
+        "rank": 16,
+        "rank_expected": 16,
+        "side": "P",
+        "subset": "1111000000",
+        "trace_is_one": true
+      },
+      {
+        "flat_ok": true,
+        "lambda": 4,
+        "n": 5,
+        "ok": true,
+        "rank": 16,
+        "rank_expected": 16,
+        "side": "Q",
+        "subset": "1111000000",
+        "trace_is_one": true
+      },
+      {
+        "flat_ok": true,
+        "lambda": 7,
+        "n": 7,
+        "ok": true,
+        "rank": 128,
+        "rank_expected": 128,
+        "side": "P",
+        "subset": "1111111",
+        "trace_is_one": true
+      },
+      {
+        "flat_ok": true,
+        "lambda": 7,
+        "n": 7,
+        "ok": true,
+        "rank": 128,
+        "rank_expected": 128,
+        "side": "Q",
+        "subset": "1111111",
+        "trace_is_one": true
+      },
+      {
+        "flat_ok": true,
+        "lambda": 2,
+        "n": 7,
+        "ok": true,
+        "rank": 4,
+        "rank_expected": 4,
+        "side": "P",
+        "subset": "1111000000000000",
+        "trace_is_one": true
+      },
+      {
+        "flat_ok": true,
+        "lambda": 2,
+        "n": 7,
+        "ok": true,
+        "rank": 4,
+        "rank_expected": 4,
+        "side": "Q",
+        "subset": "1111000000000000",
+        "trace_is_one": true
+      }
+    ],
+    "pt_rank_law": "rank(PT_B(|T><T|)) = 2^(2*lambda(A)) on every audited subset (n=5 exhaustive 1022/1022, n=7 sample)",
+    "pt_rank_ok": true,
+    "pt_rank_rows": [
+      {
+        "law_2_pow_2lambda_holds": true,
+        "mode": "exhaustive",
+        "n": 5,
+        "ok": true,
+        "rank_equals_2_pow_2lambda_violations": 0,
+        "rank_mismatches": 0,
+        "subsets": 1022
+      },
+      {
+        "mode": "sample (4 declared + 14 windows)",
+        "n": 7,
+        "ok": true,
+        "rank_equals_2_pow_2lambda_violations": 0,
+        "rank_mismatches": 0,
+        "subsets": 18
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "AUDIT_TARGET",
+      "ref": "experiments/round18_ca_characterization (R18CACH-01..09)",
+      "use": "read as committed text/JSON/TSV only; never imported"
+    },
+    {
+      "id": "CULIK1987",
+      "ref": "Karel Culik II, 'On Invertible Cellular Automata', Complex Systems 1(6) (1987) 1035-1044; https://www.complex-systems.com/abstracts/v01_i06_a01/ ; PDF https://wpmedia.wolfram.com/sites/13/2018/02/01-6-1.pdf",
+      "use": "provenance attestation only (own web_search response my1bgkzht2rvwy); context only, no theorem imported"
+    },
+    {
+      "id": "OWN_WEB_SEARCH",
+      "ref": "audit lane web_search response id my1bgkzht2rvwy",
+      "use": "bibliographic confirmation of the recorded Culik citation"
+    }
+  ],
+  "status": "audit-complete",
+  "transducer_audit": {
+    "all_ok": true,
+    "family_ok": true,
+    "family_rows": [
+      {
+        "W": 1,
+        "ok": true,
+        "q_and_shift": 2,
+        "q_or_shift": 2,
+        "threshold_rows": [
+          {
+            "formula": 2,
+            "ok": true,
+            "q_min": 2,
+            "theta": 1
+          },
+          {
+            "formula": 2,
+            "ok": true,
+            "q_min": 2,
+            "theta": 2
+          }
+        ]
+      },
+      {
+        "W": 2,
+        "ok": true,
+        "q_and_shift": 3,
+        "q_or_shift": 3,
+        "threshold_rows": [
+          {
+            "formula": 3,
+            "ok": true,
+            "q_min": 3,
+            "theta": 1
+          },
+          {
+            "formula": 4,
+            "ok": true,
+            "q_min": 4,
+            "theta": 2
+          },
+          {
+            "formula": 3,
+            "ok": true,
+            "q_min": 3,
+            "theta": 3
+          }
+        ]
+      },
+      {
+        "W": 3,
+        "ok": true,
+        "q_and_shift": 4,
+        "q_or_shift": 4,
+        "threshold_rows": [
+          {
+            "formula": 4,
+            "ok": true,
+            "q_min": 4,
+            "theta": 1
+          },
+          {
+            "formula": 7,
+            "ok": true,
+            "q_min": 7,
+            "theta": 2
+          },
+          {
+            "formula": 7,
+            "ok": true,
+            "q_min": 7,
+            "theta": 3
+          },
+          {
+            "formula": 4,
+            "ok": true,
+            "q_min": 4,
+            "theta": 4
+          }
+        ]
+      },
+      {
+        "W": 4,
+        "ok": true,
+        "q_and_shift": 5,
+        "q_or_shift": 5,
+        "threshold_rows": [
+          {
+            "formula": 5,
+            "ok": true,
+            "q_min": 5,
+            "theta": 1
+          },
+          {
+            "formula": 11,
+            "ok": true,
+            "q_min": 11,
+            "theta": 2
+          },
+          {
+            "formula": 14,
+            "ok": true,
+            "q_min": 14,
+            "theta": 3
+          },
+          {
+            "formula": 11,
+            "ok": true,
+            "q_min": 11,
+            "theta": 4
+          },
+          {
+            "formula": 5,
+            "ok": true,
+            "q_min": 5,
+            "theta": 5
+          }
+        ]
+      },
+      {
+        "W": 5,
+        "ok": true,
+        "q_and_shift": 6,
+        "q_or_shift": 6,
+        "threshold_rows": [
+          {
+            "formula": 6,
+            "ok": true,
+            "q_min": 6,
+            "theta": 1
+          },
+          {
+            "formula": 16,
+            "ok": true,
+            "q_min": 16,
+            "theta": 2
+          },
+          {
+            "formula": 25,
+            "ok": true,
+            "q_min": 25,
+            "theta": 3
+          },
+          {
+            "formula": 25,
+            "ok": true,
+            "q_min": 25,
+            "theta": 4
+          },
+          {
+            "formula": 16,
+            "ok": true,
+            "q_min": 16,
+            "theta": 5
+          },
+          {
+            "formula": 6,
+            "ok": true,
+            "q_min": 6,
+            "theta": 6
+          }
+        ]
+      },
+      {
+        "W": 6,
+        "ok": true,
+        "q_and_shift": 7,
+        "q_or_shift": 7,
+        "threshold_rows": [
+          {
+            "formula": 7,
+            "ok": true,
+            "q_min": 7,
+            "theta": 1
+          },
+          {
+            "formula": 22,
+            "ok": true,
+            "q_min": 22,
+            "theta": 2
+          },
+          {
+            "formula": 41,
+            "ok": true,
+            "q_min": 41,
+            "theta": 3
+          },
+          {
+            "formula": 50,
+            "ok": true,
+            "q_min": 50,
+            "theta": 4
+          },
+          {
+            "formula": 41,
+            "ok": true,
+            "q_min": 41,
+            "theta": 5
+          },
+          {
+            "formula": 22,
+            "ok": true,
+            "q_min": 22,
+            "theta": 6
+          },
+          {
+            "formula": 7,
+            "ok": true,
+            "q_min": 7,
+            "theta": 7
+          }
+        ]
+      }
+    ],
+    "left_permutive": {
+      "all_ok": true,
+      "failures": 0,
+      "rules": 20
+    },
+    "pairs": [
+      {
+        "dep_a": [
+          0,
+          1,
+          2
+        ],
+        "dep_b": [
+          0,
+          1,
+          2
+        ],
+        "hull_widths": [
+          2,
+          2
+        ],
+        "label": "NOR3 vs tt=6 (window [0,2], full dep)",
+        "nonlinear": [
+          true,
+          true
+        ],
+        "q_declared_window": [
+          3,
+          4
+        ],
+        "q_reduced_hull": [
+          3,
+          4
+        ],
+        "same_dep": true,
+        "tt_a": 1,
+        "tt_b": 6
+      },
+      {
+        "dep_a": [
+          0,
+          1
+        ],
+        "dep_b": [
+          0,
+          1
+        ],
+        "hull_widths": [
+          1,
+          1
+        ],
+        "label": "tt=3 vs tt=60 (dep hull [0,1])",
+        "nonlinear": [
+          true,
+          false
+        ],
+        "q_declared_window": [
+          3,
+          4
+        ],
+        "q_reduced_hull": [
+          2,
+          2
+        ],
+        "same_dep": true,
+        "tt_a": 3,
+        "tt_b": 60
+      }
+    ],
+    "profile_vs_mealy_failures": 0,
+    "q_min_one_rules": [
+      {
+        "dep": [],
+        "tt": 0
+      },
+      {
+        "dep": [
+          2
+        ],
+        "tt": 85
+      },
+      {
+        "dep": [
+          2
+        ],
+        "tt": 170
+      },
+      {
+        "dep": [],
+        "tt": 255
+      }
+    ],
+    "reduced_hull_distribution": {
+      "1": 8,
+      "2": 20,
+      "3": 88,
+      "4": 140
+    },
+    "window_012_distribution": {
+      "1": 4,
+      "2": 12,
+      "3": 96,
+      "4": 144
+    }
+  },
+  "verdict_ledger": {
+    "discrepancies": [
+      {
+        "finding": "The second counterexample pair (tt=3 vs tt=60, 'on dep [0,1]') is not a counterexample inside the declared reduced-rule model (window = dependency hull): at the hull window [0,1] both rules have q_min=2. The pair also contains a linear rule (tt=60 = x0 xor x1), so calling it a 'nonlinear counterexample pair' is wrong. The all-256 census likewise evaluates unreduced windows.",
+        "id": "D01",
+        "remediation": "Reword R18CACH-04 to keep only the NOR3 vs tt=6 pair as the reduced-model counterexample, and label the tt=3/tt=60 pair as a declared-window [0,2] pair with one linear member; add one sentence stating that the 256-rule distribution is the window-[0,2] census (the dependency-hull census is {1:8,2:20,3:88,4:140}).",
+        "severity": "minor",
+        "target": "experiments/round18_ca_characterization R18CACH-04 + notes.md sec.4",
+        "verdict_ids": [
+          "V08",
+          "V17"
+        ]
+      },
+      {
+        "finding": "rule150(2) returns mask 3 and inverse_q(2) returns None because the three shifts are combined with bitwise OR; the ring sum P_2 = 1 ^ S ^ S = 1 is the identity unit, which is what the lane's own O4 caveat states.",
+        "id": "D02",
+        "remediation": "Combine with XOR and/or guard n>=3 with a comment; no certificate depends on n=2, so re-running only updates notes/manifest hashes.",
+        "severity": "minor",
+        "target": "experiments/round18_ca_characterization sections.py rule150 / inverse_q",
+        "verdict_ids": [
+          "V20"
+        ]
+      },
+      {
+        "finding": "Two different intrinsic coordinates are both in circulation and neither text names its coordinate: the manuscript states fixed-layout rho(Q_n)=floor((n-1)/2) with separation 'for every n>=5', while R18CACH-03 states layout-minimized R_circ=R_tw=1 vs k=floor((n-1)/3) with strict separation only n>=7, and R18CACH-08(d) reports 'strict separation starts at n=5' as refuted. A reader comparing the two documents sees an apparent contradiction that does not exist.",
+        "id": "D03",
+        "remediation": "In Theorem 7.1 name the coordinate explicitly (fixed layout: rho, ell/2, signed span; layout minimized over U_n: R_circ, R_tw, q_circ), state the floor((n-1)/2) fixed-layout values and the floor((n-1)/3) orbit values side by side, record the n=5 orbit tie (Q_5 = tau(P_5) in the decimation orbit of P_5) and cite R18CACH-03.",
+        "severity": "moderate",
+        "target": "manuscript_cellular_spacetime.md Theorem 7.1 (sec.7.2) vs R18CACH-03/R18CACH-08(d)",
+        "verdict_ids": [
+          "V21"
+        ]
+      },
+      {
+        "finding": "The labeled-slice claims are correct for r_C(A) but would be false if read as the labeled lambda vector: at n=5 the labeled lambda vector has only 10 classes for 15 units.",
+        "id": "D04",
+        "remediation": "Keep the explicit r_C(A) notation everywhere the labeled-slice claim appears (already true in R18CACH-03); optionally add the 10/15 lambda figure as a boundary of the obstruction.",
+        "severity": "info",
+        "target": "experiments/round18_ca_characterization notes.md sec.5 / R18CACH-05 labeled-slice wording",
+        "verdict_ids": [
+          "V18"
+        ]
+      },
+      {
+        "finding": "PT-rank equality is certified only at n=5,7 and its proof line offers no argument for other n, yet the underlying reason is general: rank(PT_B(|T><T|)) = 2^(2 lambda(A)) on every audited subset, so equality is a corollary of lambda equality.",
+        "id": "D05",
+        "remediation": "Optionally add the one-line Schmidt-rank argument and the 1022/1022 n=5 exhaustive PT certificate; this strengthens R18CACH-03(ii) without changing it.",
+        "severity": "info",
+        "target": "experiments/round18_ca_characterization R18CACH-03(ii)",
+        "verdict_ids": [
+          "V19"
+        ]
+      },
+      {
+        "finding": "Lane status 'open' for R18CACH-06 is not one of the five canonical statuses; tools/build_claims.py normalizes it to 'conjectural' in the root ledger, so the root row is canonical. This matches the practice of 17 other round-18 lane ledgers.",
+        "id": "D06",
+        "remediation": "No action required; record for the coordinator that the root 'conjectural' is the normalized form of the lane's 'open' and means the ledger is an open register, not a conjectural theorem.",
+        "severity": "info",
+        "target": "experiments/round18_ca_characterization claims.tsv vs root claims.tsv",
+        "verdict_ids": [
+          "V15"
+        ]
+      },
+      {
+        "finding": "Four rules have q_min=1 at the declared window [0,2]: tt in {0,85,170,255}, i.e. the two constants and the two rules depending only on the newest input. The notes do not list them, which can look surprising next to the '4' in the distribution.",
+        "id": "D07",
+        "remediation": "Optional: name the four rules in notes.md sec.4.",
+        "severity": "info",
+        "target": "experiments/round18_ca_characterization notes.md sec.4",
+        "verdict_ids": [
+          "V06"
+        ]
+      }
+    ],
+    "discrepancy_counts": {
+      "info": 4,
+      "minor": 2,
+      "moderate": 1
+    },
+    "discrepancy_total": 7,
+    "historical_findings_preserved": [
+      "the audited lane's refuted naive conjectures (tau weight preservation, weight determination, multiset slice determination, n=5 strict separation) are preserved here as R18CACH-08 and independently re-verified",
+      "this audit adds two refuted/qualified items (D01, D02) without deleting any audited-lane claim"
+    ],
+    "verdict_counts": {
+      "confirmed": 15,
+      "open": 1,
+      "qualified": 4,
+      "refuted": 2
+    },
+    "verdicts": [
+      {
+        "claim": "R18CACH-02 Rule-150 cyclic cost table (10 rows, n<=64): P_n*Q_n=1, wt(Q_n)=2k+1, R_circ=R_tw=(1,k), Omega_circ=(3n, n(2k+1)), q_min=(4, 2^{2 floor((n-1)/2)}), q_circ=(4, 2^{2k}), P_4=Q_4, distinct n>=5",
+        "evidence": "10 rows recomputed with own ring arithmetic; 0 failures",
+        "id": "V01",
+        "verdict": "confirmed"
+      },
+      {
+        "claim": "Edge cases n=2, n=4, n=5, 3|n, identity tau=0",
+        "evidence": "n=2: P_2=1+S+S^{-1}=1 (ring XOR) is the identity with all additive costs 0 and q_min=1; n=4 self-inverse; n=5 tie with Q_5=tau(P_5) in the decimation orbit of P_5; 3|n -> P_n is a non-unit for n in {3,6,9,12,15}",
+        "id": "V02",
+        "verdict": "confirmed"
+      },
+      {
+        "claim": "Cyclic lower bound Sigma>=dep and the layer inequality: dependency radius subadditivity for arbitrary Boolean layers",
+        "evidence": "linear exhaustive n<=8 87296 pairs, nonlinear radius-1 composition n=5,6,7 6144 pairs, 0 violations; order census Lambda<=R_tw<=R_circ<=rho on 224 units, 0 violations",
+        "id": "V03",
+        "verdict": "confirmed"
+      },
+      {
+        "claim": "R18CACH-03 matched-spectrum separation: lambda equality on all labeled cuts, tensors distinct, costs diverge",
+        "evidence": "exhaustive n=5 (1022 cuts), n=7 (16382 cuts), n=8 (65534 cuts) and structured n=11 (1815 subsets): 0 lambda mismatches",
+        "id": "V04",
+        "verdict": "confirmed"
+      },
+      {
+        "claim": "R18CACH-03(ii) exact partial-transpose ranks coincide; flat Gram/reduced-density spectrum 2^{-lambda} (mult 2^lambda)",
+        "evidence": "PT ranks equal on all 1022 subsets at n=5 and 18 sampled subsets at n=7; additional law rank(PT)=2^(2*lambda) holds on every audited subset; reduced density matrices are exactly 2^{-lambda}*I on 2^lambda dimensions at 8 audited (n,cut,side) points",
+        "id": "V05",
+        "verdict": "confirmed"
+      },
+      {
+        "claim": "R18CACH-04 all-256 census on window [0,2]: profile_q equals Mealy q for every rule, distribution {1:4,2:12,3:96,4:144}",
+        "evidence": "own Mealy refinement and own suffix-profile count agree on all 256 rules; distribution reproduced exactly; the 4 rules with q_min=1 are tt in [0, 85, 170, 255] (constants and rules depending only on the newest bit)",
+        "id": "V06",
+        "verdict": "confirmed"
+      },
+      {
+        "claim": "R18CACH-04 nonlinear counterexample pair NOR3 (tt=1, q=3) vs tt=6 (q=4) at identical dependency set {0,1,2} and width 2",
+        "evidence": "dep hull equals declared window [0,2] for both rules, both rules have algebraic degree >= 2, q_min 3 vs 4 at the reduced window",
+        "id": "V07",
+        "verdict": "confirmed"
+      },
+      {
+        "claim": "R18CACH-04 pair tt=3 vs tt=60 'on dep [0,1]' as a nonlinear counterexample inside the declared reduced-rule model",
+        "evidence": "both rules have dependency hull [0,1]; the declared reduced model sets a=min D, b=max D, so the reduced window is [0,1] (W=1) where q_min=2 for BOTH (NOR2 and XOR2); the 3-vs-4 separation uses the unreduced window [0,2]; tt=60 is the linear rule x0 xor x1 (degree 1). Substantive theorem survives via V07",
+        "id": "V08",
+        "verdict": "refuted"
+      },
+      {
+        "claim": "R18CACH-04 all-width family formulas: left-permutive 2^W, AND/OR-shift W+1, threshold C(W,t-2)+C(W,t-1)+C(W,t)",
+        "evidence": "exhaustive W=1..6 for AND/OR-shift and all thresholds 1..W+1; all 20 left-permutive rules with W<=2 give 2^W",
+        "id": "V09",
+        "verdict": "confirmed"
+      },
+      {
+        "claim": "R18CACH-05 tau algebra: tau^2=id, anti-automorphism, C_{tau(p)}=C_p^perp, symmetric p -> p^{-1}, weight NOT preserved, labeled graph code recovers p",
+        "evidence": "224 units (4<=n<=8): tau involution 224, dual code 224, column recovery 224, anti-automorphism 1120 pairs 0 failures, symmetric units 34/34; weight counterexample n=7: 3 vs 5",
+        "id": "V10",
+        "verdict": "confirmed"
+      },
+      {
+        "claim": "R18CACH-05 weight does not determine R_circ (R_5 masks 19 and 7) and unlabeled multiset slice data does not determine R_circ (n=5 class of size 10)",
+        "evidence": "masks 19 and 7: weight 3, Lambda 1, R_tw 1, R_circ 1 vs 2 (Omega 15 vs 25); multiset class of size 10 has R_circ in {1,2}",
+        "id": "V11",
+        "verdict": "confirmed"
+      },
+      {
+        "claim": "R18CACH-05 labeled cut-rank vector r_C(A) is all-singleton at n=4,5 (8/8, 15/15)",
+        "evidence": "own census: n=3 3/3, n=4 8/8, n=5 15/15 all singleton",
+        "id": "V12",
+        "verdict": "confirmed"
+      },
+      {
+        "claim": "R18CACH-02 dD block: V_cone>=|supp| relabeling-robust, Vol_aut=|supp| for product masks, axis split strictly cheaper than one box layer",
+        "evidence": "|Aut| = {'4,4': 96, '4,5': 8, '5,5': 480, '4,7': 12}; 8 Aut rows with Vol_aut=|supp|; layer-volume inequality prod(2u_i+1)>=2 sum u_i + k(u) on 75 triples",
+        "id": "V13",
+        "verdict": "confirmed"
+      },
+      {
+        "claim": "R18CACH-06 ledger: 8 determination laws, 6 obstructions, 5 open questions, no universal characterization overclaimed",
+        "evidence": "ids ['D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'D7', 'D8'] / ['O1', 'O2', 'O3', 'O4', 'O5', 'O6'] / ['Q1', 'Q2', 'Q3', 'Q4', 'Q5']; obstruction O1-O6 and open Q1-Q5 are machine-readable; the audited lane does not claim a universal characterization",
+        "id": "V14",
+        "verdict": "confirmed"
+      },
+      {
+        "claim": "Integration integrity: root claims.tsv schema, owner, prefix/ids, canonical statuses, manifest result/source hashes, results no-float, 12/12 checks",
+        "evidence": "9 columns on all rows, 9 R18CACH rows, owner round18-ca-characterization, statuses canonical (lane 'open' normalizes to 'conjectural'), all manifest hashes match, results_sha256/bytes match, 12/12 checks pass",
+        "id": "V15",
+        "verdict": "confirmed"
+      },
+      {
+        "claim": "Provenance: Culik 1987 recorded as context only",
+        "evidence": "own web_search (response my1bgkzht2rvwy) confirms Karel Culik II, 'On Invertible Cellular Automata', Complex Systems 1(6) (1987) 1035-1044, PDF and journal URLs identical to the recorded ones; the lane imports no theorem from it",
+        "id": "V16",
+        "verdict": "confirmed"
+      },
+      {
+        "claim": "R18CACH-04 declared-window census vs declared reduced-rule model (window = dependency hull)",
+        "evidence": "window-[0,2] distribution {1:4,2:12,3:96,4:144}; restricting all 256 rules to their dependency hull gives {1:8,2:20,3:88,4:140} with hull widths {0:8,1:20,2:228}, i.e. 28/256 rules are not 'reduced' in the lane's own sense; both censuses are exact, the text should name which convention is meant",
+        "id": "V17",
+        "verdict": "qualified"
+      },
+      {
+        "claim": "R18CACH-05 labeled-slice wording: r_C(A) separates the pair and is all-singleton at n=4,5, but the labeled lambda vector does not",
+        "evidence": "labeled lambda vector at n=5 has only 10 classes for 15 units (5 singletons), so 'labeled slice data' must mean r_C(A); the obstruction statement in R18CACH-03 already names r_C",
+        "id": "V18",
+        "verdict": "qualified"
+      },
+      {
+        "claim": "R18CACH-03(ii) PT/LU-invariant equality: certified only at n=5,7 by the audited lane but structurally general",
+        "evidence": "rank(PT_B(|T><T|)) = 2^(2*lambda(A)) held on all 1022 subsets at n=5 and 18 subsets at n=7; since PT rank of a rank-r bipartite projector is r^2 and the Schmidt rank across A|A^c is 2^lambda, equality follows from lambda equality for all n. The lane's claim is conservative, not an overclaim; the analytic route is missing",
+        "id": "V19",
+        "verdict": "qualified"
+      },
+      {
+        "claim": "Audited lane's ``rule150(2)`` implements P_2 = 1+S+S^{-1}",
+        "evidence": "``rule150(n)=1|(1<<1)|(1<<(n-1))`` gives 3 at n=2 and ``inverse_q(2)`` returns None, while the ring sum 1 ^ S ^ S = 1 is the identity unit; the lane's own O4 text says P_2=1, so the code line contradicts its own caveat. Unused in every certificate (all rows have n>=4, so the impact is documentation-only)",
+        "id": "V20",
+        "verdict": "refuted"
+      },
+      {
+        "claim": "Manuscript Theorem 7.1 integration with the audited lane",
+        "evidence": "manuscript_cellular_spacetime.md Theorem 7.1 states the fixed-layout (un-decimated) coordinates rho(Q_n)=floor((n-1)/2), Omega=3n vs n(2 floor((n-1)/2)+1), streaming 2^{2 floor((n-1)/2)} 'for every n>=5 with 3 not dividing n' -- all verified true by own computation. The audited lane proves the layout-minimized coordinates R_circ=R_tw=1 vs k=floor((n-1)/3) with strict separation only for n>=7 (n=5 tie). Both are correct in their own coordinate, but the manuscript does not name the coordinate, does not cite R18CACH, and does not record the n=5 layout-minimized tie",
+        "id": "V21",
+        "verdict": "qualified"
+      },
+      {
+        "claim": "Open items Q1-Q5 of the audited ledger remain genuinely open",
+        "evidence": "labeled r_C vector all-singleton at n=3,4,5 is a bounded observation only; non-product dD Omega_min, general nonlinear q_min beyond the three families, common-layout sharpness and any finer LU-invariant boundary functional remain unresolved; this audit found no counterexample to them and no proof of them",
+        "id": "V22",
+        "verdict": "open"
+      }
+    ]
+  }
+}

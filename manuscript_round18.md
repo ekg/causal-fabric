@@ -27,8 +27,8 @@ remain open, and a proposed general `Q(T_omega) <= N/2` proof is explicitly
 refuted while the statement remains open. We prove a new Fourier/character
 bound `Q(T_trivial^{(x)n}) <= 4^n-2` (char != 2) and audit the group-algebra,
 four-party group-basis, partial-transpose, moment-polytope
-`M(T)/Delta_T`, non-additive orbit-supremum, flat-maximality and
-spectral-monotone no-go packages, introduce exact additive
+`M(T)/Delta_T`, non-additive orbit-supremum, flat-majorisation-minimum /
+Schur-concave maximisation and spectral-monotone no-go packages, introduce exact additive
 non-multiplicative slice invariants (`maxrank`, `ncrank`) separating a new
 matched all-cuts-flat pair, sharpen matrix-multiplication brackets (including
 `Q(M_5) in [12,14]` and 61/64 exact rectangular formats), and prove extensive
@@ -548,17 +548,31 @@ identities `M_r (x) M_s = M_{rs}`; and sharpens:
 Q(M_5) in [12,14],  Q(M_7) in [18,27],  Q(M_8) in [21,35],
 Q(M_16) in [45,135], Q(M_32) in [93,527],
 Q(M_2)=2, Q(M_3)=6, Q(M_4)=9 exact;
-17 <= R(M_3) <= 27,  31 <= R(M_4) <= 49,
+17 <= R(M_3) <= 23,  31 <= R(M_4) <= 48,  Rbar(M_4) in [29,48],
 R(T(G_3)) = Rbar(T(G_3)) = 64.
 ```
 
-The rectangular table resolves 61 of 64 formats with `1<=b,a,c<=4` exactly
-(only cyclic permutations of `(3,4,4)` remain in `[7,8]`); the
-`min(a,b,c)=1` family has exact `Q=Qbar=min`, `R=Rbar=R~=abc`,
-`Delta=[min,abc]`. Exact clean-box maxima for `M_2..M_5` are `2,6,9,12`
-(no size-13 box for `M_5`); `R(M_2)=Rbar=7` and `Q~=4,R~=2^omega` remain as
-before; KMZ border/geometric-rank formulas give strict gaps
-`2<3,6<7,9<12,14<19`; no `omega>2` claim.
+`round18_mm_frontier2` verifies 23-term `M_3` decompositions (Laderman and
+Courtois–Bard–Hulme) and a rational 48-triad `M_4` decomposition over `Q`;
+exact Koszul subspace ranks give `Rbar(M_n)>=2n^2-n` for `n=2,3,4,5`
+(`6,15,28,45`) and `Rbar(M_{3,4,4})>=21`, with exact all-subspace
+dimension-cap no-gos (`M_2:6<7`, `M_3:81/5` (ceil17), `M_4:30<31`,
+`M_5:625/13` (ceil49), `(3,4,4):176/7`). Its own `Q(M_5)` interval is
+`[12,15]` (explicit size-12 matching, integer-refinement upper 15; the cited
+odd-side exclusion gives `[12,14]`), with `Q(M_{3,4,4}) in [7,8]` open and
+coordinate-box maxima `3,4,4,6,7,9,12`; the rectangular table resolves 61 of
+64 formats with `1<=b,a,c<=4` exactly (only cyclic permutations of
+`(3,4,4)` remain in `[7,8]`); the `min(a,b,c)=1` family has exact
+`Q=Qbar=min`, `R=Rbar=R~=abc`, `Delta=[min,abc]`. Squared bounds
+`M_9 in [36,45]`, `M_16 in [81,135]`, `M_25 in [144,325]`; exact omega
+brackets `2^omega<6`, `3^omega<14`, `4^omega<27`, `5^omega<46`,
+`8^omega<139`; matched-pair separation iff `omega>2`, no proof of `omega>2`.
+KRMs/Koszul/GR/Qbar no-gos: class K blind for `Delta_{n^2}/M_n` (`n=2..5`);
+`GR` and `Qbar` fail spectral axioms (`3<4`, `9!=12`); normalized Koszul
+functional fails at least normalization/raw-additivity; no matched diagonal
+partner for non-square rectangular formats. `R(M_2)=Rbar=7` and
+`Q~=4,R~=2^omega` remain; KMZ border/geometric-rank formulas give strict gaps
+`2<3,6<7,9<12,14<19`.
 
 ### 4.6 Diagonal-incidence and monomial no-gos (`round18_coherent_frontier2`)
 
@@ -833,11 +847,16 @@ orbit-supremum is 1 bit (`F=2`, product 8), while the joint orbit-supremum is
 `3 log_2 3 - 2` bits (`F=27/4 < 8`, exact `27<32`); `D_2` attains the
 joint 8. Thus multiplicative/additive structure of the CVZ functionals is
 nontrivial, not a formal consequence of `M`.
-(c) Flat-maximality: on an all-cuts-flat tensor the flat profile uniquely
-maximizes `M(T)` in product majorisation; all CVZ lower values, single-cut
-Renyi orbit-suprema and coordinatewise Schur-monotone orbit-suprema collapse
-to cut ranks `sum theta_b log_2 r_b`; matched flat pairs are blind to all
-such single-cut/quantum-flat values.
+(c) Flat-majorisation-minimum / Schur-concave theorem (direction corrected
+from the lane snapshot): on an all-cuts-flat tensor every filtered cut
+spectrum majorises the flat profile, so the flat profile is the unique
+majorisation **minimum** of `M(T)` in product majorisation; the entropy/CVZ
+Schur-concave suprema are nevertheless attained at this flat minimum, so
+CVZ lower values, single-cut Renyi orbit-suprema and coordinatewise
+Schur-concave orbit-suprema collapse to cut ranks
+`sum theta_b log_2 r_b`; Schur-convex objectives maximize at the pure
+corner. Matched flat pairs are blind to all such single-cut/quantum-flat
+values and to pure-corner Schur-convex maxima.
 (d) The matched-pair ledger records exact profiles and ranks for
 `Delta_4/M_2`, `Y_3/U_3`, `OA_plus/OA_minus` and
 `T_trivial/T_pauli/T_alt`, proves PT rank is LU-only via the exact spectator
@@ -877,7 +896,11 @@ Wedderburn reduction `(Q^T (x) Q^T (x) Q^{-1}) A_{G,alpha}` to
 `bigoplus_r algebra_mult(n_r)`, gives the unconditional single-copy
 separation `Q(A)<=d-1<d<=R(A)-1` for `N=max n_r>=2`, and the exact
 `Alt_3=det_3` template with profile `[3,3,3]`, `Q=2`, `R=Rbar=5`, exact
-5-term decomposition and `maxrank=2<3`, separated from `Delta_3`.
+5-term decomposition and `maxrank=2<3`, separated from `Delta_3`;
+`Q~(Alt_3)=3` is prior (Gesmundo–Zuiddam arXiv:2307.06115v2 Lemma 2.5 for
+`D=e1∧e2∧e3`, attributed to CW90/CGLV22, unrefereed v2 corroborated), so the
+asymptotic spectral-separator criterion reduces to `R~(Alt_3)>3` with
+`R~ in [3,5]`.
 
 **Further moment/orbit-supremum results (`round18_spectral_moment3`).**
 Phase-blind diagonal/torus theorem (via exact rank-one-block phase isolation):
@@ -1132,27 +1155,55 @@ area = radius sum), `Omega^*=n(2R^*+1)`, range-capped depth
 `D^*_{R0}=ceil(R^*/R0)`, streaming memory `sigma^*=2R^*` for interval
 supports (`states^*=2^{sigma^*}`), and a relabeling-robust bound
 `Lambda=ceil((|supp p|-1)/2) <= dep(pi P pi^{-1})` for **every** cell
-permutation `pi` (not only `Aff(Z_n)`). Exact s-window inverse theorem:
-for odd `s>=3`, `gcd(s,n)=1`, `p_s=1+S+...+S^{s-1}` is a unit with closed
-form inverse `q_s` (an arithmetic-progression arc of length `L in {t,n-t}`,
-`t=s^{-1} mod n`, selected by parity of `(st-1)/n`), and
-`R^*(p_s)=(s-1)/2`, `R^*(q_s)=(L-1)/2` exactly (both equal `Lambda`); Rule
-150 is `s=3`. Complete range-0/1 classification: `R^*=0` iff `p` is a
-monomial; `R^*=1` iff `p` is an `Aff(Z_n)`-translate of
-`1+S^m+S^{-m}` (the Rule-150 orbit, only when `3∤n`), so the intrinsic inverse
-radius `floor((n-1)/3)` is the sharp maximal separation at `R^*=1`.
+permutation `pi` (not only `Aff(Z_n)`). The refined calculus of
+`round18_ca_intrinsic2` distinguishes the untwisted tensor-orbit range
+`R_circ=min_m rho(phi_m p)` from the boundary-shift twisted range
+`R_tw=min_{m,t} rho(S^t phi_m p)=min_m ell(m·supp p)//2` (the lane's `R^*`);
+`Lambda <= R_tw <= R_circ <= rho`, `R_circ(S^t)=gcd(t,n)`, `R_tw(S^t)=0`,
+only the identity has untwisted zero cost, and `R_circ != R_tw` on
+`6,12,16,42,94,128,376` units for `n=4..10`; all s-window/dilation/Rule-150
+matched pairs have `R_circ=R_tw`, so no separation conclusion changes.
+Exact s-window inverse theorem: for odd `s>=3`, `gcd(s,n)=1`,
+`p_s=1+S+...+S^{s-1}` is a unit with inverse `q_s=A=sum_{j<t}S^{sj}` for
+even `k=(st-1)/n` and `q_s=A+U` (complement of `supp A` in `Z_n`) for odd
+`k`, where `t=s^{-1} mod n`; `q_s` is an arithmetic-progression arc of length
+`L=t` or `n-t`, and `R^*(p_s)=(s-1)/2`, `R^*(q_s)=(L-1)/2` exactly (both
+equal `Lambda`); Rule 150 is `s=3`. HSMR2019 Theorem 1 already gives the
+general `(2R+1)`-cyclic inverse dipolynomial, so the inverse formula itself is
+prior art; the lane contributes the layout-invariant cost/Myhill-Nerode
+analysis and exact arc/radius formulas. Range-0/1 classification: `R_tw=0`
+for monomials; `R_circ=0` only for identity; `R_circ=1` iff
+`p=1+S^m+S^{-m}` (no translate), `R_tw=1` iff a translate, and the inverse
+radius `floor((n-1)/3)` is the sharp maximal separation at radius 1; no
+`(1,1)` pair exists for `n>=6`.
 Self-contained matched-spectrum theorem: for symmetric circulant units
 `lambda_p=lambda_{p^{-1}}` on all `4^n-2` labelled cuts; exhaustive `n=4,5`
 shows every non-symmetric unit fails labelled equality (duality partner is
 matched only up to leg swap). Layout-wise uncertainty:
 `rho_m(p)+rho_m(q) >= ceil(n/2)` for every non-monomial inverse pair and
 every decimation `m`, saturated by Rule-150; common-layout
-`Sigma^*(p,q)=min_m(rho_m(p)+rho_m(q))>=ceil(n/2)` is exact on Rule-150, but
-independent minimization fails (`R^*(P_64)+R^*(Q_64)=22<32`). Honest
+`Sigma^*(p,q)=min_m(rho_m(p)+rho_m(q))>=ceil(n/2)` is exact on Rule-150;
+`round18_ca_intrinsic2` proves the general lower bound is **not sharp** at
+`n in {6,9,15,18}` (exact minima `4,6,9,10` up to `n=24`) and exact at all
+other declared values including dilation `12,21,24`; communication-volume
+uncertainty `Omega_m(p)+Omega_m(q) >= n(2 ceil(n/2)+2)` is proved and sharp.
+Independent minimization fails (`R^*(P_64)+R^*(Q_64)=22<32`). Honest
 composition limits: layout-wise radius is subadditive (82,122 exact checks,
-0 failures) but `R^*` is **not** subadditive (`n=8: 1+1->3`, `n=10:
-1+1->4`, `n=12: 2+2->5`); repeated execution is matched but `R^*(P_n^k)` is
-not monotone (`P_11^4` is a decimation of `P_11`, `4->1` collapse). Intrinsic
+0 failures) but `R^*`, `R_circ`, `Lambda` and intrinsic `Omega` all fail
+subadditivity, with universal non-monomial witness `n=10,(7,73,511)` and
+monomial witness `S*S^3=S^4` in `R_8`; positive `Lambda` support-product
+bounds hold (55,371 checks). Frobenius powers satisfy
+`P_n^{2^a}=1+S^{2^a}+S^{-2^a}`; writing `n=2^e m`, `R=2^a` for `a<e`
+stabilizes at `2^e` for `m>1,a>=e` and collapses to identity for `n=2^e`;
+for odd `n`, `R(P^{2^a})=1` and `R(Q^{2^a})=floor((n-1)/3)` for all `a`, so
+there is no intrinsic linear repeated-execution amplification. Range-capped
+lower bounds `D>=ceil(R/R0)`, `V>=n ceil(R/R0)`,
+`Omega>=n(2R+ceil(R/R0))` hold; P-side is exact `(1,n,3n)` for all `R0>=1`,
+Q-side strictly larger for `n>=7`, exact Q-side attainment open. The
+dilation functor `d|n, M=n/d` gives
+`ell^*_n(phi_M x)=M(ell^*_d(x)-1)+1`, `R_circ_n=M R_circ_d`,
+`R_tw_n=floor((M(ell^*_d-1)+1)/2)`, `Sigma^*_n=M Sigma^*_d`, and lifts
+Rule-150 pairs with radii `(M, M floor((d-1)/3))` even when `3|n`. Intrinsic
 streaming memory gives `4` vs `2^{2 floor((n-1)/3)}` for the Rule-150 pair
 (nonlinear caveat: ECA 1/127/128/254 need only 3 states). Bounded exact
 certificates: all-units census `n<=12`, `R^*` classification `n<=12`,
@@ -1234,7 +1285,18 @@ bibliography and appendices) and new-lane integration were reconciled.
 `round18_source_novelty` audited primary-source versions/DOIs/theorem labels
 for Kleinberg/KSS, CLVW20, KMZ20, Landsberg, Hexagon and Wigderson–Zuiddam,
 confirming prior values and flagging the unrefereed/AI-generated Hexagon note
-and version clashes. `round18_moment_asymptotic`, `round18_spectral_exotic2`,
+and version clashes. `round18_heterodox5` (16 checks; 26 verdict entries:
+11 confirmed, 11 qualified, 3 refuted, 1 open) caught and records the
+`round18_spectral_exotic2` `kron_tensor` mixed-radix indexing bug
+(`K1(W3^2)=12`, not 6; `phi_K=4=2*2`, invalidating the old `3!=4` witness;
+raw `K1` multiplicative failure `12!=4` remains), stale snapshot counts/stale
+claims, and an incorrect author attribution in the manuscript audit; all were
+corrected and the audit lane's post-remediation verification records the
+current flags. `round18_reconciliation_audit` (19 checks, 15 claims, 59-entry
+discrepancy register at base) independently recomputed targets/crossing/
+quadratic bounds, Rule-150 rows, layout radii and appendices with zero
+mathematical mismatches and listed only documentation/ledger/manifest hygiene
+discrepancies, which are reconciled in the final snapshot. `round18_moment_asymptotic`, `round18_spectral_exotic2`,
 `round18_spectral_monotones2`, `round18_source_novelty`,
 `round18_manuscript_audit`, `round18_heterodox4`, `round18_algebraic_asymptotic`,
 `round18_spectral_exotic2`, `round18_ca_general`, `round18_mm_rank_sandwich`,

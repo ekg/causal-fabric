@@ -262,7 +262,7 @@ an `s`-window or its inverse (`L` odd) this is `2^{L-1}` exactly (L3).
 ```
 (i)    p_s is a unit in R_n, and with A = sum_{j=0}^{t-1} S^{s j}:
          q_s = p_s^{-1} = A            if k is even,
-         q_s = 1 + A (the complement of supp A in Z_n)   if k is odd;
+         q_s = A + U (the complement of supp A in Z_n; U=sum_{e=0}^{n-1}S^e) if k is odd;
 (ii)   |supp q_s| = L = t (k even) or n - t (k odd); L is odd; supp(q_s) is an
        arithmetic-progression arc {s j mod n : j in J}, J a cyclic interval;
 (iii)  R^*(p_s) = (s-1)/2 = Lambda(p_s),  R^*(q_s) = (L-1)/2 = Lambda(q_s);
@@ -846,3 +846,9 @@ left open); powers `k <= 6`; word checks `n = 5,7,8`.
 8. `HSMR2019`, `KARI2024` were read as committed sibling text, not re-fetched
    in this lane; `TAO2005`/`MESHULAM2005`/`RIVEST2011`/`CHOI_HUR2021` were
    fetched only at abstract/preprint level and no proof depends on them.
+
+---
+
+## Post-audit s-window correction (coordinator, from round18_ca_intrinsic2)
+
+Two corrections: (i) for odd `k`, the inverse is `q_s=A+U` (complement of `supp A`), not `1+A`; (ii) HSMR2019 Theorem 1 already gives the general `(2R+1)`-cyclic inverse dipolynomial, so the inverse formula is not novel; this lane's contribution is the layout-invariant intrinsic cost/Myhill-Nerode analysis and exact arc/radius formulas.  The refined two-coordinate calculus in `round18_ca_intrinsic2` distinguishes untwisted tensor-orbit `R_circ` from boundary-shift twisted `R_tw=R^*`; they agree on all s-window/dilation/Rule-150 matched pairs, so no separation conclusion changes.

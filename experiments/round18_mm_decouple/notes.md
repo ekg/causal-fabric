@@ -570,3 +570,9 @@ the Wedderburn equalities, group/cocycle profiles, slice-space rank-one-span
 constraints, `Alt_3` 5-term/profile/box/slice certificates, OA/twisted
 profiles, `p_4` rational marginals, omega arithmetic, resource algebra, and
 small graph cut-rank profiles.
+
+---
+
+## Post-audit Alt_3 correction (coordinator, from round18_source_novelty2)
+
+Gesmundo–Zuiddam, arXiv:2307.06115v2, Lemma 2.5 proves `Q~(D)=3` for `D=e1∧e2∧e3`, which is the alternating/determinant tensor `Alt_3` (same identification noted by Krishna–Makam and attributed to CW90/CGLV22; unrefereed v2 but corroborated).  Thus `Q~(Alt_3)=3` is prior, not open in `[2,3]`; the spectral-separator criterion reduces to `R~(Alt_3)>3` with `R~ in [3,5]`.  `Q(Alt_3)=2`, `R=5` are prior/immediate (Krishna–Makam Theorem 1.3/Prop 3.5; Ilten–Teitler Theorem 3.1).  No relation to `omega>2` is known.

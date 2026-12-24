@@ -69,10 +69,11 @@ unconditionally and what remains open:
    universal spectral points because of their representation-theory proof, not
    because of the definition of `M`.  This is a structural obstruction to a
    naive proof of (O), **not** a refutation of (O).
-3. **Flat-maximality theorem (MAS-3, proved).**  On all-cuts-flat tensors the
-   identity profile `mu* = (flat_{r_b})_b` is the unique maximum of `M(T)` in
-   the product majorisation order (every filtered cut spectrum has rank `r_b`
-   and is majorised by the flat spectrum).  Hence every CVZ lower quantum
+3. **Flat-majorisation-minimum / Schur-concave theorem (MAS-3, proved;
+   majorisation direction corrected).**  On all-cuts-flat tensors the
+   identity profile `mu* = (flat_{r_b})_b` is the unique **minimum** of `M(T)`
+   in the product majorisation order (every filtered cut spectrum has rank
+   `r_b` and majorises the flat spectrum — flat is the uniform/minimum-concentration point).  Hence every CVZ lower quantum
    functional equals `sum_b theta_b log_2 r_b` for all `theta`, every single-cut
    Renyi orbit-supremum of every order equals `log_2 r_b`, and every
    orbit-supremum with a coordinatewise Schur-monotone objective collapses to
@@ -222,14 +223,17 @@ constructed; (O) remains open (OPEN-MAS2).
 
 ---
 
-## 4. Theorem MAS-3 — flat-maximality theorem (`proved`)
+## 4. Theorem MAS-3 — flat-majorisation-minimum / Schur-concave theorem (`proved`; corrected direction)
 
 **Statement.**  Let `T` be all-cuts-flat with cut ranks `r_b`.  For every
 `g = ⊗ g_i ∈ G_GL` and every cut `b`:
 `rank rho_b(gT) = r_b` (flattening rank is `GL`-invariant) and `spec rho_b(gT)`
-is a probability vector on at most `r_b` outcomes, hence is majorised by the
-flat vector `(1/r_b,...,1/r_b)`.  Therefore `mu* = (flat_{r_b})_b = B(T)` is the
-**unique maximum** of `M(T)` in the product majorisation order.
+is a probability vector on at most `r_b` outcomes, hence **majorises** the
+flat vector `(1/r_b,...,1/r_b)` (flat is the uniform majorisation minimum).
+Therefore `mu* = (flat_{r_b})_b = B(T)` is the **unique minimum** of `M(T)` in
+the product majorisation order.  The entropy/Schur-concave supremum is still
+attained at this minimum because entropy is Schur-concave; the old "maximum"
+wording in the lane snapshot was reversed and is corrected here.
 
 **Consequences.**
 1. For every `theta ∈ P(B)`, `E_theta(T) = sup_{M(T)} sum_b theta_b H(mu_b) =

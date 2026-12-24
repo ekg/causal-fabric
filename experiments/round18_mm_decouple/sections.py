@@ -228,18 +228,18 @@ def alt3_certificate(checks: List[Dict[str, Any]]) -> Dict[str, Any]:
         "R_exact_5": {"rank": 5, "border_rank_over_char_not_2": 5,
                       "sources": ["Ilten-Teitler Theorem 3.1 (rank 5 char 0)",
                                   "Krishna-Makam Theorem 1.3 (rank 5 all fields); Proposition 3.5 (border rank 5 char != 2)"]},
-        "Q_tilde_open_interval": "[2,3]",
+        "Q_tilde_prior_value": "3 (GZ25 arXiv:2307.06115v2 Lemma 2.5 for D=e1∧e2∧e3; unrefereed v2, attributed CW90/CGLV22)",
         "R_tilde_open_interval": "[3,5]",
         "matched_to_Delta_3": bool(prof["ranks"] == [3, 3, 3] and prof["all_flat"]),
         "theorem_D5": (
             "Alt_3 = det_3 (Levi-Civita / so(3) structure tensor) has flat "
-            "profile [3,3,3] matching Delta_3, Q=2<3=Q(Delta_3), Q~ in [2,3], "
+            "profile [3,3,3] matching Delta_3, Q=2<3=Q(Delta_3), Q~(Alt_3)=3 prior (GZ25 Lemma 2.5), "
             "R=R_bar=5 (char 0; char != 2 for border rank) > 3=R(Delta_3), "
             "R~ in [3,5], maxrank(W)=2<3=maxrank(W(Delta_3)), and rank-one-free "
             "skew slice space with rho_1=0. It is separated from Delta_3 "
             "unconditionally by single-copy Q (2<3), single-copy R (5>3) and "
             "the restriction-monotone invariant maxrank (2<3), while a universal "
-            "spectral separator exists iff Q~(Alt_3)<3 or R~(Alt_3)>3, open; no "
+            "spectral separator exists iff R~(Alt_3)>3 since Q~(Alt_3)=3 prior; R~ in [3,5]; no "
             "equivalence to omega>2 is known. This is an omega-independent "
             "matched-spectrum decoupling template."
         ),
@@ -523,7 +523,7 @@ def build_all() -> Dict[str, Any]:
         "open_ledger": [
             "omega>2 remains open; no proof is claimed and no spectral separator for Delta_4/M_2 is constructed.",
             "Exact Q~ on the 4-party matched pairs T_trivial/T_pauli and OA_+/OA_- remains open in [sqrt(5),4] and [3,4]; no spectral separator known.",
-            "Exact asymptotic invariants of Alt_3 remain open: Q~(Alt_3) in [2,3], R~(Alt_3) in [3,5]. If Q~(Alt_3)=R~(Alt_3)=3 then all universal spectral points are blind on Alt_3/Delta_3 while single-copy Q=2, R=5 and maxrank=2 separate them (omega-independent decoupling template); if Q~<3 or R~>3 a spectral separator exists; no relation to omega>2 is known.",
+            "Q~(Alt_3)=3 by prior GZ25 Lemma 2.5; R~(Alt_3) remains open in [3,5]. If R~(Alt_3)=3 all universal spectral points are blind on Alt_3/Delta_3 while single-copy Q=2, R=5 and maxrank=2 separate them; if R~>3 a spectral separator exists; no relation to omega>2 is known.",
             "GP8 Euclidean perimeter identity e01+e02+e12=2 for a separating spectral point on Delta_4/M_2 remains open.",
             "Non-bipartite graph tensors C5 and complete K4: strictness of R~ beyond maxcut gauge; matched graph-pair search not performed.",
             "Exact Q~/R~ for general group/cocycle tensors via the Wedderburn reduction beyond Q~=d and the omega threshold: R~ depends on simultaneous maximization across blocks and no closed form is claimed.",

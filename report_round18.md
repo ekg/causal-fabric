@@ -131,11 +131,11 @@ of every research wave. Key verified advances:
    completed-theory claim is made.
 8. **Wave-4/5/6 additions.** `round18_moment_asymptotic` proves the
    determination hierarchy, nonadditivity of orbit-suprema (`W_3` joint
-   `27/4<8`), flat-maximality of all-cuts-flat profiles, and the exact PT/
+   `27/4<8`), flat-majorisation-minimum / Schur-concave maximisation on all-cuts-flat profiles (direction corrected), and the exact PT/
    rank ledger; `round18_algebraic_asymptotic` proves exact
    `Q~(A_{G,alpha})=|G|`, `R~(A_{G,alpha})=sum n_i^omega`, and the
    asymptotic criterion `<d>_3 <~ A` reverse iff `omega=2` or all blocks size
-   1; `round18_mm_decouple` gives the Wedderburn reduction and Alt3 template;
+   1; `round18_mm_decouple` gives the Wedderburn reduction and Alt3 template (`Q~(Alt_3)=3` prior via GZ25 Lemma 2.5; separator iff `R~(Alt_3)>3`);
    `round18_spectral_exotic2` and `round18_spectral_monotones2` provide
    exact Koszul/commutator/111 data and rank-vector/support-only/full-partition
    no-gos with no new spectral point; `round18_ca_general` proves cyclic

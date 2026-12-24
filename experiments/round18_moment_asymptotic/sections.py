@@ -97,21 +97,21 @@ THEOREMS: Dict[str, Any] = {
         "evidence": "nonadditivity_certificate exact log-lattice arithmetic; check C05",
     },
     "MAS-3": {
-        "name": "Flat-maximality theorem: coordinatewise Schur-monotone orbit-suprema collapse to cut ranks",
+        "name": "Flat-majorisation minimum / Schur-concave maximisation theorem: coordinatewise Schur-concave orbit-suprema collapse to cut ranks",
         "status": "proved",
         "statement": (
             "Let T be an all-cuts-flat tensor with cut ranks r_b (every canonical cut marginal flat). For every "
             "g in GL(V_1) x ... x GL(V_n) and every cut b, rank rho_b(gT) = r_b and spec rho_b(gT) is a "
-            "probability vector on at most r_b outcomes, hence is majorised by the flat spectrum "
-            "(1/r_b,...,1/r_b). Therefore the flat profile mu* = (flat_{r_b})_b is the unique maximum of M(T) in "
-            "the product majorisation order and B(T) = mu*. Consequently (i) for every theta in P(B), "
+            "probability vector on at most r_b outcomes, hence majorises the flat spectrum "
+            "(1/r_b,...,1/r_b). Therefore the flat profile mu* = (flat_{r_b})_b is the unique majorisation MINIMUM of M(T) in "
+            "the product majorisation order and B(T) = mu* (corrected wording: flat is minimum, not maximum). Consequently (i) for every theta in P(B), "
             "E_theta(T) = sup_{M(T)} sum_b theta_b H(mu_b) = sum_b theta_b log_2 r_b (and for n=3 this equals the "
             "upper quantum functional too, CVZ Theorem 3.30); (ii) every single-cut Renyi orbit-supremum of every "
             "order alpha is log_2 r_b; (iii) every orbit-supremum (or orbit-infimum) whose objective is "
             "coordinatewise Schur-monotone in the cut eigenvalue vectors equals its value at the cut-rank vector. "
-            "Hence matched all-cuts-flat pairs are blind to the entire coordinatewise Schur-monotone orbit-supremum "
-            "class; the only possible M-separators are non-Schur-monotone multi-cut trade-off functionals such as "
-            "general rational linear support functionals Lambda_w."
+            "The entropy/Renyi/CVZ values are the Schur-concave maxima at the flat minimum. Hence matched all-cuts-flat pairs are blind to the entire coordinatewise Schur-concave orbit-supremum "
+            "class and to pure-corner Schur-convex maxima; only non-Schur-monotone multi-cut trade-off functionals such as "
+            "general rational linear support functionals Lambda_w can separate."
         ),
         "evidence": "flat_maximality_certificate (entropy grid exact checks + GL rank invariance probes); matched profiles (declared, Delta_4, M_2, Y_3, U_3, OA, T_trivial/T_pauli); check C03, C04",
     },
@@ -367,6 +367,6 @@ RESIDUAL_RISKS: List[str] = [
     "rank(U_3) = 4 over C is cited from committed Round-17 text; this lane proves rank(U_3) >= 4 and rank(Y_3) = 3 exactly (which suffices for non-GL).",
     "The mu_4 diagonal gauge equivalences use complex invertible diagonal matrices (exact Gaussian integers); they are valid GL^3/GL^4 equivalences over C, while the cocycle cohomology enumeration is over F_2 coefficients (dim H^2 = 3, contrasting with dim 1 over C^*).",
     "All finite certificates are bounded (tensor support <= 512, Gram side <= 64, cocycle enumeration over 9 free bits, mu_4 gauge enumeration 64, region grid 28 points, Y_3/U_3 slice box 729 points) and certify finite facts only; no finite scan is promoted to an asymptotic theorem.",
-    "The flat-maximality theorem MAS-3 collapses coordinatewise Schur-monotone orbit-suprema; it does NOT prove M-equality of any matched pair and does NOT bound non-Schur-monotone rational linear support functionals.",
+    "The corrected flat-majorisation-minimum/Schur-concave theorem MAS-3 collapses coordinatewise Schur-concave orbit-suprema (flat is the majorisation minimum, not maximum); it does NOT prove M-equality of any matched pair and does NOT bound non-Schur-monotone rational linear support functionals.",
     "No priority or novelty over CVZ, Strassen, WDGC13, 2503.22633, Faddeev/Renyi or committed sibling lanes is claimed.",
 ]

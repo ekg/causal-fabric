@@ -623,7 +623,7 @@ def main() -> None:
             "Round-18 wave-4 moment/asymptotic lane: M(T)=closure B(GL.T) and Delta_T "
             "versus universal spectral points and asymptotic restriction; determination "
             "hierarchy and n=3 rational linear separation, orbit-supremum non-additivity "
-            "obstruction (W_3: 27/4 < 8), flat-maximality theorem for all-cuts-flat "
+            "obstruction (W_3: 27/4 < 8), corrected flat-majorisation-minimum/Schur-concave theorem for all-cuts-flat "
             "tensors, exact matched-pair ledger, F_2^2 noncommutative cocycle GL/gauge "
             "reduction, and the omega>2 equivalence."
         ),

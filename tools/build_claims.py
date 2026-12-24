@@ -300,6 +300,8 @@ ID_PREFIX = {
     "experiments/round18_moment_spectral/claims.tsv": "R18MOM-",
     "experiments/round18_wave2_audit/claims.tsv": "R18W2AUD-",
     "experiments/round18_wave3_audit/claims.tsv": "R18W3AUD-",
+    "experiments/round18_source_novelty2/claims.tsv": "R18SRC2-",
+    "experiments/round18_ca_intrinsic2/claims.tsv": "R18CI2-",
     "experiments/round18_reconciliation_audit/claims.tsv": "R18RECA-",
     "experiments/round18_coherent_frontier2/claims.tsv": "R18CF2-",
     "experiments/round18_heterodox5/claims.tsv": "R18HET5-",
@@ -617,6 +619,8 @@ LEDGERS = [
     "experiments/round18_moment_spectral/claims.tsv",
     "experiments/round18_wave2_audit/claims.tsv",
     "experiments/round18_wave3_audit/claims.tsv",
+    "experiments/round18_source_novelty2/claims.tsv",
+    "experiments/round18_ca_intrinsic2/claims.tsv",
     "experiments/round18_reconciliation_audit/claims.tsv",
     "experiments/round18_coherent_frontier2/claims.tsv",
     "experiments/round18_heterodox5/claims.tsv",
@@ -657,8 +661,10 @@ def canonical_status(raw: str) -> str:
         or low.startswith("researcher inference")
     ):
         return "conjectural"
-    if low == "open" or "conjectural" in low or "coverage-limited negative" in low or "open_obstructed" in low:
+    if low == "open" or "conjectural" in low or "coverage-limited negative" in low or "open_obstructed" in low or "register/open" in low:
         return "conjectural"
+    if low == "attested":
+        return "independently reproduced"
     if low in ("qualified", "confirmed"):
         return "independently reproduced"
     if low == "scoped_structured_no_go":

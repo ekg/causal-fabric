@@ -110,28 +110,73 @@ def main(argv: list[str] | None = None) -> int:
         parts = stem.split("_")
         return any(part.startswith("audit") or part in ("adv", "adv2") for part in parts)
 
+    round16_audit_files = [
+        f for f in round16_files
+        if Path(f).stem in ("test_round16_adv", "test_round16_spec_adv")
+    ]
+    round16_prod_files = [f for f in round16_files if f not in round16_audit_files]
     round17_audit_files = [f for f in round17_files if _is_round17_audit(f)]
     round17_prod_files = [f for f in round17_files if not _is_round17_audit(f)]
+
+    def _audit_name(f: str) -> str:
+        return Path(f).stem[len("test_round17_"):]
+
+    late2 = {"audit2", "wave3_audit"}
+    late3 = {"spec_adv"}
+    stage1_audits = [f for f in round17_audit_files if _audit_name(f) not in late2 | late3]
+    stage2_audits = [f for f in round17_audit_files if _audit_name(f) in late2]
+    stage3_audits = [f for f in round17_audit_files if _audit_name(f) in late3]
+
     grouped = set(lean_files) | set(round16_files)
     other_files = [f for f in files if f not in grouped and f not in round17_files]
 
-    work: list[list[str]] = []
+    # Dependency-aware scheduling: start every independent test file (and the
+    # grouped Lean build test) at once; start Round-16/17 audit tests only after
+    # their producer tests finish, and preserve the existing Round-17 audit
+    # dependency stages.  This removes the previous all-test barrier without
+    # allowing producer/audit races.
+    tasks: dict[str, tuple[list[str], set[str]]] = {}
     if lean_files:
-        work.append(lean_files)
-    if round16_files:
-        work.append(round16_files)
-    work.extend([f] for f in round17_prod_files)
-    work.extend([f] for f in other_files)
+        tasks["group:lean"] = (lean_files, set())
+    for f in round16_prod_files + round17_prod_files + other_files:
+        tasks[f] = ([f], set())
+    for f in round16_audit_files:
+        tasks[f] = ([f], set(round16_prod_files))
+    for f in stage1_audits:
+        tasks[f] = ([f], set(round17_prod_files))
+    for f in stage2_audits:
+        tasks[f] = ([f], set(stage1_audits))
+    for f in stage3_audits:
+        tasks[f] = ([f], set(stage2_audits))
+
+    deps = {tid: {d for d in ds if d in tasks} for tid, (_, ds) in tasks.items()}
+    dependents: dict[str, list[str]] = {tid: [] for tid in tasks}
+    for tid, ds in deps.items():
+        for d in ds:
+            dependents[d].append(tid)
 
     t0 = time.time()
     results: list[dict[str, object]] = []
-
-    def _run_stage(stage_work: list[list[str]]) -> None:
-        if not stage_work:
-            return
-        with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, min(jobs, len(stage_work)))) as pool:
-            futs = {pool.submit(_run, group, timeout): group for group in stage_work}
-            for fut in concurrent.futures.as_completed(futs):
+    pending = set(tasks)
+    running: dict[concurrent.futures.Future, str] = {}
+    with concurrent.futures.ThreadPoolExecutor(max_workers=jobs) as pool:
+        while pending or running:
+            for tid in sorted(list(pending)):
+                if len(running) >= jobs:
+                    break
+                if deps[tid]:
+                    continue
+                filed, _ = tasks[tid]
+                fut = pool.submit(_run, filed, timeout)
+                running[fut] = tid
+                pending.discard(tid)
+            if not running:
+                raise SystemExit("dependency scheduling deadlock among test files")
+            done, _ = concurrent.futures.wait(
+                running, return_when=concurrent.futures.FIRST_COMPLETED
+            )
+            for fut in done:
+                tid = running.pop(fut)
                 res = fut.result()
                 results.append(res)
                 passed, failed, errors = res["counts"]
@@ -146,22 +191,8 @@ def main(argv: list[str] | None = None) -> int:
                         f"FAIL {label} (rc={res['rc']}, {passed} passed, {failed} failed, {errors} errors, {res['secs']:.1f}s)",
                         flush=True,
                     )
-
-    _run_stage(work)
-    # Round-17 audit files run after all producer files finish. Level-1 audits
-    # are independent of one another; audit2/wave3_audit depend on level-1
-    # audit lanes, and spec_adv runs after audit2.
-    def _audit_name(f: str) -> str:
-        return Path(f).stem[len("test_round17_"):]
-
-    late2 = {"audit2", "wave3_audit"}
-    late3 = {"spec_adv"}
-    stage1_audits = [f for f in round17_audit_files if _audit_name(f) not in late2 | late3]
-    stage2_audits = [f for f in round17_audit_files if _audit_name(f) in late2]
-    stage3_audits = [f for f in round17_audit_files if _audit_name(f) in late3]
-    _run_stage([[f] for f in stage1_audits])
-    _run_stage([[f] for f in stage2_audits])
-    _run_stage([[f] for f in stage3_audits])
+                for child in dependents[tid]:
+                    deps[child].discard(tid)
 
     failures = [r for r in results if r["rc"] != 0]
     total_passed = sum(r["counts"][0] for r in results)

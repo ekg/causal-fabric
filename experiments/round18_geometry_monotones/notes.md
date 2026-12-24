@@ -51,7 +51,7 @@ tensor-power structure theorem and a sharp no-go package:
 1. **Exact slice-algebra catalogue.**  For the primary slicing
    `row=0, col=1, fixed=(2,3)`: `A(T_trivial) = A(T_alt) = A(OA_plus) =
    A(<4>_4) = C^4` (dim 4, centre 4, PI-degree 1, generation degree 1) while
-   `A(T_pauli) = A(K4) = A(OA_minus) = Mat_4` (dim 16, centre 1, PI-degree 4,
+   `A(T_pauli) = A(K4) = A(OA_plus) = A(OA_minus) = Mat_4` (dim 16, centre 1, PI-degree 4,
    generation degrees 2, 2, 3).  `A(MM2(0,1|2)) = Mat_4`,
    `A(MM2(0,2|1)) = M_2`, `A(<2>_3) = C^2`, `A(T_x)` nonsemisimple (dim 2,
    trace-form rank 1, nilpotent slice, `A''` dim 4).
@@ -175,8 +175,8 @@ All values exact (`data/results.json: checks.slice_algebra_catalog`).
 | `T_pauli` | `0,1\|2,3` | 4 | 16 | 1 | 15 | 16 | `[4]` | 4 | 2 | 1 | 16 |
 | `T_alt` | `0,1\|2,3` | 4 | 4 | 4 | 0 | 4 | `[1,1,1,1]` | 1 | 1 | 4 | 4 |
 | `K4` | `0,1\|2,3` | 4 | 16 | 1 | 15 | 16 | `[4]` | 4 | 2 | 1 | 16 |
-| `OA_plus` | `0,1\|2,3` | 4 | 4 | 4 | 0 | 4 | `[1,1,1,1]` | 1 | 1 | 4 | 4 |
-| `OA_minus` | `0,1\|2,3` | 4 | 16 | 1 | 15 | 16 | `[4]` | 4 | 3 | 1 | 16 |
+| `OA_plus` | `0,1\|2,3` | 4 | 16 | 1 | 15 | 16 | `[4]` | 4 | 1 | 1 | 16 |
+| `OA_minus` | `0,1\|2,3` | 4 | 16 | 1 | 15 | 16 | `[4]` | 4 | 1 | 1 | 16 |
 | `<4>_4` | `0,1\|2,3` | 4 | 4 | 4 | 0 | 4 | `[1,1,1,1]` | 1 | 1 | 4 | 4 |
 | `MM2(0,1\|2)` | 3-party | 4 | 16 | 1 | 15 | 16 | `[4]` | 4 | 2 | 1 | 16 |
 | `MM2(0,2\|1)` | 3-party | 4 | 4 | 1 | 3 | 4 | `[2]` | 2 | 1 | 4 | 4 |
@@ -517,3 +517,10 @@ GL-invariant): PT rank (`4, 16, 4, 16, 4, 10, 4`).
   `notes.md`, `claims.tsv` and the test file.
 - Determinism: the JSON contains only ints, strings, lists, dicts and bools;
   no `Fraction` or float leaks.
+
+
+---
+
+## Post-audit GF(4) correction (round18_heterodox3)
+
+The prior `_gf4_mul` implementation was not field multiplication (it gave 1*1=3, etc.), so the computed `OA_plus` was literally `T_trivial`. Corrected GF(4) multiplication (ω²=ω+1) gives the true OA±: both have profile `[4,16,16,4,16,4,4]`, PT rank 16, and slice algebra `Mat_4` (dim16, centre1, PI4, word spans `[16,16,16]`, generation degree1). The corrected isospectral group is `{T_trivial,T_pauli,T_alt}` with profile `[4,4,16,4,16,4,4]`; `{OA_plus,OA_minus}` form a separate matched pair. Consequently OA_plus/OA_minus are not separated by slice algebra/GL-stabilizer/PT-rank; claims R18GEOM-02/03/06/10 were corrected; all other catalog values remain valid. Historical audit verdict ledger is separate.

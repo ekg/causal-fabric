@@ -130,9 +130,9 @@ def test_results_content_spot_checks():
     assert cat["T_pauli"]["dim_algebra"] == 16 and cat["T_pauli"]["center_dim"] == 1
     assert cat["T_pauli"]["pi_degree"] == 4 and cat["T_pauli"]["block_degrees"] == [4]
     assert cat["T_pauli"]["commutator_dim"] == 15 and cat["T_pauli"]["generation_degree"] == 2
-    assert cat["OA_plus"]["dim_algebra"] == 4 and cat["OA_minus"]["dim_algebra"] == 16
-    assert cat["OA_minus"]["generation_degree"] == 3
-    assert cat["OA_minus"]["exact_word_span_dims_m1_to_m3"] == [4, 10, 16]
+    assert cat["OA_plus"]["dim_algebra"] == 16 and cat["OA_minus"]["dim_algebra"] == 16
+    assert cat["OA_minus"]["generation_degree"] == 1
+    assert cat["OA_minus"]["exact_word_span_dims_m1_to_m3"] == [16, 16, 16]
     assert cat["K4"]["dim_algebra"] == 16 and cat["K4"]["generation_degree"] == 2
     assert cat["<4>_4"]["dim_algebra"] == 4 and cat["<4>_4"]["generation_degree"] == 1
     three = by_name["slice_algebra_catalog"]["three_party"]
@@ -151,11 +151,13 @@ def test_results_content_spot_checks():
     assert full12["T_pauli"]["(2,3)"]["dim_algebra"] == 4
 
     bb = by_name["bipartite_blindness"]
-    assert bb["isospectral_group"] == ["OA_minus", "OA_plus", "T_alt", "T_pauli", "T_trivial"]
+    assert bb["isospectral_group"] == ["T_alt", "T_pauli", "T_trivial"]
+    assert bb["profiles"]["OA_plus"]["ranks"] == [4, 16, 16, 4, 16, 4, 4]
+    assert bb["profiles"]["OA_minus"]["ranks"] == [4, 16, 16, 4, 16, 4, 4]
     assert bb["profiles"]["T_pauli"]["ranks"] == [4, 4, 16, 4, 16, 4, 4]
     assert bb["profiles"]["K4"]["ranks"] == [4, 4, 16, 4, 4, 4, 4]
     assert bb["profiles"]["K4"]["charpolys"] != bb["profiles"]["T_trivial"]["charpolys"]
-    assert bb["pt_gram_rank_leg0"]["OA_minus"] == 10
+    assert bb["pt_gram_rank_leg0"]["OA_minus"] == 16
     assert bb["pt_gram_rank_leg0"]["T_pauli"] == 16
 
     poly = by_name["polynomial_identities"]
@@ -174,7 +176,7 @@ def test_results_content_spot_checks():
 
     tp = by_name["tensor_power_theorem"]
     assert tp["lemma_hypotheses"]["T_pauli"]["m_star"] == 2
-    assert tp["lemma_hypotheses"]["OA_minus"]["m_star"] == 3
+    assert tp["lemma_hypotheses"]["OA_minus"]["m_star"] == 1
     assert tp["direct_n2"]["T_trivial_x2"]["dim_algebra"] == 16
     assert tp["direct_n2"]["T_trivial_x2"]["center_dim"] == 16
     assert tp["direct_n2"]["<4>_4_x2_equals_<16>_4"] is True
@@ -189,8 +191,8 @@ def test_results_content_spot_checks():
     assert gl["action_table"]["<4>_4"]["U2_all"]["dim_algebra"] == 16
     assert gl["action_table"]["T_trivial"]["id"]["pt_rank_leg0"] == 4
     assert gl["action_table"]["T_trivial"]["U2_all"]["pt_rank_leg0"] == 16
-    assert gl["type_classes"]["C4_type"] == ["<4>_4", "OA_plus", "T_alt", "T_trivial"]
-    assert gl["type_classes"]["M4_type"] == ["K4", "OA_minus", "T_pauli"]
+    assert gl["type_classes"]["C4_type"] == ["<4>_4", "T_alt", "T_trivial"]
+    assert gl["type_classes"]["M4_type"] == ["K4", "OA_minus", "OA_plus", "T_pauli"]
     assert gl["U2_image_of_unit4_type"]["dim_algebra"] == 16
 
     cand = by_name["candidate_monotone_axioms"]
@@ -214,13 +216,13 @@ def test_results_content_spot_checks():
     sep = by_name["separation_and_nogo_ledger"]
     assert len(sep["no_go_ledger"]) == 6
     assert "T_trivial__T_pauli" in sep["separated_by_slice_algebra"]
-    assert "OA_plus__OA_minus" in sep["separated_by_slice_algebra"]
+    assert "OA_plus__OA_minus" not in sep["separated_by_slice_algebra"]
     assert "T_pauli__OA_minus" in sep["separated_by_slice_algebra"]
     assert "T_trivial__T_pauli" in sep["separated_by_gl_invariants"]
     assert "T_trivial__T_alt" in sep["isospectral_pairs_blind_by_computed_gl_invariants"]
     assert sep["catalogue_summary"]["T_pauli"]["stabilizer_derived_dim"] == 3
     assert sep["catalogue_summary"]["T_trivial"]["stabilizer_derived_dim"] == 0
-    assert sep["catalogue_summary"]["OA_minus"]["stabilizer_dim"] == 6
+    assert sep["catalogue_summary"]["OA_minus"]["stabilizer_dim"] == 3
 
     led = by_name["open_ledger_and_negative_findings"]
     assert len(led["ledger"]) == 6
@@ -251,7 +253,7 @@ def test_independent_recomputation_slice_algebra():
     assert core.exact_word_spans(gens_p, d_p, 3) == [4, 16, 16]
     # OA_minus needs degree 3
     gens_o, d_o = core.primary_slices(core.tensor_OA(minus=True))
-    assert core.exact_word_spans(gens_o, d_o, 3) == [4, 10, 16]
+    assert core.exact_word_spans(gens_o, d_o, 3) == [16, 16, 16]
     assert core.SliceAlgebra(gens_o, d_o).dim == 16
     # MM2 slicing (0,2|1) is M_2
     gens_m, d_m, _e = core.slice_matrices(core.tensor_MM2(), 0, 2, (1,))

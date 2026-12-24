@@ -386,6 +386,10 @@ python3 -m experiments.round18_ca_bridge_audit.run_all >/tmp/causal_fabric_round
 python3 -m experiments.round18_coherent_audit.run_all >/tmp/causal_fabric_round18_coherent_audit.log
 python3 -m experiments.round18_ca_nonlinear.run_all >/tmp/causal_fabric_round18_ca_nonlinear.log
 python3 -m experiments.round18_mm_audit.run_all >/tmp/causal_fabric_round18_mm_audit.log
+python3 -m experiments.round18_heterodox3.run_all >/tmp/causal_fabric_round18_heterodox3.log
+python3 -m experiments.round18_coherent_trivial_n2.run_all >/tmp/causal_fabric_round18_coherent_trivial_n2.log
+python3 -m experiments.round18_operator_matroids.run_all >/tmp/causal_fabric_round18_operator_matroids.log
+python3 -m experiments.round18_moment_spectral.run_all >/tmp/causal_fabric_round18_moment_spectral.log
 CMDS
   run_batch <<'CMDS'
 python3 -m experiments.round17_adv.run_all >/tmp/causal_fabric_round17_adv.log

@@ -260,9 +260,12 @@ def tensor_K4() -> Tensor:
 
 
 def _gf4_mul(x: int, y: int) -> int:
-    a, b = x >> 1, x & 1
-    c, d = y >> 1, y & 1
-    return (((a * c) ^ (b * d)) << 1) | ((a * d) ^ (b * c) ^ (b * d))
+    """GF(4) multiplication with encoding lowbit + highbit*omega, omega^2=omega+1."""
+    a0, a1 = x & 1, x >> 1
+    b0, b1 = y & 1, y >> 1
+    c0 = (a0 * b0) ^ (a1 * b1)
+    c1 = (a0 * b1) ^ (a1 * b0) ^ (a1 * b1)
+    return (c1 << 1) | c0
 
 
 def tensor_OA(minus: bool = False) -> Tensor:

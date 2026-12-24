@@ -251,8 +251,8 @@ def check_slice_algebra_catalog() -> dict:
         "T_pauli": (16, 1, 4, [4], 2),
         "T_alt": (4, 4, 1, [1, 1, 1, 1], 1),
         "K4": (16, 1, 4, [4], 2),
-        "OA_plus": (4, 4, 1, [1, 1, 1, 1], 1),
-        "OA_minus": (16, 1, 4, [4], 3),
+        "OA_plus": (16, 1, 4, [4], 1),
+        "OA_minus": (16, 1, 4, [4], 1),
         "<4>_4": (4, 4, 1, [1, 1, 1, 1], 1),
     }
     for name, (dim, z, pi, blocks, deg) in exp4.items():
@@ -260,7 +260,7 @@ def check_slice_algebra_catalog() -> dict:
         ok = ok and c["dim_algebra"] == dim and c["center_dim"] == z and c["pi_degree"] == pi
         ok = ok and c["block_degrees"] == blocks and c["generation_degree"] == deg
         ok = ok and c["semisimple"] is True
-        ok = ok and c["dim_span"] == 4
+        ok = ok and c["dim_span"] == (16 if name in ("OA_plus", "OA_minus") else 4)
         ok = ok and c["commutator_dim"] == dim - z
         ok = ok and c["identity_in_span"] is True
         ok = ok and c["double_commutant_dim"] == dim
@@ -289,7 +289,7 @@ def check_slice_algebra_catalog() -> dict:
     ok = ok and slicing_table["T_pauli"]["(0,1|2,3)"]["dim_algebra"] == 16
     ok = ok and slicing_table["T_pauli"]["(2,3|0,1)"]["dim_algebra"] == 4
     ok = ok and slicing_table["K4"]["(0,2|1,3)"]["dim_algebra"] == 16
-    ok = ok and slicing_table["OA_plus"]["(0,1|2,3)"]["dim_algebra"] == 4
+    ok = ok and slicing_table["OA_plus"]["(0,1|2,3)"]["dim_algebra"] == 16
     ok = ok and slicing_table["OA_minus"]["(0,1|2,3)"]["dim_algebra"] == 16
     ok = ok and full12["T_trivial"]["(2,3)"]["dim_algebra"] == 4
     ok = ok and full12["T_pauli"]["(2,3)"]["dim_algebra"] == 4
@@ -333,7 +333,7 @@ def check_bipartite_blindness() -> dict:
         groups.setdefault(key, []).append(name)
     classes = [sorted(v) for v in groups.values()]
     isospectral_group = sorted([n for n in FOUR_PARTY_NAMES
-                                if n in ("T_trivial", "T_pauli", "T_alt", "OA_plus", "OA_minus")])
+                                if n in ("T_trivial", "T_pauli", "T_alt")])
     class_map = {}
     for cl in classes:
         for name in cl:
@@ -350,7 +350,7 @@ def check_bipartite_blindness() -> dict:
     ok = ok and class_map["K4"] == ["K4"]
     ok = ok and class_map["<4>_4"] == ["<4>_4"]
     ok = ok and pt_ranks == {"T_trivial": 4, "T_pauli": 16, "T_alt": 4, "K4": 16,
-                             "OA_plus": 4, "OA_minus": 10, "<4>_4": 4}
+                             "OA_plus": 16, "OA_minus": 16, "<4>_4": 4}
     data = {
         "canonical_masks": list(core.CANONICAL_MASKS_4),
         "profiles": profiles,
@@ -358,9 +358,9 @@ def check_bipartite_blindness() -> dict:
         "isospectral_group": isospectral_group,
         "pt_gram_rank_leg0": pt_ranks,
         "notes": ("Canonical masks (1,3,5,7,9,11,13); masks 5 and 9 are the crossing 2|2 cuts; "
-                  "singleton cuts are masks 1,7,11,13.  T_trivial, T_pauli, T_alt, OA_plus and "
-                  "OA_minus have identical characteristic polynomials of the Gram matrix on all "
-                  "seven canonical cuts (hence identical complete labelled bipartite spectra)."),
+                  "singleton cuts are masks 1,7,11,13.  T_trivial, T_pauli and T_alt have identical "
+                  "characteristic polynomials on all seven canonical cuts; OA_plus and OA_minus form "
+                  "a separate matched pair with profile [4,16,16,4,16,4,4]."),
     }
     return {"name": "bipartite_blindness", "ok": ok, "data": data}
 
@@ -548,7 +548,7 @@ def check_tensor_power_theorem() -> dict:
     ok = ok and lemma_rows["<4>_4"]["m_star"] == 1
     ok = ok and lemma_rows["T_pauli"]["m_star"] == 2
     ok = ok and lemma_rows["K4"]["m_star"] == 2
-    ok = ok and lemma_rows["OA_minus"]["m_star"] == 3
+    ok = ok and lemma_rows["OA_minus"]["m_star"] == 1
     ok = ok and all(r["hypothesis_L_m_equals_A"] for r in lemma_rows.values())
     ok = ok and A_t2.dim == 16 and A_t2.center_dim() == 16 and A_t2.commutator_dim() == 0
     ok = ok and A_t2.semisimple() and A_t2.pi_degree() == 1
@@ -677,8 +677,8 @@ def check_gl_failure_and_type_nogo() -> dict:
     ok = ok and table["T_trivial"]["id"]["pt_rank_leg0"] == 4
     ok = ok and table["T_trivial"]["U2_all"]["pt_rank_leg0"] != 4
     # type collisions
-    ok = ok and sorted(c4_members) == sorted(["T_trivial", "T_alt", "OA_plus", "<4>_4"])
-    ok = ok and sorted(m4_members) == sorted(["T_pauli", "K4", "OA_minus"])
+    ok = ok and sorted(c4_members) == sorted(["T_trivial", "T_alt", "<4>_4"])
+    ok = ok and sorted(m4_members) == sorted(["T_pauli", "K4", "OA_plus", "OA_minus"])
     ok = ok and type_u2 == (16, 1, True, (4,))
     ok = ok and type_of["<4>_4"] == (4, 4, True, (1, 1, 1, 1))
     ok = ok and type_of["T_trivial"] == type_of["<4>_4"]
@@ -1098,12 +1098,12 @@ def check_separation_and_nogo_ledger() -> dict:
          "statement": ("All seven catalogue tensors have full singleton cut ranks 4 = local "
                        "dimension, so any restriction between two of them is a local-GL "
                        "equivalence.  The computed local-GL invariants (cut ranks, stabilizer "
-                       "dimension, stabilizer derived dimension) separate T_pauli from "
-                       "T_trivial/T_alt/OA_plus, OA_minus from OA_plus, and K4 and <4>_4 from the "
-                       "rest.  Pairs not separated by these invariants (e.g. T_trivial vs T_alt, "
-                       "T_trivial vs OA_plus) are recorded as blind for the computed invariants; "
-                       "T_alt is committed LU-equivalent to T_trivial (R17PAULI), and the "
-                       "committed degree-4 LU invariant 256 vs 208 covers OA_plus vs OA_minus."),
+                       "dimension, stabilizer derived dimension) separate T_trivial from "
+                       "T_pauli/OA_plus/OA_minus, T_pauli from T_alt/OA_plus/OA_minus, and K4 "
+                       "from the rest; OA_plus and OA_minus are both Mat_4 degree1 and are not "
+                       "separated by slice algebra, GL stabilizers or PT-rank parity; T_trivial "
+                       "vs T_alt are LU-equivalent; OA_plus vs OA_minus is cited separately via "
+                       "the committed LU invariant 256 vs 208."),
          "evidence": ("check separation pair_table; committed R17PAULI/R17ISOSECTRAL data; "
                       "pt_rank is only an LU-invariant and is NOT used as a local-GL invariant"),
          "status": "proved"},
@@ -1113,10 +1113,10 @@ def check_separation_and_nogo_ledger() -> dict:
     ok = ok and all(summary[n]["dim_algebra"] in (4, 16) for n in names)
     ok = ok and all(summary[n]["singleton_ranks_full"] for n in names)
     ok = ok and "T_trivial__T_pauli" in separated_by_slice_algebra
-    ok = ok and "OA_plus__OA_minus" in separated_by_slice_algebra
+    ok = ok and "OA_plus__OA_minus" not in separated_by_slice_algebra
     ok = ok and pairs["T_trivial__T_pauli"]["same_complete_cut_charpolys"] is True
     ok = ok and pairs["OA_plus__OA_minus"]["same_complete_cut_charpolys"] is True
-    ok = ok and pairs["T_pauli__OA_minus"]["same_complete_cut_charpolys"] is True
+    ok = ok and pairs["T_pauli__OA_minus"]["same_complete_cut_charpolys"] is False
     ok = ok and pairs["T_pauli__OA_minus"]["generation_degree_differs"] is True
     ok = ok and pairs["T_trivial__T_pauli"]["stabilizer_derived_differs"] is True
     ok = ok and pairs["T_trivial__T_pauli"]["same_cut_ranks"] is True

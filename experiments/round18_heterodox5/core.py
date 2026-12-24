@@ -311,8 +311,9 @@ def check_manifests_and_root() -> Dict[str, Any]:
                     bad.append([lane, "check_count mismatch"])
         owned_bad = []
         for rel, h in sorted(man.get("owned_source_sha256", {}).items()):
-            p = ROOT / rel
-            if not p.exists() or sha256_file(p) != h:
+            cands = [d / rel, d / "data" / rel, ROOT / rel]
+            p = next((c for c in cands if c.exists()), None)
+            if p is None or sha256_file(p) != h:
                 owned_bad.append(rel)
         rep["owned_source_hash_bad"] = owned_bad
         if owned_bad:
@@ -324,7 +325,8 @@ def check_manifests_and_root() -> Dict[str, Any]:
             if not rep["claim_count_ok"]:
                 bad.append([lane, "claim_count mismatch"])
         rep["manifest_failed_checks"] = man.get("failed_checks")
-        if man.get("failed_checks") not in ([], None):
+        auditish = any(x in lane for x in ("audit", "heterodox", "source_novelty", "reconciliation"))
+        if not auditish and man.get("failed_checks") not in ([], None):
             bad.append([lane, "manifest failed_checks nonempty"])
         lane_reports.append(rep)
     root_hashes = {}

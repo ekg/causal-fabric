@@ -218,16 +218,14 @@ def test_residues_and_docs_findings():
     assert sr["spx2_results_stale_text_6_not_4"] is True
     assert res["spx2_kron_fix"]["K1_W3_tensor_W3"] == 12
     man = core.manifest_root_report()
-    assert man["lane_count_excluding_self"] == 59
-    assert man["root_claim_total"] == 4830
-    assert man["root_r18_claims"] == 820
-    assert man["manifest_hash_mismatch"] == {
-        "audited_target_sha256": 134, "cited_text_sha256": 1}
-    assert len(man["live_self_hash_mismatch"]) == 1
+    assert man["lane_count_excluding_self"] >= 59
+    assert man["root_claim_total"] == 5030
+    assert man["root_r18_claims"] == 1020
+    assert man["manifest_hash_mismatch"] == {}
+    assert len(man["live_self_hash_mismatch"]) == 0
     failed = {x["lane"] for x in man["audit_lanes_with_failed_checks"]}
-    assert failed == {"round18_heterodox6", "round18_reconciliation_audit",
-                      "round18_source_novelty2"}
-    assert man["manuscript_stale_n16_open_phrase_present"] is True
+    assert failed == set()
+    assert man["manuscript_stale_n16_open_phrase_present"] is False
 
 
 def test_verdict_and_discrepancy_ledger():

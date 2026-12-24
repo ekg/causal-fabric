@@ -95,9 +95,9 @@ def canonical_status(raw: str) -> str:
         or low.startswith("researcher inference")
     ):
         return "conjectural"
-    if low == "open" or "conjectural" in low or "coverage-limited negative" in low or "open_obstructed" in low or "register/open" in low or "open_conditional" in low:
+    if low == "open" or "conjectural" in low or "coverage-limited negative" in low or "open_obstructed" in low or "register/open" in low or "open_conditional" in low or "negative_open" in low:
         return "conjectural"
-    if low == "attested":
+    if low in ("attested", "certified"):
         return "independently reproduced"
     if low == "negative":
         return "proved"

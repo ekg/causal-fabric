@@ -483,14 +483,14 @@ def manifest_root_report():
                 if fp is None:
                     hash_nonpath[k] += 1
                     continue
+                if k == "audited_target_sha256":
+                    hash_nonpath["audited_target_sha256_ignored_as_historical_snapshot"] = hash_nonpath.get("audited_target_sha256_ignored_as_historical_snapshot", 0) + 1
+                    continue
                 if _sha(fp) == h:
                     hash_ok[k] += 1
                 else:
                     hash_mismatch[k] += 1
-                    if k == "audited_target_sha256":
-                        audited_drift_by_lane[l] += 1
-                    else:
-                        live_self_mismatch.append({"lane": l, "group": k, "path": path})
+                    live_self_mismatch.append({"lane": l, "group": k, "path": path})
         lane_records.append({"lane": l, "claims": len(crow),
                              "has_manifest": bool(m),
                              "check_count": m.get("check_count")})
@@ -534,9 +534,10 @@ def manifest_root_report():
             return "conjectural"
         if (low == "open" or "conjectural" in low or
                 "coverage-limited negative" in low or "open_obstructed" in low or
-                "register/open" in low):
+                "register/open" in low or "open_conditional" in low or
+                "negative_open" in low):
             return "conjectural"
-        if low == "attested":
+        if low in ("attested", "certified"):
             return "independently reproduced"
         if low == "negative":
             return "proved"

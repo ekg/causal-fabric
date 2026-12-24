@@ -1,8 +1,8 @@
 # Irreducible tensor and cellular-spacetime structure invisible to complete bipartite information
 
 **Round-18 manuscript** · goal `my0rmxio-n1hkoc` · repository
-`causal-fabric` (commit series from `a660db8`, final integration state at
-`d34c40d` and subsequent audits). All finite arithmetic in the cited lanes is
+`causal-fabric` (commit series from `a660db8`; sustained integration state
+with 75 registered Round-18 lanes and independent audits). All finite arithmetic in the cited lanes is
 exact; machine-readable certificates are under `experiments/round18_*` and
 the integrated ledger `claims.tsv`. Proofs below are self-contained unless an
 external theorem is explicitly cited with version and theorem number.
@@ -736,6 +736,21 @@ iff `Q~>c`; `Q~(T_trivial)=theta_*^2`, `theta_*=lim a_m^{1/m}` with
 below asymptotic `c`. Open targets `T_trivial n=4` (163 in `[36,181]`) and
 `T_pauli n=6` (2076 in `[216,2079]`) are not closed; `Q~ in [c,4]` unchanged.
 
+**Exact coherent witness search results (`round18_coherent_witness4`).**
+No new rational coherent restriction above the committed boxes was
+constructed; no improved finite rate above `theta_* >= 2^{2/3}` /
+`Q~ >= 2^{4/3}` is certified, and the open targets `T_trivial^{x4}` (163 in
+`[36,181]`) and `T_pauli^{x6}` (2076 in `[216,2079]`) remain unchanged. The
+lane exactly re-certifies the `n=1` (`r=2`) and `n=2` (`r=6`, both twists)
+boxes, the `N=8,r=4` character certificate, and the `n=1` tensor square
+(`r=4`) with Fraction map strings and zero direct/compressed contraction
+mismatches. It records the exact finite-rate threshold table
+`m=2..10: 3,5,7,11,17,26,41,65,102` (tensor thresholds `r>=7,17,41,102` for
+`n=2..5`), crossing/structured caps, slice-dimension certificates, and
+candidate necessary-condition counts (`3,55,1176,23436`; Pauli
+`55,45,21`). No numerical/optimization evidence is promoted; all arithmetic
+is exact int/Fraction.
+
 ---
 
 ## 5. Algebraic separation, moment polytopes and spectral no-gos
@@ -1092,6 +1107,58 @@ normalization/multiplicativity/additivity (monotonicity open). No new
 universal spectral point is constructed; `D_4/Q_8` and order-8/16 matched
 pairs remain unseparated; `m0/m1` dual minrank on `02|13` is an open witness
 bound.
+
+**Exact subrank/rank values for small matched tensors (`round18_tensor_subrank5`).**
+Single-copy subranks: `Q(m0)=Q(m1)=3` (explicit size-3 boxes and no `<4>_4`
+via full-rank singleton rigidity), `Q(OA_plus)=Q(OA_minus)=3`,
+`Q(T_sk)=Q(Alt_3)=Q(S_prime)=Q(U_3)=2` (rational box for `U_3`, correcting
+the earlier `{1,2}` wording), and `Q(Y_3)=3`. Exact identities/ranks:
+`T_sk=Alt_3` with `R=Rbar=5` (Koszul lower 9/2 and 5-term rational
+decomposition upper); `S_prime` has `Q=2`, Koszul border lower 4 and
+`R,Rbar in [4,6]` open; `Q_Q(U_3)=2` while the exact `Q(i)` 4-term
+decomposition gives `R_C=Rbar_C=4` (rational rank remains `[4,6]`).
+`D_4/Q_8` have exact `R=Rbar=20` (Wedderburn transform support count 20;
+mask-5 flattening rank 20), `Q(D_4)=Q(Q_8) in {6,7}` (`<6>_4` certificate;
+exhaustive 4096-tuple search finds no size-7 monomial box; size-8 impossible).
+`OA±` have `I=96/48`, flattening det `+1/-1`, absolute invariants
+`1/84934656` vs `-1/5308416`, PT rank 16 both. `m0/m1` have PT ranks 14/12,
+`R,Rbar in [12,16]`, `Q~ in [3,4]`, `R~ in [12,16]`. Tensor squares give
+exhaustive Koszul border-rank lower `>=14` for `Alt_3^2`, `S_prime^2`,
+`U_3^2` (no asymptotic-rank inference). `Q(D_4/Q_8)` in `{6,7}`, `S_prime`
+and `m0/m1` rank windows, `rank_Q(U_3) in [4,6]`, `Q~(OA±)/Q~(m0m1) in [3,4]`
+and `R~(U_3)>3`/`omega>2` remain open.
+
+**Moment polytopes by 1PS limits and exact orbit separators (`round18_orbit_separator`).**
+The exact 1PS-limit lemma gives a rational oracle: the top-weight sub-tensor of
+`(x_i S_i)T` under integer exponents is a certified point of `M(T)`/`Delta_T`
+(spectra by Faddeev–LeVerrier root extraction). Conditional on the cited
+Nurmiev classification, polytope data and Kempf–Ness,
+`Delta(Y_3)=Delta(Delta_3)=Delta(S_prime)=Delta(U_3^{cw_2})=Kronecker_{3x3x3}`
+(33 vertices), while `Delta(T_sk)=Delta(D)` (21 vertices, `T_sk=e_0∧e_1∧e_2`);
+the uniform point lies in exactly 4 of 29 cited polytopes (25 excluded: 11 LP
+infeasibilities, 13 bounds, 1 empty), with exact chain
+`D ⊊ D+e111 ⊊ D+W ⊊ Kronecker`. The det-cubic GL(C)-invariant
+`F_{T'}=det A_1 det A_2 F_T(A_0^T x)` gives
+`F_Sprime=x_1(x_0^2+x_2^2)`, `F_cw2=-x_0(x_1^2+x_2^2)` (three distinct lines
+over `Q(i)`, squarefree) vs `F_Tsk=0`, `F_{D+e111}=x_0^3`,
+`F_{D+W}=3x_0^2 x_1`. Since `n=3` gives `M=Delta`, this proves
+`M(Y_3)=M(U_3^{cw_2})=M(S_prime)` equality and `M(T_sk) != M(S_prime)`.
+Explicit rational orbit-supremum separators: `w=(-1,-1,1,-1,-1,1,1,-1,-1)`
+gives `Lambda_w(T_sk)=-1` vs `Lambda_w(S_prime)=1/3` (gap 4/3), plus an exact
+point outside `Delta(D)`; for `Delta_4/M_2`, `w=-h` with
+`h=(-1,0,0,-1|0,0,1,1|1,1,0,0)` gives min on `M_2` 0 vs `-1/6` on Kronecker
+(`Lambda_w=1/6` vs 0), and `p_4`/`p_paper` are Kronecker vertices provably
+not in `Delta(M_2)`. Corrected 2-qubit polytopes from primary data:
+Kronecker/`U_2` has 5 vertices and `Delta(W_3)` has 4 vertices (the sibling
+"cube 8/pyramid 7" wording was too large; separator values -3/2 vs -2 stand).
+`maxrank(W)` is GL-invariant, normalized, monotone and additive but fails
+multiplicativity (`T,S` with maxrank 1, `T(x)S` maxrank 2), so it is not a CVZ
+spectral point; values 2 (`T_sk`) vs 3 (others). No determination is obtained
+for 4-party pairs `T_trivial/T_pauli`, `OA±`, `m0/m1` (diagonal catalogues
+coincide for phase-blind pairs, differ for `m0/m1` by 418, Hadamard-extended
+differences 9/5/1/428 as evidence only); no new universal spectral point and
+no `omega>2` claim. The 33-vertex/21-vertex polytope equalities are conditional
+on the cited Nurmiev/Kempf–Ness inputs and exact LP/vertex certificates.
 
 **Moment/orbit-supremum results (`round18_moment_asymptotic`).**
 (a) `M(T)` determines exactly the orbit-supremum functionals; `Delta_T` is a
@@ -1969,6 +2036,6 @@ certain cyclic relabelings, as recorded in `heterodox3`.)
 | `round18_source_novelty` | 15/15 | 17 novelty verdicts, 12 version/theorem clashes; bounded primary provenance |
 
 All exact certificate files are deterministic JSON with canonical SHA-256
-manifests; the current `tools/verify_manifests.py` count is updated in
-`STATUS.md` after the final integrated reproduction run (the pre-wave-4
-snapshot had 174 Round-18 hashes).
+manifests; the current `tools/verify_manifests.py` snapshot verifies 480
+Round-18 hashes across 75 `round18_*` lane manifests (the pre-wave-4 snapshot
+had 174 Round-18 hashes), as also recorded in `STATUS.md`.

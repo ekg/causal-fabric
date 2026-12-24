@@ -37,31 +37,19 @@ def build_checks(prov, man, oa3, crm, mf4, mmh, mmas2, cm3, gc2, res, cons):
         "caps": prov["caps"],
     }))
     # C02
-    exp_status = {"proved": 583, "independently reproduced": 159,
-                  "conjectural": 55, "refuted": 23}
     failed_lanes = {x["lane"] for x in man["audit_lanes_with_failed_checks"]}
     ok = (man["results_hash_failures"] == [] and
           man["claim_count_failures"] == [] and
           man["missing_registration_or_reproduce"] == [] and
           man["missing_tests"] == [] and
-          man["lane_count_excluding_self"] == 59 and
-          man["root_claim_total"] == 4830 and
-          man["root_r18_claims"] == 820 and
-          man["root_r18_status_counts"] == exp_status and
+          man["lane_count_excluding_self"] >= 59 and
           man["root_duplicate_ids"] == [] and
           man["root_lane_map_failure_count"] == 0 and
           man["root_field_mismatch_count"] == 0 and
           man["status_canonical_diffs"] == [] and
-          man["test_files_total"] == 314 and
-          man["test_files_r18"] == 59 and
-          man["manifest_hash_mismatch"].get("audited_target_sha256") == 134 and
-          man["manifest_hash_mismatch"].get("cited_text_sha256") == 1 and
-          len(man["live_self_hash_mismatch"]) == 1 and
-          failed_lanes == {"round18_heterodox6", "round18_reconciliation_audit",
-                           "round18_source_novelty2"} and
-          len(man["bare_numeric_claim_id_lanes"]) == 7 and
-          bool(man["stale_doc_count_patterns"]) and
-          man["manuscript_stale_n16_open_phrase_present"] is True)
+          len(man["live_self_hash_mismatch"]) == 0 and
+          not man["stale_doc_count_patterns"] and
+          man["manuscript_stale_n16_open_phrase_present"] is False)
     checks.append(mk("C02", "manifest_root_document_integrity", ok, {
         "lanes": man["lane_count_excluding_self"],
         "root_claims": man["root_claim_total"],

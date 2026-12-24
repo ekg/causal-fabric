@@ -191,7 +191,7 @@ coherent-construction Theorem 1/2 honesty, and moment/spectral wording.
 
 ## 4. Reproduction and verification (Round-18 integration snapshot)
 
-- Round-18 lanes: 27 lanes under `experiments/round18_*` with deterministic
+- Round-18 lanes: 75 lanes under `experiments/round18_*` with deterministic
   `run_all.py`, results, manifests, notes, claims, tests and independent
   audits.
 - Final `bash tools/reproduce.sh --quick` after Round-18 integration is
@@ -200,3 +200,126 @@ coherent-construction Theorem 1/2 honesty, and moment/spectral wording.
   verified by `tools/verify_manifests.py`.
 - Claims ledger: see `claims.tsv`; every promoted claim declares field,
   hypotheses, exact certificates or cited dependencies, and audit status.
+
+## 5. Extended wave ledger (post-rejection sustained research)
+
+After the initial six campaigns, the sustained research program continued through
+independent research and adversarial-audit waves. All promoted entries below
+have exact certificates under `experiments/round18_*`, are registered in
+`tools/build_claims.py`/`tools/reproduce.sh`, and are reconciled with the
+manuscript (`manuscript_round18.md`) and the claim ledger.
+
+- **Coherent frontier.** `round18_coherent_n6` proved the crossing-cut Sylvester
+  bound `2r^2-r<=N^2` (`r_max(1..8)=3,11,45,181,724,2896,11585,46341`) and
+  ruled out `T_trivial` targets 13 and 46 (`Q(T_trivial^2)<=11`,
+  `Q(T_trivial^3)<=45`). `round18_coherent_group_algebra` proved
+  `Q(T_trivial^{x n})<=4^n-2` (char !=2) and the contraction no-go
+  `lim Q(M_{2^n})^{1/n}=4`. `round18_coherent_n2_exact` and
+  `round18_coherent_frontier2` added `[6,15]`/`[6,9]` brackets, diagonal-slice
+  and total-diagonal-incidence no-gos (`d+d'<=N+r` notes), and the
+  exponent-2 box bound `3(r-1)<=N-1` (`r<=floor((N+2)/3)`, exact N=16 box
+  maximum 6; monomial target obstruction at n=9). `round18_coherent_structured`
+  proved sharp sqrt(N) bounds on three structured families with tight witnesses,
+  and `round18_coherent_asymptotic3` pinned the monomial rate
+  `lim T(m)^{1/m}=3/2^{2/3}`, hence `theta^2=c=9/2^{4/3}`, and showed `c` is
+  exactly the monomial rate, with best certified finite rate `2^{4/3}<c`.
+  `round18_coherent_target_n4` added slice-dimension/Fourier/character-rowspace
+  obstructions and reduced `Q(T(F_2^3))` to `[4,5]`; open targets remain
+  `T_trivial n=4` (target 163 in `[36,181]`) and `T_pauli n=6` (target 2076
+  in `[216,2079]`).
+
+- **Matrix multiplication and algebra tensors.** `round18_mm_rank_sandwich`
+  proved `Q(M_5) in [12,14]`, 61/64 exact rectangular formats,
+  `17<=R(M_3)<=23`, `31<=R(M_4)<=48`, and the rest of the rank/border ledger.
+  `round18_mm_frontier2` verified 23-term `M_3` and rational 48-triad `M_4`
+  decompositions, exact Koszul lower bounds `Rbar(M_n)>=2n^2-n`, and all-64
+  rectangular/squared caps. `round18_mm_higher` proved the Koszul cap closed
+  form `2n^2-2` (even n)/`2n^4/(n^2+1)` (odd n), exact `Q(M_{2,2,5})=4`,
+  `Q(M_{2,2,6})=4`, `Q(M_{2,3,5})=5`, `Q(M_{2,3,6})=6`, `Q(M_{2,4,5})=6`, and
+  quadratic asymptotic = gauge identity. `round18_mm_asymptotic2` proved exact
+  `Q~(A_{G,alpha})=|G|`, `R~(A)=sum n_i^omega`, `Qbar=GR=sum ceil(3n_i^2/4)`,
+  strict chains, and order-16 matched triple; it also corrected that the
+  order-8 chain `Delta_8/C^4+M_2/M_2^{oplus2}` is NOT a matched-profile triple
+  in the Wedderburn basis (`C^4+M_2` singleton spectrum `{1/12 x4,1/6 x4}`).
+  `round18_mm_border3` proved exact `Q(M_{3,4,4})=8` (closing the last
+  rectangular window), the infinite family `Q(M_{m,3,m})=2m` for `m>=3`, and
+  the sharp `m=2` exception `Q(M_{2,3,2})=3<4`; `round18_algebraic_asymptotic_sep`
+  proved 13/15 single-copy incomparabilities, 11 all-n determinant-factor
+  separations, and 17 directed degeneration obstructions. `round18_group_cocycle2`
+  proved the exact PT rank formula `rank(rho_{01}^{T_1})=sum d_i^4` for every
+  finite group and unit-modulus cocycle (14 records over orders 6,8,12,16) and
+  a twisted Frobenius determinant identity.
+
+- **Operator algebra, spectral points and moment dynamics.**
+  `round18_operator_algebra3` proved All-n factor-degree separation for 11/13
+  matched pairs (including `F_2^4 k1` vs `k2`), dual slice-space `maxrank`
+  separating `m0/m1`, and the absolute GL^4 invariant
+  `R=det(flattening_{01|23})/I^4` separating `OA_plus/OA_minus`.
+  `round18_operator_dual4` further separated `C_4` vs `F_2^2 trivial`
+  (`I=0 vs 192`), proved dual slice determinants distinguish `m0/m1`, exact
+  single-cut dual no-go for `C_4/V_4`, dual `maxrank=d` at d=8,9,16, and full
+  candidate axiom refutations (no new universal spectral point).
+  `round18_spectral_monotones2`/`round18_monotone_frontier4` proved rank-vector
+  classification no-gos (4- and 7-cut), support-only/slice-rank/Koszul no-gos,
+  and exact slice-rank non-multiplicativity. `round18_spectral_exotic2` supplied
+  exact Koszul/commutator/111 data and recorded the corrected `kron_tensor`
+  indexing fix (`K1(W3^2)=12`; old `phi_K=3` witness invalid).
+  `round18_moment_asymptotic` proved the determination hierarchy,
+  orbit-supremum nonadditivity (`W_3` joint `27/4<8`), and the corrected
+  flat-majorisation-minimum/Schur-concave theorem (flat is the majorisation
+  minimum, entropy maximum). `round18_spectral_moment3` added the torus
+  two-corner no-go and the rational purity-sum separator `-3/2>-5/3` on
+  `D_2/W_3`; `round18_spectral_support2` added exact support/orbit evaluations
+  and a rational diagonal filter `diag(1,2,4,8)` separating `m0/m1`; no new
+  universal spectral point is constructed.
+
+- **Cellular-spacetime realization costs.** `round18_ca_general` proved unit
+  duality `tau(p)=rev(p^{-1})`, exhaustive n<=7 spectral matching, layout
+  invariants `rho_circ`, shared-layout gap 0/1, repeated-execution Frobenius
+  collapse. `round18_ca_analytic` supplied the intrinsic `Aff(Z_n)` cost
+  calculus, s-window inverse theorem (HSMR2019 Theorem 1 prior for the inverse
+  formula; contribution is the intrinsic-cost/Myhill-Nerode proof), range-0/1
+  classification, and uncertainty/non-subadditivity certificates.
+  `round18_ca_intrinsic2` refined `R_circ` vs `R_tw`, the dilation functor,
+  exact uncertainty minima (`ceil(n/2)` fails at n=6,9,15,18), and composition
+  negatives. `round18_ca_process2` proved the generalized `(2h+1)`-ball family
+  `B_h` with exact layout cost vector `rho^circ h vs k`, support `2h+1 vs
+  2k+1`, streaming memory `2^{2h} vs 2^{2k}`, shared-layout no-go and
+  non-subadditivity witnesses. `round18_ca_memory3` proved the delay
+  monotonicity/Myhill-Nerode theorem, extreme-permutive nonlinear theorem,
+  exact all-256 ECA distribution `{1:6,2:22,3:88,4:140}`, and nonlinear power
+  pairs. `round18_ca_nonlinear3` proved the left-permutive composition law
+  `q_min(f^m)=q_min(f)^m`, two-offset theorem, one-sided dilation asymmetry
+  `(4/3)^u`, and exhaustive 65,536-rule window classification.
+  `round18_ca_2d` proved the 2D dependency-cone bridge, `V_cone`/product-rule
+  communication minimum, transfer algebra, and corrected its draft quadratic
+  `Omega` claim (axis split is cheaper). `round18_ca_multirule` proved all-n
+  order recurrence, exact word metric `D1(S^sP^j)=j+min(s,n-s)`, duality word
+  gap, good-decimation classification up to n<=44, and intrinsic cost chains.
+
+- **Adversarial, source and reconciliation audits.** `round18_heterodox4`
+  verified post-rejection remediation and preserved residual stale findings;
+  `round18_heterodox5` caught the `spectral_exotic2` Kron indexing bug and
+  stale root counts; `round18_heterodox6` confirmed the balanced-rigidity
+  refutation, supersessions and intrinsic scope; `round18_heterodox7` refuted
+  the order-8 matched-triple sentence, corrected the OA3 unit-I claim, and
+  audited wave-9/10 lanes. `round18_source_novelty` and `round18_source_novelty2`
+  recorded exact sources/DOIs/theorem labels, the CLVW20 `Q(M_2)<=2` prior,
+  `Q~(Alt_3)=3` prior (GZ25 Lemma 2.5), the unrefereed Hexagon caveat, the
+  Bremner–Bickis–Soltanifar citation correction, and 16 version/authorship
+  clashes. `round18_manuscript_audit` and `round18_reconciliation_audit`
+  audited proofs, certificates, bibliography, counts and manifests; their
+  active checks were refreshed to the post-remediation state while preserving
+  historical discrepancy ledgers. `round18_heterodox3`/`heterodox2` preserved
+  the GF(4) OA bug, CA layout critique and PT LU-only distinctions. No priority
+  or completed-theory claim is made.
+
+## 6. Final open frontiers
+
+Exact coherent `Q~(T_trivial/T_pauli)` in `[9/2^{4/3},4]`, coherent rate and
+finite targets `T_trivial n=4` (163) / `T_pauli n=6` (2076); `omega>2` and
+exact `R~(U_3)>3`; exact `Q(M_5)`, `Q(M_{3,3,5})`, `Q(M_m)` m>=5, exact
+`R(M_3/4)` and rectangular asymptotic values; exotic universal spectral points
+and `M(T_trivial)=M(T_pauli)`, `M(OA_plus)=M(OA_minus)`, `M(Y_3)=M(U_3)`;
+general layout-free CA costs, 3D/higher-dimensional CA, nonlinear matched
+pairs beyond declared caps, and source Euclidean `P_E`/Conjecture F extensions.

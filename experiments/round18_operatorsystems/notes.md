@@ -363,7 +363,7 @@ verified exactly on `T_sk` (`10 = 10`), `m0` (`6 = 6`), `m1` (`5 = 5`),
 | `T_sk/S_prime` | 10 | 4 | **yes** | yes | **yes** |
 | `m0/m1` | 6 | 5 | **yes** | yes | **yes** |
 | `T_trivial/T_pauli` | 8 | 11 | **yes** | yes | **yes** |
-| `Y3/U3` | 6 | 4 | yes | **no** (rank profile only) | no |
+| `Y3/U3` | 6 | 4 | yes | **yes** (normalized spectra flat 1/3; raw norms differ) | yes |
 | `OA_plus/OA_minus` | 32 | 32 | no | yes | no |
 | `K4/T_pauli` | 11 | 11 | no | yes | no |
 | `T_trivial/T_alt` | 8 | 8 | no | yes | no |

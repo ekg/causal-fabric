@@ -125,11 +125,18 @@ def canonical_status(raw: str) -> str:
         or "conjectural" in low
         or "coverage-limited negative" in low
         or "open_obstructed" in low
+        or "register/open" in low
+        or "open_conditional" in low
+        or "negative_open" in low
     ):
         return "conjectural"
     if low in ("qualified", "confirmed"):
         return "independently reproduced"
     if low == "scoped_structured_no_go":
+        return "proved"
+    if low in ("attested", "certified"):
+        return "independently reproduced"
+    if low == "negative":
         return "proved"
     if "numerically supported" in low:
         return "numerically supported"

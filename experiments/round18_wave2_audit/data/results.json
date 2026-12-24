@@ -3765,7 +3765,7 @@
           "R18CAB-07_hypotheses_corrected_to_P_60": true,
           "R18CAB-07_statement_still_labels_T_102": true,
           "manifest_composition_pair_samples_cap": 80,
-          "manifest_notes_mentions_reversible_zero_gap": true,
+          "manifest_notes_mentions_reversible_zero_gap": false,
           "reversible_bridge.status": "refuted",
           "theorem_statements.R18CAB-08.status": "refuted"
         }
@@ -3785,10 +3785,16 @@
         "post_audit_corrections_in_claims_and_notes": true,
         "stale_results_fields": {
           "finite_bound_theorem.n2_bracket_upper_8": {
-            "lower": 6,
-            "upper": 8
+            "T_pauli": [
+              6,
+              12
+            ],
+            "T_trivial": [
+              6,
+              16
+            ]
           },
-          "finite_bound_theorem.statement_still_asserts_Q_le_N_over_2": true,
+          "finite_bound_theorem.statement_still_asserts_Q_le_N_over_2": false,
           "ledger_n2_brackets_unconditional": {
             "T_pauli": [
               6,
@@ -5411,19 +5417,19 @@
   },
   "target_snapshot": {
     "round18_ca_bridge": {
-      "check_count": null,
+      "check_count": 12,
       "claim_count": 12,
       "file_sha256": {
         "claims.tsv": "7a46ef9da6d4ada82cfa084b32d6e33bee538a461835f7dcc8e6e2bd7fb06a96",
-        "data/results.json": "5979e1081be3aea523390fe36197b1f6b8fe9ba734be820459fdf91b12ab0a30",
-        "manifest.json": "cfc5cb89b68083ffec6f512060a65fa86521ac697a7822f02a49c1d96e22b674",
-        "notes.md": "add058f89cbec44a5246414a434d44336b48505f52e2db91d194fb1bf69d91b3",
+        "data/results.json": "108cd987c6785696c848db4f0a9a12fd73878abf49c699e589de6672d5f2a27f",
+        "manifest.json": "4d163fbc231a86bfa7ca52fc76061bc925e88d4ee39c64f48c6b79b1acc6d786",
+        "notes.md": "045032ff208afc6c12bf21ffb10e1e312c469e3c78d9d5e68127c7b085b2181c",
         "tests/test_round18_ca_bridge.py": "7850ea1be765c1490ba21d61ac82f94d4299034cbb31561629e28a75f28596aa"
       },
       "prefix": "R18CAB-",
-      "results_bytes": 330167,
-      "results_file_sha256": "5979e1081be3aea523390fe36197b1f6b8fe9ba734be820459fdf91b12ab0a30",
-      "results_sha256": "5979e1081be3aea523390fe36197b1f6b8fe9ba734be820459fdf91b12ab0a30",
+      "results_bytes": 330526,
+      "results_file_sha256": "108cd987c6785696c848db4f0a9a12fd73878abf49c699e589de6672d5f2a27f",
+      "results_sha256": "108cd987c6785696c848db4f0a9a12fd73878abf49c699e589de6672d5f2a27f",
       "role": "post_audit_remediation_snapshot"
     },
     "round18_ca_nonlinear": {
@@ -5431,15 +5437,15 @@
       "claim_count": 13,
       "file_sha256": {
         "claims.tsv": "3a576542f6547780678602139b712c641496b07a9aafbfe53a5bc6878bcba58d",
-        "data/results.json": "49865035bb693abcf6ce4350ed1c948b7e0dc1d85311e8c57f7e9d735e69dae2",
-        "manifest.json": "858b13b5e368c6fe0c7ea9b44e4817455ba1d6276c69a8a8e2a6611657ac56a3",
+        "data/results.json": "6f665cc252082877ba46308d16e1126f534ad791338847f8cdc991779e499121",
+        "manifest.json": "f960f65f016d5499f88d8ca28b45bf842bce435222f8a1d86c962ab8535e1f3d",
         "notes.md": "c57a28d21bb6c6c8a73a2ff6482ef11e587c2fa074d2b109d697d1232ed5a2ab",
         "tests/test_round18_ca_nonlinear.py": "c8756b3574c1ac762ca292d26ed1f6f7b0f2e3f1a7505630792ef0494323f4d4"
       },
       "prefix": "R18CAN-",
       "results_bytes": 77440,
-      "results_file_sha256": "49865035bb693abcf6ce4350ed1c948b7e0dc1d85311e8c57f7e9d735e69dae2",
-      "results_sha256": "49865035bb693abcf6ce4350ed1c948b7e0dc1d85311e8c57f7e9d735e69dae2",
+      "results_file_sha256": "6f665cc252082877ba46308d16e1126f534ad791338847f8cdc991779e499121",
+      "results_sha256": "6f665cc252082877ba46308d16e1126f534ad791338847f8cdc991779e499121",
       "role": "target"
     },
     "round18_ca_spacetime": {
@@ -5447,24 +5453,24 @@
       "claim_count": 11,
       "file_sha256": {
         "claims.tsv": "586bec371474b349f72227086ba3b1cf5292bc3dff2ece09a276a0ab6570bea0",
-        "data/results.json": "5cfdfc95d37087532b59465a7aa6c1faa302d53d1fe75370df3f9f8985187b0c",
-        "manifest.json": "5be26d98c9cc1c12be2452659f8fe1695797ea144737c0bf35280b6987f71346",
-        "notes.md": "245fa5f682703c15210200382d3015d8a0ed5df6633588862d526dd34eb1754b",
+        "data/results.json": "7eb889e5913cb5607bf657add24dd8e97208e52b83f078e82bfd11aa4e676a8a",
+        "manifest.json": "d357129ab7b64ef5af3275799b66fbfcec54e96932d63591850a743968bc5294",
+        "notes.md": "0fc7ea95da0c68da5510437838972567218cb63ac4bd32dcb5503373c25d19a9",
         "tests/test_round18_ca_spacetime.py": "ca2911f0365fc1f5d4f963a28cfa82d7335afc28105a9cc388f8cf182dc26b51"
       },
       "prefix": "R18CA-",
       "results_bytes": 76859,
-      "results_file_sha256": "5cfdfc95d37087532b59465a7aa6c1faa302d53d1fe75370df3f9f8985187b0c",
-      "results_sha256": "5cfdfc95d37087532b59465a7aa6c1faa302d53d1fe75370df3f9f8985187b0c",
+      "results_file_sha256": "7eb889e5913cb5607bf657add24dd8e97208e52b83f078e82bfd11aa4e676a8a",
+      "results_sha256": "7eb889e5913cb5607bf657add24dd8e97208e52b83f078e82bfd11aa4e676a8a",
       "role": "post_audit_remediation_snapshot"
     },
     "round18_coherent_algebra": {
       "check_count": 9,
       "claim_count": 14,
       "file_sha256": {
-        "claims.tsv": "d20902bc44e47e87116e552913307c169552eadc8f72556fd9c94fedc1a4f37f",
+        "claims.tsv": "5d5c46a9b9ba419f923894cfab4271ad6921f42ade8dc2a22fa23d28c0eadbfa",
         "data/results.json": "560cf6a66ca5baf358cdfca27fa883f1af843e2fec5f76b80af3ab384546b586",
-        "manifest.json": "432f0dc01e8b0df7f6f73e8023af9f6b7fee83bdf3675e8516948a55c0469893",
+        "manifest.json": "9035032eb8c3ab6f464f03b961a361dcec0d0f98fb168dbb5fa478b4900bc021",
         "notes.md": "36ecf8415681c2fa64d617096b35f0742e304032f572502308811fe5067764af",
         "tests/test_round18_coherent_algebra.py": "100aaec65ee2d2fa72faa48058d3db5f4fa35181c118d33ee7515cd1aff34e76"
       },
@@ -5478,32 +5484,32 @@
       "check_count": 10,
       "claim_count": 12,
       "file_sha256": {
-        "claims.tsv": "f37df016debadc665117f069d0ec664f9155a8c0c3d32bef17f90b6f7bb98057",
-        "data/results.json": "d3713645fb1df96e089fad533146d41ea18249ad4e7558b9395b4500cdbcb0c7",
-        "manifest.json": "444139738e6e9eee6b36fcd1c8d284ec56068a08c5e2b3853100d9b929a4636e",
-        "notes.md": "2cba1d780b0ebd86cce3e9a930f0030210e0e05cc99edd7b70d3ecee0f062faa",
+        "claims.tsv": "e92d3d8cc07f3f2b2fff316b893c811ed22008e62bfe5ab86683bbb63c5ecc0e",
+        "data/results.json": "c2befc8196c8d582aef96bd78fcce25f9f05d5ea699e98e8fe9e438d4c126756",
+        "manifest.json": "f78bb9ebc3d23d6e34cb4d544312143c925edc8cf9992c5310c1686574d73656",
+        "notes.md": "92236b6ddaa33ef808c16b4610346fa4b4152b6c1af542537c5f2018dc4fc065",
         "tests/test_round18_coherent_construction.py": "97022fc1114516ed37938073e6191d7096c3f62b059db757ec47190ac98f3d63"
       },
       "prefix": "R18CCOH-",
-      "results_bytes": 23643,
-      "results_file_sha256": "d3713645fb1df96e089fad533146d41ea18249ad4e7558b9395b4500cdbcb0c7",
-      "results_sha256": "d3713645fb1df96e089fad533146d41ea18249ad4e7558b9395b4500cdbcb0c7",
+      "results_bytes": 24088,
+      "results_file_sha256": "c2befc8196c8d582aef96bd78fcce25f9f05d5ea699e98e8fe9e438d4c126756",
+      "results_sha256": "c2befc8196c8d582aef96bd78fcce25f9f05d5ea699e98e8fe9e438d4c126756",
       "role": "post_audit_remediation_snapshot"
     },
     "round18_gauge_reformulation": {
       "check_count": 20,
       "claim_count": 16,
       "file_sha256": {
-        "claims.tsv": "0a7e632fc8537c84a6cbd78f28637b92927e153dc026fac3df123002b83c73e1",
-        "data/results.json": "87da40f884bd384bca2b28f34aaa3da1476a90e6d8380c8289e966e50ca83fd2",
-        "manifest.json": "3c0891c0b60237a442dd8cbc2e18ad54c32eb304b88b1a1f787b799cd2d86af0",
-        "notes.md": "a3f9de3275c92de9362387622e90dd2a9601c034fc7ce4bc109ac4d4d2f54956",
+        "claims.tsv": "3164742c3cccff8c6faea2265eb76e055e8e87a02acb5e4a0a146a1bf913cdd3",
+        "data/results.json": "2dea968265d48ed533c87b14253bd1bbdc1ab0c787a47b98d2fd37384a1ad27e",
+        "manifest.json": "e603e875939821b410a4867d06356c62f8e6e5146d270903931be56525ba32d3",
+        "notes.md": "1cde42e8066f5818df2367bf515e0960301d9e4c020253bee5f9356a46dca228",
         "tests/test_round18_gauge_reformulation.py": "cdb7fc5bde054aa5012c46ea4838babf43d4b5a0298adbbe0ffb3642ab679dab"
       },
       "prefix": "R18GAUGE-",
-      "results_bytes": 106003,
-      "results_file_sha256": "87da40f884bd384bca2b28f34aaa3da1476a90e6d8380c8289e966e50ca83fd2",
-      "results_sha256": "87da40f884bd384bca2b28f34aaa3da1476a90e6d8380c8289e966e50ca83fd2",
+      "results_bytes": 105881,
+      "results_file_sha256": "2dea968265d48ed533c87b14253bd1bbdc1ab0c787a47b98d2fd37384a1ad27e",
+      "results_sha256": "2dea968265d48ed533c87b14253bd1bbdc1ab0c787a47b98d2fd37384a1ad27e",
       "role": "target"
     },
     "round18_geometry_compression": {
@@ -5526,10 +5532,10 @@
       "check_count": 9,
       "claim_count": 12,
       "file_sha256": {
-        "claims.tsv": "b56303de3174681faffc7252898bb80ebd505acb08eed8c49761f607d129ffe9",
+        "claims.tsv": "4db9c24fbb677fb155227419a8c95fa2651e95a1d6142c8f7a23b787c3e32e77",
         "data/results.json": "8e5aa2d2f8efc7e29d4f5c9880c9ce69646d4ded082f1abe0927eca36ac2ad37",
-        "manifest.json": "7849f480a13770ed4b6aca60a6bedd7786511243f650744ae84f7306ba961ea1",
-        "notes.md": "85f094d7622f9c418080881cc5fa2f7af8cc4c8af16a9d121bb32a58fb8c1de8",
+        "manifest.json": "a67ee8d4a3b86cda013d14e40404ff5de18f9dcc0fe5ffeae81b46ce5b8761c7",
+        "notes.md": "0a2f04edae6c0b1c9edaffe92644dc2af98744352be0eee813160af627b84eb7",
         "tests/test_round18_geometry_monotones.py": "ee89efe8e7e313587fcfa334994b5633e63316f89c46631569ef202fc1f01f4d"
       },
       "prefix": "R18GEOM-",
@@ -5543,15 +5549,15 @@
       "claim_count": 16,
       "file_sha256": {
         "claims.tsv": "d3ea3c17a3f510ecc31f1821d598e820b1c47aaf3406703141882e71c1bde702",
-        "data/results.json": "cd3e77434da8870601639d07be831934829c749471bbfe54d6540b8b27a52237",
-        "manifest.json": "acc70fa3b33af3fa97c19c9d90045054fc124a9a1578b3f3fe237541a6893e5b",
+        "data/results.json": "bb6996f0095c513bb72bc5af24f3fda81b131882360cd9ea9318401c0eb84ed0",
+        "manifest.json": "6b597a65b20e799bda69e6ba0437863cbf86bfbdfe965b16a912c8652e9243de",
         "notes.md": "0186da8f182f774d7443ced118fab167303e4d92f33f840da3daf0b255f90953",
         "tests/test_round18_spectral_frontier.py": "866a0361d8dde32f707b60720a8c1d5be3030493fb05b12ba8ac0e35d67802a3"
       },
       "prefix": "R18SPF-",
       "results_bytes": 125970,
-      "results_file_sha256": "cd3e77434da8870601639d07be831934829c749471bbfe54d6540b8b27a52237",
-      "results_sha256": "cd3e77434da8870601639d07be831934829c749471bbfe54d6540b8b27a52237",
+      "results_file_sha256": "bb6996f0095c513bb72bc5af24f3fda81b131882360cd9ea9318401c0eb84ed0",
+      "results_sha256": "bb6996f0095c513bb72bc5af24f3fda81b131882360cd9ea9318401c0eb84ed0",
       "role": "target"
     }
   },

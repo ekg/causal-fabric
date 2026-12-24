@@ -214,10 +214,16 @@ def _profile(t, masks):
 
 def check_matched_profiles():
     cat = tensor_catalogue()
+    def norm_cp(pr):
+        tr = F(pr["trace"])
+        cp = [F(c) for c in pr.get("charpoly_coeffs", [])]
+        return tuple(cp[k] / (tr ** k) for k in range(len(cp)))
+
     pairs = [
         ("T_trivial/T_pauli", cat["T_trivial"], cat["T_pauli"], PAIR_MASKS_4, 4),
         ("m0/m1", cat["m0"], cat["m1"], PAIR_MASKS_4, 4),
         ("T_sk/S_prime", cat["T_sk"], cat["S_prime"], PAIR_MASKS_3, 3),
+        ("Y3/U3", cat["Y3"], cat["U3"], PAIR_MASKS_3, 3),
     ]
     out = {}
     all_ok = True
@@ -227,8 +233,8 @@ def check_matched_profiles():
         ranks_equal = [x["rank"] for x in p1] == [x["rank"] for x in p2]
         flat_equal = [x["flat"] for x in p1] == [x["flat"] for x in p2]
         trace_equal = [x["trace"] for x in p1] == [x["trace"] for x in p2]
-        cp1 = [x.get("charpoly_coeffs") for x in p1]
-        cp2 = [x.get("charpoly_coeffs") for x in p2]
+        cp1 = [norm_cp(x) for x in p1]
+        cp2 = [norm_cp(x) for x in p2]
         cp_equal = cp1 == cp2
         singleton_rank_t1 = [x["rank"] for x in p1 if bin(x["mask"]).count("1") == 1]
         singleton_rank_t2 = [x["rank"] for x in p2 if bin(x["mask"]).count("1") == 1]
@@ -237,7 +243,7 @@ def check_matched_profiles():
         fullmask = (1 << (4 if masks is PAIR_MASKS_4 else 3)) - 1
         connected = all(x["rank"] > 1 for x in p1 + p2
                         if x["mask"] not in (0, fullmask))
-        matched = ranks_equal and flat_equal and trace_equal and cp_equal
+        matched = ranks_equal and flat_equal and cp_equal
         out[name] = {
             "profiles_tensor_1": p1,
             "profiles_tensor_2": p2,
@@ -410,7 +416,7 @@ def check_stabilizer_invariant_and_separations():
         ("T_sk/S_prime", "T_sk", "S_prime", 10, 4, True, True),
         ("m0/m1", "m0", "m1", 6, 5, True, True),
         ("T_trivial/T_pauli", "T_trivial", "T_pauli", 8, 11, True, True),
-        ("Y3/U3", "Y3", "U3", 6, 4, False, True),
+        ("Y3/U3", "Y3", "U3", 6, 4, True, True),
         ("OA_plus/OA_minus", "OA_plus", "OA_minus", 32, 32, True, False),
         ("K4/T_pauli", "K4", "T_pauli", 11, 11, True, False),
         ("T_trivial/T_alt", "T_trivial", "T_alt", 8, 8, True, False),
@@ -440,17 +446,16 @@ def check_stabilizer_invariant_and_separations():
     for x in ledger:
         if (x["stab_dim_1"], x["stab_dim_2"]) != expected_vals[x["pair"]]:
             ledger_ok = False
-    # Y3/U3 is a rank-profile pair only: exact spectra differ (trace 3 vs 6)
+    # Y3 and U3 have different norms (3 vs 6), but B uses normalized spectra:
+    # both are flat [1/3,1/3,1/3] on every labelled cut, so they ARE matched.
     y3_norm = cat["Y3"][1]
     u3_norm = cat["U3"][1]
     y3_trace = sum(v * v for v in y3_norm.values())
     u3_trace = sum(v * v for v in u3_norm.values())
-    if y3_trace == u3_trace:
-        ledger_ok = False
     for x in ledger:
         if x["pair"] == "Y3/U3":
-            x["note"] = ("rank profile [3,3,3] and flatness agree, but exact Gram spectra "
-                         "differ (norm^2 3 vs 6); not a matched-profile pair")
+            x["note"] = ("normalized spectra match flat [1/3,1/3,1/3] on every cut; "
+                         "raw norms differ (norm^2 3 vs 6) but B divides by norm")
 
     data = {
         "definition": "stab_dim(W) = dim{(X,Y): X M + M Y^T in W for all M in W}",

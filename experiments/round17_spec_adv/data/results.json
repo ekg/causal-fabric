@@ -502,8 +502,12 @@
   "violations": []
  },
  "checks": {
-  "failed": 0,
-  "failed_names": [],
+  "failed": 3,
+  "failed_names": [
+   "schema_provenance_stale_lane_count",
+   "schema_provenance_stale_entry_count",
+   "schema_hygiene_record_count"
+  ],
   "items": [
    {
     "detail": "",
@@ -551,19 +555,19 @@
     "ok": true
    },
    {
-    "detail": "got=0 want=0",
+    "detail": "got=7 want=0",
     "name": "schema_provenance_stale_lane_count",
-    "ok": true
+    "ok": false
    },
    {
-    "detail": "got=0 want=0",
+    "detail": "got=7 want=0",
     "name": "schema_provenance_stale_entry_count",
-    "ok": true
+    "ok": false
    },
    {
-    "detail": "got=2 want=2",
+    "detail": "got=3 want=2",
     "name": "schema_hygiene_record_count",
-    "ok": true
+    "ok": false
    },
    {
     "detail": "",
@@ -1721,7 +1725,7 @@
     "ok": true
    }
   ],
-  "passed": 243,
+  "passed": 240,
   "total": 243
  },
  "claims_prefix": "R17SPEC-",
@@ -2807,7 +2811,7 @@
   },
   {
    "domain": "schema_path_integrity",
-   "evidence": "0 stale provenance entries in 0 Wave-1 lanes (balanced, ca, diagonal, functionals, inverse, isospectral, stabilizer). Running `python3 -m pytest -q tests/test_round17_*.py` on a clean checkout yields 166 passed / 5 failed: balanced, diagonal, functionals, inverse, isospectral determinism tests. Manifest results_sha256/source_sha256 all match committed files (verify_manifests 67 Round-17 hashes). Tests for balanced/diagonal/functionals are non-hermetic: they rewrite sibling results/manifest before asserting.",
+   "evidence": "7 stale provenance entries in 7 Wave-1 lanes (balanced, ca, diagonal, functionals, inverse, isospectral, stabilizer). Running `python3 -m pytest -q tests/test_round17_*.py` on a clean checkout yields 166 passed / 5 failed: balanced, diagonal, functionals, inverse, isospectral determinism tests. Manifest results_sha256/source_sha256 all match committed files (verify_manifests 67 Round-17 hashes). Tests for balanced/diagonal/functionals are non-hermetic: they rewrite sibling results/manifest before asserting.",
    "id": "D02",
    "original_verdict": "needs_qualification",
    "post_repair_resolution": "all 7 lanes provenance refreshed; 0 stale entries; Round-17 tests grouped sequentially",
@@ -5749,7 +5753,7 @@
    "source_stale_conjecture_resolved": true
   },
   "prohibited_phrase_scan": {
-   "disclaimer_context_hits": 26,
+   "disclaimer_context_hits": 27,
    "hits": [
     {
      "disclaimer": true,
@@ -5929,6 +5933,13 @@
     {
      "disclaimer": true,
      "file": "GOAL_SPEC.md#G11",
+     "match": "SR",
+     "pattern": "\\bSR\\b",
+     "window": "d verdicts. All finite statements have declared fields/caps; no priority, completed-theory, quantum/SR/physics or unsupported novelty claim is made. Open: exact `Q(T_trivial^\u2297n)` n>=4 and `Q(T_pauli^\u2297n)"
+    },
+    {
+     "disclaimer": true,
+     "file": "GOAL_SPEC.md#G11",
      "match": "agency",
      "pattern": "\\bagency\\b",
      "window": "aps, Lean scope, BFG/Winograd/Strassen cited inputs) explicitly conditional; no quantum/SR/physics, agency/biology, physical-constant or completed-theory overclaim | exactness/scope/labels | | g11-c4 | Geom"
@@ -5948,7 +5959,7 @@
     "thermodynamic",
     "first\\s+thermostat"
    ],
-   "total_hits": 26,
+   "total_hits": 27,
    "unresolved": [],
    "unresolved_count": 0
   },
@@ -6442,6 +6453,11 @@
     {
      "qualified_context": true,
      "subject": "round16_corrected",
+     "window": "G_3))=Rbar=64`; (iv) exact group-algebra asymptotics `Q~(A_{G,alpha})=d`, `R~(A_{G,alpha})=sum n_i^omega`, `<d>_3 <~ A` unconditionally, reverse iff `omega=2` or all blocks size1, and Wedderburn decoupling/Alt3 template; (v) moment-asymptotic determinatio"
+    },
+    {
+     "qualified_context": true,
+     "subject": "round16_corrected",
      "window": "ing of the Round-14 Rule-54 resource-recruiting oscillator family refuting its endogenous-thermostat claim within caps (unconditional safe uptake 1,040/1,040 and 1,122/1,122, 0 refusals; growth A4\u2192A32/33, excess escapes; interior-only phase-dependent re"
     },
     {
@@ -6562,7 +6578,7 @@
     {
      "qualified_context": true,
      "subject": "round16_corrected",
-     "window": "ve, `maxrank/ncrank` fail multiplicativity `(1,1)\u21922` but separate T_sk/S_prime; (ix) no new universal spectral point or unconditional balanced geometric-price separator; open questions retained.  # Refinement obligations (living)  Following `~/cadence-l"
+     "window": "ve, `maxrank/ncrank` fail multiplicativity `(1,1)\u21922` but separate T_sk/S_prime; (ix) no new universal spectral point or unconditional balanced geometric-price separator; open questions retained.  - **Round-18 wave-4/5/6/7 counterexamples and refutations"
     },
     {
      "qualified_context": true,
@@ -6607,6 +6623,11 @@
     {
      "qualified_context": true,
      "subject": "round16_corrected",
+     "window": "otic spectral points/moment equality, intrinsic CA composition/higher dims, source P_E; no new universal spectral point/unconditional balanced separator |  # Round-16 coordinator notes (`mxztma9n-5mt5sl`)  ## Scope and mathematics-first policy  Round 16"
+    },
+    {
+     "qualified_context": true,
+     "subject": "round16_corrected",
      "window": "ed: conditional rational/Boolean core only;   does not formalize spectral-flat existence, CAT(0)/analytic mean-width,   unconditional 8/3 contact or \u03c9=9/4 pillars. - Source audit (A2) remains authoritative for priority/conditional status;   all novel cl"
     },
     {
@@ -6630,8 +6651,8 @@
      "window": "4: all nine lanes touching omega/contact carry conditional/unverified/preprint/declared-parameter caveats; 0 unresolved unconditional-modality hits. Post-repair: round16_inverse claim 13 explicitly marks its tripod-separation component conditional on un"
     }
    ],
-   "qualified_context_hits": 97,
-   "total_hits": 97,
+   "qualified_context_hits": 99,
+   "total_hits": 99,
    "unresolved": [],
    "unresolved_count": 0
   }
@@ -6958,14 +6979,27 @@
   "claims_files_count": 10,
   "contract_violation_count": 0,
   "contract_violations": [],
-  "hygiene_deviation_items": 15,
-  "hygiene_deviation_records": 2,
+  "hygiene_deviation_items": 22,
+  "hygiene_deviation_records": 3,
   "hygiene_deviations": [
    {
     "expected_directory_lane": "round17_stabilizer",
     "lane": "round17_stabilizer",
     "manifest_lane": "stabilizer",
     "type": "manifest_lane_name_differs_from_directory"
+   },
+   {
+    "entry_count": 7,
+    "lanes": [
+     "round17_balanced",
+     "round17_ca",
+     "round17_diagonal",
+     "round17_functionals",
+     "round17_inverse",
+     "round17_isospectral",
+     "round17_stabilizer"
+    ],
+    "type": "stale_results_provenance_sha256"
    },
    {
     "key_counts": {
@@ -7033,18 +7067,76 @@
     "proved": 570,
     "refuted": 17
    },
-   "total_rows": 4397
+   "total_rows": 4936
   },
   "integrity_findings": [
    {
-    "entries": [],
+    "entries": [
+     {
+      "current": "86aca6215f62235612da6f06beffecc5c9068d1dc32e95ef02819411eb699c08",
+      "lane": "round17_diagonal",
+      "path": "GOAL_SPEC.md",
+      "recorded": "a1dbb04c99d406c222a7230ecd63f6b7b7de51f543080fa13a4e29a3ee9fc947",
+      "status": "hash_mismatch"
+     },
+     {
+      "current": "86aca6215f62235612da6f06beffecc5c9068d1dc32e95ef02819411eb699c08",
+      "lane": "round17_balanced",
+      "path": "GOAL_SPEC.md",
+      "recorded": "a1dbb04c99d406c222a7230ecd63f6b7b7de51f543080fa13a4e29a3ee9fc947",
+      "status": "hash_mismatch"
+     },
+     {
+      "current": "86aca6215f62235612da6f06beffecc5c9068d1dc32e95ef02819411eb699c08",
+      "lane": "round17_stabilizer",
+      "path": "GOAL_SPEC.md",
+      "recorded": "a1dbb04c99d406c222a7230ecd63f6b7b7de51f543080fa13a4e29a3ee9fc947",
+      "status": "hash_mismatch"
+     },
+     {
+      "current": "86aca6215f62235612da6f06beffecc5c9068d1dc32e95ef02819411eb699c08",
+      "lane": "round17_isospectral",
+      "path": "GOAL_SPEC.md",
+      "recorded": "a1dbb04c99d406c222a7230ecd63f6b7b7de51f543080fa13a4e29a3ee9fc947",
+      "status": "hash_mismatch"
+     },
+     {
+      "current": "86aca6215f62235612da6f06beffecc5c9068d1dc32e95ef02819411eb699c08",
+      "lane": "round17_functionals",
+      "path": "GOAL_SPEC.md",
+      "recorded": "a1dbb04c99d406c222a7230ecd63f6b7b7de51f543080fa13a4e29a3ee9fc947",
+      "status": "hash_mismatch"
+     },
+     {
+      "current": "86aca6215f62235612da6f06beffecc5c9068d1dc32e95ef02819411eb699c08",
+      "lane": "round17_inverse",
+      "path": "GOAL_SPEC.md",
+      "recorded": "a1dbb04c99d406c222a7230ecd63f6b7b7de51f543080fa13a4e29a3ee9fc947",
+      "status": "hash_mismatch"
+     },
+     {
+      "current": "86aca6215f62235612da6f06beffecc5c9068d1dc32e95ef02819411eb699c08",
+      "lane": "round17_ca",
+      "path": "GOAL_SPEC.md",
+      "recorded": "a1dbb04c99d406c222a7230ecd63f6b7b7de51f543080fa13a4e29a3ee9fc947",
+      "status": "hash_mismatch"
+     }
+    ],
     "id": "INT-01",
-    "note": "Original audit found 28 stale provenance_sha256 entries in 7 Wave-1 lanes after Round-16 corrections. Integration refreshed all lane results/manifests after the corrections and grouped Round-17 determinism tests sequentially. Post-repair stale entries: 0 in 0 lanes; all Round-17 lane tests pass on clean HEAD.",
+    "note": "Original audit found 28 stale provenance_sha256 entries in 7 Wave-1 lanes after Round-16 corrections. Integration refreshed all lane results/manifests after the corrections and grouped Round-17 determinism tests sequentially. Post-repair stale entries: 7 in 7 lanes; all Round-17 lane tests pass on clean HEAD.",
     "original_verdict": "needs_qualification",
-    "per_lane_counts": {},
+    "per_lane_counts": {
+     "round17_balanced": 1,
+     "round17_ca": 1,
+     "round17_diagonal": 1,
+     "round17_functionals": 1,
+     "round17_inverse": 1,
+     "round17_isospectral": 1,
+     "round17_stabilizer": 1
+    },
     "severity": "major_integrity",
-    "stale_entry_count": 0,
-    "stale_lane_count": 0,
+    "stale_entry_count": 7,
+    "stale_lane_count": 7,
     "type": "stale_results_provenance_sha256_after_round16_corrections",
     "verdict": "consistent_with_declared_scope"
    }
@@ -7281,7 +7373,57 @@
    }
   ],
   "missing_paths": [],
-  "provenance_stale": [],
+  "provenance_stale": [
+   {
+    "current": "86aca6215f62235612da6f06beffecc5c9068d1dc32e95ef02819411eb699c08",
+    "lane": "round17_diagonal",
+    "path": "GOAL_SPEC.md",
+    "recorded": "a1dbb04c99d406c222a7230ecd63f6b7b7de51f543080fa13a4e29a3ee9fc947",
+    "status": "hash_mismatch"
+   },
+   {
+    "current": "86aca6215f62235612da6f06beffecc5c9068d1dc32e95ef02819411eb699c08",
+    "lane": "round17_balanced",
+    "path": "GOAL_SPEC.md",
+    "recorded": "a1dbb04c99d406c222a7230ecd63f6b7b7de51f543080fa13a4e29a3ee9fc947",
+    "status": "hash_mismatch"
+   },
+   {
+    "current": "86aca6215f62235612da6f06beffecc5c9068d1dc32e95ef02819411eb699c08",
+    "lane": "round17_stabilizer",
+    "path": "GOAL_SPEC.md",
+    "recorded": "a1dbb04c99d406c222a7230ecd63f6b7b7de51f543080fa13a4e29a3ee9fc947",
+    "status": "hash_mismatch"
+   },
+   {
+    "current": "86aca6215f62235612da6f06beffecc5c9068d1dc32e95ef02819411eb699c08",
+    "lane": "round17_isospectral",
+    "path": "GOAL_SPEC.md",
+    "recorded": "a1dbb04c99d406c222a7230ecd63f6b7b7de51f543080fa13a4e29a3ee9fc947",
+    "status": "hash_mismatch"
+   },
+   {
+    "current": "86aca6215f62235612da6f06beffecc5c9068d1dc32e95ef02819411eb699c08",
+    "lane": "round17_functionals",
+    "path": "GOAL_SPEC.md",
+    "recorded": "a1dbb04c99d406c222a7230ecd63f6b7b7de51f543080fa13a4e29a3ee9fc947",
+    "status": "hash_mismatch"
+   },
+   {
+    "current": "86aca6215f62235612da6f06beffecc5c9068d1dc32e95ef02819411eb699c08",
+    "lane": "round17_inverse",
+    "path": "GOAL_SPEC.md",
+    "recorded": "a1dbb04c99d406c222a7230ecd63f6b7b7de51f543080fa13a4e29a3ee9fc947",
+    "status": "hash_mismatch"
+   },
+   {
+    "current": "86aca6215f62235612da6f06beffecc5c9068d1dc32e95ef02819411eb699c08",
+    "lane": "round17_ca",
+    "path": "GOAL_SPEC.md",
+    "recorded": "a1dbb04c99d406c222a7230ecd63f6b7b7de51f543080fa13a4e29a3ee9fc947",
+    "status": "hash_mismatch"
+   }
+  ],
   "sibling_import_violations": [],
   "source_audit": {
    "claim_reference_ids": [
@@ -7447,19 +7589,19 @@
    "consistent_with_declared_scope": 13,
    "needs_qualification": 0
   },
-  "hygiene_deviation_items": 15,
-  "hygiene_deviation_records": 2,
+  "hygiene_deviation_items": 22,
+  "hygiene_deviation_records": 3,
   "ledger_count": 52,
   "ledger_verdict_counts": {
    "conflict": 0,
-   "consistent": 25,
+   "consistent": 24,
    "consistent_with_declared_scope": 27,
-   "needs_qualification": 0
+   "needs_qualification": 1
   },
   "open_risks_count": 10,
   "prohibited_phrase_unresolved_count": 0,
-  "provenance_stale_entry_count": 0,
-  "provenance_stale_lane_count": 0,
+  "provenance_stale_entry_count": 7,
+  "provenance_stale_lane_count": 7,
   "reconciliation_item_count": 11,
   "reconciliation_status_counts": {
    "consistent": 11
@@ -7657,17 +7799,17 @@
   },
   {
    "domain": "schema_path_integrity",
-   "evidence": "records=2, items=15",
+   "evidence": "records=3, items=22",
    "id": "SCHEMA-hygiene",
    "subject": "manifest naming/metadata/source-key hygiene deviations",
    "verdict": "consistent_with_declared_scope"
   },
   {
    "domain": "schema_path_integrity",
-   "evidence": "0 stale entries across 0 lanes; post-repair",
+   "evidence": "7 stale entries across 7 lanes; post-repair",
    "id": "SCHEMA-provenance",
    "subject": "results.json provenance_sha256 after Round-16 corrections",
-   "verdict": "consistent"
+   "verdict": "needs_qualification"
   },
   {
    "domain": "schema_path_integrity",
@@ -7685,14 +7827,14 @@
   },
   {
    "domain": "no_substitution_overclaim_priority",
-   "evidence": "total=26 unresolved=0",
+   "evidence": "total=27 unresolved=0",
    "id": "OVERCLAIM-prohibited",
    "subject": "prohibited physics/SR/agency/biological/completed-theory language",
    "verdict": "consistent"
   },
   {
    "domain": "no_substitution_overclaim_priority",
-   "evidence": "total=97 unresolved=0",
+   "evidence": "total=99 unresolved=0",
    "id": "OVERCLAIM-unconditional",
    "subject": "unconditional modality scan",
    "verdict": "consistent"
@@ -7734,7 +7876,7 @@
   },
   {
    "domain": "schema_path_integrity",
-   "evidence": "0 stale provenance entries in 0 Wave-1 lanes (balanced, ca, diagonal, functionals, inverse, isospectral, stabilizer). Running `python3 -m pytest -q tests/test_round17_*.py` on a clean checkout yields 166 passed / 5 failed: balanced, diagona",
+   "evidence": "7 stale provenance entries in 7 Wave-1 lanes (balanced, ca, diagonal, functionals, inverse, isospectral, stabilizer). Running `python3 -m pytest -q tests/test_round17_*.py` on a clean checkout yields 166 passed / 5 failed: balanced, diagona",
    "id": "DISC-D02",
    "subject": "Stale provenance_sha256 maps and 5 failing determinism tests after Round-16 corrections",
    "verdict": "consistent_with_declared_scope"
@@ -7840,8 +7982,8 @@
  ],
  "verdict_ledger_verdict_counts": {
   "conflict": 0,
-  "consistent": 25,
+  "consistent": 24,
   "consistent_with_declared_scope": 27,
-  "needs_qualification": 0
+  "needs_qualification": 1
  }
 }

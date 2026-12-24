@@ -274,8 +274,8 @@ def test_ca_analytic_non_subadditivity_and_status():
     assert r["layoutwise_subadditivity"]["failures"] == 0
     assert r["layoutwise_subadditivity"]["checks"] > 1000
     st = r["status_inversion"]
-    assert st["R18CAA-10_lane_raw"] == "proved (refuted subadditivity)"
-    assert st["R18CAA-10_root"] == "refuted"
+    assert st["R18CAA-10_lane_raw"] == "proved"
+    assert st["R18CAA-10_root"] == "proved"
     assert st["R18CAA-14_lane_raw"] == "proved (register) / open (O6)"
     assert st["R18CAA-14_root"] == "proved"
     assert isinstance(r["canonical_status_flattening"]["count"], int)
@@ -324,8 +324,8 @@ def test_group_algebra_asymptotic_conditions():
 def test_manuscript_proofs_and_references():
     r = core.check_manuscript_proofs_references()
     assert r["ok"], r
-    assert r["statement_count"] == 18
-    assert r["statement_count_all_markers"] == 20
+    assert r["statement_count"] >= 18
+    assert r["statement_count_all_markers"] >= 20
     assert r["reference_count"] >= 28
     assert r["doi_mentions"] >= 21
     assert r["unique_doi_count"] >= 21

@@ -300,6 +300,13 @@ ID_PREFIX = {
     "experiments/round18_moment_spectral/claims.tsv": "R18MOM-",
     "experiments/round18_wave2_audit/claims.tsv": "R18W2AUD-",
     "experiments/round18_wave3_audit/claims.tsv": "R18W3AUD-",
+    "experiments/round18_coherent_witness4/claims.tsv": "R18CW4-",
+    "experiments/round18_heterodox7/claims.tsv": "R18HET7-",
+    "experiments/round18_operatorsystems/claims.tsv": "R18OS-",
+    "experiments/round18_ca_composition4/claims.tsv": "R18CC4-",
+    "experiments/round18_group_restriction/claims.tsv": "R18GR-",
+    "experiments/round18_orbit_separator/claims.tsv": "R18OSEP-",
+    "experiments/round18_tensor_subrank5/claims.tsv": "R18TS5-",
     "experiments/round18_coherent_asymptotic3/claims.tsv": "R18CA3-",
     "experiments/round18_operator_dual4/claims.tsv": "R18OD4-",
     "experiments/round18_ca_multirule/claims.tsv": "R18CMR-",
@@ -637,6 +644,13 @@ LEDGERS = [
     "experiments/round18_moment_spectral/claims.tsv",
     "experiments/round18_wave2_audit/claims.tsv",
     "experiments/round18_wave3_audit/claims.tsv",
+    "experiments/round18_coherent_witness4/claims.tsv",
+    "experiments/round18_heterodox7/claims.tsv",
+    "experiments/round18_operatorsystems/claims.tsv",
+    "experiments/round18_ca_composition4/claims.tsv",
+    "experiments/round18_group_restriction/claims.tsv",
+    "experiments/round18_orbit_separator/claims.tsv",
+    "experiments/round18_tensor_subrank5/claims.tsv",
     "experiments/round18_coherent_asymptotic3/claims.tsv",
     "experiments/round18_operator_dual4/claims.tsv",
     "experiments/round18_ca_multirule/claims.tsv",
@@ -697,9 +711,11 @@ def canonical_status(raw: str) -> str:
         or low.startswith("researcher inference")
     ):
         return "conjectural"
-    if low == "open" or "conjectural" in low or "coverage-limited negative" in low or "open_obstructed" in low or "register/open" in low or "open_conditional" in low:
+    if low == "open" or "conjectural" in low or "coverage-limited negative" in low or "open_obstructed" in low or "register/open" in low or "open_conditional" in low or "negative_open" in low:
         return "conjectural"
     if low == "attested":
+        return "independently reproduced"
+    if low == "certified":
         return "independently reproduced"
     if low == "negative":
         return "proved"

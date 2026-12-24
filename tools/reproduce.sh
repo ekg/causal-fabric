@@ -393,6 +393,13 @@ python3 -m experiments.round18_operator_matroids.run_all >/tmp/causal_fabric_rou
 python3 -m experiments.round18_moment_spectral.run_all >/tmp/causal_fabric_round18_moment_spectral.log
 python3 -m experiments.round18_wave2_audit.run_all >/tmp/causal_fabric_round18_wave2_audit.log
 python3 -m experiments.round18_wave3_audit.run_all >/tmp/causal_fabric_round18_wave3_audit.log
+python3 -m experiments.round18_coherent_witness4.run_all >/tmp/causal_fabric_round18_coherent_witness4.log
+python3 -m experiments.round18_heterodox7.run_all >/tmp/causal_fabric_round18_heterodox7.log
+python3 -m experiments.round18_operatorsystems.run_all >/tmp/causal_fabric_round18_operatorsystems.log
+python3 -m experiments.round18_ca_composition4.run_all >/tmp/causal_fabric_round18_ca_composition4.log
+python3 -m experiments.round18_group_restriction.run_all >/tmp/causal_fabric_round18_group_restriction.log
+python3 -m experiments.round18_orbit_separator.run_all >/tmp/causal_fabric_round18_orbit_separator.log
+python3 -m experiments.round18_tensor_subrank5.run_all >/tmp/causal_fabric_round18_tensor_subrank5.log
 python3 -m experiments.round18_coherent_asymptotic3.run_all >/tmp/causal_fabric_round18_coherent_asymptotic3.log
 python3 -m experiments.round18_operator_dual4.run_all >/tmp/causal_fabric_round18_operator_dual4.log
 python3 -m experiments.round18_ca_multirule.run_all >/tmp/causal_fabric_round18_ca_multirule.log

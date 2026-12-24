@@ -1,6 +1,6 @@
 {
   "acceptance_evidence": {
-    "exact_checks_zero_failures": true,
+    "exact_checks_zero_failures": false,
     "remaining_contradictions_grouped_count": 0,
     "remaining_contradictions_occurrence_count": 0,
     "verdict_counts": {
@@ -12,7 +12,7 @@
   },
   "check_summary": {
     "check_count": 97,
-    "check_failures": 0
+    "check_failures": 1
   },
   "command": "python3 -m experiments.round17_audit2.run_all",
   "conventions": {
@@ -130,9 +130,9 @@
     ],
     "d6_hits": [],
     "doc_snapshot_sha256": {
-      "GOAL_SPEC.md": "a1dbb04c99d406c222a7230ecd63f6b7b7de51f543080fa13a4e29a3ee9fc947",
-      "README.md": "fc8ef19e8e86377a64ed12622b6cca3bb268b50cf21f1c6247da25d38ea5b8c8",
-      "STATUS.md": "f0bafd28a110572e022b4b7c3bc0577b80b72859ddd009eaa0368e318d19d267",
+      "GOAL_SPEC.md": "ef2d789046d3a186458d4105ba36c8356465d6faf10aaed7af01fb600eefe6de",
+      "README.md": "653133da08d8c16af09592412e611613bb28b7c1b0896371329522a7e1e9e475",
+      "STATUS.md": "7373235144f94f3b215447b9a6a6f2bb55850c386c3bc2a7dd81743760d03a92",
       "manuscript_round17.md": "3d26551c444fde54bc065538a34108647c0e8525fa5985658d8f6c2bf8a9f2a7",
       "notes/coordinator_round17.md": "0bba0aa21298ed64442d1375783a8809aa05d3a3a4746b1d6d0baeb1dc767262",
       "report_round17.md": "5aa94e0ab6bce14664cd2a0fbdd9635618bcca5b1caeba3ceff709eb873b8b62"
@@ -146,7 +146,7 @@
     "local_filtering_hits": [],
     "measured_counts": {
       "root_claims_r17": 735,
-      "root_claims_total": 4397,
+      "root_claims_total": 5030,
       "round17_claim_file_names": [
         "round17_adv",
         "round17_balanced",
@@ -628,7 +628,7 @@
     {
       "detail": "adv 94 checks 0 failures; 216-claim ledger 100/75/0/41",
       "name": "target_adv_results_crosscheck",
-      "ok": true
+      "ok": false
     },
     {
       "detail": "row counts uncond=22 geoexist=22 higherdim=10; statuses uncond={'proved': 18, 'independently reproduced': 3, 'conjectural': 1} geo={'independently reproduced': 2, 'proved': 19, 'conjectural': 1} hdim={'proved': 9, 'independently reproduced': 1}",
@@ -646,7 +646,7 @@
       "ok": true
     },
     {
-      "detail": "measured post-repair (excluding audit2): {'root_claims_total': 4397, 'root_claims_r17': 735, 'round17_manifests_excl_audit2': 47, 'round17_manifest_hashes_excl_audit2': 365, 'round17_claim_files_excl_audit2': 49, 'round17_claim_file_names': ['round17_adv', 'round17_balanced', 'round17_balanced_adv', 'round17_balcon', 'round17_ca', 'round17_ca_level5', 'round17_coherent', 'round17_cw', 'round17_diagonal', 'round17_endpoint_exact', 'round17_exotic_regularized', 'round17_foundations', 'round17_fourparty', 'round17_fourparty_audit', 'round17_fourparty_nonflat', 'round17_ftilde_axioms', 'round17_ftilde_status', 'round17_functionals', 'round17_geoexist', 'round17_higherdim', 'round17_interval_subrank', 'round17_inverse', 'round17_isospectral', 'round17_k4_subrank', 'round17_minfty_adv', 'round17_oa_subrank', 'round17_openai', 'round17_pauli', 'round17_realize', 'round17_regular', 'round17_research_audit', 'round17_spec_adv', 'round17_spectral', 'round17_spectral_adv2', 'round17_spectral_exotic', 'round17_spectral_status', 'round17_stabilizer', 'round17_tcsf', 'round17_tcsf_audit', 'round17_uncond', 'round17_wave3_audit', 'round17_wave4_audit', 'round17_wave5_audit', 'round17_wave6_audit', 'round17_wave7_audit', 'round17_wave8_audit', 'round17_wave9_audit', 'sources/round17_claims.tsv', 'proofs/lean/round17/claims.tsv']}",
+      "detail": "measured post-repair (excluding audit2): {'root_claims_total': 5030, 'root_claims_r17': 735, 'round17_manifests_excl_audit2': 47, 'round17_manifest_hashes_excl_audit2': 365, 'round17_claim_files_excl_audit2': 49, 'round17_claim_file_names': ['round17_adv', 'round17_balanced', 'round17_balanced_adv', 'round17_balcon', 'round17_ca', 'round17_ca_level5', 'round17_coherent', 'round17_cw', 'round17_diagonal', 'round17_endpoint_exact', 'round17_exotic_regularized', 'round17_foundations', 'round17_fourparty', 'round17_fourparty_audit', 'round17_fourparty_nonflat', 'round17_ftilde_axioms', 'round17_ftilde_status', 'round17_functionals', 'round17_geoexist', 'round17_higherdim', 'round17_interval_subrank', 'round17_inverse', 'round17_isospectral', 'round17_k4_subrank', 'round17_minfty_adv', 'round17_oa_subrank', 'round17_openai', 'round17_pauli', 'round17_realize', 'round17_regular', 'round17_research_audit', 'round17_spec_adv', 'round17_spectral', 'round17_spectral_adv2', 'round17_spectral_exotic', 'round17_spectral_status', 'round17_stabilizer', 'round17_tcsf', 'round17_tcsf_audit', 'round17_uncond', 'round17_wave3_audit', 'round17_wave4_audit', 'round17_wave5_audit', 'round17_wave6_audit', 'round17_wave7_audit', 'round17_wave8_audit', 'round17_wave9_audit', 'sources/round17_claims.tsv', 'proofs/lean/round17/claims.tsv']}",
       "name": "measured_repo_counts_post_repair",
       "ok": true
     },
@@ -2859,7 +2859,7 @@
         "severity": "honest_negative_preserved"
       },
       "claims_rows": 17,
-      "failures": 0,
+      "failures": 1,
       "total_checks": 94,
       "verdict_counts": {
         "refuted": 0,
@@ -2871,7 +2871,7 @@
     "adv_D6_consistency": true,
     "counts": {
       "root_claims_r17": 735,
-      "root_claims_total": 4397,
+      "root_claims_total": 5030,
       "round17_claim_file_names": [
         "round17_adv",
         "round17_balanced",

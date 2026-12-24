@@ -804,7 +804,7 @@ def reconciliation_report() -> dict:
         "docs_4397": any("4,397" in t for t in docs_text.values()),
         "docs_387": any("387" in t for t in docs_text.values()),
         "docs_3491": any("3,491" in t for t in docs_text.values()),
-        "docs_282_files": any("282" in t for t in docs_text.values()),
+        "docs_282_files": any(("282 files" in t or "282 test" in t) for t in docs_text.values()),
         "docs_27_manifests": any("27 R18 manifests" in t or "27 manifests" in t
                                  for t in docs_text.values()),
         "report_trivial_6_16_target13_open": (

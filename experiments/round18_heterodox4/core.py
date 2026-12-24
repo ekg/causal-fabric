@@ -1412,9 +1412,9 @@ def manifest_integrity_report() -> Dict[str, Any]:
             issues.append("results_bytes mismatch")
         src = m.get("source_sha256") or m.get("owned_source_sha256") or {}
         for rel, h in src.items():
-            p = ROOT / rel
+            p = base / rel
             if not p.exists():
-                p = base / rel
+                p = ROOT / rel
             if not p.exists():
                 issues.append("missing source " + str(rel))
                 continue

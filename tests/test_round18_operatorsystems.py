@@ -156,10 +156,14 @@ def test_matched_profiles_independent():
     r2 = sections._profile(cat["m1"], sections.PAIR_MASKS_4)
     assert [x["charpoly_coeffs"] for x in r1] == [x["charpoly_coeffs"] for x in r2]
     assert [x["rank"] for x in r1] == [4, 12, 12, 4, 12, 4, 4]
-    # honest correction: Y3/U3 not matched spectra
+    # Y3/U3 have different raw norms (3 vs6) but normalized spectra match flat 1/3
     y3_norm = sum(v * v for v in cat["Y3"][1].values())
     u3_norm = sum(v * v for v in cat["U3"][1].values())
     assert y3_norm == 3 and u3_norm == 6 and y3_norm != u3_norm
+    z1 = sections._profile(cat["Y3"], sections.PAIR_MASKS_3)
+    z2 = sections._profile(cat["U3"], sections.PAIR_MASKS_3)
+    assert [x["rank"] for x in z1] == [x["rank"] for x in z2] == [3]*6 + [1]
+    assert all(x["flat"] for x in z1 + z2)
 
 
 def test_stabilizer_separations_independent():

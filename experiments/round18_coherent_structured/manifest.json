@@ -1,0 +1,46 @@
+{
+  "check_count": 9,
+  "claim_count": 14,
+  "command": "python3 -m experiments.round18_coherent_structured.run_all",
+  "evidence_type": "exact symbolic Fourier-block rank theorems CSTR-1/2/3 with exact rank/signature certificates; exact rational tight constructions at N=4,16 for three sqrtN families including all map entries; exact contractions for n=1,2 boxes and N=8/N=16 character certificates; exact target/frontier/obstruction/gap tables; primary source response ids and quote hashes",
+  "lane": "round18_coherent_structured",
+  "notes": "Three new structured sqrtN upper bounds (coset-structured diagonal-output, singleton-output subgroup, affine-character diagonal) with exact tight r=2^n=sqrt(4^n) rational tensor-power certificates; all-n target obstruction for sqrtN and pair-class character families; no structured witness r>=7 at n=2 and no n=3/4 lower-bound improvement; honest coherent-vs-monomial gap characterization and open ledger.",
+  "notes_file": "notes.md",
+  "owner": "round18-coherent-structured",
+  "parameters": {
+    "caps": {
+      "backtracking_search": "not used",
+      "black_box_optimization": "not used",
+      "box_enumeration": "not performed in this lane",
+      "exact_contraction_r_max": 6,
+      "matrix_dimension_max": 16,
+      "note": "bounded exact computations certify finite facts only",
+      "sqrt_fourier_tables_n_max": 8,
+      "subgroup_signature_N_max": 16,
+      "target_tables_n_max": 8,
+      "tensor_powers_certified_n_max": 2,
+      "unbounded_search": "not used"
+    },
+    "exact_arithmetic": "Python int and fractions.Fraction; F_2 bit labels; no floats, no RNG, no clock, no third-party numerical library, no sibling imports",
+    "field": "Q for all finite certificates; C via cited CVZ/KMZ definitions and committed sibling text",
+    "no_floating_point": true,
+    "no_randomness": true,
+    "no_sibling_imports": true,
+    "no_wall_clock": true
+  },
+  "prefix": "R18CSTR-",
+  "results_bytes": 96992,
+  "results_file": "data/results.json",
+  "results_sha256": "fb9573908e86daf6f3b2eb9cffd99ebbc8b033e9b3decc7117822783e3278ea9",
+  "round": 18,
+  "source_sha256": {
+    "experiments/round18_coherent_structured/__init__.py": "6458b7f65703f215fda54e292505d8910119a4a02e3c530477bd0e41a44f1c1b",
+    "experiments/round18_coherent_structured/claims.tsv": "b0ee5e47b603039a3de0c2ffadc610877cf4585272b818a27fcee403036f3781",
+    "experiments/round18_coherent_structured/core.py": "513dbc791109e0c9705b4846e32870a09711c20e753f5988b715dc902bf64d6c",
+    "experiments/round18_coherent_structured/notes.md": "bc1f5bbf9b6c24ba99f25fee215a6fcc9b0ed8eef4faeddf866252f610f04783",
+    "experiments/round18_coherent_structured/run_all.py": "c4f13e9a7ddbeb3f8c6b36a5f84b84fe9a1e46c567429401641d738556acef25",
+    "experiments/round18_coherent_structured/sections.py": "9b03636a69f84cd1743b73702635354288b048375f4852edcb097e8d14afe1cb",
+    "tests/test_round18_coherent_structured.py": "f066f0c517313e240d3f28723836b236b2bcaf720b33231834b4b0eca626218f"
+  },
+  "test_command": "python3 -m pytest -q tests/test_round18_coherent_structured.py"
+}

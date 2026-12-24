@@ -1,0 +1,2812 @@
+{
+  "check_count": 12,
+  "checks": [
+    {
+      "id": "A01",
+      "name": "target provenance and text-only read inventory",
+      "ok": true,
+      "summary": "34 target files hashed; no target module imported"
+    },
+    {
+      "id": "A02",
+      "name": "target manifests, schemas, owners, prefixes, statuses and hashes",
+      "ok": true,
+      "summary": "mismatches: none"
+    },
+    {
+      "id": "A03",
+      "name": "resource lane exact recomputation",
+      "ok": true,
+      "summary": "q-table rows 41; star n=4; chain; serial/product/direct-sum/amortization/XOR; mismatches: none"
+    },
+    {
+      "id": "A04",
+      "name": "CA recovery embedding, causal-cone and Rule-150 recomputation",
+      "ok": true,
+      "summary": "rule150 rows 38; intrinsic rows 38; attainment rows 27; mismatches: none"
+    },
+    {
+      "id": "A05",
+      "name": "CA recovery product-box DP and communication-constrained depth ratio",
+      "ok": true,
+      "summary": "box_dp 36 rows; depth rows [{'d': 2, 'cost_depth1': 9, 'cost_depth_d': 6, 'min_depth_under_3d': 2, 'ratio_d_over_1': 2}, {'d': 3, 'cost_depth1': 27, 'cost_depth_d': 9, 'min_depth_under_3d': 3, 'ratio_d_over_1': 3}, {'d': 4, 'cost_depth1': 81, 'cost_depth_d': 12, 'min_depth_under_3d': 4, 'ratio_d_over_1': 4}, {'d': 5, 'cost_depth1': 243, 'cost_depth_d': 15, 'min_depth_under_3d': 5, 'ratio_d_over_1': 5}]"
+    },
+    {
+      "id": "A06",
+      "name": "cybernetics one-shot hitting/Helly, Ashby bound and failures",
+      "ok": true,
+      "summary": "Ashby scans D=2/3 x A=2/3; 0 violations; witnesses reproduced"
+    },
+    {
+      "id": "A07",
+      "name": "cybernetics belief DP, interactive universe, probe/memory/adaptation counts",
+      "ok": true,
+      "summary": "4096-frame universe 4096/4096 belief agreement; example counts recomputed; claim-denominator discrepancies recorded in register"
+    },
+    {
+      "id": "A08",
+      "name": "prior-art metadata/source ledger spot checks",
+      "ok": true,
+      "summary": "sources 27; searches 9; fetches 31; quote hashes 50/50; records 27/27"
+    },
+    {
+      "id": "A09",
+      "name": "Revision 2 compliance, scope naming, manuscript/CA scope and overclaim scan",
+      "ok": true,
+      "summary": "clauses_present=True; suspicious_non_negated=0"
+    },
+    {
+      "id": "A10",
+      "name": "own-lane AST discipline (no floats/RNG/clock/third-party/sibling)",
+      "ok": true,
+      "summary": "modules 5 scanned; no floats=True; no forbidden=True; no sibling=True"
+    },
+    {
+      "id": "A11",
+      "name": "target-lane AST discipline (text-only scan)",
+      "ok": true,
+      "summary": "modules 12 scanned"
+    },
+    {
+      "id": "A12",
+      "name": "caps vs analytic separation and finite-only promotion review",
+      "ok": true,
+      "summary": "bounded recomputations stay within declared caps; all-n target claims cite analytic proofs and explicit open items; see scope_review"
+    }
+  ],
+  "claim_count": 12,
+  "claim_ids": [
+    "R19AAUD-01",
+    "R19AAUD-02",
+    "R19AAUD-03",
+    "R19AAUD-04",
+    "R19AAUD-05",
+    "R19AAUD-06",
+    "R19AAUD-07",
+    "R19AAUD-08",
+    "R19AAUD-09",
+    "R19AAUD-10",
+    "R19AAUD-11",
+    "R19AAUD-12"
+  ],
+  "command": "python3 -m experiments.round19_applied_audit.run_all",
+  "conventions": {
+    "arithmetic": "int, fractions.Fraction, GF(2) cyclic bit masks, exact set partitions; symbolic log2 integer products with exact floor/ceil; no floats, RNG, clock, third-party or sibling imports",
+    "caps": {
+      "ca_box_dp_d": [
+        2,
+        3
+      ],
+      "ca_box_radius_max": 2,
+      "ca_cone_n_max": 11,
+      "ca_depth_dp_d": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "ca_formula_n_max": 60,
+      "ca_order_multiply_cap": 500000,
+      "ca_order_n_max": 43,
+      "cyb_fsm_m_max": 2,
+      "cyb_interactive_T": 2,
+      "cyb_interactive_X_D_A_Y": 2,
+      "cyb_universe_a_max": 3,
+      "cyb_universe_d_max": 3,
+      "cyb_universe_z_max": 3,
+      "note": "bounded exact recomputation certifies the declared finite target instances only; all-n statements are audited against the target lane's declared analytic proof and remain the target lane's claim",
+      "resource_max_m": 12,
+      "resource_partition_enum_n": 4,
+      "resource_q_table_max": 12
+    },
+    "read_only_targets": [
+      "round19_resource",
+      "round19_ca_recovery",
+      "round19_cybernetics",
+      "round19_prior_art"
+    ],
+    "root_docs_read_only": [
+      "ROUND19_BRIEF.md",
+      "manuscript_cellular_spacetime.md"
+    ]
+  },
+  "discipline": {
+    "own": {
+      "no_floats": true,
+      "no_forbidden": true,
+      "no_sibling_imports": true,
+      "rows": [
+        {
+          "exists": true,
+          "float_literals": 0,
+          "forbidden_imports": [],
+          "path": "experiments/round19_applied_audit/__init__.py",
+          "sibling_imports": []
+        },
+        {
+          "exists": true,
+          "float_literals": 0,
+          "forbidden_imports": [],
+          "path": "experiments/round19_applied_audit/core.py",
+          "sibling_imports": []
+        },
+        {
+          "exists": true,
+          "float_literals": 0,
+          "forbidden_imports": [],
+          "path": "experiments/round19_applied_audit/sections.py",
+          "sibling_imports": []
+        },
+        {
+          "exists": true,
+          "float_literals": 0,
+          "forbidden_imports": [],
+          "path": "experiments/round19_applied_audit/run_all.py",
+          "sibling_imports": []
+        },
+        {
+          "exists": true,
+          "float_literals": 0,
+          "forbidden_imports": [],
+          "path": "tests/test_round19_applied_audit.py",
+          "sibling_imports": []
+        }
+      ]
+    }
+  },
+  "discrepancy_register": [
+    {
+      "claim": "R19CYB-07",
+      "evidence": {
+        "claim_stated_memoryless_total": 4,
+        "claim_text_stated_history_total": 4,
+        "recomputed_history_total": 8,
+        "recomputed_memoryless_total": 4
+      },
+      "finding": "claim text '1 of 4 full-history T=2 strategies' vs exact enumeration total 8 (a0 in A=2 x sigma1: Y->A=4); 1 wins",
+      "id": "R19AAUD-D1",
+      "lane": "round19_cybernetics",
+      "remediation": "correct R19CYB-07 claim text to '1 of 8 full-history T=2 strategies' and record history_strategy_total=8 in results.json probe example; no result changes",
+      "severity": "minor"
+    },
+    {
+      "claim": "R19CYB-08",
+      "evidence": {
+        "claim_text_stated_m1_total": 256,
+        "recomputed_history_total": 128,
+        "recomputed_history_winning": 16,
+        "recomputed_m1_total": 4,
+        "recomputed_m1_winning": 0,
+        "recomputed_m2_total": 256,
+        "recomputed_m2_winning": 24
+      },
+      "finding": "claim text and notes sec.4.3 say '0/256 m=1 controllers win'; the m=1 controller class has A^(m*Y)*m^(m*Y)=4*1=4 elements, all losing (equivalent to the 4 memoryless policies)",
+      "id": "R19AAUD-D2",
+      "lane": "round19_cybernetics",
+      "remediation": "correct to '0/4 m=1 controllers'; keep 24/256 for m=2; optionally add an explicit m=1 enumeration record to results.json memory_necessity",
+      "severity": "minor"
+    },
+    {
+      "claim": "R19RES-04 / T5",
+      "evidence": {
+        "accounting_note": "composed_json has internal_vertices=0, edges=2, source_edges=1, depth=2; in the strict BRIEF graph signature a depth-2 chain with one source edge has one intermediate graph vertex. The lane's T5 accounting treats the component-boundary splice as uncharged (boundary decoder/source uncharged), which must be declared explicitly. The strict inequality counterexample (depth 2/edges 2/comm_product 4 vs 1/1/2) is unaffected.",
+        "composed_json": {
+          "active_edges": 2,
+          "active_span": 0,
+          "comm_product": 4,
+          "depth": 2,
+          "edges": 2,
+          "interaction_vertices": 0,
+          "internal_vertices": 0,
+          "local_max_table": 0,
+          "local_sum_table": 0,
+          "max_classes": 2,
+          "max_span": 0,
+          "source_edges": 1,
+          "sum_classes": 4
+        },
+        "composed_recomputed": {
+          "active_edges": 2,
+          "active_span": 0,
+          "comm_product": 4,
+          "depth": 2,
+          "edges": 2,
+          "interaction_vertices": 0,
+          "internal_vertices": 0,
+          "local_max_table": 0,
+          "local_sum_table": 0,
+          "max_classes": 2,
+          "max_span": 0,
+          "source_edges": 1,
+          "sum_classes": 4
+        },
+        "counterexample_holds": true,
+        "direct_optimal_vector": {
+          "active_edges": 1,
+          "active_span": 0,
+          "comm_product": 2,
+          "depth": 1,
+          "edges": 1,
+          "interaction_vertices": 0,
+          "internal_vertices": 0,
+          "local_max_table": 0,
+          "local_sum_table": 0,
+          "max_classes": 2,
+          "max_span": 0,
+          "source_edges": 1,
+          "sum_classes": 2
+        },
+        "step_vector": {
+          "active_edges": 1,
+          "active_span": 0,
+          "comm_product": 2,
+          "depth": 1,
+          "edges": 1,
+          "interaction_vertices": 0,
+          "internal_vertices": 0,
+          "local_max_table": 0,
+          "local_sum_table": 0,
+          "max_classes": 2,
+          "max_span": 0,
+          "source_edges": 1,
+          "sum_classes": 2
+        }
+      },
+      "finding": "composed_vector for id2 o id2 is depth=2, edges=2, source_edges=1, internal_vertices=0. In the strict BRIEF graph signature a depth-2 chain with one source edge has one intermediate vertex; the lane implicitly treats the R1-output/R2-input splice as an uncharged boundary (local tables 0). Counterexample strict inequalities are unaffected.",
+      "id": "R19AAUD-D3",
+      "lane": "round19_resource",
+      "remediation": "declare the boundary-splice accounting convention in T5 (interface vertex uncharged because boundary decoders are uncharged) or report internal_vertices=1 for the glued realization; either way state which vector is the canonical resource signature",
+      "severity": "moderate"
+    },
+    {
+      "claim": "R19RES-03 / q6 tradeoff table",
+      "evidence": {
+        "M2": {
+          "M": 2,
+          "comm_ceil": 3,
+          "comm_exact_int_bits": 3,
+          "comm_floor": 3,
+          "feasible": true,
+          "k_min_active_edges": 3,
+          "min_comm_product": 8,
+          "min_sum_classes": 6,
+          "penalty_ratio": "4/3"
+        },
+        "M3": {
+          "M": 3,
+          "comm_ceil": 3,
+          "comm_exact_int_bits": null,
+          "comm_floor": 2,
+          "feasible": true,
+          "k_min_active_edges": 2,
+          "min_comm_product": 6,
+          "min_sum_classes": 5,
+          "penalty_ratio": "1"
+        },
+        "M6": {
+          "M": 6,
+          "comm_ceil": 3,
+          "comm_exact_int_bits": null,
+          "comm_floor": 2,
+          "feasible": true,
+          "k_min_active_edges": 1,
+          "min_comm_product": 6,
+          "min_sum_classes": 5,
+          "penalty_ratio": "1"
+        },
+        "exact_integer_reasoning": {
+          "M2": "2*2*2=8 >= 6 with each <= 2; 2^2=4<6 so k=3 minimal; product 8; ratio 8/6=4/3 symbolic; ceil_log2(6)=ceil_log2(8)=3 so the fixed-length integer bit penalty is 0 (no fractional log claimed)",
+          "M3": "2*3=6 >= 6 with each <= 3; k=2; sum 2+3=5; 2^2<6 so k=2 is minimal",
+          "M6": "one edge with 6 classes: 6 <= 6, product 6 >= 6, k=1, sum 6"
+        },
+        "json_M2": {
+          "M": 2,
+          "bit_penalty": {
+            "exact_int_bits": null,
+            "from": 6,
+            "ratio": "4/3",
+            "symbol": "log2(8/6)",
+            "to": 8
+          },
+          "comm_log2": {
+            "ceil": 3,
+            "exact_int_bits": 3,
+            "floor": 3,
+            "product": 8,
+            "symbol": "log2(8)"
+          },
+          "feasible": true,
+          "k_min_active_edges": 3,
+          "min_comm_product": 8,
+          "min_sum_classes": 6
+        },
+        "json_M3": {
+          "M": 3,
+          "bit_penalty": {
+            "exact_int_bits": 0,
+            "from": 6,
+            "ratio": "1",
+            "symbol": "log2(6/6)",
+            "to": 6
+          },
+          "comm_log2": {
+            "ceil": 3,
+            "exact_int_bits": null,
+            "floor": 2,
+            "product": 6,
+            "symbol": "log2(6)"
+          },
+          "feasible": true,
+          "k_min_active_edges": 2,
+          "min_comm_product": 6,
+          "min_sum_classes": 5
+        },
+        "json_M6": {
+          "M": 6,
+          "bit_penalty": {
+            "exact_int_bits": 0,
+            "from": 6,
+            "ratio": "1",
+            "symbol": "log2(6/6)",
+            "to": 6
+          },
+          "comm_log2": {
+            "ceil": 3,
+            "exact_int_bits": null,
+            "floor": 2,
+            "product": 6,
+            "symbol": "log2(6)"
+          },
+          "feasible": true,
+          "k_min_active_edges": 1,
+          "min_comm_product": 6,
+          "min_sum_classes": 5
+        }
+      },
+      "finding": "results.json q6_detail M=6 row has min_sum_classes=5 while the notes example lists sum=5 only for M=3. The JSON value is correct (min sum over any edge count with each q_i<=M is 2+3=5), but the text can be misread as the k=1 sum (6).",
+      "id": "R19AAUD-D4",
+      "lane": "round19_resource",
+      "remediation": "state in notes.md sec.3 and the schema that k_min_active_edges, min_comm_product and min_sum_classes are separate optima over possibly different edge counts, and that at M=6 the min sum is attained by the two-edge (2,3) star",
+      "severity": "minor"
+    },
+    {
+      "claim": "R19RES-01/02/03 + notes title",
+      "evidence": {
+        "declares_empty_meet": true,
+        "declares_layers_or_unrolling": false,
+        "explicit_caps": true,
+        "finite_not_asymptotic": true,
+        "integer_ceil_bits": false,
+        "non_claim_disclaimer": true,
+        "prior_art_anchor_ledger": false,
+        "spacetime_mentions": 2
+      },
+      "finding": "base object is called 'finite deterministic spacetime networks' in the lane title/claims while the static BASE model declares no layered time/state semantics. Revision 2 clause 1 reserves 'spacetime network' for layered/time-unrolling presentations (the pseudo-metric is a declared line geometry, not time).",
+      "id": "R19AAUD-D5",
+      "lane": "round19_resource",
+      "remediation": "align resource lane wording to 'finite deterministic acyclic message network' (or declare the line coordinate as a spatial/layered semantics explicitly); no mathematical result changes",
+      "severity": "minor"
+    },
+    {
+      "claim": "R19CA-06 / R19CA-08 terminology",
+      "evidence": {
+        "equality_n": [
+          4,
+          5,
+          8,
+          16,
+          32
+        ],
+        "even_equality": [
+          4,
+          8,
+          16,
+          32
+        ],
+        "max_ratio": "14563/9",
+        "max_ratio_matches_lane": true,
+        "max_ratio_n": 37,
+        "n5_attained": true,
+        "no_odd_in_7_43": true,
+        "odd_equality": [
+          5
+        ],
+        "powers_of_two_attained": true,
+        "rows": 27
+      },
+      "finding": "task/brief vocabulary 'rho_rect' has no symbol in the lane; the declared coordinates are circular rho, layout-minimized R_circ/R_tw, Lambda, and product-box per-axis radii rho_i (all audited). R19CA-08 'no odd n in [7,43]' is implicitly within 3 not dividing n.",
+      "id": "R19AAUD-D6",
+      "lane": "round19_ca_recovery",
+      "remediation": "define or drop 'rho_rect' in the manuscript/appendix; add 'within the declared regime 3 not dividing n' to R19CA-08",
+      "severity": "informational"
+    },
+    {
+      "claim": "R19CA-03 notes sec.4 proof",
+      "evidence": {
+        "checked": "box_dp 36 rows, depth_dp d=2..5, product_tori"
+      },
+      "finding": "the recorded proof of Omega_min=N(2 sum rho_i+k) contains an exploratory self-correction passage ('Careful...', 'Wait the bound...') before reaching the correct inequality; mathematics verified independently, prose unsuitable for promotion",
+      "id": "R19AAUD-D7",
+      "lane": "round19_ca_recovery",
+      "remediation": "replace the proof passage with the clean two-step argument prod_i(1+2u_i) >= 1+2 sum u_i+4 C(r,2) >= 2 sum u_i+r",
+      "severity": "minor"
+    },
+    {
+      "claim": "new audit lane R19AAUD-",
+      "evidence": {
+        "build_claims_id_prefix_has_R19AAUD": false,
+        "build_claims_ledgers_has_applied_audit": false,
+        "reproduce_sh_has_applied_audit": false,
+        "verify_manifests_globs_round19": true
+      },
+      "finding": "this audit lane owns only experiments/round19_applied_audit/** and tests/test_round19_applied_audit.py and cannot edit root tools; tools/build_claims.py ID_PREFIX/LEDGERS and tools/reproduce.sh do not yet list this lane (tools/verify_manifests.py verify_round19 globs manifests automatically and verified this manifest: round19_hashes=72).",
+      "id": "R19AAUD-D8",
+      "lane": "integration (coordinator-owned)",
+      "remediation": "coordinator inserts experiments/round19_applied_audit/claims.tsv -> prefix 'R19AAUD-' in tools/build_claims.py ID_PREFIX and LEDGERS and adds the runner line to tools/reproduce.sh; run verify_manifests.py and build_claims.py",
+      "severity": "blocker_for_integration"
+    },
+    {
+      "claim": "R19AUD-13/15 and Revision 2",
+      "evidence": {
+        "all_revision2_clauses_present": true,
+        "suspicious_overclaim_lines": []
+      },
+      "finding": "Revision 2 addresses the audit-time specification faults (empty meet top, integer capacities/ceil bits, cost-preserving relaxation, prior-art anchors, tiers, naming/time semantics, no-overclaim); prior-art notes preserve the historical findings and the remediation record.",
+      "id": "R19AAUD-D9",
+      "lane": "round19_prior_art / ROUND19_BRIEF.md",
+      "remediation": "none required beyond the resource naming fix in D5",
+      "severity": "informational"
+    },
+    {
+      "claim": "R19AUD-02",
+      "evidence": {
+        "checks": 13,
+        "clash_register": 13,
+        "fetch_records": 31,
+        "recommendations": 12,
+        "sources": 27,
+        "startup_searches": 9
+      },
+      "finding": "prior-art ledger spot checks: 27 source records, 9 search ids, 31 fetch records (22 primary incl. one empty-text, 6 background batches, 3 failed/aborted); all 50 quote hashes and 27 canonical record hashes recompute; metadata complete; DOI prefixes well-formed; 5 metadata spot checks pass; no mismatch",
+      "id": "R19AAUD-D10",
+      "lane": "round19_prior_art",
+      "remediation": "none required",
+      "severity": "informational"
+    },
+    {
+      "claim": "R19CYB-10 / one_shot_universes.D2_A2_Z2",
+      "evidence": {
+        "all_demand_lists_nonempty": 9,
+        "ashby_equal": 12,
+        "ashby_strategy_cases_all_tables": 64,
+        "ashby_strategy_cases_colinj": 16,
+        "ashby_violations": 0,
+        "column_injective_tables": 4,
+        "tables": 16,
+        "tau_histogram": {
+          "1": 7,
+          "2": 2
+        }
+      },
+      "finding": "ashby_strategy_cases=64 counts all 16 tables x 4 strategies, while the reported 12 equalities and 0 violations are over the 4 column-injective tables (16 cases); the all-table scan has 32 equalities and 16 bound violations on non-column-injective tables. The mathematics is correct; the summary field mixes conventions. D=3,A=3,Z=3 counts are all col-inj (216 x 27 = 5832) and consistent.",
+      "id": "R19AAUD-D11",
+      "lane": "round19_cybernetics",
+      "remediation": "split the field into ashby_strategy_cases_colinj=16 and ashby_strategy_cases_all_tables=64 (or restrict the scan and report 16) and state the column-injectivity filter ",
+      "severity": "informational"
+    }
+  ],
+  "evidence_type": "independent adversarial exact recomputation (int/Fraction/GF(2) bit masks/partitions) of committed Round-19 resource, CA recovery, cybernetics and prior-art claims, plus manifest/schema/ledger/Revision-2/scope review; target files read only as text/JSON/TSV",
+  "failed_checks": [],
+  "lane": "round19_applied_audit",
+  "owner": "round19-applied-audit",
+  "prefix": "R19AAUD-",
+  "provenance": {
+    "files": [
+      {
+        "bytes": 23805,
+        "exists": true,
+        "path": "experiments/round19_resource/core.py",
+        "sha256": "1ad47f0f978af51afd7eb16bbba856d240c247099991a448f46981665732704a"
+      },
+      {
+        "bytes": 59877,
+        "exists": true,
+        "path": "experiments/round19_resource/sections.py",
+        "sha256": "9e8afbfed1c7ea2a82093d529f7c2d00099ca5b8498100fadbdbb4bd39af7a47"
+      },
+      {
+        "bytes": 12592,
+        "exists": true,
+        "path": "experiments/round19_resource/run_all.py",
+        "sha256": "ed8cac233cbbd0cfdf0589abbac503c064d1bb9f12c5a11096f0b8b58eb54984"
+      },
+      {
+        "bytes": 7757,
+        "exists": true,
+        "path": "experiments/round19_resource/claims.tsv",
+        "sha256": "b1f14fc28c1d21720a8e2fa7761592d950adb460b10812f73957d2cda6b44962"
+      },
+      {
+        "bytes": 12951,
+        "exists": true,
+        "path": "experiments/round19_resource/notes.md",
+        "sha256": "6ceec399230544eefbed6428c17750cd7ab28ecb278cd8871dc1d56d2aaf227a"
+      },
+      {
+        "bytes": 2555,
+        "exists": true,
+        "path": "experiments/round19_resource/manifest.json",
+        "sha256": "077ab63b868fb384d1261441791ef68e5475fdec3eaba9f02697d5b3a3860d81"
+      },
+      {
+        "bytes": 105854,
+        "exists": true,
+        "path": "experiments/round19_resource/data/results.json",
+        "sha256": "cc3b440ce3933f3264517f1017933310d86823fcdcce8535513f98e607414e95"
+      },
+      {
+        "bytes": 8218,
+        "exists": true,
+        "path": "tests/test_round19_resource.py",
+        "sha256": "566d1e082e42d09a3d8ae5298c2f21691ed82489cd00ae086b007d06a1597591"
+      },
+      {
+        "bytes": 14761,
+        "exists": true,
+        "path": "experiments/round19_ca_recovery/core.py",
+        "sha256": "6e003f28e66515e6675924ed823cadc304e2e61e03ccae387575657b5cdafff6"
+      },
+      {
+        "bytes": 43564,
+        "exists": true,
+        "path": "experiments/round19_ca_recovery/sections.py",
+        "sha256": "06dfcd6ca08e1360ec9f12a3ee332e6e9097cc19a402f23d55c2b48da076b613"
+      },
+      {
+        "bytes": 5906,
+        "exists": true,
+        "path": "experiments/round19_ca_recovery/run_all.py",
+        "sha256": "128668fcbe4d522eb2678122a022427d944e54e147e94cd079de833469abe64b"
+      },
+      {
+        "bytes": 18334,
+        "exists": true,
+        "path": "experiments/round19_ca_recovery/claims.tsv",
+        "sha256": "56f66dd899c4ee33095187bdfdae4f9a4e33f980fd66b403314571ed5d0bcc58"
+      },
+      {
+        "bytes": 37219,
+        "exists": true,
+        "path": "experiments/round19_ca_recovery/notes.md",
+        "sha256": "427c745617859610ae861758cf7d65bc30121a73e772988c92e0dee7ad5b8850"
+      },
+      {
+        "bytes": 4799,
+        "exists": true,
+        "path": "experiments/round19_ca_recovery/manifest.json",
+        "sha256": "ae5a1c148322f654351f74e22d56d5b58e9f3680c073b8cea8614cda517d8fee"
+      },
+      {
+        "bytes": 75096,
+        "exists": true,
+        "path": "experiments/round19_ca_recovery/data/results.json",
+        "sha256": "789913f45cf4d9af452b3fb2e681fe0c079e379c8338117a315a2894426e7eee"
+      },
+      {
+        "bytes": 12954,
+        "exists": true,
+        "path": "tests/test_round19_ca_recovery.py",
+        "sha256": "8f82f207b35c2753935812cab0403e5220a3ad887aa50b378569d0dc790c99c8"
+      },
+      {
+        "bytes": 28429,
+        "exists": true,
+        "path": "experiments/round19_cybernetics/core.py",
+        "sha256": "794ac591abcb40aabbeb8df4701667814dac8fed7a3ccd50475446b5c2059815"
+      },
+      {
+        "bytes": 53423,
+        "exists": true,
+        "path": "experiments/round19_cybernetics/sections.py",
+        "sha256": "1cc71fc4d7d8d1527c6219699205833e88a52e28dda7a0d9cfc3a78b95a5640c"
+      },
+      {
+        "bytes": 17341,
+        "exists": true,
+        "path": "experiments/round19_cybernetics/run_all.py",
+        "sha256": "384887d3f20fbfb884a9ab592818a3d385fe593d27cab267da2c0f3e2afb102c"
+      },
+      {
+        "bytes": 18502,
+        "exists": true,
+        "path": "experiments/round19_cybernetics/claims.tsv",
+        "sha256": "0b08f7e2d4baeac2eb1869067c8a6cd6b653b43ad22a071fef5118e6cdde5e29"
+      },
+      {
+        "bytes": 30800,
+        "exists": true,
+        "path": "experiments/round19_cybernetics/notes.md",
+        "sha256": "e25a30083d6fae07ca31688322d351b64dfca3b73bcd99610459646f8b3cd069"
+      },
+      {
+        "bytes": 4471,
+        "exists": true,
+        "path": "experiments/round19_cybernetics/manifest.json",
+        "sha256": "96b8f8c8fdc5bbcc912ab35c4a7fa3789432ca017b3cf0d427187ecd871e28a1"
+      },
+      {
+        "bytes": 43916,
+        "exists": true,
+        "path": "experiments/round19_cybernetics/data/results.json",
+        "sha256": "9c455cc0120bf7f0bcc596de4f3454ca8f152242863ac9a310d8f9d7c6b8c790"
+      },
+      {
+        "bytes": 10605,
+        "exists": true,
+        "path": "tests/test_round19_cybernetics.py",
+        "sha256": "dbbdbfeeef101a25a6761c6f384300cbe9bb51f8dc86dc11556c15de947a37e4"
+      },
+      {
+        "bytes": 15907,
+        "exists": true,
+        "path": "experiments/round19_prior_art/core.py",
+        "sha256": "8f96b8ac133a4cfcf175bcb4722c27ad367f1f9e94ba76001883f420766c3f4a"
+      },
+      {
+        "bytes": 74735,
+        "exists": true,
+        "path": "experiments/round19_prior_art/sections.py",
+        "sha256": "ecc57b38daad4c8d4def51416b9695269b8f92d539f880488dc6fe800ed43830"
+      },
+      {
+        "bytes": 5161,
+        "exists": true,
+        "path": "experiments/round19_prior_art/run_all.py",
+        "sha256": "375b4f2b95e23ac511e4395f903b010fe6af6011e18a35f66911da47441d13ad"
+      },
+      {
+        "bytes": 15221,
+        "exists": true,
+        "path": "experiments/round19_prior_art/claims.tsv",
+        "sha256": "3520286605b87c031a85f26502293b3527b5bda5046c9451c9629c77d25f61ce"
+      },
+      {
+        "bytes": 8909,
+        "exists": true,
+        "path": "experiments/round19_prior_art/notes.md",
+        "sha256": "6db4e8e7e1f4dcfa26036f7efc2fd9eb68e0c3f8fd69369861510abf85f9118c"
+      },
+      {
+        "bytes": 2739,
+        "exists": true,
+        "path": "experiments/round19_prior_art/manifest.json",
+        "sha256": "ccaf629fba9311a39f61c77dffd3fa14b2ad91f53f70c177395ce3558411ecb0"
+      },
+      {
+        "bytes": 85320,
+        "exists": true,
+        "path": "experiments/round19_prior_art/data/results.json",
+        "sha256": "bada19e43917380747b4e82593973773ffe41c577a0624b9134efd1449b940ab"
+      },
+      {
+        "bytes": 9285,
+        "exists": true,
+        "path": "tests/test_round19_prior_art.py",
+        "sha256": "c0ef16d653a2f5480a5412026a79ceebd331a1a91c24f00e8d233cccf0893628"
+      },
+      {
+        "bytes": 10907,
+        "exists": true,
+        "path": "ROUND19_BRIEF.md",
+        "sha256": "258263fae2dffa5ae4c4294f017122bf1e75b1d3489bef2429d14bebde79527e"
+      },
+      {
+        "bytes": 66339,
+        "exists": true,
+        "path": "manuscript_cellular_spacetime.md",
+        "sha256": "b5886866d745d297fcb1a913588c36516f614891f23cd7f71cb12a83604458ed"
+      }
+    ],
+    "read_mode": "committed text/JSON/TSV only; no target module imported"
+  },
+  "recomputations": {
+    "ca_recovery": {
+      "affine_2bit": {
+        "AGL22_size": 24,
+        "GL2_size": 6,
+        "S4_size": 24,
+        "all_permutations_affine": true,
+        "distinct_affine_permutations": 24,
+        "lane": {
+          "affine": 24,
+          "total": 24
+        }
+      },
+      "attainability": {
+        "equality_n": [
+          4,
+          5,
+          8,
+          16,
+          32
+        ],
+        "even_equality": [
+          4,
+          8,
+          16,
+          32
+        ],
+        "max_ratio": "14563/9",
+        "max_ratio_matches_lane": true,
+        "max_ratio_n": 37,
+        "n5_attained": true,
+        "no_odd_in_7_43": true,
+        "odd_equality": [
+          5
+        ],
+        "powers_of_two_attained": true,
+        "rows": 27
+      },
+      "causal_cones": {
+        "n11_radii_1_2": {
+          "cone_partition_ok": true,
+          "cone_size": 7,
+          "distinct_cone_patterns": 128,
+          "n": 11,
+          "total_radius": 3
+        },
+        "n7_radii_1_1": {
+          "cone_partition_ok": true,
+          "cone_size": 5,
+          "distinct_cone_patterns": 32,
+          "n": 7,
+          "total_radius": 2
+        }
+      },
+      "embedding": {
+        "p5": {
+          "edge_count_match": true,
+          "lane": {
+            "depth": 1,
+            "edge_count": 15,
+            "formula_edges": 15,
+            "inputs_ok": true,
+            "local_compatibility_ok": true,
+            "max_edge_class_count": 2,
+            "n": 5,
+            "p_weight": 3,
+            "radius": 1
+          },
+          "recomputed": {
+            "deterministic_from_window": true,
+            "distinct_window_patterns": 8,
+            "edge_count": 15,
+            "n": 5,
+            "radius": 1,
+            "window_size": 3
+          }
+        },
+        "p8_window": {
+          "deterministic_from_window": true,
+          "distinct_window_patterns": 8,
+          "edge_count": 24,
+          "n": 8,
+          "radius": 1,
+          "window_size": 3
+        },
+        "q5": {
+          "edge_count_match": true,
+          "lane": {
+            "depth": 1,
+            "edge_count": 25,
+            "formula_edges": 25,
+            "inputs_ok": true,
+            "local_compatibility_ok": true,
+            "max_edge_class_count": 2,
+            "n": 5,
+            "p_weight": 3,
+            "radius": 2
+          },
+          "recomputed": {
+            "deterministic_from_window": true,
+            "distinct_window_patterns": 32,
+            "edge_count": 25,
+            "n": 5,
+            "radius": 2,
+            "window_size": 5
+          }
+        },
+        "q8_window": {
+          "deterministic_from_window": true,
+          "distinct_window_patterns": 128,
+          "edge_count": 56,
+          "n": 8,
+          "radius": 3,
+          "window_size": 7
+        }
+      },
+      "intrinsic": {
+        "rows": 38,
+        "sample": [
+          {
+            "Lambda_q": 1,
+            "R_circ_p": 1,
+            "R_circ_q": 1,
+            "R_tw_p": 1,
+            "R_tw_q": 1,
+            "chain_ok": true,
+            "min_uncertainty": 2,
+            "n": 4,
+            "rho_p": 1,
+            "rho_q": 1,
+            "rule150_values_ok": true,
+            "saturated": true,
+            "uncertainty_all_m_ok": true,
+            "uncertainty_ok": true
+          },
+          {
+            "Lambda_q": 1,
+            "R_circ_p": 1,
+            "R_circ_q": 1,
+            "R_tw_p": 1,
+            "R_tw_q": 1,
+            "chain_ok": true,
+            "min_uncertainty": 3,
+            "n": 5,
+            "rho_p": 1,
+            "rho_q": 2,
+            "rule150_values_ok": true,
+            "saturated": true,
+            "uncertainty_all_m_ok": true,
+            "uncertainty_ok": true
+          },
+          {
+            "Lambda_q": 2,
+            "R_circ_p": 1,
+            "R_circ_q": 2,
+            "R_tw_p": 1,
+            "R_tw_q": 2,
+            "chain_ok": true,
+            "min_uncertainty": 4,
+            "n": 7,
+            "rho_p": 1,
+            "rho_q": 3,
+            "rule150_values_ok": true,
+            "saturated": true,
+            "uncertainty_all_m_ok": true,
+            "uncertainty_ok": true
+          }
+        ]
+      },
+      "mismatches": [],
+      "product_box": {
+        "box_dp_rows": 36,
+        "depth_ratio_unbounded_family": [
+          {
+            "d": 2,
+            "ratio": 2
+          },
+          {
+            "d": 3,
+            "ratio": 3
+          },
+          {
+            "d": 4,
+            "ratio": 4
+          },
+          {
+            "d": 5,
+            "ratio": 5
+          }
+        ],
+        "depth_rows": [
+          {
+            "cost_depth1": 9,
+            "cost_depth_d": 6,
+            "d": 2,
+            "min_depth_under_3d": 2,
+            "ratio_d_over_1": 2
+          },
+          {
+            "cost_depth1": 27,
+            "cost_depth_d": 9,
+            "d": 3,
+            "min_depth_under_3d": 3,
+            "ratio_d_over_1": 3
+          },
+          {
+            "cost_depth1": 81,
+            "cost_depth_d": 12,
+            "d": 4,
+            "min_depth_under_3d": 4,
+            "ratio_d_over_1": 4
+          },
+          {
+            "cost_depth1": 243,
+            "cost_depth_d": 15,
+            "d": 5,
+            "min_depth_under_3d": 5,
+            "ratio_d_over_1": 5
+          }
+        ],
+        "strict_rows": 60
+      },
+      "product_tori": [
+        {
+          "ok": true,
+          "recomputed": {
+            "N": 20,
+            "Omega_min_p": 120,
+            "Omega_min_q": 120,
+            "V_cone_p": 9,
+            "V_cone_q": 15,
+            "weight_p": 9,
+            "weight_q_direct": 9
+          },
+          "torus": [
+            4,
+            5
+          ]
+        },
+        {
+          "ok": true,
+          "recomputed": {
+            "N": 28,
+            "Omega_min_p": 168,
+            "Omega_min_q": 224,
+            "V_cone_p": 9,
+            "V_cone_q": 21,
+            "weight_p": 9,
+            "weight_q_direct": 15
+          },
+          "torus": [
+            4,
+            7
+          ]
+        },
+        {
+          "ok": true,
+          "recomputed": {
+            "N": 35,
+            "Omega_min_p": 210,
+            "Omega_min_q": 280,
+            "V_cone_p": 9,
+            "V_cone_q": 35,
+            "weight_p": 9,
+            "weight_q_direct": 15
+          },
+          "torus": [
+            5,
+            7
+          ]
+        },
+        {
+          "ok": true,
+          "recomputed": {
+            "N": 40,
+            "Omega_min_p": 240,
+            "Omega_min_q": 320,
+            "V_cone_p": 9,
+            "V_cone_q": 35,
+            "weight_p": 9,
+            "weight_q_direct": 15
+          },
+          "torus": [
+            5,
+            8
+          ]
+        }
+      ],
+      "rule150": {
+        "all_pass": true,
+        "rows": 38,
+        "sample": [
+          {
+            "P_times_Q_is_one": true,
+            "k": 1,
+            "n": 4,
+            "rho_p": 1,
+            "rho_p_ok": true,
+            "rho_q": 1,
+            "rho_q_ok": true,
+            "self_inverse": true,
+            "weight_ok": true,
+            "weight_q": 3
+          },
+          {
+            "P_times_Q_is_one": true,
+            "k": 1,
+            "n": 5,
+            "rho_p": 1,
+            "rho_p_ok": true,
+            "rho_q": 2,
+            "rho_q_ok": true,
+            "self_inverse": false,
+            "weight_ok": true,
+            "weight_q": 3
+          },
+          {
+            "P_times_Q_is_one": true,
+            "k": 2,
+            "n": 7,
+            "rho_p": 1,
+            "rho_p_ok": true,
+            "rho_q": 3,
+            "rho_q_ok": true,
+            "self_inverse": false,
+            "weight_ok": true,
+            "weight_q": 5
+          },
+          {
+            "P_times_Q_is_one": true,
+            "k": 2,
+            "n": 8,
+            "rho_p": 1,
+            "rho_p_ok": true,
+            "rho_q": 3,
+            "rho_q_ok": true,
+            "self_inverse": false,
+            "weight_ok": true,
+            "weight_q": 5
+          }
+        ]
+      }
+    },
+    "cybernetics": {
+      "adaptation": {
+        "common_memoryless_policies": [],
+        "common_memoryless_total": 9,
+        "common_open_loop_sequences": [],
+        "common_time_aware_trees": [
+          [
+            0,
+            [
+              1,
+              2
+            ]
+          ]
+        ],
+        "first_joint_m2": {
+          "alpha": [
+            0,
+            0,
+            1,
+            2
+          ],
+          "beta": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        "joint_m2_total": 1296,
+        "joint_m2_winning_count": 24,
+        "time_aware_tree_total": 27
+      },
+      "adaptation_family": {
+        "both_individually_regulable": 992,
+        "both_individually_regulable_and_identical_obs_no_common": 100,
+        "both_individually_regulable_but_no_common_policy": 308,
+        "common_policy_exists": 684,
+        "models": 64,
+        "no_common_policy_with_identical_observation_map": 832,
+        "ordered_distinct_model_pairs": 4032
+      },
+      "ashby": {
+        "constant_table_failure": {
+          "V_O_times_V_R": 1,
+          "column_injective": false,
+          "demand_lists_nonempty": true,
+          "violates_bound": true
+        },
+        "exact_behavior_corollary": {
+          "F": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "V_R_unique_policy": 2,
+          "column_injective": true,
+          "image_F": 2,
+          "product": 4
+        },
+        "partial_observation": {
+          "column_injective": true,
+          "demand_lists": [
+            [
+              0
+            ],
+            [
+              1
+            ]
+          ],
+          "discrete_partition_ok": true,
+          "full_access_policy_exists": true,
+          "trivial_partition_ok": false
+        },
+        "restricted_actuator": {
+          "column_injective": true,
+          "demand_lists": [
+            [
+              0
+            ],
+            []
+          ],
+          "regulable": false
+        },
+        "tight_equality": {
+          "V_D": 4,
+          "V_O_times_V_R": 4,
+          "column_injective": true,
+          "demand_lists": [
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              1
+            ]
+          ],
+          "good_policies": [
+            [
+              0,
+              0,
+              1,
+              1
+            ]
+          ]
+        }
+      },
+      "examples": {
+        "adaptation": {
+          "common_memoryless_policies": [],
+          "common_memoryless_total": 9,
+          "common_open_loop_sequences": [],
+          "common_time_aware_trees": [
+            [
+              0,
+              [
+                1,
+                2
+              ]
+            ]
+          ],
+          "first_joint_m2": {
+            "alpha": [
+              0,
+              0,
+              1,
+              2
+            ],
+            "beta": [
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          "joint_m2_total": 1296,
+          "joint_m2_winning_count": 24,
+          "time_aware_tree_total": 27
+        },
+        "memory": {
+          "belief_dp_win": true,
+          "first_winning_m2": {
+            "alpha": [
+              0,
+              0,
+              1,
+              0
+            ],
+            "beta": [
+              0,
+              1,
+              0,
+              0
+            ]
+          },
+          "history_strategy_total": 128,
+          "history_winning_count": 16,
+          "m1_controller_total": 4,
+          "m1_winning_count": 0,
+          "m2_controller_total": 256,
+          "m2_winning_count": 24,
+          "memoryless_total": 4,
+          "memoryless_winning_count": 0,
+          "safe_remaining1_belief3": [
+            0
+          ],
+          "safe_remaining1_belief4": [
+            1
+          ]
+        },
+        "probe": {
+          "belief_dp_win_action_dependent": true,
+          "belief_dp_win_constant_observation": false,
+          "constant_observation_memoryless_winning": [],
+          "history_strategy_total": 8,
+          "history_winning_strategies": [
+            [
+              0,
+              [
+                0,
+                1
+              ]
+            ]
+          ],
+          "memoryless_policy_total": 4,
+          "memoryless_winning_policies": [
+            [
+              0,
+              1
+            ]
+          ],
+          "open_loop_winning_sequences": []
+        }
+      },
+      "helly_witness": {
+        "admissible_partition_count": 4,
+        "common_intersection": [],
+        "demand_lists": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "full_policy_count": 8,
+        "helly_failure": true,
+        "pairwise_compatible": true,
+        "partition_total": 5,
+        "tau": 2
+      },
+      "interactive_universe": {
+        "action_dependent_observation_frames": 3072,
+        "action_dependent_observation_solvable": 1764,
+        "action_dependent_solvable_with_no_state_only_h_prime": 0,
+        "belief_dp_agrees_with_bruteforce": 4096,
+        "belief_dp_win_true": 2352,
+        "cross_table": {
+          "000": 1744,
+          "101": 96,
+          "111": 2256
+        },
+        "frames": 4096,
+        "full_history_solvable": 2352,
+        "memoryless_but_not_open": 0,
+        "memoryless_solvable": 2256,
+        "open_loop_but_not_memoryless": 96,
+        "open_loop_solvable": 2352,
+        "state_only_observation_frames": 1024,
+        "state_only_observation_solvable": 588
+      },
+      "memory_claim_denominator": {
+        "claim_text_stated_m1_total": 256,
+        "recomputed_history_total": 128,
+        "recomputed_history_winning": 16,
+        "recomputed_m1_total": 4,
+        "recomputed_m1_winning": 0,
+        "recomputed_m2_total": 256,
+        "recomputed_m2_winning": 24
+      },
+      "mismatches": [],
+      "probe_claim_denominator": {
+        "claim_stated_memoryless_total": 4,
+        "claim_text_stated_history_total": 4,
+        "recomputed_history_total": 8,
+        "recomputed_memoryless_total": 4
+      },
+      "universe_D2_A2_Z2": {
+        "all_demand_lists_nonempty": 9,
+        "ashby_equal": 12,
+        "ashby_strategy_cases_all_tables": 64,
+        "ashby_strategy_cases_colinj": 16,
+        "ashby_violations": 0,
+        "column_injective_tables": 4,
+        "tables": 16,
+        "tau_histogram": {
+          "1": 7,
+          "2": 2
+        }
+      },
+      "universe_D3_A2_Z3": {
+        "all_demand_nonempty": 0,
+        "column_injective_tables": 36,
+        "equalities": 216,
+        "goal_cases": 108,
+        "strategy_cases": 864,
+        "tables": 729,
+        "violations": 0
+      },
+      "universe_D3_A3_Z3": {
+        "column_injective_tables": 216,
+        "singleton": {
+          "admissible_partition_hist": {
+            "1": 48
+          },
+          "all_demand_lists_nonempty": 48,
+          "ashby_equalities": 792,
+          "ashby_strategy_cases": 5832,
+          "ashby_violations": 0,
+          "helly_failures": 0,
+          "tau_hist": {
+            "3": 48
+          }
+        },
+        "size2": {
+          "admissible_partition_hist": {
+            "3": 144,
+            "4": 48
+          },
+          "all_demand_lists_nonempty": 192,
+          "ashby_equalities": 792,
+          "ashby_strategy_cases": 5832,
+          "ashby_violations": 0,
+          "helly_failures": 48,
+          "tau_hist": {
+            "2": 192
+          }
+        },
+        "tables": 19683
+      },
+      "unrolled_dags": [
+        {
+          "acyclic": true,
+          "all_ok": true,
+          "edge_count": 13,
+          "edge_count_matches": true,
+          "failures": [],
+          "name": "probe",
+          "omega_size": 4,
+          "sum_bits_match": true,
+          "sum_bits_recomputed": 5,
+          "sum_bits_stored": 5,
+          "sum_classes_match": true,
+          "sum_classes_recomputed": 18,
+          "sum_classes_stored": 18
+        },
+        {
+          "acyclic": true,
+          "all_ok": true,
+          "edge_count": 18,
+          "edge_count_matches": true,
+          "failures": [],
+          "name": "memory",
+          "omega_size": 8,
+          "sum_bits_match": true,
+          "sum_bits_recomputed": 8,
+          "sum_bits_stored": 8,
+          "sum_classes_match": true,
+          "sum_classes_recomputed": 26,
+          "sum_classes_stored": 26
+        },
+        {
+          "acyclic": true,
+          "all_ok": true,
+          "edge_count": 13,
+          "edge_count_matches": true,
+          "failures": [],
+          "name": "adaptation_theta0",
+          "omega_size": 4,
+          "sum_bits_match": true,
+          "sum_bits_recomputed": 2,
+          "sum_bits_stored": 2,
+          "sum_classes_match": true,
+          "sum_classes_recomputed": 15,
+          "sum_classes_stored": 15
+        },
+        {
+          "acyclic": true,
+          "all_ok": true,
+          "edge_count": 13,
+          "edge_count_matches": true,
+          "failures": [],
+          "name": "adaptation_theta1",
+          "omega_size": 4,
+          "sum_bits_match": true,
+          "sum_bits_recomputed": 2,
+          "sum_bits_stored": 2,
+          "sum_classes_match": true,
+          "sum_classes_recomputed": 15,
+          "sum_classes_stored": 15
+        }
+      ]
+    },
+    "prior_art": {
+      "counts": {
+        "checks": 13,
+        "clash_register": 13,
+        "fetch_records": 31,
+        "recommendations": 12,
+        "sources": 27,
+        "startup_searches": 9
+      },
+      "doi_records": 20,
+      "fetch_status_breakdown": {
+        "background_batches": 6,
+        "failed_or_aborted": 3,
+        "primary": 22,
+        "statuses": {
+          "background_batch_partial": 6,
+          "failed_http_404": 1,
+          "fetch_aborted": 1,
+          "fetch_failed": 1,
+          "fetched_pdf_empty_text": 1,
+          "fetched_primary_abs": 5,
+          "fetched_primary_html": 1,
+          "fetched_primary_pdf": 15
+        },
+        "sum": 31
+      },
+      "hash_checks": {
+        "metadata_missing_fields": [],
+        "quote_bad": [],
+        "quotes_checked": 50,
+        "quotes_ok": 50,
+        "record_bad": [],
+        "records_checked": 27,
+        "records_ok": 27
+      },
+      "mismatches": [],
+      "spot_checks": {
+        "APPUSWAMY11": {
+          "doi": "10.1109/TIT.2010.2095070",
+          "found": true,
+          "ok": true,
+          "title": "Network Coding for Computing: Cut-Set Bounds",
+          "venue": "IEEE Transactions on Information Theory 57(2):1015-1030",
+          "year": 2011
+        },
+        "ARMSTRONG74": {
+          "doi": "none-reported (IFIP proceedings 1974)",
+          "found": true,
+          "ok": true,
+          "title": "Dependency Structures of Data Base Relationships",
+          "venue": "Information Processing 74 (IFIP Congress), North-Holland, pp. 580-583",
+          "year": 1974
+        },
+        "ASHBY58": {
+          "doi": "none-reported (1958 journal)",
+          "found": true,
+          "ok": true,
+          "title": "Requisite variety and its implications for the control of complex systems",
+          "venue": "Cybernetica 1(2):83-99",
+          "year": 1958
+        },
+        "CONANT_ASHBY70": {
+          "doi": "10.1080/00207727008920220",
+          "found": true,
+          "ok": true,
+          "title": "Every good regulator of a system must be a model of that system",
+          "venue": "International Journal of Systems Science 1(2):89-97",
+          "year": 1970
+        },
+        "ZHANG_YEUNG98": {
+          "doi": "10.1109/18.681318",
+          "found": true,
+          "ok": true,
+          "title": "On Characterization of Entropy Function via Information Inequalities",
+          "venue": "IEEE Transactions on Information Theory 44(4):1440-1452",
+          "year": 1998
+        }
+      }
+    },
+    "resource": {
+      "amortization_independent": [
+        {
+          "behavior": "id2",
+          "exact_bits_expected": 1,
+          "exact_bits_json": 1,
+          "k": 1,
+          "match": true,
+          "q": 2,
+          "total_product_expected": 2,
+          "total_product_json": 2
+        },
+        {
+          "behavior": "id2",
+          "exact_bits_expected": 2,
+          "exact_bits_json": 2,
+          "k": 2,
+          "match": true,
+          "q": 2,
+          "total_product_expected": 4,
+          "total_product_json": 4
+        },
+        {
+          "behavior": "id2",
+          "exact_bits_expected": 3,
+          "exact_bits_json": 3,
+          "k": 3,
+          "match": true,
+          "q": 2,
+          "total_product_expected": 8,
+          "total_product_json": 8
+        },
+        {
+          "behavior": "id2",
+          "exact_bits_expected": 4,
+          "exact_bits_json": 4,
+          "k": 4,
+          "match": true,
+          "q": 2,
+          "total_product_expected": 16,
+          "total_product_json": 16
+        },
+        {
+          "behavior": "id2",
+          "exact_bits_expected": 5,
+          "exact_bits_json": 5,
+          "k": 5,
+          "match": true,
+          "q": 2,
+          "total_product_expected": 32,
+          "total_product_json": 32
+        },
+        {
+          "behavior": "id2",
+          "exact_bits_expected": 6,
+          "exact_bits_json": 6,
+          "k": 6,
+          "match": true,
+          "q": 2,
+          "total_product_expected": 64,
+          "total_product_json": 64
+        },
+        {
+          "behavior": "id3",
+          "exact_bits_expected": null,
+          "exact_bits_json": null,
+          "k": 1,
+          "match": true,
+          "q": 3,
+          "total_product_expected": 3,
+          "total_product_json": 3
+        },
+        {
+          "behavior": "id3",
+          "exact_bits_expected": null,
+          "exact_bits_json": null,
+          "k": 2,
+          "match": true,
+          "q": 3,
+          "total_product_expected": 9,
+          "total_product_json": 9
+        },
+        {
+          "behavior": "id3",
+          "exact_bits_expected": null,
+          "exact_bits_json": null,
+          "k": 3,
+          "match": true,
+          "q": 3,
+          "total_product_expected": 27,
+          "total_product_json": 27
+        },
+        {
+          "behavior": "id3",
+          "exact_bits_expected": null,
+          "exact_bits_json": null,
+          "k": 4,
+          "match": true,
+          "q": 3,
+          "total_product_expected": 81,
+          "total_product_json": 81
+        },
+        {
+          "behavior": "id3",
+          "exact_bits_expected": null,
+          "exact_bits_json": null,
+          "k": 5,
+          "match": true,
+          "q": 3,
+          "total_product_expected": 243,
+          "total_product_json": 243
+        },
+        {
+          "behavior": "id3",
+          "exact_bits_expected": null,
+          "exact_bits_json": null,
+          "k": 6,
+          "match": true,
+          "q": 3,
+          "total_product_expected": 729,
+          "total_product_json": 729
+        },
+        {
+          "behavior": "id6",
+          "exact_bits_expected": null,
+          "exact_bits_json": null,
+          "k": 1,
+          "match": true,
+          "q": 6,
+          "total_product_expected": 6,
+          "total_product_json": 6
+        },
+        {
+          "behavior": "id6",
+          "exact_bits_expected": null,
+          "exact_bits_json": null,
+          "k": 2,
+          "match": true,
+          "q": 6,
+          "total_product_expected": 36,
+          "total_product_json": 36
+        },
+        {
+          "behavior": "id6",
+          "exact_bits_expected": null,
+          "exact_bits_json": null,
+          "k": 3,
+          "match": true,
+          "q": 6,
+          "total_product_expected": 216,
+          "total_product_json": 216
+        },
+        {
+          "behavior": "id6",
+          "exact_bits_expected": null,
+          "exact_bits_json": null,
+          "k": 4,
+          "match": true,
+          "q": 6,
+          "total_product_expected": 1296,
+          "total_product_json": 1296
+        },
+        {
+          "behavior": "id6",
+          "exact_bits_expected": null,
+          "exact_bits_json": null,
+          "k": 5,
+          "match": true,
+          "q": 6,
+          "total_product_expected": 7776,
+          "total_product_json": 7776
+        },
+        {
+          "behavior": "id6",
+          "exact_bits_expected": null,
+          "exact_bits_json": null,
+          "k": 6,
+          "match": true,
+          "q": 6,
+          "total_product_expected": 46656,
+          "total_product_json": 46656
+        }
+      ],
+      "base_memory_rows_checked": 41,
+      "chain_non_refinement": {
+        "chain2_min_product": 16,
+        "chain2_products": [
+          16
+        ],
+        "chain2_vector_count": 1,
+        "chain3_min_product": 64,
+        "chain3_products": [
+          64
+        ],
+        "chain3_vector_count": 1,
+        "n": 4
+      },
+      "direct_sum_exact": {
+        "tagged_2copies_id3": {
+          "6_lt_9": true,
+          "ceil_direct": 3,
+          "ceil_product": 4,
+          "q_direct": 6,
+          "q_product": 9
+        }
+      },
+      "mismatches": [],
+      "product": {
+        "combine_parallel_recomputed": {
+          "active_edges": 2,
+          "active_span": 0,
+          "comm_product": 4,
+          "depth": 1,
+          "edges": 2,
+          "interaction_vertices": 0,
+          "internal_vertices": 0,
+          "local_max_table": 0,
+          "local_sum_table": 0,
+          "max_classes": 2,
+          "max_span": 0,
+          "source_edges": 2,
+          "sum_classes": 4
+        },
+        "direct_sum_rows": [
+          {
+            "bits_strictly_subadditive": true,
+            "case": "tagged disjoint union of 2 copies of id3",
+            "direct_log2": {
+              "ceil": 3,
+              "exact_int_bits": null,
+              "floor": 2,
+              "product": 6,
+              "symbol": "log2(6)"
+            },
+            "direct_min_max_classes_one_edge": 6,
+            "product_log2": {
+              "ceil": 4,
+              "exact_int_bits": null,
+              "floor": 3,
+              "product": 9,
+              "symbol": "log2(9)"
+            },
+            "product_min_max_classes_with_2_edges": 3,
+            "q_direct_sum": 6,
+            "q_parallel_product": 9
+          },
+          {
+            "bits_strictly_subadditive": true,
+            "case": "tagged disjoint union of 3 copies of id3",
+            "direct_log2": {
+              "ceil": 4,
+              "exact_int_bits": null,
+              "floor": 3,
+              "product": 9,
+              "symbol": "log2(9)"
+            },
+            "direct_min_max_classes_one_edge": 9,
+            "product_log2": {
+              "ceil": 5,
+              "exact_int_bits": null,
+              "floor": 4,
+              "product": 27,
+              "symbol": "log2(27)"
+            },
+            "product_min_max_classes_with_3_edges": 3,
+            "q_direct_sum": 9,
+            "q_parallel_product": 27
+          }
+        ],
+        "product_enumeration_matches": true,
+        "q_id2_x_id2": 4
+      },
+      "q6": {
+        "M2": {
+          "M": 2,
+          "comm_ceil": 3,
+          "comm_exact_int_bits": 3,
+          "comm_floor": 3,
+          "feasible": true,
+          "k_min_active_edges": 3,
+          "min_comm_product": 8,
+          "min_sum_classes": 6,
+          "penalty_ratio": "4/3"
+        },
+        "M3": {
+          "M": 3,
+          "comm_ceil": 3,
+          "comm_exact_int_bits": null,
+          "comm_floor": 2,
+          "feasible": true,
+          "k_min_active_edges": 2,
+          "min_comm_product": 6,
+          "min_sum_classes": 5,
+          "penalty_ratio": "1"
+        },
+        "M6": {
+          "M": 6,
+          "comm_ceil": 3,
+          "comm_exact_int_bits": null,
+          "comm_floor": 2,
+          "feasible": true,
+          "k_min_active_edges": 1,
+          "min_comm_product": 6,
+          "min_sum_classes": 5,
+          "penalty_ratio": "1"
+        },
+        "exact_integer_reasoning": {
+          "M2": "2*2*2=8 >= 6 with each <= 2; 2^2=4<6 so k=3 minimal; product 8; ratio 8/6=4/3 symbolic; ceil_log2(6)=ceil_log2(8)=3 so the fixed-length integer bit penalty is 0 (no fractional log claimed)",
+          "M3": "2*3=6 >= 6 with each <= 3; k=2; sum 2+3=5; 2^2<6 so k=2 is minimal",
+          "M6": "one edge with 6 classes: 6 <= 6, product 6 >= 6, k=1, sum 6"
+        },
+        "json_M2": {
+          "M": 2,
+          "bit_penalty": {
+            "exact_int_bits": null,
+            "from": 6,
+            "ratio": "4/3",
+            "symbol": "log2(8/6)",
+            "to": 8
+          },
+          "comm_log2": {
+            "ceil": 3,
+            "exact_int_bits": 3,
+            "floor": 3,
+            "product": 8,
+            "symbol": "log2(8)"
+          },
+          "feasible": true,
+          "k_min_active_edges": 3,
+          "min_comm_product": 8,
+          "min_sum_classes": 6
+        },
+        "json_M3": {
+          "M": 3,
+          "bit_penalty": {
+            "exact_int_bits": 0,
+            "from": 6,
+            "ratio": "1",
+            "symbol": "log2(6/6)",
+            "to": 6
+          },
+          "comm_log2": {
+            "ceil": 3,
+            "exact_int_bits": null,
+            "floor": 2,
+            "product": 6,
+            "symbol": "log2(6)"
+          },
+          "feasible": true,
+          "k_min_active_edges": 2,
+          "min_comm_product": 6,
+          "min_sum_classes": 5
+        },
+        "json_M6": {
+          "M": 6,
+          "bit_penalty": {
+            "exact_int_bits": 0,
+            "from": 6,
+            "ratio": "1",
+            "symbol": "log2(6/6)",
+            "to": 6
+          },
+          "comm_log2": {
+            "ceil": 3,
+            "exact_int_bits": null,
+            "floor": 2,
+            "product": 6,
+            "symbol": "log2(6)"
+          },
+          "feasible": true,
+          "k_min_active_edges": 1,
+          "min_comm_product": 6,
+          "min_sum_classes": 5
+        }
+      },
+      "q6_checks": {
+        "M2_fixed_length_ceil_equal": true,
+        "M2_k_is_3": true,
+        "M2_product_is_8": true,
+        "M2_sum_is_6": true,
+        "M3_k_is_2": true,
+        "M3_product_is_6": true,
+        "M3_sum_is_5": true,
+        "M6_k_is_1": true,
+        "M6_product_is_6": true,
+        "penalty_fraction_exact": true
+      },
+      "regularization_rows": [
+        {
+          "k": 1,
+          "ok": true
+        },
+        {
+          "k": 2,
+          "ok": true
+        },
+        {
+          "k": 3,
+          "ok": true
+        },
+        {
+          "k": 4,
+          "ok": true
+        },
+        {
+          "k": 5,
+          "ok": true
+        },
+        {
+          "k": 6,
+          "ok": true
+        }
+      ],
+      "resource_signature_field_count": 13,
+      "resource_signature_fields": {
+        "active_edges": "number of edges with q_e >= 2 (interaction edges)",
+        "active_span": "maximum span among active edges (0 if none)",
+        "comm_product": "exact integer product prod_e q_e; total communication bits = log2(comm_product)",
+        "depth": "longest directed path in edges from input to output",
+        "edges": "number of directed edges",
+        "interaction_vertices": "internal vertices with at least one active incoming and active outgoing edge",
+        "internal_vertices": "number of internal vertices in topology",
+        "local_max_table": "max over internal v of prod_{i in In(v)} q_i",
+        "local_sum_table": "sum over internal v of prod_{i in In(v)} q_i",
+        "max_classes": "max_e q_e (maximum alphabet class count/memory)",
+        "max_span": "maximum declared edge span (0 if no geometry)",
+        "source_edges": "number of edges leaving the boundary input",
+        "sum_classes": "sum_e q_e (sum alphabet class counts)"
+      },
+      "serial": {
+        "accounting_note": "composed_json has internal_vertices=0, edges=2, source_edges=1, depth=2; in the strict BRIEF graph signature a depth-2 chain with one source edge has one intermediate graph vertex. The lane's T5 accounting treats the component-boundary splice as uncharged (boundary decoder/source uncharged), which must be declared explicitly. The strict inequality counterexample (depth 2/edges 2/comm_product 4 vs 1/1/2) is unaffected.",
+        "composed_json": {
+          "active_edges": 2,
+          "active_span": 0,
+          "comm_product": 4,
+          "depth": 2,
+          "edges": 2,
+          "interaction_vertices": 0,
+          "internal_vertices": 0,
+          "local_max_table": 0,
+          "local_sum_table": 0,
+          "max_classes": 2,
+          "max_span": 0,
+          "source_edges": 1,
+          "sum_classes": 4
+        },
+        "composed_recomputed": {
+          "active_edges": 2,
+          "active_span": 0,
+          "comm_product": 4,
+          "depth": 2,
+          "edges": 2,
+          "interaction_vertices": 0,
+          "internal_vertices": 0,
+          "local_max_table": 0,
+          "local_sum_table": 0,
+          "max_classes": 2,
+          "max_span": 0,
+          "source_edges": 1,
+          "sum_classes": 4
+        },
+        "counterexample_holds": true,
+        "direct_optimal_vector": {
+          "active_edges": 1,
+          "active_span": 0,
+          "comm_product": 2,
+          "depth": 1,
+          "edges": 1,
+          "interaction_vertices": 0,
+          "internal_vertices": 0,
+          "local_max_table": 0,
+          "local_sum_table": 0,
+          "max_classes": 2,
+          "max_span": 0,
+          "source_edges": 1,
+          "sum_classes": 2
+        },
+        "step_vector": {
+          "active_edges": 1,
+          "active_span": 0,
+          "comm_product": 2,
+          "depth": 1,
+          "edges": 1,
+          "interaction_vertices": 0,
+          "internal_vertices": 0,
+          "local_max_table": 0,
+          "local_sum_table": 0,
+          "max_classes": 2,
+          "max_span": 0,
+          "source_edges": 1,
+          "sum_classes": 2
+        }
+      },
+      "star_bounds_n4": {
+        "2": {
+          "ceil_root_k2": 2,
+          "cut_bound_all_ok": true,
+          "min_comm_product_enum": 2,
+          "min_comm_product_formula": 2,
+          "min_max_classes_enum_k2": 2,
+          "min_sum_k2": 3,
+          "product_match": true
+        },
+        "3": {
+          "ceil_root_k2": 2,
+          "cut_bound_all_ok": true,
+          "min_comm_product_enum": 3,
+          "min_comm_product_formula": 3,
+          "min_max_classes_enum_k2": 2,
+          "min_sum_k2": 4,
+          "product_match": true
+        },
+        "4": {
+          "ceil_root_k2": 2,
+          "cut_bound_all_ok": true,
+          "min_comm_product_enum": 4,
+          "min_comm_product_formula": 4,
+          "min_max_classes_enum_k2": 2,
+          "min_sum_k2": 4,
+          "product_match": true
+        }
+      },
+      "xor_certificates": [
+        {
+          "broadcast_product_expected": 4,
+          "edge_charged_product_expected": 4,
+          "k": 1,
+          "ok": true
+        },
+        {
+          "broadcast_product_expected": 8,
+          "edge_charged_product_expected": 16,
+          "k": 2,
+          "ok": true
+        },
+        {
+          "broadcast_product_expected": 16,
+          "edge_charged_product_expected": 64,
+          "k": 3,
+          "ok": true
+        },
+        {
+          "broadcast_product_expected": 32,
+          "edge_charged_product_expected": 256,
+          "k": 4,
+          "ok": true
+        }
+      ]
+    }
+  },
+  "round": 19,
+  "schema": {
+    "all_ok": true,
+    "lanes": {
+      "round19_ca_recovery": {
+        "canonical_statuses": [
+          "independently reproduced",
+          "proved"
+        ],
+        "check_count": 10,
+        "claim_count": 13,
+        "claim_ids": [
+          "R19CA-01",
+          "R19CA-02",
+          "R19CA-03",
+          "R19CA-04",
+          "R19CA-05",
+          "R19CA-06",
+          "R19CA-07",
+          "R19CA-08",
+          "R19CA-09",
+          "R19CA-10",
+          "R19CA-11",
+          "R19CA-12",
+          "R19CA-13"
+        ],
+        "failed_checks": [],
+        "manifest_keys": [
+          "all_checks_passed",
+          "check_count",
+          "checks_passed",
+          "claim_count",
+          "command",
+          "evidence_type",
+          "lane",
+          "notes",
+          "notes_file",
+          "owner",
+          "parameters",
+          "prefix",
+          "results_bytes",
+          "results_file",
+          "results_sha256",
+          "round",
+          "source_sha256",
+          "test_command"
+        ],
+        "notes_file": "notes.md",
+        "owner": "round19-ca-recovery",
+        "prefix": "R19CA-",
+        "raw_statuses": [
+          "attested",
+          "proved"
+        ],
+        "results_bytes": 75096,
+        "results_sha256": "789913f45cf4d9af452b3fb2e681fe0c079e379c8338117a315a2894426e7eee",
+        "round": 19,
+        "source_hash_entries": 7,
+        "test_command": "python3 -m pytest -q tests/test_round19_ca_recovery.py"
+      },
+      "round19_cybernetics": {
+        "canonical_statuses": [
+          "proved"
+        ],
+        "check_count": 12,
+        "claim_count": 12,
+        "claim_ids": [
+          "R19CYB-01",
+          "R19CYB-02",
+          "R19CYB-03",
+          "R19CYB-04",
+          "R19CYB-05",
+          "R19CYB-06",
+          "R19CYB-07",
+          "R19CYB-08",
+          "R19CYB-09",
+          "R19CYB-10",
+          "R19CYB-11",
+          "R19CYB-12"
+        ],
+        "failed_checks": [],
+        "manifest_keys": [
+          "base_commit",
+          "caps",
+          "check_count",
+          "claim_count",
+          "claim_ids",
+          "command",
+          "failed_checks",
+          "lane",
+          "no_floats_no_rng_no_clock_no_sibling_import",
+          "owner",
+          "prefix",
+          "results_bytes",
+          "results_file",
+          "results_sha256",
+          "round",
+          "source_sha256",
+          "test_command",
+          "theorem_index"
+        ],
+        "notes_file": null,
+        "owner": "round19-cybernetics",
+        "prefix": "R19CYB-",
+        "raw_statuses": [
+          "proved"
+        ],
+        "results_bytes": 43916,
+        "results_sha256": "9c455cc0120bf7f0bcc596de4f3454ca8f152242863ac9a310d8f9d7c6b8c790",
+        "round": 19,
+        "source_hash_entries": 7,
+        "test_command": "python3 -m pytest -q tests/test_round19_cybernetics.py"
+      },
+      "round19_prior_art": {
+        "canonical_statuses": [
+          "independently reproduced",
+          "proved"
+        ],
+        "check_count": 13,
+        "claim_count": 16,
+        "claim_ids": [
+          "R19AUD-01",
+          "R19AUD-02",
+          "R19AUD-03",
+          "R19AUD-04",
+          "R19AUD-05",
+          "R19AUD-06",
+          "R19AUD-07",
+          "R19AUD-08",
+          "R19AUD-09",
+          "R19AUD-10",
+          "R19AUD-11",
+          "R19AUD-12",
+          "R19AUD-13",
+          "R19AUD-14",
+          "R19AUD-15",
+          "R19AUD-16"
+        ],
+        "failed_checks": [],
+        "manifest_keys": [
+          "check_count",
+          "claim_count",
+          "command",
+          "evidence_type",
+          "lane",
+          "notes",
+          "notes_file",
+          "owner",
+          "parameters",
+          "prefix",
+          "results_bytes",
+          "results_file",
+          "results_sha256",
+          "round",
+          "source_sha256",
+          "test_command"
+        ],
+        "notes_file": "notes.md",
+        "owner": "round19-prior-art",
+        "prefix": "R19AUD-",
+        "raw_statuses": [
+          "independently reproduced",
+          "proved",
+          "qualified"
+        ],
+        "results_bytes": 85320,
+        "results_sha256": "bada19e43917380747b4e82593973773ffe41c577a0624b9134efd1449b940ab",
+        "round": 19,
+        "source_hash_entries": 7,
+        "test_command": "python3 -m pytest -q tests/test_round19_prior_art.py"
+      },
+      "round19_resource": {
+        "canonical_statuses": [
+          "proved"
+        ],
+        "check_count": 12,
+        "claim_count": 9,
+        "claim_ids": [
+          "R19RES-01",
+          "R19RES-02",
+          "R19RES-03",
+          "R19RES-04",
+          "R19RES-05",
+          "R19RES-06",
+          "R19RES-07",
+          "R19RES-08",
+          "R19RES-09"
+        ],
+        "failed_checks": [],
+        "manifest_keys": [
+          "base_commit",
+          "caps",
+          "check_count",
+          "claim_count",
+          "claim_ids",
+          "command",
+          "failed_checks",
+          "lane",
+          "no_floats_no_rng_no_clock_no_sibling_import",
+          "owner",
+          "prefix",
+          "results_bytes",
+          "results_file",
+          "results_sha256",
+          "round",
+          "source_sha256",
+          "test_command",
+          "theorem_index"
+        ],
+        "notes_file": null,
+        "owner": "round19-resource",
+        "prefix": "R19RES-",
+        "raw_statuses": [
+          "proved"
+        ],
+        "results_bytes": 105854,
+        "results_sha256": "cc3b440ce3933f3264517f1017933310d86823fcdcce8535513f98e607414e95",
+        "round": 19,
+        "source_hash_entries": 7,
+        "test_command": "python3 -m pytest -q tests/test_round19_resource.py"
+      }
+    },
+    "mismatches": []
+  },
+  "scope_review": {
+    "caps_vs_analytic": {
+      "ca_recovery": "R19CA analytic embedding/causal-cone/Rule-150 formulas; attainment certified only n<=43 with all-even-n proof and odd-n open; n=11 nonlinear open preserved",
+      "cybernetics": "R19CYB finite one-shot/interactive caps D,A,Z<=3, 4096-frame universe, T<=3; no asymptotic promotion",
+      "prior_art": "audit/scope ledger only; no theorem claimed",
+      "resource": "R19RES analytic T1-T9 for all declared finite inputs; bounded enumerations capped at n<=6, q<=12, L<=4 etc."
+    },
+    "manuscript_ca_scope": {
+      "ca_lane_alignment": "R19CA-05/06 reproduce the fixed-layout and R_circ values and retain the layout-minimisation scope caveat; R19CA covers n>=4 with the degenerate n=4 row (P_4=Q_4) handled explicitly; no claim exceeds the manuscript or promotes finite scans",
+      "manuscript": "manuscript_cellular_spacetime.md (Round-18 extracted programme, base c90de8a) states n>=5, fixed-layout communication 3n vs n(2 floor((n-1)/2)+1), rho_circ 1 vs floor((n-1)/3) with linear-only communication ratio under layout minimisation",
+      "rho_rect_note": "no symbol 'rho_rect' exists in the CA lane or manuscript; circular rho, R_circ/R_tw/Lambda and product-box axis radii rho_i were audited instead"
+    },
+    "revision2": {
+      "all_clauses_present": true,
+      "brief_clauses": {
+        "ceil_bit_cost": true,
+        "cost_preserving_relaxation": true,
+        "delta_nonnegative": true,
+        "empty_meet_top": true,
+        "first_theorem_map": true,
+        "free_fanout_declared": true,
+        "historical_preserved": true,
+        "integer_class_capacities": true,
+        "name_acyclic_message_network": true,
+        "no_fractional_log_as_int": true,
+        "no_overclaim": true,
+        "prior_art_anchors": true,
+        "ref_prior_audit_R19AUD": true,
+        "revision2_header": true,
+        "three_scope_tiers": true,
+        "time_semantics_unrolling": true,
+        "uncharged_boundaries": true
+      },
+      "lane_scan": {
+        "round19_ca_recovery": {
+          "declares_empty_meet": true,
+          "declares_layers_or_unrolling": true,
+          "explicit_caps": true,
+          "finite_not_asymptotic": true,
+          "integer_ceil_bits": false,
+          "non_claim_disclaimer": true,
+          "prior_art_anchor_ledger": false,
+          "spacetime_mentions": 4
+        },
+        "round19_cybernetics": {
+          "declares_empty_meet": true,
+          "declares_layers_or_unrolling": true,
+          "explicit_caps": true,
+          "finite_not_asymptotic": true,
+          "integer_ceil_bits": true,
+          "non_claim_disclaimer": true,
+          "prior_art_anchor_ledger": true,
+          "spacetime_mentions": 2
+        },
+        "round19_prior_art": {
+          "declares_empty_meet": true,
+          "declares_layers_or_unrolling": true,
+          "explicit_caps": true,
+          "finite_not_asymptotic": true,
+          "integer_ceil_bits": false,
+          "non_claim_disclaimer": false,
+          "prior_art_anchor_ledger": true,
+          "spacetime_mentions": 5
+        },
+        "round19_resource": {
+          "declares_empty_meet": true,
+          "declares_layers_or_unrolling": false,
+          "explicit_caps": true,
+          "finite_not_asymptotic": true,
+          "integer_ceil_bits": false,
+          "non_claim_disclaimer": true,
+          "prior_art_anchor_ledger": false,
+          "spacetime_mentions": 2
+        }
+      },
+      "overclaim_scan": {
+        "negated_hits": 44,
+        "pattern_hits": 44,
+        "suspicious_non_negated": []
+      }
+    },
+    "target_discipline": {
+      "all_no_float_literals": true,
+      "all_no_forbidden": true,
+      "all_no_sibling_imports": true,
+      "rows": [
+        {
+          "float_literals": 0,
+          "forbidden_imports": [],
+          "path": "experiments/round19_resource/core.py",
+          "sibling_imports": []
+        },
+        {
+          "float_literals": 0,
+          "forbidden_imports": [],
+          "path": "experiments/round19_resource/sections.py",
+          "sibling_imports": []
+        },
+        {
+          "float_literals": 0,
+          "forbidden_imports": [],
+          "path": "experiments/round19_resource/run_all.py",
+          "sibling_imports": []
+        },
+        {
+          "float_literals": 0,
+          "forbidden_imports": [],
+          "path": "experiments/round19_ca_recovery/core.py",
+          "sibling_imports": []
+        },
+        {
+          "float_literals": 0,
+          "forbidden_imports": [],
+          "path": "experiments/round19_ca_recovery/sections.py",
+          "sibling_imports": []
+        },
+        {
+          "float_literals": 0,
+          "forbidden_imports": [],
+          "path": "experiments/round19_ca_recovery/run_all.py",
+          "sibling_imports": []
+        },
+        {
+          "float_literals": 0,
+          "forbidden_imports": [],
+          "path": "experiments/round19_cybernetics/core.py",
+          "sibling_imports": []
+        },
+        {
+          "float_literals": 0,
+          "forbidden_imports": [],
+          "path": "experiments/round19_cybernetics/sections.py",
+          "sibling_imports": []
+        },
+        {
+          "float_literals": 0,
+          "forbidden_imports": [],
+          "path": "experiments/round19_cybernetics/run_all.py",
+          "sibling_imports": []
+        },
+        {
+          "float_literals": 0,
+          "forbidden_imports": [],
+          "path": "experiments/round19_prior_art/core.py",
+          "sibling_imports": []
+        },
+        {
+          "float_literals": 0,
+          "forbidden_imports": [],
+          "path": "experiments/round19_prior_art/sections.py",
+          "sibling_imports": []
+        },
+        {
+          "float_literals": 0,
+          "forbidden_imports": [],
+          "path": "experiments/round19_prior_art/run_all.py",
+          "sibling_imports": []
+        }
+      ]
+    }
+  },
+  "sources": {
+    "note": "target lanes' primary-source ledgers were spot-checked for record/quote hashes, counts and metadata; this audit lane performed no new web retrieval and imports no source claim",
+    "spot_checked_records": {
+      "APPUSWAMY11": {
+        "doi": "10.1109/TIT.2010.2095070",
+        "found": true,
+        "ok": true,
+        "title": "Network Coding for Computing: Cut-Set Bounds",
+        "venue": "IEEE Transactions on Information Theory 57(2):1015-1030",
+        "year": 2011
+      },
+      "ARMSTRONG74": {
+        "doi": "none-reported (IFIP proceedings 1974)",
+        "found": true,
+        "ok": true,
+        "title": "Dependency Structures of Data Base Relationships",
+        "venue": "Information Processing 74 (IFIP Congress), North-Holland, pp. 580-583",
+        "year": 1974
+      },
+      "ASHBY58": {
+        "doi": "none-reported (1958 journal)",
+        "found": true,
+        "ok": true,
+        "title": "Requisite variety and its implications for the control of complex systems",
+        "venue": "Cybernetica 1(2):83-99",
+        "year": 1958
+      },
+      "CONANT_ASHBY70": {
+        "doi": "10.1080/00207727008920220",
+        "found": true,
+        "ok": true,
+        "title": "Every good regulator of a system must be a model of that system",
+        "venue": "International Journal of Systems Science 1(2):89-97",
+        "year": 1970
+      },
+      "ZHANG_YEUNG98": {
+        "doi": "10.1109/18.681318",
+        "found": true,
+        "ok": true,
+        "title": "On Characterization of Entropy Function via Information Inequalities",
+        "venue": "IEEE Transactions on Information Theory 44(4):1440-1452",
+        "year": 1998
+      }
+    }
+  },
+  "status": "all_checks_passed",
+  "test_command": "python3 -m pytest -q tests/test_round19_applied_audit.py",
+  "verdict_ledger": [
+    {
+      "claim": "R19RES-01",
+      "lane": "round19_resource",
+      "note": "naming uses 'finite deterministic spacetime networks' for the static BASE DAG; Revision 2 clause 1 reserves 'spacetime' for declared layered/time semantics (minor naming discrepancy)",
+      "verdict": "confirmed_by_independent_recomputation"
+    },
+    {
+      "claim": "R19RES-02",
+      "lane": "round19_resource",
+      "note": "",
+      "verdict": "confirmed_by_independent_recomputation"
+    },
+    {
+      "claim": "R19RES-03",
+      "lane": "round19_resource",
+      "note": "q=6 tradeoff table (M=6 k=1,Q=6; M=3 k=2,Q=6,sum=5; M=2 k=3,Q=8, ratio 4/3 symbolic, ceil bits 3=3) reproduced exactly; note min_sum_classes=5 at M=6 is the min over any edge count via (2,3), not the k=1 sum",
+      "verdict": "confirmed_by_independent_recomputation"
+    },
+    {
+      "claim": "R19RES-04",
+      "lane": "round19_resource",
+      "note": "strict serial counterexample (2/2/4 vs 1/1/2) confirmed; composed_vector internal_vertices=0 for a depth-2 chain needs an explicitly declared uncharged boundary-splice convention",
+      "verdict": "confirmed_with_accounting_caveat"
+    },
+    {
+      "claim": "R19RES-05",
+      "lane": "round19_resource",
+      "note": "",
+      "verdict": "confirmed_by_independent_recomputation"
+    },
+    {
+      "claim": "R19RES-06",
+      "lane": "round19_resource",
+      "note": "",
+      "verdict": "confirmed_by_independent_recomputation"
+    },
+    {
+      "claim": "R19RES-07",
+      "lane": "round19_resource",
+      "note": "",
+      "verdict": "confirmed_by_independent_recomputation"
+    },
+    {
+      "claim": "R19RES-08",
+      "lane": "round19_resource",
+      "note": "",
+      "verdict": "confirmed_by_independent_recomputation"
+    },
+    {
+      "claim": "R19RES-09",
+      "lane": "round19_resource",
+      "note": "",
+      "verdict": "confirmed_by_independent_recomputation"
+    },
+    {
+      "claim": "R19CA-01",
+      "lane": "round19_ca_recovery",
+      "note": "",
+      "verdict": "confirmed_by_text_scope_review"
+    },
+    {
+      "claim": "R19CA-02",
+      "lane": "round19_ca_recovery",
+      "note": "",
+      "verdict": "confirmed_by_independent_recomputation"
+    },
+    {
+      "claim": "R19CA-03",
+      "lane": "round19_ca_recovery",
+      "note": "box_dp (36 rows), depth_dp d=2..5, product_tori and the strict rho_i>=1 box-vs-axis inequality reproduced; proof text in notes.md sec.4 contains an unpolished self-correction passage (correct final inequality)",
+      "verdict": "confirmed_by_independent_recomputation"
+    },
+    {
+      "claim": "R19CA-04",
+      "lane": "round19_ca_recovery",
+      "note": "",
+      "verdict": "confirmed_by_independent_recomputation"
+    },
+    {
+      "claim": "R19CA-05",
+      "lane": "round19_ca_recovery",
+      "note": "P*Q=1, closed form, weight 2k+1, rho(P)=1, rho(Q)=floor((n-1)/2), P=Q iff n=4 reproduced for all 38 n<=60; all 1022/16382 cut lambda checks not re-enumerated here",
+      "verdict": "confirmed_by_independent_recomputation"
+    },
+    {
+      "claim": "R19CA-06",
+      "lane": "round19_ca_recovery",
+      "note": "R_circ=R_tw=Lambda=floor((n-1)/3) for Q and 1 for P, chain, and all-m uncertainty saturation reproduced for n<=60; no symbol named 'rho_rect' exists (box radii rho_i audited)",
+      "verdict": "confirmed_by_independent_recomputation"
+    },
+    {
+      "claim": "R19CA-07",
+      "lane": "round19_ca_recovery",
+      "note": "",
+      "verdict": "confirmed_by_independent_recomputation"
+    },
+    {
+      "claim": "R19CA-08",
+      "lane": "round19_ca_recovery",
+      "note": "orders recomputed for all 27 n<=43; equality set {4,5,8,16,32}; no odd n in [7,43] within 3 not dividing n; max ratio 14563/9 at n=37 reproduced; all-n unboundedness remains open",
+      "verdict": "confirmed_by_independent_recomputation"
+    },
+    {
+      "claim": "R19CA-09",
+      "lane": "round19_ca_recovery",
+      "note": "depth-constrained minimum d under budget 3d reproduced for d=2..5; ratio d/1; scope restricted to full product-box strata",
+      "verdict": "confirmed_by_independent_recomputation"
+    },
+    {
+      "claim": "R19CA-10",
+      "lane": "round19_ca_recovery",
+      "note": "",
+      "verdict": "confirmed_by_independent_recomputation"
+    },
+    {
+      "claim": "R19CA-11",
+      "lane": "round19_ca_recovery",
+      "note": "",
+      "verdict": "confirmed_by_text_scope_review"
+    },
+    {
+      "claim": "R19CA-12",
+      "lane": "round19_ca_recovery",
+      "note": "",
+      "verdict": "confirmed_by_text_scope_review"
+    },
+    {
+      "claim": "R19CA-13",
+      "lane": "round19_ca_recovery",
+      "note": "",
+      "verdict": "confirmed_by_text_scope_review"
+    },
+    {
+      "claim": "R19CYB-01",
+      "lane": "round19_cybernetics",
+      "note": "",
+      "verdict": "confirmed_by_text_scope_review"
+    },
+    {
+      "claim": "R19CYB-02",
+      "lane": "round19_cybernetics",
+      "note": "",
+      "verdict": "confirmed_by_independent_recomputation"
+    },
+    {
+      "claim": "R19CYB-03",
+      "lane": "round19_cybernetics",
+      "note": "Ashby integer bound and tight/failure witnesses reproduced; 0 violations on all column-injective scans; 792 equalities per D=3,A=3,Z=3 goal and 216 on D=3,A=2,Z=3",
+      "verdict": "confirmed_by_independent_recomputation"
+    },
+    {
+      "claim": "R19CYB-04",
+      "lane": "round19_cybernetics",
+      "note": "",
+      "verdict": "confirmed_by_independent_recomputation"
+    },
+    {
+      "claim": "R19CYB-05",
+      "lane": "round19_cybernetics",
+      "note": "",
+      "verdict": "confirmed_by_text_scope_review"
+    },
+    {
+      "claim": "R19CYB-06",
+      "lane": "round19_cybernetics",
+      "note": "",
+      "verdict": "confirmed_by_independent_recomputation"
+    },
+    {
+      "claim": "R19CYB-07",
+      "lane": "round19_cybernetics",
+      "note": "Helly/Ashby/one-shot/belief/adaptation counts reproduced; claim text says '1 of 4 full-history T=2 strategies' but exact enumeration has 8 total (a0 x sigma1), 1 winning; denominator misstated (discrepancy)",
+      "verdict": "confirmed_with_discrepancy"
+    },
+    {
+      "claim": "R19CYB-08",
+      "lane": "round19_cybernetics",
+      "note": "memory frame 24/256 m=2, 16/128 history, safe sets {0}/{1} reproduced; claim text says '0/256 m=1 controllers' but the m=1 controller class has 4 elements (A^Y), 0 winning (discrepancy: denominator should be 4)",
+      "verdict": "confirmed_with_discrepancy"
+    },
+    {
+      "claim": "R19CYB-09",
+      "lane": "round19_cybernetics",
+      "note": "",
+      "verdict": "confirmed_by_independent_recomputation"
+    },
+    {
+      "claim": "R19CYB-10",
+      "lane": "round19_cybernetics",
+      "note": "",
+      "verdict": "confirmed_by_independent_recomputation"
+    },
+    {
+      "claim": "R19CYB-11",
+      "lane": "round19_cybernetics",
+      "note": "",
+      "verdict": "confirmed_by_text_scope_review"
+    },
+    {
+      "claim": "R19CYB-12",
+      "lane": "round19_cybernetics",
+      "note": "",
+      "verdict": "confirmed_by_text_scope_review"
+    },
+    {
+      "claim": "R19AUD-01",
+      "lane": "round19_prior_art",
+      "note": "primary provenance records; hashes and counts recomputed",
+      "verdict": "spot_checked_scope_verified"
+    },
+    {
+      "claim": "R19AUD-02",
+      "lane": "round19_prior_art",
+      "note": "primary provenance records; hashes and counts recomputed",
+      "verdict": "spot_checked_hash_and_count_verified"
+    },
+    {
+      "claim": "R19AUD-03",
+      "lane": "round19_prior_art",
+      "note": "primary provenance records; hashes and counts recomputed",
+      "verdict": "spot_checked_exact_witness_verified"
+    },
+    {
+      "claim": "R19AUD-04",
+      "lane": "round19_prior_art",
+      "note": "primary provenance records; hashes and counts recomputed",
+      "verdict": "spot_checked_exact_witness_verified"
+    },
+    {
+      "claim": "R19AUD-05",
+      "lane": "round19_prior_art",
+      "note": "primary provenance records; hashes and counts recomputed",
+      "verdict": "spot_checked_scope_verified"
+    },
+    {
+      "claim": "R19AUD-06",
+      "lane": "round19_prior_art",
+      "note": "primary provenance records; hashes and counts recomputed",
+      "verdict": "spot_checked_scope_verified"
+    },
+    {
+      "claim": "R19AUD-07",
+      "lane": "round19_prior_art",
+      "note": "primary provenance records; hashes and counts recomputed",
+      "verdict": "spot_checked_exact_witness_verified"
+    },
+    {
+      "claim": "R19AUD-08",
+      "lane": "round19_prior_art",
+      "note": "primary provenance records; hashes and counts recomputed",
+      "verdict": "spot_checked_exact_witness_verified"
+    },
+    {
+      "claim": "R19AUD-09",
+      "lane": "round19_prior_art",
+      "note": "primary provenance records; hashes and counts recomputed",
+      "verdict": "spot_checked_scope_verified"
+    },
+    {
+      "claim": "R19AUD-10",
+      "lane": "round19_prior_art",
+      "note": "primary provenance records; hashes and counts recomputed",
+      "verdict": "spot_checked_scope_verified"
+    },
+    {
+      "claim": "R19AUD-11",
+      "lane": "round19_prior_art",
+      "note": "primary provenance records; hashes and counts recomputed",
+      "verdict": "spot_checked_scope_verified"
+    },
+    {
+      "claim": "R19AUD-12",
+      "lane": "round19_prior_art",
+      "note": "primary provenance records; hashes and counts recomputed",
+      "verdict": "spot_checked_scope_verified"
+    },
+    {
+      "claim": "R19AUD-13",
+      "lane": "round19_prior_art",
+      "note": "primary provenance records; hashes and counts recomputed",
+      "verdict": "spot_checked_exact_witness_verified"
+    },
+    {
+      "claim": "R19AUD-14",
+      "lane": "round19_prior_art",
+      "note": "primary provenance records; hashes and counts recomputed",
+      "verdict": "spot_checked_scope_verified"
+    },
+    {
+      "claim": "R19AUD-15",
+      "lane": "round19_prior_art",
+      "note": "primary provenance records; hashes and counts recomputed",
+      "verdict": "spot_checked_scope_verified"
+    },
+    {
+      "claim": "R19AUD-16",
+      "lane": "round19_prior_art",
+      "note": "primary provenance records; hashes and counts recomputed",
+      "verdict": "spot_checked_scope_verified"
+    }
+  ]
+}

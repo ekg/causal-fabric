@@ -1,0 +1,1804 @@
+{
+  "all_checks_pass": true,
+  "base_commit": "d34c40d",
+  "check_count": 12,
+  "check_names": [
+    "targets_and_exact_arithmetic",
+    "crossing_cut_sylvester_bound",
+    "new_obstructions_trivial_n2_n3",
+    "combined_bound_tables",
+    "class_structured_n_half_theorem",
+    "pair_class_character_bound",
+    "proposed_n_half_conditionality",
+    "pauli_n6_frontier_and_calg1_limit",
+    "counterexample_and_char_ansatz",
+    "no_go_open_ledger",
+    "sources_and_startup_provenance",
+    "caps_fields_scope"
+  ],
+  "checks": {
+    "all_ok": true,
+    "check_count": 12,
+    "check_names": [
+      "targets_and_exact_arithmetic",
+      "crossing_cut_sylvester_bound",
+      "new_obstructions_trivial_n2_n3",
+      "combined_bound_tables",
+      "class_structured_n_half_theorem",
+      "pair_class_character_bound",
+      "proposed_n_half_conditionality",
+      "pauli_n6_frontier_and_calg1_limit",
+      "counterexample_and_char_ansatz",
+      "no_go_open_ledger",
+      "sources_and_startup_provenance",
+      "caps_fields_scope"
+    ],
+    "checks": {
+      "caps_fields_scope": {
+        "caps": {
+          "box_dim_max": 16,
+          "calg1_ilp_r_max": 64,
+          "combined_bounds_n_max": 8,
+          "crossing_arithmetic_n_max": 8,
+          "crossing_bijection_n_max": 3,
+          "heavy_black_box_optimization": "not used",
+          "note": "bounded exact computations certify finite facts only",
+          "pair_class_construction_m_max": 4,
+          "target_table_n_max": 8,
+          "tensor_power_n_max_certified": 2,
+          "unbounded_search": "not used"
+        },
+        "fields": {
+          "asymptotic_statements": "C via cited theorems (CVZ, KMZ, Kleinberg/KSS)",
+          "exact_arithmetic": true,
+          "finite_certificates": "Q (Python int and fractions.Fraction); F_2 bit labels",
+          "no_floating_point": true,
+          "no_randomness": true,
+          "no_sibling_imports": true,
+          "no_wall_clock": true
+        },
+        "ok": true
+      },
+      "class_structured_n_half_theorem": {
+        "box_membership": {
+          "n1_box_r": 2,
+          "n1_half_N": 2,
+          "n2_box_r": 6,
+          "n2_half_N": 8
+        },
+        "ok": true,
+        "scope_note": "This proves the proposed Q <= N/2 bound for the entire class-structured family (including all coordinate boxes and the N=8 <4>_4 certificate). It does NOT settle the general conjecture: the forward passage from an arbitrary restriction to classes is false (see the reproduced counterexample).",
+        "statement": "Class-structured (converse-reduction / selector-type) N/2 theorem: let classes C_1,...,C_r be disjoint nonempty subsets of the output label set G (|G| = N, even) and suppose <r>_4 <= T_omega factors through the converse reduction with M_j = sum_{c in C_j} lambda_c S_c and P M_j Q^T = E_jj, P,Q full-row-rank r x N. Then r <= N/2. Proof: if some |C_j| = 1 then rank(M_j) = N and Sylvester gives 1 >= 2r + N - 2N, i.e. r <= (N+1)/2; if all |C_j| >= 2 then 2r <= sum |C_j| <= N. In both cases r <= N/2 for even N.",
+        "table": [
+          {
+            "N": 4,
+            "claimed_max_r": 2,
+            "half_N": 2,
+            "n": 1,
+            "singular_class_max_r": 2,
+            "tight_note": "singleton class forces 2r+N-2N<=1; otherwise 2r<=N"
+          },
+          {
+            "N": 16,
+            "claimed_max_r": 8,
+            "half_N": 8,
+            "n": 2,
+            "singular_class_max_r": 8,
+            "tight_note": "singleton class forces 2r+N-2N<=1; otherwise 2r<=N"
+          },
+          {
+            "N": 64,
+            "claimed_max_r": 32,
+            "half_N": 32,
+            "n": 3,
+            "singular_class_max_r": 32,
+            "tight_note": "singleton class forces 2r+N-2N<=1; otherwise 2r<=N"
+          },
+          {
+            "N": 256,
+            "claimed_max_r": 128,
+            "half_N": 128,
+            "n": 4,
+            "singular_class_max_r": 128,
+            "tight_note": "singleton class forces 2r+N-2N<=1; otherwise 2r<=N"
+          },
+          {
+            "N": 1024,
+            "claimed_max_r": 512,
+            "half_N": 512,
+            "n": 5,
+            "singular_class_max_r": 512,
+            "tight_note": "singleton class forces 2r+N-2N<=1; otherwise 2r<=N"
+          },
+          {
+            "N": 4096,
+            "claimed_max_r": 2048,
+            "half_N": 2048,
+            "n": 6,
+            "singular_class_max_r": 2048,
+            "tight_note": "singleton class forces 2r+N-2N<=1; otherwise 2r<=N"
+          },
+          {
+            "N": 16384,
+            "claimed_max_r": 8192,
+            "half_N": 8192,
+            "n": 7,
+            "singular_class_max_r": 8192,
+            "tight_note": "singleton class forces 2r+N-2N<=1; otherwise 2r<=N"
+          },
+          {
+            "N": 65536,
+            "claimed_max_r": 32768,
+            "half_N": 32768,
+            "n": 8,
+            "singular_class_max_r": 32768,
+            "tight_note": "singleton class forces 2r+N-2N<=1; otherwise 2r<=N"
+          }
+        ],
+        "tight_example_N8": {
+          "N": 8,
+          "class_sizes": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "contraction_equals_unit_tensor": true,
+          "r": 4,
+          "tight": true
+        }
+      },
+      "combined_bound_tables": {
+        "intervals": {
+          "pauli_n2": "[6, 9]",
+          "pauli_n3": "[12, 35]",
+          "pauli_n6": "[216, 2079]",
+          "trivial_n1": "[2, 3] structural; committed exact Q=2",
+          "trivial_n2": "[6, 11]",
+          "trivial_n3": "[12, 45] (committed sibling lower 16)"
+        },
+        "ok": true,
+        "rows": [
+          {
+            "N": 4,
+            "committed_exact_n1": 2,
+            "lower": 2,
+            "n": 1,
+            "pauli_crossing": 3,
+            "pauli_quadratic_M": 2,
+            "pauli_status": "obstructed",
+            "pauli_upper": 2,
+            "target": 4,
+            "trivial_D_minus_1": 3,
+            "trivial_crossing": 3,
+            "trivial_status": "obstructed",
+            "trivial_upper": 3
+          },
+          {
+            "N": 16,
+            "committed_exact_n1": null,
+            "lower": 6,
+            "n": 2,
+            "pauli_crossing": 11,
+            "pauli_quadratic_M": 9,
+            "pauli_status": "obstructed",
+            "pauli_upper": 9,
+            "target": 13,
+            "trivial_D_minus_1": 15,
+            "trivial_crossing": 11,
+            "trivial_status": "obstructed",
+            "trivial_upper": 11
+          },
+          {
+            "N": 64,
+            "committed_exact_n1": null,
+            "lower": 12,
+            "n": 3,
+            "pauli_crossing": 45,
+            "pauli_quadratic_M": 35,
+            "pauli_status": "obstructed",
+            "pauli_upper": 35,
+            "target": 46,
+            "trivial_D_minus_1": 63,
+            "trivial_crossing": 45,
+            "trivial_status": "obstructed",
+            "trivial_upper": 45
+          },
+          {
+            "N": 256,
+            "committed_exact_n1": null,
+            "lower": 36,
+            "n": 4,
+            "pauli_crossing": 181,
+            "pauli_quadratic_M": 135,
+            "pauli_status": "obstructed",
+            "pauli_upper": 135,
+            "target": 163,
+            "trivial_D_minus_1": 255,
+            "trivial_crossing": 181,
+            "trivial_status": "open",
+            "trivial_upper": 181
+          },
+          {
+            "N": 1024,
+            "committed_exact_n1": null,
+            "lower": 72,
+            "n": 5,
+            "pauli_crossing": 724,
+            "pauli_quadratic_M": 527,
+            "pauli_status": "obstructed",
+            "pauli_upper": 527,
+            "target": 582,
+            "trivial_D_minus_1": 1023,
+            "trivial_crossing": 724,
+            "trivial_status": "open",
+            "trivial_upper": 724
+          },
+          {
+            "N": 4096,
+            "committed_exact_n1": null,
+            "lower": 216,
+            "n": 6,
+            "pauli_crossing": 2896,
+            "pauli_quadratic_M": 2079,
+            "pauli_status": "open",
+            "pauli_upper": 2079,
+            "target": 2076,
+            "trivial_D_minus_1": 4095,
+            "trivial_crossing": 2896,
+            "trivial_status": "open",
+            "trivial_upper": 2896
+          },
+          {
+            "N": 16384,
+            "committed_exact_n1": null,
+            "lower": 432,
+            "n": 7,
+            "pauli_crossing": 11585,
+            "pauli_quadratic_M": 8255,
+            "pauli_status": "open",
+            "pauli_upper": 8255,
+            "target": 7415,
+            "trivial_D_minus_1": 16383,
+            "trivial_crossing": 11585,
+            "trivial_status": "open",
+            "trivial_upper": 11585
+          },
+          {
+            "N": 65536,
+            "committed_exact_n1": null,
+            "lower": 1296,
+            "n": 8,
+            "pauli_crossing": 46341,
+            "pauli_quadratic_M": 32895,
+            "pauli_status": "open",
+            "pauli_upper": 32895,
+            "target": 26483,
+            "trivial_D_minus_1": 65535,
+            "trivial_crossing": 46341,
+            "trivial_status": "open",
+            "trivial_upper": 46341
+          }
+        ]
+      },
+      "counterexample_and_char_ansatz": {
+        "char_ansatz_statement": "Character-diagonal ansatz (A_0=A_1=P with r distinct characters): N R D^{(j)} S^T = E_jj with rank(R)=rank(S)=r and D^{(j)} invertible, so Sylvester gives 1 >= 2r - N, i.e. r <= (N+1)/2 (= N/2 for even N).",
+        "character_ansatz_sylvester_tables": {
+          "16": {
+            "N": 16,
+            "excluded_r": [
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16
+            ],
+            "excludes_above_Nhalf": true,
+            "max_allowed_r": 8
+          },
+          "4": {
+            "N": 4,
+            "excluded_r": [
+              3,
+              4
+            ],
+            "excludes_above_Nhalf": true,
+            "max_allowed_r": 2
+          },
+          "8": {
+            "N": 8,
+            "excluded_r": [
+              5,
+              6,
+              7,
+              8
+            ],
+            "excludes_above_Nhalf": true,
+            "max_allowed_r": 4
+          }
+        },
+        "forward_lemma_counterexample": {
+          "dim_D_2": 2,
+          "forward_lemma_false_for_this_data": true,
+          "lhs_equals_rhs": true,
+          "span_exceeds_D_2": true,
+          "span_u_rank": 3,
+          "star_holds": true,
+          "u_1_diagonal": false
+        },
+        "ok": true,
+        "statement": "Reproduction of the audit counterexample showing the construction lane forward lemma span{u_c} = D_r is false: T_1=E11,T_2=E22,T_3=E11 and u_1=E11+E12,u_2=E22,u_3=-E12 satisfy sum_c T_c tensor u_c = E11 tensor E11 + E22 tensor E22 but dim span{u_c} = 3 > 2 = dim D_2 and u_1 is non-diagonal."
+      },
+      "crossing_cut_sylvester_bound": {
+        "crossing_bijection_certificates": [
+          {
+            "N": 4,
+            "distinct_cols": 16,
+            "distinct_rows": 16,
+            "expected_N_squared": 16,
+            "kind": "trivial",
+            "n": 1,
+            "support_size": 16,
+            "weighted_permutation_bijection": true
+          },
+          {
+            "N": 16,
+            "distinct_cols": 256,
+            "distinct_rows": 256,
+            "expected_N_squared": 256,
+            "kind": "trivial",
+            "n": 2,
+            "support_size": 256,
+            "weighted_permutation_bijection": true
+          },
+          {
+            "N": 64,
+            "distinct_cols": 4096,
+            "distinct_rows": 4096,
+            "expected_N_squared": 4096,
+            "kind": "trivial",
+            "n": 3,
+            "support_size": 4096,
+            "weighted_permutation_bijection": true
+          },
+          {
+            "N": 4,
+            "distinct_cols": 16,
+            "distinct_rows": 16,
+            "expected_N_squared": 16,
+            "kind": "pauli",
+            "n": 1,
+            "support_size": 16,
+            "weighted_permutation_bijection": true
+          },
+          {
+            "N": 16,
+            "distinct_cols": 256,
+            "distinct_rows": 256,
+            "expected_N_squared": 256,
+            "kind": "pauli",
+            "n": 2,
+            "support_size": 256,
+            "weighted_permutation_bijection": true
+          },
+          {
+            "N": 64,
+            "distinct_cols": 4096,
+            "distinct_rows": 4096,
+            "expected_N_squared": 4096,
+            "kind": "pauli",
+            "n": 3,
+            "support_size": 4096,
+            "weighted_permutation_bijection": true
+          }
+        ],
+        "dense_flattening_profile_n1": {
+          "pauli": [
+            {
+              "cols_used": 16,
+              "cut": [
+                0
+              ],
+              "rank": 4,
+              "rows_used": 4,
+              "terms": 16
+            },
+            {
+              "cols_used": 16,
+              "cut": [
+                1
+              ],
+              "rank": 4,
+              "rows_used": 4,
+              "terms": 16
+            },
+            {
+              "cols_used": 16,
+              "cut": [
+                2
+              ],
+              "rank": 4,
+              "rows_used": 4,
+              "terms": 16
+            },
+            {
+              "cols_used": 16,
+              "cut": [
+                3
+              ],
+              "rank": 4,
+              "rows_used": 4,
+              "terms": 16
+            },
+            {
+              "cols_used": 4,
+              "cut": [
+                0,
+                1
+              ],
+              "rank": 4,
+              "rows_used": 16,
+              "terms": 16
+            },
+            {
+              "cols_used": 16,
+              "cut": [
+                0,
+                2
+              ],
+              "rank": 16,
+              "rows_used": 16,
+              "terms": 16
+            },
+            {
+              "cols_used": 16,
+              "cut": [
+                0,
+                3
+              ],
+              "rank": 16,
+              "rows_used": 16,
+              "terms": 16
+            }
+          ],
+          "trivial": [
+            {
+              "cols_used": 16,
+              "cut": [
+                0
+              ],
+              "rank": 4,
+              "rows_used": 4,
+              "terms": 16
+            },
+            {
+              "cols_used": 16,
+              "cut": [
+                1
+              ],
+              "rank": 4,
+              "rows_used": 4,
+              "terms": 16
+            },
+            {
+              "cols_used": 16,
+              "cut": [
+                2
+              ],
+              "rank": 4,
+              "rows_used": 4,
+              "terms": 16
+            },
+            {
+              "cols_used": 16,
+              "cut": [
+                3
+              ],
+              "rank": 4,
+              "rows_used": 4,
+              "terms": 16
+            },
+            {
+              "cols_used": 4,
+              "cut": [
+                0,
+                1
+              ],
+              "rank": 4,
+              "rows_used": 16,
+              "terms": 16
+            },
+            {
+              "cols_used": 16,
+              "cut": [
+                0,
+                2
+              ],
+              "rank": 16,
+              "rows_used": 16,
+              "terms": 16
+            },
+            {
+              "cols_used": 16,
+              "cut": [
+                0,
+                3
+              ],
+              "rank": 16,
+              "rows_used": 16,
+              "terms": 16
+            }
+          ]
+        },
+        "ok": true,
+        "proof_sketch": "Flatten across {02}|{13}. <r>_4 flattens to rank r; the crossing flattening of T_omega is a weighted permutation matrix of full rank N^2 (certified by the bijection certificate). Singleton flattening rank N forces rank(A_i)=r, so rank(A_0 x A_2) = r^2. Sylvester gives r >= r^2 + N^2 + r^2 - 2 N^2 = 2r^2 - N^2.",
+        "rmax_boundary_table": [
+          {
+            "N": 4,
+            "N_squared": 16,
+            "fails_at_rmax_plus_1": true,
+            "holds_at_rmax": true,
+            "n": 1,
+            "rmax": 3
+          },
+          {
+            "N": 16,
+            "N_squared": 256,
+            "fails_at_rmax_plus_1": true,
+            "holds_at_rmax": true,
+            "n": 2,
+            "rmax": 11
+          },
+          {
+            "N": 64,
+            "N_squared": 4096,
+            "fails_at_rmax_plus_1": true,
+            "holds_at_rmax": true,
+            "n": 3,
+            "rmax": 45
+          },
+          {
+            "N": 256,
+            "N_squared": 65536,
+            "fails_at_rmax_plus_1": true,
+            "holds_at_rmax": true,
+            "n": 4,
+            "rmax": 181
+          },
+          {
+            "N": 1024,
+            "N_squared": 1048576,
+            "fails_at_rmax_plus_1": true,
+            "holds_at_rmax": true,
+            "n": 5,
+            "rmax": 724
+          },
+          {
+            "N": 4096,
+            "N_squared": 16777216,
+            "fails_at_rmax_plus_1": true,
+            "holds_at_rmax": true,
+            "n": 6,
+            "rmax": 2896
+          },
+          {
+            "N": 16384,
+            "N_squared": 268435456,
+            "fails_at_rmax_plus_1": true,
+            "holds_at_rmax": true,
+            "n": 7,
+            "rmax": 11585
+          },
+          {
+            "N": 65536,
+            "N_squared": 4294967296,
+            "fails_at_rmax_plus_1": true,
+            "holds_at_rmax": true,
+            "n": 8,
+            "rmax": 46341
+          }
+        ],
+        "rmax_values_n1_to_n8": [
+          3,
+          11,
+          45,
+          181,
+          724,
+          2896,
+          11585,
+          46341
+        ],
+        "singleton_certificates": [
+          {
+            "N": 4,
+            "kind": "trivial",
+            "n": 1,
+            "rows_full_and_disjoint": true
+          },
+          {
+            "N": 16,
+            "kind": "trivial",
+            "n": 2,
+            "rows_full_and_disjoint": true
+          },
+          {
+            "N": 4,
+            "kind": "pauli",
+            "n": 1,
+            "rows_full_and_disjoint": true
+          },
+          {
+            "N": 16,
+            "kind": "pauli",
+            "n": 2,
+            "rows_full_and_disjoint": true
+          }
+        ],
+        "statement": "Crossing-cut Sylvester theorem: for every m >= 1, every phase omega: F_2^m x F_2^m -> K\\{0} with all entries nonzero, and N = 2^m, T_omega = sum_{a,b} omega(a,b) e_a e_b e_{a+b} e_{a+b}, any restriction <r>_4 <= T_omega satisfies 2 r^2 - r <= N^2. Hence Q(T_omega) <= r_max(N) = max{r : 2r^2 - r <= N^2} = floor((1 + sqrt(1 + 8 N^2))/4). For T_kind^{tensor n} (N = 4^n, N^2 = 16^n) this gives r <= r_max(n).",
+        "sylvester_arithmetic_table": [
+          {
+            "feasible_r_bound": true,
+            "n": 1,
+            "r": 2,
+            "sylvester_lower_bound_on_target_rank": -8
+          },
+          {
+            "feasible_r_bound": true,
+            "n": 1,
+            "r": 3,
+            "sylvester_lower_bound_on_target_rank": 2
+          },
+          {
+            "feasible_r_bound": false,
+            "n": 1,
+            "r": 4,
+            "sylvester_lower_bound_on_target_rank": 16
+          },
+          {
+            "feasible_r_bound": true,
+            "n": 2,
+            "r": 8,
+            "sylvester_lower_bound_on_target_rank": -128
+          },
+          {
+            "feasible_r_bound": true,
+            "n": 2,
+            "r": 11,
+            "sylvester_lower_bound_on_target_rank": -14
+          },
+          {
+            "feasible_r_bound": false,
+            "n": 2,
+            "r": 12,
+            "sylvester_lower_bound_on_target_rank": 32
+          },
+          {
+            "feasible_r_bound": true,
+            "n": 3,
+            "r": 32,
+            "sylvester_lower_bound_on_target_rank": -2048
+          },
+          {
+            "feasible_r_bound": true,
+            "n": 3,
+            "r": 45,
+            "sylvester_lower_bound_on_target_rank": -46
+          },
+          {
+            "feasible_r_bound": false,
+            "n": 3,
+            "r": 46,
+            "sylvester_lower_bound_on_target_rank": 136
+          },
+          {
+            "feasible_r_bound": true,
+            "n": 4,
+            "r": 128,
+            "sylvester_lower_bound_on_target_rank": -32768
+          },
+          {
+            "feasible_r_bound": true,
+            "n": 4,
+            "r": 181,
+            "sylvester_lower_bound_on_target_rank": -14
+          },
+          {
+            "feasible_r_bound": false,
+            "n": 4,
+            "r": 182,
+            "sylvester_lower_bound_on_target_rank": 712
+          }
+        ]
+      },
+      "new_obstructions_trivial_n2_n3": {
+        "ok": true,
+        "statement": "Target 13 at n=2 and target 46 at n=3 are IMPOSSIBLE for T_trivial (previously open for T_trivial). Combined with committed Q(T_trivial)=Q(T_pauli)=2 and the quadratic/Q(M) bounds, the T_trivial obstructions extend to n=1,2,3.",
+        "trivial_n2": {
+          "crossing_upper": 11,
+          "obstructed": true,
+          "target": 13,
+          "witness_inequality": "2*11^2 - 11 = 231 <= 256 < 276 = 2*12^2 - 12"
+        },
+        "trivial_n3": {
+          "crossing_upper": 45,
+          "obstructed": true,
+          "target": 46,
+          "witness_inequality": "2*45^2 - 45 = 4005 <= 4096 < 4186 = 2*46^2 - 46"
+        }
+      },
+      "no_go_open_ledger": {
+        "no_go": [
+          {
+            "detail": "Q(T_trivial^{tensor 2}) <= 11 < 13 = target_2 (crossing-cut Sylvester bound).",
+            "id": "trivial_n2_target13_obstructed",
+            "status": "proved_obstructed"
+          },
+          {
+            "detail": "Q(T_trivial^{tensor 3}) <= 45 < 46 = target_3.",
+            "id": "trivial_n3_target46_obstructed",
+            "status": "proved_obstructed"
+          },
+          {
+            "detail": "Any disjoint-class (selector-type) restriction satisfies r <= (N+1)/2 = N/2 for even N; sharp at N=8 (r=4).",
+            "id": "class_structured_N_half",
+            "status": "proved_for_family"
+          },
+          {
+            "detail": "Pair-class character constructions satisfy r <= min(m+1, 2^{m-1}); max 5 at N=16 (m=4), below the box lower bound 6.",
+            "id": "pair_class_character_bound",
+            "status": "scoped_structured_no_go"
+          },
+          {
+            "detail": "Forward passage from arbitrary restriction to disjoint classes is false (exact Mat_2 x Mat_2 counterexample).",
+            "id": "forward_lemma_refuted",
+            "status": "refuted"
+          },
+          {
+            "detail": "CALG-1 necessary conditions admit a feasible point of size 2079 for r=64, so cannot exclude target 2076.",
+            "id": "calg1_method_cannot_close_n6",
+            "status": "scoped_no_go"
+          }
+        ],
+        "ok": true,
+        "open_ledger": [
+          "Exact Q(T_trivial^{tensor n}), Q(T_pauli^{tensor n}) for n >= 4 (trivial n=4 target 163 in [36,181]; pauli n=4 [36,135] but target obstructed at 135<163).",
+          "Proposed Q(T_omega) <= N/2 in general (decided here only for the class-structured / character-diagonal families).",
+          "Trivial n=4..8 targets 163,582,2076,7415,26483 (crossing bound 181, 724, 2896, 11585, 46341 all exceed the target).",
+          "Pauli n=6 target 2076 (window [216, 2079]); n>=7 targets 7415,26483.",
+          "Exact Q(M_m) for m=5,8,...,64; sharper upper bound on Q(M_64) below 2079; odd-side equality classification of CALG-1.",
+          "Exact coherent asymptotic Q~(T_trivial), Q~(T_pauli) in [c,4] and equality/separation; no asymptotic improvement here (endpoint still 4).",
+          "Whether a non-class-structured restriction can exceed N/2 (conjecture open); whether any <9>_4 <= T_trivial^{tensor 2} exists (would refute N/2 at n=2 while consistent with the crossing bound 11).",
+          "Non-monomial / coherent lower bounds above 6 at n=2, or above 16 at n=3 (committed sibling)."
+        ],
+        "residual_risks": [
+          "The crossing-cut Sylvester bound exploits only a single flattening rank; it is exact but not tight (N=1 gives 3 vs exact 2).",
+          "The class-structured N/2 theorem covers the selector/converse family only; the general conjectured Q(T_omega) <= N/2 remains open.",
+          "The quadratic bound CALG-1 is taken from committed round18_coherent_algebra text, which traces to an unrefereed 2026 hexagon preprint; the ILP witness argument only uses the explicit necessary conditions as stated there.",
+          "Committed Q(T_trivial)=Q(T_pauli)=2 and the Kleinberg/KSS constant c and committed sibling lower bound 16 at n=3 are cited as committed text and not re-proved here.",
+          "All finite certificates are bounded (n<=2 boxes, n<=4 crossing arithmetic, m<=4 pair-class constructions); no unbounded search is used or claimed.",
+          "The proposed Q<=N/2 theorem is stated in the sibling lane for \"even N and nonzero omega\"; for arbitrary non-cocycle omega the conjecture is not addressed here (only the crossing bound holds for all nonzero omega)."
+        ]
+      },
+      "pair_class_character_bound": {
+        "certificate_m3_N8_r4": {
+          "M_rows_mod2": [
+            [
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "N": 8,
+          "characters": [
+            3,
+            5,
+            6,
+            7
+          ],
+          "contraction_equals_unit_tensor": true,
+          "deltas": [
+            4,
+            2,
+            1,
+            7
+          ],
+          "m": 3,
+          "nonzero_entries": 4,
+          "pairs": [
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              2,
+              5
+            ]
+          ],
+          "r": 4,
+          "rank_M_mod2": 3
+        },
+        "certificate_m4_N16_r5": {
+          "M_rows_mod2": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              1
+            ]
+          ],
+          "N": 16,
+          "characters": [
+            0,
+            1,
+            2,
+            4,
+            8
+          ],
+          "contraction_equals_unit_tensor": true,
+          "deltas": [
+            15,
+            1,
+            2,
+            4,
+            8
+          ],
+          "m": 4,
+          "nonzero_entries": 5,
+          "pairs": [
+            [
+              0,
+              15
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              8,
+              12
+            ],
+            [
+              1,
+              9
+            ]
+          ],
+          "r": 5,
+          "rank_M_mod2": 4
+        },
+        "consequence": "For T_trivial^{tensor 2} = T(F_2^4) (m=4, N=16) the pair-class character family has max r = 5 < 6 (box lower bound); the N=8 <4>_4 certificate is the extremal case m=3 (m+1 = 2^{m-1} = 4) and does not scale to improve the n=2 lower bound. The explicit <5>_4 construction is certified exactly.",
+        "ok": true,
+        "statement": "Pair-class character construction: A_0 = A_1 = character matrix with r distinct characters p_i of F_2^m; classes are disjoint pairs C_j = {u_j, u_j + delta_j}; A_2 carries lambda, A_3 the indicator. The restriction identity forces for all i,j: N sum_{c in C_j} lambda_c chi_{p_i}(c) = delta_{ij}. Writing M_{ij} = p_i . delta_j in F_2, this gives M = I_r + 1 t^T with rank_{F_2}(M) <= m; hence r <= m+1. Disjointness 2r <= N = 2^m gives r <= 2^{m-1}. So r <= min(m+1, 2^{m-1}).",
+        "table_m1_to_m8": [
+          {
+            "N": 2,
+            "m": 1,
+            "m_plus_1": 2,
+            "r_max_pair_class": 1,
+            "two_pow_m_minus_1": 1
+          },
+          {
+            "N": 4,
+            "m": 2,
+            "m_plus_1": 3,
+            "r_max_pair_class": 2,
+            "two_pow_m_minus_1": 2
+          },
+          {
+            "N": 8,
+            "m": 3,
+            "m_plus_1": 4,
+            "r_max_pair_class": 4,
+            "two_pow_m_minus_1": 4
+          },
+          {
+            "N": 16,
+            "m": 4,
+            "m_plus_1": 5,
+            "r_max_pair_class": 5,
+            "two_pow_m_minus_1": 8
+          },
+          {
+            "N": 32,
+            "m": 5,
+            "m_plus_1": 6,
+            "r_max_pair_class": 6,
+            "two_pow_m_minus_1": 16
+          },
+          {
+            "N": 64,
+            "m": 6,
+            "m_plus_1": 7,
+            "r_max_pair_class": 7,
+            "two_pow_m_minus_1": 32
+          },
+          {
+            "N": 128,
+            "m": 7,
+            "m_plus_1": 8,
+            "r_max_pair_class": 8,
+            "two_pow_m_minus_1": 64
+          },
+          {
+            "N": 256,
+            "m": 8,
+            "m_plus_1": 9,
+            "r_max_pair_class": 9,
+            "two_pow_m_minus_1": 128
+          }
+        ]
+      },
+      "pauli_n6_frontier_and_calg1_limit": {
+        "calg1_ilp_witnesses": {
+          "16": {
+            "analytic_bound": 135,
+            "attains_analytic": true,
+            "n_pairs": 135,
+            "r": 16,
+            "t_plus_u_le_r_plus_1": true,
+            "t_sum_excerpt": "287/18",
+            "t_sum_le_r": true,
+            "u_sum_excerpt": "287/18",
+            "u_sum_le_r": true,
+            "within_bounds": true
+          },
+          "2": {
+            "analytic_bound": 2,
+            "attains_analytic": true,
+            "n_pairs": 2,
+            "r": 2,
+            "t_plus_u_le_r_plus_1": true,
+            "t_sum_excerpt": "2",
+            "t_sum_le_r": true,
+            "u_sum_excerpt": "2",
+            "u_sum_le_r": true,
+            "within_bounds": true
+          },
+          "4": {
+            "analytic_bound": 9,
+            "attains_analytic": true,
+            "n_pairs": 9,
+            "r": 4,
+            "t_plus_u_le_r_plus_1": true,
+            "t_sum_excerpt": "23/6",
+            "t_sum_le_r": true,
+            "u_sum_excerpt": "23/6",
+            "u_sum_le_r": true,
+            "within_bounds": true
+          },
+          "64": {
+            "analytic_bound": 2079,
+            "attains_analytic": true,
+            "n_pairs": 2079,
+            "r": 64,
+            "t_plus_u_le_r_plus_1": true,
+            "t_sum_excerpt": "4223/66",
+            "t_sum_le_r": true,
+            "u_sum_excerpt": "4223/66",
+            "u_sum_le_r": true,
+            "within_bounds": true
+          },
+          "8": {
+            "analytic_bound": 35,
+            "attains_analytic": true,
+            "n_pairs": 35,
+            "r": 8,
+            "t_plus_u_le_r_plus_1": true,
+            "t_sum_excerpt": "79/10",
+            "t_sum_le_r": true,
+            "u_sum_excerpt": "79/10",
+            "u_sum_le_r": true,
+            "within_bounds": true
+          }
+        },
+        "higher_n_windows": [
+          {
+            "best_upper": 2079,
+            "crossing_rmax": 2896,
+            "n": 6,
+            "pauli_quadratic": 2079,
+            "status": "open",
+            "target": 2076
+          },
+          {
+            "best_upper": 8255,
+            "crossing_rmax": 11585,
+            "n": 7,
+            "pauli_quadratic": 8255,
+            "status": "open",
+            "target": 7415
+          },
+          {
+            "best_upper": 32895,
+            "crossing_rmax": 46341,
+            "n": 8,
+            "pauli_quadratic": 32895,
+            "status": "open",
+            "target": 26483
+          }
+        ],
+        "method_limit_statement": "The CALG-1 necessary conditions (integers t_i,u_i in [1,r] with t_i+u_i <= r+1, sum 1/t_i <= r, sum 1/u_i <= r) admit an explicit feasible multiset of size 2079 for r=64: (33,32)^1039, (32,33)^1039, (32,32)^1. This equals the analytic bound r(r+1)/2 - 1 = 2079. Hence the quadratic-subrank method provably cannot exclude Q(M_64) = 2079 and cannot obstruct target 2076 at n=6; a sharper bound needs new rank structure.",
+        "ok": true,
+        "window_n6": {
+          "D_minus_1": 4095,
+          "N": 4096,
+          "best_upper": 2079,
+          "crossing_rmax": 2896,
+          "lower": 216,
+          "n": 6,
+          "obstructed": false,
+          "pauli_quadratic_Q_M_2n": 2079,
+          "target": 2076,
+          "window_contains_target": true
+        }
+      },
+      "proposed_n_half_conditionality": {
+        "asymptotic_note": "(N/2)^{1/n} = 4 * 2^{-1/(2n)} -> 4, so Q <= N/2 gives the same asymptotic upper endpoint Q~ <= 4 and does not prove Q~ = c. The unconditional crossing bound r_max(n) ~ N/sqrt(2) = 0.707 N is strictly weaker than N/2 = 0.5 N.",
+        "conditional_payoff": "If Q(T_omega^{tensor n}) <= N/2 = 2^{2n-1} for all n, then targets are obstructed exactly for n = 1..6 (2<4, 8<13, 32<46, 128<163, 512<582, 2048<2076) and NOT for n >= 7 (8192 > 7415, 32768 > 26483).",
+        "ok": true,
+        "rows": [
+          {
+            "N": 4,
+            "N_half": 2,
+            "N_half_lt_target": true,
+            "crossing_gt_N_half": true,
+            "crossing_rmax": 3,
+            "n": 1,
+            "target": 4
+          },
+          {
+            "N": 16,
+            "N_half": 8,
+            "N_half_lt_target": true,
+            "crossing_gt_N_half": true,
+            "crossing_rmax": 11,
+            "n": 2,
+            "target": 13
+          },
+          {
+            "N": 64,
+            "N_half": 32,
+            "N_half_lt_target": true,
+            "crossing_gt_N_half": true,
+            "crossing_rmax": 45,
+            "n": 3,
+            "target": 46
+          },
+          {
+            "N": 256,
+            "N_half": 128,
+            "N_half_lt_target": true,
+            "crossing_gt_N_half": true,
+            "crossing_rmax": 181,
+            "n": 4,
+            "target": 163
+          },
+          {
+            "N": 1024,
+            "N_half": 512,
+            "N_half_lt_target": true,
+            "crossing_gt_N_half": true,
+            "crossing_rmax": 724,
+            "n": 5,
+            "target": 582
+          },
+          {
+            "N": 4096,
+            "N_half": 2048,
+            "N_half_lt_target": true,
+            "crossing_gt_N_half": true,
+            "crossing_rmax": 2896,
+            "n": 6,
+            "target": 2076
+          },
+          {
+            "N": 16384,
+            "N_half": 8192,
+            "N_half_lt_target": false,
+            "crossing_gt_N_half": true,
+            "crossing_rmax": 11585,
+            "n": 7,
+            "target": 7415
+          },
+          {
+            "N": 65536,
+            "N_half": 32768,
+            "N_half_lt_target": false,
+            "crossing_gt_N_half": true,
+            "crossing_rmax": 46341,
+            "n": 8,
+            "target": 26483
+          }
+        ],
+        "status": "Proposed Q(T_omega) <= N/2 remains OPEN in general (forward reduction refuted); proved here only for the class-structured / selector-type family and the character-diagonal ansatz."
+      },
+      "sources_and_startup_provenance": {
+        "base_commit": "d34c40d",
+        "ok": true,
+        "quotes": {
+          "cvz_def41": "Definition 4.1 (Tight). Let Phi subset I1 x ... x Ik. We say the set Phi is tight if there are injective maps ui: Ii -> Z (i in [k]) such that u1(alpha1) + ... + uk(alphak) = 0 for each (alpha1,...,alphak) in Phi.",
+          "cvz_prop16": "Proposition 1.6. Let X subset T be a semiring. Let (Delta, phi) be an asymptotic spectrum of X. Let a in X. Then Q~(a) = min_{xi in Delta} phi(a)(xi) and R~(a) = max_{xi in Delta} phi(a)(xi).",
+          "cvz_restriction": "We say f restricts to g, and write f >= g, if there are linear maps Ai: F^{mi} -> F^{ni} such that g = f o (A1,...,Ak) where o denotes composition. (Section 1.1)",
+          "cvz_subrank": "the tensor rank R(f) = min{r in N | f <= <r>}, and the subrank Q(f) = max{s in N | <s> <= f}, and asymptotically the asymptotic rank R~(f) = lim_{n->infty} R(f^{otimes n})^{1/n} and the asymptotic subrank Q~(f) = lim_{n->infty} Q(f^{otimes n})^{1/n}. (Section 1.1)",
+          "cvz_thm24": "Theorem 2.4. Let f: V1 x ... x Vk -> F and g: W1 x ... x Wk -> F be multilinear maps. Let theta in P([k]). The Strassen upper support functional zeta^theta is monotone under restriction, multiplicative under tensor product, additive under direct sum, normalised on <n>, and satisfies the dimension bound. (normalised summary of the fetched text)",
+          "cvz_thm330": "Theorem 3.30. Let theta in P_s(B). Then E^theta(t) = E_theta(t). Corollary 3.31. Let theta in P_s(B). Then F^theta = F_theta is a point in the asymptotic spectrum Delta(T), a universal spectral point.",
+          "kmz_thm1": "Theorem 1. For any tensor T, Q(T) <= GR(T) <= SR(T).",
+          "kmz_thm61": "Theorem 6.1. For any positive integers e <= h <= l, Q_bar(<e,h,l>) = GR(<e,h,l>) = eh - floor((e+h-l)^2/4) if e+h >= l, eh otherwise. In particular Q_bar(<m,m,m>) = GR(<m,m,m>) = ceil(3 m^2 / 4) for any m in N.",
+          "kss_theta": "theta = min_{rho>0} (1 + rho + ... + rho^{q-1}) rho^{-(q-1)/3}; for q = 2, theta = 3 / 2^{2/3} and c = theta^2 = 9 / 2^{4/3}."
+        },
+        "quotes_sha256": {
+          "cvz_def41": "009635bb9b19a8875d0ace3118d58cb10886449be210f81a6132af38f2629a75",
+          "cvz_prop16": "f0505492743bede4ac5ba7df71b6c366627af4c423ca1dd491af7902427daf0a",
+          "cvz_restriction": "61ba1cda89566597d02c3c5a70e83a316ff8b23da9961f7aba44f9ed70e9e6a0",
+          "cvz_subrank": "6189ee8fd8ff7127946a436add77d68b51dfba26fa056be231747fe611567799",
+          "cvz_thm24": "5bd13adbf2671dc28ae1ef0c8f40108945ea7e3305496877c00d2330e13137d3",
+          "cvz_thm330": "0b0f8726e4d4cf9e1f150b6335f66205ae99591dd3e89e9fdd62ff7348a6475f",
+          "kmz_thm1": "b9b821defd9219f111da25761554c7d2281e16b6d81dfb414a340ebfe78e9fbb",
+          "kmz_thm61": "1a0a451c6a911c3b833414f57c432fb4d6da8458939e5d9a96bd878116e1673c",
+          "kss_theta": "7115340075ba0ec33c30b8d92772a88076bc16e4fa2829c3e7977a2af46dc1be"
+        },
+        "sources": [
+          {
+            "authors": "Matthias Christandl, Peter Vrana, Jeroen Zuiddam",
+            "fetched": "https://ar5iv.labs.arxiv.org/html/1709.07851",
+            "id": "CVZ_JAMS2023",
+            "response_ids": [
+              "my0y6az90gnj2j",
+              "my0y6t6i285zw7"
+            ],
+            "title": "Universal points in the asymptotic spectrum of tensors",
+            "url": "https://arxiv.org/abs/1709.07851",
+            "used": "Section 1.1 restriction/subrank/Q~; Proposition 1.6; Definitions 2.2-2.3 (support functionals); Theorem 2.4; Definition 3.15 and Theorem 3.30/Corollary 3.31 (quantum functionals for P_s(B)); Definition 4.1 (tight tensors).",
+            "venue": "arXiv:1709.07851v3 (26 May 2018); J. Amer. Math. Soc. 36(1) (2023) 31-79, DOI 10.1090/jams/996"
+          },
+          {
+            "authors": "Swastik Kopparty, Guy Moshkovitz, Jeroen Zuiddam",
+            "fetched": "https://arxiv.org/html/2002.09472v3",
+            "id": "KMZ_DA2023",
+            "response_ids": [
+              "my0y6oayph4ybg"
+            ],
+            "title": "Geometric rank of tensors and subrank of matrix multiplication",
+            "url": "https://arxiv.org/abs/2002.09472",
+            "used": "Theorem 1 (Q <= GR <= SR); Theorem 6.1 (Q_bar(<e,h,l>) = GR formula; Q_bar(<m,m,m>) = ceil(3m^2/4)); Theorem 2 (border subrank <= GR).",
+            "venue": "arXiv:2002.09472v3 (26 Apr 2023); Discrete Analysis 2023:1, DOI 10.19086/da.73322"
+          },
+          {
+            "authors": "Swastik Kopparty, Guy Moshkovitz, Jeroen Zuiddam",
+            "fetched": "via web_search excerpt (Theorem 17 formula)",
+            "id": "KMZ_CCC2020",
+            "response_ids": [
+              "my0y6azmqtr1vo"
+            ],
+            "title": "Geometric rank of tensors and subrank of matrix multiplication",
+            "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol169-ccc2020/LIPIcs.CCC.2020.35/LIPIcs.CCC.2020.35.pdf",
+            "used": "CCC version Theorem 17 (same formula as DA Theorem 6.1), context only.",
+            "venue": "35th Computational Complexity Conference (CCC 2020), LIPIcs vol. 169, Article 35, DOI 10.4230/LIPIcs.CCC.2020.35"
+          },
+          {
+            "authors": "Robert Kleinberg",
+            "fetched": "via web_search excerpt and committed Round-17 text",
+            "id": "KLEINBERG2016",
+            "response_ids": [
+              "my0y6azmqtr1vo"
+            ],
+            "title": "A nearly tight upper bound on tri-colored sum-free sets in characteristic 2",
+            "url": "https://arxiv.org/abs/1605.08416",
+            "used": "characteristic-2 tri-colored sum-free upper bound; constant c via committed text only.",
+            "venue": "arXiv:1605.08416v1 (26 May 2016), DOI 10.48550/arXiv.1605.08416"
+          },
+          {
+            "authors": "Robert Kleinberg, Will Sawin, David E. Speyer",
+            "fetched": "via web_search excerpt and committed Round-17 text",
+            "id": "KSS2018",
+            "response_ids": [
+              "my0y6azmqtr1vo"
+            ],
+            "title": "The Growth Rate of Tri-Colored Sum-Free Sets",
+            "url": "https://arxiv.org/abs/1607.00047",
+            "used": "theta formula; for q=2 theta = 3/2^{2/3}, giving the monomial rate c = theta^2 = 9/2^{4/3} = (729/16)^{1/3}.",
+            "venue": "arXiv:1607.00047v3; Discrete Analysis 2018:12, DOI 10.19086/da.3734"
+          },
+          {
+            "authors": "committed Round-18 lane round18_coherent_algebra",
+            "fetched": "not fetched (committed sibling text only)",
+            "id": "R18CALG_COMMITTED_TEXT",
+            "response_ids": [],
+            "title": "Theorem CALG-1 quadratic exact-subrank bound (read as text only)",
+            "url": "local committed text (never imported)",
+            "used": "Theorem CALG-1 statement Q(b,a,c) <= (a+1)bc/(b+c), square Q_r <= r(r+1)/2 and <= r(r+1)/2 - 1 for even r, and the integer refinement (2); traced there to unrefereed hexagon:2612.04515v1. Used for the T_pauli upper bound and the r=64 ILP-witness discussion.",
+            "venue": "experiments/round18_coherent_algebra/notes.md (commit d34c40d)"
+          }
+        ],
+        "startup_web_search": {
+          "fetch_content_response_ids": [
+            "my0y6az90gnj2j",
+            "my0y6oayph4ybg",
+            "my0y6t6i285zw7"
+          ],
+          "queries": [
+            "Christandl Vrana Zuiddam universal points asymptotic spectrum tensors support functional quantum functional P(B) bipartition",
+            "subrank of matrix multiplication tensor Q(M_n) exact values upper bound",
+            "tri-colored sum-free sets characteristic 2 growth rate Kleinberg Sawin Speyer 9/2^{4/3}"
+          ],
+          "web_search_response_ids": [
+            "my0y6azmqtr1vo"
+          ]
+        }
+      },
+      "targets_and_exact_arithmetic": {
+        "half_N_vs_target": [
+          {
+            "N": 4,
+            "half_N": 2,
+            "half_N_lt_target": true,
+            "n": 1,
+            "target": 4
+          },
+          {
+            "N": 16,
+            "half_N": 8,
+            "half_N_lt_target": true,
+            "n": 2,
+            "target": 13
+          },
+          {
+            "N": 64,
+            "half_N": 32,
+            "half_N_lt_target": true,
+            "n": 3,
+            "target": 46
+          },
+          {
+            "N": 256,
+            "half_N": 128,
+            "half_N_lt_target": true,
+            "n": 4,
+            "target": 163
+          },
+          {
+            "N": 1024,
+            "half_N": 512,
+            "half_N_lt_target": true,
+            "n": 5,
+            "target": 582
+          },
+          {
+            "N": 4096,
+            "half_N": 2048,
+            "half_N_lt_target": true,
+            "n": 6,
+            "target": 2076
+          },
+          {
+            "N": 16384,
+            "half_N": 8192,
+            "half_N_lt_target": false,
+            "n": 7,
+            "target": 7415
+          },
+          {
+            "N": 65536,
+            "half_N": 32768,
+            "half_N_lt_target": false,
+            "n": 8,
+            "target": 26483
+          }
+        ],
+        "ok": true,
+        "statement": "target_n = min{r in Z_{>0} : 16^n r^3 > 729^n}; target_1..target_8 = 4,13,46,163,582,2076,7415,26483; N/2 < target_n exactly for 1 <= n <= 6.",
+        "target_rows": [
+          {
+            "above_strict": true,
+            "below_nonexclusive": true,
+            "n": 1,
+            "target": 4
+          },
+          {
+            "above_strict": true,
+            "below_nonexclusive": true,
+            "n": 2,
+            "target": 13
+          },
+          {
+            "above_strict": true,
+            "below_nonexclusive": true,
+            "n": 3,
+            "target": 46
+          },
+          {
+            "above_strict": true,
+            "below_nonexclusive": true,
+            "n": 4,
+            "target": 163
+          },
+          {
+            "above_strict": true,
+            "below_nonexclusive": true,
+            "n": 5,
+            "target": 582
+          },
+          {
+            "above_strict": true,
+            "below_nonexclusive": true,
+            "n": 6,
+            "target": 2076
+          },
+          {
+            "above_strict": true,
+            "below_nonexclusive": true,
+            "n": 7,
+            "target": 7415
+          },
+          {
+            "above_strict": true,
+            "below_nonexclusive": true,
+            "n": 8,
+            "target": 26483
+          }
+        ],
+        "targets_n1_to_n8": [
+          4,
+          13,
+          46,
+          163,
+          582,
+          2076,
+          7415,
+          26483
+        ]
+      }
+    },
+    "failure_count": 0,
+    "failures": []
+  },
+  "command": "python3 -m experiments.round18_coherent_n6.run_all",
+  "failure_count": 0,
+  "lane": "round18_coherent_n6",
+  "owner": "round18-coherent-n6",
+  "parameters": {
+    "caps": {
+      "box_dim_max": 16,
+      "calg1_ilp_r_max": 64,
+      "combined_bounds_n_max": 8,
+      "crossing_arithmetic_n_max": 8,
+      "crossing_bijection_n_max": 3,
+      "heavy_black_box_optimization": "not used",
+      "note": "bounded exact computations certify finite facts only",
+      "pair_class_construction_m_max": 4,
+      "target_table_n_max": 8,
+      "tensor_power_n_max_certified": 2,
+      "unbounded_search": "not used"
+    },
+    "exact_arithmetic": "Python int and fractions.Fraction; F_2 bit labels; no floats, no RNG, no clock, no sibling imports",
+    "field": "Q for all finite certificates; Q/C via cited theorems",
+    "no_floating_point": true,
+    "no_randomness": true,
+    "no_sibling_imports": true
+  },
+  "prefix": "R18CN6-",
+  "quotes_sha256": {
+    "cvz_def41": "009635bb9b19a8875d0ace3118d58cb10886449be210f81a6132af38f2629a75",
+    "cvz_prop16": "f0505492743bede4ac5ba7df71b6c366627af4c423ca1dd491af7902427daf0a",
+    "cvz_restriction": "61ba1cda89566597d02c3c5a70e83a316ff8b23da9961f7aba44f9ed70e9e6a0",
+    "cvz_subrank": "6189ee8fd8ff7127946a436add77d68b51dfba26fa056be231747fe611567799",
+    "cvz_thm24": "5bd13adbf2671dc28ae1ef0c8f40108945ea7e3305496877c00d2330e13137d3",
+    "cvz_thm330": "0b0f8726e4d4cf9e1f150b6335f66205ae99591dd3e89e9fdd62ff7348a6475f",
+    "kmz_thm1": "b9b821defd9219f111da25761554c7d2281e16b6d81dfb414a340ebfe78e9fbb",
+    "kmz_thm61": "1a0a451c6a911c3b833414f57c432fb4d6da8458939e5d9a96bd878116e1673c",
+    "kss_theta": "7115340075ba0ec33c30b8d92772a88076bc16e4fa2829c3e7977a2af46dc1be"
+  },
+  "round": 18,
+  "sources": [
+    {
+      "authors": "Matthias Christandl, Peter Vrana, Jeroen Zuiddam",
+      "fetched": "https://ar5iv.labs.arxiv.org/html/1709.07851",
+      "id": "CVZ_JAMS2023",
+      "response_ids": [
+        "my0y6az90gnj2j",
+        "my0y6t6i285zw7"
+      ],
+      "title": "Universal points in the asymptotic spectrum of tensors",
+      "url": "https://arxiv.org/abs/1709.07851",
+      "used": "Section 1.1 restriction/subrank/Q~; Proposition 1.6; Definitions 2.2-2.3 (support functionals); Theorem 2.4; Definition 3.15 and Theorem 3.30/Corollary 3.31 (quantum functionals for P_s(B)); Definition 4.1 (tight tensors).",
+      "venue": "arXiv:1709.07851v3 (26 May 2018); J. Amer. Math. Soc. 36(1) (2023) 31-79, DOI 10.1090/jams/996"
+    },
+    {
+      "authors": "Swastik Kopparty, Guy Moshkovitz, Jeroen Zuiddam",
+      "fetched": "https://arxiv.org/html/2002.09472v3",
+      "id": "KMZ_DA2023",
+      "response_ids": [
+        "my0y6oayph4ybg"
+      ],
+      "title": "Geometric rank of tensors and subrank of matrix multiplication",
+      "url": "https://arxiv.org/abs/2002.09472",
+      "used": "Theorem 1 (Q <= GR <= SR); Theorem 6.1 (Q_bar(<e,h,l>) = GR formula; Q_bar(<m,m,m>) = ceil(3m^2/4)); Theorem 2 (border subrank <= GR).",
+      "venue": "arXiv:2002.09472v3 (26 Apr 2023); Discrete Analysis 2023:1, DOI 10.19086/da.73322"
+    },
+    {
+      "authors": "Swastik Kopparty, Guy Moshkovitz, Jeroen Zuiddam",
+      "fetched": "via web_search excerpt (Theorem 17 formula)",
+      "id": "KMZ_CCC2020",
+      "response_ids": [
+        "my0y6azmqtr1vo"
+      ],
+      "title": "Geometric rank of tensors and subrank of matrix multiplication",
+      "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol169-ccc2020/LIPIcs.CCC.2020.35/LIPIcs.CCC.2020.35.pdf",
+      "used": "CCC version Theorem 17 (same formula as DA Theorem 6.1), context only.",
+      "venue": "35th Computational Complexity Conference (CCC 2020), LIPIcs vol. 169, Article 35, DOI 10.4230/LIPIcs.CCC.2020.35"
+    },
+    {
+      "authors": "Robert Kleinberg",
+      "fetched": "via web_search excerpt and committed Round-17 text",
+      "id": "KLEINBERG2016",
+      "response_ids": [
+        "my0y6azmqtr1vo"
+      ],
+      "title": "A nearly tight upper bound on tri-colored sum-free sets in characteristic 2",
+      "url": "https://arxiv.org/abs/1605.08416",
+      "used": "characteristic-2 tri-colored sum-free upper bound; constant c via committed text only.",
+      "venue": "arXiv:1605.08416v1 (26 May 2016), DOI 10.48550/arXiv.1605.08416"
+    },
+    {
+      "authors": "Robert Kleinberg, Will Sawin, David E. Speyer",
+      "fetched": "via web_search excerpt and committed Round-17 text",
+      "id": "KSS2018",
+      "response_ids": [
+        "my0y6azmqtr1vo"
+      ],
+      "title": "The Growth Rate of Tri-Colored Sum-Free Sets",
+      "url": "https://arxiv.org/abs/1607.00047",
+      "used": "theta formula; for q=2 theta = 3/2^{2/3}, giving the monomial rate c = theta^2 = 9/2^{4/3} = (729/16)^{1/3}.",
+      "venue": "arXiv:1607.00047v3; Discrete Analysis 2018:12, DOI 10.19086/da.3734"
+    },
+    {
+      "authors": "committed Round-18 lane round18_coherent_algebra",
+      "fetched": "not fetched (committed sibling text only)",
+      "id": "R18CALG_COMMITTED_TEXT",
+      "response_ids": [],
+      "title": "Theorem CALG-1 quadratic exact-subrank bound (read as text only)",
+      "url": "local committed text (never imported)",
+      "used": "Theorem CALG-1 statement Q(b,a,c) <= (a+1)bc/(b+c), square Q_r <= r(r+1)/2 and <= r(r+1)/2 - 1 for even r, and the integer refinement (2); traced there to unrefereed hexagon:2612.04515v1. Used for the T_pauli upper bound and the r=64 ILP-witness discussion.",
+      "venue": "experiments/round18_coherent_algebra/notes.md (commit d34c40d)"
+    }
+  ],
+  "startup_web_search": {
+    "fetch_content_response_ids": [
+      "my0y6az90gnj2j",
+      "my0y6oayph4ybg",
+      "my0y6t6i285zw7"
+    ],
+    "queries": [
+      "Christandl Vrana Zuiddam universal points asymptotic spectrum tensors support functional quantum functional P(B) bipartition",
+      "subrank of matrix multiplication tensor Q(M_n) exact values upper bound",
+      "tri-colored sum-free sets characteristic 2 growth rate Kleinberg Sawin Speyer 9/2^{4/3}"
+    ],
+    "web_search_response_ids": [
+      "my0y6azmqtr1vo"
+    ]
+  },
+  "status_labels": {
+    "conjectural": "honest open problem; no impossibility claim",
+    "independently_reproduced": "named external result with exact version/theorem and exact certificate",
+    "proved": "exact symbolic argument here plus finite exact certificates",
+    "refuted": "explicit exact counterexample",
+    "scoped_structured_no_go": "proved only for a declared restricted family"
+  },
+  "summary": {
+    "bound_rows": [
+      {
+        "N": 4,
+        "committed_exact_n1": 2,
+        "lower": 2,
+        "n": 1,
+        "pauli_crossing": 3,
+        "pauli_quadratic_M": 2,
+        "pauli_status": "obstructed",
+        "pauli_upper": 2,
+        "target": 4,
+        "trivial_D_minus_1": 3,
+        "trivial_crossing": 3,
+        "trivial_status": "obstructed",
+        "trivial_upper": 3
+      },
+      {
+        "N": 16,
+        "committed_exact_n1": null,
+        "lower": 6,
+        "n": 2,
+        "pauli_crossing": 11,
+        "pauli_quadratic_M": 9,
+        "pauli_status": "obstructed",
+        "pauli_upper": 9,
+        "target": 13,
+        "trivial_D_minus_1": 15,
+        "trivial_crossing": 11,
+        "trivial_status": "obstructed",
+        "trivial_upper": 11
+      },
+      {
+        "N": 64,
+        "committed_exact_n1": null,
+        "lower": 12,
+        "n": 3,
+        "pauli_crossing": 45,
+        "pauli_quadratic_M": 35,
+        "pauli_status": "obstructed",
+        "pauli_upper": 35,
+        "target": 46,
+        "trivial_D_minus_1": 63,
+        "trivial_crossing": 45,
+        "trivial_status": "obstructed",
+        "trivial_upper": 45
+      },
+      {
+        "N": 256,
+        "committed_exact_n1": null,
+        "lower": 36,
+        "n": 4,
+        "pauli_crossing": 181,
+        "pauli_quadratic_M": 135,
+        "pauli_status": "obstructed",
+        "pauli_upper": 135,
+        "target": 163,
+        "trivial_D_minus_1": 255,
+        "trivial_crossing": 181,
+        "trivial_status": "open",
+        "trivial_upper": 181
+      },
+      {
+        "N": 1024,
+        "committed_exact_n1": null,
+        "lower": 72,
+        "n": 5,
+        "pauli_crossing": 724,
+        "pauli_quadratic_M": 527,
+        "pauli_status": "obstructed",
+        "pauli_upper": 527,
+        "target": 582,
+        "trivial_D_minus_1": 1023,
+        "trivial_crossing": 724,
+        "trivial_status": "open",
+        "trivial_upper": 724
+      },
+      {
+        "N": 4096,
+        "committed_exact_n1": null,
+        "lower": 216,
+        "n": 6,
+        "pauli_crossing": 2896,
+        "pauli_quadratic_M": 2079,
+        "pauli_status": "open",
+        "pauli_upper": 2079,
+        "target": 2076,
+        "trivial_D_minus_1": 4095,
+        "trivial_crossing": 2896,
+        "trivial_status": "open",
+        "trivial_upper": 2896
+      },
+      {
+        "N": 16384,
+        "committed_exact_n1": null,
+        "lower": 432,
+        "n": 7,
+        "pauli_crossing": 11585,
+        "pauli_quadratic_M": 8255,
+        "pauli_status": "open",
+        "pauli_upper": 8255,
+        "target": 7415,
+        "trivial_D_minus_1": 16383,
+        "trivial_crossing": 11585,
+        "trivial_status": "open",
+        "trivial_upper": 11585
+      },
+      {
+        "N": 65536,
+        "committed_exact_n1": null,
+        "lower": 1296,
+        "n": 8,
+        "pauli_crossing": 46341,
+        "pauli_quadratic_M": 32895,
+        "pauli_status": "open",
+        "pauli_upper": 32895,
+        "target": 26483,
+        "trivial_D_minus_1": 65535,
+        "trivial_crossing": 46341,
+        "trivial_status": "open",
+        "trivial_upper": 46341
+      }
+    ],
+    "class_structured_n_half": {
+      "status": "proved for class-structured (selector) family",
+      "tight_example_N8_r": 4
+    },
+    "crossing_cut_rmax_n1_to_n8": [
+      3,
+      11,
+      45,
+      181,
+      724,
+      2896,
+      11585,
+      46341
+    ],
+    "intervals": {
+      "pauli_n2": "[6, 9]",
+      "pauli_n3": "[12, 35]",
+      "pauli_n6": "[216, 2079]",
+      "trivial_n1": "[2, 3] structural; committed exact Q=2",
+      "trivial_n2": "[6, 11]",
+      "trivial_n3": "[12, 45] (committed sibling lower 16)"
+    },
+    "new_obstructions": {
+      "ok": true,
+      "statement": "Target 13 at n=2 and target 46 at n=3 are IMPOSSIBLE for T_trivial (previously open for T_trivial). Combined with committed Q(T_trivial)=Q(T_pauli)=2 and the quadratic/Q(M) bounds, the T_trivial obstructions extend to n=1,2,3.",
+      "trivial_n2": {
+        "crossing_upper": 11,
+        "obstructed": true,
+        "target": 13,
+        "witness_inequality": "2*11^2 - 11 = 231 <= 256 < 276 = 2*12^2 - 12"
+      },
+      "trivial_n3": {
+        "crossing_upper": 45,
+        "obstructed": true,
+        "target": 46,
+        "witness_inequality": "2*45^2 - 45 = 4005 <= 4096 < 4186 = 2*46^2 - 46"
+      }
+    },
+    "no_go_and_open_ledger": {
+      "no_go": [
+        {
+          "detail": "Q(T_trivial^{tensor 2}) <= 11 < 13 = target_2 (crossing-cut Sylvester bound).",
+          "id": "trivial_n2_target13_obstructed",
+          "status": "proved_obstructed"
+        },
+        {
+          "detail": "Q(T_trivial^{tensor 3}) <= 45 < 46 = target_3.",
+          "id": "trivial_n3_target46_obstructed",
+          "status": "proved_obstructed"
+        },
+        {
+          "detail": "Any disjoint-class (selector-type) restriction satisfies r <= (N+1)/2 = N/2 for even N; sharp at N=8 (r=4).",
+          "id": "class_structured_N_half",
+          "status": "proved_for_family"
+        },
+        {
+          "detail": "Pair-class character constructions satisfy r <= min(m+1, 2^{m-1}); max 5 at N=16 (m=4), below the box lower bound 6.",
+          "id": "pair_class_character_bound",
+          "status": "scoped_structured_no_go"
+        },
+        {
+          "detail": "Forward passage from arbitrary restriction to disjoint classes is false (exact Mat_2 x Mat_2 counterexample).",
+          "id": "forward_lemma_refuted",
+          "status": "refuted"
+        },
+        {
+          "detail": "CALG-1 necessary conditions admit a feasible point of size 2079 for r=64, so cannot exclude target 2076.",
+          "id": "calg1_method_cannot_close_n6",
+          "status": "scoped_no_go"
+        }
+      ],
+      "open_ledger": [
+        "Exact Q(T_trivial^{tensor n}), Q(T_pauli^{tensor n}) for n >= 4 (trivial n=4 target 163 in [36,181]; pauli n=4 [36,135] but target obstructed at 135<163).",
+        "Proposed Q(T_omega) <= N/2 in general (decided here only for the class-structured / character-diagonal families).",
+        "Trivial n=4..8 targets 163,582,2076,7415,26483 (crossing bound 181, 724, 2896, 11585, 46341 all exceed the target).",
+        "Pauli n=6 target 2076 (window [216, 2079]); n>=7 targets 7415,26483.",
+        "Exact Q(M_m) for m=5,8,...,64; sharper upper bound on Q(M_64) below 2079; odd-side equality classification of CALG-1.",
+        "Exact coherent asymptotic Q~(T_trivial), Q~(T_pauli) in [c,4] and equality/separation; no asymptotic improvement here (endpoint still 4).",
+        "Whether a non-class-structured restriction can exceed N/2 (conjecture open); whether any <9>_4 <= T_trivial^{tensor 2} exists (would refute N/2 at n=2 while consistent with the crossing bound 11).",
+        "Non-monomial / coherent lower bounds above 6 at n=2, or above 16 at n=3 (committed sibling)."
+      ],
+      "residual_risks": [
+        "The crossing-cut Sylvester bound exploits only a single flattening rank; it is exact but not tight (N=1 gives 3 vs exact 2).",
+        "The class-structured N/2 theorem covers the selector/converse family only; the general conjectured Q(T_omega) <= N/2 remains open.",
+        "The quadratic bound CALG-1 is taken from committed round18_coherent_algebra text, which traces to an unrefereed 2026 hexagon preprint; the ILP witness argument only uses the explicit necessary conditions as stated there.",
+        "Committed Q(T_trivial)=Q(T_pauli)=2 and the Kleinberg/KSS constant c and committed sibling lower bound 16 at n=3 are cited as committed text and not re-proved here.",
+        "All finite certificates are bounded (n<=2 boxes, n<=4 crossing arithmetic, m<=4 pair-class constructions); no unbounded search is used or claimed.",
+        "The proposed Q<=N/2 theorem is stated in the sibling lane for \"even N and nonzero omega\"; for arbitrary non-cocycle omega the conjecture is not addressed here (only the crossing bound holds for all nonzero omega)."
+      ]
+    },
+    "pair_class_bound": {
+      "box_n2_lower": 6,
+      "formula": "min(m+1, 2^{m-1})",
+      "m4_N16_max_r": 5
+    },
+    "pauli_n6": {
+      "D_minus_1": 4095,
+      "N": 4096,
+      "best_upper": 2079,
+      "crossing_rmax": 2896,
+      "lower": 216,
+      "n": 6,
+      "obstructed": false,
+      "pauli_quadratic_Q_M_2n": 2079,
+      "target": 2076,
+      "window_contains_target": true
+    },
+    "pauli_n6_method_limit": "The CALG-1 necessary conditions (integers t_i,u_i in [1,r] with t_i+u_i <= r+1, sum 1/t_i <= r, sum 1/u_i <= r) admit an explicit feasible multiset of size 2079 for r=64: (33,32)^1039, (32,33)^1039, (32,32)^1. This equals the analytic bound r(r+1)/2 - 1 = 2079. Hence the quadratic-subrank method provably cannot exclude Q(M_64) = 2079 and cannot obstruct target 2076 at n=6; a sharper bound needs new rank structure.",
+    "proposed_n_half": {
+      "asymptotic_note": "(N/2)^{1/n} = 4 * 2^{-1/(2n)} -> 4, so Q <= N/2 gives the same asymptotic upper endpoint Q~ <= 4 and does not prove Q~ = c. The unconditional crossing bound r_max(n) ~ N/sqrt(2) = 0.707 N is strictly weaker than N/2 = 0.5 N.",
+      "conditional_obstructed_n": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "status": "Proposed Q(T_omega) <= N/2 remains OPEN in general (forward reduction refuted); proved here only for the class-structured / selector-type family and the character-diagonal ansatz."
+    },
+    "targets_n1_to_n8": [
+      4,
+      13,
+      46,
+      163,
+      582,
+      2076,
+      7415,
+      26483
+    ]
+  },
+  "test_command": "python3 -m pytest -q tests/test_round18_coherent_n6.py"
+}

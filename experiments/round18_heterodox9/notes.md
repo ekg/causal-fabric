@@ -109,3 +109,18 @@ python3 -m pytest -q tests/test_round18_heterodox9.py
 
 Bounded exact caps are declared in `manifest.json`/`caps`; no wall-clock or
 random value is recorded.
+
+
+## Post-integration reconciliation (coordinator)
+
+This audit was performed at base `c47b42a` on the 82 pre-existing lane
+manifests (target-scope: 5,106 claims / 1,096 Round-18 = 791/198/75/32,
+4,260 tests/337 files, 529 hashes, Lake 65). After merging this 12-claim
+audit lane, the final self-inclusive root snapshot is 5,118 claims / 1,108
+Round-18 (799/201/76/32), 83 manifests, 537 verify_manifests hashes and
+4,271 collected tests across 338 files (final full quick run, Lake 65 jobs).
+The historical audit-target readings, verdict ledger (14 confirmed/2
+qualified/0 refuted/1 open) and discrepancy register (0 medium/2 low/4
+informational) are preserved; D03 manuscript snapshot tokens and D01
+editorial note were repaired, and the ephemeral `/tmp` reproduction-log check
+was replaced by deterministic root-doc/commit evidence.

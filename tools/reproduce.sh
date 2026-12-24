@@ -407,6 +407,7 @@ python3 -m experiments.round18_ca_nonlinear4.run_all >/tmp/causal_fabric_round18
 python3 -m experiments.round18_spectral_no_go3.run_all >/tmp/causal_fabric_round18_spectral_no_go3.log
 python3 -m experiments.round18_ca_higherdim.run_all >/tmp/causal_fabric_round18_ca_higherdim.log
 python3 -m experiments.round18_heterodox8.run_all >/tmp/causal_fabric_round18_heterodox8.log
+python3 -m experiments.round18_heterodox9.run_all >/tmp/causal_fabric_round18_heterodox9.log
 python3 -m experiments.round18_coherent_asymptotic3.run_all >/tmp/causal_fabric_round18_coherent_asymptotic3.log
 python3 -m experiments.round18_operator_dual4.run_all >/tmp/causal_fabric_round18_operator_dual4.log
 python3 -m experiments.round18_ca_multirule.run_all >/tmp/causal_fabric_round18_ca_multirule.log

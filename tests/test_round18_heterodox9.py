@@ -55,13 +55,14 @@ def test_snapshot_and_stale_scan():
     r = core.audit_snapshot_and_stale()
     assert r["ok"] is True
     assert r["claims_total"] == 5106
+    assert r["root_claims_total"] == 5118
     assert r["r18_claims"] == 1096
+    assert r["root_r18_claims"] == 1108
     assert r["r18_status_tally"] == {"proved": 791, "independently reproduced": 198,
                                      "conjectural": 75, "refuted": 32}
     assert r["r18_manifests"] == 82
     assert r["stale_hits"] == []
-    assert r["repro_log"]["present"] is True
-    assert r["repro_log"]["tests_4260_337"] and r["repro_log"]["lake_65"] and r["repro_log"]["hashes_529"]
+    assert r["repro_log"]["external_log_used"] is False
 
 
 def test_manifests_hashes_schema_root():

@@ -160,7 +160,7 @@ completed-theory claim is made.
 The historical verdict/discrepancy ledger above is preserved as the audit-time
 snapshot. After the audit, the coordinator applied and verified the bounded
 remediations without changing any mathematical theorem: D01 `R18SNG3-04`
-now records 3120 undecided on `F_2^3` (and R18SNG3-11 states both 2580/3120);
+now records 3120 undecided on `F_2^3` (and R18SNG3-11 strongest_objection states both 2580/3120);
 D02 diagonal-grid caps now declare `6^4=1296` (`F_2^2`) and `2^4=16`
 (`F_2^3`); D03 the orthogonality cap key/claims/notes now say per `(m,r)`
 with totals `1,6,28,77,174,250`; D04 `round18_mm_windows6` lane claim ids are

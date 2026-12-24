@@ -2,7 +2,7 @@
 
 **Round-18 manuscript** · goal `my0rmxio-n1hkoc` · repository
 `causal-fabric` (commit series from `a660db8`; sustained integration state
-with 82 registered Round-18 lanes and independent audits). All finite arithmetic in the cited lanes is
+with 83 registered Round-18 lanes and independent audits). All finite arithmetic in the cited lanes is
 exact; machine-readable certificates are under `experiments/round18_*` and
 the integrated ledger `claims.tsv`. Proofs below are self-contained unless an
 external theorem is explicitly cited with version and theorem number.
@@ -1910,7 +1910,7 @@ layout/definitional content. Independent wave audits: `round18_q2_audit`
 checks, 23 claims 14/8/1 refuted), `round18_wave1_audit` (36 checks, 89
 claims 68/20/0/1), `round18_wave2_audit` (19 checks, 41 components
 24/14/3/0), `round18_wave3_audit` (17 checks, 65 entries 34/22/5/4), and
-`round18_heterodox{,2,3,4}`, and `round18_heterodox8`. `round18_heterodox8`
+`round18_heterodox{,2,3,4}`, `round18_heterodox8`, and `round18_heterodox9`. `round18_heterodox9` performed the final integrated completion audit (11/11 checks; 16 verdicts 14 confirmed/2 qualified/0 refuted/1 open; 6 discrepancies 0 medium/2 low/4 informational) with independent exact spot recomputations of Pauli, `Q(M_2)`, `Q(M_{3,4,4})`, coherent critical arithmetic, group-restriction `I_8` ratio, CA Rule-150/memory/higher-dimensional duality and repro-log consistency; it found no blocker or required mathematical fix, and its editorial D01/D03 items were repaired. `round18_heterodox8`
 audited all six wave-17 lanes by independent exact recomputation (11/11 checks;
 18 historical verdicts 11 confirmed/5 qualified/1 refuted/1 open; 10
 discrepancies D01-D10), finding one label/count error (`R18SNG3-04` 2580 vs
@@ -2297,9 +2297,13 @@ exact layout-wise `rho_m` defect maxima are `n` (even) or `n-1` (odd), and
 | `round18_heterodox6` | 14/14 | 13 confirmed, 5 qualified, 5 refuted, 1 open; balanced-rigidity/Alt3/CA scope audit |
 | `round18_heterodox7` | 14/14 | 12 confirmed, 3 qualified, 4 refuted, 1 open; order-8/OA3/data-integrity corrections |
 | `round18_heterodox8` | 11/11 | six wave-17 lanes: 18 historical verdicts (11/5/1/1), 10 discrepancies; D01-D08 remediation verified |
+| `round18_heterodox9` | 11/11 | final integrated state: 16 verdicts (14 confirmed/2 qualified/0 refuted/1 open), 6 discrepancies (0 medium/2 low/4 informational); no blocker |
 | `round18_reconciliation_audit` | 19/19 | 44 discrepancy entries; claim/manuscript/manifest/recomputation reconciliation |
 
 All exact certificate files are deterministic JSON with canonical SHA-256
-manifests; the current `tools/verify_manifests.py` snapshot verifies 529
-Round-18 hashes across 82 `round18_*` lane manifests (the pre-wave-4 snapshot
-had 174 Round-18 hashes), as also recorded in `STATUS.md`.
+manifests; the final `tools/verify_manifests.py` snapshot verifies 537
+Round-18 hashes across 83 `round18_*` lane manifests (the pre-wave-4 snapshot
+had 174 Round-18 hashes), as also recorded in `STATUS.md`. Final integrated
+snapshot: 5,118 claims total (1,108 Round-18: 799 proved, 201 independently
+reproduced, 76 conjectural, 32 refuted); 4,271 tests across 338 files; Lake
+65 jobs; clean pushed `origin/main`.

@@ -1,0 +1,2841 @@
+{
+  "all_checks_pass": true,
+  "base_commit": "83ad14b",
+  "check_count": 11,
+  "check_names": [
+    "sources_and_startup_provenance",
+    "target_frontier_exact_tables",
+    "slice_dimension_inequality",
+    "fourier_pairing_system",
+    "x_diagonal_no_go",
+    "two_sided_character_support",
+    "hadamard_subspace_lemma",
+    "t_G3_r5_case_reduction",
+    "target_witness_necessary_conditions",
+    "no_go_and_open_ledger",
+    "caps_fields_scope"
+  ],
+  "checks": {
+    "all_ok": true,
+    "check_count": 11,
+    "check_names": [
+      "sources_and_startup_provenance",
+      "target_frontier_exact_tables",
+      "slice_dimension_inequality",
+      "fourier_pairing_system",
+      "x_diagonal_no_go",
+      "two_sided_character_support",
+      "hadamard_subspace_lemma",
+      "t_G3_r5_case_reduction",
+      "target_witness_necessary_conditions",
+      "no_go_and_open_ledger",
+      "caps_fields_scope"
+    ],
+    "checks": {
+      "caps_fields_scope": {
+        "caps": {
+          "brute_force_backtracking_optimization": "not used",
+          "case_table_N": 8,
+          "character_certificates_N_max": 16,
+          "character_span_subset_enumeration_N_max": 8,
+          "dense_N2_flattening_rank": "not used (structural arguments)",
+          "dense_box_contractions_m_max": 4,
+          "dense_box_r_max": 6,
+          "dense_contraction_coefficients_max": 1296,
+          "finite_certificates_only": true,
+          "fraction_matrix_dim_max": 16,
+          "method_cap_tables_n_max": 8,
+          "pairing_system_entries_max": 1296,
+          "quadratic_refinement_m_max": 64,
+          "target_tables_n_max": 12,
+          "unbounded_search": "not used",
+          "x_diagonal_arithmetic_n_max": 8
+        },
+        "fields": {
+          "finite_certificates": "Q (Python int and fractions.Fraction); F_2 bit labels for group elements and Walsh characters",
+          "no_floating_point": true,
+          "no_randomness": true,
+          "no_sibling_imports": true,
+          "no_third_party_library": true,
+          "no_wall_clock": true,
+          "symbolic_statements": "Q/C for character, Fourier and rank/dimension arguments; cited asymptotic statements over C"
+        },
+        "ok": true
+      },
+      "fourier_pairing_system": {
+        "certificate_rows": [
+          {
+            "B_ranks_equal_r": true,
+            "N": 4,
+            "certificate": "box_n1_trivial",
+            "diagonal_pairings_all_N": true,
+            "offdiagonal_orthogonality_holds": true,
+            "pairing_system_violations": 0,
+            "r": 2,
+            "wtilde_equals_conv_over_N": true
+          },
+          {
+            "B_ranks_equal_r": true,
+            "N": 16,
+            "certificate": "box_n2_trivial",
+            "diagonal_pairings_all_N": true,
+            "offdiagonal_orthogonality_holds": true,
+            "pairing_system_violations": 0,
+            "r": 6,
+            "wtilde_equals_conv_over_N": true
+          },
+          {
+            "B_ranks_equal_r": true,
+            "N": 16,
+            "certificate": "char_N16_r5",
+            "diagonal_pairings_all_N": true,
+            "offdiagonal_orthogonality_holds": true,
+            "pairing_system_violations": 0,
+            "r": 5,
+            "wtilde_equals_conv_over_N": true
+          },
+          {
+            "B_ranks_equal_r": true,
+            "N": 4,
+            "certificate": "char_N4_r2",
+            "diagonal_pairings_all_N": true,
+            "offdiagonal_orthogonality_holds": true,
+            "pairing_system_violations": 0,
+            "r": 2,
+            "wtilde_equals_conv_over_N": true
+          },
+          {
+            "B_ranks_equal_r": true,
+            "N": 8,
+            "certificate": "char_N8_r4",
+            "diagonal_pairings_all_N": true,
+            "offdiagonal_orthogonality_holds": true,
+            "pairing_system_violations": 0,
+            "r": 4,
+            "wtilde_equals_conv_over_N": true
+          }
+        ],
+        "ok": true,
+        "theorem": {
+          "field": "Q/C (character transform needs char != 2 and N != 0)",
+          "name": "Theorem CTN4-2 (Fourier pairing system, T_trivial)",
+          "statement": "Let G = F_2^m, N = |G|, omega = 1, H the Walsh matrix (H^2 = N I), B_0 = A_0 H, B_1 = A_1 H with rows beta_a, beta'_b, gamma_i = F(row_i A_2), gamma'_j = F(row_j A_3), and wtilde_ij(p) = sum_c (A_2)_{ic}(A_3)_{jc} chi_p(c) = (1/N)(gamma_i * gamma'_j)(p).  After the harmless last-leg rescaling A_3 -> diag(c_i)^{-1} A_3 that makes the contraction exactly <r>_4 (so that sum_c x_c (x) w_c = sum_j E_jj (x) E_jj), the restriction <r>_4 <= T_trivial is equivalent to the pairing system sum_p beta_a(p) beta'_b(p) wtilde_ij(p) = N delta_{ab} delta_{ai} delta_{bi} for all a,b,i,j; consequently the diagonal families {beta_a odot beta'_a} and {gamma_a * gamma'_a} are biorthogonal (both linearly independent) and span{beta_a odot beta'_b : a != b} is orthogonal to span{gamma_i * gamma'_j}, and vice versa.",
+          "status": "proved"
+        }
+      },
+      "hadamard_subspace_lemma": {
+        "all_instances_hold": true,
+        "consequence_dominated": true,
+        "consequence_rows": [
+          {
+            "N": 4,
+            "n": 1,
+            "rows": [
+              {
+                "lemma_bound_2r_minus_N": 0,
+                "lemma_stronger": false,
+                "r": 2,
+                "trivial_bound_r": 2
+              },
+              {
+                "lemma_bound_2r_minus_N": 0,
+                "lemma_stronger": false,
+                "r": 2,
+                "trivial_bound_r": 2
+              },
+              {
+                "lemma_bound_2r_minus_N": 2,
+                "lemma_stronger": false,
+                "r": 3,
+                "trivial_bound_r": 3
+              },
+              {
+                "lemma_bound_2r_minus_N": 2,
+                "lemma_stronger": false,
+                "r": 3,
+                "trivial_bound_r": 3
+              }
+            ]
+          },
+          {
+            "N": 16,
+            "n": 2,
+            "rows": [
+              {
+                "lemma_bound_2r_minus_N": -6,
+                "lemma_stronger": false,
+                "r": 5,
+                "trivial_bound_r": 5
+              },
+              {
+                "lemma_bound_2r_minus_N": 0,
+                "lemma_stronger": false,
+                "r": 8,
+                "trivial_bound_r": 8
+              },
+              {
+                "lemma_bound_2r_minus_N": 2,
+                "lemma_stronger": false,
+                "r": 9,
+                "trivial_bound_r": 9
+              },
+              {
+                "lemma_bound_2r_minus_N": 8,
+                "lemma_stronger": false,
+                "r": 12,
+                "trivial_bound_r": 12
+              }
+            ]
+          },
+          {
+            "N": 64,
+            "n": 3,
+            "rows": [
+              {
+                "lemma_bound_2r_minus_N": -30,
+                "lemma_stronger": false,
+                "r": 17,
+                "trivial_bound_r": 17
+              },
+              {
+                "lemma_bound_2r_minus_N": 0,
+                "lemma_stronger": false,
+                "r": 32,
+                "trivial_bound_r": 32
+              },
+              {
+                "lemma_bound_2r_minus_N": 2,
+                "lemma_stronger": false,
+                "r": 33,
+                "trivial_bound_r": 33
+              },
+              {
+                "lemma_bound_2r_minus_N": 32,
+                "lemma_stronger": false,
+                "r": 48,
+                "trivial_bound_r": 48
+              }
+            ]
+          },
+          {
+            "N": 256,
+            "n": 4,
+            "rows": [
+              {
+                "lemma_bound_2r_minus_N": -126,
+                "lemma_stronger": false,
+                "r": 65,
+                "trivial_bound_r": 65
+              },
+              {
+                "lemma_bound_2r_minus_N": 0,
+                "lemma_stronger": false,
+                "r": 128,
+                "trivial_bound_r": 128
+              },
+              {
+                "lemma_bound_2r_minus_N": 2,
+                "lemma_stronger": false,
+                "r": 129,
+                "trivial_bound_r": 129
+              },
+              {
+                "lemma_bound_2r_minus_N": 128,
+                "lemma_stronger": false,
+                "r": 192,
+                "trivial_bound_r": 192
+              }
+            ]
+          },
+          {
+            "N": 1024,
+            "n": 5,
+            "rows": [
+              {
+                "lemma_bound_2r_minus_N": -510,
+                "lemma_stronger": false,
+                "r": 257,
+                "trivial_bound_r": 257
+              },
+              {
+                "lemma_bound_2r_minus_N": 0,
+                "lemma_stronger": false,
+                "r": 512,
+                "trivial_bound_r": 512
+              },
+              {
+                "lemma_bound_2r_minus_N": 2,
+                "lemma_stronger": false,
+                "r": 513,
+                "trivial_bound_r": 513
+              },
+              {
+                "lemma_bound_2r_minus_N": 512,
+                "lemma_stronger": false,
+                "r": 768,
+                "trivial_bound_r": 768
+              }
+            ]
+          },
+          {
+            "N": 4096,
+            "n": 6,
+            "rows": [
+              {
+                "lemma_bound_2r_minus_N": -2046,
+                "lemma_stronger": false,
+                "r": 1025,
+                "trivial_bound_r": 1025
+              },
+              {
+                "lemma_bound_2r_minus_N": 0,
+                "lemma_stronger": false,
+                "r": 2048,
+                "trivial_bound_r": 2048
+              },
+              {
+                "lemma_bound_2r_minus_N": 2,
+                "lemma_stronger": false,
+                "r": 2049,
+                "trivial_bound_r": 2049
+              },
+              {
+                "lemma_bound_2r_minus_N": 2048,
+                "lemma_stronger": false,
+                "r": 3072,
+                "trivial_bound_r": 3072
+              }
+            ]
+          },
+          {
+            "N": 16384,
+            "n": 7,
+            "rows": [
+              {
+                "lemma_bound_2r_minus_N": -8190,
+                "lemma_stronger": false,
+                "r": 4097,
+                "trivial_bound_r": 4097
+              },
+              {
+                "lemma_bound_2r_minus_N": 0,
+                "lemma_stronger": false,
+                "r": 8192,
+                "trivial_bound_r": 8192
+              },
+              {
+                "lemma_bound_2r_minus_N": 2,
+                "lemma_stronger": false,
+                "r": 8193,
+                "trivial_bound_r": 8193
+              },
+              {
+                "lemma_bound_2r_minus_N": 8192,
+                "lemma_stronger": false,
+                "r": 12288,
+                "trivial_bound_r": 12288
+              }
+            ]
+          },
+          {
+            "N": 65536,
+            "n": 8,
+            "rows": [
+              {
+                "lemma_bound_2r_minus_N": -32766,
+                "lemma_stronger": false,
+                "r": 16385,
+                "trivial_bound_r": 16385
+              },
+              {
+                "lemma_bound_2r_minus_N": 0,
+                "lemma_stronger": false,
+                "r": 32768,
+                "trivial_bound_r": 32768
+              },
+              {
+                "lemma_bound_2r_minus_N": 2,
+                "lemma_stronger": false,
+                "r": 32769,
+                "trivial_bound_r": 32769
+              },
+              {
+                "lemma_bound_2r_minus_N": 32768,
+                "lemma_stronger": false,
+                "r": 49152,
+                "trivial_bound_r": 49152
+              }
+            ]
+          }
+        ],
+        "instance_count": 11,
+        "instances": [
+          {
+            "N": 4,
+            "bound": 4,
+            "dim_U": 4,
+            "dim_W": 4,
+            "dim_product": 4,
+            "holds": true,
+            "name": "N4_coord_full_x_full",
+            "tight": true
+          },
+          {
+            "N": 4,
+            "bound": 0,
+            "dim_U": 2,
+            "dim_W": 2,
+            "dim_product": 0,
+            "holds": true,
+            "name": "N4_coord_disjoint_half",
+            "tight": true
+          },
+          {
+            "N": 4,
+            "bound": 0,
+            "dim_U": 2,
+            "dim_W": 2,
+            "dim_product": 1,
+            "holds": true,
+            "name": "N4_coord_overlap2",
+            "tight": false
+          },
+          {
+            "N": 4,
+            "bound": 0,
+            "dim_U": 2,
+            "dim_W": 2,
+            "dim_product": 4,
+            "holds": true,
+            "name": "N4_walsh_rows",
+            "tight": false
+          },
+          {
+            "N": 6,
+            "bound": 0,
+            "dim_U": 3,
+            "dim_W": 3,
+            "dim_product": 0,
+            "holds": true,
+            "name": "N6_coord_half_x_half",
+            "tight": true
+          },
+          {
+            "N": 6,
+            "bound": 2,
+            "dim_U": 4,
+            "dim_W": 4,
+            "dim_product": 2,
+            "holds": true,
+            "name": "N6_coord_overlap",
+            "tight": true
+          },
+          {
+            "N": 6,
+            "bound": -2,
+            "dim_U": 2,
+            "dim_W": 2,
+            "dim_product": 3,
+            "holds": true,
+            "name": "N6_diag_plus_ones",
+            "tight": false
+          },
+          {
+            "N": 8,
+            "bound": 8,
+            "dim_U": 8,
+            "dim_W": 8,
+            "dim_product": 8,
+            "holds": true,
+            "name": "N8_coord_full_x_full",
+            "tight": true
+          },
+          {
+            "N": 8,
+            "bound": 0,
+            "dim_U": 4,
+            "dim_W": 4,
+            "dim_product": 0,
+            "holds": true,
+            "name": "N8_coord_disjoint_half",
+            "tight": true
+          },
+          {
+            "N": 8,
+            "bound": 2,
+            "dim_U": 5,
+            "dim_W": 5,
+            "dim_product": 2,
+            "holds": true,
+            "name": "N8_coord_5_and_4",
+            "tight": true
+          },
+          {
+            "N": 8,
+            "bound": 0,
+            "dim_U": 4,
+            "dim_W": 4,
+            "dim_product": 8,
+            "holds": true,
+            "name": "N8_affine_character_pair",
+            "tight": false
+          }
+        ],
+        "lemma": {
+          "field": "infinite fields (Q, C)",
+          "honest_note": [
+            "The consequence dim span{x_c} >= 2r - N (and likewise for w_c) is dominated by the committed dim span{x_c} >= r, since 2r - N <= r for r <= N; it is recorded as a negative."
+          ],
+          "name": "Lemma CTN4-5 (Hadamard / convolution subspace dimension)",
+          "proof_sketch": "For a generic w in W the support of w equals T := supp(W) (excluded sets {w : w_p = 0} are proper subspaces; the field is infinite).  The map U -> K^N, u |-> u odot w has kernel U cap C^{[N] \\ T} and image inside U odot W, so dim(U odot W) >= dim U - (N - |T|) >= dim U + dim W - N because W injects into C^T.",
+          "statement": "Let U, W be linear subspaces of K^N (coordinatewise algebra) over an infinite field.  Then dim(U odot W) >= dim U + dim W - N.  Via the Walsh transform the same inequality holds for the convolution algebra of G = F_2^m.",
+          "status": "proved (elementary)"
+        },
+        "ok": true
+      },
+      "no_go_and_open_ledger": {
+        "no_go": [
+          "No unconditional upper bound below the committed frontier is proved: Q(T_trivial^{tensor 4}) <= 181 (target 163 open), Q(T_pauli^{tensor 6}) <= 2079 (target 2076, margin 3).",
+          "Theorem CTN4-1, CTN4-2, CTN4-3 and CTN4-4 are structural; they give scoped no-gos and necessary conditions, not general bounds.",
+          "Lemma CTN4-5 is elementary and its consequence dim span{x_c} >= 2r - N is dominated by the committed dim span{x_c} >= r.",
+          "Q(T(F_2^3)) in [4,5] remains open: r = 5 is reduced to the three cases (d,d_prime) in {(6,6),(6,7),(7,6)} and not excluded.",
+          "Exact Q(T_trivial^{tensor 2}) in [6,11], Q(T_trivial^{tensor 3}) in [16,45], Q(T_pauli^{tensor 2}) in [6,9], Q(T_pauli^{tensor 3}) in [12,35] are unchanged.",
+          "No coherent lower bound above the certified boxes (6 at n=2, 16 at n=3 trivial, 4 at N=8) is constructed in this lane.",
+          "No asymptotically improving bound: every bound used has n-th root base 4 or larger; exact Q~ stays in [(729/16)^{1/3}, 4].",
+          "Theorem CTN4-3 has no Pauli analogue in this lane: the twisted group algebra M_m gives no pairwise disjoint support family."
+        ],
+        "ok": true,
+        "open_ledger": [
+          "exact Q(T_trivial^{tensor 4}) (target 163 in [36,181]) and Q(T_pauli^{tensor 6}) (target 2076 in [216,2079]);",
+          "exact Q(T_trivial^{tensor 2}) in [6,11] and Q(T_trivial^{tensor 3}) in [16,45];",
+          "exact Q(T_pauli^{tensor 2}) in [6,9] and Q(T_pauli^{tensor 3}) in [12,35];",
+          "exact Q(T(F_2^3)) in [4,5] (three remaining (d,d_prime) cases);",
+          "general Q(T_omega^{tensor n}) <= N/2 conjecture;",
+          "exact Q~ in [(729/16)^{1/3}, 4] and equality/separation of the two twists;",
+          "whether the d + d_prime <= N + r inequality can be strengthened to force d,d_prime <= N/2 + O(1) at r > N/2;",
+          "any Pauli analogue of Theorem CTN4-3;",
+          "exact Q(M_64) below 2079 (needed to obstruct target 2076 by contraction)."
+        ],
+        "positive_findings": [
+          "Theorem CTN4-1 (proved, all all-nonzero phases): exact slice-space dimension inequality d + d_prime <= N + r with e_x = d - r and e_w = d_prime - r; tight at the n=1 and n=2 boxes (d = N forces d_prime = r).",
+          "Theorem CTN4-2 (proved, T_trivial): exact Fourier pairing system and biorthogonality/orthogonality structure, verified exactly on five certificates.",
+          "Theorem CTN4-3 (proved, T_trivial): input-side diagonal no-go r * ceil(N/(2N-2r+1)) <= N, giving r <= N/2 for even N; tight at N = 4 and N = 8; excludes the x-diagonal family at N = 8 with r = 5.",
+          "Theorem CTN4-4 (proved, T_trivial): two-sided character-support bound r <= |P cap P'|; tight at N = 4 and N = 8.",
+          "Q(T(F_2^3)) in [4,5] with r = 5 reduced exactly to the three (d,d_prime) cases (6,6), (6,7), (7,6).",
+          "Exact necessary condition tables for targets 163 and 2076 (d + d_prime caps, excess budgets, excluded maximal slice spaces, x-diagonal exclusion at n=4).",
+          "Exact re-certification of the frontier tables, of the n=1 and n=2 boxes (both twists), of the N=4, N=8, N=16 character certificates, of Q(M_4) = 9 and of the CALG-1 integer refinement table up to m = 64."
+        ],
+        "residual_risks": [
+          "Theorems CTN4-1 to CTN4-4 are symbolic arguments paired with exact finite certificates (N <= 16, r <= 6, r^4 <= 1296 pairing entries); independent human or formal audit is recommended.",
+          "Theorem CTN4-2/3/4 require char != 2 (Walsh character transform); characteristic 2 is outside their scope.",
+          "Theorem CTN4-3 is a basis-dependent structured family (the compressed slices x_c are diagonal in the standard basis, equivalently dim span{x_c} = r); Q is GL-invariant but this family is not.",
+          "The committed crossing bound, output-diagonal no-go, quadratic CALG-1 bound, target constant c and boxes are used as committed sibling text with provenance and are not re-proved from first principles here.",
+          "Lemma CTN4-5 needs an infinite field (generic element avoids coordinate hyperplanes); it is used only as a lemma and gives no new numerical bound.",
+          "All finite certificates are bounded exact computations over Q; no finite check is promoted to an asymptotic statement, and no unbounded search, backtracking or optimization is used.",
+          "The committed CALG-1 quadratic bound is traced in sibling text to the unrefereed AI-generated note hexagon:2612.04515v1; only its integer-refinement arithmetic is recomputed here."
+        ]
+      },
+      "slice_dimension_inequality": {
+        "certificate_rows": [
+          {
+            "N": 4,
+            "N_plus_r": 6,
+            "certificate": "box_n1_pauli",
+            "d": 4,
+            "d_plus_d_prime": 6,
+            "d_prime": 2,
+            "dimension_inequality_holds": true,
+            "e_w_equals_d_prime_minus_r": true,
+            "e_w_offdiag": 0,
+            "e_x_equals_d_minus_r": true,
+            "e_x_offdiag": 2,
+            "master_identity_holds": true,
+            "r": 2,
+            "rank_A_all_equal_r": true,
+            "tight_d_plus_d_prime": true,
+            "w_slices_diagonal": true,
+            "x_slices_diagonal": false
+          },
+          {
+            "N": 4,
+            "N_plus_r": 6,
+            "certificate": "box_n1_trivial",
+            "d": 4,
+            "d_plus_d_prime": 6,
+            "d_prime": 2,
+            "dimension_inequality_holds": true,
+            "e_w_equals_d_prime_minus_r": true,
+            "e_w_offdiag": 0,
+            "e_x_equals_d_minus_r": true,
+            "e_x_offdiag": 2,
+            "master_identity_holds": true,
+            "r": 2,
+            "rank_A_all_equal_r": true,
+            "tight_d_plus_d_prime": true,
+            "w_slices_diagonal": true,
+            "x_slices_diagonal": false
+          },
+          {
+            "N": 16,
+            "N_plus_r": 22,
+            "certificate": "box_n2_pauli",
+            "d": 16,
+            "d_plus_d_prime": 22,
+            "d_prime": 6,
+            "dimension_inequality_holds": true,
+            "e_w_equals_d_prime_minus_r": true,
+            "e_w_offdiag": 0,
+            "e_x_equals_d_minus_r": true,
+            "e_x_offdiag": 10,
+            "master_identity_holds": true,
+            "r": 6,
+            "rank_A_all_equal_r": true,
+            "tight_d_plus_d_prime": true,
+            "w_slices_diagonal": true,
+            "x_slices_diagonal": false
+          },
+          {
+            "N": 16,
+            "N_plus_r": 22,
+            "certificate": "box_n2_trivial",
+            "d": 16,
+            "d_plus_d_prime": 22,
+            "d_prime": 6,
+            "dimension_inequality_holds": true,
+            "e_w_equals_d_prime_minus_r": true,
+            "e_w_offdiag": 0,
+            "e_x_equals_d_minus_r": true,
+            "e_x_offdiag": 10,
+            "master_identity_holds": true,
+            "r": 6,
+            "rank_A_all_equal_r": true,
+            "tight_d_plus_d_prime": true,
+            "w_slices_diagonal": true,
+            "x_slices_diagonal": false
+          },
+          {
+            "N": 16,
+            "N_plus_r": 21,
+            "certificate": "char_N16_r5",
+            "d": 5,
+            "d_plus_d_prime": 10,
+            "d_prime": 5,
+            "dimension_inequality_holds": true,
+            "e_w_equals_d_prime_minus_r": true,
+            "e_w_offdiag": 0,
+            "e_x_equals_d_minus_r": true,
+            "e_x_offdiag": 0,
+            "master_identity_holds": true,
+            "r": 5,
+            "rank_A_all_equal_r": true,
+            "tight_d_plus_d_prime": false,
+            "w_slices_diagonal": true,
+            "x_slices_diagonal": true
+          },
+          {
+            "N": 4,
+            "N_plus_r": 6,
+            "certificate": "char_N4_r2",
+            "d": 2,
+            "d_plus_d_prime": 4,
+            "d_prime": 2,
+            "dimension_inequality_holds": true,
+            "e_w_equals_d_prime_minus_r": true,
+            "e_w_offdiag": 0,
+            "e_x_equals_d_minus_r": true,
+            "e_x_offdiag": 0,
+            "master_identity_holds": true,
+            "r": 2,
+            "rank_A_all_equal_r": true,
+            "tight_d_plus_d_prime": false,
+            "w_slices_diagonal": true,
+            "x_slices_diagonal": true
+          },
+          {
+            "N": 8,
+            "N_plus_r": 12,
+            "certificate": "char_N8_r4",
+            "d": 4,
+            "d_plus_d_prime": 8,
+            "d_prime": 4,
+            "dimension_inequality_holds": true,
+            "e_w_equals_d_prime_minus_r": true,
+            "e_w_offdiag": 0,
+            "e_x_equals_d_minus_r": true,
+            "e_x_offdiag": 0,
+            "master_identity_holds": true,
+            "r": 4,
+            "rank_A_all_equal_r": true,
+            "tight_d_plus_d_prime": false,
+            "w_slices_diagonal": true,
+            "x_slices_diagonal": true
+          }
+        ],
+        "corollary_d_equals_N_rows": [
+          {
+            "N": 4,
+            "certificate": "box_n1_pauli",
+            "d": 4,
+            "d_prime": 2,
+            "forces_d_prime_eq_r": true,
+            "r": 2,
+            "r_le_N_half": true,
+            "w_slices_diagonal": true
+          },
+          {
+            "N": 4,
+            "certificate": "box_n1_trivial",
+            "d": 4,
+            "d_prime": 2,
+            "forces_d_prime_eq_r": true,
+            "r": 2,
+            "r_le_N_half": true,
+            "w_slices_diagonal": true
+          },
+          {
+            "N": 16,
+            "certificate": "box_n2_pauli",
+            "d": 16,
+            "d_prime": 6,
+            "forces_d_prime_eq_r": true,
+            "r": 6,
+            "r_le_N_half": true,
+            "w_slices_diagonal": true
+          },
+          {
+            "N": 16,
+            "certificate": "box_n2_trivial",
+            "d": 16,
+            "d_prime": 6,
+            "forces_d_prime_eq_r": true,
+            "r": 6,
+            "r_le_N_half": true,
+            "w_slices_diagonal": true
+          }
+        ],
+        "ok": true,
+        "theorem": {
+          "field": "any field (rank/dimension only; c_j != 0 needed for unit-tensor equivalence)",
+          "name": "Theorem CTN4-1 (slice-space dimension inequality)",
+          "proof_sketch": "master identity sum_c x_c (x) w_c = sum_j c_j E_jj (x) E_jj with c_j != 0; coefficient of E_ab in the first factor gives W(d_ab) = c_a delta_ab E_aa so X(E_off) <= ker W; the diagonal profiles d_aa and w^{ii} are independent because W(d_aa) = c_a E_aa and psi(w^{ii}) = c_i E_ii; hence ker X <= E_off and ker W <= E_off, giving e_x = d - r, e_w = d_prime - r, and d - r <= N - d_prime.",
+          "statement": "For every all-nonzero phase omega on G = F_2^m (N = |G|) and every restriction <r>_4 <= T_omega with local maps A_i of rank r: let d = dim span{x_c}, d_prime = dim span{w_c}. Then e_x := dim span{d_ab : a != b} = d - r and e_w := dim span{w^{ij} : i != j} = d_prime - r, and d + d_prime <= N + r.  If d = N then d_prime = r and every output slice w_c is diagonal (so the output-diagonal no-go gives r <= N/2 for even N); if d_prime = N then d = r and every compressed slice x_c is diagonal.",
+          "status": "proved"
+        },
+        "tight_certificates": [
+          "box_n1_pauli",
+          "box_n1_trivial",
+          "box_n2_pauli",
+          "box_n2_trivial"
+        ]
+      },
+      "sources_and_startup_provenance": {
+        "committed_siblings_read_as_text": [
+          "round18_coherent_n6",
+          "round18_coherent_frontier2",
+          "round18_coherent_rank_methods",
+          "round18_coherent_structured",
+          "round18_coherent_group_algebra",
+          "round18_coherent_n2_exact",
+          "round18_coherent_algebra",
+          "round18_coherent_obstruction",
+          "round18_coherent_construction",
+          "round18_coherent_trivial_n2",
+          "round18_mm_higher",
+          "round18_mm_rank_sandwich"
+        ],
+        "ok": true,
+        "quote_count": 7,
+        "quotes_sha256": {
+          "cvz_abstract": "ed0ad6c28fc46c94e8f99fdc9f15d0bef2177c12e70db735905d354471b19fa6",
+          "cvz_quantum_functionals": "fce557678d207723a8040180beb3e4171b06591cf831f7301b1eb3bc555e3189",
+          "kleinberg_abstract": "6c797dbaa1ef6a5a05bbaeeb8511d735a31bab6991aea36c293dd60bde54654e",
+          "kmz_abstract": "6be9bfb63ca1d3c73508f63ad15ec76bed6c49bbfee50170ec97d632b2beea01",
+          "kmz_thm1": "70f216641b926fa19283f6deae9c2737f9d9ec223814b6d5ae2e3f35f4a85eb6",
+          "ww_abstract": "82d352e9b13e88e9311058e846d5eef89b42054affbc3d0f93abf145ee330a9e",
+          "ww_thm23": "f292a9a644c0cd5536805c5285b340a93853a945c83b5e997f1865691cc07a9a"
+        },
+        "sources": [
+          {
+            "authors": "Matthias Christandl, Peter Vrana, Jeroen Zuiddam",
+            "id": "CVZ18",
+            "response_ids": [
+              "my10x5vvkrvjgu"
+            ],
+            "title": "Universal points in the asymptotic spectrum of tensors",
+            "urls": [
+              "https://arxiv.org/abs/1709.07851"
+            ],
+            "used": "abstract only this run (restriction/subrank/Q~ Section 1.1 definitions and Proposition 1.6 carried via committed Round-17/18 sibling text).",
+            "venue": "arXiv:1709.07851v3 (26 May 2018); J. Amer. Math. Soc. 36(1) (2023) 31-79; DOI 10.1090/jams/996"
+          },
+          {
+            "authors": "Swastik Kopparty, Guy Moshkovitz, Jeroen Zuiddam",
+            "id": "KMZ23",
+            "response_ids": [
+              "my10x5vvkrvjgu",
+              "my10x9z46gys2f"
+            ],
+            "title": "Geometric rank of tensors and subrank of matrix multiplication",
+            "urls": [
+              "https://arxiv.org/abs/2002.09472",
+              "https://arxiv.org/html/2002.09472v3"
+            ],
+            "used": "Theorem 1 (Q <= GR <= SR) fetched verbatim; rest of the paper used only as context through committed sibling text.",
+            "venue": "arXiv:2002.09472v3 (26 Apr 2023); Discrete Analysis 2023:1; DOI 10.19086/da.73322; CCC 2020 LIPIcs 169 Article 35"
+          },
+          {
+            "authors": "Avi Wigderson, Yuval Wigderson",
+            "id": "WW21",
+            "response_ids": [
+              "my10x5vvkrvjgu",
+              "my10x9z46gys2f"
+            ],
+            "title": "The uncertainty principle: variations on a theme",
+            "urls": [
+              "https://arxiv.org/abs/2006.11206",
+              "https://arxiv.org/html/2006.11206v3"
+            ],
+            "used": "Theorem 2.3 (primary uncertainty principle in k-Hadamard form) fetched verbatim; the support inequality |supp f| |supp Ff| >= N for the Walsh transform is also reproved in two lines inside Theorem CTN4-3.",
+            "venue": "arXiv:2006.11206v3 (11 Sep 2020); Bull. Amer. Math. Soc. (N.S.) 58 (2021), no. 2"
+          },
+          {
+            "authors": "Robert Kleinberg",
+            "id": "KLEINBERG16",
+            "response_ids": [
+              "my10x5vvkrvjgu"
+            ],
+            "title": "A nearly tight upper bound on tri-colored sum-free sets in characteristic 2",
+            "urls": [
+              "https://arxiv.org/abs/1605.08416"
+            ],
+            "used": "abstract only this run; the constant c = (729/16)^{1/3} and the tri-colored upper bound 6 C(2n, floor(2n/3)) are carried via committed sibling text and re-checked by exact integer arithmetic.",
+            "venue": "arXiv:1605.08416v1 (26 May 2016); DOI 10.48550/arXiv.1605.08416"
+          }
+        ],
+        "startup_web_search": {
+          "fetch_content_response_ids": [
+            "my10x5vvkrvjgu",
+            "my10x9z46gys2f"
+          ],
+          "queries": [
+            "Christandl Vrana Zuiddam universal points asymptotic spectrum tensors arXiv 1709.07851 subrank definition",
+            "subrank tensor upper bound group tensor tri-colored sum-free slice rank Tao",
+            "Donoho Stark uncertainty principle finite abelian group support Walsh transform Hadamard",
+            "Kopparty Moshkovitz Zuiddam geometric rank tensors subrank matrix multiplication arXiv 2002.09472",
+            "Kleinberg nearly tight upper bound tri-colored sum-free sets characteristic 2 arXiv 1605.08416",
+            "Wigderson Zuiddam asymptotic spectra theory applications extensions Theorem 4.22 Q~(MM_m)=m^2"
+          ],
+          "web_search_response_ids": [
+            "my10x2119iqnjw",
+            "my10x2vwwkuq34"
+          ]
+        }
+      },
+      "t_G3_r5_case_reduction": {
+        "N": 8,
+        "case_table": [
+          {
+            "d": 5,
+            "d_prime": 5,
+            "e_w_offdiag": 0,
+            "e_x_offdiag": 0,
+            "excluded": true,
+            "reasons": [
+              "d=r forces x-diagonal, excluded by Theorem CTN4-3 since r>N/2",
+              "d_prime=r forces output-diagonal, excluded since r>N/2"
+            ]
+          },
+          {
+            "d": 5,
+            "d_prime": 6,
+            "e_w_offdiag": 1,
+            "e_x_offdiag": 0,
+            "excluded": true,
+            "reasons": [
+              "d=r forces x-diagonal, excluded by Theorem CTN4-3 since r>N/2"
+            ]
+          },
+          {
+            "d": 5,
+            "d_prime": 7,
+            "e_w_offdiag": 2,
+            "e_x_offdiag": 0,
+            "excluded": true,
+            "reasons": [
+              "d=r forces x-diagonal, excluded by Theorem CTN4-3 since r>N/2"
+            ]
+          },
+          {
+            "d": 5,
+            "d_prime": 8,
+            "e_w_offdiag": 3,
+            "e_x_offdiag": 0,
+            "excluded": true,
+            "reasons": [
+              "d=r forces x-diagonal, excluded by Theorem CTN4-3 since r>N/2",
+              "d_prime=N forces d=r, x-diagonal"
+            ]
+          },
+          {
+            "d": 6,
+            "d_prime": 5,
+            "e_w_offdiag": 0,
+            "e_x_offdiag": 1,
+            "excluded": true,
+            "reasons": [
+              "d_prime=r forces output-diagonal, excluded since r>N/2"
+            ]
+          },
+          {
+            "d": 6,
+            "d_prime": 6,
+            "e_w_offdiag": 1,
+            "e_x_offdiag": 1,
+            "excluded": false,
+            "reasons": []
+          },
+          {
+            "d": 6,
+            "d_prime": 7,
+            "e_w_offdiag": 2,
+            "e_x_offdiag": 1,
+            "excluded": false,
+            "reasons": []
+          },
+          {
+            "d": 6,
+            "d_prime": 8,
+            "e_w_offdiag": 3,
+            "e_x_offdiag": 1,
+            "excluded": true,
+            "reasons": [
+              "d+d_prime>N+r (Theorem CTN4-1)",
+              "d_prime=N forces d=r, x-diagonal"
+            ]
+          },
+          {
+            "d": 7,
+            "d_prime": 5,
+            "e_w_offdiag": 0,
+            "e_x_offdiag": 2,
+            "excluded": true,
+            "reasons": [
+              "d_prime=r forces output-diagonal, excluded since r>N/2"
+            ]
+          },
+          {
+            "d": 7,
+            "d_prime": 6,
+            "e_w_offdiag": 1,
+            "e_x_offdiag": 2,
+            "excluded": false,
+            "reasons": []
+          },
+          {
+            "d": 7,
+            "d_prime": 7,
+            "e_w_offdiag": 2,
+            "e_x_offdiag": 2,
+            "excluded": true,
+            "reasons": [
+              "d+d_prime>N+r (Theorem CTN4-1)"
+            ]
+          },
+          {
+            "d": 7,
+            "d_prime": 8,
+            "e_w_offdiag": 3,
+            "e_x_offdiag": 2,
+            "excluded": true,
+            "reasons": [
+              "d+d_prime>N+r (Theorem CTN4-1)",
+              "d_prime=N forces d=r, x-diagonal"
+            ]
+          },
+          {
+            "d": 8,
+            "d_prime": 5,
+            "e_w_offdiag": 0,
+            "e_x_offdiag": 3,
+            "excluded": true,
+            "reasons": [
+              "d_prime=r forces output-diagonal, excluded since r>N/2",
+              "d=N forces d_prime=r, output-diagonal"
+            ]
+          },
+          {
+            "d": 8,
+            "d_prime": 6,
+            "e_w_offdiag": 1,
+            "e_x_offdiag": 3,
+            "excluded": true,
+            "reasons": [
+              "d+d_prime>N+r (Theorem CTN4-1)",
+              "d=N forces d_prime=r, output-diagonal"
+            ]
+          },
+          {
+            "d": 8,
+            "d_prime": 7,
+            "e_w_offdiag": 2,
+            "e_x_offdiag": 3,
+            "excluded": true,
+            "reasons": [
+              "d+d_prime>N+r (Theorem CTN4-1)",
+              "d=N forces d_prime=r, output-diagonal"
+            ]
+          },
+          {
+            "d": 8,
+            "d_prime": 8,
+            "e_w_offdiag": 3,
+            "e_x_offdiag": 3,
+            "excluded": true,
+            "reasons": [
+              "d+d_prime>N+r (Theorem CTN4-1)",
+              "d=N forces d_prime=r, output-diagonal",
+              "d_prime=N forces d=r, x-diagonal"
+            ]
+          }
+        ],
+        "excluded_count": 13,
+        "interval": [
+          4,
+          5
+        ],
+        "lower_bound": 4,
+        "ok": true,
+        "output_diagonal_cap": 4,
+        "r": 5,
+        "remaining_cases": [
+          {
+            "d": 6,
+            "d_prime": 6,
+            "e_w_offdiag": 1,
+            "e_x_offdiag": 1,
+            "excluded": false,
+            "reasons": []
+          },
+          {
+            "d": 6,
+            "d_prime": 7,
+            "e_w_offdiag": 2,
+            "e_x_offdiag": 1,
+            "excluded": false,
+            "reasons": []
+          },
+          {
+            "d": 7,
+            "d_prime": 6,
+            "e_w_offdiag": 1,
+            "e_x_offdiag": 2,
+            "excluded": false,
+            "reasons": []
+          }
+        ],
+        "remaining_pairs": [
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            6
+          ]
+        ],
+        "statement": "If <5>_4 <= T(F_2^3) exists then d = dim span{x_c} and d' = dim span{w_c} satisfy (d,d') in {(6,6),(6,7),(7,6)}, with e_x = d - 5 and e_w = d_prime - 5; all other values are excluded by Theorem CTN4-1, Theorem CTN4-3 and the committed output-diagonal no-go.",
+        "status": "open: Q(T(F_2^3)) in [4,5] with r=5 reduced to the three (d,d_prime) cases (6,6), (6,7), (7,6)",
+        "upper_bound": 5,
+        "x_diagonal_cap": 4
+      },
+      "target_frontier_exact_tables": {
+        "crossing_rmax": {
+          "n1_to_n8": [
+            3,
+            11,
+            45,
+            181,
+            724,
+            2896,
+            11585,
+            46341
+          ]
+        },
+        "frontier_rows_n1_to_n8": [
+          {
+            "N": 4,
+            "N_over_2": 2,
+            "N_over_2_obstructs": true,
+            "character_row_cap": 2,
+            "crossing_rmax": 3,
+            "monomial_box_cap": 2,
+            "monomial_box_obstructs": true,
+            "n": 1,
+            "pauli_lower": 2,
+            "pauli_status": "obstructed",
+            "pauli_upper": 2,
+            "target": 4,
+            "trivial_lower": 2,
+            "trivial_status": "obstructed",
+            "trivial_upper": 3,
+            "x_diagonal_cap": 2
+          },
+          {
+            "N": 16,
+            "N_over_2": 8,
+            "N_over_2_obstructs": true,
+            "character_row_cap": 8,
+            "crossing_rmax": 11,
+            "monomial_box_cap": 6,
+            "monomial_box_obstructs": true,
+            "n": 2,
+            "pauli_lower": 6,
+            "pauli_status": "obstructed",
+            "pauli_upper": 9,
+            "target": 13,
+            "trivial_lower": 6,
+            "trivial_status": "obstructed",
+            "trivial_upper": 11,
+            "x_diagonal_cap": 8
+          },
+          {
+            "N": 64,
+            "N_over_2": 32,
+            "N_over_2_obstructs": true,
+            "character_row_cap": 32,
+            "crossing_rmax": 45,
+            "monomial_box_cap": 22,
+            "monomial_box_obstructs": true,
+            "n": 3,
+            "pauli_lower": 12,
+            "pauli_status": "obstructed",
+            "pauli_upper": 35,
+            "target": 46,
+            "trivial_lower": 16,
+            "trivial_status": "obstructed",
+            "trivial_upper": 45,
+            "x_diagonal_cap": 32
+          },
+          {
+            "N": 256,
+            "N_over_2": 128,
+            "N_over_2_obstructs": true,
+            "character_row_cap": 128,
+            "crossing_rmax": 181,
+            "monomial_box_cap": 86,
+            "monomial_box_obstructs": true,
+            "n": 4,
+            "pauli_lower": 36,
+            "pauli_status": "obstructed",
+            "pauli_upper": 135,
+            "target": 163,
+            "trivial_lower": 36,
+            "trivial_status": "open",
+            "trivial_upper": 181,
+            "x_diagonal_cap": 128
+          },
+          {
+            "N": 1024,
+            "N_over_2": 512,
+            "N_over_2_obstructs": true,
+            "character_row_cap": 512,
+            "crossing_rmax": 724,
+            "monomial_box_cap": 342,
+            "monomial_box_obstructs": true,
+            "n": 5,
+            "pauli_lower": 72,
+            "pauli_status": "obstructed",
+            "pauli_upper": 527,
+            "target": 582,
+            "trivial_lower": 96,
+            "trivial_status": "open",
+            "trivial_upper": 724,
+            "x_diagonal_cap": 512
+          },
+          {
+            "N": 4096,
+            "N_over_2": 2048,
+            "N_over_2_obstructs": true,
+            "character_row_cap": 2048,
+            "crossing_rmax": 2896,
+            "monomial_box_cap": 1366,
+            "monomial_box_obstructs": true,
+            "n": 6,
+            "pauli_lower": 216,
+            "pauli_status": "open",
+            "pauli_upper": 2079,
+            "target": 2076,
+            "trivial_lower": 256,
+            "trivial_status": "open",
+            "trivial_upper": 2896,
+            "x_diagonal_cap": 2048
+          },
+          {
+            "N": 16384,
+            "N_over_2": 8192,
+            "N_over_2_obstructs": false,
+            "character_row_cap": 8192,
+            "crossing_rmax": 11585,
+            "monomial_box_cap": 5462,
+            "monomial_box_obstructs": true,
+            "n": 7,
+            "pauli_lower": 432,
+            "pauli_status": "open",
+            "pauli_upper": 8255,
+            "target": 7415,
+            "trivial_lower": 576,
+            "trivial_status": "open",
+            "trivial_upper": 11585,
+            "x_diagonal_cap": 8192
+          },
+          {
+            "N": 65536,
+            "N_over_2": 32768,
+            "N_over_2_obstructs": false,
+            "character_row_cap": 32768,
+            "crossing_rmax": 46341,
+            "monomial_box_cap": 21846,
+            "monomial_box_obstructs": true,
+            "n": 8,
+            "pauli_lower": 1296,
+            "pauli_status": "open",
+            "pauli_upper": 32895,
+            "target": 26483,
+            "trivial_lower": 1536,
+            "trivial_status": "open",
+            "trivial_upper": 46341,
+            "x_diagonal_cap": 32768
+          }
+        ],
+        "lower_bounds": {
+          "pauli": [
+            {
+              "lower": 2,
+              "n": 1
+            },
+            {
+              "lower": 6,
+              "n": 2
+            },
+            {
+              "lower": 12,
+              "n": 3
+            },
+            {
+              "lower": 36,
+              "n": 4
+            },
+            {
+              "lower": 72,
+              "n": 5
+            },
+            {
+              "lower": 216,
+              "n": 6
+            },
+            {
+              "lower": 432,
+              "n": 7
+            },
+            {
+              "lower": 1296,
+              "n": 8
+            }
+          ],
+          "trivial": [
+            {
+              "lower": 2,
+              "n": 1
+            },
+            {
+              "lower": 6,
+              "n": 2
+            },
+            {
+              "lower": 16,
+              "n": 3
+            },
+            {
+              "lower": 36,
+              "n": 4
+            },
+            {
+              "lower": 96,
+              "n": 5
+            },
+            {
+              "lower": 256,
+              "n": 6
+            },
+            {
+              "lower": 576,
+              "n": 7
+            },
+            {
+              "lower": 1536,
+              "n": 8
+            }
+          ]
+        },
+        "ok": true,
+        "open_targets": [
+          {
+            "n": 4,
+            "target": 163,
+            "twist": "trivial",
+            "window": [
+              36,
+              181
+            ]
+          },
+          {
+            "n": 5,
+            "target": 582,
+            "twist": "trivial",
+            "window": [
+              96,
+              724
+            ]
+          },
+          {
+            "n": 6,
+            "target": 2076,
+            "twist": "trivial",
+            "window": [
+              256,
+              2896
+            ]
+          },
+          {
+            "n": 6,
+            "target": 2076,
+            "twist": "pauli",
+            "window": [
+              216,
+              2079
+            ]
+          },
+          {
+            "n": 7,
+            "target": 7415,
+            "twist": "trivial",
+            "window": [
+              576,
+              11585
+            ]
+          },
+          {
+            "n": 7,
+            "target": 7415,
+            "twist": "pauli",
+            "window": [
+              432,
+              8255
+            ]
+          },
+          {
+            "n": 8,
+            "target": 26483,
+            "twist": "trivial",
+            "window": [
+              1536,
+              46341
+            ]
+          },
+          {
+            "n": 8,
+            "target": 26483,
+            "twist": "pauli",
+            "window": [
+              1296,
+              32895
+            ]
+          }
+        ],
+        "target_table_n1_to_n12": [
+          {
+            "n": 1,
+            "target": 4
+          },
+          {
+            "n": 2,
+            "target": 13
+          },
+          {
+            "n": 3,
+            "target": 46
+          },
+          {
+            "n": 4,
+            "target": 163
+          },
+          {
+            "n": 5,
+            "target": 582
+          },
+          {
+            "n": 6,
+            "target": 2076
+          },
+          {
+            "n": 7,
+            "target": 7415
+          },
+          {
+            "n": 8,
+            "target": 26483
+          },
+          {
+            "n": 9,
+            "target": 94586
+          },
+          {
+            "n": 10,
+            "target": 337826
+          },
+          {
+            "n": 11,
+            "target": 1206594
+          },
+          {
+            "n": 12,
+            "target": 4309533
+          }
+        ],
+        "target_that_is_open_pauli_n6": 2076,
+        "target_that_is_open_trivial_n4": 163
+      },
+      "target_witness_necessary_conditions": {
+        "calg_method_limit": "the committed even-r quadratic bound and its integer refinement both give 2079 at m = 64 (margin 3 above target 2076); the committed explicit feasible size-2079 multiset shows the scalar necessary conditions cannot exclude 2079.",
+        "m4_box_triples": [
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            2,
+            0
+          ],
+          [
+            0,
+            2,
+            2
+          ],
+          [
+            2,
+            0,
+            2
+          ],
+          [
+            2,
+            3,
+            0
+          ],
+          [
+            0,
+            3,
+            3
+          ],
+          [
+            3,
+            0,
+            3
+          ],
+          [
+            3,
+            1,
+            0
+          ]
+        ],
+        "m4_box_witness": {
+          "extra_triangles": [],
+          "leg_projections": [
+            9,
+            9,
+            9
+          ],
+          "missing": [],
+          "size": 9,
+          "valid": true
+        },
+        "ok": true,
+        "open_target_n4_trivial": {
+          "N": 256,
+          "character_row_cap_N_over_2": 128,
+          "crossing_feasible": true,
+          "crossing_lhs": 52975,
+          "crossing_rmax": 181,
+          "d_equals_N_excluded": true,
+          "d_plus_d_prime_max": 419,
+          "d_range": [
+            163,
+            255
+          ],
+          "diagonal_excess_committed_CF2_1": 70,
+          "excess_sum_max": 93,
+          "monomial_box_cap": 86,
+          "n": 4,
+          "output_diagonal_cap": 128,
+          "status": "open",
+          "target": 163,
+          "x_diagonal_cap": 128,
+          "x_diagonal_cap_lt_target": true,
+          "x_diagonal_excludes_target": true
+        },
+        "open_target_n6_pauli": {
+          "N": 4096,
+          "contraction_lower": 216,
+          "contraction_window": [
+            216,
+            2079
+          ],
+          "crossing_feasible": true,
+          "crossing_lhs": 8617476,
+          "crossing_rmax": 2896,
+          "d_plus_d_prime_max": 6172,
+          "d_range": [
+            2076,
+            4095
+          ],
+          "diagonal_excess_committed_CF2_1": 56,
+          "excess_sum_max": 2020,
+          "monomial_box_cap": 1366,
+          "n": 6,
+          "output_diagonal_cap": 2048,
+          "pauli_quadratic_cap": 2079,
+          "pauli_quadratic_margin": 3,
+          "status": "open",
+          "target": 2076,
+          "x_diagonal_theorem_applicable": false
+        },
+        "quadratic_integer_refinement_table": [
+          {
+            "calg_even_bound": 2,
+            "integer_refinement": 2,
+            "m": 2
+          },
+          {
+            "calg_even_bound": null,
+            "integer_refinement": 6,
+            "m": 3
+          },
+          {
+            "calg_even_bound": 9,
+            "integer_refinement": 9,
+            "m": 4
+          },
+          {
+            "calg_even_bound": 35,
+            "integer_refinement": 35,
+            "m": 8
+          },
+          {
+            "calg_even_bound": 135,
+            "integer_refinement": 135,
+            "m": 16
+          },
+          {
+            "calg_even_bound": 527,
+            "integer_refinement": 527,
+            "m": 32
+          },
+          {
+            "calg_even_bound": 2079,
+            "integer_refinement": 2079,
+            "m": 64
+          }
+        ],
+        "resolved_targets": {
+          "pauli_n2": {
+            "lower": 6,
+            "n": 2,
+            "status": "obstructed",
+            "target": 13,
+            "upper": 9
+          },
+          "pauli_n3": {
+            "lower": 12,
+            "n": 3,
+            "status": "obstructed",
+            "target": 46,
+            "upper": 35
+          },
+          "trivial_n2": {
+            "lower": 6,
+            "n": 2,
+            "status": "obstructed",
+            "target": 13,
+            "upper": 11
+          },
+          "trivial_n3": {
+            "lower": 16,
+            "n": 3,
+            "status": "obstructed",
+            "target": 46,
+            "upper": 45
+          }
+        }
+      },
+      "two_sided_character_support": {
+        "certificate_rows": [
+          {
+            "N": 4,
+            "P_prime_sets": [
+              [
+                0,
+                1,
+                2,
+                3
+              ]
+            ],
+            "P_sets": [
+              [
+                0,
+                1,
+                2,
+                3
+              ]
+            ],
+            "certificate": "box_n1_trivial",
+            "intersection_ge_r": true,
+            "min_P_prime_size": 4,
+            "min_P_size": 4,
+            "min_intersection_over_minimal_sets": 4,
+            "r": 2,
+            "subsets_enumerated": 16,
+            "tight_intersection_equals_r": false
+          },
+          {
+            "N": 4,
+            "P_prime_sets": [
+              [
+                0,
+                1
+              ]
+            ],
+            "P_sets": [
+              [
+                0,
+                1
+              ]
+            ],
+            "certificate": "char_N4_r2",
+            "intersection_ge_r": true,
+            "min_P_prime_size": 2,
+            "min_P_size": 2,
+            "min_intersection_over_minimal_sets": 2,
+            "r": 2,
+            "subsets_enumerated": 16,
+            "tight_intersection_equals_r": true
+          },
+          {
+            "N": 8,
+            "P_prime_sets": [
+              [
+                3,
+                5,
+                6,
+                7
+              ]
+            ],
+            "P_sets": [
+              [
+                3,
+                5,
+                6,
+                7
+              ]
+            ],
+            "certificate": "char_N8_r4",
+            "intersection_ge_r": true,
+            "min_P_prime_size": 4,
+            "min_P_size": 4,
+            "min_intersection_over_minimal_sets": 4,
+            "r": 4,
+            "subsets_enumerated": 256,
+            "tight_intersection_equals_r": true
+          }
+        ],
+        "ok": true,
+        "theorem": {
+          "field": "Q/C (char != 2)",
+          "name": "Theorem CTN4-4 (two-sided character-support bound)",
+          "proof_sketch": "beta_a = row_a(A_0 H) is N times the P-coefficients of row a and is supported in P; beta'_b supported in P'; hence rho_ab = beta_a odot beta'_b is supported in P cap P'. The pairing system of Theorem CTN4-2 gives <rho_aa, wtilde_ii> = N and <rho_aa, wtilde_ij> = 0 unless (i,j) = (a,a), so the r vectors rho_aa are linearly independent inside C^{P cap P'}: r <= |P cap P'|.",
+          "statement": "Let G = F_2^m, N = |G|, omega = 1.  If <r>_4 <= T_trivial with rowspace(A_0) contained in span{chi_p : p in P} and rowspace(A_1) contained in span{chi_p : p in P'}, then r <= |P cap P'|.  In particular if |P| = r then P is contained in P'; if P cap P' is empty no restriction exists.",
+          "status": "proved (scoped structured bound)"
+        }
+      },
+      "x_diagonal_no_go": {
+        "bound_detail": [
+          {
+            "N": 4,
+            "denom": 5,
+            "lhs": 2,
+            "min_supp": 1,
+            "r": 2,
+            "satisfiable": true
+          },
+          {
+            "N": 4,
+            "denom": 3,
+            "lhs": 6,
+            "min_supp": 2,
+            "r": 3,
+            "satisfiable": false
+          },
+          {
+            "N": 8,
+            "denom": 9,
+            "lhs": 4,
+            "min_supp": 1,
+            "r": 4,
+            "satisfiable": true
+          },
+          {
+            "N": 8,
+            "denom": 7,
+            "lhs": 10,
+            "min_supp": 2,
+            "r": 5,
+            "satisfiable": false
+          },
+          {
+            "N": 16,
+            "denom": 17,
+            "lhs": 8,
+            "min_supp": 1,
+            "r": 8,
+            "satisfiable": true
+          },
+          {
+            "N": 16,
+            "denom": 15,
+            "lhs": 18,
+            "min_supp": 2,
+            "r": 9,
+            "satisfiable": false
+          },
+          {
+            "N": 256,
+            "denom": 257,
+            "lhs": 128,
+            "min_supp": 1,
+            "r": 128,
+            "satisfiable": true
+          },
+          {
+            "N": 256,
+            "denom": 255,
+            "lhs": 258,
+            "min_supp": 2,
+            "r": 129,
+            "satisfiable": false
+          }
+        ],
+        "excluded_rows_n1_to_n8": [
+          {
+            "N": 4,
+            "excluded_above_N_over_2": [],
+            "n": 1
+          },
+          {
+            "N": 16,
+            "excluded_above_N_over_2": [],
+            "n": 2
+          },
+          {
+            "N": 64,
+            "excluded_above_N_over_2": [],
+            "n": 3
+          },
+          {
+            "N": 256,
+            "excluded_above_N_over_2": [],
+            "n": 4
+          },
+          {
+            "N": 1024,
+            "excluded_above_N_over_2": [],
+            "n": 5
+          },
+          {
+            "N": 4096,
+            "excluded_above_N_over_2": [],
+            "n": 6
+          },
+          {
+            "N": 16384,
+            "excluded_above_N_over_2": [],
+            "n": 7
+          },
+          {
+            "N": 65536,
+            "excluded_above_N_over_2": [],
+            "n": 8
+          }
+        ],
+        "family_certificates": [
+          {
+            "N": 16,
+            "bound_lhs": 5,
+            "certificate": "char_N16_r5",
+            "d": 5,
+            "r": 5,
+            "r_equals_d": true,
+            "satisfiable": true,
+            "tight_r_equals_N_half": false
+          },
+          {
+            "N": 4,
+            "bound_lhs": 2,
+            "certificate": "char_N4_r2",
+            "d": 2,
+            "r": 2,
+            "r_equals_d": true,
+            "satisfiable": true,
+            "tight_r_equals_N_half": true
+          },
+          {
+            "N": 8,
+            "bound_lhs": 4,
+            "certificate": "char_N8_r4",
+            "d": 4,
+            "r": 4,
+            "r_equals_d": true,
+            "satisfiable": true,
+            "tight_r_equals_N_half": true
+          }
+        ],
+        "ok": true,
+        "structure_certificates": [
+          {
+            "F_lambda_equals_beta_odot_betaprime": true,
+            "N": 16,
+            "P_a_pairwise_disjoint": true,
+            "P_a_sizes": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "certificate": "char_N16_r5",
+            "donoho_stark_holds": true,
+            "lambda_supports": [
+              16,
+              16,
+              16,
+              16,
+              16
+            ],
+            "r": 5,
+            "sum_P_a_le_N": true,
+            "sylvester_bound_2N_2r_plus_1": 23,
+            "sylvester_holds": true
+          },
+          {
+            "F_lambda_equals_beta_odot_betaprime": true,
+            "N": 4,
+            "P_a_pairwise_disjoint": true,
+            "P_a_sizes": [
+              1,
+              1
+            ],
+            "certificate": "char_N4_r2",
+            "donoho_stark_holds": true,
+            "lambda_supports": [
+              4,
+              4
+            ],
+            "r": 2,
+            "sum_P_a_le_N": true,
+            "sylvester_bound_2N_2r_plus_1": 5,
+            "sylvester_holds": true
+          },
+          {
+            "F_lambda_equals_beta_odot_betaprime": true,
+            "N": 8,
+            "P_a_pairwise_disjoint": true,
+            "P_a_sizes": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "certificate": "char_N8_r4",
+            "donoho_stark_holds": true,
+            "lambda_supports": [
+              8,
+              8,
+              8,
+              8
+            ],
+            "r": 4,
+            "sum_P_a_le_N": true,
+            "sylvester_bound_2N_2r_plus_1": 9,
+            "sylvester_holds": true
+          }
+        ],
+        "table_n1_to_n8": [
+          {
+            "N": 4,
+            "N_over_2": 2,
+            "contiguous": true,
+            "equals_N_over_2": true,
+            "first_excluded_lhs": 6,
+            "first_excluded_r": 3,
+            "max_r": 2,
+            "n": 1
+          },
+          {
+            "N": 16,
+            "N_over_2": 8,
+            "contiguous": true,
+            "equals_N_over_2": true,
+            "first_excluded_lhs": 18,
+            "first_excluded_r": 9,
+            "max_r": 8,
+            "n": 2
+          },
+          {
+            "N": 64,
+            "N_over_2": 32,
+            "contiguous": true,
+            "equals_N_over_2": true,
+            "first_excluded_lhs": 66,
+            "first_excluded_r": 33,
+            "max_r": 32,
+            "n": 3
+          },
+          {
+            "N": 256,
+            "N_over_2": 128,
+            "contiguous": true,
+            "equals_N_over_2": true,
+            "first_excluded_lhs": 258,
+            "first_excluded_r": 129,
+            "max_r": 128,
+            "n": 4
+          },
+          {
+            "N": 1024,
+            "N_over_2": 512,
+            "contiguous": true,
+            "equals_N_over_2": true,
+            "first_excluded_lhs": 1026,
+            "first_excluded_r": 513,
+            "max_r": 512,
+            "n": 5
+          },
+          {
+            "N": 4096,
+            "N_over_2": 2048,
+            "contiguous": true,
+            "equals_N_over_2": true,
+            "first_excluded_lhs": 4098,
+            "first_excluded_r": 2049,
+            "max_r": 2048,
+            "n": 6
+          },
+          {
+            "N": 16384,
+            "N_over_2": 8192,
+            "contiguous": true,
+            "equals_N_over_2": true,
+            "first_excluded_lhs": 16386,
+            "first_excluded_r": 8193,
+            "max_r": 8192,
+            "n": 7
+          },
+          {
+            "N": 65536,
+            "N_over_2": 32768,
+            "contiguous": true,
+            "equals_N_over_2": true,
+            "first_excluded_lhs": 65538,
+            "first_excluded_r": 32769,
+            "max_r": 32768,
+            "n": 8
+          }
+        ],
+        "theorem": {
+          "field": "Q/C (Walsh transform needs char != 2)",
+          "name": "Theorem CTN4-3 (input-side diagonal no-go, T_trivial)",
+          "proof_sketch": "x_c = diag(lambda_a(c)); the master identity gives A_2 diag(lambda_a) A_3^T = c_a E_aa with c_a != 0; Sylvester gives |supp lambda_a| <= 2N - 2r + 1; F(lambda_a) = beta_a odot beta'_a with P_a := supp(beta_a odot beta'_a); x_c diagonal implies beta_a odot beta'_b = 0 for a != b, so the P_a are pairwise disjoint subsets of [N]; the Walsh support inequality (Donoho-Stark) gives |supp lambda_a| |P_a| >= N, so r * ceil(N/(2N-2r+1)) <= sum_a |P_a| <= N; for r > N/2 (N even) the denominator is < N, the ceiling is >= 2 and 2r > N, a contradiction.",
+          "statement": "Let G = F_2^m, N = |G|, omega = 1, and <r>_4 <= T_trivial a restriction whose compressed slices x_c = A_0 S_c A_1^T are all diagonal (equivalently dim span{x_c} = r).  Then r * ceil(N / (2N - 2r + 1)) <= N; in particular r <= N/2 for even N = 4^n.",
+          "status": "proved (scoped structured no-go)",
+          "tightness": "attained with r = N/2 at N = 4 and N = 8 by the character pair-class certificates (x_c diagonal)."
+        }
+      }
+    },
+    "failure_count": 0
+  },
+  "command": "python3 -m experiments.round18_coherent_target_n4.run_all",
+  "failure_count": 0,
+  "lane": "round18_coherent_target_n4",
+  "owner": "round18-coherent-target-n4",
+  "parameters": {
+    "caps": {
+      "brute_force_backtracking_optimization": "not used",
+      "case_table_N": 8,
+      "character_certificates_N_max": 16,
+      "character_span_subset_enumeration_N_max": 8,
+      "dense_N2_flattening_rank": "not used (structural arguments)",
+      "dense_box_contractions_m_max": 4,
+      "dense_box_r_max": 6,
+      "dense_contraction_coefficients_max": 1296,
+      "fraction_matrix_dim_max": 16,
+      "method_cap_tables_n_max": 8,
+      "note": "bounded exact computations certify finite facts only",
+      "pairing_system_entries_max": 1296,
+      "quadratic_refinement_m_max": 64,
+      "target_tables_n_max": 12,
+      "unbounded_search": "not used",
+      "x_diagonal_arithmetic_n_max": 8
+    },
+    "exact_arithmetic": "Python int and fractions.Fraction; F_2 bit labels for group elements and Walsh characters; no floats, no RNG, no clock, no third-party library and no sibling imports",
+    "field": "Q for all finite certificates; C/Q for character, Fourier and rank/dimension arguments; C for cited asymptotic statements",
+    "no_floating_point": true,
+    "no_randomness": true,
+    "no_sibling_imports": true
+  },
+  "prefix": "R18CTN4-",
+  "quotes_sha256": {
+    "cvz_abstract": "ed0ad6c28fc46c94e8f99fdc9f15d0bef2177c12e70db735905d354471b19fa6",
+    "cvz_quantum_functionals": "fce557678d207723a8040180beb3e4171b06591cf831f7301b1eb3bc555e3189",
+    "kleinberg_abstract": "6c797dbaa1ef6a5a05bbaeeb8511d735a31bab6991aea36c293dd60bde54654e",
+    "kmz_abstract": "6be9bfb63ca1d3c73508f63ad15ec76bed6c49bbfee50170ec97d632b2beea01",
+    "kmz_thm1": "70f216641b926fa19283f6deae9c2737f9d9ec223814b6d5ae2e3f35f4a85eb6",
+    "ww_abstract": "82d352e9b13e88e9311058e846d5eef89b42054affbc3d0f93abf145ee330a9e",
+    "ww_thm23": "f292a9a644c0cd5536805c5285b340a93853a945c83b5e997f1865691cc07a9a"
+  },
+  "round": 18,
+  "sources": [
+    {
+      "authors": "Matthias Christandl, Peter Vrana, Jeroen Zuiddam",
+      "id": "CVZ18",
+      "response_ids": [
+        "my10x5vvkrvjgu"
+      ],
+      "title": "Universal points in the asymptotic spectrum of tensors",
+      "urls": [
+        "https://arxiv.org/abs/1709.07851"
+      ],
+      "used": "abstract only this run (restriction/subrank/Q~ Section 1.1 definitions and Proposition 1.6 carried via committed Round-17/18 sibling text).",
+      "venue": "arXiv:1709.07851v3 (26 May 2018); J. Amer. Math. Soc. 36(1) (2023) 31-79; DOI 10.1090/jams/996"
+    },
+    {
+      "authors": "Swastik Kopparty, Guy Moshkovitz, Jeroen Zuiddam",
+      "id": "KMZ23",
+      "response_ids": [
+        "my10x5vvkrvjgu",
+        "my10x9z46gys2f"
+      ],
+      "title": "Geometric rank of tensors and subrank of matrix multiplication",
+      "urls": [
+        "https://arxiv.org/abs/2002.09472",
+        "https://arxiv.org/html/2002.09472v3"
+      ],
+      "used": "Theorem 1 (Q <= GR <= SR) fetched verbatim; rest of the paper used only as context through committed sibling text.",
+      "venue": "arXiv:2002.09472v3 (26 Apr 2023); Discrete Analysis 2023:1; DOI 10.19086/da.73322; CCC 2020 LIPIcs 169 Article 35"
+    },
+    {
+      "authors": "Avi Wigderson, Yuval Wigderson",
+      "id": "WW21",
+      "response_ids": [
+        "my10x5vvkrvjgu",
+        "my10x9z46gys2f"
+      ],
+      "title": "The uncertainty principle: variations on a theme",
+      "urls": [
+        "https://arxiv.org/abs/2006.11206",
+        "https://arxiv.org/html/2006.11206v3"
+      ],
+      "used": "Theorem 2.3 (primary uncertainty principle in k-Hadamard form) fetched verbatim; the support inequality |supp f| |supp Ff| >= N for the Walsh transform is also reproved in two lines inside Theorem CTN4-3.",
+      "venue": "arXiv:2006.11206v3 (11 Sep 2020); Bull. Amer. Math. Soc. (N.S.) 58 (2021), no. 2"
+    },
+    {
+      "authors": "Robert Kleinberg",
+      "id": "KLEINBERG16",
+      "response_ids": [
+        "my10x5vvkrvjgu"
+      ],
+      "title": "A nearly tight upper bound on tri-colored sum-free sets in characteristic 2",
+      "urls": [
+        "https://arxiv.org/abs/1605.08416"
+      ],
+      "used": "abstract only this run; the constant c = (729/16)^{1/3} and the tri-colored upper bound 6 C(2n, floor(2n/3)) are carried via committed sibling text and re-checked by exact integer arithmetic.",
+      "venue": "arXiv:1605.08416v1 (26 May 2016); DOI 10.48550/arXiv.1605.08416"
+    }
+  ],
+  "startup_web_search": {
+    "fetch_content_response_ids": [
+      "my10x5vvkrvjgu",
+      "my10x9z46gys2f"
+    ],
+    "queries": [
+      "Christandl Vrana Zuiddam universal points asymptotic spectrum tensors arXiv 1709.07851 subrank definition",
+      "subrank tensor upper bound group tensor tri-colored sum-free slice rank Tao",
+      "Donoho Stark uncertainty principle finite abelian group support Walsh transform Hadamard",
+      "Kopparty Moshkovitz Zuiddam geometric rank tensors subrank matrix multiplication arXiv 2002.09472",
+      "Kleinberg nearly tight upper bound tri-colored sum-free sets characteristic 2 arXiv 1605.08416",
+      "Wigderson Zuiddam asymptotic spectra theory applications extensions Theorem 4.22 Q~(MM_m)=m^2"
+    ],
+    "web_search_response_ids": [
+      "my10x2119iqnjw",
+      "my10x2vwwkuq34"
+    ]
+  },
+  "status_labels": {
+    "independently_reproduced": "named external/committed result with exact version/theorem and exact certificate",
+    "open": "honest open problem; no impossibility claim",
+    "proved": "exact symbolic argument here plus finite exact certificates",
+    "scoped_structured_no_go": "proved only for a declared restricted family of local maps"
+  },
+  "summary": {
+    "fourier_pairing_theorem": {
+      "field": "Q/C (character transform needs char != 2 and N != 0)",
+      "name": "Theorem CTN4-2 (Fourier pairing system, T_trivial)",
+      "statement": "Let G = F_2^m, N = |G|, omega = 1, H the Walsh matrix (H^2 = N I), B_0 = A_0 H, B_1 = A_1 H with rows beta_a, beta'_b, gamma_i = F(row_i A_2), gamma'_j = F(row_j A_3), and wtilde_ij(p) = sum_c (A_2)_{ic}(A_3)_{jc} chi_p(c) = (1/N)(gamma_i * gamma'_j)(p).  After the harmless last-leg rescaling A_3 -> diag(c_i)^{-1} A_3 that makes the contraction exactly <r>_4 (so that sum_c x_c (x) w_c = sum_j E_jj (x) E_jj), the restriction <r>_4 <= T_trivial is equivalent to the pairing system sum_p beta_a(p) beta'_b(p) wtilde_ij(p) = N delta_{ab} delta_{ai} delta_{bi} for all a,b,i,j; consequently the diagonal families {beta_a odot beta'_a} and {gamma_a * gamma'_a} are biorthogonal (both linearly independent) and span{beta_a odot beta'_b : a != b} is orthogonal to span{gamma_i * gamma'_j}, and vice versa.",
+      "status": "proved"
+    },
+    "frontier_n1_to_n8": [
+      {
+        "N": 4,
+        "N_over_2": 2,
+        "N_over_2_obstructs": true,
+        "character_row_cap": 2,
+        "crossing_rmax": 3,
+        "monomial_box_cap": 2,
+        "monomial_box_obstructs": true,
+        "n": 1,
+        "pauli_lower": 2,
+        "pauli_status": "obstructed",
+        "pauli_upper": 2,
+        "target": 4,
+        "trivial_lower": 2,
+        "trivial_status": "obstructed",
+        "trivial_upper": 3,
+        "x_diagonal_cap": 2
+      },
+      {
+        "N": 16,
+        "N_over_2": 8,
+        "N_over_2_obstructs": true,
+        "character_row_cap": 8,
+        "crossing_rmax": 11,
+        "monomial_box_cap": 6,
+        "monomial_box_obstructs": true,
+        "n": 2,
+        "pauli_lower": 6,
+        "pauli_status": "obstructed",
+        "pauli_upper": 9,
+        "target": 13,
+        "trivial_lower": 6,
+        "trivial_status": "obstructed",
+        "trivial_upper": 11,
+        "x_diagonal_cap": 8
+      },
+      {
+        "N": 64,
+        "N_over_2": 32,
+        "N_over_2_obstructs": true,
+        "character_row_cap": 32,
+        "crossing_rmax": 45,
+        "monomial_box_cap": 22,
+        "monomial_box_obstructs": true,
+        "n": 3,
+        "pauli_lower": 12,
+        "pauli_status": "obstructed",
+        "pauli_upper": 35,
+        "target": 46,
+        "trivial_lower": 16,
+        "trivial_status": "obstructed",
+        "trivial_upper": 45,
+        "x_diagonal_cap": 32
+      },
+      {
+        "N": 256,
+        "N_over_2": 128,
+        "N_over_2_obstructs": true,
+        "character_row_cap": 128,
+        "crossing_rmax": 181,
+        "monomial_box_cap": 86,
+        "monomial_box_obstructs": true,
+        "n": 4,
+        "pauli_lower": 36,
+        "pauli_status": "obstructed",
+        "pauli_upper": 135,
+        "target": 163,
+        "trivial_lower": 36,
+        "trivial_status": "open",
+        "trivial_upper": 181,
+        "x_diagonal_cap": 128
+      },
+      {
+        "N": 1024,
+        "N_over_2": 512,
+        "N_over_2_obstructs": true,
+        "character_row_cap": 512,
+        "crossing_rmax": 724,
+        "monomial_box_cap": 342,
+        "monomial_box_obstructs": true,
+        "n": 5,
+        "pauli_lower": 72,
+        "pauli_status": "obstructed",
+        "pauli_upper": 527,
+        "target": 582,
+        "trivial_lower": 96,
+        "trivial_status": "open",
+        "trivial_upper": 724,
+        "x_diagonal_cap": 512
+      },
+      {
+        "N": 4096,
+        "N_over_2": 2048,
+        "N_over_2_obstructs": true,
+        "character_row_cap": 2048,
+        "crossing_rmax": 2896,
+        "monomial_box_cap": 1366,
+        "monomial_box_obstructs": true,
+        "n": 6,
+        "pauli_lower": 216,
+        "pauli_status": "open",
+        "pauli_upper": 2079,
+        "target": 2076,
+        "trivial_lower": 256,
+        "trivial_status": "open",
+        "trivial_upper": 2896,
+        "x_diagonal_cap": 2048
+      },
+      {
+        "N": 16384,
+        "N_over_2": 8192,
+        "N_over_2_obstructs": false,
+        "character_row_cap": 8192,
+        "crossing_rmax": 11585,
+        "monomial_box_cap": 5462,
+        "monomial_box_obstructs": true,
+        "n": 7,
+        "pauli_lower": 432,
+        "pauli_status": "open",
+        "pauli_upper": 8255,
+        "target": 7415,
+        "trivial_lower": 576,
+        "trivial_status": "open",
+        "trivial_upper": 11585,
+        "x_diagonal_cap": 8192
+      },
+      {
+        "N": 65536,
+        "N_over_2": 32768,
+        "N_over_2_obstructs": false,
+        "character_row_cap": 32768,
+        "crossing_rmax": 46341,
+        "monomial_box_cap": 21846,
+        "monomial_box_obstructs": true,
+        "n": 8,
+        "pauli_lower": 1296,
+        "pauli_status": "open",
+        "pauli_upper": 32895,
+        "target": 26483,
+        "trivial_lower": 1536,
+        "trivial_status": "open",
+        "trivial_upper": 46341,
+        "x_diagonal_cap": 32768
+      }
+    ],
+    "hadamard_lemma": {
+      "field": "infinite fields (Q, C)",
+      "honest_note": [
+        "The consequence dim span{x_c} >= 2r - N (and likewise for w_c) is dominated by the committed dim span{x_c} >= r, since 2r - N <= r for r <= N; it is recorded as a negative."
+      ],
+      "name": "Lemma CTN4-5 (Hadamard / convolution subspace dimension)",
+      "proof_sketch": "For a generic w in W the support of w equals T := supp(W) (excluded sets {w : w_p = 0} are proper subspaces; the field is infinite).  The map U -> K^N, u |-> u odot w has kernel U cap C^{[N] \\ T} and image inside U odot W, so dim(U odot W) >= dim U - (N - |T|) >= dim U + dim W - N because W injects into C^T.",
+      "statement": "Let U, W be linear subspaces of K^N (coordinatewise algebra) over an infinite field.  Then dim(U odot W) >= dim U + dim W - N.  Via the Walsh transform the same inequality holds for the convolution algebra of G = F_2^m.",
+      "status": "proved (elementary)"
+    },
+    "no_go_and_open_ledger": {
+      "no_go": [
+        "No unconditional upper bound below the committed frontier is proved: Q(T_trivial^{tensor 4}) <= 181 (target 163 open), Q(T_pauli^{tensor 6}) <= 2079 (target 2076, margin 3).",
+        "Theorem CTN4-1, CTN4-2, CTN4-3 and CTN4-4 are structural; they give scoped no-gos and necessary conditions, not general bounds.",
+        "Lemma CTN4-5 is elementary and its consequence dim span{x_c} >= 2r - N is dominated by the committed dim span{x_c} >= r.",
+        "Q(T(F_2^3)) in [4,5] remains open: r = 5 is reduced to the three cases (d,d_prime) in {(6,6),(6,7),(7,6)} and not excluded.",
+        "Exact Q(T_trivial^{tensor 2}) in [6,11], Q(T_trivial^{tensor 3}) in [16,45], Q(T_pauli^{tensor 2}) in [6,9], Q(T_pauli^{tensor 3}) in [12,35] are unchanged.",
+        "No coherent lower bound above the certified boxes (6 at n=2, 16 at n=3 trivial, 4 at N=8) is constructed in this lane.",
+        "No asymptotically improving bound: every bound used has n-th root base 4 or larger; exact Q~ stays in [(729/16)^{1/3}, 4].",
+        "Theorem CTN4-3 has no Pauli analogue in this lane: the twisted group algebra M_m gives no pairwise disjoint support family."
+      ],
+      "open_ledger": [
+        "exact Q(T_trivial^{tensor 4}) (target 163 in [36,181]) and Q(T_pauli^{tensor 6}) (target 2076 in [216,2079]);",
+        "exact Q(T_trivial^{tensor 2}) in [6,11] and Q(T_trivial^{tensor 3}) in [16,45];",
+        "exact Q(T_pauli^{tensor 2}) in [6,9] and Q(T_pauli^{tensor 3}) in [12,35];",
+        "exact Q(T(F_2^3)) in [4,5] (three remaining (d,d_prime) cases);",
+        "general Q(T_omega^{tensor n}) <= N/2 conjecture;",
+        "exact Q~ in [(729/16)^{1/3}, 4] and equality/separation of the two twists;",
+        "whether the d + d_prime <= N + r inequality can be strengthened to force d,d_prime <= N/2 + O(1) at r > N/2;",
+        "any Pauli analogue of Theorem CTN4-3;",
+        "exact Q(M_64) below 2079 (needed to obstruct target 2076 by contraction)."
+      ],
+      "positive_findings": [
+        "Theorem CTN4-1 (proved, all all-nonzero phases): exact slice-space dimension inequality d + d_prime <= N + r with e_x = d - r and e_w = d_prime - r; tight at the n=1 and n=2 boxes (d = N forces d_prime = r).",
+        "Theorem CTN4-2 (proved, T_trivial): exact Fourier pairing system and biorthogonality/orthogonality structure, verified exactly on five certificates.",
+        "Theorem CTN4-3 (proved, T_trivial): input-side diagonal no-go r * ceil(N/(2N-2r+1)) <= N, giving r <= N/2 for even N; tight at N = 4 and N = 8; excludes the x-diagonal family at N = 8 with r = 5.",
+        "Theorem CTN4-4 (proved, T_trivial): two-sided character-support bound r <= |P cap P'|; tight at N = 4 and N = 8.",
+        "Q(T(F_2^3)) in [4,5] with r = 5 reduced exactly to the three (d,d_prime) cases (6,6), (6,7), (7,6).",
+        "Exact necessary condition tables for targets 163 and 2076 (d + d_prime caps, excess budgets, excluded maximal slice spaces, x-diagonal exclusion at n=4).",
+        "Exact re-certification of the frontier tables, of the n=1 and n=2 boxes (both twists), of the N=4, N=8, N=16 character certificates, of Q(M_4) = 9 and of the CALG-1 integer refinement table up to m = 64."
+      ],
+      "residual_risks": [
+        "Theorems CTN4-1 to CTN4-4 are symbolic arguments paired with exact finite certificates (N <= 16, r <= 6, r^4 <= 1296 pairing entries); independent human or formal audit is recommended.",
+        "Theorem CTN4-2/3/4 require char != 2 (Walsh character transform); characteristic 2 is outside their scope.",
+        "Theorem CTN4-3 is a basis-dependent structured family (the compressed slices x_c are diagonal in the standard basis, equivalently dim span{x_c} = r); Q is GL-invariant but this family is not.",
+        "The committed crossing bound, output-diagonal no-go, quadratic CALG-1 bound, target constant c and boxes are used as committed sibling text with provenance and are not re-proved from first principles here.",
+        "Lemma CTN4-5 needs an infinite field (generic element avoids coordinate hyperplanes); it is used only as a lemma and gives no new numerical bound.",
+        "All finite certificates are bounded exact computations over Q; no finite check is promoted to an asymptotic statement, and no unbounded search, backtracking or optimization is used.",
+        "The committed CALG-1 quadratic bound is traced in sibling text to the unrefereed AI-generated note hexagon:2612.04515v1; only its integer-refinement arithmetic is recomputed here."
+      ]
+    },
+    "open_target_conditions_n4_trivial": {
+      "N": 256,
+      "character_row_cap_N_over_2": 128,
+      "crossing_feasible": true,
+      "crossing_lhs": 52975,
+      "crossing_rmax": 181,
+      "d_equals_N_excluded": true,
+      "d_plus_d_prime_max": 419,
+      "d_range": [
+        163,
+        255
+      ],
+      "diagonal_excess_committed_CF2_1": 70,
+      "excess_sum_max": 93,
+      "monomial_box_cap": 86,
+      "n": 4,
+      "output_diagonal_cap": 128,
+      "status": "open",
+      "target": 163,
+      "x_diagonal_cap": 128,
+      "x_diagonal_cap_lt_target": true,
+      "x_diagonal_excludes_target": true
+    },
+    "open_target_conditions_n6_pauli": {
+      "N": 4096,
+      "contraction_lower": 216,
+      "contraction_window": [
+        216,
+        2079
+      ],
+      "crossing_feasible": true,
+      "crossing_lhs": 8617476,
+      "crossing_rmax": 2896,
+      "d_plus_d_prime_max": 6172,
+      "d_range": [
+        2076,
+        4095
+      ],
+      "diagonal_excess_committed_CF2_1": 56,
+      "excess_sum_max": 2020,
+      "monomial_box_cap": 1366,
+      "n": 6,
+      "output_diagonal_cap": 2048,
+      "pauli_quadratic_cap": 2079,
+      "pauli_quadratic_margin": 3,
+      "status": "open",
+      "target": 2076,
+      "x_diagonal_theorem_applicable": false
+    },
+    "open_targets": [
+      {
+        "n": 4,
+        "target": 163,
+        "twist": "trivial",
+        "window": [
+          36,
+          181
+        ]
+      },
+      {
+        "n": 5,
+        "target": 582,
+        "twist": "trivial",
+        "window": [
+          96,
+          724
+        ]
+      },
+      {
+        "n": 6,
+        "target": 2076,
+        "twist": "trivial",
+        "window": [
+          256,
+          2896
+        ]
+      },
+      {
+        "n": 6,
+        "target": 2076,
+        "twist": "pauli",
+        "window": [
+          216,
+          2079
+        ]
+      },
+      {
+        "n": 7,
+        "target": 7415,
+        "twist": "trivial",
+        "window": [
+          576,
+          11585
+        ]
+      },
+      {
+        "n": 7,
+        "target": 7415,
+        "twist": "pauli",
+        "window": [
+          432,
+          8255
+        ]
+      },
+      {
+        "n": 8,
+        "target": 26483,
+        "twist": "trivial",
+        "window": [
+          1536,
+          46341
+        ]
+      },
+      {
+        "n": 8,
+        "target": 26483,
+        "twist": "pauli",
+        "window": [
+          1296,
+          32895
+        ]
+      }
+    ],
+    "quadratic_refinement_table": [
+      {
+        "calg_even_bound": 2,
+        "integer_refinement": 2,
+        "m": 2
+      },
+      {
+        "calg_even_bound": null,
+        "integer_refinement": 6,
+        "m": 3
+      },
+      {
+        "calg_even_bound": 9,
+        "integer_refinement": 9,
+        "m": 4
+      },
+      {
+        "calg_even_bound": 35,
+        "integer_refinement": 35,
+        "m": 8
+      },
+      {
+        "calg_even_bound": 135,
+        "integer_refinement": 135,
+        "m": 16
+      },
+      {
+        "calg_even_bound": 527,
+        "integer_refinement": 527,
+        "m": 32
+      },
+      {
+        "calg_even_bound": 2079,
+        "integer_refinement": 2079,
+        "m": 64
+      }
+    ],
+    "resolved_targets": {
+      "pauli_n2": {
+        "lower": 6,
+        "n": 2,
+        "status": "obstructed",
+        "target": 13,
+        "upper": 9
+      },
+      "pauli_n3": {
+        "lower": 12,
+        "n": 3,
+        "status": "obstructed",
+        "target": 46,
+        "upper": 35
+      },
+      "trivial_n2": {
+        "lower": 6,
+        "n": 2,
+        "status": "obstructed",
+        "target": 13,
+        "upper": 11
+      },
+      "trivial_n3": {
+        "lower": 16,
+        "n": 3,
+        "status": "obstructed",
+        "target": 46,
+        "upper": 45
+      }
+    },
+    "slice_dimension_certificate_rows": [
+      {
+        "N": 4,
+        "N_plus_r": 6,
+        "certificate": "box_n1_pauli",
+        "d": 4,
+        "d_plus_d_prime": 6,
+        "d_prime": 2,
+        "dimension_inequality_holds": true,
+        "e_w_equals_d_prime_minus_r": true,
+        "e_w_offdiag": 0,
+        "e_x_equals_d_minus_r": true,
+        "e_x_offdiag": 2,
+        "master_identity_holds": true,
+        "r": 2,
+        "rank_A_all_equal_r": true,
+        "tight_d_plus_d_prime": true,
+        "w_slices_diagonal": true,
+        "x_slices_diagonal": false
+      },
+      {
+        "N": 4,
+        "N_plus_r": 6,
+        "certificate": "box_n1_trivial",
+        "d": 4,
+        "d_plus_d_prime": 6,
+        "d_prime": 2,
+        "dimension_inequality_holds": true,
+        "e_w_equals_d_prime_minus_r": true,
+        "e_w_offdiag": 0,
+        "e_x_equals_d_minus_r": true,
+        "e_x_offdiag": 2,
+        "master_identity_holds": true,
+        "r": 2,
+        "rank_A_all_equal_r": true,
+        "tight_d_plus_d_prime": true,
+        "w_slices_diagonal": true,
+        "x_slices_diagonal": false
+      },
+      {
+        "N": 16,
+        "N_plus_r": 22,
+        "certificate": "box_n2_pauli",
+        "d": 16,
+        "d_plus_d_prime": 22,
+        "d_prime": 6,
+        "dimension_inequality_holds": true,
+        "e_w_equals_d_prime_minus_r": true,
+        "e_w_offdiag": 0,
+        "e_x_equals_d_minus_r": true,
+        "e_x_offdiag": 10,
+        "master_identity_holds": true,
+        "r": 6,
+        "rank_A_all_equal_r": true,
+        "tight_d_plus_d_prime": true,
+        "w_slices_diagonal": true,
+        "x_slices_diagonal": false
+      },
+      {
+        "N": 16,
+        "N_plus_r": 22,
+        "certificate": "box_n2_trivial",
+        "d": 16,
+        "d_plus_d_prime": 22,
+        "d_prime": 6,
+        "dimension_inequality_holds": true,
+        "e_w_equals_d_prime_minus_r": true,
+        "e_w_offdiag": 0,
+        "e_x_equals_d_minus_r": true,
+        "e_x_offdiag": 10,
+        "master_identity_holds": true,
+        "r": 6,
+        "rank_A_all_equal_r": true,
+        "tight_d_plus_d_prime": true,
+        "w_slices_diagonal": true,
+        "x_slices_diagonal": false
+      },
+      {
+        "N": 16,
+        "N_plus_r": 21,
+        "certificate": "char_N16_r5",
+        "d": 5,
+        "d_plus_d_prime": 10,
+        "d_prime": 5,
+        "dimension_inequality_holds": true,
+        "e_w_equals_d_prime_minus_r": true,
+        "e_w_offdiag": 0,
+        "e_x_equals_d_minus_r": true,
+        "e_x_offdiag": 0,
+        "master_identity_holds": true,
+        "r": 5,
+        "rank_A_all_equal_r": true,
+        "tight_d_plus_d_prime": false,
+        "w_slices_diagonal": true,
+        "x_slices_diagonal": true
+      },
+      {
+        "N": 4,
+        "N_plus_r": 6,
+        "certificate": "char_N4_r2",
+        "d": 2,
+        "d_plus_d_prime": 4,
+        "d_prime": 2,
+        "dimension_inequality_holds": true,
+        "e_w_equals_d_prime_minus_r": true,
+        "e_w_offdiag": 0,
+        "e_x_equals_d_minus_r": true,
+        "e_x_offdiag": 0,
+        "master_identity_holds": true,
+        "r": 2,
+        "rank_A_all_equal_r": true,
+        "tight_d_plus_d_prime": false,
+        "w_slices_diagonal": true,
+        "x_slices_diagonal": true
+      },
+      {
+        "N": 8,
+        "N_plus_r": 12,
+        "certificate": "char_N8_r4",
+        "d": 4,
+        "d_plus_d_prime": 8,
+        "d_prime": 4,
+        "dimension_inequality_holds": true,
+        "e_w_equals_d_prime_minus_r": true,
+        "e_w_offdiag": 0,
+        "e_x_equals_d_minus_r": true,
+        "e_x_offdiag": 0,
+        "master_identity_holds": true,
+        "r": 4,
+        "rank_A_all_equal_r": true,
+        "tight_d_plus_d_prime": false,
+        "w_slices_diagonal": true,
+        "x_slices_diagonal": true
+      }
+    ],
+    "slice_dimension_theorem": {
+      "field": "any field (rank/dimension only; c_j != 0 needed for unit-tensor equivalence)",
+      "name": "Theorem CTN4-1 (slice-space dimension inequality)",
+      "proof_sketch": "master identity sum_c x_c (x) w_c = sum_j c_j E_jj (x) E_jj with c_j != 0; coefficient of E_ab in the first factor gives W(d_ab) = c_a delta_ab E_aa so X(E_off) <= ker W; the diagonal profiles d_aa and w^{ii} are independent because W(d_aa) = c_a E_aa and psi(w^{ii}) = c_i E_ii; hence ker X <= E_off and ker W <= E_off, giving e_x = d - r, e_w = d_prime - r, and d - r <= N - d_prime.",
+      "statement": "For every all-nonzero phase omega on G = F_2^m (N = |G|) and every restriction <r>_4 <= T_omega with local maps A_i of rank r: let d = dim span{x_c}, d_prime = dim span{w_c}. Then e_x := dim span{d_ab : a != b} = d - r and e_w := dim span{w^{ij} : i != j} = d_prime - r, and d + d_prime <= N + r.  If d = N then d_prime = r and every output slice w_c is diagonal (so the output-diagonal no-go gives r <= N/2 for even N); if d_prime = N then d = r and every compressed slice x_c is diagonal.",
+      "status": "proved"
+    },
+    "t_G3_r5_reduction": {
+      "interval": [
+        4,
+        5
+      ],
+      "remaining_pairs": [
+        [
+          6,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          6
+        ]
+      ],
+      "status": "open: Q(T(F_2^3)) in [4,5] with r=5 reduced to the three (d,d_prime) cases (6,6), (6,7), (7,6)"
+    },
+    "two_sided_character_rows": [
+      {
+        "N": 4,
+        "P_prime_sets": [
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ],
+        "P_sets": [
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ],
+        "certificate": "box_n1_trivial",
+        "intersection_ge_r": true,
+        "min_P_prime_size": 4,
+        "min_P_size": 4,
+        "min_intersection_over_minimal_sets": 4,
+        "r": 2,
+        "subsets_enumerated": 16,
+        "tight_intersection_equals_r": false
+      },
+      {
+        "N": 4,
+        "P_prime_sets": [
+          [
+            0,
+            1
+          ]
+        ],
+        "P_sets": [
+          [
+            0,
+            1
+          ]
+        ],
+        "certificate": "char_N4_r2",
+        "intersection_ge_r": true,
+        "min_P_prime_size": 2,
+        "min_P_size": 2,
+        "min_intersection_over_minimal_sets": 2,
+        "r": 2,
+        "subsets_enumerated": 16,
+        "tight_intersection_equals_r": true
+      },
+      {
+        "N": 8,
+        "P_prime_sets": [
+          [
+            3,
+            5,
+            6,
+            7
+          ]
+        ],
+        "P_sets": [
+          [
+            3,
+            5,
+            6,
+            7
+          ]
+        ],
+        "certificate": "char_N8_r4",
+        "intersection_ge_r": true,
+        "min_P_prime_size": 4,
+        "min_P_size": 4,
+        "min_intersection_over_minimal_sets": 4,
+        "r": 4,
+        "subsets_enumerated": 256,
+        "tight_intersection_equals_r": true
+      }
+    ],
+    "two_sided_character_theorem": {
+      "field": "Q/C (char != 2)",
+      "name": "Theorem CTN4-4 (two-sided character-support bound)",
+      "proof_sketch": "beta_a = row_a(A_0 H) is N times the P-coefficients of row a and is supported in P; beta'_b supported in P'; hence rho_ab = beta_a odot beta'_b is supported in P cap P'. The pairing system of Theorem CTN4-2 gives <rho_aa, wtilde_ii> = N and <rho_aa, wtilde_ij> = 0 unless (i,j) = (a,a), so the r vectors rho_aa are linearly independent inside C^{P cap P'}: r <= |P cap P'|.",
+      "statement": "Let G = F_2^m, N = |G|, omega = 1.  If <r>_4 <= T_trivial with rowspace(A_0) contained in span{chi_p : p in P} and rowspace(A_1) contained in span{chi_p : p in P'}, then r <= |P cap P'|.  In particular if |P| = r then P is contained in P'; if P cap P' is empty no restriction exists.",
+      "status": "proved (scoped structured bound)"
+    },
+    "x_diagonal_table_n1_to_n8": [
+      {
+        "N": 4,
+        "N_over_2": 2,
+        "contiguous": true,
+        "equals_N_over_2": true,
+        "first_excluded_lhs": 6,
+        "first_excluded_r": 3,
+        "max_r": 2,
+        "n": 1
+      },
+      {
+        "N": 16,
+        "N_over_2": 8,
+        "contiguous": true,
+        "equals_N_over_2": true,
+        "first_excluded_lhs": 18,
+        "first_excluded_r": 9,
+        "max_r": 8,
+        "n": 2
+      },
+      {
+        "N": 64,
+        "N_over_2": 32,
+        "contiguous": true,
+        "equals_N_over_2": true,
+        "first_excluded_lhs": 66,
+        "first_excluded_r": 33,
+        "max_r": 32,
+        "n": 3
+      },
+      {
+        "N": 256,
+        "N_over_2": 128,
+        "contiguous": true,
+        "equals_N_over_2": true,
+        "first_excluded_lhs": 258,
+        "first_excluded_r": 129,
+        "max_r": 128,
+        "n": 4
+      },
+      {
+        "N": 1024,
+        "N_over_2": 512,
+        "contiguous": true,
+        "equals_N_over_2": true,
+        "first_excluded_lhs": 1026,
+        "first_excluded_r": 513,
+        "max_r": 512,
+        "n": 5
+      },
+      {
+        "N": 4096,
+        "N_over_2": 2048,
+        "contiguous": true,
+        "equals_N_over_2": true,
+        "first_excluded_lhs": 4098,
+        "first_excluded_r": 2049,
+        "max_r": 2048,
+        "n": 6
+      },
+      {
+        "N": 16384,
+        "N_over_2": 8192,
+        "contiguous": true,
+        "equals_N_over_2": true,
+        "first_excluded_lhs": 16386,
+        "first_excluded_r": 8193,
+        "max_r": 8192,
+        "n": 7
+      },
+      {
+        "N": 65536,
+        "N_over_2": 32768,
+        "contiguous": true,
+        "equals_N_over_2": true,
+        "first_excluded_lhs": 65538,
+        "first_excluded_r": 32769,
+        "max_r": 32768,
+        "n": 8
+      }
+    ],
+    "x_diagonal_theorem": {
+      "field": "Q/C (Walsh transform needs char != 2)",
+      "name": "Theorem CTN4-3 (input-side diagonal no-go, T_trivial)",
+      "proof_sketch": "x_c = diag(lambda_a(c)); the master identity gives A_2 diag(lambda_a) A_3^T = c_a E_aa with c_a != 0; Sylvester gives |supp lambda_a| <= 2N - 2r + 1; F(lambda_a) = beta_a odot beta'_a with P_a := supp(beta_a odot beta'_a); x_c diagonal implies beta_a odot beta'_b = 0 for a != b, so the P_a are pairwise disjoint subsets of [N]; the Walsh support inequality (Donoho-Stark) gives |supp lambda_a| |P_a| >= N, so r * ceil(N/(2N-2r+1)) <= sum_a |P_a| <= N; for r > N/2 (N even) the denominator is < N, the ceiling is >= 2 and 2r > N, a contradiction.",
+      "statement": "Let G = F_2^m, N = |G|, omega = 1, and <r>_4 <= T_trivial a restriction whose compressed slices x_c = A_0 S_c A_1^T are all diagonal (equivalently dim span{x_c} = r).  Then r * ceil(N / (2N - 2r + 1)) <= N; in particular r <= N/2 for even N = 4^n.",
+      "status": "proved (scoped structured no-go)",
+      "tightness": "attained with r = N/2 at N = 4 and N = 8 by the character pair-class certificates (x_c diagonal)."
+    }
+  },
+  "test_command": "python3 -m pytest -q tests/test_round18_coherent_target_n4.py"
+}

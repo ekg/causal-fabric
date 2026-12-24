@@ -1,0 +1,3027 @@
+{
+  "asymptotic_chains": {
+    "all_threshold_checks_ok": true,
+    "chain_rows": [
+      {
+        "Q_tilde": [
+          4,
+          4,
+          16
+        ],
+        "R_tilde_at_omega_2": [
+          4,
+          4,
+          16
+        ],
+        "chain": "Delta_4 <~ M_2 <~ M_4",
+        "matched_profile_arity": 3,
+        "strict_classes_iff_omega_gt_2": true
+      },
+      {
+        "Q_tilde": [
+          8,
+          8,
+          8
+        ],
+        "R_tilde_at_omega_2": [
+          8,
+          8,
+          8
+        ],
+        "R_tilde_forms": [
+          "8",
+          "4+2^omega",
+          "2*2^omega"
+        ],
+        "chain": "Delta_8 <~ C^4+M_2 <~ M_2^oplus2",
+        "matched_profile_arity": 3,
+        "strict_classes_iff_omega_gt_2": true,
+        "unconditional_restrictions": "8 <= 4+phi(M_2) <= 2 phi(M_2) for all spectral points phi"
+      },
+      {
+        "Q_tilde": [
+          16,
+          16,
+          16
+        ],
+        "R_tilde_at_omega_2": [
+          16,
+          16,
+          16
+        ],
+        "R_tilde_forms": [
+          "16",
+          "4*2^omega",
+          "4^omega"
+        ],
+        "chain": "Delta_16 <~ M_2^oplus4 <~ M_4",
+        "matched_profile_arity": 3,
+        "strict_classes_iff_omega_gt_2": true,
+        "unconditional_restrictions": "16 <= 4 phi(M_2) <= phi(M_2)^2 for all spectral points phi"
+      }
+    ],
+    "difference_checks": [
+      {
+        "difference_poly_in_x_equals_2_omega": [
+          -4,
+          1
+        ],
+        "label": "R~(M_2) - R~(Delta_4)",
+        "positive_for_x_gt_4": true,
+        "value_at_x_4_omega_2": 0,
+        "zero_at_omega_2": true
+      },
+      {
+        "difference_poly_in_x_equals_2_omega": [
+          -4,
+          1
+        ],
+        "label": "R~(C^4+M_2) - R~(Delta_8)",
+        "positive_for_x_gt_4": true,
+        "value_at_x_4_omega_2": 0,
+        "zero_at_omega_2": true
+      },
+      {
+        "difference_poly_in_x_equals_2_omega": [
+          -4,
+          1
+        ],
+        "label": "R~(M_2^oplus2) - R~(C^4+M_2)",
+        "positive_for_x_gt_4": true,
+        "value_at_x_4_omega_2": 0,
+        "zero_at_omega_2": true
+      },
+      {
+        "difference_poly_in_x_equals_2_omega": [
+          -16,
+          4
+        ],
+        "label": "R~(M_2^oplus4) - R~(Delta_16)",
+        "positive_for_x_gt_4": true,
+        "value_at_x_4_omega_2": 0,
+        "zero_at_omega_2": true
+      },
+      {
+        "difference_poly_in_x_equals_2_omega": [
+          0,
+          -4,
+          1
+        ],
+        "label": "R~(M_4) - R~(M_2^oplus4)",
+        "positive_for_x_gt_4": true,
+        "value_at_x_4_omega_2": 0,
+        "zero_at_omega_2": true
+      },
+      {
+        "difference_poly_in_x_equals_2_omega": [
+          -4,
+          1
+        ],
+        "label": "R~(A_{S3}) - R~(Delta_6)",
+        "positive_for_x_gt_4": true,
+        "value_at_x_4_omega_2": 0,
+        "zero_at_omega_2": true
+      }
+    ]
+  },
+  "asymptotic_geometric_rank": {
+    "M2_sequence": [
+      {
+        "3_times_4_pow_k": 12,
+        "k": 1,
+        "value": 3,
+        "value_times_4": 12
+      },
+      {
+        "3_times_4_pow_k": 48,
+        "k": 2,
+        "value": 12,
+        "value_times_4": 48
+      },
+      {
+        "3_times_4_pow_k": 192,
+        "k": 3,
+        "value": 48,
+        "value_times_4": 192
+      },
+      {
+        "3_times_4_pow_k": 768,
+        "k": 4,
+        "value": 192,
+        "value_times_4": 768
+      }
+    ],
+    "limit_M2": 4,
+    "limit_group_algebra": "|G| = Q~(A_{G,alpha})",
+    "statement_status": "proved symbolically via the ceiling sandwich; finite rows k<=4 are certificates only"
+  },
+  "checks": [
+    {
+      "detail": "all 11 group/cocycle records: group and cocycle axioms, explicit projective representation homomorphisms, block span rank = order, centre dimension = number of blocks",
+      "name": "records_wedderburn_certificates",
+      "ok": true
+    },
+    {
+      "detail": "exact integer check ceil(3n^2/4)<n^2 for n>=2 and =1 for n=1 on all records",
+      "name": "gr_strict_below_qtilde_iff_noncommutative",
+      "ok": true
+    },
+    {
+      "detail": "A_{G,a} tensor A_{H,b} = A_{GxH,axb} and T4 product identity verified coefficient-wise for V4 x V4 pairs",
+      "name": "group_tensor_product_identities",
+      "ok": true
+    },
+    {
+      "detail": "T_{G,alpha}: support d^2 and crossing-cut rank d^2 => R=Rbar=R~=d^2 exact on all declared small records",
+      "name": "t4_group_tensor_rank_squeeze",
+      "ok": true
+    },
+    {
+      "detail": "exact GR(A^{tensor k}) = sum over product-block multiset of ceil(3 n^2/4); checked (3/4)d^k <= value <= (3/4)d^k + t^k for k=1..3",
+      "name": "gr_group_power_ceiling_sandwich",
+      "ok": true
+    },
+    {
+      "detail": "GR(M_2^{tensor k}) = 3*4^(k-1) for k=1..5; kth root tends to 4=Q~(M_2)",
+      "name": "gr_M2_geometric_sequence",
+      "ok": true
+    },
+    {
+      "detail": "A_{F2^4,k1}^{tensor k} (4^k blocks 2^k) and A_{F2^4,k2}^{tensor k}=M_{4^k} have identical GR=Qbar at k=1,2,3 and symbolically for all k",
+      "name": "gr_border_blind_order16_pair_all_powers",
+      "ok": true
+    },
+    {
+      "detail": "GR(M_2^{tensor k}) = (3/4)*4^k exactly for k=1..4; kth root equals 4*(3/4)^(1/k) -> 4 = Q~(M_2)",
+      "name": "asymptotic_geometric_rank_M2_exact_rate",
+      "ok": true
+    },
+    {
+      "detail": "all 64 formats in [1..4]^3: exact GR=Qbar via KMZ Theorem 3 (including e+h<l branch)",
+      "name": "rectangular_kmz_table_all_64",
+      "ok": true
+    },
+    {
+      "detail": "37 min-dim-1 formats: Qbar=GR=min of the two non-unit matrix dims when exactly one entry is 1, and 1 when at least two entries are 1",
+      "name": "min_dim_one_q_equals_qbar",
+      "ok": true
+    },
+    {
+      "detail": "ceil(3m^2/4) equals sorted KMZ formula for m=1..6",
+      "name": "squares_kmz_ceil_formula",
+      "ok": true
+    },
+    {
+      "detail": "selected cited single-copy Q values satisfy Q<=Qbar=GR; strict examples M_2:2<3, M_3:6<7, M_4:9<12 and equality (2,2,4):4=4",
+      "name": "cited_single_copy_vs_qbar_ledger",
+      "ok": true
+    },
+    {
+      "detail": "all power-of-two chain endpoint differences are p(x)=c(x-4) with c>0 (x=2^omega): zero at omega=2, positive iff omega>2",
+      "name": "asymptotic_chain_thresholds_exact",
+      "ok": true
+    },
+    {
+      "detail": "1-dimensional padding party has exact flattening rank 1 on both M_2-padded and Delta_4-padded; Q(T_pad)=Q~(T_pad)=1 by the gauge spectral point, while R~(T_pad)=R~(T)",
+      "name": "padding_correction_gauge_rank_one",
+      "ok": true
+    },
+    {
+      "detail": "all 11 certified group-algebra tensors have profile [d,d,d] flat and balanced (matches Delta_d)",
+      "name": "group_algebra_flat_profiles_balanced",
+      "ok": true
+    },
+    {
+      "detail": "M_2 and M_3 have flat profile [n^2,n^2,n^2] matching Delta_{n^2}",
+      "name": "matrix_mult_flat_profiles",
+      "ok": true
+    },
+    {
+      "detail": "no matched complete-bipartite-spectrum pair in the declared catalog has certified disjoint [Q~,R~] intervals",
+      "name": "matched_pair_ledger_no_disjoint_interval",
+      "ok": true
+    },
+    {
+      "detail": "omega <= 2371552/1000000 = 74111/31250; exact integer checks give 4<=2^omega<6<7 and 16<=4^omega<32<49 and 9<=3^omega<14",
+      "name": "omega_exact_integer_brackets",
+      "ok": true
+    },
+    {
+      "detail": "primary versions, URLs, DOIs/arXiv ids, theorem labels and web_search/fetch_content response ids recorded with caveats",
+      "name": "sources_versions_recorded",
+      "ok": true
+    }
+  ],
+  "command": "python3 -m experiments.round18_mm_asymptotic2.run_all",
+  "geometric_border_rank": {
+    "M_n_gr_power_sequence": {
+      "M_2": [
+        {
+          "GR_M_n_power": 3,
+          "k": 1
+        },
+        {
+          "GR_M_n_power": 12,
+          "k": 2
+        },
+        {
+          "GR_M_n_power": 48,
+          "k": 3
+        },
+        {
+          "GR_M_n_power": 192,
+          "k": 4
+        }
+      ],
+      "M_3": [
+        {
+          "GR_M_n_power": 7,
+          "k": 1
+        },
+        {
+          "GR_M_n_power": 61,
+          "k": 2
+        },
+        {
+          "GR_M_n_power": 547,
+          "k": 3
+        },
+        {
+          "GR_M_n_power": 4921,
+          "k": 4
+        }
+      ],
+      "M_4": [
+        {
+          "GR_M_n_power": 12,
+          "k": 1
+        },
+        {
+          "GR_M_n_power": 192,
+          "k": 2
+        },
+        {
+          "GR_M_n_power": 3072,
+          "k": 3
+        },
+        {
+          "GR_M_n_power": 49152,
+          "k": 4
+        }
+      ]
+    },
+    "all_power_sandwiches_ok": true,
+    "geometric_border_rank_table": [
+      {
+        "GR_C": 4,
+        "Q_tilde": 4,
+        "Qbar_C": 4,
+        "blocks": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "name": "V4_trivial",
+        "order": 4,
+        "strict_gap": false
+      },
+      {
+        "GR_C": 3,
+        "Q_tilde": 4,
+        "Qbar_C": 3,
+        "blocks": [
+          2
+        ],
+        "name": "V4_pauli",
+        "order": 4,
+        "strict_gap": true
+      },
+      {
+        "GR_C": 8,
+        "Q_tilde": 8,
+        "Qbar_C": 8,
+        "blocks": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "name": "Z2_3_trivial",
+        "order": 8,
+        "strict_gap": false
+      },
+      {
+        "GR_C": 6,
+        "Q_tilde": 8,
+        "Qbar_C": 6,
+        "blocks": [
+          2,
+          2
+        ],
+        "name": "Z2_3_pauli",
+        "order": 8,
+        "strict_gap": true
+      },
+      {
+        "GR_C": 16,
+        "Q_tilde": 16,
+        "Qbar_C": 16,
+        "blocks": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "name": "F2_4_trivial",
+        "order": 16,
+        "strict_gap": false
+      },
+      {
+        "GR_C": 12,
+        "Q_tilde": 16,
+        "Qbar_C": 12,
+        "blocks": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "name": "F2_4_k1",
+        "order": 16,
+        "strict_gap": true
+      },
+      {
+        "GR_C": 12,
+        "Q_tilde": 16,
+        "Qbar_C": 12,
+        "blocks": [
+          4
+        ],
+        "name": "F2_4_k2",
+        "order": 16,
+        "strict_gap": true
+      },
+      {
+        "GR_C": 5,
+        "Q_tilde": 6,
+        "Qbar_C": 5,
+        "blocks": [
+          1,
+          1,
+          2
+        ],
+        "name": "s3_trivial",
+        "order": 6,
+        "strict_gap": true
+      },
+      {
+        "GR_C": 7,
+        "Q_tilde": 8,
+        "Qbar_C": 7,
+        "blocks": [
+          1,
+          1,
+          1,
+          1,
+          2
+        ],
+        "name": "d4_trivial",
+        "order": 8,
+        "strict_gap": true
+      },
+      {
+        "GR_C": 7,
+        "Q_tilde": 8,
+        "Qbar_C": 7,
+        "blocks": [
+          1,
+          1,
+          1,
+          1,
+          2
+        ],
+        "name": "q8_trivial",
+        "order": 8,
+        "strict_gap": true
+      },
+      {
+        "GR_C": 10,
+        "Q_tilde": 12,
+        "Qbar_C": 10,
+        "blocks": [
+          1,
+          1,
+          1,
+          3
+        ],
+        "name": "a4_trivial",
+        "order": 12,
+        "strict_gap": true
+      }
+    ],
+    "gr_blind_all_checked_equal": true,
+    "gr_blind_order16_rows": [
+      {
+        "equal": true,
+        "gr_k1_power": 12,
+        "gr_k2_power": 12,
+        "k": 1
+      },
+      {
+        "equal": true,
+        "gr_k1_power": 192,
+        "gr_k2_power": 192,
+        "k": 2
+      },
+      {
+        "equal": true,
+        "gr_k1_power": 3072,
+        "gr_k2_power": 3072,
+        "k": 3
+      }
+    ],
+    "group_power_sandwiches": {
+      "F2_4_k1": [
+        {
+          "GR_power": 12,
+          "k": 1,
+          "lower_3_4_d_pow_k": "12",
+          "sandwich_ok": true,
+          "upper_3_4_d_pow_k_plus_t_pow_k": "16"
+        },
+        {
+          "GR_power": 192,
+          "k": 2,
+          "lower_3_4_d_pow_k": "192",
+          "sandwich_ok": true,
+          "upper_3_4_d_pow_k_plus_t_pow_k": "208"
+        },
+        {
+          "GR_power": 3072,
+          "k": 3,
+          "lower_3_4_d_pow_k": "3072",
+          "sandwich_ok": true,
+          "upper_3_4_d_pow_k_plus_t_pow_k": "3136"
+        }
+      ],
+      "F2_4_k2": [
+        {
+          "GR_power": 12,
+          "k": 1,
+          "lower_3_4_d_pow_k": "12",
+          "sandwich_ok": true,
+          "upper_3_4_d_pow_k_plus_t_pow_k": "13"
+        },
+        {
+          "GR_power": 192,
+          "k": 2,
+          "lower_3_4_d_pow_k": "192",
+          "sandwich_ok": true,
+          "upper_3_4_d_pow_k_plus_t_pow_k": "193"
+        },
+        {
+          "GR_power": 3072,
+          "k": 3,
+          "lower_3_4_d_pow_k": "3072",
+          "sandwich_ok": true,
+          "upper_3_4_d_pow_k_plus_t_pow_k": "3073"
+        }
+      ],
+      "F2_4_trivial": [
+        {
+          "GR_power": 16,
+          "k": 1,
+          "lower_3_4_d_pow_k": "12",
+          "sandwich_ok": true,
+          "upper_3_4_d_pow_k_plus_t_pow_k": "28"
+        },
+        {
+          "GR_power": 256,
+          "k": 2,
+          "lower_3_4_d_pow_k": "192",
+          "sandwich_ok": true,
+          "upper_3_4_d_pow_k_plus_t_pow_k": "448"
+        },
+        {
+          "GR_power": 4096,
+          "k": 3,
+          "lower_3_4_d_pow_k": "3072",
+          "sandwich_ok": true,
+          "upper_3_4_d_pow_k_plus_t_pow_k": "7168"
+        }
+      ],
+      "V4_pauli": [
+        {
+          "GR_power": 3,
+          "k": 1,
+          "lower_3_4_d_pow_k": "3",
+          "sandwich_ok": true,
+          "upper_3_4_d_pow_k_plus_t_pow_k": "4"
+        },
+        {
+          "GR_power": 12,
+          "k": 2,
+          "lower_3_4_d_pow_k": "12",
+          "sandwich_ok": true,
+          "upper_3_4_d_pow_k_plus_t_pow_k": "13"
+        },
+        {
+          "GR_power": 48,
+          "k": 3,
+          "lower_3_4_d_pow_k": "48",
+          "sandwich_ok": true,
+          "upper_3_4_d_pow_k_plus_t_pow_k": "49"
+        }
+      ],
+      "V4_trivial": [
+        {
+          "GR_power": 4,
+          "k": 1,
+          "lower_3_4_d_pow_k": "3",
+          "sandwich_ok": true,
+          "upper_3_4_d_pow_k_plus_t_pow_k": "7"
+        },
+        {
+          "GR_power": 16,
+          "k": 2,
+          "lower_3_4_d_pow_k": "12",
+          "sandwich_ok": true,
+          "upper_3_4_d_pow_k_plus_t_pow_k": "28"
+        },
+        {
+          "GR_power": 64,
+          "k": 3,
+          "lower_3_4_d_pow_k": "48",
+          "sandwich_ok": true,
+          "upper_3_4_d_pow_k_plus_t_pow_k": "112"
+        }
+      ],
+      "Z2_3_pauli": [
+        {
+          "GR_power": 6,
+          "k": 1,
+          "lower_3_4_d_pow_k": "6",
+          "sandwich_ok": true,
+          "upper_3_4_d_pow_k_plus_t_pow_k": "8"
+        },
+        {
+          "GR_power": 48,
+          "k": 2,
+          "lower_3_4_d_pow_k": "48",
+          "sandwich_ok": true,
+          "upper_3_4_d_pow_k_plus_t_pow_k": "52"
+        },
+        {
+          "GR_power": 384,
+          "k": 3,
+          "lower_3_4_d_pow_k": "384",
+          "sandwich_ok": true,
+          "upper_3_4_d_pow_k_plus_t_pow_k": "392"
+        }
+      ],
+      "Z2_3_trivial": [
+        {
+          "GR_power": 8,
+          "k": 1,
+          "lower_3_4_d_pow_k": "6",
+          "sandwich_ok": true,
+          "upper_3_4_d_pow_k_plus_t_pow_k": "14"
+        },
+        {
+          "GR_power": 64,
+          "k": 2,
+          "lower_3_4_d_pow_k": "48",
+          "sandwich_ok": true,
+          "upper_3_4_d_pow_k_plus_t_pow_k": "112"
+        },
+        {
+          "GR_power": 512,
+          "k": 3,
+          "lower_3_4_d_pow_k": "384",
+          "sandwich_ok": true,
+          "upper_3_4_d_pow_k_plus_t_pow_k": "896"
+        }
+      ],
+      "a4_trivial": [
+        {
+          "GR_power": 10,
+          "k": 1,
+          "lower_3_4_d_pow_k": "9",
+          "sandwich_ok": true,
+          "upper_3_4_d_pow_k_plus_t_pow_k": "13"
+        },
+        {
+          "GR_power": 112,
+          "k": 2,
+          "lower_3_4_d_pow_k": "108",
+          "sandwich_ok": true,
+          "upper_3_4_d_pow_k_plus_t_pow_k": "124"
+        },
+        {
+          "GR_power": 1312,
+          "k": 3,
+          "lower_3_4_d_pow_k": "1296",
+          "sandwich_ok": true,
+          "upper_3_4_d_pow_k_plus_t_pow_k": "1360"
+        }
+      ],
+      "d4_trivial": [
+        {
+          "GR_power": 7,
+          "k": 1,
+          "lower_3_4_d_pow_k": "6",
+          "sandwich_ok": true,
+          "upper_3_4_d_pow_k_plus_t_pow_k": "11"
+        },
+        {
+          "GR_power": 52,
+          "k": 2,
+          "lower_3_4_d_pow_k": "48",
+          "sandwich_ok": true,
+          "upper_3_4_d_pow_k_plus_t_pow_k": "73"
+        },
+        {
+          "GR_power": 400,
+          "k": 3,
+          "lower_3_4_d_pow_k": "384",
+          "sandwich_ok": true,
+          "upper_3_4_d_pow_k_plus_t_pow_k": "509"
+        }
+      ],
+      "q8_trivial": [
+        {
+          "GR_power": 7,
+          "k": 1,
+          "lower_3_4_d_pow_k": "6",
+          "sandwich_ok": true,
+          "upper_3_4_d_pow_k_plus_t_pow_k": "11"
+        },
+        {
+          "GR_power": 52,
+          "k": 2,
+          "lower_3_4_d_pow_k": "48",
+          "sandwich_ok": true,
+          "upper_3_4_d_pow_k_plus_t_pow_k": "73"
+        },
+        {
+          "GR_power": 400,
+          "k": 3,
+          "lower_3_4_d_pow_k": "384",
+          "sandwich_ok": true,
+          "upper_3_4_d_pow_k_plus_t_pow_k": "509"
+        }
+      ],
+      "s3_trivial": [
+        {
+          "GR_power": 5,
+          "k": 1,
+          "lower_3_4_d_pow_k": "9/2",
+          "sandwich_ok": true,
+          "upper_3_4_d_pow_k_plus_t_pow_k": "15/2"
+        },
+        {
+          "GR_power": 28,
+          "k": 2,
+          "lower_3_4_d_pow_k": "27",
+          "sandwich_ok": true,
+          "upper_3_4_d_pow_k_plus_t_pow_k": "36"
+        },
+        {
+          "GR_power": 164,
+          "k": 3,
+          "lower_3_4_d_pow_k": "162",
+          "sandwich_ok": true,
+          "upper_3_4_d_pow_k_plus_t_pow_k": "189"
+        }
+      ]
+    }
+  },
+  "lane": "round18_mm_asymptotic2",
+  "matched_pair_ledger": {
+    "conditional_equivalences": {
+      "A_vs_Delta": "For A_{G,alpha} with some Wedderburn block n_i>=2, existence of a universal spectral point phi with phi(A) != d = phi(Delta_d) is equivalent to omega > 2: all phi satisfy phi(A)>=Q~(A)=d, and max_phi phi(A)=R~(A)=sum n_i^omega > d iff 2^omega > 4 iff omega > 2.",
+      "evidence": "exact polynomial comparisons and cited spectral duality (CVZ Proposition 1.6; WZ25 Theorem 4.22, Lemma 4.14, Theorem 4.13).",
+      "no_omega_proof": "No proof of omega>2 is given or claimed.",
+      "omega_bracket_used": "omega <= 2371552/1000000 = 74111/31250 < 12/5 and < 5/2; exact integer certificates give 4 <= 2^omega < 7 and 16 <= 4^omega < 32 < 49.",
+      "order16_chain": "Strict asymptotic classes in Delta_16 <~ M_2^oplus4 <~ M_4 are equivalent to 16 < 4*2^omega < 4^omega, both inequalities equivalent to omega>2.",
+      "order8_chain": "Strict asymptotic classes in Delta_8 <~ C^4+M_2 <~ M_2^2 are equivalent to R~ being strictly increasing, i.e. 0 < 2^omega-4, equivalent to omega>2."
+    },
+    "ledger": [
+      {
+        "Q_tilde": [
+          "4",
+          "4"
+        ],
+        "R_tilde": [
+          "4",
+          "2^omega"
+        ],
+        "arity": 3,
+        "certified_disjoint_interval": false,
+        "matched_complete_bipartite_spectrum": true,
+        "pair": "Delta_4 / M_2",
+        "separator_condition": "omega > 2"
+      },
+      {
+        "Q_tilde": [
+          "n^2",
+          "n^2"
+        ],
+        "R_tilde": [
+          "n^2",
+          "n^omega"
+        ],
+        "arity": 3,
+        "certified_disjoint_interval": false,
+        "matched_complete_bipartite_spectrum": true,
+        "pair": "Delta_{n^2} / M_n (n=3,4,5)",
+        "separator_condition": "omega > 2 (using R~(M_n)=n^omega from WZ25 Lemma 4.14 + Strassen duality)"
+      },
+      {
+        "Q_tilde": [
+          "d",
+          "d"
+        ],
+        "R_tilde": [
+          "d",
+          "sum_i n_i^omega"
+        ],
+        "arity": 3,
+        "certified_disjoint_interval": false,
+        "matched_complete_bipartite_spectrum": true,
+        "pair": "Delta_d / A_{G,alpha} (certified records d=4,6,8,12,16)",
+        "separator_condition": "omega > 2 if some n_i >= 2; no separation if all n_i = 1 (GL-equivalent)"
+      },
+      {
+        "Q_tilde": [
+          "8",
+          "8",
+          "8"
+        ],
+        "R_tilde": [
+          "8",
+          "4+2^omega",
+          "2*2^omega"
+        ],
+        "arity": 3,
+        "certified_disjoint_interval": false,
+        "matched_complete_bipartite_spectrum": true,
+        "pair": "Delta_8 / C^4+M_2 / M_2^oplus2 (matched triple)",
+        "separator_condition": "strict three classes iff omega > 2"
+      },
+      {
+        "Q_tilde": [
+          "16",
+          "16",
+          "16"
+        ],
+        "R_tilde": [
+          "16",
+          "4*2^omega",
+          "4^omega"
+        ],
+        "arity": 3,
+        "certified_disjoint_interval": false,
+        "matched_complete_bipartite_spectrum": true,
+        "pair": "Delta_16 / M_2^oplus4 / M_4 (matched triple)",
+        "separator_condition": "strict three classes iff omega > 2; unconditional chain Delta_16 <~ M_2^4 <~ M_4"
+      },
+      {
+        "Q_tilde": [
+          "[3,4]",
+          "[3,4]"
+        ],
+        "R_tilde": [
+          "16",
+          "16"
+        ],
+        "arity": 4,
+        "certified_disjoint_interval": false,
+        "matched_complete_bipartite_spectrum": true,
+        "pair": "OA_plus / OA_minus",
+        "separator_condition": "open; no omega implication claimed"
+      },
+      {
+        "Q_tilde": [
+          "[sqrt(5),4]",
+          "[sqrt(5),4]"
+        ],
+        "R_tilde": [
+          "16",
+          "16"
+        ],
+        "arity": 4,
+        "certified_disjoint_interval": false,
+        "matched_complete_bipartite_spectrum": true,
+        "pair": "T_trivial / T_pauli",
+        "separator_condition": "open; no omega implication claimed"
+      },
+      {
+        "Q_tilde": [
+          "4 exact"
+        ],
+        "R_tilde": [
+          "16 exact"
+        ],
+        "arity": 4,
+        "certified_disjoint_interval": false,
+        "matched_complete_bipartite_spectrum": false,
+        "pair": "K_4 single tensor",
+        "separator_condition": "not a pair"
+      }
+    ],
+    "no_certified_disjoint_interval": true,
+    "profile_check": {
+      "F2_4_k1": {
+        "balanced": true,
+        "expected_flat_profile": [
+          [
+            1,
+            16
+          ],
+          [
+            3,
+            16
+          ],
+          [
+            5,
+            16
+          ]
+        ],
+        "flat_all": true,
+        "order": 16,
+        "profile": [
+          [
+            1,
+            16
+          ],
+          [
+            3,
+            16
+          ],
+          [
+            5,
+            16
+          ]
+        ],
+        "support": 256
+      },
+      "F2_4_k2": {
+        "balanced": true,
+        "expected_flat_profile": [
+          [
+            1,
+            16
+          ],
+          [
+            3,
+            16
+          ],
+          [
+            5,
+            16
+          ]
+        ],
+        "flat_all": true,
+        "order": 16,
+        "profile": [
+          [
+            1,
+            16
+          ],
+          [
+            3,
+            16
+          ],
+          [
+            5,
+            16
+          ]
+        ],
+        "support": 256
+      },
+      "F2_4_trivial": {
+        "balanced": true,
+        "expected_flat_profile": [
+          [
+            1,
+            16
+          ],
+          [
+            3,
+            16
+          ],
+          [
+            5,
+            16
+          ]
+        ],
+        "flat_all": true,
+        "order": 16,
+        "profile": [
+          [
+            1,
+            16
+          ],
+          [
+            3,
+            16
+          ],
+          [
+            5,
+            16
+          ]
+        ],
+        "support": 256
+      },
+      "V4_pauli": {
+        "balanced": true,
+        "expected_flat_profile": [
+          [
+            1,
+            4
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            5,
+            4
+          ]
+        ],
+        "flat_all": true,
+        "order": 4,
+        "profile": [
+          [
+            1,
+            4
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            5,
+            4
+          ]
+        ],
+        "support": 16
+      },
+      "V4_trivial": {
+        "balanced": true,
+        "expected_flat_profile": [
+          [
+            1,
+            4
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            5,
+            4
+          ]
+        ],
+        "flat_all": true,
+        "order": 4,
+        "profile": [
+          [
+            1,
+            4
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            5,
+            4
+          ]
+        ],
+        "support": 16
+      },
+      "Z2_3_pauli": {
+        "balanced": true,
+        "expected_flat_profile": [
+          [
+            1,
+            8
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            5,
+            8
+          ]
+        ],
+        "flat_all": true,
+        "order": 8,
+        "profile": [
+          [
+            1,
+            8
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            5,
+            8
+          ]
+        ],
+        "support": 64
+      },
+      "Z2_3_trivial": {
+        "balanced": true,
+        "expected_flat_profile": [
+          [
+            1,
+            8
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            5,
+            8
+          ]
+        ],
+        "flat_all": true,
+        "order": 8,
+        "profile": [
+          [
+            1,
+            8
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            5,
+            8
+          ]
+        ],
+        "support": 64
+      },
+      "a4_trivial": {
+        "balanced": true,
+        "expected_flat_profile": [
+          [
+            1,
+            12
+          ],
+          [
+            3,
+            12
+          ],
+          [
+            5,
+            12
+          ]
+        ],
+        "flat_all": true,
+        "order": 12,
+        "profile": [
+          [
+            1,
+            12
+          ],
+          [
+            3,
+            12
+          ],
+          [
+            5,
+            12
+          ]
+        ],
+        "support": 144
+      },
+      "d4_trivial": {
+        "balanced": true,
+        "expected_flat_profile": [
+          [
+            1,
+            8
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            5,
+            8
+          ]
+        ],
+        "flat_all": true,
+        "order": 8,
+        "profile": [
+          [
+            1,
+            8
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            5,
+            8
+          ]
+        ],
+        "support": 64
+      },
+      "q8_trivial": {
+        "balanced": true,
+        "expected_flat_profile": [
+          [
+            1,
+            8
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            5,
+            8
+          ]
+        ],
+        "flat_all": true,
+        "order": 8,
+        "profile": [
+          [
+            1,
+            8
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            5,
+            8
+          ]
+        ],
+        "support": 64
+      },
+      "s3_trivial": {
+        "balanced": true,
+        "expected_flat_profile": [
+          [
+            1,
+            6
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            5,
+            6
+          ]
+        ],
+        "flat_all": true,
+        "order": 6,
+        "profile": [
+          [
+            1,
+            6
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            5,
+            6
+          ]
+        ],
+        "support": 36
+      }
+    }
+  },
+  "omega_arithmetic": {
+    "arithmetic": {
+      "2_pow_12_lt_7_pow_5": true,
+      "2_pow_5_lt_49": true,
+      "2_pow_5_lt_6_pow_2": true,
+      "3_pow_12_lt_14_pow_5": true,
+      "omega_upper": "74111/31250",
+      "omega_upper_lt_12_over_5": true,
+      "omega_upper_lt_5_over_2": true,
+      "omega_upper_reduced": "74111/31250"
+    },
+    "brackets": {
+      "2^omega": "4 <= 2^omega < 6 (also <7)",
+      "3^omega": "9 <= 3^omega < 14",
+      "4^omega": "16 <= 4^omega < 32 < 49"
+    },
+    "note": "upper bound cited from VVWXZ24 arXiv:2307.07970v2; used only to bracket, never as a proof of omega>2"
+  },
+  "open_ledger": {
+    "honest_negatives": [
+      "No proof of omega>2; no unconditional universal spectral separator for any matched complete-bipartite-spectrum pair.",
+      "Exact Q~ of the 4-party algebra/cocycle tensors T_{G,alpha} remains open; padding path collapses Q~ to 1 and gives no lower bound beyond 1.",
+      "Exact Q~ of OA_plus/OA_minus in [3,4] and T_trivial/T_pauli in [sqrt(5),4] remains open; R~=16 on all four is cited from committed sibling text.",
+      "Exact single-copy rank R(M_3) and R(M_4) remain open; our own windows use the naive n^3 upper bound (23/48 are cited sibling upper bounds only).",
+      "KMZ border-subrank and geometric-rank values are over C; over Q only Q <= Qbar_Q <= GR_C.",
+      "The padding correction to round18_mm_connection Theorem 8 is a read-only discrepancy; no sibling file was edited.",
+      "Finite exact certificates cover only the declared records; symbolic statements rely on standard Wedderburn/spectral theorems cited."
+    ],
+    "open_problems": [
+      "omega=2 or omega>2?",
+      "Exact Q~(T_{G,alpha}) for 4-party group-basis tensors; whether it equals |G| or can be smaller.",
+      "Exact single-copy ranks R(M_3), R(M_4); exact Qbar over Q.",
+      "Asymptotic separation for matched 4-party pairs OA and twisted T.",
+      "Whether any matched complete-bipartite-spectrum pair has provably disjoint [Q~,R~] intervals."
+    ],
+    "residual_risks": [
+      "KMZ Theorem 3 and GR additivity are cited from the fetched PDF, not reproved; the direct-sum additivity of GR is quoted from KMZ p.8.",
+      "Superadditivity of border subrank under direct sum is used to squeeze Qbar(A) from below against GR(A); the argument is elementary but written here, not delegated to a published theorem.",
+      "Alder-Strassen 1981 full text was not fetched (403); bound is used for exact rank records.",
+      "The order-16 geometric-rank blindness is over C via KMZ; over Q only one-sided bounds are available.",
+      "Bounded exact computations certify finite records and finite powers only; asymptotic limits are symbolic ceiling/sandwich arguments.",
+      "The padding discrepancy concerns arity-k spectral point definitions used in the committed lanes; under a different global tensor-network definition the sibling statement could be read differently, and no edit is made."
+    ]
+  },
+  "owner": "round18-mm-asymptotic2",
+  "padding_correction": {
+    "corrected_Q_tilde_padded_Delta4": 1,
+    "corrected_Q_tilde_padded_M2": 1,
+    "corrected_R_tilde_padded_Delta4": 4,
+    "corrected_R_tilde_padded_M2": "2^omega",
+    "correction": {
+      "corrected_endpoints": {
+        "Delta_Delta4_padded": [
+          "1",
+          "4"
+        ],
+        "Delta_M2_padded": [
+          "1",
+          "2^omega"
+        ]
+      },
+      "equivalence_survives": "The separation iff omega>2 conclusion DOES survive. Forward: if omega>2 then R~(M_2_padded)=2^omega > 4=R~(Delta_4_padded), so a spectral point attaining the maximum separates. Converse: if omega=2 then every 3-party spectral point takes value 4 on M_2 and Delta_4, so M_2 and Delta_4 are asymptotically equivalent; padding commutes with tensor powers and restriction monotonicity gives phi(M_2_padded)= phi(Delta_4_padded) for every 4-party spectral point, so no separator exists. Only the interval endpoint values [4,2^omega]/[4,4] are corrected to [1,2^omega]/[1,4].",
+      "reason": "The arity-4 tensor with one 1-dimensional party has gauge point value 1 on that party (CVZ Example 1.4); since Q~=min_phi phi <= 1 and tensors are nonzero, Q~=1. Tensor rank and border rank are invariant under padding by a 1-dimensional party, so R~ is unchanged.",
+      "sibling_claim": "Theorem 8 padded endpoints Delta(M_2 tensor <1>)=[4,2^omega], Delta(Delta_4 tensor <1>)=[4,4]; 'every spectral point satisfies phi(T tensor <1>)=phi(T)'",
+      "sibling_lane": "experiments/round18_mm_connection (read only as text; not edited)"
+    },
+    "padding_report": {
+      "padded_Delta4_dims": [
+        4,
+        4,
+        4,
+        1
+      ],
+      "padded_Delta4_padding_party_rank": 1,
+      "padded_Delta4_profile_ranks": [
+        4,
+        4,
+        4,
+        1,
+        4,
+        4,
+        4
+      ],
+      "padded_M2_dims": [
+        4,
+        4,
+        4,
+        1
+      ],
+      "padded_M2_padding_party_rank": 1,
+      "padded_M2_profile_masks": [
+        [
+          1,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          9,
+          4
+        ],
+        [
+          11,
+          4
+        ],
+        [
+          13,
+          4
+        ]
+      ],
+      "padded_M2_profile_ranks": [
+        4,
+        4,
+        4,
+        1,
+        4,
+        4,
+        4
+      ],
+      "small_padding_rank_check": {
+        "rank_D2": 2,
+        "rank_D2_padded": 2,
+        "terms_D2": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1
+          ]
+        ],
+        "terms_D2_padded": [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            0
+          ]
+        ]
+      }
+    }
+  },
+  "parameters": {
+    "caps": {
+      "declared_group_cocycle_records": 11,
+      "group_orders_max": 16,
+      "max_exact_matrix_side_gram": 16,
+      "max_flattening_matrix_entries": 4096,
+      "no_enumeration_over_120s": true,
+      "note": "bounded exact computations certify finite identities, profiles and powers k<=4 only; every asymptotic statement is a symbolic proof in notes.md or an explicitly cited primary theorem",
+      "power_sandwich_k_max": 4,
+      "record_count": 11,
+      "rectangular_dim_bound": 4,
+      "rectangular_formats": 64
+    },
+    "exact_arithmetic": "Python integers and fractions.Fraction, plus an exact Gaussian-rational Q(i) pair class for the Q_8 2-dimensional quaternionic representation; no floats, no RNG, no clock, no third-party libraries, no sibling imports",
+    "field": "Q for finite profiles, flatness, group/cocycle and Wedderburn certificates; C for KMZ Theorem 3 border-subrank/geometric-rank values (over Q only Q <= Qbar_Q <= GR_C); asymptotic spectral statements over C via cited theorems",
+    "no_floating_point": true,
+    "no_randomness": true,
+    "no_sibling_imports": true
+  },
+  "prefix": "R18MMAS2-",
+  "records": {
+    "record_count": 11,
+    "records": [
+      {
+        "GR_C": 4,
+        "GR_strictly_below_Q_tilde": false,
+        "Q_single_copy_exact_if_commutative": 4,
+        "Q_single_copy_lower_cited": 1,
+        "Q_single_copy_upper_via_GR_C": 4,
+        "Q_tilde": 4,
+        "Q_tilde_formula": "|G|",
+        "Qbar_C": 4,
+        "Qbar_equals_GR_C": true,
+        "R_single_copy_exact": true,
+        "R_single_copy_lower_Alder_Strassen": 4,
+        "R_single_copy_upper_cited_sibling": 4,
+        "R_single_copy_upper_naive": 4,
+        "R_single_copy_window_own": [
+          4,
+          4
+        ],
+        "R_tilde": "4",
+        "R_tilde_at_omega_2": 4,
+        "block_count_t": 4,
+        "blocks": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "center_dimension": 4,
+        "center_equals_block_count": true,
+        "certificate_method": "explicit projective reps; span rank d",
+        "certified_exact": true,
+        "cocycle_axioms": {
+          "cocycle_identity": true,
+          "normalised": true,
+          "unit_modulus": true
+        },
+        "dimension_identity_ok": true,
+        "group": "F_2^2",
+        "group_axioms": {
+          "associativity": true,
+          "identity": true,
+          "inverses": true,
+          "order": 4
+        },
+        "name": "V4_trivial",
+        "noncommutative_block": false,
+        "order": 4,
+        "sum_block_squares": 4
+      },
+      {
+        "GR_C": 3,
+        "GR_strictly_below_Q_tilde": true,
+        "Q_single_copy_exact_if_commutative": null,
+        "Q_single_copy_lower_cited": 2,
+        "Q_single_copy_upper_via_GR_C": 3,
+        "Q_tilde": 4,
+        "Q_tilde_formula": "|G|",
+        "Qbar_C": 3,
+        "Qbar_equals_GR_C": true,
+        "R_single_copy_exact": true,
+        "R_single_copy_lower_Alder_Strassen": 7,
+        "R_single_copy_upper_cited_sibling": 7,
+        "R_single_copy_upper_naive": 7,
+        "R_single_copy_window_own": [
+          7,
+          7
+        ],
+        "R_tilde": "2^omega",
+        "R_tilde_at_omega_2": 4,
+        "block_count_t": 1,
+        "blocks": [
+          2
+        ],
+        "center_dimension": 1,
+        "center_equals_block_count": true,
+        "certificate_method": "explicit projective reps; span rank d",
+        "certified_exact": true,
+        "cocycle_axioms": {
+          "cocycle_identity": true,
+          "normalised": true,
+          "unit_modulus": true
+        },
+        "dimension_identity_ok": true,
+        "group": "F_2^2",
+        "group_axioms": {
+          "associativity": true,
+          "identity": true,
+          "inverses": true,
+          "order": 4
+        },
+        "name": "V4_pauli",
+        "noncommutative_block": true,
+        "order": 4,
+        "sum_block_squares": 4
+      },
+      {
+        "GR_C": 8,
+        "GR_strictly_below_Q_tilde": false,
+        "Q_single_copy_exact_if_commutative": 8,
+        "Q_single_copy_lower_cited": 1,
+        "Q_single_copy_upper_via_GR_C": 8,
+        "Q_tilde": 8,
+        "Q_tilde_formula": "|G|",
+        "Qbar_C": 8,
+        "Qbar_equals_GR_C": true,
+        "R_single_copy_exact": true,
+        "R_single_copy_lower_Alder_Strassen": 8,
+        "R_single_copy_upper_cited_sibling": 8,
+        "R_single_copy_upper_naive": 8,
+        "R_single_copy_window_own": [
+          8,
+          8
+        ],
+        "R_tilde": "8",
+        "R_tilde_at_omega_2": 8,
+        "block_count_t": 8,
+        "blocks": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "center_dimension": 8,
+        "center_equals_block_count": true,
+        "certificate_method": "explicit projective reps; span rank d",
+        "certified_exact": true,
+        "cocycle_axioms": {
+          "cocycle_identity": true,
+          "normalised": true,
+          "unit_modulus": true
+        },
+        "dimension_identity_ok": true,
+        "group": "F_2^3",
+        "group_axioms": {
+          "associativity": true,
+          "identity": true,
+          "inverses": true,
+          "order": 8
+        },
+        "name": "Z2_3_trivial",
+        "noncommutative_block": false,
+        "order": 8,
+        "sum_block_squares": 8
+      },
+      {
+        "GR_C": 6,
+        "GR_strictly_below_Q_tilde": true,
+        "Q_single_copy_exact_if_commutative": null,
+        "Q_single_copy_lower_cited": 2,
+        "Q_single_copy_upper_via_GR_C": 6,
+        "Q_tilde": 8,
+        "Q_tilde_formula": "|G|",
+        "Qbar_C": 6,
+        "Qbar_equals_GR_C": true,
+        "R_single_copy_exact": true,
+        "R_single_copy_lower_Alder_Strassen": 14,
+        "R_single_copy_upper_cited_sibling": 14,
+        "R_single_copy_upper_naive": 14,
+        "R_single_copy_window_own": [
+          14,
+          14
+        ],
+        "R_tilde": "2*2^omega",
+        "R_tilde_at_omega_2": 8,
+        "block_count_t": 2,
+        "blocks": [
+          2,
+          2
+        ],
+        "center_dimension": 2,
+        "center_equals_block_count": true,
+        "certificate_method": "explicit projective reps; span rank d",
+        "certified_exact": true,
+        "cocycle_axioms": {
+          "cocycle_identity": true,
+          "normalised": true,
+          "unit_modulus": true
+        },
+        "dimension_identity_ok": true,
+        "group": "F_2^3",
+        "group_axioms": {
+          "associativity": true,
+          "identity": true,
+          "inverses": true,
+          "order": 8
+        },
+        "name": "Z2_3_pauli",
+        "noncommutative_block": true,
+        "order": 8,
+        "sum_block_squares": 8
+      },
+      {
+        "GR_C": 16,
+        "GR_strictly_below_Q_tilde": false,
+        "Q_single_copy_exact_if_commutative": 16,
+        "Q_single_copy_lower_cited": 1,
+        "Q_single_copy_upper_via_GR_C": 16,
+        "Q_tilde": 16,
+        "Q_tilde_formula": "|G|",
+        "Qbar_C": 16,
+        "Qbar_equals_GR_C": true,
+        "R_single_copy_exact": true,
+        "R_single_copy_lower_Alder_Strassen": 16,
+        "R_single_copy_upper_cited_sibling": 16,
+        "R_single_copy_upper_naive": 16,
+        "R_single_copy_window_own": [
+          16,
+          16
+        ],
+        "R_tilde": "16",
+        "R_tilde_at_omega_2": 16,
+        "block_count_t": 16,
+        "blocks": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "center_dimension": 16,
+        "center_equals_block_count": true,
+        "certificate_method": "explicit projective reps; span rank d",
+        "certified_exact": true,
+        "cocycle_axioms": {
+          "cocycle_identity": true,
+          "normalised": true,
+          "unit_modulus": true
+        },
+        "dimension_identity_ok": true,
+        "group": "F_2^4",
+        "group_axioms": {
+          "associativity": true,
+          "identity": true,
+          "inverses": true,
+          "order": 16
+        },
+        "name": "F2_4_trivial",
+        "noncommutative_block": false,
+        "order": 16,
+        "sum_block_squares": 16
+      },
+      {
+        "GR_C": 12,
+        "GR_strictly_below_Q_tilde": true,
+        "Q_single_copy_exact_if_commutative": null,
+        "Q_single_copy_lower_cited": 2,
+        "Q_single_copy_upper_via_GR_C": 12,
+        "Q_tilde": 16,
+        "Q_tilde_formula": "|G|",
+        "Qbar_C": 12,
+        "Qbar_equals_GR_C": true,
+        "R_single_copy_exact": true,
+        "R_single_copy_lower_Alder_Strassen": 28,
+        "R_single_copy_upper_cited_sibling": 28,
+        "R_single_copy_upper_naive": 28,
+        "R_single_copy_window_own": [
+          28,
+          28
+        ],
+        "R_tilde": "4*2^omega",
+        "R_tilde_at_omega_2": 16,
+        "block_count_t": 4,
+        "blocks": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "center_dimension": 4,
+        "center_equals_block_count": true,
+        "certificate_method": "explicit projective reps; span rank d",
+        "certified_exact": true,
+        "cocycle_axioms": {
+          "cocycle_identity": true,
+          "normalised": true,
+          "unit_modulus": true
+        },
+        "dimension_identity_ok": true,
+        "group": "F_2^4",
+        "group_axioms": {
+          "associativity": true,
+          "identity": true,
+          "inverses": true,
+          "order": 16
+        },
+        "name": "F2_4_k1",
+        "noncommutative_block": true,
+        "order": 16,
+        "sum_block_squares": 16
+      },
+      {
+        "GR_C": 12,
+        "GR_strictly_below_Q_tilde": true,
+        "Q_single_copy_exact_if_commutative": null,
+        "Q_single_copy_lower_cited": 9,
+        "Q_single_copy_upper_via_GR_C": 12,
+        "Q_tilde": 16,
+        "Q_tilde_formula": "|G|",
+        "Qbar_C": 12,
+        "Qbar_equals_GR_C": true,
+        "R_single_copy_exact": false,
+        "R_single_copy_lower_Alder_Strassen": 31,
+        "R_single_copy_upper_cited_sibling": 48,
+        "R_single_copy_upper_naive": 64,
+        "R_single_copy_window_own": [
+          31,
+          64
+        ],
+        "R_tilde": "4^omega",
+        "R_tilde_at_omega_2": 16,
+        "block_count_t": 1,
+        "blocks": [
+          4
+        ],
+        "center_dimension": 1,
+        "center_equals_block_count": true,
+        "certificate_method": "explicit projective reps; span rank d",
+        "certified_exact": true,
+        "cocycle_axioms": {
+          "cocycle_identity": true,
+          "normalised": true,
+          "unit_modulus": true
+        },
+        "dimension_identity_ok": true,
+        "group": "F_2^4",
+        "group_axioms": {
+          "associativity": true,
+          "identity": true,
+          "inverses": true,
+          "order": 16
+        },
+        "name": "F2_4_k2",
+        "noncommutative_block": true,
+        "order": 16,
+        "sum_block_squares": 16
+      },
+      {
+        "GR_C": 5,
+        "GR_strictly_below_Q_tilde": true,
+        "Q_single_copy_exact_if_commutative": null,
+        "Q_single_copy_lower_cited": 2,
+        "Q_single_copy_upper_via_GR_C": 5,
+        "Q_tilde": 6,
+        "Q_tilde_formula": "|G|",
+        "Qbar_C": 5,
+        "Qbar_equals_GR_C": true,
+        "R_single_copy_exact": true,
+        "R_single_copy_lower_Alder_Strassen": 9,
+        "R_single_copy_upper_cited_sibling": 9,
+        "R_single_copy_upper_naive": 9,
+        "R_single_copy_window_own": [
+          9,
+          9
+        ],
+        "R_tilde": "2+2^omega",
+        "R_tilde_at_omega_2": 6,
+        "block_count_t": 3,
+        "blocks": [
+          1,
+          1,
+          2
+        ],
+        "center_dimension": 3,
+        "center_equals_block_count": true,
+        "certificate_method": "rational reps [triv,sign,std]",
+        "certified_exact": true,
+        "cocycle_axioms": {
+          "cocycle_identity": true,
+          "normalised": true,
+          "unit_modulus": true
+        },
+        "dimension_identity_ok": true,
+        "group": "S_3",
+        "group_axioms": {
+          "associativity": true,
+          "identity": true,
+          "inverses": true,
+          "order": 6
+        },
+        "name": "s3_trivial",
+        "noncommutative_block": true,
+        "order": 6,
+        "sum_block_squares": 6
+      },
+      {
+        "GR_C": 7,
+        "GR_strictly_below_Q_tilde": true,
+        "Q_single_copy_exact_if_commutative": null,
+        "Q_single_copy_lower_cited": 2,
+        "Q_single_copy_upper_via_GR_C": 7,
+        "Q_tilde": 8,
+        "Q_tilde_formula": "|G|",
+        "Qbar_C": 7,
+        "Qbar_equals_GR_C": true,
+        "R_single_copy_exact": true,
+        "R_single_copy_lower_Alder_Strassen": 11,
+        "R_single_copy_upper_cited_sibling": 11,
+        "R_single_copy_upper_naive": 11,
+        "R_single_copy_window_own": [
+          11,
+          11
+        ],
+        "R_tilde": "4+2^omega",
+        "R_tilde_at_omega_2": 8,
+        "block_count_t": 5,
+        "blocks": [
+          1,
+          1,
+          1,
+          1,
+          2
+        ],
+        "center_dimension": 5,
+        "center_equals_block_count": true,
+        "certificate_method": "rational reps [4 chars,std]",
+        "certified_exact": true,
+        "cocycle_axioms": {
+          "cocycle_identity": true,
+          "normalised": true,
+          "unit_modulus": true
+        },
+        "dimension_identity_ok": true,
+        "group": "D_4",
+        "group_axioms": {
+          "associativity": true,
+          "identity": true,
+          "inverses": true,
+          "order": 8
+        },
+        "name": "d4_trivial",
+        "noncommutative_block": true,
+        "order": 8,
+        "sum_block_squares": 8
+      },
+      {
+        "GR_C": 7,
+        "GR_strictly_below_Q_tilde": true,
+        "Q_single_copy_exact_if_commutative": null,
+        "Q_single_copy_lower_cited": 2,
+        "Q_single_copy_upper_via_GR_C": 7,
+        "Q_tilde": 8,
+        "Q_tilde_formula": "|G|",
+        "Qbar_C": 7,
+        "Qbar_equals_GR_C": true,
+        "R_single_copy_exact": true,
+        "R_single_copy_lower_Alder_Strassen": 11,
+        "R_single_copy_upper_cited_sibling": 11,
+        "R_single_copy_upper_naive": 11,
+        "R_single_copy_window_own": [
+          11,
+          11
+        ],
+        "R_tilde": "4+2^omega",
+        "R_tilde_at_omega_2": 8,
+        "block_count_t": 5,
+        "blocks": [
+          1,
+          1,
+          1,
+          1,
+          2
+        ],
+        "center_dimension": 5,
+        "center_equals_block_count": true,
+        "certificate_method": "centre dim 5, commutator index 4 => four 1-dim blocks; explicit Q(i) 2-dim homomorphism; dims 4+4=8",
+        "certified_exact": true,
+        "cocycle_axioms": {
+          "cocycle_identity": true,
+          "normalised": true,
+          "unit_modulus": true
+        },
+        "dimension_identity_ok": true,
+        "group": "Q_8",
+        "group_axioms": {
+          "associativity": true,
+          "identity": true,
+          "inverses": true,
+          "order": 8
+        },
+        "name": "q8_trivial",
+        "noncommutative_block": true,
+        "order": 8,
+        "sum_block_squares": 8
+      },
+      {
+        "GR_C": 10,
+        "GR_strictly_below_Q_tilde": true,
+        "Q_single_copy_exact_if_commutative": null,
+        "Q_single_copy_lower_cited": 6,
+        "Q_single_copy_upper_via_GR_C": 10,
+        "Q_tilde": 12,
+        "Q_tilde_formula": "|G|",
+        "Qbar_C": 10,
+        "Qbar_equals_GR_C": true,
+        "R_single_copy_exact": false,
+        "R_single_copy_lower_Alder_Strassen": 20,
+        "R_single_copy_upper_cited_sibling": 26,
+        "R_single_copy_upper_naive": 30,
+        "R_single_copy_window_own": [
+          20,
+          30
+        ],
+        "R_tilde": "3+3^omega",
+        "R_tilde_at_omega_2": 12,
+        "block_count_t": 4,
+        "blocks": [
+          1,
+          1,
+          1,
+          3
+        ],
+        "center_dimension": 4,
+        "center_equals_block_count": true,
+        "certificate_method": "centre dim 4; commutator subgroup order 4 (index 3) => three 1-dim blocks; explicit rational 3-dim standard representation; dims 3+9=12",
+        "certified_exact": true,
+        "cocycle_axioms": {
+          "cocycle_identity": true,
+          "normalised": true,
+          "unit_modulus": true
+        },
+        "dimension_identity_ok": true,
+        "group": "A_4",
+        "group_axioms": {
+          "associativity": true,
+          "identity": true,
+          "inverses": true,
+          "order": 12
+        },
+        "name": "a4_trivial",
+        "noncommutative_block": true,
+        "order": 12,
+        "sum_block_squares": 12
+      }
+    ],
+    "strassen_7_term_check": {
+      "equal_to_M2": true,
+      "support_terms": 8,
+      "terms": 7
+    }
+  },
+  "rectangular_kmz": {
+    "cited_single_copy_comparison": [
+      {
+        "Q_single_copy_cited": 1,
+        "Qbar_GR_C": 1,
+        "equality": true,
+        "format": [
+          1,
+          1,
+          1
+        ],
+        "strict_Q_lt_Qbar": false
+      },
+      {
+        "Q_single_copy_cited": 2,
+        "Qbar_GR_C": 2,
+        "equality": true,
+        "format": [
+          1,
+          2,
+          3
+        ],
+        "strict_Q_lt_Qbar": false
+      },
+      {
+        "Q_single_copy_cited": 2,
+        "Qbar_GR_C": 2,
+        "equality": true,
+        "format": [
+          1,
+          2,
+          4
+        ],
+        "strict_Q_lt_Qbar": false
+      },
+      {
+        "Q_single_copy_cited": 2,
+        "Qbar_GR_C": 3,
+        "equality": false,
+        "format": [
+          2,
+          2,
+          2
+        ],
+        "strict_Q_lt_Qbar": true
+      },
+      {
+        "Q_single_copy_cited": 3,
+        "Qbar_GR_C": 4,
+        "equality": false,
+        "format": [
+          2,
+          2,
+          3
+        ],
+        "strict_Q_lt_Qbar": true
+      },
+      {
+        "Q_single_copy_cited": 4,
+        "Qbar_GR_C": 4,
+        "equality": true,
+        "format": [
+          2,
+          2,
+          4
+        ],
+        "strict_Q_lt_Qbar": false
+      },
+      {
+        "Q_single_copy_cited": 4,
+        "Qbar_GR_C": 5,
+        "equality": false,
+        "format": [
+          2,
+          3,
+          3
+        ],
+        "strict_Q_lt_Qbar": true
+      },
+      {
+        "Q_single_copy_cited": 4,
+        "Qbar_GR_C": 6,
+        "equality": false,
+        "format": [
+          2,
+          3,
+          4
+        ],
+        "strict_Q_lt_Qbar": true
+      },
+      {
+        "Q_single_copy_cited": 5,
+        "Qbar_GR_C": 7,
+        "equality": false,
+        "format": [
+          2,
+          4,
+          4
+        ],
+        "strict_Q_lt_Qbar": true
+      },
+      {
+        "Q_single_copy_cited": 6,
+        "Qbar_GR_C": 7,
+        "equality": false,
+        "format": [
+          3,
+          3,
+          3
+        ],
+        "strict_Q_lt_Qbar": true
+      },
+      {
+        "Q_single_copy_cited": 6,
+        "Qbar_GR_C": 8,
+        "equality": false,
+        "format": [
+          3,
+          3,
+          4
+        ],
+        "strict_Q_lt_Qbar": true
+      },
+      {
+        "Q_single_copy_cited": 9,
+        "Qbar_GR_C": 12,
+        "equality": false,
+        "format": [
+          4,
+          4,
+          4
+        ],
+        "strict_Q_lt_Qbar": true
+      }
+    ],
+    "formats": [
+      {
+        "GR_C": 1,
+        "Qbar_C": 1,
+        "format": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "GR_C": 1,
+        "Qbar_C": 1,
+        "format": [
+          1,
+          1,
+          2
+        ]
+      },
+      {
+        "GR_C": 1,
+        "Qbar_C": 1,
+        "format": [
+          1,
+          1,
+          3
+        ]
+      },
+      {
+        "GR_C": 1,
+        "Qbar_C": 1,
+        "format": [
+          1,
+          1,
+          4
+        ]
+      },
+      {
+        "GR_C": 1,
+        "Qbar_C": 1,
+        "format": [
+          1,
+          2,
+          1
+        ]
+      },
+      {
+        "GR_C": 2,
+        "Qbar_C": 2,
+        "format": [
+          1,
+          2,
+          2
+        ]
+      },
+      {
+        "GR_C": 2,
+        "Qbar_C": 2,
+        "format": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "GR_C": 2,
+        "Qbar_C": 2,
+        "format": [
+          1,
+          2,
+          4
+        ]
+      },
+      {
+        "GR_C": 1,
+        "Qbar_C": 1,
+        "format": [
+          1,
+          3,
+          1
+        ]
+      },
+      {
+        "GR_C": 2,
+        "Qbar_C": 2,
+        "format": [
+          1,
+          3,
+          2
+        ]
+      },
+      {
+        "GR_C": 3,
+        "Qbar_C": 3,
+        "format": [
+          1,
+          3,
+          3
+        ]
+      },
+      {
+        "GR_C": 3,
+        "Qbar_C": 3,
+        "format": [
+          1,
+          3,
+          4
+        ]
+      },
+      {
+        "GR_C": 1,
+        "Qbar_C": 1,
+        "format": [
+          1,
+          4,
+          1
+        ]
+      },
+      {
+        "GR_C": 2,
+        "Qbar_C": 2,
+        "format": [
+          1,
+          4,
+          2
+        ]
+      },
+      {
+        "GR_C": 3,
+        "Qbar_C": 3,
+        "format": [
+          1,
+          4,
+          3
+        ]
+      },
+      {
+        "GR_C": 4,
+        "Qbar_C": 4,
+        "format": [
+          1,
+          4,
+          4
+        ]
+      },
+      {
+        "GR_C": 1,
+        "Qbar_C": 1,
+        "format": [
+          2,
+          1,
+          1
+        ]
+      },
+      {
+        "GR_C": 2,
+        "Qbar_C": 2,
+        "format": [
+          2,
+          1,
+          2
+        ]
+      },
+      {
+        "GR_C": 2,
+        "Qbar_C": 2,
+        "format": [
+          2,
+          1,
+          3
+        ]
+      },
+      {
+        "GR_C": 2,
+        "Qbar_C": 2,
+        "format": [
+          2,
+          1,
+          4
+        ]
+      },
+      {
+        "GR_C": 2,
+        "Qbar_C": 2,
+        "format": [
+          2,
+          2,
+          1
+        ]
+      },
+      {
+        "GR_C": 3,
+        "Qbar_C": 3,
+        "format": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "GR_C": 4,
+        "Qbar_C": 4,
+        "format": [
+          2,
+          2,
+          3
+        ]
+      },
+      {
+        "GR_C": 4,
+        "Qbar_C": 4,
+        "format": [
+          2,
+          2,
+          4
+        ]
+      },
+      {
+        "GR_C": 2,
+        "Qbar_C": 2,
+        "format": [
+          2,
+          3,
+          1
+        ]
+      },
+      {
+        "GR_C": 4,
+        "Qbar_C": 4,
+        "format": [
+          2,
+          3,
+          2
+        ]
+      },
+      {
+        "GR_C": 5,
+        "Qbar_C": 5,
+        "format": [
+          2,
+          3,
+          3
+        ]
+      },
+      {
+        "GR_C": 6,
+        "Qbar_C": 6,
+        "format": [
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "GR_C": 2,
+        "Qbar_C": 2,
+        "format": [
+          2,
+          4,
+          1
+        ]
+      },
+      {
+        "GR_C": 4,
+        "Qbar_C": 4,
+        "format": [
+          2,
+          4,
+          2
+        ]
+      },
+      {
+        "GR_C": 6,
+        "Qbar_C": 6,
+        "format": [
+          2,
+          4,
+          3
+        ]
+      },
+      {
+        "GR_C": 7,
+        "Qbar_C": 7,
+        "format": [
+          2,
+          4,
+          4
+        ]
+      },
+      {
+        "GR_C": 1,
+        "Qbar_C": 1,
+        "format": [
+          3,
+          1,
+          1
+        ]
+      },
+      {
+        "GR_C": 2,
+        "Qbar_C": 2,
+        "format": [
+          3,
+          1,
+          2
+        ]
+      },
+      {
+        "GR_C": 3,
+        "Qbar_C": 3,
+        "format": [
+          3,
+          1,
+          3
+        ]
+      },
+      {
+        "GR_C": 3,
+        "Qbar_C": 3,
+        "format": [
+          3,
+          1,
+          4
+        ]
+      },
+      {
+        "GR_C": 2,
+        "Qbar_C": 2,
+        "format": [
+          3,
+          2,
+          1
+        ]
+      },
+      {
+        "GR_C": 4,
+        "Qbar_C": 4,
+        "format": [
+          3,
+          2,
+          2
+        ]
+      },
+      {
+        "GR_C": 5,
+        "Qbar_C": 5,
+        "format": [
+          3,
+          2,
+          3
+        ]
+      },
+      {
+        "GR_C": 6,
+        "Qbar_C": 6,
+        "format": [
+          3,
+          2,
+          4
+        ]
+      },
+      {
+        "GR_C": 3,
+        "Qbar_C": 3,
+        "format": [
+          3,
+          3,
+          1
+        ]
+      },
+      {
+        "GR_C": 5,
+        "Qbar_C": 5,
+        "format": [
+          3,
+          3,
+          2
+        ]
+      },
+      {
+        "GR_C": 7,
+        "Qbar_C": 7,
+        "format": [
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "GR_C": 8,
+        "Qbar_C": 8,
+        "format": [
+          3,
+          3,
+          4
+        ]
+      },
+      {
+        "GR_C": 3,
+        "Qbar_C": 3,
+        "format": [
+          3,
+          4,
+          1
+        ]
+      },
+      {
+        "GR_C": 6,
+        "Qbar_C": 6,
+        "format": [
+          3,
+          4,
+          2
+        ]
+      },
+      {
+        "GR_C": 8,
+        "Qbar_C": 8,
+        "format": [
+          3,
+          4,
+          3
+        ]
+      },
+      {
+        "GR_C": 10,
+        "Qbar_C": 10,
+        "format": [
+          3,
+          4,
+          4
+        ]
+      },
+      {
+        "GR_C": 1,
+        "Qbar_C": 1,
+        "format": [
+          4,
+          1,
+          1
+        ]
+      },
+      {
+        "GR_C": 2,
+        "Qbar_C": 2,
+        "format": [
+          4,
+          1,
+          2
+        ]
+      },
+      {
+        "GR_C": 3,
+        "Qbar_C": 3,
+        "format": [
+          4,
+          1,
+          3
+        ]
+      },
+      {
+        "GR_C": 4,
+        "Qbar_C": 4,
+        "format": [
+          4,
+          1,
+          4
+        ]
+      },
+      {
+        "GR_C": 2,
+        "Qbar_C": 2,
+        "format": [
+          4,
+          2,
+          1
+        ]
+      },
+      {
+        "GR_C": 4,
+        "Qbar_C": 4,
+        "format": [
+          4,
+          2,
+          2
+        ]
+      },
+      {
+        "GR_C": 6,
+        "Qbar_C": 6,
+        "format": [
+          4,
+          2,
+          3
+        ]
+      },
+      {
+        "GR_C": 7,
+        "Qbar_C": 7,
+        "format": [
+          4,
+          2,
+          4
+        ]
+      },
+      {
+        "GR_C": 3,
+        "Qbar_C": 3,
+        "format": [
+          4,
+          3,
+          1
+        ]
+      },
+      {
+        "GR_C": 6,
+        "Qbar_C": 6,
+        "format": [
+          4,
+          3,
+          2
+        ]
+      },
+      {
+        "GR_C": 8,
+        "Qbar_C": 8,
+        "format": [
+          4,
+          3,
+          3
+        ]
+      },
+      {
+        "GR_C": 10,
+        "Qbar_C": 10,
+        "format": [
+          4,
+          3,
+          4
+        ]
+      },
+      {
+        "GR_C": 4,
+        "Qbar_C": 4,
+        "format": [
+          4,
+          4,
+          1
+        ]
+      },
+      {
+        "GR_C": 7,
+        "Qbar_C": 7,
+        "format": [
+          4,
+          4,
+          2
+        ]
+      },
+      {
+        "GR_C": 10,
+        "Qbar_C": 10,
+        "format": [
+          4,
+          4,
+          3
+        ]
+      },
+      {
+        "GR_C": 12,
+        "Qbar_C": 12,
+        "format": [
+          4,
+          4,
+          4
+        ]
+      }
+    ],
+    "min_dim_one_count": 37,
+    "squares": [
+      {
+        "agree": true,
+        "kmz_square": 1,
+        "m": 1,
+        "sorted_formula": 1
+      },
+      {
+        "agree": true,
+        "kmz_square": 3,
+        "m": 2,
+        "sorted_formula": 3
+      },
+      {
+        "agree": true,
+        "kmz_square": 7,
+        "m": 3,
+        "sorted_formula": 7
+      },
+      {
+        "agree": true,
+        "kmz_square": 12,
+        "m": 4,
+        "sorted_formula": 12
+      },
+      {
+        "agree": true,
+        "kmz_square": 19,
+        "m": 5,
+        "sorted_formula": 19
+      },
+      {
+        "agree": true,
+        "kmz_square": 27,
+        "m": 6,
+        "sorted_formula": 27
+      }
+    ]
+  },
+  "round": 18,
+  "sources": {
+    "fetch_caveats": [
+      "ScienceDirect page for Alder-Strassen 1981 returned HTTP 403; bound confirmed via search index and the SIAM paper 'A Complete Characterization of the Algebras of Minimal Bilinear Complexity'.",
+      "VZ26 is an unrefereed 2026 preprint; interval notation only.",
+      "Kopparty-Moshkovitz-Zuiddam theorems are over algebraically closed fields (C); over Q only Q <= Qbar_Q <= GR_C is available."
+    ],
+    "later_web_search_response_ids": [
+      "my10bjb5pd657d"
+    ],
+    "primary_sources": [
+      {
+        "arxiv": "2002.09472v3 (26 Apr 2023)",
+        "authors": "S. Kopparty, G. Moshkovitz, J. Zuiddam",
+        "doi": "10.19086/da.73322",
+        "fetch_response_id": "my1095zmlgf51b",
+        "key": "KMZ20",
+        "theorems": [
+          "Theorem 1: Q(T) <= GR(T) <= SR(T)",
+          "Theorem 2: Qbar(T) <= GR(T) (over algebraically closed fields, via closedness/lower semicontinuity)",
+          "Theorem 3 (body Theorem 6.1): Qbar(<e,h,l>) = GR(<e,h,l>) = eh - floor((e+h-l)^2/4) if e+h>=l, else eh",
+          "Basic properties (Section 1.4, p.8): GR is monotone under restriction, additive under direct sum, and 1 on the trivial I_1 tensor"
+        ],
+        "title": "Geometric Rank of Tensors and Subrank of Matrix Multiplication",
+        "url": "https://pure.uva.nl/ws/files/190689873/Geometric_Rank_of_Tensors_and_Subrank_of_Matrix_Multiplication.pdf",
+        "venue": "Discrete Analysis 2023:1, 25 pp."
+      },
+      {
+        "authors": "A. Wigderson, J. Zuiddam",
+        "fetch_response_id": "my1096dtjvczr0",
+        "key": "WZ25",
+        "theorems": [
+          "Theorem 4.13 (Direct sum thm., Strassen [Str88]): R~(direct_sum_i MM_{n_i}) = sum_i R~(MM_{n_i})",
+          "Lemma 4.14: phi(MM_m) = phi(MM_2)^{log_2 m} for every spectral point phi",
+          "Theorem 4.22 (Strassen [Str87]): Q~(MM_m) = m^2 for every m, in particular Q~(MM_2)=4"
+        ],
+        "title": "Asymptotic spectra: theory, applications and extensions",
+        "url": "https://www.math.ias.edu/~avi/PUBLICATIONS/Wigderson_Zuiddam_Final_2025.pdf",
+        "venue": "Bull. Amer. Math. Soc., author PDF dated 5 Aug 2025"
+      },
+      {
+        "authors": "M. Christandl, P. Vrana, J. Zuiddam",
+        "doi": "10.1145/3188745.3188766 / 10.1090/jams/996",
+        "fetch_response_id": "my10bacqifz9ld",
+        "key": "CVZ17/23",
+        "theorems": [
+          "Example 1.4 (Gauge points): flattening ranks math.zeta^{(i)}(f)=dim V_i are universal spectral points",
+          "Proposition 1.6: Q~(a)=min_xi phi(a), R~(a)=max_xi phi(a)",
+          "Remark 1.7: Q~ and R~ are not multiplicative"
+        ],
+        "title": "Universal points in the asymptotic spectrum of tensors",
+        "url": "https://pure.uva.nl/ws/files/63847365/1709.07851.pdf",
+        "venue": "STOC 2018 pp. 289-296; J. Amer. Math. Soc. 36(1) (2023) 31-79; arXiv:1709.07851v3"
+      },
+      {
+        "access": "ScienceDirect fetch returned HTTP 403; metadata/bound confirmed via search response my10bjb5pd657d and SIAM minimal-rank reference",
+        "authors": "A. Alder, V. Strassen",
+        "doi": "10.1016/0304-3975(81)90070-0",
+        "key": "AS81",
+        "theorems": [
+          "R(A) >= 2 dim A - t(A), t(A) the number of maximal two-sided ideals (= number of simple Wedderburn blocks for semisimple A)"
+        ],
+        "title": "On the algorithmic complexity of associative algebras",
+        "url": "https://www.sciencedirect.com/science/article/pii/0304397581900700",
+        "venue": "Theoret. Comput. Sci. 15(2) (1981) 201-211"
+      },
+      {
+        "authors": "V. Vassilevska Williams, Y. Xu, Z. Xu, R. Zhou",
+        "doi": "10.1137/1.9781611977912.134",
+        "fetch_response_id": "my10bjb5pd657d",
+        "key": "VVWXZ24",
+        "theorems": [
+          "Abstract: omega <= 2.371552, alpha >= 0.321334"
+        ],
+        "title": "New Bounds for Matrix Multiplication: from Alpha to Omega",
+        "url": "https://arxiv.org/abs/2307.07970",
+        "venue": "SODA 2024 pp. 3792-3835; arXiv:2307.07970v2"
+      },
+      {
+        "authors": "V. Strassen",
+        "doi": "10.1007/BF02165411",
+        "key": "STR69",
+        "provenance_note": "standard formula; exact certificate built and checked in core.strassen_7_terms",
+        "theorems": [
+          "Explicit seven-product decomposition of 2x2 matrix multiplication (verified exactly in core)"
+        ],
+        "title": "Gaussian elimination is not optimal",
+        "venue": "Numer. Math. 13 (1969) 354-356"
+      },
+      {
+        "arxiv": "2611.34664v1 (25 Nov 2026), unrefereed preprint",
+        "authors": "P. Vrana, J. Zuiddam",
+        "key": "VZ26",
+        "provenance_note": "used only as context for interval notation; not needed for any main proof",
+        "theorems": [
+          "Theorem 1.1: value set of the spectrum on T is the closed interval Delta(T)=[Q~(T),R~(T)]"
+        ],
+        "title": "The asymptotic spectrum of tensors is connected"
+      },
+      {
+        "key": "SIBLINGS_READ_ONLY",
+        "no_edits": true,
+        "no_imports": true,
+        "texts_read_as_text_only": [
+          "experiments/round18_mm_connection/notes.md (padding Theorem 8 discrepancy recorded)",
+          "experiments/round18_mm_audit/notes.md",
+          "experiments/round18_mm_rank_sandwich/notes.md (rectangular Q table, quadratic bound, M_3/M_4 cited ranks)",
+          "experiments/round18_mm_decouple/notes.md (Wedderburn background, Alt_3)",
+          "experiments/round18_mm_frontier2/notes.md (23-term and 48-term rank upper bounds, Koszul caps)",
+          "experiments/round18_algebraic_asymptotic/notes.md (Q~(A)=|G|, R~ formula, T_{G,alpha} profiles)",
+          "experiments/round17_k4_subrank/notes.md, round17_balcon/notes.md, round17_endpoint_exact/notes.md"
+        ]
+      }
+    ],
+    "startup_fetch_content_response_ids": [
+      "my1095zmlgf51b",
+      "my1096dtjvczr0",
+      "my10bacqifz9ld"
+    ],
+    "startup_web_search_response_ids": [
+      "my108zx03z163u",
+      "my108y853g9fz9"
+    ]
+  },
+  "summary": {
+    "all_checks_passed": true,
+    "check_count": 19,
+    "check_names": [
+      "records_wedderburn_certificates",
+      "gr_strict_below_qtilde_iff_noncommutative",
+      "group_tensor_product_identities",
+      "t4_group_tensor_rank_squeeze",
+      "gr_group_power_ceiling_sandwich",
+      "gr_M2_geometric_sequence",
+      "gr_border_blind_order16_pair_all_powers",
+      "asymptotic_geometric_rank_M2_exact_rate",
+      "rectangular_kmz_table_all_64",
+      "min_dim_one_q_equals_qbar",
+      "squares_kmz_ceil_formula",
+      "cited_single_copy_vs_qbar_ledger",
+      "asymptotic_chain_thresholds_exact",
+      "padding_correction_gauge_rank_one",
+      "group_algebra_flat_profiles_balanced",
+      "matrix_mult_flat_profiles",
+      "matched_pair_ledger_no_disjoint_interval",
+      "omega_exact_integer_brackets",
+      "sources_versions_recorded"
+    ],
+    "checks_passed": 19
+  },
+  "t4_ranks": {
+    "all_rank_squeeze_ok": true,
+    "records_checked": 7,
+    "t4_rank_report": {
+      "V4_pauli": {
+        "crossing_cut_rank": 16,
+        "order": 4,
+        "rank_squeeze_equal_d2": true,
+        "singleton_ranks": [
+          4,
+          4
+        ],
+        "support": 16
+      },
+      "V4_trivial": {
+        "crossing_cut_rank": 16,
+        "order": 4,
+        "rank_squeeze_equal_d2": true,
+        "singleton_ranks": [
+          4,
+          4
+        ],
+        "support": 16
+      },
+      "Z2_3_pauli": {
+        "crossing_cut_rank": 64,
+        "order": 8,
+        "rank_squeeze_equal_d2": true,
+        "singleton_ranks": [
+          8,
+          8
+        ],
+        "support": 64
+      },
+      "Z2_3_trivial": {
+        "crossing_cut_rank": 64,
+        "order": 8,
+        "rank_squeeze_equal_d2": true,
+        "singleton_ranks": [
+          8,
+          8
+        ],
+        "support": 64
+      },
+      "d4_trivial": {
+        "crossing_cut_rank": 64,
+        "order": 8,
+        "rank_squeeze_equal_d2": true,
+        "singleton_ranks": [
+          8,
+          8
+        ],
+        "support": 64
+      },
+      "q8_trivial": {
+        "crossing_cut_rank": 64,
+        "order": 8,
+        "rank_squeeze_equal_d2": true,
+        "singleton_ranks": [
+          8,
+          8
+        ],
+        "support": 64
+      },
+      "s3_trivial": {
+        "crossing_cut_rank": 36,
+        "order": 6,
+        "rank_squeeze_equal_d2": true,
+        "singleton_ranks": [
+          6,
+          6
+        ],
+        "support": 36
+      }
+    }
+  },
+  "tensor_products": {
+    "all_product_identities_ok": true,
+    "identifications_with_F2_4": {
+      "V4_pauli x V4_pauli": {
+        "A_equals_target": true,
+        "T4_equals_target": true,
+        "target_record": "F2_4_k2"
+      },
+      "V4_trivial x V4_pauli": {
+        "A_equals_target": true,
+        "T4_equals_target": true,
+        "target_record": "F2_4_k1"
+      }
+    },
+    "product_identities": [
+      {
+        "A_tensor_product_identity": true,
+        "T4_tensor_product_identity": true,
+        "block_product_degrees": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "order_product": 16,
+        "pair": "V4_trivial x V4_pauli",
+        "sum_squares": 16
+      },
+      {
+        "A_tensor_product_identity": true,
+        "T4_tensor_product_identity": true,
+        "block_product_degrees": [
+          4
+        ],
+        "order_product": 16,
+        "pair": "V4_pauli x V4_pauli",
+        "sum_squares": 16
+      }
+    ]
+  },
+  "test_command": "python3 -m pytest -q tests/test_round18_mm_asymptotic2.py"
+}

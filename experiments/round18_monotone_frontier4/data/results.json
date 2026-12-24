@@ -1,0 +1,4883 @@
+{
+  "check_order": [
+    "sources_and_status",
+    "definitions_and_caps",
+    "four_party_rank_vector_classification",
+    "four_party_rank_candidate_axiom_audit",
+    "slice_rank_multiplicativity_witness",
+    "slice_rank_exact_values_and_obstructions",
+    "koszul_values_and_groupings",
+    "koszul_monotonicity_no_go",
+    "balanced_matched_pair_ledger",
+    "no_go_and_open_ledger"
+  ],
+  "check_status": {
+    "balanced_matched_pair_ledger": true,
+    "definitions_and_caps": true,
+    "four_party_rank_candidate_axiom_audit": true,
+    "four_party_rank_vector_classification": true,
+    "koszul_monotonicity_no_go": true,
+    "koszul_values_and_groupings": true,
+    "no_go_and_open_ledger": true,
+    "slice_rank_exact_values_and_obstructions": true,
+    "slice_rank_multiplicativity_witness": true,
+    "sources_and_status": true
+  },
+  "checks": {
+    "balanced_matched_pair_ledger": {
+      "fails": [],
+      "honest_negative": "No new universal spectral point and no new separator of any balanced matched-profile pair is produced by the rank-vector classification, the slice-rank audit or the Koszul-monotonicity audit. OA_plus/OA_minus remains blind to all invariants computed in this lane.",
+      "matched_pairs": {
+        "Delta4/M2": {
+          "both_all_cuts_flat": true,
+          "both_balanced": true,
+          "party_count": "3-party",
+          "profile": [
+            4,
+            4,
+            4
+          ],
+          "same_dims": true,
+          "same_rank_profile": true
+        },
+        "OA_plus/OA_minus": {
+          "both_all_cuts_flat": true,
+          "both_balanced": true,
+          "party_count": "4-party",
+          "profile": [
+            4,
+            16,
+            16,
+            4,
+            16,
+            4,
+            4
+          ],
+          "same_dims": true,
+          "same_rank_profile": true
+        },
+        "T_pauli/T_alt": {
+          "both_all_cuts_flat": true,
+          "both_balanced": true,
+          "party_count": "4-party",
+          "profile": [
+            4,
+            4,
+            16,
+            4,
+            16,
+            4,
+            4
+          ],
+          "same_dims": true,
+          "same_rank_profile": true
+        },
+        "T_sk/S_prime": {
+          "both_all_cuts_flat": true,
+          "both_balanced": true,
+          "party_count": "3-party",
+          "profile": [
+            3,
+            3,
+            3
+          ],
+          "same_dims": true,
+          "same_rank_profile": true
+        },
+        "T_trivial/T_alt": {
+          "both_all_cuts_flat": true,
+          "both_balanced": true,
+          "party_count": "4-party",
+          "profile": [
+            4,
+            4,
+            16,
+            4,
+            16,
+            4,
+            4
+          ],
+          "same_dims": true,
+          "same_rank_profile": true
+        },
+        "T_trivial/T_pauli": {
+          "both_all_cuts_flat": true,
+          "both_balanced": true,
+          "party_count": "4-party",
+          "profile": [
+            4,
+            4,
+            16,
+            4,
+            16,
+            4,
+            4
+          ],
+          "same_dims": true,
+          "same_rank_profile": true
+        },
+        "Y3/U3": {
+          "both_all_cuts_flat": true,
+          "both_balanced": true,
+          "party_count": "3-party",
+          "profile": [
+            3,
+            3,
+            3
+          ],
+          "same_dims": true,
+          "same_rank_profile": true
+        }
+      },
+      "separations_and_blindness": {
+        "koszul_K_p_grouped": {
+          "M2/Delta4": {
+            "K1": [
+              16,
+              12
+            ],
+            "separated": true
+          },
+          "OA_plus/OA_minus": {
+            "K_p_all_groupings": [
+              4,
+              16,
+              24,
+              16
+            ],
+            "separated": false
+          },
+          "T_sk/S_prime": {
+            "K1": [
+              9,
+              8
+            ],
+            "separated": true
+          },
+          "T_trivial/T_pauli": {
+            "K_p_T_pauli": [
+              4,
+              16,
+              16,
+              4
+            ],
+            "K_p_T_trivial": [
+              4,
+              12,
+              12,
+              4
+            ],
+            "example_grouping": "A=(0),B=(1),C=(2,3)",
+            "separated": true
+          }
+        },
+        "maxrank_ncrank_committed_sibling_text": {
+          "note": "committed sibling text records maxrank separating T_sk/S_prime (2 vs 3) and ncrank = 3 on both"
+        },
+        "rank_vector_functions": {
+          "by_MF4_1": "no rank-vector spectral point can separate matched pairs",
+          "status": "blind on every matched pair (identical rank vectors)"
+        },
+        "slice_rank": {
+          "T_sk/S_prime": [
+            3,
+            3
+          ],
+          "Y3/U3": [
+            3,
+            3
+          ],
+          "note": "blind on these pairs; exact values certified in C06"
+        }
+      },
+      "tensor_ledger": {
+        "<2>_3": {
+          "all_cuts_flat": true,
+          "all_cuts_flat_bool": [
+            true,
+            true,
+            true
+          ],
+          "balanced": true,
+          "dims": [
+            2,
+            2,
+            2
+          ],
+          "profile_ranks": [
+            2,
+            2,
+            2
+          ],
+          "rank_sum_all_masks": 6,
+          "single_cut_rank_vector": [
+            2,
+            2,
+            2
+          ],
+          "support_size": 2
+        },
+        "<3>_3": {
+          "all_cuts_flat": true,
+          "all_cuts_flat_bool": [
+            true,
+            true,
+            true
+          ],
+          "balanced": true,
+          "dims": [
+            3,
+            3,
+            3
+          ],
+          "profile_ranks": [
+            3,
+            3,
+            3
+          ],
+          "rank_sum_all_masks": 9,
+          "single_cut_rank_vector": [
+            3,
+            3,
+            3
+          ],
+          "support_size": 3
+        },
+        "<4>_3": {
+          "all_cuts_flat": true,
+          "all_cuts_flat_bool": [
+            true,
+            true,
+            true
+          ],
+          "balanced": true,
+          "dims": [
+            4,
+            4,
+            4
+          ],
+          "profile_ranks": [
+            4,
+            4,
+            4
+          ],
+          "rank_sum_all_masks": 12,
+          "single_cut_rank_vector": [
+            4,
+            4,
+            4
+          ],
+          "support_size": 4
+        },
+        "<4>_4": {
+          "all_cuts_flat": true,
+          "all_cuts_flat_bool": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "balanced": true,
+          "dims": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "profile_ranks": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "rank_sum_all_masks": 28,
+          "single_cut_rank_vector": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "support_size": 4
+        },
+        "Delta4": {
+          "all_cuts_flat": true,
+          "all_cuts_flat_bool": [
+            true,
+            true,
+            true
+          ],
+          "balanced": true,
+          "dims": [
+            4,
+            4,
+            4
+          ],
+          "profile_ranks": [
+            4,
+            4,
+            4
+          ],
+          "rank_sum_all_masks": 12,
+          "single_cut_rank_vector": [
+            4,
+            4,
+            4
+          ],
+          "support_size": 4
+        },
+        "K4": {
+          "all_cuts_flat": true,
+          "all_cuts_flat_bool": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "balanced": true,
+          "dims": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "profile_ranks": [
+            4,
+            4,
+            16,
+            4,
+            4,
+            4,
+            4
+          ],
+          "rank_sum_all_masks": 40,
+          "single_cut_rank_vector": [
+            4,
+            4,
+            16,
+            4,
+            4,
+            4,
+            4
+          ],
+          "support_size": 16
+        },
+        "M2": {
+          "all_cuts_flat": true,
+          "all_cuts_flat_bool": [
+            true,
+            true,
+            true
+          ],
+          "balanced": true,
+          "dims": [
+            4,
+            4,
+            4
+          ],
+          "profile_ranks": [
+            4,
+            4,
+            4
+          ],
+          "rank_sum_all_masks": 12,
+          "single_cut_rank_vector": [
+            4,
+            4,
+            4
+          ],
+          "support_size": 8
+        },
+        "OA_minus": {
+          "all_cuts_flat": true,
+          "all_cuts_flat_bool": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "balanced": true,
+          "dims": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "profile_ranks": [
+            4,
+            16,
+            16,
+            4,
+            16,
+            4,
+            4
+          ],
+          "rank_sum_all_masks": 64,
+          "single_cut_rank_vector": [
+            4,
+            16,
+            16,
+            4,
+            16,
+            4,
+            4
+          ],
+          "support_size": 16
+        },
+        "OA_plus": {
+          "all_cuts_flat": true,
+          "all_cuts_flat_bool": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "balanced": true,
+          "dims": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "profile_ranks": [
+            4,
+            16,
+            16,
+            4,
+            16,
+            4,
+            4
+          ],
+          "rank_sum_all_masks": 64,
+          "single_cut_rank_vector": [
+            4,
+            16,
+            16,
+            4,
+            16,
+            4,
+            4
+          ],
+          "support_size": 16
+        },
+        "S_prime": {
+          "all_cuts_flat": true,
+          "all_cuts_flat_bool": [
+            true,
+            true,
+            true
+          ],
+          "balanced": true,
+          "dims": [
+            3,
+            3,
+            3
+          ],
+          "profile_ranks": [
+            3,
+            3,
+            3
+          ],
+          "rank_sum_all_masks": 9,
+          "single_cut_rank_vector": [
+            3,
+            3,
+            3
+          ],
+          "support_size": 6
+        },
+        "T_alt": {
+          "all_cuts_flat": true,
+          "all_cuts_flat_bool": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "balanced": true,
+          "dims": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "profile_ranks": [
+            4,
+            4,
+            16,
+            4,
+            16,
+            4,
+            4
+          ],
+          "rank_sum_all_masks": 52,
+          "single_cut_rank_vector": [
+            4,
+            4,
+            16,
+            4,
+            16,
+            4,
+            4
+          ],
+          "support_size": 16
+        },
+        "T_pauli": {
+          "all_cuts_flat": true,
+          "all_cuts_flat_bool": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "balanced": true,
+          "dims": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "profile_ranks": [
+            4,
+            4,
+            16,
+            4,
+            16,
+            4,
+            4
+          ],
+          "rank_sum_all_masks": 52,
+          "single_cut_rank_vector": [
+            4,
+            4,
+            16,
+            4,
+            16,
+            4,
+            4
+          ],
+          "support_size": 16
+        },
+        "T_sk": {
+          "all_cuts_flat": true,
+          "all_cuts_flat_bool": [
+            true,
+            true,
+            true
+          ],
+          "balanced": true,
+          "dims": [
+            3,
+            3,
+            3
+          ],
+          "profile_ranks": [
+            3,
+            3,
+            3
+          ],
+          "rank_sum_all_masks": 9,
+          "single_cut_rank_vector": [
+            3,
+            3,
+            3
+          ],
+          "support_size": 6
+        },
+        "T_trivial": {
+          "all_cuts_flat": true,
+          "all_cuts_flat_bool": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "balanced": true,
+          "dims": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "profile_ranks": [
+            4,
+            4,
+            16,
+            4,
+            16,
+            4,
+            4
+          ],
+          "rank_sum_all_masks": 52,
+          "single_cut_rank_vector": [
+            4,
+            4,
+            16,
+            4,
+            16,
+            4,
+            4
+          ],
+          "support_size": 16
+        },
+        "Td": {
+          "all_cuts_flat": true,
+          "all_cuts_flat_bool": [
+            true,
+            true,
+            true
+          ],
+          "balanced": true,
+          "dims": [
+            2,
+            2,
+            2
+          ],
+          "profile_ranks": [
+            2,
+            2,
+            2
+          ],
+          "rank_sum_all_masks": 6,
+          "single_cut_rank_vector": [
+            2,
+            2,
+            2
+          ],
+          "support_size": 2
+        },
+        "Tx": {
+          "all_cuts_flat": true,
+          "all_cuts_flat_bool": [
+            true,
+            true,
+            true
+          ],
+          "balanced": false,
+          "dims": [
+            2,
+            2,
+            2
+          ],
+          "profile_ranks": [
+            1,
+            2,
+            2
+          ],
+          "rank_sum_all_masks": 5,
+          "single_cut_rank_vector": [
+            1,
+            2,
+            2
+          ],
+          "support_size": 2
+        },
+        "Ty": {
+          "all_cuts_flat": true,
+          "all_cuts_flat_bool": [
+            true,
+            true,
+            true
+          ],
+          "balanced": false,
+          "dims": [
+            2,
+            2,
+            2
+          ],
+          "profile_ranks": [
+            2,
+            2,
+            1
+          ],
+          "rank_sum_all_masks": 5,
+          "single_cut_rank_vector": [
+            2,
+            2,
+            1
+          ],
+          "support_size": 2
+        },
+        "U3": {
+          "all_cuts_flat": true,
+          "all_cuts_flat_bool": [
+            true,
+            true,
+            true
+          ],
+          "balanced": true,
+          "dims": [
+            3,
+            3,
+            3
+          ],
+          "profile_ranks": [
+            3,
+            3,
+            3
+          ],
+          "rank_sum_all_masks": 9,
+          "single_cut_rank_vector": [
+            3,
+            3,
+            3
+          ],
+          "support_size": 6
+        },
+        "W3": {
+          "all_cuts_flat": false,
+          "all_cuts_flat_bool": [
+            false,
+            false,
+            false
+          ],
+          "balanced": true,
+          "dims": [
+            2,
+            2,
+            2
+          ],
+          "profile_ranks": [
+            2,
+            2,
+            2
+          ],
+          "rank_sum_all_masks": 6,
+          "single_cut_rank_vector": [
+            2,
+            2,
+            2
+          ],
+          "support_size": 3
+        },
+        "Y3": {
+          "all_cuts_flat": true,
+          "all_cuts_flat_bool": [
+            true,
+            true,
+            true
+          ],
+          "balanced": true,
+          "dims": [
+            3,
+            3,
+            3
+          ],
+          "profile_ranks": [
+            3,
+            3,
+            3
+          ],
+          "rank_sum_all_masks": 9,
+          "single_cut_rank_vector": [
+            3,
+            3,
+            3
+          ],
+          "support_size": 3
+        }
+      }
+    },
+    "definitions_and_caps": {
+      "arithmetic": "int and fractions.Fraction only",
+      "caps": {
+        "four_party_rank_basis_pair_laws_checked_pairs": 49,
+        "four_party_rank_basis_tensors": 7,
+        "koszul_grouped_4party_dims": "(4, 4, 16)",
+        "koszul_grouped_4party_groupings": 12,
+        "koszul_grouped_4party_p_max": 3,
+        "koszul_p_max": 3,
+        "koszul_three_party_dims_max": 4,
+        "note": "bounded exact computations certify finite facts only; no bounded scan is promoted to an unbounded or asymptotic theorem",
+        "slice_rank_obstruction_block_pairs_max": 6,
+        "slice_rank_three_party_dims_max": 4,
+        "small_4party_rank_vector_scan_support_max": 4,
+        "small_4party_rank_vector_scan_vectors_max": 22
+      },
+      "definitions": {
+        "canonical_masks": {
+          "k=3": [
+            1,
+            3,
+            5
+          ],
+          "k=4": [
+            1,
+            3,
+            5,
+            7,
+            9,
+            11,
+            13
+          ]
+        },
+        "cut_rank": "R_A(T) = rank of the flattening matrix across A | A^c; equals R_{A^c}(T)",
+        "fields": "Q for every exact certificate (int, Fraction); C only for cited spectral statements",
+        "koszul_flattening": "K_p(T): Lambda^p A (x) B^* -> Lambda^{p+1} A (x) C, omega (x) beta |-> sum_{i,j,k} T^{ijk} beta(b_j) (a_i ^ omega) (x) c_k",
+        "matched_profile_pair": "two tensors with identical labelled flattening-rank (and spectrum) profiles; declared catalogue pairs listed in C09",
+        "party_set": "[k] = {0,...,k-1}; canonical cut masks contain party 0 and not the full mask",
+        "rank_vector": "v(T) = (R_m(T)) over canonical masks; semiring ops v(T (+) S)=v(T)+v(S), v(T (x) S)=v(T) o v(S)",
+        "restriction": "S <= T iff S = (A_0 (x) ... (x) A_{k-1}) T for linear maps A_i (possibly singular/rectangular)",
+        "single_cut_flattening_rank": "candidate phi_m(T) = R_m(T) for canonical mask m",
+        "slice_rank_3party": "S(T)=min{S_x(T_X)+S_y(T_Y)+S_z(T_Z): T=T_X+T_Y+T_Z}, where S_p(U)=rank of flattening across party p (Alman 2021 Sec. 2; equals minimum number of party-p slices)",
+        "universal_spectral_point": "phi on nonzero tensors with (S1) phi(<r>_k)=r; (S2) S<=T => phi(S)<=phi(T); (S3) phi(S (x) T)=phi(S)phi(T); (S4) phi(S (+) T)=phi(S)+phi(T)"
+      },
+      "no_floating_point": true,
+      "no_randomness": true,
+      "no_sibling_imports": true,
+      "no_wall_clock": true
+    },
+    "four_party_rank_candidate_axiom_audit": {
+      "candidate_values_on_matched_pairs": {
+        "OA_minus": {
+          "geom7_product": 1048576,
+          "max7": 16,
+          "mean7": "64/7",
+          "min7": 4,
+          "prod22": 4096,
+          "two_two_mean": "16"
+        },
+        "OA_plus": {
+          "geom7_product": 1048576,
+          "max7": 16,
+          "mean7": "64/7",
+          "min7": 4,
+          "prod22": 4096,
+          "two_two_mean": "16"
+        },
+        "T_pauli": {
+          "geom7_product": 262144,
+          "max7": 16,
+          "mean7": "52/7",
+          "min7": 4,
+          "prod22": 1024,
+          "two_two_mean": "12"
+        },
+        "T_trivial": {
+          "geom7_product": 262144,
+          "max7": 16,
+          "mean7": "52/7",
+          "min7": 4,
+          "prod22": 1024,
+          "two_two_mean": "12"
+        }
+      },
+      "candidates": {
+        "geom7": {
+          "additivity_witness": {
+            "G(u+v)^7": 2592,
+            "compare_(2 G(u))^7": 2048,
+            "equal_products": true,
+            "note": "exact integer comparison avoids irrational 7th roots",
+            "prod_u": 16,
+            "prod_v": 16,
+            "strict_superadditivity": true,
+            "u": [
+              2,
+              1,
+              2,
+              1,
+              2,
+              1,
+              2
+            ],
+            "v": [
+              1,
+              2,
+              2,
+              1,
+              1,
+              2,
+              2
+            ]
+          },
+          "definition": "(prod_m R_m)^{1/7}",
+          "monotone": true,
+          "multiplicative": true,
+          "normalized": true
+        },
+        "max7": {
+          "additivity": "not refuted in declared cap",
+          "definition": "max_m R_m",
+          "finite_cap": {
+            "disjoint_argmax_pair": null,
+            "rank_vector_count": 22,
+            "status": "no pair with disjoint argmax sets was found in the declared bounded scan; not promoted to a general claim",
+            "support_max": 4
+          },
+          "monotone": true,
+          "multiplicativity": "not refuted in declared cap",
+          "normalized": true
+        },
+        "mean7": {
+          "additive": true,
+          "definition": "(1/7) sum_m R_m",
+          "multiplicative": false,
+          "multiplicativity_witness": {
+            "equal": false,
+            "mean(u o v)": "17/7",
+            "mean(u)*mean(v)": "121/49",
+            "u": [
+              2,
+              1,
+              2,
+              1,
+              2,
+              1,
+              2
+            ],
+            "v": [
+              2,
+              2,
+              1,
+              1,
+              2,
+              2,
+              1
+            ]
+          },
+          "normalized": true
+        },
+        "min7": {
+          "additive": false,
+          "additivity_witness": {
+            "a": [
+              1,
+              1,
+              2,
+              2,
+              2,
+              2,
+              1
+            ],
+            "a+b": [
+              3,
+              3,
+              4,
+              4,
+              4,
+              3,
+              3
+            ],
+            "b": [
+              2,
+              2,
+              2,
+              2,
+              2,
+              1,
+              2
+            ],
+            "min(a)": 1,
+            "min(a+b)": 3,
+            "min(b)": 1,
+            "note": "separate bounded max7 scan recorded below",
+            "strict_superadditive": true
+          },
+          "definition": "min_m R_m",
+          "monotone": true,
+          "normalized": true
+        },
+        "prod22": {
+          "definition": "R_{01} R_{02} R_{03}",
+          "monotone": true,
+          "multiplicative": true,
+          "normalization_witness": {
+            "expected": 2,
+            "tensor": "<2>_4",
+            "value": 8,
+            "vector": [
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2
+            ]
+          },
+          "normalized": false
+        },
+        "two_two_mean": {
+          "additive": true,
+          "definition": "(R_{01}+R_{02}+R_{03})/3, indices (1,2,4) in mask order",
+          "multiplicative": false,
+          "multiplicativity_witness": {
+            "equal": false,
+            "two_two_mean(u o v)": "8/3",
+            "two_two_mean(u)*two_two_mean(v)": "25/9",
+            "u": [
+              2,
+              1,
+              2,
+              1,
+              2,
+              1,
+              2
+            ],
+            "v": [
+              2,
+              2,
+              1,
+              1,
+              2,
+              2,
+              1
+            ]
+          },
+          "normalized": true
+        }
+      },
+      "fails": [],
+      "matched_pair_blindness": {
+        "OA_plus/OA_minus": true,
+        "T_pauli/T_alt": true,
+        "T_trivial/T_alt": true,
+        "T_trivial/T_pauli": true
+      },
+      "note": "All candidates are functions of the 4-party cut-rank vector, so by MF4-1 none can satisfy all four axioms unless it is a single-cut rank; exact witness failures illustrate the obstruction and show blindness on matched pairs.",
+      "paired_tensor_min7_witness": {
+        "a": {
+          "name": "pair23_2",
+          "vector": [
+            1,
+            1,
+            2,
+            2,
+            2,
+            2,
+            1
+          ]
+        },
+        "b": {
+          "name": "Tb=|0000>+|1101>",
+          "sum": [
+            3,
+            3,
+            4,
+            4,
+            4,
+            3,
+            3
+          ],
+          "vector": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            1,
+            2
+          ]
+        }
+      }
+    },
+    "four_party_rank_vector_classification": {
+      "basis": {
+        "determinant": "-8",
+        "inverse_exists": true,
+        "names": [
+          "unit1",
+          "pair01_2",
+          "pair02_2",
+          "pair03_2",
+          "pair12_2",
+          "pair13_2",
+          "pair23_2"
+        ],
+        "tensors": [
+          {
+            "dims": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "name": "unit1",
+            "rank_vector": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "support": {
+              "(0, 0, 0, 0)": "1"
+            }
+          },
+          {
+            "dims": [
+              2,
+              2,
+              1,
+              1
+            ],
+            "name": "pair01_2",
+            "rank_vector": [
+              2,
+              1,
+              2,
+              1,
+              2,
+              1,
+              2
+            ],
+            "support": {
+              "(0, 0, 0, 0)": "1",
+              "(1, 1, 0, 0)": "1"
+            }
+          },
+          {
+            "dims": [
+              2,
+              1,
+              2,
+              1
+            ],
+            "name": "pair02_2",
+            "rank_vector": [
+              2,
+              2,
+              1,
+              1,
+              2,
+              2,
+              1
+            ],
+            "support": {
+              "(0, 0, 0, 0)": "1",
+              "(1, 0, 1, 0)": "1"
+            }
+          },
+          {
+            "dims": [
+              2,
+              1,
+              1,
+              2
+            ],
+            "name": "pair03_2",
+            "rank_vector": [
+              2,
+              2,
+              2,
+              2,
+              1,
+              1,
+              1
+            ],
+            "support": {
+              "(0, 0, 0, 0)": "1",
+              "(1, 0, 0, 1)": "1"
+            }
+          },
+          {
+            "dims": [
+              1,
+              2,
+              2,
+              1
+            ],
+            "name": "pair12_2",
+            "rank_vector": [
+              1,
+              2,
+              2,
+              1,
+              1,
+              2,
+              2
+            ],
+            "support": {
+              "(0, 0, 0, 0)": "1",
+              "(0, 1, 1, 0)": "1"
+            }
+          },
+          {
+            "dims": [
+              1,
+              2,
+              1,
+              2
+            ],
+            "name": "pair13_2",
+            "rank_vector": [
+              1,
+              2,
+              1,
+              2,
+              2,
+              1,
+              2
+            ],
+            "support": {
+              "(0, 0, 0, 0)": "1",
+              "(0, 1, 0, 1)": "1"
+            }
+          },
+          {
+            "dims": [
+              1,
+              1,
+              2,
+              2
+            ],
+            "name": "pair23_2",
+            "rank_vector": [
+              1,
+              1,
+              2,
+              2,
+              2,
+              2,
+              1
+            ],
+            "support": {
+              "(0, 0, 0, 0)": "1",
+              "(0, 0, 1, 1)": "1"
+            }
+          }
+        ]
+      },
+      "catalogue_basis_coordinates": {
+        "<4>_4": [
+          "4",
+          "-4",
+          "-4",
+          "4",
+          "-4",
+          "4",
+          "4"
+        ],
+        "K4": [
+          "4",
+          "2",
+          "-4",
+          "-2",
+          "2",
+          "4",
+          "-2"
+        ],
+        "OA_minus": [
+          "-2",
+          "8",
+          "8",
+          "-14",
+          "8",
+          "-2",
+          "-2"
+        ],
+        "OA_plus": [
+          "-2",
+          "8",
+          "8",
+          "-14",
+          "8",
+          "-2",
+          "-2"
+        ],
+        "T_alt": [
+          "-2",
+          "8",
+          "2",
+          "-8",
+          "2",
+          "4",
+          "-2"
+        ],
+        "T_pauli": [
+          "-2",
+          "8",
+          "2",
+          "-8",
+          "2",
+          "4",
+          "-2"
+        ],
+        "T_trivial": [
+          "-2",
+          "8",
+          "2",
+          "-8",
+          "2",
+          "4",
+          "-2"
+        ]
+      },
+      "catalogue_rank_vectors": {
+        "<4>_4": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "K4": [
+          4,
+          4,
+          16,
+          4,
+          4,
+          4,
+          4
+        ],
+        "OA_minus": [
+          4,
+          16,
+          16,
+          4,
+          16,
+          4,
+          4
+        ],
+        "OA_plus": [
+          4,
+          16,
+          16,
+          4,
+          16,
+          4,
+          4
+        ],
+        "T_alt": [
+          4,
+          4,
+          16,
+          4,
+          16,
+          4,
+          4
+        ],
+        "T_pauli": [
+          4,
+          4,
+          16,
+          4,
+          16,
+          4,
+          4
+        ],
+        "T_trivial": [
+          4,
+          4,
+          16,
+          4,
+          16,
+          4,
+          4
+        ]
+      },
+      "deduction_steps": [
+        "Step 1: the 7 basis rank vectors are achieved by explicit exact tensors (unit <1>_4 and six rank-2 pair-GHZ tensors); their 7x7 matrix has determinant -8, so they span Q^7.",
+        "Step 2: additivity of phi on direct sums extends uniquely to a Q-linear functional c.v on the monoid of achievable rank vectors, because any achievable v satisfies N v + sum_{p_i<0} (-p_i) u_i = sum_{p_i>0} p_i u_i for integers N>0, p_i derived from v = sum alpha_i u_i (alpha in Q).",
+        "Step 3: multiplicativity on T_i (x) T_j gives B(u_i,u_j)=0 for the bilinear form B(x,y)=c.(x o y)-(c.x)(c.y); w.l.o.g. u_i span Q^7 and B is bilinear, so B vanishes identically on Q^7 x Q^7.",
+        "Step 4: evaluating B at standard basis vectors gives c_m(1-c_m)=0 and c_m c_n=0 (m != n); over R (field) idempotents are 0 or 1, and normalization c.1=1 forces exactly one c_m=1.",
+        "Step 5: conversely each one-hot c is exactly the single-cut flattening rank R_m, which satisfies all four axioms by exact rank subadditivity/multiplicativity/normalization (checked on witnesses and proved by standard matrix rank facts)."
+      ],
+      "fails": [],
+      "fields": "Q exact certificates; deduction over R (hence Q)",
+      "hypotheses": [
+        "rank-vector dependence (fibres factor through the 7 canonical cut ranks)",
+        "normalization on diagonal tensors",
+        "additivity under direct sum",
+        "multiplicativity under tensor product"
+      ],
+      "matched_pairs_blind_by_rank_vector": {
+        "OA_plus/OA_minus": true,
+        "T_trivial/T_pauli/T_alt": true
+      },
+      "note": "SM2-1 established the 3-party rank-vector no-go; this theorem extends it to k=4. No new spectral point is produced: the only rank-vector spectral points are the 7 single-cut ranks.",
+      "one_hot_solutions": [
+        {
+          "all_bilinear_forms_zero": true,
+          "coefficients": [
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "index": 0,
+          "normalization": "1"
+        },
+        {
+          "all_bilinear_forms_zero": true,
+          "coefficients": [
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "index": 1,
+          "normalization": "1"
+        },
+        {
+          "all_bilinear_forms_zero": true,
+          "coefficients": [
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "index": 2,
+          "normalization": "1"
+        },
+        {
+          "all_bilinear_forms_zero": true,
+          "coefficients": [
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          "index": 3,
+          "normalization": "1"
+        },
+        {
+          "all_bilinear_forms_zero": true,
+          "coefficients": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0"
+          ],
+          "index": 4,
+          "normalization": "1"
+        },
+        {
+          "all_bilinear_forms_zero": true,
+          "coefficients": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0"
+          ],
+          "index": 5,
+          "normalization": "1"
+        },
+        {
+          "all_bilinear_forms_zero": true,
+          "coefficients": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1"
+          ],
+          "index": 6,
+          "normalization": "1"
+        }
+      ],
+      "semiring_law_failures": [],
+      "semiring_laws_checked_pairs": 49,
+      "single_cut_axiom_checks": {
+        "1": {
+          "additivity_witness": true,
+          "monotonicity_witness": true,
+          "multiplicativity_witness": true,
+          "normalization_<1,2,3>": true
+        },
+        "11": {
+          "additivity_witness": true,
+          "monotonicity_witness": true,
+          "multiplicativity_witness": true,
+          "normalization_<1,2,3>": true
+        },
+        "13": {
+          "additivity_witness": true,
+          "monotonicity_witness": true,
+          "multiplicativity_witness": true,
+          "normalization_<1,2,3>": true
+        },
+        "3": {
+          "additivity_witness": true,
+          "monotonicity_witness": true,
+          "multiplicativity_witness": true,
+          "normalization_<1,2,3>": true
+        },
+        "5": {
+          "additivity_witness": true,
+          "monotonicity_witness": true,
+          "multiplicativity_witness": true,
+          "normalization_<1,2,3>": true
+        },
+        "7": {
+          "additivity_witness": true,
+          "monotonicity_witness": true,
+          "multiplicativity_witness": true,
+          "normalization_<1,2,3>": true
+        },
+        "9": {
+          "additivity_witness": true,
+          "monotonicity_witness": true,
+          "multiplicativity_witness": true,
+          "normalization_<1,2,3>": true
+        }
+      },
+      "statement": "Let phi be a function on nonzero 4-party tensors with values in R>=0 depending only on the 7 canonical cut-flattening ranks. If phi is normalised (phi(<r>_4)=r), additive under direct sum and multiplicative under tensor product, then phi(T) equals one of the 7 single-cut flattening ranks R_m(T). Monotonicity is not used.",
+      "theorem": "MF4-1"
+    },
+    "koszul_monotonicity_no_go": {
+      "ambient_dimension_formula": {
+        "formula": "K1(<r>_3 embedded in dims d) = r (d - 1)",
+        "values": {
+          "2": {
+            "2": 2,
+            "3": 4,
+            "4": 6
+          },
+          "3": {
+            "3": 6,
+            "4": 9,
+            "5": 12
+          }
+        }
+      },
+      "claim": "MF4-6 Koszul flattening rank fails restriction monotonicity",
+      "fails": [],
+      "primary_counterexample": {
+        "conclusion": "S = (A (x) B (x) C) <2>_3 is a restriction of <2>_3 but K1(S)=4 > 2=K1(<2>_3): K1 is not restriction-monotone.",
+        "image": {
+          "K1": 4,
+          "dims": [
+            3,
+            3,
+            3
+          ],
+          "support": {
+            "(0, 0, 0)": "1",
+            "(0, 1, 1)": "1",
+            "(1, 0, 0)": "1",
+            "(1, 1, 1)": "1"
+          }
+        },
+        "local_maps": {
+          "A": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "B": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "C": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "det_A_square": "0 (3x2, rank 1)",
+          "ranks": [
+            1,
+            2,
+            2
+          ]
+        },
+        "source": {
+          "K1": 2,
+          "dims": [
+            2,
+            2,
+            2
+          ],
+          "name": "<2>_3",
+          "support": {
+            "(0, 0, 0)": "1",
+            "(1, 1, 1)": "1"
+          }
+        }
+      },
+      "rank_one_ambient_counterexample": {
+        "image": {
+          "K1": 2,
+          "dims": [
+            3,
+            3,
+            3
+          ],
+          "name": "|000> in dims (3,3,3)",
+          "support": {
+            "(0, 0, 0)": "1"
+          }
+        },
+        "note": "inclusion maps are injective; K1 rises 0 -> 2 due to ambient dim",
+        "source": {
+          "K1": 0,
+          "dims": [
+            1,
+            1,
+            1
+          ],
+          "name": "<1>_3"
+        }
+      },
+      "raw_K1_axiom_failures": {
+        "additivity_fails": true,
+        "additivity_witness": {
+          "K1(W3 (+) Tx)": 12,
+          "K1(W3)+K1(Tx)": 4
+        },
+        "multiplicativity_fails": true,
+        "multiplicativity_witness": {
+          "K1(W3 (x) W3)": 12,
+          "K1(W3)^2": 4
+        },
+        "normalization_fails": true,
+        "normalization_witness": {
+          "K1(<4>_3)": 12,
+          "expected": 4
+        }
+      },
+      "scope_note": "K_p rank is GL-invariant for square invertible local maps within a fixed format (not claimed as a spectral point); monotonicity fails under singular/ambient-changing restrictions, so K_p is an algebraic separator, not a restriction-monotone invariant.",
+      "unit_normalized_candidate": {
+        "additivity_refuted_at_W3_plus_Tx": false,
+        "formula": "(1 + sqrt(1 + 4 K1))/2 (exact square discriminants)",
+        "multiplicativity_refuted_at_W3xW3": false,
+        "phi_K_Tx": "2",
+        "phi_K_W3": "2",
+        "phi_K_W3_plus_Tx": "4",
+        "phi_K_W3xW3": "4",
+        "phi_K_on_<2,3,4>": {
+          "2": {
+            "K1": 2,
+            "discriminant": 9,
+            "phi_K": "2",
+            "sqrt_disc": 3
+          },
+          "3": {
+            "K1": 6,
+            "discriminant": 25,
+            "phi_K": "3",
+            "sqrt_disc": 5
+          },
+          "4": {
+            "K1": 12,
+            "discriminant": 49,
+            "phi_K": "4",
+            "sqrt_disc": 7
+          }
+        },
+        "status": "normalization on units holds; multiplicativity/additivity uncertified within declared witnesses",
+        "witness": "W3: K1=2, phi_K=2; W3 (x) W3: K1=12, phi_K=4 = 2*2 (multiplicativity NOT refuted at this witness); W3 (+) Tx: K1=12, phi_K=4 = 2+2 (additivity NOT refuted)"
+      }
+    },
+    "koszul_values_and_groupings": {
+      "axiom_note": "Koszul rank K_p is GL-invariant within a fixed format (checked in C08 that it is NOT restriction-monotone across formats); raw K_p fails normalization/additivity/multiplicativity as in committed sibling audits, reproduced in C08.",
+      "claim": "MF4-5 Koszul flattening ranks on declared 3-party catalogue and all 12 4-party groupings; OA blind; T_trivial/T_pauli separated by grouping-sensitive spectra; min/max over groupings blind",
+      "comparisons": {
+        "K4_vs_T_pauli": {
+          "K4": [
+            [
+              4,
+              16,
+              16,
+              4
+            ],
+            [
+              4,
+              16,
+              24,
+              16
+            ],
+            [
+              4,
+              16,
+              16,
+              4
+            ],
+            [
+              4,
+              16,
+              16,
+              4
+            ],
+            [
+              4,
+              16,
+              16,
+              4
+            ],
+            [
+              4,
+              16,
+              24,
+              16
+            ],
+            [
+              4,
+              16,
+              24,
+              16
+            ],
+            [
+              4,
+              16,
+              16,
+              4
+            ],
+            [
+              4,
+              16,
+              16,
+              4
+            ],
+            [
+              4,
+              16,
+              16,
+              4
+            ],
+            [
+              4,
+              16,
+              24,
+              16
+            ],
+            [
+              4,
+              16,
+              16,
+              4
+            ]
+          ],
+          "T_pauli": [
+            [
+              4,
+              16,
+              16,
+              4
+            ],
+            [
+              4,
+              16,
+              24,
+              16
+            ],
+            [
+              4,
+              16,
+              24,
+              16
+            ],
+            [
+              4,
+              16,
+              16,
+              4
+            ],
+            [
+              4,
+              16,
+              24,
+              16
+            ],
+            [
+              4,
+              16,
+              24,
+              16
+            ],
+            [
+              4,
+              16,
+              24,
+              16
+            ],
+            [
+              4,
+              16,
+              24,
+              16
+            ],
+            [
+              4,
+              12,
+              12,
+              4
+            ],
+            [
+              4,
+              16,
+              24,
+              16
+            ],
+            [
+              4,
+              16,
+              24,
+              16
+            ],
+            [
+              4,
+              12,
+              12,
+              4
+            ]
+          ],
+          "identical": false
+        },
+        "OA_plus_vs_OA_minus_identical_all_groupings": true,
+        "T_trivial_vs_T_pauli": {
+          "K1_max_T_pauli": 16,
+          "K1_max_T_trivial": 16,
+          "K1_min_T_pauli": 12,
+          "K1_min_T_trivial": 12,
+          "min_over_groupings_blind": true,
+          "note": "grouping-min and grouping-max K1 are GL-invariant separators on this pair only if the full multiset is used; the scalar min/max are blind",
+          "separated_groupings": [
+            {
+              "T_pauli": [
+                4,
+                16,
+                16,
+                4
+              ],
+              "T_trivial": [
+                4,
+                12,
+                12,
+                4
+              ],
+              "grouping": {
+                "A": [
+                  0
+                ],
+                "B": [
+                  1
+                ],
+                "C": [
+                  2,
+                  3
+                ]
+              }
+            },
+            {
+              "T_pauli": [
+                4,
+                16,
+                16,
+                4
+              ],
+              "T_trivial": [
+                4,
+                12,
+                12,
+                4
+              ],
+              "grouping": {
+                "A": [
+                  1
+                ],
+                "B": [
+                  0
+                ],
+                "C": [
+                  2,
+                  3
+                ]
+              }
+            }
+          ],
+          "separated_groupings_count": 2
+        }
+      },
+      "fails": [],
+      "four_party_grouped": {
+        "<4>_4": {
+          "K1_distinct_values": [
+            12
+          ],
+          "K1_histogram": {
+            "12": 12
+          },
+          "K1_max": 12,
+          "K1_min": 12,
+          "K2_distinct_values": [
+            12
+          ],
+          "rows": [
+            {
+              "K_p": [
+                4,
+                12,
+                12,
+                4
+              ],
+              "grouping": {
+                "A": [
+                  0
+                ],
+                "B": [
+                  1
+                ],
+                "C": [
+                  2,
+                  3
+                ]
+              }
+            },
+            {
+              "K_p": [
+                4,
+                12,
+                12,
+                4
+              ],
+              "grouping": {
+                "A": [
+                  0
+                ],
+                "B": [
+                  2
+                ],
+                "C": [
+                  1,
+                  3
+                ]
+              }
+            },
+            {
+              "K_p": [
+                4,
+                12,
+                12,
+                4
+              ],
+              "grouping": {
+                "A": [
+                  0
+                ],
+                "B": [
+                  3
+                ],
+                "C": [
+                  1,
+                  2
+                ]
+              }
+            },
+            {
+              "K_p": [
+                4,
+                12,
+                12,
+                4
+              ],
+              "grouping": {
+                "A": [
+                  1
+                ],
+                "B": [
+                  0
+                ],
+                "C": [
+                  2,
+                  3
+                ]
+              }
+            },
+            {
+              "K_p": [
+                4,
+                12,
+                12,
+                4
+              ],
+              "grouping": {
+                "A": [
+                  1
+                ],
+                "B": [
+                  2
+                ],
+                "C": [
+                  0,
+                  3
+                ]
+              }
+            },
+            {
+              "K_p": [
+                4,
+                12,
+                12,
+                4
+              ],
+              "grouping": {
+                "A": [
+                  1
+                ],
+                "B": [
+                  3
+                ],
+                "C": [
+                  0,
+                  2
+                ]
+              }
+            },
+            {
+              "K_p": [
+                4,
+                12,
+                12,
+                4
+              ],
+              "grouping": {
+                "A": [
+                  2
+                ],
+                "B": [
+                  0
+                ],
+                "C": [
+                  1,
+                  3
+                ]
+              }
+            },
+            {
+              "K_p": [
+                4,
+                12,
+                12,
+                4
+              ],
+              "grouping": {
+                "A": [
+                  2
+                ],
+                "B": [
+                  1
+                ],
+                "C": [
+                  0,
+                  3
+                ]
+              }
+            },
+            {
+              "K_p": [
+                4,
+                12,
+                12,
+                4
+              ],
+              "grouping": {
+                "A": [
+                  2
+                ],
+                "B": [
+                  3
+                ],
+                "C": [
+                  0,
+                  1
+                ]
+              }
+            },
+            {
+              "K_p": [
+                4,
+                12,
+                12,
+                4
+              ],
+              "grouping": {
+                "A": [
+                  3
+                ],
+                "B": [
+                  0
+                ],
+                "C": [
+                  1,
+                  2
+                ]
+              }
+            },
+            {
+              "K_p": [
+                4,
+                12,
+                12,
+                4
+              ],
+              "grouping": {
+                "A": [
+                  3
+                ],
+                "B": [
+                  1
+                ],
+                "C": [
+                  0,
+                  2
+                ]
+              }
+            },
+            {
+              "K_p": [
+                4,
+                12,
+                12,
+                4
+              ],
+              "grouping": {
+                "A": [
+                  3
+                ],
+                "B": [
+                  2
+                ],
+                "C": [
+                  0,
+                  1
+                ]
+              }
+            }
+          ]
+        },
+        "K4": {
+          "K1_distinct_values": [
+            16
+          ],
+          "K1_histogram": {
+            "16": 12
+          },
+          "K1_max": 16,
+          "K1_min": 16,
+          "K2_distinct_values": [
+            16,
+            24
+          ],
+          "rows": [
+            {
+              "K_p": [
+                4,
+                16,
+                16,
+                4
+              ],
+              "grouping": {
+                "A": [
+                  0
+                ],
+                "B": [
+                  1
+                ],
+                "C": [
+                  2,
+                  3
+                ]
+              }
+            },
+            {
+              "K_p": [
+                4,
+                16,
+                24,
+                16
+              ],
+              "grouping": {
+                "A": [
+                  0
+                ],
+                "B": [
+                  2
+                ],
+                "C": [
+                  1,
+                  3
+                ]
+              }
+            },
+            {
+              "K_p": [
+                4,
+                16,
+                16,
+                4
+              ],
+              "grouping": {
+                "A": [
+                  0
+                ],
+                "B": [
+                  3
+                ],
+                "C": [
+                  1,
+                  2
+                ]
+              }
+            },
+            {
+              "K_p": [
+                4,
+                16,
+                16,
+                4
+              ],
+              "grouping": {
+                "A": [
+                  1
+                ],
+                "B": [
+                  0
+                ],
+                "C": [
+                  2,
+                  3
+                ]
+              }
+            },
+            {
+              "K_p": [
+                4,
+                16,
+                16,
+                4
+              ],
+              "grouping": {
+                "A": [
+                  1
+                ],
+                "B": [
+                  2
+                ],
+                "C": [
+                  0,
+                  3
+                ]
+              }
+            },
+            {
+              "K_p": [
+                4,
+                16,
+                24,
+                16
+              ],
+              "grouping": {
+                "A": [
+                  1
+                ],
+                "B": [
+                  3
+                ],
+                "C": [
+                  0,
+                  2
+                ]
+              }
+            },
+            {
+              "K_p": [
+                4,
+                16,
+                24,
+                16
+              ],
+              "grouping": {
+                "A": [
+                  2
+                ],
+                "B": [
+                  0
+                ],
+                "C": [
+                  1,
+                  3
+                ]
+              }
+            },
+            {
+              "K_p": [
+                4,
+                16,
+                16,
+                4
+              ],
+              "grouping": {
+                "A": [
+                  2
+                ],
+                "B": [
+                  1
+                ],
+                "C": [
+                  0,
+                  3
+                ]
+              }
+            },
+            {
+              "K_p": [
+                4,
+                16,
+                16,
+                4
+              ],
+              "grouping": {
+                "A": [
+                  2
+                ],
+                "B": [
+                  3
+                ],
+                "C": [
+                  0,
+                  1
+                ]
+              }
+            },
+            {
+              "K_p": [
+                4,
+                16,
+                16,
+                4
+              ],
+              "grouping": {
+                "A": [
+                  3
+                ],
+                "B": [
+                  0
+                ],
+                "C": [
+                  1,
+                  2
+                ]
+              }
+            },
+            {
+              "K_p": [
+                4,
+                16,
+                24,
+                16
+              ],
+              "grouping": {
+                "A": [
+                  3
+                ],
+                "B": [
+                  1
+                ],
+                "C": [
+                  0,
+                  2
+                ]
+              }
+            },
+            {
+              "K_p": [
+                4,
+                16,
+                16,
+                4
+              ],
+              "grouping": {
+                "A": [
+                  3
+                ],
+                "B": [
+                  2
+                ],
+                "C": [
+                  0,
+                  1
+                ]
+              }
+            }
+          ]
+        },
+        "OA_minus": {
+          "K1_distinct_values": [
+            16
+          ],
+          "K1_histogram": {
+            "16": 12
+          },
+          "K1_max": 16,
+          "K1_min": 16,
+          "K2_distinct_values": [
+            24
+          ],
+          "rows": [
+            {
+              "K_p": [
+                4,
+                16,
+                24,
+                16
+              ],
+              "grouping": {
+                "A": [
+                  0
+                ],
+                "B": [
+                  1
+                ],
+                "C": [
+                  2,
+                  3
+                ]
+              }
+            },
+            {
+              "K_p": [
+                4,
+                16,
+                24,
+                16
+              ],
+              "grouping": {
+                "A": [
+                  0
+                ],
+                "B": [
+                  2
+                ],
+                "C": [
+                  1,
+                  3
+                ]
+              }
+            },
+            {
+              "K_p": [
+                4,
+                16,
+                24,
+                16
+              ],
+              "grouping": {
+                "A": [
+                  0
+                ],
+                "B": [
+                  3
+                ],
+                "C": [
+                  1,
+                  2
+                ]
+              }
+            },
+            {
+              "K_p": [
+                4,
+                16,
+                24,
+                16
+              ],
+              "grouping": {
+                "A": [
+                  1
+                ],
+                "B": [
+                  0
+                ],
+                "C": [
+                  2,
+                  3
+                ]
+              }
+            },
+            {
+              "K_p": [
+                4,
+                16,
+                24,
+                16
+              ],
+              "grouping": {
+                "A": [
+                  1
+                ],
+                "B": [
+                  2
+                ],
+                "C": [
+                  0,
+                  3
+                ]
+              }
+            },
+            {
+              "K_p": [
+                4,
+                16,
+                24,
+                16
+              ],
+              "grouping": {
+                "A": [
+                  1
+                ],
+                "B": [
+                  3
+                ],
+                "C": [
+                  0,
+                  2
+                ]
+              }
+            },
+            {
+              "K_p": [
+                4,
+                16,
+                24,
+                16
+              ],
+              "grouping": {
+                "A": [
+                  2
+                ],
+                "B": [
+                  0
+                ],
+                "C": [
+                  1,
+                  3
+                ]
+              }
+            },
+            {
+              "K_p": [
+                4,
+                16,
+                24,
+                16
+              ],
+              "grouping": {
+                "A": [
+                  2
+                ],
+                "B": [
+                  1
+                ],
+                "C": [
+                  0,
+                  3
+                ]
+              }
+            },
+            {
+              "K_p": [
+                4,
+                16,
+                24,
+                16
+              ],
+              "grouping": {
+                "A": [
+                  2
+                ],
+                "B": [
+                  3
+                ],
+                "C": [
+                  0,
+                  1
+                ]
+              }
+            },
+            {
+              "K_p": [
+                4,
+                16,
+                24,
+                16
+              ],
+              "grouping": {
+                "A": [
+                  3
+                ],
+                "B": [
+                  0
+                ],
+                "C": [
+                  1,
+                  2
+                ]
+              }
+            },
+            {
+              "K_p": [
+                4,
+                16,
+                24,
+                16
+              ],
+              "grouping": {
+                "A": [
+                  3
+                ],
+                "B": [
+                  1
+                ],
+                "C": [
+                  0,
+                  2
+                ]
+              }
+            },
+            {
+              "K_p": [
+                4,
+                16,
+                24,
+                16
+              ],
+              "grouping": {
+                "A": [
+                  3
+                ],
+                "B": [
+                  2
+                ],
+                "C": [
+                  0,
+                  1
+                ]
+              }
+            }
+          ]
+        },
+        "OA_plus": {
+          "K1_distinct_values": [
+            16
+          ],
+          "K1_histogram": {
+            "16": 12
+          },
+          "K1_max": 16,
+          "K1_min": 16,
+          "K2_distinct_values": [
+            24
+          ],
+          "rows": [
+            {
+              "K_p": [
+                4,
+                16,
+                24,
+                16
+              ],
+              "grouping": {
+                "A": [
+                  0
+                ],
+                "B": [
+                  1
+                ],
+                "C": [
+                  2,
+                  3
+                ]
+              }
+            },
+            {
+              "K_p": [
+                4,
+                16,
+                24,
+                16
+              ],
+              "grouping": {
+                "A": [
+                  0
+                ],
+                "B": [
+                  2
+                ],
+                "C": [
+                  1,
+                  3
+                ]
+              }
+            },
+            {
+              "K_p": [
+                4,
+                16,
+                24,
+                16
+              ],
+              "grouping": {
+                "A": [
+                  0
+                ],
+                "B": [
+                  3
+                ],
+                "C": [
+                  1,
+                  2
+                ]
+              }
+            },
+            {
+              "K_p": [
+                4,
+                16,
+                24,
+                16
+              ],
+              "grouping": {
+                "A": [
+                  1
+                ],
+                "B": [
+                  0
+                ],
+                "C": [
+                  2,
+                  3
+                ]
+              }
+            },
+            {
+              "K_p": [
+                4,
+                16,
+                24,
+                16
+              ],
+              "grouping": {
+                "A": [
+                  1
+                ],
+                "B": [
+                  2
+                ],
+                "C": [
+                  0,
+                  3
+                ]
+              }
+            },
+            {
+              "K_p": [
+                4,
+                16,
+                24,
+                16
+              ],
+              "grouping": {
+                "A": [
+                  1
+                ],
+                "B": [
+                  3
+                ],
+                "C": [
+                  0,
+                  2
+                ]
+              }
+            },
+            {
+              "K_p": [
+                4,
+                16,
+                24,
+                16
+              ],
+              "grouping": {
+                "A": [
+                  2
+                ],
+                "B": [
+                  0
+                ],
+                "C": [
+                  1,
+                  3
+                ]
+              }
+            },
+            {
+              "K_p": [
+                4,
+                16,
+                24,
+                16
+              ],
+              "grouping": {
+                "A": [
+                  2
+                ],
+                "B": [
+                  1
+                ],
+                "C": [
+                  0,
+                  3
+                ]
+              }
+            },
+            {
+              "K_p": [
+                4,
+                16,
+                24,
+                16
+              ],
+              "grouping": {
+                "A": [
+                  2
+                ],
+                "B": [
+                  3
+                ],
+                "C": [
+                  0,
+                  1
+                ]
+              }
+            },
+            {
+              "K_p": [
+                4,
+                16,
+                24,
+                16
+              ],
+              "grouping": {
+                "A": [
+                  3
+                ],
+                "B": [
+                  0
+                ],
+                "C": [
+                  1,
+                  2
+                ]
+              }
+            },
+            {
+              "K_p": [
+                4,
+                16,
+                24,
+                16
+              ],
+              "grouping": {
+                "A": [
+                  3
+                ],
+                "B": [
+                  1
+                ],
+                "C": [
+                  0,
+                  2
+                ]
+              }
+            },
+            {
+              "K_p": [
+                4,
+                16,
+                24,
+                16
+              ],
+              "grouping": {
+                "A": [
+                  3
+                ],
+                "B": [
+                  2
+                ],
+                "C": [
+                  0,
+                  1
+                ]
+              }
+            }
+          ]
+        },
+        "T_alt": {
+          "K1_distinct_values": [
+            12,
+            16
+          ],
+          "K1_histogram": {
+            "12": 4,
+            "16": 8
+          },
+          "K1_max": 16,
+          "K1_min": 12,
+          "K2_distinct_values": [
+            12,
+            24
+          ],
+          "rows": [
+            {
+              "K_p": [
+                4,
+                12,
+                12,
+                4
+              ],
+              "grouping": {
+                "A": [
+                  0
+                ],
+                "B": [
+                  1
+                ],
+                "C": [
+                  2,
+                  3
+                ]
+              }
+            },
+            {
+              "K_p": [
+                4,
+                16,
+                24,
+                16
+              ],
+              "grouping": {
+                "A": [
+                  0
+                ],
+                "B": [
+                  2
+                ],
+                "C": [
+                  1,
+                  3
+                ]
+              }
+            },
+            {
+              "K_p": [
+                4,
+                16,
+                24,
+                16
+              ],
+              "grouping": {
+                "A": [
+                  0
+                ],
+                "B": [
+                  3
+                ],
+                "C": [
+                  1,
+                  2
+                ]
+              }
+            },
+            {
+              "K_p": [
+                4,
+                12,
+                12,
+                4
+              ],
+              "grouping": {
+                "A": [
+                  1
+                ],
+                "B": [
+                  0
+                ],
+                "C": [
+                  2,
+                  3
+                ]
+              }
+            },
+            {
+              "K_p": [
+                4,
+                16,
+                24,
+                16
+              ],
+              "grouping": {
+                "A": [
+                  1
+                ],
+                "B": [
+                  2
+                ],
+                "C": [
+                  0,
+                  3
+                ]
+              }
+            },
+            {
+              "K_p": [
+                4,
+                16,
+                24,
+                16
+              ],
+              "grouping": {
+                "A": [
+                  1
+                ],
+                "B": [
+                  3
+                ],
+                "C": [
+                  0,
+                  2
+                ]
+              }
+            },
+            {
+              "K_p": [
+                4,
+                16,
+                24,
+                16
+              ],
+              "grouping": {
+                "A": [
+                  2
+                ],
+                "B": [
+                  0
+                ],
+                "C": [
+                  1,
+                  3
+                ]
+              }
+            },
+            {
+              "K_p": [
+                4,
+                16,
+                24,
+                16
+              ],
+              "grouping": {
+                "A": [
+                  2
+                ],
+                "B": [
+                  1
+                ],
+                "C": [
+                  0,
+                  3
+                ]
+              }
+            },
+            {
+              "K_p": [
+                4,
+                12,
+                12,
+                4
+              ],
+              "grouping": {
+                "A": [
+                  2
+                ],
+                "B": [
+                  3
+                ],
+                "C": [
+                  0,
+                  1
+                ]
+              }
+            },
+            {
+              "K_p": [
+                4,
+                16,
+                24,
+                16
+              ],
+              "grouping": {
+                "A": [
+                  3
+                ],
+                "B": [
+                  0
+                ],
+                "C": [
+                  1,
+                  2
+                ]
+              }
+            },
+            {
+              "K_p": [
+                4,
+                16,
+                24,
+                16
+              ],
+              "grouping": {
+                "A": [
+                  3
+                ],
+                "B": [
+                  1
+                ],
+                "C": [
+                  0,
+                  2
+                ]
+              }
+            },
+            {
+              "K_p": [
+                4,
+                12,
+                12,
+                4
+              ],
+              "grouping": {
+                "A": [
+                  3
+                ],
+                "B": [
+                  2
+                ],
+                "C": [
+                  0,
+                  1
+                ]
+              }
+            }
+          ]
+        },
+        "T_pauli": {
+          "K1_distinct_values": [
+            12,
+            16
+          ],
+          "K1_histogram": {
+            "12": 2,
+            "16": 10
+          },
+          "K1_max": 16,
+          "K1_min": 12,
+          "K2_distinct_values": [
+            12,
+            16,
+            24
+          ],
+          "rows": [
+            {
+              "K_p": [
+                4,
+                16,
+                16,
+                4
+              ],
+              "grouping": {
+                "A": [
+                  0
+                ],
+                "B": [
+                  1
+                ],
+                "C": [
+                  2,
+                  3
+                ]
+              }
+            },
+            {
+              "K_p": [
+                4,
+                16,
+                24,
+                16
+              ],
+              "grouping": {
+                "A": [
+                  0
+                ],
+                "B": [
+                  2
+                ],
+                "C": [
+                  1,
+                  3
+                ]
+              }
+            },
+            {
+              "K_p": [
+                4,
+                16,
+                24,
+                16
+              ],
+              "grouping": {
+                "A": [
+                  0
+                ],
+                "B": [
+                  3
+                ],
+                "C": [
+                  1,
+                  2
+                ]
+              }
+            },
+            {
+              "K_p": [
+                4,
+                16,
+                16,
+                4
+              ],
+              "grouping": {
+                "A": [
+                  1
+                ],
+                "B": [
+                  0
+                ],
+                "C": [
+                  2,
+                  3
+                ]
+              }
+            },
+            {
+              "K_p": [
+                4,
+                16,
+                24,
+                16
+              ],
+              "grouping": {
+                "A": [
+                  1
+                ],
+                "B": [
+                  2
+                ],
+                "C": [
+                  0,
+                  3
+                ]
+              }
+            },
+            {
+              "K_p": [
+                4,
+                16,
+                24,
+                16
+              ],
+              "grouping": {
+                "A": [
+                  1
+                ],
+                "B": [
+                  3
+                ],
+                "C": [
+                  0,
+                  2
+                ]
+              }
+            },
+            {
+              "K_p": [
+                4,
+                16,
+                24,
+                16
+              ],
+              "grouping": {
+                "A": [
+                  2
+                ],
+                "B": [
+                  0
+                ],
+                "C": [
+                  1,
+                  3
+                ]
+              }
+            },
+            {
+              "K_p": [
+                4,
+                16,
+                24,
+                16
+              ],
+              "grouping": {
+                "A": [
+                  2
+                ],
+                "B": [
+                  1
+                ],
+                "C": [
+                  0,
+                  3
+                ]
+              }
+            },
+            {
+              "K_p": [
+                4,
+                12,
+                12,
+                4
+              ],
+              "grouping": {
+                "A": [
+                  2
+                ],
+                "B": [
+                  3
+                ],
+                "C": [
+                  0,
+                  1
+                ]
+              }
+            },
+            {
+              "K_p": [
+                4,
+                16,
+                24,
+                16
+              ],
+              "grouping": {
+                "A": [
+                  3
+                ],
+                "B": [
+                  0
+                ],
+                "C": [
+                  1,
+                  2
+                ]
+              }
+            },
+            {
+              "K_p": [
+                4,
+                16,
+                24,
+                16
+              ],
+              "grouping": {
+                "A": [
+                  3
+                ],
+                "B": [
+                  1
+                ],
+                "C": [
+                  0,
+                  2
+                ]
+              }
+            },
+            {
+              "K_p": [
+                4,
+                12,
+                12,
+                4
+              ],
+              "grouping": {
+                "A": [
+                  3
+                ],
+                "B": [
+                  2
+                ],
+                "C": [
+                  0,
+                  1
+                ]
+              }
+            }
+          ]
+        },
+        "T_trivial": {
+          "K1_distinct_values": [
+            12,
+            16
+          ],
+          "K1_histogram": {
+            "12": 4,
+            "16": 8
+          },
+          "K1_max": 16,
+          "K1_min": 12,
+          "K2_distinct_values": [
+            12,
+            24
+          ],
+          "rows": [
+            {
+              "K_p": [
+                4,
+                12,
+                12,
+                4
+              ],
+              "grouping": {
+                "A": [
+                  0
+                ],
+                "B": [
+                  1
+                ],
+                "C": [
+                  2,
+                  3
+                ]
+              }
+            },
+            {
+              "K_p": [
+                4,
+                16,
+                24,
+                16
+              ],
+              "grouping": {
+                "A": [
+                  0
+                ],
+                "B": [
+                  2
+                ],
+                "C": [
+                  1,
+                  3
+                ]
+              }
+            },
+            {
+              "K_p": [
+                4,
+                16,
+                24,
+                16
+              ],
+              "grouping": {
+                "A": [
+                  0
+                ],
+                "B": [
+                  3
+                ],
+                "C": [
+                  1,
+                  2
+                ]
+              }
+            },
+            {
+              "K_p": [
+                4,
+                12,
+                12,
+                4
+              ],
+              "grouping": {
+                "A": [
+                  1
+                ],
+                "B": [
+                  0
+                ],
+                "C": [
+                  2,
+                  3
+                ]
+              }
+            },
+            {
+              "K_p": [
+                4,
+                16,
+                24,
+                16
+              ],
+              "grouping": {
+                "A": [
+                  1
+                ],
+                "B": [
+                  2
+                ],
+                "C": [
+                  0,
+                  3
+                ]
+              }
+            },
+            {
+              "K_p": [
+                4,
+                16,
+                24,
+                16
+              ],
+              "grouping": {
+                "A": [
+                  1
+                ],
+                "B": [
+                  3
+                ],
+                "C": [
+                  0,
+                  2
+                ]
+              }
+            },
+            {
+              "K_p": [
+                4,
+                16,
+                24,
+                16
+              ],
+              "grouping": {
+                "A": [
+                  2
+                ],
+                "B": [
+                  0
+                ],
+                "C": [
+                  1,
+                  3
+                ]
+              }
+            },
+            {
+              "K_p": [
+                4,
+                16,
+                24,
+                16
+              ],
+              "grouping": {
+                "A": [
+                  2
+                ],
+                "B": [
+                  1
+                ],
+                "C": [
+                  0,
+                  3
+                ]
+              }
+            },
+            {
+              "K_p": [
+                4,
+                12,
+                12,
+                4
+              ],
+              "grouping": {
+                "A": [
+                  2
+                ],
+                "B": [
+                  3
+                ],
+                "C": [
+                  0,
+                  1
+                ]
+              }
+            },
+            {
+              "K_p": [
+                4,
+                16,
+                24,
+                16
+              ],
+              "grouping": {
+                "A": [
+                  3
+                ],
+                "B": [
+                  0
+                ],
+                "C": [
+                  1,
+                  2
+                ]
+              }
+            },
+            {
+              "K_p": [
+                4,
+                16,
+                24,
+                16
+              ],
+              "grouping": {
+                "A": [
+                  3
+                ],
+                "B": [
+                  1
+                ],
+                "C": [
+                  0,
+                  2
+                ]
+              }
+            },
+            {
+              "K_p": [
+                4,
+                12,
+                12,
+                4
+              ],
+              "grouping": {
+                "A": [
+                  3
+                ],
+                "B": [
+                  2
+                ],
+                "C": [
+                  0,
+                  1
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "three_party": {
+        "<2>_3": {
+          "K_p": [
+            2,
+            2
+          ],
+          "dims": [
+            2,
+            2,
+            2
+          ]
+        },
+        "<3>_3": {
+          "K_p": [
+            3,
+            6,
+            3
+          ],
+          "dims": [
+            3,
+            3,
+            3
+          ]
+        },
+        "<4>_3": {
+          "K_p": [
+            4,
+            12,
+            12,
+            4
+          ],
+          "dims": [
+            4,
+            4,
+            4
+          ]
+        },
+        "Delta4": {
+          "K_p": [
+            4,
+            12,
+            12,
+            4
+          ],
+          "dims": [
+            4,
+            4,
+            4
+          ]
+        },
+        "M2": {
+          "K_p": [
+            4,
+            16,
+            16,
+            4
+          ],
+          "dims": [
+            4,
+            4,
+            4
+          ]
+        },
+        "S_prime": {
+          "K_p": [
+            3,
+            8,
+            3
+          ],
+          "dims": [
+            3,
+            3,
+            3
+          ]
+        },
+        "T_sk": {
+          "K_p": [
+            3,
+            9,
+            3
+          ],
+          "dims": [
+            3,
+            3,
+            3
+          ]
+        },
+        "Td": {
+          "K_p": [
+            2,
+            2
+          ],
+          "dims": [
+            2,
+            2,
+            2
+          ]
+        },
+        "Tx": {
+          "K_p": [
+            2,
+            2
+          ],
+          "dims": [
+            2,
+            2,
+            2
+          ]
+        },
+        "Ty": {
+          "K_p": [
+            1,
+            2
+          ],
+          "dims": [
+            2,
+            2,
+            2
+          ]
+        },
+        "U3": {
+          "K_p": [
+            3,
+            8,
+            3
+          ],
+          "dims": [
+            3,
+            3,
+            3
+          ]
+        },
+        "W3": {
+          "K_p": [
+            2,
+            2
+          ],
+          "dims": [
+            2,
+            2,
+            2
+          ]
+        },
+        "Y3": {
+          "K_p": [
+            3,
+            6,
+            3
+          ],
+          "dims": [
+            3,
+            3,
+            3
+          ]
+        }
+      }
+    },
+    "no_go_and_open_ledger": {
+      "no_gos": [
+        {
+          "id": "MF4-N1",
+          "statement": "4-party cut-rank-vector classification no-go (MF4-1): the only normalised additive multiplicative functions of the 7 canonical cut ranks are the 7 single-cut flattening ranks. Monotonicity is not needed. Extends SM2-1 (k=3).",
+          "status": "proved"
+        },
+        {
+          "id": "MF4-N2",
+          "statement": "Explicit nonlinear rank-vector candidates fail exact axioms: mean7 fails multiplicativity (17/7 != 121/49); geom7 fails additivity (2592 > 2048); two_two_mean fails multiplicativity (8/3 != 25/9); min7 fails additivity (3 > 1+1); prod22 fails normalization (8 != 2). max7 unrefuted within declared cap.",
+          "status": "proved"
+        },
+        {
+          "id": "MF4-N3",
+          "statement": "Slice rank fails tensor-product multiplicativity on an exact finite witness: sr(Tx)=sr(Ty)=1, sr(Tx (x) Ty)=2 (dims 4x4x4). Slice rank is restriction-monotone and direct-sum additive (Gowers) with sr(<r>_3)=r, so it satisfies 3 of 4 spectral axioms but is not a spectral point.",
+          "status": "proved"
+        },
+        {
+          "id": "MF4-N4",
+          "statement": "Exact slice-rank values on the declared 3-party catalogue via the rank-2 obstruction lemma: Y3=3, U3=3, T_sk=3, S_prime=3, W3=2, Td=2, Tx=1; M2 in {3,4} (bounded open). Slice rank is blind on Y3/U3 and T_sk/S_prime.",
+          "status": "proved"
+        },
+        {
+          "id": "MF4-N5",
+          "statement": "Koszul flattening rank is not restriction-monotone: K1(<2>_3)=2 and K1((A (x) B (x) C)<2>_3)=4 for exact singular local maps; K1(<1>_3)=0 but K1(|000> in dims (3,3,3))=2; ambient formula K1(<r>_3 in dims d)=r(d-1).",
+          "status": "proved"
+        },
+        {
+          "id": "MF4-N6",
+          "statement": "Grouped Koszul spectrum over all 12 4-party groupings: OA_plus/OA_minus identical [4,16,24,16]; T_trivial/T_pauli separated by grouping spectra (12 vs 16 in 4 vs 2 of 12 groupings) but scalar min/max over groupings are blind.",
+          "status": "proved"
+        },
+        {
+          "id": "MF4-N7",
+          "statement": "No universal spectral point separator on any balanced matched-profile pair; OA_plus/OA_minus blind to every invariant evaluated in this lane.",
+          "status": "open/negative"
+        }
+      ],
+      "open_problems": [
+        "Extend rank-vector classification MF4-1 to k >= 5 (the k=4 basis uses unit + six pair-GHZ tensors; for k>=5 additional tensors are needed).",
+        "Exact slice_rank(M2): certified in {3,4}; decide 3 vs 4 exactly.",
+        "Slice rank for 4-party tensors beyond the 3-party definition; exact slice_rank(T_trivial/T_pauli).",
+        "Whether max7 (and max over arbitrary k-cut ranks) can fail additivity/multiplicativity; unrefuted within declared finite cap only.",
+        "Existence of an exotic universal spectral point separating T_trivial/T_pauli, OA_plus/OA_minus, Y3/U3, M2/Delta4 (all committed open).",
+        "A Koszul-type invariant with repaired restriction monotonicity or a genuine monotone replacement.",
+        "Genuine sheaf/operator-system monotone beyond cut ranks, maxrank, ncrank, slice rank and tensor rank."
+      ],
+      "residual_risks": [
+        "Exact certificates are finite and over Q; no asymptotic or omega>2 claim is made.",
+        "MF4-1 relies on R-valued functions of the cut-rank vector; no claim is made for functionals using amplitudes/operator data.",
+        "Slice-rank additivity is cited from Gowers21 abstract (not reproved); diagonal sr(<r>_3)=r is cited from Tao via Gowers21 except small r certified in-lane.",
+        "Koszul K_p matrix convention is declared in-lane (transcribed from standard Koszul flattening); primary source arXiv:1010.1825 is withdrawn and merged into arXiv:1111.4567.",
+        "Slice-rank exact values for U3/T_sk/S_prime use a rank-2 obstruction lemma whose code handles rank-1 and rank-2 blocks; no claim for M2 rank-3 decompositions.",
+        "Bounded 4-party max7 scan covers 25 small rank vectors only; not an impossibility statement."
+      ]
+    },
+    "slice_rank_exact_values_and_obstructions": {
+      "additivity_spot_check": {
+        "matches_<4>_3_profile": true,
+        "rank_vector": [
+          4,
+          4,
+          4
+        ],
+        "tensor": "<2>_3 (+) <2>_3"
+      },
+      "axiom_ledger": {
+        "S1_normalization": {
+          "evidence": "slice_rank(<r>_3)=r: exact in-lane checks for r=2,3,4; general diagonal case cited from Tao via Gowers21 abstract",
+          "status": "proved + certified"
+        },
+        "S2_restriction_monotone": {
+          "argument": "A mode-p slice u (x) M maps under local maps to (A_p u) (x) ((x)_{i != p} A_i M), either 0 or again a mode-p slice; decompositions transport, so slice rank cannot increase under restriction.",
+          "status": "proved"
+        },
+        "S3_multiplicativity": {
+          "status": "refuted",
+          "witness": "Tx tensor Ty: 2 > 1*1 (check C05)"
+        },
+        "S4_additivity": {
+          "evidence": "Gowers21 arXiv:2105.08394v2 abstract: slice rank of direct sum equals sum of slice ranks; exact checks on <2>_3 (+) <2>_3 = <4>_3: 2+2=4",
+          "status": "independently reproduced external theorem"
+        }
+      },
+      "claim": "MF4-3/MF4-4 slice rank: exact values on the declared 3-party catalogue and rank-2 obstruction lemma",
+      "fails": [],
+      "matched_pair_blindness": {
+        "T_sk/S_prime": [
+          3,
+          3
+        ],
+        "Tx_vs_W3": [
+          1,
+          2
+        ],
+        "Y3/U3": [
+          3,
+          3
+        ]
+      },
+      "obstruction_lemma": "If T = u (x) M + v (x) N with u in V_a, v in V_b nonzero, then for every third-party index k the block A_k satisfies A_k(v^perp) subset span(u). Rank(A_k)=3 is impossible; rank(A_k)=2 forces all kernel vectors of A_k to be orthogonal to v; rank(A_k)=1 imposes no linear condition (handled by the rank-1-block lemma in core.py). If the collected rank-2 kernel vectors span V_b, no nonzero v exists.",
+      "open": [
+        "exact slice_rank(M2): certified in {3,4}",
+        "slice rank for 4-party tensors not used (definition declared for 3-party only)",
+        "exact slice_rank(T_trivial/T_pauli) not claimed"
+      ],
+      "values": {
+        "<2>_3": {
+          "certificate": "upper 2 by two mode-0 slices; lower >=2 since all party flattening ranks are 2 > 1",
+          "dims": [
+            2,
+            2,
+            2
+          ],
+          "is_slice_rank_one": false,
+          "party_flattening_ranks": [
+            2,
+            2,
+            2
+          ],
+          "slice_rank": 2,
+          "status": "exact",
+          "upper_by_flattening": 2
+        },
+        "<3>_3": {
+          "certificate": "upper 3 by slicing at any party; lower >=3 by exact rank-2 obstruction (rank-2 blocks with kernel vectors spanning V_b, or rank-1 blocks)",
+          "dims": [
+            3,
+            3,
+            3
+          ],
+          "is_slice_rank_one": false,
+          "obstruction_ge_3": {
+            "certified_ge_3": true,
+            "pairs": {
+              "0,1": {
+                "alphas_pairwise_independent": true,
+                "b_dim": 3,
+                "beta_rank": 3,
+                "block_ranks": [
+                  1,
+                  1,
+                  1
+                ],
+                "modes": [
+                  0,
+                  1
+                ],
+                "obstructed": true,
+                "reason": "rank1_blocks_span"
+              },
+              "0,2": {
+                "alphas_pairwise_independent": true,
+                "b_dim": 3,
+                "beta_rank": 3,
+                "block_ranks": [
+                  1,
+                  1,
+                  1
+                ],
+                "modes": [
+                  0,
+                  2
+                ],
+                "obstructed": true,
+                "reason": "rank1_blocks_span"
+              },
+              "1,2": {
+                "alphas_pairwise_independent": true,
+                "b_dim": 3,
+                "beta_rank": 3,
+                "block_ranks": [
+                  1,
+                  1,
+                  1
+                ],
+                "modes": [
+                  1,
+                  2
+                ],
+                "obstructed": true,
+                "reason": "rank1_blocks_span"
+              }
+            },
+            "party_flattening_ranks": [
+              3,
+              3,
+              3
+            ],
+            "reason": "all_mixed_pairs_obstructed"
+          },
+          "party_flattening_ranks": [
+            3,
+            3,
+            3
+          ],
+          "slice_rank": 3,
+          "status": "exact_in_lane_obstruction",
+          "upper_by_flattening": 3
+        },
+        "<4>_3": {
+          "certificate": "Tao/Gowers diagonal tensor theorem gives 4; local rank-2 obstruction also certifies >=3 only",
+          "dims": [
+            4,
+            4,
+            4
+          ],
+          "is_slice_rank_one": false,
+          "party_flattening_ranks": [
+            4,
+            4,
+            4
+          ],
+          "slice_rank": 4,
+          "status": "cited_diagonal_theorem",
+          "upper_by_flattening": 4
+        },
+        "Delta4": {
+          "certificate": "Tao/Gowers diagonal tensor theorem gives 4; local rank-2 obstruction also certifies >=3 only",
+          "dims": [
+            4,
+            4,
+            4
+          ],
+          "is_slice_rank_one": false,
+          "party_flattening_ranks": [
+            4,
+            4,
+            4
+          ],
+          "slice_rank": 4,
+          "status": "cited_diagonal_theorem",
+          "upper_by_flattening": 4
+        },
+        "M2": {
+          "certificate": "upper 4 by flattening min 4; lower >=3 by exact rank-2 obstruction; exact value in {3,4} open",
+          "dims": [
+            4,
+            4,
+            4
+          ],
+          "is_slice_rank_one": false,
+          "obstruction_ge_3": {
+            "certified_ge_3": true,
+            "pairs": {
+              "0,1": {
+                "block_ranks": [
+                  2,
+                  2,
+                  2,
+                  2
+                ],
+                "kernel_matrix_rank": 4,
+                "modes": [
+                  0,
+                  1
+                ],
+                "obstructed": true,
+                "reason": "kernels_span_Vb",
+                "third": 2,
+                "v_space_dim": 0
+              },
+              "0,2": {
+                "block_ranks": [
+                  2,
+                  2,
+                  2,
+                  2
+                ],
+                "kernel_matrix_rank": 4,
+                "modes": [
+                  0,
+                  2
+                ],
+                "obstructed": true,
+                "reason": "kernels_span_Vb",
+                "third": 1,
+                "v_space_dim": 0
+              },
+              "1,2": {
+                "block_ranks": [
+                  2,
+                  2,
+                  2,
+                  2
+                ],
+                "kernel_matrix_rank": 4,
+                "modes": [
+                  1,
+                  2
+                ],
+                "obstructed": true,
+                "reason": "kernels_span_Vb",
+                "third": 0,
+                "v_space_dim": 0
+              }
+            },
+            "party_flattening_ranks": [
+              4,
+              4,
+              4
+            ],
+            "reason": "all_mixed_pairs_obstructed"
+          },
+          "party_flattening_ranks": [
+            4,
+            4,
+            4
+          ],
+          "slice_rank_interval": [
+            3,
+            4
+          ],
+          "status": "bounded_open",
+          "upper_by_flattening": 4
+        },
+        "S_prime": {
+          "certificate": "upper 3 by slicing at any party; lower >=3 by exact rank-2 obstruction (rank-2 blocks with kernel vectors spanning V_b, or rank-1 blocks)",
+          "dims": [
+            3,
+            3,
+            3
+          ],
+          "is_slice_rank_one": false,
+          "obstruction_ge_3": {
+            "certified_ge_3": true,
+            "pairs": {
+              "0,1": {
+                "block_ranks": [
+                  2,
+                  2,
+                  2
+                ],
+                "kernel_matrix_rank": 3,
+                "modes": [
+                  0,
+                  1
+                ],
+                "obstructed": true,
+                "reason": "kernels_span_Vb",
+                "third": 2,
+                "v_space_dim": 0
+              },
+              "0,2": {
+                "block_ranks": [
+                  2,
+                  2,
+                  2
+                ],
+                "kernel_matrix_rank": 3,
+                "modes": [
+                  0,
+                  2
+                ],
+                "obstructed": true,
+                "reason": "kernels_span_Vb",
+                "third": 1,
+                "v_space_dim": 0
+              },
+              "1,2": {
+                "block_ranks": [
+                  2,
+                  2,
+                  2
+                ],
+                "kernel_matrix_rank": 3,
+                "modes": [
+                  1,
+                  2
+                ],
+                "obstructed": true,
+                "reason": "kernels_span_Vb",
+                "third": 0,
+                "v_space_dim": 0
+              }
+            },
+            "party_flattening_ranks": [
+              3,
+              3,
+              3
+            ],
+            "reason": "all_mixed_pairs_obstructed"
+          },
+          "party_flattening_ranks": [
+            3,
+            3,
+            3
+          ],
+          "slice_rank": 3,
+          "status": "exact_in_lane_obstruction",
+          "upper_by_flattening": 3
+        },
+        "T_sk": {
+          "certificate": "upper 3 by slicing at any party; lower >=3 by exact rank-2 obstruction (rank-2 blocks with kernel vectors spanning V_b, or rank-1 blocks)",
+          "dims": [
+            3,
+            3,
+            3
+          ],
+          "is_slice_rank_one": false,
+          "obstruction_ge_3": {
+            "certified_ge_3": true,
+            "pairs": {
+              "0,1": {
+                "block_ranks": [
+                  2,
+                  2,
+                  2
+                ],
+                "kernel_matrix_rank": 3,
+                "modes": [
+                  0,
+                  1
+                ],
+                "obstructed": true,
+                "reason": "kernels_span_Vb",
+                "third": 2,
+                "v_space_dim": 0
+              },
+              "0,2": {
+                "block_ranks": [
+                  2,
+                  2,
+                  2
+                ],
+                "kernel_matrix_rank": 3,
+                "modes": [
+                  0,
+                  2
+                ],
+                "obstructed": true,
+                "reason": "kernels_span_Vb",
+                "third": 1,
+                "v_space_dim": 0
+              },
+              "1,2": {
+                "block_ranks": [
+                  2,
+                  2,
+                  2
+                ],
+                "kernel_matrix_rank": 3,
+                "modes": [
+                  1,
+                  2
+                ],
+                "obstructed": true,
+                "reason": "kernels_span_Vb",
+                "third": 0,
+                "v_space_dim": 0
+              }
+            },
+            "party_flattening_ranks": [
+              3,
+              3,
+              3
+            ],
+            "reason": "all_mixed_pairs_obstructed"
+          },
+          "party_flattening_ranks": [
+            3,
+            3,
+            3
+          ],
+          "slice_rank": 3,
+          "status": "exact_in_lane_obstruction",
+          "upper_by_flattening": 3
+        },
+        "Td": {
+          "certificate": "upper 2 by two mode-0 slices; lower >=2 since all party flattening ranks are 2 > 1",
+          "dims": [
+            2,
+            2,
+            2
+          ],
+          "is_slice_rank_one": false,
+          "party_flattening_ranks": [
+            2,
+            2,
+            2
+          ],
+          "slice_rank": 2,
+          "status": "exact",
+          "upper_by_flattening": 2
+        },
+        "Tx": {
+          "dims": [
+            2,
+            2,
+            2
+          ],
+          "is_slice_rank_one": true,
+          "party_flattening_ranks": [
+            1,
+            2,
+            2
+          ],
+          "slice_rank": 1,
+          "status": "exact",
+          "upper_by_flattening": 1
+        },
+        "Ty": {
+          "dims": [
+            2,
+            2,
+            2
+          ],
+          "is_slice_rank_one": true,
+          "party_flattening_ranks": [
+            2,
+            1,
+            2
+          ],
+          "slice_rank": 1,
+          "status": "exact",
+          "upper_by_flattening": 1
+        },
+        "U3": {
+          "certificate": "upper 3 by slicing at any party; lower >=3 by exact rank-2 obstruction (rank-2 blocks with kernel vectors spanning V_b, or rank-1 blocks)",
+          "dims": [
+            3,
+            3,
+            3
+          ],
+          "is_slice_rank_one": false,
+          "obstruction_ge_3": {
+            "certified_ge_3": true,
+            "pairs": {
+              "0,1": {
+                "block_ranks": [
+                  2,
+                  2,
+                  2
+                ],
+                "kernel_matrix_rank": 3,
+                "modes": [
+                  0,
+                  1
+                ],
+                "obstructed": true,
+                "reason": "kernels_span_Vb",
+                "third": 2,
+                "v_space_dim": 0
+              },
+              "0,2": {
+                "block_ranks": [
+                  2,
+                  2,
+                  2
+                ],
+                "kernel_matrix_rank": 3,
+                "modes": [
+                  0,
+                  2
+                ],
+                "obstructed": true,
+                "reason": "kernels_span_Vb",
+                "third": 1,
+                "v_space_dim": 0
+              },
+              "1,2": {
+                "block_ranks": [
+                  2,
+                  2,
+                  2
+                ],
+                "kernel_matrix_rank": 3,
+                "modes": [
+                  1,
+                  2
+                ],
+                "obstructed": true,
+                "reason": "kernels_span_Vb",
+                "third": 0,
+                "v_space_dim": 0
+              }
+            },
+            "party_flattening_ranks": [
+              3,
+              3,
+              3
+            ],
+            "reason": "all_mixed_pairs_obstructed"
+          },
+          "party_flattening_ranks": [
+            3,
+            3,
+            3
+          ],
+          "slice_rank": 3,
+          "status": "exact_in_lane_obstruction",
+          "upper_by_flattening": 3
+        },
+        "W3": {
+          "certificate": "upper 2 by two mode-0 slices; lower >=2 since all party flattening ranks are 2 > 1",
+          "dims": [
+            2,
+            2,
+            2
+          ],
+          "is_slice_rank_one": false,
+          "party_flattening_ranks": [
+            2,
+            2,
+            2
+          ],
+          "slice_rank": 2,
+          "status": "exact",
+          "upper_by_flattening": 2
+        },
+        "Y3": {
+          "certificate": "upper 3 by slicing at any party; lower >=3 by exact rank-2 obstruction (rank-2 blocks with kernel vectors spanning V_b, or rank-1 blocks)",
+          "dims": [
+            3,
+            3,
+            3
+          ],
+          "is_slice_rank_one": false,
+          "obstruction_ge_3": {
+            "certified_ge_3": true,
+            "pairs": {
+              "0,1": {
+                "alphas_pairwise_independent": true,
+                "b_dim": 3,
+                "beta_rank": 3,
+                "block_ranks": [
+                  1,
+                  1,
+                  1
+                ],
+                "modes": [
+                  0,
+                  1
+                ],
+                "obstructed": true,
+                "reason": "rank1_blocks_span"
+              },
+              "0,2": {
+                "alphas_pairwise_independent": true,
+                "b_dim": 3,
+                "beta_rank": 3,
+                "block_ranks": [
+                  1,
+                  1,
+                  1
+                ],
+                "modes": [
+                  0,
+                  2
+                ],
+                "obstructed": true,
+                "reason": "rank1_blocks_span"
+              },
+              "1,2": {
+                "alphas_pairwise_independent": true,
+                "b_dim": 3,
+                "beta_rank": 3,
+                "block_ranks": [
+                  1,
+                  1,
+                  1
+                ],
+                "modes": [
+                  1,
+                  2
+                ],
+                "obstructed": true,
+                "reason": "rank1_blocks_span"
+              }
+            },
+            "party_flattening_ranks": [
+              3,
+              3,
+              3
+            ],
+            "reason": "all_mixed_pairs_obstructed"
+          },
+          "party_flattening_ranks": [
+            3,
+            3,
+            3
+          ],
+          "slice_rank": 3,
+          "status": "exact_in_lane_obstruction",
+          "upper_by_flattening": 3
+        }
+      }
+    },
+    "slice_rank_multiplicativity_witness": {
+      "A": {
+        "dims": [
+          2,
+          2,
+          2
+        ],
+        "name": "Tx=|000>+|011>",
+        "party_flattening_ranks": [
+          1,
+          2,
+          2
+        ],
+        "slice_rank": 1,
+        "support": {
+          "(0, 0, 0)": "1",
+          "(0, 1, 1)": "1"
+        }
+      },
+      "A_tensor_B": {
+        "dims": [
+          4,
+          4,
+          4
+        ],
+        "party_flattening_ranks": [
+          2,
+          2,
+          4
+        ],
+        "slice_rank": 2,
+        "support": {
+          "(0, 0, 0)": "1",
+          "(0, 2, 2)": "1",
+          "(1, 0, 1)": "1",
+          "(1, 2, 3)": "1"
+        }
+      },
+      "B": {
+        "dims": [
+          2,
+          2,
+          2
+        ],
+        "name": "Ty=|000>+|101>",
+        "party_flattening_ranks": [
+          2,
+          1,
+          2
+        ],
+        "slice_rank": 1,
+        "support": {
+          "(0, 0, 0)": "1",
+          "(1, 0, 1)": "1"
+        }
+      },
+      "argument": [
+        "For a nonzero 3-tensor U, slice_rank(U)=1 iff some party flattening rank equals 1 (a slice in some mode).",
+        "Slice rank <= min_p R_p(U), because rank-factorizing the smallest flattening writes U as min_p R_p slices in that mode.",
+        "Thus min_p R_p(U)=2 implies slice_rank(U)=2 exactly (since >1)."
+      ],
+      "claim": "MF4-3 slice rank fails tensor-product multiplicativity",
+      "fails": [],
+      "multiplicativity_verdict": {
+        "direction": "slice_rank(A tensor B) > slice_rank(A) slice_rank(B)",
+        "slice_rank(A tensor B)": 2,
+        "slice_rank(A)": 1,
+        "slice_rank(A)*slice_rank(B)": 1,
+        "slice_rank(B)": 1,
+        "strict_failure": true
+      },
+      "relation_to_primary_source": {
+        "Alman21": "Theory of Computing 17(1) 2021 states slice rank is not submultiplicative in general (asymptotic CW_5 example); this lane gives an independent finite exact witness."
+      }
+    },
+    "sources_and_status": {
+      "fetch_response_ids": [
+        "my106zovy2ls78",
+        "my10cd33bgpkzi",
+        "my10cfj9xwzl7v",
+        "my10cjr4t42ctp",
+        "my10exo4e1g2hq",
+        "my10f2e7sys6t2"
+      ],
+      "priority_note": "No priority or novelty is claimed over CVZ, Gowers, Alman, Derksen-Makam, Landsberg-Ottaviani, Guan, Tao or any committed sibling lane.",
+      "snippet_sha256": {
+        "Alman_slice_not_submultiplicative": "0a002251820991b2abcc151f8f34686aa265d08e7fea2d1f03507fa5c27a7128",
+        "CVZ_restriction": "35f73b39d6da09ed5b0ae7034bdd0f9594f77b3e476bd701863543a66a040a23",
+        "CVZ_spectral_axioms": "b6f563d751f58ec636df60a3deb454dacbfccd1a750e2e888922711832ffa036",
+        "DM_maxrank": "193756349a47edf24fb51a09b4f0385311a43d2f95b4167d2fd452b7eef57306",
+        "Gowers_slice_direct_sum": "a1ce0bbe7c7352d9e54bc623c560ab6049039b8c8016e770dd4565135942371a",
+        "Guan_koszul_young": "f48bcb906a1ec53b331519e566b8ee163287424f2369586a12baac903e62b68e",
+        "LO_young_flattenings": "9913ce2b71d5a20e24443d0d915e87c31306a18cdcfb89c84987db2833818870"
+      },
+      "snippets_ascii": {
+        "Alman_slice_not_submultiplicative": "Unlike tensor rank, the slice-rank is not submultiplicative in general, i. e., there are tensors A and B such that S(A (x) B) > S(A) . S(B). For instance, it is not hard to see that S(CW_5) = 3, but since it is known [36, 26, 4] that omega_s(CW_5) <= 2.373, it follows (e. g., from Theorem 2.9 below) that S(CW_q^{x n}) >= 7^n . 2 / 2.373 - o(n) >= 5.15^n - o(n).",
+        "CVZ_restriction": "We say f restricts to g, and write f >= g, if there are linear maps A_i: F^{m_i} -> F^{n_i} such that g = f o (A_1,...,A_k).",
+        "CVZ_spectral_axioms": "Such maps are called spectral points. Here the direct sum f (+) g is defined naturally ... and the unit tensor <n> for n in N is defined as the multilinear map (F^n)^{x k} -> F that maps (e_{i_1},...,e_{i_k}) to 1 if i_1=...=i_k and to 0 otherwise.",
+        "DM_maxrank": "We define the rank of a linear subspace X subseteq Mat_{p,q} to be the maximal rank among its members, and denote it by rk(X).",
+        "Gowers_slice_direct_sum": "We show that the slice rank of the direct sum of two tensors is equal to the sum of their slice ranks. The upper bound is trivial, but the lower bound needs more than a one-line proof, for reasons we explain. This result generalizes the fact, shown by Tao, that the slice rank of a diagonal tensor is equal to the number of non-zero entries of that tensor.",
+        "Guan_koszul_young": "For P in S^d V, the Koszul Young flattening is a linear map P_{k,d-k}^{wedge p}: S^k V^* (x) Lambda^p V -> S^{d-k+1} V (x) Lambda^{p+1} V, it is defined by the composition of the following two maps S^k V^* (x) Lambda^p V -> S^{d-k} V (x) Lambda^p V -> S^{d-k-1} V (x) Lambda^{p+1} V.",
+        "LO_young_flattenings": "New classes of modules of equations for secant varieties of Veronese varieties are defined using representation theory and geometry."
+      },
+      "sources": [
+        {
+          "caveat": "CVZ Example 1.4 named 'gauge points' uses dim V_i on the essential support; this lane does NOT identify its seven single-cut flattening ranks with that naming and cites only axioms (a)-(d) and restriction.",
+          "citation": "M. Christandl, P. Vrana, J. Zuiddam, Universal points in the asymptotic spectrum of tensors",
+          "declared_ascii_snippets": [
+            "CVZ_spectral_axioms",
+            "CVZ_restriction"
+          ],
+          "doi": "10.1090/jams/996",
+          "id": "CVZ18",
+          "response_ids": [
+            "my106zovy2ls78",
+            "my10cjr4t42ctp"
+          ],
+          "urls": [
+            "https://arxiv.org/abs/1709.07851",
+            "https://arxiv.org/html/1709.07851v3"
+          ],
+          "used": [
+            "Section 1.1 spectral-point axioms (a)-(d): monotone under restriction, multiplicative under tensor product, additive under direct sum, normalised to value n at unit tensor <n>_k",
+            "Section 1.1 definition of restriction f >= g via linear maps A_i",
+            "Section 1.2 spectral points as monotone semiring homomorphisms",
+            "Section 5 slice rank / multi-slice rank context (quantum functionals upper-bound asymptotic slice rank)"
+          ],
+          "version": "arXiv:1709.07851v3 (26 May 2018); J. Amer. Math. Soc. 36(1) (2023) 31-79"
+        },
+        {
+          "citation": "W. T. Gowers, The slice rank of a direct sum",
+          "declared_ascii_snippets": [
+            "Gowers_slice_direct_sum"
+          ],
+          "doi": "10.48550/arXiv.2105.08394",
+          "id": "G21",
+          "response_ids": [
+            "my106zovy2ls78"
+          ],
+          "urls": [
+            "https://arxiv.org/abs/2105.08394"
+          ],
+          "used": [
+            "Abstract: slice rank of direct sum equals sum of slice ranks",
+            "Abstract: generalizes Tao's theorem that slice rank of a diagonal tensor equals number of nonzero entries"
+          ],
+          "version": "arXiv:2105.08394v2 (11 Aug 2021)"
+        },
+        {
+          "citation": "J. Alman, Limits on the Universal Method for Matrix Multiplication",
+          "declared_ascii_snippets": [
+            "Alman_slice_not_submultiplicative"
+          ],
+          "id": "A21",
+          "response_ids": [
+            "my106zovy2ls78"
+          ],
+          "urls": [
+            "https://cims.nyu.edu/~regev/toc/articles/v017a001/v017a001.pdf"
+          ],
+          "used": [
+            "Section 2 definition of slice rank S(T) = min over T=T_X+T_Y+T_Z of S_x(T_X)+S_y(T_Y)+S_z(T_Z), where S_x is minimum number of x-rank-1 summands",
+            "Section 2: slice rank is not submultiplicative in general (quote recorded)"
+          ],
+          "version": "Theory of Computing 17(1) (2021) 1-30, special issue CCC 2019"
+        },
+        {
+          "caveat": "context only; no DM theorem is used as a lane premiss",
+          "citation": "H. Derksen, V. Makam, On non-commutative rank and tensor rank",
+          "declared_ascii_snippets": [
+            "DM_maxrank"
+          ],
+          "doi": "10.1080/03081087.2017.1337058",
+          "id": "DM18",
+          "response_ids": [
+            "my106zovy2ls78"
+          ],
+          "urls": [
+            "https://arxiv.org/abs/1606.06701"
+          ],
+          "used": [
+            "Definition 1.3 maximal rank rk(X) of a matrix space (ledger context only)"
+          ],
+          "version": "Linear and Multilinear Algebra 66(6) (2018) 1069-1084; arXiv:1606.06701"
+        },
+        {
+          "caveat": "arXiv:1010.1825 itself is withdrawn; exact 3-factor Koszul matrix convention used in this lane is declared in core.py and verified in-lane, not quoted from a fetched theorem label.",
+          "citation": "J. M. Landsberg, G. Ottaviani, Equations for secant varieties of Veronese and other varieties",
+          "declared_ascii_snippets": [
+            "LO_young_flattenings"
+          ],
+          "id": "LO11",
+          "response_ids": [
+            "my10cd33bgpkzi",
+            "my10cfj9xwzl7v",
+            "my10f2e7sys6t2"
+          ],
+          "urls": [
+            "https://arxiv.org/abs/1111.4567",
+            "https://arxiv.org/html/1111.4567v1"
+          ],
+          "used": [
+            "Section 1.2 Young flattenings / Koszul flattening concept"
+          ],
+          "version": "arXiv:1111.4567v1 (19 Nov 2011), to appear Ann. Mat. Pura Appl.; merges and supersedes arXiv:1006.0180 and arXiv:1010.1825 (withdrawn)"
+        },
+        {
+          "caveat": "symmetric setting; not used as a 3-tensor theorem",
+          "citation": "Y. Guan, Flattenings and Koszul Young flattenings arising in complexity theory",
+          "declared_ascii_snippets": [
+            "Guan_koszul_young"
+          ],
+          "doi": "10.48550/arXiv.1510.00886",
+          "id": "G16",
+          "response_ids": [
+            "my10cd33bgpkzi",
+            "my10exo4e1g2hq"
+          ],
+          "urls": [
+            "https://arxiv.org/abs/1510.00886",
+            "https://arxiv.org/html/1510.00886v2"
+          ],
+          "used": [
+            "Section 1.3 Koszul Young flattening definition (symmetric/Chow setting; concept provenance only)"
+          ],
+          "version": "arXiv:1510.00886v2 (3 Jun 2016)"
+        }
+      ],
+      "startup_web_search_queries": [
+        "CVZ universal points / spectral axioms / gauge points",
+        "Tao slice rank definition, monotonicity, direct sum, multiplicativity",
+        "Derksen-Makam non-commutative rank / maxrank",
+        "Landsberg-Ottaviani Koszul flattenings"
+      ],
+      "startup_web_search_response_id": "my106s59xvpfbd",
+      "status_labels": [
+        "proved",
+        "independently reproduced",
+        "conditional",
+        "refuted",
+        "open/negative"
+      ]
+    }
+  },
+  "command": "python3 -m experiments.round18_monotone_frontier4.run_all",
+  "lane": "round18_monotone_frontier4",
+  "owner": "round18-monotone-frontier4",
+  "parameters": {
+    "caps": {
+      "four_party_rank_basis_pair_laws_checked_pairs": 49,
+      "four_party_rank_basis_tensors": 7,
+      "koszul_grouped_4party_dims": "(4, 4, 16)",
+      "koszul_grouped_4party_groupings": 12,
+      "koszul_grouped_4party_p_max": 3,
+      "koszul_p_max": 3,
+      "koszul_three_party_dims_max": 4,
+      "note": "bounded exact computations certify finite facts only; no bounded scan is promoted to an unbounded or asymptotic theorem",
+      "slice_rank_obstruction_block_pairs_max": 6,
+      "slice_rank_three_party_dims_max": 4,
+      "small_4party_rank_vector_scan_support_max": 4,
+      "small_4party_rank_vector_scan_vectors_max": 22
+    },
+    "exact_arithmetic": "int and fractions.Fraction only",
+    "field": "Q for all exact certificates; C/R for cited spectral statements",
+    "no_floating_point": true,
+    "no_randomness": true,
+    "no_sibling_imports": true,
+    "no_wall_clock": true
+  },
+  "prefix": "R18MF4-",
+  "round": 18,
+  "summary": {
+    "all_passed": true,
+    "check_count": 10,
+    "check_failures": 0,
+    "failed_checks": []
+  },
+  "test_command": "python3 -m pytest -q tests/test_round18_monotone_frontier4.py"
+}

@@ -272,3 +272,11 @@ laboratory; complete/correct Round 16 first.
   total/735 R17 (570/94/54/17). Open: exact coherent Q~ in [3.571652...,4],
   coherent improvement over monomial rate, exotic points, omega>2,
   R~(U3)>3, source P_E.
+
+- Round-18 goal `my0rmxio-n1hkoc` integrated 27 lanes across six campaigns and wave audits:
+  exact Q(T_pauli)=2 (4 routes + reconciliation), exact Q(M_2)=2 (audited, novelty refuted),
+  coherent targets/quadratic bound/open Q<=N/2, algebraic group-basis/gauge/moment results,
+  corrected GF(4) OA catalogue, slice/polynomial/spectral/operator no-gos, Rule-150/nonlinear CA
+  extensive separations and CA bridge/audit corrections, heterodox critiques. Final snapshot:
+  4397 claims (387 R18: 255 proved/98 indep reproduced/22 conjectural/12 refuted), 3491 tests/282 files,
+  70 R16+373 R17+174 R18 hashes/27 R18 manifests, Lake 65; docs report_round18.md/manuscript_round18.md.

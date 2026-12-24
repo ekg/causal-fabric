@@ -1,0 +1,2408 @@
+{
+  "all_checks_pass": true,
+  "audited_base": "1c9c316",
+  "audited_head": "1c9c316",
+  "check_count": 14,
+  "checks": [
+    {
+      "description": "lane metadata, owned files, startup ids, caps, source ledger",
+      "error": null,
+      "id": "C01",
+      "name": "provenance_contract",
+      "ok": true,
+      "result": {
+        "audited_base": "1c9c316",
+        "audited_head": "1c9c316",
+        "bounded_finite_checks_only": true,
+        "caps": {
+          "deg_bh_rows_max": 120,
+          "gf2_bh_h_max": 5,
+          "gf2_bh_k_max": 6,
+          "gf2_rule150_n_max": 60,
+          "gf2_units_census_n_max": 12,
+          "koszul_dims_max": 4,
+          "koszul_p_max": 3,
+          "manifest_lanes_checked": 48,
+          "manuscript_scan_chars_max": 200000,
+          "pt_matrix_dim": 16,
+          "root_claims_scan": 5000,
+          "sigma_star_n_max": 13,
+          "target_table_n_max": 8,
+          "unsigned_poly_vars": 4
+        },
+        "fields": [
+          "int",
+          "fractions.Fraction",
+          "GF(2) bit masks",
+          "exact rational ranks",
+          "exact symbolic polynomials"
+        ],
+        "missing_files": [],
+        "no_clock": true,
+        "no_floating_point": true,
+        "no_randomness": true,
+        "no_sibling_imports": true,
+        "ok": true,
+        "owned_paths": [
+          "experiments/round18_heterodox6/__init__.py",
+          "experiments/round18_heterodox6/core.py",
+          "experiments/round18_heterodox6/sections.py",
+          "experiments/round18_heterodox6/run_all.py",
+          "experiments/round18_heterodox6/notes.md",
+          "experiments/round18_heterodox6/claims.tsv",
+          "tests/test_round18_heterodox6.py"
+        ],
+        "root_doc_bytes": {
+          "ASSUMPTIONS.md": 58787,
+          "COUNTEREXAMPLES.md": 63225,
+          "GOAL_SPEC.md": 112576,
+          "README.md": 37128,
+          "REFINEMENT.md": 32700,
+          "ROUND18_BRIEF.md": 5897,
+          "STATUS.md": 43332,
+          "claims.tsv": 4885375,
+          "manuscript_round18.md": 86803,
+          "report_round18.md": 13788
+        },
+        "source_count": 13,
+        "source_keys": [
+          "WZ25",
+          "VWXXZ24",
+          "ADVWXXZ26",
+          "CVZ17",
+          "KMZ20",
+          "CLVW20",
+          "LANDSBERG06",
+          "DM18",
+          "KLEINBERG16",
+          "HSMR2019",
+          "VBCLNWZ25",
+          "VZ26",
+          "HEXAGON"
+        ],
+        "startup": {
+          "fetch_content_response_ids": [
+            "my0ztpzu6xnwns",
+            "my0ztymmpjmgrx",
+            "my0zw8o8maps44",
+            "my0zw8ka61lp7m"
+          ],
+          "fetched_urls": [
+            "https://www.math.ias.edu/~avi/PUBLICATIONS/Wigderson_Zuiddam_Final_2025.pdf",
+            "https://arxiv.org/abs/2404.16349",
+            "https://arxiv.org/abs/2503.22633",
+            "https://arxiv.org/abs/2307.07970"
+          ],
+          "queries": [
+            "Wigderson Zuiddam Asymptotic spectra theory applications extensions Theorem 4.13 direct sum R~ MM_n sum R~",
+            "arXiv 2404.16349 matrix multiplication omega 2.371339",
+            "Vassilevska Williams Xu Xu Zhou New bounds for matrix multiplication omega 2.371552 DOI SODA 2024"
+          ],
+          "web_search_response_ids": [
+            "my0ztw1rtejfkf"
+          ]
+        }
+      }
+    },
+    {
+      "description": "AST exact-arithmetic hygiene, no floats/RNG/clock/third-party/sibling imports, no float/Fraction tokens in results",
+      "error": null,
+      "id": "C02",
+      "name": "hygiene_ast",
+      "ok": true,
+      "result": {
+        "banned_sibling_imports": [],
+        "caps": {
+          "deg_bh_rows_max": 120,
+          "gf2_bh_h_max": 5,
+          "gf2_bh_k_max": 6,
+          "gf2_rule150_n_max": 60,
+          "gf2_units_census_n_max": 12,
+          "koszul_dims_max": 4,
+          "koszul_p_max": 3,
+          "manifest_lanes_checked": 48,
+          "manuscript_scan_chars_max": 200000,
+          "pt_matrix_dim": 16,
+          "root_claims_scan": 5000,
+          "sigma_star_n_max": 13,
+          "target_table_n_max": 8,
+          "unsigned_poly_vars": 4
+        },
+        "float_or_complex_literals": [],
+        "ok": true,
+        "problems": [],
+        "results_float_or_fraction_tokens": []
+      }
+    },
+    {
+      "description": "48 committed lane manifest results/bytes/claim counts, root ledger mapping, status canonicalization, docs/tests counts, dynamic hash drift",
+      "error": null,
+      "id": "C03",
+      "name": "manifest_root_integrity",
+      "ok": true,
+      "result": {
+        "lane_count_excluding_self": 48,
+        "lane_names": [
+          "round18_algebraic_asymptotic",
+          "round18_algebraic_restriction",
+          "round18_algebraic_sep",
+          "round18_ca_analytic",
+          "round18_ca_bridge",
+          "round18_ca_bridge_audit",
+          "round18_ca_general",
+          "round18_ca_nonlinear",
+          "round18_ca_process2",
+          "round18_ca_spacetime",
+          "round18_coherent_algebra",
+          "round18_coherent_audit",
+          "round18_coherent_construction",
+          "round18_coherent_frontier2",
+          "round18_coherent_group_algebra",
+          "round18_coherent_n2_exact",
+          "round18_coherent_n6",
+          "round18_coherent_obstruction",
+          "round18_coherent_trivial_n2",
+          "round18_gauge_reformulation",
+          "round18_geometry_compression",
+          "round18_geometry_monotones",
+          "round18_heterodox",
+          "round18_heterodox2",
+          "round18_heterodox3",
+          "round18_heterodox4",
+          "round18_heterodox5",
+          "round18_manuscript_audit",
+          "round18_mm_audit",
+          "round18_mm_connection",
+          "round18_mm_decouple",
+          "round18_mm_frontier2",
+          "round18_mm_rank_sandwich",
+          "round18_moment_asymptotic",
+          "round18_moment_spectral",
+          "round18_operator_matroids",
+          "round18_q2_adv",
+          "round18_q2_audit",
+          "round18_q2_proof",
+          "round18_reconciliation_audit",
+          "round18_source_novelty",
+          "round18_spectral_exotic2",
+          "round18_spectral_frontier",
+          "round18_spectral_moment3",
+          "round18_spectral_monotones2",
+          "round18_wave1_audit",
+          "round18_wave2_audit",
+          "round18_wave3_audit"
+        ],
+        "lane_row_total_mapped": 674,
+        "manifest": {
+          "audited_target_drift_count": 51,
+          "audited_target_drift_lanes": [
+            "round18_ca_bridge_audit",
+            "round18_heterodox",
+            "round18_heterodox2",
+            "round18_heterodox3",
+            "round18_heterodox4",
+            "round18_heterodox5"
+          ],
+          "claim_count_failures": [],
+          "hash_group_counts": {
+            "audited_target_sha256": 466,
+            "cited_text_sha256": 7,
+            "owned_source_sha256": 77,
+            "primary_source_quote_sha256": 12,
+            "read_only_provenance_sha256": 6,
+            "source_sha256": 266
+          },
+          "live_self_hash_mismatches": [
+            {
+              "group": "cited_text_sha256",
+              "lane": "round18_spectral_frontier",
+              "path": "experiments/round18_heterodox/notes.md"
+            },
+            {
+              "group": "owned_source_sha256",
+              "lane": "round18_spectral_moment3",
+              "path": "experiments/round18_spectral_moment3/claims.tsv"
+            }
+          ],
+          "path_hash_mismatch_count": 53,
+          "path_hash_missing": [],
+          "path_hash_missing_count": 0,
+          "path_hash_ok": 769,
+          "results_hash_failures": []
+        },
+        "missing_from_root": [],
+        "missing_from_root_count": 0,
+        "ok": true,
+        "root_claim_total": 4684,
+        "root_document_bytes": {
+          "ASSUMPTIONS.md": 58787,
+          "COUNTEREXAMPLES.md": 63225,
+          "GOAL_SPEC.md": 112576,
+          "README.md": 37128,
+          "REFINEMENT.md": 32700,
+          "ROUND18_BRIEF.md": 5897,
+          "STATUS.md": 43332,
+          "claims.tsv": 4885375,
+          "manuscript_round18.md": 86803,
+          "report_round18.md": 13788
+        },
+        "root_document_sha256": {
+          "ASSUMPTIONS.md": "4a3d3ef97eebc331191ffd8b831cc0cf3f3b5c12ca1bc3c175f7dbb73264202e",
+          "COUNTEREXAMPLES.md": "5aef7a164ed11895f6490e1fcba0c6259492ed3ba0644bcd22f1529af6f1ae1d",
+          "GOAL_SPEC.md": "2461ec1791a6b6b0fa81e30cb6329c74a5ff0783d3244b7c1159b9bc0cbe100a",
+          "README.md": "62d38d5c3807919004d8418188cd8e07c6ed8fd667804b074fce94550daea64e",
+          "REFINEMENT.md": "32e7f05e03d412f6b3ec802c30aef76b67f4eba0ae7e65eb6fadaf584411b779",
+          "ROUND18_BRIEF.md": "733a4c353d8bfd9bd8c347f39a010892f19fc6cedba2789a0fa46f24b2dd0962",
+          "STATUS.md": "fbfdb7e394132be3ae29782f7734ebf4ed11a221a56a6caf607f3c6ec79aef07",
+          "claims.tsv": "b34fafa17ac1a9f10285db11c53b7b67936106c21d8244d6edb3e7440606cf1b",
+          "manuscript_round18.md": "1cfcb3b454d954165434e7d7809418b8074ee9ef901142b72a8aa04777152e31",
+          "report_round18.md": "134754afb18c98e3d7752a81eae12d85cb58a3fcebb6f5c1580302f7b75fb73c"
+        },
+        "root_duplicate_ids": [],
+        "root_round18_claims": 674,
+        "root_round18_status_counts": {
+          "conjectural": 44,
+          "independently reproduced": 139,
+          "proved": 471,
+          "refuted": 20
+        },
+        "round18_test_files_excluding_self": 48,
+        "status_canonical_diffs": [],
+        "status_inversions": [
+          {
+            "id": "R18CAA-10",
+            "lane": "round18_ca_analytic",
+            "raw": "proved (refuted subadditivity)",
+            "reason": "proved theorem has a refuted subclaim; root canonical_status maps to refuted",
+            "root": "refuted"
+          }
+        ],
+        "test_files_excluding_self": 303
+      }
+    },
+    {
+      "description": "GHZ_3/GHZ_4 balanced nonunitary stabilizers and exact PT rank 4->16 filter witness",
+      "error": null,
+      "id": "C04",
+      "name": "balanced_rigidity_refutation",
+      "ok": true,
+      "result": {
+        "GHZ_3": {
+          "all_invertible": true,
+          "balanced": true,
+          "balanced_singleton_marginals": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "1",
+              "1"
+            ],
+            [
+              "1",
+              "1"
+            ]
+          ],
+          "local_determinants": [
+            "2",
+            "1/2",
+            "1"
+          ],
+          "n": 3,
+          "ok": true,
+          "party0_gram_diag": [
+            "1",
+            "4"
+          ],
+          "party0_nonunitary": true,
+          "transformed_equals_original": true
+        },
+        "GHZ_4": {
+          "all_invertible": true,
+          "balanced": true,
+          "balanced_singleton_marginals": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "1",
+              "1"
+            ],
+            [
+              "1",
+              "1"
+            ],
+            [
+              "1",
+              "1"
+            ]
+          ],
+          "local_determinants": [
+            "2",
+            "1/2",
+            "1",
+            "1"
+          ],
+          "n": 4,
+          "ok": true,
+          "party0_gram_diag": [
+            "1",
+            "4"
+          ],
+          "party0_nonunitary": true,
+          "transformed_equals_original": true
+        },
+        "conclusion": "balanced tensors need not have only scalar-unitary invertible local stabilizers (GHZ_3/GHZ_4 counterexample); PT rank is LU-only and not GL-invariant (filter 4->16), so PT differences cannot by themselves upgrade non-LU to non-GL",
+        "ok": true,
+        "pt_ranks": {
+          "T_C4_trivial_PT_rank": 4,
+          "T_F2_2_pauli_PT_rank": 16,
+          "T_F2_2_pauli_rho_rank": 4,
+          "T_F2_2_trivial_PT_rank": 4,
+          "T_F2_2_trivial_filter_party2_diag_1_2_1_1_PT_rank": 16,
+          "T_F2_2_trivial_rho_rank": 4,
+          "filter_det": 2,
+          "filter_invertible": true
+        }
+      }
+    },
+    {
+      "description": "slice-space determinant GL scaling, d=4 symbolic factorizations C4/F2^2 trivial/Pauli, 11-pair pattern ledger",
+      "error": null,
+      "id": "C05",
+      "name": "determinant_replacement",
+      "ok": true,
+      "result": {
+        "det_symbolic": {
+          "C4_trivial_monomials": 10,
+          "C4_trivial_ratio_to_character_product": "-1",
+          "F2_2_pauli_monomials": 10,
+          "F2_2_pauli_q_irreducible_over_C": true,
+          "F2_2_pauli_q_symmetric_rank": 4,
+          "F2_2_pauli_q_terms": 4,
+          "F2_2_pauli_ratio_to_q_squared": "-1",
+          "F2_2_trivial_monomials": 11,
+          "F2_2_trivial_ratio_to_character_product": "1"
+        },
+        "gl_scaling_test": {
+          "det_A": "2",
+          "det_B": "2",
+          "transformed_equals_scaled_det": true
+        },
+        "matched_pair_pattern_ledger": {
+          "equal_pattern_pairs": [
+            {
+              "a": "T_C4_trivial",
+              "b": "T_F2_2_trivial"
+            },
+            {
+              "a": "T_D4_trivial",
+              "b": "T_Q8_trivial"
+            }
+          ],
+          "pairs_total": 13,
+          "patterns_differ_count": 11,
+          "patterns_equal_count": 2
+        },
+        "ok": true,
+        "residual_gap": "d=8/16 factor-pattern classes are taken from the committed R18AR-06/R18AR-07 explicit block/quadratic certificates read as text; this lane recomputed symbolic determinants for the three d=4 records and the GHZ/PT counterexamples",
+        "root_R18AR_statuses": {
+          "R18AR-04": "refuted",
+          "R18AR-05": "proved",
+          "R18AR-06": "proved",
+          "R18AR-07": "proved",
+          "R18AR-08": "proved"
+        },
+        "slice_full_rank_counts": {
+          "C4_trivial": 4,
+          "F2_2_pauli": 4,
+          "F2_2_trivial": 4
+        }
+      }
+    },
+    {
+      "description": "target/r_max exact tables, obstructions, stale-claim/doc scan and supersession markers",
+      "error": null,
+      "id": "C06",
+      "name": "target13_46_supersession",
+      "ok": true,
+      "result": {
+        "known_residual_stale_rows": [
+          {
+            "id": "R18COHAUD-09",
+            "issue": "audit snapshot claim still says Q(T_trivial^{x2}) in [6,16] with target 13 open without a supersession marker; superseded by R18CN6-04"
+          },
+          {
+            "id": "R18HET5-04",
+            "issue": "describes R18CN2E-08 and R18CTN2-07 as still stale; both were updated with supersession markers, so this historical diagnostic is out of date"
+          }
+        ],
+        "manuscript_updated": true,
+        "obstruction_inequalities": {
+          "n2_left": 231,
+          "n2_next": 276,
+          "n2_right": 256,
+          "n3_left": 4005,
+          "n3_next": 4186,
+          "n3_right": 4096
+        },
+        "ok": true,
+        "report_updated": true,
+        "stale_scan": {
+          "known_residual_unqualified_rows": [
+            {
+              "excerpt": "rget 13 impossible for T_pauli at n=2 (<=12), Q(T_trivial^{x 2}) in [6,16] with target 13 open, and lower bounds Q(T_trivial^{x 3})>=16, Q(T_pauli^{x 3})>=12. The word 'prove",
+              "id": "R18COHAUD-09"
+            }
+          ],
+          "open_phrase_occurrences": 11,
+          "qualified_count": 11,
+          "unqualified": []
+        },
+        "superseded_claim_updates": {
+          "R18CN2E-03": true,
+          "R18CN2E-08": true,
+          "R18CN2E-09": true,
+          "R18CTN2-07": true
+        },
+        "table": [
+          {
+            "N": 4,
+            "n": 1,
+            "pauli_obstructed": true,
+            "pauli_quadratic_upper": 2,
+            "r_boundary_ok": true,
+            "r_max": 3,
+            "target": 4,
+            "target_minimality_ok": true,
+            "trivial_obstructed": true,
+            "trivial_upper_min_4n_1_rmax_Dm2": 2
+          },
+          {
+            "N": 16,
+            "n": 2,
+            "pauli_obstructed": true,
+            "pauli_quadratic_upper": 9,
+            "r_boundary_ok": true,
+            "r_max": 11,
+            "target": 13,
+            "target_minimality_ok": true,
+            "trivial_obstructed": true,
+            "trivial_upper_min_4n_1_rmax_Dm2": 11
+          },
+          {
+            "N": 64,
+            "n": 3,
+            "pauli_obstructed": true,
+            "pauli_quadratic_upper": 35,
+            "r_boundary_ok": true,
+            "r_max": 45,
+            "target": 46,
+            "target_minimality_ok": true,
+            "trivial_obstructed": true,
+            "trivial_upper_min_4n_1_rmax_Dm2": 45
+          },
+          {
+            "N": 256,
+            "n": 4,
+            "pauli_obstructed": true,
+            "pauli_quadratic_upper": 135,
+            "r_boundary_ok": true,
+            "r_max": 181,
+            "target": 163,
+            "target_minimality_ok": true,
+            "trivial_obstructed": false,
+            "trivial_upper_min_4n_1_rmax_Dm2": 181
+          },
+          {
+            "N": 1024,
+            "n": 5,
+            "pauli_obstructed": true,
+            "pauli_quadratic_upper": 527,
+            "r_boundary_ok": true,
+            "r_max": 724,
+            "target": 582,
+            "target_minimality_ok": true,
+            "trivial_obstructed": false,
+            "trivial_upper_min_4n_1_rmax_Dm2": 724
+          },
+          {
+            "N": 4096,
+            "n": 6,
+            "pauli_obstructed": false,
+            "pauli_quadratic_upper": 2079,
+            "r_boundary_ok": true,
+            "r_max": 2896,
+            "target": 2076,
+            "target_minimality_ok": true,
+            "trivial_obstructed": false,
+            "trivial_upper_min_4n_1_rmax_Dm2": 2896
+          },
+          {
+            "N": 16384,
+            "n": 7,
+            "pauli_obstructed": false,
+            "pauli_quadratic_upper": 8255,
+            "r_boundary_ok": true,
+            "r_max": 11585,
+            "target": 7415,
+            "target_minimality_ok": true,
+            "trivial_obstructed": false,
+            "trivial_upper_min_4n_1_rmax_Dm2": 11585
+          },
+          {
+            "N": 65536,
+            "n": 8,
+            "pauli_obstructed": false,
+            "pauli_quadratic_upper": 32895,
+            "r_boundary_ok": true,
+            "r_max": 46341,
+            "target": 26483,
+            "target_minimality_ok": true,
+            "trivial_obstructed": false,
+            "trivial_upper_min_4n_1_rmax_Dm2": 46341
+          }
+        ]
+      }
+    },
+    {
+      "description": "independent Koszul ranks and corrected kron values 12/4/[2,4,4]; claims/results/tests/manifest consistency",
+      "error": null,
+      "id": "C07",
+      "name": "spectral_exotic2_kron_fix",
+      "ok": true,
+      "result": {
+        "claims_updated": true,
+        "kron_and_sum": {
+          "K1_Tx": 2,
+          "K1_W3": 2,
+          "K1_W3_oplus_Tx": 12,
+          "K1_W3_tensor_W3": 12,
+          "Tx_profile": [
+            1,
+            2,
+            2
+          ],
+          "W3_profile": [
+            2,
+            2,
+            2
+          ],
+          "W3_tensor_Tx_profile": [
+            2,
+            4,
+            4
+          ],
+          "phi_K_W3_tensor_W3": 4,
+          "phi_K_multiplicativity_witness_invalid": true,
+          "phi_K_units": {
+            "r=2": {
+              "K1": 2,
+              "phi_K": 2
+            },
+            "r=3": {
+              "K1": 6,
+              "phi_K": 3
+            },
+            "r=4": {
+              "K1": 12,
+              "phi_K": 4
+            }
+          },
+          "raw_K1_multiplicativity_fails": true
+        },
+        "manifest_consistent": true,
+        "note": "committed notes.md body still carries the pre-fix K1=6/phi_K=3 text; an appended post-audit correction block states the fixed values and results.json/claims.tsv/tests use the fixed values",
+        "notes_body_stale_text_retained": false,
+        "notes_post_audit_correction_present": true,
+        "ok": true,
+        "sibling_results_values": {
+          "K1_W3pTx": 12,
+          "K1_W3xW3": 12,
+          "WT_profile": [
+            2,
+            4,
+            4
+          ],
+          "phi_multiplicativity_text": "not refuted / uncertified (corrected after kron_tensor bug fix)",
+          "phi_witness_text": "W3: K1=2, phi_K=2; W3 (x) W3: K1=12, phi_K=4 = 2*2 (no failure)"
+        },
+        "tests_reflect_fixed_values": true,
+        "three_party_K_ranks": {
+          "<2>_3": [
+            2,
+            2,
+            0
+          ],
+          "<3>_3": [
+            3,
+            6,
+            3,
+            0
+          ],
+          "<4>_3": [
+            4,
+            12,
+            12,
+            4
+          ],
+          "Delta_4": [
+            4,
+            12,
+            12,
+            4
+          ],
+          "M2": [
+            4,
+            16,
+            16,
+            4
+          ],
+          "S_prime": [
+            3,
+            8,
+            3,
+            0
+          ],
+          "T_sk": [
+            3,
+            9,
+            3,
+            0
+          ],
+          "Tx": [
+            2,
+            2,
+            0
+          ],
+          "W3": [
+            2,
+            2,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "description": "exact R^* non-subadditivity witnesses, layout-wise subadditivity, root status inversion and canonical flattening",
+      "error": null,
+      "id": "C08",
+      "name": "ca_analytic_non_subadditivity_status",
+      "ok": true,
+      "result": {
+        "canonical_status_flattening": {
+          "count": 25,
+          "examples": [
+            {
+              "id": "R18CAA-14",
+              "raw": "proved (register) / open (O6)",
+              "root": "proved"
+            },
+            {
+              "id": "R18GAUGE-04",
+              "raw": "proved_conditional_on_WDGC13_polytope",
+              "root": "proved"
+            },
+            {
+              "id": "R18GAUGE-05",
+              "raw": "proved_conditional_on_Thm1_4",
+              "root": "proved"
+            },
+            {
+              "id": "R18GAUGE-06",
+              "raw": "proved_with_cited_membership_step",
+              "root": "proved"
+            },
+            {
+              "id": "R18GAUGE-09",
+              "raw": "proved_conditional_on_external_theorems",
+              "root": "proved"
+            },
+            {
+              "id": "R18GAUGE-11",
+              "raw": "proved_and_open_status",
+              "root": "proved"
+            },
+            {
+              "id": "R18GAUGE-12",
+              "raw": "proved_negative_with_cited_LU",
+              "root": "proved"
+            },
+            {
+              "id": "R18GAUGE-14",
+              "raw": "proved_relations_and_cited_values",
+              "root": "proved"
+            },
+            {
+              "id": "R18GAUGE-16",
+              "raw": "proved_and_open_status",
+              "root": "proved"
+            },
+            {
+              "id": "R18MAS-02",
+              "raw": "proved_conditional_on_cited_convexity",
+              "root": "proved"
+            },
+            {
+              "id": "R18MAS-05",
+              "raw": "proved_exact_certificates_plus_cited_items",
+              "root": "proved"
+            },
+            {
+              "id": "R18MAS-08",
+              "raw": "proved_conditional_on_cited_theorems",
+              "root": "proved"
+            },
+            {
+              "id": "R18MAS-09",
+              "raw": "proved_region_level",
+              "root": "proved"
+            },
+            {
+              "id": "R18MAS-10",
+              "raw": "proved_with_cited_membership_step",
+              "root": "proved"
+            },
+            {
+              "id": "R18MAS-12",
+              "raw": "proved_and_open_status",
+              "root": "proved"
+            },
+            {
+              "id": "R18MOM-03",
+              "raw": "proved_conditional_on_cited_convexity_of_Delta",
+              "root": "proved"
+            },
+            {
+              "id": "R18MOM-07",
+              "raw": "proved_region_level_and_conditionally_tensor_level",
+              "root": "proved"
+            },
+            {
+              "id": "R18MOM-08",
+              "raw": "proved_with_cited_membership_step",
+              "root": "proved"
+            },
+            {
+              "id": "R18MOM-11",
+              "raw": "proved_exact_certificates_plus_cited_items",
+              "root": "proved"
+            },
+            {
+              "id": "R18MOM-13",
+              "raw": "proved_conditional_on_cited_theorems",
+              "root": "proved"
+            }
+          ]
+        },
+        "conclusion": "intrinsic R^* non-subadditivity is independently confirmed; root status 'refuted' is a canonicalization mislabel, not a refutation of R18CAA-07",
+        "layoutwise_subadditivity": {
+          "checks": 16586,
+          "failures": 0,
+          "n_range": [
+            4,
+            7
+          ]
+        },
+        "ok": true,
+        "status_inversion": {
+          "R18CAA-10_claim_excerpt": "Theorem R18CAA-07 (proved): layout-wise subadditivity holds for all decimations m and all p,q in R_n (rho(phi_m(pq)) <= rho(phi_m(p))+rho(phi_m(q))), but the intrinsic radius is NOT subadditive: exact witnesses n=8 (p=0b",
+          "R18CAA-10_lane_raw": "proved (refuted subadditivity)",
+          "R18CAA-10_root": "refuted",
+          "R18CAA-14_lane_raw": "proved (register) / open (O6)",
+          "R18CAA-14_root": "proved",
+          "cause": "tools/build_claims.canonical_status maps any raw status containing 'refuted' to 'refuted'; the R18CAA-10 theorem itself is proved and only intrinsic subadditivity is refuted",
+          "status_inversion_present": true
+        },
+        "witnesses": [
+          {
+            "R_star_p": 1,
+            "R_star_pq": 3,
+            "R_star_q": 1,
+            "n": 8,
+            "p": 7,
+            "pq": 251,
+            "q": 37,
+            "units": true,
+            "violates_subadditivity": true
+          },
+          {
+            "R_star_p": 1,
+            "R_star_pq": 4,
+            "R_star_q": 1,
+            "n": 10,
+            "p": 7,
+            "pq": 511,
+            "q": 73,
+            "units": true,
+            "violates_subadditivity": true
+          },
+          {
+            "R_star_p": 1,
+            "R_star_pq": 3,
+            "R_star_q": 1,
+            "n": 11,
+            "p": 7,
+            "pq": 107,
+            "q": 21,
+            "units": true,
+            "violates_subadditivity": true
+          },
+          {
+            "R_star_p": 2,
+            "R_star_pq": 5,
+            "R_star_q": 2,
+            "n": 12,
+            "p": 11,
+            "pq": 1491,
+            "q": 137,
+            "units": true,
+            "violates_subadditivity": true
+          }
+        ]
+      }
+    },
+    {
+      "description": "Rule-150 n=4..60 family, intrinsic/shared-layout radii, sigma*/states, B_h family, scope checks",
+      "error": null,
+      "id": "C09",
+      "name": "ca_intrinsic_cost_scope",
+      "ok": true,
+      "result": {
+        "bh_family_failures": 0,
+        "bh_family_rows": 60,
+        "ok": true,
+        "rule150_failures": 0,
+        "rule150_rows_checked": 38,
+        "rule150_rows_head": [
+          {
+            "Lambda_P": 1,
+            "Lambda_Q": 1,
+            "P_equals_Q": true,
+            "R_star_P": 1,
+            "R_star_Q": 1,
+            "k": 1,
+            "n": 4,
+            "rho_P": 1,
+            "rho_Q": 1,
+            "same_affine_orbit": true,
+            "shared_layout_max_gap": 0,
+            "shared_layout_min_gap": 0,
+            "support_P": 3,
+            "support_Q": 3
+          },
+          {
+            "Lambda_P": 1,
+            "Lambda_Q": 1,
+            "P_equals_Q": false,
+            "R_star_P": 1,
+            "R_star_Q": 1,
+            "k": 1,
+            "n": 5,
+            "rho_P": 1,
+            "rho_Q": 2,
+            "same_affine_orbit": true,
+            "shared_layout_max_gap": 1,
+            "shared_layout_min_gap": 1,
+            "support_P": 3,
+            "support_Q": 3
+          },
+          {
+            "Lambda_P": 1,
+            "Lambda_Q": 2,
+            "P_equals_Q": false,
+            "R_star_P": 1,
+            "R_star_Q": 2,
+            "k": 2,
+            "n": 7,
+            "rho_P": 1,
+            "rho_Q": 3,
+            "same_affine_orbit": false,
+            "shared_layout_max_gap": 2,
+            "shared_layout_min_gap": 0,
+            "support_P": 3,
+            "support_Q": 5
+          },
+          {
+            "Lambda_P": 1,
+            "Lambda_Q": 2,
+            "P_equals_Q": false,
+            "R_star_P": 1,
+            "R_star_Q": 2,
+            "k": 2,
+            "n": 8,
+            "rho_P": 1,
+            "rho_Q": 3,
+            "same_affine_orbit": false,
+            "shared_layout_max_gap": 2,
+            "shared_layout_min_gap": 1,
+            "support_P": 3,
+            "support_Q": 5
+          },
+          {
+            "Lambda_P": 1,
+            "Lambda_Q": 3,
+            "P_equals_Q": false,
+            "R_star_P": 1,
+            "R_star_Q": 3,
+            "k": 3,
+            "n": 10,
+            "rho_P": 1,
+            "rho_Q": 4,
+            "same_affine_orbit": false,
+            "shared_layout_max_gap": 3,
+            "shared_layout_min_gap": 0,
+            "support_P": 3,
+            "support_Q": 7
+          },
+          {
+            "Lambda_P": 1,
+            "Lambda_Q": 3,
+            "P_equals_Q": false,
+            "R_star_P": 1,
+            "R_star_Q": 3,
+            "k": 3,
+            "n": 11,
+            "rho_P": 1,
+            "rho_Q": 5,
+            "same_affine_orbit": false,
+            "shared_layout_max_gap": 4,
+            "shared_layout_min_gap": 1,
+            "support_P": 3,
+            "support_Q": 7
+          },
+          {
+            "Lambda_P": 1,
+            "Lambda_Q": 4,
+            "P_equals_Q": false,
+            "R_star_P": 1,
+            "R_star_Q": 4,
+            "k": 4,
+            "n": 13,
+            "rho_P": 1,
+            "rho_Q": 6,
+            "same_affine_orbit": false,
+            "shared_layout_max_gap": 5,
+            "shared_layout_min_gap": 0,
+            "support_P": 3,
+            "support_Q": 9
+          },
+          {
+            "Lambda_P": 1,
+            "Lambda_Q": 4,
+            "P_equals_Q": false,
+            "R_star_P": 1,
+            "R_star_Q": 4,
+            "k": 4,
+            "n": 14,
+            "rho_P": 1,
+            "rho_Q": 6,
+            "same_affine_orbit": false,
+            "shared_layout_max_gap": 5,
+            "shared_layout_min_gap": 1,
+            "support_P": 3,
+            "support_Q": 9
+          },
+          {
+            "Lambda_P": 1,
+            "Lambda_Q": 5,
+            "P_equals_Q": false,
+            "R_star_P": 1,
+            "R_star_Q": 5,
+            "k": 5,
+            "n": 16,
+            "rho_P": 1,
+            "rho_Q": 7,
+            "same_affine_orbit": false,
+            "shared_layout_max_gap": 6,
+            "shared_layout_min_gap": 0,
+            "support_P": 3,
+            "support_Q": 11
+          },
+          {
+            "Lambda_P": 1,
+            "Lambda_Q": 5,
+            "P_equals_Q": false,
+            "R_star_P": 1,
+            "R_star_Q": 5,
+            "k": 5,
+            "n": 17,
+            "rho_P": 1,
+            "rho_Q": 8,
+            "same_affine_orbit": false,
+            "shared_layout_max_gap": 7,
+            "shared_layout_min_gap": 1,
+            "support_P": 3,
+            "support_Q": 11
+          },
+          {
+            "Lambda_P": 1,
+            "Lambda_Q": 6,
+            "P_equals_Q": false,
+            "R_star_P": 1,
+            "R_star_Q": 6,
+            "k": 6,
+            "n": 19,
+            "rho_P": 1,
+            "rho_Q": 9,
+            "same_affine_orbit": false,
+            "shared_layout_max_gap": 8,
+            "shared_layout_min_gap": 0,
+            "support_P": 3,
+            "support_Q": 13
+          },
+          {
+            "Lambda_P": 1,
+            "Lambda_Q": 6,
+            "P_equals_Q": false,
+            "R_star_P": 1,
+            "R_star_Q": 6,
+            "k": 6,
+            "n": 20,
+            "rho_P": 1,
+            "rho_Q": 9,
+            "same_affine_orbit": false,
+            "shared_layout_max_gap": 8,
+            "shared_layout_min_gap": 1,
+            "support_P": 3,
+            "support_Q": 13
+          }
+        ],
+        "rule150_rows_tail": [
+          {
+            "Lambda_P": 1,
+            "Lambda_Q": 17,
+            "P_equals_Q": false,
+            "R_star_P": 1,
+            "R_star_Q": 17,
+            "k": 17,
+            "n": 52,
+            "rho_P": 1,
+            "rho_Q": 25,
+            "same_affine_orbit": false,
+            "shared_layout_max_gap": 24,
+            "shared_layout_min_gap": 0,
+            "support_P": 3,
+            "support_Q": 35
+          },
+          {
+            "Lambda_P": 1,
+            "Lambda_Q": 17,
+            "P_equals_Q": false,
+            "R_star_P": 1,
+            "R_star_Q": 17,
+            "k": 17,
+            "n": 53,
+            "rho_P": 1,
+            "rho_Q": 26,
+            "same_affine_orbit": false,
+            "shared_layout_max_gap": 25,
+            "shared_layout_min_gap": 1,
+            "support_P": 3,
+            "support_Q": 35
+          },
+          {
+            "Lambda_P": 1,
+            "Lambda_Q": 18,
+            "P_equals_Q": false,
+            "R_star_P": 1,
+            "R_star_Q": 18,
+            "k": 18,
+            "n": 55,
+            "rho_P": 1,
+            "rho_Q": 27,
+            "same_affine_orbit": false,
+            "shared_layout_max_gap": 26,
+            "shared_layout_min_gap": 0,
+            "support_P": 3,
+            "support_Q": 37
+          },
+          {
+            "Lambda_P": 1,
+            "Lambda_Q": 18,
+            "P_equals_Q": false,
+            "R_star_P": 1,
+            "R_star_Q": 18,
+            "k": 18,
+            "n": 56,
+            "rho_P": 1,
+            "rho_Q": 27,
+            "same_affine_orbit": false,
+            "shared_layout_max_gap": 26,
+            "shared_layout_min_gap": 1,
+            "support_P": 3,
+            "support_Q": 37
+          },
+          {
+            "Lambda_P": 1,
+            "Lambda_Q": 19,
+            "P_equals_Q": false,
+            "R_star_P": 1,
+            "R_star_Q": 19,
+            "k": 19,
+            "n": 58,
+            "rho_P": 1,
+            "rho_Q": 28,
+            "same_affine_orbit": false,
+            "shared_layout_max_gap": 27,
+            "shared_layout_min_gap": 0,
+            "support_P": 3,
+            "support_Q": 39
+          },
+          {
+            "Lambda_P": 1,
+            "Lambda_Q": 19,
+            "P_equals_Q": false,
+            "R_star_P": 1,
+            "R_star_Q": 19,
+            "k": 19,
+            "n": 59,
+            "rho_P": 1,
+            "rho_Q": 29,
+            "same_affine_orbit": false,
+            "shared_layout_max_gap": 28,
+            "shared_layout_min_gap": 1,
+            "support_P": 3,
+            "support_Q": 39
+          }
+        ],
+        "scope_checks": {
+          "CAA01_declares_Aff_min": true,
+          "CAA08_ties_recorded": true,
+          "CAA09_notes_independent_min_nonimplication": true,
+          "CAA14_no_B_function": true,
+          "CAG06_shared_layout_no_go": true,
+          "CP204_rule_level_not_B": true,
+          "CP210_no_B_function": true
+        },
+        "scope_summary": "costs are minima over the declared Aff(Z_n) relabeling group applied separately per tensor; Lambda is an S_n-robust lower bound; shared-layout min gap is 0/1; independent-minimization non-subadditivity and honest ties (depth 1, volume n, peak memory 0) are recorded; no cost is a function of B(T), and the bridge is rule-level",
+        "sigma_star_states": [
+          {
+            "n": 5,
+            "sigma_star_P": 2,
+            "sigma_star_Q": 2,
+            "sigma_star_Q_expected_2k": 2,
+            "states_P": 4,
+            "states_Q": 4,
+            "states_Q_expected": 4
+          },
+          {
+            "n": 7,
+            "sigma_star_P": 2,
+            "sigma_star_Q": 4,
+            "sigma_star_Q_expected_2k": 4,
+            "states_P": 4,
+            "states_Q": 16,
+            "states_Q_expected": 16
+          },
+          {
+            "n": 8,
+            "sigma_star_P": 2,
+            "sigma_star_Q": 4,
+            "sigma_star_Q_expected_2k": 4,
+            "states_P": 4,
+            "states_Q": 16,
+            "states_Q_expected": 16
+          },
+          {
+            "n": 10,
+            "sigma_star_P": 2,
+            "sigma_star_Q": 6,
+            "sigma_star_Q_expected_2k": 6,
+            "states_P": 4,
+            "states_Q": 64,
+            "states_Q_expected": 64
+          },
+          {
+            "n": 11,
+            "sigma_star_P": 2,
+            "sigma_star_Q": 6,
+            "sigma_star_Q_expected_2k": 6,
+            "states_P": 4,
+            "states_Q": 64,
+            "states_Q_expected": 64
+          },
+          {
+            "n": 13,
+            "sigma_star_P": 2,
+            "sigma_star_Q": 8,
+            "sigma_star_Q_expected_2k": 8,
+            "states_P": 4,
+            "states_Q": 256,
+            "states_Q_expected": 256
+          }
+        ]
+      }
+    },
+    {
+      "description": "Wedderburn block sums, flat algebra profiles, Q~=d/R~=sum n_i^omega conditions, omega bracket, status conditions, manuscript parenthetical",
+      "error": null,
+      "id": "C10",
+      "name": "group_algebra_asymptotic_conditions",
+      "ok": true,
+      "result": {
+        "A_profiles": {
+          "F2_2_pauli": {
+            "all_flat_rank_d": true,
+            "d": 4,
+            "flat": [
+              true,
+              true,
+              true
+            ],
+            "ranks": [
+              4,
+              4,
+              4
+            ]
+          },
+          "F2_2_trivial": {
+            "all_flat_rank_d": true,
+            "d": 4,
+            "flat": [
+              true,
+              true,
+              true
+            ],
+            "ranks": [
+              4,
+              4,
+              4
+            ]
+          }
+        },
+        "conclusion": "Q~=d is unconditional (superadditivity lower bound + flat quantum-functional upper bound); R~=sum_i n_i^omega is exact conditional on the cited WZ25/Strassen direct-sum theorem; reverse restriction is equivalent to omega=2 or all blocks 1; omega>2 separation is open/conjectural",
+        "manuscript_parenthetical": {
+          "issue": "the parenthetical '(i.e. A_{G,alpha} is GL-equivalent to <d>_3)' is only valid for the all-blocks-size-1 branch; at omega=2 with a block size >=2 the equivalence is asymptotic, not GL-equivalence",
+          "present": true,
+          "recommendation": "scope the parenthetical to the all-n_i=1 branch and state separately that omega=2 gives asymptotic equivalence only"
+        },
+        "ok": true,
+        "omega_checks": {
+          "2371552/1000000_reduced": [
+            74111,
+            31250
+          ],
+          "2_to_omega_interval": [
+            4,
+            8
+          ],
+          "3_to_omega_interval": [
+            9,
+            14
+          ],
+          "4_to_omega_lt_49": [
+            16,
+            32
+          ],
+          "omega_ge_2": true,
+          "omega_upper_lt_3": true,
+          "ratios_exact_checks": {
+            "2^omega_ge_4": true
+          }
+        },
+        "primary_source_preconditions": "Wedderburn over C (Artin-Wedderburn, semisimple); Strassen/WZ25 Theorem 4.13 R~(oplus_i MM_{n_i})=sum_i R~(MM_{n_i}); WZ25 Lemma 4.14 phi(MM_m)=phi(MM_2)^{log_2 m}; WZ25 Theorem 4.22 Q~(MM_m)=m^2; spectral points additive under direct sum and multiplicative under tensor product",
+        "status_conditions": {
+          "R18ALAS-05_proved": true,
+          "R18ALAS-06_proved": true,
+          "R18ALAS-07_conditional_root_conjectural": true,
+          "R18ALAS-07_lane_raw_conditional": true,
+          "R18ALAS-08_conditional_root_conjectural": true,
+          "R18ALAS-10_conditional_root_conjectural": true,
+          "R18ALAS-11_conditional_root_conjectural": true,
+          "R18ALAS-15_open_root_conjectural": true
+        },
+        "wedderburn_ledger": [
+          {
+            "Q_tilde_exact_d": true,
+            "R_at_omega_2": 4,
+            "R_strictly_gt_d_under_omega_gt_2": false,
+            "all_blocks_one": true,
+            "blocks": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "d": 4,
+            "dim_ok": true,
+            "name": "C^4 (F2^2 triv)",
+            "sum_blocks_squared": 4
+          },
+          {
+            "Q_tilde_exact_d": true,
+            "R_at_omega_2": 4,
+            "R_strictly_gt_d_under_omega_gt_2": true,
+            "all_blocks_one": false,
+            "blocks": [
+              2
+            ],
+            "d": 4,
+            "dim_ok": true,
+            "name": "M_2 (F2^2 Pauli)",
+            "sum_blocks_squared": 4
+          },
+          {
+            "Q_tilde_exact_d": true,
+            "R_at_omega_2": 8,
+            "R_strictly_gt_d_under_omega_gt_2": false,
+            "all_blocks_one": true,
+            "blocks": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "d": 8,
+            "dim_ok": true,
+            "name": "C^8 (F2^3 triv)",
+            "sum_blocks_squared": 8
+          },
+          {
+            "Q_tilde_exact_d": true,
+            "R_at_omega_2": 8,
+            "R_strictly_gt_d_under_omega_gt_2": true,
+            "all_blocks_one": false,
+            "blocks": [
+              2,
+              2
+            ],
+            "d": 8,
+            "dim_ok": true,
+            "name": "M_2^2 (F2^3 k1)",
+            "sum_blocks_squared": 8
+          },
+          {
+            "Q_tilde_exact_d": true,
+            "R_at_omega_2": 16,
+            "R_strictly_gt_d_under_omega_gt_2": false,
+            "all_blocks_one": true,
+            "blocks": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "d": 16,
+            "dim_ok": true,
+            "name": "C^16 (F2^4 triv)",
+            "sum_blocks_squared": 16
+          },
+          {
+            "Q_tilde_exact_d": true,
+            "R_at_omega_2": 16,
+            "R_strictly_gt_d_under_omega_gt_2": true,
+            "all_blocks_one": false,
+            "blocks": [
+              2,
+              2,
+              2,
+              2
+            ],
+            "d": 16,
+            "dim_ok": true,
+            "name": "M_2^4 (F2^4 k1)",
+            "sum_blocks_squared": 16
+          },
+          {
+            "Q_tilde_exact_d": true,
+            "R_at_omega_2": 16,
+            "R_strictly_gt_d_under_omega_gt_2": true,
+            "all_blocks_one": false,
+            "blocks": [
+              4
+            ],
+            "d": 16,
+            "dim_ok": true,
+            "name": "M_4 (F2^4 k2)",
+            "sum_blocks_squared": 16
+          },
+          {
+            "Q_tilde_exact_d": true,
+            "R_at_omega_2": 9,
+            "R_strictly_gt_d_under_omega_gt_2": false,
+            "all_blocks_one": true,
+            "blocks": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "d": 9,
+            "dim_ok": true,
+            "name": "C^9 (Z3^2 triv)",
+            "sum_blocks_squared": 9
+          },
+          {
+            "Q_tilde_exact_d": true,
+            "R_at_omega_2": 9,
+            "R_strictly_gt_d_under_omega_gt_2": true,
+            "all_blocks_one": false,
+            "blocks": [
+              3
+            ],
+            "d": 9,
+            "dim_ok": true,
+            "name": "M_3 (Z3^2 nondeg)",
+            "sum_blocks_squared": 9
+          },
+          {
+            "Q_tilde_exact_d": true,
+            "R_at_omega_2": 8,
+            "R_strictly_gt_d_under_omega_gt_2": true,
+            "all_blocks_one": false,
+            "blocks": [
+              1,
+              1,
+              1,
+              1,
+              2
+            ],
+            "d": 8,
+            "dim_ok": true,
+            "name": "C^4+M_2 (D4 triv)",
+            "sum_blocks_squared": 8
+          },
+          {
+            "Q_tilde_exact_d": true,
+            "R_at_omega_2": 8,
+            "R_strictly_gt_d_under_omega_gt_2": true,
+            "all_blocks_one": false,
+            "blocks": [
+              1,
+              1,
+              1,
+              1,
+              2
+            ],
+            "d": 8,
+            "dim_ok": true,
+            "name": "C^4+M_2 (Q8 triv)",
+            "sum_blocks_squared": 8
+          }
+        ],
+        "wz25_theorem_4_13_quote_in_lane_results": true
+      }
+    },
+    {
+      "description": "theorem/lemma proof markers, 28 references, DOIs, broken lane refs, appendices coverage, audit-table discrepancies",
+      "error": null,
+      "id": "C11",
+      "name": "manuscript_proofs_references",
+      "ok": true,
+      "result": {
+        "appendix_A_lane_coverage": {
+          "covered": 21,
+          "missing": [
+            "round18_algebraic_asymptotic",
+            "round18_algebraic_restriction",
+            "round18_ca_analytic",
+            "round18_ca_bridge_audit",
+            "round18_ca_general",
+            "round18_ca_process2",
+            "round18_coherent_frontier2",
+            "round18_coherent_group_algebra",
+            "round18_coherent_n2_exact",
+            "round18_coherent_n6",
+            "round18_heterodox2",
+            "round18_heterodox3",
+            "round18_heterodox4",
+            "round18_heterodox5",
+            "round18_manuscript_audit",
+            "round18_mm_decouple",
+            "round18_mm_frontier2",
+            "round18_mm_rank_sandwich",
+            "round18_moment_asymptotic",
+            "round18_reconciliation_audit",
+            "round18_source_novelty",
+            "round18_spectral_exotic2",
+            "round18_spectral_moment3",
+            "round18_spectral_monotones2",
+            "round18_wave1_audit",
+            "round18_wave2_audit",
+            "round18_wave3_audit"
+          ],
+          "missing_count": 27,
+          "total": 48
+        },
+        "appendix_B_lane_coverage": {
+          "covered": 18,
+          "total": 48
+        },
+        "broken_lane_references": [
+          {
+            "doc": "manuscript_round18.md",
+            "token": "source_novelty2 (missing round18_ prefix and no such lane)"
+          }
+        ],
+        "doi_mentions": 21,
+        "key_checks": {
+          "doi_entry_count": 21,
+          "ref12_doi_soda": true,
+          "ref12_has_2_371552": true,
+          "ref13_author_caveat": true,
+          "ref25_has_christandl": true,
+          "ref27_hexagon_ai_caveat": true,
+          "ref28_wz25_bull_doi": true,
+          "ref_count_28": true,
+          "section4_3_targets_obstructed": true,
+          "section5_4_parenthetical_present": true,
+          "source_novelty2_broken_ref": true,
+          "theorem_5_2_has_proof": true,
+          "theorem_5_3_has_proof": true,
+          "unique_doi_count": 21
+        },
+        "ledger_discrepancies": {
+          "heterodox2_results_verdict_counts": {
+            "confirmed": 10,
+            "confirmed_with_counterexample": 1,
+            "confirmed_with_qualification": 4,
+            "confirmed_with_reframing": 4,
+            "outdated": 1,
+            "refuted": 2
+          },
+          "manuscript_B5_says_manuscript_audit_17_of_17": true,
+          "manuscript_audit_failed_checks": [
+            "artifact_counts_consistency",
+            "manifest_hash_verification",
+            "manuscript_structure_and_bibliography"
+          ],
+          "manuscript_audit_results_all_checks_passed": false,
+          "reconciliation_failed_checks": [
+            "claims_ledger_integrity"
+          ],
+          "reconciliation_results_all_checks_passed": false,
+          "report_heterodox2_row": true,
+          "report_says_manuscript_audit_17_of_17": true
+        },
+        "ok": true,
+        "reference_count": 28,
+        "reference_numbers": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "19",
+          "20",
+          "21",
+          "22",
+          "23",
+          "24",
+          "25",
+          "26",
+          "27",
+          "28"
+        ],
+        "residual_risks": [
+          "manuscript/refs are audited as text; not all external DOIs were re-fetched in this lane (WZ25, arXiv:2307.07970v2, arXiv:2404.16349v3, arXiv:2503.22633v1 were fetched)",
+          "proof-block presence is a text-marker scan, not a proof-assistant formalization"
+        ],
+        "statement_count": 18,
+        "statement_count_all_markers": 20,
+        "statements": [
+          {
+            "has_explicit_proof_qed": true,
+            "label": "Lemma 2.1",
+            "qed_in_segment": true
+          },
+          {
+            "has_explicit_proof_qed": true,
+            "label": "Lemma 2.2",
+            "qed_in_segment": true
+          },
+          {
+            "has_explicit_proof_qed": true,
+            "label": "Lemma 2.3",
+            "qed_in_segment": true
+          },
+          {
+            "has_explicit_proof_qed": true,
+            "label": "Theorem 2.4.",
+            "qed_in_segment": true
+          },
+          {
+            "has_explicit_proof_qed": true,
+            "label": "Lemma 3.1",
+            "qed_in_segment": true
+          },
+          {
+            "has_explicit_proof_qed": true,
+            "label": "Theorem 3.2.",
+            "qed_in_segment": true
+          },
+          {
+            "has_explicit_proof_qed": true,
+            "label": "Theorem 4.1",
+            "qed_in_segment": true
+          },
+          {
+            "has_explicit_proof_qed": true,
+            "label": "Lemma A.",
+            "qed_in_segment": true
+          },
+          {
+            "has_explicit_proof_qed": true,
+            "label": "Lemma B.",
+            "qed_in_segment": true
+          },
+          {
+            "has_explicit_proof_qed": true,
+            "label": "Theorem 4.2",
+            "qed_in_segment": true
+          },
+          {
+            "has_explicit_proof_qed": false,
+            "label": "Theorem 4.3",
+            "qed_in_segment": false
+          },
+          {
+            "has_explicit_proof_qed": false,
+            "label": "Theorem 4.4",
+            "qed_in_segment": false
+          },
+          {
+            "has_explicit_proof_qed": false,
+            "label": "Theorem 4.5",
+            "qed_in_segment": false
+          },
+          {
+            "has_explicit_proof_qed": true,
+            "label": "Theorem 5.1",
+            "qed_in_segment": true
+          },
+          {
+            "has_explicit_proof_qed": true,
+            "label": "Theorem 5.2",
+            "qed_in_segment": true
+          },
+          {
+            "has_explicit_proof_qed": true,
+            "label": "Theorem 5.3",
+            "qed_in_segment": true
+          },
+          {
+            "has_explicit_proof_qed": false,
+            "label": "Theorem 5.4",
+            "qed_in_segment": false
+          },
+          {
+            "has_explicit_proof_qed": true,
+            "label": "Theorem 6.1",
+            "qed_in_segment": true
+          },
+          {
+            "has_explicit_proof_qed": true,
+            "label": "Theorem 6.2",
+            "qed_in_segment": true
+          },
+          {
+            "has_explicit_proof_qed": true,
+            "label": "Theorem 6.3",
+            "qed_in_segment": true
+          }
+        ],
+        "statements_missing_explicit_proof_qed": [
+          "Theorem 4.3",
+          "Theorem 4.4",
+          "Theorem 4.5",
+          "Theorem 5.4"
+        ],
+        "unique_doi_count": 21
+      }
+    },
+    {
+      "description": "actual vs documented lane/claim/test/hash counts and stale snapshot flags across root docs",
+      "error": null,
+      "id": "C12",
+      "name": "docs_counts_stale",
+      "ok": true,
+      "result": {
+        "actual_counts": {
+          "manifest_full_path_hash_entries": 822,
+          "manifest_results_hashes": 48,
+          "manifest_verify_style_hashes": 314,
+          "root_claims_total": 4684,
+          "root_round18_claims": 674,
+          "round18_lanes_excluding_self": 48,
+          "round18_test_files_excluding_self": 48,
+          "test_files_excluding_self": 303
+        },
+        "ok": true,
+        "other_doc_flags": {
+          "assumptions_G18_present": true,
+          "counterexamples_wave4567_present": true,
+          "goal_spec_G14_summary_stale": true,
+          "goal_spec_G18_present": true,
+          "readme_round18_snapshot_stale": true,
+          "readme_wave4567_update_present": true,
+          "refinement_R41_present": true,
+          "report_audit_table_manuscript_17_of_17": true,
+          "report_section4_27_lanes": true,
+          "report_wave_results_present": true,
+          "status_round18_initial_snapshot_stale": true,
+          "status_wave4567_update_present": true
+        },
+        "recommendation": "refresh GOAL_SPEC G14 summary, STATUS Round-18 initial snapshot, README Round-18 snapshot, report section 4 lane count and report audit-table rows to the current committed counts; the wave-4/5/6/7 update paragraphs in GOAL_SPEC G18/STATUS/README/report/ASSUMPTIONS/COUNTEREXAMPLES/REFINEMENT are already present",
+        "stale_count_findings": [
+          {
+            "doc": "GOAL_SPEC.md",
+            "excerpt": "**Selected certificates:** `experiments/round18_q2_proof` (11 claims), `round18_q2_adv` (14), `round18_q2_audit` (14), `round18_coherent_construction` (12), `round18_coherent_obstruction` (14), `round18_coherent_algebra` (14), `round18_cohe",
+            "line": 261,
+            "patterns": [
+              "27_lanes",
+              "4397_claims",
+              "387_round18",
+              "3491_tests",
+              "282_files",
+              "174_hashes"
+            ]
+          },
+          {
+            "doc": "STATUS.md",
+            "excerpt": "- **Round-18 update (goal `my0rmxio-n1hkoc`):** six campaigns integrated: `round18_q2_proof`/`q2_adv`/`geometry_compression`/`q2_audit` establish exact `Q(T_pauli)=2` over C/Q (naive proof inferences refuted/repaired); `round18_mm_connectio",
+            "line": 442,
+            "patterns": [
+              "27_lanes",
+              "4397_claims",
+              "387_round18",
+              "3491_tests",
+              "282_files",
+              "174_hashes"
+            ]
+          },
+          {
+            "doc": "README.md",
+            "excerpt": "- **Round-18 (goal `my0rmxio-n1hkoc`, six campaigns):** `round18_q2_proof`/`q2_adv`/`geometry_compression`/`q2_audit` prove exact `Q(T_pauli)=2` over C/Q (with naive proof inferences refuted/repaired); `mm_connection`/`mm_audit` re-prove/au",
+            "line": 96,
+            "patterns": [
+              "27_lanes",
+              "4397_claims",
+              "387_round18",
+              "3491_tests",
+              "282_files",
+              "174_hashes"
+            ]
+          },
+          {
+            "doc": "report_round18.md",
+            "excerpt": "- Round-18 lanes: 27 lanes under `experiments/round18_*` with deterministic",
+            "line": 194,
+            "patterns": [
+              "27_lanes"
+            ]
+          },
+          {
+            "doc": "manuscript_round18.md",
+            "excerpt": "snapshot had 174 Round-18 hashes).",
+            "line": 1539,
+            "patterns": [
+              "174_hashes"
+            ]
+          }
+        ],
+        "stale_pattern_flags": {
+          "174_hashes": true,
+          "27_lanes": true,
+          "282_files": true,
+          "3491_tests": true,
+          "387_round18": true,
+          "4397_claims": true
+        }
+      }
+    },
+    {
+      "description": "claim/manifest/tool registration/doc coverage and failing committed audit lane summaries",
+      "error": null,
+      "id": "C13",
+      "name": "claim_manifest_doc_consistency",
+      "ok": true,
+      "result": {
+        "doc_lane_coverage": {
+          "ASSUMPTIONS.md": 0,
+          "COUNTEREXAMPLES.md": 0,
+          "GOAL_SPEC.md": 27,
+          "README.md": 1,
+          "REFINEMENT.md": 17,
+          "STATUS.md": 23,
+          "manuscript_round18.md": 45,
+          "report_round18.md": 41
+        },
+        "doc_lane_coverage_total": 48,
+        "failing_audit_lane_results": [
+          {
+            "all_checks_pass": false,
+            "failed_checks": [
+              "artifact_counts_consistency",
+              "manifest_hash_verification",
+              "manuscript_structure_and_bibliography"
+            ],
+            "lane": "round18_manuscript_audit"
+          },
+          {
+            "all_checks_pass": false,
+            "failed_checks": [
+              "claims_ledger_integrity"
+            ],
+            "lane": "round18_reconciliation_audit"
+          }
+        ],
+        "lanes": 48,
+        "manifest_audited_target_drift_count": 51,
+        "manifest_audited_target_drift_lanes": [
+          "round18_ca_bridge_audit",
+          "round18_heterodox",
+          "round18_heterodox2",
+          "round18_heterodox3",
+          "round18_heterodox4",
+          "round18_heterodox5"
+        ],
+        "manifest_claim_counts_bad": [],
+        "manifest_claim_counts_ok": 48,
+        "manifest_live_self_hash_mismatches": [
+          {
+            "group": "cited_text_sha256",
+            "lane": "round18_spectral_frontier",
+            "path": "experiments/round18_heterodox/notes.md"
+          },
+          {
+            "group": "owned_source_sha256",
+            "lane": "round18_spectral_moment3",
+            "path": "experiments/round18_spectral_moment3/claims.tsv"
+          }
+        ],
+        "ok": true,
+        "recommendation": "regenerate round18_spectral_moment3 manifest after its claims.tsv edit; refresh stale audited_target_sha256 snapshots (expected drift but 51 entries); re-run or annotate failing committed audit results (manuscript_audit 3 failed, reconciliation_audit 1 failed) and update manuscript/report audit-table rows",
+        "status_canonicalization_note": "canonical_status flattens lane-local status qualifiers and maps the R18CAA-10 raw status 'proved (refuted subadditivity)' to root 'refuted'",
+        "unregistered_in_tools": []
+      }
+    },
+    {
+      "description": "confirmed/qualified/refuted/open verdict ledger, D01-D18 discrepancy register, open ledger and residual risks",
+      "error": null,
+      "id": "C14",
+      "name": "verdict_and_discrepancy_ledger",
+      "ok": true,
+      "result": {
+        "discrepancy_counts": {
+          "high": 1,
+          "informational": 3,
+          "low": 10,
+          "medium": 4
+        },
+        "discrepancy_register": [
+          {
+            "category": "status_mapping",
+            "evidence": "root status 'refuted' from canonical_status substring match; lane raw is 'proved (refuted subadditivity)' and claim text proves Theorem R18CAA-07",
+            "id": "D01",
+            "location": "claims.tsv R18CAA-10",
+            "recommendation": "split the proved theorem from the refuted subadditivity subclaim or special-case canonical_status; do not present the theorem as refuted",
+            "severity": "high"
+          },
+          {
+            "category": "manifest_integrity",
+            "evidence": "manifest owns_source hash 0ad645... != current claims.tsv hash",
+            "id": "D02",
+            "location": "experiments/round18_spectral_moment3/manifest.json owned_source_sha256.claims.tsv",
+            "recommendation": "regenerate the lane manifest via its runner",
+            "severity": "medium"
+          },
+          {
+            "category": "stale_artifact",
+            "evidence": "verdict field non_gl_and_single_copy_incomparable_by_balanced_rigidity=true and note still justify non-GL via the refuted balanced-rigidity lemma; claims.tsv and appended notes correction withdraw it",
+            "id": "D03",
+            "location": "experiments/round18_algebraic_asymptotic/{sections.py,data/results.json}",
+            "recommendation": "regenerate results.json/sections.py after the post-audit correction",
+            "severity": "medium"
+          },
+          {
+            "category": "stale_artifact",
+            "evidence": "committed body text/results still state the balanced 1-uniform rigidity argument as proved; claims.tsv and appended note blocks carry the R18AR-04 refutation",
+            "id": "D04",
+            "location": "experiments/round18_{algebraic_sep,moment_asymptotic,moment_spectral,gauge_reformulation,heterodox,heterodox2,spectral_monotones2,wave2_audit} results/notes/sections",
+            "recommendation": "propagate the correction into results/sections and body notes",
+            "severity": "medium"
+          },
+          {
+            "category": "stale_claims",
+            "evidence": "audit-snapshot claim states Q(T_trivial^{x2}) in [6,16] with target 13 open without a supersession marker",
+            "id": "D05",
+            "location": "claims.tsv R18COHAUD-09",
+            "recommendation": "mark historical/superseded by R18CN6-04",
+            "severity": "medium"
+          },
+          {
+            "category": "stale_claim",
+            "evidence": "claims R18CN2E-08 and R18CTN2-07 still stale; both now carry supersession markers, so D05/D06 in heterodox5 are resolved",
+            "id": "D06",
+            "location": "claims.tsv R18HET5-04",
+            "recommendation": "annotate as historical snapshot / resolved",
+            "severity": "low"
+          },
+          {
+            "category": "stale_snapshot",
+            "evidence": "report and manuscript list round18_manuscript_audit as 17/17 pass, but its committed results.json has all_checks_passed=false with failed checks artifact_counts_consistency, manifest_hash_verification, manuscript_structure_and_bibliography; report row for heterodox2 also mismatches its verdict_counts",
+            "id": "D07",
+            "location": "manuscript_round18.md Appendix B.5 and report_round18.md section 2",
+            "recommendation": "replace 17/17 with 14/17 and align audit ledger rows with committed results summaries",
+            "severity": "low"
+          },
+          {
+            "category": "broken_reference",
+            "evidence": "references wave-7 lane 'source_novelty2' which does not exist (no such lane; correct lane is round18_source_novelty)",
+            "id": "D08",
+            "location": "manuscript_round18.md section 7 line ~1243",
+            "recommendation": "remove/replace with round18_source_novelty",
+            "severity": "low"
+          },
+          {
+            "category": "documentation_omission",
+            "evidence": "Appendix A mentions 21/48 committed lanes; Appendix B 18/48; GOAL_SPEC G14 summary, STATUS Round-18 snapshot, README snapshot and report section 4 still state 27 lanes / 4,397 claims / 387 R18 / 3,491 tests / 282 files / 174 hashes",
+            "id": "D09",
+            "location": "manuscript_round18.md Appendix A/B and docs counts",
+            "recommendation": "update counts and appendices",
+            "severity": "low"
+          },
+          {
+            "category": "claims_status_flattening",
+            "evidence": "root canonical_status maps raw statuses such as proved_conditional_on_* / proved_and_open_status / proved (register) / open (O6) to proved; conditionality survives in claim/assumptions text",
+            "id": "D10",
+            "location": "claims.tsv root statuses for conditional lane claims",
+            "recommendation": "retain conditionality in root status or add a machine-readable conditional flag",
+            "severity": "low"
+          },
+          {
+            "category": "proof_marker",
+            "evidence": "four numbered statements lack an explicit *Proof.* ... QED block; Theorems 5.2/5.3 now have proof blocks (prior D11 resolved)",
+            "id": "D11",
+            "location": "manuscript_round18.md Theorems 4.3,4.4,4.5,5.4",
+            "recommendation": "add QED proof blocks or explicit pointer to the cited lane proof",
+            "severity": "low"
+          },
+          {
+            "category": "manuscript_prose",
+            "evidence": "parenthetical '(i.e. A_{G,alpha} is GL-equivalent to <d>_3)' follows 'iff omega=2 or all n_i=1'; only the all-block-size-1 branch is GL-equivalence, the omega=2 branch is asymptotic equivalence",
+            "id": "D12",
+            "location": "manuscript_round18.md Theorem 5.4",
+            "recommendation": "clarify the parenthetical scope",
+            "severity": "low"
+          },
+          {
+            "category": "primary_source_metadata",
+            "evidence": "ref12 gives omega <= 2.371552 (arXiv:2307.07970v2/SODA 2024); WZ25 (Aug 2025) quote gives omega < 2.371339; fetched arXiv:2404.16349v3 (19 Aug 2026) states omega < 2.371177 improved from 2.371552; manuscript does not cite arXiv:2404.16349 as an omega-bound source",
+            "id": "D13",
+            "location": "manuscript references 12/13 and lanes quoting omega < 2.371339",
+            "recommendation": "add arXiv:2404.16349 citation and state the bound date/version; snapshot quote 2.371339 may be dated",
+            "severity": "low"
+          },
+          {
+            "category": "snapshot_drift",
+            "evidence": "51 audited_target_sha256 entries in 7 audit lanes and 1 cited_text_sha256 entry mismatch current files after post-audit edits; expected informative snapshot drift but not repaired in those manifests",
+            "id": "D14",
+            "location": "manifest audited_target_sha256 and cited_text_sha256 entries",
+            "recommendation": "regenerate audit manifests or document snapshot hashes as historical",
+            "severity": "low"
+          },
+          {
+            "category": "failing_audit_results",
+            "evidence": "manuscript_audit results all_checks_passed=false (3 failed); reconciliation_audit all_checks_passed=false (claims_ledger_integrity failed due to later claims counts); their own tests now fail at head (heterodox5 2 failures too)",
+            "id": "D15",
+            "location": "committed results of round18_manuscript_audit and round18_reconciliation_audit",
+            "recommendation": "coordinator re-runs/reconciles audit lane outputs or annotates snapshot status",
+            "severity": "low"
+          },
+          {
+            "category": "lower_bound_ledger",
+            "evidence": "box-product lower bounds 2,6,12,36,72,216,432,1296 are valid but weaker than the committed <16>_4<=T_trivial^{x3} lower bound (16 at n=3) from R18CCOH-07/R18CN2E-07",
+            "id": "D16",
+            "location": "R18CN6-09/R18CGA-02 lower-bound table",
+            "recommendation": "reconcile the sharpest certified lower-bound ledger",
+            "severity": "informational"
+          },
+          {
+            "category": "notes_body",
+            "evidence": "body retains pre-fix K1(W3 tensor W3)=6 and phi_K=3!=4 text; appended post-audit correction block at end states fixed 12 and 4=2*2",
+            "id": "D17",
+            "location": "experiments/round18_spectral_exotic2/notes.md lines ~54-56",
+            "recommendation": "delete/replace the stale body lines",
+            "severity": "informational"
+          },
+          {
+            "category": "residual_verification_gap",
+            "evidence": "d=8/16 determinant factor-pattern classes, some audit result fields and higher-degree Koszul/4-party values were read from committed certificates rather than recomputed",
+            "id": "D18",
+            "location": "this lane",
+            "recommendation": "record as bounded residual risk; central exact d=4/PT/GHZ and finite tables independently recomputed",
+            "severity": "informational"
+          }
+        ],
+        "discrepancy_total": 18,
+        "ok": true,
+        "open_ledger": [
+          "omega>2; exact R(M_3), R(M_4), Q(M_m) for m>=5",
+          "exact coherent Q~(T_trivial), Q~(T_pauli) in [9/2^{4/3},4] and coherent advantage over monomial rate",
+          "exotic universal spectral points and moment-polytope determination/equality M(T_trivial)=M(T_pauli), M(OA+)=M(OA-)",
+          "CA intrinsic composition laws, layout-free operational cost, nonlinear matched-spectrum pairs beyond finite caps",
+          "source Euclidean P_E threshold/value d=2..24 and general higher-dimensional tensor geometry",
+          "proof-assistant/line-by-line certification of long symbolic case proofs; external unrefereed preprints (VZ26, VBCLNWZ25, Hexagon, 2026 sources)"
+        ],
+        "residual_risks": [
+          "This lane is a snapshot audit at base 1c9c316; docs/manifests/claims may change after later integration.",
+          "Symbolic theorems (CGA-1, crossing-cut Sylvester, WZ25 direct-sum theorem, CA all-n proofs) are audited structurally or via primary quotes, not formalized.",
+          "d=8/16 determinant factor-pattern classes; some 4-party Koszul/analytic ranks; some Wedderburn representation certificates were read as committed text, not rebuilt.",
+          "Some 2025-2026 preprints are unrefereed; no priority/novelty claim is made.",
+          "Existing committed audit-lane tests currently fail at head because their snapshot counts/hashes predate integration (recorded D15); no full pytest suite was run in this lane."
+        ],
+        "verdict_counts": {
+          "confirmed": 13,
+          "open": 1,
+          "qualified": 5,
+          "refuted": 5
+        },
+        "verdicts": [
+          {
+            "id": "V01",
+            "topic": "balanced 1-uniform rigidity refutation (GHZ_3/GHZ_4)",
+            "verdict": "confirmed"
+          },
+          {
+            "id": "V02",
+            "topic": "PT rank LU-only witness 4->16 under diag(1,2,1,1) filter",
+            "verdict": "confirmed"
+          },
+          {
+            "id": "V03",
+            "topic": "slice-space determinant GL invariant / d=4 symbolic factorizations",
+            "verdict": "confirmed"
+          },
+          {
+            "id": "V04",
+            "topic": "11 matched pairs differ in determinant pattern; D4/Q8 and C4/F2^2 trivial unseparated",
+            "verdict": "confirmed"
+          },
+          {
+            "id": "V05",
+            "topic": "target 13/46 supersession in root/lane claims and manuscript/report",
+            "verdict": "confirmed"
+          },
+          {
+            "id": "V06",
+            "topic": "residual unqualified target-13-open snapshot rows (R18COHAUD-09; historical R18HET5-04)",
+            "verdict": "qualified"
+          },
+          {
+            "id": "V07",
+            "topic": "spectral_exotic2 kron mixed-radix fix (K1=12, profile [2,4,4], phi_K=4)",
+            "verdict": "confirmed"
+          },
+          {
+            "id": "V08",
+            "topic": "spectral_exotic2 claims/results/tests/manifest updated; notes body keeps stale pre-fix sentence with appended correction",
+            "verdict": "qualified"
+          },
+          {
+            "id": "V09",
+            "topic": "ca_analytic intrinsic non-subadditivity witnesses",
+            "verdict": "confirmed"
+          },
+          {
+            "id": "V10",
+            "topic": "ca_analytic status inversion: root R18CAA-10 status refuted vs proved theorem",
+            "verdict": "refuted"
+          },
+          {
+            "id": "V11",
+            "topic": "CA intrinsic cost scope (Aff minima, shared-layout no-go, no B-function, ties)",
+            "verdict": "confirmed"
+          },
+          {
+            "id": "V12",
+            "topic": "group-algebra Q~=d exact and R~=\u03a3n_i^\u03c9 exact conditional on WZ25 Thm 4.13/Lemma 4.14",
+            "verdict": "confirmed"
+          },
+          {
+            "id": "V13",
+            "topic": "group-algebra reverse criterion iff omega=2 or all blocks 1; omega>2 separation open",
+            "verdict": "confirmed"
+          },
+          {
+            "id": "V14",
+            "topic": "manuscript parenthetical equating reverse criterion with GL-equivalence of A to <d>_3",
+            "verdict": "qualified"
+          },
+          {
+            "id": "V15",
+            "topic": "manuscript 28 references, ref25 includes Christandl, DOIs present, 5.2/5.3 proof blocks added",
+            "verdict": "confirmed"
+          },
+          {
+            "id": "V16",
+            "topic": "manuscript broken reference source_novelty2; Appendix A coverage 21/48; 4 theorem statements lack explicit proof/QED",
+            "verdict": "qualified"
+          },
+          {
+            "id": "V17",
+            "topic": "stale docs counts (27 lanes / 4,397 claims / 387 R18 / 3,491 tests / 282 files / 174 hashes)",
+            "verdict": "refuted"
+          },
+          {
+            "id": "V18",
+            "topic": "stale audit-table rows (manuscript_audit 17/17 despite 3 failed checks; heterodox2 counts; report 27 lanes)",
+            "verdict": "refuted"
+          },
+          {
+            "id": "V19",
+            "topic": "manifest results/claim_count integrity all 48 lanes",
+            "verdict": "confirmed"
+          },
+          {
+            "id": "V20",
+            "topic": "live self-hash mismatches: spectral_moment3 owned claims.tsv, spectral_frontier cited heterodox notes",
+            "verdict": "refuted"
+          },
+          {
+            "id": "V21",
+            "topic": "51 audited_target_sha256 snapshot drift entries across 7 lanes (expected post-remediation)",
+            "verdict": "qualified"
+          },
+          {
+            "id": "V22",
+            "topic": "committed audit-lane tests now failing at head (heterodox5 2 failures, reconciliation 5 failures)",
+            "verdict": "refuted"
+          },
+          {
+            "id": "V23",
+            "topic": "manifest/results exact-arithmetic hygiene and no floats in all 48 lane results",
+            "verdict": "confirmed"
+          },
+          {
+            "id": "V24",
+            "topic": "open frontier: omega>2, coherent Q~, exotic spectral points, CA general composition, source P_E",
+            "verdict": "open"
+          }
+        ]
+      }
+    }
+  ],
+  "command": "python3 -m experiments.round18_heterodox6.run_all",
+  "definitions": {
+    "crossing_bound": "2r^2-r <= N^2 for the {02}|{13} crossing cut, N=4^n",
+    "determinant_invariant": "D_T(M)=det(M) on the slice space L(T); irreducible factor degrees/multiplicities are GL^4 invariants",
+    "group_algebra_asymptotic": "Q~(A)=d exact; R~(A)=sum_i n_i^omega conditional on WZ25 Theorem 4.13/Lemma 4.14; reverse iff omega=2 or all blocks 1",
+    "intrinsic_CA_cost": "min over declared Aff(Z_n) relabelings applied per tensor; Lambda is S_n-robust lower bound",
+    "koszul_Kp": "Lambda^p A (x) B* -> Lambda^{p+1} A (x) C exact rational rank",
+    "rigidity_refutation": "balanced tensors may admit invertible nonunitary local stabilizers; PT rank is LU-only",
+    "status_labels": [
+      "confirmed",
+      "qualified",
+      "refuted",
+      "open"
+    ],
+    "target_n": "least r with 16^n r^3 > 729^n"
+  },
+  "failed_checks": [],
+  "lane": "round18_heterodox6",
+  "owner": "round18-heterodox6",
+  "parameters": {
+    "bounded_finite_checks_only": true,
+    "caps": {
+      "deg_bh_rows_max": 120,
+      "gf2_bh_h_max": 5,
+      "gf2_bh_k_max": 6,
+      "gf2_rule150_n_max": 60,
+      "gf2_units_census_n_max": 12,
+      "koszul_dims_max": 4,
+      "koszul_p_max": 3,
+      "manifest_lanes_checked": 48,
+      "manuscript_scan_chars_max": 200000,
+      "pt_matrix_dim": 16,
+      "root_claims_scan": 5000,
+      "sigma_star_n_max": 13,
+      "target_table_n_max": 8,
+      "unsigned_poly_vars": 4
+    },
+    "exact_fields": [
+      "int",
+      "fractions.Fraction",
+      "GF(2) bit masks",
+      "exact rational ranks",
+      "exact symbolic polynomials"
+    ],
+    "no_clock": true,
+    "no_floating_point": true,
+    "no_randomness": true,
+    "no_sibling_imports": true
+  },
+  "prefix": "R18HET6-",
+  "round": 18,
+  "sources": [
+    {
+      "citation": "A. Wigderson, J. Zuiddam, Asymptotic spectra: theory, applications and extensions, Bulletin of the American Mathematical Society, DOI 10.1090/bull/1880 (author PDF dated August 5, 2025)",
+      "key": "WZ25",
+      "theorem": "Theorem 4.13 (Direct sum thm., Strassen [Str88]): R~(oplus_i MM_{n_i}) = sum_i R~(MM_{n_i}); proof via Corollary 3.30 and Lemma 4.14 (phi(MM_m)=phi(MM_2)^{log_2 m}); Theorem 4.22 (Strassen [Str87]): Q~(MM_m)=m^2",
+      "url": "https://www.math.ias.edu/~avi/PUBLICATIONS/Wigderson_Zuiddam_Final_2025.pdf",
+      "verified": "PDF fetched in this lane (response my0ztpzu6xnwns); exact theorem text found by full-text search; quote: 'Theorem 4.13 (Direct sum thm., Strassen [Str88]). e R( P i MM n i ) = P i e R(MM n i )'; Lemma 4.14 quote: 'phi(MM_m)=phi(MM_2)^{log m}'"
+    },
+    {
+      "citation": "V. Vassilevska Williams, Y. Xu, Z. Xu, R. Zhou, New bounds for matrix multiplication: from alpha to omega, SODA 2024, pp. 3792-3835, DOI 10.1137/1.9781611977912.134; arXiv:2307.07970v2 (4 Nov 2023)",
+      "key": "VWXXZ24",
+      "theorem": "abstract: omega <= 2.371552 (improved from omega <= 2.371866); alpha >= 0.321334",
+      "url": "https://arxiv.org/abs/2307.07970",
+      "verified": "abstract page fetched in this lane (response my0zw8ka61lp7m); abstract quote verified; DOI from web_search response my0ztw1rtejfkf"
+    },
+    {
+      "citation": "J. Alman, R. Duan, V. Vassilevska Williams, Y. Xu, Z. Xu, R. Zhou, More asymmetry yields faster matrix multiplication, SODA 2025, arXiv:2404.16349v3 (19 Aug 2026), DOI 10.48550/arXiv.2404.16349",
+      "key": "ADVWXXZ26",
+      "theorem": "v3 abstract: new bound omega < 2.371177, improved from omega < 2.371552 (the WZ25 Aug-2025 quote and earlier search describe omega < 2.371339)",
+      "url": "https://arxiv.org/abs/2404.16349",
+      "verified": "abstract page v3 fetched in this lane (response my0ztymmpjmgrx); submission history v1 25 Apr 2024, v2 20 Oct 2024, v3 19 Aug 2026; web_search response my0ztw1rtejfkf also returned this arXiv id for omega 2.371339"
+    },
+    {
+      "citation": "M. Christandl, P. Vrana, J. Zuiddam, Universal points in the asymptotic spectrum of tensors, J. Amer. Math. Soc. 36(1) (2023) 31-79, DOI 10.1090/jams/996, arXiv:1709.07851v3",
+      "key": "CVZ17",
+      "theorem": "Section 1.1-1.2 axioms (monotone, additive under direct sum, multiplicative under tensor product), Theorem 1.1, Proposition 1.6 (Q~=min, R~=max over spectral points), Example 1.4",
+      "url": "https://arxiv.org/abs/1709.07851",
+      "verified": "carried from committed heterodox5/source_novelty provenance as text; not re-fetched in this lane"
+    },
+    {
+      "citation": "S. Kopparty, G. Moshkovitz, J. Zuiddam, Geometric rank of tensors and subrank of matrix multiplication, CCC 2020, DOI 10.4230/LIPIcs.CCC.2020.35; Discrete Analysis 2023:1, DOI 10.19086/da.73322, arXiv:2002.09472v3",
+      "key": "KMZ20",
+      "theorem": "Qbar(M_m)=GR(M_m)=ceil(3m^2/4); Q<=Qbar<=GR; theorem numbering clash CCC vs DA recorded",
+      "url": "https://arxiv.org/abs/2002.09472",
+      "verified": "carried from committed source_novelty/heterodox5 provenance as text"
+    },
+    {
+      "citation": "M. Christandl, A. Lucia, P. Vrana, A. H. Werner, Tensor network representations from the geometry of entangled states, SciPost Phys. 9, 042 (2020), DOI 10.21468/SciPostPhys.9.3.042, arXiv:1809.08185v2",
+      "key": "CLVW20",
+      "theorem": "Proposition 15 / Eq. (29): MaMu_n(3) not >= GHZ_{n^2-n+1}(3); n=2 gives Q(M_2)<=2",
+      "url": "https://arxiv.org/abs/1809.08185",
+      "verified": "carried from committed source_novelty/heterodox5 provenance as text"
+    },
+    {
+      "citation": "J. M. Landsberg, The border rank of the multiplication of two by two matrices is seven, JAMS 19(2) (2006) 447-459, arXiv:math/0407224v3",
+      "key": "LANDSBERG06",
+      "theorem": "Theorem 4.1 rank M_A >= 2 dim A - 1; title theorem border rank(M_2)=7",
+      "url": "https://arxiv.org/abs/math/0407224",
+      "verified": "carried from committed source_novelty/heterodox5 provenance as text"
+    },
+    {
+      "citation": "H. Derksen, V. Makam, On non-commutative rank and tensor rank, Linear and Multilinear Algebra 66(6) (2018) 1069-1084, arXiv:1606.06701v1",
+      "key": "DM18",
+      "theorem": "Definition 1.3 maxrank; Definition 1.9 ncrk; Example 1.6 skew 3x3 blow-up rank 6; Proposition 1.11",
+      "url": "https://arxiv.org/abs/1606.06701",
+      "verified": "carried from committed heterodox5 provenance as text"
+    },
+    {
+      "citation": "R. D. Kleinberg, A nearly tight upper bound on tri-colored sum-free sets in characteristic 2, arXiv:1605.08416v1 (26 May 2016), DOI 10.48550/arXiv.1605.08416",
+      "key": "KLEINBERG16",
+      "theorem": "Definition 1/2, Theorem 1/2, Section 3; unrefereed single version",
+      "url": "https://arxiv.org/abs/1605.08416",
+      "verified": "carried from committed source_novelty/heterodox5 provenance as text"
+    },
+    {
+      "citation": "D. Hernandez Serrano, A. Martin del Rey, A closed formula for the inverse of a reversible cellular automaton with (2R+1)-cyclic rule, Applied Mathematics and Computation 357 (2019) 23-34, DOI 10.1016/j.amc.2019.03.060",
+      "key": "HSMR2019",
+      "theorem": "Theorem 4 inverse formula for Rule 150 (R=1): D_k(x^3) mod x^n-1 for 3 not dividing n",
+      "url": "https://gredos.usal.es/handle/10366/161854",
+      "verified": "carried from committed source_novelty/heterodox5 provenance as text; exact GF(2) checks n=4..60 in this lane"
+    },
+    {
+      "citation": "M. van den Berg, M. Christandl, V. Lysikov, H. Nieuwboer, M. Walter, J. Zuiddam, The moment polytope of matrix multiplication is not maximal, arXiv:2503.22633v1 (28 Mar 2025, unrefereed; six authors)",
+      "key": "VBCLNWZ25",
+      "theorem": "Definition 1.1; Theorem 1.2 bounded rational polytope; Theorem 1.4 p_c notin Delta(M_n); Theorem 1.9 moment inclusion not monotone under asymptotic restriction",
+      "url": "https://arxiv.org/abs/2503.22633",
+      "verified": "abstract page v1 fetched in this lane (response my0zw8o8maps44); six-author list carried from committed source_novelty text (the abstract HTML does not print authors); unrefereed caveat preserved"
+    },
+    {
+      "citation": "P. Vrana, J. Zuiddam, The asymptotic spectrum of tensors is connected, arXiv:2611.34664v1 (25 Nov 2026, unrefereed; two authors)",
+      "key": "VZ26",
+      "theorem": "Theorem 1.1 interval [Q~,R~]; Theorem 1.9 upper quantum functionals spectral",
+      "url": "https://arxiv.org/abs/2611.34664",
+      "verified": "carried from committed source_novelty/heterodox5 provenance as text; unrefereed"
+    },
+    {
+      "citation": "G. Vengrovski (AI-generated work), A quadratic bound for the exact subrank of matrix multiplication, hexagon:2612.04515v1 (20 Dec 2026), 7 pp., mirror-only",
+      "key": "HEXAGON",
+      "theorem": "quadratic duplicate-output bound Q(b,a,c)<=(a+1)bc/(b+c); provenance pointer only, independent reproof in round18_coherent_algebra",
+      "url": "https://hexagonmath.org/2612.04515v1",
+      "verified": "carried from committed source_novelty/heterodox5 provenance; AI-generated/unrefereed caveat preserved"
+    }
+  ],
+  "startup": {
+    "fetch_content_response_ids": [
+      "my0ztpzu6xnwns",
+      "my0ztymmpjmgrx",
+      "my0zw8o8maps44",
+      "my0zw8ka61lp7m"
+    ],
+    "fetched_urls": [
+      "https://www.math.ias.edu/~avi/PUBLICATIONS/Wigderson_Zuiddam_Final_2025.pdf",
+      "https://arxiv.org/abs/2404.16349",
+      "https://arxiv.org/abs/2503.22633",
+      "https://arxiv.org/abs/2307.07970"
+    ],
+    "queries": [
+      "Wigderson Zuiddam Asymptotic spectra theory applications extensions Theorem 4.13 direct sum R~ MM_n sum R~",
+      "arXiv 2404.16349 matrix multiplication omega 2.371339",
+      "Vassilevska Williams Xu Xu Zhou New bounds for matrix multiplication omega 2.371552 DOI SODA 2024"
+    ],
+    "web_search_response_ids": [
+      "my0ztw1rtejfkf"
+    ]
+  },
+  "summary": {
+    "check_count": 14,
+    "discrepancy_counts": {
+      "high": 1,
+      "informational": 3,
+      "low": 10,
+      "medium": 4
+    },
+    "discrepancy_total": 18,
+    "failed_checks": [],
+    "headline": "Independent Wave-9 heterodox audit at base 1c9c316: balanced-rigidity refutation/determinant replacement, target13/46 supersession, spectral_exotic2 kron fix, ca_analytic status inversion, group-algebra asymptotic conditions and CA intrinsic scope confirmed; docs/manifests/audit-table residuals recorded; no target files edited.",
+    "verdict_counts": {
+      "confirmed": 13,
+      "open": 1,
+      "qualified": 5,
+      "refuted": 5
+    }
+  },
+  "test_command": "python3 -m pytest -q tests/test_round18_heterodox6.py"
+}

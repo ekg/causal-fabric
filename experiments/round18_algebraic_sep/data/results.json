@@ -988,7 +988,7 @@
     "monomial_subrank": "Q_M(T) is the maximum r with a coordinate-selection box restriction <r>_k <= T; Q~_M(T)=lim_n Q_M(T^{tensor n})^{1/n} (supermultiplicative, Fekete).  For T_{F_2^r,alpha} the box matchings are exactly tri-colored sum-free sets in F_2^{r n}.",
     "other_group_tensor": "Distinguished from the committed round17_isospectral 4-party group tensor T_G = sum_{a,b,c in G} |a,b,c,(abc)^{-1}> of support d^3 (prior lane); here T_{G,alpha} duplicates the product output and has support d^2.",
     "partial_transpose_invariant": "rho_{01} = Tr_{23}|T><T| (unnormalised, trace norm^2); P = rho_{01}^{T_1} partial transpose on party 1.  Under local unitaries U_0..U_3, P transforms by unitary similarity (with U_1^*), so rank(P) and charpoly(P) are local-unitary invariants and invariant under nonzero complex scalars.",
-    "restriction_rigidity": "1-uniform restriction rigidity lemma (committed R17ISO-02/R17FOUR2 data, short trace/polar proof restated in notes): if all single-party reductions of nonzero S,T are I/d_i and S = (x_i A_i) T with A_i invertible, then every A_i is a nonzero scalar times a unitary.  Hence for balanced tensors non-LU implies non-GL and restriction-incomparability in both directions (single-copy preorder).",
+    "restriction_rigidity": "CORRECTED post-audit: the claimed balanced 1-uniform rigidity lemma is REFUTED by GHZ_3/GHZ_4 nonunitary invertible stabilizers (round18_algebraic_restriction R18AR-04).  PT-rank differences (and PT charpolys) give non-LU only.  Non-GL and single-copy restriction-incomparability of the 11 matched group-basis pairs are proved by the GL-invariant slice-space determinant factor pattern (R18AR-06) plus full-rank singleton restriction rigidity (R18AR-08).",
     "spectral_class_K_scope": "Class K denotes cut ranks/gauge/flattening points, all CVZ lower quantum functionals E_theta for every theta (including crossing), singleton support functionals over C, and laminar upper quantum functionals where applicable (committed round17_fourparty_nonflat/round17_pauli/round17_balcon scope).  Outside K: crossing/non-laminar upper functionals (order-dependent, not spectral), exotic ALP26-type spectral points (no explicit values here), and non-spectral LU/basis invariants such as PT rank."
   },
   "exact_rank_ledger": {
@@ -5536,7 +5536,7 @@
         "same_pt_rank": false
       }
     ],
-    "verdict": "Different PT rank (or charpoly) certifies non-LU up to nonzero scalars; for balanced (1-uniform) tensors the 1-uniform restriction rigidity lemma upgrades non-LU to non-GL and single-copy restriction-incomparability in both directions."
+    "verdict": "Different PT rank (or charpoly) certifies non-LU up to nonzero scalars.  The claimed balanced 1-uniform rigidity upgrade to non-GL is REFUTED by R18AR-04; non-GL and single-copy restriction-incomparability of the 11 matched pairs use the R18AR-06 slice-determinant GL invariant and R18AR-08 full-rank singleton rigidity."
   },
   "round": 18,
   "sources": {
@@ -5824,7 +5824,7 @@
     "residual_risks": [
       "Some external theorems (Alder-Strassen, Strassen, Winograd, Kleinberg, CVZ) are cited; only their exact statements and small finite consequences are used. Winograd direct fetch was rate-limited (429); metadata from Crossref reference list and committed notes.",
       "The abelian PT rank formula |G|^2/|R| is proved for finite abelian G via standard cohomology/alternating bicharacter factorization; explicit finite blocks are checked for orders 4,8,9,16. Nonabelian PT ranks (D4/Q8 trivial) are computed directly but no formula is claimed.",
-      "The 1-uniform rigidity lemma is cited from committed sibling data and restated; it applies to balanced tensors only and does not by itself order asymptotic restriction classes.",
+      "The balanced 1-uniform rigidity lemma is REFUTED by R18AR-04; non-LU comes from PT, non-GL/incomparability from R18AR-06/08. Asymptotic restriction classes remain open.",
       "Class-K blindness is scoped: exotic/external spectral points outside K and non-laminar upper functionals are not covered; crossing upper functionals are order-dependent and not spectral points.",
       "Fourier support is basis-dependent and varies within one LU class; it must not be used as a GL/LU invariant.",
       "The F_2^4 cocycle count 2^21 is derived from exact GF(2) linear algebra (surjective beta map, kernel 2^15) and alternating-form counts, not by enumerating 2^21 cocycles; finite cocycle checks are exact for r=2 (16) and r=3 (1024)."

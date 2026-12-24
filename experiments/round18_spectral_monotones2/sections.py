@@ -1207,7 +1207,7 @@ def check_no_go_ledger_and_open_problems() -> dict:
             "R18GEOM": "slice-algebra/centre/commutator/PI refutations, slicing dependence, conditional type no-go",
             "R18SPF": "class-K blindness, spectral pinning, rank-product additivity rigidity, Q~/R~ not spectral points",
             "R18MOM": "M(T)/Delta_T hierarchy, single-cut collapse, p_4 certificate, asymptotic restriction no-go",
-            "R18GAUGE": "balanced 1-uniform rigidity, GAUGE/M strict hierarchy, noncommutative twist",
+            "R18GAUGE": "historical balanced 1-uniform rigidity (refuted R18AR-04), GAUGE/M strict hierarchy, noncommutative twist",
         },
         "honest_limitations": [
             "No new universal spectral point or new multiplicative invariant is constructed.",

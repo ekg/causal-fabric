@@ -300,6 +300,13 @@ ID_PREFIX = {
     "experiments/round18_moment_spectral/claims.tsv": "R18MOM-",
     "experiments/round18_wave2_audit/claims.tsv": "R18W2AUD-",
     "experiments/round18_wave3_audit/claims.tsv": "R18W3AUD-",
+    "experiments/round18_operator_algebra3/claims.tsv": "R18OA3-",
+    "experiments/round18_coherent_rank_methods/claims.tsv": "R18CRM-",
+    "experiments/round18_mm_higher/claims.tsv": "R18MMH-",
+    "experiments/round18_group_cocycle2/claims.tsv": "R18GC2-",
+    "experiments/round18_coherent_structured/claims.tsv": "R18CSTR-",
+    "experiments/round18_heterodox6/claims.tsv": "R18HET6-",
+    "experiments/round18_ca_memory3/claims.tsv": "R18CM3-",
     "experiments/round18_source_novelty2/claims.tsv": "R18SRC2-",
     "experiments/round18_ca_intrinsic2/claims.tsv": "R18CI2-",
     "experiments/round18_reconciliation_audit/claims.tsv": "R18RECA-",
@@ -619,6 +626,13 @@ LEDGERS = [
     "experiments/round18_moment_spectral/claims.tsv",
     "experiments/round18_wave2_audit/claims.tsv",
     "experiments/round18_wave3_audit/claims.tsv",
+    "experiments/round18_operator_algebra3/claims.tsv",
+    "experiments/round18_coherent_rank_methods/claims.tsv",
+    "experiments/round18_mm_higher/claims.tsv",
+    "experiments/round18_group_cocycle2/claims.tsv",
+    "experiments/round18_coherent_structured/claims.tsv",
+    "experiments/round18_heterodox6/claims.tsv",
+    "experiments/round18_ca_memory3/claims.tsv",
     "experiments/round18_source_novelty2/claims.tsv",
     "experiments/round18_ca_intrinsic2/claims.tsv",
     "experiments/round18_reconciliation_audit/claims.tsv",
@@ -665,6 +679,8 @@ def canonical_status(raw: str) -> str:
         return "conjectural"
     if low == "attested":
         return "independently reproduced"
+    if low == "negative":
+        return "proved"
     if low in ("qualified", "confirmed"):
         return "independently reproduced"
     if low == "scoped_structured_no_go":

@@ -1,5 +1,5 @@
 {
-  "all_checks_pass": true,
+  "all_checks_pass": false,
   "audited_base": "1c9c316",
   "audited_head": "1c9c316",
   "check_count": 14,
@@ -55,14 +55,14 @@
         "root_doc_bytes": {
           "ASSUMPTIONS.md": 58787,
           "COUNTEREXAMPLES.md": 63225,
-          "GOAL_SPEC.md": 112576,
-          "README.md": 37128,
+          "GOAL_SPEC.md": 112620,
+          "README.md": 37172,
           "REFINEMENT.md": 32700,
           "ROUND18_BRIEF.md": 5897,
-          "STATUS.md": 43332,
-          "claims.tsv": 4885375,
-          "manuscript_round18.md": 86803,
-          "report_round18.md": 13788
+          "STATUS.md": 43376,
+          "claims.tsv": 4917521,
+          "manuscript_round18.md": 91217,
+          "report_round18.md": 13919
         },
         "source_count": 13,
         "source_keys": [
@@ -139,9 +139,9 @@
       "error": null,
       "id": "C03",
       "name": "manifest_root_integrity",
-      "ok": true,
+      "ok": false,
       "result": {
-        "lane_count_excluding_self": 48,
+        "lane_count_excluding_self": 50,
         "lane_names": [
           "round18_algebraic_asymptotic",
           "round18_algebraic_restriction",
@@ -150,6 +150,7 @@
           "round18_ca_bridge",
           "round18_ca_bridge_audit",
           "round18_ca_general",
+          "round18_ca_intrinsic2",
           "round18_ca_nonlinear",
           "round18_ca_process2",
           "round18_ca_spacetime",
@@ -184,6 +185,7 @@
           "round18_q2_proof",
           "round18_reconciliation_audit",
           "round18_source_novelty",
+          "round18_source_novelty2",
           "round18_spectral_exotic2",
           "round18_spectral_frontier",
           "round18_spectral_moment3",
@@ -192,9 +194,9 @@
           "round18_wave2_audit",
           "round18_wave3_audit"
         ],
-        "lane_row_total_mapped": 674,
+        "lane_row_total_mapped": 702,
         "manifest": {
-          "audited_target_drift_count": 51,
+          "audited_target_drift_count": 69,
           "audited_target_drift_lanes": [
             "round18_ca_bridge_audit",
             "round18_heterodox",
@@ -210,64 +212,74 @@
             "owned_source_sha256": 77,
             "primary_source_quote_sha256": 12,
             "read_only_provenance_sha256": 6,
-            "source_sha256": 266
+            "source_sha256": 280
           },
           "live_self_hash_mismatches": [
             {
               "group": "cited_text_sha256",
               "lane": "round18_spectral_frontier",
               "path": "experiments/round18_heterodox/notes.md"
-            },
-            {
-              "group": "owned_source_sha256",
-              "lane": "round18_spectral_moment3",
-              "path": "experiments/round18_spectral_moment3/claims.tsv"
             }
           ],
-          "path_hash_mismatch_count": 53,
+          "path_hash_mismatch_count": 70,
           "path_hash_missing": [],
           "path_hash_missing_count": 0,
-          "path_hash_ok": 769,
+          "path_hash_ok": 766,
           "results_hash_failures": []
         },
         "missing_from_root": [],
         "missing_from_root_count": 0,
-        "ok": true,
-        "root_claim_total": 4684,
+        "ok": false,
+        "root_claim_total": 4712,
         "root_document_bytes": {
           "ASSUMPTIONS.md": 58787,
           "COUNTEREXAMPLES.md": 63225,
-          "GOAL_SPEC.md": 112576,
-          "README.md": 37128,
+          "GOAL_SPEC.md": 112620,
+          "README.md": 37172,
           "REFINEMENT.md": 32700,
           "ROUND18_BRIEF.md": 5897,
-          "STATUS.md": 43332,
-          "claims.tsv": 4885375,
-          "manuscript_round18.md": 86803,
-          "report_round18.md": 13788
+          "STATUS.md": 43376,
+          "claims.tsv": 4917521,
+          "manuscript_round18.md": 91217,
+          "report_round18.md": 13919
         },
         "root_document_sha256": {
           "ASSUMPTIONS.md": "4a3d3ef97eebc331191ffd8b831cc0cf3f3b5c12ca1bc3c175f7dbb73264202e",
           "COUNTEREXAMPLES.md": "5aef7a164ed11895f6490e1fcba0c6259492ed3ba0644bcd22f1529af6f1ae1d",
-          "GOAL_SPEC.md": "2461ec1791a6b6b0fa81e30cb6329c74a5ff0783d3244b7c1159b9bc0cbe100a",
-          "README.md": "62d38d5c3807919004d8418188cd8e07c6ed8fd667804b074fce94550daea64e",
+          "GOAL_SPEC.md": "86aca6215f62235612da6f06beffecc5c9068d1dc32e95ef02819411eb699c08",
+          "README.md": "1db2cfa4142d1381ac5a527b5fb6b3c7c5a6efa0ca5dc662544552025d2a20c3",
           "REFINEMENT.md": "32e7f05e03d412f6b3ec802c30aef76b67f4eba0ae7e65eb6fadaf584411b779",
           "ROUND18_BRIEF.md": "733a4c353d8bfd9bd8c347f39a010892f19fc6cedba2789a0fa46f24b2dd0962",
-          "STATUS.md": "fbfdb7e394132be3ae29782f7734ebf4ed11a221a56a6caf607f3c6ec79aef07",
-          "claims.tsv": "b34fafa17ac1a9f10285db11c53b7b67936106c21d8244d6edb3e7440606cf1b",
-          "manuscript_round18.md": "1cfcb3b454d954165434e7d7809418b8074ee9ef901142b72a8aa04777152e31",
-          "report_round18.md": "134754afb18c98e3d7752a81eae12d85cb58a3fcebb6f5c1580302f7b75fb73c"
+          "STATUS.md": "1e3ec35912081217264993931cfeb6532522df77e7cd74ee5bacc8417a3bbd3e",
+          "claims.tsv": "02f9b2a8d4a1fb34b1b1f3968524644c8c3b9cac5dffb767a70c773cda0408a6",
+          "manuscript_round18.md": "d9bb461df147b4ab96989ae6c6c183edee145f8563c50a905e27d35237df3695",
+          "report_round18.md": "29d406fb820dc873df0ee0c9623070e33b782dc4b0a1902c9c5b379943c59362"
         },
         "root_duplicate_ids": [],
-        "root_round18_claims": 674,
+        "root_round18_claims": 702,
         "root_round18_status_counts": {
-          "conjectural": 44,
-          "independently reproduced": 139,
-          "proved": 471,
+          "conjectural": 45,
+          "independently reproduced": 145,
+          "proved": 492,
           "refuted": 20
         },
-        "round18_test_files_excluding_self": 48,
-        "status_canonical_diffs": [],
+        "round18_test_files_excluding_self": 50,
+        "status_canonical_diffs": [
+          {
+            "canonical": "UNMAPPED:attested",
+            "id": "R18CI2-12",
+            "lane": "round18_ca_intrinsic2",
+            "raw": "attested",
+            "root": "independently reproduced"
+          },
+          {
+            "canonical": "UNMAPPED:register/open",
+            "id": "R18CI2-14",
+            "lane": "round18_ca_intrinsic2",
+            "raw": "register/open",
+            "root": "conjectural"
+          }
+        ],
         "status_inversions": [
           {
             "id": "R18CAA-10",
@@ -277,7 +289,7 @@
             "root": "refuted"
           }
         ],
-        "test_files_excluding_self": 303
+        "test_files_excluding_self": 305
       }
     },
     {
@@ -457,8 +469,8 @@
               "id": "R18COHAUD-09"
             }
           ],
-          "open_phrase_occurrences": 11,
-          "qualified_count": 11,
+          "open_phrase_occurrences": 13,
+          "qualified_count": 13,
           "unqualified": []
         },
         "superseded_claim_updates": {
@@ -693,11 +705,21 @@
       "ok": true,
       "result": {
         "canonical_status_flattening": {
-          "count": 25,
+          "count": 27,
           "examples": [
             {
               "id": "R18CAA-14",
               "raw": "proved (register) / open (O6)",
+              "root": "proved"
+            },
+            {
+              "id": "R18CI2-06",
+              "raw": "proved lower bound + bounded exact certificate; open characterization",
+              "root": "proved"
+            },
+            {
+              "id": "R18CI2-10",
+              "raw": "proved lower bounds + certified rows; attainment open",
               "root": "proved"
             },
             {
@@ -783,16 +805,6 @@
             {
               "id": "R18MOM-08",
               "raw": "proved_with_cited_membership_step",
-              "root": "proved"
-            },
-            {
-              "id": "R18MOM-11",
-              "raw": "proved_exact_certificates_plus_cited_items",
-              "root": "proved"
-            },
-            {
-              "id": "R18MOM-13",
-              "raw": "proved_conditional_on_cited_theorems",
               "root": "proved"
             }
           ]
@@ -1522,6 +1534,7 @@
             "round18_ca_analytic",
             "round18_ca_bridge_audit",
             "round18_ca_general",
+            "round18_ca_intrinsic2",
             "round18_ca_process2",
             "round18_coherent_frontier2",
             "round18_coherent_group_algebra",
@@ -1538,6 +1551,7 @@
             "round18_moment_asymptotic",
             "round18_reconciliation_audit",
             "round18_source_novelty",
+            "round18_source_novelty2",
             "round18_spectral_exotic2",
             "round18_spectral_moment3",
             "round18_spectral_monotones2",
@@ -1545,12 +1559,12 @@
             "round18_wave2_audit",
             "round18_wave3_audit"
           ],
-          "missing_count": 27,
-          "total": 48
+          "missing_count": 29,
+          "total": 50
         },
         "appendix_B_lane_coverage": {
           "covered": 18,
-          "total": 48
+          "total": 50
         },
         "broken_lane_references": [
           {
@@ -1755,14 +1769,14 @@
       "ok": true,
       "result": {
         "actual_counts": {
-          "manifest_full_path_hash_entries": 822,
-          "manifest_results_hashes": 48,
-          "manifest_verify_style_hashes": 314,
-          "root_claims_total": 4684,
-          "root_round18_claims": 674,
-          "round18_lanes_excluding_self": 48,
-          "round18_test_files_excluding_self": 48,
-          "test_files_excluding_self": 303
+          "manifest_full_path_hash_entries": 836,
+          "manifest_results_hashes": 50,
+          "manifest_verify_style_hashes": 330,
+          "root_claims_total": 4712,
+          "root_round18_claims": 702,
+          "round18_lanes_excluding_self": 50,
+          "round18_test_files_excluding_self": 50,
+          "test_files_excluding_self": 305
         },
         "ok": true,
         "other_doc_flags": {
@@ -1831,7 +1845,7 @@
           {
             "doc": "manuscript_round18.md",
             "excerpt": "snapshot had 174 Round-18 hashes).",
-            "line": 1539,
+            "line": 1601,
             "patterns": [
               "174_hashes"
             ]
@@ -1861,10 +1875,10 @@
           "README.md": 1,
           "REFINEMENT.md": 17,
           "STATUS.md": 23,
-          "manuscript_round18.md": 45,
+          "manuscript_round18.md": 49,
           "report_round18.md": 41
         },
-        "doc_lane_coverage_total": 48,
+        "doc_lane_coverage_total": 50,
         "failing_audit_lane_results": [
           {
             "all_checks_pass": false,
@@ -1881,10 +1895,17 @@
               "claims_ledger_integrity"
             ],
             "lane": "round18_reconciliation_audit"
+          },
+          {
+            "all_checks_pass": false,
+            "failed_checks": [
+              "reconciliation_and_manuscript_audit"
+            ],
+            "lane": "round18_source_novelty2"
           }
         ],
-        "lanes": 48,
-        "manifest_audited_target_drift_count": 51,
+        "lanes": 50,
+        "manifest_audited_target_drift_count": 69,
         "manifest_audited_target_drift_lanes": [
           "round18_ca_bridge_audit",
           "round18_heterodox",
@@ -1894,17 +1915,12 @@
           "round18_heterodox5"
         ],
         "manifest_claim_counts_bad": [],
-        "manifest_claim_counts_ok": 48,
+        "manifest_claim_counts_ok": 50,
         "manifest_live_self_hash_mismatches": [
           {
             "group": "cited_text_sha256",
             "lane": "round18_spectral_frontier",
             "path": "experiments/round18_heterodox/notes.md"
-          },
-          {
-            "group": "owned_source_sha256",
-            "lane": "round18_spectral_moment3",
-            "path": "experiments/round18_spectral_moment3/claims.tsv"
           }
         ],
         "ok": true,
@@ -2236,7 +2252,9 @@
     ],
     "target_n": "least r with 16^n r^3 > 729^n"
   },
-  "failed_checks": [],
+  "failed_checks": [
+    "C03"
+  ],
   "lane": "round18_heterodox6",
   "owner": "round18-heterodox6",
   "parameters": {
@@ -2395,7 +2413,9 @@
       "medium": 4
     },
     "discrepancy_total": 18,
-    "failed_checks": [],
+    "failed_checks": [
+      "C03"
+    ],
     "headline": "Independent Wave-9 heterodox audit at base 1c9c316: balanced-rigidity refutation/determinant replacement, target13/46 supersession, spectral_exotic2 kron fix, ca_analytic status inversion, group-algebra asymptotic conditions and CA intrinsic scope confirmed; docs/manifests/audit-table residuals recorded; no target files edited.",
     "verdict_counts": {
       "confirmed": 13,

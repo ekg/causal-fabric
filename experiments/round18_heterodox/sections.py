@@ -306,7 +306,7 @@ RESIDUAL_RISKS: List[str] = [
     "The audit does not refute the program's carefully scoped claims; its heterodox content is re-framing (gauge mismatch, rescaling, basis dependence, presentation relative cost) plus exact counterexamples; the program's own audited qualification language already anticipates several of these.",
     "The CA reconstruction checks N=5 only (1022 cuts, radius-one depths 1 vs 2); general-N statements are not re-proved here.",
     "The Clausen/CA depth result is finite; bounded searches certify finite facts only.",
-    "The exact PT non-invariance witness uses a spectator-party filter; the program's own claims only assert LU invariance of PT rank and use balance/1-uniform rigidity for non-GL, so this is a clarification/strengthened caveat, not a refutation of R17PAULI-11.",
+    "The exact PT non-invariance witness uses a spectator-party filter; the balanced 1-uniform rigidity route is refuted by R18AR-04, and non-GL uses R18AR-06/08; this is a clarification/strengthened caveat, not a refutation of R17PAULI-11.",
     "Q~ = [9/2^{4/3},4] remains open; omega>2 and R~(U_3)>3 remain open; no new separator is claimed by this lane.",
 ]
 

@@ -9,10 +9,10 @@
   "audited_base": "fe1be4a",
   "audited_head": "fe1be4a",
   "audited_target_sha256": {
-    "GOAL_SPEC.md": "a1dbb04c99d406c222a7230ecd63f6b7b7de51f543080fa13a4e29a3ee9fc947",
+    "GOAL_SPEC.md": "86aca6215f62235612da6f06beffecc5c9068d1dc32e95ef02819411eb699c08",
     "ROUND17_BRIEF.md": "df99d23ff8e67a357ed7d24ca7b0b72fe82bd27413acdab2a8ac2fc8f508382f",
     "ROUND18_BRIEF.md": "733a4c353d8bfd9bd8c347f39a010892f19fc6cedba2789a0fa46f24b2dd0962",
-    "claims.tsv": "418219346655df06442b5abed4c9c07199540793805b795a2db1c1fdaa18767b",
+    "claims.tsv": "02f9b2a8d4a1fb34b1b1f3968524644c8c3b9cac5dffb767a70c773cda0408a6",
     "experiments/round17_balcon/claims.tsv": "1bfed4d3d176088fee04db0fd64933abd14ab63e3d3e63ae0e1b570a9b732034",
     "experiments/round17_balcon/data/results.json": "31a76097fb85126cc2216ca1f0b6d602c5d5d543cd868cd38a4bfb5d5ad87217",
     "experiments/round17_balcon/manifest.json": "7fabe222a0de3386bca37e1dd3ad4b0bbc3350133347b2234a7ec70f59e8a97c",
@@ -879,7 +879,7 @@
     {
       "id": "C4",
       "pair": "LU invariant vs GL invariant vs spectral point",
-      "resolution": "Keep LU invariants, GL invariants and spectral points separate; balance upgrades non-LU to non-GL only via 1-uniform rigidity.",
+      "resolution": "Keep LU invariants, GL invariants and spectral points separate; balanced 1-uniform rigidity is refuted (R18AR-04); non-GL uses R18AR-06/08.",
       "risk": "PT rank is treated as GL-invariant; in fact spectator-party invertible filtering maps T_trivial PT rank 4 to 16."
     },
     {
@@ -929,7 +929,7 @@
     {
       "id": "F4",
       "status": "concrete_counterexample_to_GL_invariance",
-      "summary": "Partial-transpose rank separates T_trivial (4) from T_pauli (16) as LU orbits, but an invertible filter diag(1,2,1,1) on a spectator party maps T_trivial PT rank to 16. So PT rank is not a G_GL invariant or a resource monotone. Non-GL holds only via 1-uniform rigidity (balancedness) and is still orbit inequivalence, not a monotone/price separation.",
+      "summary": "Partial-transpose rank separates T_trivial (4) from T_pauli (16) as LU orbits, but an invertible filter diag(1,2,1,1) on a spectator party maps T_trivial PT rank to 16. So PT rank is not a G_GL invariant or a resource monotone. The balanced 1-uniform rigidity route is refuted (R18AR-04); non-GL follows from R18AR-06/08 and is orbit inequivalence, not a monotone/price separation.",
       "title": "PT rank is an LU invariant only; non-GL is orbit-level"
     },
     {
@@ -1030,7 +1030,7 @@
       "declared": "all single-party marginals maximally mixed",
       "gauge": "LU/GU invariant; makes local GL equivalence equal to local LU up to scalars",
       "id": "DA-08",
-      "issue": "Balancedness plus 1-uniform rigidity is what upgrades an LU invariant (partial-transpose rank, invariant I_33) to non-GL. Without balance the upgrade fails; and even with it non-GL is orbit inequivalence, not a monotone/price separation.",
+      "issue": "CORRECTED: balanced 1-uniform rigidity is REFUTED by GHZ_3/GHZ_4 nonunitary stabilizers (R18AR-04). PT rank/invariant I_33 are LU-only; non-GL of specific matched pairs uses R18AR-06/08 determinant/singleton rigidity and is orbit inequivalence, not a monotone/price separation.",
       "object": "balanced condition rho_i=I/d_i",
       "verdict": "load_bearing_but_only_orbit_level"
     }
@@ -2184,7 +2184,7 @@
     "The audit does not refute the program's carefully scoped claims; its heterodox content is re-framing (gauge mismatch, rescaling, basis dependence, presentation relative cost) plus exact counterexamples; the program's own audited qualification language already anticipates several of these.",
     "The CA reconstruction checks N=5 only (1022 cuts, radius-one depths 1 vs 2); general-N statements are not re-proved here.",
     "The Clausen/CA depth result is finite; bounded searches certify finite facts only.",
-    "The exact PT non-invariance witness uses a spectator-party filter; the program's own claims only assert LU invariance of PT rank and use balance/1-uniform rigidity for non-GL, so this is a clarification/strengthened caveat, not a refutation of R17PAULI-11.",
+    "The exact PT non-invariance witness uses a spectator-party filter; the balanced 1-uniform rigidity route is refuted by R18AR-04, and non-GL uses R18AR-06/08; this is a clarification/strengthened caveat, not a refutation of R17PAULI-11.",
     "Q~ = [9/2^{4/3},4] remains open; omega>2 and R~(U_3)>3 remain open; no new separator is claimed by this lane."
   ],
   "round": 18,
@@ -2270,13 +2270,13 @@
         "verdict": "confirmed"
       },
       {
-        "audit_note": "Ranks recomputed (4 vs 16). New exact witness: invertible filter diag(1,2,1,1) on spectator party 2 maps T_trivial PT rank to 16, so PT rank is an LU invariant only, not GL-invariant or monotone. Non-GL is only via balance/1-uniform rigidity.",
+        "audit_note": "Ranks recomputed (4 vs 16). New exact witness: invertible filter diag(1,2,1,1) on spectator party 2 maps T_trivial PT rank to 16, so PT rank is an LU invariant only, not GL-invariant or monotone. Non-GL uses R18AR-06/08 (balanced-rigidity lemma refuted R18AR-04).",
         "claim": "PT rank of rho_01 is 4 (trivial) vs 16 (pauli), non-LU",
         "id": "R17PAULI-11",
         "verdict": "confirmed_with_counterexample"
       },
       {
-        "audit_note": "Valid via 1-uniform rigidity; qualification: this is orbit inequivalence, not a monotone/price separation (no constructive spectral point separates).",
+        "audit_note": "Non-GL/incomparability follows from R18AR-06/08 determinant/singleton rigidity (balanced-rigidity lemma refuted R18AR-04); this is orbit inequivalence, not a monotone/price separation.",
         "claim": "T_trivial/T_pauli non-GL and restriction-incomparable",
         "id": "R17PAULI-12",
         "verdict": "confirmed_with_qualification"

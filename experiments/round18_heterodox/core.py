@@ -1315,10 +1315,10 @@ DEFINITIONS_AUDIT: List[Dict[str, Any]] = [
         "declared": "all single-party marginals maximally mixed",
         "gauge": "LU/GU invariant; makes local GL equivalence equal to local LU up to scalars",
         "issue": (
-            "Balancedness plus 1-uniform rigidity is what upgrades an LU invariant "
-            "(partial-transpose rank, invariant I_33) to non-GL. Without balance the "
-            "upgrade fails; and even with it non-GL is orbit inequivalence, not a "
-            "monotone/price separation."
+            "CORRECTED: balanced 1-uniform rigidity is REFUTED by GHZ_3/GHZ_4 "
+            "nonunitary stabilizers (R18AR-04). PT rank/invariant I_33 are LU-only; "
+            "non-GL of specific matched pairs uses R18AR-06/08 determinant/singleton "
+            "rigidity and is orbit inequivalence, not a monotone/price separation."
         ),
         "verdict": "load_bearing_but_only_orbit_level",
     },
@@ -1410,7 +1410,7 @@ CONFLATION_RISKS: List[Dict[str, str]] = [
         "id": "C4",
         "pair": "LU invariant vs GL invariant vs spectral point",
         "risk": "PT rank is treated as GL-invariant; in fact spectator-party invertible filtering maps T_trivial PT rank 4 to 16.",
-        "resolution": "Keep LU invariants, GL invariants and spectral points separate; balance upgrades non-LU to non-GL only via 1-uniform rigidity.",
+        "resolution": "Keep LU invariants, GL invariants and spectral points separate; balanced 1-uniform rigidity is refuted (R18AR-04); non-GL uses R18AR-06/08.",
     },
     {
         "id": "C5",
@@ -1483,8 +1483,8 @@ CRITIQUE_ITEMS: List[Dict[str, Any]] = [
             "Partial-transpose rank separates T_trivial (4) from T_pauli (16) as LU "
             "orbits, but an invertible filter diag(1,2,1,1) on a spectator party maps "
             "T_trivial PT rank to 16. So PT rank is not a G_GL invariant or a resource "
-            "monotone. Non-GL holds only via 1-uniform rigidity (balancedness) and is "
-            "still orbit inequivalence, not a monotone/price separation."
+            "monotone. The balanced 1-uniform rigidity route is refuted (R18AR-04); "
+            "non-GL follows from R18AR-06/08 and is orbit inequivalence, not a monotone/price separation."
         ),
         "status": "concrete_counterexample_to_GL_invariance",
     },
@@ -1791,8 +1791,8 @@ VERDICT_ENTRIES: List[Dict[str, str]] = [
         "audit_note": (
             "Ranks recomputed (4 vs 16). New exact witness: invertible filter "
             "diag(1,2,1,1) on spectator party 2 maps T_trivial PT rank to 16, so PT rank "
-            "is an LU invariant only, not GL-invariant or monotone. Non-GL is only via "
-            "balance/1-uniform rigidity."
+            "is an LU invariant only, not GL-invariant or monotone. Non-GL uses "
+            "R18AR-06/08 (balanced-rigidity lemma refuted R18AR-04)."
         ),
     },
     {
@@ -1800,8 +1800,8 @@ VERDICT_ENTRIES: List[Dict[str, str]] = [
         "claim": "T_trivial/T_pauli non-GL and restriction-incomparable",
         "verdict": "confirmed_with_qualification",
         "audit_note": (
-            "Valid via 1-uniform rigidity; qualification: this is orbit inequivalence, "
-            "not a monotone/price separation (no constructive spectral point separates)."
+            "Non-GL/incomparability follows from R18AR-06/08 determinant/singleton rigidity "
+            "(balanced-rigidity lemma refuted R18AR-04); this is orbit inequivalence, not a monotone/price separation."
         ),
     },
     {

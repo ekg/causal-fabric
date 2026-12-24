@@ -393,6 +393,13 @@ python3 -m experiments.round18_operator_matroids.run_all >/tmp/causal_fabric_rou
 python3 -m experiments.round18_moment_spectral.run_all >/tmp/causal_fabric_round18_moment_spectral.log
 python3 -m experiments.round18_wave2_audit.run_all >/tmp/causal_fabric_round18_wave2_audit.log
 python3 -m experiments.round18_wave3_audit.run_all >/tmp/causal_fabric_round18_wave3_audit.log
+python3 -m experiments.round18_operator_algebra3.run_all >/tmp/causal_fabric_round18_operator_algebra3.log
+python3 -m experiments.round18_coherent_rank_methods.run_all >/tmp/causal_fabric_round18_coherent_rank_methods.log
+python3 -m experiments.round18_mm_higher.run_all >/tmp/causal_fabric_round18_mm_higher.log
+python3 -m experiments.round18_group_cocycle2.run_all >/tmp/causal_fabric_round18_group_cocycle2.log
+python3 -m experiments.round18_coherent_structured.run_all >/tmp/causal_fabric_round18_coherent_structured.log
+python3 -m experiments.round18_heterodox6.run_all >/tmp/causal_fabric_round18_heterodox6.log
+python3 -m experiments.round18_ca_memory3.run_all >/tmp/causal_fabric_round18_ca_memory3.log
 python3 -m experiments.round18_source_novelty2.run_all >/tmp/causal_fabric_round18_source_novelty2.log
 python3 -m experiments.round18_ca_intrinsic2.run_all >/tmp/causal_fabric_round18_ca_intrinsic2.log
 python3 -m experiments.round18_reconciliation_audit.run_all >/tmp/causal_fabric_round18_reconciliation_audit.log

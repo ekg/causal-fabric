@@ -436,7 +436,7 @@ Explicit matching witnesses for `M_r` (`r>=3`: cyclic derangement
 ```
 Q(M_2)=2,  Q(M_3)=6,  Q(M_4)=9  exact;
 Q(M_8) in [21,35], Q(M_16) in [45,135], Q(M_32) in [93,527],
-Q(M_64) in [189,2079].
+Q(M_64) in [729,2079].
 ```
 
 Duplicate-output contraction (apply the all-ones covector to party 3) gives
@@ -511,7 +511,9 @@ reduction; the forward lemma is refuted).
 
 **Theorem 4.3 (CGA-1 Fourier/character bound; `round18_coherent_group_algebra`).**
 Over every field `F` with `char F != 2` and every `n>=1`,
-`Q_F(T_trivial^{(x)n}) <= 4^n-2`. Exact Fourier-domain characterization:
+`Q_F(T_trivial^{(x)n}) <= 4^n-2`.
+
+*Proof.* Exact Fourier-domain characterization:
 `<r>_4 <= T_trivial^{(x)n}` iff spanning tuples give
 `(1/D^2) sum_u R_u (x) T_u = sum_s E_ss (x) E_ss`, `D=4^n`,
 `R_u=x_u y_u^T`, `T_u=sum_{v+w=u} z_v (x) w_w`; a rank/support analysis of
@@ -522,7 +524,7 @@ extra coordinate, eliminated by exact `2x2` principal-minor character
 coefficient identities). The same lane proves the asymptotically exact
 no-go `lim_n Q(M_{2^n})^{1/n}=Q~(M_2)=4`, rank/border-rank/slice/cut
 blindness for both twists at all `n`, and `p=3,5` analytic-rank comparisons.
-For `n=2` this gives `[6,14]`, superseded here by `[6,11]` from Theorem 4.2.
+For `n=2` this gives `[6,14]`, superseded here by `[6,11]` from Theorem 4.2. QED
 
 **Reconciliation ledger.** Historical claims in
 `coherent_obstruction`, `coherent_algebra`, `coherent_trivial_n2`,
@@ -574,25 +576,51 @@ partner for non-square rectangular formats. `R(M_2)=Rbar=7` and
 `Q~=4,R~=2^omega` remain; KMZ border/geometric-rank formulas give strict gaps
 `2<3,6<7,9<12,14<19`.
 
+`round18_mm_higher` closes the Koszul single-flattening dimension cap for
+square `M_n` as `2n^2-2` (even `n`) and `2n^4/(n^2+1)` (odd `n`), verified
+for `n=2..10` (reproducing `6,81/5,30,625/13`; ceiling `<2n^2-1` even,
+`=2n^2-1` odd, never `2n^2`). An exhaustive 4096-projection check (2520
+full-rank) gives `rank_GF2 K_1(P M_2)=12=min dim`, certifying
+`Rbar(M_2)>=6`; a 16-format cap catalogue is recorded (e.g.
+`(3,4,4)=176/7`, `(9,16,16)=35328/89`, `(3,3,5)=27`, `(4,4,9)=135/2`).
+The asymptotic quadratic bound equals the gauge value:
+`lim_k [quadratic on M_{b^k,a^k,c^k}]^{1/k}=abc/max(a,b,c)=min(ab,ac,bc)`,
+so finite quadratic improvements are integrality-only. New exact subrank
+values `Q(M_{2,2,5})=4`, `Q(M_{2,2,6})=4`, `Q(M_{2,3,5})=5`,
+`Q(M_{2,3,6})=6`, `Q(M_{2,4,5})=6`; open windows `Q(M_{3,3,5}) in [6,7]` and
+`Q(M_{3,4,4}) in [7,8]`. Tensor-power lower bounds sharpen
+`Q(M_9) in [36,45]` (cited 44), `Q(M_16) in [81,135]`,
+`Q(M_25) in [144,325]` (cited 324), `Q(M_32) in [189,527]`,
+`Q(M_64) in [729,2079]`; the `M_64` lower improves the prior `189`. These
+are exact finite bounds and no proof of `omega>2` is claimed.
+
 ### 4.6 Diagonal-incidence and monomial no-gos (`round18_coherent_frontier2`)
 
 **Theorem 4.4 (CF2-1 diagonal-sparsity no-go).** For `T_omega` on `G=F_2^m`
 of order `N`, let `w_c=(A_2 e_c)(x)(A_3 e_c)` and
 `t_c=#{i:(w_c)_{ii}!=0}`. Any restriction `<r>_4<=T_omega` satisfies
+`r <= max((N+1)/2, (1/2) sum_c t_c)`; if every output slice has at most one
+nonzero diagonal entry, then `r <= N/2` for even `N`.
 
-```
-r <= max((N+1)/2, (1/2) sum_c t_c).
-```
+*Proof.* The coefficient identity at `i=j` gives
+`E_ii = sum_c (w_c)_{ii} x_c`, so `S_i={c:(w_c)_{ii}!=0}` is nonempty. If
+`S_i={c_0}`, then `x_{c_0}` is a nonzero scalar multiple of `E_ii` (rank 1),
+while `rank(S_{c_0})=N`; Sylvester applied twice gives
+`1 >= r+N+r-2N = 2r-N`, so `r<=(N+1)/2`. Otherwise every `|S_i|>=2`, and
+summing gives `2r <= sum_i|S_i| = sum_c t_c`, so `r<=(1/2)sum_c t_c`. Under
+`t_c<=1` the sets `S_i` are disjoint, hence `sum_c t_c<=N` and the stated
+`r<=N/2` follows (even `N`: `2r<=N+1` implies `2r<=N`). QED
 
-In particular if every output slice has at most one nonzero diagonal entry,
-then `r <= N/2` (for even `N`), tight at `N=8` (`r=4`, exact rational
-certificate) and `N=4` (`r=2`). For the open targets at `n=4,5,6` this forces
-`sum_c t_c >= 2r`, i.e. forced diagonal excess `2r-N = 70,140,56`, and some
-slice with `t_c >= 2`; it does not obstruct the targets alone.
+The bound is tight at `N=8` (`r=4`, rational certificate) and `N=4` (`r=2`).
+For open targets at `n=4,5,6` it forces `sum_c t_c >= 2r`, i.e. diagonal
+excess `2r-N=70,140,56` and some slice with `t_c>=2`; it does not obstruct
+the targets alone.
 
 **Theorem 4.5 (CF2-2 monomial/coordinate-box bound).** Every coordinate-box /
 monomial restriction `<r>_4<=T_omega` satisfies `r(r-1)<=r(N-r)`, hence
-`r<=(N+1)/2` (`N/2` for even `N`). Exact box maxima are 2 at `N=4` and
+`r<=(N+1)/2` (`N/2` for even `N`).
+
+*Proof.* Exact box maxima are 2 at `N=4` and
 `N=8` (136,419 matchings checked at `m=3`). At `T(G_3)` (`N=8`) the exact
 coordinate-box maximum is 2 while the coherent value is `4=N/2`, exhibiting a
 coherent-over-monomial gap; combined with the Kleinberg bound
@@ -604,7 +632,58 @@ re-certified in `[12,14]`; the 64-format rectangular table has 61 exact and
 only cyclic `(3,4,4)` open; squared bounds `M_9 in [36,45]`,
 `M_16 in [81,135]`, `M_25 in [144,325]` are certified. No new general upper
 bound for `T_trivial^{(x)4}` target 163 or `T_pauli^{(x)6}` target 2076 and no
-new coherent lower bound is obtained.
+new coherent lower bound is obtained. QED
+
+### 4.7 Structured √N bounds and tight witnesses (`round18_coherent_structured`)
+
+Three structured families have sharp exact upper bounds `r <= sqrt(N)`
+(verified via Fourier-block rank/signature certificates): (CSTR-1)
+coset-structured diagonal-output restrictions satisfy `r <= |H|`; (CSTR-2)
+singleton-output subgroup family with trivial twist has `r <= sqrt(N)`;
+(CSTR-3) affine-subspace character-diagonal family with trivial twist has
+`r <= sqrt(N)`. Exact rational tight witnesses exist at `N=4,r=2` and
+`N=16,r=4` for all three families (slice identity and full-support contraction
+verified), giving tight tensor-power bounds `r=2^n=sqrt(4^n)`. Consequences:
+all-`n` target no-go for the √N families (`c>2`) and pair-class character
+family (`c>3`); the `N/2` obstruction table is exact for `n=1..6` and not
+`n>=7`; exact certificates reproduce the `n=1 <2>_4`, `n=2 <6>_4`, `N=8,r=4`
+character and `N=16,r=5` pair-class boxes. No structured witness `r>=7` at
+`n=2` and no `n=3/4` lower-bound improvement (tight √N families give `4,8`
+versus current lower bounds `16,36` for trivial; `12` Pauli at n=3). The
+coherent-vs-monomial gap is exhibited at `T(F_2^3)` (box max 2 vs coherent
+`4`), while at `N=16` the known structured values are box 6, pair-character 5,
+tight √N 4, diagonal upper 8, general upper 11 (trivial)/9 (Pauli); the exact
+`N=16` box maximum remains open in `[6,8]`.
+
+### 4.8 Exponent-2 monomial and character-rowspace obstructions (`round18_coherent_rank_methods`)
+
+**Theorem 4.6 (CRM-1 exponent-2 monomial bound).** For `T_omega^{⊗n}`
+(`N=4^n`), every coordinate-box/monomial restriction satisfies
+`3(r-1) <= N-1`, hence `r <= floor((N+2)/3)`. The bound is sharp at `N=4`
+(`r=2`) and `N=16` (`r=6`, exact box contractions for both twists),
+**settling the previously open `N=16` box maximum at 6**; it gives a new
+monomial target obstruction at `n=9` (`floor((4^9+2)/3)=87382 < 94586 =
+target_9`). *Proof:* the exact support-matching/box-intersection count in
+`round18_coherent_rank_methods` (CRM-1) yields `3(r-1)<=N-1`. QED
+
+**Theorem 4.7 (CRM-2/3 structured and single-cut caps).** For `T_trivial`,
+every one-sided character-rowspace restriction satisfies `r<=(N+1)/2`
+(`N/2` even), with exact `N=4,8` certificates and an `r=2` mixing-lemma grid
+check; it obstructs structured target witnesses for `n=1..6`. The single-cut
+Sylvester cap `r_max(N)` holds for all `n`, with exact `n=1` crossing ranks
+and `n=1,2` bijection checks; it gives `181>163` at `n=4` and `2896>2076` at
+`n=6` (not obstructing those targets). *Proof:* rowspace rank count and the
+crossing-flattening Sylvester argument already used in Theorem 4.2. QED
+
+Additional exact caps from the same lane: self-contained slice rank
+`SR=N`, partition rank capped by `N`, contraction geometric-rank caps
+`256` (trivial `n=4`) and `3072` (Pauli `n=6`), and Koszul/Young flattenings
+are border-rank lower-bound methods under the determinantal/cactus barrier,
+not `Q` upper bounds. Consequently `T_trivial^{⊗4}` target `163` requires a
+non-monomial, non-character-rowspace restriction (diagonal excess 70), while
+`T_pauli^{⊗6}` target `2076` lies in the window `[216,2079]` (margin 3,
+diagonal excess 56) and the `CALG-1` feasible multiset of size `2079` has
+`sum(1/t)=sum(1/u)=4223/66<64`. All open windows remain open.
 
 ---
 
@@ -698,11 +777,28 @@ among these pairs remains open (equal-copy separation holds for 10 pairs at
 all n and the 11th at n=1), and 11 directed same-format degeneration
 obstructions follow from determinant semicontinuity.
 
+**Extended cocycle catalogue and exact PT-rank theorem (`round18_group_cocycle2`).**
+For every finite group `G` and unit-modulus normalized 2-cocycle `alpha`, with
+twisted group algebra `C^alpha[G] ~= bigoplus_i M_{d_i}(C)`, the exact
+partial-transpose rank on the (01)|(23) Gram matrix is
+`rank(rho_{01}^{T_1}) = sum_i d_i^4`; this extends the abelian formula
+`|G|^2/|R|` and is verified on 14 exact records over orders 6,8,12,16
+(including nontrivial Schur classes on `D_4` and `A_4` and the complex
+order-4 cocycle `i^{a_2 b_1}` on `Z_4^2`), with PT ranks
+`6,18,8,32,20,32,20,84,48,12,48,16,64,256`. The twisted Frobenius determinant
+identity
+`D_T(lambda)=epsilon (prod_b alpha(b,b^{-1})) prod_{rho in Irr(C^{alpha^{-1}}[G])} det(rho(z_lambda))^{deg rho}`
+is verified on 4 exact probes per record; factor-pattern consequences include
+squarefree iff commutative for trivial cocycle, guaranteed exponent `gcd_i d_i`,
+and irreducible-quadratic `M_2` blocks via symmetric rank 4. All 14 records
+have universal flat profiles `[d,d,d^2,d,d^2,d,d]` (4-party) and `[d,d,d]`
+(3-party), Wedderburn certificates, and zero cocycle/representation violations.
+
 ### 5.2 Gauge-correct moment polytope and orbit-supremum hierarchy
 
 Let `S_1` be the one-party reduced spectra map. `B(T)` is only `G_U`/LU
 invariant: exact witness `GHZ_3` has profile `(1/2,1/2)` at every party, while
-`D_2=(diag(1,sqrt2))^{(x)3} GHZ_3` has profile `{1/3,2/3}` and is
+`D_2=(diag(1,2^{1/6}))^{(x)3} GHZ_3=|000>+sqrt(2)|111>` has profile `{1/3,2/3}` and is
 `B`-matched to `W_3`. In contrast `M(T)=closure B(GL.T)` and
 `Delta_T=pi(M(T))` are `G_GL`-invariant; `M(T)` is nonempty compact;
 `Delta_T=pi(M(T))` for every `n`; for `n=3`, `pi` is a bijection; for `n>=4`
@@ -808,7 +904,10 @@ restriction monotonicity, so no spectral point.
 For every finite group `G` of order `d>=2` and normalized unit-modulus
 2-cocycle `alpha`, let
 `A_{G,alpha}=sum_{a,b in G} alpha(a,b)|a,b,ab>` be the 3-party algebra
-structure tensor. Artin-Wedderburn gives
+structure tensor. Then
+`Q~(A_{G,alpha})=d` and `R~(A_{G,alpha})=sum_i n_i^omega` exactly.
+
+*Proof.* Artin-Wedderburn gives
 `A_{G,alpha} ~= bigoplus_{i=1}^s M_{n_i}(C)` at the algebra level with
 `sum_i n_i^2=d`, and
 
@@ -820,7 +919,7 @@ d <= phi(A_{G,alpha}) <= sum_i n_i^omega
 
 for every universal spectral point `phi`; `<d>_3 <~ A_{G,alpha}`
 unconditionally, while the reverse asymptotic restriction holds iff `omega=2`
-or all `n_i=1` (i.e. `A_{G,alpha}` is GL-equivalent to `<d>_3`). For the
+or all `n_i=1` (all `n_i=1` gives GL-equivalence to `<d>_3`; `omega=2` gives only the asymptotic reverse without GL-equivalence). For the
 order-8 chain `C^8 <~ C^4 oplus M_2 <~ M_2^2`, all three have `Q~=8` and
 exact ranks `8,11,14`; all reverse restrictions are equivalent to `omega=2`.
 This is the exact asymptotic counterpart of `round18_algebraic_sep`'s
@@ -833,7 +932,29 @@ non-flat matched 4-party pair with identical complete profiles and PT ranks
 `14` vs `12` is non-LU/non-GL/single-copy incomparable; its asymptotic status
 remains open. A conditional moment-polytope ledger `U_{n^2}` vs `M_n`
 (`n=2,3,4`, cited `arXiv:2503.22633v1` Theorem 1.4, exact rational `p_4`
-certificate) is single-copy only and is not an asymptotic monotone.
+certificate) is single-copy only and is not an asymptotic monotone. QED
+
+**Exact operator/slice-algebra invariants (`round18_operator_algebra3`).**
+For all 12 group/cocycle records the Wedderburn block determinant identity
+holds (constant ratio `-1` for `C4`, `F_2^2` Pauli, `D4`, `Q8`; `+1`
+otherwise; every 2-dimensional block determinant has symmetric rank 4 and is
+irreducible over `C`). All-`n` factor-degree theorem: `{m^n}` for uniform
+blocks and `{1,...,2^n}` for `D4/Q8`; this resolves the sibling OPEN-4 pair
+`F_2^4` `k=1` vs `k=2` for all `n` (`{2^n}` vs `{4^n}`; at `n=2` multisets
+`{4:64}` vs `{16:16}`; 11 of 13 matched pairs separated for all `n`). A new
+GL^4 invariant `maxrank(W^perp)` (dual slice space) separates the non-group
+pair `m0/m1`: cut `0,3|1,2` value 3 vs 2 (rank witnesses plus vanishing 4x4
+minors for m0; 2-dimensional common kernel for m1); with singleton rigidity
+this gives non-GL and single-copy restriction-incomparability, and PT ranks
+14 vs 12 give non-LU. Another absolute GL^4 invariant
+`R=det(flattening_{01|23})/I^4` from the degree-4 epsilon-contraction `I`
+separates `OA_plus/OA_minus` (`1/84934656` vs `-1/5308416`, ratio -16),
+giving non-GL and single-copy restriction-incomparability. Negatives preserved:
+`maxrank(W^perp)` is not restriction-monotone (0->2 via
+`(E_00⊗E_00⊗I⊗I)OA_plus`) and not normalized; slice factor-degree and `I` are
+not normalized; no new spectral point or multiplicative invariant. `D4/Q8`
+and `C4` vs `F_2^2` trivial remain unseparated by all in-lane invariants;
+dual slice dimensions for `d=16` exceed the declared cap; no `omega>2` claim.
 
 **Moment/orbit-supremum results (`round18_moment_asymptotic`).**
 (a) `M(T)` determines exactly the orbit-supremum functionals; `Delta_T` is a
@@ -1244,6 +1365,35 @@ no-go and the independent-minimization non-subadditivity show that the
 separation is intrinsic to the declared layout-minimized coordinates, not
 a static-spectrum or single-coordinate artifact.
 
+### 6.7 Myhill–Nerode streaming memory and nonlinear ECA classification (`round18_ca_memory3`)
+
+For every local rule `f` with signed dependency interval `[a,b]` and delay
+`d>=max(0,b)`, let `q_f(d)` be the exact Myhill–Nerode state count of the
+delay-`d` causal streaming transducer. Then `q_f(d+1)>=q_f(d)` (increasing
+delay cannot buy memory), and `q_min(f)=q_f(max(0,b))`. For every
+extreme-permutive nonlinear rule (in particular every GF(2)-linear rule and
+the 10 left-permutive full-dependency radius-one ECA rules), the exact
+theorem `q_f(d)=2^{d-a}` holds; causal direction matters (8 right-permutive-only
+rules have `q_min=3`). The generalized `(2h+1)`-ball/inverse family has exact
+streaming vector `q_min(B_h)=2^{2h}` vs `q_min(Q_{h,k})=2^{2floor((n-h)/2)}`
+and layout-minimized `q_circ=2^{2h}` vs `2^{2k}` (100 exact rows, ratio
+`2^{2(k-h)}`). Exhaustive exact classification of all 256 radius-one ECA
+rules gives `q_min` distribution `{1:6, 2:22, 3:88, 4:140}` and full-dependency
+decisions `3` (88) vs `4` (130). Composition is submultiplicative on the
+infinite line; `q_min(B_h^m)=2^{2mh}` in the unwrapped regime, with fixed-layout
+wrap failure (`n=4`: `1,1->2`) and layout-conflict failure (`n=8`: `4,4->128`);
+odd-`n` Frobenius layout-invariant repeated execution is constant while
+fixed-layout memory grows as `2^{2^{a+1}h}`. Exact finite nonlinear power
+pairs `(24^k,66^k)` remain matched on all 127 canonical cuts at `n=4` with
+minimal memory `10` vs `8` for `k=2,3,4` (`(36,126)` splits at `k=2`; at
+`n=5`, `(24,66)` differs on 10/55 small-side cuts), and the estimator bound
+`>=Delta/2` gives `Delta q_min=2`; partitioned 2-block layers are all affine,
+periodic streaming counts at `d=1` are `{2:2,4:22}`, powers stay in `{2,4}`,
+and representative 3-block nonlinear layers have `q=4` (identity) or `12`
+(cyclic/Toffoli/Fredkin) at `d=2`, doubling at `d=3`. Layout-invariance limits
+are explicit (`Q_5` standard `q_min=16` vs layout-minimized `4`); no `B(T)`
+function determines these memory values.
+
 ---
 
 ## 7. Heterodox critique, audits, and scope
@@ -1448,6 +1598,11 @@ is made.
     DOI `10.1090/bull/1880`, Theorem 4.22 (author final 2025 PDF used as
     recorded in `round18_geometry_compression`/`round18_q2_audit`).
 
+29. F. Gesmundo, J. Zuiddam, `arXiv:2307.06115v2` (12 May 2025; unrefereed v2),
+    Lemma 2.5: `Q~(D)=3` for `D=e_1∧e_2∧e_3` (attributed to CW90/CGLV22;
+    corroborated by Krishna–Makam; used for `Alt_3`).
+30. J. Alman, R. Duan, V. Vassilevska Williams, Y. Xu, Z. Xu, R. Zhou, *More asymmetry yields faster matrix multiplication*, SODA 2025, arXiv:2404.16349v3 (19 Aug 2026; abstract `omega < 2.371177`, improved from `2.371552`; 2025 WZ25 snapshot quotes `2.371339`).
+
 *The exact response ids, URLs, versions, quote hashes and theorem numbers are
 stored in the cited lane `notes.md` and `data/results.json` provenance blocks.
 2025–2026 preprints (`VZ26`, `2503.22633v1`, `2604.18283v2`, `2605.21738v2`,
@@ -1516,9 +1671,9 @@ strictly weaker for n>=3; the `<=12` n=2 certificate remains valid.
 | M_3 | 6 | 6 | 6 |
 | M_4 | 9 | 9 | 9 |
 | M_8 | 21 | 35 | `[21,35]` |
-| M_16 | 45 | 135 | `[45,135]` |
-| M_32 | 93 | 527 | `[93,527]` |
-| M_64 | 189 | 2079 | `[189,2079]` |
+| M_16 | 81 | 135 | `[81,135]` |
+| M_32 | 189 | 527 | `[189,527]` |
+| M_64 | 729 | 2079 | `[729,2079]` |
 
 For `M_2`: `R(M_2)=Rbar(M_2)=7`, `Q~(M_2)=4`, `R~(M_2)=2^omega`,
 `Q(M_2)=2 < 3=Qbar(M_2)=GR(M_2)`. Exact Strassen 7-term identity and the

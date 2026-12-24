@@ -103,17 +103,15 @@ THEOREMS: Dict[str, Any] = {
         ),
     },
     "G5_balanced_rigidity_and_orbit": {
-        "status": "proved_with_exact_certificates",
+        "status": "refuted_historical_claim_with_corrected_facts",
         "statement": (
-            "Balanced 1-uniform rigidity: if T,S are balanced (all single-party reductions I_{d_i}/d_i) "
-            "and S=(x A_i)T with A_i in GL, then tracing out all parties but i gives A_i A_i^* = c_i I, "
-            "so polar decomposition makes every A_i a nonzero scalar times a unitary. Hence on balanced "
-            "tensors GL-equivalence equals LU-equivalence (up to scalar). Exact certificates: "
-            "T_trivial and T_pauli are balanced; partial-transpose rank of rho_{01} is 4 versus 16 "
-            "(LU invariant), so they are not LU and hence not GL; PT rank is not GL invariant "
-            "(spectator filter diag(1,2,1,1) on T_trivial changes it from 4 to 16), so rigidity, not PT "
-            "alone, is required. D_4/Q_8 are LU-equivalent (committed exact Q(sqrt2,i) unitary), so they "
-            "have equal B, equal M and equal value at every spectral point: no separation."
+            "CORRECTED post-audit: the claimed balanced 1-uniform rigidity lemma (balanced + invertible "
+            "local GL implies scalar unitary) is REFUTED by GHZ_3/GHZ_4 nonunitary invertible stabilizers "
+            "diag(1,2),diag(1,1/2),I (R18AR-04). True facts: T_trivial and T_pauli are balanced; "
+            "partial-transpose rank of rho_{01} is 4 vs16 (LU-invariant) so they are non-LU; PT rank is "
+            "not GL-invariant (spectator filter diag(1,2,1,1) changes 4->16); non-GL and single-copy "
+            "restriction-incomparability follow from R18AR-06 slice-determinant GL invariant and R18AR-08 "
+            "full-rank singleton rigidity. D_4/Q_8 are LU-equivalent, hence equal B/M/spectral values: no separation."
         ),
     },
     "G6_cocycle_family": {

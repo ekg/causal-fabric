@@ -248,11 +248,12 @@ def build_definitions() -> dict:
             "invariants and invariant under nonzero complex scalars."
         ),
         "restriction_rigidity": (
-            "1-uniform restriction rigidity lemma (committed R17ISO-02/R17FOUR2 data, short "
-            "trace/polar proof restated in notes): if all single-party reductions of nonzero "
-            "S,T are I/d_i and S = (x_i A_i) T with A_i invertible, then every A_i is a "
-            "nonzero scalar times a unitary.  Hence for balanced tensors non-LU implies "
-            "non-GL and restriction-incomparability in both directions (single-copy preorder)."
+            "CORRECTED post-audit: the claimed balanced 1-uniform rigidity lemma is REFUTED "
+            "by GHZ_3/GHZ_4 nonunitary invertible stabilizers (round18_algebraic_restriction "
+            "R18AR-04).  PT-rank differences (and PT charpolys) give non-LU only.  Non-GL "
+            "and single-copy restriction-incomparability of the 11 matched group-basis pairs "
+            "are proved by the GL-invariant slice-space determinant factor pattern (R18AR-06) "
+            "plus full-rank singleton restriction rigidity (R18AR-08)."
         ),
         "algebra_rank": (
             "For a finite-dimensional associative algebra A over C, R(A) denotes the tensor "
@@ -724,9 +725,10 @@ def build_pt_invariants(profiles_T, algebras) -> dict:
         "separated_pairs_by_pt_rank": separated,
         "same_profile_and_same_pt_rank_pairs": unseparated_same_pt,
         "verdict": (
-            "Different PT rank (or charpoly) certifies non-LU up to nonzero scalars; for balanced "
-            "(1-uniform) tensors the 1-uniform restriction rigidity lemma upgrades non-LU to "
-            "non-GL and single-copy restriction-incomparability in both directions."
+            "Different PT rank (or charpoly) certifies non-LU up to nonzero scalars.  The claimed "
+            "balanced 1-uniform rigidity upgrade to non-GL is REFUTED by R18AR-04; non-GL and "
+            "single-copy restriction-incomparability of the 11 matched pairs use the R18AR-06 "
+            "slice-determinant GL invariant and R18AR-08 full-rank singleton rigidity."
         ),
     }
 
@@ -993,7 +995,7 @@ def build_spectral_and_asymptotic(algebras) -> dict:
         "residual_risks": [
             "Some external theorems (Alder-Strassen, Strassen, Winograd, Kleinberg, CVZ) are cited; only their exact statements and small finite consequences are used. Winograd direct fetch was rate-limited (429); metadata from Crossref reference list and committed notes.",
             "The abelian PT rank formula |G|^2/|R| is proved for finite abelian G via standard cohomology/alternating bicharacter factorization; explicit finite blocks are checked for orders 4,8,9,16. Nonabelian PT ranks (D4/Q8 trivial) are computed directly but no formula is claimed.",
-            "The 1-uniform rigidity lemma is cited from committed sibling data and restated; it applies to balanced tensors only and does not by itself order asymptotic restriction classes.",
+            "The balanced 1-uniform rigidity lemma is REFUTED by R18AR-04; non-LU comes from PT, non-GL/incomparability from R18AR-06/08. Asymptotic restriction classes remain open.",
             "Class-K blindness is scoped: exotic/external spectral points outside K and non-laminar upper functionals are not covered; crossing upper functionals are order-dependent and not spectral points.",
             "Fourier support is basis-dependent and varies within one LU class; it must not be used as a GL/LU invariant.",
             "The F_2^4 cocycle count 2^21 is derived from exact GF(2) linear algebra (surjective beta map, kernel 2^15) and alternating-form counts, not by enumerating 2^21 cocycles; finite cocycle checks are exact for r=2 (16) and r=3 (1024).",

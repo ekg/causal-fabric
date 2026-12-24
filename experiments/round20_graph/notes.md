@@ -20,10 +20,16 @@ sibling-lane import.  All finite searches are bounded by `sections.CAPS`.
 This worker subagent had no live web-search tool; no search response ids are
 fabricated.  `sections.STARTUP_PROVENANCE` records background references used
 only for existence statements (LPS1988, HOFFMAN1970, FRIEDMAN2008, ERDOS1959,
-BUSH1952) with theorem statements and caveats.  Every quantitative bound used
-for a lane claim is proved below from scratch, except the explicitly labelled
-existence of connected graph families with `girth -> infinity` and
-`alpha/|V| -> 0`.  The averaging bound needed in Section 12 is re-proved here.
+BUSH1952) with theorem statements and caveats.  These high-girth existence
+references are now cross-checked in the Round-20 prior-art verified source
+ledger (`experiments/round20_prior_art`), where `LPS1988` is a scanned
+author PDF without a text layer, `STIER_LPS_NOTES` and `FRIEDMAN2008` have
+fetched text quotes, `HOFFMAN1970` is metadata-only corroborated by
+`SPIELMAN_SAGT2025`, and `ERDOS1959` is a fetched scanned PDF.  Every
+quantitative bound used for a lane claim is proved below from scratch, except
+the explicitly labelled conditional existence of connected graph families with
+`girth -> infinity` and `alpha/|V| -> 0`; no constructive such family is built
+here.  The averaging bound needed in Section 12 is re-proved here.
 
 ## 2. Model and collision catalog
 
@@ -226,19 +232,24 @@ Globally, `C_log(H) >= E(N,alpha) >= 2N - 3 alpha` when `alpha <= N/3`; if
 `alpha/|V| -> 0` along a family, global cost per vertex tends to 2 while every
 induced `<= k` subgraph costs at most 1 bit/vertex (factor `2 - o(1)`).
 
-**Existence (cited).**  `LPS1988` gives connected `(p+1)`-regular Ramanujan
+**Existence (conditional, cited and source-ledger cross-checked).**  `LPS1988` gives connected `(p+1)`-regular Ramanujan
 graphs (all nontrivial eigenvalues `<= 2 sqrt(p)` in absolute value) with girth
-growing logarithmically in the number of vertices; `HOFFMAN1970` then gives
+growing logarithmically in the number of vertices; `HOFFMAN1970` (inequality
+corroborated by `SPIELMAN_SAGT2025` Theorem 19.3.1) then gives
 
     alpha(G)/n <= (-lambda_min)/(d - lambda_min) <= 2 sqrt(d-1)/d -> 0
 
 as `d = p+1 -> infinity` (taking `p -> infinity` along primes while `n -> infinity`
 makes girth -> infinity too).  `FRIEDMAN2008` (random d-regular eigenvalues)
 and `ERDOS1959` (probabilistic high-girth high-chromatic graphs) are recorded as
-secondary existence routes.  None of these external theorems is re-proved.
+secondary existence routes.  None of these external theorems is re-proved or
+constructively instantiated; the resulting high-girth separation is therefore
+conditional on the cited source ledger and is not claimed as an independent
+scalable construction.
 
-**Scope limits.**  The separation is between induced-subgraph local
-feasibility/cost and global cost.  It does **not** separate overlapping
+**Scope limits.**  Subject to the cited source-ledger existence input, the
+conditional separation is between induced-subgraph local feasibility/cost and
+global cost.  It does **not** separate overlapping
 marginal hierarchies, and it does **not** prove new global
 independence-number bounds (it relies on the cited `alpha/|V| -> 0` families).
 Finite high-girth graphs do not themselves show ratio 2: Petersen (`n=10`,

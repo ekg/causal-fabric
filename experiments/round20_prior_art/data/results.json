@@ -2,7 +2,7 @@
   "baseline_commit": "2fa96cc",
   "checks": [
     {
-      "fetched_file_count": 14,
+      "fetched_file_count": 19,
       "fetched_files": {
         "bartokozik_lmcs2012": {
           "bytes": 343962,
@@ -29,6 +29,16 @@
           "sha256": "0e46a1700e59d99a6dafc6340d87ac85f9709ff91d1d539409f060ba39cd52b3",
           "url": "https://arxiv.org/pdf/1104.3602"
         },
+        "erdos_1959_renyi_pdf": {
+          "bytes": 927696,
+          "sha256": "83e2ff7fbf5e12218721ba1016129eeaec9331ed01f33807d87c40d1c8689827",
+          "url": "https://users.renyi.hu/~p_erdos/1959-06.pdf"
+        },
+        "friedman_2008_ubc_pdf": {
+          "bytes": 1038586,
+          "sha256": "23630468e0fb4b0a3e498ce0943fb1f3af90715dd5ba0139015fa4e94dcb386c",
+          "url": "https://www.cs.ubc.ca/~jf/pubs/web_stuff/alon.pdf"
+        },
         "gadouleau_closure_arxiv": {
           "bytes": 256669,
           "sha256": "7682b8b3a37135a311e21a63f8b8487a280a56e0ca3f1df75de31d93fda67e85",
@@ -54,6 +64,11 @@
           "sha256": "38dde074b6843e2200a75338fd5afea477b3ffc9c8c0ed16d233ce64d7241479",
           "url": "http://real.mtak.hu/21069/1/paper_100.pdf"
         },
+        "lps_1988_author_pdf": {
+          "bytes": 4797441,
+          "sha256": "1ed02d01f527397ecfa6deac250079dc16db0d3786a48c445c37ee4f9b7bf908",
+          "url": "https://math1.math.huji.ac.il/~alexlub/PAPERS/ramanujan%20graphs/ramanujanGraphs.pdf"
+        },
         "manganiello_arxiv": {
           "bytes": 83336,
           "sha256": "f787d5de5cee14f348e6e7871881ef323049310fcc1dbdb96103e3ce262a193b",
@@ -73,6 +88,16 @@
           "bytes": 1143666,
           "sha256": "4ffbd1e5d09b2be8e4aacd6d691948d0d90dcd9fa7a9b2577d07409cd959c665",
           "url": "https://real-d.mtak.hu/88/1/Simonyi_Gabor.pdf"
+        },
+        "spielman_sagt_2025_pdf": {
+          "bytes": 2902506,
+          "sha256": "6b70ebd45e3369754ae597a42fda8531a8cb35407d16afef65dfff509369861c",
+          "url": "https://www.cs.yale.edu/homes/spielman/sagt/sagt.pdf"
+        },
+        "stier_lps_notes_pdf": {
+          "bytes": 170303,
+          "sha256": "31fa7b5061d8f15ea891e2e6d69770ca6f5d9717c481ecda098eb853e084335e",
+          "url": "https://math.berkeley.edu/~zstier/LPSRamanujanGraphs.pdf"
         }
       },
       "name": "tool_access_verification_and_provenance",
@@ -164,9 +189,15 @@
         "abstract_metadata_only_pdf_503": 1,
         "abstract_metadata_only_pdf_challenge": 1,
         "fetched_accepted_pdf": 1,
+        "fetched_author_manuscript_pdf": 1,
         "fetched_primary_pdf": 11,
+        "fetched_primary_pdf_scanned_no_text_layer": 1,
+        "fetched_primary_scanned_pdf": 1,
+        "fetched_secondary_notes_pdf": 1,
+        "fetched_secondary_textbook_pdf": 1,
         "fetched_survey_pdf": 1,
         "metadata_only_no_full_text": 1,
+        "metadata_only_original_not_retrieved": 1,
         "metadata_only_publisher_403": 6,
         "metadata_only_publisher_403_accepted_401": 1,
         "not_retrieved_online": 1,
@@ -187,9 +218,10 @@
         "graph_entropy",
         "bounded_width_CSP",
         "acyclic_joins",
-        "projective_GF2t_codes"
+        "projective_GF2t_codes",
+        "high_girth_spectral_graphs"
       ],
-      "source_count": 32,
+      "source_count": 38,
       "source_ids": [
         "MEAGHER2007_THESIS",
         "MEAGHER_STEVENS2005",
@@ -222,7 +254,13 @@
         "LANDJEV2000",
         "DODUNEKOV_SIMONIS1998",
         "MANGANIELLO2008_SPREAD_CODES",
-        "GORLA_RAVAGNANI2013_PARTIAL_SPREADS"
+        "GORLA_RAVAGNANI2013_PARTIAL_SPREADS",
+        "LPS1988",
+        "STIER_LPS_NOTES",
+        "HOFFMAN1970",
+        "SPIELMAN_SAGT2025",
+        "FRIEDMAN2008",
+        "ERDOS1959"
       ],
       "topic_hits": {
         "OA_36_4_6_2": [
@@ -279,6 +317,14 @@
           "BONAMY2017_2019_MULTICOLORING",
           "BARTO_KOZIK2012",
           "GROHE2007_TREEWIDTH"
+        ],
+        "high_girth_spectral_graphs": [
+          "LPS1988",
+          "STIER_LPS_NOTES",
+          "HOFFMAN1970",
+          "SPIELMAN_SAGT2025",
+          "FRIEDMAN2008",
+          "ERDOS1959"
         ],
         "multicoloring": [
           "BONAMY2017_2019_MULTICOLORING",
@@ -561,7 +607,8 @@
         "The phrase 'projective GF(2^t) codes' is not a unique standard term; interpretation as projective linear codes/projective multisets/finite-geometry spreads over F_{2^t} is recorded explicitly.",
         "Tarry 1900 bibliographic page numbers and original text were not retrieved; cite Betten 2020 and Meagher thesis for the negative answer.",
         "The relation between the four-state graph model and 3-colorability is proved in Meagher Theorem 5.2.7/Example 5.2.8; the graph lane owns any broader formal theorem. The QI(4,2) finite check here covers graphs on <=4 vertices only.",
-        "Bounded-width CSP (fixed-template local consistency) and bounded treewidth CSP are distinct classical notions; neither is claimed to characterize the growing Pi(X) partition-network CSP."
+        "Bounded-width CSP (fixed-template local consistency) and bounded treewidth CSP are distinct classical notions; neither is claimed to characterize the growing Pi(X) partition-network CSP.",
+        "High-girth scalable separation in R20GRAPH-12 is citation-dependent: LPS1988 original PDF has no text layer, HOFFMAN1970 is metadata-only with inequality corroborated by SPIELMAN_SAGT2025, and FRIEDMAN2008/ERDOS1959 are recorded as background. No constructive high-girth family is built in the lane; the statement is retained only as conditional/qualified, not as an independently verified scalable separation."
       ],
       "verdict_count": 8
     }
@@ -598,6 +645,16 @@
       "sha256": "0e46a1700e59d99a6dafc6340d87ac85f9709ff91d1d539409f060ba39cd52b3",
       "url": "https://arxiv.org/pdf/1104.3602"
     },
+    "erdos_1959_renyi_pdf": {
+      "bytes": 927696,
+      "sha256": "83e2ff7fbf5e12218721ba1016129eeaec9331ed01f33807d87c40d1c8689827",
+      "url": "https://users.renyi.hu/~p_erdos/1959-06.pdf"
+    },
+    "friedman_2008_ubc_pdf": {
+      "bytes": 1038586,
+      "sha256": "23630468e0fb4b0a3e498ce0943fb1f3af90715dd5ba0139015fa4e94dcb386c",
+      "url": "https://www.cs.ubc.ca/~jf/pubs/web_stuff/alon.pdf"
+    },
     "gadouleau_closure_arxiv": {
       "bytes": 256669,
       "sha256": "7682b8b3a37135a311e21a63f8b8487a280a56e0ca3f1df75de31d93fda67e85",
@@ -623,6 +680,11 @@
       "sha256": "38dde074b6843e2200a75338fd5afea477b3ffc9c8c0ed16d233ce64d7241479",
       "url": "http://real.mtak.hu/21069/1/paper_100.pdf"
     },
+    "lps_1988_author_pdf": {
+      "bytes": 4797441,
+      "sha256": "1ed02d01f527397ecfa6deac250079dc16db0d3786a48c445c37ee4f9b7bf908",
+      "url": "https://math1.math.huji.ac.il/~alexlub/PAPERS/ramanujan%20graphs/ramanujanGraphs.pdf"
+    },
     "manganiello_arxiv": {
       "bytes": 83336,
       "sha256": "f787d5de5cee14f348e6e7871881ef323049310fcc1dbdb96103e3ce262a193b",
@@ -642,6 +704,16 @@
       "bytes": 1143666,
       "sha256": "4ffbd1e5d09b2be8e4aacd6d691948d0d90dcd9fa7a9b2577d07409cd959c665",
       "url": "https://real-d.mtak.hu/88/1/Simonyi_Gabor.pdf"
+    },
+    "spielman_sagt_2025_pdf": {
+      "bytes": 2902506,
+      "sha256": "6b70ebd45e3369754ae597a42fda8531a8cb35407d16afef65dfff509369861c",
+      "url": "https://www.cs.yale.edu/homes/spielman/sagt/sagt.pdf"
+    },
+    "stier_lps_notes_pdf": {
+      "bytes": 170303,
+      "sha256": "31fa7b5061d8f15ea891e2e6d69770ca6f5d9717c481ecda098eb853e084335e",
+      "url": "https://math.berkeley.edu/~zstier/LPSRamanujanGraphs.pdf"
     }
   },
   "lane": "round20_prior_art",
@@ -760,7 +832,8 @@
     "graph_entropy",
     "bounded_width_CSP",
     "acyclic_joins",
-    "projective_GF2t_codes"
+    "projective_GF2t_codes",
+    "high_girth_spectral_graphs"
   ],
   "round": 20,
   "sources": [
@@ -1880,6 +1953,197 @@
       "url": "https://arxiv.org/pdf/1306.5609v1",
       "venue": "arXiv:1306.5609v1",
       "year": 2013
+    },
+    {
+      "arxiv": null,
+      "authors": [
+        "Alexander Lubotzky",
+        "Ralph Phillips",
+        "Peter Sarnak"
+      ],
+      "caveats": "Author-hosted scanned PDF fetched and byte-hashed (4,797,441 bytes) but the PDF has no text layer; theorem summary cross-checked against Stier notes (STIER_LPS_NOTES) and Friedman's introduction (FRIEDMAN2008). Exact girth constant and quantifiers are not re-derived in this ledger; use only qualitative girth -> infinity and spectral bound consequences.",
+      "doi": "10.1007/BF02126799",
+      "fetch_status": "fetched_primary_pdf_scanned_no_text_layer",
+      "fetched_file": "lps_1988_author_pdf",
+      "hypotheses": "p,q distinct primes with p (or q) congruent to 1 mod 4 in the non-bipartite construction; degree p+1; number of vertices of order q^3.",
+      "id": "LPS1988",
+      "novelty_verdict": "classical_prior",
+      "quotes": [],
+      "relation_to_corrected_Gstar": "No role in G* or partition-network cost calculations; only supports a conditional scalable high-girth feasibility-cost statement.",
+      "relation_to_four_state_model": "Background existence input for high-girth families; not used in finite four-state optimization or G* arithmetic.",
+      "theorem_labels": [
+        "Main construction of (p+1)-regular Ramanujan graphs"
+      ],
+      "theorem_summary": "Constructs explicit families of (p+1)-regular Ramanujan graphs (nontrivial adjacency eigenvalues bounded in absolute value by 2*sqrt(p)) with logarithmic girth in the number of vertices; used only to supply existence of connected graphs with girth -> infinity and degree tending to infinity.",
+      "title": "Ramanujan graphs",
+      "topics": [
+        "high_girth_spectral_graphs"
+      ],
+      "url": "https://math1.math.huji.ac.il/~alexlub/PAPERS/ramanujan%20graphs/ramanujanGraphs.pdf",
+      "venue": "Combinatorica 8(3):261-277",
+      "year": 1988
+    },
+    {
+      "arxiv": null,
+      "authors": [
+        "Zachary Stier"
+      ],
+      "caveats": "Secondary expository note (not peer-reviewed primary source); theorem statement is quoted exactly from extracted PDF text with byte hash recorded. LPS original scan was fetched separately; exact asymptotic conversion to |V| and girth is left qualitative.",
+      "doi": "",
+      "fetch_status": "fetched_secondary_notes_pdf",
+      "fetched_file": "stier_lps_notes_pdf",
+      "hypotheses": "LPS prime parameters p,q; nonbipartite construction; log base p.",
+      "id": "STIER_LPS_NOTES",
+      "novelty_verdict": "classical_prior",
+      "quotes": [
+        {
+          "sha256": "d36161fa5c5fe6bcca95b14da8a5c82556938a31a10d6781ee92ff02af59d007",
+          "text": "Nonbipartite LPS graphs Zachary Stier\n1 Setup and motivation\nIn this note, I will present A. Lubotzky, R. Phillips, and P . Sarnak\u2019s construc-\ntion of nonbipartite Ramanujan graphs."
+        },
+        {
+          "sha256": "1c17d10acd42b2593b8d70d0036fc0d16ec221b62bc2a6d1620370792ffe6373",
+          "text": "Proposition 10\ng(X)\u2a7e 2 logp q."
+        }
+      ],
+      "relation_to_corrected_Gstar": "None; separate high-girth existence context, not a G* claim.",
+      "relation_to_four_state_model": "Existence background only; no finite four-state graph computation imports this note.",
+      "theorem_labels": [
+        "Setup and motivation",
+        "Proposition 10 girth bound"
+      ],
+      "theorem_summary": "Expository presentation of the Lubotzky-Phillips-Sarnak non-bipartite Ramanujan graph construction, with a Proposition 10 lower bound g(X) >= 2 log_p q on girth; used as secondary cross-check of the qualitative LPS dependence.",
+      "title": "Nonbipartite LPS graphs",
+      "topics": [
+        "high_girth_spectral_graphs"
+      ],
+      "url": "https://math.berkeley.edu/~zstier/LPSRamanujanGraphs.pdf",
+      "venue": "Expository notes, University of California, Berkeley",
+      "year": 2022
+    },
+    {
+      "arxiv": null,
+      "authors": [
+        "Alan J. Hoffman"
+      ],
+      "caveats": "Metadata-only original chapter; publisher/paywall versions obstructed. No primary text quote is claimed; the exact inequality and proof are verified in SPIELMAN_SAGT2025 (secondary textbook draft) and attributed to Hof70 there. This is not a primary-source retrieval of the 1970 chapter.",
+      "doi": "",
+      "fetch_status": "metadata_only_original_not_retrieved",
+      "fetched_file": null,
+      "hypotheses": "Finite d-regular simple graph; smallest adjacency eigenvalue lambda_min < 0.",
+      "id": "HOFFMAN1970",
+      "novelty_verdict": "classical_prior",
+      "quotes": [],
+      "relation_to_corrected_Gstar": "None; only graph existence context.",
+      "relation_to_four_state_model": "Supplies the eigenvalue bound converting Ramanujan spectral control to alpha(G)/n -> 0 for high-degree LPS graphs.",
+      "theorem_labels": [
+        "Hoffman ratio bound (as quoted in SPIELMAN_SAGT2025 Theorem 19.3.1)"
+      ],
+      "theorem_summary": "For a d-regular graph on n vertices with smallest adjacency eigenvalue lambda_min < 0, alpha(G) <= n*(-lambda_min)/(d-lambda_min). The original chapter was not retrieved; statement and proof are recorded via the independently fetched Spielman textbook Theorem 19.3.1.",
+      "title": "On eigenvalues and colorings of graphs",
+      "topics": [
+        "high_girth_spectral_graphs"
+      ],
+      "url": "https://api.openalex.org/works?search=On%20eigenvalues%20and%20colorings%20of%20graphs",
+      "venue": "Graph Theory and its Applications (B. Harris, ed.), Academic Press, 79-91",
+      "year": 1970
+    },
+    {
+      "arxiv": null,
+      "authors": [
+        "Daniel A. Spielman"
+      ],
+      "caveats": "Secondary textbook draft, not the original 1970 chapter; PDF fetched and byte-hashed. Used as corroborated proof source where original chapter is paywalled/metadata-only; theorem numbering is from this draft.",
+      "doi": "",
+      "fetch_status": "fetched_secondary_textbook_pdf",
+      "fetched_file": "spielman_sagt_2025_pdf",
+      "hypotheses": "Finite d-regular graph; mu_n smallest adjacency eigenvalue.",
+      "id": "SPIELMAN_SAGT2025",
+      "novelty_verdict": "classical_prior",
+      "quotes": [
+        {
+          "sha256": "3607108fdca9fad5cb43a9a35bc760088063395993d2b1ad9dac544286004178",
+          "text": "Theorem 19.3.1. Let G = (V, E) be a d-regular graph, and let \u00b5n be its smallest adjacency\nmatrix eigenvalue. Then\n\u03b1(G)\u2264 n \u2212\u00b5n\nd\u2212 \u00b5n\n."
+        }
+      ],
+      "relation_to_corrected_Gstar": "None; not used in finite G* arithmetic.",
+      "relation_to_four_state_model": "Secondary verification of the spectral-to-independence-ratio step used only in the conditional high-girth existence discussion.",
+      "theorem_labels": [
+        "Theorem 19.3.1 (Hoffman bound)",
+        "Theorem 19.3.2 (Godsil-Newman generalization)"
+      ],
+      "theorem_summary": "Secondary textbook statement and proof of Hoffman's independence-number ratio bound alpha(G) <= n*(-mu_n)/(d-mu_n) for d-regular graphs, with mu_n < 0 the smallest adjacency eigenvalue; cites Hof70.",
+      "title": "Spectral and Algebraic Graph Theory (Incomplete Draft, April 2, 2025)",
+      "topics": [
+        "high_girth_spectral_graphs"
+      ],
+      "url": "https://www.cs.yale.edu/homes/spielman/sagt/sagt.pdf",
+      "venue": "Yale University textbook draft, Chapter 19 Independent Sets and Coloring",
+      "year": 2025
+    },
+    {
+      "arxiv": "cs/0405020",
+      "authors": [
+        "Joel Friedman"
+      ],
+      "caveats": "Author manuscript PDF (UBC, revision dated 2004) fetched and byte-hashed; published Memoirs version 2008/DOI recorded. Girth behavior of random regular graphs is not extracted in this ledger; for the high-girth conditional separation the LPS route is primary and Friedman is only recorded as background.",
+      "doi": "10.1090/memo/0910",
+      "fetch_status": "fetched_author_manuscript_pdf",
+      "fetched_file": "friedman_2008_ubc_pdf",
+      "hypotheses": "Random d-regular graph model; fixed degree d; epsilon > 0; n -> infinity.",
+      "id": "FRIEDMAN2008",
+      "novelty_verdict": "classical_prior",
+      "quotes": [
+        {
+          "sha256": "351eed74b940046c53a08e4514e091f58961fe0d636a284440f09d66883a37cf",
+          "text": "all eigenvalues aside from\n\u03bb1 = d are bounded by 2\n\u221a\nd\u22121+ \u03f5with probability 1 \u2212O(n\u2212\u03c4),"
+        }
+      ],
+      "relation_to_corrected_Gstar": "None; no role in G* arithmetic.",
+      "relation_to_four_state_model": "Background existence route only; no finite graph certificate imports it.",
+      "theorem_labels": [
+        "Abstract second-eigenvalue theorem",
+        "Theorem 1.1"
+      ],
+      "theorem_summary": "For fixed d and any epsilon > 0, a random d-regular graph has all adjacency eigenvalues aside from the top eigenvalue bounded by 2*sqrt(d-1)+epsilon with high probability as n -> infinity; supports a secondary existence route to nearly Ramanujan families.",
+      "title": "A Proof of Alon's Second Eigenvalue Conjecture and Related Problems",
+      "topics": [
+        "high_girth_spectral_graphs"
+      ],
+      "url": "https://www.cs.ubc.ca/~jf/pubs/web_stuff/alon.pdf",
+      "venue": "Memoirs of the American Mathematical Society 195(910)",
+      "year": 2008
+    },
+    {
+      "arxiv": null,
+      "authors": [
+        "Paul Erdos"
+      ],
+      "caveats": "Scanned OCR PDF from the Erdos papers archive fetched and byte-hashed; OCR text includes OCR artifacts, quoted fragment is the visible heading/opening only. Exact quantitative bounds are not used.",
+      "doi": "10.4153/CJM-1959-003-9",
+      "fetch_status": "fetched_primary_scanned_pdf",
+      "fetched_file": "erdos_1959_renyi_pdf",
+      "hypotheses": "Simple finite undirected graphs; prescribed girth and chromatic lower bounds.",
+      "id": "ERDOS1959",
+      "novelty_verdict": "background_not_reproved",
+      "quotes": [
+        {
+          "sha256": "a5819fefcfa9c3609df7a2ad7fa00f06e8c3f03ab0e940679e7751531e583999",
+          "text": "GRAPH THEORY AND PROBABILITY \n1\u2019. ERDOS \nA well-known theorem of Ramsay (8; 9) states"
+        }
+      ],
+      "relation_to_corrected_Gstar": "None.",
+      "relation_to_four_state_model": "Background for existence of high-girth high-chromatic families; not used in exact four-state graph optimization.",
+      "theorem_labels": [
+        "Main probabilistic existence theorem"
+      ],
+      "theorem_summary": "Classic probabilistic-method proof that for every prescribed girth and chromatic number there exists a finite graph with both girth and chromatic number larger than those bounds; recorded as background only and not re-proved.",
+      "title": "Graph theory and probability",
+      "topics": [
+        "high_girth_spectral_graphs"
+      ],
+      "url": "https://users.renyi.hu/~p_erdos/1959-06.pdf",
+      "venue": "Canadian Journal of Mathematics 11:34-38",
+      "year": 1959
     }
   ],
   "summary": {
@@ -1887,10 +2151,10 @@
     "check_count": 4,
     "claim_count": 8,
     "failed_checks": [],
-    "fetched_file_count": 14,
+    "fetched_file_count": 19,
     "novelty_verdict_count": 8,
-    "source_count": 32,
-    "uncertainty_count": 6
+    "source_count": 38,
+    "uncertainty_count": 7
   },
   "test_command": "python3 -m pytest -q tests/test_round20_prior_art.py",
   "tool_access": {
@@ -1976,6 +2240,7 @@
     "The phrase 'projective GF(2^t) codes' is not a unique standard term; interpretation as projective linear codes/projective multisets/finite-geometry spreads over F_{2^t} is recorded explicitly.",
     "Tarry 1900 bibliographic page numbers and original text were not retrieved; cite Betten 2020 and Meagher thesis for the negative answer.",
     "The relation between the four-state graph model and 3-colorability is proved in Meagher Theorem 5.2.7/Example 5.2.8; the graph lane owns any broader formal theorem. The QI(4,2) finite check here covers graphs on <=4 vertices only.",
-    "Bounded-width CSP (fixed-template local consistency) and bounded treewidth CSP are distinct classical notions; neither is claimed to characterize the growing Pi(X) partition-network CSP."
+    "Bounded-width CSP (fixed-template local consistency) and bounded treewidth CSP are distinct classical notions; neither is claimed to characterize the growing Pi(X) partition-network CSP.",
+    "High-girth scalable separation in R20GRAPH-12 is citation-dependent: LPS1988 original PDF has no text layer, HOFFMAN1970 is metadata-only with inequality corroborated by SPIELMAN_SAGT2025, and FRIEDMAN2008/ERDOS1959 are recorded as background. No constructive high-girth family is built in the lane; the statement is retained only as conditional/qualified, not as an independently verified scalable separation."
   ]
 }

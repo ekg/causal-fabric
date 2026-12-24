@@ -63,11 +63,12 @@ MAIN_THEOREMS = [
     "NecessaryOrganization.Gluing.glue_realization_iff",
     "NecessaryOrganization.Gluing.cost_serial_additive",
     # NO-10 Linear
-    "NecessaryOrganization.Linear.kernelContainment_iff_rowspace",
+    "NecessaryOrganization.Linear.linearDualityStatus_eq",
     "NecessaryOrganization.Linear.gf2_duality_dim1",
+    "NecessaryOrganization.Rule150.p5_isUnit",
+    "NecessaryOrganization.Rule150.unitCriterionStatus_eq",
+    "NecessaryOrganization.Rule150.trivialIntersectionStatus_eq",
     # NO-11 Rule150/Layout
-    "NecessaryOrganization.Rule150.wordLength_formula",
-    "NecessaryOrganization.Rule150.tau_gap_endpoints",
     "NecessaryOrganization.Layout.Rcirc_defect_le",
     "NecessaryOrganization.Layout.Rcirc_defect_sharp_4_dvd_n",
     "NecessaryOrganization.Layout.endpoint_n8_certificate",
@@ -77,6 +78,9 @@ MAIN_THEOREMS = [
 ]
 
 OPEN_MARKERS = [
+    "linearDualityStatus",
+    "unitCriterionStatus",
+    "trivialIntersectionStatus",
     "compDefectFormulaStatus",
     "tree_diamond_exactnessStatus",
     "capacityFreePartialExtensionStatus",
@@ -143,6 +147,12 @@ def test_necessary_organization_explicit_open_markers():
     cleaned = checker._strip_comments(source)
     for token in ["sorry", "admit", "native_decide", "Classical.choice", "noncomputable"]:
         assert token not in cleaned, f"forbidden token in Lean code: {token}"
+    # no conclusion-restating hypotheses or definitional coverage for the repaired CA/linear claims
+    for token in ["FieldDuality", "CanonicalForm", "kernelContainment_iff_rowspace",
+                  "wordLength_formula", "tau_gap_endpoints"]:
+        assert token not in cleaned, f"stale tautological/abstract Lean token: {token}"
+    assert "linearDualityStatement" in source
+    assert "UnitCriterionStatement" in source and "TrivialIntersectionStatement" in source
 
 
 def test_necessary_organization_theorem_map_coverage(check_result):

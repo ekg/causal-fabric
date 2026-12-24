@@ -815,7 +815,7 @@ def check_rule150_word_metric_endpoints() -> Dict[str, Any]:
             "P_endpoint": "D1(P_n)=1",
             "Q_endpoint": "D1(Q_n)=D1(P_n^{d_n-1})=d_n-1",
             "diameter": "D1_max = (d_n-1) + floor(n/2)",
-            "inverse_pair_gap": "D1(P_n^{-j})-D1(P_n^j) = d_n-2j for 0<=j<=d_n-1",
+            "inverse_pair_gap": "D1(P_n^{-j})-D1(P_n^j) = ((-j) mod d_n)-j = 0 for j=0, and d_n-2j for 0<j<d_n",
             "correction": (
                 "the formula is only valid on canonical j in [0,d_n-1]; writing j=-1 "
                 "would give a negative length. Q_n has canonical exponent d_n-1 and length d_n-1."

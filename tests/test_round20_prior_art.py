@@ -104,7 +104,7 @@ def test_tool_access_and_source_ledger():
     assert len(ta["tool_access"]["retrieval_blocks"]) >= 3
     cov = _checks()["source_ledger_coverage_and_integrity"]
     assert cov["passed"] is True
-    assert cov["source_count"] == 32
+    assert cov["source_count"] == 38
     assert cov["uncovered_topics"] == []
     assert cov["missing_fields"] == []
     assert cov["bad_quote_hashes"] == []
@@ -118,7 +118,7 @@ def test_tool_access_and_source_ledger():
                      "DOUGHERTY2011", "KORNER1973_GRAPH_ENTROPY", "SIMONYI2006_SURVEY",
                      "BARTO_KOZIK2009", "GROHE2007_TREEWIDTH", "BEERI_FAGIN_MAIER_YANNAKAKIS1983",
                      "GOTTLOB_LEONE_SCARCELLO2001", "DODUNEKOV_SIMONIS1998",
-                     "MANGANIELLO2008_SPREAD_CODES", "GORLA_RAVAGNANI2013_PARTIAL_SPREADS"):
+                     "MANGANIELLO2008_SPREAD_CODES", "GORLA_RAVAGNANI2013_PARTIAL_SPREADS", "LPS1988", "STIER_LPS_NOTES", "HOFFMAN1970", "SPIELMAN_SAGT2025", "FRIEDMAN2008", "ERDOS1959"):
         assert required in ids, required
     # every source has caveat text and conservative verdict
     for s in _load()["sources"]:

@@ -229,6 +229,12 @@ def test_rule150_word_metric_endpoints():
     assert res["equality_even"] == [4, 8, 16, 32]
     assert res["equality_odd"] == [5]
     assert res["max_certified_ratio"] == {"n": 37, "ratio_num": 14563, "ratio_den": 9}
+    endpoint = res["corrected_endpoint_statement"]
+    assert endpoint["inverse_pair_gap"] == (
+        "D1(P_n^{-j})-D1(P_n^j) = ((-j) mod d_n)-j = 0 for j=0, "
+        "and d_n-2j for 0<j<d_n")
+    # j=0 endpoint explicitly correct: P_n^0=I and D1(I)=0
+    assert "j=0" in endpoint["inverse_pair_gap"] and "d_n-2j for 0<j<d_n" in endpoint["inverse_pair_gap"]
     rows = {r["n"]: r for r in res["order_rows"]}
     assert rows[5]["order_d_n"] == 3 and rows[5]["D1_Q"] == 2
     assert rows[7]["order_d_n"] == 7 and rows[7]["D1_Q"] == 6

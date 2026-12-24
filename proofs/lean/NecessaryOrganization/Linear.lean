@@ -3,10 +3,13 @@ import NecessaryOrganization.Partition
 /-!
 # NecessaryOrganization.Linear
 
-A self-contained GF(2) linear-map model: kernel containment, rowspace
-factorization, explicit arbitrary-field duality hypotheses, a proved
-dimension-one GF(2) duality certificate, and the declared finite Ingleton
-profile violation.
+A self-contained GF(2) finite-map model.  This file proves the
+factorization-to-kernel direction, a genuine dimension-one GF(2) duality
+theorem, and the declared finite Ingleton profile arithmetic.  General
+finite-dimensional kernel/rowspace duality is recorded as an explicit open
+statement (`linearDualityStatement` / `linearDualityStatus`); no duality law
+is assumed as a structure field and no theorem is proved from a hypothesis
+that merely restates its conclusion.
 -/
 
 namespace NecessaryOrganization
@@ -63,11 +66,6 @@ theorem factorization_imp_kernelContained {n m k : Nat}
   intro x hx
   rw [← hA x, hx, A.map_zero]
 
-theorem factorization_iff {n m k : Nat} (M : LinMap n m) (L : LinMap n k) :
-    RowspaceContained M L ↔
-      ∃ A : LinMap m k, ∀ x : Vec n, A.toFun (M.toFun x) = L.toFun x :=
-  Iff.rfl
-
 /-- Factorization-rank upper-bound predicate: `M` factors through `Vec d`. -/
 def factorizationRankLE {n m : Nat} (M : LinMap n m) (d : Nat) : Prop :=
   ∃ (B : LinMap n d) (C : LinMap d m),
@@ -77,26 +75,25 @@ theorem factorizationRankLE_self {n m : Nat} (M : LinMap n m) :
     factorizationRankLE M m :=
   ⟨M, LinMap.id m, fun _ => rfl⟩
 
-/-- Arbitrary-field linear duality law, carried as an explicit hypothesis. -/
-structure FieldDuality where
-  kernel_rowspace : ∀ {n m k : Nat} (M : LinMap n m) (L : LinMap n k),
+/-- General finite-dimensional GF(2) kernel/rowspace duality, stated as an
+explicit open proposition rather than assumed. -/
+def linearDualityStatement : Prop :=
+  ∀ {n m k : Nat} (M : LinMap n m) (L : LinMap n k),
     KernelContained M L ↔ RowspaceContained M L
 
-/-- Kernel/rowspace duality under a declared field duality law. -/
-theorem kernelContainment_iff_rowspace (F : FieldDuality)
-    {n m k : Nat} (M : LinMap n m) (L : LinMap n k) :
-    KernelContained M L ↔ RowspaceContained M L :=
-  F.kernel_rowspace M L
+inductive ProofStatus where
+  | proved
+  | open
+  deriving DecidableEq
+
+def linearDualityStatus : ProofStatus := .open
+
+theorem linearDualityStatus_eq : linearDualityStatus = .open := rfl
 
 /-- A local linear network stage is realizable iff the outgoing message
 factors through the incoming message. -/
 def LinearLocalRealizable {n m k : Nat} (M : LinMap n m) (L : LinMap n k) : Prop :=
   RowspaceContained M L
-
-theorem linearNetwork_realizable_iff (F : FieldDuality)
-    {n m k : Nat} (M : LinMap n m) (L : LinMap n k) :
-    LinearLocalRealizable M L ↔ KernelContained M L :=
-  (F.kernel_rowspace M L).symm
 
 theorem linearNetwork_realizable_imp_kernelContained {n m k : Nat}
     (M : LinMap n m) (L : LinMap n k)

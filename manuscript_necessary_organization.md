@@ -482,8 +482,7 @@ exactly `q+1` pairwise-orthogonal partitions, so linear coset/subspace messages
 attain the extremum for `d=2,4` (Desarguesian spread of 5 planes in `F_2^4`,
 product 1024); nonlinear one-factorization designs at `n=6,m=5` hit R4\* 243.
 **Honest limit:** the corrected pairwise family has no unbounded gap once
-`R4c` is included; no superlinear-in-single-gadget or connected high-girth gap
-is proved here, and the exact extremal least-product function (including
+`R4c` is included; no superlinear-in-single-gadget gap or connected high-girth separation is proved here, and the exact extremal least-product function (including
 Tarry's no-`OA(36,4,6,2)` and unequal-alphabet questions) remains open.
 
 *Proof.* The collision-bound argument above proves `2048` directly from
@@ -1066,20 +1065,27 @@ statements with declared caps; finite scans certify only Tier-2 facts.
   audited (`round20_baseline_audit`), operational semantics and the
   three-problem separation are in `round20_foundation`, the four-state graph
   program (`round20_graph`, `round20_graph_theory`) proves uniform binary cap
-  iff 3-colourability, the exact weighted ceiling-cost formula and the
-  collision-alpha bound `2|V|-3α(H)` with equality characterization, plus
-  high-girth local-vs-global scope and `t`-copy `GF(2^t)` projective-direction
-  encoding; `round20_composition`/`round20_csp_hierarchy` add partial-domain
+  iff 3-colourability, the weighted collision-alpha lower bound
+  `C_w(H) >= 2W-3α_w(H)` with its equality scope, the sharp unweighted
+  collision-budget profile relaxation `R20GT-06` (general weighted
+  minimization remains open and the weighted collision-budget converse is
+  refuted by `C4`), exact complete/bipartite/cycle values, conditional
+  citation-dependent high-girth local-vs-global scope (no constructive family
+  is built), and `t`-copy `GF(2^t)` projective-direction encoding; `round20_composition`/`round20_csp_hierarchy` add partial-domain
   continuations, join-tree/RIP gluing, hierarchy inclusions, holonomy and
   contextual composition/fusion gaps; `round20_ca_repair`/`round20_ca_nonlinear`
   repair and extend CA statements; `round20_algebra_ca_control` synthesizes
   algebra/CA/control; `round20_solver`/`round20_solver_audit` give two
-  independent exact solvers; `round20_prior_art` records 32 sources, 14 fetched
-  files, 8 novelty verdicts and 6 uncertainty items. The Mathlib-free
-  `NecessaryOrganization` Lean library (12 modules + umbrella, 123 public
-  declarations, theorem map, checker) builds in 93 default Lake jobs and 29
-  target jobs, with 123 theorem probes within the allowed axiom footprint and
-  explicit open statuses. These are exact finite-model and analytic results,
+  independent exact solvers; `round20_prior_art` records 38 sources, 19 fetched
+  files, 12 topics, 8 novelty verdicts and 7 uncertainty items (including
+  verified high-girth source records with explicit scanned/metadata caveats).
+  The Mathlib-free `NecessaryOrganization` Lean library (12 modules + umbrella,
+  123 public declarations/probes, theorem map, checker) builds in 93 default
+  Lake jobs and 29 target jobs, with 123 theorem probes within the allowed
+  axiom footprint and explicit open statuses; NO-10/NO-11 are explicitly
+  partial/open with no `FieldDuality` hypothesis or definitional `wordLength`
+  coverage, retaining concrete finite cyclic-ring checks and dimension-one
+  GF(2) duality. These are exact finite-model and analytic results,
   not a completed universal theory or priority claim; all open problems from
   Rounds 1–20 remain explicit.
 
@@ -1100,13 +1106,20 @@ independent baseline audit and historical ledger are in
 `experiments/round19_gap/historical_ledger.md`.  Round-18 Proposition 6.1 and
 Theorem 6.2 are repaired in `round20_ca_repair` and
 `manuscript_cellular_spacetime.md`.  The four-state graph program proves
-`binary cap iff 3-colorable`, the exact weighted ceiling-cost minimization
-characterization and the collision-alpha bound `2|V|-3α(H)` with its equality
-condition; the high-girth family separates cardinality/edge-decoupled local
-bounds while remaining within the declared scope (not global alpha-aware
-hierarchies).  The composition, CSP/gluing, CA-nonlinear, algebra/CA/control,
-solver, prior-art and Lean lanes supply the remaining Round-20 extensions; the
-formal library `NecessaryOrganization` has 12 modules plus umbrella, 123
-public declarations checked with allowed axioms and an acyclic import graph.
-All open problems and bounded caps remain explicit; this extension is not a
-completed universal characterization.
+`binary cap iff 3-colorable`, the weighted collision-alpha lower bound
+`C_w(H) >= 2W-3α_w(H)` with its equality scope, the sharp unweighted
+collision-budget profile relaxation `R20GT-06`, and exact unweighted
+complete/bipartite/cycle values; general weighted minimization is not claimed
+(the weighted collision-budget converse is refuted by `C4` and exact weighted
+optimization remains open). The conditional high-girth argument separates
+cardinality/edge-decoupled local bounds assuming external existence theorems
+cross-checked in the verified source ledger (no constructive family is built;
+the LPS original scan lacks a text layer and Hoffman is secondary-corroborated),
+within the declared scope and not against global alpha-aware hierarchies.  The
+composition, CSP/gluing, CA-nonlinear, algebra/CA/control, solver, prior-art
+and Lean lanes supply the remaining Round-20 extensions; the formal library
+`NecessaryOrganization` has 12 modules plus umbrella, 123 public
+declarations/probes checked with allowed axioms and an acyclic import graph,
+with NO-10/NO-11 explicitly partial/open (no tautological `FieldDuality` or
+definitional `wordLength` coverage). All open problems and bounded caps remain
+explicit; this extension is not a completed universal characterization.

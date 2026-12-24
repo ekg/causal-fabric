@@ -224,7 +224,8 @@ Consequences and endpoint corrections:
   **`D1(Q_n)=d_n-1`**, not `-1` with `min(s,n-s)`:
   applying the pre-canonical formula with `j=-1` is invalid;
 * inverse pair gap: for `P_n^j` versus `P_n^{-j}=P_n^{d_n-j}`,
-  `D1(P_n^{-j})-D1(P_n^j)=d_n-2j`;
+  `D1(P_n^{-j})-D1(P_n^j)=((-j) mod d_n)-j`, which is `0` at `j=0` and
+  `d_n-2j` for `0<j<d_n`;
 * exact diameter: `D1_max = (d_n-1)+floor(n/2)`.
 
 **Proof.**  `G_n` is abelian (the ring is commutative), and any word reduces to

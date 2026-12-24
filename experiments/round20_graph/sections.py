@@ -45,9 +45,11 @@ CAPS = {
 STARTUP_PROVENANCE = {
     "method": (
         "This worker subagent has no live web-search tool. No search response ids are fabricated. "
-        "Background references below are recorded from standard mathematical knowledge; every "
-        "quantitative bound used for a lane claim is either proved from scratch in notes.md or "
-        "explicitly labelled as cited background with a caveat."
+        "Background references below were recorded from standard mathematical knowledge and are "
+        "now cross-referenced in the coordinator's Round-20 prior-art verified source ledger "
+        "(LPS1988 scanned PDF, STIER_LPS_NOTES, HOFFMAN1970 metadata corroborated by SPIELMAN_SAGT2025, "
+        "FRIEDMAN2008 and ERDOS1959 fetched/hashed); every quantitative bound used for a lane claim "
+        "is either proved from scratch in notes.md or explicitly labelled as cited background with a caveat."
     ),
     "searches": [],
     "sources": [
@@ -64,9 +66,10 @@ STARTUP_PROVENANCE = {
                 "vertices; for p = 1 mod 4 the graphs are non-bipartite."
             ),
             "caveat": (
-                "Bibliographic data and exact girth constant are from background knowledge and "
-                "were not re-fetched; only the qualitative consequences (fixed p family with "
-                "girth -> infinity as n -> infinity; d = p+1 can be taken large) are used."
+                "Worker had no web-search tool; coordinator cross-check in round20_prior_art records "
+                "the fetched scanned author PDF (no text layer), byte/SHA-256, and secondary Stier notes. "
+                "Exact girth constant is not re-derived; only qualitative consequences and the "
+                "source-ledger caveats are used, and the separation remains conditional."
             ),
         },
         {
@@ -80,8 +83,8 @@ STARTUP_PROVENANCE = {
                 "alpha(G) <= n * (-lambda_min) / (d - lambda_min)."
             ),
             "caveat": (
-                "Cited standard eigenvalue ratio bound; the elementary deduction "
-                "alpha/n <= 2*sqrt(d-1)/d used with LPS1988 is recorded in notes.md."
+                "Original 1970 chapter was metadata-only in the verified prior-art ledger; the inequality "
+                "is corroborated by fetched SPIELMAN_SAGT2025 Theorem 19.3.1. Elementary deduction in notes.md."
             ),
         },
         {
@@ -96,8 +99,8 @@ STARTUP_PROVENANCE = {
                 "as n -> infinity."
             ),
             "caveat": (
-                "Cited background; used only as a secondary existence route. The growing-d "
-                "independence-ratio consequence is not re-proved here."
+                "Cross-checked in round20_prior_art: author-manuscript PDF fetched/hashed and abstract quoted; "
+                "used only as background secondary route; growing-d independence ratio not re-proved."
             ),
         },
         {
@@ -111,8 +114,8 @@ STARTUP_PROVENANCE = {
                 "large chromatic number."
             ),
             "caveat": (
-                "Cited background for existence of high-girth high-chromatic graph families; "
-                "not re-proved in this lane."
+                "Cross-checked in round20_prior_art: Renyi scanned PDF fetched/hashed, opening quoted; "
+                "background only, not re-proved in this lane."
             ),
         },
         {

@@ -69,19 +69,26 @@ enforced by the test and tool checker).  Proof-assignment map:
   `2|V|-3 alpha` candidate recorded only as `.open` audit status.
 - NO-09 `Gluing`: disjoint sum network gluing, componentwise realization
   equivalence, exact product cost multiplication, list direct-sum cost law.
-- NO-10 `Linear`: GF(2) `LinMap` with explicit linearity laws, factorization
-  implies kernel containment, `factorization_iff`, `factorizationRankLE`,
-  kernel/rowspace duality under an explicit `FieldDuality` hypothesis, a
-  proved unconditional dimension-one GF(2) duality certificate, and the
-  declared finite Ingleton profile arithmetic `2500 < 2592`.
-- NO-11 `Rule150` + `Layout`: concrete GF(2) cyclic masks, residue-support
-  inverse mask `Q_n`, support/radius/span definitions, abstract canonical-form
-  word metric `D_1(S^s P^j)=j+min(s,n-s)` with maximum
-  `d-1+floor(n/2)`, repaired endpoint duality formula
-  `tauGap = 0` at `j=0` and `d-2j` for `0<j<d` (equal to `((-j) mod d)-j`
-  piecewise), no-wrap zero-defect case, monomial layout radius
-  `R_circ(S^a)=gcd(a,n)` core, monomial defect bound, sharpness for `4|n`,
-  and the explicit `n=8` endpoint certificate.
+- NO-10 `Linear` (partial; general duality explicitly open): GF(2) `LinMap`
+  with linearity laws, factorization implies kernel containment,
+  factorization-rank identity, a genuine dimension-one GF(2) kernel/rowspace
+  duality proof, and the declared finite Ingleton profile arithmetic
+  `2500 < 2592`. General finite-dimensional kernel/rowspace duality is the
+  explicit open proposition `linearDualityStatement` with status
+  `linearDualityStatus = .open`; no `FieldDuality` hypothesis and no
+  conclusion-restating theorem is used.
+- NO-11 `Rule150` + `Layout` (partial; all-`n` Rule-150 explicitly open):
+  concrete GF(2) cyclic masks with actual convolution multiplication and powers,
+  the closed-form inverse-support candidate `closedFormQ`, genuine finite
+  inverse checks for `n=5` and `n=7`, support/radius/span definitions,
+  monomial layout radius `R_circ(S^a)=gcd(a,n)` core, monomial defect bound,
+  sharpness for `4|n`, and the explicit `n=8` endpoint certificate. All-`n`
+  unit criterion and direct-product intersection are explicit open statements
+  (`UnitCriterionStatement`, `TrivialIntersectionStatement` with open status
+  markers); the actual ring word metric, canonical-form theorem and general
+  composition-defect formula are not formalized and remain open. No
+  definitional `wordLength_formula` or assumed `CanonicalForm` is counted as
+  proved coverage.
 - NO-12 `Certificate`: executable Bool/Nat checkers with soundness theorems
   for partition families, network costs, graph coloring, G* witness, local
   bound ordering, GF(2)/Ingleton arithmetic, Rule-150 n=8 endpoint, and
@@ -89,13 +96,16 @@ enforced by the test and tool checker).  Proof-assignment map:
 
 ## Explicitly open or limited statements (not proved / not assumed)
 
-1. **Rule-150 exact composition defect formula** (`compDefectFormulaStatement`)
-   — `.open`; only `comp_defect_zero_of_no_wrap` for no circular/period wrap is
-   proved.  The generator-library caveat is explicit: the radius-one library is
-   `{S, S^{-1}, P_n}`; `Q_n = P_n^{-1}` is **not** a radius-one generator.
-   The `j=0` endpoint is handled separately, and `d_n=1`/`d_n=2` degeneracies
-   are documented in the manuscript repair notes rather than encoded as a
-   concrete polynomial-order recurrence.
+1. **Rule-150 all-`n` statements and exact composition-defect formula**
+   — `unitCriterionStatus`, `trivialIntersectionStatus`, and
+   `compDefectFormulaStatus` are all `.open`. Concrete ring definitions and
+   finite `n=5,7` inverse checks are proved; general all-`n` unit-admissibility,
+   direct-product intersection, word metric and composition-defect formulas are
+   not formalized in Lean. The generator-library caveat is explicit: the
+   radius-one library is `{S, S^{-1}, P_n}`; `Q_n = P_n^{-1}` is **not** a
+   radius-one generator. The `j=0` endpoint correction and `d_n=1`/`d_n=2`
+   degeneracies are documented in the manuscript repair notes rather than
+   encoded as a concrete polynomial-order recurrence.
 2. **Abstract tree and diamond exactness** (`tree_diamond_exactnessStatus`)
    — `.open`; only chain exactness and abstract gap nonnegativity are proved.
 3. **General capacity-free partial extension in topological order**
@@ -113,14 +123,16 @@ enforced by the test and tool checker).  Proof-assignment map:
 6. **`2|V|-3 alpha` candidate** — recorded only as a named audit proposition
    with `.open` status and never used as a hypothesis; the exact collision
    bound is the proved replacement.
-7. **Linear arbitrary-field duality** — `kernelContainment_iff_rowspace` is
-   proved from the explicit `FieldDuality` hypothesis; only the dimension-one
-   GF(2) case is proved unconditionally.  The Ingleton profile values are a
-   declared certificate; the partition-to-expression derivation is in the
-   Python lane.
-8. **Concrete polynomial ring orders `d_n` and all-n Rule-150 order
-   recurrence** are not formalized; the Lean `CanonicalForm` is the abstract
-   direct-product normal form used for the repaired word-metric statements.
+7. **Linear finite-dimensional duality** — general kernel/rowspace duality is
+   the explicit open proposition `linearDualityStatement`; only the
+   factorization-to-kernel direction and the dimension-one GF(2) case are
+   proved unconditionally. No arbitrary-field duality structure or tautological
+   hypothesis is present. The Ingleton profile values are a declared
+   certificate; the partition-to-expression derivation is in the Python lane.
+8. **Concrete polynomial ring orders `d_n`, direct-product intersection, and
+   all-n Rule-150 word metric** are not formalized; finite `n=5,7` ring inverse
+   checks and the monomial layout core are proved, while the general statements
+   remain explicit open markers.
 
 ## Conventions kept distinct
 

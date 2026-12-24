@@ -27,7 +27,7 @@ python3 -m pytest -q tests/test_round20_prior_art.py
 * No web-search response IDs exist for this lane; instead each fetched PDF/HTML
   record has URL, HTTP status, byte count and SHA-256 in `data/results.json`.
 
-## 2. Source ledger coverage (32 records)
+## 2. Source ledger coverage (38 records)
 
 Required topics and representative anchors:
 
@@ -105,3 +105,16 @@ records (marked metadata/abstract-only; no unverified quantitative theorem
 imported); missing `web_search` tool; Tarry 1900 original not retrieved/no DOI;
 bounded-width CSP (fixed template) vs bounded treewidth are distinct and neither
 is claimed to characterize the growing `Pi(X)` partition-network CSP.
+
+
+## High-girth spectral source records (audit remediation)
+
+The Round-20 graph lane's conditional high-girth separation is now cross-referenced to this verified ledger:
+
+- `LPS1988`: original author-hosted Combinatorica PDF fetched and byte-hashed; scanned, no text layer, so no quote is fabricated; theorem summary cross-checked against `STIER_LPS_NOTES`.
+- `STIER_LPS_NOTES`: fetched secondary expository notes with exact Proposition 10 girth quote and byte hash.
+- `HOFFMAN1970`: metadata-only original chapter (not retrieved); inequality corroborated by fetched secondary textbook `SPIELMAN_SAGT2025` Theorem 19.3.1 with exact quote and proof.
+- `FRIEDMAN2008`: author manuscript PDF fetched and hashed, with exact abstract quote; Memoirs DOI/arXiv recorded.
+- `ERDOS1959`: scanned primary PDF fetched and hashed, with opening quote; used as background only.
+
+No constructive high-girth family is built by the graph lane; the separation remains conditional/qualified and is not claimed as independently verified scalable construction.

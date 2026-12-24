@@ -3,11 +3,13 @@ import NecessaryOrganization.Partition
 /-!
 # NecessaryOrganization.Rule150
 
-Concrete GF(2) cyclic masks for Rule 150, residue-support inverse, layout
-radius/span definitions, and the abstract canonical-form word metric for the
-repaired Proposition 6.1 (canonical shift `s mod n`, generators
-`{S,S^{-1},P_n}` with `P_n^{-1}=Q_n` not radius-one, and the piecewise
-endpoint formula `((-j) mod d_n)-j`).
+Concrete GF(2) cyclic masks for Rule 150: ring multiplication and powers,
+the residue-support inverse candidate `Q_n`, layout radius/span definitions,
+and genuine finite inverse checks for `n = 5` and `n = 7`.  General all-`n`
+unit-admissibility, the direct-product intersection statement, and the
+word-metric/endpoint theorem over the actual ring are recorded as explicit
+open propositions/status markers rather than proved from an abstract
+normal-form assumption.
 -/
 
 namespace NecessaryOrganization
@@ -34,11 +36,61 @@ def P (n : Nat) [NeZero n] : R n :=
   fun i => xorB (xorB (unitMask n i) (shiftRight (unitMask n) i))
     (shiftLeft (unitMask n) i)
 
-/-- Residue-support inverse mask `Q_n` for `3 ∤ n`: support residues `0` and
-`n mod 3`. -/
-def inverseResidueMask (n : Nat) : R n := fun e =>
-  let r := n % 3
-  decide (e.val % 3 = 0 ∨ (r ≠ 0 ∧ e.val % 3 = r))
+/-- Convolution multiplication in `GF(2)[S]/(S^n + 1)`. -/
+def ringMul {n : Nat} [NeZero n] (a b : R n) : R n :=
+  fun i => (List.finRange n).foldl
+    (fun acc j =>
+      xorB acc (if a j then
+        b ⟨(i.val + n - j.val) % n, Nat.mod_lt _ (Nat.pos_of_neZero n)⟩
+      else false))
+    false
+
+/-- Powers in the cyclic ring, with `a^0 = 1`. -/
+def ringPow {n : Nat} [NeZero n] (a : R n) : Nat → R n
+  | 0 => unitMask n
+  | k + 1 => ringMul (ringPow a k) a
+
+/-- Boolean equality of two masks over all cells. -/
+def maskEqual {n : Nat} (a b : R n) : Bool :=
+  List.all (List.finRange n) (fun i => decide (a i = b i))
+
+theorem maskEqual_sound {n : Nat} {a b : R n} (h : maskEqual a b = true) :
+    a = b := by
+  funext i
+  have hi := List.all_eq_true.mp h i (List.mem_finRange i)
+  simpa using hi
+
+/-- Closed-form inverse-support candidate
+`Q_n = sum_{i=-floor((n-1)/3)}^{floor((n-1)/3)} a^{3i}` as a mask,
+evaluated by a finite range fold. -/
+def closedFormQ (n : Nat) : R n := fun e =>
+  decide (e.val = 0) ||
+    (List.range (((n - 1) / 3) + 1)).foldl
+      (fun acc i =>
+        if i = 0 then acc
+        else acc ||
+          (decide (e.val = (3 * i) % n) ||
+            decide (e.val = n - (3 * i) % n)))
+      false
+
+/-- A mask is a unit in the cyclic ring if it has a multiplicative inverse. -/
+def IsUnitMask {n : Nat} [NeZero n] (p : R n) : Prop :=
+  ∃ q : R n, ringMul p q = unitMask n
+
+/-- Genuine finite inverse checks over the actual ring definitions. -/
+theorem p5_closedFormQ_mul :
+    ringMul (P 5) (closedFormQ 5) = unitMask 5 :=
+  maskEqual_sound (by decide)
+
+theorem p7_closedFormQ_mul :
+    ringMul (P 7) (closedFormQ 7) = unitMask 7 :=
+  maskEqual_sound (by decide)
+
+theorem p5_isUnit : IsUnitMask (P 5) :=
+  ⟨closedFormQ 5, p5_closedFormQ_mul⟩
+
+theorem p7_isUnit : IsUnitMask (P 7) :=
+  ⟨closedFormQ 7, p7_closedFormQ_mul⟩
 
 /-- Support of a mask as a list of cell indices. -/
 def supportList {n : Nat} (p : R n) : List Nat :=
@@ -90,7 +142,7 @@ def R_tw (n : Nat) (p : R n) : Nat :=
     List.map (fun t => rhoSupport n (shiftSupport n t (decimateSupport n m (supportList p))))
       (List.range n)) (units n))
 
-/-- Abstract monomial layout radius core: identity has radius `0`; a nonzero
+/-- Monomial layout radius core: identity has radius `0`; a nonzero
 shift `S^a` has circular radius `gcd(a,n)`. -/
 def monomialRadius (n a : Nat) : Nat :=
   if a % n = 0 then 0 else Nat.gcd (a % n) n
@@ -104,142 +156,40 @@ theorem monomialRadius_S (n : Nat) (hn : 1 < n) : monomialRadius n 1 = 1 := by
   rw [hmod]
   simp
 
-/-! ## Abstract canonical form group and word metric -/
+/-! ## Explicit open all-`n` statements over the actual ring -/
 
-/-- Canonical direct-product normal form `S^s P^j` with `s < n`, `j < d`. -/
-structure CanonicalForm (n d : Nat) where
-  s : Fin n
-  j : Fin d
+/-- Actual all-`n` unit criterion for Rule 150:
+`P_n` is a unit in `GF(2)[S]/(S^n+1)` iff `3` does not divide `n`. -/
+def UnitCriterionStatement : Prop :=
+  ∀ (n : Nat) [NeZero n], IsUnitMask (P n) ↔ ¬ (3 ∣ n)
 
-def CanonicalForm.add {n d : Nat} [NeZero n] [NeZero d]
-    (a b : CanonicalForm n d) : CanonicalForm n d :=
-  ⟨⟨(a.s.val + b.s.val) % n, Nat.mod_lt _ (Nat.pos_of_neZero n)⟩,
-   ⟨(a.j.val + b.j.val) % d, Nat.mod_lt _ (Nat.pos_of_neZero d)⟩⟩
+/-- Powers of the shift generator `S` and of `P_n` in the actual ring. -/
+def ShiftPower (n : Nat) [NeZero n] (s : Nat) : R n :=
+  ringPow (shiftRight (unitMask n)) s
 
-/-- Radius-one word metric `D_1(S^s P^j) = j + |s|_n`. -/
-def wordLength (n d : Nat) (p : CanonicalForm n d) : Nat :=
-  p.j.val + min p.s.val (n - p.s.val)
+def PPower (n : Nat) [NeZero n] (j : Nat) : R n :=
+  ringPow (P n) j
 
-theorem wordLength_formula (n d : Nat) (p : CanonicalForm n d) :
-    wordLength n d p = p.j.val + min p.s.val (n - p.s.val) := rfl
-
-def maxWordLength (n d : Nat) : Nat := (d - 1) + n / 2
-
-theorem wordLength_le_max [NeZero n] [NeZero d] (p : CanonicalForm n d) :
-    wordLength n d p ≤ maxWordLength n d := by
-  unfold wordLength maxWordLength
-  have hj : p.j.val ≤ d - 1 := by
-    have := p.j.isLt
-    have hd := Nat.pos_of_neZero d
-    omega
-  have hs : min p.s.val (n - p.s.val) ≤ n / 2 := by
-    by_cases h : p.s.val ≤ n - p.s.val
-    · rw [Nat.min_eq_left h]
-      omega
-    · have hle : n - p.s.val ≤ p.s.val := by omega
-      rw [Nat.min_eq_right hle]
-      omega
-  omega
-
-theorem max_word_length [NeZero n] [NeZero d] :
-    wordLength n d
-      ⟨⟨n / 2, by have := Nat.pos_of_neZero n; omega⟩,
-       ⟨d - 1, by have := Nat.pos_of_neZero d; omega⟩⟩ =
-      maxWordLength n d := by
-  unfold wordLength maxWordLength
-  have hmin : min (n / 2) (n - n / 2) = n / 2 := by
-    apply Nat.min_eq_left
-    have := Nat.pos_of_neZero n
-    omega
-  rw [hmin]
-
-/-- Exponent negation in `Z_d` (piecewise form of `(-j) mod d`). -/
-def negMod (d j : Nat) : Nat := if j = 0 then 0 else d - j
-
-/-- Duality involution `tau(S^s P^j) = S^s P^{-j}`. -/
-def tau {n d : Nat} [NeZero d] (p : CanonicalForm n d) : CanonicalForm n d :=
-  ⟨p.s, ⟨negMod d p.j.val, by
-    unfold negMod
-    by_cases hj : p.j.val = 0
-    · simp [hj]
-      exact Nat.pos_of_neZero d
-    · simp [hj]
-      have hd := Nat.pos_of_neZero d
-      have := p.j.isLt
-      omega⟩⟩
-
-def tauGap (n d : Nat) [NeZero d] (p : CanonicalForm n d) : Int :=
-  (wordLength n d (tau p) : Int) - (wordLength n d p : Int)
-
-/-- Repaired Proposition 6.1 endpoint formula: zero at `j=0`, and
-`d - 2j` for `0 < j < d` (the same as `((-j) mod d) - j`). -/
-theorem tau_gap_endpoints (n d : Nat) [NeZero d] (p : CanonicalForm n d) :
-    (p.j.val = 0 → tauGap n d p = 0) ∧
-    (0 < p.j.val → tauGap n d p = (d : Int) - 2 * (p.j.val : Int)) := by
-  constructor
-  · intro h0
-    unfold tauGap tau wordLength
-    simp [negMod, h0]
-  · intro hpos
-    have hjlt := p.j.isLt
-    have hd := Nat.pos_of_neZero d
-    have hne : p.j.val ≠ 0 := by omega
-    have hle : p.j.val ≤ d := Nat.le_of_lt hjlt
-    unfold tauGap tau wordLength
-    simp only [negMod, hne, ↓reduceIte]
-    let m := min p.s.val (n - p.s.val)
-    change (((d - p.j.val) + m : Nat) : Int) - (((p.j.val) + m : Nat) : Int) =
-      (d : Int) - 2 * (p.j.val : Int)
-    rw [Int.natCast_add, Int.natCast_add, Int.ofNat_sub hle]
-    omega
-
-def compDefect (n d : Nat) [NeZero n] [NeZero d]
-    (p q : CanonicalForm n d) : Nat :=
-  wordLength n d p + wordLength n d q -
-    wordLength n d (CanonicalForm.add p q)
-
-theorem comp_defect_zero_of_no_wrap {n d : Nat} [NeZero n] [NeZero d]
-    {p q : CanonicalForm n d}
-    (hs : p.s.val + q.s.val ≤ n / 2) (hj : p.j.val + q.j.val < d) :
-    compDefect n d p q = 0 := by
-  have hstn : p.s.val + q.s.val < n := by omega
-  have hs' : (CanonicalForm.add p q).s.val = p.s.val + q.s.val := by
-    unfold CanonicalForm.add
-    exact Nat.mod_eq_of_lt hstn
-  have hj' : (CanonicalForm.add p q).j.val = p.j.val + q.j.val := by
-    unfold CanonicalForm.add
-    exact Nat.mod_eq_of_lt hj
-  have hmin1 : min p.s.val (n - p.s.val) = p.s.val := by
-    apply Nat.min_eq_left
-    omega
-  have hmin2 : min q.s.val (n - q.s.val) = q.s.val := by
-    apply Nat.min_eq_left
-    omega
-  have hmin3 : min (p.s.val + q.s.val) (n - (p.s.val + q.s.val)) =
-      p.s.val + q.s.val := by
-    apply Nat.min_eq_left
-    omega
-  unfold compDefect wordLength
-  rw [hs', hj', hmin1, hmin2, hmin3]
-  omega
-
-/-- Exact composition-defect formula (declared for the repaired Theorem 6.2
-statement; the fully general arithmetic derivation is recorded as open in
-`notes.md` rather than silently assumed). -/
-def compDefectFormulaStatement : Prop :=
-  ∀ (n d : Nat) [NeZero n] [NeZero d] (p q : CanonicalForm n d),
-    compDefect n d p q =
-      d * ((p.j.val + q.j.val) / d) +
-        (min p.s.val (n - p.s.val) + min q.s.val (n - q.s.val) -
-          min ((p.s.val + q.s.val) % n) (n - ((p.s.val + q.s.val) % n)))
+/-- Actual direct-product intersection statement `<S> ∩ <P_n> = {1}` for
+`3 ∤ n`, stated over ring powers. -/
+def TrivialIntersectionStatement : Prop :=
+  ∀ (n : Nat) [NeZero n], ¬ (3 ∣ n) → ∀ p : R n,
+    (∃ s : Nat, p = ShiftPower n s) →
+    (∃ j : Nat, p = PPower n j) →
+    p = unitMask n
 
 inductive TheoremStatus where
   | proved
   | open
   deriving DecidableEq
 
-def compDefectFormulaStatus : TheoremStatus := .open
+def unitCriterionStatus : TheoremStatus := .open
+theorem unitCriterionStatus_eq : unitCriterionStatus = .open := rfl
 
+def trivialIntersectionStatus : TheoremStatus := .open
+theorem trivialIntersectionStatus_eq : trivialIntersectionStatus = .open := rfl
+
+def compDefectFormulaStatus : TheoremStatus := .open
 theorem compDefectFormulaStatus_eq : compDefectFormulaStatus = .open := rfl
 
 end Rule150

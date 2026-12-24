@@ -1,0 +1,48 @@
+{
+  "check_count": 11,
+  "claim_count": 12,
+  "command": "python3 -m experiments.round18_coherent_rank_methods.run_all",
+  "evidence_type": "exact symbolic theorem CRM-1 (exponent-2 monomial box bound r <= floor((N+2)/3)) and theorem CRM-2 (one-sided character-rowspace obstruction r <= (N+1)/2 for T_trivial); exact finite contractions for n=1,2 boxes and N=8 rational certificate; exact tensor-square support check and lower-bound DP; exact single-cut Sylvester, slice-rank, geometric-rank and Koszul-scope caps; exact target and witness-necessary-condition tables; primary sources with response ids and quote hashes",
+  "lane": "round18_coherent_rank_methods",
+  "notes": "New sharp monomial-box bound r <= floor((N+2)/3) (exact maxima 2 at N=4, 6 at N=16; resolves n=9 monomial target). New one-sided character-rowspace obstruction r <= (N+1)/2 for T_trivial. Single-cut Sylvester cap r_max(N); general flattening/slice/partition/geometric caps exceed open targets n=4 trivial (163) and n=6 Pauli (2076); Koszul/Young flattenings are border-rank lower-bound methods. CALG-1 multiset of size 2079 remains feasible at r=64. Q(T_trivial^2) in [6,11] target 13 obstructed; Q(T_trivial^3) in [16,45] target 46 obstructed.",
+  "notes_file": "notes.md",
+  "owner": "round18-coherent-rank-methods",
+  "parameters": {
+    "caps": {
+      "brute_force_backtracking_optimization": "not used",
+      "character_certificate_N": 8,
+      "crossing_flattening_rank_matrix_dim_n1": 16,
+      "dense_N2_flattening_rank_for_n_ge_2": "not used (structural bijection proof)",
+      "dense_box_contractions_m_max": 4,
+      "dense_box_r_max": 6,
+      "fraction_matrix_dim_max": 16,
+      "method_cap_tables_n_max": 8,
+      "mixing_lemma_pairs_checked": 2304,
+      "mixing_lemma_r": 2,
+      "note": "bounded exact computations certify finite facts only",
+      "target_and_monomial_tables_n_max": 24,
+      "tensor_square_support_m": 6,
+      "unbounded_search": "not used"
+    },
+    "exact_arithmetic": "Python int and fractions.Fraction; F_2 bit labels for the group labels and Walsh characters; no floats, no RNG, no clock, no sibling imports",
+    "field": "Q for all finite certificates; C for cited asymptotic/geometric theorems and character arguments",
+    "no_floating_point": true,
+    "no_randomness": true,
+    "no_sibling_imports": true
+  },
+  "prefix": "R18CRM-",
+  "results_bytes": 101989,
+  "results_file": "data/results.json",
+  "results_sha256": "86a9078358d8ef819633ed66b8780eda5824a08012cedae6cb954ddc4be18ffc",
+  "round": 18,
+  "source_sha256": {
+    "experiments/round18_coherent_rank_methods/__init__.py": "9aa825e09e776081866abc59ea32d664b6793eee89d3c8b6da4e0cb6ebd8c98e",
+    "experiments/round18_coherent_rank_methods/claims.tsv": "a32924b35994f101e9e60cb78f39a260cb0b4a5537bdacd6e252c956cc27f5d6",
+    "experiments/round18_coherent_rank_methods/core.py": "62b76ea55f972ce51e012f6bb93f4bb244e80cff92d3a3f1518e01b332dbb399",
+    "experiments/round18_coherent_rank_methods/notes.md": "bd7b3444c3832152171f44dcda2ef3fe1f5654b280d4e22564f88271f630027d",
+    "experiments/round18_coherent_rank_methods/run_all.py": "d38dcb706c67fdb424ea005faaba249d6e2360a04e5305d007bee50417e165db",
+    "experiments/round18_coherent_rank_methods/sections.py": "c32aea239852aef109fdb65fad28ea6b4f89b6cf2cd2331e49b768891d0978b7",
+    "tests/test_round18_coherent_rank_methods.py": "2d1b431e168b7b1e0fb49c9d16b00dd61eff896b87879b00656bf2ec41d674d0"
+  },
+  "test_command": "python3 -m pytest -q tests/test_round18_coherent_rank_methods.py"
+}

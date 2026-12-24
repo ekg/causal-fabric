@@ -362,7 +362,14 @@ manuscript (`manuscript_round18.md`) and the claim ledger.
   all-width suffix-profile theorem, symmetric path-count and Fibonacci
   attainment law `2F_{W+3}`, threshold formula
   `C(W,theta-2)+C(W,theta-1)+C(W,theta)`, and class-A `q_min=W+1` with
-  strict submultiplicativity. All finite caps and open frontiers preserved.
+  strict submultiplicativity. `round18_ca_higherdim` proves the all-`d`
+  dependency-cone bridge `V_cone=prod_i(2Sigma_i+1)`, exact fixed-layout
+  layered minimum `Omega_min=N(2sum rho_i+k)` for product masks, strict
+  box-versus-axis communication inequality, tensor-product transfer algebra
+  and automorphism equivariance, dimension-independent matched labeled
+  spectra via `C_P^perp=C_{(P^T)^{-1}}` (65,534 cuts at N=8; sampled N=20/80),
+  `Vol_aut>=|supp|`, `Theta(N)` vs `Theta(N^{1/d})` separation, and
+  Frobenius Aut no-go. All finite caps and open frontiers preserved.
 
 ## 6. Final open frontiers
 

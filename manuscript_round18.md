@@ -1846,6 +1846,42 @@ submultiplicativity (`3,4->8<12`); a partial-subcube `psi` counterexample
 (`W=4`, values `16,9,6,5`) and obstruction register O1–O8 are recorded.
 Costs are rule-intrinsic, finite caps only, and never identified with `B(T)`.
 
+### 6.13 Higher-dimensional cellular boxes, axis factorization and matched spectra (`round18_ca_higherdim`)
+
+On the `d`-dimensional torus `Z_{n_1} x ... x Z_{n_d}` (`N=prod n_i`), the
+exact dependency-cone bridge gives, after layers `u_1,...,u_s`, the Minkowski
+box `B(sum_i u_i)` and `V_cone=prod_i(2 Sigma_i+1)`, with
+`Sigma_i(C)>=rho_i(p_M)` for every presentation/layout. The refined inequality
+`prod_i(2u_i+1)>=2 sum_i u_i+c(u)>=1+2 sum_i u_i` yields the exact fixed-layout
+layered minimum `Omega_min(product mask)=N(2 sum_i rho_i+k)` where
+`k=#{i: rho_i>=1}`, attained by `k` coordinate-axis layers; it reduces to
+`N(2rho_r+2rho_c+2)` at `d=2`. One `d`-box layer costs
+`N prod_i(2rho_i+1)`, strictly worse than `d` axis layers
+`N(2 sum_i rho_i+d)` since `prod_i(2rho_i+1)>2 sum_i rho_i+d` for
+`rho_i>=1,d>=2` (e.g. `(7,7,7): 9261>3087`). The transfer algebra is a tensor
+product of 1D rings with coarsening and dilation homomorphisms, local-ring
+odd-weight unit criterion on 2-power tori, CRT cyclic degeneration for
+pairwise-coprime sides, and exact `Aut` equivariance (`|Aut|=(168,192,48)`
+for `(2,2,2),(2,2,4),(2,3,3)`). For every invertible symmetric `N x N` GF(2)
+matrix `P`, self-contained code duality `C_P^perp=C_{(P^T)^{-1}}` and
+`lambda_C(A)=r_C(A)+r_C(A^c)-N` prove `B(T_P)=B(T_{P^{-1}})` in all
+dimensions, with exhaustive `65,534`-cut certificates at `N=8`, sampled
+matches at `N=20` (`820` cuts, symmetric non-involutive `13<->19` on
+`(2,2,5)`) and `N=80` (`160` cuts); all units on `Z_2^3` are involutions,
+so the first non-trivial 3-torus is `(2,2,5)`. Intrinsic volume obeys
+`Vol_aut(p)>=|supp p|` with tight product masks and `228` layout
+non-decomposable rows. Extensive separation is `Theta(N)` in `V_cone` but only
+`Theta(N^{1/d})` in `Omega_min` (honest negative: no `Theta(N)` communication
+volume claim); uncapped depth, spacetime volume and peak memory tie.
+Repeated powers obey `(prod_i q_i)^k=prod_i q_i^k` with matched spectra at
+every power, and Frobenius powers are `Aut`-images for odd sides (all-`d`
+no-go for intrinsic amplification). Caps and open register `K1-K10/Q1-Q7`
+(intrinsic all-`S_N` minima, non-product `Omega_min`, nonlinear matched pairs,
+partitioned/reversible `d`-dimensional CA, radius law outside linear regime,
+classification of tori with symmetric non-involutive units, capped Q-side
+attainment) are preserved; no geometric-price, nonlinear, matrix-multiplication
+or static-to-causal claim is made.
+
 ---
 
 ## 7. Heterodox critique, audits, and scope
@@ -2097,7 +2133,7 @@ used. No priority or completed-theory claim is made.*
   `round18_ca_nonlinear`, `round18_ca_bridge`, `round18_ca_general`,
   `round18_ca_analytic`, `round18_ca_intrinsic2`, `round18_ca_process2`,
   `round18_ca_memory3`, `round18_ca_nonlinear3`, `round18_ca_2d`,
-  `round18_ca_multirule`, `round18_ca_composition4`, `round18_ca_nonlinear4`: Rule-150 and general
+  `round18_ca_multirule`, `round18_ca_composition4`, `round18_ca_nonlinear4`, `round18_ca_higherdim`: Rule-150 and general
   cyclic costs, nonlinear/transducer memory, layout invariants, 2D cone
   transfer and composition-defect laws.
 - **Independent audits:** `round18_q2_audit`, `round18_mm_audit`,

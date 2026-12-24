@@ -3235,17 +3235,17 @@
         "axiom_audit": {
           "gl_invariance_symbolic": "K_p(T) is natural in each factor: invertible local maps act by isomorphisms on Lambda^p A tensor B* and Lambda^{p+1} A tensor C, so rank(K_p) is GL-invariant.  No monotonicity claim is made.",
           "normalized_phi_K": {
-            "additivity": "not certified; multiplicativity already refuted",
-            "exact_comparison": "3 != 4 (integers)",
+            "additivity": "not certified; multiplicativity not refuted at W3^2",
+            "exact_comparison": "4 = 4 (old 3 != 4 witness was a kron_tensor indexing bug)",
             "formula": "(1 + sqrt(1 + 4 K1))/2 (exact integer values on witnesses)",
-            "multiplicativity": false,
+            "multiplicativity": "not refuted / uncertified (corrected after kron_tensor bug fix)",
             "normalization_on_units": true,
             "unit_values": {
               "r=2": 2,
               "r=3": 3,
               "r=4": 4
             },
-            "witness": "W3: phi_K=2; W3 (x) W3 has K1=6, phi_K=3 != 2*2=4"
+            "witness": "W3: K1=2, phi_K=2; W3 (x) W3: K1=12, phi_K=4 = 2*2 (no failure)"
           },
           "raw_K1_additivity": {
             "Tx": 2,
@@ -3257,10 +3257,10 @@
           },
           "raw_K1_multiplicativity": {
             "W3": 2,
-            "W3_tensor_W3": 6,
+            "W3_tensor_W3": 12,
             "multiplicative": false,
             "product_of_values": 4,
-            "witness": "K1(W3 (x) W3)=6 != 4"
+            "witness": "K1(W3 (x) W3)=12 != 4"
           },
           "raw_K1_normalization": {
             "normalized": false,
@@ -3487,7 +3487,7 @@
             ]
           }
         },
-        "verdict": "Koszul flattening ranks are a representation-theoretic family whose K1 separates M2/Delta_4 (16 vs 12), T_sk/S_prime (9 vs 8) and grouped T_trivial/T_pauli (12 vs 16), but neither K1 nor its unit-normalised rescaling is a universal spectral point (exact normalization/additivity/multiplicativity failures)."
+        "verdict": "Koszul flattening ranks are a representation-theoretic family whose K1 separates M2/Delta_4 (16 vs 12), T_sk/S_prime (9 vs 8) and grouped T_trivial/T_pauli (12 vs 16), but neither K1 nor its unit-normalised rescaling is a universal spectral point (raw K1 fails normalization/additivity/multiplicativity; phi_K multiplicativity is not refuted at W3^2 after fixing kron_tensor)."
       }
     },
     "moment_rank_products_and_regularization": {
@@ -3523,7 +3523,7 @@
           },
           "k4_uniform_all_cuts_not_spectral": "uniform theta over all 7 bipartitions is non-laminar for k=4; the flat lower quantum value equals prod_b R_b^{1/7} but is not a universal spectral point (BCFLN Theorem 3.14, cited).",
           "monotone": true,
-          "multiplicative": false,
+          "multiplicative": true,
           "multiplicativity_witness": {
             "Tx_profile": [
               1,
@@ -3536,9 +3536,9 @@
               2
             ],
             "product_profile": [
-              1,
               2,
-              2
+              4,
+              4
             ]
           },
           "normalization": true

@@ -300,6 +300,10 @@ ID_PREFIX = {
     "experiments/round18_moment_spectral/claims.tsv": "R18MOM-",
     "experiments/round18_wave2_audit/claims.tsv": "R18W2AUD-",
     "experiments/round18_wave3_audit/claims.tsv": "R18W3AUD-",
+    "experiments/round18_coherent_frontier2/claims.tsv": "R18CF2-",
+    "experiments/round18_heterodox5/claims.tsv": "R18HET5-",
+    "experiments/round18_mm_frontier2/claims.tsv": "R18MMF2-",
+    "experiments/round18_spectral_moment3/claims.tsv": "R18SM3-",
     "experiments/round18_ca_process2/claims.tsv": "R18CP2-",
     "experiments/round18_ca_analytic/claims.tsv": "R18CAA-",
     "experiments/round18_algebraic_restriction/claims.tsv": "R18AR-",
@@ -612,6 +616,10 @@ LEDGERS = [
     "experiments/round18_moment_spectral/claims.tsv",
     "experiments/round18_wave2_audit/claims.tsv",
     "experiments/round18_wave3_audit/claims.tsv",
+    "experiments/round18_coherent_frontier2/claims.tsv",
+    "experiments/round18_heterodox5/claims.tsv",
+    "experiments/round18_mm_frontier2/claims.tsv",
+    "experiments/round18_spectral_moment3/claims.tsv",
     "experiments/round18_ca_process2/claims.tsv",
     "experiments/round18_ca_analytic/claims.tsv",
     "experiments/round18_algebraic_restriction/claims.tsv",
@@ -647,7 +655,7 @@ def canonical_status(raw: str) -> str:
         or low.startswith("researcher inference")
     ):
         return "conjectural"
-    if low == "open" or "conjectural" in low or "coverage-limited negative" in low:
+    if low == "open" or "conjectural" in low or "coverage-limited negative" in low or "open_obstructed" in low:
         return "conjectural"
     if low in ("qualified", "confirmed"):
         return "independently reproduced"

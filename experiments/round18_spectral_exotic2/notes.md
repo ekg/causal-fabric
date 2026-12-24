@@ -394,3 +394,9 @@ python3 -m pytest -q tests/test_round18_spectral_exotic2.py
   dependent; column-matroid enumeration is capped at 4 columns; bounded scans
   certify finite facts only and are never promoted to asymptotic theorems.
   No new spectral point and no matched-B spectral separation is claimed.
+
+---
+
+## Post-audit kron_tensor correction (coordinator, from round18_heterodox5)
+
+`core.kron_tensor` originally indexed `a*b` instead of mixed-radix `a*d2+b`.  With the corrected index, `K1(W3 tensor W3)=12` (not 6), `phi_K(W3 tensor W3)=(1+sqrt(1+48))/2=4=2*2`, and the old `phi_K=3!=4` multiplicative-failure witness is invalid.  Raw `K1` still fails normalization (`12!=4` on `<4>_3`), additivity (`K1(W3+Tx)=12!=4`) and multiplicativity (`12!=4` on `W3 tensor W3`).  `phi_K` normalization on units is true; its multiplicativity is not refuted/uncertified.  All other Koszul ranks and the no-spectral-point conclusions are unchanged.

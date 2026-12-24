@@ -560,6 +560,38 @@ The rectangular table resolves 61 of 64 formats with `1<=b,a,c<=4` exactly
 before; KMZ border/geometric-rank formulas give strict gaps
 `2<3,6<7,9<12,14<19`; no `omega>2` claim.
 
+### 4.6 Diagonal-incidence and monomial no-gos (`round18_coherent_frontier2`)
+
+**Theorem 4.4 (CF2-1 diagonal-sparsity no-go).** For `T_omega` on `G=F_2^m`
+of order `N`, let `w_c=(A_2 e_c)(x)(A_3 e_c)` and
+`t_c=#{i:(w_c)_{ii}!=0}`. Any restriction `<r>_4<=T_omega` satisfies
+
+```
+r <= max((N+1)/2, (1/2) sum_c t_c).
+```
+
+In particular if every output slice has at most one nonzero diagonal entry,
+then `r <= N/2` (for even `N`), tight at `N=8` (`r=4`, exact rational
+certificate) and `N=4` (`r=2`). For the open targets at `n=4,5,6` this forces
+`sum_c t_c >= 2r`, i.e. forced diagonal excess `2r-N = 70,140,56`, and some
+slice with `t_c >= 2`; it does not obstruct the targets alone.
+
+**Theorem 4.5 (CF2-2 monomial/coordinate-box bound).** Every coordinate-box /
+monomial restriction `<r>_4<=T_omega` satisfies `r(r-1)<=r(N-r)`, hence
+`r<=(N+1)/2` (`N/2` for even `N`). Exact box maxima are 2 at `N=4` and
+`N=8` (136,419 matchings checked at `m=3`). At `T(G_3)` (`N=8`) the exact
+coordinate-box maximum is 2 while the coherent value is `4=N/2`, exhibiting a
+coherent-over-monomial gap; combined with the Kleinberg bound
+`K(n)=6 C(2n,floor(2n/3))`, the bound `min(N/2,K(n))` obstructs targets
+`n=1..8` and `n=13..24` (exceptions only `n=9,12` in `1..24`). Every
+linear-in-`N` bound (`r_max`, `N/2`, `D-1`) has base 4, so none can prove
+`Q~=c<4`; the coherent endpoint remains in `[9/2^{4/3},4]`. `Q(M_5)` is
+re-certified in `[12,14]`; the 64-format rectangular table has 61 exact and
+only cyclic `(3,4,4)` open; squared bounds `M_9 in [36,45]`,
+`M_16 in [81,135]`, `M_25 in [144,325]` are certified. No new general upper
+bound for `T_trivial^{(x)4}` target 163 or `T_pauli^{(x)6}` target 2076 and no
+new coherent lower bound is obtained.
+
 ---
 
 ## 5. Algebraic separation, moment polytopes and spectral no-gos
@@ -820,8 +852,11 @@ catalogue give `K_1(M_2)=16` vs `K_1(Delta_4)=12`,
 `K_1(T_sk)=9` vs `K_1(S_prime)=8`, and grouped `K_1(T_trivial)=12` vs
 `K_1(T_pauli)=16` (OA± equal `[4,16,24,16]`); raw `K_1` fails
 normalization (`K_1(<4>_3)=12`), additivity (`W_3 oplus T_x: 12!=4`) and
-multiplicativity (`W_3 (x) W_3: 6!=4`), and unit-normalized `phi_K` fails
-multiplicativity (`2*2=4 != 3`); `K_p` is GL-natural but singular-restriction
+multiplicativity (`W_3 (x) W_3: K_1=12!=4`); unit-normalized `phi_K=(1+sqrt(1+4K_1))/2`
+takes 2,3,4 on units and `phi_K(W_3^{(x)2})=4=2*2`, so after fixing the lane's
+`kron_tensor` mixed-radix indexing bug the old `3!=4` multiplicativity witness
+is invalid and `phi_K` multiplicativity is not refuted/uncertified; `K_p` is
+GL-natural but singular-restriction
 monotonicity is not claimed. Exact commutator/111 dimensions across nine
 targets are recorded (e.g. `T_trivial 0` vs `T_pauli 6`; `M_2 1` vs
 `Delta_4 4` in the 111 algebra), but no candidate passes all spectral-point
@@ -843,6 +878,26 @@ Wedderburn reduction `(Q^T (x) Q^T (x) Q^{-1}) A_{G,alpha}` to
 separation `Q(A)<=d-1<d<=R(A)-1` for `N=max n_r>=2`, and the exact
 `Alt_3=det_3` template with profile `[3,3,3]`, `Q=2`, `R=Rbar=5`, exact
 5-term decomposition and `maxrank=2<3`, separated from `Delta_3`.
+
+**Further moment/orbit-supremum results (`round18_spectral_moment3`).**
+Phase-blind diagonal/torus theorem (via exact rank-one-block phase isolation):
+no diagonal-filter orbit-supremum separates `T_trivial/T_pauli`,
+`OA_plus/OA_minus`, or the 16-cocycle family (exact 256-filter n=4 grid and
+16-filter n=3 spot checks, zero differences). Two-corner no-go: every
+one-party/spectrum profile majorises the flat profile and is majorised by the
+pure profile, and the pure corner lies in the closure of every `M(T)`;
+hence Schur-concave (flat) and Schur-convex (pure) orbit-suprema are blind on
+matched flat pairs (correcting the majorisation direction: flat is the
+minimiser). Exact single-cut Renyi/power-sum catalogue gives flat CVZ values
+(T-family 18/7, 2, 10/3; OA± 20/7,2,4; Delta_4/M_2 2; Y_3/U_3 `log2 3`;
+A-family 2), equal within matched pairs. Conditional on the cited WDGC13
+polytopes, the purity-sum infimum gives a new exact rational orbit-supremum
+separator for `D_2/W_3`: `G(D_2)=-3/2 > -5/3=G(W_3)` (equivalently
+`5/3 > 3/2` iff `10>9`). Exact torus diagonal entropy orbit-suprema:
+`W_3` value `3 log_2 3-2` bits `<3` (exact `27<32`), `D_2` value `3` bits,
+all-cuts-flat tensors `sum_b log_2 r_b`; this supplies an exact rational
+distinction for the B-matched pair `D_2/W_3` (conditional on the cited WDGC13
+polytopes).
 
 ---
 

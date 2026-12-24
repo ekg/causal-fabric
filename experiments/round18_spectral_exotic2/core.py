@@ -330,7 +330,7 @@ def kron_tensor(T: Tensor, S: Tensor) -> Tensor:
     out: Dict[Tuple[int, ...], F] = {}
     for i1, a1 in s1.items():
         for i2, a2 in s2.items():
-            idx = tuple(a * b for a, b in zip(i1, i2))
+            idx = tuple(a * bdim + b for a, b, bdim in zip(i1, i2, d2))
             out[idx] = out.get(idx, F(0)) + a1 * a2
     return (nd, out)
 

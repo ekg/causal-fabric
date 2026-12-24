@@ -200,7 +200,7 @@ def verify_round9() -> int:
         if "results_sha256" in manifest:
             rfile = manifest.get("results_file", "results.json")
             check_hash(f"{base.name}/results", resolve(rfile), manifest["results_sha256"])
-        for key in ("source_files", "source_sha256", "sources", "files", "source_hashes"):
+        for key in ("source_files", "source_sha256", "owned_source_sha256", "sources", "files", "source_hashes"):
             group = manifest.get(key)
             if isinstance(group, dict):
                 for name, meta in group.items():

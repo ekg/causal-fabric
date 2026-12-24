@@ -705,7 +705,7 @@ def check_koszul_family(cache) -> dict:
     k1_Tx = core.koszul_rank(Tx, 1)
     k1_prod = core.koszul_rank(W3xW3, 1)
     k1_sum = core.koszul_rank(W3pTx, 1)
-    if not (k1_W3 == 2 and k1_Tx == 2 and k1_prod == 6 and k1_sum == 12):
+    if not (k1_W3 == 2 and k1_Tx == 2 and k1_prod == 12 and k1_sum == 12):
         fails.append(f"K1 witness values unexpected: {k1_W3},{k1_Tx},{k1_prod},{k1_sum}")
     axiom = {
         "raw_K1_normalization": {
@@ -729,10 +729,10 @@ def check_koszul_family(cache) -> dict:
             "formula": "(1 + sqrt(1 + 4 K1))/2 (exact integer values on witnesses)",
             "unit_values": {"r=2": 2, "r=3": 3, "r=4": 4},
             "normalization_on_units": True,
-            "multiplicativity": False,
-            "witness": "W3: phi_K=2; W3 (x) W3 has K1=6, phi_K=3 != 2*2=4",
-            "exact_comparison": "3 != 4 (integers)",
-            "additivity": "not certified; multiplicativity already refuted",
+            "multiplicativity": "not refuted / uncertified (corrected after kron_tensor bug fix)",
+            "witness": "W3: K1=2, phi_K=2; W3 (x) W3: K1=12, phi_K=4 = 2*2 (no failure)",
+            "exact_comparison": "4 = 4 (old 3 != 4 witness was a kron_tensor indexing bug)",
+            "additivity": "not certified; multiplicativity not refuted at W3^2",
         },
         "gl_invariance_symbolic": (
             "K_p(T) is natural in each factor: invertible local maps act by "
@@ -764,7 +764,8 @@ def check_koszul_family(cache) -> dict:
                     "whose K1 separates M2/Delta_4 (16 vs 12), T_sk/S_prime (9 vs 8) "
                     "and grouped T_trivial/T_pauli (12 vs 16), but neither K1 nor "
                     "its unit-normalised rescaling is a universal spectral point "
-                    "(exact normalization/additivity/multiplicativity failures)."),
+                    "(raw K1 fails normalization/additivity/multiplicativity; phi_K "
+                    "multiplicativity is not refuted at W3^2 after fixing kron_tensor)."),
         "failures": fails,
     }
     cache["koszul"] = {"three": three_vals, "grouped": grouped}

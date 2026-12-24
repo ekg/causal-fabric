@@ -264,14 +264,14 @@ def test_koszul_values_and_axiom_failures_recomputed():
     W3 = core.tensor_W3()
     Tx = core.tensor_Tx()
     assert core.koszul_rank(W3, 1) == 2
-    assert core.koszul_rank(core.kron_tensor(W3, W3), 1) == 6
+    assert core.koszul_rank(core.kron_tensor(W3, W3), 1) == 12
     assert core.koszul_rank(core.direct_sum_tensor(W3, Tx), 1) == 12
     data = _load_results()["checks"]["koszul_representational_family"]["data"]
     assert data["axiom_audit"]["raw_K1_normalization"]["normalized"] is False
     assert data["axiom_audit"]["raw_K1_additivity"]["additive"] is False
     assert data["axiom_audit"]["raw_K1_multiplicativity"]["multiplicative"] is False
-    assert data["axiom_audit"]["normalized_phi_K"]["multiplicativity"] is False
-    assert data["axiom_audit"]["normalized_phi_K"]["witness"].find("phi_K=3") >= 0
+    assert data["axiom_audit"]["normalized_phi_K"]["normalization_on_units"] is True
+    assert "not refuted" in data["axiom_audit"]["normalized_phi_K"]["multiplicativity"]
 
 
 def test_polynomial_and_matroid_candidates_recomputed():
